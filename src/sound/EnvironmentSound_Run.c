@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_Run
  * Module    : sound
- * Signature : void EnvironmentSound_Run(int32_t arg1)
+ * Signature : uint32_t EnvironmentSound_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "sound.h"
 
-void EnvironmentSound_Run(int32_t arg1)
+uint32_t EnvironmentSound_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint32_t uVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
 
   if (*(char *)(arg1 + 0x21) != '\0') {
     EnvironmentSound_UpdateAmbient(arg1);

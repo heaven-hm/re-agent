@@ -3,7 +3,7 @@
  *
  * Name      : Vec2_Normalize
  * Module    : core
- * Signature : void Vec2_Normalize(float *arg1)
+ * Signature : uint32_t Vec2_Normalize(float *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Vec2_Normalize(float *arg1)
+uint32_t Vec2_Normalize(float *arg1)
 {
   long double fVal1;
 

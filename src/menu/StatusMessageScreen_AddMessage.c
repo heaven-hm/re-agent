@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_AddMessage
  * Module    : menu
- * Signature : void StatusMessageScreen_AddMessage(uint32_t *arg1,int32_t arg2)
+ * Signature : uint32_t StatusMessageScreen_AddMessage(uint32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_AddMessage(uint32_t *arg1,int32_t arg2)
+uint32_t StatusMessageScreen_AddMessage(uint32_t *arg1, int32_t arg2)
 {
   char cVal1;
   uint8_t bVal2;
   int32_t iVal3;
-  char *cPtr4;
+  char * cPtr4;
   uint32_t uVal5;
   int32_t iVal6;
   uint32_t uVal7;
-  char *cPtr8;
+  char * cPtr8;
   int32_t iVal9;
   uint32_t uVal10;
   uint32_t uVal11;
   int32_t iVal12;
   int32_t iVal13;
-  uint8_t *bPtr14;
+  uint8_t * bPtr14;
   int32_t iVal15;
-  uint8_t *bPtr16;
-  uint32_t *uPtr17;
-  char *cPtr18;
+  uint8_t * bPtr16;
+  uint32_t * uPtr17;
+  char * cPtr18;
   bool bVal19;
   uint32_t local_20;
   uint32_t local_1c;

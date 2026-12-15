@@ -3,7 +3,7 @@
  *
  * Name      : Display_InitDirectDraw
  * Module    : display
- * Signature : void Display_InitDirectDraw(void)
+ * Signature : uint32_t Display_InitDirectDraw(void)
  * Evidence  : CFG gate PASS, structural score 0.286, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,22 @@
  */
 #include "display.h"
 
-void Display_InitDirectDraw(void)
+uint32_t Display_InitDirectDraw(void)
 {
+  uint32_t register0x00000010;
   char cVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  int32_t *unaffEBX;
-  char *cPtr6;
+  int32_t * unaffEBX;
+  char * cPtr6;
   int32_t iVal7;
-  char *cPtr8;
-  char *cPtr9;
+  char * cPtr8;
+  char * cPtr9;
   int32_t iVal10;
   int32_t iStack00000008;
-  int32_t *inStack000101a0;
+  int32_t * inStack000101a0;
   char acStack_7ffffffe [2147483630];
 
   Unresolved_004A54A0();

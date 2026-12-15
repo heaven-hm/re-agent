@@ -3,7 +3,7 @@
  *
  * Name      : Shadow_LoadParameters
  * Module    : misc
- * Signature : void Shadow_LoadParameters(int32_t arg1)
+ * Signature : uint32_t Shadow_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "misc.h"
 
-void Shadow_LoadParameters(int32_t arg1)
+uint32_t Shadow_LoadParameters(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   uint32_t uVal3;
   float fVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   float stackF_28;
   float stackF_24;
   float stackF_20;

@@ -3,7 +3,7 @@
  *
  * Name      : AICombatGunner_Stand
  * Module    : ai
- * Signature : void AICombatGunner_Stand(uint32_t arg1,int32_t arg2)
+ * Signature : uint32_t AICombatGunner_Stand(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void AICombatGunner_Stand(uint32_t arg1,int32_t arg2)
+uint32_t AICombatGunner_Stand(uint32_t arg1, int32_t arg2)
 {
   float fVal1;
   float fVal2;
@@ -27,9 +27,9 @@ void AICombatGunner_Stand(uint32_t arg1,int32_t arg2)
   int32_t iVal8;
   int32_t iVal9;
   uint32_t extraOutECX;
-  double *dPtr10;
-  double *dPtr11;
-  uint64_t *uPtr12;
+  double * dPtr10;
+  double * dPtr11;
+  uint64_t * uPtr12;
   long double fVal13;
   uint64_t local_78;
   uint64_t local_70;
@@ -45,8 +45,8 @@ void AICombatGunner_Stand(uint32_t arg1,int32_t arg2)
   iVal3 = *(int32_t *)(arg2 + 0x28);
   local_68 = 4.472627291625572e-307;
   bVal5 = false;
-  igi_subpiece32((const void *)&(local_70), 0) = 0x48d378;
-  igi_subpiece32((const void *)&(local_70), 4) = arg1;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_70))){(const void *)&(local_70)}), 0, 0x48d378);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_70))){(const void *)&(local_70)}), 4, arg1);
   Debug_Log();
   local_70 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_70), 4)) << 32) | ((uint64_t)(iVal3 + 8) & 0xFFFFFFFFULL)));
   local_78 = (double)((uint64_t)(((uint64_t)(arg1) << 32) | ((uint64_t)(0x48d37f) & 0xFFFFFFFFULL)));
@@ -88,8 +88,8 @@ void AICombatGunner_Stand(uint32_t arg1,int32_t arg2)
       dPtr11 = &local_38;
       for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
         *(uint32_t *)dPtr11 = *(uint32_t *)dPtr10;
-        dPtr10 = (double *)((int32_t)dPtr10 + 4);
-        dPtr11 = (double *)((int32_t)dPtr11 + 4);
+        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+        dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
       }
       local_38 = -local_20;
       local_30 = -local_30;
@@ -98,7 +98,7 @@ void AICombatGunner_Stand(uint32_t arg1,int32_t arg2)
       uPtr12 = &local_78;
       for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
         *(uint32_t *)uPtr12 = *(uint32_t *)dPtr10;
-        dPtr10 = (double *)((int32_t)dPtr10 + 4);
+        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
         uPtr12 = (uint64_t *)((int32_t)uPtr12 + 4);
       }
       fVal13 = (long double)Vec3d_PitchAngle();
@@ -107,7 +107,7 @@ void AICombatGunner_Stand(uint32_t arg1,int32_t arg2)
       uPtr12 = &local_78;
       for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
         *(uint32_t *)uPtr12 = *(uint32_t *)dPtr10;
-        dPtr10 = (double *)((int32_t)dPtr10 + 4);
+        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
         uPtr12 = (uint64_t *)((int32_t)uPtr12 + 4);
       }
       fVal13 = (long double)Vec3d_YawAngle();
@@ -117,16 +117,16 @@ void AICombatGunner_Stand(uint32_t arg1,int32_t arg2)
       local_78 = 4.472423580029639e-307;
       Debug_Log(arg1);
       Debug_Log(arg1,0xffffffff,string_Gun_params_00541994);
-      local_68 = (double)(*(float *)(iVal7 + 0x1e0) * 0.017453292);
-      local_70 = (double)(*(float *)(iVal7 + 0x1e4) * 0.017453292);
-      local_78 = (double)(*(float *)(iVal7 + 0x1e8) * 0.017453292);
+      local_68 = (double)(*(float *)(uintptr_t)(int64_t)((iVal7 + 0x1e0)) * 0.017453292);
+      local_70 = (double)(*(float *)(uintptr_t)(int64_t)((iVal7 + 0x1e4)) * 0.017453292);
+      local_78 = (double)(*(float *)(uintptr_t)(int64_t)((iVal7 + 0x1e8)) * 0.017453292);
       Debug_Log(arg1,0xffffffff,string_MG_1_3f_A_1_3f_A_1_3f_00541974);
       if (fVal2 < 0.0) {
         fVal2 = -fVal2;
       }
-      if (((fVal2 < *(float *)(iVal7 + 0x1e8) * 0.017453292) &&
-          (*(float *)(iVal7 + 0x1e4) * 0.017453292 < fVal1)) &&
-         (fVal1 < *(float *)(iVal7 + 0x1e0) * 0.017453292)) {
+      if (((fVal2 < *(float *)(uintptr_t)(int64_t)((iVal7 + 0x1e8)) * 0.017453292) &&
+          (*(float *)(uintptr_t)(int64_t)((iVal7 + 0x1e4)) * 0.017453292 < fVal1)) &&
+         (fVal1 < *(float *)(uintptr_t)(int64_t)((iVal7 + 0x1e0)) * 0.017453292)) {
         local_68 = 4.472192706887582e-307;
         local_70 = (double)((uint64_t)(((uint64_t)(arg1) << 32) | ((uint64_t)(0x48d5d0) & 0xFFFFFFFFULL)));
         Debug_Log();
@@ -151,7 +151,7 @@ label_0048d5e2:
     else {
       *(uint32_t *)(iVal3 + 0x1c) = 0x1e;
     }
-    if (*(int32_t *)(arg1 + 0x3e00) == -1) {
+    if (*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e00)) == -1) {
       local_68 = 4.472124803022271e-307;
       local_70 = (double)((uint64_t)(((uint64_t)(arg1) << 32) | ((uint64_t)(0x48d7aa) & 0xFFFFFFFFULL)));
       Debug_Log();
@@ -170,8 +170,8 @@ label_0048d5e2:
   else {
     if (*(int32_t *)(iVal3 + 0x1c) == 0) {
       local_68 = 0.007812500000000007;
-      igi_subpiece32((const void *)&(local_70), 0) = 0x48d61f;
-      igi_subpiece32((const void *)&(local_70), 4) = arg1;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_70))){(const void *)&(local_70)}), 0, 0x48d61f);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_70))){(const void *)&(local_70)}), 4, arg1);
       HumanAI_SetChannel();
       local_70 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_70), 4)) << 32) | ((uint64_t)(0xffffffff) & 0xFFFFFFFFULL)));
       local_78 = (double)((uint64_t)(((uint64_t)(arg1) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x3aa8)) & 0xFFFFFFFFULL)));
@@ -215,13 +215,13 @@ label_0048d5e2:
   local_70 = (double)((uint64_t)(((uint64_t)(0x48d6fa) << 32) | ((uint64_t)((uint32_t)local_70) & 0xFFFFFFFFULL)));
   iVal8 = AITarget_CountState();
   if (iVal8 < 4) {
-    igi_subpiece32((const void *)&(local_70), 4) = *(uint32_t *)(arg1 + 0x3aa8);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_70))){(const void *)&(local_70)}), 4, *(uint32_t *)(arg1 + 0x3aa8));
     local_68 = (double)(uint64_t)arg1;
-    igi_subpiece32((const void *)&(local_70), 0) = 0x48d711;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_70))){(const void *)&(local_70)}), 0, 0x48d711);
     AITarget_SetState();
-    igi_subpiece32((const void *)&(local_78), 4) = arg1 + 0x3e88;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_78))){(const void *)&(local_78)}), 4, arg1 + 0x3e88);
     local_70 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_70), 4)) << 32) | ((uint64_t)(arg1) & 0xFFFFFFFFULL)));
-    igi_subpiece32((const void *)&(local_78), 0) = 0x48d71e;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_78))){(const void *)&(local_78)}), 0, 0x48d71e);
     HumanAI_GetTargetPos();
     local_78 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_78), 4)) << 32) | ((uint64_t)(((uint32_t)(((uint64_t)((int3)((uint32_t)extraOutECX >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(*(int32_t *)(arg2 + 0x28) + 0x28)) & 0xFFULL)))) & 0xFFFFFFFFULL)));
     AICombat_StartBurst(arg1);

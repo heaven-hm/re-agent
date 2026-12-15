@@ -3,7 +3,7 @@
  *
  * Name      : Human_RunHandler
  * Module    : human
- * Signature : void Human_RunHandler(int32_t arg1)
+ * Signature : uint32_t Human_RunHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-void Human_RunHandler(int32_t arg1)
+uint32_t Human_RunHandler(int32_t arg1)
 {
-  int32_t *ptrVal1;
-  uint8_t *uPtr2;
+  int32_t * ptrVal1;
+  uint8_t * uPtr2;
   uint32_t uVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
 
   iVal4 = 0x20;
   uPtr2 = (uint8_t *)(arg1 + 0x8d4);

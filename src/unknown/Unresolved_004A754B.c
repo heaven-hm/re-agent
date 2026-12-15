@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A754B
  * Module    : unknown
- * Signature : void Unresolved_004A754B(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4 )
+ * Signature : uint32_t Unresolved_004A754B(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A754B(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4 )
+uint32_t Unresolved_004A754B(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
 {
   globalData_009361c4 = 1;
   Camera_E000(arg1,arg2,arg3,arg4);

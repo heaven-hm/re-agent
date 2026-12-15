@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_Run
  * Module    : weapon
- * Signature : void GunPickup_Run(int32_t arg1)
+ * Signature : uint32_t GunPickup_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "weapon.h"
 
-void GunPickup_Run(int32_t arg1)
+uint32_t GunPickup_Run(int32_t arg1)
 {
   float fVal1;
   double dVal2;
   uint32_t uVal3;
-  char *cPtr4;
+  char * cPtr4;
   int32_t iVal5;
   long double fVal6;
 

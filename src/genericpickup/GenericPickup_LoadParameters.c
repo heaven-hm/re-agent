@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_LoadParameters
  * Module    : genericpickup
- * Signature : void GenericPickup_LoadParameters(int32_t arg1)
+ * Signature : uint32_t GenericPickup_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "genericpickup.h"
 
-void GenericPickup_LoadParameters(int32_t arg1)
+uint32_t GenericPickup_LoadParameters(int32_t arg1)
 {
   uint32_t uVal1;
 

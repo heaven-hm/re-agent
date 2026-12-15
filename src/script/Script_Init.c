@@ -3,7 +3,7 @@
  *
  * Name      : Script_Init
  * Module    : script
- * Signature : void Script_Init(void)
+ * Signature : uint32_t Script_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void Script_Init(void)
+uint32_t Script_Init(void)
 {
   globalData_00a43e70 = 0;
   _globalData_00a43e74 = 0;

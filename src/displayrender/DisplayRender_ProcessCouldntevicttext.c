@@ -3,7 +3,7 @@
  *
  * Name      : DisplayRender_ProcessCouldntevicttext
  * Module    : displayrender
- * Signature : void DisplayRender_ProcessCouldntevicttext(void)
+ * Signature : uint32_t DisplayRender_ProcessCouldntevicttext(void)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "displayrender.h"
 
-void DisplayRender_ProcessCouldntevicttext(void)
+uint32_t DisplayRender_ProcessCouldntevicttext(void)
 {
   int32_t iVal1;
   uint32_t uVal2;
   HWND pHVar3;
   LPRECT lpRect;
   LPPOINT lpPoint;
-  tagPOINT *lpPoint_00;
+  tagPOINT * lpPoint_00;
   uint8_t stackArr_712 [2];
   uint32_t stackU_708;
   tagPOINT tStack_704;

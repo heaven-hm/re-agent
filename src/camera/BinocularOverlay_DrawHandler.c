@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_DrawHandler
  * Module    : camera
- * Signature : void BinocularOverlay_DrawHandler(int32_t arg1)
+ * Signature : uint32_t BinocularOverlay_DrawHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_DrawHandler(int32_t arg1)
+uint32_t BinocularOverlay_DrawHandler(int32_t arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
 
   uPtr2 = &globalData_00bcab08;
   uPtr3 = (uint32_t *)(arg1 + 0x60);

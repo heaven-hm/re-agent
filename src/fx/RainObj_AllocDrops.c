@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_AllocDrops
  * Module    : fx
- * Signature : void RainObj_AllocDrops(int32_t arg1)
+ * Signature : uint32_t RainObj_AllocDrops(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void RainObj_AllocDrops(int32_t arg1)
+uint32_t RainObj_AllocDrops(int32_t arg1)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   int32_t iVal5;
 
   cVal1 = Mem_GetMode();

@@ -17,7 +17,8 @@
 
 uint32_t Body_ResolveCollision(int32_t arg1)
 {
-  float *fPtr1;
+  uint32_t register0x00000010;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;
@@ -36,9 +37,9 @@ uint32_t Body_ResolveCollision(int32_t arg1)
   uint32_t uVal17;
   int32_t iVal18;
   int32_t iVal19;
-  int32_t *ptrVal20;
-  uint32_t *uPtr21;
-  char *pcStack00000010;
+  int32_t * ptrVal20;
+  uint32_t * uPtr21;
+  char * pcStack00000010;
   int32_t iStack00000014;
   int32_t iStack00000018;
   uint8_t uStack00000028;
@@ -50,9 +51,9 @@ uint32_t Body_ResolveCollision(int32_t arg1)
   uint8_t uStack00000198;
   float stackF_7ffffffc;
   double adStack_7ffffff8 [268435452];
-  int32_t *local_8;
+  int32_t * local_8;
   int32_t iVal22;
-  int32_t *ptrVal23;
+  int32_t * ptrVal23;
 
   Unresolved_004A54A0();
   iStack00000018 = 0;
@@ -174,9 +175,9 @@ uint32_t Body_ResolveCollision(int32_t arg1)
           ptrVal20[-7] = (int32_t)((float)ptrVal20[-7] * fVal2);
           ptrVal20[-6] = (int32_t)((float)ptrVal20[-6] * fVal2);
         }
-        *(float *)(iVal18 + 0x1e0) = *fPtr1;
-        *(int32_t *)(iVal18 + 0x1e4) = ptrVal20[-7];
-        *(int32_t *)(iVal18 + 0x1e8) = ptrVal20[-6];
+        *(float *)(uintptr_t)(int64_t)((iVal18 + 0x1e0)) = *fPtr1;
+        *(int32_t *)(uintptr_t)(int64_t)((iVal18 + 0x1e4)) = ptrVal20[-7];
+        *(int32_t *)(uintptr_t)(int64_t)((iVal18 + 0x1e8)) = ptrVal20[-6];
         iVal18 = Contact_Classify();
         if (iVal18 == 2) {
           *(int32_t *)(arg1 + 0x1b8) = *(int32_t *)(arg1 + 0x1b8) + 1;

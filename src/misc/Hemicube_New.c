@@ -21,11 +21,11 @@ int32_t * Hemicube_New(int32_t arg1)
   float fVal2;
   float fVal3;
   float fVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   int32_t iVal6;
   int32_t iVal7;
   int32_t iVal8;
-  int32_t *ptrVal9;
+  int32_t * ptrVal9;
   int32_t local_8;
   int32_t local_4;
 

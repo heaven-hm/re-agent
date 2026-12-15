@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_TestRect
  * Module    : ai
- * Signature : uint32_t CellMask_TestRect(int32_t arg1,float arg2,float arg3,float arg4,float arg5)
+ * Signature : uint32_t CellMask_TestRect(int32_t arg1, double arg2, double arg3, double arg4, double arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-uint32_t CellMask_TestRect(int32_t arg1,float arg2,float arg3,float arg4,float arg5)
+uint32_t CellMask_TestRect(int32_t arg1, double arg2, double arg3, double arg4, double arg5)
 {
   int32_t iVal1;
   uint32_t uVal2;
@@ -62,9 +62,9 @@ uint32_t CellMask_TestRect(int32_t arg1,float arg2,float arg3,float arg4,float a
           if ((int32_t)uVal6 < (int32_t)(iVal5 + uVal6)) {
             uVal3 = uVal6;
             do {
-              if ((*(uint8_t *)(((int32_t)((uVal3 & 0xfffffff8) +
+              if ((*(uint8_t *)(uintptr_t)(int64_t)((((int32_t)((uVal3 & 0xfffffff8) +
                                    ((int32_t)arg2 << ((uint8_t)*(uint32_t *)(arg1 + 4) & 0x1f))) >>
-                             3) + 0xc + arg1) >> ((uint8_t)uVal3 & 7) & 1) != 0) {
+                             3) + 0xc + arg1)) >> ((uint8_t)uVal3 & 7) & 1) != 0) {
                 return 1;
               }
               uVal3 = uVal3 + 1;

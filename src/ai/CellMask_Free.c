@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Free
  * Module    : ai
- * Signature : void CellMask_Free(int32_t *arg1)
+ * Signature : uint32_t CellMask_Free(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void CellMask_Free(int32_t *arg1)
+uint32_t CellMask_Free(int32_t *arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;
@@ -25,11 +25,11 @@ void CellMask_Free(int32_t *arg1)
   iVal1 = *(int32_t *)(*arg1 + globalData_00b019f4);
   globalData_00b019e8 = globalData_00b019e8 + -1;
   if (iVal1 != globalData_00b019e8) {
-    iVal4 = *(int32_t *)(globalData_00b019e4 + globalData_00b019e8 * 4) * globalData_00b019f0 + globalData_00b019e0;
-    uVal2 = *(uint32_t *)(globalData_00b019e4 + iVal1 * 4);
+    iVal4 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00b019e4 + globalData_00b019e8 * 4)) * globalData_00b019f0 + globalData_00b019e0;
+    uVal2 = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b019e4 + iVal1 * 4));
     iVal3 = *(int32_t *)(globalData_00b019f4 + iVal4);
-    *(uint32_t *)(globalData_00b019e4 + iVal1 * 4) = *(uint32_t *)(globalData_00b019e4 + iVal3 * 4);
-    *(uint32_t *)(globalData_00b019e4 + iVal3 * 4) = uVal2;
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b019e4 + iVal1 * 4)) = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b019e4 + iVal3 * 4));
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b019e4 + iVal3 * 4)) = uVal2;
     *(int32_t *)(globalData_00b019f4 + iVal4) = iVal1;
   }
   Mem_Free(arg1);

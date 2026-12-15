@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD225
  * Module    : unknown
- * Signature : BOOL Unresolved_004AD225(DWORD arg1,LPCSTR arg2,int32_t arg3,LPWORD arg4,UINT arg5, LCID arg6,int32_t arg7)
+ * Signature : BOOL Unresolved_004AD225(DWORD arg1, LPCSTR arg2, int32_t arg3, LPWORD arg4, UINT arg5, LCID arg6, int32_t arg7)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "unknown.h"
 
-BOOL Unresolved_004AD225(DWORD arg1,LPCSTR arg2,int32_t arg3,LPWORD arg4,UINT arg5, LCID arg6,int32_t arg7)
+BOOL Unresolved_004AD225(DWORD arg1, LPCSTR arg2, int32_t arg3, LPWORD arg4, UINT arg5, LCID arg6, int32_t arg7)
 {
-  WCHAR *pWVar1;
+  WCHAR * pWVar1;
   BOOL BVar2;
   int32_t iVal3;
   uint8_t uStack00000000;
   WCHAR aWStack_2a [5];
   WORD local_20 [2];
-  uint8_t *local_1c;
-  void *local_14;
+  uint8_t * local_1c;
+  void * local_14;
   uint32_t stackU_10;
-  uint8_t *stackUPtr_c;
+  uint8_t * stackUPtr_c;
   uint32_t local_8;
 
   local_8 = 0xffffffff;

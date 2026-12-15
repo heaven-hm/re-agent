@@ -3,7 +3,7 @@
  *
  * Name      : DynObj_ParseConfigFile
  * Module    : physics
- * Signature : void DynObj_ParseConfigFile(void)
+ * Signature : uint32_t DynObj_ParseConfigFile(void)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-void DynObj_ParseConfigFile(void)
+uint32_t DynObj_ParseConfigFile(void)
 {
   int32_t iVal1;
 

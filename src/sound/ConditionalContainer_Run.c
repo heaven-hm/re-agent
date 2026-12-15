@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Run
  * Module    : sound
- * Signature : void ConditionalContainer_Run(int32_t arg1)
+ * Signature : uint32_t ConditionalContainer_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "sound.h"
 
-void ConditionalContainer_Run(int32_t arg1)
+uint32_t ConditionalContainer_Run(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   char cVal4;
   char cVal5;
   uint32_t uVal6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr8;
   long double fVal9;
   uint64_t stackU_c;
   uint32_t stackU_4;
@@ -60,7 +60,7 @@ void ConditionalContainer_Run(int32_t arg1)
                       (uPtr8,&arg1);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+          uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (uPtr8 != (uint32_t *)0x0);
       }
       *(uint8_t *)(iVal3 + 0x112) = 0;
@@ -91,7 +91,7 @@ void ConditionalContainer_Run(int32_t arg1)
                       (uPtr8,&stackU_c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+          uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (uPtr8 != (uint32_t *)0x0);
       }
       *(uint8_t *)(iVal3 + 0x112) = 1;

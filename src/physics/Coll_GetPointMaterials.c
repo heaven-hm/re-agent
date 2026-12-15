@@ -3,7 +3,7 @@
  *
  * Name      : Coll_GetPointMaterials
  * Module    : physics
- * Signature : void Coll_GetPointMaterials (int32_t arg1,int32_t *arg2,uint32_t *arg3,uint32_t arg4,uint8_t arg5, uint32_t arg6,uint32_t arg7)
+ * Signature : uint32_t Coll_GetPointMaterials(int32_t arg1, int32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,24 @@
  */
 #include "physics.h"
 
-void Coll_GetPointMaterials (int32_t arg1,int32_t *arg2,uint32_t *arg3,uint32_t arg4,uint8_t arg5, uint32_t arg6,uint32_t arg7)
+uint32_t Coll_GetPointMaterials(int32_t arg1, int32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
 {
+  uint32_t _local_c;
   uint32_t uVal1;
   int32_t iVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  double *dPtr6;
+  double * dPtr6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
-  int32_t *ptrVal9;
+  uint32_t * uPtr8;
+  int32_t * ptrVal9;
   uint32_t uVal10;
-  uint32_t *uPtr11;
-  char *cPtr12;
-  uint32_t *local_100;
+  uint32_t * uPtr11;
+  char * cPtr12;
+  uint32_t * local_100;
   uint32_t local_fc;
-  int32_t *local_f8;
+  int32_t * local_f8;
   char local_f4 [128];
   uint8_t local_74;
   uint32_t local_70;
@@ -97,12 +98,12 @@ void Coll_GetPointMaterials (int32_t arg1,int32_t *arg2,uint32_t *arg3,uint32_t 
       if (dPtr6[-2] <= (double)((uint64_t)(((uint64_t)(local_44[1]) << 32) | ((uint64_t)(local_44[0]) & 0xFFFFFFFFULL)))) {
         if (dPtr6[-2] < (double)((uint64_t)(((uint64_t)(local_2c[1]) << 32) | ((uint64_t)(local_2c[0]) & 0xFFFFFFFFULL)))) {
           local_2c[0] = *(uint32_t *)(dPtr6 + -2);
-          local_2c[1] = *(uint32_t *)((int32_t)dPtr6 + -0xc);
+          local_2c[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + -0xc));
         }
       }
       else {
         local_44[0] = *(uint32_t *)(dPtr6 + -2);
-        local_44[1] = *(uint32_t *)((int32_t)dPtr6 + -0xc);
+        local_44[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + -0xc));
       }
       if (dPtr6[-1] <= local_3c) {
         if (dPtr6[-1] < local_24) {
@@ -133,12 +134,12 @@ void Coll_GetPointMaterials (int32_t arg1,int32_t *arg2,uint32_t *arg3,uint32_t 
   local_c = (int32_t)(int64_t)ROUND((double)((uint64_t)(((uint64_t)(local_2c[1]) << 32) | ((uint64_t)(local_2c[0]) & 0xFFFFFFFFULL))) - 2.0);
   uVal10 = local_c + *(int32_t *)(arg1 + 0xde0);
   local_c = (int32_t)(int64_t)ROUND(local_24);
-  igi_subpiece32((const void *)&(local_14), 0) = (int32_t)(int64_t)ROUND(local_1c);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_14))){(const void *)&(local_14)}), 0, (int32_t)(int64_t)ROUND(local_1c));
   uVal4 = (int32_t)local_14 + *(int32_t *)(arg1 + 0xde8);
   local_1c = (double)((uint64_t)(((uint64_t)(uVal4) << 32) | ((uint64_t)(igi_subpiece64((const void *)&(local_1c), 0)) & 0xFFFFFFFFULL)));
-  igi_subpiece32((const void *)&(local_14), 0) = (int32_t)(int64_t)ROUND((double)((uint64_t)(((uint64_t)(local_44[1]) << 32) | ((uint64_t)(local_44[0]) & 0xFFFFFFFFULL))) + 2.0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_14))){(const void *)&(local_14)}), 0, (int32_t)(int64_t)ROUND((double)((uint64_t)(((uint64_t)(local_44[1]) << 32) | ((uint64_t)(local_44[0]) & 0xFFFFFFFFULL))) + 2.0));
   uVal5 = (int32_t)local_14 + *(int32_t *)(arg1 + 0xde0);
-  igi_subpiece32((const void *)&(local_14), 0) = (int32_t)(int64_t)ROUND(local_3c);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_14))){(const void *)&(local_14)}), 0, (int32_t)(int64_t)ROUND(local_3c));
   uVal7 = (int32_t)local_14 + *(int32_t *)(arg1 + 0xde4);
   local_14 = (int64_t)ROUND(local_34);
   uVal4 = (int32_t)local_14 + *(int32_t *)(arg1 + 0xde8) ^ uVal4 |

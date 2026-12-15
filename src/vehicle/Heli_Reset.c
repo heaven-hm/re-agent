@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Reset
  * Module    : vehicle
- * Signature : void Heli_Reset(int32_t arg1)
+ * Signature : uint32_t Heli_Reset(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Heli_Reset(int32_t arg1)
+uint32_t Heli_Reset(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;

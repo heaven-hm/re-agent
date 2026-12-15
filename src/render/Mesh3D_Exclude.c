@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_Exclude
  * Module    : render
- * Signature : uint32_t Mesh3D_Exclude(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Mesh3D_Exclude(uint32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_Exclude(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+uint32_t Mesh3D_Exclude(uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
   float fVal1;
   float fVal2;
@@ -57,6 +57,6 @@ label_004d04dd:
   local_c = arg2;
   local_8 = arg3;
   iVal3 = Mesh3D_GetExcludeMethod();
-  (*(CodePointer *)(&globalData_00a94e84)[iVal3])(&local_10);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal3]))(&local_10);
   return stackU_4;
 }

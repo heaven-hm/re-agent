@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_AddTrail
  * Module    : weapon
- * Signature : void GunShot_AddTrail(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
+ * Signature : uint32_t GunShot_AddTrail(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "weapon.h"
 
-void GunShot_AddTrail(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
+uint32_t GunShot_AddTrail(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
-  int32_t *ptrVal3;
-  uint32_t *uPtr4;
+  int32_t * ptrVal3;
+  uint32_t * uPtr4;
 
   iVal2 = 0;
   ptrVal3 = (int32_t *)(arg1 + 0x548);

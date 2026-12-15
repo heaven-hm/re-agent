@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_Changed
  * Module    : world
- * Signature : void AreaActivate_Changed(int32_t arg1)
+ * Signature : uint32_t AreaActivate_Changed(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void AreaActivate_Changed(int32_t arg1)
+uint32_t AreaActivate_Changed(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   double dVal3;
   float fVal4;
@@ -28,8 +28,8 @@ void AreaActivate_Changed(int32_t arg1)
   uint32_t uVal9;
   int32_t iVal10;
   uint32_t uVal11;
-  double *dPtr12;
-  uint32_t *uPtr13;
+  double * dPtr12;
+  uint32_t * uPtr13;
   uint32_t local_68 [2];
   double local_60;
   double local_58;
@@ -46,11 +46,11 @@ void AreaActivate_Changed(int32_t arg1)
   local_28 = -1.7976931348623157e+308;
   local_50 = 1.7976931348623157e+308;
   local_48 = 1.7976931348623157e+308;
-  igi_subpiece32((const void *)&(local_40), 0) = 0xffffffff;
-  igi_subpiece32((const void *)&(local_40), 4) = 0x7fefffff;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_40))){(const void *)&(local_40)}), 0, 0xffffffff);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_40))){(const void *)&(local_40)}), 4, 0x7fefffff);
   local_38 = -1.7976931348623157e+308;
-  igi_subpiece32((const void *)&(local_30), 0) = 0xffffffff;
-  igi_subpiece32((const void *)&(local_30), 4) = 0xffefffff;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_30))){(const void *)&(local_30)}), 0, 0xffffffff);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_30))){(const void *)&(local_30)}), 4, 0xffefffff);
   *(uint32_t *)(arg1 + 0xac) = 0;
   dVal3 = -1.7976931348623157e+308;
   if (*(int32_t *)(arg1 + 0xb0) != 0) {
@@ -85,7 +85,7 @@ void AreaActivate_Changed(int32_t arg1)
     uPtr13 = local_68;
     for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
       *uPtr13 = *(uint32_t *)dPtr12;
-      dPtr12 = (double *)((int32_t)dPtr12 + 4);
+      dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
       uPtr13 = uPtr13 + 1;
     }
     local_20 = local_20 + *(double *)(arg1 + 0x50);
@@ -116,14 +116,14 @@ void AreaActivate_Changed(int32_t arg1)
   uPtr13 = (uint32_t *)(arg1 + 0x20);
   for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
     *uPtr13 = *(uint32_t *)dPtr12;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
     uPtr13 = uPtr13 + 1;
   }
   dPtr12 = &local_38;
   uPtr13 = (uint32_t *)(arg1 + 0x38);
   for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
     *uPtr13 = *(uint32_t *)dPtr12;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
     uPtr13 = uPtr13 + 1;
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Display_CouldnTSetViewport
  * Module    : display
- * Signature : void Display_CouldnTSetViewport(int32_t *arg1)
+ * Signature : uint32_t Display_CouldnTSetViewport(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "display.h"
 
-void Display_CouldnTSetViewport(int32_t *arg1)
+uint32_t Display_CouldnTSetViewport(int32_t *arg1)
 {
   float fVal1;
   float fVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  float *fPtr5;
-  float *fPtr6;
+  float * fPtr5;
+  float * fPtr6;
   uint32_t local_4a0;
   uint32_t local_49c;
   uint32_t local_498;

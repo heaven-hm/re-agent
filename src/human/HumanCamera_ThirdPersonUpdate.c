@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_ThirdPersonUpdate
  * Module    : human
- * Signature : void HumanCamera_ThirdPersonUpdate(int32_t arg1)
+ * Signature : uint32_t HumanCamera_ThirdPersonUpdate(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 0.667, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanCamera_ThirdPersonUpdate(int32_t arg1)
+uint32_t HumanCamera_ThirdPersonUpdate(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -24,12 +24,12 @@ void HumanCamera_ThirdPersonUpdate(int32_t arg1)
   float fVal5;
   float fVal6;
   int32_t iVal7;
-  float *fPtr8;
-  uint32_t *uPtr9;
-  double *dPtr10;
-  uint64_t *uPtr11;
-  float *fPtr12;
-  uint32_t *uPtr13;
+  float * fPtr8;
+  uint32_t * uPtr9;
+  double * dPtr10;
+  uint64_t * uPtr11;
+  float * fPtr12;
+  uint32_t * uPtr13;
   long double fVal14;
   float local_c4;
   float local_c0;
@@ -72,7 +72,7 @@ void HumanCamera_ThirdPersonUpdate(int32_t arg1)
     for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
       *(uint32_t *)dPtr10 = *uPtr9;
       uPtr9 = uPtr9 + 1;
-      dPtr10 = (double *)((int32_t)dPtr10 + 4);
+      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     }
     fPtr8 = (float *)(arg1 + 0x88);
     fPtr12 = local_9c;
@@ -154,7 +154,7 @@ void HumanCamera_ThirdPersonUpdate(int32_t arg1)
   uPtr9 = (uint32_t *)(arg1 + 0x20);
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *uPtr9 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     uPtr9 = uPtr9 + 1;
   }
   local_20 = local_84 * local_bc + local_80 * local_b0 + local_7c * local_a4;

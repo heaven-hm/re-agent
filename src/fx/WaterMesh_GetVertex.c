@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_GetVertex
  * Module    : fx
- * Signature : void WaterMesh_GetVertex(int32_t arg1,int32_t arg2,double *arg3)
+ * Signature : uint32_t WaterMesh_GetVertex(int32_t arg1, int32_t arg2, double *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void WaterMesh_GetVertex(int32_t arg1,int32_t arg2,double *arg3)
+uint32_t WaterMesh_GetVertex(int32_t arg1, int32_t arg2, double *arg3)
 {
   uint32_t uVal1;
   float fVal2;
@@ -39,9 +39,9 @@ void WaterMesh_GetVertex(int32_t arg1,int32_t arg2,double *arg3)
   fVal7 = (fVal6 + (long double)1.0) * (long double)*(float *)(arg1 + 0x4a80) +
           (long double)*(float *)(arg1 + 0x4a94);
   *(uint32_t *)(arg2 + 8) = *(uint32_t *)arg3;
-  *(uint32_t *)(arg2 + 0xc) = *(uint32_t *)((int32_t)arg3 + 4);
+  *(uint32_t *)(arg2 + 0xc) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
   *(uint32_t *)(arg2 + 0x10) = *(uint32_t *)(arg3 + 1);
-  uVal1 = *(uint32_t *)((int32_t)arg3 + 0xc);
+  uVal1 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
   *(double *)(arg2 + 0x18) = (double)fVal7;
   *(uint32_t *)(arg2 + 0x14) = uVal1;
   *(double *)(arg2 + 0x60) = (double)((long double)arg3[2] - fVal7);

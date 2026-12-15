@@ -3,7 +3,7 @@
  *
  * Name      : Light_GetActive
  * Module    : light
- * Signature : void Light_GetActive(int32_t *arg1)
+ * Signature : uint32_t Light_GetActive(int32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "light.h"
 
-void Light_GetActive(int32_t *arg1)
+uint32_t Light_GetActive(int32_t *arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
 
   uPtr2 = &globalData_00b04200;
   uPtr3 = (uint32_t *)(&globalData_00b01a00 + globalData_00b041d0 * 4);

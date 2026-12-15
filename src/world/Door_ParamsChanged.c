@@ -3,7 +3,7 @@
  *
  * Name      : Door_ParamsChanged
  * Module    : world
- * Signature : void Door_ParamsChanged(int32_t arg1,char *arg2)
+ * Signature : uint32_t Door_ParamsChanged(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "world.h"
 
-void Door_ParamsChanged(int32_t arg1,char *arg2)
+uint32_t Door_ParamsChanged(int32_t arg1, char *arg2)
 {
   char cVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   float fVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   uint32_t uVal7;
-  char *cPtr8;
-  uint32_t *uPtr9;
-  uint32_t *uPtr10;
-  char *cPtr11;
-  uint32_t *uPtr12;
+  char * cPtr8;
+  uint32_t * uPtr9;
+  uint32_t * uPtr10;
+  char * cPtr11;
+  uint32_t * uPtr12;
   char acStack_100 [128];
   uint8_t stackArr_80 [128];
 
@@ -100,9 +100,9 @@ void Door_ParamsChanged(int32_t arg1,char *arg2)
   }
   *(float *)(arg1 + 0x194) = fVal3;
   Door_UpdateLocal(arg1);
-  if (*(int32_t *)(arg1 + 0x2e0) != 0) {
-    Sound_Stop(*(int32_t *)(arg1 + 0x2e0));
-    *(uint32_t *)(arg1 + 0x2e0) = 0;
+  if (*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e0)) != 0) {
+    Sound_Stop(*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e0)));
+    *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e0)) = 0;
   }
   if (*(int32_t *)(arg1 + 0xe8) != 0) {
     QTask_FindType(*(int32_t *)(arg1 + 0xe8));
@@ -129,7 +129,7 @@ void Door_ParamsChanged(int32_t arg1,char *arg2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr9 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr9 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr9 != (uint32_t *)0x0);
   }
   uPtr10 = (uint32_t *)(arg1 + 0x20);

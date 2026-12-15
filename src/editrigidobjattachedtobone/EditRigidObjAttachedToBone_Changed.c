@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObjAttachedToBone_Changed
  * Module    : editrigidobjattachedtobone
- * Signature : void EditRigidObjAttachedToBone_Changed(int32_t arg1)
+ * Signature : uint32_t EditRigidObjAttachedToBone_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "editrigidobjattachedtobone.h"
 
-void EditRigidObjAttachedToBone_Changed(int32_t arg1)
+uint32_t EditRigidObjAttachedToBone_Changed(int32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
-  char *cPtr7;
+  char * cPtr6;
+  char * cPtr7;
   char acStack_10 [16];
 
   cPtr1 = (char *)(arg1 + 0x128);

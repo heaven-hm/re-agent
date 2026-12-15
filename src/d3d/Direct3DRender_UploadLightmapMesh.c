@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_UploadLightmapMesh
  * Module    : d3d
- * Signature : void Direct3DRender_UploadLightmapMesh(int32_t arg1)
+ * Signature : uint32_t Direct3DRender_UploadLightmapMesh(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_UploadLightmapMesh(int32_t arg1)
+uint32_t Direct3DRender_UploadLightmapMesh(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
 
   iVal1 = arg1;
   if (*(int32_t *)(arg1 + 0x28) == 0) {

@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_WarnLeaks
  * Module    : qtask
- * Signature : void TaskEvent_WarnLeaks(void)
+ * Signature : uint32_t TaskEvent_WarnLeaks(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void TaskEvent_WarnLeaks(void)
+uint32_t TaskEvent_WarnLeaks(void)
 {
-  char *cPtr1;
+  char * cPtr1;
 
   cPtr1 = &globalData_0054f932;
   do {

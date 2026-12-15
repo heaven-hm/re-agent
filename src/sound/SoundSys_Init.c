@@ -3,7 +3,7 @@
  *
  * Name      : SoundSys_Init
  * Module    : sound
- * Signature : void SoundSys_Init(void)
+ * Signature : uint32_t SoundSys_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void SoundSys_Init(void)
+uint32_t SoundSys_Init(void)
 {
   char cVal1;
   uint32_t uVal2;
@@ -28,7 +28,7 @@ void SoundSys_Init(void)
   uint16_t extraOutVar04;
   uint16_t extraOutVar05;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
 
   Sound_SetUnusedOff(0);
   globalData_00a5e60c = QTaskList_New(0x100);
@@ -52,7 +52,7 @@ void SoundSys_Init(void)
   globalData_00a5e5f8 = 1;
   globalData_00a5e5fc = 0;
   globalData_00a5e5f0 = Sound_GetVoiceCount();
-  globalData_00a5e600 = (uint32_t *)Mem_Alloc(globalData_00a5e5f0 * 0x78,4);
+  globalData_00a5e600 = (uint32_t *)(uintptr_t)(int64_t)(Mem_Alloc(globalData_00a5e5f0 * 0x78,4));
   iVal4 = 0;
   uPtr5 = globalData_00a5e600;
   for (iVal3 = (globalData_00a5e5f0 * 0xf & 0x1fffffffU) << 1; iVal3 != 0; iVal3 = iVal3 + -1) {
@@ -66,7 +66,7 @@ void SoundSys_Init(void)
   if (0 < globalData_00a5e5f0) {
     iVal3 = 0;
     do {
-      SoundInst_Push((uint8_t *)(iVal3 + (int32_t)globalData_00a5e600),&globalData_00a5e5ec);
+      SoundInst_Push((uint8_t *)(uintptr_t)(int64_t)((iVal3 + (int32_t)globalData_00a5e600)),&globalData_00a5e5ec);
       iVal4 = iVal4 + 1;
       iVal3 = iVal3 + 0x78;
     } while (iVal4 < globalData_00a5e5f0);

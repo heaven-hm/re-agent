@@ -3,7 +3,7 @@
  *
  * Name      : Task_YesHandler
  * Module    : qtask
- * Signature : void Task_YesHandler(uint32_t arg1,uint8_t *arg2)
+ * Signature : uint32_t Task_YesHandler(uint32_t arg1, uint8_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void Task_YesHandler(uint32_t arg1,uint8_t *arg2)
+uint32_t Task_YesHandler(uint32_t arg1, uint8_t *arg2)
 {
   *arg2 = 1;
   return;

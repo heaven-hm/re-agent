@@ -17,7 +17,7 @@
 
 uint32_t Unresolved_004A8637(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
 
   iVal2 = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : QCube_FlushCache
  * Module    : object
- * Signature : void QCube_FlushCache(void)
+ * Signature : uint32_t QCube_FlushCache(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "object.h"
 
-void QCube_FlushCache(void)
+uint32_t QCube_FlushCache(void)
 {
   uint32_t uVal1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   int32_t local_4;
 
   local_4 = 0;

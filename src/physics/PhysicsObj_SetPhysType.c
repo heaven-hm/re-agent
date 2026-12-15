@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_SetPhysType
  * Module    : physics
- * Signature : void PhysicsObj_SetPhysType(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t PhysicsObj_SetPhysType(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "physics.h"
 
-void PhysicsObj_SetPhysType(int32_t arg1,int32_t arg2)
+uint32_t PhysicsObj_SetPhysType(int32_t arg1, int32_t arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   int32_t iVal3;
-  float *fPtr4;
-  uint8_t *uPtr5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  float * fPtr4;
+  uint8_t * uPtr5;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   uint32_t local_c;
   uint32_t local_8;
   uint32_t local_4;
@@ -37,8 +37,8 @@ void PhysicsObj_SetPhysType(int32_t arg1,int32_t arg2)
     *(int32_t *)(arg1 + 0x1b4) = arg2;
     iVal3 = PhysicsObjType_GetSize(arg2);
     iVal3 = PhysicsObjType_GetSize(*(uint32_t *)(arg1 + 0x1b4),*(float *)(iVal3 + 8) * 4096.0);
-    fPtr4 = (float *)PhysicsObjType_GetSize
-                                (*(uint32_t *)(arg1 + 0x1b4),*(float *)(iVal3 + 4) * 4096.0);
+    fPtr4 = (float *)(uintptr_t)(int64_t)(PhysicsObjType_GetSize
+                                (*(uint32_t *)(arg1 + 0x1b4),*(float *)(iVal3 + 4) * 4096.0));
     Body_SetBox(arg1 + 0xf0,*(uint32_t *)(*(int32_t *)(arg1 + 0x1b4) + 8),*fPtr4 * 4096.0);
     iVal3 = 0x16;
     *(float *)(arg1 + 0xfc) = *(float *)(arg1 + 0xfc) * 1.01;
@@ -100,9 +100,9 @@ void PhysicsObj_SetPhysType(int32_t arg1,int32_t arg2)
   *(uint32_t *)(iVal2 + 0x714) = 0;
   *(uint32_t *)(iVal2 + 0x71c) = 0;
   *(uint32_t *)(iVal2 + 0x6dc) = 0x3f800000;
-  *(uint32_t *)(iVal2 + 0x6e0) = 0;
-  *(uint32_t *)(iVal2 + 0x6e4) = 0;
-  *(uint32_t *)(iVal2 + 0x6e8) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((iVal2 + 0x6e0)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((iVal2 + 0x6e4)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((iVal2 + 0x6e8)) = 0;
   *(uint32_t *)(iVal2 + 0x6ec) = 0x3f800000;
   *(uint32_t *)(iVal2 + 0x6f0) = 0;
   *(uint32_t *)(iVal2 + 0x6f4) = 0;

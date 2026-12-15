@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Create
  * Module    : graph
- * Signature : void Graph_Create(int32_t arg1)
+ * Signature : uint32_t Graph_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "graph.h"
 
-void Graph_Create(int32_t arg1)
+uint32_t Graph_Create(int32_t arg1)
 {
   uint16_t uVal1;
   char cVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t uVal4;
 
   *(uint32_t *)(arg1 + 0x20) = 0;

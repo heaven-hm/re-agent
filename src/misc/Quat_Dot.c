@@ -3,7 +3,7 @@
  *
  * Name      : Quat_Dot
  * Module    : misc
- * Signature : long double Quat_Dot(float *arg1,float *arg2)
+ * Signature : long double Quat_Dot(float *arg1, float *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-long double Quat_Dot(float *arg1,float *arg2)
+long double Quat_Dot(float *arg1, float *arg2)
 {
   return (long double)*arg1 * (long double)*arg2 +
          (long double)arg1[1] * (long double)arg2[1] +

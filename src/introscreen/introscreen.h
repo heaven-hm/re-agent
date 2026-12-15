@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void IntroScreen_Create(int32_t arg1,uint32_t *arg2);
-void IntroScreen_Delete(int32_t arg1);
-void IntroScreen_Init(void);
-uint32_t IntroScreen_LoadSubtitles(uint32_t arg1,uint32_t arg2);
-void IntroScreen_New(uint32_t arg1,int32_t arg2,uint8_t arg3);
-void IntroScreen_Run(int32_t arg1);
-void IntroScreen_Shutdown(void);
+uint32_t IntroScreen_Create();
+uint32_t IntroScreen_Delete();
+uint32_t IntroScreen_Init();
+uint32_t IntroScreen_LoadSubtitles();
+uint32_t IntroScreen_New();
+uint32_t IntroScreen_Run();
+uint32_t IntroScreen_Shutdown();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Run
  * Module    : ambientarea
- * Signature : void AmbientArea_Run(int32_t arg1)
+ * Signature : uint32_t AmbientArea_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.818, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ambientarea.h"
 
-void AmbientArea_Run(int32_t arg1)
+uint32_t AmbientArea_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   double dVal2;
   double dVal3;
   double dVal4;
@@ -27,10 +27,10 @@ void AmbientArea_Run(int32_t arg1)
   char cVal8;
   int32_t iVal9;
   int32_t iVal10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr11;
   uint32_t uVal12;
   uint32_t uVal13;
-  uint32_t *uPtr14;
+  uint32_t * uPtr14;
   long double fVal15;
   int32_t local_28;
 
@@ -66,7 +66,7 @@ label_0044c3bb:
   }
   else {
     fVal15 = (long double)VarString_EvalReal(arg1 + 0x1bc,arg1);
-    igi_subpiece8((const void *)&(local_28), 0) = (char)(int64_t)ROUND(fVal15);
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(local_28))){(const void *)&(local_28)}), 0, (char)(int64_t)ROUND(fVal15));
     if ((char)local_28 != '\0') goto label_0044c3bb;
 label_0044c4cf:
     dVal2 = *(double *)(arg1 + 0x78) - 0.05;

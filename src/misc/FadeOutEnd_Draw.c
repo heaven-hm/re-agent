@@ -3,7 +3,7 @@
  *
  * Name      : FadeOutEnd_Draw
  * Module    : misc
- * Signature : void FadeOutEnd_Draw(void)
+ * Signature : uint32_t FadeOutEnd_Draw(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void FadeOutEnd_Draw(void)
+uint32_t FadeOutEnd_Draw(void)
 {
   int32_t iVal1;
   int32_t iVal2;

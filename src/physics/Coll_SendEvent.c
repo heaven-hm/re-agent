@@ -3,7 +3,7 @@
  *
  * Name      : Coll_SendEvent
  * Module    : physics
- * Signature : void Coll_SendEvent(int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4,uint32_t arg5, int32_t arg6)
+ * Signature : uint32_t Coll_SendEvent(int32_t arg1, uint32_t arg2, uint32_t arg3, double *arg4, uint32_t arg5, int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-void Coll_SendEvent(int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4,uint32_t arg5, int32_t arg6)
+uint32_t Coll_SendEvent(int32_t arg1, uint32_t arg2, uint32_t arg3, double *arg4, uint32_t arg5, int32_t arg6)
 {
   double dVal1;
   float fVal2;
@@ -27,13 +27,13 @@ void Coll_SendEvent(int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4,uint32
   int32_t iVal8;
   int32_t iVal9;
   uint32_t uVal10;
-  double *dPtr11;
+  double * dPtr11;
   uint32_t uVal12;
-  uint32_t *uPtr13;
+  uint32_t * uPtr13;
   uint32_t uVal14;
   uint32_t uVal15;
-  double *dPtr16;
-  uint32_t *local_60;
+  double * dPtr16;
+  uint32_t * local_60;
   int32_t local_5c;
   uint32_t local_54;
   uint64_t local_4c;
@@ -54,15 +54,15 @@ void Coll_SendEvent(int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4,uint32
   dPtr16 = &local_20;
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr16 = *(uint32_t *)dPtr11;
-    dPtr11 = (double *)((int32_t)dPtr11 + 4);
-    dPtr16 = (double *)((int32_t)dPtr16 + 4);
+    dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
+    dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
   }
-  igi_subpiece32((const void *)&(local_4c), 0) = (int32_t)(int64_t)ROUND(dVal1);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_4c))){(const void *)&(local_4c)}), 0, (int32_t)(int64_t)ROUND(dVal1));
   iVal5 = (int32_t)local_4c;
   iVal8 = *(int32_t *)(arg1 + 0xde0);
-  igi_subpiece32((const void *)&(local_4c), 0) = (int32_t)(int64_t)ROUND(arg4[1]);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_4c))){(const void *)&(local_4c)}), 0, (int32_t)(int64_t)ROUND(arg4[1]));
   uVal10 = (int32_t)local_4c + *(int32_t *)(arg1 + 0xde4);
-  igi_subpiece32((const void *)&(local_4c), 0) = (int32_t)(int64_t)ROUND(arg4[2]);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_4c))){(const void *)&(local_4c)}), 0, (int32_t)(int64_t)ROUND(arg4[2]));
   uVal12 = (int32_t)local_4c + *(int32_t *)(arg1 + 0xde8);
   local_60 = *(uint32_t **)(arg1 + 0x28 + arg6 * 4);
   local_5c = *(int32_t *)(arg1 + 0xd0 + arg6 * 4);
@@ -71,7 +71,7 @@ void Coll_SendEvent(int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4,uint32
   for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
     *(uint32_t *)dPtr11 = *uPtr13;
     uPtr13 = uPtr13 + 1;
-    dPtr11 = (double *)((int32_t)dPtr11 + 4);
+    dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
   }
   while( true ) {
     uVal6 = local_60[0xf];

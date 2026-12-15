@@ -3,7 +3,7 @@
  *
  * Name      : Sound_InitDirectSound
  * Module    : sound
- * Signature : void Sound_InitDirectSound(void)
+ * Signature : uint32_t Sound_InitDirectSound(void)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "sound.h"
 
-void Sound_InitDirectSound(void)
+uint32_t Sound_InitDirectSound(void)
 {
   int64_t lVal1;
   long double fVal2;
   uint16_t uVal3;
   uint16_t uVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr9;
   uint16_t stackU_ec;
   int16_t stackS_ea;
   uint16_t stackU_e8;
   uint16_t stackU_e6;
-  int32_t *piStack_e4;
+  int32_t * piStack_e4;
   uint32_t stackU_e0;
-  int32_t *piStack_dc;
+  int32_t * piStack_dc;
   uint32_t stackU_d8;
   uint32_t stackU_d4;
   uint32_t stackU_d0;
-  uint32_t *stackUPtr_cc;
-  uint8_t *stackUPtr_c8;
+  uint32_t * stackUPtr_cc;
+  uint8_t * stackUPtr_c8;
   int32_t local_b8;
   uint32_t stackArr_a4 [4];
   uint32_t stackU_94;
@@ -55,12 +55,12 @@ void Sound_InitDirectSound(void)
   do {
     fVal2 = (long double)log2((long double)local_b8 * (long double)0.0001);
     lVal1 = (int64_t)ROUND((long double)0.6931471805599453 * fVal2 * (long double)1442.6950408888495);
-    igi_subpiece32((const void *)&(local_8c), 0) = (int32_t)lVal1;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_8c))){(const void *)&(local_8c)}), 0, (int32_t)lVal1);
     if ((int32_t)local_8c < -10000) {
-      igi_subpiece32((const void *)&(local_8c), 0) = -10000;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_8c))){(const void *)&(local_8c)}), 0, -10000);
     }
     else if (0 < (int32_t)local_8c) {
-      igi_subpiece32((const void *)&(local_8c), 0) = 0;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_8c))){(const void *)&(local_8c)}), 0, 0);
     }
     *ptrVal6 = (int32_t)local_8c;
     ptrVal6 = ptrVal6 + -1;

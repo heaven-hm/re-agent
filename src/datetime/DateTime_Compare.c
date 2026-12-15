@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Compare
  * Module    : datetime
- * Signature : int32_t DateTime_Compare(uint32_t arg1,uint32_t arg2)
+ * Signature : int32_t DateTime_Compare(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "datetime.h"
 
-int32_t DateTime_Compare(uint32_t arg1,uint32_t arg2)
+int32_t DateTime_Compare(uint32_t arg1, uint32_t arg2)
 {
   uint8_t bVal1;
-  uint8_t *bPtr2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr2;
+  uint8_t * bPtr3;
   bool bVal4;
   uint8_t local_200 [256];
   uint8_t local_100 [256];

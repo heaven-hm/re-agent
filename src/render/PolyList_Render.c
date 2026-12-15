@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_Render
  * Module    : render
- * Signature : void PolyList_Render(int32_t arg1)
+ * Signature : uint32_t PolyList_Render(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void PolyList_Render(int32_t arg1)
+uint32_t PolyList_Render(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
 
   if (*(int32_t *)(arg1 + 0x9c) != 0) {
-    ptrVal1 = (int32_t *)SortRender_Add(PolyList_DrawItem,4,
+    ptrVal1 = (int32_t *)(uintptr_t)(int64_t)(SortRender_Add(PolyList_DrawItem,4,
                                    (float)((long double)globalData_00bcaaf8 *
                                            ((long double)*(double *)(arg1 + 0x20) -
                                            (long double)_globalData_00bcab08) +
@@ -29,7 +29,7 @@ void PolyList_Render(int32_t arg1)
                                           (long double)_globalData_00bcab10) +
                                           (long double)globalData_00bcab00 *
                                           ((long double)*(double *)(arg1 + 0x30) -
-                                          (long double)_globalData_00bcab18)));
+                                          (long double)_globalData_00bcab18))));
     *ptrVal1 = arg1;
   }
   return;

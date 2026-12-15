@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_EnterStand
  * Module    : ai
- * Signature : void AICombat_EnterStand(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t AICombat_EnterStand(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AICombat_EnterStand(int32_t arg1,int32_t arg2)
+uint32_t AICombat_EnterStand(int32_t arg1, int32_t arg2)
 {
   *(CodePointer **)(arg2 + 0x18) = AICombat_Stand;
   *(CodePointer **)(arg2 + 0x1c) = AICombat_EnterStand;
-  *(uint32_t *)(arg1 + 0x3e50) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e50)) = 0;
   return;
 }

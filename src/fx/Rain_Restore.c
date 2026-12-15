@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Restore
  * Module    : fx
- * Signature : void Rain_Restore(void)
+ * Signature : uint32_t Rain_Restore(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-void Rain_Restore(void)
+uint32_t Rain_Restore(void)
 {
   int32_t iVal1;
   uint8_t stackArr_e [14];
 
   if (globalData_006e5bd0 != 0) {
     iVal1 = globalData_006e5bd0 + 0x56cc;
-    (**(CodePointer **)(**(int32_t **)(globalData_006e5bd0 + 0x56cc) + 8))(*(int32_t **)(globalData_006e5bd0 + 0x56cc));
+    (**(CodePointer **)(uintptr_t)(int64_t)((**(int32_t **)(globalData_006e5bd0 + 0x56cc) + 8)))(*(int32_t **)(uintptr_t)(int64_t)((globalData_006e5bd0 + 0x56cc)));
     (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,stackArr_e + -6,iVal1,0);
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSortedFaceGroup_Spline
  * Module    : d3d
- * Signature : void Direct3DRender_DrawSortedFaceGroup_Spline(double *arg1)
+ * Signature : uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_DrawSortedFaceGroup_Spline(double *arg1)
+uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double *arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
   int32_t iVal3;
   float stackF_114;
   float stackF_110;
-  int32_t *piStack_10c;
+  int32_t * piStack_10c;
   float afStack_108 [2];
-  int32_t *piStack_100;
+  int32_t * piStack_100;
   uint32_t stackU_fc;
   float stackF_f8;
-  int32_t *piStack_f4;
-  double *stackDPtr_f0;
+  int32_t * piStack_f4;
+  double * stackDPtr_f0;
   uint32_t stackU_ec;
-  int32_t *piStack_e8;
+  int32_t * piStack_e8;
   uint32_t stackU_e4;
   uint32_t stackU_e0;
-  int32_t *piStack_dc;
+  int32_t * piStack_dc;
   uint32_t stackU_d8;
   uint32_t stackU_d4;
-  int32_t *piStack_d0;
+  int32_t * piStack_d0;
   uint32_t stackU_cc;
   uint32_t stackU_c8;
-  int32_t *piStack_c4;
+  int32_t * piStack_c4;
   uint32_t stackU_c0;
   uint32_t stackU_bc;
-  int32_t *piStack_b8;
+  int32_t * piStack_b8;
   uint32_t stackU_b4;
   uint32_t stackU_b0;
   uint32_t stackU_ac;
-  int32_t *piStack_a8;
+  int32_t * piStack_a8;
   double stackD_a4;
 
   uPtr1 = *(uint32_t **)(arg1 + 4);
-  iVal2 = *(int32_t *)((int32_t)arg1 + 0x24);
+  iVal2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x24));
   if (*(int32_t *)(globalData_00bcade8 + 4) != globalData_007205b0) {
     *(int32_t *)(globalData_00bcade8 + 4) = globalData_007205b0;
     stackD_a4 = 2.39009839117501e-317;
@@ -99,11 +99,10 @@ void Direct3DRender_DrawSortedFaceGroup_Spline(double *arg1)
     piStack_dc = globalData_005ca114;
     stackU_e0 = 0x49d235;
     (**(CodePointer **)(*globalData_005ca114 + 0x50))();
-    stackD_a4 = (double)(*(float *)(*(int32_t *)(*(int32_t *)(*(int32_t *)((int32_t)arg1 + 0x1c) + 0xc) + 0xc) +
-                                   0x30) + (float)*arg1);
+    stackD_a4 = (double)(*(float *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)((int32_t)arg1 + 0x1c) + 0xc) + 0xc) +
+                                   0x30)) + (float)*arg1);
     stackDPtr_f0 = &stackD_a4;
-    stackU_ec = *(uint32_t *)
-                 (*(int32_t *)(*(int32_t *)(*(int32_t *)((int32_t)arg1 + 0x1c) + 0xc) + 0xc) + 0x3c);
+    stackU_ec = *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)((int32_t)arg1 + 0x1c) + 0xc) + 0xc) + 0x3c));
     piStack_f4 = (int32_t *)0x49d27b;
     Fog_SetRange();
   }
@@ -161,7 +160,7 @@ void Direct3DRender_DrawSortedFaceGroup_Spline(double *arg1)
   stackF_114 = (float)((long double)globalData_00bcabec * ((long double)*arg1 - (long double)_globalData_00bcab08));
   stackU_e4 = 0;
   stackF_110 = globalData_00bcabec * (float)((long double)arg1[1] - (long double)_globalData_00bcab10);
-  piStack_10c = (int32_t *)(globalData_00bcabec * (float)((long double)arg1[2] - (long double)_globalData_00bcab18));
+  piStack_10c = (int32_t *)(uintptr_t)(int64_t)((globalData_00bcabec * (float)((long double)arg1[2] - (long double)_globalData_00bcab18)));
   afStack_108[0] = globalData_00bcabec;
   afStack_108[1] = 0.0;
   piStack_100 = (int32_t *)0x0;
@@ -185,9 +184,8 @@ void Direct3DRender_DrawSortedFaceGroup_Spline(double *arg1)
   }
   (**(CodePointer **)(*globalData_005ca114 + 0x8c))
             (globalData_005ca114,0,
-             *(uint32_t *)
-              (*(int32_t *)(*(int32_t *)(*(int32_t *)((int32_t)arg1 + 0x1c) + 0x10) +
-                       (uint32_t)*(uint16_t *)(iVal2 + 0x10) * 4) + 0x20));
+             *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)((int32_t)arg1 + 0x1c) + 0x10) +
+                       (uint32_t)*(uint16_t *)(iVal2 + 0x10) * 4) + 0x20)));
   (**(CodePointer **)(*globalData_005ca114 + 0x80))
             (globalData_005ca114,*uPtr1,globalData_00bcad90,(uint32_t)*(uint16_t *)(iVal2 + 0x12) + iVal3,
              *(uint16_t *)(iVal2 + 0x14),iVal2 + 0x1c,*(uint16_t *)(iVal2 + 0xc),0);

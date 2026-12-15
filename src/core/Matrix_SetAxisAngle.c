@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetAxisAngle
  * Module    : core
- * Signature : void Matrix_SetAxisAngle(float *arg1,float *arg2,float arg3)
+ * Signature : uint32_t Matrix_SetAxisAngle(float *arg1, float *arg2, double arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Matrix_SetAxisAngle(float *arg1,float *arg2,float arg3)
+uint32_t Matrix_SetAxisAngle(float *arg1, float *arg2, double arg3)
 {
   float fVal1;
   float fVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_Shutdown
  * Module    : render
- * Signature : void Mesh3D_Shutdown(void)
+ * Signature : uint32_t Mesh3D_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Mesh3D_Shutdown(void)
+uint32_t Mesh3D_Shutdown(void)
 {
   RenderMode_DeleteMethod(globalData_00b817a0);
   RenderMode_DeleteMethod(globalData_00b8170c);

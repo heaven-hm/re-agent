@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_Open
  * Module    : weapon
- * Signature : void WeaponType_Open(uint32_t *arg1)
+ * Signature : uint32_t WeaponType_Open(uint32_t *arg1)
  * Evidence  : CFG gate CANDIDATE, structural score 1.0, confidence 3/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void WeaponType_Open(uint32_t *arg1)
+uint32_t WeaponType_Open(uint32_t *arg1)
 {
   int32_t iVal1;
   uint8_t stackArr_100 [256];

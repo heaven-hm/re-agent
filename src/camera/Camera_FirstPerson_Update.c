@@ -3,7 +3,7 @@
  *
  * Name      : Camera_FirstPerson_Update
  * Module    : camera
- * Signature : void Camera_FirstPerson_Update(int32_t arg1)
+ * Signature : uint32_t Camera_FirstPerson_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "camera.h"
 
-void Camera_FirstPerson_Update(int32_t arg1)
+uint32_t Camera_FirstPerson_Update(int32_t arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  float *fPtr3;
-  uint32_t *uPtr4;
-  float *fPtr5;
+  uint32_t * uPtr2;
+  float * fPtr3;
+  uint32_t * uPtr4;
+  float * fPtr5;
   float local_94 [4];
   float local_84;
   float local_80;

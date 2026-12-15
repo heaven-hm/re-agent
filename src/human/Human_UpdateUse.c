@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdateUse
  * Module    : human
- * Signature : void Human_UpdateUse(int32_t arg1)
+ * Signature : uint32_t Human_UpdateUse(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "human.h"
 
-void Human_UpdateUse(int32_t arg1)
+uint32_t Human_UpdateUse(int32_t arg1)
 {
   uint16_t uVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
   uint32_t uVal3;
   char cVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   int32_t iVal6;
   uint32_t uVal7;
   int32_t iVal8;
   int32_t iVal9;
-  uint32_t *uPtr10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr10;
+  uint32_t * uPtr11;
   int32_t local_d8 [2];
   uint8_t local_d0 [24];
   uint8_t local_b8 [40];

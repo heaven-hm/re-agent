@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_AttachPosition
  * Module    : editcamera
- * Signature : void EditCamera_AttachPosition (double *arg1,float *arg2,double *arg3,float *arg4,uint32_t arg5)
+ * Signature : uint32_t EditCamera_AttachPosition(double *arg1, float *arg2, double *arg3, float *arg4, uint32_t arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editcamera.h"
 
-void EditCamera_AttachPosition (double *arg1,float *arg2,double *arg3,float *arg4,uint32_t arg5)
+uint32_t EditCamera_AttachPosition(double *arg1, float *arg2, double *arg3, float *arg4, uint32_t arg5)
 {
   float fVal1;
   float fVal2;
@@ -25,10 +25,10 @@ void EditCamera_AttachPosition (double *arg1,float *arg2,double *arg3,float *arg
   float fVal6;
   double dVal7;
   int32_t iVal8;
-  double *dPtr9;
-  float *fPtr10;
-  double *dPtr11;
-  float *fPtr12;
+  double * dPtr9;
+  float * fPtr10;
+  double * dPtr11;
+  float * fPtr12;
   double stackD_b0;
   uint64_t stackU_a8;
   uint64_t stackU_a0;
@@ -75,8 +75,8 @@ void EditCamera_AttachPosition (double *arg1,float *arg2,double *arg3,float *arg
     dPtr11 = arg1;
     for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
       *(uint32_t *)dPtr11 = *(uint32_t *)dPtr9;
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
-      dPtr11 = (double *)((int32_t)dPtr11 + 4);
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+      dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
     }
     stackD_b0 = (double)(stackF_34 * (float)arg1[2] +
                         stackF_3c * (float)*arg1 + stackF_38 * (float)arg1[1]);
@@ -88,8 +88,8 @@ void EditCamera_AttachPosition (double *arg1,float *arg2,double *arg3,float *arg
     dPtr11 = arg1;
     for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
       *(uint32_t *)dPtr11 = *(uint32_t *)dPtr9;
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
-      dPtr11 = (double *)((int32_t)dPtr11 + 4);
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+      dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
     }
     *arg1 = local_60 + *arg1;
     arg1[1] = stackD_58 + arg1[1];

@@ -50,7 +50,7 @@ uint32_t Unresolved_004A9FC1(uint32_t arg1)
   }
   else {
     uVal2 = arg1 >> 0x10;
-    igi_subpiece16((const void *)&(arg1), 0) = ((uint16_t)(((uint64_t)((char)uVal1) << 8) | ((uint64_t)((char)(uVal1 >> 8)) & 0xFFULL)));
+    igi_store_subpiece16((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 0, ((uint16_t)(((uint64_t)((char)uVal1) << 8) | ((uint64_t)((char)(uVal1 >> 8)) & 0xFFULL))));
     arg1 = ((uint32_t)(((uint64_t)((int16_t)uVal2) << 16) | ((uint64_t)((uint16_t)arg1) & 0xFFFFULL))) & 0xff00ffff;
     uVal3 = 2;
   }

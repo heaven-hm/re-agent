@@ -17,26 +17,26 @@
 
 uint32_t Expr_Precedence(uint32_t arg1)
 {
-  switch(arg1) {
-  case 1:
-  case 2:
+  switch(igi_float_bits(arg1)) {
+  case 1065353216u:
+  case 1073741824u:
     return 4;
-  case 3:
-  case 4:
+  case 1077936128u:
+  case 1082130432u:
   case 0xd:
   case 0x14:
     return 2;
-  case 5:
-  case 6:
+  case 1084227584u:
+  case 1086324736u:
     return 3;
   default:
     Error_Show(string_Script_Internal_Error_Unknown_o_005475f8,arg1);
     break;
-  case 8:
+  case 1090519040u:
     return 10;
-  case 9:
+  case 1091567616u:
     return 9;
-  case 10:
+  case 1092616192u:
     return 8;
   case 0xb:
   case 0xc:

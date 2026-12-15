@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_Delete
  * Module    : handicamfilter
- * Signature : void HandiCamFilter_Delete(int32_t arg1)
+ * Signature : uint32_t HandiCamFilter_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "handicamfilter.h"
 
-void HandiCamFilter_Delete(int32_t arg1)
+uint32_t HandiCamFilter_Delete(int32_t arg1)
 {
   Sprite_Free(arg1 + 0x34);
   Sprite_Delete(*(uint32_t *)(arg1 + 0x30));

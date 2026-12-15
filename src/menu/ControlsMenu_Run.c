@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Run
  * Module    : menu
- * Signature : void ControlsMenu_Run(int32_t arg1)
+ * Signature : uint32_t ControlsMenu_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.933, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Run(int32_t arg1)
+uint32_t ControlsMenu_Run(int32_t arg1)
 {
   bool bVal1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   int32_t iVal6;
   int32_t iVal7;
   uint32_t stackU_28;

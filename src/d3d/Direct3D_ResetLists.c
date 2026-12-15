@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_ResetLists
  * Module    : d3d
- * Signature : void Direct3D_ResetLists(void)
+ * Signature : uint32_t Direct3D_ResetLists(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-void Direct3D_ResetLists(void)
+uint32_t Direct3D_ResetLists(void)
 {
   *(uint32_t *)(globalData_00bcade8 + 4) = 0xffffffff;
   *(uint32_t *)(globalData_00bcad7c + 4) = 0xffffffff;

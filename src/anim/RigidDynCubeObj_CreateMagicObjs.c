@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_CreateMagicObjs
  * Module    : anim
- * Signature : void RigidDynCubeObj_CreateMagicObjs(uint32_t arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t RigidDynCubeObj_CreateMagicObjs(uint32_t arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_CreateMagicObjs(uint32_t arg1,int32_t arg2,uint32_t arg3)
+uint32_t RigidDynCubeObj_CreateMagicObjs(uint32_t arg1, int32_t arg2, uint32_t arg3)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   uint8_t bVal4;
-  uint8_t *bPtr5;
-  uint8_t *bPtr6;
+  uint8_t * bPtr5;
+  uint8_t * bPtr6;
   uint32_t uVal7;
   int32_t iVal8;
-  double *dPtr9;
-  float *fPtr10;
-  uint8_t *bPtr11;
-  double *dPtr12;
-  float *fPtr13;
-  uint8_t *bPtr14;
+  double * dPtr9;
+  float * fPtr10;
+  uint8_t * bPtr11;
+  double * dPtr12;
+  float * fPtr13;
+  uint8_t * bPtr14;
   bool bVal15;
   int32_t local_21c;
   float local_218 [4];
@@ -59,14 +59,14 @@ void RigidDynCubeObj_CreateMagicObjs(uint32_t arg1,int32_t arg2,uint32_t arg3)
   float local_184;
   float local_180;
   int32_t local_178;
-  uint8_t *local_174;
+  uint8_t * local_174;
   float local_170;
   float local_16c;
   float local_168;
   float local_148;
   float local_144;
   int32_t local_13c;
-  uint8_t *local_138;
+  uint8_t * local_138;
   uint32_t local_134;
   double local_130;
   double local_128;
@@ -91,7 +91,7 @@ void RigidDynCubeObj_CreateMagicObjs(uint32_t arg1,int32_t arg2,uint32_t arg3)
   double local_a8;
   double local_a0;
   double local_98;
-  uint8_t *local_90;
+  uint8_t * local_90;
   uint32_t local_8c;
   uint32_t local_8;
   uint32_t local_4;
@@ -122,8 +122,8 @@ void RigidDynCubeObj_CreateMagicObjs(uint32_t arg1,int32_t arg2,uint32_t arg3)
         dPtr12 = &local_130;
         for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
           *(uint32_t *)dPtr12 = *(uint32_t *)dPtr9;
-          dPtr9 = (double *)((int32_t)dPtr9 + 4);
-          dPtr12 = (double *)((int32_t)dPtr12 + 4);
+          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+          dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
         }
         local_130 = local_a8 + *(double *)(arg2 + 0x20);
         local_128 = local_128 + *(double *)(arg2 + 0x28);

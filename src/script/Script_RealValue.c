@@ -3,7 +3,7 @@
  *
  * Name      : Script_RealValue
  * Module    : script
- * Signature : void Script_RealValue(uint32_t *arg1,double *arg2)
+ * Signature : uint32_t Script_RealValue(uint32_t *arg1, double *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "script.h"
 
-void Script_RealValue(uint32_t *arg1,double *arg2)
+uint32_t Script_RealValue(uint32_t *arg1, double *arg2)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   uint32_t stackU_20;
   uint32_t stackArr_18 [4];
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   stackU_20 = (uint32_t)(int64_t)ROUND(*arg2);
-  stackArr_18[3] = *(uint32_t *)((int32_t)arg2 + 4);
+  stackArr_18[3] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 4));
   stackArr_18[0] = stackU_20;
   stackArr_18[2] = *(uint32_t *)arg2;
   stackUPtr_8 = &globalData_00567c74;

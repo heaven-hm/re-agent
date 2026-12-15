@@ -3,7 +3,7 @@
  *
  * Name      : Mat33_ToEulerAngles
  * Module    : misc
- * Signature : void Mat33_ToEulerAngles(float *arg1,float *arg2,float *arg3,float *arg4)
+ * Signature : uint32_t Mat33_ToEulerAngles(float *arg1, float *arg2, float *arg3, float *arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Mat33_ToEulerAngles(float *arg1,float *arg2,float *arg3,float *arg4)
+uint32_t Mat33_ToEulerAngles(float *arg1, float *arg2, float *arg3, float *arg4)
 {
   long double fVal1;
   long double fVal2;

@@ -17,13 +17,13 @@
 
 uint32_t * LoadingScreen_Show(uint32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  int32_t *ptrVal6;
-  char *cPtr7;
+  uint32_t * uPtr5;
+  int32_t * ptrVal6;
+  char * cPtr7;
   int32_t local_34;
   uint32_t local_30;
   uint32_t local_2c;

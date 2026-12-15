@@ -3,7 +3,7 @@
  *
  * Name      : Rain_DrawCell
  * Module    : fx
- * Signature : void Rain_DrawCell(int32_t *arg1)
+ * Signature : uint32_t Rain_DrawCell(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "fx.h"
 
-void Rain_DrawCell(int32_t *arg1)
+uint32_t Rain_DrawCell(int32_t *arg1)
 {
   double dVal1;
-  double *dPtr2;
+  double * dPtr2;
   int32_t iVal3;
   long double fVal4;
-  float *fPtr5;
+  float * fPtr5;
   uint32_t uVal6;
   uint32_t uVal7;
   float fVal8;
   long double fVal9;
   int32_t iVal10;
-  int32_t *inStackfffffeac;
-  float *inStackfffffeb0;
+  int32_t * inStackfffffeac;
+  float * inStackfffffeb0;
   int32_t iVal11;
   int32_t iVal12;
   uint32_t stackU_8;
@@ -110,15 +110,15 @@ void Rain_DrawCell(int32_t *arg1)
     *(float *)(iVal3 + 0x5690) = (float)((((long double)dVal1 - fVal4) + (long double)73728.0) * fVal9);
     do {
       *(float *)(iVal3 + 0x5690) = *(float *)(iVal3 + 0x5690) - globalData_00bcabec * 24576.0;
-      inStackfffffeac = (int32_t *)((float)inStackfffffeac + 24576.0);
-      if (0.0 <= (float)inStackfffffeac) {
-        if ((float)inStackfffffeac <= 24576.0) {
+      inStackfffffeac = (int32_t *)(uintptr_t)(int64_t)((igi_pointer_float(inStackfffffeac) + 24576.0));
+      if (0.0 <= igi_pointer_float(inStackfffffeac)) {
+        if (igi_pointer_float(inStackfffffeac) <= 24576.0) {
           fVal8 = 0.0;
           fPtr5 = inStackfffffeb0;
           if (0 < (int32_t)*inStackfffffeb0) {
             do {
               fPtr5 = fPtr5 + 1;
-              if (*fPtr5 <= (float)inStackfffffeac) break;
+              if (*fPtr5 <= igi_pointer_float(inStackfffffeac)) break;
               fVal8 = (float)((int32_t)fVal8 + 1);
             } while ((int32_t)fVal8 < (int32_t)*inStackfffffeb0);
             goto label_004998ac;

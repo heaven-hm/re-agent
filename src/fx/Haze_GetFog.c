@@ -3,7 +3,7 @@
  *
  * Name      : Haze_GetFog
  * Module    : fx
- * Signature : void Haze_GetFog (float *arg1,float *arg2,double *arg3,double *arg4,int32_t *arg5, int32_t arg6)
+ * Signature : uint32_t Haze_GetFog(float *arg1, float *arg2, double *arg3, double *arg4, int32_t *arg5, int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Haze_GetFog (float *arg1,float *arg2,double *arg3,double *arg4,int32_t *arg5, int32_t arg6)
+uint32_t Haze_GetFog(float *arg1, float *arg2, double *arg3, double *arg4, int32_t *arg5, int32_t arg6)
 {
   float fVal1;
   double dVal2;
@@ -24,7 +24,7 @@ void Haze_GetFog (float *arg1,float *arg2,double *arg3,double *arg4,int32_t *arg
   long double fVal5;
   float local_34;
   float local_30;
-  int32_t *local_28;
+  int32_t * local_28;
   int32_t local_24;
   float local_14;
   float local_10;

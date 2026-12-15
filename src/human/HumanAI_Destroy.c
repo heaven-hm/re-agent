@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Destroy
  * Module    : human
- * Signature : void HumanAI_Destroy(int32_t arg1)
+ * Signature : uint32_t HumanAI_Destroy(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-void HumanAI_Destroy(int32_t arg1)
+uint32_t HumanAI_Destroy(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
   int32_t iVal3;
 
-  if (*(int32_t *)(arg1 + 0x3e4c) != 0) {
-    TaskRef_Remove(*(int32_t *)(arg1 + 0x3e4c));
-    *(uint32_t *)(arg1 + 0x3e4c) = 0;
+  if (*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c)) != 0) {
+    TaskRef_Remove(*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c)));
+    *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c)) = 0;
   }
   if (*(int32_t *)(arg1 + 0x3c70) != 0) {
     Script_Free(*(int32_t *)(arg1 + 0x3c70));

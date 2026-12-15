@@ -3,7 +3,7 @@
  *
  * Name      : Display_CouldnTSetClippingWi
  * Module    : display
- * Signature : void Display_CouldnTSetClippingWi(int32_t arg1)
+ * Signature : uint32_t Display_CouldnTSetClippingWi(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "display.h"
 
-void Display_CouldnTSetClippingWi(int32_t arg1)
+uint32_t Display_CouldnTSetClippingWi(int32_t arg1)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  float *fPtr3;
+  float * fPtr3;
   float local_420 [4];
   uint32_t local_410;
   float local_40c;

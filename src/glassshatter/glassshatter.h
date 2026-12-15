@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-void GlassShatter_AddTri(float *arg1,float *arg2,float *arg3);
-void GlassShatter_Close(void);
-void GlassShatter_Delete(int32_t arg1);
-void GlassShatter_Open(void);
-void GlassShatter_PlaySound(uint32_t arg1);
-void GlassShatter_Run(int32_t arg1);
-void GlassShatter_Spawn(int32_t *arg1,float *arg2,double *arg3,float *arg4,int32_t arg5);
-void GlassShatter_SpawnFrom (int32_t *arg1,float *arg2,double *arg3,double *arg4,uint32_t arg5, float arg6);
+uint32_t GlassShatter_AddTri();
+uint32_t GlassShatter_Close();
+uint32_t GlassShatter_Delete();
+uint32_t GlassShatter_Open();
+uint32_t GlassShatter_PlaySound();
+uint32_t GlassShatter_Run();
+uint32_t GlassShatter_Spawn();
+uint32_t GlassShatter_SpawnFrom();
 
 #ifdef __cplusplus
 }

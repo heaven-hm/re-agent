@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5980
  * Module    : unknown
- * Signature : int32_t Unresolved_004A5980(char *_Str1,char *_Str2)
+ * Signature : int32_t Unresolved_004A5980(char *_Str1, char *_Str2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004A5980(char *_Str1,char *_Str2)
+int32_t Unresolved_004A5980(char *_Str1, char *_Str2)
 {
   char cVal1;
   uint32_t uVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A8B37
  * Module    : unknown
- * Signature : void Unresolved_004A8B37(void)
+ * Signature : uint32_t Unresolved_004A8B37(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A8B37(void)
+uint32_t Unresolved_004A8B37(void)
 {
   long double fVal1;
   char cVal2;
@@ -37,12 +37,12 @@ void Unresolved_004A8B37(void)
   fVal1 = (long double)0;
   *(int32_t *)(unaffEBP + -0x94) = inEDX;
   *(uint16_t *)(unaffEBP + -0xa0) =
-       (uint16_t)NAN(inST0) << 8 | (uint16_t)(inST0 < fVal1) << 9 | (uint16_t)(inST0 != fVal1) << 10 |
+       (uint16_t)igi_nan_cmp(inST0) << 8 | (uint16_t)(inST0 < fVal1) << 9 | (uint16_t)(inST0 != fVal1) << 10 |
        (uint16_t)(inST0 == fVal1) << 0xe;
   *(uint8_t *)(unaffEBP + -0x90) = 0;
   fVal1 = (long double)0;
   *(uint16_t *)(unaffEBP + -0xa0) =
-       (uint16_t)NAN(inST1) << 8 | (uint16_t)(inST1 < fVal1) << 9 | (uint16_t)(inST1 != fVal1) << 10 |
+       (uint16_t)igi_nan_cmp(inST1) << 8 | (uint16_t)(inST1 < fVal1) << 9 | (uint16_t)(inST1 != fVal1) << 10 |
        (uint16_t)(inST1 == fVal1) << 0xe;
   bVal3 = (char)(*(char *)(unaffEBP + -0x9f) << 1) >> 1;
   cVal2 = (char)(*(char *)(unaffEBP + -0x9f) << 1) >> 1;

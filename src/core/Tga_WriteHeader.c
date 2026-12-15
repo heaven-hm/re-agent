@@ -3,7 +3,7 @@
  *
  * Name      : Tga_WriteHeader
  * Module    : core
- * Signature : void Tga_WriteHeader(int32_t arg1,uint8_t *arg2,uint16_t arg3,uint16_t arg4)
+ * Signature : uint32_t Tga_WriteHeader(int32_t arg1, uint8_t *arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Tga_WriteHeader(int32_t arg1,uint8_t *arg2,uint16_t arg3,uint16_t arg4)
+uint32_t Tga_WriteHeader(int32_t arg1, uint8_t *arg2, uint32_t arg3, uint32_t arg4)
 {
   *(uint16_t *)(arg2 + 0xc) = arg3;
   *(uint16_t *)(arg2 + 0xe) = arg4;

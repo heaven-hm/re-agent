@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Update
  * Module    : object
- * Signature : void SectorObject_Update(int32_t *arg1)
+ * Signature : uint32_t SectorObject_Update(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "object.h"
 
-void SectorObject_Update(int32_t *arg1)
+uint32_t SectorObject_Update(int32_t *arg1)
 {
-  uint32_t *uPtr1;
-  int32_t *ptrVal2;
+  uint32_t * uPtr1;
+  int32_t * ptrVal2;
   int32_t iVal3;
   float fVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  float *fPtr7;
-  float *fPtr8;
-  int32_t *ptrVal9;
-  int32_t *local_7c;
-  int32_t *local_78;
-  int32_t *local_74;
+  float * fPtr7;
+  float * fPtr8;
+  int32_t * ptrVal9;
+  int32_t * local_7c;
+  int32_t * local_78;
+  int32_t * local_74;
   double local_68;
   double local_60;
   float local_58 [4];
@@ -182,7 +182,7 @@ void SectorObject_Update(int32_t *arg1)
               }
               iVal6 = globalData_00afa7e0 + -1;
               globalData_00afa7e0 = iVal6;
-              uPtr1 = (uint32_t *)(&globalData_00afa6e0)[iVal6];
+              uPtr1 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[iVal6]);
             }
           }
           if (ptrVal9 == arg1) {

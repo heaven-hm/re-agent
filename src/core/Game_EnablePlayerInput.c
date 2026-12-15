@@ -3,7 +3,7 @@
  *
  * Name      : Game_EnablePlayerInput
  * Module    : core
- * Signature : void Game_EnablePlayerInput(uint32_t *arg1)
+ * Signature : uint32_t Game_EnablePlayerInput(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-void Game_EnablePlayerInput(uint32_t *arg1)
+uint32_t Game_EnablePlayerInput(uint32_t *arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint8_t **uPtrPtr3;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr3;
+  uint8_t * stackPtrArr_18 [6];
 
   iVal2 = 0;
   do {

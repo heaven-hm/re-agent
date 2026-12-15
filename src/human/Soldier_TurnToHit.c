@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_TurnToHit
  * Module    : human
- * Signature : uint32_t Soldier_TurnToHit(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Soldier_TurnToHit(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "human.h"
 
-uint32_t Soldier_TurnToHit(int32_t arg1,uint32_t *arg2)
+uint32_t Soldier_TurnToHit(int32_t arg1, uint32_t *arg2)
 {
   char cVal1;
   int32_t iVal2;
-  double *dPtr3;
-  uint32_t *uPtr4;
+  double * dPtr3;
+  uint32_t * uPtr4;
   long double extraOutST0;
   long double extraOutST000;
   uint32_t stackArr_40 [4];
   uint32_t stackU_30;
-  double *stackDPtr_2c;
+  double * stackDPtr_2c;
   double local_18;
   double local_10;
   double local_8;
@@ -41,7 +41,7 @@ uint32_t Soldier_TurnToHit(int32_t arg1,uint32_t *arg2)
   for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
     *(uint32_t *)dPtr3 = *arg2;
     arg2 = arg2 + 1;
-    dPtr3 = (double *)((int32_t)dPtr3 + 4);
+    dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
   }
   stackU_30 = 0x45dad9;
   Vec3d_Normalize();
@@ -52,7 +52,7 @@ uint32_t Soldier_TurnToHit(int32_t arg1,uint32_t *arg2)
     uPtr4 = stackArr_40;
     for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
       *uPtr4 = *(uint32_t *)dPtr3;
-      dPtr3 = (double *)((int32_t)dPtr3 + 4);
+      dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
       uPtr4 = uPtr4 + 1;
     }
     Vec3d_YawAngle();
@@ -63,7 +63,7 @@ uint32_t Soldier_TurnToHit(int32_t arg1,uint32_t *arg2)
   uPtr4 = stackArr_40;
   for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
     *uPtr4 = *(uint32_t *)dPtr3;
-    dPtr3 = (double *)((int32_t)dPtr3 + 4);
+    dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
     uPtr4 = uPtr4 + 1;
   }
   Vec3d_YawAngle();

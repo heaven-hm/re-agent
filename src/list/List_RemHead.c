@@ -17,7 +17,7 @@
 
 int32_t * List_RemHead(int32_t *arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
 
   ptrVal1 = (int32_t *)*arg1;

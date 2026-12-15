@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_InitLods
  * Module    : virmodel
- * Signature : void VirModel_InitLods(int32_t *arg1)
+ * Signature : uint32_t VirModel_InitLods(int32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "virmodel.h"
 
-void VirModel_InitLods(int32_t *arg1)
+uint32_t VirModel_InitLods(int32_t *arg1)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  int32_t *ptrVal5;
-  uint16_t *uPtr6;
-  char *cPtr7;
+  int32_t * ptrVal5;
+  uint16_t * uPtr6;
+  char * cPtr7;
   int32_t iVal8;
-  int32_t *ptrVal9;
-  char *cPtr10;
+  int32_t * ptrVal9;
+  char * cPtr10;
   char acStackY_bc [128];
   uint32_t local_24;
   char local_20 [32];

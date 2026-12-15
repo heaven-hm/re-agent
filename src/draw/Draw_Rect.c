@@ -3,7 +3,7 @@
  *
  * Name      : Draw_Rect
  * Module    : draw
- * Signature : void Draw_Rect(float arg1,float arg2,float arg3,float arg4,float arg5,float arg6, float arg7,uint32_t arg8,uint32_t arg9)
+ * Signature : uint32_t Draw_Rect(double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, uint32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "draw.h"
 
-void Draw_Rect(float arg1,float arg2,float arg3,float arg4,float arg5,float arg6, float arg7,uint32_t arg8,uint32_t arg9)
+uint32_t Draw_Rect(double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, uint32_t arg8, uint32_t arg9)
 {
   uint32_t local_5c;
   uint32_t local_58;
   uint32_t local_54;
   uint32_t local_50;
-  float *local_4c;
+  float * local_4c;
   float local_48;
   float local_44;
   uint32_t local_40;
@@ -66,6 +66,6 @@ void Draw_Rect(float arg1,float arg2,float arg3,float arg4,float arg5,float arg6
   local_c = local_30;
   local_8 = local_2c;
   local_4 = local_28;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5c);
   return;
 }

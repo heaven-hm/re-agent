@@ -3,7 +3,7 @@
  *
  * Name      : Log_Add
  * Module    : misc
- * Signature : void Log_Add(uint32_t arg1,uint8_t arg2)
+ * Signature : uint32_t Log_Add(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Log_Add(uint32_t arg1,uint8_t arg2)
+uint32_t Log_Add(uint32_t arg1, uint32_t arg2)
 {
   uint8_t local_400 [1024];
 

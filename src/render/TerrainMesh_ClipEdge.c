@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_ClipEdge
  * Module    : render
- * Signature : void TerrainMesh_ClipEdge(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t TerrainMesh_ClipEdge(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void TerrainMesh_ClipEdge(int32_t arg1,int32_t arg2)
+uint32_t TerrainMesh_ClipEdge(int32_t arg1, int32_t arg2)
 {
   float fVal1;
   float fVal2;
@@ -33,8 +33,8 @@ void TerrainMesh_ClipEdge(int32_t arg1,int32_t arg2)
   float fVal14;
   int32_t iVal15;
   int32_t iVal16;
-  uint32_t *uPtr17;
-  double *dPtr18;
+  uint32_t * uPtr17;
+  double * dPtr18;
   long double fVal19;
   double local_50;
   double local_48;
@@ -48,14 +48,14 @@ void TerrainMesh_ClipEdge(int32_t arg1,int32_t arg2)
   for (iVal15 = 6; iVal15 != 0; iVal15 = iVal15 + -1) {
     *(uint32_t *)dPtr18 = *uPtr17;
     uPtr17 = uPtr17 + 1;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
   }
   uPtr17 = &globalData_00a7dab0 + arg2 * 6;
   dPtr18 = &local_20;
   for (iVal15 = 6; iVal15 != 0; iVal15 = iVal15 + -1) {
     *(uint32_t *)dPtr18 = *uPtr17;
     uPtr17 = uPtr17 + 1;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
   }
   dVal10 = *(double *)(&globalData_00a7da78 + arg1 * 0x10);
   iVal15 = arg1 * 0x30;

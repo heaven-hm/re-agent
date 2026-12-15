@@ -3,7 +3,7 @@
  *
  * Name      : LevelMission_Invoke6
  * Module    : core
- * Signature : void LevelMission_Invoke6(int32_t *arg1,int32_t arg2)
+ * Signature : uint32_t LevelMission_Invoke6(int32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "core.h"
 
-void LevelMission_Invoke6(int32_t *arg1,int32_t arg2)
+uint32_t LevelMission_Invoke6(int32_t *arg1, int32_t arg2)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
-  char *cPtr3;
+  char * cPtr3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   uint32_t uVal7;
   char cVal8;
-  char *cPtr9;
-  char *cPtr10;
-  char *cPtr11;
+  char * cPtr9;
+  char * cPtr10;
+  char * cPtr11;
 
   uVal6 = 0xffffffff;
   cPtr3 = (char *)*arg1;
@@ -39,7 +39,7 @@ void LevelMission_Invoke6(int32_t *arg1,int32_t arg2)
     cPtr9 = cPtr9 + 1;
   } while (cVal8 != '\0');
   cPtr9 = cPtr3 + (~uVal6 - 4);
-  cPtr10 = (char *)(arg2 + 0x7e4 + *(int16_t *)(arg2 + 0x2664) * 0x58);
+  cPtr10 = (char *)(uintptr_t)(int64_t)((arg2 + 0x7e4 + *(int16_t *)(arg2 + 0x2664) * 0x58));
   cPtr11 = (char *)(arg2 + 0x1de4 + *(int16_t *)(arg2 + 0x2668) * 0x44);
   cPtr1 = (char *)(arg2 + 0x264 + *(int16_t *)(arg2 + 0x2666) * 0x58);
   iVal4 = Unresolved_004A5980(cPtr9,&globalData_00539a48);

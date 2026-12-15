@@ -17,7 +17,7 @@
 
 int32_t * HumanAI_NewMoveItem(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
 
   ptrVal1 = globalData_0058a9c8;
   if (*globalData_0058a9c8 == 0) {

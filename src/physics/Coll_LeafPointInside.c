@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LeafPointInside
  * Module    : physics
- * Signature : uint32_t Coll_LeafPointInside (int16_t *arg1,double *arg2,double *arg3,uint8_t arg4,uint32_t *arg5, uint32_t arg6)
+ * Signature : uint32_t Coll_LeafPointInside(int16_t *arg1, double *arg2, double *arg3, uint32_t arg4, uint32_t *arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "physics.h"
 
-uint32_t Coll_LeafPointInside (int16_t *arg1,double *arg2,double *arg3,uint8_t arg4,uint32_t *arg5, uint32_t arg6)
+uint32_t Coll_LeafPointInside(int16_t *arg1, double *arg2, double *arg3, uint32_t arg4, uint32_t *arg5, uint32_t arg6)
 {
-  double *dPtr1;
+  uint32_t _local_728;
+  double * dPtr1;
   int64_t lVal2;
   double dVal3;
   double dVal4;
@@ -32,14 +33,14 @@ uint32_t Coll_LeafPointInside (int16_t *arg1,double *arg2,double *arg3,uint8_t a
   uint32_t uVal13;
   uint32_t uVal14;
   uint32_t uVal15;
-  uint32_t *uPtr16;
-  uint64_t *uPtr17;
-  double *dPtr18;
+  uint32_t * uPtr16;
+  uint64_t * uPtr17;
+  double * dPtr18;
   int32_t iVal19;
-  double *dPtr20;
+  double * dPtr20;
   int32_t local_734;
-  double *local_730;
-  uint32_t *local_72c;
+  double * local_730;
+  uint32_t * local_72c;
   float local_728;
   float stackF_724;
   float local_720;
@@ -56,7 +57,7 @@ uint32_t Coll_LeafPointInside (int16_t *arg1,double *arg2,double *arg3,uint8_t a
   float local_6d0;
   uint32_t local_6cc;
   uint32_t local_6c8;
-  uint32_t *local_6c4;
+  uint32_t * local_6c4;
   float local_6c0;
   double local_6bc;
   double local_6b4;
@@ -92,7 +93,7 @@ uint32_t Coll_LeafPointInside (int16_t *arg1,double *arg2,double *arg3,uint8_t a
     local_72c = (uint32_t *)(&globalData_00ba2058)[globalData_00ba2058 * 0xc];
     local_6d4 = *(float *)(&globalData_00ba2040 + iVal12);
     local_6f0 = (double)((uint64_t)(((uint64_t)((float)*(double *)(&globalData_00ba2050 + iVal12)) << 32) | ((uint64_t)((float)*(double *)(&globalData_00ba2048 + iVal12)) & 0xFFFFFFFFULL)));
-    igi_subpiece8((const void *)&(local_71c), 0) = (char)*(uint32_t *)(&globalData_00ba203c + iVal12) + 3;
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(local_71c))){(const void *)&(local_71c)}), 0, (char)*(uint32_t *)(&globalData_00ba203c + iVal12) + 3);
   }
   local_6d0 = 1.0;
   local_6c4 = (uint32_t *)(arg1 + 4);
@@ -146,13 +147,13 @@ uint32_t Coll_LeafPointInside (int16_t *arg1,double *arg2,double *arg3,uint8_t a
         fVal5 = fVal5 - (float)(int32_t)fVal10;
         iVal12 = ((int32_t)local_728 << ((uint8_t)local_71c & 0x1f)) + (int32_t)local_728;
         fVal6 = (float)(int32_t)local_728;
-        fVal7 = (float)(int32_t)*(char *)(iVal12 + (int32_t)fVal10 + (int32_t)local_72c);
+        fVal7 = (float)(int32_t)*(char *)(uintptr_t)(int64_t)((iVal12 + (int32_t)fVal10 + (int32_t)local_72c));
         iVal19 = ((int32_t)local_728 + 1 << ((uint8_t)local_71c & 0x1f)) + (int32_t)local_728 + 1 +
                  (int32_t)fVal10 + 1;
         fVal9 = (float)(int32_t)*(char *)(iVal19 + -1 + (int32_t)local_72c);
         iVal19 = (int32_t)*(char *)(iVal19 + (int32_t)local_72c);
         _local_728 = ((uint64_t)(((uint64_t)(stackF_724) << 32) | ((uint64_t)(iVal19) & 0xFFFFFFFFULL)));
-        fVal7 = ((float)(int32_t)*(char *)(iVal12 + (int32_t)fVal10 + 1 + (int32_t)local_72c) - fVal7) * fVal5 +
+        fVal7 = ((float)(int32_t)*(char *)(uintptr_t)(int64_t)((iVal12 + (int32_t)fVal10 + 1 + (int32_t)local_72c)) - fVal7) * fVal5 +
                 fVal7;
         local_708 = (double)(((((((float)iVal19 - fVal9) * fVal5 + fVal9) - fVal7) * (fVal8 - fVal6)
                               + fVal7) - 64.0) * 256.0 + (float)local_708);
@@ -162,7 +163,7 @@ uint32_t Coll_LeafPointInside (int16_t *arg1,double *arg2,double *arg3,uint8_t a
       for (iVal12 = 6; iVal12 != 0; iVal12 = iVal12 + -1) {
         *(uint32_t *)dPtr18 = *(uint32_t *)uPtr17;
         uPtr17 = (uint64_t *)((int32_t)uPtr17 + 4);
-        dPtr18 = (double *)((int32_t)dPtr18 + 4);
+        dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
       }
       uPtr16 = uPtr16 + 1;
       local_730 = local_730 + 3;
@@ -206,8 +207,8 @@ uint32_t Coll_LeafPointInside (int16_t *arg1,double *arg2,double *arg3,uint8_t a
         local_68c = (float)local_638;
         local_688 = (float)local_630;
         local_684 = (float)local_628;
-        igi_subpiece32((const void *)&(local_700), 0) = (float)local_668;
-        igi_subpiece32((const void *)&(local_700), 4) = (float)local_660;
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_700))){(const void *)&(local_700)}), 0, (float)local_668);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_700))){(const void *)&(local_700)}), 4, (float)local_660);
         local_6f8 = (float)local_658;
         local_680 = (float)((long double)*arg3 - (long double)*dPtr18);
         local_67c = (float)((long double)arg3[1] - (long double)*dPtr20);
@@ -236,8 +237,8 @@ uint32_t Coll_LeafPointInside (int16_t *arg1,double *arg2,double *arg3,uint8_t a
               for (iVal12 = 6; local_700 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_700), 4)) << 32) | ((uint64_t)((float)local_700) & 0xFFFFFFFFULL))),
                   iVal12 != 0; iVal12 = iVal12 + -1) {
                 *(uint32_t *)dPtr20 = *(uint32_t *)dPtr18;
-                dPtr18 = (double *)((int32_t)dPtr18 + 4);
-                dPtr20 = (double *)((int32_t)dPtr20 + 4);
+                dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+                dPtr20 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr20 + 4));
               }
             }
           }

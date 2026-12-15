@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_Close
  * Module    : ladder
- * Signature : void Ladder_Close(void)
+ * Signature : uint32_t Ladder_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ladder.h"
 
-void Ladder_Close(void)
+uint32_t Ladder_Close(void)
 {
   TaskType_Free(globalData_0057c15c);
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Str_ToUpper
  * Module    : misc
- * Signature : void Str_ToUpper(char *arg1)
+ * Signature : uint32_t Str_ToUpper(char *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Str_ToUpper(char *arg1)
+uint32_t Str_ToUpper(char *arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
 
   cVal2 = *arg1;

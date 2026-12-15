@@ -3,7 +3,7 @@
  *
  * Name      : CameraFilter_Init
  * Module    : camera
- * Signature : void CameraFilter_Init(void)
+ * Signature : uint32_t CameraFilter_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-void CameraFilter_Init(void)
+uint32_t CameraFilter_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

@@ -3,7 +3,7 @@
  *
  * Name      : Texture_LoadFile
  * Module    : render
- * Signature : void Texture_LoadFile(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Texture_LoadFile(uint32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "render.h"
 
-void Texture_LoadFile(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+uint32_t Texture_LoadFile(uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
   uint16_t uVal1;
   uint16_t uVal2;
   uint16_t uVal3;
-  char *cPtr4;
+  char * cPtr4;
   uint32_t uVal5;
   uint32_t uVal6;
   uint32_t uVal7;
-  char *cPtr8;
+  char * cPtr8;
 
   cPtr4 = (char *)Resource_Load(arg3,0);
   if (*cPtr4 != 'L') {

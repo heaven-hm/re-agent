@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_SetLightsCB
  * Module    : render
- * Signature : void PolyList_SetLightsCB(void)
+ * Signature : uint32_t PolyList_SetLightsCB(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "render.h"
 
-void PolyList_SetLightsCB(void)
+uint32_t PolyList_SetLightsCB(void)
 {
-  float *fPtr1;
+  float * fPtr1;
   int32_t iVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   uint32_t uVal5;
   uint32_t uVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   uint32_t stackArr_ac [4];
   uint32_t stackU_9c;
   uint32_t stackU_98;
@@ -42,10 +42,10 @@ void PolyList_SetLightsCB(void)
   if (0 < globalData_00b041e8) {
     do {
       afStack_68[0] = 4.2039e-45;
-      iVal2 = *(int32_t *)(globalData_00b041e4 + iVal3 * 4) * globalData_00b041f0;
-      afStack_68[1] = globalData_00bcabec * *(float *)(iVal2 + 0xc + globalData_00b041e0);
-      afStack_68[2] = globalData_00bcabec * *(float *)(iVal2 + 0x10 + globalData_00b041e0);
-      fPtr1 = (float *)(iVal2 + globalData_00b041e0);
+      iVal2 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + iVal3 * 4)) * globalData_00b041f0;
+      afStack_68[1] = globalData_00bcabec * *(float *)(uintptr_t)(int64_t)((iVal2 + 0xc + globalData_00b041e0));
+      afStack_68[2] = globalData_00bcabec * *(float *)(uintptr_t)(int64_t)((iVal2 + 0x10 + globalData_00b041e0));
+      fPtr1 = (float *)(uintptr_t)(int64_t)((iVal2 + globalData_00b041e0));
       afStack_68[3] = globalData_00bcabec * fPtr1[5];
       stackF_28 = -*fPtr1;
       stackF_24 = -fPtr1[1];

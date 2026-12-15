@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Open
  * Module    : camera
- * Signature : void Camera_Open(void)
+ * Signature : uint32_t Camera_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-void Camera_Open(void)
+uint32_t Camera_Open(void)
 {
   globalData_00548644 = QTask_UnableToAllocateEven(0);
   globalData_00a54690 = QTaskList_New(0x100);

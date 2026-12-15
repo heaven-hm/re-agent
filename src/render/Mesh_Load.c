@@ -17,13 +17,13 @@
 
 uint32_t * Mesh_Load(uint32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t uVal2;
   uint32_t uVal3;
-  float *fPtr4;
+  float * fPtr4;
   int32_t iVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   int32_t iVal8;
   uint32_t uVal9;
   uint32_t local_8;
@@ -105,7 +105,7 @@ uint32_t * Mesh_Load(uint32_t arg1)
   iVal8 = Model_GetLoadMethod();
   if ((&globalData_00a94e84)[iVal8] != 0) {
     iVal8 = Model_GetLoadMethod();
-    (*(CodePointer *)(&globalData_00a94e84)[iVal8])(&local_8);
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal8]))(&local_8);
   }
   return uPtr1;
 }

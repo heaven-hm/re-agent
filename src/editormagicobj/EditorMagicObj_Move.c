@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Move
  * Module    : editormagicobj
- * Signature : void EditorMagicObj_Move(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t EditorMagicObj_Move(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "editormagicobj.h"
 
-void EditorMagicObj_Move(int32_t arg1,int32_t arg2)
+uint32_t EditorMagicObj_Move(int32_t arg1, int32_t arg2)
 {
   float fVal1;
   float fVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  float *fPtr5;
-  float *fPtr6;
+  float * fPtr5;
+  float * fPtr6;
   int32_t stackI_7c;
   float afStack_78 [4];
   float stackF_68;

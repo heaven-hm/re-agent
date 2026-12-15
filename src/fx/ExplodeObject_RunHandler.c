@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_RunHandler
  * Module    : fx
- * Signature : void ExplodeObject_RunHandler(int32_t arg1)
+ * Signature : uint32_t ExplodeObject_RunHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void ExplodeObject_RunHandler(int32_t arg1)
+uint32_t ExplodeObject_RunHandler(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   long double fVal6;
   uint8_t stackU_8;
 
@@ -49,9 +49,9 @@ void ExplodeObject_RunHandler(int32_t arg1)
     if (cVal2 != '\0') {
       fVal6 = (long double)VarString_EvalReal(arg1 + 0x194,arg1);
       stackU_8 = (uint8_t)(int64_t)ROUND(fVal6);
-      *(uint8_t *)(arg1 + 0x1e4) = stackU_8;
+      *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = stackU_8;
     }
-    if ((*(char *)(arg1 + 0x1e4) != '\0') || (*(int32_t *)(arg1 + 500) == 0)) {
+    if ((*(char *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) != '\0') || (*(int32_t *)(arg1 + 500) == 0)) {
       ExplodeObject_Explode(arg1);
       iVal4 = VirModel_Find(arg1 + 0x180);
       if (iVal4 == 0) {

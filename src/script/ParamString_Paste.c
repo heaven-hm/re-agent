@@ -3,7 +3,7 @@
  *
  * Name      : ParamString_Paste
  * Module    : script
- * Signature : void ParamString_Paste(char *arg1,uint32_t *arg2)
+ * Signature : uint32_t ParamString_Paste(char *arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-void ParamString_Paste(char *arg1,uint32_t *arg2)
+uint32_t ParamString_Paste(char *arg1, uint32_t *arg2)
 {
   char cVal1;
   uint32_t uVal2;
   uint32_t uVal3;
-  char *cPtr4;
-  char *cPtr5;
+  char * cPtr4;
+  char * cPtr5;
 
   uVal2 = 0xffffffff;
   cPtr4 = (char *)*arg2;

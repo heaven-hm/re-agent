@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Action
  * Module    : human
- * Signature : void HumanPlayer_Action(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_Action(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayer_Action(int32_t arg1)
+uint32_t HumanPlayer_Action(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   char cVal3;
   uint32_t uVal4;
@@ -26,7 +26,7 @@ void HumanPlayer_Action(int32_t arg1)
   fPtr1 = (float *)(arg1 + 0x254);
   cVal3 = PlayerXPHit();
   if ((cVal3 == '\0') && (*(int32_t *)(arg1 + 0xde0) == 0)) {
-    *(uint32_t *)(arg1 + 0x2e8) = 0xd;
+    *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = 0xd;
     HumanDamage_GetZone(fPtr1,0xd);
     fVal2 = _globalData_0056e208;
     *(uint32_t *)(arg1 + 0xde0) = 0x2d;

@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Create
  * Module    : ai
- * Signature : int32_t CellMask_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4, float arg5)
+ * Signature : int32_t CellMask_Create(uint32_t arg1, uint32_t arg2, uint32_t arg3, double *arg4, double arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "ai.h"
 
-int32_t CellMask_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4, float arg5)
+int32_t CellMask_Create(uint32_t arg1, uint32_t arg2, uint32_t arg3, double *arg4, double arg5)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  int32_t *ptrVal3;
+  uint32_t * uPtr2;
+  int32_t * ptrVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   double local_44;
   double local_3c;
   uint32_t local_34;
@@ -31,15 +31,15 @@ int32_t CellMask_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4, 
   double local_24;
   uint32_t local_1c;
   uint32_t local_18;
-  uint32_t *local_14;
+  uint32_t * local_14;
   uint32_t local_10;
-  double *local_c;
+  double * local_c;
   float local_8;
 
   uVal5 = (int32_t)(arg1 * arg1 + ((int32_t)(arg1 * arg1) >> 0x1f & 7U)) >> 3;
   uPtr2 = (uint32_t *)Mem_Alloc(uVal5 + 0xf,4);
   uPtr2[2] = arg1;
-  ptrVal3 = (int32_t *)(*(int32_t *)(globalData_00b019e4 + globalData_00b019e8 * 4) * globalData_00b019f0 + globalData_00b019e0);
+  ptrVal3 = (int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00b019e4 + globalData_00b019e8 * 4) * globalData_00b019f0 + globalData_00b019e0));
   *(int32_t *)(globalData_00b019f4 + (int32_t)ptrVal3) = globalData_00b019e8;
   globalData_00b019e8 = globalData_00b019e8 + 1;
   *uPtr2 = ptrVal3;

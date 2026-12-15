@@ -3,7 +3,7 @@
  *
  * Name      : Keys_Uninstall
  * Module    : keys
- * Signature : void Keys_Uninstall(void)
+ * Signature : uint32_t Keys_Uninstall(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "keys.h"
 
-void Keys_Uninstall(void)
+uint32_t Keys_Uninstall(void)
 {
   AppMain_RemoveWinProcCallback(Keys_WndProc);
   globalData_005c8ba8 = 0;

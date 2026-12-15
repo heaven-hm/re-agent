@@ -3,7 +3,7 @@
  *
  * Name      : AppMain_WinProc
  * Module    : core
- * Signature : LRESULT AppMain_WinProc(HWND arg1,uint32_t arg2,WPARAM arg3,LPARAM arg4)
+ * Signature : LRESULT AppMain_WinProc(HWND arg1, uint32_t arg2, WPARAM arg3, LPARAM arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-LRESULT AppMain_WinProc(HWND arg1,uint32_t arg2,WPARAM arg3,LPARAM arg4)
+LRESULT AppMain_WinProc(HWND arg1, uint32_t arg2, WPARAM arg3, LPARAM arg4)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
   int32_t iVal4;
   LRESULT LVar5;
   HWND hWnd;

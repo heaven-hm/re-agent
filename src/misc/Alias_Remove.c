@@ -3,7 +3,7 @@
  *
  * Name      : Alias_Remove
  * Module    : misc
- * Signature : void Alias_Remove(uint8_t *arg1)
+ * Signature : uint32_t Alias_Remove(uint8_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-void Alias_Remove(uint8_t *arg1)
+uint32_t Alias_Remove(uint8_t *arg1)
 {
   uint8_t bVal1;
-  uint8_t *bPtr2;
+  uint8_t * bPtr2;
   int32_t iVal3;
   int32_t iVal4;
-  uint8_t *bPtr5;
-  uint8_t *bPtr6;
+  uint8_t * bPtr5;
+  uint8_t * bPtr6;
   bool bVal7;
 
   iVal4 = 0;

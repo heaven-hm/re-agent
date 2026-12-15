@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_DeathCameraCollide
  * Module    : human
- * Signature : void HumanCamera_DeathCameraCollide(int32_t arg1,float arg2,float arg3)
+ * Signature : uint32_t HumanCamera_DeathCameraCollide(int32_t arg1, double arg2, double arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanCamera_DeathCameraCollide(int32_t arg1,float arg2,float arg3)
+uint32_t HumanCamera_DeathCameraCollide(int32_t arg1, double arg2, double arg3)
 {
   float fVal1;
   float fVal2;
@@ -26,11 +26,11 @@ void HumanCamera_DeathCameraCollide(int32_t arg1,float arg2,float arg3)
   int32_t iVal7;
   uint32_t uVal8;
   int32_t iVal9;
-  float *fPtr10;
-  uint32_t *uPtr11;
-  double *dPtr12;
-  int32_t *ptrVal13;
-  double *dPtr14;
+  float * fPtr10;
+  uint32_t * uPtr11;
+  double * dPtr12;
+  int32_t * ptrVal13;
+  double * dPtr14;
   long double fVal15;
   long double fVal16;
   long double fVal17;
@@ -98,7 +98,7 @@ void HumanCamera_DeathCameraCollide(int32_t arg1,float arg2,float arg3)
   for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
     *(uint32_t *)dPtr12 = *uPtr11;
     uPtr11 = uPtr11 + 1;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
   }
   local_3d0 = (double)fVal1;
   local_3c8 = (double)local_434;
@@ -144,9 +144,9 @@ void HumanCamera_DeathCameraCollide(int32_t arg1,float arg2,float arg3)
     fVal1 = *(float *)(arg1 + 0xd0);
     fVal2 = *(float *)(arg1 + 0xd4);
     fVal3 = *(float *)(arg1 + 0xcc);
-    *(double *)((int32_t)local_240 + iVal9) = local_430 + local_418;
-    *(double *)((int32_t)local_240 + iVal9 + 8) = local_428 + local_410;
-    *(double *)((int32_t)local_240 + iVal9 + 0x10) =
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_240 + iVal9)) = local_430 + local_418;
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_240 + iVal9 + 8)) = local_428 + local_410;
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_240 + iVal9 + 0x10)) =
          (double)((float)local_420 + fVal3 * fVal4 + fVal2 * fVal6 + fVal1 * fVal5);
     iVal9 = iVal7;
   } while (iVal7 < 0x78);
@@ -172,9 +172,9 @@ void HumanCamera_DeathCameraCollide(int32_t arg1,float arg2,float arg3)
     fVal1 = *(float *)(arg1 + 0xd0);
     fVal2 = *(float *)(arg1 + 0xd4);
     fVal3 = *(float *)(arg1 + 0xcc);
-    *(double *)((int32_t)adStack_2b8 + iVal9) = local_418 + local_430;
-    *(double *)((int32_t)adStack_2b8 + iVal9 + 8) = local_410 + local_428;
-    *(double *)((int32_t)adStack_2b8 + iVal9 + 0x10) =
+    *(double *)(uintptr_t)(int64_t)(((int32_t)adStack_2b8 + iVal9)) = local_418 + local_430;
+    *(double *)(uintptr_t)(int64_t)(((int32_t)adStack_2b8 + iVal9 + 8)) = local_410 + local_428;
+    *(double *)(uintptr_t)(int64_t)(((int32_t)adStack_2b8 + iVal9 + 0x10)) =
          (double)(fVal3 * fVal4 + fVal2 * fVal6 + fVal1 * fVal5 + (float)local_420);
     iVal9 = iVal7;
   } while (iVal7 < 0x78);
@@ -183,20 +183,20 @@ void HumanCamera_DeathCameraCollide(int32_t arg1,float arg2,float arg3)
   for (iVal9 = 0x18; iVal9 != 0; iVal9 = iVal9 + -1) {
     *(uint32_t *)dPtr12 = *uPtr11;
     uPtr11 = uPtr11 + 1;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
   }
   dPtr12 = local_240;
   dPtr14 = local_378;
   for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
     *(uint32_t *)dPtr14 = *(uint32_t *)dPtr12;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
-    dPtr14 = (double *)((int32_t)dPtr14 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
+    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
   }
   dPtr12 = local_378;
   uPtr11 = local_360;
   for (iVal9 = 0x12; iVal9 != 0; iVal9 = iVal9 + -1) {
     *uPtr11 = *(uint32_t *)dPtr12;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
     uPtr11 = uPtr11 + 1;
   }
   uVal8 = Game_GetEvent8(&local_470,0xffffffff);
@@ -207,11 +207,11 @@ void HumanCamera_DeathCameraCollide(int32_t arg1,float arg2,float arg3)
   iVal9 = 0;
   do {
     if ((fPtr10[6] != 0.0) &&
-       ((*(double *)((int32_t)local_318 + iVal9 + 0x10) - *(double *)((int32_t)local_378 + iVal9 + 0x10)) *
+       ((*(double *)(uintptr_t)(int64_t)(((int32_t)local_318 + iVal9 + 0x10)) - *(double *)(uintptr_t)(int64_t)(((int32_t)local_378 + iVal9 + 0x10))) *
         (double)*fPtr10 +
-        (*(double *)((int32_t)local_318 + iVal9) - *(double *)((int32_t)local_378 + iVal9)) *
+        (*(double *)(uintptr_t)(int64_t)(((int32_t)local_318 + iVal9)) - *(double *)(uintptr_t)(int64_t)(((int32_t)local_378 + iVal9))) *
         (double)fPtr10[-2] +
-        (*(double *)((int32_t)local_318 + iVal9 + 8) - *(double *)((int32_t)local_378 + iVal9 + 8)) *
+        (*(double *)(uintptr_t)(int64_t)(((int32_t)local_318 + iVal9 + 8)) - *(double *)(uintptr_t)(int64_t)(((int32_t)local_378 + iVal9 + 8))) *
         (double)fPtr10[-1] < 0.0)) {
       fVal15 = (long double)*(double *)(fPtr10 + -0xe) - (long double)local_430;
       fVal16 = (long double)*(double *)(fPtr10 + -0xc) - (long double)local_428;

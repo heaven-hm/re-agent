@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetNodePos
  * Module    : graph
- * Signature : void Graph_GetNodePos(double *arg1,int32_t arg2)
+ * Signature : uint32_t Graph_GetNodePos(double *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "graph.h"
 
-void Graph_GetNodePos(double *arg1,int32_t arg2)
+uint32_t Graph_GetNodePos(double *arg1, int32_t arg2)
 {
   double dVal1;
   int32_t iVal2;
   int32_t iVal3;
-  double *dPtr4;
-  uint32_t *uPtr5;
-  double *dPtr6;
+  double * dPtr4;
+  uint32_t * uPtr5;
+  double * dPtr6;
   double local_20;
   double local_18;
   double local_10;
@@ -33,7 +33,7 @@ void Graph_GetNodePos(double *arg1,int32_t arg2)
     for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
       *(uint32_t *)dPtr4 = *uPtr5;
       uPtr5 = uPtr5 + 1;
-      dPtr4 = (double *)((int32_t)dPtr4 + 4);
+      dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
     }
     *arg1 = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x20) + *arg1;
     arg1[1] = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x28) + arg1[1];
@@ -46,7 +46,7 @@ void Graph_GetNodePos(double *arg1,int32_t arg2)
   for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
     *(uint32_t *)dPtr4 = *uPtr5;
     uPtr5 = uPtr5 + 1;
-    dPtr4 = (double *)((int32_t)dPtr4 + 4);
+    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
   }
   *arg1 = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x20) + *arg1;
   arg1[1] = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x28) + arg1[1];
@@ -65,8 +65,8 @@ void Graph_GetNodePos(double *arg1,int32_t arg2)
   dPtr6 = arg1;
   for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
     *(uint32_t *)dPtr6 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)((int32_t)dPtr4 + 4);
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
   }
   *arg1 = *(double *)(iVal3 + 0x20) + *arg1;
   arg1[1] = *(double *)(iVal3 + 0x28) + arg1[1];

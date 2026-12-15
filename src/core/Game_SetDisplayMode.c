@@ -3,7 +3,7 @@
  *
  * Name      : Game_SetDisplayMode
  * Module    : core
- * Signature : void Game_SetDisplayMode(void)
+ * Signature : uint32_t Game_SetDisplayMode(void)
  * Evidence  : CFG gate FAIL, structural score 0.6, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-void Game_SetDisplayMode(void)
+uint32_t Game_SetDisplayMode(void)
 {
   char cVal1;
   int32_t iVal2;
-  char *cPtr3;
-  char *cPtr4;
+  char * cPtr3;
+  char * cPtr4;
   int32_t iVal5;
   uint32_t uVal6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
-  char *cPtr9;
+  uint32_t * uPtr8;
+  char * cPtr9;
   uint32_t local_11c [5];
   uint8_t local_108;
   uint8_t local_106;

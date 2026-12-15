@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_SetFlags
  * Module    : qtask
- * Signature : void TaskType_SetFlags(uint32_t arg1,uint32_t arg2)
+ * Signature : uint32_t TaskType_SetFlags(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void TaskType_SetFlags(uint32_t arg1,uint32_t arg2)
+uint32_t TaskType_SetFlags(uint32_t arg1, uint32_t arg2)
 {
   *(uint32_t *)(&globalData_00af5f0c + (arg1 & 0xffff) * 0x30) = arg2 | 0x20000000;
   return;

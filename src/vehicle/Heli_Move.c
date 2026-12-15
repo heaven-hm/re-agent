@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Move
  * Module    : vehicle
- * Signature : void Heli_Move(int32_t arg1)
+ * Signature : uint32_t Heli_Move(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "vehicle.h"
 
-void Heli_Move(int32_t arg1)
+uint32_t Heli_Move(int32_t arg1)
 {
   int32_t iVal1;
   float fVal2;
   int32_t iVal3;
   float fVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   float fVal6;
   float fVal7;
   uint32_t uVal8;
   uint32_t uVal9;
   int32_t iVal10;
-  float *fPtr11;
-  uint32_t *uPtr12;
-  float *fPtr13;
+  float * fPtr11;
+  uint32_t * uPtr12;
+  float * fPtr13;
   float local_74;
   float local_70;
   int32_t local_6c;
@@ -198,7 +198,7 @@ label_00431ebd:
                     (uPtr12,&local_74);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr12 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr12 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       }
     }
   }
@@ -228,7 +228,7 @@ label_00431ebd:
                   (uPtr12,&local_74);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr12 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr12 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr12 != (uint32_t *)0x0);
   }
   return;

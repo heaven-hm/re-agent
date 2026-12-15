@@ -18,11 +18,11 @@
 uint32_t File_ParseMode(uint8_t *arg1)
 {
   uint8_t bVal1;
-  uint8_t *bPtr2;
+  uint8_t * bPtr2;
   int32_t iVal3;
   int32_t iVal4;
-  uint8_t *bPtr5;
-  uint8_t **uPtrPtr6;
+  uint8_t * bPtr5;
+  uint8_t ** uPtrPtr6;
   bool bVal7;
 
   iVal4 = 0;

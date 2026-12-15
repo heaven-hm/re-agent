@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_LoadParameters
  * Module    : menu
- * Signature : void TextBox_LoadParameters(int32_t arg1)
+ * Signature : uint32_t TextBox_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "menu.h"
 
-void TextBox_LoadParameters(int32_t arg1)
+uint32_t TextBox_LoadParameters(int32_t arg1)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   long double fVal5;
   int32_t stackI_8;
 

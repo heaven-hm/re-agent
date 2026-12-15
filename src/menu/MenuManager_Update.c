@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Update
  * Module    : menu
- * Signature : void MenuManager_Update(int32_t arg1,char *arg2)
+ * Signature : uint32_t MenuManager_Update(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void MenuManager_Update(int32_t arg1,char *arg2)
+uint32_t MenuManager_Update(int32_t arg1, char *arg2)
 {
   uint32_t uVal1;
 
@@ -30,6 +30,6 @@ void MenuManager_Update(int32_t arg1,char *arg2)
   uVal1 = MenuManager_FindSprite(arg1,string_pointer_spr_005399ec);
   Cursor_SetSprite(*(uint32_t *)(arg1 + 0x27c8),uVal1);
   uVal1 = Profile_GetLanguage();
-  *(uint32_t *)(arg1 + 0x27e4) = uVal1;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x27e4)) = uVal1;
   return;
 }

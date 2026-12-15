@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_DrawEnd
  * Module    : menu
- * Signature : void MenuWindow_DrawEnd(int32_t arg1,float arg2,float arg3,int32_t arg4)
+ * Signature : uint32_t MenuWindow_DrawEnd(int32_t arg1, double arg2, double arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "menu.h"
 
-void MenuWindow_DrawEnd(int32_t arg1,float arg2,float arg3,int32_t arg4)
+uint32_t MenuWindow_DrawEnd(int32_t arg1, double arg2, double arg3, int32_t arg4)
 {
   int32_t iVal1;
   int32_t iVal2;
   uint32_t uVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   int32_t iVal7;
-  float *fPtr8;
-  float *fPtr9;
+  float * fPtr8;
+  float * fPtr9;
   uint32_t local_c8;
   uint32_t local_c4;
   uint32_t local_c0;
   uint32_t local_bc;
-  float *local_b8;
+  float * local_b8;
   float local_b4 [7];
   uint32_t local_98 [2];
   float local_90;
@@ -97,7 +97,7 @@ void MenuWindow_DrawEnd(int32_t arg1,float arg2,float arg3,int32_t arg4)
   local_bc = 5;
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   Draw_RectA((float)iVal4,(float)iVal5,(float)iVal1,(float)iVal2,0,0,0,arg2 * arg3,0x80000,0);
   return;
 }

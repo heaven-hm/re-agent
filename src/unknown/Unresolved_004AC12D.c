@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC12D
  * Module    : unknown
- * Signature : int32_t Unresolved_004AC12D(uint32_t arg1,char *arg2,char *arg3)
+ * Signature : int32_t Unresolved_004AC12D(uint32_t arg1, char *arg2, char *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AC12D(uint32_t arg1,char *arg2,char *arg3)
+int32_t Unresolved_004AC12D(uint32_t arg1, char *arg2, char *arg3)
 {
-  int32_t *ptrVal1;
-  uint8_t *bPtr2;
+  int32_t * ptrVal1;
+  uint8_t * bPtr2;
   char cVal3;
   uint8_t bVal4;
   BOOL BVar5;
   DWORD DVar6;
   int32_t iVal7;
-  char *cPtr8;
+  char * cPtr8;
   DWORD local_10;
-  char *local_c;
+  char * local_c;
   char local_5;
 
   if (arg1 < globalData_00c32540) {

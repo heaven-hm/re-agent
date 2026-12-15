@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetPitch
  * Module    : sound
- * Signature : void Sound_SetPitch(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Sound_SetPitch(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void Sound_SetPitch(int32_t arg1,uint32_t arg2)
+uint32_t Sound_SetPitch(int32_t arg1, uint32_t arg2)
 {
   (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00548818 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
             (arg1,&arg2);

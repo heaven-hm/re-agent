@@ -3,7 +3,7 @@
  *
  * Name      : QTask_TriggerEvent
  * Module    : qtask
- * Signature : void QTask_TriggerEvent(uint16_t arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t QTask_TriggerEvent(uint32_t arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void QTask_TriggerEvent(uint16_t arg1,int32_t arg2,uint32_t arg3)
+uint32_t QTask_TriggerEvent(uint32_t arg1, int32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
-  uint16_t *uPtr2;
+  uint16_t * uPtr2;
   bool bVal3;
 
   globalData_00567c70 = globalData_00567c70 + 1;
@@ -32,7 +32,7 @@ void QTask_TriggerEvent(uint16_t arg1,int32_t arg2,uint32_t arg3)
   do {
     if (((*(char *)((int32_t)uPtr2 + 0x1d) != '\0') && (*uPtr2 == arg1)) &&
        ((&globalData_0054ff34)[iVal1 + arg2 * 0x180] == '\0')) {
-      QTask_TriggerEvent(iVal1,arg2,arg3);
+      ((uint32_t (*)())QTask_TriggerEvent)(iVal1,arg2,arg3);
     }
     uPtr2 = uPtr2 + 0x18;
     iVal1 = iVal1 + 1;

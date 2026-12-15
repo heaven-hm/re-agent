@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Use
  * Module    : mp
- * Signature : void Mp5sd_Use(int32_t arg1,float arg2)
+ * Signature : uint32_t Mp5sd_Use(int32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "mp.h"
 
-void Mp5sd_Use(int32_t arg1,float arg2)
+uint32_t Mp5sd_Use(int32_t arg1, double arg2)
 {
   float fVal1;
   float fVal2;
   int32_t iVal3;
   int32_t iVal4;
-  float *fPtr5;
+  float * fPtr5;
   bool bVal6;
   uint32_t uVal7;
   uint32_t uVal8;
   long double fVal9;
 
-  iVal3 = *(int32_t *)((int32_t)arg2 + 0x2c);
+  iVal3 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x2c));
   iVal4 = *(int32_t *)(iVal3 + 0x4ec);
-  fPtr5 = *(float **)(*(int32_t *)(arg1 + 0x128) + 0x6e4);
+  fPtr5 = *(float **)(uintptr_t)(int64_t)((*(int32_t *)(arg1 + 0x128) + 0x6e4));
   uVal7 = Human_GetEvent0();
   uVal8 = Gun_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uVal8 & 0xffff)])(arg1,arg2);
-  if (*(int32_t *)((int32_t)arg2 + 0x14) == 0) {
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x14)) == 0) {
     fVal9 = (long double)fptan((long double)0.7853981852531433);
-    *(float *)(iVal4 + 0x1e4) = (float)fVal9;
+    *(float *)(uintptr_t)(int64_t)((iVal4 + 0x1e4)) = (float)fVal9;
     fVal9 = (long double)fptan((long double)0.5235987901687622);
-    *(float *)(iVal4 + 0x1e8) = (float)fVal9;
+    *(float *)(uintptr_t)(int64_t)((iVal4 + 0x1e8)) = (float)fVal9;
     *(uint32_t *)(arg1 + 0x1b0) = 0;
     return;
   }
-  fVal1 = *(float *)(iVal4 + 0x1e4);
-  arg2 = *(float *)(iVal4 + 0x1e8);
+  fVal1 = *(float *)(uintptr_t)(int64_t)((iVal4 + 0x1e4));
+  arg2 = *(float *)(uintptr_t)(int64_t)((iVal4 + 0x1e8));
   bVal6 = *(float *)(iVal3 + 0x1cc) != 0.0;
   if (*(int32_t *)(arg1 + 0x1b0) == 0) {
     if ((bVal6) && (*(float *)(iVal3 + 300) == 0.0)) {
@@ -68,7 +68,7 @@ void Mp5sd_Use(int32_t arg1,float arg2)
   }
   arg2 = (float)fVal9;
 label_00473c2d:
-  *(float *)(iVal4 + 0x1e4) = fVal1;
-  *(float *)(iVal4 + 0x1e8) = arg2;
+  *(float *)(uintptr_t)(int64_t)((iVal4 + 0x1e4)) = fVal1;
+  *(float *)(uintptr_t)(int64_t)((iVal4 + 0x1e8)) = arg2;
   return;
 }

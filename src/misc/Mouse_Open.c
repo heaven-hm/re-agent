@@ -3,7 +3,7 @@
  *
  * Name      : Mouse_Open
  * Module    : misc
- * Signature : void Mouse_Open(void)
+ * Signature : uint32_t Mouse_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Mouse_Open(void)
+uint32_t Mouse_Open(void)
 {
   uint32_t uVal1;
   int32_t iVal2;
@@ -30,7 +30,7 @@ void Mouse_Open(void)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal2 = (**(CodePointer **)(*globalData_005c8e14 + 0x24))
+  iVal2 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e14 + 0x24)))
                     (globalData_005c8e14,&globalData_00534910,&globalData_005349b0,&globalData_005c8e1c,0);
   if (iVal2 != 0) {
     Error_Show(string_Could_not_create_DirectInput_dev_005421c4);
@@ -38,7 +38,7 @@ void Mouse_Open(void)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal2 = (**(CodePointer **)(*globalData_005c8e1c + 0x2c))(globalData_005c8e1c,&globalData_005348b0);
+  iVal2 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e1c + 0x2c)))(globalData_005c8e1c,&globalData_005348b0);
   if (iVal2 != 0) {
     Error_Show(string_Could_not_set_data_format_for_mo_0054219c);
     do {

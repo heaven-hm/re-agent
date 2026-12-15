@@ -3,7 +3,7 @@
  *
  * Name      : QTask_UnableToAllocateEven
  * Module    : qtask
- * Signature : void QTask_UnableToAllocateEven(uint16_t arg1)
+ * Signature : uint32_t QTask_UnableToAllocateEven(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void QTask_UnableToAllocateEven(uint16_t arg1)
+uint32_t QTask_UnableToAllocateEven(uint32_t arg1)
 {
   int32_t iVal1;
-  char *cPtr2;
+  char * cPtr2;
 
   iVal1 = 0x20;
   cPtr2 = &globalData_0054f9f2;

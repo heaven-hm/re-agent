@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_FreeEvents
  * Module    : weapon
- * Signature : void Weapon_FreeEvents(void)
+ * Signature : uint32_t Weapon_FreeEvents(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void Weapon_FreeEvents(void)
+uint32_t Weapon_FreeEvents(void)
 {
   TaskEvent_Free(globalData_00a76c02);
   TaskEvent_Free(globalData_00a76c03);

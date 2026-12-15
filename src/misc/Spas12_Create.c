@@ -3,7 +3,7 @@
  *
  * Name      : Spas12_Create
  * Module    : misc
- * Signature : void Spas12_Create(int32_t arg1)
+ * Signature : uint32_t Spas12_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Spas12_Create(int32_t arg1)
+uint32_t Spas12_Create(int32_t arg1)
 {
   uint32_t uVal1;
 

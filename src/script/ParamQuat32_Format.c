@@ -3,7 +3,7 @@
  *
  * Name      : ParamQuat32_Format
  * Module    : script
- * Signature : void ParamQuat32_Format(float *arg1,int32_t arg2)
+ * Signature : uint32_t ParamQuat32_Format(float *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void ParamQuat32_Format(float *arg1,int32_t arg2)
+uint32_t ParamQuat32_Format(float *arg1, int32_t arg2)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
   float fVal3;
   float fVal4;
@@ -27,7 +27,7 @@ void ParamQuat32_Format(float *arg1,int32_t arg2)
   float fVal8;
   float fVal9;
   float fVal10;
-  char *cPtr11;
+  char * cPtr11;
   long double fVal12;
   long double fVal13;
   long double fVal14;

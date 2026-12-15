@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_Update
  * Module    : render
- * Signature : void TerrainMesh_Update(void)
+ * Signature : uint32_t TerrainMesh_Update(void)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "render.h"
 
-void TerrainMesh_Update(void)
+uint32_t TerrainMesh_Update(void)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   int32_t iVal4;
-  float *fPtr5;
-  float *fPtr6;
+  float * fPtr5;
+  float * fPtr6;
   uint32_t local_34;
   float local_28 [4];
   float local_18;

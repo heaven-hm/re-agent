@@ -3,7 +3,7 @@
  *
  * Name      : DirectX_GetVersion
  * Module    : d3d
- * Signature : void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
+ * Signature : uint32_t DirectX_GetVersion(uint32_t *arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,26 @@
  */
 #include "d3d.h"
 
-void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
+uint32_t DirectX_GetVersion(uint32_t *arg1, uint32_t *arg2)
 {
+  uint32_t iRam00000000;
   BOOL BVar1;
   HMODULE pHVar2;
   FARPROC pFVar3;
   int32_t iVal4;
   HMODULE hModule;
   HRESULT HVar5;
-  int32_t *unaffESI;
-  int32_t *unaffEDI;
-  int32_t *ptrVal6;
-  int32_t **ppiStack_168;
-  int32_t *piStack_164;
-  int32_t *piStack_160;
-  uint8_t **uPtrPtr7;
-  int32_t *ptrVal8;
-  int32_t *piStack_148;
-  int32_t *piStack_144;
-  uint8_t *stackUPtr_140;
+  int32_t * unaffESI;
+  int32_t * unaffEDI;
+  int32_t * ptrVal6;
+  int32_t ** ppiStack_168;
+  int32_t * piStack_164;
+  int32_t * piStack_160;
+  uint8_t ** uPtrPtr7;
+  int32_t * ptrVal8;
+  int32_t * piStack_148;
+  int32_t * piStack_144;
+  uint8_t * stackUPtr_140;
   int32_t local_11c [4];
   uint32_t local_10c;
   uint32_t local_104;
@@ -45,7 +46,7 @@ void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
   local_11c[1] = 0;
   local_10c = 0;
   local_104 = 0;
-  igi_subpiece32((const void *)&(local_94), 0) = 0x94;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 0, 0x94);
   BVar1 = GetVersionExA((LPOSVERSIONINFOA)local_94);
   if (BVar1 == 0) {
     *arg2 = 0;
@@ -96,7 +97,7 @@ void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
   ptrVal8 = local_11c;
   iVal4 = (*pFVar3)();
   if (iVal4 < 0) {
-    *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0);
     *arg2 = 0;
     stackUPtr_140 = (uint8_t *)0x49861c;
     FreeLibrary(pHVar2);
@@ -104,7 +105,7 @@ void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
     OutputDebugStringA(string_Couldn_t_create_DDraw_00543b98);
     return;
   }
-  *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0x100;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x100);
   stackUPtr_140 = &globalData_00534a60;
   piStack_148 = (int32_t *)0x498652;
   piStack_144 = unaffESI;
@@ -117,7 +118,7 @@ void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
     return;
   }
   (**(CodePointer **)(*unaffEDI + 8))();
-  *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0x200;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x200);
   hModule = LoadLibraryA(string_DINPUT_DLL_00543c4c);
   if (hModule == (HMODULE)0x0) {
     OutputDebugStringA(string_Couldn_t_LoadLibrary_DInput_00543c2c);
@@ -133,7 +134,7 @@ void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
     OutputDebugStringA(string_Couldn_t_GetProcAddress_DInputCr_00543bf0);
     return;
   }
-  *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0x300;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x300);
   FreeLibrary(hModule);
   ptrVal8 = local_11c;
   for (iVal4 = 0x1b; iVal4 != 0; iVal4 = iVal4 + -1) {
@@ -149,7 +150,7 @@ void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
     (**(CodePointer **)(*piStack_144 + 8))();
     piStack_160 = (int32_t *)0x498753;
     FreeLibrary(pHVar2);
-    *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0);
     piStack_160 = (int32_t *)0x498764;
     OutputDebugStringA(string_Couldn_t_Set_coop_level_00543b64);
     return;
@@ -163,7 +164,7 @@ void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
     ppiStack_168 = (int32_t **)0x0;
     (**(CodePointer **)(iRam00000000 + 8))();
     FreeLibrary(pHVar2);
-    *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0);
     OutputDebugStringA(string_Couldn_t_CreateSurface_00543b48);
     return;
   }
@@ -175,14 +176,14 @@ void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
     FreeLibrary(pHVar2);
     return;
   }
-  *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0x500;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x500);
   iVal4 = (**(CodePointer **)*uPtrPtr7)(uPtrPtr7,&globalData_00534a30,&piStack_148);
   if (iVal4 < 0) {
     (**(CodePointer **)(*ptrVal6 + 8))(ptrVal6);
     FreeLibrary(pHVar2);
     return;
   }
-  *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0x600;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x600);
   (*(CodePointer *)(*ppiStack_168)[2])(ppiStack_168);
   (**(CodePointer **)(*ptrVal8 + 8))(ptrVal8);
   ppiStack_168 = (int32_t **)0x0;
@@ -194,14 +195,14 @@ void DirectX_GetVersion(uint32_t *arg1,uint32_t *arg2)
     FreeLibrary(pHVar2);
     return;
   }
-  *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0x601;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x601);
   (*(CodePointer *)(*ppiStack_168)[2])(ppiStack_168);
   CoUninitialize();
   pFVar3 = GetProcAddress(pHVar2,string_DirectDrawCreateEx_00543b10);
   if (pFVar3 != (FARPROC)0x0) {
     iVal4 = (*pFVar3)(0,&piStack_164,&globalData_00534a50,0);
     if (-1 < iVal4) {
-      *(uint32_t *)igi_subpiece32((const void *)&(local_94), 140) = 0x700;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x700);
       (**(CodePointer **)(*piStack_164 + 8))(piStack_164);
     }
   }

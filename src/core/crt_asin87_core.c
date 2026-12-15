@@ -3,7 +3,7 @@
  *
  * Name      : crt_asin87_core
  * Module    : core
- * Signature : long double crt_asin87_core(int32_t arg1,uint32_t arg2)
+ * Signature : long double crt_asin87_core(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-long double crt_asin87_core(int32_t arg1,uint32_t arg2)
+long double crt_asin87_core(int32_t arg1, uint32_t arg2)
 {
   uint32_t inEAX;
   bool inZF;

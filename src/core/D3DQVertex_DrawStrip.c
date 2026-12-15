@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_DrawStrip
  * Module    : core
- * Signature : void D3DQVertex_DrawStrip(int32_t arg1)
+ * Signature : uint32_t D3DQVertex_DrawStrip(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-void D3DQVertex_DrawStrip(int32_t arg1)
+uint32_t D3DQVertex_DrawStrip(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
   uint32_t uVal7;
   int32_t iVal8;
-  uint32_t *stackUPtr_c;
+  uint32_t * stackUPtr_c;
   uint32_t stackU_8;
   int32_t stackI_4;
 

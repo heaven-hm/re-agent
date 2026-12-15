@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LeafLineHit
  * Module    : physics
- * Signature : uint32_t Coll_LeafLineHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,uint32_t *arg5, uint8_t arg6,uint32_t *arg7,uint32_t *arg8,uint32_t arg9,float *arg10)
+ * Signature : uint32_t Coll_LeafLineHit(int16_t *arg1, double *arg2, double *arg3, double *arg4, uint32_t *arg5, uint32_t arg6, uint32_t *arg7, uint32_t *arg8, uint32_t arg9, float *arg10)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "physics.h"
 
-uint32_t Coll_LeafLineHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,uint32_t *arg5, uint8_t arg6,uint32_t *arg7,uint32_t *arg8,uint32_t arg9,float *arg10)
+uint32_t Coll_LeafLineHit(int16_t *arg1, double *arg2, double *arg3, double *arg4, uint32_t *arg5, uint32_t arg6, uint32_t *arg7, uint32_t *arg8, uint32_t arg9, float *arg10)
 {
-  double *dPtr1;
+  double * dPtr1;
   double dVal2;
   double dVal3;
   float fVal4;
@@ -33,20 +33,20 @@ uint32_t Coll_LeafLineHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,u
   uint32_t uVal14;
   uint32_t uVal15;
   uint32_t uVal16;
-  uint32_t *uPtr17;
-  double *dPtr18;
-  uint32_t *uPtr19;
+  uint32_t * uPtr17;
+  double * dPtr18;
+  uint32_t * uPtr19;
   int32_t iVal20;
-  double *dPtr21;
+  double * dPtr21;
   long double fVal22;
   int32_t local_754;
   int32_t local_74c;
   float local_748;
   float stackF_744;
   float local_740;
-  int32_t *local_738;
+  int32_t * local_738;
   float local_734;
-  double *local_730;
+  double * local_730;
   int32_t local_72c;
   uint64_t local_728;
   float local_720;
@@ -115,16 +115,16 @@ uint32_t Coll_LeafLineHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,u
   dPtr21 = &local_638;
   for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
     *(uint32_t *)dPtr21 = *(uint32_t *)dPtr18;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
-    dPtr21 = (double *)((int32_t)dPtr21 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    dPtr21 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr21 + 4));
   }
   local_728 = (double)(0x40000000 >> (arg6 & 0x1f)) * 0.041666666666666664;
   dPtr18 = arg4;
   dPtr21 = &local_6b0;
   for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
     *(uint32_t *)dPtr21 = *(uint32_t *)dPtr18;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
-    dPtr21 = (double *)((int32_t)dPtr21 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    dPtr21 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr21 + 4));
   }
   if (0 < local_74c) {
     local_730 = local_608;
@@ -178,8 +178,8 @@ uint32_t Coll_LeafLineHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,u
       dPtr21 = local_730;
       for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
         *(uint32_t *)dPtr21 = *(uint32_t *)dPtr18;
-        dPtr18 = (double *)((int32_t)dPtr18 + 4);
-        dPtr21 = (double *)((int32_t)dPtr21 + 4);
+        dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+        dPtr21 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr21 + 4));
       }
       local_738 = local_738 + 1;
       local_730 = local_730 + 3;
@@ -194,7 +194,7 @@ uint32_t Coll_LeafLineHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,u
   uPtr19 = local_620;
   for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
     *uPtr19 = *(uint32_t *)dPtr18;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
     uPtr19 = uPtr19 + 1;
   }
   bVal10 = false;
@@ -255,12 +255,12 @@ uint32_t Coll_LeafLineHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,u
             if (arg3[2] <= arg4[2]) {
               dVal2 = arg3[2];
               local_6f8 = *(uint32_t *)(arg4 + 2);
-              stackU_6f4 = *(uint32_t *)((int32_t)arg4 + 0x14);
+              stackU_6f4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x14));
             }
             else {
               dVal2 = arg4[2];
               local_6f8 = *(uint32_t *)(arg3 + 2);
-              stackU_6f4 = *(uint32_t *)((int32_t)arg3 + 0x14);
+              stackU_6f4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
             }
             if ((dVal2 <= local_6c4) && (local_6c4 <= (double)((uint64_t)(((uint64_t)(stackU_6f4) << 32) | ((uint64_t)(local_6f8) & 0xFFFFFFFFULL)))))
             goto label_004cd9df;
@@ -269,12 +269,12 @@ uint32_t Coll_LeafLineHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,u
             if (arg3[1] <= arg4[1]) {
               dVal2 = arg3[1];
               local_700 = *(uint32_t *)(arg4 + 1);
-              stackU_6fc = *(uint32_t *)((int32_t)arg4 + 0xc);
+              stackU_6fc = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0xc));
             }
             else {
               dVal2 = arg4[1];
               local_700 = *(uint32_t *)(arg3 + 1);
-              stackU_6fc = *(uint32_t *)((int32_t)arg3 + 0xc);
+              stackU_6fc = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
             }
             if ((dVal2 <= local_6cc) && (local_6cc <= (double)((uint64_t)(((uint64_t)(stackU_6fc) << 32) | ((uint64_t)(local_700) & 0xFFFFFFFFULL))))) {
 label_004cd9df:
@@ -287,7 +287,7 @@ label_004cd9df:
                 uPtr19 = local_620;
                 for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
                   *uPtr19 = *(uint32_t *)dPtr18;
-                  dPtr18 = (double *)((int32_t)dPtr18 + 4);
+                  dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
                   uPtr19 = uPtr19 + 1;
                 }
                 local_740 = local_720;
@@ -300,12 +300,12 @@ label_004cd9df:
           if (*arg3 <= *arg4) {
             dVal2 = *arg3;
             local_6f0 = *(int32_t *)arg4;
-            stackU_6ec = *(uint32_t *)((int32_t)arg4 + 4);
+            stackU_6ec = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 4));
           }
           else {
             dVal2 = *arg4;
             local_6f0 = *(int32_t *)arg3;
-            stackU_6ec = *(uint32_t *)((int32_t)arg3 + 4);
+            stackU_6ec = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
           }
           if ((dVal2 <= local_6d4) && (local_6d4 <= (double)((uint64_t)(((uint64_t)(stackU_6ec) << 32) | ((uint64_t)(local_6f0) & 0xFFFFFFFFULL)))))
           goto label_004cd9df;

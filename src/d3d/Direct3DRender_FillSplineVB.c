@@ -38,9 +38,9 @@ int32_t Direct3DRender_FillSplineVB(int32_t arg1)
   int32_t iVal19;
   int32_t iVal20;
   int32_t iVal21;
-  float *fPtr22;
+  float * fPtr22;
   int32_t iVal23;
-  float *stackFPtr_c;
+  float * stackFPtr_c;
   int32_t stackI_8;
 
   iVal21 = stackI_8;

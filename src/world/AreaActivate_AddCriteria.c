@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_AddCriteria
  * Module    : world
- * Signature : int32_t AreaActivate_AddCriteria(uint32_t arg1,uint32_t arg2)
+ * Signature : int32_t AreaActivate_AddCriteria(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-int32_t AreaActivate_AddCriteria(uint32_t arg1,uint32_t arg2)
+int32_t AreaActivate_AddCriteria(uint32_t arg1, uint32_t arg2)
 {
-  char *cPtr1;
+  char * cPtr1;
   int32_t iVal2;
 
   iVal2 = 0;

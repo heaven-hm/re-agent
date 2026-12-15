@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_Init
  * Module    : core
- * Signature : void D3DTex_Init(void)
+ * Signature : uint32_t D3DTex_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void D3DTex_Init(void)
+uint32_t D3DTex_Init(void)
 {
   uint32_t uVal1;
 

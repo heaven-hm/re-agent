@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLightKeyframe_ParamsChanged
  * Module    : misc
- * Signature : void GlobalLightKeyframe_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t GlobalLightKeyframe_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-void GlobalLightKeyframe_ParamsChanged(int32_t arg1)
+uint32_t GlobalLightKeyframe_ParamsChanged(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
-  int32_t *ptrVal6;
+  uint32_t * uPtr5;
+  int32_t * ptrVal6;
 
   iVal2 = arg1;
   if (*(char *)(arg1 + 0x1a0) != '\0') {

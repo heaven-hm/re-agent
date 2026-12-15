@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Update
  * Module    : sound
- * Signature : void SoundDefSound_Update(int32_t arg1)
+ * Signature : uint32_t SoundDefSound_Update(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefSound_Update(int32_t arg1)
+uint32_t SoundDefSound_Update(int32_t arg1)
 {
-  float *fPtr1;
-  double *dPtr2;
+  float * fPtr1;
+  double * dPtr2;
   float fVal3;
   float fVal4;
   float fVal5;
@@ -27,17 +27,17 @@ void SoundDefSound_Update(int32_t arg1)
   uint32_t uVal8;
   int32_t iVal9;
   uint32_t uVal10;
-  double *dPtr11;
-  uint8_t *bPtr12;
-  uint8_t *bPtr13;
-  uint32_t *uPtr14;
-  double *dPtr15;
-  uint8_t *bPtr16;
-  uint32_t *uPtr17;
+  double * dPtr11;
+  uint8_t * bPtr12;
+  uint8_t * bPtr13;
+  uint32_t * uPtr14;
+  double * dPtr15;
+  uint8_t * bPtr16;
+  uint32_t * uPtr17;
   bool bVal18;
   long double fVal19;
-  double *local_2c;
-  float *local_28;
+  double * local_2c;
+  float * local_28;
   int32_t local_24;
   double stackD_20;
   double stackD_18;
@@ -60,7 +60,7 @@ void SoundDefSound_Update(int32_t arg1)
   for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
     *(uint32_t *)dPtr11 = *uPtr14;
     uPtr14 = uPtr14 + 1;
-    dPtr11 = (double *)((int32_t)dPtr11 + 4);
+    dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
   }
   if (local_28 != (float *)0x0) {
     stackD_20 = (double)(*local_28 * (float)*dPtr2 +
@@ -76,8 +76,8 @@ void SoundDefSound_Update(int32_t arg1)
     dPtr15 = dPtr2;
     for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
       *(uint32_t *)dPtr15 = *(uint32_t *)dPtr11;
-      dPtr11 = (double *)((int32_t)dPtr11 + 4);
-      dPtr15 = (double *)((int32_t)dPtr15 + 4);
+      dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
+      dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
     }
   }
   if (local_2c != (double *)0x0) {

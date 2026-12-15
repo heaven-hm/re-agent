@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_IsEventBehind
  * Module    : ai
- * Signature : void AIFunction_IsEventBehind(uint32_t *arg1)
+ * Signature : uint32_t AIFunction_IsEventBehind(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-void AIFunction_IsEventBehind(uint32_t *arg1)
+uint32_t AIFunction_IsEventBehind(uint32_t *arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
   int32_t iVal3;
-  uint8_t **uPtrPtr4;
-  uint8_t *local_20 [7];
+  uint8_t ** uPtrPtr4;
+  uint8_t * local_20 [7];
 
   uPtr1 = (uint32_t *)*globalData_005bda60;
   uPtr2 = *(uint32_t **)*globalData_005bda60;

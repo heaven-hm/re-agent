@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_ResetFrame
  * Module    : camera
- * Signature : void Viewport_ResetFrame(void)
+ * Signature : uint32_t Viewport_ResetFrame(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-void Viewport_ResetFrame(void)
+uint32_t Viewport_ResetFrame(void)
 {
   globalData_00a5ec6c = 0;
   return;

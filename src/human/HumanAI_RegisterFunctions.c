@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RegisterFunctions
  * Module    : human
- * Signature : void HumanAI_RegisterFunctions(void)
+ * Signature : uint32_t HumanAI_RegisterFunctions(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanAI_RegisterFunctions(void)
+uint32_t HumanAI_RegisterFunctions(void)
 {
   Script_RegisterFunction(string_AIAction_Patrol_0053d9dc,AIAction_Patrol,0,3);
   Script_RegisterFunction(string_AIAction_Combat_0053d9cc,AIAction_Combat,0,1);

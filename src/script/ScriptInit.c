@@ -3,7 +3,7 @@
  *
  * Name      : ScriptInit
  * Module    : script
- * Signature : void ScriptInit(uint32_t arg1,uint8_t arg2,uint32_t arg3,uint8_t arg4)
+ * Signature : uint32_t ScriptInit(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void ScriptInit(uint32_t arg1,uint8_t arg2,uint32_t arg3,uint8_t arg4)
+uint32_t ScriptInit(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
 {
   globalData_00a70c98 = arg1;
   globalData_0054dd16 = arg2;

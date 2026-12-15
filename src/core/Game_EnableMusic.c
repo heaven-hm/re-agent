@@ -3,7 +3,7 @@
  *
  * Name      : Game_EnableMusic
  * Module    : core
- * Signature : void Game_EnableMusic(uint32_t *arg1)
+ * Signature : uint32_t Game_EnableMusic(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-void Game_EnableMusic(uint32_t *arg1)
+uint32_t Game_EnableMusic(uint32_t *arg1)
 {
   int32_t iVal1;
-  uint8_t **uPtrPtr2;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr2;
+  uint8_t * stackPtrArr_18 [6];
 
   globalData_0057bac0 = 1;
   stackPtrArr_18[0] = (uint8_t *)0x1;

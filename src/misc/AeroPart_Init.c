@@ -3,7 +3,7 @@
  *
  * Name      : AeroPart_Init
  * Module    : misc
- * Signature : void AeroPart_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,float arg6,float arg7,float arg8)
+ * Signature : uint32_t AeroPart_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, double arg6, double arg7, double arg8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void AeroPart_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,float arg6,float arg7,float arg8)
+uint32_t AeroPart_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, double arg6, double arg7, double arg8)
 {
   float local_c;
   float local_8;

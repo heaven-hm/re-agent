@@ -3,7 +3,7 @@
  *
  * Name      : File_Control
  * Module    : core
- * Signature : void File_Control(int32_t *arg1,uint32_t arg2)
+ * Signature : uint32_t File_Control(int32_t *arg1, uint32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void File_Control(int32_t *arg1,uint32_t arg2)
+uint32_t File_Control(int32_t *arg1, uint32_t arg2)
 {
   (**(CodePointer **)(&globalData_009436e4 + *arg1 * 0x8c))(*arg1,arg1,arg2);
   return;

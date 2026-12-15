@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_DrawCells
  * Module    : fx
- * Signature : void WaterMesh_DrawCells(int32_t arg1)
+ * Signature : uint32_t WaterMesh_DrawCells(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "fx.h"
 
-void WaterMesh_DrawCells(int32_t arg1)
+uint32_t WaterMesh_DrawCells(int32_t arg1)
 {
   double dVal1;
-  double *dPtr2;
-  uint32_t *uPtr3;
+  double * dPtr2;
+  uint32_t * uPtr3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   uint32_t uVal8;
   uint32_t uVal9;
-  uint32_t *uPtr10;
+  uint32_t * uPtr10;
   long double fVal11;
   uint32_t local_ec;
-  double *local_e8;
-  uint32_t *local_e4;
+  double * local_e8;
+  uint32_t * local_e4;
   uint32_t local_d8;
   uint32_t stackU_d4;
   double local_c8;
@@ -59,7 +59,7 @@ void WaterMesh_DrawCells(int32_t arg1)
         } while (uVal9 < *(uint32_t *)(arg1 + 0x4ab4));
       }
       uVal8 = *(uint32_t *)(arg1 + 0x4ab4);
-      local_e8 = (double *)((int32_t)local_e8 + 1);
+      local_e8 = (double *)(uintptr_t)(int64_t)(((int32_t)local_e8 + 1));
       local_ec = local_ec + 0x180;
     } while (local_e8 < uVal8);
   }
@@ -81,7 +81,7 @@ void WaterMesh_DrawCells(int32_t arg1)
           }
           if (dPtr2[1] < (double)((uint64_t)(((uint64_t)(stackU_d4) << 32) | ((uint64_t)(local_d8) & 0xFFFFFFFFULL)))) {
             local_d8 = *(uint32_t *)(dPtr2 + 1);
-            stackU_d4 = *(uint32_t *)((int32_t)dPtr2 + 0xc);
+            stackU_d4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr2 + 0xc));
           }
           dPtr2 = dPtr2 + 6;
           iVal5 = iVal5 + -1;
@@ -98,7 +98,7 @@ void WaterMesh_DrawCells(int32_t arg1)
         for (iVal5 = 0xc; iVal5 != 0; iVal5 = iVal5 + -1) {
           *(uint32_t *)dPtr2 = *uPtr6;
           uPtr6 = uPtr6 + 1;
-          dPtr2 = (double *)((int32_t)dPtr2 + 4);
+          dPtr2 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr2 + 4));
         }
         uPtr6 = uPtr3 + 0x5e;
         uPtr10 = uPtr3 + 0x16;
@@ -111,7 +111,7 @@ void WaterMesh_DrawCells(int32_t arg1)
         uPtr6 = uPtr3 + 0x5e;
         for (iVal5 = 0xc; iVal5 != 0; iVal5 = iVal5 + -1) {
           *uPtr6 = *(uint32_t *)dPtr2;
-          dPtr2 = (double *)((int32_t)dPtr2 + 4);
+          dPtr2 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr2 + 4));
           uPtr6 = uPtr6 + 1;
         }
         uPtr6 = uPtr3 + 0x22;
@@ -226,7 +226,7 @@ void WaterMesh_DrawCells(int32_t arg1)
           uVal8 = uVal8 + 1;
           uPtr3 = uPtr3 + 0xc;
         } while (uVal8 < 4);
-        local_e8 = (double *)((int32_t)local_e8 + 1);
+        local_e8 = (double *)(uintptr_t)(int64_t)(((int32_t)local_e8 + 1));
       } while (local_e8 < 4);
       local_ec = local_ec + 1;
       local_e4 = local_e4 + 0xc0;

@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Update_00499CF0
  * Module    : fx
- * Signature : void Rain_Update_00499CF0(float arg1)
+ * Signature : uint32_t Rain_Update_00499CF0(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution+disambiguated (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void Rain_Update_00499CF0(float arg1)
+uint32_t Rain_Update_00499CF0(double arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
   float fVal3;
   int32_t iVal4;
-  float *fPtr5;
+  float * fPtr5;
   long double fVal6;
   long double fVal7;
 

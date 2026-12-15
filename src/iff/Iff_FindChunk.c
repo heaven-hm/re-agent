@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindChunk
  * Module    : iff
- * Signature : uint32_t * Iff_FindChunk(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t * Iff_FindChunk(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "iff.h"
 
-uint32_t * Iff_FindChunk(int32_t arg1,int32_t arg2)
+uint32_t * Iff_FindChunk(int32_t arg1, int32_t arg2)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
 
   uPtr1 = *(uint32_t **)(arg1 + 8);
   do {
@@ -26,7 +26,7 @@ uint32_t * Iff_FindChunk(int32_t arg1,int32_t arg2)
       return (uint32_t *)0x0;
     }
     if (uPtr1[4] == 0x464f524d) {
-      uPtr2 = (uint32_t *)Iff_FindChunk(uPtr1,arg2);
+      uPtr2 = (uint32_t *)((uint32_t * (*)())Iff_FindChunk)(uPtr1,arg2);
       if (uPtr2 != (uint32_t *)0x0) {
         return uPtr2;
       }

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoClip
  * Module    : weapon
- * Signature : void Gun_DrawAmmoClip(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Gun_DrawAmmoClip(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Gun_DrawAmmoClip(int32_t arg1,int32_t arg2)
+uint32_t Gun_DrawAmmoClip(int32_t arg1, int32_t arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   float fVal2;
   int32_t iVal3;
   uint32_t uVal4;
@@ -25,7 +25,7 @@ void Gun_DrawAmmoClip(int32_t arg1,int32_t arg2)
   int32_t iVal6;
   int32_t iVal7;
   uint32_t local_24;
-  int32_t *local_20;
+  int32_t * local_20;
   int32_t local_1c;
   int32_t local_18;
   float local_14;
@@ -71,16 +71,16 @@ void Gun_DrawAmmoClip(int32_t arg1,int32_t arg2)
     iVal5 = arg2 + 0xec;
   }
   Game_DataSymbolLoad(stackArr_10,&globalData_00540464,arg1);
-  Text_SetString(*(uint32_t *)(arg2 + 0x4e0),stackArr_10);
+  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e0)),stackArr_10);
   fVal2 = (float)local_18 * 0.984375 - 4.0;
-  iVal6 = Text_GetWidth(*(uint32_t *)(arg2 + 0x4e0));
-  *(float *)(*(int32_t *)(arg2 + 0x4e0) + 4) = fVal2 - (float)iVal6;
+  iVal6 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e0)));
+  *(float *)(uintptr_t)(int64_t)((*(int32_t *)(arg2 + 0x4e0) + 4)) = fVal2 - (float)iVal6;
   local_14 = (float)(int32_t)local_14 * 0.8958333 + 4.0;
-  *(float *)(*(int32_t *)(arg2 + 0x4e0) + 8) = local_14;
-  Text_DrawAlt(*(uint32_t *)(arg2 + 0x4e0));
+  *(float *)(uintptr_t)(int64_t)((*(int32_t *)(arg2 + 0x4e0) + 8)) = local_14;
+  Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e0)));
   if (iVal5 != 0) {
     iVal6 = Sprite_Width(iVal5);
-    iVal7 = Text_GetWidth(*(uint32_t *)(arg2 + 0x4e0));
+    iVal7 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e0)));
     Draw_Sprite(iVal5,((fVal2 - 8.0) - (float)iVal6) - (float)iVal7,local_14,0x43000000,0x43000000,
                 0x43000000,iVal3,0,0);
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_DrawHandler
  * Module    : human
- * Signature : void Human_DrawHandler(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Human_DrawHandler(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_DrawHandler(int32_t arg1,uint32_t arg2)
+uint32_t Human_DrawHandler(int32_t arg1, uint32_t arg2)
 {
   char cVal1;
   int32_t iVal2;
@@ -23,10 +23,10 @@ void Human_DrawHandler(int32_t arg1,uint32_t arg2)
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
-  int32_t *ptrVal8;
-  uint32_t *uPtr9;
-  uint8_t *uPtr10;
+  uint32_t * uPtr7;
+  int32_t * ptrVal8;
+  uint32_t * uPtr9;
+  uint8_t * uPtr10;
   float afStack_80 [2];
   int64_t lStack_78;
   int64_t lStack_70;
@@ -79,7 +79,7 @@ void Human_DrawHandler(int32_t arg1,uint32_t arg2)
         iVal2 = Text_GetHeight(*(int32_t *)(arg1 + 0x854));
         iVal2 = (iVal2 * 0x20) / 2;
         stackF_68 = stackF_68 - (float)iVal2;
-        igi_subpiece32((const void *)&(lStack_78), 0) = iVal2;
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_78))){(const void *)&(lStack_78)}), 0, iVal2);
         iVal2 = Text_GetHeight(*ptrVal8);
         iVal2 = (iVal2 * 0x20) / 2;
         lStack_78 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_78), 4)) << 32) | ((uint64_t)(iVal2) & 0xFFFFFFFFULL)));

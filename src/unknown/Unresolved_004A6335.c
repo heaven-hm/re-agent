@@ -19,13 +19,13 @@ LPSTR Unresolved_004A6335(void)
 {
   char cVal1;
   WCHAR WVar2;
-  WCHAR *pWVar3;
-  WCHAR *pWVar4;
+  WCHAR * pWVar3;
+  WCHAR * pWVar4;
   int32_t iVal5;
   size_t _Size;
   LPSTR pCVar6;
-  char *cPtr8;
-  char *cPtr7;
+  char * cPtr8;
+  char * cPtr7;
   LPWCH lpWideCharStr;
   LPCH pCVar9;
   LPSTR local_8;

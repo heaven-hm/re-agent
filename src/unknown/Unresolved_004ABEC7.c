@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ABEC7
  * Module    : unknown
- * Signature : int32_t Unresolved_004ABEC7(DWORD arg1,char *arg2,DWORD arg3)
+ * Signature : int32_t Unresolved_004ABEC7(DWORD arg1, char *arg2, DWORD arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004ABEC7(DWORD arg1,char *arg2,DWORD arg3)
+int32_t Unresolved_004ABEC7(DWORD arg1, char *arg2, DWORD arg3)
 {
-  int32_t *ptrVal1;
-  char *cPtr2;
+  int32_t * ptrVal1;
+  char * cPtr2;
   uint8_t bVal3;
   char cVal4;
-  char *cPtr5;
+  char * cPtr5;
   BOOL BVar6;
   int32_t iVal7;
   char local_418 [1028];
   int32_t local_14;
   DWORD local_10;
   DWORD local_c;
-  char *local_8;
+  char * local_8;
 
   if (arg1 < globalData_00c32540) {
     ptrVal1 = &globalData_00c32440 + ((int32_t)arg1 >> 5);

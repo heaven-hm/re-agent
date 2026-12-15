@@ -3,7 +3,7 @@
  *
  * Name      : Hermite_Init
  * Module    : misc
- * Signature : void Hermite_Init(double *arg1,uint32_t arg2,uint32_t arg3,double arg4, double arg5,double arg6)
+ * Signature : uint32_t Hermite_Init(double *arg1, uint32_t arg2, uint32_t arg3, double arg4, double arg5, double arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-void Hermite_Init(double *arg1,uint32_t arg2,uint32_t arg3,double arg4, double arg5,double arg6)
+uint32_t Hermite_Init(double *arg1, uint32_t arg2, uint32_t arg3, double arg4, double arg5, double arg6)
 {
   *arg1 = arg5;
   *(uint32_t *)(arg1 + 1) = arg2;
-  *(uint32_t *)((int32_t)arg1 + 0xc) = arg3;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xc)) = arg3;
   arg1[2] = (((double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL))) + (double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL)))) -
                (arg4 + arg4)) + arg5 + arg6;
   arg1[3] = ((arg4 * 3.0 - (double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL))) * 3.0) - (arg5 + arg5)) -

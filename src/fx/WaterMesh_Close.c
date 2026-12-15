@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Close
  * Module    : fx
- * Signature : void WaterMesh_Close(void)
+ * Signature : uint32_t WaterMesh_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void WaterMesh_Close(void)
+uint32_t WaterMesh_Close(void)
 {
   Primitive_Unregister(globalData_00a84578);
   return;

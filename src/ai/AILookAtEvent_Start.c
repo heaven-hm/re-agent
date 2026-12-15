@@ -3,7 +3,7 @@
  *
  * Name      : AILookAtEvent_Start
  * Module    : ai
- * Signature : void AILookAtEvent_Start(uint32_t arg1,int32_t arg2)
+ * Signature : uint32_t AILookAtEvent_Start(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void AILookAtEvent_Start(uint32_t arg1,int32_t arg2)
+uint32_t AILookAtEvent_Start(uint32_t arg1, int32_t arg2)
 {
   *(CodePointer **)(arg2 + 0x18) = AILookAtEvent_Update;
   *(uint32_t *)(*(int32_t *)(arg2 + 0x28) + 0x24) = 0xffffffff;

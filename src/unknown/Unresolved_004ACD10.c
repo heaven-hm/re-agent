@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ACD10
  * Module    : unknown
- * Signature : void * Unresolved_004ACD10(void *_Dst,int32_t _Val,size_t _Size)
+ * Signature : void * Unresolved_004ACD10(void *_Dst, int32_t _Val, size_t _Size)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "unknown.h"
 
-void * Unresolved_004ACD10(void *_Dst,int32_t _Val,size_t _Size)
+void * Unresolved_004ACD10(void *_Dst, int32_t _Val, size_t _Size)
 {
   uint32_t uVal1;
   uint32_t uVal2;
   size_t sVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
 
   if (_Size == 0) {
     return _Dst;

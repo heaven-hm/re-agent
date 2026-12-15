@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Place
  * Module    : nodegrid
- * Signature : int32_t * NodeGrid_Place(uint32_t *arg1,uint32_t *arg2,double *arg3,int32_t arg4,int32_t arg5 ,double *arg6)
+ * Signature : int32_t * NodeGrid_Place(uint32_t *arg1, uint32_t *arg2, double *arg3, int32_t arg4, int32_t arg5, double *arg6)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "nodegrid.h"
 
-int32_t * NodeGrid_Place(uint32_t *arg1,uint32_t *arg2,double *arg3,int32_t arg4,int32_t arg5 ,double *arg6)
+int32_t * NodeGrid_Place(uint32_t *arg1, uint32_t *arg2, double *arg3, int32_t arg4, int32_t arg5, double *arg6)
 {
   double dVal1;
   int32_t iVal2;
   double dVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
-  double *dPtr7;
-  double *dPtr8;
+  int32_t * ptrVal6;
+  double * dPtr7;
+  double * dPtr8;
   int32_t local_78;
   double local_70;
   double local_68;
@@ -85,8 +85,8 @@ label_00452dc3:
   dPtr8 = &local_70;
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr8 = *(uint32_t *)dPtr7;
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
-    dPtr8 = (double *)((int32_t)dPtr8 + 4);
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
   }
   local_60 = local_60 * 0.0001220703125;
   local_70 = (double)ptrVal6[5] * 0.5 + dVal1 * 0.0001220703125;

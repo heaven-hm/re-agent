@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_Changed
  * Module    : weapon
- * Signature : void GunPickup_Changed(int32_t arg1)
+ * Signature : uint32_t GunPickup_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.545, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "weapon.h"
 
-void GunPickup_Changed(int32_t arg1)
+uint32_t GunPickup_Changed(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
   long double fVal7;
 
   Mem_PushMode(1);

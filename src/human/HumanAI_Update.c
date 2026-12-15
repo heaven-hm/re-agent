@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Update
  * Module    : human
- * Signature : void HumanAI_Update(int32_t arg1)
+ * Signature : uint32_t HumanAI_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.872, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "human.h"
 
-void HumanAI_Update(int32_t arg1)
+uint32_t HumanAI_Update(int32_t arg1)
 {
   uint32_t uVal1;
   uint8_t uVal2;
   char cVal3;
   int16_t sVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   uint32_t uVal6;
   uint32_t uVal7;
   int32_t iVal8;
   int32_t iVal9;
   int32_t iVal10;
-  int32_t *ptrVal11;
-  uint32_t *uPtr12;
+  int32_t * ptrVal11;
+  uint32_t * uPtr12;
   uint8_t stackU_51;
   uint32_t stackU_50;
   int32_t stackI_4c;
@@ -270,7 +270,7 @@ label_0044f9d2:
     stackI_24 = iVal10;
     HumanAI_Send(iVal8,&stackU_30);
   }
-  Debug_Log(iVal8,0xffffffff,string_Events_d_0053dd6c,*(uint32_t *)(iVal8 + 0x8e0));
+  Debug_Log(iVal8,0xffffffff,string_Events_d_0053dd6c,*(uint32_t *)(uintptr_t)(int64_t)((iVal8 + 0x8e0)));
 label_0044fa32:
   HumanAI_ProcessEvents(iVal8);
   HumanAI_RunAction(iVal8);
@@ -303,7 +303,7 @@ label_0044fa32:
                        *(uint32_t *)(iVal8 + 0x3ea4));
       *(uint32_t *)(iVal8 + 0x3ea0) = 0;
     }
-    if (*(int32_t *)(iVal8 + 0x3e10) < 0) {
+    if (*(int32_t *)(uintptr_t)(int64_t)((iVal8 + 0x3e10)) < 0) {
       sVal4 = GuardGenerator_GetType();
       if (((*(int16_t *)(*(int32_t *)(iVal9 + 0x14) + 0x1c) == sVal4) || (*(int32_t *)(iVal9 + 0x7c4) == -1))
          || (iVal8 = Flow_GetRenders(), 1 < iVal8 - *(int32_t *)(iVal9 + 0x7c4))) {
@@ -318,7 +318,7 @@ label_0044fa32:
       }
     }
     else {
-      *(int32_t *)(iVal8 + 0x3e10) = *(int32_t *)(iVal8 + 0x3e10) + -1;
+      *(int32_t *)(uintptr_t)(int64_t)((iVal8 + 0x3e10)) = *(int32_t *)(uintptr_t)(int64_t)((iVal8 + 0x3e10)) + -1;
     }
   }
   return;

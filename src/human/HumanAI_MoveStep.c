@@ -20,21 +20,21 @@ uint32_t HumanAI_MoveStep(int32_t arg1)
   float fVal1;
   float fVal2;
   uint16_t uVal3;
-  int32_t *ptrVal4;
-  CodePointer *cPtr5;
+  int32_t * ptrVal4;
+  CodePointer * cPtr5;
   double dVal6;
   double dVal7;
   double dVal8;
   uint32_t uVal9;
-  int32_t *ptrVal10;
+  int32_t * ptrVal10;
   int32_t iVal11;
   uint32_t uVal12;
-  double *dPtr13;
+  double * dPtr13;
   int32_t iVal14;
-  int32_t **ptrptrVal15;
+  int32_t ** ptrptrVal15;
   long double fVal16;
-  int32_t *piStack_60;
-  char *stackCPtr_5c;
+  int32_t * piStack_60;
+  char * stackCPtr_5c;
   uint64_t stackU_58;
   uint64_t stackU_50;
   float stackF_3c;
@@ -51,8 +51,8 @@ uint32_t HumanAI_MoveStep(int32_t arg1)
     return 2;
   }
   if (ptrVal4[8] == 1) {
-    if (*(char *)(arg1 + 0x3e4a) == '\0') {
-      stackU_50 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(arg1 + 0x3e2c)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x3b6c)) & 0xFFFFFFFFULL)));
+    if (*(char *)(uintptr_t)(int64_t)((arg1 + 0x3e4a)) == '\0') {
+      stackU_50 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c))) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x3b6c)) & 0xFFFFFFFFULL)));
       stackU_58 = (double)((uint64_t)(((uint64_t)(0x45159a) << 32) | ((uint64_t)((uint32_t)stackU_58) & 0xFFFFFFFFULL)));
       uVal9 = Graph_GetNode();
       stackU_58 = (double)((uint64_t)(((uint64_t)(uVal9) << 32) | ((uint64_t)(&local_30) & 0xFFFFFFFFULL)));
@@ -74,8 +74,8 @@ uint32_t HumanAI_MoveStep(int32_t arg1)
           uVal12 = HumanAI_GetDoorSlot();
           cPtr5 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal3 + (uVal12 & 0xff) * 0x180];
           if (cPtr5 != (CodePointer *)0x0) {
-            igi_subpiece32((const void *)&(stackU_50), 4) = &local_30;
-            igi_subpiece32((const void *)&(stackU_50), 0) = 0x451605;
+            igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 4, &local_30);
+            igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 0, 0x451605);
             iVal11 = Game_GetTaskList0();
             stackU_50 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_50), 4)) << 32) | ((uint64_t)(*(uint32_t *)(iVal11 + iVal14)) & 0xFFFFFFFFULL)));
             stackU_58 = (double)((uint64_t)(((uint64_t)(0x45160b) << 32) | ((uint64_t)((uint32_t)stackU_58) & 0xFFFFFFFFULL)));
@@ -87,27 +87,27 @@ uint32_t HumanAI_MoveStep(int32_t arg1)
           ptrVal10 = (int32_t *)Game_GetTaskList0();
         } while ((int32_t)local_38 < *ptrVal10);
       }
-      if (*(int32_t *)(arg1 + 0x3e4c) != 0) {
-        stackU_50 = (double)((uint64_t)(((uint64_t)(*(int32_t *)(arg1 + 0x3e4c)) << 32) | ((uint64_t)(0x451639) & 0xFFFFFFFFULL)));
+      if (*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c)) != 0) {
+        stackU_50 = (double)((uint64_t)(((uint64_t)(*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c))) << 32) | ((uint64_t)(0x451639) & 0xFFFFFFFFULL)));
         TaskRef_Remove();
-        *(uint32_t *)(arg1 + 0x3e4c) = 0;
+        *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c)) = 0;
       }
       if (local_10 != 0) {
         stackU_50 = (double)((uint64_t)(((uint64_t)(local_10) << 32) | ((uint64_t)(0x451650) & 0xFFFFFFFFULL)));
         uVal9 = TaskRef_Add();
-        *(uint32_t *)(arg1 + 0x3e4c) = uVal9;
+        *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c)) = uVal9;
       }
-      *(uint8_t *)(arg1 + 0x3e4a) = 1;
+      *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4a)) = 1;
     }
-    if ((*(int32_t **)(arg1 + 0x3e4c) != (int32_t *)0x0) &&
-       (iVal14 = **(int32_t **)(arg1 + 0x3e4c), iVal14 != 0)) {
+    if ((*(int32_t **)(uintptr_t)(int64_t)((arg1 + 0x3e4c)) != (int32_t *)0x0) &&
+       (iVal14 = **(int32_t **)(uintptr_t)(int64_t)((arg1 + 0x3e4c)), iVal14 != 0)) {
       stackU_50 = (double)((uint64_t)(((uint64_t)(iVal14) << 32) | ((uint64_t)(0x451676) & 0xFFFFFFFFULL)));
       iVal11 = Door_GetState();
       if (iVal11 != 1) {
         if (iVal11 == 2) {
           stackU_50 = 4.4213462925427885e-307;
-          igi_subpiece32((const void *)&(stackU_58), 0) = 0x4516b5;
-          igi_subpiece32((const void *)&(stackU_58), 4) = arg1;
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_58))){(const void *)&(stackU_58)}), 0, 0x4516b5);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_58))){(const void *)&(stackU_58)}), 4, arg1);
           Debug_Log();
           stackU_58 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_58), 4)) << 32) | ((uint64_t)(1) & 0xFFFFFFFFULL)));
           piStack_60 = ptrVal4 + 2;
@@ -117,8 +117,8 @@ uint32_t HumanAI_MoveStep(int32_t arg1)
         }
         if (iVal11 != 3) goto label_004516d5;
       }
-      igi_subpiece32((const void *)&(stackU_50), 0) = 0x451688;
-      igi_subpiece32((const void *)&(stackU_50), 4) = (double *)iVal14;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 0, 0x451688);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 4, (double *)iVal14);
       Door_Toggle();
       stackU_50 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_50), 4)) << 32) | ((uint64_t)(1) & 0xFFFFFFFFULL)));
       stackU_58 = (double)((uint64_t)(((uint64_t)(0x3d0efa35) << 32) | ((uint64_t)(ptrVal4 + 2) & 0xFFFFFFFFULL)));
@@ -144,8 +144,8 @@ label_004516d5:
   dPtr13 = &local_30;
   ptrptrVal15 = &piStack_60;
   for (iVal14 = 6; iVal14 != 0; iVal14 = iVal14 + -1) {
-    *ptrptrVal15 = (int32_t *)*(uint32_t *)dPtr13;
-    dPtr13 = (double *)((int32_t)dPtr13 + 4);
+    *ptrptrVal15 = (int32_t *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr13);
+    dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
     ptrptrVal15 = ptrptrVal15 + 1;
   }
   fVal16 = (long double)Vec3d_YawAngle();
@@ -180,22 +180,22 @@ label_004516d5:
       dVal6 = -stackD_28;
     }
     if (dVal6 <= 1228.8) {
-      *(int32_t *)(arg1 + 0x3e2c) = ptrVal4[9];
-      igi_subpiece32((const void *)&(stackU_50), 0) = 0x451859;
-      igi_subpiece32((const void *)&(stackU_50), 4) = (double *)ptrVal4;
+      *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c)) = ptrVal4[9];
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 0, 0x451859);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 4, (double *)ptrVal4);
       List_Remove();
       stackU_50 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_50), 4)) << 32) | ((uint64_t)(ptrVal4) & 0xFFFFFFFFULL)));
       ptrVal4[1] = 0;
       *ptrVal4 = 0;
       stackU_58 = 5.487745944090499e-307;
       List_AddTail();
-      if (*(char *)(arg1 + 0x3e4a) != '\0') {
-        if (*(int32_t *)(arg1 + 0x3e4c) != 0) {
-          stackU_50 = (double)((uint64_t)(((uint64_t)(*(int32_t *)(arg1 + 0x3e4c)) << 32) | ((uint64_t)(0x451888) & 0xFFFFFFFFULL)));
+      if (*(char *)(uintptr_t)(int64_t)((arg1 + 0x3e4a)) != '\0') {
+        if (*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c)) != 0) {
+          stackU_50 = (double)((uint64_t)(((uint64_t)(*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c))) << 32) | ((uint64_t)(0x451888) & 0xFFFFFFFFULL)));
           TaskRef_Remove();
-          *(uint32_t *)(arg1 + 0x3e4c) = 0;
+          *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c)) = 0;
         }
-        *(uint8_t *)(arg1 + 0x3e4a) = 0;
+        *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4a)) = 0;
       }
       return 0;
     }

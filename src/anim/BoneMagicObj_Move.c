@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Move
  * Module    : anim
- * Signature : void BoneMagicObj_Move(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t BoneMagicObj_Move(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_Move(int32_t arg1,uint32_t *arg2)
+uint32_t BoneMagicObj_Move(int32_t arg1, uint32_t *arg2)
 {
-  float *fPtr1;
-  double *dPtr2;
-  int32_t *ptrVal3;
+  float * fPtr1;
+  double * dPtr2;
+  int32_t * ptrVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint64_t *uPtr6;
-  uint32_t *uPtr7;
-  double *dPtr8;
-  uint32_t *uPtr9;
+  uint64_t * uPtr6;
+  uint32_t * uPtr7;
+  double * dPtr8;
+  uint32_t * uPtr9;
   uint64_t stackU_40;
   uint64_t stackU_38;
   uint64_t stackU_30;
@@ -53,7 +53,7 @@ void BoneMagicObj_Move(int32_t arg1,uint32_t *arg2)
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr8 = *(uint32_t *)uPtr6;
     uPtr6 = (uint64_t *)((int32_t)uPtr6 + 4);
-    dPtr8 = (double *)((int32_t)dPtr8 + 4);
+    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
   }
   stackD_18 = (double)*(float *)(arg1 + 0x120) + stackU_40 + *dPtr2;
   stackD_10 = (double)(*(float *)(arg1 + 0x124) + (float)(stackD_10 + dPtr2[1]));
@@ -110,7 +110,7 @@ void BoneMagicObj_Move(int32_t arg1,uint32_t *arg2)
                   (uPtr7,&stackU_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr7 != (uint32_t *)0x0);
   }
   return;

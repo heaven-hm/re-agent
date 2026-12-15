@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Run
  * Module    : vehicle
- * Signature : void Wheel_Run(float arg1)
+ * Signature : uint32_t Wheel_Run(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Wheel_Run(float arg1)
+uint32_t Wheel_Run(double arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
@@ -29,27 +29,27 @@ void Wheel_Run(float arg1)
   uint32_t uVal10;
   uint16_t extraOutVar;
   int32_t iVal11;
-  uint32_t *uPtr12;
+  uint32_t * uPtr12;
   long double fVal13;
   float stackF_c;
   float stackF_8;
   float stackF_4;
 
   iVal6 = (int32_t)arg1;
-  iVal2 = *(int32_t *)((int32_t)arg1 + 0x130);
+  iVal2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x130));
   uVal9 = Vehicle_GetType();
   cVal7 = TaskType_IsA
-                    (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)((int32_t)arg1 + 0x130) + 0x1c)) & 0xFFFFULL))),
+                    (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg1 + 0x130) + 0x1c))) & 0xFFFFULL))),
                      uVal9);
   if (cVal7 != '\0') {
-    if (*(char *)((int32_t)arg1 + 0x150) != '\0') {
+    if (*(char *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x150)) != '\0') {
       QTask_FindType(arg1);
       return;
     }
-    iVal3 = *(int32_t *)((int32_t)arg1 + 0x130);
+    iVal3 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x130));
     sVal8 = Car_GetType();
     if (*(int16_t *)(iVal3 + 0x1c) == sVal8) {
-      ptrVal1 = (int32_t *)((int32_t)arg1 + 0x14c);
+      ptrVal1 = (int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14c));
       arg1 = 0.0;
       iVal4 = *(int32_t *)(*ptrVal1 + 0x2d4);
       iVal5 = *(int32_t *)(*(int32_t *)(iVal3 + 0x1b4) + 0x2d4);
@@ -78,7 +78,7 @@ void Wheel_Run(float arg1)
       iVal5 = iVal5 + *(int32_t *)(iVal6 + 0x148) * 0x14;
       *(float *)(iVal6 + 0x138) =
            *(float *)(iVal6 + 0x138) * 0.7 +
-           (arg1 / (*(float *)(iVal4 + 0x2e8) * 6.2831855)) * 6.2831855 * 0.3;
+           (arg1 / (*(float *)(uintptr_t)(int64_t)((iVal4 + 0x2e8)) * 6.2831855)) * 6.2831855 * 0.3;
       if (*(char *)(iVal5 + 0x11c) != '\0') {
         *(float *)(iVal6 + 0x144) =
              -(*(float *)(iVal5 + 0x120) * *(float *)(iVal2 + 0x72c) * 0.017453292);
@@ -92,7 +92,7 @@ void Wheel_Run(float arg1)
       }
     }
     else {
-      *(uint32_t *)((int32_t)arg1 + 0x138) = *(uint32_t *)(iVal2 + 0x720);
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x138)) = *(uint32_t *)(iVal2 + 0x720);
     }
     if (*(char *)(iVal2 + 0x744) != '\0') {
       *(uint32_t *)(iVal6 + 0x138) = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : Line2_Intersect
  * Module    : misc
- * Signature : void Line2_Intersect(float *arg1,float *arg2,float *arg3,float *arg4,float *arg5)
+ * Signature : uint32_t Line2_Intersect(float *arg1, float *arg2, float *arg3, float *arg4, float *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Line2_Intersect(float *arg1,float *arg2,float *arg3,float *arg4,float *arg5)
+uint32_t Line2_Intersect(float *arg1, float *arg2, float *arg3, float *arg4, float *arg5)
 {
   float fVal1;
   float fVal2;

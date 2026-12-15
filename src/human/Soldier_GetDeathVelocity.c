@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_GetDeathVelocity
  * Module    : human
- * Signature : void Soldier_GetDeathVelocity(double *arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
+ * Signature : uint32_t Soldier_GetDeathVelocity(double *arg1, int32_t arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "human.h"
 
-void Soldier_GetDeathVelocity(double *arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
+uint32_t Soldier_GetDeathVelocity(double *arg1, int32_t arg2, uint32_t arg3, uint32_t arg4)
 {
   float fVal1;
   char cVal2;
   int32_t iVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  double *dPtr6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  double *dPtr9;
+  double * dPtr6;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  double * dPtr9;
   long double fVal10;
   long double fVal11;
   int32_t local_678;
@@ -106,8 +106,8 @@ void Soldier_GetDeathVelocity(double *arg1,int32_t arg2,uint32_t arg3,uint32_t a
     dPtr9 = &local_65c;
     for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
       *(uint32_t *)dPtr9 = *(uint32_t *)dPtr6;
-      dPtr6 = (double *)((int32_t)dPtr6 + 4);
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
     }
     local_678 = 3;
     do {
@@ -116,9 +116,9 @@ void Soldier_GetDeathVelocity(double *arg1,int32_t arg2,uint32_t arg3,uint32_t a
       local_628 = local_628 + 0x48;
       do {
         Matrix_SetRotZ(&local_600,(float)local_660 * 22.0 * 0.017453292);
-        dPtr6 = (double *)((int32_t)local_5a8 + iVal3);
+        dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3));
         uPtr7 = (uint32_t *)(arg2 + 0x20);
-        uPtr8 = (uint32_t *)((int32_t)local_4d0 + iVal3);
+        uPtr8 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)local_4d0 + iVal3));
         for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
           *uPtr8 = *uPtr7;
           uPtr7 = uPtr7 + 1;
@@ -131,21 +131,21 @@ void Soldier_GetDeathVelocity(double *arg1,int32_t arg2,uint32_t arg3,uint32_t a
         for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
           *(uint32_t *)dPtr9 = *uPtr7;
           uPtr7 = uPtr7 + 1;
-          dPtr9 = (double *)((int32_t)dPtr9 + 4);
+          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
         }
         fVal1 = local_5e8 * (float)local_640 +
                 local_5e4 * (float)local_638 + local_5e0 * (float)local_630;
         local_608 = (double)fVal1;
-        *(double *)((int32_t)local_4d0 + iVal3 + 0x10) =
-             (double)(local_670 + (float)*(double *)((int32_t)local_4d0 + iVal3 + 0x10));
+        *(double *)(uintptr_t)(int64_t)(((int32_t)local_4d0 + iVal3 + 0x10)) =
+             (double)(local_670 + (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_4d0 + iVal3 + 0x10)));
         *dPtr6 = (double)(local_600 * (float)local_640 +
                            local_5fc * (float)local_638 + local_5f8 * (float)local_630 +
                           (float)*dPtr6);
         local_660 = local_660 + 1;
-        *(double *)((int32_t)local_5a8 + iVal3 + 8) =
-             local_610 + *(double *)((int32_t)local_5a8 + iVal3 + 8);
-        *(double *)((int32_t)local_5a8 + iVal3 + 0x10) =
-             (double)(local_670 + (float)*(double *)((int32_t)local_5a8 + iVal3 + 0x10) + fVal1);
+        *(double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3 + 8)) =
+             local_610 + *(double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3 + 8));
+        *(double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3 + 0x10)) =
+             (double)(local_670 + (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3 + 0x10)) + fVal1);
         iVal3 = iVal3 + 0x18;
       } while (local_660 < 2);
       local_670 = local_670 + 1638.4;
@@ -178,8 +178,8 @@ void Soldier_GetDeathVelocity(double *arg1,int32_t arg2,uint32_t arg3,uint32_t a
         dPtr9 = arg1;
         for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
           *(uint32_t *)dPtr9 = *(uint32_t *)dPtr6;
-          dPtr6 = (double *)((int32_t)dPtr6 + 4);
-          dPtr9 = (double *)((int32_t)dPtr9 + 4);
+          dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
         }
         *arg1 = (double)-(fVal1 * (float)*arg1);
         arg1[1] = (double)-(fVal1 * (float)arg1[1]);
@@ -197,8 +197,8 @@ void Soldier_GetDeathVelocity(double *arg1,int32_t arg2,uint32_t arg3,uint32_t a
         dPtr9 = arg1;
         for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
           *(uint32_t *)dPtr9 = *(uint32_t *)dPtr6;
-          dPtr6 = (double *)((int32_t)dPtr6 + 4);
-          dPtr9 = (double *)((int32_t)dPtr9 + 4);
+          dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
         }
         *arg1 = (double)-(fVal1 * (float)*arg1);
         arg1[1] = (double)-(fVal1 * (float)arg1[1]);
@@ -210,8 +210,8 @@ void Soldier_GetDeathVelocity(double *arg1,int32_t arg2,uint32_t arg3,uint32_t a
   *(uint32_t *)arg1 = 0;
   *(uint32_t *)(arg1 + 1) = 0;
   *(uint32_t *)(arg1 + 2) = 0;
-  *(uint32_t *)((int32_t)arg1 + 4) = 0;
-  *(uint32_t *)((int32_t)arg1 + 0xc) = 0;
-  *(uint32_t *)((int32_t)arg1 + 0x14) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 4)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xc)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Upload
  * Module    : sound
- * Signature : bool Sound_Upload(int32_t arg1,int32_t *arg2,char arg3)
+ * Signature : bool Sound_Upload(int32_t arg1, int32_t *arg2, int32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "sound.h"
 
-bool Sound_Upload(int32_t arg1,int32_t *arg2,char arg3)
+bool Sound_Upload(int32_t arg1, int32_t *arg2, int32_t arg3)
 {
-  int16_t *sPtr1;
-  int16_t *sPtr2;
+  int16_t * sPtr1;
+  int16_t * sPtr2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   uint32_t unaffESI;
-  uint32_t *uPtr7;
-  int32_t *ptrVal8;
-  uint32_t *uPtr9;
-  uint32_t *uPtr10;
-  uint32_t *uPtr11;
-  int32_t *ptrVal12;
+  uint32_t * uPtr7;
+  int32_t * ptrVal8;
+  uint32_t * uPtr9;
+  uint32_t * uPtr10;
+  uint32_t * uPtr11;
+  int32_t * ptrVal12;
   uint8_t local_8 [4];
   uint32_t local_4;
 

@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Draw
  * Module    : menu
- * Signature : void ToggleBox_Draw(float arg1)
+ * Signature : uint32_t ToggleBox_Draw(double arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ToggleBox_Draw(float arg1)
+uint32_t ToggleBox_Draw(double arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -37,14 +37,14 @@ void ToggleBox_Draw(float arg1)
   uint32_t stackU_c;
 
   iVal7 = (int32_t)arg1;
-  if (*(int32_t *)((int32_t)arg1 + 0xa4) == 0) {
-    stackI_10 = *(int32_t *)((int32_t)arg1 + 0x98);
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xa4)) == 0) {
+    stackI_10 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x98));
   }
   else {
-    stackI_10 = *(int32_t *)((int32_t)arg1 + 0x94);
+    stackI_10 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x94));
   }
   iVal8 = stackI_10;
-  iVal10 = MenuManager_GetFade(*(uint32_t *)((int32_t)arg1 + 0x44));
+  iVal10 = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)));
   arg1 = (float)(iVal10 + -8) * 0.125;
   if (arg1 <= 0.0) {
     arg1 = 0.0;

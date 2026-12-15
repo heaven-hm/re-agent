@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteInput
  * Module    : config
- * Signature : void Config_WriteInput(uint32_t arg1,int32_t arg2)
+ * Signature : uint32_t Config_WriteInput(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "config.h"
 
-void Config_WriteInput(uint32_t arg1,int32_t arg2)
+uint32_t Config_WriteInput(uint32_t arg1, int32_t arg2)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   uint32_t unaffEBX;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   int32_t iVal8;
   uint32_t unaffEDI;
-  uint8_t *uPtr9;
-  char *cPtr10;
-  char *cPtr11;
+  uint8_t * uPtr9;
+  char * cPtr10;
+  char * cPtr11;
   uint64_t uVal12;
   int32_t local_104;
   uint8_t local_100 [256];

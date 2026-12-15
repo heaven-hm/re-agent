@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_Close
  * Module    : anim
- * Signature : void AnimTask_Close(void)
+ * Signature : uint32_t AnimTask_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimTask_Close(void)
+uint32_t AnimTask_Close(void)
 {
   TaskType_Free(globalData_0054e1d8);
   globalData_0054e1d8 = 0x181;

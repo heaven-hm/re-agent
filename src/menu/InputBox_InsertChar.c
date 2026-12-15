@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_InsertChar
  * Module    : menu
- * Signature : void InputBox_InsertChar(int32_t arg1,int32_t arg2,char arg3)
+ * Signature : uint32_t InputBox_InsertChar(int32_t arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void InputBox_InsertChar(int32_t arg1,int32_t arg2,char arg3)
+uint32_t InputBox_InsertChar(int32_t arg1, int32_t arg2, int32_t arg3)
 {
   char cVal1;
   uint32_t uVal2;
-  char *cPtr3;
+  char * cPtr3;
   uint8_t local_40 [64];
 
   uVal2 = 0xffffffff;

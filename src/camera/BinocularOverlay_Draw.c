@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Draw
  * Module    : camera
- * Signature : void BinocularOverlay_Draw(int32_t arg1)
+ * Signature : uint32_t BinocularOverlay_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.818, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_Draw(int32_t arg1)
+uint32_t BinocularOverlay_Draw(int32_t arg1)
 {
   float fVal1;
   double dVal2;
@@ -27,16 +27,16 @@ void BinocularOverlay_Draw(int32_t arg1)
   int32_t iVal8;
   int32_t iVal9;
   uint32_t uVal10;
-  char *cPtr11;
+  char * cPtr11;
   int32_t iVal12;
-  uint8_t *uPtr13;
-  uint32_t *uPtr14;
-  double *dPtr15;
+  uint8_t * uPtr13;
+  uint32_t * uPtr14;
+  double * dPtr15;
   int32_t iVal16;
-  char *cPtr17;
+  char * cPtr17;
   int32_t iVal18;
   uint32_t uVal19;
-  uint8_t *uPtr20;
+  uint8_t * uPtr20;
   int32_t iVal21;
   float local_164;
   double local_15c;
@@ -71,7 +71,7 @@ void BinocularOverlay_Draw(int32_t arg1)
   for (iVal12 = 6; iVal12 != 0; iVal12 = iVal12 + -1) {
     *(uint32_t *)dPtr15 = *uPtr14;
     uPtr14 = uPtr14 + 1;
-    dPtr15 = (double *)((int32_t)dPtr15 + 4);
+    dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
   }
   local_13c = (double)fVal1;
   local_134 = (double)*(float *)(arg1 + 0x80);

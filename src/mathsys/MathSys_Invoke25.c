@@ -3,7 +3,7 @@
  *
  * Name      : MathSys_Invoke25
  * Module    : mathsys
- * Signature : void MathSys_Invoke25(char *arg1)
+ * Signature : uint32_t MathSys_Invoke25(char *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "mathsys.h"
 
-void MathSys_Invoke25(char *arg1)
+uint32_t MathSys_Invoke25(char *arg1)
 {
   char cVal1;
-  char *cPtr3;
-  char *cPtr2;
+  char * cPtr3;
+  char * cPtr2;
 
   cVal1 = *arg1;
   while ((cVal1 != '\0' && (cVal1 != globalData_00544280))) {

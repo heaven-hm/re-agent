@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_Update
  * Module    : menu
- * Signature : void MenuTextConditional_Update(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t MenuTextConditional_Update(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.308, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void MenuTextConditional_Update(int32_t arg1,uint32_t arg2)
+uint32_t MenuTextConditional_Update(int32_t arg1, uint32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;

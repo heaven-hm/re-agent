@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Create
  * Module    : editrigidobj
- * Signature : void EditRigidObj_Create(int32_t arg1)
+ * Signature : uint32_t EditRigidObj_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editrigidobj.h"
 
-void EditRigidObj_Create(int32_t arg1)
+uint32_t EditRigidObj_Create(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;

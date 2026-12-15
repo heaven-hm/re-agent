@@ -3,7 +3,7 @@
  *
  * Name      : Asm_Error
  * Module    : asm
- * Signature : void Asm_Error(uint32_t arg1,uint32_t arg2,uint8_t arg3)
+ * Signature : uint32_t Asm_Error(uint32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "asm.h"
 
-void Asm_Error(uint32_t arg1,uint32_t arg2,uint8_t arg3)
+uint32_t Asm_Error(uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
   uint8_t local_400 [1024];
 

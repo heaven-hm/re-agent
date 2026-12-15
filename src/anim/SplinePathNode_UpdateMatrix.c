@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_UpdateMatrix
  * Module    : anim
- * Signature : void SplinePathNode_UpdateMatrix(float arg1)
+ * Signature : uint32_t SplinePathNode_UpdateMatrix(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplinePathNode_UpdateMatrix(float arg1)
+uint32_t SplinePathNode_UpdateMatrix(double arg1)
 {
   float fVal1;
   int32_t iVal2;
@@ -38,31 +38,31 @@ void SplinePathNode_UpdateMatrix(float arg1)
   float local_10;
 
   iVal2 = (int32_t)arg1;
-  cVal3 = Vec3d_IsZero((double *)((int32_t)arg1 + 0x78));
+  cVal3 = Vec3d_IsZero((double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x78)));
   if (cVal3 != '\0') {
-    *(uint32_t *)((int32_t)arg1 + 0x38) = 0x3f800000;
-    *(uint32_t *)((int32_t)arg1 + 0x3c) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x40) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x44) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x48) = 0x3f800000;
-    *(uint32_t *)((int32_t)arg1 + 0x4c) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x50) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x54) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x58) = 0x3f800000;
-    *(uint32_t *)((int32_t)arg1 + 0x5c) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x38)) = 0x3f800000;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x3c)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x40)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x48)) = 0x3f800000;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x4c)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x50)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x54)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x58)) = 0x3f800000;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x5c)) = 0;
     return;
   }
-  fVal4 = (long double)*(double *)((int32_t)arg1 + 0x78);
-  fVal5 = (long double)*(double *)((int32_t)arg1 + 0x80);
-  local_14 = (float)*(double *)((int32_t)arg1 + 0x80);
-  fVal6 = (long double)*(double *)((int32_t)arg1 + 0x88);
-  local_10 = (float)*(double *)((int32_t)arg1 + 0x88);
-  local_24 = (float)(fVal5 * (long double)*(float *)((int32_t)arg1 + 0x58) -
-                    fVal6 * (long double)*(float *)((int32_t)arg1 + 0x4c));
-  local_20 = (float)-(fVal4 * (long double)*(float *)((int32_t)arg1 + 0x58) -
-                     fVal6 * (long double)*(float *)((int32_t)arg1 + 0x40));
-  local_1c = (float)(fVal4 * (long double)*(float *)((int32_t)arg1 + 0x4c) -
-                    fVal5 * (long double)*(float *)((int32_t)arg1 + 0x40));
+  fVal4 = (long double)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x78));
+  fVal5 = (long double)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x80));
+  local_14 = (float)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x80));
+  fVal6 = (long double)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x88));
+  local_10 = (float)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x88));
+  local_24 = (float)(fVal5 * (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x58)) -
+                    fVal6 * (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x4c)));
+  local_20 = (float)-(fVal4 * (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x58)) -
+                     fVal6 * (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x40)));
+  local_1c = (float)(fVal4 * (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x4c)) -
+                    fVal5 * (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x40)));
   if (((local_24 == 0.0) && (local_20 == 0.0)) && (local_1c == 0.0)) {
     fVal6 = (long double)local_14;
     fVal7 = (long double)local_10;

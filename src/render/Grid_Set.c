@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Set
  * Module    : render
- * Signature : void Grid_Set(int32_t arg1,int32_t arg2,int32_t arg3,uint8_t arg4)
+ * Signature : uint32_t Grid_Set(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Grid_Set(int32_t arg1,int32_t arg2,int32_t arg3,uint8_t arg4)
+uint32_t Grid_Set(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
 {
   *(uint8_t *)(*(int16_t *)(arg1 + 4) * arg3 + arg1 + 0x10 + arg2) = arg4;
   return;

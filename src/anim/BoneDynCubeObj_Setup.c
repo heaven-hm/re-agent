@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_Setup
  * Module    : anim
- * Signature : void BoneDynCubeObj_Setup(float arg1,uint32_t *arg2)
+ * Signature : uint32_t BoneDynCubeObj_Setup(double arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,14 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_Setup(float arg1,uint32_t *arg2)
+uint32_t BoneDynCubeObj_Setup(double arg1, uint32_t *arg2)
 {
+  uint32_t register0x00000010;
+  uint32_t _fStack000000e8;
+  uint32_t _fStack000000f0;
+  uint32_t _iStack000000a0;
   int32_t iVal1;
-  float *fPtr2;
+  float * fPtr2;
   float fVal3;
   float fVal4;
   float fVal5;
@@ -51,34 +55,34 @@ void BoneDynCubeObj_Setup(float arg1,uint32_t *arg2)
   float fVal32;
   int32_t iVal33;
   char cVal34;
-  int32_t *ptrVal35;
+  int32_t * ptrVal35;
   int32_t iVal36;
   int32_t iVal37;
   int32_t iVal38;
   uint32_t uVal39;
   float fVal40;
-  int32_t *ptrVal41;
-  uint32_t *uPtr42;
-  float *fPtr43;
-  uint64_t *uPtr44;
-  uint16_t *uPtr45;
+  int32_t * ptrVal41;
+  uint32_t * uPtr42;
+  float * fPtr43;
+  uint64_t * uPtr44;
+  uint16_t * uPtr45;
   bool bVal46;
   long double fVal47;
   char unaffRetaddr;
   char cStack00000026;
   char cStack00000027;
-  float *pfStack0000003c;
+  float * pfStack0000003c;
   float fStack00000054;
   float fStack00000058;
   float fStack0000005c;
   float inStack0000006c;
   float inStack00000070;
   float inStack00000074;
-  double *pdStack0000009c;
+  double * pdStack0000009c;
   int32_t iStack000000a0;
   int32_t iStack000000a4;
-  double *pdStack000000ac;
-  uint16_t *inStack000000c0;
+  double * pdStack000000ac;
+  uint16_t * inStack000000c0;
   int32_t iStack000000c4;
   uint64_t uStack000000e0;
   float fStack000000e8;
@@ -103,7 +107,7 @@ void BoneDynCubeObj_Setup(float arg1,uint32_t *arg2)
   float inStack0000013c;
   float fStack00000148;
   float afStack_7ffffffc [536870906];
-  float *fPtr48;
+  float * fPtr48;
 
   iVal33 = (int32_t)arg1;
   Unresolved_004A54A0();
@@ -111,8 +115,8 @@ void BoneDynCubeObj_Setup(float arg1,uint32_t *arg2)
   pdStack0000009c = (double *)arg2[1];
   ptrVal41 = (int32_t *)arg2[8];
   fPtr48 = (float *)((int32_t)register0x00000010 + 0x4148);
-  if (*(int32_t **)((int32_t)arg1 + 0x74) != (int32_t *)0x0) {
-    inStack00000114 = **(int32_t **)((int32_t)arg1 + 0x74);
+  if (*(int32_t **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x74)) != (int32_t *)0x0) {
+    inStack00000114 = **(int32_t **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x74));
     iVal36 = *(int32_t *)(*(int32_t *)(inStack00000114 + 0xc) + 0xc);
     if (((*(int32_t *)(iVal36 + 0x28) == 0) &&
         (ptrVal35 = (int32_t *)(arg2[5] * 0x20 + *(int32_t *)(iVal36 + 0x2c)), ptrVal35 != (int32_t *)0x0)) &&
@@ -120,11 +124,11 @@ void BoneDynCubeObj_Setup(float arg1,uint32_t *arg2)
       fPtr43 = (float *)ptrVal35[5];
       iVal36 = ptrVal35[1];
       if (((*(uint8_t *)(arg2 + 3) == 0xff) ||
-          ((CodePointer *)(&globalData_00a96ae0)
-                   [(uint32_t)*(uint8_t *)(arg2 + 3) * 0x180 + (uint32_t)*(uint16_t *)((int32_t)arg1 + 0x1c)]
+          ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
+                   [(uint32_t)*(uint8_t *)(arg2 + 3) * 0x180 + (uint32_t)*(uint16_t *)((int32_t)arg1 + 0x1c)])
            == (CodePointer *)0x0)) ||
-         ((*(CodePointer *)(&globalData_00a96ae0)
-                    [(uint32_t)*(uint8_t *)(arg2 + 3) * 0x180 + (uint32_t)*(uint16_t *)((int32_t)arg1 + 0x1c)])
+         ((*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
+                    [(uint32_t)*(uint8_t *)(arg2 + 3) * 0x180 + (uint32_t)*(uint16_t *)((int32_t)arg1 + 0x1c)]))
                     (), *(char *)arg2[4] != '\0')) {
         fVal40 = -NAN;
         if (0 < iVal36) {
@@ -132,7 +136,7 @@ void BoneDynCubeObj_Setup(float arg1,uint32_t *arg2)
           do {
             fVal13 = fPtr43[3];
             if (fVal40 != fVal13) {
-              iVal37 = *(int32_t *)((int32_t)arg1 + 0x70) + (int32_t)fVal13 * 0x84;
+              iVal37 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x70)) + (int32_t)fVal13 * 0x84;
               uPtr42 = (uint32_t *)(iVal37 + 0x24);
               uPtr44 = &uStack000000e0;
               for (iVal38 = 10; iVal38 != 0; iVal38 = iVal38 + -1) {
@@ -564,11 +568,11 @@ label_004d8299:
                   ptrVal41[0x18] = iStack000000a0;
                   ptrVal41[0x19] = iStack000000a4;
                   ptrVal41[0x12] = (int32_t)inStack000000c0 - ptrVal35[4] >> 3;
-                  iVal36 = *(int32_t *)((int32_t)&fStack00000148 + (uint32_t)*inStack000000c0 * 4);
+                  iVal36 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + (uint32_t)*inStack000000c0 * 4));
                   ptrVal41[0x11] = iVal36;
-                  iVal37 = *(int32_t *)((int32_t)&fStack00000148 + (uint32_t)inStack000000c0[1] * 4);
+                  iVal37 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + (uint32_t)inStack000000c0[1] * 4));
                   if ((iVal37 != iVal36) &&
-                     (iVal37 == *(int32_t *)((int32_t)&fStack00000148 + (uint32_t)inStack000000c0[2] * 4))) {
+                     (iVal37 == *(int32_t *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + (uint32_t)inStack000000c0[2] * 4)))) {
                     ptrVal41[0x11] = iVal37;
                   }
                 }

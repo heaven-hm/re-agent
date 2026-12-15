@@ -17,7 +17,7 @@
 
 int32_t * Unresolved_004A5F94(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
 
   ptrVal1 = &globalData_00543f28;
   if (globalData_00543f28 != arg1) {

@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_RemoveSlot
  * Module    : ai
- * Signature : void AIDetector_RemoveSlot(int32_t arg1)
+ * Signature : uint32_t AIDetector_RemoveSlot(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void AIDetector_RemoveSlot(int32_t arg1)
+uint32_t AIDetector_RemoveSlot(int32_t arg1)
 {
   TaskRef_Remove(*(uint32_t *)(arg1 + 8));
   *(uint8_t *)(arg1 + 0x2a) = 0;

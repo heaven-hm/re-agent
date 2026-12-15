@@ -3,7 +3,7 @@
  *
  * Name      : InputPort_ResetUnused
  * Module    : inputport
- * Signature : void InputPort_ResetUnused(void)
+ * Signature : uint32_t InputPort_ResetUnused(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "inputport.h"
 
-void InputPort_ResetUnused(void)
+uint32_t InputPort_ResetUnused(void)
 {
   _globalData_00a5ef98 = 0;
   return;

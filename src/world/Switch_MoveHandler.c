@@ -3,7 +3,7 @@
  *
  * Name      : Switch_MoveHandler
  * Module    : world
- * Signature : void Switch_MoveHandler(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Switch_MoveHandler(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "world.h"
 
-void Switch_MoveHandler(int32_t arg1,int32_t *arg2)
+uint32_t Switch_MoveHandler(int32_t arg1, int32_t *arg2)
 {
-  double *dPtr1;
+  double * dPtr1;
   float fVal2;
-  float *fPtr3;
-  int32_t *ptrVal4;
+  float * fPtr3;
+  int32_t * ptrVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint64_t *uPtr7;
-  uint32_t *uPtr8;
-  double *dPtr9;
-  uint32_t *uPtr10;
+  uint64_t * uPtr7;
+  uint32_t * uPtr8;
+  double * dPtr9;
+  uint32_t * uPtr10;
   long double fVal11;
   int32_t local_38;
-  uint32_t *local_34;
+  uint32_t * local_34;
   uint64_t local_30;
   uint64_t local_28;
   uint64_t local_20;
@@ -54,7 +54,7 @@ void Switch_MoveHandler(int32_t arg1,int32_t *arg2)
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *(uint32_t *)dPtr9 = *(uint32_t *)uPtr7;
     uPtr7 = (uint64_t *)((int32_t)uPtr7 + 4);
-    dPtr9 = (double *)((int32_t)dPtr9 + 4);
+    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
   }
   *dPtr1 = *(double *)*arg2 + *dPtr1;
   *(double *)(arg1 + 0xf8) = *(double *)(*arg2 + 8) + *(double *)(arg1 + 0xf8);
@@ -138,7 +138,7 @@ void Switch_MoveHandler(int32_t arg1,int32_t *arg2)
                   (uPtr8,&local_38);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr8 != (uint32_t *)0x0);
   }
   return;

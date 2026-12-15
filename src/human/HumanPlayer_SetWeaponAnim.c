@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_SetWeaponAnim
  * Module    : human
- * Signature : void HumanPlayer_SetWeaponAnim(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_SetWeaponAnim(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanPlayer_SetWeaponAnim(int32_t arg1,int32_t arg2)
+uint32_t HumanPlayer_SetWeaponAnim(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -50,39 +50,39 @@ void HumanPlayer_SetWeaponAnim(int32_t arg1,int32_t arg2)
     return;
   }
   iVal3 = Weapon_GetType(iVal3);
-  switch(arg2) {
-  case 1:
-  case 9:
+  switch(igi_float_bits(arg2)) {
+  case 1065353216u:
+  case 1091567616u:
     iVal7 = *(int32_t *)(iVal3 + 0x67c);
     iVal8 = *(int32_t *)(iVal3 + 0x694);
     uVal5 = 1;
     uVal6 = 1;
     break;
-  case 2:
+  case 1073741824u:
     iVal7 = *(int32_t *)(iVal3 + 0x680);
     iVal8 = *(int32_t *)(iVal3 + 0x698);
     uVal5 = 1;
     uVal6 = 1;
     break;
-  case 3:
+  case 1077936128u:
     iVal7 = *(int32_t *)(iVal3 + 0x680);
     iVal8 = *(int32_t *)(iVal3 + 0x69c);
     uVal5 = 1;
     uVal6 = 1;
     break;
-  case 4:
+  case 1082130432u:
     iVal7 = *(int32_t *)(iVal3 + 0x67c);
     iVal8 = *(int32_t *)(iVal3 + 0x6a0);
     uVal5 = 1;
     uVal6 = 1;
     break;
-  case 5:
+  case 1084227584u:
     iVal7 = *(int32_t *)(iVal3 + 0x67c);
     iVal8 = *(int32_t *)(iVal3 + 0x6a4);
     uVal5 = 1;
     uVal6 = 1;
     break;
-  case 6:
+  case 1086324736u:
     iVal7 = *(int32_t *)(iVal3 + 0x684);
     iVal8 = *(int32_t *)(iVal3 + 0x6a8);
     local_10 = 0;
@@ -92,12 +92,12 @@ void HumanPlayer_SetWeaponAnim(int32_t arg1,int32_t arg2)
     fVal10 = (long double)BoneObj_GetTicksPerFrame();
     local_8 = (float)(fVal10 * (long double)(float)(fVal9 * (long double)0.175) * (long double)30.0);
     break;
-  case 7:
+  case 1088421888u:
     iVal7 = *(int32_t *)(iVal3 + 0x690);
     iVal8 = *(int32_t *)(iVal3 + 0x6ac);
     goto label_004139c0;
-  case 8:
-    iVal2 = *(int32_t *)(arg1 + 0x4e8);
+  case 1090519040u:
+    iVal2 = *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x4e8));
     if (iVal2 == 0) {
       iVal7 = *(int32_t *)(iVal3 + 0x684);
       iVal8 = *(int32_t *)(iVal3 + 0x6a8);
@@ -111,7 +111,7 @@ void HumanPlayer_SetWeaponAnim(int32_t arg1,int32_t arg2)
       iVal8 = *(int32_t *)(iVal3 + 0x6a8);
     }
     goto label_004139c0;
-  case 10:
+  case 1092616192u:
     iVal7 = *(int32_t *)(iVal3 + 0x67c);
     iVal8 = *(int32_t *)(iVal3 + 0x694);
     uVal5 = 1;

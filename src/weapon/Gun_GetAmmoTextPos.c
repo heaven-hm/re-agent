@@ -3,7 +3,7 @@
  *
  * Name      : Gun_GetAmmoTextPos
  * Module    : weapon
- * Signature : void Gun_GetAmmoTextPos(float *arg1,float *arg2,int32_t arg3,int32_t arg4)
+ * Signature : uint32_t Gun_GetAmmoTextPos(float *arg1, float *arg2, int32_t arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Gun_GetAmmoTextPos(float *arg1,float *arg2,int32_t arg3,int32_t arg4)
+uint32_t Gun_GetAmmoTextPos(float *arg1, float *arg2, int32_t arg3, int32_t arg4)
 {
-  int32_t *ptrVal1;
-  uint32_t *uPtr2;
+  int32_t * ptrVal1;
+  uint32_t * uPtr2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
@@ -49,7 +49,7 @@ void Gun_GetAmmoTextPos(float *arg1,float *arg2,int32_t arg3,int32_t arg4)
   }
   Game_DataSymbolLoad(stackArr_10,&globalData_00540464,uVal8);
   iVal3 = arg4;
-  Text_SetString(*(uint32_t *)(arg4 + 0x4e0),stackArr_10);
+  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((arg4 + 0x4e0)),stackArr_10);
   iVal7 = iVal3 + 0x14c;
   if (*ptrVal1 != 0xc) {
     iVal7 = iVal3 + 0xec;
@@ -58,7 +58,7 @@ void Gun_GetAmmoTextPos(float *arg1,float *arg2,int32_t arg3,int32_t arg4)
   *arg2 = (float)iVal5 * 0.8958333 + 4.0;
   arg4 = Sprite_Width(iVal7);
   *arg1 = *arg1 - (float)arg4;
-  iVal4 = Text_GetWidth(*(uint32_t *)(iVal3 + 0x4e0));
+  iVal4 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal3 + 0x4e0)));
   *arg1 = *arg1 - (float)iVal4;
   return;
 }

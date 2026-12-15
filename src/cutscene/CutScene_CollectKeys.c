@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_CollectKeys
  * Module    : cutscene
- * Signature : void CutScene_CollectKeys(int32_t arg1,int32_t *arg2,int32_t arg3,float *arg4,float arg5)
+ * Signature : uint32_t CutScene_CollectKeys(int32_t arg1, int32_t *arg2, int32_t arg3, float *arg4, double arg5)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "cutscene.h"
 
-void CutScene_CollectKeys(int32_t arg1,int32_t *arg2,int32_t arg3,float *arg4,float arg5)
+uint32_t CutScene_CollectKeys(int32_t arg1, int32_t *arg2, int32_t arg3, float *arg4, double arg5)
 {
   int16_t sVal1;
   uint32_t uVal2;
@@ -31,7 +31,7 @@ void CutScene_CollectKeys(int32_t arg1,int32_t *arg2,int32_t arg3,float *arg4,fl
       uVal2 = EditCamera_GetType();
       iVal3 = Task_FindChild(arg3,uVal2);
       if (iVal3 != 0) {
-        CutScene_CollectKeys(arg1,arg2,iVal3,arg4,arg5);
+        ((uint32_t (*)())CutScene_CollectKeys)(arg1,arg2,iVal3,arg4,arg5);
       }
       uVal2 = EditCamera_GetType();
       arg3 = Task_FindNext(arg3,uVal2);

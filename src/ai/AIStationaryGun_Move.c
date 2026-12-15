@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Move
  * Module    : ai
- * Signature : void AIStationaryGun_Move(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t AIStationaryGun_Move(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_Move(int32_t arg1,uint32_t *arg2)
+uint32_t AIStationaryGun_Move(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
-  double *dPtr2;
-  int32_t *ptrVal3;
+  double * dPtr2;
+  int32_t * ptrVal3;
   float fVal4;
   float fVal5;
   float fVal6;
@@ -27,12 +27,12 @@ void AIStationaryGun_Move(int32_t arg1,uint32_t *arg2)
   float fVal8;
   uint32_t uVal9;
   int32_t iVal10;
-  uint64_t *uPtr11;
-  float *fPtr12;
-  float *fPtr13;
-  uint32_t *uPtr14;
-  double *dPtr15;
-  float *fPtr16;
+  uint64_t * uPtr11;
+  float * fPtr12;
+  float * fPtr13;
+  uint32_t * uPtr14;
+  double * dPtr15;
+  float * fPtr16;
   long double fVal17;
   uint64_t stackU_94;
   uint64_t stackU_8c;
@@ -76,7 +76,7 @@ void AIStationaryGun_Move(int32_t arg1,uint32_t *arg2)
   for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
     *(uint32_t *)dPtr15 = *(uint32_t *)uPtr11;
     uPtr11 = (uint64_t *)((int32_t)uPtr11 + 4);
-    dPtr15 = (double *)((int32_t)dPtr15 + 4);
+    dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
   }
   stackD_40 = stackU_94 + *dPtr2;
   stackD_38 = stackD_38 + dPtr2[1];
@@ -172,7 +172,7 @@ void AIStationaryGun_Move(int32_t arg1,uint32_t *arg2)
                   (uPtr14,&stackU_94);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr14 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr14 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr14 != (uint32_t *)0x0);
   }
   return;

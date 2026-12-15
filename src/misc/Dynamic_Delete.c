@@ -3,7 +3,7 @@
  *
  * Name      : Dynamic_Delete
  * Module    : misc
- * Signature : void Dynamic_Delete(void)
+ * Signature : uint32_t Dynamic_Delete(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Dynamic_Delete(void)
+uint32_t Dynamic_Delete(void)
 {
   globalData_00a758ac = 0;
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : QCube_AddCallback
  * Module    : object
- * Signature : void QCube_AddCallback(uint32_t arg1)
+ * Signature : uint32_t QCube_AddCallback(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void QCube_AddCallback(uint32_t arg1)
+uint32_t QCube_AddCallback(uint32_t arg1)
 {
-  uint32_t *uPtr1;
-  int32_t *ptrVal2;
+  uint32_t * uPtr1;
+  int32_t * ptrVal2;
   int32_t iVal3;
 
   iVal3 = 0;

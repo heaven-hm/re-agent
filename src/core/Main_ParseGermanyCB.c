@@ -3,7 +3,7 @@
  *
  * Name      : Main_ParseGermanyCB
  * Module    : core
- * Signature : void Main_ParseGermanyCB(void)
+ * Signature : uint32_t Main_ParseGermanyCB(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Main_ParseGermanyCB(void)
+uint32_t Main_ParseGermanyCB(void)
 {
   AppContext_SetCountry(string_Germany_00541d60);
   AppContext_SetGerman(1);

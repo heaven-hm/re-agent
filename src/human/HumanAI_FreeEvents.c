@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FreeEvents
  * Module    : human
- * Signature : void HumanAI_FreeEvents(int32_t arg1)
+ * Signature : uint32_t HumanAI_FreeEvents(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanAI_FreeEvents(int32_t arg1)
+uint32_t HumanAI_FreeEvents(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
   int32_t iVal4;
 
   iVal4 = 0x18;
@@ -34,6 +34,6 @@ void HumanAI_FreeEvents(int32_t arg1)
     uPtr3 = uPtr3 + 3;
     iVal4 = iVal4 + -1;
   } while (iVal4 != 0);
-  *(uint32_t *)(arg1 + 0x8e0) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x8e0)) = 0;
   return;
 }

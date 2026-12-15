@@ -13,18 +13,18 @@
 extern "C" {
 #endif
 
-void GenericPhysicsObj_Close(void);
-void GenericPhysicsObj_Collide(uint32_t arg1);
-void GenericPhysicsObj_Create(uint32_t arg1);
-void GenericPhysicsObj_Delete(uint32_t arg1);
-void GenericPhysicsObj_Explode(int32_t arg1,int32_t arg2);
-void GenericPhysicsObj_GetParams(uint32_t arg1,uint32_t *arg2);
-void GenericPhysicsObj_Hit(int32_t arg1,int32_t arg2);
-void GenericPhysicsObj_Init(int32_t arg1);
-int32_t GenericPhysicsObj_New (uint32_t arg1,uint32_t *arg2,uint32_t *arg3,char *arg4, uint32_t *arg5);
-void GenericPhysicsObj_Open(void);
-void GenericPhysicsObj_ParamsChanged(int32_t arg1);
-void GenericPhysicsObj_Run(int32_t arg1);
+uint32_t GenericPhysicsObj_Close();
+uint32_t GenericPhysicsObj_Collide();
+uint32_t GenericPhysicsObj_Create();
+uint32_t GenericPhysicsObj_Delete();
+uint32_t GenericPhysicsObj_Explode();
+uint32_t GenericPhysicsObj_GetParams();
+uint32_t GenericPhysicsObj_Hit();
+uint32_t GenericPhysicsObj_Init();
+int32_t GenericPhysicsObj_New();
+uint32_t GenericPhysicsObj_Open();
+uint32_t GenericPhysicsObj_ParamsChanged();
+uint32_t GenericPhysicsObj_Run();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EngineEvents_Init
  * Module    : misc
- * Signature : void EngineEvents_Init(void)
+ * Signature : uint32_t EngineEvents_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void EngineEvents_Init(void)
+uint32_t EngineEvents_Init(void)
 {
   globalData_00a845e1 = QTask_UnableToAllocateEven(0);
   globalData_00a845e0 = QTask_UnableToAllocateEven(0);

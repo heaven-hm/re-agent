@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_GetParams
  * Module    : weapon
- * Signature : void GunHolder_GetParams(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t GunHolder_GetParams(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void GunHolder_GetParams(uint32_t arg1,uint32_t *arg2)
+uint32_t GunHolder_GetParams(uint32_t arg1, uint32_t *arg2)
 {
   *arg2 = globalData_005be328;
   return;

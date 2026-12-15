@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterSymbol
  * Module    : script
- * Signature : void Script_RegisterSymbol(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
+ * Signature : uint32_t Script_RegisterSymbol(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-void Script_RegisterSymbol(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
+uint32_t Script_RegisterSymbol(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
 
   Mem_PushMode(1);
   uPtr1 = (uint32_t *)Mem_Alloc(0x1c,4);

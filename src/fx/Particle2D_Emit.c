@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Emit
  * Module    : fx
- * Signature : void Particle2D_Emit(uint32_t arg1,uint32_t arg2,float *arg3,float arg4, float arg5,float arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11,uint32_t arg12)
+ * Signature : uint32_t Particle2D_Emit(uint32_t arg1, uint32_t arg2, float *arg3, double arg4, double arg5, double arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Particle2D_Emit(uint32_t arg1,uint32_t arg2,float *arg3,float arg4, float arg5,float arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11,uint32_t arg12)
+uint32_t Particle2D_Emit(uint32_t arg1, uint32_t arg2, float *arg3, double arg4, double arg5, double arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12)
 {
   float fVal1;
   float fVal2;

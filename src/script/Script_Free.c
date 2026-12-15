@@ -3,7 +3,7 @@
  *
  * Name      : Script_Free
  * Module    : script
- * Signature : void Script_Free(int32_t arg1)
+ * Signature : uint32_t Script_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void Script_Free(int32_t arg1)
+uint32_t Script_Free(int32_t arg1)
 {
   if (*(int32_t *)(arg1 + 0x8c) == 0) {
     Resource_Unload(arg1);

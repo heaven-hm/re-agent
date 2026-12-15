@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_RaiseUpdate
  * Module    : human
- * Signature : void SoldierFemale_RaiseUpdate(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t SoldierFemale_RaiseUpdate(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void SoldierFemale_RaiseUpdate(int32_t arg1,uint32_t arg2)
+uint32_t SoldierFemale_RaiseUpdate(int32_t arg1, uint32_t arg2)
 {
   uint32_t uVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
 
   uVal1 = *(uint32_t *)(arg1 + 8);
   if ((uVal1 & 4) == 0) {

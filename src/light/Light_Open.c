@@ -3,7 +3,7 @@
  *
  * Name      : Light_Open
  * Module    : light
- * Signature : void Light_Open(void)
+ * Signature : uint32_t Light_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "light.h"
 
-void Light_Open(void)
+uint32_t Light_Open(void)
 {
   Pool_Init(&globalData_00b041e0,0x28,3,4);
   return;

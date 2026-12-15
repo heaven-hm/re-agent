@@ -3,7 +3,7 @@
  *
  * Name      : Config_RemoveLanguageAlias
  * Module    : config
- * Signature : void Config_RemoveLanguageAlias(void)
+ * Signature : uint32_t Config_RemoveLanguageAlias(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "config.h"
 
-void Config_RemoveLanguageAlias(void)
+uint32_t Config_RemoveLanguageAlias(void)
 {
   if (globalData_00537b90 != '\0') {
     Alias_Remove(string_LANGUAGE_005382dc);

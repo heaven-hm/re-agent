@@ -3,7 +3,7 @@
  *
  * Name      : _output
  * Module    : misc
- * Signature : int32_t _output(uint32_t arg1,uint8_t *arg2,uint32_t *arg3)
+ * Signature : int32_t _output(uint32_t arg1, uint8_t *arg2, uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "misc.h"
 
-int32_t _output(uint32_t arg1,uint8_t *arg2,uint32_t *arg3)
+int32_t _output(uint32_t arg1, uint8_t *arg2, uint32_t *arg3)
 {
-  uint8_t *bPtr1;
+  uint8_t * bPtr1;
   int16_t sVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint8_t *uPtr5;
-  int16_t *sPtr6;
-  int32_t *ptrVal7;
+  uint8_t * uPtr5;
+  int16_t * sPtr6;
+  int32_t * ptrVal7;
   int32_t iVal8;
   uint8_t bVal9;
   int32_t iVal10;
@@ -47,8 +47,8 @@ int32_t _output(uint32_t arg1,uint8_t *arg2,uint32_t *arg3)
   char local_19;
   int32_t local_18;
   int32_t local_14;
-  uint8_t *local_10;
-  int16_t *local_c;
+  uint8_t * local_10;
+  int16_t * local_c;
   uint32_t local_8;
 
   local_34 = 0;
@@ -65,8 +65,8 @@ int32_t _output(uint32_t arg1,uint8_t *arg2,uint32_t *arg3)
         uVal3 = (uint8_t)"GAIsProcessorFeaturePresent"[(char)bVal9 + 0x12] & 0xf;
       }
       local_34 = (int32_t)(char)(&globalData_00534680)[uVal3 * 8 + local_34] >> 4;
-      switch(local_34) {
-      case 0:
+      switch(igi_float_bits(local_34)) {
+      case 0u:
 switchTable_004a778e_caseD_0:
         local_28 = 0;
         if ((globalPointer_globalData_00544070[(uint32_t)bVal9 * 2 + 1] & 0x80) != 0) {
@@ -76,7 +76,7 @@ switchTable_004a778e_caseD_0:
         }
         Unresolved_004A7E61((int32_t)(char)bVal9,arg1,&local_18);
         break;
-      case 1:
+      case 1065353216u:
         local_14 = -1;
         local_38 = 0;
         local_2c = 0;
@@ -85,7 +85,7 @@ switchTable_004a778e_caseD_0:
         local_8 = 0;
         local_28 = 0;
         break;
-      case 2:
+      case 1073741824u:
         if (bVal9 == 0x20) {
           local_8 = local_8 | 2;
         }
@@ -102,7 +102,7 @@ switchTable_004a778e_caseD_0:
           local_8 = local_8 | 8;
         }
         break;
-      case 3:
+      case 1077936128u:
         if (bVal9 == 0x2a) {
           local_24 = Unresolved_004A7EFF(&arg3);
           if (local_24 < 0) {
@@ -114,10 +114,10 @@ switchTable_004a778e_caseD_0:
           local_24 = (char)bVal9 + -0x30 + local_24 * 10;
         }
         break;
-      case 4:
+      case 1082130432u:
         local_14 = 0;
         break;
-      case 5:
+      case 1084227584u:
         if (bVal9 == 0x2a) {
           local_14 = Unresolved_004A7EFF(&arg3);
           if (local_14 < 0) {
@@ -128,7 +128,7 @@ switchTable_004a778e_caseD_0:
           local_14 = (char)bVal9 + -0x30 + local_14 * 10;
         }
         break;
-      case 6:
+      case 1086324736u:
         if (bVal9 == 0x49) {
           if ((*arg2 != 0x36) || (bPtr1[2] != 0x34)) {
             local_34 = 0;
@@ -147,7 +147,7 @@ switchTable_004a778e_caseD_0:
           local_8 = local_8 | 0x800;
         }
         break;
-      case 7:
+      case 1088421888u:
         sPtr6 = local_c;
         if ((char)bVal9 < 'h') {
           if ('d' < (char)bVal9) {

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A67E4
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A67E4(int32_t arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Unresolved_004A67E4(int32_t arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A67E4(int32_t arg1,int32_t arg2,uint32_t arg3)
+uint32_t Unresolved_004A67E4(int32_t arg1, int32_t arg2, uint32_t arg3)
 {
-  uint8_t *inEAX;
+  uint32_t register0x00000010;
+  uint8_t * inEAX;
   int32_t iVal1;
   int32_t extraOutECX;
   uint8_t inDH;
-  uint8_t *uPtr2;
-  uint8_t *unaffESI;
+  uint8_t * uPtr2;
+  uint8_t * unaffESI;
   int32_t iVal3;
   int32_t stackI_c;
   uint32_t stackU_8;

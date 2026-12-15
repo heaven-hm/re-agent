@@ -23,11 +23,11 @@ int32_t Mesh3D_GetBoneMeshLOD(int32_t arg1)
   float fVal4;
   float fVal5;
   float fVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   int32_t iVal8;
-  uint8_t *uPtr9;
-  int32_t *ptrVal10;
-  float *fPtr11;
+  uint8_t * uPtr9;
+  int32_t * ptrVal10;
+  float * fPtr11;
   int32_t iVal12;
   int32_t iVal13;
   long double fVal14;

@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_RunHandler
  * Module    : vehicle
- * Signature : void Vehicle_RunHandler(void)
+ * Signature : uint32_t Vehicle_RunHandler(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Vehicle_RunHandler(void)
+uint32_t Vehicle_RunHandler(void)
 {
   Error_Show(string_Vehicle_run_handler_must_be_over_0054e25c);
   do {

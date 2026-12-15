@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Open
  * Module    : fx
- * Signature : void Particle2D_Open(void)
+ * Signature : uint32_t Particle2D_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Particle2D_Open(void)
+uint32_t Particle2D_Open(void)
 {
   uint16_t extraOutVar;
   uint32_t uVal1;

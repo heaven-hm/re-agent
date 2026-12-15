@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Init
  * Module    : weapon
- * Signature : void GunHolder_Init(void)
+ * Signature : uint32_t GunHolder_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.947, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void GunHolder_Init(void)
+uint32_t GunHolder_Init(void)
 {
   Unresolved_004A54A0();
   RigidDynCubeObj_GetType();

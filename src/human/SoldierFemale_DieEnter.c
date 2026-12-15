@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_DieEnter
  * Module    : human
- * Signature : void SoldierFemale_DieEnter(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t SoldierFemale_DieEnter(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void SoldierFemale_DieEnter(int32_t arg1,int32_t arg2)
+uint32_t SoldierFemale_DieEnter(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -29,7 +29,7 @@ void SoldierFemale_DieEnter(int32_t arg1,int32_t arg2)
   Weapon_DeleteAll(arg2);
   *(uint8_t *)(arg2 + 0x33d) = 0;
   *(uint8_t *)(arg2 + 0x696) = 1;
-  iVal1 = HumanDamage_GetZone(arg2 + 0x254,*(uint32_t *)(arg2 + 0x2e8));
+  iVal1 = HumanDamage_GetZone(arg2 + 0x254,*(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x2e8)));
   if (((iVal2 == 0) || (iVal2 = *(int32_t *)(iVal2 + 0x3ad0), iVal2 == -1)) || (iVal2 == -1)) {
     iVal2 = *(int32_t *)(iVal1 + 8);
   }

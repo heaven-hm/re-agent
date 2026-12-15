@@ -3,7 +3,7 @@
  *
  * Name      : Codec_Register
  * Module    : core
- * Signature : void Codec_Register(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Codec_Register(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Codec_Register(int32_t arg1,uint32_t arg2)
+uint32_t Codec_Register(int32_t arg1, uint32_t arg2)
 {
   *(uint32_t *)(&globalData_00a845d8 + arg1 * 4) = arg2;
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Mesh_SkinBones
  * Module    : render
- * Signature : void Mesh_SkinBones(float *arg1)
+ * Signature : uint32_t Mesh_SkinBones(float *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Mesh_SkinBones(float *arg1)
+uint32_t Mesh_SkinBones(float *arg1)
 {
   float fVal1;
   int32_t iVal2;
@@ -25,8 +25,8 @@ void Mesh_SkinBones(float *arg1)
   int32_t unaffEBP;
   float fVal5;
   int32_t unaffESI;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   long double fVal8;
   uint8_t stackArr_1d0 [4];
   int32_t stackI_1cc;
@@ -51,18 +51,18 @@ void Mesh_SkinBones(float *arg1)
   uint32_t stackArr_a8 [42];
 
   fVal5 = *arg1;
-  iVal4 = *(int32_t *)((int32_t)fVal5 + 0x74);
+  iVal4 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0x74));
   if ((iVal4 != 0) &&
      (stackI_1cc = iVal4, stackF_1bc = fVal5, iVal2 = Mesh3D_ExcludeBone(fVal5,stackArr_1d0),
      iVal2 == 0)) {
     iVal2 = Mesh3D_GetBoneMeshLOD(fVal5);
-    if (*(int32_t *)((int32_t)fVal5 + 0xd4) == 0) {
+    if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0xd4)) == 0) {
       iVal2 = 0;
     }
     else if (iVal2 == -1) {
       return;
     }
-    if (*(int32_t *)((int32_t)fVal5 + 0xd4) == 0) {
+    if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0xd4)) == 0) {
       uPtr6 = &globalData_00bcaae0;
       uPtr7 = stackArr_a8;
       for (iVal4 = 0x2a; iVal4 != 0; iVal4 = iVal4 + -1) {
@@ -77,8 +77,8 @@ void Mesh_SkinBones(float *arg1)
         uPtr6 = uPtr6 + 1;
         uPtr7 = uPtr7 + 1;
       }
-      stackF_150 = (float)(&globalData_00b81700)[*(int32_t *)((int32_t)fVal5 + 0xd4)];
-      fVal1 = _globalData_00bcabc4 * (float)(&globalData_00b81700)[*(int32_t *)((int32_t)fVal5 + 0xd4)];
+      stackF_150 = (float)(&globalData_00b81700)[*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0xd4))];
+      fVal1 = _globalData_00bcabc4 * (float)(&globalData_00b81700)[*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0xd4))];
       fVal8 = (long double)Display_GetAspect();
       stackF_14c = (float)((long double)fVal1 / (fVal8 * (long double)_globalData_00bcabc0));
       stackF_148 = _globalData_00bcabc8 / stackF_150;
@@ -90,12 +90,12 @@ void Mesh_SkinBones(float *arg1)
     }
     iVal4 = *(int32_t *)(*(int32_t *)(*(int32_t *)(iVal4 + iVal2 * 4) + 0xc) + 0xc);
     stackF_1c8 = globalData_00bcabec *
-                 (float)((long double)*(double *)((int32_t)fVal5 + 0x20) - (long double)_globalData_00bcab08);
+                 (float)((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0x20)) - (long double)_globalData_00bcab08);
     stackU_194 = 0;
     stackF_1c4 = globalData_00bcabec *
-                 (float)((long double)*(double *)((int32_t)fVal5 + 0x28) - (long double)_globalData_00bcab10);
+                 (float)((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0x28)) - (long double)_globalData_00bcab10);
     stackF_1c0 = (float)((long double)globalData_00bcabec *
-                        ((long double)*(double *)((int32_t)fVal5 + 0x30) - (long double)_globalData_00bcab18));
+                        ((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0x30)) - (long double)_globalData_00bcab18));
     afStack_1b8[0] = globalData_00bcabec;
     afStack_1b8[1] = 0.0;
     afStack_1b8[2] = 0.0;
@@ -107,7 +107,7 @@ void Mesh_SkinBones(float *arg1)
     stackF_198 = globalData_00bcabec;
     Direct3D_MakeMatrix(stackArr_e8,afStack_1b8,&stackF_1c8);
     (**(CodePointer **)(*globalData_005ca114 + 0x2c))(globalData_005ca114,1,stackArr_e8);
-    Fog_SetRange((double *)((int32_t)fVal5 + 0x20),*(uint32_t *)(iVal4 + 0x3c));
+    Fog_SetRange((double *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0x20)),*(uint32_t *)(iVal4 + 0x3c));
     if (*(int32_t *)(iVal4 + 0x20) == 1) {
       uPtr6 = *(uint32_t **)(iVal4 + 0x24);
       iVal4 = uPtr6[7];
@@ -164,7 +164,7 @@ void Mesh_SkinBones(float *arg1)
         iVal4 = iVal4 + 0x1c + (uint32_t)*(uint16_t *)(iVal4 + 0xe);
       }
     }
-    if (*(int32_t *)((int32_t)fVal5 + 0xd4) == 0) {
+    if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal5 + 0xd4)) == 0) {
       TransContext_Select(stackArr_b4);
     }
   }

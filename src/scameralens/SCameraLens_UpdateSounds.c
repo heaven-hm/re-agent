@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_UpdateSounds
  * Module    : scameralens
- * Signature : void SCameraLens_UpdateSounds(int32_t arg1)
+ * Signature : uint32_t SCameraLens_UpdateSounds(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_UpdateSounds(int32_t arg1)
+uint32_t SCameraLens_UpdateSounds(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
-  char *cPtr5;
+  char * cPtr5;
 
   iVal4 = 0;
   ptrVal1 = *(int32_t **)(arg1 + 0x25c4);

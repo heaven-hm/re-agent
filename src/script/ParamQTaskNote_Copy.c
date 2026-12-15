@@ -3,7 +3,7 @@
  *
  * Name      : ParamQTaskNote_Copy
  * Module    : script
- * Signature : void ParamQTaskNote_Copy(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t ParamQTaskNote_Copy(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-void ParamQTaskNote_Copy(uint32_t arg1,uint32_t *arg2)
+uint32_t ParamQTaskNote_Copy(uint32_t arg1, uint32_t *arg2)
 {
   char cVal1;
-  char *cPtr2;
+  char * cPtr2;
   uint32_t uVal3;
   uint32_t uVal4;
-  char *cPtr5;
+  char * cPtr5;
 
   cPtr2 = (char *)TaskNote_GetText(arg1);
   uVal3 = 0xffffffff;

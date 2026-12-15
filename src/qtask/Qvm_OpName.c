@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpName
  * Module    : qtask
- * Signature : void Qvm_OpName(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Qvm_OpName(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "qtask.h"
 
-void Qvm_OpName(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t Qvm_OpName(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   char cVal1;
   uint32_t uVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
-  char *cPtr5;
-  uint8_t **uPtrPtr6;
+  uint32_t * uPtr4;
+  char * cPtr5;
+  uint8_t ** uPtrPtr6;
 
-  switch(arg3) {
-  case 0:
+  switch(igi_float_bits(arg3)) {
+  case 0u:
     cPtr5 = &globalData_00547d5c;
     break;
-  case 1:
+  case 1065353216u:
     cPtr5 = &globalData_00547d58;
     break;
-  case 2:
+  case 1073741824u:
     cPtr5 = &globalData_00547d50;
     break;
-  case 3:
+  case 1077936128u:
     cPtr5 = string_PUSHB_00547d48;
     break;
-  case 4:
+  case 1082130432u:
     cPtr5 = string_PUSHW_00547d40;
     break;
-  case 5:
+  case 1084227584u:
     cPtr5 = string_PUSHF_00547d38;
     break;
-  case 6:
+  case 1086324736u:
     cPtr5 = string_PUSHA_00547d30;
     break;
-  case 7:
+  case 1088421888u:
     cPtr5 = string_PUSHS_00547d28;
     break;
-  case 8:
+  case 1090519040u:
     cPtr5 = string_PUSHSI_00547d20;
     break;
-  case 9:
+  case 1091567616u:
     cPtr5 = string_PUSHSIB_00547d18;
     break;
-  case 10:
+  case 1092616192u:
     cPtr5 = string_PUSHSIW_00547d10;
     break;
   case 0xb:

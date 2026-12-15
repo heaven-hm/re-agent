@@ -3,7 +3,7 @@
  *
  * Name      : Math_InitTables
  * Module    : misc
- * Signature : void Math_InitTables(void)
+ * Signature : uint32_t Math_InitTables(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Math_InitTables(void)
+uint32_t Math_InitTables(void)
 {
-  float *fPtr1;
+  float * fPtr1;
   long double fVal2;
   long double fVal3;
   int32_t local_4;

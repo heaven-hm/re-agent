@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoCount
  * Module    : weapon
- * Signature : void Gun_DrawAmmoCount(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Gun_DrawAmmoCount(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Gun_DrawAmmoCount(int32_t arg1,int32_t arg2)
+uint32_t Gun_DrawAmmoCount(int32_t arg1, int32_t arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
   int32_t iVal3;
   uint32_t uVal4;
@@ -46,10 +46,10 @@ void Gun_DrawAmmoCount(int32_t arg1,int32_t arg2)
   }
   Game_DataSymbolLoad(stackArr_10,&globalData_00540464,uVal6);
   iVal5 = arg2;
-  Text_SetString(*(uint32_t *)(arg2 + 0x4e0),stackArr_10);
-  arg2 = Text_GetWidth(*(uint32_t *)(iVal5 + 0x4e0));
-  *(float *)(*(int32_t *)(iVal5 + 0x4e0) + 4) = ((float)iVal2 * 0.984375 - 4.0) - (float)arg2;
-  *(float *)(*(int32_t *)(iVal5 + 0x4e0) + 8) = (float)iVal3 * 0.8958333 + 4.0;
-  Text_DrawAlt(*(uint32_t *)(iVal5 + 0x4e0));
+  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e0)),stackArr_10);
+  arg2 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal5 + 0x4e0)));
+  *(float *)(uintptr_t)(int64_t)((*(int32_t *)(iVal5 + 0x4e0) + 4)) = ((float)iVal2 * 0.984375 - 4.0) - (float)arg2;
+  *(float *)(uintptr_t)(int64_t)((*(int32_t *)(iVal5 + 0x4e0) + 8)) = (float)iVal3 * 0.8958333 + 4.0;
+  Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((iVal5 + 0x4e0)));
   return;
 }

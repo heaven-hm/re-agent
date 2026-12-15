@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_Action
  * Module    : fx
- * Signature : void BandFilter_Action(float arg1)
+ * Signature : uint32_t BandFilter_Action(double arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void BandFilter_Action(float arg1)
+uint32_t BandFilter_Action(double arg1)
 {
   float fVal1;
   float fVal2;
@@ -28,36 +28,36 @@ void BandFilter_Action(float arg1)
   uint8_t stackArr_34 [52];
 
   iVal5 = (int32_t)arg1;
-  iVal7 = SortRender_Add(BandFilter_DrawPrim,0x10,*(uint32_t *)((int32_t)arg1 + 0x20));
+  iVal7 = SortRender_Add(BandFilter_DrawPrim,0x10,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x20)));
   uVal4 = globalData_00935c0c;
   *(float *)(iVal7 + 0xc) = arg1;
   *(uint32_t *)(iVal7 + 4) = uVal4;
-  if (*(float *)((int32_t)arg1 + 0x28) != 0.0) {
+  if (*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x28)) != 0.0) {
     cVal6 = Mem_GetMode();
     if (cVal6 == '\0') {
       Mem_SetDefaultMode();
     }
-    Game_DataSymbolLoad(stackArr_34,string_CAMERA_d_00543e50,*(uint32_t *)((int32_t)arg1 + 0x60));
-    iVal7 = Text_New(*(uint32_t *)((int32_t)arg1 + 0x70),
+    Game_DataSymbolLoad(stackArr_34,string_CAMERA_d_00543e50,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x60)));
+    iVal7 = Text_New(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x70)),
                      _globalData_00bcabc0 * _globalData_0093603c + _globalData_00936044 + globalData_00bcabb8,
                      _globalData_00bcabc4 * _globalData_00936040 + _globalData_00936048 + globalData_00bcabbc,stackArr_34);
     *(uint32_t *)(iVal7 + 0x14) = 0x42c80000;
     *(uint32_t *)(iVal7 + 0x18) = 0x42c80000;
     *(uint32_t *)(iVal7 + 0x1c) = 0x42c80000;
     *(uint32_t *)(iVal7 + 0x24) = *(uint32_t *)(iVal7 + 0x24) | 0x40000;
-    *(uint32_t *)(iVal7 + 0xc) = *(uint32_t *)((int32_t)arg1 + 0x20);
+    *(uint32_t *)(iVal7 + 0xc) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x20));
     Text_DrawAlt(iVal7);
     Text_Free(iVal7);
     if (cVal6 == '\0') {
       Mem_ClearMode();
     }
   }
-  if (*(float *)((int32_t)arg1 + 0x28) == 0.0) {
-    if (*(float *)((int32_t)arg1 + 0x20) <= globalData_00bcadc0) {
+  if (*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x28)) == 0.0) {
+    if (*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x20)) <= globalData_00bcadc0) {
       arg1 = globalData_00bcadc0;
     }
     else {
-      arg1 = *(float *)((int32_t)arg1 + 0x20);
+      arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x20));
     }
     stackI_3c = (int32_t)(int64_t)ROUND(_globalData_00bcabc4);
     fVal1 = (float)stackI_3c;

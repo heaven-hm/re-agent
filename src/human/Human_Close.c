@@ -3,7 +3,7 @@
  *
  * Name      : Human_Close
  * Module    : human
- * Signature : void Human_Close(void)
+ * Signature : uint32_t Human_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void Human_Close(void)
+uint32_t Human_Close(void)
 {
   uint16_t extraOutVar;
-  uint32_t *uPtr1;
-  uint8_t **uPtrPtr2;
+  uint32_t * uPtr1;
+  uint8_t ** uPtrPtr2;
 
   QTaskList_Free(globalData_005bdc24);
   QTaskList_Free(globalData_005bdc18);

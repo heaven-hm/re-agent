@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_Search
  * Module    : ai
- * Signature : uint32_t AIGraph_Search(uint8_t arg1)
+ * Signature : uint32_t AIGraph_Search(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,22 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_Search(uint8_t arg1)
+uint32_t AIGraph_Search(uint32_t arg1)
 {
+  uint32_t register0x00000010;
   char cVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   int32_t iVal4;
   int32_t iVal5;
   int32_t iVal6;
-  int32_t *ptrVal7;
-  int32_t *ptrVal8;
-  uint32_t *uPtr9;
+  int32_t * ptrVal7;
+  int32_t * ptrVal8;
+  uint32_t * uPtr9;
   int32_t iVal10;
-  int32_t *inStack0000140c;
+  int32_t * inStack0000140c;
   int32_t inStack00001410;
-  CodePointer *inStack00001414;
+  CodePointer * inStack00001414;
   int32_t aiStack_7ffffffc [536870907];
 
   Unresolved_004A54A0();

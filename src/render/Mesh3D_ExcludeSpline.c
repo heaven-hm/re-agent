@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_ExcludeSpline
  * Module    : render
- * Signature : void Mesh3D_ExcludeSpline(float arg1,uint32_t arg2)
+ * Signature : uint32_t Mesh3D_ExcludeSpline(double arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Mesh3D_ExcludeSpline(float arg1,uint32_t arg2)
+uint32_t Mesh3D_ExcludeSpline(double arg1, uint32_t arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;
@@ -31,12 +31,12 @@ void Mesh3D_ExcludeSpline(float arg1,uint32_t arg2)
   float local_8;
   float local_4;
 
-  fPtr1 = *(float **)((int32_t)arg1 + 0x5a0);
-  fVal5 = (long double)*(double *)((int32_t)arg1 + 0x20) - (long double)_globalData_00bcab08;
+  fPtr1 = *(float **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x5a0));
+  fVal5 = (long double)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x20)) - (long double)_globalData_00bcab08;
   if (fPtr1 == (float *)0x0) {
-    fVal6 = (long double)*(double *)((int32_t)arg1 + 0x28) - (long double)_globalData_00bcab10;
-    fVal7 = (long double)*(double *)((int32_t)arg1 + 0x30) - (long double)_globalData_00bcab18;
-    arg1 = *(float *)((int32_t)arg1 + 0x44);
+    fVal6 = (long double)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x28)) - (long double)_globalData_00bcab10;
+    fVal7 = (long double)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x30)) - (long double)_globalData_00bcab18;
+    arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44));
     local_c = (float)((long double)globalData_00bcaae0 * fVal5 +
                      (long double)globalData_00bcaae4 * fVal6 + (long double)_globalData_00bcaae8 * fVal7);
     local_8 = (float)((long double)_globalData_00bcaaec * fVal5 +
@@ -46,8 +46,8 @@ void Mesh3D_ExcludeSpline(float arg1,uint32_t arg2)
   }
   else {
     fVal2 = (float)fVal5 + *fPtr1;
-    fVal3 = (float)((long double)*(double *)((int32_t)arg1 + 0x28) - (long double)_globalData_00bcab10) + fPtr1[1];
-    fVal4 = (float)((long double)*(double *)((int32_t)arg1 + 0x30) - (long double)_globalData_00bcab18) + fPtr1[2];
+    fVal3 = (float)((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x28)) - (long double)_globalData_00bcab10) + fPtr1[1];
+    fVal4 = (float)((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x30)) - (long double)_globalData_00bcab18) + fPtr1[2];
     local_c = globalData_00bcaae0 * fVal2 + globalData_00bcaae4 * fVal3 + _globalData_00bcaae8 * fVal4;
     local_8 = _globalData_00bcaaec * fVal2 + _globalData_00bcaaf0 * fVal3 + _globalData_00bcaaf4 * fVal4;
     local_4 = globalData_00bcaaf8 * fVal2 + globalData_00bcaafc * fVal3 + globalData_00bcab00 * fVal4;

@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Color
  * Module    : fx
- * Signature : uint32_t SkyDome_Color(float *arg1,float *arg2,float *arg3,float *arg4,float arg5, float arg6)
+ * Signature : uint32_t SkyDome_Color(float *arg1, float *arg2, float *arg3, float *arg4, double arg5, double arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t SkyDome_Color(float *arg1,float *arg2,float *arg3,float *arg4,float arg5, float arg6)
+uint32_t SkyDome_Color(float *arg1, float *arg2, float *arg3, float *arg4, double arg5, double arg6)
 {
   float fVal1;
   float fVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_ConvertFloatFromOffset
  * Module    : menu
- * Signature : void ControlsMenu_ConvertFloatFromOffset(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t ControlsMenu_ConvertFloatFromOffset(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-void ControlsMenu_ConvertFloatFromOffset(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t ControlsMenu_ConvertFloatFromOffset(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t stackU_20;
   uint32_t stackArr_18 [2];
   double stackD_10;
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   iVal1 = Script_GetArgInt(arg3,0);
   iVal2 = Config_GetActionCount();

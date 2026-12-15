@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsMagicObj_Move
  * Module    : physics
- * Signature : void PhysicsMagicObj_Move(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t PhysicsMagicObj_Move(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "physics.h"
 
-void PhysicsMagicObj_Move(int32_t arg1,uint32_t *arg2)
+uint32_t PhysicsMagicObj_Move(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
-  float *fPtr2;
-  double *dPtr3;
-  int32_t *ptrVal4;
+  float * fPtr2;
+  double * dPtr3;
+  int32_t * ptrVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint64_t *uPtr7;
-  uint32_t *uPtr8;
-  double *dPtr9;
-  uint32_t *uPtr10;
+  uint64_t * uPtr7;
+  uint32_t * uPtr8;
+  double * dPtr9;
+  uint32_t * uPtr10;
   long double fVal11;
   uint64_t stackU_40;
   uint64_t stackU_38;
@@ -55,7 +55,7 @@ void PhysicsMagicObj_Move(int32_t arg1,uint32_t *arg2)
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *(uint32_t *)dPtr9 = *(uint32_t *)uPtr7;
     uPtr7 = (uint64_t *)((int32_t)uPtr7 + 4);
-    dPtr9 = (double *)((int32_t)dPtr9 + 4);
+    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
   }
   stackD_18 = stackU_40 + *dPtr3;
   stackD_10 = stackD_10 + dPtr3[1];
@@ -131,7 +131,7 @@ void PhysicsMagicObj_Move(int32_t arg1,uint32_t *arg2)
                   (uPtr8,&stackU_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr8 != (uint32_t *)0x0);
   }
   return;

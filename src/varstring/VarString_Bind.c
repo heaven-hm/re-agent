@@ -3,7 +3,7 @@
  *
  * Name      : VarString_Bind
  * Module    : varstring
- * Signature : void VarString_Bind(uint32_t *arg1,uint32_t arg2)
+ * Signature : uint32_t VarString_Bind(uint32_t *arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.941, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "varstring.h"
 
-void VarString_Bind(uint32_t *arg1,uint32_t arg2)
+uint32_t VarString_Bind(uint32_t *arg1, uint32_t arg2)
 {
   char cVal1;
   uint32_t uVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  char *cPtr5;
-  uint32_t *uPtr6;
-  char *cPtr7;
+  char * cPtr5;
+  uint32_t * uPtr6;
+  char * cPtr7;
   int32_t iVal8;
-  char *cPtr9;
-  char *local_584;
+  char * cPtr9;
+  char * local_584;
   uint16_t local_580;
   char local_57e;
   char local_57d;

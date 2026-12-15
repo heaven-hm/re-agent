@@ -3,7 +3,7 @@
  *
  * Name      : Script_ConstantValue
  * Module    : script
- * Signature : void Script_ConstantValue(int32_t *arg1,int32_t arg2)
+ * Signature : uint32_t Script_ConstantValue(int32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-void Script_ConstantValue(int32_t *arg1,int32_t arg2)
+uint32_t Script_ConstantValue(int32_t *arg1, int32_t arg2)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t aiStack_18 [2];
   double stackD_10;
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   aiStack_18[0] = arg2;
   stackD_10 = (double)arg2;

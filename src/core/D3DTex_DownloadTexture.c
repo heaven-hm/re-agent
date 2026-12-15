@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_DownloadTexture
  * Module    : core
- * Signature : void D3DTex_DownloadTexture(int32_t *arg1)
+ * Signature : uint32_t D3DTex_DownloadTexture(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.895, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "core.h"
 
-void D3DTex_DownloadTexture(int32_t *arg1)
+uint32_t D3DTex_DownloadTexture(int32_t *arg1)
 {
   uint32_t uVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   uint32_t uVal4;
   int32_t iVal5;
   int32_t unaffEBX;
   int32_t iVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   int32_t iVal8;
-  int32_t *unaffEDI;
+  int32_t * unaffEDI;
   int32_t iVal9;
   long double fVal10;
-  int32_t *piStack_5c4;
-  int32_t *piStack_5c0;
-  int32_t *piStack_5bc;
-  CodePointer *stackCPtr_5b8;
-  int32_t *piStack_5b4;
+  int32_t * piStack_5c4;
+  int32_t * piStack_5c0;
+  int32_t * piStack_5bc;
+  CodePointer * stackCPtr_5b8;
+  int32_t * piStack_5b4;
   int32_t stackI_5b0;
-  char *stackCPtr_5ac;
+  char * stackCPtr_5ac;
   int32_t stackI_598;
-  int32_t *apiStack_594 [2];
+  int32_t * apiStack_594 [2];
   int32_t aiStack_58c [2];
-  int32_t *piStack_584;
+  int32_t * piStack_584;
   int32_t stackI_580;
   int32_t stackI_574;
   uint8_t stackArr_544 [28];
@@ -89,22 +89,22 @@ switchTable_0050ae48_caseD_6:
     } while( true );
   }
   iVal9 = iVal5 >> 1;
-  switch(arg1[8]) {
-  case 1:
+  switch(igi_float_bits(arg1[8])) {
+  case 1065353216u:
     piStack_5c4 = (int32_t *)0x0;
     Pixel_8To32(stackCPtr_5ac,stackI_5b0,iVal8,0,iVal6,*(uint32_t *)(arg1[1] + 8),iVal5,iVal8);
     break;
-  case 2:
+  case 1073741824u:
     piStack_5c4 = (int32_t *)0x0;
     Pixel_1555To32(stackCPtr_5ac,stackI_5b0,iVal8,iVal6,iVal9,iVal8);
     break;
-  case 3:
-  case 4:
+  case 1077936128u:
+  case 1082130432u:
   case 0x43:
     piStack_5c4 = (int32_t *)0x0;
     Pixel_Copy32(stackCPtr_5ac,stackI_5b0,iVal8,iVal6,iVal5 >> 2,iVal8);
     break;
-  case 5:
+  case 1084227584u:
     piStack_5c4 = (int32_t *)0x0;
     Pixel_565To32(stackCPtr_5ac,stackI_5b0,iVal8,iVal6,iVal9,iVal8);
     break;

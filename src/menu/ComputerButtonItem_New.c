@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_New
  * Module    : menu
- * Signature : int32_t ComputerButtonItem_New (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,char arg7,float arg8,uint32_t arg9, uint8_t arg10,uint32_t arg11,char *arg12,uint32_t arg13, uint32_t arg14,uint32_t arg15,uint32_t arg16)
+ * Signature : int32_t ComputerButtonItem_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, int32_t arg7, double arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, char *arg12, uint32_t arg13, uint32_t arg14, uint32_t arg15, uint32_t arg16)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "menu.h"
 
-int32_t ComputerButtonItem_New (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,char arg7,float arg8,uint32_t arg9, uint8_t arg10,uint32_t arg11,char *arg12,uint32_t arg13, uint32_t arg14,uint32_t arg15,uint32_t arg16)
+int32_t ComputerButtonItem_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, int32_t arg7, double arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, char *arg12, uint32_t arg13, uint32_t arg14, uint32_t arg15, uint32_t arg16)
 {
+  uint32_t _arg7;
   char cVal1;
   float fVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
   int32_t iVal6;
-  char *cPtr7;
+  char * cPtr7;
 
   iVal3 = Task_New(arg1,globalData_005be2b4,0);
   MenuItem_Setup(iVal3,arg2,arg3,arg4,arg5,arg6,(int32_t)arg7,arg16);

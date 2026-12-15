@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Update
  * Module    : sound
- * Signature : void SoundDefTriggerOnce_Update(int32_t arg1)
+ * Signature : uint32_t SoundDefTriggerOnce_Update(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefTriggerOnce_Update(int32_t arg1)
+uint32_t SoundDefTriggerOnce_Update(int32_t arg1)
 {
-  float *fPtr1;
-  double *dPtr2;
+  float * fPtr1;
+  double * dPtr2;
   float fVal3;
   float fVal4;
   float fVal5;
@@ -28,19 +28,19 @@ void SoundDefTriggerOnce_Update(int32_t arg1)
   uint32_t uVal9;
   int32_t iVal10;
   uint32_t uVal11;
-  double *dPtr12;
-  uint8_t *bPtr13;
-  uint8_t *bPtr14;
-  uint32_t *uPtr15;
-  double *dPtr16;
-  uint8_t *bPtr17;
-  uint32_t *uPtr18;
+  double * dPtr12;
+  uint8_t * bPtr13;
+  uint8_t * bPtr14;
+  uint32_t * uPtr15;
+  double * dPtr16;
+  uint8_t * bPtr17;
+  uint32_t * uPtr18;
   bool bVal19;
   long double fVal20;
   char local_35;
   char stackC_34;
-  double *local_2c;
-  float *local_28;
+  double * local_2c;
+  float * local_28;
   int32_t local_24;
   double stackD_20;
   double stackD_18;
@@ -64,7 +64,7 @@ void SoundDefTriggerOnce_Update(int32_t arg1)
   for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
     *(uint32_t *)dPtr12 = *uPtr15;
     uPtr15 = uPtr15 + 1;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
   }
   if (local_28 != (float *)0x0) {
     stackD_20 = (double)(*local_28 * (float)*dPtr2 +
@@ -80,8 +80,8 @@ void SoundDefTriggerOnce_Update(int32_t arg1)
     dPtr16 = dPtr2;
     for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
       *(uint32_t *)dPtr16 = *(uint32_t *)dPtr12;
-      dPtr12 = (double *)((int32_t)dPtr12 + 4);
-      dPtr16 = (double *)((int32_t)dPtr16 + 4);
+      dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
+      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
     }
   }
   if (local_2c != (double *)0x0) {

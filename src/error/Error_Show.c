@@ -3,7 +3,7 @@
  *
  * Name      : Error_Show
  * Module    : error
- * Signature : void Error_Show(uint32_t arg1,uint8_t arg2)
+ * Signature : uint32_t Error_Show(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "error.h"
 
-void Error_Show(uint32_t arg1,uint8_t arg2)
+uint32_t Error_Show(uint32_t arg1, uint32_t arg2)
 {
   char cVal1;
   uint32_t uVal2;
-  char *cPtr3;
+  char * cPtr3;
 
   if (globalData_00936268 != (CodePointer *)0x0) {
     Game_DataSymbolLoad(&globalData_00a84640,string_Fatal_error_00546db8);

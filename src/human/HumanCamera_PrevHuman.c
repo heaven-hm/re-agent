@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_PrevHuman
  * Module    : human
- * Signature : void HumanCamera_PrevHuman(int32_t arg1)
+ * Signature : uint32_t HumanCamera_PrevHuman(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanCamera_PrevHuman(int32_t arg1)
+uint32_t HumanCamera_PrevHuman(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;

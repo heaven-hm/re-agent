@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_AddChildSpheres
  * Module    : object
- * Signature : void SectorObject_AddChildSpheres(int32_t *arg1,int32_t arg2)
+ * Signature : uint32_t SectorObject_AddChildSpheres(int32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "object.h"
 
-void SectorObject_AddChildSpheres(int32_t *arg1,int32_t arg2)
+uint32_t SectorObject_AddChildSpheres(int32_t *arg1, int32_t arg2)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  int32_t *ptrVal3;
+  uint32_t * uPtr2;
+  int32_t * ptrVal3;
 
   ptrVal3 = *(int32_t **)(arg2 + 8);
   if ((*ptrVal3 != 0) && (ptrVal3 != (int32_t *)0x0)) {
@@ -32,7 +32,7 @@ void SectorObject_AddChildSpheres(int32_t *arg1,int32_t arg2)
       uPtr2[1] = *(uint32_t *)(iVal1 + 0x54);
       uPtr2[2] = *(uint32_t *)(iVal1 + 0x58);
       uPtr2[3] = *(uint32_t *)(iVal1 + 0x5c);
-      SectorObject_AddChildSpheres(arg1,ptrVal3);
+      ((uint32_t (*)())SectorObject_AddChildSpheres)(arg1,ptrVal3);
       ptrVal3 = (int32_t *)*ptrVal3;
       if (ptrVal3 == (int32_t *)0x0) break;
       if (*ptrVal3 == 0) {

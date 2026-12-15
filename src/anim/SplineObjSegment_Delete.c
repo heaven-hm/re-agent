@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_Delete
  * Module    : anim
- * Signature : void SplineObjSegment_Delete(int32_t arg1)
+ * Signature : uint32_t SplineObjSegment_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplineObjSegment_Delete(int32_t arg1)
+uint32_t SplineObjSegment_Delete(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
 
   DynCube_Remove(*(uint32_t *)(arg1 + 0xf0),arg1);

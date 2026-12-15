@@ -3,7 +3,7 @@
  *
  * Name      : Light_PushSpot
  * Module    : light
- * Signature : void Light_PushSpot(uint32_t *arg1,uint32_t *arg2,uint32_t arg3,uint32_t *arg4, float arg5)
+ * Signature : uint32_t Light_PushSpot(uint32_t *arg1, uint32_t *arg2, uint32_t arg3, uint32_t *arg4, double arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "light.h"
 
-void Light_PushSpot(uint32_t *arg1,uint32_t *arg2,uint32_t arg3,uint32_t *arg4, float arg5)
+uint32_t Light_PushSpot(uint32_t *arg1, uint32_t *arg2, uint32_t arg3, uint32_t *arg4, double arg5)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   long double fVal4;
 
   globalData_00b03f90 = globalData_00b03f90 + 1;

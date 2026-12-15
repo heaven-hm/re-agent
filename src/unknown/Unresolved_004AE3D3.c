@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AE3D3
  * Module    : unknown
- * Signature : void Unresolved_004AE3D3(int32_t *arg1,int32_t *arg2)
+ * Signature : uint32_t Unresolved_004AE3D3(int32_t *arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AE3D3(int32_t *arg1,int32_t *arg2)
+uint32_t Unresolved_004AE3D3(int32_t *arg1, int32_t *arg2)
 {
   int16_t sVal1;
   int32_t iVal2;
   uint16_t uVal3;
-  int32_t *ptrVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal4;
+  int32_t * ptrVal5;
   uint16_t uVal6;
   int32_t iVal7;
   uint16_t uVal8;
@@ -37,9 +37,9 @@ void Unresolved_004AE3D3(int32_t *arg1,int32_t *arg2)
   int32_t local_1c;
   int32_t local_18;
   int32_t local_14;
-  uint16_t *local_10;
-  uint16_t *local_c;
-  int16_t *local_8;
+  uint16_t * local_10;
+  uint16_t * local_c;
+  int16_t * local_8;
 
   ptrVal5 = arg2;
   ptrVal4 = arg1;
@@ -91,13 +91,13 @@ label_004ae476:
         local_14 = local_14 + 1;
         arg2 = (int32_t *)((int32_t)arg2 + -1);
       } while (0 < (int32_t)arg2);
-      igi_subpiece16((const void *)&(arg1), 0) = uVal3 + 0xc002;
+      igi_store_subpiece16((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 0, uVal3 + 0xc002);
       if ((int16_t)(uint16_t)arg1 < 1) {
 label_004ae52a:
-        igi_subpiece16((const void *)&(arg1), 0) = (uint16_t)arg1 - 1;
+        igi_store_subpiece16((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 0, (uint16_t)arg1 - 1);
         if ((int16_t)(uint16_t)arg1 < 0) {
           iVal7 = -(int32_t)(int16_t)(uint16_t)arg1;
-          igi_subpiece16((const void *)&(arg1), 0) = (uint16_t)arg1 + (int16_t)iVal7;
+          igi_store_subpiece16((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 0, (uint16_t)arg1 + (int16_t)iVal7);
           do {
             if ((local_28 & 1) != 0) {
               local_18 = local_18 + 1;
@@ -114,7 +114,7 @@ label_004ae52a:
         do {
           if ((stackB_1d & 0x80) != 0) break;
           Unresolved_004ADAD7(&local_28);
-          igi_subpiece16((const void *)&(arg1), 0) = (uint16_t)arg1 - 1;
+          igi_store_subpiece16((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 0, (uint16_t)arg1 - 1);
         } while (0 < (int16_t)(uint16_t)arg1);
         if ((int16_t)(uint16_t)arg1 < 1) goto label_004ae52a;
       }
@@ -126,7 +126,7 @@ label_004ae52a:
           iVal7 = 0;
           if (((uint32_t)(((uint64_t)(local_20) << 16) | ((uint64_t)(stackU_22) & 0xFFFFULL))) == -1) {
             if (((uint16_t)(((uint64_t)(stackB_1d) << 8) | ((uint64_t)(stackU_1e) & 0xFFULL))) == -1) {
-              igi_subpiece16((const void *)&(arg1), 0) = (uint16_t)arg1 + 1;
+              igi_store_subpiece16((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 0, (uint16_t)arg1 + 1);
               sVal1 = -0x8000;
               iVal2 = 0;
               iVal7 = 0;

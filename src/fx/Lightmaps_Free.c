@@ -3,7 +3,7 @@
  *
  * Name      : Lightmaps_Free
  * Module    : fx
- * Signature : void Lightmaps_Free(int32_t arg1)
+ * Signature : uint32_t Lightmaps_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void Lightmaps_Free(int32_t arg1)
+uint32_t Lightmaps_Free(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
 
   iVal1 = arg1;
   if (*(int32_t *)(arg1 + 0x38) != 0) {

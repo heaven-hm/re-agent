@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Close
  * Module    : menu
- * Signature : void StatusScreen_Close(void)
+ * Signature : uint32_t StatusScreen_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void StatusScreen_Close(void)
+uint32_t StatusScreen_Close(void)
 {
   uint16_t extraOutVar;
 

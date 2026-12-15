@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_New
  * Module    : menu
- * Signature : void ComputerMap_New(uint32_t arg1)
+ * Signature : uint32_t ComputerMap_New(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerMap_New(uint32_t arg1)
+uint32_t ComputerMap_New(uint32_t arg1)
 {
   Task_New(arg1,globalData_005bdd90,0);
   return;

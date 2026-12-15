@@ -3,7 +3,7 @@
  *
  * Name      : Coll_Descend
  * Module    : physics
- * Signature : int32_t Coll_Descend(int32_t arg1,uint32_t *arg2,uint32_t arg3,double *arg4,int32_t arg5)
+ * Signature : int32_t Coll_Descend(int32_t arg1, uint32_t *arg2, uint32_t arg3, double *arg4, int32_t arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "physics.h"
 
-int32_t Coll_Descend(int32_t arg1,uint32_t *arg2,uint32_t arg3,double *arg4,int32_t arg5)
+int32_t Coll_Descend(int32_t arg1, uint32_t *arg2, uint32_t arg3, double *arg4, int32_t arg5)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   uint8_t bVal3;
   uint32_t uVal4;
   uint32_t uVal5;
@@ -84,8 +84,8 @@ int32_t Coll_Descend(int32_t arg1,uint32_t *arg2,uint32_t arg3,double *arg4,int3
         break;
       }
       if ((globalData_00b97d20 != 0) && (arg4 != (double *)0x0)) {
-        if ((*(uint8_t *)((int32_t)arg4 + 0x38) & 0x80) != 0) {
-          arg1 = *(int32_t *)((int32_t)arg4 + 0x2c);
+        if ((*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x38)) & 0x80) != 0) {
+          arg1 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c));
           do {
             if ((*(uint8_t *)(arg1 + 0x5c) & 0x80) != 0) {
               (**(CodePointer **)(&globalData_00a9c4e0 + (uint32_t)*(uint16_t *)(arg1 + 0x1c) * 4))
@@ -94,11 +94,10 @@ int32_t Coll_Descend(int32_t arg1,uint32_t *arg2,uint32_t arg3,double *arg4,int3
             arg1 = *(int32_t *)(arg1 + 0x58);
           } while (arg1 != 0);
         }
-        arg4 = *(double **)
-                   ((int32_t)arg4 + 0xcU +
+        arg4 = *(double **)(uintptr_t)(int64_t)(((int32_t)arg4 + 0xcU +
                    ((int32_t)uVal5 >> ((uint8_t)local_30 - 1 & 0x1f) & 4U |
                     (int32_t)uVal8 >> ((uint8_t)local_30 & 0x1f) & 2U | (int32_t)uVal11 >> (bVal3 & 0x1f) & 1U)
-                   * 4);
+                   * 4));
       }
       local_28 = (int32_t)local_28 >> 1;
       arg2 = (uint32_t *)((int32_t)arg2 - 1);

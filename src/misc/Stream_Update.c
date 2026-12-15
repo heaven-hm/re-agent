@@ -3,7 +3,7 @@
  *
  * Name      : Stream_Update
  * Module    : misc
- * Signature : void Stream_Update(void)
+ * Signature : uint32_t Stream_Update(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Stream_Update(void)
+uint32_t Stream_Update(void)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint8_t local_4 [4];
 
   if ((globalData_005ca1b4 != '\0') && (globalData_005ca194 != 0)) {

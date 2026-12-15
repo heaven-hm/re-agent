@@ -3,7 +3,7 @@
  *
  * Name      : Display_ClearCallbacks
  * Module    : display
- * Signature : void Display_ClearCallbacks(void)
+ * Signature : uint32_t Display_ClearCallbacks(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "display.h"
 
-void Display_ClearCallbacks(void)
+uint32_t Display_ClearCallbacks(void)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
 
   uPtr1 = &globalData_00c28a44;
   globalData_00bcadec = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Collect
  * Module    : world
- * Signature : void HeightMap_Collect(int32_t arg1)
+ * Signature : uint32_t HeightMap_Collect(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void HeightMap_Collect(int32_t arg1)
+uint32_t HeightMap_Collect(int32_t arg1)
 {
   if ((-1 < *(int32_t *)(arg1 + 0xbc)) &&
      (*(int32_t *)(&globalData_00ba2088 + *(int32_t *)(arg1 + 0xf8) * 0x30) != 0)) {

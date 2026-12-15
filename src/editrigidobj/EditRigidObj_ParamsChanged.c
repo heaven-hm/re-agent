@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_ParamsChanged
  * Module    : editrigidobj
- * Signature : void EditRigidObj_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t EditRigidObj_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.9, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "editrigidobj.h"
 
-void EditRigidObj_ParamsChanged(int32_t arg1)
+uint32_t EditRigidObj_ParamsChanged(int32_t arg1)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
   long double fVal9;
 
   *(uint32_t *)(arg1 + 0xa8) = *(uint32_t *)(arg1 + 0x140);
@@ -90,7 +90,7 @@ void EditRigidObj_ParamsChanged(int32_t arg1)
         (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])(uPtr7,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr7 != (uint32_t *)0x0);
   }
   EditRigidObj_Attach(arg1);

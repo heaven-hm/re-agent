@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Config
  * Module    : camera
- * Signature : void Binocular_Config(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Binocular_Config(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void Binocular_Config(uint32_t arg1,uint32_t *arg2)
+uint32_t Binocular_Config(uint32_t arg1, uint32_t *arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
@@ -26,9 +26,9 @@ void Binocular_Config(uint32_t arg1,uint32_t *arg2)
   long double fVal7;
   long double fVal8;
 
-  if (*(int32_t *)(arg2[1] + 0x6e4) != 0) {
-    Mem_Free(*(int32_t *)(arg2[1] + 0x6e4));
-    *(uint32_t *)(arg2[1] + 0x6e4) = 0;
+  if (*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) != 0) {
+    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)));
+    *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = 0;
   }
   iVal2 = TagItem_Find(*arg2,string_Binocular_Default_FOV_degrees_0053ffc4);
   if (iVal2 == 0) {
@@ -46,8 +46,8 @@ void Binocular_Config(uint32_t arg1,uint32_t *arg2)
   fVal7 = (long double)fptan((long double)*(float *)(iVal3 + 0x124) * (long double)0.5 * (long double)0.017453292);
   fVal8 = (long double)fptan((long double)*(float *)(iVal4 + 0x124) * (long double)0.5 * (long double)0.017453292);
   uVal5 = Mem_Alloc(0xc,4);
-  *(uint32_t *)(arg2[1] + 0x6e4) = uVal5;
-  fPtr1 = *(float **)(arg2[1] + 0x6e4);
+  *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = uVal5;
+  fPtr1 = *(float **)(uintptr_t)(int64_t)((arg2[1] + 0x6e4));
   *fPtr1 = (float)fVal6;
   fPtr1[1] = (float)fVal8;
   fPtr1[2] = (float)fVal7;

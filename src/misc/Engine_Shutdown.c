@@ -3,7 +3,7 @@
  *
  * Name      : Engine_Shutdown
  * Module    : misc
- * Signature : void Engine_Shutdown(void)
+ * Signature : uint32_t Engine_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Engine_Shutdown(void)
+uint32_t Engine_Shutdown(void)
 {
   Debug_Log();
   Debug_Log();

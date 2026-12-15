@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Slerp
  * Module    : anim
- * Signature : void BoneObj_Slerp(float *arg1,float *arg2,float *arg3,float arg4)
+ * Signature : uint32_t BoneObj_Slerp(float *arg1, float *arg2, float *arg3, double arg4)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void BoneObj_Slerp(float *arg1,float *arg2,float *arg3,float arg4)
+uint32_t BoneObj_Slerp(float *arg1, float *arg2, float *arg3, double arg4)
 {
   int32_t iVal1;
-  float *fPtr2;
-  float *fPtr3;
-  float *fPtr4;
+  float * fPtr2;
+  float * fPtr3;
+  float * fPtr4;
   long double fVal5;
   long double fVal6;
   int32_t local_18;
@@ -56,7 +56,7 @@ void BoneObj_Slerp(float *arg1,float *arg2,float *arg3,float arg4)
       local_14[3] = -fPtr2[3];
     }
     arg4 = 1.0 - arg4;
-    if ((float)arg3 == 0.0) {
+    if (igi_pointer_float(arg3) == 0.0) {
       for (iVal1 = 5; iVal1 != 0; iVal1 = iVal1 + -1) {
         *arg1 = *fPtr3;
         fPtr3 = fPtr3 + 1;
@@ -64,11 +64,11 @@ void BoneObj_Slerp(float *arg1,float *arg2,float *arg3,float arg4)
       }
       return;
     }
-    if (0.01 <= (float)arg3) {
-      fVal5 = (long double)fsin((long double)(float)arg3 - (long double)(arg4 * (float)arg3));
-      fVal5 = fVal5 * (long double)(float)arg2;
-      fVal6 = (long double)fsin((long double)(arg4 * (float)arg3));
-      fVal6 = fVal6 * (long double)(float)arg2;
+    if (0.01 <= igi_pointer_float(arg3)) {
+      fVal5 = (long double)fsin((long double)igi_pointer_float(arg3) - (long double)(arg4 * igi_pointer_float(arg3)));
+      fVal5 = fVal5 * (long double)igi_pointer_float(arg2);
+      fVal6 = (long double)fsin((long double)(arg4 * igi_pointer_float(arg3)));
+      fVal6 = fVal6 * (long double)igi_pointer_float(arg2);
     }
     else {
       fVal5 = (long double)1.0 - (long double)arg4;

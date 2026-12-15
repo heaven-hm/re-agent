@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AllocBlendSource
  * Module    : anim
- * Signature : void BoneObj_AllocBlendSource(void)
+ * Signature : uint32_t BoneObj_AllocBlendSource(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void BoneObj_AllocBlendSource(void)
+uint32_t BoneObj_AllocBlendSource(void)
 {
   *(int32_t *)(globalData_00a54604 + *(int32_t *)(globalData_00a545f4 + globalData_00a545f8 * 4) * globalData_00a54600 + globalData_00a545f0) =
        globalData_00a545f8;

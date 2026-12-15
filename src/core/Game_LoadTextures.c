@@ -3,7 +3,7 @@
  *
  * Name      : Game_LoadTextures
  * Module    : core
- * Signature : void Game_LoadTextures(void)
+ * Signature : uint32_t Game_LoadTextures(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "core.h"
 
-void Game_LoadTextures(void)
+uint32_t Game_LoadTextures(void)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  char *cPtr5;
+  char * cPtr5;
   int32_t iVal6;
-  char *cPtr7;
-  uint32_t *uPtr8;
-  char *cPtr9;
-  char *cPtr10;
+  char * cPtr7;
+  uint32_t * uPtr8;
+  char * cPtr9;
+  char * cPtr10;
   char local_100 [23];
   uint32_t local_e9 [58];
 

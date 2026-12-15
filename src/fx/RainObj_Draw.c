@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Draw
  * Module    : fx
- * Signature : void RainObj_Draw(int32_t arg1)
+ * Signature : uint32_t RainObj_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void RainObj_Draw(int32_t arg1)
+uint32_t RainObj_Draw(int32_t arg1)
 {
   int32_t iVal1;
-  float *fPtr2;
-  uint32_t *uPtr3;
-  double *dPtr4;
+  float * fPtr2;
+  uint32_t * uPtr3;
+  double * dPtr4;
   int32_t local_58;
   int32_t local_54;
   int32_t local_50;
@@ -46,7 +46,7 @@ void RainObj_Draw(int32_t arg1)
     do {
       local_54 = 7;
       do {
-        if ((*(int32_t *)((int32_t)dPtr4 + 0x14) != 0) && (local_58 = 0, 0 < *(int32_t *)(iVal1 + 0x2ca8))) {
+        if ((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 0x14)) != 0) && (local_58 = 0, 0 < *(int32_t *)(iVal1 + 0x2ca8))) {
           uPtr3 = (uint32_t *)(iVal1 + 0x2b4c);
           do {
             fPtr2 = (float *)*uPtr3;

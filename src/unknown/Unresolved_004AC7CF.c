@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC7CF
  * Module    : unknown
- * Signature : void Unresolved_004AC7CF(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Unresolved_004AC7CF(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AC7CF(int32_t arg1,int32_t arg2)
+uint32_t Unresolved_004AC7CF(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
 
   uPtr3 = (uint32_t *)(arg1 + (arg2 / 0x20) * 4);
   iVal1 = Unresolved_004ADA58(*uPtr3,1 << (0x1fU - (char)(arg2 % 0x20) & 0x1f),uPtr3);

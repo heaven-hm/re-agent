@@ -3,7 +3,7 @@
  *
  * Name      : Script_PopWarningLevel
  * Module    : script
- * Signature : void Script_PopWarningLevel(void)
+ * Signature : uint32_t Script_PopWarningLevel(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void Script_PopWarningLevel(void)
+uint32_t Script_PopWarningLevel(void)
 {
   if (globalData_00a9659c < 0x100) {
     globalData_00a96598 = *(uint32_t *)(&globalData_00a965c0 + globalData_00a9659c * 4);

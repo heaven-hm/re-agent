@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetAction
  * Module    : config
- * Signature : void Config_GetAction(int32_t arg1,uint32_t *arg2,int32_t *arg3)
+ * Signature : uint32_t Config_GetAction(int32_t arg1, uint32_t *arg2, int32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "config.h"
 
-void Config_GetAction(int32_t arg1,uint32_t *arg2,int32_t *arg3)
+uint32_t Config_GetAction(int32_t arg1, uint32_t *arg2, int32_t *arg3)
 {
   if (arg3 != (int32_t *)0x0) {
     *arg3 = (int32_t)(string_MoveLeft_00536558 + arg1 * 0x24);

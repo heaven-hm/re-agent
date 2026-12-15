@@ -3,7 +3,7 @@
  *
  * Name      : Texture_EndFileLoad
  * Module    : render
- * Signature : void Texture_EndFileLoad(void)
+ * Signature : uint32_t Texture_EndFileLoad(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Texture_EndFileLoad(void)
+uint32_t Texture_EndFileLoad(void)
 {
   globalData_00943b3c = 0;
   return;

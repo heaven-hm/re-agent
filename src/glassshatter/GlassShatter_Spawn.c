@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_Spawn
  * Module    : glassshatter
- * Signature : void GlassShatter_Spawn(int32_t *arg1,float *arg2,double *arg3,float *arg4,int32_t arg5)
+ * Signature : uint32_t GlassShatter_Spawn(int32_t *arg1, float *arg2, double *arg3, float *arg4, int32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "glassshatter.h"
 
-void GlassShatter_Spawn(int32_t *arg1,float *arg2,double *arg3,float *arg4,int32_t arg5)
+uint32_t GlassShatter_Spawn(int32_t *arg1, float *arg2, double *arg3, float *arg4, int32_t arg5)
 {
   float fVal1;
   float fVal2;
@@ -23,18 +23,18 @@ void GlassShatter_Spawn(int32_t *arg1,float *arg2,double *arg3,float *arg4,int32
   float fVal4;
   float fVal5;
   float fVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   float fVal8;
   float fVal9;
   float fVal10;
   uint32_t uVal11;
   int32_t iVal12;
   int32_t iVal13;
-  float *fPtr14;
-  double *dPtr15;
-  float *fPtr16;
-  uint32_t *uPtr17;
-  float *fPtr18;
+  float * fPtr14;
+  double * dPtr15;
+  float * fPtr16;
+  uint32_t * uPtr17;
+  float * fPtr18;
   long double fVal19;
   long double fVal20;
 
@@ -70,7 +70,7 @@ void GlassShatter_Spawn(int32_t *arg1,float *arg2,double *arg3,float *arg4,int32
     uPtr17 = (uint32_t *)(iVal12 + 0x78);
     for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
       *uPtr17 = *(uint32_t *)dPtr15;
-      dPtr15 = (double *)((int32_t)dPtr15 + 4);
+      dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
       uPtr17 = uPtr17 + 1;
     }
     fPtr14 = arg4;

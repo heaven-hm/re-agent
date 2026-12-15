@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_Fire
  * Module    : weapon
- * Signature : void Weapon_Fire(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,int32_t arg7,uint32_t arg8, uint32_t arg9)
+ * Signature : uint32_t Weapon_Fire(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, int32_t arg7, uint32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void Weapon_Fire(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,int32_t arg7,uint32_t arg8, uint32_t arg9)
+uint32_t Weapon_Fire(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, int32_t arg7, uint32_t arg8, uint32_t arg9)
 {
   uint32_t local_30;
   uint32_t local_2c;
@@ -39,7 +39,7 @@ void Weapon_Fire(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32
     local_4 = arg9;
     local_24 = arg4;
     local_1c = arg6;
-    local_8 = *(uint32_t *)(arg7 + 0x6e0);
+    local_8 = *(uint32_t *)(uintptr_t)(int64_t)((arg7 + 0x6e0));
     local_10 = arg7;
     local_14 = 0;
     local_18 = 0;

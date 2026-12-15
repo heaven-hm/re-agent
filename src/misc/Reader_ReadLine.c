@@ -19,7 +19,7 @@ uint32_t Reader_ReadLine(uint32_t *arg1)
 {
   int32_t iVal1;
   char cVal2;
-  char *cPtr3;
+  char * cPtr3;
   int32_t iVal4;
 
   cVal2 = *(char *)*arg1;

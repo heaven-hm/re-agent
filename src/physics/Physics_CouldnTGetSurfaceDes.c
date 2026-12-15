@@ -26,7 +26,7 @@ int32_t Physics_CouldnTGetSurfaceDes(int32_t *arg1)
   uint32_t stackU_430;
   uint8_t stackArr_408 [8];
   uint8_t stackArr_400 [1020];
-  int32_t *piStack_4;
+  int32_t * piStack_4;
 
   iVal3 = 0;
   do {

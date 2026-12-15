@@ -17,9 +17,9 @@
 
 int32_t PatrolPath_Find(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
   int32_t iVal4;
 
   uPtr3 = (uint32_t *)*globalData_005bda70;

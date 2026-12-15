@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_Delete
  * Module    : camera
- * Signature : void Viewport_Delete(int32_t arg1)
+ * Signature : uint32_t Viewport_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-void Viewport_Delete(int32_t arg1)
+uint32_t Viewport_Delete(int32_t arg1)
 {
   QTaskList_Free(*(uint32_t *)(arg1 + 0xc4));
   globalData_00a5ec60 = globalData_00a5ec60 + -1;

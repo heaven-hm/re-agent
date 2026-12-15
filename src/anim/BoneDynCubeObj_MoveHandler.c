@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_MoveHandler
  * Module    : anim
- * Signature : void BoneDynCubeObj_MoveHandler(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t BoneDynCubeObj_MoveHandler(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_MoveHandler(int32_t arg1,int32_t arg2)
+uint32_t BoneDynCubeObj_MoveHandler(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
 
   DynCube_Move(globalData_00a44344,arg1,arg2,*(uint32_t *)(arg1 + 0xa0));
   uPtr2 = (uint32_t *)(arg2 + 0x18);

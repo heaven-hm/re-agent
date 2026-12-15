@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_Shutdown
  * Module    : menu
- * Signature : void ComputerMenu_Shutdown(void)
+ * Signature : uint32_t ComputerMenu_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerMenu_Shutdown(void)
+uint32_t ComputerMenu_Shutdown(void)
 {
   TaskType_Free(globalData_005bdda8);
   Alias_Remove(string_COMPUTER_0053f9ec);

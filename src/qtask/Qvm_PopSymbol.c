@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopSymbol
  * Module    : qtask
- * Signature : uint32_t Qvm_PopSymbol(char *arg1,uint32_t arg2)
+ * Signature : uint32_t Qvm_PopSymbol(char *arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_PopSymbol(char *arg1,uint32_t arg2)
+uint32_t Qvm_PopSymbol(char *arg1, uint32_t arg2)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
-  char *cPtr7;
+  char * cPtr6;
+  char * cPtr7;
   uint8_t local_4 [4];
 
   cPtr7 = arg1;

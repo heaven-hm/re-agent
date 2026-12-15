@@ -3,7 +3,7 @@
  *
  * Name      : Sector_AddObject
  * Module    : world
- * Signature : uint32_t Sector_AddObject(uint32_t arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Sector_AddObject(uint32_t arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "world.h"
 
-uint32_t Sector_AddObject(uint32_t arg1,int32_t arg2,uint32_t arg3)
+uint32_t Sector_AddObject(uint32_t arg1, int32_t arg2, uint32_t arg3)
 {
   uint32_t uVal1;
-  int32_t *ptrVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal2;
+  int32_t * ptrVal3;
   uint32_t local_30;
   uint32_t local_2c;
   int32_t local_28;
@@ -37,8 +37,8 @@ uint32_t Sector_AddObject(uint32_t arg1,int32_t arg2,uint32_t arg3)
     *(uint32_t *)(arg2 + 0x60) = 0;
     return 0;
   }
-  ptrVal2 = (int32_t *)(*(int32_t *)(globalData_00a5e31c + globalData_00a5e320 * 4) * globalData_00a5e328 + globalData_00a5e318);
-  *(int32_t *)(globalData_00a5e32c + (int32_t)ptrVal2) = globalData_00a5e320;
+  ptrVal2 = (int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00a5e31c + globalData_00a5e320 * 4) * globalData_00a5e328 + globalData_00a5e318));
+  *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + (int32_t)ptrVal2)) = globalData_00a5e320;
   globalData_00a5e320 = globalData_00a5e320 + 1;
   ptrVal2[1] = local_28;
   ptrVal2[2] = local_24;

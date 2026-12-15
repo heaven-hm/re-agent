@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_ActivateHandler
  * Module    : anim
- * Signature : void RigidDynCubeObj_ActivateHandler(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t RigidDynCubeObj_ActivateHandler(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_ActivateHandler(int32_t arg1,int32_t *arg2)
+uint32_t RigidDynCubeObj_ActivateHandler(int32_t arg1, int32_t *arg2)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   long double fVal5;
 
   if (*arg2 == 0) {
@@ -63,7 +63,7 @@ void RigidDynCubeObj_ActivateHandler(int32_t arg1,int32_t *arg2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr4 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr4 != (uint32_t *)0x0);
   }
   return;

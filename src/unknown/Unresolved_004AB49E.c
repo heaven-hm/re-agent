@@ -17,16 +17,16 @@
 
 int32_t Unresolved_004AB49E(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
   LPVOID ptrVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   int32_t iVal8;
   int32_t iVal9;
-  int32_t *lpAddress;
+  int32_t * lpAddress;
 
   iVal3 = *(int32_t *)(arg1 + 0x10);
   iVal9 = 0;

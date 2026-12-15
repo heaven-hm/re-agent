@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettings_Changed
  * Module    : render
- * Signature : void ModelLODSettings_Changed(int32_t arg1)
+ * Signature : uint32_t ModelLODSettings_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void ModelLODSettings_Changed(int32_t arg1)
+uint32_t ModelLODSettings_Changed(int32_t arg1)
 {
   float fVal1;
-  float *fPtr2;
+  float * fPtr2;
   int32_t iVal3;
-  float *fPtr4;
+  float * fPtr4;
   int32_t iVal5;
 
   iVal3 = 0;

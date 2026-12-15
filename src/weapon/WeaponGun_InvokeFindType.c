@@ -3,7 +3,7 @@
  *
  * Name      : WeaponGun_InvokeFindType
  * Module    : weapon
- * Signature : void WeaponGun_InvokeFindType(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t WeaponGun_InvokeFindType(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void WeaponGun_InvokeFindType(int32_t arg1,int32_t *arg2)
+uint32_t WeaponGun_InvokeFindType(int32_t arg1, int32_t *arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -24,13 +24,13 @@ void WeaponGun_InvokeFindType(int32_t arg1,int32_t *arg2)
   float fVal5;
   float fVal6;
   float fVal7;
-  int32_t *ptrVal8;
+  int32_t * ptrVal8;
   uint32_t uVal9;
   int32_t iVal10;
   int32_t iVal11;
   int32_t iVal12;
-  float *fPtr13;
-  int32_t *inEDX;
+  float * fPtr13;
+  int32_t * inEDX;
   uint16_t uVal15;
   uint32_t uVal14;
   uint16_t extraOutVar;
@@ -43,7 +43,7 @@ void WeaponGun_InvokeFindType(int32_t arg1,int32_t *arg2)
     do {
       iVal2 = *(int32_t *)(*inEDX * globalData_005c1118 + globalData_005c1108);
       if (*(int32_t *)(iVal2 + 0xe130) == arg1) {
-        iVal12 = *(int32_t *)(iVal2 + 0x44e0);
+        iVal12 = *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0));
         if (-1 < iVal12) {
           fPtr13 = (float *)(iVal2 + 0x28 + iVal12 * 0x58);
           do {
@@ -79,8 +79,8 @@ void WeaponGun_InvokeFindType(int32_t arg1,int32_t *arg2)
             fPtr13 = fPtr13 + -0x16;
           } while (-1 < iVal12);
         }
-        iVal12 = *(int32_t *)(iVal2 + 0x44e8) + -1;
-        if (*(int32_t *)(iVal2 + 0x44e0) < iVal12) {
+        iVal12 = *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e8)) + -1;
+        if (*(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0)) < iVal12) {
           fPtr13 = (float *)(iVal2 + 0x28 + iVal12 * 0x58);
           do {
             if ((fPtr13[0x10] != -NAN) &&
@@ -113,19 +113,19 @@ void WeaponGun_InvokeFindType(int32_t arg1,int32_t *arg2)
             }
             iVal12 = iVal12 + -1;
             fPtr13 = fPtr13 + -0x16;
-          } while (*(int32_t *)(iVal2 + 0x44e0) < iVal12);
+          } while (*(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0)) < iVal12);
         }
-        iVal12 = *(int32_t *)(iVal2 + 0x44e8);
+        iVal12 = *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e8));
         if (iVal12 == 200) {
-          iVal12 = *(int32_t *)(iVal2 + 0x44e4);
-          *(int32_t *)(iVal2 + 0x44e0) = iVal12;
+          iVal12 = *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e4));
+          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0)) = iVal12;
           iVal10 = iVal12 + 1;
-          *(int32_t *)(iVal2 + 0x44e4) = iVal10;
+          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e4)) = iVal10;
           stackI_c = iVal2 + 0x20 + iVal12 * 0x58;
           if (199 < iVal10) {
             iVal10 = iVal12 + -199;
           }
-          *(int32_t *)(iVal2 + 0x44e4) = iVal10;
+          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e4)) = iVal10;
           iVal12 = *(int32_t *)(stackI_c + 0x54);
           if (iVal12 != 0) {
             iVal10 = globalData_005c1134;
@@ -147,8 +147,8 @@ void WeaponGun_InvokeFindType(int32_t arg1,int32_t *arg2)
           }
         }
         else {
-          *(int32_t *)(iVal2 + 0x44e0) = iVal12;
-          *(int32_t *)(iVal2 + 0x44e8) = iVal12 + 1;
+          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0)) = iVal12;
+          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e8)) = iVal12 + 1;
           stackI_c = iVal2 + 0x20 + iVal12 * 0x58;
         }
         BulletHole_Place(arg1 + 0x20,arg1 + 0x70,iVal2,stackI_c,iVal1,0,arg2[2],arg2[3])
@@ -193,9 +193,9 @@ void WeaponGun_InvokeFindType(int32_t arg1,int32_t *arg2)
   uVal9 = PolyList_New(uVal9);
   *(uint32_t *)(iVal12 + 0xe12c) = uVal9;
   PolyList_SetUnusedMode(uVal9,2);
-  *(uint32_t *)(iVal12 + 0x44e8) = 1;
-  *(uint32_t *)(iVal12 + 0x44e0) = 0;
-  *(uint32_t *)(iVal12 + 0x44e4) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x44e8)) = 1;
+  *(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x44e0)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x44e4)) = 0;
   BulletHole_Place(arg1 + 0x20,arg1 + 0x70,iVal12,iVal12 + 0x20,iVal1,0,arg2[2],arg2[3])
   ;
   uVal9 = Timer_GetMs();

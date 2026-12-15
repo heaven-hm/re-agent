@@ -17,7 +17,7 @@
 
 int32_t Sound_HashName(char *arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
   int32_t iVal3;
   uint32_t uVal4;

@@ -3,7 +3,7 @@
  *
  * Name      : QFile_ReadWrite
  * Module    : misc
- * Signature : int32_t * QFile_ReadWrite(char *arg1,uint32_t arg2)
+ * Signature : int32_t * QFile_ReadWrite(char *arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "misc.h"
 
-int32_t * QFile_ReadWrite(char *arg1,uint32_t arg2)
+int32_t * QFile_ReadWrite(char *arg1, uint32_t arg2)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   uint32_t uVal7;
   uint32_t uVal8;
-  int32_t *ptrVal9;
-  char *cPtr10;
-  int32_t *ptrVal11;
+  int32_t * ptrVal9;
+  char * cPtr10;
+  int32_t * ptrVal11;
 
   uVal2 = File_ParseMode(arg2);
   iVal3 = QFile_AliasResolve(&globalData_009435b0,arg1,0);

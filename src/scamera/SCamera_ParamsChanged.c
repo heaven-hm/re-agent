@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_ParamsChanged
  * Module    : scamera
- * Signature : void SCamera_ParamsChanged(int32_t arg1,char *arg2)
+ * Signature : uint32_t SCamera_ParamsChanged(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "scamera.h"
 
-void SCamera_ParamsChanged(int32_t arg1,char *arg2)
+uint32_t SCamera_ParamsChanged(int32_t arg1, char *arg2)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   long double fVal6;
 
   uVal3 = VirModel_Find(arg1 + 0x10c);
@@ -69,7 +69,7 @@ void SCamera_ParamsChanged(int32_t arg1,char *arg2)
         (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr5 != (uint32_t *)0x0);
   }
   return;

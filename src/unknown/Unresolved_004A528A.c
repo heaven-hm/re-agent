@@ -17,7 +17,7 @@
 
 uint32_t Unresolved_004A528A(uint32_t *arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint8_t bVal2;
   uint32_t uVal3;
 

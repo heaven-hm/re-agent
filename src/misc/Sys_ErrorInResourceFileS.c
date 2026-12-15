@@ -3,7 +3,7 @@
  *
  * Name      : Sys_ErrorInResourceFileS
  * Module    : misc
- * Signature : uint32_t Sys_ErrorInResourceFileS(uint32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
+ * Signature : uint32_t Sys_ErrorInResourceFileS(uint32_t arg1, int32_t arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.7, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Sys_ErrorInResourceFileS(uint32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
+uint32_t Sys_ErrorInResourceFileS(uint32_t arg1, int32_t arg2, uint32_t arg3, uint32_t arg4)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -68,7 +68,7 @@ label_004b636b:
           Chunk_GetInfo(&local_c,local_8,iVal1);
           iVal2 = Resource_Create(uVal3,uVal6,iVal1,0,1,arg4);
           List_AddTail(arg2 + 0x14,iVal2 + 8);
-          iVal2 = Sys_ErrorInResourceFileS(arg1,arg2,iVal1,arg4);
+          iVal2 = ((uint32_t (*)())Sys_ErrorInResourceFileS)(arg1,arg2,iVal1,arg4);
           if (iVal2 == 0) {
             return 0;
           }

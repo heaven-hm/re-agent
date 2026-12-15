@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_ClipTriangle
  * Module    : render
- * Signature : void QVertex_ClipTriangle(float arg1,uint32_t arg2,float arg3)
+ * Signature : uint32_t QVertex_ClipTriangle(double arg1, uint32_t arg2, double arg3)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "render.h"
 
-void QVertex_ClipTriangle(float arg1,uint32_t arg2,float arg3)
+uint32_t QVertex_ClipTriangle(double arg1, uint32_t arg2, double arg3)
 {
   float fVal1;
   float fVal2;
   float fVal3;
-  float *fPtr4;
-  float *fPtr5;
-  float *fPtr6;
-  float *fPtr7;
+  float * fPtr4;
+  float * fPtr5;
+  float * fPtr6;
+  float * fPtr7;
   uint32_t uVal8;
-  float **fPtrPtr9;
+  float ** fPtrPtr9;
   uint32_t uVal10;
   int32_t iVal11;
-  float *fPtr12;
+  float * fPtr12;
   uint32_t inStack00000028;
   float fStack0000002c;
   float inStack00000034;
@@ -37,14 +37,14 @@ void QVertex_ClipTriangle(float arg1,uint32_t arg2,float arg3)
   float inStack0000005c;
   uint32_t inStack00000078;
   uint32_t inStack0000007c;
-  CodePointer *inStack00000080;
+  CodePointer * inStack00000080;
   uint32_t inStack00000084;
   float afStack_170 [10];
   float afStack_148 [10];
   float afStack_120 [10];
   uint32_t stackU_f8;
-  uint8_t **stackUPtrPtr_f4;
-  float **ppfStack_f0;
+  uint8_t ** stackUPtrPtr_f4;
+  float ** ppfStack_f0;
   float local_d8 [4];
   float local_c8;
   float local_c4;
@@ -52,10 +52,10 @@ void QVertex_ClipTriangle(float arg1,uint32_t arg2,float arg3)
   float local_bc;
   float local_b8;
   int32_t local_b4;
-  float *local_b0 [5];
-  uint8_t *local_9c;
-  uint8_t *local_98;
-  uint8_t *local_94;
+  float * local_b0 [5];
+  uint8_t * local_9c;
+  uint8_t * local_98;
+  uint8_t * local_94;
   float afStack_90 [27];
   float afStack_24 [9];
 
@@ -195,7 +195,7 @@ void QVertex_ClipTriangle(float arg1,uint32_t arg2,float arg3)
           fPtr7 = fPtr7 + 1;
           fPtr5 = fPtr5 + 1;
         }
-        QVertex_ClipTriangle();
+        ((uint32_t (*)())QVertex_ClipTriangle)();
       }
     }
     if (uVal8 == 0) {
@@ -321,7 +321,7 @@ void QVertex_ClipTriangle(float arg1,uint32_t arg2,float arg3)
             fPtr7 = fPtr7 + 1;
             fPtr5 = fPtr5 + 1;
           }
-          QVertex_ClipTriangle();
+          ((uint32_t (*)())QVertex_ClipTriangle)();
         }
         if (uVal8 != 0) goto label_0050d4a0;
       }
@@ -446,7 +446,7 @@ void QVertex_ClipTriangle(float arg1,uint32_t arg2,float arg3)
             fPtr7 = fPtr7 + 1;
             fPtr5 = fPtr5 + 1;
           }
-          QVertex_ClipTriangle();
+          ((uint32_t (*)())QVertex_ClipTriangle)();
         }
         if (uVal8 != 0) goto label_0050d4a0;
       }
@@ -577,7 +577,7 @@ void QVertex_ClipTriangle(float arg1,uint32_t arg2,float arg3)
             fPtr7 = fPtr7 + 1;
             fPtr5 = fPtr5 + 1;
           }
-          QVertex_ClipTriangle();
+          ((uint32_t (*)())QVertex_ClipTriangle)();
         }
         if (uVal10 != 0) goto label_0050d4a0;
       }

@@ -3,7 +3,7 @@
  *
  * Name      : GlowTask_Shutdown
  * Module    : fx
- * Signature : void GlowTask_Shutdown(void)
+ * Signature : uint32_t GlowTask_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void GlowTask_Shutdown(void)
+uint32_t GlowTask_Shutdown(void)
 {
   TaskType_Free(globalData_0054da50);
   globalData_0054da50 = 0x181;

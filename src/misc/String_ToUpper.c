@@ -3,7 +3,7 @@
  *
  * Name      : String_ToUpper
  * Module    : misc
- * Signature : void String_ToUpper(uint8_t *arg1,char *arg2)
+ * Signature : uint32_t String_ToUpper(uint8_t *arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void String_ToUpper(uint8_t *arg1,char *arg2)
+uint32_t String_ToUpper(uint8_t *arg1, char *arg2)
 {
   char cVal1;
   uint8_t uVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_PushAction
  * Module    : human
- * Signature : void HumanAI_PushAction(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t HumanAI_PushAction(uint32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanAI_PushAction(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+uint32_t HumanAI_PushAction(uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
   uint32_t uVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   uPtr2 = (uint32_t *)HumanAI_FindFreeAction(globalData_005bda58);
   uPtr2[1] = 0;

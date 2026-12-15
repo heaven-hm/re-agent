@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_FindNearest
  * Module    : ai
- * Signature : uint32_t AIGraph_FindNearest(int32_t *arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t AIGraph_FindNearest(int32_t *arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_FindNearest(int32_t *arg1,int32_t arg2,uint32_t arg3)
+uint32_t AIGraph_FindNearest(int32_t *arg1, int32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   uint32_t uVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   int32_t iVal4;
   int32_t iVal5;
-  double *dPtr6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  int32_t *ptrVal9;
+  double * dPtr6;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  int32_t * ptrVal9;
   long double fVal10;
   int32_t local_48;
   uint64_t local_44;
@@ -34,12 +34,12 @@ uint32_t AIGraph_FindNearest(int32_t *arg1,int32_t arg2,uint32_t arg3)
   int32_t local_30 [4];
   uint8_t local_20 [28];
 
-  igi_subpiece32((const void *)&(local_38), 4) = 0x41838800;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_38))){(const void *)&(local_38)}), 4, 0x41838800);
   *arg1 = 0;
-  igi_subpiece32((const void *)&(local_44), 0) = 0;
-  igi_subpiece32((const void *)&(local_44), 4) = 0;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_44))){(const void *)&(local_44)}), 0, 0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_44))){(const void *)&(local_44)}), 4, 0);
   local_3c = 0;
-  igi_subpiece32((const void *)&(local_38), 0) = 0;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_38))){(const void *)&(local_38)}), 0, 0);
   local_30[0] = 0;
   local_30[1] = 0x41838800;
   local_30[2] = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : Mouse_GetCaps
  * Module    : misc
- * Signature : void Mouse_GetCaps(void)
+ * Signature : uint32_t Mouse_GetCaps(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-void Mouse_GetCaps(void)
+uint32_t Mouse_GetCaps(void)
 {
   int32_t iVal1;
   uint32_t local_2c [2];
   uint8_t stackU_24;
 
   local_2c[0] = 0x2c;
-  iVal1 = (**(CodePointer **)(*globalData_005c8e1c + 0xc))(globalData_005c8e1c,local_2c);
+  iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e1c + 0xc)))(globalData_005c8e1c,local_2c);
   if (iVal1 == 0) {
     globalData_00c28f80 = 1;
     globalData_00c28f81 = stackU_24;

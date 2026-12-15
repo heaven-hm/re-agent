@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A507C
  * Module    : unknown
- * Signature : void Unresolved_004A507C(int32_t *_Buf,int32_t _Value)
+ * Signature : uint32_t Unresolved_004A507C(int32_t *_Buf, int32_t _Value)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A507C(int32_t *_Buf,int32_t _Value)
+uint32_t Unresolved_004A507C(int32_t *_Buf, int32_t _Value)
 {
-  void *ptrVal1;
+  void * ptrVal1;
   int32_t iVal2;
 
   ptrVal1 = (void *)_Buf[6];

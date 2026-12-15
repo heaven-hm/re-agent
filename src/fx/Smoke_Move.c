@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Move
  * Module    : fx
- * Signature : void Smoke_Move(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Smoke_Move(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void Smoke_Move(int32_t arg1,int32_t *arg2)
+uint32_t Smoke_Move(int32_t arg1, int32_t *arg2)
 {
-  double *dPtr1;
-  float *fPtr2;
+  double * dPtr1;
+  float * fPtr2;
   int32_t iVal3;
-  double *dPtr4;
-  double *dPtr5;
+  double * dPtr4;
+  double * dPtr5;
   double local_20;
   double local_18;
   double local_10;
@@ -41,8 +41,8 @@ void Smoke_Move(int32_t arg1,int32_t *arg2)
   dPtr5 = dPtr1;
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *(uint32_t *)dPtr5 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)((int32_t)dPtr4 + 4);
-    dPtr5 = (double *)((int32_t)dPtr5 + 4);
+    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
   }
   *dPtr1 = *(double *)*arg2 + *dPtr1;
   *(double *)(arg1 + 0x48) = *(double *)(*arg2 + 8) + *(double *)(arg1 + 0x48);

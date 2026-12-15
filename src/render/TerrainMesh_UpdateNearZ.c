@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_UpdateNearZ
  * Module    : render
- * Signature : void TerrainMesh_UpdateNearZ(int32_t arg1)
+ * Signature : uint32_t TerrainMesh_UpdateNearZ(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void TerrainMesh_UpdateNearZ(int32_t arg1)
+uint32_t TerrainMesh_UpdateNearZ(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -24,19 +24,19 @@ void TerrainMesh_UpdateNearZ(int32_t arg1)
   float fVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
-  float *fPtr9;
+  uint32_t * uPtr8;
+  float * fPtr9;
   float fVal10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr11;
   uint32_t uVal12;
-  uint32_t *uPtr13;
-  double *dPtr14;
+  uint32_t * uPtr13;
+  double * dPtr14;
   uint32_t stackArr_7b8 [7];
   uint32_t stackArr_79c [7];
   uint32_t stackArr_780 [7];
   int32_t stackI_764;
   float stackF_760;
-  uint32_t *local_74c;
+  uint32_t * local_74c;
   float local_73c;
   float local_738;
   float local_734;
@@ -60,7 +60,7 @@ void TerrainMesh_UpdateNearZ(int32_t arg1)
       for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
         *(uint32_t *)dPtr14 = *uPtr11;
         uPtr11 = uPtr11 + 1;
-        dPtr14 = (double *)((int32_t)dPtr14 + 4);
+        dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
       }
       uVal12 = uPtr13[6] & 0xffff;
       fPtr9 = (float *)(uPtr13 + 8);
@@ -110,7 +110,7 @@ void TerrainMesh_UpdateNearZ(int32_t arg1)
               uPtr8 = uPtr8 + 7;
             } while (uVal12 != 0);
           }
-          uPtr8 = (uint32_t *)fPtr9[1];
+          uPtr8 = (uint32_t *)(uintptr_t)(int64_t)(fPtr9[1]);
           fVal10 = fPtr9[3];
           if (0 < (int32_t)fVal10) {
             do {

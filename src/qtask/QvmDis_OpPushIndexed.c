@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_OpPushIndexed
  * Module    : qtask
- * Signature : void QvmDis_OpPushIndexed(uint32_t *arg1,int32_t *arg2,int32_t arg3)
+ * Signature : uint32_t QvmDis_OpPushIndexed(uint32_t *arg1, int32_t *arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "qtask.h"
 
-void QvmDis_OpPushIndexed(uint32_t *arg1,int32_t *arg2,int32_t arg3)
+uint32_t QvmDis_OpPushIndexed(uint32_t *arg1, int32_t *arg2, int32_t arg3)
 {
   char cVal1;
-  char *cPtr2;
+  char * cPtr2;
   uint32_t uVal3;
   int32_t iVal4;
-  char *cPtr5;
+  char * cPtr5;
 
-  switch(arg3) {
-  case 8:
+  switch(igi_float_bits(arg3)) {
+  case 1090519040u:
   case 0xc:
     iVal4 = arg1[2] + 5;
     uVal3 = *(uint32_t *)(*arg2 + 1 + arg1[2]);
     break;
-  case 9:
+  case 1091567616u:
   case 0xd:
     uVal3 = (uint32_t)*(uint8_t *)(*arg2 + 1 + arg1[2]);
     arg1[2] = arg1[2] + 2;
     goto label_004c1478;
-  case 10:
+  case 1092616192u:
   case 0xe:
     uVal3 = (uint32_t)*(uint16_t *)(*arg2 + 1 + arg1[2]);
     iVal4 = arg1[2] + 3;
@@ -49,14 +49,14 @@ void QvmDis_OpPushIndexed(uint32_t *arg1,int32_t *arg2,int32_t arg3)
 label_004c1478:
                     /* WARNING (jumptable): Sanity check requires truncation of jumptable */
                     // WARNING: Could not find normalized switch variable to match jumptable
-  switch(*(uint8_t *)((int32_t)&globalPointer_caseValue_1_004c1518 + arg3)) {
-  case 0:
+  switch(igi_float_bits(*(uint8_t *)((int32_t)&globalPointer_caseValue_1_004c1518 + arg3))) {
+  case 0u:
     iVal4 = QvmDis_GetText(arg2 + 0xc,uVal3);
     if (iVal4 != 0) {
       QvmDis_WriteString(*arg1,iVal4);
     }
     break;
-  case 1:
+  case 1065353216u:
     cPtr2 = (char *)QvmDis_GetText(arg2 + 0x12,uVal3);
     if (cPtr2 != (char *)0x0) {
       uVal3 = 0xffffffff;

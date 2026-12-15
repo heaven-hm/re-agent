@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_Register
  * Module    : core
- * Signature : void D3DTex_Register(void)
+ * Signature : uint32_t D3DTex_Register(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void D3DTex_Register(void)
+uint32_t D3DTex_Register(void)
 {
   OffscreenBuffer_InitTextures();
   D3DTex_Init();

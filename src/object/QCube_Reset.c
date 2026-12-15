@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Reset
  * Module    : object
- * Signature : void QCube_Reset(void)
+ * Signature : uint32_t QCube_Reset(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void QCube_Reset(void)
+uint32_t QCube_Reset(void)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
 
   uPtr1 = &globalData_00b04358;
   do {

@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Snapshot
  * Module    : ai
- * Signature : void GuardGenerator_Snapshot(int32_t arg1)
+ * Signature : uint32_t GuardGenerator_Snapshot(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "ai.h"
 
-void GuardGenerator_Snapshot(int32_t arg1)
+uint32_t GuardGenerator_Snapshot(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   int32_t iVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  int32_t *ptrVal7;
-  int32_t *local_14;
+  int32_t * ptrVal7;
+  int32_t * local_14;
   int32_t local_10;
   int32_t stackI_c;
   int32_t stackI_8;

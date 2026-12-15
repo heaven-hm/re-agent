@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_Run
  * Module    : rotatingobject
- * Signature : void RotatingObject_Run(int32_t arg1)
+ * Signature : uint32_t RotatingObject_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "rotatingobject.h"
 
-void RotatingObject_Run(int32_t arg1)
+uint32_t RotatingObject_Run(int32_t arg1)
 {
   int32_t iVal1;
   float fVal2;
@@ -23,8 +23,8 @@ void RotatingObject_Run(int32_t arg1)
   float fVal4;
   char cVal5;
   int32_t iVal6;
-  float *fPtr7;
-  float *fPtr8;
+  float * fPtr7;
+  float * fPtr8;
   long double fVal9;
   char stackC_58;
   float stackF_50;

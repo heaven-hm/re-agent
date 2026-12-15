@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_Open
  * Module    : physics
- * Signature : void PhysicsObjType_Open(void)
+ * Signature : uint32_t PhysicsObjType_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-void PhysicsObjType_Open(void)
+uint32_t PhysicsObjType_Open(void)
 {
   globalData_0054dc30 = QTask_UnableToAllocateEven(0);
   globalData_0054dc31 = QTask_UnableToAllocateEven(0);

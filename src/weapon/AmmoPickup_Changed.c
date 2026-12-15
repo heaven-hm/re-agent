@@ -3,7 +3,7 @@
  *
  * Name      : AmmoPickup_Changed
  * Module    : weapon
- * Signature : void AmmoPickup_Changed(int32_t arg1)
+ * Signature : uint32_t AmmoPickup_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.545, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void AmmoPickup_Changed(int32_t arg1)
+uint32_t AmmoPickup_Changed(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;

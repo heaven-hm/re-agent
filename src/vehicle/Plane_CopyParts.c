@@ -3,7 +3,7 @@
  *
  * Name      : Plane_CopyParts
  * Module    : vehicle
- * Signature : void Plane_CopyParts(int32_t arg1)
+ * Signature : uint32_t Plane_CopyParts(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "vehicle.h"
 
-void Plane_CopyParts(int32_t arg1)
+uint32_t Plane_CopyParts(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   float fVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  float *fPtr9;
-  uint32_t *uPtr10;
-  float *fPtr11;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  float * fPtr9;
+  uint32_t * uPtr10;
+  float * fPtr11;
 
   iVal4 = arg1;
   ptrVal1 = (int32_t *)(arg1 + 0x1b4);

@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_HitHandler
  * Module    : human
- * Signature : void SoldierRPG_HitHandler(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t SoldierRPG_HitHandler(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void SoldierRPG_HitHandler(int32_t arg1,uint32_t *arg2)
+uint32_t SoldierRPG_HitHandler(int32_t arg1, uint32_t *arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   char cVal3;
   int32_t iVal4;
@@ -26,7 +26,7 @@ void SoldierRPG_HitHandler(int32_t arg1,uint32_t *arg2)
   uint32_t stackU_1c;
   uint32_t stackU_18;
   uint32_t stackU_14;
-  uint8_t *stackUPtr_c;
+  uint8_t * stackUPtr_c;
   uint32_t stackU_8;
   uint32_t stackU_4;
 
@@ -35,7 +35,7 @@ void SoldierRPG_HitHandler(int32_t arg1,uint32_t *arg2)
   fPtr1 = (float *)(arg1 + 0x254);
   if ((iVal4 == 0) || (cVal3 = *(char *)(iVal4 + 0x3abd), *(char *)(iVal4 + 0x3abc) == '\0')) {
     iVal4 = Human_GetHitZone(arg1,arg2);
-    *(int32_t *)(arg1 + 0x2e8) = iVal4;
+    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = iVal4;
     HumanDamage_GetZone(fPtr1,iVal4);
     if (((iVal4 == 0xf) || (iVal4 == 0x10)) && (cVal3 != '\0')) {
       fVal2 = (float)arg2[1];

@@ -3,7 +3,7 @@
  *
  * Name      : Screen_Init
  * Module    : screen
- * Signature : void Screen_Init(void)
+ * Signature : uint32_t Screen_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "screen.h"
 
-void Screen_Init(void)
+uint32_t Screen_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
 
   globalData_005488c8 = TaskEvent_Alloc2(0);
   uVal1 = Task_GetRootType(0,0);

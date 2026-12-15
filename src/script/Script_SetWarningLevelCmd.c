@@ -3,7 +3,7 @@
  *
  * Name      : Script_SetWarningLevelCmd
  * Module    : script
- * Signature : void Script_SetWarningLevelCmd(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Script_SetWarningLevelCmd(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-void Script_SetWarningLevelCmd(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t Script_SetWarningLevelCmd(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  uint8_t **uPtrPtr3;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr3;
+  uint8_t * stackPtrArr_18 [6];
 
   uVal1 = Script_GetArgInt(arg3,0);
   Script_SetWarningLevel(uVal1);

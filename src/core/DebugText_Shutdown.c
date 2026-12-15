@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_Shutdown
  * Module    : core
- * Signature : void DebugText_Shutdown(void)
+ * Signature : uint32_t DebugText_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void DebugText_Shutdown(void)
+uint32_t DebugText_Shutdown(void)
 {
   globalData_00a5ebcc = 0;
   TaskType_Free(globalData_00a5ea76);

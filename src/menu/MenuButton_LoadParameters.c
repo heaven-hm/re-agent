@@ -3,7 +3,7 @@
  *
  * Name      : MenuButton_LoadParameters
  * Module    : menu
- * Signature : void MenuButton_LoadParameters(float arg1)
+ * Signature : uint32_t MenuButton_LoadParameters(double arg1)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void MenuButton_LoadParameters(float arg1)
+uint32_t MenuButton_LoadParameters(double arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -24,7 +24,7 @@ void MenuButton_LoadParameters(float arg1)
   int32_t iVal5;
 
   iVal2 = (int32_t)arg1;
-  iVal4 = MenuManager_GetFade(*(uint32_t *)((int32_t)arg1 + 0x44));
+  iVal4 = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)));
   arg1 = (float)(iVal4 + -8) * 0.125;
   if (arg1 <= 0.0) {
     arg1 = 0.0;

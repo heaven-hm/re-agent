@@ -3,7 +3,7 @@
  *
  * Name      : Config_VerifyContentControlPassword
  * Module    : config
- * Signature : void Config_VerifyContentControlPassword(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Config_VerifyContentControlPassword(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "config.h"
 
-void Config_VerifyContentControlPassword(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t Config_VerifyContentControlPassword(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   uint8_t bVal1;
-  uint8_t *bPtr2;
+  uint8_t * bPtr2;
   int32_t iVal3;
-  uint8_t *bPtr4;
-  uint32_t *uPtr5;
+  uint8_t * bPtr4;
+  uint32_t * uPtr5;
   bool bVal6;
   uint32_t stackArr_38 [2];
   double stackD_30;
-  uint8_t *stackUPtr_28;
+  uint8_t * stackUPtr_28;
   uint8_t abStack_20 [32];
 
   Script_GetArgString(arg3,0,abStack_20,0x20);

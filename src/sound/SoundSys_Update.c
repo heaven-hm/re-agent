@@ -3,7 +3,7 @@
  *
  * Name      : SoundSys_Update
  * Module    : sound
- * Signature : void SoundSys_Update(void)
+ * Signature : uint32_t SoundSys_Update(void)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void SoundSys_Update(void)
+uint32_t SoundSys_Update(void)
 {
   int32_t iVal1;
   int32_t iVal2;

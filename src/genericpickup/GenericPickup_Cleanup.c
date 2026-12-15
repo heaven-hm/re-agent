@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_Cleanup
  * Module    : genericpickup
- * Signature : void GenericPickup_Cleanup(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t GenericPickup_Cleanup(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.167, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "genericpickup.h"
 
-void GenericPickup_Cleanup(int32_t arg1,uint32_t arg2)
+uint32_t GenericPickup_Cleanup(int32_t arg1, uint32_t arg2)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   long double fVal6;
 
   if ((*(char *)(arg1 + 0x11a) == '\0') && (*(char *)(arg1 + 0x119) == '\0')) {
@@ -69,7 +69,7 @@ void GenericPickup_Cleanup(int32_t arg1,uint32_t arg2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr5 != (uint32_t *)0x0);
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Level_ClearTaskIdTree
  * Module    : core
- * Signature : void Level_ClearTaskIdTree(int32_t arg1)
+ * Signature : uint32_t Level_ClearTaskIdTree(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void Level_ClearTaskIdTree(int32_t arg1)
+uint32_t Level_ClearTaskIdTree(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
 
   iVal1 = Task_GetId(arg1);
   if (-1 < iVal1) {
@@ -27,7 +27,7 @@ void Level_ClearTaskIdTree(int32_t arg1)
   ptrVal2 = *(int32_t **)(arg1 + 8);
   if ((*ptrVal2 != 0) && (ptrVal2 != (int32_t *)0x0)) {
     while( true ) {
-      Level_ClearTaskIdTree(ptrVal2);
+      ((uint32_t (*)())Level_ClearTaskIdTree)(ptrVal2);
       ptrVal2 = (int32_t *)*ptrVal2;
       if (ptrVal2 == (int32_t *)0x0) break;
       if (*ptrVal2 == 0) {

@@ -3,7 +3,7 @@
  *
  * Name      : App_SetErrorHandlers
  * Module    : core
- * Signature : void App_SetErrorHandlers(void)
+ * Signature : uint32_t App_SetErrorHandlers(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void App_SetErrorHandlers(void)
+uint32_t App_SetErrorHandlers(void)
 {
   Error_SetExitHandler(DisplayRender_Invoke24);
   Error_SetHandler(App_MessageBox);

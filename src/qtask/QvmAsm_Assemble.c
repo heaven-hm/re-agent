@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_Assemble
  * Module    : qtask
- * Signature : uint32_t QvmAsm_Assemble(uint32_t arg1,uint32_t arg2)
+ * Signature : uint32_t QvmAsm_Assemble(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.967, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "qtask.h"
 
-uint32_t QvmAsm_Assemble(uint32_t arg1,uint32_t arg2)
+uint32_t QvmAsm_Assemble(uint32_t arg1, uint32_t arg2)
 {
-  uint8_t *uPtr1;
+  uint8_t * uPtr1;
   char cVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint8_t bVal4;
   int32_t iVal5;
   int32_t iVal6;
   uint32_t uVal7;
-  uint8_t *bPtr8;
+  uint8_t * bPtr8;
   uint32_t uVal9;
   uint32_t uVal10;
   int32_t iVal11;
-  uint8_t *bPtr12;
-  uint8_t *bPtr13;
-  uint32_t *uPtr14;
-  int32_t *ptrVal15;
-  int32_t *ptrVal16;
-  uint32_t *uPtr17;
-  char *cPtr18;
+  uint8_t * bPtr12;
+  uint8_t * bPtr13;
+  uint32_t * uPtr14;
+  int32_t * ptrVal15;
+  int32_t * ptrVal16;
+  uint32_t * uPtr17;
+  char * cPtr18;
   bool bVal19;
   int32_t local_644;
-  int32_t *local_640;
+  int32_t * local_640;
   int32_t local_63c;
   int32_t local_638;
   uint8_t local_634 [12];
   int32_t local_628 [2];
   int32_t local_620 [5];
-  uint8_t *local_60c;
-  uint8_t *local_608;
+  uint8_t * local_60c;
+  uint8_t * local_608;
   uint32_t local_604;
-  int32_t *local_600;
+  int32_t * local_600;
   int32_t local_5fc;
-  int32_t **local_5f8;
-  uint32_t *local_5f4;
+  int32_t ** local_5f8;
+  uint32_t * local_5f4;
   uint32_t local_5f0;
-  uint32_t **local_5ec;
-  uint32_t *local_5e8;
+  uint32_t ** local_5ec;
+  uint32_t * local_5e8;
   uint32_t local_5e4;
-  uint32_t **local_5e0;
-  uint32_t *local_5dc;
+  uint32_t ** local_5e0;
+  uint32_t * local_5dc;
   uint32_t local_5d8;
-  uint32_t **local_5d4;
+  uint32_t ** local_5d4;
   uint32_t local_5d0;
   int32_t local_5cc;
   uint32_t local_5c8;
@@ -368,7 +368,7 @@ label_004bb6c4:
         local_5a8 = local_5b4 + local_5ac;
         local_59c = 0;
         local_5a0 = 0;
-        uPtr17 = (uint32_t *)*local_5e8;
+        uPtr17 = (uint32_t *)(uintptr_t)(int64_t)(*local_5e8);
         uPtr3 = local_5e8;
         while (uPtr14 = uPtr17, uPtr14 != (uint32_t *)0x0) {
           uVal9 = 0xffffffff;
@@ -422,9 +422,9 @@ label_004bb6c4:
           uPtr17 = (uint32_t *)*uPtr14;
         }
         local_644 = 0;
-        uPtr3 = (uint32_t *)*local_5e8;
+        uPtr3 = (uint32_t *)(uintptr_t)(int64_t)(*local_5e8);
         uPtr17 = local_5e8;
-        if ((uint32_t *)*local_5e8 != (uint32_t *)0x0) {
+        if ((uint32_t *)(uintptr_t)(int64_t)(*local_5e8) != (uint32_t *)0x0) {
           do {
             uPtr14 = uPtr3;
             File_Write(iVal11,&local_644,4);
@@ -441,7 +441,7 @@ label_004bb6c4:
             uPtr17 = uPtr14;
           } while (uPtr3 != (uint32_t *)0x0);
         }
-        uPtr17 = (uint32_t *)*local_5e8;
+        uPtr17 = (uint32_t *)(uintptr_t)(int64_t)(*local_5e8);
         iVal5 = local_63c;
         uPtr3 = local_5e8;
         while( true ) {
@@ -478,7 +478,7 @@ label_004bbaa2:
     uPtr3 = uPtr14;
     uPtr17 = (uint32_t *)*uPtr14;
   }
-  uPtr17 = (uint32_t *)*local_5e8;
+  uPtr17 = (uint32_t *)(uintptr_t)(int64_t)(*local_5e8);
   uPtr3 = local_5e8;
   while (uPtr14 = uPtr17, uPtr14 != (uint32_t *)0x0) {
     List_Remove(uPtr3);

@@ -3,7 +3,7 @@
  *
  * Name      : Guard_CombatStart
  * Module    : ai
- * Signature : void Guard_CombatStart(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Guard_CombatStart(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "ai.h"
 
-void Guard_CombatStart(int32_t arg1,int32_t arg2)
+uint32_t Guard_CombatStart(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   uint32_t uVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
 
   iVal1 = *(int32_t *)(arg2 + 0x28);
   *(CodePointer **)(arg2 + 0x18) = AICombatGuard_Stand;

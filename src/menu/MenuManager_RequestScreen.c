@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_RequestScreen
  * Module    : menu
- * Signature : void MenuManager_RequestScreen(uint32_t *arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t MenuManager_RequestScreen(uint32_t *arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "menu.h"
 
-void MenuManager_RequestScreen(uint32_t *arg1,int32_t arg2,uint32_t arg3)
+uint32_t MenuManager_RequestScreen(uint32_t *arg1, int32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   uint32_t uVal2;
-  uint8_t **uPtrPtr3;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr3;
+  uint8_t * stackPtrArr_18 [6];
 
   iVal1 = Script_GetArgInt(arg3,1);
   if (iVal1 != 0) {

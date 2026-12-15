@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC074
  * Module    : unknown
- * Signature : void Unresolved_004AC074(void)
+ * Signature : uint32_t Unresolved_004AC074(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AC074(void)
+uint32_t Unresolved_004AC074(void)
 {
   int32_t iVal1;
-  uint8_t **uPtrPtr2;
-  uint32_t *uPtr3;
+  uint8_t ** uPtrPtr2;
+  uint32_t * uPtr3;
   uint32_t uVal4;
 
   iVal1 = 0x14;

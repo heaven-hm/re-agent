@@ -3,7 +3,7 @@
  *
  * Name      : Device_SetWrite
  * Module    : device
- * Signature : void Device_SetWrite(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Device_SetWrite(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "device.h"
 
-void Device_SetWrite(int32_t arg1,uint32_t arg2)
+uint32_t Device_SetWrite(int32_t arg1, uint32_t arg2)
 {
   *(uint32_t *)(&globalData_009436c4 + arg1 * 0x8c) = arg2;
   return;

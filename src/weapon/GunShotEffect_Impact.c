@@ -3,7 +3,7 @@
  *
  * Name      : GunShotEffect_Impact
  * Module    : weapon
- * Signature : void GunShotEffect_Impact(uint32_t arg1,int32_t *arg2)
+ * Signature : uint32_t GunShotEffect_Impact(uint32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "weapon.h"
 
-void GunShotEffect_Impact(uint32_t arg1,int32_t *arg2)
+uint32_t GunShotEffect_Impact(uint32_t arg1, int32_t *arg2)
 {
   float fVal1;
-  int32_t *ptrVal2;
-  char *cPtr3;
+  int32_t * ptrVal2;
+  char * cPtr3;
   char cVal4;
   uint32_t uVal5;
   int32_t iVal6;
@@ -27,8 +27,8 @@ void GunShotEffect_Impact(uint32_t arg1,int32_t *arg2)
   uint32_t uVal8;
   uint16_t extraOutVar;
   int32_t iVal9;
-  double *dPtr10;
-  uint32_t *uPtr11;
+  double * dPtr10;
+  uint32_t * uPtr11;
   long double fVal12;
   float afStack_6c [2];
   int32_t stackI_64;
@@ -40,7 +40,7 @@ void GunShotEffect_Impact(uint32_t arg1,int32_t *arg2)
   int32_t stackI_4c;
   int32_t stackI_48;
   int32_t stackI_44;
-  int32_t *piStack_40;
+  int32_t * piStack_40;
   uint32_t stackU_3c;
   int32_t stackI_38;
   uint32_t stackU_34;
@@ -109,7 +109,7 @@ void GunShotEffect_Impact(uint32_t arg1,int32_t *arg2)
       uPtr11 = stackArr_18;
       for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
         *uPtr11 = *(uint32_t *)dPtr10;
-        dPtr10 = (double *)((int32_t)dPtr10 + 4);
+        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
         uPtr11 = uPtr11 + 1;
       }
       stackD_8 = (double)afStack_6c[0] * 0.25 + stackD_20;

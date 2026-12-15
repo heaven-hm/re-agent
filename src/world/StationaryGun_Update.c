@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Update
  * Module    : world
- * Signature : void StationaryGun_Update(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t StationaryGun_Update(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "world.h"
 
-void StationaryGun_Update(int32_t arg1,int32_t *arg2)
+uint32_t StationaryGun_Update(int32_t arg1, int32_t *arg2)
 {
-  double *dPtr1;
+  double * dPtr1;
   float fVal2;
   float fVal3;
-  float *fPtr4;
-  int32_t *ptrVal5;
+  float * fPtr4;
+  int32_t * ptrVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  uint64_t *uPtr8;
-  uint32_t *uPtr9;
-  uint32_t *uPtr10;
-  double *dPtr11;
-  uint32_t *uPtr12;
+  uint64_t * uPtr8;
+  uint32_t * uPtr9;
+  uint32_t * uPtr10;
+  double * dPtr11;
+  uint32_t * uPtr12;
   long double fVal13;
   int32_t local_38;
   int32_t local_34;
@@ -56,7 +56,7 @@ void StationaryGun_Update(int32_t arg1,int32_t *arg2)
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *(uint32_t *)dPtr11 = *(uint32_t *)uPtr8;
     uPtr8 = (uint64_t *)((int32_t)uPtr8 + 4);
-    dPtr11 = (double *)((int32_t)dPtr11 + 4);
+    dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
   }
   *dPtr1 = *(double *)*arg2 + *dPtr1;
   *(double *)(arg1 + 0xf8) = *(double *)(*arg2 + 8) + *(double *)(arg1 + 0xf8);
@@ -143,7 +143,7 @@ void StationaryGun_Update(int32_t arg1,int32_t *arg2)
                   (uPtr10,&local_38);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr10 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr10 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr10 != (uint32_t *)0x0);
   }
   return;

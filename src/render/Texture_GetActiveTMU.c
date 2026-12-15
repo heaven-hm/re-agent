@@ -22,8 +22,8 @@ uint32_t Texture_GetActiveTMU(void)
 
   local_4 = 0;
   uVal1 = 0;
-  if ((CodePointer *)(&globalData_00a94e84)[globalData_00546fbc] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fbc])(&local_4);
+  if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fbc]) != (CodePointer *)0x0) {
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fbc]))(&local_4);
     uVal1 = local_4;
   }
   return uVal1;

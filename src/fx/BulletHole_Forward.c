@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Forward
  * Module    : fx
- * Signature : void BulletHole_Forward(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t BulletHole_Forward(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void BulletHole_Forward(int32_t arg1,uint32_t arg2)
+uint32_t BulletHole_Forward(int32_t arg1, uint32_t arg2)
 {
   int32_t iVal1;
   uint32_t uVal2;

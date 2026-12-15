@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_OnEvent
  * Module    : menu
- * Signature : void ListBox_OnEvent(int32_t arg1)
+ * Signature : uint32_t ListBox_OnEvent(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-void ListBox_OnEvent(int32_t arg1)
+uint32_t ListBox_OnEvent(int32_t arg1)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  int32_t *ptrVal4;
-  uint32_t *uPtr5;
+  int32_t * ptrVal4;
+  uint32_t * uPtr5;
   long double fVal6;
   int32_t stackI_8;
 
@@ -67,7 +67,7 @@ void ListBox_OnEvent(int32_t arg1)
         (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr5 != (uint32_t *)0x0);
   }
   return;

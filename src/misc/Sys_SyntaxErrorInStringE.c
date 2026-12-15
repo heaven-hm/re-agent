@@ -3,7 +3,7 @@
  *
  * Name      : Sys_SyntaxErrorInStringE
  * Module    : misc
- * Signature : char * Sys_SyntaxErrorInStringE(uint8_t *arg1,char *arg2,int32_t arg3)
+ * Signature : char * Sys_SyntaxErrorInStringE(uint8_t *arg1, char *arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.429, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-char * Sys_SyntaxErrorInStringE(uint8_t *arg1,char *arg2,int32_t arg3)
+char * Sys_SyntaxErrorInStringE(uint8_t *arg1, char *arg2, int32_t arg3)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   uint32_t uVal3;
   size_t _Count;
   size_t sVal4;
-  char *cPtr5;
+  char * cPtr5;
   uint8_t local_818 [24];
   uint8_t local_800 [2048];
 
@@ -30,20 +30,20 @@ char * Sys_SyntaxErrorInStringE(uint8_t *arg1,char *arg2,int32_t arg3)
     *(uint16_t *)arg2 = globalData_005474d8;
     return (char *)0x0;
   }
-  switch(arg1[1]) {
-  case 0:
+  switch(igi_float_bits(arg1[1])) {
+  case 0u:
     switch(*arg1) {
-    case 1:
-    case 3:
+    case 1065353216u:
+    case 1077936128u:
       Script_Error(string_Numeric_member_in_string_express_005474a8,*(uint32_t *)(arg1 + 0x24));
       *(uint16_t *)arg2 = globalData_005474d8;
       return (char *)0x0;
-    case 2:
+    case 1073741824u:
       cPtr5 = *(char **)(arg1 + 8);
       sVal4 = arg3 - 1;
       break;
-    case 4:
-    case 5:
+    case 1082130432u:
+    case 1084227584u:
       if (*(int32_t *)(arg1 + 8) == 0) {
         uVal3 = Script_RefSymbol(*(uint32_t *)(arg1 + 0x10));
         *(uint32_t *)(arg1 + 8) = uVal3;
@@ -66,9 +66,9 @@ char * Sys_SyntaxErrorInStringE(uint8_t *arg1,char *arg2,int32_t arg3)
                         (local_818,*(uint32_t *)(iVal2 + 0x18),*(uint32_t *)(arg1 + 0xc));
       cPtr5 = *(char **)(iVal2 + 0x10);
       break;
-    case 6:
+    case 1086324736u:
       sVal4 = arg3 - 1;
-      cPtr5 = (char *)Sys_SyntaxErrorInStringE(*(uint32_t *)(arg1 + 8),local_800,0x800);
+      cPtr5 = (char *)((char * (*)())Sys_SyntaxErrorInStringE)(*(uint32_t *)(arg1 + 8),local_800,0x800);
       break;
     default:
       *(uint16_t *)arg2 = globalData_005474d8;
@@ -77,12 +77,12 @@ char * Sys_SyntaxErrorInStringE(uint8_t *arg1,char *arg2,int32_t arg3)
     Unresolved_004A5500(arg2,cPtr5,sVal4);
     arg2[arg3 + -1] = '\0';
     return arg2;
-  case 1:
+  case 1065353216u:
     sVal4 = arg3 - 1;
     _Count = sVal4;
-    cPtr5 = (char *)Sys_SyntaxErrorInStringE(*(uint32_t *)(arg1 + 0x18),local_800,0x800);
+    cPtr5 = (char *)((char * (*)())Sys_SyntaxErrorInStringE)(*(uint32_t *)(arg1 + 0x18),local_800,0x800);
     Unresolved_004A5500(arg2,cPtr5,_Count);
-    cPtr5 = (char *)Sys_SyntaxErrorInStringE(*(uint32_t *)(arg1 + 0x1c),local_800,0x800);
+    cPtr5 = (char *)((char * (*)())Sys_SyntaxErrorInStringE)(*(uint32_t *)(arg1 + 0x1c),local_800,0x800);
     crt_strncat(arg2,cPtr5,sVal4);
     arg2[arg3 + -1] = '\0';
     return arg2;
@@ -91,8 +91,8 @@ char * Sys_SyntaxErrorInStringE(uint8_t *arg1,char *arg2,int32_t arg3)
     cPtr5 = string_Syntax_error_in_string_expressio_005473c4;
     break;
   case 0x18:
-    Sys_SyntaxErrorInStringE(*(uint32_t *)(arg1 + 0x18),arg2,arg3);
-    cPtr5 = (char *)Sys_SyntaxErrorInStringE(*(uint32_t *)(arg1 + 0x1c),arg2,arg3);
+    ((char * (*)())Sys_SyntaxErrorInStringE)(*(uint32_t *)(arg1 + 0x18),arg2,arg3);
+    cPtr5 = (char *)((char * (*)())Sys_SyntaxErrorInStringE)(*(uint32_t *)(arg1 + 0x1c),arg2,arg3);
     return cPtr5;
   case 0x19:
     cPtr5 = *(char **)(arg1 + 0x18);
@@ -118,7 +118,7 @@ char * Sys_SyntaxErrorInStringE(uint8_t *arg1,char *arg2,int32_t arg3)
     }
     if (*ptrVal1 == 0) {
       Expr_Assign(*(uint32_t *)(arg1 + 0x1c),ptrVal1);
-      cPtr5 = (char *)Sys_SyntaxErrorInStringE(*(uint32_t *)(arg1 + 0x1c),arg2,arg3);
+      cPtr5 = (char *)((char * (*)())Sys_SyntaxErrorInStringE)(*(uint32_t *)(arg1 + 0x1c),arg2,arg3);
       return cPtr5;
     }
     if (*ptrVal1 == 2) {

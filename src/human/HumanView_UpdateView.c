@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_UpdateView
  * Module    : human
- * Signature : void HumanView_UpdateView(int32_t arg1,float arg2)
+ * Signature : uint32_t HumanView_UpdateView(int32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "human.h"
 
-void HumanView_UpdateView(int32_t arg1,float arg2)
+uint32_t HumanView_UpdateView(int32_t arg1, double arg2)
 {
   float fVal1;
   float fVal2;
   char cVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   long double fVal8;
   long double fVal9;
   uint32_t stackArr_28 [4];
   uint32_t stackU_18;
-  uint32_t *stackUPtr_14;
+  uint32_t * stackUPtr_14;
 
   iVal4 = (int32_t)arg2;
   fVal8 = (long double)fptan((long double)0.7853981852531433);
-  if (*(float *)(arg1 + 0x1e4) == (float)fVal8) {
-    arg2 = (*(float *)((int32_t)arg2 + 0x1b4) + *(float *)((int32_t)arg2 + 0x114)) * 0.5;
+  if (*(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) == (float)fVal8) {
+    arg2 = (*(float *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x1b4)) + *(float *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x114))) * 0.5;
   }
   else {
-    arg2 = *(float *)((int32_t)arg2 + 0x1b4);
+    arg2 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x1b4));
   }
   if (*(char *)(arg1 + 0x138) == '\0') {
     stackUPtr_14 = (uint32_t *)(arg1 + 0x180);
@@ -46,7 +46,7 @@ void HumanView_UpdateView(int32_t arg1,float arg2)
   }
   arg2 = 0.0;
 label_00464872:
-  fVal1 = arg2 * 3.1415927 * *(float *)(arg1 + 0x1e4);
+  fVal1 = arg2 * 3.1415927 * *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4));
   fVal2 = arg2;
   if (arg2 < 0.0) {
     fVal2 = -arg2;
@@ -69,17 +69,17 @@ label_00464872:
   }
   *(float *)(arg1 + 0x120) = *(float *)(arg1 + 0x128) + *(float *)(arg1 + 0x124);
   if (*(float *)(iVal4 + 0x1f0) != 0.0) {
-    *(float *)(arg1 + 0x1e4) = *(float *)(arg1 + 0x1e4) * 0.96;
-    *(float *)(arg1 + 0x1e8) = *(float *)(arg1 + 0x1e8) * 0.96;
+    *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) * 0.96;
+    *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) * 0.96;
   }
   if (*(float *)(iVal4 + 500) != 0.0) {
-    *(float *)(arg1 + 0x1e4) = *(float *)(arg1 + 0x1e4) * 1.0416667;
-    *(float *)(arg1 + 0x1e8) = *(float *)(arg1 + 0x1e8) * 1.0416667;
+    *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) * 1.0416667;
+    *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) * 1.0416667;
   }
   if (*(float *)(iVal4 + 0x1f8) != 0.0) {
     fVal9 = (long double)fptan((long double)0.5235987901687622);
-    *(float *)(arg1 + 0x1e4) = (float)fVal8;
-    *(float *)(arg1 + 0x1e8) = (float)fVal9;
+    *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = (float)fVal8;
+    *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) = (float)fVal9;
   }
   uPtr6 = (uint32_t *)(arg1 + 0x180);
   stackU_18 = 0x4649c2;

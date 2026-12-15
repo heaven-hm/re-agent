@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Simulate
  * Module    : fx
- * Signature : void RainObj_Simulate(float arg1)
+ * Signature : uint32_t RainObj_Simulate(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void RainObj_Simulate(float arg1)
+uint32_t RainObj_Simulate(double arg1)
 {
   float fVal1;
   float fVal2;
   int32_t iVal3;
   int32_t iVal4;
-  float *fPtr5;
+  float * fPtr5;
   int32_t iVal6;
   int32_t iVal7;
   long double fVal8;
@@ -34,7 +34,7 @@ void RainObj_Simulate(float arg1)
   float local_4;
 
   iVal3 = (int32_t)arg1;
-  arg1 = *(float *)((int32_t)arg1 + 0x2ca4) * 30.0;
+  arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2ca4)) * 30.0;
   if (arg1 <= 1.0) {
     arg1 = 1.0;
   }

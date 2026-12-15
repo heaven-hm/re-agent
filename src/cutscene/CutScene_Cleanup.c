@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Cleanup
  * Module    : cutscene
- * Signature : void CutScene_Cleanup(int32_t arg1)
+ * Signature : uint32_t CutScene_Cleanup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "cutscene.h"
 
-void CutScene_Cleanup(int32_t arg1)
+uint32_t CutScene_Cleanup(int32_t arg1)
 {
   if (*(int32_t *)(arg1 + 0x260) != 0) {
     QTask_FindType(*(int32_t *)(arg1 + 0x260));

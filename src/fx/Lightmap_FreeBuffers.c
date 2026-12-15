@@ -3,7 +3,7 @@
  *
  * Name      : Lightmap_FreeBuffers
  * Module    : fx
- * Signature : void Lightmap_FreeBuffers(void)
+ * Signature : uint32_t Lightmap_FreeBuffers(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Lightmap_FreeBuffers(void)
+uint32_t Lightmap_FreeBuffers(void)
 {
   if (globalData_00a839d0 != 0) {
     Mem_Free(globalData_00a839d0);

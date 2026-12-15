@@ -3,7 +3,7 @@
  *
  * Name      : DefineSound
  * Module    : script
- * Signature : void DefineSound(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t DefineSound(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "script.h"
 
-void DefineSound(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t DefineSound(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   uint16_t extraOutVar;
-  uint8_t **uPtrPtr2;
+  uint8_t ** uPtrPtr2;
   long double fVal3;
-  uint8_t *stackUPtr_150;
+  uint8_t * stackUPtr_150;
   uint8_t stackU_14c;
-  uint8_t *stackPtrArr_148 [6];
+  uint8_t * stackPtrArr_148 [6];
   uint8_t stackArr_130 [160];
   double stackD_90;
   double stackD_88;

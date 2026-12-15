@@ -17,9 +17,9 @@
 
 uint32_t Expr_IsLeftAssoc(uint32_t arg1)
 {
-  switch(arg1) {
-  case 3:
-  case 4:
+  switch(igi_float_bits(arg1)) {
+  case 1077936128u:
+  case 1082130432u:
   case 0xd:
   case 0x14:
   case 0x19:

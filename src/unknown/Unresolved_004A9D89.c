@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A9D89
  * Module    : unknown
- * Signature : void Unresolved_004A9D89(void)
+ * Signature : uint32_t Unresolved_004A9D89(void)
  * Evidence  : CFG gate n/a, structural score n/a, confidence n/a
  * Naming    : export-only (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A9D89(void)
+uint32_t Unresolved_004A9D89(void)
 {
   int32_t inEDX;
   uint16_t inFPUStatusWord;

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawMarker
  * Module    : menu
- * Signature : void ComputerObject_DrawMarker(uint32_t *arg1)
+ * Signature : uint32_t ComputerObject_DrawMarker(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "menu.h"
 
-void ComputerObject_DrawMarker(uint32_t *arg1)
+uint32_t ComputerObject_DrawMarker(uint32_t *arg1)
 {
   int32_t iVal1;
   float fVal2;
   float fVal3;
   float fVal4;
   int32_t iVal5;
-  double *dPtr6;
-  double *dPtr7;
-  float *fPtr8;
-  uint32_t *uPtr9;
+  double * dPtr6;
+  double * dPtr7;
+  float * fPtr8;
+  uint32_t * uPtr9;
   float local_34;
   uint8_t local_30 [4];
   uint8_t local_2c [4];
@@ -44,7 +44,7 @@ void ComputerObject_DrawMarker(uint32_t *arg1)
   iVal5 = arg1[7];
   if (iVal5 != -1) {
     arg1 = (uint32_t *)arg1[5];
-    if ((float)arg1 < 3072.0) {
+    if (igi_pointer_float(arg1) < 3072.0) {
       arg1 = (uint32_t *)0x45400000;
     }
     dPtr6 = (double *)uPtr9[3];
@@ -61,8 +61,8 @@ void ComputerObject_DrawMarker(uint32_t *arg1)
     local_8 = local_14;
     local_4 = local_10;
     ComputerObject_Project(&local_18,&local_c,uPtr9);
-    local_28 = (float)arg1;
-    local_24 = (float)arg1;
+    local_28 = igi_pointer_float(arg1);
+    local_24 = igi_pointer_float(arg1);
     TransContext_ScaleSize(&local_20,&local_28,local_4);
     Mat33_ToEulerAngles(uPtr9[4],local_2c,local_30,&local_34);
     QVertex_DrawPolyline

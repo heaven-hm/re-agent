@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_AddAnimationEntry
  * Module    : ai
- * Signature : void AIFunction_AddAnimationEntry(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t AIFunction_AddAnimationEntry(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-void AIFunction_AddAnimationEntry(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t AIFunction_AddAnimationEntry(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  uint8_t **uPtrPtr3;
+  uint8_t ** uPtrPtr3;
   long double fVal4;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t * stackPtrArr_18 [6];
 
   if (*(int32_t *)(globalData_005bda58 + 0x3b64) < 5) {
     uVal1 = Script_GetArgInt(arg3,0);

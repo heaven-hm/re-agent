@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Shutdown
  * Module    : render
- * Signature : void TransContext_Shutdown(void)
+ * Signature : uint32_t TransContext_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void TransContext_Shutdown(void)
+uint32_t TransContext_Shutdown(void)
 {
   RenderMode_DeleteMethod(globalData_006e5ba8);
   RenderMode_DeleteMethod(globalData_006e5ba4);

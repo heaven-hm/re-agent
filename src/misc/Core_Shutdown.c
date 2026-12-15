@@ -3,7 +3,7 @@
  *
  * Name      : Core_Shutdown
  * Module    : misc
- * Signature : void Core_Shutdown(void)
+ * Signature : uint32_t Core_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 0.944, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Core_Shutdown(void)
+uint32_t Core_Shutdown(void)
 {
   Movie_Shutdown();
   SortRender_Shutdown();

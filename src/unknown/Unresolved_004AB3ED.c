@@ -17,7 +17,7 @@
 
 uint32_t * Unresolved_004AB3ED(void)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   LPVOID ptrVal2;
 
   if (globalData_00c321f4 == globalData_00c321e4) {

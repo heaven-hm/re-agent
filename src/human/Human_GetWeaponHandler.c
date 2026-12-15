@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetWeaponHandler
  * Module    : human
- * Signature : void Human_GetWeaponHandler(int32_t arg1)
+ * Signature : uint32_t Human_GetWeaponHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_GetWeaponHandler(int32_t arg1)
+uint32_t Human_GetWeaponHandler(int32_t arg1)
 {
   WeaponSlots_Get(arg1 + 0x4c4,0);
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : LODSettings_Changed
  * Module    : render
- * Signature : void LODSettings_Changed(int32_t arg1)
+ * Signature : uint32_t LODSettings_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void LODSettings_Changed(int32_t arg1)
+uint32_t LODSettings_Changed(int32_t arg1)
 {
   _globalData_00a4ee88 = *(float *)(arg1 + 0x20) * 0.02;
   _globalData_00a4ee80 = *(float *)(arg1 + 0x24) * 0.02;

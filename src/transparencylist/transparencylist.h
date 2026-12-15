@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t TransparencyList_Compare(float *arg1,float *arg2);
-void TransparencyList_Delete(int32_t arg1);
-void TransparencyList_Draw(int32_t *arg1);
-void TransparencyList_Init(void);
-void TransparencyList_Render(int32_t arg1);
-void TransparencyList_Shutdown(void);
-void TransparencyList_Start(int32_t arg1);
+uint32_t TransparencyList_Compare();
+uint32_t TransparencyList_Delete();
+uint32_t TransparencyList_Draw();
+uint32_t TransparencyList_Init();
+uint32_t TransparencyList_Render();
+uint32_t TransparencyList_Shutdown();
+uint32_t TransparencyList_Start();
 
 #ifdef __cplusplus
 }

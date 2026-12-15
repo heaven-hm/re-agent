@@ -3,7 +3,7 @@
  *
  * Name      : Task_Broadcast
  * Module    : qtask
- * Signature : void Task_Broadcast(int32_t arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Task_Broadcast(int32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void Task_Broadcast(int32_t arg1,uint32_t arg2,uint32_t arg3)
+uint32_t Task_Broadcast(int32_t arg1, uint32_t arg2, uint32_t arg3)
 {
-  uint32_t *uPtr1;
-  int32_t *ptrVal2;
+  uint32_t * uPtr1;
+  int32_t * ptrVal2;
   uint32_t uVal3;
 
   (&globalData_00afa6e0)[globalData_00afa7e0] = arg1;
@@ -40,9 +40,9 @@ void Task_Broadcast(int32_t arg1,uint32_t arg2,uint32_t arg3)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      Task_Broadcast(uPtr1,arg2,arg3);
+      ((uint32_t (*)())Task_Broadcast)(uPtr1,arg2,arg3);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr1 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr1 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     }
   }
   globalData_00afa7e0 = globalData_00afa7e0 + -1;

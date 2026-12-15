@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Changed
  * Module    : world
- * Signature : void HeightMap_Changed(int32_t arg1)
+ * Signature : uint32_t HeightMap_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.938, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void HeightMap_Changed(int32_t arg1)
+uint32_t HeightMap_Changed(int32_t arg1)
 {
   uint8_t uVal1;
   double dVal2;
@@ -23,19 +23,19 @@ void HeightMap_Changed(int32_t arg1)
   bool bVal4;
   char cVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  int32_t *ptrVal8;
+  uint32_t * uPtr7;
+  int32_t * ptrVal8;
   uint32_t uVal9;
   int32_t iVal10;
   uint32_t uVal11;
   uint32_t uVal12;
-  double *dPtr13;
-  double *dPtr14;
-  double *dPtr15;
-  uint32_t *uPtr16;
+  double * dPtr13;
+  double * dPtr14;
+  double * dPtr15;
+  uint32_t * uPtr16;
   long double fVal17;
   int32_t local_108;
-  int32_t *local_104;
+  int32_t * local_104;
   double local_f8;
   int32_t local_ec;
   double local_e8;
@@ -90,7 +90,7 @@ void HeightMap_Changed(int32_t arg1)
   for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
     *(uint32_t *)dPtr15 = *uPtr7;
     uPtr7 = uPtr7 + 1;
-    dPtr15 = (double *)((int32_t)dPtr15 + 4);
+    dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
   }
   if (*(char *)(arg1 + 0xe0) == '\0') {
     uPtr7 = (uint32_t *)(arg1 + 0x70);
@@ -98,7 +98,7 @@ void HeightMap_Changed(int32_t arg1)
     for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
       *(uint32_t *)dPtr15 = *uPtr7;
       uPtr7 = uPtr7 + 1;
-      dPtr15 = (double *)((int32_t)dPtr15 + 4);
+      dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
     }
     local_20 = 0;
     iVal10 = 0;
@@ -119,22 +119,22 @@ label_00507570:
   local_e8 = (double)*(int32_t *)(iVal10 + 0xde0) + local_e8;
   local_e0 = (double)*(int32_t *)(iVal10 + 0xde4) + local_e0;
   local_d8 = (double)*(int32_t *)(iVal10 + 0xde8) + local_d8;
-  igi_subpiece32((const void *)&(local_f8), 0) = (uint32_t)(int64_t)ROUND(local_e8);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_f8))){(const void *)&(local_f8)}), 0, (uint32_t)(int64_t)ROUND(local_e8));
   uVal12 = igi_subpiece32((const void *)&(local_f8), 0) & uVal11;
   dPtr15 = (double *)(arg1 + 0x88);
   *dPtr15 = (double)(int32_t)uVal12;
-  igi_subpiece32((const void *)&(local_f8), 0) = (uint32_t)(int64_t)ROUND(local_e0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_f8))){(const void *)&(local_f8)}), 0, (uint32_t)(int64_t)ROUND(local_e0));
   local_d0 = (double)(int32_t)(igi_subpiece32((const void *)&(local_f8), 0) & uVal11);
   *(double *)(arg1 + 0x90) = local_d0;
-  igi_subpiece32((const void *)&(local_f8), 0) = (uint32_t)(int64_t)ROUND(local_d8);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_f8))){(const void *)&(local_f8)}), 0, (uint32_t)(int64_t)ROUND(local_d8));
   *(double *)(arg1 + 0x98) = (double)(int32_t)(igi_subpiece32((const void *)&(local_f8), 0) & uVal11);
   dVal2 = (double)(iVal6 * 2);
   dPtr13 = dPtr15;
   dPtr14 = &local_e8;
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *(uint32_t *)dPtr14 = *(uint32_t *)dPtr13;
-    dPtr13 = (double *)((int32_t)dPtr13 + 4);
-    dPtr14 = (double *)((int32_t)dPtr14 + 4);
+    dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
+    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
   }
   *(double *)(arg1 + 0xa0) = dVal2 + (double)(int32_t)uVal12;
   dPtr13 = (double *)(arg1 + 0xa0);
@@ -293,7 +293,7 @@ label_00507570:
         for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
           *(uint32_t *)dPtr15 = *uPtr7;
           uPtr7 = uPtr7 + 1;
-          dPtr15 = (double *)((int32_t)dPtr15 + 4);
+          dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
         }
         fVal17 = (long double)Random_Float(&globalData_00a7b138);
         local_a8 = (double)(((fVal17 + fVal17) - (long double)1.0) * (long double)iVal6 + (long double)local_a8)

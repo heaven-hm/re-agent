@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void DeathZone_Close(void);
-void DeathZone_Create(int32_t arg1,uint32_t *arg2);
-uint8_t DeathZone_GetEvent(void);
-void DeathZone_Move(int32_t arg1,uint32_t *arg2);
-void DeathZone_Open(void);
-void DeathZone_Setup(int32_t arg1);
+uint32_t DeathZone_Close();
+uint32_t DeathZone_Create();
+uint8_t DeathZone_GetEvent();
+uint32_t DeathZone_Move();
+uint32_t DeathZone_Open();
+uint32_t DeathZone_Setup();
 
 #ifdef __cplusplus
 }

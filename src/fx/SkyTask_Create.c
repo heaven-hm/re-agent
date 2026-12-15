@@ -3,7 +3,7 @@
  *
  * Name      : SkyTask_Create
  * Module    : fx
- * Signature : void SkyTask_Create(int32_t arg1)
+ * Signature : uint32_t SkyTask_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void SkyTask_Create(int32_t arg1)
+uint32_t SkyTask_Create(int32_t arg1)
 {
   *(uint32_t *)(arg1 + 0x68) = globalData_00a44344;
   *(uint32_t *)(arg1 + 0x6c) = 0;

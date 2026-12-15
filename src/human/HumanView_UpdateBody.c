@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_UpdateBody
  * Module    : human
- * Signature : void HumanView_UpdateBody(int32_t arg1,float arg2)
+ * Signature : uint32_t HumanView_UpdateBody(int32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanView_UpdateBody(int32_t arg1,float arg2)
+uint32_t HumanView_UpdateBody(int32_t arg1, double arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;
@@ -27,12 +27,12 @@ void HumanView_UpdateBody(int32_t arg1,float arg2)
   char cVal8;
   uint32_t uVal9;
   int32_t iVal10;
-  uint64_t *uPtr11;
-  double *dPtr12;
-  float *fPtr13;
-  uint32_t *uPtr14;
-  double *dPtr15;
-  float *fPtr16;
+  uint64_t * uPtr11;
+  double * dPtr12;
+  float * fPtr13;
+  uint32_t * uPtr14;
+  double * dPtr15;
+  float * fPtr16;
   long double fVal17;
   long double fVal18;
   float local_130;
@@ -81,8 +81,8 @@ void HumanView_UpdateBody(int32_t arg1,float arg2)
   local_104 = 0.0;
   local_100 = 0.0;
   local_130 = 0.0;
-  local_fc = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_fc), 4)) << 32) | ((uint64_t)(*(float *)((int32_t)arg2 + 0x4f8) + *(float *)(arg1 + 0x120)) & 0xFFFFFFFFULL)));
-  local_10c = *(float *)((int32_t)arg2 + 0x508) + *(float *)(arg1 + 300);
+  local_fc = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_fc), 4)) << 32) | ((uint64_t)(*(float *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x4f8)) + *(float *)(arg1 + 0x120)) & 0xFFFFFFFFULL)));
+  local_10c = *(float *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x508)) + *(float *)(arg1 + 300);
   if (*(float *)(arg1 + 0x1b4) != 0.0) {
     uVal9 = Game_GetRandom();
     fVal17 = (long double)Random_Float(uVal9);
@@ -148,8 +148,8 @@ label_00464dd8:
     dPtr15 = &local_88;
     for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
       *(uint32_t *)dPtr15 = *(uint32_t *)dPtr12;
-      dPtr12 = (double *)((int32_t)dPtr12 + 4);
-      dPtr15 = (double *)((int32_t)dPtr15 + 4);
+      dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
+      dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
     }
     local_b0 = (double)(local_130 * fVal3 + local_12c * fVal2 + (float)local_124);
     local_12c = arg2;
@@ -164,7 +164,7 @@ label_00464dd8:
       for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
         *(uint32_t *)dPtr12 = *(uint32_t *)uPtr11;
         uPtr11 = (uint64_t *)((int32_t)uPtr11 + 4);
-        dPtr12 = (double *)((int32_t)dPtr12 + 4);
+        dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
       }
     }
     else {
@@ -189,7 +189,7 @@ label_00464dd8:
   uPtr14 = (uint32_t *)(arg1 + 0xe0);
   for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
     *uPtr14 = *(uint32_t *)dPtr12;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
     uPtr14 = uPtr14 + 1;
   }
   if (*(char *)(arg1 + 0xd9) == '\0') goto label_00465240;
@@ -201,8 +201,8 @@ label_00464dd8:
   dPtr15 = &local_88;
   for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
     *(uint32_t *)dPtr15 = *(uint32_t *)dPtr12;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
-    dPtr15 = (double *)((int32_t)dPtr15 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
+    dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
   }
   local_b0 = (double)(fVal2 * 2048.0 + (float)local_124);
   local_12c = arg2;
@@ -272,13 +272,13 @@ label_00465240:
     }
     if (*(float *)(arg1 + 0x1dc) <= *(float *)(arg1 + 0x1d8)) {
       if ((*(float *)(arg1 + 0x1dc) < *(float *)(arg1 + 0x1d8)) &&
-         (fVal2 = *(float *)(arg1 + 0x1d8) - *(float *)(arg1 + 0x1e0),
+         (fVal2 = *(float *)(arg1 + 0x1d8) - *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e0)),
          *(float *)(arg1 + 0x1d8) = fVal2, fVal2 < *(float *)(arg1 + 0x1dc))) {
         *(uint32_t *)(arg1 + 0x1d8) = *(uint32_t *)(arg1 + 0x1dc);
       }
     }
     else {
-      fVal2 = *(float *)(arg1 + 0x1e0) + *(float *)(arg1 + 0x1d8);
+      fVal2 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e0)) + *(float *)(arg1 + 0x1d8);
       *(float *)(arg1 + 0x1d8) = fVal2;
       if (*(float *)(arg1 + 0x1dc) < fVal2) {
         *(uint32_t *)(arg1 + 0x1d8) = *(uint32_t *)(arg1 + 0x1dc);
@@ -338,7 +338,7 @@ label_00465240:
       local_114 = (double)(local_128 + (float)*(double *)(arg1 + 0x30));
       AnimTrigger_Fire(*(int32_t *)(arg1 + 0x20c),arg1,&local_124);
     }
-    HumanView_GetEye(&local_124,*(uint32_t *)((int32_t)arg2 + 0x4ec));
+    HumanView_GetEye(&local_124,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x4ec)));
     local_12c = *(float *)(arg1 + 0x84) * *fPtr13 +
                 *(float *)(arg1 + 0x88) * *(float *)(arg1 + 500) +
                 *(float *)(arg1 + 0x8c) * *(float *)(arg1 + 0x1f8);

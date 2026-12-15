@@ -3,7 +3,7 @@
  *
  * Name      : Keys_WndProc
  * Module    : keys
- * Signature : uint32_t Keys_WndProc(uint32_t arg1,int32_t arg2,int32_t arg3)
+ * Signature : uint32_t Keys_WndProc(uint32_t arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "keys.h"
 
-uint32_t Keys_WndProc(uint32_t arg1,int32_t arg2,int32_t arg3)
+uint32_t Keys_WndProc(uint32_t arg1, int32_t arg2, int32_t arg3)
 {
   if (arg2 == 0x100) {
-    switch(arg3) {
-    case 8:
+    switch(igi_float_bits(arg3)) {
+    case 1090519040u:
       Keys_Push(0xfffffffb);
       return 1;
-    case 9:
+    case 1091567616u:
       Keys_Push(0xfffffff5);
       return 1;
     case 0xd:

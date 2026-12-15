@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Stamp
  * Module    : nodegrid
- * Signature : void NodeGrid_Stamp(int32_t arg1,int32_t arg2,int32_t arg3,char arg4)
+ * Signature : uint32_t NodeGrid_Stamp(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "nodegrid.h"
 
-void NodeGrid_Stamp(int32_t arg1,int32_t arg2,int32_t arg3,char arg4)
+uint32_t NodeGrid_Stamp(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
 
   ptrVal4 = &globalData_0053caa0;
   do {

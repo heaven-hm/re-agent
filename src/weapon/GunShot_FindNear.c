@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_FindNear
  * Module    : weapon
- * Signature : void GunShot_FindNear(double *arg1,int32_t arg2,int32_t arg3,double *arg4)
+ * Signature : uint32_t GunShot_FindNear(double *arg1, int32_t arg2, int32_t arg3, double *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "weapon.h"
 
-void GunShot_FindNear(double *arg1,int32_t arg2,int32_t arg3,double *arg4)
+uint32_t GunShot_FindNear(double *arg1, int32_t arg2, int32_t arg3, double *arg4)
 {
   double dVal1;
   double dVal2;
   double dVal3;
   double dVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   float fVal6;
   float fVal7;
   float fVal8;
   int32_t iVal9;
-  uint32_t *uPtr10;
-  double *dPtr11;
+  uint32_t * uPtr10;
+  double * dPtr11;
   long double fVal12;
   int32_t local_84;
   int32_t local_80;
-  int32_t *local_7c;
+  int32_t * local_7c;
   double local_38;
   double local_30;
   double local_28;
@@ -68,7 +68,7 @@ void GunShot_FindNear(double *arg1,int32_t arg2,int32_t arg3,double *arg4)
           for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
             *(uint32_t *)dPtr11 = *uPtr10;
             uPtr10 = uPtr10 + 1;
-            dPtr11 = (double *)((int32_t)dPtr11 + 4);
+            dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
           }
           dVal4 = ((*arg4 - local_38) * dVal1 +
                   (arg4[1] - local_30) * dVal2 + (dVal4 - local_28) * dVal3) /

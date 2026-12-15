@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_MapSlot
  * Module    : qtask
- * Signature : void TaskEvent_MapSlot(uint8_t arg1,int32_t arg2)
+ * Signature : uint32_t TaskEvent_MapSlot(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void TaskEvent_MapSlot(uint8_t arg1,int32_t arg2)
+uint32_t TaskEvent_MapSlot(uint32_t arg1, int32_t arg2)
 {
   (&globalData_0054ff24)[arg2] = arg1;
-  *(char *)((int32_t)&globalData_00a969e0 + (uint32_t)arg1) = (char)arg2;
+  *(char *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + (uint32_t)arg1)) = (char)arg2;
   TaskType_UpdateMasks();
   return;
 }

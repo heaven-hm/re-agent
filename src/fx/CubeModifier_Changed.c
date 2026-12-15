@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Changed
  * Module    : fx
- * Signature : void CubeModifier_Changed(int32_t arg1)
+ * Signature : uint32_t CubeModifier_Changed(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void CubeModifier_Changed(int32_t arg1)
+uint32_t CubeModifier_Changed(int32_t arg1)
 {
   double dVal1;
   double dVal2;
@@ -26,8 +26,8 @@ void CubeModifier_Changed(int32_t arg1)
   uint32_t uVal7;
   int32_t iVal8;
   uint32_t uVal9;
-  uint32_t *uPtr10;
-  double *dPtr11;
+  uint32_t * uPtr10;
+  double * dPtr11;
   uint32_t stackU_38;
   double stackD_30;
   double stackD_28;
@@ -39,7 +39,7 @@ void CubeModifier_Changed(int32_t arg1)
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr11 = *uPtr10;
     uPtr10 = uPtr10 + 1;
-    dPtr11 = (double *)((int32_t)dPtr11 + 4);
+    dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
   }
   iVal5 = *(int32_t *)(arg1 + 0x20);
   dVal3 = (double)*(int32_t *)(iVal5 + 0xde0);

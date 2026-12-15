@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_LocateHandler
  * Module    : object
- * Signature : void SectorObject_LocateHandler(int32_t *arg1,uint32_t *arg2)
+ * Signature : uint32_t SectorObject_LocateHandler(int32_t *arg1, uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void SectorObject_LocateHandler(int32_t *arg1,uint32_t *arg2)
+uint32_t SectorObject_LocateHandler(int32_t *arg1, uint32_t *arg2)
 {
   float fVal1;
   float fVal2;
@@ -30,19 +30,19 @@ void SectorObject_LocateHandler(int32_t *arg1,uint32_t *arg2)
   float fVal11;
   float fVal12;
   int32_t iVal13;
-  uint32_t *uPtr14;
-  int32_t *ptrVal15;
-  uint32_t *uPtr16;
+  uint32_t * uPtr14;
+  int32_t * ptrVal15;
+  uint32_t * uPtr16;
   long double fVal17;
-  uint32_t *stackUPtr_c4;
-  uint32_t *stackUPtr_c0;
+  uint32_t * stackUPtr_c4;
+  uint32_t * stackUPtr_c0;
   uint32_t stackU_bc;
   uint8_t stackU_b8;
   uint32_t stackU_b4;
   uint32_t stackU_b0;
   uint32_t stackU_ac;
   uint32_t stackU_a8;
-  int32_t *piStack_a4;
+  int32_t * piStack_a4;
   uint32_t stackArr_a0 [4];
   double stackD_90;
   uint32_t stackArr_88 [4];

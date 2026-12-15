@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A54D0
  * Module    : unknown
- * Signature : char * Unresolved_004A54D0(char *_Str,int32_t _Ch)
+ * Signature : char * Unresolved_004A54D0(char *_Str, int32_t _Ch)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "unknown.h"
 
-char * Unresolved_004A54D0(char *_Str,int32_t _Ch)
+char * Unresolved_004A54D0(char *_Str, int32_t _Ch)
 {
   char cVal1;
   int32_t iVal2;
-  char *cPtr4;
-  char *cPtr3;
+  char * cPtr4;
+  char * cPtr3;
 
   iVal2 = -1;
   do {

@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Enter
  * Module    : anim
- * Signature : void BoneMagicObj_Enter(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t BoneMagicObj_Enter(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_Enter(int32_t arg1,uint32_t arg2)
+uint32_t BoneMagicObj_Enter(int32_t arg1, uint32_t arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
   uint32_t stackArr_40 [6];
   uint32_t stackArr_28 [10];
 
@@ -60,7 +60,7 @@ void BoneMagicObj_Enter(int32_t arg1,uint32_t arg2)
                   (uPtr5,stackArr_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr5 != (uint32_t *)0x0);
   }
   return;

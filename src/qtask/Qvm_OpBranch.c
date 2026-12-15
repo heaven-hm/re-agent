@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpBranch
  * Module    : qtask
- * Signature : void Qvm_OpBranch(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpBranch(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void Qvm_OpBranch(int32_t *arg1)
+uint32_t Qvm_OpBranch(int32_t *arg1)
 {
   char cVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   int32_t iVal4;
   float stackF_4;

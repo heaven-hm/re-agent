@@ -3,7 +3,7 @@
  *
  * Name      : Anim_Exists
  * Module    : anim
- * Signature : bool Anim_Exists(int32_t *arg1,int32_t arg2,int32_t arg3)
+ * Signature : bool Anim_Exists(int32_t *arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-bool Anim_Exists(int32_t *arg1,int32_t arg2,int32_t arg3)
+bool Anim_Exists(int32_t *arg1, int32_t arg2, int32_t arg3)
 {
   int32_t iVal1;
 

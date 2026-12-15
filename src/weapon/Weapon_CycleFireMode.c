@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_CycleFireMode
  * Module    : weapon
- * Signature : void Weapon_CycleFireMode(float *arg1,uint32_t arg2)
+ * Signature : uint32_t Weapon_CycleFireMode(float *arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void Weapon_CycleFireMode(float *arg1,uint32_t arg2)
+uint32_t Weapon_CycleFireMode(float *arg1, uint32_t arg2)
 {
   float fVal1;
   long double fVal2;

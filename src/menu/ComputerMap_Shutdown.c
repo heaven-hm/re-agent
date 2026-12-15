@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Shutdown
  * Module    : menu
- * Signature : void ComputerMap_Shutdown(void)
+ * Signature : uint32_t ComputerMap_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerMap_Shutdown(void)
+uint32_t ComputerMap_Shutdown(void)
 {
   TaskType_Free(globalData_005bdd90);
   TaskEvent_Free(globalData_0053f760);

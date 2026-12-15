@@ -18,10 +18,10 @@
 int32_t World_New(uint32_t *arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   int32_t iVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
 
   iVal1 = Mem_Alloc(0xf00,4);
   iVal4 = 0;

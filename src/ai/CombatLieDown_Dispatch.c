@@ -3,7 +3,7 @@
  *
  * Name      : CombatLieDown_Dispatch
  * Module    : ai
- * Signature : void CombatLieDown_Dispatch(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t CombatLieDown_Dispatch(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void CombatLieDown_Dispatch(int32_t arg1,int32_t arg2)
+uint32_t CombatLieDown_Dispatch(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   char cVal2;
@@ -51,37 +51,37 @@ switchTable_0048c622_caseD_3:
     return;
   }
   uVal3 = AICombat_Decide(arg1,iVal1 + 8);
-  switch(uVal3) {
-  case 0:
+  switch(igi_float_bits(uVal3)) {
+  case 0u:
     AIAction_SetStep(arg1,arg2,0,AICombat_LieDownReload);
     return;
-  case 1:
+  case 1065353216u:
     Debug_Log(arg1,0xffffffff,string_liedown_throw_grenade_00541810);
     return;
-  case 2:
+  case 1073741824u:
     HumanAI_GetTargetPos(arg1 + 0x3e88,arg1);
     AICombat_StartBurst(arg1,*(uint8_t *)(iVal1 + 0x28));
     *(uint8_t *)(iVal1 + 0x28) = 0;
     AIAction_SetStep(arg1,arg2,0,AICombat_LieDownFire);
     return;
-  case 3:
+  case 1077936128u:
     goto switchTable_0048c622_caseD_3;
-  case 4:
+  case 1082130432u:
     HumanAI_SetChannel(arg1,2,0);
     AIAction_SetStep(arg1,arg2,AICombat_EnterStand,0);
     AIAction_SetStep(arg1,arg2,AICombat_EnterReposition,0);
     return;
-  case 5:
+  case 1084227584u:
     HumanAI_SetChannel(arg1,2,0);
     AIAction_SetStep(arg1,arg2,AICombat_EnterStand,0);
     AIAction_SetStep(arg1,arg2,AICombat_EnterFollow,0);
     return;
-  case 6:
+  case 1086324736u:
     HumanAI_SetChannel(arg1,2,0);
     AIAction_SetStep(arg1,arg2,AICombat_EnterStand,0);
     AIAction_SetStep(arg1,arg2,AICombat_EnterLookForTarget,0);
     return;
-  case 7:
+  case 1088421888u:
     goto switchTable_0048c622_caseD_7;
   case 0xffffffff:
     Debug_Log(arg1,0xffffffff,string_Waiting_for_patrol_command_00541738);

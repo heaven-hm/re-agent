@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Shutdown
  * Module    : render
- * Signature : void Texture_Shutdown(void)
+ * Signature : uint32_t Texture_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Texture_Shutdown(void)
+uint32_t Texture_Shutdown(void)
 {
   D3DTex_Unregister();
   RenderMode_DeleteMethod(globalData_00546fa8);

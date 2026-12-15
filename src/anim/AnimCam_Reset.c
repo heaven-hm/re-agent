@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Reset
  * Module    : anim
- * Signature : void AnimCam_Reset(int32_t arg1)
+ * Signature : uint32_t AnimCam_Reset(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimCam_Reset(int32_t arg1)
+uint32_t AnimCam_Reset(int32_t arg1)
 {
   *(uint32_t *)(arg1 + 0x148) = 0;
   *(uint32_t *)(arg1 + 0x150) = 0;

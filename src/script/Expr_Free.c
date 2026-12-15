@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Free
  * Module    : script
- * Signature : void Expr_Free(char *arg1)
+ * Signature : uint32_t Expr_Free(char *arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "script.h"
 
-void Expr_Free(char *arg1)
+uint32_t Expr_Free(char *arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   int32_t iVal3;
 
   if (arg1 != (char *)0x0) {
-    Expr_Free(*(uint32_t *)(arg1 + 0x18));
-    Expr_Free(*(uint32_t *)(arg1 + 0x1c));
+    ((uint32_t (*)())Expr_Free)(*(uint32_t *)(arg1 + 0x18));
+    ((uint32_t (*)())Expr_Free)(*(uint32_t *)(arg1 + 0x1c));
     if ((*arg1 == '\x06') || (*arg1 == '\a')) {
-      Expr_Free(*(uint32_t *)(arg1 + 8));
+      ((uint32_t (*)())Expr_Free)(*(uint32_t *)(arg1 + 8));
     }
     if ((*arg1 == '\x04') || (*arg1 == '\x05')) {
       if (*(int32_t *)(arg1 + 8) != 0) {
@@ -36,7 +36,7 @@ void Expr_Free(char *arg1)
         if ((*ptrVal1 != 0) && (iVal2 = *(int32_t *)ptrVal1[2], iVal2 != 0)) {
           iVal3 = 0;
           do {
-            Expr_Free(iVal2);
+            ((uint32_t (*)())Expr_Free)(iVal2);
             iVal3 = iVal3 + 4;
             iVal2 = *(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0xc) + 8) + iVal3);
           } while (iVal2 != 0);

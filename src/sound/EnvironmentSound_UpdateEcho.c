@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_UpdateEcho
  * Module    : sound
- * Signature : void EnvironmentSound_UpdateEcho(int32_t arg1)
+ * Signature : uint32_t EnvironmentSound_UpdateEcho(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "sound.h"
 
-void EnvironmentSound_UpdateEcho(int32_t arg1)
+uint32_t EnvironmentSound_UpdateEcho(int32_t arg1)
 {
   float fVal1;
   int64_t lVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  float *fPtr5;
+  float * fPtr5;
   int32_t iVal6;
   bool bVal7;
   uint32_t uVal8;
-  uint32_t *uPtr9;
-  double *dPtr10;
-  uint8_t *uPtr11;
+  uint32_t * uPtr9;
+  double * dPtr10;
+  uint8_t * uPtr11;
   uint64_t uVal12;
   uint64_t uVal13;
   uint64_t local_178;
   uint32_t local_170;
-  uint32_t *local_16c;
+  uint32_t * local_16c;
   uint32_t local_168;
   float local_164;
   float local_160;
@@ -40,7 +40,7 @@ void EnvironmentSound_UpdateEcho(int32_t arg1)
   float local_158;
   float local_154;
   uint32_t local_150;
-  float *local_14c;
+  float * local_14c;
   double local_148 [6];
   double local_118 [6];
   uint8_t local_e8 [96];
@@ -76,39 +76,39 @@ void EnvironmentSound_UpdateEcho(int32_t arg1)
   iVal6 = 0;
   do {
     uPtr9 = local_16c;
-    dPtr10 = (double *)((int32_t)local_118 + iVal6);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)local_118 + iVal6));
     for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
       *(uint32_t *)dPtr10 = *uPtr9;
       uPtr9 = uPtr9 + 1;
-      dPtr10 = (double *)((int32_t)dPtr10 + 4);
+      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     }
     fPtr5 = &local_158;
     if (!bVal7) {
       fPtr5 = (float *)&local_178;
     }
-    *(double *)((int32_t)local_148 + iVal6) = (double)*fPtr5;
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6)) = (double)*fPtr5;
     fPtr5 = &local_158;
     if (!bVal7) {
       fPtr5 = (float *)&local_178;
     }
-    *(double *)((int32_t)local_148 + iVal6 + 8) = (double)fPtr5[1];
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 8)) = (double)fPtr5[1];
     fPtr5 = &local_158;
     if (!bVal7) {
       fPtr5 = (float *)&local_178;
     }
     bVal7 = (bool)(bVal7 ^ 1);
-    *(double *)((int32_t)local_148 + iVal6 + 0x10) = (double)fPtr5[2];
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 0x10)) = (double)fPtr5[2];
     iVal4 = iVal6 + 0x18;
-    *(double *)((int32_t)local_148 + iVal6) = *(double *)((int32_t)local_148 + iVal6) * 40960.0;
-    *(double *)((int32_t)local_148 + iVal6 + 8) = *(double *)((int32_t)local_148 + iVal6 + 8) * 40960.0;
-    *(double *)((int32_t)local_148 + iVal6 + 0x10) =
-         *(double *)((int32_t)local_148 + iVal6 + 0x10) * 40960.0;
-    *(double *)((int32_t)local_148 + iVal6) =
-         *(double *)((int32_t)local_148 + iVal6) + *(double *)((int32_t)local_118 + iVal6);
-    *(double *)((int32_t)local_148 + iVal6 + 8) =
-         *(double *)((int32_t)local_118 + iVal6 + 8) + *(double *)((int32_t)local_148 + iVal6 + 8);
-    *(double *)((int32_t)local_148 + iVal6 + 0x10) =
-         *(double *)((int32_t)local_118 + iVal6 + 0x10) + *(double *)((int32_t)local_148 + iVal6 + 0x10);
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6)) = *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6)) * 40960.0;
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 8)) = *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 8)) * 40960.0;
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 0x10)) =
+         *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 0x10)) * 40960.0;
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6)) =
+         *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6)) + *(double *)(uintptr_t)(int64_t)(((int32_t)local_118 + iVal6));
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 8)) =
+         *(double *)(uintptr_t)(int64_t)(((int32_t)local_118 + iVal6 + 8)) + *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 8));
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 0x10)) =
+         *(double *)(uintptr_t)(int64_t)(((int32_t)local_118 + iVal6 + 0x10)) + *(double *)(uintptr_t)(int64_t)(((int32_t)local_148 + iVal6 + 0x10));
     iVal6 = iVal4;
   } while (iVal4 < 0x30);
   local_168 = Game_GetPlayer();
@@ -124,7 +124,7 @@ void EnvironmentSound_UpdateEcho(int32_t arg1)
     if ((*(int32_t *)(dPtr10 + -1) != 0) && (*dPtr10 < 40960.0)) {
       local_178 = (int64_t)ROUND(*dPtr10 * 0.000244140625);
       lVal2 = local_178;
-      igi_subpiece32((const void *)&(local_178), 0) = (float)(int64_t)ROUND(*dPtr10 * 0.000244140625);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_178))){(const void *)&(local_178)}), 0, (float)(int64_t)ROUND(*dPtr10 * 0.000244140625));
       if ((int32_t)(float)local_178 < 2) {
         iVal6 = 0;
       }

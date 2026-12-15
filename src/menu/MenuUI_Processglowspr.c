@@ -3,7 +3,7 @@
  *
  * Name      : MenuUI_Processglowspr
  * Module    : menu
- * Signature : void MenuUI_Processglowspr(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t MenuUI_Processglowspr(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.182, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void MenuUI_Processglowspr(int32_t arg1,uint32_t arg2)
+uint32_t MenuUI_Processglowspr(int32_t arg1, uint32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;

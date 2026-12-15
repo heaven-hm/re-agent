@@ -3,7 +3,7 @@
  *
  * Name      : Math_ASin
  * Module    : misc
- * Signature : void Math_ASin(uint32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Math_ASin(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Math_ASin(uint32_t arg1,uint32_t arg2)
+uint32_t Math_ASin(uint32_t arg1, uint32_t arg2)
 {
   if ((double)((uint64_t)(((uint64_t)(arg2) << 32) | ((uint64_t)(arg1) & 0xFFFFFFFFULL))) < -1.0) {
     crt_asin87();

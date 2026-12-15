@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_ReadModeKeys
  * Module    : anim
- * Signature : void AnimCam_ReadModeKeys(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t AnimCam_ReadModeKeys(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimCam_ReadModeKeys(int32_t arg1,int32_t *arg2)
+uint32_t AnimCam_ReadModeKeys(int32_t arg1, int32_t *arg2)
 {
   float fVal1;
   int32_t iVal2;
@@ -56,8 +56,8 @@ label_00529d45:
   *(float *)(*arg2 + 0x10) = (float)local_88;
   *(float *)(*arg2 + 0x14) = fVal1;
   *(float *)(*arg2 + 0x18) = (float)*(double *)(arg1 + 0x1d8);
-  *(float *)(*arg2 + 0x1c) = (float)*(double *)(arg1 + 0x1e0);
-  *(float *)(*arg2 + 0x20) = (float)*(double *)(arg1 + 0x1e8);
+  *(float *)(*arg2 + 0x1c) = (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x1e0));
+  *(float *)(*arg2 + 0x20) = (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x1e8));
   *(float *)(*arg2 + 0x48) = (float)(int32_t)*(char *)(arg1 + 0x214);
   *(float *)(*arg2 + 0x4c) = (float)(int32_t)*(char *)(arg1 + 0x215);
   *(float *)(*arg2 + 0x50) = (float)(int32_t)*(char *)(arg1 + 0x216);
@@ -70,8 +70,8 @@ label_00529dd9:
     *(float *)(*arg2 + 0x10) = (float)*(double *)(arg1 + 0x1c8);
     *(float *)(*arg2 + 0x14) = (float)*(double *)(arg1 + 0x1d0);
     *(float *)(*arg2 + 0x18) = (float)*(double *)(arg1 + 0x1d8);
-    *(float *)(*arg2 + 0x1c) = (float)*(double *)(arg1 + 0x1e0);
-    *(float *)(*arg2 + 0x20) = (float)*(double *)(arg1 + 0x1e8);
+    *(float *)(*arg2 + 0x1c) = (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x1e0));
+    *(float *)(*arg2 + 0x20) = (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x1e8));
     *(float *)(*arg2 + 0x48) = (float)(int32_t)*(char *)(arg1 + 0x214);
     *(float *)(*arg2 + 0x4c) = (float)(int32_t)*(char *)(arg1 + 0x215);
     *(float *)(*arg2 + 0x50) = (float)(int32_t)*(char *)(arg1 + 0x216);
@@ -84,8 +84,8 @@ label_00529dd9:
     *(float *)(*arg2 + 0x10) = (float)*(double *)(arg1 + 0x1c8);
     *(float *)(*arg2 + 0x14) = (float)*(double *)(arg1 + 0x1d0);
     *(float *)(*arg2 + 0x18) = (float)*(double *)(arg1 + 0x1d8);
-    *(float *)(*arg2 + 0x1c) = (float)*(double *)(arg1 + 0x1e0);
-    *(float *)(*arg2 + 0x20) = (float)*(double *)(arg1 + 0x1e8);
+    *(float *)(*arg2 + 0x1c) = (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x1e0));
+    *(float *)(*arg2 + 0x20) = (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x1e8));
     *(float *)(*arg2 + 0x48) = (float)(int32_t)*(char *)(arg1 + 0x214);
     *(float *)(*arg2 + 0x4c) = (float)(int32_t)*(char *)(arg1 + 0x215);
     *(float *)(*arg2 + 0x50) = (float)(int32_t)*(char *)(arg1 + 0x216);
@@ -98,8 +98,8 @@ label_00529dd9:
     *(float *)(*arg2 + 0x10) = (float)*(double *)(arg1 + 0x1c8);
     *(float *)(*arg2 + 0x14) = (float)*(double *)(arg1 + 0x1d0);
     *(float *)(*arg2 + 0x18) = (float)*(double *)(arg1 + 0x1d8);
-    *(float *)(*arg2 + 0x1c) = (float)*(double *)(arg1 + 0x1e0);
-    *(float *)(*arg2 + 0x20) = (float)*(double *)(arg1 + 0x1e8);
+    *(float *)(*arg2 + 0x1c) = (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x1e0));
+    *(float *)(*arg2 + 0x20) = (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x1e8));
     *(float *)(*arg2 + 0x48) = (float)(int32_t)*(char *)(arg1 + 0x214);
     *(float *)(*arg2 + 0x4c) = (float)(int32_t)*(char *)(arg1 + 0x215);
     *(float *)(*arg2 + 0x50) = (float)(int32_t)*(char *)(arg1 + 0x216);

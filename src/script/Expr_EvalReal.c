@@ -17,8 +17,8 @@
 
 long double Expr_EvalReal(uint8_t *arg1)
 {
-  char *cPtr1;
-  int32_t *ptrVal2;
+  char * cPtr1;
+  int32_t * ptrVal2;
   int32_t iVal3;
   uint32_t uVal4;
   long double fVal5;
@@ -28,17 +28,17 @@ long double Expr_EvalReal(uint8_t *arg1)
   uint8_t local_18 [24];
 
   if (arg1 != (uint8_t *)0x0) {
-    switch(arg1[1]) {
-    case 0:
+    switch(igi_float_bits(arg1[1])) {
+    case 0u:
       switch(*arg1) {
-      case 1:
+      case 1065353216u:
         return (long double)*(int32_t *)(arg1 + 8);
       default:
         goto switchTable_004b9688_caseD_7;
-      case 3:
+      case 1077936128u:
         return (long double)*(double *)(arg1 + 8);
-      case 4:
-      case 5:
+      case 1082130432u:
+      case 1084227584u:
         if (*(int32_t *)(arg1 + 8) == 0) {
           uVal4 = Script_RefSymbol(*(uint32_t *)(arg1 + 0x10));
           *(uint32_t *)(arg1 + 8) = uVal4;
@@ -58,72 +58,72 @@ long double Expr_EvalReal(uint8_t *arg1)
           uVal7 = *(uint32_t *)(*(int32_t *)(arg1 + 0x18) + 0x10);
         }
         break;
-      case 6:
-        fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 8));
+      case 1086324736u:
+        fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 8));
         return fVal5;
       }
       break;
-    case 1:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
+    case 1065353216u:
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
       return fVal6 + (long double)(double)fVal5;
-    case 2:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
+    case 1073741824u:
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
       return (long double)(double)fVal5 - fVal6;
-    case 3:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
+    case 1077936128u:
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
       return fVal5;
-    case 4:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
+    case 1082130432u:
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
       return -fVal5;
-    case 5:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
+    case 1084227584u:
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
       return fVal6 * (long double)(double)fVal5;
-    case 6:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
+    case 1086324736u:
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
       if (fVal5 == (long double)0.0) {
         globalData_00a965a8 = 1;
         return (long double)0.0;
       }
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
       return fVal6 / (long double)(double)fVal5;
     default:
       goto switchTable_004b9688_caseD_7;
     case 0xe:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
-      arg1 = (uint8_t *)(uint32_t)(fVal6 == (long double)(double)fVal5);
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
+      arg1 = (uint8_t *)(uintptr_t)(int64_t)((uint32_t)(fVal6 == (long double)(double)fVal5));
       return (long double)(int32_t)arg1;
     case 0xf:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
-      arg1 = (uint8_t *)(uint32_t)(fVal6 != (long double)(double)fVal5);
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
+      arg1 = (uint8_t *)(uintptr_t)(int64_t)((uint32_t)(fVal6 != (long double)(double)fVal5));
       return (long double)(int32_t)arg1;
     case 0x10:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
-      arg1 = (uint8_t *)(uint32_t)((long double)(double)fVal5 < fVal6);
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
+      arg1 = (uint8_t *)(uintptr_t)(int64_t)((uint32_t)((long double)(double)fVal5 < fVal6));
       return (long double)(int32_t)arg1;
     case 0x11:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
-      arg1 = (uint8_t *)(uint32_t)(fVal6 < (long double)(double)fVal5);
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
+      arg1 = (uint8_t *)(uintptr_t)(int64_t)((uint32_t)(fVal6 < (long double)(double)fVal5));
       return (long double)(int32_t)arg1;
     case 0x12:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
-      arg1 = (uint8_t *)(uint32_t)((long double)(double)fVal5 <= fVal6);
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
+      arg1 = (uint8_t *)(uintptr_t)(int64_t)((uint32_t)((long double)(double)fVal5 <= fVal6));
       return (long double)(int32_t)arg1;
     case 0x13:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
-      fVal6 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
-      arg1 = (uint8_t *)(uint32_t)(fVal6 <= (long double)(double)fVal5);
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
+      fVal6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
+      arg1 = (uint8_t *)(uintptr_t)(int64_t)((uint32_t)(fVal6 <= (long double)(double)fVal5));
       return (long double)(int32_t)arg1;
     case 0x14:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
-      arg1 = (uint8_t *)(uint32_t)(fVal5 == (long double)0.0);
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
+      arg1 = (uint8_t *)(uintptr_t)(int64_t)((uint32_t)(fVal5 == (long double)0.0));
       return (long double)(int32_t)arg1;
     case 0x18:
       Expr_EvalInt(*(uint32_t *)(arg1 + 0x18));
@@ -148,7 +148,7 @@ long double Expr_EvalReal(uint8_t *arg1)
       if ((iVal3 != 0) && (ptrVal2 = *(int32_t **)(iVal3 + 8), ptrVal2 != (int32_t *)0x0)) {
         if (*ptrVal2 == 0) {
           Expr_Assign(*(uint32_t *)(arg1 + 0x1c),ptrVal2);
-          fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
+          fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
           return fVal5;
         }
         if (*ptrVal2 == 2) {
@@ -162,9 +162,9 @@ long double Expr_EvalReal(uint8_t *arg1)
       uVal7 = *(uint32_t *)(*(int32_t *)(arg1 + 0x18) + 0x10);
       break;
     case 0x1b:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
       if (fVal5 == (long double)0.0) {
-        fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
+        fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
         arg1 = (uint8_t *)0x0;
         if (fVal5 == (long double)0.0) goto label_004b9a6e;
       }
@@ -172,9 +172,9 @@ long double Expr_EvalReal(uint8_t *arg1)
 label_004b9a6e:
       return (long double)(int32_t)arg1;
     case 0x1c:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
       if (fVal5 != (long double)0.0) {
-        fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
+        fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
         arg1 = (uint8_t *)0x1;
         if (fVal5 != (long double)0.0) goto label_004b9a26;
       }
@@ -182,13 +182,13 @@ label_004b9a6e:
 label_004b9a26:
       return (long double)(int32_t)arg1;
     case 0x1d:
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 8));
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 8));
       local_20 = (int32_t)(int64_t)ROUND(fVal5);
       if (local_20 == 0) {
-        fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x1c));
+        fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x1c));
         return fVal5;
       }
-      fVal5 = (long double)Expr_EvalReal(*(uint32_t *)(arg1 + 0x18));
+      fVal5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(arg1 + 0x18));
       return fVal5;
     }
     Script_Error(string_Unknown_identifier_s_in_expre_00547478,uVal7,uVal4);

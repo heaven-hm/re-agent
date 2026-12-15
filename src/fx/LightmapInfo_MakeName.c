@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_MakeName
  * Module    : fx
- * Signature : void LightmapInfo_MakeName(int32_t arg1)
+ * Signature : uint32_t LightmapInfo_MakeName(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void LightmapInfo_MakeName(int32_t arg1)
+uint32_t LightmapInfo_MakeName(int32_t arg1)
 {
   bool bVal1;
   uint32_t uVal2;

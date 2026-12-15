@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Init
  * Module    : menu
- * Signature : void StatusScreen_Init(void)
+ * Signature : uint32_t StatusScreen_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "menu.h"
 
-void StatusScreen_Init(void)
+uint32_t StatusScreen_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
   int32_t iVal2;
   uint16_t extraOutVar00;
-  uint8_t **uPtrPtr3;
-  uint32_t *uPtr4;
+  uint8_t ** uPtrPtr3;
+  uint32_t * uPtr4;
 
   uVal1 = Task_GetRootType(0,0);
   globalData_005c8a74 = TaskType_New(string_StatusScreen_00540d30,0x4f0,uVal1);

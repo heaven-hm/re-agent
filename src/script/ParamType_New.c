@@ -3,7 +3,7 @@
  *
  * Name      : ParamType_New
  * Module    : script
- * Signature : void ParamType_New(uint32_t arg1,int32_t arg2)
+ * Signature : uint32_t ParamType_New(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-void ParamType_New(uint32_t arg1,int32_t arg2)
+uint32_t ParamType_New(uint32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
 
   iVal1 = 0;
   ptrVal2 = &globalData_00a75928;

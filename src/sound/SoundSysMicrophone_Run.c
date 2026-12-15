@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_Run
  * Module    : sound
- * Signature : void SoundSysMicrophone_Run(int32_t arg1)
+ * Signature : uint32_t SoundSysMicrophone_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "sound.h"
 
-void SoundSysMicrophone_Run(int32_t arg1)
+uint32_t SoundSysMicrophone_Run(int32_t arg1)
 {
-  CodePointer *cPtr1;
-  int32_t *ptrVal2;
+  CodePointer * cPtr1;
+  int32_t * ptrVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   int32_t iVal6;
   int32_t iVal7;
   int32_t stackI_8;

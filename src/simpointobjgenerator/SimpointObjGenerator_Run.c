@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjGenerator_Run
  * Module    : simpointobjgenerator
- * Signature : void SimpointObjGenerator_Run(int32_t arg1)
+ * Signature : uint32_t SimpointObjGenerator_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "simpointobjgenerator.h"
 
-void SimpointObjGenerator_Run(int32_t arg1)
+uint32_t SimpointObjGenerator_Run(int32_t arg1)
 {
   uint32_t uVal1;
   float stackF_c;

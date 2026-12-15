@@ -3,7 +3,7 @@
  *
  * Name      : Script_FreeRefBlock
  * Module    : script
- * Signature : void Script_FreeRefBlock(uint32_t arg1)
+ * Signature : uint32_t Script_FreeRefBlock(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void Script_FreeRefBlock(uint32_t arg1)
+uint32_t Script_FreeRefBlock(uint32_t arg1)
 {
   List_Remove(arg1);
   Mem_Free(arg1);

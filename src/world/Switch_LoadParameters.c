@@ -3,7 +3,7 @@
  *
  * Name      : Switch_LoadParameters
  * Module    : world
- * Signature : void Switch_LoadParameters(int32_t arg1)
+ * Signature : uint32_t Switch_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "world.h"
 
-void Switch_LoadParameters(int32_t arg1)
+uint32_t Switch_LoadParameters(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
-  uint8_t *uPtr3;
+  uint8_t * uPtr3;
   int32_t iVal4;
   long double fVal5;
   uint32_t stackU_18;

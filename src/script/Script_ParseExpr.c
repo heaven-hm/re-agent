@@ -20,7 +20,7 @@ uint32_t Script_ParseExpr(char *arg1)
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  char *cPtr4;
+  char * cPtr4;
   uint32_t local_854;
   uint8_t local_850 [32];
   uint8_t local_830 [48];

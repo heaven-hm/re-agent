@@ -3,7 +3,7 @@
  *
  * Name      : VUMeter_Init
  * Module    : misc
- * Signature : void VUMeter_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t VUMeter_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void VUMeter_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t VUMeter_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   *arg1 = 0;
   arg1[1] = 0;

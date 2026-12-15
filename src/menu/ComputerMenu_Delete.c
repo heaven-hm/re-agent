@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_Delete
  * Module    : menu
- * Signature : void ComputerMenu_Delete(void)
+ * Signature : uint32_t ComputerMenu_Delete(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerMenu_Delete(void)
+uint32_t ComputerMenu_Delete(void)
 {
   globalData_005be2b0 = 0;
   return;

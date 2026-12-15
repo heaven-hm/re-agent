@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_Free
  * Module    : modelfile
- * Signature : void ModelFile_Free(int32_t arg1)
+ * Signature : uint32_t ModelFile_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "modelfile.h"
 
-void ModelFile_Free(int32_t arg1)
+uint32_t ModelFile_Free(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;

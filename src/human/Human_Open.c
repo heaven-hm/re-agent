@@ -3,7 +3,7 @@
  *
  * Name      : Human_Open
  * Module    : human
- * Signature : void Human_Open(void)
+ * Signature : uint32_t Human_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_Open(void)
+uint32_t Human_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
@@ -50,9 +50,9 @@ void Human_Open(void)
   uint16_t extraOutVar28;
   uint16_t extraOutVar29;
   uint16_t extraOutVar30;
-  uint32_t *uPtr2;
-  uint8_t *uPtr3;
-  uint8_t **uPtrPtr4;
+  uint32_t * uPtr2;
+  uint8_t * uPtr3;
+  uint8_t ** uPtrPtr4;
   int32_t iVal5;
   uint8_t local_cf8 [224];
   uint8_t local_c18 [24];

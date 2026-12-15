@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_ResetAll
  * Module    : qtask
- * Signature : void TaskType_ResetAll(void)
+ * Signature : uint32_t TaskType_ResetAll(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void TaskType_ResetAll(void)
+uint32_t TaskType_ResetAll(void)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
 
   uPtr1 = &globalData_00af5ee0;
   do {

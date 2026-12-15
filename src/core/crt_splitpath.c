@@ -3,7 +3,7 @@
  *
  * Name      : crt_splitpath
  * Module    : core
- * Signature : void crt_splitpath(uint8_t *arg1,uint8_t *arg2,uint8_t *arg3,int32_t arg4,uint8_t *arg5)
+ * Signature : uint32_t crt_splitpath(uint8_t *arg1, uint8_t *arg2, uint8_t *arg3, int32_t arg4, uint8_t *arg5)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "core.h"
 
-void crt_splitpath(uint8_t *arg1,uint8_t *arg2,uint8_t *arg3,int32_t arg4,uint8_t *arg5)
+uint32_t crt_splitpath(uint8_t *arg1, uint8_t *arg2, uint8_t *arg3, int32_t arg4, uint8_t *arg5)
 {
   uint8_t bVal1;
   size_t sVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   uint32_t uVal4;
-  uint8_t *local_8;
+  uint8_t * local_8;
 
   local_8 = (uint8_t *)0x0;
   sVal2 = Unresolved_004AA730((char *)arg1);

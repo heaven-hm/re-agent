@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AA0A0
  * Module    : unknown
- * Signature : uint32_t * Unresolved_004AA0A0(uint32_t *arg1,char arg2)
+ * Signature : uint32_t * Unresolved_004AA0A0(uint32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "unknown.h"
 
-uint32_t * Unresolved_004AA0A0(uint32_t *arg1,char arg2)
+uint32_t * Unresolved_004AA0A0(uint32_t *arg1, int32_t arg2)
 {
   uint32_t uVal1;
   char cVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
 
   while (((uint32_t)arg1 & 3) != 0) {
     uVal1 = *arg1;

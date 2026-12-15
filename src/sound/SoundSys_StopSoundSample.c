@@ -3,7 +3,7 @@
  *
  * Name      : SoundSys_StopSoundSample
  * Module    : sound
- * Signature : void SoundSys_StopSoundSample (uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,float arg4, uint32_t *arg5,float arg6)
+ * Signature : uint32_t SoundSys_StopSoundSample(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, double arg4, uint32_t *arg5, double arg6)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "sound.h"
 
-void SoundSys_StopSoundSample (uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,float arg4, uint32_t *arg5,float arg6)
+uint32_t SoundSys_StopSoundSample(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, double arg4, uint32_t *arg5, double arg6)
 {
   double dVal1;
   int32_t iVal2;
-  double *dPtr3;
+  double * dPtr3;
   long double fVal4;
   long double fVal5;
   long double fVal6;
@@ -39,7 +39,7 @@ void SoundSys_StopSoundSample (uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,floa
   uint32_t local_58;
   uint32_t local_54;
   uint32_t local_50;
-  uint32_t *local_4c;
+  uint32_t * local_4c;
   uint32_t local_48;
   uint32_t local_44;
   float local_40;
@@ -64,7 +64,7 @@ void SoundSys_StopSoundSample (uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,floa
     for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
       *(uint32_t *)dPtr3 = *arg1;
       arg1 = arg1 + 1;
-      dPtr3 = (double *)((int32_t)dPtr3 + 4);
+      dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
     }
     fVal4 = (long double)local_84;
     fVal5 = (long double)local_7c;
@@ -73,7 +73,7 @@ void SoundSys_StopSoundSample (uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,floa
     for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
       *(uint32_t *)dPtr3 = *arg2;
       arg2 = arg2 + 1;
-      dPtr3 = (double *)((int32_t)dPtr3 + 4);
+      dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
     }
     local_a0 = (float)((long double)globalData_00bcaaf8 * (fVal4 - (long double)_globalData_00bcab08) +
                       (long double)globalData_00bcaafc * (fVal5 - (long double)_globalData_00bcab10) +
@@ -127,7 +127,7 @@ void SoundSys_StopSoundSample (uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,floa
     local_4c = &local_48;
     local_5c = 1;
     local_50 = 2;
-    (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5c);
   }
   return;
 }

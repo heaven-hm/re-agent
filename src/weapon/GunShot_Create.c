@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Create
  * Module    : weapon
- * Signature : void GunShot_Create(int32_t arg1)
+ * Signature : uint32_t GunShot_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void GunShot_Create(int32_t arg1)
+uint32_t GunShot_Create(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t uVal2;
   int32_t iVal3;
   uint32_t stackU_28;

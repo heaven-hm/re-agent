@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Enter
  * Module    : world
- * Signature : void HeightMap_Enter(int32_t arg1)
+ * Signature : uint32_t HeightMap_Enter(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void HeightMap_Enter(int32_t arg1)
+uint32_t HeightMap_Enter(int32_t arg1)
 {
   if ((*(int32_t *)(arg1 + 0xbc) < 0) ||
      (*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x68) + 0xdd0) + *(int32_t *)(arg1 + 0xbc) * 0xc) == 0)) {

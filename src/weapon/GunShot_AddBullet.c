@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_AddBullet
  * Module    : weapon
- * Signature : void GunShot_AddBullet(int32_t arg1,int32_t *arg2,int32_t *arg3,int32_t arg4,int32_t arg5,int32_t arg6)
+ * Signature : uint32_t GunShot_AddBullet(int32_t arg1, int32_t *arg2, int32_t *arg3, int32_t arg4, int32_t arg5, int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "weapon.h"
 
-void GunShot_AddBullet(int32_t arg1,int32_t *arg2,int32_t *arg3,int32_t arg4,int32_t arg5,int32_t arg6)
+uint32_t GunShot_AddBullet(int32_t arg1, int32_t *arg2, int32_t *arg3, int32_t arg4, int32_t arg5, int32_t arg6)
 {
   float fVal1;
   int32_t iVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
 
   if (0xe < *(int32_t *)(arg1 + 0x94)) {
     *(int32_t *)(arg1 + 0x90) = *(int32_t *)(arg1 + 0x90) + 1;

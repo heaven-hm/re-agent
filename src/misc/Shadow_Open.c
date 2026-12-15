@@ -3,7 +3,7 @@
  *
  * Name      : Shadow_Open
  * Module    : misc
- * Signature : void Shadow_Open(void)
+ * Signature : uint32_t Shadow_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Shadow_Open(void)
+uint32_t Shadow_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

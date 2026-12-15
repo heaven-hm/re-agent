@@ -3,7 +3,7 @@
  *
  * Name      : Sound_StopAll
  * Module    : sound
- * Signature : void Sound_StopAll(void)
+ * Signature : uint32_t Sound_StopAll(void)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void Sound_StopAll(void)
+uint32_t Sound_StopAll(void)
 {
   int32_t iVal1;
   int32_t iVal2;

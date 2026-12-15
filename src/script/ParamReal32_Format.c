@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32_Format
  * Module    : script
- * Signature : void ParamReal32_Format(float *arg1,int32_t arg2)
+ * Signature : uint32_t ParamReal32_Format(float *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "script.h"
 
-void ParamReal32_Format(float *arg1,int32_t arg2)
+uint32_t ParamReal32_Format(float *arg1, int32_t arg2)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  char *cPtr5;
-  char *cPtr6;
-  char *cPtr7;
+  char * cPtr5;
+  char * cPtr6;
+  char * cPtr7;
   char acStack_40 [64];
 
   cPtr5 = *(char **)(arg2 + 4);

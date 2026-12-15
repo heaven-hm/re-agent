@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Shutdown
  * Module    : anim
- * Signature : void BoneObj_Shutdown(void)
+ * Signature : uint32_t BoneObj_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void BoneObj_Shutdown(void)
+uint32_t BoneObj_Shutdown(void)
 {
   BoneObj_FreeAll();
   Pool_Free(&globalData_00a54640);

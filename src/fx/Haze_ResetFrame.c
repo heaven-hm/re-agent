@@ -3,7 +3,7 @@
  *
  * Name      : Haze_ResetFrame
  * Module    : fx
- * Signature : void Haze_ResetFrame(void)
+ * Signature : uint32_t Haze_ResetFrame(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Haze_ResetFrame(void)
+uint32_t Haze_ResetFrame(void)
 {
   globalData_00a5e300 = 0;
   return;

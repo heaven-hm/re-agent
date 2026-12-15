@@ -3,7 +3,7 @@
  *
  * Name      : Stream_Stop
  * Module    : misc
- * Signature : void Stream_Stop(void)
+ * Signature : uint32_t Stream_Stop(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Stream_Stop(void)
+uint32_t Stream_Stop(void)
 {
   if ((globalData_005ca1b4 != '\0') && (globalData_005ca194 != 0)) {
     File_Close(globalData_005ca194);

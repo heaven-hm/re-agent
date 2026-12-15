@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Sniper_Update
  * Module    : camera
- * Signature : void Camera_Sniper_Update(int32_t arg1)
+ * Signature : uint32_t Camera_Sniper_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-void Camera_Sniper_Update(int32_t arg1)
+uint32_t Camera_Sniper_Update(int32_t arg1)
 {
   float fVal1;
   int32_t iVal2;

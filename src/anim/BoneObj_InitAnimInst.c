@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_InitAnimInst
  * Module    : anim
- * Signature : void BoneObj_InitAnimInst (uint32_t *arg1,uint32_t *arg2,uint32_t arg3,int32_t arg4,uint32_t arg5, uint32_t arg6)
+ * Signature : uint32_t BoneObj_InitAnimInst(uint32_t *arg1, uint32_t *arg2, uint32_t arg3, int32_t arg4, uint32_t arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneObj_InitAnimInst (uint32_t *arg1,uint32_t *arg2,uint32_t arg3,int32_t arg4,uint32_t arg5, uint32_t arg6)
+uint32_t BoneObj_InitAnimInst(uint32_t *arg1, uint32_t *arg2, uint32_t arg3, int32_t arg4, uint32_t arg5, uint32_t arg6)
 {
-  uint32_t *uPtr1;
-  int32_t *ptrVal2;
+  uint32_t * uPtr1;
+  int32_t * ptrVal2;
   float fVal3;
   int32_t iVal4;
   int32_t iVal5;

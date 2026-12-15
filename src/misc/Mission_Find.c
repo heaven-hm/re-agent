@@ -18,7 +18,7 @@
 uint32_t * Mission_Find(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
 
   iVal1 = 0;
   if (0 < globalData_005c89fc) {

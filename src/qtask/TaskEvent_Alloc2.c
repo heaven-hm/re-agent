@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_Alloc2
  * Module    : qtask
- * Signature : void TaskEvent_Alloc2(uint16_t arg1)
+ * Signature : uint32_t TaskEvent_Alloc2(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void TaskEvent_Alloc2(uint16_t arg1)
+uint32_t TaskEvent_Alloc2(uint32_t arg1)
 {
   int32_t iVal1;
-  char *cPtr2;
+  char * cPtr2;
 
   iVal1 = 0x20;
   cPtr2 = &globalData_0054f9f2;

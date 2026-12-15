@@ -3,7 +3,7 @@
  *
  * Name      : Asm_AddString
  * Module    : asm
- * Signature : int32_t Asm_AddString(int32_t arg1,uint32_t arg2)
+ * Signature : int32_t Asm_AddString(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "asm.h"
 
-int32_t Asm_AddString(int32_t arg1,uint32_t arg2)
+int32_t Asm_AddString(int32_t arg1, uint32_t arg2)
 {
   uint8_t bVal1;
-  uint32_t *uPtr2;
-  uint8_t *bPtr3;
+  uint32_t * uPtr2;
+  uint8_t * bPtr3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   uint32_t uVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  uint8_t *bPtr9;
+  uint8_t * bPtr9;
   bool bVal10;
   uint8_t local_800 [2048];
 

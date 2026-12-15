@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_SetViewLength
  * Module    : ai
- * Signature : void AIFunction_SetViewLength(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t AIFunction_SetViewLength(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "ai.h"
 
-void AIFunction_SetViewLength(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t AIFunction_SetViewLength(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
-  uint8_t **uPtrPtr2;
+  uint8_t ** uPtrPtr2;
   long double fVal3;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t * stackPtrArr_18 [6];
 
   fVal3 = (long double)Script_GetArgReal(arg3,0);
   *(double *)(globalData_005bda58 + 0xb0) = (double)(fVal3 * (long double)4096.0);

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_SetWorldPos
  * Module    : graph
- * Signature : void Graph_SetWorldPos(int32_t arg1,double *arg2)
+ * Signature : uint32_t Graph_SetWorldPos(int32_t arg1, double *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "graph.h"
 
-void Graph_SetWorldPos(int32_t arg1,double *arg2)
+uint32_t Graph_SetWorldPos(int32_t arg1, double *arg2)
 {
   double dVal1;
   double dVal2;
   double dVal3;
   int32_t iVal4;
-  double *dPtr5;
-  uint32_t *uPtr6;
+  double * dPtr5;
+  uint32_t * uPtr6;
   double local_18;
   double local_10;
   double local_8;
@@ -31,7 +31,7 @@ void Graph_SetWorldPos(int32_t arg1,double *arg2)
     uPtr6 = (uint32_t *)(arg1 + 0x20);
     for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
       *uPtr6 = *(uint32_t *)arg2;
-      arg2 = (double *)((int32_t)arg2 + 4);
+      arg2 = (double *)(uintptr_t)(int64_t)(((int32_t)arg2 + 4));
       uPtr6 = uPtr6 + 1;
     }
     return;
@@ -50,7 +50,7 @@ void Graph_SetWorldPos(int32_t arg1,double *arg2)
   uPtr6 = (uint32_t *)(arg1 + 0x20);
   for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
     *uPtr6 = *(uint32_t *)dPtr5;
-    dPtr5 = (double *)((int32_t)dPtr5 + 4);
+    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
     uPtr6 = uPtr6 + 1;
   }
   return;

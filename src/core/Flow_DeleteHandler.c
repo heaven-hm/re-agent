@@ -3,7 +3,7 @@
  *
  * Name      : Flow_DeleteHandler
  * Module    : core
- * Signature : void Flow_DeleteHandler(void)
+ * Signature : uint32_t Flow_DeleteHandler(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Flow_DeleteHandler(void)
+uint32_t Flow_DeleteHandler(void)
 {
   AppContext_SetActiveCallback(0,0);
   Config_Write(string_LOCAL_config_qsc_005362f4);

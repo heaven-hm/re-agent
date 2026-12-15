@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPushIndexed
  * Module    : qtask
- * Signature : void Qvm_OpPushIndexed(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpPushIndexed(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "qtask.h"
 
-void Qvm_OpPushIndexed(int32_t *arg1)
+uint32_t Qvm_OpPushIndexed(int32_t *arg1)
 {
   char cVal1;
-  uint8_t *uPtr2;
-  char *cPtr3;
+  uint8_t * uPtr2;
+  char * cPtr3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  int32_t *ptrVal9;
-  char *cPtr10;
-  int32_t *ptrVal11;
+  int32_t * ptrVal9;
+  char * cPtr10;
+  int32_t * ptrVal11;
 
   ptrVal11 = arg1;
   uPtr2 = (uint8_t *)(*arg1 + arg1[5]);
-  switch(*uPtr2) {
-  case 8:
+  switch(igi_float_bits(*uPtr2)) {
+  case 1090519040u:
     iVal8 = 4;
     uVal6 = *(uint32_t *)(uPtr2 + 1);
     break;
-  case 9:
+  case 1091567616u:
     iVal8 = 1;
     uVal6 = (uint32_t)(uint8_t)uPtr2[1];
     break;
-  case 10:
+  case 1092616192u:
     iVal8 = 2;
     arg1 = (int32_t *)((uint32_t)(((uint64_t)(igi_subpiece16((const void *)&(arg1), 2)) << 16) | ((uint64_t)(*(uint16_t *)(uPtr2 + 1)) & 0xFFFFULL)));
     uVal6 = (uint32_t)*(uint16_t *)(uPtr2 + 1);

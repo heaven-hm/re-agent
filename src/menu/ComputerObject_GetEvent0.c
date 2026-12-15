@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_GetEvent0
  * Module    : menu
- * Signature : void ComputerObject_GetEvent0(void)
+ * Signature : uint32_t ComputerObject_GetEvent0(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerObject_GetEvent0(void)
+uint32_t ComputerObject_GetEvent0(void)
 {
   if (globalData_0053f582 == -1) {
     globalData_0053f582 = QTask_UnableToAllocateEven(0x181);

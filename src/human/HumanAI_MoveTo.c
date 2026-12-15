@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_MoveTo
  * Module    : human
- * Signature : uint32_t HumanAI_MoveTo(int32_t arg1,int32_t arg2,uint32_t *arg3,char arg4)
+ * Signature : uint32_t HumanAI_MoveTo(int32_t arg1, int32_t arg2, uint32_t *arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_MoveTo(int32_t arg1,int32_t arg2,uint32_t *arg3,char arg4)
+uint32_t HumanAI_MoveTo(int32_t arg1, int32_t arg2, uint32_t *arg3, int32_t arg4)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   uint32_t uVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   int32_t iVal7;
   uint32_t uVal8;
   int32_t iVal9;
   int32_t iVal10;
-  double *dPtr11;
-  uint32_t *uPtr12;
+  double * dPtr11;
+  uint32_t * uPtr12;
   bool bVal13;
   long double fVal14;
   long double fVal15;
@@ -67,7 +67,7 @@ label_004518f2:
   do {
     uVal5 = *(uint32_t *)(arg1 + 0x3b6c);
     local_12c = -1;
-    if (*(int32_t *)(arg1 + 0x3e30) == arg2) {
+    if (*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e30)) == arg2) {
       do {
         iVal3 = HumanAI_MoveStep(arg1);
         while (iVal3 != 0) {
@@ -76,7 +76,7 @@ label_004518f2:
           }
           if (iVal3 == 2) {
             HumanAI_ClearMove(arg1);
-            *(uint32_t *)(arg1 + 0x3e30) = 0xffffffff;
+            *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e30)) = 0xffffffff;
             return 1;
           }
         }
@@ -100,8 +100,8 @@ label_004518f2:
       }
       *(uint32_t *)(arg1 + 0x3ea0) = uVal2;
     }
-    if ((*(int32_t *)(arg1 + 0x3e2c) != -1) &&
-       (iVal3 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),*(int32_t *)(arg1 + 0x3e2c)),
+    if ((*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c)) != -1) &&
+       (iVal3 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c))),
        iVal3 != 0)) {
       uVal2 = DynCubeObj_GetPosition(*(uint32_t *)(arg1 + 0x14),iVal3,0x33333333,0x3fd33333,0);
       cVal1 = Graph_IsInNode(uVal2);
@@ -109,7 +109,7 @@ label_004518f2:
         Graph_GetNodePos(local_68,iVal3);
         uVal2 = DynCubeObj_GetPosition(*(uint32_t *)(arg1 + 0x14));
         fVal14 = (long double)Vec3d_Distance(local_68,uVal2);
-        local_12c = *(int32_t *)(arg1 + 0x3e2c);
+        local_12c = *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c));
         uPtr4 = *(uint32_t **)(arg1 + 0xe0);
         for (uPtr12 = (uint32_t *)**(uint32_t **)(arg1 + 0xe0); uPtr12 != (uint32_t *)0x0
             ; uPtr12 = (uint32_t *)*uPtr12) {
@@ -145,9 +145,9 @@ label_004518f2:
       }
     }
     HumanAI_ClearMove(arg1);
-    *(int32_t *)(arg1 + 0x3e30) = arg2;
+    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e30)) = arg2;
     if (local_12c == -1) {
-      local_12c = *(int32_t *)(arg1 + 0x3e2c);
+      local_12c = *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c));
     }
     else {
       iVal3 = HumanAI_NewMoveItem(arg1);
@@ -159,7 +159,7 @@ label_004518f2:
       for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
         *(uint32_t *)dPtr11 = *uPtr4;
         uPtr4 = uPtr4 + 1;
-        dPtr11 = (double *)((int32_t)dPtr11 + 4);
+        dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
       }
       local_c8 = local_98 - local_38;
       local_c0 = local_90 - local_30;
@@ -257,7 +257,7 @@ label_0045205d:
           uPtr4 = (uint32_t *)(iVal7 + 8);
           for (; iVal10 != 0; iVal10 = iVal10 + -1) {
             *uPtr4 = *(uint32_t *)dPtr11;
-            dPtr11 = (double *)((int32_t)dPtr11 + 4);
+            dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
             uPtr4 = uPtr4 + 1;
           }
           uVal8 = AIGraph_GetDoorCriteria();
@@ -274,7 +274,7 @@ label_0045205d:
         local_f8 = local_b0 - local_e0;
         local_f0 = local_a8 - local_d8;
         local_e8 = local_a0 - local_d0;
-        if (local_12c == *(int32_t *)(arg1 + 0x3e2c)) {
+        if (local_12c == *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c))) {
           cVal1 = Graph_IsInNode(arg1 + 0x20,iVal3,0x33333333,0x3fd33333,0);
           if (cVal1 != '\0') {
             iVal7 = HumanAI_NewMoveItem(arg1);

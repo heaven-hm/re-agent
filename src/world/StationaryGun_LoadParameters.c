@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_LoadParameters
  * Module    : world
- * Signature : void StationaryGun_LoadParameters(int32_t arg1)
+ * Signature : uint32_t StationaryGun_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "world.h"
 
-void StationaryGun_LoadParameters(int32_t arg1)
+uint32_t StationaryGun_LoadParameters(int32_t arg1)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   float fVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
 
   iVal4 = Flow_GetFrames();
   if (*(int32_t *)(arg1 + 0x218) != iVal4) {
@@ -31,7 +31,7 @@ void StationaryGun_LoadParameters(int32_t arg1)
     iVal4 = *(int32_t *)(arg1 + 0x208);
     *(uint32_t *)(arg1 + 0x218) = uVal5;
     if (iVal4 == 0) {
-      fVal1 = *(float *)(arg1 + 0x1e4) * 0.017453292;
+      fVal1 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) * 0.017453292;
       if (fVal1 <= *(float *)(arg1 + 0x1f8)) {
         if ((fVal1 < *(float *)(arg1 + 0x1f8)) &&
            (fVal3 = *(float *)(arg1 + 0x1f8) - 0.08726647, *(float *)(arg1 + 0x1f8) = fVal3,

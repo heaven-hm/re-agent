@@ -3,7 +3,7 @@
  *
  * Name      : Light_Close
  * Module    : light
- * Signature : void Light_Close(void)
+ * Signature : uint32_t Light_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "light.h"
 
-void Light_Close(void)
+uint32_t Light_Close(void)
 {
   Pool_Free(&globalData_00b041e0);
   return;

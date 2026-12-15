@@ -3,7 +3,7 @@
  *
  * Name      : crt_free
  * Module    : core
- * Signature : void crt_free(LPVOID arg1)
+ * Signature : uint32_t crt_free(LPVOID arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void crt_free(LPVOID arg1)
+uint32_t crt_free(LPVOID arg1)
 {
   LPVOID lpMem;
   int32_t iVal1;

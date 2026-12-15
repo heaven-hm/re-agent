@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_LoadParameters
  * Module    : human
- * Signature : void HumanPlayerInput_LoadParameters(int32_t arg1)
+ * Signature : uint32_t HumanPlayerInput_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "human.h"
 
-void HumanPlayerInput_LoadParameters(int32_t arg1)
+uint32_t HumanPlayerInput_LoadParameters(int32_t arg1)
 {
   int32_t iVal1;
   char cVal2;
   uint32_t uVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   long double fVal8;
   uint32_t stackU_b0;
-  uint32_t *stackUPtr_ac;
+  uint32_t * stackUPtr_ac;
   int64_t lStack_a8;
   uint32_t stackArr_a0 [40];
 

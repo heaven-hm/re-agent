@@ -3,7 +3,7 @@
  *
  * Name      : Camera_1Snan
  * Module    : camera
- * Signature : uint32_t Camera_1Snan(int32_t arg1,uint32_t arg2,uint32_t arg3,int32_t arg4,uint8_t arg5,int16_t *arg6)
+ * Signature : uint32_t Camera_1Snan(int32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4, uint32_t arg5, int16_t *arg6)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "camera.h"
 
-uint32_t Camera_1Snan(int32_t arg1,uint32_t arg2,uint32_t arg3,int32_t arg4,uint8_t arg5,int16_t *arg6)
+uint32_t Camera_1Snan(int32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4, uint32_t arg5, int16_t *arg6)
 {
-  int16_t *sPtr1;
-  int16_t *sPtr2;
+  int16_t * sPtr1;
+  int16_t * sPtr2;
   char cVal3;
   uint32_t uVal4;
-  int16_t *sPtr5;
-  int16_t *sPtr6;
+  int16_t * sPtr5;
+  int16_t * sPtr6;
   int16_t sVal7;
   int32_t iVal8;
   int32_t iVal9;
-  char *cPtr10;
+  char * cPtr10;
   uint8_t local_20;
   uint8_t local_1f;
   uint8_t local_1e;

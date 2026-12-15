@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Update_00412990
  * Module    : human
- * Signature : void HumanPlayer_Update_00412990(float arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_Update_00412990(double arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.545, confidence 5/6
  * Naming    : catalog+disambiguated (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void HumanPlayer_Update_00412990(float arg1,int32_t arg2)
+uint32_t HumanPlayer_Update_00412990(double arg1, int32_t arg2)
 {
-  float *fPtr1;
-  double *dPtr2;
+  float * fPtr1;
+  double * dPtr2;
   int32_t iVal3;
   int32_t iVal4;
   char cVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   uint32_t uVal7;
   long double fVal8;
   long double fVal9;
@@ -36,8 +36,8 @@ void HumanPlayer_Update_00412990(float arg1,int32_t arg2)
   double stackD_8;
 
   iVal4 = (int32_t)arg1;
-  fPtr1 = (float *)((int32_t)arg1 + 0x254);
-  if (*(char *)((int32_t)arg1 + 0xcf6) == '\0') {
+  fPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x254));
+  if (*(char *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xcf6)) == '\0') {
     return;
   }
   ptrVal6 = (int32_t *)Profile_GetActive();
@@ -45,14 +45,14 @@ void HumanPlayer_Update_00412990(float arg1,int32_t arg2)
     Warning_Show(string_No_active_playerprofile_found_00538484);
     return;
   }
-  HumanView_GetEye(&stackD_18,*(uint32_t *)((int32_t)arg1 + 0x4ec));
+  HumanView_GetEye(&stackD_18,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x4ec)));
   dPtr2 = *(double **)(arg2 + 4);
   stackD_30 = stackD_18 - *dPtr2;
   stackD_28 = stackD_10 - dPtr2[1];
   stackD_20 = stackD_8 - dPtr2[2];
   fVal8 = (long double)Vec3d_Length(&stackD_30);
   if ((fVal8 < ((long double)*(float *)(arg2 + 0x10) + (long double)*(float *)(arg2 + 0xc)) *
-               (long double)1.5) && (*(char *)((int32_t)arg1 + 0x52c) == '\0')) {
+               (long double)1.5) && (*(char *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x52c)) == '\0')) {
     fVal9 = (long double)stackD_30;
     stackF_38 = (float)stackD_28;
     fVal10 = (long double)stackD_20;
@@ -62,15 +62,15 @@ void HumanPlayer_Update_00412990(float arg1,int32_t arg2)
       fVal9 = fVal9 * fVal10;
       stackF_38 = (float)((long double)stackF_38 * fVal10);
     }
-    *(uint32_t *)((int32_t)arg1 + 0x678) = *(uint32_t *)((int32_t)arg1 + 0x678);
-    *(float *)((int32_t)arg1 + 0x670) =
-         (float)(fVal9 * (long double)758.5185 + (long double)*(float *)((int32_t)arg1 + 0x670));
-    *(float *)((int32_t)arg1 + 0x674) = stackF_38 * 758.5185 + *(float *)((int32_t)arg1 + 0x674);
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x678)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x678));
+    *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x670)) =
+         (float)(fVal9 * (long double)758.5185 + (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x670)));
+    *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x674)) = stackF_38 * 758.5185 + *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x674));
   }
   if (fVal8 < (long double)102400.0) {
-    *(float *)((int32_t)arg1 + 0xdc8) =
+    *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xdc8)) =
          (float)(((long double)1.0 - fVal8 * (long double)9.765625e-06) +
-                (long double)*(float *)((int32_t)arg1 + 0xdc8));
+                (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xdc8)));
   }
   fVal8 = fVal8 - (long double)*(float *)(arg2 + 0xc) * (long double)3.0;
   if ((long double)0.0 <= fVal8) {
@@ -80,18 +80,18 @@ void HumanPlayer_Update_00412990(float arg1,int32_t arg2)
   else {
     fVal8 = (long double)1.0;
   }
-  HumanView_Shake(*(uint32_t *)((int32_t)arg1 + 0x4ec),(float)(fVal8 * (long double)204.8),
+  HumanView_Shake(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x4ec)),(float)(fVal8 * (long double)204.8),
                   (float)(fVal8 * (long double)0.01308997),*(uint32_t *)(arg2 + 0x14));
 label_00412b90:
-  *(uint32_t *)((int32_t)arg1 + 0x2e8) = 0xd;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2e8)) = 0xd;
   HumanDamage_GetZone(fPtr1,0xd);
   fVal8 = (long double)Game_BlastFalloff(arg2,arg1,(int32_t)arg1 + 0x20,
-                                     *(float *)((int32_t)arg1 + 0xa0) * 0.33333334,1);
+                                     *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xa0)) * 0.33333334,1);
   if (fVal8 == (long double)0.0) {
     return;
   }
   iVal3 = *ptrVal6;
-  arg1 = (float)(fVal8 * (long double)*(float *)((int32_t)arg1 + 0x2cc));
+  arg1 = (float)(fVal8 * (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2cc)));
   if (iVal3 == 0) {
     arg1 = arg1 * 0.75;
   }

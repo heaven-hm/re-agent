@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_Shutdown
  * Module    : editcamera
- * Signature : void EditCamera_Shutdown(void)
+ * Signature : uint32_t EditCamera_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editcamera.h"
 
-void EditCamera_Shutdown(void)
+uint32_t EditCamera_Shutdown(void)
 {
   uint16_t extraOutVar;
 

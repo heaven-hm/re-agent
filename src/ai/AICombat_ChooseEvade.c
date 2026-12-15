@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_ChooseEvade
  * Module    : ai
- * Signature : uint32_t AICombat_ChooseEvade(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t AICombat_ChooseEvade(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_ChooseEvade(int32_t arg1,int32_t arg2)
+uint32_t AICombat_ChooseEvade(int32_t arg1, int32_t arg2)
 {
   bool bVal1;
   bool bVal2;
@@ -41,7 +41,7 @@ uint32_t AICombat_ChooseEvade(int32_t arg1,int32_t arg2)
      (*(int32_t *)(arg1 + 0x8b8) == 0)) {
     return 0xffffffff;
   }
-  uVal4 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),*(uint32_t *)(arg1 + 0x3e2c));
+  uVal4 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c)));
   uVal6 = AIGraph_GetStairCriteria();
   cVal3 = GraphNode_HasCriteria(uVal4,uVal6);
   if (cVal3 != '\0') {

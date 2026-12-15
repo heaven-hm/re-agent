@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_PushScreen
  * Module    : menu
- * Signature : void MenuManager_PushScreen(uint32_t *arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t MenuManager_PushScreen(uint32_t *arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "menu.h"
 
-void MenuManager_PushScreen(uint32_t *arg1,int32_t arg2,uint32_t arg3)
+uint32_t MenuManager_PushScreen(uint32_t *arg1, int32_t arg2, uint32_t arg3)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  uint8_t **uPtrPtr3;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr3;
+  uint8_t * stackPtrArr_18 [6];
 
-  *(uint32_t *)(arg2 + 0x27ec + *(int32_t *)(arg2 + 0x27e8) * 4) =
+  *(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x27ec + *(int32_t *)(arg2 + 0x27e8) * 4)) =
        *(uint32_t *)(arg2 + 0x20);
-  *(int32_t *)(arg2 + 0x27e8) = *(int32_t *)(arg2 + 0x27e8) + 1;
+  *(int32_t *)(uintptr_t)(int64_t)((arg2 + 0x27e8)) = *(int32_t *)(uintptr_t)(int64_t)((arg2 + 0x27e8)) + 1;
   uVal1 = Script_GetArgInt(arg3,0);
   *(uint32_t *)(arg2 + 0x20) = uVal1;
   *(uint32_t *)(arg2 + 0x2c) = 0;

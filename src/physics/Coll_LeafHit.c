@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LeafHit
  * Module    : physics
- * Signature : uint32_t Coll_LeafHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,uint8_t arg5, uint32_t *arg6,uint32_t arg7,uint32_t arg8,float *arg9)
+ * Signature : uint32_t Coll_LeafHit(int16_t *arg1, double *arg2, double *arg3, double *arg4, uint32_t arg5, uint32_t *arg6, uint32_t arg7, uint32_t arg8, float *arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "physics.h"
 
-uint32_t Coll_LeafHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,uint8_t arg5, uint32_t *arg6,uint32_t arg7,uint32_t arg8,float *arg9)
+uint32_t Coll_LeafHit(int16_t *arg1, double *arg2, double *arg3, double *arg4, uint32_t arg5, uint32_t *arg6, uint32_t arg7, uint32_t arg8, float *arg9)
 {
-  float *fPtr1;
-  float *fPtr2;
+  float * fPtr1;
+  float * fPtr2;
   float fVal3;
   float fVal4;
   float fVal5;
@@ -36,8 +36,8 @@ uint32_t Coll_LeafHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,uint8
   float fVal17;
   uint32_t uVal18;
   int32_t iVal19;
-  float *fPtr20;
-  int32_t *ptrVal21;
+  float * fPtr20;
+  int32_t * ptrVal21;
   uint32_t uVal22;
   long double fVal23;
   float local_3b4;
@@ -64,7 +64,7 @@ uint32_t Coll_LeafHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,uint8
   float local_344;
   float local_340;
   int32_t local_318;
-  uint32_t *local_310;
+  uint32_t * local_310;
   float local_304;
   float local_300 [192];
 
@@ -73,7 +73,7 @@ uint32_t Coll_LeafHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,uint8
     local_380 = (float)((long double)*(double *)(&globalData_00ba2048 + iVal14) - (long double)*arg2);
     local_374 = *(float *)(&globalData_00ba2040 + iVal14);
     local_39c = (&globalData_00ba2058)[globalData_00ba2058 * 0xc];
-    igi_subpiece8((const void *)&(local_3b4), 0) = (char)*(uint32_t *)(&globalData_00ba203c + iVal14) + 3;
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(local_3b4))){(const void *)&(local_3b4)}), 0, (char)*(uint32_t *)(&globalData_00ba203c + iVal14) + 3);
     local_37c = (float)((long double)*(double *)(&globalData_00ba2050 + iVal14) - (long double)arg2[1]);
   }
   globalData_00a44398 = globalData_00a44398 + 1;

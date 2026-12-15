@@ -3,7 +3,7 @@
  *
  * Name      : Missile_CopyParts
  * Module    : vehicle
- * Signature : void Missile_CopyParts(int32_t arg1)
+ * Signature : uint32_t Missile_CopyParts(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-void Missile_CopyParts(int32_t arg1)
+uint32_t Missile_CopyParts(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
 
   iVal5 = 0;
   iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);

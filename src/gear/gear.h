@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-void Gear_Close(void);
-void Gear_Create(int32_t arg1,uint32_t *arg2);
-uint16_t Gear_GetType(void);
-void Gear_Init(void);
-void Gear_LoadParameters(int32_t arg1,uint32_t *arg2);
-void Gear_ParseDef(uint32_t arg1,uint32_t *arg2);
-void Gear_Run(int32_t arg1);
-void Gear_SetMatrix(int32_t arg1,float *arg2);
+uint32_t Gear_Close();
+uint32_t Gear_Create();
+uint16_t Gear_GetType();
+uint32_t Gear_Init();
+uint32_t Gear_LoadParameters();
+uint32_t Gear_ParseDef();
+uint32_t Gear_Run();
+uint32_t Gear_SetMatrix();
 
 #ifdef __cplusplus
 }

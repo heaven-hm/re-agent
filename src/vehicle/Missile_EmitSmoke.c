@@ -3,7 +3,7 @@
  *
  * Name      : Missile_EmitSmoke
  * Module    : vehicle
- * Signature : void Missile_EmitSmoke(int32_t arg1)
+ * Signature : uint32_t Missile_EmitSmoke(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Missile_EmitSmoke(int32_t arg1)
+uint32_t Missile_EmitSmoke(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -24,8 +24,8 @@ void Missile_EmitSmoke(int32_t arg1)
   int32_t iVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
-  double *dPtr9;
+  uint32_t * uPtr8;
+  double * dPtr9;
   long double fVal10;
   long double fVal11;
   int32_t local_50;
@@ -56,7 +56,7 @@ void Missile_EmitSmoke(int32_t arg1)
       for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
         *(uint32_t *)dPtr9 = *uPtr8;
         uPtr8 = uPtr8 + 1;
-        dPtr9 = (double *)((int32_t)dPtr9 + 4);
+        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
       }
     }
     else {
@@ -70,7 +70,7 @@ void Missile_EmitSmoke(int32_t arg1)
         for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
           *(uint32_t *)dPtr9 = *uPtr8;
           uPtr8 = uPtr8 + 1;
-          dPtr9 = (double *)((int32_t)dPtr9 + 4);
+          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
         }
         local_18 = (double)((float)(fVal11 * (long double)*(float *)(arg1 + 0x74) +
                                    (long double)(float)local_48 * (long double)fVal2 +

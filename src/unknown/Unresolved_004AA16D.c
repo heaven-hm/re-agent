@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AA16D
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AA16D(uint8_t arg1,uint32_t arg2,uint8_t arg3)
+ * Signature : uint32_t Unresolved_004AA16D(uint32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AA16D(uint8_t arg1,uint32_t arg2,uint8_t arg3)
+uint32_t Unresolved_004AA16D(uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
   if ((*(uint8_t *)((int32_t)&globalData_00c32320 + arg1 + 1) & arg3) == 0) {
     if (arg2 == 0) {

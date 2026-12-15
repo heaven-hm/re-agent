@@ -3,7 +3,7 @@
  *
  * Name      : AI_SpeedZMS2F
  * Module    : ai
- * Signature : void AI_SpeedZMS2F(int32_t arg1)
+ * Signature : uint32_t AI_SpeedZMS2F(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AI_SpeedZMS2F(int32_t arg1)
+uint32_t AI_SpeedZMS2F(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;

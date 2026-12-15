@@ -3,7 +3,7 @@
  *
  * Name      : Path_GetDir
  * Module    : misc
- * Signature : void Path_GetDir(uint8_t *arg1,int32_t arg2,char *arg3)
+ * Signature : uint32_t Path_GetDir(uint8_t *arg1, int32_t arg2, char *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Path_GetDir(uint8_t *arg1,int32_t arg2,char *arg3)
+uint32_t Path_GetDir(uint8_t *arg1, int32_t arg2, char *arg3)
 {
   char cVal1;
-  char *cPtr2;
+  char * cPtr2;
   int32_t iVal3;
   int32_t iVal4;
 

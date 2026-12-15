@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_FallFlat
  * Module    : ai
- * Signature : void AIAction_FallFlat(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t AIAction_FallFlat(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "ai.h"
 
-void AIAction_FallFlat(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t AIAction_FallFlat(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   char cVal1;
   uint32_t uVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  uint8_t **uPtrPtr5;
+  uint8_t ** uPtrPtr5;
   long double fVal6;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t * stackPtrArr_18 [6];
 
   uVal2 = Graph_GetNode(*(uint32_t *)(globalData_005bda58 + 0x3b6c),
-                        *(uint32_t *)(globalData_005bda58 + 0x3e2c));
+                        *(uint32_t *)(uintptr_t)(int64_t)((globalData_005bda58 + 0x3e2c)));
   uVal3 = AIGraph_GetStairCriteria();
   cVal1 = GraphNode_HasCriteria(uVal2,uVal3);
   if (cVal1 != '\0') {

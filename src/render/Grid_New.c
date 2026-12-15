@@ -3,7 +3,7 @@
  *
  * Name      : Grid_New
  * Module    : render
- * Signature : uint32_t * Grid_New(int32_t arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t * Grid_New(int32_t arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "render.h"
 
-uint32_t * Grid_New(int32_t arg1,int32_t arg2,uint32_t arg3)
+uint32_t * Grid_New(int32_t arg1, int32_t arg2, uint32_t arg3)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
 
   uVal5 = arg1 * arg2;
   uVal4 = uVal5 + 0x13;

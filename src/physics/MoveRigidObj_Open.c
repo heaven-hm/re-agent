@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Open
  * Module    : physics
- * Signature : void MoveRigidObj_Open(void)
+ * Signature : uint32_t MoveRigidObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-void MoveRigidObj_Open(void)
+uint32_t MoveRigidObj_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
@@ -23,8 +23,8 @@ void MoveRigidObj_Open(void)
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
   uint16_t extraOutVar03;
-  uint8_t *uPtr2;
-  uint8_t *uPtr3;
+  uint8_t * uPtr2;
+  uint8_t * uPtr3;
   int32_t iVal4;
   int32_t iVal5;
   uint8_t local_208 [240];

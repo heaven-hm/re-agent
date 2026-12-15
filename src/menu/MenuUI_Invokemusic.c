@@ -3,7 +3,7 @@
  *
  * Name      : MenuUI_Invokemusic
  * Module    : menu
- * Signature : void MenuUI_Invokemusic(int32_t arg1)
+ * Signature : uint32_t MenuUI_Invokemusic(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "menu.h"
 
-void MenuUI_Invokemusic(int32_t arg1)
+uint32_t MenuUI_Invokemusic(int32_t arg1)
 {
-  int32_t *ptrVal1;
-  uint8_t *bPtr2;
+  int32_t * ptrVal1;
+  uint8_t * bPtr2;
   int32_t iVal3;
   uint8_t bVal4;
   uint8_t bVal5;
   char cVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  uint8_t *bPtr9;
-  int32_t *ptrVal10;
+  uint8_t * bPtr9;
+  int32_t * ptrVal10;
   bool bVal11;
   int32_t stackI_4;
 
@@ -35,7 +35,7 @@ void MenuUI_Invokemusic(int32_t arg1)
   if ((*(char *)(arg1 + 0x282c) != '\0') && (*(char *)(arg1 + 0x26bf) != '\0')) {
     MenuManager_PlayMusic(arg1);
   }
-  iVal8 = *(int32_t *)(iVal3 + 0x27e0);
+  iVal8 = *(int32_t *)(uintptr_t)(int64_t)((iVal3 + 0x27e0));
   if (iVal8 != 0) {
     (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal8 + 0x1c) * 4))(iVal8);
   }
@@ -56,7 +56,7 @@ void MenuUI_Invokemusic(int32_t arg1)
     if (((((bVal11) && (*(int32_t *)(iVal3 + 0x38) == globalData_0057baec)) &&
          (*(int32_t *)(iVal3 + 0x30) == globalData_0057bae4)) &&
         ((iVal8 = Keys_GetCount(), iVal8 == 0 && (*(char *)(iVal3 + 0x26c4) == '\0')))) &&
-       (*(int32_t *)(iVal3 + 0x27e8) == 0)) {
+       (*(int32_t *)(uintptr_t)(int64_t)((iVal3 + 0x27e8)) == 0)) {
       if (0xe10 < globalData_0057bae8) {
         MenuManager_Free(iVal3);
         Flow_SetRequest(8);
@@ -82,12 +82,12 @@ void MenuUI_Invokemusic(int32_t arg1)
   if (*(int32_t *)(iVal3 + 0x28) != 9) {
     globalData_0057badc = 0;
   }
-  switch(*(int32_t *)(iVal3 + 0x28)) {
-  case 0:
-  case 1:
+  switch(igi_float_bits(*(int32_t *)(iVal3 + 0x28))) {
+  case 0u:
+  case 1065353216u:
     MenuManager_OpenScreen(iVal3,*(uint32_t *)(iVal3 + 0x20),*(int32_t *)(iVal3 + 0x28) == 0);
     goto label_0041831a;
-  case 2:
+  case 1073741824u:
     MenuManager_ReadInput(iVal3);
     ptrVal10 = (int32_t *)(iVal3 + 0x27dc);
     ptrVal1 = (int32_t *)(iVal3 + 0x27d8);
@@ -111,12 +111,12 @@ switchTable_004181b9_default:
       (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c) * 4))(iVal3);
     }
     break;
-  case 3:
+  case 1077936128u:
     *(uint8_t *)(iVal3 + 0x27cd) = 0;
     *(uint8_t *)(iVal3 + 0x27ce) = 0;
     *bPtr2 = 0;
     goto switchTable_004181b9_default;
-  case 4:
+  case 1082130432u:
     MenuManager_Refresh(iVal3,0);
 label_0041831a:
     *(uint32_t *)(iVal3 + 0xcc) = 0;
@@ -124,8 +124,8 @@ label_0041831a:
     *(uint32_t *)(iVal3 + 200) = 0;
     *(uint32_t *)(iVal3 + 0x28) = 5;
     return;
-  case 5:
-  case 7:
+  case 1084227584u:
+  case 1088421888u:
     if (*(int32_t *)(iVal3 + 0xcc) != 0x10) {
       *(uint32_t *)(iVal3 + 0xcc) =
            (2 - (uint32_t)(*(char *)(iVal3 + 0x26c1) != '\0')) + *(int32_t *)(iVal3 + 0xcc);
@@ -136,8 +136,8 @@ label_0041831a:
       return;
     }
     break;
-  case 6:
-  case 8:
+  case 1086324736u:
+  case 1090519040u:
     if (*(int32_t *)(iVal3 + 0xcc) != 0) {
       *(uint32_t *)(iVal3 + 0xcc) =
            *(int32_t *)(iVal3 + 0xcc) - (2 - (uint32_t)(*(char *)(iVal3 + 0x26c1) != '\0'));
@@ -148,7 +148,7 @@ label_0041831a:
       return;
     }
     break;
-  case 9:
+  case 1091567616u:
     if (((igi_subpiece8((const void *)&(globalData_00c28c62), 1) & 0x80) == 0) || ((igi_subpiece8((const void *)&(globalData_00c28d62), 1) & 0x80) != 0)) {
       bVal11 = false;
     }
@@ -203,7 +203,7 @@ label_0041831a:
       }
     }
     break;
-  case 10:
+  case 1092616192u:
     MenuManager_Free(iVal3);
     Flow_SetRequest(1);
     return;

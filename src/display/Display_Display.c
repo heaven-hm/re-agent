@@ -3,7 +3,7 @@
  *
  * Name      : Display_Display
  * Module    : display
- * Signature : int32_t * Display_Display(uint32_t arg1,uint32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5)
+ * Signature : int32_t * Display_Display(uint32_t arg1, uint32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "display.h"
 
-int32_t * Display_Display(uint32_t arg1,uint32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5)
+int32_t * Display_Display(uint32_t arg1, uint32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5)
 {
   int32_t iVal1;
   HDC hdc;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  int32_t *ptrVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr4;
+  int32_t * ptrVal5;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   bool bVal8;
-  int32_t *piStack_f8;
-  int32_t *piStack_f4;
-  int32_t *piStack_f0;
-  int32_t *piStack_ec;
-  CodePointer *stackCPtr_e8;
-  int32_t *piStack_e4;
-  int32_t *piStack_e0;
-  int32_t *piStack_dc;
+  int32_t * piStack_f8;
+  int32_t * piStack_f4;
+  int32_t * piStack_f0;
+  int32_t * piStack_ec;
+  CodePointer * stackCPtr_e8;
+  int32_t * piStack_e4;
+  int32_t * piStack_e0;
+  int32_t * piStack_dc;
   uint32_t stackU_d8;
   uint8_t stackArr_b2 [2];
   int32_t aiStack_b0 [4];
@@ -47,7 +47,7 @@ int32_t * Display_Display(uint32_t arg1,uint32_t arg2,int32_t arg3,int32_t arg4,
   uint32_t stackArr_40 [8];
   uint32_t stackU_20;
   uint32_t stackU_14;
-  int32_t *piStack_4;
+  int32_t * piStack_4;
 
   if (arg3 == -1) {
     arg3 = *(int32_t *)(arg5 + 4);
@@ -187,7 +187,7 @@ label_004944fd:
   piStack_f4 = (int32_t *)0x49455a;
   ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca110 + 0x18))();
   if (stackArr_50[3] == 0) {
-    piStack_f4 = (int32_t *)string_Couldn_t_find_zbuffer_format_005437e0;
+    piStack_f4 = (int32_t *)(uintptr_t)(int64_t)(string_Couldn_t_find_zbuffer_format_005437e0);
     piStack_f8 = (int32_t *)0x494571;
     Error_Show();
     do {

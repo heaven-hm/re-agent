@@ -3,7 +3,7 @@
  *
  * Name      : TaskTypes_Close
  * Module    : qtask
- * Signature : void TaskTypes_Close(void)
+ * Signature : uint32_t TaskTypes_Close(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void TaskTypes_Close(void)
+uint32_t TaskTypes_Close(void)
 {
   GFXCapsViewer_Close();
   HeightMap_Shutdown();

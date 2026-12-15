@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AAAFC
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AAAFC(uint8_t *arg1,int32_t *arg2,uint32_t arg3,uint32_t arg4)
+ * Signature : uint32_t Unresolved_004AAAFC(uint8_t *arg1, int32_t *arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AAAFC(uint8_t *arg1,int32_t *arg2,uint32_t arg3,uint32_t arg4)
+uint32_t Unresolved_004AAAFC(uint8_t *arg1, int32_t *arg2, uint32_t arg3, uint32_t arg4)
 {
-  uint8_t *bPtr1;
+  uint8_t * bPtr1;
   uint32_t uVal2;
   uint32_t uVal3;
   int32_t iVal4;
   uint8_t bVal5;
   uint32_t uVal6;
   uint32_t local_c;
-  uint8_t *local_8;
+  uint8_t * local_8;
 
   local_c = 0;
   bVal5 = *arg1;

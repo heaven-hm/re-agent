@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_UnwrapAngles
  * Module    : cutscene
- * Signature : void CutScene_UnwrapAngles(int32_t *arg1,int32_t arg2)
+ * Signature : uint32_t CutScene_UnwrapAngles(int32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "cutscene.h"
 
-void CutScene_UnwrapAngles(int32_t *arg1,int32_t arg2)
+uint32_t CutScene_UnwrapAngles(int32_t *arg1, int32_t arg2)
 {
   float fVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   float local_8;
   float local_4;
 
@@ -29,19 +29,19 @@ void CutScene_UnwrapAngles(int32_t *arg1,int32_t arg2)
   if (1 < arg2) {
     arg2 = arg2 + -1;
     ptrVal3 = arg1;
-    arg1 = (int32_t *)*(float *)(iVal2 + 0x3c);
+    arg1 = (int32_t *)(uintptr_t)(int64_t)(*(float *)(iVal2 + 0x3c));
     do {
       ptrVal3 = ptrVal3 + 2;
       iVal2 = *ptrVal3;
       fVal1 = *(float *)(iVal2 + 0x3c);
-      while (3.1415927 < fVal1 - (float)arg1) {
+      while (3.1415927 < fVal1 - igi_pointer_float(arg1)) {
         *(float *)(iVal2 + 0x3c) = *(float *)(iVal2 + 0x3c) - 6.2831855;
         iVal2 = *ptrVal3;
         fVal1 = *(float *)(iVal2 + 0x3c);
       }
       iVal2 = *ptrVal3;
       fVal1 = *(float *)(iVal2 + 0x3c);
-      while (fVal1 - (float)arg1 < -3.1415927) {
+      while (fVal1 - igi_pointer_float(arg1) < -3.1415927) {
         *(float *)(iVal2 + 0x3c) = *(float *)(iVal2 + 0x3c) + 6.2831855;
         iVal2 = *ptrVal3;
         fVal1 = *(float *)(iVal2 + 0x3c);

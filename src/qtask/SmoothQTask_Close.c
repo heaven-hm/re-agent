@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_Close
  * Module    : qtask
- * Signature : void SmoothQTask_Close(void)
+ * Signature : uint32_t SmoothQTask_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void SmoothQTask_Close(void)
+uint32_t SmoothQTask_Close(void)
 {
   uint16_t extraOutVar;
 

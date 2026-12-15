@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ACB72
  * Module    : unknown
- * Signature : void Unresolved_004ACB72(char *arg1,int32_t arg2,int32_t arg3)
+ * Signature : uint32_t Unresolved_004ACB72(char *arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "unknown.h"
 
-void Unresolved_004ACB72(char *arg1,int32_t arg2,int32_t arg3)
+uint32_t Unresolved_004ACB72(char *arg1, int32_t arg2, int32_t arg3)
 {
-  char *_Str;
-  char *cPtr1;
-  char *cPtr2;
+  char * _Str;
+  char * cPtr1;
+  char * cPtr2;
   size_t sVal3;
-  char *cPtr4;
+  char * cPtr4;
   char cVal5;
 
   cPtr1 = arg1;

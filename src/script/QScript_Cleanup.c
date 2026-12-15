@@ -3,7 +3,7 @@
  *
  * Name      : QScript_Cleanup
  * Module    : script
- * Signature : void QScript_Cleanup(uint32_t arg1)
+ * Signature : uint32_t QScript_Cleanup(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void QScript_Cleanup(uint32_t arg1)
+uint32_t QScript_Cleanup(uint32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
   int32_t iVal3;
   int32_t iVal4;

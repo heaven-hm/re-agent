@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawLayers
  * Module    : fx
- * Signature : void BackgroundFX_DrawLayers(uint32_t arg1,float arg2)
+ * Signature : uint32_t BackgroundFX_DrawLayers(uint32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawLayers(uint32_t arg1,float arg2)
+uint32_t BackgroundFX_DrawLayers(uint32_t arg1, double arg2)
 {
   long double fVal1;
   uint8_t local_1c [28];

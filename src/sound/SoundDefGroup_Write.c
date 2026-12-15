@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_Write
  * Module    : sound
- * Signature : void SoundDefGroup_Write(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t SoundDefGroup_Write(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "sound.h"
 
-void SoundDefGroup_Write(uint32_t arg1,uint32_t *arg2)
+uint32_t SoundDefGroup_Write(uint32_t arg1, uint32_t *arg2)
 {
   char cVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   int32_t iVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  char *cPtr8;
-  char *cPtr9;
-  char *cPtr10;
+  uint32_t * uPtr7;
+  char * cPtr8;
+  char * cPtr9;
+  char * cPtr10;
   char acStack_400 [1024];
 
   iVal6 = 0;
@@ -156,7 +156,7 @@ void SoundDefGroup_Write(uint32_t arg1,uint32_t *arg2)
                     (uPtr7,arg2);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       } while (uPtr7 != (uint32_t *)0x0);
     }
   }

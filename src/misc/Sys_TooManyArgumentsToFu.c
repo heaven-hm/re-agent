@@ -3,7 +3,7 @@
  *
  * Name      : Sys_TooManyArgumentsToFu
  * Module    : misc
- * Signature : int32_t * Sys_TooManyArgumentsToFu(int32_t arg1,int32_t arg2)
+ * Signature : int32_t * Sys_TooManyArgumentsToFu(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "misc.h"
 
-int32_t * Sys_TooManyArgumentsToFu(int32_t arg1,int32_t arg2)
+int32_t * Sys_TooManyArgumentsToFu(int32_t arg1, int32_t arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
-  int32_t *ptrVal5;
+  uint32_t * uPtr4;
+  int32_t * ptrVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
-  char *cPtr10;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
+  char * cPtr10;
 
   uPtr1 = (uint32_t *)Mem_Alloc(globalData_00a969c0 * 4,4);
   if ((arg2 != 0) && (*(int32_t *)(arg2 + 0xc) != -1)) {

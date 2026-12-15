@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_Throw
  * Module    : weapon
- * Signature : int32_t Grenade_Throw(uint32_t arg1,int32_t arg2,uint32_t arg3,uint32_t *arg4, uint32_t *arg5,int32_t arg6,int32_t arg7)
+ * Signature : int32_t Grenade_Throw(uint32_t arg1, int32_t arg2, uint32_t arg3, uint32_t *arg4, uint32_t *arg5, int32_t arg6, int32_t arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-int32_t Grenade_Throw(uint32_t arg1,int32_t arg2,uint32_t arg3,uint32_t *arg4, uint32_t *arg5,int32_t arg6,int32_t arg7)
+int32_t Grenade_Throw(uint32_t arg1, int32_t arg2, uint32_t arg3, uint32_t *arg4, uint32_t *arg5, int32_t arg6, int32_t arg7)
 {
   float fVal1;
   char cVal2;
@@ -24,7 +24,7 @@ int32_t Grenade_Throw(uint32_t arg1,int32_t arg2,uint32_t arg3,uint32_t *arg4, u
   uint32_t uVal4;
   int32_t iVal5;
   uint16_t extraOutVar00;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   long double fVal7;
   int32_t local_8;
 

@@ -3,7 +3,7 @@
  *
  * Name      : DrawBandFilter
  * Module    : misc
- * Signature : void DrawBandFilter(int32_t arg1)
+ * Signature : uint32_t DrawBandFilter(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-void DrawBandFilter(int32_t arg1)
+uint32_t DrawBandFilter(int32_t arg1)
 {
   float fVal1;
   uint8_t uVal2;
   int32_t iVal3;
-  float **fPtrPtr4;
-  float *fPtr5;
+  float ** fPtrPtr4;
+  float * fPtr5;
   uint32_t uVal6;
   int32_t iVal7;
-  float *fPtr8;
+  float * fPtr8;
   uint32_t stackU_398;
-  int32_t *piStack_394;
-  float *stackFPtr_390;
+  int32_t * piStack_394;
+  float * stackFPtr_390;
   int32_t stackI_38c;
   uint32_t stackU_388;
-  int32_t *piStack_384;
+  int32_t * piStack_384;
   uint32_t stackU_380;
   float stackF_37c;
-  int32_t *piStack_378;
+  int32_t * piStack_378;
   uint32_t stackU_374;
-  float *stackFPtr_370;
+  float * stackFPtr_370;
   uint64_t stackU_36c;
-  float *stackFPtr_364;
+  float * stackFPtr_364;
   int32_t stackI_360;
   uint32_t stackU_35c;
-  float *stackFPtr_358;
+  float * stackFPtr_358;
   uint32_t stackU_354;
   uint64_t stackU_350;
   uint32_t stackU_348;
@@ -48,64 +48,64 @@ void DrawBandFilter(int32_t arg1)
   float stackF_33c;
   uint32_t stackU_338;
   uint32_t stackU_334;
-  float *stackFPtr_330;
+  float * stackFPtr_330;
   float afStack_32c [3];
-  float *stackFPtr_320;
+  float * stackFPtr_320;
   uint32_t stackU_31c;
   uint32_t stackU_318;
   uint32_t stackU_314;
-  float *stackFPtr_310;
+  float * stackFPtr_310;
   uint32_t stackU_30c;
   uint32_t stackU_308;
   uint32_t stackU_304;
-  float *stackFPtr_300;
+  float * stackFPtr_300;
   uint32_t stackU_2fc;
   uint32_t stackU_2f8;
   uint32_t stackU_2f4;
-  float *apfStack_2f0 [5];
+  float * apfStack_2f0 [5];
   uint32_t stackU_2dc;
   float afStack_2d8 [2];
-  float *apfStack_2d0 [5];
+  float * apfStack_2d0 [5];
   uint32_t stackU_2bc;
   uint32_t stackU_2b8;
   uint32_t stackU_2b4;
-  float *stackFPtr_2b0;
+  float * stackFPtr_2b0;
   uint32_t stackU_2ac;
   uint32_t stackU_2a8;
   uint32_t stackU_2a4;
-  float *stackFPtr_2a0;
+  float * stackFPtr_2a0;
   uint32_t stackU_29c;
   uint32_t stackU_298;
-  float *stackFPtr_294;
+  float * stackFPtr_294;
   uint32_t stackU_290;
   uint32_t stackU_28c;
-  float *stackFPtr_288;
+  float * stackFPtr_288;
   uint32_t stackU_284;
   uint32_t stackU_280;
-  float *stackFPtr_27c;
+  float * stackFPtr_27c;
   uint32_t stackU_278;
   uint32_t stackU_274;
-  float *stackFPtr_270;
+  float * stackFPtr_270;
   uint32_t stackU_26c;
   uint32_t stackU_268;
-  float *stackFPtr_264;
+  float * stackFPtr_264;
   uint32_t stackU_260;
   uint32_t stackU_25c;
-  float *stackFPtr_258;
+  float * stackFPtr_258;
   uint32_t stackU_254;
   uint32_t stackU_250;
-  float *stackFPtr_24c;
+  float * stackFPtr_24c;
   uint32_t stackU_248;
   uint32_t stackU_244;
-  float *stackFPtr_240;
+  float * stackFPtr_240;
   uint32_t stackU_23c;
   uint32_t stackU_238;
-  float *stackFPtr_234;
+  float * stackFPtr_234;
   uint32_t stackU_230;
   uint32_t stackU_22c;
-  float *stackFPtr_228;
+  float * stackFPtr_228;
   uint32_t stackU_224;
-  uint8_t *stackUPtr_220;
+  uint8_t * stackUPtr_220;
   uint8_t stackArr_1d0 [464];
 
   if (*(float *)(arg1 + 0x28) != 0.0) {
@@ -225,13 +225,13 @@ void DrawBandFilter(int32_t arg1)
     stackU_334 = 1;
     stackU_338 = 1;
     stackF_33c = 1.4013e-45;
-    igi_subpiece32((const void *)&(stackU_344), 0) = 6.817104e-39;
-    igi_subpiece32((const void *)&(stackU_344), 4) = globalData_005ca114;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_344))){(const void *)&(stackU_344)}), 0, 6.817104e-39);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_344))){(const void *)&(stackU_344)}), 4, globalData_005ca114);
     (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x94))();
     stackU_344 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_344), 4)) << 32) | ((uint64_t)(1) & 0xFFFFFFFFULL)));
     stackU_348 = 3.78351e-44;
-    igi_subpiece32((const void *)&(stackU_350), 0) = 0x4a3b5f;
-    igi_subpiece32((const void *)&(stackU_350), 4) = globalData_005ca114;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_350))){(const void *)&(stackU_350)}), 0, 0x4a3b5f);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_350))){(const void *)&(stackU_350)}), 4, globalData_005ca114);
     (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
     stackU_350 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_350), 4)) << 32) | ((uint64_t)(9) & 0xFFFFFFFFULL)));
     stackU_354 = 0x13;
@@ -244,29 +244,29 @@ void DrawBandFilter(int32_t arg1)
     stackU_36c = ((uint64_t)(((uint64_t)(0x4a3b7d) << 32) | ((uint64_t)((int32_t)stackU_36c) & 0xFFFFFFFFULL)));
     (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
     stackF_33c = _globalData_00bcabc4 * 0.05;
-    igi_subpiece32((const void *)&(stackU_350), 0) = (int32_t)(int64_t)ROUND(globalData_00bcabbc);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_350))){(const void *)&(stackU_350)}), 0, (int32_t)(int64_t)ROUND(globalData_00bcabbc));
     afStack_2d8[0] = (float)(int32_t)stackU_350;
-    igi_subpiece32((const void *)&(stackU_350), 4) = (float *)((uint64_t)(int64_t)ROUND(globalData_00bcabbc) >> 0x20);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_350))){(const void *)&(stackU_350)}), 4, (float *)(uintptr_t)(int64_t)(((uint64_t)(int64_t)ROUND(globalData_00bcabbc) >> 0x20)));
     stackU_350 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_350), 4)) << 32) | ((uint64_t)(afStack_2d8[0]) & 0xFFFFFFFFULL)));
     afStack_2d8[1] = afStack_2d8[0];
     if (45.0 < (double)*(int32_t *)(arg1 + 0x50)) {
       afStack_2d8[1] = stackF_33c * 0.5 + afStack_2d8[0];
     }
-    fPtr8 = (float *)(afStack_2d8[1] + stackF_33c);
-    igi_subpiece32((const void *)&(stackU_344), 0) = (float)(int64_t)ROUND(_globalData_00bcabc4);
+    fPtr8 = (float *)(uintptr_t)(int64_t)((afStack_2d8[1] + stackF_33c));
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_344))){(const void *)&(stackU_344)}), 0, (float)(int64_t)ROUND(_globalData_00bcabc4));
     uVal6 = 2;
-    igi_subpiece32((const void *)&(stackU_344), 4) = (float *)((uint64_t)(int64_t)ROUND(_globalData_00bcabc4) >> 0x20);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_344))){(const void *)&(stackU_344)}), 4, (float *)(uintptr_t)(int64_t)(((uint64_t)(int64_t)ROUND(_globalData_00bcabc4) >> 0x20)));
     stackU_338 = 2;
     fVal1 = (float)(int32_t)(float)stackU_344 + afStack_2d8[0];
     stackU_344 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_344), 4)) << 32) | ((uint64_t)(fVal1) & 0xFFFFFFFFULL)));
-    if ((float)fPtr8 < fVal1) {
+    if (igi_pointer_float(fPtr8) < fVal1) {
       fPtrPtr4 = apfStack_2d0;
       do {
         *fPtrPtr4 = fPtr8;
-        fPtr8 = (float *)((float)fPtr8 + stackF_33c);
+        fPtr8 = (float *)(uintptr_t)(int64_t)((igi_pointer_float(fPtr8) + stackF_33c));
         uVal6 = uVal6 + 1;
         fPtrPtr4 = fPtrPtr4 + 1;
-      } while ((float)fPtr8 < fVal1);
+      } while (igi_pointer_float(fPtr8) < fVal1);
       stackU_338 = uVal6;
     }
     uVal6 = stackU_338;
@@ -274,8 +274,8 @@ void DrawBandFilter(int32_t arg1)
     stackU_36c = ((uint64_t)(((uint64_t)(0x4a3c39) << 32) | ((uint64_t)((int32_t)stackU_36c) & 0xFFFFFFFFULL)));
     uVal2 = Mem_GetMode();
     stackU_348 = (float)((uint32_t)(((uint64_t)(uVal2) << 24) | ((uint64_t)((uint32_t)stackU_348) & 0xFFFFFFULL)));
-    igi_subpiece32((const void *)&(stackU_36c), 0) = 0x4a3c43;
-    igi_subpiece32((const void *)&(stackU_36c), 4) = arg1;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_36c))){(const void *)&(stackU_36c)}), 0, 0x4a3c43);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_36c))){(const void *)&(stackU_36c)}), 4, arg1);
     BandFilter_FillStripes();
     stackU_36c = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_36c), 4)) << 32) | ((uint64_t)(arg1) & 0xFFFFFFFFULL)));
     stackFPtr_370 = (float *)0x4a3c49;
@@ -325,44 +325,44 @@ void DrawBandFilter(int32_t arg1)
     if ((iVal3 == 0) && (stackFPtr_370 != (float *)0x0)) {
       iVal7 = 0;
       if (1 < (int32_t)uVal6) {
-        fVal1 = (float)stackFPtr_358 * 0.0625;
+        fVal1 = igi_pointer_float(stackFPtr_358) * 0.0625;
         uVal6 = uVal6 >> 1;
         iVal7 = uVal6 * 6;
         fPtrPtr4 = apfStack_2f0;
         do {
           *stackFPtr_370 = (float)(int32_t)(int64_t)ROUND(globalData_00bcabb8);
-          stackFPtr_370[1] = (float)*fPtrPtr4;
+          stackFPtr_370[1] = igi_pointer_float(*fPtrPtr4);
           stackFPtr_370[2] = stackU_348;
           stackFPtr_370[3] = (float)stackU_344;
           stackFPtr_370[5] = 0.0;
           stackFPtr_370[6] = 0.0;
           stackFPtr_370[7] = (float)(int32_t)(int64_t)ROUND(globalData_00bcabb8) + _globalData_00bcabc0;
-          stackFPtr_370[8] = (float)*fPtrPtr4;
+          stackFPtr_370[8] = igi_pointer_float(*fPtrPtr4);
           stackFPtr_370[9] = stackU_348;
           stackFPtr_370[10] = (float)stackU_344;
           stackFPtr_370[0xc] = _globalData_00bcabc0 * 0.0625;
           stackFPtr_370[0xd] = 0.0;
           stackFPtr_370[0xe] = (float)(int32_t)(int64_t)ROUND(globalData_00bcabb8) + _globalData_00bcabc0;
-          stackFPtr_370[0xf] = (float)fPtrPtr4[1];
+          stackFPtr_370[0xf] = igi_pointer_float(fPtrPtr4[1]);
           stackFPtr_370[0x10] = stackU_348;
           stackFPtr_370[0x11] = (float)stackU_344;
           stackFPtr_370[0x13] = _globalData_00bcabc0 * 0.0625;
           stackFPtr_370[0x14] = fVal1;
           stackFPtr_370[0x15] = (float)(int32_t)(int64_t)ROUND(globalData_00bcabb8);
-          stackFPtr_370[0x16] = (float)fPtrPtr4[1];
+          stackFPtr_370[0x16] = igi_pointer_float(fPtrPtr4[1]);
           stackFPtr_370[0x17] = stackU_348;
           stackFPtr_370[0x18] = (float)stackU_344;
           stackFPtr_370[0x1a] = 0.0;
           stackFPtr_370[0x1b] = fVal1;
           stackFPtr_370[0x1c] = (float)(int32_t)(int64_t)ROUND(globalData_00bcabb8) + _globalData_00bcabc0;
-          stackFPtr_370[0x1d] = (float)fPtrPtr4[1];
+          stackFPtr_370[0x1d] = igi_pointer_float(fPtrPtr4[1]);
           stackFPtr_370[0x1e] = stackU_348;
           stackFPtr_370[0x1f] = (float)stackU_344;
           stackFPtr_370[0x21] = _globalData_00bcabc0 * 0.0625;
           stackFPtr_370[0x22] = fVal1;
           stackU_36c = (int64_t)ROUND(globalData_00bcabb8);
           stackFPtr_370[0x23] = (float)(int32_t)stackU_36c;
-          stackFPtr_370[0x24] = (float)*fPtrPtr4;
+          stackFPtr_370[0x24] = igi_pointer_float(*fPtrPtr4);
           stackFPtr_370[0x25] = stackU_348;
           stackFPtr_370[0x26] = (float)stackU_344;
           stackFPtr_370[0x28] = 0.0;
@@ -410,7 +410,7 @@ void DrawBandFilter(int32_t arg1)
       if ((iVal3 == 0) && (fPtr8 != (float *)0x0)) {
         iVal3 = 0;
         if (0 < (int32_t)uVal6) {
-          fVal1 = (float)stackFPtr_390 * 0.0625;
+          fVal1 = igi_pointer_float(stackFPtr_390) * 0.0625;
           uVal6 = uVal6 + 1 >> 1;
           iVal3 = uVal6 * 6;
           fPtr5 = afStack_32c;

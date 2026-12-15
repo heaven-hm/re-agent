@@ -3,7 +3,7 @@
  *
  * Name      : Gear_Close
  * Module    : gear
- * Signature : void Gear_Close(void)
+ * Signature : uint32_t Gear_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "gear.h"
 
-void Gear_Close(void)
+uint32_t Gear_Close(void)
 {
   TaskType_Free(globalData_0057bd64);
   return;

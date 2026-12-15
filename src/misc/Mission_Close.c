@@ -3,7 +3,7 @@
  *
  * Name      : Mission_Close
  * Module    : misc
- * Signature : void Mission_Close(void)
+ * Signature : uint32_t Mission_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Mission_Close(void)
+uint32_t Mission_Close(void)
 {
   globalData_005c89fc = 0;
   return;

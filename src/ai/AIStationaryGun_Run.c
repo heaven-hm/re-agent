@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Run
  * Module    : ai
- * Signature : void AIStationaryGun_Run(int32_t arg1)
+ * Signature : uint32_t AIStationaryGun_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_Run(int32_t arg1)
+uint32_t AIStationaryGun_Run(int32_t arg1)
 {
   float fVal1;
   float fVal2;
   uint32_t uVal3;
-  int32_t *ptrVal4;
-  double *dPtr5;
+  int32_t * ptrVal4;
+  double * dPtr5;
   int32_t iVal6;
   char cVal7;
-  float *fPtr8;
-  int32_t *ptrVal9;
-  float *fPtr10;
-  int32_t *ptrVal11;
-  double *dPtr12;
+  float * fPtr8;
+  int32_t * ptrVal9;
+  float * fPtr10;
+  int32_t * ptrVal11;
+  double * dPtr12;
   long double fVal13;
   int32_t aiStack_90 [5];
-  uint32_t *stackUPtr_7c;
+  uint32_t * stackUPtr_7c;
   float stackF_68;
   float stackF_64;
   int32_t stackI_60;
@@ -105,14 +105,14 @@ label_0046f427:
     dPtr12 = &stackD_58;
     for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
       *(uint32_t *)dPtr12 = *(uint32_t *)dPtr5;
-      dPtr5 = (double *)((int32_t)dPtr5 + 4);
-      dPtr12 = (double *)((int32_t)dPtr12 + 4);
+      dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
+      dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
     }
     dPtr5 = &stackD_40;
     ptrVal11 = aiStack_90;
     for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
       *ptrVal11 = *(uint32_t *)dPtr5;
-      dPtr5 = (double *)((int32_t)dPtr5 + 4);
+      dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
       ptrVal11 = ptrVal11 + 1;
     }
     fVal13 = (long double)Vec3d_YawAngle();
@@ -123,8 +123,8 @@ label_0046f427:
     dPtr12 = &stackD_40;
     for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
       *(uint32_t *)dPtr12 = *(uint32_t *)dPtr5;
-      dPtr5 = (double *)((int32_t)dPtr5 + 4);
-      dPtr12 = (double *)((int32_t)dPtr12 + 4);
+      dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
+      dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
     }
     stackD_30 = 0.0;
     Vec3d_Normalize(&stackD_40);
@@ -152,11 +152,11 @@ label_0046f5bb:
   *(char *)(arg1 + 0x1d8) = cVal7;
   if (*(int32_t *)(arg1 + 0x1d4) == 0) {
     *(float *)(arg1 + 0x1dc) = stackF_64;
-    *(float *)(arg1 + 0x1e0) = stackF_68;
+    *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e0)) = stackF_68;
   }
   else {
     stackF_64 = *(float *)(arg1 + 0x1dc);
-    stackF_68 = *(float *)(arg1 + 0x1e0);
+    stackF_68 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e0));
     *(int32_t *)(arg1 + 0x1d4) = *(int32_t *)(arg1 + 0x1d4) + -1;
   }
   iVal6 = *(int32_t *)(arg1 + 0x1b8);
@@ -227,8 +227,8 @@ label_0046f5bb:
     stackUPtr_7c = (uint32_t *)iVal6;
     AIStationaryGun_Fire();
     if (iVal6 != 0) {
-      *(float *)(arg1 + 0x1e4) =
-           *(float *)(*(int32_t *)(arg1 + 0x1b8) + 0x58) + *(float *)(arg1 + 0x1e4);
+      *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) =
+           *(float *)(*(int32_t *)(arg1 + 0x1b8) + 0x58) + *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4));
     }
   }
   iVal6 = *(int32_t *)(arg1 + 0x1b8);

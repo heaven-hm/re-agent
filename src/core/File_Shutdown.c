@@ -3,7 +3,7 @@
  *
  * Name      : File_Shutdown
  * Module    : core
- * Signature : void File_Shutdown(void)
+ * Signature : uint32_t File_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-void File_Shutdown(void)
+uint32_t File_Shutdown(void)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
 
   uPtr3 = (uint32_t *)*globalData_00943970;
   uPtr2 = globalData_00943970;

@@ -17,15 +17,15 @@
 
 int32_t * Unresolved_004AB891(uint32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
-  uint8_t **uPtrPtr3;
-  int32_t *ptrVal4;
-  int32_t *ptrVal5;
-  uint8_t *uPtr6;
-  uint8_t **uPtrPtr7;
-  int32_t *ptrVal8;
-  uint8_t **uPtrPtr9;
+  uint8_t ** uPtrPtr3;
+  int32_t * ptrVal4;
+  int32_t * ptrVal5;
+  uint8_t * uPtr6;
+  uint8_t ** uPtrPtr7;
+  int32_t * ptrVal8;
+  uint8_t ** uPtrPtr9;
   int32_t local_8;
 
   ptrVal8 = (int32_t *)globalPointer_LOOP_005466d0;

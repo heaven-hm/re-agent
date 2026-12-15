@@ -3,7 +3,7 @@
  *
  * Name      : Script_Error
  * Module    : script
- * Signature : void Script_Error(uint32_t arg1,uint8_t arg2)
+ * Signature : uint32_t Script_Error(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void Script_Error(uint32_t arg1,uint8_t arg2)
+uint32_t Script_Error(uint32_t arg1, uint32_t arg2)
 {
   uint8_t local_400 [1024];
 

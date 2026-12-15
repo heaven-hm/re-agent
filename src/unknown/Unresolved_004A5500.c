@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5500
  * Module    : unknown
- * Signature : char * Unresolved_004A5500(char *_Dest,char *_Source,size_t _Count)
+ * Signature : char * Unresolved_004A5500(char *_Dest, char *_Source, size_t _Count)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "unknown.h"
 
-char * Unresolved_004A5500(char *_Dest,char *_Source,size_t _Count)
+char * Unresolved_004A5500(char *_Dest, char *_Source, size_t _Count)
 {
   uint32_t uVal1;
   uint32_t uVal2;
   char cVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
 
   if (_Count == 0) {
     return _Dest;

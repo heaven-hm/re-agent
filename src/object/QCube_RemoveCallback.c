@@ -3,7 +3,7 @@
  *
  * Name      : QCube_RemoveCallback
  * Module    : object
- * Signature : void QCube_RemoveCallback(int32_t arg1)
+ * Signature : uint32_t QCube_RemoveCallback(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void QCube_RemoveCallback(int32_t arg1)
+uint32_t QCube_RemoveCallback(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
 
   uPtr1 = (uint32_t *)0x0;
   uPtr2 = globalData_00a538e4;

@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_Strip
  * Module    : core
- * Signature : void D3DQVertex_Strip(int32_t *arg1)
+ * Signature : uint32_t D3DQVertex_Strip(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "core.h"
 
-void D3DQVertex_Strip(int32_t *arg1)
+uint32_t D3DQVertex_Strip(int32_t *arg1)
 {
-  float *fPtr1;
-  float *fPtr2;
+  float * fPtr1;
+  float * fPtr2;
   float fVal3;
   float fVal4;
   uint8_t bVal5;
   int32_t iVal6;
-  float *fPtr7;
+  float * fPtr7;
 
   bVal5 = 0;
   iVal6 = arg1[3];

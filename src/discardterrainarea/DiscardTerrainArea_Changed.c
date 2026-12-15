@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_Changed
  * Module    : discardterrainarea
- * Signature : void DiscardTerrainArea_Changed(int32_t arg1)
+ * Signature : uint32_t DiscardTerrainArea_Changed(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "discardterrainarea.h"
 
-void DiscardTerrainArea_Changed(int32_t arg1)
+uint32_t DiscardTerrainArea_Changed(int32_t arg1)
 {
   int32_t iVal1;
   char cVal2;
@@ -29,8 +29,8 @@ void DiscardTerrainArea_Changed(int32_t arg1)
   int32_t iVal10;
   int32_t iVal11;
   int32_t iVal12;
-  uint32_t *uPtr13;
-  double *dPtr14;
+  uint32_t * uPtr13;
+  double * dPtr14;
   uint32_t stackU_50;
   double stackD_48;
   double stackD_40;
@@ -48,7 +48,7 @@ void DiscardTerrainArea_Changed(int32_t arg1)
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr14 = *uPtr13;
     uPtr13 = uPtr13 + 1;
-    dPtr14 = (double *)((int32_t)dPtr14 + 4);
+    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
   }
   iVal12 = iVal11 * 2;
   uVal9 = iVal11 * -2;
@@ -77,7 +77,7 @@ void DiscardTerrainArea_Changed(int32_t arg1)
   uPtr13 = (uint32_t *)(arg1 + 0x38);
   for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
     *uPtr13 = *(uint32_t *)dPtr14;
-    dPtr14 = (double *)((int32_t)dPtr14 + 4);
+    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
     uPtr13 = uPtr13 + 1;
   }
   stackD_18 = (dVal6 + dVal7) - (double)iVal8;
@@ -87,7 +87,7 @@ void DiscardTerrainArea_Changed(int32_t arg1)
   uPtr13 = (uint32_t *)(arg1 + 0x50);
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *uPtr13 = *(uint32_t *)dPtr14;
-    dPtr14 = (double *)((int32_t)dPtr14 + 4);
+    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
     uPtr13 = uPtr13 + 1;
   }
   if (cVal2 != '\0') {

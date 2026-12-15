@@ -3,7 +3,7 @@
  *
  * Name      : SoundInst_Request
  * Module    : sound
- * Signature : void SoundInst_Request(int32_t arg1,uint32_t arg2,int32_t arg3,uint32_t arg4,float *arg5)
+ * Signature : uint32_t SoundInst_Request(int32_t arg1, uint32_t arg2, int32_t arg3, uint32_t arg4, float *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "sound.h"
 
-void SoundInst_Request(int32_t arg1,uint32_t arg2,int32_t arg3,uint32_t arg4,float *arg5)
+uint32_t SoundInst_Request(int32_t arg1, uint32_t arg2, int32_t arg3, uint32_t arg4, float *arg5)
 {
-  float *fPtr1;
+  float * fPtr1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
-  float *fPtr5;
+  float * fPtr5;
 
   iVal3 = globalData_00a5e5ec;
   iVal4 = 0;
@@ -30,7 +30,7 @@ void SoundInst_Request(int32_t arg1,uint32_t arg2,int32_t arg3,uint32_t arg4,flo
     if (iVal2 == 0) {
 label_004e6ddd:
       if (globalData_00a5e5ec != 0) {
-        fPtr1 = (float *)(globalData_00a5e5ec + 0x20);
+        fPtr1 = (float *)(uintptr_t)(int64_t)((globalData_00a5e5ec + 0x20));
         if (arg5 == (float *)0x0) {
           SoundParams_Init(fPtr1);
         }

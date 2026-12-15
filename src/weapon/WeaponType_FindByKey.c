@@ -20,10 +20,10 @@ int32_t WeaponType_FindByKey(uint8_t *arg1)
   uint8_t bVal1;
   int32_t iVal2;
   int32_t iVal3;
-  uint8_t *bPtr4;
+  uint8_t * bPtr4;
   int32_t iVal5;
   int32_t iVal6;
-  uint8_t *bPtr7;
+  uint8_t * bPtr7;
   bool bVal8;
 
   iVal2 = WeaponType_GetCount();

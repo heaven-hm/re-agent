@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_NewEvent
  * Module    : human
- * Signature : int32_t * HumanAI_NewEvent(int32_t arg1,int32_t *arg2)
+ * Signature : int32_t * HumanAI_NewEvent(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-int32_t * HumanAI_NewEvent(int32_t arg1,int32_t *arg2)
+int32_t * HumanAI_NewEvent(int32_t arg1, int32_t *arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal3;
+  int32_t * ptrVal4;
 
   ptrVal1 = *(int32_t **)(arg1 + 0x810);
   if ((*ptrVal1 == 0) || (ptrVal1 == (int32_t *)0x0)) {
@@ -54,6 +54,6 @@ int32_t * HumanAI_NewEvent(int32_t arg1,int32_t *arg2)
     iVal2 = TaskRef_Add(arg2[5]);
     ptrVal1[10] = iVal2;
   }
-  *(int32_t *)(arg1 + 0x8e0) = *(int32_t *)(arg1 + 0x8e0) + 1;
+  *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x8e0)) = *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x8e0)) + 1;
   return ptrVal1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LineHit
  * Module    : physics
- * Signature : uint32_t Coll_LineHit(uint32_t arg1,uint32_t *arg2,uint32_t arg3,double *arg4,double *arg5, uint32_t arg6,int32_t arg7,int32_t arg8,int32_t arg9,float arg10,float arg11, float arg12,int32_t arg13,uint32_t *arg14,int32_t *arg15,int32_t arg16,float arg17, double *arg18,float arg19,int32_t arg20,uint32_t arg21,double arg22, double arg23,double arg24,int32_t arg25,int32_t arg26,int32_t arg27,uint32_t arg28, int32_t arg29,int32_t arg30,int32_t arg31,int32_t arg32,int32_t arg33,uint32_t arg34, uint32_t arg35,int32_t arg36,uint32_t arg37,int32_t arg38,int32_t arg39,int32_t arg40, int32_t arg41,uint32_t arg42,uint32_t arg43,double arg44,double arg45, double arg46,double arg47,double arg48,double arg49,uint32_t arg50, uint32_t arg51,uint32_t arg52,double arg53,uint32_t arg54, uint32_t arg55,double arg56,double arg57,double arg58)
+ * Signature : uint32_t Coll_LineHit(uint32_t arg1, uint32_t *arg2, uint32_t arg3, double *arg4, double *arg5, uint32_t arg6, int32_t arg7, int32_t arg8, int32_t arg9, double arg10, double arg11, double arg12, int32_t arg13, uint32_t *arg14, int32_t *arg15, int32_t arg16, double arg17, double *arg18, double arg19, int32_t arg20, uint32_t arg21, double arg22, double arg23, double arg24, int32_t arg25, int32_t arg26, int32_t arg27, uint32_t arg28, int32_t arg29, int32_t arg30, int32_t arg31, int32_t arg32, int32_t arg33, uint32_t arg34, uint32_t arg35, int32_t arg36, uint32_t arg37, int32_t arg38, int32_t arg39, int32_t arg40, int32_t arg41, uint32_t arg42, uint32_t arg43, double arg44, double arg45, double arg46, double arg47, double arg48, double arg49, uint32_t arg50, uint32_t arg51, uint32_t arg52, double arg53, uint32_t arg54, uint32_t arg55, double arg56, double arg57, double arg58)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "physics.h"
 
-uint32_t Coll_LineHit(uint32_t arg1,uint32_t *arg2,uint32_t arg3,double *arg4,double *arg5, uint32_t arg6,int32_t arg7,int32_t arg8,int32_t arg9,float arg10,float arg11, float arg12,int32_t arg13,uint32_t *arg14,int32_t *arg15,int32_t arg16,float arg17, double *arg18,float arg19,int32_t arg20,uint32_t arg21,double arg22, double arg23,double arg24,int32_t arg25,int32_t arg26,int32_t arg27,uint32_t arg28, int32_t arg29,int32_t arg30,int32_t arg31,int32_t arg32,int32_t arg33,uint32_t arg34, uint32_t arg35,int32_t arg36,uint32_t arg37,int32_t arg38,int32_t arg39,int32_t arg40, int32_t arg41,uint32_t arg42,uint32_t arg43,double arg44,double arg45, double arg46,double arg47,double arg48,double arg49,uint32_t arg50, uint32_t arg51,uint32_t arg52,double arg53,uint32_t arg54, uint32_t arg55,double arg56,double arg57,double arg58)
+uint32_t Coll_LineHit(uint32_t arg1, uint32_t *arg2, uint32_t arg3, double *arg4, double *arg5, uint32_t arg6, int32_t arg7, int32_t arg8, int32_t arg9, double arg10, double arg11, double arg12, int32_t arg13, uint32_t *arg14, int32_t *arg15, int32_t arg16, double arg17, double *arg18, double arg19, int32_t arg20, uint32_t arg21, double arg22, double arg23, double arg24, int32_t arg25, int32_t arg26, int32_t arg27, uint32_t arg28, int32_t arg29, int32_t arg30, int32_t arg31, int32_t arg32, int32_t arg33, uint32_t arg34, uint32_t arg35, int32_t arg36, uint32_t arg37, int32_t arg38, int32_t arg39, int32_t arg40, int32_t arg41, uint32_t arg42, uint32_t arg43, double arg44, double arg45, double arg46, double arg47, double arg48, double arg49, uint32_t arg50, uint32_t arg51, uint32_t arg52, double arg53, uint32_t arg54, uint32_t arg55, double arg56, double arg57, double arg58)
 {
+  uint32_t register0x00000010;
   float fVal1;
   double dVal2;
   uint8_t bVal3;
@@ -26,16 +27,16 @@ uint32_t Coll_LineHit(uint32_t arg1,uint32_t *arg2,uint32_t arg3,double *arg4,do
   uint32_t uVal7;
   uint32_t uVal8;
   int32_t iVal9;
-  uint32_t *uPtr10;
+  uint32_t * uPtr10;
   uint32_t uVal11;
   uint32_t uVal12;
   int32_t iVal13;
   int32_t iVal14;
   uint32_t uVal15;
-  uint32_t *uPtr16;
-  uint32_t *uPtr17;
-  uint32_t *uPtr18;
-  uint32_t *uPtr19;
+  uint32_t * uPtr16;
+  uint32_t * uPtr17;
+  uint32_t * uPtr18;
+  uint32_t * uPtr19;
   long double fVal20;
   float fVal21;
   double inStack00000130;
@@ -231,8 +232,8 @@ label_004cca63:
                 ((((int32_t)(uVal15 - uVal12) <= arg26 &&
                   (arg33 <= (int32_t)(uVal11 + 0x4001 + uVal12))) &&
                  ((int32_t)((uVal11 - uVal12) + -0x4001) <= arg27)))))) {
-              arg18 = (double *)(float)uVal12;
-              arg19 = (float)arg18 + 16385.0;
+              arg18 = (double *)(uintptr_t)(int64_t)((float)uVal12);
+              arg19 = igi_pointer_float(arg18) + 16385.0;
               iVal9 = inStack00000158 - *(int32_t *)(arg16 + 0xde0);
               iVal13 = uVal15 - *(int32_t *)(arg16 + 0xde4);
               arg22 = (double)iVal9;
@@ -241,11 +242,11 @@ label_004cca63:
               arg23 = (double)iVal13;
               stackF_8 = 0.0;
               arg24 = (double)iVal14;
-              arg47 = (double)((float)iVal9 - (float)arg18);
-              arg48 = (double)((float)iVal13 - (float)arg18);
+              arg47 = (double)((float)iVal9 - igi_pointer_float(arg18));
+              arg48 = (double)((float)iVal13 - igi_pointer_float(arg18));
               arg49 = (double)((float)iVal14 - arg19);
-              arg44 = (double)((float)arg18 + (float)iVal9);
-              arg45 = (double)((float)arg18 + (float)iVal13);
+              arg44 = (double)(igi_pointer_float(arg18) + (float)iVal9);
+              arg45 = (double)(igi_pointer_float(arg18) + (float)iVal13);
               arg46 = (double)(arg19 + (float)iVal14);
               do {
                 if (*arg15 == 0) {
@@ -333,7 +334,7 @@ label_004cd160:
             uPtr10 = arg2;
           }
 label_004cd129:
-          arg4 = (double *)((int32_t)arg4 + -1);
+          arg4 = (double *)(uintptr_t)(int64_t)(((int32_t)arg4 + -1));
           arg14 = arg14 + 1;
         } while (arg4 != (double *)0x0);
       }

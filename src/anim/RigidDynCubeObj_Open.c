@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_Open
  * Module    : anim
- * Signature : void RigidDynCubeObj_Open(void)
+ * Signature : uint32_t RigidDynCubeObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_Open(void)
+uint32_t RigidDynCubeObj_Open(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
@@ -31,10 +31,10 @@ void RigidDynCubeObj_Open(void)
   uint16_t extraOutVar09;
 
   globalData_00547f42 = TaskType_New(string_RigidDynCubeObj_00547f6c,0xf0,globalData_0054875c,0,0);
-  igi_subpiece8((const void *)&(globalData_00547f3c), 0) = QTask_UnableToAllocateEven(0);
-  igi_subpiece8((const void *)&(globalData_00547f3c), 1) = QTask_UnableToAllocateEven(0);
-  igi_subpiece8((const void *)&(globalData_00547f3c), 2) = QTask_UnableToAllocateEven(0);
-  igi_subpiece8((const void *)&(globalData_00547f3c), 3) = QTask_UnableToAllocateEven(0);
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_00547f3c))){(const void *)&(globalData_00547f3c)}), 0, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_00547f3c))){(const void *)&(globalData_00547f3c)}), 1, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_00547f3c))){(const void *)&(globalData_00547f3c)}), 2, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_00547f3c))){(const void *)&(globalData_00547f3c)}), 3, QTask_UnableToAllocateEven(0));
   globalData_00547f40 = QTask_UnableToAllocateEven(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL))),4,RigidDynCubeObj_LoadParameters)
   ;

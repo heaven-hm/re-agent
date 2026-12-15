@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Control
  * Module    : anim
- * Signature : void AnimCam_Control(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t AnimCam_Control(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimCam_Control(int32_t arg1,int32_t *arg2)
+uint32_t AnimCam_Control(int32_t arg1, int32_t *arg2)
 {
   uint32_t stackU_8;
 
@@ -24,29 +24,29 @@ void AnimCam_Control(int32_t arg1,int32_t *arg2)
     *(uint8_t *)(arg1 + 0xd4) = 1;
   }
   stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)arg2[1]);
-  switch(stackU_8) {
-  case 0:
+  switch(igi_float_bits(stackU_8)) {
+  case 0u:
     *(CodePointer **)(arg1 + 0x100) = Task_Nothing;
     *(uint32_t *)(arg1 + 0x1a8) = globalData_0054f444;
     *(uint16_t *)(arg1 + 0x1ac) = globalData_0054f448;
     break;
-  case 1:
+  case 1065353216u:
     *(CodePointer **)(arg1 + 0x100) = Task_Nothing;
     *(uint32_t *)(arg1 + 0x1a8) = igi_subpiece32((const void *)&(string_Circle_0054f42c), 0);
     *(uint16_t *)(arg1 + 0x1ac) = igi_subpiece16((const void *)&(string_Circle_0054f42c), 4);
     *(char *)(arg1 + 0x1ae) = string_Circle_0054f42c[6];
     break;
-  case 2:
+  case 1073741824u:
     *(CodePointer **)(arg1 + 0x100) = AnimCam_Aim;
     *(uint8_t **)(arg1 + 0x1a8) = globalPointer_globalData_0054f440;
     break;
-  case 3:
+  case 1077936128u:
     *(CodePointer **)(arg1 + 0x100) = AnimCam_Relative;
     *(uint32_t *)(arg1 + 0x1a8) = igi_subpiece32((const void *)&(string_Relative_0054f434), 0);
     *(uint32_t *)(arg1 + 0x1ac) = igi_subpiece32((const void *)&(string_Relative_0054f434), 4);
     *(char *)(arg1 + 0x1b0) = string_Relative_0054f434[8];
     break;
-  case 4:
+  case 1082130432u:
     *(CodePointer **)(arg1 + 0x100) = AnimCam_Disable;
     *(uint32_t *)(arg1 + 0x1a8) = globalData_0054f424;
     *(uint16_t *)(arg1 + 0x1ac) = globalData_0054f428;
@@ -106,15 +106,15 @@ void AnimCam_Control(int32_t arg1,int32_t *arg2)
     *(int32_t *)(arg1 + 0x198) = *(int32_t *)(arg2[1] + 0x44);
   }
   if (*(int32_t *)(arg2[1] + 0x48) != -0x3b864000) {
-    igi_subpiece8((const void *)&(stackU_8), 0) = (uint8_t)(int64_t)ROUND(*(float *)(arg2[1] + 0x48));
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackU_8))){(const void *)&(stackU_8)}), 0, (uint8_t)(int64_t)ROUND(*(float *)(arg2[1] + 0x48)));
     *(uint8_t *)(arg1 + 0x19c) = (uint8_t)stackU_8;
   }
   if (*(int32_t *)(arg2[1] + 0x4c) != -0x3b864000) {
-    igi_subpiece8((const void *)&(stackU_8), 0) = (uint8_t)(int64_t)ROUND(*(float *)(arg2[1] + 0x4c));
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackU_8))){(const void *)&(stackU_8)}), 0, (uint8_t)(int64_t)ROUND(*(float *)(arg2[1] + 0x4c)));
     *(uint8_t *)(arg1 + 0x19d) = (uint8_t)stackU_8;
   }
   if (*(int32_t *)(arg2[1] + 0x50) != -0x3b864000) {
-    igi_subpiece8((const void *)&(stackU_8), 0) = (uint8_t)(int64_t)ROUND(*(float *)(arg2[1] + 0x50));
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackU_8))){(const void *)&(stackU_8)}), 0, (uint8_t)(int64_t)ROUND(*(float *)(arg2[1] + 0x50)));
     *(uint8_t *)(arg1 + 0x19e) = (uint8_t)stackU_8;
   }
   if (*(int32_t *)(arg2[1] + 0x54) != -0x3b864000) {

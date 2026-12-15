@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Close
  * Module    : editormagicobj
- * Signature : void EditorMagicObj_Close(void)
+ * Signature : uint32_t EditorMagicObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editormagicobj.h"
 
-void EditorMagicObj_Close(void)
+uint32_t EditorMagicObj_Close(void)
 {
   TaskType_Free(globalData_00a8376c);
   return;

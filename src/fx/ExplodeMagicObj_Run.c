@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeMagicObj_Run
  * Module    : fx
- * Signature : void ExplodeMagicObj_Run(int32_t arg1)
+ * Signature : uint32_t ExplodeMagicObj_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void ExplodeMagicObj_Run(int32_t arg1)
+uint32_t ExplodeMagicObj_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
 
   if ((*(char *)(arg1 + 0x148) == '\0') &&
      (*(float *)(arg1 + 0x140) <= *(float *)(arg1 + 0x13c))) {
@@ -50,7 +50,7 @@ void ExplodeMagicObj_Run(int32_t arg1)
           (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)(uint16_t)uPtr4[7]])(uPtr4);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr4 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       } while (uPtr4 != (uint32_t *)0x0);
     }
     iVal2 = *(int32_t *)(arg1 + 0x138);

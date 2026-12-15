@@ -17,31 +17,32 @@
 
 uint32_t Display_EnumDriverCB(int32_t *arg1)
 {
+  uint32_t register0x00000010;
   char cVal1;
   uint8_t bVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  uint8_t *bPtr5;
+  uint8_t * bPtr5;
   uint32_t uVal6;
   uint32_t uVal7;
-  uint8_t *bPtr8;
-  uint8_t *bPtr9;
-  uint32_t *unaffEDI;
-  char *cPtr10;
-  uint8_t *bPtr11;
+  uint8_t * bPtr8;
+  uint8_t * bPtr9;
+  uint32_t * unaffEDI;
+  char * cPtr10;
+  uint8_t * bPtr11;
   bool bVal12;
-  int32_t *ptrVal13;
-  int32_t *ptrVal14;
-  uint8_t *stackUPtr_434;
-  int32_t *piStack_430;
-  int32_t *piStack_42c;
-  int32_t *piStack_428;
-  uint8_t *stackUPtr_424;
+  int32_t * ptrVal13;
+  int32_t * ptrVal14;
+  uint8_t * stackUPtr_434;
+  int32_t * piStack_430;
+  int32_t * piStack_42c;
+  int32_t * piStack_428;
+  uint8_t * stackUPtr_424;
   uint32_t stackU_420;
   uint32_t stackU_40c;
   int32_t stackI_30;
-  char *stackCPtr_2c;
-  int32_t *piStack_c;
+  char * stackCPtr_2c;
+  int32_t * piStack_c;
 
   piStack_428 = &stackU_40c;
   stackU_420 = 0;

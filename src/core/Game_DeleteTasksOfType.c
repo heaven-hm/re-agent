@@ -3,7 +3,7 @@
  *
  * Name      : Game_DeleteTasksOfType
  * Module    : core
- * Signature : void Game_DeleteTasksOfType(int32_t arg1)
+ * Signature : uint32_t Game_DeleteTasksOfType(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-void Game_DeleteTasksOfType(int32_t arg1)
+uint32_t Game_DeleteTasksOfType(int32_t arg1)
 {
-  int32_t *ptrVal1;
-  uint32_t *uPtr2;
+  int32_t * ptrVal1;
+  uint32_t * uPtr2;
   int16_t sVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
 
   uPtr2 = *(uint32_t **)(arg1 + 8);
   if (**(uint32_t **)(arg1 + 8) != 0) {
@@ -38,7 +38,7 @@ void Game_DeleteTasksOfType(int32_t arg1)
         uPtr2 = uPtr4;
       }
       else {
-        Game_DeleteTasksOfType(uPtr2);
+        ((uint32_t (*)())Game_DeleteTasksOfType)(uPtr2);
         uPtr2 = uPtr4;
       }
     }

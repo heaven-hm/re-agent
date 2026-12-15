@@ -3,7 +3,7 @@
  *
  * Name      : DefineGameMaterial
  * Module    : script
- * Signature : void DefineGameMaterial(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t DefineGameMaterial(int32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void DefineGameMaterial(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t DefineGameMaterial(int32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   uint32_t uVal1;
   uint8_t uVal2;
@@ -25,10 +25,10 @@ void DefineGameMaterial(int32_t *arg1,uint32_t arg2,uint32_t arg3)
   int32_t iVal6;
   int32_t iVal7;
   int32_t iVal8;
-  int32_t *ptrVal9;
+  int32_t * ptrVal9;
   long double fVal10;
   int32_t aiStack_18 [4];
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   uVal1 = arg3;
   iVal4 = globalData_0053851c * 0x268;

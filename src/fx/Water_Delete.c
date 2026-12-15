@@ -3,7 +3,7 @@
  *
  * Name      : Water_Delete
  * Module    : fx
- * Signature : void Water_Delete(int32_t arg1)
+ * Signature : uint32_t Water_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Water_Delete(int32_t arg1)
+uint32_t Water_Delete(int32_t arg1)
 {
   DynCube_Remove(*(uint32_t *)(arg1 + 0xf0),arg1);
   globalData_00a8101c = globalData_00a8101c + -1;

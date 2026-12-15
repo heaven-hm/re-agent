@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_ClearMagicRefs
  * Module    : object
- * Signature : void SectorObject_ClearMagicRefs(int32_t *arg1)
+ * Signature : uint32_t SectorObject_ClearMagicRefs(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void SectorObject_ClearMagicRefs(int32_t *arg1)
+uint32_t SectorObject_ClearMagicRefs(int32_t *arg1)
 {
   char cVal1;
   uint32_t uVal2;
@@ -28,7 +28,7 @@ void SectorObject_ClearMagicRefs(int32_t *arg1)
     cVal1 = TaskType_IsA((int16_t)arg1[7],uVal2);
     if (cVal1 != '\0') {
       arg1[0x37] = 0;
-      SectorObject_ClearMagicRefs(-(uint32_t)(*(int32_t *)arg1[2] != 0) & (uint32_t)arg1[2]);
+      ((uint32_t (*)())SectorObject_ClearMagicRefs)(-(uint32_t)(*(int32_t *)arg1[2] != 0) & (uint32_t)arg1[2]);
     }
     arg1 = (int32_t *)*arg1;
     if (arg1 == (int32_t *)0x0) break;

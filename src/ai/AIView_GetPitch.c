@@ -22,8 +22,8 @@ long double AIView_GetPitch(int32_t arg1)
   float fVal3;
   char cVal4;
   int32_t iVal5;
-  double *dPtr6;
-  double *dPtr7;
+  double * dPtr6;
+  double * dPtr7;
   long double fVal8;
   double local_18;
   uint64_t local_10;
@@ -42,8 +42,8 @@ long double AIView_GetPitch(int32_t arg1)
   dPtr7 = &local_18;
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr7 = *(uint32_t *)dPtr6;
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
   }
   local_18 = 0.0;
   cVal4 = Vec3d_IsZero(&local_18);

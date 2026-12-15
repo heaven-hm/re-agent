@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponLeanRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponLeanRun(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponLeanRun(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponLeanRun(int32_t arg1,int32_t arg2)
+uint32_t HumanPlayer_WeaponLeanRun(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
 
   iVal1 = *(int32_t *)(arg2 + 0x4ec);
-  if ((*(float *)(arg2 + 0x1e0) == 0.0) || ((*(uint32_t *)(arg1 + 8) & 0x20000) != 0)) {
+  if ((*(float *)(uintptr_t)(int64_t)((arg2 + 0x1e0)) == 0.0) || ((*(uint32_t *)(arg1 + 8) & 0x20000) != 0)) {
     Human_EndUse(arg2);
     *(uint32_t *)(iVal1 + 0x19c) = 0;
     *(uint32_t *)(iVal1 + 0x1a0) = 0;

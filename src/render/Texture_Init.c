@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Init
  * Module    : render
- * Signature : void Texture_Init(void)
+ * Signature : uint32_t Texture_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Texture_Init(void)
+uint32_t Texture_Init(void)
 {
   Texture_ResetColorParams(&globalData_00943b20);
   Texture_EndFileLoad();

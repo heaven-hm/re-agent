@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_OnEvent
  * Module    : world
- * Signature : void Cabinet_OnEvent(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Cabinet_OnEvent(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Cabinet_OnEvent(int32_t arg1,int32_t arg2)
+uint32_t Cabinet_OnEvent(int32_t arg1, int32_t arg2)
 {
   float fVal1;
   double stackD_30;

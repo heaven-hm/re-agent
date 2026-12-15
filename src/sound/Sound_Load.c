@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Load
  * Module    : sound
- * Signature : void Sound_Load(char *arg1)
+ * Signature : uint32_t Sound_Load(char *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,23 @@
  */
 #include "sound.h"
 
-void Sound_Load(char *arg1)
+uint32_t Sound_Load(char *arg1)
 {
+  uint32_t _local_4c;
   char cVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   int32_t iVal7;
   uint32_t uVal8;
   uint32_t uVal9;
-  int32_t *ptrVal10;
-  char *cPtr11;
-  uint32_t *uPtr12;
-  int32_t *ptrVal13;
-  char *cPtr14;
+  int32_t * ptrVal10;
+  char * cPtr11;
+  uint32_t * uPtr12;
+  int32_t * ptrVal13;
+  char * cPtr14;
   uint8_t local_68 [4];
   uint8_t local_64 [12];
   uint16_t local_58;
@@ -42,7 +43,7 @@ void Sound_Load(char *arg1)
   uint16_t local_48;
   uint8_t local_44 [32];
   int32_t local_24 [4];
-  uint16_t *local_14;
+  uint16_t * local_14;
 
   if (globalData_006840e9 != '\0') {
     ptrVal2 = (int32_t *)Resource_Load(arg1,local_68);
@@ -73,9 +74,9 @@ void Sound_Load(char *arg1)
       ptrVal10 = ptrVal10 + 1;
       ptrVal13 = ptrVal13 + 1;
     }
-    switch(*(uint16_t *)(uPtr6 + 5)) {
-    case 0:
-    case 2:
+    switch(igi_float_bits(*(uint16_t *)(uPtr6 + 5))) {
+    case 0u:
+    case 1073741824u:
       uVal8 = 0xffffffff;
       cPtr11 = arg1;
       do {
@@ -115,10 +116,10 @@ void Sound_Load(char *arg1)
         cPtr14 = cPtr14 + 1;
       }
       break;
-    case 1:
+    case 1065353216u:
       uPtr6[0xb] = ptrVal2 + 5;
       break;
-    case 3:
+    case 1077936128u:
       iVal5 = uPtr6[8];
       iVal7 = Mem_Alloc((uint32_t)((int32_t)*(int16_t *)(uPtr6 + 6) * (int32_t)*(int16_t *)((int32_t)uPtr6 + 0x16) *
                               iVal5) >> 3,4);

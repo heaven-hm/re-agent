@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_Open
  * Module    : object
- * Signature : void MagicObj_Open(void)
+ * Signature : uint32_t MagicObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void MagicObj_Open(void)
+uint32_t MagicObj_Open(void)
 {
   uint32_t uVal1;
   uint8_t uVal2;

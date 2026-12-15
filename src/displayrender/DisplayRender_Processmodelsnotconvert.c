@@ -3,7 +3,7 @@
  *
  * Name      : DisplayRender_Processmodelsnotconvert
  * Module    : displayrender
- * Signature : void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
+ * Signature : uint32_t DisplayRender_Processmodelsnotconvert(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "displayrender.h"
 
-void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
+uint32_t DisplayRender_Processmodelsnotconvert(int32_t *arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;
@@ -23,23 +23,23 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
   float fVal4;
   float fVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
   int32_t iVal9;
   int32_t unaffEBX;
   int32_t unaffEBP;
-  float *fPtr10;
-  uint32_t *uPtr11;
-  uint32_t *uPtr12;
-  float *fPtr13;
+  float * fPtr10;
+  uint32_t * uPtr11;
+  uint32_t * uPtr12;
+  float * fPtr13;
   uint32_t uVal14;
   long double fVal15;
   uint32_t uVal16;
-  uint8_t *uPtr17;
+  uint8_t * uPtr17;
   uint32_t uVal18;
   int32_t stackI_228;
   int32_t stackI_21c;
-  float *stackFPtr_218;
+  float * stackFPtr_218;
   uint8_t stackArr_208 [4];
   float stackF_204;
   float stackF_200;
@@ -192,7 +192,7 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
     }
     if (stackFPtr_218 != (float *)0x0) {
       while( true ) {
-        if (*(int16_t *)((int32_t)stackFPtr_218 + 0x16) == 0) {
+        if (*(int16_t *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_218 + 0x16)) == 0) {
           Direct3DRender_SetObjectFog(iVal1,stackI_21c);
           if (*(uint16_t *)(stackFPtr_218 + 4) == 0xffff) {
             iVal9 = 1;
@@ -200,7 +200,7 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
             (**(CodePointer **)(*globalData_005ca114 + 0x8c))(globalData_005ca114,0,0);
             (**(CodePointer **)(*globalData_005ca114 + 0x80))
                       (globalData_005ca114,*uPtr11,*(uint32_t *)uPtr11[10],
-                       (uint32_t)*(uint16_t *)((int32_t)stackFPtr_218 + 0x12) + iVal9,
+                       (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_218 + 0x12)) + iVal9,
                        *(uint16_t *)(stackFPtr_218 + 5),stackFPtr_218 + 7,
                        *(uint16_t *)(stackFPtr_218 + 3),0);
             (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,1,4);
@@ -208,12 +208,11 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
           else {
             (**(CodePointer **)(*globalData_005ca114 + 0x8c))
                       (globalData_005ca114,0,
-                       *(uint32_t *)
-                        (*(int32_t *)(*(int32_t *)(unaffEBX + 0x10) +
-                                 (uint32_t)*(uint16_t *)(stackFPtr_218 + 4) * 4) + 0x20));
+                       *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(unaffEBX + 0x10) +
+                                 (uint32_t)*(uint16_t *)(stackFPtr_218 + 4) * 4) + 0x20)));
             (**(CodePointer **)(*globalData_005ca114 + 0x80))
                       (globalData_005ca114,*uPtr11,*(uint32_t *)uPtr11[10],
-                       uPtr17 + *(uint16_t *)((int32_t)stackFPtr_218 + 0x12),
+                       uPtr17 + *(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_218 + 0x12)),
                        *(uint16_t *)(stackFPtr_218 + 5),stackFPtr_218 + 7,
                        *(uint16_t *)(stackFPtr_218 + 3),0);
           }
@@ -222,9 +221,8 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
           stackF_1a0 = *stackFPtr_218 * stackF_1b8 +
                        stackFPtr_218[1] * stackF_1b4 + stackFPtr_218[2] * stackF_1b0;
           iVal9 = ModelLod_GetTexAnimStateSize(unaffEBX);
-          uPtr7 = (uint32_t *)
-                   SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Rigid,iVal9 + 0x68,
-                                  stackF_1a0 + stackF_1d4);
+          uPtr7 = (uint32_t *)(uintptr_t)(int64_t)(SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Rigid,iVal9 + 0x68,
+                                  stackF_1a0 + stackF_1d4));
           if (iVal9 == 0) {
             uPtr8 = (uint32_t *)0x0;
           }
@@ -258,8 +256,8 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
           uPtr7[0x17] = *(uint32_t *)(iVal1 + 0xec);
           uPtr12 = uPtr11;
         }
-        if (*(uint16_t *)((int32_t)stackFPtr_218 + 0xe) == 0xffff) break;
-        stackFPtr_218 = (float *)((int32_t)stackFPtr_218 + *(uint16_t *)((int32_t)stackFPtr_218 + 0xe) + 0x1c);
+        if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_218 + 0xe)) == 0xffff) break;
+        stackFPtr_218 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_218 + *(uint16_t *)((int32_t)stackFPtr_218 + 0xe) + 0x1c));
       }
     }
   }
@@ -305,25 +303,23 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
           if (*(int16_t *)(fPtr10 + 4) != -1) {
             if (*(int16_t *)(fPtr10 + 6) == 0) {
               Direct3DRender_SetObjectFog(iVal1,stackI_21c);
-              iVal6 = iVal9 + (uint32_t)*(uint16_t *)((int32_t)fPtr10 + 0x12) * 0x2c;
+              iVal6 = iVal9 + (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 0x12)) * 0x2c;
               (**(CodePointer **)(*globalData_005ca114 + 0x8c))
                         (globalData_005ca114,0,
-                         *(uint32_t *)
-                          (*(int32_t *)(*(int32_t *)(unaffEBX + 0x10) + (uint32_t)*(uint16_t *)(fPtr10 + 4) * 4)
-                          + 0x20));
+                         *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(unaffEBX + 0x10) + (uint32_t)*(uint16_t *)(fPtr10 + 4) * 4)
+                          + 0x20)));
               (**(CodePointer **)(*globalData_005ca114 + 0x8c))(globalData_005ca114,1,*(uint32_t *)(iVal6 + 0x5c));
               (**(CodePointer **)(*globalData_005ca114 + 0x80))
                         (globalData_005ca114,*uPtr11,*(uint32_t *)uPtr11[0xc],
                          (uint32_t)*(uint16_t *)(fPtr10 + 5) + (int32_t)uPtr11,
-                         *(uint16_t *)((int32_t)fPtr10 + 0x16),fPtr10 + 8,
+                         *(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 0x16)),fPtr10 + 8,
                          *(uint16_t *)(fPtr10 + 3),0);
             }
             else {
-              uPtr8 = (uint32_t *)
-                       SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Lightmap,0x68,
+              uPtr8 = (uint32_t *)(uintptr_t)(int64_t)(SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Lightmap,0x68,
                                       *fPtr10 * stackF_1b8 +
                                       fPtr10[1] * stackF_1b4 + fPtr10[2] * stackF_1b0 + stackF_1d4
-                                     );
+                                     ));
               uPtr12 = (uint32_t *)(iVal1 + 0x20);
               uPtr7 = uPtr8;
               for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
@@ -349,8 +345,8 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
               uPtr8[0x18] = iVal9;
             }
           }
-          if (*(uint16_t *)((int32_t)fPtr10 + 0xe) == 0xffff) break;
-          fPtr10 = (float *)(*(uint16_t *)((int32_t)fPtr10 + 0xe) + 0x20 + (int32_t)fPtr10);
+          if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 0xe)) == 0xffff) break;
+          fPtr10 = (float *)(uintptr_t)(int64_t)((*(uint16_t *)((int32_t)fPtr10 + 0xe) + 0x20 + (int32_t)fPtr10));
         }
         goto label_0049eb17;
       }
@@ -397,7 +393,7 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
             (**(CodePointer **)(*globalData_005ca114 + 0x8c))(globalData_005ca114,0,0);
             (**(CodePointer **)(*globalData_005ca114 + 0x80))
                       (globalData_005ca114,*uPtr11,*(uint32_t *)uPtr11[0xc],
-                       *(uint16_t *)(fPtr10 + 5) + uVal14,*(uint16_t *)((int32_t)fPtr10 + 0x16),
+                       *(uint16_t *)(fPtr10 + 5) + uVal14,*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 0x16)),
                        fPtr10 + 8,*(uint16_t *)(fPtr10 + 3),0);
             (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,1,4);
           }
@@ -405,22 +401,20 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
             uVal14 = uVal16;
             (**(CodePointer **)(*globalData_005ca114 + 0x8c))
                       (globalData_005ca114,0,
-                       *(uint32_t *)
-                        (*(int32_t *)(*(int32_t *)(unaffEBX + 0x10) + (uint32_t)*(uint16_t *)(fPtr10 + 4) * 4) +
-                        0x20));
+                       *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(unaffEBX + 0x10) + (uint32_t)*(uint16_t *)(fPtr10 + 4) * 4) +
+                        0x20)));
             uVal16 = uVal14;
             (**(CodePointer **)(*globalData_005ca114 + 0x80))
                       (globalData_005ca114,*uPtr11,*(uint32_t *)uPtr11[0xc],
-                       *(uint16_t *)(fPtr10 + 5) + uVal14,*(uint16_t *)((int32_t)fPtr10 + 0x16),
+                       *(uint16_t *)(fPtr10 + 5) + uVal14,*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 0x16)),
                        fPtr10 + 8,*(uint16_t *)(fPtr10 + 3),0);
           }
         }
         else {
           uVal14 = uVal18;
-          uPtr8 = (uint32_t *)
-                   SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Lightmap,0x68,
+          uPtr8 = (uint32_t *)(uintptr_t)(int64_t)(SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Lightmap,0x68,
                                   *fPtr10 * stackF_1b8 +
-                                  fPtr10[1] * stackF_1b4 + fPtr10[2] * stackF_1b0 + stackF_1d4);
+                                  fPtr10[1] * stackF_1b4 + fPtr10[2] * stackF_1b0 + stackF_1d4));
           uPtr12 = (uint32_t *)(iVal1 + 0x20);
           uPtr7 = uPtr8;
           for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
@@ -447,8 +441,8 @@ void DisplayRender_Processmodelsnotconvert(int32_t *arg1)
           uPtr8[0x17] = uVal2;
           uVal18 = uVal14;
         }
-        if (*(uint16_t *)((int32_t)fPtr10 + 0xe) == 0xffff) break;
-        fPtr10 = (float *)(*(uint16_t *)((int32_t)fPtr10 + 0xe) + 0x20 + (int32_t)fPtr10);
+        if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 0xe)) == 0xffff) break;
+        fPtr10 = (float *)(uintptr_t)(int64_t)((*(uint16_t *)((int32_t)fPtr10 + 0xe) + 0x20 + (int32_t)fPtr10));
       }
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_Update
  * Module    : vehicle
- * Signature : void Rotor_Update(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Rotor_Update(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "vehicle.h"
 
-void Rotor_Update(int32_t arg1,uint32_t *arg2)
+uint32_t Rotor_Update(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
-  float *fPtr2;
-  double *dPtr3;
-  int32_t *ptrVal4;
+  float * fPtr2;
+  double * dPtr3;
+  int32_t * ptrVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  uint64_t *uPtr8;
-  uint32_t *uPtr9;
-  double *dPtr10;
-  uint32_t *uPtr11;
+  uint64_t * uPtr8;
+  uint32_t * uPtr9;
+  double * dPtr10;
+  uint32_t * uPtr11;
   long double fVal12;
   uint64_t stackU_40;
   uint64_t stackU_38;
@@ -56,7 +56,7 @@ void Rotor_Update(int32_t arg1,uint32_t *arg2)
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *(uint32_t *)dPtr10 = *(uint32_t *)uPtr8;
     uPtr8 = (uint64_t *)((int32_t)uPtr8 + 4);
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
   }
   stackD_18 = stackU_40 + *dPtr3;
   stackD_10 = stackD_10 + dPtr3[1];
@@ -132,7 +132,7 @@ void Rotor_Update(int32_t arg1,uint32_t *arg2)
                   (uPtr9,&stackU_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr9 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr9 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr9 != (uint32_t *)0x0);
   }
   return;

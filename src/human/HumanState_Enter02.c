@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter02
  * Module    : human
- * Signature : void HumanState_Enter02(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanState_Enter02(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanState_Enter02(int32_t arg1,int32_t arg2)
+uint32_t HumanState_Enter02(int32_t arg1, int32_t arg2)
 {
   *(uint8_t *)(arg2 + 0x33d) = 0;
   Anim_GetPhase(arg2 + 0x68,0);

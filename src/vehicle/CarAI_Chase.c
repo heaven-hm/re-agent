@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Chase
  * Module    : vehicle
- * Signature : void CarAI_Chase(int32_t arg1)
+ * Signature : uint32_t CarAI_Chase(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "vehicle.h"
 
-void CarAI_Chase(int32_t arg1)
+uint32_t CarAI_Chase(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   float fVal2;
   bool bVal3;
   float fVal4;
-  double *dPtr5;
-  double *dPtr6;
+  double * dPtr5;
+  double * dPtr6;
   int32_t iVal7;
   int32_t iVal8;
-  double **dPtrPtr9;
+  double ** dPtrPtr9;
   long double fVal10;
-  double *apdStack_70 [5];
+  double * apdStack_70 [5];
   int32_t stackI_5c;
   double local_48;
   double local_40;
@@ -81,14 +81,14 @@ void CarAI_Chase(int32_t arg1)
   dPtr6 = &local_48;
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr6 = *(uint32_t *)dPtr5;
-    dPtr5 = (double *)((int32_t)dPtr5 + 4);
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
   }
   dPtr5 = &local_30;
   dPtrPtr9 = apdStack_70;
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-    *dPtrPtr9 = (double *)*(uint32_t *)dPtr5;
-    dPtr5 = (double *)((int32_t)dPtr5 + 4);
+    *dPtrPtr9 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr5);
+    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
     dPtrPtr9 = dPtrPtr9 + 1;
   }
   fVal10 = (long double)Vec3d_YawAngle();

@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Set
  * Module    : ambientarea
- * Signature : void AmbientArea_Set(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, char *arg5)
+ * Signature : uint32_t AmbientArea_Set(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, char *arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "ambientarea.h"
 
-void AmbientArea_Set(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, char *arg5)
+uint32_t AmbientArea_Set(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, char *arg5)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  char *cPtr5;
-  uint32_t *uPtr6;
-  char *cPtr7;
+  char * cPtr5;
+  uint32_t * uPtr6;
+  char * cPtr7;
 
   uPtr6 = (uint32_t *)(arg1 + 0x20);
   for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {

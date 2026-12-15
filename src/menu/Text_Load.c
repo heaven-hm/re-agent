@@ -20,7 +20,7 @@ uint32_t * Text_Load(uint32_t arg1)
   uint32_t uVal1;
   int32_t iVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
 
   iVal2 = Mem_Alloc(0x18,4);
   iVal3 = Sprite_Load(iVal2,arg1);

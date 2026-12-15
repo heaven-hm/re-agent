@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Create
  * Module    : sound
- * Signature : int32_t Voice_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : int32_t Voice_Create(uint32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "sound.h"
 
-int32_t Voice_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+int32_t Voice_Create(uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
+  uint32_t _local_2c;
   int32_t iVal1;
   int32_t iVal2;
   int32_t iVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   uint16_t local_38;
   int16_t local_36;
   int32_t local_34;
@@ -31,7 +32,7 @@ int32_t Voice_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3)
   int16_t stackS_2a;
   uint16_t local_28;
   int32_t local_24 [4];
-  uint16_t *local_14;
+  uint16_t * local_14;
 
   if (((globalData_006840e9 != '\0') &&
       (iVal2 = Sound_Find(arg1,arg2), iVal1 = globalData_006840f8, iVal2 != 0)) &&
@@ -39,9 +40,9 @@ int32_t Voice_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3)
     Voice_Unlink(globalData_006840f8,&globalData_006840f8);
     *(int32_t *)(iVal1 + 0xc) = iVal2;
     *(uint32_t *)(iVal1 + 8) = arg3;
-    switch(*(uint16_t *)(iVal2 + 0x14)) {
-    case 0:
-    case 2:
+    switch(igi_float_bits(*(uint16_t *)(iVal2 + 0x14))) {
+    case 0u:
+    case 1073741824u:
       local_36 = *(int16_t *)(iVal2 + 0x18);
       iVal3 = (int32_t)*(int16_t *)(iVal2 + 0x16) * (int32_t)local_36;
       local_34 = *(int32_t *)(iVal2 + 0x1c);
@@ -85,8 +86,8 @@ int32_t Voice_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3)
         (**(CodePointer **)(*ptrVal6 + 8))(ptrVal6);
       }
       break;
-    case 1:
-    case 3:
+    case 1065353216u:
+    case 1077936128u:
       iVal2 = (**(CodePointer **)(*globalData_0067a498 + 0x14))
                         (globalData_0067a498,*(uint32_t *)(iVal2 + 0x24),iVal1 + 0x10);
       if (iVal2 == 0) goto switchTable_004968c5_default;

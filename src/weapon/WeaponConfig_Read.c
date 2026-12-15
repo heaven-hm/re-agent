@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfig_Read
  * Module    : weapon
- * Signature : int32_t WeaponConfig_Read(uint32_t arg1,char *arg2)
+ * Signature : int32_t WeaponConfig_Read(uint32_t arg1, char *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "weapon.h"
 
-int32_t WeaponConfig_Read(uint32_t arg1,char *arg2)
+int32_t WeaponConfig_Read(uint32_t arg1, char *arg2)
 {
   char cVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
-  uint32_t *uPtr7;
-  char *cPtr8;
+  char * cPtr6;
+  uint32_t * uPtr7;
+  char * cPtr8;
 
   uVal4 = 0xffffffff;
   cPtr6 = arg2;
@@ -64,7 +64,7 @@ int32_t WeaponConfig_Read(uint32_t arg1,char *arg2)
       uVal4 = Param_GetChangedEvent();
       (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])(uPtr7,0);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr7 != (uint32_t *)0x0);
   }
   return iVal3;

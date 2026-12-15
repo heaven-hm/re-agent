@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_Move
  * Module    : menu
- * Signature : uint32_t MenuItem_Move(uint32_t arg1,int32_t arg2)
+ * Signature : uint32_t MenuItem_Move(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_Move(uint32_t arg1,int32_t arg2)
+uint32_t MenuItem_Move(uint32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   uint32_t local_1c [7];
 
   iVal1 = MenuItem_FindSelected(arg1);
@@ -32,17 +32,17 @@ uint32_t MenuItem_Move(uint32_t arg1,int32_t arg2)
     }
     else {
       while( true ) {
-        switch(arg2) {
-        case -4:
+        switch(igi_float_bits(arg2)) {
+        case 3229614080u:
           iVal2 = *(int32_t *)(iVal2 + 0x40);
           break;
-        case -3:
+        case 3225419776u:
           iVal2 = *(int32_t *)(iVal2 + 0x3c);
           break;
-        case -2:
+        case 3221225472u:
           iVal2 = *(int32_t *)(iVal2 + 0x48);
           break;
-        case -1:
+        case 3212836864u:
           iVal2 = *(int32_t *)(iVal2 + 0x44);
           break;
         default:

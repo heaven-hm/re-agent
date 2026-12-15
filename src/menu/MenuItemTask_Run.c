@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_Run
  * Module    : menu
- * Signature : void MenuItemTask_Run(int32_t arg1)
+ * Signature : uint32_t MenuItemTask_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "menu.h"
 
-void MenuItemTask_Run(int32_t arg1)
+uint32_t MenuItemTask_Run(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  int32_t *ptrVal2;
+  uint32_t * uPtr1;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
-  uint32_t *uPtr6;
+  int32_t * ptrVal5;
+  uint32_t * uPtr6;
   int32_t iVal7;
   int32_t iVal8;
-  int32_t *ptrVal9;
+  int32_t * ptrVal9;
   int32_t iVal10;
   int32_t iVal11;
-  uint32_t *stackUPtr_28;
+  uint32_t * stackUPtr_28;
   int64_t lStack_24;
   int32_t stackI_1c;
   int32_t stackI_18;
@@ -56,7 +56,7 @@ void MenuItemTask_Run(int32_t arg1)
         (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr6 != (uint32_t *)0x0);
   }
   uPtr6 = *(uint32_t **)(arg1 + 8);
@@ -102,7 +102,7 @@ void MenuItemTask_Run(int32_t arg1)
                   (uPtr6,&stackUPtr_28);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     }
   }
   stackU_8 = *(uint32_t *)(arg1 + 0x34);
@@ -135,7 +135,7 @@ void MenuItemTask_Run(int32_t arg1)
                       (uPtr6,&stackI_1c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+          uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (uPtr6 != (uint32_t *)0x0);
         return;
       }
@@ -164,7 +164,7 @@ void MenuItemTask_Run(int32_t arg1)
                       (uPtr6,&stackI_1c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+          uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (uPtr6 != (uint32_t *)0x0);
         return;
       }
@@ -177,12 +177,12 @@ void MenuItemTask_Run(int32_t arg1)
         iVal8 = stackI_10;
         iVal11 = stackI_c;
         do {
-          igi_subpiece32((const void *)&(lStack_24), 0) = (int32_t)(int64_t)ROUND((float)ptrVal5[2]);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_24))){(const void *)&(lStack_24)}), 0, (int32_t)(int64_t)ROUND((float)ptrVal5[2]));
           if (iVal8 < (int32_t)lStack_24) {
             iVal10 = (int32_t)lStack_24;
           }
           else {
-            igi_subpiece32((const void *)&(lStack_24), 0) = (int32_t)(int64_t)ROUND((float)ptrVal5[4] + (float)ptrVal5[2]);
+            igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_24))){(const void *)&(lStack_24)}), 0, (int32_t)(int64_t)ROUND((float)ptrVal5[4] + (float)ptrVal5[2]));
             iVal10 = (int32_t)lStack_24;
             if (iVal8 <= (int32_t)lStack_24) {
               iVal10 = iVal8;
@@ -220,7 +220,7 @@ void MenuItemTask_Run(int32_t arg1)
                                 (uPtr6,&stackI_1c);
                     }
                     iVal4 = globalData_00afa7e0 + -1;
-                    uPtr6 = (uint32_t *)(&globalData_00afa6e0)[iVal4];
+                    uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[iVal4]);
                   } while (uPtr6 != (uint32_t *)0x0);
                   iVal8 = stackI_10;
                   iVal11 = stackI_c;
@@ -254,7 +254,7 @@ void MenuItemTask_Run(int32_t arg1)
           }
           iVal4 = globalData_00afa7e0 + -1;
           globalData_00afa7e0 = iVal4;
-          uPtr6 = (uint32_t *)(&globalData_00afa6e0)[iVal4];
+          uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[iVal4]);
         }
       }
     }

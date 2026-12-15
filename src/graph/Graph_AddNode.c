@@ -3,7 +3,7 @@
  *
  * Name      : Graph_AddNode
  * Module    : graph
- * Signature : int32_t * Graph_AddNode (int32_t arg1,int32_t arg2,int32_t *arg3,int32_t arg4,float arg5,int32_t arg6, char *arg7)
+ * Signature : int32_t * Graph_AddNode(int32_t arg1, int32_t arg2, int32_t *arg3, int32_t arg4, double arg5, int32_t arg6, char *arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "graph.h"
 
-int32_t * Graph_AddNode (int32_t arg1,int32_t arg2,int32_t *arg3,int32_t arg4,float arg5,int32_t arg6, char *arg7)
+int32_t * Graph_AddNode(int32_t arg1, int32_t arg2, int32_t *arg3, int32_t arg4, double arg5, int32_t arg6, char *arg7)
 {
   char cVal1;
   int32_t iVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  int32_t *ptrVal6;
-  int32_t *ptrVal7;
-  char *cPtr8;
-  int32_t *ptrVal9;
+  int32_t * ptrVal6;
+  int32_t * ptrVal7;
+  char * cPtr8;
+  int32_t * ptrVal9;
 
   if (999 < arg2) {
     return (int32_t *)0x0;
@@ -85,9 +85,9 @@ int32_t * Graph_AddNode (int32_t arg1,int32_t arg2,int32_t *arg3,int32_t arg4,fl
     *ptrVal7 = 0;
     ptrVal7 = ptrVal7 + 1;
   }
-  if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
+  if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)]) !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)]))
               (arg1,ptrVal6);
   }
   *(int32_t *)(arg1 + 0x5c) = *(int32_t *)(arg1 + 0x5c) + 1;

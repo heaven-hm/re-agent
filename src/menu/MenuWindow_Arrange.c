@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Arrange
  * Module    : menu
- * Signature : void MenuWindow_Arrange(int32_t arg1)
+ * Signature : uint32_t MenuWindow_Arrange(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-void MenuWindow_Arrange(int32_t arg1)
+uint32_t MenuWindow_Arrange(int32_t arg1)
 {
   uint32_t uVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   int32_t iVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   int32_t iVal6;
   char acStack_24 [4];
   int32_t stackI_20;
@@ -59,35 +59,35 @@ void MenuWindow_Arrange(int32_t arg1)
     ptrVal5 = (int32_t *)*ptrVal5;
     if ((ptrVal5 == (int32_t *)0x0) || (*ptrVal5 == 0)) break;
   }
-  switch(*(uint32_t *)(iVal6 + 0x38)) {
-  case 1:
+  switch(igi_float_bits(*(uint32_t *)(iVal6 + 0x38))) {
+  case 1065353216u:
     stackI_8 = *(int32_t *)(iVal6 + 0x34);
     stackI_10 = *(int32_t *)(iVal6 + 0x24) + stackI_8;
     stackU_17 = 1;
     break;
-  case 2:
+  case 1073741824u:
     stackU_17 = 1;
     stackI_8 = (*(int32_t *)(iVal6 + 0x2c) - arg1) / (iVal4 + 1);
     stackI_10 = *(int32_t *)(iVal6 + 0x24) + stackI_8;
     break;
-  case 3:
+  case 1077936128u:
     stackI_8 = *(int32_t *)(iVal6 + 0x34);
     stackU_17 = 1;
     stackI_10 = ((*(int32_t *)(iVal6 + 0x2c) - stackI_8 * iVal4) + *(int32_t *)(iVal6 + 0x24)) - arg1;
     break;
-  case 4:
+  case 1082130432u:
     stackI_c = *(int32_t *)(iVal6 + 0x30);
     stackI_14 = *(int32_t *)(iVal6 + 0x20) + stackI_c;
     goto label_00424665;
-  case 5:
+  case 1084227584u:
     stackI_c = (*(int32_t *)(iVal6 + 0x28) - iVal3) / (iVal4 + 1);
     stackI_14 = *(int32_t *)(iVal6 + 0x20) + stackI_c;
     goto label_00424665;
-  case 6:
+  case 1086324736u:
     stackI_c = *(int32_t *)(iVal6 + 0x30);
     stackI_14 = ((*(int32_t *)(iVal6 + 0x28) - stackI_c * iVal4) + *(int32_t *)(iVal6 + 0x20)) - iVal3;
     goto label_00424665;
-  case 7:
+  case 1088421888u:
     stackI_10 = *(int32_t *)(iVal6 + 0x24) + *(int32_t *)(iVal6 + 0x34);
     iVal4 = iVal4 + -1;
     if (iVal4 < 1) {
@@ -96,7 +96,7 @@ void MenuWindow_Arrange(int32_t arg1)
     stackU_17 = 1;
     stackI_8 = ((*(int32_t *)(iVal6 + 0x2c) + *(int32_t *)(iVal6 + 0x34) * -2) - arg1) / iVal4;
     break;
-  case 8:
+  case 1090519040u:
     iVal4 = iVal4 + -1;
     stackI_14 = *(int32_t *)(iVal6 + 0x20) + *(int32_t *)(iVal6 + 0x30);
     if (iVal4 < 1) {

@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-void ModelFile_Free(int32_t arg1);
-uint32_t * ModelFile_Load(uint32_t arg1);
-void ModelFile_LoadAnims(int32_t arg1);
-void ModelFile_LoadCollMeshes(int32_t arg1);
-void ModelFile_LoadMeshes(int32_t arg1);
-void ModelFile_LoadPalettes(int32_t arg1);
-void ModelFile_LoadTextures(int32_t arg1);
-void ModelFile_Setup(int32_t arg1,uint32_t arg2,int32_t arg3);
+uint32_t ModelFile_Free();
+uint32_t * ModelFile_Load();
+uint32_t ModelFile_LoadAnims();
+uint32_t ModelFile_LoadCollMeshes();
+uint32_t ModelFile_LoadMeshes();
+uint32_t ModelFile_LoadPalettes();
+uint32_t ModelFile_LoadTextures();
+uint32_t ModelFile_Setup();
 
 #ifdef __cplusplus
 }

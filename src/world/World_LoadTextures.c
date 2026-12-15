@@ -3,7 +3,7 @@
  *
  * Name      : World_LoadTextures
  * Module    : world
- * Signature : void World_LoadTextures(int32_t arg1,char *arg2)
+ * Signature : uint32_t World_LoadTextures(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "world.h"
 
-void World_LoadTextures(int32_t arg1,char *arg2)
+uint32_t World_LoadTextures(int32_t arg1, char *arg2)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   int32_t iVal5;
   uint32_t uVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  int32_t *ptrVal9;
-  char *cPtr10;
-  char *cPtr11;
-  char *cPtr12;
+  int32_t * ptrVal9;
+  char * cPtr10;
+  char * cPtr11;
+  char * cPtr12;
   int32_t local_484;
   char local_480 [128];
   int32_t local_400 [256];

@@ -3,7 +3,7 @@
  *
  * Name      : App_MessageBox
  * Module    : core
- * Signature : void App_MessageBox(LPCSTR arg1)
+ * Signature : uint32_t App_MessageBox(LPCSTR arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void App_MessageBox(LPCSTR arg1)
+uint32_t App_MessageBox(LPCSTR arg1)
 {
   LPCSTR lpCaption;
   HWND hWnd;

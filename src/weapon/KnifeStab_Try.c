@@ -3,7 +3,7 @@
  *
  * Name      : KnifeStab_Try
  * Module    : weapon
- * Signature : uint32_t KnifeStab_Try(uint32_t *arg1,uint32_t arg2)
+ * Signature : uint32_t KnifeStab_Try(uint32_t *arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t KnifeStab_Try(uint32_t *arg1,uint32_t arg2)
+uint32_t KnifeStab_Try(uint32_t *arg1, uint32_t arg2)
 {
   float fVal1;
   char cVal2;
@@ -23,10 +23,10 @@ uint32_t KnifeStab_Try(uint32_t *arg1,uint32_t arg2)
   uint32_t uVal4;
   int32_t iVal5;
   uint16_t extraOutVar;
-  uint32_t *uPtr6;
-  double *dPtr7;
-  int32_t **ptrptrVal8;
-  int32_t *local_108 [2];
+  uint32_t * uPtr6;
+  double * dPtr7;
+  int32_t ** ptrptrVal8;
+  int32_t * local_108 [2];
   uint64_t local_100;
   double local_f8;
   int32_t local_f0;
@@ -65,7 +65,7 @@ uint32_t KnifeStab_Try(uint32_t *arg1,uint32_t arg2)
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr7 = *uPtr6;
     uPtr6 = uPtr6 + 1;
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
   }
   local_f8 = (double)local_94 * 8192.0;
   local_e0 = arg1[1];

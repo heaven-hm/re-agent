@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_StringWidth
  * Module    : render
- * Signature : int32_t Sprite_StringWidth(int32_t arg1,char *arg2)
+ * Signature : int32_t Sprite_StringWidth(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-int32_t Sprite_StringWidth(int32_t arg1,char *arg2)
+int32_t Sprite_StringWidth(int32_t arg1, char *arg2)
 {
   char cVal1;
-  char *cPtr2;
+  char * cPtr2;
   uint8_t bVal3;
   int32_t iVal4;
   int32_t iVal5;

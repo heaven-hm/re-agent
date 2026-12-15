@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Run
  * Module    : menu
- * Signature : void ScrollListBox_Run(int32_t arg1)
+ * Signature : uint32_t ScrollListBox_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Run(int32_t arg1)
+uint32_t ScrollListBox_Run(int32_t arg1)
 {
   uint32_t uVal1;
   char cVal2;

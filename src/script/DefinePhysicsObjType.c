@@ -3,7 +3,7 @@
  *
  * Name      : DefinePhysicsObjType
  * Module    : script
- * Signature : void DefinePhysicsObjType(uint32_t *arg1,uint32_t arg2,uint8_t *arg3)
+ * Signature : uint32_t DefinePhysicsObjType(uint32_t *arg1, uint32_t arg2, uint8_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "script.h"
 
-void DefinePhysicsObjType(uint32_t *arg1,uint32_t arg2,uint8_t *arg3)
+uint32_t DefinePhysicsObjType(uint32_t *arg1, uint32_t arg2, uint8_t *arg3)
 {
-  uint8_t *bPtr1;
-  uint16_t *uPtr2;
+  uint8_t * bPtr1;
+  uint16_t * uPtr2;
   uint8_t bVal3;
-  uint8_t *bPtr4;
+  uint8_t * bPtr4;
   uint16_t uVal5;
   uint32_t uVal6;
   int32_t iVal7;
   int32_t iVal8;
   int32_t iVal9;
-  uint8_t *bPtr10;
-  uint32_t *uPtr11;
-  uint8_t *bPtr12;
-  uint8_t **bPtrPtr13;
+  uint8_t * bPtr10;
+  uint32_t * uPtr11;
+  uint8_t * bPtr12;
+  uint8_t ** bPtrPtr13;
   bool bVal14;
   long double fVal15;
-  uint8_t *apbStack_18 [2];
+  uint8_t * apbStack_18 [2];
   int32_t stackI_10;
   uint32_t stackU_c;
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   bPtr4 = arg3;
   iVal9 = globalData_00a5efd8 * 0x2d8;

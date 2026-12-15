@@ -3,7 +3,7 @@
  *
  * Name      : Portal_GetScreenRect
  * Module    : misc
- * Signature : uint32_t Portal_GetScreenRect (int32_t arg1,int32_t arg2,int32_t arg3,float *arg4,float *arg5,float *arg6, float *arg7)
+ * Signature : uint32_t Portal_GetScreenRect(int32_t arg1, int32_t arg2, int32_t arg3, float *arg4, float *arg5, float *arg6, float *arg7)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Portal_GetScreenRect (int32_t arg1,int32_t arg2,int32_t arg3,float *arg4,float *arg5,float *arg6, float *arg7)
+uint32_t Portal_GetScreenRect(int32_t arg1, int32_t arg2, int32_t arg3, float *arg4, float *arg5, float *arg6, float *arg7)
 {
   float fVal1;
   int32_t iVal2;
@@ -26,23 +26,23 @@ uint32_t Portal_GetScreenRect (int32_t arg1,int32_t arg2,int32_t arg3,float *arg
   float fVal7;
   float fVal8;
   float fVal9;
-  float *fPtr10;
+  float * fPtr10;
   int32_t iVal11;
   int32_t iVal12;
   int32_t iVal13;
-  float *fPtr14;
-  int32_t *ptrVal15;
+  float * fPtr14;
+  int32_t * ptrVal15;
   int32_t iVal16;
-  uint32_t *uPtr17;
-  uint32_t *uPtr18;
+  uint32_t * uPtr17;
+  uint32_t * uPtr18;
   uint32_t stackArr_bdc [7];
   uint32_t stackArr_bc0 [7];
   uint32_t stackArr_ba4 [4];
   uint32_t stackU_b94;
-  float *stackFPtr_b90;
-  float *stackFPtr_b8c;
-  float **ppfStack_b88;
-  float **ppfStack_b84;
+  float * stackFPtr_b90;
+  float * stackFPtr_b8c;
+  float ** ppfStack_b88;
+  float ** ppfStack_b84;
   float local_b70;
   float local_b6c;
   float local_b68;
@@ -52,10 +52,10 @@ uint32_t Portal_GetScreenRect (int32_t arg1,int32_t arg2,int32_t arg3,float *arg
   float local_b58;
   float local_b54;
   float local_b50;
-  float *local_b4c;
-  float *local_b48;
+  float * local_b4c;
+  float * local_b48;
   float local_b44;
-  float *local_b40;
+  float * local_b40;
   float local_b3c;
   float local_b38;
   float local_b34;
@@ -66,7 +66,7 @@ uint32_t Portal_GetScreenRect (int32_t arg1,int32_t arg2,int32_t arg3,float *arg
   float local_b20;
   float local_b1c;
   float local_b18;
-  int32_t *local_b14;
+  int32_t * local_b14;
   int32_t local_b10;
   int32_t local_b0c;
   float local_b08;
@@ -83,7 +83,7 @@ uint32_t Portal_GetScreenRect (int32_t arg1,int32_t arg2,int32_t arg3,float *arg
   local_b10 = 0;
   iVal16 = *(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x6c) + arg2 * 4) + 0xc) + 0xc);
   ptrVal15 = (int32_t *)(*(int32_t *)(iVal16 + 0x98) + arg3 * 0x14);
-  if (*(char *)(*(int32_t *)(*(int32_t *)(iVal16 + 0x98) + 0x10 + arg3 * 0x14) + 0x14c + globalData_00a5e354) !=
+  if (*(char *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(iVal16 + 0x98) + 0x10 + arg3 * 0x14) + 0x14c + globalData_00a5e354)) !=
       '\0') {
     iVal13 = ptrVal15[2];
     iVal11 = *(int32_t *)(iVal16 + 0x90);
@@ -102,20 +102,20 @@ uint32_t Portal_GetScreenRect (int32_t arg1,int32_t arg2,int32_t arg3,float *arg
     fVal4 = fVal6 * fVal7 - fVal9 * fVal5;
     fVal5 = -(fVal6 * fVal1 - fVal8 * fVal5);
     fVal1 = fVal9 * fVal1 - fVal8 * fVal7;
-    local_b4c = (float *)(fVal5 * *(float *)(arg1 + 0x74) +
-                         fVal1 * *(float *)(arg1 + 0x78) + fVal4 * *(float *)(arg1 + 0x70));
-    local_b48 = (float *)(fVal5 * *(float *)(arg1 + 0x80) +
-                         fVal1 * *(float *)(arg1 + 0x84) + fVal4 * *(float *)(arg1 + 0x7c));
+    local_b4c = (float *)(uintptr_t)(int64_t)((fVal5 * *(float *)(arg1 + 0x74) +
+                         fVal1 * *(float *)(arg1 + 0x78) + fVal4 * *(float *)(arg1 + 0x70)));
+    local_b48 = (float *)(uintptr_t)(int64_t)((fVal5 * *(float *)(arg1 + 0x80) +
+                         fVal1 * *(float *)(arg1 + 0x84) + fVal4 * *(float *)(arg1 + 0x7c)));
     local_b44 = fVal5 * *(float *)(arg1 + 0x8c) +
                 fVal1 * *(float *)(arg1 + 0x90) + fVal4 * *(float *)(arg1 + 0x88);
-    if ((((float)local_b4c != 0.0) || ((float)local_b48 != 0.0)) ||
-       (local_b40 = local_b4c, local_b3c = (float)local_b48, local_b38 = local_b44, local_b44 != 0.0
+    if (((igi_pointer_float(local_b4c) != 0.0) || (igi_pointer_float(local_b48) != 0.0)) ||
+       (local_b40 = local_b4c, local_b3c = igi_pointer_float(local_b48), local_b38 = local_b44, local_b44 != 0.0
        )) {
       local_b38 = 1.0 / SQRT(local_b44 * local_b44 +
-                             (float)local_b48 * (float)local_b48 +
-                             (float)local_b4c * (float)local_b4c);
-      local_b40 = (float *)((float)local_b4c * local_b38);
-      local_b3c = (float)local_b48 * local_b38;
+                             igi_pointer_float(local_b48) * igi_pointer_float(local_b48) +
+                             igi_pointer_float(local_b4c) * igi_pointer_float(local_b4c));
+      local_b40 = (float *)(uintptr_t)(int64_t)((igi_pointer_float(local_b4c) * local_b38));
+      local_b3c = igi_pointer_float(local_b48) * local_b38;
       local_b38 = local_b44 * local_b38;
     }
     local_b30 = *fPtr10 * *(float *)(arg1 + 0x7c) +
@@ -142,8 +142,8 @@ uint32_t Portal_GetScreenRect (int32_t arg1,int32_t arg2,int32_t arg3,float *arg
     local_b54 = local_b58;
     local_b14 = ptrVal15;
     local_b0c = iVal16;
-    if (fVal4 * (float)local_b40 + fVal5 * local_b3c + fVal1 * local_b38 < 0.0) {
-      local_b70 = -(float)local_b40;
+    if (fVal4 * igi_pointer_float(local_b40) + fVal5 * local_b3c + fVal1 * local_b38 < 0.0) {
+      local_b70 = -igi_pointer_float(local_b40);
       local_b6c = -local_b3c;
       ppfStack_b84 = &local_b40;
       ppfStack_b88 = (float **)&local_b70;

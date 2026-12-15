@@ -3,7 +3,7 @@
  *
  * Name      : GOGameLang
  * Module    : misc
- * Signature : void GOGameLang(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t GOGameLang(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-void GOGameLang(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t GOGameLang(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
-  char *_Str1;
+  char * _Str1;
   int32_t iVal1;
   uint32_t uVal2;
-  uint8_t **uPtrPtr3;
-  uint8_t **_Str2;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr3;
+  uint8_t ** _Str2;
+  uint8_t * stackPtrArr_18 [6];
 
   _Str2 = &globalPointer_005382c8;
   _Str1 = (char *)AppContext_GetCountry();

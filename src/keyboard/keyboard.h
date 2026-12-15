@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void Keyboard_Close(void);
-void Keyboard_Open(void);
-void Keyboard_SetBlocked(uint8_t arg1);
-void Keyboard_SetPresent(void);
-void Keyboard_Update(void);
-uint32_t Keyboard_VKToDIK(uint32_t arg1,uint32_t arg2);
-uint32_t Keyboard_WinProcCB (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4);
+uint32_t Keyboard_Close();
+uint32_t Keyboard_Open();
+uint32_t Keyboard_SetBlocked();
+uint32_t Keyboard_SetPresent();
+uint32_t Keyboard_Update();
+uint32_t Keyboard_VKToDIK();
+uint32_t Keyboard_WinProcCB();
 
 #ifdef __cplusplus
 }

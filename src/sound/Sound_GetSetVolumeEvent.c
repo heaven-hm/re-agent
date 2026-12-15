@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetSetVolumeEvent
  * Module    : sound
- * Signature : void Sound_GetSetVolumeEvent(void)
+ * Signature : uint32_t Sound_GetSetVolumeEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void Sound_GetSetVolumeEvent(void)
+uint32_t Sound_GetSetVolumeEvent(void)
 {
   if (globalData_00548817 == -1) {
     globalData_00548817 = QTask_UnableToAllocateEven(0);

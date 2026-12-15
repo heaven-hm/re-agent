@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Config
  * Module    : core
- * Signature : void M16A2_Config(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t M16A2_Config(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void M16A2_Config(uint32_t arg1,uint32_t *arg2)
+uint32_t M16A2_Config(uint32_t arg1, uint32_t *arg2)
 {
   char cVal1;
   int32_t iVal2;
@@ -25,17 +25,17 @@ void M16A2_Config(uint32_t arg1,uint32_t *arg2)
   uint32_t uVal6;
   uint32_t uVal7;
   uint32_t uVal8;
-  char *cPtr9;
-  uint32_t *uPtr10;
-  char *cPtr11;
-  uint32_t *uPtr12;
+  char * cPtr9;
+  uint32_t * uPtr10;
+  char * cPtr11;
+  uint32_t * uPtr12;
   uint32_t stackArr_1c [3];
   uint32_t stackArr_10 [2];
   uint8_t stackU_8;
 
-  if (*(int32_t *)(arg2[1] + 0x6e4) != 0) {
-    Mem_Free(*(int32_t *)(arg2[1] + 0x6e4));
-    *(uint32_t *)(arg2[1] + 0x6e4) = 0;
+  if (*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) != 0) {
+    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)));
+    *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = 0;
   }
   stackArr_10[0] = globalData_005404e0;
   stackArr_1c[0] = 0x43870000;
@@ -86,9 +86,9 @@ void M16A2_Config(uint32_t arg1,uint32_t *arg2)
     cPtr11 = cPtr11 + 1;
   }
   uVal6 = Mem_Alloc(0x1c,4);
-  *(uint32_t *)(arg2[1] + 0x6e4) = uVal6;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = uVal6;
   uPtr10 = stackArr_1c;
-  uPtr12 = *(uint32_t **)(arg2[1] + 0x6e4);
+  uPtr12 = *(uint32_t **)(uintptr_t)(int64_t)((arg2[1] + 0x6e4));
   for (iVal2 = 7; iVal2 != 0; iVal2 = iVal2 + -1) {
     *uPtr12 = *uPtr10;
     uPtr10 = uPtr10 + 1;

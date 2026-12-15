@@ -17,7 +17,7 @@
 
 int32_t * SymbolTable_Create(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   int32_t iVal3;
 

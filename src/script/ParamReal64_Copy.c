@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal64_Copy
  * Module    : script
- * Signature : void ParamReal64_Copy(uint32_t *arg1,int32_t *arg2)
+ * Signature : uint32_t ParamReal64_Copy(uint32_t *arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void ParamReal64_Copy(uint32_t *arg1,int32_t *arg2)
+uint32_t ParamReal64_Copy(uint32_t *arg1, int32_t *arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
 
   uPtr1 = (uint32_t *)*arg2;
   *uPtr1 = *arg1;

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_ClampCamera
  * Module    : menu
- * Signature : void ComputerMap_ClampCamera(void)
+ * Signature : uint32_t ComputerMap_ClampCamera(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "menu.h"
 
-void ComputerMap_ClampCamera(void)
+uint32_t ComputerMap_ClampCamera(void)
 {
   double dVal1;
   double dVal2;
   double dVal3;
-  double *dPtr4;
+  double * dPtr4;
   double local_18;
 
   dPtr4 = (double *)ComputerLimit_Get();

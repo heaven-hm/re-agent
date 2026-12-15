@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_SetUnk5C
  * Module    : render
- * Signature : void TransContext_SetUnk5C(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t TransContext_SetUnk5C(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void TransContext_SetUnk5C(int32_t arg1,uint32_t arg2)
+uint32_t TransContext_SetUnk5C(int32_t arg1, uint32_t arg2)
 {
   *(uint32_t *)(arg1 + 0x5c) = arg2;
   return;

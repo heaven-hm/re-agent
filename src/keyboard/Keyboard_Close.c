@@ -3,7 +3,7 @@
  *
  * Name      : Keyboard_Close
  * Module    : keyboard
- * Signature : void Keyboard_Close(void)
+ * Signature : uint32_t Keyboard_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "keyboard.h"
 
-void Keyboard_Close(void)
+uint32_t Keyboard_Close(void)
 {
   if (globalData_005c8e28 != (int32_t *)0x0) {
     if (globalData_005c8e24 != (int32_t *)0x0) {

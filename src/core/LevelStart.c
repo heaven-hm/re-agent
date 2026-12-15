@@ -3,7 +3,7 @@
  *
  * Name      : LevelStart
  * Module    : core
- * Signature : void LevelStart(int32_t arg1)
+ * Signature : uint32_t LevelStart(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.924, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void LevelStart(int32_t arg1)
+uint32_t LevelStart(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;
@@ -71,7 +71,7 @@ void LevelStart(int32_t arg1)
   iVal1 = Model_GetInitMethod();
   if ((&globalData_00a94e84)[iVal1] != 0) {
     iVal1 = Model_GetInitMethod();
-    (*(CodePointer *)(&globalData_00a94e84)[iVal1])(0);
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal1]))(0);
   }
   SoundLoad(string_LOCAL_common_sounds_00539738);
   SoundLoad(string_MISSION_sounds_00539728);

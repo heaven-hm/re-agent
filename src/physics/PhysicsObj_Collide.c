@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Collide
  * Module    : physics
- * Signature : void PhysicsObj_Collide(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
+ * Signature : uint32_t PhysicsObj_Collide(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "physics.h"
 
-void PhysicsObj_Collide(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
+uint32_t PhysicsObj_Collide(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
 {
   float fVal1;
   int32_t iVal2;
-  float *fPtr3;
-  float *fPtr4;
-  uint32_t *uPtr5;
-  float *fPtr6;
-  double *dPtr7;
-  float *fPtr8;
-  uint32_t *uPtr9;
+  float * fPtr3;
+  float * fPtr4;
+  uint32_t * uPtr5;
+  float * fPtr6;
+  double * dPtr7;
+  float * fPtr8;
+  uint32_t * uPtr9;
   long double fVal10;
   double local_40;
   double local_38;
@@ -51,7 +51,7 @@ void PhysicsObj_Collide(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, 
   for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
     *(uint32_t *)dPtr7 = *uPtr5;
     uPtr5 = uPtr5 + 1;
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
   }
   PhysicsObj_Integrate(arg1,arg2,arg3,arg4,arg5);
   if (*(char *)(arg1 + 0x6d8) != '\0') {
@@ -152,33 +152,33 @@ void PhysicsObj_Collide(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, 
     fPtr4 = fPtr4 + 1;
     fPtr8 = fPtr8 + 1;
   }
-  local_28[0] = *(float *)(arg1 + 0x74) * *(float *)(arg1 + 0x6e8) +
+  local_28[0] = *(float *)(arg1 + 0x74) * *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e8)) +
                 *fPtr6 * *fPtr3 + fVal1 * *(float *)(arg1 + 0x6f4);
   local_28[1] = *(float *)(arg1 + 0x74) * *(float *)(arg1 + 0x6ec) +
-                *(float *)(arg1 + 0x6e0) * *fPtr6 +
+                *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e0)) * *fPtr6 +
                 *(float *)(arg1 + 0x78) * *(float *)(arg1 + 0x6f8);
-  local_28[2] = *fPtr6 * *(float *)(arg1 + 0x6e4) +
+  local_28[2] = *fPtr6 * *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e4)) +
                 *(float *)(arg1 + 0x6fc) * *(float *)(arg1 + 0x78) +
                 *(float *)(arg1 + 0x6f0) * *(float *)(arg1 + 0x74);
-  local_28[3] = *(float *)(arg1 + 0x80) * *(float *)(arg1 + 0x6e8) +
+  local_28[3] = *(float *)(arg1 + 0x80) * *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e8)) +
                 *(float *)(arg1 + 0x6f4) * *(float *)(arg1 + 0x84) +
                 *(float *)(arg1 + 0x7c) * *fPtr3;
   local_4 = *(int32_t *)(arg1 + 0x700) + 1 + *(int32_t *)(arg1 + 0x94);
-  local_18 = *(float *)(arg1 + 0x7c) * *(float *)(arg1 + 0x6e0) +
+  local_18 = *(float *)(arg1 + 0x7c) * *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e0)) +
              *(float *)(arg1 + 0x80) * *(float *)(arg1 + 0x6ec) +
              *(float *)(arg1 + 0x84) * *(float *)(arg1 + 0x6f8);
-  local_14 = *(float *)(arg1 + 0x7c) * *(float *)(arg1 + 0x6e4) +
+  local_14 = *(float *)(arg1 + 0x7c) * *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e4)) +
              *(float *)(arg1 + 0x6f0) * *(float *)(arg1 + 0x80) +
              *(float *)(arg1 + 0x6fc) * *(float *)(arg1 + 0x84);
   local_10 = *(float *)(arg1 + 0x6f4) * *(float *)(arg1 + 0x90) +
              *(float *)(arg1 + 0x88) * *fPtr3 +
-             *(float *)(arg1 + 0x6e8) * *(float *)(arg1 + 0x8c);
-  local_c = *(float *)(arg1 + 0x88) * *(float *)(arg1 + 0x6e0) +
+             *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e8)) * *(float *)(arg1 + 0x8c);
+  local_c = *(float *)(arg1 + 0x88) * *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e0)) +
             *(float *)(arg1 + 0x8c) * *(float *)(arg1 + 0x6ec) +
             *(float *)(arg1 + 0x90) * *(float *)(arg1 + 0x6f8);
   local_8 = *(float *)(arg1 + 0x6f0) * *(float *)(arg1 + 0x8c) +
             *(float *)(arg1 + 0x6fc) * *(float *)(arg1 + 0x90) +
-            *(float *)(arg1 + 0x88) * *(float *)(arg1 + 0x6e4);
+            *(float *)(arg1 + 0x88) * *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e4));
   fPtr4 = local_28;
   for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
     *fPtr3 = *fPtr4;

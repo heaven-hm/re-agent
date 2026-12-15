@@ -3,7 +3,7 @@
  *
  * Name      : View_Project
  * Module    : misc
- * Signature : void View_Project(float *arg1,float *arg2,float *arg3,double *arg4)
+ * Signature : uint32_t View_Project(float *arg1, float *arg2, float *arg3, double *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void View_Project(float *arg1,float *arg2,float *arg3,double *arg4)
+uint32_t View_Project(float *arg1, float *arg2, float *arg3, double *arg4)
 {
   float fVal1;
   float fVal2;

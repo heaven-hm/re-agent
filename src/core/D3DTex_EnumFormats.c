@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_EnumFormats
  * Module    : core
- * Signature : void D3DTex_EnumFormats(void)
+ * Signature : uint32_t D3DTex_EnumFormats(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void D3DTex_EnumFormats(void)
+uint32_t D3DTex_EnumFormats(void)
 {
   globalData_00a7cebc = 0;
   (**(CodePointer **)(*globalData_005ca114 + 0x10))(globalData_005ca114,D3DTex_AddFormat,0);

@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Close
  * Module    : mp
- * Signature : void Mp5sd_Close(void)
+ * Signature : uint32_t Mp5sd_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "mp.h"
 
-void Mp5sd_Close(void)
+uint32_t Mp5sd_Close(void)
 {
   TaskType_Free(globalData_005be374);
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_LoadParameters
  * Module    : menu
- * Signature : void MenuTextConditional_LoadParameters(int32_t arg1)
+ * Signature : uint32_t MenuTextConditional_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "menu.h"
 
-void MenuTextConditional_LoadParameters(int32_t arg1)
+uint32_t MenuTextConditional_LoadParameters(int32_t arg1)
 {
   char cVal1;
   uint32_t uVal2;
   long double fVal3;
-  char *cPtr4;
+  char * cPtr4;
   uint32_t stackU_8;
 
   cVal1 = VarString_HasExpr(arg1 + 0x16c);

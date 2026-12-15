@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Download
  * Module    : render
- * Signature : void Texture_Download(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
+ * Signature : uint32_t Texture_Download(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Texture_Download(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
+uint32_t Texture_Download(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
 {
   uint32_t local_30;
   uint32_t local_2c;
@@ -38,6 +38,6 @@ void Texture_Download(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, u
   local_10 = arg6;
   local_c = 0;
   local_28 = 0;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fb0])(&local_30);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb0]))(&local_30);
   return;
 }

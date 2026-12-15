@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Run
  * Module    : menu
- * Signature : void StatusScreen_Run(int32_t arg1)
+ * Signature : uint32_t StatusScreen_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "menu.h"
 
-void StatusScreen_Run(int32_t arg1)
+uint32_t StatusScreen_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   float fVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
 
-  fVal2 = *(float *)(arg1 + 0x4e8) + 0.06666667;
-  *(float *)(arg1 + 0x4e8) = fVal2;
+  fVal2 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x4e8)) + 0.06666667;
+  *(float *)(uintptr_t)(int64_t)((arg1 + 0x4e8)) = fVal2;
   if (2.0 < fVal2) {
-    *(uint32_t *)(arg1 + 0x4e8) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x4e8)) = 0;
   }
   uPtr4 = *(uint32_t **)(arg1 + 8);
   if ((*uPtr4 != 0) && (uPtr4 != (uint32_t *)0x0)) {

@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_SetRenderStates
  * Module    : core
- * Signature : void D3DQVertex_SetRenderStates(void)
+ * Signature : uint32_t D3DQVertex_SetRenderStates(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-void D3DQVertex_SetRenderStates(void)
+uint32_t D3DQVertex_SetRenderStates(void)
 {
+  uint32_t uRam00000001;
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x2f,0);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1c,0);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1d,0);

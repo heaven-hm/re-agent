@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_SetMode
  * Module    : d3d
- * Signature : void Direct3D_SetMode(uint32_t *arg1)
+ * Signature : uint32_t Direct3D_SetMode(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.688, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "d3d.h"
 
-void Direct3D_SetMode(uint32_t *arg1)
+uint32_t Direct3D_SetMode(uint32_t *arg1)
 {
   char cVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  int32_t *ptrVal4;
+  uint32_t * uPtr3;
+  int32_t * ptrVal4;
   DWORD DVar5;
   WPARAM WVar6;
   HWND pHVar7;
@@ -29,16 +29,16 @@ void Direct3D_SetMode(uint32_t *arg1)
   int32_t iVal10;
   uint32_t uVal11;
   uint32_t uVal12;
-  uint32_t *uPtr13;
-  char *cPtr14;
-  char *cPtr15;
+  uint32_t * uPtr13;
+  char * cPtr14;
+  char * cPtr15;
   tagMSG tStack_f08;
-  int32_t *piStack_eec;
-  char *stackCPtr_ee8;
-  char *stackCPtr_ee4;
-  int32_t *piStack_ee0;
-  uint8_t *stackUPtr_edc;
-  int32_t *piStack_ed8;
+  int32_t * piStack_eec;
+  char * stackCPtr_ee8;
+  char * stackCPtr_ee4;
+  int32_t * piStack_ee0;
+  uint8_t * stackUPtr_edc;
+  int32_t * piStack_ed8;
   uint8_t stackArr_ec2 [6];
   int32_t aiStack_ebc [2];
   HWND__ aHStack_eb4 [2];
@@ -47,11 +47,11 @@ void Direct3D_SetMode(uint32_t *arg1)
   uint8_t stackArr_e94 [1024];
   char acStack_a94 [128];
   int32_t stackI_a14;
-  char *stackCPtr_a10;
-  uint8_t *stackUPtr_a08;
-  int32_t *piStack_a04;
+  char * stackCPtr_a10;
+  uint8_t * stackUPtr_a08;
+  int32_t * piStack_a04;
   uint8_t stackArr_4f8 [256];
-  char *stackCPtr_3f8;
+  char * stackCPtr_3f8;
 
   piStack_ed8 = (int32_t *)0x493d5f;
   iVal2 = AppContext_IsFullscreen();
@@ -115,11 +115,11 @@ void Direct3D_SetMode(uint32_t *arg1)
     cPtr15 = cPtr15 + 1;
   }
   piStack_ed8 = &stackI_a14;
-  stackUPtr_edc = (uint8_t *)0x493e2d;
+  stackUPtr_edc = (uint8_t *)(uintptr_t)(int64_t)(0x493e2d);
   Display_EnumDrivers();
   if (aiStack_ebc[0] == 0) {
     piStack_ed8 = (int32_t *)string_Direct3D_device_not_found_005437c4;
-    stackUPtr_edc = (uint8_t *)0x493e42;
+    stackUPtr_edc = (uint8_t *)(uintptr_t)(int64_t)(0x493e42);
     Error_Show();
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -134,14 +134,14 @@ void Direct3D_SetMode(uint32_t *arg1)
     stackUPtr_edc = &globalData_00534a50;
     piStack_ee0 = (int32_t *)&globalData_005ca10c;
     stackCPtr_ee4 = stackCPtr_3f8;
-    stackCPtr_ee8 = (char *)0x493e7b;
+    stackCPtr_ee8 = (char *)(uintptr_t)(int64_t)(0x493e7b);
     ptrVal4 = (int32_t *)Unresolved_004AF752();
     if (ptrVal4 != (int32_t *)0x0) {
       stackUPtr_edc = stackArr_e94;
       piStack_ed8 = (int32_t *)string_Couldn_t_create_DirectDraw_objec_005424c8;
-      piStack_ee0 = (int32_t *)0x493e90;
+      piStack_ee0 = (int32_t *)(uintptr_t)(int64_t)(0x493e90);
       Game_DataSymbolLoad();
-      stackCPtr_ee4 = (char *)0x493e96;
+      stackCPtr_ee4 = (char *)(uintptr_t)(int64_t)(0x493e96);
       piStack_ee0 = ptrVal4;
       stackCPtr_ee4 = (char *)DDraw_GetErrorString();
       stackCPtr_ee8 = stackArr_e94;
@@ -317,7 +317,7 @@ label_0049400d:
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal2 = *(int32_t *)tStack_f08.lParam;
+  iVal2 = *(int32_t *)(uintptr_t)(int64_t)(tStack_f08.lParam);
   ptrVal4 = (int32_t *)AppContext_GethWnd();
   iVal2 = (**(CodePointer **)(iVal2 + 0x20))(tStack_f08.lParam,0);
   if (iVal2 != 0) {

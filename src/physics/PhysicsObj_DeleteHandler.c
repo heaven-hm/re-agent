@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_DeleteHandler
  * Module    : physics
- * Signature : void PhysicsObj_DeleteHandler(void)
+ * Signature : uint32_t PhysicsObj_DeleteHandler(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-void PhysicsObj_DeleteHandler(void)
+uint32_t PhysicsObj_DeleteHandler(void)
 {
   Error_Show(string_PhysicsObj_delete_handler_must_b_0054e50c);
   do {

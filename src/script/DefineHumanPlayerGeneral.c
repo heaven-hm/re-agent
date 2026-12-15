@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerGeneral
  * Module    : script
- * Signature : void DefineHumanPlayerGeneral(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t DefineHumanPlayerGeneral(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "script.h"
 
-void DefineHumanPlayerGeneral(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t DefineHumanPlayerGeneral(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   int32_t iVal2;
-  float *fPtr3;
-  uint8_t **uPtrPtr4;
+  float * fPtr3;
+  uint8_t ** uPtrPtr4;
   int32_t iVal5;
   long double fVal6;
   uint32_t stackU_20;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t * stackPtrArr_18 [6];
 
   fVal6 = (long double)Script_GetArgReal(arg3,0);
   _globalData_0056e1e8 = (float)fVal6;

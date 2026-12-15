@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Use
  * Module    : core
- * Signature : void M16A2_Use(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t M16A2_Use(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void M16A2_Use(int32_t arg1,int32_t arg2)
+uint32_t M16A2_Use(int32_t arg1, int32_t arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   uint32_t uVal3;
   uint32_t uVal4;
@@ -28,7 +28,7 @@ void M16A2_Use(int32_t arg1,int32_t arg2)
   float stackF_2c;
   uint8_t stackArr_28 [40];
 
-  fPtr1 = *(float **)(*(int32_t *)(arg1 + 0x128) + 0x6e4);
+  fPtr1 = *(float **)(uintptr_t)(int64_t)((*(int32_t *)(arg1 + 0x128) + 0x6e4));
   uVal3 = Human_GetEvent0();
   uVal4 = Gun_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);

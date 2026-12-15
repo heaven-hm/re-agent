@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPushS
  * Module    : qtask
- * Signature : void Qvm_OpPushS(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpPushS(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "qtask.h"
 
-void Qvm_OpPushS(int32_t *arg1)
+uint32_t Qvm_OpPushS(int32_t *arg1)
 {
   char cVal1;
   uint32_t uVal2;
   uint32_t uVal3;
-  char *cPtr4;
+  char * cPtr4;
 
   cVal1 = *(char *)(*arg1 + arg1[5]);
   if (cVal1 == '\a') {

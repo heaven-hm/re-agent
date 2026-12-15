@@ -3,7 +3,7 @@
  *
  * Name      : StateMachine_Init
  * Module    : misc
- * Signature : void StateMachine_Init(uint32_t *arg1,uint32_t arg2,int32_t arg3,int32_t arg4, uint32_t arg5,uint32_t arg6)
+ * Signature : uint32_t StateMachine_Init(uint32_t *arg1, uint32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, uint32_t arg6)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void StateMachine_Init(uint32_t *arg1,uint32_t arg2,int32_t arg3,int32_t arg4, uint32_t arg5,uint32_t arg6)
+uint32_t StateMachine_Init(uint32_t *arg1, uint32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, uint32_t arg6)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   *arg1 = arg2;
   arg1[1] = arg3;

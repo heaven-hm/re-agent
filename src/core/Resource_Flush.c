@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Flush
  * Module    : core
- * Signature : void Resource_Flush(int32_t arg1)
+ * Signature : uint32_t Resource_Flush(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "core.h"
 
-void Resource_Flush(int32_t arg1)
+uint32_t Resource_Flush(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
 
-  uPtr3 = (uint32_t *)*globalData_00943e38;
+  uPtr3 = (uint32_t *)(uintptr_t)(int64_t)(*globalData_00943e38);
   uPtr2 = globalData_00943e38;
   while( true ) {
     uPtr1 = uPtr3;

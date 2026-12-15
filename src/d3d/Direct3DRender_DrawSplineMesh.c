@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSplineMesh
  * Module    : d3d
- * Signature : void Direct3DRender_DrawSplineMesh(int32_t *arg1)
+ * Signature : uint32_t Direct3DRender_DrawSplineMesh(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_DrawSplineMesh(int32_t *arg1)
+uint32_t Direct3DRender_DrawSplineMesh(int32_t *arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   uint32_t uVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   int32_t unaffEBX;
   int32_t iVal6;
   int32_t unaffESI;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  uint8_t *uPtr9;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  uint8_t * uPtr9;
   uint8_t stackArr_8c [8];
   float stackF_84;
   float stackF_80;
@@ -133,8 +133,7 @@ void Direct3DRender_DrawSplineMesh(int32_t *arg1)
                                  ((long double)*(double *)(iVal1 + 0x28) - (long double)_globalData_00bcab10) +
                                  (long double)globalData_00bcab00 *
                                  ((long double)*(double *)(iVal1 + 0x30) - (long double)_globalData_00bcab18));
-              uPtr5 = (uint32_t *)
-                       SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Spline,0x30,stackF_50);
+              uPtr5 = (uint32_t *)(uintptr_t)(int64_t)(SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Spline,0x30,stackF_50));
               uPtr7 = (uint32_t *)(iVal1 + 0x20);
               uPtr8 = uPtr5;
               for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {

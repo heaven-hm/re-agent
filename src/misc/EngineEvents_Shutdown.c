@@ -3,7 +3,7 @@
  *
  * Name      : EngineEvents_Shutdown
  * Module    : misc
- * Signature : void EngineEvents_Shutdown(void)
+ * Signature : uint32_t EngineEvents_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void EngineEvents_Shutdown(void)
+uint32_t EngineEvents_Shutdown(void)
 {
   TaskEvent_Free(globalData_00a845e0);
   TaskEvent_Free(globalData_00a845e1);

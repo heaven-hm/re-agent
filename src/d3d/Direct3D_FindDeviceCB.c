@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_FindDeviceCB
  * Module    : d3d
- * Signature : bool Direct3D_FindDeviceCB (uint32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t *arg4)
+ * Signature : bool Direct3D_FindDeviceCB(uint32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t *arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "d3d.h"
 
-bool Direct3D_FindDeviceCB (uint32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t *arg4)
+bool Direct3D_FindDeviceCB(uint32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t *arg4)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
-  int32_t *ptrVal3;
-  uint32_t *uPtr4;
+  int32_t * ptrVal2;
+  int32_t * ptrVal3;
+  uint32_t * uPtr4;
   bool bVal5;
 
   iVal1 = 4;

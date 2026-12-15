@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Aim
  * Module    : anim
- * Signature : void AnimCam_Aim(int32_t arg1)
+ * Signature : uint32_t AnimCam_Aim(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimCam_Aim(int32_t arg1)
+uint32_t AnimCam_Aim(int32_t arg1)
 {
   double dVal1;
   double dVal2;
@@ -23,12 +23,12 @@ void AnimCam_Aim(int32_t arg1)
   float fVal4;
   bool bVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  uint64_t *uPtr8;
-  float *fPtr9;
-  double *dPtr10;
-  uint32_t *uPtr11;
-  float *fPtr12;
+  uint32_t * uPtr7;
+  uint64_t * uPtr8;
+  float * fPtr9;
+  double * dPtr10;
+  uint32_t * uPtr11;
+  float * fPtr12;
   float stackF_160;
   float stackF_158;
   uint64_t stackU_154;
@@ -184,15 +184,15 @@ label_005292c9:
     stackF_158 = stackF_158 * fVal4;
   }
   stackF_88 = fVal3 - 0.0;
-  igi_subpiece32((const void *)&(stackD_14c), 0) = 0.0;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackD_14c))){(const void *)&(stackD_14c)}), 0, 0.0);
   fVal4 = -(stackF_160 - 0.0);
   stackF_ec = fVal4 * stackF_158 - fVal3 * 0.0;
   local_13c[1] = -(stackF_88 * stackF_158 - stackF_160 * 0.0);
   stackF_e4 = stackF_88 * fVal3 - fVal4 * stackF_160;
   if ((stackF_88 != 0.0) || (fVal4 != 0.0)) {
-    igi_subpiece32((const void *)&(stackD_14c), 0) = 1.0 / SQRT(stackF_88 * stackF_88 + fVal4 * fVal4 + 0.0);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackD_14c))){(const void *)&(stackD_14c)}), 0, 1.0 / SQRT(stackF_88 * stackF_88 + fVal4 * fVal4 + 0.0));
     stackF_88 = stackF_88 * igi_subpiece32((const void *)&(stackD_14c), 0);
-    igi_subpiece32((const void *)&(stackD_14c), 0) = igi_subpiece32((const void *)&(stackD_14c), 0) * 0.0;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackD_14c))){(const void *)&(stackD_14c)}), 0, igi_subpiece32((const void *)&(stackD_14c), 0) * 0.0);
   }
   stackU_154 = (double)((uint64_t)(((uint64_t)(fVal4) << 32) | ((uint64_t)(stackF_88) & 0xFFFFFFFFULL)));
   if ((stackF_ec == 0.0) && (local_13c[1] == 0.0)) {
@@ -264,7 +264,7 @@ label_005294b0:
     for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
       *(uint32_t *)dPtr10 = *(uint32_t *)uPtr8;
       uPtr8 = (uint64_t *)((int32_t)uPtr8 + 4);
-      dPtr10 = (double *)((int32_t)dPtr10 + 4);
+      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     }
   }
   *(uint32_t *)(arg1 + 0xd0) = 0x3f800000;
@@ -284,7 +284,7 @@ label_005294b0:
   uPtr7 = (uint32_t *)(arg1 + 0xb8);
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *uPtr7 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     uPtr7 = uPtr7 + 1;
   }
   *(double *)(arg1 + 0x148) = dVal1 + dVal2;

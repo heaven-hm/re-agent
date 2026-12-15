@@ -3,7 +3,7 @@
  *
  * Name      : AI_RmS
  * Module    : ai
- * Signature : void AI_RmS(uint32_t *arg1)
+ * Signature : uint32_t AI_RmS(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.375, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "ai.h"
 
-void AI_RmS(uint32_t *arg1)
+uint32_t AI_RmS(uint32_t *arg1)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   char cVal4;
-  double *dPtr5;
-  double *dPtr6;
-  float *fPtr7;
+  double * dPtr5;
+  double * dPtr6;
+  float * fPtr7;
   uint32_t uVal8;
   int16_t sVal9;
-  uint8_t *uPtr10;
+  uint8_t * uPtr10;
   uint32_t uVal11;
   int32_t iVal12;
-  char *cPtr13;
+  char * cPtr13;
   float local_120;
   float local_11c;
   float local_118;
@@ -72,7 +72,7 @@ void AI_RmS(uint32_t *arg1)
         uPtr10 = (uint8_t *)Resource_Load(arg1[9],0);
       }
       uVal11 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,0);
-      igi_subpiece32((const void *)&(local_114), 0) = (uint32_t)(int64_t)ROUND(local_104);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_114))){(const void *)&(local_114)}), 0, (uint32_t)(int64_t)ROUND(local_104));
       uVal8 = (uint32_t)local_114;
       local_114 = (int64_t)ROUND(local_108);
       Computer_DrawWrapped((uint32_t)local_114,uVal8,0x44051eb8,0x80,0x80,uPtr10,uVal11);
@@ -100,7 +100,7 @@ void AI_RmS(uint32_t *arg1)
           uPtr10 = (uint8_t *)Resource_Load(arg1[10],0);
         }
         uVal11 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,0);
-        igi_subpiece32((const void *)&(local_114), 0) = (uint32_t)(int64_t)ROUND(local_104);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_114))){(const void *)&(local_114)}), 0, (uint32_t)(int64_t)ROUND(local_104));
         uVal8 = (uint32_t)local_114;
         local_114 = (int64_t)ROUND(local_108);
         Computer_DrawWrapped((uint32_t)local_114,uVal8,0x44051eb8,0x80,0x80,uPtr10,uVal11);

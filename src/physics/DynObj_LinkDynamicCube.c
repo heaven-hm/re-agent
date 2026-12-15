@@ -3,7 +3,7 @@
  *
  * Name      : DynObj_LinkDynamicCube
  * Module    : physics
- * Signature : void DynObj_LinkDynamicCube(int32_t *arg1,CodePointer *arg2,uint32_t arg3)
+ * Signature : uint32_t DynObj_LinkDynamicCube(int32_t *arg1, CodePointer *arg2, uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "physics.h"
 
-void DynObj_LinkDynamicCube(int32_t *arg1,CodePointer *arg2,uint32_t arg3)
+uint32_t DynObj_LinkDynamicCube(int32_t *arg1, CodePointer *arg2, uint32_t arg3)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t local_4;

@@ -3,7 +3,7 @@
  *
  * Name      : GuardTemplate_Free
  * Module    : ai
- * Signature : void GuardTemplate_Free(int32_t arg1)
+ * Signature : uint32_t GuardTemplate_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "ai.h"
 
-void GuardTemplate_Free(int32_t arg1)
+uint32_t GuardTemplate_Free(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  int32_t *ptrVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr1;
+  int32_t * ptrVal2;
+  uint32_t * uPtr3;
   int32_t iVal4;
 
   uPtr1 = *(uint32_t **)(arg1 + 8);
@@ -32,7 +32,7 @@ void GuardTemplate_Free(int32_t arg1)
       else {
         uPtr3 = (uint32_t *)(-(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2);
       }
-      GuardTemplate_Free(uPtr1);
+      ((uint32_t (*)())GuardTemplate_Free)(uPtr1);
       uPtr1 = uPtr3;
     }
   }

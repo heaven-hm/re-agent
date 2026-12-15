@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Delete
  * Module    : ambientarea
- * Signature : void AmbientArea_Delete(int32_t arg1)
+ * Signature : uint32_t AmbientArea_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ambientarea.h"
 
-void AmbientArea_Delete(int32_t arg1)
+uint32_t AmbientArea_Delete(int32_t arg1)
 {
   if (*(int32_t *)(arg1 + 0x1b8) != 0) {
     TaskRef_Remove(*(int32_t *)(arg1 + 0x1b8));

@@ -17,12 +17,13 @@
 
 uint32_t * VirModel_Add(char *arg1)
 {
+  uint32_t ___d_00548210;
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  char *cPtr5;
-  char *cPtr6;
+  char * cPtr5;
+  char * cPtr6;
 
   if (arg1 == (char *)0x0) {
     return (uint32_t *)0x0;

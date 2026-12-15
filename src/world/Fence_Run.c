@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Run
  * Module    : world
- * Signature : void Fence_Run(int32_t arg1)
+ * Signature : uint32_t Fence_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "world.h"
 
-void Fence_Run(int32_t arg1)
+uint32_t Fence_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   float fVal2;
   char cVal3;
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  double *dPtr8;
-  double *dPtr9;
+  uint32_t * uPtr7;
+  double * dPtr8;
+  double * dPtr9;
   long double fVal10;
   int64_t lStack_60;
   float afStack_54 [3];
@@ -70,8 +70,8 @@ void Fence_Run(int32_t arg1)
       dPtr9 = &stackD_48;
       for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
         *(uint32_t *)dPtr9 = *(uint32_t *)dPtr8;
-        dPtr8 = (double *)((int32_t)dPtr8 + 4);
-        dPtr9 = (double *)((int32_t)dPtr9 + 4);
+        dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
+        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
       }
       stackD_48 = stackD_18 + *(double *)(arg1 + 0x20);
       stackD_40 = stackD_40 + *(double *)(arg1 + 0x28);

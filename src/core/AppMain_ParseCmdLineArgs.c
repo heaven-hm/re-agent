@@ -3,7 +3,7 @@
  *
  * Name      : AppMain_ParseCmdLineArgs
  * Module    : core
- * Signature : void AppMain_ParseCmdLineArgs(char *arg1,CodePointer *arg2)
+ * Signature : uint32_t AppMain_ParseCmdLineArgs(char *arg1, CodePointer *arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-void AppMain_ParseCmdLineArgs(char *arg1,CodePointer *arg2)
+uint32_t AppMain_ParseCmdLineArgs(char *arg1, CodePointer *arg2)
 {
   bool bVal1;
   char cVal2;
-  char *cPtr3;
+  char * cPtr3;
   char cVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  char *cPtr7;
+  char * cPtr7;
   int32_t iVal8;
-  char *cPtr9;
+  char * cPtr9;
   char local_200 [512];
 
   cPtr3 = (char *)AppContext_GetCmdLine();

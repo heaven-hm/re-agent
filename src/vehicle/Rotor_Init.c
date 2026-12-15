@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_Init
  * Module    : vehicle
- * Signature : void Rotor_Init(void)
+ * Signature : uint32_t Rotor_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Rotor_Init(void)
+uint32_t Rotor_Init(void)
 {
   uint16_t uVal1;
   uint32_t uVal2;

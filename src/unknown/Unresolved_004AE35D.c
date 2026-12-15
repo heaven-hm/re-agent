@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AE35D
  * Module    : unknown
- * Signature : int32_t Unresolved_004AE35D(uint32_t arg1,int32_t arg2)
+ * Signature : int32_t Unresolved_004AE35D(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AE35D(uint32_t arg1,int32_t arg2)
+int32_t Unresolved_004AE35D(uint32_t arg1, int32_t arg2)
 {
   uint8_t bVal1;
   uint8_t bVal2;

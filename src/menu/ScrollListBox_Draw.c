@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Draw
  * Module    : menu
- * Signature : void ScrollListBox_Draw(float arg1)
+ * Signature : uint32_t ScrollListBox_Draw(double arg1)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Draw(float arg1)
+uint32_t ScrollListBox_Draw(double arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   int32_t iVal7;
   int32_t stackI_14;
   int32_t stackI_10;
 
   iVal1 = (int32_t)arg1;
-  iVal2 = MenuManager_GetFade(*(uint32_t *)((int32_t)arg1 + 0x44));
+  iVal2 = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)));
   arg1 = (float)(iVal2 + -8) * 0.125;
   if (arg1 <= 0.0) {
     arg1 = 0.0;

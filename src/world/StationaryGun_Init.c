@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Init
  * Module    : world
- * Signature : void StationaryGun_Init(void)
+ * Signature : uint32_t StationaryGun_Init(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void StationaryGun_Init(void)
+uint32_t StationaryGun_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

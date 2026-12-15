@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_IsVisible
  * Module    : ai
- * Signature : uint32_t AIDetection_IsVisible(float arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
+ * Signature : uint32_t AIDetection_IsVisible(double arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-uint32_t AIDetection_IsVisible(float arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
+uint32_t AIDetection_IsVisible(double arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
 {
   char cVal1;
   uint32_t uVal2;

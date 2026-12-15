@@ -3,7 +3,7 @@
  *
  * Name      : MipMapControl_Close
  * Module    : misc
- * Signature : void MipMapControl_Close(void)
+ * Signature : uint32_t MipMapControl_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void MipMapControl_Close(void)
+uint32_t MipMapControl_Close(void)
 {
   uint16_t extraOutVar;
 

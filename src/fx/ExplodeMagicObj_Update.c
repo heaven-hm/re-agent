@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeMagicObj_Update
  * Module    : fx
- * Signature : void ExplodeMagicObj_Update(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t ExplodeMagicObj_Update(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void ExplodeMagicObj_Update(int32_t arg1,uint32_t arg2)
+uint32_t ExplodeMagicObj_Update(int32_t arg1, uint32_t arg2)
 {
   float fVal1;
   long double fVal2;

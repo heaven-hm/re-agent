@@ -3,7 +3,7 @@
  *
  * Name      : Stream_Close
  * Module    : misc
- * Signature : void Stream_Close(void)
+ * Signature : uint32_t Stream_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Stream_Close(void)
+uint32_t Stream_Close(void)
 {
   if (globalData_005ca194 != 0) {
     File_Close(globalData_005ca194);

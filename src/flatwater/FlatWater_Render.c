@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_Render
  * Module    : flatwater
- * Signature : void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
+ * Signature : uint32_t FlatWater_Render(float *arg1, double arg2, double arg3, double arg4, double arg5)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "flatwater.h"
 
-void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
+uint32_t FlatWater_Render(float *arg1, double arg2, double arg3, double arg4, double arg5)
 {
+  uint32_t register0x00000010;
   float fVal1;
   float fVal2;
   uint32_t uVal3;
@@ -31,20 +32,20 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
   float fVal12;
   float fVal13;
   bool bVal14;
-  uint32_t *uPtr15;
-  float *fPtr16;
+  uint32_t * uPtr15;
+  float * fPtr16;
   int32_t iVal17;
-  uint32_t *uPtr18;
-  float *fPtr19;
+  uint32_t * uPtr18;
+  float * fPtr19;
   int32_t iVal20;
-  int32_t *ptrVal21;
+  int32_t * ptrVal21;
   uint32_t uVal22;
   int32_t iVal23;
-  uint32_t *uPtr24;
+  uint32_t * uPtr24;
   long double fVal25;
   int32_t iStack00000018;
   int32_t iStack0000001c;
-  int32_t *piStack00000028;
+  int32_t * piStack00000028;
   float inStack0000002c;
   float inStack00000030;
   int32_t iStack00000034;
@@ -117,31 +118,31 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
           if ((0.0 < fVal12) && (0.0 < fVal13)) {
             TransContext_ProjectView();
             TransContext_ProjectView();
-            arg1 = (float *)(arg2 - arg4);
+            arg1 = (float *)(uintptr_t)(int64_t)((arg2 - arg4));
             inStack0000008c = (uint32_t)(arg4 < arg2 != fVal1 < 0.0);
             fVal10 = (float)iStack00000018 * 0.1 * (float)iStack00000018 * 0.1 *
-                     ((fVal11 - (float)arg1 * 0.5) - (arg5 + arg3) * 0.5);
+                     ((fVal11 - igi_pointer_float(arg1) * 0.5) - (arg5 + arg3) * 0.5);
             arg5 = fVal10 + arg5;
             arg3 = fVal10 + arg3;
             if ((0.0 <= fVal12) && (0.0 <= fVal13)) {
               if (arg4 <= arg2) {
                 *fPtr19 = (((_globalData_00bcabc0 + globalData_00bcabb8) - arg4) * (arg3 - arg5)) /
-                           (float)arg1 + arg5;
+                           igi_pointer_float(arg1) + arg5;
                 *fPtr16 = _globalData_00bcabc0 + globalData_00bcabb8;
               }
               else {
-                *fPtr19 = ((globalData_00bcabb8 - arg4) * (arg3 - arg5)) / (float)arg1 +
+                *fPtr19 = ((globalData_00bcabb8 - arg4) * (arg3 - arg5)) / igi_pointer_float(arg1) +
                            arg5;
                 *fPtr16 = globalData_00bcabb8;
               }
               if ((*fPtr19 < globalData_00bcabbc) || (_globalData_00bcabc4 + globalData_00bcabbc < *fPtr19)) {
                 if (arg5 <= arg3) {
-                  *fPtr16 = (((_globalData_00bcabc4 + globalData_00bcabbc) - arg5) * (float)arg1) /
+                  *fPtr16 = (((_globalData_00bcabc4 + globalData_00bcabbc) - arg5) * igi_pointer_float(arg1)) /
                              (arg3 - arg5) + arg4;
                   *fPtr19 = _globalData_00bcabc4 + globalData_00bcabbc;
                 }
                 else {
-                  *fPtr16 = ((globalData_00bcabbc - arg5) * (float)arg1) / (arg3 - arg5) +
+                  *fPtr16 = ((globalData_00bcabbc - arg5) * igi_pointer_float(arg1)) / (arg3 - arg5) +
                              arg4;
                   *fPtr19 = globalData_00bcabbc;
                 }
@@ -165,15 +166,15 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
                            arg3;
                 *fPtr16 = globalData_00bcabb8;
               }
-              arg1 = (float *)(arg5 - arg3);
+              arg1 = (float *)(uintptr_t)(int64_t)((arg5 - arg3));
               if ((*fPtr19 < globalData_00bcabbc) || (_globalData_00bcabc4 + globalData_00bcabbc < *fPtr19)) {
                 if (arg3 < arg5) {
                   *fPtr16 = (((_globalData_00bcabc4 + globalData_00bcabbc) - arg3) * (arg4 - arg2)) /
-                             (float)arg1 + arg2;
+                             igi_pointer_float(arg1) + arg2;
                   *fPtr19 = _globalData_00bcabc4 + globalData_00bcabbc;
                 }
                 else {
-                  *fPtr16 = ((globalData_00bcabbc - arg3) * (arg4 - arg2)) / (float)arg1 +
+                  *fPtr16 = ((globalData_00bcabbc - arg3) * (arg4 - arg2)) / igi_pointer_float(arg1) +
                              arg2;
                   *fPtr19 = globalData_00bcabbc;
                 }
@@ -199,7 +200,7 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
         fVal4 = inStack00000070 - inStack0000002c;
         uVal22 = 0;
         uPtr18 = (uint32_t *)((int32_t)register0x00000010 + local_8 * 4 + 0x2088);
-        fPtr16 = (float *)((int32_t)&fStack0000014c + local_8 * 8);
+        fPtr16 = (float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + local_8 * 8));
         do {
           fVal2 = (float)(uVal22 & 1) * _globalData_00bcabc0 + globalData_00bcabb8;
           fVal11 = (float)((int32_t)uVal22 >> 1 & 1) * _globalData_00bcabc4 + globalData_00bcabbc;
@@ -228,8 +229,8 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
         iStack00000034 = 0;
         if (0 < local_8) {
           uPtr15 = (uint32_t *)((int32_t)register0x00000010 + local_8 * 4 + 0x2088);
-          arg1 = (float *)((int32_t)&fStack0000014c + local_8 * 8);
-          fPtr16 = (float *)((int32_t)&fStack00000148 + local_8 * 8);
+          arg1 = (float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + local_8 * 8));
+          fPtr16 = (float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + local_8 * 8));
           do {
             bVal14 = false;
             iVal17 = 0;
@@ -237,14 +238,14 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
               fPtr19 = &fStack0000014c;
               do {
                 if ((iVal17 != iStack00000034) &&
-                   (*(float *)((int32_t)&fStack0000014c + iStack00000034 * 8) == *fPtr19)) {
+                   (*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000034 * 8)) == *fPtr19)) {
                   bVal14 = true;
                 }
                 iVal17 = iVal17 + 1;
                 fPtr19 = fPtr19 + 2;
               } while (iVal17 < local_8);
             }
-            if (*(float *)((int32_t)&fStack00000148 + iStack00000034 * 8) == globalData_00bcabb8) {
+            if (*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iStack00000034 * 8)) == globalData_00bcabb8) {
               fVal2 = _globalData_00bcabc0 + globalData_00bcabb8;
             }
             else {
@@ -263,9 +264,9 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
               fVal9 = fVal9 / fVal4 + inStack00000030;
             }
             if (!bVal14) {
-              if ((*(float *)((int32_t)&fStack0000014c + iStack00000034 * 8) <= fVal9 ==
+              if ((*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000034 * 8)) <= fVal9 ==
                    inStack0000008c) &&
-                 (fVal9 <= *(float *)((int32_t)&fStack0000014c + iStack00000034 * 8) !=
+                 (fVal9 <= *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000034 * 8)) !=
                   inStack0000008c)) {
                 iVal23 = -1;
                 iVal17 = -1;
@@ -275,29 +276,29 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
                   iStack00000018 = 0;
                   do {
                     if (iVal20 != iStack00000034) {
-                      if (((*(float *)((int32_t)&fStack0000014c + iStack00000018) <
-                            *(float *)((int32_t)&fStack0000014c + iStack00000034 * 8)) &&
+                      if (((*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000018)) <
+                            *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000034 * 8))) &&
                           ((iVal23 == -1 ||
-                           ((*(float *)((int32_t)&fStack0000014c + iVal23 * 8) <=
-                             *(float *)((int32_t)&fStack0000014c + iStack00000018) &&
-                            ((*(float *)((int32_t)&fStack0000014c + iStack00000018) !=
-                              *(float *)((int32_t)&fStack0000014c + iVal23 * 8) ||
-                             (*(float *)((int32_t)&fStack00000148 + iVal23 * 8) <
-                              *(float *)((int32_t)&fStack00000148 + iStack00000018) !=
-                              (*(float *)((int32_t)&fStack00000148 + iStack00000034 * 8) != globalData_00bcabb8
+                           ((*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iVal23 * 8)) <=
+                             *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000018)) &&
+                            ((*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000018)) !=
+                              *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iVal23 * 8)) ||
+                             (*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iVal23 * 8)) <
+                              *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iStack00000018)) !=
+                              (*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iStack00000034 * 8)) != globalData_00bcabb8
                               ))))))))) && (*piStack00000028 != 0)) {
                         iVal23 = iVal20;
                       }
-                      if ((*(float *)((int32_t)&fStack0000014c + iStack00000034 * 8) <
-                           *(float *)((int32_t)&fStack0000014c + iStack00000018)) &&
+                      if ((*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000034 * 8)) <
+                           *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000018))) &&
                          (((iVal17 == -1 ||
-                           ((*(float *)((int32_t)&fStack0000014c + iStack00000018) <=
-                             *(float *)((int32_t)&fStack0000014c + iVal17 * 8) &&
-                            ((*(float *)((int32_t)&fStack0000014c + iStack00000018) !=
-                              *(float *)((int32_t)&fStack0000014c + iVal17 * 8) ||
-                             (*(float *)((int32_t)&fStack00000148 + iVal17 * 8) <
-                              *(float *)((int32_t)&fStack00000148 + iStack00000018) !=
-                              (*(float *)((int32_t)&fStack00000148 + iStack00000034 * 8) != globalData_00bcabb8
+                           ((*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000018)) <=
+                             *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iVal17 * 8)) &&
+                            ((*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000018)) !=
+                              *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iVal17 * 8)) ||
+                             (*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iVal17 * 8)) <
+                              *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iStack00000018)) !=
+                              (*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iStack00000034 * 8)) != globalData_00bcabb8
                               ))))))) && (*piStack00000028 != 0)))) {
                         iVal17 = iVal20;
                       }
@@ -307,16 +308,16 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
                     iStack00000018 = iStack00000018 + 8;
                   } while (iVal20 < local_8);
                   if (((iVal23 != -1) && (iVal17 != -1)) &&
-                     (*(float *)((int32_t)&fStack00000148 + iVal23 * 8) !=
-                      *(float *)((int32_t)&fStack00000148 + iVal17 * 8))) {
-                    *fPtr16 = ((*(float *)((int32_t)&fStack0000014c + iStack00000034 * 8) -
-                                *(float *)((int32_t)&fStack0000014c + iVal23 * 8)) *
-                               (*(float *)((int32_t)&fStack00000148 + iVal17 * 8) -
-                               *(float *)((int32_t)&fStack00000148 + iVal23 * 8))) /
-                               (*(float *)((int32_t)&fStack0000014c + iVal17 * 8) -
-                               *(float *)((int32_t)&fStack0000014c + iVal23 * 8)) +
-                               *(float *)((int32_t)&fStack00000148 + iVal23 * 8);
-                    fVal2 = *(float *)((int32_t)&fStack0000014c + iStack00000034 * 8);
+                     (*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iVal23 * 8)) !=
+                      *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iVal17 * 8)))) {
+                    *fPtr16 = ((*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000034 * 8)) -
+                                *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iVal23 * 8))) *
+                               (*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iVal17 * 8)) -
+                               *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iVal23 * 8)))) /
+                               (*(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iVal17 * 8)) -
+                               *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iVal23 * 8))) +
+                               *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iVal23 * 8));
+                    fVal2 = *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000034 * 8));
                     *arg1 = fVal2;
                     if ((globalData_00bcabbc <= fVal2) && (fVal2 <= _globalData_00bcabc4 + globalData_00bcabbc)) {
                       *uPtr15 = 0;
@@ -333,7 +334,7 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
                 local_8 = local_8 + 1;
                 *fPtr16 = fVal2;
                 fPtr16 = fPtr16 + 2;
-                *arg1 = *(float *)((int32_t)&fStack0000014c + iStack00000034 * 8);
+                *arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iStack00000034 * 8));
                 arg1 = arg1 + 2;
                 *uPtr15 = 0;
                 uPtr15 = uPtr15 + 1;
@@ -422,7 +423,7 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
             globalData_00a84a50 = iStack0000003c + 0x20;
           }
           if (0 < local_8) {
-            uPtr15 = (uint32_t *)((int32_t)register0x00000010 + 0x7e60);
+            uPtr15 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + 0x7e60));
             ptrVal21 = (int32_t *)((int32_t)register0x00000010 + 0x3fc8);
             iVal17 = local_8;
             do {
@@ -433,23 +434,23 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
               uPtr15[2] = *(uint32_t *)(iStack0000003c + 0x268);
               uPtr15[-3] = *(uint32_t *)((int32_t)register0x00000010 + iVal23 * 8 + 0x4f68);
               uPtr15[-2] = *(uint32_t *)((int32_t)register0x00000010 + iVal23 * 8 + 0x4f6c);
-              uPtr15[-6] = *(uint32_t *)((int32_t)&fStack00000148 + iVal23 * 8);
+              uPtr15[-6] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iVal23 * 8));
               uVal3 = *(uint32_t *)((int32_t)register0x00000010 + iVal23 * 4 + 0x3028);
-              uPtr15[-5] = *(uint32_t *)((int32_t)&fStack0000014c + iVal23 * 8);
+              uPtr15[-5] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iVal23 * 8));
               uPtr15[-4] = uVal3;
               ptrVal21 = ptrVal21 + 1;
               uPtr15 = uPtr15 + 9;
               iVal17 = iVal17 + -1;
             } while (iVal17 != 0);
           }
-          (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])();
+          (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))();
         }
         iVal17 = Task_FindLastChild();
         if ((iStack0000003c == iVal17) && (2 < local_8)) {
           globalData_00a84a50 = 0;
           if (0 < local_8) {
             ptrVal21 = (int32_t *)((int32_t)register0x00000010 + 0x3fc8);
-            fPtr16 = (float *)((int32_t)register0x00000010 + 0x7e60);
+            fPtr16 = (float *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + 0x7e60));
             do {
               iVal17 = *ptrVal21;
               ptrVal21 = ptrVal21 + 1;
@@ -459,15 +460,15 @@ void FlatWater_Render (float *arg1,float arg2,float arg3,float arg4,float arg5)
               fPtr16[2] = arg1[0x22];
               fPtr16[-3] = 0.0;
               fPtr16[-2] = 0.0;
-              fPtr16[-6] = *(float *)((int32_t)&fStack00000148 + iVal17 * 8);
+              fPtr16[-6] = *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack00000148 + iVal17 * 8));
               fVal4 = *(float *)((int32_t)register0x00000010 + iVal17 * 4 + 0x3028);
-              fPtr16[-5] = *(float *)((int32_t)&fStack0000014c + iVal17 * 8);
+              fPtr16[-5] = *(float *)(uintptr_t)(int64_t)(((int32_t)&fStack0000014c + iVal17 * 8));
               fPtr16[-4] = fVal4;
               local_8 = local_8 + -1;
               fPtr16 = fPtr16 + 9;
             } while (local_8 != 0);
           }
-          (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])();
+          (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))();
         }
         iStack0000003c = Task_FindNext();
       } while (iStack0000003c != 0);

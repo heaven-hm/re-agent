@@ -17,8 +17,9 @@
 
 int32_t SkyDome_New(void)
 {
+  uint32_t register0x00000010;
   int32_t iVal1;
-  uint32_t *stackUPtr_44;
+  uint32_t * stackUPtr_44;
   int32_t stackI_40;
   uint32_t stackU_3c;
   uint32_t stackU_2c;

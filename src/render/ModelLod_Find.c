@@ -18,12 +18,12 @@
 uint32_t * ModelLod_Find(uint8_t *arg1)
 {
   uint8_t bVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
-  uint8_t *bPtr5;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
+  uint8_t * bPtr5;
   int32_t iVal6;
-  uint8_t *bPtr7;
+  uint8_t * bPtr7;
   bool bVal8;
 
   uPtr4 = (uint32_t *)*globalData_00a4ec60;

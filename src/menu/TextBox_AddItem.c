@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_AddItem
  * Module    : menu
- * Signature : void TextBox_AddItem(char *arg1,int32_t arg2)
+ * Signature : uint32_t TextBox_AddItem(char *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "menu.h"
 
-void TextBox_AddItem(char *arg1,int32_t arg2)
+uint32_t TextBox_AddItem(char *arg1, int32_t arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  int32_t *ptrVal7;
-  char *cPtr8;
-  char *cPtr9;
+  int32_t * ptrVal7;
+  char * cPtr8;
+  char * cPtr9;
 
   iVal3 = *(int32_t *)(globalData_0057bba0 + 0x21a0);
   ptrVal1 = (int32_t *)(globalData_0057bba0 + 0x21a0);

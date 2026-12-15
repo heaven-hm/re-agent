@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_ParseConfigFile
  * Module    : physics
- * Signature : void PhysicsObjType_ParseConfigFile(uint32_t arg1)
+ * Signature : uint32_t PhysicsObjType_ParseConfigFile(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-void PhysicsObjType_ParseConfigFile(uint32_t arg1)
+uint32_t PhysicsObjType_ParseConfigFile(uint32_t arg1)
 {
   int32_t iVal1;
 

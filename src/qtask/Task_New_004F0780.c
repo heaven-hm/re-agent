@@ -3,7 +3,7 @@
  *
  * Name      : Task_New_004F0780
  * Module    : qtask
- * Signature : void Task_New_004F0780(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Task_New_004F0780(int32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified+disambiguated (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "qtask.h"
 
-void Task_New_004F0780(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t Task_New_004F0780(int32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   int32_t stackI_cc;
   int32_t stackI_c8;
-  int32_t *piStack_c0;
+  int32_t * piStack_c0;
   int32_t aiStack_bc [2];
   uint64_t stackU_b4;
-  uint8_t *stackUPtr_ac;
+  uint8_t * stackUPtr_ac;
   uint8_t stackArr_a4 [64];
   uint8_t stackArr_64 [100];
 
@@ -45,7 +45,7 @@ void Task_New_004F0780(int32_t *arg1,uint32_t arg2,uint32_t arg3)
   Script_GetArgString(arg3,2,stackArr_a4,0x40);
   if (globalData_00a758bc == '\0') {
     uVal2 = TaskType_Find(stackArr_64,0);
-    iVal3 = Task_New_004F0780(arg2,uVal2);
+    iVal3 = ((uint32_t (*)())Task_New_004F0780)(arg2,uVal2);
   }
   else {
     uVal2 = TaskType_Find(stackArr_64,0);

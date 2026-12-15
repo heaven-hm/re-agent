@@ -3,7 +3,7 @@
  *
  * Name      : Expr_New
  * Module    : script
- * Signature : uint32_t * Expr_New(int32_t arg1,char *arg2,int32_t arg3,int32_t arg4)
+ * Signature : uint32_t * Expr_New(int32_t arg1, char *arg2, int32_t arg3, int32_t arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "script.h"
 
-uint32_t * Expr_New(int32_t arg1,char *arg2,int32_t arg3,int32_t arg4)
+uint32_t * Expr_New(int32_t arg1, char *arg2, int32_t arg3, int32_t arg4)
 {
   char cVal1;
   uint8_t uVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  char *cPtr7;
-  uint32_t *uPtr8;
-  char *cPtr9;
-  char *cPtr10;
+  char * cPtr7;
+  uint32_t * uPtr8;
+  char * cPtr9;
+  char * cPtr10;
 
   uVal4 = 0;
   if (arg4 == 0) {
@@ -69,11 +69,11 @@ uint32_t * Expr_New(int32_t arg1,char *arg2,int32_t arg3,int32_t arg4)
   }
   *(char *)uPtr3 = (char)arg1;
   uPtr3[9] = arg3 + 1;
-  switch(arg1) {
-  case 1:
+  switch(igi_float_bits(arg1)) {
+  case 1065353216u:
     uPtr3[2] = *(uint32_t *)arg2;
     return uPtr3;
-  case 2:
+  case 1073741824u:
     uPtr3[2] = uPtr3 + 10;
     if (arg4 != 0) {
       uVal4 = 0xffffffff;
@@ -158,24 +158,24 @@ uint32_t * Expr_New(int32_t arg1,char *arg2,int32_t arg3,int32_t arg4)
       return uPtr3;
     }
     break;
-  case 3:
+  case 1077936128u:
     uPtr3[2] = *(uint32_t *)arg2;
     uPtr3[3] = *(uint32_t *)(arg2 + 4);
     return uPtr3;
-  case 5:
+  case 1084227584u:
     uPtr3[2] = 0;
     uPtr3[4] = uPtr3 + 10;
     uPtr3[3] = 0;
     break;
-  case 7:
+  case 1088421888u:
     *(uint8_t *)((int32_t)uPtr3 + 1) = 0x1d;
     uVal2 = Expr_Precedence(0x1d);
     *(uint8_t *)((int32_t)uPtr3 + 2) = uVal2;
-  case 4:
-  case 6:
+  case 1082130432u:
+  case 1086324736u:
     uPtr3[2] = arg2;
     return uPtr3;
-  case 8:
+  case 1090519040u:
     cVal1 = *arg2;
     *(char *)((int32_t)uPtr3 + 1) = cVal1;
     uVal2 = Expr_Precedence((int32_t)cVal1);

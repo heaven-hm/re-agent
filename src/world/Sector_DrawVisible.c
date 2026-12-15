@@ -3,7 +3,7 @@
  *
  * Name      : Sector_DrawVisible
  * Module    : world
- * Signature : void Sector_DrawVisible(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
+ * Signature : uint32_t Sector_DrawVisible(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Sector_DrawVisible(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
+uint32_t Sector_DrawVisible(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
 {
   if ((arg1 == globalData_00a5e354) && (globalData_00a5e354 == globalData_00a538d0)) {
     _globalData_00b12b78 = *arg2;

@@ -19,8 +19,8 @@ uint8_t * Unresolved_004A5FD7(void)
 {
   uint8_t bVal1;
   int32_t iVal2;
-  uint8_t *bPtr3;
-  uint8_t *bPtr4;
+  uint8_t * bPtr3;
+  uint8_t * bPtr4;
 
   if (globalData_00c32548 == 0) {
     Unresolved_004AA562();

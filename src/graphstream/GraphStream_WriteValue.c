@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteValue
  * Module    : graphstream
- * Signature : void GraphStream_WriteValue (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t *arg4, uint32_t arg5)
+ * Signature : uint32_t GraphStream_WriteValue(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t *arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "graphstream.h"
 
-void GraphStream_WriteValue (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t *arg4, uint32_t arg5)
+uint32_t GraphStream_WriteValue(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t *arg4, uint32_t arg5)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
@@ -23,38 +23,38 @@ void GraphStream_WriteValue (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t 
   uVal1 = GraphStream_Hash(arg2);
   GraphStream_WriteUInt(arg1,uVal1);
   GraphStream_WriteUByte(arg1,arg3);
-  switch(arg3) {
-  case 0:
+  switch(igi_float_bits(arg3)) {
+  case 0u:
     GraphStream_WriteUByte(arg1,*(uint8_t *)arg4);
     return;
-  case 1:
+  case 1065353216u:
     GraphStream_WriteByte(arg1,*(uint8_t *)arg4);
     return;
-  case 2:
+  case 1073741824u:
     GraphStream_WriteUShort(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)arg4) & 0xFFFFULL))));
     return;
-  case 3:
+  case 1077936128u:
     GraphStream_WriteShort(arg1,*(uint16_t *)arg4);
     return;
-  case 4:
+  case 1082130432u:
     GraphStream_WriteUInt(arg1,*arg4);
     return;
-  case 5:
+  case 1084227584u:
     GraphStream_WriteInt(arg1,*arg4);
     return;
-  case 6:
+  case 1086324736u:
     GraphStream_WriteFloat(arg1,*arg4);
     return;
-  case 7:
+  case 1088421888u:
     GraphStream_WriteDouble(arg1,*arg4,arg4[1]);
     return;
-  case 8:
+  case 1090519040u:
     GraphStream_WriteVec3d(arg1,arg4);
     return;
-  case 9:
+  case 1091567616u:
     GraphStream_WriteString(arg1,arg4);
     return;
-  case 10:
+  case 1092616192u:
     GraphStream_WriteBlob(arg1,arg4,arg5);
   }
   return;

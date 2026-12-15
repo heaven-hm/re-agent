@@ -3,7 +3,7 @@
  *
  * Name      : Offscreen_Shutdown
  * Module    : offscreen
- * Signature : void Offscreen_Shutdown(void)
+ * Signature : uint32_t Offscreen_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "offscreen.h"
 
-void Offscreen_Shutdown(void)
+uint32_t Offscreen_Shutdown(void)
 {
   RenderMode_Delete(globalData_006e5bb8);
   globalData_006e5bbc = 0;

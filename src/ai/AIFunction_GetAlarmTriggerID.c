@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetAlarmTriggerID
  * Module    : ai
- * Signature : void AIFunction_GetAlarmTriggerID(int32_t *arg1)
+ * Signature : uint32_t AIFunction_GetAlarmTriggerID(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-void AIFunction_GetAlarmTriggerID(int32_t *arg1)
+uint32_t AIFunction_GetAlarmTriggerID(int32_t *arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t aiStack_18 [2];
   double stackD_10;
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   aiStack_18[0] = *(int32_t *)(globalData_005bda58 + 0x3ac0);
   stackUPtr_8 = &globalData_00567c74;

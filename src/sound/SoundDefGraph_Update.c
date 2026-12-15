@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Update
  * Module    : sound
- * Signature : void SoundDefGraph_Update(int32_t arg1)
+ * Signature : uint32_t SoundDefGraph_Update(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_Update(int32_t arg1)
+uint32_t SoundDefGraph_Update(int32_t arg1)
 {
-  double *dPtr1;
+  double * dPtr1;
   float fVal2;
   float fVal3;
   uint8_t bVal4;
@@ -25,17 +25,17 @@ void SoundDefGraph_Update(int32_t arg1)
   uint32_t uVal6;
   int32_t iVal7;
   uint32_t uVal8;
-  double *dPtr9;
-  uint8_t *bPtr10;
-  uint8_t *bPtr11;
-  uint32_t *uPtr12;
-  double *dPtr13;
-  uint8_t *bPtr14;
-  uint32_t *uPtr15;
+  double * dPtr9;
+  uint8_t * bPtr10;
+  uint8_t * bPtr11;
+  uint32_t * uPtr12;
+  double * dPtr13;
+  uint8_t * bPtr14;
+  uint32_t * uPtr15;
   bool bVal16;
   long double fVal17;
-  double *local_2c;
-  float *local_28;
+  double * local_2c;
+  float * local_28;
   int32_t local_24;
   double stackD_20;
   double stackD_18;
@@ -58,7 +58,7 @@ void SoundDefGraph_Update(int32_t arg1)
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *(uint32_t *)dPtr9 = *uPtr12;
     uPtr12 = uPtr12 + 1;
-    dPtr9 = (double *)((int32_t)dPtr9 + 4);
+    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
   }
   if (local_28 != (float *)0x0) {
     stackD_20 = (double)(*local_28 * (float)*dPtr1 +
@@ -74,8 +74,8 @@ void SoundDefGraph_Update(int32_t arg1)
     dPtr13 = dPtr1;
     for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
       *(uint32_t *)dPtr13 = *(uint32_t *)dPtr9;
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
-      dPtr13 = (double *)((int32_t)dPtr13 + 4);
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+      dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
     }
   }
   if (local_2c != (double *)0x0) {

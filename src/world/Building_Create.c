@@ -3,7 +3,7 @@
  *
  * Name      : Building_Create
  * Module    : world
- * Signature : void Building_Create(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Building_Create(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Building_Create(int32_t arg1,uint32_t arg2)
+uint32_t Building_Create(int32_t arg1, uint32_t arg2)
 {
   uint32_t uVal1;
   uint32_t uVal2;
@@ -37,8 +37,8 @@ void Building_Create(int32_t arg1,uint32_t arg2)
   uVal2 = Game_GetWorld(arg1,&local_20,0x3f800000,8);
   DynCube_Add(uVal2);
   *(uint32_t *)(arg1 + 0x1d8) = 0;
-  *(uint32_t *)(arg1 + 0x1e0) = 0;
-  *(uint32_t *)(arg1 + 0x1e8) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e0)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) = 0;
   *(uint8_t *)(arg1 + 0x1c8) = 0;
   *(uint32_t *)(arg1 + 0x1a0) = 0x3f800000;
   *(uint32_t *)(arg1 + 0x1a4) = 0;
@@ -51,7 +51,7 @@ void Building_Create(int32_t arg1,uint32_t arg2)
   *(uint32_t *)(arg1 + 0x1c0) = 0x3f800000;
   *(uint32_t *)(arg1 + 0x1c4) = 0;
   *(uint32_t *)(arg1 + 0x1dc) = 0;
-  *(uint32_t *)(arg1 + 0x1e4) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = 0;
   *(uint32_t *)(arg1 + 0x1ec) = 0;
   return;
 }

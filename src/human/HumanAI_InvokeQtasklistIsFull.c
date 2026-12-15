@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_InvokeQtasklistIsFull
  * Module    : human
- * Signature : void HumanAI_InvokeQtasklistIsFull(int32_t arg1)
+ * Signature : uint32_t HumanAI_InvokeQtasklistIsFull(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanAI_InvokeQtasklistIsFull(int32_t arg1)
+uint32_t HumanAI_InvokeQtasklistIsFull(int32_t arg1)
 {
   uint32_t uVal1;
-  uint32_t *uPtr2;
-  uint8_t *uPtr3;
+  uint32_t * uPtr2;
+  uint8_t * uPtr3;
   int32_t iVal4;
 
   QTaskList_Add(globalData_005bdc24,arg1);
@@ -55,7 +55,7 @@ void HumanAI_InvokeQtasklistIsFull(int32_t arg1)
   *(uint32_t *)(arg1 + 0x828) = 0;
   *(uint32_t *)(arg1 + 0x830) = 0;
   *(uint32_t *)(arg1 + 0x7cc) = uVal1;
-  *(uint32_t *)(arg1 + 0x7e8) = 1;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x7e8)) = 1;
   *(uint32_t *)(arg1 + 0x7ec) = 0;
   *(uint32_t *)(arg1 + 0x800) = 0;
   *(uint32_t *)(arg1 + 0x80c) = 0;

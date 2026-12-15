@@ -3,7 +3,7 @@
  *
  * Name      : Palette_Load
  * Module    : misc
- * Signature : void Palette_Load(uint32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Palette_Load(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Palette_Load(uint32_t arg1,uint32_t arg2)
+uint32_t Palette_Load(uint32_t arg1, uint32_t arg2)
 {
-  char *cPtr1;
+  char * cPtr1;
 
   cPtr1 = (char *)Resource_Load(arg2,0);
   if ((((*cPtr1 == 'L') && (cPtr1[1] == 'O')) && (cPtr1[2] == 'O')) &&

@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateWheels
  * Module    : vehicle
- * Signature : void Car_UpdateWheels(int32_t arg1)
+ * Signature : uint32_t Car_UpdateWheels(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Car_UpdateWheels(int32_t arg1)
+uint32_t Car_UpdateWheels(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -28,18 +28,18 @@ void Car_UpdateWheels(int32_t arg1)
   int32_t iVal9;
   int32_t iVal10;
   int32_t iVal11;
-  double *dPtr12;
-  double *dPtr13;
+  double * dPtr12;
+  double * dPtr13;
   int32_t iVal14;
-  uint32_t *uPtr15;
-  double *dPtr16;
+  uint32_t * uPtr15;
+  double * dPtr16;
   long double fVal17;
-  double *local_a9c;
+  double * local_a9c;
   float local_a98;
-  float *local_a94;
+  float * local_a94;
   int32_t local_a90;
   int32_t local_a88;
-  int32_t *local_a84;
+  int32_t * local_a84;
   double local_a78;
   uint64_t local_a70;
   double local_a68;
@@ -72,46 +72,46 @@ void Car_UpdateWheels(int32_t arg1)
       fVal3 = local_a94[-1];
       if ((-1 < (int32_t)fVal3) && (*(char *)local_a9c != '\0')) {
         fVal1 = *local_a94;
-        dPtr13 = (double *)((int32_t)local_a48 + iVal9);
+        dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + iVal9));
         iVal14 = arg1 + (int32_t)fVal3 * 0x38;
-        *dPtr13 = (double)*(float *)(arg1 + 0x1c8 + (int32_t)fVal3 * 0x38);
-        *(double *)((int32_t)local_a48 + iVal9 + 8) = (double)*(float *)(iVal14 + 0x1cc);
+        *dPtr13 = (double)*(float *)(uintptr_t)(int64_t)((arg1 + 0x1c8 + (int32_t)fVal3 * 0x38));
+        *(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + iVal9 + 8)) = (double)*(float *)(iVal14 + 0x1cc);
         fVal2 = *(float *)(iVal14 + 0x1d0);
-        *(double *)((int32_t)local_a48 + iVal9 + 0x10) = (double)fVal2;
+        *(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + iVal9 + 0x10)) = (double)fVal2;
         local_a78 = (double)(*(float *)(arg1 + 0x74) *
-                             (float)*(double *)((int32_t)local_a48 + iVal9 + 8) +
+                             (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + iVal9 + 8)) +
                             *(float *)(arg1 + 0x78) * fVal2 +
                             *(float *)(arg1 + 0x70) * (float)*dPtr13);
         local_a70 = (double)(*(float *)(arg1 + 0x80) *
-                             (float)*(double *)((int32_t)local_a48 + iVal9 + 8) +
+                             (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + iVal9 + 8)) +
                             *(float *)(arg1 + 0x84) * fVal2 +
                             *(float *)(arg1 + 0x7c) * (float)*dPtr13);
         local_a68 = (double)(*(float *)(arg1 + 0x8c) *
-                             (float)*(double *)((int32_t)local_a48 + iVal9 + 8) +
+                             (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + iVal9 + 8)) +
                             *(float *)(arg1 + 0x90) * fVal2 +
                             *(float *)(arg1 + 0x88) * (float)*dPtr13);
         dPtr12 = &local_a78;
         dPtr16 = dPtr13;
         for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
           *(uint32_t *)dPtr16 = *(uint32_t *)dPtr12;
-          dPtr12 = (double *)((int32_t)dPtr12 + 4);
-          dPtr16 = (double *)((int32_t)dPtr16 + 4);
+          dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
+          dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
         }
         *dPtr13 = *(double *)(arg1 + 0x20) + *dPtr13;
-        *(double *)((int32_t)local_a48 + (int32_t)local_a98 + 8) =
-             *(double *)(arg1 + 0x28) + *(double *)((int32_t)local_a48 + (int32_t)local_a98 + 8);
-        dVal4 = *(double *)(arg1 + 0x30) + *(double *)((int32_t)local_a48 + (int32_t)local_a98 + 0x10);
-        *(double *)((int32_t)local_a48 + (int32_t)local_a98 + 0x10) = dVal4;
+        *(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + (int32_t)local_a98 + 8)) =
+             *(double *)(arg1 + 0x28) + *(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + (int32_t)local_a98 + 8));
+        dVal4 = *(double *)(arg1 + 0x30) + *(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + (int32_t)local_a98 + 0x10));
+        *(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + (int32_t)local_a98 + 0x10)) = dVal4;
         iVal9 = (int32_t)local_a98 + 0x18;
-        *(double *)((int32_t)local_a48 + (int32_t)local_a98 + 0x10) = (double)*local_a94 + dVal4 + 4096.0;
-        uPtr15 = (uint32_t *)((int32_t)local_888 + (int32_t)local_a98);
+        *(double *)(uintptr_t)(int64_t)(((int32_t)local_a48 + (int32_t)local_a98 + 0x10)) = (double)*local_a94 + dVal4 + 4096.0;
+        uPtr15 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)local_888 + (int32_t)local_a98));
         for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
           *uPtr15 = *(uint32_t *)dPtr13;
-          dPtr13 = (double *)((int32_t)dPtr13 + 4);
+          dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
           uPtr15 = uPtr15 + 1;
         }
-        *(double *)((int32_t)adStack_878 + (int32_t)local_a98) =
-             (double)(((float)*(double *)((int32_t)adStack_878 + (int32_t)local_a98) - (fVal1 + 2048.0)) -
+        *(double *)(uintptr_t)(int64_t)(((int32_t)adStack_878 + (int32_t)local_a98)) =
+             (double)(((float)*(double *)(uintptr_t)(int64_t)(((int32_t)adStack_878 + (int32_t)local_a98)) - (fVal1 + 2048.0)) -
                      4096.0);
         *(uint8_t *)(iVal14 + 0x1d4) = 0;
         *local_a84 = local_a88;
@@ -120,9 +120,9 @@ void Car_UpdateWheels(int32_t arg1)
         local_a98 = (float)iVal9;
       }
       if (*(char *)local_a9c == '\0') {
-        *(uint8_t *)(arg1 + 0x1d4 + (int32_t)fVal3 * 0x38) = 1;
+        *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x1d4 + (int32_t)fVal3 * 0x38)) = 1;
       }
-      local_a9c = (double *)((int32_t)local_a9c + 0x1c);
+      local_a9c = (double *)(uintptr_t)(int64_t)(((int32_t)local_a9c + 0x1c));
       local_a88 = local_a88 + 1;
       local_a94 = local_a94 + 5;
     } while (local_a88 < *(int32_t *)(iVal11 + 0x118));
@@ -187,7 +187,7 @@ label_0042f2c9:
     *(bool *)(iVal9 + 0x1d6) = bVal6;
     if (bVal6) {
       *(uint32_t *)(iVal10 + 0x760) = *(uint32_t *)(local_a9c + -5);
-      *(uint32_t *)(iVal10 + 0x764) = *(uint32_t *)((int32_t)local_a9c + -0x24);
+      *(uint32_t *)(iVal10 + 0x764) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)local_a9c + -0x24));
       *(uint32_t *)(iVal10 + 0x768) = *(uint32_t *)(local_a9c + -4);
       if (((*(float *)(iVal10 + 0x760) != 0.0) || (*(float *)(iVal10 + 0x764) != 0.0)) ||
          (*(float *)(iVal10 + 0x768) != 0.0)) {
@@ -215,7 +215,7 @@ label_0042f2c9:
         for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
           *(uint32_t *)dPtr13 = *uPtr15;
           uPtr15 = uPtr15 + 1;
-          dPtr13 = (double *)((int32_t)dPtr13 + 4);
+          dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
         }
         local_a68 = local_a68 + local_a60;
         if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {

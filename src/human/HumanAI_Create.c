@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Create
  * Module    : human
- * Signature : void HumanAI_Create(int32_t arg1)
+ * Signature : uint32_t HumanAI_Create(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-void HumanAI_Create(int32_t arg1)
+uint32_t HumanAI_Create(int32_t arg1)
 {
   char cVal1;
-  uint8_t *uPtr2;
+  uint8_t * uPtr2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
-  char *cPtr7;
-  char *cPtr8;
+  uint32_t * uPtr6;
+  char * cPtr7;
+  char * cPtr8;
   int32_t local_c;
 
   Human_SetAI(*(uint32_t *)(arg1 + 0x14),arg1);
@@ -130,38 +130,38 @@ void HumanAI_Create(int32_t arg1)
   *(uint32_t *)(arg1 + 0x3de0) = 0;
   *(uint8_t *)(arg1 + 0x3dfc) = 0;
   *(uint8_t *)(arg1 + 0x3dfd) = 0;
-  *(uint32_t *)(arg1 + 0x3e00) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x3e04) = 0xffffffff;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e00)) = 0xffffffff;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e04)) = 0xffffffff;
   *(uint32_t *)(arg1 + 0x3de8) = 0xffffffff;
   *(uint32_t *)(arg1 + 0x3dec) = 0xffffffff;
   *(uint8_t *)(arg1 + 0x3df0) = 0;
   *(uint8_t *)(arg1 + 0x3df1) = 0;
   *(uint32_t *)(arg1 + 0x3ea0) = 0;
-  *(uint32_t *)(arg1 + 0x3e10) = *(uint32_t *)(arg1 + 0x3d40);
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e10)) = *(uint32_t *)(arg1 + 0x3d40);
   *(uint8_t *)(arg1 + 0x3ab8) = 0;
   *(uint8_t *)(arg1 + 0x3d14) = 0;
-  *(uint32_t *)(arg1 + 0x3e70) = 0;
-  *(uint32_t *)(arg1 + 0x3e78) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e70)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e78)) = 0;
   *(uint32_t *)(arg1 + 16000) = 0;
-  *(uint8_t *)(arg1 + 0x3e4a) = 0;
-  *(uint32_t *)(arg1 + 0x3e4c) = 0;
-  *(uint32_t *)(arg1 + 0x3e28) = 0;
-  *(uint32_t *)(arg1 + 0x3e2c) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x3e30) = 0xffffffff;
-  *(uint8_t *)(arg1 + 0x3e48) = 0;
-  *(uint32_t *)(arg1 + 0x3e3c) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x3e44) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x3e50) = 0;
-  *(uint32_t *)(arg1 + 0x3e54) = 0;
-  *(uint32_t *)(arg1 + 0x3e58) = 0;
-  *(uint32_t *)(arg1 + 0x3e5c) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x3e60) = 0;
-  *(uint32_t *)(arg1 + 0x3e64) = 0;
-  *(uint8_t *)(arg1 + 0x3e69) = 0;
-  *(uint8_t *)(arg1 + 0x3e6a) = 0;
-  *(uint8_t *)(arg1 + 0x3e6b) = 0;
-  *(uint32_t *)(arg1 + 0x3e74) = 0;
-  *(uint32_t *)(arg1 + 0x3e7c) = 0;
-  *(uint32_t *)(arg1 + 0x3e84) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4a)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e4c)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e28)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c)) = 0xffffffff;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e30)) = 0xffffffff;
+  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e48)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e3c)) = 0xffffffff;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e44)) = 0xffffffff;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e50)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e58)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e5c)) = 0xffffffff;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e60)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e64)) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e69)) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e6a)) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e6b)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e74)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e7c)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e84)) = 0;
   return;
 }

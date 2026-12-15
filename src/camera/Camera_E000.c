@@ -3,7 +3,7 @@
  *
  * Name      : Camera_E000
  * Module    : camera
- * Signature : uint8_t * Camera_E000(uint64_t *arg1,uint8_t *arg2,int32_t arg3,int32_t arg4)
+ * Signature : uint8_t * Camera_E000(uint64_t *arg1, uint8_t *arg2, int32_t arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "camera.h"
 
-uint8_t * Camera_E000(uint64_t *arg1,uint8_t *arg2,int32_t arg3,int32_t arg4)
+uint8_t * Camera_E000(uint64_t *arg1, uint8_t *arg2, int32_t arg3, int32_t arg4)
 {
-  int32_t *ptrVal1;
-  uint8_t *uPtr2;
+  int32_t * ptrVal1;
+  uint8_t * uPtr2;
   int32_t iVal3;
 
   ptrVal1 = globalData_009361c0;

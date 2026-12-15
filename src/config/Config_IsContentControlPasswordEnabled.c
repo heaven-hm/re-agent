@@ -3,7 +3,7 @@
  *
  * Name      : Config_IsContentControlPasswordEnabled
  * Module    : config
- * Signature : void Config_IsContentControlPasswordEnabled(int32_t *arg1)
+ * Signature : uint32_t Config_IsContentControlPasswordEnabled(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "config.h"
 
-void Config_IsContentControlPasswordEnabled(int32_t *arg1)
+uint32_t Config_IsContentControlPasswordEnabled(int32_t *arg1)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
-  char *cPtr5;
+  int32_t * ptrVal4;
+  char * cPtr5;
   int32_t aiStack_18 [2];
   double stackD_10;
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   uVal2 = 0xffffffff;
   cPtr5 = &globalData_00bc79c8;

@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_ListDeviceCB
  * Module    : d3d
- * Signature : uint32_t Direct3D_ListDeviceCB(char *arg1,uint32_t arg2,uint32_t *arg3,int32_t *arg4)
+ * Signature : uint32_t Direct3D_ListDeviceCB(char *arg1, uint32_t arg2, uint32_t *arg3, int32_t *arg4)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_ListDeviceCB(char *arg1,uint32_t arg2,uint32_t *arg3,int32_t *arg4)
+uint32_t Direct3D_ListDeviceCB(char *arg1, uint32_t arg2, uint32_t *arg3, int32_t *arg4)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
-  int32_t *ptrVal7;
-  char *cPtr8;
-  uint32_t *uPtr9;
-  int32_t *ptrVal10;
+  uint32_t * uPtr6;
+  int32_t * ptrVal7;
+  char * cPtr8;
+  uint32_t * uPtr9;
+  int32_t * ptrVal10;
 
   if (*arg4 == 1) {
     if ((arg4[2] != 0) && (iVal3 = Unresolved_004A5BB0(arg1,arg4[2]), iVal3 == 0)) {

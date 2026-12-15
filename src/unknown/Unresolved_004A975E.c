@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A975E
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A975E(uint32_t arg1,uint32_t arg2,uint16_t arg3)
+ * Signature : uint32_t Unresolved_004A975E(uint32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A975E(uint32_t arg1,uint32_t arg2,uint16_t arg3)
+uint32_t Unresolved_004A975E(uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
+  uint32_t _uStack00000020;
   uint32_t inEAX;
   int32_t iVal1;
   long double fVal2;
@@ -51,9 +52,9 @@ uint32_t Unresolved_004A975E(uint32_t arg1,uint32_t arg2,uint16_t arg3)
                                   arg3 & 0x8000, ((uint64_t)(((uint64_t)(igi_subpiece16((const void *)&(arg2), 2)) << 48) | ((uint64_t)(((uint64_t)(((uint64_t)((uint16_t)arg2) << 32) | ((uint64_t)(arg1) & 0xFFFFFFFFULL)))) & 0xFFFFFFFFFFFFULL))));
         fVal2 = fVal2 - (long double)(unkint10)(fVal2 / fVal3) * fVal3;
         inStack0000001c = igi_subpiece80((const void *)&(fVal2), 0);
-        uStack00000020 = (uint16_t)((long double)fVal2 >> 0x20);
-        uStack00000022 = (uint16_t)((long double)fVal2 >> 0x30);
-        inStack00000024 = (uint16_t)((long double)fVal2 >> 0x40);
+        uStack00000020 = (uint16_t)(igi_extended_shift((long double)fVal2, 0x20));
+        uStack00000022 = (uint16_t)(igi_extended_shift((long double)fVal2, 0x30));
+        inStack00000024 = (uint16_t)(igi_extended_shift((long double)fVal2, 0x40));
       }
     }
   }

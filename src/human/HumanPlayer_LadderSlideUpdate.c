@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_LadderSlideUpdate
  * Module    : human
- * Signature : void HumanPlayer_LadderSlideUpdate(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_LadderSlideUpdate(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayer_LadderSlideUpdate(int32_t arg1,int32_t arg2)
+uint32_t HumanPlayer_LadderSlideUpdate(int32_t arg1, int32_t arg2)
 {
-  CodePointer *cPtr1;
+  CodePointer * cPtr1;
 
   *(float *)(arg2 + 0x664) = *(float *)(arg2 + 0x664) * 0.99;
   *(float *)(arg2 + 0x668) = *(float *)(arg2 + 0x668) * 0.99;

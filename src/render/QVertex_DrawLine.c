@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_DrawLine
  * Module    : render
- * Signature : void QVertex_DrawLine(float arg1,float arg2,uint32_t arg3,float arg4,float arg5, uint32_t arg6,float arg7,float arg8,float arg9,float arg10, float arg11,float arg12,uint32_t arg13,uint32_t arg14, uint32_t arg15)
+ * Signature : uint32_t QVertex_DrawLine(double arg1, double arg2, uint32_t arg3, double arg4, double arg5, uint32_t arg6, double arg7, double arg8, double arg9, double arg10, double arg11, double arg12, uint32_t arg13, uint32_t arg14, uint32_t arg15)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "render.h"
 
-void QVertex_DrawLine(float arg1,float arg2,uint32_t arg3,float arg4,float arg5, uint32_t arg6,float arg7,float arg8,float arg9,float arg10, float arg11,float arg12,uint32_t arg13,uint32_t arg14, uint32_t arg15)
+uint32_t QVertex_DrawLine(double arg1, double arg2, uint32_t arg3, double arg4, double arg5, uint32_t arg6, double arg7, double arg8, double arg9, double arg10, double arg11, double arg12, uint32_t arg13, uint32_t arg14, uint32_t arg15)
 {
   uint32_t local_5c;
   uint32_t local_58;
   uint32_t local_54;
   uint32_t local_50;
-  float *local_4c;
+  float * local_4c;
   float local_48;
   float local_44;
   uint32_t local_40;
@@ -66,6 +66,6 @@ void QVertex_DrawLine(float arg1,float arg2,uint32_t arg3,float arg4,float arg5,
   local_4 = arg12 * 0.0078125;
   local_24 = arg4 - 0.5;
   local_20 = arg5 - 0.5;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5c);
   return;
 }

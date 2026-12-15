@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Close
  * Module    : sound
- * Signature : void ConditionalContainer_Close(void)
+ * Signature : uint32_t ConditionalContainer_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void ConditionalContainer_Close(void)
+uint32_t ConditionalContainer_Close(void)
 {
   TaskType_Free(globalData_005c8a80);
   QTaskList_Free(globalData_005c8a7c);

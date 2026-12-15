@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Init
  * Module    : script
- * Signature : void QscGen_Init(void)
+ * Signature : uint32_t QscGen_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void QscGen_Init(void)
+uint32_t QscGen_Init(void)
 {
   globalData_00a442c4 = 0;
   globalData_00a442c0 = 0;

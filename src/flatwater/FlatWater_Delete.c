@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_Delete
  * Module    : flatwater
- * Signature : void FlatWater_Delete(int32_t arg1)
+ * Signature : uint32_t FlatWater_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "flatwater.h"
 
-void FlatWater_Delete(int32_t arg1)
+uint32_t FlatWater_Delete(int32_t arg1)
 {
   *(uint32_t *)(globalData_00a44344 + 0xdfc) = 0;
   DynCube_ListRemove(*(uint32_t *)(arg1 + 0x68),arg1,0xffffffff);

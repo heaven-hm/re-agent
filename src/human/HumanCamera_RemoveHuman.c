@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_RemoveHuman
  * Module    : human
- * Signature : void HumanCamera_RemoveHuman(int32_t arg1)
+ * Signature : uint32_t HumanCamera_RemoveHuman(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanCamera_RemoveHuman(int32_t arg1)
+uint32_t HumanCamera_RemoveHuman(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
 
   iVal2 = 0;

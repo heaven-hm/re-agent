@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_Sort
  * Module    : sortrender
- * Signature : void SortRender_Sort(uint32_t *arg1,int32_t arg2)
+ * Signature : uint32_t SortRender_Sort(uint32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "sortrender.h"
 
-void SortRender_Sort(uint32_t *arg1,int32_t arg2)
+uint32_t SortRender_Sort(uint32_t *arg1, int32_t arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t uVal4;
   uint8_t bVal5;
   int32_t iVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  uint32_t *uPtr9;
-  int32_t *ptrVal10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr9;
+  int32_t * ptrVal10;
+  uint32_t * uPtr11;
   int32_t iVal12;
   int32_t local_1018 [256];
   int32_t aiStack_c18 [256];
   int32_t aiStack_818 [256];
   int32_t aiStack_418 [256];
-  uint32_t *local_18;
+  uint32_t * local_18;
   int32_t local_14;
 
   Unresolved_004A54A0();

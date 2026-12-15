@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_InitTypes
  * Module    : script
- * Signature : void ParamEnum_InitTypes(void)
+ * Signature : uint32_t ParamEnum_InitTypes(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void ParamEnum_InitTypes(void)
+uint32_t ParamEnum_InitTypes(void)
 {
   uint32_t uVal1;
 

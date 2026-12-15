@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Create
  * Module    : discardterrain
- * Signature : void DiscardTerrain_Create(int32_t arg1)
+ * Signature : uint32_t DiscardTerrain_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "discardterrain.h"
 
-void DiscardTerrain_Create(int32_t arg1)
+uint32_t DiscardTerrain_Create(int32_t arg1)
 {
   uint32_t uVal1;
 

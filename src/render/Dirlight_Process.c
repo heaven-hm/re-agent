@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Process
  * Module    : render
- * Signature : void Dirlight_Process(int32_t arg1)
+ * Signature : uint32_t Dirlight_Process(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Dirlight_Process(int32_t arg1)
+uint32_t Dirlight_Process(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;

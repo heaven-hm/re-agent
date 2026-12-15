@@ -3,7 +3,7 @@
  *
  * Name      : Model_SetDir
  * Module    : model
- * Signature : void Model_SetDir(char *arg1)
+ * Signature : uint32_t Model_SetDir(char *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "model.h"
 
-void Model_SetDir(char *arg1)
+uint32_t Model_SetDir(char *arg1)
 {
   char cVal1;
   uint32_t uVal2;
   uint32_t uVal3;
-  char *cPtr4;
-  char *cPtr5;
+  char * cPtr4;
+  char * cPtr5;
 
   uVal2 = 0xffffffff;
   do {

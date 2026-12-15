@@ -22,7 +22,7 @@ bool Joystick_Acquire(int32_t arg1)
   if ((&globalData_00a7b4e0)[arg1] == 0) {
     return false;
   }
-  iVal1 = (**(CodePointer **)(**(int32_t **)(&globalData_00a7b2e0 + arg1 * 4) + 0x1c))
+  iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((**(int32_t **)(&globalData_00a7b2e0 + arg1 * 4) + 0x1c)))
                     (*(int32_t **)(&globalData_00a7b2e0 + arg1 * 4));
   return -1 < iVal1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Add
  * Module    : fx
- * Signature : void Particle2D_Add(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint16_t arg8, int32_t arg9)
+ * Signature : uint32_t Particle2D_Add(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, int32_t arg9)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void Particle2D_Add(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint16_t arg8, int32_t arg9)
+uint32_t Particle2D_Add(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, int32_t arg9)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
 
   if (*(int32_t *)(arg1 + 0xf0) < *(int32_t *)(arg1 + 0xf8)) {
     uPtr1 = *(uint32_t **)(*(int32_t *)(arg1 + 0x6c) + *(int32_t *)(arg1 + 0xf0) * 4);

@@ -3,7 +3,7 @@
  *
  * Name      : Door_MoveHandler
  * Module    : world
- * Signature : void Door_MoveHandler(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Door_MoveHandler(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "world.h"
 
-void Door_MoveHandler(int32_t arg1,int32_t *arg2)
+uint32_t Door_MoveHandler(int32_t arg1, int32_t *arg2)
 {
-  double *dPtr1;
+  double * dPtr1;
   float fVal2;
   int32_t iVal3;
-  uint64_t *uPtr4;
-  float *fPtr5;
-  float *fPtr6;
-  double *dPtr7;
-  float *fPtr8;
+  uint64_t * uPtr4;
+  float * fPtr5;
+  float * fPtr6;
+  double * dPtr7;
+  float * fPtr8;
   uint64_t local_48;
   double local_40;
   double local_38;
@@ -37,14 +37,14 @@ void Door_MoveHandler(int32_t arg1,int32_t *arg2)
   int32_t local_c;
 
   fPtr6 = (float *)arg2[1];
-  local_48 = (double)(*fPtr6 * (float)*(double *)(arg1 + 0x2e8) +
+  local_48 = (double)(*fPtr6 * (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) +
                      fPtr6[1] * (float)*(double *)(arg1 + 0x2f0) +
                      fPtr6[2] * (float)*(double *)(arg1 + 0x2f8));
-  local_40 = (double)(fPtr6[3] * (float)*(double *)(arg1 + 0x2e8) +
+  local_40 = (double)(fPtr6[3] * (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) +
                      fPtr6[4] * (float)*(double *)(arg1 + 0x2f0) +
                      fPtr6[5] * (float)*(double *)(arg1 + 0x2f8));
   dPtr1 = (double *)(arg1 + 0xf0);
-  local_38 = (double)(fPtr6[6] * (float)*(double *)(arg1 + 0x2e8) +
+  local_38 = (double)(fPtr6[6] * (float)*(double *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) +
                      fPtr6[7] * (float)*(double *)(arg1 + 0x2f0) +
                      fPtr6[8] * (float)*(double *)(arg1 + 0x2f8));
   uPtr4 = &local_48;
@@ -52,7 +52,7 @@ void Door_MoveHandler(int32_t arg1,int32_t *arg2)
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *(uint32_t *)dPtr7 = *(uint32_t *)uPtr4;
     uPtr4 = (uint64_t *)((int32_t)uPtr4 + 4);
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
   }
   *dPtr1 = *(double *)*arg2 + *dPtr1;
   *(double *)(arg1 + 0xf8) = *(double *)(*arg2 + 8) + *(double *)(arg1 + 0xf8);

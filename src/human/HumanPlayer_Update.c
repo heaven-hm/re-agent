@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Update
  * Module    : human
- * Signature : void HumanPlayer_Update(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.882, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "human.h"
 
-void HumanPlayer_Update(int32_t arg1)
+uint32_t HumanPlayer_Update(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;
   bool bVal5;
   int32_t iVal6;
-  CodePointer *cPtr7;
+  CodePointer * cPtr7;
   uint32_t uVal8;
-  uint32_t *uPtr9;
-  uint32_t *uPtr10;
+  uint32_t * uPtr9;
+  uint32_t * uPtr10;
   uint64_t uVal11;
   float stackF_6c;
   uint32_t stackArr_58 [4];

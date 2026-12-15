@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadNodeID
  * Module    : graph
- * Signature : void Graph_ReadNodeID(int32_t arg1)
+ * Signature : uint32_t Graph_ReadNodeID(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graph.h"
 
-void Graph_ReadNodeID(int32_t arg1)
+uint32_t Graph_ReadNodeID(int32_t arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   uPtr2 = &globalData_00a77260;
   for (iVal1 = 0x90; iVal1 != 0; iVal1 = iVal1 + -1) {

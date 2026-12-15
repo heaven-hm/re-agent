@@ -3,7 +3,7 @@
  *
  * Name      : Render_BoneobjDeleteblendno
  * Module    : render
- * Signature : void Render_BoneobjDeleteblendno(uint32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Render_BoneobjDeleteblendno(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Render_BoneobjDeleteblendno(uint32_t arg1,uint32_t arg2)
+uint32_t Render_BoneobjDeleteblendno(uint32_t arg1, uint32_t arg2)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
 
   ptrVal2 = (int32_t *)BoneObj_GetBlendBranch(arg1,arg2);
   iVal1 = *ptrVal2;

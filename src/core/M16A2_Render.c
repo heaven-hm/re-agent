@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Render
  * Module    : core
- * Signature : void M16A2_Render(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t M16A2_Render(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void M16A2_Render(int32_t arg1,int32_t *arg2)
+uint32_t M16A2_Render(int32_t arg1, int32_t *arg2)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   uint32_t uVal5;
@@ -51,15 +51,15 @@ void M16A2_Render(int32_t arg1,int32_t *arg2)
   }
   Gun_GetAmmoTextPos(&arg2,&stackU_14,arg1,iVal1);
   Game_DataSymbolLoad(stackArr_10,&globalData_00540464,uVal7);
-  Text_SetString(*(uint32_t *)(iVal1 + 0x4e0),stackArr_10);
-  iVal6 = Text_GetWidth(*(uint32_t *)(iVal1 + 0x4e0));
-  arg2 = (int32_t *)((float)arg2 - (float)iVal6);
-  *(int32_t **)(*(int32_t *)(iVal1 + 0x4e0) + 4) = arg2;
-  *(uint32_t *)(*(int32_t *)(iVal1 + 0x4e0) + 8) = stackU_14;
-  Text_DrawAlt(*(uint32_t *)(iVal1 + 0x4e0));
-  arg2 = (int32_t *)((float)arg2 - 8.0);
+  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((iVal1 + 0x4e0)),stackArr_10);
+  iVal6 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal1 + 0x4e0)));
+  arg2 = (int32_t *)(uintptr_t)(int64_t)((igi_pointer_float(arg2) - (float)iVal6));
+  *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)(iVal1 + 0x4e0) + 4)) = arg2;
+  *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(iVal1 + 0x4e0) + 8)) = stackU_14;
+  Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((iVal1 + 0x4e0)));
+  arg2 = (int32_t *)(uintptr_t)(int64_t)((igi_pointer_float(arg2) - 8.0));
   iVal6 = Sprite_Width(iVal1 + 0x14c);
-  arg2 = (int32_t *)((float)arg2 - (float)iVal6);
+  arg2 = (int32_t *)(uintptr_t)(int64_t)((igi_pointer_float(arg2) - (float)iVal6));
   Draw_Sprite(iVal1 + 0x14c,arg2,stackU_14,0x43000000,0x43000000,0x43000000,0,0,0);
   return;
 }

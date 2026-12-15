@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Create
  * Module    : object
- * Signature : void SectorObject_Create(int32_t arg1)
+ * Signature : uint32_t SectorObject_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void SectorObject_Create(int32_t arg1)
+uint32_t SectorObject_Create(int32_t arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   RigidDynCubeObj_Init(globalData_00a44344,arg1,0);
   *(uint32_t *)(arg1 + 0x70) = 0x3f800000;

@@ -3,7 +3,7 @@
  *
  * Name      : Shadow_Close
  * Module    : misc
- * Signature : void Shadow_Close(void)
+ * Signature : uint32_t Shadow_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Shadow_Close(void)
+uint32_t Shadow_Close(void)
 {
   TaskType_Free(globalData_00a5e36c);
   return;

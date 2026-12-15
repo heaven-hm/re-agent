@@ -3,7 +3,7 @@
  *
  * Name      : Human_Bleed
  * Module    : human
- * Signature : void Human_Bleed(int32_t arg1,float *arg2,int32_t arg3)
+ * Signature : uint32_t Human_Bleed(int32_t arg1, float *arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-void Human_Bleed(int32_t arg1,float *arg2,int32_t arg3)
+uint32_t Human_Bleed(int32_t arg1, float *arg2, int32_t arg3)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   float fVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  double *dPtr8;
+  uint32_t * uPtr7;
+  double * dPtr8;
   long double fVal9;
   float local_f4;
   float local_f0;
@@ -44,7 +44,7 @@ void Human_Bleed(int32_t arg1,float *arg2,int32_t arg3)
   uint32_t stackU_ac;
   uint32_t stackU_a8;
   uint32_t stackU_a4;
-  int32_t *local_a0;
+  int32_t * local_a0;
   uint32_t local_9c;
   float local_98;
   float local_94;
@@ -75,7 +75,7 @@ void Human_Bleed(int32_t arg1,float *arg2,int32_t arg3)
     for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
       *(uint32_t *)dPtr8 = *uPtr7;
       uPtr7 = uPtr7 + 1;
-      dPtr8 = (double *)((int32_t)dPtr8 + 4);
+      dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
     }
     local_74 = arg1;
     local_c4 = (double)((float)local_90 + local_f4 * 12288.0);
@@ -136,7 +136,7 @@ void Human_Bleed(int32_t arg1,float *arg2,int32_t arg3)
     for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
       *(uint32_t *)dPtr8 = *uPtr7;
       uPtr7 = uPtr7 + 1;
-      dPtr8 = (double *)((int32_t)dPtr8 + 4);
+      dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
     }
     stackU_ac = 0;
     stackU_a8 = 0;

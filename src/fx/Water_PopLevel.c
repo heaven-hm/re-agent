@@ -3,7 +3,7 @@
  *
  * Name      : Water_PopLevel
  * Module    : fx
- * Signature : void Water_PopLevel(void)
+ * Signature : uint32_t Water_PopLevel(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Water_PopLevel(void)
+uint32_t Water_PopLevel(void)
 {
   globalData_00a81020 = globalData_00a81020 + -1;
   if (globalData_00a81020 == 0) {

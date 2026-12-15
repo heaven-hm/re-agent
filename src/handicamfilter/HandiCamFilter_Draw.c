@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_Draw
  * Module    : handicamfilter
- * Signature : void HandiCamFilter_Draw(int32_t arg1)
+ * Signature : uint32_t HandiCamFilter_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.727, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "handicamfilter.h"
 
-void HandiCamFilter_Draw(int32_t arg1)
+uint32_t HandiCamFilter_Draw(int32_t arg1)
 {
   float fVal1;
   float fVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_Create
  * Module    : menu
- * Signature : void ComputerObject_Create(void)
+ * Signature : uint32_t ComputerObject_Create(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerObject_Create(void)
+uint32_t ComputerObject_Create(void)
 {
   QCube_AddCallback(ComputerObject_Notify);
   return;

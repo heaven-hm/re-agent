@@ -17,8 +17,8 @@
 
 int32_t * SoundParams_New(int32_t arg1)
 {
-  int32_t *ptrVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal1;
+  int32_t * ptrVal2;
 
   Mem_PushMode(1);
   ptrVal1 = (int32_t *)Mem_Alloc(arg1 * 4 + 4,4);

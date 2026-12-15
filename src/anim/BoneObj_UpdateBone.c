@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_UpdateBone
  * Module    : anim
- * Signature : void BoneObj_UpdateBone(float *arg1,float *arg2,float *arg3,int32_t arg4,int32_t arg5)
+ * Signature : uint32_t BoneObj_UpdateBone(float *arg1, float *arg2, float *arg3, int32_t arg4, int32_t arg5)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void BoneObj_UpdateBone(float *arg1,float *arg2,float *arg3,int32_t arg4,int32_t arg5)
+uint32_t BoneObj_UpdateBone(float *arg1, float *arg2, float *arg3, int32_t arg4, int32_t arg5)
 {
   float fVal1;
   uint32_t uVal2;
@@ -28,8 +28,8 @@ void BoneObj_UpdateBone(float *arg1,float *arg2,float *arg3,int32_t arg4,int32_t
   float fVal9;
   float fVal10;
   int32_t iVal11;
-  float *fPtr12;
-  float *fPtr13;
+  float * fPtr12;
+  float * fPtr13;
   int32_t local_38;
   float local_28 [4];
   int32_t local_18;
@@ -148,7 +148,7 @@ void BoneObj_UpdateBone(float *arg1,float *arg2,float *arg3,int32_t arg4,int32_t
     arg5 = local_38;
   }
   for (iVal11 = *(int32_t *)(arg4 + 0x78); iVal11 != 0; iVal11 = *(int32_t *)(iVal11 + 0x7c)) {
-    BoneObj_UpdateBone((float *)(arg4 + 0x24),local_28,(float *)(arg4 + 0x18),iVal11,arg5);
+    ((uint32_t (*)())BoneObj_UpdateBone)((float *)(arg4 + 0x24),local_28,(float *)(arg4 + 0x18),iVal11,arg5);
   }
   return;
 }

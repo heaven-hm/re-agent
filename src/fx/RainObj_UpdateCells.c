@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_UpdateCells
  * Module    : fx
- * Signature : void RainObj_UpdateCells(int32_t arg1)
+ * Signature : uint32_t RainObj_UpdateCells(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "fx.h"
 
-void RainObj_UpdateCells(int32_t arg1)
+uint32_t RainObj_UpdateCells(int32_t arg1)
 {
   float fVal1;
-  double *dPtr2;
+  double * dPtr2;
   uint32_t uVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   int32_t iVal6;
   int32_t iVal7;
-  int32_t *ptrVal8;
-  double *dPtr9;
-  double *dPtr10;
-  uint8_t *local_7c0;
-  int32_t *local_7bc;
-  double *local_7b8;
+  int32_t * ptrVal8;
+  double * dPtr9;
+  double * dPtr10;
+  uint8_t * local_7c0;
+  int32_t * local_7bc;
+  double * local_7b8;
   float local_7b4;
   int32_t local_7b0 [48];
   float afStack_6f0 [50];
@@ -60,7 +60,7 @@ void RainObj_UpdateCells(int32_t arg1)
     local_7b8 = (double *)(arg1 + 0x128);
     local_7c0 = (uint8_t *)0x0;
     do {
-      local_7bc = (int32_t *)((int32_t)local_7b8 + -0xa4);
+      local_7bc = (int32_t *)(uintptr_t)(int64_t)(((int32_t)local_7b8 + -0xa4));
       local_7b4 = 0.0;
       uPtr5 = local_628 + iVal7 * 2;
       dPtr2 = local_490 + iVal7 * 3;
@@ -80,8 +80,8 @@ void RainObj_UpdateCells(int32_t arg1)
           dPtr10 = dPtr2 + -2;
           for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
             *(uint32_t *)dPtr10 = *(uint32_t *)dPtr9;
-            dPtr9 = (double *)((int32_t)dPtr9 + 4);
-            dPtr10 = (double *)((int32_t)dPtr10 + 4);
+            dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+            dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
           }
           *dPtr2 = *dPtr2 + 81920.0;
           local_7b0[iVal6] = (int32_t)local_7c0;
@@ -91,7 +91,7 @@ void RainObj_UpdateCells(int32_t arg1)
           dPtr2 = dPtr2 + 3;
           uPtr5 = uPtr5 + 2;
         }
-        local_7b8 = (double *)((int32_t)local_7b8 + 0xe0);
+        local_7b8 = (double *)(uintptr_t)(int64_t)(((int32_t)local_7b8 + 0xe0));
         local_7b4 = (float)((int32_t)local_7b4 + 1);
         local_7bc = local_7bc + 0x38;
         iVal6 = iVal7;
@@ -120,8 +120,7 @@ void RainObj_UpdateCells(int32_t arg1)
       do {
         if (*(int32_t *)(local_7b8 + 8) != 0) {
           iVal4 = 7;
-          uPtr5 = (uint32_t *)
-                   ((local_7b0[iVal6] * 7 + (int32_t)afStack_6f0[iVal6 + 1]) * 0xe0 + 0x84 + arg1);
+          uPtr5 = (uint32_t *)(uintptr_t)(int64_t)(((local_7b0[iVal6] * 7 + (int32_t)afStack_6f0[iVal6 + 1]) * 0xe0 + 0x84 + arg1));
           do {
             if ((float)*(double *)(uPtr5 + -3) - *(float *)(arg1 + 0x2c7c) * 0.5 <
                 (float)*local_7b8) {

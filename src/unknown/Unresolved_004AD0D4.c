@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD0D4
  * Module    : unknown
- * Signature : int32_t Unresolved_004AD0D4(LPSTR arg1,WCHAR arg2)
+ * Signature : int32_t Unresolved_004AD0D4(LPSTR arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AD0D4(LPSTR arg1,WCHAR arg2)
+int32_t Unresolved_004AD0D4(LPSTR arg1, int32_t arg2)
 {
   LPSTR lpMultiByteStr;
   int32_t iVal1;

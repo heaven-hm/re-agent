@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_Cleanup
  * Module    : anim
- * Signature : void RigidDynCubeObj_Cleanup (int32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,float arg6,float arg7,float arg8,float arg9, float arg10,float arg11,float arg12,float arg13,float arg14, uint8_t arg15,float arg16)
+ * Signature : uint32_t RigidDynCubeObj_Cleanup(int32_t arg1, uint32_t *arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, uint32_t arg15, double arg16)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_Cleanup (int32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,float arg6,float arg7,float arg8,float arg9, float arg10,float arg11,float arg12,float arg13,float arg14, uint8_t arg15,float arg16)
+uint32_t RigidDynCubeObj_Cleanup(int32_t arg1, uint32_t *arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, uint32_t arg15, double arg16)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   int32_t iVal4;
-  double *dPtr5;
+  double * dPtr5;
   float fVal6;
   float fVal7;
   float fVal8;
   int32_t iVal9;
   uint32_t uVal10;
-  float *fPtr11;
-  float *fPtr12;
+  float * fPtr11;
+  float * fPtr12;
   int32_t iVal13;
   int32_t iVal14;
-  int32_t *piStack_8;
+  int32_t * piStack_8;
 
   Unresolved_004A54A0();
   iVal9 = arg1;
@@ -86,19 +86,19 @@ void RigidDynCubeObj_Cleanup (int32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t
             arg13 = arg7 * (((*(float *)(&arg15 + iVal1) +
                                    (float)(double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL)))) - (float)*dPtr5) +
                                  (float)uPtr3[3]);
-            arg14 = arg7 * (((*(float *)((int32_t)&arg16 + iVal1) +
+            arg14 = arg7 * (((*(float *)(uintptr_t)(int64_t)(((int32_t)&arg16 + iVal1)) +
                                    (float)(double)((uint64_t)(((uint64_t)(arg5) << 32) | ((uint64_t)(arg4) & 0xFFFFFFFFULL)))) - (float)dPtr5[1]) +
                                  (float)uPtr3[3]);
             arg11 = arg7 * (((*(float *)(&arg15 + iVal2) +
                                    (float)(double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL)))) - (float)*dPtr5) +
                                  (float)uPtr3[3]);
-            arg12 = arg7 * (((*(float *)((int32_t)&arg16 + iVal2) +
+            arg12 = arg7 * (((*(float *)(uintptr_t)(int64_t)(((int32_t)&arg16 + iVal2)) +
                                    (float)(double)((uint64_t)(((uint64_t)(arg5) << 32) | ((uint64_t)(arg4) & 0xFFFFFFFFULL)))) - (float)dPtr5[1]) +
                                  (float)uPtr3[3]);
             arg6 = arg7 * (((*(float *)(&arg15 + iVal4) +
                                   (float)(double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL)))) - (float)*dPtr5) +
                                 (float)uPtr3[3]);
-            arg7 = arg7 * (((*(float *)((int32_t)&arg16 + iVal4) +
+            arg7 = arg7 * (((*(float *)(uintptr_t)(int64_t)(((int32_t)&arg16 + iVal4)) +
                                   (float)(double)((uint64_t)(((uint64_t)(arg5) << 32) | ((uint64_t)(arg4) & 0xFFFFFFFFULL)))) - (float)dPtr5[1]) +
                                 (float)uPtr3[3]);
             CellMask_FillTriangle(*uPtr3,arg13,arg14,arg11,arg12,arg6,arg7);

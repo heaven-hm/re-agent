@@ -3,7 +3,7 @@
  *
  * Name      : CameraBase_Init
  * Module    : camera
- * Signature : void CameraBase_Init(void)
+ * Signature : uint32_t CameraBase_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.529, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "camera.h"
 
-void CameraBase_Init(void)
+uint32_t CameraBase_Init(void)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t uVal2;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   int32_t iVal4;
   uint16_t extraOutVar03;
   uint16_t extraOutVar04;

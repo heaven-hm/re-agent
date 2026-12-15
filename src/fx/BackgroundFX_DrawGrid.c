@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawGrid
  * Module    : fx
- * Signature : void BackgroundFX_DrawGrid(int32_t *arg1,float *arg2)
+ * Signature : uint32_t BackgroundFX_DrawGrid(int32_t *arg1, float *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawGrid(int32_t *arg1,float *arg2)
+uint32_t BackgroundFX_DrawGrid(int32_t *arg1, float *arg2)
 {
   float fVal1;
   float fVal2;
@@ -23,7 +23,7 @@ void BackgroundFX_DrawGrid(int32_t *arg1,float *arg2)
   float fVal4;
   float fVal5;
   float fVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   int32_t iVal8;
   int32_t iVal9;
   float local_84;
@@ -32,7 +32,7 @@ void BackgroundFX_DrawGrid(int32_t *arg1,float *arg2)
   uint32_t local_58;
   uint32_t local_54;
   uint32_t local_50;
-  float *local_4c;
+  float * local_4c;
   float local_48;
   float local_44;
   uint32_t local_2c [2];
@@ -77,7 +77,7 @@ void BackgroundFX_DrawGrid(int32_t *arg1,float *arg2)
       local_20 = local_84 + fVal3;
       local_80 = fVal4 * 0.05 + local_80;
       local_84 = fVal5 * 0.05 + local_84;
-      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
+      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5c);
       iVal8 = iVal8 + 1;
     } while (iVal8 <= *arg1);
   }
@@ -91,7 +91,7 @@ void BackgroundFX_DrawGrid(int32_t *arg1,float *arg2)
       local_20 = local_84 + fVal5;
       local_80 = fVal2 * 0.05 + local_80;
       local_84 = fVal3 * 0.05 + local_84;
-      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
+      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5c);
       iVal9 = iVal9 + 1;
     } while (iVal9 <= arg1[1]);
   }

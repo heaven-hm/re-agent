@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Render
  * Module    : world
- * Signature : void Sector_Render(int32_t arg1)
+ * Signature : uint32_t Sector_Render(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "world.h"
 
-void Sector_Render(int32_t arg1)
+uint32_t Sector_Render(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  int32_t *ptrVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr4;
+  int32_t * ptrVal5;
+  uint32_t * uPtr6;
   int32_t stackI_54;
   uint32_t stackU_50;
   uint32_t stackU_4c;
@@ -37,7 +37,7 @@ void Sector_Render(int32_t arg1)
   stackU_48 = globalData_00a5e330;
   stackU_44 = globalData_00a5e310;
   iVal1 = Mesh3D_GetDrawRigidMethod();
-  (*(CodePointer *)(&globalData_00a94e84)[iVal1])(&stackI_54);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal1]))(&stackI_54);
   iVal1 = *(int32_t *)(arg1 + 0xe8);
   uPtr4 = (uint32_t *)(arg1 + 0x20);
   uPtr6 = stackArr_40;

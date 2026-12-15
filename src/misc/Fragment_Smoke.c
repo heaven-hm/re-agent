@@ -3,7 +3,7 @@
  *
  * Name      : Fragment_Smoke
  * Module    : misc
- * Signature : void Fragment_Smoke(int32_t arg1)
+ * Signature : uint32_t Fragment_Smoke(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Fragment_Smoke(int32_t arg1)
+uint32_t Fragment_Smoke(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -26,8 +26,8 @@ void Fragment_Smoke(int32_t arg1)
   uint32_t uVal7;
   uint32_t uVal8;
   int32_t iVal9;
-  uint32_t *uPtr10;
-  double *dPtr11;
+  uint32_t * uPtr10;
+  double * dPtr11;
   long double fVal12;
   long double fVal13;
   double local_58;
@@ -99,7 +99,7 @@ void Fragment_Smoke(int32_t arg1)
     for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
       *(uint32_t *)dPtr11 = *uPtr10;
       uPtr10 = uPtr10 + 1;
-      dPtr11 = (double *)((int32_t)dPtr11 + 4);
+      dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
     }
     local_38 = (double)fVal1 * dVal6;
     local_30 = (double)fVal2 * dVal6;

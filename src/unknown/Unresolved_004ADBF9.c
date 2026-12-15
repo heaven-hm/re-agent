@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ADBF9
  * Module    : unknown
- * Signature : uint32_t Unresolved_004ADBF9(uint16_t *arg1,int32_t *arg2,uint8_t *arg3,uint32_t arg4,int32_t arg5, int32_t arg6,int32_t arg7)
+ * Signature : uint32_t Unresolved_004ADBF9(uint16_t *arg1, int32_t *arg2, uint8_t *arg3, uint32_t arg4, int32_t arg5, int32_t arg6, int32_t arg7)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004ADBF9(uint16_t *arg1,int32_t *arg2,uint8_t *arg3,uint32_t arg4,int32_t arg5, int32_t arg6,int32_t arg7)
+uint32_t Unresolved_004ADBF9(uint16_t *arg1, int32_t *arg2, uint8_t *arg3, uint32_t arg4, int32_t arg5, int32_t arg6, int32_t arg7)
 {
   uint32_t uVal1;
-  char *cPtr2;
+  char * cPtr2;
   int32_t iVal3;
   int32_t iVal4;
   uint8_t bVal5;
-  uint8_t *bPtr6;
-  uint8_t *bPtr7;
+  uint8_t * bPtr6;
+  uint8_t * bPtr7;
   char local_60 [23];
   char local_49;
   uint16_t local_44;
   uint16_t stackU_42;
   uint16_t stackU_40;
-  uint8_t *local_3e;
+  uint8_t * local_3e;
   uint16_t local_3a;
   int32_t local_34;
   int32_t local_30;
@@ -40,7 +40,7 @@ uint32_t Unresolved_004ADBF9(uint16_t *arg1,int32_t *arg2,uint8_t *arg3,uint32_t
   int32_t local_1c;
   uint32_t local_18;
   int32_t local_14;
-  char *local_10;
+  char * local_10;
   int32_t local_c;
   uint32_t local_8;
 
@@ -65,8 +65,8 @@ label_004adc50:
   iVal4 = 1;
   bVal5 = *bPtr6;
   bPtr7 = bPtr6 + 1;
-  switch(iVal3) {
-  case 0:
+  switch(igi_float_bits(iVal3)) {
+  case 0u:
     if (('0' < (char)bVal5) && ((char)bVal5 < ':')) {
 label_004adc6d:
       iVal3 = 3;
@@ -90,14 +90,14 @@ label_004add2c:
       bPtr6 = bPtr7;
     }
     goto label_004adc50;
-  case 1:
+  case 1065353216u:
     if (('0' < (char)bVal5) && (local_14 = iVal4, (char)bVal5 < ':')) goto label_004adc6d;
     local_14 = iVal4;
     if (bVal5 == globalData_00544280) goto label_004add87;
     if ((bVal5 == 0x2b) || (bVal5 == 0x2d)) goto label_004add01;
     if (bVal5 == 0x30) goto label_004add2c;
     goto label_004adcda;
-  case 2:
+  case 1073741824u:
     if (('0' < (char)bVal5) && ((char)bVal5 < ':')) goto label_004adc6d;
     if (bVal5 != globalData_00544280) {
       if (bVal5 == 0x30) goto label_004add2c;
@@ -106,7 +106,7 @@ label_004add2c:
 label_004adc7c:
     iVal3 = 5;
     break;
-  case 3:
+  case 1077936128u:
     local_14 = iVal4;
     while( true ) {
       if (globalData_0054427c < 2) {
@@ -133,7 +133,7 @@ label_004add87:
     iVal3 = 4;
     bPtr6 = bPtr7;
     goto label_004adc50;
-  case 4:
+  case 1082130432u:
     local_28 = iVal4;
     local_14 = iVal4;
     if (local_8 == 0) {
@@ -174,7 +174,7 @@ label_004adcda:
       iVal3 = 6;
     }
     break;
-  case 5:
+  case 1084227584u:
     if (globalData_0054427c < 2) {
       uVal1 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)bVal5 * 2] & 4;
       local_28 = iVal4;
@@ -190,7 +190,7 @@ label_004adcda:
 label_004adee1:
     bPtr7 = arg3;
     goto label_004adf71;
-  case 6:
+  case 1086324736u:
     arg3 = bPtr6 + -1;
     if (('0' < (char)bVal5) && ((char)bVal5 < ':')) goto label_004ade8f;
     if (bVal5 == 0x2b) goto label_004adec7;
@@ -199,13 +199,13 @@ label_004adee1:
 label_004ade60:
     iVal3 = 8;
     break;
-  case 7:
+  case 1088421888u:
     if (((char)bVal5 < '1') || ('9' < (char)bVal5)) {
       if (bVal5 == 0x30) goto label_004ade60;
       goto label_004adee1;
     }
     goto label_004ade8f;
-  case 8:
+  case 1090519040u:
     while (bVal5 == 0x30) {
       bVal5 = *bPtr7;
       bPtr7 = bPtr7 + 1;
@@ -218,7 +218,7 @@ label_004ade91:
 label_004ade92:
     bPtr6 = bPtr7 + -1;
     goto label_004adc50;
-  case 9:
+  case 1091567616u:
     local_24 = 1;
     iVal3 = 0;
     goto label_004adef2;

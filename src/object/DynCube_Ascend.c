@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Ascend
  * Module    : object
- * Signature : void DynCube_Ascend(int32_t arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
+ * Signature : uint32_t DynCube_Ascend(int32_t arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void DynCube_Ascend(int32_t arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
+uint32_t DynCube_Ascend(int32_t arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
 {
-  uint16_t *uPtr1;
+  uint16_t * uPtr1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
@@ -27,7 +27,7 @@ void DynCube_Ascend(int32_t arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
   int32_t iVal8;
   int32_t iVal9;
   uint16_t uVal10;
-  int32_t *ptrVal11;
+  int32_t * ptrVal11;
   int32_t local_14;
   uint8_t local_4;
 

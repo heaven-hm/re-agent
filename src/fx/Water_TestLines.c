@@ -3,7 +3,7 @@
  *
  * Name      : Water_TestLines
  * Module    : fx
- * Signature : void Water_TestLines(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Water_TestLines(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "fx.h"
 
-void Water_TestLines(int32_t arg1,uint32_t *arg2)
+uint32_t Water_TestLines(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   float fVal2;
   int32_t iVal3;
-  double *dPtr4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
-  double *local_80;
+  double * dPtr4;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
+  double * local_80;
   int32_t local_7c;
   uint32_t local_78 [4];
   uint32_t local_68;
@@ -57,8 +57,8 @@ void Water_TestLines(int32_t arg1,uint32_t *arg2)
         fVal2 = (float)dPtr4[2] - fVal1;
         local_2c = *(uint32_t *)(globalData_00a44344 + 0xd64);
         local_68 = *(uint32_t *)(dPtr4 + 1);
-        local_78[3] = *(uint32_t *)((int32_t)dPtr4 + 4);
-        local_64 = *(uint32_t *)((int32_t)dPtr4 + 0xc);
+        local_78[3] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+        local_64 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 0xc));
         if (fVal2 < 0.0) {
           fVal2 = -fVal2;
         }

@@ -3,7 +3,7 @@
  *
  * Name      : Container_Shutdown
  * Module    : object
- * Signature : void Container_Shutdown(void)
+ * Signature : uint32_t Container_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void Container_Shutdown(void)
+uint32_t Container_Shutdown(void)
 {
   TaskType_Free(globalData_00a7a7bc);
   return;

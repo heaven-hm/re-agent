@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_Close
  * Module    : anim
- * Signature : void SplinePathGuide_Close(void)
+ * Signature : uint32_t SplinePathGuide_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplinePathGuide_Close(void)
+uint32_t SplinePathGuide_Close(void)
 {
   uint16_t extraOutVar;
 

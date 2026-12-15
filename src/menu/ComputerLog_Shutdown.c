@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_Shutdown
  * Module    : menu
- * Signature : void ComputerLog_Shutdown(void)
+ * Signature : uint32_t ComputerLog_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerLog_Shutdown(void)
+uint32_t ComputerLog_Shutdown(void)
 {
   TaskType_Free(globalData_005bdc98);
   return;

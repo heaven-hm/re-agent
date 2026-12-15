@@ -3,7 +3,7 @@
  *
  * Name      : Draw_RectGradient
  * Module    : draw
- * Signature : void Draw_RectGradient(float arg1,float arg2,float arg3,float arg4,float arg5, float arg6,float arg7,float arg8,float arg9,float arg10, float arg11,float arg12,float arg13,float arg14,float arg15, float arg16,uint32_t arg17,uint32_t arg18,uint32_t arg19, uint32_t arg20,uint32_t arg21,uint32_t arg22, uint32_t arg23)
+ * Signature : uint32_t Draw_RectGradient(double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, double arg15, double arg16, uint32_t arg17, uint32_t arg18, uint32_t arg19, uint32_t arg20, uint32_t arg21, uint32_t arg22, uint32_t arg23)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "draw.h"
 
-void Draw_RectGradient(float arg1,float arg2,float arg3,float arg4,float arg5, float arg6,float arg7,float arg8,float arg9,float arg10, float arg11,float arg12,float arg13,float arg14,float arg15, float arg16,uint32_t arg17,uint32_t arg18,uint32_t arg19, uint32_t arg20,uint32_t arg21,uint32_t arg22, uint32_t arg23)
+uint32_t Draw_RectGradient(double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, double arg15, double arg16, uint32_t arg17, uint32_t arg18, uint32_t arg19, uint32_t arg20, uint32_t arg21, uint32_t arg22, uint32_t arg23)
 {
   uint32_t local_a4;
   uint32_t local_a0;
   uint32_t local_9c;
   uint32_t local_98;
-  float *local_94;
+  float * local_94;
   float local_90;
   float local_8c;
   uint32_t local_88;
@@ -102,6 +102,6 @@ void Draw_RectGradient(float arg1,float arg2,float arg3,float arg4,float arg5, f
   local_98 = 4;
   local_24 = local_6c;
   local_20 = local_44;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_a4);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_a4);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_IsSolid
  * Module    : discardterrainarea
- * Signature : uint32_t DiscardTerrainArea_IsSolid(uint32_t arg1,int32_t arg2,uint32_t *arg3)
+ * Signature : uint32_t DiscardTerrainArea_IsSolid(uint32_t arg1, int32_t arg2, uint32_t *arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "discardterrainarea.h"
 
-uint32_t DiscardTerrainArea_IsSolid(uint32_t arg1,int32_t arg2,uint32_t *arg3)
+uint32_t DiscardTerrainArea_IsSolid(uint32_t arg1, int32_t arg2, uint32_t *arg3)
 {
   double dVal1;
   double dVal2;
   int32_t iVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  double *dPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr5;
+  double * dPtr6;
+  uint32_t * uPtr7;
   int32_t local_d0;
   int32_t local_cc;
   double local_bc;
@@ -48,7 +48,7 @@ uint32_t DiscardTerrainArea_IsSolid(uint32_t arg1,int32_t arg2,uint32_t *arg3)
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *(uint32_t *)dPtr6 = *uPtr5;
     uPtr5 = uPtr5 + 1;
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
   }
   local_bc = local_bc - dVal1;
   local_d0 = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : Display_FailedToLockFramebuf
  * Module    : display
- * Signature : void Display_FailedToLockFramebuf(int32_t arg1)
+ * Signature : uint32_t Display_FailedToLockFramebuf(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "display.h"
 
-void Display_FailedToLockFramebuf(int32_t arg1)
+uint32_t Display_FailedToLockFramebuf(int32_t arg1)
 {
   uint16_t uVal1;
   uint32_t uVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  char *cPtr5;
-  char *cPtr6;
+  char * cPtr5;
+  char * cPtr6;
   uint8_t local_4a4 [1024];
   uint32_t local_a4 [2];
   int32_t local_9c;
   int32_t local_98;
   int32_t local_94;
-  uint32_t *local_80;
+  uint32_t * local_80;
   uint8_t local_58;
   int32_t local_50;
   uint32_t local_4c;

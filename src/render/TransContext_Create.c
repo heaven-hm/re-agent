@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Create
  * Module    : render
- * Signature : void TransContext_Create(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,float arg4)
+ * Signature : uint32_t TransContext_Create(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, double arg4)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void TransContext_Create(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,float arg4)
+uint32_t TransContext_Create(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, double arg4)
 {
   float fVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
   long double fVal5;
   uint32_t local_28 [4];
   uint32_t local_18;

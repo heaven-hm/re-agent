@@ -3,7 +3,7 @@
  *
  * Name      : Computer_Delete
  * Module    : menu
- * Signature : void Computer_Delete(void)
+ * Signature : uint32_t Computer_Delete(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void Computer_Delete(void)
+uint32_t Computer_Delete(void)
 {
   QTask_FindType(globalData_005be2cc);
   return;

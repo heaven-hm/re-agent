@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Init
  * Module    : menu
- * Signature : void TextBox_Init(void)
+ * Signature : uint32_t TextBox_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.933, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void TextBox_Init(void)
+uint32_t TextBox_Init(void)
 {
   Unresolved_004A54A0();
   MenuWindow_GetType();

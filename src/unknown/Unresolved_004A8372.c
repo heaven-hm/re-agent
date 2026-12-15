@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A8372
  * Module    : unknown
- * Signature : bool Unresolved_004A8372(uint32_t arg1,double *arg2,uint32_t arg3)
+ * Signature : bool Unresolved_004A8372(uint32_t arg1, double *arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-bool Unresolved_004A8372(uint32_t arg1,double *arg2,uint32_t arg3)
+bool Unresolved_004A8372(uint32_t arg1, double *arg2, uint32_t arg3)
 {
   double dVal1;
   bool bVal2;
@@ -49,7 +49,7 @@ bool Unresolved_004A8372(uint32_t arg1,double *arg2,uint32_t arg3)
         }
         else {
           local_10 = (double)(uint64_t)
-                             (igi_subpiece64((const void *)&((double)fVal5), 0) & 0xfffffffffffff | 0x10000000000000);
+                             (igi_subpiece64((const void *)&((__typeof__((double)fVal5)){(double)fVal5}), 0) & 0xfffffffffffff | 0x10000000000000);
           if (local_8 < -0x3fd) {
             local_8 = -0x3fd - local_8;
             do {
@@ -58,12 +58,12 @@ bool Unresolved_004A8372(uint32_t arg1,double *arg2,uint32_t arg3)
               }
               uVal3 = (uint32_t)local_10 >> 1;
               if (((uint64_t)local_10 & 0x100000000) != 0) {
-                igi_subpiece8((const void *)&(local_10), 3) = (uint8_t)((uint64_t)local_10 >> 0x18) >> 1;
-                igi_subpiece32((const void *)&(local_10), 0) = (uint32_t)uVal3;
-                igi_subpiece32((const void *)&(local_10), 0) = ((uint32_t)(((uint64_t)(igi_subpiece8((const void *)&(local_10), 3)) << 24) | ((uint64_t)((uint32_t)local_10) & 0xFFFFFFULL))) | 0x80000000;
+                igi_store_subpiece8((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 3, (uint8_t)((uint64_t)local_10 >> 0x18) >> 1);
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (uint32_t)uVal3);
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, ((uint32_t)(((uint64_t)(igi_subpiece8((const void *)&(local_10), 3)) << 24) | ((uint64_t)((uint32_t)local_10) & 0xFFFFFFULL))) | 0x80000000);
                 uVal3 = (uint32_t)local_10;
               }
-              igi_subpiece32((const void *)&(local_10), 0) = uVal3;
+              igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, uVal3);
               local_10 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_10), 4) >> 1) << 32) | ((uint64_t)((uint32_t)local_10) & 0xFFFFFFFFULL)));
               local_8 = local_8 + -1;
             } while (local_8 != 0);

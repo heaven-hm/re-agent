@@ -3,7 +3,7 @@
  *
  * Name      : AI_CombatRPGStand
  * Module    : ai
- * Signature : void AI_CombatRPGStand(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t AI_CombatRPGStand(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "ai.h"
 
-void AI_CombatRPGStand(int32_t arg1,int32_t arg2)
+uint32_t AI_CombatRPGStand(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   char cVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   uint32_t uVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
 
   iVal1 = *(int32_t *)(arg2 + 0x28);
   cVal4 = Human_IsCrouching(*(uint32_t *)(arg1 + 0x14));

@@ -3,7 +3,7 @@
  *
  * Name      : AnimObj_Control
  * Module    : anim
- * Signature : void AnimObj_Control(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t AnimObj_Control(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimObj_Control(int32_t arg1,int32_t *arg2)
+uint32_t AnimObj_Control(int32_t arg1, int32_t *arg2)
 {
   float fVal1;
   float fVal2;
@@ -23,17 +23,17 @@ void AnimObj_Control(int32_t arg1,int32_t *arg2)
   double dVal4;
   char cVal5;
   uint32_t uVal6;
-  float *fPtr7;
+  float * fPtr7;
   int32_t iVal8;
   uint16_t extraOutVar;
   int32_t iVal9;
-  uint32_t *uPtr10;
-  float *fPtr11;
-  float *fPtr12;
-  uint64_t *uPtr13;
-  uint32_t *uPtr14;
-  float *fPtr15;
-  double *dPtr16;
+  uint32_t * uPtr10;
+  float * fPtr11;
+  float * fPtr12;
+  uint64_t * uPtr13;
+  uint32_t * uPtr14;
+  float * fPtr15;
+  double * dPtr16;
   long double fVal17;
   int32_t stackI_8c;
   float stackF_80;
@@ -269,7 +269,7 @@ void AnimObj_Control(int32_t arg1,int32_t *arg2)
     for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
       *(uint32_t *)dPtr16 = *(uint32_t *)uPtr13;
       uPtr13 = (uint64_t *)((int32_t)uPtr13 + 4);
-      dPtr16 = (double *)((int32_t)dPtr16 + 4);
+      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
     }
     stackD_18 = stackU_58 + *(double *)(iVal8 + 0x20);
     stackD_10 = stackD_10 + *(double *)(iVal8 + 0x28);

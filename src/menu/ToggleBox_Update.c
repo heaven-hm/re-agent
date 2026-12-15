@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Update
  * Module    : menu
- * Signature : void ToggleBox_Update(int32_t arg1)
+ * Signature : uint32_t ToggleBox_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-void ToggleBox_Update(int32_t arg1)
+uint32_t ToggleBox_Update(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
 
   cVal2 = VarString_HasExpr(arg1 + 0xfc);
   if (cVal2 != '\0') {
@@ -44,7 +44,7 @@ void ToggleBox_Update(int32_t arg1)
         (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr5 != (uint32_t *)0x0);
   }
   return;

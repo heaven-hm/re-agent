@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Run
  * Module    : physics
- * Signature : void MoveRigidObj_Run(int32_t arg1)
+ * Signature : uint32_t MoveRigidObj_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "physics.h"
 
-void MoveRigidObj_Run(int32_t arg1)
+uint32_t MoveRigidObj_Run(int32_t arg1)
 {
   double dVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   char cVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   long double fVal6;
 
   uPtr5 = *(uint32_t **)(arg1 + 8);

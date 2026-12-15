@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Kernel32
  * Module    : camera
- * Signature : void Camera_Kernel32(void)
+ * Signature : uint32_t Camera_Kernel32(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-void Camera_Kernel32(void)
+uint32_t Camera_Kernel32(void)
 {
   HMODULE hModule;
   FARPROC pFVar1;

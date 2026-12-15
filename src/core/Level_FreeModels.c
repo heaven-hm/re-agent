@@ -3,7 +3,7 @@
  *
  * Name      : Level_FreeModels
  * Module    : core
- * Signature : void Level_FreeModels(void)
+ * Signature : uint32_t Level_FreeModels(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Level_FreeModels(void)
+uint32_t Level_FreeModels(void)
 {
   ModelFile_Free(globalData_00a70c94);
   return;

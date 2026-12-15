@@ -3,7 +3,7 @@
  *
  * Name      : QCube_DrawObjects
  * Module    : object
- * Signature : void QCube_DrawObjects(uint32_t arg1)
+ * Signature : uint32_t QCube_DrawObjects(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "object.h"
 
-void QCube_DrawObjects(uint32_t arg1)
+uint32_t QCube_DrawObjects(uint32_t arg1)
 {
   int32_t iVal1;
   bool bVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   int32_t iVal4;
   long double fVal5;
   float local_10;
   float local_c;
-  uint8_t *local_8;
+  uint8_t * local_8;
   float local_4;
 
   bVal2 = true;

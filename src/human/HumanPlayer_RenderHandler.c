@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_RenderHandler
  * Module    : human
- * Signature : void HumanPlayer_RenderHandler(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t HumanPlayer_RenderHandler(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.471, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanPlayer_RenderHandler(int32_t arg1,uint32_t arg2)
+uint32_t HumanPlayer_RenderHandler(int32_t arg1, uint32_t arg2)
 {
   float fVal1;
   float fVal2;
@@ -37,7 +37,7 @@ void HumanPlayer_RenderHandler(int32_t arg1,uint32_t arg2)
   float stackF_d0;
   float stackF_cc;
   uint32_t stackU_c8;
-  float *stackFPtr_c4;
+  float * stackFPtr_c4;
   double stackD_c0;
   double stackD_b8;
   double stackD_b0;
@@ -112,22 +112,22 @@ void HumanPlayer_RenderHandler(int32_t arg1,uint32_t arg2)
       stackF_a4 = fVal1;
       stackF_84 = fVal3;
       stackF_80 = fVal1;
-      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])();
+      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))();
       stackF_a8 = fVal2;
       stackF_a4 = fVal4;
       stackF_84 = fVal3;
       stackF_80 = fVal4;
-      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&stackF_d4);
+      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&stackF_d4);
       stackF_a8 = fVal2;
       stackF_a4 = fVal1;
       stackF_84 = fVal2;
       stackF_80 = fVal4;
-      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&stackF_d4);
+      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&stackF_d4);
       stackF_80 = fVal4 + 1.0;
       stackF_a8 = fVal3;
       stackF_a4 = fVal1;
       stackF_84 = fVal3;
-      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&stackF_d4);
+      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&stackF_d4);
     }
     cVal5 = DebugText_IsEnabled();
     if (cVal5 != '\0') {
@@ -148,9 +148,9 @@ void HumanPlayer_RenderHandler(int32_t arg1,uint32_t arg2)
         if (stackF_a8 != 0.0) {
           uVal11 = RigidDynCubeObj_GetType();
           cVal5 = TaskType_IsA
-                            (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)((int32_t)stackF_a8 + 0x1c)) & 0xFFFFULL))),uVal11);
+                            (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackF_a8 + 0x1c))) & 0xFFFFULL))),uVal11);
           if (cVal5 != '\0') {
-            Human_printf(arg1,string_Model_s_00539134,*(int32_t *)((int32_t)stackF_a8 + 0x6c) + 0x14);
+            Human_printf(arg1,string_Model_s_00539134,*(int32_t *)(uintptr_t)(int64_t)(((int32_t)stackF_a8 + 0x6c)) + 0x14);
           }
         }
       }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Shutdown
  * Module    : human
- * Signature : void HumanAI_Shutdown(void)
+ * Signature : uint32_t HumanAI_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanAI_Shutdown(void)
+uint32_t HumanAI_Shutdown(void)
 {
   uint16_t extraOutVar;
-  uint32_t *uPtr1;
-  int32_t *ptrVal2;
+  uint32_t * uPtr1;
+  int32_t * ptrVal2;
 
   QTaskList_Free(globalData_0058a9d4);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c920) & 0xFFFFULL))));

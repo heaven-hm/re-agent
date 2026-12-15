@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_LengthSq
  * Module    : core
- * Signature : void Vec3d_LengthSq(void)
+ * Signature : uint32_t Vec3d_LengthSq(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Vec3d_LengthSq(void)
+uint32_t Vec3d_LengthSq(void)
 {
   return;
 }

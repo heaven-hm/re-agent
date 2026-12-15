@@ -3,7 +3,7 @@
  *
  * Name      : Mem_PopMode
  * Module    : mem
- * Signature : void Mem_PopMode(void)
+ * Signature : uint32_t Mem_PopMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "mem.h"
 
-void Mem_PopMode(void)
+uint32_t Mem_PopMode(void)
 {
   globalData_009422fd = (&globalData_009422e8)[globalData_00a960e0];
   globalData_00a960e0 = globalData_00a960e0 + 1;

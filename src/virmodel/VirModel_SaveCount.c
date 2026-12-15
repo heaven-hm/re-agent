@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_SaveCount
  * Module    : virmodel
- * Signature : void VirModel_SaveCount(void)
+ * Signature : uint32_t VirModel_SaveCount(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "virmodel.h"
 
-void VirModel_SaveCount(void)
+uint32_t VirModel_SaveCount(void)
 {
   globalData_00a4edf0 = globalData_00a4edec;
   return;

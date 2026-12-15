@@ -23,11 +23,11 @@ int32_t Render_DrawRigidMesh(int32_t arg1)
   float fVal4;
   float fVal5;
   float fVal6;
-  int32_t *ptrVal7;
-  float *fPtr8;
-  uint8_t *uPtr9;
+  int32_t * ptrVal7;
+  float * fPtr8;
+  uint8_t * uPtr9;
   int32_t iVal10;
-  int32_t *ptrVal11;
+  int32_t * ptrVal11;
   int32_t iVal12;
   int32_t iVal13;
   long double fVal14;

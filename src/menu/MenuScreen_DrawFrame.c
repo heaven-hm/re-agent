@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_DrawFrame
  * Module    : menu
- * Signature : void MenuScreen_DrawFrame(int32_t arg1)
+ * Signature : uint32_t MenuScreen_DrawFrame(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void MenuScreen_DrawFrame(int32_t arg1)
+uint32_t MenuScreen_DrawFrame(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -24,15 +24,15 @@ void MenuScreen_DrawFrame(int32_t arg1)
   int32_t iVal5;
   int32_t iVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
-  float *fPtr9;
-  float *fPtr10;
+  uint32_t * uPtr8;
+  float * fPtr9;
+  float * fPtr10;
   float local_e4;
   uint32_t local_c8;
   uint32_t local_c4;
   uint32_t local_c0;
   uint32_t local_bc;
-  float *local_b8;
+  float * local_b8;
   float local_b4 [6];
   uint32_t local_9c;
   uint32_t local_98;
@@ -121,13 +121,13 @@ void MenuScreen_DrawFrame(int32_t arg1)
   local_c8 = 1;
   local_c0 = 0;
   local_bc = 5;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   local_bc = 2;
   local_b4[0] = fVal3;
   local_b4[1] = fVal1 + 20.0;
   local_90 = fVal4;
   local_8c = fVal1 + 20.0;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   local_9c = 0;
   local_98 = 0x3f800000;
   local_94 = 0;
@@ -168,7 +168,7 @@ void MenuScreen_DrawFrame(int32_t arg1)
   local_48 = fVal4;
   local_44 = fVal2;
   stackF_34 = local_e4 * 0.05;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   if (*(int32_t *)(arg1 + 0x94) == 0) {
     Draw_RectAZ(fVal3,fVal1,fVal4 - fVal3,fVal2 - fVal1,0,0,0,local_e4 * 0.66,0x3f800000,0x80000,0);
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_WeaponConfigHandler
  * Module    : weapon
- * Signature : void Grenade_WeaponConfigHandler(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Grenade_WeaponConfigHandler(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "weapon.h"
 
-void Grenade_WeaponConfigHandler(uint32_t arg1,uint32_t *arg2)
+uint32_t Grenade_WeaponConfigHandler(uint32_t arg1, uint32_t *arg2)
 {
   uint32_t uVal1;
   uint32_t uVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   int32_t iVal5;
   int32_t iVal6;
   int32_t iVal7;
   uint32_t uVal8;
 
-  if (*(int32_t *)(arg2[1] + 0x6e0) != 0) {
-    Mem_Free(*(int32_t *)(arg2[1] + 0x6e0));
-    *(uint32_t *)(arg2[1] + 0x6e0) = 0;
+  if (*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e0)) != 0) {
+    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e0)));
+    *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e0)) = 0;
   }
   iVal5 = TagItem_Find(*arg2,string_Grenade_Explosion_falloff_met_00540714);
   if (iVal5 == 0) {
@@ -46,8 +46,8 @@ void Grenade_WeaponConfigHandler(uint32_t arg1,uint32_t *arg2)
   uVal2 = *(uint32_t *)(iVal6 + 0x124);
   uVal3 = *(uint32_t *)(iVal7 + 0x124);
   uVal8 = Mem_Alloc(0xc,4);
-  *(uint32_t *)(arg2[1] + 0x6e0) = uVal8;
-  uPtr4 = *(uint32_t **)(arg2[1] + 0x6e0);
+  *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e0)) = uVal8;
+  uPtr4 = *(uint32_t **)(uintptr_t)(int64_t)((arg2[1] + 0x6e0));
   *uPtr4 = uVal3;
   uPtr4[1] = uVal2;
   uPtr4[2] = uVal1;

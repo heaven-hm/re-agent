@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_Skip
  * Module    : graphstream
- * Signature : void GraphStream_Skip(uint32_t arg1,uint32_t arg2)
+ * Signature : uint32_t GraphStream_Skip(uint32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "graphstream.h"
 
-void GraphStream_Skip(uint32_t arg1,uint32_t arg2)
+uint32_t GraphStream_Skip(uint32_t arg1, uint32_t arg2)
 {
   uint32_t uVal1;
   int32_t iVal2;
@@ -38,32 +38,32 @@ void GraphStream_Skip(uint32_t arg1,uint32_t arg2)
     }
     File_Flush(*(uint32_t *)(uVal1 + 4));
     File_Read(*(uint32_t *)(uVal1 + 4),&arg2,1);
-    switch(arg2 & 0xff) {
-    case 0:
-    case 1:
+    switch(igi_float_bits(arg2 & 0xff)) {
+    case 0u:
+    case 1065353216u:
       uVal4 = 1;
       break;
-    case 2:
-    case 3:
+    case 1073741824u:
+    case 1077936128u:
       uVal4 = 2;
       break;
-    case 4:
-    case 5:
-    case 6:
+    case 1082130432u:
+    case 1084227584u:
+    case 1086324736u:
       uVal4 = 4;
       break;
-    case 7:
+    case 1088421888u:
       uVal4 = 8;
       break;
-    case 8:
+    case 1090519040u:
       uVal4 = 0x18;
       break;
-    case 9:
+    case 1091567616u:
       File_Flush(*(uint32_t *)(uVal1 + 4));
       File_Read(*(uint32_t *)(uVal1 + 4),&arg1,1);
       uVal4 = arg1 & 0xff;
       goto label_004fa47b;
-    case 10:
+    case 1092616192u:
       File_Flush(*(uint32_t *)(uVal1 + 4));
       File_Read(*(uint32_t *)(uVal1 + 4),&local_4,4);
       uVal4 = local_4;

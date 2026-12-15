@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_BendVerts
  * Module    : anim
- * Signature : void SplineObj_BendVerts(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t SplineObj_BendVerts(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplineObj_BendVerts(int32_t arg1,uint32_t *arg2)
+uint32_t SplineObj_BendVerts(int32_t arg1, uint32_t *arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -33,7 +33,7 @@ void SplineObj_BendVerts(int32_t arg1,uint32_t *arg2)
   float fVal14;
   float fVal15;
   int32_t iVal16;
-  float *fPtr17;
+  float * fPtr17;
   int32_t iVal18;
   int32_t local_20;
 

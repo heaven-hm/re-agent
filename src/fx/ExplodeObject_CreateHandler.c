@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_CreateHandler
  * Module    : fx
- * Signature : void ExplodeObject_CreateHandler(int32_t arg1)
+ * Signature : uint32_t ExplodeObject_CreateHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void ExplodeObject_CreateHandler(int32_t arg1)
+uint32_t ExplodeObject_CreateHandler(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
@@ -79,10 +79,10 @@ void ExplodeObject_CreateHandler(int32_t arg1)
   *(uint32_t *)(arg1 + 300) = 0;
   *(uint8_t *)(arg1 + 0x170) = 0;
   *(uint8_t *)(arg1 + 0x180) = 0;
-  *(uint8_t *)(arg1 + 0x1e4) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = 0;
   *(uint8_t *)(arg1 + 400) = 0;
   *(uint8_t *)(arg1 + 0x191) = 0;
-  *(uint32_t *)(arg1 + 0x1e8) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) = 0;
   *(uint32_t *)(arg1 + 0x1f0) = 0x3f800000;
   *(uint32_t *)(arg1 + 0x1f8) = 0x40000000;
   *(uint32_t *)(arg1 + 0x1fc) = 0x3fc00000;

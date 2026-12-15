@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-void HandiCamFilter_Delete(int32_t arg1);
-void HandiCamFilter_Draw(int32_t arg1);
-void HandiCamFilter_DrawPrim(int32_t arg1);
-int32_t HandiCamFilter_New(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5);
-void HandiCamFilter_Render(int32_t arg1);
-void HandiCamFilter_Run(int32_t arg1);
-void HandiCamFilter_SetFont(uint32_t arg1,uint32_t arg2,uint32_t arg3);
-void HandiCamFilter_SetSprite(uint32_t arg1,uint32_t arg2,uint32_t arg3);
+uint32_t HandiCamFilter_Delete();
+uint32_t HandiCamFilter_Draw();
+uint32_t HandiCamFilter_DrawPrim();
+int32_t HandiCamFilter_New();
+uint32_t HandiCamFilter_Render();
+uint32_t HandiCamFilter_Run();
+uint32_t HandiCamFilter_SetFont();
+uint32_t HandiCamFilter_SetSprite();
 
 #ifdef __cplusplus
 }

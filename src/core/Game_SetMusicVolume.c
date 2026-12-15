@@ -3,7 +3,7 @@
  *
  * Name      : Game_SetMusicVolume
  * Module    : core
- * Signature : void Game_SetMusicVolume(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Game_SetMusicVolume(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-void Game_SetMusicVolume(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t Game_SetMusicVolume(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
-  uint8_t **uPtrPtr2;
+  uint8_t ** uPtrPtr2;
   long double fVal3;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t * stackPtrArr_18 [6];
 
   fVal3 = (long double)Script_GetArgReal(arg3,0);
   Music_SetVolume((float)fVal3,(float)fVal3);

@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_Angle
  * Module    : core
- * Signature : long double Vec3d_Angle(double *arg1,double *arg2)
+ * Signature : long double Vec3d_Angle(double *arg1, double *arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-long double Vec3d_Angle(double *arg1,double *arg2)
+long double Vec3d_Angle(double *arg1, double *arg2)
 {
   double dVal1;
   double dVal2;

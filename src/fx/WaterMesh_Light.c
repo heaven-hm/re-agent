@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Light
  * Module    : fx
- * Signature : void WaterMesh_Light(int32_t arg1,float *arg2,float *arg3)
+ * Signature : uint32_t WaterMesh_Light(int32_t arg1, float *arg2, float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void WaterMesh_Light(int32_t arg1,float *arg2,float *arg3)
+uint32_t WaterMesh_Light(int32_t arg1, float *arg2, float *arg3)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   int32_t iVal6;
   float local_10;
   float local_8;

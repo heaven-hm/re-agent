@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Create
  * Module    : core
- * Signature : uint32_t * Resource_Create(uint32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t *arg6)
+ * Signature : uint32_t * Resource_Create(uint32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t *arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-uint32_t * Resource_Create(uint32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t *arg6)
+uint32_t * Resource_Create(uint32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t *arg6)
 {
-  char *cPtr1;
-  char *cPtr2;
+  char * cPtr1;
+  char * cPtr2;
   uint32_t uVal3;
   char cVal4;
   char cVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
 
-  uPtr6 = (uint32_t *)(*(int32_t *)(globalData_00943e24 + globalData_00943e28 * 4) * globalData_00943e30 + globalData_00943e20);
-  *(int32_t *)(globalData_00943e34 + (int32_t)uPtr6) = globalData_00943e28;
+  uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00943e24 + globalData_00943e28 * 4) * globalData_00943e30 + globalData_00943e20));
+  *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + (int32_t)uPtr6)) = globalData_00943e28;
   globalData_00943e28 = globalData_00943e28 + 1;
   cPtr1 = (char *)(uPtr6 + 0xe);
   String_ToUpper(cPtr1,arg1);

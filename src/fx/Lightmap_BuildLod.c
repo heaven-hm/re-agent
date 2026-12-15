@@ -3,7 +3,7 @@
  *
  * Name      : Lightmap_BuildLod
  * Module    : fx
- * Signature : uint32_t * Lightmap_BuildLod(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4,uint32_t arg5, int32_t arg6)
+ * Signature : uint32_t * Lightmap_BuildLod(int32_t arg1, int32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t * Lightmap_BuildLod(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4,uint32_t arg5, int32_t arg6)
+uint32_t * Lightmap_BuildLod(int32_t arg1, int32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, int32_t arg6)
 {
   float fVal1;
   int16_t sVal2;
@@ -29,34 +29,34 @@ uint32_t * Lightmap_BuildLod(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t ar
   float fVal10;
   float fVal11;
   bool bVal12;
-  float *fPtr13;
+  float * fPtr13;
   uint32_t uVal14;
   int32_t iVal15;
-  int32_t *ptrVal16;
-  uint32_t *uPtr17;
-  uint32_t *uPtr18;
+  int32_t * ptrVal16;
+  uint32_t * uPtr17;
+  uint32_t * uPtr18;
   int32_t iVal19;
-  float *fPtr20;
+  float * fPtr20;
   int32_t iVal21;
-  float *fPtr22;
-  float *fPtr23;
+  float * fPtr22;
+  float * fPtr23;
   int32_t iVal24;
   uint32_t uVal25;
-  float *fPtr26;
-  int16_t *sPtr27;
-  float **fPtrPtr28;
+  float * fPtr26;
+  int16_t * sPtr27;
+  float ** fPtrPtr28;
   bool bVal29;
   long double fVal30;
   long double fVal31;
-  float **local_524;
+  float ** local_524;
   int32_t local_520;
   int32_t local_518;
-  int32_t *local_514;
-  float *local_504;
+  int32_t * local_514;
+  float * local_504;
   int32_t local_4f8;
-  int16_t *local_4f4;
+  int16_t * local_4f4;
   int32_t local_4f0;
-  float *local_4ec [3];
+  float * local_4ec [3];
   float local_4e0;
   float local_4dc;
   float local_4d8;
@@ -67,7 +67,7 @@ uint32_t * Lightmap_BuildLod(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t ar
   float local_4c8;
   float local_4c4;
   float local_4c0;
-  uint16_t *local_4bc;
+  uint16_t * local_4bc;
   float local_4b8;
   float local_4b4;
   float local_4b0;
@@ -78,7 +78,7 @@ uint32_t * Lightmap_BuildLod(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t ar
   float local_49c;
   float local_498;
   int32_t local_494;
-  int32_t *local_490;
+  int32_t * local_490;
   int32_t local_48c;
   int32_t local_488;
   float local_484;
@@ -87,13 +87,13 @@ uint32_t * Lightmap_BuildLod(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t ar
   float local_478;
   uint32_t local_474;
   float local_470;
-  float *local_46c;
-  uint32_t *local_468;
-  int32_t *local_464;
+  float * local_46c;
+  uint32_t * local_468;
+  int32_t * local_464;
   float local_460;
   float local_45c;
   float local_458;
-  uint16_t *local_454;
+  uint16_t * local_454;
   int32_t local_450;
   int32_t local_44c;
   int32_t local_448;
@@ -111,7 +111,7 @@ uint32_t * Lightmap_BuildLod(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t ar
   uint16_t local_410;
   float local_40c;
   float local_408;
-  uint32_t *local_404;
+  uint32_t * local_404;
   uint32_t local_400;
   uint16_t local_3fc;
   int32_t local_3f8;
@@ -596,7 +596,7 @@ label_00524721:
                             }
                             ptrVal16 = ptrVal16 + 1;
                             fPtr22 = fPtr22 + 6;
-                            local_524 = (float **)((int32_t)local_524 + -1);
+                            local_524 = (float **)(uintptr_t)(int64_t)(((int32_t)local_524 + -1));
                           } while (local_524 != (float **)0x0);
                           if (0.0 < local_484) {
                             if (local_470 != 0.0) {
@@ -628,7 +628,7 @@ label_00524721:
                               }
                               local_514 = local_514 + 1;
                               local_504 = local_504 + 6;
-                              local_524 = (float **)((int32_t)local_524 + -1);
+                              local_524 = (float **)(uintptr_t)(int64_t)(((int32_t)local_524 + -1));
                             } while (local_524 != (float **)0x0);
                           }
                         }

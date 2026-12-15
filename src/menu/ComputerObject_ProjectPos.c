@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_ProjectPos
  * Module    : menu
- * Signature : void ComputerObject_ProjectPos(float *arg1,float *arg2,double *arg3,uint32_t *arg4)
+ * Signature : uint32_t ComputerObject_ProjectPos(float *arg1, float *arg2, double *arg3, uint32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerObject_ProjectPos(float *arg1,float *arg2,double *arg3,uint32_t *arg4)
+uint32_t ComputerObject_ProjectPos(float *arg1, float *arg2, double *arg3, uint32_t *arg4)
 {
   float fVal1;
   float fVal2;
@@ -24,8 +24,8 @@ void ComputerObject_ProjectPos(float *arg1,float *arg2,double *arg3,uint32_t *ar
   float fVal5;
   float fVal6;
   float fVal7;
-  double *dPtr8;
-  float *fPtr9;
+  double * dPtr8;
+  float * fPtr9;
   float fVal10;
   int32_t iVal11;
   long double fVal12;

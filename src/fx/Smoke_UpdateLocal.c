@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_UpdateLocal
  * Module    : fx
- * Signature : void Smoke_UpdateLocal(int32_t arg1)
+ * Signature : uint32_t Smoke_UpdateLocal(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void Smoke_UpdateLocal(int32_t arg1)
+uint32_t Smoke_UpdateLocal(int32_t arg1)
 {
   double dVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  double *dPtr4;
-  double *dPtr5;
+  double * dPtr4;
+  double * dPtr5;
   double local_20;
   double local_18;
   double local_10;
@@ -64,8 +64,8 @@ void Smoke_UpdateLocal(int32_t arg1)
   dPtr4 = &local_20;
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *(uint32_t *)dPtr5 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)((int32_t)dPtr4 + 4);
-    dPtr5 = (double *)((int32_t)dPtr5 + 4);
+    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
   }
   return;
 }

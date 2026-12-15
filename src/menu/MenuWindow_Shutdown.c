@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Shutdown
  * Module    : menu
- * Signature : void MenuWindow_Shutdown(void)
+ * Signature : uint32_t MenuWindow_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void MenuWindow_Shutdown(void)
+uint32_t MenuWindow_Shutdown(void)
 {
   uint16_t extraOutVar;
 

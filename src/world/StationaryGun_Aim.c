@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Aim
  * Module    : world
- * Signature : void StationaryGun_Aim(int32_t arg1)
+ * Signature : uint32_t StationaryGun_Aim(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "world.h"
 
-void StationaryGun_Aim(int32_t arg1)
+uint32_t StationaryGun_Aim(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   int32_t iVal3;
-  float *fPtr4;
-  double *dPtr5;
-  float *fPtr6;
-  float *fPtr7;
-  uint32_t *uPtr8;
+  float * fPtr4;
+  double * dPtr5;
+  float * fPtr6;
+  float * fPtr7;
+  uint32_t * uPtr8;
   uint32_t local_7c;
   double local_68;
   double local_60;
@@ -125,7 +125,7 @@ void StationaryGun_Aim(int32_t arg1)
     uPtr8 = (uint32_t *)(arg1 + 0x170);
     for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
       *uPtr8 = *(uint32_t *)dPtr5;
-      dPtr5 = (double *)((int32_t)dPtr5 + 4);
+      dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
       uPtr8 = uPtr8 + 1;
     }
     iVal2 = *(int32_t *)(arg1 + 0x208);

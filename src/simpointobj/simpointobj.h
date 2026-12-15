@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void SimpointObj_Close(void);
-void SimpointObj_Create(uint32_t arg1);
-void SimpointObj_Delete(uint32_t arg1);
-uint16_t SimpointObj_GetType(void);
-void SimpointObj_Open(void);
-void SimpointObj_Run(int32_t arg1);
+uint32_t SimpointObj_Close();
+uint32_t SimpointObj_Create();
+uint32_t SimpointObj_Delete();
+uint16_t SimpointObj_GetType();
+uint32_t SimpointObj_Open();
+uint32_t SimpointObj_Run();
 
 #ifdef __cplusplus
 }

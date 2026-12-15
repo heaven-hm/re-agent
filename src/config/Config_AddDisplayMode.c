@@ -3,7 +3,7 @@
  *
  * Name      : Config_AddDisplayMode
  * Module    : config
- * Signature : void Config_AddDisplayMode(int32_t arg1)
+ * Signature : uint32_t Config_AddDisplayMode(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "config.h"
 
-void Config_AddDisplayMode(int32_t arg1)
+uint32_t Config_AddDisplayMode(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint8_t bVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   int32_t iVal4;
   int32_t iVal5;
-  uint8_t *bPtr6;
+  uint8_t * bPtr6;
   int32_t iVal7;
   bool bVal8;
 

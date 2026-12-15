@@ -3,7 +3,7 @@
  *
  * Name      : DisplayRender_Invoke4
  * Module    : displayrender
- * Signature : void DisplayRender_Invoke4(uint32_t arg1)
+ * Signature : uint32_t DisplayRender_Invoke4(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "displayrender.h"
 
-void DisplayRender_Invoke4(uint32_t arg1)
+uint32_t DisplayRender_Invoke4(uint32_t arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
   uint32_t stackArr_11c [71];
 
   uPtr2 = &globalData_00c28b40;

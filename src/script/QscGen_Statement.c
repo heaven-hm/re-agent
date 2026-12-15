@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Statement
  * Module    : script
- * Signature : void QscGen_Statement(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t QscGen_Statement(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "script.h"
 
-void QscGen_Statement(uint32_t arg1,uint32_t *arg2)
+uint32_t QscGen_Statement(uint32_t arg1, uint32_t *arg2)
 {
-  int32_t *ptrVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
-  int32_t *ptrVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
+  int32_t * ptrVal6;
+  int32_t * ptrVal7;
   uint8_t local_40 [64];
 
-  switch(arg2[2]) {
-  case 1:
+  switch(igi_float_bits(arg2[2])) {
+  case 1065353216u:
     ptrVal7 = (int32_t *)arg2[3];
     ptrVal1 = (int32_t *)*ptrVal7;
     if ((int32_t *)*ptrVal7 != (int32_t *)0x0) {
       do {
         ptrVal6 = ptrVal1;
-        QscGen_Statement(arg1,ptrVal7);
+        ((uint32_t (*)())QscGen_Statement)(arg1,ptrVal7);
         ptrVal1 = (int32_t *)*ptrVal6;
         ptrVal7 = ptrVal6;
       } while (ptrVal1 != (int32_t *)0x0);
       return;
     }
     break;
-  case 2:
+  case 1073741824u:
     QscGen_Expression(arg1,arg2[3]);
     QscGen_WriteOpcode(0x15,arg1);
     QscGen_MakeLabel(local_40,&globalData_005479f0,arg2);
     QscGen_WriteText(arg1,local_40);
     QscGen_WriteNewline(arg1);
-    QscGen_Statement(arg1,arg2[4]);
+    ((uint32_t (*)())QscGen_Statement)(arg1,arg2[4]);
     QscGen_WriteOpcode(0x14,arg1);
     QscGen_MakeLabel(local_40,&globalData_005479ec,arg2);
     QscGen_WriteText(arg1,local_40);
@@ -64,7 +64,7 @@ void QscGen_Statement(uint32_t arg1,uint32_t *arg2)
       QscGen_MakeLabel(local_40,&globalData_005479f0,uPtr2);
       QscGen_WriteText(arg1,local_40);
       QscGen_WriteNewline(arg1);
-      QscGen_Statement(arg1,uPtr2[4]);
+      ((uint32_t (*)())QscGen_Statement)(arg1,uPtr2[4]);
       QscGen_WriteOpcode(0x14,arg1);
       QscGen_MakeLabel(local_40,&globalData_005479ec,arg2);
       QscGen_WriteText(arg1,local_40);
@@ -77,7 +77,7 @@ void QscGen_Statement(uint32_t arg1,uint32_t *arg2)
     QscGen_WriteText(arg1,&globalData_005479e8);
     QscGen_WriteNewline(arg1);
     if (arg2[8] != 0) {
-      QscGen_Statement(arg1,arg2[8]);
+      ((uint32_t (*)())QscGen_Statement)(arg1,arg2[8]);
     }
     QscGen_MakeLabel(local_40,&globalData_005479ec,arg2);
     QscGen_WriteText(arg1,local_40);
@@ -89,7 +89,7 @@ void QscGen_Statement(uint32_t arg1,uint32_t *arg2)
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
-  case 4:
+  case 1082130432u:
     QscGen_MakeLabel(local_40,&globalData_005479e4,arg2);
     QscGen_WriteText(arg1,local_40);
     QscGen_WriteText(arg1,&globalData_005479e8);
@@ -99,7 +99,7 @@ void QscGen_Statement(uint32_t arg1,uint32_t *arg2)
     QscGen_MakeLabel(local_40,&globalData_005479e0,arg2);
     QscGen_WriteText(arg1,local_40);
     QscGen_WriteNewline(arg1);
-    QscGen_Statement(arg1,arg2[4]);
+    ((uint32_t (*)())QscGen_Statement)(arg1,arg2[4]);
     QscGen_WriteOpcode(0x14,arg1);
     QscGen_MakeLabel(local_40,&globalData_005479e4,arg2);
     QscGen_WriteText(arg1,local_40);
@@ -109,7 +109,7 @@ void QscGen_Statement(uint32_t arg1,uint32_t *arg2)
     QscGen_WriteText(arg1,&globalData_005479e8);
     QscGen_WriteNewline(arg1);
     return;
-  case 7:
+  case 1088421888u:
     if (arg2[3] != 0) {
       QscGen_Expression(arg1,arg2[3]);
       QscGen_WriteOpcode(0x12,arg1);

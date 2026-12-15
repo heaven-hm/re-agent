@@ -18,7 +18,7 @@
 uint32_t HumanCamera_HasKiller(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   char cVal3;
   uint32_t uVal4;
   uint16_t extraOutVar;

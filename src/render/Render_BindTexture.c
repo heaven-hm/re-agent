@@ -3,7 +3,7 @@
  *
  * Name      : Render_BindTexture
  * Module    : render
- * Signature : void Render_BindTexture(float *arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
+ * Signature : uint32_t Render_BindTexture(float *arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Render_BindTexture(float *arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
+uint32_t Render_BindTexture(float *arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
 {
-  int32_t *ptrVal1;
-  float *fPtr2;
+  int32_t * ptrVal1;
+  float * fPtr2;
 
   ptrVal1 = (int32_t *)VirModel_Find(arg4);
   if ((ptrVal1 != (int32_t *)0x0) && (*ptrVal1 != 0)) {

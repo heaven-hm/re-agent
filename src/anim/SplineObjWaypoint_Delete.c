@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_Delete
  * Module    : anim
- * Signature : void SplineObjWaypoint_Delete(int32_t arg1)
+ * Signature : uint32_t SplineObjWaypoint_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplineObjWaypoint_Delete(int32_t arg1)
+uint32_t SplineObjWaypoint_Delete(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;

@@ -18,13 +18,13 @@
 uint8_t * Game_AddSprite(uint8_t *arg1)
 {
   uint8_t bVal1;
-  uint8_t *bPtr2;
+  uint8_t * bPtr2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint8_t *bPtr7;
-  uint8_t *bPtr8;
+  uint8_t * bPtr7;
+  uint8_t * bPtr8;
   bool bVal9;
 
   iVal6 = 0;

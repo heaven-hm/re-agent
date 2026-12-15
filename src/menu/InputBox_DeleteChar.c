@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_DeleteChar
  * Module    : menu
- * Signature : void InputBox_DeleteChar(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t InputBox_DeleteChar(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void InputBox_DeleteChar(int32_t arg1,int32_t arg2)
+uint32_t InputBox_DeleteChar(int32_t arg1, int32_t arg2)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
-  uint8_t *uPtr3;
+  uint8_t * uPtr3;
 
   uPtr3 = (uint8_t *)(arg1 + 0x54 + arg2);
   cVal2 = *(char *)(arg1 + 0x54 + arg2);

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_WrapText
  * Module    : menu
- * Signature : void StatusMessageScreen_WrapText(void)
+ * Signature : uint32_t StatusMessageScreen_WrapText(void)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_WrapText(void)
+uint32_t StatusMessageScreen_WrapText(void)
 {
   int32_t iVal1;
   char cVal2;
@@ -25,16 +25,16 @@ void StatusMessageScreen_WrapText(void)
   int32_t iVal6;
   uint32_t uVal7;
   uint32_t uVal8;
-  char *cPtr9;
-  uint32_t *uPtr10;
-  char *cPtr11;
-  char *cPtr12;
-  char *cPtr13;
-  uint8_t *uPtr14;
+  char * cPtr9;
+  uint32_t * uPtr10;
+  char * cPtr11;
+  char * cPtr12;
+  char * cPtr13;
+  uint8_t * uPtr14;
   char cVal15;
   int32_t iStack00000004;
-  uint32_t *puStack00000008;
-  char *pcStack0000000c;
+  uint32_t * puStack00000008;
+  char * pcStack0000000c;
   char cStack00000018;
   int32_t inStack0000281c;
   int32_t inStack00002820;

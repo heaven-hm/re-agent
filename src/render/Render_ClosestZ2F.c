@@ -3,7 +3,7 @@
  *
  * Name      : Render_ClosestZ2F
  * Module    : render
- * Signature : void Render_ClosestZ2F(void)
+ * Signature : uint32_t Render_ClosestZ2F(void)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "render.h"
 
-void Render_ClosestZ2F(void)
+uint32_t Render_ClosestZ2F(void)
 {
   int32_t iVal1;
 
   iVal1 = TransContext_GetNearClipMethod();
   if ((&globalData_00a94e84)[iVal1] != 0) {
     iVal1 = TransContext_GetNearClipMethod();
-    (*(CodePointer *)(&globalData_00a94e84)[iVal1])();
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal1]))();
   }
   return;
 }

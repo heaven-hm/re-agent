@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Relative
  * Module    : anim
- * Signature : void AnimCam_Relative(int32_t arg1)
+ * Signature : uint32_t AnimCam_Relative(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "anim.h"
 
-void AnimCam_Relative(int32_t arg1)
+uint32_t AnimCam_Relative(int32_t arg1)
 {
   double dVal1;
   double dVal2;
   double dVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  float *fPtr6;
-  double *dPtr7;
-  float *fPtr8;
+  uint32_t * uPtr5;
+  float * fPtr6;
+  double * dPtr7;
+  float * fPtr8;
   float local_118 [9];
   int32_t local_f4;
   float stackF_f0;
@@ -83,7 +83,7 @@ void AnimCam_Relative(int32_t arg1)
         for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
           *(uint32_t *)dPtr7 = *uPtr5;
           uPtr5 = uPtr5 + 1;
-          dPtr7 = (double *)((int32_t)dPtr7 + 4);
+          dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
         }
         fPtr6 = afStack_3c;
         fPtr8 = local_b0;
@@ -157,7 +157,7 @@ void AnimCam_Relative(int32_t arg1)
   uPtr5 = (uint32_t *)(arg1 + 0xb8);
   for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
     *uPtr5 = *(uint32_t *)dPtr7;
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
     uPtr5 = uPtr5 + 1;
   }
   *(double *)(arg1 + 0x148) = dVal1 + dVal2;

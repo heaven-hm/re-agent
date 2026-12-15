@@ -3,7 +3,7 @@
  *
  * Name      : Human_ProbeGround
  * Module    : human
- * Signature : void Human_ProbeGround(int32_t arg1,double *arg2,double *arg3,uint32_t arg4,uint32_t *arg5, float arg6)
+ * Signature : uint32_t Human_ProbeGround(int32_t arg1, double *arg2, double *arg3, uint32_t arg4, uint32_t *arg5, double arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "human.h"
 
-void Human_ProbeGround(int32_t arg1,double *arg2,double *arg3,uint32_t arg4,uint32_t *arg5, float arg6)
+uint32_t Human_ProbeGround(int32_t arg1, double *arg2, double *arg3, uint32_t arg4, uint32_t *arg5, double arg6)
 {
-  float *fPtr1;
+  float * fPtr1;
   double dVal2;
   float fVal3;
   bool bVal4;
   char cVal5;
-  uint64_t *uPtr6;
+  uint64_t * uPtr6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
-  double *dPtr9;
+  uint32_t * uPtr8;
+  double * dPtr9;
   int32_t iVal10;
   int32_t iVal11;
   int32_t iVal12;
-  int32_t *ptrVal13;
-  uint32_t *uPtr14;
-  double *dPtr15;
-  int32_t *ptrVal16;
+  int32_t * ptrVal13;
+  uint32_t * uPtr14;
+  double * dPtr15;
+  int32_t * ptrVal16;
   long double fVal17;
   long double fVal18;
   double local_220 [2];
@@ -52,15 +52,15 @@ void Human_ProbeGround(int32_t arg1,double *arg2,double *arg3,uint32_t arg4,uint
   double local_1c0;
   uint8_t local_1b4 [4];
   int32_t local_1b0;
-  double *local_1ac;
-  double *local_1a8;
+  double * local_1ac;
+  double * local_1a8;
   uint32_t local_1a4;
   uint8_t local_1a0;
   uint32_t local_19c;
   uint32_t local_198;
   uint32_t local_194;
   uint32_t local_190;
-  uint32_t *local_18c;
+  uint32_t * local_18c;
   int32_t local_188 [2];
   double local_180;
   double local_178;
@@ -86,7 +86,7 @@ void Human_ProbeGround(int32_t arg1,double *arg2,double *arg3,uint32_t arg4,uint
   *(uint32_t *)(arg1 + 0x710) = 0;
   bVal4 = false;
   *(uint32_t *)(arg1 + 0x714) = 0x41d00000;
-  uPtr6 = (uint64_t *)Human_GetBonePos(&local_1d0,arg1,0);
+  uPtr6 = (uint64_t *)(uintptr_t)(int64_t)(Human_GetBonePos(&local_1d0,arg1,0));
   local_210 = (double)*uPtr6;
   local_208 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_208), 4)) << 32) | ((uint64_t)(*(float *)(uPtr6 + 1)) & 0xFFFFFFFFULL)));
   if (*(char *)(arg1 + 0x33d) == '\0') {
@@ -95,18 +95,18 @@ void Human_ProbeGround(int32_t arg1,double *arg2,double *arg3,uint32_t arg4,uint
   else {
     dVal2 = 819.2;
   }
-  local_a4 = *(uint32_t *)((int32_t)arg3 + 4);
+  local_a4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
   iVal12 = *(int32_t *)(arg1 + 0x800);
   local_a8 = *(uint32_t *)arg3;
   local_a0 = *(uint32_t *)(arg3 + 1);
   local_98 = (dVal2 - (double)*(float *)(uPtr6 + 1)) + arg3[2];
-  local_9c = *(uint32_t *)((int32_t)arg3 + 0xc);
+  local_9c = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
   if (iVal12 == 0) {
     dPtr9 = arg3;
     uPtr8 = local_90;
     for (iVal12 = 6; iVal12 != 0; iVal12 = iVal12 + -1) {
       *uPtr8 = *(uint32_t *)dPtr9;
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
       uPtr8 = uPtr8 + 1;
     }
     local_1e0 = 0;
@@ -118,7 +118,7 @@ void Human_ProbeGround(int32_t arg1,double *arg2,double *arg3,uint32_t arg4,uint
     uVal7 = Game_GetWorld(local_188,&local_a8,2,&local_1e0,uVal7);
     Coll_DropPointsEx(uVal7);
     if ((local_c0 != 0) && (local_d8 < 0.0)) {
-      dPtr9 = (double *)Human_GetBonePos(local_220,arg1,0);
+      dPtr9 = (double *)(uintptr_t)(int64_t)(Human_GetBonePos(local_220,arg1,0));
       local_1d0 = *dPtr9;
       local_1c8 = *(float *)(dPtr9 + 1);
       fVal3 = *(float *)(dPtr9 + 1) + (float)local_b8;
@@ -144,8 +144,8 @@ label_0046285a:
       dPtr15 = &local_1f8;
       for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
         *(uint32_t *)dPtr15 = *(uint32_t *)dPtr9;
-        dPtr9 = (double *)((int32_t)dPtr9 + 4);
-        dPtr15 = (double *)((int32_t)dPtr15 + 4);
+        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+        dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
       }
       local_1e8 = dVal2;
       dVal2 = dVal2 - 2048.0;
@@ -155,8 +155,8 @@ label_0046285a:
       dPtr15 = &local_1d0;
       for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
         *(uint32_t *)dPtr15 = *(uint32_t *)dPtr9;
-        dPtr9 = (double *)((int32_t)dPtr9 + 4);
-        dPtr15 = (double *)((int32_t)dPtr15 + 4);
+        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+        dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
       }
       local_18c = local_78;
       local_20 = 0;
@@ -190,13 +190,13 @@ label_0046285a:
     *(uint32_t *)(arg1 + 0x710) = 0;
     *(uint32_t *)(arg1 + 0x714) = 0;
     if (*(int32_t *)(iVal12 + 0x3b6c) != 0) {
-      iVal10 = Graph_GetNode(*(int32_t *)(iVal12 + 0x3b6c),*(uint32_t *)(iVal12 + 0x3e2c));
+      iVal10 = Graph_GetNode(*(int32_t *)(iVal12 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x3e2c)));
       dPtr9 = arg3;
       dPtr15 = &local_180;
       for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
         *(uint32_t *)dPtr15 = *(uint32_t *)dPtr9;
-        dPtr9 = (double *)((int32_t)dPtr9 + 4);
-        dPtr15 = (double *)((int32_t)dPtr15 + 4);
+        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+        dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
       }
       local_170 = (double)((float)local_170 - igi_subpiece32((const void *)&(local_208), 0));
       if (iVal10 != 0) {
@@ -208,7 +208,7 @@ label_0046285a:
       }
       iVal10 = List_Count();
       if (iVal10 < 1) {
-        iVal10 = Graph_GetNode(*(uint32_t *)(iVal12 + 0x3b6c),*(uint32_t *)(iVal12 + 0x3e2c));
+        iVal10 = Graph_GetNode(*(uint32_t *)(iVal12 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x3e2c)));
         if (iVal10 != 0) {
           Graph_GetNodePos(&local_1f8,iVal10);
           local_170 = local_1e8;
@@ -224,14 +224,14 @@ label_0046285a:
             uPtr8 = (uint32_t *)(arg1 + 0x808);
             for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
               *uPtr8 = *(uint32_t *)dPtr9;
-              dPtr9 = (double *)((int32_t)dPtr9 + 4);
+              dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
               uPtr8 = uPtr8 + 1;
             }
             dPtr9 = &local_180;
             uPtr8 = (uint32_t *)(arg1 + 0x820);
             for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
               *uPtr8 = *(uint32_t *)dPtr9;
-              dPtr9 = (double *)((int32_t)dPtr9 + 4);
+              dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
               uPtr8 = uPtr8 + 1;
             }
             ptrVal13 = igi_subpiece32((const void *)&(local_220[0]), 0);
@@ -351,7 +351,7 @@ label_00462a8a:
   uPtr8 = (uint32_t *)(arg1 + 2000);
   for (iVal12 = 6; iVal12 != 0; iVal12 = iVal12 + -1) {
     *uPtr8 = *(uint32_t *)dPtr9;
-    dPtr9 = (double *)((int32_t)dPtr9 + 4);
+    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
     uPtr8 = uPtr8 + 1;
   }
   *(float *)(arg1 + 0x7f0) = (float)*(double *)(arg1 + 0x710);

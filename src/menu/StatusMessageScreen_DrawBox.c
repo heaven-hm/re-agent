@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_DrawBox
  * Module    : menu
- * Signature : void StatusMessageScreen_DrawBox (int32_t arg1,int32_t arg2,float arg3,float arg4,uint32_t arg5)
+ * Signature : uint32_t StatusMessageScreen_DrawBox(int32_t arg1, int32_t arg2, double arg3, double arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_DrawBox (int32_t arg1,int32_t arg2,float arg3,float arg4,uint32_t arg5)
+uint32_t StatusMessageScreen_DrawBox(int32_t arg1, int32_t arg2, double arg3, double arg4, uint32_t arg5)
 {
   float fVal1;
   float fVal2;
@@ -23,14 +23,14 @@ void StatusMessageScreen_DrawBox (int32_t arg1,int32_t arg2,float arg3,float arg
   float fVal4;
   float fVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  float *fPtr8;
-  float *fPtr9;
+  uint32_t * uPtr7;
+  float * fPtr8;
+  float * fPtr9;
   uint32_t local_c8;
   uint32_t local_c4;
   uint32_t local_c0;
   uint32_t local_bc;
-  float *local_b8;
+  float * local_b8;
   float local_b4 [6];
   uint32_t local_9c;
   uint32_t local_98;
@@ -132,7 +132,7 @@ void StatusMessageScreen_DrawBox (int32_t arg1,int32_t arg2,float arg3,float arg
   local_48 = fVal1;
   local_44 = fVal2;
   local_34 = fVal3;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   uPtr7 = &local_98;
   iVal6 = 4;
   do {
@@ -165,6 +165,6 @@ void StatusMessageScreen_DrawBox (int32_t arg1,int32_t arg2,float arg3,float arg
   local_c8 = 1;
   local_c0 = arg5;
   local_bc = 5;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   return;
 }

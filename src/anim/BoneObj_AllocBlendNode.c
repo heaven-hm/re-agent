@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AllocBlendNode
  * Module    : anim
- * Signature : void BoneObj_AllocBlendNode(void)
+ * Signature : uint32_t BoneObj_AllocBlendNode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void BoneObj_AllocBlendNode(void)
+uint32_t BoneObj_AllocBlendNode(void)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
 
   uPtr1 = (uint32_t *)(*(int32_t *)(globalData_00a54664 + globalData_00a54668 * 4) * globalData_00a54670 + globalData_00a54660);
   *(int32_t *)(globalData_00a54674 + (int32_t)uPtr1) = globalData_00a54668;

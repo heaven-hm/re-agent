@@ -25,9 +25,9 @@ uint32_t HumanAI_CheckSides(int32_t arg1)
   double dVal6;
   char cVal7;
   int32_t iVal8;
-  float *fPtr9;
-  double *dPtr10;
-  double *dPtr11;
+  float * fPtr9;
+  double * dPtr10;
+  double * dPtr11;
   uint32_t uVal12;
   uint32_t local_64;
   double local_50;
@@ -75,15 +75,15 @@ uint32_t HumanAI_CheckSides(int32_t arg1)
   dPtr11 = &local_50;
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr11 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
-    dPtr11 = (double *)((int32_t)dPtr11 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+    dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
   }
   dPtr10 = &local_20;
   dPtr11 = &local_38;
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr11 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
-    dPtr11 = (double *)((int32_t)dPtr11 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+    dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
   }
   local_30 = -local_30;
   local_28 = (double)fVal1;
@@ -100,7 +100,7 @@ uint32_t HumanAI_CheckSides(int32_t arg1)
   local_30 = local_30 + *(double *)(iVal8 + 8);
   iVal8 = DynCubeObj_GetPosition(uVal3);
   local_28 = local_28 + *(double *)(iVal8 + 0x10);
-  iVal8 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),*(uint32_t *)(arg1 + 0x3e2c));
+  iVal8 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c)));
   if (iVal8 == 0) {
     return 0;
   }

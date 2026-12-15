@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetFindEvent
  * Module    : sound
- * Signature : void Sound_GetFindEvent(void)
+ * Signature : uint32_t Sound_GetFindEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void Sound_GetFindEvent(void)
+uint32_t Sound_GetFindEvent(void)
 {
   if (globalData_00548814 == -1) {
     globalData_00548814 = QTask_UnableToAllocateEven(0);

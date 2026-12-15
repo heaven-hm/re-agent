@@ -3,7 +3,7 @@
  *
  * Name      : Config_FillMissionPictureBox
  * Module    : config
- * Signature : void Config_FillMissionPictureBox(uint32_t *arg1)
+ * Signature : uint32_t Config_FillMissionPictureBox(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "config.h"
 
-void Config_FillMissionPictureBox(uint32_t *arg1)
+uint32_t Config_FillMissionPictureBox(uint32_t *arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint8_t **uPtrPtr3;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr3;
+  uint8_t * stackPtrArr_18 [6];
 
   iVal1 = Mission_GetFirst();
   while (iVal1 != -1) {

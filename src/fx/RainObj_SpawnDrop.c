@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_SpawnDrop
  * Module    : fx
- * Signature : void RainObj_SpawnDrop(int32_t arg1,uint32_t arg2,float *arg3,float arg4,float arg5, uint32_t arg6)
+ * Signature : uint32_t RainObj_SpawnDrop(int32_t arg1, uint32_t arg2, float *arg3, double arg4, double arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void RainObj_SpawnDrop(int32_t arg1,uint32_t arg2,float *arg3,float arg4,float arg5, uint32_t arg6)
+uint32_t RainObj_SpawnDrop(int32_t arg1, uint32_t arg2, float *arg3, double arg4, double arg5, uint32_t arg6)
 {
   float fVal1;
   float fVal2;

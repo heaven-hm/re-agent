@@ -3,7 +3,7 @@
  *
  * Name      : Iff_ParseList
  * Module    : iff
- * Signature : uint32_t * Iff_ParseList(uint32_t *arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t * Iff_ParseList(uint32_t *arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "iff.h"
 
-uint32_t * Iff_ParseList(uint32_t *arg1,int32_t arg2,uint32_t arg3)
+uint32_t * Iff_ParseList(uint32_t *arg1, int32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
-  uint32_t *local_4;
+  uint32_t * uPtr6;
+  uint32_t * local_4;
 
   uVal5 = 0;
   local_4 = (uint32_t *)0x0;
@@ -51,7 +51,7 @@ uint32_t * Iff_ParseList(uint32_t *arg1,int32_t arg2,uint32_t arg3)
     if (iVal2 == 0x464f524d) {
       uVal4 = Iff_ReadLong(iVal1);
       uPtr3[5] = uVal4;
-      uVal4 = Iff_ParseList(uVal5 + 0xc + (int32_t)arg1,uPtr3[6] + -4,uPtr3);
+      uVal4 = ((uint32_t * (*)())Iff_ParseList)(uVal5 + 0xc + (int32_t)arg1,uPtr3[6] + -4,uPtr3);
       uPtr3[2] = uVal4;
     }
     uVal5 = uVal5 + 8 + uPtr3[6];

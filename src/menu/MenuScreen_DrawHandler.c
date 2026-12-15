@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_DrawHandler
  * Module    : menu
- * Signature : void MenuScreen_DrawHandler(int32_t arg1)
+ * Signature : uint32_t MenuScreen_DrawHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuScreen_DrawHandler(int32_t arg1)
+uint32_t MenuScreen_DrawHandler(int32_t arg1)
 {
-  CodePointer *cPtr1;
+  CodePointer * cPtr1;
   uint16_t uVal2;
   int32_t iVal3;
   uint32_t uVal4;

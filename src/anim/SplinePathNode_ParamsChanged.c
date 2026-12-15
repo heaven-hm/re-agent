@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_ParamsChanged
  * Module    : anim
- * Signature : void SplinePathNode_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t SplinePathNode_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplinePathNode_ParamsChanged(int32_t arg1)
+uint32_t SplinePathNode_ParamsChanged(int32_t arg1)
 {
   uint32_t uVal1;
   int32_t iVal2;

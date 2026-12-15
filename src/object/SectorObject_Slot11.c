@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Slot11
  * Module    : object
- * Signature : void SectorObject_Slot11(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t SectorObject_Slot11(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "object.h"
 
-void SectorObject_Slot11(int32_t arg1,uint32_t *arg2)
+uint32_t SectorObject_Slot11(int32_t arg1, uint32_t *arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  uint32_t **uPtrPtr4;
-  uint32_t *stackPtrArr_198 [37];
+  uint32_t * uPtr3;
+  uint32_t ** uPtrPtr4;
+  uint32_t * stackPtrArr_198 [37];
   uint32_t stackU_104;
   uint32_t stackArr_100 [64];
 

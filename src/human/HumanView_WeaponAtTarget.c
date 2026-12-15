@@ -23,12 +23,12 @@ uint16_t HumanView_WeaponAtTarget(int32_t arg1)
 
   fVal1 = *(float *)(arg1 + 0x1cc);
   fVal2 = *(float *)(arg1 + 0x1d0);
-  uVal3 = (uint16_t)(fVal1 < fVal2) << 8 | (uint16_t)(NAN(fVal1) || NAN(fVal2)) << 10 |
+  uVal3 = (uint16_t)(fVal1 < fVal2) << 8 | (uint16_t)(igi_nan_cmp(fVal1) || igi_nan_cmp(fVal2)) << 10 |
           (uint16_t)(fVal1 == fVal2) << 0xe;
   if ((fVal1 == fVal2) != 0) {
     fVal1 = *(float *)(arg1 + 0x1d8);
     fVal2 = *(float *)(arg1 + 0x1dc);
-    uVal3 = (uint16_t)(fVal1 < fVal2) << 8 | (uint16_t)(NAN(fVal1) || NAN(fVal2)) << 10 |
+    uVal3 = (uint16_t)(fVal1 < fVal2) << 8 | (uint16_t)(igi_nan_cmp(fVal1) || igi_nan_cmp(fVal2)) << 10 |
             (uint16_t)(fVal1 == fVal2) << 0xe;
     if ((fVal1 == fVal2) != 0) {
       return ((uint16_t)(((uint64_t)((char)(uVal3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));

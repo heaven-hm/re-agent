@@ -3,7 +3,7 @@
  *
  * Name      : AnimObj_Close
  * Module    : anim
- * Signature : void AnimObj_Close(void)
+ * Signature : uint32_t AnimObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimObj_Close(void)
+uint32_t AnimObj_Close(void)
 {
   TaskType_Free(globalData_0054f498);
   return;

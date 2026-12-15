@@ -18,9 +18,9 @@
 int32_t Graph_Find(int32_t arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
   uint32_t uVal5;
 
   if (arg1 != -1) {

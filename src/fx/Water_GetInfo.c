@@ -3,7 +3,7 @@
  *
  * Name      : Water_GetInfo
  * Module    : fx
- * Signature : void Water_GetInfo(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Water_GetInfo(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void Water_GetInfo(int32_t arg1,uint32_t *arg2)
+uint32_t Water_GetInfo(int32_t arg1, uint32_t *arg2)
 {
   uint32_t uVal1;
   float fVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
 
   uPtr4 = (uint32_t *)(arg1 + 0x20);
   uPtr5 = arg2;

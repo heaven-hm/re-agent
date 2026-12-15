@@ -3,7 +3,7 @@
  *
  * Name      : Afterburner_Draw
  * Module    : afterburner
- * Signature : void Afterburner_Draw(int32_t arg1)
+ * Signature : uint32_t Afterburner_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "afterburner.h"
 
-void Afterburner_Draw(int32_t arg1)
+uint32_t Afterburner_Draw(int32_t arg1)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   uint32_t uVal4;
   int32_t iVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   uint32_t stackArr_40 [6];
   uint32_t stackArr_28 [10];
 
@@ -85,7 +85,7 @@ void Afterburner_Draw(int32_t arg1)
                   (uPtr8,stackArr_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr8 != (uint32_t *)0x0);
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_DrawPrim
  * Module    : fx
- * Signature : void BandFilter_DrawPrim(int32_t arg1)
+ * Signature : uint32_t BandFilter_DrawPrim(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void BandFilter_DrawPrim(int32_t arg1)
+uint32_t BandFilter_DrawPrim(int32_t arg1)
 {
-  if ((CodePointer *)(&globalData_00a94e84)[globalData_00935c00] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a94e84)[globalData_00935c00])(*(uint32_t *)(arg1 + 0xc));
+  if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00935c00]) != (CodePointer *)0x0) {
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00935c00]))(*(uint32_t *)(arg1 + 0xc));
   }
   return;
 }

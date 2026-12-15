@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_Unregister
  * Module    : core
- * Signature : void D3DTex_Unregister(void)
+ * Signature : uint32_t D3DTex_Unregister(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void D3DTex_Unregister(void)
+uint32_t D3DTex_Unregister(void)
 {
   D3DTex_Shutdown();
   Debug_Log();

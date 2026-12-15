@@ -3,7 +3,7 @@
  *
  * Name      : Game_Close
  * Module    : core
- * Signature : void Game_Close(void)
+ * Signature : uint32_t Game_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Game_Close(void)
+uint32_t Game_Close(void)
 {
   uint16_t extraOutVar;
 

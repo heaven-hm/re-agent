@@ -17,9 +17,9 @@
 
 uint32_t * GraphStream_Find(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
 
   uPtr3 = (uint32_t *)*globalData_00a774a0;
   uPtr2 = globalData_00a774a0;

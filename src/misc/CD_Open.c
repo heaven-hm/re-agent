@@ -3,7 +3,7 @@
  *
  * Name      : CD_Open
  * Module    : misc
- * Signature : void CD_Open(void)
+ * Signature : uint32_t CD_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "misc.h"
 
-void CD_Open(void)
+uint32_t CD_Open(void)
 {
   MCIERROR MVar1;
   uint8_t local_14 [4];
   uint32_t local_10;
-  char *local_c;
+  char * local_c;
 
   local_c = string_cdaudio_005439e4;
-  MVar1 = mciSendCommandA(0,0x803,0x2000,(dwordData_PTR)local_14);
+  MVar1 = mciSendCommandA(0,0x803,0x2000,(uintptr_t)local_14);
   if (MVar1 == 0) {
     globalData_006840e8 = 1;
     globalData_005ca130 = local_10;

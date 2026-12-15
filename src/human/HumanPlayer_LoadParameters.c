@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_LoadParameters
  * Module    : human
- * Signature : void HumanPlayer_LoadParameters(void)
+ * Signature : uint32_t HumanPlayer_LoadParameters(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanPlayer_LoadParameters(void)
+uint32_t HumanPlayer_LoadParameters(void)
 {
   int32_t iVal1;
 

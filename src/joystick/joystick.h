@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-bool Joystick_Acquire(int32_t arg1);
-uint32_t Joystick_EnumDevice(void);
-void Joystick_Init(void);
-void Joystick_InitInput(int32_t arg1);
-void Joystick_Poll(void);
-void Joystick_Shutdown(void);
+bool Joystick_Acquire();
+uint32_t Joystick_EnumDevice();
+uint32_t Joystick_Init();
+uint32_t Joystick_InitInput();
+uint32_t Joystick_Poll();
+uint32_t Joystick_Shutdown();
 
 #ifdef __cplusplus
 }

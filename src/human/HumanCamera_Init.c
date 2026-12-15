@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_Init
  * Module    : human
- * Signature : void HumanCamera_Init(void)
+ * Signature : uint32_t HumanCamera_Init(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanCamera_Init(void)
+uint32_t HumanCamera_Init(void)
 {
   uint32_t uVal1;
-  uint8_t *uPtr2;
+  uint8_t * uPtr2;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Movie_OpenFile
  * Module    : movie
- * Signature : uint32_t Movie_OpenFile(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Movie_OpenFile(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.4, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "movie.h"
 
-uint32_t Movie_OpenFile(int32_t arg1,uint32_t arg2)
+uint32_t Movie_OpenFile(int32_t arg1, uint32_t arg2)
 {
   bool bVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal4;
+  int32_t * ptrVal5;
   int32_t aiStack_4bc [2];
-  uint32_t *stackUPtr_4b4;
-  uint8_t *stackUPtr_4b0;
+  uint32_t * stackUPtr_4b4;
+  uint8_t * stackUPtr_4b0;
   uint32_t stackU_4ac;
   int32_t stackI_4a8;
   uint8_t local_400 [1024];

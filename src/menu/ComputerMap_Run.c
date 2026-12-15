@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Run
  * Module    : menu
- * Signature : void ComputerMap_Run(int32_t arg1)
+ * Signature : uint32_t ComputerMap_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-void ComputerMap_Run(int32_t arg1)
+uint32_t ComputerMap_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   float fVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   long double fVal8;
 
   uVal3 = Computer_GetCamera();

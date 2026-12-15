@@ -3,7 +3,7 @@
  *
  * Name      : ObjModules_Init
  * Module    : object
- * Signature : void ObjModules_Init(void)
+ * Signature : uint32_t ObjModules_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void ObjModules_Init(void)
+uint32_t ObjModules_Init(void)
 {
   QObj_Open();
   Camera_Open();

@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Run
  * Module    : vehicle
- * Signature : void Plane_Run(int32_t arg1)
+ * Signature : uint32_t Plane_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "vehicle.h"
 
-void Plane_Run(int32_t arg1)
+uint32_t Plane_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   long double fVal7;
   int32_t stackI_8;
 

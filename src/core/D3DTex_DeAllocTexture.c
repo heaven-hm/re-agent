@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_DeAllocTexture
  * Module    : core
- * Signature : void D3DTex_DeAllocTexture(void)
+ * Signature : uint32_t D3DTex_DeAllocTexture(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "core.h"
 
-void D3DTex_DeAllocTexture(void)
+uint32_t D3DTex_DeAllocTexture(void)
 {
   int32_t iVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   int32_t unaffEBX;
   int32_t iVal6;
   int32_t unaffEDI;
   bool bVal7;
   uint8_t stackArr_2c [8];
-  int32_t *piStack_24;
+  int32_t * piStack_24;
 
   piStack_24 = (int32_t *)0x0;
-  igi_subpiece32((const void *)&(stackArr_2c), 4) = 0;
-  igi_subpiece32((const void *)&(stackArr_2c), 0) = globalData_005ca114;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_2c))){(const void *)&(stackArr_2c)}), 4, 0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_2c))){(const void *)&(stackArr_2c)}), 0, globalData_005ca114);
   (**(CodePointer **)(*globalData_005ca114 + 0x8c))();
   (**(CodePointer **)(*globalData_005ca114 + 0x8c))(globalData_005ca114,1,0);
   iVal6 = 0;

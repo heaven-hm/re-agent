@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Prune
  * Module    : object
- * Signature : void DynCube_Prune(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t DynCube_Prune(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void DynCube_Prune(int32_t arg1,int32_t arg2)
+uint32_t DynCube_Prune(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -23,7 +23,7 @@ void DynCube_Prune(int32_t arg1,int32_t arg2)
   uint32_t uVal4;
   int32_t iVal5;
   int32_t iVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   uint16_t uVal8;
   int32_t iVal9;
   bool bVal10;

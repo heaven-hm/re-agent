@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_MoveBox
  * Module    : object
- * Signature : void DynCube_MoveBox(int32_t arg1,int32_t arg2,double *arg3,double *arg4,double *arg5)
+ * Signature : uint32_t DynCube_MoveBox(int32_t arg1, int32_t arg2, double *arg3, double *arg4, double *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-void DynCube_MoveBox(int32_t arg1,int32_t arg2,double *arg3,double *arg4,double *arg5)
+uint32_t DynCube_MoveBox(int32_t arg1, int32_t arg2, double *arg3, double *arg4, double *arg5)
 {
+  uint32_t _local_44;
   double dVal1;
   int32_t iVal2;
   uint32_t uVal3;
@@ -25,7 +26,7 @@ void DynCube_MoveBox(int32_t arg1,int32_t arg2,double *arg3,double *arg4,double 
   uint32_t uVal6;
   int32_t iVal7;
   int32_t iVal8;
-  uint32_t *local_4c;
+  uint32_t * local_4c;
   uint32_t local_48;
   uint32_t local_44;
   uint32_t stackU_40;
@@ -83,11 +84,11 @@ void DynCube_MoveBox(int32_t arg1,int32_t arg2,double *arg3,double *arg4,double 
     local_1c = local_1c + *(int32_t *)(arg1 + 0xde4);
     iVal2 = *(int32_t *)(arg1 + 0xde8);
     *(uint32_t *)(arg2 + 0x20) = *(uint32_t *)arg3;
-    *(uint32_t *)(arg2 + 0x24) = *(uint32_t *)((int32_t)arg3 + 4);
+    *(uint32_t *)(arg2 + 0x24) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
     *(uint32_t *)(arg2 + 0x28) = *(uint32_t *)(arg3 + 1);
-    *(uint32_t *)(arg2 + 0x2c) = *(uint32_t *)((int32_t)arg3 + 0xc);
+    *(uint32_t *)(arg2 + 0x2c) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
     *(uint32_t *)(arg2 + 0x30) = *(uint32_t *)(arg3 + 2);
-    *(uint32_t *)(arg2 + 0x34) = *(uint32_t *)((int32_t)arg3 + 0x14);
+    *(uint32_t *)(arg2 + 0x34) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
     iVal8 = local_20 + -1;
     iVal7 = local_1c + -1;
     local_18 = iVal4 + iVal2 + -1;

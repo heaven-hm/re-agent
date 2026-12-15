@@ -3,7 +3,7 @@
  *
  * Name      : Fog_Compute
  * Module    : misc
- * Signature : void Fog_Compute(float *arg1,uint32_t arg2,float arg3,float arg4,int32_t arg5, uint32_t arg6)
+ * Signature : uint32_t Fog_Compute(float *arg1, uint32_t arg2, double arg3, double arg4, int32_t arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Fog_Compute(float *arg1,uint32_t arg2,float arg3,float arg4,int32_t arg5, uint32_t arg6)
+uint32_t Fog_Compute(float *arg1, uint32_t arg2, double arg3, double arg4, int32_t arg5, uint32_t arg6)
 {
   float fVal1;
   int32_t iVal2;

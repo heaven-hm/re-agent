@@ -17,11 +17,11 @@
 
 uint32_t HumanMonitor_FindTargetNode(int32_t arg1)
 {
-  int32_t *ptrVal1;
-  int32_t *ptrVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal1;
+  int32_t * ptrVal2;
+  int32_t * ptrVal3;
   uint32_t uVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
 
   ptrVal2 = globalData_0057c748;
   if ((int32_t *)*globalData_0058aa18 != (int32_t *)0x0) {

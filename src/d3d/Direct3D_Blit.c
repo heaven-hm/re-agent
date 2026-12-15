@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_Blit
  * Module    : d3d
- * Signature : void Direct3D_Blit(int32_t arg1)
+ * Signature : uint32_t Direct3D_Blit(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.625, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "d3d.h"
 
-void Direct3D_Blit(int32_t arg1)
+uint32_t Direct3D_Blit(int32_t arg1)
 {
   uint32_t uVal1;
   uint32_t uVal2;
-  int16_t *sPtr3;
+  int16_t * sPtr3;
   HWND pHVar4;
   int32_t iVal5;
-  int16_t *sPtr6;
+  int16_t * sPtr6;
   uint32_t uVal7;
   int32_t unaffESI;
   uint32_t unaffEDI;
-  uint32_t *uPtr8;
+  uint32_t * uPtr8;
   LPRECT lpRect;
   LPPOINT ptrVal9;
-  int32_t *ptrVal10;
-  int16_t *sPtr11;
+  int32_t * ptrVal10;
+  int16_t * sPtr11;
   LONG LStack_4b8;
   tagPOINT tStack_4b4;
   int32_t stackI_4ac;
@@ -42,7 +42,7 @@ void Direct3D_Blit(int32_t arg1)
   uint32_t stackU_484;
   uint32_t stackU_480;
   uint32_t stackArr_47c [7];
-  int16_t *stackSPtr_460;
+  int16_t * stackSPtr_460;
   uint32_t stackU_438;
   int32_t stackI_434;
   int32_t stackI_430;
@@ -65,7 +65,7 @@ void Direct3D_Blit(int32_t arg1)
     uPtr8 = uPtr8 + 1;
   }
   stackI_434 = 0x20;
-  iVal5 = (**(CodePointer **)(*(int32_t *)tStack_4b4.x + 0x54))(tStack_4b4.x);
+  iVal5 = (**(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)tStack_4b4.x + 0x54)))(tStack_4b4.x);
   if (iVal5 != 0) {
     Game_DataSymbolLoad(stackArr_408,string_Couldn_t_read_pixel_format_005422c4);
     uVal2 = DDraw_GetErrorString(iVal5);

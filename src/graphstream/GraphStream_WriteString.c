@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteString
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteString(int32_t arg1,char *arg2)
+ * Signature : uint32_t GraphStream_WriteString(int32_t arg1, char *arg2)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteString(int32_t arg1,char *arg2)
+uint32_t GraphStream_WriteString(int32_t arg1, char *arg2)
 {
   char cVal1;
   uint32_t uVal2;
   uint32_t uVal3;
-  char *cPtr4;
+  char * cPtr4;
   uint8_t local_104;
   uint8_t local_103;
   char local_102 [258];

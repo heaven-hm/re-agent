@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_CountSlots
  * Module    : object
- * Signature : void DynCube_CountSlots(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t DynCube_CountSlots(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "object.h"
 
-void DynCube_CountSlots(int32_t arg1,int32_t arg2)
+uint32_t DynCube_CountSlots(int32_t arg1, int32_t arg2)
 {
-  int16_t *sPtr1;
+  int16_t * sPtr1;
   int32_t iVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   int32_t iVal5;
   int32_t iVal6;
 
@@ -28,7 +28,7 @@ void DynCube_CountSlots(int32_t arg1,int32_t arg2)
   iVal6 = 8;
   do {
     if (*ptrVal4 != 0) {
-      DynCube_CountSlots(arg1,*ptrVal4);
+      ((uint32_t (*)())DynCube_CountSlots)(arg1,*ptrVal4);
     }
     ptrVal4 = ptrVal4 + 1;
     iVal6 = iVal6 + -1;

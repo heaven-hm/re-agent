@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSortedFaceGroup_Lightmap
  * Module    : d3d
- * Signature : void Direct3DRender_DrawSortedFaceGroup_Lightmap(double *arg1)
+ * Signature : uint32_t Direct3DRender_DrawSortedFaceGroup_Lightmap(double *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_DrawSortedFaceGroup_Lightmap(double *arg1)
+uint32_t Direct3DRender_DrawSortedFaceGroup_Lightmap(double *arg1)
 {
   double dVal1;
   double dVal2;
@@ -25,20 +25,20 @@ void Direct3DRender_DrawSortedFaceGroup_Lightmap(double *arg1)
   float fVal6;
   float fVal7;
   int32_t iVal8;
-  double *dPtr9;
-  float *fPtr10;
-  float *fPtr11;
+  double * dPtr9;
+  float * fPtr10;
+  float * fPtr11;
   long double fVal12;
   float stackF_230;
   float stackF_22c;
-  int32_t *piStack_228;
+  int32_t * piStack_228;
   float afStack_224 [2];
-  int32_t *piStack_21c;
+  int32_t * piStack_21c;
   float stackF_218;
-  uint32_t *stackUPtr_214;
+  uint32_t * stackUPtr_214;
   float stackF_210;
-  int32_t *piStack_20c;
-  uint64_t *stackUPtr_208;
+  int32_t * piStack_20c;
+  uint64_t * stackUPtr_208;
   float stackF_204;
   float afStack_1e8 [14];
   uint32_t stackU_1b0;
@@ -49,7 +49,7 @@ void Direct3DRender_DrawSortedFaceGroup_Lightmap(double *arg1)
   uint8_t stackArr_134 [52];
   float afStack_100 [64];
 
-  stackU_1b0 = *(uint32_t *)((int32_t)arg1 + 0x54);
+  stackU_1b0 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x54));
   iVal4 = *(int32_t *)(arg1 + 0xb);
   if (*(int32_t *)(arg1 + 0xc) == 0) {
     if (*(int32_t *)(globalData_00bcade8 + 4) != globalData_007205b0) {
@@ -103,21 +103,21 @@ void Direct3DRender_DrawSortedFaceGroup_Lightmap(double *arg1)
       (**(CodePointer **)(globalData_00bcadc4 + 0x14 + globalData_00bcacec * 4))();
     }
   }
-  iVal8 = *(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 10) + 0xc) + 0xc);
+  iVal8 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(arg1 + 10) + 0xc) + 0xc));
   afStack_1e8[0] =
        *(float *)(arg1 + 6) * *(float *)(iVal8 + 0x30) +
-       *(float *)((int32_t)arg1 + 0x34) * *(float *)(iVal8 + 0x34) +
+       *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x34)) * *(float *)(iVal8 + 0x34) +
        *(float *)(arg1 + 7) * *(float *)(iVal8 + 0x38);
   stackU_1a8 = (double)(*(float *)(arg1 + 3) * *(float *)(iVal8 + 0x30) +
-                        *(float *)((int32_t)arg1 + 0x1c) * *(float *)(iVal8 + 0x34) +
+                        *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x1c)) * *(float *)(iVal8 + 0x34) +
                         *(float *)(arg1 + 4) * *(float *)(iVal8 + 0x38) + (float)*arg1);
-  stackU_1a0 = (double)(*(float *)((int32_t)arg1 + 0x24) * *(float *)(iVal8 + 0x30) +
+  stackU_1a0 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x24)) * *(float *)(iVal8 + 0x30) +
                         *(float *)(arg1 + 5) * *(float *)(iVal8 + 0x34) +
-                        *(float *)((int32_t)arg1 + 0x2c) * *(float *)(iVal8 + 0x38) +
+                        *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2c)) * *(float *)(iVal8 + 0x38) +
                        (float)arg1[1]);
   stackD_198 = (double)(afStack_1e8[0] + (float)arg1[2]);
   stackUPtr_208 = &stackU_1a8;
-  stackF_204 = *(float *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 10) + 0xc) + 0xc) + 0x3c);
+  stackF_204 = *(float *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 10) + 0xc) + 0xc) + 0x3c));
   piStack_20c = (int32_t *)0x49f3ab;
   Fog_SetRange();
   if ((*(uint8_t *)(iVal4 + 0x1c) & 1) == 0) {
@@ -184,27 +184,27 @@ void Direct3DRender_DrawSortedFaceGroup_Lightmap(double *arg1)
   fPtr10 = afStack_224;
   for (iVal8 = 10; iVal8 != 0; iVal8 = iVal8 + -1) {
     *fPtr10 = *(float *)dPtr9;
-    dPtr9 = (double *)((int32_t)dPtr9 + 4);
+    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
     fPtr10 = fPtr10 + 1;
   }
   stackF_230 = (float)((long double)globalData_00bcabec * ((long double)dVal1 - (long double)_globalData_00bcab08));
   stackF_22c = globalData_00bcabec * (float)((long double)dVal2 - (long double)_globalData_00bcab10);
-  piStack_228 = (int32_t *)(globalData_00bcabec * (float)((long double)dVal3 - (long double)_globalData_00bcab18));
+  piStack_228 = (int32_t *)(uintptr_t)(int64_t)((globalData_00bcabec * (float)((long double)dVal3 - (long double)_globalData_00bcab18)));
   fVal5 = globalData_00bcabec * *(float *)(arg1 + 8);
-  fVal6 = globalData_00bcabec * *(float *)((int32_t)arg1 + 0x44);
+  fVal6 = globalData_00bcabec * *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44));
   fVal7 = globalData_00bcabec * *(float *)(arg1 + 9);
   afStack_224[0] = afStack_224[0] * fVal5;
   afStack_224[1] = afStack_224[1] * fVal6;
-  piStack_21c = (int32_t *)((float)piStack_21c * fVal7);
+  piStack_21c = (int32_t *)(uintptr_t)(int64_t)((igi_pointer_float(piStack_21c) * fVal7));
   stackF_218 = stackF_218 * fVal5;
-  stackUPtr_214 = (uint32_t *)((float)stackUPtr_214 * fVal6);
+  stackUPtr_214 = (uint32_t *)(uintptr_t)(int64_t)((igi_pointer_float(stackUPtr_214) * fVal6));
   stackF_210 = stackF_210 * fVal7;
-  piStack_20c = (int32_t *)((float)piStack_20c * fVal5);
-  stackUPtr_208 = (uint64_t *)((float)stackUPtr_208 * fVal6);
+  piStack_20c = (int32_t *)(uintptr_t)(int64_t)((igi_pointer_float(piStack_20c) * fVal5));
+  stackUPtr_208 = (uint64_t *)(uintptr_t)(int64_t)((igi_pointer_float(stackUPtr_208) * fVal6));
   stackF_204 = stackF_204 * fVal7;
   Direct3D_MakeMatrix(stackArr_134,afStack_224,&stackF_230);
   (**(CodePointer **)(*globalData_005ca114 + 0x2c))(globalData_005ca114,1,stackArr_134);
-  if (*(int32_t *)((int32_t)arg1 + 0x5c) == 0) {
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x5c)) == 0) {
     stackF_204 = globalData_00b81700 * _globalData_00bcabc4;
     fPtr10 = (float *)&globalData_00bcaae0;
     fPtr11 = afStack_100;
@@ -232,21 +232,19 @@ void Direct3DRender_DrawSortedFaceGroup_Lightmap(double *arg1)
   if (*(uint16_t *)(iVal4 + 0x10) != 0xffff) {
     (**(CodePointer **)(*globalData_005ca114 + 0x8c))
               (globalData_005ca114,0,
-               *(uint32_t *)
-                (*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 10) + 0x10) +
-                         (uint32_t)*(uint16_t *)(iVal4 + 0x10) * 4) + 0x20));
+               *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 10) + 0x10) +
+                         (uint32_t)*(uint16_t *)(iVal4 + 0x10) * 4) + 0x20)));
     if (*(int32_t *)(arg1 + 0xc) != 0) {
       (**(CodePointer **)(*globalData_005ca114 + 0x8c))
                 (globalData_005ca114,1,
-                 *(uint32_t *)
-                  (*(int32_t *)(arg1 + 0xc) + 0x5c + (uint32_t)*(uint16_t *)(iVal4 + 0x12) * 0x2c));
+                 *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(arg1 + 0xc) + 0x5c + (uint32_t)*(uint16_t *)(iVal4 + 0x12) * 0x2c)));
     }
     (**(CodePointer **)(*globalData_005ca114 + 0x80))
               (globalData_005ca114,*stackUPtr_214,*(uint32_t *)stackUPtr_214[0xc],
                (uint32_t)*(uint16_t *)(stackUPtr_214 + 0xb) + (uint32_t)*(uint16_t *)(iVal4 + 0x14),
                *(uint16_t *)(iVal4 + 0x16),iVal4 + 0x20,*(uint16_t *)(iVal4 + 0xc),0);
   }
-  if (*(int32_t *)((int32_t)arg1 + 0x5c) == 0) {
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x5c)) == 0) {
     TransContext_Select(afStack_100);
   }
   return;

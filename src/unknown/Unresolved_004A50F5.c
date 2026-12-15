@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A50F5
  * Module    : unknown
- * Signature : void Unresolved_004A50F5(void)
+ * Signature : uint32_t Unresolved_004A50F5(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A50F5(void)
+uint32_t Unresolved_004A50F5(void)
 {
   DWORD DVar1;
   int32_t iVal2;
@@ -25,11 +25,11 @@ void Unresolved_004A50F5(void)
   uint32_t uVal6;
   uint8_t stackArr_6a [10];
   _STARTUPINFOA local_60;
-  uint8_t *local_1c;
-  uint32_t *local_18;
-  void *pvStack_14;
+  uint8_t * local_1c;
+  uint32_t * local_18;
+  void * pvStack_14;
   uint32_t stackU_10;
-  uint8_t *stackUPtr_c;
+  uint8_t * stackUPtr_c;
   uint32_t local_8;
 
   local_8 = 0xffffffff;

@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpBinary
  * Module    : qtask
- * Signature : void Qvm_OpBinary(uint32_t arg1,float arg2,float arg3,uint8_t *arg4,uint8_t *arg5,uint8_t *arg6, int32_t arg7,int32_t arg8,uint8_t arg9)
+ * Signature : uint32_t Qvm_OpBinary(uint32_t arg1, double arg2, double arg3, uint8_t *arg4, uint8_t *arg5, uint8_t *arg6, int32_t arg7, int32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,22 @@
  */
 #include "qtask.h"
 
-void Qvm_OpBinary(uint32_t arg1,float arg2,float arg3,uint8_t *arg4,uint8_t *arg5,uint8_t *arg6, int32_t arg7,int32_t arg8,uint8_t arg9)
+uint32_t Qvm_OpBinary(uint32_t arg1, double arg2, double arg3, uint8_t *arg4, uint8_t *arg5, uint8_t *arg6, int32_t arg7, int32_t arg8, uint32_t arg9)
 {
+  uint32_t _uStack00000000;
   uint8_t bVal1;
   int32_t iVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  uint8_t *bPtr7;
-  uint8_t *bPtr8;
-  uint8_t *bPtr9;
+  uint8_t * bPtr7;
+  uint8_t * bPtr8;
+  uint8_t * bPtr9;
   bool bVal10;
   uint16_t uVal11;
   uint8_t uStack00000000;
-  int32_t *inStack00001028;
+  int32_t * inStack00001028;
 
   Unresolved_004A54A0();
   Qvm_SaveStack(inStack00001028);

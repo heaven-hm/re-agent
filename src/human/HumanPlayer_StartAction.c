@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_StartAction
  * Module    : human
- * Signature : void HumanPlayer_StartAction(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t HumanPlayer_StartAction(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_StartAction(int32_t arg1,uint32_t arg2)
+uint32_t HumanPlayer_StartAction(int32_t arg1, uint32_t arg2)
 {
   int32_t iVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
   char cVal3;
   uint32_t uVal4;
 
@@ -27,19 +27,19 @@ void HumanPlayer_StartAction(int32_t arg1,uint32_t arg2)
   Human_SetClimbObject(arg1,uVal4);
   Human_BeginUse(arg1);
   *(uint32_t *)(arg1 + 0x7bc) = 0;
-  switch(arg2) {
-  case 1:
+  switch(igi_float_bits(arg2)) {
+  case 1065353216u:
     uVal4 = Human_GetClimbObject(arg1);
     Human_MarkDelete(uVal4);
     goto label_0040cd8c;
-  case 2:
+  case 1073741824u:
     uVal4 = Human_GetClimbObject(arg1);
     Switch_Press(uVal4);
 label_0040cd8c:
     Human_EndUse(arg1);
     Human_SetClimbObject(arg1,0);
     return;
-  case 3:
+  case 1077936128u:
     uVal4 = Human_GetClimbObject(arg1);
     cVal3 = Door_IsLocked(uVal4);
     if (cVal3 == '\0') {
@@ -59,35 +59,35 @@ label_0040cd8c:
       return;
     }
     break;
-  case 4:
+  case 1082130432u:
     *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
     *(uint32_t *)(arg1 + 0x2fc) = 0x1f;
     cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x7c);
     *(CodePointer **)(arg1 + 0x300) = cPtr2;
     (*cPtr2)(iVal1,arg1);
     return;
-  case 5:
+  case 1084227584u:
     *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
     *(uint32_t *)(arg1 + 0x2fc) = 0x20;
     cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x80);
     *(CodePointer **)(arg1 + 0x300) = cPtr2;
     (*cPtr2)(iVal1,arg1);
     return;
-  case 6:
+  case 1086324736u:
     *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
     *(uint32_t *)(arg1 + 0x2fc) = 0x21;
     cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x84);
     *(CodePointer **)(arg1 + 0x300) = cPtr2;
     (*cPtr2)(iVal1,arg1);
     return;
-  case 7:
+  case 1088421888u:
     *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
     *(uint32_t *)(arg1 + 0x2fc) = 0x22;
     cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x88);
     *(CodePointer **)(arg1 + 0x300) = cPtr2;
     (*cPtr2)(iVal1,arg1);
     return;
-  case 9:
+  case 1091567616u:
     uVal4 = Human_GetClimbObject(arg1);
     cVal3 = Wire_IsSloped(uVal4);
     if (cVal3 == '\0') {
@@ -96,7 +96,7 @@ label_0040cd8c:
     }
     *(uint8_t *)(arg1 + 0xda0) = 1;
     return;
-  case 10:
+  case 1092616192u:
     *(uint8_t *)(arg1 + 0xd78) = 1;
     return;
   case 0xb:

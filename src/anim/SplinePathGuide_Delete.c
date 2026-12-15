@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_Delete
  * Module    : anim
- * Signature : void SplinePathGuide_Delete(uint32_t arg1)
+ * Signature : uint32_t SplinePathGuide_Delete(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplinePathGuide_Delete(uint32_t arg1)
+uint32_t SplinePathGuide_Delete(uint32_t arg1)
 {
   QTaskList_Remove(globalData_00a83760,arg1);
   return;

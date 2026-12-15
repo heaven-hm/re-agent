@@ -3,7 +3,7 @@
  *
  * Name      : HazeLayer_Leave
  * Module    : fx
- * Signature : void HazeLayer_Leave(int32_t arg1)
+ * Signature : uint32_t HazeLayer_Leave(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void HazeLayer_Leave(int32_t arg1)
+uint32_t HazeLayer_Leave(int32_t arg1)
 {
   if (*(int32_t *)(arg1 + 0x8c) == 0) {
     globalData_00a5e2fc = globalData_00a5e2fc + -1;

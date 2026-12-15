@@ -18,11 +18,11 @@
 uint8_t ** Unresolved_004AB599(void)
 {
   bool bVal1;
-  int32_t *lpAddress;
+  int32_t * lpAddress;
   LPVOID ptrVal2;
-  uint8_t **uPtrPtr3;
+  uint8_t ** uPtrPtr3;
   int32_t iVal4;
-  uint8_t **lpMem;
+  uint8_t ** lpMem;
 
   if (globalData_005446c0 == -1) {
     lpMem = &globalPointer_LOOP_005446b0;

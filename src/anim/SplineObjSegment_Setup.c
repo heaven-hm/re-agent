@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_Setup
  * Module    : anim
- * Signature : void SplineObjSegment_Setup (int32_t arg1,double *arg2,double *arg3,float *arg4,float *arg5, char arg6,uint8_t arg7,uint32_t arg8)
+ * Signature : uint32_t SplineObjSegment_Setup(int32_t arg1, double *arg2, double *arg3, float *arg4, float *arg5, int32_t arg6, uint32_t arg7, uint32_t arg8)
  * Evidence  : CFG gate PASS, structural score 0.444, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "anim.h"
 
-void SplineObjSegment_Setup (int32_t arg1,double *arg2,double *arg3,float *arg4,float *arg5, char arg6,uint8_t arg7,uint32_t arg8)
+uint32_t SplineObjSegment_Setup(int32_t arg1, double *arg2, double *arg3, float *arg4, float *arg5, int32_t arg6, uint32_t arg7, uint32_t arg8)
 {
   float fVal1;
   double dVal2;
   float fVal3;
   float fVal4;
   char cVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   int32_t iVal7;
-  float *fPtr8;
+  float * fPtr8;
   uint32_t uVal9;
-  float *fPtr10;
-  uint32_t *uPtr11;
+  float * fPtr10;
+  uint32_t * uPtr11;
   int32_t iVal12;
-  float *fPtr13;
-  uint32_t *uPtr14;
-  int32_t *ptrVal15;
+  float * fPtr13;
+  uint32_t * uPtr14;
+  int32_t * ptrVal15;
   long double fVal16;
-  uint8_t *uPtr17;
+  uint8_t * uPtr17;
   double dVal18;
   float local_120;
-  int32_t *local_11c;
+  int32_t * local_11c;
   int32_t local_10c;
   uint64_t local_108;
   float local_fc;
   float local_f8;
   float local_f4;
-  int32_t *local_f0;
+  int32_t * local_f0;
   float local_ec;
   float local_e8;
   float local_e4;
@@ -81,14 +81,14 @@ void SplineObjSegment_Setup (int32_t arg1,double *arg2,double *arg3,float *arg4,
     *(uint32_t *)(arg1 + 0x59c) = 1;
   }
   fVal16 = (long double)Vec3d_Distance(arg2,arg3);
-  Hermite_Init(local_68,*(uint32_t *)arg2,*(uint32_t *)((int32_t)arg2 + 4),
-               *(uint32_t *)arg3,*(uint32_t *)((int32_t)arg3 + 4),
+  Hermite_Init(local_68,*(uint32_t *)arg2,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 4)),
+               *(uint32_t *)arg3,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4)),
                (double)(*arg4 * (float)fVal16),(double)(*arg5 * (float)fVal16));
-  Hermite_Init(local_48,*(uint32_t *)(arg2 + 1),*(uint32_t *)((int32_t)arg2 + 0xc),
-               *(uint32_t *)(arg3 + 1),*(uint32_t *)((int32_t)arg3 + 0xc),
+  Hermite_Init(local_48,*(uint32_t *)(arg2 + 1),*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0xc)),
+               *(uint32_t *)(arg3 + 1),*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc)),
                (double)(arg4[3] * (float)fVal16),(double)(arg5[3] * (float)fVal16));
-  Hermite_Init(local_28,*(uint32_t *)(arg2 + 2),*(uint32_t *)((int32_t)arg2 + 0x14),
-               *(uint32_t *)(arg3 + 2),*(uint32_t *)((int32_t)arg3 + 0x14),
+  Hermite_Init(local_28,*(uint32_t *)(arg2 + 2),*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x14)),
+               *(uint32_t *)(arg3 + 2),*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14)),
                (double)(arg4[6] * (float)fVal16),(double)(arg5[6] * (float)fVal16));
   Mat33_ToEulerAngles(arg4,&local_74,local_70,local_6c);
   Mat33_ToEulerAngles(arg5,&local_a4,local_a0,local_9c);
@@ -105,10 +105,10 @@ void SplineObjSegment_Setup (int32_t arg1,double *arg2,double *arg3,float *arg4,
       fVal16 = (long double)(int32_t)local_120 * (long double)local_ec;
       local_dc = (float)fVal16;
       if (arg6 == '\0') {
-        for (local_f0 = (int32_t *)local_74; fVal1 = local_a4, 3.1415927 < local_a4 - (float)local_f0;
-            local_f0 = (int32_t *)((float)local_f0 + 6.2831855)) {
+        for (local_f0 = (int32_t *)(uintptr_t)(int64_t)(local_74); fVal1 = local_a4, 3.1415927 < local_a4 - igi_pointer_float(local_f0);
+            local_f0 = (int32_t *)(uintptr_t)(int64_t)((igi_pointer_float(local_f0) + 6.2831855))) {
         }
-        for (; fVal1 - (float)local_f0 < -3.1415927; fVal1 = fVal1 + 6.2831855) {
+        for (; fVal1 - igi_pointer_float(local_f0) < -3.1415927; fVal1 = fVal1 + 6.2831855) {
         }
         local_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_108), 4)) << 32) | ((uint64_t)(fVal1) & 0xFFFFFFFFULL)));
         dVal2 = (double)fVal16;
@@ -117,7 +117,7 @@ void SplineObjSegment_Setup (int32_t arg1,double *arg2,double *arg3,float *arg4,
         dVal18 = dVal2;
         fVal16 = (long double)Hermite_Eval();
         *(float *)(iVal7 + 0x104) = (float)(fVal16 - (long double)local_98);
-        fPtr8 = (float *)(arg1 + ((int32_t)local_120 * 3 + 0x42) * 4);
+        fPtr8 = (float *)(uintptr_t)(int64_t)((arg1 + ((int32_t)local_120 * 3 + 0x42) * 4));
         fVal16 = (long double)Hermite_Eval(local_48,dVal2,uPtr17,dVal18);
         *fPtr8 = (float)(fVal16 - (long double)local_90);
         fVal16 = (long double)Hermite_Eval(local_28,dVal2);
@@ -148,28 +148,28 @@ void SplineObjSegment_Setup (int32_t arg1,double *arg2,double *arg3,float *arg4,
             else {
               Vec3_ToAngles();
             }
-            local_e8 = ((float)(int32_t *)local_108 - (float)local_f0) * local_dc + (float)local_f0;
+            local_e8 = (igi_pointer_float((int32_t *)local_108) - igi_pointer_float(local_f0)) * local_dc + igi_pointer_float(local_f0);
             Matrix_SetEuler(arg1 + 0x200 + (int32_t)local_120 * 0x28,local_e8,local_e4);
             local_fc = *(float *)(iVal7 + 0x104) - *(float *)(iVal7 + 0xf8);
-            local_f8 = *fPtr8 - *(float *)(arg1 + ((int32_t)local_120 * 3 + 0x3f) * 4);
+            local_f8 = *fPtr8 - *(float *)(uintptr_t)(int64_t)((arg1 + ((int32_t)local_120 * 3 + 0x3f) * 4));
             local_f4 = *(float *)(iVal7 + 0x10c) - *(float *)(iVal7 + 0x100);
             fVal1 = SQRT(local_f4 * local_f4 + local_f8 * local_f8 + local_fc * local_fc);
-            *(float *)(arg1 + 0x544 + (int32_t)local_120 * 4) = fVal1;
+            *(float *)(uintptr_t)(int64_t)((arg1 + 0x544 + (int32_t)local_120 * 4)) = fVal1;
             goto label_004e4bac;
           }
           fPtr10 = arg5;
-          fPtr13 = (float *)(arg1 + 0x200 + (int32_t)local_120 * 0x28);
+          fPtr13 = (float *)(uintptr_t)(int64_t)((arg1 + 0x200 + (int32_t)local_120 * 0x28));
           for (iVal12 = 10; iVal12 != 0; iVal12 = iVal12 + -1) {
             *fPtr13 = *fPtr10;
             fPtr10 = fPtr10 + 1;
             fPtr13 = fPtr13 + 1;
           }
           fVal4 = *(float *)(iVal7 + 0x104) - *(float *)(iVal7 + 0xf8);
-          fVal1 = *fPtr8 - *(float *)(arg1 + ((int32_t)local_120 * 3 + 0x3f) * 4);
+          fVal1 = *fPtr8 - *(float *)(uintptr_t)(int64_t)((arg1 + ((int32_t)local_120 * 3 + 0x3f) * 4));
           fVal3 = *(float *)(iVal7 + 0x10c) - *(float *)(iVal7 + 0x100);
           local_108 = (double)fVal3;
           fVal1 = SQRT(fVal3 * fVal3 + fVal1 * fVal1 + fVal4 * fVal4);
-          *(float *)(arg1 + 0x544 + (int32_t)local_120 * 4) = fVal1;
+          *(float *)(uintptr_t)(int64_t)((arg1 + 0x544 + (int32_t)local_120 * 4)) = fVal1;
           *(float *)(arg1 + 0xf8) = fVal1 + *(float *)(arg1 + 0xf8);
         }
       }
@@ -180,14 +180,14 @@ void SplineObjSegment_Setup (int32_t arg1,double *arg2,double *arg3,float *arg4,
         *(float *)(iVal7 + 0x104) =
              (float)((fVal16 * ((long double)*arg3 - (long double)*arg2) + (long double)*arg2) -
                     (long double)local_98);
-        *(float *)(arg1 + ((int32_t)local_120 * 3 + 0x42) * 4) =
+        *(float *)(uintptr_t)(int64_t)((arg1 + ((int32_t)local_120 * 3 + 0x42) * 4)) =
              (float)((long double)local_d0 - (long double)local_90);
         *(float *)(iVal7 + 0x10c) = (float)((long double)local_c8 - (long double)local_88);
         iVal7 = arg1 + (int32_t)local_120 * 0x28;
         local_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_108), 4)) << 32) | ((uint64_t)((uint32_t *)(iVal7 + 0x200)) & 0xFFFFFFFFULL)));
         *(uint32_t *)(iVal7 + 0x200) = 0;
         *(uint32_t *)(iVal7 + 0x204) = 0;
-        *(uint32_t *)(arg1 + ((int32_t)local_120 * 5 + 0x41) * 8) = 0;
+        *(uint32_t *)(uintptr_t)(int64_t)((arg1 + ((int32_t)local_120 * 5 + 0x41) * 8)) = 0;
         *(uint32_t *)(iVal7 + 0x20c) = 0;
         *(uint32_t *)(iVal7 + 0x210) = 0;
         *(uint32_t *)(iVal7 + 0x214) = 0;
@@ -251,7 +251,7 @@ label_004e4bac:
       local_10c = local_10c + 1;
     } while (local_10c < (int16_t)ptrVal6[0xf]);
   }
-  igi_subpiece32((const void *)&(local_108), 0) = ptrVal6;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_108))){(const void *)&(local_108)}), 0, ptrVal6);
   if (*(char *)(arg1 + 0x5b4) == '\0') {
     local_120 = 0.0;
     iVal7 = 0;
@@ -310,14 +310,14 @@ label_004e4bac:
       *fPtr8 = local_fc;
       *(float *)(arg1 + 0x74) = local_f8;
       *(float *)(arg1 + 0x78) = local_f4;
-      igi_subpiece32((const void *)&(local_108), 0) = (int32_t *)(fVal1 * *fPtr8);
-      *fPtr8 = (float)(int32_t *)local_108;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_108))){(const void *)&(local_108)}), 0, (int32_t *)(uintptr_t)(int64_t)((fVal1 * *fPtr8)));
+      *fPtr8 = igi_pointer_float((int32_t *)local_108);
       local_ec = fVal1 * *(float *)(arg1 + 0x74);
       *(float *)(arg1 + 0x74) = local_ec;
       fVal1 = fVal1 * *(float *)(arg1 + 0x78);
       *(float *)(arg1 + 0x78) = fVal1;
       if (*(char *)(arg1 + 0x5b5) != '\0') {
-        *fPtr8 = -(float)(int32_t *)local_108;
+        *fPtr8 = -igi_pointer_float((int32_t *)local_108);
         *(float *)(arg1 + 0x74) = -local_ec;
         *(float *)(arg1 + 0x78) = -fVal1;
       }
@@ -410,16 +410,16 @@ label_004e4bac:
       globalData_00a5e3f8 = *(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x6c) + iVal12 * 4) +
                                                0xc) + 0xc) + 0x2c) + iVal7;
       ptrVal15 = local_f0;
-      if (*(int32_t *)(globalData_00a5e3f8 + 0xc) != 0) {
+      if (*(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e3f8 + 0xc)) != 0) {
         globalData_00a5e3ec = SplineMesh_GetVerts(arg1,iVal12,local_11c,1,0,0);
         if (*ptrVal6 == 0) {
-          iVal7 = *(int32_t *)(globalData_00a5e3f8 + 0xc);
+          iVal7 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e3f8 + 0xc));
           ptrVal6[1] = iVal7;
           iVal7 = Mem_Alloc(iVal7 * 0x18);
           *ptrVal6 = iVal7;
         }
         ptrVal15 = local_f0;
-        uPtr11 = *(uint32_t **)(globalData_00a5e3f8 + 0x1c);
+        uPtr11 = *(uint32_t **)(uintptr_t)(int64_t)((globalData_00a5e3f8 + 0x1c));
         uPtr14 = (uint32_t *)*ptrVal6;
         for (uVal9 = (uint32_t)(ptrVal6[1] * 0x18) >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
           *uPtr14 = *uPtr11;

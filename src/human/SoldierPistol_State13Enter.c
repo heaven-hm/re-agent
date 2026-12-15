@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_State13Enter
  * Module    : human
- * Signature : void SoldierPistol_State13Enter(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t SoldierPistol_State13Enter(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void SoldierPistol_State13Enter(int32_t arg1,int32_t arg2)
+uint32_t SoldierPistol_State13Enter(int32_t arg1, int32_t arg2)
 {
   *(uint8_t *)(arg2 + 0x33d) = 0;
   *(uint8_t *)(arg2 + 0x696) = 0;

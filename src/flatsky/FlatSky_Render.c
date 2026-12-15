@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_Render
  * Module    : flatsky
- * Signature : void FlatSky_Render(int32_t arg1)
+ * Signature : uint32_t FlatSky_Render(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "flatsky.h"
 
-void FlatSky_Render(int32_t arg1)
+uint32_t FlatSky_Render(int32_t arg1)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   float fVal4;
-  float *fPtr5;
+  float * fPtr5;
   int32_t iVal6;
   int32_t iVal7;
   uint16_t extraOutVar;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   long double fVal10;
   float stackF_470;
   float stackF_468;
@@ -51,7 +51,7 @@ void FlatSky_Render(int32_t arg1)
   float stackF_41c;
   float stackF_418;
   float afStack_414 [4];
-  uint8_t *stackUPtr_404;
+  uint8_t * stackUPtr_404;
   float stackF_400;
   float stackF_3fc;
   float stackF_3f8;
@@ -230,7 +230,7 @@ void FlatSky_Render(int32_t arg1)
           globalData_00a84a50 = iVal6 + 0x20;
         }
         stackF_444 = stackF_450;
-        (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(afStack_414);
+        (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(afStack_414);
       }
     }
   }

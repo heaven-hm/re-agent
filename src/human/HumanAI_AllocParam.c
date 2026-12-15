@@ -17,8 +17,8 @@
 
 int32_t * HumanAI_AllocParam(int32_t arg1)
 {
-  int32_t *ptrVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal1;
+  int32_t * ptrVal2;
 
   ptrVal1 = *(int32_t **)(arg1 + 0x1508);
   ptrVal2 = (int32_t *)0x0;

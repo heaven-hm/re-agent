@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateWire
  * Module    : human
- * Signature : void HumanPlayer_UpdateWire(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_UpdateWire(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.696, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "human.h"
 
-void HumanPlayer_UpdateWire(int32_t arg1)
+uint32_t HumanPlayer_UpdateWire(int32_t arg1)
 {
   double dVal1;
   double dVal2;
   bool bVal3;
   int32_t iVal4;
   int32_t iVal5;
-  CodePointer *cPtr6;
-  double *dPtr7;
-  uint32_t *uPtr8;
-  double *dPtr9;
+  CodePointer * cPtr6;
+  double * dPtr7;
+  uint32_t * uPtr8;
+  double * dPtr9;
   float local_a0;
   int32_t local_9c;
   double local_98;
@@ -67,7 +67,7 @@ void HumanPlayer_UpdateWire(int32_t arg1)
     uPtr8 = local_40;
     for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
       *uPtr8 = *(uint32_t *)dPtr7;
-      dPtr7 = (double *)((int32_t)dPtr7 + 4);
+      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
       uPtr8 = uPtr8 + 1;
     }
     Model_GetLocalPoint(local_58,local_9c,0);
@@ -87,8 +87,8 @@ void HumanPlayer_UpdateWire(int32_t arg1)
     dPtr9 = &local_28;
     for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
       *(uint32_t *)dPtr9 = *(uint32_t *)dPtr7;
-      dPtr7 = (double *)((int32_t)dPtr7 + 4);
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
     }
     local_28 = local_98 + *(double *)(local_9c + 0x20);
     local_20 = local_20 + *(double *)(local_9c + 0x28);

@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_UpdateCarrier
  * Module    : world
- * Signature : void StationaryGun_UpdateCarrier(int32_t arg1)
+ * Signature : uint32_t StationaryGun_UpdateCarrier(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "world.h"
 
-void StationaryGun_UpdateCarrier(int32_t arg1)
+uint32_t StationaryGun_UpdateCarrier(int32_t arg1)
 {
   float fVal1;
   double dVal2;
   uint32_t uVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint64_t *uPtr6;
-  float *fPtr7;
-  double *dPtr8;
-  float *fPtr9;
-  float *fPtr10;
+  uint64_t * uPtr6;
+  float * fPtr7;
+  double * dPtr8;
+  float * fPtr9;
+  float * fPtr10;
   uint64_t local_30;
   uint64_t local_28;
   uint64_t local_20;
@@ -71,7 +71,7 @@ void StationaryGun_UpdateCarrier(int32_t arg1)
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr8 = *(uint32_t *)uPtr6;
     uPtr6 = (uint64_t *)((int32_t)uPtr6 + 4);
-    dPtr8 = (double *)((int32_t)dPtr8 + 4);
+    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
   }
   fVal1 = *(float *)(arg1 + 0x110);
   local_30 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(iVal4 + 0x7c)) << 32) | ((uint64_t)(*(uint32_t *)(iVal4 + 0x70)) & 0xFFFFFFFFULL)));

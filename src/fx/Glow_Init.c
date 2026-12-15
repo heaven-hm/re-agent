@@ -3,7 +3,7 @@
  *
  * Name      : Glow_Init
  * Module    : fx
- * Signature : void Glow_Init(void)
+ * Signature : uint32_t Glow_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void Glow_Init(void)
+uint32_t Glow_Init(void)
 {
   float fVal1;
   float fVal2;
   float fVal3;
-  float *fPtr4;
-  float *fPtr5;
+  float * fPtr4;
+  float * fPtr5;
   int32_t iVal6;
   long double fVal7;
   long double fVal8;

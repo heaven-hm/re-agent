@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_IsCountryUSA
  * Module    : core
- * Signature : void LevelFlow_IsCountryUSA(uint32_t *arg1)
+ * Signature : uint32_t LevelFlow_IsCountryUSA(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "core.h"
 
-void LevelFlow_IsCountryUSA(uint32_t *arg1)
+uint32_t LevelFlow_IsCountryUSA(uint32_t *arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   uint32_t stackArr_18 [2];
   double stackD_10;
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   stackArr_18[0] = AppContext_IsUSA();
   iVal1 = AppContext_IsUSA();

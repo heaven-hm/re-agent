@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x3_Format
  * Module    : script
- * Signature : void ParamReal32x3_Format(float *arg1,int32_t arg2)
+ * Signature : uint32_t ParamReal32x3_Format(float *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-void ParamReal32x3_Format(float *arg1,int32_t arg2)
+uint32_t ParamReal32x3_Format(float *arg1, int32_t arg2)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
-  char *cPtr3;
+  char * cPtr3;
 
   cPtr3 = *(char **)(arg2 + 4);
   cVal2 = *cPtr3;

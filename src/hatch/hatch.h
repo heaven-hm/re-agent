@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void Hatch_Close(void);
-void Hatch_Create(int32_t arg1,uint32_t *arg2);
-void Hatch_Init(void);
-void Hatch_LoadParameters(int32_t arg1,uint32_t *arg2);
-void Hatch_ParseDef(uint32_t arg1,uint32_t *arg2);
-void Hatch_Run(int32_t arg1);
+uint32_t Hatch_Close();
+uint32_t Hatch_Create();
+uint32_t Hatch_Init();
+uint32_t Hatch_LoadParameters();
+uint32_t Hatch_ParseDef();
+uint32_t Hatch_Run();
 
 #ifdef __cplusplus
 }

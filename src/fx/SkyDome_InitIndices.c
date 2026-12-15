@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_InitIndices
  * Module    : fx
- * Signature : void SkyDome_InitIndices(int32_t arg1)
+ * Signature : uint32_t SkyDome_InitIndices(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void SkyDome_InitIndices(int32_t arg1)
+uint32_t SkyDome_InitIndices(int32_t arg1)
 {
   int16_t sVal1;
-  int16_t *sPtr2;
+  int16_t * sPtr2;
   int32_t iVal3;
   int32_t iVal4;
   int16_t sVal5;

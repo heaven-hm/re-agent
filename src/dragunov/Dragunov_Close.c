@@ -3,7 +3,7 @@
  *
  * Name      : Dragunov_Close
  * Module    : dragunov
- * Signature : void Dragunov_Close(void)
+ * Signature : uint32_t Dragunov_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "dragunov.h"
 
-void Dragunov_Close(void)
+uint32_t Dragunov_Close(void)
 {
   TaskType_Free(globalData_005be358);
   return;

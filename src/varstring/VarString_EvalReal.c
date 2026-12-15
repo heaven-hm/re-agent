@@ -3,7 +3,7 @@
  *
  * Name      : VarString_EvalReal
  * Module    : varstring
- * Signature : long double VarString_EvalReal(int32_t arg1,uint32_t arg2)
+ * Signature : long double VarString_EvalReal(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "varstring.h"
 
-long double VarString_EvalReal(int32_t arg1,uint32_t arg2)
+long double VarString_EvalReal(int32_t arg1, uint32_t arg2)
 {
   long double fVal1;
 

@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_AddItem
  * Module    : menu
- * Signature : void ListBox_AddItem(char *arg1,int32_t arg2)
+ * Signature : uint32_t ListBox_AddItem(char *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "menu.h"
 
-void ListBox_AddItem(char *arg1,int32_t arg2)
+uint32_t ListBox_AddItem(char *arg1, int32_t arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  int32_t *ptrVal7;
-  char *cPtr8;
-  int32_t *ptrVal9;
+  int32_t * ptrVal7;
+  char * cPtr8;
+  int32_t * ptrVal9;
 
   iVal3 = *(int32_t *)(globalData_0057bbd8 + 0xbe0);
   ptrVal1 = (int32_t *)(globalData_0057bbd8 + 0xbe0);

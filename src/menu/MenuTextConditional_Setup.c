@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_Setup
  * Module    : menu
- * Signature : void MenuTextConditional_Setup(float arg1)
+ * Signature : uint32_t MenuTextConditional_Setup(double arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void MenuTextConditional_Setup(float arg1)
+uint32_t MenuTextConditional_Setup(double arg1)
 {
   float fVal1;
   float fVal2;
@@ -28,12 +28,12 @@ void MenuTextConditional_Setup(float arg1)
   int32_t iVal9;
   uint32_t uVal10;
   int32_t iVal11;
-  float *fPtr12;
-  float *stackFPtr_c;
+  float * fPtr12;
+  float * stackFPtr_c;
 
   iVal6 = (int32_t)arg1;
-  iVal11 = *(int32_t *)((int32_t)arg1 + 0x114);
-  iVal8 = MenuManager_GetFade(*(uint32_t *)((int32_t)arg1 + 0x44));
+  iVal11 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x114));
+  iVal8 = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)));
   arg1 = (float)(iVal8 + -8) * 0.125;
   if (arg1 <= 0.0) {
     arg1 = 0.0;

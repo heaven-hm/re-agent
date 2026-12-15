@@ -3,7 +3,7 @@
  *
  * Name      : Human_BlastHandler
  * Module    : human
- * Signature : void Human_BlastHandler(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Human_BlastHandler(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_BlastHandler(int32_t arg1,uint32_t arg2)
+uint32_t Human_BlastHandler(int32_t arg1, uint32_t arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   char cVal2;
   uint32_t uVal3;
   long double fVal4;
@@ -26,7 +26,7 @@ void Human_BlastHandler(int32_t arg1,uint32_t arg2)
   cVal2 = Human_IsPlayer(arg1);
   if (((cVal2 == '\0') || (cVal2 = PlayerXPHit(), cVal2 == '\0')) &&
      (*(char *)(arg1 + 0xcf6) != '\0')) {
-    *(uint32_t *)(arg1 + 0x2e8) = 0xd;
+    *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = 0xd;
     HumanDamage_GetZone(fPtr1,0xd);
     fVal4 = (long double)Game_BlastFalloff(arg2,arg1,arg1 + 0x20,
                                        *(float *)(arg1 + 0xa0) * 0.33333334,1);

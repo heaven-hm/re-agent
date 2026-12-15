@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ADB32
  * Module    : unknown
- * Signature : void Unresolved_004ADB32(char *arg1,int32_t arg2,uint32_t *arg3)
+ * Signature : uint32_t Unresolved_004ADB32(char *arg1, int32_t arg2, uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "unknown.h"
 
-void Unresolved_004ADB32(char *arg1,int32_t arg2,uint32_t *arg3)
+uint32_t Unresolved_004ADB32(char *arg1, int32_t arg2, uint32_t *arg3)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t local_14;
   uint32_t local_10;
   uint32_t local_c;

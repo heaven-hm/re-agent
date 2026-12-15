@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Setup
  * Module    : deathzone
- * Signature : void DeathZone_Setup(int32_t arg1)
+ * Signature : uint32_t DeathZone_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "deathzone.h"
 
-void DeathZone_Setup(int32_t arg1)
+uint32_t DeathZone_Setup(int32_t arg1)
 {
   uint16_t uVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
   char cVal3;
   int16_t sVal4;
   uint32_t uVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   int32_t iVal7;
   uint32_t uVal8;
   uint16_t extraOutVar;

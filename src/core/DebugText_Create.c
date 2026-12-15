@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_Create
  * Module    : core
- * Signature : void DebugText_Create(void)
+ * Signature : uint32_t DebugText_Create(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void DebugText_Create(void)
+uint32_t DebugText_Create(void)
 {
   globalData_00a5ea74 = 1;
   return;

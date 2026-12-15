@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawLines
  * Module    : fx
- * Signature : void BackgroundFX_DrawLines(int32_t *arg1,float *arg2)
+ * Signature : uint32_t BackgroundFX_DrawLines(int32_t *arg1, float *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawLines(int32_t *arg1,float *arg2)
+uint32_t BackgroundFX_DrawLines(int32_t *arg1, float *arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
-  float *fPtr3;
+  float * fPtr3;
   uint32_t local_5c;
   uint32_t local_58;
   uint32_t local_54;
   uint32_t local_50;
-  float *local_4c;
+  float * local_4c;
   float local_48;
   float local_44;
   uint32_t local_2c [2];
@@ -57,7 +57,7 @@ void BackgroundFX_DrawLines(int32_t *arg1,float *arg2)
       local_44 = *fPtr3 * arg2[1] + fPtr3[1] * arg2[3] + arg2[5];
       local_24 = fPtr3[2] * *arg2 + fPtr3[3] * arg2[2] + arg2[4];
       local_20 = fPtr3[3] * arg2[3] + fPtr3[2] * arg2[1] + arg2[5];
-      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
+      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5c);
       iVal2 = iVal2 + 1;
       fPtr3 = fPtr3 + 4;
     } while (iVal2 < *arg1);

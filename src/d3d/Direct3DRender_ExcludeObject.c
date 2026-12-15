@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_ExcludeObject
  * Module    : d3d
- * Signature : void Direct3DRender_ExcludeObject(uint32_t *arg1)
+ * Signature : uint32_t Direct3DRender_ExcludeObject(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_ExcludeObject(uint32_t *arg1)
+uint32_t Direct3DRender_ExcludeObject(uint32_t *arg1)
 {
   float fVal1;
   float fVal2;
-  float *fPtr3;
+  float * fPtr3;
   float fVal4;
   float fVal5;
   float fVal6;

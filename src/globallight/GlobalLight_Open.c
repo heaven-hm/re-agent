@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_Open
  * Module    : globallight
- * Signature : void GlobalLight_Open(void)
+ * Signature : uint32_t GlobalLight_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "globallight.h"
 
-void GlobalLight_Open(void)
+uint32_t GlobalLight_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
@@ -28,7 +28,7 @@ void GlobalLight_Open(void)
   int32_t iVal2;
   int32_t iVal3;
   uint32_t local_1d8;
-  uint8_t *local_1d4;
+  uint8_t * local_1d4;
   uint8_t local_1b8 [72];
   uint8_t local_170 [336];
   uint8_t local_20 [12];

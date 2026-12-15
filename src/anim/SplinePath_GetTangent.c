@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetTangent
  * Module    : anim
- * Signature : void SplinePath_GetTangent(float *arg1,int32_t arg2,int32_t arg3,float arg4)
+ * Signature : uint32_t SplinePath_GetTangent(float *arg1, int32_t arg2, int32_t arg3, double arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplinePath_GetTangent(float *arg1,int32_t arg2,int32_t arg3,float arg4)
+uint32_t SplinePath_GetTangent(float *arg1, int32_t arg2, int32_t arg3, double arg4)
 {
   double dVal1;
   double dVal2;

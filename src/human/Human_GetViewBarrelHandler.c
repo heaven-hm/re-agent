@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetViewBarrelHandler
  * Module    : human
- * Signature : void Human_GetViewBarrelHandler(int32_t arg1,double *arg2)
+ * Signature : uint32_t Human_GetViewBarrelHandler(int32_t arg1, double *arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void Human_GetViewBarrelHandler(int32_t arg1,double *arg2)
+uint32_t Human_GetViewBarrelHandler(int32_t arg1, double *arg2)
 {
   int32_t iVal1;
   float fVal2;
   float fVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  double *dPtr6;
+  uint32_t * uPtr5;
+  double * dPtr6;
 
   iVal1 = *(int32_t *)(arg1 + 0x4ec);
   if (*(char *)(iVal1 + 0xd9) != '\0') {
@@ -37,7 +37,7 @@ void Human_GetViewBarrelHandler(int32_t arg1,double *arg2)
     for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
       *(uint32_t *)dPtr6 = *uPtr5;
       uPtr5 = uPtr5 + 1;
-      dPtr6 = (double *)((int32_t)dPtr6 + 4);
+      dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
     }
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_DistanceSq
  * Module    : core
- * Signature : void Vec3d_DistanceSq(void)
+ * Signature : uint32_t Vec3d_DistanceSq(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Vec3d_DistanceSq(void)
+uint32_t Vec3d_DistanceSq(void)
 {
   return;
 }

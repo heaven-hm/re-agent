@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_FillRigidRefs
  * Module    : object
- * Signature : void SectorObject_FillRigidRefs(int32_t *arg1,int32_t arg2,int32_t *arg3)
+ * Signature : uint32_t SectorObject_FillRigidRefs(int32_t *arg1, int32_t arg2, int32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void SectorObject_FillRigidRefs(int32_t *arg1,int32_t arg2,int32_t *arg3)
+uint32_t SectorObject_FillRigidRefs(int32_t *arg1, int32_t arg2, int32_t *arg3)
 {
-  int32_t *ptrVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal1;
+  int32_t * ptrVal2;
   char cVal3;
   uint32_t uVal4;
   uint16_t extraOutVar;
@@ -60,10 +60,10 @@ void SectorObject_FillRigidRefs(int32_t *arg1,int32_t arg2,int32_t *arg3)
         }
         if (ptrVal2[0x3a] != 0) {
           ptrVal1 = *(int32_t **)(ptrVal2[0x3a] + 8);
-          SectorObject_FillRigidRefs(arg1,arg2,-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
+          ((uint32_t (*)())SectorObject_FillRigidRefs)(arg1,arg2,-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
         }
       }
-      SectorObject_FillRigidRefs(arg1,arg2,-(uint32_t)(*(int32_t *)ptrVal2[2] != 0) & (uint32_t)ptrVal2[2]);
+      ((uint32_t (*)())SectorObject_FillRigidRefs)(arg1,arg2,-(uint32_t)(*(int32_t *)ptrVal2[2] != 0) & (uint32_t)ptrVal2[2]);
     }
     ptrVal2 = (int32_t *)*ptrVal2;
     if (ptrVal2 == (int32_t *)0x0) break;

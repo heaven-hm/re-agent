@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_Close
  * Module    : menu
- * Signature : void ComputerObject_Close(void)
+ * Signature : uint32_t ComputerObject_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerObject_Close(void)
+uint32_t ComputerObject_Close(void)
 {
   uint16_t extraOutVar;
 

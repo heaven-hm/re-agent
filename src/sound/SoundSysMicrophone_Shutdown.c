@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_Shutdown
  * Module    : sound
- * Signature : void SoundSysMicrophone_Shutdown(void)
+ * Signature : uint32_t SoundSysMicrophone_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void SoundSysMicrophone_Shutdown(void)
+uint32_t SoundSysMicrophone_Shutdown(void)
 {
   uint16_t extraOutVar;
 

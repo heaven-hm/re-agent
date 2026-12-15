@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A68FD
  * Module    : unknown
- * Signature : void Unresolved_004A68FD(uint8_t *arg1)
+ * Signature : uint32_t Unresolved_004A68FD(uint8_t *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A68FD(uint8_t *arg1)
+uint32_t Unresolved_004A68FD(uint8_t *arg1)
 {
-  uint32_t *uPtr1;
-  uint8_t **uPtrPtr2;
+  uint32_t * uPtr1;
+  uint8_t ** uPtrPtr2;
   DWORD DVar3;
   size_t sVal4;
   HANDLE hFile;
   int32_t iVal5;
   char acStackY_1e3 [7];
-  uint8_t *puStackY_1dc;
-  char *pcStackY_1d8;
+  uint8_t * puStackY_1dc;
+  char * pcStackY_1d8;
   uint32_t uStackY_1d4;
-  uint8_t *puStackY_1d0;
+  uint8_t * puStackY_1d0;
   uint32_t uStackY_1cc;
-  uint8_t *puStackY_1c8;
-  uint8_t *puStackY_1c4;
+  uint8_t * puStackY_1c8;
+  uint8_t * puStackY_1c4;
   LPCVOID lpBuffer;
   LPDWORD lpNumberOfBytesWritten;
   LPOVERLAPPED lpOverlapped;
@@ -68,7 +68,7 @@ void Unresolved_004A68FD(uint8_t *arg1)
         Unresolved_004A5500(acStackY_1e3 + sVal4,&globalData_0053b6b8,3);
       }
       Unresolved_004AA580();
-      puStackY_1c4 = (uint8_t *)0x4a69e8;
+      puStackY_1c4 = (uint8_t *)(uintptr_t)(int64_t)(0x4a69e8);
       Unresolved_004AA590();
       puStackY_1c8 = local_a4;
       puStackY_1c4 = &globalData_00534608;

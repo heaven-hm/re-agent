@@ -3,7 +3,7 @@
  *
  * Name      : Camera_SetFieldOfView
  * Module    : camera
- * Signature : void Camera_SetFieldOfView(float arg1)
+ * Signature : uint32_t Camera_SetFieldOfView(double arg1)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "camera.h"
 
-void Camera_SetFieldOfView(float arg1)
+uint32_t Camera_SetFieldOfView(double arg1)
 {
   float fVal1;
   float fVal2;
   float fVal3;
-  uint8_t *uPtr4;
-  float *fPtr5;
-  float *fPtr6;
-  uint8_t *uPtr7;
-  uint8_t *uPtr8;
+  uint8_t * uPtr4;
+  float * fPtr5;
+  float * fPtr6;
+  uint8_t * uPtr7;
+  uint8_t * uPtr8;
   int32_t iVal9;
   uint32_t uVal10;
-  float *fPtr11;
-  uint32_t *uPtr12;
-  uint8_t *uPtr13;
+  float * fPtr11;
+  uint32_t * uPtr12;
+  uint8_t * uPtr13;
   uint32_t uVal14;
-  float *fPtr15;
+  float * fPtr15;
   float inStack00000018;
   uint32_t inStack0000001c;
   float fStack00000020;
@@ -40,15 +40,15 @@ void Camera_SetFieldOfView(float arg1)
   float fStack0000003c;
   float inStack00000050;
   uint32_t inStack00000054;
-  float *inStack00000058;
+  float * inStack00000058;
   float inStack0000005c;
   float afStack_90 [7];
   float afStack_74 [7];
   float afStack_58 [7];
-  float *stackFPtr_3c;
+  float * stackFPtr_3c;
   float stackF_38;
-  float *local_24;
-  float *local_20;
+  float * local_24;
+  float * local_20;
   float local_1c [4];
   float local_c;
   float local_8;
@@ -179,7 +179,7 @@ void Camera_SetFieldOfView(float arg1)
           local_24 = local_24 + 1;
           fPtr5 = fPtr5 + 1;
         }
-        Camera_SetFieldOfView();
+        ((uint32_t (*)())Camera_SetFieldOfView)();
       }
     }
     if (uVal10 == 0) {
@@ -304,7 +304,7 @@ void Camera_SetFieldOfView(float arg1)
             uPtr12 = uPtr12 + 1;
             fPtr5 = fPtr5 + 1;
           }
-          Camera_SetFieldOfView();
+          ((uint32_t (*)())Camera_SetFieldOfView)();
         }
       }
       if (uVal10 == 0) {
@@ -423,7 +423,7 @@ void Camera_SetFieldOfView(float arg1)
               local_20 = local_20 + 1;
               fPtr5 = fPtr5 + 1;
             }
-            Camera_SetFieldOfView();
+            ((uint32_t (*)())Camera_SetFieldOfView)();
           }
         }
         if (uVal10 == 0) {
@@ -539,7 +539,7 @@ void Camera_SetFieldOfView(float arg1)
                 local_20 = local_20 + 1;
                 fPtr5 = fPtr5 + 1;
               }
-              Camera_SetFieldOfView();
+              ((uint32_t (*)())Camera_SetFieldOfView)();
             }
           }
           if (uVal10 == 0) {
@@ -655,7 +655,7 @@ void Camera_SetFieldOfView(float arg1)
                   uPtr12 = uPtr12 + 1;
                   fPtr5 = fPtr5 + 1;
                 }
-                Camera_SetFieldOfView();
+                ((uint32_t (*)())Camera_SetFieldOfView)();
               }
             }
             if (uVal10 == 0) {

@@ -3,7 +3,7 @@
  *
  * Name      : AmmoType_LoadAll
  * Module    : weapon
- * Signature : void AmmoType_LoadAll(void)
+ * Signature : uint32_t AmmoType_LoadAll(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void AmmoType_LoadAll(void)
+uint32_t AmmoType_LoadAll(void)
 {
   globalData_005c10e4 = 0;
   File_ScanDir(string_LOCAL_ammo_005408e0,AmmoType_Open,0);

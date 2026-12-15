@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_Use
  * Module    : proxmine
- * Signature : void ProxMine_Use(int32_t arg1,char *arg2)
+ * Signature : uint32_t ProxMine_Use(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "proxmine.h"
 
-void ProxMine_Use(int32_t arg1,char *arg2)
+uint32_t ProxMine_Use(int32_t arg1, char *arg2)
 {
-  float *fPtr1;
-  float *fPtr2;
-  float *fPtr3;
+  float * fPtr1;
+  float * fPtr2;
+  float * fPtr3;
   float fVal4;
   float fVal5;
   float fVal6;
@@ -33,9 +33,9 @@ void ProxMine_Use(int32_t arg1,char *arg2)
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint32_t *uPtr14;
-  uint32_t *uPtr15;
-  double *dPtr16;
+  uint32_t * uPtr14;
+  uint32_t * uPtr15;
+  double * dPtr16;
   float stackF_e8;
   int32_t stackI_e4;
   uint32_t stackU_e0;
@@ -58,7 +58,7 @@ void ProxMine_Use(int32_t arg1,char *arg2)
   uint8_t stackArr_28 [40];
 
   stackI_d4 = *(int32_t *)(arg1 + 0x128);
-  lStack_d0 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_d0), 4)) << 32) | ((uint64_t)(*(uint32_t *)(stackI_d4 + 0x6e4)) & 0xFFFFFFFFULL)));
+  lStack_d0 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_d0), 4)) << 32) | ((uint64_t)(*(uint32_t *)(uintptr_t)(int64_t)((stackI_d4 + 0x6e4))) & 0xFFFFFFFFULL)));
   if (*(uint32_t **)(arg2 + 4) != (uint32_t *)0x0) {
     uPtr14 = *(uint32_t **)(arg2 + 4);
     uPtr15 = (uint32_t *)(arg1 + 0x150);
@@ -89,7 +89,7 @@ void ProxMine_Use(int32_t arg1,char *arg2)
   for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
     *(uint32_t *)dPtr16 = *uPtr14;
     uPtr14 = uPtr14 + 1;
-    dPtr16 = (double *)((int32_t)dPtr16 + 4);
+    dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
   }
   stackD_40 = (double)(stackF_e8 + (float)stackD_58);
   stackI_e4 = arg1;

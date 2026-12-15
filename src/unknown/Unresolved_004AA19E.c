@@ -17,20 +17,20 @@
 
 uint32_t Unresolved_004AA19E(uint32_t arg1)
 {
-  BYTE *pBVar1;
-  uint8_t *bPtr2;
+  BYTE * pBVar1;
+  uint8_t * bPtr2;
   uint8_t bVal3;
   uint8_t bVal4;
   UINT CodePage;
-  UINT *pUVar5;
+  UINT * pUVar5;
   BOOL BVar6;
   uint32_t uVal7;
-  BYTE *pBVar8;
+  BYTE * pBVar8;
   int32_t iVal9;
-  uint8_t *bPtr10;
+  uint8_t * bPtr10;
   int32_t iVal11;
-  uint8_t *bPtr12;
-  uint32_t *uPtr13;
+  uint8_t * bPtr12;
+  uint32_t * uPtr13;
   _cpinfo local_1c;
   uint32_t local_8;
 

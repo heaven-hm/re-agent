@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Update
  * Module    : cutscene
- * Signature : void CutScene_Update(int32_t arg1)
+ * Signature : uint32_t CutScene_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "cutscene.h"
 
-void CutScene_Update(int32_t arg1)
+uint32_t CutScene_Update(int32_t arg1)
 {
   bool bVal1;
   float fVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  float *fPtr5;
+  float * fPtr5;
   int32_t iVal6;
   uint32_t uVal7;
   int32_t local_348;
   float local_344;
   float local_340;
   uint32_t local_33c;
-  int32_t *local_338;
-  int32_t *local_334;
-  int32_t *local_330;
-  int32_t *local_32c;
+  int32_t * local_338;
+  int32_t * local_334;
+  int32_t * local_330;
+  int32_t * local_32c;
   int64_t local_328;
   uint8_t local_320 [4];
   float local_31c [199];

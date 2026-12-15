@@ -3,7 +3,7 @@
  *
  * Name      : Camera_ApplyHandiCam
  * Module    : camera
- * Signature : void Camera_ApplyHandiCam(void)
+ * Signature : uint32_t Camera_ApplyHandiCam(void)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "camera.h"
 
-void Camera_ApplyHandiCam(void)
+uint32_t Camera_ApplyHandiCam(void)
 {
   uint16_t extraOutVar;
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
 
   Task_ClearGlobalFlags(0x8000000);

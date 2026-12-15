@@ -3,7 +3,7 @@
  *
  * Name      : Coll_DropPointsMat
  * Module    : physics
- * Signature : void Coll_DropPointsMat(int32_t arg1,int32_t arg2,uint32_t *arg3,int32_t arg4,double *arg5, uint32_t arg6,uint32_t arg7,uint32_t arg8)
+ * Signature : uint32_t Coll_DropPointsMat(int32_t arg1, int32_t arg2, uint32_t *arg3, int32_t arg4, double *arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,24 @@
  */
 #include "physics.h"
 
-void Coll_DropPointsMat(int32_t arg1,int32_t arg2,uint32_t *arg3,int32_t arg4,double *arg5, uint32_t arg6,uint32_t arg7,uint32_t arg8)
+uint32_t Coll_DropPointsMat(int32_t arg1, int32_t arg2, uint32_t *arg3, int32_t arg4, double *arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
 {
+  uint32_t _local_14;
   double dVal1;
   double dVal2;
-  double *dPtr3;
+  double * dPtr3;
   uint32_t uVal4;
   int32_t iVal5;
   int32_t iVal6;
   uint32_t uVal7;
-  double *dPtr8;
+  double * dPtr8;
   uint32_t uVal9;
-  uint32_t *uPtr10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr10;
+  uint32_t * uPtr11;
   uint32_t uVal12;
-  double *dPtr13;
+  double * dPtr13;
   double local_350 [60];
-  uint32_t *local_170;
+  uint32_t * local_170;
   uint32_t local_16c;
   uint32_t local_168;
   char local_164;
@@ -84,12 +85,12 @@ void Coll_DropPointsMat(int32_t arg1,int32_t arg2,uint32_t *arg3,int32_t arg4,do
     while( true ) {
       dVal1 = *dPtr8;
       dPtr8 = dPtr8 + 1;
-      uPtr11 = (uint32_t *)((int32_t)(dPtr3 + -2) + iVal6);
+      uPtr11 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)(dPtr3 + -2) + iVal6));
       dPtr13 = dPtr3 + -2;
       for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
         *(uint32_t *)dPtr13 = *uPtr11;
         uPtr11 = uPtr11 + 1;
-        dPtr13 = (double *)((int32_t)dPtr13 + 4);
+        dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
       }
       *dPtr3 = dVal1 + *dPtr3;
       *uPtr10 = 0;
@@ -106,14 +107,14 @@ void Coll_DropPointsMat(int32_t arg1,int32_t arg2,uint32_t *arg3,int32_t arg4,do
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *(uint32_t *)dPtr3 = *uPtr10;
     uPtr10 = uPtr10 + 1;
-    dPtr3 = (double *)((int32_t)dPtr3 + 4);
+    dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
   }
   uPtr10 = arg3;
   dPtr3 = &local_2c;
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *(uint32_t *)dPtr3 = *uPtr10;
     uPtr10 = uPtr10 + 1;
-    dPtr3 = (double *)((int32_t)dPtr3 + 4);
+    dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
   }
   if (arg4 < 1) {
     dVal1 = (double)((uint64_t)(((uint64_t)(stackU_30) << 32) | ((uint64_t)(local_34) & 0xFFFFFFFFULL)));
@@ -148,13 +149,13 @@ void Coll_DropPointsMat(int32_t arg1,int32_t arg2,uint32_t *arg3,int32_t arg4,do
       else {
         local_1c = *dPtr3;
       }
-      if (*(double *)(iVal5 + (int32_t)dPtr3) <= local_1c) {
-        if (*(double *)(iVal5 + (int32_t)dPtr3) < dVal1) {
-          dVal1 = *(double *)(iVal5 + (int32_t)dPtr3);
+      if (*(double *)(uintptr_t)(int64_t)((iVal5 + (int32_t)dPtr3)) <= local_1c) {
+        if (*(double *)(uintptr_t)(int64_t)((iVal5 + (int32_t)dPtr3)) < dVal1) {
+          dVal1 = *(double *)(uintptr_t)(int64_t)((iVal5 + (int32_t)dPtr3));
         }
       }
       else {
-        local_1c = *(double *)(iVal5 + (int32_t)dPtr3);
+        local_1c = *(double *)(uintptr_t)(int64_t)((iVal5 + (int32_t)dPtr3));
       }
       dPtr3 = dPtr3 + 3;
       iVal6 = iVal6 + -1;
@@ -168,15 +169,15 @@ void Coll_DropPointsMat(int32_t arg1,int32_t arg2,uint32_t *arg3,int32_t arg4,do
   local_3c = local_3c - 2.0;
   local_14 = (int32_t)(int64_t)ROUND(local_44);
   uVal12 = local_14 + *(int32_t *)(arg1 + 0xde0);
-  igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(local_3c);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_3c));
   stackU_30 = (int32_t)local_c + iVal6;
   local_14 = (int32_t)(int64_t)ROUND(dVal1 - 16387.0);
   _local_14 = ((uint64_t)(((uint64_t)(iVal6) << 32) | ((uint64_t)(local_14) & 0xFFFFFFFFULL)));
-  igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(local_2c);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_2c));
   uVal7 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde0);
-  igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(local_24);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_24));
   uVal9 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde4);
-  igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(local_1c);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_1c));
   uVal7 = (int32_t)local_c + iVal6 ^ stackU_30 | uVal9 ^ local_14 + *(int32_t *)(arg1 + 0xde4) |
           uVal7 ^ uVal12;
   iVal6 = 0x1f;
@@ -199,9 +200,9 @@ void Coll_DropPointsMat(int32_t arg1,int32_t arg2,uint32_t *arg3,int32_t arg4,do
     dPtr8 = arg5;
     arg5 = (double *)(arg3 + 4);
     do {
-      igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(*dPtr8);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(*dPtr8));
       if ((int32_t)local_c < 0) {
-        igi_subpiece32((const void *)&(local_c), 0) = -(int32_t)local_c;
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, -(int32_t)local_c);
       }
       iVal6 = (int32_t)local_c;
       local_c = (int64_t)ROUND(*dPtr8);
@@ -236,15 +237,15 @@ void Coll_DropPointsMat(int32_t arg1,int32_t arg2,uint32_t *arg3,int32_t arg4,do
           for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
             *(uint32_t *)dPtr13 = *uPtr10;
             uPtr10 = uPtr10 + 1;
-            dPtr13 = (double *)((int32_t)dPtr13 + 4);
+            dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
           }
           dPtr3[9] = dVal1;
-          *(uint32_t *)((int32_t)dPtr3 + 0x34) = local_8c;
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 0x34)) = local_8c;
           *(uint32_t *)(dPtr3 + 7) = local_88;
           *(uint32_t *)(dPtr3 + 4) = local_a0;
           *(uint32_t *)(dPtr3 + 8) = 1;
           *(uint32_t *)(dPtr3 + -3) = 0;
-          *(uint32_t *)((int32_t)dPtr3 + 0x24) = local_9c;
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 0x24)) = local_9c;
           *(uint32_t *)(dPtr3 + 5) = local_98;
         }
       }

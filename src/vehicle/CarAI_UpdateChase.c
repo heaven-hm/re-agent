@@ -18,8 +18,8 @@
 uint32_t CarAI_UpdateChase(int32_t arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
   char cVal4;
 
   iVal1 = *(int32_t *)(arg1 + 0x4c);

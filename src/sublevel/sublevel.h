@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void SubLevel_Close(void);
-void SubLevel_Create(int32_t arg1);
-void SubLevel_GetParams(uint32_t arg1,uint32_t *arg2);
-void SubLevel_Init(void);
-void SubLevel_Load(int32_t arg1);
-void SubLevel_Run(int32_t arg1);
+uint32_t SubLevel_Close();
+uint32_t SubLevel_Create();
+uint32_t SubLevel_GetParams();
+uint32_t SubLevel_Init();
+uint32_t SubLevel_Load();
+uint32_t SubLevel_Run();
 
 #ifdef __cplusplus
 }

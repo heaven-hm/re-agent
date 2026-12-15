@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Binocular_DrawOverlay
  * Module    : camera
- * Signature : void Camera_Binocular_DrawOverlay(int32_t arg1)
+ * Signature : uint32_t Camera_Binocular_DrawOverlay(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.182, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-void Camera_Binocular_DrawOverlay(int32_t arg1)
+uint32_t Camera_Binocular_DrawOverlay(int32_t arg1)
 {
   uint32_t uVal1;
   float fVal2;
@@ -25,11 +25,11 @@ void Camera_Binocular_DrawOverlay(int32_t arg1)
   char cVal6;
   int32_t iVal7;
   uint32_t uVal8;
-  uint32_t *uPtr9;
-  double *dPtr10;
-  float *fPtr11;
-  double *dPtr12;
-  float *fPtr13;
+  uint32_t * uPtr9;
+  double * dPtr10;
+  float * fPtr11;
+  double * dPtr12;
+  float * fPtr13;
   long double fVal14;
   double local_18c;
   double local_184;
@@ -82,7 +82,7 @@ void Camera_Binocular_DrawOverlay(int32_t arg1)
   double local_68;
   double local_60;
   double local_58;
-  float *local_24;
+  float * local_24;
   int32_t local_1c;
   int32_t local_18;
 
@@ -101,7 +101,7 @@ void Camera_Binocular_DrawOverlay(int32_t arg1)
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *(uint32_t *)dPtr10 = *uPtr9;
     uPtr9 = uPtr9 + 1;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
   }
   local_e8 = (double)fVal3;
   fVal4 = local_164 * fVal2;
@@ -122,15 +122,15 @@ void Camera_Binocular_DrawOverlay(int32_t arg1)
   dPtr12 = &local_d0;
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *(uint32_t *)dPtr12 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
   }
   local_8c = uVal1;
   dPtr10 = &local_108;
   fPtr11 = local_b8;
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *fPtr11 = *(float *)dPtr10;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     fPtr11 = fPtr11 + 1;
   }
   local_10c = (float)fVal14;
@@ -154,7 +154,7 @@ label_0048480e:
       uPtr9 = (uint32_t *)(arg1 + 0x20);
       for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
         *uPtr9 = *(uint32_t *)dPtr10;
-        dPtr10 = (double *)((int32_t)dPtr10 + 4);
+        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
         uPtr9 = uPtr9 + 1;
       }
       local_98 = local_134 * local_16c + local_130 * local_160 + local_12c * local_154;

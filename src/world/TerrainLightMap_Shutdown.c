@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Shutdown
  * Module    : world
- * Signature : void TerrainLightMap_Shutdown(void)
+ * Signature : uint32_t TerrainLightMap_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void TerrainLightMap_Shutdown(void)
+uint32_t TerrainLightMap_Shutdown(void)
 {
   uint16_t extraOutVar;
 

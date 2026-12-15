@@ -3,7 +3,7 @@
  *
  * Name      : Human_AvoidHumans
  * Module    : human
- * Signature : void Human_AvoidHumans(uint32_t arg1,double *arg2,double *arg3,float *arg4)
+ * Signature : uint32_t Human_AvoidHumans(uint32_t arg1, double *arg2, double *arg3, float *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void Human_AvoidHumans(uint32_t arg1,double *arg2,double *arg3,float *arg4)
+uint32_t Human_AvoidHumans(uint32_t arg1, double *arg2, double *arg3, float *arg4)
 {
   int32_t iVal1;
   double dVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   long double fVal4;
   long double fVal5;
-  int32_t *local_34;
+  int32_t * local_34;
   int32_t local_30;
   double local_20;
   double local_18;
@@ -54,9 +54,9 @@ void Human_AvoidHumans(uint32_t arg1,double *arg2,double *arg3,float *arg4)
             fVal5 = (long double)Vec3d_Length(&local_20);
             if ((long double)(double)fVal4 < fVal5) {
               *(uint32_t *)arg3 = *(uint32_t *)arg2;
-              *(uint32_t *)((int32_t)arg3 + 4) = *(uint32_t *)((int32_t)arg2 + 4);
+              *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 4));
               *(uint32_t *)(arg3 + 1) = *(uint32_t *)(arg2 + 1);
-              *(uint32_t *)((int32_t)arg3 + 0xc) = *(uint32_t *)((int32_t)arg2 + 0xc);
+              *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0xc));
             }
           }
         }

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_PreDelete
  * Module    : graph
- * Signature : void Graph_PreDelete(int32_t arg1)
+ * Signature : uint32_t Graph_PreDelete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "graph.h"
 
-void Graph_PreDelete(int32_t arg1)
+uint32_t Graph_PreDelete(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
 
   uPtr3 = (uint32_t *)*globalData_00a77248;
   uPtr2 = globalData_00a77248;

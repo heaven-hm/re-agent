@@ -3,7 +3,7 @@
  *
  * Name      : Sound_InvokeSetMode
  * Module    : sound
- * Signature : void Sound_InvokeSetMode(int32_t arg1)
+ * Signature : uint32_t Sound_InvokeSetMode(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "sound.h"
 
-void Sound_InvokeSetMode(int32_t arg1)
+uint32_t Sound_InvokeSetMode(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
+  int32_t * ptrVal5;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
 
   if (globalData_00a5ea65 != '\0') {
     Display_SetMode(&globalData_00a5e620);
@@ -55,7 +55,7 @@ void Sound_InvokeSetMode(int32_t arg1)
         (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])(uPtr7);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr7 != (uint32_t *)0x0);
   }
   iVal4 = 0;

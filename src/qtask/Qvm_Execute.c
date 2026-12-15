@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_Execute
  * Module    : qtask
- * Signature : void Qvm_Execute(int32_t *arg1)
+ * Signature : uint32_t Qvm_Execute(int32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void Qvm_Execute(int32_t *arg1)
+uint32_t Qvm_Execute(int32_t *arg1)
 {
   arg1[0xb] = 0;
   do {

@@ -3,7 +3,7 @@
  *
  * Name      : Explosion_Burst
  * Module    : fx
- * Signature : void Explosion_Burst(int32_t arg1)
+ * Signature : uint32_t Explosion_Burst(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "fx.h"
 
-void Explosion_Burst(int32_t arg1)
+uint32_t Explosion_Burst(int32_t arg1)
 {
   int64_t lVal1;
   float fVal2;
   uint16_t uVal3;
-  CodePointer *cPtr4;
+  CodePointer * cPtr4;
   float fVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  int32_t *ptrVal8;
+  int32_t * ptrVal8;
   int32_t iVal9;
   uint32_t uVal10;
   int32_t iVal11;
   int32_t iVal12;
-  uint32_t *uPtr13;
-  float *fPtr14;
-  uint32_t *uPtr15;
-  uint64_t *uPtr16;
-  float *fPtr17;
+  uint32_t * uPtr13;
+  float * fPtr14;
+  uint32_t * uPtr15;
+  uint64_t * uPtr16;
+  float * fPtr17;
   long double fVal18;
   float local_1a4;
   uint64_t local_1a0;
@@ -145,9 +145,9 @@ void Explosion_Burst(int32_t arg1)
         iVal9 = local_50;
         lVal1 = (int64_t)
                 ROUND((fVal18 + (long double)1.0) * (long double)*(int32_t *)(local_50 + 0xf8) * (long double)0.5);
-        igi_subpiece32((const void *)&(local_ac), 0) = (int32_t)lVal1;
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_ac))){(const void *)&(local_ac)}), 0, (int32_t)lVal1);
         iVal11 = (int32_t)local_ac;
-        igi_subpiece32((const void *)&(local_ac), 4) = (uint32_t)((uint64_t)lVal1 >> 0x20);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_ac))){(const void *)&(local_ac)}), 4, (uint32_t)((uint64_t)lVal1 >> 0x20));
         local_ac = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_ac), 4)) << 32) | ((uint64_t)(iVal7 + 1) & 0xFFFFFFFFULL)));
         uVal6 = Game_GetRandom();
         fVal18 = (long double)Random_Float(uVal6);

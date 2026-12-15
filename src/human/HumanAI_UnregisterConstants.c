@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_UnregisterConstants
  * Module    : human
- * Signature : void HumanAI_UnregisterConstants(void)
+ * Signature : uint32_t HumanAI_UnregisterConstants(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanAI_UnregisterConstants(void)
+uint32_t HumanAI_UnregisterConstants(void)
 {
-  uint8_t **uPtrPtr1;
+  uint8_t ** uPtrPtr1;
 
   Script_UnregisterSymbol(string_AIEVENT_CREATE_0053dd5c);
   Script_UnregisterSymbol(string_AIEVENT_DELETE_0053dd4c);
