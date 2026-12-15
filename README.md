@@ -1,15 +1,17 @@
+<div align="center">
+
 ![Project IGI Decomp](docs/banner.svg)
 
 # Project IGI Decomp
 
-Reconstructed C11 sources for the retail **Project I.G.I.** (2000) Windows executable.
-Every function recovered from the binary lives in its own file, named after what the
-function does, and filed under the game module it belongs to.
+**A reconstruction of the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000) executable as readable C11, one verified function at a time.**
 
-The tree is produced from static analysis of the shipped `IGI.EXE`, using Ghidra plus a
-verification pipeline that refuses to name a function unless the binary itself agrees.
-It is a reading aid for the original machine code: it is not the original source, and it
-is not a buildable game.
+</div>
+
+> [!IMPORTANT]
+> **You need your own copy of the game.** This repository contains no game assets, no original code, and no game binaries. To follow the addresses in this tree you need the US retail v1.0 `IGI.EXE` (see [Target](#target)).
+
+This project reconstructs the code of the US retail `IGI.EXE` in C11, function by function, and checks every recovered name against the binary itself. It is a **static reconstruction**: the C is decompiler output normalised for reading and compilation, not the original vendor source. It builds a readable, host-compilable record of the game's code. Making that code run on current systems needs a portable host layer (see [The goal](#the-goal)).
 
 | | |
 | --- | --- |
@@ -23,154 +25,67 @@ is not a buildable game.
 | Independently verified names | **4,804** (88.8% of named) |
 | Still unresolved | **327** (5.7%) |
 | Modules | **102** |
-| Reconstructed C | **304,297 lines** |
+| Reconstructed C | **305,402 lines** |
 
-No game assets, binaries, or data files are included. You need your own copy of the game
-to follow the addresses in this tree.
+## Where this work started
 
-**This project does not provide the original Win32 API.** The Windows/DirectX functions
-the game calls (`CreateFileA`, `DirectDrawCreateEx`, `GetTickCount`, …) live in Microsoft's
-libraries, not in `IGI.EXE`, so no decompilation of them exists here. Where the recovered
-code crosses that boundary, this project declares the import and replaces it with a
-portable host layer of its own, so the tree can be read and built on operating systems
-that have no Win32 API at all. That replacement is new code, not a copy of Microsoft's
-implementation. See [Platform boundary](#platform-boundary).
+The research behind this tree is my own work, started about **two months before** the later IGI decompilation and recompilation projects. The first records are in my earlier repository:
 
-## Contents
+- **Full research tree:** https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets
 
-- [Layout](#layout)
-- [Platform boundary](#platform-boundary)
-- [Which build this is](#which-build-this-is)
-- [How the reconstruction works](#how-the-reconstruction-works)
-- [Naming policy](#naming-policy)
-- [Reading a source file](#reading-a-source-file)
-- [Coverage by module](#coverage-by-module)
-- [Comparison with the EU v1.1 retail build](#comparison-with-the-eu-v11-retail-build)
-- [Reproducing the export](#reproducing-the-export)
-- [Status and limitations](#status-and-limitations)
-- [License](#license)
+That branch holds the per-address C exports, headers, evidence notes and catalogs from Binary Ninja and Ghidra, including the verified native list this reconstruction grew from. Everything in this repository comes from static analysis of the US retail `IGI.EXE`; no other decompilation or recompilation project is its source.
 
-## Layout
+## The goal
 
-```
-src/
-  igi.h                     fixed-width types and decompiler helper shims
-  win32.h                   declarations of the imported Windows/DirectX boundary
-  natives.h                 declaration of every recovered function
-  <module>/<module>.h       module header
-  <module>/<Function>.c     one recovered function per file
-symbols/
-  symbols.tsv               address, name, signature, module, evidence, alternate names
-docs/
-  TARGET.md                 binary identity and build comparison
-  ARCHITECTURE.md           how the reconstruction is organised
-  EVIDENCE.md               how each function was recovered and named
-  VERIFY.md                 how to check the tree against the binary
-  MODULES.md                every module with per-module counts
-  ROADMAP.md                what is still missing
-tools/
-  build_symbols.py          builds symbols/ from a function catalog
-  generate_sources.py       turns decompiler output into src/
-  verify_sources.py         consistency check for the whole tree
-  ghidra/                   headless Ghidra scripts used for the export
-```
+**The US retail game as readable C11 that builds and runs on any operating system.** The target is a platform-independent US version: macOS, Linux and Windows, built with a C11 compiler, with SDL and a portable runtime for the parts the game expects from Windows. No Win32 API code is copied or reimplemented inside the recovered functions. The Windows/DirectX calls stay declared as an import boundary, and SDL-based host code answers them at run time.
 
-## Platform boundary
+Two rules keep the work honest:
 
-The retail executable does not contain the Windows API. It imports it: the PE import
-table names `KERNEL32.dll`, `USER32.dll`, `GDI32.dll`, `DDRAW.dll`, `DINPUT.dll`,
-`DSOUND.dll`, `OLE32.dll` and `AVIFIL32.dll`, and each call in the recovered code is a
-jump through that table. Those libraries are Microsoft's, they are not part of this
-repository, and nothing here reimplements or redistributes them. The reconstruction only
-records the boundary:
+- **Names and methods from IGI-RE are used only when this binary agrees.** The EU v1.1 IGI-RE project ([neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) and its US address notes are a name and method reference. A name is adopted only when the call-graph check in `IGI.EXE` passes. No name is copied on address alone.
+- **The runtime approach follows igi-recomp.** [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) shows how to run IGI on macOS and other systems with SDL and portable shims. This project uses the same idea for its host layer, with its own C11 reconstruction as the game code.
 
-```c
-/* what the binary does: call through the import table */
-iVal1 = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
-```
+What is still open is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
-`src/win32.h` gives that boundary C declarations so the tree can be type-checked on a
-host without `windows.h`, which is all a reading aid needs. Making the game *run* is a
-different job: every one of those imported calls must be answered by new host code.
+## Status
 
-So a port replaces the API rather than recreating it. `platform/` is that replacement:
-a small host layer that answers the parts of the Win32, DirectDraw, DirectInput,
-DirectSound and AVIFile surface the recovered code actually calls, backed by portable
-facilities (the C library, POSIX, SDL2/OpenGL where a display is wanted). It is original
-code written for this project, GPL-2.0-or-later like the rest of the tree, and it
-deliberately does not copy Microsoft's implementation, headers, or binaries.
+- **Done:** all 5,724 recovered functions are normalised C11 and every file passes a host C11 syntax check (`tools/check_compile.sh`, 0 failed files, 0 errors).
+- **Done:** the catalog, evidence levels and call-graph verification are reproducible from the tools in `tools/`.
+- **In progress:** a portable host layer to make the tree build into a runnable program with SDL, and the remaining data and ABI work a native run needs. The tree is not yet a playable game. See [Status and limitations](#status-and-limitations).
 
-The layer is built up boundary by boundary, and the table records where each group lands:
+## What is in this repository
 
-| Imported group | Replaced in |
-| --- | --- |
-| File, memory, time, module calls in `KERNEL32.dll` | `platform/kernel32.c` |
-| Window, message and input calls in `USER32.dll` | `platform/user32.c` |
-| Surface and palette calls in `GDI32.dll` | `platform/gdi32.c` |
-| DirectDraw 7 and the Direct3D 7 device | `platform/ddraw.c`, `platform/d3d7.c` |
-| DirectInput, DirectSound, AVIFile | `platform/dinput.c`, `platform/dsound.c`, `platform/avifile.c` |
-
-Today `src/win32.h` declares the boundary and the unused imports are reported by name
-rather than failing silently, so a run says exactly which one is still missing. The host
-implementations are added as the port progresses; an import with no host code refuses the
-call and logs the name, the arguments and the caller address.
-
-## Which build this is
-
-The executable is the **US retail v1.0** release:
-
-- `LANGUAGE/USA/README.TXT` reports `Version 1.0 / 02/11/2000`.
-- `LANGUAGE/USA/menusystem.res` contains the menu entry `Play I'm Going In`, the US
-  wording. The EU build ships `Play Project IGI` instead.
-- The image links on 2000-11-23, two days before the EU v1.1 build date.
-
-Over 95% of the code addresses in this tree coincide with the other retail build that
-circulates (EU v1.1), which is why a shared symbol vocabulary is possible at all. Where
-the two builds differ in layout, the US image is the only authority used here; see
-[Comparison with the EU v1.1 retail build](#comparison-with-the-eu-v11-retail-build).
+- [`symbols/symbols.tsv`](symbols/symbols.tsv) — the address/name/evidence catalog for every recovered function.
+- [`src/`](src/) — one C file per function, grouped into 102 modules, plus `igi.h`, `win32.h`, `globals.h` and `natives.h`.
+- [`docs/`](docs/) — target identity, architecture, evidence, modules, verification and roadmap.
+- [`tools/`](tools/) — catalog builder, source generator, global generator, host compile check and Ghidra scripts.
+- [`assets/`](assets/) in the earlier research branch — per-address exports and evidence notes.
 
 ## How the reconstruction works
 
-1. **Recover the functions.** Ghidra 12.2 analyses `IGI.EXE` and decompiles every
-   function, including code that is only reachable through pointer tables. Functions the
-   automatic analysis misses are created at the addresses recorded in this project's
-   function catalog, then decompiled.
-
-2. **Recover the names from the binary.** The game registers its script commands through
-   a table of `(name, function pointer)` pairs at `0x004B8890`. Reading that table yields
-   120 names that the binary itself states, attached to the exact function they call.
-
-3. **Resolve the remaining names by address.** Functions whose catalog name is still a
-   placeholder (`FUN_00401000`, `unknown_1234`, or a name reused by several addresses)
-   are looked up by exact address in an external symbol table for the other retail build.
-
-4. **Verify the name against the code.** A candidate name is only adopted when the
-   function's call graph in *this* binary matches the call graph the candidate implies:
-   the Jaccard similarity of the two callee address sets must be at least 0.80. Names
-   that fail, or that have no callee evidence, are recorded with a weaker evidence level
-   instead of being asserted.
-
-5. **Normalise the code.** Ghidra's placeholder types become C11 fixed-width types,
-   `CONCAT44`/`SUB84` pseudocode becomes helper calls, and every generated identifier is
-   expanded into a descriptive name. Each file keeps a header with the address, evidence,
-   and naming origin of that function.
+1. **Recover the functions.** Ghidra 12.2 analyses `IGI.EXE` and decompiles every function, including code reached only through pointer tables. Functions mode analysis misses are created at the addresses in the catalog and decompiled.
+2. **Recover the names from the binary.** The script registrar table at `0x004B8890` gives 120 `(name, function pointer)` pairs that the binary itself states.
+3. **Resolve the remaining names by address.** A placeholder name is looked up in the reference symbol vocabulary for the other retail build.
+4. **Verify the name against the code.** A candidate is adopted only when the callee address sets in this binary and the candidate agree with Jaccard similarity at least 0.80. Names that fail or lack callee evidence keep a weaker evidence level.
+5. **Normalise the code.** Ghidra placeholder types become C11 fixed-width types, byte-helper pseudocode becomes inline helper calls, and identifiers are expanded to short readable names. Each file keeps a provenance header.
 
 ## Naming policy
 
 | Evidence | Count | Meaning |
 | --- | ---: | --- |
 | `callgraph` | 4,458 | Name confirmed by call-graph agreement ≥ 0.80 |
-| `registrar` | 120 | Name read directly from the binary's own script registrar |
+| `registrar` | 120 | Name read from the binary's own script registrar |
 | `name-agrees` | 226 | Name agrees with the address-matched reference symbol |
 | `catalog-only` | 252 | Project name kept, no independent confirmation |
 | `callgraph-weak` | 317 | Candidate name adopted with agreement < 0.80 |
 | `address-only` | 33 | Placeholder replaced by address match alone |
-| `none` | 327 | No name found; file is `Unresolved_<address>` |
+| `crt-export-only` | 1 | Runtime export, named from the export table |
+| `none` | 327 | No name found; file is `unknown/Unresolved_<address>.c` |
 
-Names are never invented. When the evidence does not support a name, the file keeps an
-address-derived name and is counted as unresolved.
+Names are never invented. When the evidence does not support a name, the file keeps an address-derived name and is counted as unresolved. Names and methods shared with the EU IGI-RE vocabulary count as verified only after the gate above passes on this US binary.
 
 ## Reading a source file
+
+Every file has the same shape: provenance header, module header, function body.
 
 ```c
 /*
@@ -204,38 +119,78 @@ uint32_t Game_Start(void)
 }
 ```
 
-Every file follows the same shape: provenance header, module header, decompiled body.
-Identifiers carry the type and role Ghidra inferred in short form (`iVal1`, `uPtr2`,
-`local_50`). Globals keep their address (`globalData_00543ea0`) so they can be
-checked against the binary.
+Globals keep their retail address in the name (`globalData_0053...`, `globalPointer_...`) so they can be checked against the binary.
 
 ## Coverage by module
 
-The tree is split into 102 modules derived from the resolved function names. Largest:
+The tree is split into 102 modules. Largest by file count:
 
 | Module | Files | Verified names | Lines |
 | --- | ---: | ---: | ---: |
-| `human` | 666 | 526 | 35,913 |
-| `menu` | 505 | 439 | 23,421 |
-| `core` | 370 | 337 | 14,905 |
-| `misc` | 333 | 298 | 18,974 |
-| `unknown` | 321 | 0 | 14,644 |
-| `anim` | 262 | 230 | 18,916 |
-| `fx` | 253 | 238 | 16,072 |
+| `human` | 666 | 526 | 35,911 |
+| `menu` | 505 | 439 | 23,422 |
+| `core` | 370 | 337 | 14,907 |
+| `misc` | 334 | 298 | 19,000 |
+| `unknown` | 322 | 5 | 14,692 |
+| `anim` | 262 | 230 | 18,920 |
+| `fx` | 253 | 238 | 16,065 |
 | `script` | 247 | 235 | 11,424 |
-| `render` | 246 | 234 | 13,071 |
-| `ai` | 244 | 223 | 12,183 |
+| `render` | 246 | 234 | 13,063 |
+| `ai` | 244 | 223 | 12,185 |
 
-The full table, including per-module unresolved counts, is in
-[docs/MODULES.md](docs/MODULES.md).
+The full table is in [docs/MODULES.md](docs/MODULES.md).
+
+## Layout
+
+```
+src/
+  igi.h                     fixed-width types and decompiler helper shims
+  win32.h                   declarations of the imported Windows/DirectX boundary
+  globals.h                 generated declarations for referenced data symbols
+  natives.h                 declaration of every recovered function
+  <module>/<module>.h       module header
+  <module>/<Function>.c     one recovered function per file
+symbols/
+  symbols.tsv               address, name, signature, module, evidence, origin
+docs/
+  TARGET.md                 binary identity and build comparison
+  ARCHITECTURE.md           how the reconstruction is organised
+  EVIDENCE.md               how each function was recovered and named
+  VERIFY.md                 how to check the tree against the binary
+  MODULES.md                every module with per-module counts
+  ROADMAP.md                what is still missing
+tools/
+  build_symbols.py          builds symbols/ from a function catalog
+  generate_sources.py       turns decompiler output into src/
+  gen_globals.py            emits globals.h from how the code uses each symbol
+  verify_sources.py         consistency check for the whole tree
+  check_compile.sh          C11 host syntax check for every source file
+  ghidra/                   headless Ghidra scripts used for the export
+```
+
+A portable host layer (for SDL, the Win32/DirectDraw/DirectInput/DirectSound/AVIFile boundary and the runtime entry) is the next stage. It is not in the tree yet.
+
+## Platform boundary
+
+The retail executable does not contain the Windows API. It imports it: `KERNEL32.dll`, `USER32.dll`, `GDI32.dll`, `DDRAW.dll`, `DINPUT.dll`, `DSOUND.dll`, `OLE32.dll`, `AVIFIL32.dll` and `WINMM.dll`. Each call in the recovered code is a jump through that table. Those libraries are Microsoft's; nothing here copies or redistributes them.
+
+`src/win32.h` gives that boundary C declarations so the tree type-checks on a host without `windows.h`. That is all it does: it declares the boundary, it does not implement it.
+
+The planned `platform/` layer replaces the boundary with new code backed by the C library, POSIX and SDL, following the design of igi-recomp. The layer is written as the portable runtime progresses. An import with no host code will refuse the call and log its name, arguments and caller address instead of returning an undefined result.
+
+## Which build this is
+
+The executable is the **US retail v1.0** release:
+
+- `LANGUAGE/USA/README.TXT` reports `Version 1.0 / 02/11/2000`.
+- `LANGUAGE/USA/menusystem.res` contains the menu entry `Play I'm Going In`, the US wording. The EU build ships `Play Project IGI`.
+- The image links on 2000-11-23, two days before the EU v1.1 build date.
+
+Over 95% of the code addresses coincide with the EU v1.1 build, which is why a shared name vocabulary is possible. The US image is the only authority used here; see [Comparison with the EU v1.1 retail build](#comparison-with-the-eu-v11-retail-build).
 
 ## Comparison with the EU v1.1 retail build
 
-A second retail build (EU v1.1, dated 24/11/2000, SHA-256
-`ae93669a027d30b5f3f6c311594d9676acd72788dd7283b359f328265f6c3289`) is close enough
-that its published symbol vocabulary is useful, but it is a different binary. It is used
-here only as an address-indexed name reference, and every adopted name has to pass the
-call-graph check described above.
+A second retail build (EU v1.1, dated 24/11/2000, SHA-256 `ae93669a027d30b5f3f6c311594d9676acd72788dd7283b359f328265f6c3289`) is close enough that its published symbol vocabulary is useful. It is used only as an address-indexed name reference, and every adopted name has to pass the call-graph check.
 
 | Property | This tree (US v1.0) | EU v1.1 |
 | --- | --- | --- |
@@ -247,8 +202,26 @@ call-graph check described above.
 | Identical names at shared addresses | 5,129 | 5,129 |
 | Script registrar pairs | 120, 116 names agree | 120 |
 
-The 116/120 registrar agreement is the strongest single signal that the address layout of
-the two builds is compatible.
+## Building and checking
+
+The tree needs only a C11 compiler and Python 3 for the checks.
+
+```sh
+# Host C11 syntax check for every recovered function.
+tools/check_compile.sh
+
+# Catalog and tree consistency.
+python3 tools/verify_sources.py
+```
+
+CMake 3.20 or later exposes the same consistency check:
+
+```sh
+cmake -S . -B build
+cmake --build build --target check
+```
+
+The tree is not yet linked into a game executable; that is the platform-layer work in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Reproducing the export
 
@@ -276,25 +249,29 @@ The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
 
 ## Status and limitations
 
-- **327 functions are unnamed.** They are filed as `unknown/Unresolved_<address>.c` and
-  keep their full decompiled body so they can still be studied.
-- **602 names carry weaker evidence.** They are marked in `symbols/symbols.tsv`, so a
-  reader can tell an asserted name from a plausible one.
-- **Types are approximate.** Ghidra infers types from use. Structures are still byte
-  offsets, and x87 80-bit arithmetic appears as `long double` with helper calls.
-- **The code is not a build.** There is no linker script, no data section layout, and no
-  attempt to match the original ABI. Treat it as annotated disassembly in C form.
-- **No Win32 API is included, and none is reimplemented faithfully.** The imports are
-  Microsoft's. The host layer replaces them well enough to start the code and to exercise
-  it headlessly; it is not a compatible reimplementation of Windows and is not intended
-  as one.
-- **Only static evidence is used.** No runtime trace is required to reproduce anything in
-  this tree; `docs/VERIFY.md` explains how to re-derive every number.
+- **327 functions are unnamed.** They are filed as `unknown/Unresolved_<address>.c` and keep their full body so they can still be studied.
+- **602 names carry weaker evidence.** They are marked in `symbols/symbols.tsv`, so a reader can tell an asserted name from a plausible one.
+- **Types are approximate.** Ghidra infers types from use. Structures are still byte offsets, and x87 80-bit arithmetic appears as `long double` with helper calls.
+- **The tree is not a game yet.** It compiles for syntax on a host C11 compiler, but it has no data-segment initialisers, linker layout, entry point or host layer. Running it natively also needs the 32-bit pointer assumptions checked on 64-bit hosts.
+- **No Win32 API is included.** The imports are Microsoft's. The host layer is new portable code and is not a compatible reimplementation of Windows.
+- **Only static evidence is used.** Runtime parity has not been captured. Runtime verification is reported separately and stays unverified until there is a controlled capture from the same `IGI.EXE`.
+
+## Legal
+
+- **No game assets.** This repository holds reconstructed source, tools and documentation. It contains no models, textures, sounds, levels, scripts, movies or machine code from the game.
+- **Your own copy.** To check or run anything you need the game from your own copy. The project does not provide or point to game files.
+- **Not affiliated.** This is a fan project. It is not affiliated with, endorsed by or sponsored by Innerloop Studios, Eidos Interactive or any current owner of the game. Project I.G.I. and related names are trademarks of their respective owners.
+
+## Thanks
+
+- The IGI-RE project ([slickdaddyy/IGI-RE](https://github.com/slickdaddyy/IGI-RE), [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) for the reference name vocabulary and methods, used only where this binary verifies them.
+- HenryKun55's [igi-recomp](https://github.com/HenryKun55/igi-recomp) for showing how to run IGI on macOS and other systems with SDL and portable shims.
+- The Ghidra, Binary Ninja, SDL and C11 compiler projects this work stands on.
 
 ## License
 
-GPL-2.0-or-later. See [LICENSE](LICENSE).
+GPL-2.0-or-later. See [LICENSE](LICENSE). The license covers this project's own source and tools; it grants no right in the game.
 
-Project I.G.I. is a trademark of its respective owners. This project is an independent
-reverse-engineering effort, is not affiliated with or endorsed by the game's publishers,
-and ships no game content.
+## AI disclosure
+
+AI coding tools were used in developing, debugging and testing this project. The evidence and confidence policy is in [docs/EVIDENCE.md](docs/EVIDENCE.md): the binary decides names and structure, and every runtime claim stays unverified until it is captured.

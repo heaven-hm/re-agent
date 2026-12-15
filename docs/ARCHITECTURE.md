@@ -58,11 +58,13 @@ tree type-checks on a host without `windows.h`; it declares the boundary, it doe
 implement it.
 
 On Windows the header includes `<windows.h>` and the real libraries answer the calls.
-Everywhere else the import has to be answered by this project, and that is the job of
-`platform/`: a host layer that supplies the used part of KERNEL32, USER32, GDI32,
-DirectDraw, Direct3D 7, DirectInput, DirectSound and AVIFile from portable code. No
-Microsoft implementation, header or binary is copied or redistributed; the layer is new
-code that stands in for the API so the recovered code can be started and exercised.
+Everywhere else the import has to be answered by this project. The planned `platform/`
+layer is a host layer that supplies the used part of KERNEL32, USER32, GDI32, DirectDraw,
+Direct3D 7, DirectInput, DirectSound and AVIFile from portable code backed by the C
+library and SDL. No Microsoft implementation, header or binary is copied or redistributed;
+the layer is new code that stands in for the API so the recovered code can be started and
+exercised. The layer follows the design of igi-recomp and is written as the portable
+runtime progresses; it is not in the tree yet.
 
 An import the layer has not implemented yet refuses the call and reports its name
 instead of continuing with an undefined result, so a run names the next boundary to fill.
@@ -82,7 +84,7 @@ are mapped to C11 fixed-width types:
 | `uint` | `uint32_t` | |
 | `ushort` | `uint16_t` | |
 | `byte` | `uint8_t` | |
-| `code` | `CodePointer` | `void (*)(void)` |
+| `code` | `CodePointer` | `uint32_t (*)()` |
 | `float10` | `long double` | x87 80-bit value |
 | `undefined3`, `undefined5`, `undefined6` | `uint32_t`, `uint64_t`, `uint64_t` | Odd-sized placeholders widened to a fixed-width type |
 

@@ -58,8 +58,27 @@ Static analysis cannot resolve indirect calls. A harness that hooks the recovere
 records arguments, and compares them against the reconstructed signature would turn
 `address-only` entries into confirmed names and expose any signature that is wrong.
 
+## 7. Portable host layer and runtime
+
+Make the tree build into a program that runs on macOS, Linux and Windows with a C11
+compiler, SDL and a portable runtime, as igi-recomp does:
+
+1. **Declare the import boundary completely.** `src/win32.h` currently covers the types;
+   about 120 imported names still need declarations so the files compile, not only
+   syntax-check.
+2. **Write `platform/`.** Answer the used part of KERNEL32, USER32, GDI32, DirectDraw,
+   Direct3D 7, DirectInput, DirectSound, AVIFile and WINMM with new code on top of the C
+   library and SDL. Do not copy Win32 code. Log any import that is still missing.
+3. **Define and load the data segment.** Turn `src/globals.h` into real storage and load
+   the initial values from the user's own `IGI.EXE`.
+4. **Check the 32-bit assumptions.** The recovered code stores pointers in 32-bit fields;
+   a 64-bit host needs those sites fixed or a guarded model so pointers do not truncate.
+5. **Add the entry point and run.** Start the game, exercise it against the original, and
+   keep every runtime claim tracked until it is captured.
+
+Names and methods from IGI-RE may help with this work, but only when this US binary
+verifies them.
+
 ## Not planned
 
-- Building a runnable game from this tree. It has no data layout, no linker script, and no
-  ABI guarantees.
 - Redistributing game assets. None are included and none will be.
