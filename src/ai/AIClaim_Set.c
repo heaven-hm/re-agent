@@ -3,7 +3,7 @@
  *
  * Name      : AIClaim_Set
  * Module    : ai
- * Signature : int32_t * AIClaim_Set(int32_t arg1, int32_t arg2)
+ * Signature : int32_t * AIClaim_Set(int32_t task, int32_t claim)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "ai.h"
 
-int32_t * AIClaim_Set(int32_t arg1, int32_t arg2)
+int32_t * AIClaim_Set(int32_t task, int32_t claim)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
   int32_t * ptrVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
   ptrVal2 = globalData_0057d758;
-  if (arg2 == '\0') {
-    uPtr1 = (uint32_t *)*globalData_005bda28;
-    uPtr4 = globalData_005bda28;
-    if ((uint32_t *)*globalData_005bda28 != (uint32_t *)0x0) {
-      while (uPtr3 = uPtr1, uPtr4[2] != arg1) {
-        uPtr1 = (uint32_t *)*uPtr3;
-        uPtr4 = uPtr3;
-        if (uPtr1 == (uint32_t *)0x0) {
+  if (claim == '\0') {
+    uintPtr1 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda28));
+    uintPtr4 = globalData_005bda28;
+    if ((uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda28)) != (uint32_t *)0x0) {
+      while (uintPtr3 = uintPtr1, uintPtr4[2] != task) {
+        uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr3)));
+        uintPtr4 = uintPtr3;
+        if (uintPtr1 == (uint32_t *)0x0) {
           return (int32_t *)0x0;
         }
       }
-      List_Remove(uPtr4);
-      uPtr4[1] = 0;
-      *uPtr4 = 0;
-      List_AddTail(&globalData_0057d758,uPtr4);
+      List_Remove(uintPtr4);
+      uintPtr4[1] = 0;
+      *uintPtr4 = 0;
+      List_AddTail(&globalData_0057d758,uintPtr4);
     }
   }
-  else if (*globalData_0057d758 != 0) {
+  else if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_0057d758)) != 0) {
     List_Remove(globalData_0057d758);
     ptrVal2[1] = 0;
     *ptrVal2 = 0;
     List_AddTail(&globalData_005bda28,ptrVal2);
-    ptrVal2[2] = arg1;
+    ptrVal2[2] = task;
     return ptrVal2;
   }
   return (int32_t *)0x0;

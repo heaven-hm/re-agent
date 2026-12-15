@@ -3,7 +3,7 @@
  *
  * Name      : Movie_WinProcCB
  * Module    : movie
- * Signature : uint32_t Movie_WinProcCB(uint32_t arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Movie_WinProcCB(uint32_t param1, int32_t param2, uint32_t param3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "movie.h"
 
-uint32_t Movie_WinProcCB(uint32_t arg1, int32_t arg2, uint32_t arg3)
+uint32_t Movie_WinProcCB(uint32_t param1, int32_t param2, uint32_t param3)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  if (arg2 == 6) {
-    if (((int16_t)arg3 == 0) || (arg3 >> 0x10 != 0)) {
+  if (param2 == 6) {
+    if (((int16_t)param3 == 0) || (param3 >> 0x10 != 0)) {
       if (globalData_005c8e40 == 0) {
         globalData_005c8e40 = Timer_GetMs();
         return 1;
@@ -29,10 +29,10 @@ uint32_t Movie_WinProcCB(uint32_t arg1, int32_t arg2, uint32_t arg3)
     else if (globalData_005c8e40 == 0) {
       return 1;
     }
-    iVal1 = Timer_GetMs();
-    iVal1 = iVal1 - globalData_005c8e40;
+    intValue1 = Timer_GetMs();
+    intValue1 = intValue1 - globalData_005c8e40;
     globalData_005c8e40 = 0;
-    globalData_005c8e50 = globalData_005c8e50 + iVal1;
+    globalData_005c8e50 = globalData_005c8e50 + intValue1;
   }
   return 1;
 }

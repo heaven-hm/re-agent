@@ -18,5 +18,5 @@
 uint32_t ComputerLog_Delete(void)
 {
   globalData_005bdd68 = 0;
-  return;
+  return 0;
 }

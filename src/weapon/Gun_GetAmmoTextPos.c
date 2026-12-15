@@ -3,9 +3,9 @@
  *
  * Name      : Gun_GetAmmoTextPos
  * Module    : weapon
- * Signature : uint32_t Gun_GetAmmoTextPos(float *arg1, float *arg2, int32_t arg3, int32_t arg4)
+ * Signature : uint32_t Gun_GetAmmoTextPos(float * coordX, float * coordY, int32_t group, int32_t hud)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,50 +15,50 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_GetAmmoTextPos(float *arg1, float *arg2, int32_t arg3, int32_t arg4)
+uint32_t Gun_GetAmmoTextPos(float * coordX, float * coordY, int32_t group, int32_t hud)
 {
   int32_t * ptrVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  uint32_t uVal8;
-  uint8_t stackArr_10 [16];
+  uint32_t * uintPtr2;
+  int32_t intValue3;
+  int32_t mode;
+  int32_t mode2;
+  uint32_t event;
+  int32_t find;
+  uint32_t uintValue8;
+  uint8_t stackBytes_10 [16];
 
-  iVal7 = arg3;
-  uVal8 = 0;
-  ptrVal1 = *(int32_t **)(arg3 + 0x128);
-  uPtr2 = *(uint32_t **)(arg3 + 300);
-  arg3 = 0;
-  iVal4 = Display_GetMode();
-  iVal4 = *(int32_t *)(iVal4 + 4);
-  iVal5 = Display_GetMode();
-  iVal5 = *(int32_t *)(iVal5 + 8);
-  iVal7 = *(int32_t *)(iVal7 + 0x14);
-  uVal6 = AmmoList_GetEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal7 + 0x1c)] !=
+  find = group;
+  uintValue8 = 0;
+  ptrVal1 = *(int32_t **)(group + 0x128);
+  uintPtr2 = *(uint32_t **)(group + 300);
+  group = 0;
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode();
+  mode2 = *(int32_t *)(mode2 + 8);
+  find = *(int32_t *)(find + 0x14);
+  event = AmmoList_GetEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal7 + 0x1c)])
-              (iVal7,&arg3);
+    (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)])
+              (find,&group);
   }
-  iVal7 = AmmoList_Find(arg3,*uPtr2);
-  if (iVal7 != 0) {
-    uVal8 = *(uint32_t *)(iVal7 + 4);
+  find = AmmoList_Find(group,*uintPtr2);
+  if (find != 0) {
+    uintValue8 = *(uint32_t *)(find + 4);
   }
-  Game_DataSymbolLoad(stackArr_10,&globalData_00540464,uVal8);
-  iVal3 = arg4;
-  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((arg4 + 0x4e0)),stackArr_10);
-  iVal7 = iVal3 + 0x14c;
+  Game_DataSymbolLoad(stackBytes_10,&globalData_00540464,uintValue8);
+  intValue3 = hud;
+  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0)),stackBytes_10);
+  find = intValue3 + 0x14c;
   if (*ptrVal1 != 0xc) {
-    iVal7 = iVal3 + 0xec;
+    find = intValue3 + 0xec;
   }
-  *arg1 = ((float)iVal4 * 0.984375 - 4.0) - 8.0;
-  *arg2 = (float)iVal5 * 0.8958333 + 4.0;
-  arg4 = Sprite_Width(iVal7);
-  *arg1 = *arg1 - (float)arg4;
-  iVal4 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal3 + 0x4e0)));
-  *arg1 = *arg1 - (float)iVal4;
-  return;
+  *coordX = ((float)mode * 0.984375 - 4.0) - 8.0;
+  *coordY = (float)mode2 * 0.8958333 + 4.0;
+  hud = Sprite_Width(find);
+  *coordX = *coordX - (float)hud;
+  mode = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((intValue3 + 0x4e0)));
+  *coordX = *coordX - (float)mode;
+  return 0;
 }

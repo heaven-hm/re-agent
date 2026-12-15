@@ -18,5 +18,5 @@
 uint32_t EditorRigidObj_Close(void)
 {
   TaskType_Free(globalData_0054e634);
-  return;
+  return 0;
 }

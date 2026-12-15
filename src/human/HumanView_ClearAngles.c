@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_ClearAngles
  * Module    : human
- * Signature : uint32_t HumanView_ClearAngles(int32_t arg1)
+ * Signature : uint32_t HumanView_ClearAngles(int32_t vector)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-uint32_t HumanView_ClearAngles(int32_t arg1)
+uint32_t HumanView_ClearAngles(int32_t vector)
 {
-  *(uint32_t *)(arg1 + 0x120) = 0;
-  *(uint32_t *)(arg1 + 0x124) = 0;
-  *(uint32_t *)(arg1 + 0x128) = 0;
-  *(uint32_t *)(arg1 + 300) = 0;
-  *(uint32_t *)(arg1 + 0x130) = 0;
-  *(uint32_t *)(arg1 + 0x134) = 0;
-  return;
+  *(uint32_t *)(vector + 0x120) = 0;
+  *(uint32_t *)(vector + 0x124) = 0;
+  *(uint32_t *)(vector + 0x128) = 0;
+  *(uint32_t *)(vector + 300) = 0;
+  *(uint32_t *)(vector + 0x130) = 0;
+  *(uint32_t *)(vector + 0x134) = 0;
+  return 0;
 }

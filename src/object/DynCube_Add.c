@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Add
  * Module    : object
- * Signature : uint32_t DynCube_Add(int32_t arg1, int32_t arg2, double *arg3, double arg4, uint32_t arg5)
+ * Signature : uint32_t DynCube_Add(int32_t task, int32_t object, double * position, double radius, uint32_t category)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "object.h"
 
-uint32_t DynCube_Add(int32_t arg1, int32_t arg2, double *arg3, double arg4, uint32_t arg5)
+uint32_t DynCube_Add(int32_t task, int32_t object, double * position, double radius, uint32_t category)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int16_t * sPtr6;
-  int32_t iVal7;
-  int32_t local_14;
+  int32_t tree;
+  uint32_t root;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  int16_t * shortPtr6;
+  int32_t intValue7;
+  int32_t localVar_14;
 
-  iVal1 = DynCube_GetTree(arg5,*(uint16_t *)(arg2 + 0x1c));
-  uVal2 = DynCube_GetRoot(arg1,iVal1);
-  local_14 = (int32_t)(int64_t)ROUND(*arg3);
-  iVal7 = local_14 + *(int32_t *)(arg1 + 0xde0);
-  local_14 = (int32_t)(int64_t)ROUND(arg3[1]);
-  iVal4 = local_14 + *(int32_t *)(arg1 + 0xde4);
-  local_14 = (int32_t)(int64_t)ROUND(arg3[2]);
-  iVal5 = local_14 + *(int32_t *)(arg1 + 0xde8);
-  local_14 = (int32_t)(int64_t)ROUND(arg4);
-  uVal3 = DynCube_CellSize(iVal7 - local_14,iVal4 - local_14,iVal5 - local_14,local_14 + iVal7,
-                           local_14 + iVal4,iVal5 + local_14);
-  *(uint32_t *)(arg2 + 0x20) = *(uint32_t *)arg3;
-  *(uint32_t *)(arg2 + 0x24) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
-  *(uint32_t *)(arg2 + 0x28) = *(uint32_t *)(arg3 + 1);
-  *(uint32_t *)(arg2 + 0x2c) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
-  *(uint32_t *)(arg2 + 0x30) = *(uint32_t *)(arg3 + 2);
-  *(uint32_t *)(arg2 + 0x34) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
-  *(float *)(arg2 + 0x44) = arg4;
-  *(uint16_t *)(arg2 + 0x5c) = (&globalData_00af5f08)[(uint32_t)*(uint16_t *)(arg2 + 0x1c) * 0x18];
-  *(uint32_t *)(arg2 + 0x60) = 0;
-  DynCube_Insert(arg1,uVal2,arg2,uVal3,iVal7,iVal4,iVal5);
-  iVal4 = 0;
-  iVal5 = 0xfe;
-  sPtr6 = (int16_t *)(arg1 + 0x118 + iVal1 * 0x1fc);
+  tree = DynCube_GetTree(category,*(uint16_t *)(object + 0x1c));
+  root = DynCube_GetRoot(task,tree);
+  localVar_14 = (int32_t)(int64_t)ROUND(*position);
+  intValue7 = localVar_14 + *(int32_t *)(task + 0xde0);
+  localVar_14 = (int32_t)(int64_t)ROUND(position[1]);
+  intValue4 = localVar_14 + *(int32_t *)(task + 0xde4);
+  localVar_14 = (int32_t)(int64_t)ROUND(position[2]);
+  intValue5 = localVar_14 + *(int32_t *)(task + 0xde8);
+  localVar_14 = (int32_t)(int64_t)ROUND(radius);
+  uintValue3 = DynCube_CellSize(intValue7 - localVar_14,intValue4 - localVar_14,intValue5 - localVar_14,localVar_14 + intValue7,
+                           localVar_14 + intValue4,intValue5 + localVar_14);
+  *(uint32_t *)(object + 0x20) = *(uint32_t *)position;
+  *(uint32_t *)(object + 0x24) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 4));
+  *(uint32_t *)(object + 0x28) = *(uint32_t *)(position + 1);
+  *(uint32_t *)(object + 0x2c) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 0xc));
+  *(uint32_t *)(object + 0x30) = *(uint32_t *)(position + 2);
+  *(uint32_t *)(object + 0x34) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 0x14));
+  *(float *)(object + 0x44) = radius;
+  *(uint16_t *)(object + 0x5c) = (&globalData_00af5f08)[(uint32_t)*(uint16_t *)(object + 0x1c) * 0x18];
+  *(uint32_t *)(object + 0x60) = 0;
+  DynCube_Insert(task,root,object,uintValue3,intValue7,intValue4,intValue5);
+  intValue4 = 0;
+  intValue5 = 0xfe;
+  shortPtr6 = (int16_t *)(task + 0x118 + tree * 0x1fc);
   do {
-    *sPtr6 = *sPtr6 + (uint16_t)((&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(arg2 + 0x1c) + iVal4] != 0);
-    sPtr6 = sPtr6 + 1;
-    iVal4 = iVal4 + 0x180;
-    iVal5 = iVal5 + -1;
-  } while (iVal5 != 0);
-  return;
+    *shortPtr6 = *shortPtr6 + (uint16_t)((&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(object + 0x1c) + intValue4] != 0);
+    shortPtr6 = shortPtr6 + 1;
+    intValue4 = intValue4 + 0x180;
+    intValue5 = intValue5 + -1;
+  } while (intValue5 != 0);
+  return 0;
 }

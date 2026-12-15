@@ -17,36 +17,36 @@
 
 uint32_t GraphNode_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr2;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
-  uint8_t local_118 [56];
-  uint8_t local_e0 [224];
+  uint8_t localVar_118 [56];
+  uint8_t localVar_e0 [224];
 
-  uVal1 = EditorRigidObj_GetType(0,0);
-  uVal1 = TaskType_New(string_GraphNode_0054ed0c,0x118,uVal1);
-  globalData_0054ec9c = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,GraphNode_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),1,GraphNode_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),2,GraphNode_Delete);
-  uVal1 = Param_GetChangedEvent(GraphNode_ParamsChanged);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),uVal1);
-  uVal1 = Param_GetTableEvent(GraphNode_GetParamTable);
-  QTask_RemoveEventCallback(globalData_0054ec9c,uVal1);
-  uVal1 = Graph_GetUnusedEvent1(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),uVal1);
+  type = EditorRigidObj_GetType(0,0);
+  type = TaskType_New(string_GraphNode_0054ed0c,0x118,type);
+  globalData_0054ec9c = (uint16_t)type;
+  TaskType_SetHandler(type,0,GraphNode_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),1,GraphNode_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),2,GraphNode_Delete);
+  type = Param_GetChangedEvent(GraphNode_ParamsChanged);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),type);
+  type = Param_GetTableEvent(GraphNode_GetParamTable);
+  TaskType_SetHandler(globalData_0054ec9c,type);
+  type = Graph_GetUnusedEvent1(Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),type);
   _globalData_00a800f0 = VirModel_Add(string_1703_01_1_0054ed00);
-  uPtr2 = &globalData_00a800fc;
+  uintPtr2 = &globalData_00a800fc;
   do {
-    *(uint8_t *)(uPtr2 + -1) = 0;
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 2;
-  } while ((int32_t)uPtr2 < 0xa801fc);
+    *(uint8_t *)(uintPtr2 + -1) = 0;
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 2;
+  } while ((int32_t)uintPtr2 < 0xa801fc);
   globalData_00a801fc = ParamTable_New(1);
-  uVal1 = Param_Int32(2,0);
-  ParamTable_Add(globalData_00a801fc,local_118,local_e0,uVal1);
-  return;
+  type = Param_Int32(2,0);
+  ParamTable_Add(globalData_00a801fc,localVar_118,localVar_e0,type);
+  return 0;
 }

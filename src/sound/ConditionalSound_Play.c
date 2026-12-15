@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Play
  * Module    : sound
- * Signature : uint32_t ConditionalSound_Play(int32_t arg1)
+ * Signature : uint32_t ConditionalSound_Play(int32_t section)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_Play(int32_t arg1)
+uint32_t ConditionalSound_Play(int32_t section)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
+  uint32_t hBucket;
+  int32_t intValue2;
 
-  ConditionalSound_Stop(arg1);
-  if (*(char *)(arg1 + 0xa8) != '\0') {
-    uVal1 = Sound_HashBucket(arg1 + 0x70);
-    *(uint32_t *)(arg1 + 0xb8) = uVal1;
-    uVal1 = Sound_HashName(arg1 + 0x70);
-    *(uint32_t *)(arg1 + 0xbc) = uVal1;
-    *(uint32_t *)(arg1 + 0xc0) = 0;
-    *(uint32_t *)(arg1 + 0xc4) = 0;
-    SoundParams_Init(arg1 + 200);
-    SoundHandle_Play((uint32_t *)(arg1 + 0xb8));
-    *(uint8_t *)(arg1 + 0x124) = 1;
-    *(uint8_t *)(arg1 + 0xb2) = 1;
-    return;
+  ConditionalSound_Stop(section);
+  if (*(char *)(section + 0xa8) != '\0') {
+    hBucket = Sound_HashBucket(section + 0x70);
+    *(uint32_t *)(section + 0xb8) = hBucket;
+    hBucket = Sound_HashName(section + 0x70);
+    *(uint32_t *)(section + 0xbc) = hBucket;
+    *(uint32_t *)(section + 0xc0) = 0;
+    *(uint32_t *)(section + 0xc4) = 0;
+    SoundParams_Init(section + 200);
+    SoundHandle_Play((uint32_t *)(section + 0xb8));
+    *(uint8_t *)(section + 0x124) = 1;
+    *(uint8_t *)(section + 0xb2) = 1;
+    return 0;
   }
-  iVal2 = Sound_Play(arg1,arg1 + 0x70);
-  if (iVal2 != 0) {
-    uVal1 = TaskRef_Add(iVal2);
-    *(uint32_t *)(arg1 + 0x120) = uVal1;
-    if (*(char *)(arg1 + 0xb3) != '\0') {
-      Sound_SetGlobal(iVal2,1);
-      *(uint8_t *)(arg1 + 0x124) = 1;
-      *(uint8_t *)(arg1 + 0xb2) = 1;
-      return;
+  intValue2 = Sound_Play(section,section + 0x70);
+  if (intValue2 != 0) {
+    hBucket = TaskRef_Add(intValue2);
+    *(uint32_t *)(section + 0x120) = hBucket;
+    if (*(char *)(section + 0xb3) != '\0') {
+      Sound_SetGlobal(intValue2,1);
+      *(uint8_t *)(section + 0x124) = 1;
+      *(uint8_t *)(section + 0xb2) = 1;
+      return 0;
     }
-    Sound_SetPos(iVal2,arg1 + 0x90);
-    *(uint8_t *)(arg1 + 0x124) = 1;
-    *(uint8_t *)(arg1 + 0xb2) = 1;
+    Sound_SetPos(intValue2,section + 0x90);
+    *(uint8_t *)(section + 0x124) = 1;
+    *(uint8_t *)(section + 0xb2) = 1;
   }
-  return;
+  return 0;
 }

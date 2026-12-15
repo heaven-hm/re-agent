@@ -3,9 +3,9 @@
  *
  * Name      : WaterMesh_Subdivide
  * Module    : fx
- * Signature : uint32_t WaterMesh_Subdivide(int32_t arg1, double *arg2)
+ * Signature : uint32_t WaterMesh_Subdivide(int32_t weight, double * num)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,106 +15,106 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_Subdivide(int32_t arg1, double *arg2)
+uint32_t WaterMesh_Subdivide(int32_t weight, double * num)
 {
-  double * dPtr1;
-  int32_t iVal2;
-  int32_t iVal3;
-  double * dPtr4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  int32_t local_34;
-  int32_t local_30;
-  uint64_t local_18;
+  double * doublePtr1;
+  int32_t intValue2;
+  int32_t intValue3;
+  double * doublePtr4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  uint32_t uintValue7;
+  int32_t localVar_34;
+  int32_t localVar_30;
+  uint64_t localVar_18;
 
-  dPtr4 = arg2;
-  uVal7 = *(uint32_t *)(arg2 + 4);
-  local_34 = 0;
-  uVal6 = uVal7 >> 1;
-  local_30 = 0;
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_18))){(const void *)&(local_18)}), 0, (uint32_t)(int64_t)ROUND(ABS(((double)uVal6 + *arg2) - *(double *)(arg1 + 0x4870))));
-  if (((((uVal7 < (uint32_t)local_18) ||
-        (igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_18))){(const void *)&(local_18)}), 0, (uint32_t)(int64_t)
-                    ROUND(ABS(((double)uVal6 + arg2[1]) - *(double *)(arg1 + 0x4878)))),
-        uVal7 < (uint32_t)local_18)) || ((double)uVal7 <= 131072.0)) ||
-      ((float)uVal7 * 1.5 <= (float)*(double *)(arg1 + 0x4a78))) &&
-     (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x1c)) != 0)) {
-    WaterMesh_CheckVisible(arg1,arg2);
-    *(uint32_t *)(arg2 + 5) = 0;
-    return;
+  doublePtr4 = num;
+  uintValue7 = *(uint32_t *)(num + 4);
+  localVar_34 = 0;
+  uintValue6 = uintValue7 >> 1;
+  localVar_30 = 0;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_18))){(const void *)&(localVar_18)}), 0, (uint32_t)(int64_t)ROUND(ABS(((double)uintValue6 + *num) - *(double *)(weight + 0x4870))));
+  if (((((uintValue7 < (uint32_t)localVar_18) ||
+        (igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_18))){(const void *)&(localVar_18)}), 0, (uint32_t)(int64_t)
+                    ROUND(ABS(((double)uintValue6 + num[1]) - *(double *)(weight + 0x4878)))),
+        uintValue7 < (uint32_t)localVar_18)) || ((double)uintValue7 <= 131072.0)) ||
+      ((float)uintValue7 * 1.5 <= (float)*(double *)(weight + 0x4a78))) &&
+     (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x1c)) != 0)) {
+    WaterMesh_CheckVisible(weight,num);
+    *(uint32_t *)(num + 5) = 0;
+    return 0;
   }
-  iVal2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x1c));
-  *(uint32_t *)(arg2 + 5) = 1;
-  iVal3 = (&globalData_00a84584)[iVal2];
-  switch(igi_float_bits(iVal3)) {
+  intValue2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x1c));
+  *(uint32_t *)(num + 5) = 1;
+  intValue3 = (&globalData_00a84584)[intValue2];
+  switch(igi_float_bits(intValue3)) {
   case 0u:
-    local_34 = 0;
-    (&globalData_00a84584)[iVal2] = iVal3 + 1;
-    local_30 = 0;
-    arg2 = (double *)0x0;
+    localVar_34 = 0;
+    (&globalData_00a84584)[intValue2] = intValue3 + 1;
+    localVar_30 = 0;
+    num = (double *)0x0;
     break;
   case 1065353216u:
-    local_34 = 0;
-    (&globalData_00a84584)[iVal2] = iVal3 + 1;
-    local_30 = 2;
-    arg2 = (double *)0x0;
+    localVar_34 = 0;
+    (&globalData_00a84584)[intValue2] = intValue3 + 1;
+    localVar_30 = 2;
+    num = (double *)0x0;
     break;
   case 1073741824u:
-    local_34 = 2;
-    (&globalData_00a84584)[iVal2] = iVal3 + 1;
-    local_30 = 0;
-    arg2 = (double *)0x0;
+    localVar_34 = 2;
+    (&globalData_00a84584)[intValue2] = intValue3 + 1;
+    localVar_30 = 0;
+    num = (double *)0x0;
     break;
   case 1077936128u:
-    local_34 = 2;
-    local_30 = 2;
+    localVar_34 = 2;
+    localVar_30 = 2;
   default:
-    (&globalData_00a84584)[iVal2] = iVal3 + 1;
-    arg2 = (double *)0x0;
+    (&globalData_00a84584)[intValue2] = intValue3 + 1;
+    num = (double *)0x0;
   }
   do {
-    uVal7 = 0;
+    uintValue7 = 0;
     do {
-      dPtr1 = (double *)(uintptr_t)(int64_t)(((uVal7 + ((int32_t)arg2 + *(int32_t *)((int32_t)dPtr4 + 0x1c) * 4 + local_34) * 4 + local_30
-                ) * 0x30 + 0xc40 + arg1));
-      *(double **)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 0x2c)) = dPtr4;
-      iVal2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 0x1c));
-      *(uint32_t *)(dPtr1 + 4) = uVal6;
-      *(int32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 0x1c)) = iVal2 + 1;
-      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 0x14)) = 0;
-      *dPtr1 = (double)((int32_t)arg2 * uVal6) + *dPtr4;
-      dPtr1[1] = (double)(uVal7 * uVal6) + dPtr4[1];
-      uVal5 = *(uint32_t *)(arg1 + 0x4abc);
-      if (*(uint32_t *)(arg1 + 0x4abc) <= *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 0x1c))) {
-        uVal5 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 0x1c));
+      doublePtr1 = (double *)(uintptr_t)(int64_t)(((uintValue7 + ((int32_t)num + *(int32_t *)((int32_t)doublePtr4 + 0x1c) * 4 + localVar_34) * 4 + localVar_30
+                ) * 0x30 + 0xc40 + weight));
+      *(double **)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x2c)) = doublePtr4;
+      intValue2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 0x1c));
+      *(uint32_t *)(doublePtr1 + 4) = uintValue6;
+      *(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x1c)) = intValue2 + 1;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x14)) = 0;
+      *doublePtr1 = (double)((int32_t)num * uintValue6) + *doublePtr4;
+      doublePtr1[1] = (double)(uintValue7 * uintValue6) + doublePtr4[1];
+      uintValue5 = *(uint32_t *)(weight + 0x4abc);
+      if (*(uint32_t *)(weight + 0x4abc) <= *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x1c))) {
+        uintValue5 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x1c));
       }
-      *(uint32_t *)(arg1 + 0x4abc) = uVal5;
-      if (arg2 == (double *)0x0) {
-        uVal5 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 0x14)) | 0x10;
-      }
-      else {
-        uVal5 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 0x14)) | 8;
-      }
-      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 0x14)) = uVal5;
-      if (uVal7 == 0) {
-        uVal5 = uVal5 | 4;
+      *(uint32_t *)(weight + 0x4abc) = uintValue5;
+      if (num == (double *)0x0) {
+        uintValue5 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x14)) | 0x10;
       }
       else {
-        uVal5 = uVal5 | 2;
+        uintValue5 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x14)) | 8;
       }
-      local_18 = (uint64_t)*(uint32_t *)(dPtr1 + 4);
-      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 0x14)) = uVal5;
-      if (131072.0 < (double)local_18) {
-        ((uint32_t (*)())WaterMesh_Subdivide)(arg1,dPtr1);
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x14)) = uintValue5;
+      if (uintValue7 == 0) {
+        uintValue5 = uintValue5 | 4;
+      }
+      else {
+        uintValue5 = uintValue5 | 2;
+      }
+      localVar_18 = (uint64_t)*(uint32_t *)(doublePtr1 + 4);
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x14)) = uintValue5;
+      if (131072.0 < (double)localVar_18) {
+        ((uint32_t (*)())WaterMesh_Subdivide)(weight,doublePtr1);
       }
       else {
         WaterMesh_CheckVisible();
-        *(uint32_t *)(dPtr1 + 5) = 0;
+        *(uint32_t *)(doublePtr1 + 5) = 0;
       }
-      uVal7 = uVal7 + 1;
-    } while (uVal7 < 2);
-    arg2 = (double *)(uintptr_t)(int64_t)(((int32_t)arg2 + 1));
-  } while (arg2 < 2);
-  return;
+      uintValue7 = uintValue7 + 1;
+    } while (uintValue7 < 2);
+    num = (double *)(uintptr_t)(int64_t)(((int32_t)num + 1));
+  } while (num < 2);
+  return 0;
 }

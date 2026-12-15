@@ -3,7 +3,7 @@
  *
  * Name      : StateMachine_Init
  * Module    : misc
- * Signature : uint32_t StateMachine_Init(uint32_t *arg1, uint32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, uint32_t arg6)
+ * Signature : uint32_t StateMachine_Init(uint32_t * stateMachine, uint32_t input, int32_t states, int32_t state, uint32_t comboCount, uint32_t combos)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "misc.h"
 
-uint32_t StateMachine_Init(uint32_t *arg1, uint32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, uint32_t arg6)
+uint32_t StateMachine_Init(uint32_t * stateMachine, uint32_t input, int32_t states, int32_t state, uint32_t comboCount, uint32_t combos)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  *arg1 = arg2;
-  arg1[1] = arg3;
-  arg1[2] = 0;
-  arg1[3] = 0xffffffff;
-  arg1[4] = arg4;
-  arg1[5] = *(uint32_t *)(arg3 + arg4 * 4);
-  arg1[6] = arg5;
-  arg1[8] = arg6;
-  arg1[7] = 0xffffffff;
-  uPtr2 = arg1 + 9;
-  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  *stateMachine = input;
+  stateMachine[1] = states;
+  stateMachine[2] = 0;
+  stateMachine[3] = 0xffffffff;
+  stateMachine[4] = state;
+  stateMachine[5] = *(uint32_t *)(states + state * 4);
+  stateMachine[6] = comboCount;
+  stateMachine[8] = combos;
+  stateMachine[7] = 0xffffffff;
+  uintPtr2 = stateMachine + 9;
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
-  return;
+  return 0;
 }

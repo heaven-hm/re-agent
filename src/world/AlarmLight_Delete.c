@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Delete
  * Module    : world
- * Signature : uint32_t AlarmLight_Delete(int32_t arg1)
+ * Signature : uint32_t AlarmLight_Delete(int32_t alphaAngle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "world.h"
 
-uint32_t AlarmLight_Delete(int32_t arg1)
+uint32_t AlarmLight_Delete(int32_t alphaAngle)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
+  uint32_t taskList3;
+  int32_t deactivateEvent;
 
-  uVal1 = Game_GetTaskList3(arg1);
-  QTaskList_Remove(uVal1);
-  VarString_Free(arg1 + 0x1a4);
-  iVal2 = Task_GetId(arg1);
-  if (-1 < iVal2) {
-    iVal2 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
+  taskList3 = Game_GetTaskList3(alphaAngle);
+  QTaskList_Remove(taskList3);
+  VarString_Free(alphaAngle + 0x1a4);
+  deactivateEvent = Task_GetId(alphaAngle);
+  if (-1 < deactivateEvent) {
+    deactivateEvent = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(alphaAngle + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(alphaAngle + 0x1c)])(alphaAngle);
     }
   }
-  if (*(int32_t *)(arg1 + 0xe8) != 0) {
-    QTask_FindType(*(int32_t *)(arg1 + 0xe8));
+  if (*(int32_t *)(alphaAngle + 0xe8) != 0) {
+    Task_Delete(*(int32_t *)(alphaAngle + 0xe8));
   }
-  Sector_RemoveObject(arg1);
-  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
-  return;
+  Sector_RemoveObject(alphaAngle);
+  DynCube_Remove(*(uint32_t *)(alphaAngle + 0x68),alphaAngle);
+  return 0;
 }

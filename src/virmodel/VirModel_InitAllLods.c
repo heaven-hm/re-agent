@@ -17,14 +17,14 @@
 
 uint32_t VirModel_InitAllLods(void)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
 
-  uPtr1 = &globalData_00a443a0;
+  uintPtr1 = &globalData_00a443a0;
   do {
-    if (uPtr1 != (uint32_t *)0xffffffec) {
-      VirModel_InitLods(uPtr1);
+    if (uintPtr1 != ((uint32_t *)igi_ptr((uintptr_t)(0xffffffec)))) {
+      VirModel_InitLods(uintPtr1);
     }
-    uPtr1 = uPtr1 + 0x12;
-  } while ((int32_t)uPtr1 < 0xa4ec60);
-  return;
+    uintPtr1 = uintPtr1 + 0x12;
+  } while ((int32_t)uintPtr1 < 0xa4ec60);
+  return 0;
 }

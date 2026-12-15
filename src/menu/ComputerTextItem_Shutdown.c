@@ -18,5 +18,5 @@
 uint32_t ComputerTextItem_Shutdown(void)
 {
   TaskType_Free(globalData_005be2bc);
-  return;
+  return 0;
 }

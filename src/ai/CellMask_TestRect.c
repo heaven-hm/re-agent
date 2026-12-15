@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_TestRect
  * Module    : ai
- * Signature : uint32_t CellMask_TestRect(int32_t arg1, double arg2, double arg3, double arg4, double arg5)
+ * Signature : uint32_t CellMask_TestRect(int32_t matrix, double coordX, double coordY, double weight, double human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "ai.h"
 
-uint32_t CellMask_TestRect(int32_t arg1, double arg2, double arg3, double arg4, double arg5)
+uint32_t CellMask_TestRect(int32_t matrix, double coordX, double coordY, double weight, double human)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  uint32_t local_8;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  uint32_t uintValue6;
+  uint32_t localVar_8;
 
-  local_8 = (uint32_t)(int64_t)ROUND(arg2);
-  uVal6 = local_8;
-  iVal1 = *(int32_t *)(arg1 + 8);
-  local_8 = (uint32_t)(int64_t)ROUND(arg3);
-  uVal2 = local_8;
-  local_8 = (uint32_t)(int64_t)ROUND(arg2 + arg4);
-  iVal5 = (local_8 - uVal6) + 1;
-  local_8 = (uint32_t)(int64_t)ROUND(arg3 + arg5);
-  iVal4 = (local_8 - uVal2) + 1;
-  if ((int32_t)uVal6 < iVal1) {
-    if ((int32_t)uVal6 < 0) {
-      iVal5 = iVal5 + uVal6;
-      if (iVal5 < 1) {
+  localVar_8 = (uint32_t)(int64_t)ROUND(coordX);
+  uintValue6 = localVar_8;
+  intValue1 = *(int32_t *)(matrix + 8);
+  localVar_8 = (uint32_t)(int64_t)ROUND(coordY);
+  uintValue2 = localVar_8;
+  localVar_8 = (uint32_t)(int64_t)ROUND(coordX + weight);
+  intValue5 = (localVar_8 - uintValue6) + 1;
+  localVar_8 = (uint32_t)(int64_t)ROUND(coordY + human);
+  intValue4 = (localVar_8 - uintValue2) + 1;
+  if ((int32_t)uintValue6 < intValue1) {
+    if ((int32_t)uintValue6 < 0) {
+      intValue5 = intValue5 + uintValue6;
+      if (intValue5 < 1) {
         return 0;
       }
-      uVal6 = 0;
+      uintValue6 = 0;
     }
-    if ((int32_t)uVal2 < iVal1) {
-      if ((int32_t)uVal2 < 0) {
-        iVal4 = iVal4 + uVal2;
-        if (iVal4 < 1) {
+    if ((int32_t)uintValue2 < intValue1) {
+      if ((int32_t)uintValue2 < 0) {
+        intValue4 = intValue4 + uintValue2;
+        if (intValue4 < 1) {
           return 0;
         }
-        uVal2 = 0;
+        uintValue2 = 0;
       }
-      if (iVal1 < (int32_t)(iVal5 + uVal6)) {
-        iVal5 = iVal1 - uVal6;
+      if (intValue1 < (int32_t)(intValue5 + uintValue6)) {
+        intValue5 = intValue1 - uintValue6;
       }
-      if (iVal1 < (int32_t)(iVal4 + uVal2)) {
-        iVal4 = iVal1 - uVal2;
+      if (intValue1 < (int32_t)(intValue4 + uintValue2)) {
+        intValue4 = intValue1 - uintValue2;
       }
-      if ((int32_t)uVal2 < (int32_t)(iVal4 + uVal2)) {
-        arg2 = (float)uVal2;
+      if ((int32_t)uintValue2 < (int32_t)(intValue4 + uintValue2)) {
+        coordX = (float)uintValue2;
         do {
-          if ((int32_t)uVal6 < (int32_t)(iVal5 + uVal6)) {
-            uVal3 = uVal6;
+          if ((int32_t)uintValue6 < (int32_t)(intValue5 + uintValue6)) {
+            uintValue3 = uintValue6;
             do {
-              if ((*(uint8_t *)(uintptr_t)(int64_t)((((int32_t)((uVal3 & 0xfffffff8) +
-                                   ((int32_t)arg2 << ((uint8_t)*(uint32_t *)(arg1 + 4) & 0x1f))) >>
-                             3) + 0xc + arg1)) >> ((uint8_t)uVal3 & 7) & 1) != 0) {
+              if ((*(uint8_t *)(uintptr_t)(int64_t)((((int32_t)((uintValue3 & 0xfffffff8) +
+                                   ((int32_t)coordX << ((uint8_t)*(uint32_t *)(matrix + 4) & 0x1f))) >>
+                             3) + 0xc + matrix)) >> ((uint8_t)uintValue3 & 7) & 1) != 0) {
                 return 1;
               }
-              uVal3 = uVal3 + 1;
-            } while ((int32_t)uVal3 < (int32_t)(iVal5 + uVal6));
+              uintValue3 = uintValue3 + 1;
+            } while ((int32_t)uintValue3 < (int32_t)(intValue5 + uintValue6));
           }
-          arg2 = (float)((int32_t)arg2 + 1);
-        } while ((int32_t)arg2 < (int32_t)(iVal4 + uVal2));
+          coordX = (float)((int32_t)coordX + 1);
+        } while ((int32_t)coordX < (int32_t)(intValue4 + uintValue2));
       }
     }
   }

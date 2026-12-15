@@ -3,7 +3,7 @@
  *
  * Name      : WeaponGunPickup
  * Module    : weapon
- * Signature : uint32_t WeaponGunPickup(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t WeaponGunPickup(int32_t human, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponGunPickup(int32_t arg1, int32_t *arg2)
+uint32_t WeaponGunPickup(int32_t human, int32_t * message)
 {
   int32_t * ptrVal1;
-  char cVal2;
-  uint32_t uVal3;
+  char charValue2;
+  uint32_t type;
 
-  if (*(char *)(arg1 + 0xcf5) == '\0') {
-    ptrVal1 = *(int32_t **)(arg1 + 8);
+  if (*(char *)(human + 0xcf5) == '\0') {
+    ptrVal1 = *(int32_t **)(human + 8);
     if (*ptrVal1 != 0) {
       while (ptrVal1 != (int32_t *)0x0) {
-        uVal3 = Gun_GetType();
-        cVal2 = TaskType_IsA((int16_t)ptrVal1[7],uVal3);
-        if (((cVal2 != '\0') && ((int32_t *)ptrVal1[0x4a] != (int32_t *)0x0)) &&
-           (*(int32_t *)ptrVal1[0x4a] == *arg2)) {
+        type = Gun_GetType();
+        charValue2 = TaskType_IsA((int16_t)ptrVal1[7],type);
+        if (((charValue2 != '\0') && ((int32_t *)ptrVal1[0x4a] != (int32_t *)0x0)) &&
+           (*(int32_t *)ptrVal1[0x4a] == *message)) {
           if ((uint32_t *)ptrVal1[0x4b] != (uint32_t *)0x0) {
-            AmmoList_Add(arg1 + 0x340,*(uint32_t *)ptrVal1[0x4b],arg2[1]);
+            AmmoList_Add(human + 0x340,*(uint32_t *)ptrVal1[0x4b],message[1]);
           }
           goto label_00460053;
         }
@@ -38,9 +38,9 @@ uint32_t WeaponGunPickup(int32_t arg1, int32_t *arg2)
         if ((ptrVal1 == (int32_t *)0x0) || (*ptrVal1 == 0)) break;
       }
     }
-    Gun_New(arg1,0,*arg2,arg2[1],1);
+    Gun_New(human,0,*message,message[1],1);
 label_00460053:
     Sound_PlayDefined(string_weaponpickup_1_0053f410,0,0);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjContainer_Add
  * Module    : misc
- * Signature : int32_t SimpointObjContainer_Add(int32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5)
+ * Signature : int32_t SimpointObjContainer_Add(int32_t count, uint32_t type, uint32_t * position, uint32_t * matrix, uint32_t * velocity)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "misc.h"
 
-int32_t SimpointObjContainer_Add(int32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5)
+int32_t SimpointObjContainer_Add(int32_t count, uint32_t type, uint32_t * position, uint32_t * matrix, uint32_t * velocity)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  int32_t intValue1;
+  int32_t find;
+  uint32_t * uintPtr3;
 
-  iVal1 = Task_New(arg1,arg2,0);
-  iVal2 = VirModel_Find(arg1 + 0x24);
-  if (iVal2 == 0) {
+  intValue1 = Task_New(count,type,0);
+  find = VirModel_Find(count + 0x24);
+  if (find == 0) {
     Error_Show(string_VirModel_is_null_0054033c);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_SetModel(iVal1,iVal2);
-  uPtr3 = (uint32_t *)(iVal1 + 0x20);
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = *arg3;
-    arg3 = arg3 + 1;
-    uPtr3 = uPtr3 + 1;
+  RigidDynCubeObj_SetModel(intValue1,find);
+  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))));
+  for (find = 6; find != 0; find = find + -1) {
+    *uintPtr3 = *position;
+    position = position + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  uPtr3 = (uint32_t *)(iVal1 + 0x70);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = *arg4;
-    arg4 = arg4 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x70))));
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr3 = *matrix;
+    matrix = matrix + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  *(uint32_t *)(iVal1 + 0xf0) = *arg5;
-  *(uint32_t *)(iVal1 + 0xf4) = arg5[1];
-  *(uint32_t *)(iVal1 + 0xf8) = arg5[2];
-  *(uint32_t *)(iVal1 + 0xfc) = *(uint32_t *)(arg1 + 0x20);
-  return iVal1;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0xf0)))) = *velocity;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0xf4)))) = velocity[1];
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0xf8)))) = velocity[2];
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0xfc)))) = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x20))));
+  return intValue1;
 }

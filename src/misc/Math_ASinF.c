@@ -3,9 +3,9 @@
  *
  * Name      : Math_ASinF
  * Module    : misc
- * Signature : uint32_t Math_ASinF(double arg1)
+ * Signature : uint32_t Math_ASinF(double coordX)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,18 +15,18 @@
  */
 #include "misc.h"
 
-uint32_t Math_ASinF(double arg1)
+uint32_t Math_ASinF(double coordX)
 {
-  double dVal1;
+  double doubleValue1;
 
-  dVal1 = (double)arg1;
-  if (arg1 < -1.0) {
+  doubleValue1 = (double)coordX;
+  if (coordX < -1.0) {
     crt_asin87(0,0xbff00000);
-    return;
+    return 0;
   }
-  if (1.0 < arg1) {
-    dVal1 = 1.0;
+  if (1.0 < coordX) {
+    doubleValue1 = 1.0;
   }
-  crt_asin87(dVal1);
-  return;
+  crt_asin87(doubleValue1);
+  return 0;
 }

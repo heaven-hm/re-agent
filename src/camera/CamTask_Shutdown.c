@@ -18,5 +18,5 @@
 uint32_t CamTask_Shutdown(void)
 {
   TaskType_Free(globalData_0054f768);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_ForEach
  * Module    : menu
- * Signature : uint32_t MenuItem_ForEach(int32_t arg1, CodePointer *arg2, uint32_t arg3)
+ * Signature : uint32_t MenuItem_ForEach(int32_t panel, CodePointer * callback, uint32_t context)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_ForEach(int32_t arg1, CodePointer *arg2, uint32_t arg3)
+uint32_t MenuItem_ForEach(int32_t panel, CodePointer * callback, uint32_t context)
 {
   int32_t * ptrVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
-  int32_t local_4;
+  uint32_t * uintPtr2;
+  int32_t intValue3;
+  uint32_t findEvent;
+  uint32_t * uintPtr5;
+  int32_t localVar_4;
 
-  local_4 = 0;
-  uPtr5 = *(uint32_t **)(arg1 + 8);
-  iVal3 = local_4;
-  if (**(uint32_t **)(arg1 + 8) != 0) {
-    while (local_4 = iVal3, uPtr2 = uPtr5, uPtr2 != (uint32_t *)0x0) {
-      ptrVal1 = (int32_t *)*uPtr2;
+  localVar_4 = 0;
+  uintPtr5 = *(uint32_t **)(panel + 8);
+  intValue3 = localVar_4;
+  if (**(uint32_t **)(panel + 8) != 0) {
+    while (localVar_4 = intValue3, uintPtr2 = uintPtr5, uintPtr2 != (uint32_t *)0x0) {
+      ptrVal1 = (int32_t *)*uintPtr2;
       if (ptrVal1 == (int32_t *)0x0) {
-        uPtr5 = (uint32_t *)0x0;
+        uintPtr5 = (uint32_t *)0x0;
       }
       else {
-        uPtr5 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
+        uintPtr5 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
       }
-      uVal4 = MenuItem_GetFindEvent();
-      iVal3 = local_4;
-      if ((&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr2[7]] != 0) {
-        uVal4 = MenuItem_GetFindEvent();
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr2[7]])
-                  (uPtr2,&local_4);
-        iVal3 = 0;
-        if (local_4 != 0) {
-          (*arg2)(local_4,arg3);
-          local_4 = 0;
-          iVal3 = local_4;
+      findEvent = MenuItem_GetFindEvent();
+      intValue3 = localVar_4;
+      if ((&globalData_00a96ae0)[(findEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr2[7]] != 0) {
+        findEvent = MenuItem_GetFindEvent();
+        (*(CodePointer *)(&globalData_00a96ae0)[(findEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr2[7]])
+                  (uintPtr2,&localVar_4);
+        intValue3 = 0;
+        if (localVar_4 != 0) {
+          (*callback)(localVar_4,context);
+          localVar_4 = 0;
+          intValue3 = localVar_4;
         }
       }
     }
   }
-  return;
+  return 0;
 }

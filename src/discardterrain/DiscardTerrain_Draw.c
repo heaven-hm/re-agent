@@ -18,5 +18,5 @@
 uint32_t DiscardTerrain_Draw(void)
 {
   Level_IsRunning();
-  return;
+  return 0;
 }

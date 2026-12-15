@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_ToAngles
  * Module    : core
- * Signature : uint32_t Vec3_ToAngles(float *arg1, float *arg2, float *arg3)
+ * Signature : uint32_t Vec3_ToAngles(float * vector, float * pitch, float * yaw)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "core.h"
 
-uint32_t Vec3_ToAngles(float *arg1, float *arg2, float *arg3)
+uint32_t Vec3_ToAngles(float * vector, float * pitch, float * yaw)
 {
-  float fVal1;
-  long double fVal2;
+  float floatValue1;
+  long double floatValue2;
 
-  if (*arg1 == 0.0) {
-    *arg3 = 0.0;
+  if (*vector == 0.0) {
+    *yaw = 0.0;
   }
   else {
-    fVal2 = (long double)fpatan((long double)arg1[1],(long double)*arg1);
-    *arg3 = (float)fVal2;
+    floatValue2 = (long double)fpatan((long double)vector[1],(long double)*vector);
+    *yaw = (float)floatValue2;
   }
-  fVal1 = SQRT(arg1[2] * arg1[2] + arg1[1] * arg1[1] + *arg1 * *arg1);
-  if (fVal1 == 0.0) {
-    *arg2 = 0.0;
-    return;
+  floatValue1 = SQRT(vector[2] * vector[2] + vector[1] * vector[1] + *vector * *vector);
+  if (floatValue1 == 0.0) {
+    *pitch = 0.0;
+    return 0;
   }
-  fVal2 = (long double)Math_ASinF(arg1[2] / fVal1);
-  *arg2 = (float)-fVal2;
-  return;
+  floatValue2 = (long double)Math_ASinF(vector[2] / floatValue1);
+  *pitch = (float)-floatValue2;
+  return 0;
 }

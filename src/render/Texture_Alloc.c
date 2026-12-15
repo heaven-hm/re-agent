@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Alloc
  * Module    : render
- * Signature : uint32_t Texture_Alloc(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
+ * Signature : uint32_t Texture_Alloc(uint32_t * tex, uint32_t argValue2, uint32_t pitch, uint32_t width, uint32_t height, uint32_t format, uint32_t argValue7, uint32_t argValue8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "render.h"
 
-uint32_t Texture_Alloc(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
+uint32_t Texture_Alloc(uint32_t * tex, uint32_t argValue2, uint32_t pitch, uint32_t width, uint32_t height, uint32_t format, uint32_t argValue7, uint32_t argValue8)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t ** uPtrPtr3;
-  uint32_t * local_30 [6];
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  int32_t local_8;
-  uint32_t local_4;
+  uint32_t current;
+  int32_t intValue2;
+  uint32_t ** uintPtrPtr3;
+  uint32_t * localVar_30 [6];
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  int32_t localVar_8;
+  uint32_t localVar_4;
 
-  uVal1 = RenderMode_GetCurrent();
-  *arg1 = uVal1;
-  uPtrPtr3 = local_30;
-  for (iVal2 = 0xc; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtrPtr3 = (uint32_t *)0x0;
-    uPtrPtr3 = uPtrPtr3 + 1;
+  current = RenderMode_GetCurrent();
+  *tex = current;
+  uintPtrPtr3 = localVar_30;
+  for (intValue2 = 0xc; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtrPtr3 = (uint32_t *)0x0;
+    uintPtrPtr3 = uintPtrPtr3 + 1;
   }
-  local_30[1] = (uint32_t *)arg2;
-  local_30[0] = arg1;
-  local_30[3] = (uint32_t *)arg3;
-  local_14 = arg5;
-  local_8 = (int32_t)globalData_00943b3c;
-  local_18 = arg4;
-  local_c = arg8;
-  local_10 = arg6;
-  local_4 = 0;
-  local_30[2] = (uint32_t *)arg7;
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fa8]))(local_30);
-  return;
+  localVar_30[1] = (uint32_t *)argValue2;
+  localVar_30[0] = tex;
+  localVar_30[3] = (uint32_t *)pitch;
+  localVar_14 = height;
+  localVar_8 = (int32_t)globalData_00943b3c;
+  localVar_18 = width;
+  localVar_c = argValue8;
+  localVar_10 = format;
+  localVar_4 = 0;
+  localVar_30[2] = (uint32_t *)argValue7;
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fa8]))(localVar_30);
+  return 0;
 }

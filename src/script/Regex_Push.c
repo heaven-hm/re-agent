@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Push
  * Module    : script
- * Signature : uint32_t Regex_Push(int32_t arg1, int32_t *arg2, int32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6)
+ * Signature : uint32_t Regex_Push(int32_t stack, int32_t * top, int32_t state, int32_t position, int32_t groups, int32_t depth)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "script.h"
 
-uint32_t Regex_Push(int32_t arg1, int32_t *arg2, int32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6)
+uint32_t Regex_Push(int32_t stack, int32_t * top, int32_t state, int32_t position, int32_t groups, int32_t depth)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  int32_t intValue2;
+  int32_t intValue3;
 
-  iVal2 = *arg2;
-  if ((((iVal2 != 0) &&
-       (iVal3 = arg1 + iVal2 * 0x14, *(int32_t *)(arg1 + -8 + iVal2 * 0x14) == arg3)) &&
-      (*(int32_t *)(iVal3 + -0xc) == arg4 + -1)) && (*(int32_t *)(iVal3 + -0x14) == arg6)) {
-    *(int32_t *)(iVal3 + -4) = *(int32_t *)(iVal3 + -4) + 1;
-    *(int32_t *)(iVal3 + -0xc) = *(int32_t *)(iVal3 + -0xc) + 1;
-    return;
+  intValue2 = *top;
+  if ((((intValue2 != 0) &&
+       (intValue3 = stack + intValue2 * 0x14, *(int32_t *)(stack + -8 + intValue2 * 0x14) == state)) &&
+      (*(int32_t *)(intValue3 + -0xc) == position + -1)) && (*(int32_t *)(intValue3 + -0x14) == depth)) {
+    *(int32_t *)(intValue3 + -4) = *(int32_t *)(intValue3 + -4) + 1;
+    *(int32_t *)(intValue3 + -0xc) = *(int32_t *)(intValue3 + -0xc) + 1;
+    return 0;
   }
-  iVal3 = iVal2 + 1;
-  ptrVal1 = (int32_t *)(arg1 + iVal2 * 0x14);
+  intValue3 = intValue2 + 1;
+  ptrVal1 = (int32_t *)(stack + intValue2 * 0x14);
   ptrVal1[4] = 0;
-  ptrVal1[3] = arg3;
-  ptrVal1[2] = arg4;
-  ptrVal1[1] = arg5;
-  *ptrVal1 = arg6;
-  if (globalData_0093aad8 <= iVal3) {
-    globalData_0093aad8 = iVal3;
+  ptrVal1[3] = state;
+  ptrVal1[2] = position;
+  ptrVal1[1] = groups;
+  *ptrVal1 = depth;
+  if (globalData_0093aad8 <= intValue3) {
+    globalData_0093aad8 = intValue3;
   }
-  *arg2 = iVal3;
-  return;
+  *top = intValue3;
+  return 0;
 }

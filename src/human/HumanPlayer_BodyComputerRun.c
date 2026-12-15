@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyComputerRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_BodyComputerRun(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_BodyComputerRun(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_BodyComputerRun(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_BodyComputerRun(int32_t stateMachine, int32_t human)
 {
-  uint32_t uVal1;
-  CodePointer * cPtr2;
+  uint32_t uintValue1;
+  CodePointer * charPtr2;
 
-  uVal1 = *(uint32_t *)(arg1 + 8);
-  if (((*(float *)(arg2 + 0x230) != 0.0) && (*(float *)(arg2 + 400) == 0.0)) ||
-     ((uVal1 & 0x20000) != 0)) {
+  uintValue1 = *(uint32_t *)(stateMachine + 8);
+  if (((*(float *)(human + 0x230) != 0.0) && (*(float *)(human + 400) == 0.0)) ||
+     ((uintValue1 & 0x20000) != 0)) {
     Computer_Delete();
-    HumanView_UnlockPitch(*(uint32_t *)(arg2 + 0x4ec));
-    Human_UnfreezeView(arg2);
-    *(uint32_t *)(arg2 + 0x670) = 0;
-    *(uint32_t *)(arg2 + 0x674) = 0;
-    *(uint32_t *)(arg2 + 0x678) = 0;
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    if ((uVal1 & 0x20000) != 0) {
-      *(uint32_t *)(arg1 + 0x10) = 0x2f;
-      cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0xbc);
-      *(CodePointer **)(arg1 + 0x14) = cPtr2;
-      (*cPtr2)(arg1,arg2);
-      return;
+    HumanView_UnlockPitch(*(uint32_t *)(human + 0x4ec));
+    Human_UnfreezeView(human);
+    *(uint32_t *)(human + 0x670) = 0;
+    *(uint32_t *)(human + 0x674) = 0;
+    *(uint32_t *)(human + 0x678) = 0;
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    if ((uintValue1 & 0x20000) != 0) {
+      *(uint32_t *)(stateMachine + 0x10) = 0x2f;
+      charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0xbc);
+      *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+      (*charPtr2)(stateMachine,human);
+      return 0;
     }
-    *(uint32_t *)(arg1 + 0x10) = 0;
-    cPtr2 = (CodePointer *)**(uint32_t **)(arg1 + 4);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
+    *(uint32_t *)(stateMachine + 0x10) = 0;
+    charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
   }
-  return;
+  return 0;
 }

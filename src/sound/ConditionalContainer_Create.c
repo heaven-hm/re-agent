@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Create
  * Module    : sound
- * Signature : uint32_t ConditionalContainer_Create(int32_t arg1)
+ * Signature : uint32_t ConditionalContainer_Create(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalContainer_Create(int32_t arg1)
+uint32_t ConditionalContainer_Create(int32_t count)
 {
-  VarString_Init(arg1 + 0x20);
-  VarString_Init(arg1 + 0x70);
-  VarString_Init(arg1 + 0xc0);
-  *(uint8_t *)(arg1 + 0x110) = 0;
-  *(uint8_t *)(arg1 + 0x112) = 1;
-  *(uint8_t *)(arg1 + 0x111) = 0;
-  return;
+  VarString_Init(count + 0x20);
+  VarString_Init(count + 0x70);
+  VarString_Init(count + 0xc0);
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x110)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x112)))) = 1;
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x111)))) = 0;
+  return 0;
 }

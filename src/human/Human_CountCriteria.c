@@ -3,7 +3,7 @@
  *
  * Name      : Human_CountCriteria
  * Module    : human
- * Signature : uint32_t Human_CountCriteria(uint32_t *arg1)
+ * Signature : uint32_t Human_CountCriteria(uint32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "human.h"
 
-uint32_t Human_CountCriteria(uint32_t *arg1)
+uint32_t Human_CountCriteria(uint32_t * message)
 {
-  char cVal1;
+  char charValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  int32_t list;
+  int32_t intValue4;
+  int32_t intValue5;
 
   ptrVal2 = (int32_t *)Human_GetList();
-  iVal4 = *ptrVal2;
-  if (0 < iVal4) {
-    iVal5 = 8;
+  intValue4 = *ptrVal2;
+  if (0 < intValue4) {
+    intValue5 = 8;
     do {
-      iVal3 = Human_GetList();
-      cVal1 = AreaActivate_Contains(*arg1,*(int32_t *)(iVal3 + iVal5) + 0x20);
-      if (cVal1 != '\0') {
-        arg1[1] = arg1[1] + 1;
+      list = Human_GetList();
+      charValue1 = AreaActivate_Contains(*message,*(int32_t *)(list + intValue5) + 0x20);
+      if (charValue1 != '\0') {
+        message[1] = message[1] + 1;
       }
-      iVal5 = iVal5 + 4;
-      iVal4 = iVal4 + -1;
-    } while (iVal4 != 0);
+      intValue5 = intValue5 + 4;
+      intValue4 = intValue4 + -1;
+    } while (intValue4 != 0);
   }
-  return;
+  return 0;
 }

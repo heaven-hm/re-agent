@@ -3,7 +3,7 @@
  *
  * Name      : Human_UnregisterVarsHandler
  * Module    : human
- * Signature : uint32_t Human_UnregisterVarsHandler(int32_t arg1)
+ * Signature : uint32_t Human_UnregisterVarsHandler(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "human.h"
 
-uint32_t Human_UnregisterVarsHandler(int32_t arg1)
+uint32_t Human_UnregisterVarsHandler(int32_t human)
 {
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0xcf4) != '\0') {
-    Task_GetName(stackArr_c0,arg1);
-    Game_DataSymbolLoad(stackArr_80,string_s_isDead_0053f438,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_eTeam_0053f42c,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    *(uint8_t *)(arg1 + 0xcf4) = 0;
+  if (*(char *)(human + 0xcf4) != '\0') {
+    Task_GetName(stackBytes_c0,human);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isDead_0053f438,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_eTeam_0053f42c,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    *(uint8_t *)(human + 0xcf4) = 0;
   }
-  return;
+  return 0;
 }

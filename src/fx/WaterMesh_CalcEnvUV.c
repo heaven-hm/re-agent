@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_CalcEnvUV
  * Module    : fx
- * Signature : uint32_t WaterMesh_CalcEnvUV(int32_t arg1, float *arg2, double *arg3, float *arg4)
+ * Signature : uint32_t WaterMesh_CalcEnvUV(int32_t weight, float * texCoordUV, double * position, float * normal)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_CalcEnvUV(int32_t arg1, float *arg2, double *arg3, float *arg4)
+uint32_t WaterMesh_CalcEnvUV(int32_t weight, float * texCoordUV, double * position, float * normal)
 {
-  float fVal1;
-  long double fVal2;
-  float local_cc;
-  float local_c8;
-  float local_c4;
-  float local_c0;
-  float local_bc;
-  float local_b8;
-  float local_b4;
-  float local_b0;
-  float local_ac;
-  float local_a8;
-  float local_a4;
-  float local_a0;
-  float local_9c;
-  float local_98;
-  float local_94;
-  double local_90;
-  double local_88;
-  double local_80;
-  float local_78;
-  float local_74;
-  float local_70;
-  float local_6c;
-  float local_68;
-  float local_64;
-  float local_60;
-  float local_5c;
-  float local_58;
-  uint8_t local_50 [40];
-  uint8_t local_28 [40];
+  float floatValue1;
+  long double floatValue2;
+  float localVar_cc;
+  float localVar_c8;
+  float localVar_c4;
+  float localVar_c0;
+  float localVar_bc;
+  float localVar_b8;
+  float localVar_b4;
+  float localVar_b0;
+  float localVar_ac;
+  float localVar_a8;
+  float localVar_a4;
+  float localVar_a0;
+  float localVar_9c;
+  float localVar_98;
+  float localVar_94;
+  double localVar_90;
+  double localVar_88;
+  double localVar_80;
+  float localVar_78;
+  float localVar_74;
+  float localVar_70;
+  float localVar_6c;
+  float localVar_68;
+  float localVar_64;
+  float localVar_60;
+  float localVar_5c;
+  float localVar_58;
+  uint8_t localVar_50 [40];
+  uint8_t localVar_28 [40];
 
-  if (*(int32_t *)(arg1 + 0x4ac0) != 0) {
-    local_90 = *arg3 - *(double *)(arg1 + 0x4870);
-    local_88 = arg3[1] - *(double *)(arg1 + 0x4878);
-    local_80 = (arg3[2] - *(double *)(arg1 + 0x4880)) + 819200.0;
-    Vec3d_Normalize(&local_90);
-    local_9c = (float)local_90;
-    local_98 = (float)local_88;
-    local_94 = (float)local_80;
-    Matrix_SetDirection(local_50,arg4);
-    Matrix_SetDirection(local_28,&local_9c);
-    Mat33_ToEulerAngles(local_50,&local_cc,&local_c4,&local_c8);
-    Mat33_ToEulerAngles(local_28,&local_ac,&local_a8,&local_a0);
-    local_cc = local_cc - local_ac;
-    local_c4 = local_c4 - local_a8;
-    local_c8 = local_c8 - local_a0;
-    Matrix_SetEuler(&local_78,local_cc,local_c4,local_c8);
-    local_c0 = local_6c * arg4[1] + local_60 * arg4[2] + local_78 * *arg4;
-    local_bc = local_68 * arg4[1] + local_5c * arg4[2] + local_74 * *arg4;
-    local_b8 = local_64 * arg4[1] + local_58 * arg4[2] + local_70 * *arg4;
-    if (((local_c0 == 0.0) && (local_bc == 0.0)) && (local_b8 == 0.0)) {
-      local_b0 = local_bc;
+  if (*(int32_t *)(weight + 0x4ac0) != 0) {
+    localVar_90 = *position - *(double *)(weight + 0x4870);
+    localVar_88 = position[1] - *(double *)(weight + 0x4878);
+    localVar_80 = (position[2] - *(double *)(weight + 0x4880)) + 819200.0;
+    Vec3d_Normalize(&localVar_90);
+    localVar_9c = (float)localVar_90;
+    localVar_98 = (float)localVar_88;
+    localVar_94 = (float)localVar_80;
+    Matrix_SetDirection(localVar_50,normal);
+    Matrix_SetDirection(localVar_28,&localVar_9c);
+    Matrix_GetEuler(localVar_50,&localVar_cc,&localVar_c4,&localVar_c8);
+    Matrix_GetEuler(localVar_28,&localVar_ac,&localVar_a8,&localVar_a0);
+    localVar_cc = localVar_cc - localVar_ac;
+    localVar_c4 = localVar_c4 - localVar_a8;
+    localVar_c8 = localVar_c8 - localVar_a0;
+    Matrix_SetEuler(&localVar_78,localVar_cc,localVar_c4,localVar_c8);
+    localVar_c0 = localVar_6c * normal[1] + localVar_60 * normal[2] + localVar_78 * *normal;
+    localVar_bc = localVar_68 * normal[1] + localVar_5c * normal[2] + localVar_74 * *normal;
+    localVar_b8 = localVar_64 * normal[1] + localVar_58 * normal[2] + localVar_70 * *normal;
+    if (((localVar_c0 == 0.0) && (localVar_bc == 0.0)) && (localVar_b8 == 0.0)) {
+      localVar_b0 = localVar_bc;
     }
     else {
-      fVal1 = 1.0 / SQRT(local_b8 * local_b8 + local_bc * local_bc + local_c0 * local_c0);
-      local_c0 = local_c0 * fVal1;
-      local_b0 = fVal1 * local_bc;
+      floatValue1 = 1.0 / SQRT(localVar_b8 * localVar_b8 + localVar_bc * localVar_bc + localVar_c0 * localVar_c0);
+      localVar_c0 = localVar_c0 * floatValue1;
+      localVar_b0 = floatValue1 * localVar_bc;
     }
-    local_b4 = local_c0;
-    local_a4 = SQRT(local_c0 * local_c0 + local_b0 * local_b0);
-    Vec2_Normalize(&local_b4);
-    fVal2 = (long double)Math_ACosF(local_b4);
-    *arg2 = (float)(ABS(fVal2) * (long double)81.16902);
-    arg2[1] = local_a4 * 255.0;
+    localVar_b4 = localVar_c0;
+    localVar_a4 = SQRT(localVar_c0 * localVar_c0 + localVar_b0 * localVar_b0);
+    Vec2_Normalize(&localVar_b4);
+    floatValue2 = (long double)Math_ACosF(localVar_b4);
+    *texCoordUV = (float)(ABS(floatValue2) * (long double)81.16902);
+    texCoordUV[1] = localVar_a4 * 255.0;
   }
-  return;
+  return 0;
 }

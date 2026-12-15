@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Delete
  * Module    : menu
- * Signature : uint32_t ToggleBox_Delete(int32_t arg1)
+ * Signature : uint32_t ToggleBox_Delete(int32_t textBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Delete(int32_t arg1)
+uint32_t ToggleBox_Delete(int32_t textBox)
 {
-  int32_t iVal1;
+  int32_t deactivateEvent;
 
-  if (*(int32_t *)(arg1 + 0x9c) != 0) {
-    Text_Free(*(int32_t *)(arg1 + 0x9c));
+  if (*(int32_t *)(textBox + 0x9c) != 0) {
+    Text_Free(*(int32_t *)(textBox + 0x9c));
   }
-  if (*(int32_t *)(arg1 + 0xa0) != 0) {
-    Text_Free(*(int32_t *)(arg1 + 0xa0));
+  if (*(int32_t *)(textBox + 0xa0) != 0) {
+    Text_Free(*(int32_t *)(textBox + 0xa0));
   }
-  QTask_FindType(*(uint32_t *)(arg1 + 0x94));
-  QTask_FindType(*(uint32_t *)(arg1 + 0x98));
-  VarString_Free(arg1 + 0xac);
-  VarString_Free(arg1 + 0xfc);
-  iVal1 = Level_GetDeactivateEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
-  return;
+  Task_Delete(*(uint32_t *)(textBox + 0x94));
+  Task_Delete(*(uint32_t *)(textBox + 0x98));
+  VarString_Free(textBox + 0xac);
+  VarString_Free(textBox + 0xfc);
+  deactivateEvent = Level_GetDeactivateEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(textBox + 0x1c)])(textBox);
+  return 0;
 }

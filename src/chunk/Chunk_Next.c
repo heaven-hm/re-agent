@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_Next
  * Module    : chunk
- * Signature : int32_t Chunk_Next(int32_t arg1)
+ * Signature : int32_t Chunk_Next(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "chunk.h"
 
-int32_t Chunk_Next(int32_t arg1)
+int32_t Chunk_Next(int32_t count)
 {
-  if ((arg1 == 0) || (*(int32_t *)(arg1 + 0xc) == 0)) {
+  if ((count == 0) || (*(int32_t *)(count + 0xc) == 0)) {
     return 0;
   }
-  return *(int32_t *)(arg1 + 0xc) + arg1;
+  return *(int32_t *)(count + 0xc) + count;
 }

@@ -17,30 +17,30 @@
 
 uint32_t HumanAI_Init(void)
 {
-  uint8_t * uPtr1;
-  uint32_t uVal2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
+  uint8_t * uintPtr1;
+  uint32_t uintValue2;
+  uint32_t * uintPtr3;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
 
   Unresolved_004A54A0();
   Task_GetRootType();
   globalData_0053c920 = TaskType_New();
-  QTask_RemoveEventCallback();
-  QTask_TriggerEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler();
+  TaskType_SetHandler2();
+  TaskType_SetHandler2();
   HumanAI_GetEventSlot();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Param_GetTableEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Param_GetChangedEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Level_GetActivateEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler2();
   Level_GetDeactivateEvent();
-  QTask_TriggerEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler2();
+  TaskType_SetHandler();
   globalData_0058a9d4 = ParamTable_New();
   Param_String32();
   ParamTable_Add();
@@ -53,64 +53,64 @@ uint32_t HumanAI_Init(void)
   globalData_0058a9d8 = &globalData_0058a9dc;
   _globalData_0058a9e0 = &globalData_0058a9d8;
   _globalData_0058a9dc = 0;
-  uPtr1 = &globalData_0057d840;
+  uintPtr1 = &globalData_0057d840;
   do {
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 0x130;
-  } while ((int32_t)uPtr1 < 0x57e1c0);
+    *uintPtr1 = 0;
+    uintPtr1 = uintPtr1 + 0x130;
+  } while ((int32_t)uintPtr1 < 0x57e1c0);
   globalData_0058a9c8 = &globalData_0058a9cc;
   _globalData_0058a9d0 = &globalData_0058a9c8;
   _globalData_0058a9cc = 0;
-  uPtr3 = &globalData_0057e1c8;
+  uintPtr3 = &globalData_0057e1c8;
   do {
-    uPtr3[1] = 0;
-    *uPtr3 = 0;
+    uintPtr3[1] = 0;
+    *uintPtr3 = 0;
     List_AddTail();
-    uPtr3 = uPtr3 + 10;
-  } while ((int32_t)uPtr3 < 0x58a9c8);
-  iVal4 = 0;
+    uintPtr3 = uintPtr3 + 10;
+  } while ((int32_t)uintPtr3 < 0x58a9c8);
+  intValue4 = 0;
   do {
-    uVal2 = Script_Load();
-    *(uint32_t *)((int32_t)&globalData_0058a9f4 + iVal4) = uVal2;
-    iVal4 = iVal4 + 4;
-  } while (iVal4 < 0x24);
+    uintValue2 = Script_Load();
+    *(uint32_t *)((int32_t)&globalData_0058a9f4 + intValue4) = uintValue2;
+    intValue4 = intValue4 + 4;
+  } while (intValue4 < 0x24);
   globalData_0057d768 = &globalData_0057d76c;
   _globalData_0057d770 = &globalData_0057d768;
   _globalData_0057d76c = 0;
   globalData_0058a9e8 = &globalData_0058a9ec;
   _globalData_0058a9f0 = &globalData_0058a9e8;
   _globalData_0058a9ec = 0;
-  uPtr3 = &globalData_0058aa28;
+  uintPtr3 = &globalData_0058aa28;
   do {
-    uPtr3[1] = 0;
-    *uPtr3 = 0;
+    uintPtr3[1] = 0;
+    *uintPtr3 = 0;
     List_AddTail();
-    uPtr5 = uPtr3 + 0x198;
-    uPtr6 = uPtr3 + 8;
-    for (iVal4 = 400; iVal4 != 0; iVal4 = iVal4 + -1) {
-      *uPtr6 = 0;
-      uPtr6 = uPtr6 + 1;
+    uintPtr5 = uintPtr3 + 0x198;
+    uintPtr6 = uintPtr3 + 8;
+    for (intValue4 = 400; intValue4 != 0; intValue4 = intValue4 + -1) {
+      *uintPtr6 = 0;
+      uintPtr6 = uintPtr6 + 1;
     }
-    uPtr3[2] = 0xffffffff;
-    uPtr3[3] = 0xffffffff;
-    uPtr3[5] = 0;
-    uPtr3[6] = 0;
-    uPtr3[4] = 0;
-    uPtr3 = uPtr5;
-  } while ((int32_t)uPtr5 < 0x5bda28);
+    uintPtr3[2] = 0xffffffff;
+    uintPtr3[3] = 0xffffffff;
+    uintPtr3[5] = 0;
+    uintPtr3[6] = 0;
+    uintPtr3[4] = 0;
+    uintPtr3 = uintPtr5;
+  } while ((int32_t)uintPtr5 < 0x5bda28);
   globalData_005bda28 = &globalData_005bda2c;
   _globalData_005bda30 = &globalData_005bda28;
   _globalData_005bda2c = 0;
   globalData_0057d758 = &globalData_0057d75c;
   _globalData_0057d760 = &globalData_0057d758;
   _globalData_0057d75c = 0;
-  uPtr3 = &globalData_0057d778;
+  uintPtr3 = &globalData_0057d778;
   do {
-    uPtr3[1] = 0;
-    *uPtr3 = 0;
+    uintPtr3[1] = 0;
+    *uintPtr3 = 0;
     List_AddTail();
-    uPtr3 = uPtr3 + 3;
-  } while ((int32_t)uPtr3 < 0x57d838);
+    uintPtr3 = uintPtr3 + 3;
+  } while ((int32_t)uintPtr3 < 0x57d838);
   globalData_0058aa18 = &globalData_0058aa1c;
   _globalData_0058aa20 = &globalData_0058aa18;
   _globalData_0058aa1c = 0;
@@ -120,28 +120,28 @@ uint32_t HumanAI_Init(void)
   globalData_0057e1b8 = &globalData_0057e1bc;
   _globalData_0057e1c0 = &globalData_0057e1b8;
   _globalData_0057e1bc = 0;
-  uPtr3 = &globalData_0057c758;
+  uintPtr3 = &globalData_0057c758;
   do {
-    uPtr3[1] = 0;
-    *uPtr3 = 0;
+    uintPtr3[1] = 0;
+    *uintPtr3 = 0;
     List_AddTail();
-    uPtr6 = uPtr3 + 6;
-    uPtr3[3] = uPtr3 + 4;
-    uPtr3[5] = uPtr3 + 3;
-    uPtr3[4] = 0;
-    uPtr3[2] = 0;
-    uPtr3 = uPtr6;
-  } while ((int32_t)uPtr6 < 0x57cd58);
-  uPtr3 = &globalData_0057cd58;
+    uintPtr6 = uintPtr3 + 6;
+    uintPtr3[3] = uintPtr3 + 4;
+    uintPtr3[5] = uintPtr3 + 3;
+    uintPtr3[4] = 0;
+    uintPtr3[2] = 0;
+    uintPtr3 = uintPtr6;
+  } while ((int32_t)uintPtr6 < 0x57cd58);
+  uintPtr3 = &globalData_0057cd58;
   do {
-    uPtr3[1] = 0;
-    *uPtr3 = 0;
+    uintPtr3[1] = 0;
+    *uintPtr3 = 0;
     List_AddTail();
-    uPtr3[3] = 0xffffffff;
-    uPtr3[2] = 0xffffffff;
-    uPtr3[4] = 0;
-    uPtr3 = uPtr3 + 5;
-  } while ((int32_t)uPtr3 < 0x57d758);
+    uintPtr3[3] = 0xffffffff;
+    uintPtr3[2] = 0xffffffff;
+    uintPtr3[4] = 0;
+    uintPtr3 = uintPtr3 + 5;
+  } while ((int32_t)uintPtr3 < 0x57d758);
   _globalData_005bda38 = 0;
   _globalData_005bda3c = 0;
   _globalData_005bda40 = 0;
@@ -150,5 +150,5 @@ uint32_t HumanAI_Init(void)
   _globalData_005bda4c = 0;
   _globalData_005bda50 = 0;
   _globalData_005bda54 = 0;
-  return;
+  return 0;
 }

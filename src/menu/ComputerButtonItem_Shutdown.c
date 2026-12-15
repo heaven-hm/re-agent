@@ -18,5 +18,5 @@
 uint32_t ComputerButtonItem_Shutdown(void)
 {
   TaskType_Free(globalData_005be2b4);
-  return;
+  return 0;
 }

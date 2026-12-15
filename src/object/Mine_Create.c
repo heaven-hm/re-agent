@@ -3,7 +3,7 @@
  *
  * Name      : Mine_Create
  * Module    : object
- * Signature : uint32_t Mine_Create(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Mine_Create(int32_t matrix, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "object.h"
 
-uint32_t Mine_Create(int32_t arg1, uint32_t arg2)
+uint32_t Mine_Create(int32_t matrix, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t taskList1;
+  uint32_t type;
 
-  uVal1 = Game_GetTaskList1(arg1);
-  QTaskList_Add(uVal1);
-  uVal1 = Mine_GetList(arg1);
-  QTaskList_Add(uVal1);
-  uVal1 = Game_GetCutsceneList(arg1);
-  QTaskList_Add(uVal1);
-  uVal2 = ExplodeObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[uVal2 & 0xffff])(arg1,arg2);
-  ExplodeObject_Setup(arg1,0x3f800000,0x40000000,0,0x3f800000,0,5,1,string_explo_proxy_0054063c);
-  Game_DataSymbolLoad(arg1 + 0x170,string_136_01_1_00540630);
-  *(uint32_t *)(arg1 + 0x238) = 0;
-  *(uint32_t *)(arg1 + 0x23c) = 0;
-  *(uint32_t *)(arg1 + 0x240) = 0x3f400000;
-  *(uint32_t *)(arg1 + 0x244) = 0x40400000;
-  *(uint8_t *)(arg1 + 0x248) = 0;
-  return;
+  taskList1 = Game_GetTaskList1(matrix);
+  QTaskList_Add(taskList1);
+  taskList1 = Mine_GetList(matrix);
+  QTaskList_Add(taskList1);
+  taskList1 = Game_GetCutsceneList(matrix);
+  QTaskList_Add(taskList1);
+  type = ExplodeObject_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(matrix,arg);
+  ExplodeObject_Setup(matrix,0x3f800000,0x40000000,0,0x3f800000,0,5,1,string_explo_proxy_0054063c);
+  Game_DataSymbolLoad(matrix + 0x170,string_136_01_1_00540630);
+  *(uint32_t *)(matrix + 0x238) = 0;
+  *(uint32_t *)(matrix + 0x23c) = 0;
+  *(uint32_t *)(matrix + 0x240) = 0x3f400000;
+  *(uint32_t *)(matrix + 0x244) = 0x40400000;
+  *(uint8_t *)(matrix + 0x248) = 0;
+  return 0;
 }

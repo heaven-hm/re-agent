@@ -18,7 +18,7 @@
 uint32_t ComputerObject_GetEvent2(void)
 {
   if (globalData_0053f584 == -1) {
-    globalData_0053f584 = QTask_UnableToAllocateEven(0x181);
+    globalData_0053f584 = TaskEvent_Alloc(0x181);
   }
-  return;
+  return 0;
 }

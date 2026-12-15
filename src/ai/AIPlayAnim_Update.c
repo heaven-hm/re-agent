@@ -3,7 +3,7 @@
  *
  * Name      : AIPlayAnim_Update
  * Module    : ai
- * Signature : uint32_t AIPlayAnim_Update(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t AIPlayAnim_Update(uint32_t aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "ai.h"
 
-uint32_t AIPlayAnim_Update(uint32_t arg1, int32_t arg2)
+uint32_t AIPlayAnim_Update(uint32_t aiState, int32_t valueA)
 {
-  char cVal1;
+  char charValue1;
 
   Debug_Log
-            (arg1,0xffffffff,string_Playing_animation_d_00541b18,
-             *(uint32_t *)(*(int32_t *)(arg2 + 0x28) + 8));
-  cVal1 = HumanAI_InPose(arg1,3);
-  if (cVal1 != '\0') {
-    Debug_Log(arg1,0xffffffff,string_In_progress_00541b0c);
-    return;
+            (aiState,0xffffffff,string_Playing_animation_d_00541b18,
+             *(uint32_t *)(*(int32_t *)(valueA + 0x28) + 8));
+  charValue1 = HumanAI_InPose(aiState,3);
+  if (charValue1 != '\0') {
+    Debug_Log(aiState,0xffffffff,string_In_progress_00541b0c);
+    return 0;
   }
-  if (*(char *)(*(int32_t *)(arg2 + 0x28) + 0xc) != '\0') {
-    HumanAI_EndAction(arg1,arg2);
-    return;
+  if (*(char *)(*(int32_t *)(valueA + 0x28) + 0xc) != '\0') {
+    HumanAI_EndAction(aiState,valueA);
+    return 0;
   }
-  cVal1 = HumanAI_InPose(arg1,0);
-  if (cVal1 == '\0') {
-    Debug_Log(arg1,0xffffffff,string_Waiting_for_standstate_00541af4);
-    return;
+  charValue1 = HumanAI_InPose(aiState,0);
+  if (charValue1 == '\0') {
+    Debug_Log(aiState,0xffffffff,string_Waiting_for_standstate_00541af4);
+    return 0;
   }
-  Debug_Log(arg1,0xffffffff,string_Requesting_action_00541ae0);
-  HumanAI_SetChannel(arg1,3,(float)*(int32_t *)(*(int32_t *)(arg2 + 0x28) + 8));
-  *(uint8_t *)(*(int32_t *)(arg2 + 0x28) + 0xc) = 1;
-  return;
+  Debug_Log(aiState,0xffffffff,string_Requesting_action_00541ae0);
+  HumanAI_SetChannel(aiState,3,(float)*(int32_t *)(*(int32_t *)(valueA + 0x28) + 8));
+  *(uint8_t *)(*(int32_t *)(valueA + 0x28) + 0xc) = 1;
+  return 0;
 }

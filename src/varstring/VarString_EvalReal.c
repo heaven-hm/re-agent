@@ -3,7 +3,7 @@
  *
  * Name      : VarString_EvalReal
  * Module    : varstring
- * Signature : long double VarString_EvalReal(int32_t arg1, uint32_t arg2)
+ * Signature : long double VarString_EvalReal(int32_t vector, uint32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "varstring.h"
 
-long double VarString_EvalReal(int32_t arg1, uint32_t arg2)
+long double VarString_EvalReal(int32_t vector, uint32_t task)
 {
-  long double fVal1;
+  long double floatValue1;
 
-  if (*(int32_t *)(arg1 + 4) != 0) {
-    VarString_CheckRefs(arg1);
-    if (*(int32_t *)(arg1 + 4) != 0) goto label_004f171d;
+  if (*(int32_t *)(vector + 4) != 0) {
+    VarString_CheckRefs(vector);
+    if (*(int32_t *)(vector + 4) != 0) goto label_004f171d;
   }
-  VarString_Bind(arg1,arg2);
+  VarString_Bind(vector,task);
 label_004f171d:
-  if (*(int32_t *)(arg1 + 8) == 0) {
+  if (*(int32_t *)(vector + 8) == 0) {
     return (long double)0.0;
   }
-  fVal1 = (long double)Expr_EvalReal(*(int32_t *)(arg1 + 8));
-  return fVal1;
+  floatValue1 = (long double)Expr_EvalReal(*(int32_t *)(vector + 8));
+  return floatValue1;
 }

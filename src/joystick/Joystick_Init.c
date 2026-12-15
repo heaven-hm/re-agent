@@ -18,48 +18,48 @@
 uint32_t Joystick_Init(void)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  int32_t iVal5;
-  uint32_t * uPtr6;
+  uint32_t hInstance;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  int32_t intValue5;
+  uint32_t * uintPtr6;
 
-  iVal5 = 0;
+  intValue5 = 0;
   globalData_00a7b638 = 0;
-  uVal2 = AppContext_GethInstance(0x700,&globalData_00a7b4f0,0);
-  iVal3 = Unresolved_004AF740(uVal2);
-  if (iVal3 != 0) {
+  hInstance = AppContext_GethInstance(0x700,&globalData_00a7b4f0,0);
+  intValue3 = ImportThunk_DirectInputCreateA(hInstance);
+  if (intValue3 != 0) {
     Error_Show(string_Could_not_create_DirectInput_joy_0054e950);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  (**(CodePointer **)(*globalData_00a7b4f0 + 0x10))(globalData_00a7b4f0,4,Joystick_EnumDevice,0,1);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a7b4f0)) + 0x10))(globalData_00a7b4f0,4,Joystick_EnumDevice,0,1);
   if ((globalData_00a7b638 != 0) && (0 < globalData_00a7b638)) {
-    uPtr4 = &globalData_00a7b4e0;
-    uPtr6 = &globalData_00a7b430;
+    uintPtr4 = &globalData_00a7b4e0;
+    uintPtr6 = &globalData_00a7b430;
     do {
-      iVal3 = Joystick_Acquire(iVal5);
-      if (iVal3 == 0) {
+      intValue3 = Joystick_Acquire(intValue5);
+      if (intValue3 == 0) {
         Error_Show(string_Could_not_acquire_one_or_more_jo_0054e920);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      ptrVal1 = (int32_t *)*uPtr4;
-      *uPtr6 = 0x2c;
-      iVal3 = (**(CodePointer **)(*ptrVal1 + 0xc))(ptrVal1,uPtr6);
-      if (iVal3 != 0) {
+      ptrVal1 = (int32_t *)*uintPtr4;
+      *uintPtr6 = 0x2c;
+      intValue3 = (**(CodePointer **)(*ptrVal1 + 0xc))(ptrVal1,uintPtr6);
+      if (intValue3 != 0) {
         Error_Show(string_Could_not_get_capabilities_for_o_0054e8e8);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      Joystick_InitInput(iVal5);
-      iVal5 = iVal5 + 1;
-      uPtr6 = uPtr6 + 0xb;
-      uPtr4 = uPtr4 + 1;
-    } while (iVal5 < globalData_00a7b638);
+      Joystick_InitInput(intValue5);
+      intValue5 = intValue5 + 1;
+      uintPtr6 = uintPtr6 + 0xb;
+      uintPtr4 = uintPtr4 + 1;
+    } while (intValue5 < globalData_00a7b638);
   }
-  return;
+  return 0;
 }

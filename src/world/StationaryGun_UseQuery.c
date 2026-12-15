@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_UseQuery
  * Module    : world
- * Signature : uint32_t StationaryGun_UseQuery(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t StationaryGun_UseQuery(int32_t object, int32_t quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_UseQuery(int32_t arg1, int32_t arg2)
+uint32_t StationaryGun_UseQuery(int32_t object, int32_t quat)
 {
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  if (*(char *)(arg1 + 0x21c) == '\0') {
-    Model_GetPoint(&stackD_18,arg1,0);
-    stackD_18 = stackD_18 + *(double *)(arg1 + 0x20);
-    stackD_10 = stackD_10 + *(double *)(arg1 + 0x28);
-    stackD_8 = stackD_8 + *(double *)(arg1 + 0x30);
-    if (0.0 <= (double)*(float *)(arg1 + 0x74) * (*(double *)(arg2 + 8) - stackD_18) +
-               (double)*(float *)(arg1 + 0x80) * (*(double *)(arg2 + 0x10) - stackD_10) +
-               (double)*(float *)(arg1 + 0x8c) * (*(double *)(arg2 + 0x18) - stackD_8)) {
-      UseQuery_Consider(arg2,arg1,&stackD_18);
+  if (*(char *)(object + 0x21c) == '\0') {
+    Model_GetPoint(&stackDouble_18,object,0);
+    stackDouble_18 = stackDouble_18 + *(double *)(object + 0x20);
+    stackDouble_10 = stackDouble_10 + *(double *)(object + 0x28);
+    stackDouble_8 = stackDouble_8 + *(double *)(object + 0x30);
+    if (0.0 <= (double)*(float *)(object + 0x74) * (*(double *)(quat + 8) - stackDouble_18) +
+               (double)*(float *)(object + 0x80) * (*(double *)(quat + 0x10) - stackDouble_10) +
+               (double)*(float *)(object + 0x8c) * (*(double *)(quat + 0x18) - stackDouble_8)) {
+      UseQuery_Consider(quat,object,&stackDouble_18);
     }
   }
-  return;
+  return 0;
 }

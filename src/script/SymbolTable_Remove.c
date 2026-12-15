@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Remove
  * Module    : script
- * Signature : uint32_t SymbolTable_Remove(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t SymbolTable_Remove(uint32_t table, uint32_t name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Remove(uint32_t arg1, uint32_t arg2)
+uint32_t SymbolTable_Remove(uint32_t table, uint32_t name)
 {
-  uint32_t uVal1;
-  char cVal2;
+  uint32_t uintValue1;
+  char find;
 
-  uVal1 = arg2;
-  cVal2 = SymbolTable_Find(arg1,&arg2,arg2);
-  if (cVal2 != '\0') {
-    List_Remove(arg2);
-    Mem_Free(arg2);
-    return;
+  uintValue1 = name;
+  find = SymbolTable_Find(table,&name,name);
+  if (find != '\0') {
+    List_Remove(name);
+    Mem_Free(name);
+    return 0;
   }
-  Error_Show(string_Unable_to_remove_symbol_s_no_00547e48,uVal1);
+  Error_Show(string_Unable_to_remove_symbol_s_no_00547e48,uintValue1);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

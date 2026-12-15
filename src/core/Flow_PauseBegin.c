@@ -21,5 +21,5 @@ uint32_t Flow_PauseBegin(void)
     globalData_00567c78 = Timer_GetMs();
   }
   globalData_00567c80 = globalData_00567c80 + 1;
-  return;
+  return 0;
 }

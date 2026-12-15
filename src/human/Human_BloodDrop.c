@@ -3,7 +3,7 @@
  *
  * Name      : Human_BloodDrop
  * Module    : human
- * Signature : uint32_t Human_BloodDrop(int32_t *arg1)
+ * Signature : uint32_t Human_BloodDrop(int32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,68 +15,68 @@
  */
 #include "human.h"
 
-uint32_t Human_BloodDrop(int32_t *arg1)
+uint32_t Human_BloodDrop(int32_t * arg)
 {
-  float fVal1;
-  double dVal2;
-  double dVal3;
-  double dVal4;
-  double dVal5;
-  double dVal6;
-  double dVal7;
+  float floatValue1;
+  double doubleValue2;
+  double doubleValue3;
+  double doubleValue4;
+  double doubleValue5;
+  double doubleValue6;
+  double doubleValue7;
   int32_t * ptrVal8;
-  uint32_t uVal9;
-  uint32_t uVal10;
-  int32_t iVal11;
-  long double fVal12;
+  uint32_t event;
+  uint32_t random;
+  int32_t intValue11;
+  long double floatValue12;
   int32_t * piStack_10;
-  uint32_t stackU_c;
-  float stackF_8;
-  float stackF_4;
+  uint32_t stackUint_c;
+  float stackFloat_8;
+  float stackFloat_4;
 
-  ptrVal8 = (int32_t *)*arg1;
-  uVal9 = BulletHole_GetEvent();
-  if ((&globalData_00a96ae0)[(uVal9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*ptrVal8 + 0x1c)] != 0) {
-    dVal2 = *(double *)(arg1 + 2);
-    dVal3 = *(double *)(arg1 + 8);
-    dVal4 = *(double *)(arg1 + 4);
-    dVal5 = *(double *)(arg1 + 10);
-    dVal6 = *(double *)(arg1 + 6);
-    dVal7 = *(double *)(arg1 + 0xc);
+  ptrVal8 = (int32_t *)*arg;
+  event = BulletHole_GetEvent();
+  if ((&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*ptrVal8 + 0x1c)] != 0) {
+    doubleValue2 = *(double *)(arg + 2);
+    doubleValue3 = *(double *)(arg + 8);
+    doubleValue4 = *(double *)(arg + 4);
+    doubleValue5 = *(double *)(arg + 10);
+    doubleValue6 = *(double *)(arg + 6);
+    doubleValue7 = *(double *)(arg + 0xc);
     if ((((float)ptrVal8[0xe] != 0.0) || ((float)ptrVal8[0xf] != 0.0)) || ((float)ptrVal8[0x10] != 0.0)
        ) {
-      fVal1 = 1.0 / SQRT((float)ptrVal8[0x10] * (float)ptrVal8[0x10] +
+      floatValue1 = 1.0 / SQRT((float)ptrVal8[0x10] * (float)ptrVal8[0x10] +
                          (float)ptrVal8[0xf] * (float)ptrVal8[0xf] +
                          (float)ptrVal8[0xe] * (float)ptrVal8[0xe]);
-      ptrVal8[0xe] = (int32_t)((float)ptrVal8[0xe] * fVal1);
-      ptrVal8[0xf] = (int32_t)((float)ptrVal8[0xf] * fVal1);
-      ptrVal8[0x10] = (int32_t)((float)ptrVal8[0x10] * fVal1);
+      ptrVal8[0xe] = (int32_t)((float)ptrVal8[0xe] * floatValue1);
+      ptrVal8[0xf] = (int32_t)((float)ptrVal8[0xf] * floatValue1);
+      ptrVal8[0x10] = (int32_t)((float)ptrVal8[0x10] * floatValue1);
     }
-    if ((dVal2 - dVal3) * (double)(float)ptrVal8[0xe] +
-        (dVal4 - dVal5) * (double)(float)ptrVal8[0xf] + (dVal6 - dVal7) * (double)(float)ptrVal8[0x10]
+    if ((doubleValue2 - doubleValue3) * (double)(float)ptrVal8[0xe] +
+        (doubleValue4 - doubleValue5) * (double)(float)ptrVal8[0xf] + (doubleValue6 - doubleValue7) * (double)(float)ptrVal8[0x10]
         < 0.0) {
-      uVal10 = Game_GetRandom();
-      fVal12 = (long double)Random_Float(uVal10);
-      fVal1 = (float)(fVal12 * (long double)204.8 + (long double)102.4);
-      uVal10 = Game_GetRandom(2);
-      iVal11 = Random_Int(uVal10);
-      if (iVal11 == 0) {
-        stackF_8 = (float)(globalData_005bdb14 + 0x18);
+      random = Game_GetRandom();
+      floatValue12 = (long double)Random_Float(random);
+      floatValue1 = (float)(floatValue12 * (long double)204.8 + (long double)102.4);
+      random = Game_GetRandom(2);
+      intValue11 = Random_Int(random);
+      if (intValue11 == 0) {
+        stackFloat_8 = (float)(globalData_005bdb14 + 0x18);
       }
-      else if (iVal11 == 1) {
-        stackF_8 = (float)(globalData_005bdb04 + 0x18);
+      else if (intValue11 == 1) {
+        stackFloat_8 = (float)(globalData_005bdb04 + 0x18);
       }
       else {
-        stackF_8 = fVal1;
+        stackFloat_8 = floatValue1;
       }
-      iVal11 = *ptrVal8;
-      stackU_c = 0;
+      intValue11 = *ptrVal8;
+      stackUint_c = 0;
       piStack_10 = ptrVal8;
-      stackF_4 = fVal1;
-      uVal9 = BulletHole_GetEvent();
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal11 + 0x1c)])
-                (iVal11,&piStack_10);
+      stackFloat_4 = floatValue1;
+      event = BulletHole_GetEvent();
+      (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue11 + 0x1c)])
+                (intValue11,&piStack_10);
     }
   }
-  return;
+  return 0;
 }

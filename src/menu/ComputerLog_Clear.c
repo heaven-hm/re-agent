@@ -18,5 +18,5 @@
 uint32_t ComputerLog_Clear(void)
 {
   globalData_005bdd6c = 0;
-  return;
+  return 0;
 }

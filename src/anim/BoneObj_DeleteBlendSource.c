@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_DeleteBlendSource
  * Module    : anim
- * Signature : uint32_t BoneObj_DeleteBlendSource(uint32_t *arg1)
+ * Signature : uint32_t BoneObj_DeleteBlendSource(uint32_t * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_DeleteBlendSource(uint32_t *arg1)
+uint32_t BoneObj_DeleteBlendSource(uint32_t * text)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  int32_t intValue4;
 
-  if ((CodePointer *)arg1[3] != (CodePointer *)0x0) {
-    (*(CodePointer *)arg1[3])(arg1[4]);
+  if ((CodePointer *)text[3] != (CodePointer *)0x0) {
+    (*(CodePointer *)text[3])(text[4]);
   }
-  arg1[4] = 0;
-  arg1[3] = 0;
-  *arg1 = 0;
-  arg1[1] = 0;
-  arg1[2] = 0;
-  iVal1 = *(int32_t *)(globalData_00a54604 + (int32_t)arg1);
+  text[4] = 0;
+  text[3] = 0;
+  *text = 0;
+  text[1] = 0;
+  text[2] = 0;
+  intValue1 = *(int32_t *)(globalData_00a54604 + (int32_t)text);
   globalData_00a545f8 = globalData_00a545f8 + -1;
-  if (iVal1 != globalData_00a545f8) {
-    iVal4 = *(int32_t *)(globalData_00a545f4 + globalData_00a545f8 * 4) * globalData_00a54600 + globalData_00a545f0;
-    uVal2 = *(uint32_t *)(globalData_00a545f4 + iVal1 * 4);
-    iVal3 = *(int32_t *)(globalData_00a54604 + iVal4);
-    *(uint32_t *)(globalData_00a545f4 + iVal1 * 4) = *(uint32_t *)(globalData_00a545f4 + iVal3 * 4);
-    *(uint32_t *)(globalData_00a545f4 + iVal3 * 4) = uVal2;
-    *(int32_t *)(globalData_00a54604 + iVal4) = iVal1;
+  if (intValue1 != globalData_00a545f8) {
+    intValue4 = *(int32_t *)(globalData_00a545f4 + globalData_00a545f8 * 4) * globalData_00a54600 + globalData_00a545f0;
+    uintValue2 = *(uint32_t *)(globalData_00a545f4 + intValue1 * 4);
+    intValue3 = *(int32_t *)(globalData_00a54604 + intValue4);
+    *(uint32_t *)(globalData_00a545f4 + intValue1 * 4) = *(uint32_t *)(globalData_00a545f4 + intValue3 * 4);
+    *(uint32_t *)(globalData_00a545f4 + intValue3 * 4) = uintValue2;
+    *(int32_t *)(globalData_00a54604 + intValue4) = intValue1;
   }
-  return;
+  return 0;
 }

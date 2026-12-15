@@ -22,5 +22,5 @@ uint32_t RainDynCubeObj_Shutdown(void)
   QTaskList_Free(globalData_00a76ccc);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e2cc) & 0xFFFFULL))));
   globalData_0054e2cc = 0x181;
-  return;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t ComputerMenu_Delete(void)
 {
   globalData_005be2b0 = 0;
-  return;
+  return 0;
 }

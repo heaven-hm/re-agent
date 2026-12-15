@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SetCamera
  * Module    : human
- * Signature : uint32_t HumanView_SetCamera(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
+ * Signature : uint32_t HumanView_SetCamera(int32_t vector, uint32_t * position, uint32_t * rotation)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanView_SetCamera(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
+uint32_t HumanView_SetCamera(int32_t vector, uint32_t * position, uint32_t * rotation)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  *(uint8_t *)(arg1 + 0x13a) = 1;
-  uPtr2 = (uint32_t *)(arg1 + 0x140);
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = *arg2;
-    arg2 = arg2 + 1;
-    uPtr2 = uPtr2 + 1;
+  *(uint8_t *)(vector + 0x13a) = 1;
+  uintPtr2 = (uint32_t *)(vector + 0x140);
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = *position;
+    position = position + 1;
+    uintPtr2 = uintPtr2 + 1;
   }
-  uPtr2 = (uint32_t *)(arg1 + 0x158);
-  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = *arg3;
-    arg3 = arg3 + 1;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = (uint32_t *)(vector + 0x158);
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = *rotation;
+    rotation = rotation + 1;
+    uintPtr2 = uintPtr2 + 1;
   }
-  return;
+  return 0;
 }

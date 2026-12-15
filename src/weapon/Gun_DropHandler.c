@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DropHandler
  * Module    : weapon
- * Signature : uint32_t Gun_DropHandler(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Gun_DropHandler(int32_t group, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_DropHandler(int32_t arg1, uint32_t *arg2)
+uint32_t Gun_DropHandler(int32_t group, uint32_t * out)
 {
-  int32_t iVal1;
+  int32_t taskList2;
   int32_t * ptrVal2;
-  uint32_t uVal3;
+  uint32_t dynamic;
 
-  iVal1 = Game_GetTaskList2();
+  taskList2 = Game_GetTaskList2();
   ptrVal2 = (int32_t *)Game_GetTaskList2();
-  if (*ptrVal2 < *(int32_t *)(iVal1 + 4)) {
-    uVal3 = Level_GetDynamic(arg1 + 0x20,arg1 + 0x70,*(uint32_t *)(arg1 + 0x100),
-                                *(uint32_t *)(arg1 + 0x144));
-    uVal3 = GunPickup_New(uVal3);
-    *arg2 = uVal3;
-    *(uint8_t *)(arg1 + 0xfc) = 1;
-    return;
+  if (*ptrVal2 < *(int32_t *)(taskList2 + 4)) {
+    dynamic = Level_GetDynamic(group + 0x20,group + 0x70,*(uint32_t *)(group + 0x100),
+                                *(uint32_t *)(group + 0x144));
+    dynamic = GunPickup_New(dynamic);
+    *out = dynamic;
+    *(uint8_t *)(group + 0xfc) = 1;
+    return 0;
   }
-  *arg2 = 0;
-  return;
+  *out = 0;
+  return 0;
 }

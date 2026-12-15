@@ -19,5 +19,5 @@ uint32_t PatrolPathCommand_Close(void)
 {
   TaskType_Free(globalData_0053dfcc);
   QTaskList_Free(globalData_005bda68);
-  return;
+  return 0;
 }

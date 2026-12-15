@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_RotateEuler
  * Module    : core
- * Signature : uint32_t Matrix_RotateEuler(float *arg1, float *arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+ * Signature : uint32_t Matrix_RotateEuler(float * out, float * matrix, uint32_t axisX, uint32_t axisY, uint32_t axisZ)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "core.h"
 
-uint32_t Matrix_RotateEuler(float *arg1, float *arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+uint32_t Matrix_RotateEuler(float * out, float * matrix, uint32_t axisX, uint32_t axisY, uint32_t axisZ)
 {
-  int32_t iVal1;
-  float * fPtr2;
-  float local_50;
-  float local_4c;
-  float local_48;
-  float local_44;
-  float local_40;
-  float local_3c;
-  float local_38;
-  float local_34;
-  float local_30;
-  int32_t local_2c;
-  float local_28 [4];
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
-  int32_t local_4;
+  int32_t intValue1;
+  float * floatPtr2;
+  float localVar_50;
+  float localVar_4c;
+  float localVar_48;
+  float localVar_44;
+  float localVar_40;
+  float localVar_3c;
+  float localVar_38;
+  float localVar_34;
+  float localVar_30;
+  int32_t localVar_2c;
+  float localVar_28 [4];
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
+  int32_t localVar_4;
 
-  Matrix_SetEuler(&local_50,arg3,arg4,arg5);
-  local_28[0] = local_4c * arg2[3] + local_48 * arg2[6] + local_50 * *arg2;
-  local_28[1] = local_4c * arg2[4] + local_48 * arg2[7] + local_50 * arg2[1];
-  local_28[2] = local_4c * arg2[5] + local_48 * arg2[8] + local_50 * arg2[2];
-  local_28[3] = local_40 * arg2[3] + local_3c * arg2[6] + local_44 * *arg2;
-  local_18 = local_40 * arg2[4] + local_3c * arg2[7] + local_44 * arg2[1];
-  local_14 = local_40 * arg2[5] + local_3c * arg2[8] + local_44 * arg2[2];
-  local_10 = local_34 * arg2[3] + local_30 * arg2[6] + local_38 * *arg2;
-  local_c = local_34 * arg2[4] + local_30 * arg2[7] + local_38 * arg2[1];
-  local_4 = (int32_t)arg2[9] + 1 + local_2c;
-  local_8 = local_34 * arg2[5] + local_30 * arg2[8] + local_38 * arg2[2];
-  fPtr2 = local_28;
-  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *fPtr2;
-    fPtr2 = fPtr2 + 1;
-    arg1 = arg1 + 1;
+  Matrix_SetEuler(&localVar_50,axisX,axisY,axisZ);
+  localVar_28[0] = localVar_4c * matrix[3] + localVar_48 * matrix[6] + localVar_50 * *matrix;
+  localVar_28[1] = localVar_4c * matrix[4] + localVar_48 * matrix[7] + localVar_50 * matrix[1];
+  localVar_28[2] = localVar_4c * matrix[5] + localVar_48 * matrix[8] + localVar_50 * matrix[2];
+  localVar_28[3] = localVar_40 * matrix[3] + localVar_3c * matrix[6] + localVar_44 * *matrix;
+  localVar_18 = localVar_40 * matrix[4] + localVar_3c * matrix[7] + localVar_44 * matrix[1];
+  localVar_14 = localVar_40 * matrix[5] + localVar_3c * matrix[8] + localVar_44 * matrix[2];
+  localVar_10 = localVar_34 * matrix[3] + localVar_30 * matrix[6] + localVar_38 * *matrix;
+  localVar_c = localVar_34 * matrix[4] + localVar_30 * matrix[7] + localVar_38 * matrix[1];
+  localVar_4 = (int32_t)matrix[9] + 1 + localVar_2c;
+  localVar_8 = localVar_34 * matrix[5] + localVar_30 * matrix[8] + localVar_38 * matrix[2];
+  floatPtr2 = localVar_28;
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *out = *floatPtr2;
+    floatPtr2 = floatPtr2 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

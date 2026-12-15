@@ -3,7 +3,7 @@
  *
  * Name      : Config_FillMissionTextBox
  * Module    : config
- * Signature : uint32_t Config_FillMissionTextBox(uint32_t *arg1)
+ * Signature : uint32_t Config_FillMissionTextBox(uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "config.h"
 
-uint32_t Config_FillMissionTextBox(uint32_t *arg1)
+uint32_t Config_FillMissionTextBox(uint32_t * out)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint8_t ** uPtrPtr3;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t first;
+  int32_t find;
+  uint8_t ** uintPtrPtr3;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal1 = Mission_GetFirst();
-  while (iVal1 != -1) {
-    iVal2 = Mission_Find(iVal1);
-    TextBox_AddItem(iVal2 + 0x24,iVal1);
-    iVal1 = *(int32_t *)(iVal2 + 0x4a4);
+  first = Mission_GetFirst();
+  while (first != -1) {
+    find = Mission_Find(first);
+    TextBox_AddItem(find + 0x24,first);
+    first = *((int32_t *)igi_ptr((uintptr_t)((find + 0x4a4))));
   }
-  stackPtrArr_18[0] = (uint8_t *)0x0;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x0;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr3 = stackPtrArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr3;
-    uPtrPtr3 = uPtrPtr3 + 1;
-    arg1 = arg1 + 1;
+  stackPtrArray_18[0] = (uint8_t *)0x0;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x0;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr3 = stackPtrArray_18;
+  for (first = 6; first != 0; first = first + -1) {
+    *out = *uintPtrPtr3;
+    uintPtrPtr3 = uintPtrPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

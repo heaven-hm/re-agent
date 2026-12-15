@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_ChooseEvade
  * Module    : ai
- * Signature : uint32_t AICombat_ChooseEvade(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t AICombat_ChooseEvade(int32_t aiState, int32_t cdDrive)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_ChooseEvade(int32_t arg1, int32_t arg2)
+uint32_t AICombat_ChooseEvade(int32_t aiState, int32_t cdDrive)
 {
-  bool bVal1;
-  bool bVal2;
-  char cVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  long double fVal8;
-  long double fVal9;
+  bool byteValue1;
+  bool byteValue2;
+  char criteria;
+  uint32_t random;
+  int32_t frames;
+  uint32_t stairCriteria;
+  uint32_t uintValue7;
+  long double floatValue8;
+  long double floatValue9;
 
-  uVal4 = Game_GetRandom();
-  fVal8 = (long double)Random_Float(uVal4);
-  if (-1 < *(int32_t *)(arg1 + 0x3df8)) {
-    iVal5 = Flow_GetFrames();
-    if (iVal5 <= *(int32_t *)(arg1 + 0x3df8)) {
+  random = Game_GetRandom();
+  floatValue8 = (long double)Random_Float(random);
+  if (-1 < *(int32_t *)(aiState + 0x3df8)) {
+    frames = Flow_GetFrames();
+    if (frames <= *(int32_t *)(aiState + 0x3df8)) {
       return 0xffffffff;
     }
   }
-  iVal5 = Flow_GetFrames();
-  *(int32_t *)(arg1 + 0x3df8) = iVal5 + 10;
-  if (((*(int32_t *)(arg1 + 0x8cc) == 0) && (*(int32_t *)(arg1 + 0x8bc) == 0)) &&
-     (*(int32_t *)(arg1 + 0x8b8) == 0)) {
+  frames = Flow_GetFrames();
+  *(int32_t *)(aiState + 0x3df8) = frames + 10;
+  if (((*(int32_t *)(aiState + 0x8cc) == 0) && (*(int32_t *)(aiState + 0x8bc) == 0)) &&
+     (*(int32_t *)(aiState + 0x8b8) == 0)) {
     return 0xffffffff;
   }
-  uVal4 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c)));
-  uVal6 = AIGraph_GetStairCriteria();
-  cVal3 = GraphNode_HasCriteria(uVal4,uVal6);
-  if (cVal3 != '\0') {
+  random = Graph_GetNode(*(uint32_t *)(aiState + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c)));
+  stairCriteria = AIGraph_GetStairCriteria();
+  criteria = GraphNode_HasCriteria(random,stairCriteria);
+  if (criteria != '\0') {
     return 0xffffffff;
   }
-  uVal4 = Game_GetRandom();
-  fVal9 = (long double)Random_Float(uVal4);
-  if (fVal9 <= (long double)*(float *)(arg1 + 0x3d54)) {
-    if ((*(float *)(arg1 + 0x3d58) == 0.0) ||
-       ((*(float *)(arg1 + 0x3d58) < (float)fVal8 &&
-        (*(double *)(arg1 + 0x3db8) < *(double *)(arg2 + 8))))) {
+  random = Game_GetRandom();
+  floatValue9 = (long double)Random_Float(random);
+  if (floatValue9 <= (long double)*(float *)(aiState + 0x3d54)) {
+    if ((*(float *)(aiState + 0x3d58) == 0.0) ||
+       ((*(float *)(aiState + 0x3d58) < (float)floatValue8 &&
+        (*(double *)(aiState + 0x3db8) < *(double *)(cdDrive + 8))))) {
       return 0;
     }
-    uVal4 = Game_GetRandom();
-    fVal8 = (long double)Random_Float(uVal4);
-    uVal7 = HumanAI_CheckSides(arg1);
-    if (((uVal7 & 1) == 0) || (*(int32_t *)(arg1 + 0x3df4) == 1)) {
-      bVal1 = false;
+    random = Game_GetRandom();
+    floatValue8 = (long double)Random_Float(random);
+    uintValue7 = HumanAI_CheckSides(aiState);
+    if (((uintValue7 & 1) == 0) || (*(int32_t *)(aiState + 0x3df4) == 1)) {
+      byteValue1 = false;
     }
     else {
-      bVal1 = true;
+      byteValue1 = true;
     }
-    if (((uVal7 & 2) == 0) || (*(int32_t *)(arg1 + 0x3df4) == -1)) {
-      bVal2 = false;
+    if (((uintValue7 & 2) == 0) || (*(int32_t *)(aiState + 0x3df4) == -1)) {
+      byteValue2 = false;
     }
     else {
-      bVal2 = true;
+      byteValue2 = true;
     }
-    if ((bVal1) &&
-       ((*(float *)(arg1 + 0x3d60) == 0.0 || (*(float *)(arg1 + 0x3d60) < (float)fVal8)))) {
+    if ((byteValue1) &&
+       ((*(float *)(aiState + 0x3d60) == 0.0 || (*(float *)(aiState + 0x3d60) < (float)floatValue8)))) {
       return 1;
     }
-    if ((bVal2) &&
-       ((*(int32_t *)(arg1 + 0x3d60) == 0x3f800000 || ((float)fVal8 <= *(float *)(arg1 + 0x3d60)))
+    if ((byteValue2) &&
+       ((*(int32_t *)(aiState + 0x3d60) == 0x3f800000 || ((float)floatValue8 <= *(float *)(aiState + 0x3d60)))
        )) {
       return 2;
     }

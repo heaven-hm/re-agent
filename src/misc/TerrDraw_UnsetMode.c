@@ -18,7 +18,7 @@
 uint32_t TerrDraw_UnsetMode(void)
 {
   Pool_Free(&globalData_00a7f878);
-  (**(CodePointer **)(*globalData_00a7f890 + 8))(globalData_00a7f890);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a7f890)) + 8))(globalData_00a7f890);
   globalData_00a7f890 = (int32_t *)0x0;
-  return;
+  return 0;
 }

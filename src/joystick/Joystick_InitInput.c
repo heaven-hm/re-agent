@@ -3,7 +3,7 @@
  *
  * Name      : Joystick_InitInput
  * Module    : joystick
- * Signature : uint32_t Joystick_InitInput(int32_t arg1)
+ * Signature : uint32_t Joystick_InitInput(int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "joystick.h"
 
-uint32_t Joystick_InitInput(int32_t arg1)
+uint32_t Joystick_InitInput(int32_t index)
 {
-  int32_t iVal1;
+  int32_t entryOffset;
 
-  iVal1 = arg1 * 0x28;
-  (&globalData_00bcaa00)[iVal1] = (&globalData_00a7b4e0)[arg1] != 0;
-  (&globalData_00bcaa01)[iVal1] = 1;
-  (&globalData_00bcaa03)[iVal1] = 1;
-  (&globalData_00bcaa04)[iVal1] = 1;
-  (&globalData_00bcaa07)[iVal1] = (&globalData_00a7b440)[arg1 * 0x2c];
-  return;
+  entryOffset = index * 0x28;
+  (&globalData_00bcaa00)[entryOffset] = (&globalData_00a7b4e0)[index] != 0;
+  (&globalData_00bcaa01)[entryOffset] = 1;
+  (&globalData_00bcaa03)[entryOffset] = 1;
+  (&globalData_00bcaa04)[entryOffset] = 1;
+  (&globalData_00bcaa07)[entryOffset] = (&globalData_00a7b440)[index * 0x2c];
+  return 0;
 }

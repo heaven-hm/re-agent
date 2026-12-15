@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_GetPathPos
  * Module    : vehicle
- * Signature : uint32_t CarAI_GetPathPos(uint32_t arg1, uint32_t arg2, int32_t *arg3, int32_t arg4, int32_t arg5)
+ * Signature : uint32_t CarAI_GetPathPos(uint32_t out, uint32_t graph, int32_t * position, int32_t target, int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_GetPathPos(uint32_t arg1, uint32_t arg2, int32_t *arg3, int32_t arg4, int32_t arg5)
+uint32_t CarAI_GetPathPos(uint32_t out, uint32_t graph, int32_t * position, int32_t target, int32_t aiState)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t uVal3;
+  int32_t intValue1;
+  uint32_t * step;
+  uint32_t node;
 
-  AIGraph_FindNearest(&arg3,arg2,arg3);
-  iVal1 = arg4;
-  if (arg3 != (int32_t *)0x0) {
-    if (*arg3 != arg4) {
-      uPtr2 = (uint32_t *)AIGraph_GetStep(arg2,*arg3,arg4);
-      if (uPtr2 == (uint32_t *)0x0) {
-        Warning_Show(string_CarAI_Error_in_graph_d_No_lin_0053ba54,*(uint32_t *)(arg5 + 0x20),
-                     *arg3,iVal1);
-        return;
+  AIGraph_FindNearest(&position,graph,position);
+  intValue1 = target;
+  if (position != (int32_t *)0x0) {
+    if (*position != target) {
+      step = ((uint32_t *)igi_ptr((uintptr_t)(AIGraph_GetStep(graph,*position,target))));
+      if (step == (uint32_t *)0x0) {
+        Warning_Show(string_CarAI_Error_in_graph_d_No_lin_0053ba54,*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x20)))),
+                     *position,intValue1);
+        return 0;
       }
-      uVal3 = Graph_GetNode(arg2,*uPtr2);
-      Graph_GetNodePos(arg1,uVal3);
-      return;
+      node = Graph_GetNode(graph,*step);
+      Graph_GetNodePos(out,node);
+      return 0;
     }
-    Graph_GetNodePos(arg1,arg3);
+    Graph_GetNodePos(out,position);
   }
-  return;
+  return 0;
 }

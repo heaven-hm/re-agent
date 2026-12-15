@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Write
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Write(uint32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t SoundDefTriggerOnce_Write(uint32_t text, uint32_t * valueA)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,151 +15,151 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Write(uint32_t arg1, uint32_t *arg2)
+uint32_t SoundDefTriggerOnce_Write(uint32_t text, uint32_t * valueA)
 {
-  char cVal1;
-  char * cPtr2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  char * cPtr6;
-  int32_t iVal7;
-  char * cPtr8;
-  char local_408 [1028];
+  char charValue1;
+  char * charPtr2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  char * charPtr6;
+  int32_t intValue7;
+  char * charPtr8;
+  char localVar_408 [1028];
 
-  iVal7 = 0;
-  if (0 < (int32_t)arg2[1]) {
+  intValue7 = 0;
+  if (0 < (int32_t)valueA[1]) {
     do {
-      uVal3 = 0xffffffff;
-      cPtr6 = &globalData_0054da30;
+      uintValue3 = 0xffffffff;
+      charPtr6 = &globalData_0054da30;
       do {
-        cPtr2 = cPtr6;
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
-        cPtr2 = cPtr6 + 1;
-        cVal1 = *cPtr6;
-        cPtr6 = cPtr2;
-      } while (cVal1 != '\0');
-      uVal3 = ~uVal3;
-      iVal4 = -1;
-      cPtr6 = (char *)*arg2;
+        charPtr2 = charPtr6;
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
+        charPtr2 = charPtr6 + 1;
+        charValue1 = *charPtr6;
+        charPtr6 = charPtr2;
+      } while (charValue1 != '\0');
+      uintValue3 = ~uintValue3;
+      intValue4 = -1;
+      charPtr6 = (char *)*valueA;
       do {
-        cPtr8 = cPtr6;
-        if (iVal4 == 0) break;
-        iVal4 = iVal4 + -1;
-        cPtr8 = cPtr6 + 1;
-        cVal1 = *cPtr6;
-        cPtr6 = cPtr8;
-      } while (cVal1 != '\0');
-      cPtr6 = cPtr2 + -uVal3;
-      cPtr2 = cPtr8 + -1;
-      for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-        *(uint32_t *)cPtr2 = *(uint32_t *)cPtr6;
-        cPtr6 = cPtr6 + 4;
-        cPtr2 = cPtr2 + 4;
+        charPtr8 = charPtr6;
+        if (intValue4 == 0) break;
+        intValue4 = intValue4 + -1;
+        charPtr8 = charPtr6 + 1;
+        charValue1 = *charPtr6;
+        charPtr6 = charPtr8;
+      } while (charValue1 != '\0');
+      charPtr6 = charPtr2 + -uintValue3;
+      charPtr2 = charPtr8 + -1;
+      for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+        *(uint32_t *)charPtr2 = *(uint32_t *)charPtr6;
+        charPtr6 = charPtr6 + 4;
+        charPtr2 = charPtr2 + 4;
       }
-      iVal7 = iVal7 + 1;
-      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *cPtr2 = *cPtr6;
-        cPtr6 = cPtr6 + 1;
-        cPtr2 = cPtr2 + 1;
+      intValue7 = intValue7 + 1;
+      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *charPtr2 = *charPtr6;
+        charPtr6 = charPtr6 + 1;
+        charPtr2 = charPtr2 + 1;
       }
-    } while (iVal7 < (int32_t)arg2[1]);
+    } while (intValue7 < (int32_t)valueA[1]);
   }
-  cPtr6 = &globalData_00538378;
-  if (*(char *)(arg1 + 0xe1) == '\0') {
-    cPtr6 = string_FALSE_00538370;
+  charPtr6 = &globalData_00538378;
+  if (*(char *)(text + 0xe1) == '\0') {
+    charPtr6 = string_FALSE_00538370;
   }
-  cPtr2 = &globalData_00538378;
-  if (*(char *)(arg1 + 0xe0) == '\0') {
-    cPtr2 = string_FALSE_00538370;
+  charPtr2 = &globalData_00538378;
+  if (*(char *)(text + 0xe0) == '\0') {
+    charPtr2 = string_FALSE_00538370;
   }
-  Game_DataSymbolLoad(local_408,string_s_s_s_8_08f_8_08f_0054da78,
-                      string_DefineTriggerOnce_0054882c,arg1 + 0xe3,arg1 + 0x103,
-                      *(uint32_t *)(arg1 + 0xa0),*(uint32_t *)(arg1 + 0xa4),
-                      *(uint32_t *)(arg1 + 0xa8),*(uint32_t *)(arg1 + 0xac),
-                      *(uint32_t *)(arg1 + 0xb0),*(uint32_t *)(arg1 + 0xb4),
-                      (double)*(float *)(arg1 + 0xb8),(double)*(float *)(arg1 + 0xc4),
-                      (double)*(float *)(arg1 + 200),(double)*(float *)(arg1 + 300),
-                      *(uint32_t *)(arg1 + 0xd0),*(uint32_t *)(arg1 + 0xd4),
-                      *(uint32_t *)(arg1 + 0xd8),*(uint32_t *)(arg1 + 0xdc),cPtr2,cPtr6)
+  Game_DataSymbolLoad(localVar_408,string_s_s_s_8_08f_8_08f_0054da78,
+                      string_DefineTriggerOnce_0054882c,text + 0xe3,text + 0x103,
+                      *(uint32_t *)(text + 0xa0),*(uint32_t *)(text + 0xa4),
+                      *(uint32_t *)(text + 0xa8),*(uint32_t *)(text + 0xac),
+                      *(uint32_t *)(text + 0xb0),*(uint32_t *)(text + 0xb4),
+                      (double)*(float *)(text + 0xb8),(double)*(float *)(text + 0xc4),
+                      (double)*(float *)(text + 200),(double)*(float *)(text + 300),
+                      *(uint32_t *)(text + 0xd0),*(uint32_t *)(text + 0xd4),
+                      *(uint32_t *)(text + 0xd8),*(uint32_t *)(text + 0xdc),charPtr2,charPtr6)
   ;
-  uVal3 = 0xffffffff;
-  cPtr6 = local_408;
+  uintValue3 = 0xffffffff;
+  charPtr6 = localVar_408;
   do {
-    cPtr2 = cPtr6;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr2 = cPtr6 + 1;
-    cVal1 = *cPtr6;
-    cPtr6 = cPtr2;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  iVal7 = -1;
-  cPtr6 = (char *)*arg2;
+    charPtr2 = charPtr6;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr2 = charPtr6 + 1;
+    charValue1 = *charPtr6;
+    charPtr6 = charPtr2;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  intValue7 = -1;
+  charPtr6 = (char *)*valueA;
   do {
-    cPtr8 = cPtr6;
-    if (iVal7 == 0) break;
-    iVal7 = iVal7 + -1;
-    cPtr8 = cPtr6 + 1;
-    cVal1 = *cPtr6;
-    cPtr6 = cPtr8;
-  } while (cVal1 != '\0');
-  cPtr6 = cPtr2 + -uVal3;
-  cPtr2 = cPtr8 + -1;
-  for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr2 = *(uint32_t *)cPtr6;
-    cPtr6 = cPtr6 + 4;
-    cPtr2 = cPtr2 + 4;
+    charPtr8 = charPtr6;
+    if (intValue7 == 0) break;
+    intValue7 = intValue7 + -1;
+    charPtr8 = charPtr6 + 1;
+    charValue1 = *charPtr6;
+    charPtr6 = charPtr8;
+  } while (charValue1 != '\0');
+  charPtr6 = charPtr2 + -uintValue3;
+  charPtr2 = charPtr8 + -1;
+  for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint32_t *)charPtr2 = *(uint32_t *)charPtr6;
+    charPtr6 = charPtr6 + 4;
+    charPtr2 = charPtr2 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr2 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-    cPtr2 = cPtr2 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr2 = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+    charPtr2 = charPtr2 + 1;
   }
-  if (arg2[1] == 0) {
-    cPtr6 = &globalData_0054d9c8;
+  if (valueA[1] == 0) {
+    charPtr6 = &globalData_0054d9c8;
   }
   else {
-    uVal3 = *(uint32_t *)(*(int32_t *)(arg1 + 0x14) + 0x10);
-    if (arg1 == (-(uint32_t)(*(int32_t *)(uVal3 + 4) != 0) & uVal3)) {
-      cPtr6 = &globalData_00547a40;
+    uintValue3 = *(uint32_t *)(*(int32_t *)(text + 0x14) + 0x10);
+    if (text == (-(uint32_t)(*(int32_t *)(uintValue3 + 4) != 0) & uintValue3)) {
+      charPtr6 = &globalData_00547a40;
     }
     else {
-      cPtr6 = &globalData_0054d9d0;
+      charPtr6 = &globalData_0054d9d0;
     }
   }
-  uVal3 = 0xffffffff;
+  uintValue3 = 0xffffffff;
   do {
-    cPtr2 = cPtr6;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr2 = cPtr6 + 1;
-    cVal1 = *cPtr6;
-    cPtr6 = cPtr2;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  iVal7 = -1;
-  cPtr6 = (char *)*arg2;
+    charPtr2 = charPtr6;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr2 = charPtr6 + 1;
+    charValue1 = *charPtr6;
+    charPtr6 = charPtr2;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  intValue7 = -1;
+  charPtr6 = (char *)*valueA;
   do {
-    cPtr8 = cPtr6;
-    if (iVal7 == 0) break;
-    iVal7 = iVal7 + -1;
-    cPtr8 = cPtr6 + 1;
-    cVal1 = *cPtr6;
-    cPtr6 = cPtr8;
-  } while (cVal1 != '\0');
-  cPtr6 = cPtr2 + -uVal3;
-  cPtr2 = cPtr8 + -1;
-  for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr2 = *(uint32_t *)cPtr6;
-    cPtr6 = cPtr6 + 4;
-    cPtr2 = cPtr2 + 4;
+    charPtr8 = charPtr6;
+    if (intValue7 == 0) break;
+    intValue7 = intValue7 + -1;
+    charPtr8 = charPtr6 + 1;
+    charValue1 = *charPtr6;
+    charPtr6 = charPtr8;
+  } while (charValue1 != '\0');
+  charPtr6 = charPtr2 + -uintValue3;
+  charPtr2 = charPtr8 + -1;
+  for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint32_t *)charPtr2 = *(uint32_t *)charPtr6;
+    charPtr6 = charPtr6 + 4;
+    charPtr2 = charPtr2 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr2 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-    cPtr2 = cPtr2 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr2 = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+    charPtr2 = charPtr2 + 1;
   }
-  return;
+  return 0;
 }

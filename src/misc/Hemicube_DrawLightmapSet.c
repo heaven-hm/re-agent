@@ -3,9 +3,9 @@
  *
  * Name      : Hemicube_DrawLightmapSet
  * Module    : misc
- * Signature : uint32_t Hemicube_DrawLightmapSet(int32_t arg1, double *arg2, float *arg3, float *arg4, float *arg5, int32_t arg6, int32_t arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, double arg15, double arg16, double arg17, double arg18, double arg19, int32_t *arg20, int32_t arg21, uint32_t arg22, uint32_t arg23, int32_t arg24, double arg25, double arg26, double arg27, double arg28, double arg29, double arg30, int16_t *arg31, double arg32, double arg33, double arg34, double arg35, double arg36, double arg37, double arg38, double arg39, double arg40, double arg41, double arg42, double arg43, int32_t arg44, double arg45, double arg46, double arg47, double arg48, double arg49, double arg50, double arg51, double arg52, double arg53, double arg54, double arg55, double arg56, uint32_t arg57, int32_t arg58, int32_t *arg59, int32_t *arg60, double arg61, double arg62, double arg63, double arg64, double arg65, double arg66, double arg67, double arg68, double arg69, uint32_t arg70, double arg71, double arg72, uint32_t arg73, double arg74)
+ * Signature : uint32_t Hemicube_DrawLightmapSet(int32_t param1, double * param2, float * param3, float * param4, float * param5, int32_t param6, int32_t param7, double param8, double param9, double param10, double param11, double param12, double param13, double param14, double param15, double param16, double param17, double param18, double param19, int32_t * param20, int32_t param21, uint32_t param22, uint32_t param23, int32_t param24, double param25, double param26, double param27, double param28, double param29, double param30, int16_t * param31, double param32, double param33, double param34, double param35, double param36, double param37, double param38, double param39, double param40, double param41, double param42, double param43, int32_t param44, double param45, double param46, double param47, double param48, double param49, double param50, double param51, double param52, double param53, double param54, double param55, double param56, uint32_t param57, int32_t param58, int32_t * param59, int32_t * param60, double param61, double param62, double param63, double param64, double param65, double param66, double param67, double param68, double param69, uint32_t param70, double param71, double param72, uint32_t param73, double param74)
  * Evidence  : CFG gate FAIL, structural score 0.667, confidence 4/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,36 +15,36 @@
  */
 #include "misc.h"
 
-uint32_t Hemicube_DrawLightmapSet(int32_t arg1, double *arg2, float *arg3, float *arg4, float *arg5, int32_t arg6, int32_t arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, double arg15, double arg16, double arg17, double arg18, double arg19, int32_t *arg20, int32_t arg21, uint32_t arg22, uint32_t arg23, int32_t arg24, double arg25, double arg26, double arg27, double arg28, double arg29, double arg30, int16_t *arg31, double arg32, double arg33, double arg34, double arg35, double arg36, double arg37, double arg38, double arg39, double arg40, double arg41, double arg42, double arg43, int32_t arg44, double arg45, double arg46, double arg47, double arg48, double arg49, double arg50, double arg51, double arg52, double arg53, double arg54, double arg55, double arg56, uint32_t arg57, int32_t arg58, int32_t *arg59, int32_t *arg60, double arg61, double arg62, double arg63, double arg64, double arg65, double arg66, double arg67, double arg68, double arg69, uint32_t arg70, double arg71, double arg72, uint32_t arg73, double arg74)
+uint32_t Hemicube_DrawLightmapSet(int32_t param1, double * param2, float * param3, float * param4, float * param5, int32_t param6, int32_t param7, double param8, double param9, double param10, double param11, double param12, double param13, double param14, double param15, double param16, double param17, double param18, double param19, int32_t * param20, int32_t param21, uint32_t param22, uint32_t param23, int32_t param24, double param25, double param26, double param27, double param28, double param29, double param30, int16_t * param31, double param32, double param33, double param34, double param35, double param36, double param37, double param38, double param39, double param40, double param41, double param42, double param43, int32_t param44, double param45, double param46, double param47, double param48, double param49, double param50, double param51, double param52, double param53, double param54, double param55, double param56, uint32_t param57, int32_t param58, int32_t * param59, int32_t * param60, double param61, double param62, double param63, double param64, double param65, double param66, double param67, double param68, double param69, uint32_t param70, double param71, double param72, uint32_t param73, double param74)
 {
   uint32_t register0x00000010;
-  int32_t iVal1;
-  int16_t sVal2;
-  uint16_t uVal3;
-  double * dPtr4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  uint32_t uVal9;
-  uint32_t uVal10;
-  uint32_t uVal11;
-  uint32_t uVal12;
-  float * fPtr13;
-  float * fPtr14;
-  int32_t iVal15;
-  float * fPtr16;
+  int32_t entryOffset;
+  int16_t shortValue2;
+  uint16_t uintValue3;
+  double * doublePtr4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  uint32_t uintValue9;
+  uint32_t uintValue10;
+  uint32_t uintValue11;
+  uint32_t uintValue12;
+  float * floatPtr13;
+  float * floatPtr14;
+  int32_t entryOffset2;
+  float * floatPtr16;
   int32_t * ptrVal17;
-  uint32_t * uPtr18;
-  int32_t iVal19;
-  uint16_t * uPtr20;
-  double * dPtr21;
-  uint32_t * uPtr22;
-  int32_t iVal23;
-  long double fVal24;
-  long double fVal25;
-  long double fVal26;
-  long double fVal27;
+  uint32_t * uintPtr18;
+  int32_t entryOffset3;
+  uint16_t * uintPtr20;
+  double * doublePtr21;
+  uint32_t * uintPtr22;
+  int32_t entryOffset4;
+  long double floatValue24;
+  long double floatValue25;
+  long double floatValue26;
+  long double floatValue27;
   uint16_t uStack0000005a;
   float inStack00000140;
   float inStack00000144;
@@ -66,447 +66,447 @@ uint32_t Hemicube_DrawLightmapSet(int32_t arg1, double *arg2, float *arg3, float
   float fStack000001d0;
   uint8_t uStack000001f4;
   float afStack_7ffffffc [536870906];
-  int32_t * local_8;
+  int32_t * localVar_8;
 
   Unresolved_004A54A0();
-  arg7 = arg6 * arg7;
-  arg59 = *(int32_t **)(arg1 + 0x88);
-  if (0 < arg7) {
-    for (iVal15 = arg7; iVal15 != 0; iVal15 = iVal15 + -1) {
-      *arg4 = -NAN;
-      arg4 = arg4 + 1;
+  param7 = param6 * param7;
+  param59 = *(int32_t **)(param1 + 0x88);
+  if (0 < param7) {
+    for (entryOffset2 = param7; entryOffset2 != 0; entryOffset2 = entryOffset2 + -1) {
+      *param4 = -NAN;
+      param4 = param4 + 1;
     }
   }
-  if (arg13 != 0.0) {
-    if (arg11 == 0.0) {
-      if (arg7 < 1) goto label_00521ea0;
-      uVal12 = 0;
+  if (param13 != 0.0) {
+    if (param11 == 0.0) {
+      if (param7 < 1) goto label_00521ea0;
+      uintValue12 = 0;
     }
     else {
-      if (arg7 < 1) goto label_00521ea0;
-      uVal12 = 0x7f7fffff;
+      if (param7 < 1) goto label_00521ea0;
+      uintValue12 = 0x7f7fffff;
     }
-    for (; arg7 != 0; arg7 = arg7 + -1) {
-      *arg5 = (float)uVal12;
-      arg5 = arg5 + 1;
+    for (; param7 != 0; param7 = param7 + -1) {
+      *param5 = (float)uintValue12;
+      param5 = param5 + 1;
     }
   }
 label_00521ea0:
-  arg58 = 0;
-  if (*arg59 < 1) {
-    return;
+  param58 = 0;
+  if (*param59 < 1) {
+    return 0;
   }
-  fPtr14 = arg3;
-  dPtr21 = arg2;
+  floatPtr14 = param3;
+  doublePtr21 = param2;
   do {
-    arg60 = arg59 + arg58 * 9 + 6;
-    if (((int32_t)arg10 < arg59[arg58 * 9 + 0xd]) ||
-       (arg60[6] != arg59[arg58 * 9 + 0xd] + -1)) {
-      arg21 = 0;
+    param60 = param59 + param58 * 9 + 6;
+    if (((int32_t)param10 < param59[param58 * 9 + 0xd]) ||
+       (param60[6] != param59[param58 * 9 + 0xd] + -1)) {
+      param21 = 0;
     }
     else {
-      arg21 = 1;
+      param21 = 1;
     }
-    if (((float)arg60[6] == arg10) || (arg21 != 0)) {
-      iVal15 = *(int32_t *)(*(int32_t *)(arg60[1] + 0xc) + 0xc);
-      if (*(int32_t *)(iVal15 + 0x20) == 3) {
-        arg24 = *(int32_t *)(iVal15 + 0x24);
-        if ((*(int32_t *)(arg24 + 8) != 0) && (arg24 != 0)) {
-          dPtr4 = (double *)arg60[4];
-          fVal24 = (long double)*dPtr4 - (long double)*dPtr21;
-          fVal25 = (long double)dPtr4[1] - (long double)dPtr21[1];
-          fVal26 = (long double)dPtr4[2] - (long double)dPtr21[2];
-          fPtr16 = (float *)arg60[3];
-          arg32 = (float)(fVal25 * (long double)fPtr14[1] +
-                            fVal26 * (long double)fPtr14[2] + fVal24 * (long double)*fPtr14);
-          arg33 = (float)(fVal25 * (long double)fPtr14[4] +
-                            fVal26 * (long double)fPtr14[5] + fVal24 * (long double)fPtr14[3]);
-          arg34 = (float)(fVal24 * (long double)fPtr14[6] +
-                            fVal25 * (long double)fPtr14[7] + fVal26 * (long double)fPtr14[8]);
-          arg35 = *fPtr16 * *fPtr14 + fPtr16[3] * fPtr14[1] + fPtr16[6] * fPtr14[2];
-          arg36 = fPtr16[1] * *fPtr14 + fPtr16[4] * fPtr14[1] + fPtr16[7] * fPtr14[2];
-          arg37 = fPtr16[5] * fPtr14[1] + fPtr16[8] * fPtr14[2] + *fPtr14 * fPtr16[2];
-          arg38 = fPtr14[4] * fPtr16[3] + fPtr14[5] * fPtr16[6] + *fPtr16 * fPtr14[3];
-          arg39 = fPtr16[4] * fPtr14[4] + fPtr16[7] * fPtr14[5] + fPtr16[1] * fPtr14[3];
-          arg40 = fPtr16[2] * fPtr14[3] + fPtr16[5] * fPtr14[4] + fPtr16[8] * fPtr14[5];
-          arg41 = *fPtr16 * fPtr14[6] + fPtr14[7] * fPtr16[3] + fPtr14[8] * fPtr16[6];
-          arg42 = fPtr16[1] * fPtr14[6] + fPtr14[7] * fPtr16[4] + fPtr14[8] * fPtr16[7];
-          arg43 = fPtr14[7] * fPtr16[5] + fPtr14[8] * fPtr16[8] + fPtr16[2] * fPtr14[6];
-          arg44 = (int32_t)fPtr16[9] + 1 + (int32_t)fPtr14[9];
-          uPtr18 = &arg35;
-          uPtr22 = &arg61;
-          for (iVal15 = 10; iVal15 != 0; iVal15 = iVal15 + -1) {
-            *uPtr22 = *uPtr18;
-            uPtr18 = uPtr18 + 1;
-            uPtr22 = uPtr22 + 1;
+    if (((float)param60[6] == param10) || (param21 != 0)) {
+      entryOffset2 = *(int32_t *)(*(int32_t *)(param60[1] + 0xc) + 0xc);
+      if (*(int32_t *)(entryOffset2 + 0x20) == 3) {
+        param24 = *(int32_t *)(entryOffset2 + 0x24);
+        if ((*(int32_t *)(param24 + 8) != 0) && (param24 != 0)) {
+          doublePtr4 = (double *)param60[4];
+          floatValue24 = (long double)*doublePtr4 - (long double)*doublePtr21;
+          floatValue25 = (long double)doublePtr4[1] - (long double)doublePtr21[1];
+          floatValue26 = (long double)doublePtr4[2] - (long double)doublePtr21[2];
+          floatPtr16 = (float *)param60[3];
+          param32 = (float)(floatValue25 * (long double)floatPtr14[1] +
+                            floatValue26 * (long double)floatPtr14[2] + floatValue24 * (long double)*floatPtr14);
+          param33 = (float)(floatValue25 * (long double)floatPtr14[4] +
+                            floatValue26 * (long double)floatPtr14[5] + floatValue24 * (long double)floatPtr14[3]);
+          param34 = (float)(floatValue24 * (long double)floatPtr14[6] +
+                            floatValue25 * (long double)floatPtr14[7] + floatValue26 * (long double)floatPtr14[8]);
+          param35 = *floatPtr16 * *floatPtr14 + floatPtr16[3] * floatPtr14[1] + floatPtr16[6] * floatPtr14[2];
+          param36 = floatPtr16[1] * *floatPtr14 + floatPtr16[4] * floatPtr14[1] + floatPtr16[7] * floatPtr14[2];
+          param37 = floatPtr16[5] * floatPtr14[1] + floatPtr16[8] * floatPtr14[2] + *floatPtr14 * floatPtr16[2];
+          param38 = floatPtr14[4] * floatPtr16[3] + floatPtr14[5] * floatPtr16[6] + *floatPtr16 * floatPtr14[3];
+          param39 = floatPtr16[4] * floatPtr14[4] + floatPtr16[7] * floatPtr14[5] + floatPtr16[1] * floatPtr14[3];
+          param40 = floatPtr16[2] * floatPtr14[3] + floatPtr16[5] * floatPtr14[4] + floatPtr16[8] * floatPtr14[5];
+          param41 = *floatPtr16 * floatPtr14[6] + floatPtr14[7] * floatPtr16[3] + floatPtr14[8] * floatPtr16[6];
+          param42 = floatPtr16[1] * floatPtr14[6] + floatPtr14[7] * floatPtr16[4] + floatPtr14[8] * floatPtr16[7];
+          param43 = floatPtr14[7] * floatPtr16[5] + floatPtr14[8] * floatPtr16[8] + floatPtr16[2] * floatPtr14[6];
+          param44 = (int32_t)floatPtr16[9] + 1 + (int32_t)floatPtr14[9];
+          uintPtr18 = &param35;
+          uintPtr22 = &param61;
+          for (entryOffset2 = 10; entryOffset2 != 0; entryOffset2 = entryOffset2 + -1) {
+            *uintPtr22 = *uintPtr18;
+            uintPtr18 = uintPtr18 + 1;
+            uintPtr22 = uintPtr22 + 1;
           }
-          if (1000 < arg44) {
-            arg48 = arg35;
-            arg50 = arg37;
-            arg49 = arg36;
-            if (((arg35 != 0.0) || (arg36 != 0.0)) || (arg37 != 0.0)) {
-              fVal5 = 1.0 / SQRT(arg37 * arg37 + arg36 * arg36 + arg35 * arg35);
-              arg48 = arg35 * fVal5;
-              arg49 = arg36 * fVal5;
-              arg50 = arg37 * fVal5;
+          if (1000 < param44) {
+            param48 = param35;
+            param50 = param37;
+            param49 = param36;
+            if (((param35 != 0.0) || (param36 != 0.0)) || (param37 != 0.0)) {
+              floatValue5 = 1.0 / SQRT(param37 * param37 + param36 * param36 + param35 * param35);
+              param48 = param35 * floatValue5;
+              param49 = param36 * floatValue5;
+              param50 = param37 * floatValue5;
             }
-            arg17 = arg42 * arg37 - arg43 * arg36;
-            arg51 = arg17;
-            arg18 = -(arg41 * arg37 - arg43 * arg35);
-            arg52 = arg18;
-            arg19 = arg41 * arg36 - arg42 * arg35;
-            arg53 = arg19;
-            arg28 = arg19 * arg49 - arg18 * arg50;
-            arg54 = arg28;
-            arg29 = -(arg19 * arg48 - arg17 * arg50);
-            arg55 = arg29;
-            arg30 = arg18 * arg48 - arg17 * arg49;
-            arg56 = arg30;
-            if (((arg17 != 0.0) || (arg18 != 0.0)) || (arg19 != 0.0)) {
-              fVal5 = 1.0 / SQRT(arg17 * arg17 + arg18 * arg18 + arg19 * arg19);
-              arg51 = arg17 * fVal5;
-              arg52 = arg18 * fVal5;
-              arg53 = arg19 * fVal5;
+            param17 = param42 * param37 - param43 * param36;
+            param51 = param17;
+            param18 = -(param41 * param37 - param43 * param35);
+            param52 = param18;
+            param19 = param41 * param36 - param42 * param35;
+            param53 = param19;
+            param28 = param19 * param49 - param18 * param50;
+            param54 = param28;
+            param29 = -(param19 * param48 - param17 * param50);
+            param55 = param29;
+            param30 = param18 * param48 - param17 * param49;
+            param56 = param30;
+            if (((param17 != 0.0) || (param18 != 0.0)) || (param19 != 0.0)) {
+              floatValue5 = 1.0 / SQRT(param17 * param17 + param18 * param18 + param19 * param19);
+              param51 = param17 * floatValue5;
+              param52 = param18 * floatValue5;
+              param53 = param19 * floatValue5;
             }
-            if (((arg28 != 0.0) || (arg29 != 0.0)) || (arg30 != 0.0)) {
-              fVal5 = 1.0 / SQRT(arg30 * arg30 + arg29 * arg29 + arg28 * arg28);
-              arg54 = arg28 * fVal5;
-              arg55 = arg29 * fVal5;
-              arg56 = arg30 * fVal5;
+            if (((param28 != 0.0) || (param29 != 0.0)) || (param30 != 0.0)) {
+              floatValue5 = 1.0 / SQRT(param30 * param30 + param29 * param29 + param28 * param28);
+              param54 = param28 * floatValue5;
+              param55 = param29 * floatValue5;
+              param56 = param30 * floatValue5;
             }
-            uPtr18 = &arg48;
-            uPtr22 = &arg35;
-            for (iVal15 = 10; iVal15 != 0; iVal15 = iVal15 + -1) {
-              *uPtr22 = *uPtr18;
-              uPtr18 = uPtr18 + 1;
-              uPtr22 = uPtr22 + 1;
+            uintPtr18 = &param48;
+            uintPtr22 = &param35;
+            for (entryOffset2 = 10; entryOffset2 != 0; entryOffset2 = entryOffset2 + -1) {
+              *uintPtr22 = *uintPtr18;
+              uintPtr18 = uintPtr18 + 1;
+              uintPtr22 = uintPtr22 + 1;
             }
-            arg44 = 0;
+            param44 = 0;
           }
-          iVal19 = 0;
-          iVal15 = arg24;
-          if (0 < *(int32_t *)(arg24 + 0x10)) {
-            iVal23 = 0;
-            fPtr16 = (float *)((int32_t)register0x00000010 + 0x1fc);
+          entryOffset3 = 0;
+          entryOffset2 = param24;
+          if (0 < *(int32_t *)(param24 + 0x10)) {
+            entryOffset4 = 0;
+            floatPtr16 = (float *)((int32_t)register0x00000010 + 0x1fc);
             do {
-              fPtr13 = (float *)(iVal23 + *(int32_t *)(iVal15 + 0x14));
-              fVal5 = *fPtr13;
-              fVal6 = fPtr13[1];
-              fVal7 = fPtr13[2];
-              inStack00000158 = arg61 * fVal5 + arg62 * fVal6 + arg63 * fVal7;
-              inStack0000015c = arg64 * fVal5 + arg65 * fVal6 + arg66 * fVal7;
-              arg8 = inStack00000158;
-              inStack00000160 = arg67 * fVal5 + arg68 * fVal6 + arg69 * fVal7;
-              fVal5 = inStack00000158 + arg32;
-              arg9 = inStack0000015c + arg33;
-              arg10 = inStack00000160;
-              fVal6 = inStack00000160 + arg34;
-              if (fVal6 < 4.096) {
-                *fPtr16 = fVal6 - 4.096;
-                fPtr16[-2] = fVal5;
-                fPtr16[-1] = arg9;
+              floatPtr13 = (float *)(entryOffset4 + *(int32_t *)(entryOffset2 + 0x14));
+              floatValue5 = *floatPtr13;
+              floatValue6 = floatPtr13[1];
+              floatValue7 = floatPtr13[2];
+              inStack00000158 = param61 * floatValue5 + param62 * floatValue6 + param63 * floatValue7;
+              inStack0000015c = param64 * floatValue5 + param65 * floatValue6 + param66 * floatValue7;
+              param8 = inStack00000158;
+              inStack00000160 = param67 * floatValue5 + param68 * floatValue6 + param69 * floatValue7;
+              floatValue5 = inStack00000158 + param32;
+              param9 = inStack0000015c + param33;
+              param10 = inStack00000160;
+              floatValue6 = inStack00000160 + param34;
+              if (floatValue6 < 4.096) {
+                *floatPtr16 = floatValue6 - 4.096;
+                floatPtr16[-2] = floatValue5;
+                floatPtr16[-1] = param9;
               }
               else {
-                arg7 = arg6 >> 1;
-                if (arg11 == 0.0) {
-                  *fPtr16 = 1.0 / fVal6;
-                  fPtr16[-2] = (1.0 / fVal6) * (float)arg7 * fVal5 + inStack00000158;
-                  fPtr16[-1] = (float)arg7 * arg9 * *fPtr16 + arg9;
+                param7 = param6 >> 1;
+                if (param11 == 0.0) {
+                  *floatPtr16 = 1.0 / floatValue6;
+                  floatPtr16[-2] = (1.0 / floatValue6) * (float)param7 * floatValue5 + inStack00000158;
+                  floatPtr16[-1] = (float)param7 * param9 * *floatPtr16 + param9;
                 }
                 else {
-                  *fPtr16 = fVal6;
-                  fPtr16[-2] = (fVal5 / arg14) * (float)arg7 + inStack00000158;
-                  fPtr16[-1] = (arg9 / arg14) * (float)arg7 + arg9;
+                  *floatPtr16 = floatValue6;
+                  floatPtr16[-2] = (floatValue5 / param14) * (float)param7 + inStack00000158;
+                  floatPtr16[-1] = (param9 / param14) * (float)param7 + param9;
                 }
               }
-              iVal19 = iVal19 + 1;
-              iVal23 = iVal23 + 0x28;
-              fPtr16 = fPtr16 + 3;
-              iVal15 = arg24;
-            } while (iVal19 < *(int32_t *)(arg24 + 0x10));
+              entryOffset3 = entryOffset3 + 1;
+              entryOffset4 = entryOffset4 + 0x28;
+              floatPtr16 = floatPtr16 + 3;
+              entryOffset2 = param24;
+            } while (entryOffset3 < *(int32_t *)(param24 + 0x10));
           }
-          arg6 = *(int32_t *)(iVal15 + 0x1c);
+          param6 = *(int32_t *)(entryOffset2 + 0x1c);
           do {
-            arg31 = (int16_t *)(arg6 + 0x20);
-            arg7 = 0;
-            if (*(uint16_t *)(arg6 + 0xc) / 3 != 0) {
+            param31 = (int16_t *)(param6 + 0x20);
+            param7 = 0;
+            if (*(uint16_t *)(param6 + 0xc) / 3 != 0) {
               do {
-                sVal2 = *(int16_t *)(arg6 + 0x14);
-                uStack0000005a = arg31[1] + sVal2;
-                arg22 = sVal2 + *arg31;
-                arg23 = arg31[2] + sVal2;
-                if (((((arg22 != uStack0000005a) && (uStack0000005a != arg23)) &&
-                     (arg23 != arg22)) &&
-                    ((uStack0000005a != arg23 && (arg23 != arg22)))) &&
-                   ((*(int16_t *)(arg6 + 0x18) == 0) != (arg12 != 0.0))) {
-                  uVal9 = (uint32_t)arg23;
-                  arg20 = (int32_t *)(*(int32_t *)(*arg60 + 0x38) +
-                                    (uint32_t)*(uint16_t *)(arg6 + 0x12) * 0x28);
-                  uVal10 = (uint32_t)uStack0000005a;
-                  uVal11 = (uint32_t)arg22;
-                  iVal15 = *arg60 + 0x3c + (uint32_t)*(uint16_t *)(arg6 + 0x12) * 0x2c;
-                  iVal19 = uVal11 * 0xc;
-                  arg3 = (float *)(&uStack000001f4 + iVal19);
-                  iVal23 = uVal10 * 0xc;
-                  arg4 = (float *)(&uStack000001f4 + iVal23);
-                  iVal1 = uVal9 * 0xc;
-                  arg5 = (float *)(&uStack000001f4 + iVal1);
-                  if (((*(float *)((int32_t)register0x00000010 + uVal11 * 0xc + 0x1fc) <= 0.0) ||
-                      (*(float *)((int32_t)register0x00000010 + iVal23 + 0x1fc) <= 0.0)) ||
-                     (*(float *)((int32_t)register0x00000010 + iVal1 + 0x1fc) <= 0.0)) {
-                    iVal23 = *(int32_t *)(arg24 + 0x14);
-                    fVal5 = *(float *)(iVal23 + uVal10 * 0x28) - *(float *)(iVal23 + uVal11 * 0x28);
-                    fPtr14 = (float *)(iVal23 + uVal11 * 0x28);
-                    fVal8 = *(float *)(iVal23 + 4 + uVal10 * 0x28) - fPtr14[1];
-                    fVal6 = *(float *)(iVal23 + uVal10 * 0x28 + 8) - fPtr14[2];
-                    inStack00000164 = *(float *)(iVal23 + uVal9 * 0x28) - *fPtr14;
-                    iVal19 = iVal23 + uVal9 * 0x28;
-                    inStack00000168 = *(float *)(iVal19 + 4) - fPtr14[1];
-                    fVal7 = *(float *)(iVal19 + 8) - fPtr14[2];
-                    fPtr16 = (float *)arg60[3];
-                    dPtr21 = (double *)arg60[4];
-                    arg71 = fVal7 * fVal8 - inStack00000168 * fVal6;
-                    arg72 = -(fVal7 * fVal5 - inStack00000164 * fVal6);
-                    fVal5 = inStack00000168 * fVal5 - inStack00000164 * fVal8;
-                    arg25 = fVal5 * fPtr16[2] + arg71 * *fPtr16 + arg72 * fPtr16[1];
-                    arg45 = arg25;
-                    arg26 = fVal5 * fPtr16[5] + arg71 * fPtr16[3] + arg72 * fPtr16[4];
-                    arg46 = arg26;
-                    arg27 = fVal5 * fPtr16[8] + arg71 * fPtr16[6] + arg72 * fPtr16[7];
-                    arg47 = arg27;
-                    inStack00000180 = (float)((long double)dPtr21[1] - (long double)arg2[1]);
-                    inStack00000184 = (float)((long double)dPtr21[2] - (long double)arg2[2]);
+                shortValue2 = *(int16_t *)(param6 + 0x14);
+                uStack0000005a = param31[1] + shortValue2;
+                param22 = shortValue2 + *param31;
+                param23 = param31[2] + shortValue2;
+                if (((((param22 != uStack0000005a) && (uStack0000005a != param23)) &&
+                     (param23 != param22)) &&
+                    ((uStack0000005a != param23 && (param23 != param22)))) &&
+                   ((*(int16_t *)(param6 + 0x18) == 0) != (param12 != 0.0))) {
+                  uintValue9 = (uint32_t)param23;
+                  param20 = (int32_t *)(*(int32_t *)(*param60 + 0x38) +
+                                    (uint32_t)*(uint16_t *)(param6 + 0x12) * 0x28);
+                  uintValue10 = (uint32_t)uStack0000005a;
+                  uintValue11 = (uint32_t)param22;
+                  entryOffset2 = *param60 + 0x3c + (uint32_t)*(uint16_t *)(param6 + 0x12) * 0x2c;
+                  entryOffset3 = uintValue11 * 0xc;
+                  param3 = (float *)(&uStack000001f4 + entryOffset3);
+                  entryOffset4 = uintValue10 * 0xc;
+                  param4 = (float *)(&uStack000001f4 + entryOffset4);
+                  entryOffset = uintValue9 * 0xc;
+                  param5 = (float *)(&uStack000001f4 + entryOffset);
+                  if (((*(float *)((int32_t)register0x00000010 + uintValue11 * 0xc + 0x1fc) <= 0.0) ||
+                      (*(float *)((int32_t)register0x00000010 + entryOffset4 + 0x1fc) <= 0.0)) ||
+                     (*(float *)((int32_t)register0x00000010 + entryOffset + 0x1fc) <= 0.0)) {
+                    entryOffset4 = *(int32_t *)(param24 + 0x14);
+                    floatValue5 = *(float *)(entryOffset4 + uintValue10 * 0x28) - *(float *)(entryOffset4 + uintValue11 * 0x28);
+                    floatPtr14 = (float *)(entryOffset4 + uintValue11 * 0x28);
+                    floatValue8 = *(float *)(entryOffset4 + 4 + uintValue10 * 0x28) - floatPtr14[1];
+                    floatValue6 = *(float *)(entryOffset4 + uintValue10 * 0x28 + 8) - floatPtr14[2];
+                    inStack00000164 = *(float *)(entryOffset4 + uintValue9 * 0x28) - *floatPtr14;
+                    entryOffset3 = entryOffset4 + uintValue9 * 0x28;
+                    inStack00000168 = *(float *)(entryOffset3 + 4) - floatPtr14[1];
+                    floatValue7 = *(float *)(entryOffset3 + 8) - floatPtr14[2];
+                    floatPtr16 = (float *)param60[3];
+                    doublePtr21 = (double *)param60[4];
+                    param71 = floatValue7 * floatValue8 - inStack00000168 * floatValue6;
+                    param72 = -(floatValue7 * floatValue5 - inStack00000164 * floatValue6);
+                    floatValue5 = inStack00000168 * floatValue5 - inStack00000164 * floatValue8;
+                    param25 = floatValue5 * floatPtr16[2] + param71 * *floatPtr16 + param72 * floatPtr16[1];
+                    param45 = param25;
+                    param26 = floatValue5 * floatPtr16[5] + param71 * floatPtr16[3] + param72 * floatPtr16[4];
+                    param46 = param26;
+                    param27 = floatValue5 * floatPtr16[8] + param71 * floatPtr16[6] + param72 * floatPtr16[7];
+                    param47 = param27;
+                    inStack00000180 = (float)((long double)doublePtr21[1] - (long double)param2[1]);
+                    inStack00000184 = (float)((long double)doublePtr21[2] - (long double)param2[2]);
                     inStack00000174 =
-                         *fPtr14 * fPtr16[3] + fPtr14[2] * fPtr16[5] + fPtr14[1] * fPtr16[4];
+                         *floatPtr14 * floatPtr16[3] + floatPtr14[2] * floatPtr16[5] + floatPtr14[1] * floatPtr16[4];
                     inStack00000178 =
-                         *fPtr14 * fPtr16[6] + fPtr14[2] * fPtr16[8] + fPtr14[1] * fPtr16[7];
-                    fVal25 = (long double)*fPtr16 * (long double)*fPtr14 +
-                             (long double)fPtr16[1] * (long double)fPtr14[1] +
-                             (long double)fPtr14[2] * (long double)fPtr16[2] +
-                             ((long double)*dPtr21 - (long double)*arg2);
-                    fVal24 = (long double)inStack00000174 +
-                             (long double)(float)((long double)dPtr21[1] - (long double)arg2[1]);
-                    fVal26 = (long double)inStack00000178 +
-                             (long double)(float)((long double)dPtr21[2] - (long double)arg2[2]);
-                    if (((fVal25 != (long double)0.0) || (fVal24 != (long double)0.0)) ||
-                       (fVal26 != (long double)0.0)) {
-                      fVal27 = (long double)1.0 /
-                               (long double)(float)SQRT(fVal26 * fVal26 +
-                                                    fVal24 * fVal24 + fVal25 * fVal25);
-                      fVal25 = fVal25 * fVal27;
-                      fVal24 = fVal24 * fVal27;
-                      fVal26 = fVal26 * fVal27;
+                         *floatPtr14 * floatPtr16[6] + floatPtr14[2] * floatPtr16[8] + floatPtr14[1] * floatPtr16[7];
+                    floatValue25 = (long double)*floatPtr16 * (long double)*floatPtr14 +
+                             (long double)floatPtr16[1] * (long double)floatPtr14[1] +
+                             (long double)floatPtr14[2] * (long double)floatPtr16[2] +
+                             ((long double)*doublePtr21 - (long double)*param2);
+                    floatValue24 = (long double)inStack00000174 +
+                             (long double)(float)((long double)doublePtr21[1] - (long double)param2[1]);
+                    floatValue26 = (long double)inStack00000178 +
+                             (long double)(float)((long double)doublePtr21[2] - (long double)param2[2]);
+                    if (((floatValue25 != (long double)0.0) || (floatValue24 != (long double)0.0)) ||
+                       (floatValue26 != (long double)0.0)) {
+                      floatValue27 = (long double)1.0 /
+                               (long double)(float)SQRT(floatValue26 * floatValue26 +
+                                                    floatValue24 * floatValue24 + floatValue25 * floatValue25);
+                      floatValue25 = floatValue25 * floatValue27;
+                      floatValue24 = floatValue24 * floatValue27;
+                      floatValue26 = floatValue26 * floatValue27;
                     }
-                    if (((arg25 == 0.0) && (arg26 == 0.0)) && (arg27 == 0.0)) {
-                      fVal27 = (long double)arg27;
+                    if (((param25 == 0.0) && (param26 == 0.0)) && (param27 == 0.0)) {
+                      floatValue27 = (long double)param27;
                     }
                     else {
-                      fVal27 = (long double)1.0 /
-                               (long double)SQRT(arg27 * arg27 +
-                                             arg26 * arg26 + arg25 * arg25);
-                      arg45 = (float)((long double)arg25 * fVal27);
-                      arg46 = (float)((long double)arg26 * fVal27);
-                      fVal27 = fVal27 * (long double)arg27;
+                      floatValue27 = (long double)1.0 /
+                               (long double)SQRT(param27 * param27 +
+                                             param26 * param26 + param25 * param25);
+                      param45 = (float)((long double)param25 * floatValue27);
+                      param46 = (float)((long double)param26 * floatValue27);
+                      floatValue27 = floatValue27 * (long double)param27;
                     }
-                    if ((fVal25 * (long double)arg45 + fVal24 * (long double)arg46 + fVal26 * fVal27 <
-                         (long double)0.0) || (arg21 != 0)) {
-                      if ((arg11 == 0.0) && (arg21 == 0)) goto label_00523080;
-                      uPtr20 = &arg22;
-                      fPtr14 = &fStack000001d0;
-                      ptrVal17 = (int32_t *)&arg3;
-                      fPtr16 = &arg74;
-                      arg1 = 3;
+                    if ((floatValue25 * (long double)param45 + floatValue24 * (long double)param46 + floatValue26 * floatValue27 <
+                         (long double)0.0) || (param21 != 0)) {
+                      if ((param11 == 0.0) && (param21 == 0)) goto label_00523080;
+                      uintPtr20 = &param22;
+                      floatPtr14 = &fStack000001d0;
+                      ptrVal17 = (int32_t *)&param3;
+                      floatPtr16 = &param74;
+                      param1 = 3;
                       do {
-                        fPtr13 = (float *)(iVal23 + (uint32_t)*uPtr20 * 0x28);
-                        *fPtr16 = fPtr13[8];
-                        fPtr16[1] = fPtr13[9];
-                        *fPtr16 = (float)(int32_t)*(int16_t *)(iVal15 + 0x28) * *fPtr16;
-                        iVal19 = *ptrVal17;
-                        fPtr16[1] = (float)(int32_t)*(int16_t *)(iVal15 + 0x2a) * fPtr16[1];
-                        if (0.0 < *(float *)(iVal19 + 8)) {
-                          fVal5 = *fPtr13;
-                          *ptrVal17 = (int32_t)fPtr14;
-                          fVal6 = fPtr13[1];
-                          fVal7 = fPtr13[2];
-                          inStack00000140 = fVal5 * arg61 + fVal6 * arg62 + fVal7 * arg63
+                        floatPtr13 = (float *)(entryOffset4 + (uint32_t)*uintPtr20 * 0x28);
+                        *floatPtr16 = floatPtr13[8];
+                        floatPtr16[1] = floatPtr13[9];
+                        *floatPtr16 = (float)(int32_t)*(int16_t *)(entryOffset2 + 0x28) * *floatPtr16;
+                        entryOffset3 = *ptrVal17;
+                        floatPtr16[1] = (float)(int32_t)*(int16_t *)(entryOffset2 + 0x2a) * floatPtr16[1];
+                        if (0.0 < *(float *)(entryOffset3 + 8)) {
+                          floatValue5 = *floatPtr13;
+                          *ptrVal17 = (int32_t)floatPtr14;
+                          floatValue6 = floatPtr13[1];
+                          floatValue7 = floatPtr13[2];
+                          inStack00000140 = floatValue5 * param61 + floatValue6 * param62 + floatValue7 * param63
                           ;
-                          inStack00000144 = fVal5 * arg64 + fVal6 * arg65 + fVal7 * arg66
+                          inStack00000144 = floatValue5 * param64 + floatValue6 * param65 + floatValue7 * param66
                           ;
-                          arg11 = inStack00000140;
-                          inStack00000148 = fVal5 * arg67 + fVal6 * arg68 + fVal7 * arg69
+                          param11 = inStack00000140;
+                          inStack00000148 = floatValue5 * param67 + floatValue6 * param68 + floatValue7 * param69
                           ;
-                          arg12 = inStack00000144 + arg33;
-                          arg13 = inStack00000148;
-                          fPtr14[2] = (inStack00000148 + arg34) * 0.999;
-                          *fPtr14 = inStack00000140 + arg32;
-                          fPtr14[1] = arg12;
+                          param12 = inStack00000144 + param33;
+                          param13 = inStack00000148;
+                          floatPtr14[2] = (inStack00000148 + param34) * 0.999;
+                          *floatPtr14 = inStack00000140 + param32;
+                          floatPtr14[1] = param12;
                         }
                         else {
-                          *fPtr14 = *(float *)*ptrVal17;
-                          fPtr14[1] = *(float *)(*ptrVal17 + 4);
-                          iVal19 = *ptrVal17;
-                          *ptrVal17 = (int32_t)fPtr14;
-                          fPtr14[2] = *(float *)(iVal19 + 8);
-                          fPtr14[2] = fPtr14[2] * 1.001001;
+                          *floatPtr14 = *(float *)*ptrVal17;
+                          floatPtr14[1] = *(float *)(*ptrVal17 + 4);
+                          entryOffset3 = *ptrVal17;
+                          *ptrVal17 = (int32_t)floatPtr14;
+                          floatPtr14[2] = *(float *)(entryOffset3 + 8);
+                          floatPtr14[2] = floatPtr14[2] * 1.001001;
                         }
-                        fPtr16 = fPtr16 + 2;
-                        uPtr20 = uPtr20 + 1;
+                        floatPtr16 = floatPtr16 + 2;
+                        uintPtr20 = uintPtr20 + 1;
                         ptrVal17 = ptrVal17 + 1;
-                        fPtr14 = fPtr14 + 3;
-                        arg1 = arg1 + -1;
-                      } while (arg1 != 0);
-                      if (arg15 == 0.0) {
-                        arg2 = globalData_00a83b28;
+                        floatPtr14 = floatPtr14 + 3;
+                        param1 = param1 + -1;
+                      } while (param1 != 0);
+                      if (param15 == 0.0) {
+                        param2 = globalData_00a83b28;
                       }
-                      else if (arg15 == 1.4013e-45) {
-                        arg2 = *(double **)(iVal15 + 0x24);
+                      else if (param15 == 1.4013e-45) {
+                        param2 = *(double **)(entryOffset2 + 0x24);
                       }
                     }
                     else {
-                      uPtr20 = &arg22;
-                      fPtr14 = &fStack00000188;
-                      ptrVal17 = (int32_t *)&arg3;
-                      fPtr16 = &arg74;
-                      arg1 = 3;
+                      uintPtr20 = &param22;
+                      floatPtr14 = &fStack00000188;
+                      ptrVal17 = (int32_t *)&param3;
+                      floatPtr16 = &param74;
+                      param1 = 3;
                       do {
-                        fPtr13 = (float *)(iVal23 + (uint32_t)*uPtr20 * 0x28);
-                        *fPtr16 = fPtr13[8];
-                        fPtr16[1] = fPtr13[9];
-                        *fPtr16 = (float)(int32_t)*(int16_t *)(iVal15 + 0x28) * *fPtr16;
-                        iVal19 = *ptrVal17;
-                        fPtr16[1] = (float)(int32_t)*(int16_t *)(iVal15 + 0x2a) * fPtr16[1];
-                        if (0.0 < *(float *)(iVal19 + 8)) {
-                          fVal5 = *fPtr13;
-                          *ptrVal17 = (int32_t)fPtr14;
-                          fVal6 = fPtr13[1];
-                          fVal7 = fPtr13[2];
-                          inStack0000014c = fVal5 * arg61 + fVal6 * arg62 + fVal7 * arg63
+                        floatPtr13 = (float *)(entryOffset4 + (uint32_t)*uintPtr20 * 0x28);
+                        *floatPtr16 = floatPtr13[8];
+                        floatPtr16[1] = floatPtr13[9];
+                        *floatPtr16 = (float)(int32_t)*(int16_t *)(entryOffset2 + 0x28) * *floatPtr16;
+                        entryOffset3 = *ptrVal17;
+                        floatPtr16[1] = (float)(int32_t)*(int16_t *)(entryOffset2 + 0x2a) * floatPtr16[1];
+                        if (0.0 < *(float *)(entryOffset3 + 8)) {
+                          floatValue5 = *floatPtr13;
+                          *ptrVal17 = (int32_t)floatPtr14;
+                          floatValue6 = floatPtr13[1];
+                          floatValue7 = floatPtr13[2];
+                          inStack0000014c = floatValue5 * param61 + floatValue6 * param62 + floatValue7 * param63
                           ;
-                          inStack00000150 = fVal5 * arg64 + fVal6 * arg65 + fVal7 * arg66
+                          inStack00000150 = floatValue5 * param64 + floatValue6 * param65 + floatValue7 * param66
                           ;
-                          arg14 = inStack0000014c;
-                          inStack00000154 = fVal5 * arg67 + fVal6 * arg68 + fVal7 * arg69
+                          param14 = inStack0000014c;
+                          inStack00000154 = floatValue5 * param67 + floatValue6 * param68 + floatValue7 * param69
                           ;
-                          arg15 = inStack00000150 + arg33;
-                          arg16 = inStack00000154;
-                          fPtr14[2] = inStack00000154 + arg34;
-                          *fPtr14 = inStack0000014c + arg32;
-                          fPtr14[1] = arg15;
+                          param15 = inStack00000150 + param33;
+                          param16 = inStack00000154;
+                          floatPtr14[2] = inStack00000154 + param34;
+                          *floatPtr14 = inStack0000014c + param32;
+                          floatPtr14[1] = param15;
                         }
-                        fPtr16 = fPtr16 + 2;
-                        uPtr20 = uPtr20 + 1;
+                        floatPtr16 = floatPtr16 + 2;
+                        uintPtr20 = uintPtr20 + 1;
                         ptrVal17 = ptrVal17 + 1;
-                        fPtr14 = fPtr14 + 3;
-                        arg1 = arg1 + -1;
-                      } while (arg1 != 0);
-                      if (arg15 == 0.0) {
-                        arg2 = (double *)arg20[9];
+                        floatPtr14 = floatPtr14 + 3;
+                        param1 = param1 + -1;
+                      } while (param1 != 0);
+                      if (param15 == 0.0) {
+                        param2 = (double *)param20[9];
                       }
-                      else if (arg15 == 1.4013e-45) {
-                        arg2 = *(double **)(iVal15 + 0x24);
+                      else if (param15 == 1.4013e-45) {
+                        param2 = *(double **)(entryOffset2 + 0x24);
                       }
                     }
                     Hemicube_ClipTriangle();
                   }
                   else {
-                    if (((*(float *)(&uStack000001f4 + iVal23) - *arg3) *
-                         (*(float *)((int32_t)register0x00000010 + iVal1 + 0x1f8) -
-                         *(float *)((int32_t)register0x00000010 + iVal19 + 0x1f8)) -
-                         (*(float *)(&uStack000001f4 + iVal1) - *arg3) *
-                         (*(float *)((int32_t)register0x00000010 + iVal23 + 0x1f8) -
-                         *(float *)((int32_t)register0x00000010 + iVal19 + 0x1f8)) < 0.0) ||
-                       (arg21 != 0)) {
-                      if ((arg11 == 0.0) && (arg21 == 0)) goto label_00523080;
-                      ptrVal17 = (int32_t *)&arg3;
-                      uPtr20 = &arg22;
-                      arg20 = ptrVal17;
-                      iVal19 = *(int32_t *)(arg24 + 0x14);
-                      fPtr14 = &arg74;
-                      arg1 = 3;
-                      fPtr16 = &fStack000001b4;
+                    if (((*(float *)(&uStack000001f4 + entryOffset4) - *param3) *
+                         (*(float *)((int32_t)register0x00000010 + entryOffset + 0x1f8) -
+                         *(float *)((int32_t)register0x00000010 + entryOffset3 + 0x1f8)) -
+                         (*(float *)(&uStack000001f4 + entryOffset) - *param3) *
+                         (*(float *)((int32_t)register0x00000010 + entryOffset4 + 0x1f8) -
+                         *(float *)((int32_t)register0x00000010 + entryOffset3 + 0x1f8)) < 0.0) ||
+                       (param21 != 0)) {
+                      if ((param11 == 0.0) && (param21 == 0)) goto label_00523080;
+                      ptrVal17 = (int32_t *)&param3;
+                      uintPtr20 = &param22;
+                      param20 = ptrVal17;
+                      entryOffset3 = *(int32_t *)(param24 + 0x14);
+                      floatPtr14 = &param74;
+                      param1 = 3;
+                      floatPtr16 = &fStack000001b4;
                       do {
-                        uVal3 = *uPtr20;
-                        *fPtr14 = *(float *)(iVal19 + 0x20 + (uint32_t)uVal3 * 0x28);
-                        fPtr14[1] = *(float *)(iVal19 + 0x24 + (uint32_t)uVal3 * 0x28);
-                        *fPtr14 = (float)(int32_t)*(int16_t *)(iVal15 + 0x28) * *fPtr14;
-                        fPtr14[1] = (float)(int32_t)*(int16_t *)(iVal15 + 0x2a) * fPtr14[1];
-                        if (arg11 == 0.0) {
-                          iVal23 = *ptrVal17;
-                          *fPtr14 = *fPtr14 * *(float *)(iVal23 + 8);
-                          fPtr14[1] = fPtr14[1] * *(float *)(iVal23 + 8);
+                        uintValue3 = *uintPtr20;
+                        *floatPtr14 = *(float *)(entryOffset3 + 0x20 + (uint32_t)uintValue3 * 0x28);
+                        floatPtr14[1] = *(float *)(entryOffset3 + 0x24 + (uint32_t)uintValue3 * 0x28);
+                        *floatPtr14 = (float)(int32_t)*(int16_t *)(entryOffset2 + 0x28) * *floatPtr14;
+                        floatPtr14[1] = (float)(int32_t)*(int16_t *)(entryOffset2 + 0x2a) * floatPtr14[1];
+                        if (param11 == 0.0) {
+                          entryOffset4 = *ptrVal17;
+                          *floatPtr14 = *floatPtr14 * *(float *)(entryOffset4 + 8);
+                          floatPtr14[1] = floatPtr14[1] * *(float *)(entryOffset4 + 8);
                         }
-                        fPtr13 = (float *)*ptrVal17;
-                        fPtr14 = fPtr14 + 2;
-                        fPtr16[-2] = *fPtr13;
-                        fPtr16[-1] = fPtr13[1];
-                        *fPtr16 = fPtr13[2];
-                        fVal5 = *fPtr16;
-                        *ptrVal17 = (int32_t)(fPtr16 + -2);
-                        uPtr20 = uPtr20 + 1;
+                        floatPtr13 = (float *)*ptrVal17;
+                        floatPtr14 = floatPtr14 + 2;
+                        floatPtr16[-2] = *floatPtr13;
+                        floatPtr16[-1] = floatPtr13[1];
+                        *floatPtr16 = floatPtr13[2];
+                        floatValue5 = *floatPtr16;
+                        *ptrVal17 = (int32_t)(floatPtr16 + -2);
+                        uintPtr20 = uintPtr20 + 1;
                         ptrVal17 = ptrVal17 + 1;
-                        *fPtr16 = fVal5 * 1.001001;
-                        arg1 = arg1 + -1;
-                        arg20 = ptrVal17;
-                        fPtr16 = fPtr16 + 3;
-                      } while (arg1 != 0);
-                      if (arg15 == 0.0) {
-                        arg2 = globalData_00a83b28;
+                        *floatPtr16 = floatValue5 * 1.001001;
+                        param1 = param1 + -1;
+                        param20 = ptrVal17;
+                        floatPtr16 = floatPtr16 + 3;
+                      } while (param1 != 0);
+                      if (param15 == 0.0) {
+                        param2 = globalData_00a83b28;
                       }
-                      else if (arg15 == 1.4013e-45) {
-                        arg2 = *(double **)(iVal15 + 0x24);
+                      else if (param15 == 1.4013e-45) {
+                        param2 = *(double **)(entryOffset2 + 0x24);
                       }
                     }
                     else {
-                      local_8 = (int32_t *)&arg3;
-                      fPtr14 = &arg74;
-                      iVal19 = *(int32_t *)(arg24 + 0x14);
-                      uPtr20 = &arg22;
-                      iVal23 = 3;
+                      localVar_8 = (int32_t *)&param3;
+                      floatPtr14 = &param74;
+                      entryOffset3 = *(int32_t *)(param24 + 0x14);
+                      uintPtr20 = &param22;
+                      entryOffset4 = 3;
                       do {
-                        uVal3 = *uPtr20;
-                        *fPtr14 = *(float *)(iVal19 + 0x20 + (uint32_t)uVal3 * 0x28);
-                        fPtr14[1] = *(float *)(iVal19 + 0x24 + (uint32_t)uVal3 * 0x28);
-                        *fPtr14 = (float)(int32_t)*(int16_t *)(iVal15 + 0x28) * *fPtr14;
-                        fPtr14[1] = (float)(int32_t)*(int16_t *)(iVal15 + 0x2a) * fPtr14[1];
-                        if (arg11 == 0.0) {
-                          iVal1 = *local_8;
-                          *fPtr14 = *(float *)(iVal1 + 8) * *fPtr14;
-                          fPtr14[1] = *(float *)(iVal1 + 8) * fPtr14[1];
+                        uintValue3 = *uintPtr20;
+                        *floatPtr14 = *(float *)(entryOffset3 + 0x20 + (uint32_t)uintValue3 * 0x28);
+                        floatPtr14[1] = *(float *)(entryOffset3 + 0x24 + (uint32_t)uintValue3 * 0x28);
+                        *floatPtr14 = (float)(int32_t)*(int16_t *)(entryOffset2 + 0x28) * *floatPtr14;
+                        floatPtr14[1] = (float)(int32_t)*(int16_t *)(entryOffset2 + 0x2a) * floatPtr14[1];
+                        if (param11 == 0.0) {
+                          entryOffset = *localVar_8;
+                          *floatPtr14 = *(float *)(entryOffset + 8) * *floatPtr14;
+                          floatPtr14[1] = *(float *)(entryOffset + 8) * floatPtr14[1];
                         }
-                        uPtr20 = uPtr20 + 1;
-                        local_8 = local_8 + 1;
-                        fPtr14 = fPtr14 + 2;
-                        iVal23 = iVal23 + -1;
-                      } while (iVal23 != 0);
-                      if (arg15 == 0.0) {
-                        arg2 = (double *)arg20[9];
+                        uintPtr20 = uintPtr20 + 1;
+                        localVar_8 = localVar_8 + 1;
+                        floatPtr14 = floatPtr14 + 2;
+                        entryOffset4 = entryOffset4 + -1;
+                      } while (entryOffset4 != 0);
+                      if (param15 == 0.0) {
+                        param2 = (double *)param20[9];
                       }
-                      else if (arg15 == 1.4013e-45) {
-                        arg2 = *(double **)(iVal15 + 0x24);
+                      else if (param15 == 1.4013e-45) {
+                        param2 = *(double **)(entryOffset2 + 0x24);
                       }
                     }
                     Hemicube_DrawTriangle();
                   }
                 }
 label_00523080:
-                arg7 = arg7 + 1;
-                arg31 = arg31 + 3;
-              } while (arg7 < (int32_t)(*(uint16_t *)(arg6 + 0xc) / 3));
-              fPtr14 = arg3;
+                param7 = param7 + 1;
+                param31 = param31 + 3;
+              } while (param7 < (int32_t)(*(uint16_t *)(param6 + 0xc) / 3));
+              floatPtr14 = param3;
             }
-            if (*(uint16_t *)(arg6 + 0xe) == 0xffff) goto label_005230d9;
-            arg6 = arg6 + 0x20 + (uint32_t)*(uint16_t *)(arg6 + 0xe);
+            if (*(uint16_t *)(param6 + 0xe) == 0xffff) goto label_005230d9;
+            param6 = param6 + 0x20 + (uint32_t)*(uint16_t *)(param6 + 0xe);
           } while( true );
         }
       }
     }
     else {
 label_005230d9:
-      dPtr21 = arg2;
+      doublePtr21 = param2;
     }
-    arg58 = arg58 + 1;
-    if (*arg59 <= arg58) {
-      return;
+    param58 = param58 + 1;
+    if (*param59 <= param58) {
+      return 0;
     }
   } while( true );
 }

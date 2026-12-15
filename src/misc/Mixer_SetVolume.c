@@ -3,7 +3,7 @@
  *
  * Name      : Mixer_SetVolume
  * Module    : misc
- * Signature : uint32_t Mixer_SetVolume(HMIXEROBJ arg1, int32_t arg2, int32_t arg3, uint32_t arg4, uint32_t arg5)
+ * Signature : uint32_t Mixer_SetVolume(HMIXEROBJ hmx, int32_t line, int32_t ctrl, uint32_t left, uint32_t right)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "misc.h"
 
-uint32_t Mixer_SetVolume(HMIXEROBJ arg1, int32_t arg2, int32_t arg3, uint32_t arg4, uint32_t arg5)
+uint32_t Mixer_SetVolume(HMIXEROBJ hmx, int32_t line, int32_t ctrl, uint32_t left, uint32_t right)
 {
-  uint32_t local_20;
-  uint32_t local_1c;
-  tMIXERCONTROLDETAILS local_18;
+  uint32_t localVar_20;
+  uint32_t localVar_1c;
+  tMIXERCONTROLDETAILS localVar_18;
 
-  local_18.paDetails = &local_20;
-  local_18.cbStruct = 0x18;
-  local_18.cbDetails = 4;
-  local_18.dwControlID = *(DWORD *)(arg3 + 4);
-  local_18.u.hwndOwner = *(HWND *)(arg3 + 0x10);
-  local_18.cChannels = *(uint32_t *)(arg2 + 0x1c);
-  if (local_18.cChannels != 0) {
-    local_20 = arg4;
+  localVar_18.paDetails = &localVar_20;
+  localVar_18.cbStruct = 0x18;
+  localVar_18.cbDetails = 4;
+  localVar_18.dwControlID = *(DWORD *)(ctrl + 4);
+  localVar_18.u.hwndOwner = *(HWND *)(ctrl + 0x10);
+  localVar_18.cChannels = *(uint32_t *)(line + 0x1c);
+  if (localVar_18.cChannels != 0) {
+    localVar_20 = left;
   }
-  if (1 < local_18.cChannels) {
-    local_1c = arg5;
+  if (1 < localVar_18.cChannels) {
+    localVar_1c = right;
   }
-  mixerSetControlDetails(arg1,&local_18,0x80000000);
-  return;
+  mixerSetControlDetails(hmx,&localVar_18,0x80000000);
+  return 0;
 }

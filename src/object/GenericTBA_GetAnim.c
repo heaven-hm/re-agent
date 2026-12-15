@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_GetAnim
  * Module    : object
- * Signature : uint16_t GenericTBA_GetAnim(int32_t arg1)
+ * Signature : uint16_t GenericTBA_GetAnim(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint16_t GenericTBA_GetAnim(int32_t arg1)
+uint16_t GenericTBA_GetAnim(int32_t task)
 {
-  return *(uint16_t *)(arg1 + 0x24a);
+  return *((uint16_t *)igi_ptr((uintptr_t)((task + 0x24a))));
 }

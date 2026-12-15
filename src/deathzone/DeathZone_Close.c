@@ -19,5 +19,5 @@ uint32_t DeathZone_Close(void)
 {
   TaskType_Free(globalData_0053f4fc);
   TaskEvent_Free(globalData_0053f4fe);
-  return;
+  return 0;
 }

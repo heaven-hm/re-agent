@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_New
  * Module    : weapon
- * Signature : int32_t GunShot_New(uint32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : int32_t GunShot_New(uint32_t parent, int32_t gun, int32_t valueB)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "weapon.h"
 
-int32_t GunShot_New(uint32_t arg1, int32_t arg2, int32_t arg3)
+int32_t GunShot_New(uint32_t parent, int32_t gun, int32_t valueB)
 {
   uint16_t extraOutVar;
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t uintValue2;
 
   Mem_PushMode(1);
-  iVal1 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),0);
-  if (arg2 != 0) {
-    uVal2 = TaskRef_Add(arg2);
-    *(uint32_t *)(iVal1 + 0x6c) = uVal2;
+  intValue1 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),0);
+  if (gun != 0) {
+    uintValue2 = TaskRef_Add(gun);
+    *(uint32_t *)(intValue1 + 0x6c) = uintValue2;
   }
-  if (arg3 != 0) {
-    uVal2 = TaskRef_Add(arg3);
-    *(uint32_t *)(iVal1 + 0x70) = uVal2;
+  if (valueB != 0) {
+    uintValue2 = TaskRef_Add(valueB);
+    *(uint32_t *)(intValue1 + 0x70) = uintValue2;
   }
   Mem_PopMode();
-  return iVal1;
+  return intValue1;
 }

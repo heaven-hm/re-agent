@@ -20,7 +20,7 @@ uint32_t Flow_DeleteHandler(void)
   AppContext_SetActiveCallback(0,0);
   Config_Write(string_LOCAL_config_qsc_005362f4);
   PhysicsObjType_FreeAll();
-  QTask_FindType(*(uint32_t *)(globalData_00567c8c + 0x48));
+  Task_Delete(*(uint32_t *)(globalData_00567c8c + 0x48));
   globalData_00567c8c = 0;
-  return;
+  return 0;
 }

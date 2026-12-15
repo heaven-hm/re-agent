@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Use
  * Module    : render
- * Signature : uint32_t Wire_Use(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Wire_Use(int32_t weight, int32_t quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "render.h"
 
-uint32_t Wire_Use(int32_t arg1, int32_t arg2)
+uint32_t Wire_Use(int32_t weight, int32_t quat)
 {
-  double dVal1;
-  double dVal2;
-  int32_t iVal3;
-  double * dPtr4;
-  uint32_t * uPtr5;
-  double * dPtr6;
-  double stackD_88;
-  double stackD_80;
-  double stackD_78;
-  float stackF_70;
-  float stackF_6c;
-  float stackF_68;
-  float stackF_64;
-  float stackF_60;
-  float stackF_5c;
-  float stackF_58;
-  float stackF_54;
-  float stackF_50;
-  double stackD_48;
-  double stackD_40;
-  double stackD_38;
-  uint8_t stackArr_30 [4];
-  float stackF_2c;
-  uint8_t stackArr_24 [4];
-  float stackF_20;
-  uint32_t stackArr_18 [2];
-  double stackD_10;
+  double doubleValue1;
+  double doubleValue2;
+  int32_t intValue3;
+  double * doublePtr4;
+  uint32_t * uintPtr5;
+  double * doublePtr6;
+  double stackDouble_88;
+  double stackDouble_80;
+  double stackDouble_78;
+  float stackFloat_70;
+  float stackFloat_6c;
+  float stackFloat_68;
+  float stackFloat_64;
+  float stackFloat_60;
+  float stackFloat_5c;
+  float stackFloat_58;
+  float stackFloat_54;
+  float stackFloat_50;
+  double stackDouble_48;
+  double stackDouble_40;
+  double stackDouble_38;
+  uint8_t stackBytes_30 [4];
+  float stackFloat_2c;
+  uint8_t stackBytes_24 [4];
+  float stackFloat_20;
+  uint32_t stackBytes_18 [2];
+  double stackDouble_10;
 
-  Wire_GetMatrix(&stackF_70,arg1);
-  dVal1 = *(double *)(arg2 + 8) - *(double *)(arg1 + 0x20);
-  stackD_10 = *(double *)(arg2 + 0x10) - *(double *)(arg1 + 0x28);
-  dVal2 = *(double *)(arg2 + 0x18) - *(double *)(arg1 + 0x30);
-  stackD_88 = (double)stackF_70 * dVal1 + (double)stackF_64 * stackD_10 + (double)stackF_58 * dVal2;
-  stackD_80 = (double)stackF_6c * dVal1 + (double)stackF_60 * stackD_10 + (double)stackF_54 * dVal2;
-  stackD_78 = (double)stackF_68 * dVal1 + (double)stackF_5c * stackD_10 + (double)stackF_50 * dVal2;
-  dPtr4 = &stackD_88;
-  uPtr5 = stackArr_18;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
-    uPtr5 = uPtr5 + 1;
+  Wire_GetMatrix(&stackFloat_70,weight);
+  doubleValue1 = *(double *)(quat + 8) - *(double *)(weight + 0x20);
+  stackDouble_10 = *(double *)(quat + 0x10) - *(double *)(weight + 0x28);
+  doubleValue2 = *(double *)(quat + 0x18) - *(double *)(weight + 0x30);
+  stackDouble_88 = (double)stackFloat_70 * doubleValue1 + (double)stackFloat_64 * stackDouble_10 + (double)stackFloat_58 * doubleValue2;
+  stackDouble_80 = (double)stackFloat_6c * doubleValue1 + (double)stackFloat_60 * stackDouble_10 + (double)stackFloat_54 * doubleValue2;
+  stackDouble_78 = (double)stackFloat_68 * doubleValue1 + (double)stackFloat_5c * stackDouble_10 + (double)stackFloat_50 * doubleValue2;
+  doublePtr4 = &stackDouble_88;
+  uintPtr5 = stackBytes_18;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *(uint32_t *)doublePtr4;
+    doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
+    uintPtr5 = uintPtr5 + 1;
   }
-  Model_GetLocalPoint(stackArr_30,arg1,0);
-  Model_GetLocalPoint(stackArr_24,arg1,1);
-  if (stackF_2c <= (float)stackD_80) {
-    if ((float)stackD_80 <= stackF_20) {
-      stackF_2c = (float)stackD_10;
+  Model_GetLocalPoint(stackBytes_30,weight,0);
+  Model_GetLocalPoint(stackBytes_24,weight,1);
+  if (stackFloat_2c <= (float)stackDouble_80) {
+    if ((float)stackDouble_80 <= stackFloat_20) {
+      stackFloat_2c = (float)stackDouble_10;
     }
     else {
-      stackF_2c = stackF_20;
+      stackFloat_2c = stackFloat_20;
     }
   }
-  stackD_88 = (double)(stackF_6c * stackF_2c);
-  stackD_80 = (double)(stackF_60 * stackF_2c);
-  stackD_78 = (double)(stackF_54 * stackF_2c);
-  dPtr4 = &stackD_88;
-  dPtr6 = &stackD_48;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *(uint32_t *)dPtr6 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
-    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+  stackDouble_88 = (double)(stackFloat_6c * stackFloat_2c);
+  stackDouble_80 = (double)(stackFloat_60 * stackFloat_2c);
+  stackDouble_78 = (double)(stackFloat_54 * stackFloat_2c);
+  doublePtr4 = &stackDouble_88;
+  doublePtr6 = &stackDouble_48;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *(uint32_t *)doublePtr6 = *(uint32_t *)doublePtr4;
+    doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
+    doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
   }
-  stackD_48 = (double)(stackF_6c * stackF_2c) + *(double *)(arg1 + 0x20);
-  stackD_40 = stackD_40 + *(double *)(arg1 + 0x28);
-  stackD_38 = stackD_38 + *(double *)(arg1 + 0x30);
-  UseQuery_Consider(arg2,arg1,&stackD_48);
-  return;
+  stackDouble_48 = (double)(stackFloat_6c * stackFloat_2c) + *(double *)(weight + 0x20);
+  stackDouble_40 = stackDouble_40 + *(double *)(weight + 0x28);
+  stackDouble_38 = stackDouble_38 + *(double *)(weight + 0x30);
+  UseQuery_Consider(quat,weight,&stackDouble_48);
+  return 0;
 }

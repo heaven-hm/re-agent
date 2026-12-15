@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Activate
  * Module    : menu
- * Signature : uint32_t InputBox_Activate(int32_t arg1)
+ * Signature : uint32_t InputBox_Activate(int32_t indexB)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_Activate(int32_t arg1)
+uint32_t InputBox_Activate(int32_t indexB)
 {
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0x194) == '\0') {
-    Task_GetName(stackArr_c0,arg1);
-    Game_DataSymbolLoad(stackArr_80,string_s_zData_0053b668,stackArr_c0);
-    Script_RegisterString(stackArr_80,arg1 + 0x54,0x28);
-    *(uint8_t *)(arg1 + 0x194) = 1;
+  if (*(char *)(indexB + 0x194) == '\0') {
+    Task_GetName(stackBytes_c0,indexB);
+    Game_DataSymbolLoad(stackBytes_80,string_s_zData_0053b668,stackBytes_c0);
+    Script_RegisterString(stackBytes_80,indexB + 0x54,0x28);
+    *(uint8_t *)(indexB + 0x194) = 1;
   }
-  return;
+  return 0;
 }

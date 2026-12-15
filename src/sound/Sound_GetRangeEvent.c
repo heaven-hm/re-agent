@@ -18,7 +18,7 @@
 uint32_t Sound_GetRangeEvent(void)
 {
   if (globalData_00548819 == -1) {
-    globalData_00548819 = QTask_UnableToAllocateEven(0);
+    globalData_00548819 = TaskEvent_Alloc(0);
   }
-  return;
+  return 0;
 }

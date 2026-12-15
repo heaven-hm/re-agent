@@ -3,9 +3,9 @@
  *
  * Name      : ComputerHilight_ParseIds
  * Module    : menu
- * Signature : int32_t ComputerHilight_ParseIds(int32_t arg1)
+ * Signature : int32_t ComputerHilight_ParseIds(int32_t handle)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,31 +15,31 @@
  */
 #include "menu.h"
 
-int32_t ComputerHilight_ParseIds(int32_t arg1)
+int32_t ComputerHilight_ParseIds(int32_t handle)
 {
-  char cVal1;
-  bool bVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  char * cPtr5;
+  char charValue1;
+  bool byteValue2;
+  int32_t entryOffset;
+  int32_t intValue4;
+  char * charPtr5;
 
-  bVal2 = false;
-  cPtr5 = (char *)(arg1 + 0x8c);
-  *(uint32_t *)(arg1 + 0x18c) = 0;
+  byteValue2 = false;
+  charPtr5 = (char *)(handle + 0x8c);
+  *(uint32_t *)(handle + 0x18c) = 0;
   do {
-    cVal1 = *cPtr5;
-    if (cVal1 == '\0') {
+    charValue1 = *charPtr5;
+    if (charValue1 == '\0') {
       return 0;
     }
-    iVal3 = cVal1 + -0x20;
-    switch(cVal1) {
+    entryOffset = charValue1 + -0x20;
+    switch(charValue1) {
     case ' ':
       break;
     default:
-      bVal2 = false;
+      byteValue2 = false;
       break;
     case '-':
-      bVal2 = true;
+      byteValue2 = true;
       break;
     case '0':
     case '1':
@@ -51,28 +51,28 @@ int32_t ComputerHilight_ParseIds(int32_t arg1)
     case '7':
     case '8':
     case '9':
-      iVal4 = Unresolved_004A5490(cPtr5);
-      if ((bVal2) && (*(int32_t *)(arg1 + 0x18c) != 0)) {
-        iVal3 = *(int32_t *)(arg1 + 0x18c + *(int32_t *)(arg1 + 0x18c) * 4);
-        while ((iVal3 = iVal3 + 1, iVal3 < iVal4 && (*(int32_t *)(arg1 + 0x18c) < 0x40))) {
-          *(int32_t *)(arg1 + 400 + *(int32_t *)(arg1 + 0x18c) * 4) = iVal3;
-          *(int32_t *)(arg1 + 0x18c) = *(int32_t *)(arg1 + 0x18c) + 1;
+      intValue4 = Crt_AsciiToInt(charPtr5);
+      if ((byteValue2) && (*(int32_t *)(handle + 0x18c) != 0)) {
+        entryOffset = *(int32_t *)(handle + 0x18c + *(int32_t *)(handle + 0x18c) * 4);
+        while ((entryOffset = entryOffset + 1, entryOffset < intValue4 && (*(int32_t *)(handle + 0x18c) < 0x40))) {
+          *(int32_t *)(handle + 400 + *(int32_t *)(handle + 0x18c) * 4) = entryOffset;
+          *(int32_t *)(handle + 0x18c) = *(int32_t *)(handle + 0x18c) + 1;
         }
-        bVal2 = false;
+        byteValue2 = false;
       }
-      iVal3 = *(int32_t *)(arg1 + 0x18c);
-      *(int32_t *)(arg1 + 400 + iVal3 * 4) = iVal4;
-      *(int32_t *)(arg1 + 0x18c) = *(int32_t *)(arg1 + 0x18c) + 1;
-      for (; iVal4 != 0; iVal4 = iVal4 / 10) {
-        cPtr5 = cPtr5 + 1;
-        iVal3 = iVal4 * 0x66666667;
+      entryOffset = *(int32_t *)(handle + 0x18c);
+      *(int32_t *)(handle + 400 + entryOffset * 4) = intValue4;
+      *(int32_t *)(handle + 0x18c) = *(int32_t *)(handle + 0x18c) + 1;
+      for (; intValue4 != 0; intValue4 = intValue4 / 10) {
+        charPtr5 = charPtr5 + 1;
+        entryOffset = intValue4 * 0x66666667;
       }
       goto label_00468756;
     }
-    cPtr5 = cPtr5 + 1;
+    charPtr5 = charPtr5 + 1;
 label_00468756:
-    if (0x3f < *(int32_t *)(arg1 + 0x18c)) {
-      return iVal3;
+    if (0x3f < *(int32_t *)(handle + 0x18c)) {
+      return entryOffset;
     }
   } while( true );
 }

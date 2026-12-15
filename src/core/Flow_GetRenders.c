@@ -17,5 +17,5 @@
 
 uint32_t Flow_GetRenders(void)
 {
-  return *(uint32_t *)(globalData_00567c8c + 0x38);
+  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x38))));
 }

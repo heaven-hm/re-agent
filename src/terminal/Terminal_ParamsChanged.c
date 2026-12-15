@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_ParamsChanged
  * Module    : terminal
- * Signature : uint32_t Terminal_ParamsChanged(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Terminal_ParamsChanged(int32_t task, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "terminal.h"
 
-uint32_t Terminal_ParamsChanged(int32_t arg1, uint32_t arg2)
+uint32_t Terminal_ParamsChanged(int32_t task, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t changedEvent;
+  uint32_t type;
 
-  uVal1 = Param_GetChangedEvent();
-  uVal2 = ExplodeObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
-  VarString_Bind(arg1 + 0x250,arg1);
-  return;
+  changedEvent = Param_GetChangedEvent();
+  type = ExplodeObject_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(task,arg);
+  VarString_Bind(task + 0x250,task);
+  return 0;
 }

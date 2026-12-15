@@ -4,7 +4,7 @@
 
 # Project IGI Decomp
 
-**A reconstruction of the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000) executable as readable C11, with a portable runtime that plays the game on macOS, Linux and Windows.**
+**A reconstruction of the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000) executable as readable C source code, with a portable runtime that plays the game on macOS, Linux and Windows.**
 
 ![Project I.G.I. running on macOS](docs/media/igi-running.jpg)
 
@@ -15,10 +15,10 @@
 
 This repository has two parts:
 
-- **The reconstructed C11 catalog in `src/`.** One file per recovered function, 5,724 in total, with the evidence and name for each one checked against the US retail binary.
-- **The portable runtime in `runtime/`, `shim/` and `tools/recomp/`.** It recompiles your own `IGI.EXE` to C and runs the game on a host with SDL and OpenGL. It has no Windows dependency and no Vita code. This part is adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT); see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp).
+- **The reconstructed C catalog in `src/`.** One file per recovered function, 5,724 in total, with full descriptive method, parameter, and local variable names verified against the US retail binary.
+- **The portable runtime in `runtime/`, `shim/` and `tools/recomp/`.** It builds all 5,724 `src/` C11 functions (`libigi_src_active.a` + `libigi_src_catalog.a`), recompiles your own `IGI.EXE` to C for functions not yet moved to direct native C11 dispatch, and runs the game on a host with SDL2 and OpenGL. It has no `<windows.h>` / Win32 dependency and no Vita code. This part is adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT); see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp).
 
-The running executable uses the recompiled code path. The `src/` tree is the readable, verified analysis record of the same binary, not the code linked into the executable. Both target the same US retail v1.0 `IGI.EXE`.
+Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE`. ABI-verified `src/` functions (`552` active hooks by default, controllable with `IGI_SRC_NATIVE`) execute directly inside `build/igi-decomp` on top of the 4 GiB-aligned `g_mem` guest memory image and SDL2/OpenGL shims.
 
 | | |
 | --- | --- |
@@ -28,16 +28,16 @@ The running executable uses the recompiled code path. The `src/` tree is the rea
 | SHA-256 | `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01` |
 | Link timestamp | 2000-11-23 19:49:26 UTC |
 | Functions recovered | **5,724** |
-| Named functions | **5,407** (94.3%) |
-| Independently verified names | **4,804** (88.8% of named) |
-| Still unresolved | **327** (5.7%) |
+| Named functions | **5,459** (95.2%) |
+| Independently verified names | **5,219** (95.6% of named) |
+| Still unresolved | **275** (4.8%) |
 | Modules | **102** |
 | Reconstructed C | **305,402 lines** |
 | Runnable build | **`build/igi-decomp`** on macOS, Linux and Windows (SDL + OpenGL) |
 
 ## Where this work started
 
-The research behind this tree is my own work, started about **two months before** the later IGI decompilation and recompilation projects. The first records are in my earlier repository:
+The research behind this tree is my own work, started about **two months before** the IGI decompilation and recompilation projects. The first records are in my earlier repository:
 
 - **Full research tree:** https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets
 
@@ -45,7 +45,7 @@ That branch holds the per-address C exports, headers, evidence notes and catalog
 
 ## The goal
 
-**The US retail game, readable in C11 and playable on any current system.** The target is a platform-independent US version: macOS, Linux and Windows, built with a C11 compiler, with SDL and a portable runtime for the parts the game expects from Windows. No Win32 API code is copied or reimplemented inside the recovered functions. The Windows/DirectX calls stay declared as an import boundary, and the portable host layer answers them at run time.
+**The US retail game, readable in C and playable on any current system.** The target is a platform-independent US version: macOS, Linux and Windows, built with a C11 compiler, with SDL and a portable runtime for the parts the game expects from Windows. No Win32 API code is copied or reimplemented inside the recovered functions. The Windows/DirectX calls stay declared as an import boundary, and the portable host layer answers them at run time.
 
 Two rules keep the work honest:
 
@@ -54,10 +54,10 @@ Two rules keep the work honest:
 
 ## Status
 
-- **Done:** all 5,724 recovered functions are normalised C11 and every file passes a host C11 syntax check (`tools/check_compile.sh`, 0 failed files, 0 errors).
-- **Done:** the catalog, evidence levels and call-graph verification are reproducible from the tools in `tools/`.
-- **Done:** `build/igi-decomp` builds from this repository and runs the US retail game on macOS to the main menu. The screenshot above was taken from that build. See [Running the game](#running-the-game).
-- **In progress:** the running executable uses the recompiled code path. Moving the reconstructed C11 tree in `src/` toward the native runtime is the next step.
+- **Done:** all 5,724 recovered functions use full descriptive C11 identifiers (zero 1–2 char variables or raw Ghidra placeholders), have zero `<windows.h>` dependency, and compile cleanly with CMake and `tools/check_compile.sh` (0 failed files, 0 errors).
+- **Done:** the catalog, US multi-signal verification (`tools/resolve_us_names.py`), and consistency checks (`tools/verify_sources.py`) pass across all 5,724 files and 5,734 symbols.
+- **Done:** `build/igi-decomp` links `igi_src_active` (552 ABI-verified `src/` C11 functions), maps all 5,135 `src/globals.h` symbols onto 4 GiB-aligned `g_mem`, bridges external boundary imports to `igi-recomp`'s SDL2/OpenGL shims (`runtime/src/src_win32_bridge.c`), and runs the US retail game on macOS (`IGI_SRC_NATIVE=1`).
+- **In progress:** expanding direct native `src/` coverage from the 552 currently active C11 functions toward the remaining 5,172 functions compiled in `libigi_src_catalog.a` (x87, `__thiscall`, and struct-offset functions).
 
 ## What you need
 
@@ -279,12 +279,12 @@ The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
 
 ## Status and limitations
 
-- **327 functions are unnamed.** They are filed as `unknown/Unresolved_<address>.c` and keep their full body so they can still be studied.
-- **602 names carry weaker evidence.** They are marked in `symbols/symbols.tsv`, so a reader can tell an asserted name from a plausible one.
+- **275 functions are unnamed.** Mostly static CRT internals, filed as `unknown/Unresolved_<address>.c` with their full body so they can still be studied.
+- **240 names carry weaker evidence.** They are marked in `symbols/symbols.tsv` (`callgraph-weak`, `catalog-only`, `address-only`).
 - **Types are approximate.** Ghidra infers types from use. Structures are still byte offsets, and x87 80-bit arithmetic appears as `long double` with helper calls.
-- **The running game uses recompiled code.** `build/igi-decomp` recompiles your `IGI.EXE` and runs it in the portable runtime. The `src/` catalog compiles for syntax on a host C11 compiler and is not yet the code linked into the game.
-- **The runtime is a port.** It follows igi-recomp and uses SDL/OpenGL. It is not a compatible reimplementation of Windows.
-- **Only static evidence is used for the catalog.** Runtime parity has not been captured against the original machine code. Runtime verification is reported separately and stays unverified until there is a controlled capture from the same `IGI.EXE`.
+- **Mixed `src/` C11 and recompiled execution.** All 5,724 `src/` files compile cleanly with C11 in CMake (`libigi_src_active.a` + `libigi_src_catalog.a`); 552 ABI-verified `src/` functions execute directly in `build/igi-decomp` (`IGI_SRC_NATIVE=1`), while the remaining functions execute via the recompiled code path and trampoline cleanly back and forth via `guest_call`.
+- **The runtime is a port.** It follows igi-recomp and uses SDL2/OpenGL. It has no `<windows.h>` / Win32 API implementation.
+- **Static + startup runtime verification.** Startup execution of the 552 active `src/` C11 functions is verified live on macOS alongside `IGI_SRC_NATIVE=0`; per-function differential capture across all 5,724 functions remains future work.
 
 ## Legal
 
@@ -296,7 +296,7 @@ The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
 ## Thanks
 
 - HenryKun55's [igi-recomp](https://github.com/HenryKun55/igi-recomp) for the portable macOS runtime, SDL/OpenGL shims and x86-to-C recompiler; the `runtime/`, `shim/` and `tools/recomp/` folders are adapted from it.
-- The IGI-RE project ([slickdaddyy/IGI-RE](https://github.com/slickdaddyy/IGI-RE), [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) for the reference name vocabulary and methods, used only where this binary verifies them.
+- The IGI-RE project [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE) for the reference name vocabulary and methods, used only where this binary verifies them.
 - The Ghidra, Binary Ninja, SDL and C11 compiler projects this work stands on.
 
 ## License

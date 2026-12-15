@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Run
  * Module    : ambientarea
- * Signature : uint32_t AmbientArea_Run(int32_t arg1)
+ * Signature : uint32_t AmbientArea_Run(int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 0.818, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,145 +15,145 @@
  */
 #include "ambientarea.h"
 
-uint32_t AmbientArea_Run(int32_t arg1)
+uint32_t AmbientArea_Run(int32_t valueA)
 {
   int32_t * ptrVal1;
-  double dVal2;
-  double dVal3;
-  double dVal4;
-  double dVal5;
-  double dVal6;
-  bool bVal7;
-  char cVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  uint32_t * uPtr11;
-  uint32_t uVal12;
-  uint32_t uVal13;
-  uint32_t * uPtr14;
-  long double fVal15;
-  int32_t local_28;
+  double doubleValue2;
+  double doubleValue3;
+  double doubleValue4;
+  double doubleValue5;
+  double doubleValue6;
+  bool byteValue7;
+  char expr;
+  int32_t get;
+  int32_t intValue10;
+  uint32_t * uintPtr11;
+  uint32_t random;
+  uint32_t uintValue13;
+  uint32_t * uintPtr14;
+  long double floatValue15;
+  int32_t localVar_28;
 
-  iVal9 = Game_Get();
-  bVal7 = false;
-  cVal8 = VarString_HasExpr(arg1 + 0x1bc);
-  if (cVal8 == '\0') {
+  get = Game_Get();
+  byteValue7 = false;
+  expr = VarString_HasExpr(valueA + 0x1bc);
+  if (expr == '\0') {
 label_0044c3bb:
-    dVal2 = *(double *)(iVal9 + 0x88) - *(double *)(arg1 + 0x20);
-    dVal6 = *(double *)(iVal9 + 0x90) - *(double *)(arg1 + 0x28);
-    dVal5 = *(double *)(iVal9 + 0x98) - *(double *)(arg1 + 0x30);
-    dVal4 = (double)*(float *)(arg1 + 0x50) * dVal2 +
-            (double)*(float *)(arg1 + 0x5c) * dVal6 + (double)*(float *)(arg1 + 0x68) * dVal5;
-    dVal3 = (double)*(float *)(arg1 + 0x54) * dVal2 +
-            (double)*(float *)(arg1 + 0x60) * dVal6 + (double)*(float *)(arg1 + 0x6c) * dVal5;
-    dVal2 = (double)*(float *)(arg1 + 0x58) * dVal2 +
-            (double)*(float *)(arg1 + 100) * dVal6 + (double)*(float *)(arg1 + 0x70) * dVal5;
-    if (((((dVal4 <= *(double *)(arg1 + 0x38) * -4096.0) ||
-          (*(double *)(arg1 + 0x38) * 4096.0 <= dVal4)) ||
-         (dVal3 <= *(double *)(arg1 + 0x40) * -4096.0)) ||
-        ((*(double *)(arg1 + 0x40) * 4096.0 <= dVal3 ||
-         (dVal2 <= *(double *)(arg1 + 0x48) * -4096.0)))) ||
-       (*(double *)(arg1 + 0x48) * 4096.0 <= dVal2)) goto label_0044c4cf;
-    dVal2 = *(double *)(arg1 + 0x78) + 0.05;
-    bVal7 = true;
-    *(double *)(arg1 + 0x78) = dVal2;
-    if (0.0 <= dVal2) {
-      if (dVal2 <= 1.0) goto label_0044c50f;
+    doubleValue2 = *(double *)(get + 0x88) - *(double *)(valueA + 0x20);
+    doubleValue6 = *(double *)(get + 0x90) - *(double *)(valueA + 0x28);
+    doubleValue5 = *(double *)(get + 0x98) - *(double *)(valueA + 0x30);
+    doubleValue4 = (double)*(float *)(valueA + 0x50) * doubleValue2 +
+            (double)*(float *)(valueA + 0x5c) * doubleValue6 + (double)*(float *)(valueA + 0x68) * doubleValue5;
+    doubleValue3 = (double)*(float *)(valueA + 0x54) * doubleValue2 +
+            (double)*(float *)(valueA + 0x60) * doubleValue6 + (double)*(float *)(valueA + 0x6c) * doubleValue5;
+    doubleValue2 = (double)*(float *)(valueA + 0x58) * doubleValue2 +
+            (double)*(float *)(valueA + 100) * doubleValue6 + (double)*(float *)(valueA + 0x70) * doubleValue5;
+    if (((((doubleValue4 <= *(double *)(valueA + 0x38) * -4096.0) ||
+          (*(double *)(valueA + 0x38) * 4096.0 <= doubleValue4)) ||
+         (doubleValue3 <= *(double *)(valueA + 0x40) * -4096.0)) ||
+        ((*(double *)(valueA + 0x40) * 4096.0 <= doubleValue3 ||
+         (doubleValue2 <= *(double *)(valueA + 0x48) * -4096.0)))) ||
+       (*(double *)(valueA + 0x48) * 4096.0 <= doubleValue2)) goto label_0044c4cf;
+    doubleValue2 = *(double *)(valueA + 0x78) + 0.05;
+    byteValue7 = true;
+    *(double *)(valueA + 0x78) = doubleValue2;
+    if (0.0 <= doubleValue2) {
+      if (doubleValue2 <= 1.0) goto label_0044c50f;
       goto label_0044c501;
     }
-    *(uint32_t *)(arg1 + 0x78) = 0;
-    *(uint32_t *)(arg1 + 0x7c) = 0;
+    *(uint32_t *)(valueA + 0x78) = 0;
+    *(uint32_t *)(valueA + 0x7c) = 0;
   }
   else {
-    fVal15 = (long double)VarString_EvalReal(arg1 + 0x1bc,arg1);
-    igi_store_subpiece8((void *)&((__typeof__((const void *)&(local_28))){(const void *)&(local_28)}), 0, (char)(int64_t)ROUND(fVal15));
-    if ((char)local_28 != '\0') goto label_0044c3bb;
+    floatValue15 = (long double)VarString_EvalReal(valueA + 0x1bc,valueA);
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(localVar_28))){(const void *)&(localVar_28)}), 0, (char)(int64_t)ROUND(floatValue15));
+    if ((char)localVar_28 != '\0') goto label_0044c3bb;
 label_0044c4cf:
-    dVal2 = *(double *)(arg1 + 0x78) - 0.05;
-    *(double *)(arg1 + 0x78) = dVal2;
-    if (0.0 <= dVal2) {
-      if (1.0 < dVal2) {
+    doubleValue2 = *(double *)(valueA + 0x78) - 0.05;
+    *(double *)(valueA + 0x78) = doubleValue2;
+    if (0.0 <= doubleValue2) {
+      if (1.0 < doubleValue2) {
 label_0044c501:
-        *(uint32_t *)(arg1 + 0x78) = 0;
-        *(uint32_t *)(arg1 + 0x7c) = 0x3ff00000;
+        *(uint32_t *)(valueA + 0x78) = 0;
+        *(uint32_t *)(valueA + 0x7c) = 0x3ff00000;
       }
     }
     else {
-      *(uint32_t *)(arg1 + 0x78) = 0;
-      *(uint32_t *)(arg1 + 0x7c) = 0;
+      *(uint32_t *)(valueA + 0x78) = 0;
+      *(uint32_t *)(valueA + 0x7c) = 0;
     }
   }
 label_0044c50f:
-  if (*(double *)(arg1 + 0x78) != 0.0) {
-    if (*(int32_t **)(arg1 + 0x1b8) == (int32_t *)0x0) {
-      if (bVal7) {
-        uVal12 = Game_GetRandom();
-        fVal15 = (long double)Random_Float(uVal12);
-        local_28 = (int32_t)(int64_t)ROUND(fVal15 * (long double)*(int32_t *)(arg1 + 0x1b4));
-        if (*(int32_t **)(arg1 + 0x1b8) != (int32_t *)0x0) {
-          iVal10 = **(int32_t **)(arg1 + 0x1b8);
-          if (iVal10 != 0) {
-            Sound_Stop(iVal10);
+  if (*(double *)(valueA + 0x78) != 0.0) {
+    if (*(int32_t **)(valueA + 0x1b8) == (int32_t *)0x0) {
+      if (byteValue7) {
+        random = Game_GetRandom();
+        floatValue15 = (long double)Random_Float(random);
+        localVar_28 = (int32_t)(int64_t)ROUND(floatValue15 * (long double)*(int32_t *)(valueA + 0x1b4));
+        if (*(int32_t **)(valueA + 0x1b8) != (int32_t *)0x0) {
+          intValue10 = **(int32_t **)(valueA + 0x1b8);
+          if (intValue10 != 0) {
+            Sound_Stop(intValue10);
           }
-          TaskRef_Remove(*(uint32_t *)(arg1 + 0x1b8));
-          *(uint32_t *)(arg1 + 0x1b8) = 0;
+          TaskRef_Remove(*(uint32_t *)(valueA + 0x1b8));
+          *(uint32_t *)(valueA + 0x1b8) = 0;
         }
-        if ((*(int32_t *)(arg1 + 0x90) == 0) &&
-           (iVal10 = Sound_Play(arg1,local_28 * 0x20 + 0xb4 + arg1), iVal10 != 0)) {
-          Sound_SetPos(iVal10,iVal9 + 0x88);
-          uPtr11 = (uint32_t *)TaskRef_Add(iVal10);
-          *(uint32_t **)(arg1 + 0x1b8) = uPtr11;
-          Sound_SetVolume(*uPtr11,0xbf800000,(float)*(double *)(arg1 + 0x78));
+        if ((*(int32_t *)(valueA + 0x90) == 0) &&
+           (intValue10 = Sound_Play(valueA,localVar_28 * 0x20 + 0xb4 + valueA), intValue10 != 0)) {
+          Sound_SetPos(intValue10,get + 0x88);
+          uintPtr11 = (uint32_t *)TaskRef_Add(intValue10);
+          *(uint32_t **)(valueA + 0x1b8) = uintPtr11;
+          Sound_SetVolume(*uintPtr11,0xbf800000,(float)*(double *)(valueA + 0x78));
         }
       }
       goto label_0044c685;
     }
-    iVal10 = **(int32_t **)(arg1 + 0x1b8);
-    if (iVal10 != 0) {
-      if (bVal7) {
-        Sound_SetPos(iVal10,iVal9 + 0x88);
+    intValue10 = **(int32_t **)(valueA + 0x1b8);
+    if (intValue10 != 0) {
+      if (byteValue7) {
+        Sound_SetPos(intValue10,get + 0x88);
       }
-      Sound_SetVolume(**(uint32_t **)(arg1 + 0x1b8),0xbf800000,
-                      (float)*(double *)(arg1 + 0x78));
+      Sound_SetVolume(**(uint32_t **)(valueA + 0x1b8),0xbf800000,
+                      (float)*(double *)(valueA + 0x78));
       goto label_0044c685;
     }
   }
-  uVal12 = Game_GetRandom();
-  fVal15 = (long double)Random_Float(uVal12);
-  local_28 = (int32_t)(int64_t)
-                  ROUND((fVal15 * (long double)*(double *)(arg1 + 0x88) +
-                        (long double)*(double *)(arg1 + 0x80)) * (long double)30.0);
-  *(int32_t *)(arg1 + 0x90) = local_28;
-  if (*(int32_t **)(arg1 + 0x1b8) != (int32_t *)0x0) {
-    iVal9 = **(int32_t **)(arg1 + 0x1b8);
-    if (iVal9 != 0) {
-      Sound_Stop(iVal9);
+  random = Game_GetRandom();
+  floatValue15 = (long double)Random_Float(random);
+  localVar_28 = (int32_t)(int64_t)
+                  ROUND((floatValue15 * (long double)*(double *)(valueA + 0x88) +
+                        (long double)*(double *)(valueA + 0x80)) * (long double)30.0);
+  *(int32_t *)(valueA + 0x90) = localVar_28;
+  if (*(int32_t **)(valueA + 0x1b8) != (int32_t *)0x0) {
+    get = **(int32_t **)(valueA + 0x1b8);
+    if (get != 0) {
+      Sound_Stop(get);
     }
-    TaskRef_Remove(*(uint32_t *)(arg1 + 0x1b8));
-    *(uint32_t *)(arg1 + 0x1b8) = 0;
+    TaskRef_Remove(*(uint32_t *)(valueA + 0x1b8));
+    *(uint32_t *)(valueA + 0x1b8) = 0;
   }
 label_0044c685:
-  if (*(int32_t *)(arg1 + 0x90) != 0) {
-    *(int32_t *)(arg1 + 0x90) = *(int32_t *)(arg1 + 0x90) + -1;
+  if (*(int32_t *)(valueA + 0x90) != 0) {
+    *(int32_t *)(valueA + 0x90) = *(int32_t *)(valueA + 0x90) + -1;
   }
-  uPtr14 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr14 != 0) && (uPtr14 != (uint32_t *)0x0)) {
+  uintPtr14 = *(uint32_t **)(valueA + 8);
+  if ((*uintPtr14 != 0) && (uintPtr14 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr14;
+      ptrVal1 = (int32_t *)*uintPtr14;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal13 = 0;
+        uintValue13 = 0;
       }
       else {
-        uVal13 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        uintValue13 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal13;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue13;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr14[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr14[7] * 4))(uPtr14);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr14[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr14[7] * 4))(uintPtr14);
       }
-      uPtr14 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uintPtr14 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uPtr14 != (uint32_t *)0x0);
+    } while (uintPtr14 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

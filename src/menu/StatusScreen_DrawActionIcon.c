@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_DrawActionIcon
  * Module    : menu
- * Signature : uint32_t StatusScreen_DrawActionIcon(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t StatusScreen_DrawActionIcon(int32_t text, int32_t sprite)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "menu.h"
 
-uint32_t StatusScreen_DrawActionIcon(int32_t arg1, int32_t arg2)
+uint32_t StatusScreen_DrawActionIcon(int32_t text, int32_t sprite)
 {
-  float fVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  float floatValue1;
+  int32_t mode;
+  int32_t mode2;
+  int32_t intValue4;
+  int32_t intValue5;
 
-  iVal2 = Display_GetMode();
-  iVal2 = *(int32_t *)(iVal2 + 4);
-  iVal3 = Display_GetMode();
-  iVal3 = *(int32_t *)(iVal3 + 8);
-  if (arg2 != 0) {
-    iVal4 = Sprite_Width(arg2);
-    iVal5 = Sprite_Height(arg2);
-    if (1.0 <= *(float *)(uintptr_t)(int64_t)((arg1 + 0x4e8))) {
-      fVal1 = 2.0 - *(float *)(uintptr_t)(int64_t)((arg1 + 0x4e8));
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode();
+  mode2 = *(int32_t *)(mode2 + 8);
+  if (sprite != 0) {
+    intValue4 = Sprite_Width(sprite);
+    intValue5 = Sprite_Height(sprite);
+    if (1.0 <= *(float *)(uintptr_t)(int64_t)((text + 0x4e8))) {
+      floatValue1 = 2.0 - *(float *)(uintptr_t)(int64_t)((text + 0x4e8));
     }
     else {
-      fVal1 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x4e8));
+      floatValue1 = *(float *)(uintptr_t)(int64_t)((text + 0x4e8));
     }
-    QVertex_DrawFrame(arg2,(float)iVal2 * 0.5 - (float)(iVal4 / 2),
-                      (float)iVal3 * 0.875 - (float)(iVal5 / 2),0x43000000,0x43000000,0x43000000,
-                      fVal1 * 0.7 + 0.3,0,0,0x80000,0);
+    QVertex_DrawFrame(sprite,(float)mode * 0.5 - (float)(intValue4 / 2),
+                      (float)mode2 * 0.875 - (float)(intValue5 / 2),0x43000000,0x43000000,0x43000000,
+                      floatValue1 * 0.7 + 0.3,0,0,0x80000,0);
   }
-  return;
+  return 0;
 }

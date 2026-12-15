@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_OnScroll
  * Module    : menu
- * Signature : uint32_t ComputerLog_OnScroll(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t ComputerLog_OnScroll(int32_t valueB, int32_t * itemId)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "menu.h"
 
-uint32_t ComputerLog_OnScroll(int32_t arg1, int32_t *arg2)
+uint32_t ComputerLog_OnScroll(int32_t valueB, int32_t * itemId)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint8_t bVal3;
+  char charValue1;
+  int32_t intValue2;
+  uint8_t buttons;
 
-  iVal2 = globalData_005bdd68;
-  if (*(int32_t *)(arg1 + 0x38) == *arg2) {
-    bVal3 = ComputerMenu_GetButtons();
-    cVal1 = *(char *)(arg1 + 0x80);
-    *(char *)(arg1 + 0x81) = cVal1;
-    *(uint8_t *)(arg1 + 0x80) = bVal3 & 0x10;
-    if ((bVal3 & 0x10) != 0) {
-      if (*(int32_t *)(arg1 + 0x38) == 3) {
-        if ((*(char *)(arg1 + 0x81) == '\0') && (0 < *(int32_t *)(iVal2 + 0x20))) {
-          *(int32_t *)(iVal2 + 0x20) = *(int32_t *)(iVal2 + 0x20) + -1;
+  intValue2 = globalData_005bdd68;
+  if (*(int32_t *)(valueB + 0x38) == *itemId) {
+    buttons = ComputerMenu_GetButtons();
+    charValue1 = *(char *)(valueB + 0x80);
+    *(char *)(valueB + 0x81) = charValue1;
+    *(uint8_t *)(valueB + 0x80) = buttons & 0x10;
+    if ((buttons & 0x10) != 0) {
+      if (*(int32_t *)(valueB + 0x38) == 3) {
+        if ((*(char *)(valueB + 0x81) == '\0') && (0 < *(int32_t *)(intValue2 + 0x20))) {
+          *(int32_t *)(intValue2 + 0x20) = *(int32_t *)(intValue2 + 0x20) + -1;
         }
       }
-      else if (((*(int32_t *)(arg1 + 0x38) == 4) && (cVal1 == '\0')) &&
-              (*(int32_t *)(iVal2 + 0x20) < globalData_005bdd6c + -0xf)) {
-        *(int32_t *)(iVal2 + 0x20) = *(int32_t *)(iVal2 + 0x20) + 1;
-        return;
+      else if (((*(int32_t *)(valueB + 0x38) == 4) && (charValue1 == '\0')) &&
+              (*(int32_t *)(intValue2 + 0x20) < globalData_005bdd6c + -0xf)) {
+        *(int32_t *)(intValue2 + 0x20) = *(int32_t *)(intValue2 + 0x20) + 1;
+        return 0;
       }
     }
   }
-  return;
+  return 0;
 }

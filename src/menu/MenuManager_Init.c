@@ -21,19 +21,19 @@ uint32_t MenuManager_Init(void)
   Alias_Set();
   Task_GetRootType();
   globalData_00539824 = TaskType_New();
-  QTask_RemoveEventCallback();
-  QTask_TriggerEvent();
+  TaskType_SetHandler();
+  TaskType_SetHandler2();
   Param_GetTableEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Param_GetChangedEvent();
-  QTask_RemoveEventCallback();
-  QTask_TriggerEvent();
+  TaskType_SetHandler();
+  TaskType_SetHandler2();
   Screen_GetDrawEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler2();
   Level_GetActivateEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler2();
   Level_GetDeactivateEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler2();
   globalData_0057bae0 = ParamTable_New();
   Param_PushButton();
   ParamTable_Add();
@@ -45,5 +45,5 @@ uint32_t MenuManager_Init(void)
   ParamTable_Add();
   Param_Bool8();
   ParamTable_Add();
-  return;
+  return 0;
 }

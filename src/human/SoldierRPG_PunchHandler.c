@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_PunchHandler
  * Module    : human
- * Signature : uint32_t SoldierRPG_PunchHandler(int32_t arg1, float *arg2)
+ * Signature : uint32_t SoldierRPG_PunchHandler(int32_t human, float * param)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_PunchHandler(int32_t arg1, float *arg2)
+uint32_t SoldierRPG_PunchHandler(int32_t human, float * param)
 {
-  float * fPtr1;
-  float fVal2;
-  double * dPtr3;
-  double * dPtr4;
-  int32_t iVal5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  uint32_t * uPtr8;
-  double stackD_4c;
-  double stackD_44;
-  double stackD_3c;
-  double stackD_34;
-  double stackD_2c;
-  double stackD_24;
-  uint32_t stackU_1c;
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  double * stackDPtr_c;
-  float stackF_8;
-  float stackF_4;
+  float * floatPtr1;
+  float floatValue2;
+  double * position;
+  double * doublePtr4;
+  int32_t position2;
+  int32_t position3;
+  uint32_t uintValue7;
+  uint32_t * uintPtr8;
+  double stackDouble_4c;
+  double stackDouble_44;
+  double stackDouble_3c;
+  double stackDouble_34;
+  double stackDouble_2c;
+  double stackDouble_24;
+  uint32_t stackUint_1c;
+  uint32_t stackUint_18;
+  uint32_t stackUint_14;
+  double * stackDoublePtr_c;
+  float stackFloat_8;
+  float stackFloat_4;
 
-  fPtr1 = (float *)(arg1 + 0x254);
-  if ((*(int32_t *)(arg1 + 0x800) == 0) || (*(char *)(*(int32_t *)(arg1 + 0x800) + 0x3abc) == '\0')) {
-    stackD_34 = (double)(*(float *)(arg1 + 0x7c) * 4096.0);
-    stackD_2c = (double)(*(float *)(arg1 + 0x88) * 4096.0);
-    stackD_24 = (double)(*(float *)(arg1 + 0x94) * 4096.0);
-    dPtr3 = (double *)DynCubeObj_GetPosition(arg1);
-    dPtr4 = (double *)(uintptr_t)(int64_t)(DynCubeObj_GetPosition(arg2[1]));
-    stackD_4c = *dPtr3 - *dPtr4;
-    iVal5 = DynCubeObj_GetPosition(arg1);
-    iVal6 = DynCubeObj_GetPosition(arg2[1]);
-    stackD_44 = *(double *)(iVal5 + 8) - *(double *)(iVal6 + 8);
-    iVal5 = DynCubeObj_GetPosition(arg1);
-    iVal6 = DynCubeObj_GetPosition(arg2[1]);
-    stackD_3c = *(double *)(iVal5 + 0x10) - *(double *)(iVal6 + 0x10);
-    Vec3d_Normalize(&stackD_4c);
-    iVal5 = 0xe;
-    if (stackD_4c * stackD_34 + stackD_44 * stackD_2c + stackD_3c * stackD_24 < 0.0) {
-      iVal5 = 0xd;
+  floatPtr1 = (float *)(human + 0x254);
+  if ((*(int32_t *)(human + 0x800) == 0) || (*(char *)(*(int32_t *)(human + 0x800) + 0x3abc) == '\0')) {
+    stackDouble_34 = (double)(*(float *)(human + 0x7c) * 4096.0);
+    stackDouble_2c = (double)(*(float *)(human + 0x88) * 4096.0);
+    stackDouble_24 = (double)(*(float *)(human + 0x94) * 4096.0);
+    position = (double *)DynCubeObj_GetPosition(human);
+    doublePtr4 = (double *)(uintptr_t)(int64_t)(DynCubeObj_GetPosition(param[1]));
+    stackDouble_4c = *position - *doublePtr4;
+    position2 = DynCubeObj_GetPosition(human);
+    position3 = DynCubeObj_GetPosition(param[1]);
+    stackDouble_44 = *(double *)(position2 + 8) - *(double *)(position3 + 8);
+    position2 = DynCubeObj_GetPosition(human);
+    position3 = DynCubeObj_GetPosition(param[1]);
+    stackDouble_3c = *(double *)(position2 + 0x10) - *(double *)(position3 + 0x10);
+    Vec3d_Normalize(&stackDouble_4c);
+    position2 = 0xe;
+    if (stackDouble_4c * stackDouble_34 + stackDouble_44 * stackDouble_2c + stackDouble_3c * stackDouble_24 < 0.0) {
+      position2 = 0xd;
     }
-    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = iVal5;
-    HumanDamage_GetZone(fPtr1,iVal5);
-    fVal2 = *(float *)(arg1 + 0x264 + iVal5 * 8) * *arg2;
-    *(float *)(arg1 + 0x260 + iVal5 * 8) = fVal2 + *(float *)(arg1 + 0x260 + iVal5 * 8);
-    fVal2 = fVal2 + *fPtr1;
-    *fPtr1 = fVal2;
-    uVal7 = *(uint32_t *)(arg1 + 0x2f4);
-    if (*(float *)(arg1 + 600) <= fVal2) {
-      dPtr3 = &stackD_4c;
-      uPtr8 = (uint32_t *)(arg1 + 0xd10);
-      for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-        *uPtr8 = *(uint32_t *)dPtr3;
-        dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
-        uPtr8 = uPtr8 + 1;
+    *(int32_t *)(uintptr_t)(int64_t)((human + 0x2e8)) = position2;
+    HumanDamage_GetZone(floatPtr1,position2);
+    floatValue2 = *(float *)(human + 0x264 + position2 * 8) * *param;
+    *(float *)(human + 0x260 + position2 * 8) = floatValue2 + *(float *)(human + 0x260 + position2 * 8);
+    floatValue2 = floatValue2 + *floatPtr1;
+    *floatPtr1 = floatValue2;
+    uintValue7 = *(uint32_t *)(human + 0x2f4);
+    if (*(float *)(human + 600) <= floatValue2) {
+      position = &stackDouble_4c;
+      uintPtr8 = (uint32_t *)(human + 0xd10);
+      for (position2 = 6; position2 != 0; position2 = position2 + -1) {
+        *uintPtr8 = *(uint32_t *)position;
+        position = (double *)(uintptr_t)(int64_t)(((int32_t)position + 4));
+        uintPtr8 = uintPtr8 + 1;
       }
-      uVal7 = uVal7 | 0x20000;
-      *(uint32_t *)(arg1 + 0xd08) = 2;
-      *(uint8_t *)(arg1 + 0xcf5) = 1;
+      uintValue7 = uintValue7 | 0x20000;
+      *(uint32_t *)(human + 0xd08) = 2;
+      *(uint8_t *)(human + 0xcf5) = 1;
     }
     else {
-      uVal7 = uVal7 | 0x10000;
-      Human_SayTimed(arg1,string_ai_hit_0053e690,3);
+      uintValue7 = uintValue7 | 0x10000;
+      Human_SayTimed(human,string_ai_hit_0053e690,3);
     }
-    *(uint32_t *)(arg1 + 0x2f4) = uVal7;
+    *(uint32_t *)(human + 0x2f4) = uintValue7;
   }
-  stackF_8 = arg2[1];
-  stackDPtr_c = &stackD_34;
-  stackU_1c = 0xf;
-  stackU_18 = 1;
-  stackU_14 = 0;
-  stackF_4 = stackF_8;
-  HumanAI_Send(*(uint32_t *)(arg1 + 0x800),&stackU_1c);
-  return;
+  stackFloat_8 = param[1];
+  stackDoublePtr_c = &stackDouble_34;
+  stackUint_1c = 0xf;
+  stackUint_18 = 1;
+  stackUint_14 = 0;
+  stackFloat_4 = stackFloat_8;
+  HumanAI_Send(*(uint32_t *)(human + 0x800),&stackUint_1c);
+  return 0;
 }

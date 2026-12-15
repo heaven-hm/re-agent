@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjGenerator_Run
  * Module    : simpointobjgenerator
- * Signature : uint32_t SimpointObjGenerator_Run(int32_t arg1)
+ * Signature : uint32_t SimpointObjGenerator_Run(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "simpointobjgenerator.h"
 
-uint32_t SimpointObjGenerator_Run(int32_t arg1)
+uint32_t SimpointObjGenerator_Run(int32_t group)
 {
-  uint32_t uVal1;
-  float stackF_c;
-  float stackF_8;
-  float stackF_4;
+  uint32_t type;
+  float stackFloat_c;
+  float stackFloat_8;
+  float stackFloat_4;
 
-  if (*(int32_t *)(arg1 + 0x138) == 0) {
-    uVal1 = SimpointObjContainer_New
-                      (*(int32_t *)(arg1 + 0x124) * 0x1e,arg1 + 0x104,arg1 + 0x114,
-                       *(uint32_t *)(arg1 + 300),*(uint32_t *)(arg1 + 0x130),0x4232674f,
-                       *(uint32_t *)(arg1 + 0x134),arg1 + 0x148,0);
-    *(uint32_t *)(arg1 + 0x138) = uVal1;
+  if (*(int32_t *)(group + 0x138) == 0) {
+    type = SimpointObjContainer_New
+                      (*(int32_t *)(group + 0x124) * 0x1e,group + 0x104,group + 0x114,
+                       *(uint32_t *)(group + 300),*(uint32_t *)(group + 0x130),0x4232674f,
+                       *(uint32_t *)(group + 0x134),group + 0x148,0);
+    *(uint32_t *)(group + 0x138) = type;
   }
-  if (*(int32_t *)(arg1 + 0xf0) < 1) {
-    stackF_c = *(float *)(arg1 + 0x13c) * 4096.0;
-    stackF_8 = *(float *)(arg1 + 0x140) * 4096.0;
-    stackF_4 = *(float *)(arg1 + 0x144) * 4096.0;
-    uVal1 = SimpointObj_GetType(arg1 + 0x20,arg1 + 0x70,&stackF_c);
-    SimpointObjContainer_Add(*(uint32_t *)(arg1 + 0x138),uVal1);
-    *(int32_t *)(arg1 + 0xf0) = *(int32_t *)(arg1 + 0x128) * 0x1e;
+  if (*(int32_t *)(group + 0xf0) < 1) {
+    stackFloat_c = *(float *)(group + 0x13c) * 4096.0;
+    stackFloat_8 = *(float *)(group + 0x140) * 4096.0;
+    stackFloat_4 = *(float *)(group + 0x144) * 4096.0;
+    type = SimpointObj_GetType(group + 0x20,group + 0x70,&stackFloat_c);
+    SimpointObjContainer_Add(*(uint32_t *)(group + 0x138),type);
+    *(int32_t *)(group + 0xf0) = *(int32_t *)(group + 0x128) * 0x1e;
   }
-  *(int32_t *)(arg1 + 0xf0) = *(int32_t *)(arg1 + 0xf0) + -1;
-  return;
+  *(int32_t *)(group + 0xf0) = *(int32_t *)(group + 0xf0) + -1;
+  return 0;
 }

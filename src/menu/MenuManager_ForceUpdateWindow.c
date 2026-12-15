@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_ForceUpdateWindow
  * Module    : menu
- * Signature : uint32_t MenuManager_ForceUpdateWindow(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t MenuManager_ForceUpdateWindow(uint32_t * out, uint32_t minimap, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_ForceUpdateWindow(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t MenuManager_ForceUpdateWindow(uint32_t * out, uint32_t minimap, uint32_t args)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint8_t ** uPtrPtr4;
-  uint8_t * stackPtrArr_18 [6];
+  uint32_t argInt;
+  int32_t byId;
+  int32_t loadEvent;
+  uint8_t ** uintPtrPtr4;
+  uint8_t * stackPtrArray_18 [6];
 
-  uVal1 = Script_GetArgInt(arg3,0);
-  iVal2 = Task_FindById(uVal1);
-  if (iVal2 != 0) {
-    iVal3 = MenuWindow_GetLoadEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])(iVal2);
+  argInt = Script_GetArgInt(args,0);
+  byId = Task_FindById(argInt);
+  if (byId != 0) {
+    loadEvent = MenuWindow_GetLoadEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])(byId);
     }
   }
-  stackPtrArr_18[0] = (uint8_t *)0x1;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr4 = stackPtrArr_18;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtrPtr4;
-    uPtrPtr4 = uPtrPtr4 + 1;
-    arg1 = arg1 + 1;
+  stackPtrArray_18[0] = (uint8_t *)0x1;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr4 = stackPtrArray_18;
+  for (byId = 6; byId != 0; byId = byId + -1) {
+    *out = *uintPtrPtr4;
+    uintPtrPtr4 = uintPtrPtr4 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_SetNearClippingPlane
  * Module    : d3d
- * Signature : uint32_t Direct3D_SetNearClippingPlane(float *arg1)
+ * Signature : uint32_t Direct3D_SetNearClippingPlane(float * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_SetNearClippingPlane(float *arg1)
+uint32_t Direct3D_SetNearClippingPlane(float * arg)
 {
-  float * fPtr1;
+  float * floatPtr1;
 
-  fPtr1 = arg1;
-  arg1 = (float *)&globalData_00bcaae0;
-  globalData_00bcadc0 = *fPtr1;
+  floatPtr1 = arg;
+  arg = (float *)&globalData_00bcaae0;
+  globalData_00bcadc0 = *floatPtr1;
   globalData_00bcada0 = globalData_00bcabec * globalData_00bcadc0;
-  Display_CouldnTSetViewport(&arg1);
-  fPtr1[1] = globalData_00bcada4;
-  return;
+  Direct3D_SetActiveTransContext(&arg);
+  floatPtr1[1] = globalData_00bcada4;
+  return 0;
 }

@@ -17,15 +17,15 @@
 
 uint32_t InputPort_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_InputPort_0054dbd0,0x20,uVal1);
-  globalData_00a5efa0 = (uint16_t)uVal1;
-  QTask_TriggerEvent(uVal1,1,InputPort_LoadParameters);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_InputPort_0054dbd0,0x20,rootType);
+  globalData_00a5efa0 = (uint16_t)rootType;
+  TaskType_SetHandler2(rootType,1,InputPort_Run);
   globalData_00bc20a0 = 0;
   globalData_00bc2150 = 0;
   _globalData_00bc2200 = 0;
   _globalData_00bc22b0 = 0;
-  return;
+  return 0;
 }

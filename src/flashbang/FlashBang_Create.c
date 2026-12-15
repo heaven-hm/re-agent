@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Create
  * Module    : flashbang
- * Signature : uint32_t FlashBang_Create(int32_t arg1)
+ * Signature : uint32_t FlashBang_Create(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "flashbang.h"
 
-uint32_t FlashBang_Create(int32_t arg1)
+uint32_t FlashBang_Create(int32_t task)
 {
-  uint32_t uVal1;
-  uint32_t stackU_20;
-  uint32_t stackU_1c;
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  uint32_t stackU_10;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  uint32_t world;
+  uint32_t stackUint_20;
+  uint32_t stackUint_1c;
+  uint32_t stackUint_18;
+  uint32_t stackUint_14;
+  uint32_t stackUint_10;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  stackU_c = 0;
-  stackU_8 = 0;
-  stackU_4 = 0;
-  stackU_18 = 0x42fe0000;
-  stackU_14 = 0x42fe0000;
-  stackU_10 = 0x42fe0000;
-  stackU_20 = 0x4519999a;
-  stackU_1c = 0x4519999a;
-  uVal1 = Game_GetWorld(globalData_005c114c + 0x18,&stackU_c,&stackU_18,&stackU_20,0x49480000,0x1000008,0,
+  stackUint_c = 0;
+  stackUint_8 = 0;
+  stackUint_4 = 0;
+  stackUint_18 = 0x42fe0000;
+  stackUint_14 = 0x42fe0000;
+  stackUint_10 = 0x42fe0000;
+  stackUint_20 = 0x4519999a;
+  stackUint_1c = 0x4519999a;
+  world = Game_GetWorld(globalData_005c114c + 0x18,&stackUint_c,&stackUint_18,&stackUint_20,0x49480000,0x1000008,0,
                         0x3c6eeeef,0,0x14,0);
-  uVal1 = Level_GetDynamic(uVal1);
-  uVal1 = Particle2D_New(uVal1);
-  *(uint32_t *)(arg1 + 0x38) = uVal1;
-  return;
+  world = Level_GetDynamic(world);
+  world = Particle2D_New(world);
+  *(uint32_t *)(task + 0x38) = world;
+  return 0;
 }

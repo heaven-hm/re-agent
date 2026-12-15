@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Delete
  * Module    : render
- * Signature : uint32_t Dirlight_Delete(int32_t arg1)
+ * Signature : uint32_t Dirlight_Delete(int32_t delta)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "render.h"
 
-uint32_t Dirlight_Delete(int32_t arg1)
+uint32_t Dirlight_Delete(int32_t delta)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  int32_t intValue4;
 
-  if (*(int32_t *)(arg1 + 0x48) != 0) {
-    Light_Remove(*(int32_t *)(arg1 + 0x48));
+  if (*(int32_t *)(delta + 0x48) != 0) {
+    Light_Remove(*(int32_t *)(delta + 0x48));
   }
-  iVal1 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(arg1 + 0x60) + globalData_00ba1e14));
+  intValue1 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(delta + 0x60) + globalData_00ba1e14));
   globalData_00ba1e08 = globalData_00ba1e08 + -1;
-  if (iVal1 != globalData_00ba1e08) {
-    iVal4 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + globalData_00ba1e08 * 4)) * globalData_00ba1e10 + globalData_00ba1e00;
-    uVal2 = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + iVal1 * 4));
-    iVal3 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00ba1e14 + iVal4));
-    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + iVal1 * 4)) = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + iVal3 * 4));
-    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + iVal3 * 4)) = uVal2;
-    *(int32_t *)(uintptr_t)(int64_t)((globalData_00ba1e14 + iVal4)) = iVal1;
+  if (intValue1 != globalData_00ba1e08) {
+    intValue4 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + globalData_00ba1e08 * 4)) * globalData_00ba1e10 + globalData_00ba1e00;
+    uintValue2 = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + intValue1 * 4));
+    intValue3 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00ba1e14 + intValue4));
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + intValue1 * 4)) = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + intValue3 * 4));
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + intValue3 * 4)) = uintValue2;
+    *(int32_t *)(uintptr_t)(int64_t)((globalData_00ba1e14 + intValue4)) = intValue1;
   }
-  LightSource_Remove(arg1);
-  return;
+  LightSource_Remove(delta);
+  return 0;
 }

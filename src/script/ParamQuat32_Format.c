@@ -3,7 +3,7 @@
  *
  * Name      : ParamQuat32_Format
  * Module    : script
- * Signature : uint32_t ParamQuat32_Format(float *arg1, int32_t arg2)
+ * Signature : uint32_t ParamQuat32_Format(float * quat, int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "script.h"
 
-uint32_t ParamQuat32_Format(float *arg1, int32_t arg2)
+uint32_t ParamQuat32_Format(float * quat, int32_t task)
 {
-  char * cPtr1;
-  char cVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  char * cPtr11;
-  long double fVal12;
-  long double fVal13;
-  long double fVal14;
+  char * charPtr1;
+  char charValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  char * charPtr11;
+  long double floatValue12;
+  long double floatValue13;
+  long double floatValue14;
 
-  cPtr11 = *(char **)(arg2 + 4);
-  cVal2 = *cPtr11;
-  while (cVal2 != '\0') {
-    cPtr1 = cPtr11 + 1;
-    cPtr11 = cPtr11 + 1;
-    cVal2 = *cPtr1;
+  charPtr11 = *(char **)(task + 4);
+  charValue2 = *charPtr11;
+  while (charValue2 != '\0') {
+    charPtr1 = charPtr11 + 1;
+    charPtr11 = charPtr11 + 1;
+    charValue2 = *charPtr1;
   }
-  fVal12 = (long double)*arg1 * (long double)*arg1;
-  fVal3 = arg1[3] * *arg1 + arg1[3] * *arg1;
-  fVal4 = arg1[1] * arg1[1];
-  fVal4 = fVal4 + fVal4;
-  fVal5 = arg1[2] * arg1[1] + arg1[2] * arg1[1];
-  fVal6 = arg1[2] * arg1[2];
-  fVal6 = fVal6 + fVal6;
-  fVal7 = (1.0 - fVal4) - fVal6;
-  fVal8 = arg1[1] * *arg1 + arg1[1] * *arg1 +
-          arg1[3] * arg1[2] + arg1[3] * arg1[2];
-  fVal12 = (long double)1.0 - (fVal12 + fVal12);
-  fVal9 = (arg1[2] * *arg1 + arg1[2] * *arg1) -
-          (arg1[3] * arg1[1] + arg1[3] * arg1[1]);
-  fVal10 = SQRT(fVal7 * fVal7 + fVal8 * fVal8);
-  if (fVal10 <= 0.0001) {
-    fVal12 = (long double)fpatan(-(long double)(fVal5 - fVal3),(long double)(float)(fVal12 - (long double)fVal6));
-    fVal13 = (long double)fpatan(-(long double)fVal9,(long double)fVal10);
-    fVal14 = (long double)0.0;
+  floatValue12 = (long double)*quat * (long double)*quat;
+  floatValue3 = quat[3] * *quat + quat[3] * *quat;
+  floatValue4 = quat[1] * quat[1];
+  floatValue4 = floatValue4 + floatValue4;
+  floatValue5 = quat[2] * quat[1] + quat[2] * quat[1];
+  floatValue6 = quat[2] * quat[2];
+  floatValue6 = floatValue6 + floatValue6;
+  floatValue7 = (1.0 - floatValue4) - floatValue6;
+  floatValue8 = quat[1] * *quat + quat[1] * *quat +
+          quat[3] * quat[2] + quat[3] * quat[2];
+  floatValue12 = (long double)1.0 - (floatValue12 + floatValue12);
+  floatValue9 = (quat[2] * *quat + quat[2] * *quat) -
+          (quat[3] * quat[1] + quat[3] * quat[1]);
+  floatValue10 = SQRT(floatValue7 * floatValue7 + floatValue8 * floatValue8);
+  if (floatValue10 <= 0.0001) {
+    floatValue12 = (long double)fpatan(-(long double)(floatValue5 - floatValue3),(long double)(float)(floatValue12 - (long double)floatValue6));
+    floatValue13 = (long double)fpatan(-(long double)floatValue9,(long double)floatValue10);
+    floatValue14 = (long double)0.0;
   }
   else {
-    fVal12 = (long double)fpatan((long double)(fVal5 + fVal3),fVal12 - (long double)fVal4);
-    fVal13 = (long double)fpatan(-(long double)fVal9,(long double)fVal10);
-    fVal14 = (long double)fpatan((long double)fVal8,(long double)fVal7);
+    floatValue12 = (long double)fpatan((long double)(floatValue5 + floatValue3),floatValue12 - (long double)floatValue4);
+    floatValue13 = (long double)fpatan(-(long double)floatValue9,(long double)floatValue10);
+    floatValue14 = (long double)fpatan((long double)floatValue8,(long double)floatValue7);
   }
-  if (fVal12 < (long double)0.0) {
-    fVal12 = fVal12 + (long double)6.283185307179589;
+  if (floatValue12 < (long double)0.0) {
+    floatValue12 = floatValue12 + (long double)6.283185307179589;
   }
-  if (fVal13 < (long double)0.0) {
-    fVal13 = fVal13 + (long double)6.283185307179589;
+  if (floatValue13 < (long double)0.0) {
+    floatValue13 = floatValue13 + (long double)6.283185307179589;
   }
-  if (fVal14 < (long double)0.0) {
-    fVal14 = fVal14 + (long double)6.283185307179589;
+  if (floatValue14 < (long double)0.0) {
+    floatValue14 = floatValue14 + (long double)6.283185307179589;
   }
-  Game_DataSymbolLoad(cPtr11,string_f_f_f_0054e00c,(double)fVal12,(double)fVal13,(double)fVal14);
-  return;
+  Game_DataSymbolLoad(charPtr11,string_f_f_f_0054e00c,(double)floatValue12,(double)floatValue13,(double)floatValue14);
+  return 0;
 }

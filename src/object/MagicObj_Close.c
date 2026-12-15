@@ -23,5 +23,5 @@ uint32_t MagicObj_Close(void)
   globalData_0054864a = 0xff;
   TaskEvent_Free(globalData_0054864b);
   globalData_0054864b = 0xff;
-  return;
+  return 0;
 }

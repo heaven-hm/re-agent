@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_Create
  * Module    : flatwater
- * Signature : uint32_t FlatWater_Create(int32_t arg1)
+ * Signature : uint32_t FlatWater_Create(int32_t weight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "flatwater.h"
 
-uint32_t FlatWater_Create(int32_t arg1)
+uint32_t FlatWater_Create(int32_t weight)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
 
-  *(int32_t *)(arg1 + 0x68) = globalData_00a44344;
-  *(uint32_t *)(arg1 + 0x70) = 0;
-  *(uint32_t *)(arg1 + 0x7c) = 0x3f555550;
-  *(uint32_t *)(arg1 + 0x78) = 0x46ea6000;
-  *(uint32_t *)(arg1 + 0x74) = 0x40140000;
-  *(uint32_t *)(arg1 + 0x80) = 0;
-  *(uint32_t *)(arg1 + 0x84) = 0;
-  *(uint32_t *)(arg1 + 0x88) = 0;
-  DynCube_ListAdd(*(uint32_t *)(arg1 + 0x68),arg1,0xffffffff);
+  *(int32_t *)(weight + 0x68) = globalData_00a44344;
+  *(uint32_t *)(weight + 0x70) = 0;
+  *(uint32_t *)(weight + 0x7c) = 0x3f555550;
+  *(uint32_t *)(weight + 0x78) = 0x46ea6000;
+  *(uint32_t *)(weight + 0x74) = 0x40140000;
+  *(uint32_t *)(weight + 0x80) = 0;
+  *(uint32_t *)(weight + 0x84) = 0;
+  *(uint32_t *)(weight + 0x88) = 0;
+  DynCube_ListAdd(*(uint32_t *)(weight + 0x68),weight,0xffffffff);
   *(uint8_t **)(globalData_00a44344 + 0xdfc) = &globalData_00ba2000;
-  uPtr1 = *(uint32_t **)(globalData_00a44344 + 0xdfc);
-  *uPtr1 = *(uint32_t *)(arg1 + 0x70);
-  uPtr1[1] = *(uint32_t *)(arg1 + 0x74);
-  return;
+  uintPtr1 = *(uint32_t **)(globalData_00a44344 + 0xdfc);
+  *uintPtr1 = *(uint32_t *)(weight + 0x70);
+  uintPtr1[1] = *(uint32_t *)(weight + 0x74);
+  return 0;
 }

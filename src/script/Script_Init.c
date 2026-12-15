@@ -41,5 +41,5 @@ uint32_t Script_Init(void)
   QscGen_Init();
   QvmAsm_Init();
   DynObj_ParseConfigFile();
-  return;
+  return 0;
 }

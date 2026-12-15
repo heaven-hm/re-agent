@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_AlphaCoverage
  * Module    : core
- * Signature : long double D3DTex_AlphaCoverage(uint32_t *arg1, int32_t arg2, int32_t arg3)
+ * Signature : long double D3DTex_AlphaCoverage(uint32_t * pixels, int32_t width, int32_t height)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "core.h"
 
-long double D3DTex_AlphaCoverage(uint32_t *arg1, int32_t arg2, int32_t arg3)
+long double D3DTex_AlphaCoverage(uint32_t * pixels, int32_t width, int32_t height)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
+  uint32_t uintValue1;
+  uint32_t entryOffset;
+  uint32_t uintValue3;
 
-  arg2 = arg2 * arg3;
-  uVal2 = arg2 * 0xff;
-  uVal3 = uVal2;
-  if (0 < arg2) {
+  width = width * height;
+  entryOffset = width * 0xff;
+  uintValue3 = entryOffset;
+  if (0 < width) {
     do {
-      uVal1 = *arg1;
-      arg1 = arg1 + 1;
-      uVal3 = uVal3 - (uVal1 >> 0x18);
-      arg2 = arg2 + -1;
-    } while (arg2 != 0);
+      uintValue1 = *pixels;
+      pixels = pixels + 1;
+      uintValue3 = uintValue3 - (uintValue1 >> 0x18);
+      width = width + -1;
+    } while (width != 0);
   }
-  return (long double)uVal3 / (long double)(int32_t)uVal2;
+  return (long double)uintValue3 / (long double)(int32_t)entryOffset;
 }

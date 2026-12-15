@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetDirection
  * Module    : core
- * Signature : uint32_t Matrix_SetDirection(float *arg1, float *arg2)
+ * Signature : uint32_t Matrix_SetDirection(float * matrix, float * direction)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,87 +15,87 @@
  */
 #include "core.h"
 
-uint32_t Matrix_SetDirection(float *arg1, float *arg2)
+uint32_t Matrix_SetDirection(float * matrix, float * direction)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  int32_t iVal5;
-  float * fPtr6;
-  float * fPtr7;
-  float local_50 [7];
-  float local_34;
-  float local_30;
-  uint32_t local_2c;
-  float local_28 [4];
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  int32_t intValue5;
+  float * floatPtr6;
+  float * floatPtr7;
+  float localVar_50 [7];
+  float localVar_34;
+  float localVar_30;
+  uint32_t localVar_2c;
+  float localVar_28 [4];
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
 
-  local_50[6] = *arg2;
-  local_34 = arg2[1];
-  local_30 = arg2[2];
-  if ((local_50[6] == 0.0) && (local_34 == 0.0)) {
-    local_50[3] = 0.0;
-    local_50[4] = 1.0;
+  localVar_50[6] = *direction;
+  localVar_34 = direction[1];
+  localVar_30 = direction[2];
+  if ((localVar_50[6] == 0.0) && (localVar_34 == 0.0)) {
+    localVar_50[3] = 0.0;
+    localVar_50[4] = 1.0;
   }
   else {
-    local_50[4] = -local_50[6];
-    local_50[5] = 0.0;
-    local_50[3] = local_34;
-    if ((local_34 == 0.0) && (local_50[4] == 0.0)) goto label_004b40d7;
-    fVal1 = 1.0 / SQRT(local_50[4] * local_50[4] + local_34 * local_34);
-    local_50[3] = local_34 * fVal1;
-    local_50[4] = local_50[4] * fVal1;
+    localVar_50[4] = -localVar_50[6];
+    localVar_50[5] = 0.0;
+    localVar_50[3] = localVar_34;
+    if ((localVar_34 == 0.0) && (localVar_50[4] == 0.0)) goto label_004b40d7;
+    floatValue1 = 1.0 / SQRT(localVar_50[4] * localVar_50[4] + localVar_34 * localVar_34);
+    localVar_50[3] = localVar_34 * floatValue1;
+    localVar_50[4] = localVar_50[4] * floatValue1;
   }
-  local_50[5] = 0.0;
+  localVar_50[5] = 0.0;
 label_004b40d7:
-  fVal1 = local_30 * local_50[4] - local_34 * 0.0;
-  local_28[0] = fVal1;
-  fVal2 = -(local_30 * local_50[3] - local_50[6] * 0.0);
-  local_28[1] = fVal2;
-  fVal3 = local_50[3] * local_34 - local_50[4] * local_50[6];
-  local_28[2] = fVal3;
-  if (((fVal1 != 0.0) || (fVal2 != 0.0)) || (fVal3 != 0.0)) {
-    fVal4 = 1.0 / SQRT(fVal3 * fVal3 + fVal2 * fVal2 + fVal1 * fVal1);
-    local_28[0] = fVal1 * fVal4;
-    local_28[1] = fVal2 * fVal4;
-    local_28[2] = fVal3 * fVal4;
+  floatValue1 = localVar_30 * localVar_50[4] - localVar_34 * 0.0;
+  localVar_28[0] = floatValue1;
+  floatValue2 = -(localVar_30 * localVar_50[3] - localVar_50[6] * 0.0);
+  localVar_28[1] = floatValue2;
+  floatValue3 = localVar_50[3] * localVar_34 - localVar_50[4] * localVar_50[6];
+  localVar_28[2] = floatValue3;
+  if (((floatValue1 != 0.0) || (floatValue2 != 0.0)) || (floatValue3 != 0.0)) {
+    floatValue4 = 1.0 / SQRT(floatValue3 * floatValue3 + floatValue2 * floatValue2 + floatValue1 * floatValue1);
+    localVar_28[0] = floatValue1 * floatValue4;
+    localVar_28[1] = floatValue2 * floatValue4;
+    localVar_28[2] = floatValue3 * floatValue4;
   }
-  local_28[3] = fVal3 * local_34 - fVal2 * local_30;
-  local_18 = -(fVal3 * local_50[6] - fVal1 * local_30);
-  local_14 = fVal2 * local_50[6] - fVal1 * local_34;
-  local_10 = local_14 * local_28[1] - local_18 * local_28[2];
-  local_c = -(local_14 * local_28[0] - local_28[3] * local_28[2]);
-  local_8 = local_18 * local_28[0] - local_28[3] * local_28[1];
-  if (((local_28[3] != 0.0) || (local_18 != 0.0)) || (local_14 != 0.0)) {
-    fVal1 = 1.0 / SQRT(local_28[3] * local_28[3] + local_18 * local_18 + local_14 * local_14);
-    local_28[3] = local_28[3] * fVal1;
-    local_18 = local_18 * fVal1;
-    local_14 = local_14 * fVal1;
+  localVar_28[3] = floatValue3 * localVar_34 - floatValue2 * localVar_30;
+  localVar_18 = -(floatValue3 * localVar_50[6] - floatValue1 * localVar_30);
+  localVar_14 = floatValue2 * localVar_50[6] - floatValue1 * localVar_34;
+  localVar_10 = localVar_14 * localVar_28[1] - localVar_18 * localVar_28[2];
+  localVar_c = -(localVar_14 * localVar_28[0] - localVar_28[3] * localVar_28[2]);
+  localVar_8 = localVar_18 * localVar_28[0] - localVar_28[3] * localVar_28[1];
+  if (((localVar_28[3] != 0.0) || (localVar_18 != 0.0)) || (localVar_14 != 0.0)) {
+    floatValue1 = 1.0 / SQRT(localVar_28[3] * localVar_28[3] + localVar_18 * localVar_18 + localVar_14 * localVar_14);
+    localVar_28[3] = localVar_28[3] * floatValue1;
+    localVar_18 = localVar_18 * floatValue1;
+    localVar_14 = localVar_14 * floatValue1;
   }
-  if (((local_10 != 0.0) || (local_c != 0.0)) || (local_8 != 0.0)) {
-    fVal1 = 1.0 / SQRT(local_8 * local_8 + local_c * local_c + local_10 * local_10);
-    local_10 = local_10 * fVal1;
-    local_c = local_c * fVal1;
-    local_8 = local_8 * fVal1;
+  if (((localVar_10 != 0.0) || (localVar_c != 0.0)) || (localVar_8 != 0.0)) {
+    floatValue1 = 1.0 / SQRT(localVar_8 * localVar_8 + localVar_c * localVar_c + localVar_10 * localVar_10);
+    localVar_10 = localVar_10 * floatValue1;
+    localVar_c = localVar_c * floatValue1;
+    localVar_8 = localVar_8 * floatValue1;
   }
-  fPtr6 = local_28;
-  fPtr7 = local_50;
-  for (iVal5 = 10; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *fPtr7 = *fPtr6;
-    fPtr6 = fPtr6 + 1;
-    fPtr7 = fPtr7 + 1;
+  floatPtr6 = localVar_28;
+  floatPtr7 = localVar_50;
+  for (intValue5 = 10; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *floatPtr7 = *floatPtr6;
+    floatPtr6 = floatPtr6 + 1;
+    floatPtr7 = floatPtr7 + 1;
   }
-  local_2c = 0;
-  fPtr6 = local_50;
-  for (iVal5 = 10; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *arg1 = *fPtr6;
-    fPtr6 = fPtr6 + 1;
-    arg1 = arg1 + 1;
+  localVar_2c = 0;
+  floatPtr6 = localVar_50;
+  for (intValue5 = 10; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *matrix = *floatPtr6;
+    floatPtr6 = floatPtr6 + 1;
+    matrix = matrix + 1;
   }
-  return;
+  return 0;
 }

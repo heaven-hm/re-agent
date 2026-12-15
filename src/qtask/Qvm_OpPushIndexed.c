@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPushIndexed
  * Module    : qtask
- * Signature : uint32_t Qvm_OpPushIndexed(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpPushIndexed(int32_t * virtualMachine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpPushIndexed(int32_t *arg1)
+uint32_t Qvm_OpPushIndexed(int32_t * virtualMachine)
 {
-  char cVal1;
-  uint8_t * uPtr2;
-  char * cPtr3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  int32_t iVal8;
+  char charValue1;
+  uint8_t * uintPtr2;
+  char * string;
+  int32_t symbol;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  uint32_t uintValue7;
+  int32_t intValue8;
   int32_t * ptrVal9;
-  char * cPtr10;
+  char * charPtr10;
   int32_t * ptrVal11;
 
-  ptrVal11 = arg1;
-  uPtr2 = (uint8_t *)(*arg1 + arg1[5]);
-  switch(igi_float_bits(*uPtr2)) {
+  ptrVal11 = virtualMachine;
+  uintPtr2 = (uint8_t *)(*virtualMachine + virtualMachine[5]);
+  switch(igi_float_bits(*uintPtr2)) {
   case 1090519040u:
-    iVal8 = 4;
-    uVal6 = *(uint32_t *)(uPtr2 + 1);
+    intValue8 = 4;
+    uintValue6 = *(uint32_t *)(uintPtr2 + 1);
     break;
   case 1091567616u:
-    iVal8 = 1;
-    uVal6 = (uint32_t)(uint8_t)uPtr2[1];
+    intValue8 = 1;
+    uintValue6 = (uint32_t)(uint8_t)uintPtr2[1];
     break;
   case 1092616192u:
-    iVal8 = 2;
-    arg1 = (int32_t *)((uint32_t)(((uint64_t)(igi_subpiece16((const void *)&(arg1), 2)) << 16) | ((uint64_t)(*(uint16_t *)(uPtr2 + 1)) & 0xFFFFULL)));
-    uVal6 = (uint32_t)*(uint16_t *)(uPtr2 + 1);
+    intValue8 = 2;
+    virtualMachine = (int32_t *)((uint32_t)(((uint64_t)(igi_subpiece16((const void *)&(virtualMachine), 2)) << 16) | ((uint64_t)(*(uint16_t *)(uintPtr2 + 1)) & 0xFFFFULL)));
+    uintValue6 = (uint32_t)*(uint16_t *)(uintPtr2 + 1);
     break;
   default:
     Error_Show(string_Unhandled_opcode_00547c30);
@@ -51,68 +51,68 @@ uint32_t Qvm_OpPushIndexed(int32_t *arg1)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   case 0xc:
-    uVal6 = *(uint32_t *)(uPtr2 + 1);
-    iVal8 = 4;
+    uintValue6 = *(uint32_t *)(uintPtr2 + 1);
+    intValue8 = 4;
     goto label_004beae4;
   case 0xd:
-    iVal8 = 1;
-    uVal6 = (uint32_t)(uint8_t)uPtr2[1];
+    intValue8 = 1;
+    uintValue6 = (uint32_t)(uint8_t)uintPtr2[1];
     goto label_004beae4;
   case 0xe:
-    arg1 = (int32_t *)(uint32_t)*(uint16_t *)(uPtr2 + 1);
-    iVal8 = 2;
-    uVal6 = (uint32_t)arg1;
+    virtualMachine = (int32_t *)(uint32_t)*(uint16_t *)(uintPtr2 + 1);
+    intValue8 = 2;
+    uintValue6 = (uint32_t)virtualMachine;
 label_004beae4:
-    arg1 = *(int32_t **)(ptrVal11[0x18] + uVal6 * 4);
-    if (arg1 != (int32_t *)0x0) {
+    virtualMachine = *(int32_t **)(ptrVal11[0x18] + uintValue6 * 4);
+    if (virtualMachine != (int32_t *)0x0) {
 label_004beb86:
-      Qvm_PushSymbol(ptrVal11,arg1);
-      ptrVal11[5] = ptrVal11[5] + iVal8 + 1;
-      return;
+      Qvm_PushSymbol(ptrVal11,virtualMachine);
+      ptrVal11[5] = ptrVal11[5] + intValue8 + 1;
+      return 0;
     }
-    iVal4 = *(int32_t *)(ptrVal11[0x19] + uVal6 * 4);
-    if (iVal4 != 0) {
-      arg1 = *(int32_t **)(iVal4 + 8);
-      if ((arg1 != (int32_t *)0x0) ||
-         (cPtr3 = (char *)Qvm_GetString(ptrVal11 + 0x12,uVal6), cPtr3 == (char *)0x0))
+    symbol = *(int32_t *)(ptrVal11[0x19] + uintValue6 * 4);
+    if (symbol != 0) {
+      virtualMachine = *(int32_t **)(symbol + 8);
+      if ((virtualMachine != (int32_t *)0x0) ||
+         (string = (char *)Qvm_GetString(ptrVal11 + 0x12,uintValue6), string == (char *)0x0))
       goto label_004beb86;
       ptrVal11[8] = 7;
       ptrVal11[4] = ptrVal11[5];
 label_004beb2e:
-      uVal6 = 0xffffffff;
+      uintValue6 = 0xffffffff;
       do {
-        cPtr10 = cPtr3;
-        if (uVal6 == 0) break;
-        uVal6 = uVal6 - 1;
-        cPtr10 = cPtr3 + 1;
-        cVal1 = *cPtr3;
-        cPtr3 = cPtr10;
-      } while (cVal1 != '\0');
-      uVal6 = ~uVal6;
-      ptrVal9 = (int32_t *)(cPtr10 + -uVal6);
+        charPtr10 = string;
+        if (uintValue6 == 0) break;
+        uintValue6 = uintValue6 - 1;
+        charPtr10 = string + 1;
+        charValue1 = *string;
+        string = charPtr10;
+      } while (charValue1 != '\0');
+      uintValue6 = ~uintValue6;
+      ptrVal9 = (int32_t *)(charPtr10 + -uintValue6);
       ptrVal11 = ptrVal11 + 0x1a;
-      for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
         *ptrVal11 = *ptrVal9;
         ptrVal9 = ptrVal9 + 1;
         ptrVal11 = ptrVal11 + 1;
       }
-      for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      for (uintValue6 = uintValue6 & 3; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
         *(char *)ptrVal11 = (char)*ptrVal9;
         ptrVal9 = (int32_t *)((int32_t)ptrVal9 + 1);
         ptrVal11 = (int32_t *)((int32_t)ptrVal11 + 1);
       }
-      return;
+      return 0;
     }
-    cPtr3 = (char *)Qvm_GetString(ptrVal11 + 0x12,uVal6);
-    if (cPtr3 != (char *)0x0) {
-      iVal4 = Script_FindSymbol(cPtr3,&arg1);
-      if (iVal4 != 0) {
-        if (*(int32_t *)((int32_t)arg1 + 8) == 0) {
-          *(int32_t **)(ptrVal11[0x18] + uVal6 * 4) = arg1;
+    string = (char *)Qvm_GetString(ptrVal11 + 0x12,uintValue6);
+    if (string != (char *)0x0) {
+      symbol = Script_FindSymbol(string,&virtualMachine);
+      if (symbol != 0) {
+        if (*(int32_t *)((int32_t)virtualMachine + 8) == 0) {
+          *(int32_t **)(ptrVal11[0x18] + uintValue6 * 4) = virtualMachine;
         }
         else {
-          uVal5 = Script_RefSymbol(cPtr3);
-          *(uint32_t *)(ptrVal11[0x19] + uVal6 * 4) = uVal5;
+          uintValue5 = Script_RefSymbol(string);
+          *(uint32_t *)(ptrVal11[0x19] + uintValue6 * 4) = uintValue5;
         }
         goto label_004beb86;
       }
@@ -122,14 +122,14 @@ label_004beb2e:
     }
     goto label_004bebc8;
   }
-  iVal4 = Qvm_GetString(ptrVal11 + 0xc,uVal6);
-  if (iVal4 != 0) {
-    Qvm_PushString(ptrVal11,iVal4,3);
-    ptrVal11[5] = ptrVal11[5] + iVal8 + 1;
-    return;
+  symbol = Qvm_GetString(ptrVal11 + 0xc,uintValue6);
+  if (symbol != 0) {
+    Qvm_PushString(ptrVal11,symbol,3);
+    ptrVal11[5] = ptrVal11[5] + intValue8 + 1;
+    return 0;
   }
 label_004bebc8:
   ptrVal11[8] = 0xf;
   ptrVal11[4] = ptrVal11[5];
-  return;
+  return 0;
 }

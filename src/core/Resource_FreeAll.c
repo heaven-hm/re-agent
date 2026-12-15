@@ -17,8 +17,8 @@
 
 uint32_t Resource_FreeAll(void)
 {
-  while (*globalData_00943e38 != 0) {
+  while ((*(uint32_t *)igi_ptr((uintptr_t)globalData_00943e38)) != 0) {
     Resource_Free(globalData_00943e38);
   }
-  return;
+  return 0;
 }

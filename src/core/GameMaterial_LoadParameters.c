@@ -17,13 +17,13 @@
 
 uint32_t GameMaterial_LoadParameters(void)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = Script_Load(string_LOCAL_material_material_qsc_00538590);
-  if (iVal1 != 0) {
-    Script_Run(iVal1);
-    Script_Free(iVal1);
-    return;
+  intValue1 = Script_Load(string_LOCAL_material_material_qsc_00538590);
+  if (intValue1 != 0) {
+    Script_Run(intValue1);
+    Script_Free(intValue1);
+    return 0;
   }
   Error_Show(string_GameMaterial_LoadParameters_Cou_00538558,string_LOCAL_material_material_qsc_00538590);
   do {

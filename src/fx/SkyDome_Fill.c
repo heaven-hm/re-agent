@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Fill
  * Module    : fx
- * Signature : uint32_t SkyDome_Fill(int32_t arg1)
+ * Signature : uint32_t SkyDome_Fill(int32_t data)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "fx.h"
 
-uint32_t SkyDome_Fill(int32_t arg1)
+uint32_t SkyDome_Fill(int32_t data)
 {
-  uint32_t uVal1;
-  float fVal2;
+  uint32_t uintValue1;
+  float floatValue2;
   uint32_t * unaffEDI;
-  int32_t iVal3;
-  long double fVal4;
-  float * fPtr5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float local_24;
-  float stackF_20;
-  int32_t stackI_1c;
-  float stackF_18;
-  float stackF_14;
-  int32_t stackI_c;
+  int32_t intValue3;
+  long double floatValue4;
+  float * floatPtr5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float localVar_24;
+  float stackFloat_20;
+  int32_t stackInt_1c;
+  float stackFloat_18;
+  float stackFloat_14;
+  int32_t stackInt_c;
 
-  local_24 = 0.0;
-  (**(CodePointer **)(**(int32_t **)(arg1 + 0x50) + 0xc))(*(int32_t **)(arg1 + 0x50),0x20,&local_24,0);
+  localVar_24 = 0.0;
+  (**(CodePointer **)(**(int32_t **)(data + 0x50) + 0xc))(*(int32_t **)(data + 0x50),0x20,&localVar_24,0);
   *unaffEDI = 0;
   unaffEDI[1] = 0;
   unaffEDI[2] = _globalData_00bcadbc * 0.8;
-  uVal1 = SkyDome_Color(arg1,arg1,arg1,arg1,0,0);
-  fVal6 = 1.5707964;
-  stackI_1c = 0xf;
-  unaffEDI[3] = uVal1;
-  fPtr5 = (float *)(unaffEDI + 4);
+  uintValue1 = SkyDome_Color(data,data,data,data,0,0);
+  floatValue6 = 1.5707964;
+  stackInt_1c = 0xf;
+  unaffEDI[3] = uintValue1;
+  floatPtr5 = (float *)(unaffEDI + 4);
   while( true ) {
-    fVal6 = fVal6 - 0.10471976;
-    fVal7 = 0.0;
-    fVal8 = 0.0;
-    if (fVal6 < *(float *)(arg1 + 0x48)) {
-      fVal2 = *(float *)(arg1 + 0x48) * 0.5;
-      arg1 = arg1 + 0x18;
-      if (fVal6 < fVal2) {
-        stackF_14 = 0.0;
+    floatValue6 = floatValue6 - 0.10471976;
+    floatValue7 = 0.0;
+    floatValue8 = 0.0;
+    if (floatValue6 < *(float *)(data + 0x48)) {
+      floatValue2 = *(float *)(data + 0x48) * 0.5;
+      data = data + 0x18;
+      if (floatValue6 < floatValue2) {
+        stackFloat_14 = 0.0;
       }
       else {
-        stackF_14 = fVal6 / fVal2 - 1.0;
+        stackFloat_14 = floatValue6 / floatValue2 - 1.0;
       }
     }
     else {
-      stackF_14 = (fVal6 - *(float *)(arg1 + 0x48)) / (1.5707964 - *(float *)(arg1 + 0x48));
+      stackFloat_14 = (floatValue6 - *(float *)(data + 0x48)) / (1.5707964 - *(float *)(data + 0x48));
     }
-    fVal4 = (long double)fcos((long double)fVal6);
-    iVal3 = 0x14;
-    local_24 = (float)fVal4;
-    fVal4 = (long double)fsin((long double)fVal6);
-    stackF_18 = (float)fVal4;
-    stackF_14 = 1.0 - stackF_14;
+    floatValue4 = (long double)fcos((long double)floatValue6);
+    intValue3 = 0x14;
+    localVar_24 = (float)floatValue4;
+    floatValue4 = (long double)fsin((long double)floatValue6);
+    stackFloat_18 = (float)floatValue4;
+    stackFloat_14 = 1.0 - stackFloat_14;
     do {
-      fVal4 = (long double)fcos((long double)fVal8);
-      *fPtr5 = (float)((long double)_globalData_00bcadbc * (long double)0.8 * fVal4 * (long double)local_24);
-      fVal4 = (long double)fsin((long double)fVal8);
-      fPtr5[1] = (float)((long double)_globalData_00bcadbc * (long double)0.8 * fVal4 * (long double)local_24);
-      fPtr5[2] = _globalData_00bcadbc * 0.8 * stackF_18;
-      if (1.0 <= fVal7) {
-        stackF_20 = fVal7 - 1.0;
+      floatValue4 = (long double)fcos((long double)floatValue8);
+      *floatPtr5 = (float)((long double)_globalData_00bcadbc * (long double)0.8 * floatValue4 * (long double)localVar_24);
+      floatValue4 = (long double)fsin((long double)floatValue8);
+      floatPtr5[1] = (float)((long double)_globalData_00bcadbc * (long double)0.8 * floatValue4 * (long double)localVar_24);
+      floatPtr5[2] = _globalData_00bcadbc * 0.8 * stackFloat_18;
+      if (1.0 <= floatValue7) {
+        stackFloat_20 = floatValue7 - 1.0;
       }
       else {
-        stackF_20 = 1.0 - fVal7;
+        stackFloat_20 = 1.0 - floatValue7;
       }
-      fVal2 = (float)SkyDome_Color(arg1,arg1 + 0xc,arg1 + 0x18,arg1 + 0x24,stackF_20,
-                                   stackF_14);
-      fVal7 = fVal7 + 0.1;
-      fPtr5[3] = fVal2;
-      fVal8 = fVal8 + 0.31415927;
-      fPtr5 = fPtr5 + 4;
-      iVal3 = iVal3 + -1;
-    } while (iVal3 != 0);
-    stackI_1c = stackI_1c + -1;
-    if (stackI_1c == 0) break;
-    arg1 = stackI_c;
+      floatValue2 = (float)SkyDome_Color(data,data + 0xc,data + 0x18,data + 0x24,stackFloat_20,
+                                   stackFloat_14);
+      floatValue7 = floatValue7 + 0.1;
+      floatPtr5[3] = floatValue2;
+      floatValue8 = floatValue8 + 0.31415927;
+      floatPtr5 = floatPtr5 + 4;
+      intValue3 = intValue3 + -1;
+    } while (intValue3 != 0);
+    stackInt_1c = stackInt_1c + -1;
+    if (stackInt_1c == 0) break;
+    data = stackInt_c;
   }
-  iVal3 = 0x14;
+  intValue3 = 0x14;
   do {
-    *fPtr5 = fPtr5[-0x50];
-    fPtr5[1] = fPtr5[-0x4f];
-    fPtr5[2] = _globalData_00bcadbc * 0.8 * -0.5;
-    fPtr5[3] = fPtr5[-0x4d];
-    fPtr5 = fPtr5 + 4;
-    iVal3 = iVal3 + -1;
-  } while (iVal3 != 0);
-  (**(CodePointer **)(**(int32_t **)(stackI_c + 0x50) + 0x10))(*(int32_t **)(stackI_c + 0x50));
-  return;
+    *floatPtr5 = floatPtr5[-0x50];
+    floatPtr5[1] = floatPtr5[-0x4f];
+    floatPtr5[2] = _globalData_00bcadbc * 0.8 * -0.5;
+    floatPtr5[3] = floatPtr5[-0x4d];
+    floatPtr5 = floatPtr5 + 4;
+    intValue3 = intValue3 + -1;
+  } while (intValue3 != 0);
+  (**(CodePointer **)(**(int32_t **)(stackInt_c + 0x50) + 0x10))(*(int32_t **)(stackInt_c + 0x50));
+  return 0;
 }

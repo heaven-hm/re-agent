@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_HasAmmo
  * Module    : weapon
- * Signature : int32_t Weapon_HasAmmo(uint32_t arg1)
+ * Signature : int32_t Weapon_HasAmmo(uint32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "weapon.h"
 
-int32_t Weapon_HasAmmo(uint32_t arg1)
+int32_t Weapon_HasAmmo(uint32_t task)
 {
-  int32_t iVal1;
-  int32_t local_8;
-  int32_t local_4;
+  int32_t type;
+  int32_t localVar_8;
+  int32_t localVar_4;
 
-  Weapon_GetAmmo(arg1,&local_8);
-  if (local_8 + local_4 == 0) {
-    iVal1 = Weapon_GetType(arg1);
-    return (int32_t)*(char *)(iVal1 + 0x6dc);
+  Weapon_GetAmmo(task,&localVar_8);
+  if (localVar_8 + localVar_4 == 0) {
+    type = Weapon_GetType(task);
+    return (int32_t)*(char *)(type + 0x6dc);
   }
   return 1;
 }

@@ -17,11 +17,11 @@
 
 uint32_t Lod_SendChanged(void)
 {
-  uint32_t uVal1;
+  uint32_t changedEvent;
 
   if (globalData_00a5efd4 != 0) {
-    uVal1 = Param_GetChangedEvent(0);
-    Task_Broadcast(globalData_00a5efd4,uVal1);
+    changedEvent = Param_GetChangedEvent(0);
+    Task_Broadcast(globalData_00a5efd4,changedEvent);
   }
-  return;
+  return 0;
 }

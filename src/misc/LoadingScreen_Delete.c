@@ -3,7 +3,7 @@
  *
  * Name      : LoadingScreen_Delete
  * Module    : misc
- * Signature : uint32_t LoadingScreen_Delete(int32_t arg1)
+ * Signature : uint32_t LoadingScreen_Delete(int32_t list)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "misc.h"
 
-uint32_t LoadingScreen_Delete(int32_t arg1)
+uint32_t LoadingScreen_Delete(int32_t list)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
 
-  uVal3 = globalData_00bcadf8;
-  uVal2 = globalData_00bcadf4;
-  uVal1 = globalData_00bcadf0;
+  uintValue3 = globalData_00bcadf8;
+  uintValue2 = globalData_00bcadf4;
+  uintValue1 = globalData_00bcadf0;
   Display_SetClearColor(0,0,0);
   Display_Clear();
-  Display_SetClearColor(uVal1,uVal2,uVal3);
-  OffscreenBuffer_Free(arg1 + 0x10);
-  Mem_Free(arg1);
-  return;
+  Display_SetClearColor(uintValue1,uintValue2,uintValue3);
+  OffscreenBuffer_Free(list + 0x10);
+  Mem_Free(list);
+  return 0;
 }

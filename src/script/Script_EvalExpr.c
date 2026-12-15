@@ -3,7 +3,7 @@
  *
  * Name      : Script_EvalExpr
  * Module    : script
- * Signature : uint32_t Script_EvalExpr(char *arg1)
+ * Signature : uint32_t Script_EvalExpr(char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "script.h"
 
-uint32_t Script_EvalExpr(char *arg1)
+uint32_t Script_EvalExpr(char * text)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  char * cPtr5;
-  uint32_t local_854;
-  uint8_t local_850 [32];
-  uint8_t local_830 [48];
-  uint8_t local_800 [2048];
+  char charValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
+  uint32_t localVar_854;
+  uint8_t localVar_850 [32];
+  uint8_t localVar_830 [48];
+  uint8_t localVar_800 [2048];
 
-  Lexer_Init(local_830,local_850,local_800,0x800);
-  uVal4 = 0xffffffff;
-  cPtr5 = arg1;
+  Lexer_Init(localVar_830,localVar_850,localVar_800,0x800);
+  uintValue4 = 0xffffffff;
+  charPtr5 = text;
   do {
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-  } while (cVal1 != '\0');
-  Reader_InitMem(local_850,arg1,~uVal4 - 1);
-  iVal2 = Expr_Parse(local_830,&local_854,0);
-  if (iVal2 == 0) {
-    Reader_Free(local_850);
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+  } while (charValue1 != '\0');
+  Reader_InitMem(localVar_850,text,~uintValue4 - 1);
+  intValue2 = Expr_Parse(localVar_830,&localVar_854,0);
+  if (intValue2 == 0) {
+    Reader_Free(localVar_850);
     return 0;
   }
-  uVal3 = Expr_EvalInt(local_854);
-  Expr_Free(local_854);
-  Reader_Free(local_850);
-  return uVal3;
+  uintValue3 = Expr_EvalInt(localVar_854);
+  Expr_Free(localVar_854);
+  Reader_Free(localVar_850);
+  return uintValue3;
 }

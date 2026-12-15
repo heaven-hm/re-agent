@@ -1946,7 +1946,7 @@ class FuncGen:
 class Generator:
     FUNCS_PER_FILE = 150
 
-    def __init__(self, exe):
+    def __init__(self, exe, hooks_json=None):
         self.an = Analyzer(exe)
         self.funcs, self.entries = self.an.run()
         self.funcs = {e: f for e, f in self.funcs.items() if not f.bad}
@@ -1984,6 +1984,14 @@ class Generator:
                 self.block_hooks[a] = (name, cont)
             else:
                 print('warning: %08X does not match %s; running the guest code' % (a, name))
+        if hooks_json and os.path.isfile(hooks_json) and os.environ.get('IGI_SRC_NATIVE') != '0':
+            import json
+            with open(hooks_json) as hj:
+                src_hooks = json.load(hj)
+            for hex_addr, hname in src_hooks.items():
+                addr = int(hex_addr, 16)
+                if addr in self.funcs and addr not in self.hle:
+                    self.hle[addr] = hname
 
     def x87_info(self, ins):
         """(stack delta, needs dynamic mode) for an x87 instruction, None otherwise."""
@@ -2154,6 +2162,9 @@ class Generator:
             f.write('\n')
             for cname in sorted(self.imports_used):
                 f.write('void %s(Ctx *c);\n' % cname)
+            f.write('\n')
+            for hname in sorted(set(self.hle.values())):
+                f.write('int %s(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret);\n' % hname)
             f.write('\n#endif\n')
 
     def write_table(self, out_dir, entries):
@@ -2198,4 +2209,5 @@ class Generator:
 
 
 if __name__ == '__main__':
-    Generator(sys.argv[1]).run(sys.argv[2])
+    hooks_arg = sys.argv[3] if len(sys.argv) > 3 else None
+    Generator(sys.argv[1], hooks_arg).run(sys.argv[2])

@@ -3,7 +3,7 @@
  *
  * Name      : Text_New
  * Module    : menu
- * Signature : uint32_t * Text_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint32_t * Text_New(uint32_t text, uint32_t coordX, uint32_t coordY, uint32_t text2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "menu.h"
 
-uint32_t * Text_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+uint32_t * Text_New(uint32_t text, uint32_t coordX, uint32_t coordY, uint32_t text2)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
+  uint32_t * alloc;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
 
-  uPtr1 = (uint32_t *)Mem_Alloc(0x28,4);
-  uPtr4 = uPtr1;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr4 = 0;
-    uPtr4 = uPtr4 + 1;
+  alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x28,4))));
+  uintPtr4 = alloc;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr4 = 0;
+    uintPtr4 = uintPtr4 + 1;
   }
-  uVal2 = Grid_New(0x100,1,arg1);
-  *uPtr1 = uVal2;
-  uPtr1[5] = 0x43000000;
-  uPtr1[6] = 0x43000000;
-  uPtr1[7] = 0x43000000;
-  uPtr1[8] = 0;
-  uPtr1[9] = 0;
-  uPtr1[4] = 0x3f800000;
-  uPtr1[1] = arg2;
-  uPtr1[2] = arg3;
-  Text_SetString(uPtr1,arg4);
-  return uPtr1;
+  uintValue2 = Grid_New(0x100,1,text);
+  *alloc = uintValue2;
+  alloc[5] = 0x43000000;
+  alloc[6] = 0x43000000;
+  alloc[7] = 0x43000000;
+  alloc[8] = 0;
+  alloc[9] = 0;
+  alloc[4] = 0x3f800000;
+  alloc[1] = coordX;
+  alloc[2] = coordY;
+  Text_SetString(alloc,text2);
+  return alloc;
 }

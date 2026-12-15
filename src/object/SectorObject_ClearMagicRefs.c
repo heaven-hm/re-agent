@@ -3,9 +3,9 @@
  *
  * Name      : SectorObject_ClearMagicRefs
  * Module    : object
- * Signature : uint32_t SectorObject_ClearMagicRefs(int32_t *arg1)
+ * Signature : uint32_t SectorObject_ClearMagicRefs(int32_t * task)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,26 +15,26 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_ClearMagicRefs(int32_t *arg1)
+uint32_t SectorObject_ClearMagicRefs(int32_t * task)
 {
-  char cVal1;
-  uint32_t uVal2;
+  char charValue1;
+  uint32_t type;
 
   while( true ) {
-    if (arg1 == (int32_t *)0x0) {
-      return;
+    if (task == (int32_t *)0x0) {
+      return 0;
     }
-    uVal2 = MagicObj_GetType();
-    cVal1 = TaskType_IsA((int16_t)arg1[7],uVal2);
-    if (cVal1 != '\0') {
-      arg1[0x37] = 0;
-      ((uint32_t (*)())SectorObject_ClearMagicRefs)(-(uint32_t)(*(int32_t *)arg1[2] != 0) & (uint32_t)arg1[2]);
+    type = MagicObj_GetType();
+    charValue1 = TaskType_IsA((int16_t)task[7],type);
+    if (charValue1 != '\0') {
+      task[0x37] = 0;
+      ((uint32_t (*)())SectorObject_ClearMagicRefs)(-(uint32_t)(*((int32_t *)igi_ptr((uintptr_t)(task[2]))) != 0) & (uint32_t)task[2]);
     }
-    arg1 = (int32_t *)*arg1;
-    if (arg1 == (int32_t *)0x0) break;
-    if (*arg1 == 0) {
-      return;
+    task = ((int32_t *)igi_ptr((uintptr_t)(*task)));
+    if (task == (int32_t *)0x0) break;
+    if (*task == 0) {
+      return 0;
     }
   }
-  return;
+  return 0;
 }

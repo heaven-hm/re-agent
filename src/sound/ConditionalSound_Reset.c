@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Reset
  * Module    : sound
- * Signature : uint32_t ConditionalSound_Reset(int32_t arg1)
+ * Signature : uint32_t ConditionalSound_Reset(int32_t section)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_Reset(int32_t arg1)
+uint32_t ConditionalSound_Reset(int32_t section)
 {
-  ConditionalSound_Stop(arg1);
-  *(uint8_t *)(arg1 + 0xb0) = 0;
-  *(uint8_t *)(arg1 + 0xb1) = 0;
-  return;
+  ConditionalSound_Stop(section);
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb0)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb1)))) = 0;
+  return 0;
 }

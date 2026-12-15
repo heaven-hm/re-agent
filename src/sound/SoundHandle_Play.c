@@ -3,7 +3,7 @@
  *
  * Name      : SoundHandle_Play
  * Module    : sound
- * Signature : uint32_t SoundHandle_Play(uint32_t *arg1)
+ * Signature : uint32_t SoundHandle_Play(uint32_t * handle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "sound.h"
 
-uint32_t SoundHandle_Play(uint32_t *arg1)
+uint32_t SoundHandle_Play(uint32_t * handle)
 {
   if (globalData_00a5e60a == '\0') {
-    if (arg1[2] == 0) {
-      arg1[2] = globalData_00a5e5f8;
+    if (handle[2] == 0) {
+      handle[2] = globalData_00a5e5f8;
       globalData_00a5e5f8 = globalData_00a5e5f8 + 1;
     }
-    SoundInst_Request(arg1[2],*arg1,arg1[1],arg1[3],arg1 + 4);
+    SoundInst_Request(handle[2],*handle,handle[1],handle[3],handle + 4);
   }
-  return;
+  return 0;
 }

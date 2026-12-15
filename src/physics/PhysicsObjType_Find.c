@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_Find
  * Module    : physics
- * Signature : int32_t PhysicsObjType_Find(uint8_t *arg1)
+ * Signature : int32_t PhysicsObjType_Find(uint8_t * model)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "physics.h"
 
-int32_t PhysicsObjType_Find(uint8_t *arg1)
+int32_t PhysicsObjType_Find(uint8_t * model)
 {
-  uint8_t bVal1;
-  int32_t iVal2;
-  uint8_t * bPtr3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint8_t * bPtr6;
-  bool bVal7;
+  uint8_t byteValue1;
+  int32_t count;
+  uint8_t * bytePtr3;
+  int32_t intValue4;
+  int32_t intValue5;
+  uint8_t * bytePtr6;
+  bool byteValue7;
 
-  iVal5 = 0;
-  iVal2 = PhysicsObjType_GetCount();
-  if (0 < iVal2) {
+  intValue5 = 0;
+  count = PhysicsObjType_GetCount();
+  if (0 < count) {
     do {
-      iVal2 = PhysicsObjType_Get(iVal5);
-      bPtr3 = (uint8_t *)(iVal2 + 0x138);
-      bPtr6 = arg1;
+      count = PhysicsObjType_Get(intValue5);
+      bytePtr3 = ((uint8_t *)igi_ptr((uintptr_t)((count + 0x138))));
+      bytePtr6 = model;
       do {
-        bVal1 = *bPtr3;
-        bVal7 = bVal1 < *bPtr6;
-        if (bVal1 != *bPtr6) {
+        byteValue1 = *bytePtr3;
+        byteValue7 = byteValue1 < *bytePtr6;
+        if (byteValue1 != *bytePtr6) {
 label_004ee18a:
-          iVal4 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
+          intValue4 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
           goto label_004ee18f;
         }
-        if (bVal1 == 0) break;
-        bVal1 = bPtr3[1];
-        bVal7 = bVal1 < bPtr6[1];
-        if (bVal1 != bPtr6[1]) goto label_004ee18a;
-        bPtr3 = bPtr3 + 2;
-        bPtr6 = bPtr6 + 2;
-      } while (bVal1 != 0);
-      iVal4 = 0;
+        if (byteValue1 == 0) break;
+        byteValue1 = bytePtr3[1];
+        byteValue7 = byteValue1 < bytePtr6[1];
+        if (byteValue1 != bytePtr6[1]) goto label_004ee18a;
+        bytePtr3 = bytePtr3 + 2;
+        bytePtr6 = bytePtr6 + 2;
+      } while (byteValue1 != 0);
+      intValue4 = 0;
 label_004ee18f:
-      if (iVal4 == 0) {
-        return iVal2;
+      if (intValue4 == 0) {
+        return count;
       }
-      iVal5 = iVal5 + 1;
-      iVal2 = PhysicsObjType_GetCount();
-    } while (iVal5 < iVal2);
+      intValue5 = intValue5 + 1;
+      count = PhysicsObjType_GetCount();
+    } while (intValue5 < count);
   }
   return 0;
 }

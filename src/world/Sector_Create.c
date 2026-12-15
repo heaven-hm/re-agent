@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Create
  * Module    : world
- * Signature : uint32_t Sector_Create(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Sector_Create(int32_t text, uint32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "world.h"
 
-uint32_t Sector_Create(int32_t arg1, uint32_t *arg2)
+uint32_t Sector_Create(int32_t text, uint32_t * arg)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  uint32_t find;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
-  RigidDynCubeObj_Init(arg2[1],arg1,0);
-  uPtr3 = arg2 + 2;
-  uPtr4 = (uint32_t *)(arg1 + 0x20);
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  RigidDynCubeObj_Init(arg[1],text,0);
+  uintPtr3 = arg + 2;
+  uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)((text + 0x20))));
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  uPtr3 = arg2 + 0xe;
-  uPtr4 = (uint32_t *)(arg1 + 0x70);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr3 = arg + 0xe;
+  uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)((text + 0x70))));
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  uVal1 = VirModel_Find(*arg2);
-  *(uint32_t *)(arg1 + 0x6c) = uVal1;
-  uVal1 = MagicObjContainer_New(0,arg1);
-  *(uint32_t *)(arg1 + 0xe8) = uVal1;
-  RigidDynCubeObj_CreateMagicObjs(uVal1,arg1,arg1);
-  uPtr3 = arg2 + 8;
-  uPtr4 = (uint32_t *)(arg1 + 0xf0);
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  find = VirModel_Find(*arg);
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x6c)))) = find;
+  find = MagicObjContainer_New(0,text);
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xe8)))) = find;
+  RigidDynCubeObj_CreateMagicObjs(find,text,text);
+  uintPtr3 = arg + 8;
+  uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)((text + 0xf0))));
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  uPtr3 = arg2 + 0x18;
-  uPtr4 = (uint32_t *)(arg1 + 0x108);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr3 = arg + 0x18;
+  uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)((text + 0x108))));
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  Pool_Init(arg1 + 0x130,4,100,0);
-  return;
+  Pool_Init(text + 0x130,4,100,0);
+  return 0;
 }

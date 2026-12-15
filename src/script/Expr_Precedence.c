@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Precedence
  * Module    : script
- * Signature : uint32_t Expr_Precedence(uint32_t arg1)
+ * Signature : uint32_t Expr_Precedence(uint32_t opcode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-uint32_t Expr_Precedence(uint32_t arg1)
+uint32_t Expr_Precedence(uint32_t opcode)
 {
-  switch(igi_float_bits(arg1)) {
+  switch(igi_float_bits(opcode)) {
   case 1065353216u:
   case 1073741824u:
     return 4;
@@ -30,7 +30,7 @@ uint32_t Expr_Precedence(uint32_t arg1)
   case 1086324736u:
     return 3;
   default:
-    Error_Show(string_Script_Internal_Error_Unknown_o_005475f8,arg1);
+    Error_Show(string_Script_Internal_Error_Unknown_o_005475f8,opcode);
     break;
   case 1090519040u:
     return 10;

@@ -3,9 +3,9 @@
  *
  * Name      : crt_atof
  * Module    : core
- * Signature : long double crt_atof(uint8_t *arg1)
+ * Signature : long double crt_atof(uint8_t * text)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,27 +15,27 @@
  */
 #include "core.h"
 
-long double crt_atof(uint8_t *arg1)
+long double crt_atof(uint8_t * text)
 {
-  uint32_t uVal1;
-  size_t sVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
+  uint32_t uintValue1;
+  size_t shortValue2;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
 
   while( true ) {
     if (globalData_0054427c < 2) {
-      uVal1 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)*arg1 * 2] & 8;
+      uintValue1 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)*text * 2] & 8;
     }
     else {
-      uVal1 = Unresolved_004A7F2A(*arg1,8);
+      uintValue1 = Crt_CharIsType(*text,8);
     }
-    if (uVal1 == 0) break;
-    arg1 = arg1 + 1;
+    if (uintValue1 == 0) break;
+    text = text + 1;
   }
-  uVal5 = 0;
-  uVal4 = 0;
-  sVal2 = Unresolved_004AA730((char *)arg1);
-  iVal3 = crt_fltin(arg1,sVal2,uVal4,uVal5);
-  return (long double)*(double *)(iVal3 + 0x10);
+  uintValue5 = 0;
+  uintValue4 = 0;
+  shortValue2 = Crt_StringLength((char *)text);
+  intValue3 = crt_fltin(text,shortValue2,uintValue4,uintValue5);
+  return (long double)*(double *)(intValue3 + 0x10);
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIKickGrenade_End
  * Module    : ai
- * Signature : uint32_t AIKickGrenade_End(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t AIKickGrenade_End(uint32_t aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-uint32_t AIKickGrenade_End(uint32_t arg1, int32_t arg2)
+uint32_t AIKickGrenade_End(uint32_t aiState, int32_t valueA)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = *(int32_t *)(*(int32_t *)(arg2 + 0x28) + 0x28);
-  if (iVal1 != 0) {
-    TaskRef_Remove(iVal1);
+  intValue1 = *(int32_t *)(*(int32_t *)(valueA + 0x28) + 0x28);
+  if (intValue1 != 0) {
+    TaskRef_Remove(intValue1);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_SetOrientation
  * Module    : anim
- * Signature : uint32_t BoneObj_SetOrientation(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t *arg4)
+ * Signature : uint32_t BoneObj_SetOrientation(uint32_t * data, uint32_t bone, uint32_t mode, uint32_t * quat)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_SetOrientation(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t *arg4)
+uint32_t BoneObj_SetOrientation(uint32_t * data, uint32_t bone, uint32_t mode, uint32_t * quat)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  *arg1 = arg2;
-  arg1[1] = arg3;
-  uPtr2 = arg1 + 2;
-  for (iVal1 = 5; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = *arg4;
-    arg4 = arg4 + 1;
-    uPtr2 = uPtr2 + 1;
+  *data = bone;
+  data[1] = mode;
+  uintPtr2 = data + 2;
+  for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = *quat;
+    quat = quat + 1;
+    uintPtr2 = uintPtr2 + 1;
   }
-  return;
+  return 0;
 }

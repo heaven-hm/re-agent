@@ -22,8 +22,8 @@ uint32_t __math_exit(void)
 
   if (((unaffRetaddr == 0x27f) || ((unaffRetaddr & 0x20) == 0)) ||
      ((inFPUStatusWord & 0x20) == 0)) {
-    return;
+    return 0;
   }
   Unresolved_004A9C57();
-  return;
+  return 0;
 }

@@ -17,27 +17,27 @@
 
 uint32_t Mixer_Shutdown(void)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
 
-  iVal2 = 0;
+  intValue2 = 0;
   if (0 < globalData_005ca150) {
-    uPtr1 = &globalData_006771b0;
+    uintPtr1 = &globalData_006771b0;
     do {
-      if (uPtr1[-0xd6] != 0) {
-        if (uPtr1[-0xc9] != 0) {
-          if ((uPtr1[-0x9f] != 0) && (uPtr1[-0x4b] != 0)) {
-            Mixer_SetVolume(uPtr1[-0xd6],uPtr1 + -0x9f,uPtr1 + -0x4b,uPtr1[-1],*uPtr1);
+      if (uintPtr1[-0xd6] != 0) {
+        if (uintPtr1[-0xc9] != 0) {
+          if ((uintPtr1[-0x9f] != 0) && (uintPtr1[-0x4b] != 0)) {
+            Mixer_SetVolume(uintPtr1[-0xd6],uintPtr1 + -0x9f,uintPtr1 + -0x4b,uintPtr1[-1],*uintPtr1);
           }
-          if (uPtr1[-0x75] != 0) {
-            Mixer_SetVolume(uPtr1[-0xd6],uPtr1 + -0x75,uPtr1 + -0x26,uPtr1[1],uPtr1[2]);
+          if (uintPtr1[-0x75] != 0) {
+            Mixer_SetVolume(uintPtr1[-0xd6],uintPtr1 + -0x75,uintPtr1 + -0x26,uintPtr1[1],uintPtr1[2]);
           }
         }
-        mixerClose((HMIXER)uPtr1[-0xd6]);
+        mixerClose((HMIXER)uintPtr1[-0xd6]);
       }
-      iVal2 = iVal2 + 1;
-      uPtr1 = uPtr1 + 0xd9;
-    } while (iVal2 < globalData_005ca150);
+      intValue2 = intValue2 + 1;
+      uintPtr1 = uintPtr1 + 0xd9;
+    } while (intValue2 < globalData_005ca150);
   }
-  return;
+  return 0;
 }

@@ -17,74 +17,74 @@
 
 uint32_t Game_LoadSprites(void)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  char * cPtr5;
-  int32_t iVal6;
-  char * cPtr7;
-  uint32_t * uPtr8;
-  char * cPtr9;
-  char * cPtr10;
-  char local_100 [22];
-  uint32_t local_ea [58];
+  char charValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
+  int32_t intValue6;
+  char * charPtr7;
+  uint32_t * uintPtr8;
+  char * charPtr9;
+  char * charPtr10;
+  char localVar_100 [22];
+  uint32_t localVar_ea [58];
 
-  iVal6 = 0;
+  intValue6 = 0;
   if (0 < globalData_0057bab8) {
-    cPtr5 = (char *)&globalData_0057b1a8;
+    charPtr5 = (char *)&globalData_0057b1a8;
     do {
-      cPtr7 = string_LOCAL_common_sprites_005397d0;
-      cPtr10 = local_100;
-      for (iVal2 = 5; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
-        cPtr7 = cPtr7 + 4;
-        cPtr10 = cPtr10 + 4;
+      charPtr7 = string_LOCAL_common_sprites_005397d0;
+      charPtr10 = localVar_100;
+      for (intValue2 = 5; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;
+        charPtr7 = charPtr7 + 4;
+        charPtr10 = charPtr10 + 4;
       }
-      *(uint16_t *)cPtr10 = *(uint16_t *)cPtr7;
-      uPtr8 = local_ea;
-      for (iVal2 = 0x3a; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *uPtr8 = 0;
-        uPtr8 = uPtr8 + 1;
+      *(uint16_t *)charPtr10 = *(uint16_t *)charPtr7;
+      uintPtr8 = localVar_ea;
+      for (intValue2 = 0x3a; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *uintPtr8 = 0;
+        uintPtr8 = uintPtr8 + 1;
       }
-      *(uint16_t *)uPtr8 = 0;
-      uVal3 = 0xffffffff;
-      cPtr7 = cPtr5;
+      *(uint16_t *)uintPtr8 = 0;
+      uintValue3 = 0xffffffff;
+      charPtr7 = charPtr5;
       do {
-        cPtr10 = cPtr7;
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
-        cPtr10 = cPtr7 + 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr10;
-      } while (cVal1 != '\0');
-      uVal3 = ~uVal3;
-      iVal2 = -1;
-      cPtr7 = local_100;
+        charPtr10 = charPtr7;
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
+        charPtr10 = charPtr7 + 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr10;
+      } while (charValue1 != '\0');
+      uintValue3 = ~uintValue3;
+      intValue2 = -1;
+      charPtr7 = localVar_100;
       do {
-        cPtr9 = cPtr7;
-        if (iVal2 == 0) break;
-        iVal2 = iVal2 + -1;
-        cPtr9 = cPtr7 + 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr9;
-      } while (cVal1 != '\0');
-      cPtr7 = cPtr10 + -uVal3;
-      cPtr10 = cPtr9 + -1;
-      for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
-        cPtr7 = cPtr7 + 4;
-        cPtr10 = cPtr10 + 4;
+        charPtr9 = charPtr7;
+        if (intValue2 == 0) break;
+        intValue2 = intValue2 + -1;
+        charPtr9 = charPtr7 + 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr9;
+      } while (charValue1 != '\0');
+      charPtr7 = charPtr10 + -uintValue3;
+      charPtr10 = charPtr9 + -1;
+      for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;
+        charPtr7 = charPtr7 + 4;
+        charPtr10 = charPtr10 + 4;
       }
-      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *cPtr10 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-        cPtr10 = cPtr10 + 1;
+      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *charPtr10 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+        charPtr10 = charPtr10 + 1;
       }
-      Sprite_Load(cPtr5 + 0x18,local_100);
-      iVal6 = iVal6 + 1;
-      cPtr5 = cPtr5 + 0x30;
-    } while (iVal6 < globalData_0057bab8);
+      Sprite_Load(charPtr5 + 0x18,localVar_100);
+      intValue6 = intValue6 + 1;
+      charPtr5 = charPtr5 + 0x30;
+    } while (intValue6 < globalData_0057bab8);
   }
-  return;
+  return 0;
 }

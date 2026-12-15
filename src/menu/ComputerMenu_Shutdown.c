@@ -19,5 +19,5 @@ uint32_t ComputerMenu_Shutdown(void)
 {
   TaskType_Free(globalData_005bdda8);
   Alias_Remove(string_COMPUTER_0053f9ec);
-  return;
+  return 0;
 }

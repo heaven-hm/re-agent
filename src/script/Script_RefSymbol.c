@@ -3,7 +3,7 @@
  *
  * Name      : Script_RefSymbol
  * Module    : script
- * Signature : int32_t Script_RefSymbol(uint32_t arg1)
+ * Signature : int32_t Script_RefSymbol(uint32_t name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "script.h"
 
-int32_t Script_RefSymbol(uint32_t arg1)
+int32_t Script_RefSymbol(uint32_t name)
 {
-  int32_t iVal1;
+  int32_t symbol;
 
-  iVal1 = Script_FindSymbol(arg1,&arg1);
-  if (iVal1 == 0) {
+  symbol = Script_FindSymbol(name,&name);
+  if (symbol == 0) {
     return 0;
   }
   if (globalData_00a43eb0 == &globalData_00a43eb4) {
     Script_AllocRefs(0x400);
   }
-  iVal1 = List_RemHead(&globalData_00a43eb0);
-  *(uint32_t *)(iVal1 + 8) = arg1;
-  List_AddHead(&globalData_00a43e90,iVal1);
+  symbol = List_RemHead(&globalData_00a43eb0);
+  *((uint32_t *)igi_ptr((uintptr_t)((symbol + 8)))) = name;
+  List_AddHead(&globalData_00a43e90,symbol);
   globalData_00a43e8c = globalData_00a43e8c + 1;
   if (globalData_00a43eac < globalData_00a43e8c) {
     globalData_00a43eac = globalData_00a43e8c;
   }
-  return iVal1;
+  return symbol;
 }

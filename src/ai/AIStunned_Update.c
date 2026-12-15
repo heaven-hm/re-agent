@@ -3,7 +3,7 @@
  *
  * Name      : AIStunned_Update
  * Module    : ai
- * Signature : uint32_t AIStunned_Update(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t AIStunned_Update(uint32_t aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "ai.h"
 
-uint32_t AIStunned_Update(uint32_t arg1, int32_t arg2)
+uint32_t AIStunned_Update(uint32_t aiState, int32_t valueA)
 {
-  int32_t iVal1;
-  char cVal2;
-  int32_t iVal3;
-  int32_t stackI_8;
+  int32_t intValue1;
+  char charValue2;
+  int32_t frames;
+  int32_t stackInt_8;
 
-  iVal1 = *(int32_t *)(arg2 + 0x28);
-  Debug_Log(arg1,0xffffffff,string_Stunned_00541b58);
-  if (*(int32_t *)(iVal1 + 0xc) < 0) {
-    iVal3 = Flow_GetFrames();
-    stackI_8 = (int32_t)(int64_t)ROUND(*(float *)(iVal1 + 8) * -30.0);
-    *(int32_t *)(iVal1 + 0xc) = iVal3 - stackI_8;
+  intValue1 = *(int32_t *)(valueA + 0x28);
+  Debug_Log(aiState,0xffffffff,string_Stunned_00541b58);
+  if (*(int32_t *)(intValue1 + 0xc) < 0) {
+    frames = Flow_GetFrames();
+    stackInt_8 = (int32_t)(int64_t)ROUND(*(float *)(intValue1 + 8) * -30.0);
+    *(int32_t *)(intValue1 + 0xc) = frames - stackInt_8;
   }
-  iVal3 = Flow_GetFrames();
-  if (*(int32_t *)(iVal1 + 0xc) < iVal3) {
-    HumanAI_EndAction(arg1,arg2);
-    return;
+  frames = Flow_GetFrames();
+  if (*(int32_t *)(intValue1 + 0xc) < frames) {
+    HumanAI_EndAction(aiState,valueA);
+    return 0;
   }
-  cVal2 = HumanAI_InPose(arg1,3);
-  if (cVal2 == '\0') {
-    HumanAI_SetChannel(arg1,3,0x42180000);
+  charValue2 = HumanAI_InPose(aiState,3);
+  if (charValue2 == '\0') {
+    HumanAI_SetChannel(aiState,3,0x42180000);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_UseTarget
  * Module    : human
- * Signature : uint32_t SoldierFemale_UseTarget(int32_t arg1)
+ * Signature : uint32_t SoldierFemale_UseTarget(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "human.h"
 
-uint32_t SoldierFemale_UseTarget(int32_t arg1)
+uint32_t SoldierFemale_UseTarget(int32_t human)
 {
-  CodePointer * cPtr1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
+  CodePointer * charPtr1;
+  int32_t intValue2;
+  int32_t byId;
+  uint32_t event3;
+  int32_t intValue5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
   int32_t aiStack_50 [2];
-  uint32_t stackArr_48 [6];
-  uint32_t stackArr_30 [7];
-  int32_t stackI_14;
-  int32_t stackI_10;
-  uint32_t stackU_c;
+  uint32_t stackBytes_48 [6];
+  uint32_t stackBytes_30 [7];
+  int32_t stackInt_14;
+  int32_t stackInt_10;
+  uint32_t stackUint_c;
 
-  iVal2 = arg1;
-  iVal3 = Task_FindById(*(uint32_t *)(arg1 + 0xd10));
-  if (iVal3 != 0) {
-    Human_SetClimbObject(iVal2,iVal3);
-    arg1 = 0;
-    uVal4 = Game_GetEvent3();
-    if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)] !=
+  intValue2 = human;
+  byId = Task_FindById(*(uint32_t *)(human + 0xd10));
+  if (byId != 0) {
+    Human_SetClimbObject(intValue2,byId);
+    human = 0;
+    event3 = Game_GetEvent3();
+    if ((CodePointer *)(&globalData_00a96ae0)[(event3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)])
-                (iVal3,&arg1);
+      (*(CodePointer *)(&globalData_00a96ae0)[(event3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])
+                (byId,&human);
     }
-    if (arg1 == 2) {
-      Switch_Press(iVal3);
+    if (human == 2) {
+      Switch_Press(byId);
     }
-    else if (arg1 == 3) {
-      Door_Toggle(iVal3);
-      *(uint32_t *)(iVal2 + 0x2f8) = *(uint32_t *)(iVal2 + 0x2fc);
-      *(uint32_t *)(iVal2 + 0x2fc) = 0xc;
-      cPtr1 = *(CodePointer **)(*(int32_t *)(iVal2 + 0x2f0) + 0x30);
-      *(CodePointer **)(iVal2 + 0x300) = cPtr1;
-      (*cPtr1)(iVal2 + 0x2ec,iVal2);
+    else if (human == 3) {
+      Door_Toggle(byId);
+      *(uint32_t *)(intValue2 + 0x2f8) = *(uint32_t *)(intValue2 + 0x2fc);
+      *(uint32_t *)(intValue2 + 0x2fc) = 0xc;
+      charPtr1 = *(CodePointer **)(*(int32_t *)(intValue2 + 0x2f0) + 0x30);
+      *(CodePointer **)(intValue2 + 0x300) = charPtr1;
+      (*charPtr1)(intValue2 + 0x2ec,intValue2);
     }
-    aiStack_50[0] = iVal2;
-    uPtr6 = (uint32_t *)(iVal2 + 0x20);
-    uPtr7 = stackArr_48;
-    for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-      *uPtr7 = *uPtr6;
-      uPtr6 = uPtr6 + 1;
-      uPtr7 = uPtr7 + 1;
+    aiStack_50[0] = intValue2;
+    uintPtr6 = (uint32_t *)(intValue2 + 0x20);
+    uintPtr7 = stackBytes_48;
+    for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
+      *uintPtr7 = *uintPtr6;
+      uintPtr6 = uintPtr6 + 1;
+      uintPtr7 = uintPtr7 + 1;
     }
-    stackI_14 = iVal2 + 0x1b0;
-    stackI_10 = iVal2 + 0x110;
-    uPtr6 = (uint32_t *)(iVal2 + 0x534);
-    uPtr7 = stackArr_30;
-    for (iVal5 = 7; iVal5 != 0; iVal5 = iVal5 + -1) {
-      *uPtr7 = *uPtr6;
-      uPtr6 = uPtr6 + 1;
-      uPtr7 = uPtr7 + 1;
+    stackInt_14 = intValue2 + 0x1b0;
+    stackInt_10 = intValue2 + 0x110;
+    uintPtr6 = (uint32_t *)(intValue2 + 0x534);
+    uintPtr7 = stackBytes_30;
+    for (intValue5 = 7; intValue5 != 0; intValue5 = intValue5 + -1) {
+      *uintPtr7 = *uintPtr6;
+      uintPtr6 = uintPtr6 + 1;
+      uintPtr7 = uintPtr7 + 1;
     }
-    stackU_c = 0;
-    uVal4 = Game_GetEvent4();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)])
-              (iVal3,aiStack_50);
-    *(int32_t *)(iVal2 + 0x7bc) = *(int32_t *)(iVal2 + 0x7bc) + 1;
+    stackUint_c = 0;
+    event3 = Game_GetEvent4();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])
+              (byId,aiStack_50);
+    *(int32_t *)(intValue2 + 0x7bc) = *(int32_t *)(intValue2 + 0x7bc) + 1;
   }
-  return;
+  return 0;
 }

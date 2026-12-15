@@ -21,5 +21,5 @@ uint32_t Light_Pop(void)
     globalData_00b03df0 = globalData_00b03df0 + -1;
   }
   globalData_00b03f90 = globalData_00b03f90 + -1;
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_Update
  * Module    : menu
- * Signature : uint32_t MenuFrame_Update(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t MenuFrame_Update(int32_t param1, uint32_t param2)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-uint32_t MenuFrame_Update(int32_t arg1, uint32_t arg2)
+uint32_t MenuFrame_Update(int32_t param1, uint32_t param2)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  uint32_t type;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
-  uVal1 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
-  uPtr3 = (uint32_t *)(arg1 + 0x94);
-  for (iVal2 = 8; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = 0;
-    uPtr3 = uPtr3 + 1;
+  type = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(param1,param2);
+  uintPtr3 = (uint32_t *)(param1 + 0x94);
+  for (intValue2 = 8; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr3 = 0;
+    uintPtr3 = uintPtr3 + 1;
   }
-  *(uint8_t *)(arg1 + 0x54) = 0;
-  *(uint32_t *)(arg1 + 0x20) = 0xdc;
-  *(uint32_t *)(arg1 + 0x24) = 0xdc;
-  *(uint32_t *)(arg1 + 0x28) = 200;
-  *(uint32_t *)(arg1 + 0x2c) = 0x28;
-  return;
+  *(uint8_t *)(param1 + 0x54) = 0;
+  *(uint32_t *)(param1 + 0x20) = 0xdc;
+  *(uint32_t *)(param1 + 0x24) = 0xdc;
+  *(uint32_t *)(param1 + 0x28) = 200;
+  *(uint32_t *)(param1 + 0x2c) = 0x28;
+  return 0;
 }

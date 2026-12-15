@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteString
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteString(int32_t arg1, char *arg2)
+ * Signature : uint32_t GraphStream_WriteString(int32_t param1, char * param2)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteString(int32_t arg1, char *arg2)
+uint32_t GraphStream_WriteString(int32_t param1, char * param2)
 {
-  char cVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  char * cPtr4;
-  uint8_t local_104;
-  uint8_t local_103;
-  char local_102 [258];
+  char charValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  char * charPtr4;
+  uint8_t localVar_104;
+  uint8_t localVar_103;
+  char localVar_10 [258];
 
-  uVal2 = 0xffffffff;
-  local_104 = 9;
-  cPtr4 = arg2;
+  uintValue2 = 0xffffffff;
+  localVar_104 = 9;
+  charPtr4 = param2;
   do {
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cVal1 = *cPtr4;
-    cPtr4 = cPtr4 + 1;
-  } while (cVal1 != '\0');
-  uVal2 = ~uVal2;
-  local_103 = (uint8_t)uVal2;
-  cPtr4 = local_102;
-  for (uVal3 = uVal2 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *(uint32_t *)cPtr4 = *(uint32_t *)arg2;
-    arg2 = arg2 + 4;
-    cPtr4 = cPtr4 + 4;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charValue1 = *charPtr4;
+    charPtr4 = charPtr4 + 1;
+  } while (charValue1 != '\0');
+  uintValue2 = ~uintValue2;
+  localVar_103 = (uint8_t)uintValue2;
+  charPtr4 = localVar_10;
+  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *(uint32_t *)charPtr4 = *(uint32_t *)param2;
+    param2 = param2 + 4;
+    charPtr4 = charPtr4 + 4;
   }
-  for (uVal3 = uVal2 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr4 = *arg2;
-    arg2 = arg2 + 1;
-    cPtr4 = cPtr4 + 1;
+  for (uintValue3 = uintValue2 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr4 = *param2;
+    param2 = param2 + 1;
+    charPtr4 = charPtr4 + 1;
   }
-  File_Flush(*(uint32_t *)(arg1 + 4));
-  File_Write(*(uint32_t *)(arg1 + 4),&local_104,uVal2 + 2);
+  File_Flush(*(uint32_t *)(param1 + 4));
+  File_Write(*(uint32_t *)(param1 + 4),&localVar_104,uintValue2 + 2);
   return 1;
 }

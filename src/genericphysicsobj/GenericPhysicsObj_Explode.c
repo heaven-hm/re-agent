@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Explode
  * Module    : genericphysicsobj
- * Signature : uint32_t GenericPhysicsObj_Explode(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t GenericPhysicsObj_Explode(int32_t object, int32_t message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "genericphysicsobj.h"
 
-uint32_t GenericPhysicsObj_Explode(int32_t arg1, int32_t arg2)
+uint32_t GenericPhysicsObj_Explode(int32_t object, int32_t message)
 {
-  float fVal1;
-  double * dPtr2;
-  float fVal3;
-  long double fVal4;
-  long double fVal5;
-  long double fVal6;
-  float stackF_18;
-  float stackF_14;
-  uint64_t stackU_10;
-  uint64_t stackU_8;
+  float floatValue1;
+  double * doublePtr2;
+  float floatValue3;
+  long double floatValue4;
+  long double floatValue5;
+  long double floatValue6;
+  float stackFloat_18;
+  float stackFloat_14;
+  uint64_t stackUint_10;
+  uint64_t stackUint_8;
 
-  dPtr2 = *(double **)(arg2 + 4);
-  fVal4 = (long double)*(double *)(arg1 + 0x20) - (long double)*dPtr2;
-  fVal5 = (long double)(*(double *)(arg1 + 0x28) - dPtr2[1]);
-  fVal6 = (long double)(*(double *)(arg1 + 0x30) - dPtr2[2]);
-  stackF_18 = (float)(fVal4 * (long double)*(float *)(arg1 + 0x70) +
-                     fVal5 * (long double)*(float *)(arg1 + 0x7c) +
-                     fVal6 * (long double)*(float *)(arg1 + 0x88));
-  stackF_14 = (float)(fVal4 * (long double)*(float *)(arg1 + 0x74) +
-                     fVal5 * (long double)*(float *)(arg1 + 0x80) +
-                     fVal6 * (long double)*(float *)(arg1 + 0x8c));
-  fVal1 = (float)(fVal4 * (long double)*(float *)(arg1 + 0x78) +
-                 fVal5 * (long double)*(float *)(arg1 + 0x84) +
-                 fVal6 * (long double)*(float *)(arg1 + 0x90));
-  fVal3 = (*(float *)(*(int32_t *)(arg1 + 0x1b4) + 8) * 200.0) /
-          SQRT(fVal1 * fVal1 + stackF_14 * stackF_14 + stackF_18 * stackF_18);
-  stackF_18 = stackF_18 * fVal3;
-  stackF_14 = stackF_14 * fVal3;
-  stackU_10 = (uint64_t)(uint32_t)(fVal1 * fVal3);
-  stackU_8 = 0;
-  Body_AddForce(arg1 + 0xf0,&stackF_18);
-  return;
+  doublePtr2 = *(double **)(message + 4);
+  floatValue4 = (long double)*(double *)(object + 0x20) - (long double)*doublePtr2;
+  floatValue5 = (long double)(*(double *)(object + 0x28) - doublePtr2[1]);
+  floatValue6 = (long double)(*(double *)(object + 0x30) - doublePtr2[2]);
+  stackFloat_18 = (float)(floatValue4 * (long double)*(float *)(object + 0x70) +
+                     floatValue5 * (long double)*(float *)(object + 0x7c) +
+                     floatValue6 * (long double)*(float *)(object + 0x88));
+  stackFloat_14 = (float)(floatValue4 * (long double)*(float *)(object + 0x74) +
+                     floatValue5 * (long double)*(float *)(object + 0x80) +
+                     floatValue6 * (long double)*(float *)(object + 0x8c));
+  floatValue1 = (float)(floatValue4 * (long double)*(float *)(object + 0x78) +
+                 floatValue5 * (long double)*(float *)(object + 0x84) +
+                 floatValue6 * (long double)*(float *)(object + 0x90));
+  floatValue3 = (*(float *)(*(int32_t *)(object + 0x1b4) + 8) * 200.0) /
+          SQRT(floatValue1 * floatValue1 + stackFloat_14 * stackFloat_14 + stackFloat_18 * stackFloat_18);
+  stackFloat_18 = stackFloat_18 * floatValue3;
+  stackFloat_14 = stackFloat_14 * floatValue3;
+  stackUint_10 = (uint64_t)(uint32_t)(floatValue1 * floatValue3);
+  stackUint_8 = 0;
+  Body_AddForce(object + 0xf0,&stackFloat_18);
+  return 0;
 }

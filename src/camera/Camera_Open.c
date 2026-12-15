@@ -17,7 +17,7 @@
 
 uint32_t Camera_Open(void)
 {
-  globalData_00548644 = QTask_UnableToAllocateEven(0);
+  globalData_00548644 = TaskEvent_Alloc(0);
   globalData_00a54690 = QTaskList_New(0x100);
-  return;
+  return 0;
 }

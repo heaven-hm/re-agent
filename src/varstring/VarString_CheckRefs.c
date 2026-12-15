@@ -3,7 +3,7 @@
  *
  * Name      : VarString_CheckRefs
  * Module    : varstring
- * Signature : uint32_t VarString_CheckRefs(int32_t arg1)
+ * Signature : uint32_t VarString_CheckRefs(int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "varstring.h"
 
-uint32_t VarString_CheckRefs(int32_t arg1)
+uint32_t VarString_CheckRefs(int32_t vector)
 {
-  bool bVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  bool byteValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
-  bVal1 = true;
-  iVal2 = *(int32_t *)(arg1 + 0x4c);
-  if (0 < iVal2) {
-    uPtr4 = (uint32_t *)(arg1 + 0xc);
-    uPtr3 = uPtr4;
+  byteValue1 = true;
+  intValue2 = *(int32_t *)(vector + 0x4c);
+  if (0 < intValue2) {
+    uintPtr4 = (uint32_t *)(vector + 0xc);
+    uintPtr3 = uintPtr4;
     do {
-      if (*(int32_t *)*uPtr3 == 0) {
-        bVal1 = false;
+      if (*(int32_t *)*uintPtr3 == 0) {
+        byteValue1 = false;
       }
-      uPtr3 = uPtr3 + 1;
-      iVal2 = iVal2 + -1;
-    } while (iVal2 != 0);
-    if (!bVal1) {
-      iVal2 = 0;
+      uintPtr3 = uintPtr3 + 1;
+      intValue2 = intValue2 + -1;
+    } while (intValue2 != 0);
+    if (!byteValue1) {
+      intValue2 = 0;
       do {
-        TaskRef_Remove(*uPtr4);
-        iVal2 = iVal2 + 1;
-        uPtr4 = uPtr4 + 1;
-      } while (iVal2 < *(int32_t *)(arg1 + 0x4c));
-      *(uint32_t *)(arg1 + 0x4c) = 0;
-      Mem_Free(*(uint32_t *)(arg1 + 4));
-      *(uint32_t *)(arg1 + 4) = 0;
-      if (*(int32_t *)(arg1 + 8) != 0) {
-        Expr_Free(*(int32_t *)(arg1 + 8));
-        *(uint32_t *)(arg1 + 8) = 0;
+        TaskRef_Remove(*uintPtr4);
+        intValue2 = intValue2 + 1;
+        uintPtr4 = uintPtr4 + 1;
+      } while (intValue2 < *(int32_t *)(vector + 0x4c));
+      *(uint32_t *)(vector + 0x4c) = 0;
+      Mem_Free(*(uint32_t *)(vector + 4));
+      *(uint32_t *)(vector + 4) = 0;
+      if (*(int32_t *)(vector + 8) != 0) {
+        Expr_Free(*(int32_t *)(vector + 8));
+        *(uint32_t *)(vector + 8) = 0;
       }
     }
   }
-  return;
+  return 0;
 }

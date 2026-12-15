@@ -18,9 +18,9 @@
 uint32_t Script_PopWarningLevel(void)
 {
   if (globalData_00a9659c < 0x100) {
-    globalData_00a96598 = *(uint32_t *)(&globalData_00a965c0 + globalData_00a9659c * 4);
+    globalData_00a96598 = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a965c0 + globalData_00a9659c * 4))));
     globalData_00a9659c = globalData_00a9659c + 1;
-    return;
+    return 0;
   }
   Error_Show(string_Script_Stack_overflow_00547328);
   do {

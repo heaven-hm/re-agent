@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_FindById
  * Module    : menu
- * Signature : uint32_t MenuItem_FindById(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t MenuItem_FindById(uint32_t panel, uint32_t itemId)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_FindById(uint32_t arg1, uint32_t arg2)
+uint32_t MenuItem_FindById(uint32_t panel, uint32_t itemId)
 {
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_c = arg2;
-  local_8 = 0;
-  local_4 = 0;
-  MenuItem_ForEach(arg1,MenuItem_MatchId,&local_c);
-  return local_8;
+  localVar_c = itemId;
+  localVar_8 = 0;
+  localVar_4 = 0;
+  MenuItem_ForEach(panel,MenuItem_MatchId,&localVar_c);
+  return localVar_8;
 }

@@ -24,5 +24,5 @@ uint32_t MenuItem_Shutdown(void)
   TaskEvent_Free(globalData_0054e71c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))));
   globalData_0054e720 = 0x181;
-  return;
+  return 0;
 }

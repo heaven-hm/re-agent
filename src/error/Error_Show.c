@@ -3,7 +3,7 @@
  *
  * Name      : Error_Show
  * Module    : error
- * Signature : uint32_t Error_Show(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Error_Show(uint32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "error.h"
 
-uint32_t Error_Show(uint32_t arg1, uint32_t arg2)
+uint32_t Error_Show(uint32_t param1, uint32_t param2)
 {
-  char cVal1;
-  uint32_t uVal2;
-  char * cPtr3;
+  char charValue1;
+  uint32_t uintValue2;
+  char * charPtr3;
 
   if (globalData_00936268 != (CodePointer *)0x0) {
     Game_DataSymbolLoad(&globalData_00a84640,string_Fatal_error_00546db8);
-    uVal2 = 0xffffffff;
-    cPtr3 = &globalData_00a84640;
+    uintValue2 = 0xffffffff;
+    charPtr3 = &globalData_00a84640;
     do {
-      if (uVal2 == 0) break;
-      uVal2 = uVal2 - 1;
-      cVal1 = *cPtr3;
-      cPtr3 = cPtr3 + 1;
-    } while (cVal1 != '\0');
-    String_VFormat(~uVal2 + 0xa8463f,arg1,&arg2);
+      if (uintValue2 == 0) break;
+      uintValue2 = uintValue2 - 1;
+      charValue1 = *charPtr3;
+      charPtr3 = charPtr3 + 1;
+    } while (charValue1 != '\0');
+    String_VFormat(~uintValue2 + 0xa8463f,param1,&param2);
     (*globalData_00936268)(&globalData_00a84640);
   }
   if (globalData_0093626c == (CodePointer *)0x0) {
-    return;
+    return 0;
   }
                     // WARNING: Could not recover jumptable at 0x004af806. Too many branches
                     // WARNING: Treating indirect jump as call
   (*globalData_0093626c)();
-  return;
+  return 0;
 }

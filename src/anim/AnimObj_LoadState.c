@@ -3,7 +3,7 @@
  *
  * Name      : AnimObj_LoadState
  * Module    : anim
- * Signature : uint32_t AnimObj_LoadState(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t AnimObj_LoadState(int32_t object, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "anim.h"
 
-uint32_t AnimObj_LoadState(int32_t arg1, int32_t *arg2)
+uint32_t AnimObj_LoadState(int32_t object, int32_t * message)
 {
-  float fVal1;
-  float fVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  long double fVal7;
+  float floatValue1;
+  float floatValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  long double radius;
 
-  fVal1 = *(float *)(arg1 + 0x9c);
-  fVal2 = *(float *)(arg1 + 0xa0);
-  iVal3 = *arg2;
-  uPtr5 = (uint32_t *)(iVal3 + 0x18);
-  uPtr6 = (uint32_t *)(arg1 + 0x70);
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  floatValue1 = *(float *)(object + 0x9c);
+  floatValue2 = *(float *)(object + 0xa0);
+  intValue3 = *message;
+  uintPtr5 = (uint32_t *)(intValue3 + 0x18);
+  uintPtr6 = (uint32_t *)(object + 0x70);
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  if (fVal1 <= fVal2) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  if (floatValue1 <= floatValue2) {
+    floatValue1 = *(float *)(object + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(object + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(object + 0x98) <= floatValue1) {
+    if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+      floatValue1 = *(float *)(object + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(object + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(object + 0x98);
   }
-  fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(arg1 + 0x68),arg1,iVal3,(float)(fVal7 * (long double)fVal1));
-  return;
+            (*(uint32_t *)(object + 0x68),object,intValue3,(float)(radius * (long double)floatValue1));
+  return 0;
 }

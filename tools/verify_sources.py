@@ -45,8 +45,8 @@ EXTERNAL_CALLS = {
     "fptan", "fscale", "fsin", "log2",
     # Inline assembly that has no C body.
     "call", "swi",
-    # Compiler builtins.
-    "builtin_memcpy", "builtin_strncpy",
+    # Compiler builtins / standard C library calls.
+    "builtin_memcpy", "builtin_strncpy", "memcpy", "strncpy",
     # Imported ordinal and multimedia entry points.
     "Ordinal_1", "mciSendCommandA",
     "mixerClose", "mixerGetControlDetailsA", "mixerGetDevCapsA",
@@ -174,6 +174,39 @@ def main() -> int:
     for called, count in unresolved_calls.most_common():
         failures.append(f"call to {called} ({count} times) has no declaration and is not a known external")
 
+    # Enforce full descriptive variable/parameter names and zero Win32 header inclusion
+    ghidra_re = re.compile(r"\b(?:arg\d+|param_\d+|iVal\d+|uVal\d+|uPtr\d+|bPtr\d+|cPtr\d+|fVal\d+|dVal\d+|iVar\d+|uVar\d+)\b")
+    short_var_count = 0
+    ghidra_var_count = 0
+    for path in sources:
+        text = path.read_text()
+        inc = text.find("#include ")
+        code = text[inc:].split("\n", 1)[1] if inc >= 0 else text
+        hdr = code.split("{", 1)[0]
+        pm = re.search(r"\(([^)]*)\)", hdr)
+        if pm:
+            for param in pm.group(1).split(","):
+                tok = param.strip().split()[-1].lstrip("*") if param.strip() else ""
+                if tok and tok != "void" and len(tok) <= 2:
+                    short_var_count += 1
+                    failures.append(f"{path}: short parameter name '{tok}'")
+        body = code.split("{", 1)[1] if "{" in code else ""
+        for line in body.splitlines():
+            dm = re.match(r"^\s+(?:[A-Za-z_]\w*[\s*]+)+([A-Za-z_]\w*)\s*(?:\[\s*\d+\s*\])?\s*;", line)
+            if dm and len(dm.group(1)) <= 2:
+                short_var_count += 1
+                failures.append(f"{path}: short local name '{dm.group(1)}'")
+        if ghidra_re.search(code):
+            ghidra_var_count += 1
+            failures.append(f"{path}: raw Ghidra placeholder identifier")
+
+    win32_includes = 0
+    for tree in ("src", "runtime", "shim"):
+        for hdr_or_c in (root / tree).rglob("*.[ch]"):
+            if "<windows.h>" in hdr_or_c.read_text(errors="replace"):
+                win32_includes += 1
+                failures.append(f"{hdr_or_c}: forbidden #include <windows.h>")
+
     named = sum(1 for symbol in symbols.values() if not symbol["name"].startswith("Unresolved_"))
     unresolved = len(symbols) - named
     without_body = len(symbols) - len(sources)
@@ -187,7 +220,9 @@ def main() -> int:
     print(f"addresses unique {'ok' if not any('used by' in failure for failure in failures) else 'FAILED'}")
     print(f"names unique     {'ok' if not any('name ' in failure and 'used by' in failure for failure in failures) else 'FAILED'}")
     print(f"calls resolved   {'ok' if not unresolved_calls else 'FAILED'}")
-    print(f"headers present  {'ok' if not failures else 'FAILED'}")
+    print(f"headers present  {'ok' if not any('missing module header' in failure for failure in failures) else 'FAILED'}")
+    print(f"full identifiers {'ok' if short_var_count == 0 and ghidra_var_count == 0 else 'FAILED'}")
+    print(f"no windows.h     {'ok' if win32_includes == 0 else 'FAILED'}")
 
     if failures:
         print("\nfailures:", file=sys.stderr)

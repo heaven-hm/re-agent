@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_GetState
  * Module    : cursor
- * Signature : uint32_t Cursor_GetState(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5)
+ * Signature : uint32_t Cursor_GetState(int32_t count, uint32_t * coordX, uint32_t * coordY, uint32_t * buttons, uint32_t * prev)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "cursor.h"
 
-uint32_t Cursor_GetState(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5)
+uint32_t Cursor_GetState(int32_t count, uint32_t * coordX, uint32_t * coordY, uint32_t * buttons, uint32_t * prev)
 {
-  *arg2 = *(uint32_t *)(arg1 + 0x24);
-  *arg3 = *(uint32_t *)(arg1 + 0x28);
-  *arg4 = *(uint32_t *)(arg1 + 0x3c);
-  *arg5 = *(uint32_t *)(arg1 + 0x38);
-  return;
+  *coordX = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x24))));
+  *coordY = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x28))));
+  *buttons = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x3c))));
+  *prev = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x38))));
+  return 0;
 }

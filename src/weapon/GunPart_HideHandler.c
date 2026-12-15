@@ -3,7 +3,7 @@
  *
  * Name      : GunPart_HideHandler
  * Module    : weapon
- * Signature : uint32_t GunPart_HideHandler(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t GunPart_HideHandler(int32_t param, int32_t * hide)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "weapon.h"
 
-uint32_t GunPart_HideHandler(int32_t arg1, int32_t *arg2)
+uint32_t GunPart_HideHandler(int32_t param, int32_t * hide)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t event1;
 
-  iVal2 = arg1;
-  iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x14) + 0x20);
-  uVal3 = Gun_GetEvent1();
-  if ((&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*(int32_t *)(iVal1 + 0x14) + 0x1c)] !=
+  intValue2 = param;
+  intValue1 = *(int32_t *)(*(int32_t *)(param + 0x14) + 0x20);
+  event1 = Gun_GetEvent1();
+  if ((&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*(int32_t *)(intValue1 + 0x14) + 0x1c)] !=
       0) {
-    iVal1 = *(int32_t *)(iVal1 + 0x14);
-    arg1 = *arg2;
-    uVal3 = Gun_GetEvent1();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-              (iVal1,&arg1);
-    if (arg1 != 0) {
-      *(uint32_t *)(iVal2 + 0xec) = 0;
-      return;
+    intValue1 = *(int32_t *)(intValue1 + 0x14);
+    param = *hide;
+    event1 = Gun_GetEvent1();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+              (intValue1,&param);
+    if (param != 0) {
+      *(uint32_t *)(intValue2 + 0xec) = 0;
+      return 0;
     }
-    *(uint32_t *)(iVal2 + 0xec) = 1;
+    *(uint32_t *)(intValue2 + 0xec) = 1;
   }
-  return;
+  return 0;
 }

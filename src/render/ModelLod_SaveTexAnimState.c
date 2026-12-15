@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_SaveTexAnimState
  * Module    : render
- * Signature : uint32_t ModelLod_SaveTexAnimState(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t ModelLod_SaveTexAnimState(int32_t length, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "render.h"
 
-uint32_t ModelLod_SaveTexAnimState(int32_t arg1, uint32_t *arg2)
+uint32_t ModelLod_SaveTexAnimState(int32_t length, uint32_t * out)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t intValue4;
 
-  if (arg2 != (uint32_t *)0x0) {
-    iVal4 = 0;
-    iVal2 = *(int32_t *)(arg1 + 0xc);
-    if (0 < *(int32_t *)(iVal2 + 0x10)) {
-      iVal3 = 0;
+  if (out != (uint32_t *)0x0) {
+    intValue4 = 0;
+    intValue2 = *(int32_t *)(length + 0xc);
+    if (0 < *(int32_t *)(intValue2 + 0x10)) {
+      intValue3 = 0;
       do {
-        iVal4 = iVal4 + 1;
-        uPtr1 = (uint32_t *)(*(int32_t *)(iVal2 + 0x14) + 4 + iVal3);
-        iVal3 = iVal3 + 0x14;
-        *arg2 = *uPtr1;
-        iVal2 = *(int32_t *)(arg1 + 0xc);
-        arg2 = arg2 + 1;
-      } while (iVal4 < *(int32_t *)(iVal2 + 0x10));
+        intValue4 = intValue4 + 1;
+        uintPtr1 = (uint32_t *)(*(int32_t *)(intValue2 + 0x14) + 4 + intValue3);
+        intValue3 = intValue3 + 0x14;
+        *out = *uintPtr1;
+        intValue2 = *(int32_t *)(length + 0xc);
+        out = out + 1;
+      } while (intValue4 < *(int32_t *)(intValue2 + 0x10));
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetInst
  * Module    : anim
- * Signature : uint32_t Anim_GetInst(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Anim_GetInst(int32_t object, int32_t track)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "anim.h"
 
-uint32_t Anim_GetInst(int32_t arg1, int32_t arg2)
+uint32_t Anim_GetInst(int32_t object, int32_t track)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  int32_t entryOffset;
 
-  uVal2 = 0;
-  iVal3 = *(int32_t *)(arg1 + 8) + arg2 * 0x84;
-  uVal1 = *(uint32_t *)(iVal3 + 4);
-  if (((uVal1 & 0x20000) != 0) && (iVal3 = *(int32_t *)(iVal3 + 0x80), iVal3 != 0)) {
-    while ((uVal1 & 0x10000) != 0) {
-      if (*(int32_t *)(iVal3 + 0x24) == 1) {
-        return *(uint32_t *)(*(int32_t *)(iVal3 + 0x28) + 0x10);
+  uintValue2 = 0;
+  entryOffset = *(int32_t *)(object + 8) + track * 0x84;
+  uintValue1 = *(uint32_t *)(entryOffset + 4);
+  if (((uintValue1 & 0x20000) != 0) && (entryOffset = *(int32_t *)(entryOffset + 0x80), entryOffset != 0)) {
+    while ((uintValue1 & 0x10000) != 0) {
+      if (*(int32_t *)(entryOffset + 0x24) == 1) {
+        return *(uint32_t *)(*(int32_t *)(entryOffset + 0x28) + 0x10);
       }
-      iVal3 = *(int32_t *)(iVal3 + 0x28);
-      if (iVal3 == 0) {
-        return uVal2;
+      entryOffset = *(int32_t *)(entryOffset + 0x28);
+      if (entryOffset == 0) {
+        return uintValue2;
       }
     }
-    uVal2 = *(uint32_t *)(*(int32_t *)(iVal3 + 0x20) + 0x10);
+    uintValue2 = *(uint32_t *)(*(int32_t *)(entryOffset + 0x20) + 0x10);
   }
-  return uVal2;
+  return uintValue2;
 }

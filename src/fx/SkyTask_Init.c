@@ -17,28 +17,28 @@
 
 uint32_t SkyTask_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint8_t local_78 [108];
-  uint8_t local_c [4];
-  uint8_t local_8 [8];
+  uint8_t localVar_78 [108];
+  uint8_t localVar_c [4];
+  uint8_t localVar_8 [8];
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_SkyTask_0054f6e8,0x78,uVal1);
-  globalData_0054f6e4 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,4,SkyTask_Render);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),0,SkyTask_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),2,Lensflare_Delete);
-  uVal1 = Param_GetChangedEvent(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),uVal1);
-  uVal1 = Param_GetTableEvent(SkyTask_GetParams);
-  QTask_RemoveEventCallback(globalData_0054f6e4,uVal1);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_SkyTask_0054f6e8,0x78,rootType);
+  globalData_0054f6e4 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,4,SkyTask_Render);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),0,SkyTask_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),2,Lensflare_Delete);
+  rootType = Param_GetChangedEvent(Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),rootType);
+  rootType = Param_GetTableEvent(SkyTask_GetParams);
+  TaskType_SetHandler(globalData_0054f6e4,rootType);
   globalData_00a84558 = ParamTable_New(2);
-  uVal1 = Param_Real32(7,0);
-  ParamTable_Add(globalData_00a84558,local_78,local_8,uVal1);
-  uVal1 = Param_Angle(7,0);
-  ParamTable_Add(globalData_00a84558,local_78,local_c,uVal1);
-  return;
+  rootType = Param_Real32(7,0);
+  ParamTable_Add(globalData_00a84558,localVar_78,localVar_8,rootType);
+  rootType = Param_Angle(7,0);
+  ParamTable_Add(globalData_00a84558,localVar_78,localVar_c,rootType);
+  return 0;
 }

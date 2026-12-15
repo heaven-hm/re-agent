@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_CreateHandler
  * Module    : human
- * Signature : uint32_t Soldier_CreateHandler(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Soldier_CreateHandler(int32_t human, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "human.h"
 
-uint32_t Soldier_CreateHandler(int32_t arg1, uint32_t arg2)
+uint32_t Soldier_CreateHandler(int32_t human, uint32_t arg)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  uint32_t type;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
-  uPtr3 = (uint32_t *)(arg1 + 0xcf8);
-  for (iVal2 = 0x16; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = 0;
-    uPtr3 = uPtr3 + 1;
+  uintPtr3 = (uint32_t *)(human + 0xcf8);
+  for (intValue2 = 0x16; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr3 = 0;
+    uintPtr3 = uintPtr3 + 1;
   }
-  uVal1 = Human_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
-  StateMachine_Init(arg1 + 0x2ec,Soldier_UpdateInput,&globalPointer_Soldier_StandEnter_0053ec10,0,1,
+  type = Human_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(human,arg);
+  StateMachine_Init(human + 0x2ec,Soldier_UpdateInput,&globalPointer_Soldier_StandEnter_0053ec10,0,1,
                     &globalData_0053ecd8);
-  *(uint8_t **)(arg1 + 0x338) = &globalData_0053ed10;
-  Human_InitDamage(arg1,&globalData_0053f1d0);
-  *(uint32_t *)(arg1 + 0xcfc) = 0xffffffff;
-  *(uint8_t *)(arg1 + 0xd00) = 1;
-  *(uint8_t *)(arg1 + 0xd01) = 0;
-  *(uint32_t *)(arg1 + 0xd08) = 0;
-  *(uint32_t *)(arg1 + 0xd04) = 0x3ea8f5c3;
-  *(uint32_t *)(arg1 + 0xcf8) = 1;
-  return;
+  *(uint8_t **)(human + 0x338) = &globalData_0053ed10;
+  Human_InitDamage(human,&globalData_0053f1d0);
+  *(uint32_t *)(human + 0xcfc) = 0xffffffff;
+  *(uint8_t *)(human + 0xd00) = 1;
+  *(uint8_t *)(human + 0xd01) = 0;
+  *(uint32_t *)(human + 0xd08) = 0;
+  *(uint32_t *)(human + 0xd04) = 0x3ea8f5c3;
+  *(uint32_t *)(human + 0xcf8) = 1;
+  return 0;
 }

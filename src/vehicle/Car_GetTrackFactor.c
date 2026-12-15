@@ -3,7 +3,7 @@
  *
  * Name      : Car_GetTrackFactor
  * Module    : vehicle
- * Signature : long double Car_GetTrackFactor(int32_t arg1, int32_t arg2)
+ * Signature : long double Car_GetTrackFactor(int32_t count, int32_t joint)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "vehicle.h"
 
-long double Car_GetTrackFactor(int32_t arg1, int32_t arg2)
+long double Car_GetTrackFactor(int32_t count, int32_t joint)
 {
-  float fVal1;
+  float floatValue1;
 
-  fVal1 = *(float *)(arg1 + 0x72c);
-  if (fVal1 <= 0.01) {
-    if ((fVal1 < -0.01) && (*(int32_t *)(arg1 + 0x1bc + arg2 * 0x38) == 0)) {
-      return (long double)fVal1 + (long double)0.5 + (long double)fVal1 + (long double)0.5;
+  floatValue1 = *(float *)(count + 0x72c);
+  if (floatValue1 <= 0.01) {
+    if ((floatValue1 < -0.01) && (*(int32_t *)(count + 0x1bc + joint * 0x38) == 0)) {
+      return (long double)floatValue1 + (long double)0.5 + (long double)floatValue1 + (long double)0.5;
     }
   }
-  else if (*(int32_t *)(arg1 + 0x1bc + arg2 * 0x38) == 1) {
-    return ((long double)0.5 - (long double)fVal1) + ((long double)0.5 - (long double)fVal1);
+  else if (*(int32_t *)(count + 0x1bc + joint * 0x38) == 1) {
+    return ((long double)0.5 - (long double)floatValue1) + ((long double)0.5 - (long double)floatValue1);
   }
   return (long double)1.0;
 }

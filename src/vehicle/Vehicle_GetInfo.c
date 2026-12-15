@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_GetInfo
  * Module    : vehicle
- * Signature : uint32_t Vehicle_GetInfo(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Vehicle_GetInfo(int32_t vector, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_GetInfo(int32_t arg1, uint32_t *arg2)
+uint32_t Vehicle_GetInfo(int32_t vector, uint32_t * out)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  long double fVal5;
+  float floatValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  long double radius;
 
-  uPtr3 = (uint32_t *)(arg1 + 0x20);
-  uPtr4 = arg2;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr3 = (uint32_t *)(vector + 0x20);
+  uintPtr4 = out;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  arg2[6] = *(uint32_t *)(arg1 + 0x108);
-  arg2[7] = *(uint32_t *)(arg1 + 0x10c);
-  arg2[8] = *(uint32_t *)(arg1 + 0x110);
-  uPtr3 = (uint32_t *)(arg1 + 0x70);
-  uPtr4 = arg2 + 9;
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  out[6] = *(uint32_t *)(vector + 0x108);
+  out[7] = *(uint32_t *)(vector + 0x10c);
+  out[8] = *(uint32_t *)(vector + 0x110);
+  uintPtr3 = (uint32_t *)(vector + 0x70);
+  uintPtr4 = out + 9;
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(vector + 0x9c) <= *(float *)(vector + 0xa0)) {
+    floatValue1 = *(float *)(vector + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(vector + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(vector + 0x98) <= floatValue1) {
+    if (*(float *)(vector + 0x9c) <= *(float *)(vector + 0xa0)) {
+      floatValue1 = *(float *)(vector + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(vector + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(vector + 0x98);
   }
-  fVal5 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  arg2[0x14] = 0;
-  arg2[0x13] = (float)(fVal5 * (long double)fVal1);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(vector + 0x6c));
+  out[0x14] = 0;
+  out[0x13] = (float)(radius * (long double)floatValue1);
+  return 0;
 }

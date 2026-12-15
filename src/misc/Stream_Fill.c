@@ -3,7 +3,7 @@
  *
  * Name      : Stream_Fill
  * Module    : misc
- * Signature : bool Stream_Fill(int32_t *arg1, uint32_t arg2, int32_t arg3)
+ * Signature : bool Stream_Fill(int32_t * buffer, uint32_t offset, int32_t size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "misc.h"
 
-bool Stream_Fill(int32_t *arg1, uint32_t arg2, int32_t arg3)
+bool Stream_Fill(int32_t * buffer, uint32_t offset, int32_t size)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  bool bVal4;
-  uint32_t * uPtr5;
-  uint32_t uVal6;
+  int32_t intValue2;
+  int32_t intValue3;
+  bool byteValue4;
+  uint32_t * uintPtr5;
+  uint32_t uintValue6;
 
-  iVal2 = arg3;
-  ptrVal1 = arg1;
-  uVal6 = 0;
-  uPtr5 = &arg3;
-  iVal3 = (**(CodePointer **)(*arg1 + 0x2c))(arg1,arg2,arg3,&arg1,uPtr5,0,0,0);
-  if (iVal3 != 0) {
+  intValue2 = size;
+  ptrVal1 = buffer;
+  uintValue6 = 0;
+  uintPtr5 = &size;
+  intValue3 = (**(CodePointer **)(*buffer + 0x2c))(buffer,offset,size,&buffer,uintPtr5,0,0,0);
+  if (intValue3 != 0) {
     return false;
   }
-  bVal4 = (uint32_t)(globalData_005ca1a0 + iVal2) <= globalData_005ca19c;
-  if (bVal4) {
-    File_Read(globalData_005ca194,uPtr5,iVal2);
-    globalData_005ca1a0 = globalData_005ca1a0 + iVal2;
+  byteValue4 = (uint32_t)(globalData_005ca1a0 + intValue2) <= globalData_005ca19c;
+  if (byteValue4) {
+    File_Read(globalData_005ca194,uintPtr5,intValue2);
+    globalData_005ca1a0 = globalData_005ca1a0 + intValue2;
   }
   else {
-    iVal3 = globalData_005ca19c - globalData_005ca1a0;
-    File_Read(globalData_005ca194,uPtr5,iVal3);
+    intValue3 = globalData_005ca19c - globalData_005ca1a0;
+    File_Read(globalData_005ca194,uintPtr5,intValue3);
     File_Seek(globalData_005ca194,0x2c,0);
-    File_Read(globalData_005ca194,iVal3 + (int32_t)uPtr5,iVal2 - iVal3);
-    globalData_005ca1a0 = iVal2 - iVal3;
+    File_Read(globalData_005ca194,intValue3 + (int32_t)uintPtr5,intValue2 - intValue3);
+    globalData_005ca1a0 = intValue2 - intValue3;
   }
-  (**(CodePointer **)(*ptrVal1 + 0x4c))(ptrVal1,uPtr5,uVal6,0,0);
-  return !bVal4;
+  (**(CodePointer **)(*ptrVal1 + 0x4c))(ptrVal1,uintPtr5,uintValue6,0,0);
+  return !byteValue4;
 }

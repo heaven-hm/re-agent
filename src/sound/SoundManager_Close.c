@@ -19,5 +19,5 @@ uint32_t SoundManager_Close(void)
 {
   TaskType_Free(globalData_0054ee3c);
   QTaskList_Free(globalData_00a83780);
-  return;
+  return 0;
 }

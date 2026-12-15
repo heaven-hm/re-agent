@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_MapMarkerHandler
  * Module    : human
- * Signature : uint32_t HumanPlayer_MapMarkerHandler(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_MapMarkerHandler(int32_t human, int32_t quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_MapMarkerHandler(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_MapMarkerHandler(int32_t human, int32_t quat)
 {
-  *(int32_t *)(arg2 + 0xc) = arg1 + 0x20;
-  *(int32_t *)(arg2 + 0x10) = arg1 + 0x78;
-  *(uint32_t *)(arg2 + 0x14) = *(uint32_t *)(arg1 + 0xa0);
-  *(uint32_t *)(arg2 + 0x1c) = 2;
-  *(uint32_t *)(arg2 + 0x20) = 3;
-  ComputerObject_DrawMarker(arg2);
-  return;
+  *((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) = human + 0x20;
+  *((int32_t *)igi_ptr((uintptr_t)((quat + 0x10)))) = human + 0x78;
+  *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x14)))) = *((uint32_t *)igi_ptr((uintptr_t)((human + 0xa0))));
+  *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x1c)))) = 2;
+  *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x20)))) = 3;
+  ComputerObject_DrawMarker(quat);
+  return 0;
 }

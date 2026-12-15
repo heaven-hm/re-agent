@@ -3,7 +3,7 @@
  *
  * Name      : VarString_Init
  * Module    : varstring
- * Signature : uint32_t VarString_Init(uint32_t *arg1)
+ * Signature : uint32_t VarString_Init(uint32_t * vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "varstring.h"
 
-uint32_t VarString_Init(uint32_t *arg1)
+uint32_t VarString_Init(uint32_t * vector)
 {
-  *arg1 = 0;
-  arg1[1] = 0;
-  arg1[2] = 0;
-  arg1[0x13] = 0;
-  return;
+  *vector = 0;
+  vector[1] = 0;
+  vector[2] = 0;
+  vector[0x13] = 0;
+  return 0;
 }

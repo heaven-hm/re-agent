@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_ReadNode
  * Module    : ai
- * Signature : uint32_t AIGraph_ReadNode(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t AIGraph_ReadNode(uint32_t task, int32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_ReadNode(uint32_t arg1, int32_t arg2)
+uint32_t AIGraph_ReadNode(uint32_t task, int32_t arg)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t stackI_8;
-  uint8_t stackArr_4 [4];
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t stackInt_8;
+  uint8_t stackBytes_4 [4];
 
-  iVal1 = arg2;
-  GraphStream_ReadInt(*(uint32_t *)(arg2 + 4),&arg2);
-  iVal2 = 0;
-  if (0 < arg2) {
+  intValue1 = arg;
+  GraphStream_ReadInt(*(uint32_t *)(arg + 4),&arg);
+  intValue2 = 0;
+  if (0 < arg) {
     do {
-      GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),stackArr_4);
-      GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),stackArr_4);
-      iVal2 = iVal2 + 1;
-    } while (iVal2 < arg2);
+      GraphStream_ReadInt(*(uint32_t *)(intValue1 + 4),stackBytes_4);
+      GraphStream_ReadInt(*(uint32_t *)(intValue1 + 4),stackBytes_4);
+      intValue2 = intValue2 + 1;
+    } while (intValue2 < arg);
   }
-  GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),&stackI_8);
-  iVal2 = 0;
-  if (0 < stackI_8) {
+  GraphStream_ReadInt(*(uint32_t *)(intValue1 + 4),&stackInt_8);
+  intValue2 = 0;
+  if (0 < stackInt_8) {
     do {
-      GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),stackArr_4);
-      GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),stackArr_4);
-      iVal2 = iVal2 + 1;
-    } while (iVal2 < stackI_8);
+      GraphStream_ReadInt(*(uint32_t *)(intValue1 + 4),stackBytes_4);
+      GraphStream_ReadInt(*(uint32_t *)(intValue1 + 4),stackBytes_4);
+      intValue2 = intValue2 + 1;
+    } while (intValue2 < stackInt_8);
   }
-  return;
+  return 0;
 }

@@ -21,5 +21,5 @@ uint32_t Vehicle_Close(void)
   AreaActivate_RemoveCriteria(globalData_00a76c48);
   TaskEvent_Free(globalData_0054e202);
   TaskEvent_Free(globalData_0054e203);
-  return;
+  return 0;
 }

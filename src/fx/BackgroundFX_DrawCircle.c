@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawCircle
  * Module    : fx
- * Signature : uint32_t BackgroundFX_DrawCircle(float *arg1, float *arg2)
+ * Signature : uint32_t BackgroundFX_DrawCircle(float * count, float * task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,86 +15,86 @@
  */
 #include "fx.h"
 
-uint32_t BackgroundFX_DrawCircle(float *arg1, float *arg2)
+uint32_t BackgroundFX_DrawCircle(float * count, float * task)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  float fVal11;
-  uint32_t * uPtr12;
-  int32_t iVal13;
-  int32_t iVal14;
-  uint32_t * uPtr15;
-  long double fVal16;
-  long double fVal17;
-  int32_t local_5e8;
-  uint32_t local_5d8;
-  uint32_t local_5d4;
-  uint32_t local_5d0;
-  int32_t local_5cc;
-  uint32_t * local_5c8;
-  uint32_t local_5c4 [7];
-  uint32_t local_5a8 [362];
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  float floatValue11;
+  uint32_t * uintPtr12;
+  int32_t intValue13;
+  int32_t intValue14;
+  uint32_t * uintPtr15;
+  long double floatValue16;
+  long double floatValue17;
+  int32_t localVar_5e8;
+  uint32_t localVar_5d8;
+  uint32_t localVar_5d4;
+  uint32_t localVar_5d0;
+  int32_t localVar_5cc;
+  uint32_t * localVar_5c8;
+  uint32_t localVar_5c4 [7];
+  uint32_t localVar_5a8 [362];
 
-  fVal16 = (long double)0.0;
-  fVal1 = arg1[1];
-  fVal2 = arg2[2];
-  fVal3 = *arg1;
-  fVal4 = *arg2;
-  fVal5 = arg2[4];
-  fVal6 = arg1[1];
-  fVal7 = arg2[3];
-  fVal8 = arg2[1];
-  fVal9 = *arg1;
-  fVal10 = arg2[5];
-  fVal11 = arg1[2] * arg2[6];
-  local_5e8 = (int32_t)(int64_t)ROUND(fVal11 * 0.31415927);
-  if (0x27 < local_5e8) {
-    local_5e8 = 0x28;
+  floatValue16 = (long double)0.0;
+  floatValue1 = count[1];
+  floatValue2 = task[2];
+  floatValue3 = *count;
+  floatValue4 = *task;
+  floatValue5 = task[4];
+  floatValue6 = count[1];
+  floatValue7 = task[3];
+  floatValue8 = task[1];
+  floatValue9 = *count;
+  floatValue10 = task[5];
+  floatValue11 = count[2] * task[6];
+  localVar_5e8 = (int32_t)(int64_t)ROUND(floatValue11 * 0.31415927);
+  if (0x27 < localVar_5e8) {
+    localVar_5e8 = 0x28;
   }
-  iVal14 = 0;
-  if (0 < local_5e8) {
-    uPtr12 = local_5a8;
-    iVal13 = local_5e8;
+  intValue14 = 0;
+  if (0 < localVar_5e8) {
+    uintPtr12 = localVar_5a8;
+    intValue13 = localVar_5e8;
     do {
-      fVal17 = (long double)fcos(fVal16);
-      uPtr12[-1] = 0;
-      *uPtr12 = 0x3f800000;
-      uPtr12[1] = 0;
-      uPtr12[-2] = 0x3d99999a;
-      uPtr12[-4] = 0;
-      uPtr12[-3] = 0;
-      uPtr12[-5] = 0x3f800000;
-      iVal13 = iVal13 + -1;
-      uPtr12[-7] = (float)(fVal17 * (long double)fVal11 +
-                           (long double)(fVal3 * fVal4 + fVal1 * fVal2 + fVal5));
-      fVal17 = (long double)fsin(fVal16);
-      uPtr12[-6] = (float)(fVal17 * (long double)fVal11 +
-                           (long double)(fVal8 * fVal9 + fVal6 * fVal7 + fVal10));
-      fVal16 = (long double)6.2831855 / (long double)local_5e8 + fVal16;
-      uPtr12 = uPtr12 + 9;
-      iVal14 = local_5e8;
-    } while (iVal13 != 0);
+      floatValue17 = (long double)fcos(floatValue16);
+      uintPtr12[-1] = 0;
+      *uintPtr12 = 0x3f800000;
+      uintPtr12[1] = 0;
+      uintPtr12[-2] = 0x3d99999a;
+      uintPtr12[-4] = 0;
+      uintPtr12[-3] = 0;
+      uintPtr12[-5] = 0x3f800000;
+      intValue13 = intValue13 + -1;
+      uintPtr12[-7] = (float)(floatValue17 * (long double)floatValue11 +
+                           (long double)(floatValue3 * floatValue4 + floatValue1 * floatValue2 + floatValue5));
+      floatValue17 = (long double)fsin(floatValue16);
+      uintPtr12[-6] = (float)(floatValue17 * (long double)floatValue11 +
+                           (long double)(floatValue8 * floatValue9 + floatValue6 * floatValue7 + floatValue10));
+      floatValue16 = (long double)6.2831855 / (long double)localVar_5e8 + floatValue16;
+      uintPtr12 = uintPtr12 + 9;
+      intValue14 = localVar_5e8;
+    } while (intValue13 != 0);
   }
-  local_5d0 = 0;
-  uPtr12 = local_5c4;
-  uPtr15 = local_5c4 + iVal14 * 9;
-  for (iVal13 = 9; iVal13 != 0; iVal13 = iVal13 + -1) {
-    *uPtr15 = *uPtr12;
-    uPtr12 = uPtr12 + 1;
-    uPtr15 = uPtr15 + 1;
+  localVar_5d0 = 0;
+  uintPtr12 = localVar_5c4;
+  uintPtr15 = localVar_5c4 + intValue14 * 9;
+  for (intValue13 = 9; intValue13 != 0; intValue13 = intValue13 + -1) {
+    *uintPtr15 = *uintPtr12;
+    uintPtr12 = uintPtr12 + 1;
+    uintPtr15 = uintPtr15 + 1;
   }
-  local_5cc = local_5e8 + 1;
-  local_5c8 = local_5c4;
-  local_5d4 = 0x80000;
-  local_5d8 = 1;
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5d8);
-  return;
+  localVar_5cc = localVar_5e8 + 1;
+  localVar_5c8 = localVar_5c4;
+  localVar_5d4 = 0x80000;
+  localVar_5d8 = 1;
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_5d8);
+  return 0;
 }

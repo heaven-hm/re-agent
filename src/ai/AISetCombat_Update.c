@@ -3,7 +3,7 @@
  *
  * Name      : AISetCombat_Update
  * Module    : ai
- * Signature : uint32_t AISetCombat_Update(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t AISetCombat_Update(int32_t aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "ai.h"
 
-uint32_t AISetCombat_Update(int32_t arg1, int32_t arg2)
+uint32_t AISetCombat_Update(int32_t aiState, int32_t valueA)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t stackU_1c;
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  uint32_t stackU_10;
-  int32_t stackI_c;
-  int32_t stackI_8;
-  int32_t stackI_4;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint32_t stackUint_1c;
+  uint32_t team;
+  uint32_t stackUint_14;
+  uint32_t stackUint_10;
+  int32_t stackInt_c;
+  int32_t stackInt_8;
+  int32_t stackInt_4;
 
-  iVal1 = *(int32_t *)(arg2 + 0x28);
-  uVal2 = *(uint32_t *)(arg1 + 0x14);
-  Debug_Log(arg1,0xffffffff,string_Set_Combat_00541bac);
-  stackU_1c = 7;
-  stackU_18 = Human_GetTeam(uVal2);
-  stackU_14 = 0;
-  stackU_10 = 0;
-  stackI_4 = 0;
-  stackI_8 = 0;
-  if ((*(int32_t **)(iVal1 + 0x24) != (int32_t *)0x0) && (iVal3 = **(int32_t **)(iVal1 + 0x24), iVal3 != 0)) {
-    stackI_4 = iVal3;
+  intValue1 = *(int32_t *)(valueA + 0x28);
+  uintValue2 = *(uint32_t *)(aiState + 0x14);
+  Debug_Log(aiState,0xffffffff,string_Set_Combat_00541bac);
+  stackUint_1c = 7;
+  team = Human_GetTeam(uintValue2);
+  stackUint_14 = 0;
+  stackUint_10 = 0;
+  stackInt_4 = 0;
+  stackInt_8 = 0;
+  if ((*(int32_t **)(intValue1 + 0x24) != (int32_t *)0x0) && (intValue3 = **(int32_t **)(intValue1 + 0x24), intValue3 != 0)) {
+    stackInt_4 = intValue3;
   }
-  if ((*(int32_t **)(iVal1 + 0x20) != (int32_t *)0x0) && (iVal3 = **(int32_t **)(iVal1 + 0x20), iVal3 != 0)) {
-    stackI_8 = iVal3;
+  if ((*(int32_t **)(intValue1 + 0x20) != (int32_t *)0x0) && (intValue3 = **(int32_t **)(intValue1 + 0x20), intValue3 != 0)) {
+    stackInt_8 = intValue3;
   }
-  stackI_c = iVal1 + 8;
-  HumanAI_Send(arg1,&stackU_1c);
-  HumanAI_EndAction(arg1,arg2);
-  return;
+  stackInt_c = intValue1 + 8;
+  HumanAI_Send(aiState,&stackUint_1c);
+  HumanAI_EndAction(aiState,valueA);
+  return 0;
 }

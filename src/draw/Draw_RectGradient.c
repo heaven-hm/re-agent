@@ -3,7 +3,7 @@
  *
  * Name      : Draw_RectGradient
  * Module    : draw
- * Signature : uint32_t Draw_RectGradient(double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, double arg15, double arg16, uint32_t arg17, uint32_t arg18, uint32_t arg19, uint32_t arg20, uint32_t arg21, uint32_t arg22, uint32_t arg23)
+ * Signature : uint32_t Draw_RectGradient(double coordX, double coordY, double weight, double handle, double row0, double group0, double vecB0, double row1, double group1, double vecB1, double row2, double group2, double vecB2, double row3, double group3, double vecB3, uint32_t argValue0, uint32_t argValue1, uint32_t argValue2, uint32_t argValue3, uint32_t coordZ, uint32_t unk4, uint32_t unk8)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,93 +15,93 @@
  */
 #include "draw.h"
 
-uint32_t Draw_RectGradient(double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, double arg15, double arg16, uint32_t arg17, uint32_t arg18, uint32_t arg19, uint32_t arg20, uint32_t arg21, uint32_t arg22, uint32_t arg23)
+uint32_t Draw_RectGradient(double coordX, double coordY, double weight, double handle, double row0, double group0, double vecB0, double row1, double group1, double vecB1, double row2, double group2, double vecB2, double row3, double group3, double vecB3, uint32_t argValue0, uint32_t argValue1, uint32_t argValue2, uint32_t argValue3, uint32_t coordZ, uint32_t unk4, uint32_t unk8)
 {
-  uint32_t local_a4;
-  uint32_t local_a0;
-  uint32_t local_9c;
-  uint32_t local_98;
-  float * local_94;
-  float local_90;
-  float local_8c;
-  uint32_t local_88;
-  uint32_t local_84;
-  uint32_t local_80;
-  uint32_t local_7c;
-  float local_78;
-  float local_74;
-  float local_70;
-  float local_6c;
-  float local_68;
-  uint32_t local_64;
-  uint32_t local_60;
-  uint32_t local_5c;
-  uint32_t local_58;
-  float local_54;
-  float local_50;
-  float local_4c;
-  float local_48;
-  float local_44;
-  uint32_t local_40;
-  uint32_t local_3c;
-  uint32_t local_38;
-  uint32_t local_34;
-  float local_30;
-  float local_2c;
-  float local_28;
-  float local_24;
-  float local_20;
-  uint32_t local_1c;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  float local_c;
-  float local_8;
-  float local_4;
+  uint32_t localVar_a4;
+  uint32_t localVar_a0;
+  uint32_t localVar_9c;
+  uint32_t localVar_98;
+  float * localVar_94;
+  float localVar_90;
+  float localVar_8c;
+  uint32_t localVar_88;
+  uint32_t localVar_84;
+  uint32_t localVar_80;
+  uint32_t localVar_7c;
+  float localVar_78;
+  float localVar_74;
+  float localVar_70;
+  float localVar_6c;
+  float localVar_68;
+  uint32_t localVar_64;
+  uint32_t localVar_60;
+  uint32_t localVar_5c;
+  uint32_t localVar_58;
+  float localVar_54;
+  float localVar_50;
+  float localVar_4c;
+  float localVar_48;
+  float localVar_44;
+  uint32_t localVar_40;
+  uint32_t localVar_3c;
+  uint32_t localVar_38;
+  uint32_t localVar_34;
+  float localVar_30;
+  float localVar_2c;
+  float localVar_28;
+  float localVar_24;
+  float localVar_20;
+  uint32_t localVar_1c;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  float localVar_c;
+  float localVar_8;
+  float localVar_4;
 
-  local_78 = arg5 * 0.0078125;
-  local_7c = arg17;
-  local_58 = arg18;
-  local_54 = arg8 * 0.0078125;
-  local_10 = arg20;
-  local_34 = arg19;
-  local_40 = arg21;
-  local_30 = arg11 * 0.0078125;
-  local_88 = arg21;
-  local_1c = arg21;
-  local_8c = arg2;
-  local_64 = arg21;
-  local_c = arg14 * 0.0078125;
-  local_68 = arg2;
-  local_94 = &local_90;
-  local_90 = arg1;
-  local_48 = arg1;
-  local_74 = arg6 * 0.0078125;
-  local_84 = 0;
-  local_80 = 0;
-  local_60 = 0x3f800000;
-  local_5c = 0;
-  local_3c = 0;
-  local_38 = 0x3f800000;
-  local_50 = arg9 * 0.0078125;
-  local_18 = 0x3f800000;
-  local_14 = 0x3f800000;
-  local_2c = arg12 * 0.0078125;
-  local_8 = arg15 * 0.0078125;
-  local_70 = arg7 * 0.0078125;
-  local_4c = arg10 * 0.0078125;
-  local_28 = arg13 * 0.0078125;
-  local_4 = arg16 * 0.0078125;
-  local_6c = arg1 + arg3;
-  local_44 = arg2 + arg4;
-  local_a4 = 0;
-  local_a0 = arg22;
+  localVar_78 = row0 * 0.0078125;
+  localVar_7c = argValue0;
+  localVar_58 = argValue1;
+  localVar_54 = row1 * 0.0078125;
+  localVar_10 = argValue3;
+  localVar_34 = argValue2;
+  localVar_40 = coordZ;
+  localVar_30 = row2 * 0.0078125;
+  localVar_88 = coordZ;
+  localVar_1c = coordZ;
+  localVar_8c = coordY;
+  localVar_64 = coordZ;
+  localVar_c = row3 * 0.0078125;
+  localVar_68 = coordY;
+  localVar_94 = &localVar_90;
+  localVar_90 = coordX;
+  localVar_48 = coordX;
+  localVar_74 = group0 * 0.0078125;
+  localVar_84 = 0;
+  localVar_80 = 0;
+  localVar_60 = 0x3f800000;
+  localVar_5c = 0;
+  localVar_3c = 0;
+  localVar_38 = 0x3f800000;
+  localVar_50 = group1 * 0.0078125;
+  localVar_18 = 0x3f800000;
+  localVar_14 = 0x3f800000;
+  localVar_2c = group2 * 0.0078125;
+  localVar_8 = group3 * 0.0078125;
+  localVar_70 = vecB0 * 0.0078125;
+  localVar_4c = vecB1 * 0.0078125;
+  localVar_28 = vecB2 * 0.0078125;
+  localVar_4 = vecB3 * 0.0078125;
+  localVar_6c = coordX + weight;
+  localVar_44 = coordY + handle;
+  localVar_a4 = 0;
+  localVar_a0 = unk4;
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;
-  local_9c = arg23;
-  local_98 = 4;
-  local_24 = local_6c;
-  local_20 = local_44;
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_a4);
-  return;
+  localVar_9c = unk8;
+  localVar_98 = 4;
+  localVar_24 = localVar_6c;
+  localVar_20 = localVar_44;
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_a4);
+  return 0;
 }

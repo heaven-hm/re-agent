@@ -3,7 +3,7 @@
  *
  * Name      : AIKickGrenade_Start
  * Module    : ai
- * Signature : uint32_t AIKickGrenade_Start(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t AIKickGrenade_Start(int32_t aiState, uint32_t * valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "ai.h"
 
-uint32_t AIKickGrenade_Start(int32_t arg1, uint32_t *arg2)
+uint32_t AIKickGrenade_Start(int32_t aiState, uint32_t * valueA)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t uintValue2;
 
-  iVal1 = arg2[10];
-  arg2[6] = AIKickGrenade_Update;
-  arg2[8] = AIKickGrenade_End;
-  AIGraph_FindNearest(&arg2,*(uint32_t *)(arg1 + 0x3b6c),iVal1 + 8);
-  uVal2 = *arg2;
-  *(uint8_t *)(iVal1 + 0x24) = 0;
-  *(uint32_t *)(iVal1 + 0x20) = uVal2;
-  return;
+  intValue1 = valueA[10];
+  valueA[6] = AIKickGrenade_Update;
+  valueA[8] = AIKickGrenade_End;
+  AIGraph_FindNearest(&valueA,*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c)))),intValue1 + 8);
+  uintValue2 = *valueA;
+  *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = uintValue2;
+  return 0;
 }

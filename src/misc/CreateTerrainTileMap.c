@@ -3,7 +3,7 @@
  *
  * Name      : CreateTerrainTileMap
  * Module    : misc
- * Signature : uint32_t CreateTerrainTileMap(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t CreateTerrainTileMap(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-uint32_t CreateTerrainTileMap(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t CreateTerrainTileMap(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t iVal1;
-  uint8_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint8_t ** uPtrPtr5;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t intValue1;
+  uint8_t argInt;
+  int32_t argInt2;
+  int32_t intValue4;
+  uint8_t ** uintPtrPtr5;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal3 = Script_GetArgInt(arg3,0);
-  iVal4 = 0;
+  argInt2 = Script_GetArgInt(args,0);
+  intValue4 = 0;
   do {
-    iVal1 = iVal4 + 1;
-    uVal2 = Script_GetArgInt(arg3,iVal1);
-    (&globalData_00c30080)[iVal4 + iVal3 * 0x40] = uVal2;
-    iVal4 = iVal1;
-  } while (iVal1 < 0x40);
-  stackPtrArr_18[0] = (uint8_t *)0x0;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x0;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr5 = stackPtrArr_18;
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *arg1 = *uPtrPtr5;
-    uPtrPtr5 = uPtrPtr5 + 1;
-    arg1 = arg1 + 1;
+    intValue1 = intValue4 + 1;
+    argInt = Script_GetArgInt(args,intValue1);
+    (&globalData_00c30080)[intValue4 + argInt2 * 0x40] = argInt;
+    intValue4 = intValue1;
+  } while (intValue1 < 0x40);
+  stackPtrArray_18[0] = (uint8_t *)0x0;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x0;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr5 = stackPtrArray_18;
+  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *out = *uintPtrPtr5;
+    uintPtrPtr5 = uintPtrPtr5 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

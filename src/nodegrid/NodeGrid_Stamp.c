@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Stamp
  * Module    : nodegrid
- * Signature : uint32_t NodeGrid_Stamp(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
+ * Signature : uint32_t NodeGrid_Stamp(int32_t group, int32_t coordX, int32_t coordY, int32_t add)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "nodegrid.h"
 
-uint32_t NodeGrid_Stamp(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
+uint32_t NodeGrid_Stamp(int32_t group, int32_t coordX, int32_t coordY, int32_t add)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  int32_t intValue2;
+  int32_t intValue3;
   int32_t * ptrVal4;
 
   ptrVal4 = &globalData_0053caa0;
   do {
-    iVal2 = ptrVal4[-2] + arg2;
-    iVal3 = ptrVal4[-1] + arg3;
-    if ((((-1 < iVal2) && (iVal2 < *(int32_t *)(arg1 + 0x14))) && (-1 < iVal3)) &&
-       (iVal3 < *(int32_t *)(arg1 + 0x18))) {
-      ptrVal1 = (int32_t *)(arg1 + 0x20 + (iVal3 + iVal2 * 0x14) * 4);
-      if (arg4 == '\0') {
+    intValue2 = ptrVal4[-2] + coordX;
+    intValue3 = ptrVal4[-1] + coordY;
+    if ((((-1 < intValue2) && (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))))) && (-1 < intValue3)) &&
+       (intValue3 < *((int32_t *)igi_ptr((uintptr_t)((group + 0x18)))))) {
+      ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((group + 0x20 + (intValue3 + intValue2 * 0x14) * 4))));
+      if (add == '\0') {
         *ptrVal1 = *ptrVal1 - *ptrVal4;
       }
       else {
@@ -38,5 +38,5 @@ uint32_t NodeGrid_Stamp(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
     }
     ptrVal4 = ptrVal4 + 3;
   } while ((int32_t)ptrVal4 < 0x53cbcc);
-  return;
+  return 0;
 }

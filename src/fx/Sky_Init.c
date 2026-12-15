@@ -18,5 +18,5 @@
 uint32_t Sky_Init(void)
 {
   _globalData_00a84570 = VirModel_Add(&globalPointer_globalData_0054f72c);
-  return;
+  return 0;
 }

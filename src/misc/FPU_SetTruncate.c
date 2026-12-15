@@ -20,5 +20,5 @@ uint32_t FPU_SetTruncate(void)
   uint16_t inFPUControlWord;
 
   globalData_006e5bc4 = inFPUControlWord | 0xc00;
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_Update
  * Module    : ai
- * Signature : int32_t AICombat_Update(int32_t arg1, int32_t arg2)
+ * Signature : int32_t AICombat_Update(int32_t aiState, int32_t cdDrive)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "ai.h"
 
-int32_t AICombat_Update(int32_t arg1, int32_t arg2)
+int32_t AICombat_Update(int32_t aiState, int32_t cdDrive)
 {
-  int16_t sVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
+  int16_t shortValue1;
+  int32_t intValue2;
+  int32_t dead;
+  uint32_t random;
   int32_t * ptrVal5;
-  uint32_t uVal6;
-  long double fVal7;
+  uint32_t position;
+  long double floatValue7;
 
-  uVal6 = *(uint32_t *)(arg1 + 0x14);
-  *(uint32_t *)(arg1 + 0x3de4) = 0;
-  if (*(int32_t *)(arg1 + 0x3aa8) == 0) {
+  position = *(uint32_t *)(aiState + 0x14);
+  *(uint32_t *)(aiState + 0x3de4) = 0;
+  if (*(int32_t *)(aiState + 0x3aa8) == 0) {
     return 0;
   }
-  iVal2 = HumanAI_CanSeeTarget(arg1);
-  if (iVal2 == 0) {
+  intValue2 = HumanAI_CanSeeTarget(aiState);
+  if (intValue2 == 0) {
     return 0;
   }
-  if (**(int32_t **)(iVal2 + 8) == 0) {
+  if (**(int32_t **)(intValue2 + 8) == 0) {
     return 0;
   }
-  iVal3 = Human_IsDead(**(int32_t **)(iVal2 + 8));
-  if ((char)iVal3 != '\0') {
-    return iVal3;
+  dead = Human_IsDead(**(int32_t **)(intValue2 + 8));
+  if ((char)dead != '\0') {
+    return dead;
   }
-  if (*(char *)(iVal2 + 0x29) == '\0') {
-    if (((((((*(int32_t *)(arg1 + 0x890) != 0) || (*(int32_t *)(arg1 + 0x8a4) != 0)) ||
-           (*(int32_t *)(arg1 + 0x8a8) != 0)) ||
-          ((*(int32_t *)(arg1 + 0x8ac) != 0 || (*(int32_t *)(arg1 + 0x8b0) != 0)))) ||
-         ((*(int32_t *)(arg1 + 0x8b4) != 0 ||
-          ((*(int32_t *)(arg1 + 0x8bc) != 0 || (*(int32_t *)(arg1 + 0x8c4) != 0)))))) ||
-        (*(int32_t *)(arg1 + 0x8cc) != 0)) || (*(int32_t *)(arg1 + 0x8b8) != 0)) {
-      HumanAI_GetTargetPos(*(int32_t *)(arg1 + 0x3aa8) + 0x110,arg1);
+  if (*(char *)(intValue2 + 0x29) == '\0') {
+    if (((((((*(int32_t *)(aiState + 0x890) != 0) || (*(int32_t *)(aiState + 0x8a4) != 0)) ||
+           (*(int32_t *)(aiState + 0x8a8) != 0)) ||
+          ((*(int32_t *)(aiState + 0x8ac) != 0 || (*(int32_t *)(aiState + 0x8b0) != 0)))) ||
+         ((*(int32_t *)(aiState + 0x8b4) != 0 ||
+          ((*(int32_t *)(aiState + 0x8bc) != 0 || (*(int32_t *)(aiState + 0x8c4) != 0)))))) ||
+        (*(int32_t *)(aiState + 0x8cc) != 0)) || (*(int32_t *)(aiState + 0x8b8) != 0)) {
+      HumanAI_GetTargetPos(*(int32_t *)(aiState + 0x3aa8) + 0x110,aiState);
     }
   }
   else {
-    HumanAI_GetTargetPos(*(int32_t *)(arg1 + 0x3aa8) + 0x110,arg1);
-    if ((*(char *)(arg2 + 0x21) == '\0') &&
-       (sVal1 = HumanPlayer_GetType(), *(int16_t *)(**(int32_t **)(iVal2 + 8) + 0x1c) == sVal1)) {
-      if ((globalData_005416cc == -1) || (iVal3 = Flow_GetFrames(), 0x5a < iVal3 - globalData_005416cc))
+    HumanAI_GetTargetPos(*(int32_t *)(aiState + 0x3aa8) + 0x110,aiState);
+    if ((*(char *)(cdDrive + 0x21) == '\0') &&
+       (shortValue1 = HumanPlayer_GetType(), *(int16_t *)(**(int32_t **)(intValue2 + 8) + 0x1c) == shortValue1)) {
+      if ((globalData_005416cc == -1) || (dead = Flow_GetFrames(), 0x5a < dead - globalData_005416cc))
       {
-        uVal4 = Game_GetRandom(6);
-        iVal3 = Random_Int(uVal4);
-        Sound_Play(uVal6,(&globalPointer_string_detected_01_005416d0)[iVal3]);
+        random = Game_GetRandom(6);
+        dead = Random_Int(random);
+        Sound_Play(position,(&globalPointer_string_detected_01_005416d0)[dead]);
         globalData_005416cc = Flow_GetFrames();
       }
-      *(uint8_t *)(arg2 + 0x21) = 1;
+      *(uint8_t *)(cdDrive + 0x21) = 1;
     }
   }
-  ptrVal5 = (int32_t *)HumanMonitor_FindTargetNode(arg1);
+  ptrVal5 = (int32_t *)HumanMonitor_FindTargetNode(aiState);
   if (ptrVal5 == (int32_t *)0x0) {
-    *(uint32_t *)(arg1 + 0x3dec) = 0xffffffff;
+    *(uint32_t *)(aiState + 0x3dec) = 0xffffffff;
   }
   else {
-    iVal3 = *ptrVal5;
-    if (*(int32_t *)(arg1 + 0x3dec) == -1) {
-      *(int32_t *)(arg1 + 0x3dec) = iVal3;
+    dead = *ptrVal5;
+    if (*(int32_t *)(aiState + 0x3dec) == -1) {
+      *(int32_t *)(aiState + 0x3dec) = dead;
     }
-    else if (*(int32_t *)(arg1 + 0x3dec) != iVal3) {
-      *(int32_t *)(arg1 + 0x3dec) = iVal3;
-      *(uint8_t *)(arg1 + 0x3df0) = 1;
+    else if (*(int32_t *)(aiState + 0x3dec) != dead) {
+      *(int32_t *)(aiState + 0x3dec) = dead;
+      *(uint8_t *)(aiState + 0x3df0) = 1;
     }
   }
-  *(int32_t *)(arg1 + 0x3de4) = iVal2;
-  uVal6 = DynCubeObj_GetPosition(uVal6,*(int32_t *)(arg1 + 0x3aa8) + 0x110);
-  fVal7 = (long double)Vec3d_Distance(uVal6);
-  *(double *)(arg2 + 8) = (double)fVal7;
-  if (*(int32_t *)(arg2 + 0x1c) == 0) {
-    AICombat_AlertOthers(arg1);
+  *(int32_t *)(aiState + 0x3de4) = intValue2;
+  position = DynCubeObj_GetPosition(position,*(int32_t *)(aiState + 0x3aa8) + 0x110);
+  floatValue7 = (long double)Vec3d_Distance(position);
+  *(double *)(cdDrive + 8) = (double)floatValue7;
+  if (*(int32_t *)(cdDrive + 0x1c) == 0) {
+    AICombat_AlertOthers(aiState);
   }
-  iVal2 = *(int32_t *)(arg2 + 0x1c) + 1;
-  *(int32_t *)(arg2 + 0x1c) = iVal2 % 0x14;
-  return iVal2 / 0x14;
+  intValue2 = *(int32_t *)(cdDrive + 0x1c) + 1;
+  *(int32_t *)(cdDrive + 0x1c) = intValue2 % 0x14;
+  return intValue2 / 0x14;
 }

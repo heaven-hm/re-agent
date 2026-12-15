@@ -22,5 +22,5 @@ uint32_t IntroScreen_Shutdown(void)
   SoundFree(string_LOCAL_screens_intro_005394b4);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))));
   Alias_Remove(string_INTROSCREEN_005394a4);
-  return;
+  return 0;
 }

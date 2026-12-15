@@ -3,9 +3,9 @@
  *
  * Name      : BoneObj_Build
  * Module    : anim
- * Signature : uint32_t BoneObj_Build(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t BoneObj_Build(uint32_t parent, int32_t index)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,39 +15,39 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_Build(uint32_t arg1, int32_t arg2)
+uint32_t BoneObj_Build(uint32_t parent, int32_t index)
 {
-  float fVal1;
+  float floatValue1;
   int32_t * ptrVal2;
-  float * fPtr3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t local_4;
+  float * floatPtr3;
+  int32_t intValue4;
+  int32_t intValue5;
+  int32_t localVar_4;
 
-  iVal4 = 0;
-  iVal5 = 0;
-  if (0 < *globalData_00a54638) {
-    local_4 = 0;
+  intValue4 = 0;
+  intValue5 = 0;
+  if (0 < (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a54638))) {
+    localVar_4 = 0;
     ptrVal2 = globalData_00a54638;
     do {
-      if (*(int32_t *)(ptrVal2[1] + iVal5 * 4) == arg2) {
-        ptrVal2 = (int32_t *)(iVal4 + globalData_00a5467c);
-        Bone_Init(ptrVal2,arg1);
-        *ptrVal2 = iVal5;
-        fPtr3 = (float *)(globalData_00a54638[2] + local_4);
-        ptrVal2[2] = (int32_t)*fPtr3;
-        ptrVal2[3] = (int32_t)fPtr3[1];
-        ptrVal2[4] = (int32_t)fPtr3[2];
-        fVal1 = (float)ptrVal2[2];
+      if (*(int32_t *)(ptrVal2[1] + intValue5 * 4) == index) {
+        ptrVal2 = (int32_t *)(intValue4 + globalData_00a5467c);
+        Bone_Init(ptrVal2,parent);
+        *ptrVal2 = intValue5;
+        floatPtr3 = (float *)(((uint32_t *)igi_ptr((uintptr_t)globalData_00a54638))[2] + localVar_4);
+        ptrVal2[2] = (int32_t)*floatPtr3;
+        ptrVal2[3] = (int32_t)floatPtr3[1];
+        ptrVal2[4] = (int32_t)floatPtr3[2];
+        floatValue1 = (float)ptrVal2[2];
         ptrVal2[5] = (int32_t)SQRT((float)ptrVal2[4] * (float)ptrVal2[4] +
-                              (float)ptrVal2[3] * (float)ptrVal2[3] + fVal1 * fVal1);
-        ((uint32_t (*)())BoneObj_Build)(ptrVal2,iVal5);
+                              (float)ptrVal2[3] * (float)ptrVal2[3] + floatValue1 * floatValue1);
+        ((uint32_t (*)())BoneObj_Build)(ptrVal2,intValue5);
         ptrVal2 = globalData_00a54638;
       }
-      iVal5 = iVal5 + 1;
-      iVal4 = iVal4 + 0x84;
-      local_4 = local_4 + 0xc;
-    } while (iVal5 < *ptrVal2);
+      intValue5 = intValue5 + 1;
+      intValue4 = intValue4 + 0x84;
+      localVar_4 = localVar_4 + 0xc;
+    } while (intValue5 < *ptrVal2);
   }
-  return;
+  return 0;
 }

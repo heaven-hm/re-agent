@@ -17,13 +17,13 @@
 
 uint32_t TerraDraw_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
 
-  uVal1 = Task_GetRootType(0,0);
-  globalData_0054d9a0 = TaskType_New(string_TerraDrawTask_0054d9a4,0x24,uVal1);
-  uVal1 = Screen_GetDrawEvent(TerraDraw_Draw);
-  QTask_TriggerEvent(globalData_0054d9a0,uVal1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d9a0) & 0xFFFFULL))),2,Task_Nothing);
-  return;
+  rootType = Task_GetRootType(0,0);
+  globalData_0054d9a0 = TaskType_New(string_TerraDrawTask_0054d9a4,0x24,rootType);
+  rootType = Screen_GetDrawEvent(TerraDraw_Draw);
+  TaskType_SetHandler2(globalData_0054d9a0,rootType);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d9a0) & 0xFFFFULL))),2,Task_Nothing);
+  return 0;
 }

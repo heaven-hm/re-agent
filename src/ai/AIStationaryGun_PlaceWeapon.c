@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_PlaceWeapon
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_PlaceWeapon(int32_t arg1)
+ * Signature : uint32_t AIStationaryGun_PlaceWeapon(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,114 +15,114 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_PlaceWeapon(int32_t arg1)
+uint32_t AIStationaryGun_PlaceWeapon(int32_t group)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  double * dPtr4;
-  float * fPtr5;
-  uint32_t * uPtr6;
-  float * fPtr7;
-  float local_94;
-  float local_90;
-  float local_8c;
-  float local_88;
-  float local_84;
-  float local_80;
-  float local_7c;
-  float local_78;
-  float local_74;
-  int32_t local_70;
-  float local_6c [4];
-  float local_5c;
-  float local_58;
-  float local_54;
-  float local_50;
-  float local_4c;
-  int32_t local_48;
-  float local_44 [4];
-  float local_34;
-  float local_30;
-  float local_2c;
-  float local_28;
-  float local_24;
-  int32_t local_20;
-  float local_1c;
-  double local_18;
-  double local_10;
-  double local_8;
+  float floatValue1;
+  uint32_t get;
+  int32_t intValue3;
+  double * doublePtr4;
+  float * floatPtr5;
+  uint32_t * uintPtr6;
+  float * floatPtr7;
+  float localVar_94;
+  float localVar_90;
+  float localVar_8c;
+  float localVar_88;
+  float localVar_84;
+  float localVar_80;
+  float localVar_7c;
+  float localVar_78;
+  float localVar_74;
+  int32_t localVar_70;
+  float localVar_6c [4];
+  float localVar_5c;
+  float localVar_58;
+  float localVar_54;
+  float localVar_50;
+  float localVar_4c;
+  int32_t localVar_48;
+  float localVar_44 [4];
+  float localVar_34;
+  float localVar_30;
+  float localVar_2c;
+  float localVar_28;
+  float localVar_24;
+  int32_t localVar_20;
+  float localVar_1c;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  uVal2 = WeaponSlots_Get(arg1 + 0x1c4,0);
-  Model_GetPoint(&local_18,arg1,1);
-  local_18 = local_18 + *(double *)(arg1 + 0x20);
-  local_10 = local_10 + *(double *)(arg1 + 0x28);
-  local_8 = local_8 + *(double *)(arg1 + 0x30);
+  get = WeaponSlots_Get(group + 0x1c4,0);
+  Model_GetPoint(&localVar_18,group,1);
+  localVar_18 = localVar_18 + *(double *)(group + 0x20);
+  localVar_10 = localVar_10 + *(double *)(group + 0x28);
+  localVar_8 = localVar_8 + *(double *)(group + 0x30);
   Matrix_SetEuler
-            (&local_94,*(uint32_t *)(arg1 + 0x1bc),0,*(uint32_t *)(arg1 + 0x1c0));
-  iVal3 = *(int32_t *)(arg1 + 0x130);
-  local_44[0] = local_94 * *(float *)(iVal3 + 0x70) +
-                local_7c * *(float *)(iVal3 + 0x78) + local_88 * *(float *)(iVal3 + 0x74);
-  local_44[1] = local_90 * *(float *)(iVal3 + 0x70) +
-                local_78 * *(float *)(iVal3 + 0x78) + local_84 * *(float *)(iVal3 + 0x74);
-  local_44[2] = local_8c * *(float *)(iVal3 + 0x70) +
-                local_74 * *(float *)(iVal3 + 0x78) + local_80 * *(float *)(iVal3 + 0x74);
-  local_44[3] = local_88 * *(float *)(iVal3 + 0x80) +
-                local_94 * *(float *)(iVal3 + 0x7c) + local_7c * *(float *)(iVal3 + 0x84);
-  local_34 = local_84 * *(float *)(iVal3 + 0x80) +
-             local_90 * *(float *)(iVal3 + 0x7c) + local_78 * *(float *)(iVal3 + 0x84);
-  local_30 = local_80 * *(float *)(iVal3 + 0x80) +
-             local_8c * *(float *)(iVal3 + 0x7c) + local_74 * *(float *)(iVal3 + 0x84);
-  local_2c = local_94 * *(float *)(iVal3 + 0x88) +
-             local_7c * *(float *)(iVal3 + 0x90) + local_88 * *(float *)(iVal3 + 0x8c);
-  local_28 = local_90 * *(float *)(iVal3 + 0x88) +
-             local_78 * *(float *)(iVal3 + 0x90) + local_84 * *(float *)(iVal3 + 0x8c);
-  local_20 = *(int32_t *)(iVal3 + 0x94) + 1 + local_70;
-  local_24 = local_8c * *(float *)(iVal3 + 0x88) +
-             local_74 * *(float *)(iVal3 + 0x90) + local_80 * *(float *)(iVal3 + 0x8c);
-  fVal1 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4));
-  fPtr5 = local_44;
-  fPtr7 = local_6c;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *fPtr7 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr7 = fPtr7 + 1;
+            (&localVar_94,*(uint32_t *)(group + 0x1bc),0,*(uint32_t *)(group + 0x1c0));
+  intValue3 = *(int32_t *)(group + 0x130);
+  localVar_44[0] = localVar_94 * *(float *)(intValue3 + 0x70) +
+                localVar_7c * *(float *)(intValue3 + 0x78) + localVar_88 * *(float *)(intValue3 + 0x74);
+  localVar_44[1] = localVar_90 * *(float *)(intValue3 + 0x70) +
+                localVar_78 * *(float *)(intValue3 + 0x78) + localVar_84 * *(float *)(intValue3 + 0x74);
+  localVar_44[2] = localVar_8c * *(float *)(intValue3 + 0x70) +
+                localVar_74 * *(float *)(intValue3 + 0x78) + localVar_80 * *(float *)(intValue3 + 0x74);
+  localVar_44[3] = localVar_88 * *(float *)(intValue3 + 0x80) +
+                localVar_94 * *(float *)(intValue3 + 0x7c) + localVar_7c * *(float *)(intValue3 + 0x84);
+  localVar_34 = localVar_84 * *(float *)(intValue3 + 0x80) +
+             localVar_90 * *(float *)(intValue3 + 0x7c) + localVar_78 * *(float *)(intValue3 + 0x84);
+  localVar_30 = localVar_80 * *(float *)(intValue3 + 0x80) +
+             localVar_8c * *(float *)(intValue3 + 0x7c) + localVar_74 * *(float *)(intValue3 + 0x84);
+  localVar_2c = localVar_94 * *(float *)(intValue3 + 0x88) +
+             localVar_7c * *(float *)(intValue3 + 0x90) + localVar_88 * *(float *)(intValue3 + 0x8c);
+  localVar_28 = localVar_90 * *(float *)(intValue3 + 0x88) +
+             localVar_78 * *(float *)(intValue3 + 0x90) + localVar_84 * *(float *)(intValue3 + 0x8c);
+  localVar_20 = *(int32_t *)(intValue3 + 0x94) + 1 + localVar_70;
+  localVar_24 = localVar_8c * *(float *)(intValue3 + 0x88) +
+             localVar_74 * *(float *)(intValue3 + 0x90) + localVar_80 * *(float *)(intValue3 + 0x8c);
+  floatValue1 = *(float *)(uintptr_t)(int64_t)((group + 0x1e4));
+  floatPtr5 = localVar_44;
+  floatPtr7 = localVar_6c;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *floatPtr7 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr7 = floatPtr7 + 1;
   }
-  local_1c = fVal1;
-  if (fVal1 != 0.0) {
-    Matrix_SetRotY(&local_94,fVal1);
-    local_44[0] = local_6c[0] * local_94 + local_6c[1] * local_88 + local_6c[2] * local_7c;
-    local_44[1] = local_6c[0] * local_90 + local_6c[1] * local_84 + local_6c[2] * local_78;
-    local_44[2] = local_6c[0] * local_8c + local_6c[1] * local_80 + local_6c[2] * local_74;
-    local_44[3] = local_6c[3] * local_94 + local_5c * local_88 + local_58 * local_7c;
-    local_34 = local_6c[3] * local_90 + local_5c * local_84 + local_58 * local_78;
-    local_30 = local_6c[3] * local_8c + local_5c * local_80 + local_58 * local_74;
-    local_2c = local_54 * local_94 + local_50 * local_88 + local_4c * local_7c;
-    local_20 = local_48 + 1 + local_70;
-    local_28 = local_54 * local_90 + local_50 * local_84 + local_4c * local_78;
-    local_24 = local_54 * local_8c + local_50 * local_80 + local_4c * local_74;
-    fPtr5 = local_44;
-    fPtr7 = local_6c;
-    for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *fPtr7 = *fPtr5;
-      fPtr5 = fPtr5 + 1;
-      fPtr7 = fPtr7 + 1;
+  localVar_1c = floatValue1;
+  if (floatValue1 != 0.0) {
+    Matrix_SetRotY(&localVar_94,floatValue1);
+    localVar_44[0] = localVar_6c[0] * localVar_94 + localVar_6c[1] * localVar_88 + localVar_6c[2] * localVar_7c;
+    localVar_44[1] = localVar_6c[0] * localVar_90 + localVar_6c[1] * localVar_84 + localVar_6c[2] * localVar_78;
+    localVar_44[2] = localVar_6c[0] * localVar_8c + localVar_6c[1] * localVar_80 + localVar_6c[2] * localVar_74;
+    localVar_44[3] = localVar_6c[3] * localVar_94 + localVar_5c * localVar_88 + localVar_58 * localVar_7c;
+    localVar_34 = localVar_6c[3] * localVar_90 + localVar_5c * localVar_84 + localVar_58 * localVar_78;
+    localVar_30 = localVar_6c[3] * localVar_8c + localVar_5c * localVar_80 + localVar_58 * localVar_74;
+    localVar_2c = localVar_54 * localVar_94 + localVar_50 * localVar_88 + localVar_4c * localVar_7c;
+    localVar_20 = localVar_48 + 1 + localVar_70;
+    localVar_28 = localVar_54 * localVar_90 + localVar_50 * localVar_84 + localVar_4c * localVar_78;
+    localVar_24 = localVar_54 * localVar_8c + localVar_50 * localVar_80 + localVar_4c * localVar_74;
+    floatPtr5 = localVar_44;
+    floatPtr7 = localVar_6c;
+    for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+      *floatPtr7 = *floatPtr5;
+      floatPtr5 = floatPtr5 + 1;
+      floatPtr7 = floatPtr7 + 1;
     }
   }
-  Weapon_Move(uVal2,&local_18,local_6c);
-  dPtr4 = &local_18;
-  uPtr6 = (uint32_t *)(arg1 + 0x178);
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr6 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
-    uPtr6 = uPtr6 + 1;
+  Weapon_Move(get,&localVar_18,localVar_6c);
+  doublePtr4 = &localVar_18;
+  uintPtr6 = (uint32_t *)(group + 0x178);
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr6 = *(uint32_t *)doublePtr4;
+    doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
+    uintPtr6 = uintPtr6 + 1;
   }
-  fPtr5 = local_6c;
-  fPtr7 = (float *)(arg1 + 400);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *fPtr7 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr7 = fPtr7 + 1;
+  floatPtr5 = localVar_6c;
+  floatPtr7 = (float *)(group + 400);
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *floatPtr7 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr7 = floatPtr7 + 1;
   }
-  return;
+  return 0;
 }

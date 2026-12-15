@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_Free
  * Module    : render
- * Signature : uint32_t Sprite_Free(int32_t *arg1)
+ * Signature : uint32_t Sprite_Free(int32_t * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "render.h"
 
-uint32_t Sprite_Free(int32_t *arg1)
+uint32_t Sprite_Free(int32_t * text)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  if (*arg1 != 0) {
-    Palette_Free(*arg1);
-    Mem_Free(*arg1);
-    *arg1 = 0;
+  if (*text != 0) {
+    Palette_Free(*text);
+    Mem_Free(*text);
+    *text = 0;
   }
-  if (arg1[3] != 0) {
-    Grid_Free(arg1[3]);
+  if (text[3] != 0) {
+    Grid_Free(text[3]);
   }
-  if ((arg1[4] != 0) && (iVal2 = 0, 0 < arg1[4])) {
-    iVal1 = 0;
+  if ((text[4] != 0) && (intValue2 = 0, 0 < text[4])) {
+    intValue1 = 0;
     do {
-      Texture_Free(arg1[1] + iVal1);
-      iVal2 = iVal2 + 1;
-      iVal1 = iVal1 + 0x24;
-    } while (iVal2 < arg1[4]);
+      Texture_Free(text[1] + intValue1);
+      intValue2 = intValue2 + 1;
+      intValue1 = intValue1 + 0x24;
+    } while (intValue2 < text[4]);
   }
-  Mem_Free(arg1[2]);
-  arg1[2] = 0;
-  return;
+  Mem_Free(text[2]);
+  text[2] = 0;
+  return 0;
 }

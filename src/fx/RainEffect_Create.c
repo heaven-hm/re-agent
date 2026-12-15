@@ -3,7 +3,7 @@
  *
  * Name      : RainEffect_Create
  * Module    : fx
- * Signature : uint32_t RainEffect_Create(int32_t arg1)
+ * Signature : uint32_t RainEffect_Create(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t RainEffect_Create(int32_t arg1)
+uint32_t RainEffect_Create(int32_t task)
 {
-  *(uint32_t *)(arg1 + 0x20) = 0;
-  *(uint8_t *)(arg1 + 0x24) = 1;
-  *(uint32_t *)(arg1 + 0x28) = 0x42480000;
-  *(uint32_t *)(arg1 + 0x2c) = 0x41a00000;
-  *(uint32_t *)(arg1 + 0x30) = 0x3ea00000;
-  *(uint32_t *)(arg1 + 0x34) = 0x3ea00000;
-  VarString_Init(arg1 + 0x38);
-  return;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x24)))) = 1;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x28)))) = 0x42480000;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x2c)))) = 0x41a00000;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x30)))) = 0x3ea00000;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x34)))) = 0x3ea00000;
+  VarString_Init(task + 0x38);
+  return 0;
 }

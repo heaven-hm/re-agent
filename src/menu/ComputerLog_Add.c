@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_Add
  * Module    : menu
- * Signature : uint32_t ComputerLog_Add(uint32_t arg1)
+ * Signature : uint32_t ComputerLog_Add(uint32_t line)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "menu.h"
 
-uint32_t ComputerLog_Add(uint32_t arg1)
+uint32_t ComputerLog_Add(uint32_t line)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  iVal1 = globalData_005bdd6c;
+  intValue1 = globalData_005bdd6c;
   if (globalData_005bdd6c < 0x32) {
-    (&globalData_005bdc9c)[globalData_005bdd6c] = arg1;
+    (&globalData_005bdc9c)[globalData_005bdd6c] = line;
     globalData_005bdd6c = globalData_005bdd6c + 1;
-    return;
+    return 0;
   }
-  uPtr2 = &globalData_005bdc9c;
+  uintPtr2 = &globalData_005bdc9c;
   do {
-    *uPtr2 = uPtr2[1];
-    uPtr2 = uPtr2 + 1;
-  } while ((int32_t)uPtr2 < 0x5bdd60);
-  *(uint32_t *)(&globalData_005bdc98 + iVal1 * 2) = arg1;
-  return;
+    *uintPtr2 = uintPtr2[1];
+    uintPtr2 = uintPtr2 + 1;
+  } while ((int32_t)uintPtr2 < 0x5bdd60);
+  *((uint32_t *)igi_ptr((uintptr_t)((&globalData_005bdc98 + intValue1 * 2)))) = line;
+  return 0;
 }

@@ -17,17 +17,17 @@
 
 uint32_t Game_FreeSprites(void)
 {
-  int32_t iVal1;
-  uint8_t * uPtr2;
+  int32_t intValue1;
+  uint8_t * uintPtr2;
 
-  iVal1 = 0;
+  intValue1 = 0;
   if (0 < globalData_0057bab8) {
-    uPtr2 = &globalData_0057b1c0;
+    uintPtr2 = &globalData_0057b1c0;
     do {
-      Sprite_Free(uPtr2);
-      iVal1 = iVal1 + 1;
-      uPtr2 = uPtr2 + 0x30;
-    } while (iVal1 < globalData_0057bab8);
+      Sprite_Free(uintPtr2);
+      intValue1 = intValue1 + 1;
+      uintPtr2 = uintPtr2 + 0x30;
+    } while (intValue1 < globalData_0057bab8);
   }
-  return;
+  return 0;
 }

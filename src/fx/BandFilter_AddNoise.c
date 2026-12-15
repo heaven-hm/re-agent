@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_AddNoise
  * Module    : fx
- * Signature : uint32_t BandFilter_AddNoise(int32_t arg1)
+ * Signature : uint32_t BandFilter_AddNoise(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "fx.h"
 
-uint32_t BandFilter_AddNoise(int32_t arg1)
+uint32_t BandFilter_AddNoise(int32_t task)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  int32_t iVal5;
-  long double fVal6;
-  int32_t local_8;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  int32_t entryOffset;
+  uint32_t * uintPtr4;
+  int32_t intValue5;
+  long double floatValue6;
+  int32_t localVar_8;
 
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x24) * 256.0);
-  iVal5 = local_8;
-  if (0 < local_8) {
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 0x24) * 256.0);
+  intValue5 = localVar_8;
+  if (0 < localVar_8) {
     do {
-      fVal6 = (long double)Random_Float(&globalData_00935bf0);
-      local_8 = (int32_t)(int64_t)ROUND(fVal6 * (long double)-256.0);
-      uPtr4 = &globalData_00935c10 + -local_8;
-      uVal1 = *uPtr4;
-      uVal2 = *uPtr4;
-      *uPtr4 = (int32_t)uVal1 >> 8;
-      *uPtr4 = (int32_t)uVal1 >> 0x10;
-      *uPtr4 = (int32_t)uVal1 >> 0x18;
-      fVal6 = (long double)Random_Float(&globalData_00935bf0);
-      local_8 = (int32_t)(int64_t)ROUND((long double)((int32_t)uVal1 >> 0x10 & 0xff) * fVal6);
-      iVal3 = local_8 * 0x100;
-      local_8 = (int32_t)(int64_t)ROUND((long double)((int32_t)uVal1 >> 8 & 0xff) * fVal6);
-      iVal3 = iVal3 + local_8;
-      local_8 = (int32_t)(int64_t)ROUND((long double)(uVal2 & 0xff) * fVal6);
-      iVal5 = iVal5 + -1;
-      *uPtr4 = (iVal3 * 0x100 + local_8) * 0x100;
-    } while (iVal5 != 0);
+      floatValue6 = (long double)Random_Float(&globalData_00935bf0);
+      localVar_8 = (int32_t)(int64_t)ROUND(floatValue6 * (long double)-256.0);
+      uintPtr4 = &globalData_00935c10 + -localVar_8;
+      uintValue1 = *uintPtr4;
+      uintValue2 = *uintPtr4;
+      *uintPtr4 = (int32_t)uintValue1 >> 8;
+      *uintPtr4 = (int32_t)uintValue1 >> 0x10;
+      *uintPtr4 = (int32_t)uintValue1 >> 0x18;
+      floatValue6 = (long double)Random_Float(&globalData_00935bf0);
+      localVar_8 = (int32_t)(int64_t)ROUND((long double)((int32_t)uintValue1 >> 0x10 & 0xff) * floatValue6);
+      entryOffset = localVar_8 * 0x100;
+      localVar_8 = (int32_t)(int64_t)ROUND((long double)((int32_t)uintValue1 >> 8 & 0xff) * floatValue6);
+      entryOffset = entryOffset + localVar_8;
+      localVar_8 = (int32_t)(int64_t)ROUND((long double)(uintValue2 & 0xff) * floatValue6);
+      intValue5 = intValue5 + -1;
+      *uintPtr4 = (entryOffset * 0x100 + localVar_8) * 0x100;
+    } while (intValue5 != 0);
   }
-  return;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t Timer_Open(void)
 {
   _globalData_005c8e34 = GetTickCount();
-  return;
+  return 0;
 }

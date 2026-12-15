@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_Create
  * Module    : human
- * Signature : uint32_t HumanCamera_Create(int32_t arg1)
+ * Signature : uint32_t HumanCamera_Create(int32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_Create(int32_t arg1)
+uint32_t HumanCamera_Create(int32_t param1)
 {
-  long double fVal1;
+  long double floatValue1;
 
-  fVal1 = (long double)fptan((long double)0.7853981852531433);
-  *(uint32_t *)(arg1 + 0x20) = 0;
-  *(uint32_t *)(arg1 + 0x28) = 0;
-  *(uint32_t *)(arg1 + 0x30) = 0;
-  *(uint32_t *)(arg1 + 0xf0) = 0;
-  *(uint32_t *)(arg1 + 0xf8) = 0;
-  *(uint32_t *)(arg1 + 0x100) = 0;
-  *(uint32_t *)(arg1 + 0x24) = 0;
-  *(uint32_t *)(arg1 + 0x2c) = 0;
-  *(uint32_t *)(arg1 + 0x34) = 0;
-  *(uint32_t *)(arg1 + 0x38) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x3c) = 0;
-  *(uint32_t *)(arg1 + 0x40) = 0;
-  *(uint32_t *)(arg1 + 0x44) = 0;
-  *(uint32_t *)(arg1 + 0x48) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x4c) = 0;
-  *(uint32_t *)(arg1 + 0x50) = 0;
-  *(uint32_t *)(arg1 + 0x54) = 0;
-  *(uint32_t *)(arg1 + 0x58) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x5c) = 0;
-  *(uint32_t *)(arg1 + 0x68) = 0;
-  *(uint32_t *)(arg1 + 0xe8) = 0;
-  *(uint32_t *)(arg1 + 0xf4) = 0;
-  *(uint32_t *)(arg1 + 0xfc) = 0;
-  *(uint32_t *)(arg1 + 0x104) = 0;
-  *(uint32_t *)(arg1 + 0x108) = 0;
-  *(uint32_t *)(arg1 + 0x10c) = 0;
-  *(uint32_t *)(arg1 + 0x110) = 0;
-  *(uint32_t *)(arg1 + 0x114) = 0;
-  *(uint32_t *)(arg1 + 0x118) = 0;
-  *(uint32_t *)(arg1 + 0x11c) = 0;
-  *(uint32_t *)(arg1 + 0x120) = 0;
-  *(uint32_t *)(arg1 + 0x124) = 0;
-  *(float *)(arg1 + 0x60) = (float)fVal1;
-  return;
+  floatValue1 = (long double)fptan((long double)0.7853981852531433);
+  *(uint32_t *)(param1 + 0x20) = 0;
+  *(uint32_t *)(param1 + 0x28) = 0;
+  *(uint32_t *)(param1 + 0x30) = 0;
+  *(uint32_t *)(param1 + 0xf0) = 0;
+  *(uint32_t *)(param1 + 0xf8) = 0;
+  *(uint32_t *)(param1 + 0x100) = 0;
+  *(uint32_t *)(param1 + 0x24) = 0;
+  *(uint32_t *)(param1 + 0x2c) = 0;
+  *(uint32_t *)(param1 + 0x34) = 0;
+  *(uint32_t *)(param1 + 0x38) = 0x3f800000;
+  *(uint32_t *)(param1 + 0x3c) = 0;
+  *(uint32_t *)(param1 + 0x40) = 0;
+  *(uint32_t *)(param1 + 0x44) = 0;
+  *(uint32_t *)(param1 + 0x48) = 0x3f800000;
+  *(uint32_t *)(param1 + 0x4c) = 0;
+  *(uint32_t *)(param1 + 0x50) = 0;
+  *(uint32_t *)(param1 + 0x54) = 0;
+  *(uint32_t *)(param1 + 0x58) = 0x3f800000;
+  *(uint32_t *)(param1 + 0x5c) = 0;
+  *(uint32_t *)(param1 + 0x68) = 0;
+  *(uint32_t *)(param1 + 0xe8) = 0;
+  *(uint32_t *)(param1 + 0xf4) = 0;
+  *(uint32_t *)(param1 + 0xfc) = 0;
+  *(uint32_t *)(param1 + 0x104) = 0;
+  *(uint32_t *)(param1 + 0x108) = 0;
+  *(uint32_t *)(param1 + 0x10c) = 0;
+  *(uint32_t *)(param1 + 0x110) = 0;
+  *(uint32_t *)(param1 + 0x114) = 0;
+  *(uint32_t *)(param1 + 0x118) = 0;
+  *(uint32_t *)(param1 + 0x11c) = 0;
+  *(uint32_t *)(param1 + 0x120) = 0;
+  *(uint32_t *)(param1 + 0x124) = 0;
+  *(float *)(param1 + 0x60) = (float)floatValue1;
+  return 0;
 }

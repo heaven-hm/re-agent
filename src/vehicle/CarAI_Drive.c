@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Drive
  * Module    : vehicle
- * Signature : uint32_t CarAI_Drive(int32_t arg1)
+ * Signature : uint32_t CarAI_Drive(int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,71 +15,71 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_Drive(int32_t arg1)
+uint32_t CarAI_Drive(int32_t aiState)
 {
-  double * dPtr1;
-  int32_t iVal2;
+  double * carPos;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  long double fVal4;
+  long double speed;
   int32_t aiStack_58 [2];
-  float * stackFPtr_50;
-  int32_t stackI_4c;
-  int32_t stackI_48;
-  int32_t stackI_44;
-  double local_30;
-  double local_28;
-  double local_20;
-  double local_18;
-  double local_10;
-  double local_8;
+  float * stackFloatPtr_50;
+  int32_t stackInt_4c;
+  int32_t stackInt_48;
+  int32_t stackInt_44;
+  double localVar_30;
+  double localVar_28;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  stackI_44 = arg1;
-  stackI_48 = 0x426151;
-  fVal4 = (long double)CarAI_GetSpeed();
-  *(float *)(arg1 + 100) = (float)fVal4;
-  stackI_4c = arg1 + 0x60;
-  stackI_48 = arg1;
+  stackInt_44 = aiState;
+  stackInt_48 = 0x426151;
+  speed = (long double)CarAI_GetSpeed();
+  *(float *)(aiState + 100) = (float)speed;
+  stackInt_4c = aiState + 0x60;
+  stackInt_48 = aiState;
   aiStack_58[1] = 0x426162;
-  stackFPtr_50 = (float *)(arg1 + 0x58);
+  stackFloatPtr_50 = (float *)(aiState + 0x58);
   CarAI_GetPedals();
-  aiStack_58[1] = arg1;
+  aiStack_58[1] = aiState;
   aiStack_58[0] = 0x426168;
-  dPtr1 = (double *)CarAI_GetCarPos();
-  aiStack_58[0] = *(int32_t *)(arg1 + 0x68);
-  iVal2 = *(int32_t *)(arg1 + 0x4c);
-  Graph_GetNodePos(&local_30);
-  local_30 = local_30 - *dPtr1;
-  local_28 = local_28 - dPtr1[1];
-  local_20 = local_20 - dPtr1[2];
-  local_18 = (double)*(float *)(iVal2 + 0x70) * local_30 +
-             (double)*(float *)(iVal2 + 0x7c) * local_28 +
-             (double)*(float *)(iVal2 + 0x88) * local_20;
-  local_10 = (double)*(float *)(iVal2 + 0x74) * local_30 +
-             (double)*(float *)(iVal2 + 0x80) * local_28 +
-             (double)*(float *)(iVal2 + 0x8c) * local_20;
-  local_8 = (double)*(float *)(iVal2 + 0x78) * local_30 +
-            (double)*(float *)(iVal2 + 0x84) * local_28 +
-            (double)*(float *)(iVal2 + 0x90) * local_20;
-  dPtr1 = &local_18;
+  carPos = (double *)CarAI_GetCarPos();
+  aiStack_58[0] = *(int32_t *)(aiState + 0x68);
+  intValue2 = *(int32_t *)(aiState + 0x4c);
+  Graph_GetNodePos(&localVar_30);
+  localVar_30 = localVar_30 - *carPos;
+  localVar_28 = localVar_28 - carPos[1];
+  localVar_20 = localVar_20 - carPos[2];
+  localVar_18 = (double)*(float *)(intValue2 + 0x70) * localVar_30 +
+             (double)*(float *)(intValue2 + 0x7c) * localVar_28 +
+             (double)*(float *)(intValue2 + 0x88) * localVar_20;
+  localVar_10 = (double)*(float *)(intValue2 + 0x74) * localVar_30 +
+             (double)*(float *)(intValue2 + 0x80) * localVar_28 +
+             (double)*(float *)(intValue2 + 0x8c) * localVar_20;
+  localVar_8 = (double)*(float *)(intValue2 + 0x78) * localVar_30 +
+            (double)*(float *)(intValue2 + 0x84) * localVar_28 +
+            (double)*(float *)(intValue2 + 0x90) * localVar_20;
+  carPos = &localVar_18;
   ptrVal3 = aiStack_58;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *ptrVal3 = *(uint32_t *)dPtr1;
-    dPtr1 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 4));
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *ptrVal3 = *(uint32_t *)carPos;
+    carPos = (double *)(uintptr_t)(int64_t)(((int32_t)carPos + 4));
     ptrVal3 = ptrVal3 + 1;
   }
-  fVal4 = (long double)Vec3d_YawAngle();
-  if (fVal4 <= (long double)0.17453294) {
-    if (-0.17453294 <= (float)fVal4) {
-      *(float *)(arg1 + 0x5c) = (float)fVal4 * -1.9098593;
+  speed = (long double)Vec3d_YawAngle();
+  if (speed <= (long double)0.17453294) {
+    if (-0.17453294 <= (float)speed) {
+      *(float *)(aiState + 0x5c) = (float)speed * -1.9098593;
     }
     else {
-      *(uint32_t *)(arg1 + 0x5c) = 0x3f800000;
+      *(uint32_t *)(aiState + 0x5c) = 0x3f800000;
     }
   }
   else {
-    *(uint32_t *)(arg1 + 0x5c) = 0xbf800000;
+    *(uint32_t *)(aiState + 0x5c) = 0xbf800000;
   }
-  *(float *)(arg1 + 0x5c) =
-       ((1.0 - *(float *)(arg1 + 0x58)) * 0.95 + 0.05) * *(float *)(arg1 + 0x5c);
-  return;
+  *(float *)(aiState + 0x5c) =
+       ((1.0 - *(float *)(aiState + 0x58)) * 0.95 + 0.05) * *(float *)(aiState + 0x5c);
+  return 0;
 }

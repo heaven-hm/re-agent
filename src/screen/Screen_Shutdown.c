@@ -23,5 +23,5 @@ uint32_t Screen_Shutdown(void)
   globalData_005488c8 = 0xff;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))));
   globalData_00a5ea66 = 0;
-  return;
+  return 0;
 }

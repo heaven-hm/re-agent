@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6B6C
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A6B6C(IGI_FILE *_File)
+ * Signature : uint32_t Unresolved_004A6B6C(IGI_FILE * _File)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A6B6C(IGI_FILE *_File)
+uint32_t Unresolved_004A6B6C(IGI_FILE * _File)
 {
   if (((_File->_flag & 0x83U) != 0) && ((_File->_flag & 8U) != 0)) {
     crt_free(_File->_base);
@@ -24,5 +24,5 @@ uint32_t Unresolved_004A6B6C(IGI_FILE *_File)
     _File->_base = (char *)0x0;
     _File->_cnt = 0;
   }
-  return;
+  return 0;
 }

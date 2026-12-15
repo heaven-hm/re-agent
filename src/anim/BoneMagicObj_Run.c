@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Run
  * Module    : anim
- * Signature : uint32_t BoneMagicObj_Run(int32_t arg1)
+ * Signature : uint32_t BoneMagicObj_Run(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "anim.h"
 
-uint32_t BoneMagicObj_Run(int32_t arg1)
+uint32_t BoneMagicObj_Run(int32_t object)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
-  float stackF_c;
-  float stackF_8;
-  float stackF_4;
+  uint32_t uintValue3;
+  uint32_t * uintPtr4;
+  float stackFloat_c;
+  float stackFloat_8;
+  float stackFloat_4;
 
-  iVal1 = arg1 + 0x68;
-  BoneObj_Update(arg1 + 0x78,iVal1);
-  BoneObj_GetRootMotion(0,&stackF_c,iVal1);
-  *(float *)(arg1 + 0x120) = stackF_c + *(float *)(arg1 + 0x120);
-  *(float *)(arg1 + 0x124) = stackF_8 + *(float *)(arg1 + 0x124);
-  *(float *)(arg1 + 0x128) = stackF_4 + *(float *)(arg1 + 0x128);
-  BoneObj_GetEvents(0,iVal1);
-  uPtr4 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr4 != 0) && (uPtr4 != (uint32_t *)0x0)) {
+  intValue1 = object + 0x68;
+  BoneObj_Update(object + 0x78,intValue1);
+  BoneObj_GetRootMotion(0,&stackFloat_c,intValue1);
+  *(float *)(object + 0x120) = stackFloat_c + *(float *)(object + 0x120);
+  *(float *)(object + 0x124) = stackFloat_8 + *(float *)(object + 0x124);
+  *(float *)(object + 0x128) = stackFloat_4 + *(float *)(object + 0x128);
+  BoneObj_GetEvents(0,intValue1);
+  uintPtr4 = *(uint32_t **)(object + 8);
+  if ((*uintPtr4 != 0) && (uintPtr4 != (uint32_t *)0x0)) {
     do {
-      ptrVal2 = (int32_t *)*uPtr4;
+      ptrVal2 = (int32_t *)*uintPtr4;
       if (ptrVal2 == (int32_t *)0x0) {
-        uVal3 = 0;
+        uintValue3 = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+        uintValue3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr4[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr4[7] * 4))(uPtr4);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr4[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr4[7] * 4))(uintPtr4);
       }
-      uPtr4 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uintPtr4 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uPtr4 != (uint32_t *)0x0);
+    } while (uintPtr4 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

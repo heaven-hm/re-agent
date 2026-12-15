@@ -18,5 +18,5 @@
 uint32_t SkyDome_Init(void)
 {
   Direct3D_AddRestoreCallback(SkyDome_Restore);
-  return;
+  return 0;
 }

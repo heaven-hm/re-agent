@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Changed
  * Module    : menu
- * Signature : uint32_t TypeWriterBox_Changed(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t TypeWriterBox_Changed(int32_t typewriter, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "menu.h"
 
-uint32_t TypeWriterBox_Changed(int32_t arg1, uint32_t arg2)
+uint32_t TypeWriterBox_Changed(int32_t typewriter, uint32_t arg)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
+  int32_t font;
+  uint32_t string;
+  uint32_t changedEvent;
+  uint32_t type;
   int32_t * ptrVal5;
-  char ** cPtrPtr6;
-  int32_t iVal7;
-  int32_t iVal8;
+  char ** charPtrPtr6;
+  int32_t intValue7;
+  int32_t intValue8;
   int32_t * ptrVal9;
   char * apcStack_10 [4];
 
-  iVal7 = 4;
-  iVal8 = *(int32_t *)(arg1 + 0x44);
-  ptrVal9 = (int32_t *)(arg1 + 0x78);
-  *(uint8_t **)(arg1 + 0x58) = &globalData_00539c48;
-  *(uint32_t *)(arg1 + 0x5c) = 0x82;
+  intValue7 = 4;
+  intValue8 = *(int32_t *)(typewriter + 0x44);
+  ptrVal9 = (int32_t *)(typewriter + 0x78);
+  *(uint8_t **)(typewriter + 0x58) = &globalData_00539c48;
+  *(uint32_t *)(typewriter + 0x5c) = 0x82;
   ptrVal5 = ptrVal9;
   do {
     if (*ptrVal5 != 0) {
       Text_Free(*ptrVal5);
     }
     ptrVal5 = ptrVal5 + 1;
-    iVal7 = iVal7 + -1;
-  } while (iVal7 != 0);
-  if (iVal8 != 0) {
+    intValue7 = intValue7 + -1;
+  } while (intValue7 != 0);
+  if (intValue8 != 0) {
     apcStack_10[0] = string_font1_fnt_0053b574;
     apcStack_10[1] = string_font2_fnt_0053b568;
     apcStack_10[2] = string_font3_fnt_0053b55c;
     apcStack_10[3] = string_font4_fnt_0053b550;
-    cPtrPtr6 = apcStack_10;
-    iVal7 = 4;
+    charPtrPtr6 = apcStack_10;
+    intValue7 = 4;
     do {
-      iVal1 = MenuManager_FindFont(iVal8,*cPtrPtr6);
-      if (iVal1 != 0) {
-        iVal1 = Text_New(iVal1,0,0,&globalData_00567c74);
-        *ptrVal9 = iVal1;
-        *(uint32_t *)(iVal1 + 0x20) = 0;
+      font = MenuManager_FindFont(intValue8,*charPtrPtr6);
+      if (font != 0) {
+        font = Text_New(font,0,0,&globalData_00567c74);
+        *ptrVal9 = font;
+        *(uint32_t *)(font + 0x20) = 0;
       }
-      cPtrPtr6 = cPtrPtr6 + 1;
+      charPtrPtr6 = charPtrPtr6 + 1;
       ptrVal9 = ptrVal9 + 1;
-      iVal7 = iVal7 + -1;
-    } while (iVal7 != 0);
-    iVal8 = 0;
-    if (0 < *(int32_t *)(arg1 + 0x5c)) {
-      iVal7 = 0;
+      intValue7 = intValue7 + -1;
+    } while (intValue7 != 0);
+    intValue8 = 0;
+    if (0 < *(int32_t *)(typewriter + 0x5c)) {
+      intValue7 = 0;
       do {
-        iVal1 = iVal7 + *(int32_t *)(arg1 + 0x58);
-        if (*(int32_t *)(iVal1 + 0x18) == 0) {
-          *(uint32_t *)(iVal1 + 0x20) = *(uint32_t *)(iVal1 + 0x1c);
+        font = intValue7 + *(int32_t *)(typewriter + 0x58);
+        if (*(int32_t *)(font + 0x18) == 0) {
+          *(uint32_t *)(font + 0x20) = *(uint32_t *)(font + 0x1c);
         }
         else {
-          uVal2 = MenuManager_GetString(*(uint32_t *)(arg1 + 0x44),*(uint32_t *)(iVal1 + 0x1c));
-          *(uint32_t *)(iVal1 + 0x20) = uVal2;
+          string = MenuManager_GetString(*(uint32_t *)(typewriter + 0x44),*(uint32_t *)(font + 0x1c));
+          *(uint32_t *)(font + 0x20) = string;
         }
-        iVal8 = iVal8 + 1;
-        iVal7 = iVal7 + 0x24;
-      } while (iVal8 < *(int32_t *)(arg1 + 0x5c));
+        intValue8 = intValue8 + 1;
+        intValue7 = intValue7 + 0x24;
+      } while (intValue8 < *(int32_t *)(typewriter + 0x5c));
     }
   }
-  uVal3 = Param_GetChangedEvent();
-  uVal4 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
-  return;
+  changedEvent = Param_GetChangedEvent();
+  type = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(typewriter,arg);
+  return 0;
 }

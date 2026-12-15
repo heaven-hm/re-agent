@@ -18,5 +18,5 @@
 uint32_t Level_FreeModels(void)
 {
   ModelFile_Free(globalData_00a70c94);
-  return;
+  return 0;
 }

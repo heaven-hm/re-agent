@@ -3,9 +3,9 @@
  *
  * Name      : Game_GetPlayer
  * Module    : core
- * Signature : uint32_t Game_GetPlayer(int32_t arg1)
+ * Signature : uint32_t Game_GetPlayer(int32_t index)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
- * Naming    : reference-placeholder-resolution (address-only)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,15 +15,15 @@
  */
 #include "core.h"
 
-uint32_t Game_GetPlayer(int32_t arg1)
+uint32_t Game_GetPlayer(int32_t index)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
+  uint32_t * uintPtr1;
+  uint32_t uintValue2;
 
-  uPtr1 = *(uint32_t **)(globalData_0057babc + 0xc0 + arg1 * 4);
-  uVal2 = 0;
-  if (uPtr1 != (uint32_t *)0x0) {
-    uVal2 = *uPtr1;
+  uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)((globalData_0057babc + 0xc0 + index * 4))));
+  uintValue2 = 0;
+  if (uintPtr1 != (uint32_t *)0x0) {
+    uintValue2 = *uintPtr1;
   }
-  return uVal2;
+  return uintValue2;
 }

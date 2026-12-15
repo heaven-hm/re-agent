@@ -17,20 +17,20 @@
 
 uint32_t StatusMessageScreen_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_StatusMessageScreen_00540b30,0x18440,uVal1);
-  globalData_00540b08 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,StatusMessageScreen_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),1,StatusMessageScreen_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),2,StatusMessageScreen_Delete);
-  uVal1 = Screen_GetDrawEvent(StatusMessageScreen_Draw);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),uVal1);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_StatusMessageScreen_00540b30,0x18440,rootType);
+  globalData_00540b08 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,StatusMessageScreen_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),1,StatusMessageScreen_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),2,StatusMessageScreen_Delete);
+  rootType = Screen_GetDrawEvent(StatusMessageScreen_Draw);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),rootType);
   Script_RegisterFunction(string_StatusMessageScreen_ClearMessage_00540b0c,StatusMessageScreen_ClearMessages,0
                      ,0);
-  return;
+  return 0;
 }

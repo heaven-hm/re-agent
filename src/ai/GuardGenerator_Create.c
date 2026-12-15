@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Create
  * Module    : ai
- * Signature : uint32_t GuardGenerator_Create(int32_t arg1)
+ * Signature : uint32_t GuardGenerator_Create(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "ai.h"
 
-uint32_t GuardGenerator_Create(int32_t arg1)
+uint32_t GuardGenerator_Create(int32_t group)
 {
-  VarString_Init(arg1 + 0x20);
-  *(uint8_t *)(arg1 + 0x70) = 0;
-  *(uint8_t *)(arg1 + 0x71) = 0;
-  *(uint32_t *)(arg1 + 0x74) = 0;
-  *(uint32_t *)(arg1 + 0x78) = 0;
-  *(uint8_t *)(arg1 + 0x72) = 0;
-  *(uint32_t *)(arg1 + 0x7c) = 0;
-  return;
+  VarString_Init(group + 0x20);
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x70)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x71)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x74)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x78)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x72)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x7c)))) = 0;
+  return 0;
 }

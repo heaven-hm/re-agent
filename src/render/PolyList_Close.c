@@ -25,5 +25,5 @@ uint32_t PolyList_Close(void)
   PtrList_Clear(globalData_00bcadc4,globalData_007205a0);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00543c64) & 0xFFFFULL))));
   Primitive_Unregister(globalData_00c311bc);
-  return;
+  return 0;
 }

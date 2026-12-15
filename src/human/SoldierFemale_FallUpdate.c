@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_FallUpdate
  * Module    : human
- * Signature : uint32_t SoldierFemale_FallUpdate(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t SoldierFemale_FallUpdate(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "human.h"
 
-uint32_t SoldierFemale_FallUpdate(int32_t arg1, int32_t arg2)
+uint32_t SoldierFemale_FallUpdate(int32_t stateMachine, int32_t human)
 {
-  uint32_t uVal1;
-  CodePointer * cPtr2;
-  uint32_t uVal3;
-  int32_t iVal4;
+  uint32_t uintValue1;
+  CodePointer * charPtr2;
+  uint32_t dynamic;
+  int32_t intValue4;
 
-  Human_ApplyGravity(arg2);
-  uVal1 = *(uint32_t *)(arg1 + 8);
-  if ((uVal1 & 0x10000) != 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 9;
-    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x24);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
-    return;
+  Human_ApplyGravity(human);
+  uintValue1 = *(uint32_t *)(stateMachine + 8);
+  if ((uintValue1 & 0x10000) != 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 9;
+    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x24);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
+    return 0;
   }
-  if ((uVal1 & 0x20000) != 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 10;
-    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x28);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
-    return;
+  if ((uintValue1 & 0x20000) != 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 10;
+    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x28);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
+    return 0;
   }
-  if ((uVal1 & 4) != 0) {
-    if (*(int32_t *)(arg2 + 0x6ec) != 0) {
-      uVal3 = Level_GetDynamic(*(int32_t *)(arg2 + 0x6ec) + 0x114);
-      iVal4 = Sound_Play(uVal3);
-      if (iVal4 != 0) {
-        Sound_SetPos(iVal4,arg2 + 0x6a8);
+  if ((uintValue1 & 4) != 0) {
+    if (*(int32_t *)(human + 0x6ec) != 0) {
+      dynamic = Level_GetDynamic(*(int32_t *)(human + 0x6ec) + 0x114);
+      intValue4 = Sound_Play(dynamic);
+      if (intValue4 != 0) {
+        Sound_SetPos(intValue4,human + 0x6a8);
       }
     }
-    *(uint32_t *)(arg2 + 0x664) = 0;
-    *(uint32_t *)(arg2 + 0x668) = 0;
-    *(uint32_t *)(arg2 + 0x66c) = 0;
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0;
-    cPtr2 = (CodePointer *)**(uint32_t **)(arg1 + 4);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
+    *(uint32_t *)(human + 0x664) = 0;
+    *(uint32_t *)(human + 0x668) = 0;
+    *(uint32_t *)(human + 0x66c) = 0;
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 0;
+    charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
   }
-  return;
+  return 0;
 }

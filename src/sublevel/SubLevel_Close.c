@@ -19,5 +19,5 @@ uint32_t SubLevel_Close(void)
 {
   TaskType_Free(globalData_005c8a90);
   QTaskList_Free(globalData_005c8a94);
-  return;
+  return 0;
 }

@@ -19,5 +19,5 @@ uint32_t D3DTex_Unregister(void)
 {
   D3DTex_Shutdown();
   Debug_Log();
-  return;
+  return 0;
 }

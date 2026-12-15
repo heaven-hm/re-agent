@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_Render
  * Module    : anim
- * Signature : uint32_t SplineObjSegment_Render(int32_t arg1)
+ * Signature : uint32_t SplineObjSegment_Render(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjSegment_Render(int32_t arg1)
+uint32_t SplineObjSegment_Render(int32_t object)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  int32_t stackI_54;
-  uint32_t stackU_50;
-  uint8_t stackArr_4c [4];
-  uint8_t stackArr_48 [4];
-  uint8_t stackArr_44 [4];
-  uint32_t stackArr_40 [6];
-  uint32_t stackU_28;
-  uint32_t stackU_24;
-  uint32_t stackU_20;
-  uint32_t stackU_1c;
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  uint32_t stackU_10;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  int32_t drawSplineMethod;
+  uint32_t event2;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  int32_t stackInt_54;
+  uint32_t active;
+  uint8_t stackBytes_4c [4];
+  uint8_t stackBytes_48 [4];
+  uint8_t stackBytes_44 [4];
+  uint32_t stackBytes_40 [6];
+  uint32_t stackUint_28;
+  uint32_t stackUint_24;
+  uint32_t stackUint_20;
+  uint32_t stackUint_1c;
+  uint32_t stackUint_18;
+  uint32_t stackUint_14;
+  uint32_t stackUint_10;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  stackI_54 = arg1;
-  stackU_50 = Light_GetActive(stackArr_4c);
-  Haze_GetVisible(stackArr_48,stackArr_44);
-  iVal2 = Mesh3D_GetDrawSplineMethod();
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal2]))(&stackI_54);
-  uPtr4 = (uint32_t *)(arg1 + 0x20);
-  uPtr6 = stackArr_40;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr6 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr6 = uPtr6 + 1;
+  stackInt_54 = object;
+  active = Light_GetActive(stackBytes_4c);
+  Haze_GetVisible(stackBytes_48,stackBytes_44);
+  drawSplineMethod = Mesh3D_GetDrawSplineMethod();
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[drawSplineMethod]))(&stackInt_54);
+  uintPtr4 = (uint32_t *)(object + 0x20);
+  uintPtr6 = stackBytes_40;
+  for (drawSplineMethod = 6; drawSplineMethod != 0; drawSplineMethod = drawSplineMethod + -1) {
+    *uintPtr6 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr5 = *(uint32_t **)(arg1 + 8);
-  stackU_28 = 0x3f800000;
-  stackU_24 = 0;
-  stackU_20 = 0;
-  stackU_1c = 0;
-  stackU_18 = 0x3f800000;
-  stackU_14 = 0;
-  stackU_10 = 0;
-  stackU_c = 0;
-  stackU_8 = 0x3f800000;
-  stackU_4 = 0;
-  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
+  uintPtr5 = *(uint32_t **)(object + 8);
+  stackUint_28 = 0x3f800000;
+  stackUint_24 = 0;
+  stackUint_20 = 0;
+  stackUint_1c = 0;
+  stackUint_18 = 0x3f800000;
+  stackUint_14 = 0;
+  stackUint_10 = 0;
+  stackUint_c = 0;
+  stackUint_8 = 0x3f800000;
+  stackUint_4 = 0;
+  if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr5;
+      ptrVal1 = (int32_t *)*uintPtr5;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal3 = 0;
+        event2 = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        event2 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = event2;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal3 = RigidDynCubeObj_GetEvent2();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]] != (CodePointer *)0x0)
+      event2 = RigidDynCubeObj_GetEvent2();
+      if ((CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])
-                  (uPtr5,stackArr_40);
+        (*(CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]])
+                  (uintPtr5,stackBytes_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr5 != (uint32_t *)0x0);
+      uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

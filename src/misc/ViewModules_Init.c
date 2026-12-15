@@ -36,5 +36,5 @@ uint32_t ViewModules_Init(void)
   SpriteParticleSystem_Init();
   FlashTask_Init();
   CameraFilter_Init();
-  return;
+  return 0;
 }

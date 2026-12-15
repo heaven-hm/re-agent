@@ -17,20 +17,20 @@
 
 uint32_t RainObj_Open(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
   Unresolved_004A54A0();
   globalData_0054e2cc = TaskType_New();
-  QTask_RemoveEventCallback();
-  QTask_TriggerEvent();
-  QTask_TriggerEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
+  TaskType_SetHandler2();
+  TaskType_SetHandler2();
+  TaskType_SetHandler();
   Param_GetChangedEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Param_GetTableEvent();
-  QTask_RemoveEventCallback();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
+  TaskType_SetHandler();
   globalData_00a76ccc = ParamTable_New();
   Param_ObjectPos();
   ParamTable_Add();
@@ -59,11 +59,11 @@ uint32_t RainObj_Open(void)
   Random_Init();
   Timer_GetMs();
   Random_Seed();
-  uPtr2 = &globalData_00a76ca4;
-  for (iVal1 = 8; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_00a76ca4;
+  for (intValue1 = 8; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
   globalData_00a76c9c = 0;
-  return;
+  return 0;
 }

@@ -18,7 +18,7 @@
 uint32_t HumanAI_Shutdown(void)
 {
   uint16_t extraOutVar;
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
   int32_t * ptrVal2;
 
   QTaskList_Free(globalData_0058a9d4);
@@ -32,13 +32,13 @@ uint32_t HumanAI_Shutdown(void)
   if (globalData_0053c924 != -1) {
     TaskEvent_Free(globalData_0053c924);
   }
-  uPtr1 = &globalData_0057d844;
+  uintPtr1 = &globalData_0057d844;
   do {
-    if (*(char *)(uPtr1 + -1) != '\0') {
-      TaskRef_Remove(*uPtr1);
+    if (*(char *)(uintPtr1 + -1) != '\0') {
+      TaskRef_Remove(*uintPtr1);
     }
-    uPtr1 = uPtr1 + 0x4c;
-  } while ((int32_t)uPtr1 < 0x57e1c4);
+    uintPtr1 = uintPtr1 + 0x4c;
+  } while ((int32_t)uintPtr1 < 0x57e1c4);
   HumanAI_UnregisterConstants();
   HumanAI_UnregisterFunctions();
   ptrVal2 = &globalData_0058a9f4;
@@ -48,5 +48,5 @@ uint32_t HumanAI_Shutdown(void)
     }
     ptrVal2 = ptrVal2 + 1;
   } while ((int32_t)ptrVal2 < 0x58aa18);
-  return;
+  return 0;
 }

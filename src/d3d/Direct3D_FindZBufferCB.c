@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_FindZBufferCB
  * Module    : d3d
- * Signature : uint32_t Direct3D_FindZBufferCB(uint32_t *arg1, uint32_t *arg2)
+ * Signature : uint32_t Direct3D_FindZBufferCB(uint32_t * pixelFormat, uint32_t * best)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_FindZBufferCB(uint32_t *arg1, uint32_t *arg2)
+uint32_t Direct3D_FindZBufferCB(uint32_t * pixelFormat, uint32_t * best)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  if ((((uint32_t)arg2[3] < (uint32_t)arg1[3]) && (arg1[1] == 0x400)) &&
-     ((uint32_t)arg1[3] <= (uint32_t)arg2[8])) {
-    for (iVal1 = 8; iVal1 != 0; iVal1 = iVal1 + -1) {
-      *arg2 = *arg1;
-      arg1 = arg1 + 1;
-      arg2 = arg2 + 1;
+  if ((((uint32_t)best[3] < (uint32_t)pixelFormat[3]) && (pixelFormat[1] == 0x400)) &&
+     ((uint32_t)pixelFormat[3] <= (uint32_t)best[8])) {
+    for (intValue1 = 8; intValue1 != 0; intValue1 = intValue1 + -1) {
+      *best = *pixelFormat;
+      pixelFormat = pixelFormat + 1;
+      best = best + 1;
     }
   }
   return 1;

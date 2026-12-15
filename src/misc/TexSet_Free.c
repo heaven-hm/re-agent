@@ -3,7 +3,7 @@
  *
  * Name      : TexSet_Free
  * Module    : misc
- * Signature : uint32_t TexSet_Free(int32_t arg1)
+ * Signature : uint32_t TexSet_Free(int32_t set)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "misc.h"
 
-uint32_t TexSet_Free(int32_t arg1)
+uint32_t TexSet_Free(int32_t set)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  iVal2 = 0;
-  iVal1 = arg1 + 0xc;
-  if (*(int32_t *)(arg1 + 8) != 0) {
-    Palette_Free(*(int32_t *)(arg1 + 8));
-    Mem_Free(*(uint32_t *)(arg1 + 8));
-    *(uint32_t *)(arg1 + 8) = 0;
+  intValue2 = 0;
+  intValue1 = set + 0xc;
+  if (*(int32_t *)(set + 8) != 0) {
+    Palette_Free(*(int32_t *)(set + 8));
+    Mem_Free(*(uint32_t *)(set + 8));
+    *(uint32_t *)(set + 8) = 0;
   }
-  if (0 < *(int32_t *)(arg1 + 4)) {
+  if (0 < *(int32_t *)(set + 4)) {
     do {
-      Texture_Free(iVal1);
-      iVal2 = iVal2 + 1;
-      iVal1 = iVal1 + 0x24;
-    } while (iVal2 < *(int32_t *)(arg1 + 4));
+      Texture_Free(intValue1);
+      intValue2 = intValue2 + 1;
+      intValue1 = intValue1 + 0x24;
+    } while (intValue2 < *(int32_t *)(set + 4));
   }
-  Mem_Free(arg1);
-  return;
+  Mem_Free(set);
+  return 0;
 }

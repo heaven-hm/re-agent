@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPushS
  * Module    : qtask
- * Signature : uint32_t Qvm_OpPushS(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpPushS(int32_t * virtualMachine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpPushS(int32_t *arg1)
+uint32_t Qvm_OpPushS(int32_t * virtualMachine)
 {
-  char cVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  char * cPtr4;
+  char charValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  char * charPtr4;
 
-  cVal1 = *(char *)(*arg1 + arg1[5]);
-  if (cVal1 == '\a') {
-    uVal2 = 3;
+  charValue1 = *((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5]))));
+  if (charValue1 == '\a') {
+    uintValue2 = 3;
   }
   else {
-    if (cVal1 != '\v') {
+    if (charValue1 != '\v') {
       Error_Show(string_Unhandled_opcode_00547c30);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    uVal2 = 4;
+    uintValue2 = 4;
   }
-  Qvm_PushString(arg1,(char *)(*arg1 + arg1[5]) + 1,uVal2);
-  uVal3 = 0xffffffff;
-  cPtr4 = (char *)(*arg1 + 1 + arg1[5]);
+  Qvm_PushString(virtualMachine,((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) + 1,uintValue2);
+  uintValue3 = 0xffffffff;
+  charPtr4 = ((char *)igi_ptr((uintptr_t)((*virtualMachine + 1 + virtualMachine[5]))));
   do {
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cVal1 = *cPtr4;
-    cPtr4 = cPtr4 + 1;
-  } while (cVal1 != '\0');
-  arg1[5] = ~uVal3 + 1 + arg1[5];
-  return;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charValue1 = *charPtr4;
+    charPtr4 = charPtr4 + 1;
+  } while (charValue1 != '\0');
+  virtualMachine[5] = ~uintValue3 + 1 + virtualMachine[5];
+  return 0;
 }

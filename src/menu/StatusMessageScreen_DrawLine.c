@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_DrawLine
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_DrawLine(int32_t arg1, int32_t arg2, double arg3, double arg4)
+ * Signature : uint32_t StatusMessageScreen_DrawLine(int32_t text, int32_t index, double coordX, double coordY)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_DrawLine(int32_t arg1, int32_t arg2, double arg3, double arg4)
+uint32_t StatusMessageScreen_DrawLine(int32_t text, int32_t index, double coordX, double coordY)
 {
-  float fVal1;
-  float fVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  float floatValue1;
+  float floatValue2;
+  int32_t height;
+  int32_t entryOffset;
   int32_t * ptrVal5;
 
-  fVal2 = arg4;
-  fVal1 = arg3;
+  floatValue2 = coordY;
+  floatValue1 = coordX;
   Display_GetMode();
   Display_GetMode();
-  iVal4 = arg1 + arg2 * 0x102c;
-  iVal3 = *(int32_t *)(arg1 + 0x3c + arg2 * 0x102c);
-  if ((iVal3 != 0) && (9 < *(int32_t *)(iVal4 + 0x24))) {
-    Draw_Sprite(iVal3,arg3,arg4,0x43000000,0x43000000,0x43000000,0,0,0);
+  entryOffset = text + index * 0x102c;
+  height = *(int32_t *)(text + 0x3c + index * 0x102c);
+  if ((height != 0) && (9 < *(int32_t *)(entryOffset + 0x24))) {
+    Draw_Sprite(height,coordX,coordY,0x43000000,0x43000000,0x43000000,0,0,0);
   }
-  if (*(int32_t *)(iVal4 + 0x3c) != 0) {
-    iVal3 = Sprite_Width(*(int32_t *)(iVal4 + 0x3c));
-    arg3 = (float)iVal3 + arg3;
+  if (*(int32_t *)(entryOffset + 0x3c) != 0) {
+    height = Sprite_Width(*(int32_t *)(entryOffset + 0x3c));
+    coordX = (float)height + coordX;
   }
-  ptrVal5 = (int32_t *)(iVal4 + 0x30);
-  iVal4 = 3;
-  arg4 = arg4 + 2.0;
+  ptrVal5 = (int32_t *)(entryOffset + 0x30);
+  entryOffset = 3;
+  coordY = coordY + 2.0;
   do {
     *(uint32_t *)(*ptrVal5 + 0x14) = 0;
     *(uint32_t *)(*ptrVal5 + 0x18) = 0x42f00000;
     *(uint32_t *)(*ptrVal5 + 0x1c) = 0;
-    *(float *)(*ptrVal5 + 4) = arg3 + 3.0;
-    *(float *)(*ptrVal5 + 8) = arg4;
+    *(float *)(*ptrVal5 + 4) = coordX + 3.0;
+    *(float *)(*ptrVal5 + 8) = coordY;
     Text_DrawAlt(*ptrVal5);
-    iVal3 = Text_GetHeight(*ptrVal5);
+    height = Text_GetHeight(*ptrVal5);
     ptrVal5 = ptrVal5 + 1;
-    iVal4 = iVal4 + -1;
-    arg4 = (float)iVal3 + arg4;
-  } while (iVal4 != 0);
-  StatusMessageScreen_DrawBox(arg1,arg2,fVal1,fVal2,0);
-  return;
+    entryOffset = entryOffset + -1;
+    coordY = (float)height + coordY;
+  } while (entryOffset != 0);
+  StatusMessageScreen_DrawBox(text,index,floatValue1,floatValue2,0);
+  return 0;
 }

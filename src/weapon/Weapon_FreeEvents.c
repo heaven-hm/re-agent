@@ -26,5 +26,5 @@ uint32_t Weapon_FreeEvents(void)
   TaskEvent_Free2(globalData_00a76bfc);
   TaskEvent_Free2(globalData_00a76c04);
   TaskEvent_Free(globalData_00a76c08);
-  return;
+  return 0;
 }

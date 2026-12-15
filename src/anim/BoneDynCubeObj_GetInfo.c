@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_GetInfo
  * Module    : anim
- * Signature : uint32_t BoneDynCubeObj_GetInfo(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t BoneDynCubeObj_GetInfo(int32_t object, uint32_t * info)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "anim.h"
 
-uint32_t BoneDynCubeObj_GetInfo(int32_t arg1, uint32_t *arg2)
+uint32_t BoneDynCubeObj_GetInfo(int32_t object, uint32_t * info)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
-  uPtr2 = (uint32_t *)(arg1 + 0x20);
-  uPtr3 = arg2;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((object + 0x20))));
+  uintPtr3 = info;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  arg2[6] = 0;
-  arg2[7] = 0;
-  arg2[8] = 0;
-  uPtr2 = (uint32_t *)(arg1 + 0x78);
-  uPtr3 = arg2 + 9;
-  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  info[6] = 0;
+  info[7] = 0;
+  info[8] = 0;
+  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((object + 0x78))));
+  uintPtr3 = info + 9;
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  arg2[0x13] = *(uint32_t *)(arg1 + 0xa0);
-  uPtr2 = (uint32_t *)arg2[0x14];
-  if (uPtr2 != (uint32_t *)0x0) {
-    *uPtr2 = globalData_0054862c;
-    uPtr2[1] = globalData_00548630;
-    uPtr2[2] = globalPointer_globalData_00548634;
+  info[0x13] = *((uint32_t *)igi_ptr((uintptr_t)((object + 0xa0))));
+  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(info[0x14])));
+  if (uintPtr2 != (uint32_t *)0x0) {
+    *uintPtr2 = globalData_0054862c;
+    uintPtr2[1] = globalData_00548630;
+    uintPtr2[2] = globalPointer_globalData_00548634;
   }
-  return;
+  return 0;
 }

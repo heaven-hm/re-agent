@@ -3,7 +3,7 @@
  *
  * Name      : Sector_CreateMagicObjs
  * Module    : world
- * Signature : uint32_t Sector_CreateMagicObjs(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Sector_CreateMagicObjs(int32_t text, uint32_t owner)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,346 +15,346 @@
  */
 #include "world.h"
 
-uint32_t Sector_CreateMagicObjs(int32_t arg1, uint32_t arg2)
+uint32_t Sector_CreateMagicObjs(int32_t text, uint32_t owner)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  uint8_t bVal4;
-  uint8_t * bPtr5;
-  uint8_t * bPtr6;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  uint8_t byteValue4;
+  uint8_t * attach;
+  uint8_t * bytePtr6;
   int32_t * ptrVal7;
-  uint32_t uVal8;
-  int32_t iVal9;
-  uint32_t uVal10;
-  double * dPtr11;
-  float * fPtr12;
-  uint8_t * bPtr13;
-  double * dPtr14;
-  float * fPtr15;
-  uint8_t * bPtr16;
-  bool bVal17;
-  int32_t local_21c;
-  float local_218 [4];
-  float local_208;
-  float local_204;
-  float local_200;
-  float local_1fc;
-  float local_1f8;
-  int32_t local_1f4;
-  float local_1f0 [4];
-  float local_1e0;
-  float local_1dc;
-  float local_1d8;
-  float local_1d4;
-  float local_1d0;
-  float local_1c8 [4];
-  float local_1b8;
-  float local_1b4;
-  float local_1b0;
-  float local_1ac;
-  float local_1a8;
-  float local_1a0 [4];
-  float local_190;
-  float local_18c;
-  float local_188;
-  float local_184;
-  float local_180;
-  int32_t local_178;
-  uint8_t * local_174;
-  float local_170;
-  float local_16c;
-  float local_168;
-  float local_148;
-  float local_144;
-  int32_t local_13c;
-  uint8_t * local_138;
-  uint32_t local_134;
-  double local_130;
-  double local_128;
-  double local_120;
-  double local_118;
-  double local_110;
-  double local_108;
-  float local_100 [6];
-  float local_e8;
-  float local_e4;
-  float local_e0;
-  uint32_t local_dc;
-  float local_d8 [4];
-  float local_c8;
-  float local_c4;
-  float local_c0;
-  float local_bc;
-  float local_b8;
-  uint32_t local_b4;
-  uint32_t local_b0;
-  uint32_t local_ac;
-  double local_a8;
-  double local_a0;
-  double local_98;
-  uint8_t * local_90;
-  uint32_t local_8c;
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t event3;
+  int32_t intValue9;
+  uint32_t uintValue10;
+  double * doublePtr11;
+  float * floatPtr12;
+  uint8_t * bytePtr13;
+  double * doublePtr14;
+  float * floatPtr15;
+  uint8_t * bytePtr16;
+  bool byteValue17;
+  int32_t localVar_21c;
+  float localVar_218 [4];
+  float localVar_208;
+  float localVar_204;
+  float localVar_200;
+  float localVar_1fc;
+  float localVar_1f8;
+  int32_t localVar_1f4;
+  float localVar_1f0 [4];
+  float localVar_1e0;
+  float localVar_1dc;
+  float localVar_1d8;
+  float localVar_1d4;
+  float localVar_1d0;
+  float localVar_1c8 [4];
+  float localVar_1b8;
+  float localVar_1b4;
+  float localVar_1b0;
+  float localVar_1ac;
+  float localVar_1a8;
+  float localVar_1a0 [4];
+  float localVar_190;
+  float localVar_18c;
+  float localVar_188;
+  float localVar_184;
+  float localVar_180;
+  int32_t localVar_178;
+  uint8_t * localVar_174;
+  float localVar_170;
+  float localVar_16c;
+  float localVar_168;
+  float localVar_148;
+  float localVar_144;
+  int32_t attachCount;
+  uint8_t * localVar_138;
+  uint32_t localVar_134;
+  double localVar_130;
+  double localVar_128;
+  double localVar_120;
+  double localVar_118;
+  double localVar_110;
+  double localVar_108;
+  float localVar_100 [6];
+  float localVar_e8;
+  float localVar_e4;
+  float localVar_e0;
+  uint32_t localVar_dc;
+  float localVar_d8 [4];
+  float localVar_c8;
+  float localVar_c4;
+  float localVar_c0;
+  float localVar_bc;
+  float localVar_b8;
+  uint32_t localVar_b4;
+  uint32_t localVar_b0;
+  uint32_t localVar_ac;
+  double localVar_a8;
+  double localVar_a0;
+  double localVar_98;
+  uint8_t * localVar_90;
+  uint32_t localVar_8c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  if (*(uint32_t **)(arg1 + 0x6c) != (uint32_t *)0x0) {
-    local_13c = ModelLod_GetAttachCount(**(uint32_t **)(arg1 + 0x6c));
-    local_21c = 0;
-    if (0 < local_13c) {
+  if (*(uint32_t **)(text + 0x6c) != (uint32_t *)0x0) {
+    attachCount = ModelLod_GetAttachCount(**(uint32_t **)(text + 0x6c));
+    localVar_21c = 0;
+    if (0 < attachCount) {
       do {
-        local_174 = (uint8_t *)0x0;
-        bPtr5 = (uint8_t *)ModelLod_GetAttach(**(uint32_t **)(arg1 + 0x6c),local_21c);
-        local_118 = (double)*(float *)(bPtr5 + 0x10);
-        local_110 = (double)*(float *)(bPtr5 + 0x14);
-        local_108 = (double)*(float *)(bPtr5 + 0x18);
-        fVal1 = *(float *)(bPtr5 + 0x10);
-        local_130 = (double)fVal1;
-        fVal2 = *(float *)(bPtr5 + 0x14);
-        local_128 = (double)fVal2;
-        fVal3 = *(float *)(bPtr5 + 0x18);
-        local_120 = (double)fVal3;
-        local_a8 = (double)(*(float *)(arg1 + 0x70) * fVal1 +
-                           *(float *)(arg1 + 0x78) * fVal3 + *(float *)(arg1 + 0x74) * fVal2);
-        local_a0 = (double)(*(float *)(arg1 + 0x7c) * fVal1 +
-                           *(float *)(arg1 + 0x84) * fVal3 + *(float *)(arg1 + 0x80) * fVal2);
-        local_98 = (double)(*(float *)(arg1 + 0x88) * fVal1 +
-                           *(float *)(arg1 + 0x90) * fVal3 + *(float *)(arg1 + 0x8c) * fVal2);
-        dPtr11 = &local_a8;
-        dPtr14 = &local_130;
-        for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-          *(uint32_t *)dPtr14 = *(uint32_t *)dPtr11;
-          dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
-          dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
+        localVar_174 = (uint8_t *)0x0;
+        attach = (uint8_t *)ModelLod_GetAttach(**(uint32_t **)(text + 0x6c),localVar_21c);
+        localVar_118 = (double)*(float *)(attach + 0x10);
+        localVar_110 = (double)*(float *)(attach + 0x14);
+        localVar_108 = (double)*(float *)(attach + 0x18);
+        floatValue1 = *(float *)(attach + 0x10);
+        localVar_130 = (double)floatValue1;
+        floatValue2 = *(float *)(attach + 0x14);
+        localVar_128 = (double)floatValue2;
+        floatValue3 = *(float *)(attach + 0x18);
+        localVar_120 = (double)floatValue3;
+        localVar_a8 = (double)(*(float *)(text + 0x70) * floatValue1 +
+                           *(float *)(text + 0x78) * floatValue3 + *(float *)(text + 0x74) * floatValue2);
+        localVar_a0 = (double)(*(float *)(text + 0x7c) * floatValue1 +
+                           *(float *)(text + 0x84) * floatValue3 + *(float *)(text + 0x80) * floatValue2);
+        localVar_98 = (double)(*(float *)(text + 0x88) * floatValue1 +
+                           *(float *)(text + 0x90) * floatValue3 + *(float *)(text + 0x8c) * floatValue2);
+        doublePtr11 = &localVar_a8;
+        doublePtr14 = &localVar_130;
+        for (intValue9 = 6; intValue9 != 0; intValue9 = intValue9 + -1) {
+          *(uint32_t *)doublePtr14 = *(uint32_t *)doublePtr11;
+          doublePtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr11 + 4));
+          doublePtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr14 + 4));
         }
-        local_130 = local_a8 + *(double *)(arg1 + 0x20);
-        local_128 = local_128 + *(double *)(arg1 + 0x28);
-        local_120 = local_120 + *(double *)(arg1 + 0x30);
-        local_16c = *(float *)(bPtr5 + 0x28);
-        local_170 = *(float *)(bPtr5 + 0x1c);
-        local_168 = *(float *)(bPtr5 + 0x34);
-        local_148 = *(float *)(bPtr5 + 0x38) * local_16c - *(float *)(bPtr5 + 0x2c) * local_168;
-        local_1f0[0] = local_170;
-        local_1f0[2] = local_168;
-        local_1f0[1] = local_16c;
-        local_144 = -(*(float *)(bPtr5 + 0x38) * local_170 - *(float *)(bPtr5 + 0x20) * local_168)
+        localVar_130 = localVar_a8 + *(double *)(text + 0x20);
+        localVar_128 = localVar_128 + *(double *)(text + 0x28);
+        localVar_120 = localVar_120 + *(double *)(text + 0x30);
+        localVar_16c = *(float *)(attach + 0x28);
+        localVar_170 = *(float *)(attach + 0x1c);
+        localVar_168 = *(float *)(attach + 0x34);
+        localVar_148 = *(float *)(attach + 0x38) * localVar_16c - *(float *)(attach + 0x2c) * localVar_168;
+        localVar_1f0[0] = localVar_170;
+        localVar_1f0[2] = localVar_168;
+        localVar_1f0[1] = localVar_16c;
+        localVar_144 = -(*(float *)(attach + 0x38) * localVar_170 - *(float *)(attach + 0x20) * localVar_168)
         ;
-        fVal1 = *(float *)(bPtr5 + 0x2c) * local_170 - *(float *)(bPtr5 + 0x20) * local_16c;
-        if (((local_170 != 0.0) || (local_16c != 0.0)) || (local_168 != 0.0)) {
-          fVal2 = 1.0 / SQRT(local_168 * local_168 + local_16c * local_16c + local_170 * local_170);
-          local_1f0[0] = local_170 * fVal2;
-          local_1f0[1] = local_16c * fVal2;
-          local_1f0[2] = local_168 * fVal2;
+        floatValue1 = *(float *)(attach + 0x2c) * localVar_170 - *(float *)(attach + 0x20) * localVar_16c;
+        if (((localVar_170 != 0.0) || (localVar_16c != 0.0)) || (localVar_168 != 0.0)) {
+          floatValue2 = 1.0 / SQRT(localVar_168 * localVar_168 + localVar_16c * localVar_16c + localVar_170 * localVar_170);
+          localVar_1f0[0] = localVar_170 * floatValue2;
+          localVar_1f0[1] = localVar_16c * floatValue2;
+          localVar_1f0[2] = localVar_168 * floatValue2;
         }
-        local_1f0[3] = local_144 * local_168 - fVal1 * local_16c;
-        local_1e0 = -(local_148 * local_168 - fVal1 * local_170);
-        local_1dc = local_148 * local_16c - local_144 * local_170;
-        local_1d8 = local_1dc * local_1f0[1] - local_1e0 * local_1f0[2];
-        local_1d4 = -(local_1dc * local_1f0[0] - local_1f0[3] * local_1f0[2]);
-        local_1d0 = local_1e0 * local_1f0[0] - local_1f0[3] * local_1f0[1];
-        if (((local_1f0[3] != 0.0) || (local_1e0 != 0.0)) || (local_1dc != 0.0)) {
-          fVal1 = 1.0 / SQRT(local_1f0[3] * local_1f0[3] +
-                             local_1e0 * local_1e0 + local_1dc * local_1dc);
-          local_1f0[3] = local_1f0[3] * fVal1;
-          local_1e0 = local_1e0 * fVal1;
-          local_1dc = local_1dc * fVal1;
+        localVar_1f0[3] = localVar_144 * localVar_168 - floatValue1 * localVar_16c;
+        localVar_1e0 = -(localVar_148 * localVar_168 - floatValue1 * localVar_170);
+        localVar_1dc = localVar_148 * localVar_16c - localVar_144 * localVar_170;
+        localVar_1d8 = localVar_1dc * localVar_1f0[1] - localVar_1e0 * localVar_1f0[2];
+        localVar_1d4 = -(localVar_1dc * localVar_1f0[0] - localVar_1f0[3] * localVar_1f0[2]);
+        localVar_1d0 = localVar_1e0 * localVar_1f0[0] - localVar_1f0[3] * localVar_1f0[1];
+        if (((localVar_1f0[3] != 0.0) || (localVar_1e0 != 0.0)) || (localVar_1dc != 0.0)) {
+          floatValue1 = 1.0 / SQRT(localVar_1f0[3] * localVar_1f0[3] +
+                             localVar_1e0 * localVar_1e0 + localVar_1dc * localVar_1dc);
+          localVar_1f0[3] = localVar_1f0[3] * floatValue1;
+          localVar_1e0 = localVar_1e0 * floatValue1;
+          localVar_1dc = localVar_1dc * floatValue1;
         }
-        if (((local_1d8 != 0.0) || (local_1d4 != 0.0)) || (local_1d0 != 0.0)) {
-          fVal1 = 1.0 / SQRT(local_1d0 * local_1d0 + local_1d4 * local_1d4 + local_1d8 * local_1d8);
-          local_1d8 = local_1d8 * fVal1;
-          local_1d4 = local_1d4 * fVal1;
-          local_1d0 = local_1d0 * fVal1;
+        if (((localVar_1d8 != 0.0) || (localVar_1d4 != 0.0)) || (localVar_1d0 != 0.0)) {
+          floatValue1 = 1.0 / SQRT(localVar_1d0 * localVar_1d0 + localVar_1d4 * localVar_1d4 + localVar_1d8 * localVar_1d8);
+          localVar_1d8 = localVar_1d8 * floatValue1;
+          localVar_1d4 = localVar_1d4 * floatValue1;
+          localVar_1d0 = localVar_1d0 * floatValue1;
         }
-        fPtr12 = local_1f0;
-        fPtr15 = local_d8;
-        for (iVal9 = 10; iVal9 != 0; iVal9 = iVal9 + -1) {
-          *fPtr15 = *fPtr12;
-          fPtr12 = fPtr12 + 1;
-          fPtr15 = fPtr15 + 1;
+        floatPtr12 = localVar_1f0;
+        floatPtr15 = localVar_d8;
+        for (intValue9 = 10; intValue9 != 0; intValue9 = intValue9 + -1) {
+          *floatPtr15 = *floatPtr12;
+          floatPtr12 = floatPtr12 + 1;
+          floatPtr15 = floatPtr15 + 1;
         }
-        local_218[0] = local_d8[0] * *(float *)(arg1 + 0x70) +
-                       local_c0 * *(float *)(arg1 + 0x78) +
-                       local_d8[3] * *(float *)(arg1 + 0x74);
-        local_b4 = 0;
-        local_218[1] = local_d8[1] * *(float *)(arg1 + 0x70) +
-                       local_bc * *(float *)(arg1 + 0x78) + local_c8 * *(float *)(arg1 + 0x74)
+        localVar_218[0] = localVar_d8[0] * *(float *)(text + 0x70) +
+                       localVar_c0 * *(float *)(text + 0x78) +
+                       localVar_d8[3] * *(float *)(text + 0x74);
+        localVar_b4 = 0;
+        localVar_218[1] = localVar_d8[1] * *(float *)(text + 0x70) +
+                       localVar_bc * *(float *)(text + 0x78) + localVar_c8 * *(float *)(text + 0x74)
         ;
-        local_218[2] = local_d8[2] * *(float *)(arg1 + 0x70) +
-                       local_b8 * *(float *)(arg1 + 0x78) + local_c4 * *(float *)(arg1 + 0x74)
+        localVar_218[2] = localVar_d8[2] * *(float *)(text + 0x70) +
+                       localVar_b8 * *(float *)(text + 0x78) + localVar_c4 * *(float *)(text + 0x74)
         ;
-        local_218[3] = local_d8[0] * *(float *)(arg1 + 0x7c) +
-                       local_c0 * *(float *)(arg1 + 0x84) +
-                       local_d8[3] * *(float *)(arg1 + 0x80);
-        local_208 = local_d8[1] * *(float *)(arg1 + 0x7c) +
-                    local_bc * *(float *)(arg1 + 0x84) + local_c8 * *(float *)(arg1 + 0x80);
-        local_204 = local_d8[2] * *(float *)(arg1 + 0x7c) +
-                    local_b8 * *(float *)(arg1 + 0x84) + local_c4 * *(float *)(arg1 + 0x80);
-        local_200 = local_d8[0] * *(float *)(arg1 + 0x88) +
-                    local_c0 * *(float *)(arg1 + 0x90) + local_d8[3] * *(float *)(arg1 + 0x8c)
+        localVar_218[3] = localVar_d8[0] * *(float *)(text + 0x7c) +
+                       localVar_c0 * *(float *)(text + 0x84) +
+                       localVar_d8[3] * *(float *)(text + 0x80);
+        localVar_208 = localVar_d8[1] * *(float *)(text + 0x7c) +
+                    localVar_bc * *(float *)(text + 0x84) + localVar_c8 * *(float *)(text + 0x80);
+        localVar_204 = localVar_d8[2] * *(float *)(text + 0x7c) +
+                    localVar_b8 * *(float *)(text + 0x84) + localVar_c4 * *(float *)(text + 0x80);
+        localVar_200 = localVar_d8[0] * *(float *)(text + 0x88) +
+                    localVar_c0 * *(float *)(text + 0x90) + localVar_d8[3] * *(float *)(text + 0x8c)
         ;
-        local_1f4 = *(int32_t *)(arg1 + 0x94) + 1;
-        local_1fc = local_d8[1] * *(float *)(arg1 + 0x88) +
-                    local_bc * *(float *)(arg1 + 0x90) + local_c8 * *(float *)(arg1 + 0x8c);
-        local_1f8 = local_d8[2] * *(float *)(arg1 + 0x88) +
-                    local_b8 * *(float *)(arg1 + 0x90) + local_c4 * *(float *)(arg1 + 0x8c);
-        fPtr12 = local_218;
-        fPtr15 = local_100;
-        for (iVal9 = 10; iVal9 != 0; iVal9 = iVal9 + -1) {
-          *fPtr15 = *fPtr12;
-          fPtr12 = fPtr12 + 1;
-          fPtr15 = fPtr15 + 1;
+        localVar_1f4 = *(int32_t *)(text + 0x94) + 1;
+        localVar_1fc = localVar_d8[1] * *(float *)(text + 0x88) +
+                    localVar_bc * *(float *)(text + 0x90) + localVar_c8 * *(float *)(text + 0x8c);
+        localVar_1f8 = localVar_d8[2] * *(float *)(text + 0x88) +
+                    localVar_b8 * *(float *)(text + 0x90) + localVar_c4 * *(float *)(text + 0x8c);
+        floatPtr12 = localVar_218;
+        floatPtr15 = localVar_100;
+        for (intValue9 = 10; intValue9 != 0; intValue9 = intValue9 + -1) {
+          *floatPtr15 = *floatPtr12;
+          floatPtr12 = floatPtr12 + 1;
+          floatPtr15 = floatPtr15 + 1;
         }
-        if (1000 < local_1f4) {
-          local_1a0[1] = local_218[1];
-          local_1a0[0] = local_218[0];
-          local_1a0[2] = local_218[2];
-          if (((local_218[0] != 0.0) || (local_218[1] != 0.0)) || (local_218[2] != 0.0)) {
-            fVal1 = 1.0 / SQRT(local_218[2] * local_218[2] +
-                               local_218[1] * local_218[1] + local_218[0] * local_218[0]);
-            local_1a0[0] = local_218[0] * fVal1;
-            local_1a0[1] = local_218[1] * fVal1;
-            local_1a0[2] = local_218[2] * fVal1;
+        if (1000 < localVar_1f4) {
+          localVar_1a0[1] = localVar_218[1];
+          localVar_1a0[0] = localVar_218[0];
+          localVar_1a0[2] = localVar_218[2];
+          if (((localVar_218[0] != 0.0) || (localVar_218[1] != 0.0)) || (localVar_218[2] != 0.0)) {
+            floatValue1 = 1.0 / SQRT(localVar_218[2] * localVar_218[2] +
+                               localVar_218[1] * localVar_218[1] + localVar_218[0] * localVar_218[0]);
+            localVar_1a0[0] = localVar_218[0] * floatValue1;
+            localVar_1a0[1] = localVar_218[1] * floatValue1;
+            localVar_1a0[2] = localVar_218[2] * floatValue1;
           }
-          local_1a0[3] = local_1fc * local_218[2] - local_1f8 * local_218[1];
-          local_190 = -(local_200 * local_218[2] - local_1f8 * local_218[0]);
-          local_18c = local_200 * local_218[1] - local_1fc * local_218[0];
-          local_188 = local_18c * local_1a0[1] - local_190 * local_1a0[2];
-          local_184 = -(local_18c * local_1a0[0] - local_1a0[3] * local_1a0[2]);
-          local_180 = local_190 * local_1a0[0] - local_1a0[3] * local_1a0[1];
-          if (((local_1a0[3] != 0.0) || (local_190 != 0.0)) || (local_18c != 0.0)) {
-            fVal1 = 1.0 / SQRT(local_1a0[3] * local_1a0[3] +
-                               local_190 * local_190 + local_18c * local_18c);
-            local_1a0[3] = local_1a0[3] * fVal1;
-            local_190 = local_190 * fVal1;
-            local_18c = local_18c * fVal1;
+          localVar_1a0[3] = localVar_1fc * localVar_218[2] - localVar_1f8 * localVar_218[1];
+          localVar_190 = -(localVar_200 * localVar_218[2] - localVar_1f8 * localVar_218[0]);
+          localVar_18c = localVar_200 * localVar_218[1] - localVar_1fc * localVar_218[0];
+          localVar_188 = localVar_18c * localVar_1a0[1] - localVar_190 * localVar_1a0[2];
+          localVar_184 = -(localVar_18c * localVar_1a0[0] - localVar_1a0[3] * localVar_1a0[2]);
+          localVar_180 = localVar_190 * localVar_1a0[0] - localVar_1a0[3] * localVar_1a0[1];
+          if (((localVar_1a0[3] != 0.0) || (localVar_190 != 0.0)) || (localVar_18c != 0.0)) {
+            floatValue1 = 1.0 / SQRT(localVar_1a0[3] * localVar_1a0[3] +
+                               localVar_190 * localVar_190 + localVar_18c * localVar_18c);
+            localVar_1a0[3] = localVar_1a0[3] * floatValue1;
+            localVar_190 = localVar_190 * floatValue1;
+            localVar_18c = localVar_18c * floatValue1;
           }
-          if (((local_188 != 0.0) || (local_184 != 0.0)) || (local_180 != 0.0)) {
-            fVal1 = 1.0 / SQRT(local_180 * local_180 + local_184 * local_184 + local_188 * local_188
+          if (((localVar_188 != 0.0) || (localVar_184 != 0.0)) || (localVar_180 != 0.0)) {
+            floatValue1 = 1.0 / SQRT(localVar_180 * localVar_180 + localVar_184 * localVar_184 + localVar_188 * localVar_188
                               );
-            local_188 = local_188 * fVal1;
-            local_184 = local_184 * fVal1;
-            local_180 = local_180 * fVal1;
+            localVar_188 = localVar_188 * floatValue1;
+            localVar_184 = localVar_184 * floatValue1;
+            localVar_180 = localVar_180 * floatValue1;
           }
-          fPtr12 = local_1a0;
-          fPtr15 = local_218;
-          for (iVal9 = 10; iVal9 != 0; iVal9 = iVal9 + -1) {
-            *fPtr15 = *fPtr12;
-            fPtr12 = fPtr12 + 1;
-            fPtr15 = fPtr15 + 1;
+          floatPtr12 = localVar_1a0;
+          floatPtr15 = localVar_218;
+          for (intValue9 = 10; intValue9 != 0; intValue9 = intValue9 + -1) {
+            *floatPtr15 = *floatPtr12;
+            floatPtr12 = floatPtr12 + 1;
+            floatPtr15 = floatPtr15 + 1;
           }
-          local_1f4 = 0;
+          localVar_1f4 = 0;
         }
-        local_1c8[0] = local_100[0];
-        local_1c8[2] = local_100[2];
-        local_1c8[1] = local_100[1];
-        if (((local_100[0] != 0.0) || (local_100[1] != 0.0)) || (local_100[2] != 0.0)) {
-          fVal1 = 1.0 / SQRT(local_100[2] * local_100[2] +
-                             local_100[1] * local_100[1] + local_100[0] * local_100[0]);
-          local_1c8[0] = local_100[0] * fVal1;
-          local_1c8[1] = local_100[1] * fVal1;
-          local_1c8[2] = local_100[2] * fVal1;
+        localVar_1c8[0] = localVar_100[0];
+        localVar_1c8[2] = localVar_100[2];
+        localVar_1c8[1] = localVar_100[1];
+        if (((localVar_100[0] != 0.0) || (localVar_100[1] != 0.0)) || (localVar_100[2] != 0.0)) {
+          floatValue1 = 1.0 / SQRT(localVar_100[2] * localVar_100[2] +
+                             localVar_100[1] * localVar_100[1] + localVar_100[0] * localVar_100[0]);
+          localVar_1c8[0] = localVar_100[0] * floatValue1;
+          localVar_1c8[1] = localVar_100[1] * floatValue1;
+          localVar_1c8[2] = localVar_100[2] * floatValue1;
         }
-        local_1c8[3] = local_100[2] * local_e4 - local_100[1] * local_e0;
-        local_1b8 = -(local_e8 * local_100[2] - local_100[0] * local_e0);
-        local_1b4 = local_e8 * local_100[1] - local_100[0] * local_e4;
-        local_1b0 = local_1b4 * local_1c8[1] - local_1b8 * local_1c8[2];
-        local_1ac = -(local_1b4 * local_1c8[0] - local_1c8[3] * local_1c8[2]);
-        local_1a8 = local_1b8 * local_1c8[0] - local_1c8[3] * local_1c8[1];
-        if (((local_1c8[3] != 0.0) || (local_1b8 != 0.0)) || (local_1b4 != 0.0)) {
-          fVal1 = 1.0 / SQRT(local_1c8[3] * local_1c8[3] +
-                             local_1b8 * local_1b8 + local_1b4 * local_1b4);
-          local_1c8[3] = local_1c8[3] * fVal1;
-          local_1b8 = local_1b8 * fVal1;
-          local_1b4 = local_1b4 * fVal1;
+        localVar_1c8[3] = localVar_100[2] * localVar_e4 - localVar_100[1] * localVar_e0;
+        localVar_1b8 = -(localVar_e8 * localVar_100[2] - localVar_100[0] * localVar_e0);
+        localVar_1b4 = localVar_e8 * localVar_100[1] - localVar_100[0] * localVar_e4;
+        localVar_1b0 = localVar_1b4 * localVar_1c8[1] - localVar_1b8 * localVar_1c8[2];
+        localVar_1ac = -(localVar_1b4 * localVar_1c8[0] - localVar_1c8[3] * localVar_1c8[2]);
+        localVar_1a8 = localVar_1b8 * localVar_1c8[0] - localVar_1c8[3] * localVar_1c8[1];
+        if (((localVar_1c8[3] != 0.0) || (localVar_1b8 != 0.0)) || (localVar_1b4 != 0.0)) {
+          floatValue1 = 1.0 / SQRT(localVar_1c8[3] * localVar_1c8[3] +
+                             localVar_1b8 * localVar_1b8 + localVar_1b4 * localVar_1b4);
+          localVar_1c8[3] = localVar_1c8[3] * floatValue1;
+          localVar_1b8 = localVar_1b8 * floatValue1;
+          localVar_1b4 = localVar_1b4 * floatValue1;
         }
-        if (((local_1b0 != 0.0) || (local_1ac != 0.0)) || (local_1a8 != 0.0)) {
-          fVal1 = 1.0 / SQRT(local_1a8 * local_1a8 + local_1ac * local_1ac + local_1b0 * local_1b0);
-          local_1b0 = local_1b0 * fVal1;
-          local_1ac = local_1ac * fVal1;
-          local_1a8 = local_1a8 * fVal1;
+        if (((localVar_1b0 != 0.0) || (localVar_1ac != 0.0)) || (localVar_1a8 != 0.0)) {
+          floatValue1 = 1.0 / SQRT(localVar_1a8 * localVar_1a8 + localVar_1ac * localVar_1ac + localVar_1b0 * localVar_1b0);
+          localVar_1b0 = localVar_1b0 * floatValue1;
+          localVar_1ac = localVar_1ac * floatValue1;
+          localVar_1a8 = localVar_1a8 * floatValue1;
         }
-        fPtr12 = local_1c8;
-        fPtr15 = local_100;
-        for (iVal9 = 10; iVal9 != 0; iVal9 = iVal9 + -1) {
-          *fPtr15 = *fPtr12;
-          fPtr12 = fPtr12 + 1;
-          fPtr15 = fPtr15 + 1;
+        floatPtr12 = localVar_1c8;
+        floatPtr15 = localVar_100;
+        for (intValue9 = 10; intValue9 != 0; intValue9 = intValue9 + -1) {
+          *floatPtr15 = *floatPtr12;
+          floatPtr12 = floatPtr12 + 1;
+          floatPtr15 = floatPtr15 + 1;
         }
-        local_dc = 0;
-        local_178 = 0;
+        localVar_dc = 0;
+        localVar_178 = 0;
         if (globalData_00a4433c < 1) {
 label_004e06e5:
-          Warning_Show(string_Magic_object_type_s_not_defin_00547fc0,bPtr5,
-                       *(int32_t *)(arg1 + 0x6c) + 0x14);
+          Warning_Show(string_Magic_object_type_s_not_defin_00547fc0,attach,
+                       *(int32_t *)(text + 0x6c) + 0x14);
         }
         else {
-          bPtr16 = &globalData_00b97e00;
-          bPtr6 = (uint8_t *)0x0;
+          bytePtr16 = &globalData_00b97e00;
+          bytePtr6 = (uint8_t *)0x0;
           do {
-            if (bPtr6 != (uint8_t *)0x0) goto label_004e06ff;
-            bPtr6 = bPtr5;
-            bPtr13 = bPtr16;
+            if (bytePtr6 != (uint8_t *)0x0) goto label_004e06ff;
+            bytePtr6 = attach;
+            bytePtr13 = bytePtr16;
             do {
-              bVal4 = *bPtr6;
-              bVal17 = bVal4 < *bPtr13;
-              if (bVal4 != *bPtr13) {
+              byteValue4 = *bytePtr6;
+              byteValue17 = byteValue4 < *bytePtr13;
+              if (byteValue4 != *bytePtr13) {
 label_004e06aa:
-                iVal9 = (1 - (uint32_t)bVal17) - (uint32_t)(bVal17 != 0);
+                intValue9 = (1 - (uint32_t)byteValue17) - (uint32_t)(byteValue17 != 0);
                 goto label_004e06af;
               }
-              if (bVal4 == 0) break;
-              bVal4 = bPtr6[1];
-              bVal17 = bVal4 < bPtr13[1];
-              if (bVal4 != bPtr13[1]) goto label_004e06aa;
-              bPtr6 = bPtr6 + 2;
-              bPtr13 = bPtr13 + 2;
-            } while (bVal4 != 0);
-            iVal9 = 0;
+              if (byteValue4 == 0) break;
+              byteValue4 = bytePtr6[1];
+              byteValue17 = byteValue4 < bytePtr13[1];
+              if (byteValue4 != bytePtr13[1]) goto label_004e06aa;
+              bytePtr6 = bytePtr6 + 2;
+              bytePtr13 = bytePtr13 + 2;
+            } while (byteValue4 != 0);
+            intValue9 = 0;
 label_004e06af:
-            if (iVal9 == 0) {
-              local_174 = bPtr16;
+            if (intValue9 == 0) {
+              localVar_174 = bytePtr16;
             }
-            local_178 = local_178 + 1;
-            bPtr16 = bPtr16 + 0x28;
-            bPtr6 = local_174;
-          } while (local_178 < globalData_00a4433c);
-          if (local_174 == (uint8_t *)0x0) goto label_004e06e5;
+            localVar_178 = localVar_178 + 1;
+            bytePtr16 = bytePtr16 + 0x28;
+            bytePtr6 = localVar_174;
+          } while (localVar_178 < globalData_00a4433c);
+          if (localVar_174 == (uint8_t *)0x0) goto label_004e06e5;
 label_004e06ff:
-          local_ac = *(uint32_t *)(bPtr6 + 0x24);
-          local_134 = *(uint32_t *)(arg1 + 0x68);
-          bPtr5 = bPtr6 + 0x10;
-          local_b0 = arg2;
-          local_138 = bPtr5;
-          ptrVal7 = (int32_t *)VirModel_Find(bPtr5);
+          localVar_ac = *(uint32_t *)(bytePtr6 + 0x24);
+          localVar_134 = *(uint32_t *)(text + 0x68);
+          attach = bytePtr6 + 0x10;
+          localVar_b0 = owner;
+          localVar_138 = attach;
+          ptrVal7 = (int32_t *)VirModel_Find(attach);
           if (ptrVal7 == (int32_t *)0x0) {
-            Warning_Show(string_Magic_object_model_s_not_foun_005486cc,bPtr5);
+            Warning_Show(string_Magic_object_model_s_not_foun_005486cc,attach);
           }
           else {
-            iVal9 = *(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal7 + 0xc) + 0xc) + 0x98);
-            if (iVal9 == 0) {
-              uVal8 = (uint32_t)*(uint16_t *)(bPtr6 + 0x20);
-              uVal10 = *(uint32_t *)(arg1 + 0xe8);
+            intValue9 = *(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal7 + 0xc) + 0xc) + 0x98);
+            if (intValue9 == 0) {
+              event3 = (uint32_t)*(uint16_t *)(bytePtr6 + 0x20);
+              uintValue10 = *(uint32_t *)(text + 0xe8);
             }
             else {
-              uVal8 = ((uint32_t)(((uint64_t)((int16_t)((uint32_t)iVal9 >> 0x10)) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL)));
-              uVal10 = *(uint32_t *)(arg1 + 0x148);
+              event3 = ((uint32_t)(((uint64_t)((int16_t)((uint32_t)intValue9 >> 0x10)) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL)));
+              uintValue10 = *(uint32_t *)(text + 0x148);
             }
-            iVal9 = Task_New(uVal10,uVal8,&local_138);
-            local_4 = *(uint32_t *)(bPtr6 + 0x24);
-            local_8c = *(uint32_t *)(arg1 + 0x68);
-            local_8 = arg2;
-            local_90 = bPtr5;
-            uVal8 = RigidDynCubeObj_GetEvent3();
-            if ((CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)] !=
+            intValue9 = Task_New(uintValue10,event3,&localVar_138);
+            localVar_4 = *(uint32_t *)(bytePtr6 + 0x24);
+            localVar_8c = *(uint32_t *)(text + 0x68);
+            localVar_8 = owner;
+            localVar_90 = attach;
+            event3 = RigidDynCubeObj_GetEvent3();
+            if ((CodePointer *)(&globalData_00a96ae0)[(event3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue9 + 0x1c)] !=
                 (CodePointer *)0x0) {
-              (*(CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)])
-                        (iVal9,&local_90);
+              (*(CodePointer *)(&globalData_00a96ae0)[(event3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue9 + 0x1c)])
+                        (intValue9,&localVar_90);
             }
           }
         }
-        local_21c = local_21c + 1;
-      } while (local_21c < local_13c);
+        localVar_21c = localVar_21c + 1;
+      } while (localVar_21c < attachCount);
     }
   }
-  return;
+  return 0;
 }

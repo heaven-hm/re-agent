@@ -3,7 +3,7 @@
  *
  * Name      : VarString_ParseId
  * Module    : varstring
- * Signature : int32_t VarString_ParseId(char *arg1)
+ * Signature : int32_t VarString_ParseId(char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "varstring.h"
 
-int32_t VarString_ParseId(char *arg1)
+int32_t VarString_ParseId(char * text)
 {
-  bool bVal1;
-  char cVal2;
-  int32_t iVal3;
-  char * cPtr4;
-  int32_t iVal5;
+  bool byteValue1;
+  char charValue2;
+  int32_t intValue3;
+  char * charPtr4;
+  int32_t intValue5;
 
-  iVal5 = 0;
-  bVal1 = false;
-  cVal2 = *arg1;
-  iVal3 = 1;
-  cPtr4 = arg1;
-  if (cVal2 != '.') {
+  intValue5 = 0;
+  byteValue1 = false;
+  charValue2 = *text;
+  intValue3 = 1;
+  charPtr4 = text;
+  if (charValue2 != '.') {
     do {
-      if (cVal2 == '\0') break;
-      cVal2 = cPtr4[1];
-      cPtr4 = cPtr4 + 1;
-    } while (cVal2 != '.');
-    if (cPtr4 < arg1) {
+      if (charValue2 == '\0') break;
+      charValue2 = charPtr4[1];
+      charPtr4 = charPtr4 + 1;
+    } while (charValue2 != '.');
+    if (charPtr4 < text) {
       return -1;
     }
-    bVal1 = false;
+    byteValue1 = false;
   }
   while( true ) {
-    cVal2 = cPtr4[-1];
-    cPtr4 = cPtr4 + -1;
-    if ((cVal2 < '0') || ('9' < cVal2)) break;
-    bVal1 = true;
-    iVal5 = iVal5 + (cVal2 + -0x30) * iVal3;
-    iVal3 = iVal3 * 10;
-    if (cPtr4 < arg1) {
+    charValue2 = charPtr4[-1];
+    charPtr4 = charPtr4 + -1;
+    if ((charValue2 < '0') || ('9' < charValue2)) break;
+    byteValue1 = true;
+    intValue5 = intValue5 + (charValue2 + -0x30) * intValue3;
+    intValue3 = intValue3 * 10;
+    if (charPtr4 < text) {
       return -1;
     }
   }
-  if (bVal1) {
-    return iVal5;
+  if (byteValue1) {
+    return intValue5;
   }
   return -1;
 }

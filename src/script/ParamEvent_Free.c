@@ -3,7 +3,7 @@
  *
  * Name      : ParamEvent_Free
  * Module    : script
- * Signature : uint32_t ParamEvent_Free(int32_t arg1)
+ * Signature : uint32_t ParamEvent_Free(int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-uint32_t ParamEvent_Free(int32_t arg1)
+uint32_t ParamEvent_Free(int32_t index)
 {
-  (&globalData_00a758c8)[arg1] = 0;
-  return;
+  (&globalData_00a758c8)[index] = 0;
+  return 0;
 }

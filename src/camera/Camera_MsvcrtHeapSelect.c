@@ -17,93 +17,93 @@
 
 int32_t Camera_MsvcrtHeapSelect(void)
 {
-  char cVal1;
+  char charValue1;
   BOOL BVar2;
   DWORD DVar3;
-  int32_t iVal4;
-  char * cPtr5;
+  int32_t intValue4;
+  char * charPtr5;
   uint8_t unaffBL;
-  char local_1230 [4240];
-  char local_1a0 [260];
-  DWORD local_9c;
-  uint32_t local_98;
-  DWORD local_8c;
+  char localVar_1230 [4240];
+  char localVar_1a0 [260];
+  DWORD localVar_9c;
+  uint32_t localVar_98;
+  DWORD localVar_8c;
   CHAR aCStackY_18 [4];
 
   Unresolved_004A54A0();
-  local_9c = 0x94;
-  BVar2 = GetVersionExA((LPOSVERSIONINFOA)&local_9c);
-  if (((BVar2 == 0) || (local_8c != 2)) || (local_98 < 5)) {
+  localVar_9c = 0x94;
+  BVar2 = GetVersionExA((LPOSVERSIONINFOA)&localVar_9c);
+  if (((BVar2 == 0) || (localVar_8c != 2)) || (localVar_98 < 5)) {
     aCStackY_18[0] = -0x67;
     aCStackY_18[1] = 'f';
     aCStackY_18[2] = 'J';
     aCStackY_18[3] = '\0';
-    DVar3 = GetEnvironmentVariableA("__MSVCRT_HEAP_SELECT",local_1230,0x1090);
+    DVar3 = GetEnvironmentVariableA("__MSVCRT_HEAP_SELECT",localVar_1230,0x1090);
     if (DVar3 != 0) {
-      cPtr5 = local_1230;
-      while (local_1230[0] != '\0') {
-        cVal1 = *cPtr5;
-        if (('`' < cVal1) && (cVal1 < '{')) {
-          *cPtr5 = cVal1 + -0x20;
+      charPtr5 = localVar_1230;
+      while (localVar_1230[0] != '\0') {
+        charValue1 = *charPtr5;
+        if (('`' < charValue1) && (charValue1 < '{')) {
+          *charPtr5 = charValue1 + -0x20;
         }
-        cPtr5 = cPtr5 + 1;
-        local_1230[0] = *cPtr5;
+        charPtr5 = charPtr5 + 1;
+        localVar_1230[0] = *charPtr5;
       }
       aCStackY_18[0] = -0x29;
       aCStackY_18[1] = 'f';
       aCStackY_18[2] = 'J';
       aCStackY_18[3] = '\0';
-      iVal4 = Unresolved_004AAD10("__GLOBAL_HEAP_SELECTED",local_1230,0x16);
-      if (iVal4 == 0) {
-        cPtr5 = local_1230;
+      intValue4 = Crt_StringCompareBounded("__GLOBAL_HEAP_SELECTED",localVar_1230,0x16);
+      if (intValue4 == 0) {
+        charPtr5 = localVar_1230;
       }
       else {
         aCStackY_18[0] = -7;
         aCStackY_18[1] = 'f';
         aCStackY_18[2] = 'J';
         aCStackY_18[3] = '\0';
-        GetModuleFileNameA((HMODULE)0x0,local_1a0,0x104);
-        cPtr5 = local_1a0;
-        while (local_1a0[0] != '\0') {
-          cVal1 = *cPtr5;
-          if (('`' < cVal1) && (cVal1 < '{')) {
-            *cPtr5 = cVal1 + -0x20;
+        GetModuleFileNameA((HMODULE)0x0,localVar_1a0,0x104);
+        charPtr5 = localVar_1a0;
+        while (localVar_1a0[0] != '\0') {
+          charValue1 = *charPtr5;
+          if (('`' < charValue1) && (charValue1 < '{')) {
+            *charPtr5 = charValue1 + -0x20;
           }
-          cPtr5 = cPtr5 + 1;
-          local_1a0[0] = *cPtr5;
+          charPtr5 = charPtr5 + 1;
+          localVar_1a0[0] = *charPtr5;
         }
-        cPtr5 = (char *)Unresolved_004A5BB0();
+        charPtr5 = (char *)Crt_StringSearch();
       }
-      if ((cPtr5 != (char *)0x0) && (iVal4 = Unresolved_004AA0A0(), iVal4 != 0)) {
-        cPtr5 = (char *)(iVal4 + 1);
-        cVal1 = *cPtr5;
-        while (cVal1 != '\0') {
-          if (*cPtr5 == ';') {
-            *cPtr5 = '\0';
+      if ((charPtr5 != (char *)0x0) && (intValue4 = Crt_StringFindChar(), intValue4 != 0)) {
+        charPtr5 = (char *)(intValue4 + 1);
+        charValue1 = *charPtr5;
+        while (charValue1 != '\0') {
+          if (*charPtr5 == ';') {
+            *charPtr5 = '\0';
           }
           else {
-            cPtr5 = cPtr5 + 1;
+            charPtr5 = charPtr5 + 1;
           }
-          cVal1 = *cPtr5;
+          charValue1 = *charPtr5;
         }
-        builtin_memcpy(aCStackY_18,"_gJ",4);
-        iVal4 = Unresolved_004AAAE5();
-        if (iVal4 == 2) {
+        memcpy(aCStackY_18,"_gJ",4);
+        intValue4 = Unresolved_004AAAE5();
+        if (intValue4 == 2) {
           return 2;
         }
-        if (iVal4 == 3) {
+        if (intValue4 == 3) {
           return 3;
         }
-        if (iVal4 == 1) {
+        if (intValue4 == 1) {
           return 1;
         }
       }
     }
     Unresolved_004A6612();
-    iVal4 = 3 - (uint32_t)(unaffBL < 6);
+    intValue4 = 3 - (uint32_t)(unaffBL < 6);
   }
   else {
-    iVal4 = 1;
+    intValue4 = 1;
   }
-  return iVal4;
+  return intValue4;
 }

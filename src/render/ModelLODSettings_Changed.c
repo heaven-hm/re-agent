@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettings_Changed
  * Module    : render
- * Signature : uint32_t ModelLODSettings_Changed(int32_t arg1)
+ * Signature : uint32_t ModelLODSettings_Changed(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "render.h"
 
-uint32_t ModelLODSettings_Changed(int32_t arg1)
+uint32_t ModelLODSettings_Changed(int32_t text)
 {
-  float fVal1;
-  float * fPtr2;
-  int32_t iVal3;
-  float * fPtr4;
-  int32_t iVal5;
+  float floatValue1;
+  float * floatPtr2;
+  int32_t find;
+  float * floatPtr4;
+  int32_t intValue5;
 
-  iVal3 = 0;
-  fPtr2 = (float *)(arg1 + 0x30);
-  fPtr4 = fPtr2;
+  find = 0;
+  floatPtr2 = (float *)(text + 0x30);
+  floatPtr4 = floatPtr2;
   do {
-    if ((iVal3 != 0) && (*fPtr4 < fPtr4[-1])) {
-      *fPtr4 = fPtr4[-1];
+    if ((find != 0) && (*floatPtr4 < floatPtr4[-1])) {
+      *floatPtr4 = floatPtr4[-1];
     }
-    iVal3 = iVal3 + 1;
-    fPtr4 = fPtr4 + 1;
-  } while (iVal3 < 5);
-  iVal3 = VirModel_Find(arg1 + 0x20);
-  if (iVal3 != 0) {
-    *(uint32_t *)(iVal3 + 0x24) = 1;
-    iVal5 = 5;
-    fPtr4 = (float *)(iVal3 + 0x28);
+    find = find + 1;
+    floatPtr4 = floatPtr4 + 1;
+  } while (find < 5);
+  find = VirModel_Find(text + 0x20);
+  if (find != 0) {
+    *(uint32_t *)(find + 0x24) = 1;
+    intValue5 = 5;
+    floatPtr4 = (float *)(find + 0x28);
     do {
-      fVal1 = *fPtr2;
-      fPtr2 = fPtr2 + 1;
-      iVal5 = iVal5 + -1;
-      *fPtr4 = fVal1 * 4096.0;
-      fPtr4 = fPtr4 + 1;
-    } while (iVal5 != 0);
+      floatValue1 = *floatPtr2;
+      floatPtr2 = floatPtr2 + 1;
+      intValue5 = intValue5 + -1;
+      *floatPtr4 = floatValue1 * 4096.0;
+      floatPtr4 = floatPtr4 + 1;
+    } while (intValue5 != 0);
   }
-  return;
+  return 0;
 }

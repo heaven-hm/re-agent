@@ -17,17 +17,17 @@
 
 uint32_t File_Shutdown(void)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
-  uPtr3 = (uint32_t *)*globalData_00943970;
-  uPtr2 = globalData_00943970;
-  while (uPtr1 = uPtr3, uPtr1 != (uint32_t *)0x0) {
-    Script_FreeRefBlock(uPtr2);
-    uPtr2 = uPtr1;
-    uPtr3 = (uint32_t *)*uPtr1;
+  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00943970));
+  uintPtr2 = globalData_00943970;
+  while (uintPtr1 = uintPtr3, uintPtr1 != (uint32_t *)0x0) {
+    Script_FreeRefBlock(uintPtr2);
+    uintPtr2 = uintPtr1;
+    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
   }
   LocalDevice_Unregister();
-  return;
+  return 0;
 }

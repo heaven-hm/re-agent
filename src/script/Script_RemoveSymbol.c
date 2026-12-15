@@ -3,7 +3,7 @@
  *
  * Name      : Script_RemoveSymbol
  * Module    : script
- * Signature : uint32_t Script_RemoveSymbol(uint32_t arg1)
+ * Signature : uint32_t Script_RemoveSymbol(uint32_t name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-uint32_t Script_RemoveSymbol(uint32_t arg1)
+uint32_t Script_RemoveSymbol(uint32_t name)
 {
-  Script_UnregisterSymbol(arg1);
-  return;
+  Script_UnregisterSymbol(name);
+  return 0;
 }

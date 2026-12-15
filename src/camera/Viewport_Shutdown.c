@@ -22,5 +22,5 @@ uint32_t Viewport_Shutdown(void)
   Display_RemoveFrameCallback(Viewport_ResetFrame);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d98c) & 0xFFFFULL))));
   globalData_00a5ec64 = 0;
-  return;
+  return 0;
 }

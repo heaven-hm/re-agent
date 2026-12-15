@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Delete
  * Module    : modelviewbox
- * Signature : uint32_t ModelViewBox_Delete(int32_t arg1)
+ * Signature : uint32_t ModelViewBox_Delete(int32_t moveValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "modelviewbox.h"
 
-uint32_t ModelViewBox_Delete(int32_t arg1)
+uint32_t ModelViewBox_Delete(int32_t moveValue)
 {
-  int32_t iVal1;
+  int32_t deactivateEvent;
 
-  QTask_FindType(*(uint32_t *)(arg1 + 0xc4));
-  QTask_FindType(*(uint32_t *)(arg1 + 0x5c));
-  World_Free(*(uint32_t *)(arg1 + 0x58));
-  iVal1 = Level_GetDeactivateEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
-  return;
+  Task_Delete(*(uint32_t *)(moveValue + 0xc4));
+  Task_Delete(*(uint32_t *)(moveValue + 0x5c));
+  World_Free(*(uint32_t *)(moveValue + 0x58));
+  deactivateEvent = Level_GetDeactivateEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(moveValue + 0x1c)])(moveValue);
+  return 0;
 }

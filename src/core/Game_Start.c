@@ -17,14 +17,14 @@
 
 uint32_t Game_Start(void)
 {
-  int32_t iVal1;
+  int32_t playIntro;
 
   AppContext_SetName(&globalPointer_00536144);
   AppContext_SetQvmOnly(1);
   Modules_Open();
   Flow_New(0);
-  iVal1 = AppContext_GetPlayIntro();
-  if (iVal1 == 0) {
+  playIntro = AppContext_GetPlayIntro();
+  if (playIntro == 0) {
     Flow_SetRequest(4);
     return 1;
   }

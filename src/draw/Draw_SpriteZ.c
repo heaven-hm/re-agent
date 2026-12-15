@@ -3,7 +3,7 @@
  *
  * Name      : Draw_SpriteZ
  * Module    : draw
- * Signature : uint32_t Draw_SpriteZ(uint32_t *arg1, double arg2, double arg3, double arg4, double arg5, double arg6, int32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
+ * Signature : uint32_t Draw_SpriteZ(uint32_t * sheet, double coordX, double coordY, double result, double group, double valueB, int32_t frame, uint32_t unk4, uint32_t unk8, uint32_t coordZ)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "draw.h"
 
-uint32_t Draw_SpriteZ(uint32_t *arg1, double arg2, double arg3, double arg4, double arg5, double arg6, int32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
+uint32_t Draw_SpriteZ(uint32_t * sheet, double coordX, double coordY, double result, double group, double valueB, int32_t frame, uint32_t unk4, uint32_t unk8, uint32_t coordZ)
 {
-  uint32_t * uPtr1;
-  uint32_t local_5c;
-  uint32_t local_58;
-  uint32_t local_54;
-  uint32_t local_50;
-  float * local_4c;
-  float local_48;
-  float local_44;
-  uint32_t local_40;
-  uint32_t local_3c;
-  uint32_t local_38;
-  uint32_t local_34;
-  float local_30;
-  float local_2c;
-  float local_28;
-  float local_24;
-  float local_20;
-  uint32_t local_1c;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  float local_c;
-  float local_8;
-  float local_4;
+  uint32_t * uintPtr1;
+  uint32_t localVar_5c;
+  uint32_t localVar_58;
+  uint32_t localVar_54;
+  uint32_t localVar_50;
+  float * localVar_4c;
+  float localVar_48;
+  float localVar_44;
+  uint32_t localVar_40;
+  uint32_t localVar_3c;
+  uint32_t localVar_38;
+  uint32_t localVar_34;
+  float localVar_30;
+  float localVar_2c;
+  float localVar_28;
+  float localVar_24;
+  float localVar_20;
+  uint32_t localVar_1c;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  float localVar_c;
+  float localVar_8;
+  float localVar_4;
 
-  local_34 = 0x3f800000;
-  local_40 = arg10;
-  local_1c = arg10;
-  local_10 = 0x3f800000;
-  uPtr1 = (uint32_t *)(arg1[2] + arg7 * 0x24);
-  local_30 = arg4 * 0.0078125;
-  local_3c = uPtr1[5];
-  local_38 = uPtr1[6];
-  local_18 = uPtr1[7];
-  local_14 = uPtr1[8];
-  local_2c = arg5 * 0.0078125;
-  local_28 = arg6 * 0.0078125;
-  local_48 = (float)(int32_t)*(int16_t *)(uPtr1 + 2) + arg2;
-  local_44 = (float)(int32_t)*(int16_t *)((int32_t)uPtr1 + 10) + arg3;
-  local_24 = (float)(int32_t)*(int16_t *)(uPtr1 + 3) + (float)(int32_t)*(int16_t *)(uPtr1 + 2) + arg2;
-  local_4c = &local_48;
-  local_58 = arg8;
-  local_5c = 0;
-  local_54 = arg9;
-  local_50 = 2;
-  local_20 = (float)(int32_t)*(int16_t *)((int32_t)uPtr1 + 0xe) + (float)(int32_t)*(int16_t *)((int32_t)uPtr1 + 10) +
-             arg3;
-  globalData_00a84a50 = *uPtr1;
-  globalData_00a84a58 = *arg1;
-  local_c = local_30;
-  local_8 = local_2c;
-  local_4 = local_28;
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5c);
-  return;
+  localVar_34 = 0x3f800000;
+  localVar_40 = coordZ;
+  localVar_1c = coordZ;
+  localVar_10 = 0x3f800000;
+  uintPtr1 = (uint32_t *)(sheet[2] + frame * 0x24);
+  localVar_30 = result * 0.0078125;
+  localVar_3c = uintPtr1[5];
+  localVar_38 = uintPtr1[6];
+  localVar_18 = uintPtr1[7];
+  localVar_14 = uintPtr1[8];
+  localVar_2c = group * 0.0078125;
+  localVar_28 = valueB * 0.0078125;
+  localVar_48 = (float)(int32_t)*(int16_t *)(uintPtr1 + 2) + coordX;
+  localVar_44 = (float)(int32_t)*(int16_t *)((int32_t)uintPtr1 + 10) + coordY;
+  localVar_24 = (float)(int32_t)*(int16_t *)(uintPtr1 + 3) + (float)(int32_t)*(int16_t *)(uintPtr1 + 2) + coordX;
+  localVar_4c = &localVar_48;
+  localVar_58 = unk4;
+  localVar_5c = 0;
+  localVar_54 = unk8;
+  localVar_50 = 2;
+  localVar_20 = (float)(int32_t)*(int16_t *)((int32_t)uintPtr1 + 0xe) + (float)(int32_t)*(int16_t *)((int32_t)uintPtr1 + 10) +
+             coordY;
+  globalData_00a84a50 = *uintPtr1;
+  globalData_00a84a58 = *sheet;
+  localVar_c = localVar_30;
+  localVar_8 = localVar_2c;
+  localVar_4 = localVar_28;
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_5c);
+  return 0;
 }

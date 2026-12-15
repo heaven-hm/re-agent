@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Reset
  * Module    : vehicle
- * Signature : uint32_t Missile_Reset(int32_t arg1)
+ * Signature : uint32_t Missile_Reset(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,53 +15,53 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_Reset(int32_t arg1)
+uint32_t Missile_Reset(int32_t matrix)
 {
-  float fVal1;
-  uint32_t uVal2;
-  long double fVal3;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  float floatValue1;
+  uint32_t world;
+  long double radius;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_18 = 0;
-  local_14 = 0;
-  local_10 = 0;
-  local_c = 0;
-  local_8 = 0;
-  local_4 = 0;
-  uVal2 = Game_GetWorld(arg1,0);
-  RigidDynCubeObj_Init(uVal2);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  localVar_18 = 0;
+  localVar_14 = 0;
+  localVar_10 = 0;
+  localVar_c = 0;
+  localVar_8 = 0;
+  localVar_4 = 0;
+  world = Game_GetWorld(matrix,0);
+  RigidDynCubeObj_Init(world);
+  if (*(float *)(matrix + 0x9c) <= *(float *)(matrix + 0xa0)) {
+    floatValue1 = *(float *)(matrix + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(matrix + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(matrix + 0x98) <= floatValue1) {
+    if (*(float *)(matrix + 0x9c) <= *(float *)(matrix + 0xa0)) {
+      floatValue1 = *(float *)(matrix + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(matrix + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(matrix + 0x98);
   }
-  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
-  uVal2 = Game_GetWorld(arg1,&local_18,(float)(fVal3 * (long double)fVal1));
-  DynCube_Add(uVal2);
-  *(uint8_t *)(arg1 + 0x154) = 0;
-  Vehicle_Init(arg1);
-  *(uint32_t *)(arg1 + 0x740) = 0;
-  *(uint32_t *)(arg1 + 0x860) = 0;
-  *(uint32_t *)(arg1 + 0x85c) = 0;
-  *(uint32_t *)(arg1 + 0x858) = 0;
-  *(uint32_t *)(arg1 + 0x890) = 0;
-  *(uint32_t *)(arg1 + 0x894) = 0;
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(matrix + 0x6c),2);
+  world = Game_GetWorld(matrix,&localVar_18,(float)(radius * (long double)floatValue1));
+  DynCube_Add(world);
+  *(uint8_t *)(matrix + 0x154) = 0;
+  Vehicle_Init(matrix);
+  *(uint32_t *)(matrix + 0x740) = 0;
+  *(uint32_t *)(matrix + 0x860) = 0;
+  *(uint32_t *)(matrix + 0x85c) = 0;
+  *(uint32_t *)(matrix + 0x858) = 0;
+  *(uint32_t *)(matrix + 0x890) = 0;
+  *(uint32_t *)(matrix + 0x894) = 0;
+  return 0;
 }

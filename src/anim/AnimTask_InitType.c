@@ -18,23 +18,23 @@
 uint32_t AnimTask_InitType(void)
 {
   Unresolved_004A54A0();
-  QTask_RemoveEventCallback();
-  QTask_TriggerEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler();
+  TaskType_SetHandler2();
+  TaskType_SetHandler2();
   Param_GetTableEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Param_GetChangedEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Vehicle_GetStateSizeEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Vehicle_GetSaveEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Vehicle_GetLoadEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Level_GetActivateEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler2();
   Level_GetDeactivateEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler2();
   globalData_00a76c3c = ParamTable_New();
   Param_ObjectPos();
   ParamTable_Add();
@@ -52,11 +52,11 @@ uint32_t AnimTask_InitType(void)
   ParamTable_Add();
   ParamTable_Add();
   RigidDynCubeObj_GetType();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   _globalData_00a76c28 = &globalData_00a76c2c;
   _globalData_00a76c30 = &globalData_00a76c28;
   _globalData_00a76c2c = 0;
   _globalData_00a76c20 = 0x3c;
   _globalData_00a76c34 = 0x400;
-  return;
+  return 0;
 }

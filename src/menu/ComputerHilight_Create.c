@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_Create
  * Module    : menu
- * Signature : uint32_t ComputerHilight_Create(int32_t arg1)
+ * Signature : uint32_t ComputerHilight_Create(int32_t handle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_Create(int32_t arg1)
+uint32_t ComputerHilight_Create(int32_t handle)
 {
-  VarString_Init(arg1 + 0x38);
-  *(uint8_t *)(arg1 + 0x8c) = 0;
-  *(uint32_t *)(arg1 + 0x88) = 0;
-  *(uint32_t *)(arg1 + 0x18c) = 0;
-  *(uint32_t *)(arg1 + 0x290) = 0;
-  Game_DataSymbolLoad(arg1 + 0x294,string_MARKER_NONE_0053f6b4);
-  *(uint32_t *)(arg1 + 0x2b4) = 0xffffffff;
-  Game_DataSymbolLoad(arg1 + 0x2b8,string_MARKER_COLOR_NONE_0053f694);
-  *(uint32_t *)(arg1 + 0x2d8) = 0xffffffff;
-  *(uint8_t *)(arg1 + 0x2dc) = 0;
-  *(uint8_t *)(arg1 + 0x3dc) = 0;
-  QTaskList_Add(globalData_005bdc80,arg1);
-  return;
+  VarString_Init(handle + 0x38);
+  *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x8c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x88)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x290)))) = 0;
+  Game_DataSymbolLoad(handle + 0x294,string_MARKER_NONE_0053f6b4);
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x2b4)))) = 0xffffffff;
+  Game_DataSymbolLoad(handle + 0x2b8,string_MARKER_COLOR_NONE_0053f694);
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x2d8)))) = 0xffffffff;
+  *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x2dc)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x3dc)))) = 0;
+  QTaskList_Add(globalData_005bdc80,handle);
+  return 0;
 }

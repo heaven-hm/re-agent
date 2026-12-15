@@ -3,7 +3,7 @@
  *
  * Name      : AddAmmo_Create
  * Module    : addammo
- * Signature : uint32_t AddAmmo_Create(int32_t arg1)
+ * Signature : uint32_t AddAmmo_Create(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "addammo.h"
 
-uint32_t AddAmmo_Create(int32_t arg1)
+uint32_t AddAmmo_Create(int32_t task)
 {
-  *(uint32_t *)(arg1 + 0x20) = 0;
-  *(uint8_t *)(arg1 + 0x24) = 0;
-  *(uint16_t *)(arg1 + 0x44) = 0;
-  return;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x24)))) = 0;
+  *((uint16_t *)igi_ptr((uintptr_t)((task + 0x44)))) = 0;
+  return 0;
 }

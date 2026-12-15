@@ -18,7 +18,7 @@
 uint32_t HumanAI_GetDoorSlot(void)
 {
   if (globalData_0053c923 == -1) {
-    globalData_0053c923 = QTask_UnableToAllocateEven(0);
+    globalData_0053c923 = TaskEvent_Alloc(0);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : crt_flsbuf
  * Module    : core
- * Signature : uint32_t crt_flsbuf(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t crt_flsbuf(uint32_t param1, int32_t * param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "core.h"
 
-uint32_t crt_flsbuf(uint32_t arg1, int32_t *arg2)
+uint32_t crt_flsbuf(uint32_t param1, int32_t * param2)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
   int32_t * ptrVal4;
-  int32_t iVal5;
-  uint8_t * uPtr6;
+  int32_t intValue5;
+  uint8_t * uintPtr6;
 
-  ptrVal4 = arg2;
-  uVal1 = arg2[3];
-  uVal2 = arg2[4];
-  if (((uVal1 & 0x82) == 0) || ((uVal1 & 0x40) != 0)) {
+  ptrVal4 = param2;
+  uintValue1 = param2[3];
+  uintValue2 = param2[4];
+  if (((uintValue1 & 0x82) == 0) || ((uintValue1 & 0x40) != 0)) {
 label_004a7714:
-    arg2[3] = uVal1 | 0x20;
+    param2[3] = uintValue1 | 0x20;
   }
   else {
-    if ((uVal1 & 1) != 0) {
-      arg2[1] = 0;
-      if ((uVal1 & 0x10) == 0) goto label_004a7714;
-      *arg2 = arg2[2];
-      arg2[3] = uVal1 & 0xfffffffe;
+    if ((uintValue1 & 1) != 0) {
+      param2[1] = 0;
+      if ((uintValue1 & 0x10) == 0) goto label_004a7714;
+      *param2 = param2[2];
+      param2[3] = uintValue1 & 0xfffffffe;
     }
-    uVal1 = arg2[3];
-    arg2[1] = 0;
-    arg2 = (int32_t *)0x0;
-    ptrVal4[3] = uVal1 & 0xffffffef | 2;
-    if (((uVal1 & 0x10c) == 0) &&
+    uintValue1 = param2[3];
+    param2[1] = 0;
+    param2 = (int32_t *)0x0;
+    ptrVal4[3] = uintValue1 & 0xffffffef | 2;
+    if (((uintValue1 & 0x10c) == 0) &&
        (((ptrVal4 != (int32_t *)&globalData_00546860 && (ptrVal4 != (int32_t *)&globalData_00546880)) ||
-        (iVal5 = Unresolved_004AD0AE(uVal2), iVal5 == 0)))) {
+        (intValue5 = Unresolved_004AD0AE(uintValue2), intValue5 == 0)))) {
       Unresolved_004AC323(ptrVal4);
     }
     if ((*(uint16_t *)(ptrVal4 + 3) & 0x108) == 0) {
-      iVal5 = 1;
-      arg2 = (int32_t *)Unresolved_004ABEC7(uVal2,&arg1,1);
+      intValue5 = 1;
+      param2 = (int32_t *)Crt_DescriptorWrite(uintValue2,&param1,1);
     }
     else {
-      iVal3 = ptrVal4[2];
-      iVal5 = *ptrVal4 - iVal3;
-      *ptrVal4 = iVal3 + 1;
+      intValue3 = ptrVal4[2];
+      intValue5 = *ptrVal4 - intValue3;
+      *ptrVal4 = intValue3 + 1;
       ptrVal4[1] = ptrVal4[6] + -1;
-      if (iVal5 < 1) {
-        if (uVal2 == 0xffffffff) {
-          uPtr6 = &globalData_00543fb0;
+      if (intValue5 < 1) {
+        if (uintValue2 == 0xffffffff) {
+          uintPtr6 = &globalData_00543fb0;
         }
         else {
-          uPtr6 = (uint8_t *)((&globalData_00c32440)[(int32_t)uVal2 >> 5] + (uVal2 & 0x1f) * 8);
+          uintPtr6 = (uint8_t *)((&globalData_00c32440)[(int32_t)uintValue2 >> 5] + (uintValue2 & 0x1f) * 8);
         }
-        if ((uPtr6[4] & 0x20) != 0) {
-          Unresolved_004A6D7D(uVal2,0,2);
+        if ((uintPtr6[4] & 0x20) != 0) {
+          Unresolved_004A6D7D(uintValue2,0,2);
         }
       }
       else {
-        arg2 = (int32_t *)Unresolved_004ABEC7(uVal2,iVal3,iVal5);
+        param2 = (int32_t *)Crt_DescriptorWrite(uintValue2,intValue3,intValue5);
       }
-      *(uint8_t *)ptrVal4[2] = (uint8_t)arg1;
+      *(uint8_t *)ptrVal4[2] = (uint8_t)param1;
     }
-    if (arg2 == (int32_t *)iVal5) {
-      return arg1 & 0xff;
+    if (param2 == (int32_t *)intValue5) {
+      return param1 & 0xff;
     }
     ptrVal4[3] = ptrVal4[3] | 0x20;
   }

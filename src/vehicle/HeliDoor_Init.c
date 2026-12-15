@@ -17,7 +17,7 @@
 
 uint32_t HeliDoor_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -25,24 +25,24 @@ uint32_t HeliDoor_Init(void)
   uint16_t extraOutVar03;
   uint16_t extraOutVar04;
 
-  uVal1 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(string_HeliDoor_0053bb30,0x148,uVal1);
-  _globalData_0053bb18 = ((uint32_t)(((uint64_t)(globalData_0053bb18_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(uVal1,0,CarDoor_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),1,HeliDoor_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),2,VehiclePart_Delete);
-  uVal1 = MagicObj_GetMoveEvent(HeliDoor_Setup);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),uVal1);
-  uVal1 = Game_GetEvent9(Rotor_ForwardEvent9);
-  QTask_RemoveEventCallback(_globalData_0053bb18 & 0xffff,uVal1);
-  uVal1 = Game_GetEvent11(0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent0(HeliDoor_ParseArgs);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent1(EditorMagicObj_GetArgSize);
-  QTask_RemoveEventCallback(_globalData_0053bb18 & 0xffff,uVal1);
-  uVal1 = AIDetection_GetEvent0(VehiclePart_CollFilter);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),uVal1);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(string_HeliDoor_0053bb30,0x148,type);
+  _globalData_0053bb18 = ((uint32_t)(((uint64_t)(globalData_0053bb18_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
+  TaskType_SetHandler(type,0,CarDoor_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),1,HeliDoor_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),2,VehiclePart_Delete);
+  type = MagicObj_GetMoveEvent(HeliDoor_Setup);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),type);
+  type = Game_GetEvent9(Rotor_ForwardEvent9);
+  TaskType_SetHandler(_globalData_0053bb18 & 0xffff,type);
+  type = Game_GetEvent11(0);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent0(HeliDoor_ParseArgs);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent1(EditorMagicObj_GetArgSize);
+  TaskType_SetHandler(_globalData_0053bb18 & 0xffff,type);
+  type = AIDetection_GetEvent0(VehiclePart_CollFilter);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),type);
   Script_RegisterConstant(string_TASKTYPE_HELIDOOR_0053bb1c,_globalData_0053bb18 & 0xffff);
-  return;
+  return 0;
 }

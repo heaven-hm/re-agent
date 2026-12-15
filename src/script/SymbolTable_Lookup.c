@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Lookup
  * Module    : script
- * Signature : uint32_t SymbolTable_Lookup(uint32_t arg1, uint32_t *arg2, int32_t arg3)
+ * Signature : uint32_t SymbolTable_Lookup(uint32_t table, uint32_t * value, int32_t name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Lookup(uint32_t arg1, uint32_t *arg2, int32_t arg3)
+uint32_t SymbolTable_Lookup(uint32_t table, uint32_t * value, int32_t name)
 {
-  char cVal1;
+  char find;
 
-  cVal1 = SymbolTable_Find(arg1,&arg3,arg3);
-  if (cVal1 == '\0') {
-    if (arg2 != (uint32_t *)0x0) {
-      *arg2 = 0;
+  find = SymbolTable_Find(table,&name,name);
+  if (find == '\0') {
+    if (value != (uint32_t *)0x0) {
+      *value = 0;
     }
     return 0;
   }
-  if (arg2 != (uint32_t *)0x0) {
-    *arg2 = *(uint32_t *)(arg3 + 0xc);
+  if (value != (uint32_t *)0x0) {
+    *value = *((uint32_t *)igi_ptr((uintptr_t)((name + 0xc))));
   }
-  return *(uint32_t *)(arg3 + 8);
+  return *((uint32_t *)igi_ptr((uintptr_t)((name + 8))));
 }

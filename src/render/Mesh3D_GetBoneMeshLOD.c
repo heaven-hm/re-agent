@@ -3,9 +3,9 @@
  *
  * Name      : Mesh3D_GetBoneMeshLOD
  * Module    : render
- * Signature : int32_t Mesh3D_GetBoneMeshLOD(int32_t arg1)
+ * Signature : int32_t Mesh3D_GetBoneMeshLOD(int32_t object)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
- * Naming    : reference-placeholder-resolution (address-only)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,94 +15,94 @@
  */
 #include "render.h"
 
-int32_t Mesh3D_GetBoneMeshLOD(int32_t arg1)
+int32_t Mesh3D_GetBoneMeshLOD(int32_t object)
 {
-  int32_t iVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
+  int32_t intValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
   int32_t * ptrVal7;
-  int32_t iVal8;
-  uint8_t * uPtr9;
+  int32_t intValue8;
+  uint8_t * uintPtr9;
   int32_t * ptrVal10;
-  float * fPtr11;
-  int32_t iVal12;
-  int32_t iVal13;
-  long double fVal14;
-  long double fVal15;
-  uint8_t local_14 [4];
-  float local_10 [4];
+  float * floatPtr11;
+  int32_t intValue12;
+  int32_t intValue13;
+  long double floatValue14;
+  long double floatValue15;
+  uint8_t localVar_14 [4];
+  float localVar_10 [4];
 
-  ptrVal7 = *(int32_t **)(arg1 + 0x74);
+  ptrVal7 = *(int32_t **)(object + 0x74);
   if (ptrVal7 == (int32_t *)0x0) {
     return 0;
   }
-  local_10[0] = (float)((long double)*(double *)(arg1 + 0x28) - (long double)_globalData_00bcab10);
-  local_10[1] = (float)((long double)*(double *)(arg1 + 0x30) - (long double)_globalData_00bcab18);
-  iVal8 = *(int32_t *)(*(int32_t *)(*ptrVal7 + 0xc) + 0xc);
-  iVal12 = (int32_t)(int16_t)ptrVal7[0xf];
-  fVal15 = (long double)globalData_00bcaaf8 *
-           (((long double)*(double *)(arg1 + 0x20) - (long double)_globalData_00bcab08) +
-           (long double)*(float *)(iVal8 + 0x30)) +
-           (long double)globalData_00bcaafc * ((long double)local_10[0] + (long double)*(float *)(iVal8 + 0x34)) +
-           (long double)globalData_00bcab00 * ((long double)local_10[1] + (long double)*(float *)(iVal8 + 0x38));
-  fVal14 = (long double)*(float *)(arg1 + 0xa0);
+  localVar_10[0] = (float)((long double)*(double *)(object + 0x28) - (long double)_globalData_00bcab10);
+  localVar_10[1] = (float)((long double)*(double *)(object + 0x30) - (long double)_globalData_00bcab18);
+  intValue8 = *(int32_t *)(*(int32_t *)(*ptrVal7 + 0xc) + 0xc);
+  intValue12 = (int32_t)(int16_t)ptrVal7[0xf];
+  floatValue15 = (long double)globalData_00bcaaf8 *
+           (((long double)*(double *)(object + 0x20) - (long double)_globalData_00bcab08) +
+           (long double)*(float *)(intValue8 + 0x30)) +
+           (long double)globalData_00bcaafc * ((long double)localVar_10[0] + (long double)*(float *)(intValue8 + 0x34)) +
+           (long double)globalData_00bcab00 * ((long double)localVar_10[1] + (long double)*(float *)(intValue8 + 0x38));
+  floatValue14 = (long double)*(float *)(object + 0xa0);
   if (ptrVal7[9] != 0) {
-    iVal8 = 0;
-    fVal2 = (float)((long double)globalData_00bcab20 * (fVal15 - fVal14));
-    if ((float)ptrVal7[0xe] < fVal2) {
+    intValue8 = 0;
+    floatValue2 = (float)((long double)globalData_00bcab20 * (floatValue15 - floatValue14));
+    if ((float)ptrVal7[0xe] < floatValue2) {
       return -1;
     }
-    if (((float)ptrVal7[10] == 0.0) && (iVal8 = iVal12 + -1, 1 < iVal8)) {
-      iVal8 = 1;
+    if (((float)ptrVal7[10] == 0.0) && (intValue8 = intValue12 + -1, 1 < intValue8)) {
+      intValue8 = 1;
     }
-    ptrVal10 = ptrVal7 + iVal8 + 10;
-    if ((float)ptrVal7[iVal8 + 10] < fVal2) {
+    ptrVal10 = ptrVal7 + intValue8 + 10;
+    if ((float)ptrVal7[intValue8 + 10] < floatValue2) {
       do {
-        if (iVal12 + -1 <= iVal8) {
-          return iVal8;
+        if (intValue12 + -1 <= intValue8) {
+          return intValue8;
         }
-        fPtr11 = (float *)(ptrVal10 + 1);
+        floatPtr11 = (float *)(ptrVal10 + 1);
         ptrVal10 = ptrVal10 + 1;
-        iVal8 = iVal8 + 1;
-      } while (*fPtr11 < fVal2);
+        intValue8 = intValue8 + 1;
+      } while (*floatPtr11 < floatValue2);
     }
-    return iVal8;
+    return intValue8;
   }
-  iVal13 = 0;
-  fVal2 = (float)(((long double)1.0 - (long double)_globalData_0054835c) * ((long double)_globalData_00a4ee98 - fVal14) +
-                 fVal14);
-  fVal15 = fVal15 - (long double)fVal2;
-  fVal3 = (float)fVal15;
-  if ((long double)0.0 < fVal15) {
-    fVal4 = 1.0 / fVal3;
-    fVal6 = 1.0 / (_globalData_00a4ee84 * fVal2);
-    if (1 < iVal12) {
-      iVal1 = *(int32_t *)(iVal8 + 0x60);
-      iVal8 = iVal12 + -1;
-      fPtr11 = local_10;
+  intValue13 = 0;
+  floatValue2 = (float)(((long double)1.0 - (long double)_globalData_0054835c) * ((long double)_globalData_00a4ee98 - floatValue14) +
+                 floatValue14);
+  floatValue15 = floatValue15 - (long double)floatValue2;
+  floatValue3 = (float)floatValue15;
+  if ((long double)0.0 < floatValue15) {
+    floatValue4 = 1.0 / floatValue3;
+    floatValue6 = 1.0 / (_globalData_00a4ee84 * floatValue2);
+    if (1 < intValue12) {
+      intValue1 = *(int32_t *)(intValue8 + 0x60);
+      intValue8 = intValue12 + -1;
+      floatPtr11 = localVar_10;
       do {
         ptrVal7 = ptrVal7 + 1;
-        iVal8 = iVal8 + -1;
-        fVal5 = (float)*(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal7 + 0xc) + 0xc) + 0x60) / (float)iVal1;
-        *fPtr11 = fVal5 * fVal5 * fVal6;
-        fPtr11 = fPtr11 + 1;
-      } while (iVal8 != 0);
+        intValue8 = intValue8 + -1;
+        floatValue5 = (float)*(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal7 + 0xc) + 0xc) + 0x60) / (float)intValue1;
+        *floatPtr11 = floatValue5 * floatValue5 * floatValue6;
+        floatPtr11 = floatPtr11 + 1;
+      } while (intValue8 != 0);
     }
-    if (fVal4 < globalData_00bcab20 * fVal6) {
-      uPtr9 = local_14;
+    if (floatValue4 < globalData_00bcab20 * floatValue6) {
+      uintPtr9 = localVar_14;
       do {
-        if (iVal12 + -1 <= iVal13) break;
-        fPtr11 = (float *)(uPtr9 + 4);
-        uPtr9 = uPtr9 + 4;
-        iVal13 = iVal13 + 1;
-      } while (fVal4 < globalData_00bcab20 * *fPtr11);
+        if (intValue12 + -1 <= intValue13) break;
+        floatPtr11 = (float *)(uintPtr9 + 4);
+        uintPtr9 = uintPtr9 + 4;
+        intValue13 = intValue13 + 1;
+      } while (floatValue4 < globalData_00bcab20 * *floatPtr11);
     }
-    if ((iVal13 == iVal12 + -1) && (_globalData_00a4ee90 * fVal2 < globalData_00bcab20 * fVal3)) {
+    if ((intValue13 == intValue12 + -1) && (_globalData_00a4ee90 * floatValue2 < globalData_00bcab20 * floatValue3)) {
       return -1;
     }
   }
-  return iVal13;
+  return intValue13;
 }

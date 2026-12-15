@@ -27,5 +27,5 @@ uint32_t Task_ShutdownSystem(void)
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f928) & 0xFFFFULL))));
   TaskType_WarnLeaks();
   TaskEvent_WarnLeaks();
-  return;
+  return 0;
 }

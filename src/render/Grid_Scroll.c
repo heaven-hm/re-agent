@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Scroll
  * Module    : render
- * Signature : uint32_t Grid_Scroll(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t Grid_Scroll(uint32_t * group, int32_t num)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "render.h"
 
-uint32_t Grid_Scroll(uint32_t *arg1, int32_t arg2)
+uint32_t Grid_Scroll(uint32_t * group, int32_t num)
 {
-  int16_t * sPtr1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  uint32_t * uPtr7;
-  int32_t local_8;
-  uint32_t local_4;
+  int16_t * shortPtr1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  uint32_t * uintPtr7;
+  int32_t localVar_8;
+  uint32_t localVar_4;
 
-  iVal2 = (int32_t)arg1;
-  uVal5 = (uint32_t)*(int16_t *)((int32_t)arg1 + 4);
-  uPtr7 = (uint32_t *)((int32_t)arg1 + 0x10);
-  if (0 < arg2) {
-    sPtr1 = (int16_t *)((int32_t)arg1 + 6);
-    iVal6 = 0;
-    arg1 = uPtr7;
-    if (0 < *sPtr1 - arg2) {
-      local_8 = arg2 * 2;
-      arg1 = (uint32_t *)(uVal5 * arg2 + (int32_t)uPtr7);
+  intValue2 = (int32_t)group;
+  uintValue5 = (uint32_t)*(int16_t *)((int32_t)group + 4);
+  uintPtr7 = (uint32_t *)((int32_t)group + 0x10);
+  if (0 < num) {
+    shortPtr1 = (int16_t *)((int32_t)group + 6);
+    intValue6 = 0;
+    group = uintPtr7;
+    if (0 < *shortPtr1 - num) {
+      localVar_8 = num * 2;
+      group = (uint32_t *)(uintValue5 * num + (int32_t)uintPtr7);
       do {
-        *(uint16_t *)(*(int32_t *)(iVal2 + 0xc) + iVal6 * 2) =
-             *(uint16_t *)(local_8 + *(int32_t *)(iVal2 + 0xc));
-        if (0 < (int32_t)uVal5) {
-          uPtr3 = uPtr7;
-          local_4 = uVal5;
+        *(uint16_t *)(*(int32_t *)(intValue2 + 0xc) + intValue6 * 2) =
+             *(uint16_t *)(localVar_8 + *(int32_t *)(intValue2 + 0xc));
+        if (0 < (int32_t)uintValue5) {
+          uintPtr3 = uintPtr7;
+          localVar_4 = uintValue5;
           do {
-            *(uint8_t *)uPtr3 = *(uint8_t *)(((int32_t)arg1 - (int32_t)uPtr7) + (int32_t)uPtr3);
-            uPtr3 = (uint32_t *)((int32_t)uPtr3 + 1);
-            local_4 = local_4 - 1;
-          } while (local_4 != 0);
+            *(uint8_t *)uintPtr3 = *(uint8_t *)(((int32_t)group - (int32_t)uintPtr7) + (int32_t)uintPtr3);
+            uintPtr3 = (uint32_t *)((int32_t)uintPtr3 + 1);
+            localVar_4 = localVar_4 - 1;
+          } while (localVar_4 != 0);
         }
-        uPtr7 = (uint32_t *)((int32_t)uPtr7 + uVal5);
-        arg1 = (uint32_t *)((int32_t)arg1 + uVal5);
-        iVal6 = iVal6 + 1;
-        local_8 = local_8 + 2;
-      } while (iVal6 < *(int16_t *)(iVal2 + 6) - arg2);
-      arg1 = uPtr7;
+        uintPtr7 = (uint32_t *)((int32_t)uintPtr7 + uintValue5);
+        group = (uint32_t *)((int32_t)group + uintValue5);
+        intValue6 = intValue6 + 1;
+        localVar_8 = localVar_8 + 2;
+      } while (intValue6 < *(int16_t *)(intValue2 + 6) - num);
+      group = uintPtr7;
     }
-    if (iVal6 < *(int16_t *)(iVal2 + 6)) {
+    if (intValue6 < *(int16_t *)(intValue2 + 6)) {
       do {
-        *(uint16_t *)(*(int32_t *)(iVal2 + 0xc) + iVal6 * 2) = 0;
-        if (0 < (int32_t)uVal5) {
-          uPtr7 = arg1;
-          for (uVal4 = uVal5 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-            *uPtr7 = 0;
-            uPtr7 = uPtr7 + 1;
+        *(uint16_t *)(*(int32_t *)(intValue2 + 0xc) + intValue6 * 2) = 0;
+        if (0 < (int32_t)uintValue5) {
+          uintPtr7 = group;
+          for (uintValue4 = uintValue5 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+            *uintPtr7 = 0;
+            uintPtr7 = uintPtr7 + 1;
           }
-          for (uVal4 = uVal5 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-            *(uint8_t *)uPtr7 = 0;
-            uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
+          for (uintValue4 = uintValue5 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+            *(uint8_t *)uintPtr7 = 0;
+            uintPtr7 = (uint32_t *)((int32_t)uintPtr7 + 1);
           }
         }
-        arg1 = (uint32_t *)((int32_t)arg1 + uVal5);
-        iVal6 = iVal6 + 1;
-      } while (iVal6 < *(int16_t *)(iVal2 + 6));
+        group = (uint32_t *)((int32_t)group + uintValue5);
+        intValue6 = intValue6 + 1;
+      } while (intValue6 < *(int16_t *)(intValue2 + 6));
     }
   }
-  return;
+  return 0;
 }

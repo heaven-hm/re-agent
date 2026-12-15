@@ -17,8 +17,8 @@
 
 uint32_t BoneObj_AllocFade(void)
 {
-  *(int32_t *)(globalData_00a54654 + *(int32_t *)(globalData_00a54644 + globalData_00a54648 * 4) * globalData_00a54650 + globalData_00a54640) =
+  *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54654 + *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54644 + globalData_00a54648 * 4)))) * globalData_00a54650 + globalData_00a54640)))) =
        globalData_00a54648;
   globalData_00a54648 = globalData_00a54648 + 1;
-  return;
+  return 0;
 }

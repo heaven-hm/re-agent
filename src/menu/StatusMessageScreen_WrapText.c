@@ -5,7 +5,7 @@
  * Module    : menu
  * Signature : uint32_t StatusMessageScreen_WrapText(void)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,21 +17,21 @@
 
 uint32_t StatusMessageScreen_WrapText(void)
 {
-  int32_t iVal1;
-  char cVal2;
-  uint8_t uVal3;
-  bool bVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  uint32_t uVal8;
-  char * cPtr9;
-  uint32_t * uPtr10;
-  char * cPtr11;
-  char * cPtr12;
-  char * cPtr13;
-  uint8_t * uPtr14;
-  char cVal15;
+  int32_t entryOffset;
+  char charValue2;
+  uint8_t uintValue3;
+  bool byteValue4;
+  uint32_t font;
+  int32_t intValue6;
+  uint32_t uintValue7;
+  uint32_t uintValue8;
+  char * charPtr9;
+  uint32_t * uintPtr10;
+  char * entryOffset2;
+  char * charPtr12;
+  char * charPtr13;
+  uint8_t * entryOffset3;
+  char charValue15;
   int32_t iStack00000004;
   uint32_t * puStack00000008;
   char * pcStack0000000c;
@@ -41,119 +41,119 @@ uint32_t StatusMessageScreen_WrapText(void)
   float inStack00002824;
 
   Unresolved_004A54A0();
-  uVal5 = StatusMessageScreen_GetFont(inStack0000281c,inStack00002820);
-  cPtr11 = (char *)0x0;
+  font = StatusMessageScreen_GetFont(inStack0000281c,inStack00002820);
+  entryOffset2 = (char *)0x0;
   pcStack0000000c = (char *)0x3;
   iStack00000004 = 0;
-  iVal1 = inStack0000281c + 0x20 + inStack00002820 * 0x102c;
-  cPtr9 = (char *)(iVal1 + 0x2c);
-  uVal3 = **(uint8_t **)(iVal1 + 0xc);
-  **(uint8_t **)(iVal1 + 0xc) = 0;
-  puStack00000008 = (uint32_t *)(iVal1 + 0x10);
+  entryOffset = inStack0000281c + 0x20 + inStack00002820 * 0x102c;
+  charPtr9 = (char *)(entryOffset + 0x2c);
+  uintValue3 = **(uint8_t **)(entryOffset + 0xc);
+  **(uint8_t **)(entryOffset + 0xc) = 0;
+  puStack00000008 = (uint32_t *)(entryOffset + 0x10);
   do {
     Text_SetString(*puStack00000008,&globalData_00567c74);
     puStack00000008 = puStack00000008 + 1;
     pcStack0000000c = (char *)((int32_t)pcStack0000000c + -1);
   } while (pcStack0000000c != (char *)0x0);
-  cVal15 = *cPtr9;
-  cPtr12 = cPtr9;
-  if (cVal15 != '\0') {
+  charValue15 = *charPtr9;
+  charPtr12 = charPtr9;
+  if (charValue15 != '\0') {
     pcStack0000000c = &cStack00000018;
     do {
       if (8 < iStack00000004) break;
-      *cPtr9 = '\0';
-      iVal6 = Sprite_StringWidth(uVal5,cPtr12);
-      if ((inStack00002824 <= (float)iVal6) || (cVal15 == '\n')) {
-        bVal4 = true;
+      *charPtr9 = '\0';
+      intValue6 = Sprite_StringWidth(font,charPtr12);
+      if ((inStack00002824 <= (float)intValue6) || (charValue15 == '\n')) {
+        byteValue4 = true;
       }
       else {
-        bVal4 = false;
+        byteValue4 = false;
       }
-      *cPtr9 = cVal15;
-      if (bVal4) {
-        if (cPtr11 == (char *)0x0) {
-          cPtr11 = cPtr9 + -1;
+      *charPtr9 = charValue15;
+      if (byteValue4) {
+        if (entryOffset2 == (char *)0x0) {
+          entryOffset2 = charPtr9 + -1;
         }
-        cVal15 = *cPtr11;
-        uVal7 = 0xffffffff;
-        *cPtr11 = '\0';
+        charValue15 = *entryOffset2;
+        uintValue7 = 0xffffffff;
+        *entryOffset2 = '\0';
         do {
-          cPtr13 = cPtr12;
-          if (uVal7 == 0) break;
-          uVal7 = uVal7 - 1;
-          cPtr13 = cPtr12 + 1;
-          cVal2 = *cPtr12;
-          cPtr12 = cPtr13;
-        } while (cVal2 != '\0');
-        uVal7 = ~uVal7;
-        cPtr12 = cPtr13 + -uVal7;
-        cPtr13 = pcStack0000000c;
-        for (uVal8 = uVal7 >> 2; uVal8 != 0; uVal8 = uVal8 - 1) {
-          *(uint32_t *)cPtr13 = *(uint32_t *)cPtr12;
-          cPtr12 = cPtr12 + 4;
-          cPtr13 = cPtr13 + 4;
+          charPtr13 = charPtr12;
+          if (uintValue7 == 0) break;
+          uintValue7 = uintValue7 - 1;
+          charPtr13 = charPtr12 + 1;
+          charValue2 = *charPtr12;
+          charPtr12 = charPtr13;
+        } while (charValue2 != '\0');
+        uintValue7 = ~uintValue7;
+        charPtr12 = charPtr13 + -uintValue7;
+        charPtr13 = pcStack0000000c;
+        for (uintValue8 = uintValue7 >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
+          *(uint32_t *)charPtr13 = *(uint32_t *)charPtr12;
+          charPtr12 = charPtr12 + 4;
+          charPtr13 = charPtr13 + 4;
         }
         iStack00000004 = iStack00000004 + 1;
-        for (uVal7 = uVal7 & 3; uVal7 != 0; uVal7 = uVal7 - 1) {
-          *cPtr13 = *cPtr12;
-          cPtr12 = cPtr12 + 1;
-          cPtr13 = cPtr13 + 1;
+        for (uintValue7 = uintValue7 & 3; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
+          *charPtr13 = *charPtr12;
+          charPtr12 = charPtr12 + 1;
+          charPtr13 = charPtr13 + 1;
         }
         pcStack0000000c = pcStack0000000c + 0x400;
-        *cPtr11 = cVal15;
-        cPtr12 = cPtr11 + 1;
+        *entryOffset2 = charValue15;
+        charPtr12 = entryOffset2 + 1;
       }
-      if (*cPtr9 == ' ') {
-        cPtr11 = cPtr9;
+      if (*charPtr9 == ' ') {
+        entryOffset2 = charPtr9;
       }
-      cVal15 = cPtr9[1];
-      cPtr9 = cPtr9 + 1;
-    } while (cVal15 != '\0');
+      charValue15 = charPtr9[1];
+      charPtr9 = charPtr9 + 1;
+    } while (charValue15 != '\0');
   }
-  if (cPtr9 != cPtr12) {
-    uVal7 = 0xffffffff;
+  if (charPtr9 != charPtr12) {
+    uintValue7 = 0xffffffff;
     do {
-      cPtr9 = cPtr12;
-      if (uVal7 == 0) break;
-      uVal7 = uVal7 - 1;
-      cPtr9 = cPtr12 + 1;
-      cVal15 = *cPtr12;
-      cPtr12 = cPtr9;
-    } while (cVal15 != '\0');
-    uVal7 = ~uVal7;
-    cPtr9 = cPtr9 + -uVal7;
-    cPtr11 = &cStack00000018 + iStack00000004 * 0x400;
-    for (uVal8 = uVal7 >> 2; uVal8 != 0; uVal8 = uVal8 - 1) {
-      *(uint32_t *)cPtr11 = *(uint32_t *)cPtr9;
-      cPtr9 = cPtr9 + 4;
-      cPtr11 = cPtr11 + 4;
+      charPtr9 = charPtr12;
+      if (uintValue7 == 0) break;
+      uintValue7 = uintValue7 - 1;
+      charPtr9 = charPtr12 + 1;
+      charValue15 = *charPtr12;
+      charPtr12 = charPtr9;
+    } while (charValue15 != '\0');
+    uintValue7 = ~uintValue7;
+    charPtr9 = charPtr9 + -uintValue7;
+    entryOffset2 = &cStack00000018 + iStack00000004 * 0x400;
+    for (uintValue8 = uintValue7 >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
+      *(uint32_t *)entryOffset2 = *(uint32_t *)charPtr9;
+      charPtr9 = charPtr9 + 4;
+      entryOffset2 = entryOffset2 + 4;
     }
     iStack00000004 = iStack00000004 + 1;
-    for (uVal7 = uVal7 & 3; uVal7 != 0; uVal7 = uVal7 - 1) {
-      *cPtr11 = *cPtr9;
-      cPtr9 = cPtr9 + 1;
-      cPtr11 = cPtr11 + 1;
+    for (uintValue7 = uintValue7 & 3; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
+      *entryOffset2 = *charPtr9;
+      charPtr9 = charPtr9 + 1;
+      entryOffset2 = entryOffset2 + 1;
     }
   }
   if (iStack00000004 < 4) {
-    iVal6 = 0;
+    intValue6 = 0;
   }
   else {
-    iVal6 = iStack00000004 + -3;
+    intValue6 = iStack00000004 + -3;
   }
-  if (iStack00000004 <= iVal6) {
-    **(uint8_t **)(iVal1 + 0xc) = uVal3;
-    return;
+  if (iStack00000004 <= intValue6) {
+    **(uint8_t **)(entryOffset + 0xc) = uintValue3;
+    return 0;
   }
-  uPtr10 = (uint32_t *)(iVal1 + 0x10);
-  iStack00000004 = iStack00000004 - iVal6;
-  uPtr14 = &cStack00000018 + iVal6 * 0x400;
+  uintPtr10 = (uint32_t *)(entryOffset + 0x10);
+  iStack00000004 = iStack00000004 - intValue6;
+  entryOffset3 = &cStack00000018 + intValue6 * 0x400;
   do {
-    Text_SetString(*uPtr10,uPtr14);
-    uPtr14 = uPtr14 + 0x400;
-    uPtr10 = uPtr10 + 1;
+    Text_SetString(*uintPtr10,entryOffset3);
+    entryOffset3 = entryOffset3 + 0x400;
+    uintPtr10 = uintPtr10 + 1;
     iStack00000004 = iStack00000004 + -1;
   } while (iStack00000004 != 0);
-  **(uint8_t **)(iVal1 + 0xc) = uVal3;
-  return;
+  **(uint8_t **)(entryOffset + 0xc) = uintValue3;
+  return 0;
 }

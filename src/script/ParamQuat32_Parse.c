@@ -3,7 +3,7 @@
  *
  * Name      : ParamQuat32_Parse
  * Module    : script
- * Signature : uint32_t ParamQuat32_Parse(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t ParamQuat32_Parse(uint32_t quat, int32_t * count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "script.h"
 
-uint32_t ParamQuat32_Parse(uint32_t arg1, int32_t *arg2)
+uint32_t ParamQuat32_Parse(uint32_t quat, int32_t * count)
 {
-  int32_t iVal1;
-  long double fVal2;
-  long double fVal3;
-  long double fVal4;
+  int32_t intValue1;
+  long double argReal;
+  long double argReal2;
+  long double argReal3;
 
-  ParamCursor_Need(arg2,3);
-  iVal1 = *arg2;
-  fVal2 = (long double)Script_GetArgReal(arg2[1],iVal1);
-  fVal3 = (long double)Script_GetArgReal(arg2[1],iVal1 + 1);
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 2);
-  Quat_SetEuler(arg1,(float)fVal2,(float)fVal3,(float)fVal4);
-  *arg2 = *arg2 + 3;
-  return;
+  ParamCursor_Need(count,3);
+  intValue1 = *count;
+  argReal = (long double)Script_GetArgReal(count[1],intValue1);
+  argReal2 = (long double)Script_GetArgReal(count[1],intValue1 + 1);
+  argReal3 = (long double)Script_GetArgReal(count[1],intValue1 + 2);
+  Quat_SetEuler(quat,(float)argReal,(float)argReal2,(float)argReal3);
+  *count = *count + 3;
+  return 0;
 }

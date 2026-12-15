@@ -27,5 +27,5 @@ uint32_t TerrainModules_Init(void)
   WaterMesh_Open();
   HazeLayer_Open();
   TransparencyList_Init();
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Grid_LoadCharMap
  * Module    : render
- * Signature : int32_t Grid_LoadCharMap(int32_t arg1, uint32_t arg2)
+ * Signature : int32_t Grid_LoadCharMap(int32_t data, uint32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "render.h"
 
-int32_t Grid_LoadCharMap(int32_t arg1, uint32_t arg2)
+int32_t Grid_LoadCharMap(int32_t data, uint32_t text)
 {
-  uint8_t uVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint8_t * uPtr5;
-  int32_t iVal6;
+  uint8_t uintValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint8_t * uintPtr5;
+  int32_t intValue6;
 
-  Sprite_SetFixed(arg2,1);
-  iVal2 = Grid_New(*(uint32_t *)(arg1 + 0x10),*(uint32_t *)(arg1 + 0x14),arg2);
-  iVal3 = 0;
-  iVal4 = 0;
-  if (*(int32_t *)(arg1 + 0x14) < 1) {
-    return iVal2;
+  Sprite_SetFixed(text,1);
+  intValue2 = Grid_New(*(uint32_t *)(data + 0x10),*(uint32_t *)(data + 0x14),text);
+  intValue3 = 0;
+  intValue4 = 0;
+  if (*(int32_t *)(data + 0x14) < 1) {
+    return intValue2;
   }
   do {
-    iVal6 = 0;
-    if (0 < *(int32_t *)(arg1 + 0x10)) {
-      uPtr5 = (uint8_t *)(iVal4 * 0x10 + 0x24 + arg1);
+    intValue6 = 0;
+    if (0 < *(int32_t *)(data + 0x10)) {
+      uintPtr5 = (uint8_t *)(intValue4 * 0x10 + 0x24 + data);
       do {
-        uVal1 = *uPtr5;
-        uPtr5 = uPtr5 + 0x10;
-        *(uint8_t *)(iVal4 + 0x10 + iVal2) = uVal1;
-        iVal4 = iVal4 + 1;
-        iVal6 = iVal6 + 1;
-      } while (iVal6 < *(int32_t *)(arg1 + 0x10));
+        uintValue1 = *uintPtr5;
+        uintPtr5 = uintPtr5 + 0x10;
+        *(uint8_t *)(intValue4 + 0x10 + intValue2) = uintValue1;
+        intValue4 = intValue4 + 1;
+        intValue6 = intValue6 + 1;
+      } while (intValue6 < *(int32_t *)(data + 0x10));
     }
-    iVal3 = iVal3 + 1;
-  } while (iVal3 < *(int32_t *)(arg1 + 0x14));
-  return iVal2;
+    intValue3 = intValue3 + 1;
+  } while (intValue3 < *(int32_t *)(data + 0x14));
+  return intValue2;
 }

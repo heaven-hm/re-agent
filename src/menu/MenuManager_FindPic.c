@@ -3,9 +3,9 @@
  *
  * Name      : MenuManager_FindPic
  * Module    : menu
- * Signature : uint32_t MenuManager_FindPic(int32_t arg1, char *arg2)
+ * Signature : uint32_t MenuManager_FindPic(int32_t minimap, char * name)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_FindPic(int32_t arg1, char *arg2)
+uint32_t MenuManager_FindPic(int32_t minimap, char * name)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
   char * _Str2;
 
-  iVal2 = 0;
-  if (0 < *(int16_t *)(arg1 + 0x2668)) {
-    _Str2 = (char *)(arg1 + 0x1de4);
+  intValue2 = 0;
+  if (0 < *((int16_t *)igi_ptr((uintptr_t)((minimap + 0x2668))))) {
+    _Str2 = ((char *)igi_ptr((uintptr_t)((minimap + 0x1de4))));
     do {
-      iVal1 = Unresolved_004A5980(arg2,_Str2);
-      if (iVal1 == 0) {
-        return *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e24 + iVal2 * 0x44));
+      intValue1 = Crt_StringCompareInsensitive(name,_Str2);
+      if (intValue1 == 0) {
+        return *(uint32_t *)(uintptr_t)(int64_t)((minimap + 0x1e24 + intValue2 * 0x44));
       }
-      iVal2 = iVal2 + 1;
+      intValue2 = intValue2 + 1;
       _Str2 = _Str2 + 0x44;
-    } while (iVal2 < *(int16_t *)(arg1 + 0x2668));
+    } while (intValue2 < *((int16_t *)igi_ptr((uintptr_t)((minimap + 0x2668)))));
   }
   return 0;
 }

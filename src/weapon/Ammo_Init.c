@@ -19,6 +19,6 @@ uint32_t Ammo_Init(void)
 {
   ParamEnum_Init(&globalData_005c10f0);
   ParamEnum_AddConstants(&globalData_005c10f0,string_AMMO_ID_005408ec);
-  globalData_005c10e8 = QTask_UnableToAllocateEven(0);
-  return;
+  globalData_005c10e8 = TaskEvent_Alloc(0);
+  return 0;
 }

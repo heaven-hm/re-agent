@@ -18,5 +18,5 @@
 uint32_t PushButton_Shutdown(void)
 {
   TaskType_Free(globalData_0054f718);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_GetSpeed
  * Module    : vehicle
- * Signature : long double CarAI_GetSpeed(double *arg1)
+ * Signature : long double CarAI_GetSpeed(double * aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,163 +15,163 @@
  */
 #include "vehicle.h"
 
-long double CarAI_GetSpeed(double *arg1)
+long double CarAI_GetSpeed(double * aiState)
 {
-  double * dPtr1;
-  uint32_t uVal2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
-  int32_t iVal5;
-  double * dPtr6;
-  double ** dPtrPtr7;
-  long double fVal8;
+  double * carPos;
+  uint32_t type;
+  uint32_t * node;
+  int32_t moveCmd;
+  int32_t node2;
+  double * doublePtr6;
+  double ** doublePtrPtr7;
+  long double floatValue8;
   double * apdStack_a8 [6];
-  double local_80;
-  double local_78;
-  double local_70;
-  double local_68;
-  double local_60;
-  double local_58;
-  double local_50;
-  double local_48;
-  double local_40;
-  double local_38;
-  double local_30;
-  double local_28;
-  double local_20;
-  uint8_t local_18 [24];
+  double localVar_80;
+  double localVar_78;
+  double localVar_70;
+  double localVar_68;
+  double localVar_60;
+  double localVar_58;
+  double localVar_50;
+  double localVar_48;
+  double localVar_40;
+  double localVar_38;
+  double localVar_30;
+  double localVar_28;
+  double localVar_20;
+  uint8_t localVar_18 [24];
 
-  apdStack_a8[5] = arg1;
+  apdStack_a8[5] = aiState;
   apdStack_a8[4] = (double *)0x4255b7;
-  dPtr1 = (double *)CarAI_GetCarPos();
+  carPos = (double *)CarAI_GetCarPos();
   apdStack_a8[3] = (double *)0x4255c2;
-  apdStack_a8[4] = arg1 + 6;
-  uVal2 = PatrolRoute_Current();
+  apdStack_a8[4] = aiState + 6;
+  type = PatrolRoute_Current();
   apdStack_a8[2] = (double *)0x4255ca;
-  apdStack_a8[3] = (double *)uVal2;
+  apdStack_a8[3] = (double *)type;
   PatrolPathCommand_GetType();
-  apdStack_a8[2] = *(double **)(arg1 + 0xd);
-  apdStack_a8[1] = &local_60;
+  apdStack_a8[2] = *(double **)(aiState + 0xd);
+  apdStack_a8[1] = &localVar_60;
   apdStack_a8[0] = (double *)0x4255d8;
   Graph_GetNodePos();
-  local_78 = *dPtr1 - local_60;
-  apdStack_a8[0] = &local_78;
-  local_70 = dPtr1[1] - local_58;
-  local_68 = dPtr1[2] - local_50;
-  fVal8 = (long double)Vec3d_LengthSq();
-  local_80 = (double)fVal8;
-  if (fVal8 <= (long double)1677721600.0) {
+  localVar_78 = *carPos - localVar_60;
+  apdStack_a8[0] = &localVar_78;
+  localVar_70 = carPos[1] - localVar_58;
+  localVar_68 = carPos[2] - localVar_50;
+  floatValue8 = (long double)Vec3d_LengthSq();
+  localVar_80 = (double)floatValue8;
+  if (floatValue8 <= (long double)1677721600.0) {
     apdStack_a8[4] = (double *)0x4256f9;
-    apdStack_a8[5] = (double *)uVal2;
+    apdStack_a8[5] = (double *)type;
     apdStack_a8[4] = (double *)GameScreen_GetView();
-    apdStack_a8[3] = *(double **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2c));
+    apdStack_a8[3] = *(double **)(uintptr_t)(int64_t)(((int32_t)aiState + 0x2c));
     apdStack_a8[2] = (double *)0x425703;
-    iVal5 = Graph_GetNode();
-    apdStack_a8[1] = (double *)local_18;
+    node2 = Graph_GetNode();
+    apdStack_a8[1] = (double *)localVar_18;
     apdStack_a8[0] = (double *)0x425713;
-    apdStack_a8[2] = (double *)iVal5;
+    apdStack_a8[2] = (double *)node2;
     Graph_GetNodePos();
-    if (iVal5 == *(int32_t *)(arg1 + 0xd)) {
+    if (node2 == *(int32_t *)(aiState + 0xd)) {
       apdStack_a8[4] = (double *)(uintptr_t)(int64_t)(0x4257e8);
-      apdStack_a8[5] = arg1 + 6;
-      iVal5 = PatrolRoute_Next();
-      if (iVal5 == 0) goto label_004257d4;
+      apdStack_a8[5] = aiState + 6;
+      node2 = PatrolRoute_Next();
+      if (node2 == 0) goto label_004257d4;
       apdStack_a8[4] = (double *)0x4257f7;
-      apdStack_a8[5] = (double *)iVal5;
-      uVal2 = PatrolPathCommand_GetType();
+      apdStack_a8[5] = (double *)node2;
+      type = PatrolPathCommand_GetType();
       apdStack_a8[3] = (double *)0x4257ff;
-      apdStack_a8[4] = (double *)uVal2;
-      iVal4 = CarAI_IsMoveCmd();
-      if (iVal4 == 0) {
+      apdStack_a8[4] = (double *)type;
+      moveCmd = CarAI_IsMoveCmd();
+      if (moveCmd == 0) {
         apdStack_a8[4] = (double *)0x425891;
-        apdStack_a8[5] = (double *)uVal2;
-        iVal5 = CarAI_IsStopCmd();
-        if (iVal5 != 0) {
-          return (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x6c)) * (long double)local_80 *
+        apdStack_a8[5] = (double *)type;
+        node2 = CarAI_IsStopCmd();
+        if (node2 != 0) {
+          return (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)aiState + 0x6c)) * (long double)localVar_80 *
                  (long double)5.960464477539063e-10;
         }
         goto label_004257d4;
       }
       apdStack_a8[4] = (double *)0x425810;
-      apdStack_a8[5] = (double *)iVal5;
+      apdStack_a8[5] = (double *)node2;
       apdStack_a8[4] = (double *)GameScreen_GetView();
-      apdStack_a8[3] = *(double **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2c));
+      apdStack_a8[3] = *(double **)(uintptr_t)(int64_t)(((int32_t)aiState + 0x2c));
       apdStack_a8[2] = (double *)0x42581a;
-      uPtr3 = (uint32_t *)Graph_GetNode();
-      apdStack_a8[1] = &local_30;
+      node = (uint32_t *)Graph_GetNode();
+      apdStack_a8[1] = &localVar_30;
       apdStack_a8[0] = (double *)0x425827;
-      apdStack_a8[2] = (double *)uPtr3;
+      apdStack_a8[2] = (double *)node;
       Graph_GetNodePos();
-      apdStack_a8[0] = arg1;
-      CarAI_GetPathPos(&local_30,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2c)),&local_30,*uPtr3);
-      local_48 = local_30 - local_60;
-      local_40 = local_28 - local_58;
-      local_38 = local_20 - local_50;
-      fVal8 = (long double)Vec3d_Angle(&local_78,&local_48);
+      apdStack_a8[0] = aiState;
+      CarAI_GetPathPos(&localVar_30,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)aiState + 0x2c)),&localVar_30,*node);
+      localVar_48 = localVar_30 - localVar_60;
+      localVar_40 = localVar_28 - localVar_58;
+      localVar_38 = localVar_20 - localVar_50;
+      floatValue8 = (long double)Vec3d_Angle(&localVar_78,&localVar_48);
     }
     else {
-      apdStack_a8[4] = *(double **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2c));
-      apdStack_a8[5] = (double *)local_18;
-      apdStack_a8[3] = &local_80;
+      apdStack_a8[4] = *(double **)(uintptr_t)(int64_t)(((int32_t)aiState + 0x2c));
+      apdStack_a8[5] = (double *)localVar_18;
+      apdStack_a8[3] = &localVar_80;
       apdStack_a8[2] = (double *)0x425734;
       AIGraph_FindNearest();
-      apdStack_a8[3] = *(double **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2c));
-      apdStack_a8[4] = (double *)(uintptr_t)(int64_t)(igi_read_pointer32((const void *)&(local_80), 0));
-      apdStack_a8[5] = arg1;
-      apdStack_a8[2] = arg1;
+      apdStack_a8[3] = *(double **)(uintptr_t)(int64_t)(((int32_t)aiState + 0x2c));
+      apdStack_a8[4] = (double *)(uintptr_t)(int64_t)(igi_read_pointer32((const void *)&(localVar_80), 0));
+      apdStack_a8[5] = aiState;
+      apdStack_a8[2] = aiState;
       apdStack_a8[1] = (double *)0x425749;
       apdStack_a8[2] = (double *)CarAI_GetCarPos();
       apdStack_a8[1] = (double *)0x425752;
-      uPtr3 = (uint32_t *)CarAI_NextNode();
-      apdStack_a8[0] = &local_30;
-      apdStack_a8[1] = (double *)uPtr3;
+      node = (uint32_t *)CarAI_NextNode();
+      apdStack_a8[0] = &localVar_30;
+      apdStack_a8[1] = (double *)node;
       Graph_GetNodePos();
       CarAI_GetPathPos
-                (&local_30,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2c)),&local_30,*uPtr3,arg1);
-      local_48 = local_30 - local_60;
-      local_40 = local_28 - local_58;
-      local_38 = local_20 - local_50;
-      fVal8 = (long double)Vec3d_Angle(&local_78,&local_48);
+                (&localVar_30,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)aiState + 0x2c)),&localVar_30,*node,aiState);
+      localVar_48 = localVar_30 - localVar_60;
+      localVar_40 = localVar_28 - localVar_58;
+      localVar_38 = localVar_20 - localVar_50;
+      floatValue8 = (long double)Vec3d_Angle(&localVar_78,&localVar_48);
     }
-    if (*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x6c)) < 5.0) {
+    if (*(float *)(uintptr_t)(int64_t)(((int32_t)aiState + 0x6c)) < 5.0) {
 label_004257d4:
-      return (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x6c));
+      return (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)aiState + 0x6c));
     }
   }
   else {
-    local_78 = -local_78;
-    iVal5 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x4c));
-    local_70 = -local_70;
-    local_68 = -local_68;
-    local_30 = (double)*(float *)(iVal5 + 0x70) * local_78 +
-               (double)*(float *)(iVal5 + 0x7c) * local_70 +
-               (double)*(float *)(iVal5 + 0x88) * local_68;
-    local_28 = (double)*(float *)(iVal5 + 0x74) * local_78 +
-               (double)*(float *)(iVal5 + 0x80) * local_70 +
-               (double)*(float *)(iVal5 + 0x8c) * local_68;
-    local_20 = (double)*(float *)(iVal5 + 0x78) * local_78 +
-               (double)*(float *)(iVal5 + 0x84) * local_70 +
-               (double)*(float *)(iVal5 + 0x90) * local_68;
-    dPtr1 = &local_30;
-    dPtr6 = &local_78;
-    for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-      *(uint32_t *)dPtr6 = *(uint32_t *)dPtr1;
-      dPtr1 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 4));
-      dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+    localVar_78 = -localVar_78;
+    node2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)aiState + 0x4c));
+    localVar_70 = -localVar_70;
+    localVar_68 = -localVar_68;
+    localVar_30 = (double)*(float *)(node2 + 0x70) * localVar_78 +
+               (double)*(float *)(node2 + 0x7c) * localVar_70 +
+               (double)*(float *)(node2 + 0x88) * localVar_68;
+    localVar_28 = (double)*(float *)(node2 + 0x74) * localVar_78 +
+               (double)*(float *)(node2 + 0x80) * localVar_70 +
+               (double)*(float *)(node2 + 0x8c) * localVar_68;
+    localVar_20 = (double)*(float *)(node2 + 0x78) * localVar_78 +
+               (double)*(float *)(node2 + 0x84) * localVar_70 +
+               (double)*(float *)(node2 + 0x90) * localVar_68;
+    carPos = &localVar_30;
+    doublePtr6 = &localVar_78;
+    for (node2 = 6; node2 != 0; node2 = node2 + -1) {
+      *(uint32_t *)doublePtr6 = *(uint32_t *)carPos;
+      carPos = (double *)(uintptr_t)(int64_t)(((int32_t)carPos + 4));
+      doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
     }
-    dPtr1 = &local_30;
-    dPtrPtr7 = apdStack_a8;
-    for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-      *dPtrPtr7 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr1);
-      dPtr1 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 4));
-      dPtrPtr7 = dPtrPtr7 + 1;
+    carPos = &localVar_30;
+    doublePtrPtr7 = apdStack_a8;
+    for (node2 = 6; node2 != 0; node2 = node2 + -1) {
+      *doublePtrPtr7 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)carPos);
+      carPos = (double *)(uintptr_t)(int64_t)(((int32_t)carPos + 4));
+      doublePtrPtr7 = doublePtrPtr7 + 1;
     }
-    fVal8 = (long double)Vec3d_YawAngle();
-    if (fVal8 < (long double)0.0) {
-      fVal8 = -fVal8;
+    floatValue8 = (long double)Vec3d_YawAngle();
+    if (floatValue8 < (long double)0.0) {
+      floatValue8 = -floatValue8;
     }
   }
-  return ((long double)3.1415926535897944 - fVal8) *
-         ((long double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x6c)) - (long double)5.0) * (long double)0.3183098861837905 +
+  return ((long double)3.1415926535897944 - floatValue8) *
+         ((long double)*(float *)(uintptr_t)(int64_t)(((int32_t)aiState + 0x6c)) - (long double)5.0) * (long double)0.3183098861837905 +
          (long double)5.0;
 }

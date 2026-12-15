@@ -3,7 +3,7 @@
  *
  * Name      : FreeCamera_Run
  * Module    : misc
- * Signature : uint32_t FreeCamera_Run(int32_t arg1)
+ * Signature : uint32_t FreeCamera_Run(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-uint32_t FreeCamera_Run(int32_t arg1)
+uint32_t FreeCamera_Run(int32_t count)
 {
-  uint32_t uVal1;
+  uint32_t frame;
 
-  if (*(char *)(arg1 + 0x84) != '\0') {
-    uVal1 = Screen_GetFrame(0,0,0);
-    Camera_Set(*(uint32_t *)(arg1 + 0x88),arg1 + 0x48,arg1 + 0x20,
-                       *(uint32_t *)(arg1 + 0x60),0x3f800000,0x42c80000,uVal1);
+  if (*(char *)(count + 0x84) != '\0') {
+    frame = Screen_GetFrame(0,0,0);
+    Camera_Set(*(uint32_t *)(count + 0x88),count + 0x48,count + 0x20,
+                       *(uint32_t *)(count + 0x60),0x3f800000,0x42c80000,frame);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Render
  * Module    : world
- * Signature : uint32_t Sector_Render(int32_t arg1)
+ * Signature : uint32_t Sector_Render(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "world.h"
 
-uint32_t Sector_Render(int32_t arg1)
+uint32_t Sector_Render(int32_t text)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
+  int32_t drawRigidMethod;
+  uint32_t event2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
   int32_t * ptrVal5;
-  uint32_t * uPtr6;
-  int32_t stackI_54;
-  uint32_t stackU_50;
-  uint32_t stackU_4c;
-  uint32_t stackU_48;
-  uint32_t stackU_44;
-  uint32_t stackArr_40 [6];
-  uint32_t stackArr_28 [10];
+  uint32_t * uintPtr6;
+  int32_t stackInt_54;
+  uint32_t stackUint_50;
+  uint32_t stackUint_4c;
+  uint32_t stackUint_48;
+  uint32_t stackUint_44;
+  uint32_t stackBytes_40 [6];
+  uint32_t stackBytes_28 [10];
 
-  stackU_50 = globalData_00a5e35c;
-  stackI_54 = arg1;
-  stackU_4c = globalData_00a5e334;
-  stackU_48 = globalData_00a5e330;
-  stackU_44 = globalData_00a5e310;
-  iVal1 = Mesh3D_GetDrawRigidMethod();
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal1]))(&stackI_54);
-  iVal1 = *(int32_t *)(arg1 + 0xe8);
-  uPtr4 = (uint32_t *)(arg1 + 0x20);
-  uPtr6 = stackArr_40;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr6 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr6 = uPtr6 + 1;
+  stackUint_50 = globalData_00a5e35c;
+  stackInt_54 = text;
+  stackUint_4c = globalData_00a5e334;
+  stackUint_48 = globalData_00a5e330;
+  stackUint_44 = globalData_00a5e310;
+  drawRigidMethod = Mesh3D_GetDrawRigidMethod();
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[drawRigidMethod]))(&stackInt_54);
+  drawRigidMethod = *(int32_t *)(text + 0xe8);
+  uintPtr4 = (uint32_t *)(text + 0x20);
+  uintPtr6 = stackBytes_40;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr6 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr4 = (uint32_t *)(arg1 + 0x70);
-  uPtr6 = stackArr_28;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr6 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr4 = (uint32_t *)(text + 0x70);
+  uintPtr6 = stackBytes_28;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr6 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  ptrVal5 = *(int32_t **)(iVal1 + 8);
+  ptrVal5 = *(int32_t **)(drawRigidMethod + 8);
   if ((*ptrVal5 != 0) && (ptrVal5 != (int32_t *)0x0)) {
     while( true ) {
-      uVal2 = RigidDynCubeObj_GetEvent2();
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)])
-                (ptrVal5,stackArr_40);
+      event2 = RigidDynCubeObj_GetEvent2();
+      (*(CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)])
+                (ptrVal5,stackBytes_40);
       ptrVal5 = (int32_t *)*ptrVal5;
       if (ptrVal5 == (int32_t *)0x0) break;
       if ((*ptrVal5 == 0) || (ptrVal5 == (int32_t *)0x0)) break;
     }
   }
-  ptrVal5 = *(int32_t **)(arg1 + 8);
+  ptrVal5 = *(int32_t **)(text + 8);
   if (*ptrVal5 != 0) {
     while (ptrVal5 != (int32_t *)0x0) {
-      uVal2 = RigidDynCubeObj_GetEvent2();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)] !=
+      event2 = RigidDynCubeObj_GetEvent2();
+      if ((CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)] !=
           (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)])
-                  (ptrVal5,stackArr_40);
+        (*(CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)])
+                  (ptrVal5,stackBytes_40);
       }
       ptrVal5 = (int32_t *)*ptrVal5;
       if ((ptrVal5 == (int32_t *)0x0) || (*ptrVal5 == 0)) break;
     }
   }
-  iVal1 = 0;
-  if (0 < *(int32_t *)(arg1 + 0x138)) {
+  drawRigidMethod = 0;
+  if (0 < *(int32_t *)(text + 0x138)) {
     do {
-      iVal3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x134) + iVal1 * 4) * *(int32_t *)(arg1 + 0x140) +
-                      *(int32_t *)(arg1 + 0x130));
-      if (*(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c) * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c) * 4))(iVal3,0);
+      intValue3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(text + 0x134) + drawRigidMethod * 4) * *(int32_t *)(text + 0x140) +
+                      *(int32_t *)(text + 0x130));
+      if (*(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c) * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c) * 4))(intValue3,0);
       }
-      iVal1 = iVal1 + 1;
-    } while (iVal1 < *(int32_t *)(arg1 + 0x138));
+      drawRigidMethod = drawRigidMethod + 1;
+    } while (drawRigidMethod < *(int32_t *)(text + 0x138));
   }
-  return;
+  return 0;
 }

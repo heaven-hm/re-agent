@@ -3,7 +3,7 @@
  *
  * Name      : SkyTask_Render
  * Module    : fx
- * Signature : uint32_t SkyTask_Render(int32_t arg1)
+ * Signature : uint32_t SkyTask_Render(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "fx.h"
 
-uint32_t SkyTask_Render(int32_t arg1)
+uint32_t SkyTask_Render(int32_t task)
 {
-  Debug_Log(*(uint32_t *)(arg1 + 0x70),*(uint32_t *)(arg1 + 0x6c));
-  return;
+  Debug_Log(*(uint32_t *)(task + 0x70),*(uint32_t *)(task + 0x6c));
+  return 0;
 }

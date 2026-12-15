@@ -24,5 +24,5 @@ uint32_t QObj_Close(void)
   TaskEvent_Free(5);
   TaskEvent_Free(6);
   TaskEvent_Free(globalData_0054863a);
-  return;
+  return 0;
 }

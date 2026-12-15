@@ -24,5 +24,5 @@ uint32_t HumanAIConfig_Shutdown(void)
   QTaskList_Free(globalData_005690c8);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005383d8) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005383da) & 0xFFFFULL))));
-  return;
+  return 0;
 }

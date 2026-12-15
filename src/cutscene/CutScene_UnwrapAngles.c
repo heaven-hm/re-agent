@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_UnwrapAngles
  * Module    : cutscene
- * Signature : uint32_t CutScene_UnwrapAngles(int32_t *arg1, int32_t arg2)
+ * Signature : uint32_t CutScene_UnwrapAngles(int32_t * keys, int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,70 +15,70 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_UnwrapAngles(int32_t *arg1, int32_t arg2)
+uint32_t CutScene_UnwrapAngles(int32_t * keys, int32_t count)
 {
-  float fVal1;
-  int32_t iVal2;
+  float floatValue1;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  float local_8;
-  float local_4;
+  float localVar_8;
+  float localVar_4;
 
-  iVal2 = *arg1;
-  local_8 = *(float *)(iVal2 + 0x40);
-  local_4 = *(float *)(iVal2 + 0x44);
-  if (1 < arg2) {
-    arg2 = arg2 + -1;
-    ptrVal3 = arg1;
-    arg1 = (int32_t *)(uintptr_t)(int64_t)(*(float *)(iVal2 + 0x3c));
+  intValue2 = *keys;
+  localVar_8 = *(float *)(intValue2 + 0x40);
+  localVar_4 = *(float *)(intValue2 + 0x44);
+  if (1 < count) {
+    count = count + -1;
+    ptrVal3 = keys;
+    keys = (int32_t *)(uintptr_t)(int64_t)(*(float *)(intValue2 + 0x3c));
     do {
       ptrVal3 = ptrVal3 + 2;
-      iVal2 = *ptrVal3;
-      fVal1 = *(float *)(iVal2 + 0x3c);
-      while (3.1415927 < fVal1 - igi_pointer_float(arg1)) {
-        *(float *)(iVal2 + 0x3c) = *(float *)(iVal2 + 0x3c) - 6.2831855;
-        iVal2 = *ptrVal3;
-        fVal1 = *(float *)(iVal2 + 0x3c);
+      intValue2 = *ptrVal3;
+      floatValue1 = *(float *)(intValue2 + 0x3c);
+      while (3.1415927 < floatValue1 - igi_pointer_float(keys)) {
+        *(float *)(intValue2 + 0x3c) = *(float *)(intValue2 + 0x3c) - 6.2831855;
+        intValue2 = *ptrVal3;
+        floatValue1 = *(float *)(intValue2 + 0x3c);
       }
-      iVal2 = *ptrVal3;
-      fVal1 = *(float *)(iVal2 + 0x3c);
-      while (fVal1 - igi_pointer_float(arg1) < -3.1415927) {
-        *(float *)(iVal2 + 0x3c) = *(float *)(iVal2 + 0x3c) + 6.2831855;
-        iVal2 = *ptrVal3;
-        fVal1 = *(float *)(iVal2 + 0x3c);
+      intValue2 = *ptrVal3;
+      floatValue1 = *(float *)(intValue2 + 0x3c);
+      while (floatValue1 - igi_pointer_float(keys) < -3.1415927) {
+        *(float *)(intValue2 + 0x3c) = *(float *)(intValue2 + 0x3c) + 6.2831855;
+        intValue2 = *ptrVal3;
+        floatValue1 = *(float *)(intValue2 + 0x3c);
       }
-      iVal2 = *ptrVal3;
-      arg1 = *(int32_t **)(iVal2 + 0x3c);
-      fVal1 = *(float *)(iVal2 + 0x40);
-      while (3.1415927 < fVal1 - local_8) {
-        *(float *)(iVal2 + 0x40) = *(float *)(iVal2 + 0x40) - 6.2831855;
-        iVal2 = *ptrVal3;
-        fVal1 = *(float *)(iVal2 + 0x40);
+      intValue2 = *ptrVal3;
+      keys = *(int32_t **)(intValue2 + 0x3c);
+      floatValue1 = *(float *)(intValue2 + 0x40);
+      while (3.1415927 < floatValue1 - localVar_8) {
+        *(float *)(intValue2 + 0x40) = *(float *)(intValue2 + 0x40) - 6.2831855;
+        intValue2 = *ptrVal3;
+        floatValue1 = *(float *)(intValue2 + 0x40);
       }
-      iVal2 = *ptrVal3;
-      fVal1 = *(float *)(iVal2 + 0x40);
-      while (fVal1 - local_8 < -3.1415927) {
-        *(float *)(iVal2 + 0x40) = *(float *)(iVal2 + 0x40) + 6.2831855;
-        iVal2 = *ptrVal3;
-        fVal1 = *(float *)(iVal2 + 0x40);
+      intValue2 = *ptrVal3;
+      floatValue1 = *(float *)(intValue2 + 0x40);
+      while (floatValue1 - localVar_8 < -3.1415927) {
+        *(float *)(intValue2 + 0x40) = *(float *)(intValue2 + 0x40) + 6.2831855;
+        intValue2 = *ptrVal3;
+        floatValue1 = *(float *)(intValue2 + 0x40);
       }
-      iVal2 = *ptrVal3;
-      local_8 = *(float *)(iVal2 + 0x40);
-      fVal1 = *(float *)(iVal2 + 0x44);
-      while (3.1415927 < fVal1 - local_4) {
-        *(float *)(iVal2 + 0x44) = *(float *)(iVal2 + 0x44) - 6.2831855;
-        iVal2 = *ptrVal3;
-        fVal1 = *(float *)(iVal2 + 0x44);
+      intValue2 = *ptrVal3;
+      localVar_8 = *(float *)(intValue2 + 0x40);
+      floatValue1 = *(float *)(intValue2 + 0x44);
+      while (3.1415927 < floatValue1 - localVar_4) {
+        *(float *)(intValue2 + 0x44) = *(float *)(intValue2 + 0x44) - 6.2831855;
+        intValue2 = *ptrVal3;
+        floatValue1 = *(float *)(intValue2 + 0x44);
       }
-      iVal2 = *ptrVal3;
-      fVal1 = *(float *)(iVal2 + 0x44);
-      while (fVal1 - local_4 < -3.1415927) {
-        *(float *)(iVal2 + 0x44) = *(float *)(iVal2 + 0x44) + 6.2831855;
-        iVal2 = *ptrVal3;
-        fVal1 = *(float *)(iVal2 + 0x44);
+      intValue2 = *ptrVal3;
+      floatValue1 = *(float *)(intValue2 + 0x44);
+      while (floatValue1 - localVar_4 < -3.1415927) {
+        *(float *)(intValue2 + 0x44) = *(float *)(intValue2 + 0x44) + 6.2831855;
+        intValue2 = *ptrVal3;
+        floatValue1 = *(float *)(intValue2 + 0x44);
       }
-      arg2 = arg2 + -1;
-      local_4 = *(float *)(*ptrVal3 + 0x44);
-    } while (arg2 != 0);
+      count = count + -1;
+      localVar_4 = *(float *)(*ptrVal3 + 0x44);
+    } while (count != 0);
   }
-  return;
+  return 0;
 }

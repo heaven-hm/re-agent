@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Run
  * Module    : weapon
- * Signature : uint32_t GunHolder_Run(int32_t arg1)
+ * Signature : uint32_t GunHolder_Run(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,106 +15,106 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_Run(int32_t arg1)
+uint32_t GunHolder_Run(int32_t task)
 {
-  char cVal1;
+  char charValue1;
   int32_t * ptrVal2;
-  char cVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  uint32_t * uPtr7;
-  uint32_t * uPtr8;
-  uint32_t * uPtr9;
-  long double fVal10;
-  uint64_t stackU_c;
-  int32_t stackI_4;
+  char expr;
+  uint32_t maskType;
+  uint32_t moveEvent;
+  int32_t intValue6;
+  uint32_t * uintPtr7;
+  uint32_t * uintPtr8;
+  uint32_t * uintPtr9;
+  long double floatValue10;
+  uint64_t stackUint_c;
+  int32_t stackInt_4;
 
-  cVal1 = *(char *)(arg1 + 0x2698);
-  cVal3 = VarString_HasExpr(arg1 + 0x2644);
-  if (cVal3 != '\0') {
-    fVal10 = (long double)VarString_EvalReal(arg1 + 0x2644,arg1);
-    stackU_c = (int64_t)ROUND(fVal10);
-    *(uint32_t *)(arg1 + 0x2694) = (uint32_t)stackU_c;
+  charValue1 = *(char *)(task + 0x2698);
+  expr = VarString_HasExpr(task + 0x2644);
+  if (expr != '\0') {
+    floatValue10 = (long double)VarString_EvalReal(task + 0x2644,task);
+    stackUint_c = (int64_t)ROUND(floatValue10);
+    *(uint32_t *)(task + 0x2694) = (uint32_t)stackUint_c;
   }
-  cVal3 = VarString_HasExpr(arg1 + 0x25f4);
-  if (cVal3 != '\0') {
-    fVal10 = (long double)VarString_EvalReal(arg1 + 0x25f4,arg1);
-    stackU_c = (int64_t)ROUND(fVal10);
-    *(uint8_t *)(arg1 + 0x2698) = (uint8_t)stackU_c;
+  expr = VarString_HasExpr(task + 0x25f4);
+  if (expr != '\0') {
+    floatValue10 = (long double)VarString_EvalReal(task + 0x25f4,task);
+    stackUint_c = (int64_t)ROUND(floatValue10);
+    *(uint8_t *)(task + 0x2698) = (uint8_t)stackUint_c;
   }
-  if (*(char *)(arg1 + 0x2698) == '\0') {
-    if (cVal1 != '\0') {
-      AIDetection_RemoveRefs(arg1 + 0x168);
-      uVal4 = Human_GetMaskType(4,8);
-      AIDetector_Init(arg1 + 0x168,1,4,uVal4);
+  if (*(char *)(task + 0x2698) == '\0') {
+    if (charValue1 != '\0') {
+      AIDetection_RemoveRefs(task + 0x168);
+      maskType = Human_GetMaskType(4,8);
+      AIDetector_Init(task + 0x168,1,4,maskType);
     }
   }
   else {
-    uPtr8 = (uint32_t *)(arg1 + 0x20);
-    uPtr9 = (uint32_t *)(arg1 + 0xf0);
-    for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
-      *uPtr9 = *uPtr8;
-      uPtr8 = uPtr8 + 1;
-      uPtr9 = uPtr9 + 1;
+    uintPtr8 = (uint32_t *)(task + 0x20);
+    uintPtr9 = (uint32_t *)(task + 0xf0);
+    for (intValue6 = 6; intValue6 != 0; intValue6 = intValue6 + -1) {
+      *uintPtr9 = *uintPtr8;
+      uintPtr8 = uintPtr8 + 1;
+      uintPtr9 = uintPtr9 + 1;
     }
-    uPtr8 = (uint32_t *)(arg1 + 0x70);
-    uPtr9 = (uint32_t *)(arg1 + 0x108);
-    for (iVal6 = 10; iVal6 != 0; iVal6 = iVal6 + -1) {
-      *uPtr9 = *uPtr8;
-      uPtr8 = uPtr8 + 1;
-      uPtr9 = uPtr9 + 1;
+    uintPtr8 = (uint32_t *)(task + 0x70);
+    uintPtr9 = (uint32_t *)(task + 0x108);
+    for (intValue6 = 10; intValue6 != 0; intValue6 = intValue6 + -1) {
+      *uintPtr9 = *uintPtr8;
+      uintPtr8 = uintPtr8 + 1;
+      uintPtr9 = uintPtr9 + 1;
     }
-    *(uint8_t *)(arg1 + 0x160) = 0;
-    AIDetector_Update(arg1 + 0x168,(uint32_t *)(arg1 + 0xf0),arg1,
-                       *(uint32_t *)(arg1 + 0x2694));
+    *(uint8_t *)(task + 0x160) = 0;
+    AIDetector_Update(task + 0x168,(uint32_t *)(task + 0xf0),task,
+                       *(uint32_t *)(task + 0x2694));
   }
-  uPtr7 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
+  uintPtr7 = *(uint32_t **)(task + 8);
+  if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
     do {
-      ptrVal2 = (int32_t *)*uPtr7;
+      ptrVal2 = (int32_t *)*uintPtr7;
       if (ptrVal2 == (int32_t *)0x0) {
-        uVal5 = 0;
+        moveEvent = 0;
       }
       else {
-        uVal5 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+        moveEvent = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = moveEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4))(uPtr7);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr7[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr7[7] * 4))(uintPtr7);
       }
-      uPtr7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uintPtr7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uPtr7 != (uint32_t *)0x0);
+    } while (uintPtr7 != (uint32_t *)0x0);
   }
-  iVal6 = *(int32_t *)(arg1 + 0xe8);
-  if (iVal6 != 0) {
-    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal6 + 0x1c) * 4))(iVal6);
-    stackU_c = ((uint64_t)(((uint64_t)(arg1 + 0x70) << 32) | ((uint64_t)(arg1 + 0x20) & 0xFFFFFFFFULL)));
-    stackI_4 = arg1;
-    uPtr7 = *(uint32_t **)(*(int32_t *)(arg1 + 0xe8) + 8);
-    if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
+  intValue6 = *(int32_t *)(task + 0xe8);
+  if (intValue6 != 0) {
+    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(intValue6 + 0x1c) * 4))(intValue6);
+    stackUint_c = ((uint64_t)(((uint64_t)(task + 0x70) << 32) | ((uint64_t)(task + 0x20) & 0xFFFFFFFFULL)));
+    stackInt_4 = task;
+    uintPtr7 = *(uint32_t **)(*(int32_t *)(task + 0xe8) + 8);
+    if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
       do {
-        ptrVal2 = (int32_t *)*uPtr7;
+        ptrVal2 = (int32_t *)*uintPtr7;
         if (ptrVal2 == (int32_t *)0x0) {
-          uVal5 = 0;
+          moveEvent = 0;
         }
         else {
-          uVal5 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+          moveEvent = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = moveEvent;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        uVal5 = MagicObj_GetMoveEvent();
-        if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]] != (CodePointer *)0x0
+        moveEvent = MagicObj_GetMoveEvent();
+        if ((CodePointer *)(&globalData_00a96ae0)[(moveEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]] != (CodePointer *)0x0
            ) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])
-                    (uPtr7,&stackU_c);
+          (*(CodePointer *)(&globalData_00a96ae0)[(moveEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]])
+                    (uintPtr7,&stackUint_c);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-      } while (uPtr7 != (uint32_t *)0x0);
+        uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+      } while (uintPtr7 != (uint32_t *)0x0);
     }
   }
-  return;
+  return 0;
 }

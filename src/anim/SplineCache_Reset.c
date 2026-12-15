@@ -18,5 +18,5 @@
 uint32_t SplineCache_Reset(void)
 {
   globalData_00720558 = 0;
-  return;
+  return 0;
 }

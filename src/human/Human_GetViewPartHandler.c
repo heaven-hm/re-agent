@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetViewPartHandler
  * Module    : human
- * Signature : uint32_t Human_GetViewPartHandler(int32_t arg1, double *arg2)
+ * Signature : uint32_t Human_GetViewPartHandler(int32_t param1, double * param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "human.h"
 
-uint32_t Human_GetViewPartHandler(int32_t arg1, double *arg2)
+uint32_t Human_GetViewPartHandler(int32_t param1, double * param2)
 {
-  int32_t iVal1;
-  float fVal2;
-  float fVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  double * dPtr6;
+  int32_t intValue1;
+  float floatValue2;
+  float floatValue3;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  double * doublePtr6;
 
-  iVal1 = *(int32_t *)(arg1 + 0x4ec);
-  if (*(char *)(iVal1 + 0xd9) != '\0') {
-    iVal4 = *(int32_t *)(iVal1 + 0x70);
-    fVal2 = *(float *)(iVal4 + 0x1c78);
-    fVal3 = *(float *)(iVal4 + 0x1c7c);
-    *arg2 = (double)(*(float *)(iVal4 + 0x1c74) + (float)*(double *)(iVal1 + 0x20));
-    arg2[1] = (double)(fVal2 + (float)*(double *)(iVal1 + 0x28));
-    arg2[2] = (double)(fVal3 + (float)*(double *)(iVal1 + 0x30));
-    uPtr5 = (uint32_t *)(*(int32_t *)(iVal1 + 0x70) + 0x1c80);
-    dPtr6 = arg2 + 3;
-    for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-      *(uint32_t *)dPtr6 = *uPtr5;
-      uPtr5 = uPtr5 + 1;
-      dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+  intValue1 = *(int32_t *)(param1 + 0x4ec);
+  if (*(char *)(intValue1 + 0xd9) != '\0') {
+    intValue4 = *(int32_t *)(intValue1 + 0x70);
+    floatValue2 = *(float *)(intValue4 + 0x1c78);
+    floatValue3 = *(float *)(intValue4 + 0x1c7c);
+    *param2 = (double)(*(float *)(intValue4 + 0x1c74) + (float)*(double *)(intValue1 + 0x20));
+    param2[1] = (double)(floatValue2 + (float)*(double *)(intValue1 + 0x28));
+    param2[2] = (double)(floatValue3 + (float)*(double *)(intValue1 + 0x30));
+    uintPtr5 = (uint32_t *)(*(int32_t *)(intValue1 + 0x70) + 0x1c80);
+    doublePtr6 = param2 + 3;
+    for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+      *(uint32_t *)doublePtr6 = *uintPtr5;
+      uintPtr5 = uintPtr5 + 1;
+      doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimFreeCB
  * Module    : anim
- * Signature : uint32_t BoneObj_AnimFreeCB(uint32_t arg1)
+ * Signature : uint32_t BoneObj_AnimFreeCB(uint32_t inst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_AnimFreeCB(uint32_t arg1)
+uint32_t BoneObj_AnimFreeCB(uint32_t inst)
 {
-  BoneObj_FreeAnimInst(arg1);
-  return;
+  BoneObj_FreeAnimInst(inst);
+  return 0;
 }

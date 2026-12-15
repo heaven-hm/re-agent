@@ -18,5 +18,5 @@
 uint32_t GlowTask_Draw(void)
 {
   Glow_QueueAll();
-  return;
+  return 0;
 }

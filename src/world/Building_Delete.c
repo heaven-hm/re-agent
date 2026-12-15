@@ -3,7 +3,7 @@
  *
  * Name      : Building_Delete
  * Module    : world
- * Signature : uint32_t Building_Delete(int32_t arg1)
+ * Signature : uint32_t Building_Delete(int32_t valueB)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "world.h"
 
-uint32_t Building_Delete(int32_t arg1)
+uint32_t Building_Delete(int32_t valueB)
 {
-  uint32_t uVal1;
+  uint32_t type;
 
-  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
-  uVal1 = SectorObject_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (uVal1 & 0xffff) * 4))(arg1);
-  return;
+  DynCube_Remove(*(uint32_t *)(valueB + 0x68),valueB);
+  type = SectorObject_GetType();
+  (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(valueB);
+  return 0;
 }

@@ -23,5 +23,5 @@ uint32_t Cabinet_Close(void)
   QTaskList_Free(globalData_0057c1a8);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c1a4) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057c1ac) & 0xFFFFULL))));
-  return;
+  return 0;
 }

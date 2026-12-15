@@ -3,7 +3,7 @@
  *
  * Name      : HazeLayer_Enter
  * Module    : fx
- * Signature : uint32_t HazeLayer_Enter(int32_t arg1)
+ * Signature : uint32_t HazeLayer_Enter(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "fx.h"
 
-uint32_t HazeLayer_Enter(int32_t arg1)
+uint32_t HazeLayer_Enter(int32_t task)
 {
-  if (*(int32_t *)(arg1 + 0x8c) == 0) {
-    (&globalData_00a54694)[globalData_00a5e2fc] = arg1;
+  if (*(int32_t *)(task + 0x8c) == 0) {
+    (&globalData_00a54694)[globalData_00a5e2fc] = task;
     globalData_00a5e2fc = globalData_00a5e2fc + 1;
   }
-  return;
+  return 0;
 }

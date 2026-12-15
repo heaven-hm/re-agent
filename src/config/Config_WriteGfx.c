@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteGfx
  * Module    : config
- * Signature : uint32_t Config_WriteGfx(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t Config_WriteGfx(uint32_t filePtr, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "config.h"
 
-uint32_t Config_WriteGfx(uint32_t arg1, int32_t arg2)
+uint32_t Config_WriteGfx(uint32_t filePtr, int32_t index)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint8_t local_200 [512];
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t entryOffset;
+  uint8_t localVar_200 [512];
 
-  iVal4 = arg2 * 0x564;
-  iVal1 = Game_DataSymbolLoad(local_200,string_s_d_d_d_005383a8,"GOGfxDisp",
-                              (&globalData_00bc2394)[arg2 * 0x159],(&globalData_00bc2398)[arg2 * 0x159],
-                              (&globalData_00bc239c)[arg2 * 0x159]);
-  iVal2 = Game_DataSymbolLoad(local_200 + iVal1,string_s_s_00538364,"GOGfxDevice",
-                              &globalData_00bc23a7 + iVal4);
-  iVal3 = Game_DataSymbolLoad(local_200 + iVal1 + iVal2,string_s_f_0053839c,"GOGfxGamma",
-                              (double)*(float *)(&globalData_00bc25a8 + iVal4));
-  iVal3 = iVal1 + iVal2 + iVal3;
-  iVal1 = Game_DataSymbolLoad(local_200 + iVal3,string_s_d_00538358,"GOGfxPerformance",
-                              *(uint32_t *)(&globalData_00bc23a0 + iVal4));
-  File_Write(arg1,local_200,iVal3 + iVal1);
-  return;
+  entryOffset = index * 0x564;
+  intValue1 = Game_DataSymbolLoad(localVar_200,string_s_d_d_d_005383a8,"GOGfxDisp",
+                              (&globalData_00bc2394)[index * 0x159],(&globalData_00bc2398)[index * 0x159],
+                              (&globalData_00bc239c)[index * 0x159]);
+  intValue2 = Game_DataSymbolLoad(localVar_200 + intValue1,string_s_s_00538364,"GOGfxDevice",
+                              &globalData_00bc23a7 + entryOffset);
+  intValue3 = Game_DataSymbolLoad(localVar_200 + intValue1 + intValue2,string_s_f_0053839c,"GOGfxGamma",
+                              (double)*(float *)(&globalData_00bc25a8 + entryOffset));
+  intValue3 = intValue1 + intValue2 + intValue3;
+  intValue1 = Game_DataSymbolLoad(localVar_200 + intValue3,string_s_d_00538358,"GOGfxPerformance",
+                              *(uint32_t *)(&globalData_00bc23a0 + entryOffset));
+  File_Write(filePtr,localVar_200,intValue3 + intValue1);
+  return 0;
 }

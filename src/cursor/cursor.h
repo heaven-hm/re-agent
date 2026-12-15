@@ -17,9 +17,9 @@ uint32_t Cursor_Close();
 uint32_t Cursor_CreateHandler();
 uint32_t Cursor_Draw();
 uint32_t Cursor_GetState();
-uint32_t Cursor_Init();
-uint32_t Cursor_LoadParameters();
 uint32_t Cursor_New();
+uint32_t Cursor_Open();
+uint32_t Cursor_RunHandler();
 uint32_t Cursor_SetSprite();
 uint32_t Cursor_WinProc();
 

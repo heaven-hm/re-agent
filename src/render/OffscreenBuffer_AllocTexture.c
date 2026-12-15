@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_AllocTexture
  * Module    : render
- * Signature : uint32_t OffscreenBuffer_AllocTexture(int32_t *arg1)
+ * Signature : uint32_t OffscreenBuffer_AllocTexture(int32_t * data)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBuffer_AllocTexture(int32_t *arg1)
+uint32_t OffscreenBuffer_AllocTexture(int32_t * data)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t uVal5;
-  uint32_t * uPtr6;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint32_t * alloc;
+  uint32_t uintValue5;
+  uint32_t * uintPtr6;
 
-  iVal1 = *arg1;
-  uPtr4 = (uint32_t *)Mem_Alloc(arg1[3] * arg1[7],4);
-  *(uint32_t **)(iVal1 + 0xc) = uPtr4;
-  iVal2 = arg1[3];
-  iVal3 = arg1[7];
-  uPtr6 = (uint32_t *)arg1[0xb];
-  for (uVal5 = (uint32_t)(iVal2 * iVal3) >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *uPtr4 = *uPtr6;
-    uPtr6 = uPtr6 + 1;
-    uPtr4 = uPtr4 + 1;
+  intValue1 = *data;
+  alloc = (uint32_t *)Mem_Alloc(data[3] * data[7],4);
+  *(uint32_t **)(intValue1 + 0xc) = alloc;
+  intValue2 = data[3];
+  intValue3 = data[7];
+  uintPtr6 = (uint32_t *)data[0xb];
+  for (uintValue5 = (uint32_t)(intValue2 * intValue3) >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *alloc = *uintPtr6;
+    uintPtr6 = uintPtr6 + 1;
+    alloc = alloc + 1;
   }
-  for (uVal5 = iVal2 * iVal3 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint8_t *)uPtr4 = *(uint8_t *)uPtr6;
-    uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
-    uPtr4 = (uint32_t *)((int32_t)uPtr4 + 1);
+  for (uintValue5 = intValue2 * intValue3 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint8_t *)alloc = *(uint8_t *)uintPtr6;
+    uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
+    alloc = (uint32_t *)((int32_t)alloc + 1);
   }
-  *(int16_t *)(iVal1 + 4) = (int16_t)arg1[6];
-  *(int16_t *)(iVal1 + 6) = (int16_t)arg1[7];
-  *(int16_t *)(iVal1 + 8) = (int16_t)arg1[3];
-  *(int16_t *)(iVal1 + 10) = (int16_t)arg1[8];
-  return;
+  *(int16_t *)(intValue1 + 4) = (int16_t)data[6];
+  *(int16_t *)(intValue1 + 6) = (int16_t)data[7];
+  *(int16_t *)(intValue1 + 8) = (int16_t)data[3];
+  *(int16_t *)(intValue1 + 10) = (int16_t)data[8];
+  return 0;
 }

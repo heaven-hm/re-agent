@@ -3,7 +3,7 @@
  *
  * Name      : MathSys_Invoke16
  * Module    : mathsys
- * Signature : uint32_t MathSys_Invoke16(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint32_t MathSys_Invoke16(uint32_t param1, uint32_t param2, uint32_t param3, uint32_t param4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "mathsys.h"
 
-uint32_t MathSys_Invoke16(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+uint32_t MathSys_Invoke16(uint32_t param1, uint32_t param2, uint32_t param3, uint32_t param4)
 {
-  Unresolved_004A8A91(arg1,arg2);
-  Unresolved_004A8A91(arg3,arg4);
+  Unresolved_004A8A91(param1,param2);
+  Unresolved_004A8A91(param3,param4);
   Unresolved_004A8B37();
   Unresolved_004A892E();
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Use
  * Module    : core
- * Signature : uint32_t M16A2_Use(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t M16A2_Use(int32_t group, int32_t message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "core.h"
 
-uint32_t M16A2_Use(int32_t arg1, int32_t arg2)
+uint32_t M16A2_Use(int32_t group, int32_t message)
 {
-  float * fPtr1;
-  float fVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  float stackF_34;
-  float stackF_30;
-  float stackF_2c;
-  uint8_t stackArr_28 [40];
+  float * floatPtr1;
+  float floatValue2;
+  uint32_t event0;
+  uint32_t type;
+  uint32_t dynamic;
+  int32_t intValue6;
+  float stackFloat_34;
+  float stackFloat_30;
+  float stackFloat_2c;
+  uint8_t stackBytes_28 [40];
 
-  fPtr1 = *(float **)(uintptr_t)(int64_t)((*(int32_t *)(arg1 + 0x128) + 0x6e4));
-  uVal3 = Human_GetEvent0();
-  uVal4 = Gun_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
-  if (*(int32_t *)(arg2 + 0x18) != 0) {
-    Matrix_SetYAxis(stackArr_28,(float *)(arg1 + 0x168));
-    fVal2 = *fPtr1 * 4.096e+06;
-    stackF_34 = fVal2 * *(float *)(arg1 + 0x168) * 9.259259e-06;
-    stackF_30 = fVal2 * *(float *)(arg1 + 0x16c) * 9.259259e-06;
-    stackF_2c = fVal2 * *(float *)(arg1 + 0x170) * 9.259259e-06;
-    uVal5 = Level_GetDynamic(string_m203_launch_1_00540454);
-    iVal6 = Sound_Play(uVal5);
-    if (iVal6 != 0) {
-      Sound_SetPos(iVal6,arg1 + 0x150);
+  floatPtr1 = *(float **)(uintptr_t)(int64_t)((*(int32_t *)(group + 0x128) + 0x6e4));
+  event0 = Human_GetEvent0();
+  type = Gun_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(group,message);
+  if (*(int32_t *)(message + 0x18) != 0) {
+    Matrix_SetYAxis(stackBytes_28,(float *)(group + 0x168));
+    floatValue2 = *floatPtr1 * 4.096e+06;
+    stackFloat_34 = floatValue2 * *(float *)(group + 0x168) * 9.259259e-06;
+    stackFloat_30 = floatValue2 * *(float *)(group + 0x16c) * 9.259259e-06;
+    stackFloat_2c = floatValue2 * *(float *)(group + 0x170) * 9.259259e-06;
+    dynamic = Level_GetDynamic(string_m203_launch_1_00540454);
+    intValue6 = Sound_Play(dynamic);
+    if (intValue6 != 0) {
+      Sound_SetPos(intValue6,group + 0x150);
     }
-    uVal5 = Level_GetDynamic(arg1,*(uint32_t *)(arg1 + 0x14),arg1 + 0x150,stackArr_28,
-                                &stackF_34,fPtr1 + 3,fPtr1[1],fPtr1[2]);
-    M203_New(uVal5);
+    dynamic = Level_GetDynamic(group,*(uint32_t *)(group + 0x14),group + 0x150,stackBytes_28,
+                                &stackFloat_34,floatPtr1 + 3,floatPtr1[1],floatPtr1[2]);
+    M203_New(dynamic);
   }
-  return;
+  return 0;
 }

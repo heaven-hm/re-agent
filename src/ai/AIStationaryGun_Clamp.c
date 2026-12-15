@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Clamp
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_Clamp(int32_t arg1)
+ * Signature : uint32_t AIStationaryGun_Clamp(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_Clamp(int32_t arg1)
+uint32_t AIStationaryGun_Clamp(int32_t group)
 {
-  uint32_t uVal1;
-  float fVal2;
-  int32_t iVal3;
+  uint32_t uintValue1;
+  float floatValue2;
+  int32_t intValue3;
 
-  iVal3 = *(int32_t *)(arg1 + 0x1b8);
-  if (*(float *)(iVal3 + 0x24) <= *(float *)(arg1 + 0x1bc)) {
-    if (*(float *)(arg1 + 0x1bc) <= *(float *)(iVal3 + 0x20)) goto label_0046fa0c;
-    uVal1 = *(uint32_t *)(iVal3 + 0x20);
+  intValue3 = *(int32_t *)(group + 0x1b8);
+  if (*(float *)(intValue3 + 0x24) <= *(float *)(group + 0x1bc)) {
+    if (*(float *)(group + 0x1bc) <= *(float *)(intValue3 + 0x20)) goto label_0046fa0c;
+    uintValue1 = *(uint32_t *)(intValue3 + 0x20);
   }
   else {
-    uVal1 = *(uint32_t *)(iVal3 + 0x24);
+    uintValue1 = *(uint32_t *)(intValue3 + 0x24);
   }
-  *(uint32_t *)(arg1 + 0x1bc) = uVal1;
+  *(uint32_t *)(group + 0x1bc) = uintValue1;
 label_0046fa0c:
-  if (*(float *)(iVal3 + 0x28) < 6.2831855) {
-    fVal2 = -*(float *)(iVal3 + 0x28);
-    if (fVal2 <= *(float *)(arg1 + 0x1c0)) {
-      if (*(float *)(arg1 + 0x1c0) <= *(float *)(iVal3 + 0x28)) {
-        return;
+  if (*(float *)(intValue3 + 0x28) < 6.2831855) {
+    floatValue2 = -*(float *)(intValue3 + 0x28);
+    if (floatValue2 <= *(float *)(group + 0x1c0)) {
+      if (*(float *)(group + 0x1c0) <= *(float *)(intValue3 + 0x28)) {
+        return 0;
       }
-      fVal2 = *(float *)(iVal3 + 0x28);
+      floatValue2 = *(float *)(intValue3 + 0x28);
     }
-    *(float *)(arg1 + 0x1c0) = fVal2;
+    *(float *)(group + 0x1c0) = floatValue2;
   }
-  return;
+  return 0;
 }

@@ -24,5 +24,5 @@ uint32_t AreaActivate_Close(void)
   globalData_0054e69e = 0xff;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e69c) & 0xFFFFULL))));
   globalData_0054e69c = 0x181;
-  return;
+  return 0;
 }

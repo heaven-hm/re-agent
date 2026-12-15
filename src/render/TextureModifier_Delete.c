@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Delete
  * Module    : render
- * Signature : uint32_t TextureModifier_Delete(int32_t arg1)
+ * Signature : uint32_t TextureModifier_Delete(int32_t timer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "render.h"
 
-uint32_t TextureModifier_Delete(int32_t arg1)
+uint32_t TextureModifier_Delete(int32_t timer)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  if ((*(char *)(arg1 + 0xd4) == '\0') && (iVal1 = *(int32_t *)(arg1 + 0xe4), iVal1 != -1)) {
-    if (iVal1 != globalData_00a7ad08 + -1) {
-      iVal2 = *(int32_t *)(&globalData_00a7a8f0 + globalData_00a7ad08 * 2);
-      *(int32_t *)(&globalData_00a7a8f4 + iVal1 * 4) = iVal2;
-      *(int32_t *)(iVal2 + 0xe4) = iVal1;
+  if ((*(char *)(timer + 0xd4) == '\0') && (intValue1 = *(int32_t *)(timer + 0xe4), intValue1 != -1)) {
+    if (intValue1 != globalData_00a7ad08 + -1) {
+      intValue2 = *(int32_t *)(&globalData_00a7a8f0 + globalData_00a7ad08 * 2);
+      *(int32_t *)(&globalData_00a7a8f4 + intValue1 * 4) = intValue2;
+      *(int32_t *)(intValue2 + 0xe4) = intValue1;
     }
     globalData_00a7ad08 = globalData_00a7ad08 + -1;
   }
-  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
-  return;
+  DynCube_Remove(*(uint32_t *)(timer + 0x68),timer);
+  return 0;
 }

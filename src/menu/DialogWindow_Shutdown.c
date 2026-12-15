@@ -22,5 +22,5 @@ uint32_t DialogWindow_Shutdown(void)
   QTaskList_Free(globalData_0057bb88);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00539c28) & 0xFFFFULL))));
   globalData_00539c28 = 0x181;
-  return;
+  return 0;
 }

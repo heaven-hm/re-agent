@@ -3,7 +3,7 @@
  *
  * Name      : Parse_Keyword
  * Module    : script
- * Signature : int32_t Parse_Keyword(int32_t arg1)
+ * Signature : int32_t Parse_Keyword(int32_t lex)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,165 +15,165 @@
  */
 #include "script.h"
 
-int32_t Parse_Keyword(int32_t arg1)
+int32_t Parse_Keyword(int32_t lex)
 {
-  uint8_t bVal1;
-  uint8_t * bPtr2;
-  int32_t iVal3;
-  uint8_t * bPtr4;
-  uint8_t * bPtr5;
-  char * cPtr6;
-  bool bVal7;
+  uint8_t byteValue1;
+  uint8_t * bytePtr2;
+  int32_t intValue3;
+  uint8_t * bytePtr4;
+  uint8_t * bytePtr5;
+  char * charPtr6;
+  bool byteValue7;
 
-  bPtr4 = *(uint8_t **)(arg1 + 0x1c);
-  bPtr5 = &globalData_00547df0;
-  bPtr2 = bPtr4;
+  bytePtr4 = *((uint8_t **)igi_ptr((uintptr_t)((lex + 0x1c))));
+  bytePtr5 = &globalData_00547df0;
+  bytePtr2 = bytePtr4;
   do {
-    bVal1 = *bPtr2;
-    bVal7 = bVal1 < *bPtr5;
-    if (bVal1 != *bPtr5) {
+    byteValue1 = *bytePtr2;
+    byteValue7 = byteValue1 < *bytePtr5;
+    if (byteValue1 != *bytePtr5) {
 label_004bf3d9:
-      iVal3 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
+      intValue3 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
       goto label_004bf3de;
     }
-    if (bVal1 == 0) break;
-    bVal1 = bPtr2[1];
-    bVal7 = bVal1 < bPtr5[1];
-    if (bVal1 != bPtr5[1]) goto label_004bf3d9;
-    bPtr2 = bPtr2 + 2;
-    bPtr5 = bPtr5 + 2;
-  } while (bVal1 != 0);
-  iVal3 = 0;
+    if (byteValue1 == 0) break;
+    byteValue1 = bytePtr2[1];
+    byteValue7 = byteValue1 < bytePtr5[1];
+    if (byteValue1 != bytePtr5[1]) goto label_004bf3d9;
+    bytePtr2 = bytePtr2 + 2;
+    bytePtr5 = bytePtr5 + 2;
+  } while (byteValue1 != 0);
+  intValue3 = 0;
 label_004bf3de:
-  if (iVal3 == 0) {
+  if (intValue3 == 0) {
     return 1;
   }
-  bPtr5 = &globalData_00547dec;
-  bPtr2 = bPtr4;
+  bytePtr5 = &globalData_00547dec;
+  bytePtr2 = bytePtr4;
   do {
-    bVal1 = *bPtr2;
-    bVal7 = bVal1 < *bPtr5;
-    if (bVal1 != *bPtr5) {
+    byteValue1 = *bytePtr2;
+    byteValue7 = byteValue1 < *bytePtr5;
+    if (byteValue1 != *bytePtr5) {
 label_004bf41a:
-      iVal3 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
+      intValue3 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
       goto label_004bf41f;
     }
-    if (bVal1 == 0) break;
-    bVal1 = bPtr2[1];
-    bVal7 = bVal1 < bPtr5[1];
-    if (bVal1 != bPtr5[1]) goto label_004bf41a;
-    bPtr2 = bPtr2 + 2;
-    bPtr5 = bPtr5 + 2;
-  } while (bVal1 != 0);
-  iVal3 = 0;
+    if (byteValue1 == 0) break;
+    byteValue1 = bytePtr2[1];
+    byteValue7 = byteValue1 < bytePtr5[1];
+    if (byteValue1 != bytePtr5[1]) goto label_004bf41a;
+    bytePtr2 = bytePtr2 + 2;
+    bytePtr5 = bytePtr5 + 2;
+  } while (byteValue1 != 0);
+  intValue3 = 0;
 label_004bf41f:
-  if (iVal3 == 0) {
+  if (intValue3 == 0) {
     return 2;
   }
-  bPtr5 = &globalData_00547de8;
-  bPtr2 = bPtr4;
+  bytePtr5 = &globalData_00547de8;
+  bytePtr2 = bytePtr4;
   do {
-    bVal1 = *bPtr2;
-    bVal7 = bVal1 < *bPtr5;
-    if (bVal1 != *bPtr5) {
+    byteValue1 = *bytePtr2;
+    byteValue7 = byteValue1 < *bytePtr5;
+    if (byteValue1 != *bytePtr5) {
 label_004bf45b:
-      iVal3 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
+      intValue3 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
       goto label_004bf460;
     }
-    if (bVal1 == 0) break;
-    bVal1 = bPtr2[1];
-    bVal7 = bVal1 < bPtr5[1];
-    if (bVal1 != bPtr5[1]) goto label_004bf45b;
-    bPtr2 = bPtr2 + 2;
-    bPtr5 = bPtr5 + 2;
-  } while (bVal1 != 0);
-  iVal3 = 0;
+    if (byteValue1 == 0) break;
+    byteValue1 = bytePtr2[1];
+    byteValue7 = byteValue1 < bytePtr5[1];
+    if (byteValue1 != bytePtr5[1]) goto label_004bf45b;
+    bytePtr2 = bytePtr2 + 2;
+    bytePtr5 = bytePtr5 + 2;
+  } while (byteValue1 != 0);
+  intValue3 = 0;
 label_004bf460:
-  if (iVal3 == 0) {
+  if (intValue3 == 0) {
     return 3;
   }
-  bPtr5 = &globalData_00547de0;
-  bPtr2 = bPtr4;
+  bytePtr5 = &globalData_00547de0;
+  bytePtr2 = bytePtr4;
   do {
-    bVal1 = *bPtr2;
-    bVal7 = bVal1 < *bPtr5;
-    if (bVal1 != *bPtr5) {
+    byteValue1 = *bytePtr2;
+    byteValue7 = byteValue1 < *bytePtr5;
+    if (byteValue1 != *bytePtr5) {
 label_004bf49c:
-      iVal3 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
+      intValue3 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
       goto label_004bf4a1;
     }
-    if (bVal1 == 0) break;
-    bVal1 = bPtr2[1];
-    bVal7 = bVal1 < bPtr5[1];
-    if (bVal1 != bPtr5[1]) goto label_004bf49c;
-    bPtr2 = bPtr2 + 2;
-    bPtr5 = bPtr5 + 2;
-  } while (bVal1 != 0);
-  iVal3 = 0;
+    if (byteValue1 == 0) break;
+    byteValue1 = bytePtr2[1];
+    byteValue7 = byteValue1 < bytePtr5[1];
+    if (byteValue1 != bytePtr5[1]) goto label_004bf49c;
+    bytePtr2 = bytePtr2 + 2;
+    bytePtr5 = bytePtr5 + 2;
+  } while (byteValue1 != 0);
+  intValue3 = 0;
 label_004bf4a1:
-  if (iVal3 == 0) {
+  if (intValue3 == 0) {
     return 4;
   }
-  bPtr5 = &globalData_00547ddc;
-  bPtr2 = bPtr4;
+  bytePtr5 = &globalData_00547ddc;
+  bytePtr2 = bytePtr4;
   do {
-    bVal1 = *bPtr2;
-    bVal7 = bVal1 < *bPtr5;
-    if (bVal1 != *bPtr5) {
+    byteValue1 = *bytePtr2;
+    byteValue7 = byteValue1 < *bytePtr5;
+    if (byteValue1 != *bytePtr5) {
 label_004bf4dd:
-      iVal3 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
+      intValue3 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
       goto label_004bf4e2;
     }
-    if (bVal1 == 0) break;
-    bVal1 = bPtr2[1];
-    bVal7 = bVal1 < bPtr5[1];
-    if (bVal1 != bPtr5[1]) goto label_004bf4dd;
-    bPtr2 = bPtr2 + 2;
-    bPtr5 = bPtr5 + 2;
-  } while (bVal1 != 0);
-  iVal3 = 0;
+    if (byteValue1 == 0) break;
+    byteValue1 = bytePtr2[1];
+    byteValue7 = byteValue1 < bytePtr5[1];
+    if (byteValue1 != bytePtr5[1]) goto label_004bf4dd;
+    bytePtr2 = bytePtr2 + 2;
+    bytePtr5 = bytePtr5 + 2;
+  } while (byteValue1 != 0);
+  intValue3 = 0;
 label_004bf4e2:
-  if (iVal3 == 0) {
+  if (intValue3 == 0) {
     return 5;
   }
-  cPtr6 = string_while_00547dd4;
-  bPtr2 = bPtr4;
+  charPtr6 = string_while_00547dd4;
+  bytePtr2 = bytePtr4;
   do {
-    bVal1 = *bPtr2;
-    bVal7 = bVal1 < (uint8_t)*cPtr6;
-    if (bVal1 != *cPtr6) {
+    byteValue1 = *bytePtr2;
+    byteValue7 = byteValue1 < (uint8_t)*charPtr6;
+    if (byteValue1 != *charPtr6) {
 label_004bf51e:
-      iVal3 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
+      intValue3 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
       goto label_004bf523;
     }
-    if (bVal1 == 0) break;
-    bVal1 = bPtr2[1];
-    bVal7 = bVal1 < (uint8_t)cPtr6[1];
-    if (bVal1 != cPtr6[1]) goto label_004bf51e;
-    bPtr2 = bPtr2 + 2;
-    cPtr6 = cPtr6 + 2;
-  } while (bVal1 != 0);
-  iVal3 = 0;
+    if (byteValue1 == 0) break;
+    byteValue1 = bytePtr2[1];
+    byteValue7 = byteValue1 < (uint8_t)charPtr6[1];
+    if (byteValue1 != charPtr6[1]) goto label_004bf51e;
+    bytePtr2 = bytePtr2 + 2;
+    charPtr6 = charPtr6 + 2;
+  } while (byteValue1 != 0);
+  intValue3 = 0;
 label_004bf523:
-  if (iVal3 == 0) {
+  if (intValue3 == 0) {
     return 6;
   }
-  bPtr2 = &globalData_00547dd0;
+  bytePtr2 = &globalData_00547dd0;
   while( true ) {
-    bVal1 = *bPtr4;
-    bVal7 = bVal1 < *bPtr2;
-    if (bVal1 != *bPtr2) break;
-    if (bVal1 == 0) {
+    byteValue1 = *bytePtr4;
+    byteValue7 = byteValue1 < *bytePtr2;
+    if (byteValue1 != *bytePtr2) break;
+    if (byteValue1 == 0) {
       return 7;
     }
-    bVal1 = bPtr4[1];
-    bVal7 = bVal1 < bPtr2[1];
-    if (bVal1 != bPtr2[1]) break;
-    bPtr4 = bPtr4 + 2;
-    bPtr2 = bPtr2 + 2;
-    if (bVal1 == 0) {
+    byteValue1 = bytePtr4[1];
+    byteValue7 = byteValue1 < bytePtr2[1];
+    if (byteValue1 != bytePtr2[1]) break;
+    bytePtr4 = bytePtr4 + 2;
+    bytePtr2 = bytePtr2 + 2;
+    if (byteValue1 == 0) {
       return 7;
     }
   }
-  return (-(uint32_t)(1 - bVal7 != (uint32_t)(bVal7 != 0)) & 0xfffffff9) + 7;
+  return (-(uint32_t)(1 - byteValue7 != (uint32_t)(byteValue7 != 0)) & 0xfffffff9) + 7;
 }

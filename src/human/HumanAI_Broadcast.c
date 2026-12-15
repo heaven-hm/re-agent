@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Broadcast
  * Module    : human
- * Signature : uint32_t HumanAI_Broadcast(uint32_t arg1)
+ * Signature : uint32_t HumanAI_Broadcast(uint32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_Broadcast(uint32_t arg1)
+uint32_t HumanAI_Broadcast(uint32_t matrix)
 {
-  uint16_t uVal1;
-  CodePointer * cPtr2;
+  uint16_t uintValue1;
+  CodePointer * charPtr2;
   int32_t * ptrVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  int32_t iVal7;
+  int32_t list;
+  uint32_t eventSlot;
+  int32_t intValue6;
+  int32_t intValue7;
 
-  iVal6 = 0;
+  intValue6 = 0;
   ptrVal3 = (int32_t *)Human_GetList();
   if (0 < *ptrVal3) {
-    iVal7 = 8;
+    intValue7 = 8;
     do {
-      iVal4 = Human_GetList();
-      uVal1 = *(uint16_t *)(*(int32_t *)(iVal4 + iVal7) + 0x1c);
-      uVal5 = HumanAI_GetEventSlot();
-      cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal5 & 0xff) * 0x180];
-      iVal4 = Human_GetList(arg1);
-      (*cPtr2)(*(uint32_t *)(iVal4 + iVal7));
-      iVal6 = iVal6 + 1;
-      iVal7 = iVal7 + 4;
+      list = Human_GetList();
+      uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue7) + 0x1c);
+      eventSlot = HumanAI_GetEventSlot();
+      charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (eventSlot & 0xff) * 0x180];
+      list = Human_GetList(matrix);
+      (*charPtr2)(*(uint32_t *)(list + intValue7));
+      intValue6 = intValue6 + 1;
+      intValue7 = intValue7 + 4;
       ptrVal3 = (int32_t *)Human_GetList();
-    } while (iVal6 < *ptrVal3);
+    } while (intValue6 < *ptrVal3);
   }
-  return;
+  return 0;
 }

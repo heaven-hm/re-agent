@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_DeleteHandler
  * Module    : fx
- * Signature : uint32_t RainObj_DeleteHandler(int32_t arg1)
+ * Signature : uint32_t RainObj_DeleteHandler(int32_t result)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_DeleteHandler(int32_t arg1)
+uint32_t RainObj_DeleteHandler(int32_t result)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
 
-  VarString_Free(arg1 + 0x2cb8);
-  Mem_Free(*(uint32_t *)(arg1 + 0x2b48));
-  *(uint32_t *)(arg1 + 0x2b48) = 0;
+  VarString_Free(result + 0x2cb8);
+  Mem_Free(*(uint32_t *)(result + 0x2b48));
+  *(uint32_t *)(result + 0x2b48) = 0;
   globalData_00a76c9c = globalData_00a76c9c + -0x45b0;
-  iVal2 = 0;
+  intValue2 = 0;
   ptrVal1 = &globalData_00a76ca4;
   do {
-    if (*ptrVal1 == arg1) {
-      (&globalData_00a76ca4)[iVal2] = 0;
-      DynCube_ListRemove(globalData_00a44344,arg1,0);
-      return;
+    if (*ptrVal1 == result) {
+      (&globalData_00a76ca4)[intValue2] = 0;
+      DynCube_ListRemove(globalData_00a44344,result,0);
+      return 0;
     }
     ptrVal1 = ptrVal1 + 1;
-    iVal2 = iVal2 + 1;
+    intValue2 = intValue2 + 1;
   } while ((int32_t)ptrVal1 < 0xa76cc4);
-  DynCube_ListRemove(globalData_00a44344,arg1,0);
-  return;
+  DynCube_ListRemove(globalData_00a44344,result,0);
+  return 0;
 }

@@ -22,5 +22,5 @@ uint32_t AsciiBox_Shutdown(void)
   QTaskList_Free(globalData_0057bbbc);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b5f4) & 0xFFFFULL))));
   globalData_0053b5f4 = 0x181;
-  return;
+  return 0;
 }

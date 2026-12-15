@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteStart
  * Module    : config
- * Signature : uint32_t Config_WriteStart(uint32_t arg1)
+ * Signature : uint32_t Config_WriteStart(uint32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "config.h"
 
-uint32_t Config_WriteStart(uint32_t arg1)
+uint32_t Config_WriteStart(uint32_t filePtr)
 {
-  uint32_t uVal1;
-  uint8_t local_100 [256];
+  uint32_t uintValue1;
+  uint8_t localVar_100 [256];
 
-  uVal1 = Game_DataSymbolLoad(local_100,string_s_d_00538358,"GOStart",globalData_00bc2384);
-  File_Write(arg1,local_100,uVal1);
-  return;
+  uintValue1 = Game_DataSymbolLoad(localVar_100,string_s_d_00538358,"GOStart",globalData_00bc2384);
+  File_Write(filePtr,localVar_100,uintValue1);
+  return 0;
 }

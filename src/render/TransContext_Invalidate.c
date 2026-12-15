@@ -18,5 +18,5 @@
 uint32_t TransContext_Invalidate(void)
 {
   globalData_006e5bb0 = 0;
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Light_Remove
  * Module    : light
- * Signature : uint32_t Light_Remove(int32_t arg1)
+ * Signature : uint32_t Light_Remove(int32_t length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "light.h"
 
-uint32_t Light_Remove(int32_t arg1)
+uint32_t Light_Remove(int32_t length)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  int32_t intValue4;
 
-  iVal1 = *(int32_t *)(globalData_00b041f4 + arg1);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b041f4 + length))));
   globalData_00b041e8 = globalData_00b041e8 + -1;
-  if (iVal1 != globalData_00b041e8) {
-    iVal4 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + globalData_00b041e8 * 4)) * globalData_00b041f0 + globalData_00b041e0;
-    uVal2 = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + iVal1 * 4));
-    iVal3 = *(int32_t *)(globalData_00b041f4 + iVal4);
-    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + iVal1 * 4)) = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + iVal3 * 4));
-    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + iVal3 * 4)) = uVal2;
-    *(int32_t *)(globalData_00b041f4 + iVal4) = iVal1;
+  if (intValue1 != globalData_00b041e8) {
+    intValue4 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + globalData_00b041e8 * 4)) * globalData_00b041f0 + globalData_00b041e0;
+    uintValue2 = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + intValue1 * 4));
+    intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b041f4 + intValue4))));
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + intValue1 * 4)) = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + intValue3 * 4));
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + intValue3 * 4)) = uintValue2;
+    *((int32_t *)igi_ptr((uintptr_t)((globalData_00b041f4 + intValue4)))) = intValue1;
   }
-  return;
+  return 0;
 }

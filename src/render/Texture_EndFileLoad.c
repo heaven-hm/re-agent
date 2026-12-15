@@ -18,5 +18,5 @@
 uint32_t Texture_EndFileLoad(void)
 {
   globalData_00943b3c = 0;
-  return;
+  return 0;
 }

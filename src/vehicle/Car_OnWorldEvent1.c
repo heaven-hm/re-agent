@@ -3,7 +3,7 @@
  *
  * Name      : Car_OnWorldEvent1
  * Module    : vehicle
- * Signature : uint32_t Car_OnWorldEvent1(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Car_OnWorldEvent1(int32_t count, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_OnWorldEvent1(int32_t arg1, uint32_t arg2)
+uint32_t Car_OnWorldEvent1(int32_t count, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t event1;
+  uint32_t type;
 
-  if (*(char *)(arg1 + 0x2ed5) == '\0') {
-    uVal1 = World_GetEvent1();
-    uVal2 = Vehicle_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
-    if (*(int32_t *)(arg1 + 0x748) != 0) {
-      QTask_FindType(*(int32_t *)(arg1 + 0x748));
-      *(uint32_t *)(arg1 + 0x748) = 0;
+  if (*(char *)(count + 0x2ed5) == '\0') {
+    event1 = World_GetEvent1();
+    type = Vehicle_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (type & 0xffff)])(count,arg);
+    if (*(int32_t *)(count + 0x748) != 0) {
+      Task_Delete(*(int32_t *)(count + 0x748));
+      *(uint32_t *)(count + 0x748) = 0;
     }
   }
-  return;
+  return 0;
 }

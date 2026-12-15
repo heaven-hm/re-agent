@@ -3,7 +3,7 @@
  *
  * Name      : File_GetSize
  * Module    : core
- * Signature : uint32_t File_GetSize(int32_t *arg1)
+ * Signature : uint32_t File_GetSize(int32_t * filePtr)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-uint32_t File_GetSize(int32_t *arg1)
+uint32_t File_GetSize(int32_t * filePtr)
 {
-  (**(CodePointer **)(&globalData_009436d0 + *arg1 * 0x8c))(*arg1,arg1);
-  return;
+  (**(CodePointer **)(&globalData_009436d0 + *filePtr * 0x8c))(*filePtr,filePtr);
+  return 0;
 }

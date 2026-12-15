@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_GetSoundInfo
  * Module    : rotatingobject
- * Signature : uint32_t RotatingObject_GetSoundInfo(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t RotatingObject_GetSoundInfo(int32_t task, int32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "rotatingobject.h"
 
-uint32_t RotatingObject_GetSoundInfo(int32_t arg1, int32_t *arg2)
+uint32_t RotatingObject_GetSoundInfo(int32_t task, int32_t * out)
 {
-  *arg2 = arg1 + 0x20;
-  arg2[1] = arg1 + 0x70;
-  arg2[2] = *(int32_t *)(arg1 + 0x1a4);
-  return;
+  *out = task + 0x20;
+  out[1] = task + 0x70;
+  out[2] = *((int32_t *)igi_ptr((uintptr_t)((task + 0x1a4))));
+  return 0;
 }

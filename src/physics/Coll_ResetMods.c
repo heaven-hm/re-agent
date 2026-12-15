@@ -22,5 +22,5 @@ uint32_t Coll_ResetMods(void)
   globalData_00b97df8 = 0;
   globalData_00ba2058 = 0;
   globalData_00ba5060 = 0;
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_AvoidHumans
  * Module    : human
- * Signature : uint32_t Human_AvoidHumans(uint32_t arg1, double *arg2, double *arg3, float *arg4)
+ * Signature : uint32_t Human_AvoidHumans(uint32_t human, double * from, double * targetOffset, float * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "human.h"
 
-uint32_t Human_AvoidHumans(uint32_t arg1, double *arg2, double *arg3, float *arg4)
+uint32_t Human_AvoidHumans(uint32_t human, double * from, double * targetOffset, float * out)
 {
-  int32_t iVal1;
-  double dVal2;
+  int32_t intValue1;
+  double doubleValue2;
   int32_t * ptrVal3;
-  long double fVal4;
-  long double fVal5;
-  int32_t * local_34;
-  int32_t local_30;
-  double local_20;
-  double local_18;
-  uint32_t local_10;
-  uint32_t local_c;
+  long double floatValue4;
+  long double floatValue5;
+  int32_t * localVar_34;
+  int32_t localVar_30;
+  double localVar_20;
+  double localVar_18;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
 
   ptrVal3 = (int32_t *)Human_GetList();
-  local_30 = 0;
+  localVar_30 = 0;
   if (0 < *ptrVal3) {
-    local_34 = ptrVal3 + 2;
+    localVar_34 = ptrVal3 + 2;
     do {
-      iVal1 = *local_34;
-      if ((*(char *)(iVal1 + 0xcf6) != '\0') && (*(char *)(iVal1 + 0xcf5) == '\0')) {
-        local_20 = *arg3 - *(double *)(iVal1 + 0x20);
-        local_18 = arg3[1] - *(double *)(iVal1 + 0x28);
-        dVal2 = arg3[2] - *(double *)(iVal1 + 0x30);
-        if (dVal2 < 0.0) {
-          dVal2 = -dVal2;
+      intValue1 = *localVar_34;
+      if ((*(char *)(intValue1 + 0xcf6) != '\0') && (*(char *)(intValue1 + 0xcf5) == '\0')) {
+        localVar_20 = *targetOffset - *(double *)(intValue1 + 0x20);
+        localVar_18 = targetOffset[1] - *(double *)(intValue1 + 0x28);
+        doubleValue2 = targetOffset[2] - *(double *)(intValue1 + 0x30);
+        if (doubleValue2 < 0.0) {
+          doubleValue2 = -doubleValue2;
         }
-        if (dVal2 < 7372.8) {
-          local_10 = 0;
-          local_c = 0;
-          fVal4 = (long double)Vec3d_Length(&local_20);
-          if (fVal4 < (long double)2252.8) {
-            local_20 = *arg2 - *(double *)(iVal1 + 0x20);
-            local_10 = 0;
-            local_c = 0;
-            local_18 = arg2[1] - *(double *)(iVal1 + 0x28);
-            fVal5 = (long double)Vec3d_Length(&local_20);
-            if ((long double)(double)fVal4 < fVal5) {
-              *(uint32_t *)arg3 = *(uint32_t *)arg2;
-              *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 4));
-              *(uint32_t *)(arg3 + 1) = *(uint32_t *)(arg2 + 1);
-              *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0xc));
+        if (doubleValue2 < 7372.8) {
+          localVar_10 = 0;
+          localVar_c = 0;
+          floatValue4 = (long double)Vec3d_Length(&localVar_20);
+          if (floatValue4 < (long double)2252.8) {
+            localVar_20 = *from - *(double *)(intValue1 + 0x20);
+            localVar_10 = 0;
+            localVar_c = 0;
+            localVar_18 = from[1] - *(double *)(intValue1 + 0x28);
+            floatValue5 = (long double)Vec3d_Length(&localVar_20);
+            if ((long double)(double)floatValue4 < floatValue5) {
+              *(uint32_t *)targetOffset = *(uint32_t *)from;
+              *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)targetOffset + 4)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)from + 4));
+              *(uint32_t *)(targetOffset + 1) = *(uint32_t *)(from + 1);
+              *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)targetOffset + 0xc)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)from + 0xc));
             }
           }
         }
       }
-      local_30 = local_30 + 1;
-      local_34 = local_34 + 1;
-    } while (local_30 < *ptrVal3);
+      localVar_30 = localVar_30 + 1;
+      localVar_34 = localVar_34 + 1;
+    } while (localVar_30 < *ptrVal3);
   }
-  *arg4 = (float)((long double)*arg3 - (long double)*arg2);
-  arg4[1] = (float)((long double)arg3[1] - (long double)arg2[1]);
-  arg4[2] = (float)((long double)arg3[2] - (long double)arg2[2]);
-  return;
+  *out = (float)((long double)*targetOffset - (long double)*from);
+  out[1] = (float)((long double)targetOffset[1] - (long double)from[1]);
+  out[2] = (float)((long double)targetOffset[2] - (long double)from[2]);
+  return 0;
 }

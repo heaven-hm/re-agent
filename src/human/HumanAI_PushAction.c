@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_PushAction
  * Module    : human
- * Signature : uint32_t HumanAI_PushAction(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t HumanAI_PushAction(uint32_t start, uint32_t param, uint32_t flags)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_PushAction(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t HumanAI_PushAction(uint32_t start, uint32_t param, uint32_t flags)
 {
-  uint32_t uVal1;
-  uint32_t * uPtr2;
+  uint32_t uintValue1;
+  uint32_t * freeAction;
 
-  uPtr2 = (uint32_t *)HumanAI_FindFreeAction(globalData_005bda58);
-  uPtr2[1] = 0;
-  *uPtr2 = 0;
-  uVal1 = globalData_005bda64;
-  uPtr2[6] = 0;
-  uPtr2[2] = uVal1;
-  uPtr2[4] = arg3;
-  uPtr2[7] = 0;
-  uPtr2[8] = 0;
-  uPtr2[9] = 0;
-  uPtr2[5] = arg1;
-  uPtr2[10] = arg2;
-  *(uint8_t *)(uPtr2 + 0xb) = 1;
-  List_AddTail(globalData_005bda5c,uPtr2);
-  return;
+  freeAction = ((uint32_t *)igi_ptr((uintptr_t)(HumanAI_FindFreeAction(globalData_005bda58))));
+  freeAction[1] = 0;
+  *freeAction = 0;
+  uintValue1 = globalData_005bda64;
+  freeAction[6] = 0;
+  freeAction[2] = uintValue1;
+  freeAction[4] = flags;
+  freeAction[7] = 0;
+  freeAction[8] = 0;
+  freeAction[9] = 0;
+  freeAction[5] = start;
+  freeAction[10] = param;
+  *((uint8_t *)igi_ptr((uintptr_t)((freeAction + 0xb)))) = 1;
+  List_AddTail(globalData_005bda5c,freeAction);
+  return 0;
 }

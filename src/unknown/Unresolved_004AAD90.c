@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AAD90
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AAD90(int32_t arg1)
+ * Signature : uint32_t Unresolved_004AAD90(int32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AAD90(int32_t arg1)
+uint32_t Unresolved_004AAD90(int32_t param1)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  uVal1 = globalData_00c321f8;
+  uintValue1 = globalData_00c321f8;
   while( true ) {
-    if (globalData_00c321f8 + globalData_00c321f4 * 0x14 <= uVal1) {
+    if (globalData_00c321f8 + globalData_00c321f4 * 0x14 <= uintValue1) {
       return 0;
     }
-    if ((uint32_t)(arg1 - *(int32_t *)(uVal1 + 0xc)) < 0x100000) break;
-    uVal1 = uVal1 + 0x14;
+    if ((uint32_t)(param1 - *(int32_t *)(uintValue1 + 0xc)) < 0x100000) break;
+    uintValue1 = uintValue1 + 0x14;
   }
-  return uVal1;
+  return uintValue1;
 }

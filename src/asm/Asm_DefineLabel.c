@@ -3,7 +3,7 @@
  *
  * Name      : Asm_DefineLabel
  * Module    : asm
- * Signature : uint32_t * Asm_DefineLabel(int32_t arg1, char *arg2)
+ * Signature : uint32_t * Asm_DefineLabel(int32_t valueA, char * name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,93 +15,93 @@
  */
 #include "asm.h"
 
-uint32_t * Asm_DefineLabel(int32_t arg1, char *arg2)
+uint32_t * Asm_DefineLabel(int32_t valueA, char * name)
 {
-  char cVal1;
-  uint32_t * uPtr2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  char * cPtr5;
-  char * cPtr6;
-  uint32_t * local_84;
-  char local_80 [128];
+  char charValue1;
+  uint32_t * alloc;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
+  char * charPtr6;
+  uint32_t * localVar_84;
+  char localVar_80 [128];
 
-  uVal3 = 0xffffffff;
+  uintValue3 = 0xffffffff;
   do {
-    cPtr5 = arg2;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr5 = arg2 + 1;
-    cVal1 = *arg2;
-    arg2 = cPtr5;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  local_84 = (uint32_t *)0x0;
-  cPtr5 = cPtr5 + -uVal3;
-  cPtr6 = local_80;
-  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
-    cPtr5 = cPtr5 + 4;
-    cPtr6 = cPtr6 + 4;
+    charPtr5 = name;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr5 = name + 1;
+    charValue1 = *name;
+    name = charPtr5;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  localVar_84 = (uint32_t *)0x0;
+  charPtr5 = charPtr5 + -uintValue3;
+  charPtr6 = localVar_80;
+  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
+    charPtr5 = charPtr5 + 4;
+    charPtr6 = charPtr6 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr6 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-    cPtr6 = cPtr6 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr6 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+    charPtr6 = charPtr6 + 1;
   }
-  uVal3 = 0xffffffff;
-  cPtr5 = local_80;
+  uintValue3 = 0xffffffff;
+  charPtr5 = localVar_80;
   do {
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-  } while (cVal1 != '\0');
-  if (local_80[~uVal3 - 2] == ':') {
-    local_80[~uVal3 - 2] = '\0';
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+  } while (charValue1 != '\0');
+  if (localVar_80[~uintValue3 - 2] == ':') {
+    localVar_80[~uintValue3 - 2] = '\0';
   }
-  SymbolTable_Lookup(*(uint32_t *)(arg1 + 0x1c),&local_84,local_80);
-  if (local_84 == (uint32_t *)0x0) {
-    uPtr2 = (uint32_t *)Mem_Alloc(0x9c,4);
-    SymbolTable_Add(*(uint32_t *)(arg1 + 0x1c),local_80,uPtr2);
-    uPtr2[1] = 0;
-    *uPtr2 = 0;
-    List_AddTail(arg1 + 0x20,uPtr2);
-    uVal3 = 0xffffffff;
-    uPtr2[5] = 0;
-    cPtr5 = local_80;
+  SymbolTable_Lookup(*(uint32_t *)(valueA + 0x1c),&localVar_84,localVar_80);
+  if (localVar_84 == (uint32_t *)0x0) {
+    alloc = (uint32_t *)Mem_Alloc(0x9c,4);
+    SymbolTable_Add(*(uint32_t *)(valueA + 0x1c),localVar_80,alloc);
+    alloc[1] = 0;
+    *alloc = 0;
+    List_AddTail(valueA + 0x20,alloc);
+    uintValue3 = 0xffffffff;
+    alloc[5] = 0;
+    charPtr5 = localVar_80;
     do {
-      cPtr6 = cPtr5;
-      if (uVal3 == 0) break;
-      uVal3 = uVal3 - 1;
-      cPtr6 = cPtr5 + 1;
-      cVal1 = *cPtr5;
-      cPtr5 = cPtr6;
-    } while (cVal1 != '\0');
-    uVal3 = ~uVal3;
-    cPtr5 = cPtr6 + -uVal3;
-    cPtr6 = (char *)(uPtr2 + 7);
-    for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
-      cPtr5 = cPtr5 + 4;
-      cPtr6 = cPtr6 + 4;
+      charPtr6 = charPtr5;
+      if (uintValue3 == 0) break;
+      uintValue3 = uintValue3 - 1;
+      charPtr6 = charPtr5 + 1;
+      charValue1 = *charPtr5;
+      charPtr5 = charPtr6;
+    } while (charValue1 != '\0');
+    uintValue3 = ~uintValue3;
+    charPtr5 = charPtr6 + -uintValue3;
+    charPtr6 = (char *)(alloc + 7);
+    for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
+      charPtr5 = charPtr5 + 4;
+      charPtr6 = charPtr6 + 4;
     }
-    for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-      *cPtr6 = *cPtr5;
-      cPtr5 = cPtr5 + 1;
-      cPtr6 = cPtr6 + 1;
+    for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+      *charPtr6 = *charPtr5;
+      charPtr5 = charPtr5 + 1;
+      charPtr6 = charPtr6 + 1;
     }
-    uPtr2[3] = 0;
-    uPtr2[4] = uPtr2 + 2;
-    uPtr2[2] = uPtr2 + 3;
+    alloc[3] = 0;
+    alloc[4] = alloc + 2;
+    alloc[2] = alloc + 3;
   }
   else {
-    uPtr2 = local_84;
-    if (local_84[5] != 0) {
-      *(uint32_t *)(arg1 + 4) = 1;
-      Asm_Error(arg1,string_Duplicate_label_s_00547744,local_80);
+    alloc = localVar_84;
+    if (localVar_84[5] != 0) {
+      *(uint32_t *)(valueA + 4) = 1;
+      Asm_Error(valueA,string_Duplicate_label_s_00547744,localVar_80);
       return (uint32_t *)0x0;
     }
   }
-  return uPtr2;
+  return alloc;
 }

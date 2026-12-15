@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_Explode
  * Module    : fx
- * Signature : uint32_t ExplodeObject_Explode(int32_t arg1)
+ * Signature : uint32_t ExplodeObject_Explode(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_Explode(int32_t arg1)
+uint32_t ExplodeObject_Explode(int32_t object)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  double * dPtr5;
-  uint32_t * uPtr6;
-  double * dPtr7;
-  double local_18;
-  double stackD_10;
-  double stackD_8;
+  int32_t find;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  double * doublePtr5;
+  uint32_t * uintPtr6;
+  double * doublePtr7;
+  double localVar_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  iVal2 = VirModel_Find(arg1 + 0x180);
-  dPtr5 = (double *)(arg1 + 0x20);
-  dPtr7 = &local_18;
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *(uint32_t *)dPtr7 = *(uint32_t *)dPtr5;
-    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
-    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+  find = VirModel_Find(object + 0x180);
+  doublePtr5 = (double *)(object + 0x20);
+  doublePtr7 = &localVar_18;
+  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *(uint32_t *)doublePtr7 = *(uint32_t *)doublePtr5;
+    doublePtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr5 + 4));
+    doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
   }
-  if (iVal2 != 0) {
-    RigidDynCubeObj_SetModel(arg1,iVal2);
-    uPtr6 = *(uint32_t **)(arg1 + 8);
-    *(uint32_t *)(arg1 + 0xdc) = 0;
-    if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
+  if (find != 0) {
+    RigidDynCubeObj_SetModel(object,find);
+    uintPtr6 = *(uint32_t **)(object + 8);
+    *(uint32_t *)(object + 0xdc) = 0;
+    if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
       do {
-        ptrVal1 = (int32_t *)*uPtr6;
+        ptrVal1 = (int32_t *)*uintPtr6;
         if (ptrVal1 == (int32_t *)0x0) {
-          uVal3 = 0;
+          uintValue3 = 0;
         }
         else {
-          uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+          uintValue3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue3;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        iVal2 = Mesh3D_GetEvent5();
-        if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0) {
-          (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6);
+        find = Mesh3D_GetEvent5();
+        if ((CodePointer *)(&globalData_00a96ae0)[find * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] != (CodePointer *)0x0) {
+          (*(CodePointer *)(&globalData_00a96ae0)[find * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])(uintPtr6);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-      } while (uPtr6 != (uint32_t *)0x0);
+        uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+      } while (uintPtr6 != (uint32_t *)0x0);
     }
   }
-  Model_GetPoint(&local_18,arg1,0);
-  local_18 = local_18 + *(double *)(arg1 + 0x20);
-  stackD_10 = stackD_10 + *(double *)(arg1 + 0x28);
-  stackD_8 = stackD_8 + *(double *)(arg1 + 0x30);
-  Explosion_Spawn(&local_18,1,0,*(uint32_t *)(arg1 + 0x200),*(float *)(arg1 + 0x1f8) * 4096.0,
-               *(float *)(arg1 + 0x1fc) * 4096.0,0x45c00000,*(uint32_t *)(arg1 + 0x20c),
-               *(uint32_t *)(arg1 + 0x210),0,string_1009_01_1_0053bc88,arg1 + 0x214,0x15,2,
+  Model_GetPoint(&localVar_18,object,0);
+  localVar_18 = localVar_18 + *(double *)(object + 0x20);
+  stackDouble_10 = stackDouble_10 + *(double *)(object + 0x28);
+  stackDouble_8 = stackDouble_8 + *(double *)(object + 0x30);
+  Explosion_Spawn(&localVar_18,1,0,*(uint32_t *)(object + 0x200),*(float *)(object + 0x1f8) * 4096.0,
+               *(float *)(object + 0x1fc) * 4096.0,0x45c00000,*(uint32_t *)(object + 0x20c),
+               *(uint32_t *)(object + 0x210),0,string_1009_01_1_0053bc88,object + 0x214,0x15,2,
                0x47c80000,0);
-  *(uint8_t *)(arg1 + 400) = 1;
-  return;
+  *(uint8_t *)(object + 400) = 1;
+  return 0;
 }

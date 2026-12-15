@@ -18,5 +18,5 @@
 uint32_t InputPort_ResetUnused(void)
 {
   _globalData_00a5ef98 = 0;
-  return;
+  return 0;
 }

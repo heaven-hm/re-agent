@@ -3,7 +3,7 @@
  *
  * Name      : Pixel_8To32
  * Module    : misc
- * Signature : uint32_t Pixel_8To32(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, uint8_t *arg5, int32_t arg6, int32_t arg7, int32_t arg8, int32_t *arg9)
+ * Signature : uint32_t Pixel_8To32(int32_t destination, int32_t width, int32_t height, int32_t alpha, uint8_t * source, int32_t palette, int32_t pitch, int32_t rows, int32_t * rect)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,81 +15,81 @@
  */
 #include "misc.h"
 
-uint32_t Pixel_8To32(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, uint8_t *arg5, int32_t arg6, int32_t arg7, int32_t arg8, int32_t *arg9)
+uint32_t Pixel_8To32(int32_t destination, int32_t width, int32_t height, int32_t alpha, uint8_t * source, int32_t palette, int32_t pitch, int32_t rows, int32_t * rect)
 {
   int32_t * ptrVal1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  uint8_t * bPtr4;
-  uint8_t * bPtr5;
-  uint8_t bVal6;
-  int32_t iVal7;
-  int32_t iVal8;
-  int32_t local_8;
-  int32_t local_4;
+  int32_t intValue3;
+  uint8_t * bytePtr4;
+  uint8_t * bytePtr5;
+  uint8_t byteValue6;
+  int32_t intValue7;
+  int32_t intValue8;
+  int32_t localVar_8;
+  int32_t localVar_4;
 
-  ptrVal2 = arg9;
-  if (arg9 == (int32_t *)0x0) {
-    iVal8 = 0;
-    iVal3 = 0;
-    arg9 = (int32_t *)arg7;
+  ptrVal2 = rect;
+  if (rect == (int32_t *)0x0) {
+    intValue8 = 0;
+    intValue3 = 0;
+    rect = (int32_t *)pitch;
   }
   else {
-    iVal8 = *arg9;
-    ptrVal1 = arg9 + 2;
-    iVal3 = arg9[1];
-    arg9 = (int32_t *)*ptrVal1;
-    if (arg7 - iVal8 <= *ptrVal1) {
-      arg9 = (int32_t *)(arg7 - iVal8);
+    intValue8 = *rect;
+    ptrVal1 = rect + 2;
+    intValue3 = rect[1];
+    rect = (int32_t *)*ptrVal1;
+    if (pitch - intValue8 <= *ptrVal1) {
+      rect = (int32_t *)(pitch - intValue8);
     }
-    iVal7 = arg8 - iVal3;
-    arg8 = ptrVal2[3];
-    if (iVal7 <= ptrVal2[3]) {
-      arg8 = iVal7;
+    intValue7 = rows - intValue3;
+    rows = ptrVal2[3];
+    if (intValue7 <= ptrVal2[3]) {
+      rows = intValue7;
     }
   }
-  if (arg4 != 0) {
-    local_8 = iVal3 * arg7 + iVal8 + arg4;
+  if (alpha != 0) {
+    localVar_8 = intValue3 * pitch + intValue8 + alpha;
   }
-  arg5 = (uint8_t *)(iVal3 * arg7 + iVal8 + (int32_t)arg5);
-  local_4 = 0;
-  if (0 < arg3) {
+  source = (uint8_t *)(intValue3 * pitch + intValue8 + (int32_t)source);
+  localVar_4 = 0;
+  if (0 < height) {
     do {
-      iVal8 = 0;
-      if (0 < arg2) {
-        bPtr4 = (uint8_t *)(arg1 + 3);
-        bPtr5 = arg5;
+      intValue8 = 0;
+      if (0 < width) {
+        bytePtr4 = (uint8_t *)(destination + 3);
+        bytePtr5 = source;
         do {
-          if ((iVal8 < (int32_t)arg9) && (local_4 < arg8)) {
-            if (arg4 == 0) {
-              bVal6 = -(*bPtr5 != 0);
+          if ((intValue8 < (int32_t)rect) && (localVar_4 < rows)) {
+            if (alpha == 0) {
+              byteValue6 = -(*bytePtr5 != 0);
             }
             else {
-              bVal6 = bPtr5[local_8 - (int32_t)arg5];
+              byteValue6 = bytePtr5[localVar_8 - (int32_t)source];
             }
-            *bPtr4 = bVal6;
-            bPtr4[-1] = *(uint8_t *)(arg6 + 2 + (uint32_t)*bPtr5 * 4);
-            bPtr4[-2] = *(uint8_t *)(arg6 + 1 + (uint32_t)*bPtr5 * 4);
-            bPtr4[-3] = *(uint8_t *)(arg6 + (uint32_t)*bPtr5 * 4);
+            *bytePtr4 = byteValue6;
+            bytePtr4[-1] = *(uint8_t *)(palette + 2 + (uint32_t)*bytePtr5 * 4);
+            bytePtr4[-2] = *(uint8_t *)(palette + 1 + (uint32_t)*bytePtr5 * 4);
+            bytePtr4[-3] = *(uint8_t *)(palette + (uint32_t)*bytePtr5 * 4);
           }
           else {
-            *bPtr4 = 0;
-            bPtr4[-1] = 0;
-            bPtr4[-2] = 0;
-            bPtr4[-3] = 0;
+            *bytePtr4 = 0;
+            bytePtr4[-1] = 0;
+            bytePtr4[-2] = 0;
+            bytePtr4[-3] = 0;
           }
-          iVal8 = iVal8 + 1;
-          bPtr5 = bPtr5 + 1;
-          bPtr4 = bPtr4 + 4;
-        } while (iVal8 < arg2);
+          intValue8 = intValue8 + 1;
+          bytePtr5 = bytePtr5 + 1;
+          bytePtr4 = bytePtr4 + 4;
+        } while (intValue8 < width);
       }
-      if (arg4 != 0) {
-        local_8 = local_8 + arg7;
+      if (alpha != 0) {
+        localVar_8 = localVar_8 + pitch;
       }
-      arg5 = arg5 + arg7;
-      local_4 = local_4 + 1;
-      arg1 = arg1 + arg2 * 4;
-    } while (local_4 < arg3);
+      source = source + pitch;
+      localVar_4 = localVar_4 + 1;
+      destination = destination + width * 4;
+    } while (localVar_4 < height);
   }
-  return;
+  return 0;
 }

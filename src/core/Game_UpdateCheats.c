@@ -17,63 +17,63 @@
 
 uint32_t Game_UpdateCheats(void)
 {
-  uint16_t uVal1;
-  CodePointer * cPtr2;
-  uint32_t uVal3;
-  int32_t iVal4;
+  uint16_t uintValue1;
+  CodePointer * charPtr2;
+  uint32_t type;
+  int32_t count;
   int32_t * ptrVal5;
-  uint32_t uVal6;
+  uint32_t event;
   uint32_t unaffESI;
   uint32_t unaffEDI;
-  int32_t iVal7;
-  uint64_t uVal8;
-  int32_t local_10;
-  uint8_t local_c [4];
-  int32_t local_8;
-  uint32_t local_4;
+  int32_t intValue7;
+  uint64_t uintValue8;
+  int32_t localVar_10;
+  uint8_t localVar_c [4];
+  int32_t localVar_8;
+  uint32_t localVar_4;
 
-  uVal3 = Flow_GetType();
-  Task_ClearPair(&local_10,local_c,uVal3);
+  type = Flow_GetType();
+  Task_ClearPair(&localVar_10,localVar_c,type);
   Screen_GetDrawEvent();
-  uVal3 = Screen_GetType();
-  Task_ClearPair(&local_8,local_c,uVal3);
-  if (local_10 != 0) {
+  type = Screen_GetType();
+  Task_ClearPair(&localVar_8,localVar_c,type);
+  if (localVar_10 != 0) {
     Debug_printf(string_Time_spent_redrawing_2f_00539804,
-                 (double)(((float)local_8 / (float)local_10) * 100.0));
+                 (double)(((float)localVar_8 / (float)localVar_10) * 100.0));
   }
-  iVal4 = Game_CheatKeyDown();
-  if ((iVal4 != 0) && (iVal4 = Game_GetPlayer(), iVal4 != 0)) {
-    iVal7 = 0;
-    iVal4 = WeaponType_GetCount();
-    if (0 < iVal4) {
-      uVal8 = ((uint64_t)(((uint64_t)(unaffEDI) << 32) | ((uint64_t)(unaffESI) & 0xFFFFFFFFULL)));
+  count = Game_CheatKeyDown();
+  if ((count != 0) && (count = Game_GetPlayer(), count != 0)) {
+    intValue7 = 0;
+    count = WeaponType_GetCount();
+    if (0 < count) {
+      uintValue8 = ((uint64_t)(((uint64_t)(unaffEDI) << 32) | ((uint64_t)(unaffESI) & 0xFFFFFFFFULL)));
       do {
-        ptrVal5 = (int32_t *)WeaponType_Get(iVal7,uVal8);
-        local_8 = *ptrVal5;
-        local_4 = (ptrVal5[0x192] < 1) - 1 & ptrVal5[0x192];
-        iVal4 = Game_GetPlayer(0);
-        uVal1 = *(uint16_t *)(iVal4 + 0x1c);
-        uVal6 = GunPickup_GetEvent();
-        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal6 & 0xff) * 0x180];
-        if (cPtr2 != (CodePointer *)0x0) {
-          uVal3 = Game_GetPlayer(0,&local_8);
-          (*cPtr2)(uVal3);
+        ptrVal5 = (int32_t *)WeaponType_Get(intValue7,uintValue8);
+        localVar_8 = *ptrVal5;
+        localVar_4 = (ptrVal5[0x192] < 1) - 1 & ptrVal5[0x192];
+        count = Game_GetPlayer(0);
+        uintValue1 = *(uint16_t *)(count + 0x1c);
+        event = GunPickup_GetEvent();
+        charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event & 0xff) * 0x180];
+        if (charPtr2 != (CodePointer *)0x0) {
+          type = Game_GetPlayer(0,&localVar_8);
+          (*charPtr2)(type);
         }
-        iVal7 = iVal7 + 1;
-        iVal4 = WeaponType_GetCount();
-      } while (iVal7 < iVal4);
+        intValue7 = intValue7 + 1;
+        count = WeaponType_GetCount();
+      } while (intValue7 < count);
     }
-    uVal3 = Script_EvalConst(string_AMMO_ID_M203_00538e0c,10);
-    iVal4 = Game_GetPlayer(0,uVal3);
-    AmmoList_Add(iVal4 + 0x340);
+    type = Script_EvalConst(string_AMMO_ID_M203_00538e0c,10);
+    count = Game_GetPlayer(0,type);
+    AmmoList_Add(count + 0x340);
   }
-  iVal4 = Game_CheatKeyPressed();
-  if (iVal4 != 0) {
+  count = Game_CheatKeyPressed();
+  if (count != 0) {
     Flow_SetRequest();
   }
-  iVal4 = Game_CheatKeyPressed();
-  if (iVal4 != 0) {
+  count = Game_CheatKeyPressed();
+  if (count != 0) {
     *(uint8_t *)(globalData_0057babc + 0xe1) = *(uint8_t *)(globalData_0057babc + 0xe1) ^ 1;
   }
-  return;
+  return 0;
 }

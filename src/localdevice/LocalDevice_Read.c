@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Read
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_Read(uint32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4)
+ * Signature : uint32_t LocalDevice_Read(uint32_t dev, int32_t filePtr, uint32_t buffer, int32_t size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_Read(uint32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4)
+uint32_t LocalDevice_Read(uint32_t dev, int32_t filePtr, uint32_t buffer, int32_t size)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = crt_fread(arg3,1,arg4,*(uint32_t *)(arg2 + 0x98));
-  if (iVal1 < arg4) {
-    *(uint32_t *)(arg2 + 0x9c) = 1;
+  intValue1 = crt_fread(buffer,1,size,*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))));
+  if (intValue1 < size) {
+    *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x9c)))) = 1;
   }
-  return;
+  return 0;
 }

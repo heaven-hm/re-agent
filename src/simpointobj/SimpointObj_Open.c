@@ -17,26 +17,26 @@
 
 uint32_t SimpointObj_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
   uint16_t extraOutVar03;
 
-  uVal1 = Task_GetRootType(0x20,0);
-  uVal1 = TaskType_New(string_SimpointObjContainer_0054e654,100,uVal1);
-  globalData_00a7a628 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a628) & 0xFFFFULL))),2,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a7a628) & 0xFFFFULL))),1,SimpointObjContainer_Run);
-  uVal1 = RigidDynCubeObj_GetType(0,0);
-  uVal1 = TaskType_New(string_SimpointObj_0054e648,0x100,uVal1);
-  globalData_00a7a62a = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,SimpointObj_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))),2,SimpointObj_Delete);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))),1,SimpointObj_Run);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))),0xc,Task_FalseHandler);
+  rootType = Task_GetRootType(0x20,0);
+  rootType = TaskType_New(string_SimpointObjContainer_0054e654,100,rootType);
+  globalData_00a7a628 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a628) & 0xFFFFULL))),2,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a7a628) & 0xFFFFULL))),1,SimpointObjContainer_Run);
+  rootType = RigidDynCubeObj_GetType(0,0);
+  rootType = TaskType_New(string_SimpointObj_0054e648,0x100,rootType);
+  globalData_00a7a62a = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,SimpointObj_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))),2,SimpointObj_Delete);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))),1,SimpointObj_Run);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))),0xc,Task_FalseHandler);
   Random_Init(&globalData_00a7a630);
-  return;
+  return 0;
 }

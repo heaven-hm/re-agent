@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_HitTest
  * Module    : menu
- * Signature : uint32_t MenuWindow_HitTest(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, uint32_t *arg6, uint32_t *arg7)
+ * Signature : uint32_t MenuWindow_HitTest(int32_t weight, int32_t coordX, int32_t coordY, int32_t width, int32_t height, uint32_t * matrixX, uint32_t * matrixY)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_HitTest(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, uint32_t *arg6, uint32_t *arg7)
+uint32_t MenuWindow_HitTest(int32_t weight, int32_t coordX, int32_t coordY, int32_t width, int32_t height, uint32_t * matrixX, uint32_t * matrixY)
 {
-  bool bVal1;
-  uint8_t uVal2;
-  char * cPtr3;
-  char cVal4;
-  uint8_t uVal5;
-  uint8_t uVal6;
+  bool byteValue1;
+  uint8_t uintValue2;
+  char * input;
+  char charValue4;
+  uint8_t uintValue5;
+  uint8_t uintValue6;
 
-  if (*(int32_t *)(arg1 + 0x44) == 0) {
-    cPtr3 = (char *)0x0;
+  if (*(int32_t *)(weight + 0x44) == 0) {
+    input = (char *)0x0;
   }
   else {
-    cPtr3 = (char *)MenuManager_GetInput(*(int32_t *)(arg1 + 0x44));
+    input = (char *)MenuManager_GetInput(*(int32_t *)(weight + 0x44));
   }
-  if (arg2 < *(int32_t *)(cPtr3 + 0xc)) {
-    if (((arg3 < *(int32_t *)(cPtr3 + 0x10)) && (*(int32_t *)(cPtr3 + 0xc) < arg2 + arg4)) &&
-       (*(int32_t *)(cPtr3 + 0x10) < arg3 + arg5)) {
-      bVal1 = true;
+  if (coordX < *(int32_t *)(input + 0xc)) {
+    if (((coordY < *(int32_t *)(input + 0x10)) && (*(int32_t *)(input + 0xc) < coordX + width)) &&
+       (*(int32_t *)(input + 0x10) < coordY + height)) {
+      byteValue1 = true;
       goto label_004248ee;
     }
   }
-  bVal1 = false;
+  byteValue1 = false;
 label_004248ee:
-  if (((*cPtr3 != '\0') && (*(char *)(arg1 + 0x4a) != '\0')) || ((cPtr3[1] != '\0' && (bVal1)))
+  if (((*input != '\0') && (*(char *)(weight + 0x4a) != '\0')) || ((input[1] != '\0' && (byteValue1)))
      ) {
-    cVal4 = '\x01';
+    charValue4 = '\x01';
   }
   else {
-    cVal4 = '\0';
+    charValue4 = '\0';
   }
-  if (((*(char *)(arg1 + 0x4a) == '\0') || (cPtr3[2] == '\0')) || (!bVal1)) {
-    uVal2 = 0;
-  }
-  else {
-    uVal2 = 1;
-  }
-  if (((*cPtr3 == '\0') || (cVal4 != '\0')) && (bVal1)) {
-    uVal6 = 1;
+  if (((*(char *)(weight + 0x4a) == '\0') || (input[2] == '\0')) || (!byteValue1)) {
+    uintValue2 = 0;
   }
   else {
-    uVal6 = 0;
+    uintValue2 = 1;
   }
-  *(char *)(arg1 + 0x4a) = cVal4;
-  if ((*(char *)(arg1 + 0x49) == '\0') && (cPtr3[3] == '\0')) {
-    uVal5 = 0;
+  if (((*input == '\0') || (charValue4 != '\0')) && (byteValue1)) {
+    uintValue6 = 1;
   }
   else {
-    uVal5 = 1;
+    uintValue6 = 0;
   }
-  *(uint8_t *)(arg1 + 0x48) = uVal5;
-  *(uint8_t *)(arg1 + 0x49) = uVal6;
-  *(uint8_t *)(arg1 + 0x4b) = uVal2;
-  if (arg6 != (uint32_t *)0x0) {
-    *arg6 = *(uint32_t *)(cPtr3 + 0xc);
+  *(char *)(weight + 0x4a) = charValue4;
+  if ((*(char *)(weight + 0x49) == '\0') && (input[3] == '\0')) {
+    uintValue5 = 0;
   }
-  if (arg7 != (uint32_t *)0x0) {
-    *arg7 = *(uint32_t *)(cPtr3 + 0x10);
+  else {
+    uintValue5 = 1;
   }
-  return;
+  *(uint8_t *)(weight + 0x48) = uintValue5;
+  *(uint8_t *)(weight + 0x49) = uintValue6;
+  *(uint8_t *)(weight + 0x4b) = uintValue2;
+  if (matrixX != (uint32_t *)0x0) {
+    *matrixX = *(uint32_t *)(input + 0xc);
+  }
+  if (matrixY != (uint32_t *)0x0) {
+    *matrixY = *(uint32_t *)(input + 0x10);
+  }
+  return 0;
 }

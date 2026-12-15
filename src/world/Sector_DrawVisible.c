@@ -3,7 +3,7 @@
  *
  * Name      : Sector_DrawVisible
  * Module    : world
- * Signature : uint32_t Sector_DrawVisible(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
+ * Signature : uint32_t Sector_DrawVisible(int32_t param1, uint32_t * param2, uint32_t * param3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "world.h"
 
-uint32_t Sector_DrawVisible(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
+uint32_t Sector_DrawVisible(int32_t param1, uint32_t * param2, uint32_t * param3)
 {
-  if ((arg1 == globalData_00a5e354) && (globalData_00a5e354 == globalData_00a538d0)) {
-    _globalData_00b12b78 = *arg2;
-    _globalData_00b12b7c = arg2[1];
-    _globalData_00b16c60 = *arg3;
-    _globalData_00b16c64 = arg3[1];
+  if ((param1 == globalData_00a5e354) && (globalData_00a5e354 == globalData_00a538d0)) {
+    _globalData_00b12b78 = *param2;
+    _globalData_00b12b7c = param2[1];
+    _globalData_00b16c60 = *param3;
+    _globalData_00b16c64 = param3[1];
     globalData_0054843c = 1;
   }
-  Scene_SetBounds(&globalData_00bcaba0,arg2,arg3);
-  (**(CodePointer **)(&globalData_00a982e0 + (globalData_00548694 & 0xffff) * 4))(arg1,0);
-  return;
+  Scene_SetBounds(&globalData_00bcaba0,param2,param3);
+  (**(CodePointer **)(&globalData_00a982e0 + (globalData_00548694 & 0xffff) * 4))(param1,0);
+  return 0;
 }

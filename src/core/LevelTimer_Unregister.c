@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_Unregister
  * Module    : core
- * Signature : uint32_t LevelTimer_Unregister(int32_t arg1)
+ * Signature : uint32_t LevelTimer_Unregister(int32_t timeValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-uint32_t LevelTimer_Unregister(int32_t arg1)
+uint32_t LevelTimer_Unregister(int32_t timeValue)
 {
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  Task_GetName(stackArr_c0,arg1);
-  *(uint8_t *)(arg1 + 0x68) = 0;
-  Game_DataSymbolLoad(stackArr_80,string_s_isRun_0053ba44,stackArr_c0);
-  Script_RemoveSymbol(stackArr_80);
-  Game_DataSymbolLoad(stackArr_80,string_s_nTick_00541254,stackArr_c0);
-  Script_RemoveSymbol(stackArr_80);
-  *(uint8_t *)(arg1 + 0x68) = 0;
-  return;
+  Task_GetName(stackBytes_c0,timeValue);
+  *((uint8_t *)igi_ptr((uintptr_t)((timeValue + 0x68)))) = 0;
+  Game_DataSymbolLoad(stackBytes_80,string_s_isRun_0053ba44,stackBytes_c0);
+  Script_RemoveSymbol(stackBytes_80);
+  Game_DataSymbolLoad(stackBytes_80,string_s_nTick_00541254,stackBytes_c0);
+  Script_RemoveSymbol(stackBytes_80);
+  *((uint8_t *)igi_ptr((uintptr_t)((timeValue + 0x68)))) = 0;
+  return 0;
 }

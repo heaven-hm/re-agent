@@ -3,7 +3,7 @@
  *
  * Name      : HumanMonitor_FindTargetNode
  * Module    : human
- * Signature : uint32_t HumanMonitor_FindTargetNode(int32_t arg1)
+ * Signature : uint32_t HumanMonitor_FindTargetNode(int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "human.h"
 
-uint32_t HumanMonitor_FindTargetNode(int32_t arg1)
+uint32_t HumanMonitor_FindTargetNode(int32_t aiState)
 {
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   int32_t * ptrVal3;
-  uint32_t uVal4;
+  uint32_t uintValue4;
   int32_t * ptrVal5;
 
   ptrVal2 = globalData_0057c748;
-  if ((int32_t *)*globalData_0058aa18 != (int32_t *)0x0) {
-    ptrVal1 = (int32_t *)*globalData_0058aa18;
+  if ((int32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_0058aa18)) != (int32_t *)0x0) {
+    ptrVal1 = (int32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_0058aa18));
     ptrVal5 = globalData_0058aa18;
     do {
       ptrVal3 = ptrVal1;
-      if (ptrVal5[2] == *(int32_t *)(arg1 + 0x3b6c)) {
-        uVal4 = AI_HumanmonitorNoTarget(arg1,ptrVal5);
-        return uVal4;
+      if (ptrVal5[2] == *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c))))) {
+        uintValue4 = HumanMonitor_Lookup(aiState,ptrVal5);
+        return uintValue4;
       }
-      ptrVal1 = (int32_t *)*ptrVal3;
+      ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal3)));
       ptrVal5 = ptrVal3;
     } while (ptrVal1 != (int32_t *)0x0);
   }
-  if (*globalData_0057c748 == 0) {
+  if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c748)) == 0) {
     return 0;
   }
   List_Remove(globalData_0057c748);
   List_AddTail(&globalData_0058aa18,ptrVal2);
-  ptrVal2[2] = *(int32_t *)(arg1 + 0x3b6c);
-  uVal4 = AI_HumanmonitorNoTarget(arg1,ptrVal2);
-  return uVal4;
+  ptrVal2[2] = *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c))));
+  uintValue4 = HumanMonitor_Lookup(aiState,ptrVal2);
+  return uintValue4;
 }

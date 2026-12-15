@@ -18,5 +18,5 @@
 uint32_t AppContext_Close(void)
 {
   AppContext_SetActiveCallback(0,0);
-  return;
+  return 0;
 }

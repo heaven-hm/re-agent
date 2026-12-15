@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_Stunned
  * Module    : ai
- * Signature : uint32_t AIAction_Stunned(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t AIAction_Stunned(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "ai.h"
 
-uint32_t AIAction_Stunned(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t AIAction_Stunned(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint8_t ** uPtrPtr3;
-  long double fVal4;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t allocParam;
+  uint32_t argInt;
+  uint8_t ** uintPtrPtr3;
+  long double argReal;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal1 = HumanAI_AllocParam(globalData_005bda58);
-  fVal4 = (long double)Script_GetArgReal(arg3,0);
-  *(float *)(iVal1 + 8) = (float)fVal4;
-  uVal2 = Script_GetArgInt(arg3,1);
-  HumanAI_PushAction(AIStunned_Start,iVal1,uVal2);
-  stackPtrArr_18[0] = (uint8_t *)0x2;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x40000000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr3 = stackPtrArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr3;
-    uPtrPtr3 = uPtrPtr3 + 1;
-    arg1 = arg1 + 1;
+  allocParam = HumanAI_AllocParam(globalData_005bda58);
+  argReal = (long double)Script_GetArgReal(args,0);
+  *(float *)(allocParam + 8) = (float)argReal;
+  argInt = Script_GetArgInt(args,1);
+  HumanAI_PushAction(AIStunned_Start,allocParam,argInt);
+  stackPtrArray_18[0] = (uint8_t *)0x2;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x40000000;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr3 = stackPtrArray_18;
+  for (allocParam = 6; allocParam != 0; allocParam = allocParam + -1) {
+    *out = *uintPtrPtr3;
+    uintPtrPtr3 = uintPtrPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Reader_Init
  * Module    : misc
- * Signature : uint32_t * Reader_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint32_t * Reader_Init(uint32_t * param1, uint32_t param2, uint32_t param3, uint32_t param4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "misc.h"
 
-uint32_t * Reader_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+uint32_t * Reader_Init(uint32_t * param1, uint32_t param2, uint32_t param3, uint32_t param4)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  uint32_t uVal3;
+  uint32_t * alloc;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
 
-  uPtr1 = (uint32_t *)Mem_Alloc(globalData_00a969c4,4);
-  arg1[1] = uPtr1;
-  uVal3 = globalData_00a969c4;
-  for (uVal2 = globalData_00a969c4 >> 2; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 1;
+  alloc = (uint32_t *)Mem_Alloc(globalData_00a969c4,4);
+  param1[1] = alloc;
+  uintValue3 = globalData_00a969c4;
+  for (uintValue2 = globalData_00a969c4 >> 2; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *alloc = 0;
+    alloc = alloc + 1;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *(uint8_t *)uPtr1 = 0;
-    uPtr1 = (uint32_t *)((int32_t)uPtr1 + 1);
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *(uint8_t *)alloc = 0;
+    alloc = (uint32_t *)((int32_t)alloc + 1);
   }
-  arg1[7] = arg2;
-  arg1[4] = arg3;
-  *arg1 = arg1[1];
-  arg1[2] = 0;
-  arg1[3] = 0;
-  arg1[5] = 0;
-  arg1[6] = arg4;
-  return arg1;
+  param1[7] = param2;
+  param1[4] = param3;
+  *param1 = param1[1];
+  param1[2] = 0;
+  param1[3] = 0;
+  param1[5] = 0;
+  param1[6] = param4;
+  return param1;
 }

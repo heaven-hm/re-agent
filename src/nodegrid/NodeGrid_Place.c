@@ -3,9 +3,9 @@
  *
  * Name      : NodeGrid_Place
  * Module    : nodegrid
- * Signature : int32_t * NodeGrid_Place(uint32_t *arg1, uint32_t *arg2, double *arg3, int32_t arg4, int32_t arg5, double *arg6)
+ * Signature : int32_t * NodeGrid_Place(uint32_t * outX, uint32_t * outY, double * outPos, int32_t graph, int32_t nodeId, double * position)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,53 +15,53 @@
  */
 #include "nodegrid.h"
 
-int32_t * NodeGrid_Place(uint32_t *arg1, uint32_t *arg2, double *arg3, int32_t arg4, int32_t arg5, double *arg6)
+int32_t * NodeGrid_Place(uint32_t * outX, uint32_t * outY, double * outPos, int32_t graph, int32_t nodeId, double * position)
 {
-  double dVal1;
-  int32_t iVal2;
-  double dVal3;
+  double doubleValue1;
+  int32_t intValue2;
+  double doubleValue3;
   int32_t * ptrVal4;
-  int32_t iVal5;
+  int32_t node;
   int32_t * ptrVal6;
-  double * dPtr7;
-  double * dPtr8;
-  int32_t local_78;
-  double local_70;
-  double local_68;
-  double local_60;
-  double local_58;
-  double local_50;
-  double local_48;
-  double local_40;
-  double local_38;
-  double local_30;
-  float local_28;
-  float local_24;
-  float local_20;
-  float local_1c;
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
+  double * doublePtr7;
+  double * doublePtr8;
+  int32_t localVar_78;
+  double localVar_70;
+  double localVar_68;
+  double localVar_60;
+  double localVar_58;
+  double localVar_50;
+  double localVar_48;
+  double localVar_40;
+  double localVar_38;
+  double localVar_30;
+  float localVar_28;
+  float localVar_24;
+  float localVar_20;
+  float localVar_1c;
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
 
-  iVal5 = Graph_GetNode(arg4,arg5);
-  ptrVal6 = (int32_t *)NodeGrid_Find(*(uint32_t *)(arg4 + 0x50),arg5);
+  node = Graph_GetNode(graph,nodeId);
+  ptrVal6 = (int32_t *)NodeGrid_Find(*(uint32_t *)(graph + 0x50),nodeId);
   ptrVal4 = globalData_0058a9e8;
   if (ptrVal6 == (int32_t *)0x0) {
-    if (*globalData_0058a9e8 != 0) {
+    if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_0058a9e8)) != 0) {
       List_Remove(globalData_0058a9e8);
       ptrVal4[1] = 0;
       *ptrVal4 = 0;
       List_AddTail(&globalData_0057d768,ptrVal4);
-      iVal2 = *(int32_t *)(arg4 + 0x50);
-      ptrVal4[3] = arg5;
-      ptrVal4[2] = iVal2;
+      intValue2 = *(int32_t *)(graph + 0x50);
+      ptrVal4[3] = nodeId;
+      ptrVal4[2] = intValue2;
       ptrVal4[4] = 0;
-      local_78 = (int32_t)(int64_t)ROUND(*(float *)(iVal5 + 0x28) * 0.5);
-      ptrVal4[5] = local_78;
-      local_78 = (int32_t)(int64_t)ROUND(*(float *)(iVal5 + 0x28) * 0.5);
-      ptrVal4[6] = local_78;
+      localVar_78 = (int32_t)(int64_t)ROUND(*(float *)(node + 0x28) * 0.5);
+      ptrVal4[5] = localVar_78;
+      localVar_78 = (int32_t)(int64_t)ROUND(*(float *)(node + 0x28) * 0.5);
+      ptrVal4[6] = localVar_78;
       ptrVal6 = ptrVal4;
       if (ptrVal4 != (int32_t *)0x0) goto label_00452dc3;
     }
@@ -69,63 +69,63 @@ int32_t * NodeGrid_Place(uint32_t *arg1, uint32_t *arg2, double *arg3, int32_t a
   }
 label_00452dc3:
   ptrVal6[4] = ptrVal6[4] + 1;
-  Graph_GetNodePos(&local_58,iVal5);
-  local_70 = *arg6 - local_58;
-  local_68 = arg6[1] - local_50;
-  local_60 = arg6[2] - local_48;
-  Graph_GetNodeMatrix(&local_28,iVal5,1);
-  dVal1 = (double)(local_28 * (float)local_70 +
-                  local_1c * (float)local_68 + local_10 * (float)local_60);
-  local_40 = dVal1;
-  local_38 = (double)(local_24 * (float)local_70 +
-                     local_18 * (float)local_68 + local_c * (float)local_60);
-  local_30 = (double)(local_20 * (float)local_70 +
-                     local_14 * (float)local_68 + local_8 * (float)local_60);
-  dPtr7 = &local_40;
-  dPtr8 = &local_70;
-  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *(uint32_t *)dPtr8 = *(uint32_t *)dPtr7;
-    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
-    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
+  Graph_GetNodePos(&localVar_58,node);
+  localVar_70 = *position - localVar_58;
+  localVar_68 = position[1] - localVar_50;
+  localVar_60 = position[2] - localVar_48;
+  Graph_GetNodeMatrix(&localVar_28,node,1);
+  doubleValue1 = (double)(localVar_28 * (float)localVar_70 +
+                  localVar_1c * (float)localVar_68 + localVar_10 * (float)localVar_60);
+  localVar_40 = doubleValue1;
+  localVar_38 = (double)(localVar_24 * (float)localVar_70 +
+                     localVar_18 * (float)localVar_68 + localVar_c * (float)localVar_60);
+  localVar_30 = (double)(localVar_20 * (float)localVar_70 +
+                     localVar_14 * (float)localVar_68 + localVar_8 * (float)localVar_60);
+  doublePtr7 = &localVar_40;
+  doublePtr8 = &localVar_70;
+  for (node = 6; node != 0; node = node + -1) {
+    *(uint32_t *)doublePtr8 = *(uint32_t *)doublePtr7;
+    doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
+    doublePtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 4));
   }
-  local_60 = local_60 * 0.0001220703125;
-  local_70 = (double)ptrVal6[5] * 0.5 + dVal1 * 0.0001220703125;
-  local_68 = (double)ptrVal6[6] * 0.5 + local_68 * 0.0001220703125;
-  if (0.0 <= local_70) {
-    if ((double)ptrVal6[5] < local_70) {
-      local_70 = (double)ptrVal6[5];
+  localVar_60 = localVar_60 * 0.0001220703125;
+  localVar_70 = (double)ptrVal6[5] * 0.5 + doubleValue1 * 0.0001220703125;
+  localVar_68 = (double)ptrVal6[6] * 0.5 + localVar_68 * 0.0001220703125;
+  if (0.0 <= localVar_70) {
+    if ((double)ptrVal6[5] < localVar_70) {
+      localVar_70 = (double)ptrVal6[5];
     }
   }
   else {
-    local_70 = 0.0;
+    localVar_70 = 0.0;
   }
-  if (0.0 <= local_68) {
-    if ((double)ptrVal6[6] < local_68) {
-      local_68 = (double)ptrVal6[6];
+  if (0.0 <= localVar_68) {
+    if ((double)ptrVal6[6] < localVar_68) {
+      localVar_68 = (double)ptrVal6[6];
     }
   }
   else {
-    local_68 = 0.0;
+    localVar_68 = 0.0;
   }
-  local_78 = (int32_t)(int64_t)ROUND(local_68);
-  iVal5 = local_78;
-  local_78 = (int32_t)(int64_t)ROUND(local_70);
-  NodeGrid_Stamp(ptrVal6,local_78,iVal5,1);
-  if (arg1 != (uint32_t *)0x0) {
-    *arg1 = local_78;
+  localVar_78 = (int32_t)(int64_t)ROUND(localVar_68);
+  node = localVar_78;
+  localVar_78 = (int32_t)(int64_t)ROUND(localVar_70);
+  NodeGrid_Stamp(ptrVal6,localVar_78,node,1);
+  if (outX != (uint32_t *)0x0) {
+    *outX = localVar_78;
   }
-  if (arg2 != (uint32_t *)0x0) {
-    *arg2 = iVal5;
+  if (outY != (uint32_t *)0x0) {
+    *outY = node;
   }
-  if (arg3 != (double *)0x0) {
-    dVal1 = (local_70 - (double)ptrVal6[5] * 0.5) * 8192.0;
-    dVal3 = (local_68 - (double)ptrVal6[6] * 0.5) * 8192.0;
-    *arg3 = (double)local_28 * dVal1 + (double)local_24 * dVal3 + (double)local_20 * local_60 +
-               local_58;
-    arg3[1] = (double)local_1c * dVal1 + (double)local_18 * dVal3 + (double)local_14 * local_60 +
-                 local_50;
-    arg3[2] = (double)local_10 * dVal1 + (double)local_c * dVal3 + (double)local_8 * local_60 +
-                 local_48;
+  if (outPos != (double *)0x0) {
+    doubleValue1 = (localVar_70 - (double)ptrVal6[5] * 0.5) * 8192.0;
+    doubleValue3 = (localVar_68 - (double)ptrVal6[6] * 0.5) * 8192.0;
+    *outPos = (double)localVar_28 * doubleValue1 + (double)localVar_24 * doubleValue3 + (double)localVar_20 * localVar_60 +
+               localVar_58;
+    outPos[1] = (double)localVar_1c * doubleValue1 + (double)localVar_18 * doubleValue3 + (double)localVar_14 * localVar_60 +
+                 localVar_50;
+    outPos[2] = (double)localVar_10 * doubleValue1 + (double)localVar_c * doubleValue3 + (double)localVar_8 * localVar_60 +
+                 localVar_48;
   }
   return ptrVal6;
 }

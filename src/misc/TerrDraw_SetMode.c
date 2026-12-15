@@ -17,19 +17,19 @@
 
 uint32_t TerrDraw_SetMode(void)
 {
-  uint32_t stackU_10;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  uint32_t stackUint_10;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  stackU_10 = 0x10;
-  stackU_c = 0x10000;
+  stackUint_10 = 0x10;
+  stackUint_c = 0x10000;
   if (globalData_00bcad74 == 0) {
-    stackU_c = 0x10800;
+    stackUint_c = 0x10800;
   }
-  stackU_8 = 0x1c4;
-  stackU_4 = 0x8000;
-  (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,&stackU_10,&globalData_00a7f890,0);
+  stackUint_8 = 0x1c4;
+  stackUint_4 = 0x8000;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,&stackUint_10,&globalData_00a7f890,0);
   Pool_Init(&globalData_00a7f878,0x2ef4,0x80,0);
-  return;
+  return 0;
 }

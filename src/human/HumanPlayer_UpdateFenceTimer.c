@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateFenceTimer
  * Module    : human
- * Signature : uint32_t HumanPlayer_UpdateFenceTimer(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_UpdateFenceTimer(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_UpdateFenceTimer(int32_t arg1)
+uint32_t HumanPlayer_UpdateFenceTimer(int32_t human)
 {
-  if (*(int32_t *)(arg1 + 0xde0) != 0) {
-    *(int32_t *)(arg1 + 0xde0) = *(int32_t *)(arg1 + 0xde0) + -1;
+  if (*(int32_t *)(human + 0xde0) != 0) {
+    *(int32_t *)(human + 0xde0) = *(int32_t *)(human + 0xde0) + -1;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_SetTime
  * Module    : render
- * Signature : uint32_t Dirlight_SetTime(double arg1)
+ * Signature : uint32_t Dirlight_SetTime(double time)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "render.h"
 
-uint32_t Dirlight_SetTime(double arg1)
+uint32_t Dirlight_SetTime(double time)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  iVal2 = 0;
+  intValue2 = 0;
   if (0 < globalData_00ba1e08) {
     do {
-      iVal1 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00ba1e04 + iVal2 * 4) * globalData_00ba1e10 + globalData_00ba1e00));
-      if (arg1 != *(float *)(iVal1 + 0x5c)) {
-        *(float *)(iVal1 + 0x5c) = arg1;
-        Dirlight_Update(iVal1);
+      intValue1 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00ba1e04 + intValue2 * 4) * globalData_00ba1e10 + globalData_00ba1e00));
+      if (time != *(float *)(intValue1 + 0x5c)) {
+        *(float *)(intValue1 + 0x5c) = time;
+        Dirlight_Update(intValue1);
       }
-      iVal2 = iVal2 + 1;
-    } while (iVal2 < globalData_00ba1e08);
+      intValue2 = intValue2 + 1;
+    } while (intValue2 < globalData_00ba1e08);
   }
-  return;
+  return 0;
 }

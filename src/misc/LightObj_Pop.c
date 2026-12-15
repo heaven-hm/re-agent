@@ -18,5 +18,5 @@
 uint32_t LightObj_Pop(void)
 {
   Light_Pop();
-  return;
+  return 0;
 }

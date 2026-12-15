@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_Find
  * Module    : render
- * Signature : uint32_t * ModelLod_Find(uint8_t *arg1)
+ * Signature : uint32_t * ModelLod_Find(uint8_t * name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "render.h"
 
-uint32_t * ModelLod_Find(uint8_t *arg1)
+uint32_t * ModelLod_Find(uint8_t * name)
 {
-  uint8_t bVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  uint8_t * bPtr5;
-  int32_t iVal6;
-  uint8_t * bPtr7;
-  bool bVal8;
+  uint8_t byteValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  uint8_t * bytePtr5;
+  int32_t intValue6;
+  uint8_t * bytePtr7;
+  bool byteValue8;
 
-  uPtr4 = (uint32_t *)*globalData_00a4ec60;
-  uPtr3 = globalData_00a4ec60;
+  uintPtr4 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a4ec60));
+  uintPtr3 = globalData_00a4ec60;
   do {
-    uPtr2 = uPtr4;
-    if (uPtr2 == (uint32_t *)0x0) {
+    uintPtr2 = uintPtr4;
+    if (uintPtr2 == (uint32_t *)0x0) {
       return (uint32_t *)0x0;
     }
-    uPtr4 = (uint32_t *)uPtr3[10];
-    for (uPtr3 = *(uint32_t **)uPtr3[10]; uPtr3 != (uint32_t *)0x0;
-        uPtr3 = (uint32_t *)*uPtr3) {
-      bPtr7 = (uint8_t *)uPtr4[2];
-      bPtr5 = arg1;
+    uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(uintPtr3[10])));
+    for (uintPtr3 = *((uint32_t **)igi_ptr((uintptr_t)(uintPtr3[10]))); uintPtr3 != (uint32_t *)0x0;
+        uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr3)))) {
+      bytePtr7 = ((uint8_t *)igi_ptr((uintptr_t)(uintPtr4[2])));
+      bytePtr5 = name;
       do {
-        bVal1 = *bPtr5;
-        bVal8 = bVal1 < *bPtr7;
-        if (bVal1 != *bPtr7) {
+        byteValue1 = *bytePtr5;
+        byteValue8 = byteValue1 < *bytePtr7;
+        if (byteValue1 != *bytePtr7) {
 label_004cee74:
-          iVal6 = (1 - (uint32_t)bVal8) - (uint32_t)(bVal8 != 0);
+          intValue6 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
           goto label_004cee79;
         }
-        if (bVal1 == 0) break;
-        bVal1 = bPtr5[1];
-        bVal8 = bVal1 < bPtr7[1];
-        if (bVal1 != bPtr7[1]) goto label_004cee74;
-        bPtr5 = bPtr5 + 2;
-        bPtr7 = bPtr7 + 2;
-      } while (bVal1 != 0);
-      iVal6 = 0;
+        if (byteValue1 == 0) break;
+        byteValue1 = bytePtr5[1];
+        byteValue8 = byteValue1 < bytePtr7[1];
+        if (byteValue1 != bytePtr7[1]) goto label_004cee74;
+        bytePtr5 = bytePtr5 + 2;
+        bytePtr7 = bytePtr7 + 2;
+      } while (byteValue1 != 0);
+      intValue6 = 0;
 label_004cee79:
-      if (iVal6 == 0) {
-        return uPtr4;
+      if (intValue6 == 0) {
+        return uintPtr4;
       }
-      uPtr4 = uPtr3;
+      uintPtr4 = uintPtr3;
     }
-    uPtr4 = (uint32_t *)*uPtr2;
-    uPtr3 = uPtr2;
+    uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
+    uintPtr3 = uintPtr2;
   } while( true );
 }

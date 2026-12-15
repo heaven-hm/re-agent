@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC323
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC323(uint32_t *arg1)
+ * Signature : uint32_t Unresolved_004AC323(uint32_t * param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC323(uint32_t *arg1)
+uint32_t Unresolved_004AC323(uint32_t * param1)
 {
   void * ptrVal1;
 
   _globalData_00936210 = _globalData_00936210 + 1;
-  ptrVal1 = Unresolved_004AA670(0x1000);
-  arg1[2] = ptrVal1;
+  ptrVal1 = Crt_MemoryAlloc(0x1000);
+  param1[2] = ptrVal1;
   if (ptrVal1 == (void *)0x0) {
-    arg1[3] = arg1[3] | 4;
-    arg1[2] = arg1 + 5;
-    arg1[6] = 2;
+    param1[3] = param1[3] | 4;
+    param1[2] = param1 + 5;
+    param1[6] = 2;
   }
   else {
-    arg1[3] = arg1[3] | 8;
-    arg1[6] = 0x1000;
+    param1[3] = param1[3] | 8;
+    param1[6] = 0x1000;
   }
-  arg1[1] = 0;
-  *arg1 = arg1[2];
-  return;
+  param1[1] = 0;
+  *param1 = param1[2];
+  return 0;
 }

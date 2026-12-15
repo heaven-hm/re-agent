@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SetTarget
  * Module    : human
- * Signature : uint32_t HumanView_SetTarget(int32_t arg1, uint32_t *arg2, uint32_t arg3)
+ * Signature : uint32_t HumanView_SetTarget(int32_t vector, uint32_t * target, uint32_t flag)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "human.h"
 
-uint32_t HumanView_SetTarget(int32_t arg1, uint32_t *arg2, uint32_t arg3)
+uint32_t HumanView_SetTarget(int32_t vector, uint32_t * target, uint32_t flag)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  *(uint8_t *)(arg1 + 0x198) = arg3;
-  if (arg2 == (uint32_t *)0x0) {
-    *(uint32_t *)(arg1 + 0x180) = 0;
-    *(uint32_t *)(arg1 + 0x188) = 0;
-    *(uint32_t *)(arg1 + 400) = 0;
-    *(uint32_t *)(arg1 + 0x184) = 0;
-    *(uint32_t *)(arg1 + 0x18c) = 0;
-    *(uint32_t *)(arg1 + 0x194) = 0;
-    return;
+  *(uint8_t *)(vector + 0x198) = flag;
+  if (target == (uint32_t *)0x0) {
+    *(uint32_t *)(vector + 0x180) = 0;
+    *(uint32_t *)(vector + 0x188) = 0;
+    *(uint32_t *)(vector + 400) = 0;
+    *(uint32_t *)(vector + 0x184) = 0;
+    *(uint32_t *)(vector + 0x18c) = 0;
+    *(uint32_t *)(vector + 0x194) = 0;
+    return 0;
   }
-  uPtr2 = (uint32_t *)(arg1 + 0x180);
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = *arg2;
-    arg2 = arg2 + 1;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = (uint32_t *)(vector + 0x180);
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = *target;
+    target = target + 1;
+    uintPtr2 = uintPtr2 + 1;
   }
-  return;
+  return 0;
 }

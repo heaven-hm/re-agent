@@ -18,5 +18,5 @@
 uint32_t ComputerMap_ResetZoom(void)
 {
   globalData_005bdda0 = 0;
-  return;
+  return 0;
 }

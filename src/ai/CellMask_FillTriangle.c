@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_FillTriangle
  * Module    : ai
- * Signature : uint32_t CellMask_FillTriangle(int32_t arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7)
+ * Signature : uint32_t CellMask_FillTriangle(int32_t matrix, double axisX, double axisY, double boundX, double boundY, double centerX, double centerY)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,183 +15,183 @@
  */
 #include "ai.h"
 
-uint32_t CellMask_FillTriangle(int32_t arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7)
+uint32_t CellMask_FillTriangle(int32_t matrix, double axisX, double axisY, double boundX, double boundY, double centerX, double centerY)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint64_t local_24;
-  float local_1c;
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  uint32_t local_8;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  uint64_t localVar_24;
+  float localVar_1c;
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  uint32_t localVar_8;
 
-  if (arg5 <= arg3) {
-    fVal1 = arg5;
+  if (boundY <= axisY) {
+    floatValue1 = boundY;
   }
   else {
-    fVal1 = arg3;
+    floatValue1 = axisY;
   }
-  if (arg7 <= fVal1) {
-    fVal1 = arg7;
+  if (centerY <= floatValue1) {
+    floatValue1 = centerY;
   }
-  else if (arg5 <= arg3) {
-    fVal1 = arg5;
-  }
-  else {
-    fVal1 = arg3;
-  }
-  if (arg3 <= arg5) {
-    fVal2 = arg5;
+  else if (boundY <= axisY) {
+    floatValue1 = boundY;
   }
   else {
-    fVal2 = arg3;
+    floatValue1 = axisY;
   }
-  if (fVal2 <= arg7) {
-    fVal2 = arg7;
-  }
-  else if (arg3 <= arg5) {
-    fVal2 = arg5;
+  if (axisY <= boundY) {
+    floatValue2 = boundY;
   }
   else {
-    fVal2 = arg3;
+    floatValue2 = axisY;
   }
-  local_8 = (uint32_t)(int64_t)ROUND(fVal1);
-  uVal5 = local_8;
-  local_24 = (int64_t)ROUND(fVal1) & 0xffffffff;
-  local_8 = (uint32_t)(int64_t)ROUND(fVal2);
-  _globalData_00a5e404 = arg2;
+  if (floatValue2 <= centerY) {
+    floatValue2 = centerY;
+  }
+  else if (axisY <= boundY) {
+    floatValue2 = boundY;
+  }
+  else {
+    floatValue2 = axisY;
+  }
+  localVar_8 = (uint32_t)(int64_t)ROUND(floatValue1);
+  uintValue5 = localVar_8;
+  localVar_24 = (int64_t)ROUND(floatValue1) & 0xffffffff;
+  localVar_8 = (uint32_t)(int64_t)ROUND(floatValue2);
+  _globalData_00a5e404 = axisX;
   do {
-    if ((int32_t)local_8 < (int32_t)uVal5) {
-      return;
+    if ((int32_t)localVar_8 < (int32_t)uintValue5) {
+      return 0;
     }
-    fVal1 = (float)(int32_t)local_24;
-    if ((-1 < (int32_t)uVal5) && ((int32_t)uVal5 < *(int32_t *)(arg1 + 8))) {
-      local_10 = 3.4028235e+38;
-      local_c = -3.4028235e+38;
-      if ((fVal1 < arg3) || (arg5 < fVal1)) {
-        if (arg5 <= fVal1) {
-          if (fVal1 <= arg3) goto label_004e5731;
+    floatValue1 = (float)(int32_t)localVar_24;
+    if ((-1 < (int32_t)uintValue5) && ((int32_t)uintValue5 < *(int32_t *)(matrix + 8))) {
+      localVar_10 = 3.4028235e+38;
+      localVar_c = -3.4028235e+38;
+      if ((floatValue1 < axisY) || (boundY < floatValue1)) {
+        if (boundY <= floatValue1) {
+          if (floatValue1 <= axisY) goto label_004e5731;
           goto label_004e577b;
         }
 label_004e5799:
-        if (arg7 <= fVal1) {
-          if (fVal1 <= arg5) goto label_004e57b7;
+        if (centerY <= floatValue1) {
+          if (floatValue1 <= boundY) goto label_004e57b7;
           goto label_004e57fd;
         }
 label_004e581b:
-        if ((arg3 <= fVal1) && (fVal1 <= arg7)) goto label_004e5839;
+        if ((axisY <= floatValue1) && (floatValue1 <= centerY)) goto label_004e5839;
       }
       else {
 label_004e5731:
-        fVal2 = ((arg4 - arg2) * (fVal1 - arg3)) / (arg5 - arg3) + arg2;
-        if (fVal2 <= 3.4028235e+38) {
-          local_10 = fVal2;
+        floatValue2 = ((boundX - axisX) * (floatValue1 - axisY)) / (boundY - axisY) + axisX;
+        if (floatValue2 <= 3.4028235e+38) {
+          localVar_10 = floatValue2;
         }
-        if (-3.4028235e+38 <= fVal2) {
-          local_c = fVal2;
+        if (-3.4028235e+38 <= floatValue2) {
+          localVar_c = floatValue2;
         }
 label_004e577b:
-        if ((fVal1 < arg5) || (arg7 < fVal1)) goto label_004e5799;
+        if ((floatValue1 < boundY) || (centerY < floatValue1)) goto label_004e5799;
 label_004e57b7:
-        fVal2 = ((arg6 - arg4) * (fVal1 - arg5)) / (arg7 - arg5) + arg4;
-        if (fVal2 <= local_10) {
-          local_10 = fVal2;
+        floatValue2 = ((centerX - boundX) * (floatValue1 - boundY)) / (centerY - boundY) + boundX;
+        if (floatValue2 <= localVar_10) {
+          localVar_10 = floatValue2;
         }
-        if (local_c <= fVal2) {
-          local_c = fVal2;
+        if (localVar_c <= floatValue2) {
+          localVar_c = floatValue2;
         }
 label_004e57fd:
-        if ((fVal1 < arg7) || (arg3 < fVal1)) goto label_004e581b;
+        if ((floatValue1 < centerY) || (axisY < floatValue1)) goto label_004e581b;
 label_004e5839:
-        fVal2 = ((arg2 - arg6) * (fVal1 - arg7)) / (arg3 - arg7) + arg6;
-        if (fVal2 <= local_10) {
-          local_10 = fVal2;
+        floatValue2 = ((axisX - centerX) * (floatValue1 - centerY)) / (axisY - centerY) + centerX;
+        if (floatValue2 <= localVar_10) {
+          localVar_10 = floatValue2;
         }
-        if (local_c <= fVal2) {
-          local_c = fVal2;
+        if (localVar_c <= floatValue2) {
+          localVar_c = floatValue2;
         }
       }
-      fVal2 = fVal1 + 1.0;
-      local_18 = 3.4028235e+38;
-      local_1c = local_10;
-      local_14 = -3.4028235e+38;
-      if (((arg3 <= fVal2) && (fVal2 <= arg5)) || ((arg5 <= fVal2 && (fVal2 <= arg3))))
+      floatValue2 = floatValue1 + 1.0;
+      localVar_18 = 3.4028235e+38;
+      localVar_1c = localVar_10;
+      localVar_14 = -3.4028235e+38;
+      if (((axisY <= floatValue2) && (floatValue2 <= boundY)) || ((boundY <= floatValue2 && (floatValue2 <= axisY))))
       {
-        fVal3 = ((arg4 - arg2) * (fVal2 - arg3)) / (arg5 - arg3) + arg2;
-        if (fVal3 <= 3.4028235e+38) {
-          local_18 = fVal3;
+        floatValue3 = ((boundX - axisX) * (floatValue2 - axisY)) / (boundY - axisY) + axisX;
+        if (floatValue3 <= 3.4028235e+38) {
+          localVar_18 = floatValue3;
         }
-        if (-3.4028235e+38 <= fVal3) {
-          local_14 = fVal3;
+        if (-3.4028235e+38 <= floatValue3) {
+          localVar_14 = floatValue3;
         }
       }
-      if (((arg5 <= fVal2) && (fVal2 <= arg7)) || ((arg7 <= fVal2 && (fVal2 <= arg5))))
+      if (((boundY <= floatValue2) && (floatValue2 <= centerY)) || ((centerY <= floatValue2 && (floatValue2 <= boundY))))
       {
-        fVal3 = ((arg6 - arg4) * (fVal2 - arg5)) / (arg7 - arg5) + arg4;
-        if (fVal3 <= local_18) {
-          local_18 = fVal3;
+        floatValue3 = ((centerX - boundX) * (floatValue2 - boundY)) / (centerY - boundY) + boundX;
+        if (floatValue3 <= localVar_18) {
+          localVar_18 = floatValue3;
         }
-        if (local_14 <= fVal3) {
-          local_14 = fVal3;
+        if (localVar_14 <= floatValue3) {
+          localVar_14 = floatValue3;
         }
       }
-      if (((arg7 <= fVal2) && (fVal2 <= arg3)) || ((arg3 <= fVal2 && (fVal2 <= arg7))))
+      if (((centerY <= floatValue2) && (floatValue2 <= axisY)) || ((axisY <= floatValue2 && (floatValue2 <= centerY))))
       {
-        fVal3 = ((arg2 - arg6) * (fVal2 - arg7)) / (arg3 - arg7) + arg6;
-        if (fVal3 <= local_18) {
-          local_18 = fVal3;
+        floatValue3 = ((axisX - centerX) * (floatValue2 - centerY)) / (axisY - centerY) + centerX;
+        if (floatValue3 <= localVar_18) {
+          localVar_18 = floatValue3;
         }
-        if (local_14 <= fVal3) {
-          local_14 = fVal3;
-        }
-      }
-      if ((fVal1 <= arg3) && (arg3 <= fVal2)) {
-        if (arg2 <= local_10) {
-          local_1c = arg2;
-        }
-        if (local_c <= arg2) {
-          local_c = arg2;
+        if (localVar_14 <= floatValue3) {
+          localVar_14 = floatValue3;
         }
       }
-      if ((fVal1 <= arg5) && (arg5 <= fVal2)) {
-        if (arg4 <= local_1c) {
-          local_1c = arg4;
+      if ((floatValue1 <= axisY) && (axisY <= floatValue2)) {
+        if (axisX <= localVar_10) {
+          localVar_1c = axisX;
         }
-        if (local_c <= arg4) {
-          local_c = arg4;
-        }
-      }
-      if ((fVal1 <= arg7) && (arg7 <= fVal2)) {
-        if (arg6 <= local_1c) {
-          local_1c = arg6;
-        }
-        if (local_c <= arg6) {
-          local_c = arg6;
+        if (localVar_c <= axisX) {
+          localVar_c = axisX;
         }
       }
-      if ((local_1c <= local_c) || (local_18 <= local_14)) {
-        if (local_18 <= local_1c) {
-          local_1c = local_18;
+      if ((floatValue1 <= boundY) && (boundY <= floatValue2)) {
+        if (boundX <= localVar_1c) {
+          localVar_1c = boundX;
         }
-        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 0, (int32_t)(int64_t)ROUND(local_1c));
-        iVal4 = (int32_t)local_24;
-        if (local_1c <= local_14) {
-          local_c = local_14;
+        if (localVar_c <= boundX) {
+          localVar_c = boundX;
         }
-        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 0, (int32_t)(int64_t)ROUND(local_c));
-        for (; iVal4 <= (int32_t)local_24; iVal4 = iVal4 + 1) {
-          if ((-1 < iVal4) && (iVal4 < *(int32_t *)(arg1 + 8))) {
-            CellMask_Set(arg1,iVal4,uVal5);
+      }
+      if ((floatValue1 <= centerY) && (centerY <= floatValue2)) {
+        if (centerX <= localVar_1c) {
+          localVar_1c = centerX;
+        }
+        if (localVar_c <= centerX) {
+          localVar_c = centerX;
+        }
+      }
+      if ((localVar_1c <= localVar_c) || (localVar_18 <= localVar_14)) {
+        if (localVar_18 <= localVar_1c) {
+          localVar_1c = localVar_18;
+        }
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_24))){(const void *)&(localVar_24)}), 0, (int32_t)(int64_t)ROUND(localVar_1c));
+        intValue4 = (int32_t)localVar_24;
+        if (localVar_1c <= localVar_14) {
+          localVar_c = localVar_14;
+        }
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_24))){(const void *)&(localVar_24)}), 0, (int32_t)(int64_t)ROUND(localVar_c));
+        for (; intValue4 <= (int32_t)localVar_24; intValue4 = intValue4 + 1) {
+          if ((-1 < intValue4) && (intValue4 < *(int32_t *)(matrix + 8))) {
+            CellMask_Set(matrix,intValue4,uintValue5);
           }
         }
       }
     }
-    uVal5 = uVal5 + 1;
-    local_24 = (uint64_t)uVal5;
+    uintValue5 = uintValue5 + 1;
+    localVar_24 = (uint64_t)uintValue5;
   } while( true );
 }

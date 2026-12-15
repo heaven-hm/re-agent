@@ -3,7 +3,7 @@
  *
  * Name      : ParamType_New
  * Module    : script
- * Signature : uint32_t ParamType_New(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t ParamType_New(uint32_t name, int32_t parent)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "script.h"
 
-uint32_t ParamType_New(uint32_t arg1, int32_t arg2)
+uint32_t ParamType_New(uint32_t name, int32_t parent)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
+  int32_t intValue3;
+  uint32_t * entryOffset;
+  uint32_t * entryOffset2;
 
-  iVal1 = 0;
+  intValue1 = 0;
   ptrVal2 = &globalData_00a75928;
   do {
     if (*ptrVal2 == 0) {
-      if (arg2 != -1) {
-        uPtr4 = &globalData_00a758e0 + arg2 * 0x13;
-        uPtr5 = &globalData_00a758e0 + iVal1 * 0x13;
-        for (iVal3 = 0x13; iVal3 != 0; iVal3 = iVal3 + -1) {
-          *uPtr5 = *uPtr4;
-          uPtr4 = uPtr4 + 1;
-          uPtr5 = uPtr5 + 1;
+      if (parent != -1) {
+        entryOffset = &globalData_00a758e0 + parent * 0x13;
+        entryOffset2 = &globalData_00a758e0 + intValue1 * 0x13;
+        for (intValue3 = 0x13; intValue3 != 0; intValue3 = intValue3 + -1) {
+          *entryOffset2 = *entryOffset;
+          entryOffset = entryOffset + 1;
+          entryOffset2 = entryOffset2 + 1;
         }
       }
-      (&globalData_00a75928)[iVal1 * 0x13] = 1;
-      (&globalData_00a758e0)[iVal1 * 0x13] = arg1;
-      (&globalData_00a758e4)[iVal1 * 0x13] = arg2;
-      return;
+      (&globalData_00a75928)[intValue1 * 0x13] = 1;
+      (&globalData_00a758e0)[intValue1 * 0x13] = name;
+      (&globalData_00a758e4)[intValue1 * 0x13] = parent;
+      return 0;
     }
     ptrVal2 = ptrVal2 + 0x13;
-    iVal1 = iVal1 + 1;
+    intValue1 = intValue1 + 1;
   } while ((int32_t)ptrVal2 < 0xa76c28);
   Error_Show(string_Unable_to_allocate_parameter_typ_0054e0ec);
   do {

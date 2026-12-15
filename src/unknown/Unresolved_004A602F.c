@@ -17,47 +17,47 @@
 
 uint32_t Unresolved_004A602F(void)
 {
-  char cVal1;
-  size_t sVal2;
-  uint32_t * uPtr3;
+  char charValue1;
+  size_t shortValue2;
+  uint32_t * uintPtr3;
   void * ptrVal4;
-  int32_t iVal5;
-  char * cPtr6;
+  int32_t intValue5;
+  char * charPtr6;
 
   if (globalData_00c32548 == 0) {
     Unresolved_004AA562();
   }
-  iVal5 = 0;
-  for (cPtr6 = globalData_0093604c; *cPtr6 != '\0'; cPtr6 = cPtr6 + sVal2 + 1) {
-    if (*cPtr6 != '=') {
-      iVal5 = iVal5 + 1;
+  intValue5 = 0;
+  for (charPtr6 = globalData_0093604c; *charPtr6 != '\0'; charPtr6 = charPtr6 + shortValue2 + 1) {
+    if (*charPtr6 != '=') {
+      intValue5 = intValue5 + 1;
     }
-    sVal2 = Unresolved_004AA730(cPtr6);
+    shortValue2 = Crt_StringLength(charPtr6);
   }
-  uPtr3 = Unresolved_004AA670(iVal5 * 4 + 4);
-  _globalData_0093608c = uPtr3;
-  if (uPtr3 == (uint32_t *)0x0) {
+  uintPtr3 = Crt_MemoryAlloc(intValue5 * 4 + 4);
+  _globalData_0093608c = uintPtr3;
+  if (uintPtr3 == (uint32_t *)0x0) {
     Unresolved_004A51EB(9);
   }
-  cVal1 = *globalData_0093604c;
-  cPtr6 = globalData_0093604c;
-  while (cVal1 != '\0') {
-    sVal2 = Unresolved_004AA730(cPtr6);
-    if (*cPtr6 != '=') {
-      ptrVal4 = Unresolved_004AA670(sVal2 + 1);
-      *uPtr3 = ptrVal4;
+  charValue1 = (*(uint32_t *)igi_ptr((uintptr_t)globalData_0093604c));
+  charPtr6 = globalData_0093604c;
+  while (charValue1 != '\0') {
+    shortValue2 = Crt_StringLength(charPtr6);
+    if (*charPtr6 != '=') {
+      ptrVal4 = Crt_MemoryAlloc(shortValue2 + 1);
+      *uintPtr3 = ptrVal4;
       if (ptrVal4 == (void *)0x0) {
         Unresolved_004A51EB(9);
       }
-      Unresolved_004AA580(*uPtr3,cPtr6);
-      uPtr3 = uPtr3 + 1;
+      Crt_StringCopy(*uintPtr3,charPtr6);
+      uintPtr3 = uintPtr3 + 1;
     }
-    cPtr6 = cPtr6 + sVal2 + 1;
-    cVal1 = *cPtr6;
+    charPtr6 = charPtr6 + shortValue2 + 1;
+    charValue1 = *charPtr6;
   }
   crt_free(globalData_0093604c);
   globalData_0093604c = (char *)0x0;
-  *uPtr3 = 0;
+  *uintPtr3 = 0;
   _globalData_00c32544 = 1;
-  return;
+  return 0;
 }

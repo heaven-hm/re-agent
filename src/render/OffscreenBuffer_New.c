@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_New
  * Module    : render
- * Signature : uint32_t OffscreenBuffer_New(int32_t *arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t OffscreenBuffer_New(int32_t * valueB, int32_t width, int32_t height)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBuffer_New(int32_t *arg1, int32_t arg2, int32_t arg3)
+uint32_t OffscreenBuffer_New(int32_t * valueB, int32_t width, int32_t height)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  uint32_t * alloc;
+  uint32_t uintValue2;
+  int32_t index;
 
-  uPtr1 = (uint32_t *)Mem_Alloc(arg2 * arg3 * 4,4);
-  arg1[2] = (int32_t)uPtr1;
-  arg1[1] = arg3;
-  *arg1 = arg2;
-  for (uVal2 = arg2 * arg3 & 0x3fffffff; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 1;
+  alloc = (uint32_t *)Mem_Alloc(width * height * 4,4);
+  valueB[2] = (int32_t)alloc;
+  valueB[1] = height;
+  *valueB = width;
+  for (uintValue2 = width * height & 0x3fffffff; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *alloc = 0;
+    alloc = alloc + 1;
   }
-  for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *(uint8_t *)uPtr1 = 0;
-    uPtr1 = (uint32_t *)((int32_t)uPtr1 + 1);
+  for (index = 0; index != 0; index = index + -1) {
+    *(uint8_t *)alloc = 0;
+    alloc = (uint32_t *)((int32_t)alloc + 1);
   }
-  return;
+  return 0;
 }

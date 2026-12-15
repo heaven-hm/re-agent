@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_BlastHandler
  * Module    : weapon
- * Signature : uint32_t Grenade_BlastHandler(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Grenade_BlastHandler(int32_t group, uint32_t blast)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_BlastHandler(int32_t arg1, uint32_t arg2)
+uint32_t Grenade_BlastHandler(int32_t group, uint32_t blast)
 {
-  float fVal1;
-  long double fVal2;
+  float floatValue1;
+  long double radius;
 
-  if (*(int32_t *)(arg1 + 0x720) != 0) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(int32_t *)(group + 0x720) != 0) {
+    if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+      floatValue1 = *(float *)(group + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(group + 0x9c);
     }
-    if (*(float *)(arg1 + 0x98) <= fVal1) {
-      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-        fVal1 = *(float *)(arg1 + 0xa0);
+    if (*(float *)(group + 0x98) <= floatValue1) {
+      if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+        floatValue1 = *(float *)(group + 0xa0);
       }
       else {
-        fVal1 = *(float *)(arg1 + 0x9c);
+        floatValue1 = *(float *)(group + 0x9c);
       }
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x98);
+      floatValue1 = *(float *)(group + 0x98);
     }
-    fVal2 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),0);
-    fVal2 = (long double)Game_BlastFalloff(arg2,arg1,arg1 + 0x20,
-                                       (float)(fVal2 * (long double)fVal1));
-    if (fVal2 != (long double)0.0) {
-      *(uint32_t *)(arg1 + 0x720) = 0;
+    radius = (long double)VirModel_GetRadius(*(uint32_t *)(group + 0x6c),0);
+    radius = (long double)Game_BlastFalloff(blast,group,group + 0x20,
+                                       (float)(radius * (long double)floatValue1));
+    if (radius != (long double)0.0) {
+      *(uint32_t *)(group + 0x720) = 0;
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_AddHuman
  * Module    : human
- * Signature : uint32_t HumanCamera_AddHuman(uint32_t arg1)
+ * Signature : uint32_t HumanCamera_AddHuman(uint32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_AddHuman(uint32_t arg1)
+uint32_t HumanCamera_AddHuman(uint32_t human)
 {
-  char * cPtr1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  char * charPtr1;
+  uint32_t uintValue2;
+  int32_t intValue3;
 
-  iVal3 = 0;
-  cPtr1 = &globalData_005c118d;
+  intValue3 = 0;
+  charPtr1 = &globalData_005c118d;
   do {
-    if (*cPtr1 == '\0') {
-      uVal2 = TaskRef_Add(arg1);
-      (&globalData_005c1188)[iVal3 * 2] = uVal2;
-      (&globalData_005c118d)[iVal3 * 8] = 1;
-      return;
+    if (*charPtr1 == '\0') {
+      uintValue2 = TaskRef_Add(human);
+      (&globalData_005c1188)[intValue3 * 2] = uintValue2;
+      (&globalData_005c118d)[intValue3 * 8] = 1;
+      return 0;
     }
-    cPtr1 = cPtr1 + 8;
-    iVal3 = iVal3 + 1;
-  } while ((int32_t)cPtr1 < 0x5c158d);
-  return;
+    charPtr1 = charPtr1 + 8;
+    intValue3 = intValue3 + 1;
+  } while ((int32_t)charPtr1 < 0x5c158d);
+  return 0;
 }

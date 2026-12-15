@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_Create
  * Module    : ladder
- * Signature : uint32_t Ladder_Create(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Ladder_Create(int32_t length, uint32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "ladder.h"
 
-uint32_t Ladder_Create(int32_t arg1, uint32_t *arg2)
+uint32_t Ladder_Create(int32_t length, uint32_t * arg)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  long double fVal6;
-  uint32_t stackArr_18 [2];
-  float stackF_10;
-  uint8_t stackArr_c [8];
-  float stackF_4;
+  float floatValue1;
+  uint32_t taskList0;
+  int32_t find;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  long double radius;
+  uint32_t stackBytes_18 [2];
+  float stackFloat_10;
+  uint8_t stackBytes_c [8];
+  float stackFloat_4;
 
-  uVal2 = Game_GetTaskList0(arg1);
-  QTaskList_Add(uVal2);
-  iVal3 = VirModel_Find(*arg2);
-  if (iVal3 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
+  taskList0 = Game_GetTaskList0(length);
+  QTaskList_Add(taskList0);
+  find = VirModel_Find(*arg);
+  if (find == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_Init(arg2[1],arg1,iVal3);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  RigidDynCubeObj_Init(arg[1],length,find);
+  if (*(float *)(length + 0x9c) <= *(float *)(length + 0xa0)) {
+    floatValue1 = *(float *)(length + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(length + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(length + 0x98) <= floatValue1) {
+    if (*(float *)(length + 0x9c) <= *(float *)(length + 0xa0)) {
+      floatValue1 = *(float *)(length + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(length + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(length + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
-  DynCube_Add(arg2[1],arg1,arg2 + 2,(float)(fVal6 * (long double)fVal1));
-  uPtr4 = arg2 + 0xe;
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(length + 0x6c),1);
+  DynCube_Add(arg[1],length,arg + 2,(float)(radius * (long double)floatValue1));
+  uintPtr4 = arg + 0xe;
+  uintPtr5 = (uint32_t *)(length + 0x70);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  uVal2 = arg2[0x22];
-  *(uint32_t *)(arg1 + 0x130) = uVal2;
-  RigidDynCubeObj_CreateMagicObjs(arg1,arg1,uVal2);
-  Model_GetLocalPoint(stackArr_18,arg1,2);
-  Model_GetLocalPoint(stackArr_c,arg1,3);
-  stackF_10 = stackF_10 - stackF_4;
-  if (stackF_10 < 0.0) {
-    stackF_10 = -stackF_10;
+  taskList0 = arg[0x22];
+  *(uint32_t *)(length + 0x130) = taskList0;
+  RigidDynCubeObj_CreateMagicObjs(length,length,taskList0);
+  Model_GetLocalPoint(stackBytes_18,length,2);
+  Model_GetLocalPoint(stackBytes_c,length,3);
+  stackFloat_10 = stackFloat_10 - stackFloat_4;
+  if (stackFloat_10 < 0.0) {
+    stackFloat_10 = -stackFloat_10;
   }
-  stackArr_18[0] = (uint32_t)(int64_t)ROUND(stackF_10 * 0.00081380206);
-  *(uint32_t *)(arg1 + 0x138) = stackArr_18[0];
-  return;
+  stackBytes_18[0] = (uint32_t)(int64_t)ROUND(stackFloat_10 * 0.00081380206);
+  *(uint32_t *)(length + 0x138) = stackBytes_18[0];
+  return 0;
 }

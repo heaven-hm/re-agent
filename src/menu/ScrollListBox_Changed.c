@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Changed
  * Module    : menu
- * Signature : uint32_t ScrollListBox_Changed(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t ScrollListBox_Changed(int32_t listBox, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "menu.h"
 
-uint32_t ScrollListBox_Changed(int32_t arg1, uint32_t arg2)
+uint32_t ScrollListBox_Changed(int32_t listBox, uint32_t arg)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
+  int32_t font;
+  uint32_t changedEvent;
+  uint32_t type;
 
-  iVal1 = MenuManager_FindFont(*(uint32_t *)(arg1 + 0x44),arg1 + 0x125c);
-  if (*(int32_t *)(arg1 + 0x12ac) != 0) {
-    Text_Free(*(int32_t *)(arg1 + 0x12ac));
-    *(uint32_t *)(arg1 + 0x12ac) = 0;
+  font = MenuManager_FindFont(*(uint32_t *)(listBox + 0x44),listBox + 0x125c);
+  if (*(int32_t *)(listBox + 0x12ac) != 0) {
+    Text_Free(*(int32_t *)(listBox + 0x12ac));
+    *(uint32_t *)(listBox + 0x12ac) = 0;
   }
-  if (iVal1 != 0) {
-    iVal1 = Text_New(iVal1,0,0,string_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345_0053b5b0);
-    *(int32_t *)(arg1 + 0x12ac) = iVal1;
-    *(uint32_t *)(iVal1 + 0x20) = 0;
-    iVal1 = Text_GetHeight(*(uint32_t *)(arg1 + 0x12ac));
-    *(int32_t *)(arg1 + 0x13f0) = iVal1 + 1;
+  if (font != 0) {
+    font = Text_New(font,0,0,string_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345_0053b5b0);
+    *(int32_t *)(listBox + 0x12ac) = font;
+    *(uint32_t *)(font + 0x20) = 0;
+    font = Text_GetHeight(*(uint32_t *)(listBox + 0x12ac));
+    *(int32_t *)(listBox + 0x13f0) = font + 1;
   }
-  *(uint8_t *)(arg1 + 0x12a9) = 0;
-  *(uint32_t *)(*(int32_t *)(arg1 + 0x13f8) + 0x28) = *(uint32_t *)(arg1 + 0x28);
-  *(uint32_t *)(*(int32_t *)(arg1 + 0x13f8) + 0x2c) = *(uint32_t *)(arg1 + 0x2c);
-  *(uint32_t *)(*(int32_t *)(arg1 + 0x13f8) + 0x20) = *(uint32_t *)(arg1 + 0x20);
-  *(uint32_t *)(*(int32_t *)(arg1 + 0x13f8) + 0x24) = *(uint32_t *)(arg1 + 0x24);
-  VarString_Bind(arg1 + 0x12b0,arg1);
-  VarString_Bind(arg1 + 0x1300,arg1);
-  VarString_Bind(arg1 + 0x1350,arg1);
-  VarString_Bind(arg1 + 0x13a0,arg1);
-  iVal1 = *(int32_t *)(arg1 + 0x13f4);
-  uVal2 = Param_GetChangedEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-            (iVal1,arg2);
-  uVal2 = Param_GetChangedEvent();
-  uVal3 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uVal3 & 0xffff)])(arg1,arg2);
-  return;
+  *(uint8_t *)(listBox + 0x12a9) = 0;
+  *(uint32_t *)(*(int32_t *)(listBox + 0x13f8) + 0x28) = *(uint32_t *)(listBox + 0x28);
+  *(uint32_t *)(*(int32_t *)(listBox + 0x13f8) + 0x2c) = *(uint32_t *)(listBox + 0x2c);
+  *(uint32_t *)(*(int32_t *)(listBox + 0x13f8) + 0x20) = *(uint32_t *)(listBox + 0x20);
+  *(uint32_t *)(*(int32_t *)(listBox + 0x13f8) + 0x24) = *(uint32_t *)(listBox + 0x24);
+  VarString_Bind(listBox + 0x12b0,listBox);
+  VarString_Bind(listBox + 0x1300,listBox);
+  VarString_Bind(listBox + 0x1350,listBox);
+  VarString_Bind(listBox + 0x13a0,listBox);
+  font = *(int32_t *)(listBox + 0x13f4);
+  changedEvent = Param_GetChangedEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(font + 0x1c)])
+            (font,arg);
+  changedEvent = Param_GetChangedEvent();
+  type = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(listBox,arg);
+  return 0;
 }

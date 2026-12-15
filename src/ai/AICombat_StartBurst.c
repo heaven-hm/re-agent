@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_StartBurst
  * Module    : ai
- * Signature : uint32_t AICombat_StartBurst(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t AICombat_StartBurst(int32_t aiState, int32_t half)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,96 +15,96 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_StartBurst(int32_t arg1, int32_t arg2)
+uint32_t AICombat_StartBurst(int32_t aiState, int32_t half)
 {
-  float fVal1;
-  float fVal2;
-  int32_t iVal3;
-  char cVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  uint32_t * uPtr8;
-  uint32_t * uPtr9;
-  long double fVal10;
-  int32_t local_10;
-  uint32_t local_8 [2];
+  float floatValue1;
+  float floatValue2;
+  int32_t intValue3;
+  char charValue4;
+  uint32_t random;
+  int32_t type;
+  int32_t intValue7;
+  uint32_t * uintPtr8;
+  uint32_t * uintPtr9;
+  long double floatValue10;
+  int32_t localVar_10;
+  uint32_t localVar_8 [2];
 
-  iVal7 = *(int32_t *)(arg1 + 0x14);
-  uVal5 = Game_GetRandom();
-  fVal10 = (long double)Random_Float(uVal5);
-  fVal1 = *(float *)(arg1 + 0x3d74);
-  fVal2 = *(float *)(arg1 + 0x3d70);
-  cVal4 = HumanAI_InPose(arg1,4);
-  if (cVal4 == '\0') {
-    uVal5 = WeaponSlots_Get(iVal7 + 0x4c4,0);
+  intValue7 = *(int32_t *)(aiState + 0x14);
+  random = Game_GetRandom();
+  floatValue10 = (long double)Random_Float(random);
+  floatValue1 = *(float *)(aiState + 0x3d74);
+  floatValue2 = *(float *)(aiState + 0x3d70);
+  charValue4 = HumanAI_InPose(aiState,4);
+  if (charValue4 == '\0') {
+    random = WeaponSlots_Get(intValue7 + 0x4c4,0);
   }
   else {
-    iVal3 = **(int32_t **)(iVal7 + 0x7b4);
-    StationaryGun_GetMuzzle(iVal3,arg1 + 0x38,arg1 + 0x78);
-    uVal5 = WeaponSlots_Get(iVal3 + 0x20c,0);
+    intValue3 = **(int32_t **)(intValue7 + 0x7b4);
+    StationaryGun_GetMuzzle(intValue3,aiState + 0x38,aiState + 0x78);
+    random = WeaponSlots_Get(intValue3 + 0x20c,0);
   }
-  iVal6 = Weapon_GetType(uVal5);
-  Weapon_GetAmmo(uVal5,local_8);
-  iVal3 = *(int32_t *)(iVal6 + 0x610);
-  if (iVal3 < 0) goto label_0048bb81;
-  if (2 < iVal3) {
-    if (iVal3 == 4) {
-      *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = 1;
-      *(uint32_t *)(iVal7 + 0x4d4) = 0x3f800000;
+  type = Weapon_GetType(random);
+  Weapon_GetAmmo(random,localVar_8);
+  intValue3 = *(int32_t *)(type + 0x610);
+  if (intValue3 < 0) goto label_0048bb81;
+  if (2 < intValue3) {
+    if (intValue3 == 4) {
+      *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) = 1;
+      *(uint32_t *)(intValue7 + 0x4d4) = 0x3f800000;
     }
     goto label_0048bb81;
   }
-  iVal3 = *(int32_t *)(iVal6 + 0x64c);
-  if ((iVal3 == *(int32_t *)(iVal6 + 0x648)) || (iVal3 < 2)) {
-    local_10 = (int32_t)(int64_t)
-                    ROUND((float)*(int32_t *)(iVal6 + 0x648) *
-                          (float)(fVal10 * (long double)fVal1 + (long double)fVal2));
-    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = local_10;
-    if (local_10 < 1) {
-      *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = 1;
+  intValue3 = *(int32_t *)(type + 0x64c);
+  if ((intValue3 == *(int32_t *)(type + 0x648)) || (intValue3 < 2)) {
+    localVar_10 = (int32_t)(int64_t)
+                    ROUND((float)*(int32_t *)(type + 0x648) *
+                          (float)(floatValue10 * (long double)floatValue1 + (long double)floatValue2));
+    *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) = localVar_10;
+    if (localVar_10 < 1) {
+      *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) = 1;
     }
-    else if (*(int32_t *)(arg1 + 0x3d4c) < local_10) {
-      *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = *(int32_t *)(arg1 + 0x3d4c);
+    else if (*(int32_t *)(aiState + 0x3d4c) < localVar_10) {
+      *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) = *(int32_t *)(aiState + 0x3d4c);
     }
   }
   else {
-    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = iVal3;
+    *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) = intValue3;
   }
-  if (*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) == 0) {
-    *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = 1;
+  if (*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) == 0) {
+    *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) = 1;
   }
-  fVal10 = (long double)Vec3d_Distance(arg1 + 0x20,arg1 + 0x3e88);
-  if (fVal10 < (long double)0.0) {
+  floatValue10 = (long double)Vec3d_Distance(aiState + 0x20,aiState + 0x3e88);
+  if (floatValue10 < (long double)0.0) {
 label_0048bb31:
-    *(uint32_t *)(iVal7 + 0x4d4) = *(uint32_t *)(arg1 + 0x3d68);
+    *(uint32_t *)(intValue7 + 0x4d4) = *(uint32_t *)(aiState + 0x3d68);
   }
   else {
-    if ((long double)*(double *)(arg1 + 0xb0) < fVal10) {
-      fVal10 = (long double)*(double *)(arg1 + 0xb0);
+    if ((long double)*(double *)(aiState + 0xb0) < floatValue10) {
+      floatValue10 = (long double)*(double *)(aiState + 0xb0);
     }
-    if (fVal10 < (long double)0.01) goto label_0048bb31;
-    *(float *)(iVal7 + 0x4d4) =
-         (float)((fVal10 / (long double)*(double *)(arg1 + 0xb0)) *
-                 ((long double)*(float *)(arg1 + 0x3d6c) - (long double)*(float *)(arg1 + 0x3d68)) +
-                (long double)*(float *)(arg1 + 0x3d68));
+    if (floatValue10 < (long double)0.01) goto label_0048bb31;
+    *(float *)(intValue7 + 0x4d4) =
+         (float)((floatValue10 / (long double)*(double *)(aiState + 0xb0)) *
+                 ((long double)*(float *)(aiState + 0x3d6c) - (long double)*(float *)(aiState + 0x3d68)) +
+                (long double)*(float *)(aiState + 0x3d68));
   }
-  if (arg2 != '\0') {
-    *(float *)(iVal7 + 0x4d4) = *(float *)(iVal7 + 0x4d4) * 0.5;
+  if (half != '\0') {
+    *(float *)(intValue7 + 0x4d4) = *(float *)(intValue7 + 0x4d4) * 0.5;
   }
 label_0048bb81:
-  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e58)) = local_8[0];
-  uVal5 = Flow_GetFrames();
-  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e5c)) = uVal5;
-  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e60)) = 0;
-  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e6a)) = 0;
-  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e69)) = 1;
-  uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e88));
-  uPtr9 = (uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e70));
-  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr9 = *uPtr8;
-    uPtr8 = uPtr8 + 1;
-    uPtr9 = uPtr9 + 1;
+  *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e58)) = localVar_8[0];
+  random = Flow_GetFrames();
+  *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e5c)) = random;
+  *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e60)) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((aiState + 0x3e6a)) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((aiState + 0x3e69)) = 1;
+  uintPtr8 = (uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e88));
+  uintPtr9 = (uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e70));
+  for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr9 = *uintPtr8;
+    uintPtr8 = uintPtr8 + 1;
+    uintPtr9 = uintPtr9 + 1;
   }
-  return;
+  return 0;
 }

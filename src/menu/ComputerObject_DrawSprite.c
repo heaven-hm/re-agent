@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawSprite
  * Module    : menu
- * Signature : uint32_t ComputerObject_DrawSprite(uint32_t *arg1)
+ * Signature : uint32_t ComputerObject_DrawSprite(uint32_t * quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_DrawSprite(uint32_t *arg1)
+uint32_t ComputerObject_DrawSprite(uint32_t * quat)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  int32_t iVal4;
-  double * dPtr5;
-  double * dPtr6;
-  float * fPtr7;
-  int32_t iVal8;
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
-  float local_4;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  int32_t intValue4;
+  double * doublePtr5;
+  double * doublePtr6;
+  float * floatPtr7;
+  int32_t intValue8;
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
+  float localVar_4;
 
-  iVal4 = arg1[6];
-  if (iVal4 != 0) {
-    dPtr5 = (double *)arg1[3];
-    dPtr6 = (double *)*arg1;
-    fVal1 = (float)((long double)*dPtr5 - (long double)*dPtr6);
-    fVal2 = (float)((long double)dPtr5[1] - (long double)dPtr6[1]);
-    fVal3 = (float)((long double)dPtr5[2] - (long double)dPtr6[2]);
-    fPtr7 = (float *)arg1[1];
-    local_18 = fVal1 * *fPtr7 + fVal2 * fPtr7[3] + fVal3 * fPtr7[6];
-    local_14 = fVal1 * fPtr7[1] + fVal2 * fPtr7[4] + fVal3 * fPtr7[7];
-    local_10 = fVal1 * fPtr7[2] + fVal2 * fPtr7[5] + fVal3 * fPtr7[8];
-    local_c = local_18;
-    local_8 = local_14;
-    local_4 = local_10;
-    ComputerObject_Project(&local_18,&local_c,arg1);
-    iVal8 = Sprite_Width(iVal4);
-    local_18 = local_18 - (float)iVal8 * 0.5;
-    iVal8 = Sprite_Height(iVal4);
-    local_14 = local_14 - (float)iVal8 * 0.5;
-    local_18 = local_18 - 10.0;
-    QVertex_DrawFrame(iVal4,local_18,local_14,0x43000000,0x43000000,0x43000000,0x3f800000,0x44051eb8
+  intValue4 = quat[6];
+  if (intValue4 != 0) {
+    doublePtr5 = (double *)quat[3];
+    doublePtr6 = (double *)*quat;
+    floatValue1 = (float)((long double)*doublePtr5 - (long double)*doublePtr6);
+    floatValue2 = (float)((long double)doublePtr5[1] - (long double)doublePtr6[1]);
+    floatValue3 = (float)((long double)doublePtr5[2] - (long double)doublePtr6[2]);
+    floatPtr7 = (float *)quat[1];
+    localVar_18 = floatValue1 * *floatPtr7 + floatValue2 * floatPtr7[3] + floatValue3 * floatPtr7[6];
+    localVar_14 = floatValue1 * floatPtr7[1] + floatValue2 * floatPtr7[4] + floatValue3 * floatPtr7[7];
+    localVar_10 = floatValue1 * floatPtr7[2] + floatValue2 * floatPtr7[5] + floatValue3 * floatPtr7[8];
+    localVar_c = localVar_18;
+    localVar_8 = localVar_14;
+    localVar_4 = localVar_10;
+    ComputerObject_Project(&localVar_18,&localVar_c,quat);
+    intValue8 = Sprite_Width(intValue4);
+    localVar_18 = localVar_18 - (float)intValue8 * 0.5;
+    intValue8 = Sprite_Height(intValue4);
+    localVar_14 = localVar_14 - (float)intValue8 * 0.5;
+    localVar_18 = localVar_18 - 10.0;
+    QVertex_DrawFrame(intValue4,localVar_18,localVar_14,0x43000000,0x43000000,0x43000000,0x3f800000,0x44051eb8
                       ,0,0x400c0000,0xffffffff);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_ProcessEvents
  * Module    : human
- * Signature : uint32_t HumanAI_ProcessEvents(int32_t *arg1)
+ * Signature : uint32_t HumanAI_ProcessEvents(int32_t * aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_ProcessEvents(int32_t *arg1)
+uint32_t HumanAI_ProcessEvents(int32_t * aiState)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  char local_5;
-  int32_t local_4;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
+  int32_t intValue4;
+  int32_t topAction;
+  int32_t intValue6;
+  char localVar_5;
+  int32_t localVar_4;
 
-  iVal4 = (int32_t)arg1;
-  local_4 = 0x18;
-  local_5 = '\0';
-  if (*(int32_t *)((int32_t)arg1 + 0x3c70) != 0) {
-    iVal5 = HumanAI_GetTopAction(arg1);
-    if (iVal5 != 0) {
-      iVal5 = HumanAI_GetTopAction(arg1);
-      local_4 = *(int32_t *)(iVal5 + 8);
+  intValue4 = (int32_t)aiState;
+  localVar_4 = 0x18;
+  localVar_5 = '\0';
+  if (*(int32_t *)((int32_t)aiState + 0x3c70) != 0) {
+    topAction = HumanAI_GetTopAction(aiState);
+    if (topAction != 0) {
+      topAction = HumanAI_GetTopAction(aiState);
+      localVar_4 = *(int32_t *)(topAction + 8);
     }
-    iVal5 = 0;
-    if (0 < *(int32_t *)((int32_t)arg1 + 0x8dc)) {
-      arg1 = (int32_t *)((int32_t)arg1 + 0x81c);
+    topAction = 0;
+    if (0 < *(int32_t *)((int32_t)aiState + 0x8dc)) {
+      aiState = (int32_t *)((int32_t)aiState + 0x81c);
       do {
-        iVal1 = *arg1;
-        if (((iVal5 < local_4) && (iVal6 = List_Count(iVal4 + (iVal1 * 3 + 0x1bc) * 4), iVal6 != 0))
-           && (local_5 == '\0')) {
-          local_5 = HumanAI_RunScript(iVal4,iVal1,iVal5);
+        intValue1 = *aiState;
+        if (((topAction < localVar_4) && (intValue6 = List_Count(intValue4 + (intValue1 * 3 + 0x1bc) * 4), intValue6 != 0))
+           && (localVar_5 == '\0')) {
+          localVar_5 = HumanAI_RunScript(intValue4,intValue1,topAction);
         }
-        *(uint32_t *)(iVal4 + 0x87c + iVal1 * 4) = 0;
-        uPtr2 = *(uint32_t **)(iVal4 + (iVal1 * 3 + 0x1bc) * 4);
-        for (uPtr3 = (uint32_t *)*uPtr2; uPtr3 != (uint32_t *)0x0;
-            uPtr3 = (uint32_t *)*uPtr3) {
-          HumanAI_FreeEvent(iVal4,uPtr2);
-          *(int32_t *)(iVal4 + 0x87c + iVal1 * 4) = *(int32_t *)(iVal4 + 0x87c + iVal1 * 4) + 1;
-          uPtr2 = uPtr3;
+        *(uint32_t *)(intValue4 + 0x87c + intValue1 * 4) = 0;
+        uintPtr2 = *(uint32_t **)(intValue4 + (intValue1 * 3 + 0x1bc) * 4);
+        for (uintPtr3 = (uint32_t *)*uintPtr2; uintPtr3 != (uint32_t *)0x0;
+            uintPtr3 = (uint32_t *)*uintPtr3) {
+          HumanAI_FreeEvent(intValue4,uintPtr2);
+          *(int32_t *)(intValue4 + 0x87c + intValue1 * 4) = *(int32_t *)(intValue4 + 0x87c + intValue1 * 4) + 1;
+          uintPtr2 = uintPtr3;
         }
-        iVal5 = iVal5 + 1;
-        arg1 = arg1 + 1;
-      } while (iVal5 < *(int32_t *)(iVal4 + 0x8dc));
+        topAction = topAction + 1;
+        aiState = aiState + 1;
+      } while (topAction < *(int32_t *)(intValue4 + 0x8dc));
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetRotX
  * Module    : core
- * Signature : uint32_t Matrix_SetRotX(uint32_t *arg1, double arg2)
+ * Signature : uint32_t Matrix_SetRotX(uint32_t * matrix, double valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "core.h"
 
-uint32_t Matrix_SetRotX(uint32_t *arg1, double arg2)
+uint32_t Matrix_SetRotX(uint32_t * matrix, double valueA)
 {
-  long double fVal1;
-  long double fVal2;
+  long double floatValue1;
+  long double floatValue2;
 
-  fVal1 = (long double)fsin((long double)arg2);
-  *arg1 = 0x3f800000;
-  arg1[1] = 0;
-  arg1[2] = 0;
-  arg1[3] = 0;
-  arg1[6] = 0;
-  arg1[9] = 0;
-  fVal2 = (long double)fcos((long double)arg2);
-  arg1[4] = (float)fVal2;
-  arg1[5] = (float)-fVal1;
-  arg1[8] = (float)fVal2;
-  arg1[7] = (float)fVal1;
-  return;
+  floatValue1 = (long double)fsin((long double)valueA);
+  *matrix = 0x3f800000;
+  matrix[1] = 0;
+  matrix[2] = 0;
+  matrix[3] = 0;
+  matrix[6] = 0;
+  matrix[9] = 0;
+  floatValue2 = (long double)fcos((long double)valueA);
+  matrix[4] = (float)floatValue2;
+  matrix[5] = (float)-floatValue1;
+  matrix[8] = (float)floatValue2;
+  matrix[7] = (float)floatValue1;
+  return 0;
 }

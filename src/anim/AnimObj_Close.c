@@ -18,5 +18,5 @@
 uint32_t AnimObj_Close(void)
 {
   TaskType_Free(globalData_0054f498);
-  return;
+  return 0;
 }

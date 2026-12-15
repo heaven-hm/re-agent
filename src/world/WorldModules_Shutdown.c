@@ -20,5 +20,5 @@ uint32_t WorldModules_Shutdown(void)
   CellMask_Shutdown();
   World_Shutdown();
   ObjModules_Shutdown();
-  return;
+  return 0;
 }

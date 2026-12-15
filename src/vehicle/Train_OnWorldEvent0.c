@@ -3,7 +3,7 @@
  *
  * Name      : Train_OnWorldEvent0
  * Module    : vehicle
- * Signature : uint32_t Train_OnWorldEvent0(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Train_OnWorldEvent0(uint32_t task, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_OnWorldEvent0(uint32_t arg1, uint32_t arg2)
+uint32_t Train_OnWorldEvent0(uint32_t task, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t event0;
+  uint32_t type;
 
-  uVal1 = World_GetEvent0();
-  uVal2 = Vehicle_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
-  return;
+  event0 = World_GetEvent0();
+  type = Vehicle_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(task,arg);
+  return 0;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : HumanCamera_PrevHuman
  * Module    : human
- * Signature : uint32_t HumanCamera_PrevHuman(int32_t arg1)
+ * Signature : uint32_t HumanCamera_PrevHuman(int32_t count)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,45 +15,45 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_PrevHuman(int32_t arg1)
+uint32_t HumanCamera_PrevHuman(int32_t count)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  int32_t iVal8;
+  int32_t intValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  int32_t intValue6;
+  int32_t intValue7;
+  int32_t intValue8;
 
-  iVal1 = *(int32_t *)(arg1 + 0x118);
-  iVal3 = iVal1 + -1;
-  iVal7 = 0;
-  *(int32_t *)(arg1 + 0x118) = iVal3;
-  iVal8 = iVal1 + 0x7f;
-  iVal5 = iVal3 * 8;
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((count + 0x118))));
+  intValue3 = intValue1 + -1;
+  intValue7 = 0;
+  *((int32_t *)igi_ptr((uintptr_t)((count + 0x118)))) = intValue3;
+  intValue8 = intValue1 + 0x7f;
+  intValue5 = intValue3 * 8;
   while( true ) {
-    iVal4 = iVal5;
-    iVal6 = iVal3;
-    if (iVal3 < 0) {
-      iVal4 = iVal5 + 0x400;
-      iVal6 = iVal8;
+    intValue4 = intValue5;
+    intValue6 = intValue3;
+    if (intValue3 < 0) {
+      intValue4 = intValue5 + 0x400;
+      intValue6 = intValue8;
     }
-    if ((&globalData_005c118d)[iVal4] != '\0') break;
-    iVal7 = iVal7 + 1;
-    iVal5 = iVal5 + -8;
-    iVal3 = iVal3 + -1;
-    iVal8 = iVal8 + -1;
-    if (0x7f < iVal7) {
-      *(int32_t *)(arg1 + 0x118) = iVal1;
-      return;
+    if ((&globalData_005c118d)[intValue4] != '\0') break;
+    intValue7 = intValue7 + 1;
+    intValue5 = intValue5 + -8;
+    intValue3 = intValue3 + -1;
+    intValue8 = intValue8 + -1;
+    if (0x7f < intValue7) {
+      *((int32_t *)igi_ptr((uintptr_t)((count + 0x118)))) = intValue1;
+      return 0;
     }
   }
-  ptrVal2 = *(int32_t **)((int32_t)&globalData_005c1188 + iVal4);
+  ptrVal2 = *(int32_t **)((int32_t)&globalData_005c1188 + intValue4);
   if (*ptrVal2 != 0) {
-    *(int32_t *)(arg1 + 0x118) = iVal6;
-    *(int32_t **)(arg1 + 0x68) = ptrVal2;
-    return;
+    *((int32_t *)igi_ptr((uintptr_t)((count + 0x118)))) = intValue6;
+    *((int32_t **)igi_ptr((uintptr_t)((count + 0x68)))) = ptrVal2;
+    return 0;
   }
   Error_Show(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0);
   do {

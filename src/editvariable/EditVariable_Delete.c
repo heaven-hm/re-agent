@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Delete
  * Module    : editvariable
- * Signature : uint32_t EditVariable_Delete(int32_t arg1)
+ * Signature : uint32_t EditVariable_Delete(int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "editvariable.h"
 
-uint32_t EditVariable_Delete(int32_t arg1)
+uint32_t EditVariable_Delete(int32_t vector)
 {
-  int32_t iVal1;
+  int32_t deactivateEvent;
 
-  Task_GetId(arg1);
-  iVal1 = Task_GetId(arg1);
-  if (-1 < iVal1) {
-    iVal1 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
+  Task_GetId(vector);
+  deactivateEvent = Task_GetId(vector);
+  if (-1 < deactivateEvent) {
+    deactivateEvent = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(vector + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(vector + 0x1c)])(vector);
     }
   }
-  VarString_Free(arg1 + 0x38);
-  VarString_Free(arg1 + 0x88);
-  return;
+  VarString_Free(vector + 0x38);
+  VarString_Free(vector + 0x88);
+  return 0;
 }

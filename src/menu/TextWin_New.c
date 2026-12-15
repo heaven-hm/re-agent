@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_New
  * Module    : menu
- * Signature : uint32_t * TextWin_New(int32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t * TextWin_New(int32_t sprite, uint32_t cols, uint32_t rows)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "menu.h"
 
-uint32_t * TextWin_New(int32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t * TextWin_New(int32_t sprite, uint32_t cols, uint32_t rows)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
+  uint32_t * alloc;
+  uint32_t uintValue2;
 
-  uPtr1 = (uint32_t *)Mem_Alloc(0x24,4);
-  if (arg1 == 0) {
-    uVal2 = 0;
+  alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x24,4))));
+  if (sprite == 0) {
+    uintValue2 = 0;
   }
   else {
-    uVal2 = Grid_New(arg2,arg3,arg1);
+    uintValue2 = Grid_New(cols,rows,sprite);
   }
-  *uPtr1 = uVal2;
-  uPtr1[6] = 0;
-  uPtr1[7] = 0;
-  uPtr1[2] = 0;
-  uPtr1[3] = 0;
-  uPtr1[1] = 0;
-  uPtr1[4] = arg2;
-  uPtr1[5] = arg3;
-  return uPtr1;
+  *alloc = uintValue2;
+  alloc[6] = 0;
+  alloc[7] = 0;
+  alloc[2] = 0;
+  alloc[3] = 0;
+  alloc[1] = 0;
+  alloc[4] = cols;
+  alloc[5] = rows;
+  return alloc;
 }

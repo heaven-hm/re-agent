@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopNumber
  * Module    : qtask
- * Signature : int32_t Qvm_PopNumber(int32_t *arg1, int32_t *arg2, float *arg3)
+ * Signature : int32_t Qvm_PopNumber(int32_t * virtualMachine, int32_t * index, float * factor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "qtask.h"
 
-int32_t Qvm_PopNumber(int32_t *arg1, int32_t *arg2, float *arg3)
+int32_t Qvm_PopNumber(int32_t * virtualMachine, int32_t * index, float * factor)
 {
-  float * fPtr1;
-  int32_t iVal2;
+  float * floatPtr1;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  int32_t iVal4;
+  int32_t intValue4;
   int32_t * ptrVal5;
-  int32_t local_20;
-  int32_t local_18 [2];
-  double stackD_10;
+  int32_t localVar_20;
+  int32_t localVar_18 [2];
+  double stackDouble_10;
 
-  fPtr1 = arg3;
-  ptrVal3 = arg2;
-  iVal2 = *(int32_t *)(arg1[10] + arg1[7] * 4);
-  if (iVal2 == 1) {
-    Qvm_Pop(arg1,arg2,0,0);
-    *arg3 = (float)*ptrVal3;
+  floatPtr1 = factor;
+  ptrVal3 = index;
+  intValue2 = *(int32_t *)(virtualMachine[10] + virtualMachine[7] * 4);
+  if (intValue2 == 1) {
+    Qvm_Pop(virtualMachine,index,0,0);
+    *factor = (float)*ptrVal3;
     return 1;
   }
-  if (iVal2 == 2) {
-    Qvm_Pop(arg1,arg3,0,0);
-    local_20 = (int32_t)(int64_t)ROUND(*fPtr1);
-    *arg2 = local_20;
+  if (intValue2 == 2) {
+    Qvm_Pop(virtualMachine,factor,0,0);
+    localVar_20 = (int32_t)(int64_t)ROUND(*floatPtr1);
+    *index = localVar_20;
     return 2;
   }
-  iVal2 = Qvm_PopSymbol(arg1,&arg1);
-  if (iVal2 != 0) {
-    if ((*arg1 == 0) || (*arg1 == 2)) {
-      ptrVal3 = (int32_t *)(*(CodePointer *)arg1[4])(local_18,arg1[6],0);
-      iVal2 = arg1[1];
-      ptrVal5 = local_18;
-      for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+  intValue2 = Qvm_PopSymbol(virtualMachine,&virtualMachine);
+  if (intValue2 != 0) {
+    if ((*virtualMachine == 0) || (*virtualMachine == 2)) {
+      ptrVal3 = (int32_t *)(*(CodePointer *)virtualMachine[4])(localVar_18,virtualMachine[6],0);
+      intValue2 = virtualMachine[1];
+      ptrVal5 = localVar_18;
+      for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
         *ptrVal5 = *ptrVal3;
         ptrVal3 = ptrVal3 + 1;
         ptrVal5 = ptrVal5 + 1;
       }
-      if (iVal2 == 1) {
-        *arg2 = local_18[0];
-        *arg3 = (float)local_18[0];
-        return iVal2;
+      if (intValue2 == 1) {
+        *index = localVar_18[0];
+        *factor = (float)localVar_18[0];
+        return intValue2;
       }
-      if (iVal2 == 2) {
-        local_20 = (int32_t)(int64_t)ROUND(stackD_10);
-        *arg2 = local_20;
-        *arg3 = (float)stackD_10;
-        return iVal2;
+      if (intValue2 == 2) {
+        localVar_20 = (int32_t)(int64_t)ROUND(stackDouble_10);
+        *index = localVar_20;
+        *factor = (float)stackDouble_10;
+        return intValue2;
       }
     }
   }

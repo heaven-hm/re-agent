@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_AllocRoutes
  * Module    : ai
- * Signature : uint32_t AIGraph_AllocRoutes(int32_t arg1)
+ * Signature : uint32_t AIGraph_AllocRoutes(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_AllocRoutes(int32_t arg1)
+uint32_t AIGraph_AllocRoutes(int32_t group)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t alloc;
 
   Mem_PushMode(1);
-  if (*(int32_t *)(arg1 + 0xb8) != 0) {
-    Mem_Free(*(int32_t *)(arg1 + 0xb8));
-    *(uint32_t *)(arg1 + 0xb8) = 0;
+  if (*(int32_t *)(group + 0xb8) != 0) {
+    Mem_Free(*(int32_t *)(group + 0xb8));
+    *(uint32_t *)(group + 0xb8) = 0;
   }
-  iVal1 = *(int32_t *)(arg1 + 0x58);
-  if (1 < iVal1) {
-    uVal2 = Mem_Alloc(iVal1 * iVal1 * 8,4);
-    *(uint32_t *)(arg1 + 0xb8) = uVal2;
-    AIGraph_ClearRoutes(arg1);
+  intValue1 = *(int32_t *)(group + 0x58);
+  if (1 < intValue1) {
+    alloc = Mem_Alloc(intValue1 * intValue1 * 8,4);
+    *(uint32_t *)(group + 0xb8) = alloc;
+    AIGraph_ClearRoutes(group);
   }
   Mem_PopMode();
-  return;
+  return 0;
 }

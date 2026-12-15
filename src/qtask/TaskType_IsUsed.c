@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_IsUsed
  * Module    : qtask
- * Signature : int32_t TaskType_IsUsed(int32_t arg1)
+ * Signature : int32_t TaskType_IsUsed(int32_t type)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-int32_t TaskType_IsUsed(int32_t arg1)
+int32_t TaskType_IsUsed(int32_t type)
 {
-  if ((arg1 < 0) || (0x17f < arg1)) {
+  if ((type < 0) || (0x17f < type)) {
     return 0;
   }
-  return (int32_t)(char)(&globalData_00af5f05)[arg1 * 0x30];
+  return (int32_t)(char)(&globalData_00af5f05)[type * 0x30];
 }

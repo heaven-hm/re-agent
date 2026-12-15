@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_CountState
  * Module    : ai
- * Signature : int32_t AITarget_CountState(int32_t arg1, int32_t arg2)
+ * Signature : int32_t AITarget_CountState(int32_t task, int32_t state)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "ai.h"
 
-int32_t AITarget_CountState(int32_t arg1, int32_t arg2)
+int32_t AITarget_CountState(int32_t task, int32_t state)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
+  int32_t intValue3;
 
-  iVal1 = 0;
-  iVal3 = *(int32_t *)(arg1 + 0x128);
-  if (0 < iVal3) {
-    ptrVal2 = (int32_t *)(arg1 + 0x90);
+  intValue1 = 0;
+  intValue3 = *((int32_t *)igi_ptr((uintptr_t)((task + 0x128))));
+  if (0 < intValue3) {
+    ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)((task + 0x90))));
     do {
-      if (*ptrVal2 == arg2) {
-        iVal1 = iVal1 + 1;
+      if (*ptrVal2 == state) {
+        intValue1 = intValue1 + 1;
       }
       ptrVal2 = ptrVal2 + 1;
-      iVal3 = iVal3 + -1;
-    } while (iVal3 != 0);
+      intValue3 = intValue3 + -1;
+    } while (intValue3 != 0);
   }
-  return iVal1;
+  return intValue1;
 }

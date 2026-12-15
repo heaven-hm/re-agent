@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_IsCameraCellVisible
  * Module    : fx
- * Signature : uint32_t RainObj_IsCameraCellVisible(int32_t arg1)
+ * Signature : uint32_t RainObj_IsCameraCellVisible(int32_t result)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_IsCameraCellVisible(int32_t arg1)
+uint32_t RainObj_IsCameraCellVisible(int32_t result)
 {
-  double dVal1;
-  double * dPtr2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
+  double doubleValue1;
+  double * doublePtr2;
+  int32_t intValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  uint32_t uintValue6;
 
-  uVal6 = 0;
-  dVal1 = (double)*(float *)(arg1 + 0x2c7c) * 0.5;
-  dPtr2 = (double *)(arg1 + 0x78);
-  iVal5 = 7;
+  uintValue6 = 0;
+  doubleValue1 = (double)*(float *)(result + 0x2c7c) * 0.5;
+  doublePtr2 = (double *)(result + 0x78);
+  intValue5 = 7;
   do {
-    iVal4 = 7;
+    intValue4 = 7;
     do {
-      iVal3 = 7;
+      intValue3 = 7;
       do {
-        if (((ABS(dPtr2[-2] - *(double *)(arg1 + 0x2c08)) <= dVal1) &&
-            (ABS((double)(float)((long double)dPtr2[-1] - (long double)*(double *)(arg1 + 0x2c10))) <=
-             dVal1)) &&
-           (ABS((double)(float)((long double)*dPtr2 - (long double)*(double *)(arg1 + 0x2c18))) <= dVal1
+        if (((ABS(doublePtr2[-2] - *(double *)(result + 0x2c08)) <= doubleValue1) &&
+            (ABS((double)(float)((long double)doublePtr2[-1] - (long double)*(double *)(result + 0x2c10))) <=
+             doubleValue1)) &&
+           (ABS((double)(float)((long double)*doublePtr2 - (long double)*(double *)(result + 0x2c18))) <= doubleValue1
            )) {
-          uVal6 = uVal6 | *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr2 + 0xc));
+          uintValue6 = uintValue6 | *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr2 + 0xc));
         }
-        dPtr2 = dPtr2 + 4;
-        iVal3 = iVal3 + -1;
-      } while (iVal3 != 0);
-      iVal4 = iVal4 + -1;
-    } while (iVal4 != 0);
-    iVal5 = iVal5 + -1;
-  } while (iVal5 != 0);
-  return uVal6;
+        doublePtr2 = doublePtr2 + 4;
+        intValue3 = intValue3 + -1;
+      } while (intValue3 != 0);
+      intValue4 = intValue4 + -1;
+    } while (intValue4 != 0);
+    intValue5 = intValue5 + -1;
+  } while (intValue5 != 0);
+  return uintValue6;
 }

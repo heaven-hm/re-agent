@@ -17,14 +17,14 @@
 
 int32_t Level_CountTaskIds(void)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t byId;
+  int32_t intValue2;
 
-  iVal2 = 0;
-  iVal1 = Task_FindById(0);
-  while (iVal1 != 0) {
-    iVal2 = iVal2 + 1;
-    iVal1 = Task_FindById(iVal2);
+  intValue2 = 0;
+  byId = Task_FindById(0);
+  while (byId != 0) {
+    intValue2 = intValue2 + 1;
+    byId = Task_FindById(intValue2);
   }
-  return iVal2;
+  return intValue2;
 }

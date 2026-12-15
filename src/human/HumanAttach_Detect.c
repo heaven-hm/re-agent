@@ -3,7 +3,7 @@
  *
  * Name      : HumanAttach_Detect
  * Module    : human
- * Signature : uint32_t HumanAttach_Detect(int32_t arg1, uint8_t *arg2)
+ * Signature : uint32_t HumanAttach_Detect(int32_t human, uint8_t * quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-uint32_t HumanAttach_Detect(int32_t arg1, uint8_t *arg2)
+uint32_t HumanAttach_Detect(int32_t human, uint8_t * quat)
 {
-  if ((((*(int32_t *)(arg2 + 8) == arg1) || (*(int32_t *)(arg2 + 8) == *(int32_t *)(arg1 + 0x14)))
-      || (*(int32_t *)(arg2 + 0xc) == arg1)) ||
-     (*(int32_t *)(arg2 + 0xc) == *(int32_t *)(arg1 + 0x14))) {
-    *arg2 = 0;
-    return;
+  if ((((*(int32_t *)(quat + 8) == human) || (*(int32_t *)(quat + 8) == *(int32_t *)(human + 0x14)))
+      || (*(int32_t *)(quat + 0xc) == human)) ||
+     (*(int32_t *)(quat + 0xc) == *(int32_t *)(human + 0x14))) {
+    *quat = 0;
+    return 0;
   }
-  *arg2 = 1;
-  return;
+  *quat = 1;
+  return 0;
 }

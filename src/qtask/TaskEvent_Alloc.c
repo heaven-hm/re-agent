@@ -1,0 +1,40 @@
+/*
+ * Project I.G.I. (2000) - decompiled function 004017C0
+ *
+ * Name      : TaskEvent_Alloc
+ * Module    : qtask
+ * Signature : uint32_t TaskEvent_Alloc(uint32_t type)
+ * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
+ * Naming    : us-multisignal-verified (callgraph)
+ * Target    : IGI.EXE, US retail v1.0
+ * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ *
+ * Recovered with Ghidra 12.2 from the retail executable. The C below is a
+ * reading aid for the original machine code, not the original source.
+ * See docs/EVIDENCE.md for how each function was recovered and named.
+ */
+#include "qtask.h"
+
+uint32_t TaskEvent_Alloc(uint32_t type)
+{
+  int32_t intValue1;
+  char * charPtr2;
+
+  intValue1 = 0x20;
+  charPtr2 = &globalData_0054f9f2;
+  do {
+    if (*charPtr2 == '\0') {
+      intValue1 = intValue1 * 6;
+      (&globalData_0054f932)[intValue1] = 1;
+      *((uint16_t *)igi_ptr((uintptr_t)((&globalData_0054f930 + intValue1)))) = type;
+      (&globalData_0054f933)[intValue1] = 1;
+      return 0;
+    }
+    charPtr2 = charPtr2 + 6;
+    intValue1 = intValue1 + 1;
+  } while ((int32_t)charPtr2 < 0x54ff26);
+  Error_Show(string_Unable_to_allocate_event_005361a8);
+  do {
+                    // WARNING: Do nothing block with infinite loop
+  } while( true );
+}

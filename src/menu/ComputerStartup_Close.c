@@ -22,5 +22,5 @@ uint32_t ComputerStartup_Close(void)
   Primitive_Unregister(globalData_005bdc50);
   RenderMode_DeleteMethod(globalData_005bdc54);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))));
-  return;
+  return 0;
 }

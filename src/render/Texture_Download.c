@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Download
  * Module    : render
- * Signature : uint32_t Texture_Download(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
+ * Signature : uint32_t Texture_Download(uint32_t tex, uint32_t argValue2, uint32_t pitch, uint32_t width, uint32_t height, uint32_t format, uint32_t data)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "render.h"
 
-uint32_t Texture_Download(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
+uint32_t Texture_Download(uint32_t tex, uint32_t argValue2, uint32_t pitch, uint32_t width, uint32_t height, uint32_t format, uint32_t data)
 {
-  uint32_t local_30;
-  uint32_t local_2c;
-  uint32_t local_28;
-  uint32_t local_24;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  int32_t local_8;
-  uint32_t local_4;
+  uint32_t localVar_30;
+  uint32_t localVar_2c;
+  uint32_t localVar_28;
+  uint32_t localVar_24;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  int32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_2c = arg2;
-  local_30 = arg1;
-  local_14 = arg5;
-  local_18 = arg4;
-  local_4 = arg7;
-  local_24 = arg3;
-  local_8 = (int32_t)globalData_00943b3c;
-  local_10 = arg6;
-  local_c = 0;
-  local_28 = 0;
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb0]))(&local_30);
-  return;
+  localVar_2c = argValue2;
+  localVar_30 = tex;
+  localVar_14 = height;
+  localVar_18 = width;
+  localVar_4 = data;
+  localVar_24 = pitch;
+  localVar_8 = (int32_t)globalData_00943b3c;
+  localVar_10 = format;
+  localVar_c = 0;
+  localVar_28 = 0;
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb0]))(&localVar_30);
+  return 0;
 }

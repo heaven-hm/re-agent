@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_CheckVisible
  * Module    : fx
- * Signature : uint32_t WaterMesh_CheckVisible(int32_t arg1, double *arg2)
+ * Signature : uint32_t WaterMesh_CheckVisible(int32_t weight, double * num)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_CheckVisible(int32_t arg1, double *arg2)
+uint32_t WaterMesh_CheckVisible(int32_t weight, double * num)
 {
-  float fVal1;
-  long double fVal2;
-  float local_24;
-  float stackF_20;
-  float local_1c;
-  double local_10;
-  double local_8;
+  float floatValue1;
+  long double floatValue2;
+  float localVar_24;
+  float stackFloat_20;
+  float localVar_1c;
+  double localVar_10;
+  double localVar_8;
 
-  fVal2 = (long double)(*(uint32_t *)(arg2 + 4) >> 1);
-  local_10 = (double)(fVal2 + (long double)arg2[1]);
-  local_8 = (double)*(float *)(arg1 + 0x4a94);
-  local_24 = (float)((fVal2 + (long double)*arg2) - (long double)*(double *)(arg1 + 0x4870));
-  stackF_20 = (float)((long double)local_10 - (long double)*(double *)(arg1 + 0x4878));
-  local_1c = *(float *)(arg1 + 0x4a94) - (float)*(double *)(arg1 + 0x4880);
-  if ((fVal2 <= ABS((long double)local_24)) || (fVal2 <= ABS((long double)stackF_20))) {
-    if ((local_24 != 0.0) || ((stackF_20 != 0.0 || (local_1c != 0.0)))) {
-      fVal1 = 1.0 / SQRT(local_1c * local_1c + stackF_20 * stackF_20 + local_24 * local_24);
-      local_24 = local_24 * fVal1;
-      stackF_20 = stackF_20 * fVal1;
-      local_1c = local_1c * fVal1;
+  floatValue2 = (long double)(*(uint32_t *)(num + 4) >> 1);
+  localVar_10 = (double)(floatValue2 + (long double)num[1]);
+  localVar_8 = (double)*(float *)(weight + 0x4a94);
+  localVar_24 = (float)((floatValue2 + (long double)*num) - (long double)*(double *)(weight + 0x4870));
+  stackFloat_20 = (float)((long double)localVar_10 - (long double)*(double *)(weight + 0x4878));
+  localVar_1c = *(float *)(weight + 0x4a94) - (float)*(double *)(weight + 0x4880);
+  if ((floatValue2 <= ABS((long double)localVar_24)) || (floatValue2 <= ABS((long double)stackFloat_20))) {
+    if ((localVar_24 != 0.0) || ((stackFloat_20 != 0.0 || (localVar_1c != 0.0)))) {
+      floatValue1 = 1.0 / SQRT(localVar_1c * localVar_1c + stackFloat_20 * stackFloat_20 + localVar_24 * localVar_24);
+      localVar_24 = localVar_24 * floatValue1;
+      stackFloat_20 = stackFloat_20 * floatValue1;
+      localVar_1c = localVar_1c * floatValue1;
     }
-    fVal2 = (long double)Vec3_Angle(&local_24,arg1 + 0x4a48);
-    if ((long double)1.7278761 < ABS(fVal2)) {
-      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x24)) = 0;
-      return;
+    floatValue2 = (long double)Vec3_Angle(&localVar_24,weight + 0x4a48);
+    if ((long double)1.7278761 < ABS(floatValue2)) {
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x24)) = 0;
+      return 0;
     }
   }
-  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x24)) = 1;
-  return;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x24)) = 1;
+  return 0;
 }

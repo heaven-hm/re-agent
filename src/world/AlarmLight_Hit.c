@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Hit
  * Module    : world
- * Signature : uint32_t AlarmLight_Hit(uint32_t arg1)
+ * Signature : uint32_t AlarmLight_Hit(uint32_t alphaAngle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "world.h"
 
-uint32_t AlarmLight_Hit(uint32_t arg1)
+uint32_t AlarmLight_Hit(uint32_t alphaAngle)
 {
-  AlarmLight_Destroy(arg1);
-  return;
+  AlarmLight_Destroy(alphaAngle);
+  return 0;
 }

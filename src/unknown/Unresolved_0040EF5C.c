@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_0040EF5C
  * Module    : unknown
- * Signature : uint32_t Unresolved_0040EF5C(int32_t arg1)
+ * Signature : uint32_t Unresolved_0040EF5C(int32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_0040EF5C(int32_t arg1)
+uint32_t Unresolved_0040EF5C(int32_t param1)
 {
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponFireRun;
-  return;
+  *(CodePointer **)(param1 + 0x14) = HumanPlayer_WeaponFireRun;
+  return 0;
 }

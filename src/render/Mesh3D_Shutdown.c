@@ -30,5 +30,5 @@ uint32_t Mesh3D_Shutdown(void)
   TaskEvent_Free(globalData_00548365);
   TaskEvent_Free(globalData_00548364);
   TaskEvent_Free(globalData_00548368);
-  return;
+  return 0;
 }

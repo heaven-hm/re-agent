@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_Step
  * Module    : anim
- * Signature : uint32_t AnimTask_Step(int32_t arg1)
+ * Signature : uint32_t AnimTask_Step(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_Step(int32_t arg1)
+uint32_t AnimTask_Step(int32_t task)
 {
-  float fVal1;
-  int32_t iVal2;
-  int32_t local_8;
+  float floatValue1;
+  int32_t intValue2;
+  int32_t localVar_8;
 
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0xf0));
-  if (local_8 < *(int32_t *)(arg1 + 0x20150)) {
-    if ((*(float *)(arg1 + 0xec) != 0.0) &&
-       (fVal1 = *(float *)(arg1 + 0xec) - 1.0, *(float *)(arg1 + 0xec) = fVal1, fVal1 == 0.0))
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 0xf0));
+  if (localVar_8 < *(int32_t *)(task + 0x20150)) {
+    if ((*(float *)(task + 0xec) != 0.0) &&
+       (floatValue1 = *(float *)(task + 0xec) - 1.0, *(float *)(task + 0xec) = floatValue1, floatValue1 == 0.0))
     {
-      *(float *)(arg1 + 0xf0) = *(float *)(arg1 + 0xf0) + 1.0;
+      *(float *)(task + 0xf0) = *(float *)(task + 0xf0) + 1.0;
     }
-    fVal1 = *(float *)(arg1 + 0xec);
-    while ((fVal1 == 0.0 &&
-           (local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0xf0)),
-           local_8 < *(int32_t *)(arg1 + 0x20150)))) {
-      iVal2 = (int32_t)*(char *)(arg1 + 0xf4 + local_8 * 8);
-      fVal1 = *(float *)(arg1 + 0xf8 + local_8 * 8);
-      if (iVal2 == 0x20) {
-        local_8 = (int32_t)(int64_t)ROUND(fVal1);
-        fVal1 = (float)local_8;
+    floatValue1 = *(float *)(task + 0xec);
+    while ((floatValue1 == 0.0 &&
+           (localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 0xf0)),
+           localVar_8 < *(int32_t *)(task + 0x20150)))) {
+      intValue2 = (int32_t)*(char *)(task + 0xf4 + localVar_8 * 8);
+      floatValue1 = *(float *)(task + 0xf8 + localVar_8 * 8);
+      if (intValue2 == 0x20) {
+        localVar_8 = (int32_t)(int64_t)ROUND(floatValue1);
+        floatValue1 = (float)localVar_8;
       }
-      *(float *)(arg1 + 0x6c + iVal2 * 4) = fVal1;
-      if (*(float *)(arg1 + 0xec) == 0.0) {
-        *(float *)(arg1 + 0xf0) = *(float *)(arg1 + 0xf0) + 1.0;
+      *(float *)(task + 0x6c + intValue2 * 4) = floatValue1;
+      if (*(float *)(task + 0xec) == 0.0) {
+        *(float *)(task + 0xf0) = *(float *)(task + 0xf0) + 1.0;
       }
-      fVal1 = *(float *)(arg1 + 0xec);
+      floatValue1 = *(float *)(task + 0xec);
     }
   }
-  AnimTask_SendControl(arg1);
-  return;
+  AnimTask_SendControl(task);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_EnterHandler
  * Module    : object
- * Signature : uint32_t MagicObj_EnterHandler(uint32_t arg1)
+ * Signature : uint32_t MagicObj_EnterHandler(uint32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "object.h"
 
-uint32_t MagicObj_EnterHandler(uint32_t arg1)
+uint32_t MagicObj_EnterHandler(uint32_t object)
 {
-  uint32_t uVal1;
+  uint32_t type;
 
-  uVal1 = RigidDynCubeObj_GetType();
-  (**(CodePointer **)(&globalData_00a982e0 + (uVal1 & 0xffff) * 4))(arg1,0);
-  return;
+  type = RigidDynCubeObj_GetType();
+  (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(object,0);
+  return 0;
 }

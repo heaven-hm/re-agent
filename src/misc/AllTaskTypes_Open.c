@@ -19,5 +19,5 @@ uint32_t AllTaskTypes_Open(void)
 {
   TaskTypes_Open();
   AIGraph_Init();
-  return;
+  return 0;
 }

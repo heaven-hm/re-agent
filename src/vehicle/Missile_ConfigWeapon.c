@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ConfigWeapon
  * Module    : vehicle
- * Signature : uint32_t Missile_ConfigWeapon(uint32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Missile_ConfigWeapon(uint32_t task, uint32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_ConfigWeapon(uint32_t arg1, uint32_t *arg2)
+uint32_t Missile_ConfigWeapon(uint32_t task, uint32_t * message)
 {
-  char cVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  char * cPtr7;
-  char * cPtr8;
-  uint32_t stackArr_10 [2];
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  char charValue1;
+  uint32_t * uintPtr2;
+  int32_t find;
+  uint32_t alloc;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  char * charPtr7;
+  char * charPtr8;
+  uint32_t stackBytes_10 [2];
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  if (*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) != 0) {
-    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)));
-    *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = 0;
+  if (*(int32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e4)) != 0) {
+    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e4)));
+    *(uint32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e4)) = 0;
   }
-  stackArr_10[0] = globalData_0053bcd8;
-  stackArr_10[1] = globalData_0053bcdc;
-  stackU_8 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_8), 1)) << 8) | ((uint64_t)(globalData_0053bce0) & 0xFFULL)));
-  iVal3 = TagItem_Find(*arg2,string_Missile_Model_0053bcc8);
-  if (iVal3 == 0) {
-    iVal3 = TagItem_AddString16(*arg2,string_Missile_Model_0053bcc8,stackArr_10);
+  stackBytes_10[0] = globalData_0053bcd8;
+  stackBytes_10[1] = globalData_0053bcdc;
+  stackUint_8 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(stackUint_8), 1)) << 8) | ((uint64_t)(globalData_0053bce0) & 0xFFULL)));
+  find = TagItem_Find(*message,string_Missile_Model_0053bcc8);
+  if (find == 0) {
+    find = TagItem_AddString16(*message,string_Missile_Model_0053bcc8,stackBytes_10);
   }
-  uVal5 = 0xffffffff;
-  cPtr7 = (char *)(iVal3 + 0x124);
+  uintValue5 = 0xffffffff;
+  charPtr7 = (char *)(find + 0x124);
   do {
-    cPtr8 = cPtr7;
-    if (uVal5 == 0) break;
-    uVal5 = uVal5 - 1;
-    cPtr8 = cPtr7 + 1;
-    cVal1 = *cPtr7;
-    cPtr7 = cPtr8;
-  } while (cVal1 != '\0');
-  uVal5 = ~uVal5;
-  cPtr7 = cPtr8 + -uVal5;
-  cPtr8 = (char *)stackArr_10;
-  for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr7;
-    cPtr7 = cPtr7 + 4;
-    cPtr8 = cPtr8 + 4;
+    charPtr8 = charPtr7;
+    if (uintValue5 == 0) break;
+    uintValue5 = uintValue5 - 1;
+    charPtr8 = charPtr7 + 1;
+    charValue1 = *charPtr7;
+    charPtr7 = charPtr8;
+  } while (charValue1 != '\0');
+  uintValue5 = ~uintValue5;
+  charPtr7 = charPtr8 + -uintValue5;
+  charPtr8 = (char *)stackBytes_10;
+  for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+    *(uint32_t *)charPtr8 = *(uint32_t *)charPtr7;
+    charPtr7 = charPtr7 + 4;
+    charPtr8 = charPtr8 + 4;
   }
-  for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *cPtr8 = *cPtr7;
-    cPtr7 = cPtr7 + 1;
-    cPtr8 = cPtr8 + 1;
+  for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *charPtr8 = *charPtr7;
+    charPtr7 = charPtr7 + 1;
+    charPtr8 = charPtr8 + 1;
   }
-  uVal4 = Mem_Alloc(0x10,4);
-  *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = uVal4;
-  uPtr2 = *(uint32_t **)(uintptr_t)(int64_t)((arg2[1] + 0x6e4));
-  *uPtr2 = stackArr_10[0];
-  uPtr2[1] = stackArr_10[1];
-  uPtr2[2] = stackU_8;
-  uPtr2[3] = stackU_4;
-  return;
+  alloc = Mem_Alloc(0x10,4);
+  *(uint32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e4)) = alloc;
+  uintPtr2 = *(uint32_t **)(uintptr_t)(int64_t)((message[1] + 0x6e4));
+  *uintPtr2 = stackBytes_10[0];
+  uintPtr2[1] = stackBytes_10[1];
+  uintPtr2[2] = stackUint_8;
+  uintPtr2[3] = stackUint_4;
+  return 0;
 }

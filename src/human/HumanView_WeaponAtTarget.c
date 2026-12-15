@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_WeaponAtTarget
  * Module    : human
- * Signature : uint16_t HumanView_WeaponAtTarget(int32_t arg1)
+ * Signature : uint16_t HumanView_WeaponAtTarget(int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "human.h"
 
-uint16_t HumanView_WeaponAtTarget(int32_t arg1)
+uint16_t HumanView_WeaponAtTarget(int32_t vector)
 {
-  float fVal1;
-  float fVal2;
-  uint16_t uVal3;
+  float floatValue1;
+  float floatValue2;
+  uint16_t uintValue3;
 
-  fVal1 = *(float *)(arg1 + 0x1cc);
-  fVal2 = *(float *)(arg1 + 0x1d0);
-  uVal3 = (uint16_t)(fVal1 < fVal2) << 8 | (uint16_t)(igi_nan_cmp(fVal1) || igi_nan_cmp(fVal2)) << 10 |
-          (uint16_t)(fVal1 == fVal2) << 0xe;
-  if ((fVal1 == fVal2) != 0) {
-    fVal1 = *(float *)(arg1 + 0x1d8);
-    fVal2 = *(float *)(arg1 + 0x1dc);
-    uVal3 = (uint16_t)(fVal1 < fVal2) << 8 | (uint16_t)(igi_nan_cmp(fVal1) || igi_nan_cmp(fVal2)) << 10 |
-            (uint16_t)(fVal1 == fVal2) << 0xe;
-    if ((fVal1 == fVal2) != 0) {
-      return ((uint16_t)(((uint64_t)((char)(uVal3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  floatValue1 = *(float *)(vector + 0x1cc);
+  floatValue2 = *(float *)(vector + 0x1d0);
+  uintValue3 = (uint16_t)(floatValue1 < floatValue2) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue2)) << 10 |
+          (uint16_t)(floatValue1 == floatValue2) << 0xe;
+  if ((floatValue1 == floatValue2) != 0) {
+    floatValue1 = *(float *)(vector + 0x1d8);
+    floatValue2 = *(float *)(vector + 0x1dc);
+    uintValue3 = (uint16_t)(floatValue1 < floatValue2) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue2)) << 10 |
+            (uint16_t)(floatValue1 == floatValue2) << 0xe;
+    if ((floatValue1 == floatValue2) != 0) {
+      return ((uint16_t)(((uint64_t)((char)(uintValue3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
     }
   }
-  return uVal3;
+  return uintValue3;
 }

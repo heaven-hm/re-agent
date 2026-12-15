@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_OnEvent
  * Module    : human
- * Signature : uint32_t HumanPlayer_OnEvent(double arg1, float *arg2)
+ * Signature : uint32_t HumanPlayer_OnEvent(double param1, float * param2)
  * Evidence  : CFG gate PASS, structural score 0.583, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,111 +15,111 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_OnEvent(double arg1, float *arg2)
+uint32_t HumanPlayer_OnEvent(double param1, float * param2)
 {
-  float * fPtr1;
-  int32_t iVal2;
-  char cVal3;
+  float * floatPtr1;
+  int32_t intValue2;
+  char charValue3;
   int32_t * ptrVal4;
-  double * dPtr5;
-  double * dPtr6;
-  int32_t iVal7;
-  int32_t iVal8;
-  uint32_t uVal9;
-  uint32_t uVal10;
-  long double fVal11;
-  char * cPtr12;
-  double stackD_30;
-  double stackD_28;
-  double stackD_20;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  double * doublePtr5;
+  double * doublePtr6;
+  int32_t position;
+  int32_t position2;
+  uint32_t random;
+  uint32_t uintValue10;
+  long double floatValue11;
+  char * charPtr12;
+  double stackDouble_30;
+  double stackDouble_28;
+  double stackDouble_20;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  iVal2 = (int32_t)arg1;
-  fPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x254));
-  if (*(char *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xcf6)) == '\0') {
-    return;
+  intValue2 = (int32_t)param1;
+  floatPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x254));
+  if (*(char *)(uintptr_t)(int64_t)(((int32_t)param1 + 0xcf6)) == '\0') {
+    return 0;
   }
   ptrVal4 = (int32_t *)Profile_GetActive();
   if (ptrVal4 == (int32_t *)0x0) {
     Warning_Show(string_No_active_playerprofile_found_00538484);
-    return;
+    return 0;
   }
-  stackD_18 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x7c)) * 4096.0);
-  stackD_10 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x88)) * 4096.0);
-  stackD_8 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x94)) * 4096.0);
-  dPtr5 = (double *)(uintptr_t)(int64_t)(DynCubeObj_GetPosition(arg1));
-  dPtr6 = (double *)(uintptr_t)(int64_t)(DynCubeObj_GetPosition(arg2[1]));
-  stackD_30 = *dPtr5 - *dPtr6;
-  iVal7 = DynCubeObj_GetPosition(arg1);
-  iVal8 = DynCubeObj_GetPosition(arg2[1]);
-  stackD_28 = *(double *)(iVal7 + 8) - *(double *)(iVal8 + 8);
-  iVal7 = DynCubeObj_GetPosition(arg1);
-  iVal8 = DynCubeObj_GetPosition(arg2[1]);
-  stackD_20 = *(double *)(iVal7 + 0x10) - *(double *)(iVal8 + 0x10);
-  Vec3d_Normalize(&stackD_30);
-  iVal7 = 0xe;
-  if (stackD_30 * stackD_18 + stackD_28 * stackD_10 + stackD_20 * stackD_8 < 0.0) {
-    iVal7 = 0xd;
+  stackDouble_18 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x7c)) * 4096.0);
+  stackDouble_10 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x88)) * 4096.0);
+  stackDouble_8 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x94)) * 4096.0);
+  doublePtr5 = (double *)(uintptr_t)(int64_t)(DynCubeObj_GetPosition(param1));
+  doublePtr6 = (double *)(uintptr_t)(int64_t)(DynCubeObj_GetPosition(param2[1]));
+  stackDouble_30 = *doublePtr5 - *doublePtr6;
+  position = DynCubeObj_GetPosition(param1);
+  position2 = DynCubeObj_GetPosition(param2[1]);
+  stackDouble_28 = *(double *)(position + 8) - *(double *)(position2 + 8);
+  position = DynCubeObj_GetPosition(param1);
+  position2 = DynCubeObj_GetPosition(param2[1]);
+  stackDouble_20 = *(double *)(position + 0x10) - *(double *)(position2 + 0x10);
+  Vec3d_Normalize(&stackDouble_30);
+  position = 0xe;
+  if (stackDouble_30 * stackDouble_18 + stackDouble_28 * stackDouble_10 + stackDouble_20 * stackDouble_8 < 0.0) {
+    position = 0xd;
   }
-  *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2e8)) = iVal7;
-  HumanDamage_GetZone(fPtr1,iVal7);
-  arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x264 + iVal7 * 8)) * *arg2;
-  iVal8 = *ptrVal4;
-  if (iVal8 == 0) {
-    arg1 = arg1 * 0.75;
+  *(int32_t *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x2e8)) = position;
+  HumanDamage_GetZone(floatPtr1,position);
+  param1 = *(float *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x264 + position * 8)) * *param2;
+  position2 = *ptrVal4;
+  if (position2 == 0) {
+    param1 = param1 * 0.75;
   }
-  else if (iVal8 != 1) {
-    if (iVal8 == 2) {
-      arg1 = arg1 * 1.25;
+  else if (position2 != 1) {
+    if (position2 == 2) {
+      param1 = param1 * 1.25;
     }
     else {
-      Warning_Show(string_Difficulty_level_not_defined_d_005390cc,iVal8);
+      Warning_Show(string_Difficulty_level_not_defined_d_005390cc,position2);
     }
   }
-  cVal3 = PlayerXPHit();
-  if (cVal3 == '\0') {
-    *(float *)(iVal2 + 0x260 + iVal7 * 8) = arg1 + *(float *)(iVal2 + 0x260 + iVal7 * 8);
-    *fPtr1 = arg1 + *fPtr1;
+  charValue3 = PlayerXPHit();
+  if (charValue3 == '\0') {
+    *(float *)(intValue2 + 0x260 + position * 8) = param1 + *(float *)(intValue2 + 0x260 + position * 8);
+    *floatPtr1 = param1 + *floatPtr1;
   }
-  if (*(char *)(iVal2 + 0xcf5) == '\0') {
-    Human_SayTimed(iVal2,string_player_hit_005390c0,4);
-    uVal9 = Game_GetRandom();
-    uVal10 = Random_Next(uVal9);
-    if ((uVal10 & 1) == 0) {
-      uVal9 = *(uint32_t *)(iVal2 + 0x4ec);
-      cPtr12 = string_punched_02_005390fc;
+  if (*(char *)(intValue2 + 0xcf5) == '\0') {
+    Human_SayTimed(intValue2,string_player_hit_005390c0,4);
+    random = Game_GetRandom();
+    uintValue10 = Random_Next(random);
+    if ((uintValue10 & 1) == 0) {
+      random = *(uint32_t *)(intValue2 + 0x4ec);
+      charPtr12 = string_punched_02_005390fc;
     }
     else {
-      uVal9 = *(uint32_t *)(iVal2 + 0x4ec);
-      cPtr12 = string_punched_01_00539108;
+      random = *(uint32_t *)(intValue2 + 0x4ec);
+      charPtr12 = string_punched_01_00539108;
     }
-    Sound_Play(uVal9,cPtr12);
+    Sound_Play(random,charPtr12);
   }
-  uVal9 = Game_GetRandom();
-  fVal11 = (long double)Random_Float(uVal9);
-  if ((long double)0.25 <= fVal11) {
-    if ((long double)1.0 < fVal11) {
-      fVal11 = (long double)1.0;
+  random = Game_GetRandom();
+  floatValue11 = (long double)Random_Float(random);
+  if ((long double)0.25 <= floatValue11) {
+    if ((long double)1.0 < floatValue11) {
+      floatValue11 = (long double)1.0;
     }
   }
   else {
-    fVal11 = (long double)0.25;
+    floatValue11 = (long double)0.25;
   }
-  HumanView_Shake(*(uint32_t *)(iVal2 + 0x4ec),(float)(fVal11 * (long double)204.8),
-                  (float)(fVal11 * (long double)0.01308997),0xf);
-  uVal9 = Game_GetRandom();
-  fVal11 = (long double)Random_Float(uVal9);
-  *(float *)(iVal2 + 0xdcc) = (float)((fVal11 + (long double)1.0) * (long double)0.4);
-  uVal9 = Game_GetRandom();
-  fVal11 = (long double)Random_Float(uVal9);
-  *(float *)(iVal2 + 0xdd0) = (float)((fVal11 + (long double)1.0) * (long double)0.4);
-  uVal9 = Game_GetRandom();
-  fVal11 = (long double)Random_Float(uVal9);
-  *(float *)(iVal2 + 0xdd4) = (float)((fVal11 + (long double)1.0) * (long double)0.4);
-  uVal9 = Game_GetRandom();
-  fVal11 = (long double)Random_Float(uVal9);
-  *(float *)(iVal2 + 0xdd8) = (float)((fVal11 + (long double)1.0) * (long double)0.4);
-  return;
+  HumanView_Shake(*(uint32_t *)(intValue2 + 0x4ec),(float)(floatValue11 * (long double)204.8),
+                  (float)(floatValue11 * (long double)0.01308997),0xf);
+  random = Game_GetRandom();
+  floatValue11 = (long double)Random_Float(random);
+  *(float *)(intValue2 + 0xdcc) = (float)((floatValue11 + (long double)1.0) * (long double)0.4);
+  random = Game_GetRandom();
+  floatValue11 = (long double)Random_Float(random);
+  *(float *)(intValue2 + 0xdd0) = (float)((floatValue11 + (long double)1.0) * (long double)0.4);
+  random = Game_GetRandom();
+  floatValue11 = (long double)Random_Float(random);
+  *(float *)(intValue2 + 0xdd4) = (float)((floatValue11 + (long double)1.0) * (long double)0.4);
+  random = Game_GetRandom();
+  floatValue11 = (long double)Random_Float(random);
+  *(float *)(intValue2 + 0xdd8) = (float)((floatValue11 + (long double)1.0) * (long double)0.4);
+  return 0;
 }

@@ -15,6 +15,7 @@ extern "C" {
 
 uint32_t * VirModel_Add();
 int32_t VirModel_Find();
+uint32_t * VirModel_Get();
 long double VirModel_GetRadius();
 uint32_t VirModel_InitAllLods();
 uint32_t VirModel_InitLods();

@@ -17,5 +17,5 @@
 
 uint32_t Debug_Log(void)
 {
-  return;
+  return 0;
 }

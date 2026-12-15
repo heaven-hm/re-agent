@@ -17,29 +17,29 @@
 
 uint32_t AddAmmo_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint8_t local_48 [36];
-  uint8_t local_24 [32];
-  uint8_t local_4 [4];
+  uint8_t localVar_48 [36];
+  uint8_t localVar_24 [32];
+  uint8_t localVar_4 [4];
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_AddAmmo_0053fe60,0x48,uVal1);
-  globalData_005be30c = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,AddAmmo_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),1,AddAmmo_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),2,Task_Nothing);
-  uVal1 = Param_GetTableEvent(AddAmmo_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),uVal1);
-  uVal1 = Param_GetChangedEvent(AddAmmo_Changed);
-  QTask_RemoveEventCallback(globalData_005be30c,uVal1);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_AddAmmo_0053fe60,0x48,rootType);
+  globalData_005be30c = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,AddAmmo_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),1,AddAmmo_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),2,Task_Nothing);
+  rootType = Param_GetTableEvent(AddAmmo_GetParams);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),rootType);
+  rootType = Param_GetChangedEvent(AddAmmo_Changed);
+  TaskType_SetHandler(globalData_005be30c,rootType);
   globalData_005be310 = ParamTable_New(2);
-  uVal1 = AmmoType_GetEnum();
-  uVal1 = Param_EnumString32(7,uVal1);
-  ParamTable_Add(globalData_005be310,local_48,local_24,uVal1);
-  uVal1 = Param_Int16(7,0);
-  ParamTable_Add(globalData_005be310,local_48,local_4,uVal1);
-  return;
+  rootType = AmmoType_GetEnum();
+  rootType = Param_EnumString32(7,rootType);
+  ParamTable_Add(globalData_005be310,localVar_48,localVar_24,rootType);
+  rootType = Param_Int16(7,0);
+  ParamTable_Add(globalData_005be310,localVar_48,localVar_4,rootType);
+  return 0;
 }

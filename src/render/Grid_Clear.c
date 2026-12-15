@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Clear
  * Module    : render
- * Signature : uint32_t Grid_Clear(int32_t arg1)
+ * Signature : uint32_t Grid_Clear(int32_t group)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "render.h"
 
-uint32_t Grid_Clear(int32_t arg1)
+uint32_t Grid_Clear(int32_t group)
 {
-  int16_t sVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
+  int16_t shortValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  uint32_t * uintPtr5;
 
-  sVal1 = *(int16_t *)(arg1 + 6);
-  uPtr5 = *(uint32_t **)(arg1 + 0xc);
-  for (uVal2 = ((int32_t)sVal1 & 0x7fffffffU) >> 1; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *uPtr5 = 0;
-    uPtr5 = uPtr5 + 1;
+  shortValue1 = *(int16_t *)(group + 6);
+  uintPtr5 = *(uint32_t **)(group + 0xc);
+  for (uintValue2 = ((int32_t)shortValue1 & 0x7fffffffU) >> 1; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *uintPtr5 = 0;
+    uintPtr5 = uintPtr5 + 1;
   }
-  for (iVal3 = ((int32_t)sVal1 & 1U) << 1; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *(uint8_t *)uPtr5 = 0;
-    uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
+  for (intValue3 = ((int32_t)shortValue1 & 1U) << 1; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *(uint8_t *)uintPtr5 = 0;
+    uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
   }
-  uVal4 = (int32_t)*(int16_t *)(arg1 + 4) * (int32_t)*(int16_t *)(arg1 + 6);
-  uPtr5 = (uint32_t *)(arg1 + 0x10);
-  for (uVal2 = uVal4 >> 2; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *uPtr5 = 0;
-    uPtr5 = uPtr5 + 1;
+  uintValue4 = (int32_t)*(int16_t *)(group + 4) * (int32_t)*(int16_t *)(group + 6);
+  uintPtr5 = (uint32_t *)(group + 0x10);
+  for (uintValue2 = uintValue4 >> 2; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *uintPtr5 = 0;
+    uintPtr5 = uintPtr5 + 1;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint8_t *)uPtr5 = 0;
-    uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
+  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *(uint8_t *)uintPtr5 = 0;
+    uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
   }
-  return;
+  return 0;
 }

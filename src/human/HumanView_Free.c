@@ -18,5 +18,5 @@
 uint32_t HumanView_Free(void)
 {
   TaskType_Free(globalData_005bdc40);
-  return;
+  return 0;
 }

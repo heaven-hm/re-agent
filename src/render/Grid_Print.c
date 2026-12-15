@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Print
  * Module    : render
- * Signature : uint32_t Grid_Print(int32_t arg1, uint8_t *arg2, int32_t arg3, int32_t arg4)
+ * Signature : uint32_t Grid_Print(int32_t group, uint8_t * text, int32_t coordX, int32_t coordY)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "render.h"
 
-uint32_t Grid_Print(int32_t arg1, uint8_t *arg2, int32_t arg3, int32_t arg4)
+uint32_t Grid_Print(int32_t group, uint8_t * text, int32_t coordX, int32_t coordY)
 {
-  int32_t iVal1;
-  uint8_t * uPtr2;
-  uint8_t bVal3;
+  int32_t intValue1;
+  uint8_t * uintPtr2;
+  uint8_t byteValue3;
 
-  iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 8) + 0xc);
-  bVal3 = *arg2;
-  if (bVal3 != 0) {
-    uPtr2 = (uint8_t *)(arg1 + 0x10 + *(int16_t *)(arg1 + 4) * arg4 + arg3);
+  intValue1 = *(int32_t *)(*(int32_t *)(group + 8) + 0xc);
+  byteValue3 = *text;
+  if (byteValue3 != 0) {
+    uintPtr2 = (uint8_t *)(group + 0x10 + *(int16_t *)(group + 4) * coordY + coordX);
     do {
-      arg2 = arg2 + 1;
-      *uPtr2 = *(uint8_t *)((uint32_t)bVal3 + iVal1 + 0x10);
-      bVal3 = *arg2;
-      uPtr2 = uPtr2 + 1;
-    } while (bVal3 != 0);
+      text = text + 1;
+      *uintPtr2 = *(uint8_t *)((uint32_t)byteValue3 + intValue1 + 0x10);
+      byteValue3 = *text;
+      uintPtr2 = uintPtr2 + 1;
+    } while (byteValue3 != 0);
   }
-  Grid_UpdateRow(arg1,arg4);
-  return;
+  Grid_UpdateRow(group,coordY);
+  return 0;
 }

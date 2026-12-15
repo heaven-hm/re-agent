@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_GetDuration
  * Module    : sound
- * Signature : uint32_t SoundDefSound_GetDuration(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t SoundDefSound_GetDuration(int32_t text, int32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefSound_GetDuration(int32_t arg1, int32_t *arg2)
+uint32_t SoundDefSound_GetDuration(int32_t text, int32_t * out)
 {
-  int32_t iVal1;
-  long double fVal2;
-  int32_t stackI_8;
+  int32_t rate;
+  long double duration;
+  int32_t stackInt_8;
 
-  fVal2 = (long double)Sound_GetDuration(*(uint32_t *)(arg1 + 0x128),*(uint32_t *)(arg1 + 300)
+  duration = (long double)Sound_GetDuration(*(uint32_t *)(text + 0x128),*(uint32_t *)(text + 300)
                                     );
-  iVal1 = Sound_GetRate();
-  stackI_8 = (int32_t)(int64_t)ROUND((float)iVal1 * (float)fVal2);
-  if (*arg2 < stackI_8) {
-    *arg2 = stackI_8;
+  rate = Sound_GetRate();
+  stackInt_8 = (int32_t)(int64_t)ROUND((float)rate * (float)duration);
+  if (*out < stackInt_8) {
+    *out = stackInt_8;
   }
-  return;
+  return 0;
 }

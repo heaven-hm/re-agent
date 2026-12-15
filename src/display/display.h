@@ -21,12 +21,6 @@ uint32_t Display_CheckCapabilities();
 uint32_t Display_Clear();
 uint32_t Display_ClearCallbacks();
 uint32_t Display_Close();
-uint32_t Display_CouldnTCreateDynamic();
-uint32_t Display_CouldnTReadPixelForm();
-uint32_t Display_CouldnTSetClippingWi();
-uint32_t Display_CouldnTSetViewport();
-uint32_t Display_CreateSurface();
-int32_t * Display_Display();
 uint32_t Display_DrawPrimitive();
 uint32_t Display_EndFrame();
 uint32_t Display_EnumDriverCB();
@@ -59,9 +53,9 @@ uint32_t Display_SetClearColor();
 uint32_t Display_SetMode();
 uint32_t Display_SetPreferredDevice();
 uint32_t Display_Snapshot();
-uint32_t Display_SoundInvalidFilename();
 uint32_t Display_SwapBuffers();
 uint32_t Display_UnsetMode();
+uint32_t Display_WarningHandler();
 
 #ifdef __cplusplus
 }

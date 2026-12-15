@@ -21,5 +21,5 @@ uint32_t CutScene_Close(void)
 
   QTaskList_Free(globalData_00a76c58);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a76c68) & 0xFFFFULL))));
-  return;
+  return 0;
 }

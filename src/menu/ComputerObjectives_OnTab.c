@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_OnTab
  * Module    : menu
- * Signature : uint32_t ComputerObjectives_OnTab(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t ComputerObjectives_OnTab(uint32_t item, int32_t * itemId)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjectives_OnTab(uint32_t arg1, int32_t *arg2)
+uint32_t ComputerObjectives_OnTab(uint32_t item, int32_t * itemId)
 {
-  uint32_t uVal1;
+  uint32_t pressed;
 
-  uVal1 = ComputerMenu_GetPressed();
-  if ((uVal1 & 0x10) != 0) {
-    if (*arg2 == 1) {
+  pressed = ComputerMenu_GetPressed();
+  if ((pressed & 0x10) != 0) {
+    if (*itemId == 1) {
       ComputerMenu_SetScreen(1);
     }
-    else if (*arg2 == 2) {
+    else if (*itemId == 2) {
       ComputerMenu_SetScreen(3);
-      return;
+      return 0;
     }
   }
-  return;
+  return 0;
 }

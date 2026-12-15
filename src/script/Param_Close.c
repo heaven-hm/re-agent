@@ -33,5 +33,5 @@ uint32_t Param_Close(void)
   TaskEvent_Free(globalData_0054e0e5);
   globalData_0054e0e4 = 0xff;
   globalData_0054e0e5 = 0xff;
-  return;
+  return 0;
 }

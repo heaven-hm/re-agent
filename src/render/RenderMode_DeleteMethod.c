@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_DeleteMethod
  * Module    : render
- * Signature : uint32_t RenderMode_DeleteMethod(int32_t arg1)
+ * Signature : uint32_t RenderMode_DeleteMethod(int32_t method)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "render.h"
 
-uint32_t RenderMode_DeleteMethod(int32_t arg1)
+uint32_t RenderMode_DeleteMethod(int32_t method)
 {
-  (&globalData_00a94a84)[arg1 * 8] = 0;
-  return;
+  (&globalData_00a94a84)[method * 8] = 0;
+  return 0;
 }

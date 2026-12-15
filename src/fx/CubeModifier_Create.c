@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Create
  * Module    : fx
- * Signature : uint32_t CubeModifier_Create(int32_t arg1)
+ * Signature : uint32_t CubeModifier_Create(int32_t cameraMode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "fx.h"
 
-uint32_t CubeModifier_Create(int32_t arg1)
+uint32_t CubeModifier_Create(int32_t cameraMode)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
+  uint32_t uintValue2;
+  uint32_t * uintPtr3;
+  int32_t intValue4;
 
-  uVal2 = globalData_00a44344;
-  *(uint32_t *)(arg1 + 0x28) = 0;
-  *(uint32_t *)(arg1 + 0x30) = 0;
-  *(uint32_t *)(arg1 + 0x38) = 0;
-  *(uint32_t *)(arg1 + 0x40) = 0;
-  *(uint32_t *)(arg1 + 0x48) = 0;
-  *(uint32_t *)(arg1 + 0x50) = 0;
-  *(uint32_t *)(arg1 + 0x58) = 0;
-  *(uint32_t *)(arg1 + 0x60) = 0;
-  *(uint32_t *)(arg1 + 0x68) = 0;
-  iVal4 = 0;
-  *(uint32_t *)(arg1 + 0x20) = uVal2;
-  *(uint32_t *)(arg1 + 0x2c) = 0;
-  *(uint32_t *)(arg1 + 0x34) = 0;
-  *(uint32_t *)(arg1 + 0x3c) = 0;
-  *(uint32_t *)(arg1 + 0x44) = 0;
-  *(uint32_t *)(arg1 + 0x4c) = 0;
-  *(uint32_t *)(arg1 + 0x54) = 0;
-  *(uint32_t *)(arg1 + 0x5c) = 0;
-  *(uint32_t *)(arg1 + 100) = 0;
-  *(uint32_t *)(arg1 + 0x6c) = 0;
-  *(uint32_t *)(arg1 + 0x70) = 10;
-  Game_DataSymbolLoad(arg1 + 0x74,&globalData_00567c74);
+  uintValue2 = globalData_00a44344;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x28)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x30)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x38)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x40)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x48)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x50)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x58)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x60)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x68)))) = 0;
+  intValue4 = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x20)))) = uintValue2;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x2c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x34)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x3c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x44)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x4c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x54)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x5c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 100)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x6c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x70)))) = 10;
+  Game_DataSymbolLoad(cameraMode + 0x74,&globalData_00567c74);
   if (globalData_00a843ac != 0) {
-    uPtr3 = &globalData_00a843ac;
+    uintPtr3 = &globalData_00a843ac;
     do {
-      ptrVal1 = uPtr3 + 1;
-      uPtr3 = uPtr3 + 1;
-      iVal4 = iVal4 + 1;
+      ptrVal1 = uintPtr3 + 1;
+      uintPtr3 = uintPtr3 + 1;
+      intValue4 = intValue4 + 1;
     } while (*ptrVal1 != 0);
   }
-  (&globalData_00a843ac)[iVal4] = arg1;
-  return;
+  (&globalData_00a843ac)[intValue4] = cameraMode;
+  return 0;
 }

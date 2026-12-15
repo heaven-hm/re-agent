@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AA590
  * Module    : unknown
- * Signature : uint32_t * Unresolved_004AA590(uint32_t *arg1, uint32_t *arg2)
+ * Signature : uint32_t * Unresolved_004AA590(uint32_t * param1, uint32_t * param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "unknown.h"
 
-uint32_t * Unresolved_004AA590(uint32_t *arg1, uint32_t *arg2)
+uint32_t * Unresolved_004AA590(uint32_t * param1, uint32_t * param2)
 {
-  uint8_t bVal1;
-  uint32_t uVal2;
-  uint32_t * uPtr3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
+  uint8_t byteValue1;
+  uint32_t uintValue2;
+  uint32_t * uintPtr3;
+  uint32_t uintValue4;
+  uint32_t * uintPtr5;
 
-  uPtr3 = arg1;
+  uintPtr3 = param1;
   do {
-    if (((uint32_t)uPtr3 & 3) == 0) goto label_004aa5ac;
-    uVal4 = *uPtr3;
-    uPtr3 = (uint32_t *)((int32_t)uPtr3 + 1);
-  } while ((uint8_t)uVal4 != 0);
+    if (((uint32_t)uintPtr3 & 3) == 0) goto label_004aa5ac;
+    uintValue4 = *uintPtr3;
+    uintPtr3 = (uint32_t *)((int32_t)uintPtr3 + 1);
+  } while ((uint8_t)uintValue4 != 0);
   goto label_004aa5df;
   while( true ) {
-    if ((uVal4 & 0xff0000) == 0) {
-      uPtr5 = (uint32_t *)((int32_t)uPtr5 + 2);
+    if ((uintValue4 & 0xff0000) == 0) {
+      uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 2);
       goto joined_r0x004aa5fb;
     }
-    if ((uVal4 & 0xff000000) == 0) break;
+    if ((uintValue4 & 0xff000000) == 0) break;
 label_004aa5ac:
     do {
-      uPtr5 = uPtr3;
-      uPtr3 = uPtr5 + 1;
-    } while (((*uPtr5 ^ 0xffffffff ^ *uPtr5 + 0x7efefeff) & 0x81010100) == 0);
-    uVal4 = *uPtr5;
-    if ((char)uVal4 == '\0') goto joined_r0x004aa5fb;
-    if ((char)(uVal4 >> 8) == '\0') {
-      uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
+      uintPtr5 = uintPtr3;
+      uintPtr3 = uintPtr5 + 1;
+    } while (((*uintPtr5 ^ 0xffffffff ^ *uintPtr5 + 0x7efefeff) & 0x81010100) == 0);
+    uintValue4 = *uintPtr5;
+    if ((char)uintValue4 == '\0') goto joined_r0x004aa5fb;
+    if ((char)(uintValue4 >> 8) == '\0') {
+      uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
       goto joined_r0x004aa5fb;
     }
   }
 label_004aa5df:
-  uPtr5 = (uint32_t *)((int32_t)uPtr3 + -1);
+  uintPtr5 = (uint32_t *)((int32_t)uintPtr3 + -1);
 joined_r0x004aa5fb:
   do {
-    if (((uint32_t)arg2 & 3) == 0) {
+    if (((uint32_t)param2 & 3) == 0) {
       do {
-        uVal2 = *arg2;
-        uVal4 = *arg2;
-        arg2 = arg2 + 1;
-        if (((uVal2 ^ 0xffffffff ^ uVal2 + 0x7efefeff) & 0x81010100) != 0) {
-          if ((char)uVal4 == '\0') {
+        uintValue2 = *param2;
+        uintValue4 = *param2;
+        param2 = param2 + 1;
+        if (((uintValue2 ^ 0xffffffff ^ uintValue2 + 0x7efefeff) & 0x81010100) != 0) {
+          if ((char)uintValue4 == '\0') {
 label_004aa668:
-            *(uint8_t *)uPtr5 = (uint8_t)uVal4;
-            return arg1;
+            *(uint8_t *)uintPtr5 = (uint8_t)uintValue4;
+            return param1;
           }
-          if ((char)(uVal4 >> 8) == '\0') {
-            *(int16_t *)uPtr5 = (int16_t)uVal4;
-            return arg1;
+          if ((char)(uintValue4 >> 8) == '\0') {
+            *(int16_t *)uintPtr5 = (int16_t)uintValue4;
+            return param1;
           }
-          if ((uVal4 & 0xff0000) == 0) {
-            *(int16_t *)uPtr5 = (int16_t)uVal4;
-            *(uint8_t *)((int32_t)uPtr5 + 2) = 0;
-            return arg1;
+          if ((uintValue4 & 0xff0000) == 0) {
+            *(int16_t *)uintPtr5 = (int16_t)uintValue4;
+            *(uint8_t *)((int32_t)uintPtr5 + 2) = 0;
+            return param1;
           }
-          if ((uVal4 & 0xff000000) == 0) {
-            *uPtr5 = uVal4;
-            return arg1;
+          if ((uintValue4 & 0xff000000) == 0) {
+            *uintPtr5 = uintValue4;
+            return param1;
           }
         }
-        *uPtr5 = uVal4;
-        uPtr5 = uPtr5 + 1;
+        *uintPtr5 = uintValue4;
+        uintPtr5 = uintPtr5 + 1;
       } while( true );
     }
-    bVal1 = (uint8_t)*arg2;
-    uVal4 = (uint32_t)bVal1;
-    arg2 = (uint32_t *)((int32_t)arg2 + 1);
-    if (bVal1 == 0) goto label_004aa668;
-    *(uint8_t *)uPtr5 = bVal1;
-    uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
+    byteValue1 = (uint8_t)*param2;
+    uintValue4 = (uint32_t)byteValue1;
+    param2 = (uint32_t *)((int32_t)param2 + 1);
+    if (byteValue1 == 0) goto label_004aa668;
+    *(uint8_t *)uintPtr5 = byteValue1;
+    uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
   } while( true );
 }

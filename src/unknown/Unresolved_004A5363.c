@@ -20,5 +20,5 @@ uint32_t Unresolved_004A5363(void)
   Unresolved_004A537B();
   globalData_0093605c = Camera_Kernel32();
   Unresolved_004A7157();
-  return;
+  return 0;
 }

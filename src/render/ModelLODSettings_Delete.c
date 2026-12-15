@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettings_Delete
  * Module    : render
- * Signature : uint32_t ModelLODSettings_Delete(int32_t arg1)
+ * Signature : uint32_t ModelLODSettings_Delete(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "render.h"
 
-uint32_t ModelLODSettings_Delete(int32_t arg1)
+uint32_t ModelLODSettings_Delete(int32_t text)
 {
-  int32_t iVal1;
+  int32_t find;
 
-  iVal1 = VirModel_Find(arg1 + 0x20);
-  if (iVal1 != 0) {
-    *(uint32_t *)(iVal1 + 0x24) = 0;
+  find = VirModel_Find(text + 0x20);
+  if (find != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((find + 0x24)))) = 0;
   }
-  return;
+  return 0;
 }

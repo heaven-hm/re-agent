@@ -5,7 +5,7 @@
  * Module    : render
  * Signature : uint32_t TerrainMesh_Update(void)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,19 +17,19 @@
 
 uint32_t TerrainMesh_Update(void)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  int32_t iVal4;
-  float * fPtr5;
-  float * fPtr6;
-  uint32_t local_34;
-  float local_28 [4];
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  int32_t intValue4;
+  float * floatPtr5;
+  float * floatPtr6;
+  uint32_t localVar_34;
+  float localVar_28 [4];
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
 
   _globalData_00c31084 = _globalData_00bcabc0 + globalData_00bcabb8;
   _globalData_00c311ac = globalData_00bcabb8;
@@ -40,34 +40,34 @@ uint32_t TerrainMesh_Update(void)
   _globalData_00c311a4 = globalData_00bcab28;
   _globalData_00c311b4 = _globalData_00bcabcc + globalData_00bcabbc;
   _globalData_00c311b8 = 1.0 / (float)(globalData_00b16c6c + -0x40);
-  local_34 = (uint32_t)(int64_t)ROUND((double)(globalData_00b16c6c + 0x40) * 0.375);
-  _globalData_00c31088 = local_34;
+  localVar_34 = (uint32_t)(int64_t)ROUND((double)(globalData_00b16c6c + 0x40) * 0.375);
+  _globalData_00c31088 = localVar_34;
   globalData_00c28fc0 = _globalData_00c311b8 * 2.6666667;
   globalData_00c3108c = ViewSlot_GetCurrent();
-  fPtr5 = (float *)&globalData_00bcaae0;
-  fPtr6 = local_28;
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *fPtr6 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr6 = fPtr6 + 1;
+  floatPtr5 = (float *)&globalData_00bcaae0;
+  floatPtr6 = localVar_28;
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *floatPtr6 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr6 = floatPtr6 + 1;
   }
-  fVal2 = -(float)_globalData_00bcab08;
-  fVal1 = -(float)_globalData_00bcab10;
-  fVal3 = -(float)_globalData_00bcab18;
-  _globalData_00943b78 = local_28[0] * fVal2 + local_28[1] * fVal1 + local_28[2] * fVal3;
-  _globalData_00943b7c = local_28[3] * fVal2 + local_18 * fVal1 + local_14 * fVal3;
-  _globalData_00943b80 = local_10 * fVal2 + local_c * fVal1 + local_8 * fVal3;
-  fPtr5 = local_28;
-  fPtr6 = (float *)&globalData_00943b50;
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *fPtr6 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr6 = fPtr6 + 1;
+  floatValue2 = -(float)_globalData_00bcab08;
+  floatValue1 = -(float)_globalData_00bcab10;
+  floatValue3 = -(float)_globalData_00bcab18;
+  _globalData_00943b78 = localVar_28[0] * floatValue2 + localVar_28[1] * floatValue1 + localVar_28[2] * floatValue3;
+  _globalData_00943b7c = localVar_28[3] * floatValue2 + localVar_18 * floatValue1 + localVar_14 * floatValue3;
+  _globalData_00943b80 = localVar_10 * floatValue2 + localVar_c * floatValue1 + localVar_8 * floatValue3;
+  floatPtr5 = localVar_28;
+  floatPtr6 = (float *)&globalData_00943b50;
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *floatPtr6 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr6 = floatPtr6 + 1;
   }
   globalData_00c28fbc = 0;
   globalData_00c31090 = 0;
   if (globalData_00b16ca4 != 0) {
     TerrainMesh_Build();
   }
-  return;
+  return 0;
 }

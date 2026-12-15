@@ -18,7 +18,7 @@
 uint32_t Sound_GetNameEvent(void)
 {
   if (globalData_00548815 == -1) {
-    globalData_00548815 = QTask_UnableToAllocateEven(0);
+    globalData_00548815 = TaskEvent_Alloc(0);
   }
-  return;
+  return 0;
 }

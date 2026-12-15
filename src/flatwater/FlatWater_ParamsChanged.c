@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_ParamsChanged
  * Module    : flatwater
- * Signature : uint32_t FlatWater_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t FlatWater_ParamsChanged(int32_t weight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "flatwater.h"
 
-uint32_t FlatWater_ParamsChanged(int32_t arg1)
+uint32_t FlatWater_ParamsChanged(int32_t weight)
 {
-  uint32_t uVal1;
-  float fVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  uint32_t uintValue1;
+  float floatValue2;
+  int32_t child;
+  int32_t intValue4;
 
-  iVal4 = 0;
-  _globalData_00ba2000 = *(uint32_t *)(arg1 + 0x70);
-  _globalData_00ba2004 = *(uint32_t *)(arg1 + 0x74);
+  intValue4 = 0;
+  _globalData_00ba2000 = *(uint32_t *)(weight + 0x70);
+  _globalData_00ba2004 = *(uint32_t *)(weight + 0x74);
   _globalData_00ba2008 = 0.0;
   _globalData_00ba200c = 0.0;
   _globalData_00ba2010 = 0.0;
-  iVal3 = Task_FindChild(arg1,globalData_00ba2018);
-  if (iVal3 != 0) {
+  child = Task_FindChild(weight,globalData_00ba2018);
+  if (child != 0) {
     do {
-      _globalData_00ba2008 = _globalData_00ba2008 + *(float *)(iVal3 + 0x260);
-      iVal4 = iVal4 + 1;
-      _globalData_00ba200c = _globalData_00ba200c + *(float *)(iVal3 + 0x264);
-      _globalData_00ba2010 = _globalData_00ba2010 + *(float *)(iVal3 + 0x268);
-      iVal3 = Task_FindNext(iVal3,globalData_00ba2018);
-    } while (iVal3 != 0);
-    if (0 < iVal4) {
-      fVal2 = 1.0 / (float)iVal4;
-      _globalData_00ba2008 = fVal2 * _globalData_00ba2008;
-      _globalData_00ba200c = fVal2 * _globalData_00ba200c;
-      _globalData_00ba2010 = fVal2 * _globalData_00ba2010;
+      _globalData_00ba2008 = _globalData_00ba2008 + *(float *)(child + 0x260);
+      intValue4 = intValue4 + 1;
+      _globalData_00ba200c = _globalData_00ba200c + *(float *)(child + 0x264);
+      _globalData_00ba2010 = _globalData_00ba2010 + *(float *)(child + 0x268);
+      child = Task_FindNext(child,globalData_00ba2018);
+    } while (child != 0);
+    if (0 < intValue4) {
+      floatValue2 = 1.0 / (float)intValue4;
+      _globalData_00ba2008 = floatValue2 * _globalData_00ba2008;
+      _globalData_00ba200c = floatValue2 * _globalData_00ba200c;
+      _globalData_00ba2010 = floatValue2 * _globalData_00ba2010;
     }
   }
-  if (0.0 <= *(float *)(arg1 + 0x80)) {
-    if (*(float *)(arg1 + 0x80) <= 1.0) {
-      uVal1 = *(uint32_t *)(arg1 + 0x80);
+  if (0.0 <= *(float *)(weight + 0x80)) {
+    if (*(float *)(weight + 0x80) <= 1.0) {
+      uintValue1 = *(uint32_t *)(weight + 0x80);
     }
     else {
-      uVal1 = 0x3f800000;
+      uintValue1 = 0x3f800000;
     }
   }
   else {
-    uVal1 = 0;
+    uintValue1 = 0;
   }
-  *(uint32_t *)(arg1 + 0x80) = uVal1;
-  if (0.0 <= *(float *)(arg1 + 0x84)) {
-    if (*(float *)(arg1 + 0x84) <= 1.0) {
-      uVal1 = *(uint32_t *)(arg1 + 0x84);
+  *(uint32_t *)(weight + 0x80) = uintValue1;
+  if (0.0 <= *(float *)(weight + 0x84)) {
+    if (*(float *)(weight + 0x84) <= 1.0) {
+      uintValue1 = *(uint32_t *)(weight + 0x84);
     }
     else {
-      uVal1 = 0x3f800000;
+      uintValue1 = 0x3f800000;
     }
   }
   else {
-    uVal1 = 0;
+    uintValue1 = 0;
   }
-  *(uint32_t *)(arg1 + 0x84) = uVal1;
-  if (*(float *)(arg1 + 0x88) < 0.0) {
-    *(uint32_t *)(arg1 + 0x88) = 0;
-    return;
+  *(uint32_t *)(weight + 0x84) = uintValue1;
+  if (*(float *)(weight + 0x88) < 0.0) {
+    *(uint32_t *)(weight + 0x88) = 0;
+    return 0;
   }
-  if (1.0 < *(float *)(arg1 + 0x88)) {
-    *(uint32_t *)(arg1 + 0x88) = 0x3f800000;
-    return;
+  if (1.0 < *(float *)(weight + 0x88)) {
+    *(uint32_t *)(weight + 0x88) = 0x3f800000;
+    return 0;
   }
-  *(uint32_t *)(arg1 + 0x88) = *(uint32_t *)(arg1 + 0x88);
-  return;
+  *(uint32_t *)(weight + 0x88) = *(uint32_t *)(weight + 0x88);
+  return 0;
 }

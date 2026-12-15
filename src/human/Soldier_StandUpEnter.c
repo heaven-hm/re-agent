@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_StandUpEnter
  * Module    : human
- * Signature : uint32_t Soldier_StandUpEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Soldier_StandUpEnter(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-uint32_t Soldier_StandUpEnter(int32_t arg1, int32_t arg2)
+uint32_t Soldier_StandUpEnter(int32_t param1, int32_t param2)
 {
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  *(uint8_t *)(arg2 + 0x696) = 0;
-  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-  *(CodePointer **)(arg1 + 0x14) = Soldier_StandUpRun;
-  return;
+  *(uint8_t *)(param2 + 0x33d) = 0;
+  *(uint8_t *)(param2 + 0x696) = 0;
+  Human_PlayAnimSlot(param2,*(uint32_t *)(param1 + 0x10),0);
+  *(CodePointer **)(param1 + 0x14) = Soldier_StandUpRun;
+  return 0;
 }

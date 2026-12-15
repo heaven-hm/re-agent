@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_UpdateTrails
  * Module    : weapon
- * Signature : uint32_t GunShot_UpdateTrails(int32_t arg1)
+ * Signature : uint32_t GunShot_UpdateTrails(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_UpdateTrails(int32_t arg1)
+uint32_t GunShot_UpdateTrails(int32_t text)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
+  int32_t intValue3;
 
-  iVal3 = 0;
-  if (0 < *(int32_t *)(arg1 + 0x9c)) {
-    ptrVal2 = (int32_t *)(arg1 + 0x900);
-    if (*(int32_t *)(arg1 + 0x9c) < 1) goto label_0047c5cd;
+  intValue3 = 0;
+  if (0 < *(int32_t *)(text + 0x9c)) {
+    ptrVal2 = (int32_t *)(text + 0x900);
+    if (*(int32_t *)(text + 0x9c) < 1) goto label_0047c5cd;
 label_0047c580:
     do {
       if (*(int32_t *)(*ptrVal2 + 0x34) == 0) {
         if (*(int32_t *)(*ptrVal2 + 0xc0) != 0) {
-          GunShot_RemoveTrailPoly(arg1,iVal3);
+          GunShot_RemoveTrailPoly(text,intValue3);
         }
         *(uint32_t *)(*ptrVal2 + 0x30) = 0;
-        iVal1 = *(int32_t *)(arg1 + 0x9c) + -1;
-        *(int32_t *)(arg1 + 0x9c) = iVal1;
-        *ptrVal2 = *(int32_t *)(arg1 + 0x900 + iVal1 * 4);
-        *(uint32_t *)(arg1 + 0x900 + *(int32_t *)(arg1 + 0x9c) * 4) = 0;
-        if (iVal3 < *(int32_t *)(arg1 + 0x9c)) goto label_0047c580;
+        intValue1 = *(int32_t *)(text + 0x9c) + -1;
+        *(int32_t *)(text + 0x9c) = intValue1;
+        *ptrVal2 = *(int32_t *)(text + 0x900 + intValue1 * 4);
+        *(uint32_t *)(text + 0x900 + *(int32_t *)(text + 0x9c) * 4) = 0;
+        if (intValue3 < *(int32_t *)(text + 0x9c)) goto label_0047c580;
       }
 label_0047c5cd:
-      iVal3 = iVal3 + 1;
+      intValue3 = intValue3 + 1;
       ptrVal2 = ptrVal2 + 1;
-    } while (iVal3 < *(int32_t *)(arg1 + 0x9c));
+    } while (intValue3 < *(int32_t *)(text + 0x9c));
   }
-  iVal3 = 0;
-  if (0 < *(int32_t *)(arg1 + 0x9c)) {
-    ptrVal2 = (int32_t *)(arg1 + 0x900);
+  intValue3 = 0;
+  if (0 < *(int32_t *)(text + 0x9c)) {
+    ptrVal2 = (int32_t *)(text + 0x900);
     do {
-      iVal1 = *ptrVal2;
+      intValue1 = *ptrVal2;
       ptrVal2 = ptrVal2 + 1;
-      iVal3 = iVal3 + 1;
-      *(int32_t *)(iVal1 + 0x34) = *(int32_t *)(iVal1 + 0x34) + -1;
-    } while (iVal3 < *(int32_t *)(arg1 + 0x9c));
+      intValue3 = intValue3 + 1;
+      *(int32_t *)(intValue1 + 0x34) = *(int32_t *)(intValue1 + 0x34) + -1;
+    } while (intValue3 < *(int32_t *)(text + 0x9c));
   }
-  return;
+  return 0;
 }

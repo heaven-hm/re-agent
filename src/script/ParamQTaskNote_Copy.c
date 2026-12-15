@@ -3,7 +3,7 @@
  *
  * Name      : ParamQTaskNote_Copy
  * Module    : script
- * Signature : uint32_t ParamQTaskNote_Copy(uint32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t ParamQTaskNote_Copy(uint32_t vector, uint32_t * destination)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "script.h"
 
-uint32_t ParamQTaskNote_Copy(uint32_t arg1, uint32_t *arg2)
+uint32_t ParamQTaskNote_Copy(uint32_t vector, uint32_t * destination)
 {
-  char cVal1;
-  char * cPtr2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  char * cPtr5;
+  char charValue1;
+  char * text;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
 
-  cPtr2 = (char *)TaskNote_GetText(arg1);
-  uVal3 = 0xffffffff;
+  text = ((char *)igi_ptr((uintptr_t)(TaskNote_GetText(vector))));
+  uintValue3 = 0xffffffff;
   do {
-    cPtr5 = cPtr2;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr5 = cPtr2 + 1;
-    cVal1 = *cPtr2;
-    cPtr2 = cPtr5;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  cPtr2 = cPtr5 + -uVal3;
-  cPtr5 = (char *)*arg2;
-  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr5 = *(uint32_t *)cPtr2;
-    cPtr2 = cPtr2 + 4;
-    cPtr5 = cPtr5 + 4;
+    charPtr5 = text;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr5 = text + 1;
+    charValue1 = *text;
+    text = charPtr5;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  text = charPtr5 + -uintValue3;
+  charPtr5 = ((char *)igi_ptr((uintptr_t)(*destination)));
+  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)(charPtr5))) = *((uint32_t *)igi_ptr((uintptr_t)(text)));
+    text = text + 4;
+    charPtr5 = charPtr5 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr5 = *cPtr2;
-    cPtr2 = cPtr2 + 1;
-    cPtr5 = cPtr5 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr5 = *text;
+    text = text + 1;
+    charPtr5 = charPtr5 + 1;
   }
-  return;
+  return 0;
 }

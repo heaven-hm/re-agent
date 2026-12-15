@@ -3,7 +3,7 @@
  *
  * Name      : Quat_SetAxisAngle
  * Module    : misc
- * Signature : uint32_t Quat_SetAxisAngle(float *arg1, float *arg2, double arg3)
+ * Signature : uint32_t Quat_SetAxisAngle(float * quat, float * axis, double angle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "misc.h"
 
-uint32_t Quat_SetAxisAngle(float *arg1, float *arg2, double arg3)
+uint32_t Quat_SetAxisAngle(float * quat, float * axis, double angle)
 {
-  float fVal1;
-  long double fVal2;
+  float floatValue1;
+  long double floatValue2;
 
-  fVal2 = (long double)fsin((long double)arg3 * (long double)0.5);
-  *arg1 = (float)(fVal2 * (long double)*arg2);
-  arg1[1] = (float)(fVal2 * (long double)arg2[1]);
-  fVal1 = arg2[2];
-  arg1[4] = 0.0;
-  arg1[2] = (float)(fVal2 * (long double)fVal1);
-  fVal2 = (long double)fcos((long double)arg3 * (long double)0.5);
-  arg1[3] = (float)fVal2;
-  return;
+  floatValue2 = (long double)fsin((long double)angle * (long double)0.5);
+  *quat = (float)(floatValue2 * (long double)*axis);
+  quat[1] = (float)(floatValue2 * (long double)axis[1]);
+  floatValue1 = axis[2];
+  quat[4] = 0.0;
+  quat[2] = (float)(floatValue2 * (long double)floatValue1);
+  floatValue2 = (long double)fcos((long double)angle * (long double)0.5);
+  quat[3] = (float)floatValue2;
+  return 0;
 }

@@ -17,37 +17,37 @@
 
 uint32_t EnvironmentSound_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint8_t local_5c [32];
-  uint8_t local_3c;
-  uint8_t local_3b;
-  uint8_t local_3a;
-  uint8_t local_39;
-  uint8_t local_38 [56];
+  uint8_t localVar_5c [32];
+  uint8_t localVar_3c;
+  uint8_t localVar_3b;
+  uint8_t localVar_3a;
+  uint8_t localVar_39;
+  uint8_t localVar_38 [56];
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_EnvironmentSound_0053c0a4,0x5c,uVal1);
-  globalData_0057bdb0 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,EnvironmentSound_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),1,EnvironmentSound_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),2,Task_Nothing);
-  uVal1 = Param_GetTableEvent(EnvironmentSound_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),uVal1);
-  uVal1 = Param_GetChangedEvent(EnvironmentSound_Changed);
-  QTask_RemoveEventCallback(globalData_0057bdb0,uVal1);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_EnvironmentSound_0053c0a4,0x5c,rootType);
+  globalData_0057bdb0 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,EnvironmentSound_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),1,EnvironmentSound_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),2,Task_Nothing);
+  rootType = Param_GetTableEvent(EnvironmentSound_GetParams);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),rootType);
+  rootType = Param_GetChangedEvent(EnvironmentSound_Changed);
+  TaskType_SetHandler(globalData_0057bdb0,rootType);
   globalData_0057bda8 = ParamTable_New(5);
-  uVal1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_0057bda8,local_5c,&local_3c,uVal1);
-  uVal1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_0057bda8,local_5c,&local_3b,uVal1);
-  uVal1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_0057bda8,local_5c,&local_3a,uVal1);
-  uVal1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_0057bda8,local_5c,&local_39,uVal1);
-  uVal1 = Param_String16(7,0);
-  ParamTable_Add(globalData_0057bda8,local_5c,local_38,uVal1);
-  return;
+  rootType = Param_Bool8(7,0);
+  ParamTable_Add(globalData_0057bda8,localVar_5c,&localVar_3c,rootType);
+  rootType = Param_Bool8(7,0);
+  ParamTable_Add(globalData_0057bda8,localVar_5c,&localVar_3b,rootType);
+  rootType = Param_Bool8(7,0);
+  ParamTable_Add(globalData_0057bda8,localVar_5c,&localVar_3a,rootType);
+  rootType = Param_Bool8(7,0);
+  ParamTable_Add(globalData_0057bda8,localVar_5c,&localVar_39,rootType);
+  rootType = Param_String16(7,0);
+  ParamTable_Add(globalData_0057bda8,localVar_5c,localVar_38,rootType);
+  return 0;
 }

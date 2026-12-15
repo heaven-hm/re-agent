@@ -18,5 +18,5 @@
 uint32_t StatusMessageScreen_Close(void)
 {
   TaskType_Free(globalData_00540b08);
-  return;
+  return 0;
 }

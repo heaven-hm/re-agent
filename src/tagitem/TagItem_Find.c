@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_Find
  * Module    : tagitem
- * Signature : int32_t * TagItem_Find(int32_t arg1, uint8_t *arg2)
+ * Signature : int32_t * TagItem_Find(int32_t parent, uint8_t * name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "tagitem.h"
 
-int32_t * TagItem_Find(int32_t arg1, uint8_t *arg2)
+int32_t * TagItem_Find(int32_t parent, uint8_t * name)
 {
-  uint8_t bVal1;
+  uint8_t byteValue1;
   int32_t * ptrVal2;
-  char cVal3;
-  uint8_t * bPtr4;
-  int32_t iVal5;
-  uint8_t * bPtr6;
-  bool bVal7;
+  char charValue3;
+  uint8_t * bytePtr4;
+  int32_t intValue5;
+  uint8_t * bytePtr6;
+  bool byteValue7;
 
-  ptrVal2 = *(int32_t **)(arg1 + 8);
+  ptrVal2 = *((int32_t **)igi_ptr((uintptr_t)((parent + 8))));
   if (*ptrVal2 != 0) {
     while (ptrVal2 != (int32_t *)0x0) {
-      cVal3 = TaskType_IsA((int16_t)ptrVal2[7],globalData_00a7a4fc);
-      if (cVal3 != '\0') {
-        bPtr4 = (uint8_t *)(ptrVal2 + 8);
-        bPtr6 = arg2;
+      charValue3 = TaskType_IsA((int16_t)ptrVal2[7],globalData_00a7a4fc);
+      if (charValue3 != '\0') {
+        bytePtr4 = ((uint8_t *)igi_ptr((uintptr_t)((ptrVal2 + 8))));
+        bytePtr6 = name;
         do {
-          bVal1 = *bPtr4;
-          bVal7 = bVal1 < *bPtr6;
-          if (bVal1 != *bPtr6) {
+          byteValue1 = *bytePtr4;
+          byteValue7 = byteValue1 < *bytePtr6;
+          if (byteValue1 != *bytePtr6) {
 label_004fe790:
-            iVal5 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
+            intValue5 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
             goto label_004fe795;
           }
-          if (bVal1 == 0) break;
-          bVal1 = bPtr4[1];
-          bVal7 = bVal1 < bPtr6[1];
-          if (bVal1 != bPtr6[1]) goto label_004fe790;
-          bPtr4 = bPtr4 + 2;
-          bPtr6 = bPtr6 + 2;
-        } while (bVal1 != 0);
-        iVal5 = 0;
+          if (byteValue1 == 0) break;
+          byteValue1 = bytePtr4[1];
+          byteValue7 = byteValue1 < bytePtr6[1];
+          if (byteValue1 != bytePtr6[1]) goto label_004fe790;
+          bytePtr4 = bytePtr4 + 2;
+          bytePtr6 = bytePtr6 + 2;
+        } while (byteValue1 != 0);
+        intValue5 = 0;
 label_004fe795:
-        if (iVal5 == 0) {
+        if (intValue5 == 0) {
           return ptrVal2;
         }
       }
-      ptrVal2 = (int32_t *)*ptrVal2;
+      ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal2)));
       if (ptrVal2 == (int32_t *)0x0) {
         return (int32_t *)0x0;
       }

@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Open
  * Module    : movie
- * Signature : uint32_t * Movie_Open(uint32_t arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint32_t * Movie_Open(uint32_t param1, int32_t param2, uint32_t param3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "movie.h"
 
-uint32_t * Movie_Open(uint32_t arg1, int32_t arg2, uint32_t arg3)
+uint32_t * Movie_Open(uint32_t param1, int32_t param2, uint32_t param3)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  char openFile;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
-  uPtr3 = &globalData_005c8e48;
-  for (iVal2 = 0x454; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = 0;
-    uPtr3 = uPtr3 + 1;
+  uintPtr3 = &globalData_005c8e48;
+  for (intValue2 = 0x454; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr3 = 0;
+    uintPtr3 = uintPtr3 + 1;
   }
-  _globalData_005c8e60 = arg3;
+  _globalData_005c8e60 = param3;
   globalData_005c8e40 = 0;
-  cVal1 = Movie_OpenFile(&globalData_005c8e48,arg1);
-  if (cVal1 == '\0') {
-    Display_CreateSurface();
+  openFile = Movie_OpenFile(&globalData_005c8e48,param1);
+  if (openFile == '\0') {
+    Movie_Close();
     return (uint32_t *)0x0;
   }
-  cVal1 = Display_CouldnTReadPixelForm(&globalData_005c8e48);
-  if (cVal1 == '\0') {
-    Display_CreateSurface(&globalData_005c8e48);
+  openFile = Movie_InitVideo(&globalData_005c8e48);
+  if (openFile == '\0') {
+    Movie_Close(&globalData_005c8e48);
     return (uint32_t *)0x0;
   }
-  if (arg2 != 0) {
-    cVal1 = Movie_LoadSubtitles(&globalData_005c8e48,arg1,arg2);
-    if (cVal1 == '\0') {
-      Display_CreateSurface(&globalData_005c8e48);
+  if (param2 != 0) {
+    openFile = Movie_LoadSubtitles(&globalData_005c8e48,param1,param2);
+    if (openFile == '\0') {
+      Movie_Close(&globalData_005c8e48);
       return (uint32_t *)0x0;
     }
   }
-  cVal1 = Movie_OpenSound(&globalData_005c8e48,arg1);
-  if (cVal1 == '\0') {
-    Display_CreateSurface(&globalData_005c8e48);
+  openFile = Movie_OpenSound(&globalData_005c8e48,param1);
+  if (openFile == '\0') {
+    Movie_Close(&globalData_005c8e48);
     return (uint32_t *)0x0;
   }
   AppMain_AddWinProcCallback(Movie_WinProcCB);

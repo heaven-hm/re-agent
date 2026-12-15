@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_SetTarget
  * Module    : menu
- * Signature : uint32_t ComputerMap_SetTarget(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t ComputerMap_SetTarget(int32_t map, int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_SetTarget(int32_t arg1, int32_t arg2)
+uint32_t ComputerMap_SetTarget(int32_t map, int32_t task)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t selectEvent;
+  uint32_t uintValue4;
 
-  iVal1 = arg1;
-  ComputerMap_ClearTarget(arg1);
-  iVal2 = arg2;
-  if (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(arg2 + 0x1c) * 4) != 0) {
-    uVal3 = ComputerMap_GetSelectEvent();
-    if ((&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] != 0) {
-      uVal3 = ComputerMap_GetSelectEvent();
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])
-                (iVal2,&arg1);
-      if ((char)arg1 != '\0') {
-        uVal4 = TaskRef_Add(iVal2);
-        *(uint32_t *)(iVal1 + 0x90) = uVal4;
+  intValue1 = map;
+  ComputerMap_ClearTarget(map);
+  intValue2 = task;
+  if (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(task + 0x1c) * 4) != 0) {
+    selectEvent = ComputerMap_GetSelectEvent();
+    if ((&globalData_00a96ae0)[(selectEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c)] != 0) {
+      selectEvent = ComputerMap_GetSelectEvent();
+      (*(CodePointer *)(&globalData_00a96ae0)[(selectEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c)])
+                (intValue2,&map);
+      if ((char)map != '\0') {
+        uintValue4 = TaskRef_Add(intValue2);
+        *(uint32_t *)(intValue1 + 0x90) = uintValue4;
       }
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Hatch_Create
  * Module    : hatch
- * Signature : uint32_t Hatch_Create(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Hatch_Create(int32_t param1, uint32_t * param2)
  * Evidence  : CFG gate PASS, structural score 0.167, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,75 +15,75 @@
  */
 #include "hatch.h"
 
-uint32_t Hatch_Create(int32_t arg1, uint32_t *arg2)
+uint32_t Hatch_Create(int32_t param1, uint32_t * param2)
 {
-  float fVal1;
-  float * fPtr2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  long double fVal7;
+  float floatValue1;
+  float * floatPtr2;
+  int32_t find;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  long double radius;
 
-  iVal3 = VirModel_Find(*arg2);
-  if (iVal3 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
+  find = VirModel_Find(*param2);
+  if (find == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*param2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  uPtr5 = arg2 + 8;
-  uPtr6 = (uint32_t *)(arg1 + 0xf0);
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr5 = param2 + 8;
+  uintPtr6 = (uint32_t *)(param1 + 0xf0);
+  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr5 = arg2 + 0x18;
-  uPtr6 = (uint32_t *)(arg1 + 0x108);
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr5 = param2 + 0x18;
+  uintPtr6 = (uint32_t *)(param1 + 0x108);
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  RigidDynCubeObj_Init(arg2[1],arg1,iVal3);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  RigidDynCubeObj_Init(param2[1],param1,find);
+  if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+    floatValue1 = *(float *)(param1 + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(param1 + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(param1 + 0x98) <= floatValue1) {
+    if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+      floatValue1 = *(float *)(param1 + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(param1 + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(param1 + 0x98);
   }
-  fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
-  DynCube_Add(arg2[1],arg1,arg2 + 2,(float)(fVal7 * (long double)fVal1));
-  uPtr5 = arg2 + 0xe;
-  uPtr6 = (uint32_t *)(arg1 + 0x70);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(param1 + 0x6c),2);
+  DynCube_Add(param2[1],param1,param2 + 2,(float)(radius * (long double)floatValue1));
+  uintPtr5 = param2 + 0xe;
+  uintPtr6 = (uint32_t *)(param1 + 0x70);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  iVal3 = arg2[0x22];
-  *(int32_t *)(arg1 + 0x130) = iVal3;
-  fPtr2 = (float *)arg2[0x23];
-  *(float **)(arg1 + 0x138) = fPtr2;
-  if (*(char *)(iVal3 + 0x82d) == '\0') {
-    fVal1 = *fPtr2 * 0.017453292;
+  find = param2[0x22];
+  *(int32_t *)(param1 + 0x130) = find;
+  floatPtr2 = (float *)param2[0x23];
+  *(float **)(param1 + 0x138) = floatPtr2;
+  if (*(char *)(find + 0x82d) == '\0') {
+    floatValue1 = *floatPtr2 * 0.017453292;
   }
   else {
-    fVal1 = 0.0;
+    floatValue1 = 0.0;
   }
-  *(float *)(arg1 + 0x13c) = fVal1;
-  CockpitShield_SetMatrix(arg1,iVal3 + 0x70);
-  return;
+  *(float *)(param1 + 0x13c) = floatValue1;
+  CockpitShield_SetMatrix(param1,find + 0x70);
+  return 0;
 }

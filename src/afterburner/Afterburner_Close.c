@@ -19,5 +19,5 @@ uint32_t Afterburner_Close(void)
 {
   TaskType_Free(globalData_0057bcf8);
   Primitive_Unregister(globalData_00bc2364);
-  return;
+  return 0;
 }

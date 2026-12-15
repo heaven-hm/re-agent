@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_BuildMasks
  * Module    : object
- * Signature : uint32_t DynCube_BuildMasks(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t DynCube_BuildMasks(int32_t task, int32_t unknownValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "object.h"
 
-uint32_t DynCube_BuildMasks(int32_t arg1, int32_t arg2)
+uint32_t DynCube_BuildMasks(int32_t task, int32_t unknownValue)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint8_t bVal5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
-  double local_58;
-  double local_50;
-  double local_48;
-  uint32_t local_40 [12];
-  uint8_t local_10;
+  uint32_t * uintPtr1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint8_t byteValue5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
+  double localVar_58;
+  double localVar_50;
+  double localVar_48;
+  uint32_t localVar_40 [12];
+  uint8_t localVar_10;
 
-  local_58 = (double)-*(int32_t *)(arg1 + 0xde0);
-  bVal5 = 0;
-  local_50 = (double)-*(int32_t *)(arg1 + 0xde4);
-  local_48 = (double)-*(int32_t *)(arg1 + 0xde8);
-  if ((arg2 == 0) && (*(uint32_t *)(arg1 + 0xdf0) = 1, globalData_0054876c != 0)) {
-    uPtr1 = *(uint32_t **)(arg1 + 0x10);
-    uPtr6 = uPtr1;
-    uPtr7 = local_40;
-    for (iVal4 = 0x10; iVal4 != 0; iVal4 = iVal4 + -1) {
-      *uPtr7 = *uPtr6;
-      uPtr6 = uPtr6 + 1;
-      uPtr7 = uPtr7 + 1;
+  localVar_58 = (double)-*(int32_t *)(task + 0xde0);
+  byteValue5 = 0;
+  localVar_50 = (double)-*(int32_t *)(task + 0xde4);
+  localVar_48 = (double)-*(int32_t *)(task + 0xde8);
+  if ((unknownValue == 0) && (*(uint32_t *)(task + 0xdf0) = 1, globalData_0054876c != 0)) {
+    uintPtr1 = *(uint32_t **)(task + 0x10);
+    uintPtr6 = uintPtr1;
+    uintPtr7 = localVar_40;
+    for (intValue4 = 0x10; intValue4 != 0; intValue4 = intValue4 + -1) {
+      *uintPtr7 = *uintPtr6;
+      uintPtr6 = uintPtr6 + 1;
+      uintPtr7 = uintPtr7 + 1;
     }
-    local_10 = 0;
-    uVal3 = 7;
-    uPtr7 = local_40 + 3;
-    uPtr6 = uPtr1 + 10;
+    localVar_10 = 0;
+    uintValue3 = 7;
+    uintPtr7 = localVar_40 + 3;
+    uintPtr6 = uintPtr1 + 10;
     do {
-      uVal2 = *uPtr6;
-      uPtr6 = uPtr6 + -1;
-      *uPtr7 = uVal2;
-      uPtr7 = uPtr7 + 1;
-      local_10 = local_10 | (*(uint8_t *)(uPtr1 + 0xc) >> (bVal5 & 0x1f) & 1) << ((uint8_t)uVal3 & 0x1f);
-      bVal5 = bVal5 + 1;
-      uVal3 = uVal3 - 1;
-    } while (uVal3 < 0x80000000);
+      uintValue2 = *uintPtr6;
+      uintPtr6 = uintPtr6 + -1;
+      *uintPtr7 = uintValue2;
+      uintPtr7 = uintPtr7 + 1;
+      localVar_10 = localVar_10 | (*(uint8_t *)(uintPtr1 + 0xc) >> (byteValue5 & 0x1f) & 1) << ((uint8_t)uintValue3 & 0x1f);
+      byteValue5 = byteValue5 + 1;
+      uintValue3 = uintValue3 - 1;
+    } while (uintValue3 < 0x80000000);
     CellMask_Disable();
-    DynCubeNode_BuildMasks(arg1,local_40,0,&local_58);
+    DynCubeNode_BuildMasks(task,localVar_40,0,&localVar_58);
     CellMask_Enable();
   }
-  return;
+  return 0;
 }

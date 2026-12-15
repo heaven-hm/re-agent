@@ -21,5 +21,5 @@ uint32_t TextureModifier_Shutdown(void)
 
   QTaskList_Free(globalData_00a7a8ec);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))));
-  return;
+  return 0;
 }

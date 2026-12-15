@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_GetCenter
  * Module    : fx
- * Signature : uint32_t Particle2D_GetCenter(double *arg1, int32_t arg2)
+ * Signature : uint32_t Particle2D_GetCenter(double * out, int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_GetCenter(double *arg1, int32_t arg2)
+uint32_t Particle2D_GetCenter(double * out, int32_t task)
 {
-  *arg1 = *(double *)(arg2 + 0xa0) + *(double *)(arg2 + 0x88);
-  arg1[1] = *(double *)(arg2 + 0xa8) + *(double *)(arg2 + 0x90);
-  arg1[2] = *(double *)(arg2 + 0xb0) + *(double *)(arg2 + 0x98);
-  *arg1 = *arg1 * 0.5;
-  arg1[1] = arg1[1] * 0.5;
-  arg1[2] = arg1[2] * 0.5;
-  return;
+  *out = *(double *)(task + 0xa0) + *(double *)(task + 0x88);
+  out[1] = *(double *)(task + 0xa8) + *(double *)(task + 0x90);
+  out[2] = *(double *)(task + 0xb0) + *(double *)(task + 0x98);
+  *out = *out * 0.5;
+  out[1] = out[1] * 0.5;
+  out[2] = out[2] * 0.5;
+  return 0;
 }

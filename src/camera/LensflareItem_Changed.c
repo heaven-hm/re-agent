@@ -3,7 +3,7 @@
  *
  * Name      : LensflareItem_Changed
  * Module    : camera
- * Signature : uint32_t LensflareItem_Changed(int32_t arg1)
+ * Signature : uint32_t LensflareItem_Changed(int32_t item)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "camera.h"
 
-uint32_t LensflareItem_Changed(int32_t arg1)
+uint32_t LensflareItem_Changed(int32_t item)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  if (9 < *(int32_t *)(arg1 + 0x3c)) {
-    *(uint32_t *)(arg1 + 0x3c) = 9;
+  if (9 < *(int32_t *)(item + 0x3c)) {
+    *(uint32_t *)(item + 0x3c) = 9;
   }
-  iVal1 = 0;
-  if (*(int32_t *)(arg1 + 0x3c) < 0) {
-    *(uint32_t *)(arg1 + 0x3c) = 0;
+  intValue1 = 0;
+  if (*(int32_t *)(item + 0x3c) < 0) {
+    *(uint32_t *)(item + 0x3c) = 0;
   }
-  if ((&globalData_00ba1e20)[*(int32_t *)(arg1 + 0x3c)] != 0) {
-    iVal1 = *(int32_t *)(arg1 + 0x3c) * 0x24 + 0xba1e60;
+  if ((&globalData_00ba1e20)[*(int32_t *)(item + 0x3c)] != 0) {
+    intValue1 = *(int32_t *)(item + 0x3c) * 0x24 + 0xba1e60;
   }
-  *(int32_t *)(arg1 + 0x38) = iVal1;
-  return;
+  *(int32_t *)(item + 0x38) = intValue1;
+  return 0;
 }

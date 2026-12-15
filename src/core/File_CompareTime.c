@@ -3,7 +3,7 @@
  *
  * Name      : File_CompareTime
  * Module    : core
- * Signature : uint32_t File_CompareTime(FILETIME *arg1, FILETIME *arg2)
+ * Signature : uint32_t File_CompareTime(FILETIME * valueA, FILETIME * valueB)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-uint32_t File_CompareTime(FILETIME *arg1, FILETIME *arg2)
+uint32_t File_CompareTime(FILETIME * valueA, FILETIME * valueB)
 {
-  CompareFileTime(arg1,arg2);
-  return;
+  CompareFileTime(valueA,valueB);
+  return 0;
 }

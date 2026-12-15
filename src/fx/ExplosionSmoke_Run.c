@@ -3,7 +3,7 @@
  *
  * Name      : ExplosionSmoke_Run
  * Module    : fx
- * Signature : uint32_t ExplosionSmoke_Run(int32_t arg1)
+ * Signature : uint32_t ExplosionSmoke_Run(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,53 +15,53 @@
  */
 #include "fx.h"
 
-uint32_t ExplosionSmoke_Run(int32_t arg1)
+uint32_t ExplosionSmoke_Run(int32_t text)
 {
-  int32_t iVal1;
-  float fVal2;
-  float fVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  long double fVal6;
-  uint32_t stackU_10;
-  uint64_t stackU_8;
+  int32_t intValue1;
+  float floatValue2;
+  float floatValue3;
+  uint32_t random;
+  uint32_t uintValue5;
+  long double floatValue6;
+  uint32_t stackUint_10;
+  uint64_t stackUint_8;
 
-  if (*(int32_t *)(arg1 + 0x20) < 1) {
-    QTask_FindType(arg1);
-    return;
+  if (*(int32_t *)(text + 0x20) < 1) {
+    Task_Delete(text);
+    return 0;
   }
-  if (*(int32_t *)(arg1 + 0x20) == *(int32_t *)(arg1 + 0x24)) {
-    stackU_8 = (int64_t)ROUND((float)*(int32_t *)(arg1 + 0x24) * 0.1);
-    uVal5 = (int32_t)stackU_8;
-    iVal1 = *(int32_t *)(arg1 + 0x24);
-    uVal4 = Game_GetRandom();
-    fVal6 = (long double)Random_Float(uVal4);
-    stackU_8 = ((uint64_t)(((uint64_t)(*(uint32_t *)(arg1 + 0x40)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x40)) & 0xFFFFFFFFULL)));
-    stackU_10 = (uint32_t)(int64_t)ROUND((fVal6 * (long double)0.2 + (long double)0.8) * (long double)iVal1);
-    uVal4 = Game_GetRandom();
-    fVal6 = (long double)Random_Float(uVal4);
-    ExplosionSmoke_Emit(arg1,0x1000008,&stackU_8,1.0 / (float)iVal1,uVal5,stackU_10,
-                        (float)((fVal6 + (long double)1.0) * (long double)0.1));
+  if (*(int32_t *)(text + 0x20) == *(int32_t *)(text + 0x24)) {
+    stackUint_8 = (int64_t)ROUND((float)*(int32_t *)(text + 0x24) * 0.1);
+    uintValue5 = (int32_t)stackUint_8;
+    intValue1 = *(int32_t *)(text + 0x24);
+    random = Game_GetRandom();
+    floatValue6 = (long double)Random_Float(random);
+    stackUint_8 = ((uint64_t)(((uint64_t)(*(uint32_t *)(text + 0x40)) << 32) | ((uint64_t)(*(uint32_t *)(text + 0x40)) & 0xFFFFFFFFULL)));
+    stackUint_10 = (uint32_t)(int64_t)ROUND((floatValue6 * (long double)0.2 + (long double)0.8) * (long double)intValue1);
+    random = Game_GetRandom();
+    floatValue6 = (long double)Random_Float(random);
+    ExplosionSmoke_Emit(text,0x1000008,&stackUint_8,1.0 / (float)intValue1,uintValue5,stackUint_10,
+                        (float)((floatValue6 + (long double)1.0) * (long double)0.1));
   }
-  fVal2 = (float)*(int32_t *)(arg1 + 0x24);
-  stackU_8 = (int64_t)ROUND(fVal2 * 0.9);
-  if (*(int32_t *)(arg1 + 0x20) == (int32_t)stackU_8) {
-    stackU_8 = ((uint64_t)(((uint64_t)(*(uint32_t *)(arg1 + 0x40)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x40)) & 0xFFFFFFFFULL)));
-    uVal5 = ExplosionSmoke_Emit(arg1,0x1000010,&stackU_8,1.0 / fVal2,*(int32_t *)(arg1 + 0x24),0,
+  floatValue2 = (float)*(int32_t *)(text + 0x24);
+  stackUint_8 = (int64_t)ROUND(floatValue2 * 0.9);
+  if (*(int32_t *)(text + 0x20) == (int32_t)stackUint_8) {
+    stackUint_8 = ((uint64_t)(((uint64_t)(*(uint32_t *)(text + 0x40)) << 32) | ((uint64_t)(*(uint32_t *)(text + 0x40)) & 0xFFFFFFFFULL)));
+    uintValue5 = ExplosionSmoke_Emit(text,0x1000010,&stackUint_8,1.0 / floatValue2,*(int32_t *)(text + 0x24),0,
                                 0x3a83126f);
-    *(uint32_t *)(arg1 + 0x44) = uVal5;
+    *(uint32_t *)(text + 0x44) = uintValue5;
   }
-  if (*(int32_t *)(arg1 + 0x44) != 0) {
-    fVal3 = (float)*(int32_t *)(arg1 + 0x20);
-    fVal2 = (float)*(int32_t *)(arg1 + 0x24) * 0.5;
-    if (fVal3 <= fVal2) {
-      fVal3 = fVal3 / fVal2;
+  if (*(int32_t *)(text + 0x44) != 0) {
+    floatValue3 = (float)*(int32_t *)(text + 0x20);
+    floatValue2 = (float)*(int32_t *)(text + 0x24) * 0.5;
+    if (floatValue3 <= floatValue2) {
+      floatValue3 = floatValue3 / floatValue2;
     }
     else {
-      fVal3 = 1.0 - (fVal3 - fVal2) / ((float)*(int32_t *)(arg1 + 0x24) * 0.9 - fVal2);
+      floatValue3 = 1.0 - (floatValue3 - floatValue2) / ((float)*(int32_t *)(text + 0x24) * 0.9 - floatValue2);
     }
-    Particle2D_SetLevel(*(int32_t *)(arg1 + 0x44),fVal3 * 0.3);
+    Particle2D_SetLevel(*(int32_t *)(text + 0x44),floatValue3 * 0.3);
   }
-  *(int32_t *)(arg1 + 0x20) = *(int32_t *)(arg1 + 0x20) + -1;
-  return;
+  *(int32_t *)(text + 0x20) = *(int32_t *)(text + 0x20) + -1;
+  return 0;
 }

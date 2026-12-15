@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Create
  * Module    : render
- * Signature : uint32_t Wire_Create(int32_t arg1)
+ * Signature : uint32_t Wire_Create(int32_t weight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "render.h"
 
-uint32_t Wire_Create(int32_t arg1)
+uint32_t Wire_Create(int32_t weight)
 {
-  float fVal1;
-  uint32_t uVal2;
-  long double fVal3;
-  uint32_t local_20;
-  uint32_t local_1c;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
+  float floatValue1;
+  uint32_t taskList0;
+  long double radius;
+  uint32_t localVar_20;
+  uint32_t localVar_1c;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
 
-  local_20 = 0;
-  local_1c = 0;
-  local_18 = 0;
-  local_14 = 0;
-  local_10 = 0;
-  local_c = 0;
-  uVal2 = Game_GetTaskList0(arg1);
-  QTaskList_Add(uVal2);
-  RigidDynCubeObj_Init(globalData_00a44344,arg1,0);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  localVar_20 = 0;
+  localVar_1c = 0;
+  localVar_18 = 0;
+  localVar_14 = 0;
+  localVar_10 = 0;
+  localVar_c = 0;
+  taskList0 = Game_GetTaskList0(weight);
+  QTaskList_Add(taskList0);
+  RigidDynCubeObj_Init(globalData_00a44344,weight,0);
+  if (*(float *)(weight + 0x9c) <= *(float *)(weight + 0xa0)) {
+    floatValue1 = *(float *)(weight + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(weight + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(weight + 0x98) <= floatValue1) {
+    if (*(float *)(weight + 0x9c) <= *(float *)(weight + 0xa0)) {
+      floatValue1 = *(float *)(weight + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(weight + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(weight + 0x98);
   }
-  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
-  DynCube_Add(globalData_00a44344,arg1,&local_20,(float)(fVal3 * (long double)fVal1));
-  *(uint32_t *)(arg1 + 0xf0) = 0;
-  *(uint32_t *)(arg1 + 0xf8) = 0;
-  *(uint32_t *)(arg1 + 0x100) = 0;
-  *(uint32_t *)(arg1 + 0x108) = 0;
-  *(uint32_t *)(arg1 + 0x110) = 0;
-  *(uint32_t *)(arg1 + 0x118) = 0;
-  *(uint32_t *)(arg1 + 0xf4) = 0;
-  *(uint32_t *)(arg1 + 0xfc) = 0;
-  *(uint32_t *)(arg1 + 0x104) = 0;
-  *(uint32_t *)(arg1 + 0x10c) = 0;
-  *(uint32_t *)(arg1 + 0x114) = 0;
-  *(uint32_t *)(arg1 + 0x11c) = 0;
-  *(uint8_t *)(arg1 + 0x120) = 0;
-  *(uint8_t *)(arg1 + 0x130) = 0;
-  *(uint8_t *)(arg1 + 0x131) = 0;
-  *(uint8_t *)(arg1 + 0x132) = 0;
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(weight + 0x6c),1);
+  DynCube_Add(globalData_00a44344,weight,&localVar_20,(float)(radius * (long double)floatValue1));
+  *(uint32_t *)(weight + 0xf0) = 0;
+  *(uint32_t *)(weight + 0xf8) = 0;
+  *(uint32_t *)(weight + 0x100) = 0;
+  *(uint32_t *)(weight + 0x108) = 0;
+  *(uint32_t *)(weight + 0x110) = 0;
+  *(uint32_t *)(weight + 0x118) = 0;
+  *(uint32_t *)(weight + 0xf4) = 0;
+  *(uint32_t *)(weight + 0xfc) = 0;
+  *(uint32_t *)(weight + 0x104) = 0;
+  *(uint32_t *)(weight + 0x10c) = 0;
+  *(uint32_t *)(weight + 0x114) = 0;
+  *(uint32_t *)(weight + 0x11c) = 0;
+  *(uint8_t *)(weight + 0x120) = 0;
+  *(uint8_t *)(weight + 0x130) = 0;
+  *(uint8_t *)(weight + 0x131) = 0;
+  *(uint8_t *)(weight + 0x132) = 0;
+  return 0;
 }

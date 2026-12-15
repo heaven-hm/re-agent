@@ -17,97 +17,97 @@
 
 uint32_t Unresolved_004AA3DD(void)
 {
-  uint8_t * bPtr1;
+  uint8_t * bytePtr1;
   BOOL BVar2;
-  uint32_t uVal3;
-  char cVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  uint16_t * uPtr7;
-  uint8_t uVal8;
+  uint32_t uintValue3;
+  char charValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  uint16_t * uintPtr7;
+  uint8_t uintValue8;
   BYTE * pBVar9;
-  uint32_t * uPtr10;
-  uint16_t local_518 [256];
-  uint8_t local_318 [256];
-  uint8_t local_218 [256];
-  uint32_t local_118 [64];
-  _cpinfo local_18;
+  uint32_t * uintPtr10;
+  uint16_t localVar_518 [256];
+  uint8_t localVar_318 [256];
+  uint8_t localVar_218 [256];
+  uint32_t localVar_118 [64];
+  _cpinfo localVar_18;
 
-  BVar2 = GetCPInfo(globalData_00c32200,&local_18);
+  BVar2 = GetCPInfo(globalData_00c32200,&localVar_18);
   if (BVar2 == 1) {
-    uVal3 = 0;
+    uintValue3 = 0;
     do {
-      *(char *)((int32_t)local_118 + uVal3) = (char)uVal3;
-      uVal3 = uVal3 + 1;
-    } while (uVal3 < 0x100);
-    igi_store_subpiece8((void *)&((__typeof__((const void *)&(local_118[0]))){(const void *)&(local_118[0])}), 0, 0x20);
-    if (local_18.LeadByte[0] != 0) {
-      pBVar9 = local_18.LeadByte + 1;
+      *(char *)((int32_t)localVar_118 + uintValue3) = (char)uintValue3;
+      uintValue3 = uintValue3 + 1;
+    } while (uintValue3 < 0x100);
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(localVar_118[0]))){(const void *)&(localVar_118[0])}), 0, 0x20);
+    if (localVar_18.LeadByte[0] != 0) {
+      pBVar9 = localVar_18.LeadByte + 1;
       do {
-        uVal3 = (uint32_t)local_18.LeadByte[0];
-        if (uVal3 <= *pBVar9) {
-          uVal5 = (*pBVar9 - uVal3) + 1;
-          uPtr10 = (uint32_t *)((int32_t)local_118 + uVal3);
-          for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-            *uPtr10 = 0x20202020;
-            uPtr10 = uPtr10 + 1;
+        uintValue3 = (uint32_t)localVar_18.LeadByte[0];
+        if (uintValue3 <= *pBVar9) {
+          uintValue5 = (*pBVar9 - uintValue3) + 1;
+          uintPtr10 = (uint32_t *)((int32_t)localVar_118 + uintValue3);
+          for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+            *uintPtr10 = 0x20202020;
+            uintPtr10 = uintPtr10 + 1;
           }
-          for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-            *(uint8_t *)uPtr10 = 0x20;
-            uPtr10 = (uint32_t *)((int32_t)uPtr10 + 1);
+          for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+            *(uint8_t *)uintPtr10 = 0x20;
+            uintPtr10 = (uint32_t *)((int32_t)uintPtr10 + 1);
           }
         }
-        local_18.LeadByte[0] = pBVar9[1];
+        localVar_18.LeadByte[0] = pBVar9[1];
         pBVar9 = pBVar9 + 2;
-      } while (local_18.LeadByte[0] != 0);
+      } while (localVar_18.LeadByte[0] != 0);
     }
-    Unresolved_004AD225(1,local_118,0x100,local_518,globalData_00c32200,globalData_00c32424,0);
-    Unresolved_004AD4D3(globalData_00c32424,0x100,local_118,0x100,local_218,0x100,globalData_00c32200,0);
-    Unresolved_004AD4D3(globalData_00c32424,0x200,local_118,0x100,local_318,0x100,globalData_00c32200,0);
-    uVal3 = 0;
-    uPtr7 = local_518;
+    Unresolved_004AD225(1,localVar_118,0x100,localVar_518,globalData_00c32200,globalData_00c32424,0);
+    Crt_LocaleMapString(globalData_00c32424,0x100,localVar_118,0x100,localVar_218,0x100,globalData_00c32200,0);
+    Crt_LocaleMapString(globalData_00c32424,0x200,localVar_118,0x100,localVar_318,0x100,globalData_00c32200,0);
+    uintValue3 = 0;
+    uintPtr7 = localVar_518;
     do {
-      if ((*uPtr7 & 1) == 0) {
-        if ((*uPtr7 & 2) != 0) {
-          bPtr1 = (uint8_t *)((int32_t)&globalData_00c32320 + uVal3 + 1);
-          *bPtr1 = *bPtr1 | 0x20;
-          uVal8 = local_318[uVal3];
+      if ((*uintPtr7 & 1) == 0) {
+        if ((*uintPtr7 & 2) != 0) {
+          bytePtr1 = (uint8_t *)((int32_t)&globalData_00c32320 + uintValue3 + 1);
+          *bytePtr1 = *bytePtr1 | 0x20;
+          uintValue8 = localVar_318[uintValue3];
           goto label_004aa4e9;
         }
-        (&globalData_00c32220)[uVal3] = 0;
+        (&globalData_00c32220)[uintValue3] = 0;
       }
       else {
-        bPtr1 = (uint8_t *)((int32_t)&globalData_00c32320 + uVal3 + 1);
-        *bPtr1 = *bPtr1 | 0x10;
-        uVal8 = local_218[uVal3];
+        bytePtr1 = (uint8_t *)((int32_t)&globalData_00c32320 + uintValue3 + 1);
+        *bytePtr1 = *bytePtr1 | 0x10;
+        uintValue8 = localVar_218[uintValue3];
 label_004aa4e9:
-        (&globalData_00c32220)[uVal3] = uVal8;
+        (&globalData_00c32220)[uintValue3] = uintValue8;
       }
-      uVal3 = uVal3 + 1;
-      uPtr7 = uPtr7 + 1;
-    } while (uVal3 < 0x100);
+      uintValue3 = uintValue3 + 1;
+      uintPtr7 = uintPtr7 + 1;
+    } while (uintValue3 < 0x100);
   }
   else {
-    uVal3 = 0;
+    uintValue3 = 0;
     do {
-      if ((uVal3 < 0x41) || (0x5a < uVal3)) {
-        if ((0x60 < uVal3) && (uVal3 < 0x7b)) {
-          bPtr1 = (uint8_t *)((int32_t)&globalData_00c32320 + uVal3 + 1);
-          *bPtr1 = *bPtr1 | 0x20;
-          cVal4 = (char)uVal3 + -0x20;
+      if ((uintValue3 < 0x41) || (0x5a < uintValue3)) {
+        if ((0x60 < uintValue3) && (uintValue3 < 0x7b)) {
+          bytePtr1 = (uint8_t *)((int32_t)&globalData_00c32320 + uintValue3 + 1);
+          *bytePtr1 = *bytePtr1 | 0x20;
+          charValue4 = (char)uintValue3 + -0x20;
           goto label_004aa533;
         }
-        (&globalData_00c32220)[uVal3] = 0;
+        (&globalData_00c32220)[uintValue3] = 0;
       }
       else {
-        bPtr1 = (uint8_t *)((int32_t)&globalData_00c32320 + uVal3 + 1);
-        *bPtr1 = *bPtr1 | 0x10;
-        cVal4 = (char)uVal3 + ' ';
+        bytePtr1 = (uint8_t *)((int32_t)&globalData_00c32320 + uintValue3 + 1);
+        *bytePtr1 = *bytePtr1 | 0x10;
+        charValue4 = (char)uintValue3 + ' ';
 label_004aa533:
-        (&globalData_00c32220)[uVal3] = cVal4;
+        (&globalData_00c32220)[uintValue3] = charValue4;
       }
-      uVal3 = uVal3 + 1;
-    } while (uVal3 < 0x100);
+      uintValue3 = uintValue3 + 1;
+    } while (uintValue3 < 0x100);
   }
-  return;
+  return 0;
 }

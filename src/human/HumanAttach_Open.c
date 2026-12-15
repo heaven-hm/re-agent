@@ -17,24 +17,24 @@
 
 uint32_t HumanAttach_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
 
-  uVal1 = EditRigidObjAttachedToBone_GetType(0,0);
-  uVal1 = TaskType_New(string_HumanAttach_0053f4f0,0x140,uVal1);
-  globalData_005bdc48 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,HumanAttach_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),1,HumanAttach_Run);
-  uVal1 = Game_GetEvent9(HumanAttach_Detach);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),uVal1);
-  uVal1 = Game_GetEvent8(Task_FalseHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),uVal1);
-  uVal1 = Game_GetEvent13(Task_FalseHandler);
-  QTask_RemoveEventCallback(globalData_005bdc48,uVal1);
-  uVal1 = AIDetection_GetEvent0(HumanAttach_Detect);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),uVal1);
-  return;
+  type = EditRigidObjAttachedToBone_GetType(0,0);
+  type = TaskType_New(string_HumanAttach_0053f4f0,0x140,type);
+  globalData_005bdc48 = (uint16_t)type;
+  TaskType_SetHandler(type,0,HumanAttach_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),1,HumanAttach_Run);
+  type = Game_GetEvent9(HumanAttach_Detach);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),type);
+  type = Game_GetEvent8(Task_FalseHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),type);
+  type = Game_GetEvent13(Task_FalseHandler);
+  TaskType_SetHandler(globalData_005bdc48,type);
+  type = AIDetection_GetEvent0(HumanAttach_Detect);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),type);
+  return 0;
 }

@@ -17,7 +17,7 @@
 
 uint32_t SoldierFemale_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -25,37 +25,37 @@ uint32_t SoldierFemale_Open(void)
   uint16_t extraOutVar03;
   uint16_t extraOutVar04;
   uint16_t extraOutVar05;
-  uint8_t local_d50 [3320];
-  uint8_t local_58 [4];
-  uint8_t local_54 [84];
+  uint8_t localVar_d50 [3320];
+  uint8_t localVar_58 [4];
+  uint8_t localVar_54 [84];
 
-  uVal1 = Human_GetType(0,0);
-  uVal1 = TaskType_New(string_HumanSoldierFemale_0053e64c,0xd50,uVal1);
-  globalData_005bda88 = (uint16_t)uVal1;
-  TaskType_SetFlags(uVal1,1);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),0,SoldierFemale_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),1,Human_RunBase);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),2,Soldier_DeleteHandler);
-  uVal1 = Param_GetTableEvent(SoldierFemale_GetParams);
-  QTask_RemoveEventCallback(globalData_005bda88,uVal1);
-  uVal1 = Param_GetChangedEvent(SoldierFemale_Changed);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),uVal1);
-  uVal1 = Vehicle_GetControlEvent(SoldierFemale_InputHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),uVal1);
-  uVal1 = Game_GetEvent9(SoldierFemale_HitHandler);
-  QTask_RemoveEventCallback(globalData_005bda88,uVal1);
-  uVal1 = Game_GetEvent11(SoldierFemale_BlastHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),uVal1);
-  uVal1 = Human_GetPunchEvent(SoldierFemale_PunchHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),uVal1);
-  uVal1 = FlashBang_GetEvent(Task_Nothing);
-  QTask_RemoveEventCallback(globalData_005bda88,uVal1);
-  uVal1 = Human_GetParamTable(2);
-  globalData_005bda84 = ParamTable_Extend(uVal1);
-  uVal1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_005bda84,local_d50,local_58,uVal1);
-  uVal1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_005bda84,local_d50,local_54,uVal1);
+  type = Human_GetType(0,0);
+  type = TaskType_New(string_HumanSoldierFemale_0053e64c,0xd50,type);
+  globalData_005bda88 = (uint16_t)type;
+  TaskType_SetFlags(type,1);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),0,SoldierFemale_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),1,Human_RunBase);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),2,Soldier_DeleteHandler);
+  type = Param_GetTableEvent(SoldierFemale_GetParams);
+  TaskType_SetHandler(globalData_005bda88,type);
+  type = Param_GetChangedEvent(SoldierFemale_Changed);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),type);
+  type = Vehicle_GetControlEvent(SoldierFemale_InputHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),type);
+  type = Game_GetEvent9(SoldierFemale_HitHandler);
+  TaskType_SetHandler(globalData_005bda88,type);
+  type = Game_GetEvent11(SoldierFemale_BlastHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),type);
+  type = Human_GetPunchEvent(SoldierFemale_PunchHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_005bda88) & 0xFFFFULL))),type);
+  type = FlashBang_GetEvent(Task_Nothing);
+  TaskType_SetHandler(globalData_005bda88,type);
+  type = Human_GetParamTable(2);
+  globalData_005bda84 = ParamTable_Extend(type);
+  type = Param_Int32(7,0);
+  ParamTable_Add(globalData_005bda84,localVar_d50,localVar_58,type);
+  type = Param_Int32(7,0);
+  ParamTable_Add(globalData_005bda84,localVar_d50,localVar_54,type);
   _globalData_005bda90 = 0;
-  return;
+  return 0;
 }

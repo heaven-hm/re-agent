@@ -23,5 +23,5 @@ uint32_t StatusScreen_Close(void)
   globalData_00540b5c = 0xff;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))));
   Alias_Remove(string_STATUSSCREEN_00540d04);
-  return;
+  return 0;
 }

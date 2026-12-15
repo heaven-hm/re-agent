@@ -17,42 +17,42 @@
 
 uint32_t SplinePathNode_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
-  uint8_t local_c8 [32];
-  uint8_t local_a8 [24];
-  uint8_t local_90 [64];
-  uint8_t local_50 [24];
-  uint8_t local_38 [4];
-  uint8_t local_34 [48];
-  uint8_t local_4 [4];
+  uint8_t localVar_c8 [32];
+  uint8_t localVar_a8 [24];
+  uint8_t localVar_90 [64];
+  uint8_t localVar_50 [24];
+  uint8_t localVar_38 [4];
+  uint8_t localVar_34 [48];
+  uint8_t localVar_4 [4];
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_SplinePathNodeQTask_0054ed54,200,uVal1);
-  globalData_0054ed4c = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,SplinePathNode_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),2,SplinePathNode_Delete);
-  uVal1 = Param_GetChangedEvent(SplinePathNode_ParamsChanged);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),uVal1);
-  uVal1 = Param_GetTableEvent(SplinePathNode_GetParamTable);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),uVal1);
-  QTask_RemoveEventCallback
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_SplinePathNodeQTask_0054ed54,200,rootType);
+  globalData_0054ed4c = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,SplinePathNode_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),2,SplinePathNode_Delete);
+  rootType = Param_GetChangedEvent(SplinePathNode_ParamsChanged);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),rootType);
+  rootType = Param_GetTableEvent(SplinePathNode_GetParamTable);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),rootType);
+  TaskType_SetHandler
             (((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),7,SplinePathNode_GetInfo);
   globalData_00a8374c = ParamTable_New(6);
-  uVal1 = Param_ObjectPos(7,0);
-  ParamTable_Add(globalData_00a8374c,local_c8,local_a8,uVal1);
-  uVal1 = Param_Real32x9(7,0);
-  ParamTable_Add(globalData_00a8374c,local_c8,local_90,uVal1);
-  uVal1 = Param_Real32(7,0);
-  ParamTable_Add(globalData_00a8374c,local_c8,local_38,uVal1);
-  uVal1 = Param_Real32(7,0);
-  ParamTable_Add(globalData_00a8374c,local_c8,local_34,uVal1);
-  uVal1 = Param_ObjectPos(7,0);
-  ParamTable_Add(globalData_00a8374c,local_c8,local_50,uVal1);
-  uVal1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_00a8374c,local_c8,local_4,uVal1);
-  return;
+  rootType = Param_ObjectPos(7,0);
+  ParamTable_Add(globalData_00a8374c,localVar_c8,localVar_a8,rootType);
+  rootType = Param_Real32x9(7,0);
+  ParamTable_Add(globalData_00a8374c,localVar_c8,localVar_90,rootType);
+  rootType = Param_Real32(7,0);
+  ParamTable_Add(globalData_00a8374c,localVar_c8,localVar_38,rootType);
+  rootType = Param_Real32(7,0);
+  ParamTable_Add(globalData_00a8374c,localVar_c8,localVar_34,rootType);
+  rootType = Param_ObjectPos(7,0);
+  ParamTable_Add(globalData_00a8374c,localVar_c8,localVar_50,rootType);
+  rootType = Param_Bool8(7,0);
+  ParamTable_Add(globalData_00a8374c,localVar_c8,localVar_4,rootType);
+  return 0;
 }

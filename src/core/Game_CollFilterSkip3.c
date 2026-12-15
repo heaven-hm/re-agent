@@ -3,7 +3,7 @@
  *
  * Name      : Game_CollFilterSkip3
  * Module    : core
- * Signature : uint32_t Game_CollFilterSkip3(int32_t arg1, uint8_t *arg2)
+ * Signature : uint32_t Game_CollFilterSkip3(int32_t item, uint8_t * context)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "core.h"
 
-uint32_t Game_CollFilterSkip3(int32_t arg1, uint8_t *arg2)
+uint32_t Game_CollFilterSkip3(int32_t item, uint8_t * context)
 {
-  if (((arg1 == *(int32_t *)(arg2 + 4)) || (arg1 == *(int32_t *)(arg2 + 8))) ||
-     (arg1 == *(int32_t *)(arg2 + 0xc))) {
-    *arg2 = 0;
-    return;
+  if (((item == *((int32_t *)igi_ptr((uintptr_t)((context + 4))))) || (item == *((int32_t *)igi_ptr((uintptr_t)((context + 8)))))) ||
+     (item == *((int32_t *)igi_ptr((uintptr_t)((context + 0xc)))))) {
+    *context = 0;
+    return 0;
   }
-  *arg2 = 1;
-  return;
+  *context = 1;
+  return 0;
 }

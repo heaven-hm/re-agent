@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Changed
  * Module    : menu
- * Signature : uint32_t SlideBar_Changed(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,152 +15,152 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_Changed(int32_t arg1, uint32_t arg2)
+uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  char cVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  uint32_t uVal8;
-  uint32_t uVal9;
-  char * cPtr10;
-  int32_t iVal11;
-  char * cPtr12;
-  long double fVal13;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  char expr;
+  uint32_t sprite;
+  int32_t intValue7;
+  uint32_t changedEvent;
+  uint32_t type;
+  char * charPtr10;
+  int32_t intValue11;
+  char * charPtr12;
+  long double floatValue13;
   char acStack_40 [64];
 
-  iVal4 = arg1;
-  iVal2 = *(int32_t *)(arg1 + 0x9c);
-  iVal3 = *(int32_t *)(arg1 + 0x98);
-  VarString_Bind(arg1 + 0xb8,arg1);
-  VarString_Bind(arg1 + 0x108,arg1);
-  VarString_Bind(arg1 + 0x158,arg1);
-  iVal11 = arg1 + 0x1a8;
-  VarString_Bind(iVal11,arg1);
-  VarString_Bind(arg1 + 0x1f8,arg1);
-  cVal5 = VarString_HasExpr(iVal11);
-  if (cVal5 == '\0') {
-    *(uint32_t *)(arg1 + 0xa8) = 0x3d4ccccd;
+  intValue4 = slideBar;
+  intValue2 = *(int32_t *)(slideBar + 0x9c);
+  intValue3 = *(int32_t *)(slideBar + 0x98);
+  VarString_Bind(slideBar + 0xb8,slideBar);
+  VarString_Bind(slideBar + 0x108,slideBar);
+  VarString_Bind(slideBar + 0x158,slideBar);
+  intValue11 = slideBar + 0x1a8;
+  VarString_Bind(intValue11,slideBar);
+  VarString_Bind(slideBar + 0x1f8,slideBar);
+  expr = VarString_HasExpr(intValue11);
+  if (expr == '\0') {
+    *(uint32_t *)(slideBar + 0xa8) = 0x3d4ccccd;
   }
   else {
-    fVal13 = (long double)VarString_EvalReal(iVal11,arg1);
-    *(float *)(arg1 + 0xa8) = (float)fVal13;
+    floatValue13 = (long double)VarString_EvalReal(intValue11,slideBar);
+    *(float *)(slideBar + 0xa8) = (float)floatValue13;
   }
-  if (*(int32_t *)(arg1 + 0x44) != 0) {
-    iVal11 = arg1 + 0x54;
-    Game_DataSymbolLoad(acStack_40,string_s_1_spr_0053b6ac,iVal11);
-    uVal8 = 0xffffffff;
-    cPtr10 = acStack_40;
+  if (*(int32_t *)(slideBar + 0x44) != 0) {
+    intValue11 = slideBar + 0x54;
+    Game_DataSymbolLoad(acStack_40,string_s_1_spr_0053b6ac,intValue11);
+    changedEvent = 0xffffffff;
+    charPtr10 = acStack_40;
     do {
-      cPtr12 = cPtr10;
-      if (uVal8 == 0) break;
-      uVal8 = uVal8 - 1;
-      cPtr12 = cPtr10 + 1;
-      cVal5 = *cPtr10;
-      cPtr10 = cPtr12;
-    } while (cVal5 != '\0');
-    uVal8 = ~uVal8;
-    cPtr10 = cPtr12 + -uVal8;
-    cPtr12 = (char *)(*(int32_t *)(arg1 + 0x98) + 0x54);
-    for (uVal9 = uVal8 >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
-      *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
-      cPtr10 = cPtr10 + 4;
-      cPtr12 = cPtr12 + 4;
+      charPtr12 = charPtr10;
+      if (changedEvent == 0) break;
+      changedEvent = changedEvent - 1;
+      charPtr12 = charPtr10 + 1;
+      expr = *charPtr10;
+      charPtr10 = charPtr12;
+    } while (expr != '\0');
+    changedEvent = ~changedEvent;
+    charPtr10 = charPtr12 + -changedEvent;
+    charPtr12 = (char *)(*(int32_t *)(slideBar + 0x98) + 0x54);
+    for (type = changedEvent >> 2; type != 0; type = type - 1) {
+      *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;
+      charPtr10 = charPtr10 + 4;
+      charPtr12 = charPtr12 + 4;
     }
-    for (uVal8 = uVal8 & 3; uVal8 != 0; uVal8 = uVal8 - 1) {
-      *cPtr12 = *cPtr10;
-      cPtr10 = cPtr10 + 1;
-      cPtr12 = cPtr12 + 1;
+    for (changedEvent = changedEvent & 3; changedEvent != 0; changedEvent = changedEvent - 1) {
+      *charPtr12 = *charPtr10;
+      charPtr10 = charPtr10 + 1;
+      charPtr12 = charPtr12 + 1;
     }
-    Game_DataSymbolLoad(acStack_40,string_s_2_spr_0053b6a0,iVal11);
-    uVal8 = 0xffffffff;
-    cPtr10 = acStack_40;
+    Game_DataSymbolLoad(acStack_40,string_s_2_spr_0053b6a0,intValue11);
+    changedEvent = 0xffffffff;
+    charPtr10 = acStack_40;
     do {
-      cPtr12 = cPtr10;
-      if (uVal8 == 0) break;
-      uVal8 = uVal8 - 1;
-      cPtr12 = cPtr10 + 1;
-      cVal5 = *cPtr10;
-      cPtr10 = cPtr12;
-    } while (cVal5 != '\0');
-    uVal8 = ~uVal8;
-    cPtr10 = cPtr12 + -uVal8;
-    cPtr12 = (char *)(*(int32_t *)(arg1 + 0x9c) + 0x54);
-    for (uVal9 = uVal8 >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
-      *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
-      cPtr10 = cPtr10 + 4;
-      cPtr12 = cPtr12 + 4;
+      charPtr12 = charPtr10;
+      if (changedEvent == 0) break;
+      changedEvent = changedEvent - 1;
+      charPtr12 = charPtr10 + 1;
+      expr = *charPtr10;
+      charPtr10 = charPtr12;
+    } while (expr != '\0');
+    changedEvent = ~changedEvent;
+    charPtr10 = charPtr12 + -changedEvent;
+    charPtr12 = (char *)(*(int32_t *)(slideBar + 0x9c) + 0x54);
+    for (type = changedEvent >> 2; type != 0; type = type - 1) {
+      *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;
+      charPtr10 = charPtr10 + 4;
+      charPtr12 = charPtr12 + 4;
     }
-    for (uVal8 = uVal8 & 3; uVal8 != 0; uVal8 = uVal8 - 1) {
-      *cPtr12 = *cPtr10;
-      cPtr10 = cPtr10 + 1;
-      cPtr12 = cPtr12 + 1;
+    for (changedEvent = changedEvent & 3; changedEvent != 0; changedEvent = changedEvent - 1) {
+      *charPtr12 = *charPtr10;
+      charPtr10 = charPtr10 + 1;
+      charPtr12 = charPtr12 + 1;
     }
-    Game_DataSymbolLoad(acStack_40,string_s_3_spr_0053b6cc,iVal11);
-    uVal6 = MenuManager_FindSprite(*(uint32_t *)(arg1 + 0x44),acStack_40);
-    *(uint32_t *)(arg1 + 0x94) = uVal6;
+    Game_DataSymbolLoad(acStack_40,string_s_3_spr_0053b6cc,intValue11);
+    sprite = MenuManager_FindSprite(*(uint32_t *)(slideBar + 0x44),acStack_40);
+    *(uint32_t *)(slideBar + 0x94) = sprite;
   }
-  iVal11 = *(int32_t *)(arg1 + 0x98);
-  uVal8 = Param_GetChangedEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal11 + 0x1c)])
-            (iVal11,arg2);
-  iVal11 = *(int32_t *)(arg1 + 0x9c);
-  uVal8 = Param_GetChangedEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal11 + 0x1c)])
-            (iVal11,arg2);
-  cPtr10 = (char *)(arg1 + 0xb4);
-  ptrVal1 = (int32_t *)(arg1 + 0xac);
-  iVal11 = 4;
-  arg1 = 4;
-  if (*cPtr10 == '\0') {
-    arg1 = *ptrVal1 + *(int32_t *)(iVal2 + 0x2c) + 6 + *(int32_t *)(iVal3 + 0x2c);
-    if (*(int32_t *)(iVal4 + 0x94) != 0) {
-      iVal11 = *(int32_t *)(iVal3 + 0x28);
-      if (*(int32_t *)(iVal3 + 0x28) <= *(int32_t *)(iVal2 + 0x28)) {
-        iVal11 = *(int32_t *)(iVal2 + 0x28);
+  intValue11 = *(int32_t *)(slideBar + 0x98);
+  changedEvent = Param_GetChangedEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue11 + 0x1c)])
+            (intValue11,arg);
+  intValue11 = *(int32_t *)(slideBar + 0x9c);
+  changedEvent = Param_GetChangedEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue11 + 0x1c)])
+            (intValue11,arg);
+  charPtr10 = (char *)(slideBar + 0xb4);
+  ptrVal1 = (int32_t *)(slideBar + 0xac);
+  intValue11 = 4;
+  slideBar = 4;
+  if (*charPtr10 == '\0') {
+    slideBar = *ptrVal1 + *(int32_t *)(intValue2 + 0x2c) + 6 + *(int32_t *)(intValue3 + 0x2c);
+    if (*(int32_t *)(intValue4 + 0x94) != 0) {
+      intValue11 = *(int32_t *)(intValue3 + 0x28);
+      if (*(int32_t *)(intValue3 + 0x28) <= *(int32_t *)(intValue2 + 0x28)) {
+        intValue11 = *(int32_t *)(intValue2 + 0x28);
       }
-      iVal7 = Sprite_Width(*(int32_t *)(iVal4 + 0x94));
-      if (iVal7 < iVal11) {
-        iVal11 = *(int32_t *)(iVal2 + 0x28);
-        if (iVal11 < *(int32_t *)(iVal3 + 0x28)) {
-          iVal11 = *(int32_t *)(iVal3 + 0x28);
+      intValue7 = Sprite_Width(*(int32_t *)(intValue4 + 0x94));
+      if (intValue7 < intValue11) {
+        intValue11 = *(int32_t *)(intValue2 + 0x28);
+        if (intValue11 < *(int32_t *)(intValue3 + 0x28)) {
+          intValue11 = *(int32_t *)(intValue3 + 0x28);
         }
       }
       else {
-        iVal11 = Sprite_Width(*(uint32_t *)(iVal4 + 0x94));
+        intValue11 = Sprite_Width(*(uint32_t *)(intValue4 + 0x94));
       }
-      iVal11 = iVal11 + 4;
+      intValue11 = intValue11 + 4;
     }
   }
   else {
-    iVal11 = *ptrVal1 + *(int32_t *)(iVal2 + 0x28) + 6 + *(int32_t *)(iVal3 + 0x28);
-    if (*(int32_t *)(iVal4 + 0x94) != 0) {
-      arg1 = *(int32_t *)(iVal3 + 0x2c);
-      if (*(int32_t *)(iVal3 + 0x2c) <= *(int32_t *)(iVal2 + 0x2c)) {
-        arg1 = *(int32_t *)(iVal2 + 0x2c);
+    intValue11 = *ptrVal1 + *(int32_t *)(intValue2 + 0x28) + 6 + *(int32_t *)(intValue3 + 0x28);
+    if (*(int32_t *)(intValue4 + 0x94) != 0) {
+      slideBar = *(int32_t *)(intValue3 + 0x2c);
+      if (*(int32_t *)(intValue3 + 0x2c) <= *(int32_t *)(intValue2 + 0x2c)) {
+        slideBar = *(int32_t *)(intValue2 + 0x2c);
       }
-      iVal7 = Sprite_Height(*(int32_t *)(iVal4 + 0x94));
-      if (iVal7 < arg1) {
-        if (*(int32_t *)(iVal2 + 0x2c) < *(int32_t *)(iVal3 + 0x2c)) {
-          arg1 = *(int32_t *)(iVal3 + 0x2c) + 4;
+      intValue7 = Sprite_Height(*(int32_t *)(intValue4 + 0x94));
+      if (intValue7 < slideBar) {
+        if (*(int32_t *)(intValue2 + 0x2c) < *(int32_t *)(intValue3 + 0x2c)) {
+          slideBar = *(int32_t *)(intValue3 + 0x2c) + 4;
         }
         else {
-          arg1 = *(int32_t *)(iVal2 + 0x2c) + 4;
+          slideBar = *(int32_t *)(intValue2 + 0x2c) + 4;
         }
       }
       else {
-        arg1 = Sprite_Height(*(uint32_t *)(iVal4 + 0x94));
-        arg1 = arg1 + 4;
+        slideBar = Sprite_Height(*(uint32_t *)(intValue4 + 0x94));
+        slideBar = slideBar + 4;
       }
     }
   }
-  *(int32_t *)(iVal4 + 0x28) = iVal11;
-  *(int32_t *)(iVal4 + 0x2c) = arg1;
-  uVal8 = Param_GetChangedEvent();
-  uVal9 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uVal9 & 0xffff)])(iVal4,arg2);
-  return;
+  *(int32_t *)(intValue4 + 0x28) = intValue11;
+  *(int32_t *)(intValue4 + 0x2c) = slideBar;
+  changedEvent = Param_GetChangedEvent();
+  type = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(intValue4,arg);
+  return 0;
 }

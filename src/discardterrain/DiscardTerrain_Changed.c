@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Changed
  * Module    : discardterrain
- * Signature : uint32_t DiscardTerrain_Changed(int32_t arg1, char *arg2)
+ * Signature : uint32_t DiscardTerrain_Changed(int32_t deltaTime, char * arg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,107 +15,107 @@
  */
 #include "discardterrain.h"
 
-uint32_t DiscardTerrain_Changed(int32_t arg1, char *arg2)
+uint32_t DiscardTerrain_Changed(int32_t deltaTime, char * arg)
 {
-  double * dPtr1;
-  double dVal2;
-  int32_t iVal3;
+  double * doublePtr1;
+  double doubleValue2;
+  int32_t intValue3;
   int32_t * ptrVal4;
-  double dVal5;
-  double dVal6;
-  double dVal7;
-  float fVal8;
-  int32_t iVal9;
-  uint32_t uVal10;
-  int32_t iVal11;
-  int32_t iVal12;
-  uint32_t * uPtr13;
-  uint32_t uVal14;
-  uint32_t uVal15;
-  double * dPtr16;
-  uint32_t * uPtr17;
-  double * dPtr18;
-  double * dPtr19;
-  uint32_t stackU_10;
+  double doubleValue5;
+  double doubleValue6;
+  double doubleValue7;
+  float floatValue8;
+  int32_t intValue9;
+  uint32_t changedEvent;
+  int32_t intValue11;
+  int32_t intValue12;
+  uint32_t * uintPtr13;
+  uint32_t uintValue14;
+  uint32_t uintValue15;
+  double * doublePtr16;
+  uint32_t * uintPtr17;
+  double * doublePtr18;
+  double * doublePtr19;
+  uint32_t stackUint_10;
 
-  iVal3 = *(int32_t *)(arg1 + 0x68);
-  dPtr1 = (double *)(arg1 + 0x138);
-  iVal11 = 0x40000000 >> ((uint8_t)*(uint32_t *)(arg1 + 0x150) & 0x1f);
-  uPtr13 = (uint32_t *)(arg1 + 0xf0);
-  dPtr18 = dPtr1;
-  for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-    *(uint32_t *)dPtr18 = *uPtr13;
-    uPtr13 = uPtr13 + 1;
-    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+  intValue3 = *(int32_t *)(deltaTime + 0x68);
+  doublePtr1 = (double *)(deltaTime + 0x138);
+  intValue11 = 0x40000000 >> ((uint8_t)*(uint32_t *)(deltaTime + 0x150) & 0x1f);
+  uintPtr13 = (uint32_t *)(deltaTime + 0xf0);
+  doublePtr18 = doublePtr1;
+  for (intValue9 = 6; intValue9 != 0; intValue9 = intValue9 + -1) {
+    *(uint32_t *)doublePtr18 = *uintPtr13;
+    uintPtr13 = uintPtr13 + 1;
+    doublePtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr18 + 4));
   }
-  *dPtr1 = (double)*(int32_t *)(iVal3 + 0xde0) + *dPtr1;
-  iVal12 = iVal11 * 2;
-  uVal10 = iVal11 * -2;
-  *(double *)(arg1 + 0x140) = (double)*(int32_t *)(iVal3 + 0xde4) + *(double *)(arg1 + 0x140);
-  dPtr18 = (double *)(arg1 + 0x108);
-  *(double *)(arg1 + 0x148) = (double)*(int32_t *)(iVal3 + 0xde8) + *(double *)(arg1 + 0x148);
-  stackU_10 = (uint32_t)(int64_t)ROUND(*dPtr1);
-  uVal14 = stackU_10 & uVal10;
-  *dPtr18 = (double)(int32_t)uVal14;
-  stackU_10 = (uint32_t)(int64_t)ROUND(*(double *)(arg1 + 0x140));
-  uVal15 = stackU_10 & uVal10;
-  *(double *)(arg1 + 0x110) = (double)(int32_t)uVal15;
-  stackU_10 = (uint32_t)(int64_t)ROUND(*(double *)(arg1 + 0x148));
-  *(double *)(arg1 + 0x118) = (double)(int32_t)(stackU_10 & uVal10);
-  dVal5 = (double)iVal12;
-  dPtr16 = dPtr18;
-  dPtr19 = dPtr1;
-  for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-    *(uint32_t *)dPtr19 = *(uint32_t *)dPtr16;
-    dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
-    dPtr19 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr19 + 4));
+  *doublePtr1 = (double)*(int32_t *)(intValue3 + 0xde0) + *doublePtr1;
+  intValue12 = intValue11 * 2;
+  changedEvent = intValue11 * -2;
+  *(double *)(deltaTime + 0x140) = (double)*(int32_t *)(intValue3 + 0xde4) + *(double *)(deltaTime + 0x140);
+  doublePtr18 = (double *)(deltaTime + 0x108);
+  *(double *)(deltaTime + 0x148) = (double)*(int32_t *)(intValue3 + 0xde8) + *(double *)(deltaTime + 0x148);
+  stackUint_10 = (uint32_t)(int64_t)ROUND(*doublePtr1);
+  uintValue14 = stackUint_10 & changedEvent;
+  *doublePtr18 = (double)(int32_t)uintValue14;
+  stackUint_10 = (uint32_t)(int64_t)ROUND(*(double *)(deltaTime + 0x140));
+  uintValue15 = stackUint_10 & changedEvent;
+  *(double *)(deltaTime + 0x110) = (double)(int32_t)uintValue15;
+  stackUint_10 = (uint32_t)(int64_t)ROUND(*(double *)(deltaTime + 0x148));
+  *(double *)(deltaTime + 0x118) = (double)(int32_t)(stackUint_10 & changedEvent);
+  doubleValue5 = (double)intValue12;
+  doublePtr16 = doublePtr18;
+  doublePtr19 = doublePtr1;
+  for (intValue9 = 6; intValue9 != 0; intValue9 = intValue9 + -1) {
+    *(uint32_t *)doublePtr19 = *(uint32_t *)doublePtr16;
+    doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
+    doublePtr19 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr19 + 4));
   }
-  *(double *)(arg1 + 0x120) = (double)(int32_t)uVal14 + dVal5;
-  *(double *)(arg1 + 0x128) = (double)(int32_t)uVal15 + dVal5;
-  *(double *)(arg1 + 0x130) = (double)(int32_t)(stackU_10 & uVal10) + dVal5;
-  dVal5 = dVal5 * 0.5;
-  dVal2 = *dPtr1;
-  *dPtr1 = dVal5 + dVal2;
-  dVal7 = dVal5 + *(double *)(arg1 + 0x140);
-  *(double *)(arg1 + 0x140) = dVal7;
-  dVal6 = dVal5 + *(double *)(arg1 + 0x148);
-  *(double *)(arg1 + 0x148) = dVal6;
-  *dPtr1 = (dVal5 + dVal2) - (double)*(int32_t *)(iVal3 + 0xde0);
-  *(double *)(arg1 + 0x140) = dVal7 - (double)*(int32_t *)(iVal3 + 0xde4);
-  dPtr16 = (double *)(arg1 + 0x120);
-  *(double *)(arg1 + 0x148) = dVal6 - (double)*(int32_t *)(iVal3 + 0xde8);
-  *dPtr18 = *dPtr18 - (double)*(int32_t *)(iVal3 + 0xde0);
-  *(double *)(arg1 + 0x110) = *(double *)(arg1 + 0x110) - (double)*(int32_t *)(iVal3 + 0xde4);
-  *(double *)(arg1 + 0x118) = *(double *)(arg1 + 0x118) - (double)*(int32_t *)(iVal3 + 0xde8);
-  *dPtr16 = *dPtr16 - (double)*(int32_t *)(iVal3 + 0xde0);
-  *(double *)(arg1 + 0x128) = *(double *)(arg1 + 0x128) - (double)*(int32_t *)(iVal3 + 0xde4);
-  *(double *)(arg1 + 0x130) = *(double *)(arg1 + 0x130) - (double)*(int32_t *)(iVal3 + 0xde8);
-  fVal8 = (float)iVal12 * 0.00011625745;
-  *(float *)(arg1 + 0x98) = fVal8;
-  *(float *)(arg1 + 0x9c) = fVal8;
-  *(float *)(arg1 + 0xa0) = fVal8;
-  DynCube_MoveBox(iVal3,arg1,dPtr1,dPtr18,dPtr16);
-  if ((((arg2 == (char *)0x0) || (*arg2 == '\0')) &&
-      (uPtr17 = *(uint32_t **)(arg1 + 8), *uPtr17 != 0)) && (uPtr17 != (uint32_t *)0x0)) {
+  *(double *)(deltaTime + 0x120) = (double)(int32_t)uintValue14 + doubleValue5;
+  *(double *)(deltaTime + 0x128) = (double)(int32_t)uintValue15 + doubleValue5;
+  *(double *)(deltaTime + 0x130) = (double)(int32_t)(stackUint_10 & changedEvent) + doubleValue5;
+  doubleValue5 = doubleValue5 * 0.5;
+  doubleValue2 = *doublePtr1;
+  *doublePtr1 = doubleValue5 + doubleValue2;
+  doubleValue7 = doubleValue5 + *(double *)(deltaTime + 0x140);
+  *(double *)(deltaTime + 0x140) = doubleValue7;
+  doubleValue6 = doubleValue5 + *(double *)(deltaTime + 0x148);
+  *(double *)(deltaTime + 0x148) = doubleValue6;
+  *doublePtr1 = (doubleValue5 + doubleValue2) - (double)*(int32_t *)(intValue3 + 0xde0);
+  *(double *)(deltaTime + 0x140) = doubleValue7 - (double)*(int32_t *)(intValue3 + 0xde4);
+  doublePtr16 = (double *)(deltaTime + 0x120);
+  *(double *)(deltaTime + 0x148) = doubleValue6 - (double)*(int32_t *)(intValue3 + 0xde8);
+  *doublePtr18 = *doublePtr18 - (double)*(int32_t *)(intValue3 + 0xde0);
+  *(double *)(deltaTime + 0x110) = *(double *)(deltaTime + 0x110) - (double)*(int32_t *)(intValue3 + 0xde4);
+  *(double *)(deltaTime + 0x118) = *(double *)(deltaTime + 0x118) - (double)*(int32_t *)(intValue3 + 0xde8);
+  *doublePtr16 = *doublePtr16 - (double)*(int32_t *)(intValue3 + 0xde0);
+  *(double *)(deltaTime + 0x128) = *(double *)(deltaTime + 0x128) - (double)*(int32_t *)(intValue3 + 0xde4);
+  *(double *)(deltaTime + 0x130) = *(double *)(deltaTime + 0x130) - (double)*(int32_t *)(intValue3 + 0xde8);
+  floatValue8 = (float)intValue12 * 0.00011625745;
+  *(float *)(deltaTime + 0x98) = floatValue8;
+  *(float *)(deltaTime + 0x9c) = floatValue8;
+  *(float *)(deltaTime + 0xa0) = floatValue8;
+  DynCube_MoveBox(intValue3,deltaTime,doublePtr1,doublePtr18,doublePtr16);
+  if ((((arg == (char *)0x0) || (*arg == '\0')) &&
+      (uintPtr17 = *(uint32_t **)(deltaTime + 8), *uintPtr17 != 0)) && (uintPtr17 != (uint32_t *)0x0)) {
     do {
-      ptrVal4 = (int32_t *)*uPtr17;
+      ptrVal4 = (int32_t *)*uintPtr17;
       if (ptrVal4 == (int32_t *)0x0) {
-        uVal10 = 0;
+        changedEvent = 0;
       }
       else {
-        uVal10 = -(uint32_t)(*ptrVal4 != 0) & (uint32_t)ptrVal4;
+        changedEvent = -(uint32_t)(*ptrVal4 != 0) & (uint32_t)ptrVal4;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal10;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = changedEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal10 = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal10 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr17[7]] != (CodePointer *)0x0
+      changedEvent = Param_GetChangedEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr17[7]] != (CodePointer *)0x0
          ) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal10 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr17[7]])
-                  (uPtr17,arg2);
+        (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr17[7]])
+                  (uintPtr17,arg);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr17 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr17 != (uint32_t *)0x0);
+      uintPtr17 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr17 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

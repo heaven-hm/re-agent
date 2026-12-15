@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5AF7
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A5AF7(UINT arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Unresolved_004A5AF7(UINT param1, int32_t param2, int32_t param3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A5AF7(UINT arg1, int32_t arg2, int32_t arg3)
+uint32_t Unresolved_004A5AF7(UINT param1, int32_t param2, int32_t param3)
 {
   HANDLE hProcess;
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
   UINT uExitCode;
 
   if (globalData_009360ac == 1) {
-    uExitCode = arg1;
+    uExitCode = param1;
     hProcess = GetCurrentProcess();
     TerminateProcess(hProcess,uExitCode);
   }
   _globalData_009360a8 = 1;
-  globalData_009360a4 = (uint8_t)arg3;
-  if (arg2 == 0) {
+  globalData_009360a4 = (uint8_t)param3;
+  if (param2 == 0) {
     if ((globalData_00c32550 != (uint32_t *)0x0) &&
-       (uPtr1 = (uint32_t *)(globalData_00c3254c - 4), globalData_00c32550 <= uPtr1)) {
+       (uintPtr1 = (uint32_t *)(globalData_00c3254c - 4), globalData_00c32550 <= uintPtr1)) {
       do {
-        if ((CodePointer *)*uPtr1 != (CodePointer *)0x0) {
-          (*(CodePointer *)*uPtr1)();
+        if ((CodePointer *)*uintPtr1 != (CodePointer *)0x0) {
+          (*(CodePointer *)*uintPtr1)();
         }
-        uPtr1 = uPtr1 + -1;
-      } while (globalData_00c32550 <= uPtr1);
+        uintPtr1 = uintPtr1 + -1;
+      } while (globalData_00c32550 <= uintPtr1);
     }
     Unresolved_004A5B90(&globalData_00536018,&globalData_00536020);
   }
   Unresolved_004A5B90(&globalData_00536024,&globalData_00536028);
-  if (arg3 == 0) {
+  if (param3 == 0) {
     globalData_009360ac = 1;
                     // WARNING: Subroutine does not return
-    ExitProcess(arg1);
+    ExitProcess(param1);
   }
-  return;
+  return 0;
 }

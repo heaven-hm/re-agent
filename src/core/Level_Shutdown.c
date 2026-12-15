@@ -17,26 +17,26 @@
 
 uint32_t Level_Shutdown(void)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
   uint16_t extraOutVar03;
   int32_t * ptrVal3;
-  uint32_t * uPtr4;
+  uint32_t * uintPtr4;
 
-  uPtr4 = &globalData_00a70ca8;
+  uintPtr4 = &globalData_00a70ca8;
   do {
-    uPtr1 = (uint32_t *)*uPtr4;
-    for (uPtr2 = *(uint32_t **)*uPtr4; uPtr2 != (uint32_t *)0x0;
-        uPtr2 = (uint32_t *)*uPtr2) {
-      TaskNote_Free(uPtr1);
-      uPtr1 = uPtr2;
+    uintPtr1 = (uint32_t *)*uintPtr4;
+    for (uintPtr2 = *(uint32_t **)*uintPtr4; uintPtr2 != (uint32_t *)0x0;
+        uintPtr2 = (uint32_t *)*uintPtr2) {
+      TaskNote_Free(uintPtr1);
+      uintPtr1 = uintPtr2;
     }
-    uPtr4 = uPtr4 + 3;
-  } while ((int32_t)uPtr4 < 0xa7186c);
+    uintPtr4 = uintPtr4 + 3;
+  } while ((int32_t)uintPtr4 < 0xa7186c);
   ParamType_Free(globalData_00a70c70);
   ParamType_Free(globalData_00a70c8c);
   ParamType_Free(globalData_00a75898);
@@ -86,5 +86,5 @@ uint32_t Level_Shutdown(void)
     }
     ptrVal3 = ptrVal3 + 1;
   } while ((int32_t)ptrVal3 < 0xa75890);
-  return;
+  return 0;
 }

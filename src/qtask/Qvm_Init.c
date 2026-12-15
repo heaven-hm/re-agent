@@ -17,24 +17,24 @@
 
 uint32_t Qvm_Init(void)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  iVal2 = 0;
+  intValue2 = 0;
   do {
-    iVal1 = 0;
+    intValue1 = 0;
     do {
-      Qvm_SetHandler(iVal1,iVal2,Qvm_OpNotImplemented);
-      iVal1 = iVal1 + 1;
-    } while (iVal1 < 0x31);
-    iVal2 = iVal2 + 1;
-  } while (iVal2 < 4);
-  iVal2 = 0;
+      Qvm_SetHandler(intValue1,intValue2,Qvm_OpNotImplemented);
+      intValue1 = intValue1 + 1;
+    } while (intValue1 < 0x31);
+    intValue2 = intValue2 + 1;
+  } while (intValue2 < 4);
+  intValue2 = 0;
   do {
-    Qvm_SetHandler(iVal2,0,Qvm_OpIllegal);
-    Qvm_SetHandler(iVal2,1,Qvm_OpName);
-    iVal2 = iVal2 + 1;
-  } while (iVal2 < 0x31);
+    Qvm_SetHandler(intValue2,0,Qvm_OpIllegal);
+    Qvm_SetHandler(intValue2,1,Qvm_OpName);
+    intValue2 = intValue2 + 1;
+  } while (intValue2 < 0x31);
   Qvm_SetHandler(0,0,Qvm_OpBrk);
   Qvm_SetHandler(1,0,Qvm_OpNop);
   Qvm_SetHandler(3,0,Qvm_OpPushB);
@@ -89,5 +89,5 @@ uint32_t Qvm_Init(void)
   _globalData_00a442fc = 0;
   _globalData_00a44308 = 0;
   _globalData_00a442f4 = 0;
-  return;
+  return 0;
 }

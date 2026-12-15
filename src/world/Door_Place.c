@@ -3,7 +3,7 @@
  *
  * Name      : Door_Place
  * Module    : world
- * Signature : uint32_t Door_Place(int32_t arg1)
+ * Signature : uint32_t Door_Place(int32_t data)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "world.h"
 
-uint32_t Door_Place(int32_t arg1)
+uint32_t Door_Place(int32_t data)
 {
-  float fVal1;
-  float fVal2;
-  uint32_t uVal3;
-  long double fVal4;
-  double local_18;
-  double local_10;
-  double local_8;
+  float floatValue1;
+  float floatValue2;
+  uint32_t world;
+  long double radius;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  fVal1 = *(float *)(arg1 + 0x108) * *(float *)(arg1 + 0x138) * 4096.0;
-  fVal2 = *(float *)(arg1 + 0x10c) * *(float *)(arg1 + 0x138) * 4096.0;
-  local_18 = (double)(*(float *)(arg1 + 0x110) * fVal1 + *(float *)(arg1 + 0x114) * fVal2) +
-             *(double *)(arg1 + 0xf0);
-  local_10 = (double)(*(float *)(arg1 + 0x11c) * fVal1 + *(float *)(arg1 + 0x120) * fVal2) +
-             *(double *)(arg1 + 0xf8);
-  local_8 = (double)(*(float *)(arg1 + 0x128) * fVal1 + *(float *)(arg1 + 300) * fVal2 +
-                    (float)*(double *)(arg1 + 0x100));
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  floatValue1 = *(float *)(data + 0x108) * *(float *)(data + 0x138) * 4096.0;
+  floatValue2 = *(float *)(data + 0x10c) * *(float *)(data + 0x138) * 4096.0;
+  localVar_18 = (double)(*(float *)(data + 0x110) * floatValue1 + *(float *)(data + 0x114) * floatValue2) +
+             *(double *)(data + 0xf0);
+  localVar_10 = (double)(*(float *)(data + 0x11c) * floatValue1 + *(float *)(data + 0x120) * floatValue2) +
+             *(double *)(data + 0xf8);
+  localVar_8 = (double)(*(float *)(data + 0x128) * floatValue1 + *(float *)(data + 300) * floatValue2 +
+                    (float)*(double *)(data + 0x100));
+  if (*(float *)(data + 0x9c) <= *(float *)(data + 0xa0)) {
+    floatValue1 = *(float *)(data + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(data + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(data + 0x98) <= floatValue1) {
+    if (*(float *)(data + 0x9c) <= *(float *)(data + 0xa0)) {
+      floatValue1 = *(float *)(data + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(data + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(data + 0x98);
   }
-  fVal4 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  uVal3 = Game_GetWorld(arg1,&local_18,(float)(fVal4 * (long double)fVal1));
-  DynCube_Move(uVal3);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(data + 0x6c));
+  world = Game_GetWorld(data,&localVar_18,(float)(radius * (long double)floatValue1));
+  DynCube_Move(world);
+  return 0;
 }

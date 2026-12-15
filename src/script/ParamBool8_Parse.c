@@ -3,7 +3,7 @@
  *
  * Name      : ParamBool8_Parse
  * Module    : script
- * Signature : uint32_t ParamBool8_Parse(uint8_t *arg1, int32_t *arg2)
+ * Signature : uint32_t ParamBool8_Parse(uint8_t * field, int32_t * count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-uint32_t ParamBool8_Parse(uint8_t *arg1, int32_t *arg2)
+uint32_t ParamBool8_Parse(uint8_t * field, int32_t * count)
 {
-  uint8_t uVal1;
+  uint8_t argInt;
 
-  ParamCursor_Need(arg2,1);
-  uVal1 = Script_GetArgInt(arg2[1],*arg2);
-  *arg1 = uVal1;
-  *arg2 = *arg2 + 1;
-  return;
+  ParamCursor_Need(count,1);
+  argInt = Script_GetArgInt(count[1],*count);
+  *field = argInt;
+  *count = *count + 1;
+  return 0;
 }

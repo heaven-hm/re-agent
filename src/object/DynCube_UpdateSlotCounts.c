@@ -3,9 +3,9 @@
  *
  * Name      : DynCube_UpdateSlotCounts
  * Module    : object
- * Signature : uint32_t DynCube_UpdateSlotCounts(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t DynCube_UpdateSlotCounts(int32_t task, int32_t tree)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,21 +15,21 @@
  */
 #include "object.h"
 
-uint32_t DynCube_UpdateSlotCounts(int32_t arg1, int32_t arg2)
+uint32_t DynCube_UpdateSlotCounts(int32_t task, int32_t tree)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  uint32_t root;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
-  if (*(int32_t *)(arg1 + 0x100 + arg2 * 4) != globalData_00536148) {
-    uPtr3 = (uint32_t *)(arg1 + 0x118 + arg2 * 0x1fc);
-    for (iVal2 = 0x7f; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr3 = 0;
-      uPtr3 = uPtr3 + 1;
+  if (*(int32_t *)(task + 0x100 + tree * 4) != globalData_00536148) {
+    uintPtr3 = (uint32_t *)(task + 0x118 + tree * 0x1fc);
+    for (intValue2 = 0x7f; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr3 = 0;
+      uintPtr3 = uintPtr3 + 1;
     }
-    uVal1 = DynCube_GetRoot(arg1,arg2);
-    DynCube_CountSlots(arg1,uVal1);
-    *(int32_t *)(arg1 + 0x100 + arg2 * 4) = globalData_00536148;
+    root = DynCube_GetRoot(task,tree);
+    DynCube_CountSlots(task,root);
+    *(int32_t *)(task + 0x100 + tree * 4) = globalData_00536148;
   }
-  return;
+  return 0;
 }

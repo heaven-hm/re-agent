@@ -3,9 +3,9 @@
  *
  * Name      : Game_DeleteTasksOfType
  * Module    : core
- * Signature : uint32_t Game_DeleteTasksOfType(int32_t arg1)
+ * Signature : uint32_t Game_DeleteTasksOfType(int32_t parent)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,33 +15,33 @@
  */
 #include "core.h"
 
-uint32_t Game_DeleteTasksOfType(int32_t arg1)
+uint32_t Game_DeleteTasksOfType(int32_t parent)
 {
   int32_t * ptrVal1;
-  uint32_t * uPtr2;
-  int16_t sVal3;
-  uint32_t * uPtr4;
+  uint32_t * uintPtr2;
+  int16_t type;
+  uint32_t * uintPtr4;
 
-  uPtr2 = *(uint32_t **)(arg1 + 8);
-  if (**(uint32_t **)(arg1 + 8) != 0) {
-    while (uPtr2 != (uint32_t *)0x0) {
-      ptrVal1 = (int32_t *)*uPtr2;
+  uintPtr2 = *(uint32_t **)(parent + 8);
+  if (**(uint32_t **)(parent + 8) != 0) {
+    while (uintPtr2 != (uint32_t *)0x0) {
+      ptrVal1 = (int32_t *)*uintPtr2;
       if (ptrVal1 == (int32_t *)0x0) {
-        uPtr4 = (uint32_t *)0x0;
+        uintPtr4 = (uint32_t *)0x0;
       }
       else {
-        uPtr4 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
+        uintPtr4 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
       }
-      sVal3 = TerrainLightMap_GetType();
-      if ((int16_t)uPtr2[7] == sVal3) {
-        QTask_FindType();
-        uPtr2 = uPtr4;
+      type = TerrainLightMap_GetType();
+      if ((int16_t)uintPtr2[7] == type) {
+        Task_Delete();
+        uintPtr2 = uintPtr4;
       }
       else {
-        ((uint32_t (*)())Game_DeleteTasksOfType)(uPtr2);
-        uPtr2 = uPtr4;
+        ((uint32_t (*)())Game_DeleteTasksOfType)(uintPtr2);
+        uintPtr2 = uintPtr4;
       }
     }
   }
-  return;
+  return 0;
 }

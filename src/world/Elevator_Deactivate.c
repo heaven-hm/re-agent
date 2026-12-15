@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Deactivate
  * Module    : world
- * Signature : uint32_t Elevator_Deactivate(int32_t arg1)
+ * Signature : uint32_t Elevator_Deactivate(int32_t entry)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "world.h"
 
-uint32_t Elevator_Deactivate(int32_t arg1)
+uint32_t Elevator_Deactivate(int32_t entry)
 {
-  int32_t iVal1;
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  int32_t intValue1;
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0x1c0) != '\0') {
-    Task_GetName(stackArr_c0,arg1);
-    *(uint8_t *)(arg1 + 0x1c0) = 0;
-    Game_DataSymbolLoad(stackArr_80,string_s_vFloor_0053c460,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_vLastFloor_0053c450,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    iVal1 = 0;
+  if (*(char *)(entry + 0x1c0) != '\0') {
+    Task_GetName(stackBytes_c0,entry);
+    *(uint8_t *)(entry + 0x1c0) = 0;
+    Game_DataSymbolLoad(stackBytes_80,string_s_vFloor_0053c460,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_vLastFloor_0053c450,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    intValue1 = 0;
     do {
-      Game_DataSymbolLoad(stackArr_80,string_s_isWantedFloor_d_0053c43c,stackArr_c0,iVal1);
-      Script_RemoveSymbol(stackArr_80);
-      iVal1 = iVal1 + 1;
-    } while (iVal1 < 10);
-    Game_DataSymbolLoad(stackArr_80,string_s_nInactive_0053c42c,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_nWantedFloor_0053c41c,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isMoving_0053c410,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isStart_0053c404,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isStop_0053c3f8,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    *(uint8_t *)(arg1 + 0x1c0) = 0;
+      Game_DataSymbolLoad(stackBytes_80,string_s_isWantedFloor_d_0053c43c,stackBytes_c0,intValue1);
+      Script_RemoveSymbol(stackBytes_80);
+      intValue1 = intValue1 + 1;
+    } while (intValue1 < 10);
+    Game_DataSymbolLoad(stackBytes_80,string_s_nInactive_0053c42c,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_nWantedFloor_0053c41c,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isMoving_0053c410,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isStart_0053c404,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isStop_0053c3f8,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    *(uint8_t *)(entry + 0x1c0) = 0;
   }
-  return;
+  return 0;
 }

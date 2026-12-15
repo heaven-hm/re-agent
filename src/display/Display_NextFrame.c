@@ -21,5 +21,5 @@ uint32_t Display_NextFrame(void)
   Display_Clear();
   Frame_Reset();
   Display_RunCallbacks(globalData_00bcae00);
-  return;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t Level_Delete(void)
 {
   globalData_00a758a4 = 0;
-  return;
+  return 0;
 }

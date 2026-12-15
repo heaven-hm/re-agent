@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Seek
  * Module    : misc
- * Signature : uint32_t * PatrolRoute_Seek(int32_t *arg1, int32_t arg2)
+ * Signature : uint32_t * PatrolRoute_Seek(int32_t * result, int32_t num)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "misc.h"
 
-uint32_t * PatrolRoute_Seek(int32_t *arg1, int32_t arg2)
+uint32_t * PatrolRoute_Seek(int32_t * result, int32_t num)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
+  int32_t type;
+  uint32_t * uintPtr3;
+  int32_t index;
 
-  uPtr3 = (uint32_t *)(-(uint32_t)(**(int32_t **)(*arg1 + 8) != 0) & (uint32_t)*(int32_t **)(*arg1 + 8));
-  for (iVal4 = 0; (uPtr3 != (uint32_t *)0x0 && (iVal4 < arg2)); iVal4 = iVal4 + 1) {
-    iVal2 = PatrolPathCommand_GetType(uPtr3);
-    if (1 < iVal2) {
-      if (iVal2 < 4) {
-        arg1[3] = (int32_t)uPtr3;
+  uintPtr3 = (uint32_t *)(-(uint32_t)(**(int32_t **)(*result + 8) != 0) & (uint32_t)*(int32_t **)(*result + 8));
+  for (index = 0; (uintPtr3 != (uint32_t *)0x0 && (index < num)); index = index + 1) {
+    type = PatrolPathCommand_GetType(uintPtr3);
+    if (1 < type) {
+      if (type < 4) {
+        result[3] = (int32_t)uintPtr3;
       }
-      else if (iVal2 == 6) {
-        arg1[2] = (int32_t)uPtr3;
+      else if (type == 6) {
+        result[2] = (int32_t)uintPtr3;
       }
     }
-    ptrVal1 = (int32_t *)*uPtr3;
+    ptrVal1 = (int32_t *)*uintPtr3;
     if (ptrVal1 == (int32_t *)0x0) {
-      uPtr3 = (uint32_t *)0x0;
+      uintPtr3 = (uint32_t *)0x0;
     }
     else {
-      uPtr3 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
+      uintPtr3 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
     }
   }
-  return uPtr3;
+  return uintPtr3;
 }

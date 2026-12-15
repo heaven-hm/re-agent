@@ -18,5 +18,5 @@
 uint32_t AnimTriggerEvent_Shutdown(void)
 {
   TaskEvent_Free(globalData_00a5ef88);
-  return;
+  return 0;
 }

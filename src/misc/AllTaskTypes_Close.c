@@ -19,5 +19,5 @@ uint32_t AllTaskTypes_Close(void)
 {
   AIGraph_Shutdown();
   TaskTypes_Close();
-  return;
+  return 0;
 }

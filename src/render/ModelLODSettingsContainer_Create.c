@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettingsContainer_Create
  * Module    : render
- * Signature : uint32_t ModelLODSettingsContainer_Create(uint32_t arg1)
+ * Signature : uint32_t ModelLODSettingsContainer_Create(uint32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "render.h"
 
-uint32_t ModelLODSettingsContainer_Create(uint32_t arg1)
+uint32_t ModelLODSettingsContainer_Create(uint32_t task)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  globalData_00a5efd4 = arg1;
-  Script_SetSymbolContext(string_Task_New_00539abc,arg1);
-  iVal1 = Script_Load(string_LOCAL_lod_qsc_0054dc20);
-  if (iVal1 != 0) {
+  globalData_00a5efd4 = task;
+  Script_SetSymbolContext(string_Task_New_00539abc,task);
+  intValue1 = Script_Load(string_LOCAL_lod_qsc_0054dc20);
+  if (intValue1 != 0) {
     ScriptInit(string_LOCAL_lod_qsc_0054dc20,1,0,0);
-    Script_Run(iVal1);
-    Script_Free(iVal1);
+    Script_Run(intValue1);
+    Script_Free(intValue1);
   }
-  return;
+  return 0;
 }

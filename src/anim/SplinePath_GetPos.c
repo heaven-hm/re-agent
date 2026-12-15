@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetPos
  * Module    : anim
- * Signature : uint32_t SplinePath_GetPos(uint32_t *arg1, int32_t arg2, int32_t arg3, double arg4)
+ * Signature : uint32_t SplinePath_GetPos(uint32_t * out, int32_t param, int32_t index, double unsignedValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_GetPos(uint32_t *arg1, int32_t arg2, int32_t arg3, double arg4)
+uint32_t SplinePath_GetPos(uint32_t * out, int32_t param, int32_t index, double unsignedValue)
 {
-  int32_t iVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  int32_t iVal6;
-  double * dPtr7;
-  double local_18;
-  double local_10;
-  double local_8;
+  int32_t intValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  int32_t intValue6;
+  double * doublePtr7;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  fVal2 = arg4 * arg4;
-  fVal4 = fVal2 * arg4;
-  iVal6 = *(int32_t *)(arg2 + 0x68 + arg3 * 4);
-  iVal1 = *(int32_t *)(arg2 + 0x6c + arg3 * 4);
-  arg4 = (fVal4 - (fVal2 + fVal2)) + arg4;
-  fVal5 = ((fVal4 + fVal4) - fVal2 * 3.0) + 1.0;
-  fVal3 = fVal4 - fVal2;
-  fVal2 = fVal4 * -2.0 + fVal2 * 3.0;
-  local_18 = (double)(arg4 * (float)*(double *)(iVal6 + 0x78) +
-                     fVal5 * (float)*(double *)(iVal6 + 0x20) +
-                     fVal3 * (float)*(double *)(iVal1 + 0x78) +
-                     fVal2 * (float)*(double *)(iVal1 + 0x20));
-  local_10 = (double)(arg4 * (float)*(double *)(iVal6 + 0x80) +
-                     fVal5 * (float)*(double *)(iVal6 + 0x28) +
-                     fVal3 * (float)*(double *)(iVal1 + 0x80) +
-                     fVal2 * (float)*(double *)(iVal1 + 0x28));
-  local_8 = (double)(arg4 * (float)*(double *)(iVal6 + 0x88) +
-                    fVal5 * (float)*(double *)(iVal6 + 0x30) +
-                    fVal3 * (float)*(double *)(iVal1 + 0x88) +
-                    fVal2 * (float)*(double *)(iVal1 + 0x30));
-  dPtr7 = &local_18;
-  for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
-    *arg1 = *(uint32_t *)dPtr7;
-    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
-    arg1 = arg1 + 1;
+  floatValue2 = unsignedValue * unsignedValue;
+  floatValue4 = floatValue2 * unsignedValue;
+  intValue6 = *(int32_t *)(param + 0x68 + index * 4);
+  intValue1 = *(int32_t *)(param + 0x6c + index * 4);
+  unsignedValue = (floatValue4 - (floatValue2 + floatValue2)) + unsignedValue;
+  floatValue5 = ((floatValue4 + floatValue4) - floatValue2 * 3.0) + 1.0;
+  floatValue3 = floatValue4 - floatValue2;
+  floatValue2 = floatValue4 * -2.0 + floatValue2 * 3.0;
+  localVar_18 = (double)(unsignedValue * (float)*(double *)(intValue6 + 0x78) +
+                     floatValue5 * (float)*(double *)(intValue6 + 0x20) +
+                     floatValue3 * (float)*(double *)(intValue1 + 0x78) +
+                     floatValue2 * (float)*(double *)(intValue1 + 0x20));
+  localVar_10 = (double)(unsignedValue * (float)*(double *)(intValue6 + 0x80) +
+                     floatValue5 * (float)*(double *)(intValue6 + 0x28) +
+                     floatValue3 * (float)*(double *)(intValue1 + 0x80) +
+                     floatValue2 * (float)*(double *)(intValue1 + 0x28));
+  localVar_8 = (double)(unsignedValue * (float)*(double *)(intValue6 + 0x88) +
+                    floatValue5 * (float)*(double *)(intValue6 + 0x30) +
+                    floatValue3 * (float)*(double *)(intValue1 + 0x88) +
+                    floatValue2 * (float)*(double *)(intValue1 + 0x30));
+  doublePtr7 = &localVar_18;
+  for (intValue6 = 6; intValue6 != 0; intValue6 = intValue6 + -1) {
+    *out = *(uint32_t *)doublePtr7;
+    doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
+    out = out + 1;
   }
-  return;
+  return 0;
 }

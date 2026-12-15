@@ -45,3 +45,5 @@ LANGUAGE/
 *.log
 
 /.zed/
+
+/ghidra-project

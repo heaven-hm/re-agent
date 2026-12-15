@@ -18,5 +18,5 @@
 uint32_t Unresolved_004A7157(void)
 {
   Unresolved_004AC655(0x10000,0x30000);
-  return;
+  return 0;
 }

@@ -19,5 +19,5 @@ uint32_t CoreScript_Init(void)
 {
   Core_Init();
   Script_Init();
-  return;
+  return 0;
 }

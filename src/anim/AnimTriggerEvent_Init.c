@@ -17,7 +17,7 @@
 
 uint32_t AnimTriggerEvent_Init(void)
 {
-  globalData_00a5ef88 = QTask_UnableToAllocateEven(0);
+  globalData_00a5ef88 = TaskEvent_Alloc(0);
   _globalData_00a5ef90 = 0;
-  return;
+  return 0;
 }

@@ -24,5 +24,5 @@ uint32_t Unresolved_004A68C4(void)
     }
     Unresolved_004A68FD(0xff);
   }
-  return;
+  return 0;
 }

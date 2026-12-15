@@ -3,9 +3,9 @@
  *
  * Name      : ComputerMap_Trace
  * Module    : menu
- * Signature : uint32_t ComputerMap_Trace(int32_t arg1)
+ * Signature : uint32_t ComputerMap_Trace(int32_t map)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
- * Naming    : reference-placeholder-resolution (address-only)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,258 +15,258 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_Trace(int32_t arg1)
+uint32_t ComputerMap_Trace(int32_t map)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  bool bVal4;
-  bool bVal5;
-  bool bVal6;
-  char cVal7;
-  uint32_t uVal8;
-  int32_t iVal9;
-  uint32_t uVal10;
-  float * fPtr11;
-  float * fPtr12;
-  int32_t iVal13;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  bool byteValue4;
+  bool byteValue5;
+  bool byteValue6;
+  char charValue7;
+  uint32_t panel;
+  int32_t selected;
+  uint32_t pressed;
+  float * rect;
+  float * camera;
+  int32_t mode;
   int32_t * ptrVal14;
-  int32_t iVal15;
-  double * dPtr16;
-  uint32_t * uPtr17;
-  double * dPtr18;
-  long double fVal19;
-  int32_t * local_114;
-  int32_t local_110;
-  int32_t local_108;
-  double local_ec;
-  double local_e4;
-  double local_dc;
-  int32_t * local_d4;
-  double local_d0;
-  double local_c8;
-  double local_c0;
-  double local_b8;
-  double local_b0;
-  double local_a0;
-  double local_98;
-  double local_90;
-  double local_88;
-  double local_80;
-  double local_78;
-  int32_t local_70 [2];
-  uint32_t local_68 [20];
-  int32_t local_18;
+  int32_t position;
+  double * doublePtr16;
+  uint32_t * uintPtr17;
+  double * doublePtr18;
+  long double aspect;
+  int32_t * list;
+  int32_t localVar_110;
+  int32_t localVar_108;
+  double localVar_ec;
+  double localVar_e4;
+  double localVar_dc;
+  int32_t * list2;
+  double localVar_d0;
+  double localVar_c8;
+  double localVar_c0;
+  double localVar_b8;
+  double localVar_b0;
+  double localVar_a0;
+  double localVar_98;
+  double localVar_90;
+  double localVar_88;
+  double localVar_80;
+  double localVar_78;
+  int32_t localVar_70 [2];
+  uint32_t localVar_68 [20];
+  int32_t localVar_18;
 
   Computer_Get();
-  bVal6 = false;
-  uVal8 = ComputerMenu_GetPanel();
-  iVal9 = MenuItem_FindSelected(uVal8);
-  if (iVal9 == 0) {
-    bVal4 = false;
-    bVal5 = false;
-    uVal10 = ComputerMenu_GetPressed();
-    if ((uVal10 & 0x10) != 0) {
-      if (*(int32_t *)(arg1 + 0x80) == 0) {
-        iVal9 = ComputerMenu_Get2();
-        bVal6 = true;
-        *(uint32_t *)(arg1 + 0x88) = *(uint32_t *)(iVal9 + 0x24);
-        *(uint32_t *)(arg1 + 0x8c) = *(uint32_t *)(iVal9 + 0x28);
-        *(uint32_t *)(arg1 + 0x80) = 0xd;
+  byteValue6 = false;
+  panel = ComputerMenu_GetPanel();
+  selected = MenuItem_FindSelected(panel);
+  if (selected == 0) {
+    byteValue4 = false;
+    byteValue5 = false;
+    pressed = ComputerMenu_GetPressed();
+    if ((pressed & 0x10) != 0) {
+      if (*(int32_t *)(map + 0x80) == 0) {
+        selected = ComputerMenu_Get2();
+        byteValue6 = true;
+        *(uint32_t *)(map + 0x88) = *(uint32_t *)(selected + 0x24);
+        *(uint32_t *)(map + 0x8c) = *(uint32_t *)(selected + 0x28);
+        *(uint32_t *)(map + 0x80) = 0xd;
       }
       else {
-        bVal4 = true;
-        *(uint32_t *)(arg1 + 0x80) = 0;
+        byteValue4 = true;
+        *(uint32_t *)(map + 0x80) = 0;
       }
     }
-    uVal10 = ComputerMenu_GetPressed();
-    if ((uVal10 & 0x20) != 0) {
-      if (*(int32_t *)(arg1 + 0x84) == 0) {
-        *(uint32_t *)(arg1 + 0x84) = 0xd;
+    pressed = ComputerMenu_GetPressed();
+    if ((pressed & 0x20) != 0) {
+      if (*(int32_t *)(map + 0x84) == 0) {
+        *(uint32_t *)(map + 0x84) = 0xd;
       }
       else {
-        bVal5 = true;
-        *(uint32_t *)(arg1 + 0x84) = 0;
+        byteValue5 = true;
+        *(uint32_t *)(map + 0x84) = 0;
       }
     }
-    if (((((globalData_00c28f8c & 0x100) != 0) && ((*(uint32_t *)(arg1 + 0xa8) & 0x100) == 0)) || (bVal4))
+    if (((((globalData_00c28f8c & 0x100) != 0) && ((*(uint32_t *)(map + 0xa8) & 0x100) == 0)) || (byteValue4))
        && (globalData_005bdda0 < 3)) {
       globalData_005bdda0 = globalData_005bdda0 + 1;
-      fVal19 = (long double)fptan((long double)*(float *)(&globalData_0053f750 + (int16_t)globalData_005bdda0 * 4));
-      ComputerMap_SetFov(arg1,(float)fVal19);
-      ComputerStartup_Start(*(uint32_t *)(arg1 + 0x9c));
+      aspect = (long double)fptan((long double)*(float *)(&globalData_0053f750 + (int16_t)globalData_005bdda0 * 4));
+      ComputerMap_SetFov(map,(float)aspect);
+      ComputerStartup_Start(*(uint32_t *)(map + 0x9c));
     }
-    if (((((globalData_00c28f8c & 0x200) != 0) && ((*(uint32_t *)(arg1 + 0xa8) & 0x200) == 0)) || (bVal5))
+    if (((((globalData_00c28f8c & 0x200) != 0) && ((*(uint32_t *)(map + 0xa8) & 0x200) == 0)) || (byteValue5))
        && (globalData_005bdda0 != 0)) {
       globalData_005bdda0 = globalData_005bdda0 - 1;
-      fVal19 = (long double)fptan((long double)*(float *)(&globalData_0053f750 + (int16_t)globalData_005bdda0 * 4));
-      ComputerMap_SetFov(arg1,(float)fVal19);
-      ComputerStartup_Start(*(uint32_t *)(arg1 + 0x9c));
+      aspect = (long double)fptan((long double)*(float *)(&globalData_0053f750 + (int16_t)globalData_005bdda0 * 4));
+      ComputerMap_SetFov(map,(float)aspect);
+      ComputerStartup_Start(*(uint32_t *)(map + 0x9c));
     }
   }
-  if (0 < *(int32_t *)(arg1 + 0x80)) {
-    *(int32_t *)(arg1 + 0x80) = *(int32_t *)(arg1 + 0x80) + -1;
+  if (0 < *(int32_t *)(map + 0x80)) {
+    *(int32_t *)(map + 0x80) = *(int32_t *)(map + 0x80) + -1;
   }
-  if (0 < *(int32_t *)(arg1 + 0x84)) {
-    *(int32_t *)(arg1 + 0x84) = *(int32_t *)(arg1 + 0x84) + -1;
+  if (0 < *(int32_t *)(map + 0x84)) {
+    *(int32_t *)(map + 0x84) = *(int32_t *)(map + 0x84) + -1;
   }
-  if (bVal6) {
-    fVal2 = *(float *)(arg1 + 0x88);
-    fVal3 = *(float *)(arg1 + 0x8c);
-    uVal8 = Computer_GetView();
-    fPtr11 = (float *)Viewport_GetRect(uVal8);
-    if (((fVal2 < *fPtr11) || (fVal3 < fPtr11[1])) ||
-       ((fPtr11[2] + *fPtr11 <= fVal2 || (fPtr11[3] + fPtr11[1] <= fVal3)))) goto label_0046a953;
-    uVal8 = Computer_GetView();
-    fPtr12 = (float *)Viewport_GetCamera(uVal8);
-    fVal19 = (long double)Display_GetAspect();
-    iVal9 = Display_GetMode();
-    iVal9 = *(int32_t *)(iVal9 + 4);
-    fVal1 = fPtr12[0x10];
-    iVal13 = Display_GetMode();
-    local_b8 = (((double)(fVal2 + fVal2) - (double)iVal9) * (double)fVal1) /
-               (double)*(int32_t *)(iVal13 + 4);
-    iVal9 = Display_GetMode();
-    iVal9 = *(int32_t *)(iVal9 + 8);
-    fVal2 = fPtr12[0x10];
-    iVal13 = Display_GetMode();
-    local_b0 = ((double)(float)fVal19 * (double)fVal2 * ((double)(fVal3 + fVal3) - (double)iVal9)) /
-               (double)*(int32_t *)(iVal13 + 4);
-    local_114 = (int32_t *)Human_GetList();
-    local_d4 = (int32_t *)Mine_GetList();
+  if (byteValue6) {
+    floatValue2 = *(float *)(map + 0x88);
+    floatValue3 = *(float *)(map + 0x8c);
+    panel = Computer_GetView();
+    rect = (float *)Viewport_GetRect(panel);
+    if (((floatValue2 < *rect) || (floatValue3 < rect[1])) ||
+       ((rect[2] + *rect <= floatValue2 || (rect[3] + rect[1] <= floatValue3)))) goto label_0046a953;
+    panel = Computer_GetView();
+    camera = (float *)Viewport_GetCamera(panel);
+    aspect = (long double)Display_GetAspect();
+    selected = Display_GetMode();
+    selected = *(int32_t *)(selected + 4);
+    floatValue1 = camera[0x10];
+    mode = Display_GetMode();
+    localVar_b8 = (((double)(floatValue2 + floatValue2) - (double)selected) * (double)floatValue1) /
+               (double)*(int32_t *)(mode + 4);
+    selected = Display_GetMode();
+    selected = *(int32_t *)(selected + 8);
+    floatValue2 = camera[0x10];
+    mode = Display_GetMode();
+    localVar_b0 = ((double)(float)aspect * (double)floatValue2 * ((double)(floatValue3 + floatValue3) - (double)selected)) /
+               (double)*(int32_t *)(mode + 4);
+    list = (int32_t *)Human_GetList();
+    list2 = (int32_t *)Mine_GetList();
     ptrVal14 = (int32_t *)SCameraLens_GetList();
-    bVal5 = false;
-    bVal6 = false;
-    bVal4 = false;
-    local_108 = 0;
-    fPtr11 = fPtr12 + 10;
-    dPtr16 = &local_a0;
-    for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-      *(float *)dPtr16 = *fPtr11;
-      fPtr11 = fPtr11 + 1;
-      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+    byteValue5 = false;
+    byteValue6 = false;
+    byteValue4 = false;
+    localVar_108 = 0;
+    rect = camera + 10;
+    doublePtr16 = &localVar_a0;
+    for (selected = 6; selected != 0; selected = selected + -1) {
+      *(float *)doublePtr16 = *rect;
+      rect = rect + 1;
+      doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
     }
-    local_ec = (double)(*fPtr12 * (float)local_b8 + fPtr12[1] * (float)local_b0 + fPtr12[2]);
-    local_e4 = (double)(fPtr12[3] * (float)local_b8 + fPtr12[4] * (float)local_b0 + fPtr12[5]);
-    local_dc = (double)(fPtr12[6] * (float)local_b8 + fPtr12[7] * (float)local_b0 + fPtr12[8]);
-    dPtr16 = &local_ec;
-    dPtr18 = &local_d0;
-    for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-      *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
-      dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    localVar_ec = (double)(*camera * (float)localVar_b8 + camera[1] * (float)localVar_b0 + camera[2]);
+    localVar_e4 = (double)(camera[3] * (float)localVar_b8 + camera[4] * (float)localVar_b0 + camera[5]);
+    localVar_dc = (double)(camera[6] * (float)localVar_b8 + camera[7] * (float)localVar_b0 + camera[8]);
+    doublePtr16 = &localVar_ec;
+    doublePtr18 = &localVar_d0;
+    for (selected = 6; selected != 0; selected = selected + -1) {
+      *(uint32_t *)doublePtr18 = *(uint32_t *)doublePtr16;
+      doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
+      doublePtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr18 + 4));
     }
-    Vec3d_Normalize(&local_d0);
-    local_d0 = local_d0 * 4096000.0;
-    local_c8 = local_c8 * 4096000.0;
-    local_c0 = local_c0 * 4096000.0;
-    local_88 = local_a0 + local_d0;
-    local_80 = local_98 + local_c8;
-    local_78 = local_90 + local_c0;
-    uVal8 = Game_GetWorld(local_70,&local_a0,&local_88,1,0xff,0,0xffffffff);
-    Coll_Lines(uVal8);
-    local_110 = 0;
-    iVal9 = *local_114;
-    if (0 < iVal9) {
-      local_114 = local_114 + 2;
+    Vec3d_Normalize(&localVar_d0);
+    localVar_d0 = localVar_d0 * 4096000.0;
+    localVar_c8 = localVar_c8 * 4096000.0;
+    localVar_c0 = localVar_c0 * 4096000.0;
+    localVar_88 = localVar_a0 + localVar_d0;
+    localVar_80 = localVar_98 + localVar_c8;
+    localVar_78 = localVar_90 + localVar_c0;
+    panel = Game_GetWorld(localVar_70,&localVar_a0,&localVar_88,1,0xff,0,0xffffffff);
+    Coll_Lines(panel);
+    localVar_110 = 0;
+    selected = *list;
+    if (0 < selected) {
+      list = list + 2;
       do {
-        local_108 = *local_114;
-        uPtr17 = local_68;
-        dPtr16 = &local_ec;
-        for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
-          *(uint32_t *)dPtr16 = *uPtr17;
-          uPtr17 = uPtr17 + 1;
-          dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+        localVar_108 = *list;
+        uintPtr17 = localVar_68;
+        doublePtr16 = &localVar_ec;
+        for (mode = 6; mode != 0; mode = mode + -1) {
+          *(uint32_t *)doublePtr16 = *uintPtr17;
+          uintPtr17 = uintPtr17 + 1;
+          doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
         }
-        iVal13 = DynCubeObj_GetPosition(local_108);
-        local_dc = *(double *)(iVal13 + 0x10);
-        uVal8 = DynCubeObj_GetPosition(local_108,&local_ec);
-        fVal19 = (long double)Vec3d_DistanceSq(uVal8);
-        if (fVal19 < (long double)*(float *)(arg1 + 0x70) * (long double)167772160.0) {
-          bVal5 = true;
+        mode = DynCubeObj_GetPosition(localVar_108);
+        localVar_dc = *(double *)(mode + 0x10);
+        panel = DynCubeObj_GetPosition(localVar_108,&localVar_ec);
+        aspect = (long double)Vec3d_DistanceSq(panel);
+        if (aspect < (long double)*(float *)(map + 0x70) * (long double)167772160.0) {
+          byteValue5 = true;
           break;
         }
-        local_110 = local_110 + 1;
-        local_114 = local_114 + 1;
-      } while (local_110 < iVal9);
+        localVar_110 = localVar_110 + 1;
+        list = list + 1;
+      } while (localVar_110 < selected);
     }
-    local_110 = 0;
-    iVal9 = *local_d4;
-    if (0 < iVal9) {
-      local_114 = local_d4 + 2;
+    localVar_110 = 0;
+    selected = *list2;
+    if (0 < selected) {
+      list = list2 + 2;
       do {
-        iVal13 = *local_114;
-        uPtr17 = local_68;
-        dPtr16 = &local_ec;
-        for (iVal15 = 6; iVal15 != 0; iVal15 = iVal15 + -1) {
-          *(uint32_t *)dPtr16 = *uPtr17;
-          uPtr17 = uPtr17 + 1;
-          dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+        mode = *list;
+        uintPtr17 = localVar_68;
+        doublePtr16 = &localVar_ec;
+        for (position = 6; position != 0; position = position + -1) {
+          *(uint32_t *)doublePtr16 = *uintPtr17;
+          uintPtr17 = uintPtr17 + 1;
+          doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
         }
-        local_dc = *(double *)(iVal13 + 0x30);
-        fVal19 = (long double)Vec3d_DistanceSq(iVal13 + 0x20,&local_ec);
-        if (fVal19 < (long double)*(float *)(arg1 + 0x70) * (long double)167772160.0) {
-          *(uint8_t *)(iVal13 + 0x248) = 1;
-          *(uint32_t *)(iVal13 + 0x23c) = 9;
-          bVal6 = true;
+        localVar_dc = *(double *)(mode + 0x30);
+        aspect = (long double)Vec3d_DistanceSq(mode + 0x20,&localVar_ec);
+        if (aspect < (long double)*(float *)(map + 0x70) * (long double)167772160.0) {
+          *(uint8_t *)(mode + 0x248) = 1;
+          *(uint32_t *)(mode + 0x23c) = 9;
+          byteValue6 = true;
           break;
         }
-        local_110 = local_110 + 1;
-        local_114 = local_114 + 1;
-      } while (local_110 < iVal9);
+        localVar_110 = localVar_110 + 1;
+        list = list + 1;
+      } while (localVar_110 < selected);
     }
-    local_110 = 0;
-    iVal9 = *ptrVal14;
-    if (0 < iVal9) {
-      local_114 = ptrVal14 + 2;
+    localVar_110 = 0;
+    selected = *ptrVal14;
+    if (0 < selected) {
+      list = ptrVal14 + 2;
       do {
-        iVal13 = *local_114;
-        uPtr17 = local_68;
-        dPtr16 = &local_ec;
-        for (iVal15 = 6; iVal15 != 0; iVal15 = iVal15 + -1) {
-          *(uint32_t *)dPtr16 = *uPtr17;
-          uPtr17 = uPtr17 + 1;
-          dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+        mode = *list;
+        uintPtr17 = localVar_68;
+        doublePtr16 = &localVar_ec;
+        for (position = 6; position != 0; position = position + -1) {
+          *(uint32_t *)doublePtr16 = *uintPtr17;
+          uintPtr17 = uintPtr17 + 1;
+          doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
         }
-        iVal15 = DynCubeObj_GetPosition(iVal13);
-        local_dc = *(double *)(iVal15 + 0x10);
-        uVal8 = DynCubeObj_GetPosition(iVal13,&local_ec);
-        fVal19 = (long double)Vec3d_DistanceSq(uVal8);
-        if (fVal19 < (long double)*(float *)(arg1 + 0x70) * (long double)167772160.0) {
-          *(int32_t *)(arg1 + 0xa4) = iVal13;
-          bVal4 = true;
+        position = DynCubeObj_GetPosition(mode);
+        localVar_dc = *(double *)(position + 0x10);
+        panel = DynCubeObj_GetPosition(mode,&localVar_ec);
+        aspect = (long double)Vec3d_DistanceSq(panel);
+        if (aspect < (long double)*(float *)(map + 0x70) * (long double)167772160.0) {
+          *(int32_t *)(map + 0xa4) = mode;
+          byteValue4 = true;
           break;
         }
-        local_110 = local_110 + 1;
-        local_114 = local_114 + 1;
-      } while (local_110 < iVal9);
+        localVar_110 = localVar_110 + 1;
+        list = list + 1;
+      } while (localVar_110 < selected);
     }
-    if (local_18 != 0) {
-      if (((!bVal6) && (!bVal4)) && (cVal7 = ComputerMap_InBounds(arg1,local_68), cVal7 != '\0'))
+    if (localVar_18 != 0) {
+      if (((!byteValue6) && (!byteValue4)) && (charValue7 = ComputerMap_InBounds(map,localVar_68), charValue7 != '\0'))
       {
-        ComputerMap_LookAt(arg1,local_68);
+        ComputerMap_LookAt(map,localVar_68);
       }
-      if (bVal5) {
-        ComputerMap_SetTarget(arg1,local_108);
-        ComputerMap_LookAtTask(arg1,local_108);
+      if (byteValue5) {
+        ComputerMap_SetTarget(map,localVar_108);
+        ComputerMap_LookAtTask(map,localVar_108);
         goto label_0046a953;
       }
-      if (local_70[0] != 0) {
-        ComputerMap_SetTarget(arg1,local_70[0]);
+      if (localVar_70[0] != 0) {
+        ComputerMap_SetTarget(map,localVar_70[0]);
         goto label_0046a953;
       }
     }
   }
   else {
-    if (*(int32_t **)(arg1 + 0x90) == (int32_t *)0x0) goto label_0046a953;
-    iVal9 = **(int32_t **)(arg1 + 0x90);
-    if (iVal9 != 0) {
-      ComputerMap_LookAtTask(arg1,iVal9);
+    if (*(int32_t **)(map + 0x90) == (int32_t *)0x0) goto label_0046a953;
+    selected = **(int32_t **)(map + 0x90);
+    if (selected != 0) {
+      ComputerMap_LookAtTask(map,selected);
       goto label_0046a953;
     }
   }
-  ComputerMap_ClearTarget(arg1);
+  ComputerMap_ClearTarget(map);
 label_0046a953:
-  *(uint32_t *)(arg1 + 0xa8) = globalData_00c28f8c;
-  return;
+  *(uint32_t *)(map + 0xa8) = globalData_00c28f8c;
+  return 0;
 }

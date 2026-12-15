@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawVehicle
  * Module    : menu
- * Signature : uint32_t ComputerObject_DrawVehicle(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t ComputerObject_DrawVehicle(int32_t vector, int32_t quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_DrawVehicle(int32_t arg1, int32_t arg2)
+uint32_t ComputerObject_DrawVehicle(int32_t vector, int32_t quat)
 {
-  float fVal1;
-  int16_t sVal2;
-  long double fVal3;
+  float floatValue1;
+  int16_t zoom;
+  long double radius;
 
-  sVal2 = ComputerMap_GetZoom();
-  if (sVal2 != 0) {
-    sVal2 = ComputerMap_GetZoom();
-    if ((sVal2 != 3) && (*(char *)(arg1 + 0x745) != '\0')) {
-      *(int32_t *)(arg2 + 0xc) = arg1 + 0x20;
-      *(int32_t *)(arg2 + 0x10) = arg1 + 0x70;
-      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-        fVal1 = *(float *)(arg1 + 0xa0);
+  zoom = ComputerMap_GetZoom();
+  if (zoom != 0) {
+    zoom = ComputerMap_GetZoom();
+    if ((zoom != 3) && (*(char *)(vector + 0x745) != '\0')) {
+      *(int32_t *)(quat + 0xc) = vector + 0x20;
+      *(int32_t *)(quat + 0x10) = vector + 0x70;
+      if (*(float *)(vector + 0x9c) <= *(float *)(vector + 0xa0)) {
+        floatValue1 = *(float *)(vector + 0xa0);
       }
       else {
-        fVal1 = *(float *)(arg1 + 0x9c);
+        floatValue1 = *(float *)(vector + 0x9c);
       }
-      if (*(float *)(arg1 + 0x98) <= fVal1) {
-        if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-          fVal1 = *(float *)(arg1 + 0xa0);
+      if (*(float *)(vector + 0x98) <= floatValue1) {
+        if (*(float *)(vector + 0x9c) <= *(float *)(vector + 0xa0)) {
+          floatValue1 = *(float *)(vector + 0xa0);
         }
         else {
-          fVal1 = *(float *)(arg1 + 0x9c);
+          floatValue1 = *(float *)(vector + 0x9c);
         }
       }
       else {
-        fVal1 = *(float *)(arg1 + 0x98);
+        floatValue1 = *(float *)(vector + 0x98);
       }
-      fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-      *(uint32_t *)(arg2 + 0x1c) = 0;
-      *(uint32_t *)(arg2 + 0x20) = 1;
-      *(float *)(arg2 + 0x14) = (float)(fVal3 * (long double)fVal1);
-      ComputerObject_DrawMarker(arg2);
+      radius = (long double)VirModel_GetRadius(*(uint32_t *)(vector + 0x6c));
+      *(uint32_t *)(quat + 0x1c) = 0;
+      *(uint32_t *)(quat + 0x20) = 1;
+      *(float *)(quat + 0x14) = (float)(radius * (long double)floatValue1);
+      ComputerObject_DrawMarker(quat);
     }
   }
-  return;
+  return 0;
 }

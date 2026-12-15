@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponThrowEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponThrowEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponThrowEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponThrowEnter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_WeaponThrowEnter(int32_t stateMachine, int32_t human)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t stackU_8;
+  float floatValue1;
+  uint32_t get;
+  int32_t type;
+  int32_t find;
+  uint32_t stackUint_8;
 
-  iVal4 = *(int32_t *)(arg2 + 0x4ec);
-  uVal2 = WeaponSlots_Get(arg2 + 0x4c4,0);
-  iVal3 = Weapon_GetType(uVal2);
-  Anim_Play(iVal4 + 0x68,0,*(uint32_t *)(iVal3 + 0x684),0,0);
-  iVal4 = PhysicsObjType_Find(iVal3 + 0x61c);
-  fVal1 = **(float **)(iVal4 + 0x2d4);
-  *(uint8_t *)(arg2 + 0x4d8) = 0;
-  *(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e0)) = 0;
-  *(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e4)) = 0;
-  stackU_8 = (uint32_t)(int64_t)ROUND(fVal1 * 30.0);
-  *(uint32_t *)(arg2 + 0x4dc) = stackU_8;
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponThrowRun;
-  return;
+  find = *(int32_t *)(human + 0x4ec);
+  get = WeaponSlots_Get(human + 0x4c4,0);
+  type = Weapon_GetType(get);
+  Anim_Play(find + 0x68,0,*(uint32_t *)(type + 0x684),0,0);
+  find = PhysicsObjType_Find(type + 0x61c);
+  floatValue1 = **(float **)(find + 0x2d4);
+  *(uint8_t *)(human + 0x4d8) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((human + 0x4e0)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((human + 0x4e4)) = 0;
+  stackUint_8 = (uint32_t)(int64_t)ROUND(floatValue1 * 30.0);
+  *(uint32_t *)(human + 0x4dc) = stackUint_8;
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponThrowRun;
+  return 0;
 }

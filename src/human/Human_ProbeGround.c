@@ -3,7 +3,7 @@
  *
  * Name      : Human_ProbeGround
  * Module    : human
- * Signature : uint32_t Human_ProbeGround(int32_t arg1, double *arg2, double *arg3, uint32_t arg4, uint32_t *arg5, double arg6)
+ * Signature : uint32_t Human_ProbeGround(int32_t human, double * from, double * targetOffset, uint32_t velocity, uint32_t * bits, double reach)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,359 +15,359 @@
  */
 #include "human.h"
 
-uint32_t Human_ProbeGround(int32_t arg1, double *arg2, double *arg3, uint32_t arg4, uint32_t *arg5, double arg6)
+uint32_t Human_ProbeGround(int32_t human, double * from, double * targetOffset, uint32_t velocity, uint32_t * bits, double reach)
 {
-  float * fPtr1;
-  double dVal2;
-  float fVal3;
-  bool bVal4;
-  char cVal5;
-  uint64_t * uPtr6;
-  uint32_t uVal7;
-  uint32_t * uPtr8;
-  double * dPtr9;
-  int32_t iVal10;
-  int32_t iVal11;
-  int32_t iVal12;
+  float * floatPtr1;
+  double doubleValue2;
+  float floatValue3;
+  bool byteValue4;
+  char zero;
+  uint64_t * uintPtr6;
+  uint32_t event13;
+  uint32_t * pos;
+  double * doublePtr9;
+  int32_t node;
+  int32_t intValue11;
+  int32_t intValue12;
   int32_t * ptrVal13;
-  uint32_t * uPtr14;
-  double * dPtr15;
+  uint32_t * uintPtr14;
+  double * doublePtr15;
   int32_t * ptrVal16;
-  long double fVal17;
-  long double fVal18;
-  double local_220 [2];
-  double local_210;
-  double local_208;
-  uint32_t stackU_200;
-  uint32_t stackU_1fc;
-  double local_1f8;
-  double local_1f0;
-  double local_1e8;
-  uint32_t local_1e0;
-  uint32_t local_1dc;
-  uint32_t local_1d8;
-  uint32_t local_1d4;
-  double local_1d0;
-  float local_1c8;
-  double local_1c0;
-  uint8_t local_1b4 [4];
-  int32_t local_1b0;
-  double * local_1ac;
-  double * local_1a8;
-  uint32_t local_1a4;
-  uint8_t local_1a0;
-  uint32_t local_19c;
-  uint32_t local_198;
-  uint32_t local_194;
-  uint32_t local_190;
-  uint32_t * local_18c;
-  int32_t local_188 [2];
-  double local_180;
-  double local_178;
-  double local_170;
-  float local_150;
-  uint32_t local_14c;
-  uint32_t local_148;
-  uint32_t local_13c;
-  int32_t local_130;
-  float local_d8;
-  int32_t local_c0;
-  double local_b8;
-  uint32_t local_a8;
-  uint32_t local_a4;
-  uint32_t local_a0;
-  uint32_t local_9c;
-  double local_98;
-  uint32_t local_90 [6];
-  uint32_t local_78 [19];
-  uint32_t stackU_2c;
-  int32_t local_20;
+  long double floatValue17;
+  long double floatValue18;
+  double localVar_220 [2];
+  double localVar_210;
+  double localVar_208;
+  uint32_t stackUint_200;
+  uint32_t stackUint_1fc;
+  double localVar_1f8;
+  double localVar_1f0;
+  double localVar_1e8;
+  uint32_t localVar_1e0;
+  uint32_t localVar_1dc;
+  uint32_t localVar_1d8;
+  uint32_t localVar_1d4;
+  double localVar_1d0;
+  float localVar_1c8;
+  double localVar_1c0;
+  uint8_t localVar_1b4 [4];
+  int32_t localVar_1b0;
+  double * localVar_1ac;
+  double * localVar_1a8;
+  uint32_t localVar_1a4;
+  uint8_t localVar_1a0;
+  uint32_t localVar_19c;
+  uint32_t localVar_198;
+  uint32_t localVar_194;
+  uint32_t localVar_190;
+  uint32_t * localVar_18c;
+  int32_t localVar_188 [2];
+  double localVar_180;
+  double localVar_178;
+  double localVar_170;
+  float localVar_150;
+  uint32_t localVar_14c;
+  uint32_t localVar_148;
+  uint32_t localVar_13c;
+  int32_t localVar_130;
+  float localVar_d8;
+  int32_t localVar_c0;
+  double localVar_b8;
+  uint32_t localVar_a8;
+  uint32_t localVar_a4;
+  uint32_t localVar_a0;
+  uint32_t localVar_9c;
+  double localVar_98;
+  uint32_t localVar_90 [6];
+  uint32_t localVar_78 [19];
+  uint32_t stackUint_2c;
+  int32_t localVar_20;
 
-  *(uint32_t *)(arg1 + 0x710) = 0;
-  bVal4 = false;
-  *(uint32_t *)(arg1 + 0x714) = 0x41d00000;
-  uPtr6 = (uint64_t *)(uintptr_t)(int64_t)(Human_GetBonePos(&local_1d0,arg1,0));
-  local_210 = (double)*uPtr6;
-  local_208 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_208), 4)) << 32) | ((uint64_t)(*(float *)(uPtr6 + 1)) & 0xFFFFFFFFULL)));
-  if (*(char *)(arg1 + 0x33d) == '\0') {
-    dVal2 = 1638.4;
+  *(uint32_t *)(human + 0x710) = 0;
+  byteValue4 = false;
+  *(uint32_t *)(human + 0x714) = 0x41d00000;
+  uintPtr6 = (uint64_t *)(uintptr_t)(int64_t)(Human_GetBonePos(&localVar_1d0,human,0));
+  localVar_210 = (double)*uintPtr6;
+  localVar_208 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_208), 4)) << 32) | ((uint64_t)(*(float *)(uintPtr6 + 1)) & 0xFFFFFFFFULL)));
+  if (*(char *)(human + 0x33d) == '\0') {
+    doubleValue2 = 1638.4;
   }
   else {
-    dVal2 = 819.2;
+    doubleValue2 = 819.2;
   }
-  local_a4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
-  iVal12 = *(int32_t *)(arg1 + 0x800);
-  local_a8 = *(uint32_t *)arg3;
-  local_a0 = *(uint32_t *)(arg3 + 1);
-  local_98 = (dVal2 - (double)*(float *)(uPtr6 + 1)) + arg3[2];
-  local_9c = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
-  if (iVal12 == 0) {
-    dPtr9 = arg3;
-    uPtr8 = local_90;
-    for (iVal12 = 6; iVal12 != 0; iVal12 = iVal12 + -1) {
-      *uPtr8 = *(uint32_t *)dPtr9;
-      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
-      uPtr8 = uPtr8 + 1;
+  localVar_a4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)targetOffset + 4));
+  intValue12 = *(int32_t *)(human + 0x800);
+  localVar_a8 = *(uint32_t *)targetOffset;
+  localVar_a0 = *(uint32_t *)(targetOffset + 1);
+  localVar_98 = (doubleValue2 - (double)*(float *)(uintPtr6 + 1)) + targetOffset[2];
+  localVar_9c = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)targetOffset + 0xc));
+  if (intValue12 == 0) {
+    doublePtr9 = targetOffset;
+    pos = localVar_90;
+    for (intValue12 = 6; intValue12 != 0; intValue12 = intValue12 + -1) {
+      *pos = *(uint32_t *)doublePtr9;
+      doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
+      pos = pos + 1;
     }
-    local_1e0 = 0;
-    local_1dc = 0xc14f4000;
-    local_1b0 = arg1;
-    local_1d8 = 0;
-    local_1d4 = 0x40c00000;
-    uVal7 = Game_GetEvent13(local_1b4,0x1ffffffff);
-    uVal7 = Game_GetWorld(local_188,&local_a8,2,&local_1e0,uVal7);
-    Coll_DropPointsEx(uVal7);
-    if ((local_c0 != 0) && (local_d8 < 0.0)) {
-      dPtr9 = (double *)(uintptr_t)(int64_t)(Human_GetBonePos(local_220,arg1,0));
-      local_1d0 = *dPtr9;
-      local_1c8 = *(float *)(dPtr9 + 1);
-      fVal3 = *(float *)(dPtr9 + 1) + (float)local_b8;
-      *(double *)(arg1 + 0x720) = (double)fVal3;
-      if (fVal3 < 7372.8) {
-        *arg5 = *arg5 | 0x10;
+    localVar_1e0 = 0;
+    localVar_1dc = 0xc14f4000;
+    localVar_1b0 = human;
+    localVar_1d8 = 0;
+    localVar_1d4 = 0x40c00000;
+    event13 = Game_GetEvent13(localVar_1b4,0x1ffffffff);
+    event13 = Game_GetWorld(localVar_188,&localVar_a8,2,&localVar_1e0,event13);
+    Coll_DropPointsEx(event13);
+    if ((localVar_c0 != 0) && (localVar_d8 < 0.0)) {
+      doublePtr9 = (double *)(uintptr_t)(int64_t)(Human_GetBonePos(localVar_220,human,0));
+      localVar_1d0 = *doublePtr9;
+      localVar_1c8 = *(float *)(doublePtr9 + 1);
+      floatValue3 = *(float *)(doublePtr9 + 1) + (float)localVar_b8;
+      *(double *)(human + 0x720) = (double)floatValue3;
+      if (floatValue3 < 7372.8) {
+        *bits = *bits | 0x10;
       }
     }
-    if (local_130 == 0) {
-      local_1e0 = 0;
-      local_1dc = 0x414f4000;
-      uVal7 = Game_GetEvent13(local_1b4,0xffffffff,1);
-      uVal7 = Game_GetWorld(local_188,&local_a8,1,&local_1e0,uVal7);
-      Coll_DropPointsEx(uVal7);
+    if (localVar_130 == 0) {
+      localVar_1e0 = 0;
+      localVar_1dc = 0x414f4000;
+      event13 = Game_GetEvent13(localVar_1b4,0xffffffff,1);
+      event13 = Game_GetWorld(localVar_188,&localVar_a8,1,&localVar_1e0,event13);
+      Coll_DropPointsEx(event13);
       goto label_00462846;
     }
 label_0046285a:
-    iVal12 = local_188[0];
-    if (*(int32_t *)(arg1 + 0x800) != 0) goto label_00462984;
-    if (local_188[0] != 0) {
-      dVal2 = local_170 + 204.8;
-      dPtr9 = &local_180;
-      dPtr15 = &local_1f8;
-      for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-        *(uint32_t *)dPtr15 = *(uint32_t *)dPtr9;
-        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
-        dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
+    intValue12 = localVar_188[0];
+    if (*(int32_t *)(human + 0x800) != 0) goto label_00462984;
+    if (localVar_188[0] != 0) {
+      doubleValue2 = localVar_170 + 204.8;
+      doublePtr9 = &localVar_180;
+      doublePtr15 = &localVar_1f8;
+      for (node = 6; node != 0; node = node + -1) {
+        *(uint32_t *)doublePtr15 = *(uint32_t *)doublePtr9;
+        doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
+        doublePtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr15 + 4));
       }
-      local_1e8 = dVal2;
-      dVal2 = dVal2 - 2048.0;
-      local_1ac = &local_1f8;
-      local_1a8 = &local_1d0;
-      dPtr9 = &local_1f8;
-      dPtr15 = &local_1d0;
-      for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-        *(uint32_t *)dPtr15 = *(uint32_t *)dPtr9;
-        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
-        dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
+      localVar_1e8 = doubleValue2;
+      doubleValue2 = doubleValue2 - 2048.0;
+      localVar_1ac = &localVar_1f8;
+      localVar_1a8 = &localVar_1d0;
+      doublePtr9 = &localVar_1f8;
+      doublePtr15 = &localVar_1d0;
+      for (node = 6; node != 0; node = node + -1) {
+        *(uint32_t *)doublePtr15 = *(uint32_t *)doublePtr9;
+        doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
+        doublePtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr15 + 4));
       }
-      local_18c = local_78;
-      local_20 = 0;
-      local_78[0] = 0;
-      local_1a0 = 0xff;
-      local_19c = 0;
-      local_1a4 = 1;
-      local_198 = 0;
-      local_194 = 0;
-      local_190 = 0x41424344;
-      local_1c0 = dVal2;
-      if (*(CodePointer **)(&globalData_00a9a6e0 + (uint32_t)*(uint16_t *)(iVal12 + 0x1c) * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a9a6e0 + (uint32_t)*(uint16_t *)(iVal12 + 0x1c) * 4))(iVal12,&local_1ac);
-        if (local_20 != 0) {
-          local_13c = stackU_2c;
+      localVar_18c = localVar_78;
+      localVar_20 = 0;
+      localVar_78[0] = 0;
+      localVar_1a0 = 0xff;
+      localVar_19c = 0;
+      localVar_1a4 = 1;
+      localVar_198 = 0;
+      localVar_194 = 0;
+      localVar_190 = 0x41424344;
+      localVar_1c0 = doubleValue2;
+      if (*(CodePointer **)(&globalData_00a9a6e0 + (uint32_t)*(uint16_t *)(intValue12 + 0x1c) * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a9a6e0 + (uint32_t)*(uint16_t *)(intValue12 + 0x1c) * 4))(intValue12,&localVar_1ac);
+        if (localVar_20 != 0) {
+          localVar_13c = stackUint_2c;
         }
-        iVal12 = local_188[0];
+        intValue12 = localVar_188[0];
       }
     }
-    dVal2 = (arg3[2] - local_170) - (double)igi_subpiece32((const void *)&(local_208), 0);
-    *(double *)(arg1 + 0x710) = dVal2;
-    if ((double)arg6 < dVal2) goto label_0046298b;
+    doubleValue2 = (targetOffset[2] - localVar_170) - (double)igi_subpiece32((const void *)&(localVar_208), 0);
+    *(double *)(human + 0x710) = doubleValue2;
+    if ((double)reach < doubleValue2) goto label_0046298b;
   }
   else {
-    bVal4 = false;
-    ptrVal13 = local_188;
-    for (iVal10 = 0x38; iVal10 != 0; iVal10 = iVal10 + -1) {
+    byteValue4 = false;
+    ptrVal13 = localVar_188;
+    for (node = 0x38; node != 0; node = node + -1) {
       *ptrVal13 = 0;
       ptrVal13 = ptrVal13 + 1;
     }
-    *(uint32_t *)(arg1 + 0x710) = 0;
-    *(uint32_t *)(arg1 + 0x714) = 0;
-    if (*(int32_t *)(iVal12 + 0x3b6c) != 0) {
-      iVal10 = Graph_GetNode(*(int32_t *)(iVal12 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x3e2c)));
-      dPtr9 = arg3;
-      dPtr15 = &local_180;
-      for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
-        *(uint32_t *)dPtr15 = *(uint32_t *)dPtr9;
-        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
-        dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
+    *(uint32_t *)(human + 0x710) = 0;
+    *(uint32_t *)(human + 0x714) = 0;
+    if (*(int32_t *)(intValue12 + 0x3b6c) != 0) {
+      node = Graph_GetNode(*(int32_t *)(intValue12 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x3e2c)));
+      doublePtr9 = targetOffset;
+      doublePtr15 = &localVar_180;
+      for (intValue11 = 6; intValue11 != 0; intValue11 = intValue11 + -1) {
+        *(uint32_t *)doublePtr15 = *(uint32_t *)doublePtr9;
+        doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
+        doublePtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr15 + 4));
       }
-      local_170 = (double)((float)local_170 - igi_subpiece32((const void *)&(local_208), 0));
-      if (iVal10 != 0) {
-        local_13c = *(uint32_t *)(iVal10 + 0x138);
-        local_130 = 1;
-        local_150 = 0.0;
-        local_14c = 0;
-        local_148 = 0x3f800000;
+      localVar_170 = (double)((float)localVar_170 - igi_subpiece32((const void *)&(localVar_208), 0));
+      if (node != 0) {
+        localVar_13c = *(uint32_t *)(node + 0x138);
+        localVar_130 = 1;
+        localVar_150 = 0.0;
+        localVar_14c = 0;
+        localVar_148 = 0x3f800000;
       }
-      iVal10 = List_Count();
-      if (iVal10 < 1) {
-        iVal10 = Graph_GetNode(*(uint32_t *)(iVal12 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x3e2c)));
-        if (iVal10 != 0) {
-          Graph_GetNodePos(&local_1f8,iVal10);
-          local_170 = local_1e8;
+      node = List_Count();
+      if (node < 1) {
+        node = Graph_GetNode(*(uint32_t *)(intValue12 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x3e2c)));
+        if (node != 0) {
+          Graph_GetNodePos(&localVar_1f8,node);
+          localVar_170 = localVar_1e8;
         }
       }
       else {
-        ptrVal13 = *(int32_t **)(iVal12 + 0xe0);
-        local_220[0] = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_220[0]), 4)) << 32) | ((uint64_t)(ptrVal13) & 0xFFFFFFFFULL)));
+        ptrVal13 = *(int32_t **)(intValue12 + 0xe0);
+        localVar_220[0] = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_220[0]), 4)) << 32) | ((uint64_t)(ptrVal13) & 0xFFFFFFFFULL)));
         if (*ptrVal13 != 0) {
-          cVal5 = Vec3d_IsZero();
-          if (cVal5 != '\0') {
-            dPtr9 = &local_180;
-            uPtr8 = (uint32_t *)(arg1 + 0x808);
-            for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-              *uPtr8 = *(uint32_t *)dPtr9;
-              dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
-              uPtr8 = uPtr8 + 1;
+          zero = Vec3d_IsZero();
+          if (zero != '\0') {
+            doublePtr9 = &localVar_180;
+            pos = (uint32_t *)(human + 0x808);
+            for (node = 6; node != 0; node = node + -1) {
+              *pos = *(uint32_t *)doublePtr9;
+              doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
+              pos = pos + 1;
             }
-            dPtr9 = &local_180;
-            uPtr8 = (uint32_t *)(arg1 + 0x820);
-            for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-              *uPtr8 = *(uint32_t *)dPtr9;
-              dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
-              uPtr8 = uPtr8 + 1;
+            doublePtr9 = &localVar_180;
+            pos = (uint32_t *)(human + 0x820);
+            for (node = 6; node != 0; node = node + -1) {
+              *pos = *(uint32_t *)doublePtr9;
+              doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
+              pos = pos + 1;
             }
-            ptrVal13 = igi_subpiece32((const void *)&(local_220[0]), 0);
+            ptrVal13 = igi_subpiece32((const void *)&(localVar_220[0]), 0);
           }
-          uVal7 = MoveItem_GetPos(ptrVal13,(uint32_t *)(arg1 + 0x820));
-          fVal17 = (long double)Vec3d_Distance(uVal7);
-          if ((long double)100.0 < fVal17) {
-            uPtr8 = (uint32_t *)(arg1 + 0x820);
-            uPtr14 = (uint32_t *)(arg1 + 0x808);
-            for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-              *uPtr14 = *uPtr8;
-              uPtr8 = uPtr8 + 1;
-              uPtr14 = uPtr14 + 1;
+          event13 = MoveItem_GetPos(ptrVal13,(uint32_t *)(human + 0x820));
+          floatValue17 = (long double)Vec3d_Distance(event13);
+          if ((long double)100.0 < floatValue17) {
+            pos = (uint32_t *)(human + 0x820);
+            uintPtr14 = (uint32_t *)(human + 0x808);
+            for (node = 6; node != 0; node = node + -1) {
+              *uintPtr14 = *pos;
+              pos = pos + 1;
+              uintPtr14 = uintPtr14 + 1;
             }
-            uPtr8 = (uint32_t *)MoveItem_GetPos();
-            uPtr14 = (uint32_t *)(arg1 + 0x820);
-            for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-              *uPtr14 = *uPtr8;
-              uPtr8 = uPtr8 + 1;
-              uPtr14 = uPtr14 + 1;
+            pos = (uint32_t *)MoveItem_GetPos();
+            uintPtr14 = (uint32_t *)(human + 0x820);
+            for (node = 6; node != 0; node = node + -1) {
+              *uintPtr14 = *pos;
+              pos = pos + 1;
+              uintPtr14 = uintPtr14 + 1;
             }
           }
-          local_1f8 = *(double *)(arg1 + 0x820) - local_180;
-          iVal10 = arg1 + 0x820;
-          local_1f0 = *(double *)(arg1 + 0x828) - local_178;
-          local_1e8 = *(double *)(arg1 + 0x830) - local_170;
-          cVal5 = Vec3d_IsZero();
-          if (cVal5 == '\0') {
-            fVal17 = (long double)Vec3d_Length();
-            local_220[0] = (double)fVal17;
-            local_1d0 = *(double *)(arg1 + 0x830) - *(double *)(arg1 + 0x818);
-            iVal11 = arg1 + 0x808;
-            fVal17 = (long double)Vec3d_Distance(iVal10,iVal11);
-            if ((long double)0.0 <= (long double)local_220[0] / fVal17) {
-              fVal17 = (long double)Vec3d_Distance(iVal10,iVal11);
-              if ((long double)local_220[0] / fVal17 <= (long double)1.0) {
-                fVal17 = (long double)Vec3d_Distance(iVal10,iVal11);
-                fVal17 = (long double)local_220[0] / fVal17;
+          localVar_1f8 = *(double *)(human + 0x820) - localVar_180;
+          node = human + 0x820;
+          localVar_1f0 = *(double *)(human + 0x828) - localVar_178;
+          localVar_1e8 = *(double *)(human + 0x830) - localVar_170;
+          zero = Vec3d_IsZero();
+          if (zero == '\0') {
+            floatValue17 = (long double)Vec3d_Length();
+            localVar_220[0] = (double)floatValue17;
+            localVar_1d0 = *(double *)(human + 0x830) - *(double *)(human + 0x818);
+            intValue11 = human + 0x808;
+            floatValue17 = (long double)Vec3d_Distance(node,intValue11);
+            if ((long double)0.0 <= (long double)localVar_220[0] / floatValue17) {
+              floatValue17 = (long double)Vec3d_Distance(node,intValue11);
+              if ((long double)localVar_220[0] / floatValue17 <= (long double)1.0) {
+                floatValue17 = (long double)Vec3d_Distance(node,intValue11);
+                floatValue17 = (long double)localVar_220[0] / floatValue17;
               }
               else {
-                fVal17 = (long double)1.0;
+                floatValue17 = (long double)1.0;
               }
             }
             else {
-              fVal17 = (long double)0.0;
+              floatValue17 = (long double)0.0;
             }
-            local_170 = (double)(((long double)1.0 - fVal17) * (long double)local_1d0 +
-                                (long double)*(double *)(arg1 + 0x818));
+            localVar_170 = (double)(((long double)1.0 - floatValue17) * (long double)localVar_1d0 +
+                                (long double)*(double *)(human + 0x818));
           }
           else {
-            local_170 = *(double *)(arg1 + 0x830);
+            localVar_170 = *(double *)(human + 0x830);
           }
         }
       }
-      if (*(char *)(*(int32_t *)(iVal12 + 0x3b6c) + 100) == '\0') {
+      if (*(char *)(*(int32_t *)(intValue12 + 0x3b6c) + 100) == '\0') {
         Human_ClearPlatform();
       }
-      else if (*(int32_t *)(arg1 + 0x76c) == 0) {
-        Human_SetPlatform(arg1,*(uint32_t *)(*(int32_t *)(iVal12 + 0x3b6c) + 0x14));
-        bVal4 = true;
+      else if (*(int32_t *)(human + 0x76c) == 0) {
+        Human_SetPlatform(human,*(uint32_t *)(*(int32_t *)(intValue12 + 0x3b6c) + 0x14));
+        byteValue4 = true;
         goto label_00462846;
       }
-      bVal4 = true;
+      byteValue4 = true;
     }
 label_00462846:
-    if (local_130 != 0) goto label_0046285a;
+    if (localVar_130 != 0) goto label_0046285a;
 label_00462984:
-    iVal12 = local_188[0];
+    intValue12 = localVar_188[0];
 label_0046298b:
-    if (!bVal4) {
-      *arg5 = *arg5 & 0xfffffffb;
-      Human_SetGround(arg1,0);
-      *(uint32_t *)(arg1 + 0x728) = 0;
-      *(uint32_t *)(arg1 + 0x72c) = 0;
-      *(uint32_t *)(arg1 + 0x730) = 0;
+    if (!byteValue4) {
+      *bits = *bits & 0xfffffffb;
+      Human_SetGround(human,0);
+      *(uint32_t *)(human + 0x728) = 0;
+      *(uint32_t *)(human + 0x72c) = 0;
+      *(uint32_t *)(human + 0x730) = 0;
       goto label_00462a8a;
     }
   }
-  *arg5 = *arg5 | 4;
-  arg3[2] = (double)(igi_subpiece32((const void *)&(local_208), 0) + (float)local_170);
-  if (iVal12 == 0) {
-    Human_SetGround(arg1,0);
-    *(uint32_t *)(arg1 + 0x728) = 0;
-    *(uint32_t *)(arg1 + 0x72c) = 0;
-    *(uint32_t *)(arg1 + 0x730) = 0;
+  *bits = *bits | 4;
+  targetOffset[2] = (double)(igi_subpiece32((const void *)&(localVar_208), 0) + (float)localVar_170);
+  if (intValue12 == 0) {
+    Human_SetGround(human,0);
+    *(uint32_t *)(human + 0x728) = 0;
+    *(uint32_t *)(human + 0x72c) = 0;
+    *(uint32_t *)(human + 0x730) = 0;
   }
   else {
-    Human_SetGround(arg1,iVal12);
+    Human_SetGround(human,intValue12);
   }
-  stackU_200 = 0;
-  local_210 = *arg3 - *arg2;
-  stackU_1fc = 0;
-  local_208 = arg3[1] - arg2[1];
-  if ((local_210 == 0.0) && (local_208 == 0.0)) {
-    fVal17 = (long double)0.0;
+  stackUint_200 = 0;
+  localVar_210 = *targetOffset - *from;
+  stackUint_1fc = 0;
+  localVar_208 = targetOffset[1] - from[1];
+  if ((localVar_210 == 0.0) && (localVar_208 == 0.0)) {
+    floatValue17 = (long double)0.0;
   }
   else {
-    fVal17 = (long double)Vec3d_Length();
-    fVal18 = (long double)arg3[2] - (long double)arg2[2];
-    fVal17 = (long double)Math_ASin((double)(fVal18 / SQRT(fVal17 * fVal17 + fVal18 * fVal18)));
+    floatValue17 = (long double)Vec3d_Length();
+    floatValue18 = (long double)targetOffset[2] - (long double)from[2];
+    floatValue17 = (long double)Math_ASin((double)(floatValue18 / SQRT(floatValue17 * floatValue17 + floatValue18 * floatValue18)));
   }
-  *(float *)(arg1 + 0x718) = (float)fVal17;
-  *(float *)(arg1 + 0x71c) = (float)(fVal17 * (long double)0.63661975);
+  *(float *)(human + 0x718) = (float)floatValue17;
+  *(float *)(human + 0x71c) = (float)(floatValue17 * (long double)0.63661975);
 label_00462a8a:
-  ptrVal13 = local_188;
-  ptrVal16 = (int32_t *)(arg1 + 0x6a0);
-  for (iVal12 = 0x1c; iVal12 != 0; iVal12 = iVal12 + -1) {
+  ptrVal13 = localVar_188;
+  ptrVal16 = (int32_t *)(human + 0x6a0);
+  for (intValue12 = 0x1c; intValue12 != 0; intValue12 = intValue12 + -1) {
     *ptrVal16 = *ptrVal13;
     ptrVal13 = ptrVal13 + 1;
     ptrVal16 = ptrVal16 + 1;
   }
-  if (local_130 == 0) {
-    *(uint32_t *)(arg1 + 0x7ec) = 0;
-    return;
+  if (localVar_130 == 0) {
+    *(uint32_t *)(human + 0x7ec) = 0;
+    return 0;
   }
-  dPtr9 = &local_180;
-  uPtr8 = (uint32_t *)(arg1 + 2000);
-  for (iVal12 = 6; iVal12 != 0; iVal12 = iVal12 + -1) {
-    *uPtr8 = *(uint32_t *)dPtr9;
-    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
-    uPtr8 = uPtr8 + 1;
+  doublePtr9 = &localVar_180;
+  pos = (uint32_t *)(human + 2000);
+  for (intValue12 = 6; intValue12 != 0; intValue12 = intValue12 + -1) {
+    *pos = *(uint32_t *)doublePtr9;
+    doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
+    pos = pos + 1;
   }
-  *(float *)(arg1 + 0x7f0) = (float)*(double *)(arg1 + 0x710);
-  fPtr1 = (float *)(arg1 + 0x7f4);
-  *fPtr1 = local_150;
-  *(uint32_t *)(arg1 + 0x7f8) = local_14c;
-  *(uint32_t *)(arg1 + 0x7fc) = local_148;
-  if (((*fPtr1 != 0.0) || (*(float *)(arg1 + 0x7f8) != 0.0)) ||
-     (*(float *)(arg1 + 0x7fc) != 0.0)) {
-    fVal3 = 1.0 / SQRT(*(float *)(arg1 + 0x7fc) * *(float *)(arg1 + 0x7fc) +
-                       *(float *)(arg1 + 0x7f8) * *(float *)(arg1 + 0x7f8) + *fPtr1 * *fPtr1
+  *(float *)(human + 0x7f0) = (float)*(double *)(human + 0x710);
+  floatPtr1 = (float *)(human + 0x7f4);
+  *floatPtr1 = localVar_150;
+  *(uint32_t *)(human + 0x7f8) = localVar_14c;
+  *(uint32_t *)(human + 0x7fc) = localVar_148;
+  if (((*floatPtr1 != 0.0) || (*(float *)(human + 0x7f8) != 0.0)) ||
+     (*(float *)(human + 0x7fc) != 0.0)) {
+    floatValue3 = 1.0 / SQRT(*(float *)(human + 0x7fc) * *(float *)(human + 0x7fc) +
+                       *(float *)(human + 0x7f8) * *(float *)(human + 0x7f8) + *floatPtr1 * *floatPtr1
                       );
-    *fPtr1 = *fPtr1 * fVal3;
-    *(float *)(arg1 + 0x7f8) = *(float *)(arg1 + 0x7f8) * fVal3;
-    *(float *)(arg1 + 0x7fc) = *(float *)(arg1 + 0x7fc) * fVal3;
+    *floatPtr1 = *floatPtr1 * floatValue3;
+    *(float *)(human + 0x7f8) = *(float *)(human + 0x7f8) * floatValue3;
+    *(float *)(human + 0x7fc) = *(float *)(human + 0x7fc) * floatValue3;
   }
-  *(uint32_t *)(arg1 + 0x7ec) = 1;
-  return;
+  *(uint32_t *)(human + 0x7ec) = 1;
+  return 0;
 }

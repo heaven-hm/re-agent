@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Draw
  * Module    : menu
- * Signature : uint32_t AsciiBox_Draw(double arg1)
+ * Signature : uint32_t AsciiBox_Draw(double angleBeta)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "menu.h"
 
-uint32_t AsciiBox_Draw(double arg1)
+uint32_t AsciiBox_Draw(double angleBeta)
 {
-  char * cPtr1;
-  char cVal2;
-  int32_t iVal3;
-  uint16_t uVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  char * cPtr8;
-  int32_t stackI_c;
-  int32_t stackI_8;
+  char * charPtr1;
+  char charValue2;
+  int32_t intValue3;
+  uint16_t type;
+  int32_t fade;
+  int32_t drawEvent;
+  int32_t mode;
+  char * charPtr8;
+  int32_t stackInt_c;
+  int32_t stackInt_8;
 
-  iVal3 = (int32_t)arg1;
-  iVal5 = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)));
-  arg1 = (float)(iVal5 + -8) * 0.125;
-  if (arg1 <= 0.0) {
-    arg1 = 0.0;
+  intValue3 = (int32_t)angleBeta;
+  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)angleBeta + 0x44)));
+  angleBeta = (float)(fade + -8) * 0.125;
+  if (angleBeta <= 0.0) {
+    angleBeta = 0.0;
   }
-  SlideBar_SetRange(*(uint32_t *)(iVal3 + 0xf4),
-                    *(int32_t *)(iVal3 + 0x28) + -0x13 + *(int32_t *)(iVal3 + 0x20),
-                    *(uint32_t *)(iVal3 + 0x24),0,*(uint32_t *)(iVal3 + 0x2c),
-                    *(uint32_t *)(iVal3 + 0xe4));
-  uVal4 = MenuWindow_GetType();
-  iVal5 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal4 + iVal5 * 0x180])(iVal3);
-  iVal5 = *(int32_t *)(iVal3 + 0xf4);
-  iVal6 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[iVal6 * 0x180 + (uint32_t)*(uint16_t *)(iVal5 + 0x1c)])(iVal5);
-  if ((*(int32_t *)(iVal3 + 0xd4) != 0) && (*(int32_t *)(iVal3 + 0xdc) != 0)) {
-    cPtr8 = *(char **)(iVal3 + 0xe0);
-    stackI_8 = (*(int32_t *)(iVal3 + 0x2c) + -4) / *(int32_t *)(iVal3 + 0xec);
-    iVal5 = *(int32_t *)(iVal3 + 0xe4) - *(int32_t *)(iVal3 + 0xe8);
-    if (iVal5 <= stackI_8) {
-      stackI_8 = iVal5;
+  SlideBar_SetRange(*(uint32_t *)(intValue3 + 0xf4),
+                    *(int32_t *)(intValue3 + 0x28) + -0x13 + *(int32_t *)(intValue3 + 0x20),
+                    *(uint32_t *)(intValue3 + 0x24),0,*(uint32_t *)(intValue3 + 0x2c),
+                    *(uint32_t *)(intValue3 + 0xe4));
+  type = MenuWindow_GetType();
+  fade = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue3);
+  fade = *(int32_t *)(intValue3 + 0xf4);
+  drawEvent = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[drawEvent * 0x180 + (uint32_t)*(uint16_t *)(fade + 0x1c)])(fade);
+  if ((*(int32_t *)(intValue3 + 0xd4) != 0) && (*(int32_t *)(intValue3 + 0xdc) != 0)) {
+    charPtr8 = *(char **)(intValue3 + 0xe0);
+    stackInt_8 = (*(int32_t *)(intValue3 + 0x2c) + -4) / *(int32_t *)(intValue3 + 0xec);
+    fade = *(int32_t *)(intValue3 + 0xe4) - *(int32_t *)(intValue3 + 0xe8);
+    if (fade <= stackInt_8) {
+      stackInt_8 = fade;
     }
-    iVal5 = Display_GetMode();
-    iVal5 = *(int32_t *)(iVal5 + 4);
-    iVal6 = *(int32_t *)(iVal3 + 0x20);
-    iVal7 = Display_GetMode();
-    stackI_c = (*(int32_t *)(iVal7 + 8) >> 1) + -0xec + *(int32_t *)(iVal3 + 0x24);
-    if (0 < stackI_8) {
+    fade = Display_GetMode();
+    fade = *(int32_t *)(fade + 4);
+    drawEvent = *(int32_t *)(intValue3 + 0x20);
+    mode = Display_GetMode();
+    stackInt_c = (*(int32_t *)(mode + 8) >> 1) + -0xec + *(int32_t *)(intValue3 + 0x24);
+    if (0 < stackInt_8) {
       do {
-        Text_SetString(*(uint32_t *)(iVal3 + 0xd8),cPtr8);
-        *(float *)(*(int32_t *)(iVal3 + 0xd8) + 4) = (float)((iVal5 >> 1) + -0x13c + iVal6);
-        *(float *)(*(int32_t *)(iVal3 + 0xd8) + 8) = (float)stackI_c;
-        *(uint32_t *)(*(int32_t *)(iVal3 + 0xd8) + 0x14) = 0x43000000;
-        *(uint32_t *)(*(int32_t *)(iVal3 + 0xd8) + 0x18) = 0x43000000;
-        *(uint32_t *)(*(int32_t *)(iVal3 + 0xd8) + 0x1c) = 0x43000000;
-        *(uint32_t *)(*(int32_t *)(iVal3 + 0xd8) + 0x24) =
-             *(uint32_t *)(*(int32_t *)(iVal3 + 0xd8) + 0x24) | 0x80000;
-        *(float *)(*(int32_t *)(iVal3 + 0xd8) + 0x10) = arg1;
-        Text_DrawAlt(*(uint32_t *)(iVal3 + 0xd8));
-        cVal2 = *cPtr8;
-        while (cVal2 != '\0') {
-          cPtr1 = cPtr8 + 1;
-          cPtr8 = cPtr8 + 1;
-          cVal2 = *cPtr1;
+        Text_SetString(*(uint32_t *)(intValue3 + 0xd8),charPtr8);
+        *(float *)(*(int32_t *)(intValue3 + 0xd8) + 4) = (float)((fade >> 1) + -0x13c + drawEvent);
+        *(float *)(*(int32_t *)(intValue3 + 0xd8) + 8) = (float)stackInt_c;
+        *(uint32_t *)(*(int32_t *)(intValue3 + 0xd8) + 0x14) = 0x43000000;
+        *(uint32_t *)(*(int32_t *)(intValue3 + 0xd8) + 0x18) = 0x43000000;
+        *(uint32_t *)(*(int32_t *)(intValue3 + 0xd8) + 0x1c) = 0x43000000;
+        *(uint32_t *)(*(int32_t *)(intValue3 + 0xd8) + 0x24) =
+             *(uint32_t *)(*(int32_t *)(intValue3 + 0xd8) + 0x24) | 0x80000;
+        *(float *)(*(int32_t *)(intValue3 + 0xd8) + 0x10) = angleBeta;
+        Text_DrawAlt(*(uint32_t *)(intValue3 + 0xd8));
+        charValue2 = *charPtr8;
+        while (charValue2 != '\0') {
+          charPtr1 = charPtr8 + 1;
+          charPtr8 = charPtr8 + 1;
+          charValue2 = *charPtr1;
         }
-        cPtr8 = cPtr8 + 1;
-        stackI_c = stackI_c + *(int32_t *)(iVal3 + 0xec);
-        stackI_8 = stackI_8 + -1;
-      } while (stackI_8 != 0);
+        charPtr8 = charPtr8 + 1;
+        stackInt_c = stackInt_c + *(int32_t *)(intValue3 + 0xec);
+        stackInt_8 = stackInt_8 + -1;
+      } while (stackInt_8 != 0);
     }
   }
-  *(int32_t *)(iVal3 + 0x28) = *(int32_t *)(iVal3 + 0x28) + -0x14;
-  MenuWindow_DrawEnd(iVal3,0x3f000000,arg1,0);
-  *(int32_t *)(iVal3 + 0x28) = *(int32_t *)(iVal3 + 0x28) + 0x14;
-  return;
+  *(int32_t *)(intValue3 + 0x28) = *(int32_t *)(intValue3 + 0x28) + -0x14;
+  MenuWindow_DrawEnd(intValue3,0x3f000000,angleBeta,0);
+  *(int32_t *)(intValue3 + 0x28) = *(int32_t *)(intValue3 + 0x28) + 0x14;
+  return 0;
 }

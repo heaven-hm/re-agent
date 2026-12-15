@@ -17,10 +17,10 @@
 
 uint32_t CD_Stop(void)
 {
-  uint32_t local_4;
+  uint32_t localVar_4;
 
-  local_4 = 0;
-  mciSendCommandA(globalData_005ca130,0x808,0,(uintptr_t)&local_4);
+  localVar_4 = 0;
+  mciSendCommandA(globalData_005ca130,0x808,0,(uintptr_t)&localVar_4);
   _globalData_00543918 = 0xffffffff;
-  return;
+  return 0;
 }

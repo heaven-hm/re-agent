@@ -3,7 +3,7 @@
  *
  * Name      : Parse_Block
  * Module    : script
- * Signature : uint32_t Parse_Block(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Parse_Block(int32_t param1, uint32_t * param2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,81 +15,81 @@
  */
 #include "script.h"
 
-uint32_t Parse_Block(int32_t arg1, uint32_t *arg2)
+uint32_t Parse_Block(int32_t param1, uint32_t * param2)
 {
-  uint32_t * uPtr1;
-  bool bVal2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t uVal6;
-  char * cPtr7;
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t * uintPtr1;
+  bool byteValue2;
+  uint32_t * alloc;
+  int32_t intValue4;
+  uint32_t * alloc2;
+  uint32_t uintValue6;
+  char * charPtr7;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  *arg2 = 0;
-  uPtr3 = (uint32_t *)Mem_Alloc(0x18,4);
-  uPtr1 = uPtr3 + 3;
-  uPtr3[2] = 1;
-  uPtr3[1] = 0;
-  *uPtr3 = 0;
-  *uPtr1 = uPtr3 + 4;
-  uPtr3[5] = uPtr1;
-  uPtr3[4] = 0;
-  iVal4 = Parse_Keyword(arg1);
-  if (iVal4 == 1) {
-    iVal4 = Lexer_Next(arg1,arg1 + 8);
-    if (iVal4 == 0) {
+  *param2 = 0;
+  alloc = (uint32_t *)Mem_Alloc(0x18,4);
+  uintPtr1 = alloc + 3;
+  alloc[2] = 1;
+  alloc[1] = 0;
+  *alloc = 0;
+  *uintPtr1 = alloc + 4;
+  alloc[5] = uintPtr1;
+  alloc[4] = 0;
+  intValue4 = Parse_Keyword(param1);
+  if (intValue4 == 1) {
+    intValue4 = Lexer_Next(param1,param1 + 8);
+    if (intValue4 == 0) {
       Script_Error(string_Unexpected_end_of_file_00547db8);
-      Block_Free(uPtr3);
+      Block_Free(alloc);
       return 0;
     }
-    bVal2 = false;
+    byteValue2 = false;
   }
   else {
-    bVal2 = true;
+    byteValue2 = true;
   }
   do {
-    iVal4 = Parse_Keyword(arg1);
-    if (iVal4 == 0) {
-      iVal4 = Expr_ParseTokens(arg1,&local_4,0,0);
-      if (iVal4 == 0) {
+    intValue4 = Parse_Keyword(param1);
+    if (intValue4 == 0) {
+      intValue4 = Expr_ParseTokens(param1,&localVar_4,0,0);
+      if (intValue4 == 0) {
         if (globalData_00a965a8 == 0) goto label_004bf376;
-        cPtr7 = string_Script_error_Aborting_00547d80;
+        charPtr7 = string_Script_error_Aborting_00547d80;
         goto label_004bf36e;
       }
-      uPtr5 = (uint32_t *)Mem_Alloc(0x10,4);
-      uPtr5[2] = 7;
-      uPtr5[1] = 0;
-      *uPtr5 = 0;
-      uPtr5[3] = local_4;
-      List_AddTail(uPtr1,uPtr5);
+      alloc2 = (uint32_t *)Mem_Alloc(0x10,4);
+      alloc2[2] = 7;
+      alloc2[1] = 0;
+      *alloc2 = 0;
+      alloc2[3] = localVar_4;
+      List_AddTail(uintPtr1,alloc2);
     }
     else {
-      if (iVal4 == 2) {
-        if (bVal2) {
-          uVal6 = Lexer_Line(arg1);
-          Script_Error(string_Unexpected_in_line_d_00547d9c,uVal6);
-          Block_Free(uPtr3);
+      if (intValue4 == 2) {
+        if (byteValue2) {
+          uintValue6 = Lexer_Line(param1);
+          Script_Error(string_Unexpected_in_line_d_00547d9c,uintValue6);
+          Block_Free(alloc);
           return 0;
         }
-        *arg2 = uPtr3;
+        *param2 = alloc;
         return 1;
       }
-      iVal4 = Parse_Statement(arg1,&local_8);
-      if (iVal4 == 0) goto label_004bf376;
-      List_AddTail(uPtr1,local_8);
+      intValue4 = Parse_Statement(param1,&localVar_8);
+      if (intValue4 == 0) goto label_004bf376;
+      List_AddTail(uintPtr1,localVar_8);
     }
-    if (bVal2) {
-      *arg2 = uPtr3;
+    if (byteValue2) {
+      *param2 = alloc;
       return 1;
     }
-    iVal4 = Lexer_Next(arg1,arg1 + 8);
-  } while (iVal4 != 0);
-  cPtr7 = string_Unexpected_end_of_file_00547db8;
+    intValue4 = Lexer_Next(param1,param1 + 8);
+  } while (intValue4 != 0);
+  charPtr7 = string_Unexpected_end_of_file_00547db8;
 label_004bf36e:
-  Script_Error(cPtr7);
+  Script_Error(charPtr7);
 label_004bf376:
-  Block_Free(uPtr3);
+  Block_Free(alloc);
   return 0;
 }

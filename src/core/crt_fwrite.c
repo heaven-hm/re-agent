@@ -3,9 +3,9 @@
  *
  * Name      : crt_fwrite
  * Module    : core
- * Signature : uint32_t crt_fwrite(char *arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
+ * Signature : uint32_t crt_fwrite(char * buffer, uint32_t size, uint32_t count, int32_t * filePtr)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,70 +15,70 @@
  */
 #include "core.h"
 
-uint32_t crt_fwrite(char *arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
+uint32_t crt_fwrite(char * buffer, uint32_t size, uint32_t count, int32_t * filePtr)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
 
-  ptrVal1 = arg4;
-  uVal5 = arg2 * arg3;
-  if (uVal5 == 0) {
-    arg3 = 0;
+  ptrVal1 = filePtr;
+  uintValue5 = size * count;
+  if (uintValue5 == 0) {
+    count = 0;
   }
   else {
-    uVal4 = uVal5;
-    if ((*(uint16_t *)(arg4 + 3) & 0x10c) == 0) {
-      arg4 = (int32_t *)0x1000;
+    uintValue4 = uintValue5;
+    if ((*(uint16_t *)(filePtr + 3) & 0x10c) == 0) {
+      filePtr = (int32_t *)0x1000;
     }
     else {
-      arg4 = (int32_t *)arg4[6];
+      filePtr = (int32_t *)filePtr[6];
     }
     do {
-      if (((ptrVal1[3] & 0x108U) == 0) || (uVal6 = ptrVal1[1], uVal6 == 0)) {
-        if (arg4 <= uVal4) {
-          if (((ptrVal1[3] & 0x108U) != 0) && (iVal2 = Unresolved_004A6BD2(ptrVal1), iVal2 != 0)) {
+      if (((ptrVal1[3] & 0x108U) == 0) || (uintValue6 = ptrVal1[1], uintValue6 == 0)) {
+        if (filePtr <= uintValue4) {
+          if (((ptrVal1[3] & 0x108U) != 0) && (intValue2 = Crt_FileFlush(ptrVal1), intValue2 != 0)) {
 label_00516e7a:
-            return (uVal5 - uVal4) / arg2;
+            return (uintValue5 - uintValue4) / size;
           }
-          if (arg4 == (int32_t *)0x0) {
-            uVal6 = uVal4;
+          if (filePtr == (int32_t *)0x0) {
+            uintValue6 = uintValue4;
           }
           else {
-            uVal6 = uVal4 - uVal4 % (uint32_t)arg4;
+            uintValue6 = uintValue4 - uintValue4 % (uint32_t)filePtr;
           }
-          uVal3 = Unresolved_004ABEC7(ptrVal1[4],arg1,uVal6);
-          if ((uVal3 == 0xffffffff) || (uVal4 = uVal4 - uVal3, uVal3 < uVal6)) {
+          uintValue3 = Crt_DescriptorWrite(ptrVal1[4],buffer,uintValue6);
+          if ((uintValue3 == 0xffffffff) || (uintValue4 = uintValue4 - uintValue3, uintValue3 < uintValue6)) {
             ptrVal1[3] = ptrVal1[3] | 0x20;
             goto label_00516e7a;
           }
           goto label_00516e31;
         }
-        iVal2 = crt_flsbuf((int32_t)*arg1,ptrVal1);
-        if (iVal2 == -1) goto label_00516e7a;
-        arg1 = arg1 + 1;
-        arg4 = (int32_t *)ptrVal1[6];
-        uVal4 = uVal4 - 1;
-        if ((int32_t)arg4 < 1) {
-          arg4 = (int32_t *)0x1;
+        intValue2 = crt_flsbuf((int32_t)*buffer,ptrVal1);
+        if (intValue2 == -1) goto label_00516e7a;
+        buffer = buffer + 1;
+        filePtr = (int32_t *)ptrVal1[6];
+        uintValue4 = uintValue4 - 1;
+        if ((int32_t)filePtr < 1) {
+          filePtr = (int32_t *)0x1;
         }
       }
       else {
-        uVal3 = uVal4;
-        if (uVal6 <= uVal4) {
-          uVal3 = uVal6;
+        uintValue3 = uintValue4;
+        if (uintValue6 <= uintValue4) {
+          uintValue3 = uintValue6;
         }
-        Unresolved_004AA7B0(*ptrVal1,arg1,uVal3);
-        ptrVal1[1] = ptrVal1[1] - uVal3;
-        *ptrVal1 = *ptrVal1 + uVal3;
-        uVal4 = uVal4 - uVal3;
+        Crt_MemoryCopy(*ptrVal1,buffer,uintValue3);
+        ptrVal1[1] = ptrVal1[1] - uintValue3;
+        *ptrVal1 = *ptrVal1 + uintValue3;
+        uintValue4 = uintValue4 - uintValue3;
 label_00516e31:
-        arg1 = arg1 + uVal3;
+        buffer = buffer + uintValue3;
       }
-    } while (uVal4 != 0);
+    } while (uintValue4 != 0);
   }
-  return arg3;
+  return count;
 }

@@ -18,5 +18,5 @@
 uint32_t CameraControl_Shutdown(void)
 {
   TaskType_Free(globalData_0054d974);
-  return;
+  return 0;
 }

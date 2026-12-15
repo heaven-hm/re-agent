@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_Run
  * Module    : menu
- * Signature : uint32_t MenuItemTask_Run(int32_t arg1)
+ * Signature : uint32_t MenuItemTask_Run(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,216 +15,216 @@
  */
 #include "menu.h"
 
-uint32_t MenuItemTask_Run(int32_t arg1)
+uint32_t MenuItemTask_Run(int32_t task)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
   int32_t * ptrVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
+  uint32_t commitEvent;
+  int32_t selected;
   int32_t * ptrVal5;
-  uint32_t * uPtr6;
-  int32_t iVal7;
-  int32_t iVal8;
+  uint32_t * uintPtr6;
+  int32_t intValue7;
+  int32_t intValue8;
   int32_t * ptrVal9;
-  int32_t iVal10;
-  int32_t iVal11;
-  uint32_t * stackUPtr_28;
+  int32_t intValue10;
+  int32_t intValue11;
+  uint32_t * stackUintPtr_28;
   int64_t lStack_24;
-  int32_t stackI_1c;
-  int32_t stackI_18;
-  int32_t stackI_14;
-  int32_t stackI_10;
-  int32_t stackI_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  int32_t stackInt_1c;
+  int32_t stackInt_18;
+  int32_t stackInt_14;
+  int32_t stackInt_10;
+  int32_t stackInt_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  uPtr6 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
+  uintPtr6 = *(uint32_t **)(task + 8);
+  if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
     do {
-      ptrVal9 = (int32_t *)*uPtr6;
+      ptrVal9 = (int32_t *)*uintPtr6;
       if (ptrVal9 == (int32_t *)0x0) {
-        uVal3 = 0;
+        commitEvent = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
+        commitEvent = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = commitEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal3 = MenuItem_GetCommitEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0)
+      commitEvent = MenuItem_GetCommitEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6,0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])(uintPtr6,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr6 != (uint32_t *)0x0);
+      uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr6 != (uint32_t *)0x0);
   }
-  uPtr6 = *(uint32_t **)(arg1 + 8);
-  uPtr1 = (uint32_t *)(arg1 + 0x20);
-  *(uint32_t **)(arg1 + 0x28) = uPtr1;
-  *(uint32_t *)(arg1 + 0x24) = 0;
-  *uPtr1 = (uint32_t *)(arg1 + 0x24);
-  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
+  uintPtr6 = *(uint32_t **)(task + 8);
+  uintPtr1 = (uint32_t *)(task + 0x20);
+  *(uint32_t **)(task + 0x28) = uintPtr1;
+  *(uint32_t *)(task + 0x24) = 0;
+  *uintPtr1 = (uint32_t *)(task + 0x24);
+  if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
     do {
-      ptrVal9 = (int32_t *)*uPtr6;
+      ptrVal9 = (int32_t *)*uintPtr6;
       if (ptrVal9 == (int32_t *)0x0) {
-        uVal3 = 0;
+        commitEvent = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
+        commitEvent = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = commitEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr6[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr6[7] * 4))(uPtr6);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr6[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr6[7] * 4))(uintPtr6);
       }
-      uPtr6 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uintPtr6 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uPtr6 != (uint32_t *)0x0);
+    } while (uintPtr6 != (uint32_t *)0x0);
   }
-  uPtr6 = *(uint32_t **)(arg1 + 8);
-  stackUPtr_28 = uPtr1;
-  if (*uPtr6 != 0) {
-    while (uPtr6 != (uint32_t *)0x0) {
-      ptrVal9 = (int32_t *)*uPtr6;
+  uintPtr6 = *(uint32_t **)(task + 8);
+  stackUintPtr_28 = uintPtr1;
+  if (*uintPtr6 != 0) {
+    while (uintPtr6 != (uint32_t *)0x0) {
+      ptrVal9 = (int32_t *)*uintPtr6;
       if (ptrVal9 == (int32_t *)0x0) {
-        uVal3 = 0;
+        commitEvent = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
+        commitEvent = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = commitEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal3 = MenuItemTask_GetListEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0)
+      commitEvent = MenuItemTask_GetListEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
-                  (uPtr6,&stackUPtr_28);
+        (*(CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])
+                  (uintPtr6,&stackUintPtr_28);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+      uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     }
   }
-  stackU_8 = *(uint32_t *)(arg1 + 0x34);
-  stackI_c = *(int32_t *)(arg1 + 0x30);
-  stackU_4 = ~*(uint32_t *)(arg1 + 0x40) & stackU_8;
-  stackI_14 = stackI_c - *(int32_t *)(arg1 + 0x3c);
-  stackI_10 = *(int32_t *)(arg1 + 0x2c);
-  stackI_18 = stackI_10 - *(int32_t *)(arg1 + 0x38);
-  stackI_1c = 0;
-  if (((stackI_18 == 0) && (stackI_14 == 0)) && ((stackU_8 & 0x70) == 0)) {
-    iVal4 = MenuItem_FindSelected(arg1);
-    if (iVal4 != 0) {
-      stackI_1c = *(int32_t *)(iVal4 + 0x38);
-      uPtr6 = *(uint32_t **)(*(int32_t *)(iVal4 + 0x14) + 8);
-      if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
+  stackUint_8 = *(uint32_t *)(task + 0x34);
+  stackInt_c = *(int32_t *)(task + 0x30);
+  stackUint_4 = ~*(uint32_t *)(task + 0x40) & stackUint_8;
+  stackInt_14 = stackInt_c - *(int32_t *)(task + 0x3c);
+  stackInt_10 = *(int32_t *)(task + 0x2c);
+  stackInt_18 = stackInt_10 - *(int32_t *)(task + 0x38);
+  stackInt_1c = 0;
+  if (((stackInt_18 == 0) && (stackInt_14 == 0)) && ((stackUint_8 & 0x70) == 0)) {
+    selected = MenuItem_FindSelected(task);
+    if (selected != 0) {
+      stackInt_1c = *(int32_t *)(selected + 0x38);
+      uintPtr6 = *(uint32_t **)(*(int32_t *)(selected + 0x14) + 8);
+      if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
         do {
-          ptrVal9 = (int32_t *)*uPtr6;
+          ptrVal9 = (int32_t *)*uintPtr6;
           if (ptrVal9 == (int32_t *)0x0) {
-            uVal3 = 0;
+            commitEvent = 0;
           }
           else {
-            uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
+            commitEvent = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
           }
-          (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+          (&globalData_00afa6e0)[globalData_00afa7e0] = commitEvent;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          uVal3 = MenuItem_GetSelectEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] !=
+          commitEvent = MenuItem_GetSelectEvent();
+          if ((CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
-                      (uPtr6,&stackI_1c);
+            (*(CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])
+                      (uintPtr6,&stackInt_1c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-        } while (uPtr6 != (uint32_t *)0x0);
-        return;
+          uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+        } while (uintPtr6 != (uint32_t *)0x0);
+        return 0;
       }
     }
   }
   else {
-    iVal4 = MenuItem_FindSelected(arg1);
-    if (((stackI_18 == 0) && (stackI_14 == 0)) && (iVal4 != 0)) {
-      stackI_1c = *(int32_t *)(iVal4 + 0x38);
-      uPtr6 = *(uint32_t **)(*(int32_t *)(iVal4 + 0x14) + 8);
-      if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
+    selected = MenuItem_FindSelected(task);
+    if (((stackInt_18 == 0) && (stackInt_14 == 0)) && (selected != 0)) {
+      stackInt_1c = *(int32_t *)(selected + 0x38);
+      uintPtr6 = *(uint32_t **)(*(int32_t *)(selected + 0x14) + 8);
+      if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
         do {
-          ptrVal9 = (int32_t *)*uPtr6;
+          ptrVal9 = (int32_t *)*uintPtr6;
           if (ptrVal9 == (int32_t *)0x0) {
-            uVal3 = 0;
+            commitEvent = 0;
           }
           else {
-            uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
+            commitEvent = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
           }
-          (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+          (&globalData_00afa6e0)[globalData_00afa7e0] = commitEvent;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          uVal3 = MenuItem_GetSelectEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] !=
+          commitEvent = MenuItem_GetSelectEvent();
+          if ((CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
-                      (uPtr6,&stackI_1c);
+            (*(CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])
+                      (uintPtr6,&stackInt_1c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-        } while (uPtr6 != (uint32_t *)0x0);
-        return;
+          uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+        } while (uintPtr6 != (uint32_t *)0x0);
+        return 0;
       }
     }
     else {
-      ptrVal9 = *(int32_t **)*uPtr1;
-      iVal4 = globalData_00afa7e0;
+      ptrVal9 = *(int32_t **)*uintPtr1;
+      selected = globalData_00afa7e0;
       if (ptrVal9 != (int32_t *)0x0) {
-        ptrVal5 = (int32_t *)*uPtr1;
-        iVal8 = stackI_10;
-        iVal11 = stackI_c;
+        ptrVal5 = (int32_t *)*uintPtr1;
+        intValue8 = stackInt_10;
+        intValue11 = stackInt_c;
         do {
           igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_24))){(const void *)&(lStack_24)}), 0, (int32_t)(int64_t)ROUND((float)ptrVal5[2]));
-          if (iVal8 < (int32_t)lStack_24) {
-            iVal10 = (int32_t)lStack_24;
+          if (intValue8 < (int32_t)lStack_24) {
+            intValue10 = (int32_t)lStack_24;
           }
           else {
             igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_24))){(const void *)&(lStack_24)}), 0, (int32_t)(int64_t)ROUND((float)ptrVal5[4] + (float)ptrVal5[2]));
-            iVal10 = (int32_t)lStack_24;
-            if (iVal8 <= (int32_t)lStack_24) {
-              iVal10 = iVal8;
+            intValue10 = (int32_t)lStack_24;
+            if (intValue8 <= (int32_t)lStack_24) {
+              intValue10 = intValue8;
             }
           }
           lStack_24 = (int64_t)ROUND((float)ptrVal5[3]);
-          iVal7 = (int32_t)lStack_24;
-          if ((int32_t)lStack_24 <= iVal11) {
+          intValue7 = (int32_t)lStack_24;
+          if ((int32_t)lStack_24 <= intValue11) {
             lStack_24 = (int64_t)ROUND((float)ptrVal5[5] + (float)ptrVal5[3]);
-            iVal7 = (int32_t)lStack_24;
-            if (iVal11 <= (int32_t)lStack_24) {
-              iVal7 = iVal11;
+            intValue7 = (int32_t)lStack_24;
+            if (intValue11 <= (int32_t)lStack_24) {
+              intValue7 = intValue11;
             }
           }
-          if (iVal10 == iVal8) {
-            if (iVal7 == iVal11) {
-              stackI_1c = *(int32_t *)(ptrVal5[8] + 0x38);
-              uPtr6 = *(uint32_t **)(*(int32_t *)(ptrVal5[8] + 0x14) + 8);
-              if (*uPtr6 != 0) {
-                if (uPtr6 != (uint32_t *)0x0) {
+          if (intValue10 == intValue8) {
+            if (intValue7 == intValue11) {
+              stackInt_1c = *(int32_t *)(ptrVal5[8] + 0x38);
+              uintPtr6 = *(uint32_t **)(*(int32_t *)(ptrVal5[8] + 0x14) + 8);
+              if (*uintPtr6 != 0) {
+                if (uintPtr6 != (uint32_t *)0x0) {
                   do {
-                    ptrVal5 = (int32_t *)*uPtr6;
+                    ptrVal5 = (int32_t *)*uintPtr6;
                     if (ptrVal5 == (int32_t *)0x0) {
-                      uVal3 = 0;
+                      commitEvent = 0;
                     }
                     else {
-                      uVal3 = -(uint32_t)(*ptrVal5 != 0) & (uint32_t)ptrVal5;
+                      commitEvent = -(uint32_t)(*ptrVal5 != 0) & (uint32_t)ptrVal5;
                     }
-                    (&globalData_00afa6e0)[iVal4] = uVal3;
-                    globalData_00afa7e0 = iVal4 + 1;
-                    uVal3 = MenuItem_GetSelectEvent();
-                    if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] !=
+                    (&globalData_00afa6e0)[selected] = commitEvent;
+                    globalData_00afa7e0 = selected + 1;
+                    commitEvent = MenuItem_GetSelectEvent();
+                    if ((CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] !=
                         (CodePointer *)0x0) {
-                      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
-                                (uPtr6,&stackI_1c);
+                      (*(CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])
+                                (uintPtr6,&stackInt_1c);
                     }
-                    iVal4 = globalData_00afa7e0 + -1;
-                    uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[iVal4]);
-                  } while (uPtr6 != (uint32_t *)0x0);
-                  iVal8 = stackI_10;
-                  iVal11 = stackI_c;
-                  globalData_00afa7e0 = iVal4;
+                    selected = globalData_00afa7e0 + -1;
+                    uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[selected]);
+                  } while (uintPtr6 != (uint32_t *)0x0);
+                  intValue8 = stackInt_10;
+                  intValue11 = stackInt_c;
+                  globalData_00afa7e0 = selected;
                 }
               }
             }
@@ -234,30 +234,30 @@ uint32_t MenuItemTask_Run(int32_t arg1)
           ptrVal9 = ptrVal2;
         } while (ptrVal2 != (int32_t *)0x0);
       }
-      if ((stackI_1c == 0) && (uPtr6 = *(uint32_t **)(arg1 + 8), *uPtr6 != 0)) {
-        stackI_1c = 0;
-        while (uPtr6 != (uint32_t *)0x0) {
-          ptrVal9 = (int32_t *)*uPtr6;
+      if ((stackInt_1c == 0) && (uintPtr6 = *(uint32_t **)(task + 8), *uintPtr6 != 0)) {
+        stackInt_1c = 0;
+        while (uintPtr6 != (uint32_t *)0x0) {
+          ptrVal9 = (int32_t *)*uintPtr6;
           if (ptrVal9 == (int32_t *)0x0) {
-            uVal3 = 0;
+            commitEvent = 0;
           }
           else {
-            uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
+            commitEvent = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
           }
-          (&globalData_00afa6e0)[iVal4] = uVal3;
-          globalData_00afa7e0 = iVal4 + 1;
-          uVal3 = MenuItem_GetSelectEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] !=
+          (&globalData_00afa6e0)[selected] = commitEvent;
+          globalData_00afa7e0 = selected + 1;
+          commitEvent = MenuItem_GetSelectEvent();
+          if ((CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
-                      (uPtr6,&stackI_1c);
+            (*(CodePointer *)(&globalData_00a96ae0)[(commitEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])
+                      (uintPtr6,&stackInt_1c);
           }
-          iVal4 = globalData_00afa7e0 + -1;
-          globalData_00afa7e0 = iVal4;
-          uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[iVal4]);
+          selected = globalData_00afa7e0 + -1;
+          globalData_00afa7e0 = selected;
+          uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[selected]);
         }
       }
     }
   }
-  return;
+  return 0;
 }

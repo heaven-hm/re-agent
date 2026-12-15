@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_SetColor
  * Module    : fx
- * Signature : uint32_t BandFilter_SetColor(int32_t arg1, double arg2, double arg3, double arg4)
+ * Signature : uint32_t BandFilter_SetColor(int32_t task, double result, double group, double valueB)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "fx.h"
 
-uint32_t BandFilter_SetColor(int32_t arg1, double arg2, double arg3, double arg4)
+uint32_t BandFilter_SetColor(int32_t task, double result, double group, double valueB)
 {
-  if (0.0 <= arg2) {
-    if (1.0 < arg2) {
-      arg2 = 1.0;
+  if (0.0 <= result) {
+    if (1.0 < result) {
+      result = 1.0;
     }
   }
   else {
-    arg2 = 0.0;
+    result = 0.0;
   }
-  *(float *)(arg1 + 100) = arg2;
-  if (0.0 <= arg3) {
-    if (1.0 < arg3) {
-      arg3 = 1.0;
+  *(float *)(task + 100) = result;
+  if (0.0 <= group) {
+    if (1.0 < group) {
+      group = 1.0;
     }
   }
   else {
-    arg3 = 0.0;
+    group = 0.0;
   }
-  *(float *)(arg1 + 0x68) = arg3;
-  if (0.0 <= arg4) {
-    if (arg4 <= 1.0) {
-      *(float *)(arg1 + 0x6c) = arg4;
-      return;
+  *(float *)(task + 0x68) = group;
+  if (0.0 <= valueB) {
+    if (valueB <= 1.0) {
+      *(float *)(task + 0x6c) = valueB;
+      return 0;
     }
-    *(uint32_t *)(arg1 + 0x6c) = 0x3f800000;
-    return;
+    *(uint32_t *)(task + 0x6c) = 0x3f800000;
+    return 0;
   }
-  *(uint32_t *)(arg1 + 0x6c) = 0;
-  return;
+  *(uint32_t *)(task + 0x6c) = 0;
+  return 0;
 }

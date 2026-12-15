@@ -21,5 +21,5 @@ uint32_t MipMapControl_Close(void)
 
   QTaskList_Free(globalData_00a83790);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054eee0) & 0xFFFFULL))));
-  return;
+  return 0;
 }

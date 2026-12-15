@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_New
  * Module    : handicamfilter
- * Signature : int32_t HandiCamFilter_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+ * Signature : int32_t HandiCamFilter_New(uint32_t parent, uint32_t result, uint32_t group, uint32_t valueB, uint32_t depth)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "handicamfilter.h"
 
-int32_t HandiCamFilter_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+int32_t HandiCamFilter_New(uint32_t parent, uint32_t result, uint32_t group, uint32_t valueB, uint32_t depth)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  char mode;
+  int32_t intValue2;
+  uint32_t uintValue3;
 
-  cVal1 = Mem_GetMode();
-  if (cVal1 == '\0') {
+  mode = Mem_GetMode();
+  if (mode == '\0') {
     Mem_SetDefaultMode();
   }
-  iVal2 = Task_New(arg1,globalData_00543d58,0);
-  *(uint32_t *)(iVal2 + 0x20) = arg2;
-  *(uint32_t *)(iVal2 + 0x24) = arg3;
-  *(uint32_t *)(iVal2 + 0x28) = arg4;
-  *(uint32_t *)(iVal2 + 0x2c) = arg5;
-  *(uint32_t *)(iVal2 + 0x4c) = 0;
-  uVal3 = Timer_GetMs();
-  *(uint32_t *)(iVal2 + 0x50) = uVal3;
-  *(uint32_t *)(iVal2 + 0x30) = 0;
-  uVal3 = Sprite_New(globalData_00936024);
-  *(uint32_t *)(iVal2 + 0x30) = uVal3;
-  Sprite_Load(iVal2 + 0x34,globalData_00936020);
-  if (cVal1 == '\0') {
+  intValue2 = Task_New(parent,globalData_00543d58,0);
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) = result;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x24)))) = group;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x28)))) = valueB;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x2c)))) = depth;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x4c)))) = 0;
+  uintValue3 = Timer_GetMs();
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x50)))) = uintValue3;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x30)))) = 0;
+  uintValue3 = Sprite_New(globalData_00936024);
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x30)))) = uintValue3;
+  Sprite_Load(intValue2 + 0x34,globalData_00936020);
+  if (mode == '\0') {
     Mem_ClearMode();
   }
-  return iVal2;
+  return intValue2;
 }

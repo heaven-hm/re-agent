@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadNodeCriteria
  * Module    : graph
- * Signature : uint32_t Graph_ReadNodeCriteria(int32_t arg1)
+ * Signature : uint32_t Graph_ReadNodeCriteria(int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ReadNodeCriteria(int32_t arg1)
+uint32_t Graph_ReadNodeCriteria(int32_t vector)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  GraphStream_ReadValue(arg1,&globalData_00a77294,0x100);
-  uVal1 = Graph_AddNode
-                    (*(uint32_t *)(arg1 + 4),globalData_00a77260,&globalData_00a77268,globalData_00a77280,
+  GraphStream_ReadValue(vector,&globalData_00a77294,0x100);
+  uintValue1 = Graph_AddNode
+                    (*(uint32_t *)(vector + 4),globalData_00a77260,&globalData_00a77268,globalData_00a77280,
                      globalData_00a77284,globalData_00a77398,&globalData_00a77294,0);
-  *(uint32_t *)(arg1 + 8) = uVal1;
-  return;
+  *(uint32_t *)(vector + 8) = uintValue1;
+  return 0;
 }

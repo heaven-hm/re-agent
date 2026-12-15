@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_LoadParameters
  * Module    : menu
- * Signature : uint32_t MenuTextConditional_LoadParameters(int32_t arg1)
+ * Signature : uint32_t MenuTextConditional_LoadParameters(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "menu.h"
 
-uint32_t MenuTextConditional_LoadParameters(int32_t arg1)
+uint32_t MenuTextConditional_LoadParameters(int32_t param1)
 {
-  char cVal1;
-  uint32_t uVal2;
-  long double fVal3;
-  char * cPtr4;
-  uint32_t stackU_8;
+  char expr;
+  uint32_t type;
+  long double floatValue3;
+  char * charPtr4;
+  uint32_t stackUint_8;
 
-  cVal1 = VarString_HasExpr(arg1 + 0x16c);
-  if (cVal1 != '\0') {
-    fVal3 = (long double)VarString_EvalReal(arg1 + 0x16c,arg1);
-    stackU_8 = (uint32_t)(int64_t)ROUND(fVal3);
-    *(uint32_t *)(arg1 + 0x210) = stackU_8;
-    *(char *)(arg1 + 0x4c) = (char)(int64_t)ROUND(fVal3);
+  expr = VarString_HasExpr(param1 + 0x16c);
+  if (expr != '\0') {
+    floatValue3 = (long double)VarString_EvalReal(param1 + 0x16c,param1);
+    stackUint_8 = (uint32_t)(int64_t)ROUND(floatValue3);
+    *(uint32_t *)(param1 + 0x210) = stackUint_8;
+    *(char *)(param1 + 0x4c) = (char)(int64_t)ROUND(floatValue3);
   }
-  if ((*(int32_t *)(arg1 + 0x11c) != 0) && (*(int32_t *)(arg1 + 0x210) != 0)) {
-    MenuWindow_HitTest(arg1,*(uint32_t *)(arg1 + 0x20),*(uint32_t *)(arg1 + 0x24),
-                       *(uint32_t *)(arg1 + 0x28),*(uint32_t *)(arg1 + 0x2c),0,0);
-    if ((*(char *)(arg1 + 0x49) != '\0') && (*(char *)(arg1 + 0x48) == '\0')) {
-      MenuManager_FocusItem(*(uint32_t *)(arg1 + 0x44),arg1);
+  if ((*(int32_t *)(param1 + 0x11c) != 0) && (*(int32_t *)(param1 + 0x210) != 0)) {
+    MenuWindow_HitTest(param1,*(uint32_t *)(param1 + 0x20),*(uint32_t *)(param1 + 0x24),
+                       *(uint32_t *)(param1 + 0x28),*(uint32_t *)(param1 + 0x2c),0,0);
+    if ((*(char *)(param1 + 0x49) != '\0') && (*(char *)(param1 + 0x48) == '\0')) {
+      MenuManager_FocusItem(*(uint32_t *)(param1 + 0x44),param1);
     }
-    if (((*(char *)(arg1 + 0x4b) != '\0') || (*(int32_t *)(arg1 + 0x50) == -7)) &&
-       (cVal1 = VarString_HasExpr(arg1 + 0x11c), cVal1 != '\0')) {
-      VarString_EvalReal(arg1 + 0x11c,arg1);
-      cPtr4 = (char *)(arg1 + 0xd4);
-      if (*(char *)(arg1 + 0xd4) == '\0') {
-        cPtr4 = string_menu_sel_0053b764;
+    if (((*(char *)(param1 + 0x4b) != '\0') || (*(int32_t *)(param1 + 0x50) == -7)) &&
+       (expr = VarString_HasExpr(param1 + 0x11c), expr != '\0')) {
+      VarString_EvalReal(param1 + 0x11c,param1);
+      charPtr4 = (char *)(param1 + 0xd4);
+      if (*(char *)(param1 + 0xd4) == '\0') {
+        charPtr4 = string_menu_sel_0053b764;
       }
-      Sound_PlayName(cPtr4,0,0);
+      Sound_PlayName(charPtr4,0,0);
     }
   }
-  *(uint32_t *)(arg1 + 0x50) = 0;
-  uVal2 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (uVal2 & 0xffff) * 4))(arg1);
-  return;
+  *(uint32_t *)(param1 + 0x50) = 0;
+  type = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(param1);
+  return 0;
 }

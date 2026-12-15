@@ -3,7 +3,7 @@
  *
  * Name      : Adpcm_Decode
  * Module    : misc
- * Signature : uint32_t Adpcm_Decode(uint8_t *arg1, uint8_t *arg2, int32_t arg3, int16_t *arg4)
+ * Signature : uint32_t Adpcm_Decode(uint8_t * source, uint8_t * destination, int32_t frames, int16_t * state)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,97 +15,97 @@
  */
 #include "misc.h"
 
-uint32_t Adpcm_Decode(uint8_t *arg1, uint8_t *arg2, int32_t arg3, int16_t *arg4)
+uint32_t Adpcm_Decode(uint8_t * source, uint8_t * destination, int32_t frames, int16_t * state)
 {
-  int16_t sVal1;
-  int16_t sVal2;
-  uint8_t * bPtr3;
-  int16_t sVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  int16_t sVal8;
-  int32_t iVal9;
-  uint16_t * local_1c;
-  int32_t local_18 [6];
+  int16_t shortValue1;
+  int16_t shortValue2;
+  uint8_t * bytePtr3;
+  int16_t shortValue4;
+  int32_t intValue5;
+  int32_t intValue6;
+  int32_t intValue7;
+  int16_t shortValue8;
+  int32_t intValue9;
+  uint16_t * localVar_1c;
+  int32_t localVar_18 [6];
 
-  sVal1 = arg4[1];
-  sVal8 = arg4[3];
-  sVal2 = arg4[2];
-  sVal4 = arg4[4];
-  local_18[4] = (int32_t)(int16_t)(&globalData_00543930)[sVal8];
-  local_1c = (uint16_t *)arg2;
-  local_18[5] = (int32_t)(int16_t)(&globalData_00543930)[sVal4];
-  arg2 = arg1;
-  local_18[2] = (int32_t)sVal8;
-  local_18[3] = (int32_t)sVal4;
-  if ((char)arg4[5] != '\0') {
-    arg2 = arg1 + 1;
-    arg1 = (uint8_t *)(uint32_t)*arg1;
+  shortValue1 = state[1];
+  shortValue8 = state[3];
+  shortValue2 = state[2];
+  shortValue4 = state[4];
+  localVar_18[4] = (int32_t)(int16_t)(&globalData_00543930)[shortValue8];
+  localVar_1c = (uint16_t *)destination;
+  localVar_18[5] = (int32_t)(int16_t)(&globalData_00543930)[shortValue4];
+  destination = source;
+  localVar_18[2] = (int32_t)shortValue8;
+  localVar_18[3] = (int32_t)shortValue4;
+  if ((char)state[5] != '\0') {
+    destination = source + 1;
+    source = (uint8_t *)(uint32_t)*source;
   }
-  if (0 < arg3) {
+  if (0 < frames) {
     do {
-      iVal9 = 0;
-      if (0 < *arg4) {
+      intValue9 = 0;
+      if (0 < *state) {
         do {
-          if ((char)arg4[5] == '\0') {
-            arg1 = (uint8_t *)(uint32_t)*arg2;
-            arg2 = arg2 + 1;
-            bPtr3 = (uint8_t *)((int32_t)arg1 >> 4);
+          if ((char)state[5] == '\0') {
+            source = (uint8_t *)(uint32_t)*destination;
+            destination = destination + 1;
+            bytePtr3 = (uint8_t *)((int32_t)source >> 4);
           }
           else {
-            bPtr3 = arg1;
+            bytePtr3 = source;
           }
-          *(bool *)(arg4 + 5) = (char)arg4[5] == '\0';
-          iVal5 = local_18[iVal9 + 2] + (int32_t)(char)(&globalData_00543920)[(uint32_t)bPtr3 & 0xf];
-          local_18[iVal9 + 2] = iVal5;
-          if (iVal5 < 0) {
-            iVal7 = 0;
+          *(bool *)(state + 5) = (char)state[5] == '\0';
+          intValue5 = localVar_18[intValue9 + 2] + (int32_t)(char)(&globalData_00543920)[(uint32_t)bytePtr3 & 0xf];
+          localVar_18[intValue9 + 2] = intValue5;
+          if (intValue5 < 0) {
+            intValue7 = 0;
           }
           else {
-            iVal7 = 0x58;
-            if (iVal5 < 0x59) {
-              iVal7 = iVal5;
+            intValue7 = 0x58;
+            if (intValue5 < 0x59) {
+              intValue7 = intValue5;
             }
           }
-          iVal5 = local_18[iVal9 + 4];
-          local_18[iVal9 + 2] = iVal7;
-          iVal6 = iVal5 >> 3;
-          if (((uint32_t)bPtr3 & 4) != 0) {
-            iVal6 = iVal6 + iVal5;
+          intValue5 = localVar_18[intValue9 + 4];
+          localVar_18[intValue9 + 2] = intValue7;
+          intValue6 = intValue5 >> 3;
+          if (((uint32_t)bytePtr3 & 4) != 0) {
+            intValue6 = intValue6 + intValue5;
           }
-          if (((uint32_t)bPtr3 & 2) != 0) {
-            iVal6 = iVal6 + (iVal5 >> 1);
+          if (((uint32_t)bytePtr3 & 2) != 0) {
+            intValue6 = intValue6 + (intValue5 >> 1);
           }
-          if (((uint32_t)bPtr3 & 1) != 0) {
-            iVal6 = iVal6 + (iVal5 >> 2);
+          if (((uint32_t)bytePtr3 & 1) != 0) {
+            intValue6 = intValue6 + (intValue5 >> 2);
           }
-          if (((uint32_t)bPtr3 & 8) != 0) {
-            iVal6 = -iVal6;
+          if (((uint32_t)bytePtr3 & 8) != 0) {
+            intValue6 = -intValue6;
           }
-          iVal6 = local_18[iVal9] + iVal6;
-          local_18[iVal9] = iVal6;
-          if (iVal6 < -0x8000) {
-            iVal6 = -0x8000;
+          intValue6 = localVar_18[intValue9] + intValue6;
+          localVar_18[intValue9] = intValue6;
+          if (intValue6 < -0x8000) {
+            intValue6 = -0x8000;
           }
-          else if (0x7fff < iVal6) {
-            iVal6 = 0x7fff;
+          else if (0x7fff < intValue6) {
+            intValue6 = 0x7fff;
           }
-          local_18[iVal9] = iVal6;
-          local_18[iVal9 + 4] = (int32_t)(int16_t)(&globalData_00543930)[iVal7];
-          *local_1c = (int16_t)local_18[iVal9];
-          local_1c = local_1c + 1;
-          iVal9 = iVal9 + 1;
-        } while (iVal9 < *arg4);
+          localVar_18[intValue9] = intValue6;
+          localVar_18[intValue9 + 4] = (int32_t)(int16_t)(&globalData_00543930)[intValue7];
+          *localVar_1c = (int16_t)localVar_18[intValue9];
+          localVar_1c = localVar_1c + 1;
+          intValue9 = intValue9 + 1;
+        } while (intValue9 < *state);
       }
-      arg3 = arg3 + -1;
-    } while (arg3 != 0);
-    sVal8 = (int16_t)local_18[2];
-    sVal4 = (int16_t)local_18[3];
+      frames = frames + -1;
+    } while (frames != 0);
+    shortValue8 = (int16_t)localVar_18[2];
+    shortValue4 = (int16_t)localVar_18[3];
   }
-  arg4[3] = sVal8;
-  arg4[1] = sVal1;
-  arg4[2] = sVal2;
-  arg4[4] = sVal4;
-  return;
+  state[3] = shortValue8;
+  state[1] = shortValue1;
+  state[2] = shortValue2;
+  state[4] = shortValue4;
+  return 0;
 }

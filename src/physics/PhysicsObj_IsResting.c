@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_IsResting
  * Module    : physics
- * Signature : uint32_t PhysicsObj_IsResting(int32_t arg1)
+ * Signature : uint32_t PhysicsObj_IsResting(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_IsResting(int32_t arg1)
+uint32_t PhysicsObj_IsResting(int32_t object)
 {
-  char cVal1;
+  char charValue1;
 
-  cVal1 = *(char *)(arg1 + 0x690);
-  *(uint8_t *)(arg1 + 0x690) = 0;
-  if ((((0 < *(int32_t *)(arg1 + 0x1b8)) && (cVal1 == '\0')) && (*(int32_t *)(arg1 + 0x14c) == 0)) &&
-     ((*(float *)(arg1 + 0xf8) < *(float *)(*(int32_t *)(arg1 + 0x1b4) + 0x2cc) &&
-      (*(float *)(arg1 + 0x140) * *(float *)(arg1 + 0x140) +
-       *(float *)(arg1 + 0x13c) * *(float *)(arg1 + 0x13c) +
-       *(float *)(arg1 + 0x138) * *(float *)(arg1 + 0x138) <
-       *(float *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d0))))) {
+  charValue1 = *(char *)(object + 0x690);
+  *(uint8_t *)(object + 0x690) = 0;
+  if ((((0 < *(int32_t *)(object + 0x1b8)) && (charValue1 == '\0')) && (*(int32_t *)(object + 0x14c) == 0)) &&
+     ((*(float *)(object + 0xf8) < *(float *)(*(int32_t *)(object + 0x1b4) + 0x2cc) &&
+      (*(float *)(object + 0x140) * *(float *)(object + 0x140) +
+       *(float *)(object + 0x13c) * *(float *)(object + 0x13c) +
+       *(float *)(object + 0x138) * *(float *)(object + 0x138) <
+       *(float *)(*(int32_t *)(object + 0x1b4) + 0x2d0))))) {
     return 1;
   }
   return 0;

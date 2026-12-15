@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_ZiplineUpdate
  * Module    : human
- * Signature : uint32_t HumanPlayer_ZiplineUpdate(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_ZiplineUpdate(uint32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_ZiplineUpdate(uint32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_ZiplineUpdate(uint32_t stateMachine, int32_t human)
 {
-  float * fPtr1;
-  float fVal2;
+  float * floatPtr1;
+  float floatValue2;
 
-  Human_GetClimbObject(arg2);
-  fPtr1 = (float *)(arg2 + 0x664);
-  fVal2 = *(float *)(arg2 + 0xdb0) * 0.99 + -*(float *)(arg2 + 0xdac) * 88.30976;
-  *fPtr1 = *(float *)(arg2 + 0xda4);
-  *(float *)(arg2 + 0xdb0) = fVal2;
-  *(uint32_t *)(arg2 + 0x668) = *(uint32_t *)(arg2 + 0xda8);
-  *(uint32_t *)(arg2 + 0x66c) = *(uint32_t *)(arg2 + 0xdac);
-  *fPtr1 = fVal2 * *fPtr1;
-  *(float *)(arg2 + 0x668) = fVal2 * *(float *)(arg2 + 0x668);
-  *(float *)(arg2 + 0x66c) = fVal2 * *(float *)(arg2 + 0x66c);
-  return;
+  Human_GetClimbObject(human);
+  floatPtr1 = (float *)(human + 0x664);
+  floatValue2 = *(float *)(human + 0xdb0) * 0.99 + -*(float *)(human + 0xdac) * 88.30976;
+  *floatPtr1 = *(float *)(human + 0xda4);
+  *(float *)(human + 0xdb0) = floatValue2;
+  *(uint32_t *)(human + 0x668) = *(uint32_t *)(human + 0xda8);
+  *(uint32_t *)(human + 0x66c) = *(uint32_t *)(human + 0xdac);
+  *floatPtr1 = floatValue2 * *floatPtr1;
+  *(float *)(human + 0x668) = floatValue2 * *(float *)(human + 0x668);
+  *(float *)(human + 0x66c) = floatValue2 * *(float *)(human + 0x66c);
+  return 0;
 }

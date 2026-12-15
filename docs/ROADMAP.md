@@ -60,21 +60,13 @@ records arguments, and compares them against the reconstructed signature would t
 
 ## 7. Portable runtime and native C11
 
-`build/igi-decomp` now builds from `runtime/`, `shim/` and `tools/recomp/` and runs the
-US retail game on macOS with SDL and OpenGL. That runtime and recompiler are adapted from
-igi-recomp and run the user's own `IGI.EXE` as recompiled C. No Vita code is built.
+`build/igi-decomp` compiles all 5,724 `src/` C11 files (`igi_src_active` + `igi_src_catalog`), maps all 5,135 `src/globals.h` symbols onto 4 GiB-aligned `g_mem` loaded from the user's own US retail `IGI.EXE`, bridges the `src/win32.h` import boundary to `igi-recomp`'s SDL2 and OpenGL shims (`runtime/src/src_win32_bridge.c`, zero `<windows.h>`), and runs 552 ABI-verified `src/` functions directly (`IGI_SRC_NATIVE=1`).
 
-What remains for the reconstructed `src/` catalog:
+What remains for full `src/` coverage:
 
-1. **Bring the `src/` functions into the runtime.** Today the running game uses the
-   recompiled code path. Linking the reconstructed C11 functions as native replacements,
-   one at a time, is the next step, with each one checked against the original.
-2. **Define and load the data segment.** Turn `src/globals.h` into real storage and load
-   the initial values from the user's own `IGI.EXE`.
-3. **Check the 32-bit assumptions.** The recovered code stores pointers in 32-bit fields;
-   a 64-bit host needs those sites fixed or a guarded model so pointers do not truncate.
-4. **Keep the import boundary complete.** `src/win32.h` still needs declarations for the
-   imported names so the catalog compiles as well as syntax-checks.
+1. **Promote the remaining `igi_src_catalog` functions into `igi_src_active`.** Handle x87 floating-point ABI, `__thiscall`/`__fastcall` register arguments, and untyped `&globalData_` stride expressions so the remaining 5,172 functions can run natively in `build/igi-decomp`.
+2. **Recover full struct types for object layouts.** Replace byte-offset pointer arithmetic in `src/` with typed US-verified structs so pointer-width handling requires no `igi_ptr(...)` casts.
+3. **Differential verification.** Run per-function comparisons (`IGI_SRC_NATIVE=-ADDR` / `LO-HI`) across full missions.
 
 Names and methods from IGI-RE help with this work only when this US binary verifies them.
 

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_SendControl
  * Module    : vehicle
- * Signature : uint32_t CarAI_SendControl(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, double arg5)
+ * Signature : uint32_t CarAI_SendControl(int32_t aiState, uint32_t tick, uint32_t throttle, uint32_t steer, double brake)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_SendControl(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, double arg5)
+uint32_t CarAI_SendControl(int32_t aiState, uint32_t tick, uint32_t throttle, uint32_t steer, double brake)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t local_1c;
-  uint32_t * local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  float local_8;
+  int32_t intValue1;
+  uint32_t controlEvent;
+  uint32_t localVar_1c;
+  uint32_t * localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  float localVar_8;
 
-  local_18 = &local_14;
-  local_1c = arg2;
-  local_14 = arg4;
-  local_10 = arg3;
-  if (arg5 == 0.0) {
-    arg5 = -1.0;
+  localVar_18 = &localVar_14;
+  localVar_1c = tick;
+  localVar_14 = steer;
+  localVar_10 = throttle;
+  if (brake == 0.0) {
+    brake = -1.0;
   }
-  iVal1 = *(int32_t *)(arg1 + 0x4c);
-  local_8 = arg5;
-  uVal2 = Vehicle_GetControlEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-            (iVal1,&local_1c);
-  return;
+  intValue1 = *(int32_t *)(aiState + 0x4c);
+  localVar_8 = brake;
+  controlEvent = Vehicle_GetControlEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(controlEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+            (intValue1,&localVar_1c);
+  return 0;
 }

@@ -21,5 +21,5 @@ uint32_t crt_acos87(void)
 
   Unresolved_004A9D28((double)inST0);
   crt_acos87_core();
-  return;
+  return 0;
 }

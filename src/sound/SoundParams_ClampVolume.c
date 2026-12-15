@@ -3,7 +3,7 @@
  *
  * Name      : SoundParams_ClampVolume
  * Module    : sound
- * Signature : long double SoundParams_ClampVolume(float *arg1)
+ * Signature : long double SoundParams_ClampVolume(float * param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "sound.h"
 
-long double SoundParams_ClampVolume(float *arg1)
+long double SoundParams_ClampVolume(float * param)
 {
-  if (*arg1 < 0.0) {
-    *arg1 = 0.0;
-    return (long double)*(double *)(arg1 + 6);
+  if (*param < 0.0) {
+    *param = 0.0;
+    return (long double)*(double *)(param + 6);
   }
-  if (1.0 < *arg1) {
-    *arg1 = 1.0;
+  if (1.0 < *param) {
+    *param = 1.0;
   }
-  return (long double)*(double *)(arg1 + 6);
+  return (long double)*(double *)(param + 6);
 }

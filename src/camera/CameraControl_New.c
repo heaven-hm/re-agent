@@ -3,7 +3,7 @@
  *
  * Name      : CameraControl_New
  * Module    : camera
- * Signature : uint32_t CameraControl_New(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t CameraControl_New(uint32_t parent, uint32_t camera)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "camera.h"
 
-uint32_t CameraControl_New(uint32_t arg1, uint32_t arg2)
+uint32_t CameraControl_New(uint32_t parent, uint32_t camera)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = Task_New(arg1,globalData_0054d974,0);
-  *(uint32_t *)(iVal1 + 0x20) = arg2;
-  *(uint32_t *)(iVal1 + 0x24) = 0;
-  *(uint32_t *)(iVal1 + 0x28) = 0;
-  return;
+  intValue1 = Task_New(parent,globalData_0054d974,0);
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = camera;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x28)))) = 0;
+  return 0;
 }

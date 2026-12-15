@@ -17,27 +17,27 @@
 
 uint32_t MenuItem_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
 
-  globalData_0054e71e = QTask_UnableToAllocateEven(0);
-  globalData_0054e71d = QTask_UnableToAllocateEven(0);
-  globalData_0054e71c = QTask_UnableToAllocateEven(0);
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_MenuItem_0054e724,0x54,uVal1);
-  globalData_0054e720 = (uint16_t)uVal1;
-  QTask_TriggerEvent(uVal1,1,SubLevel_Run);
-  uVal1 = Screen_GetDrawEvent(MenuWindow_Draw);
-  QTask_TriggerEvent(globalData_0054e720,uVal1);
-  uVal1 = MenuItem_GetFindEvent(MenuItem_Identify);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))),uVal1);
-  uVal1 = MenuItem_GetSelectEvent(MenuItem_Select);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))),uVal1);
-  uVal1 = MenuItemTask_GetPointerEvent(MenuItem_ForwardPointer);
-  QTask_RemoveEventCallback(globalData_0054e720,uVal1);
-  uVal1 = MenuItem_GetCommitEvent(MenuItem_Commit);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))),uVal1);
-  return;
+  globalData_0054e71e = TaskEvent_Alloc(0);
+  globalData_0054e71d = TaskEvent_Alloc(0);
+  globalData_0054e71c = TaskEvent_Alloc(0);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_MenuItem_0054e724,0x54,rootType);
+  globalData_0054e720 = (uint16_t)rootType;
+  TaskType_SetHandler2(rootType,1,SubLevel_Run);
+  rootType = Screen_GetDrawEvent(MenuWindow_Draw);
+  TaskType_SetHandler2(globalData_0054e720,rootType);
+  rootType = MenuItem_GetFindEvent(MenuItem_Identify);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))),rootType);
+  rootType = MenuItem_GetSelectEvent(MenuItem_Select);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))),rootType);
+  rootType = MenuItemTask_GetPointerEvent(MenuItem_ForwardPointer);
+  TaskType_SetHandler(globalData_0054e720,rootType);
+  rootType = MenuItem_GetCommitEvent(MenuItem_Commit);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))),rootType);
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t Binocular_Close(void)
 {
   TaskType_Free(globalData_005be33c);
-  return;
+  return 0;
 }

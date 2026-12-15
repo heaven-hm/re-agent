@@ -18,5 +18,5 @@
 uint32_t RocketPod_Close(void)
 {
   TaskType_Free(globalData_0053bb3c);
-  return;
+  return 0;
 }

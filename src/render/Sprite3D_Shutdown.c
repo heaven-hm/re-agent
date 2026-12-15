@@ -21,5 +21,5 @@ uint32_t Sprite3D_Shutdown(void)
 
   Pool_Free(&globalData_00c28fa0);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00c28f98) & 0xFFFFULL))));
-  return;
+  return 0;
 }

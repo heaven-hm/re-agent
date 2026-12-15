@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteSound
  * Module    : config
- * Signature : uint32_t Config_WriteSound(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t Config_WriteSound(uint32_t filePtr, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "config.h"
 
-uint32_t Config_WriteSound(uint32_t arg1, int32_t arg2)
+uint32_t Config_WriteSound(uint32_t filePtr, int32_t index)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint8_t local_400 [1024];
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint8_t localVar_400 [1024];
 
-  arg2 = arg2 * 0x564;
-  iVal1 = Game_DataSymbolLoad(local_400,string_s_d_f_0053838c,"GOSoundSpeech",
-                              (int32_t)(char)(&globalData_00bc25ba)[arg2],
-                              (double)*(float *)(&globalData_00bc25b4 + arg2));
-  iVal2 = Game_DataSymbolLoad(local_400 + iVal1,string_s_d_f_0053838c,"GOSoundMusic",
-                              (int32_t)(char)(&globalData_00bc25b9)[arg2],
-                              (double)*(float *)(&globalData_00bc25b0 + arg2));
-  iVal3 = Game_DataSymbolLoad(local_400 + iVal1 + iVal2,string_s_d_f_0053838c,"GOSoundFX",
-                              (int32_t)(char)(&globalData_00bc25b8)[arg2],
-                              (double)*(float *)(&globalData_00bc25ac + arg2));
-  File_Write(arg1,local_400,iVal1 + iVal2 + iVal3);
-  return;
+  index = index * 0x564;
+  intValue1 = Game_DataSymbolLoad(localVar_400,string_s_d_f_0053838c,"GOSoundSpeech",
+                              (int32_t)(char)(&globalData_00bc25ba)[index],
+                              (double)*(float *)(&globalData_00bc25b4 + index));
+  intValue2 = Game_DataSymbolLoad(localVar_400 + intValue1,string_s_d_f_0053838c,"GOSoundMusic",
+                              (int32_t)(char)(&globalData_00bc25b9)[index],
+                              (double)*(float *)(&globalData_00bc25b0 + index));
+  intValue3 = Game_DataSymbolLoad(localVar_400 + intValue1 + intValue2,string_s_d_f_0053838c,"GOSoundFX",
+                              (int32_t)(char)(&globalData_00bc25b8)[index],
+                              (double)*(float *)(&globalData_00bc25ac + index));
+  File_Write(filePtr,localVar_400,intValue1 + intValue2 + intValue3);
+  return 0;
 }

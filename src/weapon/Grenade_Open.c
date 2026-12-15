@@ -17,8 +17,8 @@
 
 uint32_t Grenade_Open(void)
 {
-  uint16_t uVal1;
-  uint32_t uVal2;
+  uint16_t uintValue1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -27,31 +27,31 @@ uint32_t Grenade_Open(void)
   uint16_t extraOutVar04;
   uint16_t extraOutVar05;
 
-  uVal2 = PhysicsObj_GetType(0,0);
-  uVal1 = TaskType_New(string_Grenade_005406c4,0x738,uVal2);
-  _globalData_0054066c = ((uint32_t)(((uint64_t)(globalData_0054066c_2) << 16) | ((uint64_t)(uVal1) & 0xFFFFULL)));
-  globalData_005be3b8 = QTask_UnableToAllocateEven(0);
-  QTask_RemoveEventCallback(_globalData_0054066c & 0xffff,0,Grenade_CreateHandler);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),1,Grenade_RunHandler);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),2,Grenade_DeleteHandler);
-  uVal2 = Game_GetEvent9(Grenade_HitHandler);
-  QTask_RemoveEventCallback(_globalData_0054066c & 0xffff,uVal2);
-  uVal2 = Game_GetEvent11(Grenade_BlastHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),uVal2);
-  uVal2 = Game_GetEvent8(Task_FalseHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),uVal2);
-  uVal2 = Game_GetEvent13(Task_FalseHandler);
-  QTask_RemoveEventCallback(_globalData_0054066c & 0xffff,uVal2);
-  uVal2 = PhysicsObjType_GetParseEvent(Grenade_ParseArgsHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),uVal2);
-  uVal2 = PhysicsObjType_GetSizeEvent(HitZone_GetArgSize);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),uVal2);
-  uVal2 = Weapon_GetFireEvent(Grenade_FireHandler);
-  QTask_RemoveEventCallback(_globalData_0054066c & 0xffff,uVal2);
-  uVal2 = WeaponConfig_GetEvent(Grenade_WeaponConfigHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),uVal2);
+  type = PhysicsObj_GetType(0,0);
+  uintValue1 = TaskType_New(string_Grenade_005406c4,0x738,type);
+  _globalData_0054066c = ((uint32_t)(((uint64_t)(globalData_0054066c_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
+  globalData_005be3b8 = TaskEvent_Alloc(0);
+  TaskType_SetHandler(_globalData_0054066c & 0xffff,0,Grenade_CreateHandler);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),1,Grenade_RunHandler);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),2,Grenade_DeleteHandler);
+  type = Game_GetEvent9(Grenade_HitHandler);
+  TaskType_SetHandler(_globalData_0054066c & 0xffff,type);
+  type = Game_GetEvent11(Grenade_BlastHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),type);
+  type = Game_GetEvent8(Task_FalseHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),type);
+  type = Game_GetEvent13(Task_FalseHandler);
+  TaskType_SetHandler(_globalData_0054066c & 0xffff,type);
+  type = PhysicsObjType_GetParseEvent(Grenade_ParseArgsHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),type);
+  type = PhysicsObjType_GetSizeEvent(HitZone_GetArgSize);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),type);
+  type = Weapon_GetFireEvent(Grenade_FireHandler);
+  TaskType_SetHandler(_globalData_0054066c & 0xffff,type);
+  type = WeaponConfig_GetEvent(Grenade_WeaponConfigHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),type);
   Script_RegisterConstant(string_TASKTYPE_GRENADE_005406b0,_globalData_0054066c & 0xffff);
   Script_RegisterConstant(string_GRENADE_EXPLOSIONTYPE_NORMAL_00540690,0);
   Script_RegisterConstant(string_GRENADE_EXPLOSIONTYPE_FLASHBANG_00540670,1);
-  return;
+  return 0;
 }

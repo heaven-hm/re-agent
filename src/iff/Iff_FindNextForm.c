@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindNextForm
  * Module    : iff
- * Signature : uint32_t * Iff_FindNextForm(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t * Iff_FindNextForm(uint32_t * num, int32_t type)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "iff.h"
 
-uint32_t * Iff_FindNextForm(uint32_t *arg1, int32_t arg2)
+uint32_t * Iff_FindNextForm(uint32_t * num, int32_t type)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
 
-  if (arg1[5] == arg2) {
-    arg1 = (uint32_t *)*arg1;
+  if (num[5] == type) {
+    num = ((uint32_t *)igi_ptr((uintptr_t)(*num)));
   }
   do {
-    if (arg1 == (uint32_t *)0x0) {
+    if (num == (uint32_t *)0x0) {
       return (uint32_t *)0x0;
     }
-    if (arg1[4] == 0x464f524d) {
-      if (arg1[5] == arg2) {
-        return arg1;
+    if (num[4] == 0x464f524d) {
+      if (num[5] == type) {
+        return num;
       }
-      if ((arg1[2] != 0) &&
-         (uPtr1 = (uint32_t *)Iff_FindForm(arg1[2],arg2), uPtr1 != (uint32_t *)0x0)) {
-        return uPtr1;
+      if ((num[2] != 0) &&
+         (uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(Iff_FindForm(num[2],type)))), uintPtr1 != (uint32_t *)0x0)) {
+        return uintPtr1;
       }
     }
-    else if (arg1[5] == arg2) {
-      return arg1;
+    else if (num[5] == type) {
+      return num;
     }
-    arg1 = (uint32_t *)*arg1;
+    num = ((uint32_t *)igi_ptr((uintptr_t)(*num)));
   } while( true );
 }

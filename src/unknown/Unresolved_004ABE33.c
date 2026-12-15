@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ABE33
  * Module    : unknown
- * Signature : uint32_t Unresolved_004ABE33(uint32_t arg1)
+ * Signature : uint32_t Unresolved_004ABE33(uint32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004ABE33(uint32_t arg1)
+uint32_t Unresolved_004ABE33(uint32_t param1)
 {
-  if ((arg1 < globalData_00c32540) &&
-     ((*(uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + 4 + (arg1 & 0x1f) * 8) & 1) != 0)) {
-    return *(uint32_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + (arg1 & 0x1f) * 8);
+  if ((param1 < globalData_00c32540) &&
+     ((*(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + (param1 & 0x1f) * 8) & 1) != 0)) {
+    return *(uint32_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + (param1 & 0x1f) * 8);
   }
   globalData_00936068 = 0;
   _globalData_00936064 = 9;

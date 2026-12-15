@@ -3,7 +3,7 @@
  *
  * Name      : Car_Control
  * Module    : vehicle
- * Signature : uint32_t Car_Control(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Car_Control(int32_t object, int32_t * arg)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,98 +15,98 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Control(int32_t arg1, int32_t *arg2)
+uint32_t Car_Control(int32_t object, int32_t * arg)
 {
-  float fVal1;
+  float floatValue1;
   int32_t * ptrVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
-  uint32_t * uPtr8;
-  long double fVal9;
-  int32_t stackI_c;
-  int32_t stackI_8;
-  int32_t stackI_4;
+  uint32_t world;
+  uint32_t moveEvent;
+  int32_t intValue5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
+  uint32_t * uintPtr8;
+  long double radius;
+  int32_t stackInt_c;
+  int32_t stackInt_8;
+  int32_t stackInt_4;
 
-  if (*(int32_t *)(arg2[1] + 4) != -0x40800000) {
-    *(uint32_t *)(arg1 + 0x730) = *(uint32_t *)(arg2[1] + 4);
+  if (*(int32_t *)(arg[1] + 4) != -0x40800000) {
+    *(uint32_t *)(object + 0x730) = *(uint32_t *)(arg[1] + 4);
   }
-  *(uint32_t *)(arg1 + 0x73c) = *(uint32_t *)arg2[1];
-  *(bool *)(arg1 + 0x744) = *(float *)(arg2[1] + 0xc) != -1.0;
-  if (*arg2 == 0) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  *(uint32_t *)(object + 0x73c) = *(uint32_t *)arg[1];
+  *(bool *)(object + 0x744) = *(float *)(arg[1] + 0xc) != -1.0;
+  if (*arg == 0) {
+    if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+      floatValue1 = *(float *)(object + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(object + 0x9c);
     }
-    if (*(float *)(arg1 + 0x98) <= fVal1) {
-      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-        fVal1 = *(float *)(arg1 + 0xa0);
+    if (*(float *)(object + 0x98) <= floatValue1) {
+      if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+        floatValue1 = *(float *)(object + 0xa0);
       }
       else {
-        fVal1 = *(float *)(arg1 + 0x9c);
+        floatValue1 = *(float *)(object + 0x9c);
       }
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x98);
+      floatValue1 = *(float *)(object + 0x98);
     }
-    fVal9 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-    uVal3 = Game_GetWorld(arg1,arg1 + 0x168,(float)(fVal9 * (long double)fVal1));
-    DynCube_Move(uVal3);
-    uPtr6 = (uint32_t *)(arg1 + 0x18c);
-    uPtr8 = (uint32_t *)(arg1 + 0x70);
-    for (iVal5 = 10; iVal5 != 0; iVal5 = iVal5 + -1) {
-      *uPtr8 = *uPtr6;
-      uPtr6 = uPtr6 + 1;
-      uPtr8 = uPtr8 + 1;
+    radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
+    world = Game_GetWorld(object,object + 0x168,(float)(radius * (long double)floatValue1));
+    DynCube_Move(world);
+    uintPtr6 = (uint32_t *)(object + 0x18c);
+    uintPtr8 = (uint32_t *)(object + 0x70);
+    for (intValue5 = 10; intValue5 != 0; intValue5 = intValue5 + -1) {
+      *uintPtr8 = *uintPtr6;
+      uintPtr6 = uintPtr6 + 1;
+      uintPtr8 = uintPtr8 + 1;
     }
-    *(uint32_t *)(arg2[1] + 4) = 0xbf800000;
-    *(uint32_t *)(arg2[1] + 8) = 0xc0000000;
-    PhysicsObj_SetPhysType(arg1,*(uint32_t *)(arg1 + 0x1b4));
-    Vehicle_ResetControls(arg1);
-    Car_ApplyWheelDrop(arg1);
-    *(uint32_t *)(arg1 + 0x720) = *(uint32_t *)(arg1 + 0x740);
-    *(uint32_t *)(arg1 + 0x730) = *(uint32_t *)(arg1 + 0x740);
-    *(uint8_t *)(arg1 + 0x91c) = 0;
-    *(uint8_t *)(arg1 + 0x2ed5) = 0;
-    *(uint32_t *)(arg1 + 0x72c) = 0;
-    *(uint32_t *)(arg1 + 0x73c) = 0;
-    if (*(int32_t *)(arg1 + 0xe8) != 0) {
-      stackI_c = arg1 + 0x20;
-      stackI_4 = arg1;
-      stackI_8 = arg1 + 0x70;
-      uPtr7 = *(uint32_t **)(*(int32_t *)(arg1 + 0xe8) + 8);
-      if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
+    *(uint32_t *)(arg[1] + 4) = 0xbf800000;
+    *(uint32_t *)(arg[1] + 8) = 0xc0000000;
+    PhysicsObj_SetPhysType(object,*(uint32_t *)(object + 0x1b4));
+    Vehicle_ResetControls(object);
+    Car_ApplyWheelDrop(object);
+    *(uint32_t *)(object + 0x720) = *(uint32_t *)(object + 0x740);
+    *(uint32_t *)(object + 0x730) = *(uint32_t *)(object + 0x740);
+    *(uint8_t *)(object + 0x91c) = 0;
+    *(uint8_t *)(object + 0x2ed5) = 0;
+    *(uint32_t *)(object + 0x72c) = 0;
+    *(uint32_t *)(object + 0x73c) = 0;
+    if (*(int32_t *)(object + 0xe8) != 0) {
+      stackInt_c = object + 0x20;
+      stackInt_4 = object;
+      stackInt_8 = object + 0x70;
+      uintPtr7 = *(uint32_t **)(*(int32_t *)(object + 0xe8) + 8);
+      if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
         do {
-          ptrVal2 = (int32_t *)*uPtr7;
+          ptrVal2 = (int32_t *)*uintPtr7;
           if (ptrVal2 == (int32_t *)0x0) {
-            uVal4 = 0;
+            moveEvent = 0;
           }
           else {
-            uVal4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+            moveEvent = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
           }
-          (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
+          (&globalData_00afa6e0)[globalData_00afa7e0] = moveEvent;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          uVal4 = MagicObj_GetMoveEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]] !=
+          moveEvent = MagicObj_GetMoveEvent();
+          if ((CodePointer *)(&globalData_00a96ae0)[(moveEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])
-                      (uPtr7,&stackI_c);
+            (*(CodePointer *)(&globalData_00a96ae0)[(moveEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]])
+                      (uintPtr7,&stackInt_c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-        } while (uPtr7 != (uint32_t *)0x0);
-        return;
+          uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+        } while (uintPtr7 != (uint32_t *)0x0);
+        return 0;
       }
     }
   }
   else {
-    Vehicle_RunParts(arg1);
-    *(uint8_t *)(arg1 + 0x2ecc) = 1;
-    Car_Drive(arg1);
+    Vehicle_RunParts(object);
+    *(uint8_t *)(object + 0x2ecc) = 1;
+    Car_Drive(object);
   }
-  return;
+  return 0;
 }

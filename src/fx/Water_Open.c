@@ -17,44 +17,44 @@
 
 uint32_t Water_Open(void)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
 
   Unresolved_004A54A0();
   globalData_00a81020 = 0;
-  uPtr1 = &globalData_00a80430;
+  uintPtr1 = &globalData_00a80430;
   do {
-    uPtr1[-10] = 0xffffffff;
-    *uPtr1 = 0;
-    uPtr1[-4] = 0;
-    uPtr1[-3] = 0;
-    uPtr1[-8] = 0;
-    uPtr1[-7] = 0;
-    uPtr1[-6] = 0;
-    uPtr1[-5] = 0;
-    uPtr1 = uPtr1 + 0xc;
-  } while ((int32_t)uPtr1 < 0xa81030);
+    uintPtr1[-10] = 0xffffffff;
+    *uintPtr1 = 0;
+    uintPtr1[-4] = 0;
+    uintPtr1[-3] = 0;
+    uintPtr1[-8] = 0;
+    uintPtr1[-7] = 0;
+    uintPtr1[-6] = 0;
+    uintPtr1[-5] = 0;
+    uintPtr1 = uintPtr1 + 0xc;
+  } while ((int32_t)uintPtr1 < 0xa81030);
   RigidDynCubeObj_GetType();
   globalData_00a81014 = TaskType_New();
-  QTask_RemoveEventCallback();
-  QTask_RemoveEventCallback();
-  QTask_RemoveEventCallback();
-  QTask_TriggerEvent();
-  QTask_RemoveEventCallback();
-  QTask_RemoveEventCallback();
-  QTask_RemoveEventCallback();
-  QTask_TriggerEvent();
+  TaskType_SetHandler();
+  TaskType_SetHandler();
+  TaskType_SetHandler();
+  TaskType_SetHandler2();
+  TaskType_SetHandler();
+  TaskType_SetHandler();
+  TaskType_SetHandler();
+  TaskType_SetHandler2();
   Param_GetTableEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Param_GetChangedEvent();
-  QTask_RemoveEventCallback();
-  QTask_RemoveEventCallback();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
+  TaskType_SetHandler();
+  TaskType_SetHandler();
   QCube_GetNearClipEvent();
-  QTask_RemoveEventCallback();
-  QTask_RemoveEventCallback();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
+  TaskType_SetHandler();
+  TaskType_SetHandler();
   CellMask_GetDrawEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Task_SetGlobalFlags();
   TaskType_SetFlags();
   globalData_00a80304 = ParamTable_New();
@@ -73,5 +73,5 @@ uint32_t Water_Open(void)
   ParamTable_Add();
   Param_Int32();
   ParamTable_Add();
-  return;
+  return 0;
 }

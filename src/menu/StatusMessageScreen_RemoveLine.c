@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_RemoveLine
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_RemoveLine(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t StatusMessageScreen_RemoveLine(int32_t text, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_RemoveLine(int32_t arg1, int32_t arg2)
+uint32_t StatusMessageScreen_RemoveLine(int32_t text, int32_t index)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t message;
+  uint32_t * uintPtr2;
 
-  iVal1 = StatusMessageScreen_GetMessage(arg1,arg2);
-  if (iVal1 != 0) {
+  message = StatusMessageScreen_GetMessage(text,index);
+  if (message != 0) {
     if (globalData_00bc2360 == 0) {
-      *(uint32_t *)(iVal1 + 0x1cc) = 0;
+      *(uint32_t *)(message + 0x1cc) = 0;
     }
     else {
-      *(uint32_t *)(iVal1 + 0x1cc) = *(uint32_t *)(globalData_00bc2360 + 0x68);
+      *(uint32_t *)(message + 0x1cc) = *(uint32_t *)(globalData_00bc2360 + 0x68);
     }
-    *(uint8_t *)(iVal1 + 0x1d6) = 1;
-    *(uint32_t *)(iVal1 + 0x1d0) = 0;
+    *(uint8_t *)(message + 0x1d6) = 1;
+    *(uint32_t *)(message + 0x1d0) = 0;
   }
-  iVal1 = arg1 + arg2 * 0x102c;
-  TaskRef_Remove(*(uint32_t *)(arg1 + 0x20 + arg2 * 0x102c));
-  *(uint32_t *)(iVal1 + 0x20) = 0;
-  *(uint8_t *)(iVal1 + 0x40) = 0;
-  uPtr2 = (uint32_t *)(iVal1 + 0x30);
-  iVal1 = 3;
+  message = text + index * 0x102c;
+  TaskRef_Remove(*(uint32_t *)(text + 0x20 + index * 0x102c));
+  *(uint32_t *)(message + 0x20) = 0;
+  *(uint8_t *)(message + 0x40) = 0;
+  uintPtr2 = (uint32_t *)(message + 0x30);
+  message = 3;
   do {
-    Text_Free(*uPtr2);
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
-    iVal1 = iVal1 + -1;
-  } while (iVal1 != 0);
-  return;
+    Text_Free(*uintPtr2);
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
+    message = message + -1;
+  } while (message != 0);
+  return 0;
 }

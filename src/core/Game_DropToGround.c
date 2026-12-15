@@ -3,7 +3,7 @@
  *
  * Name      : Game_DropToGround
  * Module    : core
- * Signature : uint32_t Game_DropToGround(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t Game_DropToGround(uint32_t task, int32_t position)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "core.h"
 
-uint32_t Game_DropToGround(uint32_t arg1, int32_t arg2)
+uint32_t Game_DropToGround(uint32_t task, int32_t position)
 {
-  uint32_t uVal1;
-  double local_80;
-  uint8_t local_78 [4];
-  uint32_t local_74;
-  uint8_t local_70 [24];
-  uint32_t local_58;
-  uint32_t local_54;
-  int32_t local_18;
+  uint32_t event13;
+  double localVar_80;
+  uint8_t localVar_78 [4];
+  uint32_t localVar_74;
+  uint8_t localVar_70 [24];
+  uint32_t localVar_58;
+  uint32_t localVar_54;
+  int32_t localVar_18;
 
-  local_74 = arg1;
-  local_80 = -1638400.0;
-  uVal1 = Game_GetEvent13(local_78,0xffffffff);
-  uVal1 = Game_GetWorld(local_70,arg2,1,&local_80,uVal1);
-  Coll_DropPoints(uVal1);
-  if (local_18 == 0) {
-    local_80 = -local_80;
-    uVal1 = Game_GetEvent13(local_78,0xffffffff);
-    uVal1 = Game_GetWorld(local_70,arg2,1,&local_80,uVal1);
-    Coll_DropPoints(uVal1);
-    if (local_18 == 0) {
-      return;
+  localVar_74 = task;
+  localVar_80 = -1638400.0;
+  event13 = Game_GetEvent13(localVar_78,0xffffffff);
+  event13 = Game_GetWorld(localVar_70,position,1,&localVar_80,event13);
+  Coll_DropPoints(event13);
+  if (localVar_18 == 0) {
+    localVar_80 = -localVar_80;
+    event13 = Game_GetEvent13(localVar_78,0xffffffff);
+    event13 = Game_GetWorld(localVar_70,position,1,&localVar_80,event13);
+    Coll_DropPoints(event13);
+    if (localVar_18 == 0) {
+      return 0;
     }
   }
-  *(uint32_t *)(arg2 + 0x10) = local_58;
-  *(uint32_t *)(arg2 + 0x14) = local_54;
-  return;
+  *(uint32_t *)(position + 0x10) = localVar_58;
+  *(uint32_t *)(position + 0x14) = localVar_54;
+  return 0;
 }

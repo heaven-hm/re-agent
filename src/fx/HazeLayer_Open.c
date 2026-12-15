@@ -17,16 +17,16 @@
 
 uint32_t HazeLayer_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
 
-  uVal1 = TaskType_New(string_Hazinglayers_0054866c,0x90,globalData_00548638,0,0);
-  globalData_00a5e304 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0x11,HazeLayer_Push);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),0x12,HazeLayer_Pop);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),4,HazeLayer_Enter);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),5,HazeLayer_Leave);
-  return;
+  uintValue1 = TaskType_New(string_Hazinglayers_0054866c,0x90,globalData_00548638,0,0);
+  globalData_00a5e304 = (uint16_t)uintValue1;
+  TaskType_SetHandler(uintValue1,0x11,HazeLayer_Push);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),0x12,HazeLayer_Pop);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),4,HazeLayer_Enter);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),5,HazeLayer_Leave);
+  return 0;
 }

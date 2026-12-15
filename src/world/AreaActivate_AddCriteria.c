@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_AddCriteria
  * Module    : world
- * Signature : int32_t AreaActivate_AddCriteria(uint32_t arg1, uint32_t arg2)
+ * Signature : int32_t AreaActivate_AddCriteria(uint32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "world.h"
 
-int32_t AreaActivate_AddCriteria(uint32_t arg1, uint32_t arg2)
+int32_t AreaActivate_AddCriteria(uint32_t param1, uint32_t param2)
 {
-  char * cPtr1;
-  int32_t iVal2;
+  char * charPtr1;
+  int32_t intValue2;
 
-  iVal2 = 0;
-  cPtr1 = &globalData_00a7a640;
+  intValue2 = 0;
+  charPtr1 = &globalData_00a7a640;
   do {
-    if (*cPtr1 == '\0') {
-      (&globalData_00a7a640)[iVal2 * 0xc] = 1;
-      (&globalData_00a7a644)[iVal2 * 3] = arg1;
-      (&globalData_00a7a648)[iVal2 * 3] = arg2;
-      iVal2 = 1 << ((uint8_t)iVal2 & 0x1f);
-      Script_RegisterConstant(arg1,iVal2);
-      return iVal2;
+    if (*charPtr1 == '\0') {
+      (&globalData_00a7a640)[intValue2 * 0xc] = 1;
+      (&globalData_00a7a644)[intValue2 * 3] = param1;
+      (&globalData_00a7a648)[intValue2 * 3] = param2;
+      intValue2 = 1 << ((uint8_t)intValue2 & 0x1f);
+      Script_RegisterConstant(param1,intValue2);
+      return intValue2;
     }
-    cPtr1 = cPtr1 + 0xc;
-    iVal2 = iVal2 + 1;
-  } while ((int32_t)cPtr1 < 0xa7a7b4);
+    charPtr1 = charPtr1 + 0xc;
+    intValue2 = intValue2 + 1;
+  } while ((int32_t)charPtr1 < 0xa7a7b4);
   Error_Show(string_Unable_to_register_AreaActivate_c_0054e6bc);
   do {
                     // WARNING: Do nothing block with infinite loop

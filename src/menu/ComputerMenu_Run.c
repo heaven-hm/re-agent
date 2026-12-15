@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_Run
  * Module    : menu
- * Signature : uint32_t ComputerMenu_Run(int32_t arg1)
+ * Signature : uint32_t ComputerMenu_Run(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,94 +15,94 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMenu_Run(int32_t arg1)
+uint32_t ComputerMenu_Run(int32_t matrix)
 {
-  float fVal1;
-  uint32_t uVal2;
+  float floatValue1;
+  uint32_t uintValue2;
   int32_t * ptrVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  char cVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  uint32_t * uPtr11;
-  uint32_t uVal12;
-  uint32_t stackU_14;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  char paused;
+  int32_t get;
+  int32_t mode;
+  uint32_t * uintPtr11;
+  uint32_t uintValue12;
+  uint32_t stackUint_14;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  iVal9 = Computer_Get();
-  iVal9 = *(int32_t *)(iVal9 + 0x14);
-  uVal12 = 0;
-  iVal10 = Display_GetMode();
-  fVal4 = (float)*(int32_t *)(iVal10 + 4);
-  iVal10 = Display_GetMode();
-  fVal5 = (float)*(int32_t *)(iVal10 + 8);
-  cVal8 = Game_IsPaused();
-  if (cVal8 == '\0') {
-    if (*(int32_t *)(arg1 + 0x38) != 0) {
-      Task_DeleteChildren(arg1);
-      ComputerMenu_OpenScreen(*(uint32_t *)(arg1 + 0x38));
-      *(uint32_t *)(arg1 + 0x38) = 0;
+  get = Computer_Get();
+  get = *(int32_t *)(get + 0x14);
+  uintValue12 = 0;
+  mode = Display_GetMode();
+  floatValue4 = (float)*(int32_t *)(mode + 4);
+  mode = Display_GetMode();
+  floatValue5 = (float)*(int32_t *)(mode + 8);
+  paused = Game_IsPaused();
+  if (paused == '\0') {
+    if (*(int32_t *)(matrix + 0x38) != 0) {
+      Task_DeleteChildren(matrix);
+      ComputerMenu_OpenScreen(*(uint32_t *)(matrix + 0x38));
+      *(uint32_t *)(matrix + 0x38) = 0;
     }
-    if (*(char *)(arg1 + 0x2c) == '\0') {
-      iVal10 = Profile_GetActive();
-      fVal1 = *(float *)(iVal9 + 0x1b4);
-      if (*(int32_t *)(iVal10 + 0x538) != 0) {
-        fVal1 = fVal1 * -1.0;
+    if (*(char *)(matrix + 0x2c) == '\0') {
+      mode = Profile_GetActive();
+      floatValue1 = *(float *)(get + 0x1b4);
+      if (*(int32_t *)(mode + 0x538) != 0) {
+        floatValue1 = floatValue1 * -1.0;
       }
-      fVal6 = *(float *)(iVal9 + 0x1b0) * fVal4 * 0.5 + *(float *)(arg1 + 0x24);
-      *(float *)(arg1 + 0x24) = fVal6;
-      fVal1 = fVal1 * fVal5 * 0.5 + *(float *)(arg1 + 0x28);
-      *(float *)(arg1 + 0x28) = fVal1;
-      fVal7 = fVal4 * 0.0484375;
-      if ((fVal4 * 0.0484375 <= fVal6) && (fVal7 = fVal4 - fVal4 * 0.0453125, fVal6 <= fVal7)) {
-        fVal7 = fVal6;
+      floatValue6 = *(float *)(get + 0x1b0) * floatValue4 * 0.5 + *(float *)(matrix + 0x24);
+      *(float *)(matrix + 0x24) = floatValue6;
+      floatValue1 = floatValue1 * floatValue5 * 0.5 + *(float *)(matrix + 0x28);
+      *(float *)(matrix + 0x28) = floatValue1;
+      floatValue7 = floatValue4 * 0.0484375;
+      if ((floatValue4 * 0.0484375 <= floatValue6) && (floatValue7 = floatValue4 - floatValue4 * 0.0453125, floatValue6 <= floatValue7)) {
+        floatValue7 = floatValue6;
       }
-      *(float *)(arg1 + 0x24) = fVal7;
-      fVal4 = fVal5 * 0.054166667;
-      if ((fVal5 * 0.054166667 <= fVal1) && (fVal4 = fVal5 - fVal5 * 0.09583333, fVal1 <= fVal4)) {
-        fVal4 = fVal1;
+      *(float *)(matrix + 0x24) = floatValue7;
+      floatValue4 = floatValue5 * 0.054166667;
+      if ((floatValue5 * 0.054166667 <= floatValue1) && (floatValue4 = floatValue5 - floatValue5 * 0.09583333, floatValue1 <= floatValue4)) {
+        floatValue4 = floatValue1;
       }
-      *(float *)(arg1 + 0x28) = fVal4;
+      *(float *)(matrix + 0x28) = floatValue4;
     }
     if (((uint8_t)globalData_00c28f8c & 1) != 0) {
-      uVal12 = 0x10;
+      uintValue12 = 0x10;
     }
     if (((uint8_t)globalData_00c28f8c & 2) != 0) {
-      uVal12 = uVal12 | 0x20;
+      uintValue12 = uintValue12 | 0x20;
     }
-    stackU_14 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0x24));
-    stackU_c = stackU_14;
-    stackU_4 = 0;
-    stackU_14 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0x28));
-    stackU_8 = stackU_14;
-    MenuItemTask_SendPointer(*(uint32_t *)(arg1 + 0x20),&stackU_c);
-    uVal2 = *(uint32_t *)(arg1 + 0x30);
-    uPtr11 = *(uint32_t **)(arg1 + 8);
-    *(uint32_t *)(arg1 + 0x30) = uVal12;
-    *(uint32_t *)(arg1 + 0x34) = ~uVal2 & uVal12;
-    if ((*uPtr11 != 0) && (uPtr11 != (uint32_t *)0x0)) {
+    stackUint_14 = (uint32_t)(int64_t)ROUND(*(float *)(matrix + 0x24));
+    stackUint_c = stackUint_14;
+    stackUint_4 = 0;
+    stackUint_14 = (uint32_t)(int64_t)ROUND(*(float *)(matrix + 0x28));
+    stackUint_8 = stackUint_14;
+    MenuItemTask_SendPointer(*(uint32_t *)(matrix + 0x20),&stackUint_c);
+    uintValue2 = *(uint32_t *)(matrix + 0x30);
+    uintPtr11 = *(uint32_t **)(matrix + 8);
+    *(uint32_t *)(matrix + 0x30) = uintValue12;
+    *(uint32_t *)(matrix + 0x34) = ~uintValue2 & uintValue12;
+    if ((*uintPtr11 != 0) && (uintPtr11 != (uint32_t *)0x0)) {
       do {
-        ptrVal3 = (int32_t *)*uPtr11;
+        ptrVal3 = (int32_t *)*uintPtr11;
         if (ptrVal3 == (int32_t *)0x0) {
-          uVal12 = 0;
+          uintValue12 = 0;
         }
         else {
-          uVal12 = -(uint32_t)(*ptrVal3 != 0) & (uint32_t)ptrVal3;
+          uintValue12 = -(uint32_t)(*ptrVal3 != 0) & (uint32_t)ptrVal3;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal12;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue12;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr11[7] * 4) != (CodePointer *)0x0) {
-          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr11[7] * 4))(uPtr11);
+        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr11[7] * 4) != (CodePointer *)0x0) {
+          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr11[7] * 4))(uintPtr11);
         }
-        uPtr11 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+        uintPtr11 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      } while (uPtr11 != (uint32_t *)0x0);
+      } while (uintPtr11 != (uint32_t *)0x0);
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_FadeHitFlash
  * Module    : human
- * Signature : uint32_t HumanPlayer_FadeHitFlash(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_FadeHitFlash(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_FadeHitFlash(int32_t arg1)
+uint32_t HumanPlayer_FadeHitFlash(int32_t human)
 {
-  float fVal1;
-  float * fPtr2;
-  int32_t iVal3;
+  float floatValue1;
+  float * floatPtr2;
+  int32_t intValue3;
 
-  iVal3 = 4;
-  fPtr2 = (float *)(arg1 + 0xdcc);
+  intValue3 = 4;
+  floatPtr2 = (float *)(human + 0xdcc);
   do {
-    if ((*fPtr2 != 0.0) &&
-       (fVal1 = *fPtr2, *fPtr2 = fVal1 - 0.022222223, fVal1 - 0.022222223 < 0.0)) {
-      *fPtr2 = 0.0;
+    if ((*floatPtr2 != 0.0) &&
+       (floatValue1 = *floatPtr2, *floatPtr2 = floatValue1 - 0.022222223, floatValue1 - 0.022222223 < 0.0)) {
+      *floatPtr2 = 0.0;
     }
-    fPtr2 = fPtr2 + 1;
-    iVal3 = iVal3 + -1;
-  } while (iVal3 != 0);
-  return;
+    floatPtr2 = floatPtr2 + 1;
+    intValue3 = intValue3 + -1;
+  } while (intValue3 != 0);
+  return 0;
 }

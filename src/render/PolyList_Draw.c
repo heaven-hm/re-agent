@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_Draw
  * Module    : render
- * Signature : uint32_t PolyList_Draw(int32_t arg1)
+ * Signature : uint32_t PolyList_Draw(int32_t message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,394 +15,394 @@
  */
 #include "render.h"
 
-uint32_t PolyList_Draw(int32_t arg1)
+uint32_t PolyList_Draw(int32_t message)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
+  int32_t intValue2;
+  uint32_t event;
+  int32_t intValue4;
   int32_t * ptrVal5;
-  int32_t iVal6;
-  uint32_t * uPtr7;
-  double * dPtr8;
-  uint32_t uVal9;
-  double * dPtr10;
-  float * fPtr11;
+  int32_t intValue6;
+  uint32_t * uintPtr7;
+  double * doublePtr8;
+  uint32_t uintValue9;
+  double * doublePtr10;
+  float * floatPtr11;
   int32_t * ptrVal12;
-  int32_t iVal13;
-  double * dPtr14;
-  float * fPtr15;
-  int32_t stackI_178;
-  uint32_t stackU_174;
+  int32_t nearClipMethod;
+  double * doublePtr14;
+  float * floatPtr15;
+  int32_t stackInt_178;
+  uint32_t stackUint_174;
   int32_t * piStack_170;
   int32_t * piStack_16c;
-  uint32_t stackU_168;
-  uint32_t stackU_164;
-  uint32_t stackU_160;
+  uint32_t stackUint_168;
+  uint32_t stackUint_164;
+  uint32_t stackUint_160;
   int32_t * piStack_15c;
-  uint32_t stackU_158;
-  uint32_t stackU_154;
-  uint32_t stackU_150;
+  uint32_t stackUint_158;
+  uint32_t stackUint_154;
+  uint32_t stackUint_150;
   int32_t * piStack_14c;
-  float * stackFPtr_148;
+  float * stackFloatPtr_148;
   int32_t * piStack_144;
   int32_t * piStack_140;
-  uint32_t stackU_13c;
-  float * stackFPtr_138;
-  uint8_t * stackUPtr_134;
+  uint32_t stackUint_13c;
+  float * stackFloatPtr_138;
+  uint8_t * stackUintPtr_134;
   int32_t * piStack_130;
   int32_t * piStack_12c;
-  int32_t stackI_128;
+  int32_t stackInt_128;
   int32_t * piStack_124;
-  float stackF_120;
-  float stackF_11c;
+  float stackFloat_120;
+  float stackFloat_11c;
   int32_t * piStack_118;
-  float stackF_114;
-  float stackF_110;
-  uint64_t stackU_10c;
-  float * stackFPtr_104;
+  float stackFloat_114;
+  float stackFloat_110;
+  uint64_t stackUint_10c;
+  float * stackFloatPtr_104;
   int32_t * piStack_100;
-  double * stackDPtr_fc;
-  double * stackDPtr_f8;
-  float stackF_b0;
-  float stackF_ac;
-  float stackF_a8;
+  double * stackDoublePtr_fc;
+  double * stackDoublePtr_f8;
+  float stackFloat_b0;
+  float stackFloat_ac;
+  float stackFloat_a8;
   float afStack_a4 [4];
-  float stackF_94;
-  float stackF_90;
-  float stackF_8c;
-  float stackF_88;
-  float stackF_84;
-  int32_t stackI_80;
-  double stackD_68;
-  double stackD_60;
-  double stackD_58;
-  uint32_t stackU_50;
-  uint8_t stackArr_4c [76];
+  float stackFloat_94;
+  float stackFloat_90;
+  float stackFloat_8c;
+  float stackFloat_88;
+  float stackFloat_84;
+  int32_t stackInt_80;
+  double stackDouble_68;
+  double stackDouble_60;
+  double stackDouble_58;
+  uint32_t stackUint_50;
+  uint8_t stackBytes_4c [76];
 
-  dPtr8 = *(double **)(arg1 + 0xc);
-  if ((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0xa4)) != 0) && (0 < globalData_00b041e8)) {
-    iVal13 = globalData_00b041e8;
+  doublePtr8 = *(double **)(message + 0xc);
+  if ((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0xa4)) != 0) && (0 < globalData_00b041e8)) {
+    nearClipMethod = globalData_00b041e8;
     do {
-      iVal13 = iVal13 + -1;
-    } while (iVal13 != 0);
+      nearClipMethod = nearClipMethod + -1;
+    } while (nearClipMethod != 0);
   }
-  stackF_ac = igi_pointer_float(dPtr8);
+  stackFloat_ac = igi_pointer_float(doublePtr8);
   if (*(int32_t *)(globalData_00bcade8 + 4) != globalData_0072057c) {
     *(int32_t *)(globalData_00bcade8 + 4) = globalData_0072057c;
-    stackDPtr_f8 = (double *)0x0;
-    stackDPtr_fc = (double *)0x49ab3e;
+    stackDoublePtr_f8 = (double *)0x0;
+    stackDoublePtr_fc = (double *)0x49ab3e;
     (**(CodePointer **)(globalData_00bcade8 + 0x14 + globalData_0072057c * 4))();
   }
   if (*(int32_t *)(globalData_00bcad7c + 4) != globalData_007205a4) {
     *(int32_t *)(globalData_00bcad7c + 4) = globalData_007205a4;
-    stackDPtr_f8 = (double *)0x0;
-    stackDPtr_fc = (double *)0x49ab65;
+    stackDoublePtr_f8 = (double *)0x0;
+    stackDoublePtr_fc = (double *)0x49ab65;
     (**(CodePointer **)(globalData_00bcad7c + 0x14 + globalData_007205a4 * 4))();
   }
   if (*(int32_t *)(globalData_00bcadac + 4) != globalData_007205a8) {
     *(int32_t *)(globalData_00bcadac + 4) = globalData_007205a8;
-    stackDPtr_f8 = (double *)0x0;
-    stackDPtr_fc = (double *)0x49ab8c;
+    stackDoublePtr_f8 = (double *)0x0;
+    stackDoublePtr_fc = (double *)0x49ab8c;
     (**(CodePointer **)(globalData_00bcadac + 0x14 + globalData_007205a8 * 4))();
   }
-  ptrVal5 = *(int32_t **)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x6c));
-  dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x20));
-  dPtr14 = &stackD_68;
-  for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
-    *(uint32_t *)dPtr14 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
-    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
+  ptrVal5 = *(int32_t **)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x6c));
+  doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x20));
+  doublePtr14 = &stackDouble_68;
+  for (nearClipMethod = 6; nearClipMethod != 0; nearClipMethod = nearClipMethod + -1) {
+    *(uint32_t *)doublePtr14 = *(uint32_t *)doublePtr10;
+    doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 4));
+    doublePtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr14 + 4));
   }
-  stackD_68 = (double)(*(float *)*ptrVal5 + (float)stackD_68);
-  stackD_60 = (double)(*(float *)(*ptrVal5 + 4) + (float)stackD_60);
-  ptrVal12 = *(int32_t **)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0xb4));
-  stackU_50 = 0x45800000;
-  stackD_58 = (double)(*(float *)(*ptrVal5 + 8) + (float)stackD_58);
+  stackDouble_68 = (double)(*(float *)*ptrVal5 + (float)stackDouble_68);
+  stackDouble_60 = (double)(*(float *)(*ptrVal5 + 4) + (float)stackDouble_60);
+  ptrVal12 = *(int32_t **)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0xb4));
+  stackUint_50 = 0x45800000;
+  stackDouble_58 = (double)(*(float *)(*ptrVal5 + 8) + (float)stackDouble_58);
   if ((ptrVal12 != (int32_t *)0x0) && (*ptrVal12 != 0)) {
-    iVal13 = *ptrVal12;
-    stackDPtr_f8 = (double *)0x49ac00;
-    uVal3 = QObj_GetEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal13 + 0x1c)] !=
+    nearClipMethod = *ptrVal12;
+    stackDoublePtr_f8 = (double *)0x49ac00;
+    event = QObj_GetEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(nearClipMethod + 0x1c)] !=
         (CodePointer *)0x0) {
-      stackDPtr_f8 = &stackD_68;
+      stackDoublePtr_f8 = &stackDouble_68;
       piStack_100 = (int32_t *)0x49ac29;
-      stackDPtr_fc = (double *)iVal13;
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal13 + 0x1c)])();
+      stackDoublePtr_fc = (double *)nearClipMethod;
+      (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(nearClipMethod + 0x1c)])();
     }
   }
-  stackDPtr_fc = &stackD_68;
-  stackDPtr_f8 = (double *)stackU_50;
+  stackDoublePtr_fc = &stackDouble_68;
+  stackDoublePtr_f8 = (double *)stackUint_50;
   piStack_100 = (int32_t *)0x49ac41;
   Fog_SetRange();
-  stackDPtr_f8 = (double *)0x0;
-  stackDPtr_fc = (double *)0x89;
+  stackDoublePtr_f8 = (double *)0x0;
+  stackDoublePtr_fc = (double *)0x89;
   piStack_100 = globalData_005ca114;
-  stackFPtr_104 = (float *)0x49ac56;
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))();
-  stackF_b0 = globalData_00bcabec *
-              (float)((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x20)) - (long double)_globalData_00bcab08);
-  stackFPtr_104 = &stackF_b0;
-  stackF_ac = (float)((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x28)) - (long double)_globalData_00bcab10) *
+  stackFloatPtr_104 = (float *)0x49ac56;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))();
+  stackFloat_b0 = globalData_00bcabec *
+              (float)((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x20)) - (long double)_globalData_00bcab08);
+  stackFloatPtr_104 = &stackFloat_b0;
+  stackFloat_ac = (float)((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x28)) - (long double)_globalData_00bcab10) *
               globalData_00bcabec;
-  stackF_a8 = (float)(((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x30)) - (long double)_globalData_00bcab18) *
+  stackFloat_a8 = (float)(((long double)*(double *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x30)) - (long double)_globalData_00bcab18) *
                      (long double)globalData_00bcabec);
-  fPtr11 = (float *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x70));
-  fPtr15 = afStack_a4;
-  for (iVal13 = 10; iVal13 != 0; iVal13 = iVal13 + -1) {
-    *fPtr15 = *fPtr11;
-    fPtr11 = fPtr11 + 1;
-    fPtr15 = fPtr15 + 1;
+  floatPtr11 = (float *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x70));
+  floatPtr15 = afStack_a4;
+  for (nearClipMethod = 10; nearClipMethod != 0; nearClipMethod = nearClipMethod + -1) {
+    *floatPtr15 = *floatPtr11;
+    floatPtr11 = floatPtr11 + 1;
+    floatPtr15 = floatPtr15 + 1;
   }
   afStack_a4[0] = afStack_a4[0] * globalData_00bcabec;
   afStack_a4[1] = afStack_a4[1] * globalData_00bcabec;
   afStack_a4[2] = afStack_a4[2] * globalData_00bcabec;
-  stackU_10c = ((uint64_t)(((uint64_t)(afStack_a4) << 32) | ((uint64_t)(stackArr_4c) & 0xFFFFFFFFULL)));
+  stackUint_10c = ((uint64_t)(((uint64_t)(afStack_a4) << 32) | ((uint64_t)(stackBytes_4c) & 0xFFFFFFFFULL)));
   afStack_a4[3] = afStack_a4[3] * globalData_00bcabec;
-  stackF_94 = stackF_94 * globalData_00bcabec;
-  stackF_90 = stackF_90 * globalData_00bcabec;
-  stackF_8c = stackF_8c * globalData_00bcabec;
-  stackF_88 = stackF_88 * globalData_00bcabec;
-  stackF_84 = stackF_84 * globalData_00bcabec;
-  stackF_110 = 6.76617e-39;
+  stackFloat_94 = stackFloat_94 * globalData_00bcabec;
+  stackFloat_90 = stackFloat_90 * globalData_00bcabec;
+  stackFloat_8c = stackFloat_8c * globalData_00bcabec;
+  stackFloat_88 = stackFloat_88 * globalData_00bcabec;
+  stackFloat_84 = stackFloat_84 * globalData_00bcabec;
+  stackFloat_110 = 6.76617e-39;
   Direct3D_MakeMatrix();
-  stackFPtr_104 = (float *)stackArr_4c;
-  stackU_10c = ((uint64_t)(((uint64_t)(1) << 32) | ((uint64_t)(globalData_005ca114) & 0xFFFFFFFFULL)));
-  stackF_110 = 6.766203e-39;
-  (**(CodePointer **)(*globalData_005ca114 + 0x2c))();
-  if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0xa0)) & 8) == 0) {
-    if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0xa0)) & 0x10) != 0) {
-      stackF_110 = 1.4013e-45;
-      stackF_114 = 3.78351e-44;
+  stackFloatPtr_104 = (float *)stackBytes_4c;
+  stackUint_10c = ((uint64_t)(((uint64_t)(1) << 32) | ((uint64_t)(globalData_005ca114) & 0xFFFFFFFFULL)));
+  stackFloat_110 = 6.766203e-39;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x2c))();
+  if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0xa0)) & 8) == 0) {
+    if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0xa0)) & 0x10) != 0) {
+      stackFloat_110 = 1.4013e-45;
+      stackFloat_114 = 3.78351e-44;
       piStack_118 = globalData_005ca114;
-      stackF_11c = 6.766314e-39;
-      (**(CodePointer **)(*globalData_005ca114 + 0x50))();
-      stackF_11c = 1.4013e-45;
-      stackF_120 = 2.66247e-44;
+      stackFloat_11c = 6.766314e-39;
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))();
+      stackFloat_11c = 1.4013e-45;
+      stackFloat_120 = 2.66247e-44;
       piStack_124 = globalData_005ca114;
-      stackI_128 = 0x49adca;
-      (**(CodePointer **)(*globalData_005ca114 + 0x50))();
-      stackI_128 = 4;
+      stackInt_128 = 0x49adca;
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))();
+      stackInt_128 = 4;
       piStack_12c = (int32_t *)0x14;
       piStack_130 = globalData_005ca114;
-      stackUPtr_134 = (uint8_t *)0x49add9;
-      (**(CodePointer **)(*globalData_005ca114 + 0x50))();
+      stackUintPtr_134 = (uint8_t *)0x49add9;
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))();
       goto label_0049ae03;
     }
-    stackF_110 = 1.4013e-45;
-    stackF_114 = 3.78351e-44;
+    stackFloat_110 = 1.4013e-45;
+    stackFloat_114 = 3.78351e-44;
     piStack_118 = globalData_005ca114;
-    stackF_11c = 6.766373e-39;
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))();
-    stackF_11c = 7.00649e-45;
-    stackF_120 = 2.66247e-44;
+    stackFloat_11c = 6.766373e-39;
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))();
+    stackFloat_11c = 7.00649e-45;
+    stackFloat_120 = 2.66247e-44;
     piStack_124 = globalData_005ca114;
-    stackI_128 = 0x49adf4;
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))();
-    stackI_128 = 6;
-    iVal13 = *globalData_005ca114;
+    stackInt_128 = 0x49adf4;
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))();
+    stackInt_128 = 6;
+    nearClipMethod = (*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114));
   }
   else {
-    stackF_110 = 1.4013e-45;
-    stackF_114 = 3.78351e-44;
+    stackFloat_110 = 1.4013e-45;
+    stackFloat_114 = 3.78351e-44;
     piStack_118 = globalData_005ca114;
-    stackF_11c = 6.766238e-39;
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))();
-    stackF_11c = 2.8026e-45;
-    stackF_120 = 2.66247e-44;
+    stackFloat_11c = 6.766238e-39;
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))();
+    stackFloat_11c = 2.8026e-45;
+    stackFloat_120 = 2.66247e-44;
     piStack_124 = globalData_005ca114;
-    stackI_128 = 0x49ad94;
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))();
-    stackI_128 = 2;
-    iVal13 = *globalData_005ca114;
+    stackInt_128 = 0x49ad94;
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))();
+    stackInt_128 = 2;
+    nearClipMethod = (*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114));
   }
   piStack_12c = (int32_t *)0x14;
-  stackUPtr_134 = (uint8_t *)0x49ae03;
+  stackUintPtr_134 = (uint8_t *)0x49ae03;
   piStack_130 = globalData_005ca114;
-  (**(CodePointer **)(iVal13 + 0x50))();
+  (**(CodePointer **)(nearClipMethod + 0x50))();
 label_0049ae03:
-  stackUPtr_134 = &globalData_00720570;
-  stackI_80 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x94)) + 1 + globalData_00bcab04;
-  stackFPtr_138 = (float *)0x49ae24;
+  stackUintPtr_134 = &globalData_00720570;
+  stackInt_80 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x94)) + 1 + globalData_00bcab04;
+  stackFloatPtr_138 = (float *)0x49ae24;
   Random_Init();
-  stackF_ac = globalData_00bcadc0 * 1.01;
-  stackFPtr_138 = (float *)0x49ae43;
-  iVal13 = TransContext_GetNearClipMethod();
-  stackFPtr_138 = &stackF_ac;
-  stackU_13c = 0x49ae52;
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal13]))();
-  stackFPtr_138 = &stackF_120;
-  stackUPtr_134 = (uint8_t *)0x0;
+  stackFloat_ac = globalData_00bcadc0 * 1.01;
+  stackFloatPtr_138 = (float *)0x49ae43;
+  nearClipMethod = TransContext_GetNearClipMethod();
+  stackFloatPtr_138 = &stackFloat_ac;
+  stackUint_13c = 0x49ae52;
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[nearClipMethod]))();
+  stackFloatPtr_138 = &stackFloat_120;
+  stackUintPtr_134 = (uint8_t *)0x0;
   if (globalData_00bcad84 < globalData_00bcad88 + 0xc0) {
-    stackU_13c = 0x2020;
+    stackUint_13c = 0x2020;
     piStack_140 = globalData_00bcad80;
     piStack_144 = (int32_t *)0x49aeb8;
-    iVal4 = (**(CodePointer **)(*globalData_00bcad80 + 0xc))();
-    stackI_128 = 0;
+    intValue4 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 0xc))();
+    stackInt_128 = 0;
     globalData_00bcad88 = 0xc0;
-    iVal13 = globalData_00bcad88;
+    nearClipMethod = globalData_00bcad88;
   }
   else {
-    stackU_13c = 0x1020;
+    stackUint_13c = 0x1020;
     piStack_140 = globalData_00bcad80;
     piStack_144 = (int32_t *)0x49ae81;
-    iVal4 = (**(CodePointer **)(*globalData_00bcad80 + 0xc))();
+    intValue4 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 0xc))();
     piStack_130 = piStack_130 + globalData_00bcad88 * 6;
-    iVal13 = globalData_00bcad88 + 0xc0;
-    stackI_128 = globalData_00bcad88;
+    nearClipMethod = globalData_00bcad88 + 0xc0;
+    stackInt_128 = globalData_00bcad88;
   }
-  globalData_00bcad88 = iVal13;
-  if ((iVal4 == 0) && (piStack_130 != (int32_t *)0x0)) {
-    iVal13 = 0;
-    stackFPtr_104 = (float *)0x0;
+  globalData_00bcad88 = nearClipMethod;
+  if ((intValue4 == 0) && (piStack_130 != (int32_t *)0x0)) {
+    nearClipMethod = 0;
+    stackFloatPtr_104 = (float *)0x0;
     piStack_12c = piStack_130;
-    if (0 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x9c))) {
-      iVal4 = 0;
+    if (0 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x9c))) {
+      intValue4 = 0;
       do {
-        dPtr10 = stackDPtr_f8;
-        fPtr11 = stackFPtr_104;
-        iVal6 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x6c));
-        stackDPtr_fc = (double *)0x3;
+        doublePtr10 = stackDoublePtr_f8;
+        floatPtr11 = stackFloatPtr_104;
+        intValue6 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x6c));
+        stackDoublePtr_fc = (double *)0x3;
         ptrVal5 = piStack_12c + 4;
-        uPtr7 = (uint32_t *)(iVal6 + 0xc + iVal4);
-        ptrVal12 = (int32_t *)(iVal6 + 0x18 + iVal4);
+        uintPtr7 = (uint32_t *)(intValue6 + 0xc + intValue4);
+        ptrVal12 = (int32_t *)(intValue6 + 0x18 + intValue4);
         do {
-          ptrVal1 = (int32_t *)uPtr7[-3];
+          ptrVal1 = (int32_t *)uintPtr7[-3];
           ptrVal5[-4] = *ptrVal1;
           ptrVal5[-3] = ptrVal1[1];
           ptrVal5[-2] = ptrVal1[2];
-          fPtr15 = (float *)*uPtr7;
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_10c))){(const void *)&(stackU_10c)}), 0, (uint32_t)(int64_t)ROUND((igi_pointer_float(piStack_124) * *fPtr15 + igi_pointer_float(piStack_118)) * 255.0));
-          uVal3 = (uint32_t)stackU_10c;
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_10c))){(const void *)&(stackU_10c)}), 0, (uint32_t)(int64_t)ROUND((float)uPtr7[9] * 255.0));
-          uVal9 = (uint32_t)stackU_10c << 8;
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_10c))){(const void *)&(stackU_10c)}), 0, (uint32_t)(int64_t)ROUND((stackF_120 * fPtr15[1] + stackF_114) * 255.0));
-          uVal3 = (uVal3 | uVal9) << 8 | (uint32_t)stackU_10c;
-          stackU_10c = (int64_t)ROUND((stackF_11c * fPtr15[2] + stackF_110) * 255.0);
-          ptrVal5[-1] = uVal3 << 8 | (uint32_t)stackU_10c;
+          floatPtr15 = (float *)*uintPtr7;
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_10c))){(const void *)&(stackUint_10c)}), 0, (uint32_t)(int64_t)ROUND((igi_pointer_float(piStack_124) * *floatPtr15 + igi_pointer_float(piStack_118)) * 255.0));
+          event = (uint32_t)stackUint_10c;
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_10c))){(const void *)&(stackUint_10c)}), 0, (uint32_t)(int64_t)ROUND((float)uintPtr7[9] * 255.0));
+          uintValue9 = (uint32_t)stackUint_10c << 8;
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_10c))){(const void *)&(stackUint_10c)}), 0, (uint32_t)(int64_t)ROUND((stackFloat_120 * floatPtr15[1] + stackFloat_114) * 255.0));
+          event = (event | uintValue9) << 8 | (uint32_t)stackUint_10c;
+          stackUint_10c = (int64_t)ROUND((stackFloat_11c * floatPtr15[2] + stackFloat_110) * 255.0);
+          ptrVal5[-1] = event << 8 | (uint32_t)stackUint_10c;
           *ptrVal5 = *ptrVal12;
           ptrVal5[1] = ptrVal12[1];
-          stackDPtr_fc = (double *)(uintptr_t)(int64_t)(((int32_t)stackDPtr_fc + -1));
+          stackDoublePtr_fc = (double *)(uintptr_t)(int64_t)(((int32_t)stackDoublePtr_fc + -1));
           ptrVal5 = ptrVal5 + 6;
-          uPtr7 = uPtr7 + 1;
+          uintPtr7 = uintPtr7 + 1;
           ptrVal12 = ptrVal12 + 2;
-        } while (stackDPtr_fc != (double *)0x0);
-        iVal13 = iVal13 + 1;
-        iVal2 = *(int32_t *)(iVal6 + 0x48 + iVal4);
-        if (iVal2 == 0) {
-          if (((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)stackDPtr_f8 + 0x9c)) + -1 <= (int32_t)stackFPtr_104) ||
-              (*(int32_t *)(iVal6 + 0x98 + iVal4) != 0)) || (0x3e < iVal13)) {
+        } while (stackDoublePtr_fc != (double *)0x0);
+        nearClipMethod = nearClipMethod + 1;
+        intValue2 = *(int32_t *)(intValue6 + 0x48 + intValue4);
+        if (intValue2 == 0) {
+          if (((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)stackDoublePtr_f8 + 0x9c)) + -1 <= (int32_t)stackFloatPtr_104) ||
+              (*(int32_t *)(intValue6 + 0x98 + intValue4) != 0)) || (0x3e < nearClipMethod)) {
             piStack_144 = (int32_t *)0x0;
-            stackFPtr_148 = (float *)0x0;
+            stackFloatPtr_148 = (float *)0x0;
             piStack_14c = globalData_005ca114;
-            stackU_150 = 0x49b138;
-            (**(CodePointer **)(*globalData_005ca114 + 0x8c))();
-            stackU_150 = 3;
-            stackU_154 = 4;
-            stackU_158 = 0;
+            stackUint_150 = 0x49b138;
+            (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))();
+            stackUint_150 = 3;
+            stackUint_154 = 4;
+            stackUint_158 = 0;
             piStack_15c = globalData_005ca114;
-            stackU_160 = 0x49b14c;
-            (**(CodePointer **)(*globalData_005ca114 + 0x94))();
-            stackU_160 = 3;
-            stackU_164 = 1;
-            stackU_168 = 0;
+            stackUint_160 = 0x49b14c;
+            (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))();
+            stackUint_160 = 3;
+            stackUint_164 = 1;
+            stackUint_168 = 0;
             piStack_16c = globalData_005ca114;
             piStack_170 = (int32_t *)0x49b160;
-            (**(CodePointer **)(*globalData_005ca114 + 0x94))();
+            (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))();
             piStack_170 = globalData_00bcad80;
-            stackU_174 = 0x49b16b;
-            (**(CodePointer **)(*globalData_00bcad80 + 0x10))();
-            stackI_178 = iVal13 * 3;
-            stackU_174 = 0;
-            (**(CodePointer **)(*globalData_005ca114 + 0x7c))(globalData_005ca114,4,globalData_00bcad80,stackU_158);
+            stackUint_174 = 0x49b16b;
+            (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 0x10))();
+            stackInt_178 = nearClipMethod * 3;
+            stackUint_174 = 0;
+            (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x7c))(globalData_005ca114,4,globalData_00bcad80,stackUint_158);
             if (globalData_00bcad84 < globalData_00bcad88 + 0xc0) {
-              iVal6 = (**(CodePointer **)(*globalData_00bcad80 + 0xc))(globalData_00bcad80,0x2020,&stackI_178,0);
-              stackI_128 = 0;
+              intValue6 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 0xc))(globalData_00bcad80,0x2020,&stackInt_178,0);
+              stackInt_128 = 0;
               globalData_00bcad88 = 0xc0;
-              iVal13 = globalData_00bcad88;
+              nearClipMethod = globalData_00bcad88;
             }
             else {
-              iVal6 = (**(CodePointer **)(*globalData_00bcad80 + 0xc))(globalData_00bcad80,0x1020);
+              intValue6 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 0xc))(globalData_00bcad80,0x1020);
               piStack_130 = piStack_130 + globalData_00bcad88 * 6;
-              iVal13 = globalData_00bcad88 + 0xc0;
-              stackI_128 = globalData_00bcad88;
+              nearClipMethod = globalData_00bcad88 + 0xc0;
+              stackInt_128 = globalData_00bcad88;
             }
-            globalData_00bcad88 = iVal13;
-            if (iVal6 != 0) {
-              return;
+            globalData_00bcad88 = nearClipMethod;
+            if (intValue6 != 0) {
+              return 0;
             }
             if (piStack_130 == (int32_t *)0x0) {
-              return;
+              return 0;
             }
             goto label_0049b207;
           }
           piStack_12c = piStack_12c + 0x12;
         }
-        else if ((((int32_t)stackFPtr_104 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)stackDPtr_f8 + 0x9c)) + -1) &&
-                 (*(int32_t *)(iVal6 + 0x98 + iVal4) == iVal2)) && (iVal13 < 0x3f)) {
+        else if ((((int32_t)stackFloatPtr_104 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)stackDoublePtr_f8 + 0x9c)) + -1) &&
+                 (*(int32_t *)(intValue6 + 0x98 + intValue4) == intValue2)) && (nearClipMethod < 0x3f)) {
           piStack_12c = piStack_12c + 0x12;
         }
         else {
-          piStack_144 = *(int32_t **)(iVal2 + 0x20);
-          stackFPtr_148 = (float *)0x0;
+          piStack_144 = *(int32_t **)(intValue2 + 0x20);
+          stackFloatPtr_148 = (float *)0x0;
           piStack_14c = globalData_005ca114;
-          stackU_150 = 0x49b01e;
-          (**(CodePointer **)(*globalData_005ca114 + 0x8c))();
-          stackU_150 = 2;
-          stackU_154 = 4;
-          stackU_158 = 0;
+          stackUint_150 = 0x49b01e;
+          (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))();
+          stackUint_150 = 2;
+          stackUint_154 = 4;
+          stackUint_158 = 0;
           piStack_15c = globalData_005ca114;
-          stackU_160 = 0x49b032;
-          (**(CodePointer **)(*globalData_005ca114 + 0x94))();
-          stackU_160 = 4;
-          stackU_164 = 1;
-          stackU_168 = 0;
+          stackUint_160 = 0x49b032;
+          (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))();
+          stackUint_160 = 4;
+          stackUint_164 = 1;
+          stackUint_168 = 0;
           piStack_16c = globalData_005ca114;
           piStack_170 = (int32_t *)0x49b046;
-          (**(CodePointer **)(*globalData_005ca114 + 0x94))();
+          (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))();
           piStack_170 = globalData_00bcad80;
-          stackU_174 = 0x49b051;
-          (**(CodePointer **)(*globalData_00bcad80 + 0x10))();
-          stackI_178 = iVal13 * 3;
-          stackU_174 = 0;
-          (**(CodePointer **)(*globalData_005ca114 + 0x7c))(globalData_005ca114,4,globalData_00bcad80,stackU_158);
+          stackUint_174 = 0x49b051;
+          (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 0x10))();
+          stackInt_178 = nearClipMethod * 3;
+          stackUint_174 = 0;
+          (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x7c))(globalData_005ca114,4,globalData_00bcad80,stackUint_158);
           if (globalData_00bcad84 < globalData_00bcad88 + 0xc0) {
-            iVal6 = (**(CodePointer **)(*globalData_00bcad80 + 0xc))(globalData_00bcad80,0x2020,&stackI_178,0);
-            stackI_128 = 0;
+            intValue6 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 0xc))(globalData_00bcad80,0x2020,&stackInt_178,0);
+            stackInt_128 = 0;
             globalData_00bcad88 = 0xc0;
-            iVal13 = globalData_00bcad88;
+            nearClipMethod = globalData_00bcad88;
           }
           else {
-            iVal6 = (**(CodePointer **)(*globalData_00bcad80 + 0xc))(globalData_00bcad80,0x1020);
+            intValue6 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 0xc))(globalData_00bcad80,0x1020);
             piStack_130 = piStack_130 + globalData_00bcad88 * 6;
-            iVal13 = globalData_00bcad88 + 0xc0;
-            stackI_128 = globalData_00bcad88;
+            nearClipMethod = globalData_00bcad88 + 0xc0;
+            stackInt_128 = globalData_00bcad88;
           }
-          globalData_00bcad88 = iVal13;
-          if (iVal6 != 0) {
-            return;
+          globalData_00bcad88 = nearClipMethod;
+          if (intValue6 != 0) {
+            return 0;
           }
           if (piStack_130 == (int32_t *)0x0) {
-            return;
+            return 0;
           }
 label_0049b207:
-          iVal13 = 0;
+          nearClipMethod = 0;
           piStack_12c = piStack_130;
         }
-        stackFPtr_104 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr11 + 1));
-        iVal4 = iVal4 + 0x50;
-        dPtr8 = dPtr10;
-      } while ((int32_t)stackFPtr_104 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 0x9c)));
+        stackFloatPtr_104 = (float *)(uintptr_t)(int64_t)(((int32_t)floatPtr11 + 1));
+        intValue4 = intValue4 + 0x50;
+        doublePtr8 = doublePtr10;
+      } while ((int32_t)stackFloatPtr_104 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 0x9c)));
     }
     piStack_144 = globalData_00bcad80;
-    stackFPtr_148 = (float *)0x49b232;
-    (**(CodePointer **)(*globalData_00bcad80 + 0x10))();
-    stackF_110 = igi_pointer_float(stackFPtr_104);
-    stackFPtr_148 = (float *)0x49b23f;
-    iVal13 = TransContext_GetNearClipMethod();
-    stackFPtr_148 = &stackF_110;
+    stackFloatPtr_148 = (float *)0x49b232;
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 0x10))();
+    stackFloat_110 = igi_pointer_float(stackFloatPtr_104);
+    stackFloatPtr_148 = (float *)0x49b23f;
+    nearClipMethod = TransContext_GetNearClipMethod();
+    stackFloatPtr_148 = &stackFloat_110;
     piStack_14c = (int32_t *)0x49b24b;
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal13]))();
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[nearClipMethod]))();
   }
-  return;
+  return 0;
 }

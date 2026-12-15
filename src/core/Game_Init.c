@@ -17,31 +17,31 @@
 
 uint32_t Game_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  AppMain_ParseCmdLineArgs(string_Level_00539688,LevelMission_Invoke4);
-  uVal1 = Task_GetRootType(0,0);
-  globalData_0057b1a2 = TaskType_New(&globalData_00539680,0x158,uVal1);
-  globalData_00539540 = QTask_UnableToAllocateEven(0);
-  globalData_00539541 = QTask_UnableToAllocateEven(0);
-  globalData_00539542 = QTask_UnableToAllocateEven(0);
-  globalData_00539543 = QTask_UnableToAllocateEven(0);
-  globalData_00539544 = QTask_UnableToAllocateEven(0);
-  globalData_00539545 = QTask_UnableToAllocateEven(0);
-  globalData_00539546 = QTask_UnableToAllocateEven(0);
-  globalData_00539547 = QTask_UnableToAllocateEven(0);
-  globalData_00539548 = QTask_UnableToAllocateEven(0);
-  globalData_00539549 = QTask_UnableToAllocateEven(0);
-  globalData_0053954a = QTask_UnableToAllocateEven(0);
-  globalData_0053954b = QTask_UnableToAllocateEven(0);
-  globalData_0053954c = QTask_UnableToAllocateEven(0);
-  globalData_0053954d = QTask_UnableToAllocateEven(0);
-  globalData_0053954e = QTask_UnableToAllocateEven(0);
-  QTask_RemoveEventCallback(globalData_0057b1a2,0,LevelStart);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),1,Game_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),2,LevelQuit);
+  AppMain_ParseCmdLineArgs(string_Level_00539688,Game_ParseLevelArg);
+  rootType = Task_GetRootType(0,0);
+  globalData_0057b1a2 = TaskType_New(&globalData_00539680,0x158,rootType);
+  globalData_00539540 = TaskEvent_Alloc(0);
+  globalData_00539541 = TaskEvent_Alloc(0);
+  globalData_00539542 = TaskEvent_Alloc(0);
+  globalData_00539543 = TaskEvent_Alloc(0);
+  globalData_00539544 = TaskEvent_Alloc(0);
+  globalData_00539545 = TaskEvent_Alloc(0);
+  globalData_00539546 = TaskEvent_Alloc(0);
+  globalData_00539547 = TaskEvent_Alloc(0);
+  globalData_00539548 = TaskEvent_Alloc(0);
+  globalData_00539549 = TaskEvent_Alloc(0);
+  globalData_0053954a = TaskEvent_Alloc(0);
+  globalData_0053954b = TaskEvent_Alloc(0);
+  globalData_0053954c = TaskEvent_Alloc(0);
+  globalData_0053954d = TaskEvent_Alloc(0);
+  globalData_0053954e = TaskEvent_Alloc(0);
+  TaskType_SetHandler(globalData_0057b1a2,0,LevelStart);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),1,Game_RunHandler);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),2,LevelQuit);
   globalData_0057ba9c = QTaskList_New(0x200);
   globalData_0057baa0 = QTaskList_New(0x40);
   globalData_0057baa4 = QTaskList_New(0x100);
@@ -64,5 +64,5 @@ uint32_t Game_Init(void)
   HandiCamFilter_SetFont(string_LOCAL_computer_font1_fnt_00539588,0x75,0x14);
   HandiCamFilter_SetSprite(string_LOCAL_common_sprites_battery_spr_00539564,4,2);
   BandFilter_SetFont(string_LOCAL_computer_font1_fnt_00539588,0x3f666666,0x3e4ccccd,0xc2480000,0);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GuardTemplate_New
  * Module    : ai
- * Signature : uint32_t * GuardTemplate_New(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t * GuardTemplate_New(int32_t parent, int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "ai.h"
 
-uint32_t * GuardTemplate_New(int32_t arg1, int32_t arg2)
+uint32_t * GuardTemplate_New(int32_t parent, int32_t task)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
+  uint32_t * alloc;
+  uint32_t uintValue2;
 
-  uPtr1 = (uint32_t *)Mem_Alloc(0x2c,4);
-  uPtr1[10] = 0;
-  uPtr1[9] = 0;
-  uVal2 = Task_GetId(arg2);
-  uPtr1[8] = uVal2;
-  *(uint16_t *)(uPtr1 + 7) = *(uint16_t *)(arg2 + 0x1c);
-  uPtr1[5] = arg1;
-  uPtr1[1] = 0;
-  *uPtr1 = 0;
-  uPtr1[2] = uPtr1 + 3;
-  uPtr1[4] = uPtr1 + 2;
-  uPtr1[3] = 0;
-  if (arg1 != 0) {
-    List_AddTail(arg1 + 8,uPtr1);
+  alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x2c,4))));
+  alloc[10] = 0;
+  alloc[9] = 0;
+  uintValue2 = Task_GetId(task);
+  alloc[8] = uintValue2;
+  *((uint16_t *)igi_ptr((uintptr_t)((alloc + 7)))) = *((uint16_t *)igi_ptr((uintptr_t)((task + 0x1c))));
+  alloc[5] = parent;
+  alloc[1] = 0;
+  *alloc = 0;
+  alloc[2] = alloc + 3;
+  alloc[4] = alloc + 2;
+  alloc[3] = 0;
+  if (parent != 0) {
+    List_AddTail(parent + 8,alloc);
   }
-  return uPtr1;
+  return alloc;
 }

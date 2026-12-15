@@ -17,7 +17,7 @@
 
 uint32_t Unresolved_004A892E(void)
 {
-  char cVal1;
+  char charValue1;
   int32_t unaffEBP;
   uint16_t inFPUStatusWord;
   long double inST0;
@@ -25,17 +25,17 @@ uint32_t Unresolved_004A892E(void)
   globalData_009361d8 = '\0';
   if (globalData_00936058 != 0) {
     globalData_009361d8 = 0;
-    return;
+    return 0;
   }
   _globalData_009361d0 = (double)inST0;
-  cVal1 = *(char *)(unaffEBP + -0x90);
-  if (cVal1 != '\0') {
-    if ((cVal1 != -1) && (cVal1 != -2)) {
-      if (cVal1 == '\0') {
+  charValue1 = *(char *)(unaffEBP + -0x90);
+  if (charValue1 != '\0') {
+    if ((charValue1 != -1) && (charValue1 != -2)) {
+      if (charValue1 == '\0') {
         globalData_009361d8 = 0;
-        return;
+        return 0;
       }
-      *(int32_t *)(unaffEBP + -0x8e) = (int32_t)cVal1;
+      *(int32_t *)(unaffEBP + -0x8e) = (int32_t)charValue1;
       goto label_004a8a03;
     }
     if (((uint64_t)_globalData_009361d0 & 0x7ff0000000000000) == 0) {
@@ -57,11 +57,11 @@ uint32_t Unresolved_004A892E(void)
   }
   if ((*(uint16_t *)(unaffEBP + -0xa4) & 0x20) != 0) {
     globalData_009361d8 = 0;
-    return;
+    return 0;
   }
   if ((inFPUStatusWord & 0x20) == 0) {
     globalData_009361d8 = 0;
-    return;
+    return 0;
   }
   *(uint32_t *)(unaffEBP + -0x8e) = 8;
 label_004a8a03:
@@ -77,5 +77,5 @@ label_004a8a03:
   *(double *)(unaffEBP + -0x76) = (double)inST0;
   Unresolved_004AD371((int32_t)*(char *)(*(int32_t *)(unaffEBP + -0x94) + 0xe),unaffEBP + -0x8e,
                       unaffEBP + -0xa4);
-  return;
+  return 0;
 }

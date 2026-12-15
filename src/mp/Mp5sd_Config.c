@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Config
  * Module    : mp
- * Signature : uint32_t Mp5sd_Config(uint32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Mp5sd_Config(uint32_t task, uint32_t * matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "mp.h"
 
-uint32_t Mp5sd_Config(uint32_t arg1, uint32_t *arg2)
+uint32_t Mp5sd_Config(uint32_t task, uint32_t * matrix)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  long double fVal3;
+  int32_t find;
+  uint32_t alloc;
+  long double floatValue3;
 
-  if (*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) != 0) {
-    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)));
-    *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = 0;
+  if (*(int32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)) != 0) {
+    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)));
+    *(uint32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)) = 0;
   }
-  iVal1 = TagItem_Find(*arg2,string_Zoom_Min_FOV_degrees_00540418);
-  if (iVal1 == 0) {
-    iVal1 = TagItem_AddReal32(*arg2,string_Zoom_Min_FOV_degrees_00540418,0x42480000);
+  find = TagItem_Find(*matrix,string_Zoom_Min_FOV_degrees_00540418);
+  if (find == 0) {
+    find = TagItem_AddReal32(*matrix,string_Zoom_Min_FOV_degrees_00540418,0x42480000);
   }
-  fVal3 = (long double)fptan((long double)*(float *)(iVal1 + 0x124) * (long double)0.5 * (long double)0.017453292);
-  uVal2 = Mem_Alloc(4,4);
-  *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = uVal2;
-  **(float **)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = (float)fVal3;
-  return;
+  floatValue3 = (long double)fptan((long double)*(float *)(find + 0x124) * (long double)0.5 * (long double)0.017453292);
+  alloc = Mem_Alloc(4,4);
+  *(uint32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)) = alloc;
+  **(float **)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)) = (float)floatValue3;
+  return 0;
 }

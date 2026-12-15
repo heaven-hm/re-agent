@@ -3,7 +3,7 @@
  *
  * Name      : Door_FindNearest
  * Module    : world
- * Signature : uint32_t Door_FindNearest(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Door_FindNearest(int32_t data, int32_t quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "world.h"
 
-uint32_t Door_FindNearest(int32_t arg1, int32_t arg2)
+uint32_t Door_FindNearest(int32_t data, int32_t quat)
 {
-  long double fVal1;
+  long double floatValue1;
 
-  fVal1 = (long double)Vec3d_DistanceSq(arg2,arg1 + 0x20);
-  if ((0.0 <= *(double *)(arg2 + 0x18)) && ((long double)*(double *)(arg2 + 0x18) <= fVal1)) {
-    return;
+  floatValue1 = (long double)Vec3d_DistanceSq(quat,data + 0x20);
+  if ((0.0 <= *(double *)(quat + 0x18)) && ((long double)*(double *)(quat + 0x18) <= floatValue1)) {
+    return 0;
   }
-  *(double *)(arg2 + 0x18) = (double)fVal1;
-  *(int32_t *)(arg2 + 0x20) = arg1;
-  return;
+  *(double *)(quat + 0x18) = (double)floatValue1;
+  *(int32_t *)(quat + 0x20) = data;
+  return 0;
 }

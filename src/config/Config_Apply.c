@@ -17,20 +17,20 @@
 
 uint32_t Config_Apply(void)
 {
-  long double fVal1;
-  uint8_t local_100 [256];
+  long double musicVolume;
+  uint8_t localVar_100 [256];
 
   if (globalData_00537b90 != '\0') {
     Alias_Remove(string_LANGUAGE_005382dc);
   }
-  Game_DataSymbolLoad(local_100,string_LOCAL_language_s_0053831c,
+  Game_DataSymbolLoad(localVar_100,string_LOCAL_language_s_0053831c,
                       "ENGLISH" + *(int32_t *)(&globalData_00bc238c + globalData_00bc2384 * 0x564) * 0x10);
-  Alias_Set(string_LANGUAGE_005382dc,local_100);
+  Alias_Set(string_LANGUAGE_005382dc,localVar_100);
   globalData_00537b90 = 1;
-  fVal1 = (long double)Profile_GetMusicVolume();
-  fVal1 = (long double)Profile_GetMusicVolume((float)fVal1);
-  Music_SetVolume((float)fVal1);
-  fVal1 = (long double)Profile_GetSfxVolume();
-  Music_SetSfxVolume((float)fVal1);
-  return;
+  musicVolume = (long double)Profile_GetMusicVolume();
+  musicVolume = (long double)Profile_GetMusicVolume((float)musicVolume);
+  Music_SetVolume((float)musicVolume);
+  musicVolume = (long double)Profile_GetSfxVolume();
+  Music_SetSfxVolume((float)musicVolume);
+  return 0;
 }

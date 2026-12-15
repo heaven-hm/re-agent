@@ -17,22 +17,22 @@
 
 uint32_t HumanCamera_Init(void)
 {
-  uint32_t uVal1;
-  uint8_t * uPtr2;
+  uint32_t rootType;
+  uint8_t * uintPtr2;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  uVal1 = Task_GetRootType(0,0);
-  globalData_00540990 = TaskType_New(string_HumanCamera_00540994,0x128,uVal1);
-  globalData_00540992 = QTask_UnableToAllocateEven(0);
-  QTask_RemoveEventCallback(globalData_00540990,0,HumanCamera_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL))),1,HumanCamera_Update);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL))),2,HumanCamera_CleanupList);
-  uPtr2 = &globalData_005c118d;
+  rootType = Task_GetRootType(0,0);
+  globalData_00540990 = TaskType_New(string_HumanCamera_00540994,0x128,rootType);
+  globalData_00540992 = TaskEvent_Alloc(0);
+  TaskType_SetHandler(globalData_00540990,0,HumanCamera_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL))),1,HumanCamera_RunHandler);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL))),2,HumanCamera_CleanupList);
+  uintPtr2 = &globalData_005c118d;
   do {
-    *(uint32_t *)(uPtr2 + -5) = 0;
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 8;
-  } while ((int32_t)uPtr2 < 0x5c158d);
-  return;
+    *(uint32_t *)(uintPtr2 + -5) = 0;
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 8;
+  } while ((int32_t)uintPtr2 < 0x5c158d);
+  return 0;
 }

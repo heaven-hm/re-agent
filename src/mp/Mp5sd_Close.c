@@ -18,5 +18,5 @@
 uint32_t Mp5sd_Close(void)
 {
   TaskType_Free(globalData_005be374);
-  return;
+  return 0;
 }

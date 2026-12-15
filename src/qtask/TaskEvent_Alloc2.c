@@ -3,9 +3,9 @@
  *
  * Name      : TaskEvent_Alloc2
  * Module    : qtask
- * Signature : uint32_t TaskEvent_Alloc2(uint32_t arg1)
+ * Signature : uint32_t TaskEvent_Alloc2(uint32_t type)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,24 +15,24 @@
  */
 #include "qtask.h"
 
-uint32_t TaskEvent_Alloc2(uint32_t arg1)
+uint32_t TaskEvent_Alloc2(uint32_t type)
 {
-  int32_t iVal1;
-  char * cPtr2;
+  int32_t intValue1;
+  char * charPtr2;
 
-  iVal1 = 0x20;
-  cPtr2 = &globalData_0054f9f2;
+  intValue1 = 0x20;
+  charPtr2 = &globalData_0054f9f2;
   do {
-    if (*cPtr2 == '\0') {
-      iVal1 = iVal1 * 6;
-      (&globalData_0054f932)[iVal1] = 1;
-      *(uint16_t *)(&globalData_0054f930 + iVal1) = arg1;
-      (&globalData_0054f933)[iVal1] = 0;
-      return;
+    if (*charPtr2 == '\0') {
+      intValue1 = intValue1 * 6;
+      (&globalData_0054f932)[intValue1] = 1;
+      *((uint16_t *)igi_ptr((uintptr_t)((&globalData_0054f930 + intValue1)))) = type;
+      (&globalData_0054f933)[intValue1] = 0;
+      return 0;
     }
-    cPtr2 = cPtr2 + 6;
-    iVal1 = iVal1 + 1;
-  } while ((int32_t)cPtr2 < 0x54ff26);
+    charPtr2 = charPtr2 + 6;
+    intValue1 = intValue1 + 1;
+  } while ((int32_t)charPtr2 < 0x54ff26);
   Error_Show(string_Unable_to_allocate_event_005361a8);
   do {
                     // WARNING: Do nothing block with infinite loop

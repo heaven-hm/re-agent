@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Activate
  * Module    : menu
- * Signature : uint32_t ToggleBox_Activate(int32_t arg1)
+ * Signature : uint32_t ToggleBox_Activate(int32_t textBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Activate(int32_t arg1)
+uint32_t ToggleBox_Activate(int32_t textBox)
 {
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0xa8) == '\0') {
-    *(uint8_t *)(arg1 + 0xa8) = 1;
-    Task_GetName(stackArr_c0,arg1);
-    Game_DataSymbolLoad(stackArr_80,string_s_isOn_0053b68c,stackArr_c0);
-    Script_RegisterInt(stackArr_80,arg1 + 0xa4);
+  if (*(char *)(textBox + 0xa8) == '\0') {
+    *(uint8_t *)(textBox + 0xa8) = 1;
+    Task_GetName(stackBytes_c0,textBox);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
+    Script_RegisterInt(stackBytes_80,textBox + 0xa4);
   }
-  return;
+  return 0;
 }

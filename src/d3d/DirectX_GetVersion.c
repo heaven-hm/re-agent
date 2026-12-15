@@ -3,7 +3,7 @@
  *
  * Name      : DirectX_GetVersion
  * Module    : d3d
- * Signature : uint32_t DirectX_GetVersion(uint32_t *arg1, uint32_t *arg2)
+ * Signature : uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "d3d.h"
 
-uint32_t DirectX_GetVersion(uint32_t *arg1, uint32_t *arg2)
+uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
 {
   uint32_t iRam00000000;
   BOOL BVar1;
-  HMODULE pHVar2;
+  HMODULE moduleHandle;
   FARPROC pFVar3;
-  int32_t iVal4;
+  int32_t intValue4;
   HMODULE hModule;
   HRESULT HVar5;
   int32_t * unaffESI;
@@ -30,160 +30,160 @@ uint32_t DirectX_GetVersion(uint32_t *arg1, uint32_t *arg2)
   int32_t ** ppiStack_168;
   int32_t * piStack_164;
   int32_t * piStack_160;
-  uint8_t ** uPtrPtr7;
+  uint8_t ** uintPtrPtr7;
   int32_t * ptrVal8;
   int32_t * piStack_148;
   int32_t * piStack_144;
-  uint8_t * stackUPtr_140;
-  int32_t local_11c [4];
-  uint32_t local_10c;
-  uint32_t local_104;
-  uint32_t stackU_b4;
-  uint8_t local_94 [148];
+  uint8_t * stackUintPtr_140;
+  int32_t localVar_11c [4];
+  uint32_t localVar_10c;
+  uint32_t localVar_104;
+  uint32_t stackUint_b4;
+  uint8_t localVar_94 [148];
 
-  local_11c[0] = 0;
-  local_11c[2] = 0;
-  local_11c[1] = 0;
-  local_10c = 0;
-  local_104 = 0;
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 0, 0x94);
-  BVar1 = GetVersionExA((LPOSVERSIONINFOA)local_94);
+  localVar_11c[0] = 0;
+  localVar_11c[2] = 0;
+  localVar_11c[1] = 0;
+  localVar_10c = 0;
+  localVar_104 = 0;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 0, 0x94);
+  BVar1 = GetVersionExA((LPOSVERSIONINFOA)localVar_94);
   if (BVar1 == 0) {
-    *arg2 = 0;
-    *arg1 = 0;
-    return;
+    *platform = 0;
+    *version = 0;
+    return 0;
   }
-  if (igi_subpiece32((const void *)&(local_94), 16) == 2) {
-    *arg2 = 2;
-    if ((uint32_t)igi_subpiece32((const void *)&(local_94), 4) < 4) {
-      *arg1 = 0;
-      return;
+  if (igi_subpiece32((const void *)&(localVar_94), 16) == 2) {
+    *platform = 2;
+    if ((uint32_t)igi_subpiece32((const void *)&(localVar_94), 4) < 4) {
+      *version = 0;
+      return 0;
     }
-    if (igi_subpiece32((const void *)&(local_94), 4) == 4) {
-      *arg1 = 0x200;
-      pHVar2 = LoadLibraryA(string_DINPUT_DLL_00543c4c);
-      if (pHVar2 == (HMODULE)0x0) {
+    if (igi_subpiece32((const void *)&(localVar_94), 4) == 4) {
+      *version = 0x200;
+      moduleHandle = LoadLibraryA(string_DINPUT_DLL_00543c4c);
+      if (moduleHandle == (HMODULE)0x0) {
         OutputDebugStringA(string_Couldn_t_LoadLibrary_DInput_00543c2c);
-        return;
+        return 0;
       }
-      pFVar3 = GetProcAddress(pHVar2,string_DirectInputCreateA_00543c18);
-      FreeLibrary(pHVar2);
+      pFVar3 = GetProcAddress(moduleHandle,string_DirectInputCreateA_00543c18);
+      FreeLibrary(moduleHandle);
       if (pFVar3 == (FARPROC)0x0) {
         OutputDebugStringA(string_Couldn_t_GetProcAddress_DInputCr_00543bf0);
-        return;
+        return 0;
       }
-      *arg1 = 0x300;
-      return;
+      *version = 0x300;
+      return 0;
     }
   }
   else {
-    *arg2 = 1;
+    *platform = 1;
   }
-  pHVar2 = LoadLibraryA(string_DDRAW_DLL_00543be4);
-  if (pHVar2 == (HMODULE)0x0) {
-    *arg1 = 0;
-    *arg2 = 0;
+  moduleHandle = LoadLibraryA(string_DDRAW_DLL_00543be4);
+  if (moduleHandle == (HMODULE)0x0) {
+    *version = 0;
+    *platform = 0;
     FreeLibrary((HMODULE)0x0);
-    return;
+    return 0;
   }
-  pFVar3 = GetProcAddress(pHVar2,string_DirectDrawCreate_00543bd0);
+  pFVar3 = GetProcAddress(moduleHandle,string_DirectDrawCreate_00543bd0);
   if (pFVar3 == (FARPROC)0x0) {
-    *arg1 = 0;
-    *arg2 = 0;
-    FreeLibrary(pHVar2);
+    *version = 0;
+    *platform = 0;
+    FreeLibrary(moduleHandle);
     OutputDebugStringA(string_Couldn_t_LoadLibrary_DDraw_00543bb0);
-    return;
+    return 0;
   }
-  ptrVal8 = local_11c;
-  iVal4 = (*pFVar3)();
-  if (iVal4 < 0) {
-    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0);
-    *arg2 = 0;
-    stackUPtr_140 = (uint8_t *)0x49861c;
-    FreeLibrary(pHVar2);
-    stackUPtr_140 = (uint8_t *)0x498627;
+  ptrVal8 = localVar_11c;
+  intValue4 = (*pFVar3)();
+  if (intValue4 < 0) {
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0);
+    *platform = 0;
+    stackUintPtr_140 = (uint8_t *)0x49861c;
+    FreeLibrary(moduleHandle);
+    stackUintPtr_140 = (uint8_t *)0x498627;
     OutputDebugStringA(string_Couldn_t_create_DDraw_00543b98);
-    return;
+    return 0;
   }
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x100);
-  stackUPtr_140 = &globalData_00534a60;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x100);
+  stackUintPtr_140 = &globalData_00534a60;
   piStack_148 = (int32_t *)0x498652;
   piStack_144 = unaffESI;
-  iVal4 = (**(CodePointer **)*unaffESI)();
+  intValue4 = (**(CodePointer **)*unaffESI)();
   piStack_148 = ptrVal8;
-  if (iVal4 < 0) {
+  if (intValue4 < 0) {
     (**(CodePointer **)(*piStack_148 + 8))();
-    FreeLibrary(pHVar2);
+    FreeLibrary(moduleHandle);
     OutputDebugStringA(string_Couldn_t_QI_DDraw2_00543b80);
-    return;
+    return 0;
   }
   (**(CodePointer **)(*unaffEDI + 8))();
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x200);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x200);
   hModule = LoadLibraryA(string_DINPUT_DLL_00543c4c);
   if (hModule == (HMODULE)0x0) {
     OutputDebugStringA(string_Couldn_t_LoadLibrary_DInput_00543c2c);
     (**(CodePointer **)(iRam00000000 + 8))();
-    FreeLibrary(pHVar2);
-    return;
+    FreeLibrary(moduleHandle);
+    return 0;
   }
   pFVar3 = GetProcAddress(hModule,string_DirectInputCreateA_00543c18);
   if (pFVar3 == (FARPROC)0x0) {
     FreeLibrary(hModule);
-    FreeLibrary(pHVar2);
+    FreeLibrary(moduleHandle);
     (**(CodePointer **)(iRam00000000 + 8))();
     OutputDebugStringA(string_Couldn_t_GetProcAddress_DInputCr_00543bf0);
-    return;
+    return 0;
   }
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x300);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x300);
   FreeLibrary(hModule);
-  ptrVal8 = local_11c;
-  for (iVal4 = 0x1b; iVal4 != 0; iVal4 = iVal4 + -1) {
+  ptrVal8 = localVar_11c;
+  for (intValue4 = 0x1b; intValue4 != 0; intValue4 = intValue4 + -1) {
     *ptrVal8 = 0;
     ptrVal8 = ptrVal8 + 1;
   }
-  local_11c[0] = 0x6c;
-  local_11c[1] = 1;
-  stackU_b4 = 0x200;
+  localVar_11c[0] = 0x6c;
+  localVar_11c[1] = 1;
+  stackUint_b4 = 0x200;
   ptrVal8 = (int32_t *)0x0;
-  iVal4 = (**(CodePointer **)(iRam00000000 + 0x50))();
-  if (iVal4 < 0) {
+  intValue4 = (**(CodePointer **)(iRam00000000 + 0x50))();
+  if (intValue4 < 0) {
     (**(CodePointer **)(*piStack_144 + 8))();
     piStack_160 = (int32_t *)0x498753;
-    FreeLibrary(pHVar2);
-    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0);
+    FreeLibrary(moduleHandle);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0);
     piStack_160 = (int32_t *)0x498764;
     OutputDebugStringA(string_Couldn_t_Set_coop_level_00543b64);
-    return;
+    return 0;
   }
-  uPtrPtr7 = &stackUPtr_140;
-  piStack_160 = local_11c + -3;
+  uintPtrPtr7 = &stackUintPtr_140;
+  piStack_160 = localVar_11c + -3;
   piStack_164 = piStack_144;
   ppiStack_168 = (int32_t **)0x498781;
-  iVal4 = (**(CodePointer **)(*piStack_144 + 0x18))();
-  if (iVal4 < 0) {
+  intValue4 = (**(CodePointer **)(*piStack_144 + 0x18))();
+  if (intValue4 < 0) {
     ppiStack_168 = (int32_t **)0x0;
     (**(CodePointer **)(iRam00000000 + 8))();
-    FreeLibrary(pHVar2);
-    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0);
+    FreeLibrary(moduleHandle);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0);
     OutputDebugStringA(string_Couldn_t_CreateSurface_00543b48);
-    return;
+    return 0;
   }
   ppiStack_168 = &piStack_144;
   ptrVal6 = (int32_t *)&globalData_00534a40;
-  iVal4 = (**(CodePointer **)*ptrVal8)();
-  if (iVal4 < 0) {
+  intValue4 = (**(CodePointer **)*ptrVal8)();
+  if (intValue4 < 0) {
     (**(CodePointer **)(*piStack_160 + 8))(piStack_160);
-    FreeLibrary(pHVar2);
-    return;
+    FreeLibrary(moduleHandle);
+    return 0;
   }
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x500);
-  iVal4 = (**(CodePointer **)*uPtrPtr7)(uPtrPtr7,&globalData_00534a30,&piStack_148);
-  if (iVal4 < 0) {
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x500);
+  intValue4 = (**(CodePointer **)*uintPtrPtr7)(uintPtrPtr7,&globalData_00534a30,&piStack_148);
+  if (intValue4 < 0) {
     (**(CodePointer **)(*ptrVal6 + 8))(ptrVal6);
-    FreeLibrary(pHVar2);
-    return;
+    FreeLibrary(moduleHandle);
+    return 0;
   }
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x600);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x600);
   (*(CodePointer *)(*ppiStack_168)[2])(ppiStack_168);
   (**(CodePointer **)(*ptrVal8 + 8))(ptrVal8);
   ppiStack_168 = (int32_t **)0x0;
@@ -192,20 +192,20 @@ uint32_t DirectX_GetVersion(uint32_t *arg1, uint32_t *arg2)
   ;
   if (HVar5 < 0) {
     OutputDebugStringA(string_Couldn_t_create_CLSID_DirectMusi_00543b24);
-    FreeLibrary(pHVar2);
-    return;
+    FreeLibrary(moduleHandle);
+    return 0;
   }
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x601);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x601);
   (*(CodePointer *)(*ppiStack_168)[2])(ppiStack_168);
   CoUninitialize();
-  pFVar3 = GetProcAddress(pHVar2,string_DirectDrawCreateEx_00543b10);
+  pFVar3 = GetProcAddress(moduleHandle,string_DirectDrawCreateEx_00543b10);
   if (pFVar3 != (FARPROC)0x0) {
-    iVal4 = (*pFVar3)(0,&piStack_164,&globalData_00534a50,0);
-    if (-1 < iVal4) {
-      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_94))){(const void *)&(local_94)}), 140, 0x700);
+    intValue4 = (*pFVar3)(0,&piStack_164,&globalData_00534a50,0);
+    if (-1 < intValue4) {
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x700);
       (**(CodePointer **)(*piStack_164 + 8))(piStack_164);
     }
   }
-  FreeLibrary(pHVar2);
-  return;
+  FreeLibrary(moduleHandle);
+  return 0;
 }

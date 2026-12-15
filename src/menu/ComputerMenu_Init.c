@@ -17,19 +17,19 @@
 
 uint32_t ComputerMenu_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_ComputerMenu_0053fa08,0x3c,uVal1);
-  globalData_005bdda8 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,ComputerMenu_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),1,ComputerMenu_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),2,ComputerMenu_Delete);
-  uVal1 = Screen_GetDrawEvent(ComputerMenu_Draw);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),uVal1);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_ComputerMenu_0053fa08,0x3c,rootType);
+  globalData_005bdda8 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,ComputerMenu_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),1,ComputerMenu_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),2,ComputerMenu_Delete);
+  rootType = Screen_GetDrawEvent(ComputerMenu_Draw);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),rootType);
   Alias_Set(string_COMPUTER_0053f9ec,string_LOCAL_computer_0053f9f8);
-  return;
+  return 0;
 }

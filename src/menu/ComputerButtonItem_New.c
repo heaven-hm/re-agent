@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_New
  * Module    : menu
- * Signature : int32_t ComputerButtonItem_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, int32_t arg7, double arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, char *arg12, uint32_t arg13, uint32_t arg14, uint32_t arg15, uint32_t arg16)
+ * Signature : int32_t ComputerButtonItem_New(uint32_t parent, uint32_t itemId, uint32_t valueA, uint32_t valueB, uint32_t count, uint32_t data, int32_t entry, double coordX, uint32_t coordY, uint32_t pressed, uint32_t font, char * text, uint32_t normal, uint32_t hover, uint32_t down, uint32_t handler)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "menu.h"
 
-int32_t ComputerButtonItem_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, int32_t arg7, double arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, char *arg12, uint32_t arg13, uint32_t arg14, uint32_t arg15, uint32_t arg16)
+int32_t ComputerButtonItem_New(uint32_t parent, uint32_t itemId, uint32_t valueA, uint32_t valueB, uint32_t count, uint32_t data, int32_t entry, double coordX, uint32_t coordY, uint32_t pressed, uint32_t font, char * text, uint32_t normal, uint32_t hover, uint32_t down, uint32_t handler)
 {
   uint32_t _arg7;
-  char cVal1;
-  float fVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  char * cPtr7;
+  char charValue1;
+  float floatValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  int32_t width;
+  char * charPtr7;
 
-  iVal3 = Task_New(arg1,globalData_005be2b4,0);
-  MenuItem_Setup(iVal3,arg2,arg3,arg4,arg5,arg6,(int32_t)arg7,arg16);
-  *(uint8_t *)(iVal3 + 0x80) = arg10;
-  *(uint32_t *)(iVal3 + 0x88) = arg13;
-  *(uint32_t *)(iVal3 + 0x8c) = arg14;
-  *(uint32_t *)(iVal3 + 0x90) = arg15;
-  iVal4 = Sprite_Width(arg13);
-  iVal5 = Sprite_Height(arg13);
-  iVal6 = -1;
-  cPtr7 = arg12;
+  intValue3 = Task_New(parent,globalData_005be2b4,0);
+  MenuItem_Setup(intValue3,itemId,valueA,valueB,count,data,(int32_t)entry,handler);
+  *(uint8_t *)(intValue3 + 0x80) = pressed;
+  *(uint32_t *)(intValue3 + 0x88) = normal;
+  *(uint32_t *)(intValue3 + 0x8c) = hover;
+  *(uint32_t *)(intValue3 + 0x90) = down;
+  intValue4 = Sprite_Width(normal);
+  intValue5 = Sprite_Height(normal);
+  width = -1;
+  charPtr7 = text;
   do {
-    if (iVal6 == 0) break;
-    iVal6 = iVal6 + -1;
-    cVal1 = *cPtr7;
-    cPtr7 = cPtr7 + 1;
-  } while (cVal1 != '\0');
-  if (iVal6 == -2) {
-    fVal2 = 0.0;
-    *(uint32_t *)(iVal3 + 0x84) = 0;
+    if (width == 0) break;
+    width = width + -1;
+    charValue1 = *charPtr7;
+    charPtr7 = charPtr7 + 1;
+  } while (charValue1 != '\0');
+  if (width == -2) {
+    floatValue2 = 0.0;
+    *(uint32_t *)(intValue3 + 0x84) = 0;
     _arg7 = 0.0;
   }
   else {
-    iVal6 = Text_New(arg11,(float)iVal4 + arg8,arg9,arg12);
-    *(int32_t *)(iVal3 + 0x84) = iVal6;
-    *(uint32_t *)(iVal6 + 0x24) = *(uint32_t *)(iVal6 + 0x24) | 0x40000;
-    *(uint32_t *)(*(int32_t *)(iVal3 + 0x84) + 0xc) = 0x44029eb8;
-    iVal6 = Text_GetWidth(*(uint32_t *)(iVal3 + 0x84));
-    _arg7 = (float)iVal6;
-    iVal6 = Text_GetHeight(*(uint32_t *)(iVal3 + 0x84));
-    fVal2 = (float)iVal6;
+    width = Text_New(font,(float)intValue4 + coordX,coordY,text);
+    *(int32_t *)(intValue3 + 0x84) = width;
+    *(uint32_t *)(width + 0x24) = *(uint32_t *)(width + 0x24) | 0x40000;
+    *(uint32_t *)(*(int32_t *)(intValue3 + 0x84) + 0xc) = 0x44029eb8;
+    width = Text_GetWidth(*(uint32_t *)(intValue3 + 0x84));
+    _arg7 = (float)width;
+    width = Text_GetHeight(*(uint32_t *)(intValue3 + 0x84));
+    floatValue2 = (float)width;
   }
-  *(float *)(iVal3 + 0x78) = arg8;
-  *(float *)(iVal3 + 0x5c) = arg8;
-  *(float *)(iVal3 + 100) = _arg7 + (float)iVal4;
-  *(uint32_t *)(iVal3 + 0x7c) = arg9;
-  *(int32_t *)(iVal3 + 0x74) = iVal3;
-  *(uint32_t *)(iVal3 + 0x60) = arg9;
-  if (fVal2 < (float)iVal5) {
-    fVal2 = (float)iVal5;
+  *(float *)(intValue3 + 0x78) = coordX;
+  *(float *)(intValue3 + 0x5c) = coordX;
+  *(float *)(intValue3 + 100) = _arg7 + (float)intValue4;
+  *(uint32_t *)(intValue3 + 0x7c) = coordY;
+  *(int32_t *)(intValue3 + 0x74) = intValue3;
+  *(uint32_t *)(intValue3 + 0x60) = coordY;
+  if (floatValue2 < (float)intValue5) {
+    floatValue2 = (float)intValue5;
   }
-  *(float *)(iVal3 + 0x68) = fVal2;
-  return iVal3;
+  *(float *)(intValue3 + 0x68) = floatValue2;
+  return intValue3;
 }

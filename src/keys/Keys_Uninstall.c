@@ -19,5 +19,5 @@ uint32_t Keys_Uninstall(void)
 {
   AppMain_RemoveWinProcCallback(Keys_WndProc);
   globalData_005c8ba8 = 0;
-  return;
+  return 0;
 }

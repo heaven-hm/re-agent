@@ -3,7 +3,7 @@
  *
  * Name      : Anim_FadeOut
  * Module    : anim
- * Signature : uint32_t Anim_FadeOut(int32_t arg1, int32_t arg2, double arg3)
+ * Signature : uint32_t Anim_FadeOut(int32_t object, int32_t track, double time)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "anim.h"
 
-uint32_t Anim_FadeOut(int32_t arg1, int32_t arg2, double arg3)
+uint32_t Anim_FadeOut(int32_t object, int32_t track, double time)
 {
-  int32_t iVal1;
+  int32_t entryOffset;
   int32_t * ptrVal2;
-  float fVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  float floatValue3;
+  int32_t allocFade;
+  int32_t allocBlendSource;
   int32_t * ptrVal6;
 
-  fVal3 = (arg3 * 4800.0) / globalData_00a54658;
-  ptrVal2 = *(int32_t **)(*(int32_t *)(arg1 + 8) + 0x80 + arg2 * 0x84);
-  iVal1 = *(int32_t *)(arg1 + 8) + arg2 * 0x84;
-  if (1.0 <= fVal3) {
+  floatValue3 = (time * 4800.0) / globalData_00a54658;
+  ptrVal2 = *(int32_t **)(*(int32_t *)(object + 8) + 0x80 + track * 0x84);
+  entryOffset = *(int32_t *)(object + 8) + track * 0x84;
+  if (1.0 <= floatValue3) {
     if (ptrVal2 != (int32_t *)0x0) {
       Task_Nothing(ptrVal2);
-      iVal4 = BoneObj_AllocFade();
-      BoneObj_InitFade(iVal4,fVal3,2);
-      *(uint32_t *)(iVal1 + 4) = *(uint32_t *)(iVal1 + 4) | 0x10000;
-      iVal5 = BoneObj_AllocBlendSource();
-      BoneObj_SetBlendSource(iVal5,0,BoneObj_ParentOrientationCB,0,0,iVal1);
+      allocFade = BoneObj_AllocFade();
+      BoneObj_InitFade(allocFade,floatValue3,2);
+      *(uint32_t *)(entryOffset + 4) = *(uint32_t *)(entryOffset + 4) | 0x10000;
+      allocBlendSource = BoneObj_AllocBlendSource();
+      BoneObj_SetBlendSource(allocBlendSource,0,BoneObj_ParentOrientationCB,0,0,entryOffset);
       ptrVal6 = ptrVal2;
       if (ptrVal2[9] != -1) {
         ptrVal6 = (int32_t *)BoneObj_AllocBlendNode();
@@ -42,19 +42,19 @@ uint32_t Anim_FadeOut(int32_t arg1, int32_t arg2, double arg3)
         ptrVal6[8] = (int32_t)ptrVal2;
         ptrVal6[7] = 0;
       }
-      ptrVal6[10] = iVal5;
+      ptrVal6[10] = allocBlendSource;
       ptrVal6[9] = 1;
       ptrVal6[3] = (int32_t)BoneObj_FadeWeightCB;
       ptrVal6[4] = (int32_t)BoneObj_FadeFreeCB;
       ptrVal6[5] = (int32_t)BoneObj_FadeSelectCB;
-      ptrVal6[6] = iVal4;
-      *(int32_t **)(iVal1 + 0x80) = ptrVal6;
+      ptrVal6[6] = allocFade;
+      *(int32_t **)(entryOffset + 0x80) = ptrVal6;
     }
   }
   else if (ptrVal2 != (int32_t *)0x0) {
     BoneObj_DeleteBlendNode(ptrVal2);
-    *(uint32_t *)(iVal1 + 0x80) = 0;
-    return;
+    *(uint32_t *)(entryOffset + 0x80) = 0;
+    return 0;
   }
-  return;
+  return 0;
 }

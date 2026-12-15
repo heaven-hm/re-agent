@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Changed
  * Module    : world
- * Signature : uint32_t ElevatorFloorIndicator_Changed(int32_t arg1)
+ * Signature : uint32_t ElevatorFloorIndicator_Changed(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "world.h"
 
-uint32_t ElevatorFloorIndicator_Changed(int32_t arg1)
+uint32_t ElevatorFloorIndicator_Changed(int32_t filePtr)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  long double fVal6;
+  float floatValue1;
+  uint32_t find;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  long double radius;
 
-  uVal2 = VirModel_Find(arg1 + 0x180);
-  RigidDynCubeObj_SetModel(arg1,uVal2);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  find = VirModel_Find(filePtr + 0x180);
+  RigidDynCubeObj_SetModel(filePtr,find);
+  if (*(float *)(filePtr + 0x9c) <= *(float *)(filePtr + 0xa0)) {
+    floatValue1 = *(float *)(filePtr + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(filePtr + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(filePtr + 0x98) <= floatValue1) {
+    if (*(float *)(filePtr + 0x9c) <= *(float *)(filePtr + 0xa0)) {
+      floatValue1 = *(float *)(filePtr + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(filePtr + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(filePtr + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(filePtr + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(arg1 + 0x68),arg1,arg1 + 0xf0,(float)(fVal6 * (long double)fVal1))
+            (*(uint32_t *)(filePtr + 0x68),filePtr,filePtr + 0xf0,(float)(radius * (long double)floatValue1))
   ;
-  uPtr4 = (uint32_t *)(arg1 + 0x108);
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  uintPtr4 = (uint32_t *)(filePtr + 0x108);
+  uintPtr5 = (uint32_t *)(filePtr + 0x70);
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  Switch_UpdateLocal(arg1);
-  VarString_Bind(arg1 + 0x1a4,arg1);
-  VarString_Bind(arg1 + 500,arg1);
-  return;
+  Switch_UpdateLocal(filePtr);
+  VarString_Bind(filePtr + 0x1a4,filePtr);
+  VarString_Bind(filePtr + 500,filePtr);
+  return 0;
 }

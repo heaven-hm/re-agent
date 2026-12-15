@@ -3,7 +3,7 @@
  *
  * Name      : Sound_ListPush
  * Module    : sound
- * Signature : uint32_t Sound_ListPush(int32_t *arg1, int32_t *arg2)
+ * Signature : uint32_t Sound_ListPush(int32_t * node, int32_t * head)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "sound.h"
 
-uint32_t Sound_ListPush(int32_t *arg1, int32_t *arg2)
+uint32_t Sound_ListPush(int32_t * node, int32_t * head)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = *arg2;
-  arg1[1] = 0;
-  *arg1 = iVal1;
-  if (*arg2 != 0) {
-    *(int32_t **)(*arg2 + 4) = arg1;
+  intValue1 = *head;
+  node[1] = 0;
+  *node = intValue1;
+  if (*head != 0) {
+    *((int32_t **)igi_ptr((uintptr_t)((*head + 4)))) = node;
   }
-  *arg2 = (int32_t)arg1;
-  return;
+  *head = (int32_t)node;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t HeliDoor_Close(void)
 {
   TaskType_Free(globalData_0053bb18);
-  return;
+  return 0;
 }

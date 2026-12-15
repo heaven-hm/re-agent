@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x3_Format
  * Module    : script
- * Signature : uint32_t ParamReal32x3_Format(float *arg1, int32_t arg2)
+ * Signature : uint32_t ParamReal32x3_Format(float * vector, int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "script.h"
 
-uint32_t ParamReal32x3_Format(float *arg1, int32_t arg2)
+uint32_t ParamReal32x3_Format(float * vector, int32_t task)
 {
-  char * cPtr1;
-  char cVal2;
-  char * cPtr3;
+  char * charPtr1;
+  char charValue2;
+  char * charPtr3;
 
-  cPtr3 = *(char **)(arg2 + 4);
-  cVal2 = *cPtr3;
-  while (cVal2 != '\0') {
-    cPtr1 = cPtr3 + 1;
-    cPtr3 = cPtr3 + 1;
-    cVal2 = *cPtr1;
+  charPtr3 = *(char **)(task + 4);
+  charValue2 = *charPtr3;
+  while (charValue2 != '\0') {
+    charPtr1 = charPtr3 + 1;
+    charPtr3 = charPtr3 + 1;
+    charValue2 = *charPtr1;
   }
-  Game_DataSymbolLoad(cPtr3,string_f_f_f_0054e00c,(double)*arg1,(double)arg1[1],
-                      (double)arg1[2]);
-  return;
+  Game_DataSymbolLoad(charPtr3,string_f_f_f_0054e00c,(double)*vector,(double)vector[1],
+                      (double)vector[2]);
+  return 0;
 }

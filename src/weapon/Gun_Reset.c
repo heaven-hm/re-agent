@@ -3,7 +3,7 @@
  *
  * Name      : Gun_Reset
  * Module    : weapon
- * Signature : uint32_t Gun_Reset(int32_t arg1)
+ * Signature : uint32_t Gun_Reset(int32_t group)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_Reset(int32_t arg1)
+uint32_t Gun_Reset(int32_t group)
 {
-  *(uint8_t *)(arg1 + 0xf0) = 0;
-  *(uint8_t *)(arg1 + 0x134) = 0;
-  *(uint32_t *)(arg1 + 0x13c) = 0;
-  *(uint32_t *)(arg1 + 0x140) = 0;
-  *(uint32_t *)(arg1 + 0x148) = 0;
-  *(uint32_t *)(arg1 + 0x1a4) = 0;
-  *(uint32_t *)(arg1 + 0x1a8) = 0;
-  *(uint32_t *)(arg1 + 0x19c) = 0;
-  *(uint32_t *)(arg1 + 0x1a0) = 0;
-  *(uint32_t *)(arg1 + 0x198) = 0;
-  *(uint32_t *)(arg1 + 0x1ac) = 0;
-  return;
+  *(uint8_t *)(group + 0xf0) = 0;
+  *(uint8_t *)(group + 0x134) = 0;
+  *(uint32_t *)(group + 0x13c) = 0;
+  *(uint32_t *)(group + 0x140) = 0;
+  *(uint32_t *)(group + 0x148) = 0;
+  *(uint32_t *)(group + 0x1a4) = 0;
+  *(uint32_t *)(group + 0x1a8) = 0;
+  *(uint32_t *)(group + 0x19c) = 0;
+  *(uint32_t *)(group + 0x1a0) = 0;
+  *(uint32_t *)(group + 0x198) = 0;
+  *(uint32_t *)(group + 0x1ac) = 0;
+  return 0;
 }

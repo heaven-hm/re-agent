@@ -20,5 +20,5 @@ uint32_t Scene_InitList(void)
   globalData_00684100 = &globalData_00684104;
   _globalData_00684108 = &globalData_00684100;
   _globalData_00684104 = 0;
-  return;
+  return 0;
 }

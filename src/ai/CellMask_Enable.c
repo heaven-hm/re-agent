@@ -18,5 +18,5 @@
 uint32_t CellMask_Enable(void)
 {
   globalData_0054876c = 1;
-  return;
+  return 0;
 }

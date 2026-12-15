@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_UpdateAmbient
  * Module    : sound
- * Signature : uint32_t EnvironmentSound_UpdateAmbient(int32_t arg1)
+ * Signature : uint32_t EnvironmentSound_UpdateAmbient(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "sound.h"
 
-uint32_t EnvironmentSound_UpdateAmbient(int32_t arg1)
+uint32_t EnvironmentSound_UpdateAmbient(int32_t task)
 {
-  uint32_t uVal1;
-  long double fVal2;
+  uint32_t uintValue1;
+  long double rainingAt;
 
-  fVal2 = (long double)RainDynCubeObj_IsRainingAt(globalData_0057bdac + 0x28);
-  if (fVal2 == (long double)0.0) {
-    *(float *)(arg1 + 0x34) = *(float *)(arg1 + 0x34) - 0.02;
+  rainingAt = (long double)RainDynCubeObj_IsRainingAt(globalData_0057bdac + 0x28);
+  if (rainingAt == (long double)0.0) {
+    *(float *)(task + 0x34) = *(float *)(task + 0x34) - 0.02;
   }
   else {
-    *(float *)(arg1 + 0x34) = *(float *)(arg1 + 0x34) + 0.02;
+    *(float *)(task + 0x34) = *(float *)(task + 0x34) + 0.02;
     Debug_printf(string_Ambient_rain_0053c104);
   }
-  if (0.0 <= *(float *)(arg1 + 0x34)) {
-    if (*(float *)(arg1 + 0x34) <= 1.0) {
-      uVal1 = *(uint32_t *)(arg1 + 0x34);
+  if (0.0 <= *(float *)(task + 0x34)) {
+    if (*(float *)(task + 0x34) <= 1.0) {
+      uintValue1 = *(uint32_t *)(task + 0x34);
     }
     else {
-      uVal1 = 0x3f800000;
+      uintValue1 = 0x3f800000;
     }
   }
   else {
-    uVal1 = 0;
+    uintValue1 = 0;
   }
-  *(uint32_t *)(arg1 + 0x34) = uVal1;
-  Sound_SetVolume(*(uint32_t *)(arg1 + 0x38),0xbf800000,uVal1);
-  Sound_SetPos(*(uint32_t *)(arg1 + 0x38),globalData_0057bdac + 0x28);
-  return;
+  *(uint32_t *)(task + 0x34) = uintValue1;
+  Sound_SetVolume(*(uint32_t *)(task + 0x38),0xbf800000,uintValue1);
+  Sound_SetPos(*(uint32_t *)(task + 0x38),globalData_0057bdac + 0x28);
+  return 0;
 }

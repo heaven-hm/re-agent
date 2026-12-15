@@ -18,5 +18,5 @@
 uint32_t Cursor_Close(void)
 {
   TaskType_Free(globalData_0057bc60);
-  return;
+  return 0;
 }

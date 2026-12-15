@@ -3,7 +3,7 @@
  *
  * Name      : GunFlame_DeleteHandler
  * Module    : weapon
- * Signature : uint32_t GunFlame_DeleteHandler(uint32_t arg1)
+ * Signature : uint32_t GunFlame_DeleteHandler(uint32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "weapon.h"
 
-uint32_t GunFlame_DeleteHandler(uint32_t arg1)
+uint32_t GunFlame_DeleteHandler(uint32_t param)
 {
-  uint32_t uVal1;
+  uint32_t listeners;
 
-  uVal1 = Camera_GetListeners(arg1);
-  QTaskList_Remove(uVal1);
-  return;
+  listeners = Camera_GetListeners(param);
+  QTaskList_Remove(listeners);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RenderQueue_Draw
  * Module    : render
- * Signature : uint32_t RenderQueue_Draw(uint32_t *arg1)
+ * Signature : uint32_t RenderQueue_Draw(uint32_t * num)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-uint32_t RenderQueue_Draw(uint32_t *arg1)
+uint32_t RenderQueue_Draw(uint32_t * num)
 {
-  for (; arg1 != (uint32_t *)0x0; arg1 = (uint32_t *)*arg1) {
-    if (arg1[1] != -1) {
-      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[arg1[1]]))(arg1);
+  for (; num != (uint32_t *)0x0; num = (uint32_t *)*num) {
+    if (num[1] != -1) {
+      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[num[1]]))(num);
     }
   }
-  return;
+  return 0;
 }

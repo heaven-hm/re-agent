@@ -3,7 +3,7 @@
  *
  * Name      : Building_ParamsChanged
  * Module    : world
- * Signature : uint32_t Building_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Building_ParamsChanged(int32_t valueB)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "world.h"
 
-uint32_t Building_ParamsChanged(int32_t arg1)
+uint32_t Building_ParamsChanged(int32_t valueB)
 {
-  float fVal1;
-  uint32_t uVal2;
-  long double fVal3;
+  float floatValue1;
+  uint32_t world;
+  long double radius;
 
-  SectorObject_SetModel(arg1,arg1 + 0x1c8);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  SectorObject_SetModel(valueB,valueB + 0x1c8);
+  if (*(float *)(valueB + 0x9c) <= *(float *)(valueB + 0xa0)) {
+    floatValue1 = *(float *)(valueB + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(valueB + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(valueB + 0x98) <= floatValue1) {
+    if (*(float *)(valueB + 0x9c) <= *(float *)(valueB + 0xa0)) {
+      floatValue1 = *(float *)(valueB + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(valueB + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(valueB + 0x98);
   }
-  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  uVal2 = Game_GetWorld(arg1,arg1 + 0x1d8,(float)(fVal3 * (long double)fVal1));
-  DynCube_Move(uVal2);
-  SectorObject_SetMatrix(arg1,arg1 + 0x1a0);
-  SectorObject_Update(arg1);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(valueB + 0x6c));
+  world = Game_GetWorld(valueB,valueB + 0x1d8,(float)(radius * (long double)floatValue1));
+  DynCube_Move(world);
+  SectorObject_SetMatrix(valueB,valueB + 0x1a0);
+  SectorObject_Update(valueB);
+  return 0;
 }

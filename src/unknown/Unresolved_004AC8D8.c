@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC8D8
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC8D8(int32_t *arg1)
+ * Signature : uint32_t Unresolved_004AC8D8(int32_t * param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC8D8(int32_t *arg1)
+uint32_t Unresolved_004AC8D8(int32_t * param1)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = 0;
+  intValue1 = 0;
   do {
-    if (*arg1 != 0) {
+    if (*param1 != 0) {
       return 0;
     }
-    iVal1 = iVal1 + 1;
-    arg1 = arg1 + 1;
-  } while (iVal1 < 3);
+    intValue1 = intValue1 + 1;
+    param1 = param1 + 1;
+  } while (intValue1 < 3);
   return 1;
 }

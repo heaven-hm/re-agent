@@ -3,7 +3,7 @@
  *
  * Name      : Explosion_Burst
  * Module    : fx
- * Signature : uint32_t Explosion_Burst(int32_t arg1)
+ * Signature : uint32_t Explosion_Burst(int32_t entry)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,381 +15,381 @@
  */
 #include "fx.h"
 
-uint32_t Explosion_Burst(int32_t arg1)
+uint32_t Explosion_Burst(int32_t entry)
 {
-  int64_t lVal1;
-  float fVal2;
-  uint16_t uVal3;
-  CodePointer * cPtr4;
-  float fVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
+  int64_t longValue1;
+  float floatValue2;
+  uint16_t uintValue3;
+  CodePointer * charPtr4;
+  float floatValue5;
+  uint32_t random;
+  int32_t intValue7;
   int32_t * ptrVal8;
-  int32_t iVal9;
-  uint32_t uVal10;
-  int32_t iVal11;
-  int32_t iVal12;
-  uint32_t * uPtr13;
-  float * fPtr14;
-  uint32_t * uPtr15;
-  uint64_t * uPtr16;
-  float * fPtr17;
-  long double fVal18;
-  float local_1a4;
-  uint64_t local_1a0;
-  uint64_t local_198;
-  uint64_t local_190;
-  float local_188;
-  float local_184;
-  float local_180;
-  int32_t local_17c;
-  uint64_t local_178;
-  float local_170;
-  uint64_t local_168;
-  float local_160;
-  float local_158;
-  float local_154;
-  float local_150;
-  float local_14c;
-  float local_148;
-  float local_144;
-  float local_140;
-  float local_13c;
-  float local_138;
-  int32_t local_134;
-  float local_130;
-  uint64_t local_12c;
-  float local_124;
-  uint64_t local_120;
-  float local_118;
-  uint64_t local_110;
-  float local_108;
-  float local_fc [4];
-  float local_ec;
-  float local_e8;
-  float local_e4;
-  float local_e0;
-  float local_dc;
-  int32_t local_d8;
-  float local_d4 [4];
-  float local_c4;
-  float local_c0;
-  float local_bc;
-  float local_b8;
-  float local_b4;
-  int32_t local_b0;
-  uint64_t local_ac;
-  uint32_t local_a4;
-  float local_a0 [4];
-  float local_90;
-  float local_8c;
-  float local_88;
-  float local_84;
-  float local_80;
-  float local_78 [4];
-  float local_68;
-  float local_64;
-  float local_60;
-  float local_5c;
-  float local_58;
-  int32_t local_50;
-  float local_4c;
-  float local_48 [4];
-  uint32_t local_38;
-  float local_34;
-  uint32_t local_30;
-  uint32_t local_2c;
-  float local_28;
-  int32_t local_24;
-  uint32_t local_20 [7];
+  int32_t taskList3;
+  uint32_t event11;
+  int32_t intValue11;
+  int32_t intValue12;
+  uint32_t * uintPtr13;
+  float * floatPtr14;
+  uint32_t * uintPtr15;
+  uint64_t * uintPtr16;
+  float * floatPtr17;
+  long double floatValue18;
+  float localVar_1a4;
+  uint64_t localVar_1a0;
+  uint64_t localVar_198;
+  uint64_t localVar_190;
+  float localVar_188;
+  float localVar_184;
+  float localVar_180;
+  int32_t localVar_17c;
+  uint64_t localVar_178;
+  float localVar_170;
+  uint64_t localVar_168;
+  float localVar_160;
+  float localVar_158;
+  float localVar_154;
+  float localVar_150;
+  float localVar_14c;
+  float localVar_148;
+  float localVar_144;
+  float localVar_140;
+  float localVar_13c;
+  float localVar_138;
+  int32_t localVar_134;
+  float localVar_130;
+  uint64_t localVar_12c;
+  float localVar_124;
+  uint64_t localVar_120;
+  float localVar_118;
+  uint64_t localVar_110;
+  float localVar_108;
+  float localVar_fc [4];
+  float localVar_ec;
+  float localVar_e8;
+  float localVar_e4;
+  float localVar_e0;
+  float localVar_dc;
+  int32_t localVar_d8;
+  float localVar_d4 [4];
+  float localVar_c4;
+  float localVar_c0;
+  float localVar_bc;
+  float localVar_b8;
+  float localVar_b4;
+  int32_t localVar_b0;
+  uint64_t localVar_ac;
+  uint32_t localVar_a4;
+  float localVar_a0 [4];
+  float localVar_90;
+  float localVar_8c;
+  float localVar_88;
+  float localVar_84;
+  float localVar_80;
+  float localVar_78 [4];
+  float localVar_68;
+  float localVar_64;
+  float localVar_60;
+  float localVar_5c;
+  float localVar_58;
+  int32_t localVar_50;
+  float localVar_4c;
+  float localVar_48 [4];
+  uint32_t localVar_38;
+  float localVar_34;
+  uint32_t localVar_30;
+  uint32_t localVar_2c;
+  float localVar_28;
+  int32_t localVar_24;
+  uint32_t localVar_20 [7];
 
-  local_1a4 = *(float *)(arg1 + 0x54);
-  fVal18 = (long double)local_1a4;
-  local_110 = (double)local_1a4;
-  if (fVal18 != (long double)0.0) {
-    iVal7 = *(int32_t *)(arg1 + 0x6c);
-    uPtr13 = (uint32_t *)(arg1 + 0x20);
-    uPtr15 = local_20;
-    for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
-      *uPtr15 = *uPtr13;
-      uPtr13 = uPtr13 + 1;
-      uPtr15 = uPtr15 + 1;
+  localVar_1a4 = *(float *)(entry + 0x54);
+  floatValue18 = (long double)localVar_1a4;
+  localVar_110 = (double)localVar_1a4;
+  if (floatValue18 != (long double)0.0) {
+    intValue7 = *(int32_t *)(entry + 0x6c);
+    uintPtr13 = (uint32_t *)(entry + 0x20);
+    uintPtr15 = localVar_20;
+    for (intValue11 = 6; intValue11 != 0; intValue11 = intValue11 + -1) {
+      *uintPtr15 = *uintPtr13;
+      uintPtr13 = uintPtr13 + 1;
+      uintPtr15 = uintPtr15 + 1;
     }
-    if (iVal7 != 0) {
-      if (1 < iVal7) {
-        local_1a4 = (float)(fVal18 * (long double)0.75);
+    if (intValue7 != 0) {
+      if (1 < intValue7) {
+        localVar_1a4 = (float)(floatValue18 * (long double)0.75);
       }
-      local_50 = FireBall_New(local_20,string_1006_01_1_0054093c,local_1a4,0x4b,0,0x3c,0,0x4b,0,0);
-      fVal18 = (long double)local_110;
+      localVar_50 = FireBall_New(localVar_20,string_1006_01_1_0054093c,localVar_1a4,0x4b,0,0x3c,0,0x4b,0,0);
+      floatValue18 = (long double)localVar_110;
     }
-    if (0 < *(int32_t *)(arg1 + 0x6c) + -1) {
-      local_130 = (float)fVal18;
-      iVal7 = 0;
+    if (0 < *(int32_t *)(entry + 0x6c) + -1) {
+      localVar_130 = (float)floatValue18;
+      intValue7 = 0;
       do {
-        uVal6 = Game_GetRandom();
-        fVal18 = (long double)Random_Float(uVal6);
-        local_4c = (float)((fVal18 * (long double)0.25 + (long double)0.5) * (long double)local_130);
-        uVal6 = Game_GetRandom();
-        Random_Float(uVal6);
-        uVal6 = Game_GetRandom();
-        fVal18 = (long double)Random_Float(uVal6);
-        local_120 = (double)((fVal18 - (long double)0.5) * (long double)local_110);
-        uVal6 = Game_GetRandom();
-        fVal18 = (long double)Random_Float(uVal6);
-        local_168 = (double)((fVal18 - (long double)0.5) * (long double)local_110);
-        uVal6 = Game_GetRandom();
-        fVal18 = (long double)Random_Float(uVal6);
-        local_178 = (double)((fVal18 - (long double)0.5) * (long double)local_110);
-        uVal6 = Game_GetRandom();
-        fVal18 = (long double)Random_Float(uVal6);
-        iVal9 = local_50;
-        lVal1 = (int64_t)
-                ROUND((fVal18 + (long double)1.0) * (long double)*(int32_t *)(local_50 + 0xf8) * (long double)0.5);
-        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_ac))){(const void *)&(local_ac)}), 0, (int32_t)lVal1);
-        iVal11 = (int32_t)local_ac;
-        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_ac))){(const void *)&(local_ac)}), 4, (uint32_t)((uint64_t)lVal1 >> 0x20));
-        local_ac = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_ac), 4)) << 32) | ((uint64_t)(iVal7 + 1) & 0xFFFFFFFFULL)));
-        uVal6 = Game_GetRandom();
-        fVal18 = (long double)Random_Float(uVal6);
-        local_12c = (int64_t)ROUND(fVal18 * (long double)-15.0);
-        iVal7 = (int32_t)(0x4b / (int64_t)*(int32_t *)(arg1 + 0x6c)) * (iVal7 + 1) - (int32_t)local_12c;
-        uPtr13 = (uint32_t *)(iVal9 + 0x20);
-        uPtr16 = &local_1a0;
-        for (iVal12 = 6; iVal12 != 0; iVal12 = iVal12 + -1) {
-          *(uint32_t *)uPtr16 = *uPtr13;
-          uPtr13 = uPtr13 + 1;
-          uPtr16 = (uint64_t *)((int32_t)uPtr16 + 4);
+        random = Game_GetRandom();
+        floatValue18 = (long double)Random_Float(random);
+        localVar_4c = (float)((floatValue18 * (long double)0.25 + (long double)0.5) * (long double)localVar_130);
+        random = Game_GetRandom();
+        Random_Float(random);
+        random = Game_GetRandom();
+        floatValue18 = (long double)Random_Float(random);
+        localVar_120 = (double)((floatValue18 - (long double)0.5) * (long double)localVar_110);
+        random = Game_GetRandom();
+        floatValue18 = (long double)Random_Float(random);
+        localVar_168 = (double)((floatValue18 - (long double)0.5) * (long double)localVar_110);
+        random = Game_GetRandom();
+        floatValue18 = (long double)Random_Float(random);
+        localVar_178 = (double)((floatValue18 - (long double)0.5) * (long double)localVar_110);
+        random = Game_GetRandom();
+        floatValue18 = (long double)Random_Float(random);
+        taskList3 = localVar_50;
+        longValue1 = (int64_t)
+                ROUND((floatValue18 + (long double)1.0) * (long double)*(int32_t *)(localVar_50 + 0xf8) * (long double)0.5);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_ac))){(const void *)&(localVar_ac)}), 0, (int32_t)longValue1);
+        intValue11 = (int32_t)localVar_ac;
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_ac))){(const void *)&(localVar_ac)}), 4, (uint32_t)((uint64_t)longValue1 >> 0x20));
+        localVar_ac = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_ac), 4)) << 32) | ((uint64_t)(intValue7 + 1) & 0xFFFFFFFFULL)));
+        random = Game_GetRandom();
+        floatValue18 = (long double)Random_Float(random);
+        localVar_12c = (int64_t)ROUND(floatValue18 * (long double)-15.0);
+        intValue7 = (int32_t)(0x4b / (int64_t)*(int32_t *)(entry + 0x6c)) * (intValue7 + 1) - (int32_t)localVar_12c;
+        uintPtr13 = (uint32_t *)(taskList3 + 0x20);
+        uintPtr16 = &localVar_1a0;
+        for (intValue12 = 6; intValue12 != 0; intValue12 = intValue12 + -1) {
+          *(uint32_t *)uintPtr16 = *uintPtr13;
+          uintPtr13 = uintPtr13 + 1;
+          uintPtr16 = (uint64_t *)((int32_t)uintPtr16 + 4);
         }
-        local_1a0 = local_1a0 + local_120;
-        local_198 = local_198 + local_168;
-        local_190 = local_190 + local_178;
-        local_178 = (double)(int64_t)ROUND((float)iVal11 * 0.9);
-        FireBall_New(&local_1a0,string_1006_01_1_0054093c,local_4c,iVal11,0,(uint32_t)local_178,
-                          iVal7,iVal11,0,0);
-        iVal7 = (int32_t)local_ac;
-      } while ((int32_t)local_ac < *(int32_t *)(arg1 + 0x6c) + -1);
-      fVal18 = (long double)local_110;
+        localVar_1a0 = localVar_1a0 + localVar_120;
+        localVar_198 = localVar_198 + localVar_168;
+        localVar_190 = localVar_190 + localVar_178;
+        localVar_178 = (double)(int64_t)ROUND((float)intValue11 * 0.9);
+        FireBall_New(&localVar_1a0,string_1006_01_1_0054093c,localVar_4c,intValue11,0,(uint32_t)localVar_178,
+                          intValue7,intValue11,0,0);
+        intValue7 = (int32_t)localVar_ac;
+      } while ((int32_t)localVar_ac < *(int32_t *)(entry + 0x6c) + -1);
+      floatValue18 = (long double)localVar_110;
     }
-    iVal7 = *(int32_t *)(arg1 + 0x6c);
-    local_ac = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_ac), 4)) << 32) | ((uint64_t)(iVal7) & 0xFFFFFFFFULL)));
-    if (iVal7 < 2) {
-      uVal6 = 0x96;
+    intValue7 = *(int32_t *)(entry + 0x6c);
+    localVar_ac = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_ac), 4)) << 32) | ((uint64_t)(intValue7) & 0xFFFFFFFFULL)));
+    if (intValue7 < 2) {
+      random = 0x96;
     }
     else {
-      local_178 = (double)(int64_t)ROUND(((150.0 - 150.0 / (float)iVal7) - 1.0) + 150.0);
-      uVal6 = (uint32_t)local_178;
+      localVar_178 = (double)(int64_t)ROUND(((150.0 - 150.0 / (float)intValue7) - 1.0) + 150.0);
+      random = (uint32_t)localVar_178;
     }
-    if (iVal7 != 0) {
-      ExplosionSmoke_New(local_20,(float)(fVal18 * (long double)0.8999999761581421),uVal6);
+    if (intValue7 != 0) {
+      ExplosionSmoke_New(localVar_20,(float)(floatValue18 * (long double)0.8999999761581421),random);
     }
-    if (*(int32_t *)(arg1 + 0x68) != 0) {
-      local_130 = 0.0;
-      if (0 < *(int32_t *)(arg1 + 0x68)) {
+    if (*(int32_t *)(entry + 0x68) != 0) {
+      localVar_130 = 0.0;
+      if (0 < *(int32_t *)(entry + 0x68)) {
         do {
-          local_ac = *(uint64_t *)(arg1 + 0x44);
-          local_a4 = *(uint32_t *)(arg1 + 0x4c);
-          local_110 = *(double *)(arg1 + 0x44);
-          local_108 = *(float *)(arg1 + 0x4c);
-          uVal6 = Game_GetRandom();
-          fVal18 = (long double)Random_Float(uVal6);
-          fVal2 = (float)(((long double)*(float *)(arg1 + 100) - (long double)*(float *)(arg1 + 0x60))
-                          * fVal18 + (long double)*(float *)(arg1 + 0x60));
-          Matrix_SetDirection(&local_1a0,&local_ac);
-          local_48[0] = (float)local_1a0;
-          local_48[2] = local_188;
-          local_48[1] = igi_subpiece32((const void *)&(local_198), 4);
-          local_48[3] = igi_subpiece32((const void *)&(local_1a0), 4);
-          local_34 = local_184;
-          local_38 = (float)local_190;
-          local_30 = (float)local_198;
-          local_28 = local_180;
-          local_2c = igi_subpiece32((const void *)&(local_190), 4);
-          local_24 = local_17c;
-          fPtr14 = local_48;
-          fPtr17 = (float *)&local_1a0;
-          for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
-            *fPtr17 = *fPtr14;
-            fPtr14 = fPtr14 + 1;
-            fPtr17 = fPtr17 + 1;
+          localVar_ac = *(uint64_t *)(entry + 0x44);
+          localVar_a4 = *(uint32_t *)(entry + 0x4c);
+          localVar_110 = *(double *)(entry + 0x44);
+          localVar_108 = *(float *)(entry + 0x4c);
+          random = Game_GetRandom();
+          floatValue18 = (long double)Random_Float(random);
+          floatValue2 = (float)(((long double)*(float *)(entry + 100) - (long double)*(float *)(entry + 0x60))
+                          * floatValue18 + (long double)*(float *)(entry + 0x60));
+          Matrix_SetDirection(&localVar_1a0,&localVar_ac);
+          localVar_48[0] = (float)localVar_1a0;
+          localVar_48[2] = localVar_188;
+          localVar_48[1] = igi_subpiece32((const void *)&(localVar_198), 4);
+          localVar_48[3] = igi_subpiece32((const void *)&(localVar_1a0), 4);
+          localVar_34 = localVar_184;
+          localVar_38 = (float)localVar_190;
+          localVar_30 = (float)localVar_198;
+          localVar_28 = localVar_180;
+          localVar_2c = igi_subpiece32((const void *)&(localVar_190), 4);
+          localVar_24 = localVar_17c;
+          floatPtr14 = localVar_48;
+          floatPtr17 = (float *)&localVar_1a0;
+          for (intValue7 = 10; intValue7 != 0; intValue7 = intValue7 + -1) {
+            *floatPtr17 = *floatPtr14;
+            floatPtr14 = floatPtr14 + 1;
+            floatPtr17 = floatPtr17 + 1;
           }
-          uVal6 = Game_GetRandom();
-          fVal18 = (long double)Random_Float(uVal6);
-          Matrix_SetRotZ(&local_158,(float)(fVal18 * (long double)3.1415927));
-          local_d4[0] = local_158 * (float)local_1a0 +
-                        local_14c * igi_subpiece32((const void *)&(local_1a0), 4) + local_140 * (float)local_198;
-          local_d4[1] = local_154 * (float)local_1a0 +
-                        local_148 * igi_subpiece32((const void *)&(local_1a0), 4) + local_13c * (float)local_198;
-          iVal7 = local_134 + 1 + local_17c;
-          local_b0 = iVal7;
-          local_d4[2] = local_150 * (float)local_1a0 +
-                        local_144 * igi_subpiece32((const void *)&(local_1a0), 4) + local_138 * (float)local_198;
-          local_d4[3] = local_158 * igi_subpiece32((const void *)&(local_198), 4) +
-                        local_14c * (float)local_190 + local_140 * igi_subpiece32((const void *)&(local_190), 4);
-          local_c4 = local_154 * igi_subpiece32((const void *)&(local_198), 4) +
-                     local_148 * (float)local_190 + local_13c * igi_subpiece32((const void *)&(local_190), 4);
-          local_c0 = local_150 * igi_subpiece32((const void *)&(local_198), 4) +
-                     local_144 * (float)local_190 + local_138 * igi_subpiece32((const void *)&(local_190), 4);
-          local_bc = local_158 * local_188 + local_14c * local_184 + local_140 * local_180;
-          local_b8 = local_154 * local_188 + local_148 * local_184 + local_13c * local_180;
-          local_b4 = local_150 * local_188 + local_144 * local_184 + local_138 * local_180;
-          fPtr14 = local_d4;
-          fPtr17 = (float *)&local_1a0;
-          for (iVal11 = 10; iVal11 != 0; iVal11 = iVal11 + -1) {
-            *fPtr17 = *fPtr14;
-            fPtr14 = fPtr14 + 1;
-            fPtr17 = fPtr17 + 1;
+          random = Game_GetRandom();
+          floatValue18 = (long double)Random_Float(random);
+          Matrix_SetRotZ(&localVar_158,(float)(floatValue18 * (long double)3.1415927));
+          localVar_d4[0] = localVar_158 * (float)localVar_1a0 +
+                        localVar_14c * igi_subpiece32((const void *)&(localVar_1a0), 4) + localVar_140 * (float)localVar_198;
+          localVar_d4[1] = localVar_154 * (float)localVar_1a0 +
+                        localVar_148 * igi_subpiece32((const void *)&(localVar_1a0), 4) + localVar_13c * (float)localVar_198;
+          intValue7 = localVar_134 + 1 + localVar_17c;
+          localVar_b0 = intValue7;
+          localVar_d4[2] = localVar_150 * (float)localVar_1a0 +
+                        localVar_144 * igi_subpiece32((const void *)&(localVar_1a0), 4) + localVar_138 * (float)localVar_198;
+          localVar_d4[3] = localVar_158 * igi_subpiece32((const void *)&(localVar_198), 4) +
+                        localVar_14c * (float)localVar_190 + localVar_140 * igi_subpiece32((const void *)&(localVar_190), 4);
+          localVar_c4 = localVar_154 * igi_subpiece32((const void *)&(localVar_198), 4) +
+                     localVar_148 * (float)localVar_190 + localVar_13c * igi_subpiece32((const void *)&(localVar_190), 4);
+          localVar_c0 = localVar_150 * igi_subpiece32((const void *)&(localVar_198), 4) +
+                     localVar_144 * (float)localVar_190 + localVar_138 * igi_subpiece32((const void *)&(localVar_190), 4);
+          localVar_bc = localVar_158 * localVar_188 + localVar_14c * localVar_184 + localVar_140 * localVar_180;
+          localVar_b8 = localVar_154 * localVar_188 + localVar_148 * localVar_184 + localVar_13c * localVar_180;
+          localVar_b4 = localVar_150 * localVar_188 + localVar_144 * localVar_184 + localVar_138 * localVar_180;
+          floatPtr14 = localVar_d4;
+          floatPtr17 = (float *)&localVar_1a0;
+          for (intValue11 = 10; intValue11 != 0; intValue11 = intValue11 + -1) {
+            *floatPtr17 = *floatPtr14;
+            floatPtr14 = floatPtr14 + 1;
+            floatPtr17 = floatPtr17 + 1;
           }
-          if (1000 < iVal7) {
-            local_78[0] = local_d4[0];
-            local_78[1] = local_d4[1];
-            local_78[2] = local_d4[2];
-            if (((local_d4[0] != 0.0) || (local_d4[1] != 0.0)) || (local_d4[2] != 0.0)) {
-              fVal5 = 1.0 / SQRT(local_d4[2] * local_d4[2] +
-                                 local_d4[1] * local_d4[1] + local_d4[0] * local_d4[0]);
-              local_78[0] = local_d4[0] * fVal5;
-              local_78[1] = local_d4[1] * fVal5;
-              local_78[2] = local_d4[2] * fVal5;
+          if (1000 < intValue7) {
+            localVar_78[0] = localVar_d4[0];
+            localVar_78[1] = localVar_d4[1];
+            localVar_78[2] = localVar_d4[2];
+            if (((localVar_d4[0] != 0.0) || (localVar_d4[1] != 0.0)) || (localVar_d4[2] != 0.0)) {
+              floatValue5 = 1.0 / SQRT(localVar_d4[2] * localVar_d4[2] +
+                                 localVar_d4[1] * localVar_d4[1] + localVar_d4[0] * localVar_d4[0]);
+              localVar_78[0] = localVar_d4[0] * floatValue5;
+              localVar_78[1] = localVar_d4[1] * floatValue5;
+              localVar_78[2] = localVar_d4[2] * floatValue5;
             }
-            local_78[3] = local_b8 * local_d4[2] - local_b4 * local_d4[1];
-            local_68 = -(local_bc * local_d4[2] - local_b4 * local_d4[0]);
-            local_178 = (double)((uint64_t)(((uint64_t)(local_68) << 32) | ((uint64_t)(local_78[3]) & 0xFFFFFFFFULL)));
-            local_170 = local_bc * local_d4[1] - local_b8 * local_d4[0];
-            local_64 = local_170;
-            local_60 = local_170 * local_78[1] - local_68 * local_78[2];
-            local_5c = -(local_170 * local_78[0] - local_78[3] * local_78[2]);
-            local_120 = (double)((uint64_t)(((uint64_t)(local_5c) << 32) | ((uint64_t)(local_60) & 0xFFFFFFFFULL)));
-            local_118 = local_68 * local_78[0] - local_78[3] * local_78[1];
-            local_58 = local_118;
-            if (((local_78[3] != 0.0) || (local_68 != 0.0)) || (local_170 != 0.0)) {
-              fVal5 = 1.0 / SQRT(local_78[3] * local_78[3] +
-                                 local_68 * local_68 + local_170 * local_170);
-              local_78[3] = local_78[3] * fVal5;
-              local_68 = local_68 * fVal5;
-              local_64 = local_170 * fVal5;
+            localVar_78[3] = localVar_b8 * localVar_d4[2] - localVar_b4 * localVar_d4[1];
+            localVar_68 = -(localVar_bc * localVar_d4[2] - localVar_b4 * localVar_d4[0]);
+            localVar_178 = (double)((uint64_t)(((uint64_t)(localVar_68) << 32) | ((uint64_t)(localVar_78[3]) & 0xFFFFFFFFULL)));
+            localVar_170 = localVar_bc * localVar_d4[1] - localVar_b8 * localVar_d4[0];
+            localVar_64 = localVar_170;
+            localVar_60 = localVar_170 * localVar_78[1] - localVar_68 * localVar_78[2];
+            localVar_5c = -(localVar_170 * localVar_78[0] - localVar_78[3] * localVar_78[2]);
+            localVar_120 = (double)((uint64_t)(((uint64_t)(localVar_5c) << 32) | ((uint64_t)(localVar_60) & 0xFFFFFFFFULL)));
+            localVar_118 = localVar_68 * localVar_78[0] - localVar_78[3] * localVar_78[1];
+            localVar_58 = localVar_118;
+            if (((localVar_78[3] != 0.0) || (localVar_68 != 0.0)) || (localVar_170 != 0.0)) {
+              floatValue5 = 1.0 / SQRT(localVar_78[3] * localVar_78[3] +
+                                 localVar_68 * localVar_68 + localVar_170 * localVar_170);
+              localVar_78[3] = localVar_78[3] * floatValue5;
+              localVar_68 = localVar_68 * floatValue5;
+              localVar_64 = localVar_170 * floatValue5;
             }
-            if (((local_60 != 0.0) || (local_5c != 0.0)) || (local_118 != 0.0)) {
-              fVal5 = 1.0 / SQRT(local_118 * local_118 + local_5c * local_5c + local_60 * local_60);
-              local_60 = local_60 * fVal5;
-              local_5c = local_5c * fVal5;
-              local_58 = local_118 * fVal5;
+            if (((localVar_60 != 0.0) || (localVar_5c != 0.0)) || (localVar_118 != 0.0)) {
+              floatValue5 = 1.0 / SQRT(localVar_118 * localVar_118 + localVar_5c * localVar_5c + localVar_60 * localVar_60);
+              localVar_60 = localVar_60 * floatValue5;
+              localVar_5c = localVar_5c * floatValue5;
+              localVar_58 = localVar_118 * floatValue5;
             }
-            fPtr14 = local_78;
-            fPtr17 = local_d4;
-            for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
-              *fPtr17 = *fPtr14;
-              fPtr14 = fPtr14 + 1;
-              fPtr17 = fPtr17 + 1;
+            floatPtr14 = localVar_78;
+            floatPtr17 = localVar_d4;
+            for (intValue7 = 10; intValue7 != 0; intValue7 = intValue7 + -1) {
+              *floatPtr17 = *floatPtr14;
+              floatPtr14 = floatPtr14 + 1;
+              floatPtr17 = floatPtr17 + 1;
             }
-            local_b0 = 0;
+            localVar_b0 = 0;
           }
-          uVal6 = Game_GetRandom();
-          fVal18 = (long double)Random_Float(uVal6);
-          Matrix_SetRotX(&local_158,(float)(fVal18 * (long double)*(float *)(arg1 + 0x5c)));
-          local_fc[0] = local_158 * (float)local_1a0 +
-                        local_14c * igi_subpiece32((const void *)&(local_1a0), 4) + local_140 * (float)local_198;
-          local_fc[1] = local_154 * (float)local_1a0 +
-                        local_148 * igi_subpiece32((const void *)&(local_1a0), 4) + local_13c * (float)local_198;
-          local_fc[2] = local_150 * (float)local_1a0 +
-                        local_144 * igi_subpiece32((const void *)&(local_1a0), 4) + local_138 * (float)local_198;
-          local_fc[3] = local_158 * igi_subpiece32((const void *)&(local_198), 4) +
-                        local_14c * (float)local_190 + local_140 * igi_subpiece32((const void *)&(local_190), 4);
-          local_ec = local_154 * igi_subpiece32((const void *)&(local_198), 4) +
-                     local_148 * (float)local_190 + local_13c * igi_subpiece32((const void *)&(local_190), 4);
-          local_e8 = local_150 * igi_subpiece32((const void *)&(local_198), 4) +
-                     local_144 * (float)local_190 + local_138 * igi_subpiece32((const void *)&(local_190), 4);
-          local_e4 = local_158 * local_188 + local_14c * local_184 + local_140 * local_180;
-          iVal7 = local_134 + 1 + local_17c;
-          local_d8 = iVal7;
-          local_e0 = local_154 * local_188 + local_148 * local_184 + local_13c * local_180;
-          local_dc = local_150 * local_188 + local_144 * local_184 + local_138 * local_180;
-          fPtr14 = local_fc;
-          fPtr17 = (float *)&local_1a0;
-          for (iVal11 = 10; iVal11 != 0; iVal11 = iVal11 + -1) {
-            *fPtr17 = *fPtr14;
-            fPtr14 = fPtr14 + 1;
-            fPtr17 = fPtr17 + 1;
+          random = Game_GetRandom();
+          floatValue18 = (long double)Random_Float(random);
+          Matrix_SetRotX(&localVar_158,(float)(floatValue18 * (long double)*(float *)(entry + 0x5c)));
+          localVar_fc[0] = localVar_158 * (float)localVar_1a0 +
+                        localVar_14c * igi_subpiece32((const void *)&(localVar_1a0), 4) + localVar_140 * (float)localVar_198;
+          localVar_fc[1] = localVar_154 * (float)localVar_1a0 +
+                        localVar_148 * igi_subpiece32((const void *)&(localVar_1a0), 4) + localVar_13c * (float)localVar_198;
+          localVar_fc[2] = localVar_150 * (float)localVar_1a0 +
+                        localVar_144 * igi_subpiece32((const void *)&(localVar_1a0), 4) + localVar_138 * (float)localVar_198;
+          localVar_fc[3] = localVar_158 * igi_subpiece32((const void *)&(localVar_198), 4) +
+                        localVar_14c * (float)localVar_190 + localVar_140 * igi_subpiece32((const void *)&(localVar_190), 4);
+          localVar_ec = localVar_154 * igi_subpiece32((const void *)&(localVar_198), 4) +
+                     localVar_148 * (float)localVar_190 + localVar_13c * igi_subpiece32((const void *)&(localVar_190), 4);
+          localVar_e8 = localVar_150 * igi_subpiece32((const void *)&(localVar_198), 4) +
+                     localVar_144 * (float)localVar_190 + localVar_138 * igi_subpiece32((const void *)&(localVar_190), 4);
+          localVar_e4 = localVar_158 * localVar_188 + localVar_14c * localVar_184 + localVar_140 * localVar_180;
+          intValue7 = localVar_134 + 1 + localVar_17c;
+          localVar_d8 = intValue7;
+          localVar_e0 = localVar_154 * localVar_188 + localVar_148 * localVar_184 + localVar_13c * localVar_180;
+          localVar_dc = localVar_150 * localVar_188 + localVar_144 * localVar_184 + localVar_138 * localVar_180;
+          floatPtr14 = localVar_fc;
+          floatPtr17 = (float *)&localVar_1a0;
+          for (intValue11 = 10; intValue11 != 0; intValue11 = intValue11 + -1) {
+            *floatPtr17 = *floatPtr14;
+            floatPtr14 = floatPtr14 + 1;
+            floatPtr17 = floatPtr17 + 1;
           }
-          if (1000 < iVal7) {
-            local_a0[0] = local_fc[0];
-            local_a0[1] = local_fc[1];
-            local_a0[2] = local_fc[2];
-            if (((local_fc[0] != 0.0) || (local_fc[1] != 0.0)) || (local_fc[2] != 0.0)) {
-              fVal5 = 1.0 / SQRT(local_fc[2] * local_fc[2] +
-                                 local_fc[1] * local_fc[1] + local_fc[0] * local_fc[0]);
-              local_a0[0] = local_fc[0] * fVal5;
-              local_a0[1] = local_fc[1] * fVal5;
-              local_a0[2] = local_fc[2] * fVal5;
+          if (1000 < intValue7) {
+            localVar_a0[0] = localVar_fc[0];
+            localVar_a0[1] = localVar_fc[1];
+            localVar_a0[2] = localVar_fc[2];
+            if (((localVar_fc[0] != 0.0) || (localVar_fc[1] != 0.0)) || (localVar_fc[2] != 0.0)) {
+              floatValue5 = 1.0 / SQRT(localVar_fc[2] * localVar_fc[2] +
+                                 localVar_fc[1] * localVar_fc[1] + localVar_fc[0] * localVar_fc[0]);
+              localVar_a0[0] = localVar_fc[0] * floatValue5;
+              localVar_a0[1] = localVar_fc[1] * floatValue5;
+              localVar_a0[2] = localVar_fc[2] * floatValue5;
             }
-            local_a0[3] = local_e0 * local_fc[2] - local_dc * local_fc[1];
-            local_90 = -(local_e4 * local_fc[2] - local_dc * local_fc[0]);
-            local_168 = (double)((uint64_t)(((uint64_t)(local_90) << 32) | ((uint64_t)(local_a0[3]) & 0xFFFFFFFFULL)));
-            local_160 = local_e4 * local_fc[1] - local_e0 * local_fc[0];
-            local_8c = local_160;
-            local_88 = local_160 * local_a0[1] - local_90 * local_a0[2];
-            local_84 = -(local_160 * local_a0[0] - local_a0[3] * local_a0[2]);
-            local_12c = ((uint64_t)(((uint64_t)(local_84) << 32) | ((uint64_t)(local_88) & 0xFFFFFFFFULL)));
-            local_124 = local_90 * local_a0[0] - local_a0[3] * local_a0[1];
-            local_80 = local_124;
-            if (((local_a0[3] != 0.0) || (local_90 != 0.0)) || (local_160 != 0.0)) {
-              fVal5 = 1.0 / SQRT(local_a0[3] * local_a0[3] +
-                                 local_90 * local_90 + local_160 * local_160);
-              local_a0[3] = local_a0[3] * fVal5;
-              local_90 = local_90 * fVal5;
-              local_8c = local_160 * fVal5;
+            localVar_a0[3] = localVar_e0 * localVar_fc[2] - localVar_dc * localVar_fc[1];
+            localVar_90 = -(localVar_e4 * localVar_fc[2] - localVar_dc * localVar_fc[0]);
+            localVar_168 = (double)((uint64_t)(((uint64_t)(localVar_90) << 32) | ((uint64_t)(localVar_a0[3]) & 0xFFFFFFFFULL)));
+            localVar_160 = localVar_e4 * localVar_fc[1] - localVar_e0 * localVar_fc[0];
+            localVar_8c = localVar_160;
+            localVar_88 = localVar_160 * localVar_a0[1] - localVar_90 * localVar_a0[2];
+            localVar_84 = -(localVar_160 * localVar_a0[0] - localVar_a0[3] * localVar_a0[2]);
+            localVar_12c = ((uint64_t)(((uint64_t)(localVar_84) << 32) | ((uint64_t)(localVar_88) & 0xFFFFFFFFULL)));
+            localVar_124 = localVar_90 * localVar_a0[0] - localVar_a0[3] * localVar_a0[1];
+            localVar_80 = localVar_124;
+            if (((localVar_a0[3] != 0.0) || (localVar_90 != 0.0)) || (localVar_160 != 0.0)) {
+              floatValue5 = 1.0 / SQRT(localVar_a0[3] * localVar_a0[3] +
+                                 localVar_90 * localVar_90 + localVar_160 * localVar_160);
+              localVar_a0[3] = localVar_a0[3] * floatValue5;
+              localVar_90 = localVar_90 * floatValue5;
+              localVar_8c = localVar_160 * floatValue5;
             }
-            if (((local_88 != 0.0) || (local_84 != 0.0)) || (local_124 != 0.0)) {
-              fVal5 = 1.0 / SQRT(local_124 * local_124 + local_84 * local_84 + local_88 * local_88);
-              local_88 = local_88 * fVal5;
-              local_84 = local_84 * fVal5;
-              local_80 = local_124 * fVal5;
+            if (((localVar_88 != 0.0) || (localVar_84 != 0.0)) || (localVar_124 != 0.0)) {
+              floatValue5 = 1.0 / SQRT(localVar_124 * localVar_124 + localVar_84 * localVar_84 + localVar_88 * localVar_88);
+              localVar_88 = localVar_88 * floatValue5;
+              localVar_84 = localVar_84 * floatValue5;
+              localVar_80 = localVar_124 * floatValue5;
             }
-            fPtr14 = local_a0;
-            fPtr17 = local_fc;
-            for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
-              *fPtr17 = *fPtr14;
-              fPtr14 = fPtr14 + 1;
-              fPtr17 = fPtr17 + 1;
+            floatPtr14 = localVar_a0;
+            floatPtr17 = localVar_fc;
+            for (intValue7 = 10; intValue7 != 0; intValue7 = intValue7 + -1) {
+              *floatPtr17 = *floatPtr14;
+              floatPtr14 = floatPtr14 + 1;
+              floatPtr17 = floatPtr17 + 1;
             }
-            local_d8 = 0;
+            localVar_d8 = 0;
           }
-          local_110 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_190), 4) * fVal2) << 32) | ((uint64_t)((float)local_198 * fVal2) & 0xFFFFFFFFULL)));
-          local_108 = local_180 * fVal2;
-          uVal6 = Game_GetRandom();
-          Random_Float(uVal6);
-          Fragment_New(arg1,local_20,&local_110,0,0x434ccccd);
-          local_130 = (float)((int32_t)local_130 + 1);
-        } while ((int32_t)local_130 < *(int32_t *)(arg1 + 0x68));
+          localVar_110 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_190), 4) * floatValue2) << 32) | ((uint64_t)((float)localVar_198 * floatValue2) & 0xFFFFFFFFULL)));
+          localVar_108 = localVar_180 * floatValue2;
+          random = Game_GetRandom();
+          Random_Float(random);
+          Fragment_New(entry,localVar_20,&localVar_110,0,0x434ccccd);
+          localVar_130 = (float)((int32_t)localVar_130 + 1);
+        } while ((int32_t)localVar_130 < *(int32_t *)(entry + 0x68));
       }
-      SimpointObjContainer_SetAutoDelete(*(uint32_t *)(arg1 + 0x80),1);
+      SimpointObjContainer_SetAutoDelete(*(uint32_t *)(entry + 0x80),1);
     }
-    uVal6 = Level_GetDynamic(arg1 + 0x70);
-    iVal7 = Sound_Play(uVal6);
-    if (iVal7 != 0) {
-      Sound_SetPos(iVal7,local_20);
+    random = Level_GetDynamic(entry + 0x70);
+    intValue7 = Sound_Play(random);
+    if (intValue7 != 0) {
+      Sound_SetPos(intValue7,localVar_20);
     }
-    if (*(float *)(arg1 + 0x50) != 0.0) {
-      local_198 = *(double *)(arg1 + 0x50);
-      local_1a0 = (double)((uint64_t)(((uint64_t)(local_20) << 32) | ((uint64_t)(local_50) & 0xFFFFFFFFULL)));
-      local_188 = *(float *)(arg1 + 0x84);
-      local_190 = (double)((uint64_t)(((uint64_t)(0x5a) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x58)) & 0xFFFFFFFFULL)));
-      iVal7 = 0;
+    if (*(float *)(entry + 0x50) != 0.0) {
+      localVar_198 = *(double *)(entry + 0x50);
+      localVar_1a0 = (double)((uint64_t)(((uint64_t)(localVar_20) << 32) | ((uint64_t)(localVar_50) & 0xFFFFFFFFULL)));
+      localVar_188 = *(float *)(entry + 0x84);
+      localVar_190 = (double)((uint64_t)(((uint64_t)(0x5a) << 32) | ((uint64_t)(*(uint32_t *)(entry + 0x58)) & 0xFFFFFFFFULL)));
+      intValue7 = 0;
       ptrVal8 = (int32_t *)Game_GetTaskList3();
       if (0 < *ptrVal8) {
-        iVal11 = 8;
+        intValue11 = 8;
         do {
-          iVal9 = Game_GetTaskList3();
-          uVal3 = *(uint16_t *)(*(int32_t *)(iVal9 + iVal11) + 0x1c);
-          uVal10 = Game_GetEvent11();
-          cPtr4 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal3 + (uVal10 & 0xff) * 0x180];
-          iVal9 = Game_GetTaskList3(&local_1a0);
-          (*cPtr4)(*(uint32_t *)(iVal9 + iVal11));
-          iVal7 = iVal7 + 1;
-          iVal11 = iVal11 + 4;
+          taskList3 = Game_GetTaskList3();
+          uintValue3 = *(uint16_t *)(*(int32_t *)(taskList3 + intValue11) + 0x1c);
+          event11 = Game_GetEvent11();
+          charPtr4 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue3 + (event11 & 0xff) * 0x180];
+          taskList3 = Game_GetTaskList3(&localVar_1a0);
+          (*charPtr4)(*(uint32_t *)(taskList3 + intValue11));
+          intValue7 = intValue7 + 1;
+          intValue11 = intValue11 + 4;
           ptrVal8 = (int32_t *)Game_GetTaskList3();
-        } while (iVal7 < *ptrVal8);
-        return;
+        } while (intValue7 < *ptrVal8);
+        return 0;
       }
     }
   }
-  return;
+  return 0;
 }

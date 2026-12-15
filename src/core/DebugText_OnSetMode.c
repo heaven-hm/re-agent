@@ -18,10 +18,10 @@
 uint32_t DebugText_OnSetMode(void)
 {
   if ((globalData_00a5ea75 != '\0') && (globalData_00a5ea74 = 1, globalData_00a5ebd4 != 0)) {
-    Grid_Free(*globalData_00a5ebd0);
+    Grid_Free((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)));
     Sprite_Delete(globalData_00a5ebd4);
     globalData_00a5ebd4 = 0;
-    *globalData_00a5ebd0 = 0;
+    (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)) = 0;
   }
-  return;
+  return 0;
 }

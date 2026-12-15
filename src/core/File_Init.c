@@ -17,15 +17,15 @@
 
 uint32_t File_Init(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
   Alias_Clear();
   globalData_0094396c = 1;
-  uPtr2 = &globalData_009436b0;
-  for (iVal1 = 0xaf; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_009436b0;
+  for (intValue1 = 0xaf; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
   igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_00943a18))){(const void *)&(globalData_00943a18)}), 0, 0);
   LocalDevice_Register();
@@ -33,5 +33,5 @@ uint32_t File_Init(void)
   globalData_00943970 = &globalData_00943974;
   _globalData_00943978 = &globalData_00943970;
   _globalData_00943974 = 0;
-  return;
+  return 0;
 }

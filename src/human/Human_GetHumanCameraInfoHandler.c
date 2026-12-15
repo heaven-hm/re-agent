@@ -3,9 +3,9 @@
  *
  * Name      : Human_GetHumanCameraInfoHandler
  * Module    : human
- * Signature : uint32_t Human_GetHumanCameraInfoHandler(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Human_GetHumanCameraInfoHandler(int32_t human, uint32_t * info)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
- * Naming    : reference-placeholder-resolution (address-only)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,48 +15,48 @@
  */
 #include "human.h"
 
-uint32_t Human_GetHumanCameraInfoHandler(int32_t arg1, uint32_t *arg2)
+uint32_t Human_GetHumanCameraInfoHandler(int32_t human, uint32_t * info)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
-  iVal1 = *(int32_t *)(arg1 + 0x4ec);
-  HumanView_GetEye(arg2,iVal1);
-  HumanView_GetMatrix(arg2 + 6,*(uint32_t *)(arg1 + 0x4ec));
-  arg2[0x10] = *(uint32_t *)(uintptr_t)(int64_t)((iVal1 + 0x1e4));
-  uPtr3 = (uint32_t *)(arg1 + 0x78);
-  uPtr4 = arg2 + 0x11;
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  intValue1 = *(int32_t *)(human + 0x4ec);
+  HumanView_GetEye(info,intValue1);
+  HumanView_GetMatrix(info + 6,*(uint32_t *)(human + 0x4ec));
+  info[0x10] = *(uint32_t *)(uintptr_t)(int64_t)((intValue1 + 0x1e4));
+  uintPtr3 = (uint32_t *)(human + 0x78);
+  uintPtr4 = info + 0x11;
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  arg2[0x1b] = *(uint32_t *)(uintptr_t)(int64_t)((iVal1 + 0x1e8));
-  arg2[0x1c] = *(uint32_t *)(arg1 + 0x4f0);
-  if (*(char *)(iVal1 + 0x13a) != '\0') {
-    uPtr3 = (uint32_t *)(iVal1 + 0x140);
-    uPtr4 = arg2;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr4 = *uPtr3;
-      uPtr3 = uPtr3 + 1;
-      uPtr4 = uPtr4 + 1;
+  info[0x1b] = *(uint32_t *)(uintptr_t)(int64_t)((intValue1 + 0x1e8));
+  info[0x1c] = *(uint32_t *)(human + 0x4f0);
+  if (*(char *)(intValue1 + 0x13a) != '\0') {
+    uintPtr3 = (uint32_t *)(intValue1 + 0x140);
+    uintPtr4 = info;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr4 = *uintPtr3;
+      uintPtr3 = uintPtr3 + 1;
+      uintPtr4 = uintPtr4 + 1;
     }
-    uPtr3 = (uint32_t *)(iVal1 + 0x158);
-    uPtr4 = arg2 + 6;
-    for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr4 = *uPtr3;
-      uPtr3 = uPtr3 + 1;
-      uPtr4 = uPtr4 + 1;
+    uintPtr3 = (uint32_t *)(intValue1 + 0x158);
+    uintPtr4 = info + 6;
+    for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr4 = *uintPtr3;
+      uintPtr3 = uintPtr3 + 1;
+      uintPtr4 = uintPtr4 + 1;
     }
-    arg2[0x1c] = 4;
+    info[0x1c] = 4;
   }
-  if ((*(float *)(arg1 + 0x1fc) != 0.0) && (*(float *)(arg1 + 0x15c) == 0.0)) {
-    *(uint8_t *)(arg1 + 0x4f4) = *(uint8_t *)(arg1 + 0x4f4) ^ 1;
+  if ((*(float *)(human + 0x1fc) != 0.0) && (*(float *)(human + 0x15c) == 0.0)) {
+    *(uint8_t *)(human + 0x4f4) = *(uint8_t *)(human + 0x4f4) ^ 1;
   }
-  if (*(char *)(arg1 + 0x4f4) != '\0') {
-    arg2[0x1c] = 2;
+  if (*(char *)(human + 0x4f4) != '\0') {
+    info[0x1c] = 2;
   }
-  return;
+  return 0;
 }

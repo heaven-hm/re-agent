@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPushF
  * Module    : qtask
- * Signature : uint32_t Qvm_OpPushF(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpPushF(int32_t * virtualMachine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpPushF(int32_t *arg1)
+uint32_t Qvm_OpPushF(int32_t * virtualMachine)
 {
-  Qvm_PushFloat(arg1,*(uint32_t *)(*arg1 + 1 + arg1[5]));
-  arg1[5] = arg1[5] + 5;
-  return;
+  Qvm_PushFloat(virtualMachine,*((uint32_t *)igi_ptr((uintptr_t)((*virtualMachine + 1 + virtualMachine[5])))));
+  virtualMachine[5] = virtualMachine[5] + 5;
+  return 0;
 }

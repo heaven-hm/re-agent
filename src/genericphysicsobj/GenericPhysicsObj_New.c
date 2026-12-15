@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_New
  * Module    : genericphysicsobj
- * Signature : int32_t GenericPhysicsObj_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, char *arg4, uint32_t *arg5)
+ * Signature : int32_t GenericPhysicsObj_New(uint32_t parent, uint32_t * position, uint32_t * matrix, char * name, uint32_t * velocity)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "genericphysicsobj.h"
 
-int32_t GenericPhysicsObj_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, char *arg4, uint32_t *arg5)
+int32_t GenericPhysicsObj_New(uint32_t parent, uint32_t * position, uint32_t * matrix, char * name, uint32_t * velocity)
 {
-  char cVal1;
+  char mode;
   uint16_t extraOutVar;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint32_t changedEvent;
+  uint32_t uintValue5;
   uint16_t extraOutVar00;
-  char * cPtr6;
-  uint32_t * uPtr7;
-  char * cPtr8;
+  char * charPtr6;
+  uint32_t * uintPtr7;
+  char * charPtr8;
 
-  cVal1 = Mem_GetMode();
-  if (cVal1 == '\0') {
+  mode = Mem_GetMode();
+  if (mode == '\0') {
     Mem_SetDefaultMode();
-    iVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),0);
+    intValue2 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),0);
     Mem_ClearMode();
   }
   else {
-    iVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),0);
+    intValue2 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),0);
   }
-  uPtr7 = (uint32_t *)(iVal2 + 0x168);
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr7 = *arg2;
-    arg2 = arg2 + 1;
-    uPtr7 = uPtr7 + 1;
+  uintPtr7 = (uint32_t *)(intValue2 + 0x168);
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr7 = *position;
+    position = position + 1;
+    uintPtr7 = uintPtr7 + 1;
   }
-  uPtr7 = (uint32_t *)(iVal2 + 0x18c);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr7 = *arg3;
-    arg3 = arg3 + 1;
-    uPtr7 = uPtr7 + 1;
+  uintPtr7 = (uint32_t *)(intValue2 + 0x18c);
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr7 = *matrix;
+    matrix = matrix + 1;
+    uintPtr7 = uintPtr7 + 1;
   }
-  *(uint32_t *)(iVal2 + 0x180) = *arg5;
-  *(uint32_t *)(iVal2 + 0x184) = arg5[1];
-  *(uint32_t *)(iVal2 + 0x188) = arg5[2];
-  uVal4 = 0xffffffff;
+  *(uint32_t *)(intValue2 + 0x180) = *velocity;
+  *(uint32_t *)(intValue2 + 0x184) = velocity[1];
+  *(uint32_t *)(intValue2 + 0x188) = velocity[2];
+  changedEvent = 0xffffffff;
   do {
-    cPtr6 = arg4;
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cPtr6 = arg4 + 1;
-    cVal1 = *arg4;
-    arg4 = cPtr6;
-  } while (cVal1 != '\0');
-  uVal4 = ~uVal4;
-  cPtr6 = cPtr6 + -uVal4;
-  cPtr8 = (char *)(iVal2 + 0x154);
-  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
-    cPtr6 = cPtr6 + 4;
-    cPtr8 = cPtr8 + 4;
+    charPtr6 = name;
+    if (changedEvent == 0) break;
+    changedEvent = changedEvent - 1;
+    charPtr6 = name + 1;
+    mode = *name;
+    name = charPtr6;
+  } while (mode != '\0');
+  changedEvent = ~changedEvent;
+  charPtr6 = charPtr6 + -changedEvent;
+  charPtr8 = (char *)(intValue2 + 0x154);
+  for (uintValue5 = changedEvent >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
+    charPtr6 = charPtr6 + 4;
+    charPtr8 = charPtr8 + 4;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *cPtr8 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-    cPtr8 = cPtr8 + 1;
+  for (changedEvent = changedEvent & 3; changedEvent != 0; changedEvent = changedEvent - 1) {
+    *charPtr8 = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+    charPtr8 = charPtr8 + 1;
   }
-  uVal4 = Param_GetChangedEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] !=
+  changedEvent = Param_GetChangedEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])(iVal2,0);
+    (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c)])(intValue2,0);
   }
-  return iVal2;
+  return intValue2;
 }

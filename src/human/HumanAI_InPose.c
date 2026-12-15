@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_InPose
  * Module    : human
- * Signature : bool HumanAI_InPose(int32_t arg1, int32_t arg2)
+ * Signature : bool HumanAI_InPose(int32_t aiState, int32_t pose)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-bool HumanAI_InPose(int32_t arg1, int32_t arg2)
+bool HumanAI_InPose(int32_t aiState, int32_t pose)
 {
-  int32_t iVal1;
+  int32_t state;
 
-  iVal1 = Human_GetState(*(uint32_t *)(arg1 + 0x14));
-  if (*(int32_t *)((&globalPointer_globalData_00541658)[*(int32_t *)(arg1 + 0x3d38)] + arg2 * 4) == -1) {
+  state = Human_GetState(*(uint32_t *)(aiState + 0x14));
+  if (*(int32_t *)((&globalPointer_globalData_00541658)[*(int32_t *)(aiState + 0x3d38)] + pose * 4) == -1) {
     return false;
   }
-  return iVal1 == *(int32_t *)((&globalPointer_globalData_00541658)[*(int32_t *)(arg1 + 0x3d38)] + arg2 * 4);
+  return state == *(int32_t *)((&globalPointer_globalData_00541658)[*(int32_t *)(aiState + 0x3d38)] + pose * 4);
 }

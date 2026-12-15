@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Update_00418970
  * Module    : menu
- * Signature : uint32_t MenuManager_Update_00418970(int32_t arg1)
+ * Signature : uint32_t MenuManager_Update_00418970(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog+disambiguated (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_Update_00418970(int32_t arg1)
+uint32_t MenuManager_Update_00418970(int32_t param1)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t drawEvent;
 
-  if ((*(int32_t *)(arg1 + 0x30) != 0) && (*(int32_t *)(arg1 + 0x28) != 9)) {
-    Scene_Select(arg1 + 0x266c,1);
-    if (*(int32_t *)(arg1 + 0x28) == 2) {
-      iVal1 = *(int32_t *)(arg1 + 0x27c8);
-      iVal2 = Screen_GetDrawEvent();
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])(iVal1);
+  if ((*(int32_t *)(param1 + 0x30) != 0) && (*(int32_t *)(param1 + 0x28) != 9)) {
+    Scene_Select(param1 + 0x266c,1);
+    if (*(int32_t *)(param1 + 0x28) == 2) {
+      intValue1 = *(int32_t *)(param1 + 0x27c8);
+      drawEvent = Screen_GetDrawEvent();
+      (*(CodePointer *)(&globalData_00a96ae0)[drawEvent * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])(intValue1);
     }
-    if (*(int32_t *)(arg1 + 0x34) != 0) {
-      iVal1 = *(int32_t *)(arg1 + 0x34);
-      *(uint32_t *)(arg1 + 0xd0) = *(uint32_t *)(arg1 + 0xcc);
-      iVal2 = Screen_GetDrawEvent();
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])(iVal1);
+    if (*(int32_t *)(param1 + 0x34) != 0) {
+      intValue1 = *(int32_t *)(param1 + 0x34);
+      *(uint32_t *)(param1 + 0xd0) = *(uint32_t *)(param1 + 0xcc);
+      drawEvent = Screen_GetDrawEvent();
+      (*(CodePointer *)(&globalData_00a96ae0)[drawEvent * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])(intValue1);
     }
-    if (*(int32_t *)(arg1 + 0x30) != 0) {
-      iVal1 = *(int32_t *)(arg1 + 0x28);
-      if (((iVal1 == 7) || (iVal1 == 8)) || (iVal1 == 0xf)) {
-        *(uint32_t *)(arg1 + 0xd0) = 0x10;
+    if (*(int32_t *)(param1 + 0x30) != 0) {
+      intValue1 = *(int32_t *)(param1 + 0x28);
+      if (((intValue1 == 7) || (intValue1 == 8)) || (intValue1 == 0xf)) {
+        *(uint32_t *)(param1 + 0xd0) = 0x10;
       }
       else {
-        *(uint32_t *)(arg1 + 0xd0) = *(uint32_t *)(arg1 + 0xcc);
+        *(uint32_t *)(param1 + 0xd0) = *(uint32_t *)(param1 + 0xcc);
       }
-      iVal1 = *(int32_t *)(arg1 + 0x30);
-      iVal2 = Screen_GetDrawEvent();
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])(iVal1);
+      intValue1 = *(int32_t *)(param1 + 0x30);
+      drawEvent = Screen_GetDrawEvent();
+      (*(CodePointer *)(&globalData_00a96ae0)[drawEvent * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])(intValue1);
     }
     Debug_Log();
   }
-  *(uint32_t *)(arg1 + 200) = *(uint32_t *)(arg1 + 0xc4);
-  *(uint32_t *)(arg1 + 0xc4) = *(uint32_t *)(arg1 + 0xcc);
-  return;
+  *(uint32_t *)(param1 + 200) = *(uint32_t *)(param1 + 0xc4);
+  *(uint32_t *)(param1 + 0xc4) = *(uint32_t *)(param1 + 0xcc);
+  return 0;
 }

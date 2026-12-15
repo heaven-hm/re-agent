@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_MakeMatrix
  * Module    : d3d
- * Signature : uint32_t Direct3D_MakeMatrix(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3)
+ * Signature : uint32_t Direct3D_MakeMatrix(uint32_t * out, uint32_t * rotation, uint32_t * position)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_MakeMatrix(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3)
+uint32_t Direct3D_MakeMatrix(uint32_t * out, uint32_t * rotation, uint32_t * position)
 {
-  *arg1 = *arg2;
-  arg1[1] = arg2[3];
-  arg1[2] = arg2[6];
-  arg1[3] = 0;
-  arg1[4] = arg2[1];
-  arg1[5] = arg2[4];
-  arg1[6] = arg2[7];
-  arg1[7] = 0;
-  arg1[8] = arg2[2];
-  arg1[9] = arg2[5];
-  arg1[10] = arg2[8];
-  arg1[0xb] = 0;
-  if (arg3 == (uint32_t *)0x0) {
-    arg1[0xc] = 0;
-    arg1[0xd] = 0;
-    arg1[0xe] = 0;
-    arg1[0xf] = 0x3f800000;
-    return;
+  *out = *rotation;
+  out[1] = rotation[3];
+  out[2] = rotation[6];
+  out[3] = 0;
+  out[4] = rotation[1];
+  out[5] = rotation[4];
+  out[6] = rotation[7];
+  out[7] = 0;
+  out[8] = rotation[2];
+  out[9] = rotation[5];
+  out[10] = rotation[8];
+  out[0xb] = 0;
+  if (position == (uint32_t *)0x0) {
+    out[0xc] = 0;
+    out[0xd] = 0;
+    out[0xe] = 0;
+    out[0xf] = 0x3f800000;
+    return 0;
   }
-  arg1[0xc] = *arg3;
-  arg1[0xd] = arg3[1];
-  arg1[0xe] = arg3[2];
-  arg1[0xf] = 0x3f800000;
-  return;
+  out[0xc] = *position;
+  out[0xd] = position[1];
+  out[0xe] = position[2];
+  out[0xf] = 0x3f800000;
+  return 0;
 }

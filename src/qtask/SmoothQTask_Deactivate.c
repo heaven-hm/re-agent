@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_Deactivate
  * Module    : qtask
- * Signature : uint32_t SmoothQTask_Deactivate(int32_t arg1)
+ * Signature : uint32_t SmoothQTask_Deactivate(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "qtask.h"
 
-uint32_t SmoothQTask_Deactivate(int32_t arg1)
+uint32_t SmoothQTask_Deactivate(int32_t task)
 {
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  Task_GetName(stackArr_c0,arg1);
-  *(uint8_t *)(arg1 + 0xf8) = 0;
-  Game_DataSymbolLoad(stackArr_80,string_s_vRealValue_0054ef8c,stackArr_c0);
-  Script_RemoveSymbol(stackArr_80);
-  Game_DataSymbolLoad(stackArr_80,string_s_vIdealValue_0054ef7c,stackArr_c0);
-  Script_RemoveSymbol(stackArr_80);
-  *(uint8_t *)(arg1 + 0xf8) = 0;
-  return;
+  Task_GetName(stackBytes_c0,task);
+  *((uint8_t *)igi_ptr((uintptr_t)((task + 0xf8)))) = 0;
+  Game_DataSymbolLoad(stackBytes_80,string_s_vRealValue_0054ef8c,stackBytes_c0);
+  Script_RemoveSymbol(stackBytes_80);
+  Game_DataSymbolLoad(stackBytes_80,string_s_vIdealValue_0054ef7c,stackBytes_c0);
+  Script_RemoveSymbol(stackBytes_80);
+  *((uint8_t *)igi_ptr((uintptr_t)((task + 0xf8)))) = 0;
+  return 0;
 }

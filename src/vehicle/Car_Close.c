@@ -21,5 +21,5 @@ uint32_t Car_Close(void)
 
   QTaskList_Free(globalData_0057bd28);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053bda8) & 0xFFFFULL))));
-  return;
+  return 0;
 }

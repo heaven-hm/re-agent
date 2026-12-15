@@ -3,9 +3,9 @@
  *
  * Name      : Iff_FindChunk
  * Module    : iff
- * Signature : uint32_t * Iff_FindChunk(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t * Iff_FindChunk(int32_t form, int32_t itemId)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,25 +15,25 @@
  */
 #include "iff.h"
 
-uint32_t * Iff_FindChunk(int32_t arg1, int32_t arg2)
+uint32_t * Iff_FindChunk(int32_t form, int32_t itemId)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
 
-  uPtr1 = *(uint32_t **)(arg1 + 8);
+  uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)((form + 8))));
   do {
-    if (uPtr1 == (uint32_t *)0x0) {
+    if (uintPtr1 == (uint32_t *)0x0) {
       return (uint32_t *)0x0;
     }
-    if (uPtr1[4] == 0x464f524d) {
-      uPtr2 = (uint32_t *)((uint32_t * (*)())Iff_FindChunk)(uPtr1,arg2);
-      if (uPtr2 != (uint32_t *)0x0) {
-        return uPtr2;
+    if (uintPtr1[4] == 0x464f524d) {
+      uintPtr2 = (uint32_t *)((uint32_t * (*)())Iff_FindChunk)(uintPtr1,itemId);
+      if (uintPtr2 != (uint32_t *)0x0) {
+        return uintPtr2;
       }
     }
-    else if (uPtr1[4] == arg2) {
-      return uPtr1;
+    else if (uintPtr1[4] == itemId) {
+      return uintPtr1;
     }
-    uPtr1 = (uint32_t *)*uPtr1;
+    uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
   } while( true );
 }

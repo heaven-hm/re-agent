@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Run
  * Module    : menu
- * Signature : uint32_t ComputerStartup_Run(int32_t arg1)
+ * Signature : uint32_t ComputerStartup_Run(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "menu.h"
 
-uint32_t ComputerStartup_Run(int32_t arg1)
+uint32_t ComputerStartup_Run(int32_t task)
 {
-  int32_t iVal1;
-  CodePointer * cPtr2;
-  float fVal3;
+  int32_t intValue1;
+  CodePointer * charPtr2;
+  float floatValue3;
 
-  if ((*(uint8_t *)(arg1 + 0x70) & 1) != 0) {
-    fVal3 = *(float *)(arg1 + 0x40) + 1.0;
-    iVal1 = *(int32_t *)(arg1 + 0x20);
-    *(float *)(arg1 + 0x40) = fVal3;
-    if (*(float *)(arg1 + 0x44 + iVal1 * 4) < fVal3) {
-      cPtr2 = *(CodePointer **)(arg1 + 0x74 + iVal1 * 4);
-      if (cPtr2 != (CodePointer *)0x0) {
-        (*cPtr2)(*(uint32_t *)(arg1 + 0x14),iVal1);
+  if ((*(uint8_t *)(task + 0x70) & 1) != 0) {
+    floatValue3 = *(float *)(task + 0x40) + 1.0;
+    intValue1 = *(int32_t *)(task + 0x20);
+    *(float *)(task + 0x40) = floatValue3;
+    if (*(float *)(task + 0x44 + intValue1 * 4) < floatValue3) {
+      charPtr2 = *(CodePointer **)(task + 0x74 + intValue1 * 4);
+      if (charPtr2 != (CodePointer *)0x0) {
+        (*charPtr2)(*(uint32_t *)(task + 0x14),intValue1);
       }
-      if (*(int32_t *)(arg1 + 0x20) < *(int32_t *)(arg1 + 0x24) + -1) {
-        *(uint32_t *)(arg1 + 0x40) = 0;
-        *(int32_t *)(arg1 + 0x20) = *(int32_t *)(arg1 + 0x20) + 1;
-        return;
+      if (*(int32_t *)(task + 0x20) < *(int32_t *)(task + 0x24) + -1) {
+        *(uint32_t *)(task + 0x40) = 0;
+        *(int32_t *)(task + 0x20) = *(int32_t *)(task + 0x20) + 1;
+        return 0;
       }
-      *(uint32_t *)(arg1 + 0x70) = *(uint32_t *)(arg1 + 0x70) & 0xfffffffe | 2;
+      *(uint32_t *)(task + 0x70) = *(uint32_t *)(task + 0x70) & 0xfffffffe | 2;
     }
   }
-  return;
+  return 0;
 }

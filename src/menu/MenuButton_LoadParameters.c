@@ -3,7 +3,7 @@
  *
  * Name      : MenuButton_LoadParameters
  * Module    : menu
- * Signature : uint32_t MenuButton_LoadParameters(double arg1)
+ * Signature : uint32_t MenuButton_LoadParameters(double param1)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "menu.h"
 
-uint32_t MenuButton_LoadParameters(double arg1)
+uint32_t MenuButton_LoadParameters(double param1)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint16_t uVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint16_t type;
+  int32_t fade;
+  int32_t mode;
 
-  iVal2 = (int32_t)arg1;
-  iVal4 = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)));
-  arg1 = (float)(iVal4 + -8) * 0.125;
-  if (arg1 <= 0.0) {
-    arg1 = 0.0;
+  intValue2 = (int32_t)param1;
+  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x44)));
+  param1 = (float)(fade + -8) * 0.125;
+  if (param1 <= 0.0) {
+    param1 = 0.0;
   }
-  uVal3 = MenuWindow_GetType();
-  iVal4 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal3 + iVal4 * 0x180])(iVal2);
-  if (*(int32_t *)(iVal2 + 0x94) != 0) {
-    iVal4 = Display_GetMode();
-    iVal4 = *(int32_t *)(iVal4 + 4);
-    iVal1 = *(int32_t *)(iVal2 + 0x20);
-    iVal5 = Display_GetMode();
-    QVertex_DrawFrame(*(uint32_t *)(iVal2 + 0x94),(float)((iVal4 >> 1) + -0x140 + iVal1),
-                      (float)((*(int32_t *)(iVal5 + 8) >> 1) + -0xf0 + *(int32_t *)(iVal2 + 0x24)),
-                      0x43000000,0x43000000,0x43000000,arg1,0x3f800000,0,0x80000,0);
+  type = MenuWindow_GetType();
+  fade = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue2);
+  if (*(int32_t *)(intValue2 + 0x94) != 0) {
+    fade = Display_GetMode();
+    fade = *(int32_t *)(fade + 4);
+    intValue1 = *(int32_t *)(intValue2 + 0x20);
+    mode = Display_GetMode();
+    QVertex_DrawFrame(*(uint32_t *)(intValue2 + 0x94),(float)((fade >> 1) + -0x140 + intValue1),
+                      (float)((*(int32_t *)(mode + 8) >> 1) + -0xf0 + *(int32_t *)(intValue2 + 0x24)),
+                      0x43000000,0x43000000,0x43000000,param1,0x3f800000,0,0x80000,0);
   }
-  return;
+  return 0;
 }

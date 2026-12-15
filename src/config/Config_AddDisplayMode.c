@@ -3,7 +3,7 @@
  *
  * Name      : Config_AddDisplayMode
  * Module    : config
- * Signature : uint32_t Config_AddDisplayMode(int32_t arg1)
+ * Signature : uint32_t Config_AddDisplayMode(int32_t mode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "config.h"
 
-uint32_t Config_AddDisplayMode(int32_t arg1)
+uint32_t Config_AddDisplayMode(int32_t mode)
 {
-  uint32_t * uPtr1;
-  uint8_t bVal2;
-  uint8_t * bPtr3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint8_t * bPtr6;
-  int32_t iVal7;
-  bool bVal8;
+  uint32_t * uintPtr1;
+  uint8_t byteValue2;
+  uint8_t * bytePtr3;
+  int32_t intValue4;
+  int32_t intValue5;
+  uint8_t * bytePtr6;
+  int32_t intValue7;
+  bool byteValue8;
 
-  if ((((arg1 != -0x1c) && (0x27f < *(int32_t *)(arg1 + 4))) && (0x1df < *(int32_t *)(arg1 + 8)))
-     && (iVal5 = 0, 0 < globalData_00567c90)) {
-    iVal7 = 0;
+  if ((((mode != -0x1c) && (0x27f < *((int32_t *)igi_ptr((uintptr_t)((mode + 4)))))) && (0x1df < *((int32_t *)igi_ptr((uintptr_t)((mode + 8))))))
+     && (intValue5 = 0, 0 < globalData_00567c90)) {
+    intValue7 = 0;
     do {
-      bPtr6 = &globalData_00567c98 + iVal7;
-      bPtr3 = (uint8_t *)(arg1 + 0x1c);
+      bytePtr6 = &globalData_00567c98 + intValue7;
+      bytePtr3 = ((uint8_t *)igi_ptr((uintptr_t)((mode + 0x1c))));
       do {
-        bVal2 = *bPtr3;
-        bVal8 = bVal2 < *bPtr6;
-        if (bVal2 != *bPtr6) {
+        byteValue2 = *bytePtr3;
+        byteValue8 = byteValue2 < *bytePtr6;
+        if (byteValue2 != *bytePtr6) {
 label_004043f7:
-          iVal4 = (1 - (uint32_t)bVal8) - (uint32_t)(bVal8 != 0);
+          intValue4 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
           goto label_004043fc;
         }
-        if (bVal2 == 0) break;
-        bVal2 = bPtr3[1];
-        bVal8 = bVal2 < bPtr6[1];
-        if (bVal2 != bPtr6[1]) goto label_004043f7;
-        bPtr3 = bPtr3 + 2;
-        bPtr6 = bPtr6 + 2;
-      } while (bVal2 != 0);
-      iVal4 = 0;
+        if (byteValue2 == 0) break;
+        byteValue2 = bytePtr3[1];
+        byteValue8 = byteValue2 < bytePtr6[1];
+        if (byteValue2 != bytePtr6[1]) goto label_004043f7;
+        bytePtr3 = bytePtr3 + 2;
+        bytePtr6 = bytePtr6 + 2;
+      } while (byteValue2 != 0);
+      intValue4 = 0;
 label_004043fc:
-      if (iVal4 == 0) {
-        uPtr1 = (uint32_t *)(&globalData_00567d98 + *(int32_t *)((int32_t)&globalData_00568098 + iVal7) * 0xc + iVal7);
-        *uPtr1 = *(uint32_t *)(arg1 + 4);
-        uPtr1[1] = *(uint32_t *)(arg1 + 8);
-        uPtr1[2] = *(uint32_t *)(arg1 + 0x10);
-        *(int32_t *)((int32_t)&globalData_00568098 + iVal7) = *(int32_t *)((int32_t)&globalData_00568098 + iVal7) + 1;
+      if (intValue4 == 0) {
+        uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((&globalData_00567d98 + *(int32_t *)((int32_t)&globalData_00568098 + intValue7) * 0xc + intValue7))));
+        *uintPtr1 = *((uint32_t *)igi_ptr((uintptr_t)((mode + 4))));
+        uintPtr1[1] = *((uint32_t *)igi_ptr((uintptr_t)((mode + 8))));
+        uintPtr1[2] = *((uint32_t *)igi_ptr((uintptr_t)((mode + 0x10))));
+        *(int32_t *)((int32_t)&globalData_00568098 + intValue7) = *(int32_t *)((int32_t)&globalData_00568098 + intValue7) + 1;
       }
-      iVal5 = iVal5 + 1;
-      iVal7 = iVal7 + 0x404;
-    } while (iVal5 < globalData_00567c90);
+      intValue5 = intValue5 + 1;
+      intValue7 = intValue7 + 0x404;
+    } while (intValue5 < globalData_00567c90);
   }
-  return;
+  return 0;
 }

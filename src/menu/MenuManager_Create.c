@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Create
  * Module    : menu
- * Signature : uint32_t MenuManager_Create(int32_t arg1)
+ * Signature : uint32_t MenuManager_Create(int32_t minimap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_Create(int32_t arg1)
+uint32_t MenuManager_Create(int32_t minimap)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  float stackF_10;
-  float stackF_c;
+  uint32_t keys;
+  int32_t mode;
+  uint32_t stackUint_18;
+  uint32_t stackUint_14;
+  float stackFloat_10;
+  float stackFloat_c;
 
-  Script_RegisterFunction(string_MenuManager_RequestScreen_005399ac,MenuManager_RequestScreen,arg1,2);
-  Script_RegisterFunction(string_MenuManager_LeaveMenus_00539994,MenuManager_LeaveMenus,arg1,2);
-  Script_RegisterFunction(string_MenuManager_SetLanguage_0053997c,MenuManager_SetLanguage,arg1,1);
-  Script_RegisterFunction(string_MenuManager_PushScreen_00539964,MenuManager_PushScreen,arg1,1);
-  Script_RegisterFunction(string_MenuManager_PopScreen_0053994c,MenuManager_PopScreen,arg1,1);
-  Script_RegisterFunction(string_MenuManager_ForceUpdateWindow_0053992c,MenuManager_ForceUpdateWindow,arg1,
+  Script_RegisterFunction(string_MenuManager_RequestScreen_005399ac,MenuManager_RequestScreen,minimap,2);
+  Script_RegisterFunction(string_MenuManager_LeaveMenus_00539994,MenuManager_LeaveMenus,minimap,2);
+  Script_RegisterFunction(string_MenuManager_SetLanguage_0053997c,MenuManager_SetLanguage,minimap,1);
+  Script_RegisterFunction(string_MenuManager_PushScreen_00539964,MenuManager_PushScreen,minimap,1);
+  Script_RegisterFunction(string_MenuManager_PopScreen_0053994c,MenuManager_PopScreen,minimap,1);
+  Script_RegisterFunction(string_MenuManager_ForceUpdateWindow_0053992c,MenuManager_ForceUpdateWindow,minimap,
                      1);
   Script_RegisterFunction(string_MenuManager_ActivatePopupScreen_0053990c,MenuManager_ActivatePopupScreen,
-                     arg1,1);
+                     minimap,1);
   Script_RegisterFunction(string_MenuManager_DeactivatePopuScreen_005398e8,MenuManager_DeactivatePopuScreen,
-                     arg1,0);
-  Script_RegisterFunction(string_MenuManager_SetEnabled_005398d0,MenuManager_SetEnabled,arg1,1);
+                     minimap,0);
+  Script_RegisterFunction(string_MenuManager_SetEnabled_005398d0,MenuManager_SetEnabled,minimap,1);
   Script_RegisterConstant(string_MENUMANAGER_QUIT_005398bc,10);
   Script_RegisterConstant(string_MENUMANAGER_QUITTOMAINMENU_005398a0,0xb);
   Script_RegisterConstant(string_MENUMANAGER_STARTGAME_00539888,0xd);
   Script_RegisterConstant(string_MENUMANAGER_IDLE_00539874,9);
   Script_RegisterConstant(string_MENUMANAGER_RESTARTLEVEL_00539858,0xc);
-  *(uint8_t *)(arg1 + 0x26be) = 0;
+  *(uint8_t *)(minimap + 0x26be) = 0;
   if (globalData_00c28c61 != '\0') {
-    uVal1 = 0;
+    keys = 0;
     if (globalData_00c28f80 != '\0') {
-      uVal1 = 3;
+      keys = 3;
     }
-    uVal1 = Profile_GetKeys(uVal1,0x3d4ccccd,0x3b5a740e,0x3b5a740e,0x3e800000,0x3b5a740e,0x3b5a740e,
+    keys = Profile_GetKeys(keys,0x3d4ccccd,0x3b5a740e,0x3b5a740e,0x3e800000,0x3b5a740e,0x3b5a740e,
                             0x3d4ccccd,0x3b5a740e,0x3b5a740e,0x3e800000,0x3b5a740e,0x3b5a740e);
-    uVal1 = Profile_GetKeyCount(uVal1);
-    InputPort_Setup(0,uVal1);
+    keys = Profile_GetKeyCount(keys);
+    InputPort_Setup(0,keys);
     globalData_00bc20a0 = 1;
   }
   Keys_Install();
-  *(uint8_t *)(arg1 + 0x26be) = 1;
-  stackU_18 = 0;
-  stackU_14 = 0;
-  iVal2 = Display_GetMode();
-  stackF_10 = (float)*(int32_t *)(iVal2 + 4);
-  iVal2 = Display_GetMode();
-  stackF_c = (float)*(int32_t *)(iVal2 + 8);
-  Scene_Init(arg1 + 0x266c,1);
-  Scene_SetRect(arg1 + 0x266c,&stackU_18);
-  *(uint32_t *)(arg1 + 0x20) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x24) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x30) = 0;
-  *(uint32_t *)(arg1 + 0x34) = 0;
-  *(uint8_t *)(arg1 + 0x26bc) = 0;
-  *(uint8_t *)(arg1 + 0x26bd) = 0;
-  *(uint8_t *)(arg1 + 0x27cc) = 0;
-  *(uint8_t *)(arg1 + 0xd4) = 0;
-  *(uint32_t *)(arg1 + 0x1d4) = 0;
-  *(uint32_t *)(arg1 + 0x1d8) = 0;
-  *(uint32_t *)(arg1 + 0x25c) = 0;
-  *(uint16_t *)(arg1 + 0x2664) = 0;
-  *(uint32_t *)(arg1 + 0x260) = 0;
-  *(uint16_t *)(arg1 + 0x2666) = 0;
-  *(uint8_t *)(arg1 + 0x26bf) = 0;
-  *(uint32_t *)(arg1 + 0x38) = 0;
-  *(uint16_t *)(arg1 + 0x2668) = 0;
-  uVal1 = Cursor_New(arg1);
-  *(uint32_t *)(arg1 + 0x27c8) = uVal1;
-  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x27e0)) = 0;
-  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x27e8)) = 0;
-  return;
+  *(uint8_t *)(minimap + 0x26be) = 1;
+  stackUint_18 = 0;
+  stackUint_14 = 0;
+  mode = Display_GetMode();
+  stackFloat_10 = (float)*(int32_t *)(mode + 4);
+  mode = Display_GetMode();
+  stackFloat_c = (float)*(int32_t *)(mode + 8);
+  Scene_Init(minimap + 0x266c,1);
+  Scene_SetRect(minimap + 0x266c,&stackUint_18);
+  *(uint32_t *)(minimap + 0x20) = 0xffffffff;
+  *(uint32_t *)(minimap + 0x24) = 0xffffffff;
+  *(uint32_t *)(minimap + 0x30) = 0;
+  *(uint32_t *)(minimap + 0x34) = 0;
+  *(uint8_t *)(minimap + 0x26bc) = 0;
+  *(uint8_t *)(minimap + 0x26bd) = 0;
+  *(uint8_t *)(minimap + 0x27cc) = 0;
+  *(uint8_t *)(minimap + 0xd4) = 0;
+  *(uint32_t *)(minimap + 0x1d4) = 0;
+  *(uint32_t *)(minimap + 0x1d8) = 0;
+  *(uint32_t *)(minimap + 0x25c) = 0;
+  *(uint16_t *)(minimap + 0x2664) = 0;
+  *(uint32_t *)(minimap + 0x260) = 0;
+  *(uint16_t *)(minimap + 0x2666) = 0;
+  *(uint8_t *)(minimap + 0x26bf) = 0;
+  *(uint32_t *)(minimap + 0x38) = 0;
+  *(uint16_t *)(minimap + 0x2668) = 0;
+  keys = Cursor_New(minimap);
+  *(uint32_t *)(minimap + 0x27c8) = keys;
+  *(uint32_t *)(uintptr_t)(int64_t)((minimap + 0x27e0)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((minimap + 0x27e8)) = 0;
+  return 0;
 }

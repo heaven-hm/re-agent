@@ -3,7 +3,7 @@
  *
  * Name      : Config_DeletePlayerProfile
  * Module    : config
- * Signature : uint32_t Config_DeletePlayerProfile(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Config_DeletePlayerProfile(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "config.h"
 
-uint32_t Config_DeletePlayerProfile(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Config_DeletePlayerProfile(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  uint8_t ** uPtrPtr5;
-  uint32_t * uPtr6;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t argInt;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  uint8_t ** uintPtrPtr5;
+  uint32_t * uintPtr6;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal1 = Script_GetArgInt(arg3,0);
-  if (globalData_00bc2380 <= iVal1) {
-    stackPtrArr_18[0] = (uint8_t *)0x0;
-    stackPtrArr_18[2] = (uint8_t *)0x0;
-    stackPtrArr_18[3] = (uint8_t *)0x0;
-    stackPtrArr_18[4] = &globalData_00567c74;
-    uPtrPtr5 = stackPtrArr_18;
-    for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-      *arg1 = *uPtrPtr5;
-      uPtrPtr5 = uPtrPtr5 + 1;
-      arg1 = arg1 + 1;
+  argInt = Script_GetArgInt(args,0);
+  if (globalData_00bc2380 <= argInt) {
+    stackPtrArray_18[0] = (uint8_t *)0x0;
+    stackPtrArray_18[2] = (uint8_t *)0x0;
+    stackPtrArray_18[3] = (uint8_t *)0x0;
+    stackPtrArray_18[4] = &globalData_00567c74;
+    uintPtrPtr5 = stackPtrArray_18;
+    for (argInt = 6; argInt != 0; argInt = argInt + -1) {
+      *out = *uintPtrPtr5;
+      uintPtrPtr5 = uintPtrPtr5 + 1;
+      out = out + 1;
     }
-    return;
+    return 0;
   }
-  if (iVal1 <= globalData_00bc2384) {
+  if (argInt <= globalData_00bc2384) {
     globalData_00bc2384 = globalData_00bc2384 + -1;
   }
-  iVal1 = iVal1 + 1;
-  if (iVal1 < globalData_00bc2380) {
-    uPtr3 = (uint32_t *)(&globalData_00bc2388 + iVal1 * 0x564);
+  argInt = argInt + 1;
+  if (argInt < globalData_00bc2380) {
+    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc2388 + argInt * 0x564))));
     do {
-      iVal1 = iVal1 + 1;
-      uPtr4 = uPtr3;
-      uPtr6 = uPtr3 + -0x159;
-      for (iVal2 = 0x159; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *uPtr6 = *uPtr4;
-        uPtr4 = uPtr4 + 1;
-        uPtr6 = uPtr6 + 1;
+      argInt = argInt + 1;
+      uintPtr4 = uintPtr3;
+      uintPtr6 = uintPtr3 + -0x159;
+      for (intValue2 = 0x159; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *uintPtr6 = *uintPtr4;
+        uintPtr4 = uintPtr4 + 1;
+        uintPtr6 = uintPtr6 + 1;
       }
-      uPtr3 = uPtr3 + 0x159;
-    } while (iVal1 < globalData_00bc2380);
+      uintPtr3 = uintPtr3 + 0x159;
+    } while (argInt < globalData_00bc2380);
   }
   globalData_00bc2380 = globalData_00bc2380 + -1;
-  stackPtrArr_18[0] = (uint8_t *)0x1;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr5 = stackPtrArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr5;
-    uPtrPtr5 = uPtrPtr5 + 1;
-    arg1 = arg1 + 1;
+  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr5 = stackPtrArray_18;
+  for (argInt = 6; argInt != 0; argInt = argInt + -1) {
+    *out = *uintPtrPtr5;
+    uintPtrPtr5 = uintPtrPtr5 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

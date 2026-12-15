@@ -3,9 +3,9 @@
  *
  * Name      : Sound_FreeResourceEntry
  * Module    : sound
- * Signature : uint32_t Sound_FreeResourceEntry(uint32_t *arg1)
+ * Signature : uint32_t Sound_FreeResourceEntry(uint32_t * entry)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,27 +15,27 @@
  */
 #include "sound.h"
 
-uint32_t Sound_FreeResourceEntry(uint32_t *arg1)
+uint32_t Sound_FreeResourceEntry(uint32_t * entry)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint8_t stackArr_400 [1024];
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t hName;
+  uint8_t stackBytes_400 [1024];
 
-  iVal1 = globalData_00a5e5f4;
-  Display_SoundInvalidFilename(stackArr_400,*arg1);
-  iVal3 = Sound_HashName(stackArr_400);
-  while (iVal2 = iVal1, iVal2 != 0) {
-    iVal1 = *(int32_t *)(iVal2 + 4);
-    if (*(int32_t *)(iVal2 + 0x10) == iVal3) {
-      if (*(int32_t *)(iVal2 + 0x1c) != 0) {
-        Voice_Stop(*(int32_t *)(iVal2 + 0x1c));
-        Voice_Free(*(uint32_t *)(iVal2 + 0x1c));
+  intValue1 = globalData_00a5e5f4;
+  Sound_GetName(stackBytes_400,*entry);
+  hName = Sound_HashName(stackBytes_400);
+  while (intValue2 = intValue1, intValue2 != 0) {
+    intValue1 = *(int32_t *)(intValue2 + 4);
+    if (*(int32_t *)(intValue2 + 0x10) == hName) {
+      if (*(int32_t *)(intValue2 + 0x1c) != 0) {
+        Voice_Stop(*(int32_t *)(intValue2 + 0x1c));
+        Voice_Free(*(uint32_t *)(intValue2 + 0x1c));
       }
-      SoundInst_Unlink(iVal2,&globalData_00a5e5f4);
-      SoundInst_Push(iVal2,&globalData_00a5e5ec);
+      SoundInst_Unlink(intValue2,&globalData_00a5e5f4);
+      SoundInst_Push(intValue2,&globalData_00a5e5ec);
     }
   }
-  Sound_Unload(*arg1);
-  return;
+  Sound_Unload(*entry);
+  return 0;
 }

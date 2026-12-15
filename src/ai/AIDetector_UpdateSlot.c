@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_UpdateSlot
  * Module    : ai
- * Signature : uint32_t AIDetector_UpdateSlot(int32_t arg1, int32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+ * Signature : uint32_t AIDetector_UpdateSlot(int32_t data, int32_t text, uint32_t position, uint32_t view, uint32_t self)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "ai.h"
 
-uint32_t AIDetector_UpdateSlot(int32_t arg1, int32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+uint32_t AIDetector_UpdateSlot(int32_t data, int32_t text, uint32_t position, uint32_t view, uint32_t self)
 {
-  char cVal1;
-  uint8_t uVal2;
-  long double fVal3;
+  char charValue1;
+  uint8_t visible;
+  long double floatValue3;
 
-  if (*(int32_t *)(arg2 + 0x10) == 0) {
-    cVal1 = AIView_Contains(arg4,arg3);
-    if (cVal1 == '\0') {
-      *(uint8_t *)(arg2 + 0x28) = 0;
-      *(uint8_t *)(arg2 + 0x29) = 0;
+  if (*(int32_t *)(text + 0x10) == 0) {
+    charValue1 = AIView_Contains(view,position);
+    if (charValue1 == '\0') {
+      *(uint8_t *)(text + 0x28) = 0;
+      *(uint8_t *)(text + 0x29) = 0;
     }
     else {
-      *(uint8_t *)(arg2 + 0x28) = 1;
+      *(uint8_t *)(text + 0x28) = 1;
     }
-    *(int32_t *)(arg2 + 0x10) = *(int32_t *)(arg1 + 4) + 1;
+    *(int32_t *)(text + 0x10) = *(int32_t *)(data + 4) + 1;
   }
-  if (*(char *)(arg2 + 0x28) != '\0') {
-    if (*(int32_t *)(arg2 + 0x14) == 0) {
-      uVal2 = AIDetection_IsVisible(arg5,arg4,**(uint32_t **)(arg2 + 8),arg3);
-      *(uint8_t *)(arg2 + 0x29) = uVal2;
-      *(int32_t *)(arg2 + 0x14) = *(int32_t *)(arg1 + 8) + 1;
+  if (*(char *)(text + 0x28) != '\0') {
+    if (*(int32_t *)(text + 0x14) == 0) {
+      visible = AIDetection_IsVisible(self,view,**(uint32_t **)(text + 8),position);
+      *(uint8_t *)(text + 0x29) = visible;
+      *(int32_t *)(text + 0x14) = *(int32_t *)(data + 8) + 1;
     }
-    *(int32_t *)(arg2 + 0x14) = *(int32_t *)(arg2 + 0x14) + -1;
+    *(int32_t *)(text + 0x14) = *(int32_t *)(text + 0x14) + -1;
   }
-  *(int32_t *)(arg2 + 0x10) = *(int32_t *)(arg2 + 0x10) + -1;
-  fVal3 = (long double)Vec3d_Distance(arg4,arg3);
-  *(double *)(arg2 + 0x20) = (double)fVal3;
-  return;
+  *(int32_t *)(text + 0x10) = *(int32_t *)(text + 0x10) + -1;
+  floatValue3 = (long double)Vec3d_Distance(view,position);
+  *(double *)(text + 0x20) = (double)floatValue3;
+  return 0;
 }

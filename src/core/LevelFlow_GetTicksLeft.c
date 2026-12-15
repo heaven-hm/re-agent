@@ -17,10 +17,10 @@
 
 uint32_t LevelFlow_GetTicksLeft(void)
 {
-  uint32_t uVal1;
-  int32_t local_8;
+  uint32_t uintValue1;
+  int32_t localVar_8;
 
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(globalData_00bc2360 + 0x74) * -30.0);
-  uVal1 = -local_8 - *(int32_t *)(globalData_00bc2360 + 0x68);
-  return uVal1 & ((int32_t)uVal1 < 1) - 1;
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(globalData_00bc2360 + 0x74) * -30.0);
+  uintValue1 = -localVar_8 - *(int32_t *)(globalData_00bc2360 + 0x68);
+  return uintValue1 & ((int32_t)uintValue1 < 1) - 1;
 }

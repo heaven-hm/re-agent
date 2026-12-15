@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Activate
  * Module    : generator
- * Signature : uint32_t Generator_Activate(int32_t arg1)
+ * Signature : uint32_t Generator_Activate(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "generator.h"
 
-uint32_t Generator_Activate(int32_t arg1)
+uint32_t Generator_Activate(int32_t group)
 {
-  uint16_t uVal1;
-  int32_t iVal2;
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint16_t type;
+  int32_t activateEvent;
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0x23d) == '\0') {
-    *(uint8_t *)(arg1 + 0x23d) = 1;
-    uVal1 = ExplodeObject_GetType();
-    iVal2 = Level_GetActivateEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + iVal2 * 0x180])(arg1);
-    Task_GetName(stackArr_c0,arg1);
-    Game_DataSymbolLoad(stackArr_80,string_s_isOn_0053b68c,stackArr_c0);
-    Script_RegisterBool8(stackArr_80,arg1 + 0x23c);
-    Game_DataSymbolLoad(stackArr_80,string_s_nBackupTimer_0053c30c,stackArr_c0);
-    Script_RegisterInt(stackArr_80,arg1 + 0x2b8);
+  if (*(char *)(group + 0x23d) == '\0') {
+    *(uint8_t *)(group + 0x23d) = 1;
+    type = ExplodeObject_GetType();
+    activateEvent = Level_GetActivateEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + activateEvent * 0x180])(group);
+    Task_GetName(stackBytes_c0,group);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
+    Script_RegisterBool8(stackBytes_80,group + 0x23c);
+    Game_DataSymbolLoad(stackBytes_80,string_s_nBackupTimer_0053c30c,stackBytes_c0);
+    Script_RegisterInt(stackBytes_80,group + 0x2b8);
   }
-  return;
+  return 0;
 }

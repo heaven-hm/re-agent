@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Changed
  * Module    : fx
- * Signature : uint32_t CubeModifier_Changed(int32_t arg1)
+ * Signature : uint32_t CubeModifier_Changed(int32_t cameraMode)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "fx.h"
 
-uint32_t CubeModifier_Changed(int32_t arg1)
+uint32_t CubeModifier_Changed(int32_t cameraMode)
 {
-  double dVal1;
-  double dVal2;
-  double dVal3;
-  double dVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  int32_t iVal8;
-  uint32_t uVal9;
-  uint32_t * uPtr10;
-  double * dPtr11;
-  uint32_t stackU_38;
-  double stackD_30;
-  double stackD_28;
-  double stackD_20;
+  double doubleValue1;
+  double doubleValue2;
+  double doubleValue3;
+  double doubleValue4;
+  int32_t intValue5;
+  uint32_t uintValue6;
+  uint32_t uintValue7;
+  int32_t intValue8;
+  uint32_t uintValue9;
+  uint32_t * uintPtr10;
+  double * doublePtr11;
+  uint32_t stackUint_38;
+  double stackDouble_30;
+  double stackDouble_28;
+  double stackDouble_20;
 
-  iVal8 = 0x40000000 >> ((uint8_t)*(uint32_t *)(arg1 + 0x70) & 0x1f);
-  uPtr10 = (uint32_t *)(arg1 + 0x28);
-  dPtr11 = &stackD_30;
-  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *(uint32_t *)dPtr11 = *uPtr10;
-    uPtr10 = uPtr10 + 1;
-    dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
+  intValue8 = 0x40000000 >> ((uint8_t)*(uint32_t *)(cameraMode + 0x70) & 0x1f);
+  uintPtr10 = (uint32_t *)(cameraMode + 0x28);
+  doublePtr11 = &stackDouble_30;
+  for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *(uint32_t *)doublePtr11 = *uintPtr10;
+    uintPtr10 = uintPtr10 + 1;
+    doublePtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr11 + 4));
   }
-  iVal5 = *(int32_t *)(arg1 + 0x20);
-  dVal3 = (double)*(int32_t *)(iVal5 + 0xde0);
-  dVal1 = (double)*(int32_t *)(iVal5 + 0xde4);
-  uVal9 = iVal8 * -2;
-  dVal2 = (double)*(int32_t *)(iVal5 + 0xde8);
-  stackU_38 = (uint32_t)(int64_t)ROUND(stackD_30 + dVal3);
-  uVal6 = stackU_38 & uVal9;
-  stackU_38 = (uint32_t)(int64_t)ROUND(stackD_28 + dVal1);
-  uVal7 = stackU_38 & uVal9;
-  stackU_38 = (uint32_t)(int64_t)ROUND(stackD_20 + dVal2);
-  dVal4 = (double)(iVal8 * 2);
-  *(double *)(arg1 + 0x40) = (double)(int32_t)uVal6 - dVal3;
-  *(double *)(arg1 + 0x48) = (double)(int32_t)uVal7 - dVal1;
-  *(double *)(arg1 + 0x50) = (double)(int32_t)(stackU_38 & uVal9) - dVal2;
-  *(double *)(arg1 + 0x58) = (dVal4 + (double)(int32_t)uVal6) - dVal3;
-  *(double *)(arg1 + 0x60) = (dVal4 + (double)(int32_t)uVal7) - dVal1;
-  *(double *)(arg1 + 0x68) = (dVal4 + (double)(int32_t)(stackU_38 & uVal9)) - dVal2;
-  return;
+  intValue5 = *(int32_t *)(cameraMode + 0x20);
+  doubleValue3 = (double)*(int32_t *)(intValue5 + 0xde0);
+  doubleValue1 = (double)*(int32_t *)(intValue5 + 0xde4);
+  uintValue9 = intValue8 * -2;
+  doubleValue2 = (double)*(int32_t *)(intValue5 + 0xde8);
+  stackUint_38 = (uint32_t)(int64_t)ROUND(stackDouble_30 + doubleValue3);
+  uintValue6 = stackUint_38 & uintValue9;
+  stackUint_38 = (uint32_t)(int64_t)ROUND(stackDouble_28 + doubleValue1);
+  uintValue7 = stackUint_38 & uintValue9;
+  stackUint_38 = (uint32_t)(int64_t)ROUND(stackDouble_20 + doubleValue2);
+  doubleValue4 = (double)(intValue8 * 2);
+  *(double *)(cameraMode + 0x40) = (double)(int32_t)uintValue6 - doubleValue3;
+  *(double *)(cameraMode + 0x48) = (double)(int32_t)uintValue7 - doubleValue1;
+  *(double *)(cameraMode + 0x50) = (double)(int32_t)(stackUint_38 & uintValue9) - doubleValue2;
+  *(double *)(cameraMode + 0x58) = (doubleValue4 + (double)(int32_t)uintValue6) - doubleValue3;
+  *(double *)(cameraMode + 0x60) = (doubleValue4 + (double)(int32_t)uintValue7) - doubleValue1;
+  *(double *)(cameraMode + 0x68) = (doubleValue4 + (double)(int32_t)(stackUint_38 & uintValue9)) - doubleValue2;
+  return 0;
 }

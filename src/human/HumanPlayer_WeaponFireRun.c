@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponFireRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponFireRun(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponFireRun(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponFireRun(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_WeaponFireRun(int32_t stateMachine, int32_t human)
 {
-  uint32_t uVal1;
-  CodePointer * cPtr2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  int32_t stackI_8;
-  int32_t stackI_4;
+  uint32_t uintValue1;
+  CodePointer * charPtr2;
+  uint32_t get;
+  int32_t type;
+  int32_t stackInt_8;
+  int32_t stackInt_4;
 
-  uVal3 = WeaponSlots_Get(arg2 + 0x4c4,0);
-  iVal4 = Weapon_GetType(uVal3);
-  Weapon_GetAmmo(uVal3,&stackI_8);
-  uVal1 = *(uint32_t *)(arg1 + 8);
-  if (*(char *)(arg2 + 0xd44) != '\0') {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0;
-    cPtr2 = (CodePointer *)**(uint32_t **)(arg1 + 4);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
-    return;
+  get = WeaponSlots_Get(human + 0x4c4,0);
+  type = Weapon_GetType(get);
+  Weapon_GetAmmo(get,&stackInt_8);
+  uintValue1 = *(uint32_t *)(stateMachine + 8);
+  if (*(char *)(human + 0xd44) != '\0') {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 0;
+    charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
+    return 0;
   }
-  if (*(float *)(arg2 + 0x1c8) == 0.0) {
-    if ((((*(float *)(arg2 + 0x1d0) != 0.0) || (stackI_8 == 0)) && (stackI_4 != 0)) &&
-       (stackI_8 < *(int32_t *)(iVal4 + 0x648))) {
-      HumanTaskViewReset(*(uint32_t *)(arg2 + 0x4ec));
-      *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-      *(uint32_t *)(arg1 + 0x10) = 3;
-      cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0xc);
-      *(CodePointer **)(arg1 + 0x14) = cPtr2;
-      (*cPtr2)(arg1,arg2);
-      return;
+  if (*(float *)(human + 0x1c8) == 0.0) {
+    if ((((*(float *)(human + 0x1d0) != 0.0) || (stackInt_8 == 0)) && (stackInt_4 != 0)) &&
+       (stackInt_8 < *(int32_t *)(type + 0x648))) {
+      HumanTaskViewReset(*(uint32_t *)(human + 0x4ec));
+      *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+      *(uint32_t *)(stateMachine + 0x10) = 3;
+      charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0xc);
+      *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+      (*charPtr2)(stateMachine,human);
+      return 0;
     }
   }
   else {
-    if ((stackI_8 == 0) && ((uVal1 & 1) != 0)) {
-      *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-      *(uint32_t *)(arg1 + 0x10) = 0xc;
-      cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x30);
-      *(CodePointer **)(arg1 + 0x14) = cPtr2;
-      (*cPtr2)(arg1,arg2);
-      return;
+    if ((stackInt_8 == 0) && ((uintValue1 & 1) != 0)) {
+      *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+      *(uint32_t *)(stateMachine + 0x10) = 0xc;
+      charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x30);
+      *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+      (*charPtr2)(stateMachine,human);
+      return 0;
     }
-    *(uint8_t *)(arg2 + 0x4d1) = 1;
+    *(uint8_t *)(human + 0x4d1) = 1;
   }
-  if (*(char *)(arg2 + 0x4d3) != '\0') {
-    HumanPlayer_SetWeaponAnim(arg2,6);
+  if (*(char *)(human + 0x4d3) != '\0') {
+    HumanPlayer_SetWeaponAnim(human,6);
   }
-  if (((uVal1 & 1) != 0) && ((uVal1 & 0x200) == 0)) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 1;
-    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 4);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
+  if (((uintValue1 & 1) != 0) && ((uintValue1 & 0x200) == 0)) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 1;
+    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 4);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
   }
-  return;
+  return 0;
 }

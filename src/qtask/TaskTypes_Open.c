@@ -91,5 +91,5 @@ uint32_t TaskTypes_Open(void)
   HeightMap_Init();
   ShadowTask_Open();
   GFXCapsViewer_Open();
-  return;
+  return 0;
 }

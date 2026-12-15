@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_DeleteHandler
  * Module    : human
- * Signature : uint32_t HumanPlayerInput_DeleteHandler(int32_t arg1)
+ * Signature : uint32_t HumanPlayerInput_DeleteHandler(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayerInput_DeleteHandler(int32_t arg1)
+uint32_t HumanPlayerInput_DeleteHandler(int32_t task)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  char * cPtr5;
-  uint32_t * uPtr6;
-  char * cPtr7;
-  char * cPtr8;
+  char charValue1;
+  int32_t open_004B1510;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
+  uint32_t * uintPtr6;
+  char * charPtr7;
+  char * charPtr8;
   char acStack_100 [4];
   char acStack_fc [2];
-  char stackC_fa;
-  uint32_t stackArr_f9 [62];
+  char stackChar_fa;
+  uint32_t stackBytes_f9 [62];
 
-  if ((*(char *)(arg1 + 0x80) == '\0') || (*(int32_t *)(arg1 + 400) == 0)) {
-    if ((*(char *)(arg1 + 0x81) != '\0') && (*(int32_t *)(arg1 + 0x184) != 0)) {
-      File_Unload(*(int32_t *)(arg1 + 0x184));
+  if ((*(char *)(task + 0x80) == '\0') || (*(int32_t *)(task + 400) == 0)) {
+    if ((*(char *)(task + 0x81) != '\0') && (*(int32_t *)(task + 0x184) != 0)) {
+      File_Unload(*(int32_t *)(task + 0x184));
     }
   }
   else {
     igi_assign_bytes((void *)acStack_100, sizeof acStack_100, &(__typeof__(igi_subpiece32((const void *)&(string_LOCAL_0053f30c), 0))){ igi_subpiece32((const void *)&(string_LOCAL_0053f30c), 0) }, sizeof(igi_subpiece32((const void *)&(string_LOCAL_0053f30c), 0)));
     igi_assign_bytes((void *)acStack_fc, sizeof acStack_fc, &(__typeof__(igi_subpiece16((const void *)&(string_LOCAL_0053f30c), 4))){ igi_subpiece16((const void *)&(string_LOCAL_0053f30c), 4) }, sizeof(igi_subpiece16((const void *)&(string_LOCAL_0053f30c), 4)));
-    stackC_fa = string_LOCAL_0053f30c[6];
-    uPtr6 = stackArr_f9;
-    for (iVal2 = 0x3e; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr6 = 0;
-      uPtr6 = uPtr6 + 1;
+    stackChar_fa = string_LOCAL_0053f30c[6];
+    uintPtr6 = stackBytes_f9;
+    for (open_004B1510 = 0x3e; open_004B1510 != 0; open_004B1510 = open_004B1510 + -1) {
+      *uintPtr6 = 0;
+      uintPtr6 = uintPtr6 + 1;
     }
-    *(uint8_t *)uPtr6 = 0;
-    uVal3 = 0xffffffff;
-    cPtr5 = (char *)(arg1 + 0x82);
+    *(uint8_t *)uintPtr6 = 0;
+    uintValue3 = 0xffffffff;
+    charPtr5 = (char *)(task + 0x82);
     do {
-      cPtr8 = cPtr5;
-      if (uVal3 == 0) break;
-      uVal3 = uVal3 - 1;
-      cPtr8 = cPtr5 + 1;
-      cVal1 = *cPtr5;
-      cPtr5 = cPtr8;
-    } while (cVal1 != '\0');
-    uVal3 = ~uVal3;
-    iVal2 = -1;
-    cPtr5 = acStack_100;
+      charPtr8 = charPtr5;
+      if (uintValue3 == 0) break;
+      uintValue3 = uintValue3 - 1;
+      charPtr8 = charPtr5 + 1;
+      charValue1 = *charPtr5;
+      charPtr5 = charPtr8;
+    } while (charValue1 != '\0');
+    uintValue3 = ~uintValue3;
+    open_004B1510 = -1;
+    charPtr5 = acStack_100;
     do {
-      cPtr7 = cPtr5;
-      if (iVal2 == 0) break;
-      iVal2 = iVal2 + -1;
-      cPtr7 = cPtr5 + 1;
-      cVal1 = *cPtr5;
-      cPtr5 = cPtr7;
-    } while (cVal1 != '\0');
-    cPtr5 = cPtr8 + -uVal3;
-    cPtr8 = cPtr7 + -1;
-    for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *(uint32_t *)cPtr8 = *(uint32_t *)cPtr5;
-      cPtr5 = cPtr5 + 4;
-      cPtr8 = cPtr8 + 4;
+      charPtr7 = charPtr5;
+      if (open_004B1510 == 0) break;
+      open_004B1510 = open_004B1510 + -1;
+      charPtr7 = charPtr5 + 1;
+      charValue1 = *charPtr5;
+      charPtr5 = charPtr7;
+    } while (charValue1 != '\0');
+    charPtr5 = charPtr8 + -uintValue3;
+    charPtr8 = charPtr7 + -1;
+    for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *(uint32_t *)charPtr8 = *(uint32_t *)charPtr5;
+      charPtr5 = charPtr5 + 4;
+      charPtr8 = charPtr8 + 4;
     }
-    for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-      *cPtr8 = *cPtr5;
-      cPtr5 = cPtr5 + 1;
-      cPtr8 = cPtr8 + 1;
+    for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+      *charPtr8 = *charPtr5;
+      charPtr5 = charPtr5 + 1;
+      charPtr8 = charPtr8 + 1;
     }
-    iVal2 = QFile_ReadWrite(acStack_100,&globalData_00538354);
-    if (iVal2 != 0) {
-      File_Write(iVal2,*(uint32_t *)(arg1 + 0x188),*(int32_t *)(arg1 + 400) * 0xa0);
-      File_Close(iVal2);
+    open_004B1510 = File_Open_004B1510(acStack_100,&globalData_00538354);
+    if (open_004B1510 != 0) {
+      File_Write(open_004B1510,*(uint32_t *)(task + 0x188),*(int32_t *)(task + 400) * 0xa0);
+      File_Close(open_004B1510);
     }
   }
-  if (*(int32_t *)(arg1 + 0x188) != 0) {
-    Mem_Free(*(int32_t *)(arg1 + 0x188));
-    *(uint32_t *)(arg1 + 0x188) = 0;
+  if (*(int32_t *)(task + 0x188) != 0) {
+    Mem_Free(*(int32_t *)(task + 0x188));
+    *(uint32_t *)(task + 0x188) = 0;
   }
-  VarString_Free(arg1 + 0x194);
-  return;
+  VarString_Free(task + 0x194);
+  return 0;
 }

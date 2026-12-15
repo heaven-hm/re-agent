@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter00
  * Module    : human
- * Signature : uint32_t HumanState_Enter00(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanState_Enter00(int32_t stateMachine, int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-uint32_t HumanState_Enter00(int32_t arg1, int32_t arg2)
+uint32_t HumanState_Enter00(int32_t stateMachine, int32_t param)
 {
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0x3e4ccccd);
-  HumanPlayer_RequestWeaponAnim(arg2,1);
-  *(CodePointer **)(arg1 + 0x14) = HumanState_Update00;
-  return;
+  *(uint8_t *)(param + 0x33d) = 0;
+  Human_PlayAnimSlot(param,*(uint32_t *)(stateMachine + 0x10),0x3e4ccccd);
+  HumanPlayer_RequestWeaponAnim(param,1);
+  *(CodePointer **)(stateMachine + 0x14) = HumanState_Update00;
+  return 0;
 }

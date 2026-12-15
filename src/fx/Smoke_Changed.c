@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Changed
  * Module    : fx
- * Signature : uint32_t Smoke_Changed(int32_t arg1)
+ * Signature : uint32_t Smoke_Changed(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,111 +15,111 @@
  */
 #include "fx.h"
 
-uint32_t Smoke_Changed(int32_t arg1)
+uint32_t Smoke_Changed(int32_t task)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  float stackF_98;
-  float stackF_94;
-  uint32_t stackU_90;
-  uint32_t stackU_8c;
-  uint32_t stackU_88;
-  float stackF_84;
-  float stackF_80;
-  float stackF_7c;
-  uint32_t stackU_78;
-  uint32_t stackU_74;
-  uint32_t stackU_70;
-  uint32_t stackU_6c;
-  uint32_t stackU_68;
-  uint32_t stackU_64;
-  uint32_t stackU_60;
-  uint32_t stackU_5c;
-  uint32_t stackU_58;
-  uint32_t stackU_54;
-  uint8_t stackArr_50 [8];
-  uint32_t stackU_48;
-  uint32_t stackU_3c;
-  uint32_t stackU_30;
-  uint8_t stackArr_28 [40];
+  float floatValue1;
+  uint32_t world;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  float stackFloat_98;
+  float stackFloat_94;
+  uint32_t stackUint_90;
+  uint32_t stackUint_8c;
+  uint32_t stackUint_88;
+  float stackFloat_84;
+  float stackFloat_80;
+  float stackFloat_7c;
+  uint32_t stackUint_78;
+  uint32_t stackUint_74;
+  uint32_t stackUint_70;
+  uint32_t stackUint_6c;
+  uint32_t stackUint_68;
+  uint32_t stackUint_64;
+  uint32_t stackUint_60;
+  uint32_t stackUint_5c;
+  uint32_t stackUint_58;
+  uint32_t stackUint_54;
+  uint8_t stackBytes_50 [8];
+  uint32_t stackUint_48;
+  uint32_t stackUint_3c;
+  uint32_t stackUint_30;
+  uint8_t stackBytes_28 [40];
 
-  uPtr4 = (uint32_t *)(arg1 + 0x28);
-  uPtr5 = (uint32_t *)(arg1 + 0x40);
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  uintPtr4 = (uint32_t *)(task + 0x28);
+  uintPtr5 = (uint32_t *)(task + 0x40);
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  if ((*(int32_t *)(arg1 + 0xf4) != 0) &&
-     (*(float *)(arg1 + 0x124) == *(float *)(arg1 + 0x128))) {
-    QTask_FindType(*(int32_t *)(arg1 + 0xf4));
-    *(uint32_t *)(arg1 + 0xf4) = 0;
+  if ((*(int32_t *)(task + 0xf4) != 0) &&
+     (*(float *)(task + 0x124) == *(float *)(task + 0x128))) {
+    Task_Delete(*(int32_t *)(task + 0xf4));
+    *(uint32_t *)(task + 0xf4) = 0;
   }
-  *(uint8_t *)(arg1 + 0x171) = 0;
-  *(uint32_t *)(arg1 + 0x128) = *(uint32_t *)(arg1 + 0x124);
-  if (*(int32_t *)(arg1 + 0xf4) != 0) goto label_0043821c;
-  stackU_78 = 0x3f800000;
-  stackU_74 = 0;
-  stackU_70 = 0;
-  stackU_6c = 0;
-  stackU_68 = 0x3f800000;
-  stackU_64 = 0;
-  stackU_60 = 0;
-  stackU_5c = 0;
-  stackU_58 = 0x3f800000;
-  stackU_54 = 0;
-  Matrix_RotateZ(stackArr_28,&stackU_78,*(uint32_t *)(arg1 + 0x80));
-  Matrix_RotateX(stackArr_50,stackArr_28,*(uint32_t *)(arg1 + 0x7c));
-  *(uint32_t *)(arg1 + 0x78) = stackU_30;
-  iVal3 = *(int32_t *)(arg1 + 0x110);
-  *(uint32_t *)(arg1 + 0x70) = stackU_48;
-  *(uint32_t *)(arg1 + 0x74) = stackU_3c;
-  if (iVal3 == 0) {
-    stackF_98 = 2.4979255e-38;
+  *(uint8_t *)(task + 0x171) = 0;
+  *(uint32_t *)(task + 0x128) = *(uint32_t *)(task + 0x124);
+  if (*(int32_t *)(task + 0xf4) != 0) goto label_0043821c;
+  stackUint_78 = 0x3f800000;
+  stackUint_74 = 0;
+  stackUint_70 = 0;
+  stackUint_6c = 0;
+  stackUint_68 = 0x3f800000;
+  stackUint_64 = 0;
+  stackUint_60 = 0;
+  stackUint_5c = 0;
+  stackUint_58 = 0x3f800000;
+  stackUint_54 = 0;
+  Matrix_RotateZ(stackBytes_28,&stackUint_78,*(uint32_t *)(task + 0x80));
+  Matrix_RotateX(stackBytes_50,stackBytes_28,*(uint32_t *)(task + 0x7c));
+  *(uint32_t *)(task + 0x78) = stackUint_30;
+  intValue3 = *(int32_t *)(task + 0x110);
+  *(uint32_t *)(task + 0x70) = stackUint_48;
+  *(uint32_t *)(task + 0x74) = stackUint_3c;
+  if (intValue3 == 0) {
+    stackFloat_98 = 2.4979255e-38;
   }
-  else if (iVal3 == 1) {
-    stackF_98 = 2.350991e-38;
+  else if (intValue3 == 1) {
+    stackFloat_98 = 2.350991e-38;
   }
-  else if (iVal3 == 2) {
-    stackF_98 = 2.3509932e-38;
+  else if (intValue3 == 2) {
+    stackFloat_98 = 2.3509932e-38;
   }
-  iVal3 = *(int32_t *)(arg1 + 0x118);
-  if (iVal3 == 0) {
-    iVal3 = globalData_0057bdc8;
+  intValue3 = *(int32_t *)(task + 0x118);
+  if (intValue3 == 0) {
+    intValue3 = globalData_0057bdc8;
 label_00438168:
-    iVal3 = iVal3 + 0x18;
+    intValue3 = intValue3 + 0x18;
   }
-  else if (iVal3 == 1) {
-    iVal3 = globalData_0057be44 + 0x18;
+  else if (intValue3 == 1) {
+    intValue3 = globalData_0057be44 + 0x18;
   }
   else {
-    if (iVal3 == 2) {
-      iVal3 = globalData_0057be48;
+    if (intValue3 == 2) {
+      intValue3 = globalData_0057be48;
       goto label_00438168;
     }
-    iVal3 = globalData_0057be4c + 0x18;
+    intValue3 = globalData_0057be4c + 0x18;
   }
-  stackF_94 = *(float *)(arg1 + 0x84) * 4096.0;
-  stackF_84 = *(float *)(arg1 + 0x104) * 63.0;
-  stackU_90 = 0;
-  stackU_8c = 0;
-  stackU_88 = 0;
-  stackF_80 = *(float *)(arg1 + 0x108) * 63.0;
-  stackF_7c = *(float *)(arg1 + 0x10c) * 63.0;
-  fVal1 = stackF_98;
-  stackF_98 = stackF_94;
-  uVal2 = Game_GetWorld(iVal3,&stackU_90,&stackF_84,&stackF_98,0x48c80000,fVal1,0,
-                        *(float *)(arg1 + 0x114) * 0.033333335,0,*(uint32_t *)(arg1 + 0xf8),
+  stackFloat_94 = *(float *)(task + 0x84) * 4096.0;
+  stackFloat_84 = *(float *)(task + 0x104) * 63.0;
+  stackUint_90 = 0;
+  stackUint_8c = 0;
+  stackUint_88 = 0;
+  stackFloat_80 = *(float *)(task + 0x108) * 63.0;
+  stackFloat_7c = *(float *)(task + 0x10c) * 63.0;
+  floatValue1 = stackFloat_98;
+  stackFloat_98 = stackFloat_94;
+  world = Game_GetWorld(intValue3,&stackUint_90,&stackFloat_84,&stackFloat_98,0x48c80000,floatValue1,0,
+                        *(float *)(task + 0x114) * 0.033333335,0,*(uint32_t *)(task + 0xf8),
                         0);
-  uVal2 = Level_GetDynamic(uVal2);
-  uVal2 = Particle2D_New(uVal2);
-  *(uint32_t *)(arg1 + 0xf4) = uVal2;
-  Particle2D_SetAutoDelete(uVal2,0);
+  world = Level_GetDynamic(world);
+  world = Particle2D_New(world);
+  *(uint32_t *)(task + 0xf4) = world;
+  Particle2D_SetAutoDelete(world,0);
 label_0043821c:
-  VarString_Bind(arg1 + 0xa4,arg1);
-  Smoke_UpdateLocal(arg1);
-  return;
+  VarString_Bind(task + 0xa4,task);
+  Smoke_UpdateLocal(task);
+  return 0;
 }

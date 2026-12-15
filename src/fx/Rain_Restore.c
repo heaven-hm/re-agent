@@ -17,13 +17,13 @@
 
 uint32_t Rain_Restore(void)
 {
-  int32_t iVal1;
-  uint8_t stackArr_e [14];
+  int32_t intValue1;
+  uint8_t stackBytes_e [14];
 
   if (globalData_006e5bd0 != 0) {
-    iVal1 = globalData_006e5bd0 + 0x56cc;
+    intValue1 = globalData_006e5bd0 + 0x56cc;
     (**(CodePointer **)(uintptr_t)(int64_t)((**(int32_t **)(globalData_006e5bd0 + 0x56cc) + 8)))(*(int32_t **)(uintptr_t)(int64_t)((globalData_006e5bd0 + 0x56cc)));
-    (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,stackArr_e + -6,iVal1,0);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,stackBytes_e + -6,intValue1,0);
   }
-  return;
+  return 0;
 }

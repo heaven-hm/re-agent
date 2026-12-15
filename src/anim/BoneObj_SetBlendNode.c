@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_SetBlendNode
  * Module    : anim
- * Signature : uint32_t BoneObj_SetBlendNode(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12)
+ * Signature : uint32_t BoneObj_SetBlendNode(uint32_t * num, uint32_t parent, uint32_t time0, uint32_t point0, uint32_t time1, uint32_t point1, uint32_t unk04, uint32_t blend, uint32_t weight, uint32_t free, uint32_t select, uint32_t data)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_SetBlendNode(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12)
+uint32_t BoneObj_SetBlendNode(uint32_t * num, uint32_t parent, uint32_t time0, uint32_t point0, uint32_t time1, uint32_t point1, uint32_t unk04, uint32_t blend, uint32_t weight, uint32_t free, uint32_t select, uint32_t data)
 {
-  *arg1 = arg2;
-  arg1[7] = arg3;
-  arg1[8] = arg4;
-  arg1[9] = arg5;
-  arg1[10] = arg6;
-  arg1[1] = arg7;
-  arg1[2] = arg8;
-  arg1[3] = arg9;
-  arg1[4] = arg10;
-  arg1[5] = arg11;
-  arg1[6] = arg12;
-  return;
+  *num = parent;
+  num[7] = time0;
+  num[8] = point0;
+  num[9] = time1;
+  num[10] = point1;
+  num[1] = unk04;
+  num[2] = blend;
+  num[3] = weight;
+  num[4] = free;
+  num[5] = select;
+  num[6] = data;
+  return 0;
 }

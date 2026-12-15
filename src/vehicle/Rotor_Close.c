@@ -19,5 +19,5 @@ uint32_t Rotor_Close(void)
 {
   TaskType_Free(globalData_0057bd10);
   Primitive_Unregister(globalData_0057bd14);
-  return;
+  return 0;
 }

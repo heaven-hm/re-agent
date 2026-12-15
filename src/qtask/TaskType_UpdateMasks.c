@@ -17,19 +17,19 @@
 
 uint32_t TaskType_UpdateMasks(void)
 {
-  uint16_t uVal1;
-  uint16_t * uPtr2;
-  int32_t iVal3;
+  uint16_t mask;
+  uint16_t * uintPtr2;
+  int32_t intValue3;
 
-  iVal3 = 0;
-  uPtr2 = &globalData_00af5f08;
+  intValue3 = 0;
+  uintPtr2 = &globalData_00af5f08;
   do {
-    if (*(char *)((int32_t)uPtr2 + -3) != '\0') {
-      uVal1 = TaskType_GetMask(iVal3);
-      *uPtr2 = uVal1;
+    if (*(char *)((int32_t)uintPtr2 + -3) != '\0') {
+      mask = TaskType_GetMask(intValue3);
+      *uintPtr2 = mask;
     }
-    uPtr2 = uPtr2 + 0x18;
-    iVal3 = iVal3 + 1;
-  } while ((int32_t)uPtr2 < 0xafa708);
-  return;
+    uintPtr2 = uintPtr2 + 0x18;
+    intValue3 = intValue3 + 1;
+  } while ((int32_t)uintPtr2 < 0xafa708);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Run
  * Module    : vehicle
- * Signature : uint32_t CarAI_Run(uint32_t *arg1)
+ * Signature : uint32_t CarAI_Run(uint32_t * aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_Run(uint32_t *arg1)
+uint32_t CarAI_Run(uint32_t * aiState)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  int32_t type;
+  uint32_t view;
+  int32_t view2;
+  uint32_t view3;
 
-  uPtr2 = arg1;
-  if ((*(char *)(arg1 + 0x15) == '\0') && (arg1[9] != -1)) {
-    PatrolRoute_Init(arg1 + 0xc,arg1[9],0);
-    *(uint8_t *)(uPtr2 + 0x15) = 1;
+  uintPtr2 = aiState;
+  if ((*(char *)(aiState + 0x15) == '\0') && (aiState[9] != -1)) {
+    PatrolRoute_Init(aiState + 0xc,aiState[9],0);
+    *(uint8_t *)(uintPtr2 + 0x15) = 1;
   }
-  if (((uPtr2[0x13] != 0) && (uPtr2[0xb] != 0)) && (uPtr1 = uPtr2 + 0xc, uPtr2[0xc] != 0)) {
-    iVal3 = CarAI_UpdateChase(uPtr2);
-    if (iVal3 == 0) {
-      uVal4 = PatrolRoute_Current(uPtr1);
-      iVal3 = PatrolPathCommand_GetType(uVal4);
-      if ((iVal3 == 2) || (iVal3 == 3)) {
-        uVal6 = GameScreen_GetView(uVal4);
-        iVal3 = CarAI_IsNear(uPtr2,uVal6);
-        if (iVal3 == 0) {
-          uVal4 = GameScreen_GetView(uVal4,uPtr2);
-          uVal4 = CarAI_GetCarPos(uPtr2,uPtr2[0xb],uVal4);
-          uVal4 = CarAI_NextNode(uVal4);
-          uPtr2[0x1a] = uVal4;
-          uPtr2[0x1b] = uPtr2[0x20];
-          uPtr2[0x1c] = 0;
-          CarAI_Drive(uPtr2);
+  if (((uintPtr2[0x13] != 0) && (uintPtr2[0xb] != 0)) && (uintPtr1 = uintPtr2 + 0xc, uintPtr2[0xc] != 0)) {
+    type = CarAI_UpdateChase(uintPtr2);
+    if (type == 0) {
+      view = PatrolRoute_Current(uintPtr1);
+      type = PatrolPathCommand_GetType(view);
+      if ((type == 2) || (type == 3)) {
+        view3 = GameScreen_GetView(view);
+        type = CarAI_IsNear(uintPtr2,view3);
+        if (type == 0) {
+          view = GameScreen_GetView(view,uintPtr2);
+          view = CarAI_GetCarPos(uintPtr2,uintPtr2[0xb],view);
+          view = CarAI_NextNode(view);
+          uintPtr2[0x1a] = view;
+          uintPtr2[0x1b] = uintPtr2[0x20];
+          uintPtr2[0x1c] = 0;
+          CarAI_Drive(uintPtr2);
         }
         else {
-          PatrolRoute_Advance(uPtr1);
+          PatrolRoute_Advance(uintPtr1);
         }
       }
-      else if (iVal3 == 1) {
-        uPtr2[0x1b] = 0;
-        iVal3 = uPtr2[0x1f];
-        uPtr2[0x1c] = 0x3f800000;
-        iVal5 = GameScreen_GetView(uVal4);
-        uPtr2[0x1f] = iVal3 + 1;
-        if (iVal5 < iVal3) {
-          PatrolRoute_Advance(uPtr1);
-          uPtr2[0x1f] = 0;
+      else if (type == 1) {
+        uintPtr2[0x1b] = 0;
+        type = uintPtr2[0x1f];
+        uintPtr2[0x1c] = 0x3f800000;
+        view2 = GameScreen_GetView(view);
+        uintPtr2[0x1f] = type + 1;
+        if (view2 < type) {
+          PatrolRoute_Advance(uintPtr1);
+          uintPtr2[0x1f] = 0;
         }
       }
-      else if ((iVal3 == 6) || (iVal3 == 7)) {
-        uPtr2[0x1b] = 0;
-        uPtr2[0x1c] = 0x3f800000;
-        uPtr2[0x18] = 0x3f800000;
-        uPtr2[0x19] = 0;
-        uPtr2[0x17] = 0;
+      else if ((type == 6) || (type == 7)) {
+        uintPtr2[0x1b] = 0;
+        uintPtr2[0x1c] = 0x3f800000;
+        uintPtr2[0x18] = 0x3f800000;
+        uintPtr2[0x19] = 0;
+        uintPtr2[0x17] = 0;
       }
-      else if (iVal3 == 8) {
-        arg1 = (uint32_t *)GameScreen_GetView(uVal4);
-        uPtr2[0x1c] = 0;
-        uPtr2[0x20] = (float)(int32_t)arg1;
-        PatrolRoute_Advance(uPtr1);
+      else if (type == 8) {
+        aiState = (uint32_t *)GameScreen_GetView(view);
+        uintPtr2[0x1c] = 0;
+        uintPtr2[0x20] = (float)(int32_t)aiState;
+        PatrolRoute_Advance(uintPtr1);
       }
       else {
-        Warning_Show(string_Command_not_supported_by_CARAI_0053ba98,iVal3);
-        PatrolRoute_Advance(uPtr1);
+        Warning_Show(string_Command_not_supported_by_CARAI_0053ba98,type);
+        PatrolRoute_Advance(uintPtr1);
       }
     }
     else {
-      uVal4 = DynCubeObj_GetPosition(uPtr2[0x1d]);
-      AIGraph_FindNearest(&arg1,uPtr2[0xb],uVal4);
-      iVal3 = CarAI_IsNear(uPtr2,*arg1);
-      if (iVal3 == 0) {
-        uVal4 = CarAI_GetCarPos(uPtr2,uPtr2[0xb],*arg1,uPtr2);
-        uVal4 = CarAI_NextNode(uVal4);
-        uPtr2[0x1a] = uVal4;
-        uPtr2[0x1b] = 0x41a00000;
-        uPtr2[0x1c] = 0;
-        CarAI_Chase(uPtr2);
+      view = DynCubeObj_GetPosition(uintPtr2[0x1d]);
+      AIGraph_FindNearest(&aiState,uintPtr2[0xb],view);
+      type = CarAI_IsNear(uintPtr2,*aiState);
+      if (type == 0) {
+        view = CarAI_GetCarPos(uintPtr2,uintPtr2[0xb],*aiState,uintPtr2);
+        view = CarAI_NextNode(view);
+        uintPtr2[0x1a] = view;
+        uintPtr2[0x1b] = 0x41a00000;
+        uintPtr2[0x1c] = 0;
+        CarAI_Chase(uintPtr2);
       }
       else {
-        uPtr2[0x1b] = 0;
-        uPtr2[0x1c] = 0x3f800000;
-        CarAI_Chase(uPtr2);
+        uintPtr2[0x1b] = 0;
+        uintPtr2[0x1c] = 0x3f800000;
+        CarAI_Chase(uintPtr2);
       }
     }
-    CarAI_SendControl(uPtr2,uPtr2[0x14],uPtr2[0x16],uPtr2[0x17],uPtr2[0x18]);
-    uPtr2[0x14] = uPtr2[0x14] + 1;
+    CarAI_SendControl(uintPtr2,uintPtr2[0x14],uintPtr2[0x16],uintPtr2[0x17],uintPtr2[0x18]);
+    uintPtr2[0x14] = uintPtr2[0x14] + 1;
   }
-  return;
+  return 0;
 }

@@ -18,7 +18,7 @@
 void * Unresolved_004AA682(size_t _Size, int32_t _NhFlag)
 {
   void * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
 
   if (_Size < 0xffffffe1) {
     do {
@@ -29,8 +29,8 @@ void * Unresolved_004AA682(size_t _Size, int32_t _NhFlag)
       if (_NhFlag == 0) {
         return (void *)0x0;
       }
-      iVal2 = Unresolved_004AD722(_Size);
-    } while (iVal2 != 0);
+      intValue2 = Unresolved_004AD722(_Size);
+    } while (intValue2 != 0);
   }
   return (void *)0x0;
 }

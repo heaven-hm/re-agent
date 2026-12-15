@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetAlarmTriggerDistance
  * Module    : ai
- * Signature : uint32_t AIFunction_GetAlarmTriggerDistance(uint32_t *arg1)
+ * Signature : uint32_t AIFunction_GetAlarmTriggerDistance(uint32_t * param1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_GetAlarmTriggerDistance(uint32_t *arg1)
+uint32_t AIFunction_GetAlarmTriggerDistance(uint32_t * param1)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  long double fVal5;
-  uint32_t stackU_20;
-  uint32_t stackArr_18 [2];
-  double stackD_10;
-  uint8_t * stackUPtr_8;
+  char charValue1;
+  uint32_t type;
+  int32_t byId;
+  uint32_t * uintPtr4;
+  long double floatValue5;
+  uint32_t stackUint_20;
+  uint32_t stackBytes_18 [2];
+  double stackDouble_10;
+  uint8_t * stackUintPtr_8;
 
   if (*(int32_t *)(globalData_005bda58 + 0x3ac0) == -1) {
-    stackArr_18[0] = 0xffffffff;
-    stackD_10 = -1.0;
-    stackUPtr_8 = &globalData_00567c74;
-    uPtr4 = stackArr_18;
-    for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *arg1 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      arg1 = arg1 + 1;
+    stackBytes_18[0] = 0xffffffff;
+    stackDouble_10 = -1.0;
+    stackUintPtr_8 = &globalData_00567c74;
+    uintPtr4 = stackBytes_18;
+    for (byId = 6; byId != 0; byId = byId + -1) {
+      *param1 = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      param1 = param1 + 1;
     }
-    return;
+    return 0;
   }
-  iVal3 = Task_FindById(*(int32_t *)(globalData_005bda58 + 0x3ac0));
-  if (iVal3 == 0) {
+  byId = Task_FindById(*(int32_t *)(globalData_005bda58 + 0x3ac0));
+  if (byId == 0) {
     Warning_Show(string_AlarmTrigger_ID_d_not_defined_0053da5c,*(uint32_t *)(globalData_005bda58 + 0x3ac0));
-    stackArr_18[0] = 0xffffffff;
-    stackD_10 = -1.0;
-    stackUPtr_8 = &globalData_00567c74;
-    uPtr4 = stackArr_18;
-    for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *arg1 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      arg1 = arg1 + 1;
+    stackBytes_18[0] = 0xffffffff;
+    stackDouble_10 = -1.0;
+    stackUintPtr_8 = &globalData_00567c74;
+    uintPtr4 = stackBytes_18;
+    for (byId = 6; byId != 0; byId = byId + -1) {
+      *param1 = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      param1 = param1 + 1;
     }
-    return;
+    return 0;
   }
-  uVal2 = RigidDynCubeObj_GetType();
-  cVal1 = TaskType_IsA(*(uint16_t *)(iVal3 + 0x1c),uVal2);
-  if (cVal1 == '\0') {
-    stackArr_18[0] = 0xffffffff;
-    stackD_10 = -1.0;
-    stackUPtr_8 = &globalData_00567c74;
-    uPtr4 = stackArr_18;
-    for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *arg1 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      arg1 = arg1 + 1;
+  type = RigidDynCubeObj_GetType();
+  charValue1 = TaskType_IsA(*(uint16_t *)(byId + 0x1c),type);
+  if (charValue1 == '\0') {
+    stackBytes_18[0] = 0xffffffff;
+    stackDouble_10 = -1.0;
+    stackUintPtr_8 = &globalData_00567c74;
+    uintPtr4 = stackBytes_18;
+    for (byId = 6; byId != 0; byId = byId + -1) {
+      *param1 = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      param1 = param1 + 1;
     }
-    return;
+    return 0;
   }
-  fVal5 = (long double)Vec3d_Distance(globalData_005bda58 + 0x20,iVal3 + 0x20);
-  stackU_20 = (uint32_t)(int64_t)ROUND(fVal5);
-  stackArr_18[0] = stackU_20;
-  fVal5 = (long double)Vec3d_Distance(globalData_005bda58 + 0x20,iVal3 + 0x20);
-  stackD_10 = (double)fVal5;
-  stackUPtr_8 = &globalData_00567c74;
-  uPtr4 = stackArr_18;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *arg1 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    arg1 = arg1 + 1;
+  floatValue5 = (long double)Vec3d_Distance(globalData_005bda58 + 0x20,byId + 0x20);
+  stackUint_20 = (uint32_t)(int64_t)ROUND(floatValue5);
+  stackBytes_18[0] = stackUint_20;
+  floatValue5 = (long double)Vec3d_Distance(globalData_005bda58 + 0x20,byId + 0x20);
+  stackDouble_10 = (double)floatValue5;
+  stackUintPtr_8 = &globalData_00567c74;
+  uintPtr4 = stackBytes_18;
+  for (byId = 6; byId != 0; byId = byId + -1) {
+    *param1 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    param1 = param1 + 1;
   }
-  return;
+  return 0;
 }

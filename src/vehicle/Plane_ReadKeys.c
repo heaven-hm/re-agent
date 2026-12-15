@@ -3,7 +3,7 @@
  *
  * Name      : Plane_ReadKeys
  * Module    : vehicle
- * Signature : uint32_t Plane_ReadKeys(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Plane_ReadKeys(int32_t param, int32_t * input)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,82 +15,82 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_ReadKeys(int32_t arg1, int32_t *arg2)
+uint32_t Plane_ReadKeys(int32_t param, int32_t * input)
 {
-  float fVal1;
+  float floatValue1;
 
   if (((globalData_00c28cff & 0x80) == 0) && ((globalData_00c28c7f & 0x80) == 0)) {
-    *(float *)(*arg2 + 4) = (float)(int32_t)((uint32_t)(globalData_00c28d2f >> 7) - (uint32_t)(globalData_00c28d2d >> 7));
-    *(float *)*arg2 = (float)(int32_t)((uint32_t)(globalData_00c28d32 >> 7) - (uint32_t)(globalData_00c28d2a >> 7));
+    *(float *)(*input + 4) = (float)(int32_t)((uint32_t)(globalData_00c28d2f >> 7) - (uint32_t)(globalData_00c28d2d >> 7));
+    *(float *)*input = (float)(int32_t)((uint32_t)(globalData_00c28d32 >> 7) - (uint32_t)(globalData_00c28d2a >> 7));
   }
-  *(float *)(*arg2 + 8) = (float)(int32_t)((uint32_t)(globalData_00c28c8f >> 7) - (uint32_t)(globalData_00c28c8e >> 7));
-  *(uint32_t *)(*arg2 + 0xc) = 0xbf800000;
+  *(float *)(*input + 8) = (float)(int32_t)((uint32_t)(globalData_00c28c8f >> 7) - (uint32_t)(globalData_00c28c8e >> 7));
+  *(uint32_t *)(*input + 0xc) = 0xbf800000;
   if ((globalData_00c28c8b & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0;
+    *(uint32_t *)(*input + 0xc) = 0;
   }
   if ((igi_subpiece8((const void *)&(globalData_00c28c62), 2) & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3f4ccccd;
+    *(uint32_t *)(*input + 0xc) = 0x3f4ccccd;
   }
   if ((igi_subpiece8((const void *)&(globalData_00c28c62), 3) & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3f59999a;
+    *(uint32_t *)(*input + 0xc) = 0x3f59999a;
   }
   if ((globalData_00c28c66 & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3f666666;
+    *(uint32_t *)(*input + 0xc) = 0x3f666666;
   }
   if ((globalData_00c28c67 & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3f733333;
+    *(uint32_t *)(*input + 0xc) = 0x3f733333;
   }
   if ((globalData_00c28c68 & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3f800000;
+    *(uint32_t *)(*input + 0xc) = 0x3f800000;
   }
   if ((globalData_00c28c69 & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3f866666;
+    *(uint32_t *)(*input + 0xc) = 0x3f866666;
   }
   if ((globalData_00c28c6a & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3f8ccccd;
+    *(uint32_t *)(*input + 0xc) = 0x3f8ccccd;
   }
   if ((globalData_00c28c6b & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3f933333;
+    *(uint32_t *)(*input + 0xc) = 0x3f933333;
   }
   if ((globalData_00c28c6c & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3f99999a;
+    *(uint32_t *)(*input + 0xc) = 0x3f99999a;
   }
   if ((globalData_00c28c6d & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0xc) = 0x3fa00000;
+    *(uint32_t *)(*input + 0xc) = 0x3fa00000;
   }
   if (((globalData_00c28c93 & 0x80) != 0) && ((globalData_00c28d93 & 0x80) == 0)) {
-    fVal1 = *(float *)(arg1 + 0x730) - 0.01;
-    if (fVal1 < 0.8) {
-      fVal1 = 0.8;
+    floatValue1 = *(float *)(param + 0x730) - 0.01;
+    if (floatValue1 < 0.8) {
+      floatValue1 = 0.8;
     }
-    *(float *)(*arg2 + 0xc) = fVal1;
+    *(float *)(*input + 0xc) = floatValue1;
   }
   if (((globalData_00c28c94 & 0x80) != 0) && ((globalData_00c28d94 & 0x80) == 0)) {
-    fVal1 = *(float *)(arg1 + 0x730) + 0.01;
-    if (1.25 < fVal1) {
-      fVal1 = 1.25;
+    floatValue1 = *(float *)(param + 0x730) + 0.01;
+    if (1.25 < floatValue1) {
+      floatValue1 = 1.25;
     }
-    *(float *)(*arg2 + 0xc) = fVal1;
+    *(float *)(*input + 0xc) = floatValue1;
   }
-  *(uint32_t *)(*arg2 + 0x14) = 0xbf800000;
+  *(uint32_t *)(*input + 0x14) = 0xbf800000;
   if (((globalData_00c28c90 & 0x80) != 0) && ((globalData_00c28d90 & 0x80) == 0)) {
-    *(uint32_t *)(*arg2 + 0x14) = 0x3f800000;
+    *(uint32_t *)(*input + 0x14) = 0x3f800000;
   }
-  *(uint32_t *)(*arg2 + 0x18) = 0xbf800000;
+  *(uint32_t *)(*input + 0x18) = 0xbf800000;
   if (((globalData_00c28c84 & 0x80) != 0) && ((globalData_00c28d84 & 0x80) == 0)) {
-    *(uint32_t *)(*arg2 + 0x18) = 0x3f800000;
+    *(uint32_t *)(*input + 0x18) = 0x3f800000;
   }
-  *(uint32_t *)(*arg2 + 0x1c) = 0xbf800000;
+  *(uint32_t *)(*input + 0x1c) = 0xbf800000;
   if ((globalData_00c28c92 & 0x80) != 0) {
-    *(uint32_t *)(*arg2 + 0x1c) = 0x3f800000;
+    *(uint32_t *)(*input + 0x1c) = 0x3f800000;
   }
-  *(uint32_t *)(*arg2 + 0x20) = 0xbf800000;
+  *(uint32_t *)(*input + 0x20) = 0xbf800000;
   if (((globalData_00c28c87 & 0x80) != 0) && ((globalData_00c28d87 & 0x80) == 0)) {
-    *(uint32_t *)(*arg2 + 0x20) = 0x3f800000;
+    *(uint32_t *)(*input + 0x20) = 0x3f800000;
   }
-  *(uint32_t *)(*arg2 + 0x24) = 0xbf800000;
+  *(uint32_t *)(*input + 0x24) = 0xbf800000;
   if (((globalData_00c28c72 & 0x80) != 0) && ((globalData_00c28d72 & 0x80) == 0)) {
-    *(uint32_t *)(*arg2 + 0x24) = 0x3f800000;
+    *(uint32_t *)(*input + 0x24) = 0x3f800000;
   }
-  return;
+  return 0;
 }

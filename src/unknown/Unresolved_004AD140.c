@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD140
  * Module    : unknown
- * Signature : uint64_t Unresolved_004AD140(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint64_t Unresolved_004AD140(uint32_t param1, uint32_t param2, uint32_t param3, uint32_t param4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "unknown.h"
 
-uint64_t Unresolved_004AD140(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+uint64_t Unresolved_004AD140(uint32_t param1, uint32_t param2, uint32_t param3, uint32_t param4)
 {
-  uint64_t uVal1;
-  int64_t lVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  uint32_t uVal8;
+  uint64_t uintValue1;
+  int64_t longValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  int32_t intValue5;
+  uint32_t uintValue6;
+  uint32_t uintValue7;
+  uint32_t uintValue8;
 
-  if (arg4 == 0) {
-    uVal4 = arg2 / arg3;
-    iVal5 = (int32_t)(((uint64_t)arg2 % (uint64_t)arg3 << 0x20 | (uint64_t)arg1) /
-                 (uint64_t)arg3);
+  if (param4 == 0) {
+    uintValue4 = param2 / param3;
+    intValue5 = (int32_t)(((uint64_t)param2 % (uint64_t)param3 << 0x20 | (uint64_t)param1) /
+                 (uint64_t)param3);
   }
   else {
-    uVal8 = arg1;
-    uVal6 = arg4;
-    uVal7 = arg2;
-    uVal4 = arg3;
+    uintValue8 = param1;
+    uintValue6 = param4;
+    uintValue7 = param2;
+    uintValue4 = param3;
     do {
-      uVal3 = uVal6 & 1;
-      uVal6 = uVal6 >> 1;
-      uVal4 = (uint32_t)(((uint64_t)(((uint64_t)(uVal3 != 0) << 32) | ((uint64_t)(uVal4) & 0xFFFFFFFFULL))) >> 1);
-      uVal3 = uVal7 & 1;
-      uVal7 = uVal7 >> 1;
-      uVal8 = (uint32_t)(((uint64_t)(((uint64_t)(uVal3 != 0) << 32) | ((uint64_t)(uVal8) & 0xFFFFFFFFULL))) >> 1);
-    } while (uVal6 != 0);
-    uVal1 = ((uint64_t)(((uint64_t)(uVal7) << 32) | ((uint64_t)(uVal8) & 0xFFFFFFFFULL))) / (uint64_t)uVal4;
-    iVal5 = (int32_t)uVal1;
-    lVal2 = (uint64_t)arg3 * (uVal1 & 0xffffffff);
-    uVal4 = (uint32_t)((uint64_t)lVal2 >> 0x20);
-    uVal8 = uVal4 + iVal5 * arg4;
-    if (((CARRY4(uVal4,iVal5 * arg4)) || (arg2 < uVal8)) ||
-       ((arg2 <= uVal8 && (arg1 < (uint32_t)lVal2)))) {
-      iVal5 = iVal5 + -1;
+      uintValue3 = uintValue6 & 1;
+      uintValue6 = uintValue6 >> 1;
+      uintValue4 = (uint32_t)(((uint64_t)(((uint64_t)(uintValue3 != 0) << 32) | ((uint64_t)(uintValue4) & 0xFFFFFFFFULL))) >> 1);
+      uintValue3 = uintValue7 & 1;
+      uintValue7 = uintValue7 >> 1;
+      uintValue8 = (uint32_t)(((uint64_t)(((uint64_t)(uintValue3 != 0) << 32) | ((uint64_t)(uintValue8) & 0xFFFFFFFFULL))) >> 1);
+    } while (uintValue6 != 0);
+    uintValue1 = ((uint64_t)(((uint64_t)(uintValue7) << 32) | ((uint64_t)(uintValue8) & 0xFFFFFFFFULL))) / (uint64_t)uintValue4;
+    intValue5 = (int32_t)uintValue1;
+    longValue2 = (uint64_t)param3 * (uintValue1 & 0xffffffff);
+    uintValue4 = (uint32_t)((uint64_t)longValue2 >> 0x20);
+    uintValue8 = uintValue4 + intValue5 * param4;
+    if (((CARRY4(uintValue4,intValue5 * param4)) || (param2 < uintValue8)) ||
+       ((param2 <= uintValue8 && (param1 < (uint32_t)longValue2)))) {
+      intValue5 = intValue5 + -1;
     }
-    uVal4 = 0;
+    uintValue4 = 0;
   }
-  return ((uint64_t)(((uint64_t)(uVal4) << 32) | ((uint64_t)(iVal5) & 0xFFFFFFFFULL)));
+  return ((uint64_t)(((uint64_t)(uintValue4) << 32) | ((uint64_t)(intValue5) & 0xFFFFFFFFULL)));
 }

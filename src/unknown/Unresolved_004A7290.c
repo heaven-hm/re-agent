@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A7290
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A7290(int32_t flag, char *argument, char *number)
+ * Signature : uint32_t Unresolved_004A7290(int32_t flag, char * argument, char * number)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A7290(int32_t flag, char *argument, char *number)
+uint32_t Unresolved_004A7290(int32_t flag, char * argument, char * number)
 {
-  uint32_t local_c;
-  uint32_t local_8;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
 
   if (flag == 0) {
     Unresolved_004ACB45(&number,number);
     *(char **)argument = number;
-    return;
+    return 0;
   }
-  Unresolved_004ACB18(&local_c);
-  *(uint32_t *)argument = local_c;
-  *(uint32_t *)(argument + 4) = local_8;
-  return;
+  Unresolved_004ACB18(&localVar_c);
+  *(uint32_t *)argument = localVar_c;
+  *(uint32_t *)(argument + 4) = localVar_8;
+  return 0;
 }

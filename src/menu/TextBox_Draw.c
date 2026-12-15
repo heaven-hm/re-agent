@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Draw
  * Module    : menu
- * Signature : uint32_t TextBox_Draw(double arg1)
+ * Signature : uint32_t TextBox_Draw(double textBox)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "menu.h"
 
-uint32_t TextBox_Draw(double arg1)
+uint32_t TextBox_Draw(double textBox)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint16_t uVal4;
-  int32_t iVal5;
-  int32_t iVal6;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint16_t type;
+  int32_t fade;
+  int32_t mode;
 
-  iVal3 = (int32_t)arg1;
-  iVal5 = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)));
-  arg1 = (float)(iVal5 + -8) * 0.125;
-  if (arg1 <= 0.0) {
-    arg1 = 0.0;
+  intValue3 = (int32_t)textBox;
+  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)textBox + 0x44)));
+  textBox = (float)(fade + -8) * 0.125;
+  if (textBox <= 0.0) {
+    textBox = 0.0;
   }
-  iVal5 = Display_GetMode();
-  iVal5 = *(int32_t *)(iVal5 + 4);
-  iVal1 = *(int32_t *)(iVal3 + 0x20);
-  iVal6 = Display_GetMode();
-  if ((((*(int32_t *)(iVal3 + 0x21a0) != 0) && (*(int32_t *)(iVal3 + 0x98) != 0)) &&
-      (*(int32_t *)(iVal3 + 0x94) != 0)) &&
-     (iVal2 = *(int32_t *)(iVal3 + 0x1a0 + *(int32_t *)(iVal3 + 0x219c) * 0x108), iVal2 != 0)) {
-    TextBox_DrawWrapped((iVal5 >> 1) + -0x13c + iVal1,
-                        (*(int32_t *)(iVal6 + 8) >> 1) + -0xec + *(int32_t *)(iVal3 + 0x24),0x3f800000,
-                        *(int32_t *)(iVal3 + 0x28) + -8,*(int32_t *)(iVal3 + 0x2c) + -8,iVal2,
-                        *(int32_t *)(iVal3 + 0x98),*(int32_t *)(iVal3 + 0x94),arg1);
+  fade = Display_GetMode();
+  fade = *(int32_t *)(fade + 4);
+  intValue1 = *(int32_t *)(intValue3 + 0x20);
+  mode = Display_GetMode();
+  if ((((*(int32_t *)(intValue3 + 0x21a0) != 0) && (*(int32_t *)(intValue3 + 0x98) != 0)) &&
+      (*(int32_t *)(intValue3 + 0x94) != 0)) &&
+     (intValue2 = *(int32_t *)(intValue3 + 0x1a0 + *(int32_t *)(intValue3 + 0x219c) * 0x108), intValue2 != 0)) {
+    TextBox_DrawWrapped((fade >> 1) + -0x13c + intValue1,
+                        (*(int32_t *)(mode + 8) >> 1) + -0xec + *(int32_t *)(intValue3 + 0x24),0x3f800000,
+                        *(int32_t *)(intValue3 + 0x28) + -8,*(int32_t *)(intValue3 + 0x2c) + -8,intValue2,
+                        *(int32_t *)(intValue3 + 0x98),*(int32_t *)(intValue3 + 0x94),textBox);
   }
-  MenuWindow_DrawEnd(iVal3,0x3f000000,arg1,0);
-  uVal4 = MenuWindow_GetType();
-  iVal5 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal4 + iVal5 * 0x180])(iVal3);
-  return;
+  MenuWindow_DrawEnd(intValue3,0x3f000000,textBox,0);
+  type = MenuWindow_GetType();
+  fade = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue3);
+  return 0;
 }

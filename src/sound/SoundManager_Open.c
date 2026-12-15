@@ -17,28 +17,28 @@
 
 uint32_t SoundManager_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
-  uint8_t local_44 [32];
-  uint8_t local_24 [36];
+  uint8_t localVar_44 [32];
+  uint8_t localVar_24 [36];
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_SoundManager_0054ee40,0x44,uVal1);
-  globalData_0054ee3c = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,SoundManager_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),1,SubLevel_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),2,SoundManager_Delete);
-  uVal1 = Sound_GetInfoEvent(SoundManager_GetInfo);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),uVal1);
-  uVal1 = Param_GetChangedEvent(SoundManager_LoadParameters);
-  QTask_RemoveEventCallback(globalData_0054ee3c,uVal1);
-  uVal1 = Param_GetTableEvent(SoundManager_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),uVal1);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_SoundManager_0054ee40,0x44,rootType);
+  globalData_0054ee3c = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,SoundManager_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),1,SubLevel_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),2,SoundManager_Delete);
+  rootType = Sound_GetInfoEvent(SoundManager_GetInfo);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),rootType);
+  rootType = Param_GetChangedEvent(SoundManager_ParamsChanged);
+  TaskType_SetHandler(globalData_0054ee3c,rootType);
+  rootType = Param_GetTableEvent(SoundManager_GetParams);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),rootType);
   globalData_00a83780 = ParamTable_New(1);
-  uVal1 = Param_String32(7,0);
-  ParamTable_Add(globalData_00a83780,local_44,local_24,uVal1);
-  return;
+  rootType = Param_String32(7,0);
+  ParamTable_Add(globalData_00a83780,localVar_44,localVar_24,rootType);
+  return 0;
 }

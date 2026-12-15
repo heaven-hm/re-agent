@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_GetSoundSource
  * Module    : radardish
- * Signature : uint32_t RadarDish_GetSoundSource(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t RadarDish_GetSoundSource(int32_t result, int32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "radardish.h"
 
-uint32_t RadarDish_GetSoundSource(int32_t arg1, int32_t *arg2)
+uint32_t RadarDish_GetSoundSource(int32_t result, int32_t * out)
 {
-  *arg2 = arg1 + 0x20;
-  arg2[1] = arg1 + 0x70;
-  arg2[2] = *(int32_t *)(arg1 + 0x178);
-  return;
+  *out = result + 0x20;
+  out[1] = result + 0x70;
+  out[2] = *((int32_t *)igi_ptr((uintptr_t)((result + 0x178))));
+  return 0;
 }

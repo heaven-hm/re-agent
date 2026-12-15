@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_JumpUpdate
  * Module    : human
- * Signature : uint32_t HumanPlayer_JumpUpdate(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,102 +15,102 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_JumpUpdate(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
 {
-  uint32_t uVal1;
-  CodePointer * cPtr2;
-  uint32_t uVal3;
-  int32_t iVal4;
+  uint32_t uintValue1;
+  CodePointer * charPtr2;
+  uint32_t dynamic;
+  int32_t intValue4;
 
-  HumanPlayer_UpdateFall(arg2);
-  uVal1 = *(uint32_t *)(arg1 + 8);
-  if ((uVal1 & 4) != 0) {
-    if (*(int32_t *)(arg2 + 0x6ec) != 0) {
-      uVal3 = Level_GetDynamic(*(int32_t *)(arg2 + 0x6ec) + 0x114);
-      iVal4 = Sound_Play(uVal3);
-      if (iVal4 != 0) {
-        Sound_SetPos(iVal4,arg2 + 0x6a8);
+  HumanPlayer_UpdateFall(param2);
+  uintValue1 = *(uint32_t *)(param1 + 8);
+  if ((uintValue1 & 4) != 0) {
+    if (*(int32_t *)(param2 + 0x6ec) != 0) {
+      dynamic = Level_GetDynamic(*(int32_t *)(param2 + 0x6ec) + 0x114);
+      intValue4 = Sound_Play(dynamic);
+      if (intValue4 != 0) {
+        Sound_SetPos(intValue4,param2 + 0x6a8);
       }
     }
-    *(uint32_t *)(arg2 + 0x664) = 0;
-    *(uint32_t *)(arg2 + 0x668) = 0;
-    *(uint32_t *)(arg2 + 0x66c) = 0;
-    *(uint32_t *)(arg2 + 0x670) = 0;
-    *(uint32_t *)(arg2 + 0x674) = 0;
-    *(uint32_t *)(arg2 + 0x678) = 0;
-    if ((*(uint32_t *)(arg1 + 8) & 0x40000) == 0) {
-      if ((uVal1 & 0x80) != 0) {
-        *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-        *(uint32_t *)(arg1 + 0x10) = 1;
-        cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 4);
-        *(CodePointer **)(arg1 + 0x14) = cPtr2;
-        (*cPtr2)(arg1,arg2);
-        return;
+    *(uint32_t *)(param2 + 0x664) = 0;
+    *(uint32_t *)(param2 + 0x668) = 0;
+    *(uint32_t *)(param2 + 0x66c) = 0;
+    *(uint32_t *)(param2 + 0x670) = 0;
+    *(uint32_t *)(param2 + 0x674) = 0;
+    *(uint32_t *)(param2 + 0x678) = 0;
+    if ((*(uint32_t *)(param1 + 8) & 0x40000) == 0) {
+      if ((uintValue1 & 0x80) != 0) {
+        *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+        *(uint32_t *)(param1 + 0x10) = 1;
+        charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 4);
+        *(CodePointer **)(param1 + 0x14) = charPtr2;
+        (*charPtr2)(param1,param2);
+        return 0;
       }
-      if ((uVal1 & 0x100) != 0) {
-        *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-        *(uint32_t *)(arg1 + 0x10) = 4;
-        cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x10);
-        *(CodePointer **)(arg1 + 0x14) = cPtr2;
-        (*cPtr2)(arg1,arg2);
-        return;
+      if ((uintValue1 & 0x100) != 0) {
+        *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+        *(uint32_t *)(param1 + 0x10) = 4;
+        charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x10);
+        *(CodePointer **)(param1 + 0x14) = charPtr2;
+        (*charPtr2)(param1,param2);
+        return 0;
       }
-      if ((uVal1 & 0x40) != 0) {
-        *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-        *(uint32_t *)(arg1 + 0x10) = 7;
-        cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x1c);
-        *(CodePointer **)(arg1 + 0x14) = cPtr2;
-        (*cPtr2)(arg1,arg2);
-        return;
+      if ((uintValue1 & 0x40) != 0) {
+        *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+        *(uint32_t *)(param1 + 0x10) = 7;
+        charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x1c);
+        *(CodePointer **)(param1 + 0x14) = charPtr2;
+        (*charPtr2)(param1,param2);
+        return 0;
       }
-      if ((uVal1 & 0x20) != 0) {
-        *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-        *(uint32_t *)(arg1 + 0x10) = 8;
-        cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x20);
-        *(CodePointer **)(arg1 + 0x14) = cPtr2;
-        (*cPtr2)(arg1,arg2);
-        return;
+      if ((uintValue1 & 0x20) != 0) {
+        *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+        *(uint32_t *)(param1 + 0x10) = 8;
+        charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x20);
+        *(CodePointer **)(param1 + 0x14) = charPtr2;
+        (*charPtr2)(param1,param2);
+        return 0;
       }
     }
     else {
-      if ((uVal1 & 0x80) != 0) {
-        *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-        *(uint32_t *)(arg1 + 0x10) = 9;
-        cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x24);
-        *(CodePointer **)(arg1 + 0x14) = cPtr2;
-        (*cPtr2)(arg1,arg2);
-        return;
+      if ((uintValue1 & 0x80) != 0) {
+        *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+        *(uint32_t *)(param1 + 0x10) = 9;
+        charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x24);
+        *(CodePointer **)(param1 + 0x14) = charPtr2;
+        (*charPtr2)(param1,param2);
+        return 0;
       }
-      if ((uVal1 & 0x100) != 0) {
-        *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-        *(uint32_t *)(arg1 + 0x10) = 0xc;
-        cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x30);
-        *(CodePointer **)(arg1 + 0x14) = cPtr2;
-        (*cPtr2)(arg1,arg2);
-        return;
+      if ((uintValue1 & 0x100) != 0) {
+        *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+        *(uint32_t *)(param1 + 0x10) = 0xc;
+        charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x30);
+        *(CodePointer **)(param1 + 0x14) = charPtr2;
+        (*charPtr2)(param1,param2);
+        return 0;
       }
-      if ((uVal1 & 0x40) != 0) {
-        *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-        *(uint32_t *)(arg1 + 0x10) = 0xf;
-        cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x3c);
-        *(CodePointer **)(arg1 + 0x14) = cPtr2;
-        (*cPtr2)(arg1,arg2);
-        return;
+      if ((uintValue1 & 0x40) != 0) {
+        *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+        *(uint32_t *)(param1 + 0x10) = 0xf;
+        charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x3c);
+        *(CodePointer **)(param1 + 0x14) = charPtr2;
+        (*charPtr2)(param1,param2);
+        return 0;
       }
-      if ((uVal1 & 0x20) != 0) {
-        *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-        *(uint32_t *)(arg1 + 0x10) = 0x10;
-        cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x40);
-        *(CodePointer **)(arg1 + 0x14) = cPtr2;
-        (*cPtr2)(arg1,arg2);
-        return;
+      if ((uintValue1 & 0x20) != 0) {
+        *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+        *(uint32_t *)(param1 + 0x10) = 0x10;
+        charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x40);
+        *(CodePointer **)(param1 + 0x14) = charPtr2;
+        (*charPtr2)(param1,param2);
+        return 0;
       }
     }
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0;
-    cPtr2 = (CodePointer *)**(uint32_t **)(arg1 + 4);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
+    *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+    *(uint32_t *)(param1 + 0x10) = 0;
+    charPtr2 = (CodePointer *)**(uint32_t **)(param1 + 4);
+    *(CodePointer **)(param1 + 0x14) = charPtr2;
+    (*charPtr2)(param1,param2);
   }
-  return;
+  return 0;
 }

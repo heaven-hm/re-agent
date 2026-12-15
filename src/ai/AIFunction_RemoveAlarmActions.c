@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_RemoveAlarmActions
  * Module    : ai
- * Signature : uint32_t AIFunction_RemoveAlarmActions(uint32_t *arg1)
+ * Signature : uint32_t AIFunction_RemoveAlarmActions(uint32_t * param1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_RemoveAlarmActions(uint32_t *arg1)
+uint32_t AIFunction_RemoveAlarmActions(uint32_t * param1)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint8_t ** uPtrPtr5;
-  uint8_t * stackPtrArr_18 [6];
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint8_t ** uintPtrPtr5;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal4 = *(int32_t *)(globalData_005bda58 + 0x83c);
-  uPtr1 = *(uint32_t **)(globalData_005bda58 + 0x8fc);
-  iVal3 = globalData_005bda58;
-  for (uPtr2 = (uint32_t *)**(uint32_t **)(globalData_005bda58 + 0x8fc); uPtr2 != (uint32_t *)0x0;
-      uPtr2 = (uint32_t *)*uPtr2) {
-    if (uPtr1[2] == iVal4) {
-      HumanAI_EndAction(iVal3,uPtr1);
-      iVal3 = globalData_005bda58;
+  intValue4 = *((int32_t *)igi_ptr((uintptr_t)((globalData_005bda58 + 0x83c))));
+  uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)((globalData_005bda58 + 0x8fc))));
+  intValue3 = globalData_005bda58;
+  for (uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(**(uint32_t **)(globalData_005bda58 + 0x8fc)))); uintPtr2 != (uint32_t *)0x0;
+      uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)))) {
+    if (uintPtr1[2] == intValue4) {
+      HumanAI_EndAction(intValue3,uintPtr1);
+      intValue3 = globalData_005bda58;
     }
-    uPtr1 = uPtr2;
+    uintPtr1 = uintPtr2;
   }
-  stackPtrArr_18[0] = (uint8_t *)0x1;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr5 = stackPtrArr_18;
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *arg1 = *uPtrPtr5;
-    uPtrPtr5 = uPtrPtr5 + 1;
-    arg1 = arg1 + 1;
+  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr5 = stackPtrArray_18;
+  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *param1 = *uintPtrPtr5;
+    uintPtrPtr5 = uintPtrPtr5 + 1;
+    param1 = param1 + 1;
   }
-  return;
+  return 0;
 }

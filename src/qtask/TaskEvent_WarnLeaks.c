@@ -17,14 +17,14 @@
 
 uint32_t TaskEvent_WarnLeaks(void)
 {
-  char * cPtr1;
+  char * charPtr1;
 
-  cPtr1 = &globalData_0054f932;
+  charPtr1 = &globalData_0054f932;
   do {
-    if (*cPtr1 != '\0') {
+    if (*charPtr1 != '\0') {
       Warning_Show(string_QTask_event_not_deallocated_0053618c);
     }
-    cPtr1 = cPtr1 + 6;
-  } while ((int32_t)cPtr1 < 0x54ff26);
-  return;
+    charPtr1 = charPtr1 + 6;
+  } while ((int32_t)charPtr1 < 0x54ff26);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_GetRealArg
  * Module    : qtask
- * Signature : long double Qvm_GetRealArg(uint32_t arg1, uint32_t arg2)
+ * Signature : long double Qvm_GetRealArg(uint32_t args, uint32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-long double Qvm_GetRealArg(uint32_t arg1, uint32_t arg2)
+long double Qvm_GetRealArg(uint32_t args, uint32_t index)
 {
-  float local_4;
+  float localVar_4;
 
-  local_4 = 0.0;
-  Qvm_GetArg(&local_4,4,arg1,arg2,2);
-  return (long double)local_4;
+  localVar_4 = 0.0;
+  Qvm_GetArg(&localVar_4,4,args,index,2);
+  return (long double)localVar_4;
 }

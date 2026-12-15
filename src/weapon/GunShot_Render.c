@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Render
  * Module    : weapon
- * Signature : uint32_t GunShot_Render(double arg1)
+ * Signature : uint32_t GunShot_Render(double text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,161 +15,161 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_Render(double arg1)
+uint32_t GunShot_Render(double text)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  float fVal3;
-  float fVal4;
-  int32_t iVal5;
-  int32_t iVal6;
+  int32_t intValue1;
+  int32_t intValue2;
+  float floatValue3;
+  float floatValue4;
+  int32_t intValue5;
+  int32_t intValue6;
   int32_t * ptrVal7;
-  float stackF_40;
-  float stackF_3c;
-  float stackF_38;
-  uint8_t stackArr_34 [8];
-  uint8_t stackArr_2c [8];
-  float stackF_24;
-  float stackF_20;
-  float stackF_1c;
-  float stackF_18;
-  float stackF_14;
-  float stackF_10;
-  float stackF_c;
-  float stackF_8;
-  float stackF_4;
+  float stackFloat_40;
+  float stackFloat_3c;
+  float stackFloat_38;
+  uint8_t stackBytes_34 [8];
+  uint8_t stackBytes_2c [8];
+  float stackFloat_24;
+  float stackFloat_20;
+  float stackFloat_1c;
+  float stackFloat_18;
+  float stackFloat_14;
+  float stackFloat_10;
+  float stackFloat_c;
+  float stackFloat_8;
+  float stackFloat_4;
 
-  iVal5 = (int32_t)arg1;
-  iVal1 = **(int32_t **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x6c));
-  if (((iVal1 != 0) && (iVal2 = *(int32_t *)(iVal1 + 300), iVal2 != 0)) && (*(int32_t *)(iVal2 + 0x20) != 0)
+  intValue5 = (int32_t)text;
+  intValue1 = **(int32_t **)(uintptr_t)(int64_t)(((int32_t)text + 0x6c));
+  if (((intValue1 != 0) && (intValue2 = *(int32_t *)(intValue1 + 300), intValue2 != 0)) && (*(int32_t *)(intValue2 + 0x20) != 0)
      ) {
-    stackF_c = (float)(*(int32_t *)(iVal2 + 0x14) - *(int32_t *)(iVal2 + 8)) * 0.003921569;
-    iVal6 = 0;
-    stackF_8 = (float)(*(int32_t *)(iVal2 + 0x18) - *(int32_t *)(iVal2 + 0xc)) * 0.003921569;
-    stackF_4 = (float)(*(int32_t *)(iVal2 + 0x1c) - *(int32_t *)(iVal2 + 0x10)) * 0.003921569;
-    if (0 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x9c))) {
-      ptrVal7 = (int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x900));
+    stackFloat_c = (float)(*(int32_t *)(intValue2 + 0x14) - *(int32_t *)(intValue2 + 8)) * 0.003921569;
+    intValue6 = 0;
+    stackFloat_8 = (float)(*(int32_t *)(intValue2 + 0x18) - *(int32_t *)(intValue2 + 0xc)) * 0.003921569;
+    stackFloat_4 = (float)(*(int32_t *)(intValue2 + 0x1c) - *(int32_t *)(intValue2 + 0x10)) * 0.003921569;
+    if (0 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)text + 0x9c))) {
+      ptrVal7 = (int32_t *)(uintptr_t)(int64_t)(((int32_t)text + 0x900));
       do {
-        iVal2 = *ptrVal7;
-        fVal3 = *(float *)(iVal2 + 0x38) / *(float *)(iVal2 + 0x40);
-        fVal4 = *(float *)(iVal2 + 0x3c) / *(float *)(iVal2 + 0x40);
-        stackF_18 = fVal3 * stackF_c + (float)*(int32_t *)(*(int32_t *)(iVal1 + 300) + 8) * 0.003921569;
-        stackF_14 = fVal3 * stackF_8 + (float)*(int32_t *)(*(int32_t *)(iVal1 + 300) + 0xc) * 0.003921569;
-        stackF_10 = fVal3 * stackF_4 + (float)*(int32_t *)(*(int32_t *)(iVal1 + 300) + 0x10) * 0.003921569;
-        if (0.0 <= stackF_18) {
-          if (1.0 < stackF_18) {
-            stackF_18 = 1.0;
+        intValue2 = *ptrVal7;
+        floatValue3 = *(float *)(intValue2 + 0x38) / *(float *)(intValue2 + 0x40);
+        floatValue4 = *(float *)(intValue2 + 0x3c) / *(float *)(intValue2 + 0x40);
+        stackFloat_18 = floatValue3 * stackFloat_c + (float)*(int32_t *)(*(int32_t *)(intValue1 + 300) + 8) * 0.003921569;
+        stackFloat_14 = floatValue3 * stackFloat_8 + (float)*(int32_t *)(*(int32_t *)(intValue1 + 300) + 0xc) * 0.003921569;
+        stackFloat_10 = floatValue3 * stackFloat_4 + (float)*(int32_t *)(*(int32_t *)(intValue1 + 300) + 0x10) * 0.003921569;
+        if (0.0 <= stackFloat_18) {
+          if (1.0 < stackFloat_18) {
+            stackFloat_18 = 1.0;
           }
         }
         else {
-          stackF_18 = 0.0;
+          stackFloat_18 = 0.0;
         }
-        if (0.0 <= stackF_14) {
-          if (1.0 < stackF_14) {
-            stackF_14 = 1.0;
+        if (0.0 <= stackFloat_14) {
+          if (1.0 < stackFloat_14) {
+            stackFloat_14 = 1.0;
           }
         }
         else {
-          stackF_14 = 0.0;
+          stackFloat_14 = 0.0;
         }
-        if (0.0 <= stackF_10) {
-          if (1.0 < stackF_10) {
-            stackF_10 = 1.0;
+        if (0.0 <= stackFloat_10) {
+          if (1.0 < stackFloat_10) {
+            stackFloat_10 = 1.0;
           }
         }
         else {
-          stackF_10 = 0.0;
+          stackFloat_10 = 0.0;
         }
-        stackF_24 = fVal4 * stackF_c + (float)*(int32_t *)(*(int32_t *)(iVal1 + 300) + 8) * 0.003921569;
-        stackF_20 = fVal4 * stackF_8 + (float)*(int32_t *)(*(int32_t *)(iVal1 + 300) + 0xc) * 0.003921569;
-        stackF_1c = fVal4 * stackF_4 + (float)*(int32_t *)(*(int32_t *)(iVal1 + 300) + 0x10) * 0.003921569;
-        if (0.0 <= stackF_24) {
-          if (1.0 < stackF_24) {
-            stackF_24 = 1.0;
+        stackFloat_24 = floatValue4 * stackFloat_c + (float)*(int32_t *)(*(int32_t *)(intValue1 + 300) + 8) * 0.003921569;
+        stackFloat_20 = floatValue4 * stackFloat_8 + (float)*(int32_t *)(*(int32_t *)(intValue1 + 300) + 0xc) * 0.003921569;
+        stackFloat_1c = floatValue4 * stackFloat_4 + (float)*(int32_t *)(*(int32_t *)(intValue1 + 300) + 0x10) * 0.003921569;
+        if (0.0 <= stackFloat_24) {
+          if (1.0 < stackFloat_24) {
+            stackFloat_24 = 1.0;
           }
         }
         else {
-          stackF_24 = 0.0;
+          stackFloat_24 = 0.0;
         }
-        if (0.0 <= stackF_20) {
-          if (1.0 < stackF_20) {
-            stackF_20 = 1.0;
+        if (0.0 <= stackFloat_20) {
+          if (1.0 < stackFloat_20) {
+            stackFloat_20 = 1.0;
           }
         }
         else {
-          stackF_20 = 0.0;
+          stackFloat_20 = 0.0;
         }
-        if (0.0 <= stackF_1c) {
-          if (1.0 < stackF_1c) {
-            stackF_1c = 1.0;
+        if (0.0 <= stackFloat_1c) {
+          if (1.0 < stackFloat_1c) {
+            stackFloat_1c = 1.0;
           }
         }
         else {
-          stackF_1c = 0.0;
+          stackFloat_1c = 0.0;
         }
-        stackF_40 = *(float *)(iVal2 + 0x38) / *(float *)(iVal2 + 0x40);
-        if (0.0 <= stackF_40) {
-          if (1.0 < stackF_40) {
-            stackF_40 = 1.0;
+        stackFloat_40 = *(float *)(intValue2 + 0x38) / *(float *)(intValue2 + 0x40);
+        if (0.0 <= stackFloat_40) {
+          if (1.0 < stackFloat_40) {
+            stackFloat_40 = 1.0;
           }
         }
         else {
-          stackF_40 = 0.0;
+          stackFloat_40 = 0.0;
         }
-        arg1 = *(float *)(iVal2 + 0x3c) / *(float *)(iVal2 + 0x40);
-        if (0.0 <= arg1) {
-          if (1.0 < arg1) {
-            arg1 = 1.0;
+        text = *(float *)(intValue2 + 0x3c) / *(float *)(intValue2 + 0x40);
+        if (0.0 <= text) {
+          if (1.0 < text) {
+            text = 1.0;
           }
         }
         else {
-          arg1 = 0.0;
+          text = 0.0;
         }
-        TransContext_Project(stackArr_34,&stackF_3c,iVal2);
-        TransContext_Project(stackArr_2c,&stackF_38,*ptrVal7 + 0x18);
-        if (stackF_38 < 0.0 == stackF_3c < 0.0) {
-          if (0.0 <= stackF_38) {
-            if (2.048e+06 < stackF_38) {
-              stackF_38 = 2.048e+06;
+        TransContext_Project(stackBytes_34,&stackFloat_3c,intValue2);
+        TransContext_Project(stackBytes_2c,&stackFloat_38,*ptrVal7 + 0x18);
+        if (stackFloat_38 < 0.0 == stackFloat_3c < 0.0) {
+          if (0.0 <= stackFloat_38) {
+            if (2.048e+06 < stackFloat_38) {
+              stackFloat_38 = 2.048e+06;
             }
           }
           else {
-            stackF_38 = 0.0;
+            stackFloat_38 = 0.0;
           }
-          if (0.0 <= stackF_3c) {
-            if (2.048e+06 < stackF_3c) {
-              stackF_3c = 2.048e+06;
+          if (0.0 <= stackFloat_3c) {
+            if (2.048e+06 < stackFloat_3c) {
+              stackFloat_3c = 2.048e+06;
             }
           }
           else {
-            stackF_3c = 0.0;
+            stackFloat_3c = 0.0;
           }
-          stackF_40 = (1.0 - stackF_3c * 4.882813e-07 * 0.1) * stackF_40;
-          arg1 = (1.0 - stackF_38 * 4.882813e-07 * 0.1) * arg1;
-          if (stackF_40 <= 0.2) {
-            stackF_40 = 0.2;
+          stackFloat_40 = (1.0 - stackFloat_3c * 4.882813e-07 * 0.1) * stackFloat_40;
+          text = (1.0 - stackFloat_38 * 4.882813e-07 * 0.1) * text;
+          if (stackFloat_40 <= 0.2) {
+            stackFloat_40 = 0.2;
           }
-          if (arg1 <= 0.2) {
-            arg1 = 0.2;
+          if (text <= 0.2) {
+            text = 0.2;
           }
-          SoundSys_StopSoundSample(*ptrVal7,*ptrVal7 + 0x18,&stackF_18,stackF_40,&stackF_24,arg1);
+          SoundSys_StopSoundSample(*ptrVal7,*ptrVal7 + 0x18,&stackFloat_18,stackFloat_40,&stackFloat_24,text);
         }
         else if (*(int32_t *)(*ptrVal7 + 0xc0) == 0) {
           GunShot_AddTrailPoly
-                    (iVal5,iVal6,stackF_40,arg1,stackF_18,stackF_14,stackF_10,stackF_24,stackF_20
-                     ,stackF_1c,0.0 < stackF_3c);
+                    (intValue5,intValue6,stackFloat_40,text,stackFloat_18,stackFloat_14,stackFloat_10,stackFloat_24,stackFloat_20
+                     ,stackFloat_1c,0.0 < stackFloat_3c);
         }
-        iVal2 = *ptrVal7;
-        iVal6 = iVal6 + 1;
+        intValue2 = *ptrVal7;
+        intValue6 = intValue6 + 1;
         ptrVal7 = ptrVal7 + 1;
-        *(uint32_t *)(iVal2 + 0x34) = 0;
-      } while (iVal6 < *(int32_t *)(iVal5 + 0x9c));
+        *(uint32_t *)(intValue2 + 0x34) = 0;
+      } while (intValue6 < *(int32_t *)(intValue5 + 0x9c));
     }
   }
-  if (0 < *(int32_t *)(*(int32_t *)(iVal5 + 0x914) + 0x9c)) {
-    PolyList_SetPos(*(int32_t *)(iVal5 + 0x914),iVal5 + 0x518);
-    (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(iVal5 + 0x914) + 0x1c) * 4))
-              (*(int32_t *)(iVal5 + 0x914),0);
+  if (0 < *(int32_t *)(*(int32_t *)(intValue5 + 0x914) + 0x9c)) {
+    PolyList_SetPos(*(int32_t *)(intValue5 + 0x914),intValue5 + 0x518);
+    (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(intValue5 + 0x914) + 0x1c) * 4))
+              (*(int32_t *)(intValue5 + 0x914),0);
   }
-  return;
+  return 0;
 }

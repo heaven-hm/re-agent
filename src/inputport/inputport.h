@@ -15,9 +15,9 @@ extern "C" {
 
 uint32_t InputPort_Init();
 uint32_t InputPort_InputHandler();
-uint32_t InputPort_LoadParameters();
 uint32_t InputPort_New();
 uint32_t InputPort_ResetUnused();
+uint32_t InputPort_Run();
 uint32_t InputPort_Setup();
 uint32_t InputPort_Shutdown();
 

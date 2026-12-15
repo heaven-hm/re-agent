@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_Hide
  * Module    : genericpickup
- * Signature : uint32_t GenericPickup_Hide(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t GenericPickup_Hide(int32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "genericpickup.h"
 
-uint32_t GenericPickup_Hide(int32_t arg1, uint32_t arg2)
+uint32_t GenericPickup_Hide(int32_t param1, uint32_t param2)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
+  uint32_t world;
+  uint32_t event1;
+  uint32_t * uintPtr4;
 
-  if (*(char *)(arg1 + 0x11a) != '\0') {
-    Sector_RemoveObject(arg1);
-    uVal2 = Game_GetWorld(arg1);
-    DynCube_Remove(uVal2);
-    *(uint8_t *)(arg1 + 0x11a) = 0;
+  if (*(char *)(param1 + 0x11a) != '\0') {
+    Sector_RemoveObject(param1);
+    world = Game_GetWorld(param1);
+    DynCube_Remove(world);
+    *(uint8_t *)(param1 + 0x11a) = 0;
   }
-  uPtr4 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr4 != 0) && (uPtr4 != (uint32_t *)0x0)) {
+  uintPtr4 = *(uint32_t **)(param1 + 8);
+  if ((*uintPtr4 != 0) && (uintPtr4 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr4;
+      ptrVal1 = (int32_t *)*uintPtr4;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal3 = 0;
+        event1 = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        event1 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = event1;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal3 = World_GetEvent1();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]] != (CodePointer *)0x0)
+      event1 = World_GetEvent1();
+      if ((CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]])(uPtr4,arg2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]])(uintPtr4,param2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr4 != (uint32_t *)0x0);
+      uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr4 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

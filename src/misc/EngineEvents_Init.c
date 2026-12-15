@@ -17,7 +17,7 @@
 
 uint32_t EngineEvents_Init(void)
 {
-  globalData_00a845e1 = QTask_UnableToAllocateEven(0);
-  globalData_00a845e0 = QTask_UnableToAllocateEven(0);
-  return;
+  globalData_00a845e1 = TaskEvent_Alloc(0);
+  globalData_00a845e0 = TaskEvent_Alloc(0);
+  return 0;
 }

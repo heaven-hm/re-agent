@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_ParseDef
  * Module    : vehicle
- * Signature : uint32_t Rotor_ParseDef(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Rotor_ParseDef(uint32_t unused, int32_t * valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_ParseDef(uint32_t arg1, int32_t *arg2)
+uint32_t Rotor_ParseDef(uint32_t unused, int32_t * valueA)
 {
-  int32_t iVal1;
-  uint8_t * uPtr2;
-  int32_t iVal3;
-  uint8_t uVal4;
-  uint32_t uVal5;
-  long double fVal6;
+  int32_t intValue1;
+  uint8_t * uintPtr2;
+  int32_t intValue3;
+  uint8_t argInt;
+  uint32_t argInt2;
+  long double argReal;
 
-  iVal1 = arg2[2];
-  uPtr2 = (uint8_t *)*arg2;
-  iVal3 = arg2[1];
-  uVal4 = Script_GetArgInt(iVal3,iVal1);
-  *uPtr2 = uVal4;
-  uVal4 = Script_GetArgInt(iVal3,iVal1 + 1);
-  uPtr2[1] = uVal4;
-  uVal5 = Script_GetArgInt(iVal3,iVal1 + 2);
-  *(uint32_t *)(uPtr2 + 0xc) = uVal5;
-  fVal6 = (long double)Script_GetArgReal(iVal3,iVal1 + 3);
-  *(float *)(uPtr2 + 4) = (float)(fVal6 * (long double)0.017453293005625408);
-  fVal6 = (long double)Script_GetArgReal(iVal3,iVal1 + 4);
-  *(float *)(uPtr2 + 8) = (float)fVal6;
-  Script_GetArgString(iVal3,iVal1 + 5,uPtr2 + 0x10,0x10);
-  return;
+  intValue1 = valueA[2];
+  uintPtr2 = (uint8_t *)*valueA;
+  intValue3 = valueA[1];
+  argInt = Script_GetArgInt(intValue3,intValue1);
+  *uintPtr2 = argInt;
+  argInt = Script_GetArgInt(intValue3,intValue1 + 1);
+  uintPtr2[1] = argInt;
+  argInt2 = Script_GetArgInt(intValue3,intValue1 + 2);
+  *(uint32_t *)(uintPtr2 + 0xc) = argInt2;
+  argReal = (long double)Script_GetArgReal(intValue3,intValue1 + 3);
+  *(float *)(uintPtr2 + 4) = (float)(argReal * (long double)0.017453293005625408);
+  argReal = (long double)Script_GetArgReal(intValue3,intValue1 + 4);
+  *(float *)(uintPtr2 + 8) = (float)argReal;
+  Script_GetArgString(intValue3,intValue1 + 5,uintPtr2 + 0x10,0x10);
+  return 0;
 }

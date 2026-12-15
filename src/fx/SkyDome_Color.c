@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Color
  * Module    : fx
- * Signature : uint32_t SkyDome_Color(float *arg1, float *arg2, float *arg3, float *arg4, double arg5, double arg6)
+ * Signature : uint32_t SkyDome_Color(float * vecC0, float * vecC1, float * vecC2, float * vecC3, double unsignedValue, double value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "fx.h"
 
-uint32_t SkyDome_Color(float *arg1, float *arg2, float *arg3, float *arg4, double arg5, double arg6)
+uint32_t SkyDome_Color(float * vecC0, float * vecC1, float * vecC2, float * vecC3, double unsignedValue, double value)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t local_24;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  uint32_t localVar_24;
 
-  fVal1 = (*arg2 - *arg1) * arg5 + *arg1;
-  fVal2 = (arg2[1] - arg1[1]) * arg5 + arg1[1];
-  fVal3 = (arg2[2] - arg1[2]) * arg5 + arg1[2];
-  local_24 = (uint32_t)(int64_t)
-                   ROUND(((((*arg4 - *arg3) * arg5 + *arg3) - fVal1) * arg6 + fVal1)
+  floatValue1 = (*vecC1 - *vecC0) * unsignedValue + *vecC0;
+  floatValue2 = (vecC1[1] - vecC0[1]) * unsignedValue + vecC0[1];
+  floatValue3 = (vecC1[2] - vecC0[2]) * unsignedValue + vecC0[2];
+  localVar_24 = (uint32_t)(int64_t)
+                   ROUND(((((*vecC3 - *vecC2) * unsignedValue + *vecC2) - floatValue1) * value + floatValue1)
                          * 255.0);
-  uVal4 = local_24;
-  if (0xfe < (int32_t)local_24) {
-    uVal4 = 0xff;
+  uintValue4 = localVar_24;
+  if (0xfe < (int32_t)localVar_24) {
+    uintValue4 = 0xff;
   }
-  local_24 = (uint32_t)(int64_t)
-                   ROUND(((((arg4[1] - arg3[1]) * arg5 + arg3[1]) - fVal2) * arg6 +
-                         fVal2) * 255.0);
-  uVal5 = local_24;
-  if (0xfe < (int32_t)local_24) {
-    uVal5 = 0xff;
+  localVar_24 = (uint32_t)(int64_t)
+                   ROUND(((((vecC3[1] - vecC2[1]) * unsignedValue + vecC2[1]) - floatValue2) * value +
+                         floatValue2) * 255.0);
+  uintValue5 = localVar_24;
+  if (0xfe < (int32_t)localVar_24) {
+    uintValue5 = 0xff;
   }
-  local_24 = (uint32_t)(int64_t)
-                   ROUND(((((arg4[2] - arg3[2]) * arg5 + arg3[2]) - fVal3) * arg6 +
-                         fVal3) * 255.0);
-  if (0xfe < (int32_t)local_24) {
-    local_24 = 0xff;
+  localVar_24 = (uint32_t)(int64_t)
+                   ROUND(((((vecC3[2] - vecC2[2]) * unsignedValue + vecC2[2]) - floatValue3) * value +
+                         floatValue3) * 255.0);
+  if (0xfe < (int32_t)localVar_24) {
+    localVar_24 = 0xff;
   }
-  return (uVal4 << 8 | uVal5) << 8 | local_24;
+  return (uintValue4 << 8 | uintValue5) << 8 | localVar_24;
 }

@@ -20,8 +20,8 @@ uint32_t AnimScaleTask_Open(void)
   Unresolved_004A54A0();
   AnimTask_GetType();
   globalData_0054f68c = TaskType_New();
-  QTask_RemoveEventCallback();
-  QTask_TriggerEvent();
+  TaskType_SetHandler();
+  TaskType_SetHandler2();
   globalData_00a84394 = ParamTable_New();
   Param_ObjectPos();
   ParamTable_Add();
@@ -35,5 +35,5 @@ uint32_t AnimScaleTask_Open(void)
   ParamTable_Add();
   AnimData_GetType();
   ParamTable_Add();
-  return;
+  return 0;
 }

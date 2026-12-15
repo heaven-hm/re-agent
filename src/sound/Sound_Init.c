@@ -21,5 +21,5 @@ uint32_t Sound_Init(void)
   Mixer_Init();
   Sound_InitDirectSound();
   Stream_Init();
-  return;
+  return 0;
 }

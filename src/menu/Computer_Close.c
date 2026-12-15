@@ -18,5 +18,5 @@
 uint32_t Computer_Close(void)
 {
   TaskType_Free(globalData_005be2c4);
-  return;
+  return 0;
 }

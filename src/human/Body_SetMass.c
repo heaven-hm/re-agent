@@ -3,7 +3,7 @@
  *
  * Name      : Body_SetMass
  * Module    : human
- * Signature : uint32_t Body_SetMass(float *arg1, double arg2, double arg3, double arg4, double arg5)
+ * Signature : uint32_t Body_SetMass(float * valueB, double mass, double indexX, double indexY, double indexZ)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-uint32_t Body_SetMass(float *arg1, double arg2, double arg3, double arg4, double arg5)
+uint32_t Body_SetMass(float * valueB, double mass, double indexX, double indexY, double indexZ)
 {
-  *arg1 = arg2;
-  arg1[3] = 1.0 / arg3;
-  arg1[4] = 1.0 / arg4;
-  arg1[5] = 1.0 / arg5;
-  arg1[1] = 1.0 / arg2;
-  Body_Reset(arg1);
-  return;
+  *valueB = mass;
+  valueB[3] = 1.0 / indexX;
+  valueB[4] = 1.0 / indexY;
+  valueB[5] = 1.0 / indexZ;
+  valueB[1] = 1.0 / mass;
+  Body_Reset(valueB);
+  return 0;
 }

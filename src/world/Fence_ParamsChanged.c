@@ -3,7 +3,7 @@
  *
  * Name      : Fence_ParamsChanged
  * Module    : world
- * Signature : uint32_t Fence_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Fence_ParamsChanged(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "world.h"
 
-uint32_t Fence_ParamsChanged(int32_t arg1)
+uint32_t Fence_ParamsChanged(int32_t filePtr)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  long double fVal4;
+  float floatValue1;
+  int32_t find;
+  uint32_t world;
+  long double radius;
 
-  iVal2 = VirModel_Find(arg1 + 0x10c);
-  if (iVal2 != 0) {
-    RigidDynCubeObj_SetModel(arg1,iVal2);
+  find = VirModel_Find(filePtr + 0x10c);
+  if (find != 0) {
+    RigidDynCubeObj_SetModel(filePtr,find);
   }
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(filePtr + 0x9c) <= *(float *)(filePtr + 0xa0)) {
+    floatValue1 = *(float *)(filePtr + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(filePtr + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(filePtr + 0x98) <= floatValue1) {
+    if (*(float *)(filePtr + 0x9c) <= *(float *)(filePtr + 0xa0)) {
+      floatValue1 = *(float *)(filePtr + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(filePtr + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(filePtr + 0x98);
   }
-  fVal4 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  uVal3 = Game_GetWorld(arg1,arg1 + 0xf0,(float)(fVal4 * (long double)fVal1));
-  DynCube_Move(uVal3);
-  Matrix_SetRotZ(arg1 + 0x70,*(uint32_t *)(arg1 + 0x108));
-  VarString_Bind(arg1 + 0x120,arg1);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(filePtr + 0x6c));
+  world = Game_GetWorld(filePtr,filePtr + 0xf0,(float)(radius * (long double)floatValue1));
+  DynCube_Move(world);
+  Matrix_SetRotZ(filePtr + 0x70,*(uint32_t *)(filePtr + 0x108));
+  VarString_Bind(filePtr + 0x120,filePtr);
+  return 0;
 }

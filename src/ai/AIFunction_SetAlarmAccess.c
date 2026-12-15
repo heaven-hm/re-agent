@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_SetAlarmAccess
  * Module    : ai
- * Signature : uint32_t AIFunction_SetAlarmAccess(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t AIFunction_SetAlarmAccess(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_SetAlarmAccess(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t AIFunction_SetAlarmAccess(uint32_t * out, uint32_t data, uint32_t args)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint8_t ** uPtrPtr3;
-  uint8_t * stackPtrArr_18 [6];
+  uint32_t argInt;
+  int32_t intValue2;
+  uint8_t ** uintPtrPtr3;
+  uint8_t * stackPtrArray_18 [6];
 
-  uVal1 = Script_GetArgInt(arg3,0);
-  stackPtrArr_18[0] = (uint8_t *)0x1;
-  *(uint32_t *)(globalData_005bda58 + 0x3acc) = uVal1;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr3 = stackPtrArr_18;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtrPtr3;
-    uPtrPtr3 = uPtrPtr3 + 1;
-    arg1 = arg1 + 1;
+  argInt = Script_GetArgInt(args,0);
+  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
+  *((uint32_t *)igi_ptr((uintptr_t)((globalData_005bda58 + 0x3acc)))) = argInt;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr3 = stackPtrArray_18;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *out = *uintPtrPtr3;
+    uintPtrPtr3 = uintPtrPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

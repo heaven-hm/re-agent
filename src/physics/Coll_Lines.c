@@ -3,7 +3,7 @@
  *
  * Name      : Coll_Lines
  * Module    : physics
- * Signature : uint32_t Coll_Lines(int32_t arg1, uint32_t *arg2, double *arg3, double *arg4, int32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
+ * Signature : uint32_t Coll_Lines(int32_t task, uint32_t * results, double * starts, double * ends, int32_t count, uint32_t unknownValue, uint32_t unk2, uint32_t flags)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,277 +15,277 @@
  */
 #include "physics.h"
 
-uint32_t Coll_Lines(int32_t arg1, uint32_t *arg2, double *arg3, double *arg4, int32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
+uint32_t Coll_Lines(int32_t task, uint32_t * results, double * starts, double * ends, int32_t count, uint32_t unknownValue, uint32_t unk2, uint32_t flags)
 {
   uint32_t _arg6;
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  double * dPtr4;
-  uint32_t uVal5;
+  uint32_t uintValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  double * doublePtr4;
+  uint32_t uintValue5;
   int32_t * ptrVal6;
-  double * dPtr7;
+  double * doublePtr7;
   int32_t * ptrVal8;
-  uint32_t * uPtr9;
+  uint32_t * uintPtr9;
   int32_t * ptrVal10;
-  long double fVal11;
-  int32_t * local_19c;
-  uint32_t local_198;
-  uint32_t local_194;
-  char local_190;
-  uint8_t local_110;
-  uint32_t local_10c;
-  uint32_t local_108;
-  uint8_t local_104 [8];
-  int32_t local_fc [12];
-  int32_t local_cc;
-  int32_t local_c8;
-  int32_t local_c4;
-  int32_t local_b8;
-  int32_t local_b4;
-  int32_t local_a4;
-  int32_t local_a0;
-  uint32_t local_90;
-  uint32_t local_8c;
-  uint32_t local_88;
-  uint32_t local_84;
-  uint32_t local_80;
-  uint32_t local_7c;
-  uint32_t local_78;
-  uint32_t local_74;
-  int32_t local_70;
-  int32_t local_6c;
-  double * local_64;
-  double * local_60;
-  int32_t local_5c;
-  uint8_t local_58;
-  uint32_t local_54;
-  uint32_t local_50;
-  uint32_t local_4c;
-  uint32_t local_48;
-  uint32_t * local_44;
-  int32_t local_40;
-  double local_3c;
-  double local_34;
-  double local_2c;
-  double local_24;
-  double local_1c;
-  double local_14;
-  uint64_t local_c;
+  long double floatValue11;
+  int32_t * localVar_19c;
+  uint32_t localVar_198;
+  uint32_t localVar_194;
+  char localVar_190;
+  uint8_t localVar_110;
+  uint32_t localVar_10c;
+  uint32_t localVar_108;
+  uint8_t localVar_104 [8];
+  int32_t localVar_fc [12];
+  int32_t localVar_cc;
+  int32_t localVar_c8;
+  int32_t localVar_c4;
+  int32_t localVar_b8;
+  int32_t localVar_b4;
+  int32_t localVar_a4;
+  int32_t localVar_a0;
+  uint32_t localVar_90;
+  uint32_t localVar_8c;
+  uint32_t localVar_88;
+  uint32_t localVar_84;
+  uint32_t localVar_80;
+  uint32_t localVar_7c;
+  uint32_t localVar_78;
+  uint32_t localVar_74;
+  int32_t localVar_70;
+  int32_t localVar_6c;
+  double * localVar_64;
+  double * localVar_60;
+  int32_t localVar_5c;
+  uint8_t localVar_58;
+  uint32_t localVar_54;
+  uint32_t localVar_50;
+  uint32_t localVar_4c;
+  uint32_t localVar_48;
+  uint32_t * localVar_44;
+  int32_t localVar_40;
+  double localVar_3c;
+  double localVar_34;
+  double localVar_2c;
+  double localVar_24;
+  double localVar_1c;
+  double localVar_14;
+  uint64_t localVar_c;
 
-  local_c = (double)((uint64_t)(((uint64_t)(1) << 32) | ((uint64_t)((int32_t)local_c) & 0xFFFFFFFFULL)));
-  if (arg5 != 0) {
-    globalData_00a44390 = globalData_00a44390 + arg5;
+  localVar_c = (double)((uint64_t)(((uint64_t)(1) << 32) | ((uint64_t)((int32_t)localVar_c) & 0xFFFFFFFFULL)));
+  if (count != 0) {
+    globalData_00a44390 = globalData_00a44390 + count;
     globalData_00a4438c = globalData_00a4438c + 1;
-    dPtr4 = arg3;
-    dPtr7 = &local_3c;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *(uint32_t *)dPtr7 = *(uint32_t *)dPtr4;
-      dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
-      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+    doublePtr4 = starts;
+    doublePtr7 = &localVar_3c;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *(uint32_t *)doublePtr7 = *(uint32_t *)doublePtr4;
+      doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
+      doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
     }
-    dPtr4 = arg3;
-    dPtr7 = &local_24;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *(uint32_t *)dPtr7 = *(uint32_t *)dPtr4;
-      dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
-      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+    doublePtr4 = starts;
+    doublePtr7 = &localVar_24;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *(uint32_t *)doublePtr7 = *(uint32_t *)doublePtr4;
+      doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
+      doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
     }
-    if (0 < arg5) {
-      local_40 = arg5;
-      dPtr4 = arg3;
-      arg3 = (double *)(arg2 + 2);
+    if (0 < count) {
+      localVar_40 = count;
+      doublePtr4 = starts;
+      starts = (double *)(results + 2);
       do {
-        if ((*dPtr4 != *arg4) || (dPtr4[1] != arg4[1])) {
-          local_c = (double)((uint64_t)local_c & 0xffffffff);
+        if ((*doublePtr4 != *ends) || (doublePtr4[1] != ends[1])) {
+          localVar_c = (double)((uint64_t)localVar_c & 0xffffffff);
         }
-        if (*dPtr4 <= local_3c) {
-          if (*dPtr4 < local_24) {
-            local_24 = *dPtr4;
+        if (*doublePtr4 <= localVar_3c) {
+          if (*doublePtr4 < localVar_24) {
+            localVar_24 = *doublePtr4;
           }
         }
         else {
-          local_3c = *dPtr4;
+          localVar_3c = *doublePtr4;
         }
-        if (dPtr4[1] <= local_34) {
-          if (dPtr4[1] < local_1c) {
-            local_1c = dPtr4[1];
+        if (doublePtr4[1] <= localVar_34) {
+          if (doublePtr4[1] < localVar_1c) {
+            localVar_1c = doublePtr4[1];
           }
         }
         else {
-          local_34 = dPtr4[1];
+          localVar_34 = doublePtr4[1];
         }
-        if (dPtr4[2] <= local_2c) {
-          if (dPtr4[2] < local_14) {
-            local_14 = dPtr4[2];
+        if (doublePtr4[2] <= localVar_2c) {
+          if (doublePtr4[2] < localVar_14) {
+            localVar_14 = doublePtr4[2];
           }
         }
         else {
-          local_2c = dPtr4[2];
+          localVar_2c = doublePtr4[2];
         }
-        if (*arg4 <= local_3c) {
-          if (*arg4 < local_24) {
-            local_24 = *arg4;
+        if (*ends <= localVar_3c) {
+          if (*ends < localVar_24) {
+            localVar_24 = *ends;
           }
         }
         else {
-          local_3c = *arg4;
+          localVar_3c = *ends;
         }
-        if (arg4[1] <= local_34) {
-          if (arg4[1] < local_1c) {
-            local_1c = arg4[1];
+        if (ends[1] <= localVar_34) {
+          if (ends[1] < localVar_1c) {
+            localVar_1c = ends[1];
           }
         }
         else {
-          local_34 = arg4[1];
+          localVar_34 = ends[1];
         }
-        if (arg4[2] <= local_2c) {
-          if (arg4[2] < local_14) {
-            local_14 = arg4[2];
+        if (ends[2] <= localVar_2c) {
+          if (ends[2] < localVar_14) {
+            localVar_14 = ends[2];
           }
         }
         else {
-          local_2c = arg4[2];
+          localVar_2c = ends[2];
         }
-        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x50)) = 0;
-        *arg2 = 0;
-        dPtr7 = arg4;
-        uPtr9 = (uint32_t *)arg3;
-        for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-          *uPtr9 = *(uint32_t *)dPtr7;
-          dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
-          uPtr9 = uPtr9 + 1;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)starts + 0x50)) = 0;
+        *results = 0;
+        doublePtr7 = ends;
+        uintPtr9 = (uint32_t *)starts;
+        for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+          *uintPtr9 = *(uint32_t *)doublePtr7;
+          doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
+          uintPtr9 = uintPtr9 + 1;
         }
-        arg2 = arg2 + 0x1c;
-        arg3 = (double *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x70));
-        dPtr4 = dPtr4 + 3;
-        arg4 = arg4 + 3;
-        local_40 = local_40 + -1;
-      } while (local_40 != 0);
-      local_40 = 0;
-      arg3 = dPtr4;
+        results = results + 0x1c;
+        starts = (double *)(uintptr_t)(int64_t)(((int32_t)starts + 0x70));
+        doublePtr4 = doublePtr4 + 3;
+        ends = ends + 3;
+        localVar_40 = localVar_40 + -1;
+      } while (localVar_40 != 0);
+      localVar_40 = 0;
+      starts = doublePtr4;
     }
-    local_3c = local_3c + 2.0;
-    arg3 = arg3 + arg5 * -3;
-    arg4 = arg4 + arg5 * -3;
-    local_34 = local_34 + 2.0;
-    local_2c = local_2c + 16387.0;
-    arg2 = arg2 + arg5 * -0x1c;
-    local_58 = arg6;
-    local_24 = local_24 - 2.0;
-    iVal2 = 0;
-    local_1c = local_1c - 2.0;
-    local_54 = arg7;
-    local_5c = arg5;
-    local_50 = 0;
-    local_4c = 0;
-    local_48 = 0x41424344;
-    local_14 = local_14 - 16387.0;
-    local_64 = arg3;
-    local_60 = arg4;
-    local_44 = arg2;
-    if ((arg8 & 0x7fffffff) != 0) {
-      if (igi_subpiece32((const void *)&(local_c), 4) == 0) {
+    localVar_3c = localVar_3c + 2.0;
+    starts = starts + count * -3;
+    ends = ends + count * -3;
+    localVar_34 = localVar_34 + 2.0;
+    localVar_2c = localVar_2c + 16387.0;
+    results = results + count * -0x1c;
+    localVar_58 = unknownValue;
+    localVar_24 = localVar_24 - 2.0;
+    intValue2 = 0;
+    localVar_1c = localVar_1c - 2.0;
+    localVar_54 = unk2;
+    localVar_5c = count;
+    localVar_50 = 0;
+    localVar_4c = 0;
+    localVar_48 = 0x41424344;
+    localVar_14 = localVar_14 - 16387.0;
+    localVar_64 = starts;
+    localVar_60 = ends;
+    localVar_44 = results;
+    if ((flags & 0x7fffffff) != 0) {
+      if (igi_subpiece32((const void *)&(localVar_c), 4) == 0) {
         do {
-          if ((((iVal2 == 1) || (iVal2 == 0)) || (iVal2 == 4)) || (iVal2 == 5)) {
-            DynCube_SendEventLines(arg1,9,&local_64,arg3,arg4,arg5,arg8,iVal2);
+          if ((((intValue2 == 1) || (intValue2 == 0)) || (intValue2 == 4)) || (intValue2 == 5)) {
+            DynCube_SendEventLines(task,9,&localVar_64,starts,ends,count,flags,intValue2);
           }
-          iVal2 = iVal2 + 1;
-        } while (iVal2 < 6);
+          intValue2 = intValue2 + 1;
+        } while (intValue2 < 6);
       }
       else {
         do {
-          if (((iVal2 == 1) || (iVal2 == 0)) || ((iVal2 == 4 || (iVal2 == 5)))) {
-            DynCube_SendEventBox(arg1,10,&local_64,&local_24,&local_3c,arg8,iVal2);
+          if (((intValue2 == 1) || (intValue2 == 0)) || ((intValue2 == 4 || (intValue2 == 5)))) {
+            DynCube_SendEventBox(task,10,&localVar_64,&localVar_24,&localVar_3c,flags,intValue2);
           }
-          iVal2 = iVal2 + 1;
-        } while (iVal2 < 6);
+          intValue2 = intValue2 + 1;
+        } while (intValue2 < 6);
       }
     }
-    if ((arg8 & 0x80000000) != 0) {
+    if ((flags & 0x80000000) != 0) {
       Coll_ResetMods();
-      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_24));
-      iVal2 = (int32_t)local_c;
-      local_70 = *(int32_t *)(arg1 + 0xc) + 0x20;
-      local_80 = 0;
-      local_7c = 0;
-      local_78 = 0;
-      local_74 = 0;
-      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_1c));
-      local_90 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde4);
-      local_6c = arg1;
-      local_88 = 0x40000000;
-      local_84 = 0x1e;
-      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_14));
-      local_8c = (int32_t)local_c + *(int32_t *)(arg1 + 0xde8);
-      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_3c));
-      uVal3 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde0);
-      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_34));
-      uVal5 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde4);
-      local_c = (double)(int64_t)ROUND(local_2c);
-      uVal3 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde8) ^ local_8c | uVal5 ^ local_90 |
-              uVal3 ^ iVal2 + *(int32_t *)(arg1 + 0xde0);
-      iVal2 = 0x1f;
-      if (uVal3 != 0) {
-        for (; uVal3 >> iVal2 == 0; iVal2 = iVal2 + -1) {
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (int32_t)(int64_t)ROUND(localVar_24));
+      intValue2 = (int32_t)localVar_c;
+      localVar_70 = *(int32_t *)(task + 0xc) + 0x20;
+      localVar_80 = 0;
+      localVar_7c = 0;
+      localVar_78 = 0;
+      localVar_74 = 0;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (int32_t)(int64_t)ROUND(localVar_1c));
+      localVar_90 = (int32_t)localVar_c + *(int32_t *)(task + 0xde4);
+      localVar_6c = task;
+      localVar_88 = 0x40000000;
+      localVar_84 = 0x1e;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (int32_t)(int64_t)ROUND(localVar_14));
+      localVar_8c = (int32_t)localVar_c + *(int32_t *)(task + 0xde8);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (int32_t)(int64_t)ROUND(localVar_3c));
+      uintValue3 = (int32_t)localVar_c + *(int32_t *)(task + 0xde0);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (int32_t)(int64_t)ROUND(localVar_34));
+      uintValue5 = (int32_t)localVar_c + *(int32_t *)(task + 0xde4);
+      localVar_c = (double)(int64_t)ROUND(localVar_2c);
+      uintValue3 = (int32_t)localVar_c + *(int32_t *)(task + 0xde8) ^ localVar_8c | uintValue5 ^ localVar_90 |
+              uintValue3 ^ intValue2 + *(int32_t *)(task + 0xde0);
+      intValue2 = 0x1f;
+      if (uintValue3 != 0) {
+        for (; uintValue3 >> intValue2 == 0; intValue2 = intValue2 + -1) {
         }
       }
-      iVal2 = 0x1e - iVal2;
-      if (0x10 < iVal2) {
-        iVal2 = 0x10;
+      intValue2 = 0x1e - intValue2;
+      if (0x10 < intValue2) {
+        intValue2 = 0x10;
       }
-      uVal1 = Coll_Descend(arg1,&local_88,&local_88,arg3,iVal2);
-      if (0 < arg5) {
-        ptrVal6 = arg2 + 0x16;
-        arg2 = (uint32_t *)arg5;
-        _arg6 = arg3;
+      uintValue1 = Coll_Descend(task,&localVar_88,&localVar_88,starts,intValue2);
+      if (0 < count) {
+        ptrVal6 = results + 0x16;
+        results = (uint32_t *)count;
+        _arg6 = starts;
         do {
-          iVal2 = Coll_LineHit(local_104,&local_88,uVal1,_arg6,
-                               ((int32_t)arg4 - (int32_t)arg3) + (int32_t)_arg6);
-          if (iVal2 != 0) {
+          intValue2 = Coll_LineHit(localVar_104,&localVar_88,uintValue1,_arg6,
+                               ((int32_t)ends - (int32_t)starts) + (int32_t)_arg6);
+          if (intValue2 != 0) {
             if (*ptrVal6 != 0) {
-              fVal11 = (long double)Vec3d_DistanceSq(_arg6,local_fc);
-              local_c = (double)fVal11;
-              fVal11 = (long double)Vec3d_DistanceSq(_arg6,ptrVal6 + -0x14);
-              if (fVal11 <= (long double)local_c) goto label_004cc7ef;
+              floatValue11 = (long double)Vec3d_DistanceSq(_arg6,localVar_fc);
+              localVar_c = (double)floatValue11;
+              floatValue11 = (long double)Vec3d_DistanceSq(_arg6,ptrVal6 + -0x14);
+              if (floatValue11 <= (long double)localVar_c) goto label_004cc7ef;
             }
-            local_194 = 0;
-            local_10c = 0;
-            local_108 = 0;
-            local_19c = local_fc;
-            local_190 = '\x01';
-            local_110 = 0xff;
-            local_198 = 1;
-            Coll_SendEvent(arg1,0xb,&local_19c,local_fc,0x20000000,4);
-            if (local_190 != '\0') {
-              ptrVal6[2] = local_a4;
-              ptrVal6[3] = local_a0;
-              ptrVal8 = local_fc;
+            localVar_194 = 0;
+            localVar_10c = 0;
+            localVar_108 = 0;
+            localVar_19c = localVar_fc;
+            localVar_190 = '\x01';
+            localVar_110 = 0xff;
+            localVar_198 = 1;
+            Coll_SendEvent(task,0xb,&localVar_19c,localVar_fc,0x20000000,4);
+            if (localVar_190 != '\0') {
+              ptrVal6[2] = localVar_a4;
+              ptrVal6[3] = localVar_a0;
+              ptrVal8 = localVar_fc;
               ptrVal10 = ptrVal6 + -0x14;
-              for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+              for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
                 *ptrVal10 = *ptrVal8;
                 ptrVal8 = ptrVal8 + 1;
                 ptrVal10 = ptrVal10 + 1;
               }
-              ptrVal6[-3] = local_b8;
-              ptrVal6[-2] = local_b4;
-              ptrVal6[-8] = local_cc;
+              ptrVal6[-3] = localVar_b8;
+              ptrVal6[-2] = localVar_b4;
+              ptrVal6[-8] = localVar_cc;
               *ptrVal6 = 1;
               ptrVal6[-0x16] = 0;
-              ptrVal6[-7] = local_c8;
-              ptrVal6[-6] = local_c4;
+              ptrVal6[-7] = localVar_c8;
+              ptrVal6[-6] = localVar_c4;
             }
           }
 label_004cc7ef:
           ptrVal6 = ptrVal6 + 0x1c;
           _arg6 = _arg6 + 3;
-          arg2 = (uint32_t *)((int32_t)arg2 + -1);
-          if (arg2 == (uint32_t *)0x0) {
-            return;
+          results = (uint32_t *)((int32_t)results + -1);
+          if (results == (uint32_t *)0x0) {
+            return 0;
           }
         } while( true );
       }
     }
   }
-  return;
+  return 0;
 }

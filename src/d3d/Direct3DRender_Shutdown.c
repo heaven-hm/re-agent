@@ -25,5 +25,5 @@ uint32_t Direct3DRender_Shutdown(void)
   PtrList_Clear(globalData_00bcade8,globalData_007205b0);
   PtrList_Clear(globalData_00bcad7c,globalData_007ac09c);
   PtrList_Clear(globalData_00bcadac,globalData_007234b8);
-  return;
+  return 0;
 }

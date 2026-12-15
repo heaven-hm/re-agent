@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_GetLight
  * Module    : fx
- * Signature : uint32_t Particle2D_GetLight(int32_t arg1, float *arg2)
+ * Signature : uint32_t Particle2D_GetLight(int32_t task, float * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_GetLight(int32_t arg1, float *arg2)
+uint32_t Particle2D_GetLight(int32_t task, float * out)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  int32_t iVal6;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  int32_t intValue6;
   int32_t * ptrVal7;
-  int32_t iVal8;
-  float local_8;
-  float local_4;
+  int32_t intValue8;
+  float localVar_8;
+  float localVar_4;
 
-  fVal5 = globalData_00b818a8;
-  fVal4 = globalData_00b818a4;
-  local_8 = 0.0;
-  fVal1 = 0.0;
-  fVal2 = 0.0;
-  fVal3 = 0.0;
-  local_4 = 0.0;
+  floatValue5 = globalData_00b818a8;
+  floatValue4 = globalData_00b818a4;
+  localVar_8 = 0.0;
+  floatValue1 = 0.0;
+  floatValue2 = 0.0;
+  floatValue3 = 0.0;
+  localVar_4 = 0.0;
   if (globalData_00b041e8 < 1) {
-    fVal1 = 0.0;
+    floatValue1 = 0.0;
   }
   else {
     ptrVal7 = globalData_00b041e4;
-    iVal8 = globalData_00b041e8;
+    intValue8 = globalData_00b041e8;
     do {
-      iVal6 = *ptrVal7;
+      intValue6 = *ptrVal7;
       ptrVal7 = ptrVal7 + 1;
-      iVal6 = iVal6 * globalData_00b041f0;
-      fVal1 = fVal1 + *(float *)(uintptr_t)(int64_t)((iVal6 + 0xc + globalData_00b041e0));
-      fVal2 = fVal2 + *(float *)(uintptr_t)(int64_t)((iVal6 + 0x10 + globalData_00b041e0));
-      fVal3 = fVal3 + *(float *)(uintptr_t)(int64_t)((iVal6 + 0x14 + globalData_00b041e0));
-      iVal8 = iVal8 + -1;
-    } while (iVal8 != 0);
-    local_8 = fVal2;
-    local_4 = fVal3;
+      intValue6 = intValue6 * globalData_00b041f0;
+      floatValue1 = floatValue1 + *(float *)(uintptr_t)(int64_t)((intValue6 + 0xc + globalData_00b041e0));
+      floatValue2 = floatValue2 + *(float *)(uintptr_t)(int64_t)((intValue6 + 0x10 + globalData_00b041e0));
+      floatValue3 = floatValue3 + *(float *)(uintptr_t)(int64_t)((intValue6 + 0x14 + globalData_00b041e0));
+      intValue8 = intValue8 + -1;
+    } while (intValue8 != 0);
+    localVar_8 = floatValue2;
+    localVar_4 = floatValue3;
   }
-  fVal1 = fVal1 + globalData_00b818a0;
-  *arg2 = fVal1;
-  arg2[1] = fVal4 + local_8;
-  arg2[2] = fVal5 + local_4;
-  *arg2 = fVal1 * *(float *)(arg1 + 0xdc) * 255.0;
-  arg2[1] = (fVal4 + local_8) * *(float *)(arg1 + 0xdc) * 255.0;
-  arg2[2] = (fVal5 + local_4) * *(float *)(arg1 + 0xdc) * 255.0;
-  return;
+  floatValue1 = floatValue1 + globalData_00b818a0;
+  *out = floatValue1;
+  out[1] = floatValue4 + localVar_8;
+  out[2] = floatValue5 + localVar_4;
+  *out = floatValue1 * *(float *)(task + 0xdc) * 255.0;
+  out[1] = (floatValue4 + localVar_8) * *(float *)(task + 0xdc) * 255.0;
+  out[2] = (floatValue5 + localVar_4) * *(float *)(task + 0xdc) * 255.0;
+  return 0;
 }

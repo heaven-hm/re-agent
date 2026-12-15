@@ -3,7 +3,7 @@
  *
  * Name      : Fog_Compute
  * Module    : misc
- * Signature : uint32_t Fog_Compute(float *arg1, uint32_t arg2, double arg3, double arg4, int32_t arg5, uint32_t arg6)
+ * Signature : uint32_t Fog_Compute(float * out, uint32_t position, double depth, double scale, int32_t layers, uint32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-uint32_t Fog_Compute(float *arg1, uint32_t arg2, double arg3, double arg4, int32_t arg5, uint32_t arg6)
+uint32_t Fog_Compute(float * out, uint32_t position, double depth, double scale, int32_t layers, uint32_t count)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint8_t local_c [12];
+  float floatValue1;
+  int32_t intValue2;
+  uint8_t localVar_c [12];
 
-  if (arg5 == 0) {
-    Haze_GetVisible(&arg5,&arg6);
+  if (layers == 0) {
+    Haze_GetVisible(&layers,&count);
   }
-  Haze_GetFog(local_c,arg1,&globalData_00bcab08,arg2,arg5,arg6);
-  fVal1 = globalData_00bcab20 * 0.83 + 0.17;
-  if (fVal1 < 1.0) {
-    arg3 = fVal1 * arg3;
+  Haze_GetFog(localVar_c,out,&globalData_00bcab08,position,layers,count);
+  floatValue1 = globalData_00bcab20 * 0.83 + 0.17;
+  if (floatValue1 < 1.0) {
+    depth = floatValue1 * depth;
   }
-  *arg1 = *arg1 * 1.5258789e-05;
-  iVal2 = Float_Log2(arg3);
-  fVal1 = ((float)iVal2 - 130.0) * arg4 * 1.5258789e-05 + *arg1;
-  *arg1 = fVal1;
-  if (0.0 <= fVal1) {
-    if (fVal1 <= 1.0) {
-      *arg1 = fVal1;
-      return;
+  *out = *out * 1.5258789e-05;
+  intValue2 = Float_Log2(depth);
+  floatValue1 = ((float)intValue2 - 130.0) * scale * 1.5258789e-05 + *out;
+  *out = floatValue1;
+  if (0.0 <= floatValue1) {
+    if (floatValue1 <= 1.0) {
+      *out = floatValue1;
+      return 0;
     }
-    *arg1 = 1.0;
-    return;
+    *out = 1.0;
+    return 0;
   }
-  *arg1 = 0.0;
-  return;
+  *out = 0.0;
+  return 0;
 }

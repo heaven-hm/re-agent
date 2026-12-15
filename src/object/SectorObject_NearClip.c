@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_NearClip
  * Module    : object
- * Signature : uint32_t SectorObject_NearClip(int32_t *arg1, uint32_t arg2)
+ * Signature : uint32_t SectorObject_NearClip(int32_t * sectorObj, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_NearClip(int32_t *arg1, uint32_t arg2)
+uint32_t SectorObject_NearClip(int32_t * sectorObj, uint32_t arg)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
+  uint32_t nearClipEvent;
+  uint32_t type;
+  int32_t intValue5;
 
-  ptrVal2 = arg1;
+  ptrVal2 = sectorObj;
   do {
     if (ptrVal2 == (int32_t *)0x0) {
-      return;
+      return 0;
     }
-    uVal3 = QCube_GetNearClipEvent();
-    uVal4 = RigidDynCubeObj_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(ptrVal2,arg2);
-    iVal5 = 0;
+    nearClipEvent = QCube_GetNearClipEvent();
+    type = RigidDynCubeObj_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(nearClipEvent & 0xff) * 0x180 + (type & 0xffff)])(ptrVal2,arg);
+    intValue5 = 0;
     if (0 < ptrVal2[0x4e]) {
       do {
-        iVal1 = *(int32_t *)(*(int32_t *)(ptrVal2[0x4d] + iVal5 * 4) * ptrVal2[0x50] + ptrVal2[0x4c]);
-        uVal3 = QCube_GetNearClipEvent();
-        if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
+        intValue1 = *(int32_t *)(*(int32_t *)(ptrVal2[0x4d] + intValue5 * 4) * ptrVal2[0x50] + ptrVal2[0x4c]);
+        nearClipEvent = QCube_GetNearClipEvent();
+        if ((CodePointer *)(&globalData_00a96ae0)[(nearClipEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] !=
             (CodePointer *)0x0) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-                    (iVal1,arg2);
+          (*(CodePointer *)(&globalData_00a96ae0)[(nearClipEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+                    (intValue1,arg);
         }
-        iVal5 = iVal5 + 1;
-      } while (iVal5 < ptrVal2[0x4e]);
+        intValue5 = intValue5 + 1;
+      } while (intValue5 < ptrVal2[0x4e]);
     }
-    if (ptrVal2 == arg1) {
+    if (ptrVal2 == sectorObj) {
       if (ptrVal2[0x52] == 0) {
-        return;
+        return 0;
       }
       ptrVal2 = *(int32_t **)(ptrVal2[0x52] + 8);
-      iVal5 = *ptrVal2;
+      intValue5 = *ptrVal2;
     }
     else {
       ptrVal2 = (int32_t *)*ptrVal2;
       if (ptrVal2 == (int32_t *)0x0) {
-        return;
+        return 0;
       }
-      iVal5 = *ptrVal2;
+      intValue5 = *ptrVal2;
     }
-  } while (iVal5 != 0);
-  return;
+  } while (intValue5 != 0);
+  return 0;
 }

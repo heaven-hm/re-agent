@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Delete
  * Module    : menu
- * Signature : uint32_t TypeWriterBox_Delete(int32_t arg1)
+ * Signature : uint32_t TypeWriterBox_Delete(int32_t typewriter)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t TypeWriterBox_Delete(int32_t arg1)
+uint32_t TypeWriterBox_Delete(int32_t typewriter)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t deactivateEvent;
 
-  ptrVal1 = (int32_t *)(arg1 + 0x78);
-  iVal2 = 4;
+  ptrVal1 = (int32_t *)(typewriter + 0x78);
+  deactivateEvent = 4;
   do {
     if (*ptrVal1 != 0) {
       Text_Free(*ptrVal1);
     }
     ptrVal1 = ptrVal1 + 1;
-    iVal2 = iVal2 + -1;
-  } while (iVal2 != 0);
-  iVal2 = Level_GetDeactivateEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
-  return;
+    deactivateEvent = deactivateEvent + -1;
+  } while (deactivateEvent != 0);
+  deactivateEvent = Level_GetDeactivateEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(typewriter + 0x1c)])(typewriter);
+  return 0;
 }

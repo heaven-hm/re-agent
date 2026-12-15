@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_ZBufferCapsCB
  * Module    : d3d
- * Signature : uint32_t Direct3D_ZBufferCapsCB(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Direct3D_ZBufferCapsCB(int32_t pixelFormat, uint32_t out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_ZBufferCapsCB(int32_t arg1, uint32_t arg2)
+uint32_t Direct3D_ZBufferCapsCB(int32_t pixelFormat, uint32_t out)
 {
-  if ((*(uint32_t *)(arg1 + 4) & 0x4400) == 0x4400) {
-    Game_DataSymbolLoad(arg2,string_s_d_bits_z_and_stencil_00542874,arg2,
-                        *(uint32_t *)(arg1 + 0xc));
+  if ((*(uint32_t *)(pixelFormat + 4) & 0x4400) == 0x4400) {
+    Game_DataSymbolLoad(out,string_s_d_bits_z_and_stencil_00542874,out,
+                        *(uint32_t *)(pixelFormat + 0xc));
     return 1;
   }
-  if ((*(uint32_t *)(arg1 + 4) & 0x400) == 0x400) {
-    Game_DataSymbolLoad(arg2,string_s_d_bits_z_00542860,arg2,*(uint32_t *)(arg1 + 0xc));
+  if ((*(uint32_t *)(pixelFormat + 4) & 0x400) == 0x400) {
+    Game_DataSymbolLoad(out,string_s_d_bits_z_00542860,out,*(uint32_t *)(pixelFormat + 0xc));
   }
   return 1;
 }

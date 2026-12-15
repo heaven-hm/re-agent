@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A8CA0
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A8CA0(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+ * Signature : uint32_t Unresolved_004A8CA0(int32_t param1, uint32_t param2, uint32_t param3, uint32_t param4, uint32_t param5, uint32_t param6)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A8CA0(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+uint32_t Unresolved_004A8CA0(int32_t param1, uint32_t param2, uint32_t param3, uint32_t param4, uint32_t param5, uint32_t param6)
 {
-  long double fVal1;
-  uint32_t uVal2;
-  long double fVal3;
+  long double floatValue1;
+  uint32_t uintValue2;
+  long double floatValue3;
 
-  fVal1 = (long double)concatExtended(arg3, ((uint64_t)(((uint64_t)(arg2) << 32) | ((uint64_t)(arg1) & 0xFFFFFFFFULL))));
-  while (!CARRY4(arg2,arg2)) {
-    if (arg1 == 0 && arg2 == 0) {
+  floatValue1 = (long double)concatExtended(param3, ((uint64_t)(((uint64_t)(param2) << 32) | ((uint64_t)(param1) & 0xFFFFFFFFULL))));
+  while (!CARRY4(param2,param2)) {
+    if (param1 == 0 && param2 == 0) {
       return 0;
     }
-    if ((arg3 & 0x7fff) != 0) {
-      return arg3 & 0x7fff;
+    if ((param3 & 0x7fff) != 0) {
+      return param3 & 0x7fff;
     }
-    uVal2 = arg6 & 0x7fff;
-    if (uVal2 == 0) {
-      if (CARRY4(arg5,arg5)) {
-        return arg5 * 2;
+    uintValue2 = param6 & 0x7fff;
+    if (uintValue2 == 0) {
+      if (CARRY4(param5,param5)) {
+        return param5 * 2;
       }
     }
-    else if ((uVal2 == 0x7fff) || (uVal2 = arg5 * 2, !CARRY4(arg5,arg5))) {
-      return uVal2;
+    else if ((uintValue2 == 0x7fff) || (uintValue2 = param5 * 2, !CARRY4(param5,param5))) {
+      return uintValue2;
     }
-    fVal3 = fVal1 * (long double)_globalData_005443f8;
-    arg1 = igi_subpiece80((const void *)&(fVal3), 0);
-    arg3 = (uint16_t)(igi_extended_shift((long double)fVal3, 0x40));
-    arg2 = (uint32_t)(igi_extended_shift((long double)fVal3, 0x20));
+    floatValue3 = floatValue1 * (long double)_globalData_005443f8;
+    param1 = igi_subpiece80((const void *)&(floatValue3), 0);
+    param3 = (uint16_t)(igi_extended_shift((long double)floatValue3, 0x40));
+    param2 = (uint32_t)(igi_extended_shift((long double)floatValue3, 0x20));
   }
-  uVal2 = arg2 * 2 ^ 0xe000000;
-  if ((uVal2 & 0xe000000) != 0) {
-    return uVal2;
+  uintValue2 = param2 * 2 ^ 0xe000000;
+  if ((uintValue2 & 0xe000000) != 0) {
+    return uintValue2;
   }
-  uVal2 = (arg2 & 0x7fffffff) >> 0x1b;
-  if ((&globalData_005443e0)[uVal2] == '\0') {
-    return uVal2;
+  uintValue2 = (param2 & 0x7fffffff) >> 0x1b;
+  if ((&globalData_005443e0)[uintValue2] == '\0') {
+    return uintValue2;
   }
-  if (((arg3 & 0x7fff) == 0) || ((arg3 & 0x7fff) == 0x7fff)) {
-    return arg3 & 0x7fff;
+  if (((param3 & 0x7fff) == 0) || ((param3 & 0x7fff) == 0x7fff)) {
+    return param3 & 0x7fff;
   }
-  if ((arg6 & 0x7fff) == 1) {
+  if ((param6 & 0x7fff) == 1) {
     return 1;
   }
-  return arg6 & 0x7fff;
+  return param6 & 0x7fff;
 }

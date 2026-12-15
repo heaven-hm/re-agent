@@ -3,9 +3,9 @@
  *
  * Name      : LoadingScreen_Step
  * Module    : misc
- * Signature : uint32_t LoadingScreen_Step(int32_t *arg1, int32_t arg2)
+ * Signature : uint32_t LoadingScreen_Step(int32_t * list, int32_t steps)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,50 +15,50 @@
  */
 #include "misc.h"
 
-uint32_t LoadingScreen_Step(int32_t *arg1, int32_t arg2)
+uint32_t LoadingScreen_Step(int32_t * list, int32_t steps)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
   int32_t * ptrVal5;
-  int32_t local_28 [4];
-  int32_t local_18;
-  int32_t local_14;
-  int32_t local_10;
-  int32_t local_c;
-  int32_t local_8;
-  uint32_t local_4;
+  int32_t localVar_28 [4];
+  int32_t localVar_18;
+  int32_t localVar_14;
+  int32_t localVar_10;
+  int32_t localVar_c;
+  int32_t localVar_8;
+  uint32_t localVar_4;
 
-  iVal1 = arg1[1];
-  arg1[1] = iVal1 + arg2;
-  iVal1 = (arg1[4] * (iVal1 + arg2)) / *arg1;
-  iVal3 = 0;
-  if (0 < arg1[5]) {
+  intValue1 = list[1];
+  list[1] = intValue1 + steps;
+  intValue1 = (list[4] * (intValue1 + steps)) / *list;
+  intValue3 = 0;
+  if (0 < list[5]) {
     do {
-      if (0 < iVal1) {
-        uPtr4 = (uint32_t *)(arg1[6] + arg1[4] * iVal3 * 4);
-        for (iVal2 = iVal1; iVal2 != 0; iVal2 = iVal2 + -1) {
-          *uPtr4 = 0xff00;
-          uPtr4 = uPtr4 + 1;
+      if (0 < intValue1) {
+        uintPtr4 = (uint32_t *)(list[6] + list[4] * intValue3 * 4);
+        for (intValue2 = intValue1; intValue2 != 0; intValue2 = intValue2 + -1) {
+          *uintPtr4 = 0xff00;
+          uintPtr4 = uintPtr4 + 1;
         }
       }
-      iVal3 = iVal3 + 1;
-    } while (iVal3 < arg1[5]);
+      intValue3 = intValue3 + 1;
+    } while (intValue3 < list[5]);
   }
-  ptrVal5 = local_28;
-  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+  ptrVal5 = localVar_28;
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
     *ptrVal5 = 0;
     ptrVal5 = ptrVal5 + 1;
   }
-  local_28[1] = Display_GetBlitPrim();
-  local_8 = arg1[6];
-  local_10 = arg1[4];
-  local_18 = arg1[2];
-  local_28[3] = local_10 * 4;
-  local_c = arg1[5];
-  local_14 = arg1[3];
-  local_4 = 1;
-  Display_DrawPrimitive(local_28);
-  return;
+  localVar_28[1] = Display_GetBlitPrim();
+  localVar_8 = list[6];
+  localVar_10 = list[4];
+  localVar_18 = list[2];
+  localVar_28[3] = localVar_10 * 4;
+  localVar_c = list[5];
+  localVar_14 = list[3];
+  localVar_4 = 1;
+  Display_DrawPrimitive(localVar_28);
+  return 0;
 }

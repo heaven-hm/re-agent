@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_AddString16
  * Module    : tagitem
- * Signature : int32_t TagItem_AddString16(uint32_t arg1, char *arg2, char *arg3)
+ * Signature : int32_t TagItem_AddString16(uint32_t parent, char * name, char * value)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "tagitem.h"
 
-int32_t TagItem_AddString16(uint32_t arg1, char *arg2, char *arg3)
+int32_t TagItem_AddString16(uint32_t parent, char * name, char * value)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  char * cPtr5;
-  char * cPtr6;
+  char charValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
+  char * charPtr6;
 
-  iVal2 = Task_New(arg1,globalData_00a7a4fe,0);
-  uVal3 = 0xffffffff;
-  cPtr5 = arg2;
+  intValue2 = Task_New(parent,globalData_00a7a4fe,0);
+  uintValue3 = 0xffffffff;
+  charPtr5 = name;
   do {
-    cPtr6 = cPtr5;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr6 = cPtr5 + 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr6;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  cPtr5 = cPtr6 + -uVal3;
-  cPtr6 = (char *)(iVal2 + 0x20);
-  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
-    cPtr5 = cPtr5 + 4;
-    cPtr6 = cPtr6 + 4;
+    charPtr6 = charPtr5;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr6 = charPtr5 + 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr6;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  charPtr5 = charPtr6 + -uintValue3;
+  charPtr6 = (char *)(intValue2 + 0x20);
+  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
+    charPtr5 = charPtr5 + 4;
+    charPtr6 = charPtr6 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr6 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-    cPtr6 = cPtr6 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr6 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+    charPtr6 = charPtr6 + 1;
   }
-  uVal3 = 0xffffffff;
+  uintValue3 = 0xffffffff;
   do {
-    cPtr5 = arg3;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr5 = arg3 + 1;
-    cVal1 = *arg3;
-    arg3 = cPtr5;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  cPtr5 = cPtr5 + -uVal3;
-  cPtr6 = (char *)(iVal2 + 0x124);
-  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
-    cPtr5 = cPtr5 + 4;
-    cPtr6 = cPtr6 + 4;
+    charPtr5 = value;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr5 = value + 1;
+    charValue1 = *value;
+    value = charPtr5;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  charPtr5 = charPtr5 + -uintValue3;
+  charPtr6 = (char *)(intValue2 + 0x124);
+  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
+    charPtr5 = charPtr5 + 4;
+    charPtr6 = charPtr6 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr6 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-    cPtr6 = cPtr6 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr6 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+    charPtr6 = charPtr6 + 1;
   }
-  Debug_Log(iVal2,arg2);
-  return iVal2;
+  Debug_Log(intValue2,name);
+  return intValue2;
 }

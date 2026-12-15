@@ -17,14 +17,14 @@
 
 uint32_t FlashTask_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
 
-  uVal1 = Task_GetRootType(2,0);
-  uVal1 = TaskType_New(string_FlashTask_0054f7a4,0x88,uVal1);
-  globalData_0054f7a0 = (uint16_t)uVal1;
-  QTask_TriggerEvent(uVal1,2,FlashTask_Delete);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f7a0) & 0xFFFFULL))),1,FlashTask_LoadParameters);
+  rootType = Task_GetRootType(2,0);
+  rootType = TaskType_New(string_FlashTask_0054f7a4,0x88,rootType);
+  globalData_0054f7a0 = (uint16_t)rootType;
+  TaskType_SetHandler2(rootType,2,FlashTask_Delete);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f7a0) & 0xFFFFULL))),1,FlashTask_LoadParameters);
   globalData_00a845ec = 1;
-  return;
+  return 0;
 }

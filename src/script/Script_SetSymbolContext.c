@@ -3,7 +3,7 @@
  *
  * Name      : Script_SetSymbolContext
  * Module    : script
- * Signature : uint32_t Script_SetSymbolContext(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Script_SetSymbolContext(int32_t name, uint32_t context)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "script.h"
 
-uint32_t Script_SetSymbolContext(int32_t arg1, uint32_t arg2)
+uint32_t Script_SetSymbolContext(int32_t name, uint32_t context)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t symbol;
 
-  iVal1 = arg1;
-  iVal2 = Script_FindSymbol(arg1,&arg1);
-  if (iVal2 != 0) {
-    *(uint32_t *)(arg1 + 0x18) = arg2;
-    return;
+  intValue1 = name;
+  symbol = Script_FindSymbol(name,&name);
+  if (symbol != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((name + 0x18)))) = context;
+    return 0;
   }
-  Error_Show(string_Script_SetSymbolContext_Symbo_005472dc,iVal1);
+  Error_Show(string_Script_SetSymbolContext_Symbo_005472dc,intValue1);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

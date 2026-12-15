@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A9FC1
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A9FC1(uint32_t arg1)
+ * Signature : uint32_t Unresolved_004A9FC1(uint32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A9FC1(uint32_t arg1)
+uint32_t Unresolved_004A9FC1(uint32_t param1)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t local_8;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint32_t localVar_8;
 
-  uVal1 = arg1;
+  uintValue1 = param1;
   if (globalData_009361e4 == 0) {
-    if ((int32_t)arg1 < 0x41) {
-      return arg1;
+    if ((int32_t)param1 < 0x41) {
+      return param1;
     }
-    if ((int32_t)arg1 < 0x5b) {
-      return arg1 + 0x20;
+    if ((int32_t)param1 < 0x5b) {
+      return param1 + 0x20;
     }
-    return arg1;
+    return param1;
   }
-  uVal3 = 1;
-  if ((int32_t)arg1 < 0x100) {
+  uintValue3 = 1;
+  if ((int32_t)param1 < 0x100) {
     if (globalData_0054427c < 2) {
-      uVal2 = (uint8_t)globalPointer_globalData_00544070[arg1 * 2] & 1;
+      uintValue2 = (uint8_t)globalPointer_globalData_00544070[param1 * 2] & 1;
     }
     else {
-      uVal2 = Unresolved_004A7F2A(arg1,1);
+      uintValue2 = Crt_CharIsType(param1,1);
     }
-    if (uVal2 == 0) {
-      return uVal1;
+    if (uintValue2 == 0) {
+      return uintValue1;
     }
   }
-  if ((globalPointer_globalData_00544070[((int32_t)uVal1 >> 8 & 0xffU) * 2 + 1] & 0x80) == 0) {
-    arg1 = ((uint32_t)(((uint64_t)((int3)(arg1 >> 8)) << 8) | ((uint64_t)((char)uVal1) & 0xFFULL))) & 0xffff00ff;
+  if ((globalPointer_globalData_00544070[((int32_t)uintValue1 >> 8 & 0xffU) * 2 + 1] & 0x80) == 0) {
+    param1 = ((uint32_t)(((uint64_t)((int3)(param1 >> 8)) << 8) | ((uint64_t)((char)uintValue1) & 0xFFULL))) & 0xffff00ff;
   }
   else {
-    uVal2 = arg1 >> 0x10;
-    igi_store_subpiece16((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 0, ((uint16_t)(((uint64_t)((char)uVal1) << 8) | ((uint64_t)((char)(uVal1 >> 8)) & 0xFFULL))));
-    arg1 = ((uint32_t)(((uint64_t)((int16_t)uVal2) << 16) | ((uint64_t)((uint16_t)arg1) & 0xFFFFULL))) & 0xff00ffff;
-    uVal3 = 2;
+    uintValue2 = param1 >> 0x10;
+    igi_store_subpiece16((void *)&((__typeof__((const void *)&(param1))){(const void *)&(param1)}), 0, ((uint16_t)(((uint64_t)((char)uintValue1) << 8) | ((uint64_t)((char)(uintValue1 >> 8)) & 0xFFULL))));
+    param1 = ((uint32_t)(((uint64_t)((int16_t)uintValue2) << 16) | ((uint64_t)((uint16_t)param1) & 0xFFFFULL))) & 0xff00ffff;
+    uintValue3 = 2;
   }
-  iVal4 = Unresolved_004AD4D3(globalData_009361e4,0x100,&arg1,uVal3,&local_8,3,0,1);
-  if (iVal4 == 0) {
-    return uVal1;
+  intValue4 = Crt_LocaleMapString(globalData_009361e4,0x100,&param1,uintValue3,&localVar_8,3,0,1);
+  if (intValue4 == 0) {
+    return uintValue1;
   }
-  if (iVal4 == 1) {
-    return local_8 & 0xff;
+  if (intValue4 == 1) {
+    return localVar_8 & 0xff;
   }
-  return local_8 & 0xffff;
+  return localVar_8 & 0xffff;
 }

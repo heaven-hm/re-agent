@@ -22,5 +22,5 @@ uint32_t Unresolved_004A5AA8(void)
   }
   Unresolved_004A5B90(&globalData_00536008,&globalData_00536014);
   Unresolved_004A5B90(&globalData_00536000,&globalData_00536004);
-  return;
+  return 0;
 }

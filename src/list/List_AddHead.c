@@ -3,7 +3,7 @@
  *
  * Name      : List_AddHead
  * Module    : list
- * Signature : uint32_t List_AddHead(int32_t *arg1, int32_t *arg2)
+ * Signature : uint32_t List_AddHead(int32_t * list, int32_t * node)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "list.h"
 
-uint32_t List_AddHead(int32_t *arg1, int32_t *arg2)
+uint32_t List_AddHead(int32_t * list, int32_t * node)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = *arg1;
-  arg2[1] = (int32_t)arg1;
-  *arg2 = iVal1;
-  *(int32_t **)(*arg1 + 4) = arg2;
-  *arg1 = (int32_t)arg2;
-  return;
+  intValue1 = *list;
+  node[1] = (int32_t)list;
+  *node = intValue1;
+  *((int32_t **)igi_ptr((uintptr_t)((*list + 4)))) = node;
+  *list = (int32_t)node;
+  return 0;
 }

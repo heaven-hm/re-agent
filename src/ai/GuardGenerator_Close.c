@@ -19,5 +19,5 @@ uint32_t GuardGenerator_Close(void)
 {
   TaskType_Free(globalData_00541094);
   QTaskList_Free(globalData_005c8a88);
-  return;
+  return 0;
 }

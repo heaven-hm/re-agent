@@ -3,7 +3,7 @@
  *
  * Name      : Missile_EmitSmoke
  * Module    : vehicle
- * Signature : uint32_t Missile_EmitSmoke(int32_t arg1)
+ * Signature : uint32_t Missile_EmitSmoke(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,116 +15,116 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_EmitSmoke(int32_t arg1)
+uint32_t Missile_EmitSmoke(int32_t matrix)
 {
-  float fVal1;
-  float fVal2;
-  int16_t sVal3;
-  float fVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  uint32_t * uPtr8;
-  double * dPtr9;
-  long double fVal10;
-  long double fVal11;
-  int32_t local_50;
-  uint64_t local_48;
-  float local_40;
-  double local_3c;
-  double local_34;
-  double local_2c;
-  uint32_t local_24;
-  uint32_t local_20;
-  uint32_t local_1c;
-  double local_18;
-  double local_10;
-  double local_8;
+  float floatValue1;
+  float floatValue2;
+  int16_t shortValue3;
+  float floatValue4;
+  int32_t intValue5;
+  uint32_t uintValue6;
+  int32_t intValue7;
+  uint32_t * uintPtr8;
+  double * doublePtr9;
+  long double floatValue10;
+  long double floatValue11;
+  int32_t localVar_50;
+  uint64_t localVar_48;
+  float localVar_40;
+  double localVar_3c;
+  double localVar_34;
+  double localVar_2c;
+  uint32_t localVar_24;
+  uint32_t localVar_20;
+  uint32_t localVar_1c;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  iVal5 = arg1;
-  iVal7 = *(int32_t *)(arg1 + 0x878) + 1;
-  local_50 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x880));
-  *(int32_t *)(arg1 + 0x878) = iVal7;
-  if (local_50 <= iVal7) {
-    fVal10 = (long double)Random_Float(&globalData_0057bc88);
-    fVal4 = *(float *)(arg1 + 0xf8);
-    sVal3 = *(int16_t *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(arg1 + 0x6c) + 0xc) + 0xc) + 0x7c);
-    *(uint32_t *)(arg1 + 0x878) = 0;
-    if (sVal3 == 0) {
-      uPtr8 = (uint32_t *)(arg1 + 0x20);
-      dPtr9 = &local_18;
-      for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-        *(uint32_t *)dPtr9 = *uPtr8;
-        uPtr8 = uPtr8 + 1;
-        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+  intValue5 = matrix;
+  intValue7 = *(int32_t *)(matrix + 0x878) + 1;
+  localVar_50 = (int32_t)(int64_t)ROUND(*(float *)(matrix + 0x880));
+  *(int32_t *)(matrix + 0x878) = intValue7;
+  if (localVar_50 <= intValue7) {
+    floatValue10 = (long double)Random_Float(&globalData_0057bc88);
+    floatValue4 = *(float *)(matrix + 0xf8);
+    shortValue3 = *(int16_t *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(matrix + 0x6c) + 0xc) + 0xc) + 0x7c);
+    *(uint32_t *)(matrix + 0x878) = 0;
+    if (shortValue3 == 0) {
+      uintPtr8 = (uint32_t *)(matrix + 0x20);
+      doublePtr9 = &localVar_18;
+      for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+        *(uint32_t *)doublePtr9 = *uintPtr8;
+        uintPtr8 = uintPtr8 + 1;
+        doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
       }
     }
     else {
-      if (sVal3 == 1) {
-        Model_GetLocalPoint(&local_48,arg1,0);
-        fVal11 = -(long double)igi_subpiece32((const void *)&(local_48), 4);
-        fVal1 = *(float *)(arg1 + 0x78);
-        fVal2 = *(float *)(arg1 + 0x70);
-        uPtr8 = (uint32_t *)(arg1 + 0x20);
-        dPtr9 = &local_18;
-        for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-          *(uint32_t *)dPtr9 = *uPtr8;
-          uPtr8 = uPtr8 + 1;
-          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+      if (shortValue3 == 1) {
+        Model_GetLocalPoint(&localVar_48,matrix,0);
+        floatValue11 = -(long double)igi_subpiece32((const void *)&(localVar_48), 4);
+        floatValue1 = *(float *)(matrix + 0x78);
+        floatValue2 = *(float *)(matrix + 0x70);
+        uintPtr8 = (uint32_t *)(matrix + 0x20);
+        doublePtr9 = &localVar_18;
+        for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+          *(uint32_t *)doublePtr9 = *uintPtr8;
+          uintPtr8 = uintPtr8 + 1;
+          doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
         }
-        local_18 = (double)((float)(fVal11 * (long double)*(float *)(arg1 + 0x74) +
-                                   (long double)(float)local_48 * (long double)fVal2 +
-                                   (long double)local_40 * (long double)fVal1) + (float)local_18);
-        local_10 = (double)((float)(fVal11 * (long double)*(float *)(arg1 + 0x80) +
-                                   (long double)(float)local_48 * (long double)*(float *)(arg1 + 0x7c) +
-                                   (long double)local_40 * (long double)*(float *)(arg1 + 0x84)) +
-                           (float)local_10);
-        fVal11 = fVal11 * (long double)*(float *)(arg1 + 0x8c) +
-                 (long double)(float)local_48 * (long double)*(float *)(arg1 + 0x88) +
-                 (long double)local_40 * (long double)*(float *)(arg1 + 0x90) + (long double)local_8;
+        localVar_18 = (double)((float)(floatValue11 * (long double)*(float *)(matrix + 0x74) +
+                                   (long double)(float)localVar_48 * (long double)floatValue2 +
+                                   (long double)localVar_40 * (long double)floatValue1) + (float)localVar_18);
+        localVar_10 = (double)((float)(floatValue11 * (long double)*(float *)(matrix + 0x80) +
+                                   (long double)(float)localVar_48 * (long double)*(float *)(matrix + 0x7c) +
+                                   (long double)localVar_40 * (long double)*(float *)(matrix + 0x84)) +
+                           (float)localVar_10);
+        floatValue11 = floatValue11 * (long double)*(float *)(matrix + 0x8c) +
+                 (long double)(float)localVar_48 * (long double)*(float *)(matrix + 0x88) +
+                 (long double)localVar_40 * (long double)*(float *)(matrix + 0x90) + (long double)localVar_8;
       }
       else {
-        Model_GetPoint(&local_18,arg1,1);
-        local_18 = local_18 + *(double *)(arg1 + 0x20);
-        local_10 = local_10 + *(double *)(arg1 + 0x28);
-        fVal11 = (long double)local_8 + (long double)*(double *)(arg1 + 0x30);
+        Model_GetPoint(&localVar_18,matrix,1);
+        localVar_18 = localVar_18 + *(double *)(matrix + 0x20);
+        localVar_10 = localVar_10 + *(double *)(matrix + 0x28);
+        floatValue11 = (long double)localVar_8 + (long double)*(double *)(matrix + 0x30);
       }
-      local_8 = (double)fVal11;
+      localVar_8 = (double)floatValue11;
     }
-    local_24 = *(uint32_t *)(arg1 + 0x114);
-    local_20 = *(uint32_t *)(arg1 + 0x118);
-    local_1c = *(uint32_t *)(arg1 + 0x11c);
-    local_48 = (int64_t)ROUND(fVal4 / *(float *)(arg1 + 0x884));
-    arg1 = (int32_t)(float)local_48;
-    if ((int32_t)(float)local_48 < 2) {
-      arg1 = 1;
+    localVar_24 = *(uint32_t *)(matrix + 0x114);
+    localVar_20 = *(uint32_t *)(matrix + 0x118);
+    localVar_1c = *(uint32_t *)(matrix + 0x11c);
+    localVar_48 = (int64_t)ROUND(floatValue4 / *(float *)(matrix + 0x884));
+    matrix = (int32_t)(float)localVar_48;
+    if ((int32_t)(float)localVar_48 < 2) {
+      matrix = 1;
     }
-    fVal4 = 1.0 / (float)arg1;
-    local_3c = (double)(fVal4 * *(float *)(iVal5 + 0x108));
-    local_34 = (double)(fVal4 * *(float *)(iVal5 + 0x10c));
-    local_2c = (double)(fVal4 * *(float *)(iVal5 + 0x110));
-    if (0 < arg1) {
+    floatValue4 = 1.0 / (float)matrix;
+    localVar_3c = (double)(floatValue4 * *(float *)(intValue5 + 0x108));
+    localVar_34 = (double)(floatValue4 * *(float *)(intValue5 + 0x10c));
+    localVar_2c = (double)(floatValue4 * *(float *)(intValue5 + 0x110));
+    if (0 < matrix) {
       do {
         Random_Float(&globalData_0057bc88);
         Random_Float(&globalData_0057bc88);
         Random_Float(&globalData_0057bc88);
-        local_48 = (int64_t)ROUND(*(float *)(iVal5 + 0x88c) * 3.0);
-        uVal6 = (float)local_48;
-        fVal11 = (long double)Random_Float(&globalData_0057bc88);
-        local_48 = (int64_t)
-                   ROUND((fVal11 * (long double)0.3 + (long double)0.6) * (long double)*(float *)(iVal5 + 0x88c)
+        localVar_48 = (int64_t)ROUND(*(float *)(intValue5 + 0x88c) * 3.0);
+        uintValue6 = (float)localVar_48;
+        floatValue11 = (long double)Random_Float(&globalData_0057bc88);
+        localVar_48 = (int64_t)
+                   ROUND((floatValue11 * (long double)0.3 + (long double)0.6) * (long double)*(float *)(intValue5 + 0x88c)
                          * (long double)30.0);
-        fVal11 = (long double)Random_Float(&globalData_0057bc88,0x3f800000,uVal6,(float)local_48);
-        fVal11 = (long double)Random_Float(&globalData_0057bc88,(float)(fVal11 * (long double)6.2831855));
-        Particle2D_Add(*(uint32_t *)(iVal5 + 0x868),&local_18,&local_24,
-                       (float)(fVal10 * (long double)0.3 + (long double)0.15),
-                       (float)(((long double)0.5 - fVal11) * (long double)0.037699115));
-        local_18 = local_3c + local_18;
-        arg1 = arg1 + -1;
-        local_10 = local_34 + local_10;
-        local_8 = local_2c + local_8;
-      } while (arg1 != 0);
+        floatValue11 = (long double)Random_Float(&globalData_0057bc88,0x3f800000,uintValue6,(float)localVar_48);
+        floatValue11 = (long double)Random_Float(&globalData_0057bc88,(float)(floatValue11 * (long double)6.2831855));
+        Particle2D_Add(*(uint32_t *)(intValue5 + 0x868),&localVar_18,&localVar_24,
+                       (float)(floatValue10 * (long double)0.3 + (long double)0.15),
+                       (float)(((long double)0.5 - floatValue11) * (long double)0.037699115));
+        localVar_18 = localVar_3c + localVar_18;
+        matrix = matrix + -1;
+        localVar_10 = localVar_34 + localVar_10;
+        localVar_8 = localVar_2c + localVar_8;
+      } while (matrix != 0);
     }
   }
-  return;
+  return 0;
 }

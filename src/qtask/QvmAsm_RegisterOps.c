@@ -17,13 +17,13 @@
 
 uint32_t QvmAsm_RegisterOps(void)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = 0;
+  intValue1 = 0;
   do {
-    Qvm_SetHandler(iVal1,2,QvmAsm_OpPlain);
-    iVal1 = iVal1 + 1;
-  } while (iVal1 < 0x31);
+    Qvm_SetHandler(intValue1,2,QvmAsm_OpPlain);
+    intValue1 = intValue1 + 1;
+  } while (intValue1 < 0x31);
   Qvm_SetHandler(2,2,QvmAsm_OpPush);
   Qvm_SetHandler(3,2,QvmAsm_OpPush);
   Qvm_SetHandler(4,2,QvmAsm_OpPush);
@@ -40,5 +40,5 @@ uint32_t QvmAsm_RegisterOps(void)
   Qvm_SetHandler(0x15,2,QvmAsm_OpBranch);
   Qvm_SetHandler(0x16,2,QvmAsm_OpBranch);
   Qvm_SetHandler(0x18,2,QvmAsm_OpCall);
-  return;
+  return 0;
 }

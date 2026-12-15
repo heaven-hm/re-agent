@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Move
  * Module    : world
- * Signature : uint32_t Elevator_Move(int32_t arg1)
+ * Signature : uint32_t Elevator_Move(int32_t entry)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "world.h"
 
-uint32_t Elevator_Move(int32_t arg1)
+uint32_t Elevator_Move(int32_t entry)
 {
-  float fVal1;
-  int32_t iVal2;
-  long double fVal3;
-  long double fVal4;
-  long double fVal5;
+  float floatValue1;
+  int32_t waypointCount;
+  long double lengthTo;
+  long double floatValue4;
+  long double floatValue5;
 
-  if (*(int32_t *)(arg1 + 0x180) != -1) {
-    SplineObj_GetLength(*(int32_t *)(arg1 + 0x180));
-    iVal2 = SplineObj_GetWaypointCount(*(uint32_t *)(arg1 + 0x180));
-    if (iVal2 != 0) {
-      fVal3 = (long double)SplineObj_GetLengthTo
-                                 (*(uint32_t *)(arg1 + 0x180),*(uint32_t *)(arg1 + 0x19c))
+  if (*(int32_t *)(entry + 0x180) != -1) {
+    SplineObj_GetLength(*(int32_t *)(entry + 0x180));
+    waypointCount = SplineObj_GetWaypointCount(*(uint32_t *)(entry + 0x180));
+    if (waypointCount != 0) {
+      lengthTo = (long double)SplineObj_GetLengthTo
+                                 (*(uint32_t *)(entry + 0x180),*(uint32_t *)(entry + 0x19c))
       ;
-      fVal4 = fVal3 - (long double)*(float *)(arg1 + 0x184);
-      fVal5 = fVal4;
-      if (fVal4 < (long double)0.0) {
-        fVal5 = -fVal4;
+      floatValue4 = lengthTo - (long double)*(float *)(entry + 0x184);
+      floatValue5 = floatValue4;
+      if (floatValue4 < (long double)0.0) {
+        floatValue5 = -floatValue4;
       }
-      if ((long double)16384.0 <= fVal5) {
-        if (*(float *)(arg1 + 0x194) <= *(float *)(arg1 + 400)) {
-          if ((*(float *)(arg1 + 0x194) < *(float *)(arg1 + 400)) &&
-             (fVal1 = *(float *)(arg1 + 400) - *(float *)(arg1 + 0x198),
-             *(float *)(arg1 + 400) = fVal1, fVal1 < *(float *)(arg1 + 0x194))) {
-            *(uint32_t *)(arg1 + 400) = *(uint32_t *)(arg1 + 0x194);
+      if ((long double)16384.0 <= floatValue5) {
+        if (*(float *)(entry + 0x194) <= *(float *)(entry + 400)) {
+          if ((*(float *)(entry + 0x194) < *(float *)(entry + 400)) &&
+             (floatValue1 = *(float *)(entry + 400) - *(float *)(entry + 0x198),
+             *(float *)(entry + 400) = floatValue1, floatValue1 < *(float *)(entry + 0x194))) {
+            *(uint32_t *)(entry + 400) = *(uint32_t *)(entry + 0x194);
           }
         }
         else {
-          fVal1 = *(float *)(arg1 + 0x198) + *(float *)(arg1 + 400);
-          *(float *)(arg1 + 400) = fVal1;
-          if (*(float *)(arg1 + 0x194) < fVal1) {
-            *(uint32_t *)(arg1 + 400) = *(uint32_t *)(arg1 + 0x194);
+          floatValue1 = *(float *)(entry + 0x198) + *(float *)(entry + 400);
+          *(float *)(entry + 400) = floatValue1;
+          if (*(float *)(entry + 0x194) < floatValue1) {
+            *(uint32_t *)(entry + 400) = *(uint32_t *)(entry + 0x194);
           }
         }
       }
       else {
-        fVal5 = fVal4;
-        if (fVal4 < (long double)0.0) {
-          fVal5 = -fVal4;
+        floatValue5 = floatValue4;
+        if (floatValue4 < (long double)0.0) {
+          floatValue5 = -floatValue4;
         }
-        fVal5 = fVal5 * (long double)*(float *)(arg1 + 0x194) * (long double)6.1035156e-05;
-        *(float *)(arg1 + 400) = (float)fVal5;
-        if (fVal5 <= (long double)0.1) {
-          fVal5 = (long double)0.1;
+        floatValue5 = floatValue5 * (long double)*(float *)(entry + 0x194) * (long double)6.1035156e-05;
+        *(float *)(entry + 400) = (float)floatValue5;
+        if (floatValue5 <= (long double)0.1) {
+          floatValue5 = (long double)0.1;
         }
-        *(float *)(arg1 + 400) = (float)fVal5;
+        *(float *)(entry + 400) = (float)floatValue5;
       }
-      fVal1 = *(float *)(arg1 + 400) * 136.53334;
-      if (fVal4 <= (long double)0.001) {
-        if ((fVal4 < (long double)-0.001) &&
-           (fVal5 = (long double)*(float *)(arg1 + 0x184) - (long double)fVal1, fVal3 <= fVal5)) {
-          *(float *)(arg1 + 0x184) = (float)fVal5;
-          Elevator_UpdatePlace(arg1);
-          Elevator_MoveChildren(arg1);
-          return;
+      floatValue1 = *(float *)(entry + 400) * 136.53334;
+      if (floatValue4 <= (long double)0.001) {
+        if ((floatValue4 < (long double)-0.001) &&
+           (floatValue5 = (long double)*(float *)(entry + 0x184) - (long double)floatValue1, lengthTo <= floatValue5)) {
+          *(float *)(entry + 0x184) = (float)floatValue5;
+          Elevator_UpdatePlace(entry);
+          Elevator_MoveChildren(entry);
+          return 0;
         }
       }
       else {
-        fVal5 = (long double)fVal1 + (long double)*(float *)(arg1 + 0x184);
-        if (fVal5 <= fVal3) {
-          *(float *)(arg1 + 0x184) = (float)fVal5;
-          Elevator_UpdatePlace(arg1);
-          Elevator_MoveChildren(arg1);
-          return;
+        floatValue5 = (long double)floatValue1 + (long double)*(float *)(entry + 0x184);
+        if (floatValue5 <= lengthTo) {
+          *(float *)(entry + 0x184) = (float)floatValue5;
+          Elevator_UpdatePlace(entry);
+          Elevator_MoveChildren(entry);
+          return 0;
         }
       }
-      *(float *)(arg1 + 0x184) = (float)fVal3;
-      Elevator_UpdatePlace(arg1);
-      Elevator_MoveChildren(arg1);
+      *(float *)(entry + 0x184) = (float)lengthTo;
+      Elevator_UpdatePlace(entry);
+      Elevator_MoveChildren(entry);
     }
   }
-  return;
+  return 0;
 }

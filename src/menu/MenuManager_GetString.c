@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_GetString
  * Module    : menu
- * Signature : char * MenuManager_GetString(int32_t arg1, uint32_t arg2)
+ * Signature : char * MenuManager_GetString(int32_t minimap, uint32_t name)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "menu.h"
 
-char * MenuManager_GetString(int32_t arg1, uint32_t arg2)
+char * MenuManager_GetString(int32_t minimap, uint32_t name)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  char * cPtr4;
-  char * cPtr5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  char * cPtr8;
-  char local_100 [256];
+  char charValue1;
+  uint32_t languageName;
+  int32_t find;
+  char * charPtr4;
+  char * alloc;
+  uint32_t uintValue6;
+  uint32_t uintValue7;
+  char * charPtr8;
+  char localVar_100 [256];
 
-  uVal2 = Config_GetLanguageName(*(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x27e4)));
-  Game_DataSymbolLoad(local_100,string_LOCAL_s_s_00539ad0,uVal2,arg2);
-  iVal3 = Resource_Find(local_100);
-  if (iVal3 != 0) {
-    cPtr4 = (char *)Resource_Load(local_100,0);
-    return cPtr4;
+  languageName = Config_GetLanguageName(*(uint32_t *)(uintptr_t)(int64_t)((minimap + 0x27e4)));
+  Game_DataSymbolLoad(localVar_100,string_LOCAL_s_s_00539ad0,languageName,name);
+  find = Resource_Find(localVar_100);
+  if (find != 0) {
+    charPtr4 = (char *)Resource_Load(localVar_100,0);
+    return charPtr4;
   }
-  for (cPtr4 = *(char **)(arg1 + 0x260); cPtr4 != (char *)0x0;
-      cPtr4 = *(char **)(cPtr4 + 0x84)) {
-    iVal3 = Unresolved_004A5980(local_100,cPtr4);
-    if (iVal3 == 0) {
-      return cPtr4 + 0x40;
+  for (charPtr4 = *(char **)(minimap + 0x260); charPtr4 != (char *)0x0;
+      charPtr4 = *(char **)(charPtr4 + 0x84)) {
+    find = Crt_StringCompareInsensitive(localVar_100,charPtr4);
+    if (find == 0) {
+      return charPtr4 + 0x40;
     }
   }
   Mem_PushMode(1);
-  cPtr5 = (char *)Mem_Alloc(0x88,4);
-  Game_DataSymbolLoad(cPtr5 + 0x40,string_RM_s_00539ac8,arg2);
-  uVal6 = 0xffffffff;
-  cPtr4 = local_100;
+  alloc = (char *)Mem_Alloc(0x88,4);
+  Game_DataSymbolLoad(alloc + 0x40,string_RM_s_00539ac8,name);
+  uintValue6 = 0xffffffff;
+  charPtr4 = localVar_100;
   do {
-    cPtr8 = cPtr4;
-    if (uVal6 == 0) break;
-    uVal6 = uVal6 - 1;
-    cPtr8 = cPtr4 + 1;
-    cVal1 = *cPtr4;
-    cPtr4 = cPtr8;
-  } while (cVal1 != '\0');
-  uVal6 = ~uVal6;
-  cPtr4 = cPtr8 + -uVal6;
-  cPtr8 = cPtr5;
-  for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
-    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr4;
-    cPtr4 = cPtr4 + 4;
-    cPtr8 = cPtr8 + 4;
+    charPtr8 = charPtr4;
+    if (uintValue6 == 0) break;
+    uintValue6 = uintValue6 - 1;
+    charPtr8 = charPtr4 + 1;
+    charValue1 = *charPtr4;
+    charPtr4 = charPtr8;
+  } while (charValue1 != '\0');
+  uintValue6 = ~uintValue6;
+  charPtr4 = charPtr8 + -uintValue6;
+  charPtr8 = alloc;
+  for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
+    *(uint32_t *)charPtr8 = *(uint32_t *)charPtr4;
+    charPtr4 = charPtr4 + 4;
+    charPtr8 = charPtr8 + 4;
   }
-  for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
-    *cPtr8 = *cPtr4;
-    cPtr4 = cPtr4 + 1;
-    cPtr8 = cPtr8 + 1;
+  for (uintValue6 = uintValue6 & 3; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+    *charPtr8 = *charPtr4;
+    charPtr4 = charPtr4 + 1;
+    charPtr8 = charPtr8 + 1;
   }
   Mem_PopMode();
-  *(uint32_t *)(cPtr5 + 0x84) = *(uint32_t *)(arg1 + 0x260);
-  *(char **)(arg1 + 0x260) = cPtr5;
-  return cPtr5 + 0x40;
+  *(uint32_t *)(alloc + 0x84) = *(uint32_t *)(minimap + 0x260);
+  *(char **)(minimap + 0x260) = alloc;
+  return alloc + 0x40;
 }

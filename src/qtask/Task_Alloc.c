@@ -3,7 +3,7 @@
  *
  * Name      : Task_Alloc
  * Module    : qtask
- * Signature : uint32_t * Task_Alloc(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t * Task_Alloc(uint32_t parent, uint32_t type)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "qtask.h"
 
-uint32_t * Task_Alloc(uint32_t arg1, uint32_t arg2)
+uint32_t * Task_Alloc(uint32_t parent, uint32_t type)
 {
-  int32_t iVal1;
-  uint8_t uVal2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
+  int32_t intValue1;
+  uint8_t uintValue2;
+  uint32_t * alloc;
+  int32_t entryOffset;
 
   globalData_00567c58 = globalData_00567c58 + 1;
-  iVal4 = (uint32_t)arg2 * 0x30;
-  if (((&globalData_00af5f04)[iVal4] == '\0') ||
-     (iVal1 = *(int32_t *)(&globalData_00af5ef4 + iVal4), *(int32_t *)(&globalData_00af5ef8 + iVal4) <= iVal1)) {
-    uVal2 = 0;
+  entryOffset = (uint32_t)type * 0x30;
+  if (((&globalData_00af5f04)[entryOffset] == '\0') ||
+     (intValue1 = *(int32_t *)(&globalData_00af5ef4 + entryOffset), *(int32_t *)(&globalData_00af5ef8 + entryOffset) <= intValue1)) {
+    uintValue2 = 0;
     Mem_PushMode(1);
-    uPtr3 = (uint32_t *)Mem_Alloc(*(uint32_t *)(&globalData_00af5ee4 + iVal4),4);
+    alloc = (uint32_t *)Mem_Alloc(*(uint32_t *)(&globalData_00af5ee4 + entryOffset),4);
     Mem_PopMode();
   }
   else {
-    uVal2 = 1;
-    uPtr3 = (uint32_t *)
-             (*(int32_t *)(*(int32_t *)(&globalData_00af5ef0 + iVal4) + iVal1 * 4) *
-              *(int32_t *)(&globalData_00af5efc + iVal4) + *(int32_t *)(&globalData_00af5eec + iVal4));
-    *(int32_t *)(*(int32_t *)(&globalData_00af5f00 + iVal4) + (int32_t)uPtr3) = iVal1;
-    *(int32_t *)(&globalData_00af5ef4 + iVal4) = *(int32_t *)(&globalData_00af5ef4 + iVal4) + 1;
+    uintValue2 = 1;
+    alloc = (uint32_t *)
+             (*(int32_t *)(*(int32_t *)(&globalData_00af5ef0 + entryOffset) + intValue1 * 4) *
+              *(int32_t *)(&globalData_00af5efc + entryOffset) + *(int32_t *)(&globalData_00af5eec + entryOffset));
+    *(int32_t *)(*(int32_t *)(&globalData_00af5f00 + entryOffset) + (int32_t)alloc) = intValue1;
+    *(int32_t *)(&globalData_00af5ef4 + entryOffset) = *(int32_t *)(&globalData_00af5ef4 + entryOffset) + 1;
   }
-  uPtr3[1] = 0;
-  *uPtr3 = 0;
-  uPtr3[5] = arg1;
-  *(uint8_t *)((int32_t)uPtr3 + 0x1e) = uVal2;
-  *(uint16_t *)(uPtr3 + 7) = arg2;
-  uPtr3[6] = 0;
-  uPtr3[2] = uPtr3 + 3;
-  uPtr3[3] = 0;
-  uPtr3[4] = uPtr3 + 2;
-  return uPtr3;
+  alloc[1] = 0;
+  *alloc = 0;
+  alloc[5] = parent;
+  *(uint8_t *)((int32_t)alloc + 0x1e) = uintValue2;
+  *(uint16_t *)(alloc + 7) = type;
+  alloc[6] = 0;
+  alloc[2] = alloc + 3;
+  alloc[3] = 0;
+  alloc[4] = alloc + 2;
+  return alloc;
 }

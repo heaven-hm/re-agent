@@ -3,9 +3,9 @@
  *
  * Name      : SectorObject_AddChildSpheres
  * Module    : object
- * Signature : uint32_t SectorObject_AddChildSpheres(int32_t *arg1, int32_t arg2)
+ * Signature : uint32_t SectorObject_AddChildSpheres(int32_t * pool, int32_t task)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,33 +15,33 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_AddChildSpheres(int32_t *arg1, int32_t arg2)
+uint32_t SectorObject_AddChildSpheres(int32_t * pool, int32_t task)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
   int32_t * ptrVal3;
 
-  ptrVal3 = *(int32_t **)(arg2 + 8);
+  ptrVal3 = *(int32_t **)(task + 8);
   if ((*ptrVal3 != 0) && (ptrVal3 != (int32_t *)0x0)) {
     while( true ) {
-      iVal1 = *(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal3[0x1b] + 0xc) + 0xc);
-      uPtr2 = (uint32_t *)(*(int32_t *)(arg1[1] + arg1[2] * 4) * arg1[4] + *arg1);
-      *(int32_t *)(arg1[5] + (int32_t)uPtr2) = arg1[2];
-      arg1[2] = arg1[2] + 1;
-      *uPtr2 = *(uint32_t *)(iVal1 + 0x50);
-      uPtr2[1] = *(uint32_t *)(iVal1 + 0x54);
-      uPtr2[2] = *(uint32_t *)(iVal1 + 0x58);
-      uPtr2[3] = *(uint32_t *)(iVal1 + 0x5c);
-      ((uint32_t (*)())SectorObject_AddChildSpheres)(arg1,ptrVal3);
+      intValue1 = *(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal3[0x1b] + 0xc) + 0xc);
+      uintPtr2 = (uint32_t *)(*(int32_t *)(pool[1] + pool[2] * 4) * pool[4] + *pool);
+      *(int32_t *)(pool[5] + (int32_t)uintPtr2) = pool[2];
+      pool[2] = pool[2] + 1;
+      *uintPtr2 = *(uint32_t *)(intValue1 + 0x50);
+      uintPtr2[1] = *(uint32_t *)(intValue1 + 0x54);
+      uintPtr2[2] = *(uint32_t *)(intValue1 + 0x58);
+      uintPtr2[3] = *(uint32_t *)(intValue1 + 0x5c);
+      ((uint32_t (*)())SectorObject_AddChildSpheres)(pool,ptrVal3);
       ptrVal3 = (int32_t *)*ptrVal3;
       if (ptrVal3 == (int32_t *)0x0) break;
       if (*ptrVal3 == 0) {
-        return;
+        return 0;
       }
       if (ptrVal3 == (int32_t *)0x0) {
-        return;
+        return 0;
       }
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopSymbol
  * Module    : qtask
- * Signature : uint32_t Qvm_PopSymbol(char *arg1, uint32_t arg2)
+ * Signature : uint32_t Qvm_PopSymbol(char * virtualMachine, uint32_t out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_PopSymbol(char *arg1, uint32_t arg2)
+uint32_t Qvm_PopSymbol(char * virtualMachine, uint32_t out)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  char * cPtr6;
-  char * cPtr7;
-  uint8_t local_4 [4];
+  char charValue1;
+  uint32_t uintValue2;
+  int32_t symbol;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  char * charPtr6;
+  char * charPtr7;
+  uint8_t localVar_4 [4];
 
-  cPtr7 = arg1;
-  iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x28) + *(int32_t *)(arg1 + 0x1c) * 4);
-  if (iVal3 == 6) {
-    uVal2 = Qvm_Pop(arg1,arg2,0,0);
-    return uVal2;
+  charPtr7 = virtualMachine;
+  symbol = *(int32_t *)(*(int32_t *)(virtualMachine + 0x28) + *(int32_t *)(virtualMachine + 0x1c) * 4);
+  if (symbol == 6) {
+    uintValue2 = Qvm_Pop(virtualMachine,out,0,0);
+    return uintValue2;
   }
-  if (iVal3 == 4) {
-    Qvm_PopString(arg1,&arg1,local_4,4);
-    iVal3 = Script_FindSymbol(arg1,arg2);
-    if (iVal3 != 0) {
+  if (symbol == 4) {
+    Qvm_PopString(virtualMachine,&virtualMachine,localVar_4,4);
+    symbol = Script_FindSymbol(virtualMachine,out);
+    if (symbol != 0) {
       return 1;
     }
-    uVal2 = *(uint32_t *)(cPtr7 + 0x14);
-    cPtr7[0x20] = '\a';
-    cPtr7[0x21] = '\0';
-    cPtr7[0x22] = '\0';
-    cPtr7[0x23] = '\0';
-    *(uint32_t *)(cPtr7 + 0x10) = uVal2;
-    Qvm_PushString(cPtr7,arg1,4);
-    uVal4 = 0xffffffff;
+    uintValue2 = *(uint32_t *)(charPtr7 + 0x14);
+    charPtr7[0x20] = '\a';
+    charPtr7[0x21] = '\0';
+    charPtr7[0x22] = '\0';
+    charPtr7[0x23] = '\0';
+    *(uint32_t *)(charPtr7 + 0x10) = uintValue2;
+    Qvm_PushString(charPtr7,virtualMachine,4);
+    uintValue4 = 0xffffffff;
     do {
-      cPtr6 = arg1;
-      if (uVal4 == 0) break;
-      uVal4 = uVal4 - 1;
-      cPtr6 = arg1 + 1;
-      cVal1 = *arg1;
-      arg1 = cPtr6;
-    } while (cVal1 != '\0');
-    uVal4 = ~uVal4;
-    cPtr6 = cPtr6 + -uVal4;
-    cPtr7 = cPtr7 + 0x68;
-    for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-      *(uint32_t *)cPtr7 = *(uint32_t *)cPtr6;
-      cPtr6 = cPtr6 + 4;
-      cPtr7 = cPtr7 + 4;
+      charPtr6 = virtualMachine;
+      if (uintValue4 == 0) break;
+      uintValue4 = uintValue4 - 1;
+      charPtr6 = virtualMachine + 1;
+      charValue1 = *virtualMachine;
+      virtualMachine = charPtr6;
+    } while (charValue1 != '\0');
+    uintValue4 = ~uintValue4;
+    charPtr6 = charPtr6 + -uintValue4;
+    charPtr7 = charPtr7 + 0x68;
+    for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+      *(uint32_t *)charPtr7 = *(uint32_t *)charPtr6;
+      charPtr6 = charPtr6 + 4;
+      charPtr7 = charPtr7 + 4;
     }
-    for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *cPtr7 = *cPtr6;
-      cPtr6 = cPtr6 + 1;
-      cPtr7 = cPtr7 + 1;
+    for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *charPtr7 = *charPtr6;
+      charPtr6 = charPtr6 + 1;
+      charPtr7 = charPtr7 + 1;
     }
   }
   return 0;

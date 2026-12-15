@@ -21,5 +21,5 @@ uint32_t DiscardTerrain_Shutdown(void)
 
   QTaskList_Free(globalData_00a84550);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))));
-  return;
+  return 0;
 }

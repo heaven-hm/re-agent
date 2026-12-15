@@ -18,7 +18,7 @@
 uint32_t AIGraph_GetEvent(void)
 {
   if (globalData_0054e83e == -1) {
-    globalData_0054e83e = QTask_UnableToAllocateEven(0);
+    globalData_0054e83e = TaskEvent_Alloc(0);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetRotY
  * Module    : core
- * Signature : uint32_t Matrix_SetRotY(float *arg1, double arg2)
+ * Signature : uint32_t Matrix_SetRotY(float * matrix, double valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "core.h"
 
-uint32_t Matrix_SetRotY(float *arg1, double arg2)
+uint32_t Matrix_SetRotY(float * matrix, double valueA)
 {
-  long double fVal1;
-  long double fVal2;
+  long double floatValue1;
+  long double floatValue2;
 
-  fVal1 = (long double)fsin((long double)arg2);
-  arg1[1] = 0.0;
-  arg1[3] = 0.0;
-  arg1[4] = 1.0;
-  arg1[5] = 0.0;
-  arg1[7] = 0.0;
-  arg1[9] = 0.0;
-  fVal2 = (long double)fcos((long double)arg2);
-  *arg1 = (float)fVal2;
-  arg1[2] = (float)fVal1;
-  arg1[6] = (float)-fVal1;
-  arg1[8] = (float)fVal2;
-  return;
+  floatValue1 = (long double)fsin((long double)valueA);
+  matrix[1] = 0.0;
+  matrix[3] = 0.0;
+  matrix[4] = 1.0;
+  matrix[5] = 0.0;
+  matrix[7] = 0.0;
+  matrix[9] = 0.0;
+  floatValue2 = (long double)fcos((long double)valueA);
+  *matrix = (float)floatValue2;
+  matrix[2] = (float)floatValue1;
+  matrix[6] = (float)-floatValue1;
+  matrix[8] = (float)floatValue2;
+  return 0;
 }

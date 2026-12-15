@@ -18,5 +18,5 @@
 uint32_t HazeLayer_Close(void)
 {
   TaskType_Free(globalData_00a5e304);
-  return;
+  return 0;
 }

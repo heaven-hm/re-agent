@@ -3,7 +3,7 @@
  *
  * Name      : File_Write
  * Module    : core
- * Signature : uint32_t File_Write(int32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t File_Write(int32_t * filePtr, uint32_t buffer, uint32_t size)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-uint32_t File_Write(int32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t File_Write(int32_t * filePtr, uint32_t buffer, uint32_t size)
 {
-  (**(CodePointer **)(&globalData_009436c4 + *arg1 * 0x8c))(*arg1,arg1,arg2,arg3);
-  return;
+  (**(CodePointer **)(&globalData_009436c4 + *filePtr * 0x8c))(*filePtr,filePtr,buffer,size);
+  return 0;
 }

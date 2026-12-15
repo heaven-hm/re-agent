@@ -37,5 +37,5 @@ uint32_t RenderModules_Init(void)
   Rain_Init();
   SkyDome_Init();
   Direct3DRender_Init();
-  return;
+  return 0;
 }

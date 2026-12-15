@@ -21,5 +21,5 @@ uint32_t FadeOut_Shutdown(void)
 
   TaskType_Free(globalData_00a5ec70);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5ec78) & 0xFFFFULL))));
-  return;
+  return 0;
 }

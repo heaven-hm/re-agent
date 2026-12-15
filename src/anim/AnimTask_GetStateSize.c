@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_GetStateSize
  * Module    : anim
- * Signature : uint32_t AnimTask_GetStateSize(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t AnimTask_GetStateSize(int32_t task, int32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_GetStateSize(int32_t arg1, int32_t *arg2)
+uint32_t AnimTask_GetStateSize(int32_t task, int32_t * out)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t byId;
+  uint32_t stateSizeEvent;
 
-  iVal1 = Task_FindById(*(uint32_t *)(arg1 + 0x2014c));
-  if (iVal1 == 0) {
-    *arg2 = 0xe8;
-    return;
+  byId = Task_FindById(*(uint32_t *)(task + 0x2014c));
+  if (byId == 0) {
+    *out = 0xe8;
+    return 0;
   }
-  uVal2 = Vehicle_GetStateSizeEvent();
-  if ((&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] == 0) {
-    *arg2 = 0xe8;
-    return;
+  stateSizeEvent = Vehicle_GetStateSizeEvent();
+  if ((&globalData_00a96ae0)[(stateSizeEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] == 0) {
+    *out = 0xe8;
+    return 0;
   }
-  uVal2 = Vehicle_GetStateSizeEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-            (iVal1,arg2);
-  *arg2 = *arg2 + 0xe8;
-  return;
+  stateSizeEvent = Vehicle_GetStateSizeEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(stateSizeEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])
+            (byId,out);
+  *out = *out + 0xe8;
+  return 0;
 }

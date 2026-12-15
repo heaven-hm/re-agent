@@ -3,7 +3,7 @@
  *
  * Name      : Glow_ReadBufferHandler
  * Module    : fx
- * Signature : uint32_t Glow_ReadBufferHandler(int32_t arg1)
+ * Signature : uint32_t Glow_ReadBufferHandler(int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t Glow_ReadBufferHandler(int32_t arg1)
+uint32_t Glow_ReadBufferHandler(int32_t param)
 {
-  uint32_t uVal1;
-  uint32_t stackU_8;
+  uint32_t uintValue1;
+  uint32_t stackUint_8;
 
-  stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0x10) - 16.0);
-  uVal1 = stackU_8;
-  stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0xc) - 16.0);
-  Task_Nothing(*(uint32_t *)(arg1 + 0x14),stackU_8,uVal1,0x20,0x20);
-  return;
+  stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(param + 0x10) - 16.0);
+  uintValue1 = stackUint_8;
+  stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(param + 0xc) - 16.0);
+  Task_Nothing(*(uint32_t *)(param + 0x14),stackUint_8,uintValue1,0x20,0x20);
+  return 0;
 }

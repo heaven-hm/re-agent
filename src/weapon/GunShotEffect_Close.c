@@ -18,5 +18,5 @@
 uint32_t GunShotEffect_Close(void)
 {
   TaskType_Free(globalData_0057be78);
-  return;
+  return 0;
 }

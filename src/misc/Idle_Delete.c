@@ -18,5 +18,5 @@
 uint32_t Idle_Delete(void)
 {
   _globalData_00a758b4 = 0;
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Create
  * Module    : menu
- * Signature : uint32_t TextBox_Create(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t TextBox_Create(int32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "menu.h"
 
-uint32_t TextBox_Create(int32_t arg1, uint32_t arg2)
+uint32_t TextBox_Create(int32_t param1, uint32_t param2)
 {
-  uint32_t uVal1;
+  uint32_t type;
 
-  uVal1 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
-  *(uint32_t *)(arg1 + 0x28) = 0x80;
-  *(uint32_t *)(arg1 + 0x2c) = 0x80;
-  *(uint8_t *)(arg1 + 0x54) = 0;
-  *(uint32_t *)(arg1 + 0x94) = 0;
-  *(uint32_t *)(arg1 + 0x98) = 0;
-  *(uint32_t *)(arg1 + 0x20) = 300;
-  *(uint32_t *)(arg1 + 0x24) = 0xe6;
-  *(uint32_t *)(arg1 + 0x3c) = 1;
-  *(uint32_t *)(arg1 + 0x40) = 1;
-  *(uint32_t *)(arg1 + 0x21a0) = 0;
-  *(uint32_t *)(arg1 + 0x219c) = 0;
-  VarString_Init(arg1 + 0x21a4);
-  VarString_Init(arg1 + 0x21f4);
-  return;
+  type = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(param1,param2);
+  *(uint32_t *)(param1 + 0x28) = 0x80;
+  *(uint32_t *)(param1 + 0x2c) = 0x80;
+  *(uint8_t *)(param1 + 0x54) = 0;
+  *(uint32_t *)(param1 + 0x94) = 0;
+  *(uint32_t *)(param1 + 0x98) = 0;
+  *(uint32_t *)(param1 + 0x20) = 300;
+  *(uint32_t *)(param1 + 0x24) = 0xe6;
+  *(uint32_t *)(param1 + 0x3c) = 1;
+  *(uint32_t *)(param1 + 0x40) = 1;
+  *(uint32_t *)(param1 + 0x21a0) = 0;
+  *(uint32_t *)(param1 + 0x219c) = 0;
+  VarString_Init(param1 + 0x21a4);
+  VarString_Init(param1 + 0x21f4);
+  return 0;
 }

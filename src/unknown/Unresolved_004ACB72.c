@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ACB72
  * Module    : unknown
- * Signature : uint32_t Unresolved_004ACB72(char *arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Unresolved_004ACB72(char * param1, int32_t param2, int32_t param3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004ACB72(char *arg1, int32_t arg2, int32_t arg3)
+uint32_t Unresolved_004ACB72(char * param1, int32_t param2, int32_t param3)
 {
   char * _Str;
-  char * cPtr1;
-  char * cPtr2;
-  size_t sVal3;
-  char * cPtr4;
-  char cVal5;
+  char * charPtr1;
+  char * charPtr2;
+  size_t shortValue3;
+  char * charPtr4;
+  char charValue5;
 
-  cPtr1 = arg1;
-  cPtr4 = *(char **)(arg3 + 0xc);
-  _Str = arg1 + 1;
-  *arg1 = '0';
-  cPtr2 = _Str;
-  if (0 < arg2) {
-    arg1 = (char *)arg2;
-    arg2 = 0;
+  charPtr1 = param1;
+  charPtr4 = *(char **)(param3 + 0xc);
+  _Str = param1 + 1;
+  *param1 = '0';
+  charPtr2 = _Str;
+  if (0 < param2) {
+    param1 = (char *)param2;
+    param2 = 0;
     do {
-      cVal5 = *cPtr4;
-      if (cVal5 == '\0') {
-        cVal5 = '0';
+      charValue5 = *charPtr4;
+      if (charValue5 == '\0') {
+        charValue5 = '0';
       }
       else {
-        cPtr4 = cPtr4 + 1;
+        charPtr4 = charPtr4 + 1;
       }
-      *cPtr2 = cVal5;
-      cPtr2 = cPtr2 + 1;
-      arg1 = (char *)((int32_t)arg1 + -1);
-    } while (arg1 != (char *)0x0);
+      *charPtr2 = charValue5;
+      charPtr2 = charPtr2 + 1;
+      param1 = (char *)((int32_t)param1 + -1);
+    } while (param1 != (char *)0x0);
   }
-  *cPtr2 = '\0';
-  if ((-1 < arg2) && ('4' < *cPtr4)) {
-    while (cPtr2 = cPtr2 + -1, *cPtr2 == '9') {
-      *cPtr2 = '0';
+  *charPtr2 = '\0';
+  if ((-1 < param2) && ('4' < *charPtr4)) {
+    while (charPtr2 = charPtr2 + -1, *charPtr2 == '9') {
+      *charPtr2 = '0';
     }
-    *cPtr2 = *cPtr2 + '\x01';
+    *charPtr2 = *charPtr2 + '\x01';
   }
-  if (*cPtr1 == '1') {
-    *(int32_t *)(arg3 + 4) = *(int32_t *)(arg3 + 4) + 1;
+  if (*charPtr1 == '1') {
+    *(int32_t *)(param3 + 4) = *(int32_t *)(param3 + 4) + 1;
   }
   else {
-    sVal3 = Unresolved_004AA730(_Str);
-    Unresolved_004ACD70(cPtr1,_Str,sVal3 + 1);
+    shortValue3 = Crt_StringLength(_Str);
+    Unresolved_004ACD70(charPtr1,_Str,shortValue3 + 1);
   }
-  return;
+  return 0;
 }

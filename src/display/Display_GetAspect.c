@@ -17,11 +17,11 @@
 
 long double Display_GetAspect(void)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t mode;
+  int32_t mode2;
 
-  iVal1 = Display_GetMode();
-  iVal1 = *(int32_t *)(iVal1 + 4);
-  iVal2 = Display_GetMode();
-  return ((long double)*(int32_t *)(iVal2 + 8) * (long double)4.0) / ((long double)iVal1 * (long double)3.0);
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode();
+  return ((long double)*(int32_t *)(mode2 + 8) * (long double)4.0) / ((long double)mode * (long double)3.0);
 }

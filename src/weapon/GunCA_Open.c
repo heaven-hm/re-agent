@@ -17,7 +17,7 @@
 
 uint32_t GunCA_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -27,31 +27,31 @@ uint32_t GunCA_Open(void)
   uint16_t extraOutVar05;
   uint16_t extraOutVar06;
 
-  uVal1 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(string_GunCABarrel_00540330,0x138,uVal1);
-  _globalData_005402fe = (int16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,GunCAPart_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),1,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),2,Task_Nothing);
-  uVal1 = RigidDynCubeObj_GetEvent2(GunCABarrel_Follow);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),uVal1);
-  uVal1 = Human_GetEvent1(GunCABarrel_Event);
-  QTask_RemoveEventCallback(_globalData_005402fe,uVal1);
-  uVal1 = Game_GetEvent7(Human_ClearResult);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),uVal1);
-  uVal1 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(string_GunCAClip_00540324,0x138,uVal1);
-  _globalData_005402fc = ((uint32_t)(((uint64_t)(_globalData_005402fe) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(uVal1,0,GunCAPart_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),1,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),2,Task_Nothing);
-  uVal1 = RigidDynCubeObj_GetEvent2(GunMovingPart_RenderHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),uVal1);
-  uVal1 = Human_GetEvent1(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),uVal1);
-  uVal1 = Game_GetEvent7(Human_ClearResult);
-  QTask_RemoveEventCallback(_globalData_005402fc & 0xffff,uVal1);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(string_GunCABarrel_00540330,0x138,type);
+  _globalData_005402fe = (int16_t)type;
+  TaskType_SetHandler(type,0,GunCAPart_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),1,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),2,Task_Nothing);
+  type = RigidDynCubeObj_GetEvent2(GunCABarrel_Follow);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),type);
+  type = Human_GetEvent1(GunCABarrel_Event);
+  TaskType_SetHandler(_globalData_005402fe,type);
+  type = Game_GetEvent7(Human_ClearResult);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),type);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(string_GunCAClip_00540324,0x138,type);
+  _globalData_005402fc = ((uint32_t)(((uint64_t)(_globalData_005402fe) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
+  TaskType_SetHandler(type,0,GunCAPart_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),1,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),2,Task_Nothing);
+  type = RigidDynCubeObj_GetEvent2(GunMovingPart_RenderHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),type);
+  type = Human_GetEvent1(Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),type);
+  type = Game_GetEvent7(Human_ClearResult);
+  TaskType_SetHandler(_globalData_005402fc & 0xffff,type);
   Script_RegisterConstant(string_TASKTYPE_CACLIP_00540314,_globalData_005402fc & 0xffff);
   Script_RegisterConstant(string_TASKTYPE_CABARREL_00540300,_globalData_005402fc >> 0x10);
-  return;
+  return 0;
 }

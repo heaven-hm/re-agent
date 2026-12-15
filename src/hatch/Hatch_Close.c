@@ -18,5 +18,5 @@
 uint32_t Hatch_Close(void)
 {
   TaskType_Free(globalData_0057bd6c);
-  return;
+  return 0;
 }

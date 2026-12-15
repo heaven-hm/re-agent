@@ -19,5 +19,5 @@ uint32_t TerrainMesh_Init(void)
 {
   _globalData_00a7da10 = RenderMode_CreateMethod(string_TerrainMesh_RenderAll_0054eba7 + 1);
   TerrDraw_Init();
-  return;
+  return 0;
 }

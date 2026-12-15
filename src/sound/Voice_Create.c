@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Create
  * Module    : sound
- * Signature : int32_t Voice_Create(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : int32_t Voice_Create(uint32_t param1, uint32_t param2, uint32_t param3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,89 +15,89 @@
  */
 #include "sound.h"
 
-int32_t Voice_Create(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+int32_t Voice_Create(uint32_t param1, uint32_t param2, uint32_t param3)
 {
   uint32_t _local_2c;
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t open_004B1510;
+  uint32_t uintValue4;
+  int32_t intValue5;
   int32_t * ptrVal6;
-  uint16_t local_38;
-  int16_t local_36;
-  int32_t local_34;
-  int32_t local_30;
-  uint16_t local_2c;
-  int16_t stackS_2a;
-  uint16_t local_28;
-  int32_t local_24 [4];
-  uint16_t * local_14;
+  uint16_t localVar_38;
+  int16_t localVar_36;
+  int32_t localVar_34;
+  int32_t localVar_30;
+  uint16_t localVar_2c;
+  int16_t stackShort_2a;
+  uint16_t localVar_28;
+  int32_t localVar_24 [4];
+  uint16_t * localVar_14;
 
   if (((globalData_006840e9 != '\0') &&
-      (iVal2 = Sound_Find(arg1,arg2), iVal1 = globalData_006840f8, iVal2 != 0)) &&
+      (intValue2 = Sound_Find(param1,param2), intValue1 = globalData_006840f8, intValue2 != 0)) &&
      (globalData_006840f8 != 0)) {
     Voice_Unlink(globalData_006840f8,&globalData_006840f8);
-    *(int32_t *)(iVal1 + 0xc) = iVal2;
-    *(uint32_t *)(iVal1 + 8) = arg3;
-    switch(igi_float_bits(*(uint16_t *)(iVal2 + 0x14))) {
+    *(int32_t *)(intValue1 + 0xc) = intValue2;
+    *(uint32_t *)(intValue1 + 8) = param3;
+    switch(igi_float_bits(*(uint16_t *)(intValue2 + 0x14))) {
     case 0u:
     case 1073741824u:
-      local_36 = *(int16_t *)(iVal2 + 0x18);
-      iVal3 = (int32_t)*(int16_t *)(iVal2 + 0x16) * (int32_t)local_36;
-      local_34 = *(int32_t *)(iVal2 + 0x1c);
-      uVal4 = (int32_t)(iVal3 + (iVal3 >> 0x1f & 7U)) >> 3;
-      _local_2c = ((uint32_t)(((uint64_t)(*(int16_t *)(iVal2 + 0x16)) << 16) | ((uint64_t)((int16_t)uVal4) & 0xFFFFULL)));
-      iVal3 = *(int32_t *)(iVal2 + 0x1c);
-      local_30 = (uVal4 & 0xffff) * local_34;
-      ptrVal6 = local_24;
-      for (iVal5 = 9; iVal5 != 0; iVal5 = iVal5 + -1) {
+      localVar_36 = *(int16_t *)(intValue2 + 0x18);
+      open_004B1510 = (int32_t)*(int16_t *)(intValue2 + 0x16) * (int32_t)localVar_36;
+      localVar_34 = *(int32_t *)(intValue2 + 0x1c);
+      uintValue4 = (int32_t)(open_004B1510 + (open_004B1510 >> 0x1f & 7U)) >> 3;
+      _local_2c = ((uint32_t)(((uint64_t)(*(int16_t *)(intValue2 + 0x16)) << 16) | ((uint64_t)((int16_t)uintValue4) & 0xFFFFULL)));
+      open_004B1510 = *(int32_t *)(intValue2 + 0x1c);
+      localVar_30 = (uintValue4 & 0xffff) * localVar_34;
+      ptrVal6 = localVar_24;
+      for (intValue5 = 9; intValue5 != 0; intValue5 = intValue5 + -1) {
         *ptrVal6 = 0;
         ptrVal6 = ptrVal6 + 1;
       }
-      local_14 = &local_38;
-      local_28 = 0x12;
-      local_38 = 1;
-      local_24[0] = 0x24;
-      local_24[2] = (int32_t)((uVal4 & 0xffff) * iVal3 * 4000) / 1000;
-      local_24[1] = 0x100e8;
-      iVal3 = (**(CodePointer **)(*globalData_0067a498 + 0xc))
-                        (globalData_0067a498,local_24,(uint32_t *)(iVal1 + 0x10),0);
-      if (iVal3 == 0) {
-        Adpcm_Init(iVal1 + 0x40,(int32_t)*(int16_t *)(iVal2 + 0x18));
-        iVal3 = QFile_ReadWrite(*(uint32_t *)(iVal2 + 0x28),&globalData_0053b604);
-        *(int32_t *)(iVal1 + 0x18) = iVal3;
-        if (iVal3 != 0) {
-          File_Seek(iVal3,0x14,0);
-          File_Flush(*(uint32_t *)(iVal1 + 0x18));
-          *(uint32_t *)(iVal1 + 0x3c) = 0;
-          *(uint32_t *)(iVal1 + 0x24) = 0;
-          *(uint32_t *)(iVal1 + 0x20) = 0;
-          *(uint32_t *)(iVal1 + 0x28) = 0;
-          *(uint32_t *)(iVal1 + 0x2c) = 0;
-          *(uint32_t *)(iVal1 + 0x30) = 0;
-          *(uint8_t *)(iVal1 + 0x38) = 0;
-          *(uint32_t *)(iVal1 + 0x1c) = globalData_00c28c5c;
-          *(int32_t *)(iVal1 + 0x34) = (*(int32_t *)(iVal2 + 0x1c) * 4000) / 2000;
-          Voice_Fill(iVal1,(((*(int32_t *)(iVal2 + 0x1c) * 4000) / 1000) * 9) / 10);
+      localVar_14 = &localVar_38;
+      localVar_28 = 0x12;
+      localVar_38 = 1;
+      localVar_24[0] = 0x24;
+      localVar_24[2] = (int32_t)((uintValue4 & 0xffff) * open_004B1510 * 4000) / 1000;
+      localVar_24[1] = 0x100e8;
+      open_004B1510 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_0067a498)) + 0xc))
+                        (globalData_0067a498,localVar_24,(uint32_t *)(intValue1 + 0x10),0);
+      if (open_004B1510 == 0) {
+        Adpcm_Init(intValue1 + 0x40,(int32_t)*(int16_t *)(intValue2 + 0x18));
+        open_004B1510 = File_Open_004B1510(*(uint32_t *)(intValue2 + 0x28),&globalData_0053b604);
+        *(int32_t *)(intValue1 + 0x18) = open_004B1510;
+        if (open_004B1510 != 0) {
+          File_Seek(open_004B1510,0x14,0);
+          File_Flush(*(uint32_t *)(intValue1 + 0x18));
+          *(uint32_t *)(intValue1 + 0x3c) = 0;
+          *(uint32_t *)(intValue1 + 0x24) = 0;
+          *(uint32_t *)(intValue1 + 0x20) = 0;
+          *(uint32_t *)(intValue1 + 0x28) = 0;
+          *(uint32_t *)(intValue1 + 0x2c) = 0;
+          *(uint32_t *)(intValue1 + 0x30) = 0;
+          *(uint8_t *)(intValue1 + 0x38) = 0;
+          *(uint32_t *)(intValue1 + 0x1c) = globalData_00c28c5c;
+          *(int32_t *)(intValue1 + 0x34) = (*(int32_t *)(intValue2 + 0x1c) * 4000) / 2000;
+          Voice_Fill(intValue1,(((*(int32_t *)(intValue2 + 0x1c) * 4000) / 1000) * 9) / 10);
           goto switchTable_004968c5_default;
         }
-        ptrVal6 = *(int32_t **)(iVal1 + 0x10);
+        ptrVal6 = *(int32_t **)(intValue1 + 0x10);
         (**(CodePointer **)(*ptrVal6 + 8))(ptrVal6);
       }
       break;
     case 1065353216u:
     case 1077936128u:
-      iVal2 = (**(CodePointer **)(*globalData_0067a498 + 0x14))
-                        (globalData_0067a498,*(uint32_t *)(iVal2 + 0x24),iVal1 + 0x10);
-      if (iVal2 == 0) goto switchTable_004968c5_default;
+      intValue2 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_0067a498)) + 0x14))
+                        (globalData_0067a498,*(uint32_t *)(intValue2 + 0x24),intValue1 + 0x10);
+      if (intValue2 == 0) goto switchTable_004968c5_default;
       break;
     default:
 switchTable_004968c5_default:
-      Sound_ListPush(iVal1,&globalData_006840f4);
-      return iVal1;
+      Sound_ListPush(intValue1,&globalData_006840f4);
+      return intValue1;
     }
-    Sound_ListPush(iVal1,&globalData_006840f8);
+    Sound_ListPush(intValue1,&globalData_006840f8);
   }
   return 0;
 }

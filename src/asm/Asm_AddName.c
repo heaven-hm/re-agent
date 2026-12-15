@@ -3,7 +3,7 @@
  *
  * Name      : Asm_AddName
  * Module    : asm
- * Signature : int32_t Asm_AddName(int32_t arg1, uint8_t *arg2)
+ * Signature : int32_t Asm_AddName(int32_t valueA, uint8_t * name)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,76 +15,76 @@
  */
 #include "asm.h"
 
-int32_t Asm_AddName(int32_t arg1, uint8_t *arg2)
+int32_t Asm_AddName(int32_t valueA, uint8_t * name)
 {
-  uint8_t bVal1;
-  uint32_t * uPtr2;
-  uint8_t * bPtr3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  int32_t iVal8;
-  uint8_t * bPtr9;
-  bool bVal10;
+  uint8_t byteValue1;
+  uint32_t * uintPtr2;
+  uint8_t * bytePtr3;
+  int32_t intValue4;
+  uint32_t * alloc;
+  uint32_t uintValue6;
+  uint32_t uintValue7;
+  int32_t intValue8;
+  uint8_t * bytePtr9;
+  bool byteValue10;
 
-  uPtr5 = *(uint32_t **)(arg1 + 0x2c);
-  iVal8 = 0;
-  for (uPtr2 = (uint32_t *)*uPtr5; uPtr2 != (uint32_t *)0x0; uPtr2 = (uint32_t *)*uPtr2)
+  alloc = *(uint32_t **)(valueA + 0x2c);
+  intValue8 = 0;
+  for (uintPtr2 = (uint32_t *)*alloc; uintPtr2 != (uint32_t *)0x0; uintPtr2 = (uint32_t *)*uintPtr2)
   {
-    bPtr3 = (uint8_t *)(uPtr5 + 2);
-    bPtr9 = arg2;
+    bytePtr3 = (uint8_t *)(alloc + 2);
+    bytePtr9 = name;
     do {
-      bVal1 = *bPtr3;
-      bVal10 = bVal1 < *bPtr9;
-      if (bVal1 != *bPtr9) {
+      byteValue1 = *bytePtr3;
+      byteValue10 = byteValue1 < *bytePtr9;
+      if (byteValue1 != *bytePtr9) {
 label_004bb1c4:
-        iVal4 = (1 - (uint32_t)bVal10) - (uint32_t)(bVal10 != 0);
+        intValue4 = (1 - (uint32_t)byteValue10) - (uint32_t)(byteValue10 != 0);
         goto label_004bb1c9;
       }
-      if (bVal1 == 0) break;
-      bVal1 = bPtr3[1];
-      bVal10 = bVal1 < bPtr9[1];
-      if (bVal1 != bPtr9[1]) goto label_004bb1c4;
-      bPtr3 = bPtr3 + 2;
-      bPtr9 = bPtr9 + 2;
-    } while (bVal1 != 0);
-    iVal4 = 0;
+      if (byteValue1 == 0) break;
+      byteValue1 = bytePtr3[1];
+      byteValue10 = byteValue1 < bytePtr9[1];
+      if (byteValue1 != bytePtr9[1]) goto label_004bb1c4;
+      bytePtr3 = bytePtr3 + 2;
+      bytePtr9 = bytePtr9 + 2;
+    } while (byteValue1 != 0);
+    intValue4 = 0;
 label_004bb1c9:
-    if (iVal4 == 0) {
-      if (uPtr5 != (uint32_t *)0x0) {
-        return iVal8;
+    if (intValue4 == 0) {
+      if (alloc != (uint32_t *)0x0) {
+        return intValue8;
       }
       break;
     }
-    iVal8 = iVal8 + 1;
-    uPtr5 = uPtr2;
+    intValue8 = intValue8 + 1;
+    alloc = uintPtr2;
   }
-  uPtr5 = (uint32_t *)Mem_Alloc(0x88,4);
-  uPtr5[1] = 0;
-  *uPtr5 = 0;
-  List_AddTail((uint32_t *)(arg1 + 0x2c),uPtr5);
-  uVal6 = 0xffffffff;
+  alloc = (uint32_t *)Mem_Alloc(0x88,4);
+  alloc[1] = 0;
+  *alloc = 0;
+  List_AddTail((uint32_t *)(valueA + 0x2c),alloc);
+  uintValue6 = 0xffffffff;
   do {
-    bPtr3 = arg2;
-    if (uVal6 == 0) break;
-    uVal6 = uVal6 - 1;
-    bPtr3 = arg2 + 1;
-    bVal1 = *arg2;
-    arg2 = bPtr3;
-  } while (bVal1 != 0);
-  uVal6 = ~uVal6;
-  bPtr3 = bPtr3 + -uVal6;
-  bPtr9 = (uint8_t *)(uPtr5 + 2);
-  for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
-    *(uint32_t *)bPtr9 = *(uint32_t *)bPtr3;
-    bPtr3 = bPtr3 + 4;
-    bPtr9 = bPtr9 + 4;
+    bytePtr3 = name;
+    if (uintValue6 == 0) break;
+    uintValue6 = uintValue6 - 1;
+    bytePtr3 = name + 1;
+    byteValue1 = *name;
+    name = bytePtr3;
+  } while (byteValue1 != 0);
+  uintValue6 = ~uintValue6;
+  bytePtr3 = bytePtr3 + -uintValue6;
+  bytePtr9 = (uint8_t *)(alloc + 2);
+  for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
+    *(uint32_t *)bytePtr9 = *(uint32_t *)bytePtr3;
+    bytePtr3 = bytePtr3 + 4;
+    bytePtr9 = bytePtr9 + 4;
   }
-  for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
-    *bPtr9 = *bPtr3;
-    bPtr3 = bPtr3 + 1;
-    bPtr9 = bPtr9 + 1;
+  for (uintValue6 = uintValue6 & 3; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+    *bytePtr9 = *bytePtr3;
+    bytePtr3 = bytePtr3 + 1;
+    bytePtr9 = bytePtr9 + 1;
   }
-  return iVal8;
+  return intValue8;
 }

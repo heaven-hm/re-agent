@@ -26,5 +26,5 @@ uint32_t MenuText_Shutdown(void)
   Script_UnregisterSymbol(string_BTEXT_ORANGE_0053b7b3 + 1);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b770) & 0xFFFFULL))));
   globalData_0053b770 = 0x181;
-  return;
+  return 0;
 }

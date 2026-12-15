@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Process
  * Module    : menu
- * Signature : uint32_t AsciiBox_Process(int32_t arg1)
+ * Signature : uint32_t AsciiBox_Process(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-uint32_t AsciiBox_Process(int32_t arg1)
+uint32_t AsciiBox_Process(int32_t param1)
 {
-  int32_t iVal1;
+  int32_t deactivateEvent;
 
-  MenuManager_Free(*(uint32_t *)(arg1 + 0xf4));
-  if (*(int32_t *)(arg1 + 0xd8) != 0) {
-    Text_Free(*(int32_t *)(arg1 + 0xd8));
-    *(uint32_t *)(arg1 + 0xd8) = 0;
+  MenuManager_Free(*(uint32_t *)(param1 + 0xf4));
+  if (*(int32_t *)(param1 + 0xd8) != 0) {
+    Text_Free(*(int32_t *)(param1 + 0xd8));
+    *(uint32_t *)(param1 + 0xd8) = 0;
   }
-  if (*(int32_t *)(arg1 + 0xdc) != 0) {
+  if (*(int32_t *)(param1 + 0xdc) != 0) {
     Mem_PushMode(1);
-    Mem_Free(*(uint32_t *)(arg1 + 0xdc));
-    *(uint32_t *)(arg1 + 0xdc) = 0;
+    Mem_Free(*(uint32_t *)(param1 + 0xdc));
+    *(uint32_t *)(param1 + 0xdc) = 0;
     Mem_PopMode();
-    *(uint32_t *)(arg1 + 0xdc) = 0;
+    *(uint32_t *)(param1 + 0xdc) = 0;
   }
-  iVal1 = Level_GetDeactivateEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
-  return;
+  deactivateEvent = Level_GetDeactivateEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(param1 + 0x1c)])(param1);
+  return 0;
 }

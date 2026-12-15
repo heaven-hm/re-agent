@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Draw
  * Module    : menu
- * Signature : uint32_t PictureBox_Draw(double arg1)
+ * Signature : uint32_t PictureBox_Draw(double progressBar)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "menu.h"
 
-uint32_t PictureBox_Draw(double arg1)
+uint32_t PictureBox_Draw(double progressBar)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  int32_t iVal5;
-  uint16_t uVal6;
-  int32_t iVal7;
-  int32_t iVal8;
-  int32_t iVal9;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  int32_t intValue5;
+  uint16_t type;
+  int32_t fade;
+  int32_t mode;
+  int32_t mode2;
 
-  iVal5 = (int32_t)arg1;
-  iVal7 = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)));
-  arg1 = (float)(iVal7 + -8) * 0.125;
-  if (arg1 <= 0.0) {
-    arg1 = 0.0;
+  intValue5 = (int32_t)progressBar;
+  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)progressBar + 0x44)));
+  progressBar = (float)(fade + -8) * 0.125;
+  if (progressBar <= 0.0) {
+    progressBar = 0.0;
   }
-  uVal6 = MenuWindow_GetType();
-  iVal7 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal6 + iVal7 * 0x180])(iVal5);
-  if ((*(int32_t *)(iVal5 + 0x958) != 0) &&
-     (iVal7 = *(int32_t *)(iVal5 + 0x98 + *(int32_t *)(iVal5 + 0x954) * 0x48), iVal7 != 0)) {
-    iVal8 = Display_GetMode();
-    iVal8 = (*(int32_t *)(iVal8 + 4) >> 1) + -0x13e + *(int32_t *)(iVal5 + 0x20);
-    iVal9 = Display_GetMode();
-    iVal9 = (*(int32_t *)(iVal9 + 8) >> 1) + -0xee + *(int32_t *)(iVal5 + 0x24);
-    fVal1 = (float)(*(int32_t *)(iVal5 + 0x2c) + -4 + iVal9);
-    fVal2 = (float)(*(int32_t *)(iVal5 + 0x28) + -4 + iVal8);
-    fVal3 = (float)iVal8;
-    fVal4 = (float)iVal9;
-    QVertex_DrawQuadEx(iVal7,fVal3,fVal4,fVal2,fVal4,fVal3,fVal1,fVal2,fVal1,0x43000000,0x43000000,
-                        0x43000000,0x3f800000,arg1,0,0x80000,0);
+  type = MenuWindow_GetType();
+  fade = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue5);
+  if ((*(int32_t *)(intValue5 + 0x958) != 0) &&
+     (fade = *(int32_t *)(intValue5 + 0x98 + *(int32_t *)(intValue5 + 0x954) * 0x48), fade != 0)) {
+    mode = Display_GetMode();
+    mode = (*(int32_t *)(mode + 4) >> 1) + -0x13e + *(int32_t *)(intValue5 + 0x20);
+    mode2 = Display_GetMode();
+    mode2 = (*(int32_t *)(mode2 + 8) >> 1) + -0xee + *(int32_t *)(intValue5 + 0x24);
+    floatValue1 = (float)(*(int32_t *)(intValue5 + 0x2c) + -4 + mode2);
+    floatValue2 = (float)(*(int32_t *)(intValue5 + 0x28) + -4 + mode);
+    floatValue3 = (float)mode;
+    floatValue4 = (float)mode2;
+    QVertex_DrawQuadEx(fade,floatValue3,floatValue4,floatValue2,floatValue4,floatValue3,floatValue1,floatValue2,floatValue1,0x43000000,0x43000000,
+                        0x43000000,0x3f800000,progressBar,0,0x80000,0);
   }
-  MenuWindow_DrawEnd(iVal5,0x3f000000,arg1,0);
-  return;
+  MenuWindow_DrawEnd(intValue5,0x3f000000,progressBar,0);
+  return 0;
 }

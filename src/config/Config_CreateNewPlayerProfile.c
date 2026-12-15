@@ -3,7 +3,7 @@
  *
  * Name      : Config_CreateNewPlayerProfile
  * Module    : config
- * Signature : uint32_t Config_CreateNewPlayerProfile(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Config_CreateNewPlayerProfile(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,153 +15,153 @@
  */
 #include "config.h"
 
-uint32_t Config_CreateNewPlayerProfile(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Config_CreateNewPlayerProfile(uint32_t * out, uint32_t data, uint32_t args)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  uint32_t uVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  uint32_t * uPtr11;
-  char * cPtr12;
-  uint32_t * uPtr13;
+  char charValue1;
+  int32_t entryOffset;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  int32_t entryOffset2;
+  uint32_t argInt;
+  uint32_t uintValue8;
+  int32_t entryOffset3;
+  int32_t intValue10;
+  uint32_t * entryOffset4;
+  char * charPtr12;
+  uint32_t * entryOffset5;
   char acStack_20 [8];
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  uint8_t * stackUPtr_10;
+  uint32_t stackUint_18;
+  uint32_t stackUint_14;
+  uint8_t * stackUintPtr_10;
 
   if (0xf < globalData_00bc2380) {
     acStack_20[0] = '\0';
     acStack_20[1] = '\0';
     acStack_20[2] = '\0';
     acStack_20[3] = '\0';
-    stackU_18 = 0;
-    stackU_14 = 0;
-    stackUPtr_10 = &globalData_00567c74;
-    cPtr12 = acStack_20;
-    for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-      *arg1 = *(uint32_t *)cPtr12;
-      cPtr12 = cPtr12 + 4;
-      arg1 = arg1 + 1;
+    stackUint_18 = 0;
+    stackUint_14 = 0;
+    stackUintPtr_10 = &globalData_00567c74;
+    charPtr12 = acStack_20;
+    for (entryOffset3 = 6; entryOffset3 != 0; entryOffset3 = entryOffset3 + -1) {
+      *out = *((uint32_t *)igi_ptr((uintptr_t)(charPtr12)));
+      charPtr12 = charPtr12 + 4;
+      out = out + 1;
     }
-    return;
+    return 0;
   }
-  Script_GetArgString(arg3,0,acStack_20,0x20);
-  uVal8 = 0xffffffff;
-  cPtr12 = acStack_20;
+  Script_GetArgString(args,0,acStack_20,0x20);
+  uintValue8 = 0xffffffff;
+  charPtr12 = acStack_20;
   do {
-    if (uVal8 == 0) break;
-    uVal8 = uVal8 - 1;
-    cVal1 = *cPtr12;
-    cPtr12 = cPtr12 + 1;
-  } while (cVal1 != '\0');
-  uVal8 = ~uVal8;
+    if (uintValue8 == 0) break;
+    uintValue8 = uintValue8 - 1;
+    charValue1 = *charPtr12;
+    charPtr12 = charPtr12 + 1;
+  } while (charValue1 != '\0');
+  uintValue8 = ~uintValue8;
   do {
-    uVal3 = uVal8 - 1;
-    if (uVal3 == 0) goto label_004050f5;
-    iVal9 = uVal8 - 2;
-    uVal8 = uVal3;
-  } while ((acStack_20[iVal9] == ' ') || (acStack_20[iVal9] == '\t'));
-  if (uVal3 == 0) {
+    uintValue3 = uintValue8 - 1;
+    if (uintValue3 == 0) goto label_004050f5;
+    entryOffset3 = uintValue8 - 2;
+    uintValue8 = uintValue3;
+  } while ((acStack_20[entryOffset3] == ' ') || (acStack_20[entryOffset3] == '\t'));
+  if (uintValue3 == 0) {
 label_004050f5:
     acStack_20[0] = '\0';
     acStack_20[1] = '\0';
     acStack_20[2] = '\0';
     acStack_20[3] = '\0';
-    stackU_18 = 0;
-    stackU_14 = 0;
-    stackUPtr_10 = &globalData_00567c74;
-    cPtr12 = acStack_20;
-    for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-      *arg1 = *(uint32_t *)cPtr12;
-      cPtr12 = cPtr12 + 4;
-      arg1 = arg1 + 1;
+    stackUint_18 = 0;
+    stackUint_14 = 0;
+    stackUintPtr_10 = &globalData_00567c74;
+    charPtr12 = acStack_20;
+    for (entryOffset3 = 6; entryOffset3 != 0; entryOffset3 = entryOffset3 + -1) {
+      *out = *((uint32_t *)igi_ptr((uintptr_t)(charPtr12)));
+      charPtr12 = charPtr12 + 4;
+      out = out + 1;
     }
-    return;
+    return 0;
   }
-  iVal9 = 0;
-  acStack_20[uVal3] = '\0';
+  entryOffset3 = 0;
+  acStack_20[uintValue3] = '\0';
   if (0 < globalData_00bc2380) {
-    cPtr12 = &globalData_00bc28c8;
+    charPtr12 = &globalData_00bc28c8;
     do {
-      iVal6 = Unresolved_004A5980(acStack_20,cPtr12);
-      iVal5 = globalData_00bc2384;
-      iVal4 = globalData_00bc2380;
-      if (iVal6 == 0) {
+      entryOffset2 = Crt_StringCompareInsensitive(acStack_20,charPtr12);
+      intValue5 = globalData_00bc2384;
+      intValue4 = globalData_00bc2380;
+      if (entryOffset2 == 0) {
         acStack_20[0] = '\0';
         acStack_20[1] = '\0';
         acStack_20[2] = '\0';
         acStack_20[3] = '\0';
-        stackU_18 = 0;
-        stackU_14 = 0;
-        stackUPtr_10 = &globalData_00567c74;
-        cPtr12 = acStack_20;
-        for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-          *arg1 = *(uint32_t *)cPtr12;
-          cPtr12 = cPtr12 + 4;
-          arg1 = arg1 + 1;
+        stackUint_18 = 0;
+        stackUint_14 = 0;
+        stackUintPtr_10 = &globalData_00567c74;
+        charPtr12 = acStack_20;
+        for (entryOffset3 = 6; entryOffset3 != 0; entryOffset3 = entryOffset3 + -1) {
+          *out = *((uint32_t *)igi_ptr((uintptr_t)(charPtr12)));
+          charPtr12 = charPtr12 + 4;
+          out = out + 1;
         }
-        return;
+        return 0;
       }
-      iVal9 = iVal9 + 1;
-      cPtr12 = cPtr12 + 0x564;
-    } while (iVal9 < globalData_00bc2380);
+      entryOffset3 = entryOffset3 + 1;
+      charPtr12 = charPtr12 + 0x564;
+    } while (entryOffset3 < globalData_00bc2380);
     if (0 < globalData_00bc2380) {
-      iVal9 = globalData_00bc2380 * 0x564;
-      iVal2 = globalData_00bc2380 * 0x159;
-      iVal6 = globalData_00bc2384 * 0x564;
-      *(uint32_t *)(&globalData_00bc2388 + iVal9) = *(uint32_t *)(&globalData_00bc2388 + iVal6);
-      *(uint32_t *)(&globalData_00bc238c + iVal9) = *(uint32_t *)(&globalData_00bc238c + iVal6);
-      *(uint32_t *)(&globalData_00bc2390 + iVal9) = *(uint32_t *)(&globalData_00bc2390 + iVal6);
-      uPtr11 = &globalData_00bc2394 + iVal5 * 0x159;
-      uPtr13 = &globalData_00bc2394 + iVal2;
-      for (iVal10 = 0x86; iVal10 != 0; iVal10 = iVal10 + -1) {
-        *uPtr13 = *uPtr11;
-        uPtr11 = uPtr11 + 1;
-        uPtr13 = uPtr13 + 1;
+      entryOffset3 = globalData_00bc2380 * 0x564;
+      entryOffset = globalData_00bc2380 * 0x159;
+      entryOffset2 = globalData_00bc2384 * 0x564;
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc2388 + entryOffset3)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc2388 + entryOffset2))));
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc238c + entryOffset3)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc238c + entryOffset2))));
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc2390 + entryOffset3)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc2390 + entryOffset2))));
+      entryOffset4 = &globalData_00bc2394 + intValue5 * 0x159;
+      entryOffset5 = &globalData_00bc2394 + entryOffset;
+      for (intValue10 = 0x86; intValue10 != 0; intValue10 = intValue10 + -1) {
+        *entryOffset5 = *entryOffset4;
+        entryOffset4 = entryOffset4 + 1;
+        entryOffset5 = entryOffset5 + 1;
       }
-      *(uint32_t *)(&globalData_00bc25ac + iVal9) = *(uint32_t *)(&globalData_00bc25ac + iVal6);
-      *(uint32_t *)(&globalData_00bc25b0 + iVal9) = *(uint32_t *)(&globalData_00bc25b0 + iVal6);
-      *(uint32_t *)(&globalData_00bc25b4 + iVal9) = *(uint32_t *)(&globalData_00bc25b4 + iVal6);
-      *(uint32_t *)(&globalData_00bc25b8 + iVal9) = *(uint32_t *)(&globalData_00bc25b8 + iVal6);
-      uPtr11 = &globalData_00bc25bc + iVal5 * 0x159;
-      uPtr13 = &globalData_00bc25bc + iVal4 * 0x159;
-      for (iVal6 = 0xc3; iVal6 != 0; iVal6 = iVal6 + -1) {
-        *uPtr13 = *uPtr11;
-        uPtr11 = uPtr11 + 1;
-        uPtr13 = uPtr13 + 1;
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25ac + entryOffset3)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25ac + entryOffset2))));
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25b0 + entryOffset3)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25b0 + entryOffset2))));
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25b4 + entryOffset3)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25b4 + entryOffset2))));
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25b8 + entryOffset3)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25b8 + entryOffset2))));
+      entryOffset4 = &globalData_00bc25bc + intValue5 * 0x159;
+      entryOffset5 = &globalData_00bc25bc + intValue4 * 0x159;
+      for (entryOffset2 = 0xc3; entryOffset2 != 0; entryOffset2 = entryOffset2 + -1) {
+        *entryOffset5 = *entryOffset4;
+        entryOffset4 = entryOffset4 + 1;
+        entryOffset5 = entryOffset5 + 1;
       }
-      uVal7 = Script_GetArgInt(arg3,1);
-      *(uint32_t *)(&globalData_00bc2388 + iVal9) = uVal7;
+      argInt = Script_GetArgInt(args,1);
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc2388 + entryOffset3)))) = argInt;
       globalData_00bc2384 = globalData_00bc2380;
       globalData_00bc2380 = globalData_00bc2380 + 1;
-      Script_GetArgString(arg3,0,&globalData_00bc28c8 + iVal9,0x20);
-      uVal7 = Mission_GetFirst();
-      *(uint32_t *)(&globalData_00bc28e8 + iVal9) = uVal7;
+      Script_GetArgString(args,0,&globalData_00bc28c8 + entryOffset3,0x20);
+      argInt = Mission_GetFirst();
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc28e8 + entryOffset3)))) = argInt;
       goto label_0040528c;
     }
   }
   Config_ResetProfiles();
-  Script_GetArgString(arg3,0,&globalData_00bc28c8,0x20);
-  _globalData_00bc2388 = Script_GetArgInt(arg3,1);
+  Script_GetArgString(args,0,&globalData_00bc28c8,0x20);
+  _globalData_00bc2388 = Script_GetArgInt(args,1);
 label_0040528c:
   acStack_20[0] = '\x01';
   acStack_20[1] = '\0';
   acStack_20[2] = '\0';
   acStack_20[3] = '\0';
-  stackU_18 = 0;
-  stackU_14 = 0x3ff00000;
-  stackUPtr_10 = &globalData_00567c74;
-  cPtr12 = acStack_20;
-  for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-    *arg1 = *(uint32_t *)cPtr12;
-    cPtr12 = cPtr12 + 4;
-    arg1 = arg1 + 1;
+  stackUint_18 = 0;
+  stackUint_14 = 0x3ff00000;
+  stackUintPtr_10 = &globalData_00567c74;
+  charPtr12 = acStack_20;
+  for (entryOffset3 = 6; entryOffset3 != 0; entryOffset3 = entryOffset3 + -1) {
+    *out = *((uint32_t *)igi_ptr((uintptr_t)(charPtr12)));
+    charPtr12 = charPtr12 + 4;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

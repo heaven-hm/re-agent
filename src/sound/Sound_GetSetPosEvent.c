@@ -18,7 +18,7 @@
 uint32_t Sound_GetSetPosEvent(void)
 {
   if (globalData_00548816 == -1) {
-    globalData_00548816 = QTask_UnableToAllocateEven(0);
+    globalData_00548816 = TaskEvent_Alloc(0);
   }
-  return;
+  return 0;
 }

@@ -23,5 +23,5 @@ uint32_t AlarmLight_Close(void)
   QTaskList_Free(globalData_0057be9c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bea0) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bea2) & 0xFFFFULL))));
-  return;
+  return 0;
 }

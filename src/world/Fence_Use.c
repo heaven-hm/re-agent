@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Use
  * Module    : world
- * Signature : uint32_t Fence_Use(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Fence_Use(int32_t filePtr, int32_t quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "world.h"
 
-uint32_t Fence_Use(int32_t arg1, int32_t arg2)
+uint32_t Fence_Use(int32_t filePtr, int32_t quat)
 {
-  double dVal1;
-  double dVal2;
-  double dVal3;
-  long double fVal4;
-  float stackF_48;
-  float stackF_44;
-  float stackF_40;
-  uint32_t stackU_3c;
-  uint32_t stackU_38;
-  uint32_t stackU_34;
+  double doubleValue1;
+  double doubleValue2;
+  double doubleValue3;
+  long double floatValue4;
+  float stackFloat_48;
+  float stackFloat_44;
+  float stackFloat_40;
+  uint32_t stackUint_3c;
+  uint32_t stackUint_38;
+  uint32_t stackUint_34;
   float afStack_30 [3];
   float afStack_24 [3];
-  double stackD_18;
-  double stackD_10;
+  double stackDouble_18;
+  double stackDouble_10;
 
-  if (*(char *)(arg1 + 0x11c) == '\0') {
-    dVal1 = *(double *)(arg2 + 8) - *(double *)(arg1 + 0x20);
-    dVal3 = *(double *)(arg2 + 0x10) - *(double *)(arg1 + 0x28);
-    dVal2 = *(double *)(arg2 + 0x18) - *(double *)(arg1 + 0x30);
-    stackD_18 = (double)*(float *)(arg1 + 0x70) * dVal1 +
-                (double)*(float *)(arg1 + 0x7c) * dVal3 +
-                (double)*(float *)(arg1 + 0x88) * dVal2;
-    stackD_10 = (double)*(float *)(arg1 + 0x74) * dVal1 +
-                (double)*(float *)(arg1 + 0x8c) * dVal2 +
-                (double)*(float *)(arg1 + 0x80) * dVal3;
-    Model_GetLocalPoint(afStack_30,arg1,0);
-    Model_GetLocalPoint(afStack_24,arg1,1);
-    dVal1 = stackD_10;
-    if (stackD_10 < 0.0) {
-      dVal1 = -stackD_10;
+  if (*(char *)(filePtr + 0x11c) == '\0') {
+    doubleValue1 = *(double *)(quat + 8) - *(double *)(filePtr + 0x20);
+    doubleValue3 = *(double *)(quat + 0x10) - *(double *)(filePtr + 0x28);
+    doubleValue2 = *(double *)(quat + 0x18) - *(double *)(filePtr + 0x30);
+    stackDouble_18 = (double)*(float *)(filePtr + 0x70) * doubleValue1 +
+                (double)*(float *)(filePtr + 0x7c) * doubleValue3 +
+                (double)*(float *)(filePtr + 0x88) * doubleValue2;
+    stackDouble_10 = (double)*(float *)(filePtr + 0x74) * doubleValue1 +
+                (double)*(float *)(filePtr + 0x8c) * doubleValue2 +
+                (double)*(float *)(filePtr + 0x80) * doubleValue3;
+    Model_GetLocalPoint(afStack_30,filePtr,0);
+    Model_GetLocalPoint(afStack_24,filePtr,1);
+    doubleValue1 = stackDouble_10;
+    if (stackDouble_10 < 0.0) {
+      doubleValue1 = -stackDouble_10;
     }
-    if (((dVal1 < *(double *)(arg2 + 0x78)) && (afStack_30[0] < (float)stackD_18)) &&
-       ((float)stackD_18 < afStack_24[0])) {
-      stackU_38 = *(uint32_t *)(arg2 + 0x30);
-      stackU_3c = *(uint32_t *)(arg2 + 0x24);
-      stackU_34 = *(uint32_t *)(arg2 + 0x3c);
-      stackF_44 = *(float *)(arg1 + 0x80);
-      stackF_48 = *(float *)(arg1 + 0x74);
-      stackF_40 = *(float *)(arg1 + 0x8c);
-      if (0.0 < stackD_10) {
-        stackF_48 = -stackF_48;
-        stackF_44 = -stackF_44;
-        stackF_40 = -stackF_40;
+    if (((doubleValue1 < *(double *)(quat + 0x78)) && (afStack_30[0] < (float)stackDouble_18)) &&
+       ((float)stackDouble_18 < afStack_24[0])) {
+      stackUint_38 = *(uint32_t *)(quat + 0x30);
+      stackUint_3c = *(uint32_t *)(quat + 0x24);
+      stackUint_34 = *(uint32_t *)(quat + 0x3c);
+      stackFloat_44 = *(float *)(filePtr + 0x80);
+      stackFloat_48 = *(float *)(filePtr + 0x74);
+      stackFloat_40 = *(float *)(filePtr + 0x8c);
+      if (0.0 < stackDouble_10) {
+        stackFloat_48 = -stackFloat_48;
+        stackFloat_44 = -stackFloat_44;
+        stackFloat_40 = -stackFloat_40;
       }
-      fVal4 = (long double)Vec3_Angle(&stackU_3c,&stackF_48);
-      if (fVal4 < (long double)1.0471976) {
-        *(uint32_t *)(arg2 + 0x70) = 0;
-        *(uint32_t *)(arg2 + 0x74) = 0;
-        *(int32_t *)(arg2 + 0x80) = arg1;
+      floatValue4 = (long double)Vec3_Angle(&stackUint_3c,&stackFloat_48);
+      if (floatValue4 < (long double)1.0471976) {
+        *(uint32_t *)(quat + 0x70) = 0;
+        *(uint32_t *)(quat + 0x74) = 0;
+        *(int32_t *)(quat + 0x80) = filePtr;
       }
     }
   }
-  return;
+  return 0;
 }

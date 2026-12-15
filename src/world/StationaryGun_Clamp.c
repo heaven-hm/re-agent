@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Clamp
  * Module    : world
- * Signature : uint32_t StationaryGun_Clamp(int32_t arg1)
+ * Signature : uint32_t StationaryGun_Clamp(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_Clamp(int32_t arg1)
+uint32_t StationaryGun_Clamp(int32_t object)
 {
-  float fVal1;
-  float fVal2;
+  float floatValue1;
+  float floatValue2;
 
-  fVal1 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) * 0.017453292;
-  if (fVal1 <= *(float *)(arg1 + 0x1f8)) {
-    fVal1 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e0)) * 0.017453292;
-    if (fVal1 < *(float *)(arg1 + 0x1f8)) {
-      *(float *)(arg1 + 0x1f8) = fVal1;
+  floatValue1 = *(float *)(uintptr_t)(int64_t)((object + 0x1e4)) * 0.017453292;
+  if (floatValue1 <= *(float *)(object + 0x1f8)) {
+    floatValue1 = *(float *)(uintptr_t)(int64_t)((object + 0x1e0)) * 0.017453292;
+    if (floatValue1 < *(float *)(object + 0x1f8)) {
+      *(float *)(object + 0x1f8) = floatValue1;
     }
   }
   else {
-    *(float *)(arg1 + 0x1f8) = fVal1;
+    *(float *)(object + 0x1f8) = floatValue1;
   }
-  fVal1 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) * 0.017453292;
-  if (fVal1 < 6.2831855) {
-    fVal2 = -*(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) * 0.017453292;
-    if (*(float *)(arg1 + 0x1fc) < fVal2) {
-      *(float *)(arg1 + 0x1fc) = fVal2;
-      return;
+  floatValue1 = *(float *)(uintptr_t)(int64_t)((object + 0x1e8)) * 0.017453292;
+  if (floatValue1 < 6.2831855) {
+    floatValue2 = -*(float *)(uintptr_t)(int64_t)((object + 0x1e8)) * 0.017453292;
+    if (*(float *)(object + 0x1fc) < floatValue2) {
+      *(float *)(object + 0x1fc) = floatValue2;
+      return 0;
     }
-    if (fVal1 < *(float *)(arg1 + 0x1fc)) {
-      *(float *)(arg1 + 0x1fc) = fVal1;
+    if (floatValue1 < *(float *)(object + 0x1fc)) {
+      *(float *)(object + 0x1fc) = floatValue1;
     }
   }
-  return;
+  return 0;
 }

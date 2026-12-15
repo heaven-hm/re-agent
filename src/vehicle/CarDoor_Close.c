@@ -18,5 +18,5 @@
 uint32_t CarDoor_Close(void)
 {
   TaskType_Free(globalData_0053babc);
-  return;
+  return 0;
 }

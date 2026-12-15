@@ -19,5 +19,5 @@ uint32_t Camera_Close(void)
 {
   TaskEvent_Free(globalData_00548644);
   QTaskList_Free(globalData_00a54690);
-  return;
+  return 0;
 }

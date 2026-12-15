@@ -19,16 +19,16 @@ long double Unresolved_004A9AE9(void)
 {
   char inCL;
   int32_t unaffEBP;
-  long double fVal1;
+  long double floatValue1;
   unkbyte10 inST0;
 
   if (inCL == '\0') {
-    fVal1 = (long double)log2(inST0);
-    return (long double)0.3010299956639812 * fVal1;
+    floatValue1 = (long double)log2(inST0);
+    return (long double)0.3010299956639812 * floatValue1;
   }
-  fVal1 = _globalData_005443b0;
+  floatValue1 = _globalData_005443b0;
   if (*(char *)(unaffEBP + -0x90) < '\x01') {
     *(uint8_t *)(unaffEBP + -0x90) = 1;
   }
-  return fVal1;
+  return floatValue1;
 }

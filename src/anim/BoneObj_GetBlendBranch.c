@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetBlendBranch
  * Module    : anim
- * Signature : int32_t BoneObj_GetBlendBranch(int32_t arg1, int32_t arg2)
+ * Signature : int32_t BoneObj_GetBlendBranch(int32_t node, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_GetBlendBranch(int32_t arg1, int32_t arg2)
+int32_t BoneObj_GetBlendBranch(int32_t node, int32_t index)
 {
-  return arg1 + 0x1c + arg2 * 8;
+  return node + 0x1c + index * 8;
 }

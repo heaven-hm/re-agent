@@ -17,12 +17,12 @@
 
 uint32_t Alias_Clear(void)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
 
-  uPtr1 = &globalData_009423c0;
+  uintPtr1 = &globalData_009423c0;
   do {
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 0x25;
-  } while ((int32_t)uPtr1 < 0x943640);
-  return;
+    *uintPtr1 = 0;
+    uintPtr1 = uintPtr1 + 0x25;
+  } while ((int32_t)uintPtr1 < 0x943640);
+  return 0;
 }

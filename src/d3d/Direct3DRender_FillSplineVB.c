@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_FillSplineVB
  * Module    : d3d
- * Signature : int32_t Direct3DRender_FillSplineVB(int32_t arg1)
+ * Signature : int32_t Direct3DRender_FillSplineVB(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,160 +15,160 @@
  */
 #include "d3d.h"
 
-int32_t Direct3DRender_FillSplineVB(int32_t arg1)
+int32_t Direct3DRender_FillSplineVB(int32_t param1)
 {
-  int32_t iVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  float fVal11;
-  float fVal12;
-  float fVal13;
-  float fVal14;
-  float fVal15;
-  float fVal16;
-  float fVal17;
-  int32_t iVal18;
-  int32_t iVal19;
-  int32_t iVal20;
-  int32_t iVal21;
-  float * fPtr22;
-  int32_t iVal23;
-  float * stackFPtr_c;
-  int32_t stackI_8;
+  int32_t entryOffset;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  float floatValue11;
+  float floatValue12;
+  float floatValue13;
+  float floatValue14;
+  float floatValue15;
+  float floatValue16;
+  float floatValue17;
+  int32_t intValue18;
+  int32_t intValue19;
+  int32_t entryOffset2;
+  int32_t intValue21;
+  float * floatPtr22;
+  int32_t intValue23;
+  float * stackFloatPtr_c;
+  int32_t stackInt_8;
 
-  iVal21 = stackI_8;
-  iVal19 = arg1;
-  if (globalData_00bcad94 < globalData_00bcad98 + *(int32_t *)(arg1 + 0xc)) {
-    iVal20 = (**(CodePointer **)(*globalData_00bcad90 + 0xc))(globalData_00bcad90,0x2020,&arg1,0);
-    iVal23 = *(int32_t *)(iVal19 + 0xc);
-    iVal18 = 0;
+  intValue21 = stackInt_8;
+  intValue19 = param1;
+  if (globalData_00bcad94 < globalData_00bcad98 + *(int32_t *)(param1 + 0xc)) {
+    entryOffset2 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad90)) + 0xc))(globalData_00bcad90,0x2020,&param1,0);
+    intValue23 = *(int32_t *)(intValue19 + 0xc);
+    intValue18 = 0;
   }
   else {
-    iVal20 = (**(CodePointer **)(*globalData_00bcad90 + 0xc))(globalData_00bcad90,0x1020);
-    stackFPtr_c = stackFPtr_c + globalData_00bcad98 * 8;
-    iVal23 = globalData_00bcad98 + *(int32_t *)(iVal19 + 0xc);
-    iVal18 = globalData_00bcad98;
+    entryOffset2 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad90)) + 0xc))(globalData_00bcad90,0x1020);
+    stackFloatPtr_c = stackFloatPtr_c + globalData_00bcad98 * 8;
+    intValue23 = globalData_00bcad98 + *(int32_t *)(intValue19 + 0xc);
+    intValue18 = globalData_00bcad98;
   }
-  globalData_00bcad98 = iVal23;
-  if ((iVal20 != 0) || (stackFPtr_c == (float *)0x0)) {
-    return iVal18;
+  globalData_00bcad98 = intValue23;
+  if ((entryOffset2 != 0) || (stackFloatPtr_c == (float *)0x0)) {
+    return intValue18;
   }
-  fVal2 = *(float *)(stackI_8 + 0x100);
-  if (*(char *)(stackI_8 + 0x5b4) == '\0') {
-    if (*(char *)(stackI_8 + 0x5b5) == '\0') {
-      fVal3 = *(float *)(stackI_8 + 0xfc);
+  floatValue2 = *(float *)(stackInt_8 + 0x100);
+  if (*(char *)(stackInt_8 + 0x5b4) == '\0') {
+    if (*(char *)(stackInt_8 + 0x5b5) == '\0') {
+      floatValue3 = *(float *)(stackInt_8 + 0xfc);
     }
     else {
-      fVal3 = *(float *)(stackI_8 + 0x100);
+      floatValue3 = *(float *)(stackInt_8 + 0x100);
     }
-    fVal2 = (float)*(int32_t *)(stackI_8 + 0x59c) * (1.0 / (fVal2 - *(float *)(stackI_8 + 0xfc)));
-    if (*(char *)(stackI_8 + 0x5b5) != '\0') {
-      fVal2 = -fVal2;
+    floatValue2 = (float)*(int32_t *)(stackInt_8 + 0x59c) * (1.0 / (floatValue2 - *(float *)(stackInt_8 + 0xfc)));
+    if (*(char *)(stackInt_8 + 0x5b5) != '\0') {
+      floatValue2 = -floatValue2;
     }
-    iVal23 = 0;
-    fPtr22 = *(float **)(iVal19 + 0x10);
-    if (0 < *(int32_t *)(iVal19 + 0xc)) {
+    intValue23 = 0;
+    floatPtr22 = *(float **)(intValue19 + 0x10);
+    if (0 < *(int32_t *)(intValue19 + 0xc)) {
       do {
-        fVal4 = (-fVal3 + *fPtr22) * fVal2;
-        stackI_8 = (int32_t)(int64_t)ROUND(fVal4);
-        if (stackI_8 == *(int32_t *)(iVal21 + 0x59c)) {
-          stackI_8 = stackI_8 + -1;
+        floatValue4 = (-floatValue3 + *floatPtr22) * floatValue2;
+        stackInt_8 = (int32_t)(int64_t)ROUND(floatValue4);
+        if (stackInt_8 == *(int32_t *)(intValue21 + 0x59c)) {
+          stackInt_8 = stackInt_8 + -1;
         }
-        fVal4 = fVal4 - (float)stackI_8;
-        if (0.0 <= fVal4) {
-          if (1.0 < fVal4) {
-            fVal4 = 1.0;
+        floatValue4 = floatValue4 - (float)stackInt_8;
+        if (0.0 <= floatValue4) {
+          if (1.0 < floatValue4) {
+            floatValue4 = 1.0;
           }
         }
         else {
-          fVal4 = 0.0;
+          floatValue4 = 0.0;
         }
-        iVal20 = iVal21 + stackI_8 * 0x28;
-        iVal1 = iVal21 + stackI_8 * 0xc;
-        fVal15 = *(float *)(iVal21 + 0x204 + stackI_8 * 0x28) * fPtr22[1] +
-                 *(float *)(iVal21 + 0x208 + stackI_8 * 0x28) * fPtr22[2] +
-                 *(float *)(iVal1 + 0x104);
-        fVal16 = *(float *)(iVal20 + 0x210) * fPtr22[1] + *(float *)(iVal20 + 0x214) * fPtr22[2] +
-                 *(float *)(iVal21 + (stackI_8 * 3 + 0x42) * 4);
-        fVal17 = *(float *)(iVal20 + 0x21c) * fPtr22[1] + *(float *)(iVal20 + 0x220) * fPtr22[2] +
-                 *(float *)(iVal1 + 0x10c);
-        fVal5 = *(float *)(iVal20 + 0x23c);
-        fVal6 = fPtr22[2];
-        fVal7 = *(float *)(iVal20 + 0x238);
-        fVal8 = fPtr22[1];
-        fVal9 = *(float *)(iVal20 + 0x248);
-        fVal10 = fPtr22[2];
-        fVal11 = *(float *)(iVal20 + 0x244);
-        fVal12 = fPtr22[1];
-        fVal13 = *(float *)(iVal21 + (stackI_8 * 3 + 0x45) * 4);
-        fVal14 = *(float *)(iVal1 + 0x118);
-        *stackFPtr_c = ((*(float *)(iVal20 + 0x22c) * fPtr22[1] +
-                       *(float *)(iVal20 + 0x230) * fPtr22[2] + *(float *)(iVal1 + 0x110)) - fVal15
-                     ) * fVal4 + fVal15;
-        stackFPtr_c[1] = ((fVal7 * fVal8 + fVal5 * fVal6 + fVal13) - fVal16) * fVal4 + fVal16;
-        stackFPtr_c[2] = ((fVal11 * fVal12 + fVal9 * fVal10 + fVal14) - fVal17) * fVal4 + fVal17;
-        fVal4 = *(float *)(iVal20 + 0x210);
-        fVal5 = fPtr22[4];
-        fVal6 = *(float *)(iVal20 + 0x20c);
-        fVal7 = fPtr22[3];
-        fVal8 = *(float *)(iVal20 + 0x214);
-        fVal9 = fPtr22[5];
-        fVal10 = *(float *)(iVal20 + 0x21c);
-        fVal11 = fPtr22[4];
-        fVal12 = *(float *)(iVal20 + 0x218);
-        fVal13 = fPtr22[3];
-        fVal14 = *(float *)(iVal20 + 0x220);
-        fVal15 = fPtr22[5];
-        stackFPtr_c[3] = fPtr22[3] * *(float *)(iVal20 + 0x200) +
-                       *(float *)(iVal20 + 0x204) * fPtr22[4] +
-                       *(float *)(iVal21 + (stackI_8 * 5 + 0x41) * 8) * fPtr22[5];
-        stackFPtr_c[4] = fVal8 * fVal9 + fVal6 * fVal7 + fVal4 * fVal5;
-        stackFPtr_c[5] = fVal14 * fVal15 + fVal12 * fVal13 + fVal10 * fVal11;
-        stackFPtr_c[6] = fPtr22[6];
-        stackFPtr_c[7] = fPtr22[7];
-        iVal23 = iVal23 + 1;
-        stackFPtr_c = stackFPtr_c + 8;
-        fPtr22 = fPtr22 + 8;
-      } while (iVal23 < *(int32_t *)(iVal19 + 0xc));
+        entryOffset2 = intValue21 + stackInt_8 * 0x28;
+        entryOffset = intValue21 + stackInt_8 * 0xc;
+        floatValue15 = *(float *)(intValue21 + 0x204 + stackInt_8 * 0x28) * floatPtr22[1] +
+                 *(float *)(intValue21 + 0x208 + stackInt_8 * 0x28) * floatPtr22[2] +
+                 *(float *)(entryOffset + 0x104);
+        floatValue16 = *(float *)(entryOffset2 + 0x210) * floatPtr22[1] + *(float *)(entryOffset2 + 0x214) * floatPtr22[2] +
+                 *(float *)(intValue21 + (stackInt_8 * 3 + 0x42) * 4);
+        floatValue17 = *(float *)(entryOffset2 + 0x21c) * floatPtr22[1] + *(float *)(entryOffset2 + 0x220) * floatPtr22[2] +
+                 *(float *)(entryOffset + 0x10c);
+        floatValue5 = *(float *)(entryOffset2 + 0x23c);
+        floatValue6 = floatPtr22[2];
+        floatValue7 = *(float *)(entryOffset2 + 0x238);
+        floatValue8 = floatPtr22[1];
+        floatValue9 = *(float *)(entryOffset2 + 0x248);
+        floatValue10 = floatPtr22[2];
+        floatValue11 = *(float *)(entryOffset2 + 0x244);
+        floatValue12 = floatPtr22[1];
+        floatValue13 = *(float *)(intValue21 + (stackInt_8 * 3 + 0x45) * 4);
+        floatValue14 = *(float *)(entryOffset + 0x118);
+        *stackFloatPtr_c = ((*(float *)(entryOffset2 + 0x22c) * floatPtr22[1] +
+                       *(float *)(entryOffset2 + 0x230) * floatPtr22[2] + *(float *)(entryOffset + 0x110)) - floatValue15
+                     ) * floatValue4 + floatValue15;
+        stackFloatPtr_c[1] = ((floatValue7 * floatValue8 + floatValue5 * floatValue6 + floatValue13) - floatValue16) * floatValue4 + floatValue16;
+        stackFloatPtr_c[2] = ((floatValue11 * floatValue12 + floatValue9 * floatValue10 + floatValue14) - floatValue17) * floatValue4 + floatValue17;
+        floatValue4 = *(float *)(entryOffset2 + 0x210);
+        floatValue5 = floatPtr22[4];
+        floatValue6 = *(float *)(entryOffset2 + 0x20c);
+        floatValue7 = floatPtr22[3];
+        floatValue8 = *(float *)(entryOffset2 + 0x214);
+        floatValue9 = floatPtr22[5];
+        floatValue10 = *(float *)(entryOffset2 + 0x21c);
+        floatValue11 = floatPtr22[4];
+        floatValue12 = *(float *)(entryOffset2 + 0x218);
+        floatValue13 = floatPtr22[3];
+        floatValue14 = *(float *)(entryOffset2 + 0x220);
+        floatValue15 = floatPtr22[5];
+        stackFloatPtr_c[3] = floatPtr22[3] * *(float *)(entryOffset2 + 0x200) +
+                       *(float *)(entryOffset2 + 0x204) * floatPtr22[4] +
+                       *(float *)(intValue21 + (stackInt_8 * 5 + 0x41) * 8) * floatPtr22[5];
+        stackFloatPtr_c[4] = floatValue8 * floatValue9 + floatValue6 * floatValue7 + floatValue4 * floatValue5;
+        stackFloatPtr_c[5] = floatValue14 * floatValue15 + floatValue12 * floatValue13 + floatValue10 * floatValue11;
+        stackFloatPtr_c[6] = floatPtr22[6];
+        stackFloatPtr_c[7] = floatPtr22[7];
+        intValue23 = intValue23 + 1;
+        stackFloatPtr_c = stackFloatPtr_c + 8;
+        floatPtr22 = floatPtr22 + 8;
+      } while (intValue23 < *(int32_t *)(intValue19 + 0xc));
     }
   }
   else {
-    fVal3 = *(float *)(stackI_8 + 0xfc);
-    iVal21 = 0;
-    fPtr22 = *(float **)(iVal19 + 0x10);
-    if (0 < *(int32_t *)(iVal19 + 0xc)) {
+    floatValue3 = *(float *)(stackInt_8 + 0xfc);
+    intValue21 = 0;
+    floatPtr22 = *(float **)(intValue19 + 0x10);
+    if (0 < *(int32_t *)(intValue19 + 0xc)) {
       do {
-        fVal12 = *fPtr22 - (fVal2 + fVal3) * 0.5;
-        fVal4 = fPtr22[1];
-        fVal5 = fPtr22[2];
-        fVal6 = *(float *)(stackI_8 + 0x7c);
-        fVal7 = *(float *)(stackI_8 + 0x84);
-        fVal8 = *(float *)(stackI_8 + 0x80);
-        fVal9 = *(float *)(stackI_8 + 0x90);
-        fVal10 = *(float *)(stackI_8 + 0x8c);
-        fVal11 = *(float *)(stackI_8 + 0x88);
-        *stackFPtr_c = fVal12 * *(float *)(stackI_8 + 0x70) +
-                     fVal4 * *(float *)(stackI_8 + 0x74) + fVal5 * *(float *)(stackI_8 + 0x78);
-        stackFPtr_c[1] = fVal4 * fVal8 + fVal5 * fVal7 + fVal12 * fVal6;
-        stackFPtr_c[2] = fVal12 * fVal11 + fVal4 * fVal10 + fVal5 * fVal9;
-        iVal21 = iVal21 + 1;
-        stackFPtr_c[3] = fPtr22[3];
-        stackFPtr_c[4] = fPtr22[4];
-        stackFPtr_c[5] = fPtr22[5];
-        stackFPtr_c[6] = fPtr22[6];
-        stackFPtr_c[7] = fPtr22[7];
-        stackFPtr_c = stackFPtr_c + 8;
-        fPtr22 = fPtr22 + 8;
-      } while (iVal21 < *(int32_t *)(iVal19 + 0xc));
+        floatValue12 = *floatPtr22 - (floatValue2 + floatValue3) * 0.5;
+        floatValue4 = floatPtr22[1];
+        floatValue5 = floatPtr22[2];
+        floatValue6 = *(float *)(stackInt_8 + 0x7c);
+        floatValue7 = *(float *)(stackInt_8 + 0x84);
+        floatValue8 = *(float *)(stackInt_8 + 0x80);
+        floatValue9 = *(float *)(stackInt_8 + 0x90);
+        floatValue10 = *(float *)(stackInt_8 + 0x8c);
+        floatValue11 = *(float *)(stackInt_8 + 0x88);
+        *stackFloatPtr_c = floatValue12 * *(float *)(stackInt_8 + 0x70) +
+                     floatValue4 * *(float *)(stackInt_8 + 0x74) + floatValue5 * *(float *)(stackInt_8 + 0x78);
+        stackFloatPtr_c[1] = floatValue4 * floatValue8 + floatValue5 * floatValue7 + floatValue12 * floatValue6;
+        stackFloatPtr_c[2] = floatValue12 * floatValue11 + floatValue4 * floatValue10 + floatValue5 * floatValue9;
+        intValue21 = intValue21 + 1;
+        stackFloatPtr_c[3] = floatPtr22[3];
+        stackFloatPtr_c[4] = floatPtr22[4];
+        stackFloatPtr_c[5] = floatPtr22[5];
+        stackFloatPtr_c[6] = floatPtr22[6];
+        stackFloatPtr_c[7] = floatPtr22[7];
+        stackFloatPtr_c = stackFloatPtr_c + 8;
+        floatPtr22 = floatPtr22 + 8;
+      } while (intValue21 < *(int32_t *)(intValue19 + 0xc));
     }
   }
-  (**(CodePointer **)(*globalData_00bcad90 + 0x10))(globalData_00bcad90);
-  return iVal18;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad90)) + 0x10))(globalData_00bcad90);
+  return intValue18;
 }

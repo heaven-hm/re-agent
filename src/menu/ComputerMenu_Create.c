@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_Create
  * Module    : menu
- * Signature : uint32_t ComputerMenu_Create(int32_t arg1)
+ * Signature : uint32_t ComputerMenu_Create(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMenu_Create(int32_t arg1)
+uint32_t ComputerMenu_Create(int32_t matrix)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t mode;
+  int32_t mode2;
 
-  iVal1 = Display_GetMode();
-  iVal1 = *(int32_t *)(iVal1 + 4);
-  iVal2 = Display_GetMode();
-  iVal2 = *(int32_t *)(iVal2 + 8);
-  globalData_005be2b0 = arg1;
-  *(uint32_t *)(arg1 + 0x20) = 0;
-  *(uint8_t *)(arg1 + 0x2c) = 0;
-  *(float *)(arg1 + 0x24) = (float)iVal1 * 0.5;
-  *(uint32_t *)(arg1 + 0x30) = 0;
-  *(uint32_t *)(arg1 + 0x34) = 0;
-  *(uint32_t *)(arg1 + 0x38) = 0;
-  *(float *)(arg1 + 0x28) = (float)iVal2 * 0.5;
-  return;
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode();
+  mode2 = *(int32_t *)(mode2 + 8);
+  globalData_005be2b0 = matrix;
+  *(uint32_t *)(matrix + 0x20) = 0;
+  *(uint8_t *)(matrix + 0x2c) = 0;
+  *(float *)(matrix + 0x24) = (float)mode * 0.5;
+  *(uint32_t *)(matrix + 0x30) = 0;
+  *(uint32_t *)(matrix + 0x34) = 0;
+  *(uint32_t *)(matrix + 0x38) = 0;
+  *(float *)(matrix + 0x28) = (float)mode2 * 0.5;
+  return 0;
 }

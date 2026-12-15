@@ -26,5 +26,5 @@ uint32_t SCamera_Close(void)
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c190) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c180) & 0xFFFFULL))));
   QTaskList_Free(globalData_0057c18c);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GunMovingPart_RenderHandler
  * Module    : weapon
- * Signature : uint32_t GunMovingPart_RenderHandler(int32_t arg1)
+ * Signature : uint32_t GunMovingPart_RenderHandler(int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "weapon.h"
 
-uint32_t GunMovingPart_RenderHandler(int32_t arg1)
+uint32_t GunMovingPart_RenderHandler(int32_t param)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  uint32_t stackArr_40 [6];
-  uint32_t stackArr_28 [10];
+  int32_t currentCamera;
+  uint32_t event4;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  uint32_t stackBytes_40 [6];
+  uint32_t stackBytes_28 [10];
 
-  iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x14) + 0x20);
-  iVal1 = Viewport_GetCurrentCamera();
-  if (*(int32_t *)(iVal1 + 0x5c) != 0) {
-    uVal2 = Gun_GetEvent4();
-    iVal3 = *(int32_t *)(iVal3 + 0x14);
-    if ((&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)] != 0) {
-      uVal2 = Gun_GetEvent4();
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)])
-                (iVal3,stackArr_40);
-      uPtr4 = stackArr_40;
-      uPtr5 = (uint32_t *)(arg1 + 0x20);
-      for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-        *uPtr5 = *uPtr4;
-        uPtr4 = uPtr4 + 1;
-        uPtr5 = uPtr5 + 1;
+  intValue3 = *(int32_t *)(*(int32_t *)(param + 0x14) + 0x20);
+  currentCamera = Viewport_GetCurrentCamera();
+  if (*(int32_t *)(currentCamera + 0x5c) != 0) {
+    event4 = Gun_GetEvent4();
+    intValue3 = *(int32_t *)(intValue3 + 0x14);
+    if ((&globalData_00a96ae0)[(event4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)] != 0) {
+      event4 = Gun_GetEvent4();
+      (*(CodePointer *)(&globalData_00a96ae0)[(event4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)])
+                (intValue3,stackBytes_40);
+      uintPtr4 = stackBytes_40;
+      uintPtr5 = (uint32_t *)(param + 0x20);
+      for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+        *uintPtr5 = *uintPtr4;
+        uintPtr4 = uintPtr4 + 1;
+        uintPtr5 = uintPtr5 + 1;
       }
-      uPtr4 = stackArr_28;
-      uPtr5 = (uint32_t *)(arg1 + 0x70);
-      for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-        *uPtr5 = *uPtr4;
-        uPtr4 = uPtr4 + 1;
-        uPtr5 = uPtr5 + 1;
+      uintPtr4 = stackBytes_28;
+      uintPtr5 = (uint32_t *)(param + 0x70);
+      for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+        *uintPtr5 = *uintPtr4;
+        uintPtr4 = uintPtr4 + 1;
+        uintPtr5 = uintPtr5 + 1;
       }
     }
-    uVal2 = RigidDynCubeObj_GetType();
-    (**(CodePointer **)(&globalData_00a982e0 + (uVal2 & 0xffff) * 4))(arg1,0);
+    event4 = RigidDynCubeObj_GetType();
+    (**(CodePointer **)(&globalData_00a982e0 + (event4 & 0xffff) * 4))(param,0);
   }
-  return;
+  return 0;
 }

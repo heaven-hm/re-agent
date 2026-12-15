@@ -3,7 +3,7 @@
  *
  * Name      : Car_Delete
  * Module    : vehicle
- * Signature : uint32_t Car_Delete(int32_t arg1)
+ * Signature : uint32_t Car_Delete(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Delete(int32_t arg1)
+uint32_t Car_Delete(int32_t object)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
+  uint32_t world;
+  int32_t deactivateEvent;
 
-  Vehicle_Free(arg1);
-  if (*(char *)(arg1 + 0x2ed5) == '\0') {
-    uVal1 = Game_GetWorld(arg1);
-    DynCube_Remove(uVal1);
+  Vehicle_Free(object);
+  if (*(char *)(object + 0x2ed5) == '\0') {
+    world = Game_GetWorld(object);
+    DynCube_Remove(world);
   }
-  uVal1 = Game_GetTaskList3(arg1);
-  QTaskList_Remove(uVal1);
-  if (*(int32_t *)(arg1 + 0x74c) != 0) {
-    QTaskList_Free(*(int32_t *)(arg1 + 0x74c));
+  world = Game_GetTaskList3(object);
+  QTaskList_Remove(world);
+  if (*(int32_t *)(object + 0x74c) != 0) {
+    QTaskList_Free(*(int32_t *)(object + 0x74c));
   }
-  iVal2 = Task_GetId(arg1);
-  if (-1 < iVal2) {
-    iVal2 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
+  deactivateEvent = Task_GetId(object);
+  if (-1 < deactivateEvent) {
+    deactivateEvent = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(object + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(object + 0x1c)])(object);
     }
   }
-  VarString_Free(arg1 + 0x928);
-  VarString_Free(arg1 + 0x978);
-  VarString_Free(arg1 + 0x9c8);
-  uVal1 = Game_GetTaskList4(arg1);
-  QTaskList_Remove(uVal1);
-  AIDetection_RemoveRefs(arg1 + 0xa90);
-  return;
+  VarString_Free(object + 0x928);
+  VarString_Free(object + 0x978);
+  VarString_Free(object + 0x9c8);
+  world = Game_GetTaskList4(object);
+  QTaskList_Remove(world);
+  AIDetection_RemoveRefs(object + 0xa90);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_Init
  * Module    : qtask
- * Signature : uint32_t QvmLex_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t QvmLex_Init(uint32_t * lex, uint32_t rules, uint32_t reader)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "qtask.h"
 
-uint32_t QvmLex_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t QvmLex_Init(uint32_t * lex, uint32_t rules, uint32_t reader)
 {
-  *arg1 = arg2;
-  arg1[1] = arg3;
-  arg1[4] = arg1 + 2;
-  arg1[2] = arg1 + 3;
-  arg1[3] = 0;
-  return;
+  *lex = rules;
+  lex[1] = reader;
+  lex[4] = lex + 2;
+  lex[2] = lex + 3;
+  lex[3] = 0;
+  return 0;
 }

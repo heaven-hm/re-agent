@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Update
  * Module    : movie
- * Signature : int32_t Movie_Update(uint32_t *arg1)
+ * Signature : int32_t Movie_Update(uint32_t * matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,87 +15,87 @@
  */
 #include "movie.h"
 
-int32_t Movie_Update(uint32_t *arg1)
+int32_t Movie_Update(uint32_t * matrix)
 {
-  char cVal1;
+  char playing;
   char extraOutAL;
-  uint32_t uVal2;
-  int32_t iVal3;
+  uint32_t uintValue2;
+  int32_t intValue3;
   uint3 extraOutVar;
   uint3 extraOutVar00;
-  uint3 uVal4;
-  uint32_t uVal5;
-  uint8_t local_58 [88];
+  uint3 uintValue4;
+  uint32_t uintValue5;
+  uint8_t localVar_58 [88];
 
-  if (arg1[1] == 0) {
-    uVal2 = Timer_GetMs();
-    arg1[1] = uVal2;
+  if (matrix[1] == 0) {
+    uintValue2 = Timer_GetMs();
+    matrix[1] = uintValue2;
   }
   else {
-    iVal3 = Timer_GetMs();
-    *arg1 = (iVal3 - arg1[2]) - arg1[1];
+    intValue3 = Timer_GetMs();
+    *matrix = (intValue3 - matrix[2]) - matrix[1];
   }
-  if (arg1[0x56] != 0) {
-    cVal1 = Voice_IsPlaying(arg1[0x56]);
-    *(char *)((int32_t)arg1 + 0x29) = cVal1;
-    if (cVal1 == '\0') {
-      Voice_Stop(arg1[0x56]);
-      Voice_Free(arg1[0x56]);
-      arg1[0x56] = 0;
+  if (matrix[0x56] != 0) {
+    playing = Voice_IsPlaying(matrix[0x56]);
+    *(char *)((int32_t)matrix + 0x29) = playing;
+    if (playing == '\0') {
+      Voice_Stop(matrix[0x56]);
+      Voice_Free(matrix[0x56]);
+      matrix[0x56] = 0;
     }
     else {
-      iVal3 = (*arg1 * 0x3c) / 1000 - arg1[5];
-      if (iVal3 != 0) {
+      intValue3 = (*matrix * 0x3c) / 1000 - matrix[5];
+      if (intValue3 != 0) {
         do {
-          SoundParams_Init(local_58);
-          Voice_SetParams(arg1[0x56],local_58);
-          iVal3 = iVal3 + -1;
-          arg1[5] = arg1[5] + 1;
-        } while (iVal3 != 0);
+          SoundParams_Init(localVar_58);
+          Voice_SetParams(matrix[0x56],localVar_58);
+          intValue3 = intValue3 + -1;
+          matrix[5] = matrix[5] + 1;
+        } while (intValue3 != 0);
       }
     }
   }
-  iVal3 = Timer_GetMs();
-  uVal2 = arg1[3];
-  uVal5 = (iVal3 - arg1[2]) - arg1[1];
-  *arg1 = uVal5;
-  if (uVal5 < uVal2) {
-    uVal2 = arg1[7];
-    uVal5 = ((arg1[0x2e] / arg1[0x2d]) * uVal5) / 1000;
-    if (uVal2 != uVal5) {
-      if (uVal2 == 0xffffffff) {
-        iVal3 = Movie_ReadFrame(arg1,uVal5,0);
-        if ((char)iVal3 == '\0') {
-          return iVal3;
+  intValue3 = Timer_GetMs();
+  uintValue2 = matrix[3];
+  uintValue5 = (intValue3 - matrix[2]) - matrix[1];
+  *matrix = uintValue5;
+  if (uintValue5 < uintValue2) {
+    uintValue2 = matrix[7];
+    uintValue5 = ((matrix[0x2e] / matrix[0x2d]) * uintValue5) / 1000;
+    if (uintValue2 != uintValue5) {
+      if (uintValue2 == 0xffffffff) {
+        intValue3 = Movie_ReadFrame(matrix,uintValue5,0);
+        if ((char)intValue3 == '\0') {
+          return intValue3;
         }
       }
-      else if (uVal5 - uVal2 == 1) {
-        iVal3 = Movie_ReadFrame(arg1,uVal5,0);
-        if ((char)iVal3 == '\0') {
-          return iVal3;
+      else if (uintValue5 - uintValue2 == 1) {
+        intValue3 = Movie_ReadFrame(matrix,uintValue5,0);
+        if ((char)intValue3 == '\0') {
+          return intValue3;
         }
       }
       else {
         do {
-          Movie_ReadFrame(arg1,uVal2 + 1,0x80000000);
-          uVal4 = extraOutVar;
+          Movie_ReadFrame(matrix,uintValue2 + 1,0x80000000);
+          uintValue4 = extraOutVar;
           if (extraOutAL == '\0') goto label_00490e80;
-          uVal2 = arg1[7];
-        } while (uVal2 != uVal5);
+          uintValue2 = matrix[7];
+        } while (uintValue2 != uintValue5);
       }
-      Movie_Draw(arg1);
-      uVal4 = extraOutVar00;
+      Movie_Draw(matrix);
+      uintValue4 = extraOutVar00;
       goto label_00490e66;
     }
   }
   else {
-    *(uint8_t *)(arg1 + 10) = 0;
+    *(uint8_t *)(matrix + 10) = 0;
   }
-  uVal4 = (uint3)(uVal2 >> 8);
-  if ((*(char *)((int32_t)arg1 + 0x29) == '\0') && ((char)arg1[10] == '\0')) {
+  uintValue4 = (uint3)(uintValue2 >> 8);
+  if ((*(char *)((int32_t)matrix + 0x29) == '\0') && ((char)matrix[10] == '\0')) {
 label_00490e80:
-    return (uint32_t)uVal4 << 8;
+    return (uint32_t)uintValue4 << 8;
   }
 label_00490e66:
-  return ((uint32_t)(((uint64_t)(uVal4) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  return ((uint32_t)(((uint64_t)(uintValue4) << 8) | ((uint64_t)(1) & 0xFFULL)));
 }

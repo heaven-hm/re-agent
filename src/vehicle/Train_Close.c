@@ -19,5 +19,5 @@ uint32_t Train_Close(void)
 {
   TaskType_Free(globalData_0057bcb8);
   QTaskList_Free(globalData_0057bcbc);
-  return;
+  return 0;
 }

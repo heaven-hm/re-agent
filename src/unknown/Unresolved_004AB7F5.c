@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AB7F5
  * Module    : unknown
- * Signature : int32_t Unresolved_004AB7F5(uint8_t *arg1, uint32_t *arg2, uint32_t *arg3)
+ * Signature : int32_t Unresolved_004AB7F5(uint8_t * param1, uint32_t * param2, uint32_t * param3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AB7F5(uint8_t *arg1, uint32_t *arg2, uint32_t *arg3)
+int32_t Unresolved_004AB7F5(uint8_t * param1, uint32_t * param2, uint32_t * param3)
 {
-  uint8_t ** uPtrPtr1;
-  uint32_t uVal2;
+  uint8_t ** uintPtrPtr1;
+  uint32_t uintValue2;
 
-  uPtrPtr1 = &globalPointer_LOOP_005446b0;
-  while ((arg1 <= uPtrPtr1[4] || (uPtrPtr1[5] <= arg1))) {
-    uPtrPtr1 = (uint8_t **)*uPtrPtr1;
-    if (uPtrPtr1 == &globalPointer_LOOP_005446b0) {
+  uintPtrPtr1 = &globalPointer_LOOP_005446b0;
+  while ((param1 <= uintPtrPtr1[4] || (uintPtrPtr1[5] <= param1))) {
+    uintPtrPtr1 = (uint8_t **)*uintPtrPtr1;
+    if (uintPtrPtr1 == &globalPointer_LOOP_005446b0) {
       return 0;
     }
   }
-  if (((uint32_t)arg1 & 0xf) != 0) {
+  if (((uint32_t)param1 & 0xf) != 0) {
     return 0;
   }
-  if (((uint32_t)arg1 & 0xfff) < 0x100) {
+  if (((uint32_t)param1 & 0xfff) < 0x100) {
     return 0;
   }
-  *arg2 = uPtrPtr1;
-  uVal2 = (uint32_t)arg1 & 0xfffff000;
-  *arg3 = uVal2;
-  return ((int32_t)(arg1 + (-0x100 - uVal2)) >> 4) + 8 + uVal2;
+  *param2 = uintPtrPtr1;
+  uintValue2 = (uint32_t)param1 & 0xfffff000;
+  *param3 = uintValue2;
+  return ((int32_t)(param1 + (-0x100 - uintValue2)) >> 4) + 8 + uintValue2;
 }

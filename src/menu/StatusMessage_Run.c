@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Run
  * Module    : menu
- * Signature : uint32_t StatusMessage_Run(int32_t arg1)
+ * Signature : uint32_t StatusMessage_Run(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessage_Run(int32_t arg1)
+uint32_t StatusMessage_Run(int32_t matrix)
 {
-  uint32_t uVal1;
-  char cVal2;
-  int32_t iVal3;
-  long double fVal4;
+  uint32_t uintValue1;
+  char expr;
+  int32_t get;
+  long double floatValue4;
 
-  if (*(char *)(arg1 + 0x1d6) != '\0') {
-    *(int32_t *)(arg1 + 0x1d0) = *(int32_t *)(arg1 + 0x1d0) + 1;
+  if (*(char *)(matrix + 0x1d6) != '\0') {
+    *(int32_t *)(matrix + 0x1d0) = *(int32_t *)(matrix + 0x1d0) + 1;
   }
-  if ((((*(char *)(arg1 + 0x1c4) == '\0') || (*(char *)(arg1 + 0x1d4) == '\0')) ||
-      (*(char *)(arg1 + 0x1c5) != '\0')) &&
-     (*(int32_t *)(arg1 + 0x1c8) + 0xd2 < *(int32_t *)(globalData_00bc2360 + 0x68))) {
-    if ((*(char *)(arg1 + 0x1c5) != '\0') && (*(char *)(arg1 + 0x1d4) != '\0')) {
-      QTask_FindType(arg1);
-      return;
+  if ((((*(char *)(matrix + 0x1c4) == '\0') || (*(char *)(matrix + 0x1d4) == '\0')) ||
+      (*(char *)(matrix + 0x1c5) != '\0')) &&
+     (*(int32_t *)(matrix + 0x1c8) + 0xd2 < *(int32_t *)(globalData_00bc2360 + 0x68))) {
+    if ((*(char *)(matrix + 0x1c5) != '\0') && (*(char *)(matrix + 0x1d4) != '\0')) {
+      Task_Delete(matrix);
+      return 0;
     }
-    cVal2 = VarString_HasExpr(arg1 + 0x60);
-    if ((cVal2 != '\0') || (*(char *)(arg1 + 0x1c5) != '\0')) {
-      if ((*(char *)(arg1 + 0x1c5) == '\0') &&
-         (fVal4 = (long double)VarString_EvalReal(arg1 + 0x60,arg1), fVal4 == (long double)0.0)) {
-        return;
+    expr = VarString_HasExpr(matrix + 0x60);
+    if ((expr != '\0') || (*(char *)(matrix + 0x1c5) != '\0')) {
+      if ((*(char *)(matrix + 0x1c5) == '\0') &&
+         (floatValue4 = (long double)VarString_EvalReal(matrix + 0x60,matrix), floatValue4 == (long double)0.0)) {
+        return 0;
       }
-      iVal3 = StatusScreen_Get(arg1);
-      StatusMessageScreen_AddMessage(*(uint32_t *)(uintptr_t)(int64_t)((iVal3 + 0x4e4)));
-      uVal1 = *(uint32_t *)(globalData_00bc2360 + 0x68);
-      *(uint8_t *)(arg1 + 0x1d4) = 1;
-      *(uint32_t *)(arg1 + 0x1c8) = uVal1;
+      get = StatusScreen_Get(matrix);
+      StatusMessageScreen_AddMessage(*(uint32_t *)(uintptr_t)(int64_t)((get + 0x4e4)));
+      uintValue1 = *(uint32_t *)(globalData_00bc2360 + 0x68);
+      *(uint8_t *)(matrix + 0x1d4) = 1;
+      *(uint32_t *)(matrix + 0x1c8) = uintValue1;
     }
   }
-  return;
+  return 0;
 }

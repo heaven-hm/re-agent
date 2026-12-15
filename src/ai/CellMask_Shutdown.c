@@ -19,5 +19,5 @@ uint32_t CellMask_Shutdown(void)
 {
   Pool_Free(&globalData_00b019e0);
   TaskEvent_Free(globalData_00a5e408);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetLengthTo
  * Module    : anim
- * Signature : long double SplineObj_GetLengthTo(double arg1, int32_t arg2)
+ * Signature : long double SplineObj_GetLengthTo(double itemId, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "anim.h"
 
-long double SplineObj_GetLengthTo(double arg1, int32_t arg2)
+long double SplineObj_GetLengthTo(double itemId, int32_t index)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t byId;
   uint16_t extraOutVar;
-  int32_t iVal3;
+  int32_t intValue3;
 
-  iVal2 = Task_FindById(arg1);
-  iVal3 = 0;
-  arg1 = 0.0;
-  if (iVal2 == 0) {
+  byId = Task_FindById(itemId);
+  intValue3 = 0;
+  itemId = 0.0;
+  if (byId == 0) {
     return (long double)0.0;
   }
-  iVal2 = Task_FindChild(iVal2,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
-  if (iVal2 != 0) {
+  byId = Task_FindChild(byId,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+  if (byId != 0) {
     do {
-      if (iVal3 == arg2 + 1) break;
-      iVal1 = *(int32_t *)(iVal2 + 0xf0);
-      if (iVal1 != 0) {
-        arg1 = arg1 + *(float *)(iVal1 + 0xf8);
+      if (intValue3 == index + 1) break;
+      intValue1 = *(int32_t *)(byId + 0xf0);
+      if (intValue1 != 0) {
+        itemId = itemId + *(float *)(intValue1 + 0xf8);
       }
-      iVal3 = iVal3 + 1;
-      iVal2 = Task_FindNext(iVal2,((uint32_t)(((uint64_t)((int16_t)((uint32_t)iVal1 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
-    } while (iVal2 != 0);
+      intValue3 = intValue3 + 1;
+      byId = Task_FindNext(byId,((uint32_t)(((uint64_t)((int16_t)((uint32_t)intValue1 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+    } while (byId != 0);
   }
-  return (long double)arg1;
+  return (long double)itemId;
 }

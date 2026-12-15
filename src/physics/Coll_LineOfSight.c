@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LineOfSight
  * Module    : physics
- * Signature : bool Coll_LineOfSight(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, float *arg8)
+ * Signature : bool Coll_LineOfSight(uint32_t task, uint32_t from, uint32_t targetOffset, uint32_t unknownValue, uint32_t unk2, uint32_t flags, uint32_t trees, float * visibility)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "physics.h"
 
-bool Coll_LineOfSight(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, float *arg8)
+bool Coll_LineOfSight(uint32_t task, uint32_t from, uint32_t targetOffset, uint32_t unknownValue, uint32_t unk2, uint32_t flags, uint32_t trees, float * visibility)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t local_8c;
-  uint32_t local_88;
-  uint8_t local_84;
-  uint32_t local_80;
-  uint32_t local_7c;
-  char local_78;
-  float local_74;
-  uint8_t local_70 [88];
-  int32_t local_18;
+  uint32_t childCount;
+  int32_t intValue2;
+  uint32_t localVar_8c;
+  uint32_t localVar_88;
+  uint8_t localVar_84;
+  uint32_t localVar_80;
+  uint32_t localVar_7c;
+  char localVar_78;
+  float localVar_74;
+  uint8_t localVar_70 [88];
+  int32_t localVar_18;
 
   globalData_00a44394 = globalData_00a44394 + 1;
-  local_8c = arg2;
-  local_88 = arg3;
-  local_84 = arg4;
-  local_80 = arg5;
-  local_7c = arg1;
-  local_78 = '\0';
-  local_74 = 1.0;
-  iVal2 = 0;
+  localVar_8c = from;
+  localVar_88 = targetOffset;
+  localVar_84 = unknownValue;
+  localVar_80 = unk2;
+  localVar_7c = task;
+  localVar_78 = '\0';
+  localVar_74 = 1.0;
+  intValue2 = 0;
   do {
-    if ((((iVal2 == 1) || (iVal2 == 0)) || (iVal2 == 4)) || (iVal2 == 5)) {
-      uVal1 = DynCubeTree_GetChildCount(iVal2);
-      if ((arg7 & uVal1) != 0) {
-        DynCube_SendEventLines(arg1,8,&local_8c,arg2,arg3,1,arg6,iVal2);
+    if ((((intValue2 == 1) || (intValue2 == 0)) || (intValue2 == 4)) || (intValue2 == 5)) {
+      childCount = DynCubeTree_GetChildCount(intValue2);
+      if ((trees & childCount) != 0) {
+        DynCube_SendEventLines(task,8,&localVar_8c,from,targetOffset,1,flags,intValue2);
       }
     }
-    iVal2 = iVal2 + 1;
-  } while (iVal2 < 6);
-  if ((local_74 != 0.0) && ((arg6 & 0x80000000) != 0)) {
-    Coll_Lines(arg1,local_70,arg2,arg3,1,0xff,0,0x80000000);
-    if (local_18 != 0) {
-      local_74 = 0.0;
-      local_78 = '\x01';
+    intValue2 = intValue2 + 1;
+  } while (intValue2 < 6);
+  if ((localVar_74 != 0.0) && ((flags & 0x80000000) != 0)) {
+    Coll_Lines(task,localVar_70,from,targetOffset,1,0xff,0,0x80000000);
+    if (localVar_18 != 0) {
+      localVar_74 = 0.0;
+      localVar_78 = '\x01';
     }
   }
-  if (arg8 != (float *)0x0) {
-    *arg8 = local_74;
+  if (visibility != (float *)0x0) {
+    *visibility = localVar_74;
   }
-  return local_78 == '\0';
+  return localVar_78 == '\0';
 }

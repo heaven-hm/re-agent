@@ -18,5 +18,5 @@
 uint32_t HeliWheel_Close(void)
 {
   TaskType_Free(globalData_0057bc7c);
-  return;
+  return 0;
 }

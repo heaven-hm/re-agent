@@ -17,19 +17,19 @@
 
 uint32_t PhysicsObjType_FreeAll(void)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint16_t * local_4;
+  int32_t count;
+  int32_t intValue2;
+  uint16_t * get;
 
-  iVal1 = PhysicsObjType_GetCount();
-  iVal2 = 0;
-  if (0 < iVal1) {
+  count = PhysicsObjType_GetCount();
+  intValue2 = 0;
+  if (0 < count) {
     do {
-      local_4 = (uint16_t *)PhysicsObjType_Get(iVal2);
-      (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054dc32 * 0x180 + (uint32_t)*local_4])(0,&local_4);
-      iVal2 = iVal2 + 1;
-    } while (iVal2 < iVal1);
+      get = (uint16_t *)PhysicsObjType_Get(intValue2);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054dc32 * 0x180 + (uint32_t)*get])(0,&get);
+      intValue2 = intValue2 + 1;
+    } while (intValue2 < count);
   }
   globalData_00a5efd8 = 0;
-  return;
+  return 0;
 }

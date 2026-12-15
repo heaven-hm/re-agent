@@ -3,7 +3,7 @@
  *
  * Name      : MoveItem_GetPos
  * Module    : physics
- * Signature : int32_t MoveItem_GetPos(int32_t arg1)
+ * Signature : int32_t MoveItem_GetPos(int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-int32_t MoveItem_GetPos(int32_t arg1)
+int32_t MoveItem_GetPos(int32_t param)
 {
-  return arg1 + 8;
+  return param + 8;
 }

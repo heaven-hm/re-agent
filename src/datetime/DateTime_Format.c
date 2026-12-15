@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Format
  * Module    : datetime
- * Signature : int32_t DateTime_Format(uint32_t arg1, char *arg2, uint32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6)
+ * Signature : int32_t DateTime_Format(uint32_t deltaTime, char * buffer, uint32_t size, int32_t date, int32_t time, int32_t milliseconds)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,124 +15,124 @@
  */
 #include "datetime.h"
 
-int32_t DateTime_Format(uint32_t arg1, char *arg2, uint32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6)
+int32_t DateTime_Format(uint32_t deltaTime, char * buffer, uint32_t size, int32_t date, int32_t time, int32_t milliseconds)
 {
-  char cVal1;
-  bool bVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  char * cPtr7;
-  char * cPtr8;
-  char * cPtr9;
+  char charValue1;
+  bool byteValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  char * charPtr7;
+  char * charPtr8;
+  char * charPtr9;
 
-  iVal6 = 0;
-  *arg2 = '\0';
-  if ((arg5 == 0) && (arg6 == 0)) {
-    bVal2 = false;
+  intValue6 = 0;
+  *buffer = '\0';
+  if ((time == 0) && (milliseconds == 0)) {
+    byteValue2 = false;
   }
   else {
-    bVal2 = true;
+    byteValue2 = true;
   }
-  if (arg4 != 0) {
-    iVal6 = DateTime_FormatDate(arg1,arg2,arg3);
-    if (bVal2) {
-      uVal3 = 0xffffffff;
-      cPtr7 = &globalData_0054f730;
+  if (date != 0) {
+    intValue6 = DateTime_FormatDate(deltaTime,buffer,size);
+    if (byteValue2) {
+      uintValue3 = 0xffffffff;
+      charPtr7 = &globalData_0054f730;
       do {
-        cPtr9 = cPtr7;
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
-        cPtr9 = cPtr7 + 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr9;
-      } while (cVal1 != '\0');
-      uVal3 = ~uVal3;
-      iVal4 = -1;
-      cPtr7 = arg2;
+        charPtr9 = charPtr7;
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
+        charPtr9 = charPtr7 + 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr9;
+      } while (charValue1 != '\0');
+      uintValue3 = ~uintValue3;
+      intValue4 = -1;
+      charPtr7 = buffer;
       do {
-        cPtr8 = cPtr7;
-        if (iVal4 == 0) break;
-        iVal4 = iVal4 + -1;
-        cPtr8 = cPtr7 + 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr8;
-      } while (cVal1 != '\0');
-      cPtr7 = cPtr9 + -uVal3;
-      cPtr9 = cPtr8 + -1;
-      for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-        *(uint32_t *)cPtr9 = *(uint32_t *)cPtr7;
-        cPtr7 = cPtr7 + 4;
-        cPtr9 = cPtr9 + 4;
+        charPtr8 = charPtr7;
+        if (intValue4 == 0) break;
+        intValue4 = intValue4 + -1;
+        charPtr8 = charPtr7 + 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr8;
+      } while (charValue1 != '\0');
+      charPtr7 = charPtr9 + -uintValue3;
+      charPtr9 = charPtr8 + -1;
+      for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+        *(uint32_t *)charPtr9 = *(uint32_t *)charPtr7;
+        charPtr7 = charPtr7 + 4;
+        charPtr9 = charPtr9 + 4;
       }
-      iVal6 = iVal6 + 1;
-      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *cPtr9 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-        cPtr9 = cPtr9 + 1;
+      intValue6 = intValue6 + 1;
+      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *charPtr9 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+        charPtr9 = charPtr9 + 1;
       }
     }
-    uVal3 = 0xffffffff;
-    cPtr7 = arg2;
+    uintValue3 = 0xffffffff;
+    charPtr7 = buffer;
     do {
-      if (uVal3 == 0) break;
-      uVal3 = uVal3 - 1;
-      cVal1 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-    } while (cVal1 != '\0');
-    arg2 = arg2 + (~uVal3 - 1);
-    iVal4 = DateTime_FormatTime(arg1,arg2,arg3);
-    iVal6 = iVal6 + iVal4;
-    if (arg6 != 0) {
-      uVal3 = 0xffffffff;
-      cPtr7 = &globalData_0054f730;
+      if (uintValue3 == 0) break;
+      uintValue3 = uintValue3 - 1;
+      charValue1 = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+    } while (charValue1 != '\0');
+    buffer = buffer + (~uintValue3 - 1);
+    intValue4 = DateTime_FormatTime(deltaTime,buffer,size);
+    intValue6 = intValue6 + intValue4;
+    if (milliseconds != 0) {
+      uintValue3 = 0xffffffff;
+      charPtr7 = &globalData_0054f730;
       do {
-        cPtr9 = cPtr7;
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
-        cPtr9 = cPtr7 + 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr9;
-      } while (cVal1 != '\0');
-      uVal3 = ~uVal3;
-      iVal4 = -1;
-      cPtr7 = arg2;
+        charPtr9 = charPtr7;
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
+        charPtr9 = charPtr7 + 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr9;
+      } while (charValue1 != '\0');
+      uintValue3 = ~uintValue3;
+      intValue4 = -1;
+      charPtr7 = buffer;
       do {
-        cPtr8 = cPtr7;
-        if (iVal4 == 0) break;
-        iVal4 = iVal4 + -1;
-        cPtr8 = cPtr7 + 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr8;
-      } while (cVal1 != '\0');
-      cPtr7 = cPtr9 + -uVal3;
-      cPtr9 = cPtr8 + -1;
-      for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-        *(uint32_t *)cPtr9 = *(uint32_t *)cPtr7;
-        cPtr7 = cPtr7 + 4;
-        cPtr9 = cPtr9 + 4;
+        charPtr8 = charPtr7;
+        if (intValue4 == 0) break;
+        intValue4 = intValue4 + -1;
+        charPtr8 = charPtr7 + 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr8;
+      } while (charValue1 != '\0');
+      charPtr7 = charPtr9 + -uintValue3;
+      charPtr9 = charPtr8 + -1;
+      for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+        *(uint32_t *)charPtr9 = *(uint32_t *)charPtr7;
+        charPtr7 = charPtr7 + 4;
+        charPtr9 = charPtr9 + 4;
       }
-      iVal6 = iVal6 + 1;
-      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *cPtr9 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-        cPtr9 = cPtr9 + 1;
+      intValue6 = intValue6 + 1;
+      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *charPtr9 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+        charPtr9 = charPtr9 + 1;
       }
     }
-    uVal3 = 0xffffffff;
-    cPtr7 = arg2;
+    uintValue3 = 0xffffffff;
+    charPtr7 = buffer;
     do {
-      if (uVal3 == 0) break;
-      uVal3 = uVal3 - 1;
-      cVal1 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-    } while (cVal1 != '\0');
-    arg2 = arg2 + (~uVal3 - 1);
+      if (uintValue3 == 0) break;
+      uintValue3 = uintValue3 - 1;
+      charValue1 = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+    } while (charValue1 != '\0');
+    buffer = buffer + (~uintValue3 - 1);
   }
-  if (arg6 != 0) {
-    iVal4 = DateTime_FormatMs(arg1,arg2,arg3);
-    iVal6 = iVal6 + iVal4;
+  if (milliseconds != 0) {
+    intValue4 = DateTime_FormatMs(deltaTime,buffer,size);
+    intValue6 = intValue6 + intValue4;
   }
-  return iVal6;
+  return intValue6;
 }

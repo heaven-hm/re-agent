@@ -3,9 +3,9 @@
  *
  * Name      : LocalDevice_Seek
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_Seek(uint32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4)
+ * Signature : uint32_t LocalDevice_Seek(uint32_t dev, int32_t filePtr, uint32_t offset, int32_t whence)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,22 +15,22 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_Seek(uint32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4)
+uint32_t LocalDevice_Seek(uint32_t dev, int32_t filePtr, uint32_t offset, int32_t whence)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  if (arg4 == 0) {
-    uVal1 = 0;
+  if (whence == 0) {
+    uintValue1 = 0;
   }
-  else if (arg4 == 1) {
-    uVal1 = 1;
+  else if (whence == 1) {
+    uintValue1 = 1;
   }
   else {
-    if (arg4 != 2) {
-      return;
+    if (whence != 2) {
+      return 0;
     }
-    uVal1 = 2;
+    uintValue1 = 2;
   }
-  Unresolved_004A52A4(*(uint32_t *)(arg2 + 0x98),arg3,uVal1);
-  return;
+  Crt_FileSeek(*(uint32_t *)(filePtr + 0x98),offset,uintValue1);
+  return 0;
 }

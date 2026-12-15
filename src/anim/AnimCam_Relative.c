@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Relative
  * Module    : anim
- * Signature : uint32_t AnimCam_Relative(int32_t arg1)
+ * Signature : uint32_t AnimCam_Relative(int32_t count)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,153 +15,153 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Relative(int32_t arg1)
+uint32_t AnimCam_Relative(int32_t count)
 {
-  double dVal1;
-  double dVal2;
-  double dVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  float * fPtr6;
-  double * dPtr7;
-  float * fPtr8;
-  float local_118 [9];
-  int32_t local_f4;
-  float stackF_f0;
-  float stackF_ec;
-  uint64_t stackU_e8;
-  uint64_t stackU_e0;
-  float stackF_d8;
-  float stackF_d4;
-  float stackF_d0;
-  int32_t stackI_cc;
-  double local_c8;
-  double local_c0;
-  double local_b8;
-  float local_b0 [10];
+  double doubleValue1;
+  double doubleValue2;
+  double doubleValue3;
+  int32_t byId;
+  uint32_t * uintPtr5;
+  float * floatPtr6;
+  double * doublePtr7;
+  float * floatPtr8;
+  float localVar_118 [9];
+  int32_t localVar_f4;
+  float stackFloat_f0;
+  float stackFloat_ec;
+  uint64_t stackUint_e8;
+  uint64_t stackUint_e0;
+  float stackFloat_d8;
+  float stackFloat_d4;
+  float stackFloat_d0;
+  int32_t stackInt_cc;
+  double localVar_c8;
+  double localVar_c0;
+  double localVar_b8;
+  float localVar_b0 [10];
   float afStack_88 [4];
-  float stackF_78;
-  float stackF_74;
-  float stackF_70;
-  float stackF_6c;
-  float stackF_68;
-  int32_t stackI_64;
-  uint32_t local_60 [9];
+  float stackFloat_78;
+  float stackFloat_74;
+  float stackFloat_70;
+  float stackFloat_6c;
+  float stackFloat_68;
+  int32_t stackInt_64;
+  uint32_t localVar_60 [9];
   float afStack_3c [11];
-  uint32_t local_10;
+  uint32_t localVar_10;
 
-  local_118[0] = 1.0;
-  local_118[1] = 0.0;
-  local_118[2] = 0.0;
-  local_118[3] = 0.0;
-  local_118[4] = 1.0;
-  local_118[5] = 0.0;
-  local_118[6] = 0.0;
-  local_118[7] = 0.0;
-  local_118[8] = 1.0;
-  local_f4 = 0;
-  local_b0[0] = 1.0;
-  local_b0[1] = 0.0;
-  local_b0[2] = 0.0;
-  local_b0[3] = 0.0;
-  local_b0[4] = 1.0;
-  local_b0[5] = 0.0;
-  local_b0[6] = 0.0;
-  local_b0[7] = 0.0;
-  local_b0[8] = 1.0;
-  local_c8 = 0.0;
-  local_c0 = 0.0;
-  local_b8 = 0.0;
-  if (-1 < *(int32_t *)(arg1 + 0x108)) {
-    iVal4 = Task_FindById(*(int32_t *)(arg1 + 0x108));
-    if (iVal4 != 0) {
-      local_10 = 0;
-      if (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c) * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c) * 4))(iVal4,local_60);
-        uPtr5 = local_60;
-        dPtr7 = &local_c8;
-        for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-          *(uint32_t *)dPtr7 = *uPtr5;
-          uPtr5 = uPtr5 + 1;
-          dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+  localVar_118[0] = 1.0;
+  localVar_118[1] = 0.0;
+  localVar_118[2] = 0.0;
+  localVar_118[3] = 0.0;
+  localVar_118[4] = 1.0;
+  localVar_118[5] = 0.0;
+  localVar_118[6] = 0.0;
+  localVar_118[7] = 0.0;
+  localVar_118[8] = 1.0;
+  localVar_f4 = 0;
+  localVar_b0[0] = 1.0;
+  localVar_b0[1] = 0.0;
+  localVar_b0[2] = 0.0;
+  localVar_b0[3] = 0.0;
+  localVar_b0[4] = 1.0;
+  localVar_b0[5] = 0.0;
+  localVar_b0[6] = 0.0;
+  localVar_b0[7] = 0.0;
+  localVar_b0[8] = 1.0;
+  localVar_c8 = 0.0;
+  localVar_c0 = 0.0;
+  localVar_b8 = 0.0;
+  if (-1 < *(int32_t *)(count + 0x108)) {
+    byId = Task_FindById(*(int32_t *)(count + 0x108));
+    if (byId != 0) {
+      localVar_10 = 0;
+      if (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4))(byId,localVar_60);
+        uintPtr5 = localVar_60;
+        doublePtr7 = &localVar_c8;
+        for (byId = 6; byId != 0; byId = byId + -1) {
+          *(uint32_t *)doublePtr7 = *uintPtr5;
+          uintPtr5 = uintPtr5 + 1;
+          doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
         }
-        fPtr6 = afStack_3c;
-        fPtr8 = local_b0;
-        for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-          *fPtr8 = *fPtr6;
-          fPtr6 = fPtr6 + 1;
-          fPtr8 = fPtr8 + 1;
+        floatPtr6 = afStack_3c;
+        floatPtr8 = localVar_b0;
+        for (byId = 10; byId != 0; byId = byId + -1) {
+          *floatPtr8 = *floatPtr6;
+          floatPtr6 = floatPtr6 + 1;
+          floatPtr8 = floatPtr8 + 1;
         }
-        fPtr6 = afStack_3c;
-        fPtr8 = local_118;
-        for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-          *fPtr8 = *fPtr6;
-          fPtr6 = fPtr6 + 1;
-          fPtr8 = fPtr8 + 1;
+        floatPtr6 = afStack_3c;
+        floatPtr8 = localVar_118;
+        for (byId = 10; byId != 0; byId = byId + -1) {
+          *floatPtr8 = *floatPtr6;
+          floatPtr6 = floatPtr6 + 1;
+          floatPtr8 = floatPtr8 + 1;
         }
-        Matrix_SetRotX(&stackF_f0,0xbfc90fdb);
+        Matrix_SetRotX(&stackFloat_f0,0xbfc90fdb);
         afStack_88[0] =
-             stackF_f0 * local_118[0] + igi_subpiece32((const void *)&(stackU_e8), 4) * local_118[1] + stackF_d8 * local_118[2];
+             stackFloat_f0 * localVar_118[0] + igi_subpiece32((const void *)&(stackUint_e8), 4) * localVar_118[1] + stackFloat_d8 * localVar_118[2];
         afStack_88[1] =
-             stackF_ec * local_118[0] + (float)stackU_e0 * local_118[1] + stackF_d4 * local_118[2];
+             stackFloat_ec * localVar_118[0] + (float)stackUint_e0 * localVar_118[1] + stackFloat_d4 * localVar_118[2];
         afStack_88[2] =
-             (float)stackU_e8 * local_118[0] +
-             igi_subpiece32((const void *)&(stackU_e0), 4) * local_118[1] + stackF_d0 * local_118[2];
+             (float)stackUint_e8 * localVar_118[0] +
+             igi_subpiece32((const void *)&(stackUint_e0), 4) * localVar_118[1] + stackFloat_d0 * localVar_118[2];
         afStack_88[3] =
-             stackF_f0 * local_118[3] + igi_subpiece32((const void *)&(stackU_e8), 4) * local_118[4] + stackF_d8 * local_118[5];
-        stackF_78 = stackF_ec * local_118[3] +
-                    (float)stackU_e0 * local_118[4] + stackF_d4 * local_118[5];
-        stackF_74 = (float)stackU_e8 * local_118[3] +
-                    igi_subpiece32((const void *)&(stackU_e0), 4) * local_118[4] + stackF_d0 * local_118[5];
-        stackI_64 = stackI_cc + 1 + local_f4;
-        stackF_70 = stackF_f0 * local_118[6] +
-                    igi_subpiece32((const void *)&(stackU_e8), 4) * local_118[7] + stackF_d8 * local_118[8];
-        stackF_6c = stackF_ec * local_118[6] +
-                    (float)stackU_e0 * local_118[7] + stackF_d4 * local_118[8];
-        stackF_68 = (float)stackU_e8 * local_118[6] +
-                    igi_subpiece32((const void *)&(stackU_e0), 4) * local_118[7] + stackF_d0 * local_118[8];
-        fPtr6 = afStack_88;
-        fPtr8 = local_118;
-        for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-          *fPtr8 = *fPtr6;
-          fPtr6 = fPtr6 + 1;
-          fPtr8 = fPtr8 + 1;
+             stackFloat_f0 * localVar_118[3] + igi_subpiece32((const void *)&(stackUint_e8), 4) * localVar_118[4] + stackFloat_d8 * localVar_118[5];
+        stackFloat_78 = stackFloat_ec * localVar_118[3] +
+                    (float)stackUint_e0 * localVar_118[4] + stackFloat_d4 * localVar_118[5];
+        stackFloat_74 = (float)stackUint_e8 * localVar_118[3] +
+                    igi_subpiece32((const void *)&(stackUint_e0), 4) * localVar_118[4] + stackFloat_d0 * localVar_118[5];
+        stackInt_64 = stackInt_cc + 1 + localVar_f4;
+        stackFloat_70 = stackFloat_f0 * localVar_118[6] +
+                    igi_subpiece32((const void *)&(stackUint_e8), 4) * localVar_118[7] + stackFloat_d8 * localVar_118[8];
+        stackFloat_6c = stackFloat_ec * localVar_118[6] +
+                    (float)stackUint_e0 * localVar_118[7] + stackFloat_d4 * localVar_118[8];
+        stackFloat_68 = (float)stackUint_e8 * localVar_118[6] +
+                    igi_subpiece32((const void *)&(stackUint_e0), 4) * localVar_118[7] + stackFloat_d0 * localVar_118[8];
+        floatPtr6 = afStack_88;
+        floatPtr8 = localVar_118;
+        for (byId = 10; byId != 0; byId = byId + -1) {
+          *floatPtr8 = *floatPtr6;
+          floatPtr6 = floatPtr6 + 1;
+          floatPtr8 = floatPtr8 + 1;
         }
       }
     }
   }
-  dVal1 = *(double *)(arg1 + 0x150);
-  dVal2 = *(double *)(arg1 + 0x148);
-  *(uint32_t *)(arg1 + 0xd0) = 0x3f800000;
-  dVal3 = *(double *)(arg1 + 0x158);
-  fPtr6 = local_118;
-  fPtr8 = (float *)(arg1 + 0x8c);
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *fPtr8 = *fPtr6;
-    fPtr6 = fPtr6 + 1;
-    fPtr8 = fPtr8 + 1;
+  doubleValue1 = *(double *)(count + 0x150);
+  doubleValue2 = *(double *)(count + 0x148);
+  *(uint32_t *)(count + 0xd0) = 0x3f800000;
+  doubleValue3 = *(double *)(count + 0x158);
+  floatPtr6 = localVar_118;
+  floatPtr8 = (float *)(count + 0x8c);
+  for (byId = 10; byId != 0; byId = byId + -1) {
+    *floatPtr8 = *floatPtr6;
+    floatPtr6 = floatPtr6 + 1;
+    floatPtr8 = floatPtr8 + 1;
   }
-  stackU_e8 = (double)(local_b0[5] * (float)*(double *)(arg1 + 0x158) +
-                      local_b0[3] * (float)*(double *)(arg1 + 0x148) +
-                      local_b0[4] * (float)*(double *)(arg1 + 0x150));
-  stackU_e0 = (double)(local_b0[8] * (float)*(double *)(arg1 + 0x158) +
-                      local_b0[6] * (float)*(double *)(arg1 + 0x148) +
-                      local_b0[7] * (float)*(double *)(arg1 + 0x150));
-  local_c8 = (double)(local_b0[2] * (float)dVal3 +
-                      local_b0[0] * (float)dVal2 + local_b0[1] * (float)dVal1 + (float)local_c8);
-  local_c0 = stackU_e8 + local_c0;
-  local_b8 = stackU_e0 + local_b8;
-  dVal1 = *(double *)(arg1 + 0x160);
-  dVal2 = *(double *)(arg1 + 0x148);
-  dPtr7 = &local_c8;
-  uPtr5 = (uint32_t *)(arg1 + 0xb8);
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr5 = *(uint32_t *)dPtr7;
-    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
-    uPtr5 = uPtr5 + 1;
+  stackUint_e8 = (double)(localVar_b0[5] * (float)*(double *)(count + 0x158) +
+                      localVar_b0[3] * (float)*(double *)(count + 0x148) +
+                      localVar_b0[4] * (float)*(double *)(count + 0x150));
+  stackUint_e0 = (double)(localVar_b0[8] * (float)*(double *)(count + 0x158) +
+                      localVar_b0[6] * (float)*(double *)(count + 0x148) +
+                      localVar_b0[7] * (float)*(double *)(count + 0x150));
+  localVar_c8 = (double)(localVar_b0[2] * (float)doubleValue3 +
+                      localVar_b0[0] * (float)doubleValue2 + localVar_b0[1] * (float)doubleValue1 + (float)localVar_c8);
+  localVar_c0 = stackUint_e8 + localVar_c0;
+  localVar_b8 = stackUint_e0 + localVar_b8;
+  doubleValue1 = *(double *)(count + 0x160);
+  doubleValue2 = *(double *)(count + 0x148);
+  doublePtr7 = &localVar_c8;
+  uintPtr5 = (uint32_t *)(count + 0xb8);
+  for (byId = 6; byId != 0; byId = byId + -1) {
+    *uintPtr5 = *(uint32_t *)doublePtr7;
+    doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
+    uintPtr5 = uintPtr5 + 1;
   }
-  *(double *)(arg1 + 0x148) = dVal1 + dVal2;
-  *(double *)(arg1 + 0x150) = *(double *)(arg1 + 0x168) + *(double *)(arg1 + 0x150);
-  *(double *)(arg1 + 0x158) = *(double *)(arg1 + 0x170) + *(double *)(arg1 + 0x158);
-  return;
+  *(double *)(count + 0x148) = doubleValue1 + doubleValue2;
+  *(double *)(count + 0x150) = *(double *)(count + 0x168) + *(double *)(count + 0x150);
+  *(double *)(count + 0x158) = *(double *)(count + 0x170) + *(double *)(count + 0x158);
+  return 0;
 }

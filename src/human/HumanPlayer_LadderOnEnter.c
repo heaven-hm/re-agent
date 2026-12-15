@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_LadderOnEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_LadderOnEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_LadderOnEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_LadderOnEnter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_LadderOnEnter(int32_t stateMachine, int32_t human)
 {
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-  HumanPlayer_SetWeaponAnim(arg2,0);
-  *(CodePointer **)(arg1 + 0x14) = Ladder_GetOnTop;
-  return;
+  *(uint8_t *)(human + 0x33d) = 0;
+  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
+  HumanPlayer_SetWeaponAnim(human,0);
+  *(CodePointer **)(stateMachine + 0x14) = Ladder_GetOnTop;
+  return 0;
 }

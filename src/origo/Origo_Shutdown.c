@@ -21,5 +21,5 @@ uint32_t Origo_Shutdown(void)
 
   QTaskList_Free(globalData_00a83850);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))));
-  return;
+  return 0;
 }

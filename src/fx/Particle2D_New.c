@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_New
  * Module    : fx
- * Signature : int32_t Particle2D_New(uint32_t arg1, uint32_t arg2, int32_t arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12, uint32_t arg13)
+ * Signature : int32_t Particle2D_New(uint32_t param1, uint32_t param2, int32_t param3, uint32_t * param4, uint32_t * param5, uint32_t * param6, uint32_t param7, uint32_t param8, uint32_t param9, uint32_t param10, uint32_t param11, uint32_t param12, uint32_t param13)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "fx.h"
 
-int32_t Particle2D_New(uint32_t arg1, uint32_t arg2, int32_t arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12, uint32_t arg13)
+int32_t Particle2D_New(uint32_t param1, uint32_t param2, int32_t param3, uint32_t * param4, uint32_t * param5, uint32_t * param6, uint32_t param7, uint32_t param8, uint32_t param9, uint32_t param10, uint32_t param11, uint32_t param12, uint32_t param13)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  int32_t intValue1;
+  uint32_t alloc;
+  int32_t intValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_18 = 0;
-  local_14 = 0;
-  local_10 = 0;
-  local_c = 0;
-  local_8 = 0;
-  local_4 = 0;
-  iVal1 = Task_New(arg1,globalData_0054e568,0);
-  DynCubeObj_ClearRenderData(iVal1);
-  DynCube_Add(arg2,iVal1,&local_18,0x45800000,2);
-  *(uint32_t *)(iVal1 + 0xf8) = arg12;
-  *(uint32_t *)(iVal1 + 0xb8) = arg2;
-  *(uint32_t *)(iVal1 + 0xc4) = *arg4;
-  *(uint32_t *)(iVal1 + 200) = arg4[1];
-  *(uint32_t *)(iVal1 + 0xcc) = arg4[2];
-  *(uint32_t *)(iVal1 + 0xd0) = *arg5;
-  *(uint32_t *)(iVal1 + 0xd4) = arg5[1];
-  *(uint32_t *)(iVal1 + 0xd8) = arg5[2];
-  *(uint32_t *)(iVal1 + 0xbc) = *arg6;
-  *(uint32_t *)(iVal1 + 0xc0) = arg6[1];
-  *(uint32_t *)(iVal1 + 0xe0) = arg7;
-  *(uint32_t *)(iVal1 + 0xf4) = arg9;
-  *(uint32_t *)(iVal1 + 0xe8) = arg8 | 0x40000;
-  *(uint32_t *)(iVal1 + 0xe4) = arg10;
-  *(uint8_t *)(iVal1 + 0xfc) = 0;
-  *(int32_t *)(iVal1 + 0x80) = arg3;
-  if (*(int32_t *)(arg3 + 0xc) != 0) {
-    *(uint8_t *)(iVal1 + 0xfc) = 1;
+  localVar_18 = 0;
+  localVar_14 = 0;
+  localVar_10 = 0;
+  localVar_c = 0;
+  localVar_8 = 0;
+  localVar_4 = 0;
+  intValue1 = Task_New(param1,globalData_0054e568,0);
+  DynCubeObj_ClearRenderData(intValue1);
+  DynCube_Add(param2,intValue1,&localVar_18,0x45800000,2);
+  *(uint32_t *)(intValue1 + 0xf8) = param12;
+  *(uint32_t *)(intValue1 + 0xb8) = param2;
+  *(uint32_t *)(intValue1 + 0xc4) = *param4;
+  *(uint32_t *)(intValue1 + 200) = param4[1];
+  *(uint32_t *)(intValue1 + 0xcc) = param4[2];
+  *(uint32_t *)(intValue1 + 0xd0) = *param5;
+  *(uint32_t *)(intValue1 + 0xd4) = param5[1];
+  *(uint32_t *)(intValue1 + 0xd8) = param5[2];
+  *(uint32_t *)(intValue1 + 0xbc) = *param6;
+  *(uint32_t *)(intValue1 + 0xc0) = param6[1];
+  *(uint32_t *)(intValue1 + 0xe0) = param7;
+  *(uint32_t *)(intValue1 + 0xf4) = param9;
+  *(uint32_t *)(intValue1 + 0xe8) = param8 | 0x40000;
+  *(uint32_t *)(intValue1 + 0xe4) = param10;
+  *(uint8_t *)(intValue1 + 0xfc) = 0;
+  *(int32_t *)(intValue1 + 0x80) = param3;
+  if (*(int32_t *)(param3 + 0xc) != 0) {
+    *(uint8_t *)(intValue1 + 0xfc) = 1;
   }
-  *(uint32_t *)(iVal1 + 0xdc) = arg11;
-  *(uint32_t *)(iVal1 + 0xec) = arg13;
+  *(uint32_t *)(intValue1 + 0xdc) = param11;
+  *(uint32_t *)(intValue1 + 0xec) = param13;
   Mem_PushMode(1);
-  uVal2 = Mem_Alloc(*(int32_t *)(iVal1 + 0xf8) * 0x58,4);
-  *(uint32_t *)(iVal1 + 0x68) = uVal2;
-  uVal2 = Mem_Alloc(*(int32_t *)(iVal1 + 0xf8) << 2,4);
-  *(uint32_t *)(iVal1 + 0x6c) = uVal2;
-  uVal2 = Mem_Alloc(*(int32_t *)(iVal1 + 0xf8) << 2,4);
-  *(uint32_t *)(iVal1 + 0x7c) = uVal2;
-  uVal2 = Mem_Alloc(*(int32_t *)(iVal1 + 0xf8) * 0x70,4);
-  *(uint32_t *)(iVal1 + 0x70) = uVal2;
-  uVal2 = Mem_Alloc(*(int32_t *)(iVal1 + 0xf8) * 0x18,4);
-  *(uint32_t *)(iVal1 + 0x74) = uVal2;
-  uVal2 = Mem_Alloc(*(int32_t *)(iVal1 + 0xf8) * 0x18,4);
-  *(uint32_t *)(iVal1 + 0x78) = uVal2;
+  alloc = Mem_Alloc(*(int32_t *)(intValue1 + 0xf8) * 0x58,4);
+  *(uint32_t *)(intValue1 + 0x68) = alloc;
+  alloc = Mem_Alloc(*(int32_t *)(intValue1 + 0xf8) << 2,4);
+  *(uint32_t *)(intValue1 + 0x6c) = alloc;
+  alloc = Mem_Alloc(*(int32_t *)(intValue1 + 0xf8) << 2,4);
+  *(uint32_t *)(intValue1 + 0x7c) = alloc;
+  alloc = Mem_Alloc(*(int32_t *)(intValue1 + 0xf8) * 0x70,4);
+  *(uint32_t *)(intValue1 + 0x70) = alloc;
+  alloc = Mem_Alloc(*(int32_t *)(intValue1 + 0xf8) * 0x18,4);
+  *(uint32_t *)(intValue1 + 0x74) = alloc;
+  alloc = Mem_Alloc(*(int32_t *)(intValue1 + 0xf8) * 0x18,4);
+  *(uint32_t *)(intValue1 + 0x78) = alloc;
   Mem_PopMode();
-  iVal3 = 0;
-  if (0 < *(int32_t *)(iVal1 + 0xf8)) {
-    iVal4 = 0;
+  intValue3 = 0;
+  if (0 < *(int32_t *)(intValue1 + 0xf8)) {
+    intValue4 = 0;
     do {
-      iVal5 = iVal4 + *(int32_t *)(iVal1 + 0x68);
-      iVal4 = iVal4 + 0x58;
-      *(int32_t *)(*(int32_t *)(iVal1 + 0x6c) + iVal3 * 4) = iVal5;
-      iVal3 = iVal3 + 1;
-    } while (iVal3 < *(int32_t *)(iVal1 + 0xf8));
+      intValue5 = intValue4 + *(int32_t *)(intValue1 + 0x68);
+      intValue4 = intValue4 + 0x58;
+      *(int32_t *)(*(int32_t *)(intValue1 + 0x6c) + intValue3 * 4) = intValue5;
+      intValue3 = intValue3 + 1;
+    } while (intValue3 < *(int32_t *)(intValue1 + 0xf8));
   }
-  globalData_00a7a4d0 = globalData_00a7a4d0 + 0x100 + *(int32_t *)(iVal1 + 0xf8) * 0x58;
+  globalData_00a7a4d0 = globalData_00a7a4d0 + 0x100 + *(int32_t *)(intValue1 + 0xf8) * 0x58;
   if (globalData_00a7a4d4 <= globalData_00a7a4d0) {
     globalData_00a7a4d4 = globalData_00a7a4d0;
   }
-  return iVal1;
+  return intValue1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_SetBinding
  * Module    : menu
- * Signature : uint32_t ControlsMenu_SetBinding(int32_t arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint32_t ControlsMenu_SetBinding(int32_t cameraMode, int32_t row, uint32_t key)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_SetBinding(int32_t arg1, int32_t arg2, uint32_t arg3)
+uint32_t ControlsMenu_SetBinding(int32_t cameraMode, int32_t row, uint32_t key)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t string;
 
-  iVal2 = arg1;
-  iVal1 = *(int32_t *)(arg1 + 0x154 + arg2 * 4);
-  *(uint32_t *)(arg1 + 0x254 + arg2 * 4) = arg3;
-  if (iVal1 != 0) {
-    Config_GetKey(arg3,0,&arg1);
-    uVal3 = MenuManager_GetString(*(uint32_t *)(iVal2 + 0x44),arg1);
-    Text_SetString(iVal1,uVal3);
+  intValue2 = cameraMode;
+  intValue1 = *(int32_t *)(cameraMode + 0x154 + row * 4);
+  *(uint32_t *)(cameraMode + 0x254 + row * 4) = key;
+  if (intValue1 != 0) {
+    Config_GetKey(key,0,&cameraMode);
+    string = MenuManager_GetString(*(uint32_t *)(intValue2 + 0x44),cameraMode);
+    Text_SetString(intValue1,string);
   }
-  return;
+  return 0;
 }

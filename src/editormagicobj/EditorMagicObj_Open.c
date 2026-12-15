@@ -17,7 +17,7 @@
 
 uint32_t EditorMagicObj_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -26,22 +26,22 @@ uint32_t EditorMagicObj_Open(void)
   uint16_t extraOutVar04;
   uint16_t extraOutVar05;
 
-  uVal1 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(string_EditorMagicObj_0054ee0c,0x140,uVal1);
-  _globalData_00a8376c = ((uint32_t)(((uint64_t)(globalData_00a8376c_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(uVal1,0,EditorMagicObj_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),2,EditorMagicObj_Delete);
-  uVal1 = RigidDynCubeObj_GetEvent0(EditorMagicObj_Parse);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent1(EditorMagicObj_GetArgSize);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent2(EditorMagicObj_Move);
-  QTask_RemoveEventCallback(_globalData_00a8376c & 0xffff,uVal1);
-  uVal1 = QCube_GetNearClipEvent(0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),uVal1);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),9,0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),10,0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),0xb,0);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(string_EditorMagicObj_0054ee0c,0x140,type);
+  _globalData_00a8376c = ((uint32_t)(((uint64_t)(globalData_00a8376c_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
+  TaskType_SetHandler(type,0,EditorMagicObj_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),2,EditorMagicObj_Delete);
+  type = RigidDynCubeObj_GetEvent0(EditorMagicObj_Parse);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent1(EditorMagicObj_GetArgSize);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent2(EditorMagicObj_Move);
+  TaskType_SetHandler(_globalData_00a8376c & 0xffff,type);
+  type = QCube_GetNearClipEvent(0);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),type);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),9,0);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),10,0);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),0xb,0);
   Script_RegisterConstant(string_TASKTYPE_EDITORMAGICOBJ_0054edf4,_globalData_00a8376c & 0xffff);
-  return;
+  return 0;
 }

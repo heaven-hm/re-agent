@@ -22,5 +22,5 @@ uint32_t SkyTask_Shutdown(void)
   QTaskList_Free(globalData_00a84558);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))));
   globalData_0054f6e4 = 0x181;
-  return;
+  return 0;
 }

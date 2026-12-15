@@ -20,5 +20,5 @@ uint32_t Movie_Shutdown(void)
                     // WARNING: Could not recover jumptable at 0x004af75e. Too many branches
                     // WARNING: Treating indirect jump as call
   AVIFileExit();
-  return;
+  return 0;
 }

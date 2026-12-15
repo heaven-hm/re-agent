@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_New
  * Module    : misc
- * Signature : int32_t * Hemicube_New(int32_t arg1)
+ * Signature : int32_t * Hemicube_New(int32_t size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,97 +15,97 @@
  */
 #include "misc.h"
 
-int32_t * Hemicube_New(int32_t arg1)
+int32_t * Hemicube_New(int32_t size)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
   int32_t * ptrVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  int32_t iVal8;
+  int32_t alloc;
+  int32_t alloc2;
+  int32_t intValue8;
   int32_t * ptrVal9;
-  int32_t local_8;
-  int32_t local_4;
+  int32_t localVar_8;
+  int32_t localVar_4;
 
   Mem_PushMode(1);
   ptrVal5 = (int32_t *)Mem_Alloc(0xec,4);
-  iVal8 = arg1 * arg1 * 4;
-  *ptrVal5 = arg1;
-  ptrVal5[1] = arg1 >> 1;
-  iVal6 = Mem_Alloc(iVal8,4);
-  ptrVal5[2] = iVal6;
-  iVal6 = Mem_Alloc(iVal8,4);
-  ptrVal5[7] = iVal6;
-  iVal6 = Mem_Alloc(iVal8,4);
-  iVal8 = (arg1 >> 1) * arg1 * 4;
-  ptrVal5[0xc] = iVal6;
-  iVal6 = Mem_Alloc(iVal8,4);
-  ptrVal5[0xd] = iVal6;
+  intValue8 = size * size * 4;
+  *ptrVal5 = size;
+  ptrVal5[1] = size >> 1;
+  alloc = Mem_Alloc(intValue8,4);
+  ptrVal5[2] = alloc;
+  alloc = Mem_Alloc(intValue8,4);
+  ptrVal5[7] = alloc;
+  alloc = Mem_Alloc(intValue8,4);
+  intValue8 = (size >> 1) * size * 4;
+  ptrVal5[0xc] = alloc;
+  alloc = Mem_Alloc(intValue8,4);
+  ptrVal5[0xd] = alloc;
   ptrVal9 = ptrVal5 + 8;
-  iVal6 = 4;
+  alloc = 4;
   do {
-    iVal7 = Mem_Alloc(iVal8,4);
-    ptrVal9[-5] = iVal7;
-    iVal7 = Mem_Alloc(iVal8,4);
-    *ptrVal9 = iVal7;
+    alloc2 = Mem_Alloc(intValue8,4);
+    ptrVal9[-5] = alloc2;
+    alloc2 = Mem_Alloc(intValue8,4);
+    *ptrVal9 = alloc2;
     ptrVal9 = ptrVal9 + 1;
-    iVal6 = iVal6 + -1;
-  } while (iVal6 != 0);
-  arg1 = *ptrVal5;
-  local_4 = 0;
-  if (0 < arg1) {
+    alloc = alloc + -1;
+  } while (alloc != 0);
+  size = *ptrVal5;
+  localVar_4 = 0;
+  if (0 < size) {
     do {
-      local_8 = 0;
-      if (0 < arg1) {
+      localVar_8 = 0;
+      if (0 < size) {
         do {
-          fVal1 = (float)arg1 * 0.5;
-          fVal2 = (((float)local_8 - fVal1) + 0.5) / fVal1;
-          fVal1 = (((float)local_4 - fVal1) + 0.5) / fVal1;
-          fVal3 = 2.0 / (float)arg1;
-          fVal1 = fVal2 * fVal2 + fVal1 * fVal1 + 1.0;
-          fVal1 = fVal3 * fVal3 * (1.0 / (fVal1 * fVal1 * 3.1415927));
-          *(float *)(ptrVal5[0xc] + (arg1 * local_4 + local_8) * 4) = fVal1;
-          if (_globalData_00a83b40 <= fVal1) {
-            _globalData_00a83b40 = fVal1;
+          floatValue1 = (float)size * 0.5;
+          floatValue2 = (((float)localVar_8 - floatValue1) + 0.5) / floatValue1;
+          floatValue1 = (((float)localVar_4 - floatValue1) + 0.5) / floatValue1;
+          floatValue3 = 2.0 / (float)size;
+          floatValue1 = floatValue2 * floatValue2 + floatValue1 * floatValue1 + 1.0;
+          floatValue1 = floatValue3 * floatValue3 * (1.0 / (floatValue1 * floatValue1 * 3.1415927));
+          *(float *)(ptrVal5[0xc] + (size * localVar_4 + localVar_8) * 4) = floatValue1;
+          if (_globalData_00a83b40 <= floatValue1) {
+            _globalData_00a83b40 = floatValue1;
           }
-          arg1 = *ptrVal5;
-          local_8 = local_8 + 1;
-        } while (local_8 < arg1);
+          size = *ptrVal5;
+          localVar_8 = localVar_8 + 1;
+        } while (localVar_8 < size);
       }
-      arg1 = *ptrVal5;
-      local_4 = local_4 + 1;
-    } while (local_4 < arg1);
+      size = *ptrVal5;
+      localVar_4 = localVar_4 + 1;
+    } while (localVar_4 < size);
   }
-  arg1 = *ptrVal5;
-  local_4 = 0;
-  if (0 < arg1 / 2) {
+  size = *ptrVal5;
+  localVar_4 = 0;
+  if (0 < size / 2) {
     do {
-      local_8 = 0;
-      if (0 < arg1) {
+      localVar_8 = 0;
+      if (0 < size) {
         do {
-          fVal1 = (float)arg1 * 0.5;
-          fVal2 = (((float)local_8 - fVal1) + 0.5) / fVal1;
-          fVal1 = (((float)local_4 - fVal1) + 0.5) / fVal1;
-          fVal3 = 2.0 / (float)arg1;
-          fVal4 = fVal1;
-          if (fVal1 < 0.0) {
-            fVal4 = -fVal1;
+          floatValue1 = (float)size * 0.5;
+          floatValue2 = (((float)localVar_8 - floatValue1) + 0.5) / floatValue1;
+          floatValue1 = (((float)localVar_4 - floatValue1) + 0.5) / floatValue1;
+          floatValue3 = 2.0 / (float)size;
+          floatValue4 = floatValue1;
+          if (floatValue1 < 0.0) {
+            floatValue4 = -floatValue1;
           }
-          fVal1 = fVal2 * fVal2 + fVal1 * fVal1 + 1.0;
-          fVal1 = (fVal4 / (fVal1 * fVal1 * 3.1415927)) * fVal3 * fVal3;
-          *(float *)(ptrVal5[0xd] + (arg1 * local_4 + local_8) * 4) = fVal1;
-          if (_globalData_00a83b2c <= fVal1) {
-            _globalData_00a83b2c = fVal1;
+          floatValue1 = floatValue2 * floatValue2 + floatValue1 * floatValue1 + 1.0;
+          floatValue1 = (floatValue4 / (floatValue1 * floatValue1 * 3.1415927)) * floatValue3 * floatValue3;
+          *(float *)(ptrVal5[0xd] + (size * localVar_4 + localVar_8) * 4) = floatValue1;
+          if (_globalData_00a83b2c <= floatValue1) {
+            _globalData_00a83b2c = floatValue1;
           }
-          arg1 = *ptrVal5;
-          local_8 = local_8 + 1;
-        } while (local_8 < arg1);
+          size = *ptrVal5;
+          localVar_8 = localVar_8 + 1;
+        } while (localVar_8 < size);
       }
-      arg1 = *ptrVal5;
-      local_4 = local_4 + 1;
-    } while (local_4 < arg1 / 2);
+      size = *ptrVal5;
+      localVar_4 = localVar_4 + 1;
+    } while (localVar_4 < size / 2);
   }
   Mem_PopMode();
   return ptrVal5;

@@ -22,5 +22,5 @@ uint32_t GunPickup_Close(void)
   QTaskList_Free(globalData_005be2f8);
   TaskEvent_Free(globalData_0053fde0);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be2e0) & 0xFFFFULL))));
-  return;
+  return 0;
 }

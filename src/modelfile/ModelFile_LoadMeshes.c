@@ -3,9 +3,9 @@
  *
  * Name      : ModelFile_LoadMeshes
  * Module    : modelfile
- * Signature : uint32_t ModelFile_LoadMeshes(int32_t arg1)
+ * Signature : uint32_t ModelFile_LoadMeshes(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,33 +15,33 @@
  */
 #include "modelfile.h"
 
-uint32_t ModelFile_LoadMeshes(int32_t arg1)
+uint32_t ModelFile_LoadMeshes(int32_t filePtr)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  int32_t intValue5;
   int32_t * ptrVal6;
 
-  ptrVal2 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x4d4f4453,0);
-  iVal5 = *ptrVal2;
+  ptrVal2 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x4d4f4453,0);
+  intValue5 = *ptrVal2;
   ptrVal2 = ptrVal2 + 1;
-  if (0 < iVal5) {
+  if (0 < intValue5) {
     do {
-      uVal3 = Mesh_Load(ptrVal2);
-      List_AddTail(arg1 + 0x10,uVal3);
-      uVal4 = 0xffffffff;
+      uintValue3 = Mesh_Load(ptrVal2);
+      List_AddTail(filePtr + 0x10,uintValue3);
+      uintValue4 = 0xffffffff;
       ptrVal6 = ptrVal2;
       do {
-        if (uVal4 == 0) break;
-        uVal4 = uVal4 - 1;
-        iVal1 = *ptrVal6;
+        if (uintValue4 == 0) break;
+        uintValue4 = uintValue4 - 1;
+        intValue1 = *ptrVal6;
         ptrVal6 = (int32_t *)((int32_t)ptrVal6 + 1);
-      } while ((char)iVal1 != '\0');
-      iVal5 = iVal5 + -1;
-      ptrVal2 = (int32_t *)((int32_t)ptrVal2 + ~uVal4);
-    } while (iVal5 != 0);
+      } while ((char)intValue1 != '\0');
+      intValue5 = intValue5 + -1;
+      ptrVal2 = (int32_t *)((int32_t)ptrVal2 + ~uintValue4);
+    } while (intValue5 != 0);
   }
-  return;
+  return 0;
 }

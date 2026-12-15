@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_FindSeen
  * Module    : ai
- * Signature : uint32_t * AIDetection_FindSeen(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t * AIDetection_FindSeen(int32_t detection, int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "ai.h"
 
-uint32_t * AIDetection_FindSeen(int32_t arg1, int32_t arg2)
+uint32_t * AIDetection_FindSeen(int32_t detection, int32_t task)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
 
-  uPtr1 = *(uint32_t **)(arg1 + 0x18);
-  uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x18);
+  uintPtr1 = *(uint32_t **)(detection + 0x18);
+  uintPtr2 = (uint32_t *)**(uint32_t **)(detection + 0x18);
   while( true ) {
-    if (uPtr2 == (uint32_t *)0x0) {
-      uPtr1 = *(uint32_t **)(arg1 + 0x24);
-      uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x24);
+    if (uintPtr2 == (uint32_t *)0x0) {
+      uintPtr1 = *(uint32_t **)(detection + 0x24);
+      uintPtr2 = (uint32_t *)**(uint32_t **)(detection + 0x24);
       while( true ) {
-        if (uPtr2 == (uint32_t *)0x0) {
+        if (uintPtr2 == (uint32_t *)0x0) {
           return (uint32_t *)0x0;
         }
-        if ((*(char *)((int32_t)uPtr1 + 0x2a) != '\0') && (*(int32_t *)uPtr1[2] == arg2)) break;
-        uPtr1 = uPtr2;
-        uPtr2 = (uint32_t *)*uPtr2;
+        if ((*(char *)((int32_t)uintPtr1 + 0x2a) != '\0') && (*(int32_t *)uintPtr1[2] == task)) break;
+        uintPtr1 = uintPtr2;
+        uintPtr2 = (uint32_t *)*uintPtr2;
       }
-      return uPtr1;
+      return uintPtr1;
     }
-    if ((*(char *)((int32_t)uPtr1 + 0x2a) != '\0') && (*(int32_t *)uPtr1[2] == arg2)) break;
-    uPtr1 = uPtr2;
-    uPtr2 = (uint32_t *)*uPtr2;
+    if ((*(char *)((int32_t)uintPtr1 + 0x2a) != '\0') && (*(int32_t *)uintPtr1[2] == task)) break;
+    uintPtr1 = uintPtr2;
+    uintPtr2 = (uint32_t *)*uintPtr2;
   }
-  return uPtr1;
+  return uintPtr1;
 }

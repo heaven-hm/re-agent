@@ -3,7 +3,7 @@
  *
  * Name      : Building_WorldRemove
  * Module    : world
- * Signature : uint32_t Building_WorldRemove(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Building_WorldRemove(int32_t valueB, uint32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "world.h"
 
-uint32_t Building_WorldRemove(int32_t arg1, uint32_t *arg2)
+uint32_t Building_WorldRemove(int32_t valueB, uint32_t * arg)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
+  uint32_t event1;
+  uint32_t type;
+  uint32_t * uintPtr4;
 
-  uPtr4 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr4 != 0) && (uPtr4 != (uint32_t *)0x0)) {
+  uintPtr4 = *(uint32_t **)(valueB + 8);
+  if ((*uintPtr4 != 0) && (uintPtr4 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr4;
+      ptrVal1 = (int32_t *)*uintPtr4;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal2 = 0;
+        event1 = 0;
       }
       else {
-        uVal2 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        event1 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal2;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = event1;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal2 = World_GetEvent1();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]] != (CodePointer *)0x0)
+      event1 = World_GetEvent1();
+      if ((CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]])(uPtr4,arg2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]])(uintPtr4,arg)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr4 != (uint32_t *)0x0);
+      uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr4 != (uint32_t *)0x0);
   }
-  uVal2 = World_GetEvent1();
-  uVal3 = SectorObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uVal3 & 0xffff)])(arg1,arg2);
-  DynCube_Remove(*arg2,arg1);
-  return;
+  event1 = World_GetEvent1();
+  type = SectorObject_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (type & 0xffff)])(valueB,arg);
+  DynCube_Remove(*arg,valueB);
+  return 0;
 }

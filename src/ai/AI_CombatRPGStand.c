@@ -3,7 +3,7 @@
  *
  * Name      : AI_CombatRPGStand
  * Module    : ai
- * Signature : uint32_t AI_CombatRPGStand(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t AI_CombatRPGStand(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "ai.h"
 
-uint32_t AI_CombatRPGStand(int32_t arg1, int32_t arg2)
+uint32_t AI_CombatRPGStand(int32_t param1, int32_t param2)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  char cVal4;
+  int32_t intValue3;
+  char crouching;
   int32_t * ptrVal5;
-  uint32_t uVal6;
+  uint32_t uintValue6;
   int32_t * ptrVal7;
 
-  iVal1 = *(int32_t *)(arg2 + 0x28);
-  cVal4 = Human_IsCrouching(*(uint32_t *)(arg1 + 0x14));
-  if (cVal4 == '\0') {
-    *(CodePointer **)(arg2 + 0x18) = AICombatRPG_Stand;
+  intValue1 = *(int32_t *)(param2 + 0x28);
+  crouching = Human_IsCrouching(*(uint32_t *)(param1 + 0x14));
+  if (crouching == '\0') {
+    *(CodePointer **)(param2 + 0x18) = AICombatRPG_Stand;
   }
   else {
-    *(CodePointer **)(arg2 + 0x18) = AICombatRPG_Kneel;
+    *(CodePointer **)(param2 + 0x18) = AICombatRPG_Kneel;
   }
-  *(CodePointer **)(arg2 + 0x20) = AICombat_End;
-  *(uint32_t *)(arg1 + 0x3dd4) = *(uint32_t *)(arg1 + 0x3d44);
-  *(uint32_t *)(arg1 + 0x3dd0) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x3dd8) = 0xffffffff;
-  ptrVal2 = *(int32_t **)**(uint32_t **)(iVal1 + 8);
-  ptrVal7 = (int32_t *)**(uint32_t **)(iVal1 + 8);
+  *(CodePointer **)(param2 + 0x20) = AICombat_End;
+  *(uint32_t *)(param1 + 0x3dd4) = *(uint32_t *)(param1 + 0x3d44);
+  *(uint32_t *)(param1 + 0x3dd0) = 0xffffffff;
+  *(uint32_t *)(param1 + 0x3dd8) = 0xffffffff;
+  ptrVal2 = *(int32_t **)**(uint32_t **)(intValue1 + 8);
+  ptrVal7 = (int32_t *)**(uint32_t **)(intValue1 + 8);
   if (ptrVal2 != (int32_t *)0x0) {
     while ((ptrVal5 = ptrVal2, (int32_t *)ptrVal7[0xb] == (int32_t *)0x0 ||
-           (iVal3 = *(int32_t *)ptrVal7[0xb], iVal3 == 0))) {
+           (intValue3 = *(int32_t *)ptrVal7[0xb], intValue3 == 0))) {
       ptrVal2 = (int32_t *)*ptrVal5;
       ptrVal7 = ptrVal5;
       if (ptrVal2 == (int32_t *)0x0) {
-        *(uint32_t *)(iVal1 + 8) = 0;
-        return;
+        *(uint32_t *)(intValue1 + 8) = 0;
+        return 0;
       }
     }
-    uVal6 = AITarget_Add(arg1,iVal3);
-    *(uint32_t *)(arg1 + 0x3aa8) = uVal6;
+    uintValue6 = AITarget_Add(param1,intValue3);
+    *(uint32_t *)(param1 + 0x3aa8) = uintValue6;
   }
-  *(uint32_t *)(iVal1 + 8) = 0;
-  return;
+  *(uint32_t *)(intValue1 + 8) = 0;
+  return 0;
 }

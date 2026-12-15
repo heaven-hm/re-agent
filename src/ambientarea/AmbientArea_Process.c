@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Process
  * Module    : ambientarea
- * Signature : uint32_t AmbientArea_Process(int32_t arg1)
+ * Signature : uint32_t AmbientArea_Process(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "ambientarea.h"
 
-uint32_t AmbientArea_Process(int32_t arg1)
+uint32_t AmbientArea_Process(int32_t param1)
 {
-  char cVal1;
-  bool bVal2;
-  uint32_t uVal3;
+  char charValue1;
+  bool byteValue2;
+  uint32_t random;
   char * _Source;
-  char * cPtr4;
-  long double fVal5;
-  uint32_t stackU_8;
+  char * charPtr4;
+  long double floatValue5;
+  uint32_t stackUint_8;
 
-  bVal2 = false;
-  _Source = (char *)(arg1 + 0x94);
-  *(uint32_t *)(arg1 + 0x1b4) = 0;
-  cPtr4 = _Source;
+  byteValue2 = false;
+  _Source = (char *)(param1 + 0x94);
+  *(uint32_t *)(param1 + 0x1b4) = 0;
+  charPtr4 = _Source;
   while( true ) {
-    cVal1 = *cPtr4;
-    if ((((cVal1 == ' ') || (cVal1 == ';')) || (cVal1 == ',')) || (cVal1 == '\0')) {
-      if (bVal2) {
-        Unresolved_004A5500((char *)(*(int32_t *)(arg1 + 0x1b4) * 0x20 + 0xb4 + arg1),_Source,
-                            (int32_t)cPtr4 - (int32_t)_Source);
-        cPtr4[arg1 + (*(int32_t *)(arg1 + 0x1b4) * 0x20 - (int32_t)_Source) + 0xb4] = '\0';
-        bVal2 = false;
-        *(int32_t *)(arg1 + 0x1b4) = *(int32_t *)(arg1 + 0x1b4) + 1;
+    charValue1 = *charPtr4;
+    if ((((charValue1 == ' ') || (charValue1 == ';')) || (charValue1 == ',')) || (charValue1 == '\0')) {
+      if (byteValue2) {
+        Crt_StringCopyBounded((char *)(*(int32_t *)(param1 + 0x1b4) * 0x20 + 0xb4 + param1),_Source,
+                            (int32_t)charPtr4 - (int32_t)_Source);
+        charPtr4[param1 + (*(int32_t *)(param1 + 0x1b4) * 0x20 - (int32_t)_Source) + 0xb4] = '\0';
+        byteValue2 = false;
+        *(int32_t *)(param1 + 0x1b4) = *(int32_t *)(param1 + 0x1b4) + 1;
       }
     }
     else {
-      if (!bVal2) {
-        _Source = cPtr4;
+      if (!byteValue2) {
+        _Source = charPtr4;
       }
-      bVal2 = true;
+      byteValue2 = true;
     }
-    if (*cPtr4 == '\0') break;
-    cPtr4 = cPtr4 + 1;
+    if (*charPtr4 == '\0') break;
+    charPtr4 = charPtr4 + 1;
   }
-  uVal3 = Game_GetRandom();
-  fVal5 = (long double)Random_Float(uVal3);
-  stackU_8 = (uint32_t)
+  random = Game_GetRandom();
+  floatValue5 = (long double)Random_Float(random);
+  stackUint_8 = (uint32_t)
              (int64_t)
-             ROUND((fVal5 * (long double)*(double *)(arg1 + 0x88) +
-                   (long double)*(double *)(arg1 + 0x80)) * (long double)30.0);
-  *(uint32_t *)(arg1 + 0x90) = stackU_8;
-  VarString_Bind(arg1 + 0x1bc,arg1);
-  return;
+             ROUND((floatValue5 * (long double)*(double *)(param1 + 0x88) +
+                   (long double)*(double *)(param1 + 0x80)) * (long double)30.0);
+  *(uint32_t *)(param1 + 0x90) = stackUint_8;
+  VarString_Bind(param1 + 0x1bc,param1);
+  return 0;
 }

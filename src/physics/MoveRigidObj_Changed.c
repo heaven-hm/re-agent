@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Changed
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Changed(int32_t arg1, char *arg2)
+ * Signature : uint32_t MoveRigidObj_Changed(int32_t matrix, char * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Changed(int32_t arg1, char *arg2)
+uint32_t MoveRigidObj_Changed(int32_t matrix, char * arg)
 {
   int32_t * ptrVal1;
-  char cVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  float * fPtr6;
-  uint32_t * uPtr7;
-  uint32_t * uPtr8;
-  uint32_t * uPtr9;
-  uint32_t * uPtr10;
-  int32_t stackI_4;
+  char charValue2;
+  uint32_t find;
+  uint32_t changedEvent;
+  int32_t intValue5;
+  float * floatPtr6;
+  uint32_t * uintPtr7;
+  uint32_t * uintPtr8;
+  uint32_t * uintPtr9;
+  uint32_t * uintPtr10;
+  int32_t stackInt_4;
 
-  stackI_4 = 1;
-  fPtr6 = (float *)(arg1 + 0x16c);
-  uPtr7 = (uint32_t *)(arg1 + 0x138);
+  stackInt_4 = 1;
+  floatPtr6 = (float *)(matrix + 0x16c);
+  uintPtr7 = (uint32_t *)(matrix + 0x138);
   do {
-    cVal2 = Vec3d_Equal(uPtr7,uPtr7 + -0xc);
-    if ((((cVal2 == '\0') || (fPtr6[-6] != *fPtr6)) || (fPtr6[-4] != fPtr6[2])) ||
-       (fPtr6[-2] != fPtr6[4])) {
-      uPtr8 = uPtr7 + -0xc;
-      uPtr10 = uPtr7;
-      for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-        *uPtr10 = *uPtr8;
-        uPtr8 = uPtr8 + 1;
-        uPtr10 = uPtr10 + 1;
+    charValue2 = Vec3d_Equal(uintPtr7,uintPtr7 + -0xc);
+    if ((((charValue2 == '\0') || (floatPtr6[-6] != *floatPtr6)) || (floatPtr6[-4] != floatPtr6[2])) ||
+       (floatPtr6[-2] != floatPtr6[4])) {
+      uintPtr8 = uintPtr7 + -0xc;
+      uintPtr10 = uintPtr7;
+      for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
+        *uintPtr10 = *uintPtr8;
+        uintPtr8 = uintPtr8 + 1;
+        uintPtr10 = uintPtr10 + 1;
       }
-      *fPtr6 = fPtr6[-6];
-      fPtr6[2] = fPtr6[-4];
-      fPtr6[4] = fPtr6[-2];
-      *(double *)(arg1 + 0x1a0) = (double)stackI_4;
+      *floatPtr6 = floatPtr6[-6];
+      floatPtr6[2] = floatPtr6[-4];
+      floatPtr6[4] = floatPtr6[-2];
+      *(double *)(matrix + 0x1a0) = (double)stackInt_4;
     }
-    uPtr7 = uPtr7 + -6;
-    stackI_4 = stackI_4 + -1;
-    fPtr6 = fPtr6 + -1;
-  } while (-1 < stackI_4);
-  uVal3 = VirModel_Find(arg1 + 0x180);
-  RigidDynCubeObj_SetModel(arg1,uVal3);
-  MoveRigidObj_Apply(arg1,arg1,1);
-  Task_DeleteChildren(*(uint32_t *)(arg1 + 0xe8));
-  RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(arg1 + 0xe8),arg1,arg1);
-  if (((arg2 == (char *)0x0) || (*arg2 == '\0')) &&
-     ((uPtr9 = *(uint32_t **)(arg1 + 8), *uPtr9 != 0 && (uPtr9 != (uint32_t *)0x0)))) {
+    uintPtr7 = uintPtr7 + -6;
+    stackInt_4 = stackInt_4 + -1;
+    floatPtr6 = floatPtr6 + -1;
+  } while (-1 < stackInt_4);
+  find = VirModel_Find(matrix + 0x180);
+  RigidDynCubeObj_SetModel(matrix,find);
+  MoveRigidObj_Apply(matrix,matrix,1);
+  Task_DeleteChildren(*(uint32_t *)(matrix + 0xe8));
+  RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(matrix + 0xe8),matrix,matrix);
+  if (((arg == (char *)0x0) || (*arg == '\0')) &&
+     ((uintPtr9 = *(uint32_t **)(matrix + 8), *uintPtr9 != 0 && (uintPtr9 != (uint32_t *)0x0)))) {
     do {
-      ptrVal1 = (int32_t *)*uPtr9;
+      ptrVal1 = (int32_t *)*uintPtr9;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal4 = 0;
+        changedEvent = 0;
       }
       else {
-        uVal4 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        changedEvent = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = changedEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal4 = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr9[7]] != (CodePointer *)0x0)
+      changedEvent = Param_GetChangedEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr9[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr9[7]])(uPtr9,0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr9[7]])(uintPtr9,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr9 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr9 != (uint32_t *)0x0);
+      uintPtr9 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr9 != (uint32_t *)0x0);
   }
-  VarString_Bind(arg1 + 0x1b4,arg1);
-  return;
+  VarString_Bind(matrix + 0x1b4,matrix);
+  return 0;
 }

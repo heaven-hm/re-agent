@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_Begin
  * Module    : sortrender
- * Signature : uint32_t SortRender_Begin(uint32_t arg1)
+ * Signature : uint32_t SortRender_Begin(uint32_t length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sortrender.h"
 
-uint32_t SortRender_Begin(uint32_t arg1)
+uint32_t SortRender_Begin(uint32_t length)
 {
   globalData_00a84a4c = 1;
-  globalData_00a43e50 = arg1;
-  return;
+  globalData_00a43e50 = length;
+  return 0;
 }

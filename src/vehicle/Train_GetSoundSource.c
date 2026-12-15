@@ -3,7 +3,7 @@
  *
  * Name      : Train_GetSoundSource
  * Module    : vehicle
- * Signature : uint32_t Train_GetSoundSource(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Train_GetSoundSource(int32_t task, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_GetSoundSource(int32_t arg1, int32_t *arg2)
+uint32_t Train_GetSoundSource(int32_t task, int32_t * message)
 {
-  arg2[1] = 0;
-  *arg2 = arg1 + 0x20;
-  arg2[2] = *(int32_t *)(arg1 + 0x884);
-  return;
+  message[1] = 0;
+  *message = task + 0x20;
+  message[2] = *((int32_t *)igi_ptr((uintptr_t)((task + 0x884))));
+  return 0;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : ModelFile_Free
  * Module    : modelfile
- * Signature : uint32_t ModelFile_Free(int32_t arg1)
+ * Signature : uint32_t ModelFile_Free(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,74 +15,74 @@
  */
 #include "modelfile.h"
 
-uint32_t ModelFile_Free(int32_t arg1)
+uint32_t ModelFile_Free(int32_t filePtr)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t entryOffset;
+  int32_t intValue2;
 
-  List_Remove(arg1);
-  iVal2 = 0;
-  if (0 < *(int32_t *)(arg1 + 0x44)) {
-    iVal1 = 0;
+  List_Remove(filePtr);
+  intValue2 = 0;
+  if (0 < *(int32_t *)(filePtr + 0x44)) {
+    entryOffset = 0;
     do {
-      Palette_Free(iVal1 + *(int32_t *)(arg1 + 0x3c));
-      iVal2 = iVal2 + 1;
-      iVal1 = iVal1 + 0xc;
-    } while (iVal2 < *(int32_t *)(arg1 + 0x44));
+      Palette_Free(entryOffset + *(int32_t *)(filePtr + 0x3c));
+      intValue2 = intValue2 + 1;
+      entryOffset = entryOffset + 0xc;
+    } while (intValue2 < *(int32_t *)(filePtr + 0x44));
   }
-  if (*(int32_t *)(arg1 + 0x3c) != 0) {
-    Mem_Free(*(int32_t *)(arg1 + 0x3c));
-    *(uint32_t *)(arg1 + 0x3c) = 0;
+  if (*(int32_t *)(filePtr + 0x3c) != 0) {
+    Mem_Free(*(int32_t *)(filePtr + 0x3c));
+    *(uint32_t *)(filePtr + 0x3c) = 0;
   }
-  iVal2 = 0;
-  if (0 < *(int32_t *)(arg1 + 0x40)) {
-    iVal1 = 0;
+  intValue2 = 0;
+  if (0 < *(int32_t *)(filePtr + 0x40)) {
+    entryOffset = 0;
     do {
-      if (*(int32_t *)(iVal1 + 4 + *(int32_t *)(arg1 + 0x38)) != 0) {
-        Palette_Free(iVal1 + *(int32_t *)(arg1 + 0x38));
+      if (*(int32_t *)(entryOffset + 4 + *(int32_t *)(filePtr + 0x38)) != 0) {
+        Palette_Free(entryOffset + *(int32_t *)(filePtr + 0x38));
       }
-      iVal2 = iVal2 + 1;
-      iVal1 = iVal1 + 0xc;
-    } while (iVal2 < *(int32_t *)(arg1 + 0x40));
+      intValue2 = intValue2 + 1;
+      entryOffset = entryOffset + 0xc;
+    } while (intValue2 < *(int32_t *)(filePtr + 0x40));
   }
-  if (*(int32_t *)(arg1 + 0x38) != 0) {
-    Mem_Free(*(int32_t *)(arg1 + 0x38));
-    *(uint32_t *)(arg1 + 0x38) = 0;
+  if (*(int32_t *)(filePtr + 0x38) != 0) {
+    Mem_Free(*(int32_t *)(filePtr + 0x38));
+    *(uint32_t *)(filePtr + 0x38) = 0;
   }
-  iVal2 = *(int32_t *)(arg1 + 0x40);
-  if (-1 < iVal2 + -1) {
-    iVal1 = (iVal2 + -1) * 0x24;
+  intValue2 = *(int32_t *)(filePtr + 0x40);
+  if (-1 < intValue2 + -1) {
+    entryOffset = (intValue2 + -1) * 0x24;
     do {
-      Texture_Free(iVal1 + *(int32_t *)(arg1 + 0x34));
-      iVal1 = iVal1 + -0x24;
-      iVal2 = iVal2 + -1;
-    } while (iVal2 != 0);
+      Texture_Free(entryOffset + *(int32_t *)(filePtr + 0x34));
+      entryOffset = entryOffset + -0x24;
+      intValue2 = intValue2 + -1;
+    } while (intValue2 != 0);
   }
-  if (*(int32_t *)(arg1 + 0x34) != 0) {
-    Mem_Free(*(int32_t *)(arg1 + 0x34));
-    *(uint32_t *)(arg1 + 0x34) = 0;
+  if (*(int32_t *)(filePtr + 0x34) != 0) {
+    Mem_Free(*(int32_t *)(filePtr + 0x34));
+    *(uint32_t *)(filePtr + 0x34) = 0;
   }
-  iVal2 = *(int32_t *)(arg1 + 0x24);
-  for (iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x24) + 4); iVal1 != 0; iVal1 = *(int32_t *)(iVal1 + 4)) {
-    CollMesh_Free(iVal2);
-    iVal2 = iVal1;
+  intValue2 = *(int32_t *)(filePtr + 0x24);
+  for (entryOffset = *(int32_t *)(*(int32_t *)(filePtr + 0x24) + 4); entryOffset != 0; entryOffset = *(int32_t *)(entryOffset + 4)) {
+    CollMesh_Free(intValue2);
+    intValue2 = entryOffset;
   }
-  iVal2 = *(int32_t *)(arg1 + 0x18);
-  for (iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x18) + 4); iVal1 != 0; iVal1 = *(int32_t *)(iVal1 + 4)) {
-    Mesh_Free(iVal2);
-    iVal2 = iVal1;
+  intValue2 = *(int32_t *)(filePtr + 0x18);
+  for (entryOffset = *(int32_t *)(*(int32_t *)(filePtr + 0x18) + 4); entryOffset != 0; entryOffset = *(int32_t *)(entryOffset + 4)) {
+    Mesh_Free(intValue2);
+    intValue2 = entryOffset;
   }
-  iVal2 = *(int32_t *)(arg1 + 0x30);
-  for (iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x30) + 4); iVal1 != 0; iVal1 = *(int32_t *)(iVal1 + 4)) {
-    List_Remove(iVal2);
-    Mem_Free(iVal2);
-    iVal2 = iVal1;
+  intValue2 = *(int32_t *)(filePtr + 0x30);
+  for (entryOffset = *(int32_t *)(*(int32_t *)(filePtr + 0x30) + 4); entryOffset != 0; entryOffset = *(int32_t *)(entryOffset + 4)) {
+    List_Remove(intValue2);
+    Mem_Free(intValue2);
+    intValue2 = entryOffset;
   }
-  Resource_Flush(*(uint32_t *)(arg1 + 0xc));
-  if (*(int32_t *)(arg1 + 0x48) == 0) {
-    Resource_Flush(*(uint32_t *)(arg1 + 8));
+  Resource_Flush(*(uint32_t *)(filePtr + 0xc));
+  if (*(int32_t *)(filePtr + 0x48) == 0) {
+    Resource_Flush(*(uint32_t *)(filePtr + 8));
   }
-  Mem_Free(arg1);
+  Mem_Free(filePtr);
   VirModel_InitAllLods();
-  return;
+  return 0;
 }

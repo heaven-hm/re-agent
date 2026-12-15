@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetWorldPos
  * Module    : graph
- * Signature : uint32_t Graph_GetWorldPos(double *arg1, int32_t arg2)
+ * Signature : uint32_t Graph_GetWorldPos(double * out, int32_t group)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "graph.h"
 
-uint32_t Graph_GetWorldPos(double *arg1, int32_t arg2)
+uint32_t Graph_GetWorldPos(double * out, int32_t group)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  double * dPtr3;
-  uint32_t * uPtr4;
-  double * dPtr5;
-  double local_20;
-  double local_18;
-  double local_10;
+  int32_t intValue1;
+  int32_t intValue2;
+  double * doublePtr3;
+  uint32_t * uintPtr4;
+  double * doublePtr5;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
 
-  if (*(char *)(arg2 + 100) == '\0') {
-    uPtr4 = (uint32_t *)(arg2 + 0x20);
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *(uint32_t *)arg1 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      arg1 = (double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 4));
+  if (*(char *)(group + 100) == '\0') {
+    uintPtr4 = (uint32_t *)(group + 0x20);
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *(uint32_t *)out = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      out = (double *)(uintptr_t)(int64_t)(((int32_t)out + 4));
     }
-    return;
+    return 0;
   }
-  iVal2 = *(int32_t *)(arg2 + 0x14);
-  uPtr4 = (uint32_t *)(arg2 + 0x20);
-  dPtr3 = arg1;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *(uint32_t *)dPtr3 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
+  intValue2 = *(int32_t *)(group + 0x14);
+  uintPtr4 = (uint32_t *)(group + 0x20);
+  doublePtr3 = out;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *(uint32_t *)doublePtr3 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    doublePtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr3 + 4));
   }
-  local_20 = (double)(*(float *)(iVal2 + 0x70) * (float)*arg1 +
-                     *(float *)(iVal2 + 0x74) * (float)arg1[1] +
-                     *(float *)(iVal2 + 0x78) * (float)arg1[2]);
-  local_18 = (double)(*(float *)(iVal2 + 0x7c) * (float)*arg1 +
-                     *(float *)(iVal2 + 0x80) * (float)arg1[1] +
-                     *(float *)(iVal2 + 0x84) * (float)arg1[2]);
-  local_10 = (double)(*(float *)(iVal2 + 0x88) * (float)*arg1 +
-                     *(float *)(iVal2 + 0x8c) * (float)arg1[1] +
-                     *(float *)(iVal2 + 0x90) * (float)arg1[2]);
-  dPtr3 = &local_20;
-  dPtr5 = arg1;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *(uint32_t *)dPtr5 = *(uint32_t *)dPtr3;
-    dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
-    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
+  localVar_20 = (double)(*(float *)(intValue2 + 0x70) * (float)*out +
+                     *(float *)(intValue2 + 0x74) * (float)out[1] +
+                     *(float *)(intValue2 + 0x78) * (float)out[2]);
+  localVar_18 = (double)(*(float *)(intValue2 + 0x7c) * (float)*out +
+                     *(float *)(intValue2 + 0x80) * (float)out[1] +
+                     *(float *)(intValue2 + 0x84) * (float)out[2]);
+  localVar_10 = (double)(*(float *)(intValue2 + 0x88) * (float)*out +
+                     *(float *)(intValue2 + 0x8c) * (float)out[1] +
+                     *(float *)(intValue2 + 0x90) * (float)out[2]);
+  doublePtr3 = &localVar_20;
+  doublePtr5 = out;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *(uint32_t *)doublePtr5 = *(uint32_t *)doublePtr3;
+    doublePtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr3 + 4));
+    doublePtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr5 + 4));
   }
-  *arg1 = *(double *)(iVal2 + 0x20) + *arg1;
-  arg1[1] = *(double *)(iVal2 + 0x28) + arg1[1];
-  arg1[2] = *(double *)(iVal2 + 0x30) + arg1[2];
-  return;
+  *out = *(double *)(intValue2 + 0x20) + *out;
+  out[1] = *(double *)(intValue2 + 0x28) + out[1];
+  out[2] = *(double *)(intValue2 + 0x30) + out[2];
+  return 0;
 }

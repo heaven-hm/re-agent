@@ -3,7 +3,7 @@
  *
  * Name      : Offscreen_Blit
  * Module    : offscreen
- * Signature : uint32_t Offscreen_Blit(int32_t arg1)
+ * Signature : uint32_t Offscreen_Blit(int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "offscreen.h"
 
-uint32_t Offscreen_Blit(int32_t arg1)
+uint32_t Offscreen_Blit(int32_t param)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
-  int32_t stackI_8;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  int32_t index;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
+  int32_t stackInt_8;
 
-  uVal2 = *(uint32_t *)(arg1 + 0x18);
-  if ((int32_t)uVal2 < 0) {
-    uVal1 = 0;
+  uintValue2 = *(uint32_t *)(param + 0x18);
+  if ((int32_t)uintValue2 < 0) {
+    uintValue1 = 0;
   }
   else {
-    uVal1 = globalData_00bcaaa0 - *(int32_t *)(arg1 + 0x10);
-    if ((int32_t)uVal2 <= (int32_t)uVal1) {
-      uVal1 = uVal2;
+    uintValue1 = globalData_00bcaaa0 - *(int32_t *)(param + 0x10);
+    if ((int32_t)uintValue2 <= (int32_t)uintValue1) {
+      uintValue1 = uintValue2;
     }
   }
-  iVal3 = *(int32_t *)(arg1 + 0x1c);
-  if (iVal3 < 0) {
-    stackI_8 = 0;
+  index = *(int32_t *)(param + 0x1c);
+  if (index < 0) {
+    stackInt_8 = 0;
   }
   else {
-    stackI_8 = globalData_00bcaaa4 - *(int32_t *)(arg1 + 0x14);
-    if (iVal3 <= stackI_8) {
-      stackI_8 = iVal3;
+    stackInt_8 = globalData_00bcaaa4 - *(int32_t *)(param + 0x14);
+    if (index <= stackInt_8) {
+      stackInt_8 = index;
     }
   }
-  uPtr5 = *(uint32_t **)(arg1 + 0x20);
-  uPtr4 = (uint32_t *)
-           (globalData_00bcaaa8 + (*(int32_t *)(arg1 + 0x14) * globalData_00bcaaa0 + *(int32_t *)(arg1 + 0x10)) * 4)
+  uintPtr5 = *(uint32_t **)(param + 0x20);
+  uintPtr4 = (uint32_t *)
+           (globalData_00bcaaa8 + (*(int32_t *)(param + 0x14) * globalData_00bcaaa0 + *(int32_t *)(param + 0x10)) * 4)
   ;
-  if (0 < stackI_8) {
+  if (0 < stackInt_8) {
     do {
-      uPtr6 = uPtr5;
-      uPtr7 = uPtr4;
-      for (uVal2 = uVal1 & 0x3fffffff; uVal2 != 0; uVal2 = uVal2 - 1) {
-        *uPtr7 = *uPtr6;
-        uPtr6 = uPtr6 + 1;
-        uPtr7 = uPtr7 + 1;
+      uintPtr6 = uintPtr5;
+      uintPtr7 = uintPtr4;
+      for (uintValue2 = uintValue1 & 0x3fffffff; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+        *uintPtr7 = *uintPtr6;
+        uintPtr6 = uintPtr6 + 1;
+        uintPtr7 = uintPtr7 + 1;
       }
-      for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
-        *(uint8_t *)uPtr7 = *(uint8_t *)uPtr6;
-        uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
-        uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
+      for (index = 0; index != 0; index = index + -1) {
+        *(uint8_t *)uintPtr7 = *(uint8_t *)uintPtr6;
+        uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
+        uintPtr7 = (uint32_t *)((int32_t)uintPtr7 + 1);
       }
-      uPtr4 = uPtr4 + globalData_00bcaaa0;
-      uPtr5 = uPtr5 + ((int32_t)(*(int32_t *)(arg1 + 0xc) + (*(int32_t *)(arg1 + 0xc) >> 0x1f & 3U)) >>
+      uintPtr4 = uintPtr4 + globalData_00bcaaa0;
+      uintPtr5 = uintPtr5 + ((int32_t)(*(int32_t *)(param + 0xc) + (*(int32_t *)(param + 0xc) >> 0x1f & 3U)) >>
                         2);
-      stackI_8 = stackI_8 + -1;
-    } while (stackI_8 != 0);
+      stackInt_8 = stackInt_8 + -1;
+    } while (stackInt_8 != 0);
   }
-  return;
+  return 0;
 }

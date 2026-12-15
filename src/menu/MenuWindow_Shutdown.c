@@ -36,5 +36,5 @@ uint32_t MenuWindow_Shutdown(void)
   TaskEvent_Free(globalData_0053b921);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
   globalData_0053b90c = 0x181;
-  return;
+  return 0;
 }

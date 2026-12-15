@@ -3,7 +3,7 @@
  *
  * Name      : GOInRemap
  * Module    : misc
- * Signature : uint32_t GOInRemap(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t GOInRemap(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "misc.h"
 
-uint32_t GOInRemap(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t GOInRemap(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint8_t ** uPtrPtr5;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t intValue1;
+  uint32_t argInt;
+  uint32_t argInt2;
+  int32_t entryOffset;
+  uint8_t ** uintPtrPtr5;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal4 = globalData_00bc2380 * 0x564;
-  iVal1 = globalData_00bc2380 * 0x73 + -0x73 + *(int32_t *)(&globalData_00bc2358 + globalData_00bc2380 * 0x564);
-  uVal2 = Script_GetArgInt(arg3,0);
-  (&globalData_00bc25bc)[iVal1 * 3] = uVal2;
-  uVal2 = Script_GetArgInt(arg3,1);
-  (&globalData_00bc25c0)[iVal1 * 3] = uVal2;
-  uVal3 = Script_GetArgInt(arg3,2);
-  *(uint32_t *)(&globalData_00bc25c4 + iVal1 * 0xc) = uVal3 & 0x3fffffff;
-  *(int32_t *)(&globalData_00bc2358 + iVal4) = *(int32_t *)(&globalData_00bc2358 + iVal4) + 1;
-  stackPtrArr_18[0] = (uint8_t *)0x0;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x0;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr5 = stackPtrArr_18;
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *arg1 = *uPtrPtr5;
-    uPtrPtr5 = uPtrPtr5 + 1;
-    arg1 = arg1 + 1;
+  entryOffset = globalData_00bc2380 * 0x564;
+  intValue1 = globalData_00bc2380 * 0x73 + -0x73 + *((int32_t *)igi_ptr((uintptr_t)((&globalData_00bc2358 + globalData_00bc2380 * 0x564))));
+  argInt = Script_GetArgInt(args,0);
+  (&globalData_00bc25bc)[intValue1 * 3] = argInt;
+  argInt = Script_GetArgInt(args,1);
+  (&globalData_00bc25c0)[intValue1 * 3] = argInt;
+  argInt2 = Script_GetArgInt(args,2);
+  *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25c4 + intValue1 * 0xc)))) = argInt2 & 0x3fffffff;
+  *((int32_t *)igi_ptr((uintptr_t)((&globalData_00bc2358 + entryOffset)))) = *((int32_t *)igi_ptr((uintptr_t)((&globalData_00bc2358 + entryOffset)))) + 1;
+  stackPtrArray_18[0] = (uint8_t *)0x0;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x0;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr5 = stackPtrArray_18;
+  for (entryOffset = 6; entryOffset != 0; entryOffset = entryOffset + -1) {
+    *out = *uintPtrPtr5;
+    uintPtrPtr5 = uintPtrPtr5 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

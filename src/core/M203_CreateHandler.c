@@ -3,7 +3,7 @@
  *
  * Name      : M203_CreateHandler
  * Module    : core
- * Signature : uint32_t M203_CreateHandler(int32_t arg1)
+ * Signature : uint32_t M203_CreateHandler(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,70 +15,70 @@
  */
 #include "core.h"
 
-uint32_t M203_CreateHandler(int32_t arg1)
+uint32_t M203_CreateHandler(int32_t group)
 {
-  float fVal1;
-  uint32_t uVal2;
-  long double fVal3;
-  uint32_t stackU_38;
-  uint32_t stackU_34;
-  uint32_t stackU_30;
-  uint32_t stackU_2c;
-  uint32_t stackU_28;
-  uint32_t stackU_24;
-  uint32_t stackU_20;
-  uint32_t stackU_1c;
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  uint32_t stackU_10;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  float floatValue1;
+  uint32_t cutsceneList;
+  long double radius;
+  uint32_t stackUint_38;
+  uint32_t stackUint_34;
+  uint32_t stackUint_30;
+  uint32_t stackUint_2c;
+  uint32_t stackUint_28;
+  uint32_t stackUint_24;
+  uint32_t stackUint_20;
+  uint32_t stackUint_1c;
+  uint32_t stackUint_18;
+  uint32_t stackUint_14;
+  uint32_t stackUint_10;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  stackU_18 = 0;
-  stackU_14 = 0;
-  stackU_10 = 0;
-  stackU_c = 0;
-  stackU_8 = 0;
-  stackU_4 = 0;
-  uVal2 = Game_GetCutsceneList(arg1);
-  QTaskList_Add(uVal2);
-  uVal2 = Game_GetWorld(arg1,0);
-  RigidDynCubeObj_Init(uVal2);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  stackUint_18 = 0;
+  stackUint_14 = 0;
+  stackUint_10 = 0;
+  stackUint_c = 0;
+  stackUint_8 = 0;
+  stackUint_4 = 0;
+  cutsceneList = Game_GetCutsceneList(group);
+  QTaskList_Add(cutsceneList);
+  cutsceneList = Game_GetWorld(group,0);
+  RigidDynCubeObj_Init(cutsceneList);
+  if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+    floatValue1 = *(float *)(group + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(group + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(group + 0x98) <= floatValue1) {
+    if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+      floatValue1 = *(float *)(group + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(group + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(group + 0x98);
   }
-  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
-  uVal2 = Game_GetWorld(arg1,&stackU_18,(float)(fVal3 * (long double)fVal1));
-  DynCube_Add(uVal2);
-  *(uint32_t *)(arg1 + 0x114) = 0;
-  *(uint32_t *)(arg1 + 0x118) = 0;
-  stackU_24 = 0;
-  stackU_20 = 0;
-  stackU_1c = 0;
-  stackU_30 = 0x42fe0000;
-  stackU_2c = 0x42fe0000;
-  stackU_28 = 0x42fe0000;
-  stackU_38 = 0x4419999a;
-  stackU_34 = 0x4419999a;
-  uVal2 = Game_GetWorld(globalData_005be3ac + 0x18,&stackU_24,&stackU_30,&stackU_38,0x49480000,0x1000008,0,
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(group + 0x6c),2);
+  cutsceneList = Game_GetWorld(group,&stackUint_18,(float)(radius * (long double)floatValue1));
+  DynCube_Add(cutsceneList);
+  *(uint32_t *)(group + 0x114) = 0;
+  *(uint32_t *)(group + 0x118) = 0;
+  stackUint_24 = 0;
+  stackUint_20 = 0;
+  stackUint_1c = 0;
+  stackUint_30 = 0x42fe0000;
+  stackUint_2c = 0x42fe0000;
+  stackUint_28 = 0x42fe0000;
+  stackUint_38 = 0x4419999a;
+  stackUint_34 = 0x4419999a;
+  cutsceneList = Game_GetWorld(globalData_005be3ac + 0x18,&stackUint_24,&stackUint_30,&stackUint_38,0x49480000,0x1000008,0,
                         0x3dcccccd,0,0x14,0);
-  uVal2 = Level_GetDynamic(uVal2);
-  uVal2 = Particle2D_New(uVal2);
-  *(uint32_t *)(arg1 + 0x11c) = uVal2;
-  return;
+  cutsceneList = Level_GetDynamic(cutsceneList);
+  cutsceneList = Particle2D_New(cutsceneList);
+  *(uint32_t *)(group + 0x11c) = cutsceneList;
+  return 0;
 }

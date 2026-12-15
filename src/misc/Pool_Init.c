@@ -3,7 +3,7 @@
  *
  * Name      : Pool_Init
  * Module    : misc
- * Signature : uint32_t Pool_Init(int32_t *arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
+ * Signature : uint32_t Pool_Init(int32_t * pool, int32_t size, int32_t count, uint32_t align)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "misc.h"
 
-uint32_t Pool_Init(int32_t *arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
+uint32_t Pool_Init(int32_t * pool, int32_t size, int32_t count, uint32_t align)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  int32_t alloc;
+  int32_t intValue2;
+  uint32_t uintValue3;
 
-  if (arg4 < 4) {
-    arg4 = 4;
+  if (align < 4) {
+    align = 4;
   }
-  arg1[5] = arg2;
-  uVal3 = arg2 + 3 + arg4 & ~(arg4 - 1);
-  iVal1 = Mem_Alloc((uVal3 + 4) * arg3,arg4);
-  *arg1 = iVal1;
-  iVal2 = 0;
-  arg1[1] = uVal3 * arg3 + iVal1;
-  arg1[3] = arg3;
-  arg1[4] = uVal3;
-  arg1[2] = 0;
-  if (0 < arg3) {
+  pool[5] = size;
+  uintValue3 = size + 3 + align & ~(align - 1);
+  alloc = Mem_Alloc((uintValue3 + 4) * count,align);
+  *pool = alloc;
+  intValue2 = 0;
+  pool[1] = uintValue3 * count + alloc;
+  pool[3] = count;
+  pool[4] = uintValue3;
+  pool[2] = 0;
+  if (0 < count) {
     do {
-      *(int32_t *)(arg1[1] + iVal2 * 4) = iVal2;
-      iVal2 = iVal2 + 1;
-    } while (iVal2 < arg3);
+      *((int32_t *)igi_ptr((uintptr_t)((pool[1] + intValue2 * 4)))) = intValue2;
+      intValue2 = intValue2 + 1;
+    } while (intValue2 < count);
   }
-  return;
+  return 0;
 }

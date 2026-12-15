@@ -3,7 +3,7 @@
  *
  * Name      : Missile_SteerAntitank
  * Module    : vehicle
- * Signature : uint32_t Missile_SteerAntitank(int32_t arg1, double *arg2)
+ * Signature : uint32_t Missile_SteerAntitank(int32_t matrix, double * target)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_SteerAntitank(int32_t arg1, double *arg2)
+uint32_t Missile_SteerAntitank(int32_t matrix, double * target)
 {
-  int32_t iVal1;
-  double * dPtr2;
-  long double fVal3;
-  double local_18;
-  double local_10;
-  double local_8;
+  int32_t intValue1;
+  double * doublePtr2;
+  long double floatValue3;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  local_18 = *arg2 - *(double *)(arg1 + 0x20);
-  local_8 = 0.0;
-  local_10 = arg2[1] - *(double *)(arg1 + 0x28);
-  fVal3 = (long double)Vec3d_Length(&local_18);
-  dPtr2 = &local_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *(uint32_t *)dPtr2 = *(uint32_t *)arg2;
-    arg2 = (double *)(uintptr_t)(int64_t)(((int32_t)arg2 + 4));
-    dPtr2 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr2 + 4));
+  localVar_18 = *target - *(double *)(matrix + 0x20);
+  localVar_8 = 0.0;
+  localVar_10 = target[1] - *(double *)(matrix + 0x28);
+  floatValue3 = (long double)Vec3d_Length(&localVar_18);
+  doublePtr2 = &localVar_18;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *(uint32_t *)doublePtr2 = *(uint32_t *)target;
+    target = (double *)(uintptr_t)(int64_t)(((int32_t)target + 4));
+    doublePtr2 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr2 + 4));
   }
-  if ((long double)122880.0 < fVal3) {
-    local_8 = local_8 + 102400.0;
-    Missile_SteerTo(arg1,&local_18);
-    return;
+  if ((long double)122880.0 < floatValue3) {
+    localVar_8 = localVar_8 + 102400.0;
+    Missile_SteerTo(matrix,&localVar_18);
+    return 0;
   }
-  Missile_SteerBallistic(arg1,&local_18);
-  return;
+  Missile_SteerBallistic(matrix,&localVar_18);
+  return 0;
 }

@@ -20,5 +20,5 @@ uint32_t Sound_GetStopEvent(void)
   if (globalData_0054881c == 0xff) {
     globalData_0054881c = TaskEvent_Alloc2(0);
   }
-  return;
+  return 0;
 }

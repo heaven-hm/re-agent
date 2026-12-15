@@ -17,10 +17,10 @@
 
 uint32_t Unresolved_004A8E0E(void)
 {
-  CodePointer * cPtr1;
+  CodePointer * charPtr1;
 
-  cPtr1 = (CodePointer *)swi(6);
-  (*cPtr1)();
+  charPtr1 = (CodePointer *)swi(6);
+  (*charPtr1)();
   Unresolved_004A8CA0();
-  return;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t EditorMagicObj_Close(void)
 {
   TaskType_Free(globalData_00a8376c);
-  return;
+  return 0;
 }

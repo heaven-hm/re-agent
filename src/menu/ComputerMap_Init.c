@@ -17,20 +17,20 @@
 
 uint32_t ComputerMap_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_ComputerMap_0053f778,0xac,uVal1);
-  globalData_005bdd90 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,ComputerMap_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),1,ComputerMap_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),2,ComputerMap_Delete);
-  uVal1 = Screen_GetDrawEvent(MenuWindow_Draw);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),uVal1);
-  globalData_0053f760 = QTask_UnableToAllocateEven(0);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_ComputerMap_0053f778,0xac,rootType);
+  globalData_005bdd90 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,ComputerMap_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),1,ComputerMap_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),2,ComputerMap_Delete);
+  rootType = Screen_GetDrawEvent(MenuWindow_Draw);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),rootType);
+  globalData_0053f760 = TaskEvent_Alloc(0);
   Script_RegisterInt16(string_Computer_nZoomLevel_0053f764,&globalData_005bdda0);
-  return;
+  return 0;
 }

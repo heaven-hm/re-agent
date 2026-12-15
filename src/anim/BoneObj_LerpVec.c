@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_LerpVec
  * Module    : anim
- * Signature : uint32_t BoneObj_LerpVec(float *arg1, float *arg2, float *arg3, double arg4)
+ * Signature : uint32_t BoneObj_LerpVec(float * out, float * valueA, float * valueB, double timeValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_LerpVec(float *arg1, float *arg2, float *arg3, double arg4)
+uint32_t BoneObj_LerpVec(float * out, float * valueA, float * valueB, double timeValue)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
 
-  fVal1 = arg2[1];
-  fVal2 = arg3[1];
-  fVal3 = arg2[2];
-  fVal4 = arg3[2];
-  *arg1 = (*arg2 - *arg3) * arg4 + *arg3;
-  arg1[1] = (fVal1 - fVal2) * arg4 + arg3[1];
-  arg1[2] = (fVal3 - fVal4) * arg4 + arg3[2];
-  return;
+  floatValue1 = valueA[1];
+  floatValue2 = valueB[1];
+  floatValue3 = valueA[2];
+  floatValue4 = valueB[2];
+  *out = (*valueA - *valueB) * timeValue + *valueB;
+  out[1] = (floatValue1 - floatValue2) * timeValue + valueB[1];
+  out[2] = (floatValue3 - floatValue4) * timeValue + valueB[2];
+  return 0;
 }

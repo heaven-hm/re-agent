@@ -3,7 +3,7 @@
  *
  * Name      : Human_NearClipHandler
  * Module    : human
- * Signature : uint32_t Human_NearClipHandler(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Human_NearClipHandler(int32_t human, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "human.h"
 
-uint32_t Human_NearClipHandler(int32_t arg1, uint32_t arg2)
+uint32_t Human_NearClipHandler(int32_t human, uint32_t arg)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t stackArr_48 [2];
-  uint8_t stackArr_40 [24];
-  uint8_t stackArr_28 [40];
+  int32_t get;
+  int32_t currentCamera;
+  uint32_t nearClipEvent;
+  uint32_t type;
+  uint32_t stackBytes_48 [2];
+  uint8_t stackBytes_40 [24];
+  uint8_t stackBytes_28 [40];
 
-  iVal1 = Game_Get();
-  iVal1 = *(int32_t *)(iVal1 + 0x5c);
-  iVal2 = Viewport_GetCurrentCamera();
-  if (((*(int32_t *)(iVal2 + 0x54) != iVal1) || (**(int32_t **)(iVal1 + 0x68) != arg1)) ||
-     (*(int32_t *)(iVal1 + 0xe8) != 1)) {
-    Human_WakeIfVisible(arg1);
-    uVal3 = QCube_GetNearClipEvent();
-    uVal4 = BoneDynCubeObj_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
-    iVal1 = WeaponSlots_Get(arg1 + 0x4c4,0);
-    if (iVal1 != 0) {
-      stackArr_48[0] = 0;
-      uVal3 = Gun_GetEvent2();
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-                (arg1,stackArr_48);
-      Weapon_Move(iVal1,stackArr_40,stackArr_28);
-      uVal3 = QCube_GetNearClipEvent();
-      uVal4 = RigidDynCubeObj_GetType();
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(iVal1,arg2);
+  get = Game_Get();
+  get = *(int32_t *)(get + 0x5c);
+  currentCamera = Viewport_GetCurrentCamera();
+  if (((*(int32_t *)(currentCamera + 0x54) != get) || (**(int32_t **)(get + 0x68) != human)) ||
+     (*(int32_t *)(get + 0xe8) != 1)) {
+    Human_WakeIfVisible(human);
+    nearClipEvent = QCube_GetNearClipEvent();
+    type = BoneDynCubeObj_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(nearClipEvent & 0xff) * 0x180 + (type & 0xffff)])(human,arg);
+    get = WeaponSlots_Get(human + 0x4c4,0);
+    if (get != 0) {
+      stackBytes_48[0] = 0;
+      nearClipEvent = Gun_GetEvent2();
+      (*(CodePointer *)(&globalData_00a96ae0)[(nearClipEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(human + 0x1c)])
+                (human,stackBytes_48);
+      Weapon_Move(get,stackBytes_40,stackBytes_28);
+      nearClipEvent = QCube_GetNearClipEvent();
+      type = RigidDynCubeObj_GetType();
+      (*(CodePointer *)(&globalData_00a96ae0)[(nearClipEvent & 0xff) * 0x180 + (type & 0xffff)])(get,arg);
     }
   }
-  return;
+  return 0;
 }

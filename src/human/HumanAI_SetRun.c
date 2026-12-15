@@ -3,9 +3,9 @@
  *
  * Name      : HumanAI_SetRun
  * Module    : human
- * Signature : uint32_t HumanAI_SetRun(int32_t arg1)
+ * Signature : uint32_t HumanAI_SetRun(int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 0.2, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,38 +15,38 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_SetRun(int32_t arg1)
+uint32_t HumanAI_SetRun(int32_t aiState)
 {
-  int32_t iVal1;
-  char cVal2;
-  int16_t sVal3;
+  int32_t intValue1;
+  char charValue2;
+  int16_t type;
 
-  iVal1 = *(int32_t *)(arg1 + 0x14);
-  sVal3 = Soldier_GetType();
-  if (*(int16_t *)(iVal1 + 0x1c) == sVal3) {
-    cVal2 = *(char *)(iVal1 + 0xd00);
+  intValue1 = *(int32_t *)(aiState + 0x14);
+  type = Soldier_GetType();
+  if (*(int16_t *)(intValue1 + 0x1c) == type) {
+    charValue2 = *(char *)(intValue1 + 0xd00);
   }
   else {
-    sVal3 = SoldierPistol_GetType();
-    if (*(int16_t *)(iVal1 + 0x1c) == sVal3) {
-      cVal2 = *(char *)(iVal1 + 0xd00);
+    type = SoldierPistol_GetType();
+    if (*(int16_t *)(intValue1 + 0x1c) == type) {
+      charValue2 = *(char *)(intValue1 + 0xd00);
     }
     else {
-      sVal3 = SoldierFemale_GetType();
-      if (*(int16_t *)(iVal1 + 0x1c) == sVal3) {
-        cVal2 = *(char *)(iVal1 + 0xd00);
+      type = SoldierFemale_GetType();
+      if (*(int16_t *)(intValue1 + 0x1c) == type) {
+        charValue2 = *(char *)(intValue1 + 0xd00);
       }
       else {
-        sVal3 = SoldierRPG_GetType();
-        if (*(int16_t *)(iVal1 + 0x1c) == sVal3) {
-          cVal2 = *(char *)(iVal1 + 0xd00);
+        type = SoldierRPG_GetType();
+        if (*(int16_t *)(intValue1 + 0x1c) == type) {
+          charValue2 = *(char *)(intValue1 + 0xd00);
         }
         else {
-          cVal2 = (char)arg1;
+          charValue2 = (char)aiState;
         }
       }
     }
   }
-  HumanAI_SetChannel(arg1,0,(float)(int32_t)cVal2);
-  return;
+  HumanAI_SetChannel(aiState,0,(float)(int32_t)charValue2);
+  return 0;
 }

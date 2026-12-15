@@ -41,5 +41,5 @@ uint32_t Game_Close(void)
   QTaskList_Free(globalData_0057baa8);
   QTaskList_Free(globalData_0057baac);
   QTaskList_Free(globalData_0057bab0);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use34Update
  * Module    : human
- * Signature : uint32_t HumanPlayer_Use34Update(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_Use34Update(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Use34Update(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_Use34Update(int32_t stateMachine, int32_t human)
 {
-  uint32_t uVal1;
+  uint32_t climbObject;
 
-  uVal1 = Human_GetClimbObject(arg2);
-  if ((*(uint8_t *)(arg1 + 8) & 1) != 0) {
-    Human_EnableCollision(arg2);
-    Human_ClearExactMotion(arg2);
-    HumanView_UnlockPitch(*(uint32_t *)(arg2 + 0x4ec));
-    Human_UnfreezeView(arg2);
-    Human_EndUse(arg2);
-    Human_SetClimbObject(arg2,0);
-    HumanViewCam(arg2,1);
-    Human_SnapToGround(arg2);
-    uVal1 = Car_GetMountedGun(uVal1);
-    Human_SetAttached(arg2,uVal1);
-    HumanPlayer_StartAction(arg2,6);
+  climbObject = Human_GetClimbObject(human);
+  if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {
+    Human_EnableCollision(human);
+    Human_ClearExactMotion(human);
+    HumanView_UnlockPitch(*(uint32_t *)(human + 0x4ec));
+    Human_UnfreezeView(human);
+    Human_EndUse(human);
+    Human_SetClimbObject(human,0);
+    HumanViewCam(human,1);
+    Human_SnapToGround(human);
+    climbObject = Car_GetMountedGun(climbObject);
+    Human_SetAttached(human,climbObject);
+    HumanPlayer_StartAction(human,6);
   }
-  return;
+  return 0;
 }

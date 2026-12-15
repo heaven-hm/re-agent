@@ -24,5 +24,5 @@ uint32_t QvmAsm_Init(void)
   _globalData_00a43ec4 = 0;
   globalData_00a43ec8 = 0;
   QvmAsm_RegisterOps();
-  return;
+  return 0;
 }

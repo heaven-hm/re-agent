@@ -17,12 +17,12 @@
 
 uint32_t Unresolved_004A5DAA(void)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  uVal1 = 0;
+  uintValue1 = 0;
   if ((*(CodePointer **)((int32_t)ExceptionList + 4) == MathSys_Invoke7) &&
      (*(int32_t *)((int32_t)ExceptionList + 8) == *(int32_t *)(*(int32_t *)((int32_t)ExceptionList + 0xc) + 0xc))) {
-    uVal1 = 1;
+    uintValue1 = 1;
   }
-  return uVal1;
+  return uintValue1;
 }

@@ -18,5 +18,5 @@
 uint32_t Unresolved_004A5AE6(int32_t _Code)
 {
   Unresolved_004A5AF7(_Code,1,0);
-  return;
+  return 0;
 }

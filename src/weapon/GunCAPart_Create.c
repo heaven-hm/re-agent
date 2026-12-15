@@ -3,7 +3,7 @@
  *
  * Name      : GunCAPart_Create
  * Module    : weapon
- * Signature : uint32_t GunCAPart_Create(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t GunCAPart_Create(int32_t object, uint32_t * valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "weapon.h"
 
-uint32_t GunCAPart_Create(int32_t arg1, uint32_t *arg2)
+uint32_t GunCAPart_Create(int32_t object, uint32_t * valueA)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
+  uint32_t uintValue1;
+  int32_t find;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
 
-  iVal2 = VirModel_Find(*arg2);
-  if (iVal2 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
+  find = VirModel_Find(*valueA);
+  if (find == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*valueA);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  uPtr4 = arg2 + 8;
-  uPtr5 = (uint32_t *)(arg1 + 0xf0);
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  uintPtr4 = valueA + 8;
+  uintPtr5 = ((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0))));
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  uPtr4 = arg2 + 0x18;
-  uPtr5 = (uint32_t *)(arg1 + 0x108);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  uintPtr4 = valueA + 0x18;
+  uintPtr5 = ((uint32_t *)igi_ptr((uintptr_t)((object + 0x108))));
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  RigidDynCubeObj_Init(arg2[1],arg1,iVal2);
-  *(uint32_t *)(arg1 + 0xec) = 0;
-  uPtr4 = arg2 + 0xe;
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  RigidDynCubeObj_Init(valueA[1],object,find);
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0xec)))) = 0;
+  uintPtr4 = valueA + 0xe;
+  uintPtr5 = ((uint32_t *)igi_ptr((uintptr_t)((object + 0x70))));
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  uVal1 = arg2[0x22];
-  *(uint32_t *)(arg1 + 0x130) = uVal1;
-  RigidDynCubeObj_CreateMagicObjs(arg1,arg1,uVal1);
-  return;
+  uintValue1 = valueA[0x22];
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x130)))) = uintValue1;
+  RigidDynCubeObj_CreateMagicObjs(object,object,uintValue1);
+  return 0;
 }

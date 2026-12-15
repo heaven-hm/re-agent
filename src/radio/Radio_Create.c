@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Create
  * Module    : radio
- * Signature : uint32_t Radio_Create(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Radio_Create(int32_t result, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "radio.h"
 
-uint32_t Radio_Create(int32_t arg1, uint32_t arg2)
+uint32_t Radio_Create(int32_t result, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint8_t * uPtr2;
-  int32_t iVal3;
+  uint32_t type;
+  uint8_t * uintPtr2;
+  int32_t intValue3;
 
-  uVal1 = ExplodeObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
-  *(uint32_t *)(arg1 + 0x238) = 0;
-  *(uint32_t *)(arg1 + 0x23c) = 0;
-  *(uint8_t *)(arg1 + 0x240) = 0;
-  *(uint8_t *)(arg1 + 0x241) = 0;
-  VarString_Init(arg1 + 0x244);
-  uPtr2 = (uint8_t *)(arg1 + 0x294);
-  iVal3 = 4;
+  type = ExplodeObject_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(result,arg);
+  *(uint32_t *)(result + 0x238) = 0;
+  *(uint32_t *)(result + 0x23c) = 0;
+  *(uint8_t *)(result + 0x240) = 0;
+  *(uint8_t *)(result + 0x241) = 0;
+  VarString_Init(result + 0x244);
+  uintPtr2 = (uint8_t *)(result + 0x294);
+  intValue3 = 4;
   do {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 0x10;
-    iVal3 = iVal3 + -1;
-  } while (iVal3 != 0);
-  *(uint8_t *)(arg1 + 0x2d4) = 0;
-  return;
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 0x10;
+    intValue3 = intValue3 + -1;
+  } while (intValue3 != 0);
+  *(uint8_t *)(result + 0x2d4) = 0;
+  return 0;
 }

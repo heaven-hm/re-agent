@@ -18,5 +18,5 @@
 uint32_t HumanAttach_Close(void)
 {
   TaskType_Free(globalData_005bdc48);
-  return;
+  return 0;
 }

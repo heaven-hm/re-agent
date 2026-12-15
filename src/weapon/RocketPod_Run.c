@@ -3,7 +3,7 @@
  *
  * Name      : RocketPod_Run
  * Module    : weapon
- * Signature : uint32_t RocketPod_Run(int32_t arg1)
+ * Signature : uint32_t RocketPod_Run(int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,155 +15,155 @@
  */
 #include "weapon.h"
 
-uint32_t RocketPod_Run(int32_t arg1)
+uint32_t RocketPod_Run(int32_t param)
 {
-  float fVal1;
-  float fVal2;
-  int32_t iVal3;
-  double dVal4;
-  double dVal5;
-  double dVal6;
-  uint32_t * uPtr7;
-  char cVal8;
-  double * dPtr9;
-  int32_t iVal10;
-  uint32_t uVal11;
-  uint32_t * uPtr12;
-  uint32_t * uPtr13;
+  float floatValue1;
+  float floatValue2;
+  int32_t intValue3;
+  double doubleValue4;
+  double doubleValue5;
+  double doubleValue6;
+  uint32_t * uintPtr7;
+  char charValue8;
+  double * position;
+  int32_t position2;
+  uint32_t world;
+  uint32_t * uintPtr12;
+  uint32_t * uintPtr13;
   int32_t * ptrVal14;
-  long double fVal15;
-  int32_t stackI_b8;
-  float local_b4;
-  uint32_t * stackUPtr_b0;
-  uint32_t stackU_ac;
-  char * stackCPtr_a8;
-  uint8_t * stackUPtr_a4;
-  double local_64;
-  double local_5c;
-  double local_54;
-  double local_4c;
-  double local_44;
-  double local_3c;
-  uint32_t local_34;
-  int32_t local_30;
-  int32_t local_2c;
-  uint32_t local_28;
-  uint8_t local_24 [4];
-  uint32_t local_20 [7];
+  long double floatValue15;
+  int32_t position3;
+  float event0;
+  uint32_t * stackUintPtr_b0;
+  uint32_t stackUint_ac;
+  char * random;
+  uint8_t * stackUintPtr_a4;
+  double localVar_64;
+  double localVar_5c;
+  double localVar_54;
+  double localVar_4c;
+  double localVar_44;
+  double localVar_3c;
+  uint32_t localVar_34;
+  int32_t localVar_30;
+  int32_t localVar_2c;
+  uint32_t localVar_28;
+  uint8_t localVar_24 [4];
+  uint32_t localVar_20 [7];
 
-  iVal3 = *(int32_t *)(arg1 + 0x130);
-  if (*(int32_t *)(arg1 + 0x13c) < 0) {
-    uPtr13 = *(uint32_t **)(iVal3 + 0x8d8);
-    for (uPtr7 = (uint32_t *)*uPtr13; uPtr7 != (uint32_t *)0x0;
-        uPtr7 = (uint32_t *)*uPtr7) {
-      if ((*(char *)((int32_t)uPtr13 + 0x29) != '\0') &&
-         (stackUPtr_a4 = *(uint8_t **)uPtr13[2], stackUPtr_a4 != (uint8_t *)0x0)) {
-        stackCPtr_a8 = (char *)0x427ad6;
-        dPtr9 = (double *)DynCubeObj_GetPosition();
-        dVal4 = *dPtr9 - *(double *)(arg1 + 0x20);
-        stackCPtr_a8 = *(char **)uPtr13[2];
-        stackU_ac = 0x427aea;
-        iVal10 = DynCubeObj_GetPosition();
-        dVal5 = *(double *)(iVal10 + 8) - *(double *)(arg1 + 0x28);
-        stackU_ac = *(uint32_t *)uPtr13[2];
-        stackUPtr_b0 = (uint32_t *)0x427aff;
-        iVal10 = DynCubeObj_GetPosition();
-        dVal6 = *(double *)(iVal10 + 0x10) - *(double *)(arg1 + 0x30);
-        local_4c = (double)*(float *)(arg1 + 0x70) * dVal4 +
-                   (double)*(float *)(arg1 + 0x88) * dVal6 +
-                   (double)*(float *)(arg1 + 0x7c) * dVal5;
-        local_44 = (double)*(float *)(arg1 + 0x74) * dVal4 +
-                   (double)*(float *)(arg1 + 0x8c) * dVal6 +
-                   (double)*(float *)(arg1 + 0x80) * dVal5;
-        local_3c = (double)*(float *)(arg1 + 0x78) * dVal4 +
-                   (double)*(float *)(arg1 + 0x90) * dVal6 +
-                   (double)*(float *)(arg1 + 0x84) * dVal5;
-        if (0.0 <= local_44) {
-          dPtr9 = &local_4c;
-          ptrVal14 = &stackI_b8;
-          for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-            *ptrVal14 = *(uint32_t *)dPtr9;
-            dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+  intValue3 = *(int32_t *)(param + 0x130);
+  if (*(int32_t *)(param + 0x13c) < 0) {
+    uintPtr13 = *(uint32_t **)(intValue3 + 0x8d8);
+    for (uintPtr7 = (uint32_t *)*uintPtr13; uintPtr7 != (uint32_t *)0x0;
+        uintPtr7 = (uint32_t *)*uintPtr7) {
+      if ((*(char *)((int32_t)uintPtr13 + 0x29) != '\0') &&
+         (stackUintPtr_a4 = *(uint8_t **)uintPtr13[2], stackUintPtr_a4 != (uint8_t *)0x0)) {
+        random = (char *)0x427ad6;
+        position = (double *)DynCubeObj_GetPosition();
+        doubleValue4 = *position - *(double *)(param + 0x20);
+        random = *(char **)uintPtr13[2];
+        stackUint_ac = 0x427aea;
+        position2 = DynCubeObj_GetPosition();
+        doubleValue5 = *(double *)(position2 + 8) - *(double *)(param + 0x28);
+        stackUint_ac = *(uint32_t *)uintPtr13[2];
+        stackUintPtr_b0 = (uint32_t *)0x427aff;
+        position2 = DynCubeObj_GetPosition();
+        doubleValue6 = *(double *)(position2 + 0x10) - *(double *)(param + 0x30);
+        localVar_4c = (double)*(float *)(param + 0x70) * doubleValue4 +
+                   (double)*(float *)(param + 0x88) * doubleValue6 +
+                   (double)*(float *)(param + 0x7c) * doubleValue5;
+        localVar_44 = (double)*(float *)(param + 0x74) * doubleValue4 +
+                   (double)*(float *)(param + 0x8c) * doubleValue6 +
+                   (double)*(float *)(param + 0x80) * doubleValue5;
+        localVar_3c = (double)*(float *)(param + 0x78) * doubleValue4 +
+                   (double)*(float *)(param + 0x90) * doubleValue6 +
+                   (double)*(float *)(param + 0x84) * doubleValue5;
+        if (0.0 <= localVar_44) {
+          position = &localVar_4c;
+          ptrVal14 = &position3;
+          for (position2 = 6; position2 != 0; position2 = position2 + -1) {
+            *ptrVal14 = *(uint32_t *)position;
+            position = (double *)(uintptr_t)(int64_t)(((int32_t)position + 4));
             ptrVal14 = ptrVal14 + 1;
           }
-          fVal15 = (long double)Vec3d_YawAngle();
-          if ((long double)0.0 <= fVal15) {
-            dPtr9 = &local_4c;
-            ptrVal14 = &stackI_b8;
-            for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-              *ptrVal14 = *(uint32_t *)dPtr9;
-              dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+          floatValue15 = (long double)Vec3d_YawAngle();
+          if ((long double)0.0 <= floatValue15) {
+            position = &localVar_4c;
+            ptrVal14 = &position3;
+            for (position2 = 6; position2 != 0; position2 = position2 + -1) {
+              *ptrVal14 = *(uint32_t *)position;
+              position = (double *)(uintptr_t)(int64_t)(((int32_t)position + 4));
               ptrVal14 = ptrVal14 + 1;
             }
-            fVal15 = (long double)Vec3d_YawAngle();
+            floatValue15 = (long double)Vec3d_YawAngle();
           }
           else {
-            dPtr9 = &local_4c;
-            ptrVal14 = &stackI_b8;
-            for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-              *ptrVal14 = *(uint32_t *)dPtr9;
-              dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+            position = &localVar_4c;
+            ptrVal14 = &position3;
+            for (position2 = 6; position2 != 0; position2 = position2 + -1) {
+              *ptrVal14 = *(uint32_t *)position;
+              position = (double *)(uintptr_t)(int64_t)(((int32_t)position + 4));
               ptrVal14 = ptrVal14 + 1;
             }
-            fVal15 = (long double)Vec3d_YawAngle();
-            fVal15 = -fVal15;
+            floatValue15 = (long double)Vec3d_YawAngle();
+            floatValue15 = -floatValue15;
           }
-          if (fVal15 < (long double)1.3) {
-            stackUPtr_a4 = local_24;
-            local_30 = arg1;
-            local_2c = arg1;
-            stackCPtr_a8 = (char *)0xffffffff;
-            stackU_ac = 0xffffffff;
-            local_28 = *(uint32_t *)uPtr13[2];
-            stackUPtr_b0 = &local_34;
-            local_b4 = 6.105654e-39;
-            local_b4 = (float)AIDetection_GetEvent0();
-            stackI_b8 = *(int32_t *)uPtr13[2];
-            stackI_b8 = DynCubeObj_GetPosition();
-            uVal11 = Game_GetWorld((uint32_t *)(arg1 + 0x20));
-            cVal8 = Coll_LineOfSight(uVal11);
-            if (cVal8 != '\0') {
-              fVal1 = *(float *)(arg1 + 0x74);
-              fVal2 = *(float *)(arg1 + 0x80);
-              uPtr12 = (uint32_t *)(arg1 + 0x20);
-              dPtr9 = &local_64;
-              for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-                *(uint32_t *)dPtr9 = *uPtr12;
-                uPtr12 = uPtr12 + 1;
-                dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+          if (floatValue15 < (long double)1.3) {
+            stackUintPtr_a4 = localVar_24;
+            localVar_30 = param;
+            localVar_2c = param;
+            random = (char *)0xffffffff;
+            stackUint_ac = 0xffffffff;
+            localVar_28 = *(uint32_t *)uintPtr13[2];
+            stackUintPtr_b0 = &localVar_34;
+            event0 = 6.105654e-39;
+            event0 = (float)AIDetection_GetEvent0();
+            position3 = *(int32_t *)uintPtr13[2];
+            position3 = DynCubeObj_GetPosition();
+            world = Game_GetWorld((uint32_t *)(param + 0x20));
+            charValue8 = Coll_LineOfSight(world);
+            if (charValue8 != '\0') {
+              floatValue1 = *(float *)(param + 0x74);
+              floatValue2 = *(float *)(param + 0x80);
+              uintPtr12 = (uint32_t *)(param + 0x20);
+              position = &localVar_64;
+              for (position2 = 6; position2 != 0; position2 = position2 + -1) {
+                *(uint32_t *)position = *uintPtr12;
+                uintPtr12 = uintPtr12 + 1;
+                position = (double *)(uintptr_t)(int64_t)(((int32_t)position + 4));
               }
-              local_64 = (double)(fVal1 * 2048.0 + (float)local_64);
-              stackUPtr_a4 = (uint8_t *)0x0;
-              stackCPtr_a8 = string_700_10_1_0053bb60;
-              stackU_ac = 0;
-              local_5c = (double)(fVal2 * 2048.0 + (float)local_5c);
-              local_54 = (double)(*(float *)(arg1 + 0x8c) * 2048.0 + (float)local_54);
-              stackI_b8 = arg1 + 0x70;
-              fVal1 = *(float *)(iVal3 + 0xf8);
-              uPtr13 = (uint32_t *)(*(int32_t *)uPtr13[2] + 0x20);
-              uPtr12 = local_20;
-              for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
-                *uPtr12 = *uPtr13;
-                uPtr13 = uPtr13 + 1;
-                uPtr12 = uPtr12 + 1;
+              localVar_64 = (double)(floatValue1 * 2048.0 + (float)localVar_64);
+              stackUintPtr_a4 = (uint8_t *)0x0;
+              random = string_700_10_1_0053bb60;
+              stackUint_ac = 0;
+              localVar_5c = (double)(floatValue2 * 2048.0 + (float)localVar_5c);
+              localVar_54 = (double)(*(float *)(param + 0x8c) * 2048.0 + (float)localVar_54);
+              position3 = param + 0x70;
+              floatValue1 = *(float *)(intValue3 + 0xf8);
+              uintPtr13 = (uint32_t *)(*(int32_t *)uintPtr13[2] + 0x20);
+              uintPtr12 = localVar_20;
+              for (position2 = 6; position2 != 0; position2 = position2 + -1) {
+                *uintPtr12 = *uintPtr13;
+                uintPtr13 = uintPtr13 + 1;
+                uintPtr12 = uintPtr12 + 1;
               }
-              local_b4 = fVal1 * 0.0073242188 + 5.0;
-              stackUPtr_b0 = local_20;
-              uVal11 = Level_GetDynamic(arg1,arg1,&local_64);
-              Missile_New(uVal11);
-              stackUPtr_a4 = (uint8_t *)**(uint32_t **)(arg1 + 0x138);
-              stackCPtr_a8 = (char *)0x427cfe;
-              stackCPtr_a8 = (char *)Game_GetRandom();
-              stackU_ac = 0x427d04;
-              iVal10 = Random_Int();
-              *(int32_t *)(arg1 + 0x13c) = iVal10 + **(int32_t **)(arg1 + 0x138);
+              event0 = floatValue1 * 0.0073242188 + 5.0;
+              stackUintPtr_b0 = localVar_20;
+              world = Level_GetDynamic(param,param,&localVar_64);
+              Missile_New(world);
+              stackUintPtr_a4 = (uint8_t *)**(uint32_t **)(param + 0x138);
+              random = (char *)0x427cfe;
+              random = (char *)Game_GetRandom();
+              stackUint_ac = 0x427d04;
+              position2 = Random_Int();
+              *(int32_t *)(param + 0x13c) = position2 + **(int32_t **)(param + 0x138);
             }
           }
         }
       }
-      uPtr13 = uPtr7;
+      uintPtr13 = uintPtr7;
     }
   }
-  *(int32_t *)(arg1 + 0x13c) = *(int32_t *)(arg1 + 0x13c) + -1;
-  return;
+  *(int32_t *)(param + 0x13c) = *(int32_t *)(param + 0x13c) + -1;
+  return 0;
 }

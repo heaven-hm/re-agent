@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_FindCell
  * Module    : fx
- * Signature : double * RainObj_FindCell(int32_t arg1, double *arg2)
+ * Signature : double * RainObj_FindCell(int32_t result, double * param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "fx.h"
 
-double * RainObj_FindCell(int32_t arg1, double *arg2)
+double * RainObj_FindCell(int32_t result, double * param)
 {
-  float fVal1;
-  double * dPtr2;
-  int32_t iVal3;
-  double * dPtr4;
-  double * dPtr5;
-  int32_t iVal6;
-  int32_t local_10;
+  float floatValue1;
+  double * doublePtr2;
+  int32_t intValue3;
+  double * doublePtr4;
+  double * doublePtr5;
+  int32_t intValue6;
+  int32_t localVar_10;
 
-  fVal1 = *(float *)(arg1 + 0x2c7c) * 0.5;
-  local_10 = 0;
-  dPtr4 = (double *)(arg1 + 0x68);
+  floatValue1 = *(float *)(result + 0x2c7c) * 0.5;
+  localVar_10 = 0;
+  doublePtr4 = (double *)(result + 0x68);
   do {
-    iVal6 = 0;
-    dPtr5 = dPtr4;
+    intValue6 = 0;
+    doublePtr5 = doublePtr4;
     do {
-      iVal3 = 0;
-      dPtr2 = dPtr5;
+      intValue3 = 0;
+      doublePtr2 = doublePtr5;
       do {
-        if (((ABS(*dPtr2 - *arg2) <= (double)fVal1) &&
-            (ABS((float)((long double)dPtr2[1] - (long double)arg2[1])) <= fVal1)) &&
-           (ABS((float)((long double)dPtr2[2] - (long double)arg2[2])) <= fVal1)) {
-          return dPtr2;
+        if (((ABS(*doublePtr2 - *param) <= (double)floatValue1) &&
+            (ABS((float)((long double)doublePtr2[1] - (long double)param[1])) <= floatValue1)) &&
+           (ABS((float)((long double)doublePtr2[2] - (long double)param[2])) <= floatValue1)) {
+          return doublePtr2;
         }
-        iVal3 = iVal3 + 1;
-        dPtr2 = dPtr2 + 4;
-      } while (iVal3 < 7);
-      iVal6 = iVal6 + 1;
-      dPtr5 = dPtr5 + 0x1c;
-    } while (iVal6 < 7);
-    dPtr4 = dPtr4 + 0xc4;
-    local_10 = local_10 + 1;
-    if (6 < local_10) {
+        intValue3 = intValue3 + 1;
+        doublePtr2 = doublePtr2 + 4;
+      } while (intValue3 < 7);
+      intValue6 = intValue6 + 1;
+      doublePtr5 = doublePtr5 + 0x1c;
+    } while (intValue6 < 7);
+    doublePtr4 = doublePtr4 + 0xc4;
+    localVar_10 = localVar_10 + 1;
+    if (6 < localVar_10) {
       return (double *)0x0;
     }
   } while( true );

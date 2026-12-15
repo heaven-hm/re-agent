@@ -21,5 +21,5 @@ uint32_t crt_asin87(void)
 
   Unresolved_004A9D28((double)inST0);
   crt_asin87_core();
-  return;
+  return 0;
 }

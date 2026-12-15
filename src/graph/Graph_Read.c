@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Read
  * Module    : graph
- * Signature : uint32_t Graph_Read(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Graph_Read(int32_t group, uint32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,99 +15,99 @@
  */
 #include "graph.h"
 
-uint32_t Graph_Read(int32_t arg1, uint32_t arg2)
+uint32_t Graph_Read(int32_t group, uint32_t text)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  int32_t local_25c;
-  int32_t local_258;
-  int32_t local_254;
-  uint32_t stackU_250;
-  int32_t stackI_24c;
-  uint32_t stackU_248;
-  uint32_t stackU_244;
-  uint32_t local_240 [2];
-  uint8_t stackArr_238 [24];
-  uint32_t stackU_220;
-  uint32_t stackArr_21c [4];
-  uint8_t stackArr_20c [260];
-  uint32_t stackU_108;
+  int32_t nodeSize;
+  uint32_t alloc;
+  uint32_t allocEvent;
+  int32_t intValue5;
+  int32_t localVar_25c;
+  int32_t localVar_258;
+  int32_t localVar_254;
+  uint32_t stackUint_250;
+  int32_t stackInt_24c;
+  uint32_t stackUint_248;
+  uint32_t stackUint_244;
+  uint32_t localVar_240 [2];
+  uint8_t stackBytes_238 [24];
+  uint32_t stackUint_220;
+  uint32_t stackBytes_21c [4];
+  uint8_t stackBytes_20c [260];
+  uint32_t material;
 
-  GraphStream_ReadInt(arg2,&local_258);
-  ptrVal1 = (int32_t *)(arg1 + 0x58);
-  GraphStream_ReadInt(arg2,ptrVal1);
-  GraphStream_ReadInt(arg2,&local_254);
-  if (*(int32_t *)(arg1 + 0x6c) != 0) {
-    Mem_Free(*(int32_t *)(arg1 + 0x6c));
-    *(uint32_t *)(arg1 + 0x6c) = 0;
+  GraphStream_ReadInt(text,&localVar_258);
+  ptrVal1 = (int32_t *)(group + 0x58);
+  GraphStream_ReadInt(text,ptrVal1);
+  GraphStream_ReadInt(text,&localVar_254);
+  if (*(int32_t *)(group + 0x6c) != 0) {
+    Mem_Free(*(int32_t *)(group + 0x6c));
+    *(uint32_t *)(group + 0x6c) = 0;
   }
-  iVal2 = Graph_GetNodeSize(arg1,4);
-  uVal3 = Mem_Alloc(iVal2 * *ptrVal1);
-  *(uint32_t *)(arg1 + 0x6c) = uVal3;
-  Graph_ClearNodes(arg1,*ptrVal1);
-  uVal4 = Graph_GetAllocEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
+  nodeSize = Graph_GetNodeSize(group,4);
+  alloc = Mem_Alloc(nodeSize * *ptrVal1);
+  *(uint32_t *)(group + 0x6c) = alloc;
+  Graph_ClearNodes(group,*ptrVal1);
+  allocEvent = Graph_GetAllocEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(allocEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-              (arg1,0);
+    (*(CodePointer *)(&globalData_00a96ae0)[(allocEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)])
+              (group,0);
   }
-  iVal2 = 0;
-  if (0 < local_258) {
+  nodeSize = 0;
+  if (0 < localVar_258) {
     do {
-      local_25c = -1;
-      GraphStream_ReadInt(arg2,local_240);
-      GraphStream_ReadVec3d(arg2,stackArr_238);
-      GraphStream_ReadFloat(arg2,&stackU_220);
-      GraphStream_ReadFloat(arg2,stackArr_21c);
-      iVal5 = GraphStream_PeekByte(arg2);
-      if (iVal5 == 6) {
-        GraphStream_ReadFloat(arg2,&stackU_250);
+      localVar_25c = -1;
+      GraphStream_ReadInt(text,localVar_240);
+      GraphStream_ReadVec3d(text,stackBytes_238);
+      GraphStream_ReadFloat(text,&stackUint_220);
+      GraphStream_ReadFloat(text,stackBytes_21c);
+      intValue5 = GraphStream_PeekByte(text);
+      if (intValue5 == 6) {
+        GraphStream_ReadFloat(text,&stackUint_250);
       }
-      iVal5 = GraphStream_PeekByte(arg2);
-      if (iVal5 == 5) {
-        GraphStream_ReadInt(arg2,&local_25c);
+      intValue5 = GraphStream_PeekByte(text);
+      if (intValue5 == 5) {
+        GraphStream_ReadInt(text,&localVar_25c);
       }
-      if (local_25c != -1) {
-        stackU_108 = Terrain_GetMaterial(globalData_00a44344,local_25c);
+      if (localVar_25c != -1) {
+        material = Terrain_GetMaterial(globalData_00a44344,localVar_25c);
       }
-      GraphStream_ReadString(arg2,stackArr_20c,0x100);
-      iVal5 = Graph_AddNode
-                        (arg1,local_240[0],stackArr_238,stackU_220,stackArr_21c[0],stackU_108,
-                         stackArr_20c,0);
-      if (iVal5 != 0) {
-        stackU_248 = arg2;
-        stackI_24c = iVal5;
-        uVal4 = Graph_GetNodeLoadEvent();
-        if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
+      GraphStream_ReadString(text,stackBytes_20c,0x100);
+      intValue5 = Graph_AddNode
+                        (group,localVar_240[0],stackBytes_238,stackUint_220,stackBytes_21c[0],material,
+                         stackBytes_20c,0);
+      if (intValue5 != 0) {
+        stackUint_248 = text;
+        stackInt_24c = intValue5;
+        allocEvent = Graph_GetNodeLoadEvent();
+        if ((CodePointer *)(&globalData_00a96ae0)[(allocEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)] !=
             (CodePointer *)0x0) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-                    (arg1,&stackI_24c);
+          (*(CodePointer *)(&globalData_00a96ae0)[(allocEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)])
+                    (group,&stackInt_24c);
         }
       }
-      iVal2 = iVal2 + 1;
-    } while (iVal2 < local_258);
+      nodeSize = nodeSize + 1;
+    } while (nodeSize < localVar_258);
   }
-  iVal2 = 0;
-  if (0 < local_254) {
+  nodeSize = 0;
+  if (0 < localVar_254) {
     do {
-      GraphStream_ReadInt(arg2,&stackU_250);
-      GraphStream_ReadInt(arg2,&stackI_24c);
-      GraphStream_ReadInt(arg2,&local_25c);
-      Graph_AddLink(arg1,stackU_250,stackI_24c,local_25c);
-      iVal2 = iVal2 + 1;
-    } while (iVal2 < local_254);
+      GraphStream_ReadInt(text,&stackUint_250);
+      GraphStream_ReadInt(text,&stackInt_24c);
+      GraphStream_ReadInt(text,&localVar_25c);
+      Graph_AddLink(group,stackUint_250,stackInt_24c,localVar_25c);
+      nodeSize = nodeSize + 1;
+    } while (nodeSize < localVar_254);
   }
-  *(int32_t *)(arg1 + 0x60) = local_254;
-  *(int32_t *)(arg1 + 0x5c) = local_258;
-  stackU_244 = arg2;
-  uVal4 = Graph_GetLoadEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
+  *(int32_t *)(group + 0x60) = localVar_254;
+  *(int32_t *)(group + 0x5c) = localVar_258;
+  stackUint_244 = text;
+  allocEvent = Graph_GetLoadEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(allocEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-              (arg1,&stackU_244);
+    (*(CodePointer *)(&globalData_00a96ae0)[(allocEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)])
+              (group,&stackUint_244);
   }
-  return;
+  return 0;
 }

@@ -21,5 +21,5 @@ uint32_t PlaceExplosiveTBA_Close(void)
 
   QTaskList_Free(globalData_0057be8c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c1dc) & 0xFFFFULL))));
-  return;
+  return 0;
 }

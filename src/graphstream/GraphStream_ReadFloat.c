@@ -3,9 +3,9 @@
  *
  * Name      : GraphStream_ReadFloat
  * Module    : graphstream
- * Signature : uint32_t GraphStream_ReadFloat(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t GraphStream_ReadFloat(int32_t text, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,13 +15,13 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_ReadFloat(int32_t arg1, uint32_t *arg2)
+uint32_t GraphStream_ReadFloat(int32_t text, uint32_t * out)
 {
-  uint8_t local_8;
-  uint32_t local_7;
+  uint8_t localVar_8;
+  uint32_t localVar_7;
 
-  File_Flush(*(uint32_t *)(arg1 + 4));
-  File_Read(*(uint32_t *)(arg1 + 4),&local_8,5);
-  *arg2 = local_7;
+  File_Flush(*(uint32_t *)(text + 4));
+  File_Read(*(uint32_t *)(text + 4),&localVar_8,5);
+  *out = localVar_7;
   return 1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Find
  * Module    : nodegrid
- * Signature : uint32_t * NodeGrid_Find(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t * NodeGrid_Find(int32_t graph, int32_t nodeId)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "nodegrid.h"
 
-uint32_t * NodeGrid_Find(int32_t arg1, int32_t arg2)
+uint32_t * NodeGrid_Find(int32_t graph, int32_t nodeId)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
-  uPtr3 = (uint32_t *)*globalData_0057d768;
-  uPtr2 = globalData_0057d768;
+  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_0057d768));
+  uintPtr2 = globalData_0057d768;
   while( true ) {
-    uPtr1 = uPtr3;
-    if (uPtr1 == (uint32_t *)0x0) {
+    uintPtr1 = uintPtr3;
+    if (uintPtr1 == (uint32_t *)0x0) {
       return (uint32_t *)0x0;
     }
-    if ((uPtr2[2] == arg1) && (uPtr2[3] == arg2)) break;
-    uPtr3 = (uint32_t *)*uPtr1;
-    uPtr2 = uPtr1;
+    if ((uintPtr2[2] == graph) && (uintPtr2[3] == nodeId)) break;
+    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
+    uintPtr2 = uintPtr1;
   }
-  return uPtr2;
+  return uintPtr2;
 }

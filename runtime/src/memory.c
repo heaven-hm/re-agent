@@ -26,12 +26,26 @@ void mem_init(void)
     memset(g_mem, 0, GUEST_HEAP_BASE);
 #else
     g_guest_mem_size = 0x40000000u;   /* 1 GiB, committed lazily by the OS */
-    void *p = mmap(NULL, 0x100000000ull, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
+    void *p = mmap(NULL, 0x200000000ull, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
     if (p == MAP_FAILED) {
         perror("mmap guest space");
         exit(1);
     }
-    g_mem = p;
+    uintptr_t raw = (uintptr_t)p;
+    uintptr_t aligned = (raw + 0xFFFFFFFFull) & ~0xFFFFFFFFull;
+    if (aligned > raw) {
+        munmap((void *)raw, (size_t)(aligned - raw));
+    }
+    uintptr_t suffix_start = aligned + 0x100000000ull;
+    uintptr_t raw_end = raw + 0x200000000ull;
+    if (raw_end > suffix_start) {
+        munmap((void *)suffix_start, (size_t)(raw_end - suffix_start));
+    }
+    g_mem = (uint8_t *)aligned;
+    if (((uintptr_t)g_mem & 0xFFFFFFFFull) != 0) {
+        fprintf(stderr, "guest memory is not 4 GiB aligned: %p\n", (void *)g_mem);
+        exit(1);
+    }
     /* Everything but the null guard is read/write. Addresses past the heap stay
      * PROT_NONE so wild pointers fault instead of silently corrupting. */
     if (mprotect(g_mem + GUEST_NULL_GUARD, g_guest_mem_size - GUEST_NULL_GUARD, PROT_READ | PROT_WRITE) != 0) {

@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Add
  * Module    : fx
- * Signature : uint32_t Particle2D_Add(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, int32_t arg9)
+ * Signature : uint32_t Particle2D_Add(int32_t task, uint32_t * position, uint32_t * velocity, uint32_t level, uint32_t spin, uint32_t angle, uint32_t scale, uint32_t delay, int32_t frames)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_Add(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, int32_t arg9)
+uint32_t Particle2D_Add(int32_t task, uint32_t * position, uint32_t * velocity, uint32_t level, uint32_t spin, uint32_t angle, uint32_t scale, uint32_t delay, int32_t frames)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
 
-  if (*(int32_t *)(arg1 + 0xf0) < *(int32_t *)(arg1 + 0xf8)) {
-    uPtr1 = *(uint32_t **)(*(int32_t *)(arg1 + 0x6c) + *(int32_t *)(arg1 + 0xf0) * 4);
-    uPtr4 = arg2;
-    uPtr5 = uPtr1;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr5 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      uPtr5 = uPtr5 + 1;
+  if (*(int32_t *)(task + 0xf0) < *(int32_t *)(task + 0xf8)) {
+    uintPtr1 = *(uint32_t **)(*(int32_t *)(task + 0x6c) + *(int32_t *)(task + 0xf0) * 4);
+    uintPtr4 = position;
+    uintPtr5 = uintPtr1;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr5 = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      uintPtr5 = uintPtr5 + 1;
     }
-    uPtr4 = uPtr1 + 0x10;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr4 = *arg2;
-      arg2 = arg2 + 1;
-      uPtr4 = uPtr4 + 1;
+    uintPtr4 = uintPtr1 + 0x10;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr4 = *position;
+      position = position + 1;
+      uintPtr4 = uintPtr4 + 1;
     }
-    uPtr1[6] = *arg3;
-    uPtr1[7] = arg3[1];
-    uPtr1[8] = arg3[2];
-    *(uint16_t *)(uPtr1 + 9) = (uint16_t)globalData_00a7a4dc;
-    uVal3 = (int32_t)(int16_t)((int16_t)globalData_00a7a4dc + 1) & 0x8000000f;
-    if ((int32_t)uVal3 < 0) {
-      uVal3 = (uVal3 - 1 | 0xfffffff0) + 1;
+    uintPtr1[6] = *velocity;
+    uintPtr1[7] = velocity[1];
+    uintPtr1[8] = velocity[2];
+    *(uint16_t *)(uintPtr1 + 9) = (uint16_t)globalData_00a7a4dc;
+    uintValue3 = (int32_t)(int16_t)((int16_t)globalData_00a7a4dc + 1) & 0x8000000f;
+    if ((int32_t)uintValue3 < 0) {
+      uintValue3 = (uintValue3 - 1 | 0xfffffff0) + 1;
     }
-    globalData_00a7a4dc = ((uint32_t)(((uint64_t)(igi_subpiece16((const void *)&(globalData_00a7a4dc), 2)) << 16) | ((uint64_t)((int16_t)uVal3) & 0xFFFFULL)));
-    *(uint16_t *)((int32_t)uPtr1 + 0x26) = arg8;
-    uPtr1[0xc] = arg4;
-    uPtr1[0xe] = arg6;
-    uPtr1[0xf] = arg7;
-    uPtr1[0xb] = arg5;
-    *(uint16_t *)(uPtr1 + 10) = 0;
-    *(uint16_t *)((int32_t)uPtr1 + 0x2a) = 0;
-    if (arg9 != 0) {
-      uPtr1[0xd] = 1.0 / (float)arg9;
-      *(int32_t *)(arg1 + 0xf0) = *(int32_t *)(arg1 + 0xf0) + 1;
-      return;
+    globalData_00a7a4dc = ((uint32_t)(((uint64_t)(igi_subpiece16((const void *)&(globalData_00a7a4dc), 2)) << 16) | ((uint64_t)((int16_t)uintValue3) & 0xFFFFULL)));
+    *(uint16_t *)((int32_t)uintPtr1 + 0x26) = delay;
+    uintPtr1[0xc] = level;
+    uintPtr1[0xe] = angle;
+    uintPtr1[0xf] = scale;
+    uintPtr1[0xb] = spin;
+    *(uint16_t *)(uintPtr1 + 10) = 0;
+    *(uint16_t *)((int32_t)uintPtr1 + 0x2a) = 0;
+    if (frames != 0) {
+      uintPtr1[0xd] = 1.0 / (float)frames;
+      *(int32_t *)(task + 0xf0) = *(int32_t *)(task + 0xf0) + 1;
+      return 0;
     }
-    uPtr1[0xd] = 0x3f800000;
-    *(int32_t *)(arg1 + 0xf0) = *(int32_t *)(arg1 + 0xf0) + 1;
+    uintPtr1[0xd] = 0x3f800000;
+    *(int32_t *)(task + 0xf0) = *(int32_t *)(task + 0xf0) + 1;
   }
-  return;
+  return 0;
 }

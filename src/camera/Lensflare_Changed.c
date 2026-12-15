@@ -3,7 +3,7 @@
  *
  * Name      : Lensflare_Changed
  * Module    : camera
- * Signature : uint32_t Lensflare_Changed(int32_t arg1)
+ * Signature : uint32_t Lensflare_Changed(int32_t length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "camera.h"
 
-uint32_t Lensflare_Changed(int32_t arg1)
+uint32_t Lensflare_Changed(int32_t length)
 {
-  int16_t sVal1;
-  int32_t iVal2;
+  int16_t type;
+  int32_t byId;
 
-  if (*(int32_t *)(arg1 + 0x84) == -1) {
-    iVal2 = *(int32_t *)(arg1 + 0x14);
-    if (iVal2 != 0) {
-      sVal1 = Dirlight_GetType();
-      if (*(int16_t *)(iVal2 + 0x1c) == sVal1) {
-        *(uint32_t *)(arg1 + 0x6c) = *(uint32_t *)(iVal2 + 0x24);
-        *(uint32_t *)(arg1 + 0x70) = *(uint32_t *)(iVal2 + 0x28);
-        *(uint32_t *)(arg1 + 0x74) = *(uint32_t *)(iVal2 + 0x2c);
-        *(uint32_t *)(arg1 + 0x78) = *(uint32_t *)(iVal2 + 0x30);
-        *(uint32_t *)(arg1 + 0x7c) = *(uint32_t *)(iVal2 + 0x34);
-        *(uint32_t *)(arg1 + 0x80) = *(uint32_t *)(iVal2 + 0x38);
+  if (*(int32_t *)(length + 0x84) == -1) {
+    byId = *(int32_t *)(length + 0x14);
+    if (byId != 0) {
+      type = Dirlight_GetType();
+      if (*(int16_t *)(byId + 0x1c) == type) {
+        *(uint32_t *)(length + 0x6c) = *(uint32_t *)(byId + 0x24);
+        *(uint32_t *)(length + 0x70) = *(uint32_t *)(byId + 0x28);
+        *(uint32_t *)(length + 0x74) = *(uint32_t *)(byId + 0x2c);
+        *(uint32_t *)(length + 0x78) = *(uint32_t *)(byId + 0x30);
+        *(uint32_t *)(length + 0x7c) = *(uint32_t *)(byId + 0x34);
+        *(uint32_t *)(length + 0x80) = *(uint32_t *)(byId + 0x38);
       }
     }
   }
   else {
-    iVal2 = Task_FindById(*(int32_t *)(arg1 + 0x84));
-    if (iVal2 != 0) {
-      sVal1 = Dirlight_GetType();
-      if (*(int16_t *)(iVal2 + 0x1c) == sVal1) {
-        *(uint32_t *)(arg1 + 0x6c) = *(uint32_t *)(iVal2 + 0x24);
-        *(uint32_t *)(arg1 + 0x70) = *(uint32_t *)(iVal2 + 0x28);
-        *(uint32_t *)(arg1 + 0x74) = *(uint32_t *)(iVal2 + 0x2c);
-        *(uint32_t *)(arg1 + 0x78) = *(uint32_t *)(iVal2 + 0x30);
-        *(uint32_t *)(arg1 + 0x7c) = *(uint32_t *)(iVal2 + 0x34);
-        *(uint32_t *)(arg1 + 0x80) = *(uint32_t *)(iVal2 + 0x38);
-        return;
+    byId = Task_FindById(*(int32_t *)(length + 0x84));
+    if (byId != 0) {
+      type = Dirlight_GetType();
+      if (*(int16_t *)(byId + 0x1c) == type) {
+        *(uint32_t *)(length + 0x6c) = *(uint32_t *)(byId + 0x24);
+        *(uint32_t *)(length + 0x70) = *(uint32_t *)(byId + 0x28);
+        *(uint32_t *)(length + 0x74) = *(uint32_t *)(byId + 0x2c);
+        *(uint32_t *)(length + 0x78) = *(uint32_t *)(byId + 0x30);
+        *(uint32_t *)(length + 0x7c) = *(uint32_t *)(byId + 0x34);
+        *(uint32_t *)(length + 0x80) = *(uint32_t *)(byId + 0x38);
+        return 0;
       }
     }
   }
-  return;
+  return 0;
 }

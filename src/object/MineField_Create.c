@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Create
  * Module    : object
- * Signature : uint32_t MineField_Create(int32_t arg1)
+ * Signature : uint32_t MineField_Create(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "object.h"
 
-uint32_t MineField_Create(int32_t arg1)
+uint32_t MineField_Create(int32_t matrix)
 {
-  *(uint32_t *)(arg1 + 0x88) = 0x40400000;
-  *(uint32_t *)(arg1 + 0x90) = 0x40400000;
-  *(uint32_t *)(arg1 + 0x8c) = 0x3fc00000;
-  *(uint32_t *)(arg1 + 0x94) = 0;
-  *(uint32_t *)(arg1 + 0x98) = 3;
-  *(uint32_t *)(arg1 + 0x9c) = 3;
-  *(uint8_t *)(arg1 + 0xa0) = 0;
-  *(uint32_t *)(arg1 + 0xc4) = 0x40a00000;
-  *(uint32_t *)(arg1 + 0xcc) = 0;
-  *(uint8_t *)(arg1 + 200) = 1;
-  *(uint32_t *)(arg1 + 0xc0) = 0;
-  VarString_Init(arg1 + 0x38);
-  return;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x88)))) = 0x40400000;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x90)))) = 0x40400000;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x8c)))) = 0x3fc00000;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x94)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x98)))) = 3;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x9c)))) = 3;
+  *((uint8_t *)igi_ptr((uintptr_t)((matrix + 0xa0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0xc4)))) = 0x40a00000;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0xcc)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((matrix + 200)))) = 1;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0xc0)))) = 0;
+  VarString_Init(matrix + 0x38);
+  return 0;
 }

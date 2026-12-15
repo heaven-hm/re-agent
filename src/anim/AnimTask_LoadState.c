@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_LoadState
  * Module    : anim
- * Signature : uint32_t AnimTask_LoadState(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t AnimTask_LoadState(int32_t task, uint32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_LoadState(int32_t arg1, uint32_t *arg2)
+uint32_t AnimTask_LoadState(int32_t task, uint32_t * message)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  uint32_t * stackUPtr_8;
-  uint32_t stackU_4;
+  int32_t byId;
+  uint32_t loadEvent;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  uint32_t * stackUintPtr_8;
+  uint32_t stackUint_4;
 
-  iVal1 = Task_FindById(*(uint32_t *)(arg1 + 0x2014c));
-  stackU_4 = arg2[1];
-  stackUPtr_8 = (uint32_t *)*arg2 + 0x3a;
-  uPtr4 = (uint32_t *)*arg2;
-  uPtr5 = (uint32_t *)(arg1 + 0x6c);
-  for (iVal3 = 0x3a; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  byId = Task_FindById(*(uint32_t *)(task + 0x2014c));
+  stackUint_4 = message[1];
+  stackUintPtr_8 = (uint32_t *)*message + 0x3a;
+  uintPtr4 = (uint32_t *)*message;
+  uintPtr5 = (uint32_t *)(task + 0x6c);
+  for (intValue3 = 0x3a; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  *(uint32_t *)(arg1 + 0x20154) = arg2[1];
-  if (iVal1 != 0) {
-    uVal2 = Vehicle_GetLoadEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
+  *(uint32_t *)(task + 0x20154) = message[1];
+  if (byId != 0) {
+    loadEvent = Vehicle_GetLoadEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(loadEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-                (iVal1,&stackUPtr_8);
+      (*(CodePointer *)(&globalData_00a96ae0)[(loadEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])
+                (byId,&stackUintPtr_8);
     }
   }
-  return;
+  return 0;
 }

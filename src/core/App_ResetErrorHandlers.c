@@ -19,5 +19,5 @@ uint32_t App_ResetErrorHandlers(void)
 {
   Error_ResetHandlers();
   App_SetErrorHandlers();
-  return;
+  return 0;
 }

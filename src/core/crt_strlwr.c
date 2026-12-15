@@ -3,9 +3,9 @@
  *
  * Name      : crt_strlwr
  * Module    : core
- * Signature : char * crt_strlwr(char *arg1)
+ * Signature : char * crt_strlwr(char * text)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,35 +15,35 @@
  */
 #include "core.h"
 
-char * crt_strlwr(char *arg1)
+char * crt_strlwr(char * text)
 {
-  char cVal1;
+  char charValue1;
   size_t _Size;
-  int32_t iVal2;
-  char * cPtr3;
-  void * local_8;
+  int32_t intValue2;
+  char * charPtr3;
+  void * localVar_8;
 
-  local_8 = (void *)0x0;
+  localVar_8 = (void *)0x0;
   if (globalData_009361e4 == 0) {
-    cVal1 = *arg1;
-    cPtr3 = arg1;
-    while (cVal1 != '\0') {
-      cVal1 = *cPtr3;
-      if (('@' < cVal1) && (cVal1 < '[')) {
-        *cPtr3 = cVal1 + ' ';
+    charValue1 = *text;
+    charPtr3 = text;
+    while (charValue1 != '\0') {
+      charValue1 = *charPtr3;
+      if (('@' < charValue1) && (charValue1 < '[')) {
+        *charPtr3 = charValue1 + ' ';
       }
-      cPtr3 = cPtr3 + 1;
-      cVal1 = *cPtr3;
+      charPtr3 = charPtr3 + 1;
+      charValue1 = *charPtr3;
     }
   }
   else {
-    _Size = Unresolved_004AD4D3(globalData_009361e4,0x100,arg1,0xffffffff,0,0,0,1);
-    if (((_Size != 0) && (local_8 = Unresolved_004AA670(_Size), local_8 != (void *)0x0)) &&
-       (iVal2 = Unresolved_004AD4D3(globalData_009361e4,0x100,arg1,0xffffffff,local_8,_Size,0,1),
-       iVal2 != 0)) {
-      Unresolved_004AA580(arg1,local_8);
+    _Size = Crt_LocaleMapString(globalData_009361e4,0x100,text,0xffffffff,0,0,0,1);
+    if (((_Size != 0) && (localVar_8 = Crt_MemoryAlloc(_Size), localVar_8 != (void *)0x0)) &&
+       (intValue2 = Crt_LocaleMapString(globalData_009361e4,0x100,text,0xffffffff,localVar_8,_Size,0,1),
+       intValue2 != 0)) {
+      Crt_StringCopy(text,localVar_8);
     }
-    crt_free(local_8);
+    crt_free(localVar_8);
   }
-  return arg1;
+  return text;
 }

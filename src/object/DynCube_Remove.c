@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Remove
  * Module    : object
- * Signature : uint32_t DynCube_Remove(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t DynCube_Remove(int32_t task, int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "object.h"
 
-uint32_t DynCube_Remove(int32_t arg1, int32_t arg2)
+uint32_t DynCube_Remove(int32_t task, int32_t object)
 {
-  int16_t * sPtr1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  int16_t * shortPtr1;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  int32_t intValue5;
 
-  iVal3 = arg2;
-  iVal2 = *(int32_t *)(arg2 + 0x50);
-  iVal5 = 0;
-  *(uint32_t *)(arg1 + 0xe8 + *(int32_t *)(iVal2 + 0x34) * 4) = 0;
-  DynCubeNode_Unlink(iVal2,arg2);
-  DynCube_Prune(arg1,iVal2);
-  iVal4 = 0;
-  arg2 = 0xfe;
+  intValue3 = object;
+  intValue2 = *((int32_t *)igi_ptr((uintptr_t)((object + 0x50))));
+  intValue5 = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0xe8 + *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x34)))) * 4)))) = 0;
+  DynCubeNode_Unlink(intValue2,object);
+  DynCube_Prune(task,intValue2);
+  intValue4 = 0;
+  object = 0xfe;
   do {
-    sPtr1 = (int16_t *)(arg1 + 0x118 + (iVal4 + *(int32_t *)(iVal2 + 0x34) * 0xfe) * 2);
-    *sPtr1 = *sPtr1 - (uint16_t)((&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(iVal3 + 0x1c) + iVal5] != 0);
-    iVal4 = iVal4 + 1;
-    iVal5 = iVal5 + 0x180;
-    arg2 = arg2 + -1;
-  } while (arg2 != 0);
-  *(uint32_t *)(iVal3 + 0x50) = 0;
-  return;
+    shortPtr1 = ((int16_t *)igi_ptr((uintptr_t)((task + 0x118 + (intValue4 + *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x34)))) * 0xfe) * 2))));
+    *shortPtr1 = *shortPtr1 - (uint16_t)((&globalData_00a96ae0)[(uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((intValue3 + 0x1c)))) + intValue5] != 0);
+    intValue4 = intValue4 + 1;
+    intValue5 = intValue5 + 0x180;
+    object = object + -1;
+  } while (object != 0);
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue3 + 0x50)))) = 0;
+  return 0;
 }

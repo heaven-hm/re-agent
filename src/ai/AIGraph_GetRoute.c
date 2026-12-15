@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_GetRoute
  * Module    : ai
- * Signature : int32_t AIGraph_GetRoute(int32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : int32_t AIGraph_GetRoute(int32_t group, int32_t from, int32_t targetOffset)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-int32_t AIGraph_GetRoute(int32_t arg1, int32_t arg2, int32_t arg3)
+int32_t AIGraph_GetRoute(int32_t group, int32_t from, int32_t targetOffset)
 {
-  return *(int32_t *)(arg1 + 0xb8) + (*(int32_t *)(arg1 + 0x58) * arg3 + arg2) * 8;
+  return *(int32_t *)(group + 0xb8) + (*(int32_t *)(group + 0x58) * targetOffset + from) * 8;
 }

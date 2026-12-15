@@ -18,9 +18,9 @@ uint32_t ModelViewBox_Changed();
 uint32_t ModelViewBox_Create();
 uint32_t ModelViewBox_Deactivate();
 uint32_t ModelViewBox_Delete();
+uint32_t ModelViewBox_Draw();
 uint32_t ModelViewBox_GetParams();
 uint32_t ModelViewBox_Init();
-uint32_t ModelViewBox_LoadParameters();
 uint32_t ModelViewBox_Shutdown();
 
 #ifdef __cplusplus

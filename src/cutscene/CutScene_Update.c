@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Update
  * Module    : cutscene
- * Signature : uint32_t CutScene_Update(int32_t arg1)
+ * Signature : uint32_t CutScene_Update(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,84 +15,84 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_Update(int32_t arg1)
+uint32_t CutScene_Update(int32_t count)
 {
-  bool bVal1;
-  float fVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  float * fPtr5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  int32_t local_348;
-  float local_344;
-  float local_340;
-  uint32_t local_33c;
-  int32_t * local_338;
-  int32_t * local_334;
-  int32_t * local_330;
-  int32_t * local_32c;
-  int64_t local_328;
-  uint8_t local_320 [4];
-  float local_31c [199];
+  bool byteValue1;
+  float floatValue2;
+  int32_t child;
+  uint32_t child2;
+  float * floatPtr5;
+  int32_t intValue6;
+  uint32_t uintValue7;
+  int32_t localVar_348;
+  float localVar_344;
+  float localVar_340;
+  uint32_t localVar_33c;
+  int32_t * key;
+  int32_t * key2;
+  int32_t * key3;
+  int32_t * key4;
+  int64_t localVar_328;
+  uint8_t localVar_320 [4];
+  float localVar_31c [199];
 
-  bVal1 = false;
-  local_348 = 0;
-  iVal6 = -1;
-  local_33c = local_33c & 0xffffff00;
-  local_344 = 0.0;
-  local_340 = (float)*(int32_t *)(arg1 + 100) / (float)_globalData_00a76c54;
+  byteValue1 = false;
+  localVar_348 = 0;
+  intValue6 = -1;
+  localVar_33c = localVar_33c & 0xffffff00;
+  localVar_344 = 0.0;
+  localVar_340 = (float)*(int32_t *)(count + 100) / (float)_globalData_00a76c54;
   EditCamera_GetType();
-  iVal3 = Task_FindChild();
-  if (iVal3 != 0) {
-    uVal7 = *(uint32_t *)(arg1 + 0x6c);
-    fPtr5 = &local_344;
+  child = Task_FindChild();
+  if (child != 0) {
+    uintValue7 = *(uint32_t *)(count + 0x6c);
+    floatPtr5 = &localVar_344;
     EditCamera_GetType();
-    uVal4 = Task_FindChild();
-    CutScene_CollectKeys(local_320,&local_348,uVal4,fPtr5,uVal7);
-    if (local_348 != 0) {
+    child2 = Task_FindChild();
+    CutScene_CollectKeys(localVar_320,&localVar_348,child2,floatPtr5,uintValue7);
+    if (localVar_348 != 0) {
       CutScene_UnwrapAngles();
-      iVal3 = 0;
-      if (0 < local_348) {
-        fPtr5 = local_31c;
+      child = 0;
+      if (0 < localVar_348) {
+        floatPtr5 = localVar_31c;
         do {
-          if (bVal1) break;
-          if (local_340 < *fPtr5) {
-            bVal1 = true;
+          if (byteValue1) break;
+          if (localVar_340 < *floatPtr5) {
+            byteValue1 = true;
           }
           else {
-            iVal6 = iVal3;
+            intValue6 = child;
           }
-          iVal3 = iVal3 + 1;
-          fPtr5 = fPtr5 + 2;
-        } while (iVal3 < local_348);
+          child = child + 1;
+          floatPtr5 = floatPtr5 + 2;
+        } while (child < localVar_348);
       }
-      if (local_344 < local_340) {
-        *(uint8_t *)(arg1 + 0x61) = 1;
-        fVal2 = (float)_globalData_00a76c54;
-        *(uint32_t *)(arg1 + 0x20c) = 0xffffffff;
-        local_328 = (int64_t)ROUND(fVal2 * local_344);
-        *(uint32_t *)(arg1 + 100) = (uint32_t)local_328;
+      if (localVar_344 < localVar_340) {
+        *(uint8_t *)(count + 0x61) = 1;
+        floatValue2 = (float)_globalData_00a76c54;
+        *(uint32_t *)(count + 0x20c) = 0xffffffff;
+        localVar_328 = (int64_t)ROUND(floatValue2 * localVar_344);
+        *(uint32_t *)(count + 100) = (uint32_t)localVar_328;
       }
-      if (*(int32_t *)(arg1 + 0x20c) != iVal6) {
-        *(int32_t *)(arg1 + 0x20c) = iVal6;
-        local_33c = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(local_33c), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+      if (*(int32_t *)(count + 0x20c) != intValue6) {
+        *(int32_t *)(count + 0x20c) = intValue6;
+        localVar_33c = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_33c), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
       }
-      local_338 = (int32_t *)CutScene_GetKey(local_320,local_348,iVal6 + -1);
-      local_334 = (int32_t *)CutScene_GetKey(local_320,local_348,iVal6);
-      local_330 = (int32_t *)CutScene_GetKey(local_320,local_348,iVal6 + 1);
-      local_32c = (int32_t *)CutScene_GetKey(local_320,local_348,iVal6 + 2);
-      if (*(char *)(*local_338 + 0x94) == '\0') {
-        local_338 = local_334;
+      key = (int32_t *)CutScene_GetKey(localVar_320,localVar_348,intValue6 + -1);
+      key2 = (int32_t *)CutScene_GetKey(localVar_320,localVar_348,intValue6);
+      key3 = (int32_t *)CutScene_GetKey(localVar_320,localVar_348,intValue6 + 1);
+      key4 = (int32_t *)CutScene_GetKey(localVar_320,localVar_348,intValue6 + 2);
+      if (*(char *)(*key + 0x94) == '\0') {
+        key = key2;
       }
-      if (*(char *)(*local_334 + 0x94) == '\0') {
-        local_330 = local_334;
+      if (*(char *)(*key2 + 0x94) == '\0') {
+        key3 = key2;
       }
-      if (*(char *)(*local_330 + 0x94) == '\0') {
-        local_32c = local_330;
+      if (*(char *)(*key3 + 0x94) == '\0') {
+        key4 = key3;
       }
-      CutScene_Interpolate(arg1,&local_338,(double)local_340,(double)local_344,local_33c);
+      CutScene_Interpolate(count,&key,(double)localVar_340,(double)localVar_344,localVar_33c);
     }
   }
-  return;
+  return 0;
 }

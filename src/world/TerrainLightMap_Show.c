@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Show
  * Module    : world
- * Signature : uint32_t TerrainLightMap_Show(int32_t arg1)
+ * Signature : uint32_t TerrainLightMap_Show(int32_t lightmap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "world.h"
 
-uint32_t TerrainLightMap_Show(int32_t arg1)
+uint32_t TerrainLightMap_Show(int32_t lightmap)
 {
-  char cVal1;
+  char running;
 
-  cVal1 = Level_IsRunning();
-  if (cVal1 == '\0') {
-    if (*(int32_t *)(arg1 + 0x108) != 0) {
-      *(uint32_t *)(arg1 + 0xe0) = 1;
-      *(uint32_t *)(&globalData_00b97b20 + globalData_00b97d24 * 4) = *(uint32_t *)(arg1 + 0xd8);
+  running = Level_IsRunning();
+  if (running == '\0') {
+    if (*(int32_t *)(lightmap + 0x108) != 0) {
+      *(uint32_t *)(lightmap + 0xe0) = 1;
+      *(uint32_t *)(&globalData_00b97b20 + globalData_00b97d24 * 4) = *(uint32_t *)(lightmap + 0xd8);
       globalData_00b97d24 = globalData_00b97d24 + 1;
-      return;
+      return 0;
     }
   }
-  else if (*(int32_t *)(arg1 + 0x108) != 0) {
-    *(uint32_t *)(arg1 + 0xe0) = 1;
-    *(uint32_t *)(&globalData_00b97b20 + globalData_00b97d24 * 4) = *(uint32_t *)(arg1 + 0xd8);
+  else if (*(int32_t *)(lightmap + 0x108) != 0) {
+    *(uint32_t *)(lightmap + 0xe0) = 1;
+    *(uint32_t *)(&globalData_00b97b20 + globalData_00b97d24 * 4) = *(uint32_t *)(lightmap + 0xd8);
     globalData_00b97d24 = globalData_00b97d24 + 1;
-    return;
+    return 0;
   }
-  *(uint32_t *)(arg1 + 0xe0) = 0;
-  return;
+  *(uint32_t *)(lightmap + 0xe0) = 0;
+  return 0;
 }

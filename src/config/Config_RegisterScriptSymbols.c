@@ -17,16 +17,16 @@
 
 uint32_t Config_RegisterScriptSymbols(void)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  char * cPtr5;
-  uint8_t * uPtr6;
-  uint32_t * uPtr7;
-  int32_t iVal8;
-  uint32_t * uPtr9;
-  uint32_t local_500 [320];
+  uint32_t renderMode;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  char * charPtr5;
+  uint8_t * uintPtr6;
+  uint32_t * uintPtr7;
+  int32_t intValue8;
+  uint32_t * uintPtr9;
+  uint32_t localVar_500 [320];
 
   Script_RegisterFunction("GOStart",GOStart,0,1);
   Script_RegisterFunction("GOPlayer",GOPlayer,0,1);
@@ -132,59 +132,59 @@ uint32_t Config_RegisterScriptSymbols(void)
   Script_RegisterFunction(string_Config_IsGermany_00537bc4,Config_IsGermany,0,0);
   Script_RegisterFunction(string_Config_ResetGraphicOptions_00537ba8,Config_ResetGraphicOptions,0,0);
   Script_RegisterFunction(string_DefineGameOptions_00537b94,0,0,1);
-  cPtr5 = string_MoveLeft_00536558;
+  charPtr5 = string_MoveLeft_00536558;
   do {
-    Script_RegisterConstant(cPtr5,*(uint32_t *)(cPtr5 + 0x20));
-    cPtr5 = cPtr5 + 0x24;
-  } while (cPtr5 < &globalData_00536924);
-  cPtr5 = string_INPUTPORT_DEVICE_KEYBOARD_00536928;
+    Script_RegisterConstant(charPtr5,*(uint32_t *)(charPtr5 + 0x20));
+    charPtr5 = charPtr5 + 0x24;
+  } while (charPtr5 < &globalData_00536924);
+  charPtr5 = string_INPUTPORT_DEVICE_KEYBOARD_00536928;
   do {
-    Script_RegisterConstant(cPtr5,*(uint32_t *)(cPtr5 + 0x20));
-    cPtr5 = cPtr5 + 0x24;
-  } while (cPtr5 < &globalData_00536994);
-  cPtr5 = string_KEY_ANGLE_00536998;
+    Script_RegisterConstant(charPtr5,*(uint32_t *)(charPtr5 + 0x20));
+    charPtr5 = charPtr5 + 0x24;
+  } while (charPtr5 < &globalData_00536994);
+  charPtr5 = string_KEY_ANGLE_00536998;
   do {
-    Script_RegisterConstant(cPtr5,*(uint32_t *)(cPtr5 + 0x20));
-    cPtr5 = cPtr5 + 0x24;
-  } while (cPtr5 < &globalData_00537b74);
-  iVal8 = 0;
-  cPtr5 = "ENGLISH";
+    Script_RegisterConstant(charPtr5,*(uint32_t *)(charPtr5 + 0x20));
+    charPtr5 = charPtr5 + 0x24;
+  } while (charPtr5 < &globalData_00537b74);
+  intValue8 = 0;
+  charPtr5 = "ENGLISH";
   do {
-    Script_RegisterConstant(cPtr5,iVal8);
-    cPtr5 = cPtr5 + 0x10;
-    iVal8 = iVal8 + 1;
-  } while ((int32_t)cPtr5 < 0x53337c);
-  iVal8 = 0;
-  uPtr6 = &globalData_0053337c;
+    Script_RegisterConstant(charPtr5,intValue8);
+    charPtr5 = charPtr5 + 0x10;
+    intValue8 = intValue8 + 1;
+  } while ((int32_t)charPtr5 < 0x53337c);
+  intValue8 = 0;
+  uintPtr6 = &globalData_0053337c;
   do {
-    Script_RegisterConstant(uPtr6,iVal8);
-    uPtr6 = uPtr6 + 0x10;
-    iVal8 = iVal8 + 1;
-  } while ((int32_t)uPtr6 < 0x5333ac);
-  uVal1 = Direct3D_GetRenderMode();
-  RenderMode_Push(uVal1);
-  iVal8 = Display_EnumModes(local_500,5);
-  globalData_00567c90 = iVal8;
-  if (0 < iVal8) {
-    uPtr3 = &globalData_00568098;
-    uPtr4 = local_500;
+    Script_RegisterConstant(uintPtr6,intValue8);
+    uintPtr6 = uintPtr6 + 0x10;
+    intValue8 = intValue8 + 1;
+  } while ((int32_t)uintPtr6 < 0x5333ac);
+  renderMode = Direct3D_GetRenderMode();
+  RenderMode_Push(renderMode);
+  intValue8 = Display_EnumModes(localVar_500,5);
+  globalData_00567c90 = intValue8;
+  if (0 < intValue8) {
+    uintPtr3 = &globalData_00568098;
+    uintPtr4 = localVar_500;
     do {
-      uPtr7 = uPtr4;
-      uPtr9 = uPtr3 + -0x100;
-      for (iVal2 = 0x40; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *uPtr9 = *uPtr7;
-        uPtr7 = uPtr7 + 1;
-        uPtr9 = uPtr9 + 1;
+      uintPtr7 = uintPtr4;
+      uintPtr9 = uintPtr3 + -0x100;
+      for (intValue2 = 0x40; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *uintPtr9 = *uintPtr7;
+        uintPtr7 = uintPtr7 + 1;
+        uintPtr9 = uintPtr9 + 1;
       }
-      *uPtr3 = 0;
-      uPtr3 = uPtr3 + 0x101;
-      iVal8 = iVal8 + -1;
-      uPtr4 = uPtr4 + 0x40;
-    } while (iVal8 != 0);
+      *uintPtr3 = 0;
+      uintPtr3 = uintPtr3 + 0x101;
+      intValue8 = intValue8 + -1;
+      uintPtr4 = uintPtr4 + 0x40;
+    } while (intValue8 != 0);
   }
-  uVal1 = Display_GetMode(8,Config_AddDisplayMode);
-  Display_FindModes(uVal1);
+  renderMode = Display_GetMode(8,Config_AddDisplayMode);
+  Display_FindModes(renderMode);
   RenderMode_Pop();
   globalData_00bc79c8 = 0;
-  return;
+  return 0;
 }

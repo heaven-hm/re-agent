@@ -15,12 +15,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#ifdef _WIN32
-
-#include <windows.h>
-
-#else
-
 /* ------------- scalar types -------------------------------------------- */
 
 typedef const char *LPCSTR;
@@ -342,8 +336,6 @@ typedef struct {
 } _EXCEPTION_POINTERS;
 typedef _EXCEPTION_POINTERS *PEXCEPTION_POINTERS;
 
-#endif /* !_WIN32 */
-
 /* Ghidra calls an unrecovered 10-byte value `unkbyte10`; on this target it is
  * an x87 extended-precision number. `int3`/`uint3` are three-byte integers,
  * carried in 32 bits. */
@@ -352,7 +344,7 @@ typedef uint32_t int3;
 typedef uint32_t uint3;
 typedef uint32_t unkint10;
 
-/* ------------------- x87 pseudo-intrinsics ------------------------------ */
+/* ------------------- x87 & compiler pseudo-intrinsics ------------------- */
 
 double fsin(double);
 double fcos(double);
@@ -361,9 +353,11 @@ double fpatan(double, double);
 double fscale(double, double);
 double f2xm1(double);
 double log2(double);
-float SQRT(float);
-float ABS(float);
-float ROUND(float);
+double SQRT(double);
+double ABS(double);
+double ROUND(double);
+uint32_t CARRY4(uint32_t, uint32_t);
+void *swi(int32_t);
 
 /* Ghidra prints `NAN(x)` for the x87 unordered comparison. */
 static inline int igi_nan_cmp(double value) { return value != value; }
@@ -376,5 +370,136 @@ extern void *ExceptionList;
 #ifndef INFINITY
 #define INFINITY (__builtin_inff())
 #endif
+
+/* ------------- portable host boundary prototypes ------------------------ */
+/* Pointer/handle-returning boundary calls */
+void *CreateFileA();
+void *CreateICA();
+void *CreateMutexA();
+void *CreateWindowExA();
+void *FindFirstFileA();
+void *GetCommandLineA();
+void *GetCurrentProcess();
+void *GetDC();
+void *GetEnvironmentStrings();
+void *GetEnvironmentStringsW();
+void *GetForegroundWindow();
+void *GetModuleHandleA();
+FARPROC GetProcAddress();
+void *GetStdHandle();
+void *HeapAlloc();
+void *HeapCreate();
+void *HeapReAlloc();
+void *ICLocate();
+void *LoadCursorA();
+void *LoadIconA();
+void *LoadLibraryA();
+void *VirtualAlloc();
+
+/* Integer/status/void boundary calls */
+uint32_t AVIFileExit();
+uint32_t AVIFileGetStream();
+uint32_t AVIFileInfoA();
+uint32_t AVIFileInit();
+uint32_t AVIFileOpenA();
+uint32_t AVIFileRelease();
+uint32_t AVIStreamInfoA();
+uint32_t AVIStreamRead();
+uint32_t AVIStreamReadFormat();
+uint32_t AVIStreamRelease();
+uint32_t AdjustWindowRect();
+uint32_t ClientToScreen();
+uint32_t CloseHandle();
+uint32_t CoCreateInstance();
+uint32_t CoInitialize();
+uint32_t CoUninitialize();
+uint32_t CompareFileTime();
+uint32_t DebugBreak();
+uint32_t DefWindowProcA();
+uint32_t DeleteDC();
+uint32_t DeleteFileA();
+uint32_t DirectDrawCreateEx();
+uint32_t DirectDrawEnumerateExA();
+uint32_t DirectInputCreateA();
+uint32_t DirectInputCreateEx();
+uint32_t DispatchMessageA();
+uint32_t ExitProcess();
+uint32_t FindClose();
+uint32_t FindNextFileA();
+uint32_t FlushFileBuffers();
+uint32_t FreeEnvironmentStringsA();
+uint32_t FreeEnvironmentStringsW();
+uint32_t FreeLibrary();
+uint32_t GetACP();
+uint32_t GetCPInfo();
+uint32_t GetClientRect();
+uint32_t GetDeviceCaps();
+uint32_t GetDriveTypeA();
+uint32_t GetEnvironmentVariableA();
+uint32_t GetFileTime();
+uint32_t GetFileType();
+uint32_t GetLastError();
+uint32_t GetLocalTime();
+uint32_t GetLocaleInfoA();
+uint32_t GetMessageA();
+uint32_t GetModuleFileNameA();
+uint32_t GetOEMCP();
+uint32_t GetStartupInfoA();
+uint32_t GetStringTypeA();
+uint32_t GetStringTypeW();
+uint32_t GetSystemMetrics();
+uint32_t GetTickCount();
+uint32_t GetVersion();
+uint32_t GetVersionExA();
+uint32_t GetWindowLongA();
+uint32_t HeapDestroy();
+uint32_t HeapFree();
+uint32_t ICClose();
+uint32_t ICDecompress();
+uint32_t ICSendMessage();
+uint32_t InvalidateRect();
+uint32_t LCMapStringA();
+uint32_t LCMapStringW();
+uint32_t MessageBoxA();
+uint32_t MultiByteToWideChar();
+uint32_t Ordinal_1();
+uint32_t OutputDebugStringA();
+uint32_t PeekMessageA();
+uint32_t PostMessageA();
+uint32_t PostQuitMessage();
+uint32_t QueryPerformanceCounter();
+uint32_t RaiseException();
+uint32_t ReadFile();
+uint32_t RegisterClassA();
+uint32_t ReleaseDC();
+uint32_t ReleaseMutex();
+uint32_t RtlUnwind();
+uint32_t SetEndOfFile();
+uint32_t SetFilePointer();
+uint32_t SetFocus();
+uint32_t SetForegroundWindow();
+uint32_t SetHandleCount();
+uint32_t SetStdHandle();
+uint32_t SetWindowPos();
+uint32_t SetWindowTextA();
+uint32_t ShowCursor();
+uint32_t ShowWindow();
+uint32_t TerminateProcess();
+uint32_t TranslateMessage();
+uint32_t UnhandledExceptionFilter();
+uint32_t UnregisterClassA();
+uint32_t UpdateWindow();
+uint32_t VirtualFree();
+uint32_t WideCharToMultiByte();
+uint32_t WriteFile();
+uint32_t mciSendCommandA();
+uint32_t mixerClose();
+uint32_t mixerGetControlDetailsA();
+uint32_t mixerGetDevCapsA();
+uint32_t mixerGetLineControlsA();
+uint32_t mixerGetLineInfoA();
+uint32_t mixerGetNumDevs();
+uint32_t mixerOpen();
+uint32_t mixerSetControlDetails();
 
 #endif

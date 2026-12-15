@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_IsLastAlarm
  * Module    : world
- * Signature : uint8_t AlarmControl_IsLastAlarm(int32_t arg1)
+ * Signature : uint8_t AlarmControl_IsLastAlarm(int32_t actor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint8_t AlarmControl_IsLastAlarm(int32_t arg1)
+uint8_t AlarmControl_IsLastAlarm(int32_t actor)
 {
-  return *(uint8_t *)(arg1 + 0x2a2);
+  return *((uint8_t *)igi_ptr((uintptr_t)((actor + 0x2a2))));
 }

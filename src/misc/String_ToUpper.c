@@ -3,9 +3,9 @@
  *
  * Name      : String_ToUpper
  * Module    : misc
- * Signature : uint32_t String_ToUpper(uint8_t *arg1, char *arg2)
+ * Signature : uint32_t String_ToUpper(uint8_t * destination, char * source)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,23 +15,23 @@
  */
 #include "misc.h"
 
-uint32_t String_ToUpper(uint8_t *arg1, char *arg2)
+uint32_t String_ToUpper(uint8_t * destination, char * source)
 {
-  char cVal1;
-  uint8_t uVal2;
+  char charValue1;
+  uint8_t uintValue2;
 
-  cVal1 = *arg2;
-  if (cVal1 == '\0') {
-    *arg1 = 0;
-    return;
+  charValue1 = *source;
+  if (charValue1 == '\0') {
+    *destination = 0;
+    return 0;
   }
   do {
-    uVal2 = Unresolved_004AD73D((int32_t)cVal1);
-    *arg1 = uVal2;
-    cVal1 = arg2[1];
-    arg1 = arg1 + 1;
-    arg2 = arg2 + 1;
-  } while (cVal1 != '\0');
-  *arg1 = 0;
-  return;
+    uintValue2 = Crt_CharToUpper((int32_t)charValue1);
+    *destination = uintValue2;
+    charValue1 = source[1];
+    destination = destination + 1;
+    source = source + 1;
+  } while (charValue1 != '\0');
+  *destination = 0;
+  return 0;
 }

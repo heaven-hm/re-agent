@@ -21,5 +21,5 @@ uint32_t AIDetection_Shutdown(void)
   TaskEvent_Free(globalData_0054127d);
   TaskEvent_Free(globalData_0054127e);
   QTaskList_Free(globalData_005c8ac0);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_AddToWorld
  * Module    : human
- * Signature : uint32_t HumanView_AddToWorld(int32_t arg1)
+ * Signature : uint32_t HumanView_AddToWorld(int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "human.h"
 
-uint32_t HumanView_AddToWorld(int32_t arg1)
+uint32_t HumanView_AddToWorld(int32_t vector)
 {
-  uint32_t uVal1;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t find;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_18 = 0;
-  local_14 = 0;
-  local_10 = 0;
-  local_c = 0;
-  local_8 = 0;
-  local_4 = 0;
-  *(uint8_t *)(arg1 + 0xd8) = 1;
-  *(uint8_t *)(arg1 + 0xd9) = 1;
-  uVal1 = VirModel_Find(string_005_01_1_0053f4e4);
-  uVal1 = Game_GetWorld(arg1,5,uVal1);
-  BoneDynCubeObj_Init_004D9620(uVal1);
-  uVal1 = Game_GetWorld(arg1,&local_18,*(uint32_t *)(arg1 + 0xa0),2);
-  DynCube_Add(uVal1);
-  Anim_PlayNow(arg1 + 0x68,0,2,0);
-  *(uint32_t *)(arg1 + 0xd4) = 0;
-  return;
+  localVar_18 = 0;
+  localVar_14 = 0;
+  localVar_10 = 0;
+  localVar_c = 0;
+  localVar_8 = 0;
+  localVar_4 = 0;
+  *(uint8_t *)(vector + 0xd8) = 1;
+  *(uint8_t *)(vector + 0xd9) = 1;
+  find = VirModel_Find(string_005_01_1_0053f4e4);
+  find = Game_GetWorld(vector,5,find);
+  BoneDynCubeObj_Init_004D9620(find);
+  find = Game_GetWorld(vector,&localVar_18,*(uint32_t *)(vector + 0xa0),2);
+  DynCube_Add(find);
+  Anim_PlayNow(vector + 0x68,0,2,0);
+  *(uint32_t *)(vector + 0xd4) = 0;
+  return 0;
 }

@@ -18,6 +18,6 @@
 uint32_t D3DTex_EnumFormats(void)
 {
   globalData_00a7cebc = 0;
-  (**(CodePointer **)(*globalData_005ca114 + 0x10))(globalData_005ca114,D3DTex_AddFormat,0);
-  return;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x10))(globalData_005ca114,D3DTex_AddFormat,0);
+  return 0;
 }

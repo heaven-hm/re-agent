@@ -18,5 +18,5 @@
 uint32_t Main_ParseHardcoreGermanCB(void)
 {
   AppContext_SetGerman(0);
-  return;
+  return 0;
 }

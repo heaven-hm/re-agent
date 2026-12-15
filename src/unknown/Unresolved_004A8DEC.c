@@ -17,5 +17,5 @@
 
 uint32_t Unresolved_004A8DEC(void)
 {
-  return;
+  return 0;
 }

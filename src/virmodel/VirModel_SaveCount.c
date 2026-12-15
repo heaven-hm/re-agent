@@ -18,5 +18,5 @@
 uint32_t VirModel_SaveCount(void)
 {
   globalData_00a4edf0 = globalData_00a4edec;
-  return;
+  return 0;
 }

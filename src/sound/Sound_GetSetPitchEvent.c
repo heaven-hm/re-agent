@@ -18,7 +18,7 @@
 uint32_t Sound_GetSetPitchEvent(void)
 {
   if (globalData_00548818 == -1) {
-    globalData_00548818 = QTask_UnableToAllocateEven(0);
+    globalData_00548818 = TaskEvent_Alloc(0);
   }
-  return;
+  return 0;
 }

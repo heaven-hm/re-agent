@@ -3,7 +3,7 @@
  *
  * Name      : ParamGraphEnvelope_Format
  * Module    : script
- * Signature : uint32_t ParamGraphEnvelope_Format(float *arg1, int32_t arg2)
+ * Signature : uint32_t ParamGraphEnvelope_Format(float * vector, int32_t task)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,103 +15,103 @@
  */
 #include "script.h"
 
-uint32_t ParamGraphEnvelope_Format(float *arg1, int32_t arg2)
+uint32_t ParamGraphEnvelope_Format(float * vector, int32_t task)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  char * cPtr6;
-  char * cPtr7;
-  char * cPtr8;
-  char * local_20;
-  float * local_1c;
-  char local_18 [20];
+  char charValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  int32_t intValue5;
+  char * charPtr6;
+  char * charPtr7;
+  char * charPtr8;
+  char * localVar_20;
+  float * localVar_1c;
+  char localVar_18 [20];
 
-  local_20 = *(char **)(arg2 + 4);
-  if (*local_20 != '\0') {
+  localVar_20 = *(char **)(task + 4);
+  if (*localVar_20 != '\0') {
     do {
-      cPtr6 = local_20 + 1;
-      local_20 = local_20 + 1;
-    } while (*cPtr6 != '\0');
+      charPtr6 = localVar_20 + 1;
+      localVar_20 = localVar_20 + 1;
+    } while (*charPtr6 != '\0');
   }
-  iVal5 = 0;
-  local_1c = arg1;
+  intValue5 = 0;
+  localVar_1c = vector;
   do {
-    Game_DataSymbolLoad(local_18,&globalData_00547a60,(double)*local_1c);
-    uVal2 = 0xffffffff;
-    cPtr6 = local_18;
+    Game_DataSymbolLoad(localVar_18,&globalData_00547a60,(double)*localVar_1c);
+    uintValue2 = 0xffffffff;
+    charPtr6 = localVar_18;
     do {
-      cPtr8 = cPtr6;
-      if (uVal2 == 0) break;
-      uVal2 = uVal2 - 1;
-      cPtr8 = cPtr6 + 1;
-      cVal1 = *cPtr6;
-      cPtr6 = cPtr8;
-    } while (cVal1 != '\0');
-    uVal2 = ~uVal2;
-    iVal3 = -1;
-    cPtr6 = local_20;
+      charPtr8 = charPtr6;
+      if (uintValue2 == 0) break;
+      uintValue2 = uintValue2 - 1;
+      charPtr8 = charPtr6 + 1;
+      charValue1 = *charPtr6;
+      charPtr6 = charPtr8;
+    } while (charValue1 != '\0');
+    uintValue2 = ~uintValue2;
+    intValue3 = -1;
+    charPtr6 = localVar_20;
     do {
-      cPtr7 = cPtr6;
-      if (iVal3 == 0) break;
-      iVal3 = iVal3 + -1;
-      cPtr7 = cPtr6 + 1;
-      cVal1 = *cPtr6;
-      cPtr6 = cPtr7;
-    } while (cVal1 != '\0');
-    cPtr6 = cPtr8 + -uVal2;
-    cPtr8 = cPtr7 + -1;
-    for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
-      cPtr6 = cPtr6 + 4;
-      cPtr8 = cPtr8 + 4;
+      charPtr7 = charPtr6;
+      if (intValue3 == 0) break;
+      intValue3 = intValue3 + -1;
+      charPtr7 = charPtr6 + 1;
+      charValue1 = *charPtr6;
+      charPtr6 = charPtr7;
+    } while (charValue1 != '\0');
+    charPtr6 = charPtr8 + -uintValue2;
+    charPtr8 = charPtr7 + -1;
+    for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
+      charPtr6 = charPtr6 + 4;
+      charPtr8 = charPtr8 + 4;
     }
-    for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
-      *cPtr8 = *cPtr6;
-      cPtr6 = cPtr6 + 1;
-      cPtr8 = cPtr8 + 1;
+    for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+      *charPtr8 = *charPtr6;
+      charPtr6 = charPtr6 + 1;
+      charPtr8 = charPtr8 + 1;
     }
-    if (iVal5 != 10) {
-      uVal2 = 0xffffffff;
-      cPtr6 = &globalData_00547a44;
+    if (intValue5 != 10) {
+      uintValue2 = 0xffffffff;
+      charPtr6 = &globalData_00547a44;
       do {
-        cPtr8 = cPtr6;
-        if (uVal2 == 0) break;
-        uVal2 = uVal2 - 1;
-        cPtr8 = cPtr6 + 1;
-        cVal1 = *cPtr6;
-        cPtr6 = cPtr8;
-      } while (cVal1 != '\0');
-      uVal2 = ~uVal2;
-      iVal3 = -1;
-      cPtr6 = local_20;
+        charPtr8 = charPtr6;
+        if (uintValue2 == 0) break;
+        uintValue2 = uintValue2 - 1;
+        charPtr8 = charPtr6 + 1;
+        charValue1 = *charPtr6;
+        charPtr6 = charPtr8;
+      } while (charValue1 != '\0');
+      uintValue2 = ~uintValue2;
+      intValue3 = -1;
+      charPtr6 = localVar_20;
       do {
-        cPtr7 = cPtr6;
-        if (iVal3 == 0) break;
-        iVal3 = iVal3 + -1;
-        cPtr7 = cPtr6 + 1;
-        cVal1 = *cPtr6;
-        cPtr6 = cPtr7;
-      } while (cVal1 != '\0');
-      cPtr6 = cPtr8 + -uVal2;
-      cPtr8 = cPtr7 + -1;
-      for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
-        cPtr6 = cPtr6 + 4;
-        cPtr8 = cPtr8 + 4;
+        charPtr7 = charPtr6;
+        if (intValue3 == 0) break;
+        intValue3 = intValue3 + -1;
+        charPtr7 = charPtr6 + 1;
+        charValue1 = *charPtr6;
+        charPtr6 = charPtr7;
+      } while (charValue1 != '\0');
+      charPtr6 = charPtr8 + -uintValue2;
+      charPtr8 = charPtr7 + -1;
+      for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
+        charPtr6 = charPtr6 + 4;
+        charPtr8 = charPtr8 + 4;
       }
-      for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
-        *cPtr8 = *cPtr6;
-        cPtr6 = cPtr6 + 1;
-        cPtr8 = cPtr8 + 1;
+      for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+        *charPtr8 = *charPtr6;
+        charPtr6 = charPtr6 + 1;
+        charPtr8 = charPtr8 + 1;
       }
     }
-    iVal5 = iVal5 + 1;
-    local_1c = local_1c + 1;
-    if (10 < iVal5) {
-      return;
+    intValue5 = intValue5 + 1;
+    localVar_1c = localVar_1c + 1;
+    if (10 < intValue5) {
+      return 0;
     }
   } while( true );
 }

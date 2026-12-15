@@ -3,7 +3,7 @@
  *
  * Name      : Light_PushPoint
  * Module    : light
- * Signature : uint32_t Light_PushPoint(uint32_t *arg1, uint32_t *arg2, uint32_t arg3)
+ * Signature : uint32_t Light_PushPoint(uint32_t * position, uint32_t * color, uint32_t range)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "light.h"
 
-uint32_t Light_PushPoint(uint32_t *arg1, uint32_t *arg2, uint32_t arg3)
+uint32_t Light_PushPoint(uint32_t * position, uint32_t * color, uint32_t range)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  int32_t entryOffset;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
   globalData_00b03f90 = globalData_00b03f90 + 1;
   if ((globalData_00b04260 < 10) && (globalData_00b03f90 < 0x18)) {
-    iVal1 = globalData_00b04260 * 0x28;
+    entryOffset = globalData_00b04260 * 0x28;
     (&globalData_00b04200)[globalData_00b03df0] = globalData_00b04260 + 0x10000;
     globalData_00b03df0 = globalData_00b03df0 + 1;
     globalData_00b04260 = globalData_00b04260 + 1;
-    uPtr3 = (uint32_t *)(&globalData_00b03e00 + iVal1);
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr3 = *arg1;
-      arg1 = arg1 + 1;
-      uPtr3 = uPtr3 + 1;
+    uintPtr3 = (uint32_t *)(&globalData_00b03e00 + entryOffset);
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr3 = *position;
+      position = position + 1;
+      uintPtr3 = uintPtr3 + 1;
     }
-    *(uint32_t *)(&globalData_00b03e18 + iVal1) = *arg2;
-    *(uint32_t *)(&globalData_00b03e1c + iVal1) = arg2[1];
-    *(uint32_t *)(&globalData_00b03e20 + iVal1) = arg2[2];
-    *(uint32_t *)(&globalData_00b03e24 + iVal1) = arg3;
+    *(uint32_t *)(&globalData_00b03e18 + entryOffset) = *color;
+    *(uint32_t *)(&globalData_00b03e1c + entryOffset) = color[1];
+    *(uint32_t *)(&globalData_00b03e20 + entryOffset) = color[2];
+    *(uint32_t *)(&globalData_00b03e24 + entryOffset) = range;
   }
-  return;
+  return 0;
 }

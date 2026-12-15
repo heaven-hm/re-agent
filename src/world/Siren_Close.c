@@ -19,5 +19,5 @@ uint32_t Siren_Close(void)
 {
   TaskType_Free(globalData_0057c214);
   QTaskList_Free(globalData_0057c21c);
-  return;
+  return 0;
 }

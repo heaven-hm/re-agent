@@ -20,5 +20,5 @@ uint32_t Texture_EndList(void)
   if ((CodePointer *)(&globalData_00a94e84)[globalData_00546fa4] != (CodePointer *)0x0) {
     (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fa4])(0);
   }
-  return;
+  return 0;
 }

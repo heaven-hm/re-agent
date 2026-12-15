@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Update
  * Module    : sound
- * Signature : uint32_t Voice_Update(int32_t arg1)
+ * Signature : uint32_t Voice_Update(int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "sound.h"
 
-uint32_t Voice_Update(int32_t arg1)
+uint32_t Voice_Update(int32_t vector)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
   int32_t unaffEBP;
-  uint32_t uVal6;
+  uint32_t uintValue6;
 
-  iVal2 = arg1;
-  iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0xc) + 0x1c) / globalData_0054391c;
-  (**(CodePointer **)(**(int32_t **)(arg1 + 0x10) + 0x10))(*(int32_t **)(arg1 + 0x10),&arg1,0);
-  iVal1 = *(int32_t *)(iVal2 + 0xc);
-  iVal4 = (int32_t)*(int16_t *)(iVal1 + 0x18) * (int32_t)*(int16_t *)(iVal1 + 0x16);
-  iVal4 = unaffEBP / ((int32_t)(iVal4 + (iVal4 >> 0x1f & 7U)) >> 3);
-  uVal5 = *(uint32_t *)(iVal2 + 0x3c);
-  *(int32_t *)(iVal2 + 0x20) = iVal4;
-  if ((uVal5 == 1) && (*(int32_t *)(iVal2 + 0x2c) < globalData_00c28c5c)) {
-    *(uint32_t *)(iVal2 + 0x3c) = 2;
+  intValue2 = vector;
+  intValue3 = *(int32_t *)(*(int32_t *)(vector + 0xc) + 0x1c) / globalData_0054391c;
+  (**(CodePointer **)(**(int32_t **)(vector + 0x10) + 0x10))(*(int32_t **)(vector + 0x10),&vector,0);
+  intValue1 = *(int32_t *)(intValue2 + 0xc);
+  intValue4 = (int32_t)*(int16_t *)(intValue1 + 0x18) * (int32_t)*(int16_t *)(intValue1 + 0x16);
+  intValue4 = unaffEBP / ((int32_t)(intValue4 + (intValue4 >> 0x1f & 7U)) >> 3);
+  uintValue5 = *(uint32_t *)(intValue2 + 0x3c);
+  *(int32_t *)(intValue2 + 0x20) = intValue4;
+  if ((uintValue5 == 1) && (*(int32_t *)(intValue2 + 0x2c) < globalData_00c28c5c)) {
+    *(uint32_t *)(intValue2 + 0x3c) = 2;
     return 0;
   }
-  if ((uVal5 == 0) || (uVal5 == 1)) {
-    if (*(int32_t *)(iVal2 + 0x28) < iVal4) {
-      iVal4 = (*(int32_t *)(iVal1 + 0x1c) * 4000) / 1000 - iVal4;
+  if ((uintValue5 == 0) || (uintValue5 == 1)) {
+    if (*(int32_t *)(intValue2 + 0x28) < intValue4) {
+      intValue4 = (*(int32_t *)(intValue1 + 0x1c) * 4000) / 1000 - intValue4;
     }
     else {
-      iVal4 = -iVal4;
+      intValue4 = -intValue4;
     }
-    uVal5 = (*(int32_t *)(iVal2 + 0x34) - (iVal4 + *(int32_t *)(iVal2 + 0x28))) / iVal3;
-    uVal6 = uVal5;
+    uintValue5 = (*(int32_t *)(intValue2 + 0x34) - (intValue4 + *(int32_t *)(intValue2 + 0x28))) / intValue3;
+    uintValue6 = uintValue5;
     while( true ) {
-      if ((int32_t)uVal6 < 1) {
-        return ((uint32_t)(((uint64_t)((int3)(uVal5 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+      if ((int32_t)uintValue6 < 1) {
+        return ((uint32_t)(((uint64_t)((int3)(uintValue5 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
       }
-      Voice_Fill(iVal2,iVal3);
-      uVal5 = *(uint32_t *)(iVal2 + 0x3c);
-      if (uVal5 == 0xffffffff) break;
-      uVal6 = uVal6 - 1;
+      Voice_Fill(intValue2,intValue3);
+      uintValue5 = *(uint32_t *)(intValue2 + 0x3c);
+      if (uintValue5 == 0xffffffff) break;
+      uintValue6 = uintValue6 - 1;
     }
   }
-  return uVal5 & 0xffffff00;
+  return uintValue5 & 0xffffff00;
 }

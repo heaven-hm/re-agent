@@ -24,5 +24,5 @@ uint32_t Engine_Init(void)
   Debug_Log();
   Lzss_Register();
   InputPort_ResetUnused();
-  return;
+  return 0;
 }

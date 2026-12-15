@@ -19,5 +19,5 @@ uint32_t EngineModules_Shutdown(void)
 {
   RenderModules_Shutdown();
   CoreTask_Shutdown();
-  return;
+  return 0;
 }

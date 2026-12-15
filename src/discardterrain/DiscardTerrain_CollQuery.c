@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_CollQuery
  * Module    : discardterrain
- * Signature : uint32_t DiscardTerrain_CollQuery(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t DiscardTerrain_CollQuery(int32_t deltaTime, int32_t * quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "discardterrain.h"
 
-uint32_t DiscardTerrain_CollQuery(int32_t arg1, int32_t *arg2)
+uint32_t DiscardTerrain_CollQuery(int32_t deltaTime, int32_t * quat)
 {
-  double * dPtr1;
-  int32_t iVal2;
-  int32_t iVal3;
+  double * doublePtr1;
+  int32_t intValue2;
+  int32_t intValue3;
 
-  iVal3 = 0;
-  if (0 < arg2[1]) {
-    iVal2 = 0;
+  intValue3 = 0;
+  if (0 < quat[1]) {
+    intValue2 = 0;
     do {
-      dPtr1 = (double *)(iVal2 + *arg2);
-      if (((*(double *)(arg1 + 0x108) < *dPtr1 != *(double *)(arg1 + 0x120) < *dPtr1) &&
-          (*(double *)(arg1 + 0x110) < dPtr1[1] != *(double *)(arg1 + 0x128) < dPtr1[1])) &&
-         (*(double *)(arg1 + 0x118) < dPtr1[2] != *(double *)(arg1 + 0x130) < dPtr1[2])) {
-        *(uint8_t *)((int32_t)arg2 + iVal3 + 0xc) = 0;
+      doublePtr1 = (double *)(intValue2 + *quat);
+      if (((*(double *)(deltaTime + 0x108) < *doublePtr1 != *(double *)(deltaTime + 0x120) < *doublePtr1) &&
+          (*(double *)(deltaTime + 0x110) < doublePtr1[1] != *(double *)(deltaTime + 0x128) < doublePtr1[1])) &&
+         (*(double *)(deltaTime + 0x118) < doublePtr1[2] != *(double *)(deltaTime + 0x130) < doublePtr1[2])) {
+        *(uint8_t *)((int32_t)quat + intValue3 + 0xc) = 0;
       }
-      iVal3 = iVal3 + 1;
-      iVal2 = iVal2 + 0x18;
-    } while (iVal3 < arg2[1]);
+      intValue3 = intValue3 + 1;
+      intValue2 = intValue2 + 0x18;
+    } while (intValue3 < quat[1]);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_Setup
  * Module    : fx
- * Signature : uint32_t ExplodeObject_Setup(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, char *arg9)
+ * Signature : uint32_t ExplodeObject_Setup(int32_t object, uint32_t health, uint32_t blastRadius, uint32_t unk1FC, uint32_t unk204, uint32_t delay, uint32_t unk20C, uint32_t unk210, char * sound)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_Setup(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, char *arg9)
+uint32_t ExplodeObject_Setup(int32_t object, uint32_t health, uint32_t blastRadius, uint32_t unk1FC, uint32_t unk204, uint32_t delay, uint32_t unk20C, uint32_t unk210, char * sound)
 {
-  char cVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  char * cPtr4;
-  char * cPtr5;
+  char charValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  char * charPtr4;
+  char * charPtr5;
 
-  *(uint32_t *)(arg1 + 0x1f8) = arg3;
-  *(uint32_t *)(arg1 + 0x1f0) = arg2;
-  *(uint32_t *)(arg1 + 0x1fc) = arg4;
-  *(uint32_t *)(arg1 + 0x204) = arg5;
-  *(uint32_t *)(arg1 + 0x200) = arg5;
-  *(uint32_t *)(arg1 + 0x208) = arg6;
-  *(uint32_t *)(arg1 + 0x20c) = arg7;
-  *(uint32_t *)(arg1 + 0x210) = arg8;
-  uVal2 = 0xffffffff;
+  *(uint32_t *)(object + 0x1f8) = blastRadius;
+  *(uint32_t *)(object + 0x1f0) = health;
+  *(uint32_t *)(object + 0x1fc) = unk1FC;
+  *(uint32_t *)(object + 0x204) = unk204;
+  *(uint32_t *)(object + 0x200) = unk204;
+  *(uint32_t *)(object + 0x208) = delay;
+  *(uint32_t *)(object + 0x20c) = unk20C;
+  *(uint32_t *)(object + 0x210) = unk210;
+  uintValue2 = 0xffffffff;
   do {
-    cPtr4 = arg9;
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cPtr4 = arg9 + 1;
-    cVal1 = *arg9;
-    arg9 = cPtr4;
-  } while (cVal1 != '\0');
-  uVal2 = ~uVal2;
-  cPtr4 = cPtr4 + -uVal2;
-  cPtr5 = (char *)(arg1 + 0x214);
-  for (uVal3 = uVal2 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *(uint32_t *)cPtr5 = *(uint32_t *)cPtr4;
-    cPtr4 = cPtr4 + 4;
-    cPtr5 = cPtr5 + 4;
+    charPtr4 = sound;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charPtr4 = sound + 1;
+    charValue1 = *sound;
+    sound = charPtr4;
+  } while (charValue1 != '\0');
+  uintValue2 = ~uintValue2;
+  charPtr4 = charPtr4 + -uintValue2;
+  charPtr5 = (char *)(object + 0x214);
+  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;
+    charPtr4 = charPtr4 + 4;
+    charPtr5 = charPtr5 + 4;
   }
-  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *cPtr5 = *cPtr4;
-    cPtr4 = cPtr4 + 1;
-    cPtr5 = cPtr5 + 1;
+  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *charPtr5 = *charPtr4;
+    charPtr4 = charPtr4 + 1;
+    charPtr5 = charPtr5 + 1;
   }
-  return;
+  return 0;
 }

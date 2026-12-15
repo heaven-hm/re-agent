@@ -3,7 +3,7 @@
  *
  * Name      : Anim_Play
  * Module    : anim
- * Signature : uint32_t Anim_Play(uint32_t *arg1, int32_t arg2, uint32_t arg3, uint32_t arg4, double arg5)
+ * Signature : uint32_t Anim_Play(uint32_t * object, int32_t track, uint32_t itemId, uint32_t flags, double blend)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "anim.h"
 
-uint32_t Anim_Play(uint32_t *arg1, int32_t arg2, uint32_t arg3, uint32_t arg4, double arg5)
+uint32_t Anim_Play(uint32_t * object, int32_t track, uint32_t itemId, uint32_t flags, double blend)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  float fVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
+  int32_t entryOffset;
+  int32_t intValue2;
+  float floatValue3;
+  uint32_t uintValue4;
+  uint32_t allocBlendNode;
+  uint32_t uintValue6;
 
-  fVal3 = (arg5 * 4800.0) / globalData_00a54658;
-  iVal1 = arg1[2] + arg2 * 0x84;
-  iVal2 = *(int32_t *)(iVal1 + 0x80);
-  uVal4 = BoneObj_NewAnimSource(*arg1,arg2,arg3,arg4);
-  if ((iVal2 != 0) || (*(int32_t *)(iVal1 + 0x74) != 0)) {
-    if (1.0 <= fVal3) {
-      BoneObj_FadeIn(iVal1,uVal4,fVal3,0);
-      *(uint32_t *)(iVal1 + 4) = *(uint32_t *)(iVal1 + 4) | 0x20000;
-      return;
+  floatValue3 = (blend * 4800.0) / globalData_00a54658;
+  entryOffset = object[2] + track * 0x84;
+  intValue2 = *(int32_t *)(entryOffset + 0x80);
+  uintValue4 = BoneObj_NewAnimSource(*object,track,itemId,flags);
+  if ((intValue2 != 0) || (*(int32_t *)(entryOffset + 0x74) != 0)) {
+    if (1.0 <= floatValue3) {
+      BoneObj_FadeIn(entryOffset,uintValue4,floatValue3,0);
+      *(uint32_t *)(entryOffset + 4) = *(uint32_t *)(entryOffset + 4) | 0x20000;
+      return 0;
     }
-    if (iVal2 != 0) {
-      BoneObj_DeleteBlendNode(iVal2);
+    if (intValue2 != 0) {
+      BoneObj_DeleteBlendNode(intValue2);
     }
   }
-  uVal5 = BoneObj_AllocBlendNode();
-  BoneObj_SetBlendNode(uVal5,0,1,uVal4,0xffffffff,0,0,0,0,0,0,0);
-  uVal6 = *(uint32_t *)(iVal1 + 4) & 0xfffafeff;
-  *(uint32_t *)(iVal1 + 0x80) = uVal5;
-  *(uint32_t *)(iVal1 + 4) = uVal6;
-  *(uint32_t *)(iVal1 + 4) = uVal6 | 0x20000;
-  return;
+  allocBlendNode = BoneObj_AllocBlendNode();
+  BoneObj_SetBlendNode(allocBlendNode,0,1,uintValue4,0xffffffff,0,0,0,0,0,0,0);
+  uintValue6 = *(uint32_t *)(entryOffset + 4) & 0xfffafeff;
+  *(uint32_t *)(entryOffset + 0x80) = allocBlendNode;
+  *(uint32_t *)(entryOffset + 4) = uintValue6;
+  *(uint32_t *)(entryOffset + 4) = uintValue6 | 0x20000;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Destroy
  * Module    : script
- * Signature : uint32_t SymbolTable_Destroy(uint32_t *arg1)
+ * Signature : uint32_t SymbolTable_Destroy(uint32_t * table)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Destroy(uint32_t *arg1)
+uint32_t SymbolTable_Destroy(uint32_t * table)
 {
-  SymbolTable_Clear(arg1);
-  Mem_Free(*arg1);
-  *arg1 = 0;
-  Mem_Free(arg1);
-  return;
+  SymbolTable_Clear(table);
+  Mem_Free(*table);
+  *table = 0;
+  Mem_Free(table);
+  return 0;
 }

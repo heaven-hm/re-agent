@@ -17,11 +17,11 @@
 
 unkbyte10 Unresolved_004A914D(void)
 {
-  CodePointer * cPtr1;
+  CodePointer * charPtr1;
   unkbyte10 Var2;
 
-  cPtr1 = (CodePointer *)swi(6);
-  Var2 = (*cPtr1)();
+  charPtr1 = (CodePointer *)swi(6);
+  Var2 = (*charPtr1)();
   Unresolved_004A8CA0();
   return Var2;
 }

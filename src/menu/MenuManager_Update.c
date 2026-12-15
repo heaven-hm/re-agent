@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Update
  * Module    : menu
- * Signature : uint32_t MenuManager_Update(int32_t arg1, char *arg2)
+ * Signature : uint32_t MenuManager_Update(int32_t minimap, char * reload)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_Update(int32_t arg1, char *arg2)
+uint32_t MenuManager_Update(int32_t minimap, char * reload)
 {
-  uint32_t uVal1;
+  uint32_t byId;
 
-  uVal1 = Task_FindById(*(uint32_t *)(arg1 + 0x20));
-  *(uint32_t *)(arg1 + 0x30) = uVal1;
-  if ((arg2 == (char *)0x0) || (*arg2 == '\0')) {
-    MenuManager_ArrangeWindow(arg1,uVal1);
+  byId = Task_FindById(*(uint32_t *)(minimap + 0x20));
+  *(uint32_t *)(minimap + 0x30) = byId;
+  if ((reload == (char *)0x0) || (*reload == '\0')) {
+    MenuManager_ArrangeWindow(minimap,byId);
   }
   else {
-    MenuManager_LoadResources(arg1);
+    MenuManager_LoadResources(minimap);
   }
-  uVal1 = MenuManager_FindSprite(arg1,string_pointer_spr_005399ec);
-  Cursor_SetSprite(*(uint32_t *)(arg1 + 0x27c8),uVal1);
-  uVal1 = Profile_GetLanguage();
-  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x27e4)) = uVal1;
-  return;
+  byId = MenuManager_FindSprite(minimap,string_pointer_spr_005399ec);
+  Cursor_SetSprite(*(uint32_t *)(minimap + 0x27c8),byId);
+  byId = Profile_GetLanguage();
+  *(uint32_t *)(uintptr_t)(int64_t)((minimap + 0x27e4)) = byId;
+  return 0;
 }

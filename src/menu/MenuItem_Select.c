@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_Select
  * Module    : menu
- * Signature : uint32_t MenuItem_Select(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t MenuItem_Select(int32_t item, int32_t * eventId)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_Select(int32_t arg1, int32_t *arg2)
+uint32_t MenuItem_Select(int32_t item, int32_t * eventId)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  if (*arg2 == *(int32_t *)(arg1 + 0x38)) {
-    uVal1 = arg2[6];
-    if ((uVal1 & 1) != 0) {
-      MenuItem_Move(*(uint32_t *)(arg1 + 0x14),0xfffffffd);
-      return;
+  if (*eventId == *(int32_t *)(item + 0x38)) {
+    uintValue1 = eventId[6];
+    if ((uintValue1 & 1) != 0) {
+      MenuItem_Move(*(uint32_t *)(item + 0x14),0xfffffffd);
+      return 0;
     }
-    if ((uVal1 & 2) != 0) {
-      MenuItem_Move(*(uint32_t *)(arg1 + 0x14),0xfffffffc);
-      return;
+    if ((uintValue1 & 2) != 0) {
+      MenuItem_Move(*(uint32_t *)(item + 0x14),0xfffffffc);
+      return 0;
     }
-    if ((uVal1 & 4) != 0) {
-      MenuItem_Move(*(uint32_t *)(arg1 + 0x14),0xffffffff);
-      return;
+    if ((uintValue1 & 4) != 0) {
+      MenuItem_Move(*(uint32_t *)(item + 0x14),0xffffffff);
+      return 0;
     }
-    if ((uVal1 & 8) != 0) {
-      MenuItem_Move(*(uint32_t *)(arg1 + 0x14),0xfffffffe);
-      return;
+    if ((uintValue1 & 8) != 0) {
+      MenuItem_Move(*(uint32_t *)(item + 0x14),0xfffffffe);
+      return 0;
     }
-    *(uint8_t *)(arg1 + 0x4d) = 1;
+    *(uint8_t *)(item + 0x4d) = 1;
   }
   else {
-    *(uint8_t *)(arg1 + 0x4e) = 0;
+    *(uint8_t *)(item + 0x4e) = 0;
   }
-  if (*(CodePointer **)(arg1 + 0x50) != (CodePointer *)0x0) {
-    (**(CodePointer **)(arg1 + 0x50))(arg1,arg2);
+  if (*(CodePointer **)(item + 0x50) != (CodePointer *)0x0) {
+    (**(CodePointer **)(item + 0x50))(item,eventId);
   }
-  return;
+  return 0;
 }

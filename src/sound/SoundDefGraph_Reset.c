@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Reset
  * Module    : sound
- * Signature : uint32_t SoundDefGraph_Reset(int32_t arg1)
+ * Signature : uint32_t SoundDefGraph_Reset(int32_t text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefGraph_Reset(int32_t arg1)
+uint32_t SoundDefGraph_Reset(int32_t text)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
 
-  *(uint32_t *)(arg1 + 0xa0) = 0;
-  *(uint32_t *)(arg1 + 0xa8) = 0;
-  *(uint32_t *)(arg1 + 0xb0) = 0;
-  *(uint32_t *)(arg1 + 0x88) = 0;
-  *(uint32_t *)(arg1 + 0x90) = 0;
-  *(uint32_t *)(arg1 + 0x98) = 0;
-  *(uint32_t *)(arg1 + 0xd8) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0xdc) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0xe0) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0xe4) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0xa4) = 0;
-  *(uint32_t *)(arg1 + 0xac) = 0;
-  *(uint32_t *)(arg1 + 0xb4) = 0;
-  *(uint32_t *)(arg1 + 0x8c) = 0;
-  *(uint32_t *)(arg1 + 0x94) = 0;
-  *(uint32_t *)(arg1 + 0x9c) = 0;
-  *(uint32_t *)(arg1 + 0xb8) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0xbc) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0xc0) = 0x3f800000;
-  *(uint32_t *)(arg1 + 200) = 0;
-  *(uint32_t *)(arg1 + 0xcc) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0xd0) = 0x3f800000;
-  uPtr1 = (uint32_t *)(arg1 + 0x114);
-  iVal2 = 0xb;
+  *(uint32_t *)(text + 0xa0) = 0;
+  *(uint32_t *)(text + 0xa8) = 0;
+  *(uint32_t *)(text + 0xb0) = 0;
+  *(uint32_t *)(text + 0x88) = 0;
+  *(uint32_t *)(text + 0x90) = 0;
+  *(uint32_t *)(text + 0x98) = 0;
+  *(uint32_t *)(text + 0xd8) = 0xffffffff;
+  *(uint32_t *)(text + 0xdc) = 0xffffffff;
+  *(uint32_t *)(text + 0xe0) = 0xffffffff;
+  *(uint32_t *)(text + 0xe4) = 0xffffffff;
+  *(uint32_t *)(text + 0xa4) = 0;
+  *(uint32_t *)(text + 0xac) = 0;
+  *(uint32_t *)(text + 0xb4) = 0;
+  *(uint32_t *)(text + 0x8c) = 0;
+  *(uint32_t *)(text + 0x94) = 0;
+  *(uint32_t *)(text + 0x9c) = 0;
+  *(uint32_t *)(text + 0xb8) = 0x3f800000;
+  *(uint32_t *)(text + 0xbc) = 0x3f800000;
+  *(uint32_t *)(text + 0xc0) = 0x3f800000;
+  *(uint32_t *)(text + 200) = 0;
+  *(uint32_t *)(text + 0xcc) = 0x3f800000;
+  *(uint32_t *)(text + 0xd0) = 0x3f800000;
+  uintPtr1 = (uint32_t *)(text + 0x114);
+  intValue2 = 0xb;
   do {
-    uPtr1[-0xb] = 0x3f800000;
-    *uPtr1 = 0x3f800000;
-    uPtr1 = uPtr1 + 1;
-    iVal2 = iVal2 + -1;
-  } while (iVal2 != 0);
-  *(uint8_t *)(arg1 + 0x140) = 0;
-  *(uint8_t *)(arg1 + 0x160) = 0;
-  *(uint8_t *)(arg1 + 0xd4) = 0;
-  *(uint32_t *)(arg1 + 0x180) = 0;
-  *(uint32_t *)(arg1 + 0x184) = 0;
-  return;
+    uintPtr1[-0xb] = 0x3f800000;
+    *uintPtr1 = 0x3f800000;
+    uintPtr1 = uintPtr1 + 1;
+    intValue2 = intValue2 + -1;
+  } while (intValue2 != 0);
+  *(uint8_t *)(text + 0x140) = 0;
+  *(uint8_t *)(text + 0x160) = 0;
+  *(uint8_t *)(text + 0xd4) = 0;
+  *(uint32_t *)(text + 0x180) = 0;
+  *(uint32_t *)(text + 0x184) = 0;
+  return 0;
 }

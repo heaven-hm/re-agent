@@ -3,9 +3,9 @@
  *
  * Name      : BoneObj_PruneBlendNode
  * Module    : anim
- * Signature : int32_t * BoneObj_PruneBlendNode(int32_t *arg1)
+ * Signature : int32_t * BoneObj_PruneBlendNode(int32_t * node)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,32 +15,32 @@
  */
 #include "anim.h"
 
-int32_t * BoneObj_PruneBlendNode(int32_t *arg1)
+int32_t * BoneObj_PruneBlendNode(int32_t * node)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
   int32_t * ptrVal3;
   int32_t * ptrVal4;
   int32_t * ptrVal5;
-  bool bVal6;
-  int32_t * local_4;
+  bool byteValue6;
+  int32_t * localVar_4;
 
-  ptrVal2 = arg1;
-  local_4 = arg1;
-  ptrVal5 = (int32_t *)*arg1;
+  ptrVal2 = node;
+  localVar_4 = node;
+  ptrVal5 = (int32_t *)*node;
   if (ptrVal5 == (int32_t *)0x0) {
-    arg1 = (int32_t *)0x0;
+    node = (int32_t *)0x0;
   }
   else {
     ptrVal3 = (int32_t *)BoneObj_GetBlendBranch(ptrVal5,0);
-    if ((*ptrVal3 != 0) || (bVal6 = (int32_t *)ptrVal3[1] != arg1, arg1 = ptrVal3, bVal6)) {
-      arg1 = (int32_t *)BoneObj_GetBlendBranch(ptrVal5,1);
+    if ((*ptrVal3 != 0) || (byteValue6 = (int32_t *)ptrVal3[1] != node, node = ptrVal3, byteValue6)) {
+      node = (int32_t *)BoneObj_GetBlendBranch(ptrVal5,1);
     }
   }
   ptrVal3 = (int32_t *)BoneObj_GetBlendBranch(ptrVal2,0);
   ptrVal4 = (int32_t *)BoneObj_GetBlendBranch(ptrVal2,1);
-  iVal1 = *ptrVal3;
-  if (iVal1 == -1) {
+  intValue1 = *ptrVal3;
+  if (intValue1 == -1) {
     if (*ptrVal4 != -1) {
       *ptrVal3 = *ptrVal4;
       ptrVal3[1] = ptrVal4[1];
@@ -51,17 +51,17 @@ int32_t * BoneObj_PruneBlendNode(int32_t *arg1)
     BoneObj_DeleteBlendNode(ptrVal2);
     if (ptrVal5 != (int32_t *)0x0) {
       BoneObj_ReleaseBlendNodeData(ptrVal5);
-      *arg1 = -1;
+      *node = -1;
     }
     return ptrVal5;
   }
   if (*ptrVal4 == -1) {
-    if ((iVal1 == 0) || (ptrVal5 != (int32_t *)0x0)) {
+    if ((intValue1 == 0) || (ptrVal5 != (int32_t *)0x0)) {
       ptrVal4 = (int32_t *)0x0;
       if (ptrVal5 != (int32_t *)0x0) {
-        *arg1 = *ptrVal3;
-        arg1[1] = ptrVal3[1];
-        local_4 = ptrVal5;
+        *node = *ptrVal3;
+        node[1] = ptrVal3[1];
+        localVar_4 = ptrVal5;
       }
       if (*ptrVal3 == 0) {
         ptrVal4 = (int32_t *)ptrVal3[1];
@@ -76,7 +76,7 @@ int32_t * BoneObj_PruneBlendNode(int32_t *arg1)
     }
   }
   else {
-    if (iVal1 == 0) {
+    if (intValue1 == 0) {
       ((int32_t * (*)())BoneObj_PruneBlendNode)(ptrVal3[1]);
     }
     if (*ptrVal4 == 0) {
@@ -87,5 +87,5 @@ int32_t * BoneObj_PruneBlendNode(int32_t *arg1)
       return ptrVal5;
     }
   }
-  return local_4;
+  return localVar_4;
 }

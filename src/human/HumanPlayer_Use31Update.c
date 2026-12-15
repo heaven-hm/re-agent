@@ -3,9 +3,9 @@
  *
  * Name      : HumanPlayer_Use31Update
  * Module    : human
- * Signature : uint32_t HumanPlayer_Use31Update(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_Use31Update(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 0.385, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,58 +15,58 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Use31Update(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_Use31Update(int32_t stateMachine, int32_t human)
 {
-  CodePointer * cPtr1;
-  bool bVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  bool bVal5;
-  int32_t stackI_8;
+  CodePointer * charPtr1;
+  bool byteValue2;
+  uint32_t climbObject;
+  int32_t lengthTicks;
+  bool byteValue5;
+  int32_t stackInt_8;
 
-  uVal3 = Human_GetClimbObject(arg2);
-  if (*(int32_t *)(arg2 + 0xd74) == 0) {
-    if ((*(uint8_t *)(arg1 + 8) & 1) != 0) {
-      Human_PlayAnim(arg2,0x55,1,0);
-      *(uint32_t *)(arg2 + 0xd74) = 1;
+  climbObject = Human_GetClimbObject(human);
+  if (*(int32_t *)(human + 0xd74) == 0) {
+    if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {
+      Human_PlayAnim(human,0x55,1,0);
+      *(uint32_t *)(human + 0xd74) = 1;
     }
   }
-  else if (*(int32_t *)(arg2 + 0xd74) == 1) {
-    iVal4 = Anim_GetLengthTicks(0,0x53);
-    stackI_8 = (int32_t)(int64_t)ROUND((float)iVal4 * 0.00020833334 * 30.0);
-    if (*(int32_t *)(arg2 + 0xd60) - stackI_8 < *(int32_t *)(arg2 + 0xd64)) {
-      Human_PlayAnim(arg2,0x53,0,0x3e4ccccd);
-      *(uint32_t *)(arg2 + 0xd74) = 2;
+  else if (*(int32_t *)(human + 0xd74) == 1) {
+    lengthTicks = Anim_GetLengthTicks(0,0x53);
+    stackInt_8 = (int32_t)(int64_t)ROUND((float)lengthTicks * 0.00020833334 * 30.0);
+    if (*(int32_t *)(human + 0xd60) - stackInt_8 < *(int32_t *)(human + 0xd64)) {
+      Human_PlayAnim(human,0x53,0,0x3e4ccccd);
+      *(uint32_t *)(human + 0xd74) = 2;
     }
   }
-  bVal2 = *(float *)(arg2 + 0x1d4) != 0.0;
-  bVal5 = (*(uint32_t *)(arg1 + 8) & 0x20000) == 0;
-  if (*(int32_t *)(arg2 + 0xd64) < *(int32_t *)(arg2 + 0xd60)) {
-    *(int32_t *)(arg2 + 0xd64) = *(int32_t *)(arg2 + 0xd64) + 1;
+  byteValue2 = *(float *)(human + 0x1d4) != 0.0;
+  byteValue5 = (*(uint32_t *)(stateMachine + 8) & 0x20000) == 0;
+  if (*(int32_t *)(human + 0xd64) < *(int32_t *)(human + 0xd60)) {
+    *(int32_t *)(human + 0xd64) = *(int32_t *)(human + 0xd64) + 1;
   }
-  if (*(int32_t *)(arg2 + 0xd64) == *(int32_t *)(arg2 + 0xd60)) {
-    if (bVal5 && bVal2) {
-      Cabinet_SetSearched(uVal3);
+  if (*(int32_t *)(human + 0xd64) == *(int32_t *)(human + 0xd60)) {
+    if (byteValue5 && byteValue2) {
+      Cabinet_SetSearched(climbObject);
       goto label_0040c5fa;
     }
   }
-  else if (bVal5 && bVal2) {
-    return;
+  else if (byteValue5 && byteValue2) {
+    return 0;
   }
-  Cabinet_Reset(uVal3);
+  Cabinet_Reset(climbObject);
 label_0040c5fa:
-  HumanPlayer_ClearFlagD44(arg2);
-  HumanView_UnlockPitch(*(uint32_t *)(arg2 + 0x4ec));
-  Human_UnfreezeView(arg2);
-  Human_EndUse(arg2);
-  Human_SetClimbObject(arg2,0);
-  HumanViewCam(arg2,1);
-  HumanPlayer_ClearFlagD68(arg2);
-  Human_ClearExactMotion(arg2);
-  *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-  *(uint32_t *)(arg1 + 0x10) = 0;
-  cPtr1 = (CodePointer *)**(uint32_t **)(arg1 + 4);
-  *(CodePointer **)(arg1 + 0x14) = cPtr1;
-  (*cPtr1)(arg1,arg2);
-  return;
+  HumanPlayer_ClearFlagD44(human);
+  HumanView_UnlockPitch(*(uint32_t *)(human + 0x4ec));
+  Human_UnfreezeView(human);
+  Human_EndUse(human);
+  Human_SetClimbObject(human,0);
+  HumanViewCam(human,1);
+  HumanPlayer_ClearFlagD68(human);
+  Human_ClearExactMotion(human);
+  *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+  *(uint32_t *)(stateMachine + 0x10) = 0;
+  charPtr1 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
+  *(CodePointer **)(stateMachine + 0x14) = charPtr1;
+  (*charPtr1)(stateMachine,human);
+  return 0;
 }

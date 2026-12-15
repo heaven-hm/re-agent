@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_New
  * Module    : fx
- * Signature : int32_t BandFilter_New(uint32_t arg1, uint32_t arg2, double arg3, double arg4, double arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
+ * Signature : int32_t BandFilter_New(uint32_t parent, uint32_t depth, double result, double group, double valueB, uint32_t period, uint32_t interval, uint32_t maxLevel)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "fx.h"
 
-int32_t BandFilter_New(uint32_t arg1, uint32_t arg2, double arg3, double arg4, double arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
+int32_t BandFilter_New(uint32_t parent, uint32_t depth, double result, double group, double valueB, uint32_t period, uint32_t interval, uint32_t maxLevel)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  char mode;
+  int32_t intValue2;
+  uint32_t uintValue3;
 
-  iVal2 = Task_New(arg1,globalData_00543d50,0);
-  *(uint32_t *)(iVal2 + 0x20) = arg2;
-  *(uint32_t *)(iVal2 + 0x24) = 0;
-  *(uint32_t *)(iVal2 + 0x28) = arg8;
-  Texture_Alloc(iVal2 + 0x2c,0,0x40,0x10,0x10,3,0,0);
-  *(uint32_t *)(iVal2 + 0x58) = arg7;
-  *(uint32_t *)(iVal2 + 0x5c) = arg7;
-  *(uint32_t *)(iVal2 + 0x50) = 0;
-  *(uint32_t *)(iVal2 + 0x54) = arg6;
-  if (0.0 <= arg3) {
-    if (1.0 < arg3) {
-      arg3 = 1.0;
+  intValue2 = Task_New(parent,globalData_00543d50,0);
+  *(uint32_t *)(intValue2 + 0x20) = depth;
+  *(uint32_t *)(intValue2 + 0x24) = 0;
+  *(uint32_t *)(intValue2 + 0x28) = maxLevel;
+  Texture_Alloc(intValue2 + 0x2c,0,0x40,0x10,0x10,3,0,0);
+  *(uint32_t *)(intValue2 + 0x58) = interval;
+  *(uint32_t *)(intValue2 + 0x5c) = interval;
+  *(uint32_t *)(intValue2 + 0x50) = 0;
+  *(uint32_t *)(intValue2 + 0x54) = period;
+  if (0.0 <= result) {
+    if (1.0 < result) {
+      result = 1.0;
     }
   }
   else {
-    arg3 = 0.0;
+    result = 0.0;
   }
-  if (0.0 <= arg4) {
-    if (1.0 < arg4) {
-      arg4 = 1.0;
+  if (0.0 <= group) {
+    if (1.0 < group) {
+      group = 1.0;
     }
   }
   else {
-    arg4 = 0.0;
+    group = 0.0;
   }
-  if (0.0 <= arg5) {
-    if (1.0 < arg5) {
-      arg5 = 1.0;
+  if (0.0 <= valueB) {
+    if (1.0 < valueB) {
+      valueB = 1.0;
     }
   }
   else {
-    arg5 = 0.0;
+    valueB = 0.0;
   }
-  *(float *)(iVal2 + 0x6c) = arg5;
-  *(float *)(iVal2 + 100) = arg3;
-  *(float *)(iVal2 + 0x68) = arg4;
-  *(uint32_t *)(iVal2 + 0x60) = globalData_00543d54;
-  cVal1 = Mem_GetMode();
-  if (cVal1 == '\0') {
+  *(float *)(intValue2 + 0x6c) = valueB;
+  *(float *)(intValue2 + 100) = result;
+  *(float *)(intValue2 + 0x68) = group;
+  *(uint32_t *)(intValue2 + 0x60) = globalData_00543d54;
+  mode = Mem_GetMode();
+  if (mode == '\0') {
     Mem_SetDefaultMode();
   }
-  *(uint32_t *)(iVal2 + 0x70) = 0;
-  uVal3 = Sprite_New(globalData_00935c04);
-  *(uint32_t *)(iVal2 + 0x70) = uVal3;
-  if (cVal1 == '\0') {
+  *(uint32_t *)(intValue2 + 0x70) = 0;
+  uintValue3 = Sprite_New(globalData_00935c04);
+  *(uint32_t *)(intValue2 + 0x70) = uintValue3;
+  if (mode == '\0') {
     Mem_ClearMode();
   }
-  return iVal2;
+  return intValue2;
 }

@@ -17,51 +17,51 @@
 
 uint32_t Profile_ApplyPerformance(void)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t local_4;
+  uint32_t uintValue1;
+  int32_t active;
+  uint32_t uintValue3;
+  uint32_t localVar_4;
 
-  iVal2 = Profile_GetActive();
-  uVal1 = *(uint32_t *)(iVal2 + 0x18);
-  if ((uVal1 & 1) == 0) {
-    local_4 = uVal1 & 2;
+  active = Profile_GetActive();
+  uintValue1 = *(uint32_t *)(active + 0x18);
+  if ((uintValue1 & 1) == 0) {
+    localVar_4 = uintValue1 & 2;
   }
   else {
-    local_4 = 1;
+    localVar_4 = 1;
   }
-  iVal2 = Texture_GetSetLODId();
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal2]))(&local_4);
-  AppContext_SetTerrainLightmapsUsed(~uVal1 >> 2 & 1);
-  AppContext_SetLightmapsUsed(~uVal1 >> 3 & 1);
-  if ((uVal1 & 0x10) == 0) {
-    if ((uVal1 & 0x20) == 0) {
-      uVal3 = 0xa3;
+  active = Texture_GetSetLODId();
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[active]))(&localVar_4);
+  AppContext_SetTerrainLightmapsUsed(~uintValue1 >> 2 & 1);
+  AppContext_SetLightmapsUsed(~uintValue1 >> 3 & 1);
+  if ((uintValue1 & 0x10) == 0) {
+    if ((uintValue1 & 0x20) == 0) {
+      uintValue3 = 0xa3;
     }
     else {
-      uVal3 = 0x81;
+      uintValue3 = 0x81;
     }
   }
   else {
-    uVal3 = 0x60;
+    uintValue3 = 0x60;
   }
-  QCube_SetDetail(uVal3);
-  if ((uVal1 & 0x80) == 0) {
-    if ((uVal1 & 0x40) == 0) {
-      uVal3 = 0x3f800000;
+  QCube_SetDetail(uintValue3);
+  if ((uintValue1 & 0x80) == 0) {
+    if ((uintValue1 & 0x40) == 0) {
+      uintValue3 = 0x3f800000;
     }
     else {
-      uVal3 = 0x3fc00000;
+      uintValue3 = 0x3fc00000;
     }
   }
   else {
-    uVal3 = 0x40000000;
+    uintValue3 = 0x40000000;
   }
-  Mesh3D_SetLodScale(uVal3);
-  if ((uVal1 & 0x100) == 0) {
+  Mesh3D_SetLodScale(uintValue3);
+  if ((uintValue1 & 0x100) == 0) {
     Rain_Enable(1);
-    return;
+    return 0;
   }
   Rain_Enable(0);
-  return;
+  return 0;
 }

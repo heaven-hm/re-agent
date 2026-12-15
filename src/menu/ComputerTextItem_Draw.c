@@ -3,7 +3,7 @@
  *
  * Name      : ComputerTextItem_Draw
  * Module    : menu
- * Signature : uint32_t ComputerTextItem_Draw(int32_t arg1)
+ * Signature : uint32_t ComputerTextItem_Draw(int32_t item)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-uint32_t ComputerTextItem_Draw(int32_t arg1)
+uint32_t ComputerTextItem_Draw(int32_t item)
 {
-  int32_t iVal1;
+  int32_t entryOffset;
 
-  iVal1 = *(int32_t *)(arg1 + 0x7c);
-  *(uint32_t *)(*(int32_t *)(arg1 + 0x78) + 0x20) = 0xffffffff;
-  Text_DrawAlt(*(uint32_t *)(arg1 + 0x78));
-  if (*(char *)(arg1 + 0x4e) == '\0') {
-    iVal1 = iVal1 * 0xc;
-    *(uint32_t *)(*(int32_t *)(arg1 + 0x78) + 0x14) = *(uint32_t *)(&globalData_0053f7d0 + iVal1);
-    *(uint32_t *)(*(int32_t *)(arg1 + 0x78) + 0x18) = *(uint32_t *)(&globalData_0053f7d4 + iVal1);
-    *(uint32_t *)(*(int32_t *)(arg1 + 0x78) + 0x1c) = *(uint32_t *)(&globalData_0053f7d8 + iVal1);
-    return;
+  entryOffset = *(int32_t *)(item + 0x7c);
+  *(uint32_t *)(*(int32_t *)(item + 0x78) + 0x20) = 0xffffffff;
+  Text_DrawAlt(*(uint32_t *)(item + 0x78));
+  if (*(char *)(item + 0x4e) == '\0') {
+    entryOffset = entryOffset * 0xc;
+    *(uint32_t *)(*(int32_t *)(item + 0x78) + 0x14) = *(uint32_t *)(&globalData_0053f7d0 + entryOffset);
+    *(uint32_t *)(*(int32_t *)(item + 0x78) + 0x18) = *(uint32_t *)(&globalData_0053f7d4 + entryOffset);
+    *(uint32_t *)(*(int32_t *)(item + 0x78) + 0x1c) = *(uint32_t *)(&globalData_0053f7d8 + entryOffset);
+    return 0;
   }
-  iVal1 = iVal1 * 0xc;
-  *(float *)(*(int32_t *)(arg1 + 0x78) + 0x14) = *(float *)(&globalData_0053f7d0 + iVal1) * 0.5 + 64.0;
-  *(float *)(*(int32_t *)(arg1 + 0x78) + 0x18) = *(float *)(&globalData_0053f7d4 + iVal1) * 0.5 + 64.0;
-  *(float *)(*(int32_t *)(arg1 + 0x78) + 0x1c) = *(float *)(&globalData_0053f7d8 + iVal1) * 0.5 + 64.0;
-  return;
+  entryOffset = entryOffset * 0xc;
+  *(float *)(*(int32_t *)(item + 0x78) + 0x14) = *(float *)(&globalData_0053f7d0 + entryOffset) * 0.5 + 64.0;
+  *(float *)(*(int32_t *)(item + 0x78) + 0x18) = *(float *)(&globalData_0053f7d4 + entryOffset) * 0.5 + 64.0;
+  *(float *)(*(int32_t *)(item + 0x78) + 0x1c) = *(float *)(&globalData_0053f7d8 + entryOffset) * 0.5 + 64.0;
+  return 0;
 }

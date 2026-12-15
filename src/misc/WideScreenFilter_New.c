@@ -3,7 +3,7 @@
  *
  * Name      : WideScreenFilter_New
  * Module    : misc
- * Signature : uint32_t WideScreenFilter_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
+ * Signature : uint32_t WideScreenFilter_New(uint32_t parent, uint32_t result, uint32_t group, uint32_t valueB, uint32_t unk2C, uint32_t weight, uint32_t handle, uint32_t coordX, uint32_t coordY, uint32_t barHeight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "misc.h"
 
-uint32_t WideScreenFilter_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
+uint32_t WideScreenFilter_New(uint32_t parent, uint32_t result, uint32_t group, uint32_t valueB, uint32_t unk2C, uint32_t weight, uint32_t handle, uint32_t coordX, uint32_t coordY, uint32_t barHeight)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = Task_New(arg1,globalData_00543d4e,0);
-  *(uint32_t *)(iVal1 + 0x20) = arg2;
-  *(uint32_t *)(iVal1 + 0x24) = arg3;
-  *(uint32_t *)(iVal1 + 0x28) = arg4;
-  *(uint32_t *)(iVal1 + 0x2c) = arg5;
-  *(uint32_t *)(iVal1 + 0x30) = arg6;
-  *(uint32_t *)(iVal1 + 0x34) = arg7;
-  *(uint32_t *)(iVal1 + 0x38) = arg8;
-  *(uint32_t *)(iVal1 + 0x3c) = arg9;
-  *(uint32_t *)(iVal1 + 0x40) = arg10;
-  return;
+  intValue1 = Task_New(parent,globalData_00543d4e,0);
+  *(uint32_t *)(intValue1 + 0x20) = result;
+  *(uint32_t *)(intValue1 + 0x24) = group;
+  *(uint32_t *)(intValue1 + 0x28) = valueB;
+  *(uint32_t *)(intValue1 + 0x2c) = unk2C;
+  *(uint32_t *)(intValue1 + 0x30) = weight;
+  *(uint32_t *)(intValue1 + 0x34) = handle;
+  *(uint32_t *)(intValue1 + 0x38) = coordX;
+  *(uint32_t *)(intValue1 + 0x3c) = coordY;
+  *(uint32_t *)(intValue1 + 0x40) = barHeight;
+  return 0;
 }

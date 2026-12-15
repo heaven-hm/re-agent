@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_InitTree
  * Module    : lzss
- * Signature : uint32_t Lzss_InitTree(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t Lzss_InitTree(uint32_t * tree, int32_t result)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "lzss.h"
 
-uint32_t Lzss_InitTree(uint32_t *arg1, int32_t arg2)
+uint32_t Lzss_InitTree(uint32_t * tree, int32_t result)
 {
-  uint16_t * uPtr1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  uint16_t * uintPtr1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
-  uPtr3 = arg1;
-  for (iVal2 = 0xc01; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = 0;
-    uPtr3 = uPtr3 + 1;
+  uintPtr3 = tree;
+  for (intValue2 = 0xc01; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr3 = 0;
+    uintPtr3 = uintPtr3 + 1;
   }
-  *(uint16_t *)uPtr3 = 0;
-  *(int16_t *)(arg1 + 0xc01) = arg2;
-  uPtr1 = (uint16_t *)((int32_t)arg1 + arg2 * 6);
-  *uPtr1 = 0x800;
-  uPtr1[2] = 0;
-  uPtr1[1] = 0;
-  return;
+  *(uint16_t *)uintPtr3 = 0;
+  *(int16_t *)(tree + 0xc01) = result;
+  uintPtr1 = (uint16_t *)((int32_t)tree + result * 6);
+  *uintPtr1 = 0x800;
+  uintPtr1[2] = 0;
+  uintPtr1[1] = 0;
+  return 0;
 }

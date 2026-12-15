@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_Draw
  * Module    : handicamfilter
- * Signature : uint32_t HandiCamFilter_Draw(int32_t arg1)
+ * Signature : uint32_t HandiCamFilter_Draw(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 0.727, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "handicamfilter.h"
 
-uint32_t HandiCamFilter_Draw(int32_t arg1)
+uint32_t HandiCamFilter_Draw(int32_t param1)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  char cVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  int32_t iVal8;
-  uint32_t stackU_44;
-  int32_t stackI_3c;
-  uint8_t stackArr_34 [52];
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  char mode;
+  int32_t intValue6;
+  int32_t intValue7;
+  int32_t intValue8;
+  uint32_t stackUint_44;
+  int32_t stackInt_3c;
+  uint8_t stackBytes_34 [52];
 
-  iVal6 = SortRender_Add(HandiCamFilter_DrawPrim,0x10,*(uint32_t *)(arg1 + 0x2c));
-  *(uint32_t *)(iVal6 + 4) = globalData_00935c08;
-  *(int32_t *)(iVal6 + 0xc) = arg1;
-  cVal5 = Mem_GetMode();
-  if (cVal5 == '\0') {
+  intValue6 = SortRender_Add(HandiCamFilter_DrawPrim,0x10,*(uint32_t *)(param1 + 0x2c));
+  *(uint32_t *)(intValue6 + 4) = globalData_00935c08;
+  *(int32_t *)(intValue6 + 0xc) = param1;
+  mode = Mem_GetMode();
+  if (mode == '\0') {
     Mem_SetDefaultMode();
   }
-  stackI_3c = (int32_t)(int64_t)ROUND(_globalData_00936038);
-  iVal6 = ((stackI_3c / 0x18) / 0x3c) % 0x3c;
-  Game_DataSymbolLoad(stackArr_34,string_2_2d_2_2d_2_2d_2_2d_00543e5c,iVal6 / 0x3c,iVal6,
-                      (stackI_3c / 0x18) % 0x3c,stackI_3c % 0x18);
-  iVal6 = Text_New(*(uint32_t *)(arg1 + 0x30),
+  stackInt_3c = (int32_t)(int64_t)ROUND(_globalData_00936038);
+  intValue6 = ((stackInt_3c / 0x18) / 0x3c) % 0x3c;
+  Game_DataSymbolLoad(stackBytes_34,string_2_2d_2_2d_2_2d_2_2d_00543e5c,intValue6 / 0x3c,intValue6,
+                      (stackInt_3c / 0x18) % 0x3c,stackInt_3c % 0x18);
+  intValue6 = Text_New(*(uint32_t *)(param1 + 0x30),
                    (_globalData_00bcabc0 * 0.9 + globalData_00bcabb8) - (float)_globalData_00936030,
-                   (_globalData_00bcabc4 * 0.8 + globalData_00bcabbc) - (float)_globalData_00936034,stackArr_34);
-  *(uint32_t *)(iVal6 + 0x14) = 0x42c80000;
-  *(uint32_t *)(iVal6 + 0x18) = 0x42c80000;
-  *(uint32_t *)(iVal6 + 0x1c) = 0x42c80000;
-  *(uint32_t *)(iVal6 + 0x24) = *(uint32_t *)(iVal6 + 0x24) | 0x40000;
-  *(uint32_t *)(iVal6 + 0xc) = *(uint32_t *)(arg1 + 0x2c);
-  Text_DrawAlt(iVal6);
-  Text_Free(iVal6);
-  if (cVal5 == '\0') {
+                   (_globalData_00bcabc4 * 0.8 + globalData_00bcabbc) - (float)_globalData_00936034,stackBytes_34);
+  *(uint32_t *)(intValue6 + 0x14) = 0x42c80000;
+  *(uint32_t *)(intValue6 + 0x18) = 0x42c80000;
+  *(uint32_t *)(intValue6 + 0x1c) = 0x42c80000;
+  *(uint32_t *)(intValue6 + 0x24) = *(uint32_t *)(intValue6 + 0x24) | 0x40000;
+  *(uint32_t *)(intValue6 + 0xc) = *(uint32_t *)(param1 + 0x2c);
+  Text_DrawAlt(intValue6);
+  Text_Free(intValue6);
+  if (mode == '\0') {
     Mem_ClearMode();
   }
-  stackU_44 = 0;
-  if (0.75 <= *(float *)(arg1 + 0x4c)) {
-    stackU_44 = 0x3f800000;
+  stackUint_44 = 0;
+  if (0.75 <= *(float *)(param1 + 0x4c)) {
+    stackUint_44 = 0x3f800000;
   }
-  fVal1 = _globalData_00bcabc0 * 0.07;
-  iVal6 = arg1 + 0x34;
-  iVal7 = Sprite_Height(iVal6);
-  iVal8 = Sprite_Width(iVal6);
-  fVal4 = _globalData_00bcabc0 * 0.1 + (float)_globalData_00936028 + globalData_00bcabb8;
-  fVal3 = _globalData_00bcabc4 * 0.2 + (float)_globalData_0093602c + globalData_00bcabbc;
-  fVal2 = fVal3 + ((float)iVal7 / (float)iVal8) * fVal1;
-  fVal1 = fVal4 + fVal1;
-  QVertex_DrawQuadEx(iVal6,fVal4,fVal2,fVal1,fVal2,fVal4,fVal3,fVal1,fVal3,0x43000000,0x43000000,
-                      0x43000000,*(uint32_t *)(arg1 + 0x2c),stackU_44,0,0x10c0000,0);
-  return;
+  floatValue1 = _globalData_00bcabc0 * 0.07;
+  intValue6 = param1 + 0x34;
+  intValue7 = Sprite_Height(intValue6);
+  intValue8 = Sprite_Width(intValue6);
+  floatValue4 = _globalData_00bcabc0 * 0.1 + (float)_globalData_00936028 + globalData_00bcabb8;
+  floatValue3 = _globalData_00bcabc4 * 0.2 + (float)_globalData_0093602c + globalData_00bcabbc;
+  floatValue2 = floatValue3 + ((float)intValue7 / (float)intValue8) * floatValue1;
+  floatValue1 = floatValue4 + floatValue1;
+  QVertex_DrawQuadEx(intValue6,floatValue4,floatValue2,floatValue1,floatValue2,floatValue4,floatValue3,floatValue1,floatValue3,0x43000000,0x43000000,
+                      0x43000000,*(uint32_t *)(param1 + 0x2c),stackUint_44,0,0x10c0000,0);
+  return 0;
 }

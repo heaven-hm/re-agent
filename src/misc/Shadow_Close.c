@@ -18,5 +18,5 @@
 uint32_t Shadow_Close(void)
 {
   TaskType_Free(globalData_00a5e36c);
-  return;
+  return 0;
 }

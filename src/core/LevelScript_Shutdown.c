@@ -23,5 +23,5 @@ uint32_t LevelScript_Shutdown(void)
   globalData_0054f6f2 = 0xff;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f6f0) & 0xFFFFULL))));
   QTaskList_Free(globalData_00a84564);
-  return;
+  return 0;
 }

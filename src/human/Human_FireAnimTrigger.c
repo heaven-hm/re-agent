@@ -3,7 +3,7 @@
  *
  * Name      : Human_FireAnimTrigger
  * Module    : human
- * Signature : uint32_t Human_FireAnimTrigger(int32_t arg1)
+ * Signature : uint32_t Human_FireAnimTrigger(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "human.h"
 
-uint32_t Human_FireAnimTrigger(int32_t arg1)
+uint32_t Human_FireAnimTrigger(int32_t human)
 {
-  double local_18;
-  double local_10;
-  double local_8;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  *(uint32_t *)(arg1 + 0x538) = 0xffffffff;
-  BoneObj_GetEvents(arg1 + 0x534,arg1 + 0x68);
-  if (*(int32_t *)(arg1 + 0x538) != -1) {
-    local_18 = (double)(*(float *)(arg1 + 0x78) * *(float *)(arg1 + 0x544) +
-                        *(float *)(arg1 + 0x7c) * *(float *)(arg1 + 0x548) +
-                        *(float *)(arg1 + 0x80) * *(float *)(arg1 + 0x54c) +
-                       (float)*(double *)(arg1 + 0x20));
-    local_10 = (double)(*(float *)(arg1 + 0x84) * *(float *)(arg1 + 0x544) +
-                        *(float *)(arg1 + 0x88) * *(float *)(arg1 + 0x548) +
-                        *(float *)(arg1 + 0x8c) * *(float *)(arg1 + 0x54c) +
-                       (float)*(double *)(arg1 + 0x28));
-    local_8 = (double)(*(float *)(arg1 + 0x90) * *(float *)(arg1 + 0x544) +
-                       *(float *)(arg1 + 0x94) * *(float *)(arg1 + 0x548) +
-                       *(float *)(arg1 + 0x98) * *(float *)(arg1 + 0x54c) +
-                      (float)*(double *)(arg1 + 0x30));
-    AnimTrigger_Fire(*(int32_t *)(arg1 + 0x538),arg1,&local_18);
+  *(uint32_t *)(human + 0x538) = 0xffffffff;
+  BoneObj_GetEvents(human + 0x534,human + 0x68);
+  if (*(int32_t *)(human + 0x538) != -1) {
+    localVar_18 = (double)(*(float *)(human + 0x78) * *(float *)(human + 0x544) +
+                        *(float *)(human + 0x7c) * *(float *)(human + 0x548) +
+                        *(float *)(human + 0x80) * *(float *)(human + 0x54c) +
+                       (float)*(double *)(human + 0x20));
+    localVar_10 = (double)(*(float *)(human + 0x84) * *(float *)(human + 0x544) +
+                        *(float *)(human + 0x88) * *(float *)(human + 0x548) +
+                        *(float *)(human + 0x8c) * *(float *)(human + 0x54c) +
+                       (float)*(double *)(human + 0x28));
+    localVar_8 = (double)(*(float *)(human + 0x90) * *(float *)(human + 0x544) +
+                       *(float *)(human + 0x94) * *(float *)(human + 0x548) +
+                       *(float *)(human + 0x98) * *(float *)(human + 0x54c) +
+                      (float)*(double *)(human + 0x30));
+    AnimTrigger_Fire(*(int32_t *)(human + 0x538),human,&localVar_18);
   }
-  return;
+  return 0;
 }

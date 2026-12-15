@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_WriteIndent
  * Module    : script
- * Signature : uint32_t QscGen_WriteIndent(uint32_t arg1)
+ * Signature : uint32_t QscGen_WriteIndent(uint32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-uint32_t QscGen_WriteIndent(uint32_t arg1)
+uint32_t QscGen_WriteIndent(uint32_t filePtr)
 {
-  File_Write(arg1,&globalData_00a442d0,0x14);
-  return;
+  File_Write(filePtr,&globalData_00a442d0,0x14);
+  return 0;
 }

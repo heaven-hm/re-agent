@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_ParseDef
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_ParseDef(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t AIStationaryGun_ParseDef(uint32_t unused, int32_t * valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_ParseDef(uint32_t arg1, int32_t *arg2)
+uint32_t AIStationaryGun_ParseDef(uint32_t unused, int32_t * valueA)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  long double fVal4;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t argInt;
+  long double argReal;
 
-  iVal1 = arg2[2];
-  iVal2 = *arg2;
-  Script_GetArgString(arg2[1],iVal1,iVal2,0x20);
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 1);
-  *(float *)(iVal2 + 0x28) = (float)(fVal4 * (long double)0.017453292);
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 2);
-  *(float *)(iVal2 + 0x20) = (float)(fVal4 * (long double)0.017453292);
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 3);
-  *(float *)(iVal2 + 0x24) = (float)(fVal4 * (long double)0.017453292);
-  uVal3 = Script_GetArgInt(arg2[1],iVal1 + 4);
-  *(uint32_t *)(iVal2 + 0x2c) = uVal3;
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 5);
-  *(float *)(iVal2 + 0x30) = (float)(fVal4 * (long double)0.017453292 * (long double)0.033333335);
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 6);
-  *(float *)(iVal2 + 0x34) = (float)(fVal4 * (long double)0.017453292 * (long double)0.033333335);
-  Script_GetArgString(arg2[1],iVal1 + 7,iVal2 + 0x38,0x20);
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 8);
-  *(float *)(iVal2 + 0x58) = (float)(fVal4 * (long double)0.017453292 * (long double)0.033333335);
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 9);
-  *(float *)(iVal2 + 0x5c) = (float)(fVal4 * (long double)4096.0);
-  return;
+  intValue1 = valueA[2];
+  intValue2 = *valueA;
+  Script_GetArgString(valueA[1],intValue1,intValue2,0x20);
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 1);
+  *(float *)(intValue2 + 0x28) = (float)(argReal * (long double)0.017453292);
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 2);
+  *(float *)(intValue2 + 0x20) = (float)(argReal * (long double)0.017453292);
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 3);
+  *(float *)(intValue2 + 0x24) = (float)(argReal * (long double)0.017453292);
+  argInt = Script_GetArgInt(valueA[1],intValue1 + 4);
+  *(uint32_t *)(intValue2 + 0x2c) = argInt;
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 5);
+  *(float *)(intValue2 + 0x30) = (float)(argReal * (long double)0.017453292 * (long double)0.033333335);
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 6);
+  *(float *)(intValue2 + 0x34) = (float)(argReal * (long double)0.017453292 * (long double)0.033333335);
+  Script_GetArgString(valueA[1],intValue1 + 7,intValue2 + 0x38,0x20);
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 8);
+  *(float *)(intValue2 + 0x58) = (float)(argReal * (long double)0.017453292 * (long double)0.033333335);
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 9);
+  *(float *)(intValue2 + 0x5c) = (float)(argReal * (long double)4096.0);
+  return 0;
 }

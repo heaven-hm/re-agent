@@ -3,7 +3,7 @@
  *
  * Name      : QCube_SetDetail
  * Module    : object
- * Signature : uint32_t QCube_SetDetail(uint32_t arg1)
+ * Signature : uint32_t QCube_SetDetail(uint32_t detail)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "object.h"
 
-uint32_t QCube_SetDetail(uint32_t arg1)
+uint32_t QCube_SetDetail(uint32_t detail)
 {
-  globalData_0054844c = arg1;
-  return;
+  globalData_0054844c = detail;
+  return 0;
 }

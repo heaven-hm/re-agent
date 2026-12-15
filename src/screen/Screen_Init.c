@@ -17,26 +17,26 @@
 
 uint32_t Screen_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
   globalData_005488c8 = TaskEvent_Alloc2(0);
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_Screen_005488d0,0x20,uVal1);
-  globalData_00a5e618 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),1,SubLevel_Run);
-  uVal1 = Screen_GetDrawEvent(Sound_InvokeSetMode);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),uVal1);
-  uPtr3 = &globalData_00a5e940;
-  for (iVal2 = 0x47; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = 0;
-    uPtr3 = uPtr3 + 1;
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_Screen_005488d0,0x20,rootType);
+  globalData_00a5e618 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),1,SubLevel_Run);
+  rootType = Screen_GetDrawEvent(Screen_Draw);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),rootType);
+  uintPtr3 = &globalData_00a5e940;
+  for (intValue2 = 0x47; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr3 = 0;
+    uintPtr3 = uintPtr3 + 1;
   }
   globalData_00a5ea65 = 0;
   globalData_00a5ea66 = 1;
-  return;
+  return 0;
 }

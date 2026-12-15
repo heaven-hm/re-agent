@@ -3,7 +3,7 @@
  *
  * Name      : Train_InputHandler
  * Module    : vehicle
- * Signature : uint32_t Train_InputHandler(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Train_InputHandler(int32_t task, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_InputHandler(int32_t arg1, int32_t *arg2)
+uint32_t Train_InputHandler(int32_t task, int32_t * message)
 {
-  float fVal1;
+  float floatValue1;
 
-  if (*(int32_t *)arg2[1] != -0x40800000) {
-    *(int32_t *)(arg1 + 0x730) = *(int32_t *)arg2[1];
+  if (*(int32_t *)message[1] != -0x40800000) {
+    *(int32_t *)(task + 0x730) = *(int32_t *)message[1];
   }
-  if (*arg2 == 0) {
-    *(uint32_t *)(arg2[1] + 4) = 0xc0000000;
-    *(uint32_t *)(arg1 + 0x768) = *(uint32_t *)(arg1 + 0x76c);
-    PhysicsObj_SetPhysType(arg1,0);
-    Vehicle_ResetControls(arg1);
-    Vehicle_DeleteParts(arg1);
-    Vehicle_NewParts(arg1);
-    Train_Place(arg1,1);
-    fVal1 = *(float *)(arg1 + 0x754) * *(float *)(arg1 + 0x758) * 37.925926;
-    *(float *)(arg1 + 0x764) = fVal1;
-    *(float *)(arg1 + 0x108) = fVal1;
-    *(uint32_t *)(arg1 + 0x10c) = 0;
-    *(uint32_t *)(arg1 + 0x110) = 0;
-    Body_Update(arg1 + 0xf0);
-    *(uint32_t *)(arg1 + 0x730) = *(uint32_t *)(arg1 + 0x758);
-    *(uint32_t *)(arg1 + 0x720) = *(uint32_t *)(arg1 + 0x758);
-    return;
+  if (*message == 0) {
+    *(uint32_t *)(message[1] + 4) = 0xc0000000;
+    *(uint32_t *)(task + 0x768) = *(uint32_t *)(task + 0x76c);
+    PhysicsObj_SetPhysType(task,0);
+    Vehicle_ResetControls(task);
+    Vehicle_DeleteParts(task);
+    Vehicle_NewParts(task);
+    Train_Place(task,1);
+    floatValue1 = *(float *)(task + 0x754) * *(float *)(task + 0x758) * 37.925926;
+    *(float *)(task + 0x764) = floatValue1;
+    *(float *)(task + 0x108) = floatValue1;
+    *(uint32_t *)(task + 0x10c) = 0;
+    *(uint32_t *)(task + 0x110) = 0;
+    Body_Update(task + 0xf0);
+    *(uint32_t *)(task + 0x730) = *(uint32_t *)(task + 0x758);
+    *(uint32_t *)(task + 0x720) = *(uint32_t *)(task + 0x758);
+    return 0;
   }
-  if (*(float *)(arg1 + 0x730) <= *(float *)(arg1 + 0x720)) {
-    if ((*(float *)(arg1 + 0x730) < *(float *)(arg1 + 0x720)) &&
-       (fVal1 = *(float *)(arg1 + 0x720) - *(float *)(arg1 + 0x750),
-       *(float *)(arg1 + 0x720) = fVal1, fVal1 < *(float *)(arg1 + 0x730))) {
-      *(uint32_t *)(arg1 + 0x720) = *(uint32_t *)(arg1 + 0x730);
+  if (*(float *)(task + 0x730) <= *(float *)(task + 0x720)) {
+    if ((*(float *)(task + 0x730) < *(float *)(task + 0x720)) &&
+       (floatValue1 = *(float *)(task + 0x720) - *(float *)(task + 0x750),
+       *(float *)(task + 0x720) = floatValue1, floatValue1 < *(float *)(task + 0x730))) {
+      *(uint32_t *)(task + 0x720) = *(uint32_t *)(task + 0x730);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x750) + *(float *)(arg1 + 0x720);
-    *(float *)(arg1 + 0x720) = fVal1;
-    if (*(float *)(arg1 + 0x730) < fVal1) {
-      *(uint32_t *)(arg1 + 0x720) = *(uint32_t *)(arg1 + 0x730);
+    floatValue1 = *(float *)(task + 0x750) + *(float *)(task + 0x720);
+    *(float *)(task + 0x720) = floatValue1;
+    if (*(float *)(task + 0x730) < floatValue1) {
+      *(uint32_t *)(task + 0x720) = *(uint32_t *)(task + 0x730);
     }
   }
-  fVal1 = *(float *)(arg1 + 0x754) * *(float *)(arg1 + 0x720) * 4.096e+06 * 9.259259e-06;
-  *(float *)(arg1 + 0x764) = fVal1;
-  *(float *)(arg1 + 0x108) = fVal1;
-  *(uint32_t *)(arg1 + 0x10c) = 0;
-  *(uint32_t *)(arg1 + 0x110) = 0;
-  Body_Update(arg1 + 0xf0);
-  fVal1 = *(float *)(arg1 + 0x764);
-  if (*(char *)(arg1 + 0x880) != '\0') {
-    fVal1 = -fVal1;
+  floatValue1 = *(float *)(task + 0x754) * *(float *)(task + 0x720) * 4.096e+06 * 9.259259e-06;
+  *(float *)(task + 0x764) = floatValue1;
+  *(float *)(task + 0x108) = floatValue1;
+  *(uint32_t *)(task + 0x10c) = 0;
+  *(uint32_t *)(task + 0x110) = 0;
+  Body_Update(task + 0xf0);
+  floatValue1 = *(float *)(task + 0x764);
+  if (*(char *)(task + 0x880) != '\0') {
+    floatValue1 = -floatValue1;
   }
-  *(float *)(arg1 + 0x768) = fVal1 + *(float *)(arg1 + 0x768);
-  Vehicle_RunParts(arg1);
-  Train_Place(arg1,0);
-  return;
+  *(float *)(task + 0x768) = floatValue1 + *(float *)(task + 0x768);
+  Vehicle_RunParts(task);
+  Train_Place(task,0);
+  return 0;
 }

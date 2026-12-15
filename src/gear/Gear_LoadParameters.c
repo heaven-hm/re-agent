@@ -3,7 +3,7 @@
  *
  * Name      : Gear_LoadParameters
  * Module    : gear
- * Signature : uint32_t Gear_LoadParameters(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Gear_LoadParameters(int32_t param1, uint32_t * param2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "gear.h"
 
-uint32_t Gear_LoadParameters(int32_t arg1, uint32_t *arg2)
+uint32_t Gear_LoadParameters(int32_t param1, uint32_t * param2)
 {
-  float fVal1;
-  double dVal2;
-  float * fPtr3;
-  double * dPtr4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  double * dPtr7;
-  double * dPtr8;
-  long double fVal9;
-  double stackD_30;
-  double stackD_28;
-  double stackD_20;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  float floatValue1;
+  double doubleValue2;
+  float * floatPtr3;
+  double * doublePtr4;
+  uint32_t world;
+  int32_t intValue6;
+  double * doublePtr7;
+  double * doublePtr8;
+  long double radius;
+  double stackDouble_30;
+  double stackDouble_28;
+  double stackDouble_20;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  fPtr3 = (float *)arg2[1];
-  dVal2 = (double)(*fPtr3 * (float)*(double *)(arg1 + 0xf0) +
-                  fPtr3[1] * (float)*(double *)(arg1 + 0xf8) +
-                  fPtr3[2] * (float)*(double *)(arg1 + 0x100));
-  stackD_18 = dVal2;
-  stackD_10 = (double)(fPtr3[3] * (float)*(double *)(arg1 + 0xf0) +
-                      fPtr3[4] * (float)*(double *)(arg1 + 0xf8) +
-                      fPtr3[5] * (float)*(double *)(arg1 + 0x100));
-  dPtr4 = (double *)*arg2;
-  stackD_8 = (double)(fPtr3[6] * (float)*(double *)(arg1 + 0xf0) +
-                     fPtr3[7] * (float)*(double *)(arg1 + 0xf8) +
-                     fPtr3[8] * (float)*(double *)(arg1 + 0x100));
-  dPtr7 = &stackD_18;
-  dPtr8 = &stackD_30;
-  for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
-    *(uint32_t *)dPtr8 = *(uint32_t *)dPtr7;
-    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
-    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
+  floatPtr3 = (float *)param2[1];
+  doubleValue2 = (double)(*floatPtr3 * (float)*(double *)(param1 + 0xf0) +
+                  floatPtr3[1] * (float)*(double *)(param1 + 0xf8) +
+                  floatPtr3[2] * (float)*(double *)(param1 + 0x100));
+  stackDouble_18 = doubleValue2;
+  stackDouble_10 = (double)(floatPtr3[3] * (float)*(double *)(param1 + 0xf0) +
+                      floatPtr3[4] * (float)*(double *)(param1 + 0xf8) +
+                      floatPtr3[5] * (float)*(double *)(param1 + 0x100));
+  doublePtr4 = (double *)*param2;
+  stackDouble_8 = (double)(floatPtr3[6] * (float)*(double *)(param1 + 0xf0) +
+                     floatPtr3[7] * (float)*(double *)(param1 + 0xf8) +
+                     floatPtr3[8] * (float)*(double *)(param1 + 0x100));
+  doublePtr7 = &stackDouble_18;
+  doublePtr8 = &stackDouble_30;
+  for (intValue6 = 6; intValue6 != 0; intValue6 = intValue6 + -1) {
+    *(uint32_t *)doublePtr8 = *(uint32_t *)doublePtr7;
+    doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
+    doublePtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 4));
   }
-  stackD_30 = dVal2 + *dPtr4;
-  stackD_28 = stackD_28 + dPtr4[1];
-  stackD_20 = stackD_20 + dPtr4[2];
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  stackDouble_30 = doubleValue2 + *doublePtr4;
+  stackDouble_28 = stackDouble_28 + doublePtr4[1];
+  stackDouble_20 = stackDouble_20 + doublePtr4[2];
+  if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+    floatValue1 = *(float *)(param1 + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(param1 + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(param1 + 0x98) <= floatValue1) {
+    if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+      floatValue1 = *(float *)(param1 + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(param1 + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(param1 + 0x98);
   }
-  fVal9 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  uVal5 = Game_GetWorld(arg1,&stackD_30,(float)(fVal9 * (long double)fVal1));
-  DynCube_Move(uVal5);
-  Gear_SetMatrix(arg1,arg2[1]);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(param1 + 0x6c));
+  world = Game_GetWorld(param1,&stackDouble_30,(float)(radius * (long double)floatValue1));
+  DynCube_Move(world);
+  Gear_SetMatrix(param1,param2[1]);
+  return 0;
 }

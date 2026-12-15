@@ -3,7 +3,7 @@
  *
  * Name      : SoundList_Add
  * Module    : sound
- * Signature : uint32_t SoundList_Add(int32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4)
+ * Signature : uint32_t SoundList_Add(int32_t lists, int32_t key1, uint32_t key2, int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundList_Add(int32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4)
+uint32_t SoundList_Add(int32_t lists, int32_t key1, uint32_t key2, int32_t text)
 {
-  List_AddTail(arg1 + arg2 * 0xc,arg4);
-  *(int32_t *)(arg4 + 8) = arg2;
-  *(uint32_t *)(arg4 + 0xc) = arg3;
-  return;
+  List_AddTail(lists + key1 * 0xc,text);
+  *((int32_t *)igi_ptr((uintptr_t)((text + 8)))) = key1;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xc)))) = key2;
+  return 0;
 }

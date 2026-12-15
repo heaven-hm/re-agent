@@ -3,7 +3,7 @@
  *
  * Name      : FlashTask_Delete
  * Module    : misc
- * Signature : uint32_t FlashTask_Delete(int32_t arg1)
+ * Signature : uint32_t FlashTask_Delete(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t FlashTask_Delete(int32_t arg1)
+uint32_t FlashTask_Delete(int32_t task)
 {
   PointLightObj_Delete
-            (*(uint32_t *)(arg1 + 0x24),*(uint32_t *)(arg1 + 0x20));
-  return;
+            (*(uint32_t *)(task + 0x24),*(uint32_t *)(task + 0x20));
+  return 0;
 }

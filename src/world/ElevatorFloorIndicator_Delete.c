@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Delete
  * Module    : world
- * Signature : uint32_t ElevatorFloorIndicator_Delete(int32_t arg1)
+ * Signature : uint32_t ElevatorFloorIndicator_Delete(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-uint32_t ElevatorFloorIndicator_Delete(int32_t arg1)
+uint32_t ElevatorFloorIndicator_Delete(int32_t filePtr)
 {
-  VarString_Free(arg1 + 0x1a4);
-  VarString_Free(arg1 + 500);
-  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
-  return;
+  VarString_Free(filePtr + 0x1a4);
+  VarString_Free(filePtr + 500);
+  DynCube_Remove(*(uint32_t *)(filePtr + 0x68),filePtr);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_SetFont
  * Module    : handicamfilter
- * Signature : uint32_t HandiCamFilter_SetFont(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t HandiCamFilter_SetFont(uint32_t name, uint32_t coordX, uint32_t coordY)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "handicamfilter.h"
 
-uint32_t HandiCamFilter_SetFont(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t HandiCamFilter_SetFont(uint32_t name, uint32_t coordX, uint32_t coordY)
 {
-  globalData_00936024 = arg1;
-  _globalData_00936030 = arg2;
-  _globalData_00936034 = arg3;
-  return;
+  globalData_00936024 = name;
+  _globalData_00936030 = coordX;
+  _globalData_00936034 = coordY;
+  return 0;
 }

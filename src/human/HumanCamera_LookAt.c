@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_LookAt
  * Module    : human
- * Signature : uint32_t HumanCamera_LookAt(float *arg1, double *arg2, double *arg3)
+ * Signature : uint32_t HumanCamera_LookAt(float * out, double * from, double * targetOffset)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_LookAt(float *arg1, double *arg2, double *arg3)
+uint32_t HumanCamera_LookAt(float * out, double * from, double * targetOffset)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float local_3c;
-  float local_38;
-  uint64_t local_24;
-  double local_1c;
-  double local_14;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float localVar_3c;
+  float localVar_38;
+  uint64_t localVar_24;
+  double localVar_1c;
+  double localVar_14;
 
-  local_24 = *arg3 - *arg2;
-  local_1c = arg3[1] - arg2[1];
-  local_14 = arg3[2] - arg2[2];
-  if ((local_24 == 0.0) && (local_1c == 0.0)) {
-    fVal4 = 0.0;
-    local_24 = 0.0;
-    local_1c = 1.0;
+  localVar_24 = *targetOffset - *from;
+  localVar_1c = targetOffset[1] - from[1];
+  localVar_14 = targetOffset[2] - from[2];
+  if ((localVar_24 == 0.0) && (localVar_1c == 0.0)) {
+    floatValue4 = 0.0;
+    localVar_24 = 0.0;
+    localVar_1c = 1.0;
   }
   else {
-    Vec3d_Normalize(&local_24);
-    fVal4 = (float)local_14;
+    Vec3d_Normalize(&localVar_24);
+    floatValue4 = (float)localVar_14;
   }
-  fVal2 = (float)local_24;
-  fVal3 = (float)local_1c;
-  local_3c = fVal3 - 0.0;
-  local_38 = -(fVal2 - 0.0);
-  if ((local_3c == 0.0) && (local_38 == 0.0)) {
-    fVal1 = 0.0;
+  floatValue2 = (float)localVar_24;
+  floatValue3 = (float)localVar_1c;
+  localVar_3c = floatValue3 - 0.0;
+  localVar_38 = -(floatValue2 - 0.0);
+  if ((localVar_3c == 0.0) && (localVar_38 == 0.0)) {
+    floatValue1 = 0.0;
   }
   else {
-    fVal1 = 1.0 / SQRT(local_38 * local_38 + local_3c * local_3c + 0.0);
-    local_3c = local_3c * fVal1;
-    local_38 = local_38 * fVal1;
-    fVal1 = fVal1 * 0.0;
+    floatValue1 = 1.0 / SQRT(localVar_38 * localVar_38 + localVar_3c * localVar_3c + 0.0);
+    localVar_3c = localVar_3c * floatValue1;
+    localVar_38 = localVar_38 * floatValue1;
+    floatValue1 = floatValue1 * 0.0;
   }
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 0, local_38 * fVal4 - fVal1 * fVal3);
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 4, -(local_3c * fVal4 - fVal1 * fVal2));
-  fVal5 = local_3c * fVal3 - local_38 * fVal2;
-  if ((((float)local_24 != 0.0) || (igi_subpiece32((const void *)&(local_24), 4) != 0.0)) || (fVal5 != 0.0)) {
-    fVal6 = 1.0 / SQRT(fVal5 * fVal5 +
-                       igi_subpiece32((const void *)&(local_24), 4) * igi_subpiece32((const void *)&(local_24), 4) + (float)local_24 * (float)local_24);
-    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 0, (float)local_24 * fVal6);
-    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 4, igi_subpiece32((const void *)&(local_24), 4) * fVal6);
-    fVal5 = fVal5 * fVal6;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_24))){(const void *)&(localVar_24)}), 0, localVar_38 * floatValue4 - floatValue1 * floatValue3);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_24))){(const void *)&(localVar_24)}), 4, -(localVar_3c * floatValue4 - floatValue1 * floatValue2));
+  floatValue5 = localVar_3c * floatValue3 - localVar_38 * floatValue2;
+  if ((((float)localVar_24 != 0.0) || (igi_subpiece32((const void *)&(localVar_24), 4) != 0.0)) || (floatValue5 != 0.0)) {
+    floatValue6 = 1.0 / SQRT(floatValue5 * floatValue5 +
+                       igi_subpiece32((const void *)&(localVar_24), 4) * igi_subpiece32((const void *)&(localVar_24), 4) + (float)localVar_24 * (float)localVar_24);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_24))){(const void *)&(localVar_24)}), 0, (float)localVar_24 * floatValue6);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_24))){(const void *)&(localVar_24)}), 4, igi_subpiece32((const void *)&(localVar_24), 4) * floatValue6);
+    floatValue5 = floatValue5 * floatValue6;
   }
-  *arg1 = local_3c;
-  arg1[3] = local_38;
-  arg1[6] = fVal1;
-  arg1[1] = fVal2;
-  arg1[7] = fVal4;
-  arg1[4] = fVal3;
-  arg1[2] = (float)local_24;
-  arg1[5] = igi_subpiece32((const void *)&(local_24), 4);
-  arg1[8] = fVal5;
-  return;
+  *out = localVar_3c;
+  out[3] = localVar_38;
+  out[6] = floatValue1;
+  out[1] = floatValue2;
+  out[7] = floatValue4;
+  out[4] = floatValue3;
+  out[2] = (float)localVar_24;
+  out[5] = igi_subpiece32((const void *)&(localVar_24), 4);
+  out[8] = floatValue5;
+  return 0;
 }

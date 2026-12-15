@@ -18,5 +18,5 @@
 uint32_t Spas12_Close(void)
 {
   TaskType_Free(globalData_005be350);
-  return;
+  return 0;
 }

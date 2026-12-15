@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Changed
  * Module    : menu
- * Signature : uint32_t TextBox_Changed(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t TextBox_Changed(int32_t textBox, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "menu.h"
 
-uint32_t TextBox_Changed(int32_t arg1, uint32_t arg2)
+uint32_t TextBox_Changed(int32_t textBox, uint32_t arg)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
+  int32_t font;
+  uint32_t changedEvent;
+  uint32_t type;
 
-  VarString_Bind(arg1 + 0x21a4,arg1);
-  VarString_Bind(arg1 + 0x21f4,arg1);
-  if (*(int32_t *)(arg1 + 0x94) != 0) {
-    Text_Free(*(int32_t *)(arg1 + 0x94));
-    *(uint32_t *)(arg1 + 0x94) = 0;
+  VarString_Bind(textBox + 0x21a4,textBox);
+  VarString_Bind(textBox + 0x21f4,textBox);
+  if (*(int32_t *)(textBox + 0x94) != 0) {
+    Text_Free(*(int32_t *)(textBox + 0x94));
+    *(uint32_t *)(textBox + 0x94) = 0;
   }
-  if (*(int32_t *)(arg1 + 0x44) != 0) {
-    iVal1 = MenuManager_FindFont(*(int32_t *)(arg1 + 0x44),arg1 + 0x54);
-    *(int32_t *)(arg1 + 0x98) = iVal1;
-    if (iVal1 != 0) {
-      iVal1 = Text_New(iVal1,0,0,&globalData_00567c74);
-      *(int32_t *)(arg1 + 0x94) = iVal1;
-      *(uint32_t *)(iVal1 + 0x20) = 0;
+  if (*(int32_t *)(textBox + 0x44) != 0) {
+    font = MenuManager_FindFont(*(int32_t *)(textBox + 0x44),textBox + 0x54);
+    *(int32_t *)(textBox + 0x98) = font;
+    if (font != 0) {
+      font = Text_New(font,0,0,&globalData_00567c74);
+      *(int32_t *)(textBox + 0x94) = font;
+      *(uint32_t *)(font + 0x20) = 0;
     }
   }
-  uVal2 = Param_GetChangedEvent();
-  uVal3 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uVal3 & 0xffff)])(arg1,arg2);
-  return;
+  changedEvent = Param_GetChangedEvent();
+  type = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(textBox,arg);
+  return 0;
 }

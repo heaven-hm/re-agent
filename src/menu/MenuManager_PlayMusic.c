@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_PlayMusic
  * Module    : menu
- * Signature : uint32_t MenuManager_PlayMusic(int32_t arg1)
+ * Signature : uint32_t MenuManager_PlayMusic(int32_t minimap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_PlayMusic(int32_t arg1)
+uint32_t MenuManager_PlayMusic(int32_t minimap)
 {
-  uint32_t uVal1;
+  uint32_t hBucket;
 
-  if (*(int32_t *)(arg1 + 0x2838) == 0) {
-    uVal1 = Sound_HashBucket(string_menu_music_00539a64);
-    *(uint32_t *)(arg1 + 0x2830) = uVal1;
-    uVal1 = Sound_HashName(string_menu_music_00539a64);
-    *(uint32_t *)(arg1 + 0x2834) = uVal1;
-    *(uint32_t *)(arg1 + 0x283c) = 0x30;
-    SoundParams_Init(arg1 + 0x2840);
+  if (*(int32_t *)(minimap + 0x2838) == 0) {
+    hBucket = Sound_HashBucket(string_menu_music_00539a64);
+    *(uint32_t *)(minimap + 0x2830) = hBucket;
+    hBucket = Sound_HashName(string_menu_music_00539a64);
+    *(uint32_t *)(minimap + 0x2834) = hBucket;
+    *(uint32_t *)(minimap + 0x283c) = 0x30;
+    SoundParams_Init(minimap + 0x2840);
   }
-  SoundHandle_Play(arg1 + 0x2830);
-  return;
+  SoundHandle_Play(minimap + 0x2830);
+  return 0;
 }

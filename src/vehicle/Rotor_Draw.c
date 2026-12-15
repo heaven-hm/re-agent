@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_Draw
  * Module    : vehicle
- * Signature : uint32_t Rotor_Draw(int32_t arg1)
+ * Signature : uint32_t Rotor_Draw(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_Draw(int32_t arg1)
+uint32_t Rotor_Draw(int32_t object)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
-  uint32_t stackArr_40 [6];
-  uint32_t stackArr_28 [10];
+  int32_t alloc;
+  uint32_t active;
+  uint32_t event2;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
+  uint32_t stackBytes_40 [6];
+  uint32_t stackBytes_28 [10];
 
-  iVal2 = Frame_Alloc(0x24);
-  *(uint32_t *)(iVal2 + 4) = globalData_0057bd14;
-  *(int32_t *)(iVal2 + 0xc) = arg1;
-  uVal3 = Light_GetActive(iVal2 + 0x18);
-  *(uint32_t *)(iVal2 + 0x14) = uVal3;
-  Haze_GetVisible(iVal2 + 0x20,iVal2 + 0x1c);
-  Primitive_Draw(iVal2);
-  uPtr5 = (uint32_t *)(arg1 + 0x20);
-  uPtr7 = stackArr_40;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr7 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr7 = uPtr7 + 1;
+  alloc = Frame_Alloc(0x24);
+  *(uint32_t *)(alloc + 4) = globalData_0057bd14;
+  *(int32_t *)(alloc + 0xc) = object;
+  active = Light_GetActive(alloc + 0x18);
+  *(uint32_t *)(alloc + 0x14) = active;
+  Haze_GetVisible(alloc + 0x20,alloc + 0x1c);
+  Primitive_Draw(alloc);
+  uintPtr5 = (uint32_t *)(object + 0x20);
+  uintPtr7 = stackBytes_40;
+  for (alloc = 6; alloc != 0; alloc = alloc + -1) {
+    *uintPtr7 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr7 = uintPtr7 + 1;
   }
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  uPtr7 = stackArr_28;
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr7 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr7 = uPtr7 + 1;
+  uintPtr5 = (uint32_t *)(object + 0x70);
+  uintPtr7 = stackBytes_28;
+  for (alloc = 10; alloc != 0; alloc = alloc + -1) {
+    *uintPtr7 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr7 = uintPtr7 + 1;
   }
-  uPtr6 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
+  uintPtr6 = *(uint32_t **)(object + 8);
+  if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr6;
+      ptrVal1 = (int32_t *)*uintPtr6;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal4 = 0;
+        event2 = 0;
       }
       else {
-        uVal4 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        event2 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = event2;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal4 = RigidDynCubeObj_GetEvent2();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0)
+      event2 = RigidDynCubeObj_GetEvent2();
+      if ((CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
-                  (uPtr6,stackArr_40);
+        (*(CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])
+                  (uintPtr6,stackBytes_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr6 != (uint32_t *)0x0);
+      uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

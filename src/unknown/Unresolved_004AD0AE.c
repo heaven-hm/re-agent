@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD0AE
  * Module    : unknown
- * Signature : uint8_t Unresolved_004AD0AE(uint32_t arg1)
+ * Signature : uint8_t Unresolved_004AD0AE(uint32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-uint8_t Unresolved_004AD0AE(uint32_t arg1)
+uint8_t Unresolved_004AD0AE(uint32_t param1)
 {
-  if (arg1 < globalData_00c32540) {
-    return *(uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + 4 + (arg1 & 0x1f) * 8) & 0x40;
+  if (param1 < globalData_00c32540) {
+    return *(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + (param1 & 0x1f) * 8) & 0x40;
   }
   return 0;
 }

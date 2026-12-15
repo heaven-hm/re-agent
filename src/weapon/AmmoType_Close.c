@@ -18,5 +18,5 @@
 uint32_t AmmoType_Close(void)
 {
   globalData_005c10e4 = 0;
-  return;
+  return 0;
 }

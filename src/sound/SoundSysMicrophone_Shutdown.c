@@ -21,5 +21,5 @@ uint32_t SoundSysMicrophone_Shutdown(void)
 
   TaskEvent_Free(globalData_0054db6a);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))));
-  return;
+  return 0;
 }

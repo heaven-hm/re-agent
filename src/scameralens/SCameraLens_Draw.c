@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Draw
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_Draw(double arg1)
+ * Signature : uint32_t SCameraLens_Draw(double length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,75 +15,75 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_Draw(double arg1)
+uint32_t SCameraLens_Draw(double length)
 {
-  int32_t iVal1;
-  float fVal2;
-  uint32_t uVal3;
-  uint32_t stackU_50;
-  uint32_t stackU_4c;
-  float stackF_40;
-  float stackF_3c;
-  float stackF_38;
-  float stackF_34;
-  float stackF_30;
-  float stackF_2c;
-  float stackF_28;
-  float stackF_24;
-  float stackF_20;
-  float stackF_1c;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  int32_t intValue1;
+  float floatValue2;
+  uint32_t type;
+  uint32_t stackUint_50;
+  uint32_t stackUint_4c;
+  float stackFloat_40;
+  float stackFloat_3c;
+  float stackFloat_38;
+  float stackFloat_34;
+  float stackFloat_30;
+  float stackFloat_2c;
+  float stackFloat_28;
+  float stackFloat_24;
+  float stackFloat_20;
+  float stackFloat_1c;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  fVal2 = arg1;
-  iVal1 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x25d0));
-  if (*(char *)(iVal1 + 0x168) != '\0') {
-    Model_GetPoint(&stackD_18,arg1,0);
-    stackD_18 = stackD_18 + *(double *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x20));
-    stackD_10 = stackD_10 + *(double *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x28));
-    stackD_8 = stackD_8 + *(double *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x30));
-    TransContext_Project(&stackF_38,&arg1,&stackD_18);
-    if (0.0 < arg1) {
-      if ((*(char *)(iVal1 + 0x169) == '\0') && (*(int32_t *)(iVal1 + 0x16c) == 0)) {
-        stackU_4c = 0;
-        stackU_50 = 0x43000000;
-        if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x25d8)) == 0) {
-          stackF_40 = 307.2;
-          stackF_3c = 307.2;
-          stackU_4c = 0;
-          stackU_50 = 0x42800000;
+  floatValue2 = length;
+  intValue1 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)length + 0x25d0));
+  if (*(char *)(intValue1 + 0x168) != '\0') {
+    Model_GetPoint(&stackDouble_18,length,0);
+    stackDouble_18 = stackDouble_18 + *(double *)(uintptr_t)(int64_t)(((int32_t)floatValue2 + 0x20));
+    stackDouble_10 = stackDouble_10 + *(double *)(uintptr_t)(int64_t)(((int32_t)floatValue2 + 0x28));
+    stackDouble_8 = stackDouble_8 + *(double *)(uintptr_t)(int64_t)(((int32_t)floatValue2 + 0x30));
+    TransContext_Project(&stackFloat_38,&length,&stackDouble_18);
+    if (0.0 < length) {
+      if ((*(char *)(intValue1 + 0x169) == '\0') && (*(int32_t *)(intValue1 + 0x16c) == 0)) {
+        stackUint_4c = 0;
+        stackUint_50 = 0x43000000;
+        if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue2 + 0x25d8)) == 0) {
+          stackFloat_40 = 307.2;
+          stackFloat_3c = 307.2;
+          stackUint_4c = 0;
+          stackUint_50 = 0x42800000;
         }
         else {
-          stackF_40 = 819.2;
-          stackF_3c = 819.2;
+          stackFloat_40 = 819.2;
+          stackFloat_3c = 819.2;
         }
       }
       else {
-        stackU_4c = 0x43000000;
-        stackU_50 = 0;
-        if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x25d8)) == 0) {
-          stackF_40 = 512.0;
-          stackF_3c = 512.0;
+        stackUint_4c = 0x43000000;
+        stackUint_50 = 0;
+        if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue2 + 0x25d8)) == 0) {
+          stackFloat_40 = 512.0;
+          stackFloat_3c = 512.0;
         }
         else {
-          stackF_40 = 1433.6;
-          stackF_3c = 1433.6;
+          stackFloat_40 = 1433.6;
+          stackFloat_3c = 1433.6;
         }
       }
-      TransContext_ScaleSize(&stackF_40,&stackF_40,arg1);
-      stackF_30 = stackF_38 - stackF_40;
-      stackF_24 = stackF_34 - stackF_3c;
-      stackF_28 = stackF_38 + stackF_40;
-      stackF_2c = stackF_34 + stackF_3c;
-      stackF_20 = stackF_30;
-      stackF_1c = stackF_24;
-      QVertex_DrawQuadEx(globalData_0057c17c + 0x18,stackF_30,stackF_24,stackF_28,stackF_24,stackF_30,
-                          stackF_2c,stackF_28,stackF_2c,stackU_4c,stackU_50,0,arg1,0x3f000000,0,
+      TransContext_ScaleSize(&stackFloat_40,&stackFloat_40,length);
+      stackFloat_30 = stackFloat_38 - stackFloat_40;
+      stackFloat_24 = stackFloat_34 - stackFloat_3c;
+      stackFloat_28 = stackFloat_38 + stackFloat_40;
+      stackFloat_2c = stackFloat_34 + stackFloat_3c;
+      stackFloat_20 = stackFloat_30;
+      stackFloat_1c = stackFloat_24;
+      QVertex_DrawQuadEx(globalData_0057c17c + 0x18,stackFloat_30,stackFloat_24,stackFloat_28,stackFloat_24,stackFloat_30,
+                          stackFloat_2c,stackFloat_28,stackFloat_2c,stackUint_4c,stackUint_50,0,length,0x3f000000,0,
                           0x1040008,0);
     }
   }
-  uVal3 = RigidDynCubeObj_GetType();
-  (**(CodePointer **)(&globalData_00a982e0 + (uVal3 & 0xffff) * 4))(fVal2,0);
-  return;
+  type = RigidDynCubeObj_GetType();
+  (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(floatValue2,0);
+  return 0;
 }

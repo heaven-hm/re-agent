@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use33Update
  * Module    : human
- * Signature : uint32_t HumanPlayer_Use33Update(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_Use33Update(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Use33Update(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_Use33Update(int32_t stateMachine, int32_t human)
 {
-  CodePointer * cPtr1;
-  bool bVal2;
-  uint32_t uVal3;
+  CodePointer * charPtr1;
+  bool byteValue2;
+  uint32_t climbObject;
 
-  uVal3 = Human_GetClimbObject(arg2);
-  bVal2 = false;
-  if ((*(float *)(arg2 + 0x1d4) != 0.0) && (*(float *)(arg2 + 0x134) == 0.0)) {
-    bVal2 = true;
+  climbObject = Human_GetClimbObject(human);
+  byteValue2 = false;
+  if ((*(float *)(human + 0x1d4) != 0.0) && (*(float *)(human + 0x134) == 0.0)) {
+    byteValue2 = true;
   }
-  if (((*(uint32_t *)(arg1 + 8) & 0x20000) != 0) || (bVal2)) {
-    *(uint8_t *)(arg2 + 0x4d0) = 1;
-    HumanPlayer_ClearFlagD44(arg2);
-    HumanView_UnlockPitch(*(uint32_t *)(arg2 + 0x4ec));
-    Human_UnfreezeView(arg2);
-    StationaryGun_Release(uVal3);
-    Human_EndUse(arg2);
-    Human_SetClimbObject(arg2,0);
-    Human_ClearPlatform(arg2);
-    Human_ClearExactMotion(arg2);
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0;
-    cPtr1 = (CodePointer *)**(uint32_t **)(arg1 + 4);
-    *(CodePointer **)(arg1 + 0x14) = cPtr1;
-    (*cPtr1)(arg1,arg2);
+  if (((*(uint32_t *)(stateMachine + 8) & 0x20000) != 0) || (byteValue2)) {
+    *(uint8_t *)(human + 0x4d0) = 1;
+    HumanPlayer_ClearFlagD44(human);
+    HumanView_UnlockPitch(*(uint32_t *)(human + 0x4ec));
+    Human_UnfreezeView(human);
+    StationaryGun_Release(climbObject);
+    Human_EndUse(human);
+    Human_SetClimbObject(human,0);
+    Human_ClearPlatform(human);
+    Human_ClearExactMotion(human);
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 0;
+    charPtr1 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr1;
+    (*charPtr1)(stateMachine,human);
   }
-  return;
+  return 0;
 }

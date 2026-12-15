@@ -17,5 +17,5 @@
 
 uint32_t Level_GetTick(void)
 {
-  return *(uint32_t *)(globalData_00a758a4 + 0x28);
+  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a758a4 + 0x28))));
 }

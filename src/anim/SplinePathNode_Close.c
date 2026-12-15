@@ -22,5 +22,5 @@ uint32_t SplinePathNode_Close(void)
   QTaskList_Free(globalData_00a8374c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))));
   globalData_0054ed4c = 0x181;
-  return;
+  return 0;
 }

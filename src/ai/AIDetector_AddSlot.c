@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_AddSlot
  * Module    : ai
- * Signature : uint32_t * AIDetector_AddSlot(int32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4)
+ * Signature : uint32_t * AIDetector_AddSlot(int32_t data, uint32_t list, uint32_t task, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "ai.h"
 
-uint32_t * AIDetector_AddSlot(int32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4)
+uint32_t * AIDetector_AddSlot(int32_t data, uint32_t list, uint32_t task, int32_t index)
 {
-  uint32_t uVal1;
-  uint32_t * uPtr2;
+  uint32_t frames;
+  uint32_t * uintPtr2;
 
-  uPtr2 = (uint32_t *)((arg4 * 3 + 3) * 0x10 + arg1);
-  uVal1 = TaskRef_Add(arg3);
-  uPtr2[2] = uVal1;
-  uPtr2[4] = 0;
-  uPtr2[5] = 0;
-  uVal1 = Flow_GetFrames();
-  uPtr2[8] = 0;
-  uPtr2[6] = uVal1;
-  uPtr2[9] = 0;
-  *(uint8_t *)(uPtr2 + 10) = 0;
-  *(uint8_t *)((int32_t)uPtr2 + 0x29) = 0;
-  *(uint8_t *)((int32_t)uPtr2 + 0x2a) = 1;
-  uPtr2[1] = 0;
-  *uPtr2 = 0;
-  List_AddTail(arg2,uPtr2);
-  return uPtr2;
+  uintPtr2 = (uint32_t *)((index * 3 + 3) * 0x10 + data);
+  frames = TaskRef_Add(task);
+  uintPtr2[2] = frames;
+  uintPtr2[4] = 0;
+  uintPtr2[5] = 0;
+  frames = Flow_GetFrames();
+  uintPtr2[8] = 0;
+  uintPtr2[6] = frames;
+  uintPtr2[9] = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((uintPtr2 + 10)))) = 0;
+  *(uint8_t *)((int32_t)uintPtr2 + 0x29) = 0;
+  *(uint8_t *)((int32_t)uintPtr2 + 0x2a) = 1;
+  uintPtr2[1] = 0;
+  *uintPtr2 = 0;
+  List_AddTail(list,uintPtr2);
+  return uintPtr2;
 }

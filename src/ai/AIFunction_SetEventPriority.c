@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_SetEventPriority
  * Module    : ai
- * Signature : uint32_t AIFunction_SetEventPriority(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t AIFunction_SetEventPriority(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_SetEventPriority(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t AIFunction_SetEventPriority(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t iVal1;
-  uint8_t ** uPtrPtr2;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t argInt;
+  uint8_t ** uintPtrPtr2;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal1 = Script_GetArgInt(arg3,0);
-  if (*(char *)(uintptr_t)(int64_t)((globalData_005bda58 + 0x8e4 + iVal1)) == '\0') {
-    *(uint8_t *)(uintptr_t)(int64_t)((globalData_005bda58 + 0x8e4 + iVal1)) = 1;
-    *(int32_t *)(globalData_005bda58 + 0x81c + *(int32_t *)(globalData_005bda58 + 0x8dc) * 4) = iVal1;
+  argInt = Script_GetArgInt(args,0);
+  if (*(char *)(uintptr_t)(int64_t)((globalData_005bda58 + 0x8e4 + argInt)) == '\0') {
+    *(uint8_t *)(uintptr_t)(int64_t)((globalData_005bda58 + 0x8e4 + argInt)) = 1;
+    *(int32_t *)(globalData_005bda58 + 0x81c + *(int32_t *)(globalData_005bda58 + 0x8dc) * 4) = argInt;
     *(int32_t *)(globalData_005bda58 + 0x8dc) = *(int32_t *)(globalData_005bda58 + 0x8dc) + 1;
   }
-  stackPtrArr_18[0] = (uint8_t *)0x1;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr2 = stackPtrArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr2;
-    uPtrPtr2 = uPtrPtr2 + 1;
-    arg1 = arg1 + 1;
+  stackPtrArray_18[0] = (uint8_t *)0x1;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr2 = stackPtrArray_18;
+  for (argInt = 6; argInt != 0; argInt = argInt + -1) {
+    *out = *uintPtrPtr2;
+    uintPtrPtr2 = uintPtrPtr2 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

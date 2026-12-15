@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use33Enter
  * Module    : human
- * Signature : uint32_t HumanPlayer_Use33Enter(int32_t arg1, double arg2)
+ * Signature : uint32_t HumanPlayer_Use33Enter(int32_t stateMachine, double human)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Use33Enter(int32_t arg1, double arg2)
+uint32_t HumanPlayer_Use33Enter(int32_t stateMachine, double human)
 {
-  float fVal1;
-  uint32_t uVal2;
-  uint8_t stackArr_60 [4];
-  uint8_t stackArr_5c [4];
-  double stackD_58;
-  double stackD_50;
-  uint32_t stackU_48;
-  uint32_t stackU_44;
-  double stackD_38;
-  uint8_t stackArr_28 [4];
-  float stackF_24;
-  float stackF_18;
-  float stackF_c;
+  float floatValue1;
+  uint32_t climbObject;
+  uint8_t stackBytes_60 [4];
+  uint8_t stackBytes_5c [4];
+  double stackDouble_58;
+  double stackDouble_50;
+  uint32_t stackUint_48;
+  uint32_t stackUint_44;
+  double stackDouble_38;
+  uint8_t stackBytes_28 [4];
+  float stackFloat_24;
+  float stackFloat_18;
+  float stackFloat_c;
 
-  fVal1 = arg2;
-  uVal2 = Human_GetClimbObject(arg2);
-  Obj_GetUsePoint(uVal2,&stackD_58,stackArr_28);
-  if ((double)stackF_24 * (*(double *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x20)) - stackD_58) +
-      (double)stackF_18 * (*(double *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x28)) - stackD_50) +
-      (double)stackF_c * (*(double *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x30)) - (double)((uint64_t)(((uint64_t)(stackU_44) << 32) | ((uint64_t)(stackU_48) & 0xFFFFFFFFULL)))) <
+  floatValue1 = human;
+  climbObject = Human_GetClimbObject(human);
+  Obj_GetUsePoint(climbObject,&stackDouble_58,stackBytes_28);
+  if ((double)stackFloat_24 * (*(double *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x20)) - stackDouble_58) +
+      (double)stackFloat_18 * (*(double *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x28)) - stackDouble_50) +
+      (double)stackFloat_c * (*(double *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x30)) - (double)((uint64_t)(((uint64_t)(stackUint_44) << 32) | ((uint64_t)(stackUint_48) & 0xFFFFFFFFULL)))) <
       0.0) {
-    Matrix_RotateZ(stackArr_28,stackArr_28,0x40490fdb);
+    Matrix_RotateZ(stackBytes_28,stackBytes_28,0x40490fdb);
   }
-  stackU_48 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x30));
-  stackU_44 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x34));
-  stackD_38 = (double)(stackF_18 * 2867.2);
-  stackD_58 = (double)(stackF_24 * 2867.2 + (float)stackD_58);
-  stackD_50 = stackD_38 + stackD_50;
-  Human_SetPosition(fVal1,&stackD_58);
-  Mat33_ToEulerAngles(stackArr_28,stackArr_5c,stackArr_60,&arg2);
-  arg2 = arg2 + 3.1415927;
-  Human_SetYaw(fVal1,arg2);
-  HumanPlayer_SetWeaponAnim(fVal1,0);
-  HumanPlayer_SetFlagD44(fVal1);
-  Human_PlayAnim(fVal1,0xc6,0,0);
-  HumanView_ClearAngles(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x4ec)));
-  HumanView_LockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x4ec)));
-  Human_FreezeView(fVal1);
-  Human_SetPlatform(fVal1,uVal2);
-  Human_SetExactMotion(fVal1);
-  *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x4d0)) = 0;
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_Use33Update;
-  return;
+  stackUint_48 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x30));
+  stackUint_44 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x34));
+  stackDouble_38 = (double)(stackFloat_18 * 2867.2);
+  stackDouble_58 = (double)(stackFloat_24 * 2867.2 + (float)stackDouble_58);
+  stackDouble_50 = stackDouble_38 + stackDouble_50;
+  Human_SetPosition(floatValue1,&stackDouble_58);
+  Matrix_GetEuler(stackBytes_28,stackBytes_5c,stackBytes_60,&human);
+  human = human + 3.1415927;
+  Human_SetYaw(floatValue1,human);
+  HumanPlayer_SetWeaponAnim(floatValue1,0);
+  HumanPlayer_SetFlagD44(floatValue1);
+  Human_PlayAnim(floatValue1,0xc6,0,0);
+  HumanView_ClearAngles(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec)));
+  HumanView_LockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec)));
+  Human_FreezeView(floatValue1);
+  Human_SetPlatform(floatValue1,climbObject);
+  Human_SetExactMotion(floatValue1);
+  *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4d0)) = 0;
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_Use33Update;
+  return 0;
 }

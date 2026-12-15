@@ -3,7 +3,7 @@
  *
  * Name      : Human_PreDeleteHandler
  * Module    : human
- * Signature : uint32_t Human_PreDeleteHandler(int32_t arg1)
+ * Signature : uint32_t Human_PreDeleteHandler(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "human.h"
 
-uint32_t Human_PreDeleteHandler(int32_t arg1)
+uint32_t Human_PreDeleteHandler(int32_t param1)
 {
-  uint32_t uVal1;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  uint32_t event0;
+  uint32_t stackUint_c;
+  uint32_t world;
+  uint32_t stackUint_4;
 
-  if (*(char *)(arg1 + 0xcf6) == '\0') {
-    stackU_c = 0;
-    stackU_8 = Game_GetWorld();
-    stackU_4 = 2;
-    uVal1 = World_GetEvent0();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-              (arg1,&stackU_c);
+  if (*(char *)(param1 + 0xcf6) == '\0') {
+    stackUint_c = 0;
+    world = Game_GetWorld();
+    stackUint_4 = 2;
+    event0 = World_GetEvent0();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(param1 + 0x1c)])
+              (param1,&stackUint_c);
   }
-  return;
+  return 0;
 }

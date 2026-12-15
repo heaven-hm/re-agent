@@ -19,5 +19,5 @@ uint32_t SpriteParticleSystem_Shutdown(void)
 {
   TaskType_Free(globalData_00a84608);
   _globalData_00a84610 = 0;
-  return;
+  return 0;
 }

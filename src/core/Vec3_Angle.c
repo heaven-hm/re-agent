@@ -3,9 +3,9 @@
  *
  * Name      : Vec3_Angle
  * Module    : core
- * Signature : long double Vec3_Angle(float *arg1, float *arg2)
+ * Signature : long double Vec3_Angle(float * valueA, float * valueB)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,26 +15,26 @@
  */
 #include "core.h"
 
-long double Vec3_Angle(float *arg1, float *arg2)
+long double Vec3_Angle(float * valueA, float * valueB)
 {
-  float fVal1;
-  long double fVal2;
+  float floatValue1;
+  long double floatValue2;
 
-  if (((*arg1 == 0.0) && (arg1[1] == 0.0)) && (arg1[2] == 0.0)) {
+  if (((*valueA == 0.0) && (valueA[1] == 0.0)) && (valueA[2] == 0.0)) {
     return (long double)0.0;
   }
-  if (((*arg2 == 0.0) && (arg2[1] == 0.0)) && (arg2[2] == 0.0)) {
+  if (((*valueB == 0.0) && (valueB[1] == 0.0)) && (valueB[2] == 0.0)) {
     return (long double)0.0;
   }
-  fVal1 = (*arg1 * *arg2 + arg1[1] * arg2[1] + arg1[2] * arg2[2]) /
-          (SQRT(arg2[2] * arg2[2] + arg2[1] * arg2[1] + *arg2 * *arg2) *
-          SQRT(arg1[2] * arg1[2] + arg1[1] * arg1[1] + *arg1 * *arg1));
-  if (1.0 <= fVal1) {
+  floatValue1 = (*valueA * *valueB + valueA[1] * valueB[1] + valueA[2] * valueB[2]) /
+          (SQRT(valueB[2] * valueB[2] + valueB[1] * valueB[1] + *valueB * *valueB) *
+          SQRT(valueA[2] * valueA[2] + valueA[1] * valueA[1] + *valueA * *valueA));
+  if (1.0 <= floatValue1) {
     return (long double)0.0;
   }
-  if (fVal1 <= -1.0) {
+  if (floatValue1 <= -1.0) {
     return (long double)3.1415927;
   }
-  fVal2 = (long double)crt_acos87();
-  return fVal2;
+  floatValue2 = (long double)crt_acos87();
+  return floatValue2;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Clear
  * Module    : menu
- * Signature : uint32_t ListBox_Clear(int32_t arg1)
+ * Signature : uint32_t ListBox_Clear(int32_t listBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t ListBox_Clear(int32_t arg1)
+uint32_t ListBox_Clear(int32_t listBox)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
 
-  iVal2 = 0x40;
-  uPtr1 = (uint32_t *)(arg1 + 0xe0);
+  intValue2 = 0x40;
+  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((listBox + 0xe0))));
   do {
-    *(uint8_t *)(uPtr1 + 1) = 0;
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 0xb;
-    iVal2 = iVal2 + -1;
-  } while (iVal2 != 0);
-  *(uint32_t *)(arg1 + 0xbe0) = 0;
-  *(uint32_t *)(arg1 + 0xbe4) = 0;
-  *(uint32_t *)(arg1 + 0xbe8) = 0;
-  return;
+    *((uint8_t *)igi_ptr((uintptr_t)((uintPtr1 + 1)))) = 0;
+    *uintPtr1 = 0;
+    uintPtr1 = uintPtr1 + 0xb;
+    intValue2 = intValue2 + -1;
+  } while (intValue2 != 0);
+  *((uint32_t *)igi_ptr((uintptr_t)((listBox + 0xbe0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((listBox + 0xbe4)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((listBox + 0xbe8)))) = 0;
+  return 0;
 }

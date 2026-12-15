@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x3_Paste
  * Module    : script
- * Signature : uint32_t ParamReal32x3_Paste(uint32_t *arg1, int32_t *arg2)
+ * Signature : uint32_t ParamReal32x3_Paste(uint32_t * vector, int32_t * source)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-uint32_t ParamReal32x3_Paste(uint32_t *arg1, int32_t *arg2)
+uint32_t ParamReal32x3_Paste(uint32_t * vector, int32_t * source)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
 
-  uPtr1 = (uint32_t *)*arg2;
-  *arg1 = *uPtr1;
-  arg1[1] = uPtr1[1];
-  arg1[2] = uPtr1[2];
-  return;
+  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*source)));
+  *vector = *uintPtr1;
+  vector[1] = uintPtr1[1];
+  vector[2] = uintPtr1[2];
+  return 0;
 }

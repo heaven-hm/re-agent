@@ -27,5 +27,5 @@ uint32_t WeaponConfig_Shutdown(void)
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005384c2) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005384c0) & 0xFFFFULL))));
   TaskEvent_Free(globalData_005690d8);
-  return;
+  return 0;
 }

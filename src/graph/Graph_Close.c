@@ -31,5 +31,5 @@ uint32_t Graph_Close(void)
   TaskEvent_Free(globalData_0054e36f);
   TaskEvent_Free(globalData_0054e371);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e364) & 0xFFFFULL))));
-  return;
+  return 0;
 }

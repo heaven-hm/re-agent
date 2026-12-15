@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_Create
  * Module    : radardish
- * Signature : uint32_t RadarDish_Create(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t RadarDish_Create(int32_t result, uint32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,86 +15,86 @@
  */
 #include "radardish.h"
 
-uint32_t RadarDish_Create(int32_t arg1, uint32_t *arg2)
+uint32_t RadarDish_Create(int32_t result, uint32_t * arg)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  long double fVal7;
+  float floatValue1;
+  int32_t find;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  long double radius;
 
-  iVal2 = VirModel_Find(*arg2);
-  if (iVal2 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
+  find = VirModel_Find(*arg);
+  if (find == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  uPtr5 = arg2 + 8;
-  uPtr6 = (uint32_t *)(arg1 + 0xf0);
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr5 = arg + 8;
+  uintPtr6 = (uint32_t *)(result + 0xf0);
+  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr5 = arg2 + 0x18;
-  uPtr6 = (uint32_t *)(arg1 + 0x108);
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr5 = arg + 0x18;
+  uintPtr6 = (uint32_t *)(result + 0x108);
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  RigidDynCubeObj_Init(arg2[1],arg1,iVal2);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  RigidDynCubeObj_Init(arg[1],result,find);
+  if (*(float *)(result + 0x9c) <= *(float *)(result + 0xa0)) {
+    floatValue1 = *(float *)(result + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(result + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(result + 0x98) <= floatValue1) {
+    if (*(float *)(result + 0x9c) <= *(float *)(result + 0xa0)) {
+      floatValue1 = *(float *)(result + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(result + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(result + 0x98);
   }
-  fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
-  DynCube_Add(arg2[1],arg1,arg2 + 2,(float)(fVal7 * (long double)fVal1));
-  uPtr5 = arg2 + 0xe;
-  uPtr6 = (uint32_t *)(arg1 + 0x70);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(result + 0x6c),2);
+  DynCube_Add(arg[1],result,arg + 2,(float)(radius * (long double)floatValue1));
+  uintPtr5 = arg + 0xe;
+  uintPtr6 = (uint32_t *)(result + 0x70);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr5 = arg2 + 0xe;
-  uPtr6 = (uint32_t *)(arg1 + 0x148);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr5 = arg + 0xe;
+  uintPtr6 = (uint32_t *)(result + 0x148);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  iVal2 = arg2[0x23];
-  *(int32_t *)(arg1 + 0x138) = iVal2;
-  *(uint32_t *)(arg1 + 0x13c) = *(uint32_t *)(iVal2 + 0x20);
-  *(uint32_t *)(arg1 + 0x140) = *(uint32_t *)(*(int32_t *)(arg1 + 0x138) + 0x20);
-  *(uint32_t *)(arg1 + 0x144) = 0;
-  *(uint32_t *)(arg1 + 0x174) = 0;
-  uVal3 = arg2[0x22];
-  *(uint32_t *)(arg1 + 0x130) = uVal3;
-  RigidDynCubeObj_CreateMagicObjs(arg1,arg1,uVal3);
-  uVal3 = SoundParams_New(1);
-  *(uint32_t *)(arg1 + 0x178) = uVal3;
-  iVal2 = Sound_Play(arg1,*(uint32_t *)(arg1 + 0x138));
-  if (iVal2 != 0) {
-    uVal3 = TaskRef_Add(iVal2);
-    *(uint32_t *)(arg1 + 0x174) = uVal3;
+  find = arg[0x23];
+  *(int32_t *)(result + 0x138) = find;
+  *(uint32_t *)(result + 0x13c) = *(uint32_t *)(find + 0x20);
+  *(uint32_t *)(result + 0x140) = *(uint32_t *)(*(int32_t *)(result + 0x138) + 0x20);
+  *(uint32_t *)(result + 0x144) = 0;
+  *(uint32_t *)(result + 0x174) = 0;
+  uintValue3 = arg[0x22];
+  *(uint32_t *)(result + 0x130) = uintValue3;
+  RigidDynCubeObj_CreateMagicObjs(result,result,uintValue3);
+  uintValue3 = SoundParams_New(1);
+  *(uint32_t *)(result + 0x178) = uintValue3;
+  find = Sound_Play(result,*(uint32_t *)(result + 0x138));
+  if (find != 0) {
+    uintValue3 = TaskRef_Add(find);
+    *(uint32_t *)(result + 0x174) = uintValue3;
   }
-  return;
+  return 0;
 }

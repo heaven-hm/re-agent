@@ -3,7 +3,7 @@
  *
  * Name      : Lightmaps_Free
  * Module    : fx
- * Signature : uint32_t Lightmaps_Free(int32_t arg1)
+ * Signature : uint32_t Lightmaps_Free(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "fx.h"
 
-uint32_t Lightmaps_Free(int32_t arg1)
+uint32_t Lightmaps_Free(int32_t object)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
 
-  iVal1 = arg1;
-  if (*(int32_t *)(arg1 + 0x38) != 0) {
-    iVal2 = 0;
-    if (0 < *(int32_t *)(arg1 + 0x2c)) {
-      arg1 = 0;
+  intValue1 = object;
+  if (*(int32_t *)(object + 0x38) != 0) {
+    intValue2 = 0;
+    if (0 < *(int32_t *)(object + 0x2c)) {
+      object = 0;
       do {
-        uPtr4 = (uint32_t *)(arg1 + *(int32_t *)(iVal1 + 0x38));
-        Mem_Free(uPtr4[6]);
-        uPtr4[6] = 0;
-        Mem_Free(uPtr4[5]);
-        uPtr4[5] = 0;
-        Mem_Free(uPtr4[1]);
-        uPtr4[1] = 0;
-        Mem_Free(*uPtr4);
-        *uPtr4 = 0;
-        Mem_Free(uPtr4[9]);
-        uPtr4[9] = 0;
-        Mem_Free(uPtr4[4]);
-        uPtr4[4] = 0;
-        Mem_Free(uPtr4[3]);
-        uPtr4[3] = 0;
-        Mem_Free(uPtr4[2]);
-        uPtr4[2] = 0;
-        iVal2 = iVal2 + 1;
-        arg1 = arg1 + 0x28;
-      } while (iVal2 < *(int32_t *)(iVal1 + 0x2c));
+        uintPtr4 = (uint32_t *)(object + *(int32_t *)(intValue1 + 0x38));
+        Mem_Free(uintPtr4[6]);
+        uintPtr4[6] = 0;
+        Mem_Free(uintPtr4[5]);
+        uintPtr4[5] = 0;
+        Mem_Free(uintPtr4[1]);
+        uintPtr4[1] = 0;
+        Mem_Free(*uintPtr4);
+        *uintPtr4 = 0;
+        Mem_Free(uintPtr4[9]);
+        uintPtr4[9] = 0;
+        Mem_Free(uintPtr4[4]);
+        uintPtr4[4] = 0;
+        Mem_Free(uintPtr4[3]);
+        uintPtr4[3] = 0;
+        Mem_Free(uintPtr4[2]);
+        uintPtr4[2] = 0;
+        intValue2 = intValue2 + 1;
+        object = object + 0x28;
+      } while (intValue2 < *(int32_t *)(intValue1 + 0x2c));
     }
-    Mem_Free(*(uint32_t *)(iVal1 + 0x38));
-    *(uint32_t *)(iVal1 + 0x38) = 0;
+    Mem_Free(*(uint32_t *)(intValue1 + 0x38));
+    *(uint32_t *)(intValue1 + 0x38) = 0;
   }
-  iVal2 = 0;
-  if (0 < *(int32_t *)(iVal1 + 0x2c)) {
-    iVal3 = iVal1 + 0x3c;
+  intValue2 = 0;
+  if (0 < *(int32_t *)(intValue1 + 0x2c)) {
+    intValue3 = intValue1 + 0x3c;
     do {
-      LightmapTex_Free(iVal3);
-      iVal2 = iVal2 + 1;
-      iVal3 = iVal3 + 0x2c;
-    } while (iVal2 < *(int32_t *)(iVal1 + 0x2c));
+      LightmapTex_Free(intValue3);
+      intValue2 = intValue2 + 1;
+      intValue3 = intValue3 + 0x2c;
+    } while (intValue2 < *(int32_t *)(intValue1 + 0x2c));
   }
-  if (*(int32_t *)(iVal1 + 0x24) != 0) {
-    Resource_Flush(iVal1);
-    return;
+  if (*(int32_t *)(intValue1 + 0x24) != 0) {
+    Resource_Flush(intValue1);
+    return 0;
   }
-  iVal2 = 0;
-  if (0 < *(int32_t *)(iVal1 + 0x2c)) {
-    uPtr4 = (uint32_t *)(iVal1 + 0x60);
+  intValue2 = 0;
+  if (0 < *(int32_t *)(intValue1 + 0x2c)) {
+    uintPtr4 = (uint32_t *)(intValue1 + 0x60);
     do {
-      Mem_Free(*uPtr4);
-      *uPtr4 = 0;
-      iVal2 = iVal2 + 1;
-      uPtr4 = uPtr4 + 0xb;
-    } while (iVal2 < *(int32_t *)(iVal1 + 0x2c));
+      Mem_Free(*uintPtr4);
+      *uintPtr4 = 0;
+      intValue2 = intValue2 + 1;
+      uintPtr4 = uintPtr4 + 0xb;
+    } while (intValue2 < *(int32_t *)(intValue1 + 0x2c));
   }
-  Mem_Free(iVal1);
-  return;
+  Mem_Free(intValue1);
+  return 0;
 }

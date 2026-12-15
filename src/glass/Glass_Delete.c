@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Delete
  * Module    : glass
- * Signature : uint32_t Glass_Delete(int32_t arg1)
+ * Signature : uint32_t Glass_Delete(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "glass.h"
 
-uint32_t Glass_Delete(int32_t arg1)
+uint32_t Glass_Delete(int32_t group)
 {
-  uint32_t uVal1;
+  uint32_t taskList3;
 
-  uVal1 = Game_GetTaskList3(arg1);
-  QTaskList_Remove(uVal1);
-  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
-  return;
+  taskList3 = Game_GetTaskList3(group);
+  QTaskList_Remove(taskList3);
+  DynCube_Remove(*(uint32_t *)(group + 0x68),group);
+  return 0;
 }

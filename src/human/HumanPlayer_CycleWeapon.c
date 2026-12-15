@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_CycleWeapon
  * Module    : human
- * Signature : uint32_t HumanPlayer_CycleWeapon(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_CycleWeapon(int32_t human, int32_t force)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,86 +15,86 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_CycleWeapon(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_CycleWeapon(int32_t human, int32_t force)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t get;
   int32_t * ptrVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t local_8;
+  int32_t intValue4;
+  int32_t weapon;
+  int32_t localVar_8;
 
-  iVal1 = arg1;
-  iVal4 = 0;
-  iVal2 = WeaponSlots_Get(arg1 + 0x4c4,0);
-  if (iVal2 == 0) {
-    arg1 = -1;
+  intValue1 = human;
+  intValue4 = 0;
+  get = WeaponSlots_Get(human + 0x4c4,0);
+  if (get == 0) {
+    human = -1;
   }
   else {
-    ptrVal3 = (int32_t *)Weapon_GetType(iVal2);
-    arg1 = *ptrVal3;
+    ptrVal3 = (int32_t *)Weapon_GetType(get);
+    human = *ptrVal3;
   }
-  if (((*(int32_t *)(iVal1 + 0xd48) == -1) || (arg2 != 0)) ||
-     ((*(float *)(iVal1 + 0x204) != 0.0 && (*(float *)(iVal1 + 0x164) == 0.0)))) {
-    iVal4 = 1;
+  if (((*(int32_t *)(intValue1 + 0xd48) == -1) || (force != 0)) ||
+     ((*(float *)(intValue1 + 0x204) != 0.0 && (*(float *)(intValue1 + 0x164) == 0.0)))) {
+    intValue4 = 1;
   }
-  if ((*(float *)(iVal1 + 0x208) == 0.0) || (*(float *)(iVal1 + 0x168) != 0.0)) {
-    if (iVal4 != 0) goto label_0040f805;
+  if ((*(float *)(intValue1 + 0x208) == 0.0) || (*(float *)(intValue1 + 0x168) != 0.0)) {
+    if (intValue4 != 0) goto label_0040f805;
   }
   else {
-    iVal4 = -1;
+    intValue4 = -1;
 label_0040f805:
-    iVal2 = globalData_0056df18;
-    if (*(int32_t *)(iVal1 + 0xde4) == 0) {
+    get = globalData_0056df18;
+    if (*(int32_t *)(intValue1 + 0xde4) == 0) {
       do {
-        if (iVal2 == 0) goto label_0040f82d;
-        iVal2 = iVal2 + -1;
-        iVal5 = *(int32_t *)(iVal1 + 0xd48) + iVal4;
-        *(int32_t *)(iVal1 + 0xd48) = iVal5;
-        if (iVal5 < globalData_0056df18) {
-          if (iVal5 < 0) {
-            *(int32_t *)(iVal1 + 0xd48) = globalData_0056df18 + -1;
+        if (get == 0) goto label_0040f82d;
+        get = get + -1;
+        weapon = *(int32_t *)(intValue1 + 0xd48) + intValue4;
+        *(int32_t *)(intValue1 + 0xd48) = weapon;
+        if (weapon < globalData_0056df18) {
+          if (weapon < 0) {
+            *(int32_t *)(intValue1 + 0xd48) = globalData_0056df18 + -1;
           }
         }
         else {
-          *(uint32_t *)(iVal1 + 0xd48) = 0;
+          *(uint32_t *)(intValue1 + 0xd48) = 0;
         }
-        local_8 = (&globalData_0056df1c)[*(int32_t *)(iVal1 + 0xd48)];
-        iVal5 = Task_FindWeapon(iVal1,local_8);
-      } while ((iVal5 == 0) || (iVal5 = Weapon_HasAmmo(iVal5), iVal5 == 0));
+        localVar_8 = (&globalData_0056df1c)[*(int32_t *)(intValue1 + 0xd48)];
+        weapon = Task_FindWeapon(intValue1,localVar_8);
+      } while ((weapon == 0) || (weapon = Weapon_HasAmmo(weapon), weapon == 0));
     }
     else {
-      ptrVal3 = (int32_t *)Weapon_GetType(*(int32_t *)(iVal1 + 0xde4));
-      local_8 = *ptrVal3;
-      *(uint32_t *)(iVal1 + 0xde4) = 0;
+      ptrVal3 = (int32_t *)Weapon_GetType(*(int32_t *)(intValue1 + 0xde4));
+      localVar_8 = *ptrVal3;
+      *(uint32_t *)(intValue1 + 0xde4) = 0;
     }
-    if (local_8 != -1) goto label_0040f901;
+    if (localVar_8 != -1) goto label_0040f901;
   }
 label_0040f82d:
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(uintptr_t)(int64_t)((iVal1 + 0x1e4)));
-  iVal2 = Task_FindWeapon(iVal1,local_8);
-  if (iVal2 != 0) {
-    iVal2 = Weapon_HasAmmo(iVal2);
-    if (iVal2 == 0) {
-      local_8 = -1;
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(uintptr_t)(int64_t)((intValue1 + 0x1e4)));
+  get = Task_FindWeapon(intValue1,localVar_8);
+  if (get != 0) {
+    get = Weapon_HasAmmo(get);
+    if (get == 0) {
+      localVar_8 = -1;
     }
     else {
-      iVal2 = 0;
+      get = 0;
       if (0 < globalData_0056df18) {
         ptrVal3 = &globalData_0056df1c;
         do {
-          if (*ptrVal3 == local_8) {
-            *(int32_t *)(iVal1 + 0xd48) = iVal2;
+          if (*ptrVal3 == localVar_8) {
+            *(int32_t *)(intValue1 + 0xd48) = get;
           }
-          iVal2 = iVal2 + 1;
+          get = get + 1;
           ptrVal3 = ptrVal3 + 1;
-        } while (iVal2 < globalData_0056df18);
+        } while (get < globalData_0056df18);
       }
     }
   }
 label_0040f901:
-  if ((local_8 != arg1) && (iVal2 = Task_FindWeapon(iVal1,local_8), iVal2 != 0)) {
-    *(int32_t *)(iVal1 + 0xd4c) = local_8;
+  if ((localVar_8 != human) && (get = Task_FindWeapon(intValue1,localVar_8), get != 0)) {
+    *(int32_t *)(intValue1 + 0xd4c) = localVar_8;
   }
-  return;
+  return 0;
 }

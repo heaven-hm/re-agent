@@ -17,5 +17,5 @@
 
 uint32_t Profile_GetKeyCount(void)
 {
-  return *(uint32_t *)(&globalData_00bc28bc + globalData_00bc2384 * 0x564);
+  return *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc28bc + globalData_00bc2384 * 0x564))));
 }

@@ -12,6 +12,8 @@ char g_game_dir[1024];
 
 static Ctx g_ctx;
 
+Ctx *rt_current_ctx(void) { return &g_ctx; }
+
 /* ---- logging ------------------------------------------------------------ */
 
 static FILE *log_file;
@@ -346,7 +348,10 @@ int main(int argc, char **argv)
         setvbuf(log_file, NULL, _IONBF, 0);
 
     mem_init();
+    rt_log("guest memory base: %p (4 GiB aligned, %u MiB usable)",
+           (void *)g_mem, g_guest_mem_size / (1024u * 1024u));
     native_setting();
+    src_native_init();
     terrain_setting();
     capture_init();
     char exe[1100];

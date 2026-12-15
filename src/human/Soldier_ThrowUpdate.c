@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_ThrowUpdate
  * Module    : human
- * Signature : uint32_t Soldier_ThrowUpdate(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "human.h"
 
-uint32_t Soldier_ThrowUpdate(int32_t arg1, int32_t arg2)
+uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
 {
-  float fVal1;
-  float fVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  CodePointer * cPtr5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  long double fVal8;
-  long double fVal9;
-  uint32_t stackU_54;
-  uint8_t stackArr_4c [12];
-  double stackD_40;
-  double stackD_38;
-  double stackD_30;
-  uint8_t stackArr_28 [40];
+  float floatValue1;
+  float floatValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  CodePointer * charPtr5;
+  int32_t target;
+  uint32_t random;
+  long double floatValue8;
+  long double floatValue9;
+  uint32_t stackUint_54;
+  uint8_t stackBytes_4c [12];
+  double stackDouble_40;
+  double stackDouble_38;
+  double stackDouble_30;
+  uint8_t stackBytes_28 [40];
 
-  uVal3 = *(uint32_t *)(arg1 + 8);
-  iVal4 = *(int32_t *)(arg2 + 0x800);
-  if ((uVal3 & 4) == 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0x1d;
-    cPtr5 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x74);
-    *(CodePointer **)(arg1 + 0x14) = cPtr5;
-    (*cPtr5)(arg1,arg2);
-    return;
+  uintValue3 = *(uint32_t *)(stateMachine + 8);
+  intValue4 = *(int32_t *)(human + 0x800);
+  if ((uintValue3 & 4) == 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 0x1d;
+    charPtr5 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x74);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr5;
+    (*charPtr5)(stateMachine,human);
+    return 0;
   }
-  if ((uVal3 & 0x10000) != 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0x1e;
-    cPtr5 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x78);
-    *(CodePointer **)(arg1 + 0x14) = cPtr5;
-    (*cPtr5)(arg1,arg2);
-    return;
+  if ((uintValue3 & 0x10000) != 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 0x1e;
+    charPtr5 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x78);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr5;
+    (*charPtr5)(stateMachine,human);
+    return 0;
   }
-  if ((uVal3 & 0x20000) != 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0x20;
-    cPtr5 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x80);
-    *(CodePointer **)(arg1 + 0x14) = cPtr5;
-    (*cPtr5)(arg1,arg2);
-    return;
+  if ((uintValue3 & 0x20000) != 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 0x20;
+    charPtr5 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x80);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr5;
+    (*charPtr5)(stateMachine,human);
+    return 0;
   }
-  iVal6 = AI_HasTarget(iVal4);
-  if ((iVal6 == 1) && (*(int32_t *)(arg2 + 0x538) == 0xb)) {
-    iVal6 = Anim_GetId(arg2 + 0x68,0);
-    if ((*(int32_t *)(arg2 + 0x53c) == iVal6) && (*(char *)(arg2 + 0xd18) == '\0')) {
-      uVal7 = Game_GetRandom();
-      fVal8 = (long double)Random_Float(uVal7);
-      fVal1 = *(float *)(iVal4 + 0x3d9c);
-      fVal2 = *(float *)(iVal4 + 0x3d98);
-      uVal7 = Game_GetRandom();
-      fVal9 = (long double)Random_Float(uVal7);
-      iVal6 = *(int32_t *)(arg2 + 0x70);
-      stackU_54 = (uint32_t)
+  target = AI_HasTarget(intValue4);
+  if ((target == 1) && (*(int32_t *)(human + 0x538) == 0xb)) {
+    target = Anim_GetId(human + 0x68,0);
+    if ((*(int32_t *)(human + 0x53c) == target) && (*(char *)(human + 0xd18) == '\0')) {
+      random = Game_GetRandom();
+      floatValue8 = (long double)Random_Float(random);
+      floatValue1 = *(float *)(intValue4 + 0x3d9c);
+      floatValue2 = *(float *)(intValue4 + 0x3d98);
+      random = Game_GetRandom();
+      floatValue9 = (long double)Random_Float(random);
+      target = *(int32_t *)(human + 0x70);
+      stackUint_54 = (uint32_t)
                   (int64_t)
-                  ROUND(fVal9 * (long double)*(float *)(iVal4 + 0x3da4) * (long double)30.0 +
-                        (long double)*(float *)(iVal4 + 0x3da0));
-      stackD_40 = (double)(*(float *)(iVal6 + 0x858) + (float)*(double *)(arg2 + 0x20));
-      stackD_38 = (double)(*(float *)(iVal6 + 0x85c) + (float)*(double *)(arg2 + 0x28));
-      stackD_30 = (double)(*(float *)(iVal6 + 0x860) + (float)*(double *)(arg2 + 0x30));
-      AI_AimThrow(stackArr_28,stackArr_4c,iVal4,&stackD_40,
-                  (float)(fVal8 * (long double)fVal1 + (long double)fVal2));
-      uVal7 = WeaponType_Find(*(uint32_t *)(uintptr_t)(int64_t)((iVal4 + 0x3e04)),stackU_54);
-      uVal7 = Level_GetDynamic(arg2,&stackD_40,stackArr_28,stackArr_4c,uVal7);
-      Grenade_Throw(uVal7);
-      *(uint8_t *)(arg2 + 0xd18) = 1;
+                  ROUND(floatValue9 * (long double)*(float *)(intValue4 + 0x3da4) * (long double)30.0 +
+                        (long double)*(float *)(intValue4 + 0x3da0));
+      stackDouble_40 = (double)(*(float *)(target + 0x858) + (float)*(double *)(human + 0x20));
+      stackDouble_38 = (double)(*(float *)(target + 0x85c) + (float)*(double *)(human + 0x28));
+      stackDouble_30 = (double)(*(float *)(target + 0x860) + (float)*(double *)(human + 0x30));
+      AI_AimThrow(stackBytes_28,stackBytes_4c,intValue4,&stackDouble_40,
+                  (float)(floatValue8 * (long double)floatValue1 + (long double)floatValue2));
+      random = WeaponType_Find(*(uint32_t *)(uintptr_t)(int64_t)((intValue4 + 0x3e04)),stackUint_54);
+      random = Level_GetDynamic(human,&stackDouble_40,stackBytes_28,stackBytes_4c,random);
+      Grenade_Throw(random);
+      *(uint8_t *)(human + 0xd18) = 1;
     }
   }
-  if ((uVal3 & 1) != 0) {
-    if ((uVal3 & 0x2000000) != 0) {
-      *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-      *(uint32_t *)(arg1 + 0x10) = 10;
-      cPtr5 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x28);
-      *(CodePointer **)(arg1 + 0x14) = cPtr5;
-      (*cPtr5)(arg1,arg2);
-      return;
+  if ((uintValue3 & 1) != 0) {
+    if ((uintValue3 & 0x2000000) != 0) {
+      *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+      *(uint32_t *)(stateMachine + 0x10) = 10;
+      charPtr5 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x28);
+      *(CodePointer **)(stateMachine + 0x14) = charPtr5;
+      (*charPtr5)(stateMachine,human);
+      return 0;
     }
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0;
-    cPtr5 = (CodePointer *)**(uint32_t **)(arg1 + 4);
-    *(CodePointer **)(arg1 + 0x14) = cPtr5;
-    (*cPtr5)(arg1,arg2);
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 0;
+    charPtr5 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr5;
+    (*charPtr5)(stateMachine,human);
   }
-  return;
+  return 0;
 }

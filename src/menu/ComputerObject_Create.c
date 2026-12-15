@@ -18,5 +18,5 @@
 uint32_t ComputerObject_Create(void)
 {
   QCube_AddCallback(ComputerObject_Notify);
-  return;
+  return 0;
 }

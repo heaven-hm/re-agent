@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6C37
  * Module    : unknown
- * Signature : int32_t Unresolved_004A6C37(int32_t arg1)
+ * Signature : int32_t Unresolved_004A6C37(int32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004A6C37(int32_t arg1)
+int32_t Unresolved_004A6C37(int32_t param1)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t intValue4;
 
-  iVal3 = 0;
-  iVal2 = 0;
-  iVal4 = 0;
+  intValue3 = 0;
+  intValue2 = 0;
+  intValue4 = 0;
   if (0 < globalData_00c321e0) {
     do {
-      iVal1 = *(int32_t *)(globalData_00c311dc + iVal3 * 4);
-      if ((iVal1 != 0) && ((*(uint32_t *)(iVal1 + 0xc) & 0x83) != 0)) {
-        if (arg1 == 1) {
-          iVal1 = Unresolved_004A6B97(iVal1);
-          if (iVal1 != -1) {
-            iVal2 = iVal2 + 1;
+      intValue1 = *(int32_t *)(globalData_00c311dc + intValue3 * 4);
+      if ((intValue1 != 0) && ((*(uint32_t *)(intValue1 + 0xc) & 0x83) != 0)) {
+        if (param1 == 1) {
+          intValue1 = Unresolved_004A6B97(intValue1);
+          if (intValue1 != -1) {
+            intValue2 = intValue2 + 1;
           }
         }
-        else if ((arg1 == 0) && ((*(uint32_t *)(iVal1 + 0xc) & 2) != 0)) {
-          iVal1 = Unresolved_004A6B97(iVal1);
-          if (iVal1 == -1) {
-            iVal4 = -1;
+        else if ((param1 == 0) && ((*(uint32_t *)(intValue1 + 0xc) & 2) != 0)) {
+          intValue1 = Unresolved_004A6B97(intValue1);
+          if (intValue1 == -1) {
+            intValue4 = -1;
           }
         }
       }
-      iVal3 = iVal3 + 1;
-    } while (iVal3 < globalData_00c321e0);
+      intValue3 = intValue3 + 1;
+    } while (intValue3 < globalData_00c321e0);
   }
-  if (arg1 != 1) {
-    iVal2 = iVal4;
+  if (param1 != 1) {
+    intValue2 = intValue4;
   }
-  return iVal2;
+  return intValue2;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Offscreen_ClipWindow
  * Module    : offscreen
- * Signature : uint32_t Offscreen_ClipWindow(int32_t arg1)
+ * Signature : uint32_t Offscreen_ClipWindow(int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "offscreen.h"
 
-uint32_t Offscreen_ClipWindow(int32_t arg1)
+uint32_t Offscreen_ClipWindow(int32_t param)
 {
-  if (0.0 <= *(float *)(arg1 + 0xc)) {
+  if (0.0 <= *(float *)(param + 0xc)) {
     globalData_00bcaac0 = (float)globalData_00bcaaa0;
-    if (*(float *)(arg1 + 0xc) <= globalData_00bcaac0) {
-      globalData_00bcaac0 = *(float *)(arg1 + 0xc);
+    if (*(float *)(param + 0xc) <= globalData_00bcaac0) {
+      globalData_00bcaac0 = *(float *)(param + 0xc);
     }
   }
   else {
     globalData_00bcaac0 = 0.0;
   }
-  if (0.0 <= *(float *)(arg1 + 0x10)) {
+  if (0.0 <= *(float *)(param + 0x10)) {
     globalData_00bcaac4 = (float)globalData_00bcaaa4;
-    if (*(float *)(arg1 + 0x10) <= globalData_00bcaac4) {
-      globalData_00bcaac4 = *(float *)(arg1 + 0x10);
+    if (*(float *)(param + 0x10) <= globalData_00bcaac4) {
+      globalData_00bcaac4 = *(float *)(param + 0x10);
     }
   }
   else {
     globalData_00bcaac4 = 0.0;
   }
-  if (*(float *)(arg1 + 0xc) <= *(float *)(arg1 + 0x14)) {
-    _globalData_00bcaac8 = (float)globalData_00bcaaa0 - *(float *)(arg1 + 0xc);
-    if (*(float *)(arg1 + 0x14) <= _globalData_00bcaac8) {
-      _globalData_00bcaac8 = *(float *)(arg1 + 0x14);
+  if (*(float *)(param + 0xc) <= *(float *)(param + 0x14)) {
+    _globalData_00bcaac8 = (float)globalData_00bcaaa0 - *(float *)(param + 0xc);
+    if (*(float *)(param + 0x14) <= _globalData_00bcaac8) {
+      _globalData_00bcaac8 = *(float *)(param + 0x14);
     }
   }
   else {
-    _globalData_00bcaac8 = *(float *)(arg1 + 0xc);
+    _globalData_00bcaac8 = *(float *)(param + 0xc);
   }
-  if (*(float *)(arg1 + 0x10) <= *(float *)(arg1 + 0x18)) {
-    _globalData_00bcaacc = (float)globalData_00bcaaa4 - *(float *)(arg1 + 0x10);
-    if (*(float *)(arg1 + 0x18) <= _globalData_00bcaacc) {
-      _globalData_00bcaacc = *(float *)(arg1 + 0x18);
+  if (*(float *)(param + 0x10) <= *(float *)(param + 0x18)) {
+    _globalData_00bcaacc = (float)globalData_00bcaaa4 - *(float *)(param + 0x10);
+    if (*(float *)(param + 0x18) <= _globalData_00bcaacc) {
+      _globalData_00bcaacc = *(float *)(param + 0x18);
     }
-    return;
+    return 0;
   }
-  _globalData_00bcaacc = (float)*(uint32_t *)(arg1 + 0x10);
-  return;
+  _globalData_00bcaacc = (float)*(uint32_t *)(param + 0x10);
+  return 0;
 }

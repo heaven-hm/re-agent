@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Reset
  * Module    : vehicle
- * Signature : uint32_t Plane_Reset(int32_t arg1)
+ * Signature : uint32_t Plane_Reset(int32_t param)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_Reset(int32_t arg1)
+uint32_t Plane_Reset(int32_t param)
 {
-  float fVal1;
-  uint32_t uVal2;
-  long double fVal3;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  float floatValue1;
+  uint32_t world;
+  long double radius;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_18 = 0;
-  local_14 = 0;
-  local_10 = 0;
-  local_c = 0;
-  local_8 = 0;
-  local_4 = 0;
-  uVal2 = Game_GetWorld(arg1,0);
-  RigidDynCubeObj_Init(uVal2);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  localVar_18 = 0;
+  localVar_14 = 0;
+  localVar_10 = 0;
+  localVar_c = 0;
+  localVar_8 = 0;
+  localVar_4 = 0;
+  world = Game_GetWorld(param,0);
+  RigidDynCubeObj_Init(world);
+  if (*(float *)(param + 0x9c) <= *(float *)(param + 0xa0)) {
+    floatValue1 = *(float *)(param + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(param + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(param + 0x98) <= floatValue1) {
+    if (*(float *)(param + 0x9c) <= *(float *)(param + 0xa0)) {
+      floatValue1 = *(float *)(param + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(param + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(param + 0x98);
   }
-  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
-  uVal2 = Game_GetWorld(arg1,&local_18,(float)(fVal3 * (long double)fVal1));
-  DynCube_Add(uVal2);
-  uVal2 = SoundParams_New(2);
-  *(uint32_t *)(arg1 + 0x828) = uVal2;
-  *(uint32_t *)(arg1 + 0x834) = 0;
-  *(uint8_t *)(arg1 + 0x154) = 0;
-  Vehicle_Init(arg1);
-  *(uint32_t *)(arg1 + 0x740) = 0x3f800000;
-  *(uint8_t *)(arg1 + 0x830) = 0;
-  *(uint8_t *)(arg1 + 0x831) = 1;
-  Plane_ResetControls(arg1);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(param + 0x6c),2);
+  world = Game_GetWorld(param,&localVar_18,(float)(radius * (long double)floatValue1));
+  DynCube_Add(world);
+  world = SoundParams_New(2);
+  *(uint32_t *)(param + 0x828) = world;
+  *(uint32_t *)(param + 0x834) = 0;
+  *(uint8_t *)(param + 0x154) = 0;
+  Vehicle_Init(param);
+  *(uint32_t *)(param + 0x740) = 0x3f800000;
+  *(uint8_t *)(param + 0x830) = 0;
+  *(uint8_t *)(param + 0x831) = 1;
+  Plane_ResetControls(param);
+  return 0;
 }

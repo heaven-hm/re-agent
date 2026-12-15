@@ -3,7 +3,7 @@
  *
  * Name      : MagicObjContainer_New
  * Module    : object
- * Signature : uint32_t MagicObjContainer_New(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t MagicObjContainer_New(uint32_t parent, uint32_t owner)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "object.h"
 
-uint32_t MagicObjContainer_New(uint32_t arg1, uint32_t arg2)
+uint32_t MagicObjContainer_New(uint32_t parent, uint32_t owner)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = Task_New(arg1,globalData_00a5e364,0);
-  *(uint32_t *)(iVal1 + 0x20) = arg2;
-  return;
+  intValue1 = Task_New(parent,globalData_00a5e364,0);
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = owner;
+  return 0;
 }

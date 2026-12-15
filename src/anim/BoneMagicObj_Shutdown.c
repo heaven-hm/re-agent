@@ -19,5 +19,5 @@ uint32_t BoneMagicObj_Shutdown(void)
 {
   TaskType_Free(globalData_0054f848);
   globalData_0054f848 = 0x181;
-  return;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t DebugText_Create(void)
 {
   globalData_00a5ea74 = 1;
-  return;
+  return 0;
 }

@@ -5,7 +5,7 @@
  * Module    : object
  * Signature : uint32_t QCube_Clear(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,16 +17,16 @@
 
 uint32_t QCube_Clear(void)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
 
-  uPtr1 = &globalData_00b04358;
+  uintPtr1 = &globalData_00b04358;
   do {
-    uPtr1[-2] = 0xffffffff;
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 7;
-  } while ((int32_t)uPtr1 < 0xb12358);
+    uintPtr1[-2] = 0xffffffff;
+    *uintPtr1 = 0;
+    uintPtr1 = uintPtr1 + 7;
+  } while ((int32_t)uintPtr1 < 0xb12358);
   Pool_Free(&globalData_00b12b60);
   Pool_Free(&globalData_00b12c40);
   Pool_Free(&globalData_00b16cc0);
-  return;
+  return 0;
 }

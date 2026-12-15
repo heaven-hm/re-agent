@@ -20,5 +20,5 @@ uint32_t Config_RemoveLanguageAlias(void)
   if (globalData_00537b90 != '\0') {
     Alias_Remove(string_LANGUAGE_005382dc);
   }
-  return;
+  return 0;
 }

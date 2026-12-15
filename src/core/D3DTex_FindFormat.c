@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_FindFormat
  * Module    : core
- * Signature : uint32_t D3DTex_FindFormat(int32_t *arg1, uint32_t arg2, uint32_t arg3, double arg4)
+ * Signature : uint32_t D3DTex_FindFormat(int32_t * out, uint32_t format, uint32_t flags, double alpha)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_FindFormat(int32_t *arg1, uint32_t arg2, uint32_t arg3, double arg4)
+uint32_t D3DTex_FindFormat(int32_t * out, uint32_t format, uint32_t flags, double alpha)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  int32_t iVal4;
+  int32_t intValue4;
 
   ptrVal3 = (int32_t *)0x0;
-  if ((arg4 <= 0.2) || ((arg3 & 0x20000000) != 0)) {
-    if ((arg4 <= 0.0) || ((arg3 & 0x20000000) != 0)) {
-      iVal2 = -1;
+  if ((alpha <= 0.2) || ((flags & 0x20000000) != 0)) {
+    if ((alpha <= 0.0) || ((flags & 0x20000000) != 0)) {
+      intValue2 = -1;
       if (0 < globalData_00a7cebc) {
         ptrVal1 = &globalData_00a7c180;
-        iVal4 = globalData_00a7cebc;
+        intValue4 = globalData_00a7cebc;
         do {
-          if (iVal2 < *ptrVal1) {
+          if (intValue2 < *ptrVal1) {
             ptrVal3 = ptrVal1 + -0x10;
-            iVal2 = *ptrVal1;
+            intValue2 = *ptrVal1;
           }
           ptrVal1 = ptrVal1 + 0x11;
-          iVal4 = iVal4 + -1;
-        } while (iVal4 != 0);
+          intValue4 = intValue4 + -1;
+        } while (intValue4 != 0);
       }
     }
     else {
-      iVal2 = -1;
+      intValue2 = -1;
       if (0 < globalData_00a7cebc) {
         ptrVal1 = &globalData_00a7c180;
-        iVal4 = globalData_00a7cebc;
+        intValue4 = globalData_00a7cebc;
         do {
-          if ((iVal2 < *ptrVal1) && (ptrVal1[-4] != 0)) {
+          if ((intValue2 < *ptrVal1) && (ptrVal1[-4] != 0)) {
             ptrVal3 = ptrVal1 + -0x10;
-            iVal2 = *ptrVal1;
+            intValue2 = *ptrVal1;
           }
           ptrVal1 = ptrVal1 + 0x11;
-          iVal4 = iVal4 + -1;
-        } while (iVal4 != 0);
-        for (iVal2 = 8; iVal2 != 0; iVal2 = iVal2 + -1) {
-          *arg1 = *ptrVal3;
+          intValue4 = intValue4 + -1;
+        } while (intValue4 != 0);
+        for (intValue2 = 8; intValue2 != 0; intValue2 = intValue2 + -1) {
+          *out = *ptrVal3;
           ptrVal3 = ptrVal3 + 1;
-          arg1 = arg1 + 1;
+          out = out + 1;
         }
-        return;
+        return 0;
       }
     }
   }
   else {
-    iVal2 = -1;
+    intValue2 = -1;
     if (0 < globalData_00a7cebc) {
       ptrVal1 = &globalData_00a7c170;
-      iVal4 = globalData_00a7cebc;
+      intValue4 = globalData_00a7cebc;
       do {
-        if (iVal2 < *ptrVal1) {
+        if (intValue2 < *ptrVal1) {
           ptrVal3 = ptrVal1 + -0xc;
-          iVal2 = *ptrVal1;
+          intValue2 = *ptrVal1;
         }
         ptrVal1 = ptrVal1 + 0x11;
-        iVal4 = iVal4 + -1;
-      } while (iVal4 != 0);
-      for (iVal2 = 8; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *arg1 = *ptrVal3;
+        intValue4 = intValue4 + -1;
+      } while (intValue4 != 0);
+      for (intValue2 = 8; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *out = *ptrVal3;
         ptrVal3 = ptrVal3 + 1;
-        arg1 = arg1 + 1;
+        out = out + 1;
       }
-      return;
+      return 0;
     }
   }
-  for (iVal2 = 8; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *ptrVal3;
+  for (intValue2 = 8; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *out = *ptrVal3;
     ptrVal3 = ptrVal3 + 1;
-    arg1 = arg1 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_CreateHandler
  * Module    : human
- * Signature : uint32_t HumanPlayer_CreateHandler(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t HumanPlayer_CreateHandler(int32_t human, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,96 +15,96 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_CreateHandler(int32_t arg1, uint32_t arg2)
+uint32_t HumanPlayer_CreateHandler(int32_t human, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  uint32_t stackU_10;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  uint32_t type;
+  uint32_t world;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  uint32_t stackUint_18;
+  uint32_t stackUint_14;
+  uint32_t stackUint_10;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  stackU_18 = 0;
-  stackU_14 = 0;
-  stackU_10 = 0;
-  stackU_c = 0;
-  stackU_8 = 0;
-  stackU_4 = 0;
-  uVal1 = Human_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
-  QTaskList_Add(globalData_0056e210,arg1);
-  *(uint8_t *)(arg1 + 0x695) = 1;
-  *(uint8_t *)(arg1 + 0x696) = 1;
-  *(uint8_t *)(arg1 + 0x697) = 1;
-  *(uint8_t *)(arg1 + 0x698) = 1;
-  uVal2 = Game_GetWorld(arg1,0,0);
-  BoneDynCubeObj_Init_004D9620(uVal2);
-  *(uint32_t *)(arg1 + 0xcc) = 2;
-  Human_PlayAnim(arg1,2,0,0);
-  BoneObj_Update(arg1 + 0x78,arg1 + 0x68);
-  uPtr4 = (uint32_t *)(*(int32_t *)(arg1 + 0x70) + 0x4c);
-  uPtr5 = (uint32_t *)(arg1 + 0x650);
-  for (iVal3 = 5; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  stackUint_18 = 0;
+  stackUint_14 = 0;
+  stackUint_10 = 0;
+  stackUint_c = 0;
+  stackUint_8 = 0;
+  stackUint_4 = 0;
+  type = Human_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(human,arg);
+  QTaskList_Add(globalData_0056e210,human);
+  *(uint8_t *)(human + 0x695) = 1;
+  *(uint8_t *)(human + 0x696) = 1;
+  *(uint8_t *)(human + 0x697) = 1;
+  *(uint8_t *)(human + 0x698) = 1;
+  world = Game_GetWorld(human,0,0);
+  BoneDynCubeObj_Init_004D9620(world);
+  *(uint32_t *)(human + 0xcc) = 2;
+  Human_PlayAnim(human,2,0,0);
+  BoneObj_Update(human + 0x78,human + 0x68);
+  uintPtr4 = (uint32_t *)(*(int32_t *)(human + 0x70) + 0x4c);
+  uintPtr5 = (uint32_t *)(human + 0x650);
+  for (intValue3 = 5; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  uVal2 = Game_GetWorld(arg1,&stackU_18,*(uint32_t *)(arg1 + 0xa0),2);
-  DynCube_Add(uVal2);
-  HumanView_AddToWorld(*(uint32_t *)(arg1 + 0x4ec));
-  iVal3 = 0;
+  world = Game_GetWorld(human,&stackUint_18,*(uint32_t *)(human + 0xa0),2);
+  DynCube_Add(world);
+  HumanView_AddToWorld(*(uint32_t *)(human + 0x4ec));
+  intValue3 = 0;
   if (0 < globalData_0056df98) {
-    uPtr4 = &globalData_0056df9c;
+    uintPtr4 = &globalData_0056df9c;
     do {
-      AmmoList_SetLimit(arg1 + 0x340,*uPtr4,uPtr4[1]);
-      iVal3 = iVal3 + 1;
-      uPtr4 = uPtr4 + 2;
-    } while (iVal3 < globalData_0056df98);
+      AmmoList_SetLimit(human + 0x340,*uintPtr4,uintPtr4[1]);
+      intValue3 = intValue3 + 1;
+      uintPtr4 = uintPtr4 + 2;
+    } while (intValue3 < globalData_0056df98);
   }
-  StateMachine_Init(arg1 + 0x2ec,HumanPlayer_UpdateBodyInput,&globalPointer_HumanPlayer_PlaySound_005385b4,
+  StateMachine_Init(human + 0x2ec,HumanPlayer_UpdateBodyInput,&globalPointer_HumanPlayer_PlaySound_005385b4,
                     0,2,&globalData_00538710);
-  *(uint8_t **)(arg1 + 0x338) = &globalData_00538870;
-  Human_InitDamage(arg1,&globalData_005389f8);
-  *(uint32_t *)(arg1 + 600) = globalData_0056e204;
-  StateMachine_Init(arg1 + 0xcf8,HumanPlayer_UpdateWeaponInput,
+  *(uint8_t **)(human + 0x338) = &globalData_00538870;
+  Human_InitDamage(human,&globalData_005389f8);
+  *(uint32_t *)(human + 600) = globalData_0056e204;
+  StateMachine_Init(human + 0xcf8,HumanPlayer_UpdateWeaponInput,
                     &globalPointer_HumanPlayer_WeaponDisabledEnter_00538678,1,0,0);
-  *(uint8_t *)(arg1 + 0xd44) = 0;
-  *(uint8_t *)(arg1 + 0xd45) = 0;
-  *(uint32_t *)(arg1 + 0xd48) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0xd4c) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0xd50) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0xd54) = 0;
-  *(uint32_t *)(arg1 + 0xd58) = 0;
-  *(uint32_t *)(arg1 + 0xd5c) = 0;
-  *(uint8_t *)(arg1 + 0xd68) = 0;
-  *(uint8_t *)(arg1 + 0xd78) = 0;
-  *(uint8_t *)(arg1 + 0xd79) = 0;
-  *(uint8_t *)(arg1 + 0xd7a) = 0;
-  *(uint32_t *)(arg1 + 0xd8c) = 0;
-  *(uint8_t *)(arg1 + 0xd90) = 0;
-  *(uint8_t *)(arg1 + 0xd91) = 0;
-  *(uint8_t *)(arg1 + 0xd92) = 0;
-  *(uint8_t *)(arg1 + 0xd93) = 0;
-  *(uint8_t *)(arg1 + 0xd94) = 0;
-  *(uint32_t *)(arg1 + 0xd9c) = 0;
-  *(uint8_t *)(arg1 + 0xda0) = 0;
-  *(uint8_t *)(arg1 + 0xda1) = 0;
-  *(uint32_t *)(arg1 + 0xdbc) = 0;
-  *(uint32_t *)(arg1 + 0xdc0) = 0;
-  *(uint32_t *)(arg1 + 0xdc4) = 0;
-  *(uint32_t *)(arg1 + 0xdc8) = 0;
-  *(uint32_t *)(arg1 + 0xdcc) = 0;
-  *(uint32_t *)(arg1 + 0xdd0) = 0;
-  *(uint32_t *)(arg1 + 0xdd4) = 0;
-  *(uint32_t *)(arg1 + 0xdd8) = 0;
-  *(uint32_t *)(arg1 + 0xddc) = 0;
-  *(uint32_t *)(arg1 + 0xde0) = 0;
-  *(uint32_t *)(arg1 + 0xde4) = 0;
-  *(uint32_t *)(arg1 + 0xde8) = 0;
-  return;
+  *(uint8_t *)(human + 0xd44) = 0;
+  *(uint8_t *)(human + 0xd45) = 0;
+  *(uint32_t *)(human + 0xd48) = 0xffffffff;
+  *(uint32_t *)(human + 0xd4c) = 0xffffffff;
+  *(uint32_t *)(human + 0xd50) = 0xffffffff;
+  *(uint32_t *)(human + 0xd54) = 0;
+  *(uint32_t *)(human + 0xd58) = 0;
+  *(uint32_t *)(human + 0xd5c) = 0;
+  *(uint8_t *)(human + 0xd68) = 0;
+  *(uint8_t *)(human + 0xd78) = 0;
+  *(uint8_t *)(human + 0xd79) = 0;
+  *(uint8_t *)(human + 0xd7a) = 0;
+  *(uint32_t *)(human + 0xd8c) = 0;
+  *(uint8_t *)(human + 0xd90) = 0;
+  *(uint8_t *)(human + 0xd91) = 0;
+  *(uint8_t *)(human + 0xd92) = 0;
+  *(uint8_t *)(human + 0xd93) = 0;
+  *(uint8_t *)(human + 0xd94) = 0;
+  *(uint32_t *)(human + 0xd9c) = 0;
+  *(uint8_t *)(human + 0xda0) = 0;
+  *(uint8_t *)(human + 0xda1) = 0;
+  *(uint32_t *)(human + 0xdbc) = 0;
+  *(uint32_t *)(human + 0xdc0) = 0;
+  *(uint32_t *)(human + 0xdc4) = 0;
+  *(uint32_t *)(human + 0xdc8) = 0;
+  *(uint32_t *)(human + 0xdcc) = 0;
+  *(uint32_t *)(human + 0xdd0) = 0;
+  *(uint32_t *)(human + 0xdd4) = 0;
+  *(uint32_t *)(human + 0xdd8) = 0;
+  *(uint32_t *)(human + 0xddc) = 0;
+  *(uint32_t *)(human + 0xde0) = 0;
+  *(uint32_t *)(human + 0xde4) = 0;
+  *(uint32_t *)(human + 0xde8) = 0;
+  return 0;
 }

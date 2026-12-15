@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_EnumModeCB
  * Module    : d3d
- * Signature : uint32_t Direct3D_EnumModeCB(int32_t arg1, char *arg2)
+ * Signature : uint32_t Direct3D_EnumModeCB(int32_t sound, char * drv)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_EnumModeCB(int32_t arg1, char *arg2)
+uint32_t Direct3D_EnumModeCB(int32_t sound, char * drv)
 {
-  char cVal1;
-  uint32_t uVal2;
-  char * cPtr3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  uint32_t * uPtr8;
-  char * cPtr9;
+  char charValue1;
+  uint32_t uintValue2;
+  char * charPtr3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  int32_t entryOffset;
+  uint32_t * uintPtr8;
+  char * charPtr9;
 
   if (999 < globalData_00c10384) {
     return 0;
   }
-  if (((*(uint8_t *)(arg1 + 0x4c) & 0x40) != 0) &&
-     (((((iVal4 = *(int32_t *)(arg1 + 0x54), iVal4 == 8 &&
-         ((*(uint32_t *)(arg2 + 0x480) & 0x800) != 0)) ||
-        ((iVal4 == 0x10 && ((*(uint32_t *)(arg2 + 0x480) & 0x400) != 0)))) ||
-       ((iVal4 == 0x18 && ((*(uint32_t *)(arg2 + 0x480) & 0x200) != 0)))) ||
-      ((iVal4 == 0x20 && ((*(uint32_t *)(arg2 + 0x480) & 0x100) != 0)))))) {
-    iVal7 = globalData_00c10384 * 0x11c;
-    uPtr8 = (uint32_t *)(&globalData_00bcae20 + iVal7);
-    for (iVal4 = 0x47; iVal4 != 0; iVal4 = iVal4 + -1) {
-      *uPtr8 = 0;
-      uPtr8 = uPtr8 + 1;
+  if (((*(uint8_t *)(sound + 0x4c) & 0x40) != 0) &&
+     (((((intValue4 = *(int32_t *)(sound + 0x54), intValue4 == 8 &&
+         ((*(uint32_t *)(drv + 0x480) & 0x800) != 0)) ||
+        ((intValue4 == 0x10 && ((*(uint32_t *)(drv + 0x480) & 0x400) != 0)))) ||
+       ((intValue4 == 0x18 && ((*(uint32_t *)(drv + 0x480) & 0x200) != 0)))) ||
+      ((intValue4 == 0x20 && ((*(uint32_t *)(drv + 0x480) & 0x100) != 0)))))) {
+    entryOffset = globalData_00c10384 * 0x11c;
+    uintPtr8 = (uint32_t *)(&globalData_00bcae20 + entryOffset);
+    for (intValue4 = 0x47; intValue4 != 0; intValue4 = intValue4 + -1) {
+      *uintPtr8 = 0;
+      uintPtr8 = uintPtr8 + 1;
     }
-    (&globalData_00bcae24)[globalData_00c10384 * 0x47] = *(uint32_t *)(arg1 + 0xc);
-    (&globalData_00bcae28)[globalData_00c10384 * 0x47] = *(uint32_t *)(arg1 + 8);
-    uVal2 = globalData_005ca048;
-    (&globalData_00bcae30)[globalData_00c10384 * 0x47] = *(uint32_t *)(arg1 + 0x54);
-    cPtr3 = arg2 + 0x80;
-    (&globalData_00bcae38)[globalData_00c10384 * 0x47] = uVal2;
-    *(uint32_t *)(&globalData_00bcae2c + iVal7) = 2;
-    if (cPtr3 == (char *)0x0) {
-      cPtr3 = &globalData_00567c74;
+    (&globalData_00bcae24)[globalData_00c10384 * 0x47] = *(uint32_t *)(sound + 0xc);
+    (&globalData_00bcae28)[globalData_00c10384 * 0x47] = *(uint32_t *)(sound + 8);
+    uintValue2 = globalData_005ca048;
+    (&globalData_00bcae30)[globalData_00c10384 * 0x47] = *(uint32_t *)(sound + 0x54);
+    charPtr3 = drv + 0x80;
+    (&globalData_00bcae38)[globalData_00c10384 * 0x47] = uintValue2;
+    *(uint32_t *)(&globalData_00bcae2c + entryOffset) = 2;
+    if (charPtr3 == (char *)0x0) {
+      charPtr3 = &globalData_00567c74;
     }
-    uVal5 = 0xffffffff;
+    uintValue5 = 0xffffffff;
     do {
-      cPtr9 = cPtr3;
-      if (uVal5 == 0) break;
-      uVal5 = uVal5 - 1;
-      cPtr9 = cPtr3 + 1;
-      cVal1 = *cPtr3;
-      cPtr3 = cPtr9;
-    } while (cVal1 != '\0');
-    uVal5 = ~uVal5;
-    cPtr3 = cPtr9 + -uVal5;
-    cPtr9 = &globalData_00bcaebc + iVal7;
-    for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-      *(uint32_t *)cPtr9 = *(uint32_t *)cPtr3;
-      cPtr3 = cPtr3 + 4;
-      cPtr9 = cPtr9 + 4;
+      charPtr9 = charPtr3;
+      if (uintValue5 == 0) break;
+      uintValue5 = uintValue5 - 1;
+      charPtr9 = charPtr3 + 1;
+      charValue1 = *charPtr3;
+      charPtr3 = charPtr9;
+    } while (charValue1 != '\0');
+    uintValue5 = ~uintValue5;
+    charPtr3 = charPtr9 + -uintValue5;
+    charPtr9 = &globalData_00bcaebc + entryOffset;
+    for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+      *(uint32_t *)charPtr9 = *(uint32_t *)charPtr3;
+      charPtr3 = charPtr3 + 4;
+      charPtr9 = charPtr9 + 4;
     }
-    for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-      *cPtr9 = *cPtr3;
-      cPtr3 = cPtr3 + 1;
-      cPtr9 = cPtr9 + 1;
+    for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+      *charPtr9 = *charPtr3;
+      charPtr3 = charPtr3 + 1;
+      charPtr9 = charPtr9 + 1;
     }
-    if (arg2 == (char *)0x0) {
-      arg2 = &globalData_00567c74;
+    if (drv == (char *)0x0) {
+      drv = &globalData_00567c74;
     }
-    uVal5 = 0xffffffff;
+    uintValue5 = 0xffffffff;
     do {
-      cPtr3 = arg2;
-      if (uVal5 == 0) break;
-      uVal5 = uVal5 - 1;
-      cPtr3 = arg2 + 1;
-      cVal1 = *arg2;
-      arg2 = cPtr3;
-    } while (cVal1 != '\0');
-    uVal5 = ~uVal5;
-    cPtr3 = cPtr3 + -uVal5;
-    cPtr9 = &globalData_00bcae3c + iVal7;
-    for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-      *(uint32_t *)cPtr9 = *(uint32_t *)cPtr3;
-      cPtr3 = cPtr3 + 4;
-      cPtr9 = cPtr9 + 4;
+      charPtr3 = drv;
+      if (uintValue5 == 0) break;
+      uintValue5 = uintValue5 - 1;
+      charPtr3 = drv + 1;
+      charValue1 = *drv;
+      drv = charPtr3;
+    } while (charValue1 != '\0');
+    uintValue5 = ~uintValue5;
+    charPtr3 = charPtr3 + -uintValue5;
+    charPtr9 = &globalData_00bcae3c + entryOffset;
+    for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+      *(uint32_t *)charPtr9 = *(uint32_t *)charPtr3;
+      charPtr3 = charPtr3 + 4;
+      charPtr9 = charPtr9 + 4;
     }
     globalData_00c10384 = globalData_00c10384 + 1;
-    for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-      *cPtr9 = *cPtr3;
-      cPtr3 = cPtr3 + 1;
-      cPtr9 = cPtr9 + 1;
+    for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+      *charPtr9 = *charPtr3;
+      charPtr3 = charPtr3 + 1;
+      charPtr9 = charPtr9 + 1;
     }
   }
   return 1;

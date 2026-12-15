@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Create
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_Create(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t AIStationaryGun_Create(int32_t group, uint32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_Create(int32_t arg1, uint32_t *arg2)
+uint32_t AIStationaryGun_Create(int32_t group, uint32_t * arg)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  long double fVal6;
+  float floatValue1;
+  int32_t find;
+  uint32_t * byKey;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  long double radius;
 
-  iVal2 = VirModel_Find(*arg2);
-  if (iVal2 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
+  find = VirModel_Find(*arg);
+  if (find == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  uPtr3 = arg2 + 8;
-  uPtr5 = (uint32_t *)(arg1 + 0xf0);
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr5 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr5 = uPtr5 + 1;
+  byKey = arg + 8;
+  uintPtr5 = (uint32_t *)(group + 0xf0);
+  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr5 = *byKey;
+    byKey = byKey + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  uPtr3 = arg2 + 0x18;
-  uPtr5 = (uint32_t *)(arg1 + 0x108);
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr5 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr5 = uPtr5 + 1;
+  byKey = arg + 0x18;
+  uintPtr5 = (uint32_t *)(group + 0x108);
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr5 = *byKey;
+    byKey = byKey + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  *(uint32_t *)(arg1 + 0x130) = arg2[0x22];
-  RigidDynCubeObj_Init(arg2[1],arg1,iVal2);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  *(uint32_t *)(group + 0x130) = arg[0x22];
+  RigidDynCubeObj_Init(arg[1],group,find);
+  if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+    floatValue1 = *(float *)(group + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(group + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(group + 0x98) <= floatValue1) {
+    if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+      floatValue1 = *(float *)(group + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(group + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(group + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
-  DynCube_Add(arg2[1],arg1,arg2 + 2,(float)(fVal6 * (long double)fVal1));
-  uPtr3 = arg2 + 0xe;
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr5 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr5 = uPtr5 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(group + 0x6c),1);
+  DynCube_Add(arg[1],group,arg + 2,(float)(radius * (long double)floatValue1));
+  byKey = arg + 0xe;
+  uintPtr5 = (uint32_t *)(group + 0x70);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr5 = *byKey;
+    byKey = byKey + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  *(uint32_t *)(arg1 + 0x1b8) = arg2[0x23];
-  uPtr3 = arg2 + 2;
-  uPtr5 = (uint32_t *)(arg1 + 0x138);
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr5 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr5 = uPtr5 + 1;
+  *(uint32_t *)(group + 0x1b8) = arg[0x23];
+  byKey = arg + 2;
+  uintPtr5 = (uint32_t *)(group + 0x138);
+  for (find = 6; find != 0; find = find + -1) {
+    *uintPtr5 = *byKey;
+    byKey = byKey + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  uPtr3 = arg2 + 0xe;
-  uPtr5 = (uint32_t *)(arg1 + 0x150);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr5 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr5 = uPtr5 + 1;
+  byKey = arg + 0xe;
+  uintPtr5 = (uint32_t *)(group + 0x150);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr5 = *byKey;
+    byKey = byKey + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  *(uint32_t *)(arg1 + 0x1bc) = 0;
-  *(uint32_t *)(arg1 + 0x1c0) = 0;
-  WeaponSlots_Init(arg1 + 0x1c4);
-  uPtr3 = (uint32_t *)WeaponType_FindByKey(*(uint32_t *)(arg1 + 0x1b8));
-  Gun_New(arg1,0,*uPtr3,*(uint32_t *)(*(int32_t *)(arg1 + 0x1b8) + 0x2c),0);
-  WeaponSlots_SelectNext(arg1,arg1 + 0x1c4,0);
-  AIStationaryGun_PlaceInitial(arg1,*(int32_t *)(arg1 + 0x130) + 0x70);
-  RigidDynCubeObj_CreateMagicObjs(arg1,arg1,*(uint32_t *)(arg1 + 0x130));
-  *(uint32_t *)(arg1 + 0x1d0) = 0;
-  *(uint32_t *)(arg1 + 0x1d4) = 0;
-  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = 0;
-  *(uint8_t *)(arg1 + 0x1d8) = 0;
-  return;
+  *(uint32_t *)(group + 0x1bc) = 0;
+  *(uint32_t *)(group + 0x1c0) = 0;
+  WeaponSlots_Init(group + 0x1c4);
+  byKey = (uint32_t *)WeaponType_FindByKey(*(uint32_t *)(group + 0x1b8));
+  Gun_New(group,0,*byKey,*(uint32_t *)(*(int32_t *)(group + 0x1b8) + 0x2c),0);
+  WeaponSlots_SelectNext(group,group + 0x1c4,0);
+  AIStationaryGun_PlaceInitial(group,*(int32_t *)(group + 0x130) + 0x70);
+  RigidDynCubeObj_CreateMagicObjs(group,group,*(uint32_t *)(group + 0x130));
+  *(uint32_t *)(group + 0x1d0) = 0;
+  *(uint32_t *)(group + 0x1d4) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((group + 0x1e4)) = 0;
+  *(uint8_t *)(group + 0x1d8) = 0;
+  return 0;
 }

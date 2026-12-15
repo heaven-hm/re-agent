@@ -3,7 +3,7 @@
  *
  * Name      : Config_SoundOptionsGetMusic
  * Module    : config
- * Signature : uint32_t Config_SoundOptionsGetMusic(int32_t *arg1)
+ * Signature : uint32_t Config_SoundOptionsGetMusic(int32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "config.h"
 
-uint32_t Config_SoundOptionsGetMusic(int32_t *arg1)
+uint32_t Config_SoundOptionsGetMusic(int32_t * out)
 {
-  int32_t iVal1;
+  int32_t soundOptions;
   int32_t * ptrVal2;
   int32_t aiStack_18 [2];
-  double stackD_10;
-  uint8_t * stackUPtr_8;
+  double stackDouble_10;
+  uint8_t * stackUintPtr_8;
 
-  iVal1 = Config_GetSoundOptions();
-  aiStack_18[0] = (int32_t)*(char *)(iVal1 + 0xd);
-  iVal1 = Config_GetSoundOptions();
-  stackUPtr_8 = &globalData_00567c74;
-  stackD_10 = (double)(int32_t)*(char *)(iVal1 + 0xd);
+  soundOptions = Config_GetSoundOptions();
+  aiStack_18[0] = (int32_t)*(char *)(soundOptions + 0xd);
+  soundOptions = Config_GetSoundOptions();
+  stackUintPtr_8 = &globalData_00567c74;
+  stackDouble_10 = (double)(int32_t)*(char *)(soundOptions + 0xd);
   ptrVal2 = aiStack_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *ptrVal2;
+  for (soundOptions = 6; soundOptions != 0; soundOptions = soundOptions + -1) {
+    *out = *ptrVal2;
     ptrVal2 = ptrVal2 + 1;
-    arg1 = arg1 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

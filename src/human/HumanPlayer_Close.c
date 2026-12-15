@@ -22,5 +22,5 @@ uint32_t HumanPlayer_Close(void)
   QTaskList_Free(globalData_0056e210);
   QTaskList_Free(globalData_0056e09c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005385b0) & 0xFFFFULL))));
-  return;
+  return 0;
 }

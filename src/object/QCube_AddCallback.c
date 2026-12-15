@@ -3,7 +3,7 @@
  *
  * Name      : QCube_AddCallback
  * Module    : object
- * Signature : uint32_t QCube_AddCallback(uint32_t arg1)
+ * Signature : uint32_t QCube_AddCallback(uint32_t param1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "object.h"
 
-uint32_t QCube_AddCallback(uint32_t arg1)
+uint32_t QCube_AddCallback(uint32_t param1)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
   int32_t * ptrVal2;
-  int32_t iVal3;
+  int32_t intValue3;
 
-  iVal3 = 0;
+  intValue3 = 0;
   ptrVal2 = &globalData_00a4eeac;
   do {
     if (*ptrVal2 == 0) {
-      uPtr1 = (uint32_t *)(iVal3 * 8 + 0xa4eea8);
-      *uPtr1 = globalData_00a538e4;
-      globalData_00a538e4 = uPtr1;
-      (&globalData_00a4eeac)[iVal3 * 2] = arg1;
-      return;
+      uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((intValue3 * 8 + 0xa4eea8))));
+      *uintPtr1 = globalData_00a538e4;
+      globalData_00a538e4 = uintPtr1;
+      (&globalData_00a4eeac)[intValue3 * 2] = param1;
+      return 0;
     }
     ptrVal2 = ptrVal2 + 2;
-    iVal3 = iVal3 + 1;
+    intValue3 = intValue3 + 1;
   } while ((int32_t)ptrVal2 < 0xa4eefc);
   Error_Show(string_No_more_QCube_callbacks_availabl_005484dc);
   do {

@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_SaveRoutes
  * Module    : ai
- * Signature : uint32_t AIGraph_SaveRoutes(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t AIGraph_SaveRoutes(int32_t group, uint32_t * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_SaveRoutes(int32_t arg1, uint32_t *arg2)
+uint32_t AIGraph_SaveRoutes(int32_t group, uint32_t * text)
 {
-  if (*(int32_t *)(arg1 + 0xb8) == 0) {
-    AIGraph_AllocRoutes(arg1);
+  if (*(int32_t *)(group + 0xb8) == 0) {
+    AIGraph_AllocRoutes(group);
   }
   GraphStream_WriteValue
-            (*arg2,string_RouteTable_0054e840,10,*(uint32_t *)(arg1 + 0xb8),
-             *(int32_t *)(arg1 + 0x58) * *(int32_t *)(arg1 + 0x58) * 8);
-  return;
+            (*text,string_RouteTable_0054e840,10,*(uint32_t *)(group + 0xb8),
+             *(int32_t *)(group + 0x58) * *(int32_t *)(group + 0x58) * 8);
+  return 0;
 }

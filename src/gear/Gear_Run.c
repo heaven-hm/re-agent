@@ -3,7 +3,7 @@
  *
  * Name      : Gear_Run
  * Module    : gear
- * Signature : uint32_t Gear_Run(int32_t arg1)
+ * Signature : uint32_t Gear_Run(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "gear.h"
 
-uint32_t Gear_Run(int32_t arg1)
+uint32_t Gear_Run(int32_t object)
 {
-  float fVal1;
-  int32_t iVal2;
-  bool bVal3;
-  float fVal4;
-  float fVal5;
+  float floatValue1;
+  int32_t intValue2;
+  bool byteValue3;
+  float floatValue4;
+  float floatValue5;
 
-  iVal2 = *(int32_t *)(arg1 + 0x130);
-  fVal4 = **(float **)(arg1 + 0x138) * 0.017453292;
-  if ((*(char *)(iVal2 + 0x82d) == '\0') || (*(char *)(iVal2 + 0x833) != '\x01')) {
-    fVal1 = fVal4;
+  intValue2 = *(int32_t *)(object + 0x130);
+  floatValue4 = **(float **)(object + 0x138) * 0.017453292;
+  if ((*(char *)(intValue2 + 0x82d) == '\0') || (*(char *)(intValue2 + 0x833) != '\x01')) {
+    floatValue1 = floatValue4;
   }
   else {
-    fVal1 = 0.0;
+    floatValue1 = 0.0;
   }
-  if (fVal1 != *(float *)(arg1 + 0x13c)) {
-    *(float *)(arg1 + 0x13c) = fVal1 * 0.01999998 + *(float *)(arg1 + 0x13c) * 0.98;
+  if (floatValue1 != *(float *)(object + 0x13c)) {
+    *(float *)(object + 0x13c) = floatValue1 * 0.01999998 + *(float *)(object + 0x13c) * 0.98;
   }
-  fVal5 = *(float *)(arg1 + 0x13c) - fVal1;
-  if (fVal5 < 0.0) {
-    fVal5 = -fVal5;
+  floatValue5 = *(float *)(object + 0x13c) - floatValue1;
+  if (floatValue5 < 0.0) {
+    floatValue5 = -floatValue5;
   }
-  if (fVal5 < 0.01) {
-    *(float *)(arg1 + 0x13c) = fVal1;
+  if (floatValue5 < 0.01) {
+    *(float *)(object + 0x13c) = floatValue1;
   }
-  fVal1 = *(float *)(arg1 + 0x13c);
-  if (*(float *)(arg1 + 0x13c) < 0.0) {
-    fVal1 = -fVal1;
+  floatValue1 = *(float *)(object + 0x13c);
+  if (*(float *)(object + 0x13c) < 0.0) {
+    floatValue1 = -floatValue1;
   }
-  if (fVal1 < 0.1) {
-    *(uint8_t *)(iVal2 + 0x832) = 1;
-    return;
+  if (floatValue1 < 0.1) {
+    *(uint8_t *)(intValue2 + 0x832) = 1;
+    return 0;
   }
-  fVal1 = *(float *)(arg1 + 0x13c);
-  if (*(float *)(arg1 + 0x13c) < 0.0) {
-    fVal1 = -fVal1;
+  floatValue1 = *(float *)(object + 0x13c);
+  if (*(float *)(object + 0x13c) < 0.0) {
+    floatValue1 = -floatValue1;
   }
-  bVal3 = *(float *)(arg1 + 0x13c) < 0.0;
-  if (0.0 <= fVal4 - fVal1) {
-    fVal1 = *(float *)(arg1 + 0x13c);
-    if (bVal3) {
-      fVal1 = -fVal1;
+  byteValue3 = *(float *)(object + 0x13c) < 0.0;
+  if (0.0 <= floatValue4 - floatValue1) {
+    floatValue1 = *(float *)(object + 0x13c);
+    if (byteValue3) {
+      floatValue1 = -floatValue1;
     }
-    fVal4 = fVal4 - fVal1;
+    floatValue4 = floatValue4 - floatValue1;
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x13c);
-    if (bVal3) {
-      fVal1 = -fVal1;
+    floatValue1 = *(float *)(object + 0x13c);
+    if (byteValue3) {
+      floatValue1 = -floatValue1;
     }
-    fVal4 = -(fVal4 - fVal1);
+    floatValue4 = -(floatValue4 - floatValue1);
   }
-  if (0.1 <= fVal4) {
-    *(uint8_t *)(iVal2 + 0x832) = 0xff;
-    return;
+  if (0.1 <= floatValue4) {
+    *(uint8_t *)(intValue2 + 0x832) = 0xff;
+    return 0;
   }
-  *(uint8_t *)(iVal2 + 0x832) = 0;
-  return;
+  *(uint8_t *)(intValue2 + 0x832) = 0;
+  return 0;
 }

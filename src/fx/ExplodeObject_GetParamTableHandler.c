@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_GetParamTableHandler
  * Module    : fx
- * Signature : uint32_t ExplodeObject_GetParamTableHandler(uint32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t ExplodeObject_GetParamTableHandler(uint32_t task, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_GetParamTableHandler(uint32_t arg1, uint32_t *arg2)
+uint32_t ExplodeObject_GetParamTableHandler(uint32_t task, uint32_t * out)
 {
-  *arg2 = globalData_005c1184;
-  return;
+  *out = globalData_005c1184;
+  return 0;
 }

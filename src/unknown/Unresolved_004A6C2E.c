@@ -18,5 +18,5 @@
 uint32_t Unresolved_004A6C2E(void)
 {
   Unresolved_004A6C37(1);
-  return;
+  return 0;
 }

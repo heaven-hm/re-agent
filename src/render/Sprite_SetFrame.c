@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_SetFrame
  * Module    : render
- * Signature : uint32_t Sprite_SetFrame(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12, uint32_t arg13)
+ * Signature : uint32_t Sprite_SetFrame(int32_t text, int32_t index, int32_t texture, uint32_t weight, uint32_t handle, uint32_t coordX, uint32_t coordY, uint32_t advance, uint32_t flags, uint32_t texU0, uint32_t vertex0, uint32_t texU1, uint32_t vertex1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "render.h"
 
-uint32_t Sprite_SetFrame(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12, uint32_t arg13)
+uint32_t Sprite_SetFrame(int32_t text, int32_t index, int32_t texture, uint32_t weight, uint32_t handle, uint32_t coordX, uint32_t coordY, uint32_t advance, uint32_t flags, uint32_t texU0, uint32_t vertex0, uint32_t texU1, uint32_t vertex1)
 {
-  arg2 = arg2 * 0x24;
-  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 8 + arg2) = arg6;
-  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 10 + arg2) = arg7;
-  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 0xc + arg2) = arg4;
-  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 0xe + arg2) = arg5;
-  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 0x10 + arg2) = arg8;
-  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 4 + arg2) = arg9;
-  *(int32_t *)(*(int32_t *)(arg1 + 8) + arg2) = *(int32_t *)(arg1 + 4) + arg3 * 0x24;
-  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 0x14 + arg2) = arg10;
-  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 0x18 + arg2) = arg11;
-  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 0x1c + arg2) = arg12;
-  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 0x20 + arg2) = arg13;
-  return;
+  index = index * 0x24;
+  *(uint16_t *)(*(int32_t *)(text + 8) + 8 + index) = coordX;
+  *(uint16_t *)(*(int32_t *)(text + 8) + 10 + index) = coordY;
+  *(uint16_t *)(*(int32_t *)(text + 8) + 0xc + index) = weight;
+  *(uint16_t *)(*(int32_t *)(text + 8) + 0xe + index) = handle;
+  *(uint16_t *)(*(int32_t *)(text + 8) + 0x10 + index) = advance;
+  *(uint32_t *)(*(int32_t *)(text + 8) + 4 + index) = flags;
+  *(int32_t *)(*(int32_t *)(text + 8) + index) = *(int32_t *)(text + 4) + texture * 0x24;
+  *(uint32_t *)(*(int32_t *)(text + 8) + 0x14 + index) = texU0;
+  *(uint32_t *)(*(int32_t *)(text + 8) + 0x18 + index) = vertex0;
+  *(uint32_t *)(*(int32_t *)(text + 8) + 0x1c + index) = texU1;
+  *(uint32_t *)(*(int32_t *)(text + 8) + 0x20 + index) = vertex1;
+  return 0;
 }

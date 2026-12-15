@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_OnStatus
  * Module    : menu
- * Signature : uint32_t ComputerMap_OnStatus(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t ComputerMap_OnStatus(int32_t map, int32_t state)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_OnStatus(int32_t arg1, int32_t arg2)
+uint32_t ComputerMap_OnStatus(int32_t map, int32_t state)
 {
-  if (arg2 == 0) {
-    ComputerObject_SetFlags(*(uint32_t *)(arg1 + 0xa0),4);
+  if (state == 0) {
+    ComputerObject_SetFlags(*(uint32_t *)(map + 0xa0),4);
   }
-  else if (arg2 != 1) {
-    if (arg2 == 2) {
-      ComputerObject_SetFlags(*(uint32_t *)(arg1 + 0xa0),0x1f);
-      return;
+  else if (state != 1) {
+    if (state == 2) {
+      ComputerObject_SetFlags(*(uint32_t *)(map + 0xa0),0x1f);
+      return 0;
     }
-    return;
+    return 0;
   }
-  ComputerObject_SetFlags(*(uint32_t *)(arg1 + 0xa0),0x15);
-  return;
+  ComputerObject_SetFlags(*(uint32_t *)(map + 0xa0),0x15);
+  return 0;
 }

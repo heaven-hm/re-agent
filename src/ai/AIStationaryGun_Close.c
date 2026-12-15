@@ -18,5 +18,5 @@
 uint32_t AIStationaryGun_Close(void)
 {
   TaskType_Free(globalData_0053fec0);
-  return;
+  return 0;
 }

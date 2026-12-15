@@ -24,6 +24,28 @@
 /* Address of an indirect call target in the retail image. */
 typedef uint32_t (*CodePointer)();
 
+/* Base pointer of the 4 GiB-aligned 32-bit guest memory space (runtime/src/cpu.c). */
+extern uint8_t *g_mem;
+
+/* Resolve a 32-bit guest address (or an already-resolved host pointer) to a host pointer. */
+static inline void *igi_ptr(uintptr_t value) {
+    if (value == 0) {
+        return NULL;
+    }
+    if (value < 0x100000000ULL) {
+        return (void *)(g_mem + (uint32_t)value);
+    }
+    return (void *)value;
+}
+
+/* Convert a host pointer inside the 4 GiB-aligned guest space back to a 32-bit guest address. */
+static inline uint32_t igi_addr(const void *pointer) {
+    if (!pointer) {
+        return 0u;
+    }
+    return (uint32_t)(uintptr_t)pointer;
+}
+
 #include "globals.h"
 #include "natives.h"
 

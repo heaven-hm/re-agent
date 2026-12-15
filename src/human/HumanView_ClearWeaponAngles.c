@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_ClearWeaponAngles
  * Module    : human
- * Signature : uint32_t HumanView_ClearWeaponAngles(int32_t arg1)
+ * Signature : uint32_t HumanView_ClearWeaponAngles(int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-uint32_t HumanView_ClearWeaponAngles(int32_t arg1)
+uint32_t HumanView_ClearWeaponAngles(int32_t vector)
 {
-  *(uint32_t *)(arg1 + 0x1cc) = 0;
-  *(uint32_t *)(arg1 + 0x1d0) = 0;
-  *(uint32_t *)(arg1 + 0x1d8) = 0;
-  *(uint32_t *)(arg1 + 0x1dc) = 0;
-  return;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x1cc)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x1d0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x1d8)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x1dc)))) = 0;
+  return 0;
 }

@@ -17,18 +17,18 @@
 
 uint32_t GameScreen_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_GameScreen_00540a80,0x28,uVal1);
-  globalData_005c8a28 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,GameScreen_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),1,SubLevel_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),2,Task_Nothing);
-  uVal1 = Screen_GetDrawEvent(MenuWindow_Draw);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),uVal1);
-  return;
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_GameScreen_00540a80,0x28,rootType);
+  globalData_005c8a28 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,GameScreen_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),1,SubLevel_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),2,Task_Nothing);
+  rootType = Screen_GetDrawEvent(MenuWindow_Draw);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),rootType);
+  return 0;
 }

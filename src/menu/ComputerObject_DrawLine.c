@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawLine
  * Module    : menu
- * Signature : uint32_t ComputerObject_DrawLine(int32_t arg1)
+ * Signature : uint32_t ComputerObject_DrawLine(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_DrawLine(int32_t arg1)
+uint32_t ComputerObject_DrawLine(int32_t object)
 {
-  int16_t sVal1;
-  int32_t iVal2;
-  uint32_t stackU_3c;
-  uint32_t stackU_38;
-  uint32_t stackU_34;
-  double stackD_30;
-  double stackD_28;
-  double stackD_20;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  int16_t type;
+  int32_t vertexCount;
+  uint32_t stackUint_3c;
+  uint32_t stackUint_38;
+  uint32_t stackUint_34;
+  double stackDouble_30;
+  double stackDouble_28;
+  double stackDouble_20;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  if (*(uint32_t **)(arg1 + 0x6c) != (uint32_t *)0x0) {
-    iVal2 = ModelLod_GetVertexCount(**(uint32_t **)(arg1 + 0x6c));
-    if (10 < iVal2) {
-      sVal1 = Door_GetType();
-      if (*(int16_t *)(arg1 + 0x1c) == sVal1) {
-        stackU_3c = 0x3f800000;
-        stackU_38 = 0x3f800000;
-        stackU_34 = 0x3f800000;
+  if (*(uint32_t **)(object + 0x6c) != (uint32_t *)0x0) {
+    vertexCount = ModelLod_GetVertexCount(**(uint32_t **)(object + 0x6c));
+    if (10 < vertexCount) {
+      type = Door_GetType();
+      if (*(int16_t *)(object + 0x1c) == type) {
+        stackUint_3c = 0x3f800000;
+        stackUint_38 = 0x3f800000;
+        stackUint_34 = 0x3f800000;
       }
       else {
-        stackU_3c = 0x3f000000;
-        stackU_38 = 0x3f000000;
-        stackU_34 = 0x3f000000;
+        stackUint_3c = 0x3f000000;
+        stackUint_38 = 0x3f000000;
+        stackUint_34 = 0x3f000000;
       }
-      Mesh3D_GetWorldVertex(&stackD_18,arg1,10);
-      Mesh3D_GetWorldVertex(&stackD_30,arg1,0xb);
-      stackD_18 = stackD_18 + *(double *)(arg1 + 0x20);
-      stackD_10 = stackD_10 + *(double *)(arg1 + 0x28);
-      stackD_8 = stackD_8 + *(double *)(arg1 + 0x30);
-      stackD_30 = stackD_30 + *(double *)(arg1 + 0x20);
-      stackD_28 = stackD_28 + *(double *)(arg1 + 0x28);
-      stackD_20 = stackD_20 + *(double *)(arg1 + 0x30);
-      SoundSys_LoadSoundDef(&stackD_18,&stackD_30,&stackU_3c,0x3f800000,&stackU_3c,0x3f800000);
+      Mesh3D_GetWorldVertex(&stackDouble_18,object,10);
+      Mesh3D_GetWorldVertex(&stackDouble_30,object,0xb);
+      stackDouble_18 = stackDouble_18 + *(double *)(object + 0x20);
+      stackDouble_10 = stackDouble_10 + *(double *)(object + 0x28);
+      stackDouble_8 = stackDouble_8 + *(double *)(object + 0x30);
+      stackDouble_30 = stackDouble_30 + *(double *)(object + 0x20);
+      stackDouble_28 = stackDouble_28 + *(double *)(object + 0x28);
+      stackDouble_20 = stackDouble_20 + *(double *)(object + 0x30);
+      Line3D_Draw2(&stackDouble_18,&stackDouble_30,&stackUint_3c,0x3f800000,&stackUint_3c,0x3f800000);
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_New
  * Module    : menu
- * Signature : int32_t ComputerStartup_New(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6, uint32_t arg7)
+ * Signature : int32_t ComputerStartup_New(int32_t parent, int32_t count, int32_t frames, uint32_t * names, uint32_t * textColor, uint32_t * barColor, uint32_t depth)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "menu.h"
 
-int32_t ComputerStartup_New(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6, uint32_t arg7)
+int32_t ComputerStartup_New(int32_t parent, int32_t count, int32_t frames, uint32_t * names, uint32_t * textColor, uint32_t * barColor, uint32_t depth)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
-  uint32_t stackU_10;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  char mode;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t * uintPtr4;
+  uint32_t stackUint_10;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  iVal2 = Task_New(arg1,globalData_0053f520,0);
-  *(uint32_t *)(iVal2 + 0x58) = arg7;
-  *(uint32_t *)(iVal2 + 0x20) = 0;
-  *(int32_t *)(iVal2 + 0x24) = arg2;
-  *(uint32_t *)(iVal2 + 0x40) = 0;
-  *(uint32_t *)(iVal2 + 0x70) = 0;
-  *(uint32_t *)(iVal2 + 0x34) = *arg5;
-  *(uint32_t *)(iVal2 + 0x38) = arg5[1];
-  *(uint32_t *)(iVal2 + 0x3c) = arg5[2];
-  *(uint32_t *)(iVal2 + 0x28) = *arg6;
-  *(uint32_t *)(iVal2 + 0x2c) = arg6[1];
-  *(uint32_t *)(iVal2 + 0x30) = arg6[2];
-  if (0 < arg2) {
-    uPtr4 = (uint32_t *)(iVal2 + 0x5c);
-    arg3 = arg3 - (int32_t)arg4;
-    arg1 = arg2;
+  intValue2 = Task_New(parent,globalData_0053f520,0);
+  *(uint32_t *)(intValue2 + 0x58) = depth;
+  *(uint32_t *)(intValue2 + 0x20) = 0;
+  *(int32_t *)(intValue2 + 0x24) = count;
+  *(uint32_t *)(intValue2 + 0x40) = 0;
+  *(uint32_t *)(intValue2 + 0x70) = 0;
+  *(uint32_t *)(intValue2 + 0x34) = *textColor;
+  *(uint32_t *)(intValue2 + 0x38) = textColor[1];
+  *(uint32_t *)(intValue2 + 0x3c) = textColor[2];
+  *(uint32_t *)(intValue2 + 0x28) = *barColor;
+  *(uint32_t *)(intValue2 + 0x2c) = barColor[1];
+  *(uint32_t *)(intValue2 + 0x30) = barColor[2];
+  if (0 < count) {
+    uintPtr4 = (uint32_t *)(intValue2 + 0x5c);
+    frames = frames - (int32_t)names;
+    parent = count;
     do {
-      uPtr4[-6] = *(uint32_t *)(arg3 + (int32_t)arg4);
-      uVal3 = Resource_Load(*arg4,0);
-      *uPtr4 = uVal3;
-      uPtr4[6] = 0;
-      arg4 = arg4 + 1;
-      uPtr4 = uPtr4 + 1;
-      arg1 = arg1 + -1;
-    } while (arg1 != 0);
+      uintPtr4[-6] = *(uint32_t *)(frames + (int32_t)names);
+      uintValue3 = Resource_Load(*names,0);
+      *uintPtr4 = uintValue3;
+      uintPtr4[6] = 0;
+      names = names + 1;
+      uintPtr4 = uintPtr4 + 1;
+      parent = parent + -1;
+    } while (parent != 0);
   }
-  stackU_10 = 0x10;
-  stackU_c = 0x10000;
-  stackU_8 = 0x44;
-  stackU_4 = 0x32;
-  *(uint32_t *)(iVal2 + 0x88) = 0;
-  (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,&stackU_10,(uint32_t *)(iVal2 + 0x88),0);
-  cVal1 = Mem_GetMode();
-  if (cVal1 == '\0') {
+  stackUint_10 = 0x10;
+  stackUint_c = 0x10000;
+  stackUint_8 = 0x44;
+  stackUint_4 = 0x32;
+  *(uint32_t *)(intValue2 + 0x88) = 0;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,&stackUint_10,(uint32_t *)(intValue2 + 0x88),0);
+  mode = Mem_GetMode();
+  if (mode == '\0') {
     Mem_SetDefaultMode();
   }
-  *(uint32_t *)(iVal2 + 0x8c) = 0;
-  uVal3 = Sprite_New(string_LOCAL_computer_font3_fnt_0053f524);
-  *(uint32_t *)(iVal2 + 0x8c) = uVal3;
-  if (cVal1 == '\0') {
+  *(uint32_t *)(intValue2 + 0x8c) = 0;
+  uintValue3 = Sprite_New(string_LOCAL_computer_font3_fnt_0053f524);
+  *(uint32_t *)(intValue2 + 0x8c) = uintValue3;
+  if (mode == '\0') {
     Mem_ClearMode();
   }
-  return iVal2;
+  return intValue2;
 }

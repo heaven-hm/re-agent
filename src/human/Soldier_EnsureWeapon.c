@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_EnsureWeapon
  * Module    : human
- * Signature : uint32_t Soldier_EnsureWeapon(int32_t arg1)
+ * Signature : uint32_t Soldier_EnsureWeapon(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "human.h"
 
-uint32_t Soldier_EnsureWeapon(int32_t arg1)
+uint32_t Soldier_EnsureWeapon(int32_t human)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t get;
+  int32_t weapon;
+  int32_t intValue5;
 
-  iVal2 = arg1;
-  iVal1 = arg1 + 0x4c4;
-  iVal3 = WeaponSlots_Get(iVal1,0);
-  if (iVal3 == 0) {
-    iVal5 = 0;
-    iVal3 = WeaponType_GetMaxId();
-    iVal3 = iVal3 + 1;
-    if (iVal3 != 0) {
-      arg1 = iVal3;
+  intValue2 = human;
+  intValue1 = human + 0x4c4;
+  get = WeaponSlots_Get(intValue1,0);
+  if (get == 0) {
+    intValue5 = 0;
+    get = WeaponType_GetMaxId();
+    get = get + 1;
+    if (get != 0) {
+      human = get;
       do {
-        iVal5 = iVal5 + 1;
-        if (iVal3 <= iVal5) {
-          iVal5 = 0;
+        intValue5 = intValue5 + 1;
+        if (get <= intValue5) {
+          intValue5 = 0;
         }
-        iVal4 = Task_FindWeapon(iVal2,iVal5);
-        if (iVal4 != 0) {
-          WeaponSlots_Set(iVal1,0,iVal4);
+        weapon = Task_FindWeapon(intValue2,intValue5);
+        if (weapon != 0) {
+          WeaponSlots_Set(intValue1,0,weapon);
         }
-        arg1 = arg1 + -1;
-      } while (arg1 != 0);
+        human = human + -1;
+      } while (human != 0);
     }
   }
-  return;
+  return 0;
 }

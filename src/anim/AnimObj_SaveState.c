@@ -3,7 +3,7 @@
  *
  * Name      : AnimObj_SaveState
  * Module    : anim
- * Signature : uint32_t AnimObj_SaveState(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t AnimObj_SaveState(int32_t object, uint32_t * message)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "anim.h"
 
-uint32_t AnimObj_SaveState(int32_t arg1, uint32_t *arg2)
+uint32_t AnimObj_SaveState(int32_t object, uint32_t * message)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
-  uPtr4 = (uint32_t *)*arg2;
-  uPtr2 = (uint32_t *)(arg1 + 0x20);
-  uPtr3 = (uint32_t *)arg2[2];
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr4 = (uint32_t *)*message;
+  uintPtr2 = (uint32_t *)(object + 0x20);
+  uintPtr3 = (uint32_t *)message[2];
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  uPtr2 = (uint32_t *)(arg1 + 0x70);
-  uPtr3 = uPtr4 + 6;
-  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr2 = (uint32_t *)(object + 0x70);
+  uintPtr3 = uintPtr4 + 6;
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  uPtr2 = (uint32_t *)(arg1 + 0x20);
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr4 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr2 = (uint32_t *)(object + 0x20);
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr4 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  return;
+  return 0;
 }

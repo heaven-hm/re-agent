@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_InitGrid
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_InitGrid(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t BinocularOverlay_InitGrid(int32_t grid, uint32_t num)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_InitGrid(int32_t arg1, uint32_t arg2)
+uint32_t BinocularOverlay_InitGrid(int32_t grid, uint32_t num)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
 
-  uPtr1 = (uint32_t *)(arg1 + 0xe00);
-  iVal3 = 0x40;
+  uintPtr1 = (uint32_t *)(grid + 0xe00);
+  intValue3 = 0x40;
   do {
-    uPtr4 = &globalData_00534038;
-    uPtr5 = uPtr1 + 0x380;
-    for (iVal2 = 0xe; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr5 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      uPtr5 = uPtr5 + 1;
+    uintPtr4 = &globalData_00534038;
+    uintPtr5 = uintPtr1 + 0x380;
+    for (intValue2 = 0xe; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr5 = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      uintPtr5 = uintPtr5 + 1;
     }
-    uPtr4 = &globalData_00534038;
-    uPtr5 = uPtr1;
-    for (iVal2 = 0xe; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr5 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      uPtr5 = uPtr5 + 1;
+    uintPtr4 = &globalData_00534038;
+    uintPtr5 = uintPtr1;
+    for (intValue2 = 0xe; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr5 = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      uintPtr5 = uintPtr5 + 1;
     }
-    uPtr4 = uPtr1 + -0x380;
-    uPtr1 = uPtr1 + 0xe;
-    iVal3 = iVal3 + -1;
-    uPtr5 = &globalData_00534038;
-    for (iVal2 = 0xe; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr4 = *uPtr5;
-      uPtr5 = uPtr5 + 1;
-      uPtr4 = uPtr4 + 1;
+    uintPtr4 = uintPtr1 + -0x380;
+    uintPtr1 = uintPtr1 + 0xe;
+    intValue3 = intValue3 + -1;
+    uintPtr5 = &globalData_00534038;
+    for (intValue2 = 0xe; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr4 = *uintPtr5;
+      uintPtr5 = uintPtr5 + 1;
+      uintPtr4 = uintPtr4 + 1;
     }
-  } while (iVal3 != 0);
-  *(uint32_t *)(arg1 + 0x2a00) = arg2;
-  return;
+  } while (intValue3 != 0);
+  *(uint32_t *)(grid + 0x2a00) = num;
+  return 0;
 }

@@ -20,9 +20,9 @@ uint32_t Water_PostDraw(void)
   globalData_00a81020 = globalData_00a81020 + -1;
   if (globalData_00a81020 == 0) {
     *(uint32_t *)(globalData_00a44344 + 0xdfc) = 0;
-    return;
+    return 0;
   }
   _globalData_00ba2040 = (double)*(float *)(*(int32_t *)(&globalData_00a80308 + globalData_00a81020 * 4) + 0x4c1c);
   *(uint8_t **)(globalData_00a44344 + 0xdfc) = &globalData_00ba2040;
-  return;
+  return 0;
 }

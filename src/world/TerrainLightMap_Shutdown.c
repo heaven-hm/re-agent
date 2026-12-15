@@ -21,5 +21,5 @@ uint32_t TerrainLightMap_Shutdown(void)
 
   QTaskList_Free(globalData_00a76d04);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))));
-  return;
+  return 0;
 }

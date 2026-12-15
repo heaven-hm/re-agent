@@ -3,7 +3,7 @@
  *
  * Name      : Camera_User32Dll
  * Module    : camera
- * Signature : int32_t Camera_User32Dll(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : int32_t Camera_User32Dll(uint32_t param1, uint32_t param2, uint32_t param3)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "camera.h"
 
-int32_t Camera_User32Dll(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+int32_t Camera_User32Dll(uint32_t param1, uint32_t param2, uint32_t param3)
 {
   HMODULE hModule;
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = 0;
+  intValue1 = 0;
   if (globalData_00936204 == (FARPROC)0x0) {
     hModule = LoadLibraryA("user32.dll");
     if (hModule != (HMODULE)0x0) {
@@ -31,17 +31,17 @@ int32_t Camera_User32Dll(uint32_t arg1, uint32_t arg2, uint32_t arg3)
         goto label_004abc0c;
       }
     }
-    iVal1 = 0;
+    intValue1 = 0;
   }
   else {
 label_004abc0c:
     if (globalData_00936208 != (FARPROC)0x0) {
-      iVal1 = (*globalData_00936208)();
-      if ((iVal1 != 0) && (globalData_0093620c != (FARPROC)0x0)) {
-        iVal1 = (*globalData_0093620c)(iVal1);
+      intValue1 = (*globalData_00936208)();
+      if ((intValue1 != 0) && (globalData_0093620c != (FARPROC)0x0)) {
+        intValue1 = (*globalData_0093620c)(intValue1);
       }
     }
-    iVal1 = (*globalData_00936204)(iVal1,arg1,arg2,arg3);
+    intValue1 = (*globalData_00936204)(intValue1,param1,param2,param3);
   }
-  return iVal1;
+  return intValue1;
 }

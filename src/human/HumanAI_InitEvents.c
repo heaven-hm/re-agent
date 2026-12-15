@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_InitEvents
  * Module    : human
- * Signature : uint32_t HumanAI_InitEvents(int32_t arg1)
+ * Signature : uint32_t HumanAI_InitEvents(int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_InitEvents(int32_t arg1)
+uint32_t HumanAI_InitEvents(int32_t aiState)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
 
-  iVal3 = 0;
-  uPtr1 = (uint32_t *)(arg1 + 0x810);
-  *(uint32_t **)(arg1 + 0x818) = uPtr1;
-  uPtr4 = (uint32_t *)(arg1 + 0x87c);
-  *uPtr1 = (uint32_t *)(arg1 + 0x814);
-  *(uint32_t *)(arg1 + 0x814) = 0;
-  uPtr2 = (uint32_t *)(arg1 + 0x6f0);
+  intValue3 = 0;
+  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x810))));
+  *((uint32_t **)igi_ptr((uintptr_t)((aiState + 0x818)))) = uintPtr1;
+  uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x87c))));
+  *uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x814))));
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x814)))) = 0;
+  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x6f0))));
   do {
-    iVal3 = iVal3 + 1;
-    *uPtr2 = uPtr2 + 1;
-    uPtr2[2] = uPtr2;
-    uPtr2[1] = 0;
-    *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x8e3 + iVal3)) = 0;
-    *uPtr4 = 0;
-    uPtr4 = uPtr4 + 1;
-    uPtr2 = uPtr2 + 3;
-  } while (iVal3 < 0x18);
-  uPtr4 = (uint32_t *)(arg1 + 0xf0);
-  iVal3 = 0x20;
+    intValue3 = intValue3 + 1;
+    *uintPtr2 = uintPtr2 + 1;
+    uintPtr2[2] = uintPtr2;
+    uintPtr2[1] = 0;
+    *(uint8_t *)(uintptr_t)(int64_t)((aiState + 0x8e3 + intValue3)) = 0;
+    *uintPtr4 = 0;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr2 = uintPtr2 + 3;
+  } while (intValue3 < 0x18);
+  uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)((aiState + 0xf0))));
+  intValue3 = 0x20;
   do {
-    uPtr4[1] = 0;
-    *uPtr4 = 0;
-    List_AddTail(uPtr1,uPtr4);
-    uPtr4 = uPtr4 + 0xc;
-    iVal3 = iVal3 + -1;
-  } while (iVal3 != 0);
-  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x8e0)) = 0;
-  return;
+    uintPtr4[1] = 0;
+    *uintPtr4 = 0;
+    List_AddTail(uintPtr1,uintPtr4);
+    uintPtr4 = uintPtr4 + 0xc;
+    intValue3 = intValue3 + -1;
+  } while (intValue3 != 0);
+  *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) = 0;
+  return 0;
 }

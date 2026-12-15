@@ -3,7 +3,7 @@
  *
  * Name      : ParamTable_Add
  * Module    : script
- * Signature : uint32_t ParamTable_Add(int32_t *arg1, int32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, uint32_t arg6)
+ * Signature : uint32_t ParamTable_Add(int32_t * task, int32_t base, int32_t field, int32_t type, uint32_t flags, uint32_t extra)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "script.h"
 
-uint32_t ParamTable_Add(int32_t *arg1, int32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, uint32_t arg6)
+uint32_t ParamTable_Add(int32_t * task, int32_t base, int32_t field, int32_t type, uint32_t flags, uint32_t extra)
 {
-  if (arg4 != -1) {
-    *(int32_t *)(*arg1 * 0x10 + arg1[2]) = arg3 - arg2;
-    *(int32_t *)(*arg1 * 0x10 + 4 + arg1[2]) = arg4;
-    *(uint32_t *)(*arg1 * 0x10 + 8 + arg1[2]) = arg6;
-    *(uint8_t *)(*arg1 * 0x10 + 0xc + arg1[2]) = arg5;
-    *arg1 = *arg1 + 1;
-    return;
+  if (type != -1) {
+    *((int32_t *)igi_ptr((uintptr_t)((*task * 0x10 + task[2])))) = field - base;
+    *((int32_t *)igi_ptr((uintptr_t)((*task * 0x10 + 4 + task[2])))) = type;
+    *((uint32_t *)igi_ptr((uintptr_t)((*task * 0x10 + 8 + task[2])))) = extra;
+    *((uint8_t *)igi_ptr((uintptr_t)((*task * 0x10 + 0xc + task[2])))) = flags;
+    *task = *task + 1;
+    return 0;
   }
   Error_Show(string_Undefined_parameter_type_0054e110);
   do {

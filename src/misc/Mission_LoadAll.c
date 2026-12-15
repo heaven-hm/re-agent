@@ -19,5 +19,5 @@ uint32_t Mission_LoadAll(void)
 {
   globalData_005c89fc = 0;
   File_ScanDir(string_LOCAL_missions_00540a70,MissionOpen,0);
-  return;
+  return 0;
 }

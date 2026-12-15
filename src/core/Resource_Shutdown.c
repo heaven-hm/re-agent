@@ -19,5 +19,5 @@ uint32_t Resource_Shutdown(void)
 {
   Resource_FreeAll();
   Pool_Free(&globalData_00943e20);
-  return;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t Medipack_Close(void)
 {
   TaskType_Free(globalData_005be334);
-  return;
+  return 0;
 }

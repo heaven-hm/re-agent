@@ -23,5 +23,5 @@ uint32_t BinocularOverlay_Close(void)
   QTaskList_Free(globalData_005be348);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005401f8) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005401fa) & 0xFFFFULL))));
-  return;
+  return 0;
 }

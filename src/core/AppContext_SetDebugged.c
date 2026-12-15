@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetDebugged
  * Module    : core
- * Signature : uint32_t AppContext_SetDebugged(int32_t arg1)
+ * Signature : uint32_t AppContext_SetDebugged(int32_t enabled)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-uint32_t AppContext_SetDebugged(int32_t arg1)
+uint32_t AppContext_SetDebugged(int32_t enabled)
 {
-  _globalData_005c8bf8 = (int32_t)arg1;
-  return;
+  _globalData_005c8bf8 = (int32_t)enabled;
+  return 0;
 }

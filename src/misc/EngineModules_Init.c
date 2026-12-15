@@ -19,5 +19,5 @@ uint32_t EngineModules_Init(void)
 {
   CoreTask_Init();
   RenderModules_Init();
-  return;
+  return 0;
 }

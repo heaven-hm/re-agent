@@ -18,5 +18,5 @@
 uint32_t Light_Close(void)
 {
   Pool_Free(&globalData_00b041e0);
-  return;
+  return 0;
 }

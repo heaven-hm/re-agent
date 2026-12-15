@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_ClearRoutes
  * Module    : ai
- * Signature : uint32_t AIGraph_ClearRoutes(int32_t arg1)
+ * Signature : uint32_t AIGraph_ClearRoutes(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_ClearRoutes(int32_t arg1)
+uint32_t AIGraph_ClearRoutes(int32_t group)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  uint32_t * route;
+  int32_t intValue3;
+  int32_t intValue4;
 
-  iVal3 = 0;
-  iVal1 = *(int32_t *)(arg1 + 0x58);
-  if (0 < iVal1) {
+  intValue3 = 0;
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((group + 0x58))));
+  if (0 < intValue1) {
     do {
-      iVal4 = 0;
-      if (0 < iVal1) {
+      intValue4 = 0;
+      if (0 < intValue1) {
         do {
-          uPtr2 = (uint32_t *)AIGraph_GetRoute(arg1,iVal3,iVal4);
-          *uPtr2 = 0xffffffff;
-          uPtr2[1] = 0xbf800000;
-          iVal4 = iVal4 + 1;
-        } while (iVal4 < *(int32_t *)(arg1 + 0x58));
+          route = ((uint32_t *)igi_ptr((uintptr_t)(AIGraph_GetRoute(group,intValue3,intValue4))));
+          *route = 0xffffffff;
+          route[1] = 0xbf800000;
+          intValue4 = intValue4 + 1;
+        } while (intValue4 < *((int32_t *)igi_ptr((uintptr_t)((group + 0x58)))));
       }
-      iVal1 = *(int32_t *)(arg1 + 0x58);
-      iVal3 = iVal3 + 1;
-    } while (iVal3 < iVal1);
+      intValue1 = *((int32_t *)igi_ptr((uintptr_t)((group + 0x58))));
+      intValue3 = intValue3 + 1;
+    } while (intValue3 < intValue1);
   }
-  return;
+  return 0;
 }

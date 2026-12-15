@@ -3,9 +3,9 @@
  *
  * Name      : Qvm_DumpStack
  * Module    : qtask
- * Signature : uint32_t Qvm_DumpStack(int32_t arg1)
+ * Signature : uint32_t Qvm_DumpStack(int32_t virtualMachine)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,50 +15,50 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_DumpStack(int32_t arg1)
+uint32_t Qvm_DumpStack(int32_t virtualMachine)
 {
-  int32_t iVal1;
-  bool bVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint8_t local_res0;
+  int32_t intValue1;
+  bool byteValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint8_t local_res02;
 
   Unresolved_004A54A0();
-  bVal2 = false;
-  iVal3 = *(int32_t *)(arg1 + 0x1c);
-  iVal4 = *(int32_t *)(arg1 + 0x18);
-  if (iVal3 < *(int32_t *)(arg1 + 0xc)) {
+  byteValue2 = false;
+  intValue3 = *(int32_t *)(virtualMachine + 0x1c);
+  intValue4 = *(int32_t *)(virtualMachine + 0x18);
+  if (intValue3 < *(int32_t *)(virtualMachine + 0xc)) {
     do {
-      switch(igi_float_bits(*(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal3 * 4))) {
+      switch(igi_float_bits(*(uint32_t *)(*(int32_t *)(virtualMachine + 0x28) + intValue3 * 4))) {
       case 1065353216u:
-        Game_DataSymbolLoad(&local_res0,&globalData_0053fde4,
-                            *(uint32_t *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4));
-        iVal4 = iVal4 + 1;
+        Game_DataSymbolLoad(&local_res02,&globalData_0053fde4,
+                            *(uint32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4));
+        intValue4 = intValue4 + 1;
         break;
       case 1073741824u:
-        Game_DataSymbolLoad(&local_res0,&globalData_00547a60,
-                            (double)*(float *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4));
-        iVal4 = iVal4 + 1;
+        Game_DataSymbolLoad(&local_res02,&globalData_00547a60,
+                            (double)*(float *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4));
+        intValue4 = intValue4 + 1;
         break;
       case 1077936128u:
-        Game_DataSymbolLoad(&local_res0,&globalData_00547aac,*(int32_t *)(arg1 + 0x24) + 4 + iVal4 * 4);
-        iVal4 = iVal4 + 1 + *(int32_t *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4);
+        Game_DataSymbolLoad(&local_res02,&globalData_00547aac,*(int32_t *)(virtualMachine + 0x24) + 4 + intValue4 * 4);
+        intValue4 = intValue4 + 1 + *(int32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4);
         break;
       case 1082130432u:
-        Game_DataSymbolLoad(&local_res0,&globalData_0053f730,*(int32_t *)(arg1 + 0x24) + 4 + iVal4 * 4);
-        iVal4 = iVal4 + 1 + *(int32_t *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4);
+        Game_DataSymbolLoad(&local_res02,&globalData_0053f730,*(int32_t *)(virtualMachine + 0x24) + 4 + intValue4 * 4);
+        intValue4 = intValue4 + 1 + *(int32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4);
         break;
       default:
         Game_DataSymbolLoad();
-        bVal2 = true;
+        byteValue2 = true;
         break;
       case 1088421888u:
-        iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4);
-        Game_DataSymbolLoad(&local_res0,string_d_words_of_data_00547a98,iVal1);
-        iVal4 = iVal4 + 1 + iVal1;
+        intValue1 = *(int32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4);
+        Game_DataSymbolLoad(&local_res02,string_d_words_of_data_00547a98,intValue1);
+        intValue4 = intValue4 + 1 + intValue1;
       }
-      iVal3 = iVal3 + 1;
-    } while ((!bVal2) && (iVal3 < *(int32_t *)(arg1 + 0xc)));
+      intValue3 = intValue3 + 1;
+    } while ((!byteValue2) && (intValue3 < *(int32_t *)(virtualMachine + 0xc)));
   }
-  return;
+  return 0;
 }

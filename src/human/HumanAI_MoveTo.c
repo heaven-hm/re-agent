@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_MoveTo
  * Module    : human
- * Signature : uint32_t HumanAI_MoveTo(int32_t arg1, int32_t arg2, uint32_t *arg3, int32_t arg4)
+ * Signature : uint32_t HumanAI_MoveTo(int32_t aiState, int32_t dest, uint32_t * position, int32_t replan)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,183 +15,183 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_MoveTo(int32_t arg1, int32_t arg2, uint32_t *arg3, int32_t arg4)
+uint32_t HumanAI_MoveTo(int32_t aiState, int32_t dest, uint32_t * position, int32_t replan)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t uVal5;
+  char inNode;
+  uint32_t node;
+  int32_t node2;
+  uint32_t * position2;
+  uint32_t node3;
   int32_t * ptrVal6;
-  int32_t iVal7;
-  uint32_t uVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  double * dPtr11;
-  uint32_t * uPtr12;
-  bool bVal13;
-  long double fVal14;
-  long double fVal15;
-  int32_t local_12c;
-  double local_110;
-  double local_108;
-  uint32_t local_100;
-  uint32_t stackU_fc;
-  double local_f8;
-  double local_f0;
-  double local_e8;
-  double local_e0;
-  double local_d8;
-  double local_d0;
-  double local_c8;
-  double local_c0;
-  uint32_t local_b8;
-  uint32_t local_b4;
-  double local_b0;
-  double local_a8;
-  double local_a0;
-  double local_98;
-  double local_90;
-  double local_80;
-  double local_78;
-  double local_70;
-  uint8_t local_68 [24];
-  double local_50;
-  double local_48;
-  double local_40;
-  double local_38;
-  double local_30;
-  uint8_t local_20 [28];
+  int32_t intValue7;
+  uint32_t doorCriteria;
+  int32_t step;
+  int32_t intValue10;
+  double * doublePtr11;
+  uint32_t * uintPtr12;
+  bool byteValue13;
+  long double floatValue14;
+  long double floatValue15;
+  int32_t localVar_12c;
+  double localVar_110;
+  double localVar_108;
+  uint32_t localVar_100;
+  uint32_t stackUint_fc;
+  double localVar_f8;
+  double localVar_f0;
+  double localVar_e8;
+  double localVar_e0;
+  double localVar_d8;
+  double localVar_d0;
+  double localVar_c8;
+  double localVar_c0;
+  uint32_t localVar_b8;
+  uint32_t localVar_b4;
+  double localVar_b0;
+  double localVar_a8;
+  double localVar_a0;
+  double localVar_98;
+  double localVar_90;
+  double localVar_80;
+  double localVar_78;
+  double localVar_70;
+  uint8_t localVar_68 [24];
+  double localVar_50;
+  double localVar_48;
+  double localVar_40;
+  double localVar_38;
+  double localVar_30;
+  uint8_t localVar_20 [28];
 
 label_004518f2:
   do {
-    uVal5 = *(uint32_t *)(arg1 + 0x3b6c);
-    local_12c = -1;
-    if (*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e30)) == arg2) {
+    node3 = *(uint32_t *)(aiState + 0x3b6c);
+    localVar_12c = -1;
+    if (*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e30)) == dest) {
       do {
-        iVal3 = HumanAI_MoveStep(arg1);
-        while (iVal3 != 0) {
-          if (iVal3 == 1) {
+        node2 = HumanAI_MoveStep(aiState);
+        while (node2 != 0) {
+          if (node2 == 1) {
             return 0;
           }
-          if (iVal3 == 2) {
-            HumanAI_ClearMove(arg1);
-            *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e30)) = 0xffffffff;
+          if (node2 == 2) {
+            HumanAI_ClearMove(aiState);
+            *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e30)) = 0xffffffff;
             return 1;
           }
         }
       } while( true );
     }
-    if (arg4 != '\0') {
-      if (*(int32_t *)(arg1 + 0x3ea0) != 0) {
-        NodeGrid_Release(*(int32_t *)(arg1 + 0x3ea0),*(uint32_t *)(arg1 + 0x3ea4),
-                         *(uint32_t *)(arg1 + 0x3ea4));
-        *(uint32_t *)(arg1 + 0x3ea0) = 0;
+    if (replan != '\0') {
+      if (*(int32_t *)(aiState + 0x3ea0) != 0) {
+        NodeGrid_Release(*(int32_t *)(aiState + 0x3ea0),*(uint32_t *)(aiState + 0x3ea4),
+                         *(uint32_t *)(aiState + 0x3ea4));
+        *(uint32_t *)(aiState + 0x3ea0) = 0;
       }
-      if (arg3 == (uint32_t *)0x0) {
-        uVal2 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),arg2);
-        Graph_GetNodePos(local_20,uVal2);
-        uVal2 = NodeGrid_Place(arg1 + 0x3ea4,arg1 + 0x3ea8,arg1 + 0x3eb0,uVal5,arg2,
-                               local_20);
+      if (position == (uint32_t *)0x0) {
+        node = Graph_GetNode(*(uint32_t *)(aiState + 0x3b6c),dest);
+        Graph_GetNodePos(localVar_20,node);
+        node = NodeGrid_Place(aiState + 0x3ea4,aiState + 0x3ea8,aiState + 0x3eb0,node3,dest,
+                               localVar_20);
       }
       else {
-        uVal2 = NodeGrid_Place(arg1 + 0x3ea4,arg1 + 0x3ea8,arg1 + 0x3eb0,uVal5,arg2,
-                               arg3);
+        node = NodeGrid_Place(aiState + 0x3ea4,aiState + 0x3ea8,aiState + 0x3eb0,node3,dest,
+                               position);
       }
-      *(uint32_t *)(arg1 + 0x3ea0) = uVal2;
+      *(uint32_t *)(aiState + 0x3ea0) = node;
     }
-    if ((*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c)) != -1) &&
-       (iVal3 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c))),
-       iVal3 != 0)) {
-      uVal2 = DynCubeObj_GetPosition(*(uint32_t *)(arg1 + 0x14),iVal3,0x33333333,0x3fd33333,0);
-      cVal1 = Graph_IsInNode(uVal2);
-      if (cVal1 == '\0') {
-        Graph_GetNodePos(local_68,iVal3);
-        uVal2 = DynCubeObj_GetPosition(*(uint32_t *)(arg1 + 0x14));
-        fVal14 = (long double)Vec3d_Distance(local_68,uVal2);
-        local_12c = *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c));
-        uPtr4 = *(uint32_t **)(arg1 + 0xe0);
-        for (uPtr12 = (uint32_t *)**(uint32_t **)(arg1 + 0xe0); uPtr12 != (uint32_t *)0x0
-            ; uPtr12 = (uint32_t *)*uPtr12) {
-          if (uPtr4[9] != local_12c) {
-            iVal3 = uPtr4[9];
-            if ((iVal3 == -1) ||
-               (iVal9 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),iVal3), iVal9 == 0)) break;
-            uVal2 = DynCubeObj_GetPosition
-                              (*(uint32_t *)(arg1 + 0x14),iVal9,0x33333333,0x3fd33333,0);
-            cVal1 = Graph_IsInNode(uVal2);
-            if (cVal1 == '\0') {
-              if (iVal3 == arg2) {
-                Graph_GetNodePos(local_68,iVal9);
-                uVal2 = DynCubeObj_GetPosition(*(uint32_t *)(arg1 + 0x14));
-                fVal15 = (long double)Vec3d_Distance(local_68,uVal2);
-                if ((long double)(double)fVal14 <= fVal15) break;
+    if ((*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c)) != -1) &&
+       (node2 = Graph_GetNode(*(uint32_t *)(aiState + 0x3b6c),*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c))),
+       node2 != 0)) {
+      node = DynCubeObj_GetPosition(*(uint32_t *)(aiState + 0x14),node2,0x33333333,0x3fd33333,0);
+      inNode = Graph_IsInNode(node);
+      if (inNode == '\0') {
+        Graph_GetNodePos(localVar_68,node2);
+        node = DynCubeObj_GetPosition(*(uint32_t *)(aiState + 0x14));
+        floatValue14 = (long double)Vec3d_Distance(localVar_68,node);
+        localVar_12c = *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c));
+        position2 = *(uint32_t **)(aiState + 0xe0);
+        for (uintPtr12 = (uint32_t *)**(uint32_t **)(aiState + 0xe0); uintPtr12 != (uint32_t *)0x0
+            ; uintPtr12 = (uint32_t *)*uintPtr12) {
+          if (position2[9] != localVar_12c) {
+            node2 = position2[9];
+            if ((node2 == -1) ||
+               (step = Graph_GetNode(*(uint32_t *)(aiState + 0x3b6c),node2), step == 0)) break;
+            node = DynCubeObj_GetPosition
+                              (*(uint32_t *)(aiState + 0x14),step,0x33333333,0x3fd33333,0);
+            inNode = Graph_IsInNode(node);
+            if (inNode == '\0') {
+              if (node2 == dest) {
+                Graph_GetNodePos(localVar_68,step);
+                node = DynCubeObj_GetPosition(*(uint32_t *)(aiState + 0x14));
+                floatValue15 = (long double)Vec3d_Distance(localVar_68,node);
+                if ((long double)(double)floatValue14 <= floatValue15) break;
               }
               else {
-                iVal9 = AIGraph_GetStep(*(uint32_t *)(arg1 + 0x3b6c),iVal3,arg2);
-                if (iVal9 == 0) {
-                  Warning_Show(string_ERROR_IN_ROUTENET_d_to_d_or_0053df78,local_12c,arg2,iVal3,
-                               arg2);
+                step = AIGraph_GetStep(*(uint32_t *)(aiState + 0x3b6c),node2,dest);
+                if (step == 0) {
+                  Warning_Show(string_ERROR_IN_ROUTENET_d_to_d_or_0053df78,localVar_12c,dest,node2,
+                               dest);
                   break;
                 }
-                if ((float)fVal14 <= *(float *)(iVal9 + 4)) break;
+                if ((float)floatValue14 <= *(float *)(step + 4)) break;
               }
             }
-            local_12c = iVal3;
+            localVar_12c = node2;
             break;
           }
-          uPtr4 = uPtr12;
+          position2 = uintPtr12;
         }
       }
     }
-    HumanAI_ClearMove(arg1);
-    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e30)) = arg2;
-    if (local_12c == -1) {
-      local_12c = *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c));
+    HumanAI_ClearMove(aiState);
+    *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e30)) = dest;
+    if (localVar_12c == -1) {
+      localVar_12c = *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c));
     }
     else {
-      iVal3 = HumanAI_NewMoveItem(arg1);
-      uVal2 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),local_12c);
-      if (iVal3 == 0) goto label_0045205d;
-      Graph_GetNodePos(&local_98,uVal2);
-      uPtr4 = (uint32_t *)DynCubeObj_GetPosition(*(uint32_t *)(arg1 + 0x14));
-      dPtr11 = &local_38;
-      for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-        *(uint32_t *)dPtr11 = *uPtr4;
-        uPtr4 = uPtr4 + 1;
-        dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
+      node2 = HumanAI_NewMoveItem(aiState);
+      node = Graph_GetNode(*(uint32_t *)(aiState + 0x3b6c),localVar_12c);
+      if (node2 == 0) goto label_0045205d;
+      Graph_GetNodePos(&localVar_98,node);
+      position2 = (uint32_t *)DynCubeObj_GetPosition(*(uint32_t *)(aiState + 0x14));
+      doublePtr11 = &localVar_38;
+      for (step = 6; step != 0; step = step + -1) {
+        *(uint32_t *)doublePtr11 = *position2;
+        position2 = position2 + 1;
+        doublePtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr11 + 4));
       }
-      local_c8 = local_98 - local_38;
-      local_c0 = local_90 - local_30;
-      local_b8 = 0;
-      local_b4 = 0;
-      Graph_EdgePoint(iVal3 + 8,uVal2,&local_98,&local_c8,0);
-      *(uint32_t *)(iVal3 + 0x20) = 0;
-      *(int32_t *)(iVal3 + 0x24) = local_12c;
+      localVar_c8 = localVar_98 - localVar_38;
+      localVar_c0 = localVar_90 - localVar_30;
+      localVar_b8 = 0;
+      localVar_b4 = 0;
+      Graph_EdgePoint(node2 + 8,node,&localVar_98,&localVar_c8,0);
+      *(uint32_t *)(node2 + 0x20) = 0;
+      *(int32_t *)(node2 + 0x24) = localVar_12c;
     }
-    if (local_12c == arg2) {
-      if (arg3 == (uint32_t *)0x0) {
-        iVal3 = HumanAI_NewMoveItem(arg1);
-        uVal5 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),arg2);
-        if (iVal3 != 0) {
-          Graph_GetNodePos(iVal3 + 8,uVal5);
-          *(uint32_t *)(iVal3 + 0x20) = 0;
-          *(int32_t *)(iVal3 + 0x24) = arg2;
+    if (localVar_12c == dest) {
+      if (position == (uint32_t *)0x0) {
+        node2 = HumanAI_NewMoveItem(aiState);
+        node3 = Graph_GetNode(*(uint32_t *)(aiState + 0x3b6c),dest);
+        if (node2 != 0) {
+          Graph_GetNodePos(node2 + 8,node3);
+          *(uint32_t *)(node2 + 0x20) = 0;
+          *(int32_t *)(node2 + 0x24) = dest;
           goto label_004518f2;
         }
       }
       else {
-        iVal3 = HumanAI_NewMoveItem(arg1);
-        if (iVal3 != 0) {
-          uPtr4 = arg3;
-          uPtr12 = (uint32_t *)(iVal3 + 8);
-          for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-            *uPtr12 = *uPtr4;
-            uPtr4 = uPtr4 + 1;
-            uPtr12 = uPtr12 + 1;
+        node2 = HumanAI_NewMoveItem(aiState);
+        if (node2 != 0) {
+          position2 = position;
+          uintPtr12 = (uint32_t *)(node2 + 8);
+          for (step = 6; step != 0; step = step + -1) {
+            *uintPtr12 = *position2;
+            position2 = position2 + 1;
+            uintPtr12 = uintPtr12 + 1;
           }
-          *(uint32_t *)(iVal3 + 0x20) = 0;
-          *(int32_t *)(iVal3 + 0x24) = arg2;
+          *(uint32_t *)(node2 + 0x20) = 0;
+          *(int32_t *)(node2 + 0x24) = dest;
           goto label_004518f2;
         }
       }
@@ -200,119 +200,119 @@ label_0045205d:
       return 0;
     }
     do {
-      ptrVal6 = (int32_t *)AIGraph_GetStep(uVal5,local_12c,arg2);
+      ptrVal6 = (int32_t *)AIGraph_GetStep(node3,localVar_12c,dest);
       if (ptrVal6 == (int32_t *)0x0) {
-        Warning_Show(string_Error_in_graph_d_routenet_Node_0053df4c,*(uint32_t *)(arg1 + 0x3b68),
-                     local_12c,arg2);
+        Warning_Show(string_Error_in_graph_d_routenet_Node_0053df4c,*(uint32_t *)(aiState + 0x3b68),
+                     localVar_12c,dest);
         return 0;
       }
-      iVal3 = Graph_GetNode(uVal5,local_12c);
-      iVal9 = Graph_GetNode(uVal5,*ptrVal6);
-      if (iVal9 == 0) {
-        Warning_Show(string_Error_in_graph_d_nodenet_Node_0053df1c,*(uint32_t *)(arg1 + 0x3b68),
+      node2 = Graph_GetNode(node3,localVar_12c);
+      step = Graph_GetNode(node3,*ptrVal6);
+      if (step == 0) {
+        Warning_Show(string_Error_in_graph_d_nodenet_Node_0053df1c,*(uint32_t *)(aiState + 0x3b68),
                      *ptrVal6);
         return 0;
       }
-      if (*ptrVal6 == arg2) {
-        bVal13 = false;
-        Graph_GetNodePos(&local_110,iVal9);
-        if (arg3 != (uint32_t *)0x0) {
-          iVal7 = HumanAI_NewMoveItem(arg1);
-          if (iVal7 == 0) goto label_0045205d;
-          Graph_GetNodePos(&local_50,iVal3);
-          local_80 = local_110 - local_50;
-          local_78 = local_108 - local_48;
-          local_70 = (double)((uint64_t)(((uint64_t)(stackU_fc) << 32) | ((uint64_t)(local_100) & 0xFFFFFFFFULL))) - local_40;
-          Graph_EdgePoint(iVal7 + 8,iVal9,&local_110,&local_80,0);
-          uVal8 = AIGraph_GetDoorCriteria();
-          if (((*(uint32_t *)(iVal3 + 0x30) & uVal8) == 0) ||
-             (uVal8 = AIGraph_GetDoorCriteria(), (*(uint32_t *)(iVal9 + 0x30) & uVal8) == 0)) {
-            *(uint32_t *)(iVal7 + 0x20) = 0;
+      if (*ptrVal6 == dest) {
+        byteValue13 = false;
+        Graph_GetNodePos(&localVar_110,step);
+        if (position != (uint32_t *)0x0) {
+          intValue7 = HumanAI_NewMoveItem(aiState);
+          if (intValue7 == 0) goto label_0045205d;
+          Graph_GetNodePos(&localVar_50,node2);
+          localVar_80 = localVar_110 - localVar_50;
+          localVar_78 = localVar_108 - localVar_48;
+          localVar_70 = (double)((uint64_t)(((uint64_t)(stackUint_fc) << 32) | ((uint64_t)(localVar_100) & 0xFFFFFFFFULL))) - localVar_40;
+          Graph_EdgePoint(intValue7 + 8,step,&localVar_110,&localVar_80,0);
+          doorCriteria = AIGraph_GetDoorCriteria();
+          if (((*(uint32_t *)(node2 + 0x30) & doorCriteria) == 0) ||
+             (doorCriteria = AIGraph_GetDoorCriteria(), (*(uint32_t *)(step + 0x30) & doorCriteria) == 0)) {
+            *(uint32_t *)(intValue7 + 0x20) = 0;
           }
           else {
-            *(uint32_t *)(iVal7 + 0x20) = 1;
+            *(uint32_t *)(intValue7 + 0x20) = 1;
           }
-          *(int32_t *)(iVal7 + 0x24) = *ptrVal6;
-          cVal1 = Graph_IsInNode(arg3,iVal9,0x33333333,0x3fd33333,0);
-          bVal13 = cVal1 != '\0';
+          *(int32_t *)(intValue7 + 0x24) = *ptrVal6;
+          inNode = Graph_IsInNode(position,step,0x33333333,0x3fd33333,0);
+          byteValue13 = inNode != '\0';
         }
-        iVal7 = HumanAI_NewMoveItem(arg1);
-        if (iVal7 == 0) goto label_0045205d;
-        *(uint32_t *)(iVal7 + 0x20) = 0;
-        iVal10 = 6;
-        if (bVal13) {
-          uPtr4 = arg3;
-          uPtr12 = (uint32_t *)(iVal7 + 8);
-          for (; iVal10 != 0; iVal10 = iVal10 + -1) {
-            *uPtr12 = *uPtr4;
-            uPtr4 = uPtr4 + 1;
-            uPtr12 = uPtr12 + 1;
+        intValue7 = HumanAI_NewMoveItem(aiState);
+        if (intValue7 == 0) goto label_0045205d;
+        *(uint32_t *)(intValue7 + 0x20) = 0;
+        intValue10 = 6;
+        if (byteValue13) {
+          position2 = position;
+          uintPtr12 = (uint32_t *)(intValue7 + 8);
+          for (; intValue10 != 0; intValue10 = intValue10 + -1) {
+            *uintPtr12 = *position2;
+            position2 = position2 + 1;
+            uintPtr12 = uintPtr12 + 1;
           }
-          *(uint32_t *)(iVal7 + 0x18) = local_100;
-          *(uint32_t *)(iVal7 + 0x1c) = stackU_fc;
-          *(int32_t *)(iVal7 + 0x24) = *ptrVal6;
+          *(uint32_t *)(intValue7 + 0x18) = localVar_100;
+          *(uint32_t *)(intValue7 + 0x1c) = stackUint_fc;
+          *(int32_t *)(intValue7 + 0x24) = *ptrVal6;
         }
         else {
-          dPtr11 = &local_110;
-          uPtr4 = (uint32_t *)(iVal7 + 8);
-          for (; iVal10 != 0; iVal10 = iVal10 + -1) {
-            *uPtr4 = *(uint32_t *)dPtr11;
-            dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
-            uPtr4 = uPtr4 + 1;
+          doublePtr11 = &localVar_110;
+          position2 = (uint32_t *)(intValue7 + 8);
+          for (; intValue10 != 0; intValue10 = intValue10 + -1) {
+            *position2 = *(uint32_t *)doublePtr11;
+            doublePtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr11 + 4));
+            position2 = position2 + 1;
           }
-          uVal8 = AIGraph_GetDoorCriteria();
-          if (((*(uint32_t *)(iVal3 + 0x30) & uVal8) != 0) &&
-             (uVal8 = AIGraph_GetDoorCriteria(), (*(uint32_t *)(iVal9 + 0x30) & uVal8) != 0)) {
-            *(uint32_t *)(iVal7 + 0x20) = 1;
+          doorCriteria = AIGraph_GetDoorCriteria();
+          if (((*(uint32_t *)(node2 + 0x30) & doorCriteria) != 0) &&
+             (doorCriteria = AIGraph_GetDoorCriteria(), (*(uint32_t *)(step + 0x30) & doorCriteria) != 0)) {
+            *(uint32_t *)(intValue7 + 0x20) = 1;
           }
-          *(int32_t *)(iVal7 + 0x24) = *ptrVal6;
+          *(int32_t *)(intValue7 + 0x24) = *ptrVal6;
         }
       }
       else {
-        Graph_GetNodePos(&local_e0,iVal3);
-        Graph_GetNodePos(&local_b0,iVal9);
-        local_f8 = local_b0 - local_e0;
-        local_f0 = local_a8 - local_d8;
-        local_e8 = local_a0 - local_d0;
-        if (local_12c == *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c))) {
-          cVal1 = Graph_IsInNode(arg1 + 0x20,iVal3,0x33333333,0x3fd33333,0);
-          if (cVal1 != '\0') {
-            iVal7 = HumanAI_NewMoveItem(arg1);
-            if (iVal7 == 0) goto label_0045205d;
-            Graph_EdgePoint(iVal7 + 8,iVal3,&local_e0,&local_f8,1);
-            *(uint32_t *)(iVal7 + 0x20) = 0;
-            *(int32_t *)(iVal7 + 0x24) = local_12c;
-            uVal8 = AIGraph_GetDoorCriteria();
-            if ((*(uint32_t *)(iVal3 + 0x30) & uVal8) != 0) {
-              uVal8 = AIGraph_GetDoorCriteria();
-              uVal8 = *(uint32_t *)(iVal9 + 0x30) & uVal8;
+        Graph_GetNodePos(&localVar_e0,node2);
+        Graph_GetNodePos(&localVar_b0,step);
+        localVar_f8 = localVar_b0 - localVar_e0;
+        localVar_f0 = localVar_a8 - localVar_d8;
+        localVar_e8 = localVar_a0 - localVar_d0;
+        if (localVar_12c == *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c))) {
+          inNode = Graph_IsInNode(aiState + 0x20,node2,0x33333333,0x3fd33333,0);
+          if (inNode != '\0') {
+            intValue7 = HumanAI_NewMoveItem(aiState);
+            if (intValue7 == 0) goto label_0045205d;
+            Graph_EdgePoint(intValue7 + 8,node2,&localVar_e0,&localVar_f8,1);
+            *(uint32_t *)(intValue7 + 0x20) = 0;
+            *(int32_t *)(intValue7 + 0x24) = localVar_12c;
+            doorCriteria = AIGraph_GetDoorCriteria();
+            if ((*(uint32_t *)(node2 + 0x30) & doorCriteria) != 0) {
+              doorCriteria = AIGraph_GetDoorCriteria();
+              doorCriteria = *(uint32_t *)(step + 0x30) & doorCriteria;
               goto joined_r0x00451f82;
             }
           }
         }
         else {
-          iVal7 = HumanAI_NewMoveItem(arg1);
-          if (iVal7 == 0) goto label_0045205d;
-          Graph_EdgePoint(iVal7 + 8,iVal3,&local_e0,&local_f8,1);
-          *(uint32_t *)(iVal7 + 0x20) = 0;
-          *(int32_t *)(iVal7 + 0x24) = local_12c;
-          uVal8 = AIGraph_GetDoorCriteria();
-          if ((*(uint32_t *)(iVal3 + 0x30) & uVal8) != 0) {
-            uVal8 = AIGraph_GetDoorCriteria();
-            uVal8 = *(uint32_t *)(iVal9 + 0x30) & uVal8;
+          intValue7 = HumanAI_NewMoveItem(aiState);
+          if (intValue7 == 0) goto label_0045205d;
+          Graph_EdgePoint(intValue7 + 8,node2,&localVar_e0,&localVar_f8,1);
+          *(uint32_t *)(intValue7 + 0x20) = 0;
+          *(int32_t *)(intValue7 + 0x24) = localVar_12c;
+          doorCriteria = AIGraph_GetDoorCriteria();
+          if ((*(uint32_t *)(node2 + 0x30) & doorCriteria) != 0) {
+            doorCriteria = AIGraph_GetDoorCriteria();
+            doorCriteria = *(uint32_t *)(step + 0x30) & doorCriteria;
 joined_r0x00451f82:
-            if (uVal8 != 0) {
-              *(uint32_t *)(iVal7 + 0x20) = 1;
+            if (doorCriteria != 0) {
+              *(uint32_t *)(intValue7 + 0x20) = 1;
             }
           }
         }
-        iVal3 = HumanAI_NewMoveItem(arg1);
-        if (iVal3 == 0) goto label_0045205d;
-        Graph_EdgePoint(iVal3 + 8,iVal9,&local_b0,&local_f8,0);
-        *(uint32_t *)(iVal3 + 0x20) = 0;
-        *(int32_t *)(iVal3 + 0x24) = *ptrVal6;
+        node2 = HumanAI_NewMoveItem(aiState);
+        if (node2 == 0) goto label_0045205d;
+        Graph_EdgePoint(node2 + 8,step,&localVar_b0,&localVar_f8,0);
+        *(uint32_t *)(node2 + 0x20) = 0;
+        *(int32_t *)(node2 + 0x24) = *ptrVal6;
       }
-      local_12c = *ptrVal6;
-    } while (local_12c != arg2);
+      localVar_12c = *ptrVal6;
+    } while (localVar_12c != dest);
   } while( true );
 }

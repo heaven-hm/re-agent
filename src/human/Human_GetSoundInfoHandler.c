@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetSoundInfoHandler
  * Module    : human
- * Signature : uint32_t Human_GetSoundInfoHandler(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Human_GetSoundInfoHandler(int32_t human, int32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_GetSoundInfoHandler(int32_t arg1, int32_t *arg2)
+uint32_t Human_GetSoundInfoHandler(int32_t human, int32_t * out)
 {
-  *arg2 = arg1 + 0x20;
-  arg2[1] = arg1 + 0x78;
-  arg2[2] = 0;
-  return;
+  *out = human + 0x20;
+  out[1] = human + 0x78;
+  out[2] = 0;
+  return 0;
 }

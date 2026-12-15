@@ -3,7 +3,7 @@
  *
  * Name      : Human_DrawHandler
  * Module    : human
- * Signature : uint32_t Human_DrawHandler(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Human_DrawHandler(int32_t human, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,113 +15,113 @@
  */
 #include "human.h"
 
-uint32_t Human_DrawHandler(int32_t arg1, uint32_t arg2)
+uint32_t Human_DrawHandler(int32_t human, uint32_t arg)
 {
-  char cVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  uint32_t * uPtr7;
+  char mode;
+  int32_t get;
+  int32_t currentCamera;
+  int32_t intValue4;
+  uint32_t renders;
+  uint32_t type;
+  uint32_t * uintPtr7;
   int32_t * ptrVal8;
-  uint32_t * uPtr9;
-  uint8_t * uPtr10;
+  uint32_t * uintPtr9;
+  uint8_t * uintPtr10;
   float afStack_80 [2];
   int64_t lStack_78;
   int64_t lStack_70;
-  float stackF_68;
-  float stackF_64;
-  uint32_t stackArr_60 [4];
-  double stackD_50;
-  uint32_t stackArr_48 [2];
-  uint8_t stackArr_40 [24];
-  uint8_t stackArr_28 [40];
+  float stackFloat_68;
+  float stackFloat_64;
+  uint32_t stackBytes_60 [4];
+  double stackDouble_50;
+  uint32_t stackBytes_48 [2];
+  uint8_t stackBytes_40 [24];
+  uint8_t stackBytes_28 [40];
 
-  iVal2 = Game_Get();
-  iVal2 = *(int32_t *)(iVal2 + 0x5c);
-  iVal3 = Viewport_GetCurrentCamera();
+  get = Game_Get();
+  get = *(int32_t *)(get + 0x5c);
+  currentCamera = Viewport_GetCurrentCamera();
   afStack_80[1] = 0.0;
-  if (*(int32_t *)(arg1 + 0x74) != 0) {
-    iVal4 = Mesh3D_ExcludeBone(arg1,afStack_80 + 1);
-    if (iVal4 == 0) {
-      uVal5 = Flow_GetRenders();
-      *(uint32_t *)(arg1 + 0x7c4) = uVal5;
+  if (*(int32_t *)(human + 0x74) != 0) {
+    intValue4 = Mesh3D_ExcludeBone(human,afStack_80 + 1);
+    if (intValue4 == 0) {
+      renders = Flow_GetRenders();
+      *(uint32_t *)(human + 0x7c4) = renders;
     }
   }
-  if (((*(int32_t *)(iVal3 + 0x54) != iVal2) || (**(int32_t **)(iVal2 + 0x68) != arg1)) ||
-     (*(int32_t *)(iVal2 + 0xe8) != 1)) {
-    Human_WakeIfVisible(arg1);
-    uVal6 = BoneDynCubeObj_GetType();
-    (**(CodePointer **)(&globalData_00a982e0 + (uVal6 & 0xffff) * 4))(arg1,arg2);
-    iVal2 = WeaponSlots_Get(arg1 + 0x4c4,0);
-    if (iVal2 != 0) {
-      stackArr_48[0] = 0;
-      uVal6 = Gun_GetEvent2();
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-                (arg1,stackArr_48);
-      Weapon_Move(iVal2,stackArr_40,stackArr_28);
-      uVal6 = RigidDynCubeObj_GetType();
-      (**(CodePointer **)(&globalData_00a982e0 + (uVal6 & 0xffff) * 4))(iVal2,0);
+  if (((*(int32_t *)(currentCamera + 0x54) != get) || (**(int32_t **)(get + 0x68) != human)) ||
+     (*(int32_t *)(get + 0xe8) != 1)) {
+    Human_WakeIfVisible(human);
+    type = BoneDynCubeObj_GetType();
+    (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(human,arg);
+    get = WeaponSlots_Get(human + 0x4c4,0);
+    if (get != 0) {
+      stackBytes_48[0] = 0;
+      type = Gun_GetEvent2();
+      (*(CodePointer *)(&globalData_00a96ae0)[(type & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(human + 0x1c)])
+                (human,stackBytes_48);
+      Weapon_Move(get,stackBytes_40,stackBytes_28);
+      type = RigidDynCubeObj_GetType();
+      (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(get,0);
     }
-    uPtr7 = (uint32_t *)(arg1 + 0x20);
-    uPtr9 = stackArr_60;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr9 = *uPtr7;
-      uPtr7 = uPtr7 + 1;
-      uPtr9 = uPtr9 + 1;
+    uintPtr7 = (uint32_t *)(human + 0x20);
+    uintPtr9 = stackBytes_60;
+    for (get = 6; get != 0; get = get + -1) {
+      *uintPtr9 = *uintPtr7;
+      uintPtr7 = uintPtr7 + 1;
+      uintPtr9 = uintPtr9 + 1;
     }
-    stackD_50 = stackD_50 + 4096.0;
-    TransContext_Project(&stackF_68,afStack_80,stackArr_60);
+    stackDouble_50 = stackDouble_50 + 4096.0;
+    TransContext_Project(&stackFloat_68,afStack_80,stackBytes_60);
     if ((0.0 < afStack_80[0]) && (afStack_80[0] < 184320.0)) {
-      ptrVal8 = (int32_t *)(arg1 + 0x854);
-      if (*(int32_t *)(arg1 + 0x854) != 0) {
-        iVal2 = Text_GetHeight(*(int32_t *)(arg1 + 0x854));
-        iVal2 = (iVal2 * 0x20) / 2;
-        stackF_68 = stackF_68 - (float)iVal2;
-        igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_78))){(const void *)&(lStack_78)}), 0, iVal2);
-        iVal2 = Text_GetHeight(*ptrVal8);
-        iVal2 = (iVal2 * 0x20) / 2;
-        lStack_78 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_78), 4)) << 32) | ((uint64_t)(iVal2) & 0xFFFFFFFFULL)));
-        stackF_64 = stackF_64 - (float)iVal2;
+      ptrVal8 = (int32_t *)(human + 0x854);
+      if (*(int32_t *)(human + 0x854) != 0) {
+        get = Text_GetHeight(*(int32_t *)(human + 0x854));
+        get = (get * 0x20) / 2;
+        stackFloat_68 = stackFloat_68 - (float)get;
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_78))){(const void *)&(lStack_78)}), 0, get);
+        get = Text_GetHeight(*ptrVal8);
+        get = (get * 0x20) / 2;
+        lStack_78 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_78), 4)) << 32) | ((uint64_t)(get) & 0xFFFFFFFFULL)));
+        stackFloat_64 = stackFloat_64 - (float)get;
       }
-      uPtr10 = (uint8_t *)(arg1 + 0x8d4);
-      iVal2 = 0x20;
+      uintPtr10 = (uint8_t *)(human + 0x8d4);
+      get = 0x20;
       do {
         if (*ptrVal8 == 0) {
-          iVal3 = DebugText_GetFont();
-          if (iVal3 != 0) {
-            cVal1 = Mem_GetMode();
-            if (cVal1 == '\0') {
+          currentCamera = DebugText_GetFont();
+          if (currentCamera != 0) {
+            mode = Mem_GetMode();
+            if (mode == '\0') {
               Mem_SetDefaultMode();
             }
-            uVal5 = DebugText_GetFont(0,0,&globalData_00567c74);
-            iVal3 = Text_New(uVal5);
-            *ptrVal8 = iVal3;
-            if (cVal1 == '\0') {
+            renders = DebugText_GetFont(0,0,&globalData_00567c74);
+            currentCamera = Text_New(renders);
+            *ptrVal8 = currentCamera;
+            if (mode == '\0') {
               Mem_ClearMode();
             }
           }
         }
         else {
-          Text_SetString(*ptrVal8,uPtr10);
-          lStack_70 = (int64_t)ROUND(stackF_64);
-          *uPtr10 = 0;
-          lStack_78 = (int64_t)ROUND(stackF_68);
+          Text_SetString(*ptrVal8,uintPtr10);
+          lStack_70 = (int64_t)ROUND(stackFloat_64);
+          *uintPtr10 = 0;
+          lStack_78 = (int64_t)ROUND(stackFloat_68);
           *(float *)(*ptrVal8 + 4) = (float)(int32_t)lStack_78;
           *(float *)(*ptrVal8 + 8) = (float)(int32_t)lStack_70;
           *(uint32_t *)(*ptrVal8 + 0x24) = *(uint32_t *)(*ptrVal8 + 0x24) | 0x40000;
           *(uint32_t *)(*ptrVal8 + 0xc) = 0x45800000;
           Text_DrawAlt(*ptrVal8);
-          iVal3 = Text_GetHeight(*ptrVal8);
-          lStack_70 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_70), 4)) << 32) | ((uint64_t)(iVal3) & 0xFFFFFFFFULL)));
-          stackF_64 = (float)iVal3 + stackF_64;
+          currentCamera = Text_GetHeight(*ptrVal8);
+          lStack_70 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_70), 4)) << 32) | ((uint64_t)(currentCamera) & 0xFFFFFFFFULL)));
+          stackFloat_64 = (float)currentCamera + stackFloat_64;
         }
         ptrVal8 = ptrVal8 + 1;
-        uPtr10 = uPtr10 + 0x21;
-        iVal2 = iVal2 + -1;
-      } while (iVal2 != 0);
+        uintPtr10 = uintPtr10 + 0x21;
+        get = get + -1;
+      } while (get != 0);
     }
   }
-  return;
+  return 0;
 }

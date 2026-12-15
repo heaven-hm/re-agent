@@ -20,5 +20,5 @@ uint32_t SoundDefGraph_Shutdown(void)
   TaskType_Free(globalData_0054dad8);
   globalData_0054dad8 = 0x181;
   globalData_0054dada = 0x181;
-  return;
+  return 0;
 }

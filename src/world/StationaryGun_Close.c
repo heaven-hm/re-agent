@@ -21,5 +21,5 @@ uint32_t StationaryGun_Close(void)
 
   QTaskList_Free(globalData_005be38c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be388) & 0xFFFFULL))));
-  return;
+  return 0;
 }

@@ -22,5 +22,5 @@ uint32_t AnimScaleTask_Close(void)
   QTaskList_Free(globalData_00a84394);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f68c) & 0xFFFFULL))));
   globalData_0054f68c = 0x181;
-  return;
+  return 0;
 }

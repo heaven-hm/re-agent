@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_OpCall
  * Module    : qtask
- * Signature : uint32_t QvmDis_OpCall(uint32_t *arg1, int32_t *arg2)
+ * Signature : uint32_t QvmDis_OpCall(uint32_t * data, int32_t * virtualMachine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,98 +15,98 @@
  */
 #include "qtask.h"
 
-uint32_t QvmDis_OpCall(uint32_t *arg1, int32_t *arg2)
+uint32_t QvmDis_OpCall(uint32_t * data, int32_t * virtualMachine)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  char * cPtr7;
-  uint32_t * uPtr8;
-  char * cPtr9;
-  char * cPtr10;
-  int32_t stackI_22c;
-  uint32_t stackU_228;
+  char charValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  char * charPtr7;
+  uint32_t * uintPtr8;
+  char * charPtr9;
+  char * charPtr10;
+  int32_t stackInt_22c;
+  uint32_t stackUint_228;
   char acStack_220 [32];
-  uint32_t stackU_200;
+  uint32_t stackUint_200;
 
-  uPtr8 = &stackU_200;
-  for (iVal2 = 0x80; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr8 = 0x20202020;
-    uPtr8 = uPtr8 + 1;
+  uintPtr8 = &stackUint_200;
+  for (intValue2 = 0x80; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr8 = 0x20202020;
+    uintPtr8 = uintPtr8 + 1;
   }
-  igi_store_subpiece16((void *)&((__typeof__((const void *)&(stackU_200))){(const void *)&(stackU_200)}), 0, 0xa0d);
-  igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackU_200))){(const void *)&(stackU_200)}), 2, 0x20);
-  stackU_228 = 0x200;
-  if (arg1[1] + 2 < 0x201) {
-    stackU_228 = arg1[1] + 2;
+  igi_store_subpiece16((void *)&((__typeof__((const void *)&(stackUint_200))){(const void *)&(stackUint_200)}), 0, 0xa0d);
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackUint_200))){(const void *)&(stackUint_200)}), 2, 0x20);
+  stackUint_228 = 0x200;
+  if (data[1] + 2 < 0x201) {
+    stackUint_228 = data[1] + 2;
   }
-  iVal2 = *(int32_t *)(arg1[2] + 1 + *arg2);
-  File_Write(*arg1,&globalData_00547a4c,1);
-  iVal6 = 0;
-  stackI_22c = 0;
-  if (0 < iVal2) {
+  intValue2 = *(int32_t *)(data[2] + 1 + *virtualMachine);
+  File_Write(*data,&globalData_00547a4c,1);
+  intValue6 = 0;
+  stackInt_22c = 0;
+  if (0 < intValue2) {
     do {
       Game_DataSymbolLoad(acStack_220,string_08X_00547eec,
-                          *(uint32_t *)(arg1[2] + iVal6 * 4 + 5 + *arg2));
-      if (iVal6 < iVal2 + -1) {
-        uVal3 = 0xffffffff;
-        cPtr7 = &globalData_00547a44;
+                          *(uint32_t *)(data[2] + intValue6 * 4 + 5 + *virtualMachine));
+      if (intValue6 < intValue2 + -1) {
+        uintValue3 = 0xffffffff;
+        charPtr7 = &globalData_00547a44;
         do {
-          cPtr10 = cPtr7;
-          if (uVal3 == 0) break;
-          uVal3 = uVal3 - 1;
-          cPtr10 = cPtr7 + 1;
-          cVal1 = *cPtr7;
-          cPtr7 = cPtr10;
-        } while (cVal1 != '\0');
-        uVal3 = ~uVal3;
-        iVal4 = -1;
-        cPtr7 = acStack_220;
+          charPtr10 = charPtr7;
+          if (uintValue3 == 0) break;
+          uintValue3 = uintValue3 - 1;
+          charPtr10 = charPtr7 + 1;
+          charValue1 = *charPtr7;
+          charPtr7 = charPtr10;
+        } while (charValue1 != '\0');
+        uintValue3 = ~uintValue3;
+        intValue4 = -1;
+        charPtr7 = acStack_220;
         do {
-          cPtr9 = cPtr7;
-          if (iVal4 == 0) break;
-          iVal4 = iVal4 + -1;
-          cPtr9 = cPtr7 + 1;
-          cVal1 = *cPtr7;
-          cPtr7 = cPtr9;
-        } while (cVal1 != '\0');
-        cPtr7 = cPtr10 + -uVal3;
-        cPtr10 = cPtr9 + -1;
-        for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-          *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
-          cPtr7 = cPtr7 + 4;
-          cPtr10 = cPtr10 + 4;
+          charPtr9 = charPtr7;
+          if (intValue4 == 0) break;
+          intValue4 = intValue4 + -1;
+          charPtr9 = charPtr7 + 1;
+          charValue1 = *charPtr7;
+          charPtr7 = charPtr9;
+        } while (charValue1 != '\0');
+        charPtr7 = charPtr10 + -uintValue3;
+        charPtr10 = charPtr9 + -1;
+        for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+          *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;
+          charPtr7 = charPtr7 + 4;
+          charPtr10 = charPtr10 + 4;
         }
-        for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-          *cPtr10 = *cPtr7;
-          cPtr7 = cPtr7 + 1;
-          cPtr10 = cPtr10 + 1;
+        for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+          *charPtr10 = *charPtr7;
+          charPtr7 = charPtr7 + 1;
+          charPtr10 = charPtr10 + 1;
         }
       }
       else {
-        stackI_22c = 0;
+        stackInt_22c = 0;
       }
-      uVal3 = 0xffffffff;
-      cPtr7 = acStack_220;
+      uintValue3 = 0xffffffff;
+      charPtr7 = acStack_220;
       do {
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-      } while (cVal1 != '\0');
-      File_Write(*arg1,acStack_220,~uVal3 - 1);
-      if (3 < stackI_22c) {
-        stackI_22c = -1;
-        File_Write(*arg1,&stackU_200,stackU_228);
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+      } while (charValue1 != '\0');
+      File_Write(*data,acStack_220,~uintValue3 - 1);
+      if (3 < stackInt_22c) {
+        stackInt_22c = -1;
+        File_Write(*data,&stackUint_200,stackUint_228);
       }
-      iVal6 = iVal6 + 1;
-      stackI_22c = stackI_22c + 1;
-    } while (iVal6 < iVal2);
+      intValue6 = intValue6 + 1;
+      stackInt_22c = stackInt_22c + 1;
+    } while (intValue6 < intValue2);
   }
-  File_Write(*arg1,&globalData_00547ee8,3);
-  arg1[2] = arg1[2] + iVal2 * 4 + 5;
-  return;
+  File_Write(*data,&globalData_00547ee8,3);
+  data[2] = data[2] + intValue2 * 4 + 5;
+  return 0;
 }

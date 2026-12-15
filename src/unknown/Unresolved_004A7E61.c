@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A7E61
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A7E61(uint32_t arg1, int32_t *arg2, int32_t *arg3)
+ * Signature : uint32_t Unresolved_004A7E61(uint32_t param1, int32_t * param2, int32_t * param3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A7E61(uint32_t arg1, int32_t *arg2, int32_t *arg3)
+uint32_t Unresolved_004A7E61(uint32_t param1, int32_t * param2, int32_t * param3)
 {
   int32_t * ptrVal1;
 
-  ptrVal1 = arg2 + 1;
+  ptrVal1 = param2 + 1;
   *ptrVal1 = *ptrVal1 + -1;
   if (*ptrVal1 < 0) {
-    arg1 = crt_flsbuf(arg1,arg2);
+    param1 = crt_flsbuf(param1,param2);
   }
   else {
-    *(uint8_t *)*arg2 = (uint8_t)arg1;
-    *arg2 = *arg2 + 1;
-    arg1 = arg1 & 0xff;
+    *(uint8_t *)*param2 = (uint8_t)param1;
+    *param2 = *param2 + 1;
+    param1 = param1 & 0xff;
   }
-  if (arg1 == 0xffffffff) {
-    *arg3 = -1;
-    return;
+  if (param1 == 0xffffffff) {
+    *param3 = -1;
+    return 0;
   }
-  *arg3 = *arg3 + 1;
-  return;
+  *param3 = *param3 + 1;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AICombatRPG_Kneel
  * Module    : ai
- * Signature : uint32_t AICombatRPG_Kneel(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t AICombatRPG_Kneel(int32_t aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 0.917, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,83 +15,83 @@
  */
 #include "ai.h"
 
-uint32_t AICombatRPG_Kneel(int32_t arg1, int32_t arg2)
+uint32_t AICombatRPG_Kneel(int32_t aiState, int32_t valueA)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  char cVal3;
-  char cVal4;
-  char cVal5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  long double fVal8;
-  uint8_t stackArr_18 [24];
+  int32_t intValue1;
+  int32_t intValue2;
+  char charValue3;
+  char gunAmmo;
+  char charValue5;
+  int32_t intValue6;
+  uint32_t random;
+  long double floatValue8;
+  uint8_t stackBytes_18 [24];
 
-  iVal1 = *(int32_t *)(arg2 + 0x28);
-  iVal6 = *(int32_t *)(iVal1 + 0x20);
-  *(uint32_t *)(iVal1 + 0x20) = 0;
-  Debug_Log(arg1,0xffffffff,string_RPG_Combat_Kneel_0054191c);
-  AICombat_Update(arg1,*(int32_t *)(arg2 + 0x28) + 8);
-  iVal2 = *(int32_t *)(arg1 + 0x3de4);
-  if (iVal2 == 0) {
-    HumanAI_EndAction(arg1,arg2);
-    return;
+  intValue1 = *(int32_t *)(valueA + 0x28);
+  intValue6 = *(int32_t *)(intValue1 + 0x20);
+  *(uint32_t *)(intValue1 + 0x20) = 0;
+  Debug_Log(aiState,0xffffffff,string_RPG_Combat_Kneel_0054191c);
+  AICombat_Update(aiState,*(int32_t *)(valueA + 0x28) + 8);
+  intValue2 = *(int32_t *)(aiState + 0x3de4);
+  if (intValue2 == 0) {
+    HumanAI_EndAction(aiState,valueA);
+    return 0;
   }
-  if (*(CodePointer **)(arg2 + 0x24) == (CodePointer *)0x0) {
-    cVal3 = *(char *)(iVal2 + 0x29);
-    cVal4 = HumanAI_GetGunAmmo(arg1);
-    HumanAI_SetChannel(arg1,1,0x3f800000);
-    cVal5 = HumanAI_InPose(arg1,1);
-    if (cVal5 != '\0') {
-      if (*(char *)(iVal2 + 0x29) == '\0') {
-        iVal6 = iVal6 + 1;
-        *(int32_t *)(iVal1 + 0x20) = iVal6;
-        if (*(int32_t *)(arg1 + 0x3d50) < iVal6) {
-          HumanAI_EndAction(arg1,arg2);
-          return;
+  if (*(CodePointer **)(valueA + 0x24) == (CodePointer *)0x0) {
+    charValue3 = *(char *)(intValue2 + 0x29);
+    gunAmmo = HumanAI_GetGunAmmo(aiState);
+    HumanAI_SetChannel(aiState,1,0x3f800000);
+    charValue5 = HumanAI_InPose(aiState,1);
+    if (charValue5 != '\0') {
+      if (*(char *)(intValue2 + 0x29) == '\0') {
+        intValue6 = intValue6 + 1;
+        *(int32_t *)(intValue1 + 0x20) = intValue6;
+        if (*(int32_t *)(aiState + 0x3d50) < intValue6) {
+          HumanAI_EndAction(aiState,valueA);
+          return 0;
         }
-        if (*(char *)(iVal2 + 0x28) == '\0') {
-          Debug_Log(arg1,0xffffffff,string_Turning_to_target_005418f4);
-          HumanAI_GetTargetPos(stackArr_18,arg1);
-          HumanAI_FaceTo(arg1,stackArr_18,0x3d0efa35,0);
-          return;
-        }
-      }
-      *(uint32_t *)(arg1 + 0x3dd4) = *(uint32_t *)(arg1 + 0x3d48);
-      if (*(int32_t *)(arg1 + 0x3ddc) == 5) {
-        *(CodePointer **)(arg2 + 0x18) = AICombatRPG_Stand;
-        return;
-      }
-      if ((cVal4 == '\0') && (*(int32_t *)(arg1 + 0x3dd0) != 1)) {
-        AIAction_SetStep(arg1,arg2,0,AICombat_KneelReload);
-        *(uint32_t *)(arg1 + 0x3dd0) = 1;
-        *(uint32_t *)(arg1 + 0x3dd4) = 0;
-        return;
-      }
-      if (*(int32_t *)(arg1 + 0x3dd0) == 0) {
-        uVal7 = Game_GetRandom();
-        fVal8 = (long double)Random_Float(uVal7);
-        if (fVal8 < (long double)0.4) {
-          *(CodePointer **)(arg2 + 0x18) = AICombatRPG_Stand;
-          *(uint32_t *)(arg1 + 0x3dd0) = 2;
-          return;
+        if (*(char *)(intValue2 + 0x28) == '\0') {
+          Debug_Log(aiState,0xffffffff,string_Turning_to_target_005418f4);
+          HumanAI_GetTargetPos(stackBytes_18,aiState);
+          HumanAI_FaceTo(aiState,stackBytes_18,0x3d0efa35,0);
+          return 0;
         }
       }
-      if (cVal3 != '\0') {
-        HumanAI_GetTargetPos(arg1 + 0x3e88,arg1);
-        AICombat_StartBurst(arg1,*(uint8_t *)(*(int32_t *)(arg2 + 0x28) + 0x28));
-        *(uint8_t *)(*(int32_t *)(arg2 + 0x28) + 0x28) = 0;
-        *(CodePointer **)(arg2 + 0x24) = AICombat_KneelFire;
-        *(uint32_t *)(arg1 + 0x3dd0) = 0;
+      *(uint32_t *)(aiState + 0x3dd4) = *(uint32_t *)(aiState + 0x3d48);
+      if (*(int32_t *)(aiState + 0x3ddc) == 5) {
+        *(CodePointer **)(valueA + 0x18) = AICombatRPG_Stand;
+        return 0;
+      }
+      if ((gunAmmo == '\0') && (*(int32_t *)(aiState + 0x3dd0) != 1)) {
+        AIAction_SetStep(aiState,valueA,0,AICombat_KneelReload);
+        *(uint32_t *)(aiState + 0x3dd0) = 1;
+        *(uint32_t *)(aiState + 0x3dd4) = 0;
+        return 0;
+      }
+      if (*(int32_t *)(aiState + 0x3dd0) == 0) {
+        random = Game_GetRandom();
+        floatValue8 = (long double)Random_Float(random);
+        if (floatValue8 < (long double)0.4) {
+          *(CodePointer **)(valueA + 0x18) = AICombatRPG_Stand;
+          *(uint32_t *)(aiState + 0x3dd0) = 2;
+          return 0;
+        }
+      }
+      if (charValue3 != '\0') {
+        HumanAI_GetTargetPos(aiState + 0x3e88,aiState);
+        AICombat_StartBurst(aiState,*(uint8_t *)(*(int32_t *)(valueA + 0x28) + 0x28));
+        *(uint8_t *)(*(int32_t *)(valueA + 0x28) + 0x28) = 0;
+        *(CodePointer **)(valueA + 0x24) = AICombat_KneelFire;
+        *(uint32_t *)(aiState + 0x3dd0) = 0;
       }
     }
   }
   else {
-    cVal3 = (**(CodePointer **)(arg2 + 0x24))(arg1,arg2);
-    if (cVal3 != '\0') {
-      *(uint32_t *)(arg2 + 0x24) = 0;
-      return;
+    charValue3 = (**(CodePointer **)(valueA + 0x24))(aiState,valueA);
+    if (charValue3 != '\0') {
+      *(uint32_t *)(valueA + 0x24) = 0;
+      return 0;
     }
   }
-  return;
+  return 0;
 }

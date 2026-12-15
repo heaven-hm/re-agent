@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_Run
  * Module    : introscreen
- * Signature : uint32_t IntroScreen_Run(int32_t arg1)
+ * Signature : uint32_t IntroScreen_Run(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "introscreen.h"
 
-uint32_t IntroScreen_Run(int32_t arg1)
+uint32_t IntroScreen_Run(int32_t text)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  bool bVal4;
+  char charValue1;
+  int32_t intValue2;
+  uint32_t open;
+  bool byteValue4;
 
-  iVal2 = *(int32_t *)(arg1 + 0x2c);
-  bVal4 = iVal2 == 0;
-  if (iVal2 != 0) {
-    cVal1 = Movie_Update(iVal2);
-    if (cVal1 == '\0') {
-      bVal4 = true;
+  intValue2 = *(int32_t *)(text + 0x2c);
+  byteValue4 = intValue2 == 0;
+  if (intValue2 != 0) {
+    charValue1 = Movie_Update(intValue2);
+    if (charValue1 == '\0') {
+      byteValue4 = true;
     }
   }
   if ((igi_subpiece8((const void *)&(globalData_00c28c62), 1) & 0x80) == 0) {
-    if (bVal4) {
-      if (*(int32_t *)(arg1 + 0x2c) != 0) {
-        Display_CreateSurface(*(int32_t *)(arg1 + 0x2c));
-        *(uint32_t *)(arg1 + 0x2c) = 0;
+    if (byteValue4) {
+      if (*(int32_t *)(text + 0x2c) != 0) {
+        Movie_Close(*(int32_t *)(text + 0x2c));
+        *(uint32_t *)(text + 0x2c) = 0;
       }
-      if (*(int32_t *)(arg1 + 0x24) < *(int32_t *)(arg1 + 0x20)) {
-        iVal2 = *(int32_t *)(arg1 + 0x24) + 1;
-        uVal3 = *(uint32_t *)(*(int32_t *)(arg1 + 0x28) + -4 + iVal2 * 4);
-        *(int32_t *)(arg1 + 0x24) = iVal2;
+      if (*(int32_t *)(text + 0x24) < *(int32_t *)(text + 0x20)) {
+        intValue2 = *(int32_t *)(text + 0x24) + 1;
+        open = *(uint32_t *)(*(int32_t *)(text + 0x28) + -4 + intValue2 * 4);
+        *(int32_t *)(text + 0x24) = intValue2;
       }
       else {
-        if (*(char *)(arg1 + 0x34) == '\0') goto label_00415431;
-        *(uint32_t *)(arg1 + 0x24) = 0;
-        uVal3 = **(uint32_t **)(arg1 + 0x28);
-        *(uint32_t *)(arg1 + 0x24) = 1;
+        if (*(char *)(text + 0x34) == '\0') goto label_00415431;
+        *(uint32_t *)(text + 0x24) = 0;
+        open = **(uint32_t **)(text + 0x28);
+        *(uint32_t *)(text + 0x24) = 1;
       }
-      uVal3 = Movie_Open(uVal3,IntroScreen_LoadSubtitles,0);
-      *(uint32_t *)(arg1 + 0x2c) = uVal3;
+      open = Movie_Open(open,IntroScreen_LoadSubtitles,0);
+      *(uint32_t *)(text + 0x2c) = open;
     }
   }
-  else if (*(int32_t *)(arg1 + 0x2c) != 0) {
-    Display_CreateSurface(*(int32_t *)(arg1 + 0x2c));
-    *(uint32_t *)(arg1 + 0x2c) = 0;
+  else if (*(int32_t *)(text + 0x2c) != 0) {
+    Movie_Close(*(int32_t *)(text + 0x2c));
+    *(uint32_t *)(text + 0x2c) = 0;
   }
 label_00415431:
-  if (*(int32_t *)(arg1 + 0x2c) == 0) {
+  if (*(int32_t *)(text + 0x2c) == 0) {
     Flow_SetRequest(3);
-    QTask_FindType(arg1);
+    Task_Delete(text);
   }
-  return;
+  return 0;
 }

@@ -18,20 +18,20 @@
 uint32_t TerrDraw_Restore(void)
 {
   int32_t * piStack_14;
-  uint32_t stackU_10;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
+  uint32_t stackUint_10;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
 
   piStack_14 = globalData_00a7f890;
-  (**(CodePointer **)(*globalData_00a7f890 + 8))();
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a7f890)) + 8))();
   globalData_00a7f890 = (int32_t *)0x0;
   piStack_14 = (int32_t *)0x10;
-  stackU_10 = 0x10000;
+  stackUint_10 = 0x10000;
   if (globalData_00bcad74 == 0) {
-    stackU_10 = 0x10800;
+    stackUint_10 = 0x10800;
   }
-  stackU_c = 0x1c4;
-  stackU_8 = 0x8000;
-  (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,&piStack_14,&globalData_00a7f890,0);
-  return;
+  stackUint_c = 0x1c4;
+  stackUint_8 = 0x8000;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,&piStack_14,&globalData_00a7f890,0);
+  return 0;
 }

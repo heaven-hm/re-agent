@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_WorldAdd
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_WorldAdd(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t SCameraLens_WorldAdd(int32_t length, int32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_WorldAdd(int32_t arg1, int32_t arg2)
+uint32_t SCameraLens_WorldAdd(int32_t length, int32_t arg)
 {
-  float fVal1;
-  int32_t iVal2;
+  float floatValue1;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t * uPtr6;
-  long double fVal7;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  uint32_t position;
+  uint32_t event0;
+  uint32_t * uintPtr6;
+  long double radius;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  iVal2 = *(int32_t *)(arg1 + 0x25d0);
-  Model_GetPoint(&stackD_18,iVal2,0);
-  stackD_18 = stackD_18 + *(double *)(iVal2 + 0x20);
-  stackD_10 = stackD_10 + *(double *)(iVal2 + 0x28);
-  stackD_8 = stackD_8 + *(double *)(iVal2 + 0x30);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  intValue2 = *(int32_t *)(length + 0x25d0);
+  Model_GetPoint(&stackDouble_18,intValue2,0);
+  stackDouble_18 = stackDouble_18 + *(double *)(intValue2 + 0x20);
+  stackDouble_10 = stackDouble_10 + *(double *)(intValue2 + 0x28);
+  stackDouble_8 = stackDouble_8 + *(double *)(intValue2 + 0x30);
+  if (*(float *)(length + 0x9c) <= *(float *)(length + 0xa0)) {
+    floatValue1 = *(float *)(length + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(length + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(length + 0x98) <= floatValue1) {
+    if (*(float *)(length + 0x9c) <= *(float *)(length + 0xa0)) {
+      floatValue1 = *(float *)(length + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(length + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(length + 0x98);
   }
-  fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
-  DynCube_Add(*(uint32_t *)(arg2 + 4),arg1,&stackD_18,(float)(fVal7 * (long double)fVal1));
-  uVal4 = DynCubeObj_GetPosition(arg1);
-  Sector_AddObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal4);
-  uPtr6 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(length + 0x6c),1);
+  DynCube_Add(*(uint32_t *)(arg + 4),length,&stackDouble_18,(float)(radius * (long double)floatValue1));
+  position = DynCubeObj_GetPosition(length);
+  Sector_AddObject(*(uint32_t *)(length + 0x68),length,position);
+  uintPtr6 = *(uint32_t **)(length + 8);
+  if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
     do {
-      ptrVal3 = (int32_t *)*uPtr6;
+      ptrVal3 = (int32_t *)*uintPtr6;
       if (ptrVal3 == (int32_t *)0x0) {
-        uVal5 = 0;
+        event0 = 0;
       }
       else {
-        uVal5 = -(uint32_t)(*ptrVal3 != 0) & (uint32_t)ptrVal3;
+        event0 = -(uint32_t)(*ptrVal3 != 0) & (uint32_t)ptrVal3;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = event0;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal5 = World_GetEvent0();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0)
+      event0 = World_GetEvent0();
+      if ((CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6,arg2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])(uintPtr6,arg)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr6 != (uint32_t *)0x0);
+      uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

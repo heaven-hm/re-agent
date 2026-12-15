@@ -18,5 +18,5 @@
 uint32_t Controller_Shutdown(void)
 {
   TaskEvent_Free(globalData_00a7b254);
-  return;
+  return 0;
 }

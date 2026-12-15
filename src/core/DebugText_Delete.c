@@ -18,14 +18,14 @@
 uint32_t DebugText_Delete(void)
 {
   if (globalData_00a5ebd4 != 0) {
-    Grid_Free(*globalData_00a5ebd0);
+    Grid_Free((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)));
     Sprite_Delete(globalData_00a5ebd4);
     globalData_00a5ebd4 = 0;
-    *globalData_00a5ebd0 = 0;
+    (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)) = 0;
   }
   if (globalData_005488d8 != '\0') {
     Scene_Free(&globalData_00a5eb80);
   }
   globalData_00a5ea70 = 0;
-  return;
+  return 0;
 }

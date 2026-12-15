@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Find
  * Module    : script
- * Signature : uint32_t Regex_Find(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+ * Signature : uint32_t Regex_Find(uint32_t start, uint32_t end, uint32_t groups, uint32_t pattern, uint32_t text, uint32_t nocase)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "script.h"
 
-uint32_t Regex_Find(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+uint32_t Regex_Find(uint32_t start, uint32_t end, uint32_t groups, uint32_t pattern, uint32_t text, uint32_t nocase)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t uintValue2;
 
-  iVal1 = Regex_Compile(&globalData_00938280,&globalData_009402e0,arg4);
-  if (iVal1 == 0) {
+  intValue1 = Regex_Compile(&globalData_00938280,&globalData_009402e0,pattern);
+  if (intValue1 == 0) {
     return 0;
   }
-  uVal2 = Regex_Search(arg1,arg2,arg3,arg5,&globalData_00938280,&globalData_009402e0,arg6);
-  return uVal2;
+  uintValue2 = Regex_Search(start,end,groups,text,&globalData_00938280,&globalData_009402e0,nocase);
+  return uintValue2;
 }

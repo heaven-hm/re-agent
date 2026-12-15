@@ -18,6 +18,6 @@
 uint32_t Direct3D_RestoreVertexBuffers(void)
 {
   Direct3D_FreeVertexBuffers();
-  Display_CouldnTCreateDynamic();
-  return;
+  Direct3D_CreateVertexBuffers();
+  return 0;
 }

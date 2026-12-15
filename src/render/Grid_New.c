@@ -3,7 +3,7 @@
  *
  * Name      : Grid_New
  * Module    : render
- * Signature : uint32_t * Grid_New(int32_t arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint32_t * Grid_New(int32_t cols, int32_t rows, uint32_t text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "render.h"
 
-uint32_t * Grid_New(int32_t arg1, int32_t arg2, uint32_t arg3)
+uint32_t * Grid_New(int32_t cols, int32_t rows, uint32_t text)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t * uPtr6;
+  uint32_t * alloc;
+  int32_t fixed;
+  uint32_t uintValue3;
+  uint32_t alloc2;
+  uint32_t uintValue5;
+  uint32_t * uintPtr6;
 
-  uVal5 = arg1 * arg2;
-  uVal4 = uVal5 + 0x13;
-  uPtr1 = (uint32_t *)Mem_Alloc(uVal4,4);
-  uPtr6 = uPtr1;
-  for (uVal3 = uVal4 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *uPtr6 = 0;
-    uPtr6 = uPtr6 + 1;
+  uintValue5 = cols * rows;
+  alloc2 = uintValue5 + 0x13;
+  alloc = (uint32_t *)Mem_Alloc(alloc2,4);
+  uintPtr6 = alloc;
+  for (uintValue3 = alloc2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *uintPtr6 = 0;
+    uintPtr6 = uintPtr6 + 1;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint8_t *)uPtr6 = 0;
-    uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
+  for (alloc2 = alloc2 & 3; alloc2 != 0; alloc2 = alloc2 - 1) {
+    *(uint8_t *)uintPtr6 = 0;
+    uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
   }
-  iVal2 = Sprite_IsFixed(arg3);
-  *uPtr1 = (uint32_t)(iVal2 == 0);
-  *(uint16_t *)(uPtr1 + 1) = (uint16_t)arg1;
-  *(int16_t *)((int32_t)uPtr1 + 6) = (int16_t)arg2;
-  uPtr1[2] = arg3;
-  uVal4 = Mem_Alloc(arg2 * 2,4);
-  uPtr1[3] = uVal4;
-  iVal2 = 0;
-  if (0 < arg2) {
+  fixed = Sprite_IsFixed(text);
+  *alloc = (uint32_t)(fixed == 0);
+  *(uint16_t *)(alloc + 1) = (uint16_t)cols;
+  *(int16_t *)((int32_t)alloc + 6) = (int16_t)rows;
+  alloc[2] = text;
+  alloc2 = Mem_Alloc(rows * 2,4);
+  alloc[3] = alloc2;
+  fixed = 0;
+  if (0 < rows) {
     do {
-      iVal2 = iVal2 + 1;
-      *(uint16_t *)((uPtr1[3] - 2) + iVal2 * 2) = 0;
-    } while (iVal2 < arg2);
+      fixed = fixed + 1;
+      *(uint16_t *)((alloc[3] - 2) + fixed * 2) = 0;
+    } while (fixed < rows);
   }
-  if (0 < (int32_t)uVal5) {
-    uPtr6 = uPtr1 + 4;
-    for (uVal4 = uVal5 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *uPtr6 = 0;
-      uPtr6 = uPtr6 + 1;
+  if (0 < (int32_t)uintValue5) {
+    uintPtr6 = alloc + 4;
+    for (alloc2 = uintValue5 >> 2; alloc2 != 0; alloc2 = alloc2 - 1) {
+      *uintPtr6 = 0;
+      uintPtr6 = uintPtr6 + 1;
     }
-    for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-      *(uint8_t *)uPtr6 = 0;
-      uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
+    for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+      *(uint8_t *)uintPtr6 = 0;
+      uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
     }
   }
-  return uPtr1;
+  return alloc;
 }

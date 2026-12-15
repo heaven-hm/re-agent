@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Delete
  * Module    : radio
- * Signature : uint32_t Radio_Delete(int32_t arg1)
+ * Signature : uint32_t Radio_Delete(int32_t result)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "radio.h"
 
-uint32_t Radio_Delete(int32_t arg1)
+uint32_t Radio_Delete(int32_t result)
 {
-  uint32_t uVal1;
+  uint32_t type;
 
-  uVal1 = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (uVal1 & 0xffff) * 4))(arg1);
-  if (*(int32_t *)(arg1 + 0x238) != 0) {
-    TaskRef_Remove(*(int32_t *)(arg1 + 0x238));
-    *(uint32_t *)(arg1 + 0x238) = 0;
+  type = ExplodeObject_GetType();
+  (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(result);
+  if (*(int32_t *)(result + 0x238) != 0) {
+    TaskRef_Remove(*(int32_t *)(result + 0x238));
+    *(uint32_t *)(result + 0x238) = 0;
   }
-  VarString_Free(arg1 + 0x244);
-  return;
+  VarString_Free(result + 0x244);
+  return 0;
 }

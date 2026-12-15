@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpUnary
  * Module    : qtask
- * Signature : uint32_t Qvm_OpUnary(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpUnary(int32_t * virtualMachine)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpUnary(int32_t *arg1)
+uint32_t Qvm_OpUnary(int32_t * virtualMachine)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  float stackF_4;
+  int32_t intValue3;
+  float stackFloat_4;
 
-  ptrVal2 = arg1;
-  Qvm_SaveStack(arg1);
-  iVal3 = Qvm_PopNumber(ptrVal2,&arg1,&stackF_4);
-  if (iVal3 == 0) {
+  ptrVal2 = virtualMachine;
+  Qvm_SaveStack(virtualMachine);
+  intValue3 = Qvm_PopNumber(ptrVal2,&virtualMachine,&stackFloat_4);
+  if (intValue3 == 0) {
     if (ptrVal2[8] == 0) {
       ptrVal2[8] = 6;
       ptrVal2[4] = ptrVal2[5];
       Qvm_RestoreStack(ptrVal2);
     }
-    return;
+    return 0;
   }
-  iVal1 = ptrVal2[5];
-  if (iVal3 == 1) {
-    switch(*(uint8_t *)(*ptrVal2 + iVal1)) {
+  intValue1 = ptrVal2[5];
+  if (intValue3 == 1) {
+    switch(*(uint8_t *)(*ptrVal2 + intValue1)) {
     case 0x2b:
-      Qvm_PushInt(ptrVal2,arg1);
+      Qvm_PushInt(ptrVal2,virtualMachine);
       ptrVal2[5] = ptrVal2[5] + 1;
-      return;
+      return 0;
     case 0x2c:
-      Qvm_PushInt(ptrVal2,-(int32_t)arg1);
+      Qvm_PushInt(ptrVal2,-(int32_t)virtualMachine);
       ptrVal2[5] = ptrVal2[5] + 1;
-      return;
+      return 0;
     case 0x2d:
-      Qvm_PushInt(ptrVal2,~(uint32_t)arg1);
+      Qvm_PushInt(ptrVal2,~(uint32_t)virtualMachine);
       ptrVal2[5] = ptrVal2[5] + 1;
-      return;
+      return 0;
     case 0x2e:
-      Qvm_PushInt(ptrVal2,arg1 == (int32_t *)0x0);
+      Qvm_PushInt(ptrVal2,virtualMachine == (int32_t *)0x0);
       ptrVal2[5] = ptrVal2[5] + 1;
-      return;
+      return 0;
     }
   }
   else {
-    switch(*(uint8_t *)(*ptrVal2 + iVal1)) {
+    switch(*(uint8_t *)(*ptrVal2 + intValue1)) {
     case 0x2b:
-      Qvm_PushFloat(ptrVal2,stackF_4);
+      Qvm_PushFloat(ptrVal2,stackFloat_4);
       ptrVal2[5] = ptrVal2[5] + 1;
-      return;
+      return 0;
     case 0x2c:
-      Qvm_PushFloat(ptrVal2,-stackF_4);
+      Qvm_PushFloat(ptrVal2,-stackFloat_4);
       ptrVal2[5] = ptrVal2[5] + 1;
-      return;
+      return 0;
     case 0x2d:
     case 0x2e:
       ptrVal2[8] = 6;
@@ -72,8 +72,8 @@ uint32_t Qvm_OpUnary(int32_t *arg1)
   }
   ptrVal2[8] = 3;
 label_004be7b5:
-  ptrVal2[4] = iVal1;
+  ptrVal2[4] = intValue1;
   Qvm_RestoreStack(ptrVal2);
   ptrVal2[5] = ptrVal2[5] + 1;
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_CreateHandler
  * Module    : human
- * Signature : uint32_t SoldierPistol_CreateHandler(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t SoldierPistol_CreateHandler(int32_t human, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_CreateHandler(int32_t arg1, uint32_t arg2)
+uint32_t SoldierPistol_CreateHandler(int32_t human, uint32_t arg)
 {
-  uint32_t uVal1;
+  uint32_t type;
 
-  uVal1 = Human_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
-  StateMachine_Init(arg1 + 0x2ec,SoldierPistol_UpdateInput,&globalPointer_SoldierPistol_StandEnter_0053e8b8
+  type = Human_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(human,arg);
+  StateMachine_Init(human + 0x2ec,SoldierPistol_UpdateInput,&globalPointer_SoldierPistol_StandEnter_0053e8b8
                     ,0,1,&globalData_0053e980);
-  *(uint8_t **)(arg1 + 0x338) = &globalData_0053e9b8;
-  Human_InitDamage(arg1,&globalData_0053eae8);
-  *(uint32_t *)(arg1 + 0xcf8) = 3;
-  *(uint32_t *)(arg1 + 0xcfc) = 0xffffffff;
-  *(uint8_t *)(arg1 + 0xd00) = 1;
-  *(uint8_t *)(arg1 + 0xd01) = 0;
-  *(uint32_t *)(arg1 + 0xd08) = 0;
-  *(uint32_t *)(arg1 + 0xd04) = 0x3ea8f5c3;
-  return;
+  *(uint8_t **)(human + 0x338) = &globalData_0053e9b8;
+  Human_InitDamage(human,&globalData_0053eae8);
+  *(uint32_t *)(human + 0xcf8) = 3;
+  *(uint32_t *)(human + 0xcfc) = 0xffffffff;
+  *(uint8_t *)(human + 0xd00) = 1;
+  *(uint8_t *)(human + 0xd01) = 0;
+  *(uint32_t *)(human + 0xd08) = 0;
+  *(uint32_t *)(human + 0xd04) = 0x3ea8f5c3;
+  return 0;
 }

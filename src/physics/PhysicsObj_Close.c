@@ -23,5 +23,5 @@ uint32_t PhysicsObj_Close(void)
   TaskEvent_Free(globalData_0054e4cd);
   TaskEvent_Free(globalData_0054e4ce);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))));
-  return;
+  return 0;
 }

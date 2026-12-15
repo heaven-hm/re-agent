@@ -22,5 +22,5 @@ uint32_t GraphNode_Close(void)
   QTaskList_Free(globalData_00a801fc);
   globalData_00a801fc = 0;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))));
-  return;
+  return 0;
 }

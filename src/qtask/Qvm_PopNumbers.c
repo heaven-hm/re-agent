@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopNumbers
  * Module    : qtask
- * Signature : int32_t Qvm_PopNumbers(uint32_t arg1, uint32_t *arg2, uint32_t arg3, uint32_t *arg4, uint32_t arg5)
+ * Signature : int32_t Qvm_PopNumbers(uint32_t virtualMachine, uint32_t * indexB, uint32_t indexA, uint32_t * factorB, uint32_t factorA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "qtask.h"
 
-int32_t Qvm_PopNumbers(uint32_t arg1, uint32_t *arg2, uint32_t arg3, uint32_t *arg4, uint32_t arg5)
+int32_t Qvm_PopNumbers(uint32_t virtualMachine, uint32_t * indexB, uint32_t indexA, uint32_t * factorB, uint32_t factorA)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  iVal1 = Qvm_PopNumber(arg1,arg2,arg4);
-  if (iVal1 == 0) {
+  intValue1 = Qvm_PopNumber(virtualMachine,indexB,factorB);
+  if (intValue1 == 0) {
     return 0;
   }
-  iVal2 = Qvm_PopNumber(arg1,arg3,arg5);
-  if (iVal2 == 0) {
-    if (iVal1 == 2) {
-      Qvm_PushFloat(arg1,*arg4);
+  intValue2 = Qvm_PopNumber(virtualMachine,indexA,factorA);
+  if (intValue2 == 0) {
+    if (intValue1 == 2) {
+      Qvm_PushFloat(virtualMachine,*factorB);
       return 0;
     }
-    Qvm_PushInt(arg1,*arg2);
+    Qvm_PushInt(virtualMachine,*indexB);
     return 0;
   }
-  if (iVal1 == 2) {
-    iVal2 = 2;
+  if (intValue1 == 2) {
+    intValue2 = 2;
   }
-  return iVal2;
+  return intValue2;
 }

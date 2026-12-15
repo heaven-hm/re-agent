@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_ClipRect
  * Module    : core
- * Signature : uint32_t D3DQVertex_ClipRect(uint32_t *arg1)
+ * Signature : uint32_t D3DQVertex_ClipRect(uint32_t * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,157 +15,157 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_ClipRect(uint32_t *arg1)
+uint32_t D3DQVertex_ClipRect(uint32_t * text)
 {
-  float fVal1;
-  float fVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  float * fPtr5;
-  uint8_t ** uPtrPtr6;
-  float * fPtr7;
+  float floatValue1;
+  float floatValue2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  float * floatPtr5;
+  uint8_t ** uintPtrPtr6;
+  float * floatPtr7;
   float afStack_1c0 [10];
   float afStack_198 [10];
   float afStack_170 [10];
-  uint32_t stackU_148;
-  CodePointer * stackCPtr_144;
-  uint8_t ** stackUPtrPtr_140;
-  float local_120 [4];
-  float local_110;
-  float local_10c;
-  float local_108;
-  float local_104;
-  float local_100;
-  uint32_t local_fc;
-  float local_f8 [4];
-  float local_e8;
-  float local_e4;
-  float local_e0;
-  float local_dc;
-  float local_d8;
-  uint32_t local_d4;
-  float local_d0 [4];
-  float local_c0;
-  float local_bc;
-  float local_b8;
-  float local_b4;
-  float local_b0;
-  uint32_t local_ac;
-  float local_a8 [4];
-  float local_98;
-  float local_94;
-  float local_90;
-  float local_8c;
-  float local_88;
-  uint32_t local_84;
-  uint8_t * local_80 [5];
-  uint8_t local_6c [108];
+  uint32_t stackUint_148;
+  CodePointer * stackCharPtr_144;
+  uint8_t ** stackUintPtrPtr_140;
+  float localVar_120 [4];
+  float localVar_110;
+  float localVar_10c;
+  float localVar_108;
+  float localVar_104;
+  float localVar_100;
+  uint32_t localVar_fc;
+  float localVar_f8 [4];
+  float localVar_e8;
+  float localVar_e4;
+  float localVar_e0;
+  float localVar_dc;
+  float localVar_d8;
+  uint32_t localVar_d4;
+  float localVar_d0 [4];
+  float localVar_c0;
+  float localVar_bc;
+  float localVar_b8;
+  float localVar_b4;
+  float localVar_b0;
+  uint32_t localVar_ac;
+  float localVar_a8 [4];
+  float localVar_98;
+  float localVar_94;
+  float localVar_90;
+  float localVar_8c;
+  float localVar_88;
+  uint32_t localVar_84;
+  uint8_t * localVar_80 [5];
+  uint8_t localVar_6c [108];
 
-  uPtr4 = arg1;
-  uPtrPtr6 = local_80;
-  for (iVal3 = 5; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtrPtr6 = (uint8_t *)*uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtrPtr6 = uPtrPtr6 + 1;
+  uintPtr4 = text;
+  uintPtrPtr6 = localVar_80;
+  for (intValue3 = 5; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtrPtr6 = (uint8_t *)*uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtrPtr6 = uintPtrPtr6 + 1;
   }
-  local_80[3] = (uint8_t *)0x3;
-  local_80[4] = local_6c;
-  fPtr5 = (float *)arg1[4];
-  fVal1 = globalData_00bcabd8 + 1.0;
-  fVal2 = globalData_00bcabdc + 1.0;
-  local_fc = (((uint32_t)(fVal2 < fPtr5[1]) * 2 | (uint32_t)(fVal1 < *fPtr5)) << 1 |
-             (uint32_t)(fPtr5[1] < globalData_00bcabd4)) << 1 | (uint32_t)(*fPtr5 < globalData_00bcabd0);
-  local_d4 = (((uint32_t)(fVal2 < fPtr5[1]) * 2 | (uint32_t)(fVal1 < fPtr5[9])) << 1 |
-             (uint32_t)(fPtr5[1] < globalData_00bcabd4)) << 1 | (uint32_t)(fPtr5[9] < globalData_00bcabd0);
-  local_ac = (((uint32_t)(fVal2 < fPtr5[10]) * 2 | (uint32_t)(fVal1 < *fPtr5)) << 1 |
-             (uint32_t)(fPtr5[10] < globalData_00bcabd4)) << 1 | (uint32_t)(*fPtr5 < globalData_00bcabd0);
-  local_120[2] = 1.0 / fPtr5[2];
-  local_120[0] = *fPtr5;
-  local_f8[0] = fPtr5[9];
-  local_84 = (((uint32_t)(fVal2 < fPtr5[10]) * 2 | (uint32_t)(fVal1 < fPtr5[9])) << 1 |
-             (uint32_t)(fPtr5[10] < globalData_00bcabd4)) << 1 | (uint32_t)(fPtr5[9] < globalData_00bcabd0);
-  local_120[1] = fPtr5[1];
-  local_f8[1] = fPtr5[1];
-  local_120[3] = local_120[2] * fPtr5[3];
-  local_110 = local_120[2] * fPtr5[4];
-  local_10c = local_120[2] * fPtr5[5];
-  local_108 = local_120[2] * fPtr5[6];
-  local_e4 = local_10c;
-  local_104 = local_120[2] * fPtr5[7];
-  local_e0 = local_108;
-  local_100 = local_120[2] * fPtr5[8];
-  local_dc = local_104;
-  local_d0[0] = *fPtr5;
-  local_bc = local_10c;
-  local_f8[2] = local_120[2];
-  local_d8 = local_100;
-  local_b4 = local_104;
-  local_d0[1] = fPtr5[10];
-  local_f8[3] = local_120[2] * fPtr5[0xc];
-  local_a8[0] = fPtr5[9];
-  local_e8 = local_120[2] * fPtr5[4];
-  local_b8 = local_108;
-  local_d0[2] = local_120[2];
-  local_b0 = local_100;
-  local_d0[3] = local_120[2] * fPtr5[3];
-  local_a8[1] = fPtr5[10];
-  local_a8[3] = local_120[2] * fPtr5[0xc];
-  local_c0 = local_120[2] * fPtr5[0xd];
-  local_a8[2] = local_120[2];
-  local_98 = local_120[2] * fPtr5[0xd];
-  local_90 = local_108;
-  stackUPtrPtr_140 = local_80;
-  local_8c = local_104;
-  stackCPtr_144 = D3DQVertex_EmitTriangle;
-  stackU_148 = globalData_00bcadc0;
-  local_94 = local_10c;
-  local_88 = local_100;
-  fPtr5 = local_d0;
-  fPtr7 = afStack_170;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *fPtr7 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr7 = fPtr7 + 1;
+  localVar_80[3] = (uint8_t *)0x3;
+  localVar_80[4] = localVar_6c;
+  floatPtr5 = (float *)text[4];
+  floatValue1 = globalData_00bcabd8 + 1.0;
+  floatValue2 = globalData_00bcabdc + 1.0;
+  localVar_fc = (((uint32_t)(floatValue2 < floatPtr5[1]) * 2 | (uint32_t)(floatValue1 < *floatPtr5)) << 1 |
+             (uint32_t)(floatPtr5[1] < globalData_00bcabd4)) << 1 | (uint32_t)(*floatPtr5 < globalData_00bcabd0);
+  localVar_d4 = (((uint32_t)(floatValue2 < floatPtr5[1]) * 2 | (uint32_t)(floatValue1 < floatPtr5[9])) << 1 |
+             (uint32_t)(floatPtr5[1] < globalData_00bcabd4)) << 1 | (uint32_t)(floatPtr5[9] < globalData_00bcabd0);
+  localVar_ac = (((uint32_t)(floatValue2 < floatPtr5[10]) * 2 | (uint32_t)(floatValue1 < *floatPtr5)) << 1 |
+             (uint32_t)(floatPtr5[10] < globalData_00bcabd4)) << 1 | (uint32_t)(*floatPtr5 < globalData_00bcabd0);
+  localVar_120[2] = 1.0 / floatPtr5[2];
+  localVar_120[0] = *floatPtr5;
+  localVar_f8[0] = floatPtr5[9];
+  localVar_84 = (((uint32_t)(floatValue2 < floatPtr5[10]) * 2 | (uint32_t)(floatValue1 < floatPtr5[9])) << 1 |
+             (uint32_t)(floatPtr5[10] < globalData_00bcabd4)) << 1 | (uint32_t)(floatPtr5[9] < globalData_00bcabd0);
+  localVar_120[1] = floatPtr5[1];
+  localVar_f8[1] = floatPtr5[1];
+  localVar_120[3] = localVar_120[2] * floatPtr5[3];
+  localVar_110 = localVar_120[2] * floatPtr5[4];
+  localVar_10c = localVar_120[2] * floatPtr5[5];
+  localVar_108 = localVar_120[2] * floatPtr5[6];
+  localVar_e4 = localVar_10c;
+  localVar_104 = localVar_120[2] * floatPtr5[7];
+  localVar_e0 = localVar_108;
+  localVar_100 = localVar_120[2] * floatPtr5[8];
+  localVar_dc = localVar_104;
+  localVar_d0[0] = *floatPtr5;
+  localVar_bc = localVar_10c;
+  localVar_f8[2] = localVar_120[2];
+  localVar_d8 = localVar_100;
+  localVar_b4 = localVar_104;
+  localVar_d0[1] = floatPtr5[10];
+  localVar_f8[3] = localVar_120[2] * floatPtr5[0xc];
+  localVar_a8[0] = floatPtr5[9];
+  localVar_e8 = localVar_120[2] * floatPtr5[4];
+  localVar_b8 = localVar_108;
+  localVar_d0[2] = localVar_120[2];
+  localVar_b0 = localVar_100;
+  localVar_d0[3] = localVar_120[2] * floatPtr5[3];
+  localVar_a8[1] = floatPtr5[10];
+  localVar_a8[3] = localVar_120[2] * floatPtr5[0xc];
+  localVar_c0 = localVar_120[2] * floatPtr5[0xd];
+  localVar_a8[2] = localVar_120[2];
+  localVar_98 = localVar_120[2] * floatPtr5[0xd];
+  localVar_90 = localVar_108;
+  stackUintPtrPtr_140 = localVar_80;
+  localVar_8c = localVar_104;
+  stackCharPtr_144 = D3DQVertex_EmitTriangle;
+  stackUint_148 = globalData_00bcadc0;
+  localVar_94 = localVar_10c;
+  localVar_88 = localVar_100;
+  floatPtr5 = localVar_d0;
+  floatPtr7 = afStack_170;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *floatPtr7 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr7 = floatPtr7 + 1;
   }
-  fPtr5 = local_f8;
-  fPtr7 = afStack_198;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *fPtr7 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr7 = fPtr7 + 1;
+  floatPtr5 = localVar_f8;
+  floatPtr7 = afStack_198;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *floatPtr7 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr7 = floatPtr7 + 1;
   }
-  fPtr5 = local_120;
-  fPtr7 = afStack_1c0;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *fPtr7 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr7 = fPtr7 + 1;
-  }
-  QVertex_ClipTriangle();
-  stackUPtrPtr_140 = local_80;
-  stackCPtr_144 = D3DQVertex_EmitTriangle;
-  stackU_148 = globalData_00bcadc0;
-  fPtr5 = local_a8;
-  fPtr7 = afStack_170;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *fPtr7 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr7 = fPtr7 + 1;
-  }
-  fPtr5 = local_d0;
-  fPtr7 = afStack_198;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *fPtr7 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr7 = fPtr7 + 1;
-  }
-  fPtr5 = local_f8;
-  fPtr7 = afStack_1c0;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *fPtr7 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr7 = fPtr7 + 1;
+  floatPtr5 = localVar_120;
+  floatPtr7 = afStack_1c0;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *floatPtr7 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr7 = floatPtr7 + 1;
   }
   QVertex_ClipTriangle();
-  return;
+  stackUintPtrPtr_140 = localVar_80;
+  stackCharPtr_144 = D3DQVertex_EmitTriangle;
+  stackUint_148 = globalData_00bcadc0;
+  floatPtr5 = localVar_a8;
+  floatPtr7 = afStack_170;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *floatPtr7 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr7 = floatPtr7 + 1;
+  }
+  floatPtr5 = localVar_d0;
+  floatPtr7 = afStack_198;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *floatPtr7 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr7 = floatPtr7 + 1;
+  }
+  floatPtr5 = localVar_f8;
+  floatPtr7 = afStack_1c0;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *floatPtr7 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr7 = floatPtr7 + 1;
+  }
+  QVertex_ClipTriangle();
+  return 0;
 }

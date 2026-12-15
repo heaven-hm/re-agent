@@ -3,7 +3,7 @@
  *
  * Name      : ParamGraphEnvelope_Parse
  * Module    : script
- * Signature : uint32_t ParamGraphEnvelope_Parse(float *arg1, int32_t *arg2)
+ * Signature : uint32_t ParamGraphEnvelope_Parse(float * vector, int32_t * count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "script.h"
 
-uint32_t ParamGraphEnvelope_Parse(float *arg1, int32_t *arg2)
+uint32_t ParamGraphEnvelope_Parse(float * vector, int32_t * count)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  long double fVal3;
+  int32_t intValue1;
+  int32_t intValue2;
+  long double argReal;
 
-  ParamCursor_Need(arg2,0xb);
-  iVal1 = *arg2;
-  iVal2 = 0;
+  ParamCursor_Need(count,0xb);
+  intValue1 = *count;
+  intValue2 = 0;
   do {
-    fVal3 = (long double)Script_GetArgReal(arg2[1],iVal2 + iVal1);
-    *arg1 = (float)fVal3;
-    arg1 = arg1 + 1;
-    iVal2 = iVal2 + 1;
-  } while (iVal2 < 0xb);
-  *arg2 = *arg2 + 0xb;
-  return;
+    argReal = (long double)Script_GetArgReal(count[1],intValue2 + intValue1);
+    *vector = (float)argReal;
+    vector = vector + 1;
+    intValue2 = intValue2 + 1;
+  } while (intValue2 < 0xb);
+  *count = *count + 0xb;
+  return 0;
 }

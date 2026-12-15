@@ -18,5 +18,5 @@
 uint32_t RadarDish_Close(void)
 {
   TaskType_Free(globalData_0057c20c);
-  return;
+  return 0;
 }

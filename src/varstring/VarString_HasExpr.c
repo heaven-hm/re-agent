@@ -3,7 +3,7 @@
  *
  * Name      : VarString_HasExpr
  * Module    : varstring
- * Signature : bool VarString_HasExpr(int32_t *arg1)
+ * Signature : bool VarString_HasExpr(int32_t * vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "varstring.h"
 
-bool VarString_HasExpr(int32_t *arg1)
+bool VarString_HasExpr(int32_t * vector)
 {
-  if (*arg1 == 0) {
+  if (*vector == 0) {
     return false;
   }
-  if (*(char *)arg1[1] == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)(vector[1]))) == '\0') {
     return false;
   }
-  return arg1[2] != 0;
+  return vector[2] != 0;
 }

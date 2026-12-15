@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_GetPedals
  * Module    : vehicle
- * Signature : uint32_t CarAI_GetPedals(float *arg1, uint32_t *arg2, int32_t arg3)
+ * Signature : uint32_t CarAI_GetPedals(float * throttle, uint32_t * brake, int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_GetPedals(float *arg1, uint32_t *arg2, int32_t arg3)
+uint32_t CarAI_GetPedals(float * throttle, uint32_t * brake, int32_t aiState)
 {
-  float fVal1;
-  float fVal2;
+  float floatValue1;
+  float floatValue2;
 
-  fVal1 = *(float *)(arg3 + 100) - *(float *)(*(int32_t *)(arg3 + 0x4c) + 0xf8) * 0.026367188;
-  fVal2 = fVal1 * 0.01 + *(float *)(*(int32_t *)(arg3 + 0x4c) + 0x720);
-  *arg1 = fVal2;
-  if (0.0 <= fVal2) {
-    if (1.0 < fVal2) {
-      *arg1 = 1.0;
+  floatValue1 = *(float *)(aiState + 100) - *(float *)(*(int32_t *)(aiState + 0x4c) + 0xf8) * 0.026367188;
+  floatValue2 = floatValue1 * 0.01 + *(float *)(*(int32_t *)(aiState + 0x4c) + 0x720);
+  *throttle = floatValue2;
+  if (0.0 <= floatValue2) {
+    if (1.0 < floatValue2) {
+      *throttle = 1.0;
     }
   }
   else {
-    *arg1 = 0.0;
+    *throttle = 0.0;
   }
-  if ((*(float *)(arg3 + 0x70) == 0.0) && (-5.0 <= fVal1)) {
-    *arg2 = 0;
-    return;
+  if ((*(float *)(aiState + 0x70) == 0.0) && (-5.0 <= floatValue1)) {
+    *brake = 0;
+    return 0;
   }
-  *arg2 = 0x3f800000;
-  return;
+  *brake = 0x3f800000;
+  return 0;
 }

@@ -5,7 +5,7 @@
  * Module    : anim
  * Signature : uint32_t BoneObj_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,23 +17,23 @@
 
 uint32_t BoneObj_Init(void)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
 
   BoneObj_SetRoot(0,0);
   globalData_00a54678 = 1;
-  uPtr2 = &globalData_00a538f0;
-  uPtr1 = &globalData_00a542f4;
+  uintPtr2 = &globalData_00a538f0;
+  uintPtr1 = &globalData_00a542f4;
   do {
-    uPtr1[-1] = 0;
-    *uPtr1 = 0;
-    uPtr2[9] = 0;
-    uPtr1[1] = 0;
-    *uPtr2 = 0;
-    uPtr2[1] = 0;
-    uPtr1 = uPtr1 + 3;
-    uPtr2 = uPtr2 + 10;
-  } while ((int32_t)uPtr1 < 0xa545f4);
+    uintPtr1[-1] = 0;
+    *uintPtr1 = 0;
+    uintPtr2[9] = 0;
+    uintPtr1[1] = 0;
+    *uintPtr2 = 0;
+    uintPtr2[1] = 0;
+    uintPtr1 = uintPtr1 + 3;
+    uintPtr2 = uintPtr2 + 10;
+  } while ((int32_t)uintPtr1 < 0xa545f4);
   Pool_Init(&globalData_00a54640,0x10,0x80,4);
   Pool_Init(&globalData_00a54620,0x34,0x80,4);
   Pool_Init(&globalData_00a54608,0x1c,0x80,4);
@@ -42,5 +42,5 @@ uint32_t BoneObj_Init(void)
   _globalData_00a54684 = 0;
   _globalData_00a54688 = 0;
   globalData_00a54658 = 0;
-  return;
+  return 0;
 }

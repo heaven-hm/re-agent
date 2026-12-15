@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Run
  * Module    : weapon
- * Signature : uint32_t GunShot_Run(int32_t arg1)
+ * Signature : uint32_t GunShot_Run(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_Run(int32_t arg1)
+uint32_t GunShot_Run(int32_t text)
 {
-  uint16_t uVal1;
-  CodePointer * cPtr2;
+  uint16_t uintValue1;
+  CodePointer * charPtr2;
   int32_t * ptrVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  int32_t stackI_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  int32_t list;
+  uint32_t gunshotEvent;
+  int32_t intValue6;
+  int32_t intValue7;
+  int32_t stackInt_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  if (*(int32_t *)(arg1 + 0x94) != 0) {
-    stackU_8 = *(uint32_t *)(arg1 + 0x6c);
-    stackU_4 = *(uint32_t *)(arg1 + 0x70);
-    stackI_c = arg1;
-    iVal7 = 0;
+  if (*(int32_t *)(text + 0x94) != 0) {
+    stackUint_8 = *(uint32_t *)(text + 0x6c);
+    stackUint_4 = *(uint32_t *)(text + 0x70);
+    stackInt_c = text;
+    intValue7 = 0;
     ptrVal3 = (int32_t *)Human_GetList();
     if (0 < *ptrVal3) {
-      iVal6 = 8;
+      intValue6 = 8;
       do {
-        iVal4 = Human_GetList();
-        uVal1 = *(uint16_t *)(*(int32_t *)(iVal4 + iVal6) + 0x1c);
-        uVal5 = Human_GetGunshotEvent();
-        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal5 & 0xff) * 0x180];
-        iVal4 = Human_GetList(&stackI_c);
-        (*cPtr2)(*(uint32_t *)(iVal4 + iVal6));
-        iVal7 = iVal7 + 1;
-        iVal6 = iVal6 + 4;
+        list = Human_GetList();
+        uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue6) + 0x1c);
+        gunshotEvent = Human_GetGunshotEvent();
+        charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (gunshotEvent & 0xff) * 0x180];
+        list = Human_GetList(&stackInt_c);
+        (*charPtr2)(*(uint32_t *)(list + intValue6));
+        intValue7 = intValue7 + 1;
+        intValue6 = intValue6 + 4;
         ptrVal3 = (int32_t *)Human_GetList();
-      } while (iVal7 < *ptrVal3);
+      } while (intValue7 < *ptrVal3);
     }
   }
-  GunShot_MoveBullets(arg1);
-  GunShot_UpdateTrails(arg1);
-  if (((*(int32_t *)(arg1 + 0x94) == 0) && (*(int32_t *)(arg1 + 0x68) != 0)) &&
-     (*(int32_t *)(arg1 + 0x9c) == 0)) {
-    QTask_FindType(arg1);
+  GunShot_MoveBullets(text);
+  GunShot_UpdateTrails(text);
+  if (((*(int32_t *)(text + 0x94) == 0) && (*(int32_t *)(text + 0x68) != 0)) &&
+     (*(int32_t *)(text + 0x9c) == 0)) {
+    Task_Delete(text);
   }
-  return;
+  return 0;
 }

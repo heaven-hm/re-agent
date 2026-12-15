@@ -30,12 +30,12 @@ uint32_t GameMaterial_Close(void)
         Mem_Free(*ptrVal1);
         *ptrVal1 = 0;
       }
-      *(uint8_t *)(ptrVal1 + 1) = 0;
+      *((uint8_t *)igi_ptr((uintptr_t)((ptrVal1 + 1)))) = 0;
     }
     ptrVal1 = ptrVal1 + 0x9a;
   } while ((int32_t)ptrVal1 < 0x56e170);
   TaskEvent_Free(globalData_00538518);
   TaskEvent_Free(globalData_00538519);
   TaskEvent_Free(globalData_0053851a);
-  return;
+  return 0;
 }

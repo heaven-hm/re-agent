@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_MakeNoise
  * Module    : weapon
- * Signature : uint32_t Grenade_MakeNoise(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint32_t Grenade_MakeNoise(int32_t group, uint32_t kind, uint32_t unk8, uint32_t radius)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_MakeNoise(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+uint32_t Grenade_MakeNoise(int32_t group, uint32_t kind, uint32_t unk8, uint32_t radius)
 {
-  uint32_t local_1c;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  int32_t local_c;
-  int32_t local_8;
-  uint32_t local_4;
+  uint32_t localVar_1c;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  int32_t localVar_c;
+  int32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_1c = arg2;
-  local_10 = arg4;
-  local_14 = arg3;
-  local_c = arg1 + 0x20;
-  local_18 = 0xffffffff;
-  local_8 = arg1;
-  local_4 = 0;
-  HumanAI_Broadcast(&local_1c);
-  return;
+  localVar_1c = kind;
+  localVar_10 = radius;
+  localVar_14 = unk8;
+  localVar_c = group + 0x20;
+  localVar_18 = 0xffffffff;
+  localVar_8 = group;
+  localVar_4 = 0;
+  HumanAI_Broadcast(&localVar_1c);
+  return 0;
 }

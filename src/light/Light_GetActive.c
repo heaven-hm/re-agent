@@ -3,7 +3,7 @@
  *
  * Name      : Light_GetActive
  * Module    : light
- * Signature : uint32_t Light_GetActive(int32_t *arg1)
+ * Signature : uint32_t Light_GetActive(int32_t * count)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "light.h"
 
-uint32_t Light_GetActive(int32_t *arg1)
+uint32_t Light_GetActive(int32_t * count)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
-  uPtr2 = &globalData_00b04200;
-  uPtr3 = (uint32_t *)(&globalData_00b01a00 + globalData_00b041d0 * 4);
-  for (iVal1 = globalData_00b03df0; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr2 = &globalData_00b04200;
+  uintPtr3 = (uint32_t *)(&globalData_00b01a00 + globalData_00b041d0 * 4);
+  for (intValue1 = globalData_00b03df0; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
   globalData_00b041d0 = globalData_00b041d0 + globalData_00b03df0;
-  *arg1 = globalData_00b03df0;
-  return;
+  *count = globalData_00b03df0;
+  return 0;
 }

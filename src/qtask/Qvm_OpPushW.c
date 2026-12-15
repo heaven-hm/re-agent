@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPushW
  * Module    : qtask
- * Signature : uint32_t Qvm_OpPushW(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpPushW(int32_t * virtualMachine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpPushW(int32_t *arg1)
+uint32_t Qvm_OpPushW(int32_t * virtualMachine)
 {
-  if (*(char *)(*arg1 + arg1[5]) == '\x04') {
-    Qvm_PushInt(arg1,(int32_t)*(int16_t *)((char *)(*arg1 + arg1[5]) + 1));
-    arg1[5] = arg1[5] + 3;
-    return;
+  if (*(char *)(*virtualMachine + virtualMachine[5]) == '\x04') {
+    Qvm_PushInt(virtualMachine,(int32_t)*(int16_t *)((char *)(*virtualMachine + virtualMachine[5]) + 1));
+    virtualMachine[5] = virtualMachine[5] + 3;
+    return 0;
   }
   Error_Show(string_Internal_error_00547c20);
   do {

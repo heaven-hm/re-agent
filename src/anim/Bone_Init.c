@@ -3,7 +3,7 @@
  *
  * Name      : Bone_Init
  * Module    : anim
- * Signature : uint32_t Bone_Init(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t Bone_Init(uint32_t * valueB, int32_t parent)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "anim.h"
 
-uint32_t Bone_Init(uint32_t *arg1, int32_t arg2)
+uint32_t Bone_Init(uint32_t * valueB, int32_t parent)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  uPtr2 = arg1;
-  for (iVal1 = 0x21; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = valueB;
+  for (intValue1 = 0x21; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
-  arg1[0x1e] = 0;
-  arg1[0x1d] = arg2;
-  arg1[0x1f] = *(uint32_t *)(arg2 + 0x78);
-  *(uint32_t **)(arg2 + 0x78) = arg1;
-  return;
+  valueB[0x1e] = 0;
+  valueB[0x1d] = parent;
+  valueB[0x1f] = *(uint32_t *)(parent + 0x78);
+  *(uint32_t **)(parent + 0x78) = valueB;
+  return 0;
 }

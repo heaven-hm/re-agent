@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Open
  * Module    : localdevice
- * Signature : int32_t LocalDevice_Open(uint32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : int32_t LocalDevice_Open(uint32_t dev, int32_t path, int32_t mode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "localdevice.h"
 
-int32_t LocalDevice_Open(uint32_t arg1, int32_t arg2, int32_t arg3)
+int32_t LocalDevice_Open(uint32_t dev, int32_t path, int32_t mode)
 {
   int32_t * ptrVal1;
-  uint8_t ** uPtrPtr2;
-  int32_t iVal3;
-  int32_t iVal4;
+  uint8_t ** uintPtrPtr2;
+  int32_t open;
+  int32_t intValue4;
 
-  iVal4 = 0;
+  intValue4 = 0;
   ptrVal1 = &globalData_00a7b6e8;
   do {
     if (*ptrVal1 == 0) {
-      iVal4 = iVal4 * 0xac + 0xa7b640;
+      intValue4 = intValue4 * 0xac + 0xa7b640;
       goto label_0050a3a6;
     }
     ptrVal1 = ptrVal1 + 0x2b;
-    iVal4 = iVal4 + 1;
+    intValue4 = intValue4 + 1;
   } while ((int32_t)ptrVal1 < 0xa7c1a8);
-  iVal4 = arg2;
+  intValue4 = path;
 label_0050a3a6:
-  if (iVal4 == 0) {
+  if (intValue4 == 0) {
     return 0;
   }
-  if (arg3 == 1) {
-    uPtrPtr2 = (uint8_t **)&globalData_00536298;
+  if (mode == 1) {
+    uintPtrPtr2 = (uint8_t **)&globalData_00536298;
   }
-  else if (arg3 == 2) {
-    uPtrPtr2 = (uint8_t **)&globalData_0054e9bc;
+  else if (mode == 2) {
+    uintPtrPtr2 = (uint8_t **)&globalData_0054e9bc;
   }
   else {
-    if (arg3 != 3) {
-      Error_Show(string_Illegal_openmode_X_for_file_0054e9c4,arg3,arg2);
+    if (mode != 3) {
+      Error_Show(string_Illegal_openmode_X_for_file_0054e9c4,mode,path);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    uPtrPtr2 = &globalPointer_globalData_0054e9c0;
+    uintPtrPtr2 = &globalPointer_globalData_0054e9c0;
   }
-  iVal3 = File_Open(arg2,uPtrPtr2);
-  if (iVal3 == 0) {
+  open = File_Open(path,uintPtrPtr2);
+  if (open == 0) {
     return 0;
   }
-  *(int32_t *)(iVal4 + 0x98) = iVal3;
-  *(int32_t *)(iVal4 + 0xa4) = arg3;
-  *(uint32_t *)(iVal4 + 0xa8) = 1;
-  *(uint32_t *)(iVal4 + 0x9c) = 0;
-  *(uint32_t *)(iVal4 + 0xa0) = 0;
-  return iVal4;
+  *((int32_t *)igi_ptr((uintptr_t)((intValue4 + 0x98)))) = open;
+  *((int32_t *)igi_ptr((uintptr_t)((intValue4 + 0xa4)))) = mode;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue4 + 0xa8)))) = 1;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue4 + 0x9c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue4 + 0xa0)))) = 0;
+  return intValue4;
 }

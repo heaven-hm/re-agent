@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_Throw
  * Module    : weapon
- * Signature : int32_t Grenade_Throw(uint32_t arg1, int32_t arg2, uint32_t arg3, uint32_t *arg4, uint32_t *arg5, int32_t arg6, int32_t arg7)
+ * Signature : int32_t Grenade_Throw(uint32_t parent, int32_t owner, uint32_t position, uint32_t * matrix, uint32_t * velocity, int32_t weight, int32_t cooked)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "weapon.h"
 
-int32_t Grenade_Throw(uint32_t arg1, int32_t arg2, uint32_t arg3, uint32_t *arg4, uint32_t *arg5, int32_t arg6, int32_t arg7)
+int32_t Grenade_Throw(uint32_t parent, int32_t owner, uint32_t position, uint32_t * matrix, uint32_t * velocity, int32_t weight, int32_t cooked)
 {
-  float fVal1;
-  char cVal2;
+  float floatValue1;
+  char mode;
   uint16_t extraOutVar;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
+  int32_t intValue3;
+  uint32_t world;
+  int32_t find;
   uint16_t extraOutVar00;
-  uint32_t * uPtr6;
-  long double fVal7;
-  int32_t local_8;
+  uint32_t * uintPtr6;
+  long double radius;
+  int32_t localVar_8;
 
-  cVal2 = Mem_GetMode();
-  if (cVal2 == '\0') {
+  mode = Mem_GetMode();
+  if (mode == '\0') {
     Mem_SetDefaultMode();
-    iVal3 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),0);
+    intValue3 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),0);
     Mem_ClearMode();
   }
   else {
-    iVal3 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),0);
+    intValue3 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),0);
   }
-  *(int32_t *)(iVal3 + 0x730) = arg6;
-  if (arg2 == 0) {
-    *(uint32_t *)(iVal3 + 0x72c) = 0;
+  *(int32_t *)(intValue3 + 0x730) = weight;
+  if (owner == 0) {
+    *(uint32_t *)(intValue3 + 0x72c) = 0;
   }
   else {
-    uVal4 = TaskRef_Add(arg2);
-    *(uint32_t *)(iVal3 + 0x72c) = uVal4;
+    world = TaskRef_Add(owner);
+    *(uint32_t *)(intValue3 + 0x72c) = world;
   }
-  iVal5 = VirModel_Find(arg6 + 0x61c);
-  if (iVal5 == 0) {
+  find = VirModel_Find(weight + 0x61c);
+  if (find == 0) {
     Error_Show(string_VirModel_is_null_0054033c);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_SetModel(iVal3,iVal5);
-  cVal2 = Mem_GetMode();
-  if (cVal2 == '\0') {
+  RigidDynCubeObj_SetModel(intValue3,find);
+  mode = Mem_GetMode();
+  if (mode == '\0') {
     Mem_SetDefaultMode();
-    PhysicsObj_Init(iVal3);
+    PhysicsObj_Init(intValue3);
     Mem_ClearMode();
   }
   else {
-    PhysicsObj_Init(iVal3);
+    PhysicsObj_Init(intValue3);
   }
-  iVal5 = PhysicsObjType_Find(arg6 + 0x61c);
-  local_8 = (int32_t)(int64_t)ROUND(**(float **)(iVal5 + 0x2d4) * -30.0);
-  *(int32_t *)(iVal3 + 0x720) = -local_8 - arg7;
-  if (-local_8 - arg7 < 0) {
-    *(uint32_t *)(iVal3 + 0x720) = 0;
+  find = PhysicsObjType_Find(weight + 0x61c);
+  localVar_8 = (int32_t)(int64_t)ROUND(**(float **)(find + 0x2d4) * -30.0);
+  *(int32_t *)(intValue3 + 0x720) = -localVar_8 - cooked;
+  if (-localVar_8 - cooked < 0) {
+    *(uint32_t *)(intValue3 + 0x720) = 0;
   }
-  if (*(float *)(iVal3 + 0x9c) <= *(float *)(iVal3 + 0xa0)) {
-    fVal1 = *(float *)(iVal3 + 0xa0);
+  if (*(float *)(intValue3 + 0x9c) <= *(float *)(intValue3 + 0xa0)) {
+    floatValue1 = *(float *)(intValue3 + 0xa0);
   }
   else {
-    fVal1 = *(float *)(iVal3 + 0x9c);
+    floatValue1 = *(float *)(intValue3 + 0x9c);
   }
-  if (*(float *)(iVal3 + 0x98) <= fVal1) {
-    if (*(float *)(iVal3 + 0x9c) <= *(float *)(iVal3 + 0xa0)) {
-      fVal1 = *(float *)(iVal3 + 0xa0);
+  if (*(float *)(intValue3 + 0x98) <= floatValue1) {
+    if (*(float *)(intValue3 + 0x9c) <= *(float *)(intValue3 + 0xa0)) {
+      floatValue1 = *(float *)(intValue3 + 0xa0);
     }
     else {
-      fVal1 = *(float *)(iVal3 + 0x9c);
+      floatValue1 = *(float *)(intValue3 + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(iVal3 + 0x98);
+    floatValue1 = *(float *)(intValue3 + 0x98);
   }
-  fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(iVal3 + 0x6c));
-  uVal4 = Game_GetWorld(iVal3,arg3,(float)(fVal7 * (long double)fVal1));
-  DynCube_Move(uVal4);
-  PhysicsObj_SetPhysType(iVal3,iVal5);
-  *(uint32_t *)(iVal3 + 0x108) = *arg5;
-  *(uint32_t *)(iVal3 + 0x10c) = arg5[1];
-  *(uint32_t *)(iVal3 + 0x110) = arg5[2];
-  Body_Update(iVal3 + 0xf0);
-  uPtr6 = (uint32_t *)(iVal3 + 0x70);
-  for (iVal5 = 10; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *uPtr6 = *arg4;
-    arg4 = arg4 + 1;
-    uPtr6 = uPtr6 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(intValue3 + 0x6c));
+  world = Game_GetWorld(intValue3,position,(float)(radius * (long double)floatValue1));
+  DynCube_Move(world);
+  PhysicsObj_SetPhysType(intValue3,find);
+  *(uint32_t *)(intValue3 + 0x108) = *velocity;
+  *(uint32_t *)(intValue3 + 0x10c) = velocity[1];
+  *(uint32_t *)(intValue3 + 0x110) = velocity[2];
+  Body_Update(intValue3 + 0xf0);
+  uintPtr6 = (uint32_t *)(intValue3 + 0x70);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr6 = *matrix;
+    matrix = matrix + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  Grenade_MakeNoise(iVal3,0x11,1,0xbf800000);
-  return iVal3;
+  Grenade_MakeNoise(intValue3,0x11,1,0xbf800000);
+  return intValue3;
 }

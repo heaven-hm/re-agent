@@ -17,7 +17,7 @@
 
 uint32_t MenuWindow_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -32,29 +32,29 @@ uint32_t MenuWindow_Init(void)
   uint16_t extraOutVar10;
   uint16_t extraOutVar11;
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_MenuWindow_0053b9ec,0x54,uVal1);
-  globalData_0053b90c = (uint16_t)uVal1;
-  globalData_0053b910 = TaskEvent_Alloc2(uVal1);
-  globalData_0053b920 = QTask_UnableToAllocateEven(globalData_0053b90c);
-  globalData_0053b921 = QTask_UnableToAllocateEven(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_MenuWindow_0053b9ec,0x54,rootType);
+  globalData_0053b90c = (uint16_t)rootType;
+  globalData_0053b910 = TaskEvent_Alloc2(rootType);
+  globalData_0053b920 = TaskEvent_Alloc(globalData_0053b90c);
+  globalData_0053b921 = TaskEvent_Alloc(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
   globalData_0053b914 = TaskEvent_Alloc2(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
   globalData_0053b918 = TaskEvent_Alloc2(globalData_0053b90c);
   globalData_0053b91c = TaskEvent_Alloc2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),0,MenuWindow_Create);
-  uVal1 = Param_GetChangedEvent(MenuWindow_Changed);
-  QTask_RemoveEventCallback(globalData_0053b90c,uVal1);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b920,MenuWindow_Place);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b921,MenuWindow_GetSize);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),2,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b910,MenuWindow_Arrange);
-  uVal1 = Screen_GetDrawEvent(MenuWindow_Draw);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar10) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),uVal1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),1,SubLevel_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar11) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b914,MenuWindow_ForwardLoad);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b918,MenuUI_ProcessTypeWriterBox
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),0,MenuWindow_Create);
+  rootType = Param_GetChangedEvent(MenuWindow_Changed);
+  TaskType_SetHandler(globalData_0053b90c,rootType);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b920,MenuWindow_Place);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b921,MenuWindow_GetSize);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),2,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b910,MenuWindow_Arrange);
+  rootType = Screen_GetDrawEvent(MenuWindow_Draw);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar10) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),rootType);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),1,SubLevel_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar11) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b914,MenuWindow_ForwardLoad);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b918,MenuWindow_ForwardSave
                     );
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b91c,
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b91c,
                      MenuWindow_ForwardUpdateText);
   Script_RegisterConstant(string_LINEUPMODE_NONE_0053b9dc,0);
   Script_RegisterConstant(string_LINEUPMODE_VERT_TOP_0053b9c8,1);
@@ -65,5 +65,5 @@ uint32_t MenuWindow_Init(void)
   Script_RegisterConstant(string_LINEUPMODE_HOR_CENTRE_0053b954,5);
   Script_RegisterConstant(string_LINEUPMODE_HOR_RIGHT_0053b93c,6);
   Script_RegisterConstant(string_LINEUPMODE_HOR_FILLOUT_0053b924,8);
-  return;
+  return 0;
 }

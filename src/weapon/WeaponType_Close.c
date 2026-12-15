@@ -18,13 +18,13 @@
 uint32_t WeaponType_Close(void)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
 
   ParamEnum_Free(&globalData_0056e248);
   ParamEnum_Free(&globalData_0056e238);
   ParamEnum_Free(&globalData_0056e218);
   ParamEnum_Free(&globalData_0056e228);
-  iVal2 = 0;
+  intValue2 = 0;
   if (0 < globalData_0057b18c) {
     ptrVal1 = &globalData_0056e938;
     do {
@@ -36,9 +36,9 @@ uint32_t WeaponType_Close(void)
         Mem_Free(*ptrVal1);
         *ptrVal1 = 0;
       }
-      iVal2 = iVal2 + 1;
+      intValue2 = intValue2 + 1;
       ptrVal1 = ptrVal1 + 0x1ba;
-    } while (iVal2 < globalData_0057b18c);
+    } while (intValue2 < globalData_0057b18c);
   }
   TaskEvent_Free((uint8_t)globalData_005391ac);
   TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391ac), 1));
@@ -48,5 +48,5 @@ uint32_t WeaponType_Close(void)
   TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391b0), 1));
   TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391b0), 2));
   globalData_0057b18c = 0;
-  return;
+  return 0;
 }

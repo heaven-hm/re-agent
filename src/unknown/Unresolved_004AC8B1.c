@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC8B1
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC8B1(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Unresolved_004AC8B1(int32_t param1, uint32_t * param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC8B1(int32_t arg1, uint32_t *arg2)
+uint32_t Unresolved_004AC8B1(int32_t param1, uint32_t * param2)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  arg1 = arg1 - (int32_t)arg2;
-  iVal1 = 3;
+  param1 = param1 - (int32_t)param2;
+  intValue1 = 3;
   do {
-    *(uint32_t *)(arg1 + (int32_t)arg2) = *arg2;
-    arg2 = arg2 + 1;
-    iVal1 = iVal1 + -1;
-  } while (iVal1 != 0);
-  return;
+    *(uint32_t *)(param1 + (int32_t)param2) = *param2;
+    param2 = param2 + 1;
+    intValue1 = intValue1 + -1;
+  } while (intValue1 != 0);
+  return 0;
 }

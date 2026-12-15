@@ -3,9 +3,9 @@
  *
  * Name      : Task_Broadcast
  * Module    : qtask
- * Signature : uint32_t Task_Broadcast(int32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Task_Broadcast(int32_t task, uint32_t slot, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,36 +15,36 @@
  */
 #include "qtask.h"
 
-uint32_t Task_Broadcast(int32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Task_Broadcast(int32_t task, uint32_t slot, uint32_t arg)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
   int32_t * ptrVal2;
-  uint32_t uVal3;
+  uint32_t uintValue3;
 
-  (&globalData_00afa6e0)[globalData_00afa7e0] = arg1;
+  (&globalData_00afa6e0)[globalData_00afa7e0] = task;
   globalData_00afa7e0 = globalData_00afa7e0 + 1;
-  if ((CodePointer *)(&globalData_00a96ae0)[(arg2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
+  if ((CodePointer *)(&globalData_00a96ae0)[(slot & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(arg2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-              (arg1,arg3);
+    (*(CodePointer *)(&globalData_00a96ae0)[(slot & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
+              (task,arg);
   }
-  if ((arg1 == *(int32_t *)(&globalData_00afa6dc + globalData_00afa7e0 * 4)) &&
-     (uPtr1 = *(uint32_t **)(arg1 + 8), *uPtr1 != 0)) {
-    while (uPtr1 != (uint32_t *)0x0) {
-      ptrVal2 = (int32_t *)*uPtr1;
+  if ((task == *(int32_t *)(&globalData_00afa6dc + globalData_00afa7e0 * 4)) &&
+     (uintPtr1 = *(uint32_t **)(task + 8), *uintPtr1 != 0)) {
+    while (uintPtr1 != (uint32_t *)0x0) {
+      ptrVal2 = (int32_t *)*uintPtr1;
       if (ptrVal2 == (int32_t *)0x0) {
-        uVal3 = 0;
+        uintValue3 = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+        uintValue3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      ((uint32_t (*)())Task_Broadcast)(uPtr1,arg2,arg3);
+      ((uint32_t (*)())Task_Broadcast)(uintPtr1,slot,arg);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr1 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+      uintPtr1 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     }
   }
   globalData_00afa7e0 = globalData_00afa7e0 + -1;
-  return;
+  return 0;
 }

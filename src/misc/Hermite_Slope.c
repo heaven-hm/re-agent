@@ -3,7 +3,7 @@
  *
  * Name      : Hermite_Slope
  * Module    : misc
- * Signature : long double Hermite_Slope(double *arg1, double arg2)
+ * Signature : long double Hermite_Slope(double * handle, double unsignedValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-long double Hermite_Slope(double *arg1, double arg2)
+long double Hermite_Slope(double * handle, double unsignedValue)
 {
-  return (long double)arg2 * (long double)arg1[3] + (long double)arg2 * (long double)arg1[3] +
-         (long double)arg2 * (long double)arg1[2] * (long double)arg2 * (long double)3.0 +
-         (long double)*arg1;
+  return (long double)unsignedValue * (long double)handle[3] + (long double)unsignedValue * (long double)handle[3] +
+         (long double)unsignedValue * (long double)handle[2] * (long double)unsignedValue * (long double)3.0 +
+         (long double)*handle;
 }

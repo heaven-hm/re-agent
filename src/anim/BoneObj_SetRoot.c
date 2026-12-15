@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_SetRoot
  * Module    : anim
- * Signature : uint32_t BoneObj_SetRoot(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t BoneObj_SetRoot(uint32_t matrix, uint32_t quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_SetRoot(uint32_t arg1, uint32_t arg2)
+uint32_t BoneObj_SetRoot(uint32_t matrix, uint32_t quat)
 {
-  globalData_00a538ec = arg1;
-  globalData_00a538e8 = arg2;
-  return;
+  globalData_00a538ec = matrix;
+  globalData_00a538e8 = quat;
+  return 0;
 }

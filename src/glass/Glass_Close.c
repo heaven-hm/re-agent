@@ -18,5 +18,5 @@
 uint32_t Glass_Close(void)
 {
   TaskType_Free(globalData_0057c220);
-  return;
+  return 0;
 }

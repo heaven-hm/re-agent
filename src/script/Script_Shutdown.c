@@ -22,5 +22,5 @@ uint32_t Script_Shutdown(void)
   Debug_Log();
   Debug_Log();
   Script_FreeSymbols();
-  return;
+  return 0;
 }

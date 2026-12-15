@@ -17,14 +17,14 @@
 
 uint32_t Display_CheckCapabilities(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  Unresolved_004AF758();
-  uPtr2 = &globalData_005c8e48;
-  for (iVal1 = 0x454; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  ImportThunk_AVIFileInit();
+  uintPtr2 = &globalData_005c8e48;
+  for (intValue1 = 0x454; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
-  return;
+  return 0;
 }

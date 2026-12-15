@@ -17,23 +17,23 @@
 
 uint32_t Game_ClearPlayers(void)
 {
-  int32_t iVal1;
+  int32_t get;
 
-  iVal1 = StatusScreen_Get();
-  if (iVal1 != 0) {
-    iVal1 = StatusScreen_Get();
-    StatusMessageScreen_Clear(*(uint32_t *)(uintptr_t)(int64_t)((iVal1 + 0x4e4)));
+  get = StatusScreen_Get();
+  if (get != 0) {
+    get = StatusScreen_Get();
+    StatusMessageScreen_Clear(*(uint32_t *)(uintptr_t)(int64_t)((get + 0x4e4)));
   }
   if (**(int32_t **)(globalData_0057babc + 0x54) != 0) {
     Task_DeleteChildren(**(int32_t **)(globalData_0057babc + 0x54));
   }
-  iVal1 = 0xc0;
+  get = 0xc0;
   do {
-    if (*(int32_t *)(iVal1 + globalData_0057babc) != 0) {
-      TaskRef_Remove(*(int32_t *)(iVal1 + globalData_0057babc));
-      *(uint32_t *)(iVal1 + globalData_0057babc) = 0;
+    if (*(int32_t *)(get + globalData_0057babc) != 0) {
+      TaskRef_Remove(*(int32_t *)(get + globalData_0057babc));
+      *(uint32_t *)(get + globalData_0057babc) = 0;
     }
-    iVal1 = iVal1 + 4;
-  } while (iVal1 < 0xd0);
-  return;
+    get = get + 4;
+  } while (get < 0xd0);
+  return 0;
 }

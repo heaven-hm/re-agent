@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_UpdateRotations
  * Module    : anim
- * Signature : uint32_t SplinePath_UpdateRotations(int32_t arg1)
+ * Signature : uint32_t SplinePath_UpdateRotations(int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_UpdateRotations(int32_t arg1)
+uint32_t SplinePath_UpdateRotations(int32_t param)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  float fVal4;
-  uint32_t uVal5;
-  int32_t local_14;
-  int32_t * local_10;
-  int32_t local_c [3];
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  float floatValue4;
+  uint32_t uintValue5;
+  int32_t localVar_14;
+  int32_t * localVar_10;
+  int32_t localVar_c [3];
 
-  local_14 = 0;
-  if (0 < *(int32_t *)(arg1 + 0x1f8)) {
-    local_10 = (int32_t *)(arg1 + 0x68);
+  localVar_14 = 0;
+  if (0 < *(int32_t *)(param + 0x1f8)) {
+    localVar_10 = (int32_t *)(param + 0x68);
     do {
-      SplinePathNode_UpdateMatrix(*local_10);
-      iVal1 = *local_10;
-      fVal4 = *(float *)(iVal1 + 0x58) + *(float *)(iVal1 + 0x48) + *(float *)(iVal1 + 0x38);
-      if (fVal4 <= 0.0) {
-        local_c[0] = 1;
-        local_c[1] = 2;
-        local_c[2] = 0;
-        uVal5 = (uint32_t)(*(float *)(iVal1 + 0x38) < *(float *)(iVal1 + 0x48));
-        if (*(float *)(uVal5 * 0x10 + 0x38 + iVal1) < *(float *)(iVal1 + 0x58)) {
-          uVal5 = 2;
+      SplinePathNode_UpdateMatrix(*localVar_10);
+      intValue1 = *localVar_10;
+      floatValue4 = *(float *)(intValue1 + 0x58) + *(float *)(intValue1 + 0x48) + *(float *)(intValue1 + 0x38);
+      if (floatValue4 <= 0.0) {
+        localVar_c[0] = 1;
+        localVar_c[1] = 2;
+        localVar_c[2] = 0;
+        uintValue5 = (uint32_t)(*(float *)(intValue1 + 0x38) < *(float *)(intValue1 + 0x48));
+        if (*(float *)(uintValue5 * 0x10 + 0x38 + intValue1) < *(float *)(intValue1 + 0x58)) {
+          uintValue5 = 2;
         }
-        iVal2 = local_c[uVal5];
-        iVal3 = local_c[iVal2];
-        fVal4 = SQRT(((*(float *)(uVal5 * 0x10 + 0x38 + iVal1) -
-                      *(float *)(iVal2 * 0x10 + 0x38 + iVal1)) -
-                     *(float *)(iVal3 * 0x10 + 0x38 + iVal1)) + 1.0);
-        *(float *)(iVal1 + 0x60 + uVal5 * 4) = fVal4 * 0.5;
-        if (fVal4 != 0.0) {
-          fVal4 = 0.5 / fVal4;
+        intValue2 = localVar_c[uintValue5];
+        intValue3 = localVar_c[intValue2];
+        floatValue4 = SQRT(((*(float *)(uintValue5 * 0x10 + 0x38 + intValue1) -
+                      *(float *)(intValue2 * 0x10 + 0x38 + intValue1)) -
+                     *(float *)(intValue3 * 0x10 + 0x38 + intValue1)) + 1.0);
+        *(float *)(intValue1 + 0x60 + uintValue5 * 4) = floatValue4 * 0.5;
+        if (floatValue4 != 0.0) {
+          floatValue4 = 0.5 / floatValue4;
         }
-        *(float *)(iVal1 + 0x60 + iVal2 * 4) =
-             (*(float *)(iVal1 + 0x38 + (iVal2 * 3 + uVal5) * 4) +
-             *(float *)(iVal1 + 0x38 + (uVal5 * 3 + iVal2) * 4)) * fVal4;
-        *(float *)(iVal1 + 0x60 + iVal3 * 4) =
-             (*(float *)(iVal1 + 0x38 + (uVal5 + iVal3 * 3) * 4) +
-             *(float *)(iVal1 + 0x38 + (uVal5 * 3 + iVal3) * 4)) * fVal4;
-        *(float *)(iVal1 + 0x6c) =
-             -((*(float *)(iVal1 + 0x38 + (iVal2 * 3 + iVal3) * 4) -
-               *(float *)(iVal1 + 0x38 + (iVal3 * 3 + iVal2) * 4)) * fVal4);
+        *(float *)(intValue1 + 0x60 + intValue2 * 4) =
+             (*(float *)(intValue1 + 0x38 + (intValue2 * 3 + uintValue5) * 4) +
+             *(float *)(intValue1 + 0x38 + (uintValue5 * 3 + intValue2) * 4)) * floatValue4;
+        *(float *)(intValue1 + 0x60 + intValue3 * 4) =
+             (*(float *)(intValue1 + 0x38 + (uintValue5 + intValue3 * 3) * 4) +
+             *(float *)(intValue1 + 0x38 + (uintValue5 * 3 + intValue3) * 4)) * floatValue4;
+        *(float *)(intValue1 + 0x6c) =
+             -((*(float *)(intValue1 + 0x38 + (intValue2 * 3 + intValue3) * 4) -
+               *(float *)(intValue1 + 0x38 + (intValue3 * 3 + intValue2) * 4)) * floatValue4);
       }
       else {
-        fVal4 = SQRT(fVal4 + 1.0);
-        *(float *)(iVal1 + 0x6c) = fVal4 * 0.5;
-        iVal1 = *local_10;
-        fVal4 = 0.5 / fVal4;
-        *(float *)(iVal1 + 0x60) = -((*(float *)(iVal1 + 0x4c) - *(float *)(iVal1 + 0x54)) * fVal4);
-        iVal1 = *local_10;
-        *(float *)(iVal1 + 100) = -((*(float *)(iVal1 + 0x50) - *(float *)(iVal1 + 0x40)) * fVal4);
-        iVal1 = *local_10;
-        *(float *)(iVal1 + 0x68) = -((*(float *)(iVal1 + 0x3c) - *(float *)(iVal1 + 0x44)) * fVal4);
+        floatValue4 = SQRT(floatValue4 + 1.0);
+        *(float *)(intValue1 + 0x6c) = floatValue4 * 0.5;
+        intValue1 = *localVar_10;
+        floatValue4 = 0.5 / floatValue4;
+        *(float *)(intValue1 + 0x60) = -((*(float *)(intValue1 + 0x4c) - *(float *)(intValue1 + 0x54)) * floatValue4);
+        intValue1 = *localVar_10;
+        *(float *)(intValue1 + 100) = -((*(float *)(intValue1 + 0x50) - *(float *)(intValue1 + 0x40)) * floatValue4);
+        intValue1 = *localVar_10;
+        *(float *)(intValue1 + 0x68) = -((*(float *)(intValue1 + 0x3c) - *(float *)(intValue1 + 0x44)) * floatValue4);
       }
-      iVal1 = *local_10;
-      local_10 = local_10 + 1;
-      *(uint32_t *)(iVal1 + 0x70) = *(uint32_t *)(iVal1 + 0x5c);
-      local_14 = local_14 + 1;
-    } while (local_14 < *(int32_t *)(arg1 + 0x1f8));
+      intValue1 = *localVar_10;
+      localVar_10 = localVar_10 + 1;
+      *(uint32_t *)(intValue1 + 0x70) = *(uint32_t *)(intValue1 + 0x5c);
+      localVar_14 = localVar_14 + 1;
+    } while (localVar_14 < *(int32_t *)(param + 0x1f8));
   }
-  return;
+  return 0;
 }

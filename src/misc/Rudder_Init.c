@@ -17,28 +17,28 @@
 
 uint32_t Rudder_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
 
-  uVal1 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(string_Rudder_0053c084,0x140,uVal1);
-  _globalData_0057bd74 = ((uint32_t)(((uint64_t)(globalData_0057bd74_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(uVal1,0,Rudder_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bd74) & 0xFFFFULL))),1,SubLevel_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bd74) & 0xFFFFULL))),2,EditorMagicObj_Delete);
-  uVal1 = MagicObj_GetMoveEvent(Rudder_Move);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bd74) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent0(Rudder_ParseDef);
-  QTask_RemoveEventCallback(_globalData_0057bd74 & 0xffff,uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent1(HitZone_GetArgSize);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bd74) & 0xFFFFULL))),uVal1);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(string_Rudder_0053c084,0x140,type);
+  _globalData_0057bd74 = ((uint32_t)(((uint64_t)(globalData_0057bd74_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
+  TaskType_SetHandler(type,0,Rudder_LoadParameters);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bd74) & 0xFFFFULL))),1,SubLevel_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bd74) & 0xFFFFULL))),2,EditorMagicObj_Delete);
+  type = MagicObj_GetMoveEvent(Rudder_Move);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bd74) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent0(Rudder_ParseDef);
+  TaskType_SetHandler(_globalData_0057bd74 & 0xffff,type);
+  type = RigidDynCubeObj_GetEvent1(HitZone_GetArgSize);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bd74) & 0xFFFFULL))),type);
   Script_RegisterConstant(string_TASKTYPE_RUDDER_0053c074,_globalData_0057bd74 & 0xffff);
   Script_RegisterConstant(string_RUDDER_TAILERON_LEFT_0053c05c,1);
   Script_RegisterConstant(string_RUDDER_TAILERON_RIGHT_0053c044,2);
   Script_RegisterConstant(string_RUDDER_AILERON_0053c034,0);
   Script_RegisterConstant(string_RUDDER_GAMMA_0053c024,3);
-  return;
+  return 0;
 }

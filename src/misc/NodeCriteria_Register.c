@@ -3,7 +3,7 @@
  *
  * Name      : NodeCriteria_Register
  * Module    : misc
- * Signature : int32_t NodeCriteria_Register(uint32_t arg1)
+ * Signature : int32_t NodeCriteria_Register(uint32_t name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "misc.h"
 
-int32_t NodeCriteria_Register(uint32_t arg1)
+int32_t NodeCriteria_Register(uint32_t name)
 {
-  char * cPtr1;
-  int32_t iVal2;
-  int32_t iVal3;
+  char * charPtr1;
+  int32_t intValue2;
+  int32_t intValue3;
 
-  iVal2 = 0;
-  cPtr1 = &globalData_00a800f8;
+  intValue2 = 0;
+  charPtr1 = &globalData_00a800f8;
   do {
-    if (*cPtr1 == '\0') {
-      (&globalData_00a800f8)[iVal2 * 8] = 1;
-      iVal3 = 1 << ((uint8_t)iVal2 & 0x1f);
-      (&globalData_00a800fc)[iVal2 * 2] = arg1;
-      Script_RegisterConstant(arg1,iVal3);
-      return iVal3;
+    if (*charPtr1 == '\0') {
+      (&globalData_00a800f8)[intValue2 * 8] = 1;
+      intValue3 = 1 << ((uint8_t)intValue2 & 0x1f);
+      (&globalData_00a800fc)[intValue2 * 2] = name;
+      Script_RegisterConstant(name,intValue3);
+      return intValue3;
     }
-    cPtr1 = cPtr1 + 8;
-    iVal2 = iVal2 + 1;
-  } while ((int32_t)cPtr1 < 0xa801f8);
-  Error_Show(string_Unable_to_register_NodeCriteria_0054ecdb + 1,arg1);
+    charPtr1 = charPtr1 + 8;
+    intValue2 = intValue2 + 1;
+  } while ((int32_t)charPtr1 < 0xa801f8);
+  Error_Show(string_Unable_to_register_NodeCriteria_0054ecdb + 1,name);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

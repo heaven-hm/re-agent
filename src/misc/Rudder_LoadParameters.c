@@ -3,7 +3,7 @@
  *
  * Name      : Rudder_LoadParameters
  * Module    : misc
- * Signature : uint32_t Rudder_LoadParameters(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Rudder_LoadParameters(int32_t param1, uint32_t * param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "misc.h"
 
-uint32_t Rudder_LoadParameters(int32_t arg1, uint32_t *arg2)
+uint32_t Rudder_LoadParameters(int32_t param1, uint32_t * param2)
 {
-  float fVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  long double fVal6;
+  float floatValue1;
+  int32_t find;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  long double radius;
 
-  iVal2 = VirModel_Find(*arg2);
-  if (iVal2 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
+  find = VirModel_Find(*param2);
+  if (find == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*param2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  uPtr4 = arg2 + 8;
-  uPtr5 = (uint32_t *)(arg1 + 0xf0);
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  uintPtr4 = param2 + 8;
+  uintPtr5 = (uint32_t *)(param1 + 0xf0);
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  uPtr4 = arg2 + 0x18;
-  uPtr5 = (uint32_t *)(arg1 + 0x108);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  uintPtr4 = param2 + 0x18;
+  uintPtr5 = (uint32_t *)(param1 + 0x108);
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  RigidDynCubeObj_Init(arg2[1],arg1,iVal2);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  RigidDynCubeObj_Init(param2[1],param1,find);
+  if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+    floatValue1 = *(float *)(param1 + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(param1 + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(param1 + 0x98) <= floatValue1) {
+    if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+      floatValue1 = *(float *)(param1 + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(param1 + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(param1 + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
-  DynCube_Add(arg2[1],arg1,arg2 + 2,(float)(fVal6 * (long double)fVal1));
-  uPtr4 = arg2 + 0xe;
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(param1 + 0x6c),2);
+  DynCube_Add(param2[1],param1,param2 + 2,(float)(radius * (long double)floatValue1));
+  uintPtr4 = param2 + 0xe;
+  uintPtr5 = (uint32_t *)(param1 + 0x70);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  *(uint32_t *)(arg1 + 0x130) = arg2[0x22];
-  *(uint32_t *)(arg1 + 0x138) = arg2[0x23];
-  return;
+  *(uint32_t *)(param1 + 0x130) = param2[0x22];
+  *(uint32_t *)(param1 + 0x138) = param2[0x23];
+  return 0;
 }

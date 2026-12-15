@@ -19,5 +19,5 @@ uint32_t ConditionalContainer_Close(void)
 {
   TaskType_Free(globalData_005c8a80);
   QTaskList_Free(globalData_005c8a7c);
-  return;
+  return 0;
 }

@@ -17,7 +17,7 @@
 
 uint32_t ControlsMenu_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -25,29 +25,29 @@ uint32_t ControlsMenu_Init(void)
   uint16_t extraOutVar03;
   uint16_t extraOutVar04;
 
-  uVal1 = MenuWindow_GetType(0,0);
-  uVal1 = TaskType_New(string_ControlsMenu_0053b8c0,0x364,uVal1);
-  globalData_0053b874 = (uint16_t)uVal1;
-  QTask_TriggerEvent(uVal1,1,ControlsMenu_Run);
-  uVal1 = Screen_GetDrawEvent(ControlsMenu_Draw);
-  QTask_TriggerEvent(globalData_0053b874,uVal1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),2,ControlsMenu_Delete);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),0,ControlsMenu_Process);
-  uVal1 = Param_GetTableEvent(ControlsMenu_GetParams);
-  QTask_RemoveEventCallback(globalData_0053b874,uVal1);
-  uVal1 = Param_GetChangedEvent(ControlsMenu_Update);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),uVal1);
-  uVal1 = Level_GetActivateEvent(ControlsMenu_Activate);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),uVal1);
-  uVal1 = Level_GetDeactivateEvent(ControlsMenu_Deactivate);
-  QTask_TriggerEvent(globalData_0053b874,uVal1);
-  uVal1 = MenuWindow_GetLoadEvent(ControlsMenu_Load);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),uVal1);
-  uVal1 = MenuWindow_GetSaveEvent(ControlsMenu_Save);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),uVal1);
+  type = MenuWindow_GetType(0,0);
+  type = TaskType_New(string_ControlsMenu_0053b8c0,0x364,type);
+  globalData_0053b874 = (uint16_t)type;
+  TaskType_SetHandler2(type,1,ControlsMenu_Run);
+  type = Screen_GetDrawEvent(ControlsMenu_Draw);
+  TaskType_SetHandler2(globalData_0053b874,type);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),2,ControlsMenu_Delete);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),0,ControlsMenu_Process);
+  type = Param_GetTableEvent(ControlsMenu_GetParams);
+  TaskType_SetHandler(globalData_0053b874,type);
+  type = Param_GetChangedEvent(ControlsMenu_Changed);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),type);
+  type = Level_GetActivateEvent(ControlsMenu_Activate);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),type);
+  type = Level_GetDeactivateEvent(ControlsMenu_Deactivate);
+  TaskType_SetHandler2(globalData_0053b874,type);
+  type = MenuWindow_GetLoadEvent(ControlsMenu_Load);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),type);
+  type = MenuWindow_GetSaveEvent(ControlsMenu_Save);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),type);
   Script_RegisterFunction(string_ControlsMenu_ConvertFloatFromOff_0053b89c,ControlsMenu_ConvertFloatFromOffset
                      ,0,1);
   Script_RegisterFunction(string_ControlsMenu_ConvertOffsetFromFl_0053b878,ControlsMenu_ConvertOffsetFromFloat
                      ,0,1);
-  return;
+  return 0;
 }

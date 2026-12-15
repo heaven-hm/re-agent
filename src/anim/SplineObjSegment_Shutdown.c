@@ -21,5 +21,5 @@ uint32_t SplineObjSegment_Shutdown(void)
 
   Task_ClearGlobalFlags(0x10000000);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))));
-  return;
+  return 0;
 }

@@ -17,25 +17,25 @@
 
 uint32_t Param_Init(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
   _globalData_00a758c8 = 0;
   _globalData_00a758cc = 0;
   _globalData_00a758d0 = 0;
-  uPtr2 = &globalData_00a758e0;
-  for (iVal1 = 0x4c0; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_00a758e0;
+  for (intValue1 = 0x4c0; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
   _globalData_00a758d4 = 0;
-  globalData_0054e0e4 = QTask_UnableToAllocateEven(0);
-  globalData_0054e0e5 = QTask_UnableToAllocateEven(0);
+  globalData_0054e0e4 = TaskEvent_Alloc(0);
+  globalData_0054e0e5 = TaskEvent_Alloc(0);
   globalData_0054e0eb = ParamEvent_Alloc();
   globalData_0054e0ea = ParamEvent_Alloc();
   globalData_0054e0e7 = ParamEvent_Alloc();
   globalData_0054e0e8 = ParamEvent_Alloc();
   globalData_0054e0e9 = ParamEvent_Alloc();
   globalData_0054e0e6 = ParamEvent_Alloc();
-  return;
+  return 0;
 }

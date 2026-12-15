@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_RunEnter
  * Module    : human
- * Signature : uint32_t SoldierRPG_RunEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t SoldierRPG_RunEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_RunEnter(int32_t arg1, int32_t arg2)
+uint32_t SoldierRPG_RunEnter(int32_t stateMachine, int32_t human)
 {
-  int32_t iVal1;
-  long double fVal2;
-  long double fVal3;
+  int32_t intValue1;
+  long double phase;
+  long double length;
 
-  iVal1 = arg2 + 0x68;
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  *(uint8_t *)(arg2 + 0x696) = 0;
-  fVal2 = (long double)Anim_GetPhase(iVal1,0);
-  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-  if (*(int32_t *)(arg1 + 0xc) == 1) {
-    fVal3 = (long double)Anim_GetLength(iVal1,0);
-    Anim_SetTime(iVal1,0,(float)(fVal3 * (long double)(float)fVal2));
+  intValue1 = human + 0x68;
+  *(uint8_t *)(human + 0x33d) = 0;
+  *(uint8_t *)(human + 0x696) = 0;
+  phase = (long double)Anim_GetPhase(intValue1,0);
+  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
+  if (*(int32_t *)(stateMachine + 0xc) == 1) {
+    length = (long double)Anim_GetLength(intValue1,0);
+    Anim_SetTime(intValue1,0,(float)(length * (long double)(float)phase));
   }
-  *(CodePointer **)(arg1 + 0x14) = SoldierRPG_RunUpdate;
-  return;
+  *(CodePointer **)(stateMachine + 0x14) = SoldierRPG_RunUpdate;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD225
  * Module    : unknown
- * Signature : BOOL Unresolved_004AD225(DWORD arg1, LPCSTR arg2, int32_t arg3, LPWORD arg4, UINT arg5, LCID arg6, int32_t arg7)
+ * Signature : BOOL Unresolved_004AD225(DWORD param1, LPCSTR param2, int32_t param3, LPWORD param4, UINT param5, LCID param6, int32_t param7)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,72 +15,72 @@
  */
 #include "unknown.h"
 
-BOOL Unresolved_004AD225(DWORD arg1, LPCSTR arg2, int32_t arg3, LPWORD arg4, UINT arg5, LCID arg6, int32_t arg7)
+BOOL Unresolved_004AD225(DWORD param1, LPCSTR param2, int32_t param3, LPWORD param4, UINT param5, LCID param6, int32_t param7)
 {
   WCHAR * pWVar1;
   BOOL BVar2;
-  int32_t iVal3;
+  int32_t intValue3;
   uint8_t uStack00000000;
   WCHAR aWStack_2a [5];
-  WORD local_20 [2];
-  uint8_t * local_1c;
-  void * local_14;
-  uint32_t stackU_10;
-  uint8_t * stackUPtr_c;
-  uint32_t local_8;
+  WORD localVar_20 [2];
+  uint8_t * localVar_1c;
+  void * localVar_14;
+  uint32_t stackUint_10;
+  uint8_t * stackUintPtr_c;
+  uint32_t localVar_8;
 
-  local_8 = 0xffffffff;
-  stackUPtr_c = &globalData_00534868;
-  stackU_10 = 0x4a67ec;
-  local_14 = ExceptionList;
-  local_1c = (uint8_t *)(aWStack_2a + -7);
-  ExceptionList = &local_14;
+  localVar_8 = 0xffffffff;
+  stackUintPtr_c = &globalData_00534868;
+  stackUint_10 = 0x4a67ec;
+  localVar_14 = ExceptionList;
+  localVar_1c = (uint8_t *)(aWStack_2a + -7);
+  ExceptionList = &localVar_14;
   pWVar1 = aWStack_2a + -7;
   if (globalData_00936248 == 0) {
-    iVal3 = 1;
-    ExceptionList = &local_14;
-    BVar2 = GetStringTypeW(1,L"",1,local_20);
+    intValue3 = 1;
+    ExceptionList = &localVar_14;
+    BVar2 = GetStringTypeW(1,L"",1,localVar_20);
     if (BVar2 == 0) {
-      BVar2 = GetStringTypeA(0,1,"",1,local_20);
+      BVar2 = GetStringTypeA(0,1,"",1,localVar_20);
       if (BVar2 == 0) {
-        ExceptionList = local_14;
+        ExceptionList = localVar_14;
         return 0;
       }
-      iVal3 = 2;
+      intValue3 = 2;
     }
-    globalData_00936248 = iVal3;
-    pWVar1 = (WCHAR *)local_1c;
+    globalData_00936248 = intValue3;
+    pWVar1 = (WCHAR *)localVar_1c;
   }
-  local_1c = (uint8_t *)pWVar1;
+  localVar_1c = (uint8_t *)pWVar1;
   if (globalData_00936248 == 2) {
-    if (arg6 == 0) {
-      arg6 = globalData_009361e4;
+    if (param6 == 0) {
+      param6 = globalData_009361e4;
     }
-    BVar2 = GetStringTypeA(arg6,arg1,arg2,arg3,arg4);
-    ExceptionList = local_14;
+    BVar2 = GetStringTypeA(param6,param1,param2,param3,param4);
+    ExceptionList = localVar_14;
     return BVar2;
   }
   if (globalData_00936248 == 1) {
-    if (arg5 == 0) {
-      arg5 = globalData_009361f4;
+    if (param5 == 0) {
+      param5 = globalData_009361f4;
     }
-    iVal3 = MultiByteToWideChar(arg5,(-(uint32_t)(arg7 != 0) & 8) + 1,arg2,arg3,(LPWSTR)0x0,
+    intValue3 = MultiByteToWideChar(param5,(-(uint32_t)(param7 != 0) & 8) + 1,param2,param3,(LPWSTR)0x0,
                                 0);
-    if (iVal3 != 0) {
-      local_8 = 0;
+    if (intValue3 != 0) {
+      localVar_8 = 0;
       Unresolved_004A54A0();
-      local_1c = (uint8_t *)(aWStack_2a + -7);
-      Unresolved_004ACD10(aWStack_2a + -7,0,iVal3 * 2);
-      local_8 = 0xffffffff;
+      localVar_1c = (uint8_t *)(aWStack_2a + -7);
+      Crt_MemorySet(aWStack_2a + -7,0,intValue3 * 2);
+      localVar_8 = 0xffffffff;
       if ((&uStack00000000 != (uint8_t *)0x38) &&
-         (iVal3 = MultiByteToWideChar(arg5,1,arg2,arg3,aWStack_2a + -7,iVal3), iVal3 != 0))
+         (intValue3 = MultiByteToWideChar(param5,1,param2,param3,aWStack_2a + -7,intValue3), intValue3 != 0))
       {
-        BVar2 = GetStringTypeW(arg1,aWStack_2a + -7,iVal3,arg4);
-        ExceptionList = local_14;
+        BVar2 = GetStringTypeW(param1,aWStack_2a + -7,intValue3,param4);
+        ExceptionList = localVar_14;
         return BVar2;
       }
     }
   }
-  ExceptionList = local_14;
+  ExceptionList = localVar_14;
   return 0;
 }

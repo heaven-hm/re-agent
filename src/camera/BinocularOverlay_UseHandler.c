@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_UseHandler
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_UseHandler(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t BinocularOverlay_UseHandler(int32_t object, int32_t message)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_UseHandler(int32_t arg1, int32_t arg2)
+uint32_t BinocularOverlay_UseHandler(int32_t object, int32_t message)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  float * fPtr3;
-  uint32_t * uPtr4;
-  float * fPtr5;
-  float * fPtr6;
-  uint32_t * uPtr7;
-  float stackF_50;
-  float stackF_4c;
-  float stackF_48;
-  float stackF_44;
-  float stackF_40;
-  float stackF_3c;
-  float stackF_38;
-  float stackF_34;
-  float stackF_30;
-  int32_t stackI_2c;
+  int32_t intValue1;
+  int32_t intValue2;
+  float * floatPtr3;
+  uint32_t * uintPtr4;
+  float * floatPtr5;
+  float * floatPtr6;
+  uint32_t * uintPtr7;
+  float stackFloat_50;
+  float stackFloat_4c;
+  float stackFloat_48;
+  float stackFloat_44;
+  float stackFloat_40;
+  float stackFloat_3c;
+  float stackFloat_38;
+  float stackFloat_34;
+  float stackFloat_30;
+  int32_t stackInt_2c;
   float afStack_28 [4];
-  float stackF_18;
-  float stackF_14;
-  float stackF_10;
-  float stackF_c;
-  float stackF_8;
-  int32_t stackI_4;
+  float stackFloat_18;
+  float stackFloat_14;
+  float stackFloat_10;
+  float stackFloat_c;
+  float stackFloat_8;
+  int32_t stackInt_4;
 
-  fPtr6 = (float *)(arg1 + 0x38);
-  iVal1 = *(int32_t *)(*(int32_t *)(arg2 + 0x2c) + 0x4ec);
-  fPtr3 = (float *)(iVal1 + 0xf8);
-  fPtr5 = fPtr6;
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *fPtr5 = *fPtr3;
-    fPtr3 = fPtr3 + 1;
-    fPtr5 = fPtr5 + 1;
+  floatPtr6 = (float *)(object + 0x38);
+  intValue1 = *(int32_t *)(*(int32_t *)(message + 0x2c) + 0x4ec);
+  floatPtr3 = (float *)(intValue1 + 0xf8);
+  floatPtr5 = floatPtr6;
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *floatPtr5 = *floatPtr3;
+    floatPtr3 = floatPtr3 + 1;
+    floatPtr5 = floatPtr5 + 1;
   }
-  Matrix_SetEuler(&stackF_50,0x4096cbe4,0,0);
+  Matrix_SetEuler(&stackFloat_50,0x4096cbe4,0,0);
   afStack_28[0] =
-       stackF_44 * *(float *)(arg1 + 0x3c) +
-       stackF_50 * *fPtr6 + stackF_38 * *(float *)(arg1 + 0x40);
+       stackFloat_44 * *(float *)(object + 0x3c) +
+       stackFloat_50 * *floatPtr6 + stackFloat_38 * *(float *)(object + 0x40);
   afStack_28[1] =
-       stackF_40 * *(float *)(arg1 + 0x3c) +
-       stackF_4c * *fPtr6 + stackF_34 * *(float *)(arg1 + 0x40);
+       stackFloat_40 * *(float *)(object + 0x3c) +
+       stackFloat_4c * *floatPtr6 + stackFloat_34 * *(float *)(object + 0x40);
   afStack_28[2] =
-       stackF_3c * *(float *)(arg1 + 0x3c) +
-       stackF_48 * *fPtr6 + stackF_30 * *(float *)(arg1 + 0x40);
+       stackFloat_3c * *(float *)(object + 0x3c) +
+       stackFloat_48 * *floatPtr6 + stackFloat_30 * *(float *)(object + 0x40);
   afStack_28[3] =
-       stackF_44 * *(float *)(arg1 + 0x48) +
-       stackF_50 * *(float *)(arg1 + 0x44) + stackF_38 * *(float *)(arg1 + 0x4c);
-  stackF_18 = stackF_40 * *(float *)(arg1 + 0x48) +
-              stackF_4c * *(float *)(arg1 + 0x44) + stackF_34 * *(float *)(arg1 + 0x4c);
-  stackF_14 = stackF_3c * *(float *)(arg1 + 0x48) +
-              stackF_48 * *(float *)(arg1 + 0x44) + stackF_30 * *(float *)(arg1 + 0x4c);
-  stackI_4 = *(int32_t *)(arg1 + 0x5c) + 1 + stackI_2c;
-  stackF_10 = stackF_44 * *(float *)(arg1 + 0x54) +
-              stackF_50 * *(float *)(arg1 + 0x50) + stackF_38 * *(float *)(arg1 + 0x58);
-  stackF_c = stackF_40 * *(float *)(arg1 + 0x54) +
-             stackF_4c * *(float *)(arg1 + 0x50) + stackF_34 * *(float *)(arg1 + 0x58);
-  stackF_8 = stackF_3c * *(float *)(arg1 + 0x54) +
-             stackF_48 * *(float *)(arg1 + 0x50) + stackF_30 * *(float *)(arg1 + 0x58);
-  fPtr3 = afStack_28;
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *fPtr6 = *fPtr3;
-    fPtr3 = fPtr3 + 1;
-    fPtr6 = fPtr6 + 1;
+       stackFloat_44 * *(float *)(object + 0x48) +
+       stackFloat_50 * *(float *)(object + 0x44) + stackFloat_38 * *(float *)(object + 0x4c);
+  stackFloat_18 = stackFloat_40 * *(float *)(object + 0x48) +
+              stackFloat_4c * *(float *)(object + 0x44) + stackFloat_34 * *(float *)(object + 0x4c);
+  stackFloat_14 = stackFloat_3c * *(float *)(object + 0x48) +
+              stackFloat_48 * *(float *)(object + 0x44) + stackFloat_30 * *(float *)(object + 0x4c);
+  stackInt_4 = *(int32_t *)(object + 0x5c) + 1 + stackInt_2c;
+  stackFloat_10 = stackFloat_44 * *(float *)(object + 0x54) +
+              stackFloat_50 * *(float *)(object + 0x50) + stackFloat_38 * *(float *)(object + 0x58);
+  stackFloat_c = stackFloat_40 * *(float *)(object + 0x54) +
+             stackFloat_4c * *(float *)(object + 0x50) + stackFloat_34 * *(float *)(object + 0x58);
+  stackFloat_8 = stackFloat_3c * *(float *)(object + 0x54) +
+             stackFloat_48 * *(float *)(object + 0x50) + stackFloat_30 * *(float *)(object + 0x58);
+  floatPtr3 = afStack_28;
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *floatPtr6 = *floatPtr3;
+    floatPtr3 = floatPtr3 + 1;
+    floatPtr6 = floatPtr6 + 1;
   }
-  uPtr4 = (uint32_t *)(iVal1 + 0xe0);
-  uPtr7 = (uint32_t *)(arg1 + 0x60);
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr7 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr7 = uPtr7 + 1;
+  uintPtr4 = (uint32_t *)(intValue1 + 0xe0);
+  uintPtr7 = (uint32_t *)(object + 0x60);
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr7 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr7 = uintPtr7 + 1;
   }
-  *(uint32_t *)(arg1 + 0x78) = *(uint32_t *)(uintptr_t)(int64_t)((iVal1 + 0x1e4));
-  return;
+  *(uint32_t *)(object + 0x78) = *(uint32_t *)(uintptr_t)(int64_t)((intValue1 + 0x1e4));
+  return 0;
 }

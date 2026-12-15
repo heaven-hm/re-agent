@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_FindDeviceCB
  * Module    : d3d
- * Signature : bool Direct3D_FindDeviceCB(uint32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t *arg4)
+ * Signature : bool Direct3D_FindDeviceCB(uint32_t desc, uint32_t name, uint32_t * dev, uint32_t * out)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "d3d.h"
 
-bool Direct3D_FindDeviceCB(uint32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t *arg4)
+bool Direct3D_FindDeviceCB(uint32_t desc, uint32_t name, uint32_t * dev, uint32_t * out)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
   int32_t * ptrVal3;
-  uint32_t * uPtr4;
-  bool bVal5;
+  uint32_t * uintPtr4;
+  bool byteValue5;
 
-  iVal1 = 4;
-  bVal5 = true;
-  ptrVal2 = arg3 + 0x31;
+  intValue1 = 4;
+  byteValue5 = true;
+  ptrVal2 = dev + 0x31;
   ptrVal3 = &globalData_00534a00;
   do {
-    if (iVal1 == 0) break;
-    iVal1 = iVal1 + -1;
-    bVal5 = *ptrVal2 == *ptrVal3;
+    if (intValue1 == 0) break;
+    intValue1 = intValue1 + -1;
+    byteValue5 = *ptrVal2 == *ptrVal3;
     ptrVal2 = ptrVal2 + 1;
     ptrVal3 = ptrVal3 + 1;
-  } while (bVal5);
-  if (bVal5) {
+  } while (byteValue5);
+  if (byteValue5) {
     globalData_00bcacf4 = 1;
   }
-  iVal1 = 4;
-  bVal5 = true;
-  ptrVal2 = arg3 + 0x31;
+  intValue1 = 4;
+  byteValue5 = true;
+  ptrVal2 = dev + 0x31;
   ptrVal3 = &globalData_005349e0;
   do {
-    if (iVal1 == 0) break;
-    iVal1 = iVal1 + -1;
-    bVal5 = *ptrVal2 == *ptrVal3;
+    if (intValue1 == 0) break;
+    intValue1 = intValue1 + -1;
+    byteValue5 = *ptrVal2 == *ptrVal3;
     ptrVal2 = ptrVal2 + 1;
     ptrVal3 = ptrVal3 + 1;
-  } while (bVal5);
-  if (bVal5) {
+  } while (byteValue5);
+  if (byteValue5) {
     globalData_00bcad74 = 1;
     globalData_00bcacf4 = 1;
   }
   else if (globalData_00bcacf4 == 0) {
     return true;
   }
-  uPtr4 = arg4;
-  for (iVal1 = 0x3b; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr4 = *arg3;
-    arg3 = arg3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr4 = out;
+  for (intValue1 = 0x3b; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr4 = *dev;
+    dev = dev + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  _globalData_005ca108 = (uint32_t)arg4[0x11] >> 8 & 1;
+  _globalData_005ca108 = (uint32_t)out[0x11] >> 8 & 1;
   return globalData_00bcad74 == 0;
 }

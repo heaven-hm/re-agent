@@ -3,7 +3,7 @@
  *
  * Name      : Gun_New
  * Module    : weapon
- * Signature : int32_t Gun_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+ * Signature : int32_t Gun_New(uint32_t parent, uint32_t count, uint32_t itemId, uint32_t rounds, uint32_t unkF1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "weapon.h"
 
-int32_t Gun_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+int32_t Gun_New(uint32_t parent, uint32_t count, uint32_t itemId, uint32_t rounds, uint32_t unkF1)
 {
-  uint16_t uVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  uint16_t uintValue1;
+  int32_t find;
+  uint32_t changedEvent;
 
   Mem_PushMode(1);
-  iVal2 = WeaponType_Find(arg3);
-  if (iVal2 == 0) {
-    Warning_Show(string_EUnknown_weapon_type_d_005407e7 + 1,arg3);
-    uVal1 = globalData_005be3c6;
+  find = WeaponType_Find(itemId);
+  if (find == 0) {
+    Warning_Show(string_EUnknown_weapon_type_d_005407e7 + 1,itemId);
+    uintValue1 = globalData_005be3c6;
   }
   else {
-    uVal1 = *(uint16_t *)(iVal2 + 0x6d8);
+    uintValue1 = *(uint16_t *)(find + 0x6d8);
   }
-  iVal2 = Task_New(arg1,uVal1,0);
-  *(uint8_t *)(iVal2 + 0xf1) = arg5;
-  *(uint16_t *)(iVal2 + 0x124) = arg2;
-  Game_DataSymbolLoad(iVal2 + 0x104,&globalData_0053fde4,arg3);
-  uVal3 = Param_GetChangedEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] !=
+  find = Task_New(parent,uintValue1,0);
+  *(uint8_t *)(find + 0xf1) = unkF1;
+  *(uint16_t *)(find + 0x124) = count;
+  Game_DataSymbolLoad(find + 0x104,&globalData_0053fde4,itemId);
+  changedEvent = Param_GetChangedEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])(iVal2,0);
+    (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)])(find,0);
   }
-  *(uint32_t *)(iVal2 + 0x144) = arg4;
+  *(uint32_t *)(find + 0x144) = rounds;
   Mem_PopMode();
-  return iVal2;
+  return find;
 }

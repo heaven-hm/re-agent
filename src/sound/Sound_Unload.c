@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Unload
  * Module    : sound
- * Signature : uint32_t Sound_Unload(uint32_t arg1)
+ * Signature : uint32_t Sound_Unload(uint32_t name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "sound.h"
 
-uint32_t Sound_Unload(uint32_t arg1)
+uint32_t Sound_Unload(uint32_t name)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint8_t local_20 [32];
+  uint32_t hBucket;
+  uint32_t hName;
+  int32_t find;
+  uint8_t localVar_20 [32];
 
-  Display_SoundInvalidFilename(local_20,arg1);
-  uVal2 = Sound_HashBucket(local_20);
-  uVal3 = Sound_HashName(local_20);
-  iVal4 = SoundList_Find(&globalData_005ca1b8,uVal2,uVal3);
-  if (iVal4 != 0) {
-    SoundList_Remove(&globalData_005ca1b8,iVal4);
-    ptrVal1 = *(int32_t **)(iVal4 + 0x24);
+  Sound_GetName(localVar_20,name);
+  hBucket = Sound_HashBucket(localVar_20);
+  hName = Sound_HashName(localVar_20);
+  find = SoundList_Find(&globalData_005ca1b8,hBucket,hName);
+  if (find != 0) {
+    SoundList_Remove(&globalData_005ca1b8,find);
+    ptrVal1 = *(int32_t **)(find + 0x24);
     if (ptrVal1 != (int32_t *)0x0) {
       (**(CodePointer **)(*ptrVal1 + 8))(ptrVal1);
     }
-    if (*(int32_t *)(iVal4 + 0x28) != 0) {
-      Mem_Free(*(int32_t *)(iVal4 + 0x28));
-      *(uint32_t *)(iVal4 + 0x28) = 0;
+    if (*(int32_t *)(find + 0x28) != 0) {
+      Mem_Free(*(int32_t *)(find + 0x28));
+      *(uint32_t *)(find + 0x28) = 0;
     }
-    Mem_Free(iVal4);
-    iVal4 = Resource_Find(arg1);
-    if (iVal4 != 0) {
-      Resource_Unload(arg1);
+    Mem_Free(find);
+    find = Resource_Find(name);
+    if (find != 0) {
+      Resource_Unload(name);
     }
   }
-  return;
+  return 0;
 }

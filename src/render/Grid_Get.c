@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Get
  * Module    : render
- * Signature : uint8_t Grid_Get(int32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint8_t Grid_Get(int32_t group, int32_t coordX, int32_t coordY)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint8_t Grid_Get(int32_t arg1, int32_t arg2, int32_t arg3)
+uint8_t Grid_Get(int32_t group, int32_t coordX, int32_t coordY)
 {
-  return *(uint8_t *)(*(int16_t *)(arg1 + 4) * arg3 + arg1 + 0x10 + arg2);
+  return *(uint8_t *)(*(int16_t *)(group + 4) * coordY + group + 0x10 + coordX);
 }

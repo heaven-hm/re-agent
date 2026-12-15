@@ -22,5 +22,5 @@ uint32_t Mine_Close(void)
   QTaskList_Free(globalData_005be39c);
   QTaskList_Free(globalData_005be3a8);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))));
-  return;
+  return 0;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : InputPort_InputHandler
  * Module    : inputport
- * Signature : uint32_t InputPort_InputHandler(int32_t arg1)
+ * Signature : uint32_t InputPort_InputHandler(int32_t out)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 4/6
- * Naming    : reference-placeholder-resolution (address-only)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,192 +15,192 @@
  */
 #include "inputport.h"
 
-uint32_t InputPort_InputHandler(int32_t arg1)
+uint32_t InputPort_InputHandler(int32_t out)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  float stackF_10;
-  float stackF_c;
-  float stackF_8;
-  float stackF_4;
+  float floatValue1;
+  uint32_t uintValue2;
+  int32_t entryOffset;
+  uint32_t * uintPtr4;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  float stackFloat_10;
+  float stackFloat_c;
+  float stackFloat_8;
+  float stackFloat_4;
 
-  iVal3 = globalData_00a5ef9c * 0xb0;
-  uVal5 = 0;
-  iVal6 = *(int32_t *)(&globalData_00bc20a4 + iVal3);
-  uPtr4 = *(uint32_t **)(&globalData_00bc20a8 + iVal3);
-  stackF_c = 0.0;
-  stackF_4 = 0.0;
-  stackF_8 = 0.0;
-  if (0 < iVal6) {
+  entryOffset = globalData_00a5ef9c * 0xb0;
+  uintValue5 = 0;
+  intValue6 = *(int32_t *)(&globalData_00bc20a4 + entryOffset);
+  uintPtr4 = *(uint32_t **)(&globalData_00bc20a8 + entryOffset);
+  stackFloat_c = 0.0;
+  stackFloat_4 = 0.0;
+  stackFloat_8 = 0.0;
+  if (0 < intValue6) {
     do {
-      uVal2 = uPtr4[1];
-      if (uVal2 == 1) {
-        if ((*(uint8_t *)((int32_t)&globalData_00c28c62 + uPtr4[2]) & 0x80) != 0) goto label_004ed081;
+      uintValue2 = uintPtr4[1];
+      if (uintValue2 == 1) {
+        if ((*(uint8_t *)((int32_t)&globalData_00c28c62 + uintPtr4[2]) & 0x80) != 0) goto label_004ed081;
       }
       else {
-        if (uVal2 == 2) {
-          uVal2 = uPtr4[2] & (&globalData_00bcaa20)[globalData_00a5ef9c * 10];
+        if (uintValue2 == 2) {
+          uintValue2 = uintPtr4[2] & (&globalData_00bcaa20)[globalData_00a5ef9c * 10];
         }
         else {
-          if (uVal2 != 3) goto label_004ed083;
-          uVal2 = uPtr4[2] & globalData_00c28f8c;
+          if (uintValue2 != 3) goto label_004ed083;
+          uintValue2 = uintPtr4[2] & globalData_00c28f8c;
         }
-        if (uVal2 != 0) {
+        if (uintValue2 != 0) {
 label_004ed081:
-          uVal5 = uVal5 | *uPtr4;
+          uintValue5 = uintValue5 | *uintPtr4;
         }
       }
 label_004ed083:
-      uPtr4 = uPtr4 + 3;
-      iVal6 = iVal6 + -1;
-    } while (iVal6 != 0);
+      uintPtr4 = uintPtr4 + 3;
+      intValue6 = intValue6 + -1;
+    } while (intValue6 != 0);
   }
-  if (*(int32_t *)(&globalData_00bc20ac + iVal3) == 2) {
-    stackF_c = (float)(&globalData_00bcaa0c)[globalData_00a5ef9c * 10];
-    stackF_4 = (float)(&globalData_00bcaa18)[globalData_00a5ef9c * 10];
-    stackF_8 = (float)(&globalData_00bcaa1c)[globalData_00a5ef9c * 10];
-    stackF_10 = (float)(&globalData_00bcaa08)[globalData_00a5ef9c * 10];
+  if (*(int32_t *)(&globalData_00bc20ac + entryOffset) == 2) {
+    stackFloat_c = (float)(&globalData_00bcaa0c)[globalData_00a5ef9c * 10];
+    stackFloat_4 = (float)(&globalData_00bcaa18)[globalData_00a5ef9c * 10];
+    stackFloat_8 = (float)(&globalData_00bcaa1c)[globalData_00a5ef9c * 10];
+    stackFloat_10 = (float)(&globalData_00bcaa08)[globalData_00a5ef9c * 10];
   }
   else {
-    stackF_10 = 0.0;
-    if (*(int32_t *)(&globalData_00bc20ac + iVal3) == 3) {
-      stackF_c = globalData_00c28f88;
-      stackF_10 = _globalData_00c28f84;
+    stackFloat_10 = 0.0;
+    if (*(int32_t *)(&globalData_00bc20ac + entryOffset) == 3) {
+      stackFloat_c = globalData_00c28f88;
+      stackFloat_10 = _globalData_00c28f84;
     }
   }
-  if ((uVal5 & 0x10) == 0) {
-    if ((uVal5 & 0x20) == 0) {
-      if (0.0 <= *(float *)(&globalData_00bc20b0 + iVal3)) {
-        if ((0.0 < *(float *)(&globalData_00bc20b0 + iVal3)) &&
-           (fVal1 = *(float *)(&globalData_00bc20b0 + iVal3),
-           *(float *)(&globalData_00bc20b0 + iVal3) = fVal1 - *(float *)(&globalData_00bc20e0 + iVal3),
-           fVal1 - *(float *)(&globalData_00bc20e0 + iVal3) < 0.0)) goto label_004ed26f;
+  if ((uintValue5 & 0x10) == 0) {
+    if ((uintValue5 & 0x20) == 0) {
+      if (0.0 <= *(float *)(&globalData_00bc20b0 + entryOffset)) {
+        if ((0.0 < *(float *)(&globalData_00bc20b0 + entryOffset)) &&
+           (floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset),
+           *(float *)(&globalData_00bc20b0 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20e0 + entryOffset),
+           floatValue1 - *(float *)(&globalData_00bc20e0 + entryOffset) < 0.0)) goto label_004ed26f;
       }
       else {
-        fVal1 = *(float *)(&globalData_00bc20b0 + iVal3);
-        *(float *)(&globalData_00bc20b0 + iVal3) = *(float *)(&globalData_00bc20e0 + iVal3) + fVal1;
-        if (0.0 < *(float *)(&globalData_00bc20e0 + iVal3) + fVal1) {
+        floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset);
+        *(float *)(&globalData_00bc20b0 + entryOffset) = *(float *)(&globalData_00bc20e0 + entryOffset) + floatValue1;
+        if (0.0 < *(float *)(&globalData_00bc20e0 + entryOffset) + floatValue1) {
 label_004ed26f:
-          *(uint32_t *)(&globalData_00bc20b0 + iVal3) = 0;
+          *(uint32_t *)(&globalData_00bc20b0 + entryOffset) = 0;
         }
       }
     }
-    else if (*(float *)(&globalData_00bc20c0 + iVal3) <= *(float *)(&globalData_00bc20b0 + iVal3)) {
-      if ((*(float *)(&globalData_00bc20c0 + iVal3) < *(float *)(&globalData_00bc20b0 + iVal3)) &&
-         (fVal1 = *(float *)(&globalData_00bc20b0 + iVal3),
-         *(float *)(&globalData_00bc20b0 + iVal3) = fVal1 - *(float *)(&globalData_00bc20d0 + iVal3),
-         fVal1 - *(float *)(&globalData_00bc20d0 + iVal3) < *(float *)(&globalData_00bc20c0 + iVal3))) {
-        *(uint32_t *)(&globalData_00bc20b0 + iVal3) = *(uint32_t *)(&globalData_00bc20c0 + iVal3);
+    else if (*(float *)(&globalData_00bc20c0 + entryOffset) <= *(float *)(&globalData_00bc20b0 + entryOffset)) {
+      if ((*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20b0 + entryOffset)) &&
+         (floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset),
+         *(float *)(&globalData_00bc20b0 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20d0 + entryOffset),
+         floatValue1 - *(float *)(&globalData_00bc20d0 + entryOffset) < *(float *)(&globalData_00bc20c0 + entryOffset))) {
+        *(uint32_t *)(&globalData_00bc20b0 + entryOffset) = *(uint32_t *)(&globalData_00bc20c0 + entryOffset);
       }
     }
     else {
-      fVal1 = *(float *)(&globalData_00bc20b0 + iVal3);
-      *(float *)(&globalData_00bc20b0 + iVal3) = *(float *)(&globalData_00bc20d0 + iVal3) + fVal1;
-      if (*(float *)(&globalData_00bc20c0 + iVal3) < *(float *)(&globalData_00bc20d0 + iVal3) + fVal1) {
-        *(uint32_t *)(&globalData_00bc20b0 + iVal3) = *(uint32_t *)(&globalData_00bc20c0 + iVal3);
+      floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset);
+      *(float *)(&globalData_00bc20b0 + entryOffset) = *(float *)(&globalData_00bc20d0 + entryOffset) + floatValue1;
+      if (*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d0 + entryOffset) + floatValue1) {
+        *(uint32_t *)(&globalData_00bc20b0 + entryOffset) = *(uint32_t *)(&globalData_00bc20c0 + entryOffset);
       }
     }
   }
-  else if (-*(float *)(&globalData_00bc20c0 + iVal3) <= *(float *)(&globalData_00bc20b0 + iVal3)) {
-    if (-*(float *)(&globalData_00bc20c0 + iVal3) < *(float *)(&globalData_00bc20b0 + iVal3)) {
-      fVal1 = *(float *)(&globalData_00bc20b0 + iVal3);
-      *(float *)(&globalData_00bc20b0 + iVal3) = fVal1 - *(float *)(&globalData_00bc20d0 + iVal3);
-      if (fVal1 - *(float *)(&globalData_00bc20d0 + iVal3) < -*(float *)(&globalData_00bc20c0 + iVal3)) {
-        *(float *)(&globalData_00bc20b0 + iVal3) = -*(float *)(&globalData_00bc20c0 + iVal3);
+  else if (-*(float *)(&globalData_00bc20c0 + entryOffset) <= *(float *)(&globalData_00bc20b0 + entryOffset)) {
+    if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20b0 + entryOffset)) {
+      floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset);
+      *(float *)(&globalData_00bc20b0 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20d0 + entryOffset);
+      if (floatValue1 - *(float *)(&globalData_00bc20d0 + entryOffset) < -*(float *)(&globalData_00bc20c0 + entryOffset)) {
+        *(float *)(&globalData_00bc20b0 + entryOffset) = -*(float *)(&globalData_00bc20c0 + entryOffset);
       }
     }
   }
   else {
-    fVal1 = *(float *)(&globalData_00bc20b0 + iVal3);
-    *(float *)(&globalData_00bc20b0 + iVal3) = *(float *)(&globalData_00bc20d0 + iVal3) + fVal1;
-    if (-*(float *)(&globalData_00bc20c0 + iVal3) < *(float *)(&globalData_00bc20d0 + iVal3) + fVal1) {
-      *(float *)(&globalData_00bc20b0 + iVal3) = -*(float *)(&globalData_00bc20c0 + iVal3);
+    floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset);
+    *(float *)(&globalData_00bc20b0 + entryOffset) = *(float *)(&globalData_00bc20d0 + entryOffset) + floatValue1;
+    if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d0 + entryOffset) + floatValue1) {
+      *(float *)(&globalData_00bc20b0 + entryOffset) = -*(float *)(&globalData_00bc20c0 + entryOffset);
     }
   }
-  if ((uVal5 & 0x40) == 0) {
-    if ((uVal5 & 0x80) == 0) {
-      if (0.0 <= *(float *)(&globalData_00bc20b4 + iVal3)) {
-        if ((*(float *)(&globalData_00bc20b4 + iVal3) <= 0.0) ||
-           (fVal1 = *(float *)(&globalData_00bc20b4 + iVal3),
-           *(float *)(&globalData_00bc20b4 + iVal3) = fVal1 - *(float *)(&globalData_00bc20e4 + iVal3),
-           0.0 <= fVal1 - *(float *)(&globalData_00bc20e4 + iVal3))) goto label_004ed420;
+  if ((uintValue5 & 0x40) == 0) {
+    if ((uintValue5 & 0x80) == 0) {
+      if (0.0 <= *(float *)(&globalData_00bc20b4 + entryOffset)) {
+        if ((*(float *)(&globalData_00bc20b4 + entryOffset) <= 0.0) ||
+           (floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset),
+           *(float *)(&globalData_00bc20b4 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20e4 + entryOffset),
+           0.0 <= floatValue1 - *(float *)(&globalData_00bc20e4 + entryOffset))) goto label_004ed420;
       }
       else {
-        fVal1 = *(float *)(&globalData_00bc20b4 + iVal3);
-        *(float *)(&globalData_00bc20b4 + iVal3) = *(float *)(&globalData_00bc20e4 + iVal3) + fVal1;
-        if (*(float *)(&globalData_00bc20e4 + iVal3) + fVal1 <= 0.0) goto label_004ed420;
+        floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset);
+        *(float *)(&globalData_00bc20b4 + entryOffset) = *(float *)(&globalData_00bc20e4 + entryOffset) + floatValue1;
+        if (*(float *)(&globalData_00bc20e4 + entryOffset) + floatValue1 <= 0.0) goto label_004ed420;
       }
-      *(uint32_t *)(&globalData_00bc20b4 + iVal3) = 0;
+      *(uint32_t *)(&globalData_00bc20b4 + entryOffset) = 0;
     }
-    else if (*(float *)(&globalData_00bc20c0 + iVal3) <= *(float *)(&globalData_00bc20b4 + iVal3)) {
-      if ((*(float *)(&globalData_00bc20c0 + iVal3) < *(float *)(&globalData_00bc20b4 + iVal3)) &&
-         (fVal1 = *(float *)(&globalData_00bc20b4 + iVal3),
-         *(float *)(&globalData_00bc20b4 + iVal3) = fVal1 - *(float *)(&globalData_00bc20d4 + iVal3),
-         fVal1 - *(float *)(&globalData_00bc20d4 + iVal3) < *(float *)(&globalData_00bc20c0 + iVal3))) {
-        *(uint32_t *)(&globalData_00bc20b4 + iVal3) = *(uint32_t *)(&globalData_00bc20c0 + iVal3);
+    else if (*(float *)(&globalData_00bc20c0 + entryOffset) <= *(float *)(&globalData_00bc20b4 + entryOffset)) {
+      if ((*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20b4 + entryOffset)) &&
+         (floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset),
+         *(float *)(&globalData_00bc20b4 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20d4 + entryOffset),
+         floatValue1 - *(float *)(&globalData_00bc20d4 + entryOffset) < *(float *)(&globalData_00bc20c0 + entryOffset))) {
+        *(uint32_t *)(&globalData_00bc20b4 + entryOffset) = *(uint32_t *)(&globalData_00bc20c0 + entryOffset);
       }
     }
     else {
-      fVal1 = *(float *)(&globalData_00bc20b4 + iVal3);
-      *(float *)(&globalData_00bc20b4 + iVal3) = *(float *)(&globalData_00bc20d4 + iVal3) + fVal1;
-      if (*(float *)(&globalData_00bc20c0 + iVal3) < *(float *)(&globalData_00bc20d4 + iVal3) + fVal1) {
-        *(uint32_t *)(&globalData_00bc20b4 + iVal3) = *(uint32_t *)(&globalData_00bc20c0 + iVal3);
+      floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset);
+      *(float *)(&globalData_00bc20b4 + entryOffset) = *(float *)(&globalData_00bc20d4 + entryOffset) + floatValue1;
+      if (*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d4 + entryOffset) + floatValue1) {
+        *(uint32_t *)(&globalData_00bc20b4 + entryOffset) = *(uint32_t *)(&globalData_00bc20c0 + entryOffset);
       }
     }
   }
-  else if (-*(float *)(&globalData_00bc20c0 + iVal3) <= *(float *)(&globalData_00bc20b4 + iVal3)) {
-    if (-*(float *)(&globalData_00bc20c0 + iVal3) < *(float *)(&globalData_00bc20b4 + iVal3)) {
-      fVal1 = *(float *)(&globalData_00bc20b4 + iVal3);
-      *(float *)(&globalData_00bc20b4 + iVal3) = fVal1 - *(float *)(&globalData_00bc20d4 + iVal3);
-      if (fVal1 - *(float *)(&globalData_00bc20d4 + iVal3) < -*(float *)(&globalData_00bc20c0 + iVal3)) {
-        *(float *)(&globalData_00bc20b4 + iVal3) = -*(float *)(&globalData_00bc20c0 + iVal3);
+  else if (-*(float *)(&globalData_00bc20c0 + entryOffset) <= *(float *)(&globalData_00bc20b4 + entryOffset)) {
+    if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20b4 + entryOffset)) {
+      floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset);
+      *(float *)(&globalData_00bc20b4 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20d4 + entryOffset);
+      if (floatValue1 - *(float *)(&globalData_00bc20d4 + entryOffset) < -*(float *)(&globalData_00bc20c0 + entryOffset)) {
+        *(float *)(&globalData_00bc20b4 + entryOffset) = -*(float *)(&globalData_00bc20c0 + entryOffset);
       }
     }
   }
   else {
-    fVal1 = *(float *)(&globalData_00bc20b4 + iVal3);
-    *(float *)(&globalData_00bc20b4 + iVal3) = *(float *)(&globalData_00bc20d4 + iVal3) + fVal1;
-    if (-*(float *)(&globalData_00bc20c0 + iVal3) < *(float *)(&globalData_00bc20d4 + iVal3) + fVal1) {
-      *(float *)(&globalData_00bc20b4 + iVal3) = -*(float *)(&globalData_00bc20c0 + iVal3);
+    floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset);
+    *(float *)(&globalData_00bc20b4 + entryOffset) = *(float *)(&globalData_00bc20d4 + entryOffset) + floatValue1;
+    if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d4 + entryOffset) + floatValue1) {
+      *(float *)(&globalData_00bc20b4 + entryOffset) = -*(float *)(&globalData_00bc20c0 + entryOffset);
     }
   }
 label_004ed420:
-  stackF_10 = stackF_10 + *(float *)(&globalData_00bc20b0 + iVal3);
-  stackF_c = stackF_c + *(float *)(&globalData_00bc20b4 + iVal3);
-  if (-1.0 <= stackF_10) {
-    if (1.0 < stackF_10) {
-      stackF_10 = 1.0;
+  stackFloat_10 = stackFloat_10 + *(float *)(&globalData_00bc20b0 + entryOffset);
+  stackFloat_c = stackFloat_c + *(float *)(&globalData_00bc20b4 + entryOffset);
+  if (-1.0 <= stackFloat_10) {
+    if (1.0 < stackFloat_10) {
+      stackFloat_10 = 1.0;
     }
   }
   else {
-    stackF_10 = -1.0;
+    stackFloat_10 = -1.0;
   }
-  if (-1.0 <= stackF_c) {
-    if (1.0 < stackF_c) {
-      stackF_c = 1.0;
+  if (-1.0 <= stackFloat_c) {
+    if (1.0 < stackFloat_c) {
+      stackFloat_c = 1.0;
     }
   }
   else {
-    stackF_c = -1.0;
+    stackFloat_c = -1.0;
   }
-  stackF_4 = stackF_4 + *(float *)(&globalData_00bc20b8 + iVal3);
-  fVal1 = *(float *)(&globalData_00bc20bc + iVal3);
-  if (0.0 <= stackF_4) {
-    if (1.0 < stackF_4) {
-      stackF_4 = 1.0;
+  stackFloat_4 = stackFloat_4 + *(float *)(&globalData_00bc20b8 + entryOffset);
+  floatValue1 = *(float *)(&globalData_00bc20bc + entryOffset);
+  if (0.0 <= stackFloat_4) {
+    if (1.0 < stackFloat_4) {
+      stackFloat_4 = 1.0;
     }
   }
   else {
-    stackF_4 = 0.0;
+    stackFloat_4 = 0.0;
   }
-  *(float *)(arg1 + 4) = stackF_10;
-  *(uint32_t *)(arg1 + 0x1c) = uVal5;
-  *(float *)(arg1 + 0xc) = stackF_4;
-  *(float *)(arg1 + 8) = stackF_c;
-  *(float *)(arg1 + 0x10) = stackF_8 + fVal1;
-  return;
+  *(float *)(out + 4) = stackFloat_10;
+  *(uint32_t *)(out + 0x1c) = uintValue5;
+  *(float *)(out + 0xc) = stackFloat_4;
+  *(float *)(out + 8) = stackFloat_c;
+  *(float *)(out + 0x10) = stackFloat_8 + floatValue1;
+  return 0;
 }

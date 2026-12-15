@@ -3,7 +3,7 @@
  *
  * Name      : GOGameLang
  * Module    : misc
- * Signature : uint32_t GOGameLang(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t GOGameLang(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "misc.h"
 
-uint32_t GOGameLang(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t GOGameLang(uint32_t * out, uint32_t data, uint32_t args)
 {
   char * _Str1;
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint8_t ** uPtrPtr3;
+  int32_t intValue1;
+  uint32_t argInt;
+  uint8_t ** uintPtrPtr3;
   uint8_t ** _Str2;
-  uint8_t * stackPtrArr_18 [6];
+  uint8_t * stackPtrArray_18 [6];
 
   _Str2 = &globalPointer_005382c8;
   _Str1 = (char *)AppContext_GetCountry();
-  iVal1 = Unresolved_004A5980(_Str1,(char *)_Str2);
-  if (iVal1 == 0) {
+  intValue1 = Crt_StringCompareInsensitive(_Str1,(char *)_Str2);
+  if (intValue1 == 0) {
     *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = 5;
   }
   else {
-    uVal2 = Script_GetArgInt(arg3,0);
-    *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = uVal2;
+    argInt = Script_GetArgInt(args,0);
+    *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = argInt;
     if (*(int32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) == 5) {
       *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = 0;
     }
   }
-  stackPtrArr_18[0] = (uint8_t *)0x0;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x0;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr3 = stackPtrArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr3;
-    uPtrPtr3 = uPtrPtr3 + 1;
-    arg1 = arg1 + 1;
+  stackPtrArray_18[0] = (uint8_t *)0x0;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x0;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr3 = stackPtrArray_18;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *out = *uintPtrPtr3;
+    uintPtrPtr3 = uintPtrPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

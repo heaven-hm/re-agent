@@ -17,15 +17,15 @@
 
 uint32_t Offscreen_Open(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
   globalData_00bcaaa0 = 0;
   globalData_00bcaaa4 = 0;
-  uPtr2 = &globalData_00bcaac0;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_00bcaac0;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
   globalData_00bcaaa8 = 0;
   return 1;

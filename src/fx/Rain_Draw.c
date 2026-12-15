@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Draw
  * Module    : fx
- * Signature : uint32_t Rain_Draw(int32_t arg1)
+ * Signature : uint32_t Rain_Draw(int32_t result)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,72 +15,72 @@
  */
 #include "fx.h"
 
-uint32_t Rain_Draw(int32_t arg1)
+uint32_t Rain_Draw(int32_t result)
 {
-  float fVal1;
-  float fVal2;
-  uint32_t uVal3;
-  double dVal4;
+  float floatValue1;
+  float floatValue2;
+  uint32_t uintValue3;
+  double doubleValue4;
   int32_t * ptrVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  int32_t iVal8;
-  long double fVal9;
-  int32_t local_14;
-  int32_t local_10;
-  int32_t stackI_c;
+  int32_t intValue6;
+  int32_t intValue7;
+  int32_t intValue8;
+  long double floatValue9;
+  int32_t localVar_14;
+  int32_t localVar_10;
+  int32_t stackInt_c;
 
-  iVal7 = (*(int32_t *)(arg1 + 0x5644) + 0x8b + *(int32_t *)(arg1 + 0x5640) * 0x18) * 0x20 + arg1;
-  fVal9 = (long double)crt_floor((_globalData_00bcab18 - 36864.0) * 4.0690104166666664e-05 + 0.5);
-  dVal4 = (double)(fVal9 * (long double)24576.0);
-  Rain_FillVB(arg1);
-  stackI_c = (int32_t)((uint64_t)dVal4 >> 0x20);
-  local_10 = igi_subpiece64((const void *)&(dVal4), 0);
-  Rain_ClipCells(arg1,dVal4);
-  local_14 = 9;
+  intValue7 = (*(int32_t *)(result + 0x5644) + 0x8b + *(int32_t *)(result + 0x5640) * 0x18) * 0x20 + result;
+  floatValue9 = (long double)crt_floor((_globalData_00bcab18 - 36864.0) * 4.0690104166666664e-05 + 0.5);
+  doubleValue4 = (double)(floatValue9 * (long double)24576.0);
+  Rain_FillVB(result);
+  stackInt_c = (int32_t)((uint64_t)doubleValue4 >> 0x20);
+  localVar_10 = igi_subpiece64((const void *)&(doubleValue4), 0);
+  Rain_ClipCells(result,doubleValue4);
+  localVar_14 = 9;
   do {
-    iVal6 = 9;
+    intValue6 = 9;
     do {
-      iVal8 = iVal7;
-      if ((*(uint32_t *)(iVal8 + 0x1c) & *(uint32_t *)(iVal8 + 0x3c) & *(uint32_t *)(iVal8 + 0x33c) &
-          *(uint32_t *)(iVal8 + 0x31c)) == 0x20) {
-        if (*(float *)(iVal8 + 0x18) <= *(float *)(iVal8 + 0x318)) {
-          fVal1 = *(float *)(iVal8 + 0x318);
+      intValue8 = intValue7;
+      if ((*(uint32_t *)(intValue8 + 0x1c) & *(uint32_t *)(intValue8 + 0x3c) & *(uint32_t *)(intValue8 + 0x33c) &
+          *(uint32_t *)(intValue8 + 0x31c)) == 0x20) {
+        if (*(float *)(intValue8 + 0x18) <= *(float *)(intValue8 + 0x318)) {
+          floatValue1 = *(float *)(intValue8 + 0x318);
         }
         else {
-          fVal1 = *(float *)(iVal8 + 0x18);
+          floatValue1 = *(float *)(intValue8 + 0x18);
         }
-        if (*(float *)(iVal8 + 0x38) <= *(float *)(iVal8 + 0x338)) {
-          fVal2 = *(float *)(iVal8 + 0x338);
+        if (*(float *)(intValue8 + 0x38) <= *(float *)(intValue8 + 0x338)) {
+          floatValue2 = *(float *)(intValue8 + 0x338);
         }
         else {
-          fVal2 = *(float *)(iVal8 + 0x38);
+          floatValue2 = *(float *)(intValue8 + 0x38);
         }
-        if (fVal1 <= fVal2) {
-          if (*(float *)(iVal8 + 0x38) <= *(float *)(iVal8 + 0x338)) {
-            uVal3 = *(uint32_t *)(iVal8 + 0x338);
+        if (floatValue1 <= floatValue2) {
+          if (*(float *)(intValue8 + 0x38) <= *(float *)(intValue8 + 0x338)) {
+            uintValue3 = *(uint32_t *)(intValue8 + 0x338);
           }
           else {
-            uVal3 = *(uint32_t *)(iVal8 + 0x38);
+            uintValue3 = *(uint32_t *)(intValue8 + 0x38);
           }
         }
-        else if (*(float *)(iVal8 + 0x18) <= *(float *)(iVal8 + 0x318)) {
-          uVal3 = *(uint32_t *)(iVal8 + 0x318);
+        else if (*(float *)(intValue8 + 0x18) <= *(float *)(intValue8 + 0x318)) {
+          uintValue3 = *(uint32_t *)(intValue8 + 0x318);
         }
         else {
-          uVal3 = *(uint32_t *)(iVal8 + 0x18);
+          uintValue3 = *(uint32_t *)(intValue8 + 0x18);
         }
-        ptrVal5 = (int32_t *)SortRender_Add(Rain_DrawCell,0x10,uVal3);
-        ptrVal5[2] = local_10;
-        *ptrVal5 = arg1;
-        ptrVal5[1] = iVal8;
-        ptrVal5[3] = stackI_c;
+        ptrVal5 = (int32_t *)SortRender_Add(Rain_DrawCell,0x10,uintValue3);
+        ptrVal5[2] = localVar_10;
+        *ptrVal5 = result;
+        ptrVal5[1] = intValue8;
+        ptrVal5[3] = stackInt_c;
       }
-      iVal6 = iVal6 + -1;
-      iVal7 = iVal8 + 0x20;
-    } while (iVal6 != 0);
-    iVal7 = iVal8 + 0x200;
-    local_14 = local_14 + -1;
-  } while (local_14 != 0);
-  return;
+      intValue6 = intValue6 + -1;
+      intValue7 = intValue8 + 0x20;
+    } while (intValue6 != 0);
+    intValue7 = intValue8 + 0x200;
+    localVar_14 = localVar_14 + -1;
+  } while (localVar_14 != 0);
+  return 0;
 }

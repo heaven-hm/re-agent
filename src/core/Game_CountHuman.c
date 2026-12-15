@@ -17,6 +17,6 @@
 
 uint32_t Game_CountHuman(void)
 {
-  *(int32_t *)(globalData_0057babc + 0xe4) = *(int32_t *)(globalData_0057babc + 0xe4) + 1;
-  return;
+  *((int32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe4)))) = *((int32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe4)))) + 1;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_AddString
  * Module    : lzss
- * Signature : int32_t Lzss_AddString(int32_t arg1, int32_t arg2, uint32_t arg3, int16_t *arg4)
+ * Signature : int32_t Lzss_AddString(int32_t tree, int32_t window, uint32_t node, int16_t * match)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "lzss.h"
 
-int32_t Lzss_AddString(int32_t arg1, int32_t arg2, uint32_t arg3, int16_t *arg4)
+int32_t Lzss_AddString(int32_t tree, int32_t window, uint32_t node, int16_t * match)
 {
-  int16_t sVal1;
-  uint32_t uVal2;
-  int16_t sVal3;
-  uint32_t uVal4;
-  int16_t * sPtr5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  int32_t iVal8;
-  int32_t stackI_8;
+  int16_t shortValue1;
+  uint32_t uintValue2;
+  int16_t shortValue3;
+  uint32_t uintValue4;
+  int16_t * shortPtr5;
+  uint32_t uintValue6;
+  uint32_t uintValue7;
+  int32_t intValue8;
+  int32_t stackInt_8;
 
-  sVal3 = (int16_t)arg3;
-  if (sVal3 == 0) {
+  shortValue3 = (int16_t)node;
+  if (shortValue3 == 0) {
     return 0;
   }
-  stackI_8 = 0;
-  sVal1 = *(int16_t *)(arg1 + 0x3004);
+  stackInt_8 = 0;
+  shortValue1 = *((int16_t *)igi_ptr((uintptr_t)((tree + 0x3004))));
   do {
-    iVal8 = 0;
-    uVal4 = (uint32_t)sVal1;
-    uVal6 = (int32_t)sVal3;
+    intValue8 = 0;
+    uintValue4 = (uint32_t)shortValue1;
+    uintValue6 = (int32_t)shortValue3;
     do {
-      uVal7 = (uint32_t)*(uint8_t *)((uVal4 & 0x7ff) + arg2);
-      uVal2 = (uint32_t)*(uint8_t *)((uVal6 & 0x7ff) + arg2);
-      if (uVal2 != uVal7) break;
-      iVal8 = iVal8 + 1;
-      uVal4 = uVal4 + 1;
-      uVal6 = uVal6 + 1;
-    } while (iVal8 < 0x82);
-    if ((stackI_8 <= iVal8) && (*arg4 = sVal1, stackI_8 = iVal8, 0x81 < iVal8)) {
-      Lzss_ReplaceNode(arg1,sVal1,arg3);
-      return iVal8;
+      uintValue7 = (uint32_t)*(uint8_t *)((uintValue4 & 0x7ff) + window);
+      uintValue2 = (uint32_t)*(uint8_t *)((uintValue6 & 0x7ff) + window);
+      if (uintValue2 != uintValue7) break;
+      intValue8 = intValue8 + 1;
+      uintValue4 = uintValue4 + 1;
+      uintValue6 = uintValue6 + 1;
+    } while (intValue8 < 0x82);
+    if ((stackInt_8 <= intValue8) && (*match = shortValue1, stackInt_8 = intValue8, 0x81 < intValue8)) {
+      Lzss_ReplaceNode(tree,shortValue1,node);
+      return intValue8;
     }
-    if ((int32_t)(uVal2 - uVal7) < 0) {
-      sPtr5 = (int16_t *)(arg1 + 2 + sVal1 * 6);
+    if ((int32_t)(uintValue2 - uintValue7) < 0) {
+      shortPtr5 = ((int16_t *)igi_ptr((uintptr_t)((tree + 2 + shortValue1 * 6))));
     }
     else {
-      sPtr5 = (int16_t *)(arg1 + 4 + sVal1 * 6);
+      shortPtr5 = ((int16_t *)igi_ptr((uintptr_t)((tree + 4 + shortValue1 * 6))));
     }
-    if (*sPtr5 == 0) {
-      *sPtr5 = sVal3;
-      sPtr5 = (int16_t *)(arg1 + sVal3 * 6);
-      *sPtr5 = sVal1;
-      sPtr5[2] = 0;
-      sPtr5[1] = 0;
-      return stackI_8;
+    if (*shortPtr5 == 0) {
+      *shortPtr5 = shortValue3;
+      shortPtr5 = ((int16_t *)igi_ptr((uintptr_t)((tree + shortValue3 * 6))));
+      *shortPtr5 = shortValue1;
+      shortPtr5[2] = 0;
+      shortPtr5[1] = 0;
+      return stackInt_8;
     }
-    sVal1 = *sPtr5;
+    shortValue1 = *shortPtr5;
   } while( true );
 }

@@ -20,5 +20,5 @@ uint32_t LensFlare_Shutdown(void)
   Glow_Shutdown();
   Pool_Free(&globalData_00a800d0);
   Pool_Free(&globalData_00b015a0);
-  return;
+  return 0;
 }

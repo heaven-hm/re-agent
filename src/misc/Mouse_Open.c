@@ -17,44 +17,44 @@
 
 uint32_t Mouse_Open(void)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
+  uint32_t hInstance;
+  int32_t intValue2;
 
   globalData_005c8e14 = (int32_t *)0x0;
   globalData_005c8e1c = (int32_t *)0x0;
-  uVal1 = AppContext_GethInstance(0x700,&globalData_005349d0,&globalData_005c8e14,0);
-  iVal2 = Unresolved_004AE730(uVal1);
-  if (iVal2 != 0) {
+  hInstance = AppContext_GethInstance(0x700,&globalData_005349d0,&globalData_005c8e14,0);
+  intValue2 = ImportThunk_DirectInputCreateEx(hInstance);
+  if (intValue2 != 0) {
     Error_Show(string_Could_not_create_DirectInput_mou_005421f0);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal2 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e14 + 0x24)))
+  intValue2 = (**(CodePointer **)(uintptr_t)(int64_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e14)) + 0x24)))
                     (globalData_005c8e14,&globalData_00534910,&globalData_005349b0,&globalData_005c8e1c,0);
-  if (iVal2 != 0) {
+  if (intValue2 != 0) {
     Error_Show(string_Could_not_create_DirectInput_dev_005421c4);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal2 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e1c + 0x2c)))(globalData_005c8e1c,&globalData_005348b0);
-  if (iVal2 != 0) {
+  intValue2 = (**(CodePointer **)(uintptr_t)(int64_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e1c)) + 0x2c)))(globalData_005c8e1c,&globalData_005348b0);
+  if (intValue2 != 0) {
     Error_Show(string_Could_not_set_data_format_for_mo_0054219c);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal2 = *globalData_005c8e1c;
-  uVal1 = AppContext_GethWnd(6);
-  iVal2 = (**(CodePointer **)(iVal2 + 0x34))(globalData_005c8e1c,uVal1);
-  if (iVal2 == 0) {
+  intValue2 = (*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e1c));
+  hInstance = AppContext_GethWnd(6);
+  intValue2 = (**(CodePointer **)(intValue2 + 0x34))(globalData_005c8e1c,hInstance);
+  if (intValue2 == 0) {
     Mouse_GetCaps();
     globalData_005c8e10 = 0;
     globalData_005c8e0c = 0;
     globalData_005c8e08 = 0;
     AppMain_AddWinProcCallback(Mouse_WinProcCB);
-    return;
+    return 0;
   }
   Error_Show(string_Could_not_set_cooperative_level_f_0054216c);
   do {

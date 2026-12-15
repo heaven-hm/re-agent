@@ -17,18 +17,18 @@
 
 uint32_t Material_Init(void)
 {
-  uint8_t * uPtr1;
+  uint8_t * uintPtr1;
 
-  uPtr1 = &globalData_00569474;
+  uintPtr1 = &globalData_00569474;
   do {
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 0x268;
-  } while ((int32_t)uPtr1 < 0x56e174);
-  globalData_00538518 = QTask_UnableToAllocateEven(0);
-  globalData_00538519 = QTask_UnableToAllocateEven(0);
-  globalData_0053851a = QTask_UnableToAllocateEven(0);
+    *uintPtr1 = 0;
+    uintPtr1 = uintPtr1 + 0x268;
+  } while ((int32_t)uintPtr1 < 0x56e174);
+  globalData_00538518 = TaskEvent_Alloc(0);
+  globalData_00538519 = TaskEvent_Alloc(0);
+  globalData_0053851a = TaskEvent_Alloc(0);
   Script_RegisterFunction(string_SetActiveMaterial_00538544,GameMaterial_SetActive,0,0xffffffff);
   Script_RegisterFunction(string_DefineQMaterial_00538534,DefineQMaterial,0,0xffffffff);
   Script_RegisterFunction(string_DefineGameMaterial_00538520,DefineGameMaterial,0,0xffffffff);
-  return;
+  return 0;
 }

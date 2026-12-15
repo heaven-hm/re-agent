@@ -18,5 +18,5 @@
 uint32_t LocalDevice_Register(void)
 {
   Device_Register(string_LOCAL_0053f30c,LocalDevice_Init);
-  return;
+  return 0;
 }

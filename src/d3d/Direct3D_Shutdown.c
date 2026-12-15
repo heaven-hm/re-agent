@@ -26,5 +26,5 @@ uint32_t Direct3D_Shutdown(void)
   QTaskList_Free(globalData_00bcadac);
   QTaskList_Free(globalData_00bcadc4);
   RenderMode_Delete(globalData_005ca0e0);
-  return;
+  return 0;
 }

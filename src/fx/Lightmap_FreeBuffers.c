@@ -35,5 +35,5 @@ uint32_t Lightmap_FreeBuffers(void)
   }
   _globalData_00a83d24 = 0;
   _globalData_00a83d28 = 0;
-  return;
+  return 0;
 }

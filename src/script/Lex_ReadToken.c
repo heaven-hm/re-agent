@@ -3,7 +3,7 @@
  *
  * Name      : Lex_ReadToken
  * Module    : script
- * Signature : uint32_t Lex_ReadToken(int32_t arg1, int32_t *arg2, uint8_t *arg3, int32_t arg4)
+ * Signature : uint32_t Lex_ReadToken(int32_t text, int32_t * end, uint8_t * out, int32_t size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,183 +15,183 @@
  */
 #include "script.h"
 
-uint32_t Lex_ReadToken(int32_t arg1, int32_t *arg2, uint8_t *arg3, int32_t arg4)
+uint32_t Lex_ReadToken(int32_t text, int32_t * end, uint8_t * out, int32_t size)
 {
-  bool bVal1;
-  bool bVal2;
-  bool bVal3;
-  uint8_t bVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  uint8_t bVal7;
-  char cVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  int32_t iVal11;
-  uint32_t local_8;
+  bool byteValue1;
+  bool byteValue2;
+  bool byteValue3;
+  uint8_t byteValue4;
+  int32_t intValue5;
+  int32_t intValue6;
+  uint8_t byteValue7;
+  char charValue8;
+  int32_t intValue9;
+  int32_t intValue10;
+  int32_t intValue11;
+  uint32_t localVar_8;
 
-  bVal3 = false;
-  iVal5 = 0;
-  iVal9 = 0;
-  if (arg4 == 0) {
+  byteValue3 = false;
+  intValue5 = 0;
+  intValue9 = 0;
+  if (size == 0) {
     return 0;
   }
-  local_8 = 0;
-  for (; (((cVal8 = *(char *)(iVal5 + arg1), cVal8 == ' ' || (cVal8 == '\t')) || (cVal8 == '\n'))
-         || (cVal8 == '\r')); iVal5 = iVal5 + 1) {
+  localVar_8 = 0;
+  for (; (((charValue8 = *((char *)igi_ptr((uintptr_t)((intValue5 + text)))), charValue8 == ' ' || (charValue8 == '\t')) || (charValue8 == '\n'))
+         || (charValue8 == '\r')); intValue5 = intValue5 + 1) {
   }
-  cVal8 = *(char *)(iVal5 + arg1);
-  if (cVal8 == '\"') {
-    bVal4 = *(uint8_t *)(iVal5 + 1 + arg1);
-    while (iVal6 = iVal5 + 1, bVal4 != 0x22) {
-      if (bVal4 == 0) {
+  charValue8 = *((char *)igi_ptr((uintptr_t)((intValue5 + text))));
+  if (charValue8 == '\"') {
+    byteValue4 = *((uint8_t *)igi_ptr((uintptr_t)((intValue5 + 1 + text))));
+    while (intValue6 = intValue5 + 1, byteValue4 != 0x22) {
+      if (byteValue4 == 0) {
         return 0;
       }
-      if (bVal4 != 0x5c) goto switchTable_005172d8_caseD_59;
-      bVal4 = *(uint8_t *)(iVal5 + 2 + arg1);
-      iVal6 = iVal5 + 2;
-      switch(bVal4) {
+      if (byteValue4 != 0x5c) goto switchTable_005172d8_caseD_59;
+      byteValue4 = *((uint8_t *)igi_ptr((uintptr_t)((intValue5 + 2 + text))));
+      intValue6 = intValue5 + 2;
+      switch(byteValue4) {
       case 0x58:
       case 0x78:
-        bVal4 = *(uint8_t *)(iVal5 + 3 + arg1);
-        if ((char)bVal4 < ':') {
-          bVal4 = bVal4 << 4;
+        byteValue4 = *((uint8_t *)igi_ptr((uintptr_t)((intValue5 + 3 + text))));
+        if ((char)byteValue4 < ':') {
+          byteValue4 = byteValue4 << 4;
         }
         else {
-          bVal4 = ((bVal4 & 0xf) + 9) * '\x10';
+          byteValue4 = ((byteValue4 & 0xf) + 9) * '\x10';
         }
-        bVal7 = *(uint8_t *)(iVal5 + 4 + arg1);
-        iVal6 = iVal5 + 4;
-        if ((char)bVal7 < ':') {
-          bVal7 = bVal7 & 0xf;
+        byteValue7 = *((uint8_t *)igi_ptr((uintptr_t)((intValue5 + 4 + text))));
+        intValue6 = intValue5 + 4;
+        if ((char)byteValue7 < ':') {
+          byteValue7 = byteValue7 & 0xf;
         }
         else {
-          bVal7 = (bVal7 & 0xf) + 9;
+          byteValue7 = (byteValue7 & 0xf) + 9;
         }
-        bVal4 = bVal4 | bVal7;
+        byteValue4 = byteValue4 | byteValue7;
       default:
 switchTable_005172d8_caseD_59:
-        arg3[iVal9] = bVal4;
+        out[intValue9] = byteValue4;
         break;
       case 0x62:
-        arg3[iVal9] = 8;
+        out[intValue9] = 8;
         break;
       case 0x6e:
-        arg3[iVal9] = 10;
+        out[intValue9] = 10;
         break;
       case 0x72:
-        arg3[iVal9] = 0xd;
+        out[intValue9] = 0xd;
         break;
       case 0x74:
-        arg3[iVal9] = 9;
+        out[intValue9] = 9;
       }
-      iVal9 = iVal9 + 1;
-      iVal5 = iVal6;
-      bVal4 = *(uint8_t *)(iVal6 + 1 + arg1);
+      intValue9 = intValue9 + 1;
+      intValue5 = intValue6;
+      byteValue4 = *((uint8_t *)igi_ptr((uintptr_t)((intValue6 + 1 + text))));
     }
-    local_8 = 1;
-    iVal5 = iVal5 + 2;
+    localVar_8 = 1;
+    intValue5 = intValue5 + 2;
 label_00517339:
-    arg3[iVal9] = 0;
-    if (arg2 != (int32_t *)0x0) {
-      *arg2 = iVal5 + arg1;
+    out[intValue9] = 0;
+    if (end != (int32_t *)0x0) {
+      *end = intValue5 + text;
     }
-    return local_8;
+    return localVar_8;
   }
-  bVal1 = false;
-  bVal2 = false;
-  if ((cVal8 < '0') || ('9' < cVal8)) {
-    if (cVal8 == '$') {
-      iVal9 = 1;
-      iVal5 = iVal5 + 1;
-      arg4 = arg4 + -1;
-      bVal2 = true;
-      bVal1 = true;
-      *arg3 = 0x24;
-      if (arg4 == 0) {
+  byteValue1 = false;
+  byteValue2 = false;
+  if ((charValue8 < '0') || ('9' < charValue8)) {
+    if (charValue8 == '$') {
+      intValue9 = 1;
+      intValue5 = intValue5 + 1;
+      size = size + -1;
+      byteValue2 = true;
+      byteValue1 = true;
+      *out = 0x24;
+      if (size == 0) {
         return 0;
       }
     }
   }
   else {
-    bVal2 = true;
-    if ((cVal8 == '0') && ((cVal8 = *(char *)(iVal5 + 1 + arg1), cVal8 == 'x' || (cVal8 == 'X')))
+    byteValue2 = true;
+    if ((charValue8 == '0') && ((charValue8 = *((char *)igi_ptr((uintptr_t)((intValue5 + 1 + text)))), charValue8 == 'x' || (charValue8 == 'X')))
        ) {
-      iVal9 = iVal5 + 1;
-      bVal1 = true;
-      *arg3 = 0x30;
-      if (arg4 == 1) {
+      intValue9 = intValue5 + 1;
+      byteValue1 = true;
+      *out = 0x30;
+      if (size == 1) {
         return 0;
       }
-      iVal5 = iVal5 + 2;
-      arg4 = arg4 + -2;
-      arg3[1] = *(uint8_t *)(iVal9 + arg1);
-      iVal9 = 2;
-      if (arg4 == 0) {
+      intValue5 = intValue5 + 2;
+      size = size + -2;
+      out[1] = *((uint8_t *)igi_ptr((uintptr_t)((intValue9 + text))));
+      intValue9 = 2;
+      if (size == 0) {
         return 0;
       }
     }
-    bVal3 = false;
+    byteValue3 = false;
   }
   do {
-    if (bVal1) {
-      cVal8 = *(char *)(iVal5 + arg1);
-      if ((((cVal8 < '0') || ('9' < cVal8)) && ((cVal8 < 'a' || ('f' < cVal8)))) &&
-         ((cVal8 < 'A' || ('F' < cVal8)))) goto label_00517339;
+    if (byteValue1) {
+      charValue8 = *((char *)igi_ptr((uintptr_t)((intValue5 + text))));
+      if ((((charValue8 < '0') || ('9' < charValue8)) && ((charValue8 < 'a' || ('f' < charValue8)))) &&
+         ((charValue8 < 'A' || ('F' < charValue8)))) goto label_00517339;
     }
     else {
-      cVal8 = *(char *)(iVal5 + arg1);
-      if (bVal2) {
-        iVal6 = iVal5;
-        iVal10 = iVal9;
-        iVal11 = arg4;
-        if (cVal8 == '.') {
-          arg3[iVal9] = 0x2e;
-          iVal10 = iVal9 + 1;
-          iVal6 = iVal5 + 1;
-          iVal11 = arg4 + -1;
-          if (iVal11 == 0) {
+      charValue8 = *((char *)igi_ptr((uintptr_t)((intValue5 + text))));
+      if (byteValue2) {
+        intValue6 = intValue5;
+        intValue10 = intValue9;
+        intValue11 = size;
+        if (charValue8 == '.') {
+          out[intValue9] = 0x2e;
+          intValue10 = intValue9 + 1;
+          intValue6 = intValue5 + 1;
+          intValue11 = size + -1;
+          if (intValue11 == 0) {
             return 0;
           }
         }
-        cVal8 = *(char *)(iVal6 + arg1);
-        iVal5 = iVal6;
-        iVal9 = iVal10;
-        if ((cVal8 == 'e') || (arg4 = iVal11, cVal8 == 'E')) {
-          if (bVal3) goto label_00517339;
-          arg3[iVal10] = cVal8;
-          iVal9 = iVal10 + 1;
-          iVal5 = iVal6 + 1;
-          arg4 = iVal11 + -1;
-          if (arg4 == 0) {
+        charValue8 = *((char *)igi_ptr((uintptr_t)((intValue6 + text))));
+        intValue5 = intValue6;
+        intValue9 = intValue10;
+        if ((charValue8 == 'e') || (size = intValue11, charValue8 == 'E')) {
+          if (byteValue3) goto label_00517339;
+          out[intValue10] = charValue8;
+          intValue9 = intValue10 + 1;
+          intValue5 = intValue6 + 1;
+          size = intValue11 + -1;
+          if (size == 0) {
             return 0;
           }
-          cVal8 = *(char *)(iVal5 + arg1);
-          if ((cVal8 == '+') || (cVal8 == '-')) {
-            arg3[iVal9] = cVal8;
-            iVal9 = iVal10 + 2;
-            iVal5 = iVal6 + 2;
-            arg4 = iVal11 + -2;
-            if (arg4 == 0) {
+          charValue8 = *((char *)igi_ptr((uintptr_t)((intValue5 + text))));
+          if ((charValue8 == '+') || (charValue8 == '-')) {
+            out[intValue9] = charValue8;
+            intValue9 = intValue10 + 2;
+            intValue5 = intValue6 + 2;
+            size = intValue11 + -2;
+            if (size == 0) {
               return 0;
             }
           }
-          bVal3 = true;
+          byteValue3 = true;
         }
-        cVal8 = *(char *)(iVal5 + arg1);
-        if ((cVal8 < '0') || ('9' < cVal8)) goto label_00517339;
+        charValue8 = *((char *)igi_ptr((uintptr_t)((intValue5 + text))));
+        if ((charValue8 < '0') || ('9' < charValue8)) goto label_00517339;
       }
-      else if ((((cVal8 < '0') || ('9' < cVal8)) && ((cVal8 < 'a' || ('z' < cVal8)))) &&
-              ((((cVal8 < 'A' || ('Z' < cVal8)) && (cVal8 != '_')) && (cVal8 != '.'))))
+      else if ((((charValue8 < '0') || ('9' < charValue8)) && ((charValue8 < 'a' || ('z' < charValue8)))) &&
+              ((((charValue8 < 'A' || ('Z' < charValue8)) && (charValue8 != '_')) && (charValue8 != '.'))))
       goto label_00517339;
     }
-    arg3[iVal9] = cVal8;
-    iVal9 = iVal9 + 1;
-    iVal5 = iVal5 + 1;
-    arg4 = arg4 + -1;
-    if (arg4 == 0) {
+    out[intValue9] = charValue8;
+    intValue9 = intValue9 + 1;
+    intValue5 = intValue5 + 1;
+    size = size + -1;
+    if (size == 0) {
       return 0;
     }
-    local_8 = 1;
+    localVar_8 = 1;
   } while( true );
 }

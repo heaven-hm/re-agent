@@ -3,7 +3,7 @@
  *
  * Name      : FireBall_New
  * Module    : misc
- * Signature : int32_t FireBall_New(uint32_t arg1, uint32_t arg2, double arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
+ * Signature : int32_t FireBall_New(uint32_t position, uint32_t model, double scale, uint32_t life, uint32_t argValue5, uint32_t argValue6, uint32_t delay, uint32_t animFrames, uint32_t angle, uint32_t spin)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "misc.h"
 
-int32_t FireBall_New(uint32_t arg1, uint32_t arg2, double arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
+int32_t FireBall_New(uint32_t position, uint32_t model, double scale, uint32_t life, uint32_t argValue5, uint32_t argValue6, uint32_t delay, uint32_t animFrames, uint32_t angle, uint32_t spin)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  long double fVal5;
+  float floatValue1;
+  uint32_t dynamic;
+  int32_t intValue3;
+  int32_t find;
+  long double radius;
 
-  uVal2 = Level_GetDynamic(globalData_005c1168,0);
-  iVal3 = Task_New(uVal2);
-  iVal4 = VirModel_Find(arg2);
-  if (iVal4 == 0) {
+  dynamic = Level_GetDynamic(globalData_005c1168,0);
+  intValue3 = Task_New(dynamic);
+  find = VirModel_Find(model);
+  if (find == 0) {
     Error_Show(string_VirModel_is_null_0054033c);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_SetModel(iVal3,iVal4);
-  if (*(float *)(iVal3 + 0x9c) <= *(float *)(iVal3 + 0xa0)) {
-    fVal1 = *(float *)(iVal3 + 0xa0);
+  RigidDynCubeObj_SetModel(intValue3,find);
+  if (*(float *)(intValue3 + 0x9c) <= *(float *)(intValue3 + 0xa0)) {
+    floatValue1 = *(float *)(intValue3 + 0xa0);
   }
   else {
-    fVal1 = *(float *)(iVal3 + 0x9c);
+    floatValue1 = *(float *)(intValue3 + 0x9c);
   }
-  if (*(float *)(iVal3 + 0x98) <= fVal1) {
-    if (*(float *)(iVal3 + 0x9c) <= *(float *)(iVal3 + 0xa0)) {
-      fVal1 = *(float *)(iVal3 + 0xa0);
+  if (*(float *)(intValue3 + 0x98) <= floatValue1) {
+    if (*(float *)(intValue3 + 0x9c) <= *(float *)(intValue3 + 0xa0)) {
+      floatValue1 = *(float *)(intValue3 + 0xa0);
     }
     else {
-      fVal1 = *(float *)(iVal3 + 0x9c);
+      floatValue1 = *(float *)(intValue3 + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(iVal3 + 0x98);
+    floatValue1 = *(float *)(intValue3 + 0x98);
   }
-  fVal5 = (long double)VirModel_GetRadius(*(uint32_t *)(iVal3 + 0x6c));
-  uVal2 = Game_GetWorld(iVal3,arg1,(float)(fVal5 * (long double)fVal1));
-  DynCube_Move(uVal2);
-  *(uint32_t *)(iVal3 + 0x108) = arg8;
-  *(uint32_t *)(iVal3 + 0x98) = 0x3a83126f;
-  *(uint32_t *)(iVal3 + 0x9c) = 0x3a83126f;
-  *(uint32_t *)(iVal3 + 0xa0) = 0x3a83126f;
-  *(uint32_t *)(iVal3 + 0xf4) = arg4;
-  *(uint32_t *)(iVal3 + 0xf8) = arg4;
-  *(uint32_t *)(iVal3 + 0xfc) = arg7;
-  *(uint32_t *)(iVal3 + 0x100) = arg5;
-  *(uint32_t *)(iVal3 + 0x104) = arg5;
-  *(float *)(iVal3 + 0x10c) = arg3 * 0.00048828125;
-  *(uint32_t *)(iVal3 + 0x110) = arg9;
-  *(uint32_t *)(iVal3 + 0x114) = arg10;
-  Debug_Log(iVal3 + 0xc0,iVal4);
-  return iVal3;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(intValue3 + 0x6c));
+  dynamic = Game_GetWorld(intValue3,position,(float)(radius * (long double)floatValue1));
+  DynCube_Move(dynamic);
+  *(uint32_t *)(intValue3 + 0x108) = animFrames;
+  *(uint32_t *)(intValue3 + 0x98) = 0x3a83126f;
+  *(uint32_t *)(intValue3 + 0x9c) = 0x3a83126f;
+  *(uint32_t *)(intValue3 + 0xa0) = 0x3a83126f;
+  *(uint32_t *)(intValue3 + 0xf4) = life;
+  *(uint32_t *)(intValue3 + 0xf8) = life;
+  *(uint32_t *)(intValue3 + 0xfc) = delay;
+  *(uint32_t *)(intValue3 + 0x100) = argValue5;
+  *(uint32_t *)(intValue3 + 0x104) = argValue5;
+  *(float *)(intValue3 + 0x10c) = scale * 0.00048828125;
+  *(uint32_t *)(intValue3 + 0x110) = angle;
+  *(uint32_t *)(intValue3 + 0x114) = spin;
+  Debug_Log(intValue3 + 0xc0,find);
+  return intValue3;
 }

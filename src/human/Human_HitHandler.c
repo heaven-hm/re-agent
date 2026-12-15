@@ -3,7 +3,7 @@
  *
  * Name      : Human_HitHandler
  * Module    : human
- * Signature : uint32_t Human_HitHandler(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Human_HitHandler(int32_t human, uint32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "human.h"
 
-uint32_t Human_HitHandler(int32_t arg1, uint32_t *arg2)
+uint32_t Human_HitHandler(int32_t human, uint32_t * message)
 {
-  float * fPtr1;
-  float fVal2;
-  char cVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
+  float * floatPtr1;
+  float floatValue2;
+  char player;
+  int32_t hitZone;
+  uint32_t uintValue5;
 
-  fPtr1 = (float *)(arg1 + 0x254);
-  Human_Bleed(arg1,arg2 + 2,*arg2);
-  cVal3 = Human_IsPlayer(arg1);
-  if ((cVal3 != '\0') && (cVal3 = PlayerXPHit(), cVal3 != '\0')) {
-    return;
+  floatPtr1 = (float *)(human + 0x254);
+  Human_Bleed(human,message + 2,*message);
+  player = Human_IsPlayer(human);
+  if ((player != '\0') && (player = PlayerXPHit(), player != '\0')) {
+    return 0;
   }
-  if (*(char *)(arg1 + 0xcf6) != '\0') {
-    iVal4 = Human_GetHitZone(arg1,arg2);
-    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = iVal4;
-    HumanDamage_GetZone(fPtr1,iVal4);
-    fVal2 = *(float *)(arg1 + 0x264 + iVal4 * 8) * (float)arg2[1];
-    *(float *)(arg1 + 0x260 + iVal4 * 8) = fVal2 + *(float *)(arg1 + 0x260 + iVal4 * 8);
-    fVal2 = fVal2 + *fPtr1;
-    *fPtr1 = fVal2;
-    uVal5 = *(uint32_t *)(arg1 + 0x2f4);
-    if (*(float *)(arg1 + 600) <= fVal2) {
-      uVal5 = uVal5 | 0x20000;
-      *(uint8_t *)(arg1 + 0xcf5) = 1;
+  if (*(char *)(human + 0xcf6) != '\0') {
+    hitZone = Human_GetHitZone(human,message);
+    *(int32_t *)(uintptr_t)(int64_t)((human + 0x2e8)) = hitZone;
+    HumanDamage_GetZone(floatPtr1,hitZone);
+    floatValue2 = *(float *)(human + 0x264 + hitZone * 8) * (float)message[1];
+    *(float *)(human + 0x260 + hitZone * 8) = floatValue2 + *(float *)(human + 0x260 + hitZone * 8);
+    floatValue2 = floatValue2 + *floatPtr1;
+    *floatPtr1 = floatValue2;
+    uintValue5 = *(uint32_t *)(human + 0x2f4);
+    if (*(float *)(human + 600) <= floatValue2) {
+      uintValue5 = uintValue5 | 0x20000;
+      *(uint8_t *)(human + 0xcf5) = 1;
     }
-    *(uint32_t *)(arg1 + 0x2f4) = uVal5;
+    *(uint32_t *)(human + 0x2f4) = uintValue5;
   }
-  return;
+  return 0;
 }

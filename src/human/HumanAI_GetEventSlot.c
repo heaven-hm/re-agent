@@ -18,7 +18,7 @@
 uint32_t HumanAI_GetEventSlot(void)
 {
   if (globalData_0053c922 == -1) {
-    globalData_0053c922 = QTask_UnableToAllocateEven(0);
+    globalData_0053c922 = TaskEvent_Alloc(0);
   }
-  return;
+  return 0;
 }

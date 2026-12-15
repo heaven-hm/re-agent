@@ -17,28 +17,28 @@
 
 uint32_t Mesh3D_Init(void)
 {
-  float fVal1;
-  float * fPtr2;
-  float * fPtr3;
-  int32_t local_4;
+  float floatValue1;
+  float * floatPtr2;
+  float * floatPtr3;
+  int32_t localVar_4;
 
-  local_4 = 0;
-  fPtr2 = (float *)&globalData_00b817c0;
+  localVar_4 = 0;
+  floatPtr2 = (float *)&globalData_00b817c0;
   do {
-    fVal1 = (float)local_4;
-    fPtr3 = fPtr2 + 3;
-    local_4 = local_4 + 1;
-    fVal1 = fVal1 * 0.06666667;
-    fPtr2[1] = fVal1 * 0.7;
-    *fPtr2 = fVal1 * 0.7;
-    fPtr2[2] = fVal1 * fVal1 * fVal1 * 40.0 + 1.0;
-    fPtr2 = fPtr3;
-  } while ((int32_t)fPtr3 < 0xb81880);
-  globalData_00548364 = QTask_UnableToAllocateEven(0);
-  globalData_00548367 = QTask_UnableToAllocateEven(0);
-  globalData_00548366 = QTask_UnableToAllocateEven(0);
-  globalData_00548365 = QTask_UnableToAllocateEven(0);
-  globalData_00548368 = QTask_UnableToAllocateEven(0);
+    floatValue1 = (float)localVar_4;
+    floatPtr3 = floatPtr2 + 3;
+    localVar_4 = localVar_4 + 1;
+    floatValue1 = floatValue1 * 0.06666667;
+    floatPtr2[1] = floatValue1 * 0.7;
+    *floatPtr2 = floatValue1 * 0.7;
+    floatPtr2[2] = floatValue1 * floatValue1 * floatValue1 * 40.0 + 1.0;
+    floatPtr2 = floatPtr3;
+  } while ((int32_t)floatPtr3 < 0xb81880);
+  globalData_00548364 = TaskEvent_Alloc(0);
+  globalData_00548367 = TaskEvent_Alloc(0);
+  globalData_00548366 = TaskEvent_Alloc(0);
+  globalData_00548365 = TaskEvent_Alloc(0);
+  globalData_00548368 = TaskEvent_Alloc(0);
   globalData_0054836c = TaskEvent_Alloc2(0);
   globalData_00b817a0 = RenderMode_CreateMethod(string_GenericUVFromRenderModeUV_00548420);
   globalData_00b8170c = RenderMode_CreateMethod(string_RenderModeUVFromGenericUV_00548404);
@@ -51,5 +51,5 @@ uint32_t Mesh3D_Init(void)
   globalData_00b81700 = 0x3f800000;
   _globalData_00b81704 = 0x3f800000;
   _globalData_00b81708 = 0x3f800000;
-  return;
+  return 0;
 }

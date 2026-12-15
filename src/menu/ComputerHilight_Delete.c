@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_Delete
  * Module    : menu
- * Signature : uint32_t ComputerHilight_Delete(int32_t arg1)
+ * Signature : uint32_t ComputerHilight_Delete(int32_t handle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_Delete(int32_t arg1)
+uint32_t ComputerHilight_Delete(int32_t handle)
 {
-  VarString_Free(arg1 + 0x38);
-  QTaskList_Remove(globalData_005bdc80,arg1);
-  if (*(int32_t *)(arg1 + 0x88) != 0) {
-    Mem_Free(*(int32_t *)(arg1 + 0x88));
-    *(uint32_t *)(arg1 + 0x88) = 0;
+  VarString_Free(handle + 0x38);
+  QTaskList_Remove(globalData_005bdc80,handle);
+  if (*(int32_t *)(handle + 0x88) != 0) {
+    Mem_Free(*(int32_t *)(handle + 0x88));
+    *(uint32_t *)(handle + 0x88) = 0;
   }
-  return;
+  return 0;
 }

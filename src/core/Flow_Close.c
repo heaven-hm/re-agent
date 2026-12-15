@@ -18,5 +18,5 @@
 uint32_t Flow_Close(void)
 {
   TaskType_Free(globalData_00567c7c);
-  return;
+  return 0;
 }

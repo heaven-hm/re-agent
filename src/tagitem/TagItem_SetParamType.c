@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_SetParamType
  * Module    : tagitem
- * Signature : uint32_t TagItem_SetParamType(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t TagItem_SetParamType(int32_t task, uint32_t type)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "tagitem.h"
 
-uint32_t TagItem_SetParamType(int32_t arg1, uint32_t arg2)
+uint32_t TagItem_SetParamType(int32_t task, uint32_t type)
 {
-  *(uint32_t *)(arg1 + 0x120) = arg2;
-  *(uint8_t *)(arg1 + 0x20) = 0;
-  return;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x120)))) = type;
+  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x20)))) = 0;
+  return 0;
 }

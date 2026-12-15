@@ -3,7 +3,7 @@
  *
  * Name      : Quat_SetEuler
  * Module    : misc
- * Signature : uint32_t Quat_SetEuler(float *arg1, double arg2, double arg3, double arg4)
+ * Signature : uint32_t Quat_SetEuler(float * quat, double axisX, double axisY, double axisZ)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "misc.h"
 
-uint32_t Quat_SetEuler(float *arg1, double arg2, double arg3, double arg4)
+uint32_t Quat_SetEuler(float * quat, double axisX, double axisY, double axisZ)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  long double fVal5;
-  long double fVal6;
-  long double fVal7;
-  long double fVal8;
-  long double fVal9;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  long double floatValue5;
+  long double floatValue6;
+  long double floatValue7;
+  long double floatValue8;
+  long double floatValue9;
 
-  fVal5 = (long double)fsin((long double)arg2 * (long double)0.5);
-  arg1[4] = 0.0;
-  fVal6 = (long double)fcos((long double)arg2 * (long double)0.5);
-  fVal7 = (long double)fsin((long double)arg3 * (long double)0.5);
-  fVal8 = (long double)fcos((long double)arg3 * (long double)0.5);
-  fVal9 = (long double)fsin((long double)arg4 * (long double)0.5);
-  fVal1 = (float)fVal9;
-  fVal9 = (long double)fcos((long double)arg4 * (long double)0.5);
-  fVal2 = (float)fVal9;
-  fVal3 = (float)(fVal8 * (long double)(float)fVal5);
-  fVal4 = (float)((long double)(float)fVal7 * fVal6);
-  fVal5 = (long double)(float)fVal7 * (long double)(float)fVal5;
-  *arg1 = fVal3 * fVal2 - fVal4 * fVal1;
-  arg1[1] = fVal3 * fVal1 + fVal4 * fVal2;
-  arg1[2] = (float)(fVal8 * fVal6 * (long double)fVal1 - fVal5 * (long double)fVal2);
-  arg1[3] = (float)(fVal5 * (long double)fVal1 + fVal8 * fVal6 * (long double)fVal2);
-  return;
+  floatValue5 = (long double)fsin((long double)axisX * (long double)0.5);
+  quat[4] = 0.0;
+  floatValue6 = (long double)fcos((long double)axisX * (long double)0.5);
+  floatValue7 = (long double)fsin((long double)axisY * (long double)0.5);
+  floatValue8 = (long double)fcos((long double)axisY * (long double)0.5);
+  floatValue9 = (long double)fsin((long double)axisZ * (long double)0.5);
+  floatValue1 = (float)floatValue9;
+  floatValue9 = (long double)fcos((long double)axisZ * (long double)0.5);
+  floatValue2 = (float)floatValue9;
+  floatValue3 = (float)(floatValue8 * (long double)(float)floatValue5);
+  floatValue4 = (float)((long double)(float)floatValue7 * floatValue6);
+  floatValue5 = (long double)(float)floatValue7 * (long double)(float)floatValue5;
+  *quat = floatValue3 * floatValue2 - floatValue4 * floatValue1;
+  quat[1] = floatValue3 * floatValue1 + floatValue4 * floatValue2;
+  quat[2] = (float)(floatValue8 * floatValue6 * (long double)floatValue1 - floatValue5 * (long double)floatValue2);
+  quat[3] = (float)(floatValue5 * (long double)floatValue1 + floatValue8 * floatValue6 * (long double)floatValue2);
+  return 0;
 }

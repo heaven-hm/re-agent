@@ -3,7 +3,7 @@
  *
  * Name      : FadeOut_Draw
  * Module    : fadeout
- * Signature : uint32_t FadeOut_Draw(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, int32_t arg5)
+ * Signature : uint32_t FadeOut_Draw(int32_t filePtr, uint32_t result, uint32_t group, uint32_t valueB, int32_t alpha)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "fadeout.h"
 
-uint32_t FadeOut_Draw(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, int32_t arg5)
+uint32_t FadeOut_Draw(int32_t filePtr, uint32_t result, uint32_t group, uint32_t valueB, int32_t alpha)
 {
-  float fVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  int16_t local_8;
+  float floatValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  int16_t localVar_8;
 
-  uVal5 = (0xff - arg5) / 2;
-  if ((((uVal5 != 0) || (arg2 != 0)) || (arg3 != 0)) || (arg4 != 0)) {
-    Scene_Select(arg1 + 0x30,1);
-    if (uVal5 != 0) {
-      fVal1 = (float)(uVal5 & 0xff);
-      local_8 = (int16_t)(int64_t)ROUND(*(float *)(arg1 + 0x54));
-      iVal3 = (int32_t)local_8;
-      local_8 = (int16_t)(int64_t)ROUND(*(float *)(arg1 + 0x50));
-      iVal4 = (int32_t)local_8;
-      local_8 = (int16_t)(int64_t)ROUND(*(float *)(arg1 + 0x4c));
-      iVal2 = (int32_t)local_8;
-      local_8 = (int16_t)(int64_t)ROUND(*(float *)(arg1 + 0x48));
-      Draw_Rect((float)(int32_t)local_8,(float)iVal2,(float)iVal4,(float)iVal3,fVal1,fVal1,fVal1,0x10,0)
+  uintValue5 = (0xff - alpha) / 2;
+  if ((((uintValue5 != 0) || (result != 0)) || (group != 0)) || (valueB != 0)) {
+    Scene_Select(filePtr + 0x30,1);
+    if (uintValue5 != 0) {
+      floatValue1 = (float)(uintValue5 & 0xff);
+      localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x54));
+      intValue3 = (int32_t)localVar_8;
+      localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x50));
+      intValue4 = (int32_t)localVar_8;
+      localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x4c));
+      intValue2 = (int32_t)localVar_8;
+      localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x48));
+      Draw_Rect((float)(int32_t)localVar_8,(float)intValue2,(float)intValue4,(float)intValue3,floatValue1,floatValue1,floatValue1,0x10,0)
       ;
     }
-    if (((arg2 != 0) || (arg3 != 0)) || (arg4 != 0)) {
-      local_8 = (int16_t)(int64_t)ROUND(*(float *)(arg1 + 0x54));
-      iVal4 = (int32_t)local_8;
-      local_8 = (int16_t)(int64_t)ROUND(*(float *)(arg1 + 0x50));
-      iVal2 = (int32_t)local_8;
-      local_8 = (int16_t)(int64_t)ROUND(*(float *)(arg1 + 0x4c));
-      iVal3 = (int32_t)local_8;
-      local_8 = (int16_t)(int64_t)ROUND(*(float *)(arg1 + 0x48));
-      Draw_Rect((float)(int32_t)local_8,(float)iVal3,(float)iVal2,(float)iVal4,(float)(arg2 & 0xff),
-                (float)(arg3 & 0xff),(float)(arg4 & 0xff),8,0);
+    if (((result != 0) || (group != 0)) || (valueB != 0)) {
+      localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x54));
+      intValue4 = (int32_t)localVar_8;
+      localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x50));
+      intValue2 = (int32_t)localVar_8;
+      localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x4c));
+      intValue3 = (int32_t)localVar_8;
+      localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x48));
+      Draw_Rect((float)(int32_t)localVar_8,(float)intValue3,(float)intValue2,(float)intValue4,(float)(result & 0xff),
+                (float)(group & 0xff),(float)(valueB & 0xff),8,0);
     }
     Debug_Log();
   }
-  return;
+  return 0;
 }

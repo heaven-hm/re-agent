@@ -21,5 +21,5 @@ uint32_t FlashBang_Close(void)
 
   TaskEvent_Free(globalData_00540914);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))));
-  return;
+  return 0;
 }

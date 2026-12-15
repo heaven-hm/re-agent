@@ -21,5 +21,5 @@ uint32_t BoneDynCubeObj_Close(void)
   globalData_00548618 = 0x181;
   TaskEvent_Free(globalData_0054861a);
   globalData_0054861a = 0xff;
-  return;
+  return 0;
 }

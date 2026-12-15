@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_GetDeathVelocity
  * Module    : human
- * Signature : uint32_t Soldier_GetDeathVelocity(double *arg1, int32_t arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, uint32_t anim)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,203 +15,203 @@
  */
 #include "human.h"
 
-uint32_t Soldier_GetDeathVelocity(double *arg1, int32_t arg2, uint32_t arg3, uint32_t arg4)
+uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, uint32_t anim)
 {
-  float fVal1;
-  char cVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  double * dPtr6;
-  uint32_t * uPtr7;
-  uint32_t * uPtr8;
-  double * dPtr9;
-  long double fVal10;
-  long double fVal11;
-  int32_t local_678;
-  int32_t local_674;
-  float local_670;
-  float local_66c;
-  float local_668;
-  float local_664;
-  int32_t local_660;
-  double local_65c;
-  double local_654;
-  double local_64c;
-  float local_644;
-  double local_640;
-  double local_638;
-  double local_630;
-  int32_t local_628;
-  float local_624;
-  float local_620;
-  float local_61c;
-  double local_618;
-  double local_610;
-  double local_608;
-  float local_600;
-  float local_5fc;
-  float local_5f8;
-  float local_5f4;
-  float local_5f0;
-  float local_5ec;
-  float local_5e8;
-  float local_5e4;
-  float local_5e0;
-  float local_5d8;
-  float local_5d4;
-  float local_5d0;
-  float local_5cc;
-  float local_5c8;
-  float local_5c4;
-  float local_5c0;
-  float local_5bc;
-  float local_5b8;
-  uint8_t local_5b0 [4];
-  int32_t local_5ac;
-  double local_5a8 [27];
-  double local_4d0 [27];
-  uint8_t local_3f8 [8];
+  float floatValue1;
+  char zero;
+  int32_t posKeyCount;
+  uint32_t event8;
+  int32_t intValue5;
+  double * doublePtr6;
+  uint32_t * uintPtr7;
+  uint32_t * uintPtr8;
+  double * doublePtr9;
+  long double lengthSeconds;
+  long double floatValue11;
+  int32_t localVar_678;
+  int32_t localVar_674;
+  float localVar_670;
+  float localVar_66c;
+  float localVar_668;
+  float localVar_664;
+  int32_t localVar_660;
+  double localVar_65c;
+  double localVar_654;
+  double localVar_64c;
+  float localVar_644;
+  double localVar_640;
+  double localVar_638;
+  double localVar_630;
+  int32_t localVar_628;
+  float localVar_624;
+  float localVar_620;
+  float localVar_61c;
+  double localVar_618;
+  double localVar_610;
+  double localVar_608;
+  float localVar_600;
+  float localVar_5fc;
+  float localVar_5f8;
+  float localVar_5f4;
+  float localVar_5f0;
+  float localVar_5ec;
+  float localVar_5e8;
+  float localVar_5e4;
+  float localVar_5e0;
+  float localVar_5d8;
+  float localVar_5d4;
+  float localVar_5d0;
+  float localVar_5cc;
+  float localVar_5c8;
+  float localVar_5c4;
+  float localVar_5c0;
+  float localVar_5bc;
+  float localVar_5b8;
+  uint8_t localVar_5b0 [4];
+  int32_t localVar_5ac;
+  double localVar_5a8 [27];
+  double localVar_4d0 [27];
+  uint8_t localVar_3f8 [8];
   double adStack_3f0 [11];
-  double local_398 [114];
+  double localVar_398 [114];
 
-  local_674 = -1;
-  Anim_GetPosKey(&local_624,0,arg2 + 0x68,arg4,0);
-  local_61c = 0.0;
-  iVal3 = Anim_GetPosKeyCount(arg3,arg4);
-  Anim_GetPosKey(&local_66c,0,arg2 + 0x68,arg4,iVal3 + -1);
-  local_66c = local_66c - local_624;
-  local_668 = local_668 - local_620;
-  fVal1 = -local_61c;
-  local_664 = SQRT(local_668 * local_668 + local_66c * local_66c + fVal1 * fVal1);
-  if (0.0 < local_664) {
-    local_664 = (local_664 + 4096.0) / local_664;
-    local_66c = local_664 * local_66c;
-    local_668 = local_664 * local_668;
-    local_664 = local_664 * fVal1;
-    local_644 = SQRT(local_668 * local_668 + local_66c * local_66c + local_664 * local_664);
-    local_65c = (double)local_66c;
-    local_654 = (double)local_668;
-    local_64c = (double)local_664;
-    Matrix_SetRotZ(&local_5d8,*(uint32_t *)(arg2 + 0x50c));
-    local_670 = -3276.8;
-    local_628 = 0;
-    local_640 = (double)(local_5d8 * (float)local_65c +
-                        local_5d4 * (float)local_654 + local_5d0 * (float)local_64c);
-    local_638 = (double)(local_5cc * (float)local_65c +
-                        local_5c8 * (float)local_654 + local_5c4 * (float)local_64c);
-    local_630 = (double)(local_5c0 * (float)local_65c +
-                        local_5bc * (float)local_654 + local_5b8 * (float)local_64c);
-    dPtr6 = &local_640;
-    dPtr9 = &local_65c;
-    for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *(uint32_t *)dPtr9 = *(uint32_t *)dPtr6;
-      dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
-      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+  localVar_674 = -1;
+  Anim_GetPosKey(&localVar_624,0,human + 0x68,anim,0);
+  localVar_61c = 0.0;
+  posKeyCount = Anim_GetPosKeyCount(model,anim);
+  Anim_GetPosKey(&localVar_66c,0,human + 0x68,anim,posKeyCount + -1);
+  localVar_66c = localVar_66c - localVar_624;
+  localVar_668 = localVar_668 - localVar_620;
+  floatValue1 = -localVar_61c;
+  localVar_664 = SQRT(localVar_668 * localVar_668 + localVar_66c * localVar_66c + floatValue1 * floatValue1);
+  if (0.0 < localVar_664) {
+    localVar_664 = (localVar_664 + 4096.0) / localVar_664;
+    localVar_66c = localVar_664 * localVar_66c;
+    localVar_668 = localVar_664 * localVar_668;
+    localVar_664 = localVar_664 * floatValue1;
+    localVar_644 = SQRT(localVar_668 * localVar_668 + localVar_66c * localVar_66c + localVar_664 * localVar_664);
+    localVar_65c = (double)localVar_66c;
+    localVar_654 = (double)localVar_668;
+    localVar_64c = (double)localVar_664;
+    Matrix_SetRotZ(&localVar_5d8,*(uint32_t *)(human + 0x50c));
+    localVar_670 = -3276.8;
+    localVar_628 = 0;
+    localVar_640 = (double)(localVar_5d8 * (float)localVar_65c +
+                        localVar_5d4 * (float)localVar_654 + localVar_5d0 * (float)localVar_64c);
+    localVar_638 = (double)(localVar_5cc * (float)localVar_65c +
+                        localVar_5c8 * (float)localVar_654 + localVar_5c4 * (float)localVar_64c);
+    localVar_630 = (double)(localVar_5c0 * (float)localVar_65c +
+                        localVar_5bc * (float)localVar_654 + localVar_5b8 * (float)localVar_64c);
+    doublePtr6 = &localVar_640;
+    doublePtr9 = &localVar_65c;
+    for (posKeyCount = 6; posKeyCount != 0; posKeyCount = posKeyCount + -1) {
+      *(uint32_t *)doublePtr9 = *(uint32_t *)doublePtr6;
+      doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
+      doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
     }
-    local_678 = 3;
+    localVar_678 = 3;
     do {
-      local_660 = -1;
-      iVal3 = local_628;
-      local_628 = local_628 + 0x48;
+      localVar_660 = -1;
+      posKeyCount = localVar_628;
+      localVar_628 = localVar_628 + 0x48;
       do {
-        Matrix_SetRotZ(&local_600,(float)local_660 * 22.0 * 0.017453292);
-        dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3));
-        uPtr7 = (uint32_t *)(arg2 + 0x20);
-        uPtr8 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)local_4d0 + iVal3));
-        for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-          *uPtr8 = *uPtr7;
-          uPtr7 = uPtr7 + 1;
-          uPtr8 = uPtr8 + 1;
+        Matrix_SetRotZ(&localVar_600,(float)localVar_660 * 22.0 * 0.017453292);
+        doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)localVar_5a8 + posKeyCount));
+        uintPtr7 = (uint32_t *)(human + 0x20);
+        uintPtr8 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)localVar_4d0 + posKeyCount));
+        for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
+          *uintPtr8 = *uintPtr7;
+          uintPtr7 = uintPtr7 + 1;
+          uintPtr8 = uintPtr8 + 1;
         }
-        local_610 = (double)(local_5f4 * (float)local_640 +
-                            local_5f0 * (float)local_638 + local_5ec * (float)local_630);
-        uPtr7 = (uint32_t *)(arg2 + 0x20);
-        dPtr9 = dPtr6;
-        for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-          *(uint32_t *)dPtr9 = *uPtr7;
-          uPtr7 = uPtr7 + 1;
-          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+        localVar_610 = (double)(localVar_5f4 * (float)localVar_640 +
+                            localVar_5f0 * (float)localVar_638 + localVar_5ec * (float)localVar_630);
+        uintPtr7 = (uint32_t *)(human + 0x20);
+        doublePtr9 = doublePtr6;
+        for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
+          *(uint32_t *)doublePtr9 = *uintPtr7;
+          uintPtr7 = uintPtr7 + 1;
+          doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
         }
-        fVal1 = local_5e8 * (float)local_640 +
-                local_5e4 * (float)local_638 + local_5e0 * (float)local_630;
-        local_608 = (double)fVal1;
-        *(double *)(uintptr_t)(int64_t)(((int32_t)local_4d0 + iVal3 + 0x10)) =
-             (double)(local_670 + (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_4d0 + iVal3 + 0x10)));
-        *dPtr6 = (double)(local_600 * (float)local_640 +
-                           local_5fc * (float)local_638 + local_5f8 * (float)local_630 +
-                          (float)*dPtr6);
-        local_660 = local_660 + 1;
-        *(double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3 + 8)) =
-             local_610 + *(double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3 + 8));
-        *(double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3 + 0x10)) =
-             (double)(local_670 + (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_5a8 + iVal3 + 0x10)) + fVal1);
-        iVal3 = iVal3 + 0x18;
-      } while (local_660 < 2);
-      local_670 = local_670 + 1638.4;
-      local_678 = local_678 + -1;
-    } while (local_678 != 0);
-    local_5ac = arg2;
-    uVal4 = Game_GetEvent8(local_5b0,0xffffffff);
-    uVal4 = Game_GetWorld(local_3f8,local_4d0,local_5a8,9,uVal4);
-    Coll_Lines(uVal4);
-    iVal3 = 0;
-    dPtr6 = local_398;
+        floatValue1 = localVar_5e8 * (float)localVar_640 +
+                localVar_5e4 * (float)localVar_638 + localVar_5e0 * (float)localVar_630;
+        localVar_608 = (double)floatValue1;
+        *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_4d0 + posKeyCount + 0x10)) =
+             (double)(localVar_670 + (float)*(double *)(uintptr_t)(int64_t)(((int32_t)localVar_4d0 + posKeyCount + 0x10)));
+        *doublePtr6 = (double)(localVar_600 * (float)localVar_640 +
+                           localVar_5fc * (float)localVar_638 + localVar_5f8 * (float)localVar_630 +
+                          (float)*doublePtr6);
+        localVar_660 = localVar_660 + 1;
+        *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_5a8 + posKeyCount + 8)) =
+             localVar_610 + *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_5a8 + posKeyCount + 8));
+        *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_5a8 + posKeyCount + 0x10)) =
+             (double)(localVar_670 + (float)*(double *)(uintptr_t)(int64_t)(((int32_t)localVar_5a8 + posKeyCount + 0x10)) + floatValue1);
+        posKeyCount = posKeyCount + 0x18;
+      } while (localVar_660 < 2);
+      localVar_670 = localVar_670 + 1638.4;
+      localVar_678 = localVar_678 + -1;
+    } while (localVar_678 != 0);
+    localVar_5ac = human;
+    event8 = Game_GetEvent8(localVar_5b0,0xffffffff);
+    event8 = Game_GetWorld(localVar_3f8,localVar_4d0,localVar_5a8,9,event8);
+    Coll_Lines(event8);
+    posKeyCount = 0;
+    doublePtr6 = localVar_398;
     do {
-      if ((*(int32_t *)(dPtr6 + -1) != 0) &&
-         ((local_674 == -1 || (*dPtr6 < local_398[local_674 * 0xe])))) {
-        local_674 = iVal3;
+      if ((*(int32_t *)(doublePtr6 + -1) != 0) &&
+         ((localVar_674 == -1 || (*doublePtr6 < localVar_398[localVar_674 * 0xe])))) {
+        localVar_674 = posKeyCount;
       }
-      iVal3 = iVal3 + 1;
-      dPtr6 = dPtr6 + 0xe;
-    } while (iVal3 < 9);
-    if (-1 < local_674) {
-      local_608 = (double)((uint64_t)local_608 & 0xffffffff00000000);
-      local_608 = 0.0;
-      local_618 = local_4d0[local_674 * 3] - adStack_3f0[local_674 * 0xe];
-      local_610 = local_4d0[local_674 * 3 + 1] - adStack_3f0[local_674 * 0xe + 1];
-      fVal10 = (long double)Anim_GetLengthSeconds(arg3,arg4);
-      cVal2 = Vec3d_IsZero(&local_618);
-      if (cVal2 != '\0') {
-        fVal1 = 1.0 / (float)(fVal10 * (long double)30.0);
-        dPtr6 = &local_640;
-        dPtr9 = arg1;
-        for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-          *(uint32_t *)dPtr9 = *(uint32_t *)dPtr6;
-          dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
-          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+      posKeyCount = posKeyCount + 1;
+      doublePtr6 = doublePtr6 + 0xe;
+    } while (posKeyCount < 9);
+    if (-1 < localVar_674) {
+      localVar_608 = (double)((uint64_t)localVar_608 & 0xffffffff00000000);
+      localVar_608 = 0.0;
+      localVar_618 = localVar_4d0[localVar_674 * 3] - adStack_3f0[localVar_674 * 0xe];
+      localVar_610 = localVar_4d0[localVar_674 * 3 + 1] - adStack_3f0[localVar_674 * 0xe + 1];
+      lengthSeconds = (long double)Anim_GetLengthSeconds(model,anim);
+      zero = Vec3d_IsZero(&localVar_618);
+      if (zero != '\0') {
+        floatValue1 = 1.0 / (float)(lengthSeconds * (long double)30.0);
+        doublePtr6 = &localVar_640;
+        doublePtr9 = out;
+        for (posKeyCount = 6; posKeyCount != 0; posKeyCount = posKeyCount + -1) {
+          *(uint32_t *)doublePtr9 = *(uint32_t *)doublePtr6;
+          doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
+          doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
         }
-        *arg1 = (double)-(fVal1 * (float)*arg1);
-        arg1[1] = (double)-(fVal1 * (float)arg1[1]);
-        arg1[2] = (double)-(fVal1 * (float)arg1[2]);
-        return;
+        *out = (double)-(floatValue1 * (float)*out);
+        out[1] = (double)-(floatValue1 * (float)out[1]);
+        out[2] = (double)-(floatValue1 * (float)out[2]);
+        return 0;
       }
-      fVal11 = (long double)Vec3d_Length(&local_618);
-      if (fVal11 <= (long double)local_644) {
-        fVal11 = (long double)1.0 - fVal11 / (long double)local_644;
-        local_65c = (double)(fVal11 * (long double)local_640);
-        local_654 = (double)(fVal11 * (long double)local_654);
-        local_64c = (double)(fVal11 * (long double)local_64c);
-        fVal1 = 1.0 / (float)(fVal10 * (long double)30.0);
-        dPtr6 = &local_65c;
-        dPtr9 = arg1;
-        for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-          *(uint32_t *)dPtr9 = *(uint32_t *)dPtr6;
-          dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
-          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+      floatValue11 = (long double)Vec3d_Length(&localVar_618);
+      if (floatValue11 <= (long double)localVar_644) {
+        floatValue11 = (long double)1.0 - floatValue11 / (long double)localVar_644;
+        localVar_65c = (double)(floatValue11 * (long double)localVar_640);
+        localVar_654 = (double)(floatValue11 * (long double)localVar_654);
+        localVar_64c = (double)(floatValue11 * (long double)localVar_64c);
+        floatValue1 = 1.0 / (float)(lengthSeconds * (long double)30.0);
+        doublePtr6 = &localVar_65c;
+        doublePtr9 = out;
+        for (posKeyCount = 6; posKeyCount != 0; posKeyCount = posKeyCount + -1) {
+          *(uint32_t *)doublePtr9 = *(uint32_t *)doublePtr6;
+          doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
+          doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
         }
-        *arg1 = (double)-(fVal1 * (float)*arg1);
-        arg1[1] = (double)-(fVal1 * (float)arg1[1]);
-        arg1[2] = (double)-(fVal1 * (float)arg1[2]);
-        return;
+        *out = (double)-(floatValue1 * (float)*out);
+        out[1] = (double)-(floatValue1 * (float)out[1]);
+        out[2] = (double)-(floatValue1 * (float)out[2]);
+        return 0;
       }
     }
   }
-  *(uint32_t *)arg1 = 0;
-  *(uint32_t *)(arg1 + 1) = 0;
-  *(uint32_t *)(arg1 + 2) = 0;
-  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 4)) = 0;
-  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xc)) = 0;
-  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = 0;
-  return;
+  *(uint32_t *)out = 0;
+  *(uint32_t *)(out + 1) = 0;
+  *(uint32_t *)(out + 2) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 4)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0xc)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = 0;
+  return 0;
 }

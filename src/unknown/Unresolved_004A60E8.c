@@ -18,26 +18,26 @@
 uint32_t Unresolved_004A60E8(void)
 {
   void * ptrVal1;
-  char * cPtr2;
-  int32_t local_c;
-  int32_t local_8;
+  char * charPtr2;
+  int32_t localVar_c;
+  int32_t localVar_8;
 
   if (globalData_00c32548 == 0) {
     Unresolved_004AA562();
   }
   GetModuleFileNameA((HMODULE)0x0,&globalData_009360b4,0x104);
   _globalData_0093609c = &globalData_009360b4;
-  cPtr2 = &globalData_009360b4;
-  if (*globalData_00c32554 != '\0') {
-    cPtr2 = globalData_00c32554;
+  charPtr2 = &globalData_009360b4;
+  if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_00c32554)) != '\0') {
+    charPtr2 = globalData_00c32554;
   }
-  Unresolved_004A6181(cPtr2,0,0,&local_8,&local_c);
-  ptrVal1 = Unresolved_004AA670(local_c + local_8 * 4);
+  Unresolved_004A6181(charPtr2,0,0,&localVar_8,&localVar_c);
+  ptrVal1 = Crt_MemoryAlloc(localVar_c + localVar_8 * 4);
   if (ptrVal1 == (void *)0x0) {
     Unresolved_004A51EB(8);
   }
-  Unresolved_004A6181(cPtr2,ptrVal1,(void *)((int32_t)ptrVal1 + local_8 * 4),&local_8,&local_c);
+  Unresolved_004A6181(charPtr2,ptrVal1,(void *)((int32_t)ptrVal1 + localVar_8 * 4),&localVar_8,&localVar_c);
   _globalData_00936084 = ptrVal1;
-  _globalData_00936080 = local_8 + -1;
-  return;
+  _globalData_00936080 = localVar_8 + -1;
+  return 0;
 }

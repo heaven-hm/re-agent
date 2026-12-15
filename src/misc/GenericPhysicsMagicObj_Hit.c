@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsMagicObj_Hit
  * Module    : misc
- * Signature : uint32_t GenericPhysicsMagicObj_Hit(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t GenericPhysicsMagicObj_Hit(int32_t object, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "misc.h"
 
-uint32_t GenericPhysicsMagicObj_Hit(int32_t arg1, int32_t *arg2)
+uint32_t GenericPhysicsMagicObj_Hit(int32_t object, int32_t * message)
 {
-  int32_t iVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float stackF_18;
-  float stackF_14;
-  float stackF_10;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  int32_t intValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float stackFloat_18;
+  float stackFloat_14;
+  float stackFloat_10;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  iVal1 = *arg2;
-  stackU_c = *(uint32_t *)(iVal1 + 0x20);
-  stackU_8 = *(uint32_t *)(iVal1 + 0x24);
-  fVal2 = (float)arg2[2];
-  stackU_4 = *(uint32_t *)(iVal1 + 0x28);
-  fVal3 = (float)arg2[3];
-  fVal4 = (float)arg2[4];
-  stackF_18 = fVal2 * *(float *)(arg1 + 0x70) +
-              fVal3 * *(float *)(arg1 + 0x7c) + fVal4 * *(float *)(arg1 + 0x88);
-  stackF_14 = fVal2 * *(float *)(arg1 + 0x74) +
-              fVal3 * *(float *)(arg1 + 0x80) + fVal4 * *(float *)(arg1 + 0x8c);
-  stackF_10 = fVal2 * *(float *)(arg1 + 0x78) +
-              fVal3 * *(float *)(arg1 + 0x84) + fVal4 * *(float *)(arg1 + 0x90);
-  fVal2 = (*(float *)(*(int32_t *)(arg1 + 0x1b4) + 8) * 100.0) /
-          SQRT(stackF_10 * stackF_10 + stackF_14 * stackF_14 + stackF_18 * stackF_18);
-  stackF_18 = stackF_18 * fVal2;
-  stackF_14 = stackF_14 * fVal2;
-  stackF_10 = stackF_10 * fVal2;
-  Body_AddForce(arg1 + 0xf0,&stackF_18);
-  return;
+  intValue1 = *message;
+  stackUint_c = *(uint32_t *)(intValue1 + 0x20);
+  stackUint_8 = *(uint32_t *)(intValue1 + 0x24);
+  floatValue2 = (float)message[2];
+  stackUint_4 = *(uint32_t *)(intValue1 + 0x28);
+  floatValue3 = (float)message[3];
+  floatValue4 = (float)message[4];
+  stackFloat_18 = floatValue2 * *(float *)(object + 0x70) +
+              floatValue3 * *(float *)(object + 0x7c) + floatValue4 * *(float *)(object + 0x88);
+  stackFloat_14 = floatValue2 * *(float *)(object + 0x74) +
+              floatValue3 * *(float *)(object + 0x80) + floatValue4 * *(float *)(object + 0x8c);
+  stackFloat_10 = floatValue2 * *(float *)(object + 0x78) +
+              floatValue3 * *(float *)(object + 0x84) + floatValue4 * *(float *)(object + 0x90);
+  floatValue2 = (*(float *)(*(int32_t *)(object + 0x1b4) + 8) * 100.0) /
+          SQRT(stackFloat_10 * stackFloat_10 + stackFloat_14 * stackFloat_14 + stackFloat_18 * stackFloat_18);
+  stackFloat_18 = stackFloat_18 * floatValue2;
+  stackFloat_14 = stackFloat_14 * floatValue2;
+  stackFloat_10 = stackFloat_10 * floatValue2;
+  Body_AddForce(object + 0xf0,&stackFloat_18);
+  return 0;
 }

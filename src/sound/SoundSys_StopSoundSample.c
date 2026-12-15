@@ -3,7 +3,7 @@
  *
  * Name      : SoundSys_StopSoundSample
  * Module    : sound
- * Signature : uint32_t SoundSys_StopSoundSample(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, double arg4, uint32_t *arg5, double arg6)
+ * Signature : uint32_t SoundSys_StopSoundSample(uint32_t * param1, uint32_t * param2, uint32_t * param3, double param4, uint32_t * param5, double param6)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,119 +15,119 @@
  */
 #include "sound.h"
 
-uint32_t SoundSys_StopSoundSample(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, double arg4, uint32_t *arg5, double arg6)
+uint32_t SoundSys_StopSoundSample(uint32_t * param1, uint32_t * param2, uint32_t * param3, double param4, uint32_t * param5, double param6)
 {
-  double dVal1;
-  int32_t iVal2;
-  double * dPtr3;
-  long double fVal4;
-  long double fVal5;
-  long double fVal6;
-  float local_a4;
-  float local_a0;
-  double local_9c;
-  double local_94;
-  double local_8c;
-  double local_84;
-  double local_7c;
-  double local_74;
-  uint32_t local_6c;
-  uint32_t local_68;
-  uint32_t local_64;
-  uint32_t local_60;
-  uint32_t local_5c;
-  uint32_t local_58;
-  uint32_t local_54;
-  uint32_t local_50;
-  uint32_t * local_4c;
-  uint32_t local_48;
-  uint32_t local_44;
-  float local_40;
-  uint32_t local_3c;
-  uint32_t local_38;
-  float local_34;
-  uint32_t local_30;
-  uint32_t local_2c;
-  uint32_t local_28;
-  uint32_t local_24;
-  uint32_t local_20;
-  float local_1c;
-  uint32_t local_18;
-  uint32_t local_14;
-  float local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  double doubleValue1;
+  int32_t intValue2;
+  double * doublePtr3;
+  long double floatValue4;
+  long double floatValue5;
+  long double floatValue6;
+  float localVar_a4;
+  float localVar_a0;
+  double localVar_9c;
+  double localVar_94;
+  double localVar_8c;
+  double localVar_84;
+  double localVar_7c;
+  double localVar_74;
+  uint32_t localVar_6c;
+  uint32_t localVar_68;
+  uint32_t localVar_64;
+  uint32_t localVar_60;
+  uint32_t localVar_5c;
+  uint32_t localVar_58;
+  uint32_t localVar_54;
+  uint32_t localVar_50;
+  uint32_t * localVar_4c;
+  uint32_t localVar_48;
+  uint32_t localVar_44;
+  float localVar_40;
+  uint32_t localVar_3c;
+  uint32_t localVar_38;
+  float localVar_34;
+  uint32_t localVar_30;
+  uint32_t localVar_2c;
+  uint32_t localVar_28;
+  uint32_t localVar_24;
+  uint32_t localVar_20;
+  float localVar_1c;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  float localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  if ((arg4 != 0.0) || (arg6 != 0.0)) {
-    dPtr3 = &local_84;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *(uint32_t *)dPtr3 = *arg1;
-      arg1 = arg1 + 1;
-      dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
+  if ((param4 != 0.0) || (param6 != 0.0)) {
+    doublePtr3 = &localVar_84;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *(uint32_t *)doublePtr3 = *param1;
+      param1 = param1 + 1;
+      doublePtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr3 + 4));
     }
-    fVal4 = (long double)local_84;
-    fVal5 = (long double)local_7c;
-    fVal6 = (long double)local_74;
-    dPtr3 = &local_9c;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *(uint32_t *)dPtr3 = *arg2;
-      arg2 = arg2 + 1;
-      dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
+    floatValue4 = (long double)localVar_84;
+    floatValue5 = (long double)localVar_7c;
+    floatValue6 = (long double)localVar_74;
+    doublePtr3 = &localVar_9c;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *(uint32_t *)doublePtr3 = *param2;
+      param2 = param2 + 1;
+      doublePtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr3 + 4));
     }
-    local_a0 = (float)((long double)globalData_00bcaaf8 * (fVal4 - (long double)_globalData_00bcab08) +
-                      (long double)globalData_00bcaafc * (fVal5 - (long double)_globalData_00bcab10) +
-                      (long double)globalData_00bcab00 * (fVal6 - (long double)_globalData_00bcab18));
-    local_a4 = (float)((long double)globalData_00bcaaf8 * ((long double)local_9c - (long double)_globalData_00bcab08) +
-                      (long double)globalData_00bcaafc * ((long double)local_94 - (long double)_globalData_00bcab10) +
-                      (long double)globalData_00bcab00 * ((long double)local_8c - (long double)_globalData_00bcab18));
-    if (409.6 < local_a0) {
-      if (local_a4 <= 409.6) {
-        dVal1 = (409.6000061035156 - (double)local_a4) / ((double)local_a0 - (double)local_a4);
-        local_9c = dVal1 * (local_84 - local_9c) + local_9c;
-        local_94 = dVal1 * (local_7c - local_94) + local_94;
-        local_8c = dVal1 * (local_74 - local_8c) + local_8c;
+    localVar_a0 = (float)((long double)globalData_00bcaaf8 * (floatValue4 - (long double)_globalData_00bcab08) +
+                      (long double)globalData_00bcaafc * (floatValue5 - (long double)_globalData_00bcab10) +
+                      (long double)globalData_00bcab00 * (floatValue6 - (long double)_globalData_00bcab18));
+    localVar_a4 = (float)((long double)globalData_00bcaaf8 * ((long double)localVar_9c - (long double)_globalData_00bcab08) +
+                      (long double)globalData_00bcaafc * ((long double)localVar_94 - (long double)_globalData_00bcab10) +
+                      (long double)globalData_00bcab00 * ((long double)localVar_8c - (long double)_globalData_00bcab18));
+    if (409.6 < localVar_a0) {
+      if (localVar_a4 <= 409.6) {
+        doubleValue1 = (409.6000061035156 - (double)localVar_a4) / ((double)localVar_a0 - (double)localVar_a4);
+        localVar_9c = doubleValue1 * (localVar_84 - localVar_9c) + localVar_9c;
+        localVar_94 = doubleValue1 * (localVar_7c - localVar_94) + localVar_94;
+        localVar_8c = doubleValue1 * (localVar_74 - localVar_8c) + localVar_8c;
       }
     }
     else {
-      if (local_a4 <= 409.6) {
-        return;
+      if (localVar_a4 <= 409.6) {
+        return 0;
       }
-      dVal1 = (409.6000061035156 - (double)local_a0) / ((double)local_a4 - (double)local_a0);
-      local_84 = dVal1 * (local_9c - local_84) + local_84;
-      local_7c = dVal1 * (local_94 - local_7c) + local_7c;
-      local_74 = dVal1 * (local_8c - local_74) + local_74;
+      doubleValue1 = (409.6000061035156 - (double)localVar_a0) / ((double)localVar_a4 - (double)localVar_a0);
+      localVar_84 = doubleValue1 * (localVar_9c - localVar_84) + localVar_84;
+      localVar_7c = doubleValue1 * (localVar_94 - localVar_7c) + localVar_7c;
+      localVar_74 = doubleValue1 * (localVar_8c - localVar_74) + localVar_74;
     }
-    TransContext_Project(&local_64,&local_a0,&local_84);
-    TransContext_Project(&local_6c,&local_a4,&local_9c);
-    local_30 = *arg3;
-    local_2c = arg3[1];
-    local_28 = arg3[2];
-    local_48 = local_64;
-    local_34 = arg4;
-    local_40 = local_a0;
-    local_c = *arg5;
-    local_44 = local_60;
-    local_8 = arg5[1];
-    local_4 = arg5[2];
-    local_10 = arg6;
-    local_20 = local_68;
-    local_3c = 0;
-    local_38 = 0;
-    local_18 = 0;
-    local_14 = 0;
-    local_1c = local_a4;
-    local_24 = local_6c;
-    if ((arg4 != 1.0) || (local_58 = 0x40060000, arg6 != 1.0)) {
-      local_58 = 0xc0000;
+    TransContext_Project(&localVar_64,&localVar_a0,&localVar_84);
+    TransContext_Project(&localVar_6c,&localVar_a4,&localVar_9c);
+    localVar_30 = *param3;
+    localVar_2c = param3[1];
+    localVar_28 = param3[2];
+    localVar_48 = localVar_64;
+    localVar_34 = param4;
+    localVar_40 = localVar_a0;
+    localVar_c = *param5;
+    localVar_44 = localVar_60;
+    localVar_8 = param5[1];
+    localVar_4 = param5[2];
+    localVar_10 = param6;
+    localVar_20 = localVar_68;
+    localVar_3c = 0;
+    localVar_38 = 0;
+    localVar_18 = 0;
+    localVar_14 = 0;
+    localVar_1c = localVar_a4;
+    localVar_24 = localVar_6c;
+    if ((param4 != 1.0) || (localVar_58 = 0x40060000, param6 != 1.0)) {
+      localVar_58 = 0xc0000;
     }
-    local_54 = 0;
+    localVar_54 = 0;
     globalData_00a84a50 = 0;
     globalData_00a84a58 = 0;
-    local_4c = &local_48;
-    local_5c = 1;
-    local_50 = 2;
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5c);
+    localVar_4c = &localVar_48;
+    localVar_5c = 1;
+    localVar_50 = 2;
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_5c);
   }
-  return;
+  return 0;
 }

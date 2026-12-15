@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_UpdatePhysics
  * Module    : weapon
- * Signature : uint32_t Grenade_UpdatePhysics(int32_t arg1)
+ * Signature : uint32_t Grenade_UpdatePhysics(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_UpdatePhysics(int32_t arg1)
+uint32_t Grenade_UpdatePhysics(int32_t group)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint8_t local_14 [4];
-  int32_t local_10;
-  float local_c;
-  float local_8;
-  float local_4;
+  int32_t resting;
+  uint32_t event8;
+  uint8_t localVar_14 [4];
+  int32_t localVar_10;
+  float localVar_c;
+  float localVar_8;
+  float localVar_4;
 
-  iVal1 = PhysicsObj_IsResting(arg1);
-  if (iVal1 == 0) {
-    local_10 = arg1;
-    uVal2 = Game_GetEvent8(local_14);
-    uVal2 = Game_GetWorld(uVal2);
-    PhysicsObj_Collide(arg1,0x4232674f,0x3f800000,0x3f6b851f,uVal2);
-    if (*(int32_t *)(arg1 + 0x1b8) == 0) {
-      local_c = *(float *)(arg1 + 0x108) * 0.985;
-      local_8 = *(float *)(arg1 + 0x10c) * 0.985;
-      *(float *)(arg1 + 0x108) = local_c;
-      local_4 = *(float *)(arg1 + 0x110) * 0.985;
-      *(float *)(arg1 + 0x10c) = local_8;
-      *(float *)(arg1 + 0x110) = local_4;
-      Body_Update(arg1 + 0xf0);
+  resting = PhysicsObj_IsResting(group);
+  if (resting == 0) {
+    localVar_10 = group;
+    event8 = Game_GetEvent8(localVar_14);
+    event8 = Game_GetWorld(event8);
+    PhysicsObj_Collide(group,0x4232674f,0x3f800000,0x3f6b851f,event8);
+    if (*(int32_t *)(group + 0x1b8) == 0) {
+      localVar_c = *(float *)(group + 0x108) * 0.985;
+      localVar_8 = *(float *)(group + 0x10c) * 0.985;
+      *(float *)(group + 0x108) = localVar_c;
+      localVar_4 = *(float *)(group + 0x110) * 0.985;
+      *(float *)(group + 0x10c) = localVar_8;
+      *(float *)(group + 0x110) = localVar_4;
+      Body_Update(group + 0xf0);
     }
   }
-  return;
+  return 0;
 }

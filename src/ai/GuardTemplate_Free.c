@@ -3,9 +3,9 @@
  *
  * Name      : GuardTemplate_Free
  * Module    : ai
- * Signature : uint32_t GuardTemplate_Free(int32_t arg1)
+ * Signature : uint32_t GuardTemplate_Free(int32_t task)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,39 +15,39 @@
  */
 #include "ai.h"
 
-uint32_t GuardTemplate_Free(int32_t arg1)
+uint32_t GuardTemplate_Free(int32_t task)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
   int32_t * ptrVal2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
+  uint32_t * uintPtr3;
+  int32_t intValue4;
 
-  uPtr1 = *(uint32_t **)(arg1 + 8);
-  if (*uPtr1 != 0) {
-    while (uPtr1 != (uint32_t *)0x0) {
-      ptrVal2 = (int32_t *)*uPtr1;
+  uintPtr1 = *(uint32_t **)(task + 8);
+  if (*uintPtr1 != 0) {
+    while (uintPtr1 != (uint32_t *)0x0) {
+      ptrVal2 = (int32_t *)*uintPtr1;
       if (ptrVal2 == (int32_t *)0x0) {
-        uPtr3 = (uint32_t *)0x0;
+        uintPtr3 = (uint32_t *)0x0;
       }
       else {
-        uPtr3 = (uint32_t *)(-(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2);
+        uintPtr3 = (uint32_t *)(-(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2);
       }
-      ((uint32_t (*)())GuardTemplate_Free)(uPtr1);
-      uPtr1 = uPtr3;
+      ((uint32_t (*)())GuardTemplate_Free)(uintPtr1);
+      uintPtr1 = uintPtr3;
     }
   }
-  if (*(int32_t **)(arg1 + 0x24) != (int32_t *)0x0) {
-    iVal4 = 0;
-    if (0 < **(int32_t **)(arg1 + 0x24)) {
+  if (*(int32_t **)(task + 0x24) != (int32_t *)0x0) {
+    intValue4 = 0;
+    if (0 < **(int32_t **)(task + 0x24)) {
       do {
-        Mem_Free(*(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal4 * 4));
-        *(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal4 * 4) = 0;
-        iVal4 = iVal4 + 1;
-      } while (iVal4 < **(int32_t **)(arg1 + 0x24));
+        Mem_Free(*(uint32_t *)(*(int32_t *)(task + 0x28) + intValue4 * 4));
+        *(uint32_t *)(*(int32_t *)(task + 0x28) + intValue4 * 4) = 0;
+        intValue4 = intValue4 + 1;
+      } while (intValue4 < **(int32_t **)(task + 0x24));
     }
-    Mem_Free(*(uint32_t *)(arg1 + 0x28));
-    *(uint32_t *)(arg1 + 0x28) = 0;
+    Mem_Free(*(uint32_t *)(task + 0x28));
+    *(uint32_t *)(task + 0x28) = 0;
   }
-  Mem_Free(arg1);
-  return;
+  Mem_Free(task);
+  return 0;
 }

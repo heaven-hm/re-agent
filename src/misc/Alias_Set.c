@@ -3,7 +3,7 @@
  *
  * Name      : Alias_Set
  * Module    : misc
- * Signature : uint32_t Alias_Set(char *arg1, char *arg2)
+ * Signature : uint32_t Alias_Set(char * name, char * path)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "misc.h"
 
-uint32_t Alias_Set(char *arg1, char *arg2)
+uint32_t Alias_Set(char * name, char * path)
 {
-  char cVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  char charValue1;
+  int32_t find;
+  int32_t intValue3;
   int32_t * ptrVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  char * cPtr7;
-  char * cPtr8;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  char * charPtr7;
+  char * entryOffset;
 
-  iVal2 = QFile_DeviceIndex(arg2);
-  if (iVal2 != 0) {
-    Alias_Remove(arg1);
-    iVal3 = 0;
+  find = Device_Find(path);
+  if (find != 0) {
+    Alias_Remove(name);
+    intValue3 = 0;
     ptrVal4 = &globalData_009423c0;
     while (*ptrVal4 != 0) {
       ptrVal4 = ptrVal4 + 0x25;
-      iVal3 = iVal3 + 1;
+      intValue3 = intValue3 + 1;
       if (0x94363f < (int32_t)ptrVal4) {
-        return;
+        return 0;
       }
     }
-    uVal5 = 0xffffffff;
+    uintValue5 = 0xffffffff;
     do {
-      cPtr7 = arg1;
-      if (uVal5 == 0) break;
-      uVal5 = uVal5 - 1;
-      cPtr7 = arg1 + 1;
-      cVal1 = *arg1;
-      arg1 = cPtr7;
-    } while (cVal1 != '\0');
-    uVal5 = ~uVal5;
-    cPtr7 = cPtr7 + -uVal5;
-    cPtr8 = &globalData_00942330 + iVal3 * 0x94;
-    for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-      *(uint32_t *)cPtr8 = *(uint32_t *)cPtr7;
-      cPtr7 = cPtr7 + 4;
-      cPtr8 = cPtr8 + 4;
+      charPtr7 = name;
+      if (uintValue5 == 0) break;
+      uintValue5 = uintValue5 - 1;
+      charPtr7 = name + 1;
+      charValue1 = *name;
+      name = charPtr7;
+    } while (charValue1 != '\0');
+    uintValue5 = ~uintValue5;
+    charPtr7 = charPtr7 + -uintValue5;
+    entryOffset = &globalData_00942330 + intValue3 * 0x94;
+    for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+      *((uint32_t *)igi_ptr((uintptr_t)(entryOffset))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr7)));
+      charPtr7 = charPtr7 + 4;
+      entryOffset = entryOffset + 4;
     }
-    for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-      *cPtr8 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-      cPtr8 = cPtr8 + 1;
+    for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+      *entryOffset = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+      entryOffset = entryOffset + 1;
     }
-    uVal5 = 0xffffffff;
+    uintValue5 = 0xffffffff;
     do {
-      cPtr7 = arg2;
-      if (uVal5 == 0) break;
-      uVal5 = uVal5 - 1;
-      cPtr7 = arg2 + 1;
-      cVal1 = *arg2;
-      arg2 = cPtr7;
-    } while (cVal1 != '\0');
-    uVal5 = ~uVal5;
-    cPtr7 = cPtr7 + -uVal5;
-    cPtr8 = &globalData_00942340 + iVal3 * 0x94;
-    for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-      *(uint32_t *)cPtr8 = *(uint32_t *)cPtr7;
-      cPtr7 = cPtr7 + 4;
-      cPtr8 = cPtr8 + 4;
+      charPtr7 = path;
+      if (uintValue5 == 0) break;
+      uintValue5 = uintValue5 - 1;
+      charPtr7 = path + 1;
+      charValue1 = *path;
+      path = charPtr7;
+    } while (charValue1 != '\0');
+    uintValue5 = ~uintValue5;
+    charPtr7 = charPtr7 + -uintValue5;
+    entryOffset = &globalData_00942340 + intValue3 * 0x94;
+    for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+      *((uint32_t *)igi_ptr((uintptr_t)(entryOffset))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr7)));
+      charPtr7 = charPtr7 + 4;
+      entryOffset = entryOffset + 4;
     }
-    for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-      *cPtr8 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-      cPtr8 = cPtr8 + 1;
+    for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+      *entryOffset = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+      entryOffset = entryOffset + 1;
     }
-    (&globalData_009423c0)[iVal3 * 0x25] = iVal2;
+    (&globalData_009423c0)[intValue3 * 0x25] = find;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Parse_While
  * Module    : script
- * Signature : uint32_t Parse_While(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Parse_While(int32_t lex, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "script.h"
 
-uint32_t Parse_While(int32_t arg1, uint32_t *arg2)
+uint32_t Parse_While(int32_t lex, uint32_t * out)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
+  uint32_t * alloc;
+  int32_t intValue2;
 
-  Parse_Keyword(arg1);
-  uPtr1 = (uint32_t *)Mem_Alloc(0x14,4);
-  *uPtr1 = 0;
-  uPtr1[1] = 0;
-  uPtr1[2] = 0;
-  uPtr1[3] = 0;
-  uPtr1[4] = 0;
-  uPtr1[1] = 0;
-  *uPtr1 = 0;
-  uPtr1[2] = 4;
-  *arg2 = uPtr1;
-  iVal2 = Lexer_Next(arg1,arg1 + 8);
-  if ((iVal2 != 0) && (**(char **)(arg1 + 0x1c) == '(')) {
-    iVal2 = Expr_Parse(arg1,uPtr1 + 3,0);
-    if (iVal2 != 0) {
-      iVal2 = Lexer_Next(arg1,arg1 + 8);
-      if (iVal2 != 0) {
-        iVal2 = Parse_Block(arg1,uPtr1 + 4);
-        if (iVal2 != 0) {
+  Parse_Keyword(lex);
+  alloc = (uint32_t *)Mem_Alloc(0x14,4);
+  *alloc = 0;
+  alloc[1] = 0;
+  alloc[2] = 0;
+  alloc[3] = 0;
+  alloc[4] = 0;
+  alloc[1] = 0;
+  *alloc = 0;
+  alloc[2] = 4;
+  *out = alloc;
+  intValue2 = Lexer_Next(lex,lex + 8);
+  if ((intValue2 != 0) && (**(char **)(lex + 0x1c) == '(')) {
+    intValue2 = Expr_Parse(lex,alloc + 3,0);
+    if (intValue2 != 0) {
+      intValue2 = Lexer_Next(lex,lex + 8);
+      if (intValue2 != 0) {
+        intValue2 = Parse_Block(lex,alloc + 4);
+        if (intValue2 != 0) {
           return 1;
         }
       }

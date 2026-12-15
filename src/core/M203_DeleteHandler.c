@@ -3,7 +3,7 @@
  *
  * Name      : M203_DeleteHandler
  * Module    : core
- * Signature : uint32_t M203_DeleteHandler(int32_t arg1)
+ * Signature : uint32_t M203_DeleteHandler(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "core.h"
 
-uint32_t M203_DeleteHandler(int32_t arg1)
+uint32_t M203_DeleteHandler(int32_t group)
 {
-  uint32_t uVal1;
+  uint32_t cutsceneList;
 
-  uVal1 = Game_GetCutsceneList(arg1);
-  QTaskList_Remove(uVal1);
-  uVal1 = Game_GetWorld(arg1);
-  DynCube_Remove(uVal1);
-  if (*(int32_t *)(arg1 + 0x114) != 0) {
-    TaskRef_Remove(*(int32_t *)(arg1 + 0x114));
-    *(uint32_t *)(arg1 + 0x114) = 0;
+  cutsceneList = Game_GetCutsceneList(group);
+  QTaskList_Remove(cutsceneList);
+  cutsceneList = Game_GetWorld(group);
+  DynCube_Remove(cutsceneList);
+  if (*(int32_t *)(group + 0x114) != 0) {
+    TaskRef_Remove(*(int32_t *)(group + 0x114));
+    *(uint32_t *)(group + 0x114) = 0;
   }
-  if (*(int32_t *)(arg1 + 0x118) != 0) {
-    TaskRef_Remove(*(int32_t *)(arg1 + 0x118));
-    *(uint32_t *)(arg1 + 0x118) = 0;
+  if (*(int32_t *)(group + 0x118) != 0) {
+    TaskRef_Remove(*(int32_t *)(group + 0x118));
+    *(uint32_t *)(group + 0x118) = 0;
   }
-  return;
+  return 0;
 }

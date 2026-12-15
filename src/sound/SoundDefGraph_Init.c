@@ -17,7 +17,7 @@
 
 uint32_t SoundDefGraph_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -28,34 +28,34 @@ uint32_t SoundDefGraph_Init(void)
   uint16_t extraOutVar06;
   uint16_t extraOutVar07;
 
-  uVal1 = Task_GetRootType(0x200,0);
-  uVal1 = TaskType_New(string_SoundDefGraph_0054dadc,0x188,uVal1);
-  globalData_0054dad8 = (uint16_t)uVal1;
+  rootType = Task_GetRootType(0x200,0);
+  rootType = TaskType_New(string_SoundDefGraph_0054dadc,0x188,rootType);
+  globalData_0054dad8 = (uint16_t)rootType;
   globalData_0054dada = globalData_0054dad8;
-  QTask_RemoveEventCallback(uVal1,0,SoundDefGraph_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),1,SoundDefGraph_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),2,SoundDefGraph_Delete);
-  uVal1 = SoundSysMicrophone_GetPlayEvent(SoundDefGraph_Play);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),uVal1);
-  uVal1 = Sound_GetListEvent(SoundDefGraph_Write);
-  QTask_RemoveEventCallback(globalData_0054dad8,uVal1);
-  uVal1 = Sound_GetFindEvent(SoundDefGraph_Find);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),uVal1);
-  uVal1 = Sound_GetNameEvent(SoundDefGraph_GetName);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),uVal1);
-  uVal1 = Sound_GetSetPosEvent(SoundDef_SetPos);
-  QTask_RemoveEventCallback(globalData_0054dad8,uVal1);
-  uVal1 = Sound_GetSetVolumeEvent(SoundDefGraph_SetVolume);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),uVal1);
-  uVal1 = Sound_GetSetPitchEvent(SoundDefGraph_SetPitch);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),uVal1);
-  uVal1 = Sound_GetSetGlobalEvent(SoundDef_SetGlobal);
-  QTask_RemoveEventCallback(globalData_0054dad8,uVal1);
-  uVal1 = Sound_GetRangeEvent(SoundDefGraph_GetRange);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),uVal1);
-  uVal1 = Sound_GetDurationEvent(SoundDefGraph_GetDuration);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),uVal1);
-  uVal1 = Sound_GetStopEvent(SoundDefGraph_Stop);
-  QTask_TriggerEvent(globalData_0054dad8,uVal1);
-  return;
+  TaskType_SetHandler(rootType,0,SoundDefGraph_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),1,SoundDefGraph_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),2,SoundDefGraph_Delete);
+  rootType = SoundSysMicrophone_GetPlayEvent(SoundDefGraph_Play);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),rootType);
+  rootType = Sound_GetListEvent(SoundDefGraph_Write);
+  TaskType_SetHandler(globalData_0054dad8,rootType);
+  rootType = Sound_GetFindEvent(SoundDefGraph_Find);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),rootType);
+  rootType = Sound_GetNameEvent(SoundDefGraph_GetName);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),rootType);
+  rootType = Sound_GetSetPosEvent(SoundDef_SetPos);
+  TaskType_SetHandler(globalData_0054dad8,rootType);
+  rootType = Sound_GetSetVolumeEvent(SoundDefGraph_SetVolume);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),rootType);
+  rootType = Sound_GetSetPitchEvent(SoundDefGraph_SetPitch);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),rootType);
+  rootType = Sound_GetSetGlobalEvent(SoundDef_SetGlobal);
+  TaskType_SetHandler(globalData_0054dad8,rootType);
+  rootType = Sound_GetRangeEvent(SoundDefGraph_GetRange);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),rootType);
+  rootType = Sound_GetDurationEvent(SoundDefGraph_GetDuration);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),rootType);
+  rootType = Sound_GetStopEvent(SoundDefGraph_Stop);
+  TaskType_SetHandler2(globalData_0054dad8,rootType);
+  return 0;
 }
