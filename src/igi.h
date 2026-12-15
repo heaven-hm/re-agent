@@ -1,0 +1,95 @@
+/*
+ * Project I.G.I. (2000) - shared declarations for the reconstruction.
+ *
+ * The retail executable is 32-bit x86 Windows code built by MSVC 6. Ghidra
+ * prints its own placeholder types; the aliases below give them fixed-width
+ * C11 names, and the helpers replace Ghidra's byte-manipulation pseudocode
+ * with ordinary calls that can be read and checked.
+ */
+#ifndef IGI_H
+#define IGI_H
+
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+#include "natives.h"
+
+/* Address of an indirect call target in the retail image. */
+typedef void (*CodePointer)(void);
+
+/* Read the 8-bit subpiece at byte offset 0..3 of a value. */
+static inline uint8_t igi_subpiece8(const void *base, unsigned offset) {
+    uint8_t result;
+    memcpy(&result, (const uint8_t *)base + offset, sizeof result);
+    return result;
+}
+
+/* Read the 16-bit subpiece at an even byte offset of a value. */
+static inline uint16_t igi_subpiece16(const void *base, unsigned offset) {
+    uint16_t result;
+    memcpy(&result, (const uint8_t *)base + offset, sizeof result);
+    return result;
+}
+
+/* Read the 32-bit subpiece at byte offset 0..3 of a value. */
+static inline uint32_t igi_subpiece32(const void *base, unsigned offset) {
+    uint32_t result;
+    memcpy(&result, (const uint8_t *)base + offset, sizeof result);
+    return result;
+}
+
+/* Read the 64-bit subpiece at byte offset 0..3 of a value. */
+static inline uint64_t igi_subpiece64(const void *base, unsigned offset) {
+    uint64_t result;
+    memcpy(&result, (const uint8_t *)base + offset, sizeof result);
+    return result;
+}
+
+/* Read the 80-bit x87 value at a byte offset of a wider value. */
+static inline long double igi_subpiece80(const void *base, unsigned offset) {
+    unsigned char buffer[16] = {0};
+    long double result;
+    memcpy(buffer, (const uint8_t *)base + offset, 10);
+    memcpy(&result, buffer, sizeof result);
+    return result;
+}
+
+/* Write a 32-bit subpiece at a byte offset of a wider value. */
+static inline void igi_store_subpiece8(void *base, unsigned offset, uint8_t value) {
+    memcpy((uint8_t *)base + offset, &value, sizeof value);
+}
+
+/* Write a 16-bit subpiece at a byte offset of a wider value. */
+static inline void igi_store_subpiece16(void *base, unsigned offset, uint16_t value) {
+    memcpy((uint8_t *)base + offset, &value, sizeof value);
+}
+
+/* Write a 32-bit subpiece at a byte offset of a wider value. */
+static inline void igi_store_subpiece32(void *base, unsigned offset, uint32_t value) {
+    memcpy((uint8_t *)base + offset, &value, sizeof value);
+}
+
+/* Write a 64-bit subpiece at a byte offset of a wider value. */
+static inline void igi_store_subpiece64(void *base, unsigned offset, uint64_t value) {
+    memcpy((uint8_t *)base + offset, &value, sizeof value);
+}
+
+/* Write an 80-bit x87 subpiece at a byte offset of a wider value. */
+static inline void igi_store_subpiece80(void *base, unsigned offset, long double value) {
+    unsigned char buffer[16] = {0};
+    memcpy(buffer, &value, sizeof value < 16 ? sizeof value : 10);
+    memcpy((uint8_t *)base + offset, buffer, 10);
+}
+
+/* Join two 32-bit halves into the 80-bit x87 value Ghidra prints as CONCAT44. */
+static inline long double concatExtended(uint32_t high, uint32_t low) {
+    unsigned char buffer[16] = {0};
+    long double result;
+    memcpy(buffer, &low, 4);
+    memcpy(buffer + 4, &high, 4);
+    memcpy(&result, buffer, sizeof result);
+    return result;
+}
+
+#endif

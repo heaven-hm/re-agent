@@ -1,0 +1,57 @@
+/*
+ * Project I.G.I. (2000) - decompiled function 00491700
+ *
+ * Name      : Display_Open
+ * Module    : display
+ * Signature : void Display_Open(void)
+ * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
+ * Naming    : reference-verified-callgraph (callgraph)
+ * Target    : IGI.EXE, US retail v1.0
+ * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ *
+ * Recovered with Ghidra 12.2 from the retail executable. The C below is a
+ * reading aid for the original machine code, not the original source.
+ * See docs/EVIDENCE.md for how each function was recovered and named.
+ */
+#include "display.h"
+
+void Display_Open(void)
+{
+  uint32_t localValue_8;
+  uint32_t localValue_4;
+
+  if (globalData_005ca02c == '\0') {
+    igi_subpiece8((const void *)&(globalData_005c9fa8), 0) = 0;
+    globalData_00542314 = RenderMode_CreateMethod(string_DisplayOpen_00542430);
+    globalData_00542318 = RenderMode_CreateMethod(string_DisplayClose_00542420);
+    globalData_0054231c = RenderMode_CreateMethod(string_DisplaySetMode_00542410);
+    globalData_00542320 = RenderMode_CreateMethod(string_DisplayUnsetMode_005423fc);
+    _globalData_00542324 = RenderMode_CreateMethod(string_DisplayRestore_005423ec);
+    globalData_00542328 = RenderMode_CreateMethod(string_DisplayVSync_005423dc);
+    globalData_0054232c = RenderMode_CreateMethod(string_DisplaySwapBuffers_005423c8);
+    globalData_00542330 = RenderMode_CreateMethod(string_DisplayClear_005423b8);
+    globalData_00542334 = RenderMode_CreateMethod(&globalData_005423b0);
+    globalData_00542310 = RenderMode_CreateMethod(string_GetGFXCaps_005423a4);
+    globalData_005ca02d = 0;
+    globalData_00c10384 = 0;
+    Display_ClearCallbacks();
+    AnimSound_LoadParameters();
+    globalData_00542340 = Primitive_Register(string_ClipWindowPrimitive_00542390);
+    globalData_00542338 = Primitive_Register(string_BlitPrimitive_00542380);
+    globalData_0054233c = Primitive_Register(string_SnapshotPrimitive_0054236c);
+    Display_Direct3D();
+    Display_Offscreenbuffer();
+    localValue_8 = Display_GetOpenMethod();
+    localValue_4 = 0;
+    RenderMode_ForEach(DisplayRender_Invoke3,&localValue_8);
+    Error_SetHandler(Display_ErrorHandler);
+    Warning_SetHandler(DisplayRender_Invoke4);
+    Error_SetMessageBoxHandler(DisplayRender_Invoke4);
+    globalData_005ca02c = 1;
+    return;
+  }
+  Error_Show(string_Display_can_only_be_opened_once_0054243c);
+  do {
+                    // WARNING: Do nothing block with infinite loop
+  } while( true );
+}

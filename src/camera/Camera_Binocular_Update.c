@@ -1,0 +1,57 @@
+/*
+ * Project I.G.I. (2000) - decompiled function 00483D80
+ *
+ * Name      : Camera_Binocular_Update
+ * Module    : camera
+ * Signature : void Camera_Binocular_Update(int32_t parameter1)
+ * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
+ * Naming    : catalog (catalog-only)
+ * Target    : IGI.EXE, US retail v1.0
+ * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ *
+ * Recovered with Ghidra 12.2 from the retail executable. The C below is a
+ * reading aid for the original machine code, not the original source.
+ * See docs/EVIDENCE.md for how each function was recovered and named.
+ */
+#include "camera.h"
+
+void Camera_Binocular_Update(int32_t parameter1)
+{
+  float floatValue1;
+  int32_t integerValue2;
+
+  integerValue2 = HumanCamera_HasKiller(parameter1);
+  if ((integerValue2 == 0) || ((*(uint8_t *)(parameter1 + 0x124) & 1) == 0)) {
+    if (*(float *)(parameter1 + 0x114) <= *(float *)(parameter1 + 0x110)) {
+      if ((*(float *)(parameter1 + 0x114) < *(float *)(parameter1 + 0x110)) &&
+         (floatValue1 = *(float *)(parameter1 + 0x110) - 341.33334, *(float *)(parameter1 + 0x110) = floatValue1,
+         floatValue1 < *(float *)(parameter1 + 0x114))) {
+        *(uint32_t *)(parameter1 + 0x110) = *(uint32_t *)(parameter1 + 0x114);
+      }
+    }
+    else {
+      floatValue1 = *(float *)(parameter1 + 0x110) + 341.33334;
+      *(float *)(parameter1 + 0x110) = floatValue1;
+      if (*(float *)(parameter1 + 0x114) < floatValue1) {
+        *(uint32_t *)(parameter1 + 0x110) = *(uint32_t *)(parameter1 + 0x114);
+      }
+    }
+    integerValue2 = Game_CheatKeyDown(0x49);
+    if (integerValue2 != 0) {
+      *(float *)(parameter1 + 0x114) = *(float *)(parameter1 + 0x114) - 512.0;
+    }
+    integerValue2 = Game_CheatKeyDown(0x51);
+    if (integerValue2 != 0) {
+      *(float *)(parameter1 + 0x114) = *(float *)(parameter1 + 0x114) + 512.0;
+    }
+    HumanCamera_DeathCameraCollide(parameter1,globalData_00bc20f8 * 0.69813174,globalData_00bc20f4 * 0.69813174);
+    if (*(float *)(parameter1 + 0x108) < -1.3089969) {
+      *(uint32_t *)(parameter1 + 0x108) = 0xbfa78d36;
+      return;
+    }
+    if (1.3089969 < *(float *)(parameter1 + 0x108)) {
+      *(uint32_t *)(parameter1 + 0x108) = 0x3fa78d36;
+    }
+  }
+  return;
+}

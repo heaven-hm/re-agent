@@ -1,0 +1,35 @@
+/*
+ * Project I.G.I. (2000) - decompiled function 00489640
+ *
+ * Name      : AIDetection_AddMaskType
+ * Module    : ai
+ * Signature : int32_t AIDetection_AddMaskType(uint16_t parameter1)
+ * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
+ * Naming    : reference-verified-callgraph (callgraph)
+ * Target    : IGI.EXE, US retail v1.0
+ * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ *
+ * Recovered with Ghidra 12.2 from the retail executable. The C below is a
+ * reading aid for the original machine code, not the original source.
+ * See docs/EVIDENCE.md for how each function was recovered and named.
+ */
+#include "ai.h"
+
+int32_t AIDetection_AddMaskType(uint16_t parameter1)
+{
+  int16_t *shortPointer1;
+  int32_t integerValue2;
+
+  integerValue2 = 0;
+  shortPointer1 = &globalData_005c8ac4;
+  do {
+    if (*shortPointer1 == 0x181) {
+      (&globalData_005c8ac4)[integerValue2] = parameter1;
+      return 1 << ((uint8_t)integerValue2 & 0x1f);
+    }
+    shortPointer1 = shortPointer1 + 1;
+    integerValue2 = integerValue2 + 1;
+  } while ((int32_t)shortPointer1 < 0x5c8b04);
+  Warning_Show(string_AIDetection_QTask_mask_is_full_00541280);
+  return 0;
+}

@@ -1,0 +1,31 @@
+/*
+ * Project I.G.I. (2000) - decompiled function 0048F020
+ *
+ * Name      : FX_Germany
+ * Module    : fx
+ * Signature : void FX_Germany(void)
+ * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
+ * Naming    : catalog (catalog-only)
+ * Target    : IGI.EXE, US retail v1.0
+ * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ *
+ * Recovered with Ghidra 12.2 from the retail executable. The C below is a
+ * reading aid for the original machine code, not the original source.
+ * See docs/EVIDENCE.md for how each function was recovered and named.
+ */
+#include "fx.h"
+
+void FX_Germany(void)
+{
+  int32_t integerValue1;
+
+  if ((char)globalData_005c8c20 == '\0') {
+    GetLocaleInfoA(0x400,0x1002,(LPSTR)&globalData_005c8c20,0x100);
+    integerValue1 = Unresolved_004A5980((char *)&globalData_005c8c20,string_Germany_00541d60);
+    if (integerValue1 == 0) {
+      AppContext_SetGerman(1);
+    }
+  }
+  AppContext_SetActiveCallback(0,0);
+  return;
+}
