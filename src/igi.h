@@ -5,6 +5,10 @@
  * prints its own placeholder types; the aliases below give them fixed-width
  * C11 names, and the helpers replace Ghidra's byte-manipulation pseudocode
  * with ordinary calls that can be read and checked.
+ *
+ * Compiles on any host: the Windows boundary lives in win32.h, the data
+ * symbols the code names live in globals.h, and platform/ supplies the
+ * imported functions at link time.
  */
 #ifndef IGI_H
 #define IGI_H
@@ -12,17 +16,16 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "win32.h"
 
 /* Address of an indirect call target in the retail image. */
-typedef void (*CodePointer)(void);
+typedef uint32_t (*CodePointer)();
 
+#include "globals.h"
 #include "natives.h"
-
-/* Address of an indirect call target in the retail image. */
-typedef void (*CodePointer)(void);
 
 /* Read the 8-bit subpiece at byte offset 0..3 of a value. */
 static inline uint8_t igi_subpiece8(const void *base, unsigned offset) {
@@ -96,6 +99,55 @@ static inline long double concatExtended(uint32_t high, uint32_t low) {
     memcpy(buffer + 4, &high, 4);
     memcpy(&result, buffer, sizeof result);
     return result;
+}
+
+/* The decompiler prints `(float)pointer` where the target reinterprets the
+ * pointer's value as a floating-point number. */
+static inline float igi_pointer_float(const void *pointer) {
+    return (float)(uintptr_t)pointer;
+}
+
+static inline double igi_pointer_double(const void *pointer) {
+    return (double)(uintptr_t)pointer;
+}
+
+/* Read a pointer stored in the low 32 bits of a value. */
+static inline void *igi_read_pointer32(const void *base, unsigned offset) {
+    return (void *)(uintptr_t)igi_subpiece32(base, offset);
+}
+
+/* Reinterpret a float's bit pattern. */
+static inline uint32_t igi_float_bits(float value) {
+    uint32_t bits;
+    memcpy(&bits, &value, sizeof bits);
+    return bits;
+}
+
+/* Shift an x87 extended-precision value treated as a 128-bit bit string. */
+static inline uint64_t igi_extended_shift(long double value, unsigned shift) {
+    unsigned char bytes[16] = {0};
+    uint64_t low;
+    uint64_t high;
+    memcpy(bytes, &value, sizeof value < sizeof bytes ? sizeof value : sizeof bytes);
+    memcpy(&low, bytes, sizeof low);
+    memcpy(&high, bytes + sizeof low, sizeof high);
+    if (shift >= 64) {
+        return shift >= 128 ? 0 : high >> (shift - 64);
+    }
+    if (shift == 0) {
+        return low;
+    }
+    return (low >> shift) | (high << (64 - shift));
+}
+
+/* Copy the value of an expression into a byte array. */
+static inline void igi_assign_bytes(void *target, size_t targetSize,
+                                    const void *source, size_t sourceSize) {
+    size_t size = targetSize < sourceSize ? targetSize : sourceSize;
+    memcpy(target, source, size);
+    if (targetSize > size) {
+        memset((uint8_t *)target + size, 0, targetSize - size);
+    }
 }
 
 #endif
