@@ -9,7 +9,7 @@
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
- * Recovered with Ghidra 12.2 from the retail executable. The C below is a
+ * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
@@ -17,23 +17,23 @@
 
 uint32_t CarAI_Create(int32_t aiState)
 {
-  *(uint32_t *)(aiState + 0x28) = 0xffffffff;
-  *(uint32_t *)(aiState + 0x20) = 0xffffffff;
-  *(uint32_t *)(aiState + 0x24) = 0xffffffff;
-  *(uint32_t *)(aiState + 0x2c) = 0;
-  *(uint32_t *)(aiState + 0x4c) = 0;
-  *(uint32_t *)(aiState + 0x50) = 0;
-  *(uint32_t *)(aiState + 0x30) = 0;
-  *(uint8_t *)(aiState + 0x54) = 0;
-  *(uint32_t *)(aiState + 0x58) = 0;
-  *(uint32_t *)(aiState + 0x5c) = 0;
-  *(uint32_t *)(aiState + 0x60) = 0;
-  *(uint32_t *)(aiState + 100) = 0;
-  *(uint32_t *)(aiState + 0x68) = 0;
-  *(uint32_t *)(aiState + 0x70) = 0;
-  *(uint32_t *)(aiState + 0x78) = 0;
-  *(uint32_t *)(aiState + 0x74) = 0;
-  *(uint32_t *)(aiState + 0x7c) = 0;
-  *(uint32_t *)(aiState + 0x80) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x28)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x20)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x24)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x2c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x4c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x50)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x30)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((aiState + 0x54)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x58)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x5c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x60)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 100)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x68)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x70)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x78)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x74)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x7c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x80)))) = 0;
   return 0;
 }

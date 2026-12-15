@@ -1,0 +1,195 @@
+# Native C integration pipeline
+
+`tools/gen_src_bridge.py` classifies the recovered `src/` functions and emits the
+native entry hooks, dispatch tables and reports.  This page records the ABI and
+safety rules, the diagnostics it writes, and the remaining work for a standalone
+native build.
+
+## Pipeline stages
+
+| Stage | Meaning |
+| --- | --- |
+| `parse` | Source file has no decompiled address or C signature. |
+| `excluded` | Address is listed in `tools/difftest_exclusions.txt`. |
+| `symbol-resolution` | No `symbols/symbols.tsv` row for the address (`missing-symbol`). |
+| `binary-analysis` | Address is missing or bad in the retail analysis (`binary-analysis-failed`). |
+| `reserved` | Address is reserved / CRT (`crt-or-reserved`). |
+| `safety` | Source-body rule or stack-frame rule rejected the function. |
+| `abi` | Binary ABI rule rejected the function. |
+| `evidence` | Caller/return evidence rejected the function (`misdecompiled-ret-eax`). |
+| `dependency-pruning` | Function passed initial checks but calls an unsafe callee, takes a function pointer, or has a call/arity mismatch. |
+
+A source file is rejected at exactly one primary stage and gets at most one
+primary reason.  Later dependency pruning is recorded separately from the initial
+decision, and `all_reasons` lists extra observations for debugging.  The reports
+are:
+
+- `build/gen/src_native_rejections.json` - every rejected file with address,
+  function name, primary stage/reason, `addressable`, evidence, and `all_reasons`.
+- `build/gen/src_native_coverage.json` - total, parsed, verified-address, eligible,
+  active, registered-hook, catalog-only, rejected, and trampoline counts.
+  `runtime_invoked_functions` is `null` at build time.
+- `build/gen/src_native_report.txt` - human-readable summary with every rejection
+  category and stage.
+
+Source-file counts are not gameplay coverage.  Runtime invocation is reported
+separately by the instrumentation below.
+
+## ABI classification (`tools/abi_analysis.py`)
+
+- **Register arguments.** `AbiModel` decodes every instruction with Capstone and
+  runs a must-defined dataflow over the function CFG.  It tracks `EAX`, `ECX`,
+  `EDX`, `EBX`, `ESI`, `EDI`, and `EBP` with byte-lane masks for partial aliases
+  (`AL/AH/AX`, ...).  `xor reg, reg` and `sub reg, reg` define the register;
+  `push reg` saves it without reading it as an argument; direct calls clobber
+  `EAX/ECX/EDX`.  A read of an undefined lane is rejected with
+  `reads-<reg>-input` and the instruction address/masks as evidence.
+- **Interprocedural check.** Requirements for `ECX/EDX` propagate from callees
+  to direct callers to a fixed point.  A caller that sets `ECX` before the call
+  is accepted; one that does not is rejected with `from_call: true`.
+- **Call-site evidence.** `call_site_stack_evidence()` records argument pushes in
+  the basic block and immediate stack cleanup for direct call sites as diagnostic
+  evidence (not a gate, because callers may reserve space in the prologue).
+- **x87.** Instructions are checked with Capstone's `X86_GRP_FPU` group, so
+  prefixed opcodes (`66 d9 e8`, `f3 d9 e8`, segment prefixes) are detected.
+  x87 functions stay rejected (`uses-x87`) until their floating-point convention
+  and runtime semantics are supported.
+- **Narrow stack reads.** ESP/EBP offsets are tracked over the CFG.  Byte/word
+  reads from incoming slots (offset >= 4 relative to entry) are rejected
+  (`narrow-stack-param`); reads from locals are accepted.  Upper-bit garbage in
+  a caller-pushed narrow argument makes direct 32-bit widening unsafe.
+- **Calling convention.** `ret imm` is rejected as `stdcall-ret-imm`;
+  `retf`/`iret` are `special-ret`; segment use is `uses-seg`; bad decoding is
+  `bad-cfg`; tail calls are rejected.  Return width uses the existing binary
+  return-mask detector and caller-reads-EAX evidence.
+
+## Guest pointers, host pointers, and source safety
+
+The runtime maps `g_mem` at a 4 GiB-aligned base.  Therefore a host pointer
+inside guest memory has the guest address in its low 32 bits:
+
+- guest address -> host pointer: `igi_ptr((uintptr_t)addr)` or `src_ptr(addr)`
+  (`g_mem + addr`, NULL for 0);
+- host pointer inside `g_mem` -> guest address: low 32 bits (the generated entry
+  hooks cast the host pointer to `uint32_t`; the 4 GiB alignment makes this the
+  guest address);
+- host stack buffer passed to a non-active guest callee through a generated
+  trampoline: `guest_call_host()` temporarily mirrors the buffer into guest
+  stack memory and copies changes back.  This is a temporary adapter; it is not a
+  recovered stack-frame layout and does not allow pointers to escape after the
+  call.
+
+`src_body_is_safe()` keeps these rules:
+
+- pointer locals must be assigned through an explicit adapter (`igi_ptr(`),
+  address-of, string literal, null, or another pointer local;
+- raw `uintptr_t`, `size_t`, `long`, `intptr_t`, etc. are rejected
+  (`host-width-type`), except inside the explicit `igi_ptr((uintptr_t)...)`
+  wrapper (including multi-line formatting);
+- multi-level pointer dereferences are rejected (`multi-level-ptr`);
+- address-of a `localVar_`/`stack`/`paramN` escaping to host memory is rejected
+  (`takes-host-stack-addr`);
+- `CodePointer`, `extraOut`, `inEax`, `unaff`, helper subpiece tokens, `float`/
+  `double`, and untyped `&globalData_` arithmetic are rejected;
+- indirect calls in the C body are rejected (`indirect-call`).
+
+### Function pointers and indirect calls
+
+The pipeline currently rejects C bodies that call through a function pointer
+(`indirect-call`) or take a function pointer value (`takes-func-ptr`).  Calls to
+inactive functions go through generated trampolines that execute the original
+guest code, so guest function-pointer tables (`CodePointer`) stay inside the
+guest for those callees.  A standalone native adapter must represent a guest
+function address explicitly (32-bit guest address + calling convention/arity
+adapter, distinct from a host function pointer).  Until that representation and
+its tests exist, functions with direct or indirect C function-pointer use stay
+rejected.
+
+### Stack-frame recovery
+
+`stack-frame-pseudo-locals` and `stack-struct-locals` are retained.  The
+decompiler output does not preserve enough offset/size/alignment/overlap
+information to rebuild the original IA-32 frame objects reliably.  Host-local
+arrays and scalar locals are not guaranteed to match the retail stack layout.
+The assessment is therefore: keep rejecting these cases; a future recovery pass
+must extract frame metadata from the binary (stack pointer deltas and access
+widths per local) and emit an explicit recovered-frame representation before the
+gate can be relaxed.
+
+## Runtime instrumentation
+
+The generated `src_dispatch.c` contains per-active-function atomically updated
+counters keyed by the sorted `g_src_active_meta` entry and per-trampoline
+execution counters.  Counters are only incremented when `IGI_NATIVE_STATS` is
+set (non-zero) or `IGI_RUNTIME_REPORT` is set.  Otherwise the hook has a single
+predicted-not-taken branch and no counter updates.
+
+- `IGI_NATIVE_STATS=1` enables counters; the report is written at exit to
+  `build/reports/native_runtime_coverage.json` (or `IGI_RUNTIME_REPORT` path).
+- `IGI_RUNTIME_REPORT=/path/report.json` enables counters and writes to that path
+  at exit.  Parent directories are created.
+- The difftest stdio server accepts `REPORT <path>` to write the report on
+  demand (`tests/emu.py: Emu.report()`).
+
+Report fields:
+
+- per active function: address, symbol, module, `hook_registered`,
+  `hook_entered`, `returned_ok`, `guest_fallback_invoked`, `native_failed`,
+  `differential_mismatch`;
+- per trampoline: address, symbol, `generated` (always true for emitted wrappers),
+  and `executed` (actual invocation count);
+- totals, including `active_functions_executed` and `trampolines_executed`.
+
+`capture.c` (IGI_NATIVE_CHECK) and `difftest.c` record differential mismatches;
+a fault during the native phase records `native_failed`.  A registered hook with
+zero `hook_entered` is reported as unexercised, never as covered.
+
+## Tests
+
+- `tests/test_abi_analysis.py` - synthetic CFG/ABI cases: register inputs,
+  partial lanes, xor initialization, branches/loops, x87 prefixes, narrow stack
+  parameters/local vs parameter, cdecl vs stdcall, interprocedural propagation.
+- `tests/test_source_bridge.py` - pointer/cast/indirect/global/stack-address
+  safety rules and evidence.
+- `tests/test_native_instrumentation.py` - targeted `AddAmmo_Changed`
+  (`0x0046DCB0`) hook registration, dispatch, argument conversion,
+  return/fallback counters, disabled gating, `IGI_RUNTIME_REPORT` exit write.
+- `tests/test_new_active_functions.py` - targeted differential checks for 16 of
+  the newly activated functions (clean guest state or simple global-pointer
+  fixtures), plus ABI and source-safety checks for all 24 newly activated files.
+  The 8 remaining fixtures gaps are `Asm_AddLabelRef`, `Asm_NextToken`,
+  `Flow_DeleteHandler`, `LevelLoad`, `GraphStream_ReadBlob`,
+  `GraphStream_WriteBlob`, `StatusMessages_Load`, and `Text_Load`; they pass the
+  full classifier but need engine file/resource/global setup for differential
+  execution.
+
+## Standalone rebuild audit
+
+`IGI.EXE` is still required both at build time and at runtime:
+
+- **Build time:** CMake requires `IGI_EXE`; `tools/gen_src_bridge.py` runs
+  `Analyzer` on it and `tools/recomp/gen.py` recompiles every function to
+  `build/gen/funcs_*.c` and `dispatch_table.c`; symbol/evidence data comes from
+  analysis of the same executable.
+- **Runtime:** `runtime/src/main.c:load_exe()` opens the executable path and
+  copies its headers/sections into `g_mem`; `igi_recomp` (generated from the
+  executable) supplies every function not in `igi_src_active`; generated
+  trampolines call `guest_call`/`guest_call_host` into that recompiled code;
+  IAT slots are filled with runtime thunks; `src_win32_bridge.c` bridges Win32
+  imports to the SDL2/OpenGL shims.
+
+Migration plan to remove the runtime dependency:
+
+1. Emit the initial guest image (sections, data, import fixups) from build-time
+   analysis as generated data/assets so `load_exe()` is no longer needed.
+2. Move functions from `igi_recomp` into `igi_src_active` with native C
+   implementations; keep the recompiled path only as a development oracle.
+3. Replace remaining guest calls/trampolines and guest function-pointer tables
+   with explicit native adapters (guest function address + ABI metadata).
+4. Recover stack-frame objects and narrow-argument/widening semantics where the
+   gates currently reject.
+5. Remove `igi_recomp` and guest execution from the production target, keeping
+   optional development-only differential verification against `IGI.EXE`.
+
+Until all five steps are done, the native C integration is not a standalone
+build: the original executable remains a requirement at build time and runtime.

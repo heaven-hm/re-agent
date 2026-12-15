@@ -169,23 +169,36 @@ def build_caller_reads_eax_set(funcs: dict, an: Analyzer) -> set[int]:
 
 
 def x86_zeros_eax_before_all_rets(fn) -> bool:
-    """True if every `ret` in `fn` is preceded in its block by an instruction that writes 0 or a result to eax/al/ax."""
+    """True if the last write to eax before every `ret` in its block stores zero."""
+    from capstone import x86_const as X
+    eax_regs = {X.X86_REG_EAX, X.X86_REG_AX, X.X86_REG_AL, X.X86_REG_AH}
     addrs = sorted(fn.insns)
     ret_indices = [i for i, a in enumerate(addrs) if fn.insns[a].mnem in ("ret", "retn")]
     if not ret_indices:
         return False
     for ri in ret_indices:
         zeroed = False
-        for pi in range(ri - 1, max(-1, ri - 8), -1):
+        for pi in range(ri - 1, max(-1, ri - 16), -1):
             a = addrs[pi]
             ins = fn.insns[a]
             t = ins.text
-            if ins.mnem in ("xor", "sub") and t.endswith("eax, eax"):
+            zeroing = (
+                (ins.mnem in ("xor", "sub") and t.endswith("eax, eax"))
+                or (ins.mnem == "mov" and re.match(r"^mov\s+eax,\s*0(?:x0+)?$", t))
+                or (ins.mnem == "and" and re.match(r"^and\s+eax,\s*0(?:x0+)?$", t))
+            )
+            if zeroing:
                 zeroed = True
                 break
-            if ins.mnem == "mov" and re.match(r"^mov\s+(?:eax|al|ax),\s*0(?:x0+)?$", t):
-                zeroed = True
-                break
+            wrote_eax = False
+            try:
+                _reads, writes = ins.raw.regs_access()
+                wrote_eax = any(w in eax_regs for w in writes)
+            except Exception:
+                wrote_eax = bool(re.match(r"^(?:mov|xor|sub|and|or|add|lea|pop|imul|mul|div|idiv|shl|shr|sar|rol|ror|neg|not|inc|dec|cdq|cwde|xchg)\b.*?\b(?:eax|ax|al|ah)\b", t))
+            if wrote_eax:
+                # A non-zero write replaces eax before ret.
+                return False
             if a in fn.block_starts or ins.mnem == "call" or ins.mnem.startswith("j"):
                 break
         if not zeroed:
@@ -415,7 +428,10 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     multi = re.search(r"\*\s*\*", body)
     if multi:
         return fail("multi-level-ptr", "nested pointer dereference")
-    stripped_body = re.sub(r"igi_ptr\(\(uintptr_t\)", "", body)
+    # The explicit guest-pointer adapter uses uintptr_t safely; ignore those
+    # casts (including multi-line formatting) when checking for raw host-width
+    # types elsewhere in the body.
+    stripped_body = re.sub(r"igi_ptr\s*\(\s*\(\s*uintptr_t\s*\)", "igi_ptr((", body)
     hw = re.search(r"\b(?:long|size_t|ssize_t|intptr_t|uintptr_t|UINT_PTR|ULONG_PTR|LONG_PTR|INT_PTR|DWORD_PTR)\b", stripped_body)
     if hw:
         return fail("host-width-type", hw.group(0), token=hw.group(0))
@@ -439,7 +455,7 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
             continue
         if not s.endswith(";"):
             break
-        dm = re.match(r"^(?P<t>[A-Za-z_][\w\s\*]*?)\s+(?P<n>[A-Za-z_]\w*)\s*(?:\[[^\]]*\])?;$", s)
+        dm = re.match(r"^(?P<t>[A-Za-z_][\w\s\*]*?)\s*(?P<n>[A-Za-z_]\w*)\s*(?:\[[^\]]*\])?;$", s)
         if dm and is_pointer_ctype(dm.group("t")):
             ptr_locals.add(dm.group("n"))
     for pname in sorted(ptr_locals):
@@ -466,6 +482,7 @@ def main() -> int:
     an = Analyzer(args.exe)
     funcs, _ = an.run()
     funcs = {e: f for e, f in funcs.items() if not f.bad}
+    abi_model = abi_analysis.AbiModel(funcs, an)
     caller_reads_eax = build_caller_reads_eax_set(funcs, an)
     inferred_void_addrs: set[int] = set()
     reserved = load_reserved_addresses()
@@ -599,7 +616,7 @@ def main() -> int:
             reject(p, "safety", "stack-struct-locals",
                    {"arrays": sorted(_lv_arr)[:8], "scalar_locals": sorted(_lv - _lv_arr)[:8]})
             continue
-        ok_bin, r_bin, ev_bin = abi_analysis.cdecl_clean_single(funcs[addr], an)
+        ok_bin, r_bin, ev_bin = abi_model.cdecl_clean(addr)
         if not ok_bin:
             reject(p, "abi", r_bin, ev_bin)
             continue
@@ -649,7 +666,7 @@ def main() -> int:
         if any(not is_safe_scalar_or_ptr_ctype(pt, allow_void=False) for pt, _ in c_params):
             callee_unsafe[name] = "unsafe-param-type"
             continue
-        ok_stack, r_stack, _ = abi_analysis.stack_abi_single(funcs[c_addr], an)
+        ok_stack, r_stack, _ = abi_model.stack_abi(c_addr)
         if not ok_stack:
             callee_unsafe[name] = f"non-stack-abi:{r_stack}"
             continue
@@ -736,6 +753,15 @@ def main() -> int:
                 kept_files.append(p)
                 kept_entries.append(entry)
             else:
+                callee_name = ev_call.get("callee") if isinstance(ev_call, dict) else None
+                if callee_name and callee_name in parsed_by_name:
+                    caddr = parsed_by_name[callee_name][0]
+                    sites = [
+                        site for site in abi_model.call_site_evidence(entry[0]).values()
+                        if site.get("target") == f"0x{caddr:08X}"
+                    ]
+                    if sites:
+                        ev_call["call_sites"] = sites[:4]
                 reject(p, "dependency-pruning", "unsafe-callee-abi", ev_call)
                 changed = True
         active_files, active_entries = kept_files, kept_entries

@@ -51,7 +51,7 @@ REQ_ORDER = ("eax", "ecx", "edx", "ebx", "esi", "edi", "ebp")
 
 JCC = {
     "jo", "jno", "jb", "jae", "je", "jne", "jbe", "ja", "js", "jns", "jp", "jnp",
-    "jl", "jge", "jle", "jg", "jecxz", "jecxz", "loop", "loope", "loopne",
+    "jl", "jge", "jle", "jg", "jecxz", "loop", "loope", "loopne",
 }
 RET_MNEMS = {"ret", "retn", "retf", "iret", "iretd"}
 SPECIAL_RET = {"retf", "iret", "iretd", "int", "hlt"}
@@ -202,15 +202,34 @@ def build_plan(fn, an) -> Plan:
             if mnem in ("popad", "popa"):
                 writes = [(r, FULL) for r in TRACKED]
             reads = [r for r in reads if r[0] != "esp"]
-        elif mnem in ("xor", "sub") and len(ins.ops) == 2 \
+        elif mnem in ("xor", "sub", "sbb") and len(ins.ops) == 2 \
                 and ins.ops[0].type == X.X86_OP_REG and ins.ops[1].type == X.X86_OP_REG \
                 and ins.ops[0].reg == ins.ops[1].reg:
-            # `xor reg, reg` / `sub reg, reg` writes the register without
-            # depending on its old value (only the written lane is defined).
+            # `xor/sub reg, reg` writes zero; `sbb reg, reg` writes 0 or -CF.
+            # None of these depend on the register's old value.
             same = _op_is_gp_reg(an, ins.ops[0])
             if same:
                 reads = [r for r in reads if r[0] != same[0]]
                 writes = [r for r in writes if r[0] != same[0]] + [same]
+
+        # Immediate AND/TEST/OR operands only depend on some old bits:
+        #   and/test reg, imm -> result bits come from old bits where imm=1
+        #   or reg, imm       -> bits where imm=1 are forced to 1 (old ignored)
+        # This keeps `mov cl, [p]; and ecx, 0xff` from looking like an ECX input.
+        if mnem in ("and", "test", "or") and len(ins.ops) == 2 \
+                and ins.ops[0].type == X.X86_OP_REG and ins.ops[1].type == X.X86_OP_IMM:
+            dst = _op_is_gp_reg(an, ins.ops[0])
+            if dst:
+                parent, lane = dst
+                imm = int(ins.ops[1].imm) & lane
+                keep = lane & imm if mnem in ("and", "test") else lane & ~imm
+                new_reads = []
+                for r, m in reads:
+                    if r != parent:
+                        new_reads.append((r, m))
+                    elif keep:
+                        new_reads.append((r, keep & m))
+                reads = new_reads
 
         eff.reads = reads
         eff.writes = writes
@@ -706,6 +725,13 @@ class AbiModel:
         req = {r: m for r, m in required.items() if r in ("ecx", "edx") and m}
         return result, req
 
+    def call_site_evidence(self, addr: int) -> Dict[int, dict]:
+        """Caller-side stack setup/cleanup evidence for a function's direct calls."""
+        plan = self.plans.get(addr)
+        if plan is None:
+            return {}
+        return call_site_stack_evidence(plan, self.an)
+
     # ---- classification ---------------------------------------------------
     def stack_abi(self, addr: int) -> Tuple[bool, str, dict]:
         plan = self.plans.get(addr)
@@ -819,16 +845,16 @@ def cdecl_clean_single(fn, an) -> Tuple[bool, str, dict]:
 # ---- call-site evidence ---------------------------------------------------
 
 def call_site_stack_evidence(plan: Plan, an) -> Dict[int, dict]:
-    """Record lightweight caller-side evidence for every direct call site.
+    """Record caller-side evidence for every direct call site.
 
     For each call we record the number of stack bytes pushed in the same basic
-    block before the call (when the sequence is simple), and the immediate
-    stack cleanup after the call.  This is diagnostic evidence, not by itself
-    a gate: callers may reserve argument space in the prologue.
+    block before the call (when the sequence is a simple argument setup), and
+    the immediate stack cleanup after the call.  This is diagnostic evidence:
+    callers may reserve argument space in the prologue, so it is not a gate.
     """
     out: Dict[int, dict] = {}
     insns = plan._insns
-    for bi, block in enumerate(plan.blocks):
+    for block in plan.blocks:
         pos = {a: i for i, a in enumerate(block)}
         for a in block:
             eff = plan.effects[a]
@@ -837,38 +863,32 @@ def call_site_stack_evidence(plan: Plan, an) -> Dict[int, dict]:
             idx = pos[a]
             pushed = 0
             confident = True
-            # Walk backwards over simple argument setup to the block start.
             j = idx - 1
             while j >= 0:
                 ins = insns[block[j]]
                 mnem = ins.mnem
-                if mnem == "push":
-                    pushed += 4
+                if mnem in PUSH_MNEMS:
+                    pushed += 32 if mnem in ("pushad", "pusha") else 4
                 elif mnem == "sub" and len(ins.ops) == 2 and ins.ops[0].type == X.X86_OP_REG \
                         and an.md.reg_name(ins.ops[0].reg) == "esp" and ins.ops[1].type == X.X86_OP_IMM:
                     pushed += ins.ops[1].imm & 0xFFFFFFFF
-                elif mnem in ("add", "sub", "mov", "push", "pop", "call", "ret", "leave") or mnem in JCC or mnem == "jmp":
-                    if ins is not None and mnem in ("add", "sub") and len(ins.ops) == 2 \
-                            and ins.ops[0].type == X.X86_OP_REG and an.md.reg_name(ins.ops[0].reg) == "esp":
-                        confident = False
-                        break
-                    if mnem in JCC or mnem == "jmp" or mnem == "call" or mnem in RET_MNEMS:
-                        confident = False
-                        break
+                elif mnem in JCC or mnem == "jmp" or mnem == "call" or mnem in RET_MNEMS:
+                    confident = False
+                    break
                 j -= 1
             cleanup = None
             if idx + 1 < len(block):
                 nxt = insns[block[idx + 1]]
-                if nxt.mnem == "add" and len(nxt.ops) == 2 and nxt.ops[0].type == X.X86_OP_REG \
+                if nxt.mnem in ("add", "sub") and len(nxt.ops) == 2 and nxt.ops[0].type == X.X86_OP_REG \
                         and an.md.reg_name(nxt.ops[0].reg) == "esp" and nxt.ops[1].type == X.X86_OP_IMM:
-                    cleanup = {"kind": "add-esp", "bytes": nxt.ops[1].imm & 0xFFFFFFFF}
+                    imm = nxt.ops[1].imm & 0xFFFFFFFF
+                    cleanup = {"kind": f"{nxt.mnem}-esp", "bytes": imm if nxt.mnem == "add" else -imm}
                 elif nxt.mnem == "pop":
                     cleanup = {"kind": "pop", "bytes": 4}
-            key = a
-            out[key] = {
-                "target": eff.call_target,
-                "caller": plan.entry,
-                "address": a,
+            out[a] = {
+                "target": f"0x{eff.call_target:08X}",
+                "caller": f"0x{plan.entry:08X}",
+                "address": f"0x{a:08X}",
                 "pushed_bytes_in_block": pushed if confident else None,
                 "cleanup": cleanup,
             }
