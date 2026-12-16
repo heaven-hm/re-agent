@@ -3,7 +3,7 @@
  *
  * Name      : Train_GetFrame
  * Module    : vehicle
- * Signature : uint32_t Train_GetFrame(int32_t task, int32_t * out)
+ * Signature : void Train_GetFrame(Train * t, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_GetFrame(int32_t task, int32_t * out)
+void Train_GetFrame(Train * t, void ** arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   float * floatPtr2;
   float * floatPtr3;
@@ -89,5 +91,6 @@ uint32_t Train_GetFrame(int32_t task, int32_t * out)
   *out = task + 0x20;
   out[2] = (int32_t)&globalData_0057bca0;
   out[1] = (int32_t)&globalData_0057bcc0;
-  return 0;
+  return;
+
 }

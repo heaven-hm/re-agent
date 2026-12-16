@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Create
  * Module    : render
- * Signature : uint32_t Wire_Create(int32_t weight)
+ * Signature : void Wire_Create(Wire * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t Wire_Create(int32_t weight)
+void Wire_Create(Wire * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   float floatValue1;
   uint32_t taskList0;
   long double radius;
@@ -33,8 +34,8 @@ uint32_t Wire_Create(int32_t weight)
   localVar_14 = 0;
   localVar_10 = 0;
   localVar_c = 0;
-  taskList0 = Game_GetTaskList0(weight);
-  QTaskList_Add(taskList0);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
   RigidDynCubeObj_Init(globalData_00a44344,weight,0);
   if (*(float *)(weight + 0x9c) <= *(float *)(weight + 0xa0)) {
     floatValue1 = *(float *)(weight + 0xa0);
@@ -71,5 +72,6 @@ uint32_t Wire_Create(int32_t weight)
   *(uint8_t *)(weight + 0x130) = 0;
   *(uint8_t *)(weight + 0x131) = 0;
   *(uint8_t *)(weight + 0x132) = 0;
-  return 0;
+  return;
+
 }

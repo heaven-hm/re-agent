@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_Create
  * Module    : ai
- * Signature : uint32_t AIGraph_Create(int32_t group, uint32_t arg)
+ * Signature : void AIGraph_Create(AIGraph * g, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_Create(int32_t group, uint32_t arg)
+void AIGraph_Create(AIGraph * g, void * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   Graph_Create(group,arg);
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x80)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0xa0)))) = 0;
@@ -34,5 +36,6 @@ uint32_t AIGraph_Create(int32_t group, uint32_t arg)
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0xb0)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0xb4)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) = 0;
-  return 0;
+  return;
+
 }

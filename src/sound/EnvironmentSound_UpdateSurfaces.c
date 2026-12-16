@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_UpdateSurfaces
  * Module    : sound
- * Signature : uint32_t EnvironmentSound_UpdateSurfaces(int32_t task)
+ * Signature : void EnvironmentSound_UpdateSurfaces(EnvSound * t)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t EnvironmentSound_UpdateSurfaces(int32_t task)
+void EnvironmentSound_UpdateSurfaces(EnvSound * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   double * doublePtr1;
   double * doublePtr2;
   uint8_t byteValue3;
@@ -43,9 +44,9 @@ uint32_t EnvironmentSound_UpdateSurfaces(int32_t task)
   double localVar_308;
   double localVar_300 [95];
 
-  RainDynCubeObj_GetHits(localVar_428,localVar_448,&localVar_44c);
+  RainDynCubeObj_GetHits((void **)(uintptr_t)(localVar_428), (int *)(uintptr_t)(localVar_448), (int *)(uintptr_t)(&localVar_44c));
   type = SoundDefSound_GetType();
-  for (intValue6 = Task_FindChild(task,type); intValue6 != 0; intValue6 = Task_FindNext(intValue6,type)) {
+  for (intValue6 = Task_FindChild((Task *)(uintptr_t)(task), (uint16_t)(type)); intValue6 != 0; intValue6 = Task_FindNext((Task *)(uintptr_t)(intValue6), (uint16_t)(type))) {
     if (intValue6 != *(int32_t *)(task + 0x38)) {
       floatValue4 = *(float *)(intValue6 + 200) - 0.02;
       if (floatValue4 <= 0.0) {
@@ -135,7 +136,7 @@ uint32_t EnvironmentSound_UpdateSurfaces(int32_t task)
             do {
               intValue6 = *(int32_t *)localVar_45c;
               type = SoundDefSound_GetType();
-              child = Task_FindChild(task,type);
+              child = Task_FindChild((Task *)(uintptr_t)(task), (uint16_t)(type));
               if (child != 0) {
                 do {
                   bytePtr13 = (uint8_t *)(child + 0xff);
@@ -158,7 +159,7 @@ label_0043739a:
                   intValue8 = 0;
 label_0043739f:
                   if (intValue8 == 0) {
-                    Sound_SetPos(child,localVar_458);
+                    Sound_SetPos((Task *)(uintptr_t)(child), (Vec3d *)(uintptr_t)(localVar_458));
                     floatValue4 = *(float *)(child + 200) + 0.120000005;
                     *(float *)(child + 200) = floatValue4;
                     if (0.0 <= floatValue4) goto joined_r0x00437459;
@@ -166,12 +167,12 @@ label_0043739f:
                     goto label_00437474;
                   }
                   type = SoundDefSound_GetType();
-                  child = Task_FindNext(child,type);
+                  child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(type));
                 } while (child != 0);
               }
               child = Sound_Play(task,*(int32_t *)localVar_45c + 0x134);
               if (child != 0) {
-                Sound_SetPos(child,localVar_458);
+                Sound_SetPos((Task *)(uintptr_t)(child), (Vec3d *)(uintptr_t)(localVar_458));
                 floatValue4 = *(float *)(child + 200) + 0.120000005;
                 *(float *)(child + 200) = floatValue4;
                 if (0.0 <= floatValue4) {
@@ -196,5 +197,6 @@ label_00437474:
       localVar_450 = localVar_450 + 1;
     } while (localVar_450 < localVar_44c);
   }
-  return 0;
+  return;
+
 }

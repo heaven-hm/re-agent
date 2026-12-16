@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_Open
  * Module    : anim
- * Signature : uint32_t BoneDynCubeObj_Open(void)
+ * Signature : void BoneDynCubeObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t BoneDynCubeObj_Open(void)
+void BoneDynCubeObj_Open(void)
 {
   uint32_t event0;
   uint16_t extraOutVar;
@@ -38,5 +38,6 @@ uint32_t BoneDynCubeObj_Open(void)
   event0 = World_GetEvent0(BoneDynCubeObj_ActivateHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),event0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),6,BoneDynCubeObj_MoveHandler);
-  return 0;
+  return;
+
 }

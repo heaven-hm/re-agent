@@ -3,7 +3,7 @@
  *
  * Name      : Door_AddSymbols
  * Module    : world
- * Signature : uint32_t Door_AddSymbols(int32_t data)
+ * Signature : void Door_AddSymbols(Door * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,30 @@
  */
 #include "world.h"
 
-uint32_t Door_AddSymbols(int32_t data)
+void Door_AddSymbols(Door * d)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(data + 0x19e) == '\0') {
     *(uint8_t *)(data + 0x19e) = 1;
-    Task_GetName(stackBytes_c0,data);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(data));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLocked_0053c7d0,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,data + 0x198);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(data + 0x198));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOpen_0053c7c4,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,data + 0x199);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(data + 0x199));
     Game_DataSymbolLoad(stackBytes_80,string_s_isClosed_0053c7b8,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,data + 0x19a);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(data + 0x19a));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLastClosed_0053c7a8,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,data + 0x19c);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(data + 0x19c));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLastOpen_0053c798,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,data + 0x19b);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(data + 0x19b));
     Game_DataSymbolLoad(stackBytes_80,string_s_isPicked_0053c78c,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,data + 0x19d);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(data + 0x19d));
     Game_DataSymbolLoad(stackBytes_80,string_s_nDoorOpenTicks_0053c778,stackBytes_c0);
-    Script_RegisterInt2(stackBytes_80,data + 0x298);
+    Script_RegisterInt2((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(data + 0x298));
   }
-  return 0;
+  return;
+
 }

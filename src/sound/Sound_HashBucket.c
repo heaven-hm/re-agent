@@ -3,7 +3,7 @@
  *
  * Name      : Sound_HashBucket
  * Module    : sound
- * Signature : uint32_t Sound_HashBucket(char * key)
+ * Signature : int Sound_HashBucket(char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t Sound_HashBucket(char * key)
+int Sound_HashBucket(char * arg1)
 {
+  char * key = (char *)igi_ptr((uintptr_t)(arg1));
   char * charPtr1;
   char charValue2;
 
@@ -29,5 +30,6 @@ uint32_t Sound_HashBucket(char * key)
     key = key + 1;
     charValue2 = *charPtr1;
   }
-  return 0;
+  return (int)(0);
+
 }

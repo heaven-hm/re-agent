@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FindBlendParent
  * Module    : anim
- * Signature : uint32_t BoneObj_FindBlendParent(int32_t valueB)
+ * Signature : Bone * BoneObj_FindBlendParent(Bone * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_FindBlendParent(int32_t valueB)
+Bone * BoneObj_FindBlendParent(Bone * b)
 {
+  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
   int32_t intValue1;
 
-  for (intValue1 = *(int32_t *)(valueB + 0x74); (intValue1 != 0 && ((*(uint32_t *)(intValue1 + 4) & 0x20000) == 0));
-      intValue1 = *(int32_t *)(intValue1 + 0x74)) {
+  for (intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueB + 0x74)))); (intValue1 != 0 && ((*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4)))) & 0x20000) == 0));
+      intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x74))))) {
   }
-  return 0;
+  return (Bone *)igi_guest_ptr((uint32_t)(0));
+
 }

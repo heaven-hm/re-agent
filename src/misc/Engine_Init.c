@@ -3,7 +3,7 @@
  *
  * Name      : Engine_Init
  * Module    : misc
- * Signature : uint32_t Engine_Init(void)
+ * Signature : void Engine_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Engine_Init(void)
+void Engine_Init(void)
 {
   ViewModules_Init();
   EngineEvents_Init();
@@ -24,5 +24,6 @@ uint32_t Engine_Init(void)
   Debug_Log();
   Lzss_Register();
   InputPort_ResetUnused();
-  return 0;
+  return;
+
 }

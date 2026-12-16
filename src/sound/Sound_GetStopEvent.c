@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetStopEvent
  * Module    : sound
- * Signature : uint32_t Sound_GetStopEvent(void)
+ * Signature : int Sound_GetStopEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "sound.h"
 
-uint32_t Sound_GetStopEvent(void)
+int Sound_GetStopEvent(void)
 {
-  if (globalData_0054881c == 0xff) {
-    globalData_0054881c = TaskEvent_Alloc2(0);
+  if (gSoundStopEvent == 0xff) {
+    gSoundStopEvent = TaskEvent_Alloc2((uint16_t)(0));
   }
-  return 0;
+  return gSoundStopEvent;
+
 }

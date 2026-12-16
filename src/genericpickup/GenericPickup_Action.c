@@ -56,7 +56,7 @@ uint32_t GenericPickup_Action(int32_t param1, int32_t param2)
   }
   localVar_10 = 0;
   localVar_c = 0;
-  radius = (long double)Vec3d_Length(&localVar_20);
+  radius = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_20));
   if ((radius < (long double)localVar_30) && (doubleValue2 < 4096.0)) {
     *(uint8_t *)(param1 + 0x119) = 1;
   }

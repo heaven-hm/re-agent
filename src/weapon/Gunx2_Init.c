@@ -3,7 +3,7 @@
  *
  * Name      : Gunx2_Init
  * Module    : weapon
- * Signature : uint32_t Gunx2_Init(void)
+ * Signature : void Gunx2_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t Gunx2_Init(void)
+void Gunx2_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -35,6 +35,7 @@ uint32_t Gunx2_Init(void)
   TaskType_SetHandler(_globalData_0053fe68 & 0xffff,type);
   type = Game_GetEvent7(Human_ClearResult);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_GUNX2_0053fe6c,_globalData_0053fe68 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNX2_0053fe6c), (int)(_globalData_0053fe68 & 0xffff));
+  return;
+
 }

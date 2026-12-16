@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_GetInfo
  * Module    : chunk
- * Signature : uint32_t Chunk_GetInfo(uint32_t * size, uint32_t * align, int32_t count)
+ * Signature : void Chunk_GetInfo(unsigned int * arg1, unsigned int * arg2, Chunk * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "chunk.h"
 
-uint32_t Chunk_GetInfo(uint32_t * size, uint32_t * align, int32_t count)
+void Chunk_GetInfo(unsigned int * arg1, unsigned int * arg2, Chunk * c)
 {
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * align = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   if (count != 0) {
     if (size != (uint32_t *)0x0) {
       *size = *((uint32_t *)igi_ptr((uintptr_t)((count + 4))));
@@ -25,5 +28,6 @@ uint32_t Chunk_GetInfo(uint32_t * size, uint32_t * align, int32_t count)
       *align = *((uint32_t *)igi_ptr((uintptr_t)((count + 8))));
     }
   }
-  return 0;
+  return;
+
 }

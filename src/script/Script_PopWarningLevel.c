@@ -3,7 +3,7 @@
  *
  * Name      : Script_PopWarningLevel
  * Module    : script
- * Signature : uint32_t Script_PopWarningLevel(void)
+ * Signature : void Script_PopWarningLevel(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "script.h"
 
-uint32_t Script_PopWarningLevel(void)
+void Script_PopWarningLevel(void)
 {
   if (globalData_00a9659c < 0x100) {
     globalData_00a96598 = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a965c0 + globalData_00a9659c * 4))));
     globalData_00a9659c = globalData_00a9659c + 1;
-    return 0;
+    return;
   }
-  Error_Show(string_Script_Stack_overflow_00547328);
+  Error_Show((const char *)(uintptr_t)(string_Script_Stack_overflow_00547328));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

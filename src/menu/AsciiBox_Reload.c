@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Reload
  * Module    : menu
- * Signature : uint32_t AsciiBox_Reload(int32_t angleBeta)
+ * Signature : void AsciiBox_Reload(AsciiBox * ab)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t AsciiBox_Reload(int32_t angleBeta)
+void AsciiBox_Reload(AsciiBox * ab)
 {
+  int32_t angleBeta = (int32_t)igi_guest_addr((const void *)(ab));
   int32_t * ptrVal1;
   int32_t updateTextEvent;
   int32_t size;
@@ -26,7 +27,7 @@ uint32_t AsciiBox_Reload(int32_t angleBeta)
 
   if (*(int32_t *)(angleBeta + 0xdc) != 0) {
     Mem_PushMode(1);
-    Mem_Free(*(uint32_t *)(angleBeta + 0xdc));
+    Mem_Free((void *)(uintptr_t)(*(uint32_t *)(angleBeta + 0xdc)));
     *(uint32_t *)(angleBeta + 0xdc) = 0;
     Mem_PopMode();
   }
@@ -34,17 +35,16 @@ uint32_t AsciiBox_Reload(int32_t angleBeta)
   *(uint32_t *)(angleBeta + 0xe4) = 0;
   if (((*(int32_t *)(angleBeta + 0x44) != 0) && (*(int32_t *)(angleBeta + 0xd4) != 0)) &&
      (updateTextEvent = File_Open_004B1510(angleBeta + 0x94,&globalData_0053b604), updateTextEvent != 0)) {
-    size = File_GetSize(updateTextEvent);
+    size = File_GetSize((File *)(uintptr_t)(updateTextEvent));
     Mem_PushMode(1);
     alloc = Mem_Alloc(size + 2,4);
     *(uint32_t *)(angleBeta + 0xdc) = alloc;
     Mem_PopMode();
-    File_Read(updateTextEvent,*(int32_t *)(angleBeta + 0xdc) + 1,size);
-    File_Close(updateTextEvent);
+    File_Read((File *)(uintptr_t)(updateTextEvent), (void *)(uintptr_t)(*(int32_t *)(angleBeta + 0xdc) + 1), (int)(size));
+    File_Close((File *)(uintptr_t)(updateTextEvent));
     *(uint8_t *)(*(int32_t *)(angleBeta + 0xdc) + 1 + size) = 0;
     **(uint8_t **)(angleBeta + 0xdc) = 0;
-    alloc = AsciiBox_Wrap(*(uint32_t *)(angleBeta + 0xd8),*(uint32_t *)(angleBeta + 0xd4),
-                          *(int32_t *)(angleBeta + 0xdc) + 1,*(int32_t *)(angleBeta + 0x28) + -0x1c);
+    alloc = AsciiBox_Wrap((Text *)(uintptr_t)(*(uint32_t *)(angleBeta + 0xd8)), (Sprite *)(uintptr_t)(*(uint32_t *)(angleBeta + 0xd4)), (char *)(uintptr_t)(*(int32_t *)(angleBeta + 0xdc) + 1), (int)(*(int32_t *)(angleBeta + 0x28) + -0x1c));
     *(uint32_t *)(angleBeta + 0xe4) = alloc;
   }
   *(uint32_t *)(angleBeta + 0xe8) = 0;
@@ -69,5 +69,6 @@ uint32_t AsciiBox_Reload(int32_t angleBeta)
       uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

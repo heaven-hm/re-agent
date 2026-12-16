@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Use
  * Module    : mp
- * Signature : uint32_t Mp5sd_Use(int32_t group, double message)
+ * Signature : void Mp5sd_Use(ZoomGun * g, WeaponUseMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "mp.h"
 
-uint32_t Mp5sd_Use(int32_t group, double message)
+void Mp5sd_Use(ZoomGun * g, WeaponUseMsg * msg)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  double message = (double)igi_guest_addr((const void *)(msg));
   float floatValue1;
   float floatValue2;
   int32_t intValue3;
@@ -39,7 +41,7 @@ uint32_t Mp5sd_Use(int32_t group, double message)
     floatValue9 = (long double)fptan((long double)0.5235987901687622);
     *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e8)) = (float)floatValue9;
     *(uint32_t *)(group + 0x1b0) = 0;
-    return 0;
+    return;
   }
   floatValue1 = *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e4));
   message = *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e8));
@@ -70,5 +72,6 @@ uint32_t Mp5sd_Use(int32_t group, double message)
 label_00473c2d:
   *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e4)) = floatValue1;
   *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e8)) = message;
-  return 0;
+  return;
+
 }

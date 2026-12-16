@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Create
  * Module    : generator
- * Signature : uint32_t Generator_Create(int32_t group, uint32_t arg)
+ * Signature : void Generator_Create(Generator * g, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "generator.h"
 
-uint32_t Generator_Create(int32_t group, uint32_t arg)
+void Generator_Create(Generator * g, void * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
 
   type = ExplodeObject_GetType();
@@ -24,11 +26,12 @@ uint32_t Generator_Create(int32_t group, uint32_t arg)
   *(uint32_t *)(group + 0x238) = 0;
   *(uint8_t *)(group + 0x23c) = 0;
   *(uint8_t *)(group + 0x23d) = 0;
-  VarString_Init(group + 0x240);
+  VarString_Init((VarString *)(uintptr_t)(group + 0x240));
   *(uint8_t *)(group + 0x290) = 0;
   *(uint8_t *)(group + 0x2a0) = 0;
   *(uint32_t *)(group + 0x2b0) = 0x41200000;
   *(uint8_t *)(group + 0x2b4) = 1;
   *(uint32_t *)(group + 0x2b8) = 0xffffffff;
-  return 0;
+  return;
+
 }

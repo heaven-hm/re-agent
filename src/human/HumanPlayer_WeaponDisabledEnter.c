@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponDisabledEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponDisabledEnter(int32_t stateMachine, uint32_t human)
+ * Signature : void HumanPlayer_WeaponDisabledEnter(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,12 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponDisabledEnter(int32_t stateMachine, uint32_t human)
+void HumanPlayer_WeaponDisabledEnter(HumanPlayerSM * sm, HumanPlayer * h)
 {
-  HumanPlayer_SetWeaponAnim(human,0);
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  uint32_t human = (uint32_t)igi_guest_addr((const void *)(h));
+  HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(human), (int)(0));
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponDisabledRun;
-  return 0;
+  return;
+
 }

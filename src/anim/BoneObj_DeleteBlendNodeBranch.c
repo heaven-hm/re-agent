@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_DeleteBlendNodeBranch
  * Module    : anim
- * Signature : uint32_t BoneObj_DeleteBlendNodeBranch(uint32_t node, uint32_t index)
+ * Signature : void BoneObj_DeleteBlendNodeBranch(BlendNode * arg1, int i)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,30 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_DeleteBlendNodeBranch(uint32_t node, uint32_t index)
+void BoneObj_DeleteBlendNodeBranch(BlendNode * arg1, int i)
 {
+  uint32_t node = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t index = (uint32_t)(i);
   int32_t intValue1;
   int32_t * ptrVal2;
 
-  ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(BoneObj_GetBlendBranch(node,index))));
+  ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(node), (int)(index)))));
   intValue1 = *ptrVal2;
   if (intValue1 != -1) {
     if (intValue1 != 0) {
       if (intValue1 == 1) {
-        BoneObj_DeleteBlendSource(ptrVal2[1]);
+        BoneObj_DeleteBlendSource((BlendSource *)(uintptr_t)(ptrVal2[1]));
         *ptrVal2 = -1;
-        return 0;
+        return;
       }
-      Error_Show(string_BoneObj_DeleteBlendNodeBranch_I_00548570);
+      Error_Show((const char *)(uintptr_t)(string_BoneObj_DeleteBlendNodeBranch_I_00548570));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    BoneObj_DeleteBlendNode(ptrVal2[1]);
+    BoneObj_DeleteBlendNode((BlendNode *)(uintptr_t)(ptrVal2[1]));
   }
   *ptrVal2 = -1;
-  return 0;
+  return;
+
 }

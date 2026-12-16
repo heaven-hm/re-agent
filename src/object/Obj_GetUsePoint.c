@@ -3,7 +3,7 @@
  *
  * Name      : Obj_GetUsePoint
  * Module    : object
- * Signature : uint32_t Obj_GetUsePoint(int32_t object, double * position, uint32_t * matrix)
+ * Signature : void Obj_GetUsePoint(RigidDynCubeObj * o, Vec3d * pos, Matrix * m)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "object.h"
 
-uint32_t Obj_GetUsePoint(int32_t object, double * position, uint32_t * matrix)
+void Obj_GetUsePoint(RigidDynCubeObj * o, Vec3d * pos, Matrix * m)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -26,9 +29,10 @@ uint32_t Obj_GetUsePoint(int32_t object, double * position, uint32_t * matrix)
     uintPtr2 = uintPtr2 + 1;
     matrix = matrix + 1;
   }
-  Model_GetPoint(position,object,0);
+  Model_GetPoint((int *)(uintptr_t)(position), (ModelTask *)(uintptr_t)(object), (int)(0));
   *position = *(double *)(object + 0x20) + *position;
   position[1] = *(double *)(object + 0x28) + position[1];
   position[2] = *(double *)(object + 0x30) + position[2];
-  return 0;
+  return;
+
 }

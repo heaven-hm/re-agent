@@ -21,10 +21,10 @@ uint32_t GunPickup_OnEvent(int32_t param1)
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(param1 + 0x128) != '\0') {
-    Task_GetName(stackBytes_c0,param1);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(param1));
     *(uint8_t *)(param1 + 0x128) = 0;
     Game_DataSymbolLoad(stackBytes_80,string_s_isPickedUp_0053fdd0,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
   }
   return 0;
 }

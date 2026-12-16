@@ -3,7 +3,7 @@
  *
  * Name      : Random_Next
  * Module    : misc
- * Signature : uint32_t Random_Next(uint32_t * randomState)
+ * Signature : unsigned int Random_Next(Random * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t Random_Next(uint32_t * randomState)
+unsigned int Random_Next(Random * r)
 {
+  uint32_t * randomState = (uint32_t *)igi_ptr((uintptr_t)(r));
   uint32_t uintValue1;
 
   uintValue1 = randomState[2] ^ *randomState >> 7;
@@ -25,5 +26,6 @@ uint32_t Random_Next(uint32_t * randomState)
   randomState[1] = uintValue1;
   uintValue1 = *randomState + uintValue1;
   *randomState = uintValue1;
-  return uintValue1;
+  return (unsigned int)(uintValue1);
+
 }

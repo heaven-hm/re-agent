@@ -406,7 +406,7 @@ label_00521ea0:
                         param2 = *(double **)(entryOffset2 + 0x24);
                       }
                     }
-                    Hemicube_ClipTriangle();
+                    Hemicube_ClipTriangle((int *)(uintptr_t)((int *)0), (float *)(uintptr_t)((float *)0), (int)((int)0), (int *)(uintptr_t)((int *)0), (int)((int)0), (int)((int)0), (int)((int)0), (int)((int)0), (int)((int)0), (int)((int)0), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (int)((int)0));
                   }
                   else {
                     if (((*(float *)(&uStack000001f4 + entryOffset4) - *param3) *
@@ -485,7 +485,7 @@ label_00521ea0:
                         param2 = *(double **)(entryOffset2 + 0x24);
                       }
                     }
-                    Hemicube_DrawTriangle();
+                    Hemicube_DrawTriangle((int *)(uintptr_t)((int *)0), (float *)(uintptr_t)((float *)0), (int)((int)0), (int *)(uintptr_t)((int *)0), (int)((int)0), (int)((int)0), (int)((int)0), (int)((int)0), (int)((int)0), (int)((int)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (int)((int)0));
                   }
                 }
 label_00523080:

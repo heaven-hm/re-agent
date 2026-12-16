@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Changed
  * Module    : menu
- * Signature : uint32_t ToggleBox_Changed(int32_t textBox, uint32_t arg)
+ * Signature : void ToggleBox_Changed(ToggleBox * tb, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,39 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Changed(int32_t textBox, uint32_t arg)
+void ToggleBox_Changed(ToggleBox * tb, void * arg2)
 {
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t font;
   uint32_t string;
   uint32_t string2;
   uint32_t changedEvent;
   uint32_t type;
 
-  font = MenuManager_FindFont(*(uint32_t *)(textBox + 0x44),string_font4_fnt_0053b550);
+  font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*(uint32_t *)(textBox + 0x44)), (const char *)(uintptr_t)(string_font4_fnt_0053b550));
   string2 = *(uint32_t *)(textBox + 0x44);
   if (*(int32_t *)(textBox + 0x9c) != 0) {
-    Text_Free(*(int32_t *)(textBox + 0x9c));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(textBox + 0x9c)));
   }
   if (*(int32_t *)(textBox + 0xa0) != 0) {
-    Text_Free(*(int32_t *)(textBox + 0xa0));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(textBox + 0xa0)));
   }
   if (font != 0) {
-    string = MenuManager_GetString(string2,&globalPointer_globalData_0053b688);
-    string = Text_New(font,0,0,string);
+    string = MenuManager_GetString((MenuManager *)(uintptr_t)(string2), (const char *)(uintptr_t)(&globalPointer_globalData_0053b688));
+    string = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(string));
     *(uint32_t *)(textBox + 0x9c) = string;
-    string2 = MenuManager_GetString(string2,&globalData_0053b684);
-    string2 = Text_New(font,0,0,string2);
+    string2 = MenuManager_GetString((MenuManager *)(uintptr_t)(string2), (const char *)(uintptr_t)(&globalData_0053b684));
+    string2 = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(string2));
     *(uint32_t *)(textBox + 0xa0) = string2;
     *(uint32_t *)(*(int32_t *)(textBox + 0x9c) + 0x20) = 0;
     *(uint32_t *)(*(int32_t *)(textBox + 0xa0) + 0x20) = 0;
   }
-  VarString_Bind(textBox + 0xac,textBox);
-  VarString_Bind(textBox + 0xfc,textBox);
+  VarString_Bind((VarString *)(uintptr_t)(textBox + 0xac), (Task *)(uintptr_t)(textBox));
+  VarString_Bind((VarString *)(uintptr_t)(textBox + 0xfc), (Task *)(uintptr_t)(textBox));
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(textBox,arg);
-  return 0;
+  return;
+
 }

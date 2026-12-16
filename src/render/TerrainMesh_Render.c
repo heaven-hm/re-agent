@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_Render
  * Module    : render
- * Signature : uint32_t TerrainMesh_Render(void)
+ * Signature : void TerrainMesh_Render(void)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t TerrainMesh_Render(void)
+void TerrainMesh_Render(void)
 {
   float floatValue1;
   float floatValue2;
@@ -73,5 +73,6 @@ uint32_t TerrainMesh_Render(void)
       TerrainMesh_DrawD3D();
     }
   }
-  return 0;
+  return;
+
 }

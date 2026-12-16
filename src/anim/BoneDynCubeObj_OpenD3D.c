@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_OpenD3D
  * Module    : anim
- * Signature : uint32_t BoneDynCubeObj_OpenD3D(void)
+ * Signature : void BoneDynCubeObj_OpenD3D(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t BoneDynCubeObj_OpenD3D(void)
+void BoneDynCubeObj_OpenD3D(void)
 {
   uint32_t nearClipEvent;
 
@@ -23,5 +23,6 @@ uint32_t BoneDynCubeObj_OpenD3D(void)
   nearClipEvent = QCube_GetNearClipEvent(BoneDynCubeObj_NearZHandler);
   nearClipEvent = BoneDynCubeObj_GetType(nearClipEvent);
   TaskType_SetHandler(nearClipEvent);
-  return 0;
+  return;
+
 }

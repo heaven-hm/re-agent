@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetList
  * Module    : human
- * Signature : uint32_t Human_GetList(void)
+ * Signature : void * Human_GetList(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "human.h"
 
-uint32_t Human_GetList(void)
+void * Human_GetList(void)
 {
-  return globalData_005bdc24;
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdc24)))));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_GetPathPos
  * Module    : vehicle
- * Signature : uint32_t CarAI_GetPathPos(uint32_t out, uint32_t graph, int32_t * position, int32_t target, int32_t aiState)
+ * Signature : void CarAI_GetPathPos(Vec3d * arg1, void * arg2, Vec3d * pos, int arg4, CarAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_GetPathPos(uint32_t out, uint32_t graph, int32_t * position, int32_t target, int32_t aiState)
+void CarAI_GetPathPos(Vec3d * arg1, void * arg2, Vec3d * pos, int arg4, CarAI * ai)
 {
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t graph = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t * position = (int32_t *)igi_ptr((uintptr_t)(pos));
+  int32_t target = (int32_t)(arg4);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   int32_t intValue1;
   uint32_t * step;
   uint32_t node;
@@ -25,17 +30,17 @@ uint32_t CarAI_GetPathPos(uint32_t out, uint32_t graph, int32_t * position, int3
   intValue1 = target;
   if (position != (int32_t *)0x0) {
     if (*position != target) {
-      step = ((uint32_t *)igi_ptr((uintptr_t)(AIGraph_GetStep(graph,*position,target))));
+      step = ((uint32_t *)igi_ptr((uintptr_t)(AIGraph_GetStep((AIGraph *)(uintptr_t)(graph), (int)(*position), (int)(target)))));
       if (step == (uint32_t *)0x0) {
-        Warning_Show(string_CarAI_Error_in_graph_d_No_lin_0053ba54,*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x20)))),
-                     *position,intValue1);
-        return 0;
+        Warning_Show((const char *)(uintptr_t)(string_CarAI_Error_in_graph_d_No_lin_0053ba54), *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x20)))), *position, intValue1);
+        return;
       }
-      node = Graph_GetNode(graph,*step);
-      Graph_GetNodePos(out,node);
-      return 0;
+      node = Graph_GetNode((Graph *)(uintptr_t)(graph), (int)(*step));
+      Graph_GetNodePos((Vec3d *)(uintptr_t)(out), (GraphNode *)(uintptr_t)(node));
+      return;
     }
-    Graph_GetNodePos(out,position);
+    Graph_GetNodePos((Vec3d *)(uintptr_t)(out), (GraphNode *)(uintptr_t)(position));
   }
-  return 0;
+  return;
+
 }

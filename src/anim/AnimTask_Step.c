@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_Step
  * Module    : anim
- * Signature : uint32_t AnimTask_Step(int32_t task)
+ * Signature : void AnimTask_Step(AnimTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_Step(int32_t task)
+void AnimTask_Step(AnimTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   int32_t intValue2;
   int32_t localVar_8;
@@ -45,6 +46,7 @@ uint32_t AnimTask_Step(int32_t task)
       floatValue1 = *(float *)(task + 0xec);
     }
   }
-  AnimTask_SendControl(task);
-  return 0;
+  AnimTask_SendControl((AnimTask *)(uintptr_t)(task));
+  return;
+
 }

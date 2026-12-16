@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_GetBounds
  * Module    : object
- * Signature : uint32_t SectorObject_GetBounds(int32_t * sectorObj, float * center, float * radius)
+ * Signature : void SectorObject_GetBounds(SectorObject * so, Vec3f * arg2, float * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_GetBounds(int32_t * sectorObj, float * center, float * radius)
+void SectorObject_GetBounds(SectorObject * so, Vec3f * arg2, float * arg3)
 {
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
+  float * center = (float *)igi_ptr((uintptr_t)(arg2));
+  float * radius = (float *)igi_ptr((uintptr_t)(arg3));
   float floatValue1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -53,7 +56,7 @@ uint32_t SectorObject_GetBounds(int32_t * sectorObj, float * center, float * rad
       center[1] = *(float *)(intValue3 + 0x54);
       center[2] = *(float *)(intValue3 + 0x58);
       *radius = *(float *)(intValue3 + 0x78);
-      return 0;
+      return;
     }
   }
   else {
@@ -70,7 +73,7 @@ uint32_t SectorObject_GetBounds(int32_t * sectorObj, float * center, float * rad
       uintPtr13[2] = *(uint32_t *)(intValue3 + 0x58);
       uintPtr13[3] = *(uint32_t *)(intValue3 + 0x5c);
       if (ptrVal2[0x3a] != 0) {
-        SectorObject_AddChildSpheres(&localVar_18,ptrVal2[0x3a]);
+        SectorObject_AddChildSpheres((Pool *)(uintptr_t)(&localVar_18), (Task *)(uintptr_t)(ptrVal2[0x3a]));
       }
       if (ptrVal2 == sectorObj) {
         if (ptrVal2[0x52] == 0) break;
@@ -209,7 +212,8 @@ label_004dc89f:
       localVar_14[intValue5] = intValue4;
       *(int32_t *)(localVar_18 + localVar_4) = intValue3;
     }
-    Pool_Free(&localVar_18);
+    Pool_Free((Pool *)(uintptr_t)(&localVar_18));
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Run
  * Module    : world
- * Signature : uint32_t AlarmLight_Run(int32_t alphaAngle)
+ * Signature : void AlarmLight_Run(AlarmLight * al)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t AlarmLight_Run(int32_t alphaAngle)
+void AlarmLight_Run(AlarmLight * al)
 {
+  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(al));
   char charValue1;
   int32_t * ptrVal2;
   char expr;
@@ -30,7 +31,7 @@ uint32_t AlarmLight_Run(int32_t alphaAngle)
   charValue1 = *(char *)(alphaAngle + 0x1a0);
   if ((charValue1 == '\0') || (*(char *)(alphaAngle + 0x1a1) != '\0')) {
     if (*(int32_t *)(alphaAngle + 500) != 0) {
-      Task_Delete(*(int32_t *)(alphaAngle + 500));
+      Task_Delete((Task *)(uintptr_t)(*(int32_t *)(alphaAngle + 500)));
       *(uint32_t *)(alphaAngle + 500) = 0;
     }
   }
@@ -39,11 +40,11 @@ uint32_t AlarmLight_Run(int32_t alphaAngle)
     *(uint32_t *)(alphaAngle + 500) = find;
   }
   if (*(char *)(alphaAngle + 0x1a1) != '\0') {
-    return 0;
+    return;
   }
-  expr = VarString_HasExpr(alphaAngle + 0x1a4);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(alphaAngle + 0x1a4));
   if (expr != '\0') {
-    floatValue7 = (long double)VarString_EvalReal(alphaAngle + 0x1a4,alphaAngle);
+    floatValue7 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(alphaAngle + 0x1a4), (Task *)(uintptr_t)(alphaAngle));
     stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue7);
     *(uint8_t *)(alphaAngle + 0x1a0) = stackUint_8;
   }
@@ -55,8 +56,8 @@ uint32_t AlarmLight_Run(int32_t alphaAngle)
     if (*(char *)(alphaAngle + 0x1a0) != '\0') goto label_0043a337;
     intValue8 = alphaAngle + 0x130;
   }
-  find = VirModel_Find(intValue8);
-  RigidDynCubeObj_SetModel(alphaAngle,find);
+  find = VirModel_Find((const char *)(uintptr_t)(intValue8));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(alphaAngle), (void **)(uintptr_t)(find));
 label_0043a337:
   uintPtr6 = *(uint32_t **)(alphaAngle + 8);
   if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
@@ -81,5 +82,6 @@ label_0043a337:
   if (intValue8 != 0) {
     (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(intValue8 + 0x1c) * 4))(intValue8);
   }
-  return 0;
+  return;
+
 }

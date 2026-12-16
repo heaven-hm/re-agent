@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_ClipTriangle
  * Module    : misc
- * Signature : uint32_t Hemicube_ClipTriangle(uint32_t color, uint32_t depth, uint32_t pitch, uint32_t ids, uint32_t idW, uint32_t idH, uint32_t minX, uint32_t minY, uint32_t maxX, uint32_t maxY, double offX, double offY, double scaleX, double scaleY, float * point0, uint32_t * point1, uint32_t * point2, float * time0, uint32_t * time1, uint32_t * time2, uint32_t affine)
+ * Signature : void Hemicube_ClipTriangle(int * arg1, float * arg2, int arg3, int * arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, float arg11, float arg12, float arg13, float arg14, float * p0, float * p1, float * p2, float * t0, float * t1, float * t2, int arg21)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,29 @@
  */
 #include "misc.h"
 
-uint32_t Hemicube_ClipTriangle(uint32_t color, uint32_t depth, uint32_t pitch, uint32_t ids, uint32_t idW, uint32_t idH, uint32_t minX, uint32_t minY, uint32_t maxX, uint32_t maxY, double offX, double offY, double scaleX, double scaleY, float * point0, uint32_t * point1, uint32_t * point2, float * time0, uint32_t * time1, uint32_t * time2, uint32_t affine)
+void Hemicube_ClipTriangle(int * arg1, float * arg2, int arg3, int * arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, float arg11, float arg12, float arg13, float arg14, float * p0, float * p1, float * p2, float * t0, float * t1, float * t2, int arg21)
 {
+  uint32_t color = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t depth = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t pitch = (uint32_t)(arg3);
+  uint32_t ids = (uint32_t)igi_guest_addr((const void *)(arg4));
+  uint32_t idW = (uint32_t)(arg5);
+  uint32_t idH = (uint32_t)(arg6);
+  uint32_t minX = (uint32_t)(arg7);
+  uint32_t minY = (uint32_t)(arg8);
+  uint32_t maxX = (uint32_t)(arg9);
+  uint32_t maxY = (uint32_t)(arg10);
+  double offX = (double)(arg11);
+  double offY = (double)(arg12);
+  double scaleX = (double)(arg13);
+  double scaleY = (double)(arg14);
+  float * point0 = (float *)igi_ptr((uintptr_t)(p0));
+  uint32_t * point1 = (uint32_t *)igi_ptr((uintptr_t)(p1));
+  uint32_t * point2 = (uint32_t *)igi_ptr((uintptr_t)(p2));
+  float * time0 = (float *)igi_ptr((uintptr_t)(t0));
+  uint32_t * time1 = (uint32_t *)igi_ptr((uintptr_t)(t1));
+  uint32_t * time2 = (uint32_t *)igi_ptr((uintptr_t)(t2));
+  uint32_t affine = (uint32_t)(arg21);
   float * floatPtr1;
   float * floatPtr2;
   float floatValue3;
@@ -48,9 +69,8 @@ uint32_t Hemicube_ClipTriangle(uint32_t color, uint32_t depth, uint32_t pitch, u
 
   if (((0.0 <= point0[2]) && (0.0 <= (float)point1[2])) && (0.0 <= (float)point2[2])) {
     Hemicube_DrawTriangle
-              (color,depth,pitch,ids,idW,idH,minX,minY,maxX,maxY,
-               point0,point1,point2,time0,time1,time2,affine);
-    return 0;
+              ((int *)(uintptr_t)(color), (float *)(uintptr_t)(depth), (int)(pitch), (int *)(uintptr_t)(ids), (int)(idW), (int)(idH), (int)(minX), (int)(minY), (int)(maxX), (int)(maxY), (float *)(uintptr_t)(point0), (float *)(uintptr_t)(point1), (float *)(uintptr_t)(point2), (float *)(uintptr_t)(time0), (float *)(uintptr_t)(time1), (float *)(uintptr_t)(time2), (int)(affine));
+    return;
   }
   localVar_38[0] = *point0;
   localVar_38[1] = point0[1];
@@ -123,9 +143,8 @@ label_00521ac5:
         floatPtr6 = floatPtr6 + 2;
       } while (intValue12 != 0);
       Hemicube_DrawTriangle
-                (color,depth,pitch,ids,idW,idH,minX,minY,maxX,maxY,
-                 localVar_38,localVar_38 + 3,&localVar_20,localVar_58,localVar_58 + 2,localVar_58 + 4,affine);
-      return 0;
+                ((int *)(uintptr_t)(color), (float *)(uintptr_t)(depth), (int)(pitch), (int *)(uintptr_t)(ids), (int)(idW), (int)(idH), (int)(minX), (int)(minY), (int)(maxX), (int)(maxY), (float *)(uintptr_t)(localVar_38), (float *)(uintptr_t)(localVar_38 + 3), (float *)(uintptr_t)(&localVar_20), (float *)(uintptr_t)(localVar_58), (float *)(uintptr_t)(localVar_58 + 2), (float *)(uintptr_t)(localVar_58 + 4), (int)(affine));
+      return;
     }
     uintPtr8 = localVar_64;
     intValue12 = 0;
@@ -186,11 +205,10 @@ label_00521c0f:
       floatPtr10 = floatPtr10 + 2;
     } while (intValue12 != 0);
     Hemicube_DrawTriangle
-              (color,depth,pitch,ids,idW,idH,minX,minY,maxX,maxY,
-               localVar_38,localVar_38 + 3,&localVar_20,localVar_58,localVar_58 + 2,localVar_58 + 4,affine);
+              ((int *)(uintptr_t)(color), (float *)(uintptr_t)(depth), (int)(pitch), (int *)(uintptr_t)(ids), (int)(idW), (int)(idH), (int)(minX), (int)(minY), (int)(maxX), (int)(maxY), (float *)(uintptr_t)(localVar_38), (float *)(uintptr_t)(localVar_38 + 3), (float *)(uintptr_t)(&localVar_20), (float *)(uintptr_t)(localVar_58), (float *)(uintptr_t)(localVar_58 + 2), (float *)(uintptr_t)(localVar_58 + 4), (int)(affine));
     Hemicube_DrawTriangle
-              (color,depth,pitch,ids,idW,idH,minX,minY,maxX,maxY,
-               floatPtr2,floatPtr6,&localVar_14,floatPtr1,floatPtr7,&localVar_40,affine);
+              ((int *)(uintptr_t)(color), (float *)(uintptr_t)(depth), (int)(pitch), (int *)(uintptr_t)(ids), (int)(idW), (int)(idH), (int)(minX), (int)(minY), (int)(maxX), (int)(maxY), (float *)(uintptr_t)(floatPtr2), (float *)(uintptr_t)(floatPtr6), (float *)(uintptr_t)(&localVar_14), (float *)(uintptr_t)(floatPtr1), (float *)(uintptr_t)(floatPtr7), (float *)(uintptr_t)(&localVar_40), (int)(affine));
   }
-  return 0;
+  return;
+
 }

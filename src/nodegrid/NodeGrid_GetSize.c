@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_GetSize
  * Module    : nodegrid
- * Signature : uint32_t NodeGrid_GetSize(uint32_t * weight, uint32_t * handle, uint32_t graph, uint32_t nodeId)
+ * Signature : void NodeGrid_GetSize(int * w, int * h, Graph * arg3, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,22 @@
  */
 #include "nodegrid.h"
 
-uint32_t NodeGrid_GetSize(uint32_t * weight, uint32_t * handle, uint32_t graph, uint32_t nodeId)
+void NodeGrid_GetSize(int * w, int * h, Graph * arg3, int arg4)
 {
+  uint32_t * weight = (uint32_t *)igi_ptr((uintptr_t)(w));
+  uint32_t * handle = (uint32_t *)igi_ptr((uintptr_t)(h));
+  uint32_t graph = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t nodeId = (uint32_t)(arg4);
   int32_t node;
   uint32_t localVar_8;
 
   *weight = 0;
   *handle = 0;
-  node = Graph_GetNode(graph,nodeId);
+  node = Graph_GetNode((Graph *)(uintptr_t)(graph), (int)(nodeId));
   localVar_8 = (uint32_t)(int64_t)ROUND(*(float *)(node + 0x28) * 0.5);
   *weight = localVar_8;
   localVar_8 = (uint32_t)(int64_t)ROUND(*(float *)(node + 0x28) * 0.5);
   *handle = localVar_8;
-  return 0;
+  return;
+
 }

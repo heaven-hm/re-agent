@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_AddRule
  * Module    : qtask
- * Signature : uint32_t QvmLex_AddRule(uint32_t rules, char * pattern, uint32_t itemId, uint32_t accept)
+ * Signature : void QvmLex_AddRule(List * arg1, const char * arg2, int id, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "qtask.h"
 
-uint32_t QvmLex_AddRule(uint32_t rules, char * pattern, uint32_t itemId, uint32_t accept)
+void QvmLex_AddRule(List * arg1, const char * arg2, int id, int arg4)
 {
+  uint32_t rules = (uint32_t)igi_guest_addr((const void *)(arg1));
+  char * pattern = (char *)igi_ptr((uintptr_t)(arg2));
+  uint32_t itemId = (uint32_t)(id);
+  uint32_t accept = (uint32_t)(arg4);
   char charValue1;
   uint32_t * alloc;
   int32_t intValue3;
@@ -53,11 +57,12 @@ uint32_t QvmLex_AddRule(uint32_t rules, char * pattern, uint32_t itemId, uint32_
   }
   alloc[0x1242] = accept;
   alloc[0x1243] = itemId;
-  intValue3 = Regex_Compile(alloc + 0x42,alloc + 0xa42,pattern);
+  intValue3 = Regex_Compile((RegexState *)(uintptr_t)(alloc + 0x42), (char *)(uintptr_t)(alloc + 0xa42), (const char *)(uintptr_t)(pattern));
   if (intValue3 == 0) {
-    Mem_Free(alloc);
-    return 0;
+    Mem_Free((void *)(uintptr_t)(alloc));
+    return;
   }
-  List_AddTail(rules);
-  return 0;
+  List_AddTail((List *)(uintptr_t)((List *)(rules)), (Node *)(uintptr_t)((Node *)0));
+  return;
+
 }

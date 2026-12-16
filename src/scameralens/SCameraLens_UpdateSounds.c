@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_UpdateSounds
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_UpdateSounds(int32_t length)
+ * Signature : void SCameraLens_UpdateSounds(SCameraLens * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_UpdateSounds(int32_t length)
+void SCameraLens_UpdateSounds(SCameraLens * l)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
   int32_t * ptrVal1;
   uint32_t dynamic;
   int32_t intValue3;
@@ -27,13 +28,13 @@ uint32_t SCameraLens_UpdateSounds(int32_t length)
   ptrVal1 = *(int32_t **)(length + 0x25c4);
   intValue3 = *(int32_t *)(length + 0x25d0);
   if ((ptrVal1 != (int32_t *)0x0) && (intValue4 = *ptrVal1, intValue4 == 0)) {
-    TaskRef_Remove(ptrVal1);
+    TaskRef_Remove((Task **)(uintptr_t)(ptrVal1));
     *(uint32_t *)(length + 0x25c4) = 0;
   }
   if (*(int32_t *)(intValue3 + 0x16c) == 0) {
     if (intValue4 != 0) {
       Sound_Stop(intValue4);
-      TaskRef_Remove(*(uint32_t *)(length + 0x25c4));
+      TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(length + 0x25c4)));
       *(uint32_t *)(length + 0x25c4) = 0;
     }
   }
@@ -41,8 +42,8 @@ uint32_t SCameraLens_UpdateSounds(int32_t length)
     dynamic = Level_GetDynamic(string_camera_beep_s_0053c618);
     intValue4 = Sound_Play(dynamic);
     if (intValue4 != 0) {
-      Sound_SetPos(intValue4,length + 0x20);
-      dynamic = TaskRef_Add(intValue4);
+      Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(length + 0x20));
+      dynamic = TaskRef_Add((Task *)(uintptr_t)(intValue4));
       *(uint32_t *)(length + 0x25c4) = dynamic;
     }
   }
@@ -64,9 +65,10 @@ uint32_t SCameraLens_UpdateSounds(int32_t length)
     intValue3 = Sound_Play(dynamic);
     *(int32_t *)(length + 0x25c8) = intValue3;
     if (intValue3 != 0) {
-      Sound_SetPos(intValue3,length + 0x20);
-      return 0;
+      Sound_SetPos((Task *)(uintptr_t)(intValue3), (Vec3d *)(uintptr_t)(length + 0x20));
+      return;
     }
   }
-  return 0;
+  return;
+
 }

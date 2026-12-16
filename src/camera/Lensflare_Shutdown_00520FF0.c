@@ -3,7 +3,7 @@
  *
  * Name      : Lensflare_Shutdown
  * Module    : camera
- * Signature : uint32_t Lensflare_Shutdown(void)
+ * Signature : void Lensflare_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "camera.h"
 
-uint32_t Lensflare_Shutdown(void)
+void Lensflare_Shutdown(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  ParamType_Free(globalData_00a83898);
-  QTaskList_Free(globalData_00a83970);
-  QTaskList_Free(globalData_00a8389c);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83968) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a83894) & 0xFFFFULL))));
-  return 0;
+  ParamType_Free((int)(globalData_00a83898));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83970));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a8389c));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83968) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a83894) & 0xFFFFULL)))));
+  return;
+
 }

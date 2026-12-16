@@ -3,7 +3,7 @@
  *
  * Name      : AIEvent_GetCurrent
  * Module    : ai
- * Signature : uint32_t AIEvent_GetCurrent(void)
+ * Signature : AIEvent * AIEvent_GetCurrent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "ai.h"
 
-uint32_t AIEvent_GetCurrent(void)
+AIEvent * AIEvent_GetCurrent(void)
 {
-  return -(uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60))))) != 0) & (*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60));
+  return (AIEvent *)igi_guest_ptr((uint32_t)(-(uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60))))) != 0) & (*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60))));
+
 }

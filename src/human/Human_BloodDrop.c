@@ -3,7 +3,7 @@
  *
  * Name      : Human_BloodDrop
  * Module    : human
- * Signature : uint32_t Human_BloodDrop(int32_t * arg)
+ * Signature : void Human_BloodDrop(void * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_BloodDrop(int32_t * arg)
+void Human_BloodDrop(void * arg1)
 {
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg1));
   float floatValue1;
   double doubleValue2;
   double doubleValue3;
@@ -56,9 +57,9 @@ uint32_t Human_BloodDrop(int32_t * arg)
         (doubleValue4 - doubleValue5) * (double)(float)ptrVal8[0xf] + (doubleValue6 - doubleValue7) * (double)(float)ptrVal8[0x10]
         < 0.0) {
       random = Game_GetRandom();
-      floatValue12 = (long double)Random_Float(random);
+      floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(random));
       floatValue1 = (float)(floatValue12 * (long double)204.8 + (long double)102.4);
-      random = Game_GetRandom(2);
+      random = Game_GetRandom();
       intValue11 = Random_Int(random);
       if (intValue11 == 0) {
         stackFloat_8 = (float)(globalData_005bdb14 + 0x18);
@@ -78,5 +79,6 @@ uint32_t Human_BloodDrop(int32_t * arg)
                 (intValue11,&piStack_10);
     }
   }
-  return 0;
+  return;
+
 }

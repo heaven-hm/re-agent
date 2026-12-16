@@ -3,7 +3,7 @@
  *
  * Name      : Gun_RemoveFromWorld
  * Module    : weapon
- * Signature : uint32_t Gun_RemoveFromWorld(int32_t group)
+ * Signature : void Gun_RemoveFromWorld(Gun * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_RemoveFromWorld(int32_t group)
+void Gun_RemoveFromWorld(Gun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t world;
 
   if (*((char *)igi_ptr((uintptr_t)((group + 0xf0)))) != '\0') {
@@ -24,5 +25,6 @@ uint32_t Gun_RemoveFromWorld(int32_t group)
     DynCube_Remove(world);
     *((uint8_t *)igi_ptr((uintptr_t)((group + 0xf0)))) = 0;
   }
-  return 0;
+  return;
+
 }

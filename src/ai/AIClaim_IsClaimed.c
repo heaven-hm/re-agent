@@ -3,7 +3,7 @@
  *
  * Name      : AIClaim_IsClaimed
  * Module    : ai
- * Signature : uint32_t AIClaim_IsClaimed(int32_t task)
+ * Signature : char AIClaim_IsClaimed(void * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-uint32_t AIClaim_IsClaimed(int32_t task)
+char AIClaim_IsClaimed(void * arg1)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -26,11 +27,12 @@ uint32_t AIClaim_IsClaimed(int32_t task)
   while( true ) {
     uintPtr1 = uintPtr3;
     if (uintPtr1 == (uint32_t *)0x0) {
-      return 0;
+      return (char)(0);
     }
     if (uintPtr2[2] == task) break;
     uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
     uintPtr2 = uintPtr1;
   }
-  return ((uint32_t)(((uint64_t)((int3)((uint32_t)uintPtr1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)uintPtr1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
+
 }

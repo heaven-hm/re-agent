@@ -3,7 +3,7 @@
  *
  * Name      : Mine_ParamChangedHandler
  * Module    : object
- * Signature : uint32_t Mine_ParamChangedHandler(int32_t matrix, uint32_t arg)
+ * Signature : void Mine_ParamChangedHandler(Mine * m, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t Mine_ParamChangedHandler(int32_t matrix, uint32_t arg)
+void Mine_ParamChangedHandler(Mine * m, void * arg2)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t changedEvent;
   uint32_t type;
   uint32_t stackUint_8;
@@ -26,5 +28,6 @@ uint32_t Mine_ParamChangedHandler(int32_t matrix, uint32_t arg)
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(matrix,arg);
   stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(matrix + 0x240) * 30.0);
   *(uint32_t *)(matrix + 0x23c) = stackUint_8;
-  return 0;
+  return;
+
 }

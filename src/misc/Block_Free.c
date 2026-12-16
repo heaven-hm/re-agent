@@ -3,7 +3,7 @@
  *
  * Name      : Block_Free
  * Module    : misc
- * Signature : uint32_t Block_Free(int32_t valueB)
+ * Signature : void Block_Free(Block * b)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t Block_Free(int32_t valueB)
+void Block_Free(Block * b)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -30,26 +31,26 @@ uint32_t Block_Free(int32_t valueB)
       ptrVal4 = *(int32_t **)(valueB + 0xc);
       if (ptrVal5 != (int32_t *)0x0) {
         do {
-          List_Remove(ptrVal4);
+          List_Remove((Node *)(uintptr_t)(ptrVal4));
           ((uint32_t (*)())Block_Free)(ptrVal4);
           ptrVal1 = (int32_t *)*ptrVal5;
           ptrVal4 = ptrVal5;
           ptrVal5 = ptrVal1;
         } while (ptrVal1 != (int32_t *)0x0);
-        Mem_Free(valueB);
-        return 0;
+        Mem_Free((void *)(uintptr_t)(valueB));
+        return;
       }
       break;
     case 1073741824u:
-      Expr_Free(*(uint32_t *)(valueB + 0xc));
+      Expr_Free((Expr *)(uintptr_t)(*(uint32_t *)(valueB + 0xc)));
       ((uint32_t (*)())Block_Free)(*(uint32_t *)(valueB + 0x10));
       uintPtr2 = *(uint32_t **)(valueB + 0x14);
       for (uintPtr3 = (uint32_t *)**(uint32_t **)(valueB + 0x14); uintPtr3 != (uint32_t *)0x0;
           uintPtr3 = (uint32_t *)*uintPtr3) {
-        Expr_Free(uintPtr2[3]);
+        Expr_Free((Expr *)(uintptr_t)(uintPtr2[3]));
         ((uint32_t (*)())Block_Free)(uintPtr2[4]);
-        List_Remove(uintPtr2);
-        Mem_Free(uintPtr2);
+        List_Remove((Node *)(uintptr_t)(uintPtr2));
+        Mem_Free((void *)(uintptr_t)(uintPtr2));
         uintPtr2 = uintPtr3;
       }
       if (*(int32_t *)(valueB + 0x20) != 0) {
@@ -57,42 +58,43 @@ uint32_t Block_Free(int32_t valueB)
       }
       break;
     default:
-      Error_Show(string_Unknown_block_type_00547e34);
+      Error_Show((const char *)(uintptr_t)(string_Unknown_block_type_00547e34));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     case 1082130432u:
-      Expr_Free(*(uint32_t *)(valueB + 0xc));
+      Expr_Free((Expr *)(uintptr_t)(*(uint32_t *)(valueB + 0xc)));
       ((uint32_t (*)())Block_Free)(*(uint32_t *)(valueB + 0x10));
-      Mem_Free(valueB);
-      return 0;
+      Mem_Free((void *)(uintptr_t)(valueB));
+      return;
     case 1084227584u:
-      Expr_Free(*(uint32_t *)(valueB + 0xc));
+      Expr_Free((Expr *)(uintptr_t)(*(uint32_t *)(valueB + 0xc)));
       ((uint32_t (*)())Block_Free)(*(uint32_t *)(valueB + 0x10));
-      Mem_Free(valueB);
-      return 0;
+      Mem_Free((void *)(uintptr_t)(valueB));
+      return;
     case 1086324736u:
       if (*(int32_t *)(valueB + 0xc) != 0) {
-        Expr_Free(*(int32_t *)(valueB + 0xc));
+        Expr_Free((Expr *)(uintptr_t)(*(int32_t *)(valueB + 0xc)));
       }
       if (*(int32_t *)(valueB + 0x10) != 0) {
-        Expr_Free(*(int32_t *)(valueB + 0x10));
+        Expr_Free((Expr *)(uintptr_t)(*(int32_t *)(valueB + 0x10)));
       }
       ((uint32_t (*)())Block_Free)(*(uint32_t *)(valueB + 0x18));
       if (*(int32_t *)(valueB + 0x14) != 0) {
-        Expr_Free(*(int32_t *)(valueB + 0x14));
-        Mem_Free(valueB);
-        return 0;
+        Expr_Free((Expr *)(uintptr_t)(*(int32_t *)(valueB + 0x14)));
+        Mem_Free((void *)(uintptr_t)(valueB));
+        return;
       }
       break;
     case 1088421888u:
       if (*(int32_t *)(valueB + 0xc) != 0) {
-        Expr_Free(*(int32_t *)(valueB + 0xc));
-        Mem_Free(valueB);
-        return 0;
+        Expr_Free((Expr *)(uintptr_t)(*(int32_t *)(valueB + 0xc)));
+        Mem_Free((void *)(uintptr_t)(valueB));
+        return;
       }
     }
-    Mem_Free(valueB);
+    Mem_Free((void *)(uintptr_t)(valueB));
   }
-  return 0;
+  return;
+
 }

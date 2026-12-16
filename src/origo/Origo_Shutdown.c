@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Shutdown
  * Module    : origo
- * Signature : uint32_t Origo_Shutdown(void)
+ * Signature : void Origo_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "origo.h"
 
-uint32_t Origo_Shutdown(void)
+void Origo_Shutdown(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_00a83850);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83850));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL)))));
+  return;
+
 }

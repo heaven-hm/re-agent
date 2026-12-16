@@ -3,7 +3,7 @@
  *
  * Name      : SoundInst_Request
  * Module    : sound
- * Signature : uint32_t SoundInst_Request(int32_t itemId, uint32_t bucket, int32_t hash, uint32_t flags, float * params)
+ * Signature : void SoundInst_Request(int id, int arg2, int arg3, uint32_t arg4, const SoundParams * arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "sound.h"
 
-uint32_t SoundInst_Request(int32_t itemId, uint32_t bucket, int32_t hash, uint32_t flags, float * params)
+void SoundInst_Request(int id, int arg2, int arg3, uint32_t arg4, const SoundParams * arg5)
 {
+  int32_t itemId = (int32_t)(id);
+  uint32_t bucket = (uint32_t)(arg2);
+  int32_t hash = (int32_t)(arg3);
+  uint32_t flags = (uint32_t)(arg4);
+  float * params = (float *)igi_ptr((uintptr_t)(arg5));
   float * floatPtr1;
   int32_t intValue2;
   int32_t intValue3;
@@ -32,7 +37,7 @@ label_004e6ddd:
       if (globalData_00a5e5ec != 0) {
         floatPtr1 = (float *)(uintptr_t)(int64_t)((globalData_00a5e5ec + 0x20));
         if (params == (float *)0x0) {
-          SoundParams_Init(floatPtr1);
+          SoundParams_Init((SoundParams *)(uintptr_t)(floatPtr1));
         }
         else {
           floatPtr5 = floatPtr1;
@@ -46,13 +51,13 @@ label_004e6ddd:
           intValue4 = Voice_Play(bucket,hash,flags,floatPtr1);
           if (intValue4 == 0) {
             if (globalData_00a5e60b == '\0') {
-              return 0;
+              return;
             }
           }
           else if (*floatPtr1 == 0.0) {
-            Voice_Stop(intValue4);
-            Voice_Free(intValue4);
-            return 0;
+            Voice_Stop((Voice *)(uintptr_t)(intValue4));
+            Voice_Free((Voice *)(uintptr_t)(intValue4));
+            return;
           }
         }
         *(int32_t *)(intValue3 + 0x1c) = intValue4;
@@ -61,17 +66,17 @@ label_004e6ddd:
         *(uint32_t *)(intValue3 + 8) = flags;
         *(int32_t *)(intValue3 + 0x14) = itemId;
         *(uint32_t *)(intValue3 + 0x18) = 0;
-        SoundInst_Unlink(intValue3,&globalData_00a5e5ec);
-        SoundInst_Push(intValue3,&globalData_00a5e5f4);
+        SoundInst_Unlink((SoundInst *)(uintptr_t)(intValue3), (SoundInst **)(uintptr_t)(&globalData_00a5e5ec));
+        SoundInst_Push((SoundInst *)(uintptr_t)(intValue3), (SoundInst **)(uintptr_t)(&globalData_00a5e5f4));
       }
-      return 0;
+      return;
     }
     if ((*(int32_t *)(intValue2 + 0x10) == hash) && (*(int32_t *)(intValue2 + 0x14) == itemId)) {
       if (intValue2 != 0) {
         *(uint32_t *)(intValue2 + 0x18) = 0;
         floatPtr1 = (float *)(intValue2 + 0x20);
         if (params == (float *)0x0) {
-          SoundParams_Init(floatPtr1);
+          SoundParams_Init((SoundParams *)(uintptr_t)(floatPtr1));
         }
         else {
           floatPtr5 = floatPtr1;
@@ -86,32 +91,33 @@ label_004e6ddd:
             intValue3 = Voice_Play(bucket,hash,flags,floatPtr1);
             if (intValue3 == 0) goto label_004e6ed4;
             if (*floatPtr1 == 0.0) {
-              Voice_Stop(intValue3);
-              Voice_Free(intValue3);
-              SoundInst_Unlink(intValue2,&globalData_00a5e5f4);
-              SoundInst_Push(intValue2,&globalData_00a5e5ec);
-              return 0;
+              Voice_Stop((Voice *)(uintptr_t)(intValue3));
+              Voice_Free((Voice *)(uintptr_t)(intValue3));
+              SoundInst_Unlink((SoundInst *)(uintptr_t)(intValue2), (SoundInst **)(uintptr_t)(&globalData_00a5e5f4));
+              SoundInst_Push((SoundInst *)(uintptr_t)(intValue2), (SoundInst **)(uintptr_t)(&globalData_00a5e5ec));
+              return;
             }
             *(int32_t *)(intValue2 + 0x1c) = intValue3;
           }
         }
         else {
-          Voice_SetParams(*(int32_t *)(intValue2 + 0x1c),floatPtr1);
+          Voice_SetParams((Voice *)(uintptr_t)(*(int32_t *)(intValue2 + 0x1c)), (SoundParams *)(uintptr_t)(floatPtr1));
         }
         if (*floatPtr1 != 0.0) {
-          return 0;
+          return;
         }
         if (*(int32_t *)(intValue2 + 0x1c) != 0) {
-          Voice_Stop(*(int32_t *)(intValue2 + 0x1c));
-          Voice_Free(*(uint32_t *)(intValue2 + 0x1c));
+          Voice_Stop((Voice *)(uintptr_t)(*(int32_t *)(intValue2 + 0x1c)));
+          Voice_Free((Voice *)(uintptr_t)(*(uint32_t *)(intValue2 + 0x1c)));
         }
 label_004e6ed4:
-        SoundInst_Unlink(intValue2,&globalData_00a5e5f4);
-        SoundInst_Push(intValue2,&globalData_00a5e5ec);
-        return 0;
+        SoundInst_Unlink((SoundInst *)(uintptr_t)(intValue2), (SoundInst **)(uintptr_t)(&globalData_00a5e5f4));
+        SoundInst_Push((SoundInst *)(uintptr_t)(intValue2), (SoundInst **)(uintptr_t)(&globalData_00a5e5ec));
+        return;
       }
       goto label_004e6ddd;
     }
     intValue2 = *(int32_t *)(intValue2 + 4);
   } while( true );
+
 }

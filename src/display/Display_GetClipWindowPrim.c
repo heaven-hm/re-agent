@@ -3,7 +3,7 @@
  *
  * Name      : Display_GetClipWindowPrim
  * Module    : display
- * Signature : uint32_t Display_GetClipWindowPrim(void)
+ * Signature : int Display_GetClipWindowPrim(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "display.h"
 
-uint32_t Display_GetClipWindowPrim(void)
+int Display_GetClipWindowPrim(void)
 {
-  return globalData_00542340;
+  return (int)(globalData_00542340);
+
 }

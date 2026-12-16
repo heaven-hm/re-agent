@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Run
  * Module    : sound
- * Signature : uint32_t ConditionalSound_Run(int32_t section)
+ * Signature : void ConditionalSound_Run(ConditionalSound * cs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_Run(int32_t section)
+void ConditionalSound_Run(ConditionalSound * cs)
 {
+  int32_t section = (int32_t)igi_guest_addr((const void *)(cs));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
@@ -24,20 +25,20 @@ uint32_t ConditionalSound_Run(int32_t section)
   long double floatValue5;
   uint8_t stackUint_8;
 
-  expr = VarString_HasExpr(section + 0x20);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(section + 0x20));
   if (expr != '\0') {
     *(uint8_t *)(section + 0xb1) = *(uint8_t *)(section + 0xb0);
-    floatValue5 = (long double)VarString_EvalReal(section + 0x20,section);
+    floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(section + 0x20), (Task *)(uintptr_t)(section));
     stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue5);
     *(uint8_t *)(section + 0xb0) = stackUint_8;
   }
-  ConditionalSound_UpdatePlaying(section);
+  ConditionalSound_UpdatePlaying((ConditionalSound *)(uintptr_t)(section));
   if ((*(char *)(section + 0xa9) == '\0') || (*(char *)(section + 0x124) == '\0')) {
     if (*(char *)(section + 0xb0) == '\0') {
-      ConditionalSound_Stop(section);
+      ConditionalSound_Stop((ConditionalSound *)(uintptr_t)(section));
     }
     else if (*(char *)(section + 0xb1) == '\0') {
-      ConditionalSound_Play(section);
+      ConditionalSound_Play((ConditionalSound *)(uintptr_t)(section));
     }
     uintPtr4 = *(uint32_t **)(section + 8);
     if ((*uintPtr4 != 0) && (uintPtr4 != (uint32_t *)0x0)) {
@@ -59,5 +60,6 @@ uint32_t ConditionalSound_Run(int32_t section)
       } while (uintPtr4 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Relative
  * Module    : anim
- * Signature : uint32_t AnimCam_Relative(int32_t count)
+ * Signature : void AnimCam_Relative(AnimCam * c)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Relative(int32_t count)
+void AnimCam_Relative(AnimCam * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -73,7 +74,7 @@ uint32_t AnimCam_Relative(int32_t count)
   localVar_c0 = 0.0;
   localVar_b8 = 0.0;
   if (-1 < *(int32_t *)(count + 0x108)) {
-    byId = Task_FindById(*(int32_t *)(count + 0x108));
+    byId = Task_FindById((int)(*(int32_t *)(count + 0x108)));
     if (byId != 0) {
       localVar_10 = 0;
       if (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4) != (CodePointer *)0x0) {
@@ -99,7 +100,7 @@ uint32_t AnimCam_Relative(int32_t count)
           floatPtr6 = floatPtr6 + 1;
           floatPtr8 = floatPtr8 + 1;
         }
-        Matrix_SetRotX(&stackFloat_f0,0xbfc90fdb);
+        Matrix_SetRotX((Matrix *)(uintptr_t)(&stackFloat_f0), (float)(0xbfc90fdb));
         afStack_88[0] =
              stackFloat_f0 * localVar_118[0] + igi_subpiece32((const void *)&(stackUint_e8), 4) * localVar_118[1] + stackFloat_d8 * localVar_118[2];
         afStack_88[1] =
@@ -163,5 +164,6 @@ uint32_t AnimCam_Relative(int32_t count)
   *(double *)(count + 0x148) = doubleValue1 + doubleValue2;
   *(double *)(count + 0x150) = *(double *)(count + 0x168) + *(double *)(count + 0x150);
   *(double *)(count + 0x158) = *(double *)(count + 0x170) + *(double *)(count + 0x158);
-  return 0;
+  return;
+
 }

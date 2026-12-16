@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_Shutdown
  * Module    : anim
- * Signature : uint32_t SplineObjSegment_Shutdown(void)
+ * Signature : void SplineObjSegment_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjSegment_Shutdown(void)
+void SplineObjSegment_Shutdown(void)
 {
   uint16_t extraOutVar;
 
-  Task_ClearGlobalFlags(0x10000000);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))));
-  return 0;
+  Task_ClearGlobalFlags((uint32_t)(0x10000000));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL)))));
+  return;
+
 }

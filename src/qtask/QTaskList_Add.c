@@ -3,7 +3,7 @@
  *
  * Name      : QTaskList_Add
  * Module    : qtask
- * Signature : uint32_t QTaskList_Add(int32_t * length, int32_t task)
+ * Signature : void QTaskList_Add(QTaskList * l, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "qtask.h"
 
-uint32_t QTaskList_Add(int32_t * length, int32_t task)
+void QTaskList_Add(QTaskList * l, void * arg2)
 {
+  int32_t * length = (int32_t *)igi_ptr((uintptr_t)(l));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   if (*length < length[1]) {
     length[*length + 2] = task;
     *length = *length + 1;
-    return 0;
+    return;
   }
-  Error_Show(string_QTaskList_is_full_00547ef4);
+  Error_Show((const char *)(uintptr_t)(string_QTaskList_is_full_00547ef4));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

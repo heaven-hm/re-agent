@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Run
  * Module    : anim
- * Signature : uint32_t BoneMagicObj_Run(int32_t object)
+ * Signature : void BoneMagicObj_Run(BoneMagicObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t BoneMagicObj_Run(int32_t object)
+void BoneMagicObj_Run(BoneMagicObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t uintValue3;
@@ -26,8 +27,8 @@ uint32_t BoneMagicObj_Run(int32_t object)
   float stackFloat_4;
 
   intValue1 = object + 0x68;
-  BoneObj_Update(object + 0x78,intValue1);
-  BoneObj_GetRootMotion(0,&stackFloat_c,intValue1);
+  BoneObj_Update((const Matrix *)(uintptr_t)(object + 0x78), (BoneObj *)(uintptr_t)(intValue1));
+  BoneObj_GetRootMotion((float *)(uintptr_t)(0), (float *)(uintptr_t)(&stackFloat_c), (BoneObj *)(uintptr_t)(intValue1));
   *(float *)(object + 0x120) = stackFloat_c + *(float *)(object + 0x120);
   *(float *)(object + 0x124) = stackFloat_8 + *(float *)(object + 0x124);
   *(float *)(object + 0x128) = stackFloat_4 + *(float *)(object + 0x128);
@@ -51,5 +52,6 @@ uint32_t BoneMagicObj_Run(int32_t object)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr4 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

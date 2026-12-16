@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_SetPos
  * Module    : menu
- * Signature : uint32_t SlideBar_SetPos(int32_t slideBar, int32_t position)
+ * Signature : void SlideBar_SetPos(SlideBar * sb, int pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,14 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_SetPos(int32_t slideBar, int32_t position)
+void SlideBar_SetPos(SlideBar * sb, int pos)
 {
+  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(sb));
+  int32_t position = (int32_t)(pos);
   if (*(int32_t *)(slideBar + 0x248) != 0) {
     *(double *)(slideBar + 0xa0) =
          (double)(((float)position + 0.5) / (float)*(int32_t *)(slideBar + 0x248));
   }
-  return 0;
+  return;
+
 }

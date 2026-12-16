@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetRandomValue
  * Module    : ai
- * Signature : uint32_t AIFunction_GetRandomValue(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * AIFunction_GetRandomValue(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_GetRandomValue(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * AIFunction_GetRandomValue(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint32_t random;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -27,9 +30,9 @@ uint32_t AIFunction_GetRandomValue(uint32_t * out, uint32_t data, uint32_t args)
   double stackDouble_10;
   uint8_t * stackUintPtr_8;
 
-  argReal = (long double)Script_GetArgReal(args,0);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0));
   random = Game_GetRandom();
-  floatValue5 = (long double)Random_Float(random);
+  floatValue5 = (long double)Random_Float((Random *)(uintptr_t)(random));
   stackUint_20 = (uint32_t)(int64_t)ROUND(floatValue5 * (long double)(float)argReal);
   stackUintPtr_8 = &globalData_00567c74;
   stackBytes_18[0] = stackUint_20;
@@ -40,5 +43,6 @@ uint32_t AIFunction_GetRandomValue(uint32_t * out, uint32_t data, uint32_t args)
     uintPtr3 = uintPtr3 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_Init
  * Module    : script
- * Signature : uint32_t ParamEnum_Init(uint32_t entry)
+ * Signature : void ParamEnum_Init(ParamEnum * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamEnum_Init(uint32_t entry)
+void ParamEnum_Init(ParamEnum * e)
 {
+  uint32_t entry = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((e)))));
   ParamEnum_Setup(entry,ParamEnum_ForEachConstant);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetNode
  * Module    : graph
- * Signature : uint32_t Graph_GetNode(int32_t group, int32_t itemId)
+ * Signature : GraphNode * Graph_GetNode(Graph * g, int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,19 @@
  */
 #include "graph.h"
 
-uint32_t Graph_GetNode(int32_t group, int32_t itemId)
+GraphNode * Graph_GetNode(Graph * g, int id)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t itemId = (int32_t)(id);
   int32_t nodeSize;
   int32_t * ptrVal2;
 
   if ((((*(int32_t *)(group + 0x6c) == 0) || (*(int32_t *)(group + 0x58) <= itemId)) || (itemId < 0))
      || (itemId == -1)) {
-    return 0;
+    return (GraphNode *)igi_guest_ptr((uint32_t)(0));
   }
-  nodeSize = Graph_GetNodeSize(group);
+  nodeSize = Graph_GetNodeSize((Graph *)(uintptr_t)(group));
   ptrVal2 = (int32_t *)(nodeSize * itemId + *(int32_t *)(group + 0x6c));
-  return -(uint32_t)(*ptrVal2 != -1) & (uint32_t)ptrVal2;
+  return (GraphNode *)igi_guest_ptr((uint32_t)(-(uint32_t)(*ptrVal2 != -1) & (uint32_t)ptrVal2));
+
 }

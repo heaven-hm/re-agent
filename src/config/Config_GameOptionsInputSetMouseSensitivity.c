@@ -3,7 +3,7 @@
  *
  * Name      : Config_GameOptionsInputSetMouseSensitivity
  * Module    : config
- * Signature : uint32_t Config_GameOptionsInputSetMouseSensitivity(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * Config_GameOptionsInputSetMouseSensitivity(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "config.h"
 
-uint32_t Config_GameOptionsInputSetMouseSensitivity(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * Config_GameOptionsInputSetMouseSensitivity(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t active;
   uint8_t ** uintPtrPtr2;
   long double argReal;
   uint8_t * stackPtrArray_18 [6];
 
-  argReal = (long double)Script_GetArgReal(args,0);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0));
   active = Profile_GetActive();
   *(float *)(active + 0x53c) = (float)argReal;
   stackPtrArray_18[0] = (uint8_t *)0x0;
@@ -35,5 +38,6 @@ uint32_t Config_GameOptionsInputSetMouseSensitivity(uint32_t * out, uint32_t dat
     uintPtrPtr2 = uintPtrPtr2 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

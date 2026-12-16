@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Close
  * Module    : graph
- * Signature : uint32_t Graph_Close(void)
+ * Signature : void Graph_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "graph.h"
 
-uint32_t Graph_Close(void)
+void Graph_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_00a76d10);
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a76d10));
   TaskEvent_Free(globalData_0054e368);
   TaskEvent_Free(globalData_0054e369);
   TaskEvent_Free(globalData_0054e36a);
@@ -30,6 +30,7 @@ uint32_t Graph_Close(void)
   TaskEvent_Free(globalData_0054e370);
   TaskEvent_Free(globalData_0054e36f);
   TaskEvent_Free(globalData_0054e371);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e364) & 0xFFFFULL))));
-  return 0;
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e364) & 0xFFFFULL)))));
+  return;
+
 }

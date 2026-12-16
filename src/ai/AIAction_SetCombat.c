@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_SetCombat
  * Module    : ai
- * Signature : uint32_t AIAction_SetCombat(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * AIAction_SetCombat(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AIAction_SetCombat(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * AIAction_SetCombat(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t allocParam;
   int32_t current;
   uint32_t argInt;
@@ -27,9 +30,9 @@ uint32_t AIAction_SetCombat(uint32_t * out, uint32_t data, uint32_t args)
   uint32_t * uintPtr8;
   uint8_t * stackPtrArray_18 [6];
 
-  allocParam = HumanAI_AllocParam(globalData_005bda58);
+  allocParam = HumanAI_AllocParam((HumanAI *)(uintptr_t)(globalData_005bda58));
   current = AIEvent_GetCurrent();
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   if (((current != 0) && (*(int32_t **)(current + 0x2c) != (int32_t *)0x0)) && (**(int32_t **)(current + 0x2c) != 0))
   {
     uintPtr6 = (uint32_t *)(current + 0x10);
@@ -42,11 +45,11 @@ uint32_t AIAction_SetCombat(uint32_t * out, uint32_t data, uint32_t args)
     *(uint32_t *)(allocParam + 0x24) = 0;
     *(uint32_t *)(allocParam + 0x20) = 0;
     if ((*(int32_t **)(current + 0x28) != (int32_t *)0x0) && (intValue5 = **(int32_t **)(current + 0x28), intValue5 != 0)) {
-      uintValue4 = TaskRef_Add(intValue5);
+      uintValue4 = TaskRef_Add((Task *)(uintptr_t)(intValue5));
       *(uint32_t *)(allocParam + 0x20) = uintValue4;
     }
     if ((*(int32_t **)(current + 0x2c) != (int32_t *)0x0) && (current = **(int32_t **)(current + 0x2c), current != 0)) {
-      uintValue4 = TaskRef_Add(current);
+      uintValue4 = TaskRef_Add((Task *)(uintptr_t)(current));
       *(uint32_t *)(allocParam + 0x24) = uintValue4;
     }
     HumanAI_PushAction(AISetCombat_Start,allocParam,argInt);
@@ -61,5 +64,6 @@ uint32_t AIAction_SetCombat(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr7 = uintPtrPtr7 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_SetNodeSize
  * Module    : graph
- * Signature : uint32_t Graph_SetNodeSize(int32_t type, uint32_t size)
+ * Signature : void Graph_SetNodeSize(uint16_t arg1, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "graph.h"
 
-uint32_t Graph_SetNodeSize(int32_t type, uint32_t size)
+void Graph_SetNodeSize(uint16_t arg1, int arg2)
 {
+  int32_t type = (int32_t)(arg1);
+  uint32_t size = (uint32_t)(arg2);
   int16_t * shortPtr1;
   int32_t intValue2;
   int32_t intValue3;
@@ -35,14 +37,15 @@ uint32_t Graph_SetNodeSize(int32_t type, uint32_t size)
       if (intValue3 != -1) {
         (&globalData_00a77228)[intValue3 * 4] = type;
         (&globalData_00a7722c)[intValue3 * 2] = size;
-        return 0;
+        return;
       }
-      Error_Show(string_NO_FREE_NODESIZE_ELEMENTS_0054e374);
+      Error_Show((const char *)(uintptr_t)(string_NO_FREE_NODESIZE_ELEMENTS_0054e374));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
   }
   (&globalData_00a7722c)[intValue2 * 2] = size;
-  return 0;
+  return;
+
 }

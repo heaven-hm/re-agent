@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_SetFov
  * Module    : menu
- * Signature : uint32_t ComputerMap_SetFov(int32_t map, double fov)
+ * Signature : void ComputerMap_SetFov(ComputerMap * arg1, float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_SetFov(int32_t map, double fov)
+void ComputerMap_SetFov(ComputerMap * arg1, float arg2)
 {
+  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
+  double fov = (double)(arg2);
   uint32_t random;
   int32_t intValue2;
   long double floatValue3;
@@ -27,15 +29,16 @@ uint32_t ComputerMap_SetFov(int32_t map, double fov)
   if (fov != *(float *)(map + 0x70)) {
     *(float *)(map + 0x70) = fov;
     random = Game_GetRandom();
-    floatValue3 = (long double)Random_Float(random);
-    random = Game_GetRandom(0x4b);
+    floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(random));
+    random = Game_GetRandom();
     intValue2 = Random_Int(random);
-    ComputerMap_SetNoise(map,(float)(floatValue3 * (long double)0.05 + (long double)0.95),intValue2 + 0xf);
+    ComputerMap_SetNoise((ComputerMap *)(uintptr_t)(map), (float)((float)(floatValue3 * (long double)0.05 + (long double)0.95)), (int)(intValue2 + 0xf));
     localVar_20 = 0x3f800000;
     localVar_1c = 0x3f800000;
     localVar_18 = 0;
     Sound_PlayDefined(string_mapcomp_05_0053f7c4,1,&localVar_20);
     Sound_PlayDefined(string_mapcomp_03_0053f7b8,1,&localVar_20);
   }
-  return 0;
+  return;
+
 }

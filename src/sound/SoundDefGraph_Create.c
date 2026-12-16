@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Create
  * Module    : sound
- * Signature : uint32_t SoundDefGraph_Create(int32_t text, int32_t * arg)
+ * Signature : void SoundDefGraph_Create(SoundDefGraph * s, SoundCreateArg * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefGraph_Create(int32_t text, int32_t * arg)
+void SoundDefGraph_Create(SoundDefGraph * s, SoundCreateArg * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t intValue2;
   uint32_t hBucket;
@@ -29,7 +31,7 @@ uint32_t SoundDefGraph_Create(int32_t text, int32_t * arg)
   char * charPtr10;
   char * charPtr11;
 
-  SoundDefGraph_Reset(text);
+  SoundDefGraph_Reset((SoundDefGraph *)(uintptr_t)(text));
   if (arg == (int32_t *)0x0) {
     *(uint8_t *)(text + 0xd4) = 1;
   }
@@ -121,7 +123,7 @@ uint32_t SoundDefGraph_Create(int32_t text, int32_t * arg)
       charPtr11 = charPtr11 + 1;
     }
     *(char *)(text + 0xd4) = (char)arg[1];
-    hBucket = Sound_HashBucket(charPtr10);
+    hBucket = Sound_HashBucket((char *)(uintptr_t)(charPtr10));
     *(uint32_t *)(text + 0x180) = hBucket;
     hBucket = Sound_HashName(charPtr10);
     *(uint32_t *)(text + 0x184) = hBucket;
@@ -131,10 +133,11 @@ uint32_t SoundDefGraph_Create(int32_t text, int32_t * arg)
   *(uint32_t *)(text + 0x24) = 0;
   *(uint32_t *)(text + 0x28) = 0;
   *(uint32_t *)(text + 0x2c) = 0x12;
-  SoundParams_Init(text + 0x30);
+  SoundParams_Init((SoundParams *)(uintptr_t)(text + 0x30));
   if (*(char *)(text + 0xd4) == '\0') {
-    Sound_AddTask(text);
+    Sound_AddTask((Task *)(uintptr_t)(text));
   }
-  SoundDefGraph_Update(text);
-  return 0;
+  SoundDefGraph_Update((SoundDefGraph *)(uintptr_t)(text));
+  return;
+
 }

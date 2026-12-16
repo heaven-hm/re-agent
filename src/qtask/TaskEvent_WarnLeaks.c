@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_WarnLeaks
  * Module    : qtask
- * Signature : uint32_t TaskEvent_WarnLeaks(void)
+ * Signature : void TaskEvent_WarnLeaks(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "qtask.h"
 
-uint32_t TaskEvent_WarnLeaks(void)
+void TaskEvent_WarnLeaks(void)
 {
   char * charPtr1;
 
   charPtr1 = &globalData_0054f932;
   do {
     if (*charPtr1 != '\0') {
-      Warning_Show(string_QTask_event_not_deallocated_0053618c);
+      Warning_Show((const char *)(uintptr_t)(string_QTask_event_not_deallocated_0053618c));
     }
     charPtr1 = charPtr1 + 6;
   } while ((int32_t)charPtr1 < 0x54ff26);
-  return 0;
+  return;
+
 }

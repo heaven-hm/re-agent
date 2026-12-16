@@ -3,7 +3,7 @@
  *
  * Name      : Voice_IsPlaying
  * Module    : sound
- * Signature : uint32_t Voice_IsPlaying(int32_t vector)
+ * Signature : char Voice_IsPlaying(Voice * v)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t Voice_IsPlaying(int32_t vector)
+char Voice_IsPlaying(Voice * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   int16_t shortValue1;
   uint32_t inEAX;
   uint32_t uintValue2;
@@ -25,12 +26,13 @@ uint32_t Voice_IsPlaying(int32_t vector)
   if (globalData_006840e9 != '\0') {
     shortValue1 = *(int16_t *)(*(int32_t *)(vector + 0xc) + 0x14);
     if ((shortValue1 == 2) || (shortValue1 == 0)) {
-      return ((uint32_t)(((uint64_t)((int3)((uint32_t)*(int32_t *)(vector + 0x3c) >> 8)) << 8) | ((uint64_t)(*(int32_t *)(vector + 0x3c) != 2) & 0xFFULL)));
+      return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)*(int32_t *)(vector + 0x3c) >> 8)) << 8) | ((uint64_t)(*(int32_t *)(vector + 0x3c) != 2) & 0xFFULL))));
     }
     uintValue2 = (**(CodePointer **)(**(int32_t **)(vector + 0x10) + 0x24))(*(int32_t **)(vector + 0x10));
     if (uintValue2 == 0) {
       uintValue2 = 0;
     }
   }
-  return uintValue2 & 0xffffff00;
+  return (char)(uintValue2 & 0xffffff00);
+
 }

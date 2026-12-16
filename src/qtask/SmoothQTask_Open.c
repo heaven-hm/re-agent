@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_Open
  * Module    : qtask
- * Signature : uint32_t SmoothQTask_Open(void)
+ * Signature : void SmoothQTask_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-uint32_t SmoothQTask_Open(void)
+void SmoothQTask_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -49,7 +49,7 @@ uint32_t SmoothQTask_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a837a0) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(SmoothQTask_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a837a0) & 0xFFFFULL))),type);
-  globalData_00a837a4 = ParamTable_New(10);
+  globalData_00a837a4 = ParamTable_New((int)(10));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a837a4,localVar_100,localVar_e0,type);
   type = Param_Real32x9(7,0);
@@ -70,6 +70,7 @@ uint32_t SmoothQTask_Open(void)
   ParamTable_Add(globalData_00a837a4,localVar_100,localVar_68,type);
   type = Param_Real64(7,0);
   ParamTable_Add(globalData_00a837a4,localVar_100,localVar_60,type);
-  Script_RegisterConstant(string_TASKTYPE_SMOOTHQTASK_0054ef58,_globalData_00a837a0 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_SMOOTHQTASK_0054ef58), (int)(_globalData_00a837a0 & 0xffff));
+  return;
+
 }

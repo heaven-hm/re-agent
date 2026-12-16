@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_AddSymbols
  * Module    : scamera
- * Signature : uint32_t SCamera_AddSymbols(int32_t count)
+ * Signature : void SCamera_AddSymbols(SCamera * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_AddSymbols(int32_t count)
+void SCamera_AddSymbols(SCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(count + 0x171) == '\0') {
     *(uint8_t *)(count + 0x171) = 1;
-    Task_GetName(stackBytes_c0,count);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(count));
     Game_DataSymbolLoad(stackBytes_80,string_s_isDetection_0053c590,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,count + 0x169);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(count + 0x169));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLastDetection_0053c66c,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,count + 0x16a);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(count + 0x16a));
     Game_DataSymbolLoad(stackBytes_80,string_s_nDetectionTime_0053c658,stackBytes_c0);
-    Script_RegisterInt2(stackBytes_80,count + 0x16c);
+    Script_RegisterInt2((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(count + 0x16c));
     Game_DataSymbolLoad(stackBytes_80,string_s_isExploded_0053be2c,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,count + 0x170);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(count + 0x170));
   }
-  return 0;
+  return;
+
 }

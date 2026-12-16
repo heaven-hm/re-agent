@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_Run
  * Module    : radardish
- * Signature : uint32_t RadarDish_Run(int32_t result)
+ * Signature : void RadarDish_Run(RadarDish * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "radardish.h"
 
-uint32_t RadarDish_Run(int32_t result)
+void RadarDish_Run(RadarDish * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   int32_t * ptrVal1;
   int32_t intValue2;
   float floatValue3;
@@ -86,7 +87,7 @@ uint32_t RadarDish_Run(int32_t result)
     floatValue3 = *(float *)(result + 0x144) - 360.0;
     *(float *)(result + 0x144) = floatValue3;
   }
-  Matrix_SetRotZ(&stackFloat_50,*(float *)(result + 0x144) * 0.017453292);
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(&stackFloat_50), (float)(*(float *)(result + 0x144) * 0.017453292));
   afStack_28[0] =
        stackFloat_50 * *(float *)(result + 0x148) +
        stackFloat_38 * *(float *)(result + 0x150) + stackFloat_44 * *(float *)(result + 0x14c);
@@ -124,11 +125,12 @@ uint32_t RadarDish_Run(int32_t result)
     intValue2 = *(int32_t *)(result + 0x178);
     if (*(float *)(intValue2 + 4) < 0.0) {
       *(uint32_t *)(intValue2 + 4) = 0;
-      return 0;
+      return;
     }
     if (1.0 < *(float *)(intValue2 + 4)) {
       *(uint32_t *)(intValue2 + 4) = 0x3f800000;
     }
   }
-  return 0;
+  return;
+
 }

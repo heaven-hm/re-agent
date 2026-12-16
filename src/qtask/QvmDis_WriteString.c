@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_WriteString
  * Module    : qtask
- * Signature : uint32_t QvmDis_WriteString(uint32_t filePtr, char * text)
+ * Signature : void QvmDis_WriteString(void * f, const char * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t QvmDis_WriteString(uint32_t filePtr, char * text)
+void QvmDis_WriteString(void * f, const char * s)
 {
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
+  char * text = (char *)igi_ptr((uintptr_t)(s));
   char charValue1;
   char * charPtr2;
   uint32_t uintValue3;
@@ -45,5 +47,6 @@ uint32_t QvmDis_WriteString(uint32_t filePtr, char * text)
     charValue1 = *charPtr2;
   }
   File_Write(filePtr,&globalData_00547a5c,1);
-  return 0;
+  return;
+
 }

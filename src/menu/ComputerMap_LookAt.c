@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_LookAt
  * Module    : menu
- * Signature : uint32_t ComputerMap_LookAt(int32_t map, double * param)
+ * Signature : void ComputerMap_LookAt(ComputerMap * arg1, const Vec3d * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_LookAt(int32_t map, double * param)
+void ComputerMap_LookAt(ComputerMap * arg1, const Vec3d * p)
 {
+  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
   _globalData_005bdd78 = (double)(*(float *)(map + 0x4c) * -921600.0 + (float)*param);
   _globalData_005bdd80 = (double)(*(float *)(map + 0x58) * -921600.0 + (float)param[1]);
   _globalData_005bdd88 = (double)(*(float *)(map + 100) * -921600.0 + (float)param[2]);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_Width
  * Module    : render
- * Signature : int32_t Sprite_Width(int32_t text)
+ * Signature : int Sprite_Width(Sprite * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "render.h"
 
-int32_t Sprite_Width(int32_t text)
+int Sprite_Width(Sprite * s)
 {
-  return (int32_t)*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 0xc + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24))));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  return (int)((int32_t)*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 0xc + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24)))));
+
 }

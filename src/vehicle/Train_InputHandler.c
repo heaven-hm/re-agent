@@ -3,7 +3,7 @@
  *
  * Name      : Train_InputHandler
  * Module    : vehicle
- * Signature : uint32_t Train_InputHandler(int32_t task, int32_t * message)
+ * Signature : void Train_InputHandler(Train * t, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_InputHandler(int32_t task, int32_t * message)
+void Train_InputHandler(Train * t, void ** msg)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
 
   if (*(int32_t *)message[1] != -0x40800000) {
@@ -25,20 +27,20 @@ uint32_t Train_InputHandler(int32_t task, int32_t * message)
   if (*message == 0) {
     *(uint32_t *)(message[1] + 4) = 0xc0000000;
     *(uint32_t *)(task + 0x768) = *(uint32_t *)(task + 0x76c);
-    PhysicsObj_SetPhysType(task,0);
-    Vehicle_ResetControls(task);
-    Vehicle_DeleteParts(task);
-    Vehicle_NewParts(task);
-    Train_Place(task,1);
+    PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(task), (PhysType *)(uintptr_t)(0));
+    Vehicle_ResetControls((Vehicle *)(uintptr_t)(task));
+    Vehicle_DeleteParts((Vehicle *)(uintptr_t)(task));
+    Vehicle_NewParts((Vehicle *)(uintptr_t)(task));
+    Train_Place((Train *)(uintptr_t)(task), (int)(1));
     floatValue1 = *(float *)(task + 0x754) * *(float *)(task + 0x758) * 37.925926;
     *(float *)(task + 0x764) = floatValue1;
     *(float *)(task + 0x108) = floatValue1;
     *(uint32_t *)(task + 0x10c) = 0;
     *(uint32_t *)(task + 0x110) = 0;
-    Body_Update(task + 0xf0);
+    Body_Update((Body *)(uintptr_t)(task + 0xf0));
     *(uint32_t *)(task + 0x730) = *(uint32_t *)(task + 0x758);
     *(uint32_t *)(task + 0x720) = *(uint32_t *)(task + 0x758);
-    return 0;
+    return;
   }
   if (*(float *)(task + 0x730) <= *(float *)(task + 0x720)) {
     if ((*(float *)(task + 0x730) < *(float *)(task + 0x720)) &&
@@ -59,13 +61,14 @@ uint32_t Train_InputHandler(int32_t task, int32_t * message)
   *(float *)(task + 0x108) = floatValue1;
   *(uint32_t *)(task + 0x10c) = 0;
   *(uint32_t *)(task + 0x110) = 0;
-  Body_Update(task + 0xf0);
+  Body_Update((Body *)(uintptr_t)(task + 0xf0));
   floatValue1 = *(float *)(task + 0x764);
   if (*(char *)(task + 0x880) != '\0') {
     floatValue1 = -floatValue1;
   }
   *(float *)(task + 0x768) = floatValue1 + *(float *)(task + 0x768);
-  Vehicle_RunParts(task);
-  Train_Place(task,0);
-  return 0;
+  Vehicle_RunParts((Vehicle *)(uintptr_t)(task));
+  Train_Place((Train *)(uintptr_t)(task), (int)(0));
+  return;
+
 }

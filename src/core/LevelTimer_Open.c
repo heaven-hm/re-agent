@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_Open
  * Module    : core
- * Signature : uint32_t LevelTimer_Open(void)
+ * Signature : void LevelTimer_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t LevelTimer_Open(void)
+void LevelTimer_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -44,7 +44,7 @@ uint32_t LevelTimer_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a83774) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(LevelTimer_Unregister);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a83774) & 0xFFFFULL))),type);
-  globalData_00a83778 = ParamTable_New(5);
+  globalData_00a83778 = ParamTable_New((int)(5));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a83778,localVar_110,localVar_f0,type);
   type = Param_Real32x9(7,0);
@@ -55,6 +55,7 @@ uint32_t LevelTimer_Open(void)
   ParamTable_Add(globalData_00a83778,localVar_110,localVar_54,type);
   type = Param_Bool8(7,0);
   ParamTable_Add(globalData_00a83778,localVar_110,localVar_b0,type);
-  Script_RegisterConstant(string_TASKTYPE_LEVELTIMER_0054ee1c,_globalData_00a83774 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_LEVELTIMER_0054ee1c), (int)(_globalData_00a83774 & 0xffff));
+  return;
+
 }

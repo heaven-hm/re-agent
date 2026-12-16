@@ -3,7 +3,7 @@
  *
  * Name      : Grid_UpdateRow
  * Module    : render
- * Signature : uint32_t Grid_UpdateRow(int32_t * group, int32_t row)
+ * Signature : void Grid_UpdateRow(Grid * g, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t Grid_UpdateRow(int32_t * group, int32_t row)
+void Grid_UpdateRow(Grid * g, int arg2)
 {
+  int32_t * group = (int32_t *)igi_ptr((uintptr_t)(g));
+  int32_t row = (int32_t)(arg2);
   int32_t intValue1;
   uint8_t byteValue2;
   int32_t intValue3;
@@ -34,7 +36,7 @@ uint32_t Grid_UpdateRow(int32_t * group, int32_t row)
   intValue1 = intValue9 * row + 0x10;
   shortValue6 = 0;
   if (*group == 0) {
-    shortValue4 = Sprite_Width(intValue5);
+    shortValue4 = Sprite_Width((Sprite *)(uintptr_t)(intValue5));
     intValue5 = 0;
     shortValue7 = 0;
     if (0 < intValue9) {
@@ -49,10 +51,10 @@ uint32_t Grid_UpdateRow(int32_t * group, int32_t row)
       } while (intValue5 < intValue9);
     }
     *(int16_t *)(group[3] + row * 2) = shortValue6;
-    return 0;
+    return;
   }
   if (*group == 1) {
-    shortValue4 = Sprite_Advance(intValue5);
+    shortValue4 = Sprite_Advance((Sprite *)(uintptr_t)(intValue5));
     intValue5 = 0;
     shortValue7 = 0;
     if (0 < intValue9) {
@@ -72,5 +74,6 @@ uint32_t Grid_UpdateRow(int32_t * group, int32_t row)
     }
     *(int16_t *)(group[3] + row * 2) = shortValue6;
   }
-  return 0;
+  return;
+
 }

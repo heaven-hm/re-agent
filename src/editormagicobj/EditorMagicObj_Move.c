@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Move
  * Module    : editormagicobj
- * Signature : uint32_t EditorMagicObj_Move(int32_t object, int32_t moveValue)
+ * Signature : void EditorMagicObj_Move(EditorMagicObj * o, MagicMove * mv)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "editormagicobj.h"
 
-uint32_t EditorMagicObj_Move(int32_t object, int32_t moveValue)
+void EditorMagicObj_Move(EditorMagicObj * o, MagicMove * mv)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(mv));
   float floatValue1;
   float floatValue2;
   uint32_t type;
@@ -52,7 +54,7 @@ uint32_t EditorMagicObj_Move(int32_t object, int32_t moveValue)
   if (intValue4 != 0) {
     stackInt_7c = (int32_t)(0 % (int64_t)intValue4) + (int32_t)floatPtr5[1];
   }
-  Matrix_SetRotZ(afStack_50,(float)stackInt_7c * *floatPtr5);
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(afStack_50), (float)((float)stackInt_7c * *floatPtr5));
   afStack_78[0] =
        afStack_50[3] * *(float *)(object + 0x10c) +
        afStack_50[0] * *(float *)(object + 0x108) + stackFloat_38 * *(float *)(object + 0x110);
@@ -116,5 +118,6 @@ uint32_t EditorMagicObj_Move(int32_t object, int32_t moveValue)
   }
   type = RigidDynCubeObj_GetType();
   (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(object,0);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Next
  * Module    : misc
- * Signature : int32_t * PatrolRoute_Next(int32_t * result)
+ * Signature : PatrolCommand * PatrolRoute_Next(PatrolRoute * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-int32_t * PatrolRoute_Next(int32_t * result)
+PatrolCommand * PatrolRoute_Next(PatrolRoute * r)
 {
+  int32_t * result = (int32_t *)igi_ptr((uintptr_t)(r));
   int32_t * ptrVal1;
 
   ptrVal1 = *(int32_t **)result[1];
@@ -24,5 +25,6 @@ int32_t * PatrolRoute_Next(int32_t * result)
      (ptrVal1 = (int32_t *)result[2], ptrVal1 == (int32_t *)0x0)) {
     ptrVal1 = (int32_t *)(-(uint32_t)(**(int32_t **)(*result + 8) != 0) & (uint32_t)*(int32_t **)(*result + 8));
   }
-  return ptrVal1;
+  return (PatrolCommand *)(ptrVal1);
+
 }

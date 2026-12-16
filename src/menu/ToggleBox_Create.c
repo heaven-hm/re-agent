@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Create
  * Module    : menu
- * Signature : uint32_t ToggleBox_Create(int32_t textBox, uint32_t arg)
+ * Signature : void ToggleBox_Create(ToggleBox * tb, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Create(int32_t textBox, uint32_t arg)
+void ToggleBox_Create(ToggleBox * tb, void * arg2)
 {
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
   uint32_t type2;
 
@@ -42,8 +44,9 @@ uint32_t ToggleBox_Create(int32_t textBox, uint32_t arg)
   *(uint32_t *)(textBox + 0xa0) = 0;
   *(uint32_t *)(textBox + 0x3c) = 1;
   *(uint32_t *)(textBox + 0x40) = 1;
-  VarString_Init(textBox + 0xac);
-  VarString_Init(textBox + 0xfc);
+  VarString_Init((VarString *)(uintptr_t)(textBox + 0xac));
+  VarString_Init((VarString *)(uintptr_t)(textBox + 0xfc));
   *(uint8_t *)(textBox + 0xa8) = 0;
-  return 0;
+  return;
+
 }

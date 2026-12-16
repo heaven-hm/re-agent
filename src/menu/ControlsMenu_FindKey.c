@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_FindKey
  * Module    : menu
- * Signature : int32_t ControlsMenu_FindKey(uint32_t device, uint32_t key)
+ * Signature : int ControlsMenu_FindKey(int arg1, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-int32_t ControlsMenu_FindKey(uint32_t device, uint32_t key)
+int ControlsMenu_FindKey(int arg1, int arg2)
 {
+  uint32_t device = (uint32_t)(arg1);
+  uint32_t key = (uint32_t)(arg2);
   int32_t keyCount;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -26,13 +28,14 @@ int32_t ControlsMenu_FindKey(uint32_t device, uint32_t key)
   intValue2 = 0;
   if (0 < keyCount) {
     do {
-      Config_GetKey(intValue2,&device,0);
+      Config_GetKey((int)(intValue2), (int *)(uintptr_t)(&device), (const char **)(uintptr_t)(0));
       if (device == uintValue3) break;
       intValue2 = intValue2 + 1;
     } while (intValue2 < keyCount);
   }
   if (intValue2 == keyCount) {
-    return -1;
+    return (int)(-1);
   }
-  return intValue2;
+  return (int)(intValue2);
+
 }

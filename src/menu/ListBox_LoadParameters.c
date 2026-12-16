@@ -48,7 +48,7 @@ uint32_t ListBox_LoadParameters(int32_t param1)
   *(uint32_t *)(param1 + 0x50) = 0;
   if (intValue1 != *(int32_t *)(param1 + 0xbe8)) {
     Sound_PlayName(string_menu_high_00539a70,0,0);
-    VarString_EvalReal(param1 + 0xce8,param1);
+    VarString_EvalReal((VarString *)(uintptr_t)(param1 + 0xce8), (Task *)(uintptr_t)(param1));
   }
   type = MenuWindow_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(param1);

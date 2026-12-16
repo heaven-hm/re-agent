@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_SpawnDrop
  * Module    : fx
- * Signature : uint32_t RainObj_SpawnDrop(int32_t result, uint32_t position, float * direction, double spread, double speed, uint32_t unknownValue)
+ * Signature : void RainObj_SpawnDrop(RainObj * r, const Vec3f * pos, const Vec3f * dir, float arg4, float arg5, int unk)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_SpawnDrop(int32_t result, uint32_t position, float * direction, double spread, double speed, uint32_t unknownValue)
+void RainObj_SpawnDrop(RainObj * r, const Vec3f * pos, const Vec3f * dir, float arg4, float arg5, int unk)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
+  float * direction = (float *)igi_ptr((uintptr_t)(dir));
+  double spread = (double)(arg4);
+  double speed = (double)(arg5);
+  uint32_t unknownValue = (uint32_t)(unk);
   float floatValue1;
   float floatValue2;
   long double floatValue3;
@@ -73,17 +79,16 @@ uint32_t RainObj_SpawnDrop(int32_t result, uint32_t position, float * direction,
     localVar_60 = localVar_68 * localVar_7c - localVar_64 * localVar_80;
     localVar_5c = -(localVar_6c * localVar_7c - localVar_64 * localVar_84);
     localVar_58 = localVar_6c * localVar_80 - localVar_68 * localVar_84;
-    floatValue3 = (long double)Random_Float(&globalData_00a76c90);
+    floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76c90));
     localVar_54 = (float)(floatValue3 * (long double)spread);
-    floatValue3 = (long double)Random_Float(&globalData_00a76c90);
+    floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76c90));
     Matrix_SetEuler
-              (localVar_28,spread * 0.5 - localVar_54,0,
-               (float)((long double)3.1415927 - floatValue3 * (long double)6.2831855));
+              ((Matrix *)(uintptr_t)(localVar_28), (float)(spread * 0.5 - localVar_54), (float)(0), (float)((float)((long double)3.1415927 - floatValue3 * (long double)6.2831855)));
     localVar_2c = localVar_4 + 2;
     localVar_48 = localVar_8 * localVar_84 + localVar_14 * localVar_6c + localVar_20 * localVar_60;
     localVar_3c = localVar_8 * localVar_80 + localVar_14 * localVar_68 + localVar_20 * localVar_5c;
     localVar_30 = localVar_8 * localVar_7c + localVar_14 * localVar_64 + localVar_20 * localVar_58;
-    floatValue3 = (long double)Random_Float(&globalData_00a76c90);
+    floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76c90));
     localVar_78 = localVar_48;
     localVar_74 = localVar_3c;
     floatValue3 = (floatValue3 * (long double)0.25 + (long double)0.75) * (long double)speed;
@@ -101,5 +106,6 @@ uint32_t RainObj_SpawnDrop(int32_t result, uint32_t position, float * direction,
     localVar_70 = (float)(floatValue4 * floatValue3);
     RainObj_AddDrop(result,position,&localVar_78,unknownValue);
   }
-  return 0;
+  return;
+
 }

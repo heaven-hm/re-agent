@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObj_Close
  * Module    : simpointobj
- * Signature : uint32_t SimpointObj_Close(void)
+ * Signature : void SimpointObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "simpointobj.h"
 
-uint32_t SimpointObj_Close(void)
+void SimpointObj_Close(void)
 {
   uint16_t extraOutVar;
 
-  TaskType_Free(globalData_00a7a628);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))));
-  return 0;
+  TaskType_Free((uint16_t)(globalData_00a7a628));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL)))));
+  return;
+
 }

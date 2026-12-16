@@ -3,7 +3,7 @@
  *
  * Name      : Human_SayTimed
  * Module    : human
- * Signature : uint32_t Human_SayTimed(int32_t human, uint32_t name, uint32_t num)
+ * Signature : void Human_SayTimed(Human * h, const char * arg2, int n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint32_t Human_SayTimed(int32_t human, uint32_t name, uint32_t num)
+void Human_SayTimed(Human * h, const char * arg2, int n)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t num = (uint32_t)(n);
   int32_t frames;
   uint32_t random;
   int32_t intValue3;
@@ -32,22 +35,23 @@ uint32_t Human_SayTimed(int32_t human, uint32_t name, uint32_t num)
       if (intValue3 != 0) {
         Sound_Stop(intValue3);
       }
-      TaskRef_Remove(*(uint32_t *)(human + 0x840));
+      TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(human + 0x840)));
       *(uint32_t *)(human + 0x840) = 0;
     }
     random = Game_GetRandom();
-    floatValue4 = (long double)Random_Float(random);
+    floatValue4 = (long double)Random_Float((Random *)(uintptr_t)(random));
     localVar_28 = (int32_t)(int64_t)ROUND(floatValue4 * (long double)-30.0);
     frames = Flow_GetFrames();
     *(int32_t *)(human + 0x844) = (0x1e - localVar_28) + frames;
-    random = Game_GetRandom(num);
+    random = Game_GetRandom();
     frames = Random_Int(random);
     Game_DataSymbolLoad(localVar_20,&globalData_0053f4d0,name,frames + 1);
     Sound_Play(*(uint32_t *)(human + 0x4ec),localVar_20);
     if (intValue3 != 0) {
-      random = TaskRef_Add(intValue3);
+      random = TaskRef_Add((Task *)(uintptr_t)(intValue3));
       *(uint32_t *)(human + 0x840) = random;
     }
   }
-  return 0;
+  return;
+
 }

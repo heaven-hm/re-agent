@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Open
  * Module    : world
- * Signature : uint32_t Cabinet_Open(void)
+ * Signature : void Cabinet_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t Cabinet_Open(void)
+void Cabinet_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -59,9 +59,9 @@ uint32_t Cabinet_Open(void)
   TaskType_SetHandler2(globalData_0057c1ac,type);
   type = Level_GetDeactivateEvent(Cabinet_RemoveSymbols);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0057c1ac) & 0xFFFFULL))),type);
-  type = ComputerObject_GetEvent0(Terminal_MapHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_0057c1ac) & 0xFFFFULL))),type);
-  globalData_0057c1a8 = ParamTable_New(4);
+  globalData_0057c1a8 = ParamTable_New((int)(4));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c1a8,localVar_138,localVar_48,type);
   type = Param_Angle(7,0);
@@ -76,6 +76,7 @@ uint32_t Cabinet_Open(void)
   TaskType_SetHandler(type,0,Drawer_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057c1a4) & 0xFFFFULL))),1,Drawer_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0057c1a4) & 0xFFFFULL))),2,VehiclePart_Delete);
-  Script_RegisterConstant(string_TASKTYPE_DRAWER_0053c6bc,_globalData_0057c1a4 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_DRAWER_0053c6bc), (int)(_globalData_0057c1a4 & 0xffff));
+  return;
+
 }

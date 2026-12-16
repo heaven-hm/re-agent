@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_Init
  * Module    : qtask
- * Signature : uint32_t QvmAsm_Init(void)
+ * Signature : void QvmAsm_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-uint32_t QvmAsm_Init(void)
+void QvmAsm_Init(void)
 {
   globalData_00a43ed8 = 0;
   _globalData_00a43ecc = 0;
@@ -24,5 +24,6 @@ uint32_t QvmAsm_Init(void)
   _globalData_00a43ec4 = 0;
   globalData_00a43ec8 = 0;
   QvmAsm_RegisterOps();
-  return 0;
+  return;
+
 }

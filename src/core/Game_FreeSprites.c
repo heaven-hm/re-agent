@@ -3,7 +3,7 @@
  *
  * Name      : Game_FreeSprites
  * Module    : core
- * Signature : uint32_t Game_FreeSprites(void)
+ * Signature : void Game_FreeSprites(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Game_FreeSprites(void)
+void Game_FreeSprites(void)
 {
   int32_t intValue1;
   uint8_t * uintPtr2;
@@ -24,10 +24,11 @@ uint32_t Game_FreeSprites(void)
   if (0 < globalData_0057bab8) {
     uintPtr2 = &globalData_0057b1c0;
     do {
-      Sprite_Free(uintPtr2);
+      Sprite_Free((Sprite *)(uintptr_t)(uintPtr2));
       intValue1 = intValue1 + 1;
       uintPtr2 = uintPtr2 + 0x30;
     } while (intValue1 < globalData_0057bab8);
   }
-  return 0;
+  return;
+
 }

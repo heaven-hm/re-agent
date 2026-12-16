@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_ForceUpdateWindow
  * Module    : menu
- * Signature : uint32_t MenuManager_ForceUpdateWindow(uint32_t * out, uint32_t minimap, uint32_t args)
+ * Signature : ScriptValue * MenuManager_ForceUpdateWindow(ScriptValue * arg1, MenuManager * mm, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,19 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_ForceUpdateWindow(uint32_t * out, uint32_t minimap, uint32_t args)
+ScriptValue * MenuManager_ForceUpdateWindow(ScriptValue * arg1, MenuManager * mm, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t minimap = (uint32_t)igi_guest_addr((const void *)(mm));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint32_t argInt;
   int32_t byId;
   int32_t loadEvent;
   uint8_t ** uintPtrPtr4;
   uint8_t * stackPtrArray_18 [6];
 
-  argInt = Script_GetArgInt(args,0);
-  byId = Task_FindById(argInt);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
+  byId = Task_FindById((int)(argInt));
   if (byId != 0) {
     loadEvent = MenuWindow_GetLoadEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] != (CodePointer *)0x0) {
@@ -41,5 +44,6 @@ uint32_t MenuManager_ForceUpdateWindow(uint32_t * out, uint32_t minimap, uint32_
     uintPtrPtr4 = uintPtrPtr4 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdateUse
  * Module    : human
- * Signature : uint32_t Human_UpdateUse(int32_t human)
+ * Signature : void Human_UpdateUse(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_UpdateUse(int32_t human)
+void Human_UpdateUse(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint16_t uintValue1;
   CodePointer * charPtr2;
   uint32_t uintValue3;
@@ -48,8 +49,8 @@ uint32_t Human_UpdateUse(int32_t human)
   if ((*(uint8_t *)(human + 0x2f4) & 4) != 0) {
     if (*(char *)(human + 0x7b8) == '\0') {
       localVar_d8[0] = human;
-      HumanView_GetEye(localVar_d0,*(uint32_t *)(human + 0x4ec));
-      HumanView_GetMatrix(localVar_b8,*(uint32_t *)(human + 0x4ec));
+      HumanView_GetEye((double *)(uintptr_t)(localVar_d0), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
+      HumanView_GetMatrix((Matrix *)(uintptr_t)(localVar_b8), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
       uintPtr10 = (uint32_t *)(human + 0x78);
       uintPtr11 = localVar_90;
       for (intValue8 = 10; intValue8 != 0; intValue8 = intValue8 + -1) {
@@ -57,7 +58,7 @@ uint32_t Human_UpdateUse(int32_t human)
         uintPtr10 = uintPtr10 + 1;
         uintPtr11 = uintPtr11 + 1;
       }
-      player = Human_IsPlayer(human);
+      player = Human_IsPlayer((Human *)(uintptr_t)(human));
       if (player == '\0') {
         localVar_68 = 0x40490fdb;
       }
@@ -77,7 +78,7 @@ uint32_t Human_UpdateUse(int32_t human)
           uintValue1 = *(uint16_t *)(*(int32_t *)(taskList0 + intValue9) + 0x1c);
           event2 = Game_GetEvent2();
           charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event2 & 0xff) * 0x180];
-          taskList0 = Game_GetTaskList0(localVar_d8);
+          taskList0 = Game_GetTaskList0();
           (*charPtr2)(*(uint32_t *)(taskList0 + intValue9));
           intValue8 = intValue8 + 1;
           intValue9 = intValue9 + 4;
@@ -113,5 +114,6 @@ uint32_t Human_UpdateUse(int32_t human)
       *(int32_t *)(human + 0x7bc) = *(int32_t *)(human + 0x7bc) + 1;
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindAncestor
  * Module    : qtask
- * Signature : int32_t Task_FindAncestor(int32_t task, uint32_t type)
+ * Signature : Task * Task_FindAncestor(Task * arg1, uint16_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "qtask.h"
 
-int32_t Task_FindAncestor(int32_t task, uint32_t type)
+Task * Task_FindAncestor(Task * arg1, uint16_t arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t type = (uint32_t)(arg2);
   int32_t intValue1;
   char charValue2;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((task + 0x14))));
   while ((intValue1 != 0 &&
-         (charValue2 = TaskType_IsA(*((uint16_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))),type), charValue2 == '\0'))) {
+         (charValue2 = TaskType_IsA((uint16_t)(*((uint16_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c))))), (uint16_t)(type)), charValue2 == '\0'))) {
     intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x14))));
   }
-  return intValue1;
+  return (Task *)igi_guest_ptr((uint32_t)(intValue1));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_TrackMovement
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_TrackMovement(int32_t overlap)
+ * Signature : void BinocularOverlay_TrackMovement(BinocularOverlay * ov)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_TrackMovement(int32_t overlap)
+void BinocularOverlay_TrackMovement(BinocularOverlay * ov)
 {
+  int32_t overlap = (int32_t)igi_guest_addr((const void *)(ov));
   char charValue1;
   uint32_t type;
   int32_t * ptrVal3;
@@ -58,7 +59,7 @@ uint32_t BinocularOverlay_TrackMovement(int32_t overlap)
   *(uint32_t *)(overlap + 0x134) = 0;
   *(uint32_t *)(overlap + 0x130) = 0;
   type = Human_GetType();
-  charValue1 = TaskType_IsA(*(uint16_t *)(overlap + 0x1c),type);
+  charValue1 = TaskType_IsA((uint16_t)(*(uint16_t *)(overlap + 0x1c)), (uint16_t)(type));
   intValue8 = overlap;
   while( true ) {
     if (charValue1 != '\0') {
@@ -77,7 +78,7 @@ uint32_t BinocularOverlay_TrackMovement(int32_t overlap)
           intValue7 = *localVar_74;
           if ((((intValue7 != 0) && (intValue7 != intValue8)) && (*(char *)(intValue7 + 0xcf6) != '\0')) &&
              (*(char *)(intValue7 + 0xcf5) == '\0')) {
-            HumanView_GetEye(localVar_18,*(uint32_t *)(intValue7 + 0x4ec));
+            HumanView_GetEye((double *)(uintptr_t)(localVar_18), (HumanView *)(uintptr_t)(*(uint32_t *)(intValue7 + 0x4ec)));
             uintPtr5 = (uint32_t *)(intValue7 + 0x20);
             doublePtr9 = &localVar_30;
             for (intValue6 = 6; intValue6 != 0; intValue6 = intValue6 + -1) {
@@ -99,7 +100,7 @@ uint32_t BinocularOverlay_TrackMovement(int32_t overlap)
             localVar_4c = localVar_58;
             localVar_48 = localVar_54;
             localVar_44 = localVar_50;
-            intValue6 = Mesh3D_Exclude(&localVar_4c,floatValue4,0);
+            intValue6 = Mesh3D_Exclude((float *)(uintptr_t)(&localVar_4c), (float)(floatValue4), (void *)(uintptr_t)(0));
             if (intValue6 == 0) {
               localVar_80 = 0.0;
               *(int32_t *)(overlap + 0x130) = *(int32_t *)(overlap + 0x130) + 1;
@@ -109,11 +110,10 @@ uint32_t BinocularOverlay_TrackMovement(int32_t overlap)
               type = AIDetection_GetEvent0(localVar_40,0xffffffff,0xffffffff,&localVar_80);
               type = Game_GetWorld(&globalData_00bcab08,localVar_18,type);
               Coll_LineOfSight(type);
-              View_Project(&globalData_00bcaae0,&localVar_64,&localVar_7c,&localVar_30);
+              View_Project((TransContext *)(uintptr_t)(&globalData_00bcaae0), (float *)(uintptr_t)(&localVar_64), (float *)(uintptr_t)(&localVar_7c), (const Vec3d *)(uintptr_t)(&localVar_30));
               if (0.0 < localVar_7c) {
                 BinocularOverlay_AddTarget
-                          (overlap,intValue7,localVar_7c,floatValue4,&localVar_64,localVar_80 == 0.0,
-                           *(int32_t *)(intValue7 + 0xfc) != 1,(int32_t)*(char *)(intValue7 + 0xcf5));
+                          ((BinocularOverlay *)(uintptr_t)(overlap), (char *)(uintptr_t)(intValue7), (float)(localVar_7c), (float)(floatValue4), (float *)(uintptr_t)(&localVar_64), (int)(localVar_80 == 0.0), (int)(*(int32_t *)(intValue7 + 0xfc) != 1), (int)((int32_t)*(char *)(intValue7 + 0xcf5)));
               }
             }
           }
@@ -163,20 +163,20 @@ uint32_t BinocularOverlay_TrackMovement(int32_t overlap)
           localVar_68 = (float)(int32_t)localVar_80 * 0.004 * 1.5707964;
           localVar_6c = (1.0 - (float)(int32_t)localVar_80 * 0.004) * 10.0 + 1.0;
           localVar_70 = localVar_74;
-          View_ScaleSize(&globalData_00bcaae0,&localVar_7c,&localVar_74,ptrVal3[3]);
+          View_ScaleSize((TransContext *)(uintptr_t)(&globalData_00bcaae0), (float *)(uintptr_t)(&localVar_7c), (const float *)(uintptr_t)(&localVar_74), (float)(ptrVal3[3]));
           QVertex_DrawPolyline
-                    (&globalData_005340b0,5,ptrVal3[6],ptrVal3[7],0x3f800000,localVar_64,localVar_60,localVar_5c,
-                     0x3f000000,localVar_68,localVar_7c * localVar_6c,localVar_78 * localVar_6c,0,0);
+                    ((const float *)(uintptr_t)(&globalData_005340b0), (int)(5), (float)(ptrVal3[6]), (float)(ptrVal3[7]), (float)(0x3f800000), (float)(localVar_64), (float)(localVar_60), (float)(localVar_5c), (float)(0x3f000000), (float)(localVar_68), (float)(localVar_7c * localVar_6c), (float)(localVar_78 * localVar_6c), (unsigned int)(0), (int)(0));
         }
         ptrVal3 = ptrVal3 + 0xb;
         intValue8 = intValue8 + -1;
       } while (intValue8 != 0);
-      return 0;
+      return;
     }
     intValue8 = *(int32_t *)(intValue8 + 0x14);
     if (intValue8 == 0) break;
     type = Human_GetType();
-    charValue1 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(intValue8 + 0x1c)) & 0xFFFFULL))),type);
+    charValue1 = TaskType_IsA((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(intValue8 + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type));
   }
-  return 0;
+  return;
+
 }

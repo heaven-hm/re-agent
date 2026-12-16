@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Run
  * Module    : ambientarea
- * Signature : uint32_t AmbientArea_Run(int32_t valueA)
+ * Signature : void AmbientArea_Run(AmbientArea * a)
  * Evidence  : CFG gate PASS, structural score 0.818, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ambientarea.h"
 
-uint32_t AmbientArea_Run(int32_t valueA)
+void AmbientArea_Run(AmbientArea * a)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t * ptrVal1;
   double doubleValue2;
   double doubleValue3;
@@ -36,7 +37,7 @@ uint32_t AmbientArea_Run(int32_t valueA)
 
   get = Game_Get();
   byteValue7 = false;
-  expr = VarString_HasExpr(valueA + 0x1bc);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(valueA + 0x1bc));
   if (expr == '\0') {
 label_0044c3bb:
     doubleValue2 = *(double *)(get + 0x88) - *(double *)(valueA + 0x20);
@@ -65,7 +66,7 @@ label_0044c3bb:
     *(uint32_t *)(valueA + 0x7c) = 0;
   }
   else {
-    floatValue15 = (long double)VarString_EvalReal(valueA + 0x1bc,valueA);
+    floatValue15 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(valueA + 0x1bc), (Task *)(uintptr_t)(valueA));
     igi_store_subpiece8((void *)&((__typeof__((const void *)&(localVar_28))){(const void *)&(localVar_28)}), 0, (char)(int64_t)ROUND(floatValue15));
     if ((char)localVar_28 != '\0') goto label_0044c3bb;
 label_0044c4cf:
@@ -88,20 +89,20 @@ label_0044c50f:
     if (*(int32_t **)(valueA + 0x1b8) == (int32_t *)0x0) {
       if (byteValue7) {
         random = Game_GetRandom();
-        floatValue15 = (long double)Random_Float(random);
+        floatValue15 = (long double)Random_Float((Random *)(uintptr_t)(random));
         localVar_28 = (int32_t)(int64_t)ROUND(floatValue15 * (long double)*(int32_t *)(valueA + 0x1b4));
         if (*(int32_t **)(valueA + 0x1b8) != (int32_t *)0x0) {
           intValue10 = **(int32_t **)(valueA + 0x1b8);
           if (intValue10 != 0) {
             Sound_Stop(intValue10);
           }
-          TaskRef_Remove(*(uint32_t *)(valueA + 0x1b8));
+          TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(valueA + 0x1b8)));
           *(uint32_t *)(valueA + 0x1b8) = 0;
         }
         if ((*(int32_t *)(valueA + 0x90) == 0) &&
            (intValue10 = Sound_Play(valueA,localVar_28 * 0x20 + 0xb4 + valueA), intValue10 != 0)) {
-          Sound_SetPos(intValue10,get + 0x88);
-          uintPtr11 = (uint32_t *)TaskRef_Add(intValue10);
+          Sound_SetPos((Task *)(uintptr_t)(intValue10), (Vec3d *)(uintptr_t)(get + 0x88));
+          uintPtr11 = (uint32_t *)TaskRef_Add((Task *)(uintptr_t)(intValue10));
           *(uint32_t **)(valueA + 0x1b8) = uintPtr11;
           Sound_SetVolume(*uintPtr11,0xbf800000,(float)*(double *)(valueA + 0x78));
         }
@@ -111,7 +112,7 @@ label_0044c50f:
     intValue10 = **(int32_t **)(valueA + 0x1b8);
     if (intValue10 != 0) {
       if (byteValue7) {
-        Sound_SetPos(intValue10,get + 0x88);
+        Sound_SetPos((Task *)(uintptr_t)(intValue10), (Vec3d *)(uintptr_t)(get + 0x88));
       }
       Sound_SetVolume(**(uint32_t **)(valueA + 0x1b8),0xbf800000,
                       (float)*(double *)(valueA + 0x78));
@@ -119,7 +120,7 @@ label_0044c50f:
     }
   }
   random = Game_GetRandom();
-  floatValue15 = (long double)Random_Float(random);
+  floatValue15 = (long double)Random_Float((Random *)(uintptr_t)(random));
   localVar_28 = (int32_t)(int64_t)
                   ROUND((floatValue15 * (long double)*(double *)(valueA + 0x88) +
                         (long double)*(double *)(valueA + 0x80)) * (long double)30.0);
@@ -129,7 +130,7 @@ label_0044c50f:
     if (get != 0) {
       Sound_Stop(get);
     }
-    TaskRef_Remove(*(uint32_t *)(valueA + 0x1b8));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(valueA + 0x1b8)));
     *(uint32_t *)(valueA + 0x1b8) = 0;
   }
 label_0044c685:
@@ -155,5 +156,6 @@ label_0044c685:
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr14 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

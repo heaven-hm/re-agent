@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Set
  * Module    : ai
- * Signature : uint32_t CellMask_Set(int32_t matrix, uint32_t coordX, int32_t coordY)
+ * Signature : void CellMask_Set(CellMask * m, int x, int y)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,17 @@
  */
 #include "ai.h"
 
-uint32_t CellMask_Set(int32_t matrix, uint32_t coordX, int32_t coordY)
+void CellMask_Set(CellMask * m, int x, int y)
 {
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
+  uint32_t coordX = (uint32_t)(x);
+  int32_t coordY = (int32_t)(y);
   int32_t intValue1;
 
   intValue1 = (int32_t)((coordY << ((uint8_t)*((uint32_t *)igi_ptr((uintptr_t)((matrix + 4)))) & 0x1f)) + (coordX & 0xfffffff8))
           >> 3;
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0xc + matrix)))) =
        *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0xc + matrix)))) | '\x01' << ((uint8_t)coordX & 7);
-  return 0;
+  return;
+
 }

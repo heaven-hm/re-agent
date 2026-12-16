@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_Init
  * Module    : core
- * Signature : uint32_t D3DTex_Init(void)
+ * Signature : void D3DTex_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,42 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_Init(void)
+void D3DTex_Init(void)
 {
   uint32_t sizeId;
 
-  sizeId = Texture_GetSizeId(D3DTex_GetTextureSize);
-  sizeId = Direct3D_GetRenderMode(sizeId);
+  sizeId = Texture_GetSizeId();
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Direct3D_GetRenderMode(globalData_00546fa8,D3DTex_AllocTexture);
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Direct3D_GetRenderMode(globalData_00546fac,D3DTex_DeAllocTexture);
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Direct3D_GetRenderMode(globalData_00546fb0,D3DTex_DownloadTexture);
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Direct3D_GetRenderMode(globalData_00a84a48,D3DTex_AllocPalette);
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Direct3D_GetRenderMode(globalData_00a84a40,D3DTex_DeAllocPalette);
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Direct3D_GetRenderMode(globalData_00a84a44,Debug_Log);
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Texture_GetRefreshId(Task_Nothing);
-  sizeId = Direct3D_GetRenderMode(sizeId);
+  sizeId = Texture_GetRefreshId();
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Texture_GetReloadId(Task_Nothing);
-  sizeId = Direct3D_GetRenderMode(sizeId);
+  sizeId = Texture_GetReloadId();
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Direct3D_GetRenderMode(globalData_00546fbc,D3DTex_GetActiveTMU);
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Direct3D_GetRenderMode(globalData_00546fb8,D3DTex_SetActiveTMU);
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Direct3D_GetRenderMode(globalData_00546fb4,D3DTex_GetTMUs);
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
-  sizeId = Texture_GetSetLODId(D3DTex_SetLOD);
-  sizeId = Direct3D_GetRenderMode(sizeId);
+  sizeId = Texture_GetSetLODId();
+  sizeId = Direct3D_GetRenderMode();
   RenderMode_SetMethod(sizeId);
   Pool_Init(&globalData_00a7c128,4,1000,0);
   Direct3D_AddSetModeCallback(D3DTex_EnumFormats);
-  return 0;
+  return;
+
 }

@@ -164,7 +164,7 @@ uint32_t SplineObjSegment_Process(int32_t param1, uint32_t * param2)
             byteValue32 = true;
             stackInt_518 = 0;
             apfStack_328[0] = floatPtr35;
-            floatValue45 = (long double)Vec3d_Distance(localVar_448,localVar_470);
+            floatValue45 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(localVar_448), (const Vec3d *)(uintptr_t)(localVar_470));
             if (stackChar_519 != '\0') {
               floatValue46 = (long double)*(double *)(localVar_494 + 2) - (long double)*(double *)(param1 + 0x20);
               floatValue47 = (long double)*(double *)(localVar_494 + 4) - (long double)*(double *)(param1 + 0x28);
@@ -229,8 +229,7 @@ uint32_t SplineObjSegment_Process(int32_t param1, uint32_t * param2)
                           (stackFloat_4fc - floatValue1) * (stackFloat_4fc - floatValue1) +
                           (stackFloat_4f4 - floatValue3) * (stackFloat_4f4 - floatValue3));
             if (!byteValue31) {
-              verts = SplineMesh_GetVerts(param1,*(uint32_t *)(param1 + 0xa4),param2[5],0,
-                                               0,0);
+              verts = SplineMesh_GetVerts((SplineObjSegment *)(uintptr_t)(param1), (int)(*(uint32_t *)(param1 + 0xa4)), (int)(param2[5]), (int)(0), (int)(0), (int *)(uintptr_t)(0));
               byteValue31 = true;
             }
             floatValue4 = (float)((long double)*localVar_470 - (long double)*localVar_448);
@@ -611,7 +610,7 @@ label_004e2532:
                                    floatValue47 * (long double)*(float *)(param1 + 0x528) +
                                    floatValue45 * (long double)*(float *)(param1 + 0x520));
             apfStack_198[0] = floatPtr35;
-            floatValue45 = (long double)Vec3d_Distance(localVar_448,localVar_470);
+            floatValue45 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(localVar_448), (const Vec3d *)(uintptr_t)(localVar_470));
             if (stackChar_519 == '\0') {
               stackFloat_4e8 = stackFloat_4f4;
               stackFloat_4fc = floatValue7;
@@ -703,7 +702,7 @@ label_004e2f40:
                                                 stackFloat_4f8 * *(float *)(param1 + 0x8c) +
                                                 stackFloat_4f4 * *(float *)(param1 + 0x90) +
                                                (float)*(double *)(param1 + 0x30));
-                          floatValue45 = (long double)Vec3d_Distance(localVar_448,&stackDouble_358);
+                          floatValue45 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(localVar_448), (const Vec3d *)(uintptr_t)(&stackDouble_358));
                           stackUint_480 = (double)floatValue45;
                           if ((localVar_494[0x16] == 0) || (stackUint_480 < *(double *)(localVar_494 + 0x18))
                              ) {

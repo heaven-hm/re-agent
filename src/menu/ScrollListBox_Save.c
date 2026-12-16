@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Save
  * Module    : menu
- * Signature : uint32_t ScrollListBox_Save(int32_t listBox)
+ * Signature : void ScrollListBox_Save(ScrollListBox * lb)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t ScrollListBox_Save(int32_t listBox)
+void ScrollListBox_Save(ScrollListBox * lb)
 {
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
   int32_t saveEvent;
   uint32_t * uintPtr5;
 
-  expr = VarString_HasExpr(listBox + 0x1350);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(listBox + 0x1350));
   if (expr != '\0') {
-    VarString_EvalReal(listBox + 0x1350,listBox);
+    VarString_EvalReal((VarString *)(uintptr_t)(listBox + 0x1350), (Task *)(uintptr_t)(listBox));
   }
   uintPtr5 = *(uint32_t **)(listBox + 8);
   if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
@@ -47,5 +48,6 @@ uint32_t ScrollListBox_Save(int32_t listBox)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TerrDraw_SetMode
  * Module    : misc
- * Signature : uint32_t TerrDraw_SetMode(void)
+ * Signature : void TerrDraw_SetMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t TerrDraw_SetMode(void)
+void TerrDraw_SetMode(void)
 {
   uint32_t stackUint_10;
   uint32_t stackUint_c;
@@ -31,5 +31,6 @@ uint32_t TerrDraw_SetMode(void)
   stackUint_4 = 0x8000;
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,&stackUint_10,&globalData_00a7f890,0);
   Pool_Init(&globalData_00a7f878,0x2ef4,0x80,0);
-  return 0;
+  return;
+
 }

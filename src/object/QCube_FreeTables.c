@@ -3,7 +3,7 @@
  *
  * Name      : QCube_FreeTables
  * Module    : object
- * Signature : uint32_t QCube_FreeTables(void)
+ * Signature : void QCube_FreeTables(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "object.h"
 
-uint32_t QCube_FreeTables(void)
+void QCube_FreeTables(void)
 {
   TaskEvent_Free(globalData_00b015c8);
   globalData_00b015c8 = 0xff;
-  return 0;
+  return;
+
 }

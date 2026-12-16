@@ -3,7 +3,7 @@
  *
  * Name      : Offscreen_ClipWindow
  * Module    : offscreen
- * Signature : uint32_t Offscreen_ClipWindow(int32_t param)
+ * Signature : void Offscreen_ClipWindow(ClipWindowPrim * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "offscreen.h"
 
-uint32_t Offscreen_ClipWindow(int32_t param)
+void Offscreen_ClipWindow(ClipWindowPrim * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   if (0.0 <= *(float *)(param + 0xc)) {
     globalData_00bcaac0 = (float)globalData_00bcaaa0;
     if (*(float *)(param + 0xc) <= globalData_00bcaac0) {
@@ -49,8 +50,9 @@ uint32_t Offscreen_ClipWindow(int32_t param)
     if (*(float *)(param + 0x18) <= _globalData_00bcaacc) {
       _globalData_00bcaacc = *(float *)(param + 0x18);
     }
-    return 0;
+    return;
   }
   _globalData_00bcaacc = (float)*(uint32_t *)(param + 0x10);
-  return 0;
+  return;
+
 }

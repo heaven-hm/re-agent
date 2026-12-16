@@ -3,7 +3,7 @@
  *
  * Name      : Gun_MoveHandler
  * Module    : weapon
- * Signature : uint32_t Gun_MoveHandler(int32_t group, uint32_t * message)
+ * Signature : void Gun_MoveHandler(Gun * g, PartMoveArg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_MoveHandler(int32_t group, uint32_t * message)
+void Gun_MoveHandler(Gun * g, PartMoveArg * msg)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   double * doublePtr1;
   float floatValue2;
   uint32_t world;
@@ -64,10 +66,11 @@ uint32_t Gun_MoveHandler(int32_t group, uint32_t * message)
     uintPtr6 = uintPtr6 + 1;
   }
   doublePtr1 = (double *)(group + 0x178);
-  Model_GetPoint(doublePtr1,group,2);
+  Model_GetPoint((int *)(uintptr_t)(doublePtr1), (ModelTask *)(uintptr_t)(group), (int)(2));
   *doublePtr1 = *(double *)(group + 0x20) + *doublePtr1;
   *(double *)(group + 0x180) = *(double *)(group + 0x28) + *(double *)(group + 0x180);
   *(double *)(group + 0x188) = *(double *)(group + 0x30) + *(double *)(group + 0x188);
-  GunShot_SetMuzzlePos(**(uint32_t **)(group + 0x130),doublePtr1);
-  return 0;
+  GunShot_SetMuzzlePos((GunShot *)(uintptr_t)(**(uint32_t **)(group + 0x130)), (Vec3d *)(uintptr_t)(doublePtr1));
+  return;
+
 }

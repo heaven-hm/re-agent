@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_UpdateBounce
  * Module    : weapon
- * Signature : uint32_t Grenade_UpdateBounce(int32_t group)
+ * Signature : void Grenade_UpdateBounce(Grenade * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_UpdateBounce(int32_t group)
+void Grenade_UpdateBounce(Grenade * g)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t dynamic;
   int32_t frames;
 
@@ -30,13 +31,14 @@ uint32_t Grenade_UpdateBounce(int32_t group)
     dynamic = Level_GetDynamic(string_grenade_bnc_1_0054073c);
     frames = Sound_Play(dynamic);
     if (frames != 0) {
-      Sound_SetPos(frames,group + 0x20);
+      Sound_SetPos((Task *)(uintptr_t)(frames), (Vec3d *)(uintptr_t)(group + 0x20));
     }
-    Grenade_MakeNoise(group,0x12,2,0x46a00000);
+    Grenade_MakeNoise((Grenade *)(uintptr_t)(group), (int)(0x12), (int)(2), (float)(0x46a00000));
     *((uint8_t *)igi_ptr((uintptr_t)((group + 0x728)))) = 1;
     dynamic = Flow_GetFrames();
     *((uint32_t *)igi_ptr((uintptr_t)((group + 0x724)))) = dynamic;
-    return 0;
+    return;
   }
-  return 0;
+  return;
+
 }

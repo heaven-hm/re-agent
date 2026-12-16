@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_DrawStrip
  * Module    : core
- * Signature : uint32_t D3DQVertex_DrawStrip(int32_t num)
+ * Signature : void D3DQVertex_DrawStrip(StripNode * n)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_DrawStrip(int32_t num)
+void D3DQVertex_DrawStrip(StripNode * n)
 {
+  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
   int32_t index;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -80,10 +81,10 @@ uint32_t D3DQVertex_DrawStrip(int32_t num)
         globalData_00bcad08 = globalData_00bcad08 + 4;
       }
       if (intValue2 != 0) {
-        return 0;
+        return;
       }
       if (stackUintPtr_c == (uint32_t *)0x0) {
-        return 0;
+        return;
       }
       uintPtr5 = uintPtr4;
       uintPtr6 = stackUintPtr_c;
@@ -127,7 +128,7 @@ uint32_t D3DQVertex_DrawStrip(int32_t num)
         index = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0xc))(globalData_00bcad00,0x2020,&num,0);
         globalData_00bcad08 = *(int32_t *)(intValue2 + 0x1c);
         if (index != 0) {
-          return 0;
+          return;
         }
       }
       else {
@@ -135,11 +136,11 @@ uint32_t D3DQVertex_DrawStrip(int32_t num)
         stackUintPtr_c = stackUintPtr_c + globalData_00bcad08 * 7;
         globalData_00bcad08 = globalData_00bcad08 + *(int32_t *)(intValue2 + 0x1c);
         if (index != 0) {
-          return 0;
+          return;
         }
       }
       if (stackUintPtr_c == (uint32_t *)0x0) {
-        return 0;
+        return;
       }
       for (uintValue3 = (uint32_t)(*(int32_t *)(intValue2 + 0x1c) * 0x1c) >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
         *stackUintPtr_c = *uintPtr4;
@@ -163,7 +164,7 @@ uint32_t D3DQVertex_DrawStrip(int32_t num)
       index = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0xc))(globalData_00bcad00,0x2020,&num,0);
       globalData_00bcad08 = *(int32_t *)(intValue2 + 0x1c);
       if (index != 0) {
-        return 0;
+        return;
       }
     }
     else {
@@ -171,7 +172,7 @@ uint32_t D3DQVertex_DrawStrip(int32_t num)
       stackUintPtr_c = stackUintPtr_c + globalData_00bcad08 * 7;
       globalData_00bcad08 = globalData_00bcad08 + *(int32_t *)(intValue2 + 0x1c);
       if (index != 0) {
-        return 0;
+        return;
       }
     }
     if (stackUintPtr_c != (uint32_t *)0x0) {
@@ -188,8 +189,9 @@ uint32_t D3DQVertex_DrawStrip(int32_t num)
       (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0x10))(globalData_00bcad00);
       (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x7c))
                 (globalData_005ca114,3,globalData_00bcad00,uintValue7,*(uint32_t *)(intValue2 + 0x1c),0);
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

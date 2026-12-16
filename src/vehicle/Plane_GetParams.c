@@ -3,7 +3,7 @@
  *
  * Name      : Plane_GetParams
  * Module    : vehicle
- * Signature : uint32_t Plane_GetParams(uint32_t param, uint32_t * out)
+ * Signature : void Plane_GetParams(Plane * p, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_GetParams(uint32_t param, uint32_t * out)
+void Plane_GetParams(Plane * p, void ** arg2)
 {
+  uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_0057bd54;
-  return 0;
+  return;
+
 }

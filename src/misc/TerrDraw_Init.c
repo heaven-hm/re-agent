@@ -3,7 +3,7 @@
  *
  * Name      : TerrDraw_Init
  * Module    : misc
- * Signature : uint32_t TerrDraw_Init(void)
+ * Signature : void TerrDraw_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t TerrDraw_Init(void)
+void TerrDraw_Init(void)
 {
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
@@ -31,5 +31,6 @@ uint32_t TerrDraw_Init(void)
     uintPtr2 = uintPtr2 + 3;
     *uintPtr1 = 0;
   } while ((int32_t)uintPtr2 < 0xa7f85c);
-  return 0;
+  return;
+
 }

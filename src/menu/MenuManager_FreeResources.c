@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FreeResources
  * Module    : menu
- * Signature : uint32_t MenuManager_FreeResources(int32_t minimap)
+ * Signature : void MenuManager_FreeResources(MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_FreeResources(int32_t minimap)
+void MenuManager_FreeResources(MenuManager * mm)
 {
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
   int32_t intValue1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -25,7 +26,7 @@ uint32_t MenuManager_FreeResources(int32_t minimap)
   if (0 < *(int16_t *)(minimap + 0x2664)) {
     intValue1 = minimap + 0x824;
     do {
-      Sprite_Free(intValue1);
+      Sprite_Free((Sprite *)(uintptr_t)(intValue1));
       intValue3 = intValue3 + 1;
       intValue1 = intValue1 + 0x58;
     } while (intValue3 < *(int16_t *)(minimap + 0x2664));
@@ -34,7 +35,7 @@ uint32_t MenuManager_FreeResources(int32_t minimap)
   if (0 < *(int16_t *)(minimap + 0x2668)) {
     uintPtr2 = (uint32_t *)(uintptr_t)(int64_t)((minimap + 0x1e24));
     do {
-      Text_Delete(*uintPtr2);
+      Text_Delete((Text *)(uintptr_t)(*uintPtr2));
       intValue3 = intValue3 + 1;
       uintPtr2 = uintPtr2 + 0x11;
     } while (intValue3 < *(int16_t *)(minimap + 0x2668));
@@ -43,7 +44,7 @@ uint32_t MenuManager_FreeResources(int32_t minimap)
   if (0 < *(int16_t *)(minimap + 0x2666)) {
     intValue1 = minimap + 0x2a4;
     do {
-      Sprite_Free(intValue1);
+      Sprite_Free((Sprite *)(uintptr_t)(intValue1));
       intValue3 = intValue3 + 1;
       intValue1 = intValue1 + 0x58;
     } while (intValue3 < *(int16_t *)(minimap + 0x2666));
@@ -52,7 +53,7 @@ uint32_t MenuManager_FreeResources(int32_t minimap)
   while (intValue3 != 0) {
     intValue1 = *(int32_t *)(intValue3 + 0x84);
     Mem_PushMode(1);
-    Mem_Free(intValue3);
+    Mem_Free((void *)(uintptr_t)(intValue3));
     Mem_PopMode();
     intValue3 = intValue1;
   }
@@ -62,28 +63,29 @@ uint32_t MenuManager_FreeResources(int32_t minimap)
   *(uint32_t *)(minimap + 0x260) = 0;
   if (*(char *)(minimap + 0x26bf) != '\0') {
     Mem_PushMode(1);
-    Sound_FreeResource(string_LOCAL_menusystem_sound_sounds_re_005399c8);
+    Sound_FreeResource((const char *)(uintptr_t)(string_LOCAL_menusystem_sound_sounds_re_005399c8));
     *(uint8_t *)(minimap + 0x26bf) = 0;
     Mem_PopMode();
   }
   if (*(int32_t *)(minimap + 0x1d4) != 0) {
-    Resource_Flush(*(int32_t *)(minimap + 0x1d4));
+    Resource_Flush((void *)(uintptr_t)(*(int32_t *)(minimap + 0x1d4)));
     *(uint32_t *)(minimap + 0x1d4) = 0;
   }
   if (*(int32_t *)(minimap + 0x1d8) != 0) {
-    Resource_Flush(*(int32_t *)(minimap + 0x1d8));
+    Resource_Flush((void *)(uintptr_t)(*(int32_t *)(minimap + 0x1d8)));
     *(uint32_t *)(minimap + 0x1d8) = 0;
   }
   intValue3 = 0;
   if (0 < *(int32_t *)(minimap + 0x25c)) {
     uintPtr2 = (uint32_t *)(minimap + 0x1dc);
     do {
-      Resource_Flush(*uintPtr2);
+      Resource_Flush((void *)(uintptr_t)(*uintPtr2));
       *uintPtr2 = 0;
       intValue3 = intValue3 + 1;
       uintPtr2 = uintPtr2 + 1;
     } while (intValue3 < *(int32_t *)(minimap + 0x25c));
   }
   *(uint32_t *)(minimap + 0x25c) = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Fly
  * Module    : vehicle
- * Signature : uint32_t Plane_Fly(double param)
+ * Signature : void Plane_Fly(Plane * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_Fly(double param)
+void Plane_Fly(Plane * p)
 {
+  double param = (double)igi_guest_addr((const void *)(p));
   int32_t intValue1;
   float floatValue2;
   float floatValue3;
@@ -127,12 +128,12 @@ label_00433c73:
     if (*(float *)(intValue5 + 4) <= floatValue3) {
       floatValue3 = *(float *)(intValue5 + 4);
     }
-    Matrix_SetRotX(&localVar_50,floatValue3);
+    Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_50), (float)(floatValue3));
     localVar_68 = floatValue2 - localVar_68;
     if (*(float *)(intValue5 + 4) <= localVar_68) {
       localVar_68 = *(float *)(intValue5 + 4);
     }
-    Matrix_SetRotX(&localVar_28,localVar_68);
+    Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_28), (float)(localVar_68));
     floatValue3 = *(float *)(intValue5 + 0x8c);
     floatValue2 = *(float *)(intValue5 + 0x88);
     floatValue6 = *(float *)(intValue5 + 0x84);
@@ -175,15 +176,14 @@ label_00433c73:
     localVar_3c = 0.0;
     localVar_50 = 0.0;
     localVar_48 = 0.0;
-    Body_AddForce(intValue1,&localVar_50);
+    Body_AddForce((Body *)(uintptr_t)(intValue1), (BodyForce *)(uintptr_t)(&localVar_50));
   }
   if (*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x720)) != 0.0) {
     localVar_50 = 0.0;
     localVar_4c = *(float *)(resting + 8) * *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x720)) * 44.600887;
     localVar_48 = 0.0;
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x1b8)) == 0) {
-      Matrix_SetRotZ(&localVar_28,
-                    *(float *)(intValue5 + 0x14) * *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x72c)) * 0.008726646);
+      Matrix_SetRotZ((Matrix *)(uintptr_t)(&localVar_28), (float)(*(float *)(intValue5 + 0x14) * *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x72c)) * 0.008726646));
       localVar_68 = localVar_28 * localVar_50 + localVar_24 * localVar_4c + localVar_20 * localVar_48;
       localVar_64 = localVar_1c * localVar_50 + localVar_18 * localVar_4c + localVar_14 * localVar_48;
       localVar_60 = localVar_10 * localVar_50 + localVar_c * localVar_4c + localVar_8 * localVar_48;
@@ -194,10 +194,10 @@ label_00433c73:
     localVar_44 = 0.0;
     localVar_40 = 40960.0;
     localVar_3c = 0.0;
-    Body_AddForce(intValue1,&localVar_50);
+    Body_AddForce((Body *)(uintptr_t)(intValue1), (BodyForce *)(uintptr_t)(&localVar_50));
   }
-  Plane_CheckWheels(param);
-  resting = PhysicsObj_IsResting(param);
+  Plane_CheckWheels((Plane *)(uintptr_t)(param));
+  resting = PhysicsObj_IsResting((PhysObj *)(uintptr_t)(param));
   if (resting == 0) {
     localVar_64 = param;
     if ((*(int32_t *)(intValue5 + 0x28) != 0) &&
@@ -205,11 +205,10 @@ label_00433c73:
       localVar_5c = -*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x108));
       localVar_58 = -*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x10c));
       localVar_54 = -*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x110));
-      Body_AddAeroForces((int32_t)param + 0x748,*(uint32_t *)(intValue5 + 0x28),0x39ab7132,intValue1,
-                         (int32_t)param + 0x70,&localVar_5c);
+      Body_AddAeroForces((AeroPart *)(uintptr_t)((int32_t)param + 0x748), (int)(*(uint32_t *)(intValue5 + 0x28)), (float)(0x39ab7132), (Body *)(uintptr_t)(intValue1), (const float *)(uintptr_t)((int32_t)param + 0x70), (const float *)(uintptr_t)(&localVar_5c));
     }
     world = Game_GetWorld(0xc,&localVar_68);
-    PhysicsObj_Collide(param,0x4232674f,0x3f800000,0x3f6b851f,world);
+    PhysicsObj_Collide((PhysObj *)(uintptr_t)((PhysObj *)(uintptr_t)(intptr_t)(param)), (float)((float)(0x4232674f)), (float)((float)(0x3f800000)), (float)((float)(0x3f6b851f)), (void *)(uintptr_t)((void *)(world)), (int)((int)0), (void *)(uintptr_t)((void *)0));
   }
   if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0xe8)) != 0) {
     localVar_68 = (float)((int32_t)param + 0x20);
@@ -267,5 +266,6 @@ label_00433c73:
       uintPtr15 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr15 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

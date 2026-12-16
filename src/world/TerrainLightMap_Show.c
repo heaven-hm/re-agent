@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Show
  * Module    : world
- * Signature : uint32_t TerrainLightMap_Show(int32_t lightmap)
+ * Signature : void TerrainLightMap_Show(TerrainLightMap * lm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t TerrainLightMap_Show(int32_t lightmap)
+void TerrainLightMap_Show(TerrainLightMap * lm)
 {
+  int32_t lightmap = (int32_t)igi_guest_addr((const void *)(lm));
   char running;
 
   running = Level_IsRunning();
@@ -25,15 +26,16 @@ uint32_t TerrainLightMap_Show(int32_t lightmap)
       *(uint32_t *)(lightmap + 0xe0) = 1;
       *(uint32_t *)(&globalData_00b97b20 + globalData_00b97d24 * 4) = *(uint32_t *)(lightmap + 0xd8);
       globalData_00b97d24 = globalData_00b97d24 + 1;
-      return 0;
+      return;
     }
   }
   else if (*(int32_t *)(lightmap + 0x108) != 0) {
     *(uint32_t *)(lightmap + 0xe0) = 1;
     *(uint32_t *)(&globalData_00b97b20 + globalData_00b97d24 * 4) = *(uint32_t *)(lightmap + 0xd8);
     globalData_00b97d24 = globalData_00b97d24 + 1;
-    return 0;
+    return;
   }
   *(uint32_t *)(lightmap + 0xe0) = 0;
-  return 0;
+  return;
+
 }

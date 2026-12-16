@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettings_Changed
  * Module    : render
- * Signature : uint32_t ModelLODSettings_Changed(int32_t text)
+ * Signature : void ModelLODSettings_Changed(ModelLODSettings * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t ModelLODSettings_Changed(int32_t text)
+void ModelLODSettings_Changed(ModelLODSettings * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   float floatValue1;
   float * floatPtr2;
   int32_t find;
@@ -33,7 +34,7 @@ uint32_t ModelLODSettings_Changed(int32_t text)
     find = find + 1;
     floatPtr4 = floatPtr4 + 1;
   } while (find < 5);
-  find = VirModel_Find(text + 0x20);
+  find = VirModel_Find((const char *)(uintptr_t)(text + 0x20));
   if (find != 0) {
     *(uint32_t *)(find + 0x24) = 1;
     intValue5 = 5;
@@ -46,5 +47,6 @@ uint32_t ModelLODSettings_Changed(int32_t text)
       floatPtr4 = floatPtr4 + 1;
     } while (intValue5 != 0);
   }
-  return 0;
+  return;
+
 }

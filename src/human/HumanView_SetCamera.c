@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SetCamera
  * Module    : human
- * Signature : uint32_t HumanView_SetCamera(int32_t vector, uint32_t * position, uint32_t * rotation)
+ * Signature : void HumanView_SetCamera(HumanView * v, const double * pos, const Matrix * rot)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint32_t HumanView_SetCamera(int32_t vector, uint32_t * position, uint32_t * rotation)
+void HumanView_SetCamera(HumanView * v, const double * pos, const Matrix * rot)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * rotation = (uint32_t *)igi_ptr((uintptr_t)(rot));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -33,5 +36,6 @@ uint32_t HumanView_SetCamera(int32_t vector, uint32_t * position, uint32_t * rot
     rotation = rotation + 1;
     uintPtr2 = uintPtr2 + 1;
   }
-  return 0;
+  return;
+
 }

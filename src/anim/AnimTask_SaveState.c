@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_SaveState
  * Module    : anim
- * Signature : uint32_t AnimTask_SaveState(int32_t task, uint32_t * message)
+ * Signature : void AnimTask_SaveState(AnimTask * t, void ** msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_SaveState(int32_t task, uint32_t * message)
+void AnimTask_SaveState(AnimTask * t, void ** msg)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t byId;
   uint32_t saveEvent;
   int32_t intValue3;
@@ -25,7 +27,7 @@ uint32_t AnimTask_SaveState(int32_t task, uint32_t * message)
   uint32_t * uintPtr6;
   uint32_t * stackPtrArray_14 [5];
 
-  byId = Task_FindById(*(uint32_t *)(task + 0x2014c));
+  byId = Task_FindById((int)(*(uint32_t *)(task + 0x2014c)));
   uintPtr6 = (uint32_t *)*message;
   uintPtrPtr5 = stackPtrArray_14;
   for (intValue3 = 5; intValue3 != 0; intValue3 = intValue3 + -1) {
@@ -48,5 +50,6 @@ uint32_t AnimTask_SaveState(int32_t task, uint32_t * message)
                 (byId,stackPtrArray_14);
     }
   }
-  return 0;
+  return;
+
 }

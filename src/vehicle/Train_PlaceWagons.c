@@ -3,7 +3,7 @@
  *
  * Name      : Train_PlaceWagons
  * Module    : vehicle
- * Signature : uint32_t Train_PlaceWagons(uint32_t task, double * param, int32_t quiet)
+ * Signature : void Train_PlaceWagons(Train * t, Vec3d * p, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_PlaceWagons(uint32_t task, double * param, int32_t quiet)
+void Train_PlaceWagons(Train * t, Vec3d * p, int arg3)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
+  int32_t quiet = (int32_t)(arg3);
   float floatValue1;
   int32_t * ptrVal2;
   char charValue3;
@@ -56,7 +59,7 @@ uint32_t Train_PlaceWagons(uint32_t task, double * param, int32_t quiet)
   uint32_t localVar_10;
   uint32_t localVar_c;
 
-  child = Task_FindChild(task,globalData_0057bcb8);
+  child = Task_FindChild((Task *)(uintptr_t)(task), (uint16_t)(globalData_0057bcb8));
   if (child != 0) {
     doublePtr10 = param;
     do {
@@ -83,7 +86,7 @@ uint32_t Train_PlaceWagons(uint32_t task, double * param, int32_t quiet)
         localVar_78 = (float)((long double)*localVar_84 - (long double)*param);
         localVar_74 = (float)((long double)doublePtr10[4] - (long double)doublePtr10[1]);
         localVar_70 = (float)((long double)doublePtr10[5] - (long double)doublePtr10[2]);
-        Matrix_SetDirection(floatPtr13,&localVar_78);
+        Matrix_SetDirection((Matrix *)(uintptr_t)(floatPtr13), (const Vec3f *)(uintptr_t)(&localVar_78));
         floatPtr9 = (float *)(child + 0x88);
         localVar_78 = -*floatPtr9;
         localVar_74 = -*(float *)(child + 0x8c);
@@ -212,10 +215,11 @@ uint32_t Train_PlaceWagons(uint32_t task, double * param, int32_t quiet)
           }
         }
       }
-      child = Task_FindNext(child,globalData_0057bcb8);
+      child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(globalData_0057bcb8));
       param = param + 3;
       doublePtr10 = localVar_84;
     } while (child != 0);
   }
-  return 0;
+  return;
+
 }

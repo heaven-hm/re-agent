@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32_Format
  * Module    : script
- * Signature : uint32_t ParamReal32_Format(float * vector, int32_t task)
+ * Signature : void ParamReal32_Format(float * v, ParamText * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamReal32_Format(float * vector, int32_t task)
+void ParamReal32_Format(float * v, ParamText * t)
 {
+  float * vector = (float *)igi_ptr((uintptr_t)(v));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char charValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -66,5 +68,6 @@ uint32_t ParamReal32_Format(float * vector, int32_t task)
     charPtr5 = charPtr5 + 1;
     charPtr7 = charPtr7 + 1;
   }
-  return 0;
+  return;
+
 }

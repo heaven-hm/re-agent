@@ -3,7 +3,7 @@
  *
  * Name      : Resource_IsLoaded
  * Module    : core
- * Signature : uint32_t Resource_IsLoaded(uint32_t name, int32_t * out)
+ * Signature : int Resource_IsLoaded(const char * arg1, Resource ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t Resource_IsLoaded(uint32_t name, int32_t * out)
+int Resource_IsLoaded(const char * arg1, Resource ** arg2)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   int32_t intValue2;
   uint8_t * bytePtr3;
@@ -33,7 +35,7 @@ uint32_t Resource_IsLoaded(uint32_t name, int32_t * out)
   intValue8 = 0;
   do {
     intValue8 = File_ResolvePath(localVar_80,name,intValue8);
-    String_ToUpper(localVar_100,localVar_80);
+    String_ToUpper((char *)(uintptr_t)(localVar_100), (const char *)(uintptr_t)(localVar_80));
     if (localVar_100[0] != 0) {
       bytePtr3 = localVar_100;
       byteValue5 = localVar_100[0];
@@ -75,14 +77,15 @@ label_004b5c41:
           if (out != (int32_t *)0x0) {
             *out = intValue2;
           }
-          return 1;
+          return (int)(1);
         }
       }
       intValue2 = intValue1;
       intValue7 = *(int32_t *)(intValue1 + 4);
     }
     if (intValue8 == 0) {
-      return 0;
+      return (int)(0);
     }
   } while( true );
+
 }

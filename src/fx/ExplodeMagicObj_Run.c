@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeMagicObj_Run
  * Module    : fx
- * Signature : uint32_t ExplodeMagicObj_Run(int32_t object)
+ * Signature : void ExplodeMagicObj_Run(ExplodeMagicObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeMagicObj_Run(int32_t object)
+void ExplodeMagicObj_Run(ExplodeMagicObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t * ptrVal1;
   int32_t find;
   uint32_t uintValue3;
@@ -24,14 +25,14 @@ uint32_t ExplodeMagicObj_Run(int32_t object)
 
   if ((*(char *)(object + 0x148) == '\0') &&
      (*(float *)(object + 0x140) <= *(float *)(object + 0x13c))) {
-    find = VirModel_Find(*(uint32_t *)(object + 0x138));
+    find = VirModel_Find((const char *)(uintptr_t)(*(uint32_t *)(object + 0x138)));
     if (find == 0) {
-      Error_Show(string_VirModel_s_not_available_0053badc,*(uint32_t *)(object + 0x138));
+      Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *(uint32_t *)(object + 0x138));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    RigidDynCubeObj_SetModel(object,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(object), (void **)(uintptr_t)(find));
     uintPtr4 = *(uint32_t **)(object + 8);
     *(uint32_t *)(object + 0xdc) = 0;
     if ((*uintPtr4 != 0) && (uintPtr4 != (uint32_t *)0x0)) {
@@ -60,5 +61,6 @@ uint32_t ExplodeMagicObj_Run(int32_t object)
                  find + 0x2c,0x15,2,0x47c80000,0);
     *(uint8_t *)(object + 0x148) = 1;
   }
-  return 0;
+  return;
+
 }

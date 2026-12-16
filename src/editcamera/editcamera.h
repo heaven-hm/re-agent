@@ -13,17 +13,16 @@
 extern "C" {
 #endif
 
-uint32_t EditCamera_AttachPosition();
-uint32_t EditCamera_AttachRotation();
-uint32_t EditCamera_Changed();
-uint32_t EditCamera_Create();
-uint32_t EditCamera_Delete();
-uint8_t * EditCamera_GetFilterEnum();
-uint32_t EditCamera_GetParams();
+void EditCamera_AttachPosition(Vec3d * pos, Matrix * rot, Vec3d * arg3, Matrix * arg4, int arg5);
+void EditCamera_AttachRotation(Vec3d * pos, Matrix * rot, int arg3);
+void EditCamera_Changed(EditCamera * ec, char * arg2);
+void EditCamera_Create(EditCamera * ec);
+void EditCamera_Delete(EditCamera * ec);
+void * EditCamera_GetFilterEnum(void);
+void EditCamera_GetParams(EditCamera * ec, void ** arg2);
 uint16_t EditCamera_GetType();
-uint32_t EditCamera_Init();
-uint32_t EditCamera_Shutdown();
-
+void EditCamera_Init(void);
+void EditCamera_Shutdown(void);
 #ifdef __cplusplus
 }
 #endif

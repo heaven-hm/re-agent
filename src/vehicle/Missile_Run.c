@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Run
  * Module    : vehicle
- * Signature : uint32_t Missile_Run(int32_t matrix)
+ * Signature : void Missile_Run(Missile * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_Run(int32_t matrix)
+void Missile_Run(Missile * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t uintValue3;
@@ -48,26 +49,26 @@ uint32_t Missile_Run(int32_t matrix)
   }
   intValue1 = *(int32_t *)(intValue4 + 0x11c);
   if (intValue1 == 0) {
-    Missile_SteerNone(matrix,matrix + 0x828);
+    Missile_SteerNone((Missile *)(uintptr_t)((Missile *)(matrix)));
   }
   else if (intValue1 == 1) {
-    Missile_SteerHind(matrix);
+    Missile_SteerHind((Missile *)(uintptr_t)(matrix));
   }
   else if (intValue1 == 2) {
-    Missile_SteerBallistic(matrix,matrix + 0x828);
+    Missile_SteerBallistic((Missile *)(uintptr_t)(matrix), (Vec3d *)(uintptr_t)(matrix + 0x828));
   }
   else if (intValue1 == 3) {
-    Missile_SteerAntitank(matrix,matrix + 0x828);
+    Missile_SteerAntitank((Missile *)(uintptr_t)(matrix), (Vec3d *)(uintptr_t)(matrix + 0x828));
   }
   else if (intValue1 == 4) {
-    Missile_SteerKeyboard(matrix);
+    Missile_SteerKeyboard((Missile *)(uintptr_t)(matrix));
   }
   if ((*(float *)(matrix + 0x864) != 0.0) && (*(int32_t *)(intValue4 + 0x118) != 0)) {
-    Missile_EmitSmoke(matrix);
+    Missile_EmitSmoke((Missile *)(uintptr_t)(matrix));
   }
-  Missile_Move(matrix);
-  Missile_UpdateSound(matrix);
-  Vehicle_RunParts(matrix);
+  Missile_Move((Missile *)(uintptr_t)(matrix));
+  Missile_UpdateSound((Missile *)(uintptr_t)(matrix));
+  Vehicle_RunParts((Vehicle *)(uintptr_t)(matrix));
   uintPtr7 = *(uint32_t **)(matrix + 8);
   if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
     do {
@@ -102,10 +103,10 @@ uint32_t Missile_Run(int32_t matrix)
       world = Game_GetWorld(stackBytes_70,stackBytes_88,1,&stackUint_98,0xc,stackBytes_90,0xffffffff);
       Coll_DropPoints(world);
       if (stackInt_18 == 0) {
-        Task_Delete(matrix);
+        Task_Delete((Task *)(uintptr_t)(matrix));
       }
     }
-    return 0;
+    return;
   }
   intValue4 = 0;
   charPtr8 = (char *)(matrix + 0x1d6);
@@ -129,6 +130,7 @@ uint32_t Missile_Run(int32_t matrix)
   Explosion_Spawn(stackBytes_88,1,1,0x40a00000,0x46200000,0x45e00000,0x45c00000,10,5,stackBytes_70,
                string_1009_01_1_0053bc88,string_explo_03_l_0053bc94,0x15,2,0x47c80000,
                *(uint32_t *)(matrix + 0x894));
-  Task_Delete(matrix);
-  return 0;
+  Task_Delete((Task *)(uintptr_t)(matrix));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RenderQueue_Add
  * Module    : render
- * Signature : uint32_t RenderQueue_Add(int32_t queue, uint32_t * node)
+ * Signature : void RenderQueue_Add(int arg1, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "render.h"
 
-uint32_t RenderQueue_Add(int32_t queue, uint32_t * node)
+void RenderQueue_Add(int arg1, void * arg2)
 {
+  int32_t queue = (int32_t)(arg1);
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t * uintPtr1;
 
   uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((globalData_00bcabe4 + queue * 0xc))));
   *node = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bcabe4 + queue * 0xc))));
   *uintPtr1 = node;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdateBody
  * Module    : human
- * Signature : uint32_t Human_UpdateBody(double human)
+ * Signature : void Human_UpdateBody(Human * h)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_UpdateBody(double human)
+void Human_UpdateBody(Human * h)
 {
+  double human = (double)igi_guest_addr((const void *)(h));
   float floatValue1;
   int32_t intValue2;
   float floatValue3;
@@ -102,7 +103,7 @@ uint32_t Human_UpdateBody(double human)
       floatPtr6 = floatPtr6 + 1;
       floatPtr7 = floatPtr7 + 1;
     }
-    Matrix_GetEuler(localVar_28,&human,&localVar_30,&localVar_2c);
+    Matrix_GetEuler((const Matrix *)(uintptr_t)(localVar_28), (float *)(uintptr_t)(&human), (float *)(uintptr_t)(&localVar_30), (float *)(uintptr_t)(&localVar_2c));
     *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4fc)) = human;
     *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4f8)) = human;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x504)) = localVar_30;
@@ -111,7 +112,7 @@ uint32_t Human_UpdateBody(double human)
     *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x508)) = localVar_2c + *(float *)(intValue2 + 0x134);
   }
   Matrix_SetEuler
-            ((int32_t)floatValue4 + 0x78,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4f8)),
-             *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x500)),*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x508)));
-  return 0;
+            ((Matrix *)(uintptr_t)((int32_t)floatValue4 + 0x78), (float)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4f8))), (float)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x500))), (float)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x508))));
+  return;
+
 }

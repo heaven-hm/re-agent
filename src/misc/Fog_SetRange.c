@@ -3,7 +3,7 @@
  *
  * Name      : Fog_SetRange
  * Module    : misc
- * Signature : uint32_t Fog_SetRange(double * position, double radius)
+ * Signature : void Fog_SetRange(const Vec3d * pos, float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Fog_SetRange(double * position, double radius)
+void Fog_SetRange(const Vec3d * pos, float arg2)
 {
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  double radius = (double)(arg2);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -51,5 +53,6 @@ uint32_t Fog_SetRange(double * position, double radius)
   }
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x24,radius);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x25,(float)doubleValue4);
-  return 0;
+  return;
+
 }

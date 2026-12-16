@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Fill
  * Module    : fx
- * Signature : uint32_t SkyDome_Fill(int32_t data)
+ * Signature : void SkyDome_Fill(SkyDome * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t SkyDome_Fill(int32_t data)
+void SkyDome_Fill(SkyDome * d)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
   uint32_t uintValue1;
   float floatValue2;
   uint32_t * unaffEDI;
@@ -38,7 +39,7 @@ uint32_t SkyDome_Fill(int32_t data)
   *unaffEDI = 0;
   unaffEDI[1] = 0;
   unaffEDI[2] = _globalData_00bcadbc * 0.8;
-  uintValue1 = SkyDome_Color(data,data,data,data,0,0);
+  uintValue1 = SkyDome_Color((const float *)(uintptr_t)(data), (const float *)(uintptr_t)(data), (const float *)(uintptr_t)(data), (const float *)(uintptr_t)(data), (float)(0), (float)(0));
   floatValue6 = 1.5707964;
   stackInt_1c = 0xf;
   unaffEDI[3] = uintValue1;
@@ -78,8 +79,7 @@ uint32_t SkyDome_Fill(int32_t data)
       else {
         stackFloat_20 = 1.0 - floatValue7;
       }
-      floatValue2 = (float)SkyDome_Color(data,data + 0xc,data + 0x18,data + 0x24,stackFloat_20,
-                                   stackFloat_14);
+      floatValue2 = (float)SkyDome_Color((const float *)(uintptr_t)(data), (const float *)(uintptr_t)(data + 0xc), (const float *)(uintptr_t)(data + 0x18), (const float *)(uintptr_t)(data + 0x24), (float)(stackFloat_20), (float)(stackFloat_14));
       floatValue7 = floatValue7 + 0.1;
       floatPtr5[3] = floatValue2;
       floatValue8 = floatValue8 + 0.31415927;
@@ -100,5 +100,6 @@ uint32_t SkyDome_Fill(int32_t data)
     intValue3 = intValue3 + -1;
   } while (intValue3 != 0);
   (**(CodePointer **)(**(int32_t **)(stackInt_c + 0x50) + 0x10))(*(int32_t **)(stackInt_c + 0x50));
-  return 0;
+  return;
+
 }

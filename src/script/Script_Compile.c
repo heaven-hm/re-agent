@@ -3,7 +3,7 @@
  *
  * Name      : Script_Compile
  * Module    : script
- * Signature : uint32_t Script_Compile(char * path)
+ * Signature : void Script_Compile(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "script.h"
 
-uint32_t Script_Compile(char * path)
+void Script_Compile(const char * arg1)
 {
+  char * path = (char *)igi_ptr((uintptr_t)(arg1));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -30,7 +31,7 @@ uint32_t Script_Compile(char * path)
   char localVar_100 [128];
   char localVar_80 [128];
 
-  intValue2 = Resource_Exists(path);
+  intValue2 = Resource_Exists((const char *)(uintptr_t)(path));
   if (intValue2 != 0) {
     uintValue3 = Resource_Load(path,&localVar_104);
     alloc = (char *)Mem_Alloc(0x94,4);
@@ -123,21 +124,22 @@ uint32_t Script_Compile(char * path)
     extension = (uint32_t *)Path_GetExtension(0,0,localVar_100);
     *extension = globalData_00547288;
     *(uint8_t *)(extension + 1) = globalData_0054728c;
-    File_Delete(localVar_80);
-    File_Delete(localVar_100);
-    intValue2 = QscGen_Compile(localVar_100,alloc);
+    File_Delete((const char *)(uintptr_t)(localVar_80));
+    File_Delete((const char *)(uintptr_t)(localVar_100));
+    intValue2 = QscGen_Compile((const char *)(uintptr_t)(localVar_100), (QscScript *)(uintptr_t)(alloc));
     if (intValue2 == 0) {
-      intValue2 = QvmAsm_Assemble(localVar_80,localVar_100);
+      intValue2 = QvmAsm_Assemble((const char *)(uintptr_t)(localVar_80), (const char *)(uintptr_t)(localVar_100));
       if (intValue2 == 0) {
-        File_Delete(localVar_100);
-        Script_Free(alloc);
-        return 0;
+        File_Delete((const char *)(uintptr_t)(localVar_100));
+        Script_Free((Script *)(uintptr_t)(alloc));
+        return;
       }
       Script_Error(string_An_error_occured_when_compiling_f_00547240,path);
-      return 0;
+      return;
     }
-    Script_Free(alloc);
+    Script_Free((Script *)(uintptr_t)(alloc));
     Script_Error(string_An_error_occured_when_compiling_f_00547240,path);
   }
-  return 0;
+  return;
+
 }

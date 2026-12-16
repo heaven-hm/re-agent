@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoCount
  * Module    : weapon
- * Signature : uint32_t Gun_DrawAmmoCount(int32_t group, int32_t hud)
+ * Signature : void Gun_DrawAmmoCount(Gun * g, Hud * arg2)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_DrawAmmoCount(int32_t group, int32_t hud)
+void Gun_DrawAmmoCount(Gun * g, Hud * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t hud = (int32_t)igi_guest_addr((const void *)(arg2));
   uint32_t * uintPtr1;
   int32_t mode;
   int32_t mode2;
@@ -40,16 +42,17 @@ uint32_t Gun_DrawAmmoCount(int32_t group, int32_t hud)
     (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)])
               (find,&group);
   }
-  find = AmmoList_Find(group,*uintPtr1);
+  find = AmmoList_Find((AmmoList *)(uintptr_t)(group), (int)(*uintPtr1));
   if (find != 0) {
     uintValue6 = *(uint32_t *)(find + 4);
   }
   Game_DataSymbolLoad(stackBytes_10,&globalData_00540464,uintValue6);
   find = hud;
-  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0)),stackBytes_10);
-  hud = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((find + 0x4e0)));
+  Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0))), (const char *)(uintptr_t)(stackBytes_10));
+  hud = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((find + 0x4e0))));
   *(float *)(uintptr_t)(int64_t)((*(int32_t *)(find + 0x4e0) + 4)) = ((float)mode * 0.984375 - 4.0) - (float)hud;
   *(float *)(uintptr_t)(int64_t)((*(int32_t *)(find + 0x4e0) + 8)) = (float)mode2 * 0.8958333 + 4.0;
-  Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((find + 0x4e0)));
-  return 0;
+  Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((find + 0x4e0))));
+  return;
+
 }

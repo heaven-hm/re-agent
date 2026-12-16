@@ -3,7 +3,7 @@
  *
  * Name      : Quat_SetAxisAngle
  * Module    : misc
- * Signature : uint32_t Quat_SetAxisAngle(float * quat, float * axis, double angle)
+ * Signature : void Quat_SetAxisAngle(Quat * q, const Vec3f * arg2, float arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t Quat_SetAxisAngle(float * quat, float * axis, double angle)
+void Quat_SetAxisAngle(Quat * q, const Vec3f * arg2, float arg3)
 {
+  float * quat = (float *)igi_ptr((uintptr_t)(q));
+  float * axis = (float *)igi_ptr((uintptr_t)(arg2));
+  double angle = (double)(arg3);
   float floatValue1;
   long double floatValue2;
 
@@ -28,5 +31,6 @@ uint32_t Quat_SetAxisAngle(float * quat, float * axis, double angle)
   quat[2] = (float)(floatValue2 * (long double)floatValue1);
   floatValue2 = (long double)fcos((long double)angle * (long double)0.5);
   quat[3] = (float)floatValue2;
-  return 0;
+  return;
+
 }

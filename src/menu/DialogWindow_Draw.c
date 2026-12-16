@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_Draw
  * Module    : menu
- * Signature : uint32_t DialogWindow_Draw(double dwordValue)
+ * Signature : void DialogWindow_Draw(DialogWindow * dw)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "menu.h"
 
-uint32_t DialogWindow_Draw(double dwordValue)
+void DialogWindow_Draw(DialogWindow * dw)
 {
+  double dwordValue = (double)igi_guest_addr((const void *)(dw));
   int32_t intValue1;
   uint16_t type;
   int32_t fade;
 
   intValue1 = (int32_t)dwordValue;
-  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dwordValue + 0x44)));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dwordValue + 0x44))));
   dwordValue = (float)fade * 0.125;
   if (1.0 <= dwordValue) {
     dwordValue = 1.0;
@@ -30,6 +31,7 @@ uint32_t DialogWindow_Draw(double dwordValue)
   type = MenuWindow_GetType();
   fade = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue1);
-  DialogWindow_DrawFrame(intValue1,dwordValue);
-  return 0;
+  DialogWindow_DrawFrame((DialogWindow *)(uintptr_t)(intValue1), (float)(dwordValue));
+  return;
+
 }

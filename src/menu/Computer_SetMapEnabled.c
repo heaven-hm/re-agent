@@ -3,7 +3,7 @@
  *
  * Name      : Computer_SetMapEnabled
  * Module    : menu
- * Signature : uint32_t Computer_SetMapEnabled(uint32_t enabled)
+ * Signature : void Computer_SetMapEnabled(int on)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t Computer_SetMapEnabled(uint32_t enabled)
+void Computer_SetMapEnabled(int on)
 {
+  uint32_t enabled = (uint32_t)(on);
   globalData_0053fd98 = enabled;
-  return 0;
+  return;
+
 }

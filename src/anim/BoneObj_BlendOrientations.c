@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_BlendOrientations
  * Module    : anim
- * Signature : int32_t BoneObj_BlendOrientations(float * out, int32_t time0, float * quat0, int32_t time1, float * quat1, uint32_t weight)
+ * Signature : int BoneObj_BlendOrientations(Quat * arg1, int t0, Quat * q0, int t1, Quat * q1, float w)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_BlendOrientations(float * out, int32_t time0, float * quat0, int32_t time1, float * quat1, uint32_t weight)
+int BoneObj_BlendOrientations(Quat * arg1, int t0, Quat * q0, int t1, Quat * q1, float w)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  int32_t time0 = (int32_t)(t0);
+  float * quat0 = (float *)igi_ptr((uintptr_t)(q0));
+  int32_t time1 = (int32_t)(t1);
+  float * quat1 = (float *)igi_ptr((uintptr_t)(q1));
+  uint32_t weight = (uint32_t)(w);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -38,14 +44,14 @@ int32_t BoneObj_BlendOrientations(float * out, int32_t time0, float * quat0, int
 
   if (time0 == -1) {
     if (time1 == -1) {
-      return -1;
+      return (int)(-1);
     }
     for (intValue18 = 5; intValue18 != 0; intValue18 = intValue18 + -1) {
       *out = *quat1;
       quat1 = quat1 + 1;
       out = out + 1;
     }
-    return time1;
+    return (int)(time1);
   }
   if (time1 == -1) {
     for (intValue18 = 5; intValue18 != 0; intValue18 = intValue18 + -1) {
@@ -53,12 +59,12 @@ int32_t BoneObj_BlendOrientations(float * out, int32_t time0, float * quat0, int
       quat0 = quat0 + 1;
       out = out + 1;
     }
-    return time0;
+    return (int)(time0);
   }
   if (time0 == 0) {
     if (time1 == 0) {
-      BoneObj_Slerp(out,quat0,quat1,weight);
-      return 0;
+      BoneObj_Slerp((Quat *)(uintptr_t)(out), (const Quat *)(uintptr_t)(quat0), (const Quat *)(uintptr_t)(quat1), (float)(weight));
+      return (int)(0);
     }
     floatValue1 = quat0[1];
     floatValue2 = quat0[2];
@@ -87,7 +93,7 @@ int32_t BoneObj_BlendOrientations(float * out, int32_t time0, float * quat0, int
     floatValue1 = (float)((int32_t)quat0[4] + 1 + (int32_t)quat1[4]);
     out[4] = floatValue1;
     if ((int32_t)floatValue1 < 0x3e9) {
-      return 1;
+      return (int)(1);
     }
     out[4] = 0.0;
     floatValue1 = 1.0 / SQRT(floatValue14 * floatValue14 + floatValue17 * floatValue17 + floatValue13 * floatValue13 + *out * *out);
@@ -95,11 +101,11 @@ int32_t BoneObj_BlendOrientations(float * out, int32_t time0, float * quat0, int
     out[1] = floatValue14 * floatValue1;
     out[2] = floatValue17 * floatValue1;
     out[3] = floatValue13 * floatValue1;
-    return 1;
+    return (int)(1);
   }
   if (time1 == 1) {
-    BoneObj_Slerp(out,quat0,quat1,weight);
-    return 1;
+    BoneObj_Slerp((Quat *)(uintptr_t)(out), (const Quat *)(uintptr_t)(quat0), (const Quat *)(uintptr_t)(quat1), (float)(weight));
+    return (int)(1);
   }
   floatValue1 = quat0[2];
   floatValue2 = quat0[1];
@@ -128,7 +134,7 @@ int32_t BoneObj_BlendOrientations(float * out, int32_t time0, float * quat0, int
   floatValue1 = (float)((int32_t)quat0[4] + 1 + (int32_t)quat1[4]);
   out[4] = floatValue1;
   if ((int32_t)floatValue1 < 0x3e9) {
-    return 1;
+    return (int)(1);
   }
   out[4] = 0.0;
   floatValue1 = 1.0 / SQRT(*out * *out + floatValue14 * floatValue14 + floatValue17 * floatValue17 + floatValue13 * floatValue13);
@@ -136,5 +142,6 @@ int32_t BoneObj_BlendOrientations(float * out, int32_t time0, float * quat0, int
   out[1] = floatValue14 * floatValue1;
   out[2] = floatValue17 * floatValue1;
   out[3] = floatValue13 * floatValue1;
-  return 1;
+  return (int)(1);
+
 }

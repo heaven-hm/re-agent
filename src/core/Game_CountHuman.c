@@ -3,7 +3,7 @@
  *
  * Name      : Game_CountHuman
  * Module    : core
- * Signature : uint32_t Game_CountHuman(void)
+ * Signature : int Game_CountHuman(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t Game_CountHuman(void)
+int Game_CountHuman(void)
 {
   *((int32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe4)))) = *((int32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe4)))) + 1;
-  return 0;
+  return (int)(0);
+
 }

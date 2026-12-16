@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Run
  * Module    : world
- * Signature : uint32_t Fence_Run(int32_t filePtr)
+ * Signature : void Fence_Run(Fence * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Fence_Run(int32_t filePtr)
+void Fence_Run(Fence * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   int32_t * ptrVal1;
   float floatValue2;
   char expr;
@@ -41,21 +42,21 @@ uint32_t Fence_Run(int32_t filePtr)
   double stackDouble_10;
   double stackDouble_8;
 
-  expr = VarString_HasExpr(filePtr + 0x120);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(filePtr + 0x120));
   if (expr == '\0') {
     *(uint8_t *)(filePtr + 0x11c) = 0;
   }
   else {
-    floatValue10 = (long double)VarString_EvalReal(filePtr + 0x120,filePtr);
+    floatValue10 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(filePtr + 0x120), (Task *)(uintptr_t)(filePtr));
     lStack_60 = (int64_t)ROUND(floatValue10);
     *(uint8_t *)(filePtr + 0x11c) = (uint8_t)lStack_60;
   }
   if (*(int32_t *)(filePtr + 0x170) == 0) {
     if (*(char *)(filePtr + 0x11c) != '\0') {
-      uintValue4 = AmbientArea_New(filePtr);
+      uintValue4 = AmbientArea_New((void *)(uintptr_t)(filePtr));
       *(uint32_t *)(filePtr + 0x170) = uintValue4;
-      Model_GetLocalPoint(afStack_54,filePtr,0);
-      Model_GetLocalPoint(&lStack_60,filePtr,1);
+      Model_GetLocalPoint((int *)(uintptr_t)(afStack_54), (ModelTask *)(uintptr_t)(filePtr), (int)(0));
+      Model_GetLocalPoint((int *)(uintptr_t)(&lStack_60), (ModelTask *)(uintptr_t)(filePtr), (int)(1));
       floatValue2 = ((float)lStack_60 + afStack_54[0]) * 0.5;
       stackUint_28 = 0;
       stackUint_24 = 0x3ffc0000;
@@ -77,8 +78,7 @@ uint32_t Fence_Run(int32_t filePtr)
       stackDouble_40 = stackDouble_40 + *(double *)(filePtr + 0x28);
       stackDouble_38 = stackDouble_38 + *(double *)(filePtr + 0x30);
       stackDouble_30 = (double)(((float)lStack_60 - afStack_54[0]) * 0.00012207031 + 1.5);
-      AmbientArea_Set(*(uint32_t *)(filePtr + 0x170),&stackDouble_48,(float *)(filePtr + 0x70),
-                      &stackDouble_30,string_elfence_loop_0053c518);
+      AmbientArea_Set((AmbientArea *)(uintptr_t)(*(uint32_t *)(filePtr + 0x170)), (const Vec3d *)(uintptr_t)(&stackDouble_48), (const Matrix *)(uintptr_t)((float *)(filePtr + 0x70)), (const Vec3d *)(uintptr_t)(&stackDouble_30), (const char *)(uintptr_t)(string_elfence_loop_0053c518));
       intValue6 = *(int32_t *)(filePtr + 0x170);
       changedEvent = Param_GetChangedEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue6 + 0x1c)] !=
@@ -89,7 +89,7 @@ uint32_t Fence_Run(int32_t filePtr)
     }
   }
   else if (*(char *)(filePtr + 0x11c) == '\0') {
-    Task_Delete(*(int32_t *)(filePtr + 0x170));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(filePtr + 0x170)));
     *(uint32_t *)(filePtr + 0x170) = 0;
   }
   uintPtr7 = *(uint32_t **)(filePtr + 8);
@@ -111,5 +111,6 @@ uint32_t Fence_Run(int32_t filePtr)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

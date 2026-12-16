@@ -3,7 +3,7 @@
  *
  * Name      : Gear_SetMatrix
  * Module    : gear
- * Signature : uint32_t Gear_SetMatrix(int32_t object, float * parent)
+ * Signature : void Gear_SetMatrix(PlanePart * o, Matrix * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "gear.h"
 
-uint32_t Gear_SetMatrix(int32_t object, float * parent)
+void Gear_SetMatrix(PlanePart * o, Matrix * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  float * parent = (float *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -43,7 +45,7 @@ uint32_t Gear_SetMatrix(int32_t object, float * parent)
      (*(char *)(*(int32_t *)(object + 0x130) + 0x82d) != '\0')) {
     localVar_54 = *(float *)(*(int32_t *)(object + 0x130) + 0x72c) * 0.7853982;
   }
-  Matrix_SetEuler(localVar_50,*(uint32_t *)(object + 0x13c),0,localVar_54);
+  Matrix_SetEuler((Matrix *)(uintptr_t)(localVar_50), (float)(*(uint32_t *)(object + 0x13c)), (float)(0), (float)(localVar_54));
   floatValue1 = localVar_50[3] * *(float *)(object + 0x10c) +
           localVar_38 * *(float *)(object + 0x110) + localVar_50[0] * *(float *)(object + 0x108);
   localVar_24 = localVar_40 * *(float *)(object + 0x10c) +
@@ -79,5 +81,6 @@ uint32_t Gear_SetMatrix(int32_t object, float * parent)
     floatPtr5 = floatPtr5 + 1;
     floatPtr6 = floatPtr6 + 1;
   }
-  return 0;
+  return;
+
 }

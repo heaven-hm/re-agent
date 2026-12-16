@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_AddTarget
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_AddTarget(int32_t overlap, int32_t human, double depth, int32_t radius, int32_t * scr, int32_t occluded, int32_t unk8, int32_t unk4)
+ * Signature : int BinocularOverlay_AddTarget(BinocularOverlay * ov, char * arg2, float arg3, float arg4, float * arg5, int arg6, int arg7, int arg8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,16 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_AddTarget(int32_t overlap, int32_t human, double depth, int32_t radius, int32_t * scr, int32_t occluded, int32_t unk8, int32_t unk4)
+int BinocularOverlay_AddTarget(BinocularOverlay * ov, char * arg2, float arg3, float arg4, float * arg5, int arg6, int arg7, int arg8)
 {
+  int32_t overlap = (int32_t)igi_guest_addr((const void *)(ov));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(arg2));
+  double depth = (double)(arg3);
+  int32_t radius = (int32_t)(arg4);
+  int32_t * scr = (int32_t *)igi_ptr((uintptr_t)(arg5));
+  int32_t occluded = (int32_t)(arg6);
+  int32_t unk8 = (int32_t)(arg7);
+  int32_t unk4 = (int32_t)(arg8);
   uint32_t uintValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -53,14 +61,14 @@ uint32_t BinocularOverlay_AddTarget(int32_t overlap, int32_t human, double depth
     uintValue1 = uintValue1 + 1;
     floatPtr5 = floatPtr5 + 0xb;
     if (9 < uintValue1) {
-      return 0;
+      return (int)(0);
     }
   }
   ptrVal4 = (int32_t *)(overlap + 0x2c44 + uintValue1 * 0x2c);
   intValue2 = Timer_GetMs();
   ptrVal4[8] = intValue2;
   if (ptrVal4 == (int32_t *)0x0) {
-    return 0;
+    return (int)(0);
   }
 label_00471ffd:
   *ptrVal4 = human;
@@ -74,5 +82,6 @@ label_00471ffd:
   ptrVal4[1] = unk4;
   ptrVal4[9] = *scr;
   ptrVal4[10] = scr[1];
-  return 1;
+  return (int)(1);
+
 }

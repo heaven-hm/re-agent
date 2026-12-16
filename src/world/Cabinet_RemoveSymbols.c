@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_RemoveSymbols
  * Module    : world
- * Signature : uint32_t Cabinet_RemoveSymbols(int32_t count)
+ * Signature : void Cabinet_RemoveSymbols(Cabinet * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,22 @@
  */
 #include "world.h"
 
-uint32_t Cabinet_RemoveSymbols(int32_t count)
+void Cabinet_RemoveSymbols(Cabinet * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(count + 0x129) != '\0') {
-    Task_GetName(stackBytes_c0,count);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(count));
     *(uint8_t *)(count + 0x129) = 0;
     Game_DataSymbolLoad(stackBytes_80,string_s_isInUse_0053c4f4,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLastInUse_0053c4e4,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isSearched_0053c6dc,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TerrainModules_Init
  * Module    : world
- * Signature : uint32_t TerrainModules_Init(void)
+ * Signature : void TerrainModules_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t TerrainModules_Init(void)
+void TerrainModules_Init(void)
 {
   WorldModules_Init();
   QCube_InitTables();
@@ -27,5 +27,6 @@ uint32_t TerrainModules_Init(void)
   WaterMesh_Open();
   HazeLayer_Open();
   TransparencyList_Init();
-  return 0;
+  return;
+
 }

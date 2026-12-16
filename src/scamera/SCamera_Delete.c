@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_Delete
  * Module    : scamera
- * Signature : uint32_t SCamera_Delete(int32_t count)
+ * Signature : void SCamera_Delete(SCamera * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,22 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_Delete(int32_t count)
+void SCamera_Delete(SCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   int32_t deactivateEvent;
 
-  AIDetection_Remove(count);
-  deactivateEvent = Task_GetId(count);
+  AIDetection_Remove((void *)(uintptr_t)(count));
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(count));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)])(count);
     }
   }
-  VarString_Free(count + 0x174);
-  Sector_RemoveObject(count);
+  VarString_Free((VarString *)(uintptr_t)(count + 0x174));
+  Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(count));
   DynCube_Remove(*(uint32_t *)(count + 0x68),count);
-  return 0;
+  return;
+
 }

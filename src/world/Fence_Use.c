@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Use
  * Module    : world
- * Signature : uint32_t Fence_Use(int32_t filePtr, int32_t quat)
+ * Signature : void Fence_Use(Fence * f, UseQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Fence_Use(int32_t filePtr, int32_t quat)
+void Fence_Use(Fence * f, UseQuery * q)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -42,8 +44,8 @@ uint32_t Fence_Use(int32_t filePtr, int32_t quat)
     stackDouble_10 = (double)*(float *)(filePtr + 0x74) * doubleValue1 +
                 (double)*(float *)(filePtr + 0x8c) * doubleValue2 +
                 (double)*(float *)(filePtr + 0x80) * doubleValue3;
-    Model_GetLocalPoint(afStack_30,filePtr,0);
-    Model_GetLocalPoint(afStack_24,filePtr,1);
+    Model_GetLocalPoint((int *)(uintptr_t)(afStack_30), (ModelTask *)(uintptr_t)(filePtr), (int)(0));
+    Model_GetLocalPoint((int *)(uintptr_t)(afStack_24), (ModelTask *)(uintptr_t)(filePtr), (int)(1));
     doubleValue1 = stackDouble_10;
     if (stackDouble_10 < 0.0) {
       doubleValue1 = -stackDouble_10;
@@ -69,5 +71,6 @@ uint32_t Fence_Use(int32_t filePtr, int32_t quat)
       }
     }
   }
-  return 0;
+  return;
+
 }

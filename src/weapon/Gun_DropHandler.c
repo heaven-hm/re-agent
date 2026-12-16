@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DropHandler
  * Module    : weapon
- * Signature : uint32_t Gun_DropHandler(int32_t group, uint32_t * out)
+ * Signature : void Gun_DropHandler(Gun * g, Task ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_DropHandler(int32_t group, uint32_t * out)
+void Gun_DropHandler(Gun * g, Task ** arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t taskList2;
   int32_t * ptrVal2;
   uint32_t dynamic;
@@ -29,8 +31,9 @@ uint32_t Gun_DropHandler(int32_t group, uint32_t * out)
     dynamic = GunPickup_New(dynamic);
     *out = dynamic;
     *(uint8_t *)(group + 0xfc) = 1;
-    return 0;
+    return;
   }
   *out = 0;
-  return 0;
+  return;
+
 }

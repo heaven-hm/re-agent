@@ -3,7 +3,7 @@
  *
  * Name      : Mixer_Init
  * Module    : misc
- * Signature : uint32_t Mixer_Init(void)
+ * Signature : void Mixer_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Mixer_Init(void)
+void Mixer_Init(void)
 {
   LPHMIXER phmx;
   uint8_t byteValue1;
@@ -54,7 +54,7 @@ uint32_t Mixer_Init(void)
   localVar_18c = 0;
   if ((int32_t)UVar2 < 1) {
     globalData_005ca150 = 0;
-    return 0;
+    return;
   }
   do {
     phmx = (LPHMIXER)(&globalData_00676e58 + intValue7 * 0xd9);
@@ -208,7 +208,7 @@ label_0049583b:
                               *entryOffset4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)localVar_168.paDetails + 4));
                             }
                           }
-                          Mem_Free(localVar_168.paDetails);
+                          Mem_Free((void *)(uintptr_t)(localVar_168.paDetails));
                           localVar_1a8 = localVar_1a8 + 1;
                           localVar_168.paDetails = (LPVOID)0x0;
                         }
@@ -216,7 +216,7 @@ label_0049583b:
                         localVar_19c = localVar_19c + 0x94;
                       } while (localVar_190 < localVar_180.cControls);
                     }
-                    Mem_Free(localVar_180.pamxctrl);
+                    Mem_Free((void *)(uintptr_t)(localVar_180.pamxctrl));
                     localVar_180.pamxctrl = (LPMIXERCONTROLA)0x0;
                   }
                 }
@@ -236,7 +236,8 @@ label_0049583b:
     intValue7 = intValue4;
     if ((int32_t)UVar2 <= (int32_t)localVar_18c) {
       globalData_005ca150 = intValue4;
-      return 0;
+      return;
     }
   } while( true );
+
 }

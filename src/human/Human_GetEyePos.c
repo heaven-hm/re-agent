@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetEyePos
  * Module    : human
- * Signature : uint32_t Human_GetEyePos(uint32_t * out, int32_t human)
+ * Signature : void Human_GetEyePos(double * arg1, Human * h)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "human.h"
 
-uint32_t Human_GetEyePos(uint32_t * out, int32_t human)
+void Human_GetEyePos(double * arg1, Human * h)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   char crouching;
 
   out[4] = 0xe147ae14;
   out[5] = 0x40a6147a;
-  crouching = Human_IsCrouching(human);
+  crouching = Human_IsCrouching((Human *)(uintptr_t)(human));
   if (crouching != '\0') {
     out[4] = 0x66666666;
     out[5] = 0x40966666;
@@ -31,5 +33,6 @@ uint32_t Human_GetEyePos(uint32_t * out, int32_t human)
   out[2] = *(uint32_t *)(human + 0x28);
   out[3] = *(uint32_t *)(human + 0x2c);
   *(double *)(out + 4) = *(double *)(human + 0x30) + *(double *)(out + 4);
-  return 0;
+  return;
+
 }

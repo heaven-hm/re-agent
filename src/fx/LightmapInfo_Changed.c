@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_Changed
  * Module    : fx
- * Signature : uint32_t LightmapInfo_Changed(int32_t info)
+ * Signature : void LightmapInfo_Changed(LightmapInfo * arg1)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t LightmapInfo_Changed(int32_t info)
+void LightmapInfo_Changed(LightmapInfo * arg1)
 {
+  int32_t info = (int32_t)igi_guest_addr((const void *)(arg1));
   uint32_t uintValue1;
   int32_t * ptrVal2;
   uint8_t byteValue3;
@@ -73,7 +74,7 @@ uint32_t LightmapInfo_Changed(int32_t info)
       do {
         intValue8 = *(int32_t *)igi_ptr((uintptr_t)(intValue10 + 0x18 + (intptr_t)ptrVal7));
         if (intValue8 != 0) {
-          Lightmaps_Free(intValue8);
+          Lightmaps_Free((Lightmaps *)(uintptr_t)(intValue8));
           *(uint32_t *)igi_ptr((uintptr_t)(intValue10 + 0x18 + (intptr_t)ptrVal7)) = 0;
         }
         ptrVal7 = *(int32_t **)(info + 0x88);
@@ -83,7 +84,7 @@ uint32_t LightmapInfo_Changed(int32_t info)
       intValue10 = stackInt_10;
     }
     if (*(int32_t *)(info + 200) != 0) {
-      VertexLights_Free(*(int32_t *)(info + 200));
+      VertexLights_Free((VertexLights *)(uintptr_t)(*(int32_t *)(info + 200)));
       *(uint32_t *)(info + 200) = 0;
     }
     stackInt_14 = *(int32_t *)(info + 0x88);
@@ -167,10 +168,10 @@ uint32_t LightmapInfo_Changed(int32_t info)
   *(uint32_t *)(info + 0xdc) = 0;
   if (*(int32_t *)(info + 0x88) != 0) {
     if ((*(char *)(info + 0x6f) != '\0') || (*(char *)(info + 0x70) != '\0')) {
-      uintValue6 = Hemicube_New(*(uint32_t *)(info + 0xa4));
+      uintValue6 = Hemicube_New((int)(*(uint32_t *)(info + 0xa4)));
       *(uint32_t *)(info + 0xbc) = uintValue6;
       if (*(int32_t *)(info + 200) != 0) {
-        VertexLights_Free(*(int32_t *)(info + 200));
+        VertexLights_Free((VertexLights *)(uintptr_t)(*(int32_t *)(info + 200)));
         *(uint32_t *)(info + 200) = 0;
       }
       ptrVal7 = (int32_t *)Qvm_GetArgLine(info);
@@ -190,12 +191,13 @@ uint32_t LightmapInfo_Changed(int32_t info)
           } while (intValue10 < *ptrVal7);
         }
       }
-      Hemicube_Free(*(uint32_t *)(info + 0xbc));
+      Hemicube_Free((Hemicube *)(uintptr_t)(*(uint32_t *)(info + 0xbc)));
       *(uint32_t *)(info + 0xbc) = 0;
     }
     if (*(char *)(info + 0x71) != '\0') {
       Task_Nothing(info,*(uint32_t *)(info + 0xb4));
     }
   }
-  return 0;
+  return;
+
 }

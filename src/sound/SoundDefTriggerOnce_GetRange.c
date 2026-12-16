@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_GetRange
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_GetRange(int32_t text, float * out)
+ * Signature : void SoundDefTriggerOnce_GetRange(SoundDefTriggerOnce * s, float * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_GetRange(int32_t text, float * out)
+void SoundDefTriggerOnce_GetRange(SoundDefTriggerOnce * s, float * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  float * out = (float *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   int16_t type;
   long double floatValue3;
@@ -25,7 +27,7 @@ uint32_t SoundDefTriggerOnce_GetRange(int32_t text, float * out)
   if (intValue1 != 0) {
     type = SoundDefGroup_GetType();
     if (*(int16_t *)(intValue1 + 0x1c) == type) {
-      floatValue3 = (long double)Vec3d_Length(text + 0xa0);
+      floatValue3 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(text + 0xa0));
       floatValue3 = floatValue3 + (long double)*(float *)(text + 0xcc);
       goto label_004e9e05;
     }
@@ -34,7 +36,8 @@ uint32_t SoundDefTriggerOnce_GetRange(int32_t text, float * out)
 label_004e9e05:
   if ((long double)*out < floatValue3) {
     *out = (float)floatValue3;
-    return 0;
+    return;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetVoiceCount
  * Module    : sound
- * Signature : uint32_t Sound_GetVoiceCount(void)
+ * Signature : int Sound_GetVoiceCount(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "sound.h"
 
-uint32_t Sound_GetVoiceCount(void)
+int Sound_GetVoiceCount(void)
 {
-  return globalData_005ca134;
+  return (int)(globalData_005ca134);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : File_GetExpandedPath
  * Module    : core
- * Signature : uint32_t * File_GetExpandedPath(void)
+ * Signature : char * File_GetExpandedPath(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t * File_GetExpandedPath(void)
+char * File_GetExpandedPath(void)
 {
-  return &globalData_00943a18;
+  return (char *)(&globalData_00943a18);
+
 }

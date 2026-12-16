@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_Select
  * Module    : render
- * Signature : uint32_t RenderMode_Select(int32_t mode)
+ * Signature : void RenderMode_Select(int arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t RenderMode_Select(int32_t mode)
+void RenderMode_Select(int arg1)
 {
+  int32_t mode = (int32_t)(arg1);
   int32_t intValue1;
   uint32_t * entryOffset;
   uint32_t * uintPtr3;
@@ -31,5 +32,6 @@ uint32_t RenderMode_Select(int32_t mode)
       uintPtr3 = uintPtr3 + 1;
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteValue
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteValue(uint32_t text, uint32_t name, uint32_t type, uint32_t * value, uint32_t size)
+ * Signature : void GraphStream_WriteValue(GraphStream * s, const char * arg2, int arg3, const void * arg4, int arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,53 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteValue(uint32_t text, uint32_t name, uint32_t type, uint32_t * value, uint32_t size)
+void GraphStream_WriteValue(GraphStream * s, const char * arg2, int arg3, const void * arg4, int arg5)
 {
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t type = (uint32_t)(arg3);
+  uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(arg4));
+  uint32_t size = (uint32_t)(arg5);
   uint32_t uintValue1;
   uint16_t extraOutVar;
 
   uintValue1 = GraphStream_Hash(name);
-  GraphStream_WriteUInt(text,uintValue1);
-  GraphStream_WriteUByte(text,type);
+  GraphStream_WriteUInt((GraphStream *)(uintptr_t)(text), (uint32_t)(uintValue1));
+  GraphStream_WriteUByte((GraphStream *)(uintptr_t)(text), (uint8_t)(type));
   switch(igi_float_bits(type)) {
   case 0u:
-    GraphStream_WriteUByte(text,*(uint8_t *)value);
-    return 0;
+    GraphStream_WriteUByte((GraphStream *)(uintptr_t)(text), (uint8_t)(*(uint8_t *)value));
+    return;
   case 1065353216u:
     GraphStream_WriteByte(text,*(uint8_t *)value);
-    return 0;
+    return;
   case 1073741824u:
-    GraphStream_WriteUShort(text,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)value) & 0xFFFFULL))));
-    return 0;
+    GraphStream_WriteUShort((GraphStream *)(uintptr_t)(text), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)value) & 0xFFFFULL)))));
+    return;
   case 1077936128u:
-    GraphStream_WriteShort(text,*(uint16_t *)value);
-    return 0;
+    GraphStream_WriteShort((GraphStream *)(uintptr_t)(text), (int16_t)(*(uint16_t *)value));
+    return;
   case 1082130432u:
-    GraphStream_WriteUInt(text,*value);
-    return 0;
+    GraphStream_WriteUInt((GraphStream *)(uintptr_t)(text), (uint32_t)(*value));
+    return;
   case 1084227584u:
-    GraphStream_WriteInt(text,*value);
-    return 0;
+    GraphStream_WriteInt((GraphStream *)(uintptr_t)(text), (int)(*value));
+    return;
   case 1086324736u:
-    GraphStream_WriteFloat(text,*value);
-    return 0;
+    GraphStream_WriteFloat((GraphStream *)(uintptr_t)(text), (float)(*value));
+    return;
   case 1088421888u:
     GraphStream_WriteDouble(text,*value,value[1]);
-    return 0;
+    return;
   case 1090519040u:
-    GraphStream_WriteVec3d(text,value);
-    return 0;
+    GraphStream_WriteVec3d((GraphStream *)(uintptr_t)(text), (const Vec3d *)(uintptr_t)(value));
+    return;
   case 1091567616u:
-    GraphStream_WriteString(text,value);
-    return 0;
+    GraphStream_WriteString((GraphStream *)(uintptr_t)(text), (const char *)(uintptr_t)(value));
+    return;
   case 1092616192u:
-    GraphStream_WriteBlob(text,value,size);
+    GraphStream_WriteBlob((GraphStream *)(uintptr_t)(text), (const void *)(uintptr_t)(value), (int)(size));
   }
-  return 0;
+  return;
+
 }

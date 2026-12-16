@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Init
  * Module    : menu
- * Signature : uint32_t InputBox_Init(void)
+ * Signature : void InputBox_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_Init(void)
+void InputBox_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -44,15 +44,15 @@ uint32_t InputBox_Init(void)
   TaskType_SetHandler(globalData_0053b640,type);
   type = Param_GetChangedEvent(InputBox_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b640) & 0xFFFFULL))),type);
-  type = MenuWindow_GetLoadEvent(InputBox_Layout);
+  type = MenuWindow_GetLoadEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053b640) & 0xFFFFULL))),type);
-  type = MenuWindow_GetSaveEvent(InputBox_Save);
+  type = MenuWindow_GetSaveEvent();
   TaskType_SetHandler2(globalData_0053b640,type);
   type = Level_GetActivateEvent(InputBox_Activate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b640) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(InputBox_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053b640) & 0xFFFFULL))),type);
-  globalData_0057bbc4 = ParamTable_New(6);
+  globalData_0057bbc4 = ParamTable_New((int)(6));
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_0057bbc4,localVar_1a8,localVar_180,type);
   type = Param_Int32(7,0);
@@ -65,5 +65,6 @@ uint32_t InputBox_Init(void)
   ParamTable_Add(globalData_0057bbc4,localVar_1a8,localVar_64,type);
   type = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057bbc4,localVar_1a8,localVar_1,type);
-  return 0;
+  return;
+
 }

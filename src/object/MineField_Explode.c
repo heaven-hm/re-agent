@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Explode
  * Module    : object
- * Signature : uint32_t MineField_Explode(int32_t matrix)
+ * Signature : void MineField_Explode(MineField * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,21 @@
  */
 #include "object.h"
 
-uint32_t MineField_Explode(int32_t matrix)
+void MineField_Explode(MineField * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   int32_t byId;
   uint32_t stackUint_60;
   uint8_t localVar_58 [80];
   uint32_t localVar_8;
 
-  byId = Task_FindById(*(uint32_t *)(matrix + 0xc0));
+  byId = Task_FindById((int)(*(uint32_t *)(matrix + 0xc0)));
   if ((byId != 0) &&
      (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4) != (CodePointer *)0x0)) {
     localVar_8 = 0;
     (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4))(byId,localVar_58);
     if (*(char *)(matrix + 200) != '\0') {
-      Game_DropToGround(byId,localVar_58);
+      Game_DropToGround((void *)(uintptr_t)(byId), (Vec3d *)(uintptr_t)(localVar_58));
     }
     stackUint_60 = (uint32_t)(int64_t)ROUND(*(float *)(matrix + 0x94) * 30.0);
     Explosion_Spawn(localVar_58,1,stackUint_60,*(uint32_t *)(matrix + 0x90),
@@ -36,5 +37,6 @@ uint32_t MineField_Explode(int32_t matrix)
                  *(uint32_t *)(matrix + 0x98),*(uint32_t *)(matrix + 0x9c),0,
                  string_1009_01_1_0053bc88,matrix + 0xa0,0xffffffff,0,0x47c80000,0);
   }
-  return 0;
+  return;
+
 }

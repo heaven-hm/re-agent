@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Place
  * Module    : fx
- * Signature : uint32_t BulletHole_Place(double * position, float * matrix, int32_t behavior, float * handle, int32_t hit, double state, double texture, double size)
+ * Signature : void BulletHole_Place(const Vec3d * pos, const Matrix * m, BulletHole * bh, Hole * h, HoleHit * arg5, int arg6, void * arg7, float arg8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,16 @@
  */
 #include "fx.h"
 
-uint32_t BulletHole_Place(double * position, float * matrix, int32_t behavior, float * handle, int32_t hit, double state, double texture, double size)
+void BulletHole_Place(const Vec3d * pos, const Matrix * m, BulletHole * bh, Hole * h, HoleHit * arg5, int arg6, void * arg7, float arg8)
 {
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  int32_t behavior = (int32_t)igi_guest_addr((const void *)(bh));
+  float * handle = (float *)igi_ptr((uintptr_t)(h));
+  int32_t hit = (int32_t)igi_guest_addr((const void *)(arg5));
+  double state = (double)(arg6);
+  double texture = (double)igi_guest_addr((const void *)(arg7));
+  double size = (double)(arg8);
   float * floatPtr1;
   float * floatPtr2;
   float * floatPtr3;
@@ -101,7 +109,7 @@ uint32_t BulletHole_Place(double * position, float * matrix, int32_t behavior, f
   handle[7] = size;
   handle[10] = size;
   handle[0xc] = size;
-  Matrix_SetDirection(&localVar_d0,(float *)(hit + 0x2c));
+  Matrix_SetDirection((Matrix *)(uintptr_t)(&localVar_d0), (const Vec3f *)(uintptr_t)((float *)(hit + 0x2c)));
   floatValue5 = *floatPtr1;
   floatValue6 = handle[7];
   floatValue7 = *floatPtr1;
@@ -241,5 +249,6 @@ uint32_t BulletHole_Place(double * position, float * matrix, int32_t behavior, f
   if (((charValue13 != '\0' || charValue14 != '\0') || charValue15 != '\0') || charValue16 != '\0') {
     handle[0x12] = -NAN;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopSymbol
  * Module    : qtask
- * Signature : uint32_t Qvm_PopSymbol(char * virtualMachine, uint32_t out)
+ * Signature : int Qvm_PopSymbol(Qvm * vm, ScriptSymbol ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_PopSymbol(char * virtualMachine, uint32_t out)
+int Qvm_PopSymbol(Qvm * vm, ScriptSymbol ** arg2)
 {
+  char * virtualMachine = (char *)igi_ptr((uintptr_t)(vm));
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg2));
   char charValue1;
   uint32_t uintValue2;
   int32_t symbol;
@@ -29,14 +31,14 @@ uint32_t Qvm_PopSymbol(char * virtualMachine, uint32_t out)
   charPtr7 = virtualMachine;
   symbol = *(int32_t *)(*(int32_t *)(virtualMachine + 0x28) + *(int32_t *)(virtualMachine + 0x1c) * 4);
   if (symbol == 6) {
-    uintValue2 = Qvm_Pop(virtualMachine,out,0,0);
-    return uintValue2;
+    uintValue2 = Qvm_Pop((Qvm *)(uintptr_t)(virtualMachine), (int *)(uintptr_t)(out), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
+    return (int)(uintValue2);
   }
   if (symbol == 4) {
-    Qvm_PopString(virtualMachine,&virtualMachine,localVar_4,4);
-    symbol = Script_FindSymbol(virtualMachine,out);
+    Qvm_PopString((Qvm *)(uintptr_t)(virtualMachine), (char **)(uintptr_t)(&virtualMachine), (int *)(uintptr_t)(localVar_4), (int)(4));
+    symbol = Script_FindSymbol((const char *)(uintptr_t)(virtualMachine), (ScriptSymbol **)(uintptr_t)(out));
     if (symbol != 0) {
-      return 1;
+      return (int)(1);
     }
     uintValue2 = *(uint32_t *)(charPtr7 + 0x14);
     charPtr7[0x20] = '\a';
@@ -44,7 +46,7 @@ uint32_t Qvm_PopSymbol(char * virtualMachine, uint32_t out)
     charPtr7[0x22] = '\0';
     charPtr7[0x23] = '\0';
     *(uint32_t *)(charPtr7 + 0x10) = uintValue2;
-    Qvm_PushString(charPtr7,virtualMachine,4);
+    Qvm_PushString((Qvm *)(uintptr_t)(charPtr7), (const char *)(uintptr_t)(virtualMachine), (int)(4));
     uintValue4 = 0xffffffff;
     do {
       charPtr6 = virtualMachine;
@@ -68,5 +70,6 @@ uint32_t Qvm_PopSymbol(char * virtualMachine, uint32_t out)
       charPtr7 = charPtr7 + 1;
     }
   }
-  return 0;
+  return (int)(0);
+
 }

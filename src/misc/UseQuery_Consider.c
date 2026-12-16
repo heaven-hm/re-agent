@@ -45,7 +45,7 @@ uint32_t UseQuery_Consider(int32_t quat, uint32_t item, double * position)
   localVar_20 = position[2] - *(double *)(quat + 0x18);
   stackDoublePtr_40 = &localVar_30;
   stackUint_44 = 0x416b05;
-  floatValue9 = (long double)Vec3d_Length();
+  floatValue9 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)((const Vec3d *)0));
   floatValue10 = (long double)*(double *)(quat + 0x78);
   uintValue3 = ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(floatValue9 < floatValue10) << 8 | (uint16_t)(igi_nan_cmp(floatValue9) || igi_nan_cmp(floatValue10)) << 10 |
                    (uint16_t)(floatValue9 == floatValue10) << 0xe) & 0xFFFFULL)));

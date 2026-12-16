@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RunScript
  * Module    : human
- * Signature : uint8_t HumanAI_RunScript(int32_t aiState, int32_t type, uint32_t index)
+ * Signature : char HumanAI_RunScript(HumanAI * ai, int arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint8_t HumanAI_RunScript(int32_t aiState, int32_t type, uint32_t index)
+char HumanAI_RunScript(HumanAI * ai, int arg2, int arg3)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t type = (int32_t)(arg2);
+  uint32_t index = (uint32_t)(arg3);
   int32_t * ptrVal1;
   int32_t intValue2;
   uint8_t uintValue3;
@@ -34,11 +37,11 @@ uint8_t HumanAI_RunScript(int32_t aiState, int32_t type, uint32_t index)
   globalData_005bda58 = aiState;
   uintValue3 = 0;
   localVar_8 = 0;
-  Script_Run(*(uint32_t *)(aiState + 0x3c70));
-  intValue2 = List_Count(&localVar_c);
+  Script_Run((Script *)(uintptr_t)(*(uint32_t *)(aiState + 0x3c70)));
+  intValue2 = List_Count((List *)(uintptr_t)(&localVar_c));
   if (1 < intValue2) {
-    HumanAI_StartActions(globalData_005bda58,&localVar_c);
-    return 1;
+    HumanAI_StartActions((HumanAI *)(uintptr_t)(globalData_005bda58), (List *)(uintptr_t)(&localVar_c));
+    return (char)(1);
   }
   if (intValue2 == 1) {
     if ((int32_t *)*localVar_c != (int32_t *)0x0) {
@@ -47,12 +50,13 @@ uint8_t HumanAI_RunScript(int32_t aiState, int32_t type, uint32_t index)
       ptrVal5 = localVar_c;
       do {
         ptrVal4 = ptrVal1;
-        List_Remove(ptrVal5);
-        HumanAI_StartAction(globalData_005bda58,ptrVal5);
+        List_Remove((Node *)(uintptr_t)(ptrVal5));
+        HumanAI_StartAction((HumanAI *)(uintptr_t)(globalData_005bda58), (AIAction *)(uintptr_t)(ptrVal5));
         ptrVal1 = (int32_t *)*ptrVal4;
         ptrVal5 = ptrVal4;
       } while (ptrVal1 != (int32_t *)0x0);
     }
   }
-  return uintValue3;
+  return (char)(uintValue3);
+
 }

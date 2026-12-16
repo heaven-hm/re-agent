@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeObj_ClearRenderData
  * Module    : object
- * Signature : uint32_t DynCubeObj_ClearRenderData(uint32_t object)
+ * Signature : void DynCubeObj_ClearRenderData(DynCubeObj * obj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCubeObj_ClearRenderData(uint32_t object)
+void DynCubeObj_ClearRenderData(DynCubeObj * obj)
 {
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
   QObj_SetRenderData(object,0);
-  return 0;
+  return;
+
 }

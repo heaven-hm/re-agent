@@ -3,7 +3,7 @@
  *
  * Name      : BitStream_WriteBits
  * Module    : misc
- * Signature : uint32_t BitStream_WriteBits(int32_t * baseValue, uint32_t value, int32_t count)
+ * Signature : void BitStream_WriteBits(BitStream * bs, uint32_t arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t BitStream_WriteBits(int32_t * baseValue, uint32_t value, int32_t count)
+void BitStream_WriteBits(BitStream * bs, uint32_t arg2, int arg3)
 {
+  int32_t * baseValue = (int32_t *)igi_ptr((uintptr_t)(bs));
+  uint32_t value = (uint32_t)(arg2);
+  int32_t count = (int32_t)(arg3);
   int32_t intValue1;
   uint32_t uintValue2;
 
@@ -33,5 +36,6 @@ uint32_t BitStream_WriteBits(int32_t * baseValue, uint32_t value, int32_t count)
       baseValue[1] = 0x80;
     }
   }
-  return 0;
+  return;
+
 }

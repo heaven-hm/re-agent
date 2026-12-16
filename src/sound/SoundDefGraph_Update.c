@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Update
  * Module    : sound
- * Signature : uint32_t SoundDefGraph_Update(int32_t text)
+ * Signature : void SoundDefGraph_Update(SoundDefGraph * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefGraph_Update(int32_t text)
+void SoundDefGraph_Update(SoundDefGraph * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   double * doublePtr1;
   float floatValue2;
   float floatValue3;
@@ -51,7 +52,7 @@ uint32_t SoundDefGraph_Update(int32_t text)
     (*(CodePointer *)(&globalData_00a96ae0)[(infoEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue7 + 0x1c)])
               (intValue7,&localVar_2c);
   }
-  SoundParams_Init(text + 0x30);
+  SoundParams_Init((SoundParams *)(uintptr_t)(text + 0x30));
   doublePtr1 = (double *)(text + 0x88);
   uintPtr12 = (uint32_t *)(text + 0xa0);
   doublePtr9 = doublePtr1;
@@ -90,12 +91,11 @@ uint32_t SoundDefGraph_Update(int32_t text)
         *(uint32_t *)(text + 0x30) = 0;
       }
       else {
-        SoundGraph_Eval(text + 0x30,text + 0xe8,floatValue2);
+        SoundGraph_Eval((float *)(uintptr_t)(text + 0x30), (const float *)(uintptr_t)(text + 0xe8), (float)(floatValue2));
       }
     }
     if (*(int32_t *)(text + 0xdc) != -1) {
-      SoundGraph_Eval(text + 0x34,text + 0x114,
-                      *(uint32_t *)(localVar_24 + 4 + *(int32_t *)(text + 0xdc) * 4));
+      SoundGraph_Eval((float *)(uintptr_t)(text + 0x34), (const float *)(uintptr_t)(text + 0x114), (float)(*(uint32_t *)(localVar_24 + 4 + *(int32_t *)(text + 0xdc) * 4)));
     }
     if (*(int32_t *)(text + 0xe0) != -1) {
       *(float *)(text + 0x34) =
@@ -146,7 +146,7 @@ label_004eb095:
           bytePtr11 = bytePtr11 + 1;
           bytePtr14 = bytePtr14 + 1;
         }
-        hBucket = Sound_HashBucket((uint8_t *)(text + 0x160));
+        hBucket = Sound_HashBucket((char *)(uintptr_t)((uint8_t *)(text + 0x160)));
         *(uint32_t *)(text + 0x180) = hBucket;
         hBucket = Sound_HashName(text + 0x160);
         *(uint32_t *)(text + 0x184) = hBucket;
@@ -192,5 +192,6 @@ label_004eb095:
   *(double *)(text + 0x48) = (double)*(float *)(text + 0xcc);
   floatValue17 = (long double)SoundParams_ClampVolume(text + 0x30);
   *(float *)(text + 0xd0) = (float)floatValue17;
-  return 0;
+  return;
+
 }

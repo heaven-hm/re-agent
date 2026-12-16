@@ -3,7 +3,7 @@
  *
  * Name      : AnimScaleTask_Open
  * Module    : anim
- * Signature : uint32_t AnimScaleTask_Open(void)
+ * Signature : void AnimScaleTask_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.923, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-uint32_t AnimScaleTask_Open(void)
+void AnimScaleTask_Open(void)
 {
   Unresolved_004A54A0();
   AnimTask_GetType();
   globalData_0054f68c = TaskType_New();
   TaskType_SetHandler();
   TaskType_SetHandler2();
-  globalData_00a84394 = ParamTable_New();
+  globalData_00a84394 = ParamTable_New((int)((int)0));
   Param_ObjectPos();
   ParamTable_Add();
   Param_Real32x9();
@@ -35,5 +35,6 @@ uint32_t AnimScaleTask_Open(void)
   ParamTable_Add();
   AnimData_GetType();
   ParamTable_Add();
-  return 0;
+  return;
+
 }

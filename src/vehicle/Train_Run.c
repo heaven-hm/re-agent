@@ -3,7 +3,7 @@
  *
  * Name      : Train_Run
  * Module    : vehicle
- * Signature : uint32_t Train_Run(double task)
+ * Signature : void Train_Run(Train * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_Run(double task)
+void Train_Run(Train * t)
 {
+  double task = (double)igi_guest_addr((const void *)(t));
   int32_t * ptrVal1;
   int32_t intValue2;
   float floatValue3;
@@ -32,17 +33,17 @@ uint32_t Train_Run(double task)
   intValue2 = (int32_t)task;
   frames = Flow_GetFrames();
   if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x888)) == frames) {
-    return 0;
+    return;
   }
   frames2 = Flow_GetFrames();
   *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x888)) = frames2;
-  expr = VarString_HasExpr((int32_t)task + 0x890);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)((int32_t)task + 0x890));
   if (expr != '\0') {
-    floatValue10 = (long double)VarString_EvalReal((int32_t)task + 0x890,task);
+    floatValue10 = (long double)VarString_EvalReal((VarString *)(uintptr_t)((int32_t)task + 0x890), (Task *)(uintptr_t)(task));
     stackInt_8 = (int32_t)(int64_t)ROUND(floatValue10);
     if (stackInt_8 == 0) {
       if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x88c)) != 0) {
-        Task_Delete(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x88c)));
+        Task_Delete((Task *)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x88c))));
         *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x88c)) = 0;
       }
       goto label_0042b79f;
@@ -122,5 +123,6 @@ label_0042b79f:
       uintPtr9 = *(uint32_t **)(&globalData_00afa6dc + intValue2);
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Model_SetDir
  * Module    : model
- * Signature : uint32_t Model_SetDir(char * direction)
+ * Signature : void Model_SetDir(const char * dir)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "model.h"
 
-uint32_t Model_SetDir(char * direction)
+void Model_SetDir(const char * dir)
 {
+  char * direction = (char *)igi_ptr((uintptr_t)(dir));
   char charValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -45,5 +46,6 @@ uint32_t Model_SetDir(char * direction)
     charPtr4 = charPtr4 + 1;
     charPtr5 = charPtr5 + 1;
   }
-  return 0;
+  return;
+
 }

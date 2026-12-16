@@ -3,7 +3,7 @@
  *
  * Name      : Game_UpdateCheats
  * Module    : core
- * Signature : uint32_t Game_UpdateCheats(void)
+ * Signature : void Game_UpdateCheats(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Game_UpdateCheats(void)
+void Game_UpdateCheats(void)
 {
   uint16_t uintValue1;
   CodePointer * charPtr2;
@@ -41,14 +41,14 @@ uint32_t Game_UpdateCheats(void)
     Debug_printf(string_Time_spent_redrawing_2f_00539804,
                  (double)(((float)localVar_8 / (float)localVar_10) * 100.0));
   }
-  count = Game_CheatKeyDown();
+  count = Game_CheatKeyDown((int)((int)0));
   if ((count != 0) && (count = Game_GetPlayer(), count != 0)) {
     intValue7 = 0;
     count = WeaponType_GetCount();
     if (0 < count) {
       uintValue8 = ((uint64_t)(((uint64_t)(unaffEDI) << 32) | ((uint64_t)(unaffESI) & 0xFFFFFFFFULL)));
       do {
-        ptrVal5 = (int32_t *)WeaponType_Get(intValue7,uintValue8);
+        ptrVal5 = (int32_t *)WeaponType_Get((int)((int)(intValue7)));
         localVar_8 = *ptrVal5;
         localVar_4 = (ptrVal5[0x192] < 1) - 1 & ptrVal5[0x192];
         count = Game_GetPlayer(0);
@@ -63,17 +63,18 @@ uint32_t Game_UpdateCheats(void)
         count = WeaponType_GetCount();
       } while (intValue7 < count);
     }
-    type = Script_EvalConst(string_AMMO_ID_M203_00538e0c,10);
+    type = Script_EvalConst((const char *)(uintptr_t)((const char *)(string_AMMO_ID_M203_00538e0c)));
     count = Game_GetPlayer(0,type);
-    AmmoList_Add(count + 0x340);
+    AmmoList_Add((AmmoList *)(uintptr_t)((AmmoList *)(count + 0x340)), (int)((int)0), (int)((int)0));
   }
-  count = Game_CheatKeyPressed();
+  count = Game_CheatKeyPressed((int)((int)0));
   if (count != 0) {
-    Flow_SetRequest();
+    Flow_SetRequest((int)((int)0));
   }
-  count = Game_CheatKeyPressed();
+  count = Game_CheatKeyPressed((int)((int)0));
   if (count != 0) {
     *(uint8_t *)(globalData_0057babc + 0xe1) = *(uint8_t *)(globalData_0057babc + 0xe1) ^ 1;
   }
-  return 0;
+  return;
+
 }

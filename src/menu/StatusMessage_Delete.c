@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Delete
  * Module    : menu
- * Signature : uint32_t StatusMessage_Delete(int32_t matrix)
+ * Signature : void StatusMessage_Delete(StatusMessage * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessage_Delete(int32_t matrix)
+void StatusMessage_Delete(StatusMessage * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId(matrix);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(matrix));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(matrix + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(matrix + 0x1c)])(matrix);
     }
   }
-  VarString_Free(matrix + 0x60);
+  VarString_Free((VarString *)(uintptr_t)(matrix + 0x60));
   if (*(int32_t *)(matrix + 0xb0) != 0) {
-    Mem_Free(*(int32_t *)(matrix + 0xb0));
+    Mem_Free((void *)(uintptr_t)(*(int32_t *)(matrix + 0xb0)));
     *(uint32_t *)(matrix + 0xb0) = 0;
   }
-  return 0;
+  return;
+
 }

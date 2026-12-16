@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessages_Load
  * Module    : menu
- * Signature : uint32_t StatusMessages_Load(void)
+ * Signature : void StatusMessages_Load(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessages_Load(void)
+void StatusMessages_Load(void)
 {
   globalData_005c8a40 = Resource_Load(string_LANGUAGE_messages_res_00540b44,0);
-  return 0;
+  return;
+
 }

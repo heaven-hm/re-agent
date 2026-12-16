@@ -34,7 +34,7 @@ uint32_t QCube_AddCallback(uint32_t param1)
     ptrVal2 = ptrVal2 + 2;
     intValue3 = intValue3 + 1;
   } while ((int32_t)ptrVal2 < 0xa4eefc);
-  Error_Show(string_No_more_QCube_callbacks_availabl_005484dc);
+  Error_Show((const char *)(uintptr_t)(string_No_more_QCube_callbacks_availabl_005484dc));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

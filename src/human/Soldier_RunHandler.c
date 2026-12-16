@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_RunHandler
  * Module    : human
- * Signature : uint32_t Soldier_RunHandler(int32_t human)
+ * Signature : void Soldier_RunHandler(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Soldier_RunHandler(int32_t human)
+void Soldier_RunHandler(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t type;
 
   switch(igi_float_bits(*(uint32_t *)(*(int32_t *)(human + 0x800) + 0x3d38))) {
@@ -39,5 +40,6 @@ uint32_t Soldier_RunHandler(int32_t human)
   }
   type = Human_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(human);
-  return 0;
+  return;
+
 }

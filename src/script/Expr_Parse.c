@@ -20,10 +20,10 @@ uint32_t Expr_Parse(int32_t lex, uint32_t out)
   int32_t intValue1;
   uint32_t uintValue2;
 
-  intValue1 = Lexer_Next(lex,lex + 8);
+  intValue1 = Lexer_Next((Lexer *)(uintptr_t)(lex), (Token *)(uintptr_t)(lex + 8));
   if (intValue1 == 0) {
     return 0;
   }
-  uintValue2 = Expr_ParseTokens(lex,out,0,0);
+  uintValue2 = Expr_ParseTokens((ScriptLexer *)(uintptr_t)(lex), (Expr **)(uintptr_t)(out), (int)(0), (int)(0));
   return uintValue2;
 }

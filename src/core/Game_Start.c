@@ -3,7 +3,7 @@
  *
  * Name      : Game_Start
  * Module    : core
- * Signature : uint32_t Game_Start(void)
+ * Signature : char Game_Start(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,20 @@
  */
 #include "core.h"
 
-uint32_t Game_Start(void)
+char Game_Start(void)
 {
   int32_t playIntro;
 
-  AppContext_SetName(&globalPointer_00536144);
-  AppContext_SetQvmOnly(1);
+  AppContext_SetName((const char *)(uintptr_t)(&globalPointer_00536144));
+  AppContext_SetQvmOnly((int)(1));
   Modules_Open();
-  Flow_New(0);
+  Flow_New((Task *)(uintptr_t)(0));
   playIntro = AppContext_GetPlayIntro();
   if (playIntro == 0) {
-    Flow_SetRequest(4);
-    return 1;
+    Flow_SetRequest((int)(4));
+    return (char)(1);
   }
-  Flow_SetRequest(2);
-  return 1;
+  Flow_SetRequest((int)(2));
+  return (char)(1);
+
 }

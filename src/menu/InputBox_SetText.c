@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_SetText
  * Module    : menu
- * Signature : uint32_t InputBox_SetText(char * text)
+ * Signature : void InputBox_SetText(const char * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_SetText(char * text)
+void InputBox_SetText(const char * s)
 {
+  char * text = (char *)igi_ptr((uintptr_t)(s));
   char charValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -45,5 +46,6 @@ uint32_t InputBox_SetText(char * text)
     charPtr4 = charPtr4 + 1;
     charPtr5 = charPtr5 + 1;
   }
-  return 0;
+  return;
+
 }

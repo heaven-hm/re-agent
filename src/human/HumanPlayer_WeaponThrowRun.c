@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponThrowRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponThrowRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WeaponThrowRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponThrowRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_WeaponThrowRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   uint32_t get;
   int32_t type;
 
   intValue1 = *(int32_t *)(human + 0x4ec);
-  get = WeaponSlots_Get(human + 0x4c4,0);
-  type = Weapon_GetType(get);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
+  type = Weapon_GetType((void *)(uintptr_t)(get));
   if (*(int32_t *)(intValue1 + 0x20c) == 4) {
     *(uint8_t *)(human + 0x4d8) = 1;
     get = Sound_Play(*(uint32_t *)(human + 0x4ec),string_grenade_tick_1_00538e64);
@@ -36,5 +38,6 @@ uint32_t HumanPlayer_WeaponThrowRun(int32_t stateMachine, int32_t human)
     Anim_Play(intValue1 + 0x68,0,*(uint32_t *)(type + 0x688),0,0);
     *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponReleaseRun;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_SetTarget
  * Module    : menu
- * Signature : uint32_t ComputerMap_SetTarget(int32_t map, int32_t task)
+ * Signature : void ComputerMap_SetTarget(ComputerMap * arg1, Task * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_SetTarget(int32_t map, int32_t task)
+void ComputerMap_SetTarget(ComputerMap * arg1, Task * t)
 {
+  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t selectEvent;
   uint32_t uintValue4;
 
   intValue1 = map;
-  ComputerMap_ClearTarget(map);
+  ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(map));
   intValue2 = task;
   if (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(task + 0x1c) * 4) != 0) {
     selectEvent = ComputerMap_GetSelectEvent();
@@ -32,10 +34,11 @@ uint32_t ComputerMap_SetTarget(int32_t map, int32_t task)
       (*(CodePointer *)(&globalData_00a96ae0)[(selectEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c)])
                 (intValue2,&map);
       if ((char)map != '\0') {
-        uintValue4 = TaskRef_Add(intValue2);
+        uintValue4 = TaskRef_Add((Task *)(uintptr_t)(intValue2));
         *(uint32_t *)(intValue1 + 0x90) = uintValue4;
       }
     }
   }
-  return 0;
+  return;
+
 }

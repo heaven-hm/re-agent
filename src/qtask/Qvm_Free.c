@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_Free
  * Module    : qtask
- * Signature : uint32_t Qvm_Free(int32_t virtualMachine)
+ * Signature : void Qvm_Free(Qvm * vm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_Free(int32_t virtualMachine)
+void Qvm_Free(Qvm * vm)
 {
+  int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
   int32_t intValue1;
   int32_t intValue2;
 
@@ -25,12 +26,13 @@ uint32_t Qvm_Free(int32_t virtualMachine)
     do {
       intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 100)))) + intValue2 * 4))));
       if (intValue1 != 0) {
-        Script_UnrefSymbol(intValue1);
+        Script_UnrefSymbol((ScriptRef *)(uintptr_t)(intValue1));
       }
       intValue2 = intValue2 + 1;
     } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x50)))));
   }
-  Resource_Flush(*((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x468)))));
-  Mem_Free(virtualMachine);
-  return 0;
+  Resource_Flush((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x468))))));
+  Mem_Free((void *)(uintptr_t)(virtualMachine));
+  return;
+
 }

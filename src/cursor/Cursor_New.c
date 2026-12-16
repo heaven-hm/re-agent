@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_New
  * Module    : cursor
- * Signature : uint32_t Cursor_New(uint32_t arg)
+ * Signature : Task * Cursor_New(void * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "cursor.h"
 
-uint32_t Cursor_New(uint32_t arg)
+Task * Cursor_New(void * arg1)
 {
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   Task_New(0,globalData_0057bc60,arg);
-  return 0;
+  return (Task *)igi_guest_ptr((uint32_t)(0));
+
 }

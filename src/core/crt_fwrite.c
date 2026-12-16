@@ -57,7 +57,7 @@ label_00516e7a:
           }
           goto label_00516e31;
         }
-        intValue2 = crt_flsbuf((int32_t)*buffer,ptrVal1);
+        intValue2 = crt_flsbuf((int)((int32_t)*buffer), (CrtFile *)(uintptr_t)(ptrVal1));
         if (intValue2 == -1) goto label_00516e7a;
         buffer = buffer + 1;
         filePtr = (int32_t *)ptrVal1[6];

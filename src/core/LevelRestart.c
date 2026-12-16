@@ -3,7 +3,7 @@
  *
  * Name      : LevelRestart
  * Module    : core
- * Signature : uint32_t LevelRestart(void)
+ * Signature : void LevelRestart(void)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t LevelRestart(void)
+void LevelRestart(void)
 {
   uint32_t uintValue1;
   int32_t get;
@@ -23,28 +23,29 @@ uint32_t LevelRestart(void)
 
   Flow_PauseBegin();
   Mem_SetDefaultMode();
-  uintValue1 = LoadingScreen_New(5);
+  uintValue1 = LoadingScreen_New((int)(5));
   Sound_StopAll();
   HumanMonitor_Reset();
-  LoadingScreen_Step(uintValue1,1);
+  LoadingScreen_Step((LoadingScreen *)(uintptr_t)(uintValue1), (int)(1));
   get = StatusScreen_Get();
   StatusMessageScreen_Clear(*(uint32_t *)(uintptr_t)(int64_t)((get + 0x4e4)));
   ComputerLog_Clear();
-  LoadingScreen_Step(uintValue1,1);
+  LoadingScreen_Step((LoadingScreen *)(uintptr_t)(uintValue1), (int)(1));
   Level_Clear();
-  LoadingScreen_Step(uintValue1,1);
+  LoadingScreen_Step((LoadingScreen *)(uintptr_t)(uintValue1), (int)(1));
   Lod_SendChanged();
-  LevelLoad(&globalData_0057b568,0x1e);
-  LoadingScreen_Step(uintValue1,1);
+  LevelLoad((const char *)(uintptr_t)(&globalData_0057b568), (int)(0x1e));
+  LoadingScreen_Step((LoadingScreen *)(uintptr_t)(uintValue1), (int)(1));
   get = 0;
   do {
     world = Game_GetWorld(get);
-    DynCube_BuildMasks(world);
+    DynCube_BuildMasks((Terrain *)(uintptr_t)((Terrain *)(world)), (int)((int)0));
     get = get + 1;
   } while (get < 6);
   Mem_ClearMode();
-  LoadingScreen_Step(uintValue1,1);
-  LoadingScreen_Delete(uintValue1);
+  LoadingScreen_Step((LoadingScreen *)(uintptr_t)(uintValue1), (int)(1));
+  LoadingScreen_Delete((LoadingScreen *)(uintptr_t)(uintValue1));
   Flow_PauseEnd();
-  return 0;
+  return;
+
 }

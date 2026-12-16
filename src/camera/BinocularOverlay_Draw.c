@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Draw
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_Draw(int32_t overlap)
+ * Signature : void BinocularOverlay_Draw(BinocularOverlay * ov)
  * Evidence  : CFG gate PASS, structural score 0.818, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_Draw(int32_t overlap)
+void BinocularOverlay_Draw(BinocularOverlay * ov)
 {
+  int32_t overlap = (int32_t)igi_guest_addr((const void *)(ov));
   float floatValue1;
   double doubleValue2;
   float floatValue3;
@@ -121,7 +122,7 @@ uint32_t BinocularOverlay_Draw(int32_t overlap)
     if (uSA == 0) {
       uintPtr13 = &globalData_005402c8;
     }
-    uSA = AppContext_IsUSA(uintPtr13);
+    uSA = AppContext_IsUSA();
     localVar_15c = (double)((-(uint32_t)(uSA != 0) & 2000) + 1000);
     charPtr17 = string_s_0_f_s_005402b0;
   }
@@ -141,15 +142,15 @@ uint32_t BinocularOverlay_Draw(int32_t overlap)
   Game_DataSymbolLoad(localVar_80,charPtr17,charPtr11,localVar_15c,uintPtr13);
   event7 = *(uint32_t *)(overlap + 0x20);
   uintPtr20 = localVar_80;
-  Text_SetString();
+  Text_SetString((Text *)(uintptr_t)((Text *)0), (const char *)(uintptr_t)((const char *)0));
   floatValue1 = (float)mode;
   *(float *)(*(int32_t *)(overlap + 0x20) + 4) = floatValue1 * 0.378125;
   floatValue3 = (float)mode2;
-  uSA = Text_GetHeight(*(uint32_t *)(overlap + 0x20),event7,uintPtr20);
+  uSA = Text_GetHeight((Text *)(uintptr_t)((Text *)(*(uint32_t *)(overlap + 0x20))));
   *(float *)(*(int32_t *)(overlap + 0x20) + 8) = floatValue3 * 0.55 - (float)uSA;
-  Text_DrawAlt(*(uint32_t *)(overlap + 0x20));
-  Vec3_ToAngles(overlap + 0x7c,localVar_124,localVar_10c);
-  BinocularOverlay_DrawCompass(overlap);
+  Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(overlap + 0x20)));
+  Vec3_ToAngles((const float *)(uintptr_t)(overlap + 0x7c), (float *)(uintptr_t)(localVar_124), (float *)(uintptr_t)(localVar_10c));
+  BinocularOverlay_DrawCompass((BinocularOverlay *)(uintptr_t)(overlap));
   localVar_164 = floatValue1 * 0.125;
   uSA = overlap + 0x2b54;
   intValue16 = 0xc;
@@ -157,14 +158,13 @@ uint32_t BinocularOverlay_Draw(int32_t overlap)
   do {
     intValue21 = overlap + 0x138;
     intValue18 = uSA;
-    VUMeter_Update();
-    VUMeter_Draw(uSA,localVar_164,floatValue3 * 0.7625,floatValue4 - floatValue1 * 0.009375,floatValue3 * 0.125,0,0,
-                     intValue18,intValue21);
+    VUMeter_Update((VUMeter *)(uintptr_t)((VUMeter *)0), (void *)(uintptr_t)((void *)0));
+    VUMeter_Draw((VUMeter *)(uintptr_t)((VUMeter *)(uSA)), (float)((float)(localVar_164)), (float)((float)(floatValue3 * 0.7625)), (float)((float)(floatValue4 - floatValue1 * 0.009375)), (float)((float)(floatValue3 * 0.125)), (int)((int)(0)), (int)((int)(0)));
     localVar_164 = floatValue4 + localVar_164;
     uSA = uSA + 0x14;
     intValue16 = intValue16 + -1;
   } while (intValue16 != 0);
-  uSA = Sprite_Width(globalData_005be344 + 0x18);
+  uSA = Sprite_Width((Sprite *)(uintptr_t)(globalData_005be344 + 0x18));
   floatValue4 = floatValue1 / (float)uSA;
   floatValue5 = floatValue3 + floatValue4;
   floatValue6 = floatValue1 * 0.5;
@@ -176,15 +176,14 @@ uint32_t BinocularOverlay_Draw(int32_t overlap)
   floatValue4 = (float)(mode2 / 2);
   floatValue5 = (float)(mode / 2);
   QVertex_DrawPolyline
-            (&globalData_00534070,4,floatValue5 - floatValue1 * 0.09375,floatValue4,0x3f800000,0,0x42c80000,0,0x3f000000,0,
-             floatValue1 * 0.015625,floatValue3 * 0.020833334,0x80000,0);
+            ((const float *)(uintptr_t)(&globalData_00534070), (int)(4), (float)(floatValue5 - floatValue1 * 0.09375), (float)(floatValue4), (float)(0x3f800000), (float)(0), (float)(0x42c80000), (float)(0), (float)(0x3f000000), (float)(0), (float)(floatValue1 * 0.015625), (float)(floatValue3 * 0.020833334), (unsigned int)(0x80000), (int)(0));
   QVertex_DrawPolyline
-            (&globalData_00534070,4,floatValue1 * 0.09375 + floatValue5,floatValue4,0x3f800000,0,0x42c80000,0,0x3f000000,0,
-             floatValue1 * -0.015625,floatValue3 * -0.020833334,0x80000,0);
+            ((const float *)(uintptr_t)(&globalData_00534070), (int)(4), (float)(floatValue1 * 0.09375 + floatValue5), (float)(floatValue4), (float)(0x3f800000), (float)(0), (float)(0x42c80000), (float)(0), (float)(0x3f000000), (float)(0), (float)(floatValue1 * -0.015625), (float)(floatValue3 * -0.020833334), (unsigned int)(0x80000), (int)(0));
   QVertex_DrawLine(0,floatValue4,0x3f800000,floatValue1,floatValue4,0x3f800000,0,0x42000000,0,0,0x42000000,0,
                    0x3f000000,0x80000,0);
   QVertex_DrawLine(floatValue5,0,0x3f800000,floatValue5,floatValue3,0x3f800000,0,0x42000000,0,0,0x42000000,0,
                    0x3f000000,0x80000,0);
-  BinocularOverlay_TrackMovement(overlap);
-  return 0;
+  BinocularOverlay_TrackMovement((BinocularOverlay *)(uintptr_t)(overlap));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PlaceExplosiveTBA_GetTargetId
  * Module    : placeexplosivetba
- * Signature : uint32_t PlaceExplosiveTBA_GetTargetId(int32_t task)
+ * Signature : int PlaceExplosiveTBA_GetTargetId(PlaceExplosive * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "placeexplosivetba.h"
 
-uint32_t PlaceExplosiveTBA_GetTargetId(int32_t task)
+int PlaceExplosiveTBA_GetTargetId(PlaceExplosive * t)
 {
-  return *((uint32_t *)igi_ptr((uintptr_t)((task + 0x2ac))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x2ac)))));
+
 }

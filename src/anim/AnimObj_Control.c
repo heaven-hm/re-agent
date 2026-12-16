@@ -3,7 +3,7 @@
  *
  * Name      : AnimObj_Control
  * Module    : anim
- * Signature : uint32_t AnimObj_Control(int32_t object, int32_t * message)
+ * Signature : void AnimObj_Control(AnimObj * o, AnimControlMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimObj_Control(int32_t object, int32_t * message)
+void AnimObj_Control(AnimObj * o, AnimControlMsg * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -138,14 +140,12 @@ uint32_t AnimObj_Control(int32_t object, int32_t * message)
   *(float *)(byId + 0x44) = *(float *)(byId + 0x50) + *(float *)(byId + 0x44);
   byId = message[1];
   Matrix_SetEuler
-            (&stackFloat_80,*(float *)(byId + 0x3c) * 0.0009765625 * 3.1415927 * 0.00024414062,
-             *(float *)(byId + 0x40) * 0.0009765625 * 3.1415927 * 0.00024414062,
-             *(float *)(byId + 0x44) * 0.0009765625 * 3.1415927 * 0.00024414062);
+            ((Matrix *)(uintptr_t)(&stackFloat_80), (float)(*(float *)(byId + 0x3c) * 0.0009765625 * 3.1415927 * 0.00024414062), (float)(*(float *)(byId + 0x40) * 0.0009765625 * 3.1415927 * 0.00024414062), (float)(*(float *)(byId + 0x44) * 0.0009765625 * 3.1415927 * 0.00024414062));
   stackInt_8c = (int32_t)(int64_t)ROUND(*(float *)(message[1] + 0x54));
   if (stackInt_8c < 1) {
     stackInt_8c = -1;
   }
-  byId = Task_FindById(stackInt_8c);
+  byId = Task_FindById((int)(stackInt_8c));
   if (byId == 0) {
     afStack_40[0] =
          stackFloat_74 * *(float *)(object + 0x74) +
@@ -183,7 +183,7 @@ uint32_t AnimObj_Control(int32_t object, int32_t * message)
   }
   else {
     type = RigidDynCubeObj_GetType();
-    charValue5 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(byId + 0x1c)) & 0xFFFFULL))),type);
+    charValue5 = TaskType_IsA((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(byId + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type));
     if (charValue5 == '\0') {
       floatPtr7 = (float *)(byId + 0x78);
     }
@@ -295,5 +295,6 @@ uint32_t AnimObj_Control(int32_t object, int32_t * message)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
   DynCube_Move
             (*(uint32_t *)(object + 0x68),object,&stackDouble_18,(float)(radius * (long double)floatValue1));
-  return 0;
+  return;
+
 }

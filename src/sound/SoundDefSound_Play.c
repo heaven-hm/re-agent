@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Play
  * Module    : sound
- * Signature : uint32_t SoundDefSound_Play(int32_t text, uint32_t * valueA)
+ * Signature : void SoundDefSound_Play(SoundDefSound * s, SoundPlayArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,21 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefSound_Play(int32_t text, uint32_t * valueA)
+void SoundDefSound_Play(SoundDefSound * s, SoundPlayArg * a)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   uint32_t pos;
   long double floatValue3;
 
   if ((*(char *)(text + 0xdd) == '\0') || (*(char *)(valueA + 1) == '\0')) {
     if ((*(uint8_t *)(text + 0x2c) & 2) != 0) {
-      pos = SoundSysMicrophone_GetPos(*valueA);
+      pos = SoundSysMicrophone_GetPos((SoundSysMicrophone *)(uintptr_t)(*valueA));
       floatValue1 = *(float *)(text + 0xd8) * 4096.0;
       floatValue3 = (long double)Vec3d_DistanceSq(pos,text + 0x88);
       if ((long double)floatValue1 * (long double)floatValue1 < floatValue3) {
-        return 0;
+        return;
       }
     }
     if (*(int32_t *)(text + 300) != *(int32_t *)(text + 0x24)) {
@@ -38,7 +40,8 @@ uint32_t SoundDefSound_Play(int32_t text, uint32_t * valueA)
     }
     *(uint32_t *)(text + 0x2c) =
          -(uint32_t)(*(char *)(text + 0xdc) != '\0') & 0x10 | *(uint32_t *)(text + 0x2c) & 0xffffffef;
-    SoundHandle_Play(text + 0x20);
+    SoundHandle_Play((SoundHandle *)(uintptr_t)(text + 0x20));
   }
-  return 0;
+  return;
+
 }

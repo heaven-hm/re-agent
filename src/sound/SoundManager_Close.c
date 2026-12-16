@@ -3,7 +3,7 @@
  *
  * Name      : SoundManager_Close
  * Module    : sound
- * Signature : uint32_t SoundManager_Close(void)
+ * Signature : void SoundManager_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundManager_Close(void)
+void SoundManager_Close(void)
 {
-  TaskType_Free(globalData_0054ee3c);
-  QTaskList_Free(globalData_00a83780);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_0054ee3c));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83780));
+  return;
+
 }

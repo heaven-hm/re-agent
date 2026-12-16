@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Use
  * Module    : world
- * Signature : uint32_t Cabinet_Use(int32_t count, int32_t arg)
+ * Signature : void Cabinet_Use(Cabinet * c, CabinetUseArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Cabinet_Use(int32_t count, int32_t arg)
+void Cabinet_Use(Cabinet * c, CabinetUseArg * arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  int32_t arg = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11f)))) = 1;
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x124)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));
   if (*((int32_t *)igi_ptr((uintptr_t)((arg + 0x24)))) == 0) {
@@ -29,5 +31,6 @@ uint32_t Cabinet_Use(int32_t count, int32_t arg)
     *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11c)))) = 0;
     *((uint8_t *)igi_ptr((uintptr_t)((count + 0x130)))) = 1;
   }
-  return 0;
+  return;
+
 }

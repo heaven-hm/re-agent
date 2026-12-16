@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_Draw
  * Module    : menu
- * Signature : uint32_t MenuTextConditional_Draw(double material)
+ * Signature : void MenuTextConditional_Draw(MenuTextConditional * mt)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuTextConditional_Draw(double material)
+void MenuTextConditional_Draw(MenuTextConditional * mt)
 {
+  double material = (double)igi_guest_addr((const void *)(mt));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -33,7 +34,7 @@ uint32_t MenuTextConditional_Draw(double material)
 
   intValue6 = (int32_t)material;
   mode = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)material + 0x114));
-  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)material + 0x44)));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)material + 0x44))));
   material = (float)(fade + -8) * 0.125;
   if (material <= 0.0) {
     material = 0.0;
@@ -75,7 +76,7 @@ uint32_t MenuTextConditional_Draw(double material)
       mode = Display_GetMode();
       *(float *)(*(int32_t *)(intValue6 + 0x114) + 8) =
            ((float)*(int32_t *)(intValue6 + 0x24) - 240.0) + (float)(*(int32_t *)(mode + 8) >> 1);
-      Text_DrawAlt(*(uint32_t *)(intValue6 + 0x114));
+      Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(intValue6 + 0x114)));
       if (byteValue5) {
         mode = Display_GetMode();
         floatValue1 = (float)((*(int32_t *)(mode + 4) >> 1) + -0x140 + *(int32_t *)(intValue6 + 0x20)) -
@@ -92,5 +93,6 @@ uint32_t MenuTextConditional_Draw(double material)
       }
     }
   }
-  return 0;
+  return;
+
 }

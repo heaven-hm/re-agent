@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Draw
  * Module    : fx
- * Signature : uint32_t BulletHole_Draw(int32_t behavior, int32_t message)
+ * Signature : void BulletHole_Draw(BulletHole * bh, DrawMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t BulletHole_Draw(int32_t behavior, int32_t message)
+void BulletHole_Draw(BulletHole * bh, DrawMsg * msg)
 {
+  int32_t behavior = (int32_t)igi_guest_addr((const void *)(bh));
+  int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -106,8 +108,9 @@ uint32_t BulletHole_Draw(int32_t behavior, int32_t message)
     }
     *(uint8_t *)(behavior + 0xe138) = 0;
   }
-  PolyList_SetPos(intValue3,message);
-  SectorObject_SetMatrix(intValue3,message + 0x18);
+  PolyList_SetPos((PolyList *)(uintptr_t)(intValue3), (const Vec3d *)(uintptr_t)(message));
+  SectorObject_SetMatrix((SectorObject *)(uintptr_t)(intValue3), (const Matrix *)(uintptr_t)(message + 0x18));
   (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c) * 4))(intValue3,0);
-  return 0;
+  return;
+
 }

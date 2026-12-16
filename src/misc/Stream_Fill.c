@@ -3,7 +3,7 @@
  *
  * Name      : Stream_Fill
  * Module    : misc
- * Signature : bool Stream_Fill(int32_t * buffer, uint32_t offset, int32_t size)
+ * Signature : int Stream_Fill(IDirectSoundBuffer * buf, DWORD arg2, DWORD arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-bool Stream_Fill(int32_t * buffer, uint32_t offset, int32_t size)
+int Stream_Fill(IDirectSoundBuffer * buf, DWORD arg2, DWORD arg3)
 {
+  int32_t * buffer = (int32_t *)igi_ptr((uintptr_t)(buf));
+  uint32_t offset = (uint32_t)(arg2);
+  int32_t size = (int32_t)(arg3);
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
@@ -30,20 +33,21 @@ bool Stream_Fill(int32_t * buffer, uint32_t offset, int32_t size)
   uintPtr5 = &size;
   intValue3 = (**(CodePointer **)(*buffer + 0x2c))(buffer,offset,size,&buffer,uintPtr5,0,0,0);
   if (intValue3 != 0) {
-    return false;
+    return (int)(false);
   }
   byteValue4 = (uint32_t)(globalData_005ca1a0 + intValue2) <= globalData_005ca19c;
   if (byteValue4) {
-    File_Read(globalData_005ca194,uintPtr5,intValue2);
+    File_Read((File *)(uintptr_t)(globalData_005ca194), (void *)(uintptr_t)(uintPtr5), (int)(intValue2));
     globalData_005ca1a0 = globalData_005ca1a0 + intValue2;
   }
   else {
     intValue3 = globalData_005ca19c - globalData_005ca1a0;
-    File_Read(globalData_005ca194,uintPtr5,intValue3);
-    File_Seek(globalData_005ca194,0x2c,0);
-    File_Read(globalData_005ca194,intValue3 + (int32_t)uintPtr5,intValue2 - intValue3);
+    File_Read((File *)(uintptr_t)(globalData_005ca194), (void *)(uintptr_t)(uintPtr5), (int)(intValue3));
+    File_Seek((File *)(uintptr_t)(globalData_005ca194), (int)(0x2c), (int)(0));
+    File_Read((File *)(uintptr_t)(globalData_005ca194), (void *)(uintptr_t)(intValue3 + (int32_t)uintPtr5), (int)(intValue2 - intValue3));
     globalData_005ca1a0 = intValue2 - intValue3;
   }
   (**(CodePointer **)(*ptrVal1 + 0x4c))(ptrVal1,uintPtr5,uintValue6,0,0);
-  return !byteValue4;
+  return (int)(!byteValue4);
+
 }

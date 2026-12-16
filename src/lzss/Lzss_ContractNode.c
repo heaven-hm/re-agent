@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_ContractNode
  * Module    : lzss
- * Signature : uint32_t Lzss_ContractNode(int32_t tree, int32_t old, int32_t new)
+ * Signature : void Lzss_ContractNode(LzssNode * arg1, short arg2, short arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "lzss.h"
 
-uint32_t Lzss_ContractNode(int32_t tree, int32_t old, int32_t new)
+void Lzss_ContractNode(LzssNode * arg1, short arg2, short arg3)
 {
+  int32_t tree = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t old = (int32_t)(arg2);
+  int32_t new = (int32_t)(arg3);
   int16_t * shortPtr1;
   int32_t intValue2;
 
@@ -26,9 +29,10 @@ uint32_t Lzss_ContractNode(int32_t tree, int32_t old, int32_t new)
   if (*(int16_t *)(tree + 4 + *shortPtr1 * 6) == old) {
     *(int16_t *)(intValue2 + 4) = new;
     *shortPtr1 = 0;
-    return 0;
+    return;
   }
   *(int16_t *)(intValue2 + 2) = new;
   *shortPtr1 = 0;
-  return 0;
+  return;
+
 }

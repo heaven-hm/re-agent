@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponFireRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponFireRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WeaponFireRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponFireRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_WeaponFireRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
   uint32_t get;
@@ -24,9 +26,9 @@ uint32_t HumanPlayer_WeaponFireRun(int32_t stateMachine, int32_t human)
   int32_t stackInt_8;
   int32_t stackInt_4;
 
-  get = WeaponSlots_Get(human + 0x4c4,0);
-  type = Weapon_GetType(get);
-  Weapon_GetAmmo(get,&stackInt_8);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
+  type = Weapon_GetType((void *)(uintptr_t)(get));
+  Weapon_GetAmmo((Task *)(uintptr_t)(get), (int *)(uintptr_t)(&stackInt_8));
   uintValue1 = *(uint32_t *)(stateMachine + 8);
   if (*(char *)(human + 0xd44) != '\0') {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -34,18 +36,18 @@ uint32_t HumanPlayer_WeaponFireRun(int32_t stateMachine, int32_t human)
     charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
-    return 0;
+    return;
   }
   if (*(float *)(human + 0x1c8) == 0.0) {
     if ((((*(float *)(human + 0x1d0) != 0.0) || (stackInt_8 == 0)) && (stackInt_4 != 0)) &&
        (stackInt_8 < *(int32_t *)(type + 0x648))) {
-      HumanTaskViewReset(*(uint32_t *)(human + 0x4ec));
+      HumanTaskViewReset((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
       *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
       *(uint32_t *)(stateMachine + 0x10) = 3;
       charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0xc);
       *(CodePointer **)(stateMachine + 0x14) = charPtr2;
       (*charPtr2)(stateMachine,human);
-      return 0;
+      return;
     }
   }
   else {
@@ -55,12 +57,12 @@ uint32_t HumanPlayer_WeaponFireRun(int32_t stateMachine, int32_t human)
       charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x30);
       *(CodePointer **)(stateMachine + 0x14) = charPtr2;
       (*charPtr2)(stateMachine,human);
-      return 0;
+      return;
     }
     *(uint8_t *)(human + 0x4d1) = 1;
   }
   if (*(char *)(human + 0x4d3) != '\0') {
-    HumanPlayer_SetWeaponAnim(human,6);
+    HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(human), (int)(6));
   }
   if (((uintValue1 & 1) != 0) && ((uintValue1 & 0x200) == 0)) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -69,5 +71,6 @@ uint32_t HumanPlayer_WeaponFireRun(int32_t stateMachine, int32_t human)
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

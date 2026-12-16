@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_DeleteHandler
  * Module    : weapon
- * Signature : uint32_t Grenade_DeleteHandler(int32_t group)
+ * Signature : void Grenade_DeleteHandler(Grenade * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_DeleteHandler(int32_t group)
+void Grenade_DeleteHandler(Grenade * g)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t world;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x72c)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((group + 0x72c)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((group + 0x72c))))));
     *((uint32_t *)igi_ptr((uintptr_t)((group + 0x72c)))) = 0;
   }
-  PhysicsObj_Free(group);
+  PhysicsObj_Free((PhysObj *)(uintptr_t)(group));
   world = Game_GetWorld(group);
   DynCube_Remove(world);
-  world = Game_GetCutsceneList(group);
-  QTaskList_Remove(world);
-  return 0;
+  world = Game_GetCutsceneList();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(world)), (void *)(uintptr_t)((void *)0));
+  return;
+
 }

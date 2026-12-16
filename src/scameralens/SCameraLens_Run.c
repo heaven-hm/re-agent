@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Run
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_Run(int32_t length)
+ * Signature : void SCameraLens_Run(SCameraLens * l)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_Run(int32_t length)
+void SCameraLens_Run(SCameraLens * l)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
   int32_t intValue1;
   int32_t * ptrVal2;
   float floatValue3;
@@ -68,7 +69,7 @@ uint32_t SCameraLens_Run(int32_t length)
         *(uint32_t *)(length + 0xf0) = *(uint32_t *)(intValue1 + 0x120);
       }
     }
-    Model_GetPoint(&stackDouble_18,length,1);
+    Model_GetPoint((int *)(uintptr_t)(&stackDouble_18), (ModelTask *)(uintptr_t)(length), (int)(1));
     stackDouble_18 = stackDouble_18 + *(double *)(length + 0x20);
     stackDouble_10 = stackDouble_10 + *(double *)(length + 0x28);
     stackDouble_8 = stackDouble_8 + *(double *)(length + 0x30);
@@ -87,9 +88,9 @@ uint32_t SCameraLens_Run(int32_t length)
       uintPtr11 = uintPtr11 + 1;
     }
     *(uint8_t *)(length + 0x180) = 0;
-    AIDetector_Update(length + 0x188,length + 0x110,*(uint32_t *)(length + 0x25d0),1);
-    SCameraLens_Track(length);
-    SCameraLens_UpdateSounds(length);
+    AIDetector_Update((AIDetector *)(uintptr_t)(length + 0x188), (DetectView *)(uintptr_t)(length + 0x110), (Task *)(uintptr_t)(*(uint32_t *)(length + 0x25d0)), (int)(1));
+    SCameraLens_Track((SCameraLens *)(uintptr_t)(length));
+    SCameraLens_UpdateSounds((SCameraLens *)(uintptr_t)(length));
     goto label_004419dd;
   }
   if (-1.3089969 <= *(float *)(length + 0xf0)) {
@@ -115,7 +116,7 @@ label_0044186e:
     if (get != 0) {
       Sound_Stop(get);
     }
-    TaskRef_Remove(*(uint32_t *)(length + 0x25c4));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(length + 0x25c4)));
     *(uint32_t *)(length + 0x25c4) = 0;
   }
   if (*(int32_t *)(length + 0x25c8) != 0) {
@@ -126,15 +127,14 @@ label_004419dd:
   if (*(char *)(length + 0x25cc) != '\0') {
     *(uint8_t *)(length + 0x25cc) = 0;
     *(uint8_t *)(intValue1 + 0x170) = 1;
-    find = VirModel_Find(intValue1 + 0x138);
-    RigidDynCubeObj_SetModel(length,find);
+    find = VirModel_Find((const char *)(uintptr_t)(intValue1 + 0x138));
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(length), (void **)(uintptr_t)(find));
     *(uint32_t *)(length + 0xdc) = 0;
     Explosion_Spawn(length + 0x20,1,0,0x3e800000,0x45000000,0,0,7,3,0,string_1009_01_1_0053bc88,
                  string_explo_camera_0053c5e8,0x15,2,0x47c80000,0);
   }
   Matrix_SetEuler
-            (length + 0x70,*(uint32_t *)(length + 0xf0),0,
-             *(float *)(length + 0xf4) + *(float *)(intValue1 + 0x108) + *(float *)(intValue1 + 0x124));
+            ((Matrix *)(uintptr_t)(length + 0x70), (float)(*(uint32_t *)(length + 0xf0)), (float)(0), (float)(*(float *)(length + 0xf4) + *(float *)(intValue1 + 0x108) + *(float *)(intValue1 + 0x124)));
   uintPtr8 = *(uint32_t **)(length + 8);
   if ((*uintPtr8 != 0) && (uintPtr8 != (uint32_t *)0x0)) {
     do {
@@ -154,5 +154,6 @@ label_004419dd:
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr8 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

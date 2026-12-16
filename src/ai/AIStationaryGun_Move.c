@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Move
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_Move(int32_t group, uint32_t * valueA)
+ * Signature : void AIStationaryGun_Move(AIStationaryGun * g, PartMoveArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_Move(int32_t group, uint32_t * valueA)
+void AIStationaryGun_Move(AIStationaryGun * g, PartMoveArg * a)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   double * doublePtr2;
   int32_t * ptrVal3;
@@ -102,7 +104,7 @@ uint32_t AIStationaryGun_Move(int32_t group, uint32_t * valueA)
   DynCube_Move
             (*(uint32_t *)(group + 0x68),group,&stackDouble_40,(float)(radius * (long double)stackFloat_6c)
             );
-  Matrix_SetRotZ(afStack_68,*(uint32_t *)(group + 0x1c0));
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(afStack_68), (float)(*(uint32_t *)(group + 0x1c0)));
   floatValue1 = afStack_68[3] * *(float *)(group + 0x10c) +
           afStack_68[0] * *(float *)(group + 0x108) + stackFloat_50 * *(float *)(group + 0x110);
   floatValue4 = stackFloat_58 * *(float *)(group + 0x10c) +
@@ -150,7 +152,7 @@ uint32_t AIStationaryGun_Move(int32_t group, uint32_t * valueA)
     floatPtr13 = floatPtr13 + 1;
     floatPtr12 = floatPtr12 + 1;
   }
-  AIStationaryGun_PlaceWeapon(group);
+  AIStationaryGun_PlaceWeapon((AIStationaryGun *)(uintptr_t)(group));
   uintPtr14 = *(uint32_t **)(group + 8);
   if ((((*uintPtr14 != 0) && (uintPtr14 != (uint32_t *)0x0)) &&
       (stackUint_94 = (double)((uint64_t)(((uint64_t)((float *)(group + 0x70)) << 32) | ((uint64_t)(group + 0x20) & 0xFFFFFFFFULL))), *uintPtr14 != 0)) &&
@@ -175,5 +177,6 @@ uint32_t AIStationaryGun_Move(int32_t group, uint32_t * valueA)
       uintPtr14 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr14 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

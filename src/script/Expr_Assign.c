@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Assign
  * Module    : script
- * Signature : uint32_t Expr_Assign(uint32_t entry, int32_t sym)
+ * Signature : void Expr_Assign(Expr * e, ScriptSymbol * arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t Expr_Assign(uint32_t entry, int32_t sym)
+void Expr_Assign(Expr * e, ScriptSymbol * arg2)
 {
+  uint32_t entry = (uint32_t)igi_guest_addr((const void *)(e));
+  int32_t sym = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   uint8_t uintValue2;
   uint16_t uintValue3;
@@ -30,30 +32,31 @@ uint32_t Expr_Assign(uint32_t entry, int32_t sym)
   if (intValue1 == 1) {
     if (*(int32_t *)(sym + 0xc) != 1) {
       if (*(int32_t *)(sym + 0xc) == 2) {
-        uintValue3 = Expr_EvalInt(entry);
+        uintValue3 = Expr_EvalInt((Expr *)(uintptr_t)(entry));
         **(uint16_t **)(sym + 0x18) = uintValue3;
-        return 0;
+        return;
       }
-      uintValue4 = Expr_EvalInt(entry);
+      uintValue4 = Expr_EvalInt((Expr *)(uintptr_t)(entry));
       **(uint32_t **)(sym + 0x18) = uintValue4;
-      return 0;
+      return;
     }
-    uintValue2 = Expr_EvalInt(entry);
+    uintValue2 = Expr_EvalInt((Expr *)(uintptr_t)(entry));
     **(uint8_t **)(sym + 0x18) = uintValue2;
   }
   else {
     if (intValue1 == 2) {
-      floatValue5 = (long double)Expr_EvalReal(entry);
+      floatValue5 = (long double)Expr_EvalReal((Expr *)(uintptr_t)(entry));
       **(double **)(sym + 0x18) = (double)floatValue5;
-      return 0;
+      return;
     }
     if (intValue1 == 3) {
       _Count = *(int32_t *)(sym + 0xc) - 1;
-      _Source = (char *)Expr_EvalString(entry,localVar_800,0x800);
+      _Source = (char *)Expr_EvalString((Expr *)(uintptr_t)(entry), (char *)(uintptr_t)(localVar_800), (int)(0x800));
       Crt_StringCopyBounded(*(char **)(sym + 0x18),_Source,_Count);
       *(uint8_t *)(*(int32_t *)(sym + 0x18) + -1 + *(int32_t *)(sym + 0xc)) = 0;
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

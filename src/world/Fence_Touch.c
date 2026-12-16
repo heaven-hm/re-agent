@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Touch
  * Module    : world
- * Signature : uint32_t Fence_Touch(int32_t filePtr, int32_t * message)
+ * Signature : void Fence_Touch(Fence * f, TouchMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Fence_Touch(int32_t filePtr, int32_t * message)
+void Fence_Touch(Fence * f, TouchMsg * msg)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   double doubleValue2;
   double doubleValue3;
@@ -42,8 +44,8 @@ uint32_t Fence_Touch(int32_t filePtr, int32_t * message)
     stackDouble_8 = (double)*(float *)(filePtr + 0x78) * doubleValue2 +
                (double)*(float *)(filePtr + 0x84) * doubleValue4 +
                (double)*(float *)(filePtr + 0x90) * doubleValue3;
-    Model_GetLocalPoint(afStack_30,filePtr,0);
-    Model_GetLocalPoint(afStack_24,filePtr,1);
+    Model_GetLocalPoint((int *)(uintptr_t)(afStack_30), (ModelTask *)(uintptr_t)(filePtr), (int)(0));
+    Model_GetLocalPoint((int *)(uintptr_t)(afStack_24), (ModelTask *)(uintptr_t)(filePtr), (int)(1));
     if ((afStack_30[0] - 1228.8 < (float)stackDouble_18) && ((float)stackDouble_18 < afStack_24[0] + 1228.8))
     {
       doubleValue2 = stackDouble_10;
@@ -60,5 +62,6 @@ uint32_t Fence_Touch(int32_t filePtr, int32_t * message)
       }
     }
   }
-  return 0;
+  return;
+
 }

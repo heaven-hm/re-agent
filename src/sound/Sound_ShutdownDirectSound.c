@@ -3,7 +3,7 @@
  *
  * Name      : Sound_ShutdownDirectSound
  * Module    : sound
- * Signature : uint32_t Sound_ShutdownDirectSound(void)
+ * Signature : void Sound_ShutdownDirectSound(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Sound_ShutdownDirectSound(void)
+void Sound_ShutdownDirectSound(void)
 {
   if (globalData_006840f0 != 0) {
-    Mem_Free(globalData_006840f0);
+    Mem_Free((void *)(uintptr_t)(globalData_006840f0));
     globalData_006840f0 = 0;
     globalData_006840f8 = 0;
     _globalData_006840f4 = 0;
@@ -31,5 +31,6 @@ uint32_t Sound_ShutdownDirectSound(void)
     (**(CodePointer **)(*globalData_005ca154 + 8))(globalData_005ca154);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_0067a498)) + 8))(globalData_0067a498);
   }
-  return 0;
+  return;
+
 }

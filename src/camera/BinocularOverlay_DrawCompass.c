@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_DrawCompass
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_DrawCompass(int32_t overlap)
+ * Signature : void BinocularOverlay_DrawCompass(BinocularOverlay * ov)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_DrawCompass(int32_t overlap)
+void BinocularOverlay_DrawCompass(BinocularOverlay * ov)
 {
+  int32_t overlap = (int32_t)igi_guest_addr((const void *)(ov));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -50,11 +51,11 @@ uint32_t BinocularOverlay_DrawCompass(int32_t overlap)
   mode = *(int32_t *)(mode + 4);
   mode2 = Display_GetMode();
   mode2 = *(int32_t *)(mode2 + 8);
-  Vec3_ToAngles(overlap + 0x7c,localVar_70,&localVar_b0);
+  Vec3_ToAngles((const float *)(uintptr_t)(overlap + 0x7c), (float *)(uintptr_t)(localVar_70), (float *)(uintptr_t)(&localVar_b0));
   localVar_a4 = (float)mode * 0.625;
   localVar_a0 = (float)mode2 * 0.7916667;
   localVar_9c = (float)mode * 0.28125;
-  mode = Text_GetHeight(*(uint32_t *)(overlap + 0x24));
+  mode = Text_GetHeight((Text *)(uintptr_t)(*(uint32_t *)(overlap + 0x24)));
   localVar_98 = (float)mode + (float)mode + 26.0;
   localVar_94 = localVar_9c * 0.5;
   localVar_90 = localVar_98 * 0.5;
@@ -83,16 +84,16 @@ uint32_t BinocularOverlay_DrawCompass(int32_t overlap)
     QVertex_DrawLine(localVar_8c,floatValue1,0x3f800000,localVar_8c,floatValue2,0x3f800000,0,0x42800000,0,0,0x42800000
                      ,0,0x3f800000,0,0);
     if (mode != 0) {
-      width = Text_GetWidth(mode);
+      width = Text_GetWidth((Text *)(uintptr_t)(mode));
       floatValue3 = (float)width;
-      width = Text_GetHeight(mode);
+      width = Text_GetHeight((Text *)(uintptr_t)(mode));
       floatValue3 = localVar_8c - floatValue3 * 0.5;
       *(float *)(mode + 4) = floatValue3;
       *(float *)(mode + 8) = (floatValue1 - (float)width) - 2.0;
-      Text_DrawAlt(mode);
+      Text_DrawAlt((Text *)(uintptr_t)(mode));
       *(float *)(mode + 4) = floatValue3;
       *(float *)(mode + 8) = floatValue2 + 2.0;
-      Text_DrawAlt(mode);
+      Text_DrawAlt((Text *)(uintptr_t)(mode));
     }
     localVar_c0 = localVar_c0 + localVar_a8;
     if (localVar_9c <= localVar_c0) {
@@ -143,5 +144,6 @@ uint32_t BinocularOverlay_DrawCompass(int32_t overlap)
   localVar_24[0] = floatValue1 + 4.0;
   localVar_24[1] = localVar_6c[10];
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_84);
-  return 0;
+  return;
+
 }

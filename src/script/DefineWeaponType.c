@@ -3,7 +3,7 @@
  *
  * Name      : DefineWeaponType
  * Module    : script
- * Signature : uint32_t DefineWeaponType(int32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * DefineWeaponType(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineWeaponType(int32_t * out, uint32_t data, uint32_t args)
+ScriptValue * DefineWeaponType(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   char charValue1;
   int32_t argInt;
   uint32_t argInt2;
@@ -33,7 +36,7 @@ uint32_t DefineWeaponType(int32_t * out, uint32_t data, uint32_t args)
   uint8_t * stackUintPtr_88;
   char acStack_80 [128];
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   entryOffset2 = globalData_0057b18c;
   (&globalData_0056e258)[globalData_0057b18c * 0x1ba] = argInt;
   entryOffset = 0;
@@ -41,7 +44,7 @@ uint32_t DefineWeaponType(int32_t * out, uint32_t data, uint32_t args)
     ptrVal8 = &globalData_0056e258;
     do {
       if (argInt == *ptrVal8) {
-        Error_Show(string_Weapon_ID_d_not_unique_005393d0,argInt);
+        Error_Show((const char *)(uintptr_t)(string_Weapon_ID_d_not_unique_005393d0), argInt);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -54,7 +57,7 @@ uint32_t DefineWeaponType(int32_t * out, uint32_t data, uint32_t args)
     globalData_005391b4 = argInt;
   }
   Script_GetArgString(args,1,acStack_80,0x80);
-  Script_RegisterConstant(acStack_80,(&globalData_0056e258)[globalData_0057b18c * 0x1ba]);
+  Script_RegisterConstant((const char *)(uintptr_t)(acStack_80), (int)((&globalData_0056e258)[globalData_0057b18c * 0x1ba]));
   uintValue4 = 0xffffffff;
   entryOffset2 = globalData_0057b18c * 0x6e8;
   charPtr9 = acStack_80;
@@ -83,91 +86,91 @@ uint32_t DefineWeaponType(int32_t * out, uint32_t data, uint32_t args)
   Script_GetArgString(args,3,&globalData_0056e568 + globalData_0057b18c * 0x6e8,0x100);
   Script_GetArgString(args,4,&globalData_0056e468 + globalData_0057b18c * 0x6e8,0x100);
   (&globalData_0056e934)[globalData_0057b18c * 0x6e8] = 1;
-  argInt2 = Script_GetArgInt(args,5);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(5));
   *(uint32_t *)(&globalData_0056e868 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,6);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(6));
   *(uint32_t *)(&globalData_0056e86c + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,7);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(7));
   *(uint32_t *)(&globalData_0056e870 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,8);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(8));
   *(uint32_t *)(&globalData_0056e25c + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,9);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(9));
   *(uint32_t *)(&globalData_0056e894 + globalData_0057b18c * 0x6e8) = argInt2;
-  argReal = (long double)Script_GetArgReal(args,10);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(10));
   *(float *)(&globalData_0056e8ac + globalData_0057b18c * 0x6e8) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,0xb);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0xb));
   *(float *)(&globalData_0056e8b0 + globalData_0057b18c * 0x6e8) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,0xc);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0xc));
   *(float *)(&globalData_0056e8b4 + globalData_0057b18c * 0x6e8) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,0xd);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0xd));
   *(float *)(&globalData_0056e8b8 + globalData_0057b18c * 0x6e8) = (float)argReal;
-  argInt2 = Script_GetArgInt(args,0xe);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0xe));
   *(uint32_t *)(&globalData_0056e898 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0xf);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0xf));
   *(uint32_t *)(&globalData_0056e89c + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x10);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x10));
   *(uint32_t *)(&globalData_0056e8a0 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x11);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x11));
   *(uint32_t *)(&globalData_0056e8a4 + globalData_0057b18c * 0x6e8) = argInt2;
-  argReal = (long double)Script_GetArgReal(args,0x12);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0x12));
   *(float *)(&globalData_0056e8bc + globalData_0057b18c * 0x6e8) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,0x13);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0x13));
   *(float *)(&globalData_0056e8c0 + globalData_0057b18c * 0x6e8) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,0x14);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0x14));
   *(float *)(&globalData_0056e8c4 + globalData_0057b18c * 0x6e8) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,0x15);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0x15));
   *(float *)(&globalData_0056e8c8 + globalData_0057b18c * 0x6e8) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,0x16);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0x16));
   entryOffset2 = globalData_0057b18c;
   *(float *)(&globalData_0056e8cc + globalData_0057b18c * 0x6e8) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,0x17);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0x17));
   *(float *)(&globalData_0056e8d0 + entryOffset2 * 0x6e8) = (float)argReal;
   Script_GetArgString(args,0x18,&globalData_0056e668 + entryOffset2 * 0x6e8,0x100);
   entryOffset2 = globalData_0057b18c * 0x6e8;
-  argReal = (long double)Script_GetArgReal(args,0x19);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0x19));
   *(float *)(&globalData_0056e8a8 + entryOffset2) = (float)argReal;
   Script_GetArgString(args,0x1a,&globalData_0056e768 + entryOffset2,0x100);
-  argInt2 = Script_GetArgInt(args,0x1b);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x1b));
   entryOffset2 = globalData_0057b18c;
   *(uint32_t *)(&globalData_0056e260 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x1c);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x1c));
   *(uint32_t *)(&globalData_0056e264 + entryOffset2 * 0x6e8) = argInt2;
   Script_GetArgString(args,0x1d,&globalData_0056e874 + entryOffset2 * 0x6e8,0x10);
   Script_GetArgString(args,0x1e,&globalData_0056e884 + globalData_0057b18c * 0x6e8,0x10);
-  argInt2 = Script_GetArgInt(args,0x1f);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x1f));
   *(uint32_t *)(&globalData_0056e8d4 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x20);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x20));
   *(uint32_t *)(&globalData_0056e8d8 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x21);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x21));
   *(uint32_t *)(&globalData_0056e8dc + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x22);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x22));
   *(uint32_t *)(&globalData_0056e8e0 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x23);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x23));
   *(uint32_t *)(&globalData_0056e8e4 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x24);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x24));
   *(uint32_t *)(&globalData_0056e8e8 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x25);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x25));
   *(uint32_t *)(&globalData_0056e8ec + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x26);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x26));
   *(uint32_t *)(&globalData_0056e8f0 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x27);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x27));
   *(uint32_t *)(&globalData_0056e8f8 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x28);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x28));
   *(uint32_t *)(&globalData_0056e8fc + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x29);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x29));
   *(uint32_t *)(&globalData_0056e8f4 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x2a);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x2a));
   entryOffset2 = globalData_0057b18c;
   *(uint32_t *)(&globalData_0056e900 + globalData_0057b18c * 0x6e8) = argInt2;
-  argInt2 = Script_GetArgInt(args,0x2b);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x2b));
   *(uint32_t *)(&globalData_0056e904 + entryOffset2 * 0x6e8) = argInt2;
   Script_GetArgString(args,0x2c,&globalData_0056e908 + entryOffset2 * 0x6e8,0x10);
   Script_GetArgString(args,0x2d,&globalData_0056e918 + globalData_0057b18c * 0x6e8,0x10);
-  argReal = (long double)Script_GetArgReal(args,0x2e);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0x2e));
   entryOffset2 = globalData_0057b18c;
   *(float *)(&globalData_0056e928 + globalData_0057b18c * 0x6e8) = (float)argReal;
   argInt = entryOffset2 * 0x6e8;
-  argInt2 = Script_GetArgInt(args,0x2f);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0x2f));
   *(uint32_t *)(&globalData_0056e92c + argInt) = argInt2;
   (&globalData_0056e938)[entryOffset2 * 0x1ba] = 0;
   entryOffset2 = 0x30;
@@ -190,7 +193,7 @@ uint32_t DefineWeaponType(int32_t * out, uint32_t data, uint32_t args)
   }
   argInt = globalData_0057b18c;
   entryOffset = globalData_0057b18c * 0x6e8;
-  argInt2 = Script_GetArgInt(args,entryOffset2);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(entryOffset2));
   *(uint32_t *)(&globalData_0056e930 + entryOffset) = argInt2;
   (&globalData_0056e93c)[argInt * 0x1ba] = 0;
   if ((*(int32_t *)(&globalData_0056e930 + entryOffset) != 0x181) &&
@@ -220,5 +223,6 @@ uint32_t DefineWeaponType(int32_t * out, uint32_t data, uint32_t args)
     ptrVal8 = ptrVal8 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

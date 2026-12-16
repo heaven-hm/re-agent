@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_ParseIds
  * Module    : menu
- * Signature : int32_t ComputerHilight_ParseIds(int32_t handle)
+ * Signature : void ComputerHilight_ParseIds(ComputerHilight * h)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-int32_t ComputerHilight_ParseIds(int32_t handle)
+void ComputerHilight_ParseIds(ComputerHilight * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   char charValue1;
   bool byteValue2;
   int32_t entryOffset;
@@ -29,7 +30,7 @@ int32_t ComputerHilight_ParseIds(int32_t handle)
   do {
     charValue1 = *charPtr5;
     if (charValue1 == '\0') {
-      return 0;
+      return;
     }
     entryOffset = charValue1 + -0x20;
     switch(charValue1) {
@@ -72,7 +73,8 @@ int32_t ComputerHilight_ParseIds(int32_t handle)
     charPtr5 = charPtr5 + 1;
 label_00468756:
     if (0x3f < *(int32_t *)(handle + 0x18c)) {
-      return entryOffset;
+      (void)(entryOffset); return;
     }
   } while( true );
+
 }

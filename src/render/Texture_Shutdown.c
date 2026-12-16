@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Shutdown
  * Module    : render
- * Signature : uint32_t Texture_Shutdown(void)
+ * Signature : void Texture_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,21 @@
  */
 #include "render.h"
 
-uint32_t Texture_Shutdown(void)
+void Texture_Shutdown(void)
 {
   D3DTex_Unregister();
-  RenderMode_DeleteMethod(globalData_00546fa8);
-  RenderMode_DeleteMethod(globalData_00546fac);
-  RenderMode_DeleteMethod(globalData_00546fb0);
-  RenderMode_DeleteMethod(globalData_00546fa0);
-  RenderMode_DeleteMethod(globalData_00546fa4);
-  RenderMode_DeleteMethod(globalData_00546fb4);
-  RenderMode_DeleteMethod(globalData_00546fb8);
-  RenderMode_DeleteMethod(globalData_00546fbc);
-  RenderMode_DeleteMethod(globalData_00546f98);
-  RenderMode_DeleteMethod(globalData_00546f9c);
-  RenderMode_DeleteMethod(globalData_00546f94);
-  RenderMode_DeleteMethod(globalData_00546f90);
-  return 0;
+  RenderMode_DeleteMethod((int)(globalData_00546fa8));
+  RenderMode_DeleteMethod((int)(globalData_00546fac));
+  RenderMode_DeleteMethod((int)(globalData_00546fb0));
+  RenderMode_DeleteMethod((int)(globalData_00546fa0));
+  RenderMode_DeleteMethod((int)(globalData_00546fa4));
+  RenderMode_DeleteMethod((int)(globalData_00546fb4));
+  RenderMode_DeleteMethod((int)(globalData_00546fb8));
+  RenderMode_DeleteMethod((int)(globalData_00546fbc));
+  RenderMode_DeleteMethod((int)(globalData_00546f98));
+  RenderMode_DeleteMethod((int)(globalData_00546f9c));
+  RenderMode_DeleteMethod((int)(globalData_00546f94));
+  RenderMode_DeleteMethod((int)(globalData_00546f90));
+  return;
+
 }

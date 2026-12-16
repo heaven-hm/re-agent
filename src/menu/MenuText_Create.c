@@ -3,7 +3,7 @@
  *
  * Name      : MenuText_Create
  * Module    : menu
- * Signature : uint32_t MenuText_Create(int32_t param1, uint32_t param2)
+ * Signature : void MenuText_Create(MenuText * mt, void * arg)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuText_Create(int32_t param1, uint32_t param2)
+void MenuText_Create(MenuText * mt, void * arg)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(mt));
+  uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(arg));
   uint32_t type;
 
   type = MenuWindow_GetType();
@@ -30,6 +32,7 @@ uint32_t MenuText_Create(int32_t param1, uint32_t param2)
   *(uint32_t *)(param1 + 0x24) = 0xe6;
   *(uint32_t *)(param1 + 0x3c) = 1;
   *(uint32_t *)(param1 + 0x40) = 1;
-  VarString_Init(param1 + 0x11c);
-  return 0;
+  VarString_Init((VarString *)(uintptr_t)(param1 + 0x11c));
+  return;
+
 }

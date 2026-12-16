@@ -58,7 +58,7 @@ uint32_t D3DTex_DeAllocTexture(void)
   }
   if (*(int32_t *)(unaffEBX + 0x20) != 0) {
     globalData_00a7ceb4 = globalData_00a7ceb4 + -1;
-    _globalData_005ca128 = D3DTex_SurfaceBytes(*(uint32_t *)(unaffEBX + 0x20));
+    _globalData_005ca128 = D3DTex_SurfaceBytes((IDirectDrawSurface7 *)(uintptr_t)(*(uint32_t *)(unaffEBX + 0x20)));
     _globalData_005ca128 = globalData_00a7ceb8 - _globalData_005ca128;
     globalData_005ca124 = globalData_00a7ceb4;
     globalData_00a7ceb8 = _globalData_005ca128;

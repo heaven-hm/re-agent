@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Run
  * Module    : menu
- * Signature : uint32_t MenuManager_Run(int32_t minimap)
+ * Signature : void MenuManager_Run(MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_Run(int32_t minimap)
+void MenuManager_Run(MenuManager * mm)
 {
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
   int32_t * ptrVal1;
   uint8_t * bytePtr2;
   int32_t intValue3;
@@ -33,7 +34,7 @@ uint32_t MenuManager_Run(int32_t minimap)
   intValue3 = minimap;
   bytePtr2 = (uint8_t *)(minimap + 0x27cc);
   if ((*(char *)(minimap + 0x282c) != '\0') && (*(char *)(minimap + 0x26bf) != '\0')) {
-    MenuManager_PlayMusic(minimap);
+    MenuManager_PlayMusic((MenuManager *)(uintptr_t)(minimap));
   }
   mode = *(int32_t *)(uintptr_t)(int64_t)((intValue3 + 0x27e0));
   if (mode != 0) {
@@ -58,10 +59,10 @@ uint32_t MenuManager_Run(int32_t minimap)
         ((mode = Keys_GetCount(), mode == 0 && (*(char *)(intValue3 + 0x26c4) == '\0')))) &&
        (*(int32_t *)(uintptr_t)(int64_t)((intValue3 + 0x27e8)) == 0)) {
       if (0xe10 < globalData_0057bae8) {
-        MenuManager_Free(intValue3);
-        Flow_SetRequest(8);
+        MenuManager_Free((void *)(uintptr_t)(intValue3));
+        Flow_SetRequest((int)(8));
         globalData_0057bae8 = 0;
-        return 0;
+        return;
       }
       globalData_0057bae8 = globalData_0057bae8 + 1;
     }
@@ -85,13 +86,13 @@ uint32_t MenuManager_Run(int32_t minimap)
   switch(igi_float_bits(*(int32_t *)(intValue3 + 0x28))) {
   case 0u:
   case 1065353216u:
-    MenuManager_OpenScreen(intValue3,*(uint32_t *)(intValue3 + 0x20),*(int32_t *)(intValue3 + 0x28) == 0);
+    MenuManager_OpenScreen((MenuManager *)(uintptr_t)(intValue3), (int)(*(uint32_t *)(intValue3 + 0x20)), (int)(*(int32_t *)(intValue3 + 0x28) == 0));
     goto label_0041831a;
   case 1073741824u:
-    MenuManager_ReadInput(intValue3);
+    MenuManager_ReadInput((MenuManager *)(uintptr_t)(intValue3));
     ptrVal10 = (int32_t *)(intValue3 + 0x27dc);
     ptrVal1 = (int32_t *)(intValue3 + 0x27d8);
-    Cursor_GetState(*(uint32_t *)(intValue3 + 0x27c8),ptrVal1,ptrVal10,&minimap,&stackInt_4);
+    Cursor_GetState((Cursor *)(uintptr_t)(*(uint32_t *)(intValue3 + 0x27c8)), (int *)(uintptr_t)(ptrVal1), (int *)(uintptr_t)(ptrVal10), (int *)(uintptr_t)(&minimap), (int *)(uintptr_t)(&stackInt_4));
     *bytePtr2 = (uint8_t)minimap;
     *(uint8_t *)(intValue3 + 0x27cd) = minimap != stackInt_4 & (uint8_t)minimap;
     *(bool *)(intValue3 + 0x27ce) = minimap == 0 && minimap != stackInt_4;
@@ -104,7 +105,7 @@ switchTable_004181b9_default:
     mode = *(int32_t *)(intValue3 + 0x34);
     if (mode != 0) {
       (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(mode + 0x1c) * 4))(mode);
-      return 0;
+      return;
     }
     intValue3 = *(int32_t *)(intValue3 + 0x30);
     if (intValue3 != 0) {
@@ -117,13 +118,13 @@ switchTable_004181b9_default:
     *bytePtr2 = 0;
     goto switchTable_004181b9_default;
   case 1082130432u:
-    MenuManager_Refresh(intValue3,0);
+    MenuManager_Refresh((MenuManager *)(uintptr_t)(intValue3), (int)(0));
 label_0041831a:
     *(uint32_t *)(intValue3 + 0xcc) = 0;
     *(uint32_t *)(intValue3 + 0xc4) = 0;
     *(uint32_t *)(intValue3 + 200) = 0;
     *(uint32_t *)(intValue3 + 0x28) = 5;
-    return 0;
+    return;
   case 1084227584u:
   case 1088421888u:
     if (*(int32_t *)(intValue3 + 0xcc) != 0x10) {
@@ -133,7 +134,7 @@ label_0041831a:
     if (*(int32_t *)(intValue3 + 200) == 0x10) {
       *(uint32_t *)(intValue3 + 0x28) = 2;
       Keys_Clear();
-      return 0;
+      return;
     }
     break;
   case 1086324736u:
@@ -144,8 +145,8 @@ label_0041831a:
     }
     if (*(int32_t *)(intValue3 + 200) == 0) {
       *(uint32_t *)(intValue3 + 0x28) = *(uint32_t *)(intValue3 + 0x2c);
-      MenuManager_ClosePopup(intValue3);
-      return 0;
+      MenuManager_ClosePopup((MenuManager *)(uintptr_t)(intValue3));
+      return;
     }
     break;
   case 1091567616u:
@@ -188,55 +189,56 @@ label_0041831a:
     }
     if (byteValue11) {
       *(uint32_t *)(intValue3 + 0x30) = 0;
-      MenuManager_Reset(intValue3);
+      MenuManager_Reset((MenuManager *)(uintptr_t)(intValue3));
       failed = Game_IsPaused();
       if (failed == '\0') {
-        Game_SetPaused(1);
-        return 0;
+        Game_SetPaused((char)(1));
+        return;
       }
     }
     else {
       failed = Game_IsPaused();
       if (failed != '\0') {
-        Game_SetPaused(0);
-        return 0;
+        Game_SetPaused((char)(0));
+        return;
       }
     }
     break;
   case 1092616192u:
-    MenuManager_Free(intValue3);
-    Flow_SetRequest(1);
-    return 0;
+    MenuManager_Free((void *)(uintptr_t)(intValue3));
+    Flow_SetRequest((int)(1));
+    return;
   case 0xb:
-    Flow_SetRequest(6);
+    Flow_SetRequest((int)(6));
     *(uint32_t *)(intValue3 + 0x28) = 9;
-    return 0;
+    return;
   case 0xc:
-    Flow_SetRequest(5);
+    Flow_SetRequest((int)(5));
     *(uint32_t *)(intValue3 + 0x28) = 9;
-    return 0;
+    return;
   case 0xd:
-    MenuManager_Free(intValue3);
-    Flow_SetRequest(4);
-    return 0;
+    MenuManager_Free((void *)(uintptr_t)(intValue3));
+    Flow_SetRequest((int)(4));
+    return;
   case 0xe:
-    MenuManager_OpenPopup(intValue3);
+    MenuManager_OpenPopup((MenuManager *)(uintptr_t)(intValue3));
     *(uint32_t *)(intValue3 + 0xcc) = 0;
     *(uint32_t *)(intValue3 + 200) = 0;
     *(uint32_t *)(intValue3 + 0xc4) = 0;
     *(uint32_t *)(intValue3 + 0x28) = 7;
-    return 0;
+    return;
   case 0xf:
     *(uint32_t *)(intValue3 + 0x28) = 2;
     *(uint32_t *)(intValue3 + 0xcc) = 0x10;
     *(uint32_t *)(intValue3 + 200) = 0x10;
     *(uint32_t *)(intValue3 + 0xc4) = 0x10;
-    return 0;
+    return;
   case 0x10:
     break;
   case 0x11:
     *(uint32_t *)(intValue3 + 0x28) = 9;
-    return 0;
+    return;
   }
-  return 0;
+  return;
+
 }

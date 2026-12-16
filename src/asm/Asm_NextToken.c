@@ -3,7 +3,7 @@
  *
  * Name      : Asm_NextToken
  * Module    : asm
- * Signature : uint32_t Asm_NextToken(int32_t lex, uint32_t token)
+ * Signature : int Asm_NextToken(void * arg1, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "asm.h"
 
-uint32_t Asm_NextToken(int32_t lex, uint32_t token)
+int Asm_NextToken(void * arg1, void * arg2)
 {
+  int32_t lex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t token = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t intValue1;
 
   do {
-    intValue1 = QvmLex_Scan(lex,token);
+    intValue1 = QvmLex_Scan((QvmToken *)(uintptr_t)(lex), (QvmLexer *)(uintptr_t)(token));
     if (intValue1 == 0) {
-      return 0;
+      return (int)(0);
     }
   } while (*((int32_t *)igi_ptr((uintptr_t)((lex + 0x2c4)))) == 1);
-  return 1;
+  return (int)(1);
+
 }

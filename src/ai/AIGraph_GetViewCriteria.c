@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_GetViewCriteria
  * Module    : ai
- * Signature : uint32_t AIGraph_GetViewCriteria(void)
+ * Signature : int AIGraph_GetViewCriteria(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_GetViewCriteria(void)
+int AIGraph_GetViewCriteria(void)
 {
-  return globalData_00a7b2d4;
+  return (int)(globalData_00a7b2d4);
+
 }

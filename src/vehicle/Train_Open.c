@@ -3,7 +3,7 @@
  *
  * Name      : Train_Open
  * Module    : vehicle
- * Signature : uint32_t Train_Open(void)
+ * Signature : void Train_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_Open(void)
+void Train_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -53,7 +53,7 @@ uint32_t Train_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0057bcb8) & 0xFFFFULL))),type);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bcb8) & 0xFFFFULL))),7,Train_GetInfo);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bcb8) & 0xFFFFULL))),1,Train_Run);
-  type = Sound_GetInfoEvent(Train_GetSoundSource);
+  type = Sound_GetInfoEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0057bcb8) & 0xFFFFULL))),type);
   type = Vehicle_GetControlEvent(Train_InputHandler);
   TaskType_SetHandler(globalData_0057bcb8,type);
@@ -75,7 +75,7 @@ uint32_t Train_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar10) << 16) | ((uint64_t)(globalData_0057bcb8) & 0xFFFFULL))),type);
   type = World_GetEvent0(Train_OnWorldEvent0);
   TaskType_SetHandler(globalData_0057bcb8,type);
-  globalData_0057bcbc = ParamTable_New(10);
+  globalData_0057bcbc = ParamTable_New((int)(10));
   _globalData_0057bce8 = 0xc0a00000;
   _globalData_0057bcec = 0x40a00000;
   type = Param_Real32(7,0);
@@ -98,5 +98,6 @@ uint32_t Train_Open(void)
   ParamTable_Add(globalData_0057bcbc,localVar_8e0,localVar_16c,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057bcbc,localVar_8e0,localVar_50,type);
-  return 0;
+  return;
+
 }

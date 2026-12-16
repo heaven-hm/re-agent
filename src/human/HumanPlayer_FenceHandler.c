@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_FenceHandler
  * Module    : human
- * Signature : uint32_t HumanPlayer_FenceHandler(int32_t human)
+ * Signature : void HumanPlayer_FenceHandler(HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_FenceHandler(int32_t human)
+void HumanPlayer_FenceHandler(HumanPlayer * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   float * floatPtr1;
   float floatValue2;
   char charValue3;
@@ -35,20 +36,21 @@ uint32_t HumanPlayer_FenceHandler(int32_t human)
     *floatPtr1 = floatValue2 + *floatPtr1;
     HumanView_Shake(*(uint32_t *)(human + 0x4ec),0x434ccccd,0x3c567750,0x2d);
     random = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(random);
+    floatValue5 = (long double)Random_Float((Random *)(uintptr_t)(random));
     *(float *)(human + 0xdcc) = (float)((floatValue5 + (long double)1.0) * (long double)0.4);
     random = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(random);
+    floatValue5 = (long double)Random_Float((Random *)(uintptr_t)(random));
     *(float *)(human + 0xdd0) = (float)((floatValue5 + (long double)1.0) * (long double)0.4);
     random = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(random);
+    floatValue5 = (long double)Random_Float((Random *)(uintptr_t)(random));
     *(float *)(human + 0xdd4) = (float)((floatValue5 + (long double)1.0) * (long double)0.4);
     random = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(random);
+    floatValue5 = (long double)Random_Float((Random *)(uintptr_t)(random));
     *(float *)(human + 0xdd8) = (float)((floatValue5 + (long double)1.0) * (long double)0.4);
     if (*floatPtr1 < *(float *)(human + 600)) {
       Sound_Play(*(uint32_t *)(human + 0x4ec),string_elfence_spark1_00539114);
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Asm_AddName
  * Module    : asm
- * Signature : int32_t Asm_AddName(int32_t valueA, uint8_t * name)
+ * Signature : int Asm_AddName(QvmAsm * a, const char * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "asm.h"
 
-int32_t Asm_AddName(int32_t valueA, uint8_t * name)
+int Asm_AddName(QvmAsm * a, const char * arg2)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg2));
   uint8_t byteValue1;
   uint32_t * uintPtr2;
   uint8_t * bytePtr3;
@@ -53,7 +55,7 @@ label_004bb1c4:
 label_004bb1c9:
     if (intValue4 == 0) {
       if (alloc != (uint32_t *)0x0) {
-        return intValue8;
+        return (int)(intValue8);
       }
       break;
     }
@@ -63,7 +65,7 @@ label_004bb1c9:
   alloc = (uint32_t *)Mem_Alloc(0x88,4);
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail((uint32_t *)(valueA + 0x2c),alloc);
+  List_AddTail((List *)(uintptr_t)((uint32_t *)(valueA + 0x2c)), (Node *)(uintptr_t)(alloc));
   uintValue6 = 0xffffffff;
   do {
     bytePtr3 = name;
@@ -86,5 +88,6 @@ label_004bb1c9:
     bytePtr3 = bytePtr3 + 1;
     bytePtr9 = bytePtr9 + 1;
   }
-  return intValue8;
+  return (int)(intValue8);
+
 }

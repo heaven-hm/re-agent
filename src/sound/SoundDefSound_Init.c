@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Init
  * Module    : sound
- * Signature : uint32_t SoundDefSound_Init(void)
+ * Signature : void SoundDefSound_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefSound_Init(void)
+void SoundDefSound_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -37,25 +37,26 @@ uint32_t SoundDefSound_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054d9b4) & 0xFFFFULL))),2,SoundDefSound_Delete);
   rootType = SoundSysMicrophone_GetPlayEvent(SoundDefSound_Play);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054d9b4) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetListEvent(SoundDefSound_Write);
+  rootType = Sound_GetListEvent();
   TaskType_SetHandler(globalData_0054d9b4,rootType);
-  rootType = Sound_GetFindEvent(SoundDefSound_Find);
+  rootType = Sound_GetFindEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054d9b4) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetNameEvent(SoundDefSound_GetName);
+  rootType = Sound_GetNameEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054d9b4) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetSetPosEvent(SoundDef_SetPos);
+  rootType = Sound_GetSetPosEvent();
   TaskType_SetHandler(globalData_0054d9b4,rootType);
-  rootType = Sound_GetSetVolumeEvent(SoundDefSound_SetVolume);
+  rootType = Sound_GetSetVolumeEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054d9b4) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetSetPitchEvent(SoundDefSound_SetPitch);
+  rootType = Sound_GetSetPitchEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0054d9b4) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetSetGlobalEvent(SoundDef_SetGlobal);
+  rootType = Sound_GetSetGlobalEvent();
   TaskType_SetHandler(globalData_0054d9b4,rootType);
-  rootType = Sound_GetRangeEvent(SoundDefSound_GetRange);
+  rootType = Sound_GetRangeEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054d9b4) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetDurationEvent(SoundDefSound_GetDuration);
+  rootType = Sound_GetDurationEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0054d9b4) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetStopEvent(SoundDefSound_Stop);
+  rootType = Sound_GetStopEvent();
   TaskType_SetHandler2(globalData_0054d9b4,rootType);
-  return 0;
+  return;
+
 }

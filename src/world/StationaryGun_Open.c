@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Open
  * Module    : world
- * Signature : uint32_t StationaryGun_Open(void)
+ * Signature : void StationaryGun_Open(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_Open(void)
+void StationaryGun_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -64,7 +64,7 @@ uint32_t StationaryGun_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_005be388) & 0xFFFFULL))),type);
   _globalData_005be380 = 0;
   _globalData_005be384 = 100000;
-  globalData_005be38c = ParamTable_New(8);
+  globalData_005be38c = ParamTable_New((int)(8));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005be38c,localVar_220,localVar_130,type);
   type = Param_Real32x9(7,0);
@@ -81,5 +81,6 @@ uint32_t StationaryGun_Open(void)
   ParamTable_Add(globalData_005be38c,localVar_220,localVar_38,type);
   type = Param_Int32(7,&globalData_005be380);
   ParamTable_Add(globalData_005be38c,localVar_220,localVar_34,type);
-  return 0;
+  return;
+
 }

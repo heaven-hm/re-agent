@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Add
  * Module    : script
- * Signature : uint32_t SymbolTable_Add(int32_t * table, char * name, uint32_t value)
+ * Signature : char * SymbolTable_Add(SymbolTable * arg1, const char * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Add(int32_t * table, char * name, uint32_t value)
+char * SymbolTable_Add(SymbolTable * arg1, const char * arg2, void * arg3)
 {
+  int32_t * table = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  char * name = (char *)igi_ptr((uintptr_t)(arg2));
+  uint32_t value = (uint32_t)igi_guest_addr((const void *)(arg3));
   char * charPtr1;
   char find;
   int32_t intValue3;
@@ -26,9 +29,9 @@ uint32_t SymbolTable_Add(int32_t * table, char * name, uint32_t value)
   char * charPtr7;
 
   charPtr1 = name;
-  find = SymbolTable_Find(table,&name,name);
+  find = SymbolTable_Find((SymbolTable *)(uintptr_t)(table), (Symbol **)(uintptr_t)(&name), (const char *)(uintptr_t)(name));
   if (find != '\0') {
-    Error_Show(string_Symbol_s_already_registered_i_00547e78,charPtr1);
+    Error_Show((const char *)(uintptr_t)(string_Symbol_s_already_registered_i_00547e78), charPtr1);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -69,7 +72,8 @@ uint32_t SymbolTable_Add(int32_t * table, char * name, uint32_t value)
   }
   *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)name + 4)) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)(name))) = 0;
-  intValue3 = SymbolTable_Hash(charPtr1,table[1]);
-  List_AddHead(*table + intValue3 * 0xc,name);
-  return *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)name + 8));
+  intValue3 = SymbolTable_Hash((const char *)(uintptr_t)(charPtr1), (unsigned int)(table[1]));
+  List_AddHead((List *)(uintptr_t)(*table + intValue3 * 0xc), (Node *)(uintptr_t)(name));
+  return (char *)igi_guest_ptr((uint32_t)(*(uint32_t *)igi_ptr((uintptr_t)((intptr_t)name + 8))));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FreeEvent
  * Module    : human
- * Signature : uint32_t HumanAI_FreeEvent(int32_t aiState, uint32_t * entry)
+ * Signature : void HumanAI_FreeEvent(HumanAI * ai, AIEvent * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_FreeEvent(int32_t aiState, uint32_t * entry)
+void HumanAI_FreeEvent(HumanAI * ai, AIEvent * e)
 {
-  List_Remove(entry);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
+  List_Remove((Node *)(uintptr_t)(entry));
   if (entry[0xb] != 0) {
-    TaskRef_Remove(entry[0xb]);
+    TaskRef_Remove((Task **)(uintptr_t)(entry[0xb]));
     entry[0xb] = 0;
   }
   if (entry[10] != 0) {
-    TaskRef_Remove(entry[10]);
+    TaskRef_Remove((Task **)(uintptr_t)(entry[10]));
     entry[10] = 0;
   }
   entry[1] = 0;
   *entry = 0;
-  List_AddTail(aiState + 0x810,entry);
+  List_AddTail((List *)(uintptr_t)(aiState + 0x810), (Node *)(uintptr_t)(entry));
   *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) = *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) + -1;
-  return 0;
+  return;
+
 }

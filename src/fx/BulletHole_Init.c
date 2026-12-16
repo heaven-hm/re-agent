@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Init
  * Module    : fx
- * Signature : uint32_t BulletHole_Init(void)
+ * Signature : void BulletHole_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t BulletHole_Init(void)
+void BulletHole_Init(void)
 {
   uint32_t alloc;
   uint16_t extraOutVar;
@@ -39,5 +39,6 @@ uint32_t BulletHole_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))),alloc);
   Pool_Init(&globalData_005c1108,4,100,4);
   Pool_Init(&globalData_005c1120,0x40,100,4);
-  return 0;
+  return;
+
 }

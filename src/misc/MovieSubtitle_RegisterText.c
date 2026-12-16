@@ -3,7 +3,7 @@
  *
  * Name      : MovieSubtitle_RegisterText
  * Module    : misc
- * Signature : uint32_t MovieSubtitle_RegisterText(uint32_t * out, uint32_t movie, uint32_t args)
+ * Signature : ScriptValue * MovieSubtitle_RegisterText(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t MovieSubtitle_RegisterText(uint32_t * out, uint32_t movie, uint32_t args)
+ScriptValue * MovieSubtitle_RegisterText(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t movie = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t intValue1;
   uint8_t ** uintPtrPtr2;
   long double argReal;
@@ -37,28 +40,28 @@ uint32_t MovieSubtitle_RegisterText(uint32_t * out, uint32_t movie, uint32_t arg
   uint8_t * stackPtrArray_418 [6];
   uint8_t stackBytes_400 [1024];
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   argString = Script_GetArgString(args,1,stackBytes_400,0x400);
-  argInt2 = Script_GetArgInt(args,2);
-  argInt3 = Script_GetArgInt(args,3);
-  argReal = (long double)Script_GetArgReal(args,4);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(2));
+  argInt3 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(3));
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(4));
   stackFloat_438 = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,5);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(5));
   stackFloat_434 = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,6);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(6));
   stackFloat_430 = (float)argReal;
-  argInt6 = Script_GetArgInt(args,7);
-  argReal = (long double)Script_GetArgReal(args,8);
+  argInt6 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(7));
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(8));
   stackFloat_42c = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,9);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(9));
   stackFloat_428 = (float)argReal;
-  argInt4 = Script_GetArgInt(args,10);
-  argReal = (long double)Script_GetArgReal(args,0xb);
+  argInt4 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(10));
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0xb));
   stackFloat_424 = (float)argReal;
-  argInt5 = Script_GetArgInt(args,0xc);
-  argReal = (long double)Script_GetArgReal(args,0xd);
+  argInt5 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0xc));
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0xd));
   stackFloat_420 = (float)argReal;
-  Movie_AddSubtitle(movie,&argString);
+  Movie_AddSubtitle((Movie *)(uintptr_t)(movie), (MovieSubtitleDef *)(uintptr_t)(&argString));
   stackPtrArray_418[0] = (uint8_t *)0xe;
   stackPtrArray_418[2] = (uint8_t *)0x0;
   stackPtrArray_418[3] = (uint8_t *)0x402c0000;
@@ -69,5 +72,6 @@ uint32_t MovieSubtitle_RegisterText(uint32_t * out, uint32_t movie, uint32_t arg
     uintPtrPtr2 = uintPtrPtr2 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_CreateHandler
  * Module    : human
- * Signature : uint32_t Human_CreateHandler(int32_t human)
+ * Signature : void Human_CreateHandler(Human * h)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,20 @@
  */
 #include "human.h"
 
-uint32_t Human_CreateHandler(int32_t human)
+void Human_CreateHandler(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t taskList3;
   uint32_t * uintPtr2;
   uint8_t * uintPtr3;
   int32_t intValue4;
 
-  QTaskList_Add(globalData_005bdc24,human);
-  AIDetection_Add(human);
-  taskList3 = Game_GetTaskList3(human);
-  QTaskList_Add(taskList3);
-  HumanCamera_AddHuman(human);
-  Human_Reset(human);
+  QTaskList_Add((QTaskList *)(uintptr_t)(globalData_005bdc24), (void *)(uintptr_t)(human));
+  AIDetection_Add((void *)(uintptr_t)(human));
+  taskList3 = Game_GetTaskList3();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  HumanCamera_AddHuman((Task *)(uintptr_t)(human));
+  Human_Reset((Human *)(uintptr_t)(human));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0xe0)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0xe8)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0xf0)))) = 0;
@@ -37,13 +38,13 @@ uint32_t Human_CreateHandler(int32_t human)
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0xf8)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((human + 0x100)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0xfc)))) = 0xffffffff;
-  WeaponSlots_Init(human + 0x4c4);
+  WeaponSlots_Init((Task **)(uintptr_t)(human + 0x4c4));
   *((uint8_t *)igi_ptr((uintptr_t)((human + 0x4d1)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((human + 0x4d2)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((human + 0x4d3)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((human + 0x4d0)))) = 1;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x4d4)))) = 0x3f800000;
-  taskList3 = HumanView_New(human);
+  taskList3 = HumanView_New((Task *)(uintptr_t)(human));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))) = taskList3;
   taskList3 = Shadow_New
                     (human,human + 2000,human + 0x7e8,((uint32_t *)igi_ptr((uintptr_t)((human + 0x7ec)))),
@@ -80,5 +81,6 @@ uint32_t Human_CreateHandler(int32_t human)
     uintPtr3 = uintPtr3 + 0x21;
     intValue4 = intValue4 + -1;
   } while (intValue4 != 0);
-  return 0;
+  return;
+
 }

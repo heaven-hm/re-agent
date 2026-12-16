@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_SaveState
  * Module    : vehicle
- * Signature : uint32_t Vehicle_SaveState(int32_t vector, int32_t * message)
+ * Signature : void Vehicle_SaveState(Vehicle * v, void ** msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_SaveState(int32_t vector, int32_t * message)
+void Vehicle_SaveState(Vehicle * v, void ** msg)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t * uintPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -55,5 +57,6 @@ uint32_t Vehicle_SaveState(int32_t vector, int32_t * message)
   uintPtr1[0x19] = *(uint32_t *)(vector + 0x734);
   uintPtr1[0x1a] = *(uint32_t *)(vector + 0x738);
   uintPtr1[0x1b] = *(uint32_t *)(vector + 0x73c);
-  return 0;
+  return;
+
 }

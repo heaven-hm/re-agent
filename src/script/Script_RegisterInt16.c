@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterInt16
  * Module    : script
- * Signature : uint32_t Script_RegisterInt16(uint32_t name, uint32_t var)
+ * Signature : void Script_RegisterInt16(const char * arg1, short * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t Script_RegisterInt16(uint32_t name, uint32_t var)
+void Script_RegisterInt16(const char * arg1, short * arg2)
 {
-  Script_RegisterSymbol(name,Script_Int16Value,var,2,0,1,1);
-  return 0;
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t var = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  Script_RegisterSymbol((const char *)(uintptr_t)(name), (void *)(uintptr_t)(Script_Int16Value), (void *)(uintptr_t)(var), (int)(2), (int)(0), (int)(1), (int)(1));
+  return;
+
 }

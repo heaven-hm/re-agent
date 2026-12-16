@@ -3,7 +3,7 @@
  *
  * Name      : Asm_AddArgCountFixup
  * Module    : asm
- * Signature : uint32_t * Asm_AddArgCountFixup(int32_t valueA, uint32_t position)
+ * Signature : AsmRef * Asm_AddArgCountFixup(QvmAsm * a, int pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "asm.h"
 
-uint32_t * Asm_AddArgCountFixup(int32_t valueA, uint32_t position)
+AsmRef * Asm_AddArgCountFixup(QvmAsm * a, int pos)
 {
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
+  uint32_t position = (uint32_t)(pos);
   uint32_t * alloc;
 
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x10,4))));
   alloc[2] = position;
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail(valueA + 0x44,alloc);
-  return alloc;
+  List_AddTail((List *)(uintptr_t)(valueA + 0x44), (Node *)(uintptr_t)(alloc));
+  return (AsmRef *)(alloc);
+
 }

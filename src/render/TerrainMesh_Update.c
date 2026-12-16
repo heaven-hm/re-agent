@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_Update
  * Module    : render
- * Signature : uint32_t TerrainMesh_Update(void)
+ * Signature : void TerrainMesh_Update(void)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t TerrainMesh_Update(void)
+void TerrainMesh_Update(void)
 {
   float floatValue1;
   float floatValue2;
@@ -69,5 +69,6 @@ uint32_t TerrainMesh_Update(void)
   if (globalData_00b16ca4 != 0) {
     TerrainMesh_Build();
   }
-  return 0;
+  return;
+
 }

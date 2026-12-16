@@ -3,7 +3,7 @@
  *
  * Name      : Gun_Reset
  * Module    : weapon
- * Signature : uint32_t Gun_Reset(int32_t group)
+ * Signature : void Gun_Reset(Gun * g)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_Reset(int32_t group)
+void Gun_Reset(Gun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   *(uint8_t *)(group + 0xf0) = 0;
   *(uint8_t *)(group + 0x134) = 0;
   *(uint32_t *)(group + 0x13c) = 0;
@@ -28,5 +29,6 @@ uint32_t Gun_Reset(int32_t group)
   *(uint32_t *)(group + 0x1a0) = 0;
   *(uint32_t *)(group + 0x198) = 0;
   *(uint32_t *)(group + 0x1ac) = 0;
-  return 0;
+  return;
+
 }

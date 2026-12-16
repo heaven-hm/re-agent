@@ -3,7 +3,7 @@
  *
  * Name      : GOIsBlood
  * Module    : misc
- * Signature : uint32_t GOIsBlood(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * GOIsBlood(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "misc.h"
 
-uint32_t GOIsBlood(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * GOIsBlood(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint8_t argInt;
   int32_t intValue2;
   uint8_t ** uintPtrPtr3;
   uint8_t * stackPtrArray_18 [6];
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   stackPtrArray_18[0] = (uint8_t *)0x0;
   stackPtrArray_18[2] = (uint8_t *)0x0;
   stackPtrArray_18[3] = (uint8_t *)0x0;
@@ -34,5 +37,6 @@ uint32_t GOIsBlood(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr3 = uintPtrPtr3 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_SetBinding
  * Module    : menu
- * Signature : uint32_t ControlsMenu_SetBinding(int32_t cameraMode, int32_t row, uint32_t key)
+ * Signature : void ControlsMenu_SetBinding(ControlsMenu * cm, int arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_SetBinding(int32_t cameraMode, int32_t row, uint32_t key)
+void ControlsMenu_SetBinding(ControlsMenu * cm, int arg2, int arg3)
 {
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
+  int32_t row = (int32_t)(arg2);
+  uint32_t key = (uint32_t)(arg3);
   int32_t intValue1;
   int32_t intValue2;
   uint32_t string;
@@ -25,9 +28,10 @@ uint32_t ControlsMenu_SetBinding(int32_t cameraMode, int32_t row, uint32_t key)
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((cameraMode + 0x154 + row * 4))));
   *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x254 + row * 4)))) = key;
   if (intValue1 != 0) {
-    Config_GetKey(key,0,&cameraMode);
-    string = MenuManager_GetString(*((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x44)))),cameraMode);
-    Text_SetString(intValue1,string);
+    Config_GetKey((int)(key), (int *)(uintptr_t)(0), (const char **)(uintptr_t)(&cameraMode));
+    string = MenuManager_GetString((MenuManager *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x44))))), (const char *)(uintptr_t)(cameraMode));
+    Text_SetString((Text *)(uintptr_t)(intValue1), (const char *)(uintptr_t)(string));
   }
-  return 0;
+  return;
+
 }

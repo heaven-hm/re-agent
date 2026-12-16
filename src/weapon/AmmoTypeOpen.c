@@ -3,7 +3,7 @@
  *
  * Name      : AmmoTypeOpen
  * Module    : weapon
- * Signature : uint32_t AmmoTypeOpen(void)
+ * Signature : void AmmoTypeOpen(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t AmmoTypeOpen(void)
+void AmmoTypeOpen(void)
 {
   Script_RegisterFunction(string_DefineAmmoType_005408d0,DefineAmmoType,0,0xffffffff);
   AmmoType_LoadAll();
-  return 0;
+  return;
+
 }

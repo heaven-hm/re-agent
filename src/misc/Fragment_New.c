@@ -3,7 +3,7 @@
  *
  * Name      : Fragment_New
  * Module    : misc
- * Signature : int32_t Fragment_New(int32_t entry, uint32_t position, uint32_t velocity, int32_t kind, double size)
+ * Signature : Fragment * Fragment_New(Explosion * e, Vec3d * pos, Vec3f * vel, int arg4, float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "misc.h"
 
-int32_t Fragment_New(int32_t entry, uint32_t position, uint32_t velocity, int32_t kind, double size)
+Fragment * Fragment_New(Explosion * e, Vec3d * pos, Vec3f * vel, int arg4, float arg5)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
+  uint32_t velocity = (uint32_t)igi_guest_addr((const void *)(vel));
+  int32_t kind = (int32_t)(arg4);
+  double size = (double)(arg5);
   float floatValue1;
   uint32_t random;
   int32_t intValue3;
@@ -24,14 +29,14 @@ int32_t Fragment_New(int32_t entry, uint32_t position, uint32_t velocity, int32_
   uint8_t localVar_28 [40];
 
   random = Game_GetRandom();
-  floatValue4 = (long double)Random_Float(random);
-  random = Game_GetRandom((float)(floatValue4 * (long double)0.03141593));
-  floatValue4 = (long double)Random_Float(random);
-  random = Game_GetRandom((float)(floatValue4 * (long double)0.03141593));
-  floatValue4 = (long double)Random_Float(random);
-  Matrix_SetEuler(localVar_28,(float)(floatValue4 * (long double)0.03141593));
+  floatValue4 = (long double)Random_Float((Random *)(uintptr_t)(random));
+  random = Game_GetRandom();
+  floatValue4 = (long double)Random_Float((Random *)(uintptr_t)(random));
+  random = Game_GetRandom();
+  floatValue4 = (long double)Random_Float((Random *)(uintptr_t)(random));
+  Matrix_SetEuler((Matrix *)(uintptr_t)((Matrix *)(localVar_28)), (float)((float)((float)(floatValue4 * (long double)0.03141593))), (float)((float)0), (float)((float)0));
   intValue3 = SimpointObjContainer_Add
-                    (*(uint32_t *)(entry + 0x80),globalData_005c1156,position,localVar_28,velocity);
+                    ((SimpointObjContainer *)(uintptr_t)(*(uint32_t *)(entry + 0x80)), (uint16_t)(globalData_005c1156), (Vec3d *)(uintptr_t)(position), (Matrix *)(uintptr_t)(localVar_28), (Vec3f *)(uintptr_t)(velocity));
   floatValue1 = size * 0.00048828125;
   random = *(uint32_t *)(*(int32_t *)(entry + 0x80) + 0x20);
   *(float *)(intValue3 + 0x110) = floatValue1;
@@ -43,7 +48,8 @@ int32_t Fragment_New(int32_t entry, uint32_t position, uint32_t velocity, int32_
   *(uint32_t *)(intValue3 + 0x10c) = 0;
   *(int32_t *)(intValue3 + 0x104) = kind;
   if (kind != 0) {
-    Fragment_InitSmoke(intValue3,size + size);
+    Fragment_InitSmoke((Fragment *)(uintptr_t)(intValue3), (float)(size + size));
   }
-  return intValue3;
+  return (Fragment *)igi_guest_ptr((uint32_t)(intValue3));
+
 }

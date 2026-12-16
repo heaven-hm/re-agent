@@ -3,7 +3,7 @@
  *
  * Name      : File_Shutdown
  * Module    : core
- * Signature : uint32_t File_Shutdown(void)
+ * Signature : void File_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t File_Shutdown(void)
+void File_Shutdown(void)
 {
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
@@ -24,10 +24,11 @@ uint32_t File_Shutdown(void)
   uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00943970));
   uintPtr2 = globalData_00943970;
   while (uintPtr1 = uintPtr3, uintPtr1 != (uint32_t *)0x0) {
-    Script_FreeRefBlock(uintPtr2);
+    Script_FreeRefBlock((Node *)(uintptr_t)(uintPtr2));
     uintPtr2 = uintPtr1;
     uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
   }
   LocalDevice_Unregister();
-  return 0;
+  return;
+
 }

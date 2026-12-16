@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_WarnLeaks
  * Module    : qtask
- * Signature : uint32_t TaskType_WarnLeaks(void)
+ * Signature : void TaskType_WarnLeaks(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_WarnLeaks(void)
+void TaskType_WarnLeaks(void)
 {
   uint32_t name;
   char * charPtr2;
@@ -25,11 +25,12 @@ uint32_t TaskType_WarnLeaks(void)
   charPtr2 = &globalData_00af5f05;
   do {
     if (*charPtr2 != '\0') {
-      name = TaskType_GetName(intValue3);
-      Warning_Show(string_QTasktype_s_not_deallocated_0053616c,name);
+      name = TaskType_GetName((uint16_t)(intValue3));
+      Warning_Show((const char *)(uintptr_t)(string_QTasktype_s_not_deallocated_0053616c), name);
     }
     charPtr2 = charPtr2 + 0x30;
     intValue3 = intValue3 + 1;
   } while ((int32_t)charPtr2 < 0xafa705);
-  return 0;
+  return;
+
 }

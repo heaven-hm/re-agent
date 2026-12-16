@@ -3,7 +3,7 @@
  *
  * Name      : Car_GetControlInfo
  * Module    : vehicle
- * Signature : uint32_t Car_GetControlInfo(uint32_t count, int32_t * arg)
+ * Signature : void Car_GetControlInfo(Car * c, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_GetControlInfo(uint32_t count, int32_t * arg)
+void Car_GetControlInfo(Car * c, int * arg2)
 {
+  uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
 
   intValue1 = *arg;
   if ((intValue1 < 0) || (4 < intValue1)) {
     arg[1] = 0;
-    return 0;
+    return;
   }
   arg[1] = (int32_t)(&globalPointer_string_dGamma_0053bdb0 + intValue1 * 4);
-  return 0;
+  return;
+
 }

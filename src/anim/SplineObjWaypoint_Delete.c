@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_Delete
  * Module    : anim
- * Signature : uint32_t SplineObjWaypoint_Delete(int32_t weight)
+ * Signature : void SplineObjWaypoint_Delete(Waypoint * w)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjWaypoint_Delete(int32_t weight)
+void SplineObjWaypoint_Delete(Waypoint * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t next;
@@ -26,16 +27,16 @@ uint32_t SplineObjWaypoint_Delete(int32_t weight)
   uint16_t extraOutVar;
 
   intValue1 = *(int32_t *)(weight + 0x14);
-  next = Task_FindNext(weight,globalData_00a7a620);
-  prev = Task_FindPrev(weight,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
-  child = Task_FindChild(weight,globalData_00a7a620);
+  next = Task_FindNext((Task *)(uintptr_t)(weight), (uint16_t)(globalData_00a7a620));
+  prev = Task_FindPrev((Task *)(uintptr_t)(weight), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
+  child = Task_FindChild((Task *)(uintptr_t)(weight), (uint16_t)(globalData_00a7a620));
   *(int32_t *)(weight + 0xf0) = child;
   if (child != 0) {
-    MenuManager_Free(child);
+    MenuManager_Free((void *)(uintptr_t)(child));
   }
   if (prev == 0) {
     if (next != 0) {
-      MenuManager_Free(*(uint32_t *)(next + 0xf0));
+      MenuManager_Free((void *)(uintptr_t)(*(uint32_t *)(next + 0xf0)));
       *(uint32_t *)(next + 0xf0) = 0;
     }
   }
@@ -55,5 +56,6 @@ uint32_t SplineObjWaypoint_Delete(int32_t weight)
   if (*(char *)(weight + 0x1a0) != '\0') {
     DynCube_Remove(*(uint32_t *)(weight + 0x19c),weight);
   }
-  return 0;
+  return;
+
 }

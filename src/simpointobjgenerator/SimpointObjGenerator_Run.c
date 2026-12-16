@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjGenerator_Run
  * Module    : simpointobjgenerator
- * Signature : uint32_t SimpointObjGenerator_Run(int32_t group)
+ * Signature : void SimpointObjGenerator_Run(SimpointObjGenerator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "simpointobjgenerator.h"
 
-uint32_t SimpointObjGenerator_Run(int32_t group)
+void SimpointObjGenerator_Run(SimpointObjGenerator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   uint32_t type;
   float stackFloat_c;
   float stackFloat_8;
@@ -34,9 +35,10 @@ uint32_t SimpointObjGenerator_Run(int32_t group)
     stackFloat_8 = *(float *)(group + 0x140) * 4096.0;
     stackFloat_4 = *(float *)(group + 0x144) * 4096.0;
     type = SimpointObj_GetType(group + 0x20,group + 0x70,&stackFloat_c);
-    SimpointObjContainer_Add(*(uint32_t *)(group + 0x138),type);
+    SimpointObjContainer_Add((SimpointObjContainer *)(uintptr_t)((SimpointObjContainer *)(*(uint32_t *)(group + 0x138))), (uint16_t)((uint16_t)(type)), (Vec3d *)(uintptr_t)((Vec3d *)0), (Matrix *)(uintptr_t)((Matrix *)0), (Vec3f *)(uintptr_t)((Vec3f *)0));
     *(int32_t *)(group + 0xf0) = *(int32_t *)(group + 0x128) * 0x1e;
   }
   *(int32_t *)(group + 0xf0) = *(int32_t *)(group + 0xf0) + -1;
-  return 0;
+  return;
+
 }

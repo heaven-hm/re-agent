@@ -3,7 +3,7 @@
  *
  * Name      : Asm_FindLabel
  * Module    : asm
- * Signature : uint32_t Asm_FindLabel(int32_t valueA, uint32_t name)
+ * Signature : AsmLabel * Asm_FindLabel(QvmAsm * a, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,14 @@
  */
 #include "asm.h"
 
-uint32_t Asm_FindLabel(int32_t valueA, uint32_t name)
+AsmLabel * Asm_FindLabel(QvmAsm * a, const char * arg2)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t localVar_4;
 
   localVar_4 = 0;
-  SymbolTable_Lookup(*(uint32_t *)(valueA + 0x1c),&localVar_4,name);
-  return localVar_4;
+  SymbolTable_Lookup((SymbolTable *)(uintptr_t)(*(uint32_t *)(valueA + 0x1c)), (void **)(uintptr_t)(&localVar_4), (const char *)(uintptr_t)(name));
+  return (AsmLabel *)igi_guest_ptr((uint32_t)(localVar_4));
+
 }

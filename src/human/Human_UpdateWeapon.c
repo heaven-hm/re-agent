@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdateWeapon
  * Module    : human
- * Signature : uint32_t Human_UpdateWeapon(int32_t human)
+ * Signature : void Human_UpdateWeapon(Human * h)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_UpdateWeapon(int32_t human)
+void Human_UpdateWeapon(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   float floatValue2;
   int32_t get;
@@ -51,11 +52,11 @@ uint32_t Human_UpdateWeapon(int32_t human)
 
   intValue1 = *(int32_t *)(human + 0x4ec);
   *(uint8_t *)(human + 0x4d3) = 0;
-  get = WeaponSlots_Get(human + 0x4c4,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
   if (get != 0) {
-    type = Weapon_GetType(get);
-    HumanView_GetEye(&localVar_40,*(uint32_t *)(human + 0x4ec));
-    HumanView_GetMatrix(localVar_28,*(uint32_t *)(human + 0x4ec));
+    type = Weapon_GetType((void *)(uintptr_t)(get));
+    HumanView_GetEye((double *)(uintptr_t)(&localVar_40), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
+    HumanView_GetMatrix((Matrix *)(uintptr_t)(localVar_28), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
     localVar_48 = 0;
     localVar_44 = 0;
     localVar_88 = *(float *)(human + 0x688);
@@ -102,5 +103,6 @@ uint32_t Human_UpdateWeapon(int32_t human)
     *(float *)(intValue1 + 0x128) = (localVar_5c + *(float *)(intValue1 + 0x128)) * 0.9;
     *(float *)(intValue1 + 0x134) = (localVar_58 + *(float *)(intValue1 + 0x134)) * 0.9;
   }
-  return 0;
+  return;
+
 }

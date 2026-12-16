@@ -3,7 +3,7 @@
  *
  * Name      : AI_AimThrow
  * Module    : ai
- * Signature : uint32_t AI_AimThrow(uint32_t * outMatrix, float * outVec, int32_t object, double * from, double scale)
+ * Signature : void AI_AimThrow(Matrix * arg1, float * arg2, ViewObj * obj, const double * arg4, float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "ai.h"
 
-uint32_t AI_AimThrow(uint32_t * outMatrix, float * outVec, int32_t object, double * from, double scale)
+void AI_AimThrow(Matrix * arg1, float * arg2, ViewObj * obj, const double * arg4, float arg5)
 {
+  uint32_t * outMatrix = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  float * outVec = (float *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
+  double * from = (double *)igi_ptr((uintptr_t)(arg4));
+  double scale = (double)(arg5);
   int32_t intValue1;
   uint64_t * uintPtr2;
   double ** doublePtrPtr3;
@@ -48,7 +53,7 @@ uint32_t AI_AimThrow(uint32_t * outMatrix, float * outVec, int32_t object, doubl
   apdStack_8c[4] = &localVar_68;
   stackInt_78 = object;
   apdStack_8c[3] = (double *)0x452956;
-  HumanAI_GetTargetPos();
+  HumanAI_GetTargetPos((Vec3d *)(uintptr_t)((Vec3d *)0), (HumanAI *)(uintptr_t)((HumanAI *)0));
   localVar_68 = localVar_68 - *from;
   localVar_60 = localVar_60 - from[1];
   localVar_58 = localVar_58 - from[2];
@@ -69,7 +74,7 @@ uint32_t AI_AimThrow(uint32_t * outMatrix, float * outVec, int32_t object, doubl
     doublePtrPtr3 = doublePtrPtr3 + 1;
   }
   floatValue4 = (long double)Vec3d_PitchAngle();
-  Matrix_SetRotX(&localVar_28,(float)floatValue4);
+  Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_28), (float)((float)floatValue4));
   localVar_50 = (double)((uint64_t)(((uint64_t)(localVar_18 * *(float *)(object + 0x54) +
                               localVar_c * *(float *)(object + 0x58) +
                               localVar_24 * *(float *)(object + 0x50)) << 32) | ((uint64_t)(localVar_1c * *(float *)(object + 0x54) +
@@ -101,5 +106,6 @@ uint32_t AI_AimThrow(uint32_t * outMatrix, float * outVec, int32_t object, doubl
   *outVec = (float)(((long double)localVar_68 * (long double)1.1) / (long double)scale);
   outVec[1] = (float)(localVar_60 * 1.1) / scale;
   outVec[2] = scale * 22.300444 + (float)(localVar_58 * 1.1) / scale;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_GetList
  * Module    : anim
- * Signature : uint8_t * AnimTask_GetList(void)
+ * Signature : void * AnimTask_GetList(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "anim.h"
 
-uint8_t * AnimTask_GetList(void)
+void * AnimTask_GetList(void)
 {
-  return &globalData_00a76c28;
+  return (void *)(&globalData_00a76c28);
+
 }

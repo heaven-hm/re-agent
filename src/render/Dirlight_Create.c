@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Create
  * Module    : render
- * Signature : uint32_t Dirlight_Create(int32_t delta)
+ * Signature : void Dirlight_Create(Dirlight * dl)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t Dirlight_Create(int32_t delta)
+void Dirlight_Create(Dirlight * dl)
 {
+  int32_t delta = (int32_t)igi_guest_addr((const void *)(dl));
   int32_t * ptrVal1;
 
   *(uint32_t *)(delta + 0x20) = globalData_00a44344;
@@ -37,6 +38,7 @@ uint32_t Dirlight_Create(int32_t delta)
   globalData_00ba1e08 = globalData_00ba1e08 + 1;
   *(int32_t **)(delta + 0x60) = ptrVal1;
   *ptrVal1 = delta;
-  LightSource_Add(delta);
-  return 0;
+  LightSource_Add((void *)(uintptr_t)(delta));
+  return;
+
 }

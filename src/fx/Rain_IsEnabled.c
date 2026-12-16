@@ -3,7 +3,7 @@
  *
  * Name      : Rain_IsEnabled
  * Module    : fx
- * Signature : uint32_t Rain_IsEnabled(void)
+ * Signature : int Rain_IsEnabled(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "fx.h"
 
-uint32_t Rain_IsEnabled(void)
+int Rain_IsEnabled(void)
 {
-  return globalData_00543c58;
+  return (int)(globalData_00543c58);
+
 }

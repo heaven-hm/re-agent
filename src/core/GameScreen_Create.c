@@ -3,7 +3,7 @@
  *
  * Name      : GameScreen_Create
  * Module    : core
- * Signature : uint32_t GameScreen_Create(int32_t text)
+ * Signature : void GameScreen_Create(GameScreen * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t GameScreen_Create(int32_t text)
+void GameScreen_Create(GameScreen * s)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   int32_t get;
   uint32_t world;
   uint32_t world2;
@@ -37,16 +38,17 @@ uint32_t GameScreen_Create(int32_t text)
     stackUint_8 = 0x3e99999a;
     stackUint_4 = 0x3e99999a;
   }
-  get = Game_Get(0,0,0,0,0x3f800000);
+  get = Game_Get();
   world = Game_GetWorld(get + 0x60);
-  world = Viewport_New(text,stackUint_4,stackUint_8,stackUint_c,stackUint_10,world);
+  world = Viewport_New((void *)(uintptr_t)((void *)(text)), (float)((float)(stackUint_4)), (float)((float)(stackUint_8)), (float)((float)(stackUint_c)), (float)((float)(stackUint_10)), (void *)(uintptr_t)((void *)(world)), (Camera *)(uintptr_t)((Camera *)0), (int)((int)0), (int)((int)0), (int)((int)0), (int)((int)0), (float)((float)0));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = world;
   FadeOutStart_New(world);
   world2 = Game_GetWorld();
   TerraDrawTask_New(world,world2);
   GlowTask_New(world);
   FadeOutEnd_New(world);
-  _globalData_005c8a20 = StatusScreen_New(text);
+  _globalData_005c8a20 = StatusScreen_New((void *)(uintptr_t)(text));
   DebugText_New(text,1);
-  return 0;
+  return;
+
 }

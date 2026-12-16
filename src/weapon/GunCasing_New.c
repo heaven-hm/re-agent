@@ -26,8 +26,8 @@ int32_t GunCasing_New(uint32_t parent, uint32_t * position, uint32_t * velocity,
   uint32_t * uintPtr7;
 
   intValue1 = Task_New(parent,globalData_005be3c4,0);
-  find = VirModel_Find(model);
-  RigidDynCubeObj_SetModel(intValue1,find);
+  find = VirModel_Find((const char *)(uintptr_t)(model));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(intValue1), (void **)(uintptr_t)(find));
   uintPtr7 = (uint32_t *)(intValue1 + 0x20);
   for (intValue6 = 6; intValue6 != 0; intValue6 = intValue6 + -1) {
     *uintPtr7 = *position;
@@ -44,14 +44,13 @@ int32_t GunCasing_New(uint32_t parent, uint32_t * position, uint32_t * velocity,
     uintPtr7 = uintPtr7 + 1;
   }
   *(uint32_t *)(intValue1 + 0xf0) = 0x13;
-  find = Game_GetRandom(2);
+  find = Game_GetRandom();
   uintValue3 = Random_Int(find);
-  find = Game_GetRandom(5);
+  find = Game_GetRandom();
   uintValue4 = Random_Int(find);
-  find = Game_GetRandom(5);
+  find = Game_GetRandom();
   uintValue5 = Random_Int(find);
   Matrix_SetEuler
-            (intValue1 + 0xf4,(float)uintValue3 * 0.017453292,(float)uintValue4 * 0.017453292,
-             (float)uintValue5 * 0.017453292);
+            ((Matrix *)(uintptr_t)(intValue1 + 0xf4), (float)((float)uintValue3 * 0.017453292), (float)((float)uintValue4 * 0.017453292), (float)((float)uintValue5 * 0.017453292));
   return intValue1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Update
  * Module    : cutscene
- * Signature : uint32_t CutScene_Update(int32_t count)
+ * Signature : void CutScene_Update(CutScene * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_Update(int32_t count)
+void CutScene_Update(CutScene * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   bool byteValue1;
   float floatValue2;
   int32_t child;
@@ -43,15 +44,15 @@ uint32_t CutScene_Update(int32_t count)
   localVar_344 = 0.0;
   localVar_340 = (float)*(int32_t *)(count + 100) / (float)_globalData_00a76c54;
   EditCamera_GetType();
-  child = Task_FindChild();
+  child = Task_FindChild((Task *)(uintptr_t)((Task *)0), (uint16_t)((uint16_t)0));
   if (child != 0) {
     uintValue7 = *(uint32_t *)(count + 0x6c);
     floatPtr5 = &localVar_344;
     EditCamera_GetType();
-    child2 = Task_FindChild();
-    CutScene_CollectKeys(localVar_320,&localVar_348,child2,floatPtr5,uintValue7);
+    child2 = Task_FindChild((Task *)(uintptr_t)((Task *)0), (uint16_t)((uint16_t)0));
+    CutScene_CollectKeys((CutKey *)(uintptr_t)(localVar_320), (int *)(uintptr_t)(&localVar_348), (EditCamera *)(uintptr_t)(child2), (float *)(uintptr_t)(floatPtr5), (float)(uintValue7));
     if (localVar_348 != 0) {
-      CutScene_UnwrapAngles();
+      CutScene_UnwrapAngles((CutKey *)(uintptr_t)((CutKey *)0), (int)((int)0));
       child = 0;
       if (0 < localVar_348) {
         floatPtr5 = localVar_31c;
@@ -78,10 +79,10 @@ uint32_t CutScene_Update(int32_t count)
         *(int32_t *)(count + 0x20c) = intValue6;
         localVar_33c = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_33c), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
       }
-      key = (int32_t *)CutScene_GetKey(localVar_320,localVar_348,intValue6 + -1);
-      key2 = (int32_t *)CutScene_GetKey(localVar_320,localVar_348,intValue6);
-      key3 = (int32_t *)CutScene_GetKey(localVar_320,localVar_348,intValue6 + 1);
-      key4 = (int32_t *)CutScene_GetKey(localVar_320,localVar_348,intValue6 + 2);
+      key = (int32_t *)CutScene_GetKey((CutKey *)(uintptr_t)(localVar_320), (int)(localVar_348), (int)(intValue6 + -1));
+      key2 = (int32_t *)CutScene_GetKey((CutKey *)(uintptr_t)(localVar_320), (int)(localVar_348), (int)(intValue6));
+      key3 = (int32_t *)CutScene_GetKey((CutKey *)(uintptr_t)(localVar_320), (int)(localVar_348), (int)(intValue6 + 1));
+      key4 = (int32_t *)CutScene_GetKey((CutKey *)(uintptr_t)(localVar_320), (int)(localVar_348), (int)(intValue6 + 2));
       if (*(char *)(*key + 0x94) == '\0') {
         key = key2;
       }
@@ -94,5 +95,6 @@ uint32_t CutScene_Update(int32_t count)
       CutScene_Interpolate(count,&key,(double)localVar_340,(double)localVar_344,localVar_33c);
     }
   }
-  return 0;
+  return;
+
 }

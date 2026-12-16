@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Init
  * Module    : fx
- * Signature : uint32_t Smoke_Init(void)
+ * Signature : void Smoke_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t Smoke_Init(void)
+void Smoke_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -75,7 +75,7 @@ uint32_t Smoke_Init(void)
   _globalData_0057bddc = 0x40490fdb;
   _globalData_0057be30 = 0;
   _globalData_0057be34 = 0x3f800000;
-  _globalData_0057be40 = VirModel_Add(string_1729_01_1_0053c174);
+  _globalData_0057be40 = VirModel_Add((const char *)(uintptr_t)(string_1729_01_1_0053c174));
   type = EditorRigidObj_GetType(0,0);
   type = TaskType_New(string_Smoke_0053c128,0x178,type);
   _globalData_0057be00 = ((uint32_t)(((uint64_t)(globalData_0057be00_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
@@ -93,7 +93,7 @@ uint32_t Smoke_Init(void)
   type = RigidDynCubeObj_GetEvent4(Smoke_Move);
   TaskType_SetHandler(_globalData_0057be00 & 0xffff,type);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057be00) & 0xFFFFULL))),4,0);
-  globalData_0057be10 = ParamTable_New(0x15);
+  globalData_0057be10 = ParamTable_New((int)(0x15));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057be10,localVar_178,localVar_150,type);
   type = Param_Angle(7,&globalData_0057be08);
@@ -136,10 +136,11 @@ uint32_t Smoke_Init(void)
   ParamTable_Add(globalData_0057be10,localVar_178,localVar_d4,type);
   type = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057be10,localVar_178,localVar_8,type);
-  Script_RegisterConstant(string_TASKTYPE_SMOKE_0053c164,_globalData_0057be00 & 0xffff);
-  globalData_0057bdc8 = Game_AddSprite(string_fireball_spr_0053c154);
-  globalData_0057be44 = Game_AddSprite(string_blood1_spr_0053c148);
-  globalData_0057be4c = Game_AddSprite(string_smoke1_spr_0053c13c);
-  globalData_0057be48 = Game_AddSprite(string_smoke2_spr_0053c130);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_SMOKE_0053c164), (int)(_globalData_0057be00 & 0xffff));
+  globalData_0057bdc8 = Game_AddSprite((const char *)(uintptr_t)(string_fireball_spr_0053c154));
+  globalData_0057be44 = Game_AddSprite((const char *)(uintptr_t)(string_blood1_spr_0053c148));
+  globalData_0057be4c = Game_AddSprite((const char *)(uintptr_t)(string_smoke1_spr_0053c13c));
+  globalData_0057be48 = Game_AddSprite((const char *)(uintptr_t)(string_smoke2_spr_0053c130));
+  return;
+
 }

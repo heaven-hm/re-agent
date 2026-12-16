@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_Register
  * Module    : core
- * Signature : uint32_t LevelTimer_Register(int32_t timeValue)
+ * Signature : void LevelTimer_Register(LevelTimer * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "core.h"
 
-uint32_t LevelTimer_Register(int32_t timeValue)
+void LevelTimer_Register(LevelTimer * t)
 {
+  int32_t timeValue = (int32_t)igi_guest_addr((const void *)(t));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(timeValue + 0x68) == '\0') {
     *(uint8_t *)(timeValue + 0x68) = 1;
-    Task_GetName(stackBytes_c0,timeValue);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(timeValue));
     Game_DataSymbolLoad(stackBytes_80,string_s_isRun_0053ba44,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,timeValue + 0x60);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(timeValue + 0x60));
     Game_DataSymbolLoad(stackBytes_80,string_s_nTick_00541254,stackBytes_c0);
-    Script_RegisterInt(stackBytes_80,timeValue + 100);
+    Script_RegisterInt((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(timeValue + 100));
   }
-  return 0;
+  return;
+
 }

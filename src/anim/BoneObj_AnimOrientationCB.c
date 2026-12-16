@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimOrientationCB
  * Module    : anim
- * Signature : uint32_t BoneObj_AnimOrientationCB(float * out, int32_t * bone, int32_t * inst)
+ * Signature : int BoneObj_AnimOrientationCB(Quat * arg1, Bone * arg2, AnimInst * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_AnimOrientationCB(float * out, int32_t * bone, int32_t * inst)
+int BoneObj_AnimOrientationCB(Quat * arg1, Bone * arg2, AnimInst * arg3)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  int32_t * bone = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t * inst = (int32_t *)igi_ptr((uintptr_t)(arg3));
   float floatValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -50,7 +53,7 @@ uint32_t BoneObj_AnimOrientationCB(float * out, int32_t * bone, int32_t * inst)
     out[2] = entryOffset3[2];
     out[3] = entryOffset3[3];
     out[4] = 0.0;
-    return 0;
+    return (int)(0);
   }
   floatValue1 = (float)inst[0xb];
   intValue2 = inst[0xc];
@@ -240,7 +243,7 @@ label_004d533c:
           afStack_28[3] = (float)(floatValue11 * (long double)afStack_3c[3] + floatValue12 * (long double)entryOffset[8]);
         }
         floatValue1 = (1.0 - stackFloat_50) * stackFloat_50;
-        BoneObj_Slerp(out,afStack_14,afStack_28,1.0 - (floatValue1 + floatValue1));
+        BoneObj_Slerp((Quat *)(uintptr_t)(out), (const Quat *)(uintptr_t)(afStack_14), (const Quat *)(uintptr_t)(afStack_28), (float)(1.0 - (floatValue1 + floatValue1)));
       }
     }
   }
@@ -249,5 +252,6 @@ label_004d56cd:
   if (intValue2 != 0) {
     *(int32_t *)(*(int32_t *)(inst[0xc] + 0xc) + *bone * 4) = intValue6;
   }
-  return 0;
+  return (int)(0);
+
 }

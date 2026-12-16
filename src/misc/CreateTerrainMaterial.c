@@ -3,7 +3,7 @@
  *
  * Name      : CreateTerrainMaterial
  * Module    : misc
- * Signature : uint32_t CreateTerrainMaterial(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * CreateTerrainMaterial(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t CreateTerrainMaterial(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * CreateTerrainMaterial(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t argInt;
   uint32_t argInt2;
   float argInt3;
@@ -26,25 +29,25 @@ uint32_t CreateTerrainMaterial(uint32_t * out, uint32_t data, uint32_t args)
   long double argReal;
   uint8_t * stackPtrArray_18 [6];
 
-  argInt = Script_GetArgInt(args,0);
-  argInt2 = Script_GetArgInt(args,1);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(1));
   *(uint32_t *)(&globalData_00c28fe0 + argInt * 900) = argInt2;
   intValue4 = 3;
   floatPtr6 = (float *)(&globalData_00c28fe8 + argInt * 900);
   do {
-    argInt3 = (float)Script_GetArgInt(args,intValue4 + -1);
+    argInt3 = (float)Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue4 + -1));
     floatPtr6[-1] = argInt3;
-    argReal = (long double)Script_GetArgReal(args,intValue4);
+    argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue4));
     *floatPtr6 = (float)argReal;
-    argReal = (long double)Script_GetArgReal(args,intValue4 + 1);
+    argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue4 + 1));
     floatPtr6[1] = (float)argReal;
-    argReal = (long double)Script_GetArgReal(args,intValue4 + 2);
+    argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue4 + 2));
     floatPtr6[2] = (float)(argReal * (long double)0.5);
-    argInt3 = (float)Script_GetArgInt(args,intValue4 + 3);
+    argInt3 = (float)Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue4 + 3));
     floatPtr6[3] = argInt3;
-    argReal = (long double)Script_GetArgReal(args,intValue4 + 4);
+    argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue4 + 4));
     floatPtr6[4] = (float)(argReal * (long double)0.5);
-    argInt3 = (float)Script_GetArgInt(args,intValue4 + 5);
+    argInt3 = (float)Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue4 + 5));
     floatPtr6[5] = argInt3;
     intValue4 = intValue4 + 7;
     floatPtr6 = floatPtr6 + 7;
@@ -59,5 +62,6 @@ uint32_t CreateTerrainMaterial(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr5 = uintPtrPtr5 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_GetStateHandler
  * Module    : weapon
- * Signature : uint32_t Gun_GetStateHandler(int32_t group, int32_t * out)
+ * Signature : void Gun_GetStateHandler(Gun * g, char ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_GetStateHandler(int32_t group, int32_t * out)
+void Gun_GetStateHandler(Gun * g, char ** arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   *out = group + 0xf4;
-  return 0;
+  return;
+
 }

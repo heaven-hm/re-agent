@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Run
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Run(int32_t task)
+ * Signature : void MoveRigidObj_Run(MoveRigidObj * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Run(int32_t task)
+void MoveRigidObj_Run(MoveRigidObj * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   double doubleValue1;
   int32_t * ptrVal2;
   char expr;
@@ -43,9 +44,9 @@ uint32_t MoveRigidObj_Run(int32_t task)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  expr = VarString_HasExpr(task + 0x1b4);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(task + 0x1b4));
   if (expr != '\0') {
-    floatValue6 = (long double)VarString_EvalReal(task + 0x1b4,task);
+    floatValue6 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(task + 0x1b4), (Task *)(uintptr_t)(task));
     *(double *)(task + 0x1a0) = (double)floatValue6;
   }
   doubleValue1 = *(double *)(task + 0x1a0);
@@ -58,6 +59,7 @@ uint32_t MoveRigidObj_Run(int32_t task)
     doubleValue1 = *(double *)(task + 0x1a0) - 1.0;
     *(double *)(task + 0x1a0) = doubleValue1;
   }
-  MoveRigidObj_Apply(task,task,0);
-  return 0;
+  MoveRigidObj_Apply((MoveRigidObj *)(uintptr_t)(task), (RigidDynCubeObj *)(uintptr_t)(task), (char)(0));
+  return;
+
 }

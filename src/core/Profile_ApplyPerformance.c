@@ -3,7 +3,7 @@
  *
  * Name      : Profile_ApplyPerformance
  * Module    : core
- * Signature : uint32_t Profile_ApplyPerformance(void)
+ * Signature : void Profile_ApplyPerformance(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Profile_ApplyPerformance(void)
+void Profile_ApplyPerformance(void)
 {
   uint32_t uintValue1;
   int32_t active;
@@ -32,8 +32,8 @@ uint32_t Profile_ApplyPerformance(void)
   }
   active = Texture_GetSetLODId();
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[active]))(&localVar_4);
-  AppContext_SetTerrainLightmapsUsed(~uintValue1 >> 2 & 1);
-  AppContext_SetLightmapsUsed(~uintValue1 >> 3 & 1);
+  AppContext_SetTerrainLightmapsUsed((char)(~uintValue1 >> 2 & 1));
+  AppContext_SetLightmapsUsed((char)(~uintValue1 >> 3 & 1));
   if ((uintValue1 & 0x10) == 0) {
     if ((uintValue1 & 0x20) == 0) {
       uintValue3 = 0xa3;
@@ -45,7 +45,7 @@ uint32_t Profile_ApplyPerformance(void)
   else {
     uintValue3 = 0x60;
   }
-  QCube_SetDetail(uintValue3);
+  QCube_SetDetail((int)(uintValue3));
   if ((uintValue1 & 0x80) == 0) {
     if ((uintValue1 & 0x40) == 0) {
       uintValue3 = 0x3f800000;
@@ -57,11 +57,12 @@ uint32_t Profile_ApplyPerformance(void)
   else {
     uintValue3 = 0x40000000;
   }
-  Mesh3D_SetLodScale(uintValue3);
+  Mesh3D_SetLodScale((float)(uintValue3));
   if ((uintValue1 & 0x100) == 0) {
-    Rain_Enable(1);
-    return 0;
+    Rain_Enable((int)(1));
+    return;
   }
-  Rain_Enable(0);
-  return 0;
+  Rain_Enable((int)(0));
+  return;
+
 }

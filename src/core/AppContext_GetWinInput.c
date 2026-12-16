@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_GetWinInput
  * Module    : core
- * Signature : uint32_t AppContext_GetWinInput(void)
+ * Signature : int AppContext_GetWinInput(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t AppContext_GetWinInput(void)
+int AppContext_GetWinInput(void)
 {
-  return globalData_005c8be0;
+  return (int)(globalData_005c8be0);
+
 }

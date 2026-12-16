@@ -3,7 +3,7 @@
  *
  * Name      : Asm_DefineLabel
  * Module    : asm
- * Signature : uint32_t * Asm_DefineLabel(int32_t valueA, char * name)
+ * Signature : AsmLabel * Asm_DefineLabel(QvmAsm * a, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "asm.h"
 
-uint32_t * Asm_DefineLabel(int32_t valueA, char * name)
+AsmLabel * Asm_DefineLabel(QvmAsm * a, const char * arg2)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  char * name = (char *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   uint32_t * alloc;
   uint32_t uintValue3;
@@ -60,13 +62,13 @@ uint32_t * Asm_DefineLabel(int32_t valueA, char * name)
   if (localVar_80[~uintValue3 - 2] == ':') {
     localVar_80[~uintValue3 - 2] = '\0';
   }
-  SymbolTable_Lookup(*(uint32_t *)(valueA + 0x1c),&localVar_84,localVar_80);
+  SymbolTable_Lookup((SymbolTable *)(uintptr_t)(*(uint32_t *)(valueA + 0x1c)), (void **)(uintptr_t)(&localVar_84), (const char *)(uintptr_t)(localVar_80));
   if (localVar_84 == (uint32_t *)0x0) {
     alloc = (uint32_t *)Mem_Alloc(0x9c,4);
-    SymbolTable_Add(*(uint32_t *)(valueA + 0x1c),localVar_80,alloc);
+    SymbolTable_Add((SymbolTable *)(uintptr_t)(*(uint32_t *)(valueA + 0x1c)), (const char *)(uintptr_t)(localVar_80), (void *)(uintptr_t)(alloc));
     alloc[1] = 0;
     *alloc = 0;
-    List_AddTail(valueA + 0x20,alloc);
+    List_AddTail((List *)(uintptr_t)(valueA + 0x20), (Node *)(uintptr_t)(alloc));
     uintValue3 = 0xffffffff;
     alloc[5] = 0;
     charPtr5 = localVar_80;
@@ -100,8 +102,9 @@ uint32_t * Asm_DefineLabel(int32_t valueA, char * name)
     if (localVar_84[5] != 0) {
       *(uint32_t *)(valueA + 4) = 1;
       Asm_Error(valueA,string_Duplicate_label_s_00547744,localVar_80);
-      return (uint32_t *)0x0;
+      return (AsmLabel *)((uint32_t *)0x0);
     }
   }
-  return alloc;
+  return (AsmLabel *)(alloc);
+
 }

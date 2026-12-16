@@ -3,7 +3,7 @@
  *
  * Name      : Level_SetTaskId
  * Module    : core
- * Signature : uint32_t Level_SetTaskId(int32_t itemId, uint32_t task)
+ * Signature : void Level_SetTaskId(int id, Task * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,25 @@
  */
 #include "core.h"
 
-uint32_t Level_SetTaskId(int32_t itemId, uint32_t task)
+void Level_SetTaskId(int id, Task * arg2)
 {
+  int32_t itemId = (int32_t)(id);
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t * ptrVal1;
   uint32_t uintValue2;
 
   ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((&globalData_00a71890)[itemId])));
   if (ptrVal1 != (int32_t *)0x0) {
     if (*ptrVal1 != 0) {
-      Error_Show(string_LevelQTaskID_d_already_defined_0054e0a0,itemId);
+      Error_Show((const char *)(uintptr_t)(string_LevelQTaskID_d_already_defined_0054e0a0), itemId);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    TaskRef_Remove(ptrVal1);
+    TaskRef_Remove((Task **)(uintptr_t)(ptrVal1));
   }
-  uintValue2 = TaskRef_Add(task);
+  uintValue2 = TaskRef_Add((Task *)(uintptr_t)(task));
   (&globalData_00a71890)[itemId] = uintValue2;
-  return 0;
+  return;
+
 }

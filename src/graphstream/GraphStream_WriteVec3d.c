@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteVec3d
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteVec3d(int32_t param1, uint32_t * param2)
+ * Signature : char GraphStream_WriteVec3d(GraphStream * s, const Vec3d * v)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteVec3d(int32_t param1, uint32_t * param2)
+char GraphStream_WriteVec3d(GraphStream * s, const Vec3d * v)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t * param2 = (uint32_t *)igi_ptr((uintptr_t)(v));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint8_t localVar_1c;
@@ -31,5 +33,6 @@ uint32_t GraphStream_WriteVec3d(int32_t param1, uint32_t * param2)
   }
   File_Flush(*(uint32_t *)(param1 + 4));
   File_Write(*(uint32_t *)(param1 + 4),&localVar_1c,0x19);
-  return 1;
+  return (char)(1);
+
 }

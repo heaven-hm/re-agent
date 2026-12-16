@@ -13,16 +13,15 @@
 extern "C" {
 #endif
 
-uint32_t Generator_Activate();
-uint32_t Generator_Changed();
-uint32_t Generator_Close();
-uint32_t Generator_Create();
-uint32_t Generator_Deactivate();
-uint32_t Generator_Delete();
-uint32_t Generator_GetParams();
-uint32_t Generator_Init();
-uint32_t Generator_Run();
-
+void Generator_Activate(Generator * g);
+void Generator_Changed(Generator * g, void * arg2);
+void Generator_Close(void);
+void Generator_Create(Generator * g, void * arg2);
+void Generator_Deactivate(Generator * g);
+void Generator_Delete(Generator * g);
+void Generator_GetParams(void * arg1, void ** arg2);
+void Generator_Init(void);
+void Generator_Run(Generator * g);
 #ifdef __cplusplus
 }
 #endif

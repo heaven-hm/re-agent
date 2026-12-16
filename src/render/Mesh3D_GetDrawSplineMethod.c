@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetDrawSplineMethod
  * Module    : render
- * Signature : uint32_t Mesh3D_GetDrawSplineMethod(void)
+ * Signature : int Mesh3D_GetDrawSplineMethod(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_GetDrawSplineMethod(void)
+int Mesh3D_GetDrawSplineMethod(void)
 {
-  return globalData_00b46ce0;
+  return (int)(globalData_00b46ce0);
+
 }

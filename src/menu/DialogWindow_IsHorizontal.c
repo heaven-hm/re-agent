@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_IsHorizontal
  * Module    : menu
- * Signature : int32_t DialogWindow_IsHorizontal(int32_t weight)
+ * Signature : int DialogWindow_IsHorizontal(MenuWindow * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "menu.h"
 
-int32_t DialogWindow_IsHorizontal(int32_t weight)
+int DialogWindow_IsHorizontal(MenuWindow * w)
 {
-  return (int32_t)*((char *)igi_ptr((uintptr_t)((weight + 0x59))));
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
+  return (int)((int32_t)*((char *)igi_ptr((uintptr_t)((weight + 0x59)))));
+
 }

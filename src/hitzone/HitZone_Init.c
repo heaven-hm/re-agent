@@ -3,7 +3,7 @@
  *
  * Name      : HitZone_Init
  * Module    : hitzone
- * Signature : uint32_t HitZone_Init(void)
+ * Signature : void HitZone_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "hitzone.h"
 
-uint32_t HitZone_Init(void)
+void HitZone_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -60,6 +60,7 @@ uint32_t HitZone_Init(void)
   type = RigidDynCubeObj_GetEvent2(0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),type);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar10) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),4,0);
-  Script_RegisterConstant(string_TASKTYPE_HITZONE_0053bb70,_globalData_0053bb6c & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_HITZONE_0053bb70), (int)(_globalData_0053bb6c & 0xffff));
+  return;
+
 }

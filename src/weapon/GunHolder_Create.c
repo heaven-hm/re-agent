@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Create
  * Module    : weapon
- * Signature : uint32_t GunHolder_Create(int32_t task)
+ * Signature : void GunHolder_Create(GunHolder * t)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_Create(int32_t task)
+void GunHolder_Create(GunHolder * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   uint32_t world;
   int32_t intValue3;
@@ -74,8 +75,9 @@ uint32_t GunHolder_Create(int32_t task)
   *(uint32_t *)(task + 0x25f0) = 0x41200000;
   *(uint8_t *)(task + 0x25d8) = 0;
   *(uint32_t *)(task + 0x2694) = 1;
-  VarString_Init(task + 0x25f4);
-  VarString_Init(task + 0x2644);
+  VarString_Init((VarString *)(uintptr_t)(task + 0x25f4));
+  VarString_Init((VarString *)(uintptr_t)(task + 0x2644));
   *(uint8_t *)(task + 0x2698) = 0;
-  return 0;
+  return;
+
 }

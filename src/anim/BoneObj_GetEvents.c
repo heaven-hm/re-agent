@@ -32,8 +32,8 @@ uint32_t BoneObj_GetEvents(uint32_t eventId, int32_t * object)
     intValue2 = intValue1 + object[2];
     if (*(int32_t *)(intValue2 + 0x80) != 0) {
       *(uint32_t *)(intValue2 + 4) = *(uint32_t *)(intValue2 + 4) & 0xfffeffff;
-      nodeEvents = BoneObj_GetNodeEvents(eventId,nodeEvents,intValue2,*(int32_t *)(intValue2 + 0x80));
-      BoneObj_PruneBone(intValue2);
+      nodeEvents = BoneObj_GetNodeEvents((BoneEvent *)(uintptr_t)(eventId), (int)(nodeEvents), (Bone *)(uintptr_t)(intValue2), (BlendNode *)(uintptr_t)(*(int32_t *)(intValue2 + 0x80)));
+      BoneObj_PruneBone((Bone *)(uintptr_t)(intValue2));
       if (*(int32_t *)(intValue2 + 0x80) == 0) {
         *(uint32_t *)(intValue2 + 4) = *(uint32_t *)(intValue2 + 4) & 0xfff87eff;
       }

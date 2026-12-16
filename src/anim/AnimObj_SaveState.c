@@ -3,7 +3,7 @@
  *
  * Name      : AnimObj_SaveState
  * Module    : anim
- * Signature : uint32_t AnimObj_SaveState(int32_t object, uint32_t * message)
+ * Signature : void AnimObj_SaveState(AnimObj * o, AnimObjSaveMsg * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimObj_SaveState(int32_t object, uint32_t * message)
+void AnimObj_SaveState(AnimObj * o, AnimObjSaveMsg * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -43,5 +45,6 @@ uint32_t AnimObj_SaveState(int32_t object, uint32_t * message)
     uintPtr2 = uintPtr2 + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeMagicObj_Init
  * Module    : fx
- * Signature : uint32_t ExplodeMagicObj_Init(void)
+ * Signature : void ExplodeMagicObj_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeMagicObj_Init(void)
+void ExplodeMagicObj_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -38,6 +38,7 @@ uint32_t ExplodeMagicObj_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bf7c) & 0xFFFFULL))),type);
   type = Game_GetEvent11(ExplodeMagicObj_Update);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bf7c) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_EXPLODEMAGICOBJ_0053c338,_globalData_0057bf7c & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_EXPLODEMAGICOBJ_0053c338), (int)(_globalData_0057bf7c & 0xffff));
+  return;
+
 }

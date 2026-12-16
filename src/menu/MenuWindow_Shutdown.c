@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Shutdown
  * Module    : menu
- * Signature : uint32_t MenuWindow_Shutdown(void)
+ * Signature : void MenuWindow_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,27 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_Shutdown(void)
+void MenuWindow_Shutdown(void)
 {
   uint16_t extraOutVar;
 
-  Script_UnregisterSymbol(string_LINEUPMODE_NONE_0053b9dc);
-  Script_UnregisterSymbol(string_LINEUPMODE_VERT_TOP_0053b9c8);
-  Script_UnregisterSymbol(string_LINEUPMODE_VERT_CENTRE_0053b9b0);
-  Script_UnregisterSymbol(string_LINEUPMODE_VERT_BOTTOM_0053b998);
-  Script_UnregisterSymbol(string_LINEUPMODE_VERT_FILLOUT_0053b980);
-  Script_UnregisterSymbol(string_LINEUPMODE_HOR_LEFT_0053b96c);
-  Script_UnregisterSymbol(string_LINEUPMODE_HOR_CENTRE_0053b954);
-  Script_UnregisterSymbol(string_LINEUPMODE_HOR_RIGHT_0053b93c);
-  Script_UnregisterSymbol(string_LINEUPMODE_HOR_FILLOUT_0053b924);
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_LINEUPMODE_NONE_0053b9dc));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_LINEUPMODE_VERT_TOP_0053b9c8));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_LINEUPMODE_VERT_CENTRE_0053b9b0));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_LINEUPMODE_VERT_BOTTOM_0053b998));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_LINEUPMODE_VERT_FILLOUT_0053b980));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_LINEUPMODE_HOR_LEFT_0053b96c));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_LINEUPMODE_HOR_CENTRE_0053b954));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_LINEUPMODE_HOR_RIGHT_0053b93c));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_LINEUPMODE_HOR_FILLOUT_0053b924));
   TaskEvent_Free2(globalData_0053b910);
   TaskEvent_Free2(globalData_0053b914);
   TaskEvent_Free2(globalData_0053b918);
   TaskEvent_Free2(globalData_0053b91c);
   TaskEvent_Free(globalData_0053b920);
   TaskEvent_Free(globalData_0053b921);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL)))));
   globalData_0053b90c = 0x181;
-  return 0;
+  return;
+
 }

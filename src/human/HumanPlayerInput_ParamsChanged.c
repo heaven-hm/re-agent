@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_ParamsChanged
  * Module    : human
- * Signature : uint32_t HumanPlayerInput_ParamsChanged(int32_t task)
+ * Signature : void HumanPlayerInput_ParamsChanged(HumanPlayerInput * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayerInput_ParamsChanged(int32_t task)
+void HumanPlayerInput_ParamsChanged(HumanPlayerInput * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char charValue1;
   uint32_t alloc;
   int32_t intValue3;
@@ -76,7 +77,7 @@ uint32_t HumanPlayerInput_ParamsChanged(int32_t task)
         charPtr6 = charPtr6 + 1;
         charPtr9 = charPtr9 + 1;
       }
-      intValue3 = File_Load(acStack_100,&stackUint_104);
+      intValue3 = File_Load((const char *)(uintptr_t)(acStack_100), (int *)(uintptr_t)(&stackUint_104));
       *(int32_t *)(task + 0x184) = intValue3;
       if (intValue3 != 0) {
         *(uint32_t *)(task + 400) = stackUint_104 / 0xa0;
@@ -87,6 +88,7 @@ uint32_t HumanPlayerInput_ParamsChanged(int32_t task)
     alloc = Mem_Alloc(0x15f900,4);
     *(uint32_t *)(task + 0x188) = alloc;
   }
-  VarString_Bind(task + 0x194,task);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(task + 0x194), (Task *)(uintptr_t)(task));
+  return;
+
 }

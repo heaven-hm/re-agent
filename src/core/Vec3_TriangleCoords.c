@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_TriangleCoords
  * Module    : core
- * Signature : bool Vec3_TriangleCoords(float * s_out, float * t_out, float * param, float * edge1, float * edge2, float * normal)
+ * Signature : char Vec3_TriangleCoords(float * arg1, float * arg2, const float * p, const float * e1, const float * e2, const float * arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "core.h"
 
-bool Vec3_TriangleCoords(float * s_out, float * t_out, float * param, float * edge1, float * edge2, float * normal)
+char Vec3_TriangleCoords(float * arg1, float * arg2, const float * p, const float * e1, const float * e2, const float * arg6)
 {
+  float * s_out = (float *)igi_ptr((uintptr_t)(arg1));
+  float * t_out = (float *)igi_ptr((uintptr_t)(arg2));
+  float * param = (float *)igi_ptr((uintptr_t)(p));
+  float * edge1 = (float *)igi_ptr((uintptr_t)(e1));
+  float * edge2 = (float *)igi_ptr((uintptr_t)(e2));
+  float * normal = (float *)igi_ptr((uintptr_t)(arg6));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -128,8 +134,9 @@ label_004b308f:
     *s_out = floatValue1;
   }
   if (t_out == (float *)0x0) {
-    return byteValue4;
+    return (char)(byteValue4);
   }
   *t_out = floatValue3;
-  return byteValue4;
+  return (char)(byteValue4);
+
 }

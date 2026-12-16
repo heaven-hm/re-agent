@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_Init
  * Module    : render
- * Signature : uint32_t TerrainMesh_Init(void)
+ * Signature : void TerrainMesh_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "render.h"
 
-uint32_t TerrainMesh_Init(void)
+void TerrainMesh_Init(void)
 {
-  _globalData_00a7da10 = RenderMode_CreateMethod(string_TerrainMesh_RenderAll_0054eba7 + 1);
+  _globalData_00a7da10 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_TerrainMesh_RenderAll_0054eba7 + 1));
   TerrDraw_Init();
-  return 0;
+  return;
+
 }

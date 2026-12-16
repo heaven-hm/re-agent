@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_WeaponConfigHandler
  * Module    : weapon
- * Signature : uint32_t Grenade_WeaponConfigHandler(uint32_t type, uint32_t * message)
+ * Signature : void Grenade_WeaponConfigHandler(void * arg1, GrenadeConfigMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_WeaponConfigHandler(uint32_t type, uint32_t * message)
+void Grenade_WeaponConfigHandler(void * arg1, GrenadeConfigMsg * msg)
 {
+  uint32_t type = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -27,18 +29,18 @@ uint32_t Grenade_WeaponConfigHandler(uint32_t type, uint32_t * message)
   uint32_t alloc;
 
   if (*(int32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e0)) != 0) {
-    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e0)));
+    Mem_Free((void *)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e0))));
     *(uint32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e0)) = 0;
   }
-  find = TagItem_Find(*message,string_Grenade_Explosion_falloff_met_00540714);
+  find = TagItem_Find((Task *)(uintptr_t)(*message), (const char *)(uintptr_t)(string_Grenade_Explosion_falloff_met_00540714));
   if (find == 0) {
     find = TagItem_AddReal32(*message,string_Grenade_Explosion_falloff_met_00540714,0);
   }
-  find2 = TagItem_Find(*message,string_Grenade_Explosion_radius_mete_005406f0);
+  find2 = TagItem_Find((Task *)(uintptr_t)(*message), (const char *)(uintptr_t)(string_Grenade_Explosion_radius_mete_005406f0));
   if (find2 == 0) {
     find2 = TagItem_AddReal32(*message,string_Grenade_Explosion_radius_mete_005406f0,0x40a00000);
   }
-  find3 = TagItem_Find(*message,string_Grenade_Explosion_damage_facto_005406cc);
+  find3 = TagItem_Find((Task *)(uintptr_t)(*message), (const char *)(uintptr_t)(string_Grenade_Explosion_damage_facto_005406cc));
   if (find3 == 0) {
     find3 = TagItem_AddReal32(*message,string_Grenade_Explosion_damage_facto_005406cc,0x3f800000);
   }
@@ -51,5 +53,6 @@ uint32_t Grenade_WeaponConfigHandler(uint32_t type, uint32_t * message)
   *uintPtr4 = uintValue3;
   uintPtr4[1] = uintValue2;
   uintPtr4[2] = uintValue1;
-  return 0;
+  return;
+
 }

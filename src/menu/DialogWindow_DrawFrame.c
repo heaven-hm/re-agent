@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_DrawFrame
  * Module    : menu
- * Signature : uint32_t DialogWindow_DrawFrame(int32_t dwordValue, double alpha)
+ * Signature : void DialogWindow_DrawFrame(DialogWindow * dw, float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t DialogWindow_DrawFrame(int32_t dwordValue, double alpha)
+void DialogWindow_DrawFrame(DialogWindow * dw, float arg2)
 {
+  int32_t dwordValue = (int32_t)igi_guest_addr((const void *)(dw));
+  double alpha = (double)(arg2);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -162,6 +164,7 @@ uint32_t DialogWindow_DrawFrame(int32_t dwordValue, double alpha)
   localVar_44 = floatValue4;
   stackFloat_34 = alpha * 0.05;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_c8);
-  Draw_RectAZ(floatValue1,floatValue2,floatValue3 - floatValue1,floatValue4 - floatValue2,0,0,0,alpha * 0.9,0x3f800000,0x80000,0);
-  return 0;
+  Draw_RectAZ((float)(floatValue1), (float)(floatValue2), (float)(floatValue3 - floatValue1), (float)(floatValue4 - floatValue2), (float)(0), (float)(0), (float)(0), (float)(alpha * 0.9), (float)(0x3f800000), (int)(0x80000), (int)(0));
+  return;
+
 }

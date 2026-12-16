@@ -3,7 +3,7 @@
  *
  * Name      : NoiseQTask_Init
  * Module    : noiseqtask
- * Signature : uint32_t NoiseQTask_Init(void)
+ * Signature : void NoiseQTask_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "noiseqtask.h"
 
-uint32_t NoiseQTask_Init(void)
+void NoiseQTask_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -53,7 +53,7 @@ uint32_t NoiseQTask_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a83838) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(NoiseQTask_Unregister);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a83838) & 0xFFFFULL))),type);
-  globalData_00a8383c = ParamTable_New(0x14);
+  globalData_00a8383c = ParamTable_New((int)(0x14));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a8383c,localVar_130,localVar_110,type);
   type = Param_Real32x9(7,0);
@@ -82,7 +82,8 @@ uint32_t NoiseQTask_Init(void)
   ParamTable_Add(globalData_00a8383c,localVar_130,localVar_68,type);
   type = Param_Real64(7,0);
   ParamTable_Add(globalData_00a8383c,localVar_130,localVar_60,type);
-  Script_RegisterConstant(string_TASKTYPE_NOISEQTASK_0054eff0,_globalData_00a83838 & 0xffff);
-  Random_Init(&globalData_00a83840);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_NOISEQTASK_0054eff0), (int)(_globalData_00a83838 & 0xffff));
+  Random_Init((Random *)(uintptr_t)(&globalData_00a83840));
+  return;
+
 }

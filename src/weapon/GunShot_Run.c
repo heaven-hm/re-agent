@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Run
  * Module    : weapon
- * Signature : uint32_t GunShot_Run(int32_t text)
+ * Signature : void GunShot_Run(GunShot * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_Run(int32_t text)
+void GunShot_Run(GunShot * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint16_t uintValue1;
   CodePointer * charPtr2;
   int32_t * ptrVal3;
@@ -41,7 +42,7 @@ uint32_t GunShot_Run(int32_t text)
         uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue6) + 0x1c);
         gunshotEvent = Human_GetGunshotEvent();
         charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (gunshotEvent & 0xff) * 0x180];
-        list = Human_GetList(&stackInt_c);
+        list = Human_GetList();
         (*charPtr2)(*(uint32_t *)(list + intValue6));
         intValue7 = intValue7 + 1;
         intValue6 = intValue6 + 4;
@@ -49,11 +50,12 @@ uint32_t GunShot_Run(int32_t text)
       } while (intValue7 < *ptrVal3);
     }
   }
-  GunShot_MoveBullets(text);
-  GunShot_UpdateTrails(text);
+  GunShot_MoveBullets((GunShot *)(uintptr_t)(text));
+  GunShot_UpdateTrails((GunShot *)(uintptr_t)(text));
   if (((*(int32_t *)(text + 0x94) == 0) && (*(int32_t *)(text + 0x68) != 0)) &&
      (*(int32_t *)(text + 0x9c) == 0)) {
-    Task_Delete(text);
+    Task_Delete((Task *)(uintptr_t)(text));
   }
-  return 0;
+  return;
+
 }

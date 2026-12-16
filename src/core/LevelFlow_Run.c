@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_Run
  * Module    : core
- * Signature : uint32_t LevelFlow_Run(int32_t left)
+ * Signature : void LevelFlow_Run(LevelFlow * lf)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_Run(int32_t left)
+void LevelFlow_Run(LevelFlow * lf)
 {
+  int32_t left = (int32_t)igi_guest_addr((const void *)(lf));
   int32_t * ptrVal1;
   char running;
   uint32_t uintValue3;
@@ -46,15 +47,15 @@ uint32_t LevelFlow_Run(int32_t left)
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
       } while (uintPtr4 != (uint32_t *)0x0);
     }
-    running = VarString_HasExpr(left + 0x7c);
+    running = VarString_HasExpr((VarString *)(uintptr_t)(left + 0x7c));
     if (running != '\0') {
-      floatValue5 = (long double)VarString_EvalReal(left + 0x7c,left);
+      floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(left + 0x7c), (Task *)(uintptr_t)(left));
       stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue5);
       *(uint8_t *)(left + 0x60) = stackUint_8;
     }
-    running = VarString_HasExpr(left + 0xcc);
+    running = VarString_HasExpr((VarString *)(uintptr_t)(left + 0xcc));
     if (running != '\0') {
-      floatValue5 = (long double)VarString_EvalReal(left + 0xcc,left);
+      floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(left + 0xcc), (Task *)(uintptr_t)(left));
       stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue5);
       *(uint8_t *)(left + 0x61) = stackUint_8;
     }
@@ -73,5 +74,6 @@ uint32_t LevelFlow_Run(int32_t left)
     globalData_005c8ab0 = globalData_00c28c6b & 0x80;
     globalData_005c8ab1 = globalData_00c28c6c & 0x80;
   }
-  return 0;
+  return;
+
 }

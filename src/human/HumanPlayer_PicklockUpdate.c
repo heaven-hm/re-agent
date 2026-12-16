@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_PicklockUpdate
  * Module    : human
- * Signature : uint32_t HumanPlayer_PicklockUpdate(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_PicklockUpdate(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 0.438, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_PicklockUpdate(int32_t stateMachine, int32_t human)
+void HumanPlayer_PicklockUpdate(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   CodePointer * charPtr1;
   bool byteValue2;
   uint32_t climbObject;
   int32_t intValue4;
   bool byteValue5;
 
-  climbObject = Human_GetClimbObject(human);
+  climbObject = Human_GetClimbObject((Human *)(uintptr_t)(human));
   byteValue2 = *(float *)(human + 0x1d4) != 0.0;
   byteValue5 = (*(uint32_t *)(stateMachine + 8) & 0x20000) == 0;
   if (*(int32_t *)(human + 0xd64) < *(int32_t *)(human + 0xd60)) {
@@ -32,26 +34,26 @@ uint32_t HumanPlayer_PicklockUpdate(int32_t stateMachine, int32_t human)
   if (*(int32_t *)(human + 0xd64) == *(int32_t *)(human + 0xd60)) {
     if (byteValue5 && byteValue2) {
       Door_SetPicked(climbObject,1);
-      Door_Toggle(climbObject);
-      HumanPlayer_PicklockNoise(climbObject,human);
+      Door_Toggle((char *)(uintptr_t)(climbObject));
+      HumanPlayer_PicklockNoise((void *)(uintptr_t)(climbObject), (HumanPlayer *)(uintptr_t)(human));
       intValue4 = Sound_Play(human,string_pickloop_end_00538d84);
       if (intValue4 != 0) {
         climbObject = DynCubeObj_GetPosition(human);
-        Sound_SetPos(intValue4,climbObject);
+        Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(climbObject));
       }
     }
   }
   else if (byteValue5 && byteValue2) {
-    return 0;
+    return;
   }
-  HumanView_UnlockPitch(*(uint32_t *)(human + 0x4ec));
-  Human_UnfreezeView(human);
-  Human_EndUse(human);
-  HumanPlayer_ClearFlagD44(human);
+  HumanView_UnlockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
+  Human_UnfreezeView((Human *)(uintptr_t)(human));
+  Human_EndUse((Human *)(uintptr_t)(human));
+  HumanPlayer_ClearFlagD44((HumanPlayer *)(uintptr_t)(human));
   Human_SetClimbObject(human,0);
-  HumanViewCam(human,1);
-  Human_ClearExactMotion(human);
-  HumanPlayer_ClearFlagD68(human);
+  HumanViewCam((Human *)(uintptr_t)(human), (int)(1));
+  Human_ClearExactMotion((Human *)(uintptr_t)(human));
+  HumanPlayer_ClearFlagD68((HumanPlayer *)(uintptr_t)(human));
   if (*(int32_t *)(human + 0xd70) != 0) {
     Sound_Stop(*(int32_t *)(human + 0xd70));
   }
@@ -60,5 +62,6 @@ uint32_t HumanPlayer_PicklockUpdate(int32_t stateMachine, int32_t human)
   charPtr1 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
   *(CodePointer **)(stateMachine + 0x14) = charPtr1;
   (*charPtr1)(stateMachine,human);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TerrDraw_Restore
  * Module    : misc
- * Signature : uint32_t TerrDraw_Restore(void)
+ * Signature : void TerrDraw_Restore(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t TerrDraw_Restore(void)
+void TerrDraw_Restore(void)
 {
   int32_t * piStack_14;
   uint32_t stackUint_10;
@@ -33,5 +33,6 @@ uint32_t TerrDraw_Restore(void)
   stackUint_c = 0x1c4;
   stackUint_8 = 0x8000;
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,&piStack_14,&globalData_00a7f890,0);
-  return 0;
+  return;
+
 }

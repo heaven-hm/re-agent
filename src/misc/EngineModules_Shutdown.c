@@ -3,7 +3,7 @@
  *
  * Name      : EngineModules_Shutdown
  * Module    : misc
- * Signature : uint32_t EngineModules_Shutdown(void)
+ * Signature : void EngineModules_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t EngineModules_Shutdown(void)
+void EngineModules_Shutdown(void)
 {
   RenderModules_Shutdown();
   CoreTask_Shutdown();
-  return 0;
+  return;
+
 }

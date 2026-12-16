@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_AttachPosition
  * Module    : editcamera
- * Signature : uint32_t EditCamera_AttachPosition(double * position, float * rotation, double * off, float * offRot, uint32_t target)
+ * Signature : void EditCamera_AttachPosition(Vec3d * pos, Matrix * rot, Vec3d * arg3, Matrix * arg4, int arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "editcamera.h"
 
-uint32_t EditCamera_AttachPosition(double * position, float * rotation, double * off, float * offRot, uint32_t target)
+void EditCamera_AttachPosition(Vec3d * pos, Matrix * rot, Vec3d * arg3, Matrix * arg4, int arg5)
 {
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  float * rotation = (float *)igi_ptr((uintptr_t)(rot));
+  double * off = (double *)igi_ptr((uintptr_t)(arg3));
+  float * offRot = (float *)igi_ptr((uintptr_t)(arg4));
+  uint32_t target = (uint32_t)(arg5);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -57,7 +62,7 @@ uint32_t EditCamera_AttachPosition(double * position, float * rotation, double *
   int32_t stackInt_18;
   uint32_t localVar_10;
 
-  byId = Task_FindById(target);
+  byId = Task_FindById((int)(target));
   if ((byId != 0) && (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4) != 0)) {
     localVar_10 = 0;
     (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4))(byId,&localVar_60);
@@ -139,5 +144,6 @@ uint32_t EditCamera_AttachPosition(double * position, float * rotation, double *
       rotation = rotation + 1;
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_ResetControls
  * Module    : vehicle
- * Signature : uint32_t Vehicle_ResetControls(int32_t vector)
+ * Signature : void Vehicle_ResetControls(Vehicle * v)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_ResetControls(int32_t vector)
+void Vehicle_ResetControls(Vehicle * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   *(uint32_t *)(vector + 0x724) = 0;
   *(uint32_t *)(vector + 0x728) = 0;
   *(uint32_t *)(vector + 0x72c) = 0;
@@ -26,5 +27,6 @@ uint32_t Vehicle_ResetControls(int32_t vector)
   *(uint32_t *)(vector + 0x73c) = 0;
   *(uint32_t *)(vector + 0x730) = 0;
   *(uint8_t *)(vector + 0x744) = 0;
-  return 0;
+  return;
+
 }

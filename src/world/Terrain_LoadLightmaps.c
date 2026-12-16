@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_LoadLightmaps
  * Module    : world
- * Signature : uint32_t Terrain_LoadLightmaps(int32_t task)
+ * Signature : void Terrain_LoadLightmaps(Terrain * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Terrain_LoadLightmaps(int32_t task)
+void Terrain_LoadLightmaps(Terrain * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char charValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -39,7 +40,7 @@ uint32_t Terrain_LoadLightmaps(int32_t task)
   } while (charValue1 != '\0');
   if (intValue5 != -2) {
     localVar_4 = charPtr7;
-    intValue5 = Resource_Exists(charPtr7);
+    intValue5 = Resource_Exists((const char *)(uintptr_t)(charPtr7));
     if (intValue5 != 0) {
       ptrVal3 = (int32_t *)Resource_Load(charPtr7,&localVar_8);
       *(int32_t **)(task + 0xdf8) = ptrVal3;
@@ -51,13 +52,13 @@ uint32_t Terrain_LoadLightmaps(int32_t task)
           if (intValue2 != 0) {
             tMUs = Texture_GetTMUs();
             if (1 < tMUs) {
-              Texture_SetActiveTMU(1);
+              Texture_SetActiveTMU((int)(1));
             }
             Texture_Download(ptrVal6 + 2,*(uint32_t *)(task + 0xdf4),intValue2,intValue2,intValue2,1,ptrVal3)
             ;
             tMUs = Texture_GetTMUs();
             if (1 < tMUs) {
-              Texture_SetActiveTMU(0xffffffff);
+              Texture_SetActiveTMU((int)(0xffffffff));
             }
             *ptrVal6 = intValue2;
             ptrVal6[1] = (int32_t)ptrVal3;
@@ -68,8 +69,9 @@ uint32_t Terrain_LoadLightmaps(int32_t task)
         } while (intValue5 < localVar_8);
         charPtr7 = localVar_4;
       }
-      Resource_Unload(charPtr7);
+      Resource_Unload((const char *)(uintptr_t)(charPtr7));
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Open
  * Module    : anim
- * Signature : uint32_t AnimCam_Open(void)
+ * Signature : void AnimCam_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Open(void)
+void AnimCam_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -59,7 +59,7 @@ uint32_t AnimCam_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054f198) & 0xFFFFULL))),type);
   type = Vehicle_GetKeysEvent(AnimCam_ReadKeys);
   TaskType_SetHandler(globalData_0054f198,type);
-  globalData_00a84388 = ParamTable_New(10);
+  globalData_00a84388 = ParamTable_New((int)(10));
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_00a84388,localVar_220,localVar_148,type);
   type = Param_Int32(7,0);
@@ -80,5 +80,6 @@ uint32_t AnimCam_Open(void)
   ParamTable_Add(globalData_00a84388,localVar_220,localVar_128,type);
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_00a84388,localVar_220,localVar_124,type);
-  return 0;
+  return;
+
 }

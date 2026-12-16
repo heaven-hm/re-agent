@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_IsResting
  * Module    : physics
- * Signature : uint32_t PhysicsObj_IsResting(int32_t object)
+ * Signature : int PhysicsObj_IsResting(PhysObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_IsResting(int32_t object)
+int PhysicsObj_IsResting(PhysObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   char charValue1;
 
   charValue1 = *(char *)(object + 0x690);
@@ -27,7 +28,8 @@ uint32_t PhysicsObj_IsResting(int32_t object)
        *(float *)(object + 0x13c) * *(float *)(object + 0x13c) +
        *(float *)(object + 0x138) * *(float *)(object + 0x138) <
        *(float *)(*(int32_t *)(object + 0x1b4) + 0x2d0))))) {
-    return 1;
+    return (int)(1);
   }
-  return 0;
+  return (int)(0);
+
 }

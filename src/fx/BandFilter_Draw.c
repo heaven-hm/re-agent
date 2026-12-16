@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_Draw
  * Module    : fx
- * Signature : uint32_t BandFilter_Draw(double task)
+ * Signature : void BandFilter_Draw(BandFilter * t)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t BandFilter_Draw(double task)
+void BandFilter_Draw(BandFilter * t)
 {
+  double task = (double)igi_guest_addr((const void *)(t));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -38,16 +39,14 @@ uint32_t BandFilter_Draw(double task)
       Mem_SetDefaultMode();
     }
     Game_DataSymbolLoad(stackBytes_34,string_CAMERA_d_00543e50,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x60)));
-    intValue7 = Text_New(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x70)),
-                     _globalData_00bcabc0 * _globalData_0093603c + _globalData_00936044 + globalData_00bcabb8,
-                     _globalData_00bcabc4 * _globalData_00936040 + _globalData_00936048 + globalData_00bcabbc,stackBytes_34);
+    intValue7 = Text_New((Sprite *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x70))), (float)(_globalData_00bcabc0 * _globalData_0093603c + _globalData_00936044 + globalData_00bcabb8), (float)(_globalData_00bcabc4 * _globalData_00936040 + _globalData_00936048 + globalData_00bcabbc), (const char *)(uintptr_t)(stackBytes_34));
     *(uint32_t *)(intValue7 + 0x14) = 0x42c80000;
     *(uint32_t *)(intValue7 + 0x18) = 0x42c80000;
     *(uint32_t *)(intValue7 + 0x1c) = 0x42c80000;
     *(uint32_t *)(intValue7 + 0x24) = *(uint32_t *)(intValue7 + 0x24) | 0x40000;
     *(uint32_t *)(intValue7 + 0xc) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x20));
-    Text_DrawAlt(intValue7);
-    Text_Free(intValue7);
+    Text_DrawAlt((Text *)(uintptr_t)(intValue7));
+    Text_Free((Text *)(uintptr_t)(intValue7));
     if (mode == '\0') {
       Mem_ClearMode();
     }
@@ -70,5 +69,6 @@ uint32_t BandFilter_Draw(double task)
                *(float *)(intValue5 + 0x68) * 128.0,*(float *)(intValue5 + 0x6c) * 128.0,0x80000000,0,
                task);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Seek
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_Seek(uint32_t dev, int32_t filePtr, uint32_t offset, int32_t whence)
+ * Signature : int LocalDevice_Seek(int arg1, LocalFile * f, long arg3, int arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_Seek(uint32_t dev, int32_t filePtr, uint32_t offset, int32_t whence)
+int LocalDevice_Seek(int arg1, LocalFile * f, long arg3, int arg4)
 {
+  uint32_t dev = (uint32_t)(arg1);
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  uint32_t offset = (uint32_t)(arg3);
+  int32_t whence = (int32_t)(arg4);
   uint32_t uintValue1;
 
   if (whence == 0) {
@@ -27,10 +31,11 @@ uint32_t LocalDevice_Seek(uint32_t dev, int32_t filePtr, uint32_t offset, int32_
   }
   else {
     if (whence != 2) {
-      return 0;
+      return (int)(0);
     }
     uintValue1 = 2;
   }
   Crt_FileSeek(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))),offset,uintValue1);
-  return 0;
+  return (int)(0);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_RemoveSymbols
  * Module    : object
- * Signature : uint32_t GenericTBA_RemoveSymbols(int32_t task)
+ * Signature : void GenericTBA_RemoveSymbols(GenericTBA * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t GenericTBA_RemoveSymbols(int32_t task)
+void GenericTBA_RemoveSymbols(GenericTBA * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint16_t type;
   int32_t deactivateEvent;
   uint8_t stackBytes_c0 [64];
@@ -26,18 +27,19 @@ uint32_t GenericTBA_RemoveSymbols(int32_t task)
     type = ExplodeObject_GetType();
     deactivateEvent = Level_GetDeactivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deactivateEvent * 0x180])(task);
-    Task_GetName(stackBytes_c0,task);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(task));
     *(uint8_t *)(task + 0x248) = 0;
     Game_DataSymbolLoad(stackBytes_80,string_s_isInUse_0053c4f4,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLastInUse_0053c4e4,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isFinished_0053c804,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isFinishedThisTick_0053c7ec,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
   }
-  return 0;
+  return;
+
 }

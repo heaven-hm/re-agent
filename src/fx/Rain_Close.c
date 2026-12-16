@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Close
  * Module    : fx
- * Signature : uint32_t Rain_Close(void)
+ * Signature : void Rain_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Rain_Close(void)
+void Rain_Close(void)
 {
-  TaskType_Free(globalData_00c311c0);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_00c311c0));
+  return;
+
 }

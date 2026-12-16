@@ -3,7 +3,7 @@
  *
  * Name      : SubLevel_Run
  * Module    : sublevel
- * Signature : uint32_t SubLevel_Run(int32_t text)
+ * Signature : void SubLevel_Run(SubLevel * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sublevel.h"
 
-uint32_t SubLevel_Run(int32_t text)
+void SubLevel_Run(SubLevel * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -40,5 +41,6 @@ uint32_t SubLevel_Run(int32_t text)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

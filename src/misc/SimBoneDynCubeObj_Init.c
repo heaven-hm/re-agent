@@ -3,7 +3,7 @@
  *
  * Name      : SimBoneDynCubeObj_Init
  * Module    : misc
- * Signature : uint32_t SimBoneDynCubeObj_Init(void)
+ * Signature : void SimBoneDynCubeObj_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "misc.h"
 
-uint32_t SimBoneDynCubeObj_Init(void)
+void SimBoneDynCubeObj_Init(void)
 {
   uint32_t type;
 
   type = BoneDynCubeObj_GetType(0,0);
   globalData_0054f700 = TaskType_New(string_SimBoneDynCubeObj_0054f704,0x140,type);
-  return 0;
+  return;
+
 }

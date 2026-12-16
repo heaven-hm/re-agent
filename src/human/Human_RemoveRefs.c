@@ -3,7 +3,7 @@
  *
  * Name      : Human_RemoveRefs
  * Module    : human
- * Signature : uint32_t Human_RemoveRefs(int32_t human)
+ * Signature : void Human_RemoveRefs(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,27 @@
  */
 #include "human.h"
 
-uint32_t Human_RemoveRefs(int32_t human)
+void Human_RemoveRefs(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x768))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b0)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b0)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b0))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x838)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x838)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x838))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x83c)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x83c)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x83c))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x840)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x840)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x840))))));
   }
-  return 0;
+  return;
+
 }

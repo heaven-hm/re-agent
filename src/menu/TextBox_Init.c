@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Init
  * Module    : menu
- * Signature : uint32_t TextBox_Init(void)
+ * Signature : void TextBox_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.933, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t TextBox_Init(void)
+void TextBox_Init(void)
 {
   Unresolved_004A54A0();
   MenuWindow_GetType();
@@ -33,7 +33,7 @@ uint32_t TextBox_Init(void)
   TaskType_SetHandler();
   Param_GetChangedEvent();
   TaskType_SetHandler();
-  globalData_0057bb98 = ParamTable_New();
+  globalData_0057bb98 = ParamTable_New((int)((int)0));
   Param_String32();
   ParamTable_Add();
   Param_Int32();
@@ -44,5 +44,6 @@ uint32_t TextBox_Init(void)
   ParamTable_Add();
   Param_VarString();
   ParamTable_Add();
-  return 0;
+  return;
+
 }

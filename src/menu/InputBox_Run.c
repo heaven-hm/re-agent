@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Run
  * Module    : menu
- * Signature : uint32_t InputBox_Run(int32_t indexB)
+ * Signature : void InputBox_Run(InputBox * ib)
  * Evidence  : CFG gate PASS, structural score 0.917, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_Run(int32_t indexB)
+void InputBox_Run(InputBox * ib)
 {
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
   char expr;
   int32_t input;
   uint32_t type;
   int32_t intValue4;
   char * charPtr5;
 
-  input = MenuManager_GetInput(*(uint32_t *)(indexB + 0x44));
+  input = MenuManager_GetInput((MenuManager *)(uintptr_t)(*(uint32_t *)(indexB + 0x44)));
   if (*(char *)(input + 3) == '\0') {
     if (*(char *)(indexB + 0x195) == '\0') {
-      MenuWindow_HitTest(indexB,*(uint32_t *)(indexB + 0x20),*(uint32_t *)(indexB + 0x24),
-                         *(uint32_t *)(indexB + 0x28),*(uint32_t *)(indexB + 0x2c),0,0);
+      MenuWindow_HitTest((MenuWindow *)(uintptr_t)(indexB), (int)(*(uint32_t *)(indexB + 0x20)), (int)(*(uint32_t *)(indexB + 0x24)), (int)(*(uint32_t *)(indexB + 0x28)), (int)(*(uint32_t *)(indexB + 0x2c)), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
       if ((*(char *)(indexB + 0x4b) != '\0') || (*(int32_t *)(indexB + 0x50) == -7)) {
-        MenuManager_Pause(*(uint32_t *)(indexB + 0x44));
+        MenuManager_Pause((MenuManager *)(uintptr_t)(*(uint32_t *)(indexB + 0x44)));
         type = 0xffffffff;
         *(uint8_t *)(indexB + 0x195) = 1;
         charPtr5 = (char *)(indexB + 0x54);
@@ -65,25 +65,25 @@ uint32_t InputBox_Run(int32_t indexB)
             *(uint32_t *)(indexB + 0x1a0) = 0;
             break;
           case 3238002688u:
-            MenuManager_Resume(*(uint32_t *)(indexB + 0x44));
+            MenuManager_Resume((MenuManager *)(uintptr_t)(*(uint32_t *)(indexB + 0x44)));
             *(uint8_t *)(indexB + 0x195) = 0;
             break;
           case 3235905536u:
-            MenuManager_Resume(*(uint32_t *)(indexB + 0x44));
+            MenuManager_Resume((MenuManager *)(uintptr_t)(*(uint32_t *)(indexB + 0x44)));
             *(uint8_t *)(indexB + 0x195) = 0;
-            expr = VarString_HasExpr(indexB + 0x144);
+            expr = VarString_HasExpr((VarString *)(uintptr_t)(indexB + 0x144));
             if (expr != '\0') {
-              VarString_EvalReal(indexB + 0x144,indexB);
+              VarString_EvalReal((VarString *)(uintptr_t)(indexB + 0x144), (Task *)(uintptr_t)(indexB));
             }
             break;
           case 3233808384u:
             if (*(int32_t *)(indexB + 0x1a0) < intValue4) {
-              InputBox_DeleteChar(indexB,*(int32_t *)(indexB + 0x1a0));
+              InputBox_DeleteChar((InputBox *)(uintptr_t)(indexB), (int)(*(int32_t *)(indexB + 0x1a0)));
             }
             break;
           case 3231711232u:
             if (0 < *(int32_t *)(indexB + 0x1a0)) {
-              InputBox_DeleteChar(indexB,*(int32_t *)(indexB + 0x1a0) + -1);
+              InputBox_DeleteChar((InputBox *)(uintptr_t)(indexB), (int)(*(int32_t *)(indexB + 0x1a0) + -1));
             }
             break;
           case 3229614080u:
@@ -103,7 +103,7 @@ uint32_t InputBox_Run(int32_t indexB)
           default:
             if (((intValue4 < *(int32_t *)(indexB + 0x1a4) + -1) && (input != 0)) && ((char)input != '\"'))
             {
-              InputBox_InsertChar(indexB,*(uint32_t *)(indexB + 0x1a0),input);
+              InputBox_InsertChar((InputBox *)(uintptr_t)(indexB), (int)(*(uint32_t *)(indexB + 0x1a0)), (char)(input));
             }
           }
           input = Keys_GetCount();
@@ -117,5 +117,6 @@ uint32_t InputBox_Run(int32_t indexB)
   }
   type = MenuWindow_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(indexB);
-  return 0;
+  return;
+
 }

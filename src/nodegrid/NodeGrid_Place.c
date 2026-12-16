@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Place
  * Module    : nodegrid
- * Signature : int32_t * NodeGrid_Place(uint32_t * outX, uint32_t * outY, double * outPos, int32_t graph, int32_t nodeId, double * position)
+ * Signature : NodeGrid * NodeGrid_Place(int * arg1, int * arg2, double * arg3, Graph * arg4, int arg5, const double * pos)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "nodegrid.h"
 
-int32_t * NodeGrid_Place(uint32_t * outX, uint32_t * outY, double * outPos, int32_t graph, int32_t nodeId, double * position)
+NodeGrid * NodeGrid_Place(int * arg1, int * arg2, double * arg3, Graph * arg4, int arg5, const double * pos)
 {
+  uint32_t * outX = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * outY = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  double * outPos = (double *)igi_ptr((uintptr_t)(arg3));
+  int32_t graph = (int32_t)igi_guest_addr((const void *)(arg4));
+  int32_t nodeId = (int32_t)(arg5);
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
   double doubleValue1;
   int32_t intValue2;
   double doubleValue3;
@@ -45,15 +51,15 @@ int32_t * NodeGrid_Place(uint32_t * outX, uint32_t * outY, double * outPos, int3
   float localVar_c;
   float localVar_8;
 
-  node = Graph_GetNode(graph,nodeId);
-  ptrVal6 = (int32_t *)NodeGrid_Find(*(uint32_t *)(graph + 0x50),nodeId);
+  node = Graph_GetNode((Graph *)(uintptr_t)(graph), (int)(nodeId));
+  ptrVal6 = (int32_t *)NodeGrid_Find((int)(*(uint32_t *)(graph + 0x50)), (int)(nodeId));
   ptrVal4 = globalData_0058a9e8;
   if (ptrVal6 == (int32_t *)0x0) {
     if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_0058a9e8)) != 0) {
-      List_Remove(globalData_0058a9e8);
+      List_Remove((Node *)(uintptr_t)(globalData_0058a9e8));
       ptrVal4[1] = 0;
       *ptrVal4 = 0;
-      List_AddTail(&globalData_0057d768,ptrVal4);
+      List_AddTail((List *)(uintptr_t)(&globalData_0057d768), (Node *)(uintptr_t)(ptrVal4));
       intValue2 = *(int32_t *)(graph + 0x50);
       ptrVal4[3] = nodeId;
       ptrVal4[2] = intValue2;
@@ -65,11 +71,11 @@ int32_t * NodeGrid_Place(uint32_t * outX, uint32_t * outY, double * outPos, int3
       ptrVal6 = ptrVal4;
       if (ptrVal4 != (int32_t *)0x0) goto label_00452dc3;
     }
-    return (int32_t *)0x0;
+    return (NodeGrid *)((int32_t *)0x0);
   }
 label_00452dc3:
   ptrVal6[4] = ptrVal6[4] + 1;
-  Graph_GetNodePos(&localVar_58,node);
+  Graph_GetNodePos((Vec3d *)(uintptr_t)(&localVar_58), (GraphNode *)(uintptr_t)(node));
   localVar_70 = *position - localVar_58;
   localVar_68 = position[1] - localVar_50;
   localVar_60 = position[2] - localVar_48;
@@ -110,7 +116,7 @@ label_00452dc3:
   localVar_78 = (int32_t)(int64_t)ROUND(localVar_68);
   node = localVar_78;
   localVar_78 = (int32_t)(int64_t)ROUND(localVar_70);
-  NodeGrid_Stamp(ptrVal6,localVar_78,node,1);
+  NodeGrid_Stamp((NodeGrid *)(uintptr_t)(ptrVal6), (int)(localVar_78), (int)(node), (char)(1));
   if (outX != (uint32_t *)0x0) {
     *outX = localVar_78;
   }
@@ -127,5 +133,6 @@ label_00452dc3:
     outPos[2] = (double)localVar_10 * doubleValue1 + (double)localVar_c * doubleValue3 + (double)localVar_8 * localVar_60 +
                  localVar_48;
   }
-  return ptrVal6;
+  return (NodeGrid *)(ptrVal6);
+
 }

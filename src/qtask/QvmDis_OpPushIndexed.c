@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_OpPushIndexed
  * Module    : qtask
- * Signature : uint32_t QvmDis_OpPushIndexed(uint32_t * data, int32_t * virtualMachine, int32_t opcode)
+ * Signature : void QvmDis_OpPushIndexed(QvmDis * d, QvmImage * vm, int op)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "qtask.h"
 
-uint32_t QvmDis_OpPushIndexed(uint32_t * data, int32_t * virtualMachine, int32_t opcode)
+void QvmDis_OpPushIndexed(QvmDis * d, QvmImage * vm, int op)
 {
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
+  int32_t opcode = (int32_t)(op);
   char charValue1;
   char * text;
   uint32_t uintValue3;
@@ -40,7 +43,7 @@ uint32_t QvmDis_OpPushIndexed(uint32_t * data, int32_t * virtualMachine, int32_t
     text2 = data[2] + 3;
     break;
   default:
-    Error_Show(string_Opcode_not_implemented_for_PUSHS_00547ec0);
+    Error_Show((const char *)(uintptr_t)(string_Opcode_not_implemented_for_PUSHS_00547ec0));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -51,13 +54,13 @@ label_004c1478:
                     // WARNING: Could not find normalized switch variable to match jumptable
   switch(igi_float_bits(*(uint8_t *)((int32_t)&globalPointer_caseValue_1_004c1518 + opcode))) {
   case 0u:
-    text2 = QvmDis_GetText(virtualMachine + 0xc,uintValue3);
+    text2 = QvmDis_GetText((QvmTable *)(uintptr_t)(virtualMachine + 0xc), (int)(uintValue3));
     if (text2 != 0) {
-      QvmDis_WriteString(*data,text2);
+      QvmDis_WriteString((void *)(uintptr_t)(*data), (const char *)(uintptr_t)(text2));
     }
     break;
   case 1065353216u:
-    text = (char *)QvmDis_GetText(virtualMachine + 0x12,uintValue3);
+    text = (char *)QvmDis_GetText((QvmTable *)(uintptr_t)(virtualMachine + 0x12), (int)(uintValue3));
     if (text != (char *)0x0) {
       uintValue3 = 0xffffffff;
       charPtr5 = text;
@@ -71,5 +74,6 @@ label_004c1478:
     }
   }
   File_Write(*data,&globalData_00534364,2);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_Close
  * Module    : anim
- * Signature : uint32_t SplineObj_Close(void)
+ * Signature : void SplineObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "anim.h"
 
-uint32_t SplineObj_Close(void)
+void SplineObj_Close(void)
 {
   uint16_t extraOutVar;
 
-  TaskType_Free(globalData_00a7a618);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
-  QTaskList_Free(globalData_00a7a61c);
-  QTaskList_Free(globalData_00a7a508);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_00a7a618));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a7a61c));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a7a508));
+  return;
+
 }

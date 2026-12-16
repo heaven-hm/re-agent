@@ -29,19 +29,19 @@ int32_t * File_Open_004B1510(char * path, uint32_t mode)
   char * charPtr10;
   int32_t * ptrVal11;
 
-  name = File_ParseMode(mode);
+  name = File_ParseMode((const char *)(uintptr_t)(mode));
   intValue3 = File_ResolvePath(&globalData_009435b0,path,0);
   find = Device_Find(&globalData_009435b0);
   while( true ) {
     if ((find < 1) || (4 < find)) {
-      Error_Show(string_Illegal_device_name_in_path_s_00546f4c,path);
+      Error_Show((const char *)(uintptr_t)(string_Illegal_device_name_in_path_s_00546f4c), path);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
     if (*(int32_t *)(&globalData_00943708 + find * 0x8c) == 0) {
-      name = Device_GetName(find);
-      Error_Show(string_Device_not_present_s_00546f34,name);
+      name = Device_GetName((int)(find));
+      Error_Show((const char *)(uintptr_t)(string_Device_not_present_s_00546f34), name);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

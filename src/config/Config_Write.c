@@ -3,7 +3,7 @@
  *
  * Name      : Config_Write
  * Module    : config
- * Signature : uint32_t Config_Write(uint32_t path)
+ * Signature : void Config_Write(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,34 @@
  */
 #include "config.h"
 
-uint32_t Config_Write(uint32_t path)
+void Config_Write(const char * arg1)
 {
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t open_004B1510;
   int32_t intValue2;
 
   open_004B1510 = File_Open_004B1510(path,&globalData_00538354);
   if (open_004B1510 == 0) {
-    Error_Show(string_Could_not_create_config_file_s_00538330,path);
+    Error_Show((const char *)(uintptr_t)(string_Could_not_create_config_file_s_00538330), path);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  Config_WriteStart(open_004B1510);
-  Config_WriteContentControl(open_004B1510);
+  Config_WriteStart((void *)(uintptr_t)(open_004B1510));
+  Config_WriteContentControl((void *)(uintptr_t)(open_004B1510));
   intValue2 = 0;
   if (0 < globalData_00bc2380) {
     do {
-      Config_WritePlayer(open_004B1510,intValue2);
+      Config_WritePlayer((void *)(uintptr_t)(open_004B1510), (int)(intValue2));
       intValue2 = intValue2 + 1;
     } while (intValue2 < globalData_00bc2380);
   }
-  File_Close(open_004B1510);
+  File_Close((File *)(uintptr_t)(open_004B1510));
   open_004B1510 = AppContext_GetQvmOnly();
   if (open_004B1510 != 0) {
-    Script_Compile(path);
-    File_Delete(path);
+    Script_Compile((const char *)(uintptr_t)(path));
+    File_Delete((const char *)(uintptr_t)(path));
   }
-  return 0;
+  return;
+
 }

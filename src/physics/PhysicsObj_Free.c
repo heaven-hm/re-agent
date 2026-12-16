@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Free
  * Module    : physics
- * Signature : uint32_t PhysicsObj_Free(int32_t object)
+ * Signature : void PhysicsObj_Free(PhysObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_Free(int32_t object)
+void PhysicsObj_Free(PhysObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x1b4)))) = 0;
-  Body_Free(object + 0xf0);
-  return 0;
+  Body_Free((Body *)(uintptr_t)(object + 0xf0));
+  return;
+
 }

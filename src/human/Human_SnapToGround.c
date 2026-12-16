@@ -3,7 +3,7 @@
  *
  * Name      : Human_SnapToGround
  * Module    : human
- * Signature : uint32_t Human_SnapToGround(int32_t human)
+ * Signature : void Human_SnapToGround(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_SnapToGround(int32_t human)
+void Human_SnapToGround(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -35,7 +36,8 @@ uint32_t Human_SnapToGround(int32_t human)
   localVar_24 = 0;
   localVar_20 = 0;
   localVar_1c = 0;
-  Human_ProbeGround(human,localVar_18,localVar_18,&localVar_24,human + 0x2f4,0x4a7a0000);
-  Human_SetPosition(human,localVar_18);
-  return 0;
+  Human_ProbeGround((Human *)(uintptr_t)(human), (double *)(uintptr_t)(localVar_18), (double *)(uintptr_t)(localVar_18), (float *)(uintptr_t)(&localVar_24), (uint32_t *)(uintptr_t)(human + 0x2f4), (float)(0x4a7a0000));
+  Human_SetPosition((Human *)(uintptr_t)(human), (double *)(uintptr_t)(localVar_18));
+  return;
+
 }

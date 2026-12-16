@@ -619,7 +619,7 @@ uint32_t QVertex_ClipTriangle(double param1, uint32_t param2, double param3)
         localVar_b0[3] = (float *)0x3;
         globalData_00a84a50 = 0;
         stackUintPtrPtr_f4 = (uint8_t **)0x50d44b;
-        D3DQVertex_Emit();
+        D3DQVertex_Emit((QVertexStrip *)(uintptr_t)((QVertexStrip *)0));
         intValue11 = 3;
         floatPtr5 = afStack_90 + 2;
         do {
@@ -641,7 +641,7 @@ uint32_t QVertex_ClipTriangle(double param1, uint32_t param2, double param3)
         localVar_b0[0] = (float *)0x1;
         localVar_b0[3] = (float *)0x4;
         stackUintPtrPtr_f4 = (uint8_t **)0x50d49d;
-        D3DQVertex_Emit();
+        D3DQVertex_Emit((QVertexStrip *)(uintptr_t)((QVertexStrip *)0));
       }
     }
   }

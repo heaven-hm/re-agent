@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyComputerRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_BodyComputerRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_BodyComputerRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_BodyComputerRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_BodyComputerRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
 
@@ -24,8 +26,8 @@ uint32_t HumanPlayer_BodyComputerRun(int32_t stateMachine, int32_t human)
   if (((*(float *)(human + 0x230) != 0.0) && (*(float *)(human + 400) == 0.0)) ||
      ((uintValue1 & 0x20000) != 0)) {
     Computer_Delete();
-    HumanView_UnlockPitch(*(uint32_t *)(human + 0x4ec));
-    Human_UnfreezeView(human);
+    HumanView_UnlockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
+    Human_UnfreezeView((Human *)(uintptr_t)(human));
     *(uint32_t *)(human + 0x670) = 0;
     *(uint32_t *)(human + 0x674) = 0;
     *(uint32_t *)(human + 0x678) = 0;
@@ -35,12 +37,13 @@ uint32_t HumanPlayer_BodyComputerRun(int32_t stateMachine, int32_t human)
       charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0xbc);
       *(CodePointer **)(stateMachine + 0x14) = charPtr2;
       (*charPtr2)(stateMachine,human);
-      return 0;
+      return;
     }
     *(uint32_t *)(stateMachine + 0x10) = 0;
     charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

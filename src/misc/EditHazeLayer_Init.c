@@ -3,7 +3,7 @@
  *
  * Name      : EditHazeLayer_Init
  * Module    : misc
- * Signature : uint32_t EditHazeLayer_Init(void)
+ * Signature : void EditHazeLayer_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t EditHazeLayer_Init(void)
+void EditHazeLayer_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -41,7 +41,7 @@ uint32_t EditHazeLayer_Init(void)
   TaskType_SetHandler(globalData_00a84398,type);
   type = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_MaskVisible);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a84398) & 0xFFFFULL))),type);
-  globalData_00a8439c = ParamTable_New(5);
+  globalData_00a8439c = ParamTable_New((int)(5));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a8439c,localVar_88,localVar_60,type);
   type = Param_Int32(7,0);
@@ -52,5 +52,6 @@ uint32_t EditHazeLayer_Init(void)
   ParamTable_Add(globalData_00a8439c,localVar_88,localVar_10,type);
   type = Param_Real64(7,0);
   ParamTable_Add(globalData_00a8439c,localVar_88,localVar_8,type);
-  return 0;
+  return;
+
 }

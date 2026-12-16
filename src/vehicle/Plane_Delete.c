@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Delete
  * Module    : vehicle
- * Signature : uint32_t Plane_Delete(int32_t param)
+ * Signature : void Plane_Delete(Plane * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_Delete(int32_t param)
+void Plane_Delete(Plane * p)
 {
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   uint32_t world;
 
-  Vehicle_Free(param);
+  Vehicle_Free((Vehicle *)(uintptr_t)(param));
   world = Game_GetWorld(param);
   DynCube_Remove(world);
-  QTaskList_Free(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x828)))));
-  VarString_Free(param + 0x838);
-  Plane_StopSound(param);
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x828))))));
+  VarString_Free((VarString *)(uintptr_t)(param + 0x838));
+  Plane_StopSound((Plane *)(uintptr_t)(param));
+  return;
+
 }

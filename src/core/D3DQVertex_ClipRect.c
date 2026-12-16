@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_ClipRect
  * Module    : core
- * Signature : uint32_t D3DQVertex_ClipRect(uint32_t * text)
+ * Signature : void D3DQVertex_ClipRect(QVertexStrip * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_ClipRect(uint32_t * text)
+void D3DQVertex_ClipRect(QVertexStrip * s)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
   float floatValue1;
   float floatValue2;
   int32_t intValue3;
@@ -167,5 +168,6 @@ uint32_t D3DQVertex_ClipRect(uint32_t * text)
     floatPtr7 = floatPtr7 + 1;
   }
   QVertex_ClipTriangle();
-  return 0;
+  return;
+
 }

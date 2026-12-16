@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Delete
  * Module    : fx
- * Signature : uint32_t CubeModifier_Delete(int32_t cameraMode)
+ * Signature : void CubeModifier_Delete(CubeModifier * cm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t CubeModifier_Delete(int32_t cameraMode)
+void CubeModifier_Delete(CubeModifier * cm)
 {
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -24,7 +25,7 @@ uint32_t CubeModifier_Delete(int32_t cameraMode)
   intValue3 = 0;
   if (globalData_00a843ac == cameraMode) {
     globalData_00a843ac = 0;
-    return 0;
+    return;
   }
   uintPtr2 = &globalData_00a843ac;
   do {
@@ -33,5 +34,6 @@ uint32_t CubeModifier_Delete(int32_t cameraMode)
     intValue3 = intValue3 + 1;
   } while (*ptrVal1 != cameraMode);
   (&globalData_00a843ac)[intValue3] = 0;
-  return 0;
+  return;
+
 }

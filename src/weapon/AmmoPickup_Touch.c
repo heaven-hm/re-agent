@@ -3,7 +3,7 @@
  *
  * Name      : AmmoPickup_Touch
  * Module    : weapon
- * Signature : uint32_t AmmoPickup_Touch(int32_t task, int32_t * boundY)
+ * Signature : void AmmoPickup_Touch(AmmoPickup * t, Toucher * by)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t AmmoPickup_Touch(int32_t task, int32_t * boundY)
+void AmmoPickup_Touch(AmmoPickup * t, Toucher * by)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t * boundY = (int32_t *)igi_ptr((uintptr_t)(by));
   float floatValue1;
   uint32_t dynamic;
   long double radius;
@@ -57,7 +59,7 @@ uint32_t AmmoPickup_Touch(int32_t task, int32_t * boundY)
   }
   localVar_10 = 0;
   localVar_c = 0;
-  radius = (long double)Vec3d_Length(&localVar_20);
+  radius = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_20));
   if ((radius < (long double)localVar_30) && (localVar_28 < 4096.0)) {
     localVar_28 = (double)((uint64_t)(((uint64_t)((int32_t)*(int16_t *)(task + 0x130)) << 32) | ((uint64_t)(*(uint32_t *)(task + 0x10c)) & 0xFFFFFFFFULL)));
     if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(*boundY + 0x1c) + (_globalData_0053fe28 & 0xff) * 0x180]
@@ -70,5 +72,6 @@ uint32_t AmmoPickup_Touch(int32_t task, int32_t * boundY)
                                 &globalData_00567c74);
     StatusMessageShow(dynamic);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GameMaterial_Attach
  * Module    : core
- * Signature : uint32_t GameMaterial_Attach(uint32_t object)
+ * Signature : void GameMaterial_Attach(void * obj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,19 @@
  */
 #include "core.h"
 
-uint32_t GameMaterial_Attach(uint32_t object)
+void GameMaterial_Attach(void * obj)
 {
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(obj));
   uint8_t * uintPtr1;
   int32_t intValue2;
 
   intValue2 = 0;
   uintPtr1 = &globalData_00569210;
   do {
-    Terrain_SetMaterial(object,intValue2,uintPtr1);
+    Terrain_SetMaterial((Terrain *)(uintptr_t)(object), (int)(intValue2), (void *)(uintptr_t)(uintPtr1));
     uintPtr1 = uintPtr1 + 0x268;
     intValue2 = intValue2 + 1;
   } while ((int32_t)uintPtr1 < 0x56df10);
-  return 0;
+  return;
+
 }

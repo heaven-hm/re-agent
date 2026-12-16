@@ -54,7 +54,7 @@ uint32_t Car_WheelForce(float * param1, float * param2, float * param3, float * 
   localVar_34 = localVar_4c;
   localVar_30 = localVar_48;
   localVar_2c = localVar_44;
-  Body_GetPointVelocity(&localVar_58,param1,&localVar_34);
+  Body_GetPointVelocity((float *)(uintptr_t)(&localVar_58), (Body *)(uintptr_t)(param1), (const float *)(uintptr_t)(&localVar_34));
   floatValue2 = localVar_58 * *param4 + localVar_54 * param4[1] + localVar_50 * param4[2];
   localVar_58 = *param4 * floatValue2 - localVar_58;
   localVar_54 = param4[1] * floatValue2 - localVar_54;
@@ -69,7 +69,7 @@ uint32_t Car_WheelForce(float * param1, float * param2, float * param3, float * 
   floatValue5 = localVar_50 * param2[6] + localVar_58 * *param2 + localVar_54 * param2[3];
   floatValue4 = localVar_58 * param2[1] + localVar_50 * param2[7] + localVar_54 * param2[4];
   floatValue3 = localVar_50 * param2[8] + localVar_58 * param2[2] + localVar_54 * param2[5];
-  Matrix_SetRotZ(&localVar_28,param5);
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(&localVar_28), (float)(param5));
   floatValue6 = localVar_10 * floatValue5 + localVar_c * floatValue4 + localVar_8 * floatValue3;
   param6 = (localVar_28 * floatValue5 + localVar_24 * floatValue4 + localVar_20 * floatValue3) * param6;
   param7 = (localVar_1c * floatValue5 + localVar_18 * floatValue4 + localVar_14 * floatValue3) * param7;
@@ -91,6 +91,6 @@ uint32_t Car_WheelForce(float * param1, float * param2, float * param3, float * 
   localVar_48 = localVar_6c;
   localVar_3c = param3[1];
   localVar_38 = param3[2];
-  Body_AddForce(param1,&localVar_4c);
+  Body_AddForce((Body *)(uintptr_t)(param1), (BodyForce *)(uintptr_t)(&localVar_4c));
   return 0;
 }

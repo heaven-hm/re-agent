@@ -3,7 +3,7 @@
  *
  * Name      : AmmoPickup_Run
  * Module    : weapon
- * Signature : uint32_t AmmoPickup_Run(int32_t task)
+ * Signature : void AmmoPickup_Run(AmmoPickup * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "weapon.h"
 
-uint32_t AmmoPickup_Run(int32_t task)
+void AmmoPickup_Run(AmmoPickup * t)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   if (*((char *)igi_ptr((uintptr_t)((task + 0x109)))) != '\0') {
-    Task_Delete(task);
+    Task_Delete((Task *)(uintptr_t)(task));
   }
-  return 0;
+  return;
+
 }

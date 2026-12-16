@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_ParamsChanged
  * Module    : anim
- * Signature : uint32_t SplinePathGuide_ParamsChanged(int32_t group)
+ * Signature : void SplinePathGuide_ParamsChanged(SplinePathGuide * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathGuide_ParamsChanged(int32_t group)
+void SplinePathGuide_ParamsChanged(SplinePathGuide * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float floatValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -36,7 +37,7 @@ uint32_t SplinePathGuide_ParamsChanged(int32_t group)
   }
   *(float *)(group + 0x40) = floatValue1;
   if (0.0 < floatValue1) {
-    SplinePathGuide_SetStart(group);
+    SplinePathGuide_SetStart((SplinePathGuide *)(uintptr_t)(group));
   }
   if (*(int32_t *)(group + 0x34) == 0) {
     uintValue3 = *(uint32_t *)(group + 0x2c) & 0xfffffffe;
@@ -53,7 +54,7 @@ uint32_t SplinePathGuide_ParamsChanged(int32_t group)
   }
   *(uint32_t *)(group + 0x3c) = uintValue2;
   if (0 < *(int32_t *)(group + 0x24)) {
-    byId = Task_FindById(*(int32_t *)(group + 0x24));
+    byId = Task_FindById((int)(*(int32_t *)(group + 0x24)));
     if ((byId != 0) &&
        ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054ed53 * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] !=
         (CodePointer *)0x0)) {
@@ -61,5 +62,6 @@ uint32_t SplinePathGuide_ParamsChanged(int32_t group)
                 (byId,0);
     }
   }
-  return 0;
+  return;
+
 }

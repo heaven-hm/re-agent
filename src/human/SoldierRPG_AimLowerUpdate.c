@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_AimLowerUpdate
  * Module    : human
- * Signature : uint32_t SoldierRPG_AimLowerUpdate(int32_t stateMachine, uint32_t human)
+ * Signature : void SoldierRPG_AimLowerUpdate(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_AimLowerUpdate(int32_t stateMachine, uint32_t human)
+void SoldierRPG_AimLowerUpdate(SoldierSM * sm, Soldier * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  uint32_t human = (uint32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
 
@@ -27,7 +29,7 @@ uint32_t SoldierRPG_AimLowerUpdate(int32_t stateMachine, uint32_t human)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x2c);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x20000) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -35,7 +37,7 @@ uint32_t SoldierRPG_AimLowerUpdate(int32_t stateMachine, uint32_t human)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x34);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
-    return 0;
+    return;
   }
   if ((uintValue1 & 1) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -44,5 +46,6 @@ uint32_t SoldierRPG_AimLowerUpdate(int32_t stateMachine, uint32_t human)
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_Changed
  * Module    : genericpickup
- * Signature : uint32_t GenericPickup_Changed(int32_t task)
+ * Signature : void GenericPickup_Changed(GenericPickup * t)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "genericpickup.h"
 
-uint32_t GenericPickup_Changed(int32_t task)
+void GenericPickup_Changed(GenericPickup * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   int32_t find;
   uint32_t world;
   long double radius;
 
-  find = VirModel_Find(task + 0x108);
+  find = VirModel_Find((const char *)(uintptr_t)(task + 0x108));
   if (find != 0) {
-    RigidDynCubeObj_SetModel(task,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(task), (void **)(uintptr_t)(find));
   }
   if (*(char *)(task + 0x11a) != '\0') {
     if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
@@ -51,5 +52,6 @@ uint32_t GenericPickup_Changed(int32_t task)
     world = Game_GetWorld(task,world);
     Sector_MoveObject(world);
   }
-  return 0;
+  return;
+
 }

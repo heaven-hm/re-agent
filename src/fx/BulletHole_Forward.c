@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Forward
  * Module    : fx
- * Signature : uint32_t BulletHole_Forward(int32_t task, uint32_t arg)
+ * Signature : void BulletHole_Forward(void * t, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t BulletHole_Forward(int32_t task, uint32_t arg)
+void BulletHole_Forward(void * t, void * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   uint32_t event;
 
@@ -29,5 +31,6 @@ uint32_t BulletHole_Forward(int32_t task, uint32_t arg)
                 (intValue1,arg);
     }
   }
-  return 0;
+  return;
+
 }

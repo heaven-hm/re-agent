@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Create
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Create(int32_t task)
+ * Signature : void MoveRigidObj_Create(MoveRigidObj * t)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Create(int32_t task)
+void MoveRigidObj_Create(MoveRigidObj * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -38,10 +39,10 @@ uint32_t MoveRigidObj_Create(int32_t task)
   localVar_10 = 0;
   localVar_c = 0;
   *(uint32_t *)(task + 0x1ac) = 0xbff00000;
-  uintValue2 = MagicObjContainer_New(0,task);
+  uintValue2 = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(task));
   *(uint32_t *)(task + 0xe8) = uintValue2;
   *(uint8_t *)(task + 0x180) = 0;
-  VarString_Init(task + 0x1b4);
+  VarString_Init((VarString *)(uintptr_t)(task + 0x1b4));
   RigidDynCubeObj_Init(globalData_00a44344,task,0);
   if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
     floatValue1 = *(float *)(task + 0xa0);
@@ -89,5 +90,6 @@ uint32_t MoveRigidObj_Create(int32_t task)
     intValue5 = intValue5 + -1;
   } while (intValue5 != 0);
   *(uint8_t *)(task + 0x204) = 0;
-  return 0;
+  return;
+
 }

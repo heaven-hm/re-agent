@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Delete
  * Module    : menu
- * Signature : uint32_t MenuManager_Delete(int32_t minimap)
+ * Signature : void MenuManager_Delete(MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_Delete(int32_t minimap)
+void MenuManager_Delete(MenuManager * mm)
 {
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -29,9 +30,9 @@ uint32_t MenuManager_Delete(int32_t minimap)
     Keys_Uninstall();
     *(uint8_t *)(minimap + 0x26be) = 0;
   }
-  MenuManager_Free(*(uint32_t *)(minimap + 0x27c8));
-  MenuManager_FreeResources(minimap);
-  Scene_Free(minimap + 0x266c);
+  MenuManager_Free((void *)(uintptr_t)(*(uint32_t *)(minimap + 0x27c8)));
+  MenuManager_FreeResources((MenuManager *)(uintptr_t)(minimap));
+  Scene_Free((Scene *)(uintptr_t)(minimap + 0x266c));
   uintValue3 = globalData_00bcadf8;
   uintValue2 = globalData_00bcadf4;
   uintValue1 = globalData_00bcadf0;
@@ -39,28 +40,29 @@ uint32_t MenuManager_Delete(int32_t minimap)
     Display_SetClearColor(0,0,0);
     Display_Clear();
     Display_SetClearColor(uintValue1,uintValue2,uintValue3);
-    FramesSet(*(uint32_t *)(minimap + 0x26b8));
+    FramesSet((int)(*(uint32_t *)(minimap + 0x26b8)));
   }
-  deactivateEvent = Task_GetId(minimap);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(minimap));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(minimap + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(minimap + 0x1c)])(minimap);
     }
   }
-  Script_UnregisterSymbol(string_MenuManager_RequestScreen_005399ac);
-  Script_UnregisterSymbol(string_MenuManager_LeaveMenus_00539994);
-  Script_UnregisterSymbol(string_MenuManager_SetLanguage_0053997c);
-  Script_UnregisterSymbol(string_MenuManager_PushScreen_00539964);
-  Script_UnregisterSymbol(string_MenuManager_PopScreen_0053994c);
-  Script_UnregisterSymbol(string_MenuManager_ForceUpdateWindow_0053992c);
-  Script_UnregisterSymbol(string_MenuManager_ActivatePopupScreen_0053990c);
-  Script_UnregisterSymbol(string_MenuManager_DeactivatePopuScreen_005398e8);
-  Script_UnregisterSymbol(string_MenuManager_SetEnabled_005398d0);
-  Script_UnregisterSymbol(string_MENUMANAGER_QUIT_005398bc);
-  Script_UnregisterSymbol(string_MENUMANAGER_QUITTOMAINMENU_005398a0);
-  Script_UnregisterSymbol(string_MENUMANAGER_IDLE_00539874);
-  Script_UnregisterSymbol(string_MENUMANAGER_RESTARTLEVEL_00539858);
-  Script_UnregisterSymbol(string_MENUMANAGER_STARTGAME_00539888);
-  return 0;
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MenuManager_RequestScreen_005399ac));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MenuManager_LeaveMenus_00539994));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MenuManager_SetLanguage_0053997c));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MenuManager_PushScreen_00539964));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MenuManager_PopScreen_0053994c));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MenuManager_ForceUpdateWindow_0053992c));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MenuManager_ActivatePopupScreen_0053990c));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MenuManager_DeactivatePopuScreen_005398e8));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MenuManager_SetEnabled_005398d0));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MENUMANAGER_QUIT_005398bc));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MENUMANAGER_QUITTOMAINMENU_005398a0));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MENUMANAGER_IDLE_00539874));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MENUMANAGER_RESTARTLEVEL_00539858));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MENUMANAGER_STARTGAME_00539888));
+  return;
+
 }

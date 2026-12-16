@@ -3,7 +3,7 @@
  *
  * Name      : Asm_AddString
  * Module    : asm
- * Signature : int32_t Asm_AddString(int32_t valueA, uint32_t quoted)
+ * Signature : int Asm_AddString(QvmAsm * a, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "asm.h"
 
-int32_t Asm_AddString(int32_t valueA, uint32_t quoted)
+int Asm_AddString(QvmAsm * a, const char * arg2)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  uint32_t quoted = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint8_t byteValue1;
   uint32_t * uintPtr2;
   uint8_t * bytePtr3;
@@ -30,7 +32,7 @@ int32_t Asm_AddString(int32_t valueA, uint32_t quoted)
   uint8_t localVar_800 [2048];
 
   intValue8 = 0;
-  Asm_Unescape(localVar_800,quoted);
+  Asm_Unescape((char *)(uintptr_t)(localVar_800), (const char *)(uintptr_t)(quoted));
   alloc = *((uint32_t **)igi_ptr((uintptr_t)((valueA + 0x38))));
   for (uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(**(uint32_t **)(valueA + 0x38)))); uintPtr2 != (uint32_t *)0x0;
       uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)))) {
@@ -55,7 +57,7 @@ label_004bb094:
 label_004bb099:
     if (intValue4 == 0) {
       if (alloc != (uint32_t *)0x0) {
-        return intValue8;
+        return (int)(intValue8);
       }
       break;
     }
@@ -65,7 +67,7 @@ label_004bb099:
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x808,4))));
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail(valueA + 0x38,alloc);
+  List_AddTail((List *)(uintptr_t)(valueA + 0x38), (Node *)(uintptr_t)(alloc));
   uintValue6 = 0xffffffff;
   bytePtr3 = localVar_800;
   do {
@@ -89,5 +91,6 @@ label_004bb099:
     bytePtr3 = bytePtr3 + 1;
     bytePtr9 = bytePtr9 + 1;
   }
-  return intValue8;
+  return (int)(intValue8);
+
 }

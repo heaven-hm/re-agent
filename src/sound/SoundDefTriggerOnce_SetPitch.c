@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_SetPitch
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_SetPitch(int32_t text, uint32_t * vector)
+ * Signature : void SoundDefTriggerOnce_SetPitch(SoundDefTriggerOnce * s, const float * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_SetPitch(int32_t text, uint32_t * vector)
+void SoundDefTriggerOnce_SetPitch(SoundDefTriggerOnce * s, const float * v)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0xc0)))) = *vector;
-  return 0;
+  return;
+
 }

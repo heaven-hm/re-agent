@@ -3,7 +3,7 @@
  *
  * Name      : LevelScript_Create
  * Module    : core
- * Signature : uint32_t LevelScript_Create(int32_t list)
+ * Signature : void LevelScript_Create(LevelScript * ls)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t LevelScript_Create(int32_t list)
+void LevelScript_Create(LevelScript * ls)
 {
+  int32_t list = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ls)))));
   *((uint32_t *)igi_ptr((uintptr_t)((list + 0x24)))) = 0;
-  return 0;
+  return;
+
 }

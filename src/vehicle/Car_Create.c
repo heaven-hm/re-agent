@@ -3,7 +3,7 @@
  *
  * Name      : Car_Create
  * Module    : vehicle
- * Signature : uint32_t Car_Create(uint32_t object)
+ * Signature : void Car_Create(Car * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Create(uint32_t object)
+void Car_Create(Car * o)
 {
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint32_t taskList3;
 
-  Car_Reset(object);
-  taskList3 = Game_GetTaskList3(object);
-  QTaskList_Add(taskList3);
-  return 0;
+  Car_Reset((Car *)(uintptr_t)(object));
+  taskList3 = Game_GetTaskList3();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  return;
+
 }

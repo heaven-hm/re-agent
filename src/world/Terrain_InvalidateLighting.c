@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_InvalidateLighting
  * Module    : world
- * Signature : uint32_t Terrain_InvalidateLighting(int32_t task)
+ * Signature : void Terrain_InvalidateLighting(Terrain * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Terrain_InvalidateLighting(int32_t task)
+void Terrain_InvalidateLighting(Terrain * t)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0xdc8)))) = 0;
-  return 0;
+  return;
+
 }

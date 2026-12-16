@@ -3,7 +3,7 @@
  *
  * Name      : Train_MoveHandler
  * Module    : vehicle
- * Signature : uint32_t Train_MoveHandler(int32_t task)
+ * Signature : void Train_MoveHandler(Train * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_MoveHandler(int32_t task)
+void Train_MoveHandler(Train * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t * ptrVal1;
   uint32_t event4;
   uint32_t * uintPtr3;
@@ -47,5 +48,6 @@ uint32_t Train_MoveHandler(int32_t task)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

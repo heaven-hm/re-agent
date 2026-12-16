@@ -3,7 +3,7 @@
  *
  * Name      : VUMeter_Update
  * Module    : misc
- * Signature : uint32_t VUMeter_Update(float * matrix, uint32_t rng)
+ * Signature : void VUMeter_Update(VUMeter * m, void * arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t VUMeter_Update(float * matrix, uint32_t rng)
+void VUMeter_Update(VUMeter * m, void * arg2)
 {
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  uint32_t rng = (uint32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   long double floatValue2;
   float localVar_8;
@@ -35,20 +37,21 @@ uint32_t VUMeter_Update(float * matrix, uint32_t rng)
   }
   if (0 < (int32_t)matrix[3]) {
     matrix[3] = (float)((int32_t)matrix[3] + -1);
-    return 0;
+    return;
   }
-  floatValue2 = (long double)Random_Float(rng);
+  floatValue2 = (long double)Random_Float((Random *)(uintptr_t)(rng));
   if (floatValue2 <= (long double)*matrix) {
     floatValue2 = (long double)*matrix;
   }
   else {
-    floatValue2 = (long double)Random_Float(rng);
+    floatValue2 = (long double)Random_Float((Random *)(uintptr_t)(rng));
   }
   *matrix = (float)floatValue2;
-  floatValue2 = (long double)Random_Float(rng);
+  floatValue2 = (long double)Random_Float((Random *)(uintptr_t)(rng));
   localVar_8 = (float)(int64_t)ROUND((floatValue2 + (long double)1.0) * (long double)(int32_t)matrix[4] * (long double)0.5)
   ;
   matrix[3] = localVar_8;
   matrix[3] = (float)((int32_t)localVar_8 + -1);
-  return 0;
+  return;
+
 }

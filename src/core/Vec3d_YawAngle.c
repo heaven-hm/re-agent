@@ -28,7 +28,7 @@ long double Vec3d_YawAngle(double param1, uint32_t param2, uint32_t param3)
   if (zero != '\0') {
     return (long double)0.0;
   }
-  Vec3d_Normalize(&param1);
+  Vec3d_Normalize((Vec3d *)(uintptr_t)(&param1));
   floatValue2 = (long double)Math_ACos(param2,param3);
   if (0.0 < param1) {
     floatValue2 = -floatValue2;

@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_MeleeUpdate
  * Module    : human
- * Signature : uint32_t Soldier_MeleeUpdate(int32_t stateMachine, int32_t human)
+ * Signature : void Soldier_MeleeUpdate(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Soldier_MeleeUpdate(int32_t stateMachine, int32_t human)
+void Soldier_MeleeUpdate(SoldierSM * sm, Soldier * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   int32_t intValue2;
   CodePointer * charPtr3;
@@ -36,7 +38,7 @@ uint32_t Soldier_MeleeUpdate(int32_t stateMachine, int32_t human)
     charPtr3 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x74);
     *(CodePointer **)(stateMachine + 0x14) = charPtr3;
     (*charPtr3)(stateMachine,human);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x10000) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -44,7 +46,7 @@ uint32_t Soldier_MeleeUpdate(int32_t stateMachine, int32_t human)
     charPtr3 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x78);
     *(CodePointer **)(stateMachine + 0x14) = charPtr3;
     (*charPtr3)(stateMachine,human);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x20000) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -52,14 +54,14 @@ uint32_t Soldier_MeleeUpdate(int32_t stateMachine, int32_t human)
     charPtr3 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x80);
     *(CodePointer **)(stateMachine + 0x14) = charPtr3;
     (*charPtr3)(stateMachine,human);
-    return 0;
+    return;
   }
-  intValue5 = Anim_GetId(human + 0x68,0);
+  intValue5 = Anim_GetId((BoneObj *)(uintptr_t)(human + 0x68), (int)(0));
   if (((*(int32_t *)(human + 0x53c) == intValue5) && (*(int32_t *)(human + 0x538) == 0xc)) &&
      (*(char *)(human + 0xd19) == '\0')) {
     *(uint8_t *)(human + 0xd19) = 1;
     random = Game_GetRandom();
-    floatValue8 = (long double)Random_Float(random);
+    floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(random));
     if (((floatValue8 <= (long double)*(float *)(intValue2 + 0x3da8)) && (*(int32_t *)(intValue2 + 0x3aa8) != 0)) &&
        ((ptrVal4 = *(int32_t **)(*(int32_t *)(intValue2 + 0x3aa8) + 0xc), ptrVal4 != (int32_t *)0x0 && (*ptrVal4 != 0))
        )) {
@@ -81,5 +83,6 @@ uint32_t Soldier_MeleeUpdate(int32_t stateMachine, int32_t human)
     *(CodePointer **)(stateMachine + 0x14) = charPtr3;
     (*charPtr3)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

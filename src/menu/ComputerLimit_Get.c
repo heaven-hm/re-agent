@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLimit_Get
  * Module    : menu
- * Signature : int32_t ComputerLimit_Get(void)
+ * Signature : Vec3d * ComputerLimit_Get(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "menu.h"
 
-int32_t ComputerLimit_Get(void)
+Vec3d * ComputerLimit_Get(void)
 {
   if (globalData_005bdc68 == 0) {
-    return 0;
+    return (Vec3d *)igi_guest_ptr((uint32_t)(0));
   }
-  return globalData_005bdc68 + 0x20;
+  return (Vec3d *)igi_guest_ptr((uint32_t)(globalData_005bdc68 + 0x20));
+
 }

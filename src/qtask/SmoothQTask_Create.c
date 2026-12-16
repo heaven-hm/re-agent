@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_Create
  * Module    : qtask
- * Signature : uint32_t SmoothQTask_Create(int32_t task)
+ * Signature : void SmoothQTask_Create(SmoothQTask * t)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t SmoothQTask_Create(int32_t task)
+void SmoothQTask_Create(SmoothQTask * t)
 {
-  VarString_Init(task + 0xa8);
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  VarString_Init((VarString *)(uintptr_t)(task + 0xa8));
   *(uint32_t *)(task + 0x38) = 0x3f800000;
   *(uint32_t *)(task + 0x48) = 0x3f800000;
   *(uint32_t *)(task + 0x58) = 0x3f800000;
@@ -53,5 +54,6 @@ uint32_t SmoothQTask_Create(int32_t task)
   *(uint32_t *)(task + 0x94) = 0;
   *(uint32_t *)(task + 0x9c) = 0x3ff00000;
   *(uint32_t *)(task + 0xa4) = 0x3ff00000;
-  return 0;
+  return;
+
 }

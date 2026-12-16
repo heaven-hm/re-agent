@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadLinkID1
  * Module    : graph
- * Signature : uint32_t Graph_ReadLinkID1(int32_t vector)
+ * Signature : void Graph_ReadLinkID1(GraphStreamValue * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ReadLinkID1(int32_t vector)
+void Graph_ReadLinkID1(GraphStreamValue * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   globalData_00a77258 = 0xffffffff;
   globalData_00a77254 = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc)))) = 0;
-  GraphStream_ReadValue(vector,&globalData_00a77258,0);
-  return 0;
+  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&globalData_00a77258), (int)(0));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_DrawLine
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_DrawLine(int32_t text, int32_t index, double coordX, double coordY)
+ * Signature : void StatusMessageScreen_DrawLine(StatusMessageScreen * s, int i, float x, float y)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_DrawLine(int32_t text, int32_t index, double coordX, double coordY)
+void StatusMessageScreen_DrawLine(StatusMessageScreen * s, int i, float x, float y)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t index = (int32_t)(i);
+  double coordX = (double)(x);
+  double coordY = (double)(y);
   float floatValue1;
   float floatValue2;
   int32_t height;
@@ -30,10 +34,10 @@ uint32_t StatusMessageScreen_DrawLine(int32_t text, int32_t index, double coordX
   entryOffset = text + index * 0x102c;
   height = *(int32_t *)(text + 0x3c + index * 0x102c);
   if ((height != 0) && (9 < *(int32_t *)(entryOffset + 0x24))) {
-    Draw_Sprite(height,coordX,coordY,0x43000000,0x43000000,0x43000000,0,0,0);
+    Draw_Sprite((const Sprite *)(uintptr_t)(height), (float)(coordX), (float)(coordY), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (int)(0), (int)(0), (int)(0));
   }
   if (*(int32_t *)(entryOffset + 0x3c) != 0) {
-    height = Sprite_Width(*(int32_t *)(entryOffset + 0x3c));
+    height = Sprite_Width((Sprite *)(uintptr_t)(*(int32_t *)(entryOffset + 0x3c)));
     coordX = (float)height + coordX;
   }
   ptrVal5 = (int32_t *)(entryOffset + 0x30);
@@ -45,12 +49,13 @@ uint32_t StatusMessageScreen_DrawLine(int32_t text, int32_t index, double coordX
     *(uint32_t *)(*ptrVal5 + 0x1c) = 0;
     *(float *)(*ptrVal5 + 4) = coordX + 3.0;
     *(float *)(*ptrVal5 + 8) = coordY;
-    Text_DrawAlt(*ptrVal5);
-    height = Text_GetHeight(*ptrVal5);
+    Text_DrawAlt((Text *)(uintptr_t)(*ptrVal5));
+    height = Text_GetHeight((Text *)(uintptr_t)(*ptrVal5));
     ptrVal5 = ptrVal5 + 1;
     entryOffset = entryOffset + -1;
     coordY = (float)height + coordY;
   } while (entryOffset != 0);
-  StatusMessageScreen_DrawBox(text,index,floatValue1,floatValue2,0);
-  return 0;
+  StatusMessageScreen_DrawBox((StatusMessageScreen *)(uintptr_t)(text), (int)(index), (float)(floatValue1), (float)(floatValue2), (int)(0));
+  return;
+
 }

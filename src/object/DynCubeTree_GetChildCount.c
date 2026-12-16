@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeTree_GetChildCount
  * Module    : object
- * Signature : uint32_t DynCubeTree_GetChildCount(uint32_t kind)
+ * Signature : int DynCubeTree_GetChildCount(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,25 @@
  */
 #include "object.h"
 
-uint32_t DynCubeTree_GetChildCount(uint32_t kind)
+int DynCubeTree_GetChildCount(int arg1)
 {
+  uint32_t kind = (uint32_t)(arg1);
   switch(igi_float_bits(kind)) {
   case 0u:
-    return 1;
+    return (int)(1);
   case 1065353216u:
   case 1073741824u:
   case 1077936128u:
-    return 2;
+    return (int)(2);
   case 1082130432u:
-    return 4;
+    return (int)(4);
   case 1084227584u:
-    return 8;
+    return (int)(8);
   default:
-    Error_Show(string_Invalid_dyncubetree_00548178);
+    Error_Show((const char *)(uintptr_t)(string_Invalid_dyncubetree_00548178));
   }
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

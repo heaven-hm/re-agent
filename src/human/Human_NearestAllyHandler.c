@@ -3,7 +3,7 @@
  *
  * Name      : Human_NearestAllyHandler
  * Module    : human
- * Signature : uint32_t Human_NearestAllyHandler(int32_t human, int32_t * message)
+ * Signature : void Human_NearestAllyHandler(Human * h, HumanNearMsg * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_NearestAllyHandler(int32_t human, int32_t * message)
+void Human_NearestAllyHandler(Human * h, HumanNearMsg * msg)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float * floatPtr1;
   int32_t intValue2;
   double * doublePtr3;
@@ -50,7 +52,7 @@ uint32_t Human_NearestAllyHandler(int32_t human, int32_t * message)
       doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
     }
     localVar_30 = 0.0;
-    floatValue6 = (long double)Vec3d_Length(&localVar_38);
+    floatValue6 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_38));
     if ((*(double *)(message + 4) < 0.0) || (floatValue6 < (long double)*(double *)(message + 4))) {
       *(double *)(message + 4) = (double)floatValue6;
       localVar_30 = localVar_18;
@@ -61,8 +63,9 @@ uint32_t Human_NearestAllyHandler(int32_t human, int32_t * message)
         doublePtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr3 + 4));
         ptrVal5 = ptrVal5 + 1;
       }
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

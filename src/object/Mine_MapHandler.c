@@ -3,7 +3,7 @@
  *
  * Name      : Mine_MapHandler
  * Module    : object
- * Signature : uint32_t Mine_MapHandler(int32_t matrix, int32_t quat)
+ * Signature : void Mine_MapHandler(Mine * m, MapQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t Mine_MapHandler(int32_t matrix, int32_t quat)
+void Mine_MapHandler(Mine * m, MapQuery * q)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
   float floatValue1;
   int32_t get;
   long double radius;
@@ -46,8 +48,9 @@ uint32_t Mine_MapHandler(int32_t matrix, int32_t quat)
   if ((*(char *)(matrix + 400) == '\0') && (*(char *)(matrix + 0x249) != '\0')) {
     get = ComputerRes_Get();
     *(int32_t *)(quat + 0x18) = get + 0x360;
-    ComputerObject_DrawSprite(quat);
+    ComputerObject_DrawSprite((MapQuery *)(uintptr_t)(quat));
     *(uint32_t *)(quat + 0x18) = 0;
   }
-  return 0;
+  return;
+
 }

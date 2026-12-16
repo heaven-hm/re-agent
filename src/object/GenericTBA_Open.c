@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_Open
  * Module    : object
- * Signature : uint32_t GenericTBA_Open(void)
+ * Signature : void GenericTBA_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t GenericTBA_Open(void)
+void GenericTBA_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -57,10 +57,10 @@ uint32_t GenericTBA_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),type);
   type = Game_GetEvent6(GenericTBA_DrawIcon);
   TaskType_SetHandler(globalData_0053c7dc,type);
-  type = ComputerObject_GetEvent0(Terminal_MapHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),type);
-  type = ExplodeObject_GetParams(5);
-  globalData_0057c1fc = ParamTable_Extend(type);
+  type = ExplodeObject_GetParams();
+  globalData_0057c1fc = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057c1fc,localVar_2a8,localVar_70,type);
   type = Param_VarString(7,0);
@@ -71,5 +71,6 @@ uint32_t GenericTBA_Open(void)
   ParamTable_Add(globalData_0057c1fc,localVar_2a8,localVar_5c,type);
   type = Param_DropDownCombo(7,&globalData_0057c1f0);
   ParamTable_Add(globalData_0057c1fc,localVar_2a8,localVar_58,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Voice_SetParams
  * Module    : sound
- * Signature : uint32_t Voice_SetParams(int32_t vector, float * param)
+ * Signature : void Voice_SetParams(Voice * v, SoundParams * p)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Voice_SetParams(int32_t vector, float * param)
+void Voice_SetParams(Voice * v, SoundParams * p)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  float * param = (float *)igi_ptr((uintptr_t)(p));
   int16_t shortValue1;
   uint32_t uintValue2;
   double doubleValue3;
@@ -48,12 +50,12 @@ uint32_t Voice_SetParams(int32_t vector, float * param)
   double localVar_8;
 
   if (globalData_006840e9 == '\0') {
-    return 0;
+    return;
   }
   shortValue1 = *(int16_t *)(*(int32_t *)(vector + 0xc) + 0x14);
-  if (((shortValue1 == 2) || (shortValue1 == 0)) && (charValue4 = Voice_Update(vector), charValue4 == '\0')) {
+  if (((shortValue1 == 2) || (shortValue1 == 0)) && (charValue4 = Voice_Update((Voice *)(uintptr_t)(vector)), charValue4 == '\0')) {
     *param = 0.0;
-    return 0;
+    return;
   }
   uintValue15 = ((uint64_t)(((uint64_t)(unaffEBP) << 32) | ((uint64_t)(unaffEBX) & 0xFFFFFFFFULL)));
   uintValue14 = ((uint64_t)(((uint64_t)(unaffESI) << 32) | ((uint64_t)(unaffEDI) & 0xFFFFFFFFULL)));
@@ -72,7 +74,7 @@ uint32_t Voice_SetParams(int32_t vector, float * param)
   localVar_50 = *(double *)(param + 8) - _globalData_005ca138;
   localVar_48 = *(double *)(param + 10) - _globalData_005ca140;
   localVar_40 = *(double *)(param + 0xc) - _globalData_005ca148;
-  floatValue11 = (long double)Vec3d_Length();
+  floatValue11 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)((const Vec3d *)0));
   if ((long double)localVar_8 < floatValue11) {
 label_00496f74:
     localVar_20[0] = 0.0;
@@ -192,5 +194,6 @@ label_00497066:
     doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
     param = param + 1;
   }
-  return 0;
+  return;
+
 }

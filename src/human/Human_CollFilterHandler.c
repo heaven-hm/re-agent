@@ -3,7 +3,7 @@
  *
  * Name      : Human_CollFilterHandler
  * Module    : human
- * Signature : uint32_t Human_CollFilterHandler(int32_t human, uint8_t * quat)
+ * Signature : void Human_CollFilterHandler(Human * h, TargetQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_CollFilterHandler(int32_t human, uint8_t * quat)
+void Human_CollFilterHandler(Human * h, TargetQuery * q)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint8_t * quat = (uint8_t *)igi_ptr((uintptr_t)(q));
   char player;
   uint32_t random;
   int32_t team;
@@ -25,24 +27,25 @@ uint32_t Human_CollFilterHandler(int32_t human, uint8_t * quat)
 
   if (((human != *(int32_t *)(quat + 4)) && (human != *(int32_t *)(quat + 8))) &&
      (human != *(int32_t *)(quat + 0xc))) {
-    player = Human_IsPlayer(human);
+    player = Human_IsPlayer((Human *)(uintptr_t)(human));
     if (player == '\0') {
       if (*(int32_t *)(quat + 0xc) != 0) {
-        team = Human_GetTeam(*(int32_t *)(quat + 0xc));
-        team2 = Human_GetTeam(human);
+        team = Human_GetTeam((Human *)(uintptr_t)(*(int32_t *)(quat + 0xc)));
+        team2 = Human_GetTeam((Human *)(uintptr_t)(human));
         if (team == team2) goto label_0045e448;
       }
       *quat = 1;
-      return 0;
+      return;
     }
     random = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(random);
+    floatValue5 = (long double)Random_Float((Random *)(uintptr_t)(random));
     if (floatValue5 <= (long double)*(float *)(quat + 0x10)) {
       *quat = 1;
-      return 0;
+      return;
     }
   }
 label_0045e448:
   *quat = 0;
-  return 0;
+  return;
+
 }

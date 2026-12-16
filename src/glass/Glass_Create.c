@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Create
  * Module    : glass
- * Signature : uint32_t Glass_Create(int32_t group, uint32_t * arg)
+ * Signature : void Glass_Create(Glass * g, MagicCreateArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "glass.h"
 
-uint32_t Glass_Create(int32_t group, uint32_t * arg)
+void Glass_Create(Glass * g, MagicCreateArg * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   uint32_t taskList3;
   int32_t find;
@@ -25,11 +27,11 @@ uint32_t Glass_Create(int32_t group, uint32_t * arg)
   uint32_t * uintPtr6;
   long double radius;
 
-  taskList3 = Game_GetTaskList3(group);
-  QTaskList_Add(taskList3);
-  find = VirModel_Find(*arg);
+  taskList3 = Game_GetTaskList3();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -78,7 +80,7 @@ uint32_t Glass_Create(int32_t group, uint32_t * arg)
   *(uint32_t *)(group + 0x13c) = 0;
   *(uint32_t *)(group + 0x140) = 0x3f400000;
   taskList3 = Game_GetRandom();
-  radius = (long double)Random_Float(taskList3);
+  radius = (long double)Random_Float((Random *)(uintptr_t)(taskList3));
   *(uint8_t *)(group + 0x144) = 0;
   *(float *)(group + 0x140) =
        (float)(radius * (long double)0.75 + (long double)*(float *)(group + 0x140));
@@ -86,5 +88,6 @@ uint32_t Glass_Create(int32_t group, uint32_t * arg)
   taskList3 = arg[0x22];
   *(uint32_t *)(group + 0x130) = taskList3;
   RigidDynCubeObj_CreateMagicObjs(group,group,taskList3);
-  return 0;
+  return;
+
 }

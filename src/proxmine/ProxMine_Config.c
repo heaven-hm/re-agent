@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_Config
  * Module    : proxmine
- * Signature : uint32_t ProxMine_Config(uint32_t task, uint32_t * matrix)
+ * Signature : void ProxMine_Config(void * arg1, WeaponConfigMsg * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "proxmine.h"
 
-uint32_t ProxMine_Config(uint32_t task, uint32_t * matrix)
+void ProxMine_Config(void * arg1, WeaponConfigMsg * m)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -29,22 +31,22 @@ uint32_t ProxMine_Config(uint32_t task, uint32_t * matrix)
   uint32_t alloc;
 
   if (*(int32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)) != 0) {
-    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)));
+    Mem_Free((void *)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4))));
     *(uint32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)) = 0;
   }
-  find = TagItem_Find(*matrix,string_Proximitymine_Time_before_armi_005405e8);
+  find = TagItem_Find((Task *)(uintptr_t)(*matrix), (const char *)(uintptr_t)(string_Proximitymine_Time_before_armi_005405e8));
   if (find == 0) {
     find = TagItem_AddReal32(*matrix,string_Proximitymine_Time_before_armi_005405e8,0x40000000);
   }
-  find2 = TagItem_Find(*matrix,string_Proximitymine_Countdown_time_005405bc);
+  find2 = TagItem_Find((Task *)(uintptr_t)(*matrix), (const char *)(uintptr_t)(string_Proximitymine_Countdown_time_005405bc));
   if (find2 == 0) {
     find2 = TagItem_AddReal32(*matrix,string_Proximitymine_Countdown_time_005405bc,0x3f000000);
   }
-  find3 = TagItem_Find(*matrix,string_Proximitymine_Activate_radius_00540590);
+  find3 = TagItem_Find((Task *)(uintptr_t)(*matrix), (const char *)(uintptr_t)(string_Proximitymine_Activate_radius_00540590));
   if (find3 == 0) {
     find3 = TagItem_AddReal32(*matrix,string_Proximitymine_Activate_radius_00540590,0x3fc00000);
   }
-  find4 = TagItem_Find(*matrix,string_Proximitymine_Explosion_radius_00540564);
+  find4 = TagItem_Find((Task *)(uintptr_t)(*matrix), (const char *)(uintptr_t)(string_Proximitymine_Explosion_radius_00540564));
   if (find4 == 0) {
     find4 = TagItem_AddReal32(*matrix,string_Proximitymine_Explosion_radius_00540564,0x40400000);
   }
@@ -59,5 +61,6 @@ uint32_t ProxMine_Config(uint32_t task, uint32_t * matrix)
   uintPtr5[1] = uintValue2;
   uintPtr5[2] = uintValue3;
   uintPtr5[3] = uintValue4;
-  return 0;
+  return;
+
 }

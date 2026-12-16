@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_Init
  * Module    : camera
- * Signature : uint32_t Viewport_Init(void)
+ * Signature : void Viewport_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-uint32_t Viewport_Init(void)
+void Viewport_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -38,5 +38,6 @@ uint32_t Viewport_Init(void)
     *uintPtr3 = 0;
     uintPtr3 = uintPtr3 + 1;
   }
-  return 0;
+  return;
+
 }

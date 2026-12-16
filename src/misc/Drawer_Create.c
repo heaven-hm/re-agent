@@ -3,7 +3,7 @@
  *
  * Name      : Drawer_Create
  * Module    : misc
- * Signature : uint32_t Drawer_Create(int32_t data, uint32_t * arg)
+ * Signature : void Drawer_Create(Drawer * d, DrawerArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,19 @@
  */
 #include "misc.h"
 
-uint32_t Drawer_Create(int32_t data, uint32_t * arg)
+void Drawer_Create(Drawer * d, DrawerArg * arg2)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t find;
   uint32_t * uintPtr3;
   uint32_t * uintPtr4;
   long double radius;
 
-  find = VirModel_Find(*arg);
+  find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -68,5 +70,6 @@ uint32_t Drawer_Create(int32_t data, uint32_t * arg)
   *(uint32_t *)(data + 0x150) = 0;
   *(uint32_t *)(data + 0x154) = 0;
   *(uint32_t *)(data + 0x158) = 0;
-  return 0;
+  return;
+
 }

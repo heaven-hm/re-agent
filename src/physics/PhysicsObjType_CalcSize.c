@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_CalcSize
  * Module    : physics
- * Signature : uint32_t PhysicsObjType_CalcSize(int32_t task)
+ * Signature : void PhysicsObjType_CalcSize(PhysicsObjType * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObjType_CalcSize(int32_t task)
+void PhysicsObjType_CalcSize(PhysicsObjType * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t * uintPtr1;
   int32_t intValue2;
   long double floatValue3;
@@ -38,12 +39,12 @@ uint32_t PhysicsObjType_CalcSize(int32_t task)
   localVar_128 = -1.7976931348623157e+308;
   localVar_120 = -1.7976931348623157e+308;
   localVar_118 = -1.7976931348623157e+308;
-  find = VirModel_Find(task + 0x138);
+  find = VirModel_Find((const char *)(uintptr_t)(task + 0x138));
   intValue2 = 0;
   if (0 < *(int32_t *)(task + 0x148)) {
     uintPtr1 = (uint32_t *)(task + 0x14c);
     do {
-      Mesh3D_GetVertex(&localVar_134,localVar_f8,*uintPtr1);
+      Mesh3D_GetVertex((float *)(uintptr_t)(&localVar_134), (RigidMeshObj *)(uintptr_t)(localVar_f8), (int)(*uintPtr1));
       if (localVar_134 < (float)localVar_110) {
         localVar_110 = (double)localVar_134;
       }
@@ -81,5 +82,6 @@ uint32_t PhysicsObjType_CalcSize(int32_t task)
     floatValue3 = -floatValue3;
   }
   *(float *)(task + 0x14) = (float)floatValue3;
-  return 0;
+  return;
+
 }

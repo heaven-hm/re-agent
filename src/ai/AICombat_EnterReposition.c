@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_EnterReposition
  * Module    : ai
- * Signature : uint32_t AICombat_EnterReposition(uint32_t aiState, int32_t valueA)
+ * Signature : void AICombat_EnterReposition(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_EnterReposition(uint32_t aiState, int32_t valueA)
+void AICombat_EnterReposition(HumanAI * ai, AIAction * a)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   *(CodePointer **)(valueA + 0x18) = AICombat_Reposition;
-  return 0;
+  return;
+
 }

@@ -17,7 +17,7 @@
 
 uint32_t Vehicle_CreateHandler(void)
 {
-  Error_Show(string_Vehicle_create_handler_must_be_o_0054e204);
+  Error_Show((const char *)(uintptr_t)(string_Vehicle_create_handler_must_be_o_0054e204));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

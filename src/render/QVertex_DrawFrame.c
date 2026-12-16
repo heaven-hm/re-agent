@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_DrawFrame
  * Module    : render
- * Signature : uint32_t QVertex_DrawFrame(uint32_t * text, double coordX, double coordY, double result, double group, double valueB, uint32_t valueA, uint32_t coordZ, int32_t frame, uint32_t flags, uint32_t unk20)
+ * Signature : void QVertex_DrawFrame(Sprite * s, float x, float y, float r, float g, float b, float a, float z, int arg9, unsigned int arg10, int arg11)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,19 @@
  */
 #include "render.h"
 
-uint32_t QVertex_DrawFrame(uint32_t * text, double coordX, double coordY, double result, double group, double valueB, uint32_t valueA, uint32_t coordZ, int32_t frame, uint32_t flags, uint32_t unk20)
+void QVertex_DrawFrame(Sprite * s, float x, float y, float r, float g, float b, float a, float z, int arg9, unsigned int arg10, int arg11)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
+  double coordX = (double)(x);
+  double coordY = (double)(y);
+  double result = (double)(r);
+  double group = (double)(g);
+  double valueB = (double)(b);
+  uint32_t valueA = (uint32_t)(a);
+  uint32_t coordZ = (uint32_t)(z);
+  int32_t frame = (int32_t)(arg9);
+  uint32_t flags = (uint32_t)(arg10);
+  uint32_t unk20 = (uint32_t)(arg11);
   uint32_t * uintPtr1;
   uint32_t localVar_5c;
   uint32_t localVar_58;
@@ -70,5 +81,6 @@ uint32_t QVertex_DrawFrame(uint32_t * text, double coordX, double coordY, double
   localVar_8 = localVar_2c;
   localVar_4 = localVar_28;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_5c);
-  return 0;
+  return;
+
 }

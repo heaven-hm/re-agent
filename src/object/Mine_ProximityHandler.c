@@ -3,7 +3,7 @@
  *
  * Name      : Mine_ProximityHandler
  * Module    : object
- * Signature : uint32_t Mine_ProximityHandler(int32_t matrix, int32_t param)
+ * Signature : void Mine_ProximityHandler(Mine * m, MineProbe * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t Mine_ProximityHandler(int32_t matrix, int32_t param)
+void Mine_ProximityHandler(Mine * m, MineProbe * p)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   float floatValue1;
   uint32_t dynamic;
   int32_t intValue3;
@@ -34,7 +36,7 @@ uint32_t Mine_ProximityHandler(int32_t matrix, int32_t param)
     stackDouble_30 = *(double *)(param + 8) - *(double *)(matrix + 0x20);
     stackDouble_28 = *(double *)(param + 0x10) - *(double *)(matrix + 0x28);
     stackDouble_20 = *(double *)(param + 0x18) - *(double *)(matrix + 0x30);
-    floatValue6 = (long double)Vec3d_Length(&stackDouble_30);
+    floatValue6 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&stackDouble_30));
     if (floatValue6 - (long double)*(float *)(param + 0x20) <
         (long double)*(float *)(matrix + 0x244) * (long double)4096.0) {
       stackDouble_18 = (double)(*(float *)(matrix + 0x70) * (float)stackDouble_30 +
@@ -59,11 +61,12 @@ uint32_t Mine_ProximityHandler(int32_t matrix, int32_t param)
         dynamic = Level_GetDynamic(string_proxy_arm_00540648);
         intValue3 = Sound_Play(dynamic);
         if (intValue3 != 0) {
-          Sound_SetPos(intValue3,(double *)(matrix + 0x20));
+          Sound_SetPos((Task *)(uintptr_t)(intValue3), (Vec3d *)(uintptr_t)((double *)(matrix + 0x20)));
         }
         *(uint8_t *)(matrix + 0x248) = 1;
       }
     }
   }
-  return 0;
+  return;
+
 }

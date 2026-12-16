@@ -3,7 +3,7 @@
  *
  * Name      : Missile_SteerBallistic
  * Module    : vehicle
- * Signature : uint32_t Missile_SteerBallistic(int32_t matrix, double * target)
+ * Signature : void Missile_SteerBallistic(Missile * m, Vec3d * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_SteerBallistic(int32_t matrix, double * target)
+void Missile_SteerBallistic(Missile * m, Vec3d * arg2)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  double * target = (double *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   double * doublePtr2;
   long double floatValue3;
@@ -27,7 +29,7 @@ uint32_t Missile_SteerBallistic(int32_t matrix, double * target)
   localVar_18 = *target - *(double *)(matrix + 0x20);
   localVar_10 = target[1] - *(double *)(matrix + 0x28);
   localVar_8 = target[2] - *(double *)(matrix + 0x30);
-  floatValue3 = (long double)Vec3d_Length(&localVar_18);
+  floatValue3 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_18));
   doublePtr2 = &localVar_18;
   for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
     *(uint32_t *)doublePtr2 = *(uint32_t *)target;
@@ -35,6 +37,7 @@ uint32_t Missile_SteerBallistic(int32_t matrix, double * target)
     doublePtr2 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr2 + 4));
   }
   localVar_8 = (double)(floatValue3 * (long double)0.125 + (long double)localVar_8);
-  Missile_SteerTo(matrix,&localVar_18);
-  return 0;
+  Missile_SteerTo((Missile *)(uintptr_t)(matrix), (Vec3d *)(uintptr_t)(&localVar_18));
+  return;
+
 }

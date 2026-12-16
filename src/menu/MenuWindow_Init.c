@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Init
  * Module    : menu
- * Signature : uint32_t MenuWindow_Init(void)
+ * Signature : void MenuWindow_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_Init(void)
+void MenuWindow_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -35,12 +35,12 @@ uint32_t MenuWindow_Init(void)
   rootType = Task_GetRootType(0,0);
   rootType = TaskType_New(string_MenuWindow_0053b9ec,0x54,rootType);
   globalData_0053b90c = (uint16_t)rootType;
-  globalData_0053b910 = TaskEvent_Alloc2(rootType);
+  globalData_0053b910 = TaskEvent_Alloc2((uint16_t)(rootType));
   globalData_0053b920 = TaskEvent_Alloc(globalData_0053b90c);
   globalData_0053b921 = TaskEvent_Alloc(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
-  globalData_0053b914 = TaskEvent_Alloc2(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
-  globalData_0053b918 = TaskEvent_Alloc2(globalData_0053b90c);
-  globalData_0053b91c = TaskEvent_Alloc2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
+  globalData_0053b914 = TaskEvent_Alloc2((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL)))));
+  globalData_0053b918 = TaskEvent_Alloc2((uint16_t)(globalData_0053b90c));
+  globalData_0053b91c = TaskEvent_Alloc2((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL)))));
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),0,MenuWindow_Create);
   rootType = Param_GetChangedEvent(MenuWindow_Changed);
   TaskType_SetHandler(globalData_0053b90c,rootType);
@@ -56,14 +56,15 @@ uint32_t MenuWindow_Init(void)
                     );
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))),globalData_0053b91c,
                      MenuWindow_ForwardUpdateText);
-  Script_RegisterConstant(string_LINEUPMODE_NONE_0053b9dc,0);
-  Script_RegisterConstant(string_LINEUPMODE_VERT_TOP_0053b9c8,1);
-  Script_RegisterConstant(string_LINEUPMODE_VERT_CENTRE_0053b9b0,2);
-  Script_RegisterConstant(string_LINEUPMODE_VERT_BOTTOM_0053b998,3);
-  Script_RegisterConstant(string_LINEUPMODE_VERT_FILLOUT_0053b980,7);
-  Script_RegisterConstant(string_LINEUPMODE_HOR_LEFT_0053b96c,4);
-  Script_RegisterConstant(string_LINEUPMODE_HOR_CENTRE_0053b954,5);
-  Script_RegisterConstant(string_LINEUPMODE_HOR_RIGHT_0053b93c,6);
-  Script_RegisterConstant(string_LINEUPMODE_HOR_FILLOUT_0053b924,8);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_LINEUPMODE_NONE_0053b9dc), (int)(0));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_LINEUPMODE_VERT_TOP_0053b9c8), (int)(1));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_LINEUPMODE_VERT_CENTRE_0053b9b0), (int)(2));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_LINEUPMODE_VERT_BOTTOM_0053b998), (int)(3));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_LINEUPMODE_VERT_FILLOUT_0053b980), (int)(7));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_LINEUPMODE_HOR_LEFT_0053b96c), (int)(4));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_LINEUPMODE_HOR_CENTRE_0053b954), (int)(5));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_LINEUPMODE_HOR_RIGHT_0053b93c), (int)(6));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_LINEUPMODE_HOR_FILLOUT_0053b924), (int)(8));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DefinePhysicsObjType
  * Module    : script
- * Signature : uint32_t DefinePhysicsObjType(uint32_t * resultOut, uint32_t data, uint8_t * args)
+ * Signature : ScriptValue * DefinePhysicsObjType(ScriptValue * ret, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefinePhysicsObjType(uint32_t * resultOut, uint32_t data, uint8_t * args)
+ScriptValue * DefinePhysicsObjType(ScriptValue * ret, void * arg2, void * arg3)
 {
+  uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint8_t * args = (uint8_t *)igi_ptr((uintptr_t)(arg3));
   uint8_t * bytePtr1;
   uint16_t * uintPtr2;
   uint8_t byteValue3;
@@ -41,17 +44,17 @@ uint32_t DefinePhysicsObjType(uint32_t * resultOut, uint32_t data, uint8_t * arg
   entryOffset = globalData_00a5efd8 * 0x2d8;
   uintPtr2 = (uint16_t *)(&globalData_00a5efe0 + entryOffset);
   *(uint32_t *)(&globalData_00a5f2b4 + entryOffset) = 0;
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   *uintPtr2 = argInt;
-  argInt2 = Script_GetArgInt(bytePtr4,1);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(1));
   *(uint32_t *)(&globalData_00a5efe4 + entryOffset) = argInt2;
-  argReal = (long double)Script_GetArgReal(bytePtr4,2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(2));
   *(float *)(&globalData_00a5efe8 + entryOffset) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(bytePtr4,3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(3));
   *(float *)(&globalData_00a5efec + entryOffset) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(bytePtr4,4);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(4));
   *(float *)(&globalData_00a5eff0 + entryOffset) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(bytePtr4,5);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(5));
   *(float *)(&globalData_00a5eff4 + entryOffset) = (float)argReal;
   Script_GetArgString(bytePtr4,6,entryOffset + 0xa5eff8,0x20);
   Script_GetArgString(bytePtr4,7,entryOffset + 0xa5f018,0x100);
@@ -81,7 +84,7 @@ label_004ede05:
     intValue7 = 0;
 label_004ede0a:
     if (intValue7 == 0) {
-      Error_Show(string_Physics_obj_model_s_is_defined_m_0054dc4c,bytePtr1);
+      Error_Show((const char *)(uintptr_t)(string_Physics_obj_model_s_is_defined_m_0054dc4c), bytePtr1);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -95,33 +98,33 @@ label_004ede0a:
     }
   }
   intValue7 = 10;
-  argInt3 = Script_GetArgInt(bytePtr4,9);
+  argInt3 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(9));
   *(int32_t *)(&globalData_00a5f128 + entryOffset) = argInt3;
   args = (uint8_t *)0x0;
   if (0 < argInt3) {
     uintPtr11 = (uint32_t *)(&globalData_00a5f130 + entryOffset);
     do {
-      argInt2 = Script_GetArgInt(bytePtr4,intValue7);
+      argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(intValue7));
       uintPtr11[-1] = argInt2;
-      argInt2 = Script_GetArgInt(bytePtr4,intValue7 + 1);
+      argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(intValue7 + 1));
       *uintPtr11 = argInt2;
-      argInt2 = Script_GetArgInt(bytePtr4,intValue7 + 2);
+      argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(intValue7 + 2));
       uintPtr11[1] = argInt2;
-      argReal = (long double)Script_GetArgReal(bytePtr4,intValue7 + 3);
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(intValue7 + 3));
       uintPtr11[2] = (float)argReal;
       argInt3 = intValue7 + 5;
-      argReal = (long double)Script_GetArgReal(bytePtr4,intValue7 + 4);
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(intValue7 + 4));
       uintPtr11[3] = (float)argReal;
       intValue7 = intValue7 + 6;
-      argReal = (long double)Script_GetArgReal(bytePtr4,argInt3);
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(argInt3));
       uintPtr11[4] = (float)argReal;
       args = (uint8_t *)((int32_t)args + 1);
       uintPtr11 = uintPtr11 + 6;
     } while ((int32_t)args < *(int32_t *)(&globalData_00a5f128 + entryOffset));
   }
-  argReal = (long double)Script_GetArgReal(bytePtr4,intValue7);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(intValue7));
   *(float *)(&globalData_00a5f2ac + entryOffset) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(bytePtr4,intValue7 + 1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(bytePtr4), (int)(intValue7 + 1));
   *(float *)(&globalData_00a5f2b0 + entryOffset) = (float)argReal;
   *(uint32_t *)(&globalData_00a5f2b4 + entryOffset) = 0;
   if ((CodePointer *)(&globalData_00a96ae0)[(_globalData_0054dc30 >> 8 & 0xff) * 0x180 + (uint32_t)*uintPtr2] != (CodePointer *)0x0) {
@@ -143,5 +146,6 @@ label_004ede0a:
     bytePtrPtr13 = bytePtrPtr13 + 1;
     resultOut = resultOut + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

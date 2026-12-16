@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_Create
  * Module    : render
- * Signature : uint32_t RenderMode_Create(uint32_t name)
+ * Signature : int RenderMode_Create(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t RenderMode_Create(uint32_t name)
+int RenderMode_Create(const char * arg1)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
   int32_t intValue1;
   char * charPtr2;
 
@@ -26,13 +27,14 @@ uint32_t RenderMode_Create(uint32_t name)
     if (*charPtr2 == '\0') {
       (&globalData_00a950a0)[intValue1 * 0x82] = name;
       (&globalData_00a952a4)[intValue1 * 0x208] = 1;
-      return 0;
+      return (int)(0);
     }
     charPtr2 = charPtr2 + 0x208;
     intValue1 = intValue1 + 1;
   } while ((int32_t)charPtr2 < 0xa962e4);
-  Error_Show(string_RenderMode_Failed_to_create_new_00546ea0,name);
+  Error_Show((const char *)(uintptr_t)(string_RenderMode_Failed_to_create_new_00546ea0), name);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

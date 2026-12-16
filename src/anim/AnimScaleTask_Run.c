@@ -3,7 +3,7 @@
  *
  * Name      : AnimScaleTask_Run
  * Module    : anim
- * Signature : uint32_t AnimScaleTask_Run(int32_t task)
+ * Signature : void AnimScaleTask_Run(AnimScaleTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimScaleTask_Run(int32_t task)
+void AnimScaleTask_Run(AnimScaleTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   char expr;
   int32_t intValue3;
@@ -24,9 +25,9 @@ uint32_t AnimScaleTask_Run(int32_t task)
   uint8_t stackUint_8;
 
   intValue3 = 0;
-  expr = VarString_HasExpr(task + 0x200f8);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(task + 0x200f8));
   if (expr != '\0') {
-    floatValue4 = (long double)VarString_EvalReal(task + 0x200f8,task);
+    floatValue4 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(task + 0x200f8), (Task *)(uintptr_t)(task));
     stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue4);
     *(uint8_t *)(task + 0x200f4) = stackUint_8;
   }
@@ -38,7 +39,8 @@ uint32_t AnimScaleTask_Run(int32_t task)
       intValue3 = intValue3 + 1;
       *(float *)(task + 0x20164) = floatValue1;
     }
-    AnimTask_Seek(task,*(int32_t *)(task + 0x20154) + intValue3);
+    AnimTask_Seek((AnimTask *)(uintptr_t)(task), (int)(*(int32_t *)(task + 0x20154) + intValue3));
   }
-  return 0;
+  return;
+
 }

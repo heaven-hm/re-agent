@@ -3,7 +3,7 @@
  *
  * Name      : Movie_OpenSound
  * Module    : movie
- * Signature : uint32_t Movie_OpenSound(int32_t matrix, uint32_t path)
+ * Signature : char Movie_OpenSound(Movie * m, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "movie.h"
 
-uint32_t Movie_OpenSound(int32_t matrix, uint32_t path)
+char Movie_OpenSound(Movie * m, const char * arg2)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg2));
   char ready;
   uint32_t hBucket;
   uint32_t hName;
@@ -31,7 +33,7 @@ uint32_t Movie_OpenSound(int32_t matrix, uint32_t path)
 
   ready = Sound_IsReady();
   if (ready != '\0') {
-    Path_StripExtension(localVar_800,0x400,path);
+    Path_StripExtension((char *)(uintptr_t)(localVar_800), (int)(0x400), (const char *)(uintptr_t)(path));
     uintValue4 = 0xffffffff;
     charPtr7 = &globalData_005422e0;
     do {
@@ -65,8 +67,8 @@ uint32_t Movie_OpenSound(int32_t matrix, uint32_t path)
       charPtr7 = charPtr7 + 1;
       charPtr9 = charPtr9 + 1;
     }
-    Sound_GetName(localVar_400,localVar_800);
-    hBucket = Sound_HashBucket(localVar_400);
+    Sound_GetName((char *)(uintptr_t)(localVar_400), (const char *)(uintptr_t)(localVar_800));
+    hBucket = Sound_HashBucket((char *)(uintptr_t)(localVar_400));
     hName = Sound_HashName(localVar_400);
     intValue5 = Voice_Play(hBucket,hName,1,0);
     *((int32_t *)igi_ptr((uintptr_t)((matrix + 0x158)))) = intValue5;
@@ -74,5 +76,6 @@ uint32_t Movie_OpenSound(int32_t matrix, uint32_t path)
       *((uint8_t *)igi_ptr((uintptr_t)((matrix + 0x29)))) = 1;
     }
   }
-  return 1;
+  return (char)(1);
+
 }

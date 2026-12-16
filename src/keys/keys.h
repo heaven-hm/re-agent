@@ -13,14 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t Keys_Clear();
-bool Keys_GetCount();
-uint32_t Keys_Install();
-uint32_t Keys_Pop();
-uint32_t Keys_Push();
-uint32_t Keys_Uninstall();
-uint32_t Keys_WndProc();
-
+void Keys_Clear(void);
+int Keys_GetCount(void);
+void Keys_Install(void);
+int Keys_Pop(void);
+void Keys_Push(int arg1);
+void Keys_Uninstall(void);
+int Keys_WndProc(void * arg1, unsigned msg, int arg3);
 #ifdef __cplusplus
 }
 #endif

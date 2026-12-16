@@ -3,7 +3,7 @@
  *
  * Name      : Wildcard_ToRegex
  * Module    : misc
- * Signature : uint32_t Wildcard_ToRegex(uint8_t * out, char * wildcard)
+ * Signature : void Wildcard_ToRegex(char * arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Wildcard_ToRegex(uint8_t * out, char * wildcard)
+void Wildcard_ToRegex(char * arg1, const char * arg2)
 {
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  char * wildcard = (char *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t intValue2;
 
@@ -27,7 +29,7 @@ uint32_t Wildcard_ToRegex(uint8_t * out, char * wildcard)
     if (charValue1 == '\0') {
       out[intValue2] = 0x24;
       out[intValue2 + 1] = 0;
-      return 0;
+      return;
     }
     switch(*wildcard) {
     case '$':
@@ -63,4 +65,5 @@ label_004b0953:
     charValue1 = wildcard[1];
     wildcard = wildcard + 1;
   } while( true );
+
 }

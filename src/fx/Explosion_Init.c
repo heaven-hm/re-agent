@@ -3,7 +3,7 @@
  *
  * Name      : Explosion_Init
  * Module    : fx
- * Signature : uint32_t Explosion_Init(void)
+ * Signature : void Explosion_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t Explosion_Init(void)
+void Explosion_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -74,8 +74,9 @@ uint32_t Explosion_Init(void)
   TaskType_SetHandler(rootType,0,Task_Nothing);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005c115c) & 0xFFFFULL))),1,ExplosionSmoke_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_005c115c) & 0xFFFFULL))),2,Task_Nothing);
-  globalData_005c1164 = Game_AddTexture(string_burn1_tex_00540918);
-  globalData_005c1160 = Game_AddSprite(string_smoke2_spr_0053c130);
-  globalData_005c1158 = Game_AddSprite(string_fireball_spr_0053c154);
-  return 0;
+  globalData_005c1164 = Game_AddTexture((const char *)(uintptr_t)(string_burn1_tex_00540918));
+  globalData_005c1160 = Game_AddSprite((const char *)(uintptr_t)(string_smoke2_spr_0053c130));
+  globalData_005c1158 = Game_AddSprite((const char *)(uintptr_t)(string_fireball_spr_0053c154));
+  return;
+
 }

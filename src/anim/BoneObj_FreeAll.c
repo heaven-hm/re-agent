@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FreeAll
  * Module    : anim
- * Signature : uint32_t BoneObj_FreeAll(void)
+ * Signature : void BoneObj_FreeAll(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_FreeAll(void)
+void BoneObj_FreeAll(void)
 {
   int32_t intValue1;
 
   intValue1 = 0;
   do {
-    BoneObj_FreeAnims(intValue1);
-    BoneObj_FreeSkeleton(intValue1);
+    BoneObj_FreeAnims((int)(intValue1));
+    BoneObj_FreeSkeleton((int)(intValue1));
     intValue1 = intValue1 + 1;
   } while (intValue1 < 0x40);
-  return 0;
+  return;
+
 }

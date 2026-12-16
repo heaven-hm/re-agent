@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_GetMuzzle
  * Module    : world
- * Signature : uint32_t StationaryGun_GetMuzzle(int32_t object, uint32_t * position, uint32_t * matrix)
+ * Signature : void StationaryGun_GetMuzzle(StatGun * o, Vec3d * pos, Matrix * m)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_GetMuzzle(int32_t object, uint32_t * position, uint32_t * matrix)
+void StationaryGun_GetMuzzle(StatGun * o, Vec3d * pos, Matrix * m)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -32,5 +35,6 @@ uint32_t StationaryGun_GetMuzzle(int32_t object, uint32_t * position, uint32_t *
     uintPtr2 = uintPtr2 + 1;
     position = position + 1;
   }
-  return 0;
+  return;
+
 }

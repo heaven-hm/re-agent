@@ -3,7 +3,7 @@
  *
  * Name      : HumanTaskViewReset
  * Module    : human
- * Signature : uint32_t HumanTaskViewReset(int32_t vector)
+ * Signature : void HumanTaskViewReset(HumanView * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanTaskViewReset(int32_t vector)
+void HumanTaskViewReset(HumanView * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   long double floatValue1;
 
   floatValue1 = (long double)fptan((long double)0.7853981852531433);
@@ -24,5 +25,6 @@ uint32_t HumanTaskViewReset(int32_t vector)
   *(float *)(uintptr_t)(int64_t)((vector + 0x1e4)) = (float)floatValue1;
   floatValue1 = (long double)fptan((long double)0.5235987901687622);
   *(float *)(uintptr_t)(int64_t)((vector + 0x1e8)) = (float)floatValue1;
-  return 0;
+  return;
+
 }

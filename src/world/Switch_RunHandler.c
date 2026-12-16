@@ -3,7 +3,7 @@
  *
  * Name      : Switch_RunHandler
  * Module    : world
- * Signature : uint32_t Switch_RunHandler(int32_t text)
+ * Signature : void Switch_RunHandler(Switch * s)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Switch_RunHandler(int32_t text)
+void Switch_RunHandler(Switch * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint8_t uintValue1;
   int32_t * ptrVal2;
   char expr;
@@ -46,9 +47,9 @@ uint32_t Switch_RunHandler(int32_t text)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  expr = VarString_HasExpr(text + 0x1d0);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(text + 0x1d0));
   if (expr != '\0') {
-    floatValue8 = (long double)VarString_EvalReal(text + 0x1d0,text);
+    floatValue8 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(text + 0x1d0), (Task *)(uintptr_t)(text));
     stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue8);
     *(uint8_t *)(text + 0x1c0) = stackUint_8;
   }
@@ -67,7 +68,7 @@ uint32_t Switch_RunHandler(int32_t text)
       else if (*(char *)(text + 0x1c4) == '\0') {
         intValue5 = Sound_Play(text,string_switch_0053c6ec);
         if (intValue5 != 0) {
-          Sound_SetPos(intValue5,text + 0x20);
+          Sound_SetPos((Task *)(uintptr_t)(intValue5), (Vec3d *)(uintptr_t)(text + 0x20));
         }
         intValue5 = 0;
       }
@@ -78,10 +79,11 @@ uint32_t Switch_RunHandler(int32_t text)
     else {
       intValue5 = 4;
     }
-    find = VirModel_Find((intValue5 + 0x17) * 0x10 + text);
-    RigidDynCubeObj_SetModel(text,find);
+    find = VirModel_Find((const char *)(uintptr_t)((intValue5 + 0x17) * 0x10 + text));
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(text), (void **)(uintptr_t)(find));
     *(uint8_t *)(text + 0x1c1) = *(uint8_t *)(text + 0x1c0);
     *(uint8_t *)(text + 0x1c3) = *(uint8_t *)(text + 0x1c2);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_Get
  * Module    : physics
- * Signature : uint8_t * PhysicsObjType_Get(int32_t index)
+ * Signature : PhysicsObjType * PhysicsObjType_Get(int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "physics.h"
 
-uint8_t * PhysicsObjType_Get(int32_t index)
+PhysicsObjType * PhysicsObjType_Get(int i)
 {
-  return &globalData_00a5efe0 + index * 0x2d8;
+  int32_t index = (int32_t)(i);
+  return (PhysicsObjType *)(&globalData_00a5efe0 + index * 0x2d8);
+
 }

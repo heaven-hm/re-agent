@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Destroy
  * Module    : world
- * Signature : uint32_t AlarmLight_Destroy(int32_t alphaAngle)
+ * Signature : void AlarmLight_Destroy(AlarmLight * al)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "world.h"
 
-uint32_t AlarmLight_Destroy(int32_t alphaAngle)
+void AlarmLight_Destroy(AlarmLight * al)
 {
+  int32_t alphaAngle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((al)))));
   uint32_t find;
 
   if (*((char *)igi_ptr((uintptr_t)((alphaAngle + 0x1a1)))) == '\0') {
     Explosion_Spawn(alphaAngle + 0x20,1,0,0x3d4ccccd,0x45800000,0,0x45000000,5,2,0,string_1009_01_1_0053bc88,
                  alphaAngle + 0x180,0x15,2,0x46a00000,0);
     *((uint8_t *)igi_ptr((uintptr_t)((alphaAngle + 0x1a1)))) = 1;
-    find = VirModel_Find(alphaAngle + 0x150);
-    RigidDynCubeObj_SetModel(alphaAngle,find);
+    find = VirModel_Find((const char *)(uintptr_t)(alphaAngle + 0x150));
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(alphaAngle), (void **)(uintptr_t)(find));
   }
-  return 0;
+  return;
+
 }

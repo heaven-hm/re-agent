@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_Open
  * Module    : weapon
- * Signature : uint32_t WeaponType_Open(uint32_t * entry)
+ * Signature : void WeaponType_Open(DirEntry * e)
  * Evidence  : CFG gate CANDIDATE, structural score 1.0, confidence 3/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponType_Open(uint32_t * entry)
+void WeaponType_Open(DirEntry * e)
 {
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
   int32_t intValue1;
   uint8_t stackBytes_100 [256];
 
   if (*(char *)(entry + 2) != '\0') {
     Game_DataSymbolLoad(stackBytes_100,string_s_s_005391e4,*entry,string_weapon_qsc_005391ec);
-    intValue1 = Script_Load(stackBytes_100);
+    intValue1 = Script_Load((const char *)(uintptr_t)(stackBytes_100));
     if (intValue1 == 0) {
-      Error_Show(string_WeaponType_Open_Couldn_t_load_005391b8,string_weapon_qsc_005391ec);
+      Error_Show((const char *)(uintptr_t)(string_WeaponType_Open_Couldn_t_load_005391b8), string_weapon_qsc_005391ec);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    Script_Run(intValue1);
-    Script_Free(intValue1);
+    Script_Run((Script *)(uintptr_t)(intValue1));
+    Script_Free((Script *)(uintptr_t)(intValue1));
   }
-  return 0;
+  return;
+
 }

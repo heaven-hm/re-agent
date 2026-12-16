@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_Render
  * Module    : handicamfilter
- * Signature : uint32_t HandiCamFilter_Render(int32_t task)
+ * Signature : void HandiCamFilter_Render(HandiCamFilter * t)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "handicamfilter.h"
 
-uint32_t HandiCamFilter_Render(int32_t task)
+void HandiCamFilter_Render(HandiCamFilter * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -308,10 +309,10 @@ uint32_t HandiCamFilter_Render(int32_t task)
             globalData_00bcad08 = globalData_00bcad08 + 200;
           }
           if (intValue5 != 0) {
-            return 0;
+            return;
           }
           if (stackFloatPtr_1e0 == (float *)0x0) {
-            return 0;
+            return;
           }
           stackFloatPtr_1d4 = (float *)(uintptr_t)(int64_t)((igi_pointer_float(stackFloatPtr_1d4) - 4.0));
           uintPtr7 = (uint32_t *)0x0;
@@ -422,5 +423,6 @@ uint32_t HandiCamFilter_Render(int32_t task)
       (**(CodePointer **)((int32_t)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x7c))(globalData_005ca114,2,globalData_00bcad00,intValue8,0x20,0);
     }
   }
-  return 0;
+  return;
+
 }

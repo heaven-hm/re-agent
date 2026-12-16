@@ -3,7 +3,7 @@
  *
  * Name      : Error_ResetHandlers
  * Module    : error
- * Signature : uint32_t Error_ResetHandlers(void)
+ * Signature : void Error_ResetHandlers(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "error.h"
 
-uint32_t Error_ResetHandlers(void)
+void Error_ResetHandlers(void)
 {
   Error_SetHandler(0);
   Error_SetExitHandler(0);
-  Error_SetUnusedHandler(0);
+  Error_SetUnusedHandler((void *)(uintptr_t)(0));
   Warning_SetHandler(0);
   Error_SetMessageBoxHandler(0);
-  Error_SetUnusedFlag(0);
-  return 0;
+  Error_SetUnusedFlag((int)(0));
+  return;
+
 }

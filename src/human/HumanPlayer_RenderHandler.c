@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_RenderHandler
  * Module    : human
- * Signature : uint32_t HumanPlayer_RenderHandler(int32_t human, uint32_t arg)
+ * Signature : void HumanPlayer_RenderHandler(HumanPlayer * h, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.471, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_RenderHandler(int32_t human, uint32_t arg)
+void HumanPlayer_RenderHandler(HumanPlayer * h, void * arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -79,14 +81,13 @@ uint32_t HumanPlayer_RenderHandler(int32_t human, uint32_t arg)
     if (*(char *)(human + 0xd68) != '\0') {
       floatValue1 = (float)mode2;
       floatValue2 = (float)mode;
-      Draw_RectA(floatValue2 * 0.315625,floatValue1 * 0.8375,
-                 ((float)*(int32_t *)(human + 0xd64) / (float)*(int32_t *)(human + 0xd60)) * floatValue2 *
-                 0.36875,floatValue1 * 0.010416667,0x43000000,0,0,0x3f000000,0x80000,0);
+      Draw_RectA((float)(floatValue2 * 0.315625), (float)(floatValue1 * 0.8375), (float)(((float)*(int32_t *)(human + 0xd64) / (float)*(int32_t *)(human + 0xd60)) * floatValue2 *
+                 0.36875), (float)(floatValue1 * 0.010416667), (float)(0x43000000), (float)(0), (float)(0), (float)(0x3f000000), (int)(0x80000), (int)(0));
       stackFloat_e0 = floatValue1 * 0.01875;
       stackFloat_d8 = floatValue2 * 0.375;
       floatValue1 = floatValue1 * 0.8333333;
       floatValue2 = floatValue2 * 0.3125;
-      Draw_RectA(floatValue2,floatValue1,stackFloat_d8,stackFloat_e0,0,0x42c80000,0,0x3f000000,0x80000,0);
+      Draw_RectA((float)(floatValue2), (float)(floatValue1), (float)(stackFloat_d8), (float)(stackFloat_e0), (float)(0), (float)(0x42c80000), (float)(0), (float)(0x3f000000), (int)(0x80000), (int)(0));
       floatValue3 = stackFloat_d8 + floatValue2;
       stackUint_90 = 0;
       stackUint_8c = 0x3f800000;
@@ -132,8 +133,8 @@ uint32_t HumanPlayer_RenderHandler(int32_t human, uint32_t arg)
     enabled = DebugText_IsEnabled();
     if (enabled != '\0') {
       stackInt_dc = human;
-      HumanView_GetEye(&stackDouble_38,*(uint32_t *)(human + 0x4ec));
-      HumanView_GetForward(&stackFloat_d4,*(uint32_t *)(human + 0x4ec));
+      HumanView_GetEye((double *)(uintptr_t)(&stackDouble_38), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
+      HumanView_GetForward((float *)(uintptr_t)(&stackFloat_d4), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
       stackDouble_c0 = (double)((float)stackDouble_38 + stackFloat_d4 * 4.096e+06);
       stackDouble_b8 = stackDouble_30 + (double)stackFloat_d0 * 4096000.0;
       stackDouble_b0 = stackDouble_28 + (double)stackFloat_cc * 4096000.0;
@@ -148,7 +149,7 @@ uint32_t HumanPlayer_RenderHandler(int32_t human, uint32_t arg)
         if (stackFloat_a8 != 0.0) {
           event8 = RigidDynCubeObj_GetType();
           enabled = TaskType_IsA
-                            (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackFloat_a8 + 0x1c))) & 0xFFFFULL))),event8);
+                            ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackFloat_a8 + 0x1c))) & 0xFFFFULL)))), (uint16_t)(event8));
           if (enabled != '\0') {
             Human_printf(human,string_Model_s_00539134,*(int32_t *)(uintptr_t)(int64_t)(((int32_t)stackFloat_a8 + 0x6c)) + 0x14);
           }
@@ -160,10 +161,7 @@ uint32_t HumanPlayer_RenderHandler(int32_t human, uint32_t arg)
       stackFloat_e0 = *(float *)(human + 0xdcc);
       if ((((stackFloat_e0 != 0.0) || (*(float *)(human + 0xdd0) != 0.0)) ||
           (*(float *)(human + 0xdd4) != 0.0)) || (*(float *)(human + 0xdd8) != 0.0)) {
-        Draw_RectGradient(0,0,(float)mode,(float)mode2,0x437f0000,0,0,0x437f0000,0,0,0x437f0000,0,0
-                          ,0x437f0000,0,0,stackFloat_e0,*(uint32_t *)(human + 0xdd8),
-                          *(uint32_t *)(human + 0xdd0),*(uint32_t *)(human + 0xdd4),0,
-                          0x80000,0);
+        Draw_RectGradient((float)(0), (float)(0), (float)((float)mode), (float)((float)mode2), (float)(0x437f0000), (float)(0), (float)(0), (float)(0x437f0000), (float)(0), (float)(0), (float)(0x437f0000), (float)(0), (float)(0), (float)(0x437f0000), (float)(0), (float)(0), (float)(stackFloat_e0), (float)(*(uint32_t *)(human + 0xdd8)), (float)(*(uint32_t *)(human + 0xdd0)), (float)(*(uint32_t *)(human + 0xdd4)), (float)(0), (int)(0x80000), (int)(0));
       }
       if (*(float *)(human + 0xddc) != 0.0) {
         stackFloat_f8 = *(float *)(human + 0xddc);
@@ -175,18 +173,18 @@ uint32_t HumanPlayer_RenderHandler(int32_t human, uint32_t arg)
         else {
           stackFloat_f8 = 0.0;
         }
-        Draw_RectA(0,0,(float)mode,(float)mode2,0x437f0000,0x437f0000,0x437f0000,stackFloat_f8,0x80000,
-                   0);
+        Draw_RectA((float)(0), (float)(0), (float)((float)mode), (float)((float)mode2), (float)(0x437f0000), (float)(0x437f0000), (float)(0x437f0000), (float)(stackFloat_f8), (int)(0x80000), (int)(0));
       }
     }
   }
   else {
-    get = WeaponSlots_Get();
+    get = WeaponSlots_Get((Task **)(uintptr_t)((Task **)0), (int)((int)0));
     if (get != 0) {
       event = StatusScreen_GetEvent();
       (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)])();
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

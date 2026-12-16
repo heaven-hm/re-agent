@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_Delete
  * Module    : flatsky
- * Signature : uint32_t FlatSky_Delete(int32_t text)
+ * Signature : void FlatSky_Delete(FlatSky * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "flatsky.h"
 
-uint32_t FlatSky_Delete(int32_t text)
+void FlatSky_Delete(FlatSky * s)
 {
-  SkyDome_Free(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x84)))));
-  DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x68)))),text,0xffffffff);
-  return 0;
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  SkyDome_Free((SkyDome *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x84))))));
+  DynCube_ListRemove((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x68))))), (DynCubeObj *)(uintptr_t)(text), (int)(0xffffffff));
+  return;
+
 }

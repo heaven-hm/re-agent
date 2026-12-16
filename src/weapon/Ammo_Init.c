@@ -3,7 +3,7 @@
  *
  * Name      : Ammo_Init
  * Module    : weapon
- * Signature : uint32_t Ammo_Init(void)
+ * Signature : void Ammo_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "weapon.h"
 
-uint32_t Ammo_Init(void)
+void Ammo_Init(void)
 {
-  ParamEnum_Init(&globalData_005c10f0);
-  ParamEnum_AddConstants(&globalData_005c10f0,string_AMMO_ID_005408ec);
+  ParamEnum_Init((ParamEnum *)(uintptr_t)(&globalData_005c10f0));
+  ParamEnum_AddConstants((ParamEnum *)(uintptr_t)(&globalData_005c10f0), (const char *)(uintptr_t)(string_AMMO_ID_005408ec));
   globalData_005c10e8 = TaskEvent_Alloc(0);
-  return 0;
+  return;
+
 }

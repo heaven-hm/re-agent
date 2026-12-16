@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_Create
  * Module    : vehicle
- * Signature : uint32_t Rotor_Create(int32_t object, uint32_t * arg)
+ * Signature : void Rotor_Create(Part * o, MagicCreateArg * arg2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_Create(int32_t object, uint32_t * arg)
+void Rotor_Create(Part * o, MagicCreateArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t find;
   uint32_t find2;
@@ -25,14 +27,14 @@ uint32_t Rotor_Create(int32_t object, uint32_t * arg)
   uint32_t * uintPtr6;
   long double radius;
 
-  find = VirModel_Find(*arg);
+  find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  find2 = PhysicsObjType_Find(*arg);
+  find2 = PhysicsObjType_Find((const char *)(uintptr_t)(*arg));
   *(uint32_t *)(object + 0x13c) = find2;
   uintPtr5 = arg + 8;
   uintPtr6 = (uint32_t *)(object + 0xf0);
@@ -79,5 +81,6 @@ uint32_t Rotor_Create(int32_t object, uint32_t * arg)
   find2 = arg[0x22];
   *(uint32_t *)(object + 0x130) = find2;
   RigidDynCubeObj_CreateMagicObjs(object,object,find2);
-  return 0;
+  return;
+
 }

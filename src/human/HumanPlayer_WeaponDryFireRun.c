@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponDryFireRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponDryFireRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WeaponDryFireRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponDryFireRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_WeaponDryFireRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
 
@@ -27,7 +29,7 @@ uint32_t HumanPlayer_WeaponDryFireRun(int32_t stateMachine, int32_t human)
     charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
-    return 0;
+    return;
   }
   if (*(float *)(human + 0x1c8) == 0.0) {
     uintValue1 = *(uint32_t *)(stateMachine + 0x10);
@@ -37,5 +39,6 @@ uint32_t HumanPlayer_WeaponDryFireRun(int32_t stateMachine, int32_t human)
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

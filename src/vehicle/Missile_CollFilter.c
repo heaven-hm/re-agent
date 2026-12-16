@@ -3,7 +3,7 @@
  *
  * Name      : Missile_CollFilter
  * Module    : vehicle
- * Signature : uint32_t Missile_CollFilter(int32_t task, uint8_t * message)
+ * Signature : void Missile_CollFilter(Task * t, char * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_CollFilter(int32_t task, uint8_t * message)
+void Missile_CollFilter(Task * t, char * msg)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  uint8_t * message = (uint8_t *)igi_ptr((uintptr_t)(msg));
   if ((((task == *((int32_t *)igi_ptr((uintptr_t)((message + 4))))) || (task == *((int32_t *)igi_ptr((uintptr_t)((message + 8)))))) ||
       (task == *((int32_t *)igi_ptr((uintptr_t)((message + 0xc)))))) || (*((int16_t *)igi_ptr((uintptr_t)((task + 0x1c)))) == globalData_0053bb8c)) {
     *message = 0;
-    return 0;
+    return;
   }
   *message = 1;
-  return 0;
+  return;
+
 }

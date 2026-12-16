@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_LieDownReload
  * Module    : ai
- * Signature : uint32_t AICombat_LieDownReload(int32_t param1)
+ * Signature : char AICombat_LieDownReload(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,29 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_LieDownReload(int32_t param1)
+char AICombat_LieDownReload(HumanAI * ai)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(ai));
   char charValue1;
   uint32_t get;
   int32_t aiStack_8 [2];
 
-  get = WeaponSlots_Get(*(int32_t *)(param1 + 0x14) + 0x4c4,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(*(int32_t *)(param1 + 0x14) + 0x4c4), (int)(0));
   Debug_Log(param1,0xffffffff,string_LieDown_Reload_00541acc);
-  HumanAI_SetChannel(param1,2,0x3f800000);
-  Weapon_GetAmmo(get,aiStack_8);
+  HumanAI_SetChannel((HumanAI *)(uintptr_t)(param1), (int)(2), (float)(0x3f800000));
+  Weapon_GetAmmo((Task *)(uintptr_t)(get), (int *)(uintptr_t)(aiStack_8));
   if (aiStack_8[0] != 0) {
-    charValue1 = HumanAI_InPose(param1,2);
+    charValue1 = HumanAI_InPose((HumanAI *)(uintptr_t)(param1), (int)(2));
     if (charValue1 != '\0') {
-      return 1;
+      return (char)(1);
     }
   }
   *(uint32_t *)(param1 + 0x3c8c) = 0;
   if (*(char *)(param1 + 0x3df1) == '\0') {
     Weapon_UseAmmo(get,1);
-    return 0;
+    return (char)(0);
   }
   *(uint32_t *)(param1 + 0x3c94) = 0x3f800000;
-  return 0;
+  return (char)(0);
+
 }

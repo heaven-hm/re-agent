@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_UpdateAttach
  * Module    : anim
- * Signature : uint32_t SplineObjWaypoint_UpdateAttach(int32_t weight)
+ * Signature : void SplineObjWaypoint_UpdateAttach(SplineObjWaypoint * w)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjWaypoint_UpdateAttach(int32_t weight)
+void SplineObjWaypoint_UpdateAttach(SplineObjWaypoint * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   double doubleValue1;
   uint32_t type;
   int32_t ancestor;
@@ -35,7 +36,7 @@ uint32_t SplineObjWaypoint_UpdateAttach(int32_t weight)
   int32_t localVar_c;
 
   type = RigidDynCubeObj_GetType();
-  ancestor = Task_FindAncestor(*(uint32_t *)(weight + 0x14),type);
+  ancestor = Task_FindAncestor((Task *)(uintptr_t)(*(uint32_t *)(weight + 0x14)), (uint16_t)(type));
   if (ancestor == 0) {
     *(uint32_t *)(weight + 0x138) = 0;
     *(uint32_t *)(weight + 0x140) = 0;
@@ -53,7 +54,7 @@ uint32_t SplineObjWaypoint_UpdateAttach(int32_t weight)
     *(uint32_t *)(weight + 0x16c) = 0;
     *(uint32_t *)(weight + 0x170) = 0x3f800000;
     *(uint32_t *)(weight + 0x174) = 0;
-    return 0;
+    return;
   }
   doublePtr7 = (double *)(weight + 0x138);
   *doublePtr7 = *(double *)(weight + 0xf8) - *(double *)(ancestor + 0x20);
@@ -120,5 +121,6 @@ uint32_t SplineObjWaypoint_UpdateAttach(int32_t weight)
     floatPtr6 = floatPtr6 + 1;
     floatPtr9 = floatPtr9 + 1;
   }
-  return 0;
+  return;
+
 }

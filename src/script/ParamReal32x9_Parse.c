@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x9_Parse
  * Module    : script
- * Signature : uint32_t ParamReal32x9_Parse(uint32_t matrix, int32_t * count)
+ * Signature : void ParamReal32x9_Parse(float * m, ParamCursor * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,22 @@
  */
 #include "script.h"
 
-uint32_t ParamReal32x9_Parse(uint32_t matrix, int32_t * count)
+void ParamReal32x9_Parse(float * m, ParamCursor * c)
 {
+  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(m));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
   int32_t intValue1;
   long double argReal;
   long double argReal2;
   long double argReal3;
 
   intValue1 = *count;
-  ParamCursor_Need(count,3);
-  argReal = (long double)Script_GetArgReal(count[1],intValue1);
-  argReal2 = (long double)Script_GetArgReal(count[1],intValue1 + 1);
-  argReal3 = (long double)Script_GetArgReal(count[1],intValue1 + 2);
-  Matrix_SetEuler(matrix,(float)argReal,(float)argReal2,(float)argReal3);
+  ParamCursor_Need((ParamCursor *)(uintptr_t)(count), (int)(3));
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue1));
+  argReal2 = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue1 + 1));
+  argReal3 = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue1 + 2));
+  Matrix_SetEuler((Matrix *)(uintptr_t)(matrix), (float)((float)argReal), (float)((float)argReal2), (float)((float)argReal3));
   *count = *count + 3;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_GetParams
  * Module    : rotatingobject
- * Signature : uint32_t RotatingObject_GetParams(uint32_t task, uint32_t * out)
+ * Signature : void RotatingObject_GetParams(void * t, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "rotatingobject.h"
 
-uint32_t RotatingObject_GetParams(uint32_t task, uint32_t * out)
+void RotatingObject_GetParams(void * t, void ** arg2)
 {
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_0057be90;
-  return 0;
+  return;
+
 }

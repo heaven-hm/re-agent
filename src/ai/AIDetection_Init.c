@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_Init
  * Module    : ai
- * Signature : uint32_t AIDetection_Init(void)
+ * Signature : void AIDetection_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-uint32_t AIDetection_Init(void)
+void AIDetection_Init(void)
 {
   int32_t intValue1;
   uint32_t * uintPtr2;
@@ -23,7 +23,7 @@ uint32_t AIDetection_Init(void)
   _globalData_005c8b0c = 0;
   _globalData_005c8b10 = 0;
   _globalData_005c8b14 = 0;
-  globalData_005c8ac0 = QTaskList_New(0xc0);
+  globalData_005c8ac0 = QTaskList_New((int)(0xc0));
   uintPtr2 = (uint32_t *)&globalData_005c8ac4;
   for (intValue1 = 0x10; intValue1 != 0; intValue1 = intValue1 + -1) {
     *uintPtr2 = 0x1810181;
@@ -32,5 +32,6 @@ uint32_t AIDetection_Init(void)
   globalData_0054127c = TaskEvent_Alloc(0);
   globalData_0054127d = TaskEvent_Alloc(0);
   globalData_0054127e = TaskEvent_Alloc(0);
-  return 0;
+  return;
+
 }

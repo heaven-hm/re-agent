@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeObj_DeactivateHandler
  * Module    : object
- * Signature : uint32_t DynCubeObj_DeactivateHandler(int32_t task, uint32_t * arg)
+ * Signature : void DynCubeObj_DeactivateHandler(Task * t, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCubeObj_DeactivateHandler(int32_t task, uint32_t * arg)
+void DynCubeObj_DeactivateHandler(Task * t, void ** arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   uint32_t event1;
   uint32_t * uintPtr3;
@@ -44,5 +46,6 @@ uint32_t DynCubeObj_DeactivateHandler(int32_t task, uint32_t * arg)
     } while (uintPtr3 != (uint32_t *)0x0);
   }
   DynCube_Remove(*arg,task);
-  return 0;
+  return;
+
 }

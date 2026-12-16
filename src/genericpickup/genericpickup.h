@@ -14,13 +14,13 @@ extern "C" {
 #endif
 
 uint32_t GenericPickup_Action();
-uint32_t GenericPickup_Changed();
+void GenericPickup_Changed(GenericPickup * t);
 uint32_t GenericPickup_Cleanup();
-uint32_t GenericPickup_Close();
-uint32_t GenericPickup_Create();
-uint32_t GenericPickup_GetParams();
-uint32_t GenericPickup_Hide();
-uint32_t GenericPickup_Init();
+void GenericPickup_Close(void);
+void GenericPickup_Create(GenericPickup * t);
+void GenericPickup_GetParams(void * t, void ** arg2);
+void GenericPickup_Hide(GenericPickup * t, void * arg);
+void GenericPickup_Init(void);
 uint32_t GenericPickup_LoadParameters();
 uint32_t GenericPickup_OnEvent();
 uint32_t GenericPickup_Setup();

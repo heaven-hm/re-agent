@@ -664,8 +664,9 @@ uint32_t g_tex_epoch = 1;
 void render_texture_release(Surface *s)
 {
     g_tex_epoch++;
-    if (g_pack_thread && s->gl_tex) {
-        /* Recorded draws still to be drawn may use it. */
+    if (g_pack_thread) {
+        /* Recorded draws or pending texture uploads on the render thread may
+         * still read `s` or `s->mem` before surface_destroy() frees them. */
         render_flush();
         pk_snap_valid = 0;
     }
@@ -674,6 +675,8 @@ void render_texture_release(Surface *s)
         glDeleteTextures(1, &t);
         s->gl_tex = 0;
     }
+    if (g_pack_thread)
+        rq_sync();
     s->priv[TEXP_SAMPLER] = 0;
     for (Surface *m = s; m; m = next_mip(m))
         m->priv[TEXP_HASH_OK] = 0;

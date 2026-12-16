@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSortedFaceGroup_Rigid
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_DrawSortedFaceGroup_Rigid(double * param)
+ * Signature : void Direct3DRender_DrawSortedFaceGroup_Rigid(SortedPrim * p)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_DrawSortedFaceGroup_Rigid(double * param)
+void Direct3DRender_DrawSortedFaceGroup_Rigid(SortedPrim * p)
 {
+  double * param = (double *)igi_ptr((uintptr_t)(p));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -69,10 +70,10 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Rigid(double * param)
   apiStack_224[5] = (int32_t *)0x49ec92;
   apiStack_224[6] = (int32_t *)uintValue4;
   stackUint_1ac = uintValue4;
-  ModelLod_LoadTexAnimState();
+  ModelLod_LoadTexAnimState((ModelLod *)(uintptr_t)((ModelLod *)0), (const int *)(uintptr_t)((const int *)0));
   apiStack_224[4] = (int32_t *)0x49ec98;
   apiStack_224[5] = (int32_t *)uintValue4;
-  ModelLod_ApplyTexAnims();
+  ModelLod_ApplyTexAnims((ModelLod *)(uintptr_t)((ModelLod *)0));
   intValue5 = *(int32_t *)(param + 0xb);
   stackUint_1ec = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x54))) << 32) | ((uint64_t)((uint32_t)stackUint_1ec) & 0xFFFFFFFFULL)));
   if (*(int32_t *)(globalData_00bcade8 + 4) != globalData_007205b0) {
@@ -143,7 +144,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Rigid(double * param)
     stackDoublePtr_258 = &stackDouble_1f4;
     stackFloat_254 = *(float *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)(param + 10) + 0xc) + 0xc) + 0x3c));
     piStack_25c = (int32_t *)0x49ee96;
-    Fog_SetRange();
+    Fog_SetRange((const Vec3d *)(uintptr_t)((const Vec3d *)0), (float)((float)0));
   }
   else {
     apiStack_224[7] = (int32_t *)0x0;
@@ -218,7 +219,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Rigid(double * param)
   stackFloat_248 = stackFloat_248 * floatValue6;
   piStack_244 = (int32_t *)(uintptr_t)(int64_t)((igi_pointer_float(piStack_244) * floatValue7));
   stackFloat_240 = stackFloat_240 * floatValue8;
-  Direct3D_MakeMatrix(stackBytes_170,&stackFloat_260,&stackFloat_26c);
+  Direct3D_MakeMatrix((D3DMATRIX *)(uintptr_t)(stackBytes_170), (const float *)(uintptr_t)(&stackFloat_260), (const float *)(uintptr_t)(&stackFloat_26c));
   ptrVal16 = globalData_005ca114;
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x2c))(globalData_005ca114,1,stackBytes_170);
   if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x5c)) == 0) {
@@ -245,7 +246,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Rigid(double * param)
     aspect = (long double)Display_GetAspect();
     stackUint_1c4 = 0;
     stackFloat_1d8 = (float)(aspect * (long double)stackFloat_1dc);
-    TransContext_Select(apiStack_224);
+    TransContext_Select((TransContext *)(uintptr_t)(apiStack_224));
   }
   if (*(uint16_t *)(intValue5 + 0x10) == 0xffff) {
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,1,3);
@@ -267,8 +268,9 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Rigid(double * param)
                *(uint16_t *)(intValue5 + 0x14),intValue5 + 0x1c,*(uint16_t *)(intValue5 + 0xc),0);
   }
   if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x5c)) == 0) {
-    TransContext_Select(stackBytes_168);
+    TransContext_Select((TransContext *)(uintptr_t)(stackBytes_168));
   }
-  ModelLod_RestoreTexAnims(stackFloat_26c);
-  return 0;
+  ModelLod_RestoreTexAnims((ModelLod *)(uintptr_t)(stackFloat_26c));
+  return;
+
 }

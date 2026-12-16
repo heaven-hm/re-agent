@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_IsSolid
  * Module    : discardterrainarea
- * Signature : uint32_t DiscardTerrainArea_IsSolid(uint32_t valueA, int32_t size, uint32_t * center)
+ * Signature : int DiscardTerrainArea_IsSolid(DiscardTerrainArea * a, int arg2, const Vec3d * arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "discardterrainarea.h"
 
-uint32_t DiscardTerrainArea_IsSolid(uint32_t valueA, int32_t size, uint32_t * center)
+int DiscardTerrainArea_IsSolid(DiscardTerrainArea * a, int arg2, const Vec3d * arg3)
 {
+  uint32_t valueA = (uint32_t)igi_guest_addr((const void *)(a));
+  int32_t size = (int32_t)(arg2);
+  uint32_t * center = (uint32_t *)igi_ptr((uintptr_t)(arg3));
   double doubleValue1;
   double doubleValue2;
   int32_t intValue3;
@@ -63,7 +66,7 @@ uint32_t DiscardTerrainArea_IsSolid(uint32_t valueA, int32_t size, uint32_t * ce
         do {
           Coll_DropPointsMat(globalData_00a44344,localVar_78,&localVar_bc,1,&localVar_a0,0xff,0,0x80000000);
           if ((localVar_20 == 0) || (-localVar_a0 < localVar_18)) {
-            return 2;
+            return (int)(2);
           }
           doubleValue2 = localVar_60 + 40.96;
           uintPtr5 = localVar_70;
@@ -76,7 +79,7 @@ uint32_t DiscardTerrainArea_IsSolid(uint32_t valueA, int32_t size, uint32_t * ce
           localVar_80 = doubleValue2;
           Coll_GetPointMaterials(globalData_00a44344,&localVar_a4,localVar_90,1,0xc,localVar_98,0xffffffff);
           if (*(float *)(localVar_a4 + 0xc) == 0.0) {
-            return 2;
+            return (int)(2);
           }
           localVar_b4 = localVar_b4 + 4096.0;
           localVar_cc = localVar_cc + 1;
@@ -87,5 +90,6 @@ uint32_t DiscardTerrainArea_IsSolid(uint32_t valueA, int32_t size, uint32_t * ce
       localVar_bc = localVar_bc + 4096.0;
     } while (localVar_d0 < intValue3);
   }
-  return 1;
+  return (int)(1);
+
 }

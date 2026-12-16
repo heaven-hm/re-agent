@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_OpPush
  * Module    : qtask
- * Signature : uint32_t QvmAsm_OpPush(uint32_t * size, int32_t valueA)
+ * Signature : void QvmAsm_OpPush(int * arg1, QvmAsm * a)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t QvmAsm_OpPush(uint32_t * size, int32_t valueA)
+void QvmAsm_OpPush(int * arg1, QvmAsm * a)
 {
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
   long double floatValue2;
   uint8_t stackUint_2cd;
@@ -25,7 +27,7 @@ uint32_t QvmAsm_OpPush(uint32_t * size, int32_t valueA)
   uint8_t stackBytes_2c0 [700];
   int32_t stackInt_4;
 
-  intValue1 = Asm_NextToken(stackBytes_2c8,*(uint32_t *)(valueA + 0x18));
+  intValue1 = Asm_NextToken((void *)(uintptr_t)(stackBytes_2c8), (void *)(uintptr_t)(*(uint32_t *)(valueA + 0x18)));
   if (intValue1 != 0) {
     if (stackInt_4 == 4) {
       stackFloat_2cc = (float)Crt_AsciiToInt(stackBytes_2c0);
@@ -35,40 +37,40 @@ uint32_t QvmAsm_OpPush(uint32_t * size, int32_t valueA)
           stackUint_2cd = 2;
           File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
           File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,4);
-          return 0;
+          return;
         }
         *size = 3;
         stackUint_2cd = 4;
         File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
         File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,2);
-        return 0;
+        return;
       }
       if (stackFloat_2cc == 0.0) {
         *size = 1;
         stackUint_2cd = 0xf;
         File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
-        return 0;
+        return;
       }
       if (stackFloat_2cc == 1.4013e-45) {
         *size = 1;
         stackUint_2cd = 0x10;
         File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
-        return 0;
+        return;
       }
       if (stackFloat_2cc == -NAN) {
         *size = 1;
         stackUint_2cd = 0x11;
         File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
-        return 0;
+        return;
       }
       *size = 2;
       stackUint_2cd = 3;
       File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
       File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,1);
-      return 0;
+      return;
     }
     if (stackInt_4 == 5) {
-      floatValue2 = (long double)crt_atof(stackBytes_2c0);
+      floatValue2 = (long double)crt_atof((const char *)(uintptr_t)(stackBytes_2c0));
       stackFloat_2cc = (float)floatValue2;
       if (floatValue2 == (long double)0.0) {
         stackUint_2cd = 0xf;
@@ -84,59 +86,60 @@ uint32_t QvmAsm_OpPush(uint32_t * size, int32_t valueA)
           stackUint_2cd = 5;
           File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
           File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,4);
-          return 0;
+          return;
         }
         *size = 1;
         stackUint_2cd = 0x11;
       }
       File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
-      return 0;
+      return;
     }
     if (stackInt_4 == 2) {
-      stackFloat_2cc = (float)Asm_AddString(valueA,stackBytes_2c0);
+      stackFloat_2cc = (float)Asm_AddString((QvmAsm *)(uintptr_t)(valueA), (const char *)(uintptr_t)(stackBytes_2c0));
       if ((int32_t)stackFloat_2cc < 0x100) {
         *size = 2;
         stackUint_2cd = 9;
         File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
         File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,1);
-        return 0;
+        return;
       }
       if ((int32_t)stackFloat_2cc < 0x10000) {
         *size = 3;
         stackUint_2cd = 10;
         File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
         File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,2);
-        return 0;
+        return;
       }
       *size = 5;
       stackUint_2cd = 8;
       File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
       File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,4);
-      return 0;
+      return;
     }
     if (stackInt_4 == 9) {
-      stackFloat_2cc = (float)Asm_AddName(valueA,stackBytes_2c0);
+      stackFloat_2cc = (float)Asm_AddName((QvmAsm *)(uintptr_t)(valueA), (const char *)(uintptr_t)(stackBytes_2c0));
       if ((int32_t)stackFloat_2cc < 0x100) {
         *size = 2;
         stackUint_2cd = 0xd;
         File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
         File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,1);
-        return 0;
+        return;
       }
       if ((int32_t)stackFloat_2cc < 0x10000) {
         *size = 3;
         stackUint_2cd = 0xe;
         File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
         File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,2);
-        return 0;
+        return;
       }
       *size = 5;
       stackUint_2cd = 0xc;
       File_Write(*(uint32_t *)(valueA + 0x10),&stackUint_2cd,1);
       File_Write(*(uint32_t *)(valueA + 0x10),&stackFloat_2cc,4);
-      return 0;
+      return;
     }
   }
   *(uint32_t *)(valueA + 4) = 1;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_WorldAdd
  * Module    : scamera
- * Signature : uint32_t SCamera_WorldAdd(int32_t count, int32_t arg)
+ * Signature : void SCamera_WorldAdd(SCamera * c, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_WorldAdd(int32_t count, int32_t arg)
+void SCamera_WorldAdd(SCamera * c, void ** arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   int32_t * ptrVal2;
   uint32_t position;
@@ -67,5 +69,6 @@ uint32_t SCamera_WorldAdd(int32_t count, int32_t arg)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

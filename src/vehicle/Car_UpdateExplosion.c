@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateExplosion
  * Module    : vehicle
- * Signature : uint32_t Car_UpdateExplosion(int32_t object)
+ * Signature : void Car_UpdateExplosion(Car * o)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_UpdateExplosion(int32_t object)
+void Car_UpdateExplosion(Car * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   int32_t intValue2;
   uint32_t random;
@@ -57,15 +58,15 @@ uint32_t Car_UpdateExplosion(int32_t object)
         Explosion_Spawn(object + 0x20,1,0,0x3f800000,world * 0.25,world * 0.05,world * 0.005,
                      3,1,0,string_1009_01_1_0053bc88,string_explo_03_l_0053bc94,0x15,2,0x47c80000,0);
         *(uint32_t *)(object + 0x920) = 10;
-        return 0;
+        return;
       }
       if (0 < (int32_t)floatValue1) {
         uintPtr4 = (uint32_t *)(intValue2 + 0x284);
         world = floatValue1;
         do {
-          random = Game_GetRandom(0x1e);
+          random = Game_GetRandom();
           random = Random_Int(random);
-          Model_GetPoint(&localVar_20,object,*uintPtr4);
+          Model_GetPoint((int *)(uintptr_t)(&localVar_20), (ModelTask *)(uintptr_t)(object), (int)(*uintPtr4));
           localVar_20 = localVar_20 + *(double *)(object + 0x20);
           localVar_18 = localVar_18 + *(double *)(object + 0x28);
           localVar_10 = localVar_10 + *(double *)(object + 0x30);
@@ -76,7 +77,7 @@ uint32_t Car_UpdateExplosion(int32_t object)
         } while (world != 0.0);
       }
       *(uint32_t *)(object + 0x920) = 0x1e;
-      return 0;
+      return;
     }
     localVar_2c = *(int32_t *)(object + 0x920) + -1;
     *(int32_t *)(object + 0x920) = localVar_2c;
@@ -88,12 +89,13 @@ uint32_t Car_UpdateExplosion(int32_t object)
       random = Level_GetDynamic(intValue2 + 0x2b0,object + 0x20,object + 0x70,&localVar_20,&localVar_2c);
       EditRigidObj_New(random);
       world = (float)Game_GetWorld();
-      Task_DeleteChildren(object);
+      Task_DeleteChildren((Task *)(uintptr_t)(object));
       *(uint32_t *)(object + 0x748) = 0;
-      Vehicle_DeleteParts(object);
-      Car_OnWorldEvent1(object,&world);
+      Vehicle_DeleteParts((Vehicle *)(uintptr_t)(object));
+      Car_OnWorldEvent1((Car *)(uintptr_t)(object), (void *)(uintptr_t)(&world));
       *(uint8_t *)(object + 0x2ed5) = 1;
     }
   }
-  return 0;
+  return;
+
 }

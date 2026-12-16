@@ -3,7 +3,7 @@
  *
  * Name      : Spas12_Create
  * Module    : misc
- * Signature : uint32_t Spas12_Create(int32_t group)
+ * Signature : void Spas12_Create(Gun * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t Spas12_Create(int32_t group)
+void Spas12_Create(Gun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   uint32_t type;
 
   type = Gun_GetType();
@@ -26,5 +27,6 @@ uint32_t Spas12_Create(int32_t group)
   *(uint32_t *)(group + 0x10c) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 8);
   *(uint32_t *)(group + 0x110) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 12);
   *(char *)(group + 0x114) = string_WEAPON_ID_SPAS12_00540394[0x10];
-  return 0;
+  return;
+
 }

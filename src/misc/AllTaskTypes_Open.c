@@ -3,7 +3,7 @@
  *
  * Name      : AllTaskTypes_Open
  * Module    : misc
- * Signature : uint32_t AllTaskTypes_Open(void)
+ * Signature : void AllTaskTypes_Open(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t AllTaskTypes_Open(void)
+void AllTaskTypes_Open(void)
 {
   TaskTypes_Open();
   AIGraph_Init();
-  return 0;
+  return;
+
 }

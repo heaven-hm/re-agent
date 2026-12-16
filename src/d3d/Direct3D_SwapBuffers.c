@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_SwapBuffers
  * Module    : d3d
- * Signature : uint32_t Direct3D_SwapBuffers(void)
+ * Signature : void Direct3D_SwapBuffers(void)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_SwapBuffers(void)
+void Direct3D_SwapBuffers(void)
 {
   int32_t fullscreen;
   uint32_t errorString;
@@ -38,7 +38,7 @@ uint32_t Direct3D_SwapBuffers(void)
       if (fullscreen != 0) {
         Game_DataSymbolLoad(&tStack_704.y,string_Couldn_t_evict_textures_00543868);
         errorString = DDraw_GetErrorString(fullscreen);
-        Error_Show(string_s_DirectX_error_message_s_005422a4,&tStack_704.y,errorString);
+        Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &tStack_704.y, errorString);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -54,9 +54,9 @@ uint32_t Direct3D_SwapBuffers(void)
         globalData_00bcad08 = 0;
         globalData_00bcad88 = 0;
         globalData_00bcad98 = 0;
-        return 0;
+        return;
       }
-      Display_RunCallbacks();
+      Display_RunCallbacks((DisplayCallback *)(uintptr_t)((DisplayCallback *)0));
       Direct3D_ResetLists();
     }
     fullscreen = AppContext_IsFullscreen();
@@ -89,7 +89,7 @@ uint32_t Direct3D_SwapBuffers(void)
       if (fullscreen != 0) {
         Game_DataSymbolLoad(&stackUint_708,string_Couldn_t_update_primary_surface_00543808);
         errorString = DDraw_GetErrorString(fullscreen);
-        Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUint_708,errorString);
+        Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackUint_708, errorString);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -100,7 +100,7 @@ uint32_t Direct3D_SwapBuffers(void)
       if (fullscreen != 0) {
         Game_DataSymbolLoad(&stackUint_708,string_Couldn_t_flip_00543858);
         errorString = DDraw_GetErrorString(fullscreen);
-        Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUint_708,errorString);
+        Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackUint_708, errorString);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -110,7 +110,7 @@ uint32_t Direct3D_SwapBuffers(void)
     if (fullscreen != 0) {
       Game_DataSymbolLoad(stackBytes_712 + 6,string_BeginScene_failed_00543734);
       errorString = DDraw_GetErrorString(fullscreen);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_712 + 6,errorString);
+      Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_712 + 6, errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -119,5 +119,6 @@ uint32_t Direct3D_SwapBuffers(void)
   globalData_00bcad98 = 0;
   globalData_00bcad88 = 0;
   globalData_00bcad08 = 0;
-  return 0;
+  return;
+
 }

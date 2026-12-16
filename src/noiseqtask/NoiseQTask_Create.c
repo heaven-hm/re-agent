@@ -3,7 +3,7 @@
  *
  * Name      : NoiseQTask_Create
  * Module    : noiseqtask
- * Signature : uint32_t NoiseQTask_Create(int32_t num)
+ * Signature : void NoiseQTask_Create(NoiseQTask * n)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "noiseqtask.h"
 
-uint32_t NoiseQTask_Create(int32_t num)
+void NoiseQTask_Create(NoiseQTask * n)
 {
-  VarString_Init(num + 0xd8);
+  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  VarString_Init((VarString *)(uintptr_t)(num + 0xd8));
   *(uint32_t *)(num + 0x38) = 0x3f800000;
   *(uint32_t *)(num + 0x48) = 0x3f800000;
   *(uint32_t *)(num + 0x58) = 0x3f800000;
@@ -64,5 +65,6 @@ uint32_t NoiseQTask_Create(int32_t num)
   *(uint32_t *)(num + 0xc4) = 0;
   *(uint32_t *)(num + 0xcc) = 0x3ff00000;
   *(uint32_t *)(num + 0xd4) = 0x3ff00000;
-  return 0;
+  return;
+
 }

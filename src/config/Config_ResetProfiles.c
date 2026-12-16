@@ -3,7 +3,7 @@
  *
  * Name      : Config_ResetProfiles
  * Module    : config
- * Signature : uint32_t Config_ResetProfiles(void)
+ * Signature : void Config_ResetProfiles(void)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "config.h"
 
-uint32_t Config_ResetProfiles(void)
+void Config_ResetProfiles(void)
 {
   char * _Str1;
   int32_t german;
@@ -42,7 +42,7 @@ uint32_t Config_ResetProfiles(void)
     german = AppContext_IsGerman();
     globalData_00bc2390 = german == 0;
   }
-  Config_ResetGraphicOptions(localVar_18,0,0);
+  Config_ResetGraphicOptions((ScriptValue *)(uintptr_t)((ScriptValue *)(localVar_18)));
   globalData_00bc25b9 = 1;
   globalData_00bc25bb = 0;
   globalData_00bc25b8 = 1;
@@ -60,5 +60,6 @@ uint32_t Config_ResetProfiles(void)
   }
   _globalData_00bc28c0 = 1;
   _globalData_00bc28c4 = 0x3ecccccd;
-  return 0;
+  return;
+
 }

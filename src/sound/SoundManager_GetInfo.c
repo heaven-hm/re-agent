@@ -3,7 +3,7 @@
  *
  * Name      : SoundManager_GetInfo
  * Module    : sound
- * Signature : uint32_t SoundManager_GetInfo(int32_t matrix, uint32_t arg)
+ * Signature : void SoundManager_GetInfo(SoundManager * m, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundManager_GetInfo(int32_t matrix, uint32_t arg)
+void SoundManager_GetInfo(SoundManager * m, void * arg2)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   uint32_t infoEvent;
 
@@ -27,5 +29,6 @@ uint32_t SoundManager_GetInfo(int32_t matrix, uint32_t arg)
     (*(CodePointer *)(&globalData_00a96ae0)[(infoEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
               (intValue1,arg);
   }
-  return 0;
+  return;
+
 }

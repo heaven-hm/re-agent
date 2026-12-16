@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_Init
  * Module    : sound
- * Signature : uint32_t SoundSysMicrophone_Init(void)
+ * Signature : void SoundSysMicrophone_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-uint32_t SoundSysMicrophone_Init(void)
+void SoundSysMicrophone_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -27,5 +27,6 @@ uint32_t SoundSysMicrophone_Init(void)
   TaskType_SetHandler(globalData_0054db68,0,Task_Nothing);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))),1,SoundSysMicrophone_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))),2,Task_Nothing);
-  return 0;
+  return;
+
 }

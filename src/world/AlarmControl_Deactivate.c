@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Deactivate
  * Module    : world
- * Signature : uint32_t AlarmControl_Deactivate(int32_t valueA)
+ * Signature : void AlarmControl_Deactivate(AlarmControl * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t AlarmControl_Deactivate(int32_t valueA)
+void AlarmControl_Deactivate(AlarmControl * a)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   uint16_t type;
   int32_t deactivateEvent;
   uint8_t stackBytes_c0 [64];
@@ -26,14 +27,15 @@ uint32_t AlarmControl_Deactivate(int32_t valueA)
     type = Terminal_GetType();
     deactivateEvent = Level_GetDeactivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deactivateEvent * 0x180])(valueA);
-    Task_GetName(stackBytes_c0,valueA);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(valueA));
     *(uint8_t *)(valueA + 0x2a8) = 0;
     Game_DataSymbolLoad(stackBytes_80,string_s_isTrigger_0053c570,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isAlarm_0053c564,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_nTriggerLastTick_0053c550,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
   }
-  return 0;
+  return;
+
 }

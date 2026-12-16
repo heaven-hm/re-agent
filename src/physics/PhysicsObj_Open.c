@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Open
  * Module    : physics
- * Signature : uint32_t PhysicsObj_Open(void)
+ * Signature : void PhysicsObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_Open(void)
+void PhysicsObj_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -38,5 +38,6 @@ uint32_t PhysicsObj_Open(void)
   type = PhysicsObjType_GetFreeEvent(Rotor_FreeDef);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))),type);
   _globalData_00a774b8 = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_FirstPersonEnter
  * Module    : human
- * Signature : uint32_t HumanCamera_FirstPersonEnter(int32_t count)
+ * Signature : void HumanCamera_FirstPersonEnter(HumanCamera * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_FirstPersonEnter(int32_t count)
+void HumanCamera_FirstPersonEnter(HumanCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x110)))) = 0;
-  return 0;
+  return;
+
 }

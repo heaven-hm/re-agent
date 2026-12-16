@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Update
  * Module    : movie
- * Signature : int32_t Movie_Update(uint32_t * matrix)
+ * Signature : char Movie_Update(Movie * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "movie.h"
 
-int32_t Movie_Update(uint32_t * matrix)
+char Movie_Update(Movie * m)
 {
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   char playing;
   char extraOutAL;
   uint32_t uintValue2;
@@ -36,19 +37,19 @@ int32_t Movie_Update(uint32_t * matrix)
     *matrix = (intValue3 - matrix[2]) - matrix[1];
   }
   if (matrix[0x56] != 0) {
-    playing = Voice_IsPlaying(matrix[0x56]);
+    playing = Voice_IsPlaying((Voice *)(uintptr_t)(matrix[0x56]));
     *(char *)igi_ptr((uintptr_t)((intptr_t)matrix + 0x29)) = playing;
     if (playing == '\0') {
-      Voice_Stop(matrix[0x56]);
-      Voice_Free(matrix[0x56]);
+      Voice_Stop((Voice *)(uintptr_t)(matrix[0x56]));
+      Voice_Free((Voice *)(uintptr_t)(matrix[0x56]));
       matrix[0x56] = 0;
     }
     else {
       intValue3 = (*matrix * 0x3c) / 1000 - matrix[5];
       if (intValue3 != 0) {
         do {
-          SoundParams_Init(localVar_58);
-          Voice_SetParams(matrix[0x56],localVar_58);
+          SoundParams_Init((SoundParams *)(uintptr_t)(localVar_58));
+          Voice_SetParams((Voice *)(uintptr_t)(matrix[0x56]), (SoundParams *)(uintptr_t)(localVar_58));
           intValue3 = intValue3 + -1;
           matrix[5] = matrix[5] + 1;
         } while (intValue3 != 0);
@@ -66,13 +67,13 @@ int32_t Movie_Update(uint32_t * matrix)
       if (uintValue2 == 0xffffffff) {
         intValue3 = Movie_ReadFrame(matrix,uintValue5,0);
         if ((char)intValue3 == '\0') {
-          return intValue3;
+          return (char)(intValue3);
         }
       }
       else if (uintValue5 - uintValue2 == 1) {
         intValue3 = Movie_ReadFrame(matrix,uintValue5,0);
         if ((char)intValue3 == '\0') {
-          return intValue3;
+          return (char)(intValue3);
         }
       }
       else {
@@ -83,7 +84,7 @@ int32_t Movie_Update(uint32_t * matrix)
           uintValue2 = matrix[7];
         } while (uintValue2 != uintValue5);
       }
-      Movie_Draw(matrix);
+      Movie_Draw((Movie *)(uintptr_t)(matrix));
       uintValue4 = extraOutVar00;
       goto label_00490e66;
     }
@@ -94,8 +95,9 @@ int32_t Movie_Update(uint32_t * matrix)
   uintValue4 = (uint3)(uintValue2 >> 8);
   if ((*(char *)igi_ptr((uintptr_t)((intptr_t)matrix + 0x29)) == '\0') && ((char)matrix[10] == '\0')) {
 label_00490e80:
-    return (uint32_t)uintValue4 << 8;
+    return (char)((uint32_t)uintValue4 << 8);
   }
 label_00490e66:
-  return ((uint32_t)(((uint64_t)(uintValue4) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  return (char)(((uint32_t)(((uint64_t)(uintValue4) << 8) | ((uint64_t)(1) & 0xFFULL))));
+
 }

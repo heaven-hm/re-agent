@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Run
  * Module    : script
- * Signature : uint32_t Regex_Run(int32_t * end, int32_t * groups, char * text, int32_t prog, uint32_t classes, int32_t nocase)
+ * Signature : int Regex_Run(int * arg1, int * arg2, const char * str, RegexState * arg4, const char * arg5, int arg6)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "script.h"
 
-uint32_t Regex_Run(int32_t * end, int32_t * groups, char * text, int32_t prog, uint32_t classes, int32_t nocase)
+int Regex_Run(int * arg1, int * arg2, const char * str, RegexState * arg4, const char * arg5, int arg6)
 {
+  int32_t * end = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * groups = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  char * text = (char *)igi_ptr((uintptr_t)(str));
+  int32_t prog = (int32_t)igi_guest_addr((const void *)(arg4));
+  uint32_t classes = (uint32_t)igi_guest_addr((const void *)(arg5));
+  int32_t nocase = (int32_t)(arg6);
   int32_t * ptrVal1;
   char charValue2;
   int32_t intValue3;
@@ -65,12 +71,12 @@ uint32_t Regex_Run(int32_t * end, int32_t * groups, char * text, int32_t prog, u
     while( true ) {
       while( true ) {
         if (0x1ff < localVar_20) {
-          return 0;
+          return (int)(0);
         }
         if (intValue7 == -1) {
-          intValue7 = Regex_Pop(&globalData_0093dae0,&localVar_20,&localVar_4,&localVar_24,&localVar_1c,&localVar_18);
+          intValue7 = Regex_Pop((RegexFrame *)(uintptr_t)(&globalData_0093dae0), (int *)(uintptr_t)(&localVar_20), (int *)(uintptr_t)(&localVar_4), (int *)(uintptr_t)(&localVar_24), (int *)(uintptr_t)(&localVar_1c), (int *)(uintptr_t)(&localVar_18));
           if (intValue7 == 0) {
-            return 0;
+            return (int)(0);
           }
           intValue7 = Regex_Next(prog,localVar_4,0,localVar_24,localVar_20);
           localVar_10 = localVar_1c;
@@ -90,13 +96,13 @@ uint32_t Regex_Run(int32_t * end, int32_t * groups, char * text, int32_t prog, u
           if (end != (int32_t *)0x0) {
             *end = localVar_8;
           }
-          return 1;
+          return (int)(1);
         }
         if (uintValue5 != 0x800) break;
         intValue7 = Regex_Next(prog,intValue7,1,localVar_24,localVar_20);
         localVar_10 = localVar_10 + -1;
         if (localVar_10 < 0) {
-          return 0;
+          return (int)(0);
         }
         *(int32_t *)(&globalData_0093aa84 + localVar_1c * 8) =
              (localVar_24 - *(int32_t *)(&globalData_0093aa80 + localVar_1c * 8)) + 1;
@@ -127,7 +133,7 @@ label_004b0507:
           localVar_10 = localVar_10 + 1;
           localVar_1c = localVar_1c + 1;
           if (9 < localVar_1c) {
-            return 0;
+            return (int)(0);
           }
         }
         else {
@@ -144,13 +150,13 @@ label_004b0507:
             }
           }
           else {
-            uintValue5 = Regex_ClassHas(uintValue6,classes,uintValue5 & 0xff);
+            uintValue5 = Regex_ClassHas((int)(uintValue6), (const char *)(uintptr_t)(classes), (int)(uintValue5 & 0xff));
           }
           if (((ptrVal1[2] & 0x200U) != 0) && (uintValue5 != 0)) {
-            Regex_Push(&globalData_0093dae0,&localVar_20,intValue7,localVar_24,localVar_1c,localVar_18);
+            Regex_Push((RegexFrame *)(uintptr_t)(&globalData_0093dae0), (int *)(uintptr_t)(&localVar_20), (int)(intValue7), (int)(localVar_24), (int)(localVar_1c), (int)(localVar_18));
           }
           if (((ptrVal1[2] & 0x40000U) != 0) && (uintValue5 != 0)) {
-            Regex_Push(&globalData_0093dae0,&localVar_20,intValue7,localVar_24,localVar_1c,localVar_18);
+            Regex_Push((RegexFrame *)(uintptr_t)(&globalData_0093dae0), (int *)(uintptr_t)(&localVar_20), (int)(intValue7), (int)(localVar_24), (int)(localVar_1c), (int)(localVar_18));
           }
           intValue7 = Regex_Next(prog,intValue7,uintValue5,localVar_24,localVar_20);
           if (uintValue5 != 0) {
@@ -178,10 +184,11 @@ label_004b0507:
       localVar_14 = 0;
       *(uint32_t *)(&globalData_0093d2e0 + ptrVal1[1] * 4) = 0;
       if ((ptrVal1[2] & 0x20000U) != 0) {
-        Regex_Push(&globalData_0093dae0,&localVar_20,intValue7,localVar_24,localVar_1c,localVar_18);
+        Regex_Push((RegexFrame *)(uintptr_t)(&globalData_0093dae0), (int *)(uintptr_t)(&localVar_20), (int)(intValue7), (int)(localVar_24), (int)(localVar_1c), (int)(localVar_18));
       }
       intValue7 = Regex_Next(prog,intValue7,1,localVar_24,localVar_20);
       localVar_18 = localVar_18 + 1;
     }
   } while( true );
+
 }

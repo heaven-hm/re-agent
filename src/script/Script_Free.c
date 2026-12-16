@@ -3,7 +3,7 @@
  *
  * Name      : Script_Free
  * Module    : script
- * Signature : uint32_t Script_Free(int32_t text)
+ * Signature : void Script_Free(Script * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "script.h"
 
-uint32_t Script_Free(int32_t text)
+void Script_Free(Script * s)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c)))) == 0) {
-    Resource_Unload(text);
-    Mem_Free(text);
-    return 0;
+    Resource_Unload((const char *)(uintptr_t)(text));
+    Mem_Free((void *)(uintptr_t)(text));
+    return;
   }
-  Qvm_Free(*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c)))));
-  Mem_Free(text);
-  return 0;
+  Qvm_Free((Qvm *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c))))));
+  Mem_Free((void *)(uintptr_t)(text));
+  return;
+
 }

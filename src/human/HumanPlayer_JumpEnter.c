@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_JumpEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_JumpEnter(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_JumpEnter(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_JumpEnter(int32_t stateMachine, int32_t human)
+void HumanPlayer_JumpEnter(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   CodePointer * charPtr2;
   float floatValue3;
@@ -33,12 +35,12 @@ uint32_t HumanPlayer_JumpEnter(int32_t stateMachine, int32_t human)
       charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
       *(CodePointer **)(stateMachine + 0x14) = charPtr2;
       (*charPtr2)(stateMachine,human);
-      return 0;
+      return;
     }
   }
   *(uint8_t *)(human + 0x33d) = 0;
-  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
-  Anim_SetSpeed(human + 0x68,0,0x3ecccccd);
+  Human_PlayAnimSlot((Human *)(uintptr_t)(human), (int)(*(uint32_t *)(stateMachine + 0x10)), (float)(0));
+  Anim_SetSpeed((BoneObj *)(uintptr_t)(human + 0x68), (int)(0), (float)(0x3ecccccd));
   Sound_Play(*(uint32_t *)(human + 0x4ec),string_jump_1_00538d6c);
   stackFloat_c = *(float *)(human + 0x520);
   floatValue3 = *(float *)(human + 0x524);
@@ -51,7 +53,8 @@ uint32_t HumanPlayer_JumpEnter(int32_t stateMachine, int32_t human)
   *(float *)(human + 0x664) = stackFloat_c + *(float *)(human + 0x728);
   *(float *)(human + 0x668) = floatValue3 + *(float *)(human + 0x72c);
   *(float *)(human + 0x66c) = floatValue4;
-  Human_LeaveGround(human);
+  Human_LeaveGround((Human *)(uintptr_t)(human));
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_JumpUpdate;
-  return 0;
+  return;
+
 }

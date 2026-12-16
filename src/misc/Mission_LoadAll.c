@@ -3,7 +3,7 @@
  *
  * Name      : Mission_LoadAll
  * Module    : misc
- * Signature : uint32_t Mission_LoadAll(void)
+ * Signature : void Mission_LoadAll(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Mission_LoadAll(void)
+void Mission_LoadAll(void)
 {
   globalData_005c89fc = 0;
   File_ScanDir(string_LOCAL_missions_00540a70,MissionOpen,0);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Init
  * Module    : generator
- * Signature : uint32_t Generator_Init(void)
+ * Signature : void Generator_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "generator.h"
 
-uint32_t Generator_Init(void)
+void Generator_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -44,8 +44,8 @@ uint32_t Generator_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053c2fc) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(Generator_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053c2fc) & 0xFFFFULL))),type);
-  type = ExplodeObject_GetParams(5);
-  globalData_0057bf3c = ParamTable_Extend(type);
+  type = ExplodeObject_GetParams();
+  globalData_0057bf3c = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_String16(7,0);
   ParamTable_Add(globalData_0057bf3c,localVar_2c0,localVar_30,type);
   type = Param_String16(7,0);
@@ -56,5 +56,6 @@ uint32_t Generator_Init(void)
   ParamTable_Add(globalData_0057bf3c,localVar_2c0,localVar_c,type);
   type = Param_Real32(7,0);
   ParamTable_Add(globalData_0057bf3c,localVar_2c0,localVar_10,type);
-  return 0;
+  return;
+
 }

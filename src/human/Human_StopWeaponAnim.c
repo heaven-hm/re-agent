@@ -17,6 +17,6 @@
 
 uint32_t Human_StopWeaponAnim(int32_t human, uint32_t time)
 {
-  Anim_FadeOut(human + 0x68,1,time);
+  Anim_FadeOut((BoneObj *)(uintptr_t)(human + 0x68), (int)(1), (float)(time));
   return 0;
 }

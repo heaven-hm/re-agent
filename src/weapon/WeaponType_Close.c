@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_Close
  * Module    : weapon
- * Signature : uint32_t WeaponType_Close(void)
+ * Signature : void WeaponType_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponType_Close(void)
+void WeaponType_Close(void)
 {
   int32_t * ptrVal1;
   int32_t intValue2;
 
-  ParamEnum_Free(&globalData_0056e248);
-  ParamEnum_Free(&globalData_0056e238);
-  ParamEnum_Free(&globalData_0056e218);
-  ParamEnum_Free(&globalData_0056e228);
+  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_0056e248));
+  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_0056e238));
+  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_0056e218));
+  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_0056e228));
   intValue2 = 0;
   if (0 < globalData_0057b18c) {
     ptrVal1 = &globalData_0056e938;
     do {
       if (ptrVal1[1] != 0) {
-        Mem_Free(ptrVal1[1]);
+        Mem_Free((void *)(uintptr_t)(ptrVal1[1]));
         ptrVal1[1] = 0;
       }
       if (*ptrVal1 != 0) {
-        Mem_Free(*ptrVal1);
+        Mem_Free((void *)(uintptr_t)(*ptrVal1));
         *ptrVal1 = 0;
       }
       intValue2 = intValue2 + 1;
@@ -48,5 +48,6 @@ uint32_t WeaponType_Close(void)
   TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391b0), 1));
   TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391b0), 2));
   globalData_0057b18c = 0;
-  return 0;
+  return;
+
 }

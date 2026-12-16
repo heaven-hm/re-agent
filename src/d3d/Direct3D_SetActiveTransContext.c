@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_SetActiveTransContext
  * Module    : d3d
- * Signature : uint32_t Direct3D_SetActiveTransContext(int32_t * arg)
+ * Signature : void Direct3D_SetActiveTransContext(TransContext ** arg1)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_SetActiveTransContext(int32_t * arg)
+void Direct3D_SetActiveTransContext(TransContext ** arg1)
 {
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg1));
   float floatValue1;
   float floatValue2;
   int32_t mode;
@@ -56,7 +57,7 @@ uint32_t Direct3D_SetActiveTransContext(int32_t * arg)
     if (mode != 0) {
       Game_DataSymbolLoad(stackBytes_408,string_Couldn_t_set_viewport_00543794);
       errorString = DDraw_GetErrorString(mode);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_408,errorString);
+      Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_408, errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -77,7 +78,7 @@ uint32_t Direct3D_SetActiveTransContext(int32_t * arg)
     if (mode != 0) {
       Game_DataSymbolLoad(stackBytes_408,string_Couldn_t_set_viewport_00543794);
       errorString = DDraw_GetErrorString(mode);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_408,errorString);
+      Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_408, errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -87,7 +88,7 @@ uint32_t Direct3D_SetActiveTransContext(int32_t * arg)
   }
   else {
     if (mode != 2) {
-      Error_Show(string_Invalid_layer_00543ab4);
+      Error_Show((const char *)(uintptr_t)(string_Invalid_layer_00543ab4));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -104,7 +105,7 @@ uint32_t Direct3D_SetActiveTransContext(int32_t * arg)
     if (mode != 0) {
       Game_DataSymbolLoad(stackBytes_408,string_Couldn_t_set_viewport_00543794);
       errorString = DDraw_GetErrorString(mode);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_408,errorString);
+      Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_408, errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -133,20 +134,21 @@ uint32_t Direct3D_SetActiveTransContext(int32_t * arg)
   if (mode != 0) {
     Game_DataSymbolLoad(stackBytes_414,string_Couldn_t_set_projection_matrix_00543ae0);
     errorString = DDraw_GetErrorString(mode);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_414,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_414, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  Direct3D_MakeMatrix(stackBytes_454,*arg,0);
+  Direct3D_MakeMatrix((D3DMATRIX *)(uintptr_t)(stackBytes_454), (const float *)(uintptr_t)(*arg), (const float *)(uintptr_t)(0));
   mode = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x2c))(globalData_005ca114,2,stackBytes_454);
   if (mode == 0) {
-    return 0;
+    return;
   }
   Game_DataSymbolLoad(stackBytes_420,string_Couldn_t_set_view_matrix_00543ac4);
   errorString = DDraw_GetErrorString(mode);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_420,errorString);
+  Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_420, errorString);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

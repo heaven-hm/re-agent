@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_DeleteBlendNode
  * Module    : anim
- * Signature : uint32_t BoneObj_DeleteBlendNode(int32_t num)
+ * Signature : void BoneObj_DeleteBlendNode(BlendNode * n)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_DeleteBlendNode(int32_t num)
+void BoneObj_DeleteBlendNode(BlendNode * n)
 {
+  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -24,19 +25,19 @@ uint32_t BoneObj_DeleteBlendNode(int32_t num)
   int32_t intValue5;
 
   if (*(int32_t *)(num + 0x10) == 0) {
-    ptrVal4 = (int32_t *)BoneObj_GetBlendBranch(num,0);
+    ptrVal4 = (int32_t *)BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(num), (int)(0));
     if (*ptrVal4 != -1) {
-      BoneObj_DeleteBlendNodeBranch(num,0);
+      BoneObj_DeleteBlendNodeBranch((BlendNode *)(uintptr_t)(num), (int)(0));
     }
-    ptrVal4 = (int32_t *)BoneObj_GetBlendBranch(num,1);
+    ptrVal4 = (int32_t *)BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(num), (int)(1));
     if (*ptrVal4 != -1) {
-      BoneObj_DeleteBlendNodeBranch(num,1);
+      BoneObj_DeleteBlendNodeBranch((BlendNode *)(uintptr_t)(num), (int)(1));
     }
   }
   else {
-    BoneObj_ReleaseBlendNodeData(num);
-    BoneObj_DeleteBlendNodeBranch(num,0);
-    BoneObj_DeleteBlendNodeBranch(num,1);
+    BoneObj_ReleaseBlendNodeData((BlendNode *)(uintptr_t)(num));
+    BoneObj_DeleteBlendNodeBranch((BlendNode *)(uintptr_t)(num), (int)(0));
+    BoneObj_DeleteBlendNodeBranch((BlendNode *)(uintptr_t)(num), (int)(1));
   }
   globalData_00a54668 = globalData_00a54668 + -1;
   intValue1 = *(int32_t *)(globalData_00a54674 + num);
@@ -48,5 +49,6 @@ uint32_t BoneObj_DeleteBlendNode(int32_t num)
     *(uint32_t *)(globalData_00a54664 + intValue2 * 4) = uintValue3;
     *(int32_t *)(globalData_00a54674 + intValue5) = intValue1;
   }
-  return 0;
+  return;
+
 }

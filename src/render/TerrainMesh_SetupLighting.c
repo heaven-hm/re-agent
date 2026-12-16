@@ -62,12 +62,12 @@ uint32_t TerrainMesh_SetupLighting(int32_t task)
     } while (intValue12 != 0);
     if (*(int32_t *)(task + 0xdf4) != 0) {
       Mem_PushMode(1);
-      Palette_Free(*(uint32_t *)(task + 0xdf4));
-      Palette_Create(*(uint32_t *)(task + 0xdf4),localVar_400,1);
+      Palette_Free((Palette *)(uintptr_t)(*(uint32_t *)(task + 0xdf4)));
+      Palette_Create((Palette *)(uintptr_t)(*(uint32_t *)(task + 0xdf4)), (void *)(uintptr_t)(localVar_400), (int)(1));
       Mem_PopMode();
     }
     Mem_PushMode(1);
-    Terrain_LoadLightmaps(task);
+    Terrain_LoadLightmaps((Terrain *)(uintptr_t)(task));
     Mem_PopMode();
     QCube_FlushCache();
     byteValue11 = 0;

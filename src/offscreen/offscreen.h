@@ -13,14 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t Offscreen_Blit();
-uint32_t Offscreen_Clear();
-uint32_t Offscreen_ClipWindow();
-uint32_t Offscreen_GetMode();
-uint32_t Offscreen_Init();
-uint32_t Offscreen_Open();
-uint32_t Offscreen_Shutdown();
-
+void Offscreen_Blit(BlitPrim * p);
+void Offscreen_Clear(void);
+void Offscreen_ClipWindow(ClipWindowPrim * p);
+int Offscreen_GetMode(void);
+void Offscreen_Init(void);
+int Offscreen_Open(void);
+void Offscreen_Shutdown(void);
 #ifdef __cplusplus
 }
 #endif

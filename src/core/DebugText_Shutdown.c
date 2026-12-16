@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_Shutdown
  * Module    : core
- * Signature : uint32_t DebugText_Shutdown(void)
+ * Signature : void DebugText_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "core.h"
 
-uint32_t DebugText_Shutdown(void)
+void DebugText_Shutdown(void)
 {
   globalData_00a5ebcc = 0;
-  TaskType_Free(globalData_00a5ea76);
-  Resource_Release(string_LOCAL_debug_fnt_0054d958);
+  TaskType_Free((uint16_t)(globalData_00a5ea76));
+  Resource_Release((const char *)(uintptr_t)(string_LOCAL_debug_fnt_0054d958));
   Display_RemoveSetModeCallback(DebugText_OnSetMode);
-  TextWin_Free(globalData_00a5ebd0);
-  return 0;
+  TextWin_Free((TextWin *)(uintptr_t)(globalData_00a5ebd0));
+  return;
+
 }

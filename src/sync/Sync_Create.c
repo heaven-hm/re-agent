@@ -3,7 +3,7 @@
  *
  * Name      : Sync_Create
  * Module    : sync
- * Signature : uint32_t Sync_Create(int32_t text)
+ * Signature : void Sync_Create(Sync * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "sync.h"
 
-uint32_t Sync_Create(int32_t text)
+void Sync_Create(Sync * s)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x348)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x66c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x990)))) = 0;
   _globalData_00a7b2a0 = text;
-  return 0;
+  return;
+
 }

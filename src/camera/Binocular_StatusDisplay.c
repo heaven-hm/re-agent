@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_StatusDisplay
  * Module    : camera
- * Signature : uint32_t Binocular_StatusDisplay(int32_t valueB, uint32_t arg)
+ * Signature : void Binocular_StatusDisplay(Binocular * b, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_StatusDisplay(int32_t valueB, uint32_t arg)
+void Binocular_StatusDisplay(Binocular * b, void * arg2)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t * ptrVal1;
   uint32_t event;
   uint32_t * uintPtr3;
 
   if (*(int32_t *)(valueB + 0x1b0) != 0) {
-    BinocularOverlay_SetPos(**(uint32_t **)(valueB + 0x1c0),valueB + 0x150);
-    BinocularOverlay_SetDir(**(uint32_t **)(valueB + 0x1c0),valueB + 0x168);
+    BinocularOverlay_SetPos((BinocularOverlay *)(uintptr_t)(**(uint32_t **)(valueB + 0x1c0)), (const Vec3d *)(uintptr_t)(valueB + 0x150));
+    BinocularOverlay_SetDir((BinocularOverlay *)(uintptr_t)(**(uint32_t **)(valueB + 0x1c0)), (const Vec3f *)(uintptr_t)(valueB + 0x168));
     uintPtr3 = *(uint32_t **)(valueB + 8);
     if ((*uintPtr3 != 0) && (uintPtr3 != (uint32_t *)0x0)) {
       do {
@@ -47,5 +49,6 @@ uint32_t Binocular_StatusDisplay(int32_t valueB, uint32_t arg)
       } while (uintPtr3 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

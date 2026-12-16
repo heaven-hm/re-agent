@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Save
  * Module    : menu
- * Signature : uint32_t InputBox_Save(int32_t indexB)
+ * Signature : void InputBox_Save(InputBox * ib)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_Save(int32_t indexB)
+void InputBox_Save(InputBox * ib)
 {
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
   int32_t saveEvent;
   uint32_t * uintPtr5;
 
-  expr = VarString_HasExpr(indexB + 0xf4);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(indexB + 0xf4));
   if (expr != '\0') {
-    VarString_EvalReal(indexB + 0xf4,indexB);
+    VarString_EvalReal((VarString *)(uintptr_t)(indexB + 0xf4), (Task *)(uintptr_t)(indexB));
   }
   uintPtr5 = *(uint32_t **)(indexB + 8);
   if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
@@ -47,5 +48,6 @@ uint32_t InputBox_Save(int32_t indexB)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

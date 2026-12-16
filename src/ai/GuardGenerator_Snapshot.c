@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Snapshot
  * Module    : ai
- * Signature : uint32_t GuardGenerator_Snapshot(int32_t group)
+ * Signature : void GuardGenerator_Snapshot(GuardGenerator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-uint32_t GuardGenerator_Snapshot(int32_t group)
+void GuardGenerator_Snapshot(GuardGenerator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t tableEvent;
@@ -50,10 +51,10 @@ joined_r0x00488243:
     }
   }
 label_004883a2:
-  Task_Delete(-(uint32_t)(**(int32_t **)(group + 8) != 0) & (uint32_t)*(int32_t **)(group + 8));
-  return 0;
+  Task_Delete((Task *)(uintptr_t)(-(uint32_t)(**(int32_t **)(group + 8) != 0) & (uint32_t)*(int32_t **)(group + 8)));
+  return;
 code_r0x00488295:
-  intValue4 = GuardTemplate_New(intValue6,ptrVal2);
+  intValue4 = GuardTemplate_New((GuardTemplate *)(uintptr_t)(intValue6), (Task *)(uintptr_t)(ptrVal2));
   if (intValue6 == 0) {
     *(int32_t *)(group + 0x7c) = intValue4;
   }
@@ -92,4 +93,5 @@ label_0048836e:
     }
   }
   goto joined_r0x00488243;
+
 }

@@ -77,7 +77,7 @@ uint32_t GunShot_FindNear(double * out, int32_t max, int32_t text, double * posi
             *out = localVar_38 + doubleValue4 * doubleValue1;
             out[1] = localVar_30 + doubleValue4 * doubleValue2;
             out[2] = localVar_28 + doubleValue4 * doubleValue3;
-            floatValue12 = (long double)Vec3d_Distance(out,position);
+            floatValue12 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(out), (const Vec3d *)(uintptr_t)(position));
             if (floatValue12 < (long double)16384.0) {
               out = out + 3;
               localVar_84 = localVar_84 + 1;

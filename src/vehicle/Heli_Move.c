@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Move
  * Module    : vehicle
- * Signature : uint32_t Heli_Move(int32_t handle)
+ * Signature : void Heli_Move(Heli * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_Move(int32_t handle)
+void Heli_Move(Heli * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   float floatValue2;
   int32_t intValue3;
@@ -108,9 +109,9 @@ label_00431ebd:
     localVar_74 = floatValue4 * *(float *)(intValue3 + 0xc) * *(float *)(resting + 8);
     localVar_20 = 0.0;
     localVar_28 = floatValue6 * *(float *)(intValue3 + 0x14) * floatValue2 * *(float *)(resting + 8) * 0.08;
-    Body_AddForce(intValue1,localVar_50);
-    Body_AddForce(intValue1,&localVar_74);
-    Body_AddForce(intValue1,&localVar_28);
+    Body_AddForce((Body *)(uintptr_t)(intValue1), (BodyForce *)(uintptr_t)(localVar_50));
+    Body_AddForce((Body *)(uintptr_t)(intValue1), (BodyForce *)(uintptr_t)(&localVar_74));
+    Body_AddForce((Body *)(uintptr_t)(intValue1), (BodyForce *)(uintptr_t)(&localVar_28));
   }
   if ((*(int32_t *)(handle + 0x1b8) == 0) && (2.0 < *(float *)(handle + 0xf8))) {
     floatValue7 = *(float *)(handle + 0x70);
@@ -131,9 +132,8 @@ label_00431ebd:
         floatValue7 = floatValue7 * -0.7;
       }
     }
-    Matrix_SetRotX(&localVar_28,
-                  floatValue7 * *(float *)(*(int32_t *)(*(int32_t *)(handle + 0x1b4) + 0x2d4) + 0x14) *
-                  0.00029088822);
+    Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_28), (float)(floatValue7 * *(float *)(*(int32_t *)(*(int32_t *)(handle + 0x1b4) + 0x2d4) + 0x14) *
+                  0.00029088822));
     localVar_50[0] = localVar_1c * *(float *)(handle + 0x74) +
                   localVar_10 * *(float *)(handle + 0x78) + localVar_28 * *floatPtr13;
     localVar_50[1] = localVar_18 * *(float *)(handle + 0x74) +
@@ -160,20 +160,19 @@ label_00431ebd:
       floatPtr13 = floatPtr13 + 1;
     }
   }
-  resting = PhysicsObj_IsResting(handle);
+  resting = PhysicsObj_IsResting((PhysObj *)(uintptr_t)(handle));
   if (resting == 0) {
     localVar_70 = (float)handle;
-    Heli_UpdateWheels(handle);
+    Heli_UpdateWheels((Heli *)(uintptr_t)(handle));
     if (*(int32_t *)(*(int32_t *)(*(int32_t *)(handle + 0x1b4) + 0x2d4) + 0x28) != 0) {
       localVar_5c = -*(float *)(handle + 0x108);
       localVar_58 = -*(float *)(handle + 0x10c);
       localVar_54 = -*(float *)(handle + 0x110);
       resting = *(int32_t *)(*(int32_t *)(handle + 0x1b4) + 0x2d4);
-      Body_AddAeroForces(resting + 0x2c,*(uint32_t *)(resting + 0x28),0x39ab7132,intValue1,
-                         handle + 0x70,&localVar_5c);
+      Body_AddAeroForces((AeroPart *)(uintptr_t)(resting + 0x2c), (int)(*(uint32_t *)(resting + 0x28)), (float)(0x39ab7132), (Body *)(uintptr_t)(intValue1), (const float *)(uintptr_t)(handle + 0x70), (const float *)(uintptr_t)(&localVar_5c));
     }
     world = Game_GetWorld(0xc,&localVar_74);
-    PhysicsObj_Collide(handle,0x4232674f,0x3f800000,0x3f6b851f,world);
+    PhysicsObj_Collide((PhysObj *)(uintptr_t)((PhysObj *)(handle)), (float)((float)(0x4232674f)), (float)((float)(0x3f800000)), (float)((float)(0x3f6b851f)), (void *)(uintptr_t)((void *)(world)), (int)((int)0), (void *)(uintptr_t)((void *)0));
   }
   if (*(int32_t *)(handle + 0xe8) != 0) {
     localVar_74 = (float)(handle + 0x20);
@@ -231,5 +230,6 @@ label_00431ebd:
       uintPtr12 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr12 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

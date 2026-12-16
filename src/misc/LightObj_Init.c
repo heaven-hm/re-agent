@@ -3,7 +3,7 @@
  *
  * Name      : LightObj_Init
  * Module    : misc
- * Signature : uint32_t LightObj_Init(void)
+ * Signature : void LightObj_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t LightObj_Init(void)
+void LightObj_Init(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
@@ -36,5 +36,6 @@ uint32_t LightObj_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),7,SpotLightObj_GetInfo);
   Pool_Init(&globalData_00afa800,4,10,4);
   Pool_Init(&globalData_00afa820,4,10,4);
-  return 0;
+  return;
+
 }

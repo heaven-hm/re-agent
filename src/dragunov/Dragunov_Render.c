@@ -3,7 +3,7 @@
  *
  * Name      : Dragunov_Render
  * Module    : dragunov
- * Signature : uint32_t Dragunov_Render(int32_t group, uint32_t message)
+ * Signature : void Dragunov_Render(ZoomGun * g, void * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "dragunov.h"
 
-uint32_t Dragunov_Render(int32_t group, uint32_t message)
+void Dragunov_Render(ZoomGun * g, void * msg)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -38,10 +40,10 @@ uint32_t Dragunov_Render(int32_t group, uint32_t message)
     event = StatusScreen_GetEvent();
     type = Gun_GetType();
     (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (type & 0xffff)])(group,message);
-    return 0;
+    return;
   }
   floatValue1 = (float)mode;
-  intValue12 = Sprite_Width(globalData_005be360 + 0x18);
+  intValue12 = Sprite_Width((Sprite *)(uintptr_t)(globalData_005be360 + 0x18));
   floatValue2 = floatValue1 / (float)intValue12;
   floatValue3 = (float)mode2;
   floatValue4 = floatValue3 * 0.5;
@@ -57,13 +59,14 @@ uint32_t Dragunov_Render(int32_t group, uint32_t message)
                    0x43000000,0x43000000,0,0x1000000,0);
   QVertex_DrawQuad(globalData_005be360 + 0x18,floatValue7,floatValue2,floatValue5,floatValue2,floatValue7,floatValue4,floatValue5,floatValue4,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  intValue12 = Sprite_Height(globalData_005be364 + 0x18);
+  intValue12 = Sprite_Height((Sprite *)(uintptr_t)(globalData_005be364 + 0x18));
   floatValue2 = (float)(mode2 / 2 - intValue12 / 2);
   QVertex_DrawQuad(globalData_005be364 + 0x18,0,floatValue2,floatValue1,floatValue2,0,(float)intValue12 + floatValue2,floatValue1,
                    (float)intValue12 + floatValue2,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
-  mode2 = Sprite_Width(globalData_005be35c + 0x18);
+  mode2 = Sprite_Width((Sprite *)(uintptr_t)(globalData_005be35c + 0x18));
   floatValue1 = (float)(mode / 2 - mode2 / 2);
   QVertex_DrawQuad(globalData_005be35c + 0x18,floatValue1,0,(float)mode2 + floatValue1,0,floatValue1,floatValue3,
                    (float)mode2 + floatValue1,floatValue3,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
-  return 0;
+  return;
+
 }

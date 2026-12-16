@@ -3,7 +3,7 @@
  *
  * Name      : HitZone_ClearHit
  * Module    : hitzone
- * Signature : uint32_t HitZone_ClearHit(uint32_t task, int32_t * arg)
+ * Signature : void HitZone_ClearHit(void * arg1, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "hitzone.h"
 
-uint32_t HitZone_ClearHit(uint32_t task, int32_t * arg)
+void HitZone_ClearHit(void * arg1, void ** arg2)
 {
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg + 0x20)))) + 0x58)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg + 0x20)))) + 0x50)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg + 0x20)))) + 0x4c)))) = 0;
-  return 0;
+  return;
+
 }

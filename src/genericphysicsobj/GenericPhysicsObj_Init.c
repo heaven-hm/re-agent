@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Init
  * Module    : genericphysicsobj
- * Signature : uint32_t GenericPhysicsObj_Init(int32_t object)
+ * Signature : void GenericPhysicsObj_Init(PhysObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "genericphysicsobj.h"
 
-uint32_t GenericPhysicsObj_Init(int32_t object)
+void GenericPhysicsObj_Init(PhysObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   uint32_t world;
   long double radius;
@@ -56,6 +57,7 @@ uint32_t GenericPhysicsObj_Init(int32_t object)
   world = Game_GetWorld(object,&localVar_18,(float)(radius * (long double)floatValue1));
   DynCube_Add(world);
   *(uint8_t *)(object + 0x154) = 0;
-  PhysicsObj_Init(object);
-  return 0;
+  PhysicsObj_Init((PhysObj *)(uintptr_t)(object));
+  return;
+
 }

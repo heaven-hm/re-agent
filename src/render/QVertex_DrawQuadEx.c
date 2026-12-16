@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_DrawQuadEx
  * Module    : render
- * Signature : uint32_t QVertex_DrawQuadEx(uint32_t * text, uint32_t coordX0, uint32_t coordY0, uint32_t coordX1, uint32_t coordY1, uint32_t coordX2, uint32_t coordY2, uint32_t coordX3, uint32_t coordY3, double result, double group, double valueB, uint32_t coordZ, uint32_t valueA, int32_t frame, uint32_t flags, uint32_t unk20)
+ * Signature : void QVertex_DrawQuadEx(Sprite * s, float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3, float r, float g, float b, float z, float a, int arg15, unsigned int arg16, int arg17)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,25 @@
  */
 #include "render.h"
 
-uint32_t QVertex_DrawQuadEx(uint32_t * text, uint32_t coordX0, uint32_t coordY0, uint32_t coordX1, uint32_t coordY1, uint32_t coordX2, uint32_t coordY2, uint32_t coordX3, uint32_t coordY3, double result, double group, double valueB, uint32_t coordZ, uint32_t valueA, int32_t frame, uint32_t flags, uint32_t unk20)
+void QVertex_DrawQuadEx(Sprite * s, float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3, float r, float g, float b, float z, float a, int arg15, unsigned int arg16, int arg17)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
+  uint32_t coordX0 = (uint32_t)(x0);
+  uint32_t coordY0 = (uint32_t)(y0);
+  uint32_t coordX1 = (uint32_t)(x1);
+  uint32_t coordY1 = (uint32_t)(y1);
+  uint32_t coordX2 = (uint32_t)(x2);
+  uint32_t coordY2 = (uint32_t)(y2);
+  uint32_t coordX3 = (uint32_t)(x3);
+  uint32_t coordY3 = (uint32_t)(y3);
+  double result = (double)(r);
+  double group = (double)(g);
+  double valueB = (double)(b);
+  uint32_t coordZ = (uint32_t)(z);
+  uint32_t valueA = (uint32_t)(a);
+  int32_t frame = (int32_t)(arg15);
+  uint32_t flags = (uint32_t)(arg16);
+  uint32_t unk20 = (uint32_t)(arg17);
   uint32_t * uintPtr1;
   uint32_t localVar_a4;
   uint32_t localVar_a0;
@@ -105,5 +122,6 @@ uint32_t QVertex_DrawQuadEx(uint32_t * text, uint32_t coordX0, uint32_t coordY0,
   localVar_8 = localVar_74;
   localVar_4 = localVar_70;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_a4);
-  return 0;
+  return;
+
 }

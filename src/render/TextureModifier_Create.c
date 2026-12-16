@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Create
  * Module    : render
- * Signature : uint32_t TextureModifier_Create(int32_t timer)
+ * Signature : void TextureModifier_Create(TextureModifier * tm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t TextureModifier_Create(int32_t timer)
+void TextureModifier_Create(TextureModifier * tm)
 {
+  int32_t timer = (int32_t)igi_guest_addr((const void *)(tm));
   *(uint32_t *)(timer + 0x68) = globalData_00a44344;
   *(uint32_t *)(timer + 0xbc) = 0xffffffff;
   *(uint32_t *)(timer + 0xc0) = 0xffffffff;
@@ -50,6 +51,7 @@ uint32_t TextureModifier_Create(int32_t timer)
   *(uint8_t *)(timer + 0xd3) = 1;
   *(uint32_t *)(timer + 0xe8) = 0;
   *(uint8_t *)(timer + 0xd5) = 1;
-  Random_Seed(&globalData_00a7acf8,0x19111911);
-  return 0;
+  Random_Seed((Random *)(uintptr_t)(&globalData_00a7acf8), (unsigned int)(0x19111911));
+  return;
+
 }

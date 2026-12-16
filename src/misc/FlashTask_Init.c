@@ -3,7 +3,7 @@
  *
  * Name      : FlashTask_Init
  * Module    : misc
- * Signature : uint32_t FlashTask_Init(void)
+ * Signature : void FlashTask_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t FlashTask_Init(void)
+void FlashTask_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -26,5 +26,6 @@ uint32_t FlashTask_Init(void)
   TaskType_SetHandler2(rootType,2,FlashTask_Delete);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f7a0) & 0xFFFFULL))),1,FlashTask_LoadParameters);
   globalData_00a845ec = 1;
-  return 0;
+  return;
+
 }

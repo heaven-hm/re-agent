@@ -3,7 +3,7 @@
  *
  * Name      : Script_HasArg
  * Module    : script
- * Signature : bool Script_HasArg(int32_t * args, int32_t index)
+ * Signature : int Script_HasArg(ScriptArgs * arg1, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,10 @@
  */
 #include "script.h"
 
-bool Script_HasArg(int32_t * args, int32_t index)
+int Script_HasArg(ScriptArgs * arg1, int i)
 {
-  return index < *args;
+  int32_t * args = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t index = (int32_t)(i);
+  return (int)(index < *args);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_TraceVertices
  * Module    : render
- * Signature : uint32_t Dirlight_TraceVertices(int32_t delta, int32_t * arg)
+ * Signature : void Dirlight_TraceVertices(Dirlight * dl, TraceArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t Dirlight_TraceVertices(int32_t delta, int32_t * arg)
+void Dirlight_TraceVertices(Dirlight * dl, TraceArg * arg2)
 {
+  int32_t delta = (int32_t)igi_guest_addr((const void *)(dl));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   float * floatPtr1;
   int32_t intValue2;
   float * floatPtr3;
@@ -158,7 +160,7 @@ uint32_t Dirlight_TraceVertices(int32_t delta, int32_t * arg)
     stackDouble_74 = (double)(stackFloat_60 + (float)*(double *)(*(int32_t *)(index + 0x28) + 8));
     stackDouble_6c = (double)(stackFloat_5c + (float)*(double *)(*(int32_t *)(index + 0x28) + 0x10));
     stackFloat_ec = *(float *)(index + 8);
-    Matrix_SetDirection(&stackFloat_28,&stackFloat_15c);
+    Matrix_SetDirection((Matrix *)(uintptr_t)(&stackFloat_28), (const Vec3f *)(uintptr_t)(&stackFloat_15c));
     floatValue17 = stackFloat_ec /
              SQRT(stackFloat_154 * stackFloat_154 + stackFloat_158 * stackFloat_158 + stackFloat_15c * stackFloat_15c);
     doublePtr16 = &stackDouble_7c;
@@ -419,8 +421,8 @@ label_00525e5d:
     stackInt_d0 = stackInt_d0 + 1;
     *(int32_t *)arg[1] = *(int32_t *)arg[1] + 1;
     if (0 < stackInt_d0) {
-      Mem_Free(alloc3);
-      Mem_Free(alloc2);
+      Mem_Free((void *)(uintptr_t)(alloc3));
+      Mem_Free((void *)(uintptr_t)(alloc2));
       index = **(int32_t **)(stackInt_114 + 0x88);
       intValue13 = index + -1;
       if (-1 < intValue13) {
@@ -435,9 +437,10 @@ label_00525e5d:
           *(uint32_t *)(*ptrVal10 + 0xa4) = alloc;
         } while (index != 0);
       }
-      Mem_Free(alloc4);
-      return 0;
+      Mem_Free((void *)(uintptr_t)(alloc4));
+      return;
     }
     index = stackInt_114;
   } while( true );
+
 }

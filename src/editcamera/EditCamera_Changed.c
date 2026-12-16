@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_Changed
  * Module    : editcamera
- * Signature : uint32_t EditCamera_Changed(int32_t errorCode, char * arg)
+ * Signature : void EditCamera_Changed(EditCamera * ec, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "editcamera.h"
 
-uint32_t EditCamera_Changed(int32_t errorCode, char * arg)
+void EditCamera_Changed(EditCamera * ec, char * arg2)
 {
+  int32_t errorCode = (int32_t)igi_guest_addr((const void *)(ec));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   int32_t byId;
@@ -29,7 +31,7 @@ uint32_t EditCamera_Changed(int32_t errorCode, char * arg)
   uint32_t stackBytes_34 [11];
   uint32_t stackUint_8;
 
-  uintValue2 = Script_EvalExpr(errorCode + 0xa9);
+  uintValue2 = Script_EvalExpr((const char *)(uintptr_t)(errorCode + 0xa9));
   *(uint32_t *)(errorCode + 0xcc) = uintValue2;
   if (0.001 <= *(float *)(errorCode + 0x88)) {
     if (*(float *)(errorCode + 0x88) <= 3.0) {
@@ -43,8 +45,8 @@ uint32_t EditCamera_Changed(int32_t errorCode, char * arg)
     uintValue2 = 0x3a83126f;
   }
   *(uint32_t *)(errorCode + 0x88) = uintValue2;
-  byId = Task_FindById(*(uint32_t *)(errorCode + 0x90));
-  byId2 = Task_FindById(*(uint32_t *)(errorCode + 0x8c));
+  byId = Task_FindById((int)(*(uint32_t *)(errorCode + 0x90)));
+  byId2 = Task_FindById((int)(*(uint32_t *)(errorCode + 0x8c)));
   if (byId == errorCode) {
     *(uint32_t *)(errorCode + 0x90) = 0xffffffff;
   }
@@ -111,5 +113,6 @@ uint32_t EditCamera_Changed(int32_t errorCode, char * arg)
       uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

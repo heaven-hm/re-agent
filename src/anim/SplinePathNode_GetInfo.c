@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_GetInfo
  * Module    : anim
- * Signature : uint32_t SplinePathNode_GetInfo(int32_t num, uint32_t * info)
+ * Signature : void SplinePathNode_GetInfo(SplinePathNode * n, ObjInfo * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathNode_GetInfo(int32_t num, uint32_t * info)
+void SplinePathNode_GetInfo(SplinePathNode * n, ObjInfo * arg2)
 {
+  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   char * charPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -48,5 +50,6 @@ uint32_t SplinePathNode_GetInfo(int32_t num, uint32_t * info)
     *(uint16_t *)(charPtr1 + 0xc) = igi_subpiece16((const void *)&(string_SplinePathNode_0054ed68), 12);
     charPtr1[0xe] = string_SplinePathNode_0054ed68[0xe];
   }
-  return 0;
+  return;
+
 }

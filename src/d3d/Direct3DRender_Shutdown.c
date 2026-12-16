@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_Shutdown
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_Shutdown(void)
+ * Signature : void Direct3DRender_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_Shutdown(void)
+void Direct3DRender_Shutdown(void)
 {
-  PtrList_Clear(globalData_00bcad7c,globalData_007205b8);
-  PtrList_Clear(globalData_00bcadac,globalData_00723508);
-  PtrList_Clear(globalData_00bcadac,globalData_007205bc);
-  PtrList_Clear(globalData_00bcade8,globalData_00723504);
-  PtrList_Clear(globalData_00bcadac,globalData_007addd4);
-  PtrList_Clear(globalData_00bcade8,globalData_007205b0);
-  PtrList_Clear(globalData_00bcad7c,globalData_007ac09c);
-  PtrList_Clear(globalData_00bcadac,globalData_007234b8);
-  return 0;
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcad7c), (int)(globalData_007205b8));
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadac), (int)(globalData_00723508));
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadac), (int)(globalData_007205bc));
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcade8), (int)(globalData_00723504));
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadac), (int)(globalData_007addd4));
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcade8), (int)(globalData_007205b0));
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcad7c), (int)(globalData_007ac09c));
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadac), (int)(globalData_007234b8));
+  return;
+
 }

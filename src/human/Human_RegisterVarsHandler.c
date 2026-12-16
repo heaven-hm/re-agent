@@ -3,7 +3,7 @@
  *
  * Name      : Human_RegisterVarsHandler
  * Module    : human
- * Signature : uint32_t Human_RegisterVarsHandler(int32_t human)
+ * Signature : void Human_RegisterVarsHandler(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "human.h"
 
-uint32_t Human_RegisterVarsHandler(int32_t human)
+void Human_RegisterVarsHandler(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(human + 0xcf4) == '\0') {
     *(uint8_t *)(human + 0xcf4) = 1;
-    Task_GetName(stackBytes_c0,human);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(human));
     Game_DataSymbolLoad(stackBytes_80,string_s_isDead_0053f438,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,human + 0xcf5);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(human + 0xcf5));
     Game_DataSymbolLoad(stackBytes_80,string_s_eTeam_0053f42c,stackBytes_c0);
-    Script_RegisterInt2(stackBytes_80,human + 0xfc);
+    Script_RegisterInt2((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(human + 0xfc));
   }
-  return 0;
+  return;
+
 }

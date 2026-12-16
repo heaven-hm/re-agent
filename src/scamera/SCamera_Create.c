@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_Create
  * Module    : scamera
- * Signature : uint32_t SCamera_Create(int32_t count)
+ * Signature : void SCamera_Create(SCamera * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_Create(int32_t count)
+void SCamera_Create(SCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   float floatValue1;
   uint8_t uintValue2;
   uint32_t position;
@@ -34,7 +35,7 @@ uint32_t SCamera_Create(int32_t count)
   localVar_14 = 0;
   localVar_10 = 0;
   localVar_c = 0;
-  AIDetection_Add(count);
+  AIDetection_Add((void *)(uintptr_t)(count));
   RigidDynCubeObj_Init(globalData_00a44344,count,0);
   if (*(float *)(count + 0x9c) <= *(float *)(count + 0xa0)) {
     floatValue1 = *(float *)(count + 0xa0);
@@ -93,6 +94,7 @@ uint32_t SCamera_Create(int32_t count)
   *(uint32_t *)(count + 0x16c) = 0;
   *(uint8_t *)(count + 0x170) = 0;
   *(uint8_t *)(count + 0x171) = 0;
-  VarString_Init(count + 0x174);
-  return 0;
+  VarString_Init((VarString *)(uintptr_t)(count + 0x174));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Haze_GetFog
  * Module    : fx
- * Signature : uint32_t Haze_GetFog(float * color, float * density, double * from, double * targetOffset, int32_t * layers, int32_t count)
+ * Signature : void Haze_GetFog(float * arg1, float * arg2, const Vec3d * arg3, const Vec3d * to, HazeLayer ** arg5, int arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t Haze_GetFog(float * color, float * density, double * from, double * targetOffset, int32_t * layers, int32_t count)
+void Haze_GetFog(float * arg1, float * arg2, const Vec3d * arg3, const Vec3d * to, HazeLayer ** arg5, int arg6)
 {
+  float * color = (float *)igi_ptr((uintptr_t)(arg1));
+  float * density = (float *)igi_ptr((uintptr_t)(arg2));
+  double * from = (double *)igi_ptr((uintptr_t)(arg3));
+  double * targetOffset = (double *)igi_ptr((uintptr_t)(to));
+  int32_t * layers = (int32_t *)igi_ptr((uintptr_t)(arg5));
+  int32_t count = (int32_t)(arg6);
   float floatValue1;
   double doubleValue2;
   int32_t intValue3;
@@ -106,7 +112,7 @@ uint32_t Haze_GetFog(float * color, float * density, double * from, double * tar
                   (*(double *)(intValue3 + 0x78) <= targetOffset[2])) ||
                  ((*(double *)(intValue3 + 0x70) < from[2] &&
                   (from[2] < *(double *)(intValue3 + 0x78))))) {
-                Error_Show(string_Fog_layer_logic_error_0054867c);
+                Error_Show((const char *)(uintptr_t)(string_Fog_layer_logic_error_0054867c));
                 do {
                     // WARNING: Do nothing block with infinite loop
                 } while( true );
@@ -190,5 +196,6 @@ label_004da70d:
       localVar_28 = localVar_28 + 1;
     } while (localVar_24 < count);
   }
-  return 0;
+  return;
+
 }

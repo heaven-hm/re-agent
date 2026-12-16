@@ -3,7 +3,7 @@
  *
  * Name      : Iff_Free
  * Module    : iff
- * Signature : uint32_t Iff_Free(uint32_t * num)
+ * Signature : void Iff_Free(IffNode * n)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "iff.h"
 
-uint32_t Iff_Free(uint32_t * num)
+void Iff_Free(IffNode * n)
 {
+  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(n));
   uint32_t * uintPtr1;
 
   while (num != (uint32_t *)0x0) {
@@ -24,12 +25,13 @@ uint32_t Iff_Free(uint32_t * num)
       ((uint32_t (*)())Iff_Free)(num[2]);
     }
     if (num[3] != 0) {
-      Mem_Free(num[7]);
+      Mem_Free((void *)(uintptr_t)(num[7]));
       num[7] = 0;
     }
     uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*num)));
-    Mem_Free(num);
+    Mem_Free((void *)(uintptr_t)(num));
     num = uintPtr1;
   }
-  return 0;
+  return;
+
 }

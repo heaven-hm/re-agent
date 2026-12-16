@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_Slot11
  * Module    : anim
- * Signature : uint32_t SplineObjWaypoint_Slot11(int32_t weight, uint32_t arg)
+ * Signature : void SplineObjWaypoint_Slot11(SplineObjWaypoint * w, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjWaypoint_Slot11(int32_t weight, uint32_t arg)
+void SplineObjWaypoint_Slot11(SplineObjWaypoint * w, void * arg2)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
 
   if (*(char *)(*(int32_t *)(weight + 0x14) + 0x4d) != '\0') {
     type = RigidDynCubeObj_GetType();
     (**(CodePointer **)(&globalData_00a9ace0 + (type & 0xffff) * 4))(weight,arg);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Init
  * Module    : fx
- * Signature : uint32_t Rain_Init(void)
+ * Signature : void Rain_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "fx.h"
 
-uint32_t Rain_Init(void)
+void Rain_Init(void)
 {
   uint16_t extraOutVar;
   uint32_t uintValue1;
 
-  Random_Init(&globalData_00c311d0);
+  Random_Init((Random *)(uintptr_t)(&globalData_00c311d0));
   uintValue1 = TaskType_New(&globalData_00543c5c,0x56d0,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0);
   globalData_00c311c0 = (uint16_t)uintValue1;
   TaskType_SetHandler(uintValue1,4,Rain_Render);
   Direct3D_AddRestoreCallback(Rain_Restore);
-  return 0;
+  return;
+
 }

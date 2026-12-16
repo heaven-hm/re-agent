@@ -3,7 +3,7 @@
  *
  * Name      : Plane_SaveState
  * Module    : vehicle
- * Signature : uint32_t Plane_SaveState(int32_t param, int32_t * message)
+ * Signature : void Plane_SaveState(Plane * p, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,19 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_SaveState(int32_t param, int32_t * message)
+void Plane_SaveState(Plane * p, void ** msg)
 {
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
 
   intValue1 = *message;
-  Vehicle_SaveState(param,message);
+  Vehicle_SaveState((Vehicle *)(uintptr_t)(param), (void **)(uintptr_t)(message));
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x70)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82c))));
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x71)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82d))));
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x72)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x744))));
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x73)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82e))));
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x74)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82f))));
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : WeaponSlots_Set
  * Module    : weapon
- * Signature : uint32_t WeaponSlots_Set(int32_t slots, uint8_t * index, int32_t weight)
+ * Signature : void WeaponSlots_Set(Task ** arg1, int i, Task * w)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponSlots_Set(int32_t slots, uint8_t * index, int32_t weight)
+void WeaponSlots_Set(Task ** arg1, int i, Task * w)
 {
+  int32_t slots = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint8_t * index = (uint8_t *)igi_ptr((uintptr_t)(i));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   uint8_t * uintPtr1;
   int32_t get;
   int32_t deselectEvent;
 
   uintPtr1 = index;
-  get = WeaponSlots_Get(slots,index);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(slots), (int)(index));
   if (get != 0) {
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)])
               (get,&index);
@@ -41,5 +44,6 @@ uint32_t WeaponSlots_Set(int32_t slots, uint8_t * index, int32_t weight)
     (*(CodePointer *)(&globalData_00a96ae0)[deselectEvent * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)])(get);
   }
   *(int32_t *)igi_ptr((uintptr_t)(slots + (intptr_t)uintPtr1 * 4)) = get;
-  return 0;
+  return;
+
 }

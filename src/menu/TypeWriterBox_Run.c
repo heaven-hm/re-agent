@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Run
  * Module    : menu
- * Signature : uint32_t TypeWriterBox_Run(int32_t typewriter)
+ * Signature : void TypeWriterBox_Run(TypeWriterBox * tw)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t TypeWriterBox_Run(int32_t typewriter)
+void TypeWriterBox_Run(TypeWriterBox * tw)
 {
+  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(tw));
   char charValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -65,10 +66,11 @@ uint32_t TypeWriterBox_Run(int32_t typewriter)
   *(int32_t *)(typewriter + 0x70) = *(int32_t *)(typewriter + 0x70) + 1;
   type = MenuWindow_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(typewriter);
-  MenuManager_MarkBusy(*(uint32_t *)(typewriter + 0x44));
+  MenuManager_MarkBusy((MenuManager *)(uintptr_t)(*(uint32_t *)(typewriter + 0x44)));
   if ((((globalData_00c28c7f & 0x80) != 0) && ((globalData_00c28c8c & 0x80) != 0)) && ((globalData_00c28c7a & 0x80) != 0)
      ) {
     Debug_Log(1);
   }
-  return 0;
+  return;
+
 }

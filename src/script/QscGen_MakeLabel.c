@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_MakeLabel
  * Module    : script
- * Signature : uint32_t QscGen_MakeLabel(uint32_t buffer, uint32_t prefix, uint32_t param)
+ * Signature : void QscGen_MakeLabel(char * buf, const char * arg2, const void * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "script.h"
 
-uint32_t QscGen_MakeLabel(uint32_t buffer, uint32_t prefix, uint32_t param)
+void QscGen_MakeLabel(char * buf, const char * arg2, const void * p)
 {
+  uint32_t buffer = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((buf)))));
+  uint32_t prefix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   Game_DataSymbolLoad(buffer,&globalData_005479f4,prefix,param);
-  return 0;
+  return;
+
 }

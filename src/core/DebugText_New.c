@@ -30,8 +30,8 @@ uint32_t DebugText_New(uint32_t parent, int32_t ownScene)
     localVar_14 = 0;
     localVar_10 = 0;
     localVar_c = 0;
-    Scene_Init(&globalData_00a5eb80,1);
-    Scene_SetRect(&globalData_00a5eb80,&localVar_18);
+    Scene_Init((Scene *)(uintptr_t)(&globalData_00a5eb80), (int)(1));
+    Scene_SetRect((Scene *)(uintptr_t)(&globalData_00a5eb80), (const float *)(uintptr_t)(&localVar_18));
   }
   return globalData_00a5ea70;
 }

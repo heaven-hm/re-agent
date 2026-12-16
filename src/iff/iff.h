@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-uint32_t * Iff_FindChunk();
-uint32_t * Iff_FindForm();
-int32_t * Iff_FindNextChunk();
-uint32_t * Iff_FindNextForm();
-uint32_t Iff_Free();
-uint32_t Iff_GetData();
-uint32_t Iff_Parse();
-uint32_t * Iff_ParseList();
+IffNode * Iff_FindChunk(IffNode * arg1, int id);
+IffNode * Iff_FindForm(IffNode * n, int arg2);
+IffNode * Iff_FindNextChunk(IffNode * n, int id);
+IffNode * Iff_FindNextForm(IffNode * n, int arg2);
+void Iff_Free(IffNode * n);
+void * Iff_GetData(IffNode * n);
+IffNode * Iff_Parse(unsigned char * arg1);
+IffNode * Iff_ParseList(unsigned char * arg1, int arg2, IffNode * arg3);
 uint32_t Iff_ReadLong();
 
 #ifdef __cplusplus

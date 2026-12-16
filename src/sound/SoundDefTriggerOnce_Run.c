@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Run
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Run(int32_t text)
+ * Signature : void SoundDefTriggerOnce_Run(SoundDefTriggerOnce * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,23 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Run(int32_t text)
+void SoundDefTriggerOnce_Run(SoundDefTriggerOnce * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   int32_t * ptrVal1;
   int32_t rate;
   uint32_t uintValue3;
   uint32_t * uintPtr4;
 
   if (*(char *)(text + 0x124) != '\0') {
-    Task_Delete(text);
-    return 0;
+    Task_Delete((Task *)(uintptr_t)(text));
+    return;
   }
   if (*(char *)(text + 0x123) == '\0') {
-    SoundDefTriggerOnce_Update(text);
+    SoundDefTriggerOnce_Update((SoundDefTriggerOnce *)(uintptr_t)(text));
   }
   else {
-    SoundDefTriggerOnce_Update(text);
+    SoundDefTriggerOnce_Update((SoundDefTriggerOnce *)(uintptr_t)(text));
     rate = Sound_GetRate();
     *(float *)(text + 0x128) = 1.0 / (float)rate + *(float *)(text + 0x128);
   }
@@ -53,5 +54,6 @@ uint32_t SoundDefTriggerOnce_Run(int32_t text)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr4 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

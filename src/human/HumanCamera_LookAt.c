@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_LookAt
  * Module    : human
- * Signature : uint32_t HumanCamera_LookAt(float * out, double * from, double * targetOffset)
+ * Signature : void HumanCamera_LookAt(Matrix * arg1, const Vec3d * arg2, const Vec3d * to)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_LookAt(float * out, double * from, double * targetOffset)
+void HumanCamera_LookAt(Matrix * arg1, const Vec3d * arg2, const Vec3d * to)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  double * from = (double *)igi_ptr((uintptr_t)(arg2));
+  double * targetOffset = (double *)igi_ptr((uintptr_t)(to));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -38,7 +41,7 @@ uint32_t HumanCamera_LookAt(float * out, double * from, double * targetOffset)
     localVar_1c = 1.0;
   }
   else {
-    Vec3d_Normalize(&localVar_24);
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_24));
     floatValue4 = (float)localVar_14;
   }
   floatValue2 = (float)localVar_24;
@@ -73,5 +76,6 @@ uint32_t HumanCamera_LookAt(float * out, double * from, double * targetOffset)
   out[2] = (float)localVar_24;
   out[5] = igi_subpiece32((const void *)&(localVar_24), 4);
   out[8] = floatValue5;
-  return 0;
+  return;
+
 }

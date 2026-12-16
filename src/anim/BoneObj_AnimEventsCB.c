@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimEventsCB
  * Module    : anim
- * Signature : uint32_t BoneObj_AnimEventsCB(int32_t eventId, uint32_t num, int32_t * bone, double inst)
+ * Signature : int BoneObj_AnimEventsCB(BoneEvent * ev, int n, Bone * arg3, AnimInst * arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_AnimEventsCB(int32_t eventId, uint32_t num, int32_t * bone, double inst)
+int BoneObj_AnimEventsCB(BoneEvent * ev, int n, Bone * arg3, AnimInst * arg4)
 {
+  int32_t eventId = (int32_t)igi_guest_addr((const void *)(ev));
+  uint32_t num = (uint32_t)(n);
+  int32_t * bone = (int32_t *)igi_ptr((uintptr_t)(arg3));
+  double inst = (double)igi_guest_addr((const void *)(arg4));
   float * floatPtr1;
   float floatValue2;
   int32_t * ptrVal3;
@@ -44,10 +48,10 @@ uint32_t BoneObj_AnimEventsCB(int32_t eventId, uint32_t num, int32_t * bone, dou
   else {
     byteValue7 = true;
     if (((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)) & 0x8000) != 0) && (floatValue2 != floatValue6)) {
-      num = BoneObj_AnimCollectEvents(eventId,num,bone,inst,floatValue2,floatValue2);
+      num = BoneObj_AnimCollectEvents((BoneEvent *)(uintptr_t)(eventId), (int)(num), (Bone *)(uintptr_t)(bone), (AnimInst *)(uintptr_t)(inst), (float)(floatValue2), (float)(floatValue2));
     }
     num = BoneObj_AnimCollectEvents
-                        (eventId,num,bone,inst,floatValue2,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c)))
+                        ((BoneEvent *)(uintptr_t)(eventId), (int)(num), (Bone *)(uintptr_t)(bone), (AnimInst *)(uintptr_t)(inst), (float)(floatValue2), (float)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c))))
     ;
   }
   if (((**(float **)(uintptr_t)(int64_t)(((int32_t)inst + 0xc)) <= *(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c))) &&
@@ -61,7 +65,7 @@ uint32_t BoneObj_AnimEventsCB(int32_t eventId, uint32_t num, int32_t * bone, dou
       if ((uintValue9 & 2) != 0) {
         *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c)) = 0;
         *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)) & 0xffff7fff;
-        return num;
+        return (int)(num);
       }
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c)) = **(uint32_t **)(uintptr_t)(int64_t)(((int32_t)inst + 0xc));
     }
@@ -78,24 +82,24 @@ uint32_t BoneObj_AnimEventsCB(int32_t eventId, uint32_t num, int32_t * bone, dou
       }
       if (byteValue7) {
         num = BoneObj_AnimCollectEvents
-                            (eventId,num,bone,intValue8,inst,*(uint32_t *)(intValue8 + 0x2c));
+                            ((BoneEvent *)(uintptr_t)(eventId), (int)(num), (Bone *)(uintptr_t)(bone), (AnimInst *)(uintptr_t)(intValue8), (float)(inst), (float)(*(uint32_t *)(intValue8 + 0x2c)));
       }
       if ((*bone == 0) && ((*(uint32_t *)(intValue8 + 8) & 0x8000) == 0)) {
         uintValue5 = *(uint32_t *)(intValue8 + 0x2c);
         ptrVal3 = (int32_t *)(*(uint32_t **)(intValue8 + 0xc))[2];
         if ((*(uint32_t *)(intValue8 + 8) & 2) == 0) {
           *(uint32_t *)(intValue8 + 0x2c) = **(uint32_t **)(intValue8 + 0xc);
-          BoneObj_AnimPositionCB(0,0,intValue8);
+          BoneObj_AnimPositionCB((float *)(uintptr_t)(0), (float *)(uintptr_t)(0), (AnimInst *)(uintptr_t)(intValue8));
           *(float *)(intValue8 + 0x10) = *(float *)ptrVal3[1] - *(float *)(intValue8 + 0x1c);
           *(float *)(intValue8 + 0x14) = *(float *)(ptrVal3[1] + 4) - *(float *)(intValue8 + 0x20);
           floatValue2 = *(float *)(ptrVal3[1] + 8);
           *(uint32_t *)(intValue8 + 0x2c) = uintValue5;
           *(uint32_t *)(intValue8 + 8) = *(uint32_t *)(intValue8 + 8) & 0xffff7fff;
           *(float *)(intValue8 + 0x18) = floatValue2 - *(float *)(intValue8 + 0x24);
-          return num;
+          return (int)(num);
         }
         *(uint32_t *)(intValue8 + 0x2c) = 0;
-        BoneObj_AnimPositionCB(0,0,intValue8);
+        BoneObj_AnimPositionCB((float *)(uintptr_t)(0), (float *)(uintptr_t)(0), (AnimInst *)(uintptr_t)(intValue8));
         *(float *)(intValue8 + 0x10) =
              *(float *)(ptrVal3[1] + -0x28 + *ptrVal3 * 0x28) - *(float *)(intValue8 + 0x1c);
         *(float *)(intValue8 + 0x14) =
@@ -104,10 +108,11 @@ uint32_t BoneObj_AnimEventsCB(int32_t eventId, uint32_t num, int32_t * bone, dou
         *(uint32_t *)(intValue8 + 8) = *(uint32_t *)(intValue8 + 8) & 0xffff7fff;
         *(uint32_t *)(intValue8 + 0x2c) = uintValue5;
         *(float *)(intValue8 + 0x18) = floatValue2 - *(float *)(intValue8 + 0x24);
-        return num;
+        return (int)(num);
       }
     }
   }
   *(uint32_t *)(intValue8 + 8) = *(uint32_t *)(intValue8 + 8) & 0xffff7fff;
-  return num;
+  return (int)(num);
+
 }

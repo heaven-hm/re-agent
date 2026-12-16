@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_Close
  * Module    : scamera
- * Signature : uint32_t SCamera_Close(void)
+ * Signature : void SCamera_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_Close(void)
+void SCamera_Close(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
 
-  QTaskList_Free(globalData_0057c184);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057c188) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c190) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c180) & 0xFFFFULL))));
-  QTaskList_Free(globalData_0057c18c);
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057c184));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057c188) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c190) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c180) & 0xFFFFULL)))));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057c18c));
+  return;
+
 }

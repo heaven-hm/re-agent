@@ -3,7 +3,7 @@
  *
  * Name      : Display_ErrorHandler
  * Module    : display
- * Signature : uint32_t Display_ErrorHandler(uint32_t text)
+ * Signature : void Display_ErrorHandler(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "display.h"
 
-uint32_t Display_ErrorHandler(uint32_t text)
+void Display_ErrorHandler(const char * arg1)
 {
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   if (globalData_005ca02c != '\0') {
-    Display_UnsetMode(0);
+    Display_UnsetMode((DisplayMode *)(uintptr_t)(0));
   }
-  App_MessageBox(text);
-  return 0;
+  App_MessageBox((const char *)(uintptr_t)(text));
+  return;
+
 }

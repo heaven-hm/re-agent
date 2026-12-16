@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Unzoom
  * Module    : camera
- * Signature : uint32_t Binocular_Unzoom(int32_t valueB)
+ * Signature : void Binocular_Unzoom(Binocular * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_Unzoom(int32_t valueB)
+void Binocular_Unzoom(Binocular * b)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
   uint16_t type;
   int32_t deselectEvent;
 
-  Binocular_StopSound(valueB);
+  Binocular_StopSound((Binocular *)(uintptr_t)(valueB));
   *(uint32_t *)(valueB + 0x1b0) = 0;
   *(uint32_t *)(valueB + 0x1b8) = 1;
   type = Gun_GetType();
   deselectEvent = Weapon_GetDeselectEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deselectEvent * 0x180])(valueB);
-  return 0;
+  return;
+
 }

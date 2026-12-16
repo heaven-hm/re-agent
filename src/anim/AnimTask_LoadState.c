@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_LoadState
  * Module    : anim
- * Signature : uint32_t AnimTask_LoadState(int32_t task, uint32_t * message)
+ * Signature : void AnimTask_LoadState(AnimTask * t, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_LoadState(int32_t task, uint32_t * message)
+void AnimTask_LoadState(AnimTask * t, void ** msg)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t byId;
   uint32_t loadEvent;
   int32_t intValue3;
@@ -25,7 +27,7 @@ uint32_t AnimTask_LoadState(int32_t task, uint32_t * message)
   uint32_t * stackUintPtr_8;
   uint32_t stackUint_4;
 
-  byId = Task_FindById(*(uint32_t *)(task + 0x2014c));
+  byId = Task_FindById((int)(*(uint32_t *)(task + 0x2014c)));
   stackUint_4 = message[1];
   stackUintPtr_8 = (uint32_t *)*message + 0x3a;
   uintPtr4 = (uint32_t *)*message;
@@ -44,5 +46,6 @@ uint32_t AnimTask_LoadState(int32_t task, uint32_t * message)
                 (byId,&stackUintPtr_8);
     }
   }
-  return 0;
+  return;
+
 }

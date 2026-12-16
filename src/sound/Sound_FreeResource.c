@@ -3,7 +3,7 @@
  *
  * Name      : Sound_FreeResource
  * Module    : sound
- * Signature : uint32_t Sound_FreeResource(uint32_t result)
+ * Signature : void Sound_FreeResource(const char * res)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,19 @@
  */
 #include "sound.h"
 
-uint32_t Sound_FreeResource(uint32_t result)
+void Sound_FreeResource(const char * res)
 {
+  uint32_t result = (uint32_t)igi_guest_addr((const void *)(res));
   int32_t intValue1;
   uint8_t localVar_80 [128];
 
   Path_GetDir(localVar_80,0x80,result);
-  intValue1 = Resource_Exists(result);
+  intValue1 = Resource_Exists((const char *)(uintptr_t)(result));
   if (intValue1 != 0) {
     Resource_Load(result,0);
     Resource_ForEach(localVar_80,Sound_FreeResourceEntry,0);
-    Resource_Unload(result);
+    Resource_Unload((const char *)(uintptr_t)(result));
   }
-  return 0;
+  return;
+
 }

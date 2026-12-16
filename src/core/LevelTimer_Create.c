@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_Create
  * Module    : core
- * Signature : uint32_t LevelTimer_Create(int32_t timeValue)
+ * Signature : void LevelTimer_Create(LevelTimer * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "core.h"
 
-uint32_t LevelTimer_Create(int32_t timeValue)
+void LevelTimer_Create(LevelTimer * t)
 {
-  VarString_Init(timeValue + 0x6c);
-  VarString_Init(timeValue + 0xbc);
+  int32_t timeValue = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  VarString_Init((VarString *)(uintptr_t)(timeValue + 0x6c));
+  VarString_Init((VarString *)(uintptr_t)(timeValue + 0xbc));
   *((uint32_t *)igi_ptr((uintptr_t)((timeValue + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((timeValue + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((timeValue + 0x30)))) = 0;
@@ -38,5 +39,6 @@ uint32_t LevelTimer_Create(int32_t timeValue)
   *((uint8_t *)igi_ptr((uintptr_t)((timeValue + 0x68)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((timeValue + 0x60)))) = 1;
   *((uint32_t *)igi_ptr((uintptr_t)((timeValue + 100)))) = 0;
-  return 0;
+  return;
+
 }

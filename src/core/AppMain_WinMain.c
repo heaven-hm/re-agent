@@ -63,24 +63,24 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
     localVar_44c.lpszMenuName = globalPointer_string_Innerloop_00541d68;
     localVar_44c.lpszClassName = globalPointer_string_Innerloop_00541d68;
     RegisterClassA(&localVar_44c);
-    AppContext_SetCmdLine(param3);
+    AppContext_SetCmdLine((const char *)(uintptr_t)(param3));
     AppContext_SethInstance(param1);
-    AppContext_SetFileSysCfg(string_filesys_cfg_00541ec0);
-    AppContext_SetName(string_Innerloop_0053b534);
-    AppContext_SetActive(1);
-    AppContext_SetFullscreen(1);
-    AppContext_SetDebugged(0);
-    AppContext_SetCompileScripts(1);
-    AppContext_SetDebugText(0);
-    AppContext_SetLightmapsUsed(1);
-    AppContext_SetTerrainLightmapsUsed(1);
-    AppContext_SetWinInput(0);
-    AppContext_SetUnused4C(0);
-    AppContext_SetUnused50(0);
+    AppContext_SetFileSysCfg((const char *)(uintptr_t)(string_filesys_cfg_00541ec0));
+    AppContext_SetName((const char *)(uintptr_t)(string_Innerloop_0053b534));
+    AppContext_SetActive((int)(1));
+    AppContext_SetFullscreen((char)(1));
+    AppContext_SetDebugged((char)(0));
+    AppContext_SetCompileScripts((char)(1));
+    AppContext_SetDebugText((char)(0));
+    AppContext_SetLightmapsUsed((char)(1));
+    AppContext_SetTerrainLightmapsUsed((char)(1));
+    AppContext_SetWinInput((int)(0));
+    AppContext_SetUnused4C((int)(0));
+    AppContext_SetUnused50((int)(0));
     AppContext_SetPlayIntro(1);
-    AppContext_SetGerman(0);
-    AppContext_SetCountry(&globalData_00567c74);
-    AppContext_SetUnused44(0);
+    AppContext_SetGerman((int)(0));
+    AppContext_SetCountry((const char *)(uintptr_t)(&globalData_00567c74));
+    AppContext_SetUnused44((int)(0));
     uintPtr5 = &globalData_005c8d28;
     for (intValue4 = 0x30; intValue4 != 0; intValue4 = intValue4 + -1) {
       *uintPtr5 = 0;
@@ -93,7 +93,7 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
     AppMain_ParseCmdLineArgs(string_WinInput_00541eac,Main_ParseWinInputCB);
     AppMain_ParseCmdLineArgs(string_Germany_00541d60,Main_ParseGermanyCB);
     AppMain_ParseCmdLineArgs(&globalPointer_005382c8,Main_ParseUSACB);
-    DirectX_GetVersion(&localVar_464,&windowHandle2);
+    DirectX_GetVersion((DWORD *)(uintptr_t)(&localVar_464), (DWORD *)(uintptr_t)(&windowHandle2));
     lpParam = (LPVOID)0x0;
     if (localVar_464 < 0x700) {
       Game_DataSymbolLoad(localVar_400,string_This_application_requires_Direct_00541e68,7);
@@ -133,7 +133,7 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
       localVar_464 = 0xbfe00000;
       localVar_450 = 0xffffffff;
       localVar_424 = 0xfffffffffffffffe;
-      Error_Show(string_Invalid_FPU_rounding_mode_May_b_00541dd4);
+      Error_Show((const char *)(uintptr_t)(string_Invalid_FPU_rounding_mode_May_b_00541dd4));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

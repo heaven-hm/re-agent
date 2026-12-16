@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_Blit
  * Module    : d3d
- * Signature : uint32_t Direct3D_Blit(int32_t valueA)
+ * Signature : void Direct3D_Blit(BlitArgs * a)
  * Evidence  : CFG gate PASS, structural score 0.625, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_Blit(int32_t valueA)
+void Direct3D_Blit(BlitArgs * a)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   uint32_t uintValue1;
   uint32_t errorString;
   int16_t * alloc;
@@ -69,7 +70,7 @@ uint32_t Direct3D_Blit(int32_t valueA)
   if (intValue5 != 0) {
     Game_DataSymbolLoad(stackBytes_408,string_Couldn_t_read_pixel_format_005422c4);
     errorString = DDraw_GetErrorString(intValue5);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_408,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_408, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -118,7 +119,7 @@ uint32_t Direct3D_Blit(int32_t valueA)
   if (intValue5 != 0) {
     Game_DataSymbolLoad(stackBytes_418,string_Couldn_t_create_texture_surface_005422f0);
     errorString = DDraw_GetErrorString(intValue5);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_418,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_418, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -149,7 +150,8 @@ uint32_t Direct3D_Blit(int32_t valueA)
   stackUint_4a0 = 0;
   (**(CodePointer **)(stackInt_434 + 0x14))(&stackInt_434,&tStack_4b4,unaffEDI,&stackUint_4a4,0,0);
   (**(CodePointer **)(*ptrVal10 + 8))(ptrVal10);
-  Mem_Free(alloc);
+  Mem_Free((void *)(uintptr_t)(alloc));
   Mem_PopMode();
-  return 0;
+  return;
+
 }

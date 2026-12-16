@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RunAction
  * Module    : human
- * Signature : uint32_t HumanAI_RunAction(int32_t aiState)
+ * Signature : void HumanAI_RunAction(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_RunAction(int32_t aiState)
+void HumanAI_RunAction(HumanAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   bool byteValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -27,7 +28,7 @@ uint32_t HumanAI_RunAction(int32_t aiState)
   while( true ) {
     if (uintPtr3 == (uint32_t *)0x0) {
       Debug_Log(aiState,0xffffffff,string_No_items_on_actionstack_was_run_0053ddec);
-      return 0;
+      return;
     }
     if (uintPtr2[6] != 0) break;
     if ((uintPtr2[3] != 0) && (!byteValue1)) {
@@ -41,5 +42,6 @@ uint32_t HumanAI_RunAction(int32_t aiState)
             (aiState,0xffffffff,string_Action_pushed_by_s_0053ddd4,
              (&globalPointer_string_EVENT_CREATE_0053ca38)[*(int32_t *)(aiState + 0x81c + uintPtr2[2] * 4)]);
   (*(CodePointer *)uintPtr2[6])(aiState,uintPtr2);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_Shutdown
  * Module    : render
- * Signature : uint32_t Mesh3D_Shutdown(void)
+ * Signature : void Mesh3D_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,21 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_Shutdown(void)
+void Mesh3D_Shutdown(void)
 {
-  RenderMode_DeleteMethod(globalData_00b817a0);
-  RenderMode_DeleteMethod(globalData_00b8170c);
-  RenderMode_DeleteMethod(globalData_00b46d14);
-  RenderMode_DeleteMethod(globalData_00b81880);
-  RenderMode_DeleteMethod(globalData_00b46ce0);
-  RenderMode_DeleteMethod(globalData_00b818dc);
-  RenderMode_DeleteMethod(globalData_00a4ee78);
+  RenderMode_DeleteMethod((int)(globalData_00b817a0));
+  RenderMode_DeleteMethod((int)(globalData_00b8170c));
+  RenderMode_DeleteMethod((int)(globalData_00b46d14));
+  RenderMode_DeleteMethod((int)(globalData_00b81880));
+  RenderMode_DeleteMethod((int)(globalData_00b46ce0));
+  RenderMode_DeleteMethod((int)(globalData_00b818dc));
+  RenderMode_DeleteMethod((int)(globalData_00a4ee78));
   TaskEvent_Free2(globalData_0054836c);
   TaskEvent_Free(globalData_00548367);
   TaskEvent_Free(globalData_00548366);
   TaskEvent_Free(globalData_00548365);
   TaskEvent_Free(globalData_00548364);
   TaskEvent_Free(globalData_00548368);
-  return 0;
+  return;
+
 }

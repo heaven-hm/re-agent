@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_HitEnter
  * Module    : human
- * Signature : uint32_t SoldierRPG_HitEnter(int32_t stateMachine, int32_t human)
+ * Signature : void SoldierRPG_HitEnter(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_HitEnter(int32_t stateMachine, int32_t human)
+void SoldierRPG_HitEnter(SoldierSM * sm, Soldier * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t zone;
 
   *(uint8_t *)(human + 0x33d) = 0;
@@ -24,5 +26,6 @@ uint32_t SoldierRPG_HitEnter(int32_t stateMachine, int32_t human)
   zone = HumanDamage_GetZone(human + 0x254,*(uint32_t *)(uintptr_t)(int64_t)((human + 0x2e8)));
   Anim_Play(human + 0x68,0,*(uint32_t *)(zone + 4),0,0);
   *(CodePointer **)(stateMachine + 0x14) = SoldierRPG_AimLowerUpdate;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAIConfigItem_Create
  * Module    : human
- * Signature : uint32_t HumanAIConfigItem_Create(int32_t item, uint32_t * names)
+ * Signature : void HumanAIConfigItem_Create(HumanAIConfigItem * arg1, HumanAIConfigNames * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanAIConfigItem_Create(int32_t item, uint32_t * names)
+void HumanAIConfigItem_Create(HumanAIConfigItem * arg1, HumanAIConfigNames * arg2)
 {
+  int32_t item = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * names = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -109,5 +111,6 @@ uint32_t HumanAIConfigItem_Create(int32_t item, uint32_t * names)
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x298)))) = 0x3ecccccd;
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x29c)))) = 0x3f000000;
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x2a0)))) = 0x3f800000;
-  return 0;
+  return;
+
 }

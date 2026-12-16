@@ -3,7 +3,7 @@
  *
  * Name      : MenuLoader_Changed
  * Module    : menu
- * Signature : uint32_t MenuLoader_Changed(int32_t model)
+ * Signature : void MenuLoader_Changed(MenuLoader * ml)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuLoader_Changed(int32_t model)
+void MenuLoader_Changed(MenuLoader * ml)
 {
+  int32_t model = (int32_t)igi_guest_addr((const void *)(ml));
   uint32_t uintValue1;
   int32_t get;
   int32_t find;
@@ -33,11 +34,12 @@ uint32_t MenuLoader_Changed(int32_t model)
   if (*(char *)(model + 0x121) != '\0') {
     uintValue1 = *(uint32_t *)(get + 0x44);
     type = MenuManager_GetType();
-    get = Task_FindChild(uintValue1,type);
+    get = Task_FindChild((Task *)(uintptr_t)(uintValue1), (uint16_t)(type));
     if (get != 0) {
-      Level_ClearTaskIdTree(get);
-      Task_Delete(get);
+      Level_ClearTaskIdTree((Task *)(uintptr_t)(get));
+      Task_Delete((Task *)(uintptr_t)(get));
     }
   }
-  return 0;
+  return;
+
 }

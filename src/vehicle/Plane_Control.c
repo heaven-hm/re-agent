@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Control
  * Module    : vehicle
- * Signature : uint32_t Plane_Control(double param, int32_t * arg)
+ * Signature : void Plane_Control(Plane * p, PlaneControlArg * arg2)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_Control(double param, int32_t * arg)
+void Plane_Control(Plane * p, PlaneControlArg * arg2)
 {
+  double param = (double)igi_guest_addr((const void *)(p));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   float floatValue2;
   float floatValue3;
@@ -80,7 +82,7 @@ uint32_t Plane_Control(double param, int32_t * arg)
       uintPtr8 = uintPtr8 + 1;
       uintPtr10 = uintPtr10 + 1;
     }
-    PhysicsObj_SetPhysType(param,world);
+    PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(param), (PhysType *)(uintptr_t)(world));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x720)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x740));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x734)) = 0;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x738)) = 0;
@@ -89,9 +91,9 @@ uint32_t Plane_Control(double param, int32_t * arg)
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x728)) = 0;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x72c)) = 0;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x73c)) = 0;
-    Vehicle_DeleteParts(param);
-    Vehicle_NewParts(param);
-    Plane_ResetControls(param);
+    Vehicle_DeleteParts((Vehicle *)(uintptr_t)(param));
+    Vehicle_NewParts((Vehicle *)(uintptr_t)(param));
+    Plane_ResetControls((Plane *)(uintptr_t)(param));
     if (((*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x180)) == 0.0) && (*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x184)) == 0.0)) &&
        (*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x188)) == 0.0)) {
       floatValue7 = **(float **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)param + 0x1b4)) + 0x2d4)) *
@@ -110,7 +112,7 @@ uint32_t Plane_Control(double param, int32_t * arg)
       floatValue7 = *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x188));
     }
     *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x110)) = floatValue7;
-    Body_Update((int32_t)param + 0xf0);
+    Body_Update((Body *)(uintptr_t)((int32_t)param + 0xf0));
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0xe8)) != 0) {
       stackUint_c = ((uint64_t)(((uint64_t)((uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x70))) << 32) | ((uint64_t)((int32_t)param + 0x20) & 0xFFFFFFFFULL)));
       stackFloat_4 = param;
@@ -139,8 +141,9 @@ uint32_t Plane_Control(double param, int32_t * arg)
     }
   }
   if (0 < *arg) {
-    Plane_Fly(param);
-    Vehicle_RunParts(param);
+    Plane_Fly((Plane *)(uintptr_t)(param));
+    Vehicle_RunParts((Vehicle *)(uintptr_t)(param));
   }
-  return 0;
+  return;
+
 }

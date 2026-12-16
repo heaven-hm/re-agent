@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Activate
  * Module    : fx
- * Signature : uint32_t Smoke_Activate(int32_t task)
+ * Signature : void Smoke_Activate(Smoke * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "fx.h"
 
-uint32_t Smoke_Activate(int32_t task)
+void Smoke_Activate(Smoke * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(task + 0x20) == '\0') {
     *(uint8_t *)(task + 0x20) = 1;
-    Task_GetName(stackBytes_c0,task);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(task));
     Game_DataSymbolLoad(stackBytes_80,string_s_vGenerateFactor_0053c180,stackBytes_c0);
-    Script_RegisterReal(stackBytes_80,task + 0x98);
+    Script_RegisterReal((const char *)(uintptr_t)(stackBytes_80), (double *)(uintptr_t)(task + 0x98));
   }
-  return 0;
+  return;
+
 }

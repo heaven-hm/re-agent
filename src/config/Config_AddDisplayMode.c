@@ -3,7 +3,7 @@
  *
  * Name      : Config_AddDisplayMode
  * Module    : config
- * Signature : uint32_t Config_AddDisplayMode(int32_t mode)
+ * Signature : void Config_AddDisplayMode(DisplayMode * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "config.h"
 
-uint32_t Config_AddDisplayMode(int32_t mode)
+void Config_AddDisplayMode(DisplayMode * arg1)
 {
+  int32_t mode = (int32_t)igi_guest_addr((const void *)(arg1));
   uint32_t * uintPtr1;
   uint8_t byteValue2;
   uint8_t * bytePtr3;
@@ -60,5 +61,6 @@ label_004043fc:
       intValue7 = intValue7 + 0x404;
     } while (intValue5 < globalData_00567c90);
   }
-  return 0;
+  return;
+
 }

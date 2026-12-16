@@ -3,7 +3,7 @@
  *
  * Name      : Grid_LoadCharMap
  * Module    : render
- * Signature : int32_t Grid_LoadCharMap(int32_t data, uint32_t text)
+ * Signature : Grid * Grid_LoadCharMap(const char * arg1, Sprite * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-int32_t Grid_LoadCharMap(int32_t data, uint32_t text)
+Grid * Grid_LoadCharMap(const char * arg1, Sprite * s)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
   uint8_t uintValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -24,12 +26,12 @@ int32_t Grid_LoadCharMap(int32_t data, uint32_t text)
   uint8_t * uintPtr5;
   int32_t intValue6;
 
-  Sprite_SetFixed(text,1);
-  intValue2 = Grid_New(*(uint32_t *)(data + 0x10),*(uint32_t *)(data + 0x14),text);
+  Sprite_SetFixed((Sprite *)(uintptr_t)(text), (int)(1));
+  intValue2 = Grid_New((int)(*(uint32_t *)(data + 0x10)), (int)(*(uint32_t *)(data + 0x14)), (Sprite *)(uintptr_t)(text));
   intValue3 = 0;
   intValue4 = 0;
   if (*(int32_t *)(data + 0x14) < 1) {
-    return intValue2;
+    return (Grid *)igi_guest_ptr((uint32_t)(intValue2));
   }
   do {
     intValue6 = 0;
@@ -45,5 +47,6 @@ int32_t Grid_LoadCharMap(int32_t data, uint32_t text)
     }
     intValue3 = intValue3 + 1;
   } while (intValue3 < *(int32_t *)(data + 0x14));
-  return intValue2;
+  return (Grid *)igi_guest_ptr((uint32_t)(intValue2));
+
 }

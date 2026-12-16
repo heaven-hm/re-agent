@@ -27,15 +27,15 @@ uint32_t AIFunction_GetEventDistance(uint32_t * param1)
 
   current = AIEvent_GetCurrent();
   if (current == 0) {
-    Error_Show(string_No_EVENT_to_distance_0053da44);
+    Error_Show((const char *)(uintptr_t)(string_No_EVENT_to_distance_0053da44));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  floatValue3 = (long double)Vec3d_Distance(current + 0x10,globalData_005bda58 + 0x38);
+  floatValue3 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(current + 0x10), (const Vec3d *)(uintptr_t)(globalData_005bda58 + 0x38));
   stackUint_20 = (uint32_t)(int64_t)ROUND(floatValue3);
   stackBytes_18[0] = stackUint_20;
-  floatValue3 = (long double)Vec3d_Distance(current + 0x10,globalData_005bda58 + 0x38);
+  floatValue3 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(current + 0x10), (const Vec3d *)(uintptr_t)(globalData_005bda58 + 0x38));
   stackDouble_10 = (double)floatValue3;
   stackUintPtr_8 = &globalData_00567c74;
   uintPtr2 = stackBytes_18;

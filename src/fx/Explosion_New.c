@@ -109,13 +109,13 @@ int32_t Explosion_New(uint32_t * position, uint32_t count, uint32_t delay, uint3
     charPtr12 = charPtr12 + 1;
   }
   dynamic = Game_GetRandom();
-  floatValue13 = (long double)Random_Float(dynamic);
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(dynamic));
   stackFloat_28 = (float)(floatValue13 * (long double)0.62831855);
   dynamic = Game_GetRandom();
-  floatValue13 = (long double)Random_Float(dynamic);
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(dynamic));
   stackFloat_24 = (float)(floatValue13 * (long double)0.62831855);
   dynamic = Game_GetRandom();
-  floatValue13 = (long double)Random_Float(dynamic);
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(dynamic));
   stackFloat_20 = (float)(floatValue13 * (long double)0.62831855);
   dynamic = SimpointObjContainer_New
                     (0x2d,sprite,0,0x3f7ae148,0x3f19999a,0x4232674f,
@@ -132,7 +132,7 @@ int32_t Explosion_New(uint32_t * position, uint32_t count, uint32_t delay, uint3
   localVar_10 = noiseRadius;
   stackUint_4 = 0;
   stackInt_8 = intValue5;
-  HumanAI_Broadcast(&localVar_1c);
+  HumanAI_Broadcast((AIMessage *)(uintptr_t)(&localVar_1c));
   *(uint32_t *)(intValue5 + 0x84) = unk84;
   return intValue5;
 }

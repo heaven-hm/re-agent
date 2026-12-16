@@ -3,7 +3,7 @@
  *
  * Name      : ParamBool8_Format
  * Module    : script
- * Signature : uint32_t ParamBool8_Format(char * field, int32_t task)
+ * Signature : void ParamBool8_Format(char * arg1, ParamText * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamBool8_Format(char * field, int32_t task)
+void ParamBool8_Format(char * arg1, ParamText * t)
 {
+  char * field = (char *)igi_ptr((uintptr_t)(arg1));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char * charPtr1;
   char charValue2;
   char * charPtr3;
@@ -29,5 +31,6 @@ uint32_t ParamBool8_Format(char * field, int32_t task)
     charValue2 = *charPtr1;
   }
   Game_DataSymbolLoad(charPtr3,&globalData_0053fde4,(int32_t)*field);
-  return 0;
+  return;
+
 }

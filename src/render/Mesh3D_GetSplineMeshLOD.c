@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetSplineMeshLOD
  * Module    : render
- * Signature : int32_t Mesh3D_GetSplineMeshLOD(int32_t object)
+ * Signature : int Mesh3D_GetSplineMeshLOD(SplineMeshObj * o)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-int32_t Mesh3D_GetSplineMeshLOD(int32_t object)
+int Mesh3D_GetSplineMeshLOD(SplineMeshObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t intValue1;
   float floatValue2;
   float floatValue3;
@@ -37,7 +38,7 @@ int32_t Mesh3D_GetSplineMeshLOD(int32_t object)
 
   ptrVal7 = *(int32_t **)(object + 0x6c);
   if (ptrVal7 == (int32_t *)0x0) {
-    return 0;
+    return (int)(0);
   }
   floatPtr8 = *(float **)(object + 0x5a0);
   floatValue14 = (long double)*(double *)(object + 0x20) - (long double)_globalData_00bcab08;
@@ -63,7 +64,7 @@ int32_t Mesh3D_GetSplineMeshLOD(int32_t object)
     intValue13 = 0;
     floatValue2 = (float)((long double)globalData_00bcab20 * (floatValue14 - floatValue15));
     if ((float)ptrVal7[0xe] < floatValue2) {
-      return -1;
+      return (int)(-1);
     }
     if (((float)ptrVal7[10] == 0.0) && (intValue13 = intValue12 + -1, 1 < intValue13)) {
       intValue13 = 1;
@@ -72,14 +73,14 @@ int32_t Mesh3D_GetSplineMeshLOD(int32_t object)
     if ((float)ptrVal7[intValue13 + 10] < floatValue2) {
       do {
         if (intValue12 + -1 <= intValue13) {
-          return intValue13;
+          return (int)(intValue13);
         }
         floatPtr8 = (float *)(ptrVal11 + 1);
         ptrVal11 = ptrVal11 + 1;
         intValue13 = intValue13 + 1;
       } while (*floatPtr8 < floatValue2);
     }
-    return intValue13;
+    return (int)(intValue13);
   }
   intValue13 = 0;
   floatValue2 = (float)(((long double)1.0 - (long double)_globalData_0054835c) * ((long double)_globalData_00a4ee98 - floatValue15) +
@@ -110,8 +111,9 @@ int32_t Mesh3D_GetSplineMeshLOD(int32_t object)
       } while (floatValue4 < globalData_00bcab20 * *floatPtr8);
     }
     if ((intValue13 == intValue12 + -1) && (_globalData_00a4ee94 * floatValue2 < globalData_00bcab20 * floatValue3)) {
-      return -1;
+      return (int)(-1);
     }
   }
-  return intValue13;
+  return (int)(intValue13);
+
 }

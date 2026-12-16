@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_New
  * Module    : fx
- * Signature : int32_t BandFilter_New(uint32_t parent, uint32_t depth, double result, double group, double valueB, uint32_t period, uint32_t interval, uint32_t maxLevel)
+ * Signature : BandFilter * BandFilter_New(void * arg1, float arg2, float r, float g, float b, int arg6, int arg7, float arg8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,16 @@
  */
 #include "fx.h"
 
-int32_t BandFilter_New(uint32_t parent, uint32_t depth, double result, double group, double valueB, uint32_t period, uint32_t interval, uint32_t maxLevel)
+BandFilter * BandFilter_New(void * arg1, float arg2, float r, float g, float b, int arg6, int arg7, float arg8)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t depth = (uint32_t)(arg2);
+  double result = (double)(r);
+  double group = (double)(g);
+  double valueB = (double)(b);
+  uint32_t period = (uint32_t)(arg6);
+  uint32_t interval = (uint32_t)(arg7);
+  uint32_t maxLevel = (uint32_t)(arg8);
   char mode;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -63,10 +71,11 @@ int32_t BandFilter_New(uint32_t parent, uint32_t depth, double result, double gr
     Mem_SetDefaultMode();
   }
   *(uint32_t *)(intValue2 + 0x70) = 0;
-  uintValue3 = Sprite_New(globalData_00935c04);
+  uintValue3 = Sprite_New((const char *)(uintptr_t)(globalData_00935c04));
   *(uint32_t *)(intValue2 + 0x70) = uintValue3;
   if (mode == '\0') {
     Mem_ClearMode();
   }
-  return intValue2;
+  return (BandFilter *)igi_guest_ptr((uint32_t)(intValue2));
+
 }

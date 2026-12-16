@@ -3,7 +3,7 @@
  *
  * Name      : Door_Open
  * Module    : world
- * Signature : uint32_t Door_Open(void)
+ * Signature : void Door_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t Door_Open(void)
+void Door_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -70,13 +70,13 @@ uint32_t Door_Open(void)
   TaskType_SetHandler2(globalData_0057c1c0,type);
   type = RigidDynCubeObj_GetEvent4(Door_MoveHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c1c0) & 0xFFFFULL))),type);
-  type = HumanAI_GetDoorSlot(Door_FindNearest);
+  type = HumanAI_GetDoorSlot();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_0057c1c0) & 0xFFFFULL))),type);
-  type = AIGraph_GetEvent(Door_AIGraphHandler);
+  type = AIGraph_GetEvent();
   TaskType_SetHandler(globalData_0057c1c0,type);
-  type = ComputerObject_GetEvent0(Terminal_MapHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0057c1c0) & 0xFFFFULL))),type);
-  globalData_0057c1e8 = ParamTable_New(0x10);
+  globalData_0057c1e8 = ParamTable_New((int)(0x10));
   _globalData_0057c1c8 = 0xc1200000;
   _globalData_0057c1cc = 0x41200000;
   _globalData_0057c1e0 = 0;
@@ -119,5 +119,6 @@ uint32_t Door_Open(void)
     uintPtr2 = uintPtr2 + 0x10;
     intValue3 = intValue3 + -1;
   } while (intValue3 != 0);
-  return 0;
+  return;
+
 }

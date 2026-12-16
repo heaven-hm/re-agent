@@ -34,15 +34,15 @@ uint32_t DefineGameMaterial(int32_t * out, uint32_t data, uint32_t args)
   entryOffset = globalData_0053851c * 0x268;
   (&globalData_00569474)[entryOffset] = 1;
   Script_GetArgString(args,0,entryOffset + 0x569230,0x20);
-  argReal = (long double)Script_GetArgReal(uintValue1,1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(uintValue1), (int)(1));
   *(float *)(globalData_0053851c * 0x268 + 0x569250) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(uintValue1,2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(uintValue1), (int)(2));
   *(float *)(globalData_0053851c * 0x268 + 0x569254) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(uintValue1,3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(uintValue1), (int)(3));
   *(float *)(globalData_0053851c * 0x268 + 0x569258) = (float)argReal;
-  argInt = Script_GetArgInt(uintValue1,4);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(4));
   *(uint8_t *)(globalData_0053851c * 0x268 + 0x56925c) = argInt;
-  argReal = (long double)Script_GetArgReal(uintValue1,5);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(uintValue1), (int)(5));
   entryOffset = globalData_0053851c;
   entryOffset2 = 0;
   *(float *)(globalData_0053851c * 0x268 + 0x569260) = (float)argReal;
@@ -74,7 +74,7 @@ uint32_t DefineGameMaterial(int32_t * out, uint32_t data, uint32_t args)
   } while (entryOffset < 0x40);
   intValue7 = intValue8 + 2;
   entryOffset = globalData_0053851c * 0x268;
-  argInt2 = Script_GetArgInt(uintValue1,intValue8 + 1);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(intValue8 + 1));
   *(uint16_t *)(entryOffset + 0x569464) = argInt2;
   uintValue5 = _globalData_00538518 & 0xff;
   (&globalData_00569468)[entryOffset2 * 0x9a] = 0;
@@ -92,7 +92,7 @@ uint32_t DefineGameMaterial(int32_t * out, uint32_t data, uint32_t args)
   }
   entryOffset = globalData_0053851c;
   entryOffset2 = globalData_0053851c * 0x268;
-  argInt2 = Script_GetArgInt(uintValue1,intValue7);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(intValue7));
   *(uint16_t *)(entryOffset2 + 0x56946c) = argInt2;
   uintValue5 = _globalData_00538518 & 0xff;
   (&globalData_00569470)[entryOffset * 0x9a] = 0;

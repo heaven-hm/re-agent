@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetPhase
  * Module    : anim
- * Signature : long double Anim_GetPhase(uint32_t object, uint32_t track)
+ * Signature : long double Anim_GetPhase(BoneObj * o, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "anim.h"
 
-long double Anim_GetPhase(uint32_t object, uint32_t track)
+long double Anim_GetPhase(BoneObj * o, int arg2)
 {
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
+  uint32_t track = (uint32_t)(arg2);
   long double time;
   long double length;
 
-  time = (long double)Anim_GetTime(object,track);
-  length = (long double)Anim_GetLength(object,track);
-  return (long double)(float)time / length;
+  time = (long double)Anim_GetTime((BoneObj *)(uintptr_t)(object), (int)(track));
+  length = (long double)Anim_GetLength((BoneObj *)(uintptr_t)(object), (int)(track));
+  return (long double)((long double)(float)time / length);
+
 }

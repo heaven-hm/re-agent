@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_GetParamTable
  * Module    : human
- * Signature : uint32_t SoldierRPG_GetParamTable(uint32_t human, uint32_t * out)
+ * Signature : void SoldierRPG_GetParamTable(Soldier * h, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_GetParamTable(uint32_t human, uint32_t * out)
+void SoldierRPG_GetParamTable(Soldier * h, void ** arg2)
 {
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_005bda98;
-  return 0;
+  return;
+
 }

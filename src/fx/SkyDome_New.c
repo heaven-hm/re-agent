@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_New
  * Module    : fx
- * Signature : int32_t SkyDome_New(void)
+ * Signature : SkyDome * SkyDome_New(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-int32_t SkyDome_New(void)
+SkyDome * SkyDome_New(void)
 {
   uint32_t register0x00000010;
   int32_t alloc;
@@ -48,11 +48,11 @@ int32_t SkyDome_New(void)
   stackUint_2c = 0;
   stackUint_28 = 0;
   stackUint_24 = 0x3f800000;
-  SkyDome_SetColors(alloc,&stackUint_2c,(int32_t)register0x00000010 + -0x38,(int32_t)register0x00000010 + -0x38
-                    ,&stackUintPtr_44,&stackUintPtr_44);
-  SkyDome_SetAngle(alloc,0x3ec90fdb);
-  SkyDome_InitIndices(alloc);
-  SkyDome_Fill(alloc);
+  SkyDome_SetColors((SkyDome *)(uintptr_t)(alloc), (const float *)(uintptr_t)(&stackUint_2c), (const float *)(uintptr_t)((int32_t)register0x00000010 + -0x38), (const float *)(uintptr_t)((int32_t)register0x00000010 + -0x38), (const float *)(uintptr_t)(&stackUintPtr_44), (const float *)(uintptr_t)(&stackUintPtr_44));
+  SkyDome_SetAngle((SkyDome *)(uintptr_t)(alloc), (float)(0x3ec90fdb));
+  SkyDome_InitIndices((SkyDome *)(uintptr_t)(alloc));
+  SkyDome_Fill((SkyDome *)(uintptr_t)(alloc));
   globalData_00a84568 = alloc;
-  return alloc;
+  return (SkyDome *)igi_guest_ptr((uint32_t)(alloc));
+
 }

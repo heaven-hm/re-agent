@@ -3,7 +3,7 @@
  *
  * Name      : RainEffect_Delete
  * Module    : fx
- * Signature : uint32_t RainEffect_Delete(int32_t task)
+ * Signature : void RainEffect_Delete(RainEffect * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,22 @@
  */
 #include "fx.h"
 
-uint32_t RainEffect_Delete(int32_t task)
+void RainEffect_Delete(RainEffect * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t world;
   int32_t deactivateEvent;
 
   world = Game_GetWorld();
   Rain_Free(*(uint32_t *)(task + 0x20),world);
-  deactivateEvent = Task_GetId(task);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(task));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])(task);
     }
   }
-  VarString_Free(task + 0x38);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(task + 0x38));
+  return;
+
 }

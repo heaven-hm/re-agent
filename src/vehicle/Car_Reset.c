@@ -3,7 +3,7 @@
  *
  * Name      : Car_Reset
  * Module    : vehicle
- * Signature : uint32_t Car_Reset(int32_t object)
+ * Signature : void Car_Reset(Car * o)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Reset(int32_t object)
+void Car_Reset(Car * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   uint32_t world;
   long double radius;
@@ -62,23 +63,24 @@ uint32_t Car_Reset(int32_t object)
   *(uint32_t *)(object + 0x754) = 0;
   *(uint32_t *)(object + 0x750) = 0;
   *(uint32_t *)(object + 0x758) = 0;
-  Vehicle_Init(object);
+  Vehicle_Init((Vehicle *)(uintptr_t)(object));
   *(uint32_t *)(object + 0x740) = 0;
   *(uint8_t *)(object + 0x91d) = 0;
   *(uint32_t *)(object + 0x924) = 0xffffffff;
-  world = Game_GetTaskList4(object);
-  QTaskList_Add(world);
+  world = Game_GetTaskList4();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(world)), (void *)(uintptr_t)((void *)0));
   *(uint8_t *)(object + 0x91c) = 0;
   *(uint8_t *)(object + 0x2ed5) = 0;
   *(uint32_t *)(object + 0x920) = 0xffffffff;
-  VarString_Init(object + 0x928);
-  VarString_Init(object + 0x978);
-  VarString_Init(object + 0x9c8);
+  VarString_Init((VarString *)(uintptr_t)(object + 0x928));
+  VarString_Init((VarString *)(uintptr_t)(object + 0x978));
+  VarString_Init((VarString *)(uintptr_t)(object + 0x9c8));
   *(uint32_t *)(object + 0x2ec0) = 0x43340000;
   *(uint32_t *)(object + 0x2ec4) = 0x43b40000;
   *(uint32_t *)(object + 0x2ec8) = 0x41f00000;
   *(uint8_t *)(object + 0x2ecc) = 1;
   *(uint32_t *)(object + 0x2ed0) = 0;
   *(uint8_t *)(object + 0x2ed4) = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_UpdateBody
  * Module    : human
- * Signature : uint32_t HumanView_UpdateBody(int32_t vector, double human)
+ * Signature : void HumanView_UpdateBody(HumanView * v, Human * h)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanView_UpdateBody(int32_t vector, double human)
+void HumanView_UpdateBody(HumanView * v, Human * h)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  double human = (double)igi_guest_addr((const void *)(h));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -85,34 +87,34 @@ uint32_t HumanView_UpdateBody(int32_t vector, double human)
   localVar_10c = *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x508)) + *(float *)(vector + 300);
   if (*(float *)(vector + 0x1b4) != 0.0) {
     random = Game_GetRandom();
-    floatValue17 = (long double)Random_Float(random);
+    floatValue17 = (long double)Random_Float((Random *)(uintptr_t)(random));
     localVar_fc = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_fc), 4)) << 32) | ((uint64_t)((float)((long double)*(float *)(vector + 0x1bc) *
                                         (long double)*(float *)(vector + 0x1b4) *
                                         ((floatValue17 - (long double)0.5) + (floatValue17 - (long double)0.5)) +
                                        (long double)(float)localVar_fc)) & 0xFFFFFFFFULL)));
     random = Game_GetRandom();
-    floatValue17 = (long double)Random_Float(random);
+    floatValue17 = (long double)Random_Float((Random *)(uintptr_t)(random));
     localVar_130 = (float)((long double)*(float *)(vector + 0x1bc) * (long double)*(float *)(vector + 0x1b4)
                        * ((floatValue17 - (long double)0.5) + (floatValue17 - (long double)0.5)));
     random = Game_GetRandom();
-    floatValue17 = (long double)Random_Float(random);
+    floatValue17 = (long double)Random_Float((Random *)(uintptr_t)(random));
     localVar_10c = (float)((long double)*(float *)(vector + 0x1bc) * (long double)*(float *)(vector + 0x1b4)
                         * ((floatValue17 - (long double)0.5) + (floatValue17 - (long double)0.5)) + (long double)localVar_10c);
   }
   floatPtr1 = (float *)(vector + 0xf8);
-  Matrix_SetEuler(floatPtr1,(float)localVar_fc,localVar_130,localVar_10c);
-  Human_GetEyePos(&localVar_124,human);
+  Matrix_SetEuler((Matrix *)(uintptr_t)(floatPtr1), (float)((float)localVar_fc), (float)(localVar_130), (float)(localVar_10c));
+  Human_GetEyePos((double *)(uintptr_t)(&localVar_124), (Human *)(uintptr_t)(human));
   localVar_128 = *(float *)(vector + 0x1a4);
   floatValue17 = (long double)localVar_128;
   localVar_130 = *(float *)(vector + 0x19c);
   localVar_12c = *(float *)(vector + 0x1a0);
   if (*(float *)(vector + 0x1b4) != 0.0) {
     random = Game_GetRandom();
-    floatValue17 = (long double)Random_Float(random);
+    floatValue17 = (long double)Random_Float((Random *)(uintptr_t)(random));
     localVar_130 = (float)((long double)*(float *)(vector + 0x1b8) * (long double)*(float *)(vector + 0x1b4)
                         * ((floatValue17 - (long double)0.5) + (floatValue17 - (long double)0.5)) + (long double)localVar_130);
     random = Game_GetRandom();
-    floatValue17 = (long double)Random_Float(random);
+    floatValue17 = (long double)Random_Float((Random *)(uintptr_t)(random));
     floatValue17 = (long double)*(float *)(vector + 0x1b8) * (long double)*(float *)(vector + 0x1b4) *
              ((floatValue17 - (long double)0.5) + (floatValue17 - (long double)0.5)) + (long double)localVar_128;
     if (0.0 <= *(float *)(vector + 0x1b4)) {
@@ -171,9 +173,9 @@ label_00464dd8:
       localVar_c8 = localVar_68 - localVar_88;
       localVar_c0 = localVar_60 - localVar_80;
       localVar_b8 = localVar_58 - localVar_78;
-      floatValue17 = (long double)Vec3d_Length(&localVar_c8);
+      floatValue17 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_c8));
       localVar_fc = (double)floatValue17;
-      Vec3d_Normalize(&localVar_c8);
+      Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_c8));
       doubleValue7 = localVar_fc - 204.8;
       if (doubleValue7 < 0.0) {
         doubleValue7 = 0.0;
@@ -254,7 +256,7 @@ label_004651ec:
   localVar_f4 = localVar_12c * *(float *)(vector + 0x114);
   localVar_100 = localVar_f4 + localVar_100;
 label_00465240:
-  charValue8 = HumanView_WeaponAtTarget(vector);
+  charValue8 = HumanView_WeaponAtTarget((HumanView *)(uintptr_t)(vector));
   if (charValue8 == '\0') {
     if (*(float *)(vector + 0x1d0) <= *(float *)(vector + 0x1cc)) {
       if ((*(float *)(vector + 0x1d0) < *(float *)(vector + 0x1cc)) &&
@@ -287,9 +289,9 @@ label_00465240:
   }
   if (*(char *)(vector + 0xd9) != '\0') {
     Matrix_SetEuler
-              (&localVar_f0,*(uint32_t *)(vector + 0x1cc),0,*(uint32_t *)(vector + 0x1d8));
+              ((Matrix *)(uintptr_t)(&localVar_f0), (float)(*(uint32_t *)(vector + 0x1cc)), (float)(0), (float)(*(uint32_t *)(vector + 0x1d8)));
     if (*(int32_t *)(vector + 0x1ec) != 0) {
-      Matrix_SetRotX(&localVar_f0,0xbfc90fdb);
+      Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_f0), (float)(0xbfc90fdb));
     }
     localVar_b0 = (double)((uint64_t)(((uint64_t)(localVar_d4 * *(float *)(vector + 0x100) +
                                 localVar_ec * *floatPtr1 + localVar_e0 * *(float *)(vector + 0xfc)) << 32) | ((uint64_t)(localVar_d8 * *(float *)(vector + 0x100) +
@@ -320,7 +322,7 @@ label_00465240:
       floatPtr16 = floatPtr16 + 1;
     }
     floatPtr13 = (float *)(vector + 0x1f0);
-    BoneObj_GetRootMotion(floatPtr13,vector + 0x1fc,vector + 0x68);
+    BoneObj_GetRootMotion((float *)(uintptr_t)(floatPtr13), (float *)(uintptr_t)(vector + 0x1fc), (BoneObj *)(uintptr_t)(vector + 0x68));
     *(uint32_t *)(vector + 0x20c) = 0xffffffff;
     BoneObj_GetEvents(vector + 0x208,vector + 0x68);
     if (*(int32_t *)(vector + 0x20c) != -1) {
@@ -336,9 +338,9 @@ label_00465240:
                           (float)*(double *)(vector + 0x20));
       localVar_11c = (double)(localVar_12c + (float)*(double *)(vector + 0x28));
       localVar_114 = (double)(localVar_128 + (float)*(double *)(vector + 0x30));
-      AnimTrigger_Fire(*(int32_t *)(vector + 0x20c),vector,&localVar_124);
+      AnimTrigger_Fire((int)(*(int32_t *)(vector + 0x20c)), (void *)(uintptr_t)(vector), (void *)(uintptr_t)(&localVar_124));
     }
-    HumanView_GetEye(&localVar_124,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x4ec)));
+    HumanView_GetEye((double *)(uintptr_t)(&localVar_124), (HumanView *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x4ec))));
     localVar_12c = *(float *)(vector + 0x84) * *floatPtr13 +
                 *(float *)(vector + 0x88) * *(float *)(vector + 500) +
                 *(float *)(vector + 0x8c) * *(float *)(vector + 0x1f8);
@@ -355,5 +357,6 @@ label_00465240:
     random = Game_GetWorld(vector,&localVar_124,*(uint32_t *)(vector + 0xa0));
     DynCube_Move(random);
   }
-  return 0;
+  return;
+
 }

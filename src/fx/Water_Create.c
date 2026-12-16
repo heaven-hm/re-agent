@@ -3,7 +3,7 @@
  *
  * Name      : Water_Create
  * Module    : fx
- * Signature : uint32_t Water_Create(int32_t weight)
+ * Signature : void Water_Create(Water * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Water_Create(int32_t weight)
+void Water_Create(Water * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   uint32_t find;
 
   *(uint32_t *)(weight + 0xf0) = globalData_00a44344;
@@ -44,11 +45,12 @@ uint32_t Water_Create(int32_t weight)
   *(uint32_t *)(weight + 0x4c3c) = 0xffffffff;
   *(uint32_t *)(weight + 0x4c40) = 0xffffffff;
   *(uint32_t *)(weight + 0x4c44) = 0xffffffff;
-  find = VirModel_Find(string_johan_0053c918);
+  find = VirModel_Find((const char *)(uintptr_t)(string_johan_0053c918));
   RigidDynCubeObj_Init(*(uint32_t *)(weight + 0xf0),weight,find);
   DynCube_Add(*(uint32_t *)(weight + 0xf0),weight,weight + 0x4bd0,0x45800000,2);
   globalData_00a81020 = 0;
   (&globalData_00a80200)[globalData_00a8101c] = weight;
   globalData_00a8101c = globalData_00a8101c + 1;
-  return 0;
+  return;
+
 }

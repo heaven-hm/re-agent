@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Changed
  * Module    : world
- * Signature : uint32_t ElevatorFloorIndicator_Changed(int32_t filePtr)
+ * Signature : void ElevatorFloorIndicator_Changed(ElevatorFloorIndicator * f)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t ElevatorFloorIndicator_Changed(int32_t filePtr)
+void ElevatorFloorIndicator_Changed(ElevatorFloorIndicator * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   float floatValue1;
   uint32_t find;
   int32_t intValue3;
@@ -24,8 +25,8 @@ uint32_t ElevatorFloorIndicator_Changed(int32_t filePtr)
   uint32_t * uintPtr5;
   long double radius;
 
-  find = VirModel_Find(filePtr + 0x180);
-  RigidDynCubeObj_SetModel(filePtr,find);
+  find = VirModel_Find((const char *)(uintptr_t)(filePtr + 0x180));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(filePtr), (void **)(uintptr_t)(find));
   if (*(float *)(filePtr + 0x9c) <= *(float *)(filePtr + 0xa0)) {
     floatValue1 = *(float *)(filePtr + 0xa0);
   }
@@ -54,8 +55,9 @@ uint32_t ElevatorFloorIndicator_Changed(int32_t filePtr)
     uintPtr4 = uintPtr4 + 1;
     uintPtr5 = uintPtr5 + 1;
   }
-  Switch_UpdateLocal(filePtr);
-  VarString_Bind(filePtr + 0x1a4,filePtr);
-  VarString_Bind(filePtr + 500,filePtr);
-  return 0;
+  Switch_UpdateLocal((Switch *)(uintptr_t)(filePtr));
+  VarString_Bind((VarString *)(uintptr_t)(filePtr + 0x1a4), (Task *)(uintptr_t)(filePtr));
+  VarString_Bind((VarString *)(uintptr_t)(filePtr + 500), (Task *)(uintptr_t)(filePtr));
+  return;
+
 }

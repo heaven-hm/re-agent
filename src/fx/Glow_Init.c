@@ -3,7 +3,7 @@
  *
  * Name      : Glow_Init
  * Module    : fx
- * Signature : uint32_t Glow_Init(void)
+ * Signature : void Glow_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t Glow_Init(void)
+void Glow_Init(void)
 {
   float floatValue1;
   float floatValue2;
@@ -53,9 +53,10 @@ uint32_t Glow_Init(void)
     floatPtr4[1] = (float)(floatValue8 * ((long double)1.0 / floatValue7));
     floatPtr4 = floatPtr5;
   } while ((int32_t)floatPtr5 < 0xa7dc60);
-  globalData_00a7dbd8 = Primitive_Register(string_GlowReadBufferPrimitive_0054ebd8);
-  Primitive_SetHandler(globalData_00a7dbd8,Glow_ReadBufferHandler);
-  globalData_00a7dc60 = Primitive_Register(string_GlowInstancePrimitive_0054ebc0);
-  Primitive_SetHandler(globalData_00a7dc60,Glow_InstanceHandler);
-  return 0;
+  globalData_00a7dbd8 = Primitive_Register((const char *)(uintptr_t)(string_GlowReadBufferPrimitive_0054ebd8));
+  Primitive_SetHandler((int)(globalData_00a7dbd8), (void *)(uintptr_t)(Glow_ReadBufferHandler));
+  globalData_00a7dc60 = Primitive_Register((const char *)(uintptr_t)(string_GlowInstancePrimitive_0054ebc0));
+  Primitive_SetHandler((int)(globalData_00a7dc60), (void *)(uintptr_t)(Glow_InstanceHandler));
+  return;
+
 }

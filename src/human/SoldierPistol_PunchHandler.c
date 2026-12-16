@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_PunchHandler
  * Module    : human
- * Signature : uint32_t SoldierPistol_PunchHandler(int32_t human, float * param)
+ * Signature : void SoldierPistol_PunchHandler(Soldier * h, SoldierPunch * p)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_PunchHandler(int32_t human, float * param)
+void SoldierPistol_PunchHandler(Soldier * h, SoldierPunch * p)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  float * param = (float *)igi_ptr((uintptr_t)(p));
   float * floatPtr1;
   float floatValue2;
   double * position;
@@ -52,7 +54,7 @@ uint32_t SoldierPistol_PunchHandler(int32_t human, float * param)
     position2 = DynCubeObj_GetPosition(human);
     position3 = DynCubeObj_GetPosition(param[1]);
     stackDouble_3c = *(double *)(position2 + 0x10) - *(double *)(position3 + 0x10);
-    Vec3d_Normalize(&stackDouble_4c);
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&stackDouble_4c));
     position2 = 0xe;
     if (stackDouble_4c * stackDouble_34 + stackDouble_44 * stackDouble_2c + stackDouble_3c * stackDouble_24 < 0.0) {
       position2 = 0xd;
@@ -82,7 +84,7 @@ uint32_t SoldierPistol_PunchHandler(int32_t human, float * param)
         uintValue7 = uintValue7 | 0x10000;
         *(uint32_t *)(human + 0xd08) = 0;
       }
-      Human_SayTimed(human,string_ai_hit_0053e690,3);
+      Human_SayTimed((Human *)(uintptr_t)(human), (const char *)(uintptr_t)(string_ai_hit_0053e690), (int)(3));
     }
     *(uint32_t *)(human + 0x2f4) = uintValue7;
   }
@@ -92,6 +94,7 @@ uint32_t SoldierPistol_PunchHandler(int32_t human, float * param)
   stackFloat_8 = param[1];
   stackUint_14 = 0;
   stackFloat_4 = stackFloat_8;
-  HumanAI_Send(*(uint32_t *)(human + 0x800),&stackUint_1c);
-  return 0;
+  HumanAI_Send((Task *)(uintptr_t)(*(uint32_t *)(human + 0x800)), (AIMessage *)(uintptr_t)(&stackUint_1c));
+  return;
+
 }

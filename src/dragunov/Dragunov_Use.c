@@ -3,7 +3,7 @@
  *
  * Name      : Dragunov_Use
  * Module    : dragunov
- * Signature : uint32_t Dragunov_Use(int32_t group, int32_t message)
+ * Signature : void Dragunov_Use(ZoomGun * g, WeaponUseMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "dragunov.h"
 
-uint32_t Dragunov_Use(int32_t group, int32_t message)
+void Dragunov_Use(ZoomGun * g, WeaponUseMsg * msg)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t intValue1;
   float * floatPtr2;
   int32_t intValue3;
@@ -36,15 +38,15 @@ uint32_t Dragunov_Use(int32_t group, int32_t message)
   if (*(int32_t *)(message + 0x14) != 0) {
     if (intValue4 == 0) {
       if ((*(float *)(intValue1 + 0x1cc) != 0.0) && (*(float *)(intValue1 + 300) == 0.0)) {
-        HumanView_SetZoomed(*(uint32_t *)(intValue1 + 0x4ec));
-        return 0;
+        HumanView_SetZoomed((HumanView *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x4ec)));
+        return;
       }
     }
     else {
       *(float *)(message + 0x20) = *(float *)(message + 0x20) * 0.05;
       *(float *)(message + 0x24) = *(float *)(message + 0x24) * 0.05;
       if ((*(float *)(intValue1 + 0x1cc) != 0.0) && (*(float *)(intValue1 + 300) == 0.0)) {
-        HumanTaskViewReset(*(uint32_t *)(intValue1 + 0x4ec));
+        HumanTaskViewReset((HumanView *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x4ec)));
       }
       if ((*(float *)(uintptr_t)(int64_t)((intValue1 + 0x1e8)) == 0.0) && (*(float *)(intValue1 + 300) == 0.0)) {
         if (*(float *)(intValue1 + 0x1ec) != 0.0) {
@@ -57,16 +59,17 @@ uint32_t Dragunov_Use(int32_t group, int32_t message)
             *(float *)(uintptr_t)(int64_t)((intValue3 + 0x1e4)) = (float)floatValue7;
             floatValue7 = (long double)fptan((long double)0.5235987901687622);
             *(float *)(uintptr_t)(int64_t)((intValue3 + 0x1e8)) = (float)floatValue7;
-            return 0;
+            return;
           }
         }
       }
       else if (*floatPtr2 < *(float *)(uintptr_t)(int64_t)((intValue3 + 0x1e4))) {
         *(float *)(uintptr_t)(int64_t)((intValue3 + 0x1e4)) = *(float *)(uintptr_t)(int64_t)((intValue3 + 0x1e4)) * 0.96;
         *(float *)(uintptr_t)(int64_t)((intValue3 + 0x1e8)) = *(float *)(uintptr_t)(int64_t)((intValue3 + 0x1e8)) * 0.96;
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

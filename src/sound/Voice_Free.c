@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Free
  * Module    : sound
- * Signature : uint32_t Voice_Free(int32_t vector)
+ * Signature : void Voice_Free(Voice * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,21 @@
  */
 #include "sound.h"
 
-uint32_t Voice_Free(int32_t vector)
+void Voice_Free(Voice * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   if (globalData_006840e9 != '\0') {
     (**(CodePointer **)(**(int32_t **)(vector + 0x10) + 8))(*(int32_t **)(vector + 0x10));
     if ((*(uint8_t *)(vector + 8) & 4) != 0) {
       (**(CodePointer **)(**(int32_t **)(vector + 0x14) + 8))(*(int32_t **)(vector + 0x14));
     }
     if (*(int32_t *)(vector + 0x18) != 0) {
-      File_Close(*(int32_t *)(vector + 0x18));
+      File_Close((File *)(uintptr_t)(*(int32_t *)(vector + 0x18)));
       *(uint32_t *)(vector + 0x18) = 0;
     }
-    Voice_Unlink(vector,&globalData_006840f4);
-    Sound_ListPush(vector,&globalData_006840f8);
+    Voice_Unlink((Voice *)(uintptr_t)(vector), (Voice **)(uintptr_t)(&globalData_006840f4));
+    Sound_ListPush((SoundNode *)(uintptr_t)(vector), (SoundNode **)(uintptr_t)(&globalData_006840f8));
   }
-  return 0;
+  return;
+
 }

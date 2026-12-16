@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_Length
  * Module    : core
- * Signature : long double Vec3d_Length(double * vector)
+ * Signature : long double Vec3d_Length(const Vec3d * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-long double Vec3d_Length(double * vector)
+long double Vec3d_Length(const Vec3d * v)
 {
-  return SQRT((long double)vector[2] * (long double)vector[2] +
-              (long double)vector[1] * (long double)vector[1] + (long double)*vector * (long double)*vector);
+  double * vector = (double *)igi_ptr((uintptr_t)(v));
+  return (long double)(SQRT((long double)vector[2] * (long double)vector[2] +
+              (long double)vector[1] * (long double)vector[1] + (long double)*vector * (long double)*vector));
+
 }

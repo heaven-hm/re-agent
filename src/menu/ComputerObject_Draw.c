@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_Draw
  * Module    : menu
- * Signature : uint32_t ComputerObject_Draw(int32_t object)
+ * Signature : void ComputerObject_Draw(ComputerObject * o)
  * Evidence  : CFG gate PASS, structural score 0.583, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_Draw(int32_t object)
+void ComputerObject_Draw(ComputerObject * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   uint16_t uintValue1;
   CodePointer * charPtr2;
   int16_t zoom;
@@ -38,7 +39,7 @@ uint32_t ComputerObject_Draw(int32_t object)
   uint32_t stackUint_4;
 
   view = Computer_GetView();
-  camera = Viewport_GetCamera(view);
+  camera = Viewport_GetCamera((Viewport *)(uintptr_t)(view));
   stackInt_2c = camera + 0x28;
   stackUint_24 = *(uint32_t *)(camera + 0x40);
   stackUint_10 = 0xffffffff;
@@ -58,7 +59,7 @@ uint32_t ComputerObject_Draw(int32_t object)
         uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue9) + 0x1c);
         event0 = ComputerObject_GetEvent0();
         charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event0 & 0xff) * 0x180];
-        list = Human_GetList(&stackInt_2c);
+        list = Human_GetList();
         (*charPtr2)(*(uint32_t *)(list + intValue9));
         get = get + 1;
         intValue9 = intValue9 + 4;
@@ -76,7 +77,7 @@ uint32_t ComputerObject_Draw(int32_t object)
         uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue9) + 0x1c);
         event0 = ComputerObject_GetEvent0();
         charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event0 & 0xff) * 0x180];
-        list = Game_GetTaskList4(&stackInt_2c);
+        list = Game_GetTaskList4();
         (*charPtr2)(*(uint32_t *)(list + intValue9));
         get = get + 1;
         intValue9 = intValue9 + 4;
@@ -94,7 +95,7 @@ uint32_t ComputerObject_Draw(int32_t object)
         uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue9) + 0x1c);
         event0 = ComputerObject_GetEvent0();
         charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event0 & 0xff) * 0x180];
-        list = ComputerHilight_GetList(&stackInt_2c);
+        list = ComputerHilight_GetList();
         (*charPtr2)(*(uint32_t *)(list + intValue9));
         get = get + 1;
         intValue9 = intValue9 + 4;
@@ -114,7 +115,7 @@ uint32_t ComputerObject_Draw(int32_t object)
           uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue9) + 0x1c);
           event0 = ComputerObject_GetEvent0();
           charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event0 & 0xff) * 0x180];
-          list = SCameraLens_GetList(&stackInt_2c);
+          list = SCameraLens_GetList();
           (*charPtr2)(*(uint32_t *)(list + intValue9));
           get = get + 1;
           intValue9 = intValue9 + 4;
@@ -141,7 +142,7 @@ uint32_t ComputerObject_Draw(int32_t object)
         event0 = ComputerObject_GetEvent0();
         charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event0 & 0xff) * 0x180];
         if (charPtr2 != (CodePointer *)0x0) {
-          list = Game_GetTaskList1(&stackInt_2c);
+          list = Game_GetTaskList1();
           (*charPtr2)(*(uint32_t *)(list + intValue9));
         }
         get = get + 1;
@@ -158,7 +159,7 @@ uint32_t ComputerObject_Draw(int32_t object)
         uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue9) + 0x1c);
         event0 = ComputerObject_GetEvent0();
         charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event0 & 0xff) * 0x180];
-        list = GunHolder_GetList(&stackInt_2c);
+        list = GunHolder_GetList();
         (*charPtr2)(*(uint32_t *)(list + intValue9));
         get = get + 1;
         intValue9 = intValue9 + 4;
@@ -166,5 +167,6 @@ uint32_t ComputerObject_Draw(int32_t object)
       } while (get < *ptrVal5);
     }
   }
-  return 0;
+  return;
+
 }

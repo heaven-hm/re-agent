@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawText
  * Module    : menu
- * Signature : uint32_t ComputerObject_DrawText(uint32_t * quat)
+ * Signature : void ComputerObject_DrawText(MapQuery * q)
  * Evidence  : CFG gate PASS, structural score 0.375, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_DrawText(uint32_t * quat)
+void ComputerObject_DrawText(MapQuery * q)
 {
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -51,7 +52,7 @@ uint32_t ComputerObject_DrawText(uint32_t * quat)
   localVar_118 = floatValue1 * floatPtr7[2] + floatValue2 * floatPtr7[5] + floatValue3 * floatPtr7[8];
   localVar_10c = localVar_118;
   ComputerRes_Get();
-  ComputerObject_Project(&localVar_108,&localVar_120,quat);
+  ComputerObject_Project((float *)(uintptr_t)(&localVar_108), (float *)(uintptr_t)(&localVar_120), (MapQuery *)(uintptr_t)(quat));
   zoom = ComputerMap_GetZoom();
   if (zoom == 1) {
     find = -1;
@@ -71,12 +72,12 @@ uint32_t ComputerObject_DrawText(uint32_t * quat)
       else {
         uintPtr10 = (uint8_t *)Resource_Load(quat[9],0);
       }
-      font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,0);
+      font = MenuManager_FindFont((MenuManager *)(uintptr_t)((MenuManager *)(*(uint32_t *)(globalData_00bc2360 + 0x120))), (const char *)(uintptr_t)((const char *)(string_font4_fnt_0053b550)));
       igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_114))){(const void *)&(localVar_114)}), 0, (uint32_t)(int64_t)ROUND(localVar_104));
       uintValue8 = (uint32_t)localVar_114;
       localVar_114 = (int64_t)ROUND(localVar_108);
-      Computer_DrawWrapped((uint32_t)localVar_114,uintValue8,0x44051eb8,0x80,0x80,uintPtr10,font);
-      return 0;
+      Computer_DrawWrapped((int)((int)((uint32_t)localVar_114)), (int)((int)(uintValue8)), (float)((float)(0x44051eb8)), (int)((int)(0x80)), (int)((int)(0x80)), (const char *)(uintptr_t)((const char *)(uintPtr10)), (Sprite *)(uintptr_t)((Sprite *)(font)), (int)((int)0));
+      return;
     }
   }
   else {
@@ -99,13 +100,14 @@ uint32_t ComputerObject_DrawText(uint32_t * quat)
         else {
           uintPtr10 = (uint8_t *)Resource_Load(quat[10],0);
         }
-        font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,0);
+        font = MenuManager_FindFont((MenuManager *)(uintptr_t)((MenuManager *)(*(uint32_t *)(globalData_00bc2360 + 0x120))), (const char *)(uintptr_t)((const char *)(string_font4_fnt_0053b550)));
         igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_114))){(const void *)&(localVar_114)}), 0, (uint32_t)(int64_t)ROUND(localVar_104));
         uintValue8 = (uint32_t)localVar_114;
         localVar_114 = (int64_t)ROUND(localVar_108);
-        Computer_DrawWrapped((uint32_t)localVar_114,uintValue8,0x44051eb8,0x80,0x80,uintPtr10,font);
+        Computer_DrawWrapped((int)((int)((uint32_t)localVar_114)), (int)((int)(uintValue8)), (float)((float)(0x44051eb8)), (int)((int)(0x80)), (int)((int)(0x80)), (const char *)(uintptr_t)((const char *)(uintPtr10)), (Sprite *)(uintptr_t)((Sprite *)(font)), (int)((int)0));
       }
     }
   }
-  return 0;
+  return;
+
 }

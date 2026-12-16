@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_Create
  * Module    : menu
- * Signature : uint32_t ComputerHilight_Create(int32_t handle)
+ * Signature : void ComputerHilight_Create(ComputerHilight * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_Create(int32_t handle)
+void ComputerHilight_Create(ComputerHilight * h)
 {
-  VarString_Init(handle + 0x38);
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  VarString_Init((VarString *)(uintptr_t)(handle + 0x38));
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x8c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x88)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) = 0;
@@ -28,6 +29,7 @@ uint32_t ComputerHilight_Create(int32_t handle)
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x2d8)))) = 0xffffffff;
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x2dc)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x3dc)))) = 0;
-  QTaskList_Add(globalData_005bdc80,handle);
-  return 0;
+  QTaskList_Add((QTaskList *)(uintptr_t)(globalData_005bdc80), (void *)(uintptr_t)(handle));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_UnregisterVarsHandler
  * Module    : fx
- * Signature : uint32_t ExplodeObject_UnregisterVarsHandler(int32_t object)
+ * Signature : void ExplodeObject_UnregisterVarsHandler(ExplodeObject * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_UnregisterVarsHandler(int32_t object)
+void ExplodeObject_UnregisterVarsHandler(ExplodeObject * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(object + 0x191) != '\0') {
-    Task_GetName(stackBytes_c0,object);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(object));
     Game_DataSymbolLoad(stackBytes_80,string_s_isExploded_0053be2c,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(object + 0x191) = 0;
   }
-  return 0;
+  return;
+
 }

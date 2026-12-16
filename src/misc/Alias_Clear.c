@@ -3,7 +3,7 @@
  *
  * Name      : Alias_Clear
  * Module    : misc
- * Signature : uint32_t Alias_Clear(void)
+ * Signature : void Alias_Clear(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Alias_Clear(void)
+void Alias_Clear(void)
 {
   uint32_t * uintPtr1;
 
@@ -24,5 +24,6 @@ uint32_t Alias_Clear(void)
     *uintPtr1 = 0;
     uintPtr1 = uintPtr1 + 0x25;
   } while ((int32_t)uintPtr1 < 0x943640);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_RegisterOps
  * Module    : qtask
- * Signature : uint32_t QvmAsm_RegisterOps(void)
+ * Signature : void QvmAsm_RegisterOps(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,31 @@
  */
 #include "qtask.h"
 
-uint32_t QvmAsm_RegisterOps(void)
+void QvmAsm_RegisterOps(void)
 {
   int32_t intValue1;
 
   intValue1 = 0;
   do {
-    Qvm_SetHandler(intValue1,2,QvmAsm_OpPlain);
+    Qvm_SetHandler((int)(intValue1), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPlain));
     intValue1 = intValue1 + 1;
   } while (intValue1 < 0x31);
-  Qvm_SetHandler(2,2,QvmAsm_OpPush);
-  Qvm_SetHandler(3,2,QvmAsm_OpPush);
-  Qvm_SetHandler(4,2,QvmAsm_OpPush);
-  Qvm_SetHandler(5,2,QvmAsm_OpPush);
-  Qvm_SetHandler(7,2,QvmAsm_OpPush);
-  Qvm_SetHandler(8,2,QvmAsm_OpPush);
-  Qvm_SetHandler(9,2,QvmAsm_OpPush);
-  Qvm_SetHandler(10,2,QvmAsm_OpPush);
-  Qvm_SetHandler(0xb,2,QvmAsm_OpPush);
-  Qvm_SetHandler(0xc,2,QvmAsm_OpPush);
-  Qvm_SetHandler(0xd,2,QvmAsm_OpPush);
-  Qvm_SetHandler(0xe,2,QvmAsm_OpPush);
-  Qvm_SetHandler(0x14,2,QvmAsm_OpBranch);
-  Qvm_SetHandler(0x15,2,QvmAsm_OpBranch);
-  Qvm_SetHandler(0x16,2,QvmAsm_OpBranch);
-  Qvm_SetHandler(0x18,2,QvmAsm_OpCall);
-  return 0;
+  Qvm_SetHandler((int)(2), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(3), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(4), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(5), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(7), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(8), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(9), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(10), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(0xb), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(0xc), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(0xd), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(0xe), (int)(2), (void *)(uintptr_t)(QvmAsm_OpPush));
+  Qvm_SetHandler((int)(0x14), (int)(2), (void *)(uintptr_t)(QvmAsm_OpBranch));
+  Qvm_SetHandler((int)(0x15), (int)(2), (void *)(uintptr_t)(QvmAsm_OpBranch));
+  Qvm_SetHandler((int)(0x16), (int)(2), (void *)(uintptr_t)(QvmAsm_OpBranch));
+  Qvm_SetHandler((int)(0x18), (int)(2), (void *)(uintptr_t)(QvmAsm_OpCall));
+  return;
+
 }

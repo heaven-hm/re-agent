@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Deactivate
  * Module    : generator
- * Signature : uint32_t Generator_Deactivate(int32_t group)
+ * Signature : void Generator_Deactivate(Generator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "generator.h"
 
-uint32_t Generator_Deactivate(int32_t group)
+void Generator_Deactivate(Generator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   uint16_t type;
   int32_t deactivateEvent;
   uint8_t stackBytes_c0 [64];
@@ -26,12 +27,13 @@ uint32_t Generator_Deactivate(int32_t group)
     type = ExplodeObject_GetType();
     deactivateEvent = Level_GetDeactivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deactivateEvent * 0x180])(group);
-    Task_GetName(stackBytes_c0,group);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(group));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_nBackupTimer_0053c30c,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(group + 0x23d) = 0;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetTerrainLightmapsUsed
  * Module    : core
- * Signature : uint32_t AppContext_SetTerrainLightmapsUsed(int32_t enabled)
+ * Signature : void AppContext_SetTerrainLightmapsUsed(char on)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t AppContext_SetTerrainLightmapsUsed(int32_t enabled)
+void AppContext_SetTerrainLightmapsUsed(char on)
 {
+  int32_t enabled = (int32_t)(on);
   globalData_005c8be8 = (int32_t)enabled;
-  return 0;
+  return;
+
 }

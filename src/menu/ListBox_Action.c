@@ -23,9 +23,9 @@ uint32_t ListBox_Action(int32_t param1)
   int32_t saveEvent;
   uint32_t * uintPtr5;
 
-  expr = VarString_HasExpr(param1 + 0xc98);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(param1 + 0xc98));
   if (expr != '\0') {
-    VarString_EvalReal(param1 + 0xc98,param1);
+    VarString_EvalReal((VarString *)(uintptr_t)(param1 + 0xc98), (Task *)(uintptr_t)(param1));
   }
   uintPtr5 = *(uint32_t **)(param1 + 8);
   if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {

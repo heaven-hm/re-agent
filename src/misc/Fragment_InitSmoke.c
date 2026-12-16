@@ -3,7 +3,7 @@
  *
  * Name      : Fragment_InitSmoke
  * Module    : misc
- * Signature : uint32_t Fragment_InitSmoke(int32_t filePtr, double size)
+ * Signature : void Fragment_InitSmoke(Fragment * f, float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Fragment_InitSmoke(int32_t filePtr, double size)
+void Fragment_InitSmoke(Fragment * f, float arg2)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  double size = (double)(arg2);
   float floatValue1;
   uint32_t world;
   float localVar_20;
@@ -50,7 +52,7 @@ uint32_t Fragment_InitSmoke(int32_t filePtr, double size)
     world = Particle2D_New(world);
     *(uint32_t *)(filePtr + 0x10c) = world;
     Particle2D_SetAutoDelete(world,0);
-    return 0;
+    return;
   }
   if (*(int32_t *)(filePtr + 0x104) == 1) {
     world = Game_GetWorld(globalData_005c1160 + 0x18,&localVar_c,&localVar_18,&localVar_20,0x49480000,8,0,
@@ -59,7 +61,8 @@ uint32_t Fragment_InitSmoke(int32_t filePtr, double size)
     world = Particle2D_New(world);
     *(uint32_t *)(filePtr + 0x10c) = world;
     Particle2D_SetAutoDelete(world,0);
-    return 0;
+    return;
   }
-  return 0;
+  return;
+
 }

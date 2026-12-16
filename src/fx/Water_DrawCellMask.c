@@ -3,7 +3,7 @@
  *
  * Name      : Water_DrawCellMask
  * Module    : fx
- * Signature : uint32_t Water_DrawCellMask(int32_t weight, uint32_t * count)
+ * Signature : void Water_DrawCellMask(Water * w, WaterCellMask * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t Water_DrawCellMask(int32_t weight, uint32_t * count)
+void Water_DrawCellMask(Water * w, WaterCellMask * c)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(c));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -43,5 +45,6 @@ uint32_t Water_DrawCellMask(int32_t weight, uint32_t * count)
   floatValue4 = (float)floatValue6;
   CellMask_FillTriangle(*count,(float)floatValue7,(float)floatValue8,floatValue1,floatValue2,floatValue3,floatValue4);
   CellMask_FillTriangle(*count,floatValue1,floatValue2,floatValue3,floatValue4,(float)floatValue9,(float)floatValue6);
-  return 0;
+  return;
+
 }

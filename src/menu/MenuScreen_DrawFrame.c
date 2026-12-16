@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_DrawFrame
  * Module    : menu
- * Signature : uint32_t MenuScreen_DrawFrame(int32_t milliseconds)
+ * Signature : void MenuScreen_DrawFrame(MenuScreen * ms)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuScreen_DrawFrame(int32_t milliseconds)
+void MenuScreen_DrawFrame(MenuScreen * ms)
 {
+  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(ms));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -72,12 +73,12 @@ uint32_t MenuScreen_DrawFrame(int32_t milliseconds)
   mode = *(int32_t *)(milliseconds + 0xa0);
   mode2 = Display_GetMode();
   floatValue2 = (float)((*(int32_t *)(mode2 + 8) >> 1) + -0xf0) + (float)*(int32_t *)(milliseconds + 0xa8) + 1.0;
-  mode2 = MenuManager_GetFade(*(uint32_t *)(milliseconds + 0x44));
+  mode2 = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(milliseconds + 0x44)));
   if (1.0 <= (float)mode2 * 0.125) {
     localVar_e4 = 1.0;
   }
   else {
-    mode2 = MenuManager_GetFade(*(uint32_t *)(milliseconds + 0x44));
+    mode2 = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(milliseconds + 0x44)));
     localVar_e4 = (float)mode2 * 0.125;
   }
   mode2 = Display_GetMode();
@@ -170,7 +171,8 @@ uint32_t MenuScreen_DrawFrame(int32_t milliseconds)
   stackFloat_34 = localVar_e4 * 0.05;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_c8);
   if (*(int32_t *)(milliseconds + 0x94) == 0) {
-    Draw_RectAZ(floatValue3,floatValue1,floatValue4 - floatValue3,floatValue2 - floatValue1,0,0,0,localVar_e4 * 0.66,0x3f800000,0x80000,0);
+    Draw_RectAZ((float)(floatValue3), (float)(floatValue1), (float)(floatValue4 - floatValue3), (float)(floatValue2 - floatValue1), (float)(0), (float)(0), (float)(0), (float)(localVar_e4 * 0.66), (float)(0x3f800000), (int)(0x80000), (int)(0));
   }
-  return 0;
+  return;
+
 }

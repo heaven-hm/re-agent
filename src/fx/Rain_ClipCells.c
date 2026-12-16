@@ -3,7 +3,7 @@
  *
  * Name      : Rain_ClipCells
  * Module    : fx
- * Signature : uint32_t Rain_ClipCells(int32_t result, double coordZ)
+ * Signature : void Rain_ClipCells(Rain * r, double z)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t Rain_ClipCells(int32_t result, double coordZ)
+void Rain_ClipCells(Rain * r, double z)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  double coordZ = (double)(z);
   int32_t mode;
   int32_t mode2;
   uint32_t uintValue3;
@@ -89,7 +91,7 @@ uint32_t Rain_ClipCells(int32_t result, double coordZ)
           }
         }
         else {
-          TransContext_ProjectView(&localVar_58,&localVar_2c);
+          TransContext_ProjectView((float *)(uintptr_t)(&localVar_58), (const float *)(uintptr_t)(&localVar_2c));
           uintValue7 = ~(uint32_t)(0.0 < localVar_58) & 0x3f & ~((uint32_t)(0.0 < localVar_54) * 2) &
                   ~((uint32_t)(localVar_58 < (float)mode) * 4);
           if ((float)mode2 <= localVar_54) {
@@ -127,7 +129,7 @@ uint32_t Rain_ClipCells(int32_t result, double coordZ)
           uintValue6 = uintValue7 & uintValue3 & uintValue4 & uintValue6;
         }
         else {
-          TransContext_ProjectView(&localVar_58,&localVar_38);
+          TransContext_ProjectView((float *)(uintptr_t)(&localVar_58), (const float *)(uintptr_t)(&localVar_38));
           uintValue6 = uintValue7 & uintValue3 & ~(uint32_t)(0.0 < localVar_58) & ~((uint32_t)(0.0 < localVar_54) * 2) &
                   ~((uint32_t)(localVar_58 < (float)mode) << 2);
           if ((float)mode2 <= localVar_54) {
@@ -146,5 +148,6 @@ uint32_t Rain_ClipCells(int32_t result, double coordZ)
     doublePtr8 = doublePtr9 + 0x3c;
     localVar_5c = localVar_5c + -1;
   } while (localVar_5c != 0);
-  return 0;
+  return;
+
 }

@@ -71,7 +71,7 @@ uint32_t Camera_FirstPerson_Update(int32_t param1)
     uintPtr2 = uintPtr2 + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  Matrix_SetRotX(&localVar_6c,0xbfc90fdb);
+  Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_6c), (float)(0xbfc90fdb));
   localVar_40[0] = localVar_6c * localVar_94[0] + localVar_60 * localVar_94[1] + localVar_54 * localVar_94[2];
   localVar_40[1] = localVar_68 * localVar_94[0] + localVar_5c * localVar_94[1] + localVar_50 * localVar_94[2];
   localVar_40[2] = localVar_64 * localVar_94[0] + localVar_58 * localVar_94[1] + localVar_4c * localVar_94[2];

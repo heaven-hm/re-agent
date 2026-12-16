@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Match
  * Module    : script
- * Signature : uint32_t Regex_Match(uint32_t end, uint32_t groups, uint32_t pattern, uint32_t text, uint32_t nocase)
+ * Signature : int Regex_Match(int * arg1, int * arg2, const char * arg3, const char * str, int arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,21 @@
  */
 #include "script.h"
 
-uint32_t Regex_Match(uint32_t end, uint32_t groups, uint32_t pattern, uint32_t text, uint32_t nocase)
+int Regex_Match(int * arg1, int * arg2, const char * arg3, const char * str, int arg5)
 {
+  uint32_t end = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t groups = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t pattern = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(str));
+  uint32_t nocase = (uint32_t)(arg5);
   int32_t intValue1;
   uint32_t uintValue2;
 
-  intValue1 = Regex_Compile(&globalData_0093aae0,&globalData_00936280,pattern);
+  intValue1 = Regex_Compile((RegexState *)(uintptr_t)(&globalData_0093aae0), (char *)(uintptr_t)(&globalData_00936280), (const char *)(uintptr_t)(pattern));
   if (intValue1 == 0) {
-    return 0;
+    return (int)(0);
   }
-  uintValue2 = Regex_Run(end,groups,text,&globalData_0093aae0,&globalData_00936280,nocase);
-  return uintValue2;
+  uintValue2 = Regex_Run((int *)(uintptr_t)(end), (int *)(uintptr_t)(groups), (const char *)(uintptr_t)(text), (RegexState *)(uintptr_t)(&globalData_0093aae0), (const char *)(uintptr_t)(&globalData_00936280), (int)(nocase));
+  return (int)(uintValue2);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PtrList_New
  * Module    : misc
- * Signature : uint32_t PtrList_New(int32_t capacity)
+ * Signature : PtrList * PtrList_New(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t PtrList_New(int32_t capacity)
+PtrList * PtrList_New(int arg1)
 {
+  int32_t capacity = (int32_t)(arg1);
   uint32_t * alloc;
 
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(capacity * 4 + 0x14,4))));
@@ -25,5 +26,6 @@ uint32_t PtrList_New(int32_t capacity)
   alloc[2] = 0;
   *alloc = 0xabcdabcd;
   alloc[4] = 0xdcbadcba;
-  return 0;
+  return (PtrList *)alloc;
+
 }

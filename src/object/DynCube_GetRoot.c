@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_GetRoot
  * Module    : object
- * Signature : uint32_t DynCube_GetRoot(int32_t task, int32_t tree)
+ * Signature : DynCubeNode * DynCube_GetRoot(Terrain * t, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCube_GetRoot(int32_t task, int32_t tree)
+DynCubeNode * DynCube_GetRoot(Terrain * t, int arg2)
 {
-  return *((uint32_t *)igi_ptr((uintptr_t)((task + 0x10 + tree * 4))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t tree = (int32_t)(arg2);
+  return (DynCubeNode *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x10 + tree * 4))))));
+
 }

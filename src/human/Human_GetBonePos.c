@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetBonePos
  * Module    : human
- * Signature : uint32_t Human_GetBonePos(float * out, int32_t human, int32_t bone)
+ * Signature : Vec3f * Human_GetBonePos(Vec3f * arg1, Human * h, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint32_t Human_GetBonePos(float * out, int32_t human, int32_t bone)
+Vec3f * Human_GetBonePos(Vec3f * arg1, Human * h, int arg3)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t bone = (int32_t)(arg3);
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -47,5 +50,6 @@ uint32_t Human_GetBonePos(float * out, int32_t human, int32_t bone)
              *(float *)(human + 0x514);
   out[1] = floatValue10 * floatValue4 + floatValue11 * floatValue3 + floatValue12 * floatValue2 + floatValue8;
   out[2] = floatValue10 * floatValue7 + floatValue11 * floatValue6 + floatValue12 * floatValue5 + floatValue9;
-  return 0;
+  return (Vec3f *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Draw
  * Module    : menu
- * Signature : uint32_t ListBox_Draw(int32_t listBox)
+ * Signature : void ListBox_Draw(ListBox * lb)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ListBox_Draw(int32_t listBox)
+void ListBox_Draw(ListBox * lb)
 {
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
   char charValue1;
   int32_t * ptrVal2;
   uint16_t type;
@@ -39,7 +40,7 @@ uint32_t ListBox_Draw(int32_t listBox)
 
   intValue7 = *(int32_t *)(listBox + 0xd4);
   drawEvent = *(int32_t *)(listBox + 0xd8);
-  fade = MenuManager_GetFade(*(uint32_t *)(listBox + 0x44));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(listBox + 0x44)));
   stackFloat_8c = (float)(fade + -8) * 0.125;
   if (stackFloat_8c <= 0.0) {
     stackFloat_8c = 0.0;
@@ -63,8 +64,7 @@ uint32_t ListBox_Draw(int32_t listBox)
   (*(CodePointer *)(&globalData_00a96ae0)[drawEvent * 0x180 + (uint32_t)*(uint16_t *)(intValue7 + 0x1c)])(intValue7);
   if ((*(int32_t *)(listBox + 0xbe0) != 0) &&
      (ptrVal2 = *(int32_t **)(listBox + 0xbf4), ptrVal2 != (int32_t *)0x0)) {
-    intValue7 = Sprite_StringWidth(*(uint32_t *)(*ptrVal2 + 8),
-                               listBox + 0xe4 + *(int32_t *)(listBox + 0xbe4) * 0x2c);
+    intValue7 = Sprite_StringWidth((Sprite *)(uintptr_t)(*(uint32_t *)(*ptrVal2 + 8)), (const char *)(uintptr_t)(listBox + 0xe4 + *(int32_t *)(listBox + 0xbe4) * 0x2c));
     if (*(int32_t *)(listBox + 0xbec) + -4 < intValue7) {
       uintValue13 = 0xffffffff;
       charPtr8 = (char *)(listBox + 0xe4 + *(int32_t *)(listBox + 0xbe4) * 0x2c);
@@ -99,7 +99,7 @@ uint32_t ListBox_Draw(int32_t listBox)
       } while (charValue1 != '\0');
       uintValue13 = ~uintValue13;
       while ((uintValue13 - 1 != 0 &&
-             (intValue7 = Sprite_StringWidth(*(uint32_t *)(*ptrVal2 + 8),acStack_80),
+             (intValue7 = Sprite_StringWidth((Sprite *)(uintptr_t)(*(uint32_t *)(*ptrVal2 + 8)), (const char *)(uintptr_t)(acStack_80)),
              *(int32_t *)(listBox + 0xbec) + -0xc < intValue7))) {
         acStack_80[uintValue13 - 2] = '\0';
         uintValue13 = uintValue13 - 1;
@@ -142,11 +142,11 @@ uint32_t ListBox_Draw(int32_t listBox)
     else {
       charPtr8 = (char *)(listBox + 0xe4 + *(int32_t *)(listBox + 0xbe4) * 0x2c);
     }
-    Text_SetString(ptrVal2,charPtr8);
-    height = Text_GetHeight(ptrVal2);
+    Text_SetString((Text *)(uintptr_t)(ptrVal2), (const char *)(uintptr_t)(charPtr8));
+    height = Text_GetHeight((Text *)(uintptr_t)(ptrVal2));
     intValue7 = *(int32_t *)(listBox + 0x2c);
     drawEvent = *(int32_t *)(listBox + 0x24);
-    width = Text_GetWidth(ptrVal2);
+    width = Text_GetWidth((Text *)(uintptr_t)(ptrVal2));
     fade = *(int32_t *)(listBox + 0x28);
     intValue5 = *(int32_t *)(listBox + 0x20);
     mode2 = Display_GetMode();
@@ -161,8 +161,9 @@ uint32_t ListBox_Draw(int32_t listBox)
     ptrVal2[9] = ptrVal2[9] | 0x80000;
     ptrVal2[2] = (int32_t)(float)stackUint_84;
     ptrVal2[4] = (int32_t)stackFloat_8c;
-    Text_DrawAlt(ptrVal2);
+    Text_DrawAlt((Text *)(uintptr_t)(ptrVal2));
   }
-  MenuWindow_DrawEnd(listBox,0x3f000000,stackFloat_8c,(int32_t)*(char *)(listBox + 0x4d));
-  return 0;
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(listBox), (float)(0x3f000000), (float)(stackFloat_8c), (int)((int32_t)*(char *)(listBox + 0x4d)));
+  return;
+
 }

@@ -50,12 +50,12 @@ uint32_t AmbientArea_Process(int32_t param1)
     charPtr4 = charPtr4 + 1;
   }
   random = Game_GetRandom();
-  floatValue5 = (long double)Random_Float(random);
+  floatValue5 = (long double)Random_Float((Random *)(uintptr_t)(random));
   stackUint_8 = (uint32_t)
              (int64_t)
              ROUND((floatValue5 * (long double)*(double *)(param1 + 0x88) +
                    (long double)*(double *)(param1 + 0x80)) * (long double)30.0);
   *(uint32_t *)(param1 + 0x90) = stackUint_8;
-  VarString_Bind(param1 + 0x1bc,param1);
+  VarString_Bind((VarString *)(uintptr_t)(param1 + 0x1bc), (Task *)(uintptr_t)(param1));
   return 0;
 }

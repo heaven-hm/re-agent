@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_ParamChangedHandler
  * Module    : fx
- * Signature : uint32_t RainObj_ParamChangedHandler(int32_t result)
+ * Signature : void RainObj_ParamChangedHandler(RainObj * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_ParamChangedHandler(int32_t result)
+void RainObj_ParamChangedHandler(RainObj * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   float floatValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -48,18 +49,19 @@ uint32_t RainObj_ParamChangedHandler(int32_t result)
   *(uint32_t *)(result + 0x2c80) = 0x3fc00000;
   *(uint32_t *)(result + 0x2c88) = 0x40000000;
   if (intValue2 == 0) {
-    RainObj_AllocDrops(result);
+    RainObj_AllocDrops((RainObj *)(uintptr_t)(result));
     if (*(int32_t *)(result + 0x2cb0) == 0) goto label_004f7fde;
   }
-  DynCube_ListRemove(globalData_00a44344,result,0);
+  DynCube_ListRemove((Terrain *)(uintptr_t)(globalData_00a44344), (DynCubeObj *)(uintptr_t)(result), (int)(0));
   *(uint32_t *)(result + 0x2cb0) = 0;
 label_004f7fde:
-  DynCubeObj_ClearRenderData(result);
-  DynCube_ListAdd(globalData_00a44344,result,0);
+  DynCubeObj_ClearRenderData((DynCubeObj *)(uintptr_t)(result));
+  DynCube_ListAdd((Terrain *)(uintptr_t)(globalData_00a44344), (DynCubeObj *)(uintptr_t)(result), (int)(0));
   *(uint32_t *)(result + 0x2cb0) = 1;
   globalData_00a76c9c = globalData_00a76c9c + 0x4290;
-  VarString_Bind(result + 0x2cb8,result);
-  RainObj_PlaceCells(result);
+  VarString_Bind((VarString *)(uintptr_t)(result + 0x2cb8), (Task *)(uintptr_t)(result));
+  RainObj_PlaceCells((RainObj *)(uintptr_t)(result));
   *(uint32_t *)(result + 0x2d08) = 0;
-  return 0;
+  return;
+
 }

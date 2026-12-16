@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_ControlHandler
  * Module    : cutscene
- * Signature : uint32_t CutScene_ControlHandler(int32_t count, uint32_t * tick)
+ * Signature : void CutScene_ControlHandler(CutScene * c, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_ControlHandler(int32_t count, uint32_t * tick)
+void CutScene_ControlHandler(CutScene * c, int * arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  uint32_t * tick = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *((uint32_t *)igi_ptr((uintptr_t)((count + 100)))) = *tick;
   *((uint8_t *)igi_ptr((uintptr_t)((count + 0x26c)))) = 1;
-  CutScene_Update(count);
-  return 0;
+  CutScene_Update((CutScene *)(uintptr_t)(count));
+  return;
+
 }

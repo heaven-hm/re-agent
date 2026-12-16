@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_GetTerrainLightmapsUsed
  * Module    : core
- * Signature : uint32_t AppContext_GetTerrainLightmapsUsed(void)
+ * Signature : int AppContext_GetTerrainLightmapsUsed(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t AppContext_GetTerrainLightmapsUsed(void)
+int AppContext_GetTerrainLightmapsUsed(void)
 {
-  return globalData_005c8be8;
+  return (int)(globalData_005c8be8);
+
 }

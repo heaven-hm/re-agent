@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindChunk
  * Module    : iff
- * Signature : uint32_t * Iff_FindChunk(int32_t form, int32_t itemId)
+ * Signature : IffNode * Iff_FindChunk(IffNode * arg1, int id)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,28 @@
  */
 #include "iff.h"
 
-uint32_t * Iff_FindChunk(int32_t form, int32_t itemId)
+IffNode * Iff_FindChunk(IffNode * arg1, int id)
 {
+  int32_t form = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t itemId = (int32_t)(id);
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
 
   uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)((form + 8))));
   do {
     if (uintPtr1 == (uint32_t *)0x0) {
-      return (uint32_t *)0x0;
+      return (IffNode *)((uint32_t *)0x0);
     }
     if (uintPtr1[4] == 0x464f524d) {
       uintPtr2 = (uint32_t *)((uint32_t * (*)())Iff_FindChunk)(uintPtr1,itemId);
       if (uintPtr2 != (uint32_t *)0x0) {
-        return uintPtr2;
+        return (IffNode *)(uintPtr2);
       }
     }
     else if (uintPtr1[4] == itemId) {
-      return uintPtr1;
+      return (IffNode *)(uintPtr1);
     }
     uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
   } while( true );
+
 }

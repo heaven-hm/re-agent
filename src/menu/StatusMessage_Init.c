@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Init
  * Module    : menu
- * Signature : uint32_t StatusMessage_Init(void)
+ * Signature : void StatusMessage_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessage_Init(void)
+void StatusMessage_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -50,7 +50,7 @@ uint32_t StatusMessage_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00540a8c) & 0xFFFFULL))),type);
   _globalData_005c8a34 = 0x42c80000;
   _globalData_005c8a30 = 0;
-  globalData_005c8a38 = ParamTable_New(9);
+  globalData_005c8a38 = ParamTable_New((int)(9));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005c8a38,localVar_1e0,localVar_1c0,type);
   type = Param_Real32x9(7,0);
@@ -69,5 +69,6 @@ uint32_t StatusMessage_Init(void)
   ParamTable_Add(globalData_005c8a38,localVar_1e0,localVar_1a,type);
   type = Param_Real32(7,&globalData_005c8a30);
   ParamTable_Add(globalData_005c8a38,localVar_1e0,localVar_8,type);
-  return 0;
+  return;
+
 }

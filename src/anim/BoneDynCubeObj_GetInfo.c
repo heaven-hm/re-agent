@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_GetInfo
  * Module    : anim
- * Signature : uint32_t BoneDynCubeObj_GetInfo(int32_t object, uint32_t * info)
+ * Signature : void BoneDynCubeObj_GetInfo(BoneDynCubeObj * o, ObjInfo * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t BoneDynCubeObj_GetInfo(int32_t object, uint32_t * info)
+void BoneDynCubeObj_GetInfo(BoneDynCubeObj * o, ObjInfo * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -45,5 +47,6 @@ uint32_t BoneDynCubeObj_GetInfo(int32_t object, uint32_t * info)
     uintPtr2[1] = globalData_00548630;
     uintPtr2[2] = globalPointer_globalData_00548634;
   }
-  return 0;
+  return;
+
 }

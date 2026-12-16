@@ -40,11 +40,11 @@ uint32_t Graph_Create(int32_t group)
   *(uint32_t *)(group + 0x34) = 0;
   *(uint32_t *)(group + 0x6c) = 0;
   alloc = (uint32_t *)Mem_Alloc(0xc,4);
-  type = TaskRef_Add(group);
+  type = TaskRef_Add((Task *)(uintptr_t)(group));
   alloc[2] = type;
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail(&globalData_00a77248,alloc);
+  List_AddTail((List *)(uintptr_t)(&globalData_00a77248), (Node *)(uintptr_t)(alloc));
   uintValue1 = *(uint16_t *)(*(int32_t *)(group + 0x14) + 0x1c);
   *(uint32_t *)(group + 0x20) = 0;
   *(uint32_t *)(group + 0x28) = 0;
@@ -54,7 +54,7 @@ uint32_t Graph_Create(int32_t group)
   *(uint32_t *)(group + 0x34) = 0;
   *(uint8_t *)(group + 100) = 0;
   type = RigidDynCubeObj_GetType();
-  charValue2 = TaskType_IsA(uintValue1,type);
+  charValue2 = TaskType_IsA((uint16_t)(uintValue1), (uint16_t)(type));
   if (charValue2 != '\0') {
     *(uint8_t *)(group + 100) = 1;
   }

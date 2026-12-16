@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FocusItem
  * Module    : menu
- * Signature : uint32_t MenuManager_FocusItem(int32_t minimap, int32_t item)
+ * Signature : void MenuManager_FocusItem(MenuManager * mm, MenuWindow * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_FocusItem(int32_t minimap, int32_t item)
+void MenuManager_FocusItem(MenuManager * mm, MenuWindow * arg2)
 {
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
+  int32_t item = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   int32_t * ptrVal2;
 
@@ -27,13 +29,14 @@ uint32_t MenuManager_FocusItem(int32_t minimap, int32_t item)
       intValue1 = intValue1 + 1;
       ptrVal2 = ptrVal2 + 1;
       if (*(int32_t *)(minimap + 0xbc) <= intValue1) {
-        return 0;
+        return;
       }
     }
     if (*(int32_t *)(minimap + 0xc0) != intValue1) {
-      MenuManager_SetFocus(minimap,intValue1);
+      MenuManager_SetFocus((MenuManager *)(uintptr_t)(minimap), (int)(intValue1));
       Sound_PlayName(string_menu_high_00539a70,0,0);
     }
   }
-  return 0;
+  return;
+
 }

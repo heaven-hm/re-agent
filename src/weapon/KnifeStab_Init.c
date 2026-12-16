@@ -3,7 +3,7 @@
  *
  * Name      : KnifeStab_Init
  * Module    : weapon
- * Signature : uint32_t KnifeStab_Init(void)
+ * Signature : void KnifeStab_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t KnifeStab_Init(void)
+void KnifeStab_Init(void)
 {
   uint16_t uintValue1;
   uint32_t type;
@@ -25,6 +25,7 @@ uint32_t KnifeStab_Init(void)
   _globalData_0053fe84 = ((uint32_t)(((uint64_t)(globalData_0053fe84_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
   type = Weapon_GetFireEvent(KnifeStab_Fire);
   TaskType_SetHandler(_globalData_0053fe84 & 0xffff,type);
-  Script_RegisterConstant(string_TASKTYPE_KNIFESTAB_0053fe88,_globalData_0053fe84 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_KNIFESTAB_0053fe88), (int)(_globalData_0053fe84 & 0xffff));
+  return;
+
 }

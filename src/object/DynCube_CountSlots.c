@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_CountSlots
  * Module    : object
- * Signature : uint32_t DynCube_CountSlots(int32_t task, int32_t node)
+ * Signature : void DynCube_CountSlots(Terrain * t, DynCubeNode * arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCube_CountSlots(int32_t task, int32_t node)
+void DynCube_CountSlots(Terrain * t, DynCubeNode * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t node = (int32_t)igi_guest_addr((const void *)(arg2));
   int16_t * shortPtr1;
   int32_t intValue2;
   int32_t intValue3;
@@ -45,5 +47,6 @@ uint32_t DynCube_CountSlots(int32_t task, int32_t node)
       intValue3 = intValue3 + -1;
     } while (intValue3 != 0);
   }
-  return 0;
+  return;
+
 }

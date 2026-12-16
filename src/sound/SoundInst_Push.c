@@ -3,7 +3,7 @@
  *
  * Name      : SoundInst_Push
  * Module    : sound
- * Signature : uint32_t SoundInst_Push(uint32_t * text, uint32_t * list)
+ * Signature : void SoundInst_Push(SoundInst * s, SoundInst ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundInst_Push(uint32_t * text, uint32_t * list)
+void SoundInst_Push(SoundInst * s, SoundInst ** arg2)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
+  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t uintValue1;
 
   uintValue1 = *list;
@@ -26,5 +28,6 @@ uint32_t SoundInst_Push(uint32_t * text, uint32_t * list)
     *((uint32_t *)igi_ptr((uintptr_t)(*list))) = text;
   }
   *list = text;
-  return 0;
+  return;
+
 }

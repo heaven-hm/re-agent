@@ -33,23 +33,23 @@ uint32_t Task_New_004F0780(int32_t * out, uint32_t parent, uint32_t args)
   uint8_t stackBytes_64 [100];
 
   if (globalData_0054dd16 == '\0') {
-    Error_Show(string_Too_few_parameters_in_line_d_of_0054e03c,globalData_00a70c74,globalData_00a70c98);
+    Error_Show((const char *)(uintptr_t)(string_Too_few_parameters_in_line_d_of_0054e03c), globalData_00a70c74, globalData_00a70c98);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  globalData_00a70c74 = Script_GetArgLine(args,0);
-  argInt = Script_GetArgInt(args,0);
+  globalData_00a70c74 = Script_GetArgLine((ScriptArgs *)(uintptr_t)(args), (int)(0));
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   Script_GetArgString(args,1,stackBytes_64,100);
   stackInt_cc = 3;
   Script_GetArgString(args,2,stackBytes_a4,0x40);
   if (globalData_00a758bc == '\0') {
-    find = TaskType_Find(stackBytes_64,0);
+    find = TaskType_Find((const char *)(uintptr_t)((const char *)(stackBytes_64)));
     intValue3 = ((uint32_t (*)())Task_New_004F0780)(parent,find);
   }
   else {
-    find = TaskType_Find(stackBytes_64,0);
-    intValue3 = Task_NewHead(parent,find);
+    find = TaskType_Find((const char *)(uintptr_t)((const char *)(stackBytes_64)));
+    intValue3 = Task_NewHead((Task *)(uintptr_t)((Task *)(parent)), (uint16_t)((uint16_t)(find)), (void *)(uintptr_t)((void *)0));
     globalData_00a758bc = '\0';
   }
   if (globalData_00a758a8 == 0) {
@@ -57,9 +57,9 @@ uint32_t Task_New_004F0780(int32_t * out, uint32_t parent, uint32_t args)
   }
   Debug_Log(intValue3,stackBytes_a4);
   if (-1 < argInt) {
-    byId = Task_FindById(argInt);
+    byId = Task_FindById((int)(argInt));
     if (byId == 0) {
-      Level_SetTaskId(argInt,intValue3);
+      Level_SetTaskId((int)(argInt), (Task *)(uintptr_t)(intValue3));
     }
     else {
       argInt = -1;
@@ -103,18 +103,18 @@ uint32_t Task_New_004F0780(int32_t * out, uint32_t parent, uint32_t args)
   if ((CodePointer *)(&globalData_00a96ae0)[byId * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)] != (CodePointer *)0x0) {
     (*(CodePointer *)(&globalData_00a96ae0)[byId * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)])(intValue3);
   }
-  Script_SetSymbolContext(string_Task_New_00539abc,intValue3);
-  byId = Script_HasArg(args,stackInt_cc);
+  Script_SetSymbolContext((const char *)(uintptr_t)(string_Task_New_00539abc), (void *)(uintptr_t)(intValue3));
+  byId = Script_HasArg((ScriptArgs *)(uintptr_t)(args), (int)(stackInt_cc));
   intValue3 = stackInt_cc;
   if (byId != 0) {
     do {
       stackInt_cc = intValue3 + 1;
-      Script_GetArgInt(args,intValue3);
-      byId = Script_HasArg(args,stackInt_cc);
+      Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
+      byId = Script_HasArg((ScriptArgs *)(uintptr_t)(args), (int)(stackInt_cc));
       intValue3 = stackInt_cc;
     } while (byId != 0);
   }
-  Script_SetSymbolContext(string_Task_New_00539abc,parent);
+  Script_SetSymbolContext((const char *)(uintptr_t)(string_Task_New_00539abc), (void *)(uintptr_t)(parent));
   stackUint_b4 = (double)stackInt_cc;
   aiStack_bc[0] = stackInt_cc;
   stackUintPtr_ac = &globalData_00567c74;

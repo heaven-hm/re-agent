@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Update14
  * Module    : human
- * Signature : uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
+ * Signature : void HumanState_Update14(HumanPlayerSM * sm, HumanPlayer * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
+void HumanState_Update14(HumanPlayerSM * sm, HumanPlayer * p)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   uint32_t uintValue1;
   CodePointer * charPtr2;
   uint32_t uintValue3;
@@ -28,7 +30,7 @@ uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x74);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,param);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x10000) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -36,7 +38,7 @@ uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0xb8);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,param);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x20000) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -44,7 +46,7 @@ uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0xbc);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,param);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x40000) == 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -52,7 +54,7 @@ uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x18);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,param);
-    return 0;
+    return;
   }
   if ((*(float *)(param + 0x1dc) != 0.0) && (*(float *)(param + 0x13c) == 0.0)) {
     uintValue3 = *(uint32_t *)(stateMachine + 0x10);
@@ -61,7 +63,7 @@ uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x70);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,param);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x100) == 0) {
     uintValue3 = *(uint32_t *)(stateMachine + 0x10);
@@ -70,7 +72,7 @@ uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x3c);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,param);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x20) == 0) {
     uintValue3 = *(uint32_t *)(stateMachine + 0x10);
@@ -79,7 +81,7 @@ uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x30);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,param);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x2000) != 0) {
     uintValue3 = *(uint32_t *)(stateMachine + 0x10);
@@ -89,5 +91,6 @@ uint32_t HumanState_Update14(int32_t stateMachine, int32_t param)
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,param);
   }
-  return 0;
+  return;
+
 }

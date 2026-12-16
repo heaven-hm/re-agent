@@ -3,7 +3,7 @@
  *
  * Name      : Wire_GetMatrix
  * Module    : render
- * Signature : uint32_t Wire_GetMatrix(uint32_t out, uint32_t weight)
+ * Signature : void Wire_GetMatrix(Matrix * arg1, Wire * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t Wire_GetMatrix(uint32_t out, uint32_t weight)
+void Wire_GetMatrix(Matrix * arg1, Wire * w)
 {
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t weight = (uint32_t)igi_guest_addr((const void *)(w));
   float localVar_54;
   float localVar_50;
   float localVar_4c;
@@ -30,15 +32,16 @@ uint32_t Wire_GetMatrix(uint32_t out, uint32_t weight)
   double localVar_10;
   double localVar_8;
 
-  Model_GetPoint(&localVar_18,weight,0);
-  Model_GetPoint(&localVar_30,weight,1);
+  Model_GetPoint((int *)(uintptr_t)(&localVar_18), (ModelTask *)(uintptr_t)(weight), (int)(0));
+  Model_GetPoint((int *)(uintptr_t)(&localVar_30), (ModelTask *)(uintptr_t)(weight), (int)(1));
   localVar_48 = localVar_30 - localVar_18;
   localVar_40 = localVar_28 - localVar_10;
   localVar_38 = localVar_20 - localVar_8;
-  Vec3d_Normalize(&localVar_48);
+  Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_48));
   localVar_54 = (float)localVar_48;
   localVar_50 = (float)localVar_40;
   localVar_4c = (float)localVar_38;
-  Matrix_SetYAxis(out,&localVar_54);
-  return 0;
+  Matrix_SetYAxis((float *)(uintptr_t)(out), (const Vec3f *)(uintptr_t)(&localVar_54));
+  return;
+
 }

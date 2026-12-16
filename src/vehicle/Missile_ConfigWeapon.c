@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ConfigWeapon
  * Module    : vehicle
- * Signature : uint32_t Missile_ConfigWeapon(uint32_t task, uint32_t * message)
+ * Signature : void Missile_ConfigWeapon(Task * t, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_ConfigWeapon(uint32_t task, uint32_t * message)
+void Missile_ConfigWeapon(Task * t, void ** msg)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   char charValue1;
   uint32_t * uintPtr2;
   int32_t find;
@@ -30,15 +32,15 @@ uint32_t Missile_ConfigWeapon(uint32_t task, uint32_t * message)
   uint32_t stackUint_4;
 
   if (*(int32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e4)) != 0) {
-    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e4)));
+    Mem_Free((void *)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e4))));
     *(uint32_t *)(uintptr_t)(int64_t)((message[1] + 0x6e4)) = 0;
   }
   stackBytes_10[0] = globalData_0053bcd8;
   stackBytes_10[1] = globalData_0053bcdc;
   stackUint_8 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(stackUint_8), 1)) << 8) | ((uint64_t)(globalData_0053bce0) & 0xFFULL)));
-  find = TagItem_Find(*message,string_Missile_Model_0053bcc8);
+  find = TagItem_Find((Task *)(uintptr_t)(*message), (const char *)(uintptr_t)(string_Missile_Model_0053bcc8));
   if (find == 0) {
-    find = TagItem_AddString16(*message,string_Missile_Model_0053bcc8,stackBytes_10);
+    find = TagItem_AddString16((Task *)(uintptr_t)(*message), (const char *)(uintptr_t)(string_Missile_Model_0053bcc8), (const char *)(uintptr_t)(stackBytes_10));
   }
   uintValue5 = 0xffffffff;
   charPtr7 = (char *)(find + 0x124);
@@ -70,5 +72,6 @@ uint32_t Missile_ConfigWeapon(uint32_t task, uint32_t * message)
   uintPtr2[1] = stackBytes_10[1];
   uintPtr2[2] = stackUint_8;
   uintPtr2[3] = stackUint_4;
-  return 0;
+  return;
+
 }

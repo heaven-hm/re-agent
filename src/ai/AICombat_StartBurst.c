@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_StartBurst
  * Module    : ai
- * Signature : uint32_t AICombat_StartBurst(int32_t aiState, int32_t half)
+ * Signature : void AICombat_StartBurst(HumanAI * ai, char arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_StartBurst(int32_t aiState, int32_t half)
+void AICombat_StartBurst(HumanAI * ai, char arg2)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t half = (int32_t)(arg2);
   float floatValue1;
   float floatValue2;
   int32_t intValue3;
@@ -32,20 +34,20 @@ uint32_t AICombat_StartBurst(int32_t aiState, int32_t half)
 
   intValue7 = *(int32_t *)(aiState + 0x14);
   random = Game_GetRandom();
-  floatValue10 = (long double)Random_Float(random);
+  floatValue10 = (long double)Random_Float((Random *)(uintptr_t)(random));
   floatValue1 = *(float *)(aiState + 0x3d74);
   floatValue2 = *(float *)(aiState + 0x3d70);
-  charValue4 = HumanAI_InPose(aiState,4);
+  charValue4 = HumanAI_InPose((HumanAI *)(uintptr_t)(aiState), (int)(4));
   if (charValue4 == '\0') {
-    random = WeaponSlots_Get(intValue7 + 0x4c4,0);
+    random = WeaponSlots_Get((Task **)(uintptr_t)(intValue7 + 0x4c4), (int)(0));
   }
   else {
     intValue3 = **(int32_t **)(intValue7 + 0x7b4);
-    StationaryGun_GetMuzzle(intValue3,aiState + 0x38,aiState + 0x78);
-    random = WeaponSlots_Get(intValue3 + 0x20c,0);
+    StationaryGun_GetMuzzle((StatGun *)(uintptr_t)(intValue3), (Vec3d *)(uintptr_t)(aiState + 0x38), (Matrix *)(uintptr_t)(aiState + 0x78));
+    random = WeaponSlots_Get((Task **)(uintptr_t)(intValue3 + 0x20c), (int)(0));
   }
-  type = Weapon_GetType(random);
-  Weapon_GetAmmo(random,localVar_8);
+  type = Weapon_GetType((void *)(uintptr_t)(random));
+  Weapon_GetAmmo((Task *)(uintptr_t)(random), (int *)(uintptr_t)(localVar_8));
   intValue3 = *(int32_t *)(type + 0x610);
   if (intValue3 < 0) goto label_0048bb81;
   if (2 < intValue3) {
@@ -74,7 +76,7 @@ uint32_t AICombat_StartBurst(int32_t aiState, int32_t half)
   if (*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) == 0) {
     *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) = 1;
   }
-  floatValue10 = (long double)Vec3d_Distance(aiState + 0x20,aiState + 0x3e88);
+  floatValue10 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(aiState + 0x20), (const Vec3d *)(uintptr_t)(aiState + 0x3e88));
   if (floatValue10 < (long double)0.0) {
 label_0048bb31:
     *(uint32_t *)(intValue7 + 0x4d4) = *(uint32_t *)(aiState + 0x3d68);
@@ -106,5 +108,6 @@ label_0048bb81:
     uintPtr8 = uintPtr8 + 1;
     uintPtr9 = uintPtr9 + 1;
   }
-  return 0;
+  return;
+
 }

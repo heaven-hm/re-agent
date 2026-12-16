@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoBar
  * Module    : weapon
- * Signature : uint32_t Gun_DrawAmmoBar(int32_t group, double hud)
+ * Signature : void Gun_DrawAmmoBar(Gun * g, Hud * arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_DrawAmmoBar(int32_t group, double hud)
+void Gun_DrawAmmoBar(Gun * g, Hud * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  double hud = (double)igi_guest_addr((const void *)(arg2));
   uint32_t * uintPtr1;
   float floatValue2;
   float floatValue3;
@@ -45,7 +47,7 @@ uint32_t Gun_DrawAmmoBar(int32_t group, double hud)
     (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)])
               (find,&group);
   }
-  find = AmmoList_Find(group,*uintPtr1);
+  find = AmmoList_Find((AmmoList *)(uintptr_t)(group), (int)(*uintPtr1));
   if (find != 0) {
     uintValue10 = *(uint32_t *)(find + 4);
   }
@@ -55,23 +57,22 @@ uint32_t Gun_DrawAmmoBar(int32_t group, double hud)
   }
   Game_DataSymbolLoad(stackBytes_10,&globalData_00540464,uintValue10);
   intValue4 = (int32_t)hud;
-  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)hud + 0x4e0)),stackBytes_10);
+  Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)hud + 0x4e0))), (const char *)(uintptr_t)(stackBytes_10));
   find = intValue4 + 0x104;
   hud = (float)mode * 0.984375 - 4.0;
   floatValue2 = hud - 8.0;
   floatValue3 = (float)mode2 * 0.8958333 + 4.0;
-  mode = Sprite_Width(find);
-  mode2 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((intValue4 + 0x4e0)));
+  mode = Sprite_Width((Sprite *)(uintptr_t)(find));
+  mode2 = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue4 + 0x4e0))));
   floatValue2 = (floatValue2 - (float)mode) - (float)mode2;
-  mode = Sprite_Width(find);
-  mode2 = Sprite_Height(find);
-  QVertex_DrawQuadEx(find,floatValue2,floatValue3,floatValue2,(float)mode2 + floatValue3,(float)mode + floatValue2,floatValue3,
-                      (float)mode + floatValue2,(float)mode2 + floatValue3,0x43000000,0x43000000,0x43000000,0,0
-                      ,intValue9,0,0);
+  mode = Sprite_Width((Sprite *)(uintptr_t)(find));
+  mode2 = Sprite_Height((Sprite *)(uintptr_t)(find));
+  QVertex_DrawQuadEx((Sprite *)(uintptr_t)(find), (float)(floatValue2), (float)(floatValue3), (float)(floatValue2), (float)((float)mode2 + floatValue3), (float)((float)mode + floatValue2), (float)(floatValue3), (float)((float)mode + floatValue2), (float)((float)mode2 + floatValue3), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (float)(0), (float)(0), (int)(intValue9), (unsigned int)(0), (int)(0));
   floatValue2 = hud;
-  hud = (float)Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((intValue4 + 0x4e0)));
+  hud = (float)Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue4 + 0x4e0))));
   *(float *)(uintptr_t)(int64_t)((*(int32_t *)(intValue4 + 0x4e0) + 4)) = floatValue2 - (float)(int32_t)hud;
   *(float *)(uintptr_t)(int64_t)((*(int32_t *)(intValue4 + 0x4e0) + 8)) = floatValue3;
-  Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((intValue4 + 0x4e0)));
-  return 0;
+  Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue4 + 0x4e0))));
+  return;
+
 }

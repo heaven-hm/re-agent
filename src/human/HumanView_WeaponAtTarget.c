@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_WeaponAtTarget
  * Module    : human
- * Signature : uint16_t HumanView_WeaponAtTarget(int32_t vector)
+ * Signature : char HumanView_WeaponAtTarget(HumanView * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint16_t HumanView_WeaponAtTarget(int32_t vector)
+char HumanView_WeaponAtTarget(HumanView * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   float floatValue1;
   float floatValue2;
   uint16_t uintValue3;
@@ -31,8 +32,9 @@ uint16_t HumanView_WeaponAtTarget(int32_t vector)
     uintValue3 = (uint16_t)(floatValue1 < floatValue2) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue2)) << 10 |
             (uint16_t)(floatValue1 == floatValue2) << 0xe;
     if ((floatValue1 == floatValue2) != 0) {
-      return ((uint16_t)(((uint64_t)((char)(uintValue3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+      return (char)(((uint16_t)(((uint64_t)((char)(uintValue3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
     }
   }
-  return uintValue3;
+  return (char)(uintValue3);
+
 }

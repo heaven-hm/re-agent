@@ -3,7 +3,7 @@
  *
  * Name      : Task_Alloc
  * Module    : qtask
- * Signature : uint32_t * Task_Alloc(uint32_t parent, uint32_t type)
+ * Signature : Task * Task_Alloc(Task * arg1, uint16_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t * Task_Alloc(uint32_t parent, uint32_t type)
+Task * Task_Alloc(Task * arg1, uint16_t arg2)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t type = (uint32_t)(arg2);
   int32_t intValue1;
   uint8_t uintValue2;
   uint32_t * alloc;
@@ -48,5 +50,6 @@ uint32_t * Task_Alloc(uint32_t parent, uint32_t type)
   alloc[2] = alloc + 3;
   alloc[3] = 0;
   alloc[4] = alloc + 2;
-  return alloc;
+  return (Task *)(alloc);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_UpdateCarrier
  * Module    : world
- * Signature : uint32_t StationaryGun_UpdateCarrier(int32_t object)
+ * Signature : void StationaryGun_UpdateCarrier(StatGun * o)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_UpdateCarrier(int32_t object)
+void StationaryGun_UpdateCarrier(StatGun * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   double doubleValue2;
   uint32_t type;
@@ -36,7 +37,7 @@ uint32_t StationaryGun_UpdateCarrier(int32_t object)
   int32_t localVar_c;
 
   type = RigidDynCubeObj_GetType();
-  ancestor = Task_FindAncestor(object,type);
+  ancestor = Task_FindAncestor((Task *)(uintptr_t)(object), (uint16_t)(type));
   if (ancestor == 0) {
     *(uint32_t *)(object + 0x130) = 0;
     *(uint32_t *)(object + 0x138) = 0;
@@ -54,7 +55,7 @@ uint32_t StationaryGun_UpdateCarrier(int32_t object)
     *(uint32_t *)(object + 0x164) = 0;
     *(uint32_t *)(object + 0x168) = 0x3f800000;
     *(uint32_t *)(object + 0x16c) = 0;
-    return 0;
+    return;
   }
   doublePtr8 = (double *)(object + 0x130);
   *doublePtr8 = *(double *)(object + 0xf0) - *(double *)(ancestor + 0x20);
@@ -120,5 +121,6 @@ uint32_t StationaryGun_UpdateCarrier(int32_t object)
     floatPtr7 = floatPtr7 + 1;
     floatPtr10 = floatPtr10 + 1;
   }
-  return 0;
+  return;
+
 }

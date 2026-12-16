@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_ListAdd
  * Module    : object
- * Signature : uint32_t DynCube_ListAdd(int32_t task, int32_t object, int32_t list)
+ * Signature : void DynCube_ListAdd(Terrain * t, DynCubeObj * obj, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "object.h"
 
-uint32_t DynCube_ListAdd(int32_t task, int32_t object, int32_t list)
+void DynCube_ListAdd(Terrain * t, DynCubeObj * obj, int arg3)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
+  int32_t list = (int32_t)(arg3);
   int32_t intValue1;
 
   if (list != -1) {
@@ -25,7 +28,7 @@ uint32_t DynCube_ListAdd(int32_t task, int32_t object, int32_t list)
       *((int32_t *)igi_ptr((uintptr_t)((task + 0xd1c + list * 4)))) = object;
       *((uint32_t *)igi_ptr((uintptr_t)((object + 0x58)))) = 0;
       *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0xd1c + list * 4)))) + 0x54)))) = 0;
-      return 0;
+      return;
     }
     *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x54)))) = object;
     intValue1 = *((int32_t *)igi_ptr((uintptr_t)((task + 0xd1c + list * 4))));
@@ -33,18 +36,19 @@ uint32_t DynCube_ListAdd(int32_t task, int32_t object, int32_t list)
     intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0xd1c + list * 4)))) + 0x54))));
     *((int32_t *)igi_ptr((uintptr_t)((task + 0xd1c + list * 4)))) = intValue1;
     *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x54)))) = 0;
-    return 0;
+    return;
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0xd18)))) == 0) {
     *((int32_t *)igi_ptr((uintptr_t)((task + 0xd18)))) = object;
     *((uint32_t *)igi_ptr((uintptr_t)((object + 0x58)))) = 0;
     *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0xd18)))) + 0x54)))) = 0;
-    return 0;
+    return;
   }
   *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0xd18)))) + 0x54)))) = object;
   *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0xd18)))) + 0x54)))) + 0x58)))) = *((int32_t *)igi_ptr((uintptr_t)((task + 0xd18))));
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0xd18)))) + 0x54))));
   *((int32_t *)igi_ptr((uintptr_t)((task + 0xd18)))) = intValue1;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x54)))) = 0;
-  return 0;
+  return;
+
 }

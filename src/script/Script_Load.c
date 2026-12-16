@@ -3,7 +3,7 @@
  *
  * Name      : Script_Load
  * Module    : script
- * Signature : char * Script_Load(char * path)
+ * Signature : Script * Script_Load(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "script.h"
 
-char * Script_Load(char * path)
+Script * Script_Load(const char * arg1)
 {
+  char * path = (char *)igi_ptr((uintptr_t)(arg1));
   char charValue1;
   int32_t compileScripts;
   uint32_t * extension;
@@ -65,32 +66,32 @@ char * Script_Load(char * path)
     *(uint8_t *)(extension + 1) = globalData_00547294;
     compileScripts = AppContext_GetQvmOnly();
     if (compileScripts != 0) {
-      compileScripts = Resource_Exists(localVar_100);
+      compileScripts = Resource_Exists((const char *)(uintptr_t)(localVar_100));
       if (compileScripts == 0) {
-        return (char *)0x0;
+        return (Script *)((char *)0x0);
       }
       localVar_11c = ((char * (*)())Script_Load)(localVar_100,0,0);
       if (localVar_11c == 0) {
-        return (char *)0x0;
+        return (Script *)((char *)0x0);
       }
       goto label_004b81e9;
     }
-    compileScripts = Resource_Exists(localVar_100);
+    compileScripts = Resource_Exists((const char *)(uintptr_t)(localVar_100));
     if (compileScripts != 0) {
-      Resource_GetTime(localVar_108,localVar_100);
-      Resource_GetTime(localVar_110,path);
-      compileScripts = Resource_CompareTime(localVar_108,localVar_110);
+      Resource_GetTime((int *)(uintptr_t)(localVar_108), (const char *)(uintptr_t)(localVar_100));
+      Resource_GetTime((int *)(uintptr_t)(localVar_110), (const char *)(uintptr_t)(path));
+      compileScripts = Resource_CompareTime((const int *)(uintptr_t)(localVar_108), (const int *)(uintptr_t)(localVar_110));
       if ((-1 < compileScripts) && (localVar_11c = ((char * (*)())Script_Load)(localVar_100,0,0), localVar_11c != 0))
       goto label_004b81e9;
     }
   }
-  compileScripts = Resource_Exists(path);
+  compileScripts = Resource_Exists((const char *)(uintptr_t)(path));
   if (compileScripts == 0) {
-    return (char *)0x0;
+    return (Script *)((char *)0x0);
   }
   localVar_118 = Resource_Load(path,&localVar_114);
   if (localVar_118 == 0) {
-    return (char *)0x0;
+    return (Script *)((char *)0x0);
   }
 label_004b81e9:
   alloc = (char *)Mem_Alloc(0x94,4);
@@ -102,7 +103,7 @@ label_004b81e9:
     charPtr7[3] = '\0';
     charPtr7 = charPtr7 + 4;
   }
-  Script_SetBreakEnabled(0);
+  Script_SetBreakEnabled((int)(0));
   if (localVar_11c == 0) {
     *(int32_t *)(alloc + 0x80) = localVar_118;
     uintValue5 = 0xffffffff;
@@ -135,7 +136,7 @@ label_004b81e9:
     }
     compileScripts = AppContext_GetCompileScripts();
     if (compileScripts == 0) {
-      return alloc;
+      return (Script *)(alloc);
     }
     uintValue5 = 0xffffffff;
     charPtr7 = path;
@@ -163,21 +164,21 @@ label_004b81e9:
     extension = (uint32_t *)Path_GetExtension(0,0,localVar_80);
     *extension = globalData_00547288;
     *(uint8_t *)(extension + 1) = globalData_0054728c;
-    File_Delete(localVar_100);
-    File_Delete(localVar_80);
-    compileScripts = QscGen_Compile(localVar_80,alloc);
+    File_Delete((const char *)(uintptr_t)(localVar_100));
+    File_Delete((const char *)(uintptr_t)(localVar_80));
+    compileScripts = QscGen_Compile((const char *)(uintptr_t)(localVar_80), (QscScript *)(uintptr_t)(alloc));
     if (compileScripts != 0) {
-      Script_Free(alloc);
+      Script_Free((Script *)(uintptr_t)(alloc));
       Script_Error(string_An_error_occured_when_compiling_f_00547240,path);
-      return (char *)0x0;
+      return (Script *)((char *)0x0);
     }
-    compileScripts = QvmAsm_Assemble(localVar_100,localVar_80);
+    compileScripts = QvmAsm_Assemble((const char *)(uintptr_t)(localVar_100), (const char *)(uintptr_t)(localVar_80));
     if (compileScripts != 0) {
       Script_Error(string_An_error_occured_when_compiling_f_00547240,path);
-      return alloc;
+      return (Script *)(alloc);
     }
-    File_Delete(localVar_80);
-    Script_Free(alloc);
+    File_Delete((const char *)(uintptr_t)(localVar_80));
+    Script_Free((Script *)(uintptr_t)(alloc));
     alloc = (char *)Mem_Alloc(0x94,4);
     charPtr7 = alloc;
     for (compileScripts = 0x25; compileScripts != 0; compileScripts = compileScripts + -1) {
@@ -190,8 +191,8 @@ label_004b81e9:
     localVar_11c = ((char * (*)())Script_Load)(localVar_100,0,0);
     if (localVar_11c == 0) {
       Script_Error(string_Failed_to_load_QVM_file_s_0054726c,localVar_100);
-      Mem_Free(alloc);
-      return (char *)0x0;
+      Mem_Free((void *)(uintptr_t)(alloc));
+      return (Script *)((char *)0x0);
     }
   }
   alloc[0x90] = '\x01';
@@ -219,5 +220,6 @@ label_004b81e9:
     charPtr7 = charPtr7 + 1;
     charPtr8 = charPtr8 + 1;
   }
-  return alloc;
+  return (Script *)(alloc);
+
 }

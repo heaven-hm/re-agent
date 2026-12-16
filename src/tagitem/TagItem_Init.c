@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_Init
  * Module    : tagitem
- * Signature : uint32_t TagItem_Init(void)
+ * Signature : void TagItem_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "tagitem.h"
 
-uint32_t TagItem_Init(void)
+void TagItem_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -38,7 +38,7 @@ uint32_t TagItem_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a7a4fc) & 0xFFFFULL))),2,Task_Nothing);
   rootType = Param_GetChangedEvent(TagItem_OnChanged);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a7a4fc) & 0xFFFFULL))),rootType);
-  globalData_00a7a4ec = ParamTable_New(1);
+  globalData_00a7a4ec = ParamTable_New((int)(1));
   rootType = Param_String256(7,0);
   ParamTable_Add(globalData_00a7a4ec,0,0x20,rootType);
   rootType = TaskType_New(string_TagItemInt32_0054e5bc,0x128,((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a7a4fc) & 0xFFFFULL))),0,0
@@ -47,7 +47,7 @@ uint32_t TagItem_Init(void)
   TaskType_SetHandler(rootType,0,TagItemInt32_Create);
   rootType = Param_GetTableEvent(TagItemInt32_GetParams);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(_globalData_00a7a4f6) & 0xFFFFULL))),rootType);
-  globalData_00a7a4f8 = ParamTable_Extend(globalData_00a7a4ec,2);
+  globalData_00a7a4f8 = ParamTable_Extend((ParamTable *)(uintptr_t)(globalData_00a7a4ec), (int)(2));
   rootType = Param_Int32(7,0);
   ParamTable_Add(globalData_00a7a4f8,0,0x124,rootType);
   rootType = TaskType_New(string_TagItemReal32_0054e5ac,0x128,((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_00a7a4fc) & 0xFFFFULL))),0,
@@ -56,7 +56,7 @@ uint32_t TagItem_Init(void)
   TaskType_SetHandler(rootType,0,TagItemReal32_Create);
   rootType = Param_GetTableEvent(TagItemReal32_GetParams);
   TaskType_SetHandler(globalData_00a7a4e0,rootType);
-  globalData_00a7a4f0 = ParamTable_Extend(globalData_00a7a4ec,2);
+  globalData_00a7a4f0 = ParamTable_Extend((ParamTable *)(uintptr_t)(globalData_00a7a4ec), (int)(2));
   rootType = Param_Real32(7,0);
   ParamTable_Add(globalData_00a7a4f0,0,0x124,rootType);
   rootType = TaskType_New(string_TagItemString16_0054e59c,0x134,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a7a4fc) & 0xFFFFULL))),
@@ -65,7 +65,7 @@ uint32_t TagItem_Init(void)
   TaskType_SetHandler(rootType,0,TagItemString16_Create);
   rootType = Param_GetTableEvent(TagItemString16_GetParams);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a7a4fe) & 0xFFFFULL))),rootType);
-  globalData_00a7a4e4 = ParamTable_Extend(globalData_00a7a4ec,2);
+  globalData_00a7a4e4 = ParamTable_Extend((ParamTable *)(uintptr_t)(globalData_00a7a4ec), (int)(2));
   rootType = Param_String16(7,0);
   ParamTable_Add(globalData_00a7a4e4,0,0x124,rootType);
   rootType = TaskType_New(string_TagItemString256_0054e588,0x224,((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00a7a4fc) & 0xFFFFULL)))
@@ -74,8 +74,9 @@ uint32_t TagItem_Init(void)
   TaskType_SetHandler(rootType,0,TagItemString256_Create);
   rootType = Param_GetTableEvent(TagItemString256_GetParams);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_00a7a4e8) & 0xFFFFULL))),rootType);
-  globalData_00a7a500 = ParamTable_Extend(globalData_00a7a4ec,2);
+  globalData_00a7a500 = ParamTable_Extend((ParamTable *)(uintptr_t)(globalData_00a7a4ec), (int)(2));
   rootType = Param_String256(7,0);
   ParamTable_Add(globalData_00a7a500,0,0x124,rootType);
-  return 0;
+  return;
+
 }

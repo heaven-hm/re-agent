@@ -3,7 +3,7 @@
  *
  * Name      : ShadowTask_Close
  * Module    : misc
- * Signature : uint32_t ShadowTask_Close(void)
+ * Signature : void ShadowTask_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "misc.h"
 
-uint32_t ShadowTask_Close(void)
+void ShadowTask_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_00a83744);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed3c) & 0xFFFFULL))));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83744));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed3c) & 0xFFFFULL)))));
   globalData_0054ed3c = 0x181;
-  return 0;
+  return;
+
 }

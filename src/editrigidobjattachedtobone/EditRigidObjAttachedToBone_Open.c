@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObjAttachedToBone_Open
  * Module    : editrigidobjattachedtobone
- * Signature : uint32_t EditRigidObjAttachedToBone_Open(void)
+ * Signature : void EditRigidObjAttachedToBone_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editrigidobjattachedtobone.h"
 
-uint32_t EditRigidObjAttachedToBone_Open(void)
+void EditRigidObjAttachedToBone_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -37,7 +37,7 @@ uint32_t EditRigidObjAttachedToBone_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00ba8084) & 0xFFFFULL))),type);
   type = Param_GetTableEvent(EditRigidObjAttachedToBone_GetParams);
   TaskType_SetHandler(globalData_00ba8084,type);
-  globalData_00ba8080 = ParamTable_New(4);
+  globalData_00ba8080 = ParamTable_New((int)(4));
   type = Param_Real32x3(7,0);
   ParamTable_Add(globalData_00ba8080,localVar_138,localVar_48,type);
   type = Param_Real32x9(7,0);
@@ -46,5 +46,6 @@ uint32_t EditRigidObjAttachedToBone_Open(void)
   ParamTable_Add(globalData_00ba8080,localVar_138,localVar_14,type);
   type = Param_String16(7,0);
   ParamTable_Add(globalData_00ba8080,localVar_138,localVar_10,type);
-  return 0;
+  return;
+
 }

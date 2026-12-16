@@ -121,7 +121,7 @@ uint32_t StationaryGun_Update(int32_t param1, int32_t * param2)
     uintPtr9 = uintPtr9 + 1;
     uintPtr12 = uintPtr12 + 1;
   }
-  StationaryGun_Aim(param1,(uint32_t *)(param1 + 0x70));
+  StationaryGun_Aim((StatGun *)(uintptr_t)((StatGun *)(param1)));
   localVar_38 = param1 + 0xf0;
   localVar_34 = param1 + 0x108;
   uintPtr10 = *(uint32_t **)(param1 + 8);

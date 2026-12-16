@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Create
  * Module    : menu
- * Signature : uint32_t ListBox_Create(int32_t listBox, uint32_t arg)
+ * Signature : void ListBox_Create(ListBox * lb, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ListBox_Create(int32_t listBox, uint32_t arg)
+void ListBox_Create(ListBox * lb, void * arg2)
 {
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -26,23 +28,24 @@ uint32_t ListBox_Create(int32_t listBox, uint32_t arg)
   *(uint32_t *)(listBox + 0xbec) = 100;
   *(uint8_t *)(listBox + 0x54) = 0;
   *(uint8_t *)(listBox + 0x94) = 0;
-  uintValue2 = MenuButton_New(0);
+  uintValue2 = MenuButton_New((void *)(uintptr_t)(0));
   *(uint32_t *)(listBox + 0xd4) = uintValue2;
-  intValue3 = MenuButton_New(0);
+  intValue3 = MenuButton_New((void *)(uintptr_t)(0));
   *(int32_t *)(listBox + 0xd8) = intValue3;
   *(uint32_t *)(intValue3 + 0x40) = 0;
   *(uint32_t *)(*(int32_t *)(listBox + 0xd4) + 0x40) = 0;
   *(uint32_t *)(*(int32_t *)(listBox + 0xd8) + 0x3c) = 0;
   *(uint32_t *)(*(int32_t *)(listBox + 0xd4) + 0x3c) = 0;
   *(uint32_t *)(listBox + 0xbe0) = 0;
-  ListBox_Clear(listBox);
-  VarString_Init(listBox + 0xbf8);
-  VarString_Init(listBox + 0xc48);
-  VarString_Init(listBox + 0xc98);
-  VarString_Init(listBox + 0xce8);
+  ListBox_Clear((ListBox *)(uintptr_t)(listBox));
+  VarString_Init((VarString *)(uintptr_t)(listBox + 0xbf8));
+  VarString_Init((VarString *)(uintptr_t)(listBox + 0xc48));
+  VarString_Init((VarString *)(uintptr_t)(listBox + 0xc98));
+  VarString_Init((VarString *)(uintptr_t)(listBox + 0xce8));
   *(uint8_t *)(listBox + 0xbf0) = 0;
   *(uint32_t *)(listBox + 0x3c) = 1;
   *(uint32_t *)(listBox + 0x40) = 1;
   *(uint32_t *)(listBox + 0xbf4) = 0;
-  return 0;
+  return;
+
 }

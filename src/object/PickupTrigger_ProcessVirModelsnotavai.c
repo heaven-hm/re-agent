@@ -44,7 +44,7 @@ uint32_t PickupTrigger_ProcessVirModelsnotavai(int32_t param1, int32_t param2)
   *(float *)(param2 + 0x14) = (float)(radius * (long double)floatValue1);
   get = ComputerRes_Get();
   *(int32_t *)(param2 + 0x18) = get + 0x468;
-  ComputerObject_DrawSprite(param2);
+  ComputerObject_DrawSprite((MapQuery *)(uintptr_t)(param2));
   *(uint32_t *)(param2 + 0x18) = 0;
   return 0;
 }

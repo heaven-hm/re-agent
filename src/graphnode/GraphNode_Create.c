@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_Create
  * Module    : graphnode
- * Signature : uint32_t GraphNode_Create(int32_t num, uint32_t * itemId)
+ * Signature : void GraphNode_Create(GraphNodeTask * n, int * id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "graphnode.h"
 
-uint32_t GraphNode_Create(int32_t num, uint32_t * itemId)
+void GraphNode_Create(GraphNodeTask * n, int * id)
 {
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  uint32_t * itemId = (uint32_t *)igi_ptr((uintptr_t)(id));
   *((uint32_t *)igi_ptr((uintptr_t)((num + 0x38)))) = *itemId;
   *((uint32_t *)igi_ptr((uintptr_t)((num + 0x44)))) = globalData_00a44344;
   *((uint8_t *)igi_ptr((uintptr_t)((num + 0x3c)))) = 0;
-  return 0;
+  return;
+
 }

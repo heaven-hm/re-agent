@@ -3,7 +3,7 @@
  *
  * Name      : Game_IsPaused
  * Module    : core
- * Signature : uint32_t Game_IsPaused(void)
+ * Signature : char Game_IsPaused(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Game_IsPaused(void)
+char Game_IsPaused(void)
 {
-  return ((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_0057babc >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe0))))) & 0xFFULL)));
+  return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_0057babc >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe0))))) & 0xFFULL))));
+
 }

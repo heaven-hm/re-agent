@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetWeaponHandler
  * Module    : human
- * Signature : uint32_t Human_GetWeaponHandler(int32_t human)
+ * Signature : Task * Human_GetWeaponHandler(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_GetWeaponHandler(int32_t human)
+Task * Human_GetWeaponHandler(Human * h)
 {
-  WeaponSlots_Get(human + 0x4c4,0);
-  return 0;
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
+  return (Task *)igi_guest_ptr((uint32_t)(0));
+
 }

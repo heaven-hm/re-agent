@@ -3,7 +3,7 @@
  *
  * Name      : Keys_WndProc
  * Module    : keys
- * Signature : uint32_t Keys_WndProc(uint32_t hwnd, int32_t message, int32_t key)
+ * Signature : int Keys_WndProc(void * arg1, unsigned msg, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,52 @@
  */
 #include "keys.h"
 
-uint32_t Keys_WndProc(uint32_t hwnd, int32_t message, int32_t key)
+int Keys_WndProc(void * arg1, unsigned msg, int arg3)
 {
+  uint32_t hwnd = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t message = (int32_t)(msg);
+  int32_t key = (int32_t)(arg3);
   if (message == 0x100) {
     switch(igi_float_bits(key)) {
     case 1090519040u:
-      Keys_Push(0xfffffffb);
-      return 1;
+      Keys_Push((int)(0xfffffffb));
+      return (int)(1);
     case 1091567616u:
-      Keys_Push(0xfffffff5);
-      return 1;
+      Keys_Push((int)(0xfffffff5));
+      return (int)(1);
     case 0xd:
-      Keys_Push(0xfffffff9);
-      return 1;
+      Keys_Push((int)(0xfffffff9));
+      return (int)(1);
     case 0x1b:
-      Keys_Push(0xfffffff8);
+      Keys_Push((int)(0xfffffff8));
       break;
     case 0x23:
-      Keys_Push(0xfffffff6);
-      return 1;
+      Keys_Push((int)(0xfffffff6));
+      return (int)(1);
     case 0x24:
-      Keys_Push(0xfffffff7);
-      return 1;
+      Keys_Push((int)(0xfffffff7));
+      return (int)(1);
     case 0x25:
-      Keys_Push(0xffffffff);
-      return 1;
+      Keys_Push((int)(0xffffffff));
+      return (int)(1);
     case 0x26:
-      Keys_Push(0xfffffffd);
-      return 1;
+      Keys_Push((int)(0xfffffffd));
+      return (int)(1);
     case 0x27:
-      Keys_Push(0xfffffffe);
-      return 1;
+      Keys_Push((int)(0xfffffffe));
+      return (int)(1);
     case 0x28:
-      Keys_Push(0xfffffffc);
-      return 1;
+      Keys_Push((int)(0xfffffffc));
+      return (int)(1);
     case 0x2e:
-      Keys_Push(0xfffffffa);
-      return 1;
+      Keys_Push((int)(0xfffffffa));
+      return (int)(1);
     }
   }
   else if ((((message == 0x102) && (key != 8)) && (key != 0xd)) && (key != 0x1b)) {
-    Keys_Push(key);
-    return 1;
+    Keys_Push((int)(key));
+    return (int)(1);
   }
-  return 1;
+  return (int)(1);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ParamVarString_Copy
  * Module    : script
- * Signature : uint32_t ParamVarString_Copy(uint32_t * vector, uint32_t * destination)
+ * Signature : void ParamVarString_Copy(VarString * v, char ** dst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamVarString_Copy(uint32_t * vector, uint32_t * destination)
+void ParamVarString_Copy(VarString * v, char ** dst)
 {
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
+  uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   char charValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -25,7 +27,7 @@ uint32_t ParamVarString_Copy(uint32_t * vector, uint32_t * destination)
 
   if (((char *)igi_ptr((uintptr_t)(*vector))) == (char *)0x0) {
     *((uint8_t *)igi_ptr((uintptr_t)(*destination))) = 0;
-    return 0;
+    return;
   }
   uintValue2 = 0xffffffff;
   charPtr4 = ((char *)igi_ptr((uintptr_t)(*vector)));
@@ -50,5 +52,6 @@ uint32_t ParamVarString_Copy(uint32_t * vector, uint32_t * destination)
     charPtr4 = charPtr4 + 1;
     charPtr5 = charPtr5 + 1;
   }
-  return 0;
+  return;
+
 }

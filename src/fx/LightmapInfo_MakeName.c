@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_MakeName
  * Module    : fx
- * Signature : uint32_t LightmapInfo_MakeName(int32_t listItem)
+ * Signature : void LightmapInfo_MakeName(LightmapInfo * li)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t LightmapInfo_MakeName(int32_t listItem)
+void LightmapInfo_MakeName(LightmapInfo * li)
 {
+  int32_t listItem = (int32_t)igi_guest_addr((const void *)(li));
   bool byteValue1;
   uint32_t dir;
   int32_t intValue3;
@@ -30,7 +31,7 @@ uint32_t LightmapInfo_MakeName(int32_t listItem)
     Game_DataSymbolLoad(localVar_100,string_s_05d_0054f090,&globalPointer_globalData_0054f098,intValue4);
     globalData_00a83b24 = localVar_100;
     globalData_00a83978 = 0;
-    dir = Lightmap_GetDir(LightmapInfo_ScanFile,0);
+    dir = Lightmap_GetDir();
     File_ScanDir(dir);
     intValue5 = 0;
     if (0 < globalData_00a83a08) {
@@ -46,8 +47,9 @@ uint32_t LightmapInfo_MakeName(int32_t listItem)
     }
     if ((globalData_00a83978 == 0) && (!byteValue1)) {
       Game_DataSymbolLoad(listItem + 0x78,string_s_05d_0054f090,&globalPointer_globalData_0054f098,intValue4);
-      return 0;
+      return;
     }
     intValue4 = intValue4 + 1;
   } while( true );
+
 }

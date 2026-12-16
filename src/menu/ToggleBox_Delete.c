@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Delete
  * Module    : menu
- * Signature : uint32_t ToggleBox_Delete(int32_t textBox)
+ * Signature : void ToggleBox_Delete(ToggleBox * tb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Delete(int32_t textBox)
+void ToggleBox_Delete(ToggleBox * tb)
 {
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
   int32_t deactivateEvent;
 
   if (*(int32_t *)(textBox + 0x9c) != 0) {
-    Text_Free(*(int32_t *)(textBox + 0x9c));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(textBox + 0x9c)));
   }
   if (*(int32_t *)(textBox + 0xa0) != 0) {
-    Text_Free(*(int32_t *)(textBox + 0xa0));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(textBox + 0xa0)));
   }
-  Task_Delete(*(uint32_t *)(textBox + 0x94));
-  Task_Delete(*(uint32_t *)(textBox + 0x98));
-  VarString_Free(textBox + 0xac);
-  VarString_Free(textBox + 0xfc);
+  Task_Delete((Task *)(uintptr_t)(*(uint32_t *)(textBox + 0x94)));
+  Task_Delete((Task *)(uintptr_t)(*(uint32_t *)(textBox + 0x98)));
+  VarString_Free((VarString *)(uintptr_t)(textBox + 0xac));
+  VarString_Free((VarString *)(uintptr_t)(textBox + 0xfc));
   deactivateEvent = Level_GetDeactivateEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(textBox + 0x1c)])(textBox);
-  return 0;
+  return;
+
 }

@@ -23,9 +23,9 @@ uint32_t SlideBar_Cleanup(int32_t param1)
   int32_t saveEvent;
   uint32_t * uintPtr5;
 
-  expr = VarString_HasExpr(param1 + 0x108);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(param1 + 0x108));
   if (expr != '\0') {
-    VarString_EvalReal(param1 + 0x108,param1);
+    VarString_EvalReal((VarString *)(uintptr_t)(param1 + 0x108), (Task *)(uintptr_t)(param1));
   }
   uintPtr5 = *(uint32_t **)(param1 + 8);
   if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {

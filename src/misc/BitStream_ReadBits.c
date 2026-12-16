@@ -3,7 +3,7 @@
  *
  * Name      : BitStream_ReadBits
  * Module    : misc
- * Signature : uint32_t BitStream_ReadBits(uint32_t * baseValue, int32_t count)
+ * Signature : uint32_t BitStream_ReadBits(BitStream * bs, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t BitStream_ReadBits(uint32_t * baseValue, int32_t count)
+uint32_t BitStream_ReadBits(BitStream * bs, int arg2)
 {
+  uint32_t * baseValue = (uint32_t *)igi_ptr((uintptr_t)(bs));
+  int32_t count = (int32_t)(arg2);
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -24,7 +26,7 @@ uint32_t BitStream_ReadBits(uint32_t * baseValue, int32_t count)
   uintValue2 = 0;
   uintValue3 = 1 << (count - 1U & 0x1f);
   if (uintValue3 == 0) {
-    return 0;
+    return (uint32_t)(0);
   }
   do {
     uintValue1 = baseValue[1];
@@ -41,5 +43,6 @@ uint32_t BitStream_ReadBits(uint32_t * baseValue, int32_t count)
       baseValue[1] = 0x80;
     }
   } while (uintValue3 != 0);
-  return uintValue2;
+  return (uint32_t)(uintValue2);
+
 }

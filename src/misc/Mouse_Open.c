@@ -3,7 +3,7 @@
  *
  * Name      : Mouse_Open
  * Module    : misc
- * Signature : uint32_t Mouse_Open(void)
+ * Signature : void Mouse_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Mouse_Open(void)
+void Mouse_Open(void)
 {
   uint32_t hInstance;
   int32_t intValue2;
@@ -25,7 +25,7 @@ uint32_t Mouse_Open(void)
   hInstance = AppContext_GethInstance(0x700,&globalData_005349d0,&globalData_005c8e14,0);
   intValue2 = ImportThunk_DirectInputCreateEx(hInstance);
   if (intValue2 != 0) {
-    Error_Show(string_Could_not_create_DirectInput_mou_005421f0);
+    Error_Show((const char *)(uintptr_t)(string_Could_not_create_DirectInput_mou_005421f0));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -33,14 +33,14 @@ uint32_t Mouse_Open(void)
   intValue2 = (**(CodePointer **)(uintptr_t)(int64_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e14)) + 0x24)))
                     (globalData_005c8e14,&globalData_00534910,&globalData_005349b0,&globalData_005c8e1c,0);
   if (intValue2 != 0) {
-    Error_Show(string_Could_not_create_DirectInput_dev_005421c4);
+    Error_Show((const char *)(uintptr_t)(string_Could_not_create_DirectInput_dev_005421c4));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
   intValue2 = (**(CodePointer **)(uintptr_t)(int64_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e1c)) + 0x2c)))(globalData_005c8e1c,&globalData_005348b0);
   if (intValue2 != 0) {
-    Error_Show(string_Could_not_set_data_format_for_mo_0054219c);
+    Error_Show((const char *)(uintptr_t)(string_Could_not_set_data_format_for_mo_0054219c));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -54,10 +54,11 @@ uint32_t Mouse_Open(void)
     globalData_005c8e0c = 0;
     globalData_005c8e08 = 0;
     AppMain_AddWinProcCallback(Mouse_WinProcCB);
-    return 0;
+    return;
   }
-  Error_Show(string_Could_not_set_cooperative_level_f_0054216c);
+  Error_Show((const char *)(uintptr_t)(string_Could_not_set_cooperative_level_f_0054216c));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

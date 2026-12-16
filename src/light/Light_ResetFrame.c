@@ -3,7 +3,7 @@
  *
  * Name      : Light_ResetFrame
  * Module    : light
- * Signature : uint32_t Light_ResetFrame(void)
+ * Signature : void Light_ResetFrame(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "light.h"
 
-uint32_t Light_ResetFrame(void)
+void Light_ResetFrame(void)
 {
   globalData_00b041d0 = 0;
   globalData_00b04260 = 0;
   globalData_00b0425c = 0;
-  return 0;
+  return;
+
 }

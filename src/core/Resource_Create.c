@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Create
  * Module    : core
- * Signature : uint32_t * Resource_Create(uint32_t name, uint32_t info, uint32_t * data, uint32_t size, uint32_t type, uint32_t * time)
+ * Signature : Resource * Resource_Create(const char * arg1, const char * arg2, void * arg3, int arg4, int arg5, const int * arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "core.h"
 
-uint32_t * Resource_Create(uint32_t name, uint32_t info, uint32_t * data, uint32_t size, uint32_t type, uint32_t * time)
+Resource * Resource_Create(const char * arg1, const char * arg2, void * arg3, int arg4, int arg5, const int * arg6)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t info = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(arg3));
+  uint32_t size = (uint32_t)(arg4);
+  uint32_t type = (uint32_t)(arg5);
+  uint32_t * time = (uint32_t *)igi_ptr((uintptr_t)(arg6));
   char * charPtr1;
   char * charPtr2;
   uint32_t uintValue3;
@@ -28,7 +34,7 @@ uint32_t * Resource_Create(uint32_t name, uint32_t info, uint32_t * data, uint32
   *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + (int32_t)uintPtr6)) = globalData_00943e28;
   globalData_00943e28 = globalData_00943e28 + 1;
   charPtr1 = (char *)(uintPtr6 + 0xe);
-  String_ToUpper(charPtr1,name);
+  String_ToUpper((char *)(uintptr_t)(charPtr1), (const char *)(uintptr_t)(name));
   charValue4 = *charPtr1;
   if (charValue4 != '\0') {
     charPtr2 = charPtr1;
@@ -60,14 +66,15 @@ uint32_t * Resource_Create(uint32_t name, uint32_t info, uint32_t * data, uint32
   uintPtr6[5] = uintPtr6 + 6;
   uintPtr6[7] = uintPtr6 + 5;
   uintPtr6[6] = 0;
-  List_AddTail(&globalData_00943e38,uintPtr6);
+  List_AddTail((List *)(uintptr_t)(&globalData_00943e38), (Node *)(uintptr_t)(uintPtr6));
   uintPtr6[4] = uintPtr6;
   if (time == (uint32_t *)0x0) {
     uintPtr6[0x8f] = 0;
     uintPtr6[0x90] = 0;
-    return uintPtr6;
+    return (Resource *)(uintPtr6);
   }
   uintPtr6[0x8f] = *time;
   uintPtr6[0x90] = time[1];
-  return uintPtr6;
+  return (Resource *)(uintPtr6);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_Load
  * Module    : world
- * Signature : uint32_t Terrain_Load(int32_t task, char * path)
+ * Signature : void Terrain_Load(Terrain * t, const char * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Terrain_Load(int32_t task, char * path)
+void Terrain_Load(Terrain * t, const char * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  char * path = (char *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t intValue2;
   uint32_t * alloc;
@@ -180,7 +182,7 @@ uint32_t Terrain_Load(int32_t task, char * path)
     charPtr11 = charPtr11 + 1;
     charPtr13 = charPtr13 + 1;
   }
-  intValue7 = Resource_Exists(localVar_80);
+  intValue7 = Resource_Exists((const char *)(uintptr_t)(localVar_80));
   if (intValue7 == 0) {
     *(uint32_t *)(task + 0xdd0) = 0;
   }
@@ -391,11 +393,11 @@ uint32_t Terrain_Load(int32_t task, char * path)
   }
   Script_RegisterFunction(string_CreateTerrainMaterial_005481b4,CreateTerrainMaterial,0,0xe2);
   Script_RegisterFunction(string_CreateTerrainTileMap_0054819c,CreateTerrainTileMap,0,0x41);
-  alloc2 = Script_Load(localVar_80);
-  Script_Run(alloc2);
-  Script_Free(alloc2);
-  Script_UnregisterSymbol(string_CreateTerrainMaterial_005481b4);
-  Script_UnregisterSymbol(string_CreateTerrainTileMap_0054819c);
+  alloc2 = Script_Load((const char *)(uintptr_t)(localVar_80));
+  Script_Run((Script *)(uintptr_t)(alloc2));
+  Script_Free((Script *)(uintptr_t)(alloc2));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_CreateTerrainMaterial_005481b4));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_CreateTerrainTileMap_0054819c));
   localVar_84 = localVar_84 >> 5;
   if (localVar_84 != 0) {
     intValue7 = 0;
@@ -426,6 +428,7 @@ uint32_t Terrain_Load(int32_t task, char * path)
     intValue7 = intValue7 + 0x10;
     *(uint32_t *)(*(int32_t *)(task + 0xdc0) + -0x10 + intValue7) = 0;
   } while (intValue7 < 0x1000);
-  Terrain_InvalidateLighting(task);
-  return 0;
+  Terrain_InvalidateLighting((Terrain *)(uintptr_t)(task));
+  return;
+
 }

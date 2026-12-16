@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Init
  * Module    : world
- * Signature : uint32_t TerrainLightMap_Init(void)
+ * Signature : void TerrainLightMap_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t TerrainLightMap_Init(void)
+void TerrainLightMap_Init(void)
 {
   uint16_t extraOutVar;
   uint32_t tableEvent;
@@ -48,8 +48,8 @@ uint32_t TerrainLightMap_Init(void)
   uint8_t localVar_3c [8];
   uint8_t localVar_34 [52];
 
-  Random_Init(&globalData_00a76cd0);
-  Random_Seed(&globalData_00a76cd0,0x19111911);
+  Random_Init((Random *)(uintptr_t)(&globalData_00a76cd0));
+  Random_Seed((Random *)(uintptr_t)(&globalData_00a76cd0), (unsigned int)(0x19111911));
   tableEvent = TaskType_New(string_TerrainLightMap_0054e304,0x110,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0
                            );
   globalData_00a76cdc = (uint16_t)tableEvent;
@@ -70,7 +70,7 @@ uint32_t TerrainLightMap_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar11) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),4,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),5,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),0xf,TerrainLightMap_Show);
-  globalData_00a76d04 = ParamTable_New(0xf);
+  globalData_00a76d04 = ParamTable_New((int)(0xf));
   tableEvent = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a76d04,localVar_110,localVar_a0,tableEvent);
   tableEvent = Param_Int32(7,0);
@@ -102,5 +102,6 @@ uint32_t TerrainLightMap_Init(void)
   tableEvent = Param_Bool8(6,0);
   ParamTable_Add(globalData_00a76d04,localVar_110,localVar_44,tableEvent);
   globalData_00b97d24 = 0;
-  return 0;
+  return;
+
 }

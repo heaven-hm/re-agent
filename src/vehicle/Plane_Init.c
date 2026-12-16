@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Init
  * Module    : vehicle
- * Signature : uint32_t Plane_Init(void)
+ * Signature : void Plane_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_Init(void)
+void Plane_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -48,7 +48,7 @@ uint32_t Plane_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053bee8) & 0xFFFFULL))),type);
   type = Param_GetChangedEvent(Plane_ParamsChanged);
   TaskType_SetHandler(_globalData_0053bee8 & 0xffff,type);
-  type = Sound_GetInfoEvent(Plane_GetSoundInfo);
+  type = Sound_GetInfoEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053bee8) & 0xFFFFULL))),type);
   type = Vehicle_GetControlEvent(Plane_Control);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0053bee8) & 0xFFFFULL))),type);
@@ -62,7 +62,7 @@ uint32_t Plane_Init(void)
   TaskType_SetHandler(_globalData_0053bee8 & 0xffff,type);
   type = Vehicle_GetSaveEvent(Plane_SaveState);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053bee8) & 0xFFFFULL))),type);
-  globalData_0057bd54 = ParamTable_New(10);
+  globalData_0057bd54 = ParamTable_New((int)(10));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057bd54,localVar_888,localVar_720,type);
   type = Param_Real32x9(7,0);
@@ -83,7 +83,8 @@ uint32_t Plane_Init(void)
   ParamTable_Add(globalData_0057bd54,localVar_888,localVar_1af,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057bd54,localVar_888,localVar_50,type);
-  Script_RegisterConstant(string_TASKTYPE_PLANE_0053bfb4,_globalData_0053bee8 & 0xffff);
-  Random_Init(&globalData_0057bd48);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_PLANE_0053bfb4), (int)(_globalData_0053bee8 & 0xffff));
+  Random_Init((Random *)(uintptr_t)(&globalData_0057bd48));
+  return;
+
 }

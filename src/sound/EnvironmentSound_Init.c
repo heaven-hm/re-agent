@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_Init
  * Module    : sound
- * Signature : uint32_t EnvironmentSound_Init(void)
+ * Signature : void EnvironmentSound_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-uint32_t EnvironmentSound_Init(void)
+void EnvironmentSound_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -38,7 +38,7 @@ uint32_t EnvironmentSound_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(EnvironmentSound_Changed);
   TaskType_SetHandler(globalData_0057bdb0,rootType);
-  globalData_0057bda8 = ParamTable_New(5);
+  globalData_0057bda8 = ParamTable_New((int)(5));
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057bda8,localVar_5c,&localVar_3c,rootType);
   rootType = Param_Bool8(7,0);
@@ -49,5 +49,6 @@ uint32_t EnvironmentSound_Init(void)
   ParamTable_Add(globalData_0057bda8,localVar_5c,&localVar_39,rootType);
   rootType = Param_String16(7,0);
   ParamTable_Add(globalData_0057bda8,localVar_5c,localVar_38,rootType);
-  return 0;
+  return;
+
 }

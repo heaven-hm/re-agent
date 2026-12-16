@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_ContactFriction
  * Module    : physics
- * Signature : uint32_t PhysicsObj_ContactFriction(int32_t object, uint32_t world, uint32_t num, uint32_t push, int32_t itemIndex, uint32_t result, uint32_t damp)
+ * Signature : void PhysicsObj_ContactFriction(PhysObj * o, void * arg2, const float * n, float arg4, int k, const float * r, float arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,16 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_ContactFriction(int32_t object, uint32_t world, uint32_t num, uint32_t push, int32_t itemIndex, uint32_t result, uint32_t damp)
+void PhysicsObj_ContactFriction(PhysObj * o, void * arg2, const float * n, float arg4, int k, const float * r, float arg7)
 {
-  Body_ApplyFriction(object + 0xf0,num,push,
-                     *(uint32_t *)(object + 0x1dc + itemIndex * 0x38),damp);
-  return 0;
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t world = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t num = (uint32_t)igi_guest_addr((const void *)(n));
+  uint32_t push = (uint32_t)(arg4);
+  int32_t itemIndex = (int32_t)(k);
+  uint32_t result = (uint32_t)igi_guest_addr((const void *)(r));
+  uint32_t damp = (uint32_t)(arg7);
+  Body_ApplyFriction((Body *)(uintptr_t)(object + 0xf0), (const float *)(uintptr_t)(num), (float)(push), (float)(*(uint32_t *)(object + 0x1dc + itemIndex * 0x38)), (float)(damp));
+  return;
+
 }

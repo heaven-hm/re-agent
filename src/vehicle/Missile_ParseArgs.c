@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ParseArgs
  * Module    : vehicle
- * Signature : uint32_t Missile_ParseArgs(uint32_t task, int32_t * message)
+ * Signature : void Missile_ParseArgs(Task * t, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_ParseArgs(uint32_t task, int32_t * message)
+void Missile_ParseArgs(Task * t, void ** msg)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -32,39 +34,39 @@ uint32_t Missile_ParseArgs(uint32_t task, int32_t * message)
   (*(CodePointer *)(&globalData_00a96ae0)[(parseEvent & 0xff) * 0x180 + (type & 0xffff)])(task,message);
   intValue3 = message[2];
   message[2] = intValue3 + 1;
-  argInt = Script_GetArgInt(intValue2,intValue3);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(intValue2), (int)(intValue3));
   *(uint32_t *)(intValue1 + 0x118) = argInt;
   intValue3 = message[2];
   message[2] = intValue3 + 1;
-  argInt = Script_GetArgInt(intValue2,intValue3);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(intValue2), (int)(intValue3));
   *(uint32_t *)(intValue1 + 0x11c) = argInt;
   intValue3 = message[2];
   message[2] = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(intValue2,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue2), (int)(intValue3));
   *(float *)(intValue1 + 0x120) = (float)argReal;
   intValue3 = message[2];
   message[2] = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(intValue2,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue2), (int)(intValue3));
   *(float *)(intValue1 + 0x124) = (float)(argReal * (long double)0.033333335);
   intValue3 = message[2];
   message[2] = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(intValue2,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue2), (int)(intValue3));
   *(float *)(intValue1 + 0x128) = (float)argReal;
   intValue3 = message[2];
   message[2] = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(intValue2,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue2), (int)(intValue3));
   *(float *)(intValue1 + 300) = (float)(argReal * (long double)4096.0);
   intValue3 = message[2];
   message[2] = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(intValue2,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue2), (int)(intValue3));
   *(float *)(intValue1 + 0x130) = (float)(argReal * (long double)4096.0);
   intValue3 = message[2];
   message[2] = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(intValue2,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue2), (int)(intValue3));
   *(float *)(intValue1 + 0x134) = (float)argReal;
   intValue3 = message[2];
   message[2] = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(intValue2,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue2), (int)(intValue3));
   *(float *)(intValue1 + 0x138) = (float)argReal;
   intValue3 = message[2];
   message[2] = intValue3 + 1;
@@ -72,7 +74,8 @@ uint32_t Missile_ParseArgs(uint32_t task, int32_t * message)
   intValue3 = message[2];
   message[2] = intValue3 + 1;
   Script_GetArgString(intValue2,intValue3,intValue1 + 0x23c,0x10);
-  argInt = Game_AddSprite(intValue1 + 0x13c);
+  argInt = Game_AddSprite((const char *)(uintptr_t)(intValue1 + 0x13c));
   *(uint32_t *)(intValue1 + 0x24c) = argInt;
-  return 0;
+  return;
+
 }

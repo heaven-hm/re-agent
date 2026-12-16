@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Init
  * Module    : editvariable
- * Signature : uint32_t EditVariable_Init(void)
+ * Signature : void EditVariable_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editvariable.h"
 
-uint32_t EditVariable_Init(void)
+void EditVariable_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -44,7 +44,7 @@ uint32_t EditVariable_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005410d0) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(EditVariable_Deactivate);
   TaskType_SetHandler2(globalData_005410d0,type);
-  globalData_005c8a9c = ParamTable_New(4);
+  globalData_005c8a9c = ParamTable_New((int)(4));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005c8a9c,localVar_e0,localVar_c0,type);
   type = Param_Int32(7,0);
@@ -53,5 +53,6 @@ uint32_t EditVariable_Init(void)
   ParamTable_Add(globalData_005c8a9c,localVar_e0,localVar_a8,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_005c8a9c,localVar_e0,localVar_58,type);
-  return 0;
+  return;
+
 }

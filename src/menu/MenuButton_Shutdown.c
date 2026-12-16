@@ -3,7 +3,7 @@
  *
  * Name      : MenuButton_Shutdown
  * Module    : menu
- * Signature : uint32_t MenuButton_Shutdown(void)
+ * Signature : void MenuButton_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t MenuButton_Shutdown(void)
+void MenuButton_Shutdown(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_0057bbfc);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057bbfc));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL)))));
   globalData_0053b7f0 = 0x181;
-  return 0;
+  return;
+
 }

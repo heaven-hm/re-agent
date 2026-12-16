@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Delete
  * Module    : transparencylist
- * Signature : uint32_t TransparencyList_Delete(int32_t length)
+ * Signature : void TransparencyList_Delete(TransparencyList * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "transparencylist.h"
 
-uint32_t TransparencyList_Delete(int32_t length)
+void TransparencyList_Delete(TransparencyList * l)
 {
-  DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length,0xffffffff);
-  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  DynCube_ListRemove((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68))))), (DynCubeObj *)(uintptr_t)(length), (int)(0xffffffff));
+  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))))));
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = 0;
-  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))));
+  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x78))))));
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = 0;
-  return 0;
+  return;
+
 }

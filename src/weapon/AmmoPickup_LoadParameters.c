@@ -33,8 +33,8 @@ uint32_t AmmoPickup_LoadParameters(int32_t param1)
   localVar_14 = 0;
   localVar_10 = 0;
   localVar_c = 0;
-  taskList2 = Game_GetTaskList2(param1);
-  QTaskList_Add(taskList2);
+  taskList2 = Game_GetTaskList2();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList2)), (void *)(uintptr_t)((void *)0));
   taskList2 = Game_GetWorld(param1,0);
   RigidDynCubeObj_Init(taskList2);
   if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {

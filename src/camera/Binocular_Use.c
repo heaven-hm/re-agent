@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Use
  * Module    : camera
- * Signature : uint32_t Binocular_Use(int32_t valueB, int32_t valueA)
+ * Signature : void Binocular_Use(Binocular * b, WeaponUseArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_Use(int32_t valueB, int32_t valueA)
+void Binocular_Use(Binocular * b, WeaponUseArg * a)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
   uint32_t * uintPtr2;
   int32_t * ptrVal3;
@@ -53,12 +55,12 @@ uint32_t Binocular_Use(int32_t valueB, int32_t valueA)
   if (*(char *)(intValue5 + 0xcf5) != '\0') {
     *(uint32_t *)(valueB + 0x1b0) = 0;
     *(uint32_t *)(valueB + 0x1b8) = 0;
-    return 0;
+    return;
   }
   if ((*(int32_t *)(valueA + 0x14) == 0) || (*(int32_t *)(valueB + 0x1b8) != 0)) {
 label_00470b9f:
     *(uint32_t *)(valueB + 0x1b8) = 0;
-    return 0;
+    return;
   }
   if (*(uint32_t **)(valueA + 4) != (uint32_t *)0x0) {
     uintPtr10 = *(uint32_t **)(valueA + 4);
@@ -80,7 +82,7 @@ label_00470b9f:
     *(uint32_t *)(valueB + 0x170) = *(uint32_t *)(*(int32_t *)(valueA + 8) + 0x1c);
   }
   if (*(int32_t *)(valueB + 0x1b0) == 0) {
-    HumanView_SetZoomed(*(uint32_t *)(intValue5 + 0x4ec));
+    HumanView_SetZoomed((HumanView *)(uintptr_t)(*(uint32_t *)(intValue5 + 0x4ec)));
     *(uint32_t *)(uintptr_t)(int64_t)((intValue1 + 0x1e4)) = *uintPtr2;
     *(uint32_t *)(valueB + 0x1b4) = 0;
     *(uint32_t *)(valueB + 0x1b0) = 1;
@@ -104,26 +106,27 @@ label_00470b9f:
 label_00470ae3:
       *(float *)(uintptr_t)(int64_t)((intValue1 + 0x1e4)) = floatValue4;
       if ((*(int32_t **)(valueB + 0x1c4) == (int32_t *)0x0) || (**(int32_t **)(valueB + 0x1c4) == 0)) {
-        Binocular_StopSound(valueB);
+        Binocular_StopSound((Binocular *)(uintptr_t)(valueB));
         intValue5 = Sound_Play(intValue5,string_bin_zoom_1_0053ff78);
         if (intValue5 == 0) {
           *(uint32_t *)(valueB + 0x1b8) = 0;
-          return 0;
+          return;
         }
-        uintValue6 = TaskRef_Add(intValue5);
+        uintValue6 = TaskRef_Add((Task *)(uintptr_t)(intValue5));
         *(uint32_t *)(valueB + 0x1b8) = 0;
         *(uint32_t *)(valueB + 0x1c4) = uintValue6;
-        return 0;
+        return;
       }
       goto label_00470a62;
     }
   }
   else {
     *(uint32_t *)(uintptr_t)(int64_t)((intValue1 + 0x1e4)) = *uintPtr2;
-    Binocular_StopSound(valueB);
+    Binocular_StopSound((Binocular *)(uintptr_t)(valueB));
   }
-  Binocular_StopSound(valueB);
+  Binocular_StopSound((Binocular *)(uintptr_t)(valueB));
 label_00470a62:
   *(uint32_t *)(valueB + 0x1b8) = 0;
-  return 0;
+  return;
+
 }

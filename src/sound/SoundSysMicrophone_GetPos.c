@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_GetPos
  * Module    : sound
- * Signature : int32_t SoundSysMicrophone_GetPos(int32_t matrix)
+ * Signature : double * SoundSysMicrophone_GetPos(SoundSysMicrophone * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "sound.h"
 
-int32_t SoundSysMicrophone_GetPos(int32_t matrix)
+double * SoundSysMicrophone_GetPos(SoundSysMicrophone * m)
 {
-  return matrix + 0x48;
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  return (double *)igi_guest_ptr((uint32_t)(matrix + 0x48));
+
 }

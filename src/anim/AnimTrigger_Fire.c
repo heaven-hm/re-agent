@@ -3,7 +3,7 @@
  *
  * Name      : AnimTrigger_Fire
  * Module    : anim
- * Signature : uint32_t AnimTrigger_Fire(int32_t itemId, uint32_t object, uint32_t position)
+ * Signature : void AnimTrigger_Fire(int id, void * obj, void * pos)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t AnimTrigger_Fire(int32_t itemId, uint32_t object, uint32_t position)
+void AnimTrigger_Fire(int id, void * obj, void * pos)
 {
+  int32_t itemId = (int32_t)(id);
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(obj));
+  uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t localVar_c;
@@ -30,7 +33,7 @@ uint32_t AnimTrigger_Fire(int32_t itemId, uint32_t object, uint32_t position)
       intValue1 = intValue1 + 1;
       ptrVal2 = ptrVal2 + 3;
       if (globalData_00a5ef84 <= intValue1) {
-        return 0;
+        return;
       }
     }
     localVar_c = object;
@@ -40,5 +43,6 @@ uint32_t AnimTrigger_Fire(int32_t itemId, uint32_t object, uint32_t position)
               [(uint32_t)*(uint16_t *)(&globalData_00a5ec84 + intValue1 * 0xc) + (_globalData_0054db80 & 0xff) * 0x180])
               (0,&localVar_c);
   }
-  return 0;
+  return;
+
 }

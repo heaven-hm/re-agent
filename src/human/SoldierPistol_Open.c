@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_Open
  * Module    : human
- * Signature : uint32_t SoldierPistol_Open(void)
+ * Signature : void SoldierPistol_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_Open(void)
+void SoldierPistol_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -32,7 +32,7 @@ uint32_t SoldierPistol_Open(void)
   type = Human_GetType(0,0);
   type = TaskType_New(string_HumanSoldierPistol_0053ebf8,0xd50,type);
   globalData_005bdaa8 = (uint16_t)type;
-  TaskType_SetFlags(type,1);
+  TaskType_SetFlags((uint16_t)(type), (uint32_t)(1));
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdaa8) & 0xFFFFULL))),0,SoldierPistol_CreateHandler);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdaa8) & 0xFFFFULL))),1,Human_RunBase);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005bdaa8) & 0xFFFFULL))),2,Soldier_DeleteHandler);
@@ -50,12 +50,13 @@ uint32_t SoldierPistol_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_005bdaa8) & 0xFFFFULL))),type);
   type = FlashBang_GetEvent(Task_Nothing);
   TaskType_SetHandler(globalData_005bdaa8,type);
-  type = Human_GetParamTable(2);
-  globalData_005bdaa4 = ParamTable_Extend(type);
+  type = Human_GetParamTable();
+  globalData_005bdaa4 = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_005bdaa4,localVar_d50,localVar_58,type);
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_005bdaa4,localVar_d50,localVar_54,type);
   _globalData_005bdab0 = 0;
-  return 0;
+  return;
+
 }

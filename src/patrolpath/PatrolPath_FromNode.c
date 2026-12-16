@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_FromNode
  * Module    : patrolpath
- * Signature : int32_t PatrolPath_FromNode(int32_t num)
+ * Signature : PatrolPath * PatrolPath_FromNode(Node * n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "patrolpath.h"
 
-int32_t PatrolPath_FromNode(int32_t num)
+PatrolPath * PatrolPath_FromNode(Node * n)
 {
-  return num + -0x20;
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  return (PatrolPath *)igi_guest_ptr((uint32_t)(num + -0x20));
+
 }

@@ -20,6 +20,6 @@ uint32_t FadeOutStart_New(uint32_t parent)
   uint32_t uintValue1;
 
   uintValue1 = Task_New(parent,globalData_00a5ec70,0);
-  FadeOut_InitTask(uintValue1);
+  FadeOut_InitTask((FadeOut *)(uintptr_t)(uintValue1));
   return uintValue1;
 }

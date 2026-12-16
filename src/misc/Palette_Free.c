@@ -3,7 +3,7 @@
  *
  * Name      : Palette_Free
  * Module    : misc
- * Signature : uint32_t Palette_Free(uint32_t * param)
+ * Signature : void Palette_Free(Palette * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Palette_Free(uint32_t * param)
+void Palette_Free(Palette * p)
 {
+  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
   RenderMode_Call(*param,globalData_00a84a40,param);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Offscreen_GetMode
  * Module    : offscreen
- * Signature : uint32_t Offscreen_GetMode(void)
+ * Signature : int Offscreen_GetMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "offscreen.h"
 
-uint32_t Offscreen_GetMode(void)
+int Offscreen_GetMode(void)
 {
-  return globalData_006e5bb8;
+  return (int)(globalData_006e5bb8);
+
 }

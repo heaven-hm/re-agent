@@ -3,7 +3,7 @@
  *
  * Name      : Mem_SetDefaultMode
  * Module    : mem
- * Signature : uint32_t Mem_SetDefaultMode(void)
+ * Signature : void Mem_SetDefaultMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "mem.h"
 
-uint32_t Mem_SetDefaultMode(void)
+void Mem_SetDefaultMode(void)
 {
   globalData_009422fd = 1;
-  return 0;
+  return;
+
 }

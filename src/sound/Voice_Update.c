@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Update
  * Module    : sound
- * Signature : uint32_t Voice_Update(int32_t vector)
+ * Signature : char Voice_Update(Voice * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t Voice_Update(int32_t vector)
+char Voice_Update(Voice * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -35,7 +36,7 @@ uint32_t Voice_Update(int32_t vector)
   *(int32_t *)(intValue2 + 0x20) = intValue4;
   if ((uintValue5 == 1) && (*(int32_t *)(intValue2 + 0x2c) < globalData_00c28c5c)) {
     *(uint32_t *)(intValue2 + 0x3c) = 2;
-    return 0;
+    return (char)(0);
   }
   if ((uintValue5 == 0) || (uintValue5 == 1)) {
     if (*(int32_t *)(intValue2 + 0x28) < intValue4) {
@@ -48,13 +49,14 @@ uint32_t Voice_Update(int32_t vector)
     uintValue6 = uintValue5;
     while( true ) {
       if ((int32_t)uintValue6 < 1) {
-        return ((uint32_t)(((uint64_t)((int3)(uintValue5 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+        return (char)(((uint32_t)(((uint64_t)((int3)(uintValue5 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
       }
-      Voice_Fill(intValue2,intValue3);
+      Voice_Fill((Voice *)(uintptr_t)(intValue2), (int)(intValue3));
       uintValue5 = *(uint32_t *)(intValue2 + 0x3c);
       if (uintValue5 == 0xffffffff) break;
       uintValue6 = uintValue6 - 1;
     }
   }
-  return uintValue5 & 0xffffff00;
+  return (char)(uintValue5 & 0xffffff00);
+
 }

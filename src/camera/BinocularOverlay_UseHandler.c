@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_UseHandler
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_UseHandler(int32_t object, int32_t message)
+ * Signature : void BinocularOverlay_UseHandler(BinocularOverlay * o, WeaponUseMsg * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_UseHandler(int32_t object, int32_t message)
+void BinocularOverlay_UseHandler(BinocularOverlay * o, WeaponUseMsg * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t intValue1;
   int32_t intValue2;
   float * floatPtr3;
@@ -51,7 +53,7 @@ uint32_t BinocularOverlay_UseHandler(int32_t object, int32_t message)
     floatPtr3 = floatPtr3 + 1;
     floatPtr5 = floatPtr5 + 1;
   }
-  Matrix_SetEuler(&stackFloat_50,0x4096cbe4,0,0);
+  Matrix_SetEuler((Matrix *)(uintptr_t)(&stackFloat_50), (float)(0x4096cbe4), (float)(0), (float)(0));
   afStack_28[0] =
        stackFloat_44 * *(float *)(object + 0x3c) +
        stackFloat_50 * *floatPtr6 + stackFloat_38 * *(float *)(object + 0x40);
@@ -89,5 +91,6 @@ uint32_t BinocularOverlay_UseHandler(int32_t object, int32_t message)
     uintPtr7 = uintPtr7 + 1;
   }
   *(uint32_t *)(object + 0x78) = *(uint32_t *)(uintptr_t)(int64_t)((intValue1 + 0x1e4));
-  return 0;
+  return;
+
 }

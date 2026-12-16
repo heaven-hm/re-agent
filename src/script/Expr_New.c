@@ -3,7 +3,7 @@
  *
  * Name      : Expr_New
  * Module    : script
- * Signature : uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
+ * Signature : Expr * Expr_New(int arg1, void * arg2, int arg3, Expr * arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "script.h"
 
-uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
+Expr * Expr_New(int arg1, void * arg2, int arg3, Expr * arg4)
 {
+  int32_t type = (int32_t)(arg1);
+  char * data = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t line = (int32_t)(arg3);
+  int32_t prev = (int32_t)igi_guest_addr((const void *)(arg4));
   char charValue1;
   uint8_t uintValue2;
   uint32_t * alloc;
@@ -72,7 +76,7 @@ uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
   switch(igi_float_bits(type)) {
   case 1065353216u:
     alloc[2] = *(uint32_t *)data;
-    return alloc;
+    return (Expr *)(alloc);
   case 1073741824u:
     alloc[2] = alloc + 10;
     if (prev != 0) {
@@ -136,17 +140,17 @@ uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
         if (*(int32_t *)(charPtr7 + 0x18) == prev) {
           *(uint32_t **)(charPtr7 + 0x18) = alloc;
           alloc[8] = *(uint32_t *)(prev + 0x20);
-          Expr_Free(prev);
-          return alloc;
+          Expr_Free((Expr *)(uintptr_t)(prev));
+          return (Expr *)(alloc);
         }
         if (*(int32_t *)(charPtr7 + 0x1c) == prev) {
           *(uint32_t **)(charPtr7 + 0x1c) = alloc;
           alloc[8] = *(uint32_t *)(prev + 0x20);
-          Expr_Free(prev);
-          return alloc;
+          Expr_Free((Expr *)(uintptr_t)(prev));
+          return (Expr *)(alloc);
         }
         if (*charPtr7 != '\x06') {
-          Error_Show(string_Internal_error_005476e8);
+          Error_Show((const char *)(uintptr_t)(string_Internal_error_005476e8));
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
@@ -154,14 +158,14 @@ uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
         *(uint32_t **)(charPtr7 + 8) = alloc;
         alloc[8] = *(uint32_t *)(prev + 0x20);
       }
-      Expr_Free(prev);
-      return alloc;
+      Expr_Free((Expr *)(uintptr_t)(prev));
+      return (Expr *)(alloc);
     }
     break;
   case 1077936128u:
     alloc[2] = *(uint32_t *)data;
     alloc[3] = *(uint32_t *)(data + 4);
-    return alloc;
+    return (Expr *)(alloc);
   case 1084227584u:
     alloc[2] = 0;
     alloc[4] = alloc + 10;
@@ -169,20 +173,20 @@ uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
     break;
   case 1088421888u:
     *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 1)) = 0x1d;
-    uintValue2 = Expr_Precedence(0x1d);
+    uintValue2 = Expr_Precedence((int)(0x1d));
     *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 2)) = uintValue2;
   case 1082130432u:
   case 1086324736u:
     alloc[2] = data;
-    return alloc;
+    return (Expr *)(alloc);
   case 1090519040u:
     charValue1 = *data;
     *(char *)igi_ptr((uintptr_t)((intptr_t)alloc + 1)) = charValue1;
-    uintValue2 = Expr_Precedence((int32_t)charValue1);
+    uintValue2 = Expr_Precedence((int)((int32_t)charValue1));
     *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 2)) = uintValue2;
-    return alloc;
+    return (Expr *)(alloc);
   default:
-    Error_Show(string_Script_Internal_Error_Illegal_e_005476b4);
+    Error_Show((const char *)(uintptr_t)(string_Script_Internal_Error_Illegal_e_005476b4));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -209,5 +213,6 @@ uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
     charPtr7 = charPtr7 + 1;
     charPtr10 = charPtr10 + 1;
   }
-  return alloc;
+  return (Expr *)(alloc);
+
 }

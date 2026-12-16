@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyComputerEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_BodyComputerEnter(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_BodyComputerEnter(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_BodyComputerEnter(int32_t stateMachine, int32_t human)
+void HumanPlayer_BodyComputerEnter(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   *(uint8_t *)(human + 0x33d) = 1;
-  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0x3e4ccccd);
-  HumanPlayer_RequestWeaponAnim(human,4);
-  HumanView_LockPitch(*(uint32_t *)(human + 0x4ec));
-  Human_FreezeView(human);
-  Computer_New(human);
+  Human_PlayAnimSlot((Human *)(uintptr_t)(human), (int)(*(uint32_t *)(stateMachine + 0x10)), (float)(0x3e4ccccd));
+  HumanPlayer_RequestWeaponAnim((HumanPlayer *)(uintptr_t)(human), (int)(4));
+  HumanView_LockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
+  Human_FreezeView((Human *)(uintptr_t)(human));
+  Computer_New((void *)(uintptr_t)(human));
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_BodyComputerRun;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_Create
  * Module    : anim
- * Signature : uint32_t SplineObj_Create(int32_t object)
+ * Signature : void SplineObj_Create(SplineObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplineObj_Create(int32_t object)
+void SplineObj_Create(SplineObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x44)))) = 0x40490fdb;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x48)))) = 0x40490fdb;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x20)))) = 0;
@@ -37,5 +38,6 @@ uint32_t SplineObj_Create(int32_t object)
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x5c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x60)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 100)))) = 0;
-  return 0;
+  return;
+
 }

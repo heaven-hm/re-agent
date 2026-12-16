@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_ParamsChanged
  * Module    : anim
- * Signature : uint32_t AnimTask_ParamsChanged(int32_t task, char * arg)
+ * Signature : void AnimTask_ParamsChanged(AnimTask * t, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_ParamsChanged(int32_t task, char * arg)
+void AnimTask_ParamsChanged(AnimTask * t, char * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   uint32_t changedEvent;
   uint32_t * uintPtr3;
@@ -42,7 +44,8 @@ uint32_t AnimTask_ParamsChanged(int32_t task, char * arg)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  AnimTask_Seek(task,0);
-  VarString_Bind(task + 0x200f8,task);
-  return 0;
+  AnimTask_Seek((AnimTask *)(uintptr_t)(task), (int)(0));
+  VarString_Bind((VarString *)(uintptr_t)(task + 0x200f8), (Task *)(uintptr_t)(task));
+  return;
+
 }

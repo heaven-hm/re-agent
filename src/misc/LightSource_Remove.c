@@ -3,7 +3,7 @@
  *
  * Name      : LightSource_Remove
  * Module    : misc
- * Signature : uint32_t LightSource_Remove(int32_t light)
+ * Signature : void LightSource_Remove(void * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t LightSource_Remove(int32_t light)
+void LightSource_Remove(void * arg1)
 {
+  int32_t light = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -41,14 +42,15 @@ uint32_t LightSource_Remove(int32_t light)
           globalData_00a83cfc[intValue3] = intValue2;
           *(int32_t *)(globalData_00a83d0c + intValue5) = intValue1;
         }
-        return 0;
+        return;
       }
       ptrVal6 = ptrVal6 + 1;
       localVar_4 = localVar_4 + 1;
     } while (localVar_4 < globalData_00a83d00);
   }
-  Error_Show(string_Lightsource_not_found_0054f0bc);
+  Error_Show((const char *)(uintptr_t)(string_Lightsource_not_found_0054f0bc));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

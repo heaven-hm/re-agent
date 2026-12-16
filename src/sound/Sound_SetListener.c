@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetListener
  * Module    : sound
- * Signature : uint32_t Sound_SetListener(uint32_t * matrix, uint32_t * position, uint32_t * velocity)
+ * Signature : void Sound_SetListener(const float * m, const double * pos, const double * vel)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "sound.h"
 
-uint32_t Sound_SetListener(uint32_t * matrix, uint32_t * position, uint32_t * velocity)
+void Sound_SetListener(const float * m, const double * pos, const double * vel)
 {
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * velocity = (uint32_t *)igi_ptr((uintptr_t)(vel));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -38,5 +41,6 @@ uint32_t Sound_SetListener(uint32_t * matrix, uint32_t * position, uint32_t * ve
     velocity = velocity + 1;
     uintPtr2 = uintPtr2 + 1;
   }
-  return 0;
+  return;
+
 }

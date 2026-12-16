@@ -3,7 +3,7 @@
  *
  * Name      : Screen_GetFrame
  * Module    : screen
- * Signature : uint32_t Screen_GetFrame(void)
+ * Signature : int Screen_GetFrame(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "screen.h"
 
-uint32_t Screen_GetFrame(void)
+int Screen_GetFrame(void)
 {
-  return globalData_00a5ea60;
+  return (int)(globalData_00a5ea60);
+
 }

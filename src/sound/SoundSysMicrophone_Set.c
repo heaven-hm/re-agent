@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_Set
  * Module    : sound
- * Signature : uint32_t SoundSysMicrophone_Set(int32_t matrix, uint32_t * matrix2, uint32_t * position)
+ * Signature : void SoundSysMicrophone_Set(SoundSysMicrophone * m, float * arg2, double * pos)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "sound.h"
 
-uint32_t SoundSysMicrophone_Set(int32_t matrix, uint32_t * matrix2, uint32_t * position)
+void SoundSysMicrophone_Set(SoundSysMicrophone * m, float * arg2, double * pos)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  uint32_t * matrix2 = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -47,6 +50,7 @@ uint32_t SoundSysMicrophone_Set(int32_t matrix, uint32_t * matrix2, uint32_t * p
   localVar_c = 0;
   localVar_8 = 0;
   localVar_4 = 0;
-  Sound_SetListener(matrix2,position,&localVar_18);
-  return 0;
+  Sound_SetListener((const float *)(uintptr_t)(matrix2), (const double *)(uintptr_t)(position), (const double *)(uintptr_t)(&localVar_18));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QObj_GetRenderData
  * Module    : misc
- * Signature : uint32_t QObj_GetRenderData(int32_t object)
+ * Signature : void * QObj_GetRenderData(QObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t QObj_GetRenderData(int32_t object)
+void * QObj_GetRenderData(QObj * o)
 {
-  return *((uint32_t *)igi_ptr((uintptr_t)((object + 0x48))));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x48)))))))));
+
 }

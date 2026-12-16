@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Create
  * Module    : weapon
- * Signature : uint32_t GunShot_Create(int32_t text)
+ * Signature : void GunShot_Create(GunShot * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_Create(int32_t text)
+void GunShot_Create(GunShot * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint32_t * uintPtr1;
   uint32_t world;
   int32_t intValue3;
@@ -86,6 +87,7 @@ uint32_t GunShot_Create(int32_t text)
   world = PolyList_New(world);
   *(uint32_t *)(text + 0x914) = world;
   world = Game_GetWorld(text,0);
-  DynCube_ListAdd(world);
-  return 0;
+  DynCube_ListAdd((Terrain *)(uintptr_t)((Terrain *)(world)), (DynCubeObj *)(uintptr_t)((DynCubeObj *)0), (int)((int)0));
+  return;
+
 }

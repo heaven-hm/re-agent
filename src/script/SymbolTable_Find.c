@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Find
  * Module    : script
- * Signature : uint32_t SymbolTable_Find(int32_t * table, uint32_t * out, uint8_t * name)
+ * Signature : char SymbolTable_Find(SymbolTable * arg1, Symbol ** arg2, const char * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Find(int32_t * table, uint32_t * out, uint8_t * name)
+char SymbolTable_Find(SymbolTable * arg1, Symbol ** arg2, const char * arg3)
 {
+  int32_t * table = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg3));
   uint8_t byteValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -25,13 +28,13 @@ uint32_t SymbolTable_Find(int32_t * table, uint32_t * out, uint8_t * name)
   uint8_t * bytePtr6;
   bool byteValue7;
 
-  intValue4 = SymbolTable_Hash(name,table[1]);
+  intValue4 = SymbolTable_Hash((const char *)(uintptr_t)(name), (unsigned int)(table[1]));
   uintPtr2 = *((uint32_t **)igi_ptr((uintptr_t)((*table + intValue4 * 0xc))));
   uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
   do {
     if (uintPtr3 == (uint32_t *)0x0) {
       *out = 0;
-      return 0;
+      return (char)(0);
     }
     bytePtr6 = ((uint8_t *)igi_ptr((uintptr_t)(uintPtr2[2])));
     bytePtr5 = name;
@@ -54,9 +57,10 @@ label_004c0501:
 label_004c0506:
     if (intValue4 == 0) {
       *out = uintPtr2;
-      return 1;
+      return (char)(1);
     }
     uintPtr2 = uintPtr3;
     uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr3)));
   } while( true );
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarDoor_Init
  * Module    : vehicle
- * Signature : uint32_t CarDoor_Init(void)
+ * Signature : void CarDoor_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t CarDoor_Init(void)
+void CarDoor_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -43,6 +43,7 @@ uint32_t CarDoor_Init(void)
   TaskType_SetHandler(_globalData_0053babc & 0xffff,type);
   type = AIDetection_GetEvent0(VehiclePart_CollFilter);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053babc) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_CARDOOR_0053bac0,_globalData_0053babc & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_CARDOOR_0053bac0), (int)(_globalData_0053babc & 0xffff));
+  return;
+
 }

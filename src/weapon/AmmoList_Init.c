@@ -3,7 +3,7 @@
  *
  * Name      : AmmoList_Init
  * Module    : weapon
- * Signature : uint32_t AmmoList_Init(uint32_t * list)
+ * Signature : void AmmoList_Init(AmmoList * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t AmmoList_Init(uint32_t * list)
+void AmmoList_Init(AmmoList * arg1)
 {
+  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t intValue1;
 
   intValue1 = 0x20;
@@ -28,5 +29,6 @@ uint32_t AmmoList_Init(uint32_t * list)
     intValue1 = intValue1 + -1;
     list = list + 3;
   } while (intValue1 != 0);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_CollLine
  * Module    : anim
- * Signature : uint32_t BoneDynCubeObj_CollLine(double object, uint32_t * quat)
+ * Signature : void BoneDynCubeObj_CollLine(BoneDynCubeObj * obj, BoneSightQuery * q)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t BoneDynCubeObj_CollLine(double object, uint32_t * quat)
+void BoneDynCubeObj_CollLine(BoneDynCubeObj * obj, BoneSightQuery * q)
 {
+  double object = (double)igi_guest_addr((const void *)(obj));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   uint32_t register0x00000010;
   uint32_t stackFloat_00000068;
   uint32_t stackFloat_00000070;
@@ -346,7 +348,7 @@ joined_r0x004d93ec:
                           if (uintValue26 == 0xffff) {
 label_004d9471:
                             *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue24 + 0x18)) = 0;
-                            return 0;
+                            return;
                           }
                           floatPtr34 = *(float **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue24 + 0x10)) + 0xd3c + uintValue26 * 4));
                           if (fStack00000088 < 0.0) {
@@ -364,7 +366,7 @@ label_004d91f4:
               entryOffset3 = entryOffset3 + 1;
               uintPtr32 = uintPtr32 + 4;
               if (*ptrVal12 <= entryOffset3) {
-                return 0;
+                return;
               }
             } while( true );
           }
@@ -372,5 +374,6 @@ label_004d91f4:
       }
     }
   }
-  return 0;
+  return;
+
 }

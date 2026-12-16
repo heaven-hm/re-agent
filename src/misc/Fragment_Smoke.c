@@ -3,7 +3,7 @@
  *
  * Name      : Fragment_Smoke
  * Module    : misc
- * Signature : uint32_t Fragment_Smoke(int32_t filePtr)
+ * Signature : void Fragment_Smoke(Fragment * f)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t Fragment_Smoke(int32_t filePtr)
+void Fragment_Smoke(Fragment * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -50,33 +51,29 @@ uint32_t Fragment_Smoke(int32_t filePtr)
   localVar_50 = (uint32_t)(int64_t)ROUND(floatValue1 * 0.1);
   random2 = localVar_50;
   random = Game_GetRandom();
-  floatValue12 = (long double)Random_Float(random);
+  floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(random));
   localVar_50 = (uint32_t)(int64_t)ROUND((floatValue12 * (long double)0.2 + (long double)0.8) * (long double)floatValue1);
   if (*(int32_t *)(filePtr + 0x104) == 2) {
     intValue9 = *(int32_t *)(filePtr + 0xfc);
     if (floatValue5 < (float)intValue9) {
       random = Game_GetRandom();
-      floatValue12 = (long double)Random_Float(random);
-      random = Game_GetRandom(0x3f800000,random2,localVar_50);
-      floatValue13 = (long double)Random_Float(random);
-      random = Game_GetRandom((float)(floatValue13 * (long double)6.2831855));
-      floatValue13 = (long double)Random_Float(random);
-      Particle2D_Add(*(uint32_t *)(filePtr + 0x108),filePtr + 0x20,&localVar_44,
-                     (float)(floatValue12 * (long double)((((float)intValue9 - floatValue5) * 0.2) / floatValue5)),
-                     (float)(((long double)0.5 - floatValue13) * (long double)0.006283186));
+      floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(random));
+      random = Game_GetRandom();
+      floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(random));
+      random = Game_GetRandom();
+      floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(random));
+      Particle2D_Add((Particle2DTask *)(uintptr_t)((Particle2DTask *)(*(uint32_t *)(filePtr + 0x108))), (const Vec3d *)(uintptr_t)((const Vec3d *)(filePtr + 0x20)), (const float *)(uintptr_t)((const float *)(&localVar_44)), (float)((float)((float)(floatValue12 * (long double)((((float)intValue9 - floatValue5) * 0.2) / floatValue5)))), (float)((float)((float)(((long double)0.5 - floatValue13) * (long double)0.006283186))), (float)((float)0), (float)((float)0), (int)((int)0), (int)((int)0));
     }
     intValue9 = *(int32_t *)(filePtr + 0xfc);
     if ((float)intValue9 < floatValue5 * 1.5) {
       random = Game_GetRandom();
-      floatValue12 = (long double)Random_Float(random);
-      random2 = Game_GetRandom(0x3f800000,random2,localVar_50);
-      floatValue13 = (long double)Random_Float(random2);
-      random2 = Game_GetRandom((float)(floatValue13 * (long double)6.2831855));
-      floatValue13 = (long double)Random_Float(random2);
-      Particle2D_Add(*(uint32_t *)(filePtr + 0x10c),filePtr + 0x20,&localVar_44,
-                     (float)(floatValue12 * (long double)(((float)intValue9 / (floatValue5 * 1.5)) * 0.2)),
-                     (float)(((long double)0.5 - floatValue13) * (long double)0.006283186));
-      return 0;
+      floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(random));
+      random2 = Game_GetRandom();
+      floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(random2));
+      random2 = Game_GetRandom();
+      floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(random2));
+      Particle2D_Add((Particle2DTask *)(uintptr_t)((Particle2DTask *)(*(uint32_t *)(filePtr + 0x10c))), (const Vec3d *)(uintptr_t)((const Vec3d *)(filePtr + 0x20)), (const float *)(uintptr_t)((const float *)(&localVar_44)), (float)((float)((float)(floatValue12 * (long double)(((float)intValue9 / (floatValue5 * 1.5)) * 0.2)))), (float)((float)((float)(((long double)0.5 - floatValue13) * (long double)0.006283186))), (float)((float)0), (float)((float)0), (int)((int)0), (int)((int)0));
+      return;
     }
   }
   else if ((*(int32_t *)(filePtr + 0x104) == 1) && (floatValue5 < (float)*(int32_t *)(filePtr + 0xfc))) {
@@ -108,21 +105,20 @@ uint32_t Fragment_Smoke(int32_t filePtr)
       do {
         intValue9 = *(int32_t *)(filePtr + 0xfc);
         random = Game_GetRandom();
-        floatValue12 = (long double)Random_Float(random);
-        random = Game_GetRandom(0x3f800000,random2,localVar_50);
-        floatValue13 = (long double)Random_Float(random);
-        random = Game_GetRandom((float)(floatValue13 * (long double)6.2831855));
-        floatValue13 = (long double)Random_Float(random);
-        Particle2D_Add(*(uint32_t *)(filePtr + 0x10c),&localVar_20,&localVar_44,
-                       (float)(floatValue12 * (long double)((((float)intValue9 - floatValue5) * 0.2) / floatValue5)),
-                       (float)(((long double)0.5 - floatValue13) * (long double)0.006283186));
+        floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(random));
+        random = Game_GetRandom();
+        floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(random));
+        random = Game_GetRandom();
+        floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(random));
+        Particle2D_Add((Particle2DTask *)(uintptr_t)((Particle2DTask *)(*(uint32_t *)(filePtr + 0x10c))), (const Vec3d *)(uintptr_t)((const Vec3d *)(&localVar_20)), (const float *)(uintptr_t)((const float *)(&localVar_44)), (float)((float)((float)(floatValue12 * (long double)((((float)intValue9 - floatValue5) * 0.2) / floatValue5)))), (float)((float)((float)(((long double)0.5 - floatValue13) * (long double)0.006283186))), (float)((float)0), (float)((float)0), (int)((int)0), (int)((int)0));
         localVar_20 = localVar_20 + localVar_38;
         localVar_18 = localVar_18 + localVar_30;
         localVar_10 = localVar_10 + localVar_28;
         localVar_58 = doubleValue6 + localVar_58;
       } while (localVar_58 < doubleValue4);
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

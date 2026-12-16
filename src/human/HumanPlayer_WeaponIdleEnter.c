@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponIdleEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponIdleEnter(int32_t stateMachine)
+ * Signature : void HumanPlayer_WeaponIdleEnter(HumanPlayerSM * sm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponIdleEnter(int32_t stateMachine)
+void HumanPlayer_WeaponIdleEnter(HumanPlayerSM * sm)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponIdleRun;
-  return 0;
+  return;
+
 }

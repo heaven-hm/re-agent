@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_Execute
  * Module    : qtask
- * Signature : uint32_t Qvm_Execute(int32_t * virtualMachine)
+ * Signature : void Qvm_Execute(Qvm * vm)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_Execute(int32_t * virtualMachine)
+void Qvm_Execute(Qvm * vm)
 {
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
   virtualMachine[0xb] = 0;
   do {
     if (virtualMachine[8] != 0) {
-      return 0;
+      return;
     }
     (**(CodePointer **)(&globalData_00a96108 + (uint32_t)*(uint8_t *)(virtualMachine[5] + *virtualMachine) * 0x18))
               (virtualMachine,0,(uint32_t)*(uint8_t *)(virtualMachine[5] + *virtualMachine),0);
   } while (virtualMachine[0xb] == 0);
-  return 0;
+  return;
+
 }

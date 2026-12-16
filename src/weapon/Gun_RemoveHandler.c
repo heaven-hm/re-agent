@@ -3,7 +3,7 @@
  *
  * Name      : Gun_RemoveHandler
  * Module    : weapon
- * Signature : uint32_t Gun_RemoveHandler(int32_t group, uint32_t arg)
+ * Signature : void Gun_RemoveHandler(Gun * g, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_RemoveHandler(int32_t group, uint32_t arg)
+void Gun_RemoveHandler(Gun * g, void * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   uint32_t event1;
   uint32_t type;
 
   if ((*(int32_t **)(group + 0x194) != (int32_t *)0x0) &&
      (intValue1 = **(int32_t **)(group + 0x194), intValue1 != 0)) {
-    Task_Delete(intValue1);
-    TaskRef_Remove(*(uint32_t *)(group + 0x194));
+    Task_Delete((Task *)(uintptr_t)(intValue1));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(group + 0x194)));
     *(uint32_t *)(group + 0x194) = 0;
   }
   if (*(char *)(group + 0xf0) != '\0') {
@@ -33,5 +35,6 @@ uint32_t Gun_RemoveHandler(int32_t group, uint32_t arg)
     (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (type & 0xffff)])(group,arg);
     *(uint8_t *)(group + 0xf0) = 0;
   }
-  return 0;
+  return;
+
 }

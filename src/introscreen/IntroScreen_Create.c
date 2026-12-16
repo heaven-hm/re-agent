@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_Create
  * Module    : introscreen
- * Signature : uint32_t IntroScreen_Create(int32_t text, uint32_t * valueA)
+ * Signature : void IntroScreen_Create(IntroScreen * s, IntroArgs * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "introscreen.h"
 
-uint32_t IntroScreen_Create(int32_t text, uint32_t * valueA)
+void IntroScreen_Create(IntroScreen * s, IntroArgs * a)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   uint32_t * uintPtr1;
   int32_t active;
   uint32_t open;
 
-  active = Resource_Exists(string_LANGUAGE_movies_res_005394d8);
+  active = Resource_Exists((const char *)(uintptr_t)(string_LANGUAGE_movies_res_005394d8));
   if (active == 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((text + 0x30)))) = 0;
   }
@@ -31,7 +33,7 @@ uint32_t IntroScreen_Create(int32_t text, uint32_t * valueA)
   }
   active = Profile_GetActive();
   if (active != 0) {
-    Display_SetPreferredDevice(active + 0x11f,active + 0x1f);
+    Display_SetPreferredDevice((const char *)(uintptr_t)(active + 0x11f), (const char *)(uintptr_t)(active + 0x1f));
   }
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20)))) = *valueA;
@@ -42,5 +44,6 @@ uint32_t IntroScreen_Create(int32_t text, uint32_t * valueA)
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 1;
   open = Movie_Open(open,IntroScreen_LoadSubtitles,0);
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x2c)))) = open;
-  return 0;
+  return;
+
 }

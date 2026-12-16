@@ -3,7 +3,7 @@
  *
  * Name      : SoundManager_Open
  * Module    : sound
- * Signature : uint32_t SoundManager_Open(void)
+ * Signature : void SoundManager_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-uint32_t SoundManager_Open(void)
+void SoundManager_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -31,14 +31,15 @@ uint32_t SoundManager_Open(void)
   TaskType_SetHandler(rootType,0,SoundManager_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),1,SubLevel_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),2,SoundManager_Delete);
-  rootType = Sound_GetInfoEvent(SoundManager_GetInfo);
+  rootType = Sound_GetInfoEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(SoundManager_ParamsChanged);
   TaskType_SetHandler(globalData_0054ee3c,rootType);
   rootType = Param_GetTableEvent(SoundManager_GetParams);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),rootType);
-  globalData_00a83780 = ParamTable_New(1);
+  globalData_00a83780 = ParamTable_New((int)(1));
   rootType = Param_String32(7,0);
   ParamTable_Add(globalData_00a83780,localVar_44,localVar_24,rootType);
-  return 0;
+  return;
+
 }

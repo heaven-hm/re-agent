@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_LevelAim
  * Module    : human
- * Signature : uint32_t HumanAI_LevelAim(double aiState)
+ * Signature : void HumanAI_LevelAim(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_LevelAim(double aiState)
+void HumanAI_LevelAim(HumanAI * ai)
 {
+  double aiState = (double)igi_guest_addr((const void *)(ai));
   float floatValue1;
   float floatValue2;
   int32_t intValue3;
   long double pitch;
 
   intValue3 = (int32_t)aiState;
-  pitch = (long double)AIView_GetPitch();
+  pitch = (long double)AIView_GetPitch((AIView *)(uintptr_t)((AIView *)0));
   floatValue1 = (float)pitch;
   floatValue2 = -*(float *)(uintptr_t)(int64_t)(((int32_t)aiState + 0x3ec8));
   if (floatValue2 <= floatValue1) {
@@ -35,5 +36,6 @@ label_00451437:
   aiState = floatValue1;
   Debug_Log(intValue3,0xffffffff,string_A_f_CA_f_0053deac,(double)pitch,(double)aiState);
   *(float *)(intValue3 + 0x3c78) = aiState * 0.31830987;
-  return 0;
+  return;
+
 }

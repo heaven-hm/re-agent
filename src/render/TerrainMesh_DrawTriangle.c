@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_DrawTriangle
  * Module    : render
- * Signature : uint32_t TerrainMesh_DrawTriangle(double * task)
+ * Signature : void TerrainMesh_DrawTriangle(TerrainPoly * t)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t TerrainMesh_DrawTriangle(double * task)
+void TerrainMesh_DrawTriangle(TerrainPoly * t)
 {
+  double * task = (double *)igi_ptr((uintptr_t)(t));
   float floatValue1;
   double doubleValue2;
   double doubleValue3;
@@ -226,24 +227,21 @@ uint32_t TerrainMesh_DrawTriangle(double * task)
     localVar_200 = 0.0;
   }
   else {
-    Fog_Compute(&localVar_200,task,(float)localVar_118[2],globalData_00a7da18,
-                *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x84)),*(uint32_t *)(task + 0x12));
+    Fog_Compute((float *)(uintptr_t)(&localVar_200), (const Vec3d *)(uintptr_t)(task), (float)((float)localVar_118[2]), (float)(globalData_00a7da18), (int *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x84))), (int)(*(uint32_t *)(task + 0x12)));
     localVar_200 = localVar_200 * 65535.0;
   }
   if ((float)localVar_f0 <= 0.0) {
     localVar_204 = 0.0;
   }
   else {
-    Fog_Compute(&localVar_204,task + 3,(float)localVar_f0,globalData_00a7da18,
-                *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x84)),*(uint32_t *)(task + 0x12));
+    Fog_Compute((float *)(uintptr_t)(&localVar_204), (const Vec3d *)(uintptr_t)(task + 3), (float)((float)localVar_f0), (float)(globalData_00a7da18), (int *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x84))), (int)(*(uint32_t *)(task + 0x12)));
     localVar_204 = localVar_204 * 65535.0;
   }
   if ((float)localVar_d8 <= 0.0) {
     localVar_1fc = 0.0;
   }
   else {
-    Fog_Compute(&localVar_1fc,task + 6,(float)localVar_d8,globalData_00a7da18,
-                *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x84)),*(uint32_t *)(task + 0x12));
+    Fog_Compute((float *)(uintptr_t)(&localVar_1fc), (const Vec3d *)(uintptr_t)(task + 6), (float)((float)localVar_d8), (float)(globalData_00a7da18), (int *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x84))), (int)(*(uint32_t *)(task + 0x12)));
     localVar_1fc = localVar_1fc * 65535.0;
   }
   localVar_8c = globalData_00ba2030 * *(float *)(task + 9);
@@ -343,8 +341,8 @@ uint32_t TerrainMesh_DrawTriangle(double * task)
   if (((uintValue9 != 0 || uintValue10 != 0) && ((uintValue10 & 0x10) == 0)) && (uintValue9 != 0)) {
     localVar_20 = localVar_1fc;
     TerrainMesh_ClipTriangle
-              (localVar_98,localVar_68,localVar_38,localVar_118,localVar_100,localVar_e8,localVar_190,localVar_190 + 2,
-               localVar_190 + 4,(uint32_t)localVar_1b0,igi_subpiece32((const void *)&(localVar_1b0), 4),igi_subpiece32((const void *)&(localVar_1a8), 0));
+              ((const TerrainClipVertex *)(uintptr_t)(localVar_98), (const TerrainClipVertex *)(uintptr_t)(localVar_68), (const TerrainClipVertex *)(uintptr_t)(localVar_38), (const double *)(uintptr_t)(localVar_118), (const double *)(uintptr_t)(localVar_100), (const double *)(uintptr_t)(localVar_e8), (const double *)(uintptr_t)(localVar_190), (const double *)(uintptr_t)(localVar_190 + 2), (const double *)(uintptr_t)(localVar_190 + 4), (int)((uint32_t)localVar_1b0), (int)(igi_subpiece32((const void *)&(localVar_1b0), 4)), (int)(igi_subpiece32((const void *)&(localVar_1a8), 0)));
   }
-  return 0;
+  return;
+
 }

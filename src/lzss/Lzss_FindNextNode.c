@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_FindNextNode
  * Module    : lzss
- * Signature : int32_t Lzss_FindNextNode(int32_t tree, int32_t node)
+ * Signature : int Lzss_FindNextNode(LzssNode * arg1, short arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "lzss.h"
 
-int32_t Lzss_FindNextNode(int32_t tree, int32_t node)
+int Lzss_FindNextNode(LzssNode * arg1, short arg2)
 {
+  int32_t tree = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t node = (int32_t)(arg2);
   int16_t shortValue1;
   int16_t shortValue2;
 
@@ -25,5 +27,6 @@ int32_t Lzss_FindNextNode(int32_t tree, int32_t node)
       shortValue2 = *((int16_t *)igi_ptr((uintptr_t)((tree + 4 + shortValue2 * 6))))) {
     shortValue1 = shortValue2;
   }
-  return (int32_t)shortValue1;
+  return (int)((int32_t)shortValue1);
+
 }

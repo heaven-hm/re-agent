@@ -3,7 +3,7 @@
  *
  * Name      : Script_RefSymbol
  * Module    : script
- * Signature : int32_t Script_RefSymbol(uint32_t name)
+ * Signature : ScriptRef * Script_RefSymbol(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,25 @@
  */
 #include "script.h"
 
-int32_t Script_RefSymbol(uint32_t name)
+ScriptRef * Script_RefSymbol(const char * arg1)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
   int32_t symbol;
 
-  symbol = Script_FindSymbol(name,&name);
+  symbol = Script_FindSymbol((const char *)(uintptr_t)(name), (ScriptSymbol **)(uintptr_t)(&name));
   if (symbol == 0) {
-    return 0;
+    return (ScriptRef *)igi_guest_ptr((uint32_t)(0));
   }
   if (globalData_00a43eb0 == &globalData_00a43eb4) {
-    Script_AllocRefs(0x400);
+    Script_AllocRefs((int)(0x400));
   }
-  symbol = List_RemHead(&globalData_00a43eb0);
+  symbol = List_RemHead((List *)(uintptr_t)(&globalData_00a43eb0));
   *((uint32_t *)igi_ptr((uintptr_t)((symbol + 8)))) = name;
-  List_AddHead(&globalData_00a43e90,symbol);
+  List_AddHead((List *)(uintptr_t)(&globalData_00a43e90), (Node *)(uintptr_t)(symbol));
   globalData_00a43e8c = globalData_00a43e8c + 1;
   if (globalData_00a43eac < globalData_00a43e8c) {
     globalData_00a43eac = globalData_00a43e8c;
   }
-  return symbol;
+  return (ScriptRef *)igi_guest_ptr((uint32_t)(symbol));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_Run
  * Module    : glassshatter
- * Signature : uint32_t GlassShatter_Run(int32_t group)
+ * Signature : void GlassShatter_Run(GlassShatter * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "glassshatter.h"
 
-uint32_t GlassShatter_Run(int32_t group)
+void GlassShatter_Run(GlassShatter * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -177,7 +178,8 @@ uint32_t GlassShatter_Run(int32_t group)
   intValue50 = *(int32_t *)(group + 0xbc) + -1;
   *(int32_t *)(group + 0xbc) = intValue50;
   if (intValue50 == 0) {
-    Task_Delete(group);
+    Task_Delete((Task *)(uintptr_t)(group));
   }
-  return 0;
+  return;
+
 }

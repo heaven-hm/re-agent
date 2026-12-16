@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Remove
  * Module    : fx
- * Signature : uint32_t Particle2D_Remove(int32_t task, int32_t index)
+ * Signature : void Particle2D_Remove(Particle2DTask * t, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_Remove(int32_t task, int32_t index)
+void Particle2D_Remove(Particle2DTask * t, int i)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t index = (int32_t)(i);
   int32_t intValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -31,5 +33,6 @@ uint32_t Particle2D_Remove(int32_t task, int32_t index)
     }
     *((int32_t *)igi_ptr((uintptr_t)((task + 0xf0)))) = *((int32_t *)igi_ptr((uintptr_t)((task + 0xf0)))) + -1;
   }
-  return 0;
+  return;
+
 }

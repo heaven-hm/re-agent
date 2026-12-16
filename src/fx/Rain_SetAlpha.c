@@ -3,7 +3,7 @@
  *
  * Name      : Rain_SetAlpha
  * Module    : fx
- * Signature : uint32_t Rain_SetAlpha(int32_t result, double alpha)
+ * Signature : void Rain_SetAlpha(Rain * r, float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t Rain_SetAlpha(int32_t result, double alpha)
+void Rain_SetAlpha(Rain * r, float arg2)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  double alpha = (double)(arg2);
   int32_t localVar_8;
 
   localVar_8 = (int32_t)(int64_t)ROUND(alpha * -255.0);
   *(int32_t *)(result + 0x56c8) = localVar_8 * -0x1000000 + 0xffffff;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Hatch_Run
  * Module    : hatch
- * Signature : uint32_t Hatch_Run(int32_t object)
+ * Signature : void Hatch_Run(PlanePart * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "hatch.h"
 
-uint32_t Hatch_Run(int32_t object)
+void Hatch_Run(PlanePart * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   int32_t intValue2;
   bool byteValue3;
@@ -37,7 +38,7 @@ uint32_t Hatch_Run(int32_t object)
   }
   if (floatValue1 < 0.1) {
     *(uint8_t *)(intValue2 + 0x833) = 1;
-    return 0;
+    return;
   }
   floatValue1 = *(float *)(object + 0x13c);
   if (*(float *)(object + 0x13c) < 0.0) {
@@ -60,8 +61,9 @@ uint32_t Hatch_Run(int32_t object)
   }
   if (floatValue4 < 0.1) {
     *(uint8_t *)(intValue2 + 0x833) = 0;
-    return 0;
+    return;
   }
   *(uint8_t *)(intValue2 + 0x833) = 0xff;
-  return 0;
+  return;
+
 }

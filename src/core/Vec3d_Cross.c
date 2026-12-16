@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_Cross
  * Module    : core
- * Signature : uint32_t Vec3d_Cross(uint32_t * out, double * valueA, double * valueB)
+ * Signature : void Vec3d_Cross(Vec3d * arg1, const Vec3d * a, const Vec3d * b)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "core.h"
 
-uint32_t Vec3d_Cross(uint32_t * out, double * valueA, double * valueB)
+void Vec3d_Cross(Vec3d * arg1, const Vec3d * a, const Vec3d * b)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  double * valueA = (double *)igi_ptr((uintptr_t)(a));
+  double * valueB = (double *)igi_ptr((uintptr_t)(b));
   int32_t intValue1;
   double * doublePtr2;
   double localVar_18;
@@ -32,5 +35,6 @@ uint32_t Vec3d_Cross(uint32_t * out, double * valueA, double * valueB)
     doublePtr2 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr2 + 4));
     out = out + 1;
   }
-  return 0;
+  return;
+
 }

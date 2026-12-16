@@ -3,7 +3,7 @@
  *
  * Name      : Flow_GetScreen
  * Module    : core
- * Signature : uint32_t Flow_GetScreen(void)
+ * Signature : void * Flow_GetScreen(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Flow_GetScreen(void)
+void * Flow_GetScreen(void)
 {
-  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x20))));
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x20)))))))));
+
 }

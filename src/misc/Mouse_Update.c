@@ -3,7 +3,7 @@
  *
  * Name      : Mouse_Update
  * Module    : misc
- * Signature : uint32_t Mouse_Update(void)
+ * Signature : void Mouse_Update(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Mouse_Update(void)
+void Mouse_Update(void)
 {
   int32_t winInput;
   uint32_t errorString;
@@ -39,12 +39,12 @@ uint32_t Mouse_Update(void)
   if (winInput != 0) {
     winInput = (**(CodePointer **)(uintptr_t)(int64_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e1c)) + 0x1c)))(globalData_005c8e1c);
     if (winInput != 0) {
-      return 0;
+      return;
     }
     winInput = (**(CodePointer **)(uintptr_t)(int64_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e1c)) + 0x24)))(globalData_005c8e1c,0x14,&piStack_24);
     if (winInput != 0) {
       errorString = DInput_GetErrorString(winInput);
-      Error_Show(string_Failed_get_mouse_state_s_00542134,errorString);
+      Error_Show((const char *)(uintptr_t)(string_Failed_get_mouse_state_s_00542134), errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -78,7 +78,7 @@ uint32_t Mouse_Update(void)
     }
     if (0 < unaffESI) {
       globalData_00c28f8c = globalData_00c28f8c | 0x100;
-      return 0;
+      return;
     }
     if (unaffESI < 0) {
       globalData_00c28f8c = globalData_00c28f8c | 0x200;
@@ -99,8 +99,9 @@ uint32_t Mouse_Update(void)
     if (globalData_005c8e08 < 0) {
       globalData_005c8e08 = globalData_005c8e08 + 1;
       globalData_00c28f8c = globalData_00c28f8c | 0x200;
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

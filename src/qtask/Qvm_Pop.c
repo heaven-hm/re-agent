@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_Pop
  * Module    : qtask
- * Signature : uint32_t Qvm_Pop(int32_t virtualMachine, int32_t * value, int32_t * size, uint32_t * type)
+ * Signature : int Qvm_Pop(Qvm * vm, int * arg2, int * arg3, int * arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_Pop(int32_t virtualMachine, int32_t * value, int32_t * size, uint32_t * type)
+int Qvm_Pop(Qvm * vm, int * arg2, int * arg3, int * arg4)
 {
+  int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
+  int32_t * value = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t * size = (int32_t *)igi_ptr((uintptr_t)(arg3));
+  uint32_t * type = (uint32_t *)igi_ptr((uintptr_t)(arg4));
   int32_t intValue1;
   int32_t intValue2;
 
@@ -37,7 +41,7 @@ label_004bcd14:
     if ((intValue2 != 3) && (intValue2 != 4)) {
       if (intValue2 == 6) goto label_004bcd14;
       if (intValue2 != 7) {
-        Error_Show(string_Unknown_data_type_00547ab4);
+        Error_Show((const char *)(uintptr_t)(string_Unknown_data_type_00547ab4));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -55,5 +59,6 @@ label_004bcd14:
   if (size != (int32_t *)0x0) {
     *size = intValue1;
   }
-  return 1;
+  return (int)(1);
+
 }

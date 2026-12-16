@@ -223,7 +223,7 @@ label_004f5b93:
   localVar_80 = (*(float *)(mode + 0xdc) - *(float *)(intValue3 + 0xdc)) * floatValue18 +
              *(float *)(intValue3 + 0xdc);
 label_004f5c14:
-  Matrix_SetEuler(localVar_b0,localVar_3c,(float)floatValue13,(float)floatValue14);
+  Matrix_SetEuler((Matrix *)(uintptr_t)(localVar_b0), (float)(localVar_3c), (float)((float)floatValue13), (float)((float)floatValue14));
   if (-1 < *(int32_t *)(*(int32_t *)param2[1] + 0x8c)) {
     if ((param6 == '\0') && (*(char *)(*(int32_t *)param2[1] + 0x95) == '\0')) {
       mode = 6;
@@ -231,7 +231,7 @@ label_004f5c14:
       doublePtr11 = &localVar_54;
     }
     else {
-      EditCamera_AttachPosition();
+      EditCamera_AttachPosition((Vec3d *)(uintptr_t)((Vec3d *)0), (Matrix *)(uintptr_t)((Matrix *)0), (Vec3d *)(uintptr_t)((Vec3d *)0), (Matrix *)(uintptr_t)((Matrix *)0), (int)((int)0));
       doublePtr11 = (double *)(param1 + 0x218);
       mode = 6;
       doublePtr9 = &localVar_54;
@@ -249,7 +249,7 @@ label_004f5c14:
       floatPtr12 = localVar_b0;
     }
     else {
-      EditCamera_AttachRotation();
+      EditCamera_AttachRotation((Vec3d *)(uintptr_t)((Vec3d *)0), (Matrix *)(uintptr_t)((Matrix *)0), (int)((int)0));
       floatPtr12 = (float *)(param1 + 0x230);
       mode = 10;
       floatPtr10 = localVar_b0;
@@ -286,24 +286,21 @@ label_004f5c14:
   else {
     localVar_d0 = 0.0;
   }
-  floatValue13 = (long double)Random_Float(&globalData_00a76c70);
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76c70));
   localVar_54 = (double)(((long double)0.5 - floatValue13) * (long double)floatValue1 * (long double)4096.0 + (long double)localVar_54
                      );
-  floatValue13 = (long double)Random_Float(&globalData_00a76c70);
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76c70));
   localVar_4c = (double)(((long double)0.5 - floatValue13) * (long double)floatValue1 * (long double)4096.0 + (long double)localVar_4c
                      );
-  floatValue13 = (long double)Random_Float();
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)((Random *)0));
   localVar_44 = (double)(((long double)0.5 - floatValue13) * (long double)floatValue1 * (long double)4096.0 + (long double)localVar_44
                      );
-  floatValue13 = (long double)Random_Float(&globalData_00a76c70);
-  floatValue13 = (long double)Random_Float(&globalData_00a76c70,
-                                 (float)(((long double)0.5 - floatValue13) * (long double)floatValue1 *
-                                        (long double)0.5340708));
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76c70));
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)((Random *)(&globalData_00a76c70)));
   floatValue18 = (float)(((long double)0.5 - floatValue13) * (long double)floatValue1 * (long double)0.5340708);
-  floatValue13 = (long double)Random_Float();
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)((Random *)0));
   Matrix_SetEuler
-            (&localVar_7c,(float)(((long double)0.5 - floatValue13) * (long double)floatValue1 * (long double)0.5340708),floatValue18
-            );
+            ((Matrix *)(uintptr_t)((Matrix *)(&localVar_7c)), (float)((float)((float)(((long double)0.5 - floatValue13) * (long double)floatValue1 * (long double)0.5340708))), (float)((float)(floatValue18)), (float)((float)0));
   localVar_30[0] = localVar_7c * localVar_b0[0] + localVar_70 * localVar_b0[1] + localVar_64 * localVar_b0[2];
   localVar_30[1] = localVar_78 * localVar_b0[0] + localVar_6c * localVar_b0[1] + localVar_60 * localVar_b0[2];
   localVar_30[2] = localVar_74 * localVar_b0[0] + localVar_68 * localVar_b0[1] + localVar_5c * localVar_b0[2];
@@ -331,7 +328,7 @@ label_004f5c14:
   if (*(char *)(param1 + 0x26c) == '\0') {
     if ((globalData_00a76c80 != 0) && (param6 != '\0')) {
       if (*(int32_t *)(param1 + 0x25c) != 0) {
-        Task_Delete(*(int32_t *)(param1 + 0x25c));
+        Task_Delete((Task *)(uintptr_t)(*(int32_t *)(param1 + 0x25c)));
         *(uint32_t *)(param1 + 0x25c) = 0;
       }
       mode = *(int32_t *)param2[1];
@@ -345,35 +342,33 @@ label_004f5c14:
         BandFilter_NextCamera();
       }
       if (*(int32_t *)(param1 + 0x264) != 0) {
-        Task_Delete(*(int32_t *)(param1 + 0x264));
+        Task_Delete((Task *)(uintptr_t)(*(int32_t *)(param1 + 0x264)));
         *(uint32_t *)(param1 + 0x264) = 0;
       }
       mode = *(int32_t *)param2[1];
       if ((*(int32_t *)(mode + 0xcc) == 2) || (*(int32_t *)(mode + 0xcc) == 3)) {
         frame = BandFilter_New
-                          (globalData_00a76c80,0x4419999a,*(uint32_t *)(mode + 0xd4),
-                           *(uint32_t *)(mode + 0xd8),*(uint32_t *)(mode + 0xdc),0x3c,0x5a,
-                           floatValue2);
+                          ((void *)(uintptr_t)(globalData_00a76c80), (float)(0x4419999a), (float)(*(uint32_t *)(mode + 0xd4)), (float)(*(uint32_t *)(mode + 0xd8)), (float)(*(uint32_t *)(mode + 0xdc)), (int)(0x3c), (int)(0x5a), (float)(floatValue2));
         *(uint32_t *)(param1 + 0x264) = frame;
       }
       if (*(int32_t *)(param1 + 0x268) != 0) {
-        Task_Delete(*(int32_t *)(param1 + 0x268));
+        Task_Delete((Task *)(uintptr_t)(*(int32_t *)(param1 + 0x268)));
         *(uint32_t *)(param1 + 0x268) = 0;
       }
       if (*(int32_t *)(*(int32_t *)param2[1] + 0xcc) == 4) {
-        frame = HandiCamFilter_New();
+        frame = HandiCamFilter_New((void *)(uintptr_t)((void *)0), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0));
         *(uint32_t *)(param1 + 0x268) = frame;
       }
     }
     if (*(int32_t *)(param1 + 0x264) != 0) {
-      BandFilter_SetColor(*(int32_t *)(param1 + 0x264),localVar_88,localVar_84,localVar_80);
+      BandFilter_SetColor((BandFilter *)(uintptr_t)(*(int32_t *)(param1 + 0x264)), (float)(localVar_88), (float)(localVar_84), (float)(localVar_80));
     }
     if (*(int32_t *)(param1 + 0x25c) != 0) {
-      LineFilter_SetLevel(*(int32_t *)(param1 + 0x25c),floatValue2);
+      LineFilter_SetLevel((LineFilter *)(uintptr_t)(*(int32_t *)(param1 + 0x25c)), (float)(floatValue2));
     }
     if ((globalData_00a76c80 == 0) || (floatValue1 == 1.0)) {
       if (*(int32_t *)(param1 + 0x260) != 0) {
-        Task_Delete(*(int32_t *)(param1 + 0x260));
+        Task_Delete((Task *)(uintptr_t)(*(int32_t *)(param1 + 0x260)));
         *(uint32_t *)(param1 + 0x260) = 0;
       }
     }
@@ -383,8 +378,7 @@ label_004f5c14:
       mode = Display_GetMode();
       if (*(int32_t *)(param1 + 0x260) == 0) {
         frame = WideScreenFilter_New
-                          (globalData_00a76c80,0,0,0,0x43cccccd,(float)*(int32_t *)(mode + 4) + 1.0,floatValue2,0,0,
-                           (1.0 - floatValue1) * floatValue2 * 0.5 + 1.0);
+                          ((void *)(uintptr_t)(globalData_00a76c80), (float)(0), (float)(0), (float)(0), (float)(0x43cccccd), (float)((float)*(int32_t *)(mode + 4) + 1.0), (float)(floatValue2), (float)(0), (float)(0), (float)((1.0 - floatValue1) * floatValue2 * 0.5 + 1.0));
         *(uint32_t *)(param1 + 0x260) = frame;
         return 0;
       }

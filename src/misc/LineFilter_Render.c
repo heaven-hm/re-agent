@@ -3,7 +3,7 @@
  *
  * Name      : LineFilter_Render
  * Module    : misc
- * Signature : uint32_t LineFilter_Render(int32_t task)
+ * Signature : void LineFilter_Render(LineFilter * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t LineFilter_Render(int32_t task)
+void LineFilter_Render(LineFilter * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t unique0x0000a400;
   float floatValue1;
   int32_t intValue2;
@@ -312,10 +313,10 @@ uint32_t LineFilter_Render(int32_t task)
             globalData_00bcad08 = globalData_00bcad08 + 200;
           }
           if (intValue2 != 0) {
-            return 0;
+            return;
           }
           if (stackFloatPtr_1bc == (float *)0x0) {
-            return 0;
+            return;
           }
           igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackBytes_1b8))){(const void *)&(stackBytes_1b8)}), 0, (float)igi_subpiece32((const void *)&(stackBytes_1b8), 0) - 4.0);
           floatPtr8 = (float *)0x0;
@@ -379,14 +380,14 @@ uint32_t LineFilter_Render(int32_t task)
                   stackFloatPtr_1e4 = (float *)&globalData_00935bf0;
                   stackFloatPtr_1bc = (float *)(uintptr_t)(int64_t)((float)(int32_t)stackFloatPtr_1bc);
                   stackFloatPtr_1e8 = (float *)0x4a3325;
-                  floatValue10 = (long double)Random_Float();
+                  floatValue10 = (long double)Random_Float((Random *)(uintptr_t)((Random *)0));
                   stackFloatPtr_1e8 = (float *)&globalData_00935bf0;
                   *stackFloatPtr_1d0 = (float)(floatValue10 * (long double)_globalData_00bcabc0 + (long double)globalData_00bcabb8);
                   stackFloatPtr_1d0[1] = igi_pointer_float(stackFloatPtr_1bc);
                   stackFloatPtr_1d0[2] = stackFloat_19c;
                   stackFloatPtr_1d0[3] = igi_pointer_float(stackFloatPtr_198);
                   stackUintPtr_1ec = (uint8_t *)0x4a3362;
-                  floatValue10 = (long double)Random_Float();
+                  floatValue10 = (long double)Random_Float((Random *)(uintptr_t)((Random *)0));
                   stackUintPtr_1ec = &globalData_00935bf0;
                   igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_1ac))){(const void *)&(stackUint_1ac)}), 0, (uint32_t)(int64_t)ROUND(floatValue10 * (long double)255.0));
                   uintValue5 = (uint32_t)stackUint_1ac;
@@ -394,7 +395,7 @@ uint32_t LineFilter_Render(int32_t task)
                   floatValue7 = (float)((((uint32_t)stackUint_1ac << 8 | uintValue5) << 8 | uintValue5) << 8 | uintValue5);
                   stackFloatPtr_1d0[4] = floatValue7;
                   stackFloatPtr_1d0 = stackFloatPtr_1d0 + 7;
-                  floatValue10 = (long double)Random_Float();
+                  floatValue10 = (long double)Random_Float((Random *)(uintptr_t)((Random *)0));
                   *stackFloatPtr_1d0 = (float)(floatValue10 * (long double)50.0 + (long double)stackFloatPtr_1d0[-7]);
                   floatValue1 = _globalData_00bcabc0 + globalData_00bcabb8;
                   if (*stackFloatPtr_1d0 < floatValue1) {
@@ -429,10 +430,10 @@ uint32_t LineFilter_Render(int32_t task)
                     globalData_00bcad08 = globalData_00bcad08 + 200;
                   }
                   if (intValue4 != 0) {
-                    return 0;
+                    return;
                   }
                   if (stackFloatPtr_1d0 == (float *)0x0) {
-                    return 0;
+                    return;
                   }
                   uintPtr9 = (uint8_t *)0x0;
                 }
@@ -454,5 +455,6 @@ uint32_t LineFilter_Render(int32_t task)
       }
     }
   }
-  return 0;
+  return;
+
 }

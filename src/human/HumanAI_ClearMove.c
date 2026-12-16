@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_ClearMove
  * Module    : human
- * Signature : uint32_t HumanAI_ClearMove(int32_t aiState)
+ * Signature : void HumanAI_ClearMove(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_ClearMove(int32_t aiState)
+void HumanAI_ClearMove(HumanAI * ai)
 {
-  HumanAI_ClearMoveQueue(aiState);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  HumanAI_ClearMoveQueue((HumanAI *)(uintptr_t)(aiState));
   if (*(char *)(uintptr_t)(int64_t)((aiState + 0x3e4a)) != '\0') {
     if (*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e4c)) != 0) {
-      TaskRef_Remove(*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e4c)));
+      TaskRef_Remove((Task **)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e4c))));
       *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e4c)) = 0;
     }
     *(uint8_t *)(uintptr_t)(int64_t)((aiState + 0x3e4a)) = 0;
   }
-  return 0;
+  return;
+
 }

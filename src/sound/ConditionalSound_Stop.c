@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Stop
  * Module    : sound
- * Signature : uint32_t ConditionalSound_Stop(int32_t section)
+ * Signature : void ConditionalSound_Stop(ConditionalSound * cs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_Stop(int32_t section)
+void ConditionalSound_Stop(ConditionalSound * cs)
 {
+  int32_t section = (int32_t)igi_guest_addr((const void *)(cs));
   int32_t intValue1;
 
   if (*(int32_t **)(section + 0x120) != (int32_t *)0x0) {
     intValue1 = **(int32_t **)(section + 0x120);
     if (intValue1 != 0) {
-      Task_Delete(intValue1);
+      Task_Delete((Task *)(uintptr_t)(intValue1));
     }
-    TaskRef_Remove(*(uint32_t *)(section + 0x120));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(section + 0x120)));
     *(uint32_t *)(section + 0x120) = 0;
     *(uint8_t *)(section + 0xb2) = 0;
   }
-  return 0;
+  return;
+
 }

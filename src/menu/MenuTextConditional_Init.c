@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_Init
  * Module    : menu
- * Signature : uint32_t MenuTextConditional_Init(void)
+ * Signature : void MenuTextConditional_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t MenuTextConditional_Init(void)
+void MenuTextConditional_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -43,11 +43,11 @@ uint32_t MenuTextConditional_Init(void)
   TaskType_SetHandler(globalData_0053b700,type);
   type = Param_GetChangedEvent(MenuTextConditional_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b700) & 0xFFFFULL))),type);
-  type = MenuWindow_GetUpdateTextEvent(MenuText_UpdateText);
+  type = MenuWindow_GetUpdateTextEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053b700) & 0xFFFFULL))),type);
   type = MenuWindow_GetPlaceEvent(MenuTextConditional_Action);
   TaskType_SetHandler(globalData_0053b700,type);
-  globalData_0057bbec = ParamTable_New(7);
+  globalData_0057bbec = ParamTable_New((int)(7));
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057bbec,localVar_218,localVar_1c4,type);
   type = Param_String32(7,0);
@@ -62,5 +62,6 @@ uint32_t MenuTextConditional_Init(void)
   ParamTable_Add(globalData_0057bbec,localVar_218,localVar_fc,type);
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057bbec,localVar_218,localVar_144,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Car_LoadState
  * Module    : vehicle
- * Signature : uint32_t Car_LoadState(int32_t count, int32_t * arg)
+ * Signature : void Car_LoadState(Car * c, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_LoadState(int32_t count, int32_t * arg)
+void Car_LoadState(Car * c, void ** arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t intValue2;
   uint32_t world;
   long double radius;
 
   intValue2 = *arg;
-  Vehicle_LoadState(count,arg);
+  Vehicle_LoadState((Vehicle *)(uintptr_t)(count), (void **)(uintptr_t)(arg));
   *(uint8_t *)(count + 0x744) = *(uint8_t *)(intValue2 + 0x74);
   if (*(float *)(count + 0x9c) <= *(float *)(count + 0xa0)) {
     floatValue1 = *(float *)(count + 0xa0);
@@ -45,5 +47,6 @@ uint32_t Car_LoadState(int32_t count, int32_t * arg)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(count + 0x6c));
   world = Game_GetWorld(count,intValue2 + 0x10,(float)(radius * (long double)floatValue1));
   DynCube_Move(world);
-  return 0;
+  return;
+
 }

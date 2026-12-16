@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteContentControl
  * Module    : config
- * Signature : uint32_t Config_WriteContentControl(uint32_t filePtr)
+ * Signature : void Config_WriteContentControl(void * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "config.h"
 
-uint32_t Config_WriteContentControl(uint32_t filePtr)
+void Config_WriteContentControl(void * f)
 {
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
   uint32_t uintValue1;
   uint8_t localVar_100 [256];
 
   uintValue1 = Game_DataSymbolLoad(localVar_100,string_s_s_00538364,"GOContentControlPW",&globalData_00bc79c8);
   File_Write(filePtr,localVar_100,uintValue1);
-  return 0;
+  return;
+
 }

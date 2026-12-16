@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Run
  * Module    : menu
- * Signature : uint32_t StatusMessage_Run(int32_t matrix)
+ * Signature : void StatusMessage_Run(StatusMessage * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessage_Run(int32_t matrix)
+void StatusMessage_Run(StatusMessage * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   uint32_t uintValue1;
   char expr;
   int32_t get;
@@ -29,21 +30,22 @@ uint32_t StatusMessage_Run(int32_t matrix)
       (*(char *)(matrix + 0x1c5) != '\0')) &&
      (*(int32_t *)(matrix + 0x1c8) + 0xd2 < *(int32_t *)(globalData_00bc2360 + 0x68))) {
     if ((*(char *)(matrix + 0x1c5) != '\0') && (*(char *)(matrix + 0x1d4) != '\0')) {
-      Task_Delete(matrix);
-      return 0;
+      Task_Delete((Task *)(uintptr_t)(matrix));
+      return;
     }
-    expr = VarString_HasExpr(matrix + 0x60);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(matrix + 0x60));
     if ((expr != '\0') || (*(char *)(matrix + 0x1c5) != '\0')) {
       if ((*(char *)(matrix + 0x1c5) == '\0') &&
-         (floatValue4 = (long double)VarString_EvalReal(matrix + 0x60,matrix), floatValue4 == (long double)0.0)) {
-        return 0;
+         (floatValue4 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(matrix + 0x60), (Task *)(uintptr_t)(matrix)), floatValue4 == (long double)0.0)) {
+        return;
       }
-      get = StatusScreen_Get(matrix);
-      StatusMessageScreen_AddMessage(*(uint32_t *)(uintptr_t)(int64_t)((get + 0x4e4)));
+      get = StatusScreen_Get();
+      StatusMessageScreen_AddMessage((StatusMessageScreen *)(uintptr_t)((StatusMessageScreen *)(*(uint32_t *)(uintptr_t)(int64_t)((get + 0x4e4)))), (StatusMessage *)(uintptr_t)((StatusMessage *)0));
       uintValue1 = *(uint32_t *)(globalData_00bc2360 + 0x68);
       *(uint8_t *)(matrix + 0x1d4) = 1;
       *(uint32_t *)(matrix + 0x1c8) = uintValue1;
     }
   }
-  return 0;
+  return;
+
 }

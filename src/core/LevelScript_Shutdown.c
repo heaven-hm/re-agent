@@ -3,7 +3,7 @@
  *
  * Name      : LevelScript_Shutdown
  * Module    : core
- * Signature : uint32_t LevelScript_Shutdown(void)
+ * Signature : void LevelScript_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "core.h"
 
-uint32_t LevelScript_Shutdown(void)
+void LevelScript_Shutdown(void)
 {
   uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_0054f6f2);
   globalData_0054f6f2 = 0xff;
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f6f0) & 0xFFFFULL))));
-  QTaskList_Free(globalData_00a84564);
-  return 0;
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f6f0) & 0xFFFFULL)))));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a84564));
+  return;
+
 }

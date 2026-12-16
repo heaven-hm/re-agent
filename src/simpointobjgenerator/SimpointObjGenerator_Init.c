@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjGenerator_Init
  * Module    : simpointobjgenerator
- * Signature : uint32_t SimpointObjGenerator_Init(void)
+ * Signature : void SimpointObjGenerator_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "simpointobjgenerator.h"
 
-uint32_t SimpointObjGenerator_Init(void)
+void SimpointObjGenerator_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -45,7 +45,7 @@ uint32_t SimpointObjGenerator_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053c31c) & 0xFFFFULL))),type);
   type = Param_GetChangedEvent(SimpointObjGenerator_Changed);
   TaskType_SetHandler(globalData_0053c31c,type);
-  globalData_0057bf60 = ParamTable_New(0xd);
+  globalData_0057bf60 = ParamTable_New((int)(0xd));
   _globalData_0057bf48 = 0;
   _globalData_0057bf4c = 0x3f800000;
   _globalData_0057bf68 = 0;
@@ -80,5 +80,6 @@ uint32_t SimpointObjGenerator_Init(void)
   ParamTable_Add(globalData_0057bf60,localVar_158,localVar_1c,type);
   type = Param_Real32x3(7,0);
   ParamTable_Add(globalData_0057bf60,localVar_158,localVar_10,type);
-  return 0;
+  return;
+
 }

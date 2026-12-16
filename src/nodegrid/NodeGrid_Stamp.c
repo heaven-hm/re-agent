@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Stamp
  * Module    : nodegrid
- * Signature : uint32_t NodeGrid_Stamp(int32_t group, int32_t coordX, int32_t coordY, int32_t add)
+ * Signature : void NodeGrid_Stamp(NodeGrid * g, int x, int y, char arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "nodegrid.h"
 
-uint32_t NodeGrid_Stamp(int32_t group, int32_t coordX, int32_t coordY, int32_t add)
+void NodeGrid_Stamp(NodeGrid * g, int x, int y, char arg4)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t coordX = (int32_t)(x);
+  int32_t coordY = (int32_t)(y);
+  int32_t add = (int32_t)(arg4);
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
@@ -38,5 +42,6 @@ uint32_t NodeGrid_Stamp(int32_t group, int32_t coordX, int32_t coordY, int32_t a
     }
     ptrVal4 = ptrVal4 + 3;
   } while ((int32_t)ptrVal4 < 0x53cbcc);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AnimTriggerLoad
  * Module    : anim
- * Signature : uint32_t AnimTriggerLoad(uint32_t direction)
+ * Signature : void AnimTriggerLoad(const char * dir)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimTriggerLoad(uint32_t direction)
+void AnimTriggerLoad(const char * dir)
 {
+  uint32_t direction = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dir)))));
   File_ScanDir(direction,AnimTrigger_LoadFile,0);
-  return 0;
+  return;
+
 }

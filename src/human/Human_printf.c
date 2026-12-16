@@ -20,9 +20,9 @@ uint32_t Human_printf(uint32_t param1, uint32_t param2, uint32_t param3)
   char player;
   int32_t renders;
 
-  player = Human_IsPlayer(param1);
+  player = Human_IsPlayer((Human *)(uintptr_t)(param1));
   if (player != '\0') {
-    renders = Game_CheatKeyPressed(0x44);
+    renders = Game_CheatKeyPressed((int)(0x44));
     if (renders != 0) {
       renders = Flow_GetRenders();
       if (globalData_005bdafc != renders) {

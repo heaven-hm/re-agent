@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_RemoveHuman
  * Module    : human
- * Signature : uint32_t HumanCamera_RemoveHuman(int32_t human)
+ * Signature : void HumanCamera_RemoveHuman(Task * h)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_RemoveHuman(int32_t human)
+void HumanCamera_RemoveHuman(Task * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t * uintPtr1;
   int32_t intValue2;
 
@@ -25,22 +26,23 @@ uint32_t HumanCamera_RemoveHuman(int32_t human)
   do {
     if (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 5)) != '\0') {
       if (*(int32_t *)*uintPtr1 == 0) {
-        Error_Show(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0);
+        Error_Show((const char *)(uintptr_t)(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
       if (*(int32_t *)*uintPtr1 == human) {
-        TaskRef_Remove((&globalData_005c1188)[intValue2 * 2]);
+        TaskRef_Remove((Task **)(uintptr_t)((&globalData_005c1188)[intValue2 * 2]));
         (&globalData_005c1188)[intValue2 * 2] = 0;
         (&globalData_005c118d)[intValue2 * 8] = 0;
-        return 0;
+        return;
       }
     }
     uintPtr1 = uintPtr1 + 2;
     intValue2 = intValue2 + 1;
     if (0x5c1587 < (int32_t)uintPtr1) {
-      return 0;
+      return;
     }
   } while( true );
+
 }

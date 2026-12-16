@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Layout
  * Module    : menu
- * Signature : uint32_t PictureBox_Layout(int32_t progressBar)
+ * Signature : void PictureBox_Layout(PictureBox * pb)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t PictureBox_Layout(int32_t progressBar)
+void PictureBox_Layout(PictureBox * pb)
 {
+  int32_t progressBar = (int32_t)igi_guest_addr((const void *)(pb));
   int32_t * ptrVal1;
   char expr;
   uint32_t sprite;
@@ -27,16 +28,16 @@ uint32_t PictureBox_Layout(int32_t progressBar)
 
   *(uint32_t *)(progressBar + 0x954) = 0;
   globalData_0057bba4 = progressBar;
-  expr = VarString_HasExpr(progressBar + 0x95c);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(progressBar + 0x95c));
   if (expr != '\0') {
-    VarString_EvalReal(progressBar + 0x95c,progressBar);
+    VarString_EvalReal((VarString *)(uintptr_t)(progressBar + 0x95c), (Task *)(uintptr_t)(progressBar));
   }
   globalData_0057bba4 = 0;
   intValue5 = 0;
   loadEvent = progressBar + 0x54;
   if (0 < *(int32_t *)(progressBar + 0x958)) {
     do {
-      sprite = MenuManager_FindSprite(*(uint32_t *)(progressBar + 0x44),loadEvent);
+      sprite = MenuManager_FindSprite((MenuManager *)(uintptr_t)(*(uint32_t *)(progressBar + 0x44)), (const char *)(uintptr_t)(loadEvent));
       *(uint32_t *)(loadEvent + 0x44) = sprite;
       loadEvent = loadEvent + 0x48;
       intValue5 = intValue5 + 1;
@@ -62,5 +63,6 @@ uint32_t PictureBox_Layout(int32_t progressBar)
       uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

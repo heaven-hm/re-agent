@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Draw
  * Module    : menu
- * Signature : uint32_t StatusScreen_Draw(int32_t text)
+ * Signature : void StatusScreen_Draw(StatusScreen * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t StatusScreen_Draw(int32_t text)
+void StatusScreen_Draw(StatusScreen * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t get;
@@ -38,7 +39,7 @@ uint32_t StatusScreen_Draw(int32_t text)
   mode2 = Display_GetMode();
   intValue2 = text;
   mode2 = *(int32_t *)(mode2 + 8);
-  Scene_Select(text + 0x20,1);
+  Scene_Select((Scene *)(uintptr_t)(text + 0x20), (int)(1));
   uintPtr11 = *(uint32_t **)(intValue2 + 8);
   if ((*uintPtr11 != 0) && (uintPtr11 != (uint32_t *)0x0)) {
     do {
@@ -81,12 +82,13 @@ uint32_t StatusScreen_Draw(int32_t text)
       }
       Game_DataSymbolLoad(stackBytes_40,string_Time_Left_d_minute_s_d_secon_00541054,get / 0x708,
                           uintPtr9,get2,uintPtr10);
-      Text_SetString(*(uint32_t *)(intValue2 + 0x4dc),stackBytes_40);
+      Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(intValue2 + 0x4dc)), (const char *)(uintptr_t)(stackBytes_40));
       *(float *)(*(int32_t *)(intValue2 + 0x4dc) + 4) = (float)mode * 0.8125;
       *(float *)(*(int32_t *)(intValue2 + 0x4dc) + 8) = (float)mode2 * 0.041666668;
-      Text_DrawAlt(*(uint32_t *)(intValue2 + 0x4dc));
+      Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(intValue2 + 0x4dc)));
     }
   }
   Debug_Log();
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Anim_FadeOut
  * Module    : anim
- * Signature : uint32_t Anim_FadeOut(int32_t object, int32_t track, double time)
+ * Signature : void Anim_FadeOut(BoneObj * o, int arg2, float arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t Anim_FadeOut(int32_t object, int32_t track, double time)
+void Anim_FadeOut(BoneObj * o, int arg2, float arg3)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t track = (int32_t)(arg2);
+  double time = (double)(arg3);
   int32_t entryOffset;
   int32_t * ptrVal2;
   float floatValue3;
@@ -31,10 +34,10 @@ uint32_t Anim_FadeOut(int32_t object, int32_t track, double time)
     if (ptrVal2 != (int32_t *)0x0) {
       Task_Nothing(ptrVal2);
       allocFade = BoneObj_AllocFade();
-      BoneObj_InitFade(allocFade,floatValue3,2);
+      BoneObj_InitFade((Fade *)(uintptr_t)(allocFade), (float)(floatValue3), (int)(2));
       *(uint32_t *)(entryOffset + 4) = *(uint32_t *)(entryOffset + 4) | 0x10000;
       allocBlendSource = BoneObj_AllocBlendSource();
-      BoneObj_SetBlendSource(allocBlendSource,0,BoneObj_ParentOrientationCB,0,0,entryOffset);
+      BoneObj_SetBlendSource((BlendSource *)(uintptr_t)(allocBlendSource), (void *)(uintptr_t)(0), (void *)(uintptr_t)(BoneObj_ParentOrientationCB), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(entryOffset));
       ptrVal6 = ptrVal2;
       if (ptrVal2[9] != -1) {
         ptrVal6 = (int32_t *)BoneObj_AllocBlendNode();
@@ -52,9 +55,10 @@ uint32_t Anim_FadeOut(int32_t object, int32_t track, double time)
     }
   }
   else if (ptrVal2 != (int32_t *)0x0) {
-    BoneObj_DeleteBlendNode(ptrVal2);
+    BoneObj_DeleteBlendNode((BlendNode *)(uintptr_t)(ptrVal2));
     *(uint32_t *)(entryOffset + 0x80) = 0;
-    return 0;
+    return;
   }
-  return 0;
+  return;
+
 }

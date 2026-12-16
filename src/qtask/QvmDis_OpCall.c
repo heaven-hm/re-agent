@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_OpCall
  * Module    : qtask
- * Signature : uint32_t QvmDis_OpCall(uint32_t * data, int32_t * virtualMachine)
+ * Signature : void QvmDis_OpCall(QvmDis * d, QvmImage * vm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t QvmDis_OpCall(uint32_t * data, int32_t * virtualMachine)
+void QvmDis_OpCall(QvmDis * d, QvmImage * vm)
 {
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -108,5 +110,6 @@ uint32_t QvmDis_OpCall(uint32_t * data, int32_t * virtualMachine)
   }
   File_Write(*data,&globalData_00547ee8,3);
   data[2] = data[2] + intValue2 * 4 + 5;
-  return 0;
+  return;
+
 }

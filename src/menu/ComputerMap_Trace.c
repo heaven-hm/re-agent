@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Trace
  * Module    : menu
- * Signature : uint32_t ComputerMap_Trace(int32_t map)
+ * Signature : void ComputerMap_Trace(ComputerMap * arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_Trace(int32_t map)
+void ComputerMap_Trace(ComputerMap * arg1)
 {
+  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -93,15 +94,15 @@ uint32_t ComputerMap_Trace(int32_t map)
        && (globalData_005bdda0 < 3)) {
       globalData_005bdda0 = globalData_005bdda0 + 1;
       aspect = (long double)fptan((long double)*(float *)(&globalData_0053f750 + (int16_t)globalData_005bdda0 * 4));
-      ComputerMap_SetFov(map,(float)aspect);
-      ComputerStartup_Start(*(uint32_t *)(map + 0x9c));
+      ComputerMap_SetFov((ComputerMap *)(uintptr_t)(map), (float)((float)aspect));
+      ComputerStartup_Start((ComputerStartup *)(uintptr_t)(*(uint32_t *)(map + 0x9c)));
     }
     if (((((globalData_00c28f8c & 0x200) != 0) && ((*(uint32_t *)(map + 0xa8) & 0x200) == 0)) || (byteValue5))
        && (globalData_005bdda0 != 0)) {
       globalData_005bdda0 = globalData_005bdda0 - 1;
       aspect = (long double)fptan((long double)*(float *)(&globalData_0053f750 + (int16_t)globalData_005bdda0 * 4));
-      ComputerMap_SetFov(map,(float)aspect);
-      ComputerStartup_Start(*(uint32_t *)(map + 0x9c));
+      ComputerMap_SetFov((ComputerMap *)(uintptr_t)(map), (float)((float)aspect));
+      ComputerStartup_Start((ComputerStartup *)(uintptr_t)(*(uint32_t *)(map + 0x9c)));
     }
   }
   if (0 < *(int32_t *)(map + 0x80)) {
@@ -114,11 +115,11 @@ uint32_t ComputerMap_Trace(int32_t map)
     floatValue2 = *(float *)(map + 0x88);
     floatValue3 = *(float *)(map + 0x8c);
     panel = Computer_GetView();
-    rect = (float *)Viewport_GetRect(panel);
+    rect = (float *)Viewport_GetRect((Viewport *)(uintptr_t)(panel));
     if (((floatValue2 < *rect) || (floatValue3 < rect[1])) ||
        ((rect[2] + *rect <= floatValue2 || (rect[3] + rect[1] <= floatValue3)))) goto label_0046a953;
     panel = Computer_GetView();
-    camera = (float *)Viewport_GetCamera(panel);
+    camera = (float *)Viewport_GetCamera((Viewport *)(uintptr_t)(panel));
     aspect = (long double)Display_GetAspect();
     selected = Display_GetMode();
     selected = *(int32_t *)(selected + 4);
@@ -156,7 +157,7 @@ uint32_t ComputerMap_Trace(int32_t map)
       doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
       doublePtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr18 + 4));
     }
-    Vec3d_Normalize(&localVar_d0);
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_d0));
     localVar_d0 = localVar_d0 * 4096000.0;
     localVar_c8 = localVar_c8 * 4096000.0;
     localVar_c0 = localVar_c0 * 4096000.0;
@@ -242,17 +243,17 @@ uint32_t ComputerMap_Trace(int32_t map)
       } while (localVar_110 < selected);
     }
     if (localVar_18 != 0) {
-      if (((!byteValue6) && (!byteValue4)) && (charValue7 = ComputerMap_InBounds(map,localVar_68), charValue7 != '\0'))
+      if (((!byteValue6) && (!byteValue4)) && (charValue7 = ComputerMap_InBounds((ComputerMap *)(uintptr_t)(map), (const Vec3d *)(uintptr_t)(localVar_68)), charValue7 != '\0'))
       {
-        ComputerMap_LookAt(map,localVar_68);
+        ComputerMap_LookAt((ComputerMap *)(uintptr_t)(map), (const Vec3d *)(uintptr_t)(localVar_68));
       }
       if (byteValue5) {
-        ComputerMap_SetTarget(map,localVar_108);
-        ComputerMap_LookAtTask(map,localVar_108);
+        ComputerMap_SetTarget((ComputerMap *)(uintptr_t)(map), (Task *)(uintptr_t)(localVar_108));
+        ComputerMap_LookAtTask((ComputerMap *)(uintptr_t)(map), (Task *)(uintptr_t)(localVar_108));
         goto label_0046a953;
       }
       if (localVar_70[0] != 0) {
-        ComputerMap_SetTarget(map,localVar_70[0]);
+        ComputerMap_SetTarget((ComputerMap *)(uintptr_t)(map), (Task *)(uintptr_t)(localVar_70[0]));
         goto label_0046a953;
       }
     }
@@ -261,12 +262,13 @@ uint32_t ComputerMap_Trace(int32_t map)
     if (*(int32_t **)(map + 0x90) == (int32_t *)0x0) goto label_0046a953;
     selected = **(int32_t **)(map + 0x90);
     if (selected != 0) {
-      ComputerMap_LookAtTask(map,selected);
+      ComputerMap_LookAtTask((ComputerMap *)(uintptr_t)(map), (Task *)(uintptr_t)(selected));
       goto label_0046a953;
     }
   }
-  ComputerMap_ClearTarget(map);
+  ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(map));
 label_0046a953:
   *(uint32_t *)(map + 0xa8) = globalData_00c28f8c;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Deactivate
  * Module    : menu
- * Signature : uint32_t ToggleBox_Deactivate(int32_t textBox)
+ * Signature : void ToggleBox_Deactivate(ToggleBox * tb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Deactivate(int32_t textBox)
+void ToggleBox_Deactivate(ToggleBox * tb)
 {
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(textBox + 0xa8) != '\0') {
-    Task_GetName(stackBytes_c0,textBox);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(textBox));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(textBox + 0xa8) = 0;
   }
-  return 0;
+  return;
+
 }

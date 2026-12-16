@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Run
  * Module    : object
- * Signature : uint32_t SectorObject_Run(int32_t sectorObj)
+ * Signature : void SectorObject_Run(SectorObject * so)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_Run(int32_t sectorObj)
+void SectorObject_Run(SectorObject * so)
 {
+  int32_t sectorObj = (int32_t)igi_guest_addr((const void *)(so));
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -108,13 +109,14 @@ uint32_t SectorObject_Run(int32_t sectorObj)
         }
         ptrVal1 = (int32_t *)*ptrVal1;
         if (ptrVal1 == (int32_t *)0x0) {
-          return 0;
+          return;
         }
         if (*ptrVal1 == 0) {
-          return 0;
+          return;
         }
       }
     }
   }
-  return 0;
+  return;
+
 }

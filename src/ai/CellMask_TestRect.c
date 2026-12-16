@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_TestRect
  * Module    : ai
- * Signature : uint32_t CellMask_TestRect(int32_t matrix, double coordX, double coordY, double weight, double human)
+ * Signature : int CellMask_TestRect(CellMask * m, float x, float y, float w, float h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "ai.h"
 
-uint32_t CellMask_TestRect(int32_t matrix, double coordX, double coordY, double weight, double human)
+int CellMask_TestRect(CellMask * m, float x, float y, float w, float h)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  double coordX = (double)(x);
+  double coordY = (double)(y);
+  double weight = (double)(w);
+  double human = (double)(h);
   int32_t intValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -38,7 +43,7 @@ uint32_t CellMask_TestRect(int32_t matrix, double coordX, double coordY, double 
     if ((int32_t)uintValue6 < 0) {
       intValue5 = intValue5 + uintValue6;
       if (intValue5 < 1) {
-        return 0;
+        return (int)(0);
       }
       uintValue6 = 0;
     }
@@ -46,7 +51,7 @@ uint32_t CellMask_TestRect(int32_t matrix, double coordX, double coordY, double 
       if ((int32_t)uintValue2 < 0) {
         intValue4 = intValue4 + uintValue2;
         if (intValue4 < 1) {
-          return 0;
+          return (int)(0);
         }
         uintValue2 = 0;
       }
@@ -65,7 +70,7 @@ uint32_t CellMask_TestRect(int32_t matrix, double coordX, double coordY, double 
               if ((*(uint8_t *)(uintptr_t)(int64_t)((((int32_t)((uintValue3 & 0xfffffff8) +
                                    ((int32_t)coordX << ((uint8_t)*(uint32_t *)(matrix + 4) & 0x1f))) >>
                              3) + 0xc + matrix)) >> ((uint8_t)uintValue3 & 7) & 1) != 0) {
-                return 1;
+                return (int)(1);
               }
               uintValue3 = uintValue3 + 1;
             } while ((int32_t)uintValue3 < (int32_t)(intValue5 + uintValue6));
@@ -75,5 +80,6 @@ uint32_t CellMask_TestRect(int32_t matrix, double coordX, double coordY, double 
       }
     }
   }
-  return 0;
+  return (int)(0);
+
 }

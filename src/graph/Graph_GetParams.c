@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetParams
  * Module    : graph
- * Signature : uint32_t Graph_GetParams(uint32_t group, uint32_t * out)
+ * Signature : void Graph_GetParams(Graph * g, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "graph.h"
 
-uint32_t Graph_GetParams(uint32_t group, uint32_t * out)
+void Graph_GetParams(Graph * g, void ** arg2)
 {
+  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_00a76d10;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_Find
  * Module    : weapon
- * Signature : int32_t * WeaponType_Find(int32_t itemId)
+ * Signature : WeaponType * WeaponType_Find(int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-int32_t * WeaponType_Find(int32_t itemId)
+WeaponType * WeaponType_Find(int id)
 {
+  int32_t itemId = (int32_t)(id);
   int32_t count;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -25,12 +26,13 @@ int32_t * WeaponType_Find(int32_t itemId)
   intValue3 = 0;
   if (0 < count) {
     do {
-      ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(WeaponType_Get(intValue3))));
+      ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(WeaponType_Get((int)(intValue3)))));
       if (*ptrVal2 == itemId) {
-        return ptrVal2;
+        return (WeaponType *)(ptrVal2);
       }
       intValue3 = intValue3 + 1;
     } while (intValue3 < count);
   }
-  return (int32_t *)0x0;
+  return (WeaponType *)((int32_t *)0x0);
+
 }

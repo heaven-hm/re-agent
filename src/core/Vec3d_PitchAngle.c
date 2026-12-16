@@ -27,7 +27,7 @@ long double Vec3d_PitchAngle(uint32_t param1, uint32_t param2, uint32_t param3, 
   if (zero != '\0') {
     return (long double)0.0;
   }
-  Vec3d_Normalize(&param1);
+  Vec3d_Normalize((Vec3d *)(uintptr_t)(&param1));
   floatValue2 = (long double)Math_ACos(param3,param4);
   if (param5 < 0.0) {
     floatValue2 = -floatValue2;

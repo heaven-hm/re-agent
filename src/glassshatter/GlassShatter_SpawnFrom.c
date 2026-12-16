@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_SpawnFrom
  * Module    : glassshatter
- * Signature : uint32_t GlassShatter_SpawnFrom(int32_t * model, float * matrix, double * position, double * from, uint32_t force, double scale)
+ * Signature : void GlassShatter_SpawnFrom(void ** arg1, const Matrix * arg2, const Vec3d * pos, const Vec3d * arg4, float arg5, float arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "glassshatter.h"
 
-uint32_t GlassShatter_SpawnFrom(int32_t * model, float * matrix, double * position, double * from, uint32_t force, double scale)
+void GlassShatter_SpawnFrom(void ** arg1, const Matrix * arg2, const Vec3d * pos, const Vec3d * arg4, float arg5, float arg6)
 {
+  int32_t * model = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  float * matrix = (float *)igi_ptr((uintptr_t)(arg2));
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  double * from = (double *)igi_ptr((uintptr_t)(arg4));
+  uint32_t force = (uint32_t)(arg5);
+  double scale = (double)(arg6);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -131,7 +137,7 @@ uint32_t GlassShatter_SpawnFrom(int32_t * model, float * matrix, double * positi
             ((long double)(floatPtr16[1] - floatPtr14[1]) * ((long double)*floatPtr18 - (long double)*floatPtr14) -
             (long double)(*floatPtr16 - *floatPtr14) * ((long double)floatPtr18[1] - (long double)floatPtr14[1])) <
             (long double)0.0) {
-          GlassShatter_AddTri(floatPtr14,floatPtr16,floatPtr18);
+          GlassShatter_AddTri((float *)(uintptr_t)(floatPtr14), (float *)(uintptr_t)(floatPtr16), (float *)(uintptr_t)(floatPtr18));
         }
         localVar_28 = localVar_28 + 1;
       } while (localVar_28 < *ptrVal8);
@@ -140,7 +146,8 @@ uint32_t GlassShatter_SpawnFrom(int32_t * model, float * matrix, double * positi
                            ,0);
     dynamic = PolyList_New(dynamic);
     *(uint32_t *)(intValue12 + 0x2b040) = dynamic;
-    GlassShatter_PlaySound(position);
+    GlassShatter_PlaySound((Vec3d *)(uintptr_t)(position));
   }
-  return 0;
+  return;
+
 }

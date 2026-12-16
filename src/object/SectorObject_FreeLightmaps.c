@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_FreeLightmaps
  * Module    : object
- * Signature : uint32_t SectorObject_FreeLightmaps(int32_t * sectorObj, int32_t * arg)
+ * Signature : void SectorObject_FreeLightmaps(SectorObject * so, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,26 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_FreeLightmaps(int32_t * sectorObj, int32_t * arg)
+void SectorObject_FreeLightmaps(SectorObject * so, void ** arg2)
 {
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   int32_t * ptrVal2;
 
   if (*arg != 0) {
-    Mem_Free(*arg);
+    Mem_Free((void *)(uintptr_t)(*arg));
   }
-  SectorObject_ClearRigidRefs(-(uint32_t)(*(int32_t *)sectorObj[2] != 0) & (uint32_t)sectorObj[2]);
+  SectorObject_ClearRigidRefs((Task *)(uintptr_t)(-(uint32_t)(*(int32_t *)sectorObj[2] != 0) & (uint32_t)sectorObj[2]));
   intValue1 = sectorObj[0x1b];
   ptrVal2 = sectorObj;
   while ((intValue1 != 0 && (ptrVal2 != (int32_t *)0x0))) {
     ptrVal2[0x37] = 0;
     SectorObject_ClearMagicRefs
-              (-(uint32_t)(**(int32_t **)(ptrVal2[0x3a] + 8) != 0) & (uint32_t)*(int32_t **)(ptrVal2[0x3a] + 8));
+              ((Task *)(uintptr_t)(-(uint32_t)(**(int32_t **)(ptrVal2[0x3a] + 8) != 0) & (uint32_t)*(int32_t **)(ptrVal2[0x3a] + 8)));
     if (ptrVal2 == sectorObj) {
       if (ptrVal2[0x52] == 0) {
-        return 0;
+        return;
       }
       ptrVal2 = *(int32_t **)(ptrVal2[0x52] + 8);
       intValue1 = *ptrVal2;
@@ -40,10 +42,11 @@ uint32_t SectorObject_FreeLightmaps(int32_t * sectorObj, int32_t * arg)
     else {
       ptrVal2 = (int32_t *)*ptrVal2;
       if (ptrVal2 == (int32_t *)0x0) {
-        return 0;
+        return;
       }
       intValue1 = *ptrVal2;
     }
   }
-  return 0;
+  return;
+
 }

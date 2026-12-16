@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Draw
  * Module    : fx
- * Signature : uint32_t Particle2D_Draw(double task)
+ * Signature : void Particle2D_Draw(Particle2DTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_Draw(double task)
+void Particle2D_Draw(Particle2DTask * t)
 {
+  double task = (double)igi_guest_addr((const void *)(t));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -63,7 +64,7 @@ uint32_t Particle2D_Draw(double task)
     stackFloat_10 = *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0xd8));
   }
   else {
-    Particle2D_GetLight(task,&stackFloat_c);
+    Particle2D_GetLight((Particle2DTask *)(uintptr_t)(task), (float *)(uintptr_t)(&stackFloat_c));
     floatValue9 = stackFloat_c + *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xd0));
     floatValue8 = stackFloat_8 + *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xd4));
     stackFloat_10 = stackFloat_4 + *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xd8));
@@ -116,7 +117,7 @@ uint32_t Particle2D_Draw(double task)
   if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xf0)) != 0) {
     do {
       intValue7 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue6 + 0x6c)) + stackInt_58 * 4));
-      TransContext_Project(&stackFloat_48,&task,intValue7);
+      TransContext_Project((float *)(uintptr_t)(&stackFloat_48), (float *)(uintptr_t)(&task), (const double *)(uintptr_t)(intValue7));
       if ((2048.0 < task) && (task < *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xe0)))) {
         stackFloat_20 = *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xbc));
         stackFloat_1c = *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xc0));
@@ -124,7 +125,7 @@ uint32_t Particle2D_Draw(double task)
           stackFloat_20 = stackFloat_20 * *(float *)(intValue7 + 0x3c);
           stackFloat_1c = stackFloat_1c * *(float *)(intValue7 + 0x3c);
         }
-        TransContext_ScaleSize(&stackFloat_50,&stackFloat_20,task);
+        TransContext_ScaleSize((float *)(uintptr_t)(&stackFloat_50), (const float *)(uintptr_t)(&stackFloat_20), (float)(task));
         if (stackFloat_50 < 0.5) {
           stackFloat_50 = 0.5;
         }
@@ -180,12 +181,11 @@ uint32_t Particle2D_Draw(double task)
           intValue12 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0x80));
           intValue7 = *(uint8_t *)(*(int16_t *)(intValue7 + 0x28) + 0x10 + *(int32_t *)(intValue12 + 0xc)) - 1;
         }
-        QVertex_DrawQuadEx(intValue12,stackFloat_30,stackFloat_2c,stackFloat_38,stackFloat_34,stackFloat_40,stackFloat_3c,
-                            stackFloat_28,stackFloat_24,floatValue9,floatValue8,stackFloat_10,task,stackUint_5c,intValue7,
-                            uintValue4 | 0x1000000,0);
+        QVertex_DrawQuadEx((Sprite *)(uintptr_t)(intValue12), (float)(stackFloat_30), (float)(stackFloat_2c), (float)(stackFloat_38), (float)(stackFloat_34), (float)(stackFloat_40), (float)(stackFloat_3c), (float)(stackFloat_28), (float)(stackFloat_24), (float)(floatValue9), (float)(floatValue8), (float)(stackFloat_10), (float)(task), (float)(stackUint_5c), (int)(intValue7), (unsigned int)(uintValue4 | 0x1000000), (int)(0));
       }
       stackInt_58 = stackInt_58 + 1;
     } while (stackInt_58 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xf0)));
   }
-  return 0;
+  return;
+
 }

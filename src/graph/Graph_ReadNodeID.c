@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadNodeID
  * Module    : graph
- * Signature : uint32_t Graph_ReadNodeID(int32_t vector)
+ * Signature : void Graph_ReadNodeID(GraphStreamValue * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ReadNodeID(int32_t vector)
+void Graph_ReadNodeID(GraphStreamValue * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -26,6 +27,7 @@ uint32_t Graph_ReadNodeID(int32_t vector)
     uintPtr2 = uintPtr2 + 1;
   }
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 8)))) = 0;
-  GraphStream_ReadValue(vector,&globalData_00a77260,0);
-  return 0;
+  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&globalData_00a77260), (int)(0));
+  return;
+
 }

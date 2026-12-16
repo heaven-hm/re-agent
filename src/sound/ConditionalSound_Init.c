@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Init
  * Module    : sound
- * Signature : uint32_t ConditionalSound_Init(void)
+ * Signature : void ConditionalSound_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_Init(void)
+void ConditionalSound_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -47,7 +47,7 @@ uint32_t ConditionalSound_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bc68) & 0xFFFFULL))),rootType);
   rootType = World_GetEvent1(ConditionalSound_Reset);
   TaskType_SetHandler(globalData_0057bc68,rootType);
-  globalData_0057bc6c = ParamTable_New(6);
+  globalData_0057bc6c = ParamTable_New((int)(6));
   rootType = Param_VarString(7,0);
   ParamTable_Add(globalData_0057bc6c,localVar_128,localVar_108,rootType);
   rootType = Param_String32(7,0);
@@ -60,5 +60,6 @@ uint32_t ConditionalSound_Init(void)
   ParamTable_Add(globalData_0057bc6c,localVar_128,localVar_7f,rootType);
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057bc6c,localVar_128,localVar_75,rootType);
-  return 0;
+  return;
+
 }

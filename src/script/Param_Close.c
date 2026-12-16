@@ -3,7 +3,7 @@
  *
  * Name      : Param_Close
  * Module    : script
- * Signature : uint32_t Param_Close(void)
+ * Signature : void Param_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "script.h"
 
-uint32_t Param_Close(void)
+void Param_Close(void)
 {
-  ParamEvent_Free(globalData_0054e0eb);
-  ParamEvent_Free(globalData_0054e0ea);
-  ParamEvent_Free(globalData_0054e0e7);
-  ParamEvent_Free(globalData_0054e0e8);
-  ParamEvent_Free(globalData_0054e0e9);
-  ParamEvent_Free(globalData_0054e0e6);
+  ParamEvent_Free((char)(globalData_0054e0eb));
+  ParamEvent_Free((char)(globalData_0054e0ea));
+  ParamEvent_Free((char)(globalData_0054e0e7));
+  ParamEvent_Free((char)(globalData_0054e0e8));
+  ParamEvent_Free((char)(globalData_0054e0e9));
+  ParamEvent_Free((char)(globalData_0054e0e6));
   globalData_0054e0eb = 0xff;
   globalData_0054e0ea = 0xff;
   globalData_0054e0e7 = 0xff;
@@ -33,5 +33,6 @@ uint32_t Param_Close(void)
   TaskEvent_Free(globalData_0054e0e5);
   globalData_0054e0e4 = 0xff;
   globalData_0054e0e5 = 0xff;
-  return 0;
+  return;
+
 }

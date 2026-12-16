@@ -30,7 +30,7 @@ uint32_t AIFunction_RemoveAlarmActions(uint32_t * param1)
   for (uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(**(uint32_t **)(globalData_005bda58 + 0x8fc)))); uintPtr2 != (uint32_t *)0x0;
       uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)))) {
     if (uintPtr1[2] == intValue4) {
-      HumanAI_EndAction(intValue3,uintPtr1);
+      HumanAI_EndAction((HumanAI *)(uintptr_t)(intValue3), (AIAction *)(uintptr_t)(uintPtr1));
       intValue3 = globalData_005bda58;
     }
     uintPtr1 = uintPtr2;

@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_BlastHandler
  * Module    : human
- * Signature : uint32_t SoldierRPG_BlastHandler(int32_t human, int32_t entry)
+ * Signature : void SoldierRPG_BlastHandler(Soldier * h, SoldierBlast * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_BlastHandler(int32_t human, int32_t entry)
+void SoldierRPG_BlastHandler(Soldier * h, SoldierBlast * e)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
   float * floatPtr1;
   double doubleValue2;
   double * doublePtr3;
@@ -31,17 +33,17 @@ uint32_t SoldierRPG_BlastHandler(int32_t human, int32_t entry)
 
   floatPtr1 = (float *)(human + 0x254);
   if (*(char *)(human + 0xcf6) == '\0') {
-    return 0;
+    return;
   }
   if ((*(int32_t *)(human + 0x800) != 0) && (*(char *)(*(int32_t *)(human + 0x800) + 0x3abc) != '\0')) {
-    return 0;
+    return;
   }
-  HumanView_GetEye(&stackDouble_30,*(uint32_t *)(human + 0x4ec));
+  HumanView_GetEye((double *)(uintptr_t)(&stackDouble_30), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
   doublePtr3 = *(double **)(entry + 4);
   stackDouble_18 = *doublePtr3 - stackDouble_30;
   stackDouble_10 = doublePtr3[1] - stackDouble_28;
   stackDouble_8 = doublePtr3[2] - stackDouble_20;
-  floatValue5 = (long double)Vec3d_Length(&stackDouble_18);
+  floatValue5 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&stackDouble_18));
   floatValue5 = floatValue5 - (long double)*(float *)(entry + 0xc) * (long double)3.0;
   if ((long double)0.0 <= floatValue5) {
     floatValue5 = (long double)1.0 - floatValue5 / ((long double)*(float *)(entry + 0xc) * (long double)6.0);
@@ -58,7 +60,7 @@ label_00457526:
   floatValue5 = (long double)Game_BlastFalloff(entry,human,(double *)(human + 0x20),
                                      *(float *)(human + 0xa0) * 0.33333334,1);
   if (floatValue5 == (long double)0.0) {
-    return 0;
+    return;
   }
   floatValue5 = floatValue5 * (long double)*(float *)(human + 0x2cc);
   *(float *)(human + 0x2c8) = (float)(floatValue5 + (long double)*(float *)(human + 0x2c8));
@@ -66,9 +68,9 @@ label_00457526:
   *floatPtr1 = (float)floatValue5;
   uintValue4 = *(uint32_t *)(human + 0x2f4);
   if (floatValue5 < (long double)*(float *)(human + 600)) {
-    Human_SayTimed(human,string_ai_xplhit_0053e698,3);
+    Human_SayTimed((Human *)(uintptr_t)(human), (const char *)(uintptr_t)(string_ai_xplhit_0053e698), (int)(3));
     *(uint32_t *)(human + 0x2f4) = uintValue4 | 0x10000;
-    return 0;
+    return;
   }
   *(uint32_t *)(human + 0xd08) = 0;
   *(double *)(human + 0xd10) = *(double *)(human + 0x20) - **(double **)(entry + 4);
@@ -78,5 +80,6 @@ label_00457526:
   *(uint8_t *)(human + 0xcf5) = 1;
   *(double *)(human + 0xd20) = *(double *)(human + 0x30) - doubleValue2;
   *(uint32_t *)(human + 0x2f4) = uintValue4 | 0x20000;
-  return 0;
+  return;
+
 }

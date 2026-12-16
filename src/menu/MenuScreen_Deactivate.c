@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_Deactivate
  * Module    : menu
- * Signature : uint32_t MenuScreen_Deactivate(int32_t milliseconds)
+ * Signature : void MenuScreen_Deactivate(MenuScreen * ms)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t MenuScreen_Deactivate(int32_t milliseconds)
+void MenuScreen_Deactivate(MenuScreen * ms)
 {
+  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(ms));
   uint8_t stackBytes_100 [128];
   uint8_t stackBytes_80 [128];
 
   if (*(int32_t *)(milliseconds + 0x1a0) != 0) {
-    Task_GetName(stackBytes_100,milliseconds);
+    Task_GetName((char *)(uintptr_t)(stackBytes_100), (Task *)(uintptr_t)(milliseconds));
     Game_DataSymbolLoad(stackBytes_80,string_s_nUserData_0053b828,stackBytes_100);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint32_t *)(milliseconds + 0x1a0) = 0;
   }
-  return 0;
+  return;
+
 }

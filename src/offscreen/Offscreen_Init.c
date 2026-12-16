@@ -3,7 +3,7 @@
  *
  * Name      : Offscreen_Init
  * Module    : offscreen
- * Signature : uint32_t Offscreen_Init(void)
+ * Signature : void Offscreen_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,24 @@
  */
 #include "offscreen.h"
 
-uint32_t Offscreen_Init(void)
+void Offscreen_Init(void)
 {
   uint32_t openMethod;
 
-  globalData_006e5bb8 = RenderMode_Create(string_OffscreenBuffer_00543b00);
-  openMethod = Display_GetOpenMethod(Offscreen_Open);
+  globalData_006e5bb8 = RenderMode_Create((const char *)(uintptr_t)(string_OffscreenBuffer_00543b00));
+  openMethod = Display_GetOpenMethod();
   RenderMode_SetMethod(globalData_006e5bb8,openMethod);
-  openMethod = Display_GetCloseMethod(Task_Nothing);
+  openMethod = Display_GetCloseMethod();
   RenderMode_SetMethod(globalData_006e5bb8,openMethod);
-  openMethod = Display_GetClearMethod(Offscreen_Clear);
+  openMethod = Display_GetClearMethod();
   RenderMode_SetMethod(globalData_006e5bb8,openMethod);
-  openMethod = Display_GetSwapBuffersMethod(Task_Nothing);
+  openMethod = Display_GetSwapBuffersMethod();
   RenderMode_SetMethod(globalData_006e5bb8,openMethod);
-  openMethod = Display_GetBlitPrim(Offscreen_Blit);
+  openMethod = Display_GetBlitPrim();
   RenderMode_SetMethod(globalData_006e5bb8,openMethod);
-  openMethod = Display_GetClipWindowPrim(Offscreen_ClipWindow);
+  openMethod = Display_GetClipWindowPrim();
   RenderMode_SetMethod(globalData_006e5bb8,openMethod);
   globalData_006e5bbc = 1;
-  return 0;
+  return;
+
 }

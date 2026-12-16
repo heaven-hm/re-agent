@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Open
  * Module    : fx
- * Signature : uint32_t Particle2D_Open(void)
+ * Signature : void Particle2D_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_Open(void)
+void Particle2D_Open(void)
 {
   uint16_t extraOutVar;
   uint32_t event0;
@@ -34,9 +34,10 @@ uint32_t Particle2D_Open(void)
             (((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),4,Particle2D_Draw);
   event0 = World_GetEvent0(Particle2D_AddToWorld);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),event0);
-  Random_Init(&globalData_00a7a4c0);
-  Random_Seed(&globalData_00a7a4c0,0x12332153);
+  Random_Init((Random *)(uintptr_t)(&globalData_00a7a4c0));
+  Random_Seed((Random *)(uintptr_t)(&globalData_00a7a4c0), (unsigned int)(0x12332153));
   globalData_00a7a4d0 = 0;
   globalData_00a7a4d4 = 0;
-  return 0;
+  return;
+
 }

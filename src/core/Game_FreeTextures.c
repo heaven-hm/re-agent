@@ -3,7 +3,7 @@
  *
  * Name      : Game_FreeTextures
  * Module    : core
- * Signature : uint32_t Game_FreeTextures(void)
+ * Signature : void Game_FreeTextures(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Game_FreeTextures(void)
+void Game_FreeTextures(void)
 {
   int32_t intValue1;
   uint8_t * uintPtr2;
@@ -24,10 +24,11 @@ uint32_t Game_FreeTextures(void)
   if (0 < globalData_0057bab4) {
     uintPtr2 = &globalData_0057b600;
     do {
-      Texture_Free(uintPtr2);
+      Texture_Free((Texture *)(uintptr_t)(uintPtr2));
       intValue1 = intValue1 + 1;
       uintPtr2 = uintPtr2 + 0x3c;
     } while (intValue1 < globalData_0057bab4);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_GetCurrent
  * Module    : render
- * Signature : uint32_t RenderMode_GetCurrent(void)
+ * Signature : int RenderMode_GetCurrent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "render.h"
 
-uint32_t RenderMode_GetCurrent(void)
+int RenderMode_GetCurrent(void)
 {
-  return globalData_00a94a64;
+  return (int)(globalData_00a94a64);
+
 }

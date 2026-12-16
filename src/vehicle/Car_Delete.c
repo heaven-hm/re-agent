@@ -3,7 +3,7 @@
  *
  * Name      : Car_Delete
  * Module    : vehicle
- * Signature : uint32_t Car_Delete(int32_t object)
+ * Signature : void Car_Delete(Car * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,35 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Delete(int32_t object)
+void Car_Delete(Car * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   uint32_t world;
   int32_t deactivateEvent;
 
-  Vehicle_Free(object);
+  Vehicle_Free((Vehicle *)(uintptr_t)(object));
   if (*(char *)(object + 0x2ed5) == '\0') {
     world = Game_GetWorld(object);
     DynCube_Remove(world);
   }
-  world = Game_GetTaskList3(object);
-  QTaskList_Remove(world);
+  world = Game_GetTaskList3();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(world)), (void *)(uintptr_t)((void *)0));
   if (*(int32_t *)(object + 0x74c) != 0) {
-    QTaskList_Free(*(int32_t *)(object + 0x74c));
+    QTaskList_Free((QTaskList *)(uintptr_t)(*(int32_t *)(object + 0x74c)));
   }
-  deactivateEvent = Task_GetId(object);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(object));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(object + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(object + 0x1c)])(object);
     }
   }
-  VarString_Free(object + 0x928);
-  VarString_Free(object + 0x978);
-  VarString_Free(object + 0x9c8);
-  world = Game_GetTaskList4(object);
-  QTaskList_Remove(world);
-  AIDetection_RemoveRefs(object + 0xa90);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(object + 0x928));
+  VarString_Free((VarString *)(uintptr_t)(object + 0x978));
+  VarString_Free((VarString *)(uintptr_t)(object + 0x9c8));
+  world = Game_GetTaskList4();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(world)), (void *)(uintptr_t)((void *)0));
+  AIDetection_RemoveRefs((AIDetection *)(uintptr_t)(object + 0xa90));
+  return;
+
 }

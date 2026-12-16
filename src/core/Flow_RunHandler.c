@@ -3,7 +3,7 @@
  *
  * Name      : Flow_RunHandler
  * Module    : core
- * Signature : uint32_t Flow_RunHandler(int32_t flow)
+ * Signature : void Flow_RunHandler(Flow * arg1)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t Flow_RunHandler(int32_t flow)
+void Flow_RunHandler(Flow * arg1)
 {
+  int32_t flow = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t intValue1;
   int32_t * ptrVal2;
   char playing;
@@ -40,7 +41,7 @@ uint32_t Flow_RunHandler(int32_t flow)
       globalData_00a44390 = 0;
       globalData_00a44394 = 0;
       DebugText_Clear();
-      DebugText_SetCursor(0,0);
+      DebugText_SetCursor((int)(0), (int)(0));
       if (intValue1 < 2) {
         Flow_PauseBegin();
       }
@@ -187,7 +188,7 @@ uint32_t Flow_RunHandler(int32_t flow)
     }
     *(int32_t *)(globalData_00567c8c + 0x38) = *(int32_t *)(globalData_00567c8c + 0x38) + 1;
     DebugText_Clear();
-    DebugText_SetCursor(0,0);
+    DebugText_SetCursor((int)(0), (int)(0));
   }
   drawEvent = *(int32_t *)(globalData_00567c8c + 0x2c);
   if (drawEvent == 0) goto switchTable_00402651_default;
@@ -196,26 +197,26 @@ uint32_t Flow_RunHandler(int32_t flow)
   switch(igi_float_bits(drawEvent)) {
   case 1065353216u:
     Game_Quit();
-    return 0;
+    return;
   case 1073741824u:
     uintValue8 = 0;
     get = 0;
     goto label_004026d6;
   case 1082130432u:
     Game_New(flow);
-    FramesSet(0x1e);
+    FramesSet((int)(0x1e));
     break;
   case 1084227584u:
     LevelRestart();
-    FramesSet(0x1e);
+    FramesSet((int)(0x1e));
     *(uint32_t *)(globalData_00567c8c + 0x28) = 4;
     break;
   case 1086324736u:
     get = Game_Get();
-    Task_Delete(get);
+    Task_Delete((Task *)(uintptr_t)(get));
     *(uint32_t *)(globalData_00567c8c + 0x28) = 3;
   case 1077936128u:
-    get = Flow_GetScreen(string_LOCAL_menusystem_mainmenu_qsc_00536308,1,1,1);
+    get = Flow_GetScreen();
     MenuManager_New(get);
     break;
   case 1088421888u:
@@ -226,16 +227,17 @@ uint32_t Flow_RunHandler(int32_t flow)
     uintValue8 = 1;
     get = 0;
 label_004026d6:
-    get = Flow_GetScreen(get,uintValue8);
+    get = Flow_GetScreen();
     IntroScreen_New(get);
   }
 switchTable_00402651_default:
   globalData_00c28c5c = *(uint32_t *)(globalData_00567c8c + 0x34);
   *(int32_t *)(globalData_00567c8c + 0x30) = *(int32_t *)(globalData_00567c8c + 0x30) + *(int32_t *)(globalData_00567c8c + 0x4c);
-  drawEvent = Game_CheatKeyPressed(0x43);
+  drawEvent = Game_CheatKeyPressed((int)(0x43));
   if (drawEvent != 0) {
     drawEvent = Profile_GetActive();
     *(uint32_t *)(drawEvent + 0x560) = 0xe;
   }
-  return 0;
+  return;
+
 }

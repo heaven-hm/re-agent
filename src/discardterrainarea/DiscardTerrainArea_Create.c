@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_Create
  * Module    : discardterrainarea
- * Signature : uint32_t DiscardTerrainArea_Create(int32_t valueA)
+ * Signature : void DiscardTerrainArea_Create(DiscardTerrainArea * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "discardterrainarea.h"
 
-uint32_t DiscardTerrainArea_Create(int32_t valueA)
+void DiscardTerrainArea_Create(DiscardTerrainArea * a)
 {
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
   *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x30)))) = 0;
@@ -38,5 +39,6 @@ uint32_t DiscardTerrainArea_Create(int32_t valueA)
   *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x68)))) = 0xc;
   *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x6c)))) = 0x10;
   *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x70)))) = 0;
-  return 0;
+  return;
+
 }

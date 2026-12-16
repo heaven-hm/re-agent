@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ParamChangedHandler
  * Module    : weapon
- * Signature : uint32_t Gun_ParamChangedHandler(int32_t group)
+ * Signature : void Gun_ParamChangedHandler(Gun * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,34 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_ParamChangedHandler(int32_t group)
+void Gun_ParamChangedHandler(Gun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t byCaliber;
   int32_t find;
 
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0xf4)))) = 0;
   *((int32_t *)igi_ptr((uintptr_t)((group + 0xf8)))) = (int32_t)*((int16_t *)igi_ptr((uintptr_t)((group + 0x124))));
   Mem_PushMode(1);
-  byCaliber = Script_EvalExpr(group + 0x104);
+  byCaliber = Script_EvalExpr((const char *)(uintptr_t)(group + 0x104));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x100)))) = byCaliber;
   Mem_PopMode();
-  find = WeaponType_Find(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x100)))));
+  find = WeaponType_Find((int)(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x100))))));
   *((int32_t *)igi_ptr((uintptr_t)((group + 0x128)))) = find;
   if (find == 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((group + 300)))) = 0;
-    return 0;
+    return;
   }
-  byCaliber = AmmoType_FindByCaliber(*((uint32_t *)igi_ptr((uintptr_t)((find + 0x63c)))));
+  byCaliber = AmmoType_FindByCaliber((int)(*((uint32_t *)igi_ptr((uintptr_t)((find + 0x63c))))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 300)))) = byCaliber;
-  find = VirModel_Find(find + 0x61c);
+  find = VirModel_Find((const char *)(uintptr_t)(find + 0x61c));
   if (find != 0) {
-    RigidDynCubeObj_SetModel(group,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(group), (void **)(uintptr_t)(find));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((group + 0xe8)))) != 0) {
-    Task_DeleteChildren(*((int32_t *)igi_ptr((uintptr_t)((group + 0xe8)))));
+    Task_DeleteChildren((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((group + 0xe8))))));
   }
   RigidDynCubeObj_CreateMagicObjs(*((uint32_t *)igi_ptr((uintptr_t)((group + 0xe8)))),group,group);
-  return 0;
+  return;
+
 }

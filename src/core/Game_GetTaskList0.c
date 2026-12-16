@@ -3,7 +3,7 @@
  *
  * Name      : Game_GetTaskList0
  * Module    : core
- * Signature : uint32_t Game_GetTaskList0(void)
+ * Signature : void * Game_GetTaskList0(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Game_GetTaskList0(void)
+void * Game_GetTaskList0(void)
 {
-  return globalData_0057ba9c;
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057ba9c)))));
+
 }

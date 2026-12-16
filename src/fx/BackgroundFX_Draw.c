@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_Draw
  * Module    : fx
- * Signature : uint32_t BackgroundFX_Draw(int32_t effect)
+ * Signature : void BackgroundFX_Draw(BackgroundFX * fx)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "fx.h"
 
-uint32_t BackgroundFX_Draw(int32_t effect)
+void BackgroundFX_Draw(BackgroundFX * fx)
 {
+  int32_t effect = (int32_t)igi_guest_addr((const void *)(fx));
   float floatValue1;
 
   floatValue1 = *(float *)(effect + 0x20);
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;
-  BackgroundFX_DrawLayers(effect,floatValue1);
-  BackgroundFX_DrawLayers(effect,floatValue1 + 1.0);
-  return 0;
+  BackgroundFX_DrawLayers((BackgroundFX *)(uintptr_t)(effect), (float)(floatValue1));
+  BackgroundFX_DrawLayers((BackgroundFX *)(uintptr_t)(effect), (float)(floatValue1 + 1.0));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PlaceExplosiveTBA_GetKind
  * Module    : placeexplosivetba
- * Signature : uint32_t PlaceExplosiveTBA_GetKind(uint32_t task, uint32_t * out)
+ * Signature : void PlaceExplosiveTBA_GetKind(void * t, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "placeexplosivetba.h"
 
-uint32_t PlaceExplosiveTBA_GetKind(uint32_t task, uint32_t * out)
+void PlaceExplosiveTBA_GetKind(void * t, int * arg2)
 {
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = 0xd;
-  return 0;
+  return;
+
 }

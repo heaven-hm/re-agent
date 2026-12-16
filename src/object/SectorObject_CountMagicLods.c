@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_CountMagicLods
  * Module    : object
- * Signature : uint32_t SectorObject_CountMagicLods(int32_t * count, int32_t * task)
+ * Signature : void SectorObject_CountMagicLods(int * arg1, Task * t)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_CountMagicLods(int32_t * count, int32_t * task)
+void SectorObject_CountMagicLods(int * arg1, Task * t)
 {
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(t));
   int32_t * ptrVal1;
   char charValue2;
   uint32_t type;
 
   while( true ) {
     if (task == (int32_t *)0x0) {
-      return 0;
+      return;
     }
     type = MagicObj_GetType();
-    charValue2 = TaskType_IsA((int16_t)task[7],type);
+    charValue2 = TaskType_IsA((uint16_t)((int16_t)task[7]), (uint16_t)(type));
     if (charValue2 != '\0') {
       ptrVal1 = (int32_t *)task[0x1b];
       if ((ptrVal1 != (int32_t *)0x0) && (*(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal1 + 0xc) + 0xc) + 0x20) == 3))
@@ -38,8 +40,9 @@ uint32_t SectorObject_CountMagicLods(int32_t * count, int32_t * task)
     task = (int32_t *)*task;
     if (task == (int32_t *)0x0) break;
     if (*task == 0) {
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

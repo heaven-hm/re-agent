@@ -41,10 +41,8 @@ uint32_t ToggleBox_LoadParameters(int32_t param1)
   *(uint32_t *)(intValue6 + 0x24) = uintValue2;
   *(int32_t *)(intValue6 + 0x28) = intValue4 - intValue8;
   *(uint32_t *)(intValue6 + 0x2c) = uintValue5;
-  MenuWindow_HitTest(intValue1,*(uint32_t *)(intValue1 + 0x20),*(uint32_t *)(intValue1 + 0x24),
-                     *(uint32_t *)(intValue1 + 0x28),*(uint32_t *)(intValue1 + 0x2c),0,0);
-  MenuWindow_HitTest(intValue6,*(uint32_t *)(intValue6 + 0x20),*(uint32_t *)(intValue6 + 0x24),
-                     *(uint32_t *)(intValue6 + 0x28),*(uint32_t *)(intValue6 + 0x2c),0,0);
+  MenuWindow_HitTest((MenuWindow *)(uintptr_t)(intValue1), (int)(*(uint32_t *)(intValue1 + 0x20)), (int)(*(uint32_t *)(intValue1 + 0x24)), (int)(*(uint32_t *)(intValue1 + 0x28)), (int)(*(uint32_t *)(intValue1 + 0x2c)), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
+  MenuWindow_HitTest((MenuWindow *)(uintptr_t)(intValue6), (int)(*(uint32_t *)(intValue6 + 0x20)), (int)(*(uint32_t *)(intValue6 + 0x24)), (int)(*(uint32_t *)(intValue6 + 0x28)), (int)(*(uint32_t *)(intValue6 + 0x2c)), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
   if (((*(char *)(intValue1 + 0x4b) == '\0') && (*(int32_t *)(param1 + 0x50) != -1)) ||
      (*(int32_t *)(param1 + 0xa4) != 0)) {
     if (((*(char *)(intValue6 + 0x4b) != '\0') || (*(int32_t *)(param1 + 0x50) == -2)) &&

@@ -3,7 +3,7 @@
  *
  * Name      : Mine_Open
  * Module    : object
- * Signature : uint32_t Mine_Open(void)
+ * Signature : void Mine_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t Mine_Open(void)
+void Mine_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -39,15 +39,16 @@ uint32_t Mine_Open(void)
   TaskType_SetHandler(_globalData_005be3a0 & 0xffff,type);
   type = Game_GetEvent0(Mine_ProximityHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),type);
-  type = ComputerObject_GetEvent0(Mine_MapHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),type);
-  globalData_005be3a8 = QTaskList_New(0x40);
-  type = ExplodeObject_GetParams(2);
-  globalData_005be39c = ParamTable_Extend(type);
+  globalData_005be3a8 = QTaskList_New((int)(0x40));
+  type = ExplodeObject_GetParams();
+  globalData_005be39c = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_Real32(7,0);
   ParamTable_Add(globalData_005be39c,localVar_250,localVar_c,type);
   type = Param_Real32(7,0);
   ParamTable_Add(globalData_005be39c,localVar_250,localVar_10,type);
-  Script_RegisterConstant(string_TASKTYPE_MINE_00540618,_globalData_005be3a0 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_MINE_00540618), (int)(_globalData_005be3a0 & 0xffff));
+  return;
+
 }

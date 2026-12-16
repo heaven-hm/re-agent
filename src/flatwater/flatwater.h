@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-uint32_t FlatWater_Close();
-uint32_t FlatWater_Create();
-uint32_t FlatWater_Delete();
-uint32_t FlatWater_GetParams();
-uint32_t FlatWater_Open();
-uint32_t FlatWater_ParamsChanged();
+void FlatWater_Close(void);
+void FlatWater_Create(FlatWater * w);
+void FlatWater_Delete(FlatWater * w);
+void FlatWater_GetParams(void * arg1, void ** arg2);
+void FlatWater_Open(void);
+void FlatWater_ParamsChanged(FlatWater * w);
 uint32_t FlatWater_Render();
 
 #ifdef __cplusplus

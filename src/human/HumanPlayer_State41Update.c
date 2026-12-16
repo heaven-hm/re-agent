@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_State41Update
  * Module    : human
- * Signature : uint32_t HumanPlayer_State41Update(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_State41Update(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_State41Update(int32_t stateMachine, int32_t human)
+void HumanPlayer_State41Update(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   CodePointer * charPtr1;
 
   if (*(int32_t *)(human + 0xd64) < *(int32_t *)(human + 0xd60)) {
@@ -29,10 +31,11 @@ uint32_t HumanPlayer_State41Update(int32_t stateMachine, int32_t human)
     charPtr1 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x74);
     *(CodePointer **)(stateMachine + 0x14) = charPtr1;
     (*charPtr1)(stateMachine,human);
-    return 0;
+    return;
   }
   if ((*(uint32_t *)(stateMachine + 8) & 0x20000) != 0) {
     *(uint8_t *)(human + 0xd92) = 1;
   }
-  return 0;
+  return;
+
 }

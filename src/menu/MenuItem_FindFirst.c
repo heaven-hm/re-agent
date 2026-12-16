@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_FindFirst
  * Module    : menu
- * Signature : uint32_t MenuItem_FindFirst(uint32_t panel)
+ * Signature : MenuItem * MenuItem_FindFirst(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_FindFirst(uint32_t panel)
+MenuItem * MenuItem_FindFirst(Task * arg1)
 {
+  uint32_t panel = (uint32_t)igi_guest_addr((const void *)(arg1));
   uint32_t localVar_c;
   uint32_t localVar_8;
   uint32_t localVar_4;
@@ -25,5 +26,6 @@ uint32_t MenuItem_FindFirst(uint32_t panel)
   localVar_8 = 0;
   localVar_4 = 0;
   MenuItem_ForEach(panel,MenuItem_MatchFirst,&localVar_c);
-  return localVar_8;
+  return (MenuItem *)igi_guest_ptr((uint32_t)(localVar_8));
+
 }

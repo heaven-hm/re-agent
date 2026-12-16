@@ -3,7 +3,7 @@
  *
  * Name      : Config_DeletePlayerProfile
  * Module    : config
- * Signature : uint32_t Config_DeletePlayerProfile(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * Config_DeletePlayerProfile(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "config.h"
 
-uint32_t Config_DeletePlayerProfile(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * Config_DeletePlayerProfile(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t argInt;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -25,7 +28,7 @@ uint32_t Config_DeletePlayerProfile(uint32_t * out, uint32_t data, uint32_t args
   uint32_t * uintPtr6;
   uint8_t * stackPtrArray_18 [6];
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   if (globalData_00bc2380 <= argInt) {
     stackPtrArray_18[0] = (uint8_t *)0x0;
     stackPtrArray_18[2] = (uint8_t *)0x0;
@@ -37,7 +40,7 @@ uint32_t Config_DeletePlayerProfile(uint32_t * out, uint32_t data, uint32_t args
       uintPtrPtr5 = uintPtrPtr5 + 1;
       out = out + 1;
     }
-    return 0;
+    return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
   }
   if (argInt <= globalData_00bc2384) {
     globalData_00bc2384 = globalData_00bc2384 + -1;
@@ -68,5 +71,6 @@ uint32_t Config_DeletePlayerProfile(uint32_t * out, uint32_t data, uint32_t args
     uintPtrPtr5 = uintPtrPtr5 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteGfx
  * Module    : config
- * Signature : uint32_t Config_WriteGfx(uint32_t filePtr, int32_t index)
+ * Signature : void Config_WriteGfx(void * f, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "config.h"
 
-uint32_t Config_WriteGfx(uint32_t filePtr, int32_t index)
+void Config_WriteGfx(void * f, int i)
 {
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
+  int32_t index = (int32_t)(i);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -35,5 +37,6 @@ uint32_t Config_WriteGfx(uint32_t filePtr, int32_t index)
   intValue1 = Game_DataSymbolLoad(localVar_200 + intValue3,string_s_d_00538358,"GOGfxPerformance",
                               *(uint32_t *)(&globalData_00bc23a0 + entryOffset));
   File_Write(filePtr,localVar_200,intValue3 + intValue1);
-  return 0;
+  return;
+
 }

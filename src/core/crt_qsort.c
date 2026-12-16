@@ -39,7 +39,7 @@ uint32_t crt_qsort(uint32_t * param1, uint32_t * param2, uint32_t param3, CodePo
 label_0053222f:
   uintValue2 = (uintValue5 - uintValue3) / param3 + 1;
   if (8 < uintValue2) {
-    crt_swap((uintValue2 >> 1) * param3 + uintValue3,uintValue3,param3);
+    crt_swap((char *)(uintptr_t)((uintValue2 >> 1) * param3 + uintValue3), (char *)(uintptr_t)(uintValue3), (unsigned)(param3));
     uintValue2 = param3 + uintValue5;
     localVar_c = uintValue3;
 label_00532286:
@@ -59,10 +59,10 @@ label_0053229e:
     intValue4 = (*param4)(uintValue2,uintValue3);
   } while (-1 < intValue4);
   if (localVar_c <= uintValue2) {
-    crt_swap(localVar_c,uintValue2,param3);
+    crt_swap((char *)(uintptr_t)(localVar_c), (char *)(uintptr_t)(uintValue2), (unsigned)(param3));
     goto label_00532286;
   }
-  crt_swap(uintValue3,uintValue2,param3);
+  crt_swap((char *)(uintptr_t)(uintValue3), (char *)(uintptr_t)(uintValue2), (unsigned)(param3));
   uintValue1 = localVar_c;
   if ((int32_t)((uintValue2 - uintValue3) + -1) < (int32_t)(uintValue5 - localVar_c)) {
     if (localVar_c < uintValue5) {

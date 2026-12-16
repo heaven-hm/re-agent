@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_Delete
  * Module    : core
- * Signature : uint32_t LevelFlow_Delete(int32_t left)
+ * Signature : void LevelFlow_Delete(LevelFlow * lf)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_Delete(int32_t left)
+void LevelFlow_Delete(LevelFlow * lf)
 {
+  int32_t left = (int32_t)igi_guest_addr((const void *)(lf));
   int32_t deactivateEvent;
 
   globalData_00bc2360 = 0;
   Game_ClearPlayers();
-  deactivateEvent = Task_GetId(left);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(left));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(left + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(left + 0x1c)])(left);
     }
   }
-  VarString_Free(left + 0x7c);
-  VarString_Free(left + 0xcc);
-  MenuManager_Free(*(uint32_t *)(left + 0x120));
+  VarString_Free((VarString *)(uintptr_t)(left + 0x7c));
+  VarString_Free((VarString *)(uintptr_t)(left + 0xcc));
+  MenuManager_Free((void *)(uintptr_t)(*(uint32_t *)(left + 0x120)));
   *(uint32_t *)(left + 0x120) = 0;
-  return 0;
+  return;
+
 }

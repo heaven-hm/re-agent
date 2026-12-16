@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_Open
  * Module    : core
- * Signature : uint32_t AppContext_Open(void)
+ * Signature : void AppContext_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t AppContext_Open(void)
+void AppContext_Open(void)
 {
   int32_t intValue1;
 
@@ -23,9 +23,10 @@ uint32_t AppContext_Open(void)
     GetLocaleInfoA(0x400,0x1002,(LPSTR)&globalData_005c8c20,0x100);
     intValue1 = Crt_StringCompareInsensitive((char *)&globalData_005c8c20,string_Germany_00541d60);
     if (intValue1 == 0) {
-      AppContext_SetGerman(1);
+      AppContext_SetGerman((int)(1));
     }
   }
   AppContext_SetActiveCallback(0,0);
-  return 0;
+  return;
+
 }

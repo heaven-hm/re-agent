@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Init
  * Module    : fx
- * Signature : uint32_t WaterMesh_Init(int32_t weight)
+ * Signature : void WaterMesh_Init(WaterMesh * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_Init(int32_t weight)
+void WaterMesh_Init(WaterMesh * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -86,12 +87,12 @@ uint32_t WaterMesh_Init(int32_t weight)
   *(uint32_t *)(weight + 0x4aa8) = 0;
   *(uint32_t *)(weight + 0x4ab8) = 0;
   *(float *)(weight + 0x4a88) = *(float *)(weight + 0x4a84) * 0.1;
-  WaterMesh_UpdateWaves(weight);
+  WaterMesh_UpdateWaves((WaterMesh *)(uintptr_t)(weight));
   doublePtr4 = (double *)(weight + 0x4898);
   *(double *)(weight + 0x48a0) = -*(double *)(weight + 0x4888);
   *(uint32_t *)doublePtr4 = *(uint32_t *)(weight + 0x4890);
   *(uint32_t *)(weight + 0x489c) = *(uint32_t *)(weight + 0x4894);
-  Vec2d_Normalize(doublePtr4);
+  Vec2d_Normalize((double *)(uintptr_t)(doublePtr4));
   localVar_24 = 1.0;
   localVar_1c = 0.0;
   floatValue8 = (long double)Vec2d_Dot(doublePtr4,&localVar_24);
@@ -125,5 +126,6 @@ uint32_t WaterMesh_Init(int32_t weight)
   *(float *)(weight + 0x4a6c) = localVar_14 + *(float *)(weight + 0x4a54);
   *(float *)(weight + 0x4a70) = localVar_10 + *(float *)(weight + 0x4a58);
   *(float *)(weight + 0x4a74) = localVar_c + *(float *)(weight + 0x4a5c);
-  return 0;
+  return;
+
 }

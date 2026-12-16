@@ -3,7 +3,7 @@
  *
  * Name      : M203_CreateHandler
  * Module    : core
- * Signature : uint32_t M203_CreateHandler(int32_t group)
+ * Signature : void M203_CreateHandler(M203 * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t M203_CreateHandler(int32_t group)
+void M203_CreateHandler(M203 * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float floatValue1;
   uint32_t cutsceneList;
   long double radius;
@@ -41,8 +42,8 @@ uint32_t M203_CreateHandler(int32_t group)
   stackUint_c = 0;
   stackUint_8 = 0;
   stackUint_4 = 0;
-  cutsceneList = Game_GetCutsceneList(group);
-  QTaskList_Add(cutsceneList);
+  cutsceneList = Game_GetCutsceneList();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(cutsceneList)), (void *)(uintptr_t)((void *)0));
   cutsceneList = Game_GetWorld(group,0);
   RigidDynCubeObj_Init(cutsceneList);
   if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
@@ -80,5 +81,6 @@ uint32_t M203_CreateHandler(int32_t group)
   cutsceneList = Level_GetDynamic(cutsceneList);
   cutsceneList = Particle2D_New(cutsceneList);
   *(uint32_t *)(group + 0x11c) = cutsceneList;
-  return 0;
+  return;
+
 }

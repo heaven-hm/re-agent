@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Light
  * Module    : fx
- * Signature : uint32_t WaterMesh_Light(int32_t weight, float * color, float * normal)
+ * Signature : void WaterMesh_Light(WaterMesh * w, float * arg2, const float * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_Light(int32_t weight, float * color, float * normal)
+void WaterMesh_Light(WaterMesh * w, float * arg2, const float * arg3)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  float * color = (float *)igi_ptr((uintptr_t)(arg2));
+  float * normal = (float *)igi_ptr((uintptr_t)(arg3));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -60,5 +63,6 @@ uint32_t WaterMesh_Light(int32_t weight, float * color, float * normal)
   *color = floatValue1 + *(float *)(weight + 0x4a54);
   color[1] = localVar_8 + *(float *)(weight + 0x4a58);
   color[2] = localVar_4 + *(float *)(weight + 0x4a5c);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Control
  * Module    : anim
- * Signature : uint32_t AnimCam_Control(int32_t count, int32_t * message)
+ * Signature : void AnimCam_Control(AnimCam * c, AnimControlMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Control(int32_t count, int32_t * message)
+void AnimCam_Control(AnimCam * c, AnimControlMsg * msg)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t stackUint_8;
 
   *(uint8_t *)(count + 0xd4) = 0;
@@ -122,10 +124,11 @@ uint32_t AnimCam_Control(int32_t count, int32_t * message)
     *(uint32_t *)(count + 0x1a0) = stackUint_8;
   }
   if (*message == 0) {
-    AnimCam_Reset(count);
+    AnimCam_Reset((AnimCam *)(uintptr_t)(count));
   }
   if (0 < *message) {
-    AnimCam_Update(count);
+    AnimCam_Update((AnimCam *)(uintptr_t)(count));
   }
-  return 0;
+  return;
+
 }

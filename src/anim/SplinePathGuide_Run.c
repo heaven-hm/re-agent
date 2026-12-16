@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_Run
  * Module    : anim
- * Signature : uint32_t SplinePathGuide_Run(int32_t group)
+ * Signature : void SplinePathGuide_Run(SplinePathGuide * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathGuide_Run(int32_t group)
+void SplinePathGuide_Run(SplinePathGuide * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -40,9 +41,9 @@ uint32_t SplinePathGuide_Run(int32_t group)
   uint8_t stackBytes_18 [24];
 
   if (((((*(uint8_t *)(group + 0x2c) & 1) != 0) && (-1 < *(int32_t *)(group + 0x20))) &&
-      (intValue9 = Task_FindById(*(int32_t *)(group + 0x20)), intValue9 != 0)) &&
+      (intValue9 = Task_FindById((int)(*(int32_t *)(group + 0x20))), intValue9 != 0)) &&
      ((-1 < *(int32_t *)(group + 0x24) &&
-      (intValue10 = Task_FindById(*(int32_t *)(group + 0x24)), intValue10 != 0)))) {
+      (intValue10 = Task_FindById((int)(*(int32_t *)(group + 0x24))), intValue10 != 0)))) {
     intValue11 = *(int32_t *)(intValue9 + 0x68 + *(int32_t *)(group + 0x28) * 4);
     if ((intValue11 != 0) &&
        ((intValue6 = *(int32_t *)(intValue9 + 0x6c + *(int32_t *)(group + 0x28) * 4), intValue6 != 0 &&
@@ -53,7 +54,7 @@ uint32_t SplinePathGuide_Run(int32_t group)
       floatValue2 = *(float *)(intValue11 + 0x90);
       floatValue3 = *(float *)(intValue11 + 0x90);
       floatValue4 = *(float *)(group + 0x3c);
-      stepScale = (long double)SplinePathNode_GetStepScale(intValue11,floatValue7);
+      stepScale = (long double)SplinePathNode_GetStepScale((SplinePathNode *)(uintptr_t)(intValue11), (float)(floatValue7));
       stepScale = stepScale * (long double)(((floatValue1 - floatValue2) * floatValue7 + floatValue3) * (4.096e+06 / floatValue8) * floatValue4) +
                (long double)*(float *)(group + 0x38);
       *(float *)(group + 0x38) = (float)stepScale;
@@ -84,11 +85,10 @@ uint32_t SplinePathGuide_Run(int32_t group)
         uintValue5 = *(uint32_t *)(group + 0x38);
       }
       *(uint32_t *)(group + 0x38) = uintValue5;
-      SplinePath_GetMatrix(intValue9,intValue10 + 0x70,*(uint32_t *)(group + 0x28),uintValue5);
+      SplinePath_GetMatrix((SplinePath *)(uintptr_t)(intValue9), (float *)(uintptr_t)(intValue10 + 0x70), (int)(*(uint32_t *)(group + 0x28)), (float)(uintValue5));
       pos = (uint32_t *)
                 SplinePath_GetPos
-                          (stackBytes_18,intValue9,*(uint32_t *)(group + 0x28),
-                           *(uint32_t *)(group + 0x38));
+                          ((Vec3d *)(uintptr_t)(stackBytes_18), (SplinePath *)(uintptr_t)(intValue9), (int)(*(uint32_t *)(group + 0x28)), (float)(*(uint32_t *)(group + 0x38)));
       doublePtr13 = &stackDouble_30;
       for (intValue9 = 6; intValue9 != 0; intValue9 = intValue9 + -1) {
         *(uint32_t *)doublePtr13 = *pos;
@@ -106,5 +106,6 @@ uint32_t SplinePathGuide_Run(int32_t group)
       }
     }
   }
-  return 0;
+  return;
+
 }

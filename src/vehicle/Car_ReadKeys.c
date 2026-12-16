@@ -3,7 +3,7 @@
  *
  * Name      : Car_ReadKeys
  * Module    : vehicle
- * Signature : uint32_t Car_ReadKeys(int32_t count, int32_t * arg)
+ * Signature : void Car_ReadKeys(Car * c, float ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_ReadKeys(int32_t count, int32_t * arg)
+void Car_ReadKeys(Car * c, float ** arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
 
   *(uint32_t *)*arg = 0;
@@ -79,5 +81,6 @@ uint32_t Car_ReadKeys(int32_t count, int32_t * arg)
   if (((globalData_00c28c88 & 0x80) != 0) && ((globalData_00c28d88 & 0x80) == 0)) {
     *(uint32_t *)(*arg + 0x10) = 0x3f800000;
   }
-  return 0;
+  return;
+
 }

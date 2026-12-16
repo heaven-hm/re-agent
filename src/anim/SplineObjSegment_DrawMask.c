@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_DrawMask
  * Module    : anim
- * Signature : uint32_t SplineObjSegment_DrawMask(int32_t object, uint32_t * view)
+ * Signature : void SplineObjSegment_DrawMask(SplineObjSegment * o, CellMaskDrawArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjSegment_DrawMask(int32_t object, uint32_t * view)
+void SplineObjSegment_DrawMask(SplineObjSegment * o, CellMaskDrawArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * view = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   float * floatPtr2;
   float * floatPtr3;
@@ -57,7 +59,7 @@ uint32_t SplineObjSegment_DrawMask(int32_t object, uint32_t * view)
                                                        *(int32_t *)(object + 0xa4) * 4) + 0xc) + 0xc) +
                             0x2c);
       do {
-        verts = SplineMesh_GetVerts(object,*(uint32_t *)(object + 0xa4),localVar_3c,1,0,0);
+        verts = SplineMesh_GetVerts((SplineObjSegment *)(uintptr_t)(object), (int)(*(uint32_t *)(object + 0xa4)), (int)(localVar_3c), (int)(1), (int)(0), (int *)(uintptr_t)(0));
         intValue7 = 0;
         if (0 < *piStack_40) {
           do {
@@ -95,5 +97,6 @@ uint32_t SplineObjSegment_DrawMask(int32_t object, uint32_t * view)
       } while (localVar_3c < 2);
     }
   }
-  return 0;
+  return;
+
 }

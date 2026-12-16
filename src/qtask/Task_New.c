@@ -19,9 +19,9 @@ int32_t Task_New(int32_t parent, uint32_t type, uint32_t arg)
 {
   int32_t alloc;
 
-  alloc = Task_Alloc(parent,type);
+  alloc = Task_Alloc((Task *)(uintptr_t)(parent), (uint16_t)(type));
   if (parent != 0) {
-    List_AddTail(parent + 8,alloc);
+    List_AddTail((List *)(uintptr_t)(parent + 8), (Node *)(uintptr_t)(alloc));
   }
   if ((CodePointer *)(&globalData_00a96ae0)[*(uint16_t *)(alloc + 0x1c)] != (CodePointer *)0x0) {
     (*(CodePointer *)(&globalData_00a96ae0)[*(uint16_t *)(alloc + 0x1c)])(alloc,arg);

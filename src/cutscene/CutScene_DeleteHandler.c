@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_DeleteHandler
  * Module    : cutscene
- * Signature : uint32_t CutScene_DeleteHandler(int32_t count)
+ * Signature : void CutScene_DeleteHandler(CutScene * c)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,39 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_DeleteHandler(int32_t count)
+void CutScene_DeleteHandler(CutScene * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId(count);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(count));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)])(count);
     }
   }
-  VarString_Free(count + 0x7c);
-  VarString_Free(count + 0xcc);
-  VarString_Free(count + 0x11c);
-  VarString_Free(count + 0x16c);
-  VarString_Free(count + 0x1bc);
+  VarString_Free((VarString *)(uintptr_t)(count + 0x7c));
+  VarString_Free((VarString *)(uintptr_t)(count + 0xcc));
+  VarString_Free((VarString *)(uintptr_t)(count + 0x11c));
+  VarString_Free((VarString *)(uintptr_t)(count + 0x16c));
+  VarString_Free((VarString *)(uintptr_t)(count + 0x1bc));
   if (*(int32_t *)(count + 0x25c) != 0) {
-    Task_Delete(*(int32_t *)(count + 0x25c));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(count + 0x25c)));
     *(uint32_t *)(count + 0x25c) = 0;
   }
   if (*(int32_t *)(count + 0x264) != 0) {
-    Task_Delete(*(int32_t *)(count + 0x264));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(count + 0x264)));
     *(uint32_t *)(count + 0x264) = 0;
   }
   if (*(int32_t *)(count + 0x268) != 0) {
-    Task_Delete(*(int32_t *)(count + 0x268));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(count + 0x268)));
     *(uint32_t *)(count + 0x268) = 0;
   }
   if (*(int32_t *)(count + 0x260) != 0) {
-    Task_Delete(*(int32_t *)(count + 0x260));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(count + 0x260)));
     *(uint32_t *)(count + 0x260) = 0;
   }
-  return 0;
+  return;
+
 }

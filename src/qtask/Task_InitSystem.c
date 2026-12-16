@@ -3,7 +3,7 @@
  *
  * Name      : Task_InitSystem
  * Module    : qtask
- * Signature : uint32_t Task_InitSystem(void)
+ * Signature : void Task_InitSystem(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-uint32_t Task_InitSystem(void)
+void Task_InitSystem(void)
 {
   uint32_t rootType;
   int32_t intValue2;
@@ -42,19 +42,20 @@ uint32_t Task_InitSystem(void)
   *((uint16_t *)igi_ptr((uintptr_t)(uintPtr3))) = 0xffff;
   globalData_0054f928 = TaskType_New(string_QTask_00536164,0x20,0x181,0,0);
   rootType = Task_GetRootType(0);
-  TaskEvent_Set(rootType);
+  TaskEvent_Set((uint16_t)((uint16_t)(rootType)), (uint8_t)((uint8_t)0));
   rootType = Task_GetRootType(1);
-  TaskEvent_Set2(rootType);
+  TaskEvent_Set2((uint16_t)((uint16_t)(rootType)), (int)((int)0));
   rootType = Task_GetRootType(2);
-  TaskEvent_Set2(rootType);
+  TaskEvent_Set2((uint16_t)((uint16_t)(rootType)), (int)((int)0));
   rootType = Task_GetRootType(3);
-  TaskEvent_Set2(rootType);
+  TaskEvent_Set2((uint16_t)((uint16_t)(rootType)), (int)((int)0));
   uintPtr3 = &globalData_00a96ae0;
   for (intValue2 = 0x17d00; intValue2 != 0; intValue2 = intValue2 + -1) {
     *uintPtr3 = 0;
     uintPtr3 = uintPtr3 + 1;
   }
   Pool_Init(&globalData_00567c38,4,0x17b0,0);
-  Script_RegisterConstant(string_QTASK_TYPE_UNDEFINED_0053614c,0x181);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_QTASK_TYPE_UNDEFINED_0053614c), (int)(0x181));
+  return;
+
 }

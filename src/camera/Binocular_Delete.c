@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Delete
  * Module    : camera
- * Signature : uint32_t Binocular_Delete(int32_t valueB)
+ * Signature : void Binocular_Delete(Binocular * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_Delete(int32_t valueB)
+void Binocular_Delete(Binocular * b)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
   uint32_t type;
 
-  Binocular_StopSound(valueB);
-  TaskRef_Remove(*(uint32_t *)(valueB + 0x1c0));
+  Binocular_StopSound((Binocular *)(uintptr_t)(valueB));
+  TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(valueB + 0x1c0)));
   type = Gun_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(valueB);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_MovementUpdate
  * Module    : human
- * Signature : uint32_t HumanCamera_MovementUpdate(int32_t param1)
+ * Signature : void HumanCamera_MovementUpdate(HumanCamera * c)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_MovementUpdate(int32_t param1)
+void HumanCamera_MovementUpdate(HumanCamera * c)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(c));
   uint32_t uintValue1;
   float floatValue2;
   float floatValue3;
@@ -88,7 +89,7 @@ uint32_t HumanCamera_MovementUpdate(int32_t param1)
 
   uintValue1 = **(uint32_t **)(param1 + 0x68);
   Matrix_SetEuler
-            (&localVar_174,*(uint32_t *)(param1 + 0x108),0,*(uint32_t *)(param1 + 0x10c));
+            ((Matrix *)(uintptr_t)(&localVar_174), (float)(*(uint32_t *)(param1 + 0x108)), (float)(0), (float)(*(uint32_t *)(param1 + 0x10c)));
   floatValue2 = -*(float *)(param1 + 0x114);
   floatValue3 = localVar_170 * floatValue2;
   uintPtr9 = (uint32_t *)(param1 + 0x70);
@@ -111,7 +112,7 @@ uint32_t HumanCamera_MovementUpdate(int32_t param1)
   localVar_f8 = (double)((float)localVar_114 +
                      *(float *)(param1 + 0xcc) * floatValue3 +
                      *(float *)(param1 + 0xd0) * floatValue4 + floatValue2 * *(float *)(param1 + 0xd4));
-  HumanCamera_LookAt(&localVar_14c,&localVar_108,&localVar_124);
+  HumanCamera_LookAt((Matrix *)(uintptr_t)(&localVar_14c), (const Vec3d *)(uintptr_t)(&localVar_108), (const Vec3d *)(uintptr_t)(&localVar_124));
   floatValue14 = (long double)fptan((long double)0.7853981852531433);
   localVar_8c = uintValue1;
   doublePtr10 = &localVar_124;
@@ -135,7 +136,7 @@ uint32_t HumanCamera_MovementUpdate(int32_t param1)
     Coll_Lines(event8);
     if (localVar_18 == 0) {
 label_00483866:
-      Matrix_SetRotX(&localVar_174,0xbfc90fdb);
+      Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_174), (float)(0xbfc90fdb));
       localVar_b8[0] = localVar_14c * localVar_174 + localVar_148 * localVar_168 + localVar_144 * localVar_15c;
       localVar_b8[1] = localVar_14c * localVar_170 + localVar_148 * localVar_164 + localVar_144 * localVar_158;
       localVar_b8[2] = localVar_14c * localVar_16c + localVar_148 * localVar_160 + localVar_144 * localVar_154;
@@ -161,7 +162,7 @@ label_00483866:
         floatPtr11 = floatPtr11 + 1;
         floatPtr13 = floatPtr13 + 1;
       }
-      return 0;
+      return;
     }
     if (((localVar_1c == 0) || (localVar_24 == (float *)0x0)) || (*localVar_24 <= 0.0)) {
       if (localVar_18 != 0) {
@@ -170,9 +171,9 @@ label_00483866:
           localVar_18c = localVar_68 - localVar_124;
           localVar_184 = localVar_60 - localVar_11c;
           localVar_17c = localVar_58 - localVar_114;
-          floatValue14 = (long double)Vec3d_Length(&localVar_18c);
+          floatValue14 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_18c));
           localVar_f0 = (double)floatValue14;
-          Vec3d_Normalize(&localVar_18c);
+          Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_18c));
           *(float *)(param1 + 0x110) = (float)localVar_f0;
           doubleValue5 = localVar_f0 - 204.8;
           if (doubleValue5 < 0.0) {
@@ -191,7 +192,7 @@ label_00483866:
     localVar_18c = localVar_68 - localVar_d0;
     localVar_184 = localVar_60 - localVar_c8;
     localVar_17c = localVar_58 - localVar_c0;
-    Vec3d_Normalize(&localVar_18c);
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_18c));
     localVar_18c = localVar_18c * 20.48;
     localVar_184 = localVar_184 * 20.48;
     localVar_17c = localVar_17c * 20.48;
@@ -199,4 +200,5 @@ label_00483866:
     localVar_c8 = localVar_184 + localVar_60;
     localVar_c0 = localVar_17c + localVar_58;
   } while( true );
+
 }

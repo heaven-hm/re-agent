@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_DeleteBlendSource
  * Module    : anim
- * Signature : uint32_t BoneObj_DeleteBlendSource(uint32_t * text)
+ * Signature : void BoneObj_DeleteBlendSource(BlendSource * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_DeleteBlendSource(uint32_t * text)
+void BoneObj_DeleteBlendSource(BlendSource * s)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -40,5 +41,6 @@ uint32_t BoneObj_DeleteBlendSource(uint32_t * text)
     *(uint32_t *)(globalData_00a545f4 + intValue3 * 4) = uintValue2;
     *(int32_t *)(globalData_00a54604 + intValue4) = intValue1;
   }
-  return 0;
+  return;
+
 }

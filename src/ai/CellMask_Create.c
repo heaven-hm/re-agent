@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Create
  * Module    : ai
- * Signature : int32_t CellMask_Create(uint32_t size, uint32_t tree, uint32_t unknownValue, double * position, double range)
+ * Signature : CellMask * CellMask_Create(int arg1, void * arg2, int unk, Vec3d * pos, float arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "ai.h"
 
-int32_t CellMask_Create(uint32_t size, uint32_t tree, uint32_t unknownValue, double * position, double range)
+CellMask * CellMask_Create(int arg1, void * arg2, int unk, Vec3d * pos, float arg5)
 {
+  uint32_t size = (uint32_t)(arg1);
+  uint32_t tree = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t unknownValue = (uint32_t)(unk);
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  double range = (double)(arg5);
   int32_t intValue1;
   uint32_t * alloc;
   int32_t * ptrVal3;
@@ -76,5 +81,6 @@ int32_t CellMask_Create(uint32_t size, uint32_t tree, uint32_t unknownValue, dou
   DynCube_SendEventBox
             (tree,((uint32_t)(((uint64_t)((int3)((uint32_t)&localVar_2c >> 8)) << 8) | ((uint64_t)(globalData_00a5e408) & 0xFFULL))),&localVar_14,&localVar_44,
              &localVar_2c,0x20000000,unknownValue);
-  return (int32_t)alloc;
+  return (CellMask *)igi_guest_ptr((uint32_t)((int32_t)alloc));
+
 }

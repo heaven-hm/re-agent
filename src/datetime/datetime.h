@@ -13,13 +13,12 @@
 extern "C" {
 #endif
 
-int32_t DateTime_Compare();
-int32_t DateTime_Format();
+int DateTime_Compare(const DateTime * a, const DateTime * b);
+int DateTime_Format(const DateTime * dt, char * buf, int arg3, int arg4, int arg5, int ms);
 uint32_t DateTime_FormatDate();
 uint32_t DateTime_FormatMs();
 uint32_t DateTime_FormatTime();
-uint32_t DateTime_Get();
-
+void DateTime_Get(DateTime * dt);
 #ifdef __cplusplus
 }
 #endif

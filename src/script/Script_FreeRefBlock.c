@@ -3,7 +3,7 @@
  *
  * Name      : Script_FreeRefBlock
  * Module    : script
- * Signature : uint32_t Script_FreeRefBlock(uint32_t block)
+ * Signature : void Script_FreeRefBlock(Node * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "script.h"
 
-uint32_t Script_FreeRefBlock(uint32_t block)
+void Script_FreeRefBlock(Node * arg1)
 {
-  List_Remove(block);
-  Mem_Free(block);
-  return 0;
+  uint32_t block = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  List_Remove((Node *)(uintptr_t)(block));
+  Mem_Free((void *)(uintptr_t)(block));
+  return;
+
 }

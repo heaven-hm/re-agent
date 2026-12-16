@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ReloadHandler
  * Module    : weapon
- * Signature : uint32_t Gun_ReloadHandler(int32_t group, int32_t * matrix)
+ * Signature : void Gun_ReloadHandler(Gun * g, ReloadMsg * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_ReloadHandler(int32_t group, int32_t * matrix)
+void Gun_ReloadHandler(Gun * g, ReloadMsg * m)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(m));
   int32_t intValue1;
   int32_t * ptrVal2;
   char player;
@@ -25,17 +27,17 @@ uint32_t Gun_ReloadHandler(int32_t group, int32_t * matrix)
   uint32_t * uintPtr6;
 
   intValue1 = *matrix;
-  get = WeaponSlots_Get(intValue1 + 0x4c4,0);
-  Weapon_GetType(get);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(intValue1 + 0x4c4), (int)(0));
+  Weapon_GetType((void *)(uintptr_t)(get));
   *(uint8_t *)(matrix + 8) = 0;
   if (*(int32_t *)(group + 0x1ac) == 0) {
-    player = Human_IsPlayer(intValue1);
+    player = Human_IsPlayer((Human *)(uintptr_t)(intValue1));
     if (player != '\0') {
-      HumanPlayer_SetWeaponAnim(intValue1,7);
+      HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(intValue1), (int)(7));
     }
     *(uint32_t *)(group + 0x1ac) = 1;
   }
-  else if ((*(int32_t *)(group + 0x1ac) == 1) && (player = HumanPlayer_AnimDone(intValue1), player != '\0'))
+  else if ((*(int32_t *)(group + 0x1ac) == 1) && (player = HumanPlayer_AnimDone((Human *)(uintptr_t)(intValue1)), player != '\0'))
   {
     Weapon_UseAmmo(group,*(uint8_t *)igi_ptr((uintptr_t)((intptr_t)matrix + 0x21)));
     *(uint8_t *)(matrix + 8) = 1;
@@ -63,5 +65,6 @@ uint32_t Gun_ReloadHandler(int32_t group, int32_t * matrix)
       uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

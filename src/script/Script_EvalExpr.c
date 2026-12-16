@@ -3,7 +3,7 @@
  *
  * Name      : Script_EvalExpr
  * Module    : script
- * Signature : uint32_t Script_EvalExpr(char * text)
+ * Signature : int Script_EvalExpr(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "script.h"
 
-uint32_t Script_EvalExpr(char * text)
+int Script_EvalExpr(const char * arg1)
 {
+  char * text = (char *)igi_ptr((uintptr_t)(arg1));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -39,11 +40,12 @@ uint32_t Script_EvalExpr(char * text)
   Reader_InitMem(localVar_850,text,~uintValue4 - 1);
   intValue2 = Expr_Parse(localVar_830,&localVar_854,0);
   if (intValue2 == 0) {
-    Reader_Free(localVar_850);
-    return 0;
+    Reader_Free((Reader *)(uintptr_t)(localVar_850));
+    return (int)(0);
   }
-  uintValue3 = Expr_EvalInt(localVar_854);
-  Expr_Free(localVar_854);
-  Reader_Free(localVar_850);
-  return uintValue3;
+  uintValue3 = Expr_EvalInt((Expr *)(uintptr_t)(localVar_854));
+  Expr_Free((Expr *)(uintptr_t)(localVar_854));
+  Reader_Free((Reader *)(uintptr_t)(localVar_850));
+  return (int)(uintValue3);
+
 }

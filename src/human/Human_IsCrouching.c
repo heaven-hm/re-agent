@@ -3,7 +3,7 @@
  *
  * Name      : Human_IsCrouching
  * Module    : human
- * Signature : uint8_t Human_IsCrouching(int32_t human)
+ * Signature : char Human_IsCrouching(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "human.h"
 
-uint8_t Human_IsCrouching(int32_t human)
+char Human_IsCrouching(Human * h)
 {
-  return *((uint8_t *)igi_ptr((uintptr_t)((human + 0x33d))));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  return (char)(*((uint8_t *)igi_ptr((uintptr_t)((human + 0x33d)))));
+
 }

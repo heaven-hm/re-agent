@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_Clear
  * Module    : menu
- * Signature : uint32_t ComputerLog_Clear(void)
+ * Signature : void ComputerLog_Clear(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerLog_Clear(void)
+void ComputerLog_Clear(void)
 {
   globalData_005bdd6c = 0;
-  return 0;
+  return;
+
 }

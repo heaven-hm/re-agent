@@ -3,7 +3,7 @@
  *
  * Name      : Gun_RunHandler
  * Module    : weapon
- * Signature : uint32_t Gun_RunHandler(int32_t group)
+ * Signature : void Gun_RunHandler(Gun * g)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_RunHandler(int32_t group)
+void Gun_RunHandler(Gun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t intValue1;
   int32_t * ptrVal2;
   float floatValue3;
@@ -29,8 +30,8 @@ uint32_t Gun_RunHandler(int32_t group)
     *(uint32_t *)(group + 0x144) = *(uint32_t *)(intValue1 + 0x648);
   }
   if (*(char *)(group + 0xfc) != '\0') {
-    Task_Delete(group);
-    return 0;
+    Task_Delete((Task *)(uintptr_t)(group));
+    return;
   }
   if (*(int32_t *)(group + 0x13c) != 0) {
     *(int32_t *)(group + 0x13c) = *(int32_t *)(group + 0x13c) + -1;
@@ -80,11 +81,12 @@ label_0047878d:
   if (*(int32_t *)(group + 0x19c) != 0) {
     if (*(int32_t *)(group + 0x1a0) != 0) {
       *(int32_t *)(group + 0x1a0) = *(int32_t *)(group + 0x1a0) + -1;
-      return 0;
+      return;
     }
     *(int32_t *)(group + 0x19c) = *(int32_t *)(group + 0x19c) + 1;
     stackInt_8 = (int32_t)(int64_t)ROUND((60.0 / (double)*(int32_t *)(intValue1 + 0x644)) * 30.0);
     *(int32_t *)(group + 0x1a0) = stackInt_8 / 10;
   }
-  return 0;
+  return;
+
 }

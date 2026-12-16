@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FindSprite
  * Module    : menu
- * Signature : int32_t MenuManager_FindSprite(int32_t minimap, char * name)
+ * Signature : Sprite * MenuManager_FindSprite(MenuManager * mm, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-int32_t MenuManager_FindSprite(int32_t minimap, char * name)
+Sprite * MenuManager_FindSprite(MenuManager * mm, const char * arg2)
 {
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
+  char * name = (char *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   int32_t intValue2;
   char * _Str2;
@@ -27,11 +29,12 @@ int32_t MenuManager_FindSprite(int32_t minimap, char * name)
     do {
       intValue1 = Crt_StringCompareInsensitive(name,_Str2);
       if (intValue1 == 0) {
-        return minimap + 0x824 + intValue2 * 0x58;
+        return (Sprite *)igi_guest_ptr((uint32_t)(minimap + 0x824 + intValue2 * 0x58));
       }
       intValue2 = intValue2 + 1;
       _Str2 = _Str2 + 0x58;
     } while (intValue2 < *((int16_t *)igi_ptr((uintptr_t)((minimap + 0x2664)))));
   }
-  return 0;
+  return (Sprite *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GunCA_Open
  * Module    : weapon
- * Signature : uint32_t GunCA_Open(void)
+ * Signature : void GunCA_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t GunCA_Open(void)
+void GunCA_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -35,7 +35,7 @@ uint32_t GunCA_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),2,Task_Nothing);
   type = RigidDynCubeObj_GetEvent2(GunCABarrel_Follow);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),type);
-  type = Human_GetEvent1(GunCABarrel_Event);
+  type = Human_GetEvent1();
   TaskType_SetHandler(_globalData_005402fe,type);
   type = Game_GetEvent7(Human_ClearResult);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(_globalData_005402fe) & 0xFFFFULL))),type);
@@ -47,11 +47,12 @@ uint32_t GunCA_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),2,Task_Nothing);
   type = RigidDynCubeObj_GetEvent2(GunMovingPart_RenderHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),type);
-  type = Human_GetEvent1(Task_Nothing);
+  type = Human_GetEvent1();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))),type);
   type = Game_GetEvent7(Human_ClearResult);
   TaskType_SetHandler(_globalData_005402fc & 0xffff,type);
-  Script_RegisterConstant(string_TASKTYPE_CACLIP_00540314,_globalData_005402fc & 0xffff);
-  Script_RegisterConstant(string_TASKTYPE_CABARREL_00540300,_globalData_005402fc >> 0x10);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_CACLIP_00540314), (int)(_globalData_005402fc & 0xffff));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_CABARREL_00540300), (int)(_globalData_005402fc >> 0x10));
+  return;
+
 }

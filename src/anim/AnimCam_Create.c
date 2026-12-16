@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Create
  * Module    : anim
- * Signature : uint32_t AnimCam_Create(int32_t count)
+ * Signature : void AnimCam_Create(AnimCam * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Create(int32_t count)
+void AnimCam_Create(AnimCam * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -55,6 +56,7 @@ uint32_t AnimCam_Create(int32_t count)
   *(uint32_t *)(count + 0x1a8) = igi_subpiece32((const void *)&(string_Default_0054f418), 0);
   *(uint32_t *)(count + 0x1ac) = igi_subpiece32((const void *)&(string_Default_0054f418), 4);
   *(uint16_t *)(count + 0x1b0) = igi_subpiece16((const void *)&(string_Default_0054f418), 8);
-  AnimCam_Reset(count);
-  return 0;
+  AnimCam_Reset((AnimCam *)(uintptr_t)(count));
+  return;
+
 }

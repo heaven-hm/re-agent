@@ -3,7 +3,7 @@
  *
  * Name      : MenuButton_Init
  * Module    : menu
- * Signature : uint32_t MenuButton_Init(void)
+ * Signature : void MenuButton_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t MenuButton_Init(void)
+void MenuButton_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -36,8 +36,9 @@ uint32_t MenuButton_Init(void)
   TaskType_SetHandler(globalData_0053b7f0,type);
   type = Param_GetChangedEvent(MenuButton_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),type);
-  globalData_0057bbfc = ParamTable_New(1);
+  globalData_0057bbfc = ParamTable_New((int)(1));
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057bbfc,localVar_98,localVar_44,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Place
  * Module    : menu
- * Signature : uint32_t MenuWindow_Place(int32_t weight, char * length)
+ * Signature : void MenuWindow_Place(MenuWindow * w, LineUp * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_Place(int32_t weight, char * length)
+void MenuWindow_Place(MenuWindow * w, LineUp * l)
 {
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
+  char * length = (char *)igi_ptr((uintptr_t)(l));
   int32_t intValue1;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((length + 0x14))));
@@ -36,12 +38,13 @@ uint32_t MenuWindow_Place(int32_t weight, char * length)
     intValue1 = *((int32_t *)igi_ptr((uintptr_t)((weight + 0x2c))));
     length[2] = '\x01';
     *((int32_t *)igi_ptr((uintptr_t)((length + 8)))) = *((int32_t *)igi_ptr((uintptr_t)((length + 8)))) + intValue1 + *((int32_t *)igi_ptr((uintptr_t)((length + 0x10))));
-    return 0;
+    return;
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x40)))) == 1) {
     *((int32_t *)igi_ptr((uintptr_t)((weight + 0x24)))) =
          (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x2c)))) - *((int32_t *)igi_ptr((uintptr_t)((weight + 0x2c)))) >> 1) + *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x24))));
   }
   length[2] = '\x01';
-  return 0;
+  return;
+
 }

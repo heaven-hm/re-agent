@@ -52,7 +52,7 @@ int32_t FlashBang_Explode(int32_t * position, int32_t * hit, uint32_t radius, ui
       uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue9) + 0x1c);
       event = FlashBang_GetEvent();
       charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event & 0xff) * 0x180];
-      list = Human_GetList(&localVar_10);
+      list = Human_GetList();
       (*charPtr2)(*(uint32_t *)(list + intValue9));
       intValue8 = intValue8 + 1;
       intValue9 = intValue9 + 4;

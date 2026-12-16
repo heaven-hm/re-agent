@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_Contains
  * Module    : world
- * Signature : uint32_t AreaActivate_Contains(int32_t valueA, double * position)
+ * Signature : char AreaActivate_Contains(AreaActivate * a, Vec3d * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t AreaActivate_Contains(int32_t valueA, double * position)
+char AreaActivate_Contains(AreaActivate * a, Vec3d * pos)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -40,35 +42,36 @@ uint32_t AreaActivate_Contains(int32_t valueA, double * position)
                  floatValue8 * (long double)*(float *)(valueA + 0x88));
   floatValue4 = *(float *)(valueA + 0x90);
   if (floatValue1 >= floatValue4 && (floatValue1 == floatValue4) == 0) {
-    return (uint32_t)(uint16_t)((uint16_t)(floatValue1 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue4)) << 10 |
-                         (uint16_t)(floatValue1 == floatValue4) << 0xe);
+    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue1 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue4)) << 10 |
+                         (uint16_t)(floatValue1 == floatValue4) << 0xe));
   }
   floatValue4 = *(float *)(valueA + 0x94);
   if (floatValue2 >= floatValue4 && (floatValue2 == floatValue4) == 0) {
-    return (uint32_t)(uint16_t)((uint16_t)(floatValue2 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue2) || igi_nan_cmp(floatValue4)) << 10 |
-                         (uint16_t)(floatValue2 == floatValue4) << 0xe);
+    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue2 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue2) || igi_nan_cmp(floatValue4)) << 10 |
+                         (uint16_t)(floatValue2 == floatValue4) << 0xe));
   }
   floatValue4 = *(float *)(valueA + 0x98);
   if (floatValue3 >= floatValue4 && (floatValue3 == floatValue4) == 0) {
-    return (uint32_t)(uint16_t)((uint16_t)(floatValue3 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue3) || igi_nan_cmp(floatValue4)) << 10 |
-                         (uint16_t)(floatValue3 == floatValue4) << 0xe);
+    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue3 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue3) || igi_nan_cmp(floatValue4)) << 10 |
+                         (uint16_t)(floatValue3 == floatValue4) << 0xe));
   }
   floatValue4 = -*(float *)(valueA + 0x90);
   if (floatValue4 >= floatValue1 && (floatValue4 == floatValue1) == 0) {
-    return (uint32_t)(uint16_t)((uint16_t)(floatValue4 < floatValue1) << 8 | (uint16_t)(igi_nan_cmp(floatValue4) || igi_nan_cmp(floatValue1)) << 10 |
-                         (uint16_t)(floatValue4 == floatValue1) << 0xe);
+    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue4 < floatValue1) << 8 | (uint16_t)(igi_nan_cmp(floatValue4) || igi_nan_cmp(floatValue1)) << 10 |
+                         (uint16_t)(floatValue4 == floatValue1) << 0xe));
   }
   floatValue1 = -*(float *)(valueA + 0x94);
   if (floatValue1 >= floatValue2 && (floatValue1 == floatValue2) == 0) {
-    return (uint32_t)(uint16_t)((uint16_t)(floatValue1 < floatValue2) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue2)) << 10 |
-                         (uint16_t)(floatValue1 == floatValue2) << 0xe);
+    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue1 < floatValue2) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue2)) << 10 |
+                         (uint16_t)(floatValue1 == floatValue2) << 0xe));
   }
   floatValue1 = -*(float *)(valueA + 0x98);
   uintValue5 = (uint3)(uint8_t)(floatValue1 < floatValue3 |
                         (uint8_t)((uint16_t)((uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue3)) << 10) >> 8) |
                        (uint8_t)((uint16_t)((uint16_t)(floatValue1 == floatValue3) << 0xe) >> 8));
   if (floatValue1 < floatValue3 || (floatValue1 == floatValue3) != 0) {
-    return ((uint32_t)(((uint64_t)(uintValue5) << 8) | ((uint64_t)(1) & 0xFFULL)));
+    return (char)(((uint32_t)(((uint64_t)(uintValue5) << 8) | ((uint64_t)(1) & 0xFFULL))));
   }
-  return (uint32_t)uintValue5 << 8;
+  return (char)((uint32_t)uintValue5 << 8);
+
 }

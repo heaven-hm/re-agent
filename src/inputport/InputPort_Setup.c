@@ -3,7 +3,7 @@
  *
  * Name      : InputPort_Setup
  * Module    : inputport
- * Signature : uint32_t InputPort_Setup(int32_t port, uint32_t count, uint32_t bindings, uint32_t analog, uint32_t limitX, uint32_t accelX, uint32_t retX, uint32_t limitY, uint32_t accelY, uint32_t retY, uint32_t limitZ, uint32_t accelZ, uint32_t retZ, uint32_t limitW, uint32_t accelW, uint32_t retW)
+ * Signature : void InputPort_Setup(int arg1, int arg2, InputBinding * arg3, int arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11, float arg12, float arg13, float arg14, float arg15, float arg16)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,24 @@
  */
 #include "inputport.h"
 
-uint32_t InputPort_Setup(int32_t port, uint32_t count, uint32_t bindings, uint32_t analog, uint32_t limitX, uint32_t accelX, uint32_t retX, uint32_t limitY, uint32_t accelY, uint32_t retY, uint32_t limitZ, uint32_t accelZ, uint32_t retZ, uint32_t limitW, uint32_t accelW, uint32_t retW)
+void InputPort_Setup(int arg1, int arg2, InputBinding * arg3, int arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11, float arg12, float arg13, float arg14, float arg15, float arg16)
 {
+  int32_t port = (int32_t)(arg1);
+  uint32_t count = (uint32_t)(arg2);
+  uint32_t bindings = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t analog = (uint32_t)(arg4);
+  uint32_t limitX = (uint32_t)(arg5);
+  uint32_t accelX = (uint32_t)(arg6);
+  uint32_t retX = (uint32_t)(arg7);
+  uint32_t limitY = (uint32_t)(arg8);
+  uint32_t accelY = (uint32_t)(arg9);
+  uint32_t retY = (uint32_t)(arg10);
+  uint32_t limitZ = (uint32_t)(arg11);
+  uint32_t accelZ = (uint32_t)(arg12);
+  uint32_t retZ = (uint32_t)(arg13);
+  uint32_t limitW = (uint32_t)(arg14);
+  uint32_t accelW = (uint32_t)(arg15);
+  uint32_t retW = (uint32_t)(arg16);
   port = port * 0xb0;
   *(uint32_t *)(&globalData_00bc20a4 + port) = count;
   *(uint32_t *)(&globalData_00bc20a8 + port) = bindings;
@@ -37,5 +53,6 @@ uint32_t InputPort_Setup(int32_t port, uint32_t count, uint32_t bindings, uint32
   *(uint32_t *)(&globalData_00bc20e8 + port) = retZ;
   *(uint32_t *)(&globalData_00bc20ec + port) = retW;
   Controller_Setup(&globalData_00bc20f0 + port,InputPort_InputHandler);
-  return 0;
+  return;
+
 }

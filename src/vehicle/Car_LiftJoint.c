@@ -3,7 +3,7 @@
  *
  * Name      : Car_LiftJoint
  * Module    : vehicle
- * Signature : uint32_t Car_LiftJoint(int32_t count, int32_t joint, double amount, double max)
+ * Signature : void Car_LiftJoint(Car * c, int arg2, float arg3, float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_LiftJoint(int32_t count, int32_t joint, double amount, double max)
+void Car_LiftJoint(Car * c, int arg2, float arg3, float arg4)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t joint = (int32_t)(arg2);
+  double amount = (double)(arg3);
+  double max = (double)(arg4);
   int32_t entryOffset;
   int32_t intValue2;
   float floatValue3;
@@ -25,8 +29,7 @@ uint32_t Car_LiftJoint(int32_t count, int32_t joint, double amount, double max)
 
   entryOffset = count + 0x1c8 + joint * 0x38;
   intValue2 = *(int32_t *)(*(int32_t *)(count + 0x1b4) + 0x2d4);
-  Model_GetLocalPoint(localVar_c,count,
-                      *(uint32_t *)(*(int32_t *)(count + 0x1b4) + 0x14c + joint * 0x18));
+  Model_GetLocalPoint((int *)(uintptr_t)(localVar_c), (ModelTask *)(uintptr_t)(count), (int)(*(uint32_t *)(*(int32_t *)(count + 0x1b4) + 0x14c + joint * 0x18)));
   floatValue3 = localVar_4 - *(float *)(entryOffset + 8);
   if (floatValue3 < 0.0) {
     floatValue3 = -floatValue3;
@@ -51,10 +54,11 @@ uint32_t Car_LiftJoint(int32_t count, int32_t joint, double amount, double max)
       if (localVar_4 < amount) {
         *(float *)(entryOffset + 8) = localVar_4;
         *(uint8_t *)(count + 0x690) = 1;
-        return 0;
+        return;
       }
     }
     *(uint8_t *)(count + 0x690) = 1;
   }
-  return 0;
+  return;
+
 }

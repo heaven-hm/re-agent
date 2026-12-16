@@ -3,7 +3,7 @@
  *
  * Name      : ViewportQTask_DrawHandler
  * Module    : camera
- * Signature : uint32_t ViewportQTask_DrawHandler(int32_t vector)
+ * Signature : void ViewportQTask_DrawHandler(Viewport * v)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t ViewportQTask_DrawHandler(int32_t vector)
+void ViewportQTask_DrawHandler(Viewport * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -46,7 +47,7 @@ uint32_t ViewportQTask_DrawHandler(int32_t vector)
   floatValue3 = *(float *)(vector + 0x28);
   floatValue4 = *(float *)(vector + 0x2c);
   globalData_00a5ec68 = vector;
-  ViewSlot_SetCurrent(*(uint32_t *)(vector + 0xac));
+  ViewSlot_SetCurrent((int)(*(uint32_t *)(vector + 0xac)));
   floatValue6 = (floatValue4 + floatValue2) * 0.5;
   floatValue1 = floatValue1 * (float)mode;
   floatValue7 = ((floatValue2 - floatValue6) * *(float *)(*(int32_t *)(vector + 0x50) + 0x44) + floatValue6) * (float)mode2;
@@ -57,8 +58,8 @@ uint32_t ViewportQTask_DrawHandler(int32_t vector)
   *(float *)(vector + 0x3c) = (float)(int32_t)(int64_t)ROUND(floatValue3 * (float)mode - floatValue1);
   stackInt_f8 = (int32_t)(int64_t)ROUND(((floatValue4 - floatValue6) * floatValue2 + floatValue6) * (float)mode2 - floatValue7);
   *(float *)(vector + 0x40) = (float)stackInt_f8;
-  Scene_SetRect(vector + 0x54,(float *)(vector + 0x34));
-  Scene_Select(vector + 0x54,1);
+  Scene_SetRect((Scene *)(uintptr_t)(vector + 0x54), (const float *)(uintptr_t)((float *)(vector + 0x34)));
+  Scene_Select((Scene *)(uintptr_t)(vector + 0x54), (int)(1));
   uintPtr12 = *(uint32_t **)(vector + 0x50);
   uintPtr11 = uintPtr12;
   uintPtr14 = stackBytes_d0;
@@ -74,10 +75,9 @@ uint32_t ViewportQTask_DrawHandler(int32_t vector)
     uintPtr11 = uintPtr11 + 1;
     uintPtr14 = uintPtr14 + 1;
   }
-  TransContext_Create(stackBytes_a8,stackBytes_d0,stackBytes_e8,
-                      (float)uintPtr12[0x10] * *(float *)(vector + 0x30));
-  TransContext_SetUnk5C(stackBytes_a8,0x3f800000);
-  TransContext_Select(stackBytes_a8);
+  TransContext_Create((TransContext *)(uintptr_t)(stackBytes_a8), (const float *)(uintptr_t)(stackBytes_d0), (const double *)(uintptr_t)(stackBytes_e8), (float)((float)uintPtr12[0x10] * *(float *)(vector + 0x30)));
+  TransContext_SetUnk5C((TransContext *)(uintptr_t)(stackBytes_a8), (float)(0x3f800000));
+  TransContext_Select((TransContext *)(uintptr_t)(stackBytes_a8));
   globalData_005470b4 = *(uint32_t *)(vector + 0xbc);
   uintPtr12 = &globalData_00a5ebe0;
   do {
@@ -86,7 +86,7 @@ uint32_t ViewportQTask_DrawHandler(int32_t vector)
     }
     uintPtr12 = uintPtr12 + 1;
   } while ((int32_t)uintPtr12 < 0xa5ec1c);
-  SortRender_Begin(*(uint32_t *)(vector + 0xc4));
+  SortRender_Begin((SortList *)(uintptr_t)(*(uint32_t *)(vector + 0xc4)));
   uintPtr13 = *(uint32_t **)(vector + 8);
   if ((*uintPtr13 != 0) && (uintPtr13 != (uint32_t *)0x0)) {
     do {
@@ -107,12 +107,13 @@ uint32_t ViewportQTask_DrawHandler(int32_t vector)
       uintPtr13 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr13 != (uint32_t *)0x0);
   }
-  SortRender_Submit(*(uint32_t *)(vector + 0xc4));
-  TransContext_Queue(stackBytes_a8);
+  SortRender_Submit((SortList *)(uintptr_t)(*(uint32_t *)(vector + 0xc4)));
+  TransContext_Queue((const TransContext *)(uintptr_t)(stackBytes_a8));
   globalData_00a5ec68 = 0;
   *(int32_t *)(&globalData_00a5ec1c + globalData_00a5ec6c * 4) = vector;
   globalData_00a5ec6c = globalData_00a5ec6c + 1;
   Debug_Log();
   Scene_DrawAll();
-  return 0;
+  return;
+
 }

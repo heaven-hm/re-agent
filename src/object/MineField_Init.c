@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Init
  * Module    : object
- * Signature : uint32_t MineField_Init(void)
+ * Signature : void MineField_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t MineField_Init(void)
+void MineField_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -45,7 +45,7 @@ uint32_t MineField_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053c2d0) & 0xFFFFULL))),type);
   type = Param_GetChangedEvent(MineField_Changed);
   TaskType_SetHandler(globalData_0053c2d0,type);
-  globalData_0057bef4 = ParamTable_New(0xc);
+  globalData_0057bef4 = ParamTable_New((int)(0xc));
   _globalData_0057bec0 = 0;
   _globalData_0057bec4 = 0x42c80000;
   _globalData_0057bee0 = 0;
@@ -86,5 +86,6 @@ uint32_t MineField_Init(void)
   ParamTable_Add(globalData_0057bef4,localVar_d0,localVar_c,type);
   type = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057bef4,localVar_d0,localVar_8,type);
-  return 0;
+  return;
+
 }

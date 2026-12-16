@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_Run
  * Module    : scamera
- * Signature : uint32_t SCamera_Run(int32_t count)
+ * Signature : void SCamera_Run(SCamera * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_Run(int32_t count)
+void SCamera_Run(SCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
@@ -44,16 +45,17 @@ uint32_t SCamera_Run(int32_t count)
     } while (uintPtr4 != (uint32_t *)0x0);
   }
   if (*(char *)(count + 0x170) == '\0') {
-    expr = VarString_HasExpr(count + 0x174);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(count + 0x174));
     if (expr != '\0') {
-      floatValue5 = (long double)VarString_EvalReal(count + 0x174,count);
+      floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(count + 0x174), (Task *)(uintptr_t)(count));
       stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue5);
       *(uint8_t *)(count + 0x168) = stackUint_8;
-      return 0;
+      return;
     }
   }
   else {
     *(uint8_t *)(count + 0x168) = 0;
   }
-  return 0;
+  return;
+
 }

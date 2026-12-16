@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_IsFullscreen
  * Module    : core
- * Signature : uint32_t AppContext_IsFullscreen(void)
+ * Signature : int AppContext_IsFullscreen(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t AppContext_IsFullscreen(void)
+int AppContext_IsFullscreen(void)
 {
-  return globalData_005c8c00;
+  return (int)(globalData_005c8c00);
+
 }

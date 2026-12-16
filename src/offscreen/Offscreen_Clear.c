@@ -3,7 +3,7 @@
  *
  * Name      : Offscreen_Clear
  * Module    : offscreen
- * Signature : uint32_t Offscreen_Clear(void)
+ * Signature : void Offscreen_Clear(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "offscreen.h"
 
-uint32_t Offscreen_Clear(void)
+void Offscreen_Clear(void)
 {
   uint32_t uintValue1;
   int32_t index;
@@ -30,5 +30,6 @@ uint32_t Offscreen_Clear(void)
     *((uint8_t *)igi_ptr((uintptr_t)(uintPtr3))) = 0;
     uintPtr3 = (uint32_t *)((int32_t)uintPtr3 + 1);
   }
-  return 0;
+  return;
+
 }

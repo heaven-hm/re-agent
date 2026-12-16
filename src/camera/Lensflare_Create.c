@@ -3,7 +3,7 @@
  *
  * Name      : Lensflare_Create
  * Module    : camera
- * Signature : uint32_t Lensflare_Create(int32_t length)
+ * Signature : void Lensflare_Create(Lensflare * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t Lensflare_Create(int32_t length)
+void Lensflare_Create(Lensflare * l)
 {
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))) = globalData_00a44344;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = 0x3f800000;
@@ -29,6 +30,7 @@ uint32_t Lensflare_Create(int32_t length)
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x8c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x90)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x94)))) = 0;
-  DynCube_ListAdd(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length,0);
-  return 0;
+  DynCube_ListAdd((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68))))), (DynCubeObj *)(uintptr_t)(length), (int)(0));
+  return;
+
 }

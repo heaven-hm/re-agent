@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Fire
  * Module    : vehicle
- * Signature : uint32_t Missile_Fire(uint32_t task, uint32_t * message)
+ * Signature : void Missile_Fire(Task * t, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_Fire(uint32_t task, uint32_t * message)
+void Missile_Fire(Task * t, void ** msg)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   uint32_t dynamic;
 
@@ -25,5 +27,6 @@ uint32_t Missile_Fire(uint32_t task, uint32_t * message)
                               *(uint32_t *)(intValue1 + 0x660),message[6],message[7],
                               *(uint32_t *)(uintptr_t)(int64_t)((intValue1 + 0x6e0)),intValue1);
   Missile_New(dynamic);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Eof
  * Module    : localdevice
- * Signature : bool LocalDevice_Eof(uint32_t dev, uint32_t filePtr)
+ * Signature : int LocalDevice_Eof(int arg1, LocalFile * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "localdevice.h"
 
-bool LocalDevice_Eof(uint32_t dev, uint32_t filePtr)
+int LocalDevice_Eof(int arg1, LocalFile * f)
 {
+  uint32_t dev = (uint32_t)(arg1);
+  uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   int32_t intValue1;
   int32_t intValue2;
 
-  intValue1 = LocalDevice_Tell(dev,filePtr);
-  intValue2 = LocalDevice_Size(dev,filePtr);
-  return intValue2 <= intValue1;
+  intValue1 = LocalDevice_Tell((int)(dev), (LocalFile *)(uintptr_t)(filePtr));
+  intValue2 = LocalDevice_Size((int)(dev), (LocalFile *)(uintptr_t)(filePtr));
+  return (int)(intValue2 <= intValue1);
+
 }

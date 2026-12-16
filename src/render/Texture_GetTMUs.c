@@ -3,7 +3,7 @@
  *
  * Name      : Texture_GetTMUs
  * Module    : render
- * Signature : uint32_t Texture_GetTMUs(void)
+ * Signature : int Texture_GetTMUs(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t Texture_GetTMUs(void)
+int Texture_GetTMUs(void)
 {
   uint32_t uintValue1;
   uint32_t localVar_4;
@@ -26,5 +26,6 @@ uint32_t Texture_GetTMUs(void)
     (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb4]))(&localVar_4);
     uintValue1 = localVar_4;
   }
-  return uintValue1;
+  return (int)(uintValue1);
+
 }

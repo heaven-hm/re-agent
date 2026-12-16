@@ -3,7 +3,7 @@
  *
  * Name      : Offscreen_Blit
  * Module    : offscreen
- * Signature : uint32_t Offscreen_Blit(int32_t param)
+ * Signature : void Offscreen_Blit(BlitPrim * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "offscreen.h"
 
-uint32_t Offscreen_Blit(int32_t param)
+void Offscreen_Blit(BlitPrim * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t index;
@@ -70,5 +71,6 @@ uint32_t Offscreen_Blit(int32_t param)
       stackInt_8 = stackInt_8 + -1;
     } while (stackInt_8 != 0);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateWheels
  * Module    : vehicle
- * Signature : uint32_t Car_UpdateWheels(int32_t object)
+ * Signature : void Car_UpdateWheels(Car * o)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_UpdateWheels(int32_t object)
+void Car_UpdateWheels(Car * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -132,7 +133,7 @@ uint32_t Car_UpdateWheels(int32_t object)
   world = Game_GetWorld(localVar_708,localVar_a48,localVar_888,entryOffset3,0xc,localVar_a50,0xffffffff);
   Coll_Lines(world);
   if (entryOffset3 < 1) {
-    return 0;
+    return;
   }
   localVar_a9c = localVar_6a8;
   localVar_a94 = (float *)localVar_8c8;
@@ -168,7 +169,7 @@ uint32_t Car_UpdateWheels(int32_t object)
       }
       localVar_a70 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(object + 0x1c8 + entryOffset * 0x38)) << 32) | ((uint64_t)(floatValue3) & 0xFFFFFFFFULL)));
       localVar_a68 = *(double *)(object + entryOffset * 0x38 + 0x1cc);
-      Body_AddForce(object + 0xf0,&localVar_a78);
+      Body_AddForce((Body *)(uintptr_t)(object + 0xf0), (BodyForce *)(uintptr_t)(&localVar_a78));
     }
 label_0042f2c9:
     floatValue3 = *(float *)(object + 0x1f0 + entryOffset * 0x38) - localVar_a98;
@@ -203,7 +204,7 @@ label_0042f2c9:
       *(uint32_t *)(entryOffset2 + 0x774) = *(uint32_t *)(entryOffset + 0x1d0);
       *(float *)(entryOffset2 + 0x774) = *(float *)(entryOffset2 + 0x774) + 1638.4;
       *(uint32_t *)(object + 0x1b8) = 1;
-      Car_UpdateWheel(object,entryOffset3,localVar_a58);
+      Car_UpdateWheel((Car *)(uintptr_t)(object), (int)(entryOffset3), (int)(localVar_a58));
     }
     localVar_a94 = localVar_a94 + 1;
     localVar_a9c = localVar_a9c + 0xe;
@@ -238,9 +239,10 @@ label_0042f2c9:
         radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
         world = Game_GetWorld(object,&localVar_a78,(float)(radius * (long double)floatValue3));
         DynCube_Move(world);
-        return 0;
+        return;
       }
-      return 0;
+      return;
     }
   } while( true );
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Move
  * Module    : deathzone
- * Signature : uint32_t DeathZone_Move(int32_t coordZ, uint32_t * valueA)
+ * Signature : void DeathZone_Move(DeathZone * z, MoveArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "deathzone.h"
 
-uint32_t DeathZone_Move(int32_t coordZ, uint32_t * valueA)
+void DeathZone_Move(DeathZone * z, MoveArg * a)
 {
+  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(z));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   double doubleValue2;
   float * floatPtr3;
@@ -45,7 +47,7 @@ uint32_t DeathZone_Move(int32_t coordZ, uint32_t * valueA)
 
   type = Vehicle_GetType();
   charValue4 = TaskType_IsA
-                    (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(coordZ + 0x130) + 0x1c)) & 0xFFFFULL))),type)
+                    ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(coordZ + 0x130) + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type))
   ;
   if (charValue4 != '\0') {
     floatPtr3 = (float *)valueA[1];
@@ -126,5 +128,6 @@ uint32_t DeathZone_Move(int32_t coordZ, uint32_t * valueA)
       uintPtr7 = uintPtr7 + 1;
     }
   }
-  return 0;
+  return;
+
 }

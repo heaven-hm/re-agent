@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_UnsetMode
  * Module    : d3d
- * Signature : uint32_t Direct3D_UnsetMode(void)
+ * Signature : void Direct3D_UnsetMode(void)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_UnsetMode(void)
+void Direct3D_UnsetMode(void)
 {
   int32_t intValue1;
   uint32_t hWnd;
@@ -29,7 +29,7 @@ uint32_t Direct3D_UnsetMode(void)
     }
   }
   Direct3D_FreeVertexBuffers();
-  Display_RunCallbacks();
+  Display_RunCallbacks((DisplayCallback *)(uintptr_t)((DisplayCallback *)0));
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))();
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))();
   if (globalData_005ca114 != (int32_t *)0x0) {
@@ -66,7 +66,7 @@ uint32_t Direct3D_UnsetMode(void)
     if (intValue1 != 0) {
       Game_DataSymbolLoad(&stackUint_424,string_Couldn_t_set_cooperative_level_005436f4);
       hWnd = DDraw_GetErrorString(intValue1);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUint_424,hWnd);
+      Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackUint_424, hWnd);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -75,5 +75,6 @@ uint32_t Direct3D_UnsetMode(void)
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca10c)) + 8))(globalData_005ca10c);
     globalData_005ca10c = (int32_t *)0x0;
   }
-  return 0;
+  return;
+
 }

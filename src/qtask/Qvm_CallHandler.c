@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_CallHandler
  * Module    : qtask
- * Signature : uint32_t Qvm_CallHandler(int32_t opcode, int32_t slot, uint32_t valueA, uint32_t valueB)
+ * Signature : void Qvm_CallHandler(int op, int arg2, void * a, void * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,16 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_CallHandler(int32_t opcode, int32_t slot, uint32_t valueA, uint32_t valueB)
+void Qvm_CallHandler(int op, int arg2, void * a, void * b)
 {
+  int32_t opcode = (int32_t)(op);
+  int32_t slot = (int32_t)(arg2);
+  uint32_t valueA = (uint32_t)igi_guest_addr((const void *)(a));
+  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(b));
   if ((((-1 < opcode) && (opcode < 0x31)) && (-1 < slot)) &&
      ((slot < 4 && (*(CodePointer **)(&globalData_00a96108 + (slot + opcode * 6) * 4) != (CodePointer *)0x0)))) {
     (**(CodePointer **)(&globalData_00a96108 + (slot + opcode * 6) * 4))(valueA,valueB,opcode,slot);
   }
-  return 0;
+  return;
+
 }

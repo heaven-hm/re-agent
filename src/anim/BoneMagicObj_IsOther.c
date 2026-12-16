@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_IsOther
  * Module    : anim
- * Signature : uint32_t BoneMagicObj_IsOther(int32_t object, uint8_t * valueA)
+ * Signature : int BoneMagicObj_IsOther(BoneMagicObj * o, BoneIgnoreArgs * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "anim.h"
 
-uint32_t BoneMagicObj_IsOther(int32_t object, uint8_t * valueA)
+int BoneMagicObj_IsOther(BoneMagicObj * o, BoneIgnoreArgs * a)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  uint8_t * valueA = (uint8_t *)igi_ptr((uintptr_t)(a));
   if ((object == *((int32_t *)igi_ptr((uintptr_t)((valueA + 4))))) || (*((int32_t *)igi_ptr((uintptr_t)((object + 0x118)))) == *((int32_t *)igi_ptr((uintptr_t)((valueA + 4)))))) {
     *valueA = 0;
-    return 0;
+    return (int)(0);
   }
   *valueA = 1;
-  return 0;
+  return (int)(0);
+
 }

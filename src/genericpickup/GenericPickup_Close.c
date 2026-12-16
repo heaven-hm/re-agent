@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_Close
  * Module    : genericpickup
- * Signature : uint32_t GenericPickup_Close(void)
+ * Signature : void GenericPickup_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "genericpickup.h"
 
-uint32_t GenericPickup_Close(void)
+void GenericPickup_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_005be2d4);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005be2d4));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL)))));
+  return;
+
 }

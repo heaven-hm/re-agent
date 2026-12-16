@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_Delete
  * Module    : render
- * Signature : uint32_t Sprite_Delete(uint32_t text)
+ * Signature : void Sprite_Delete(Sprite * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "render.h"
 
-uint32_t Sprite_Delete(uint32_t text)
+void Sprite_Delete(Sprite * s)
 {
-  Sprite_Free(text);
-  Mem_Free(text);
-  return 0;
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  Sprite_Free((Sprite *)(uintptr_t)(text));
+  Mem_Free((void *)(uintptr_t)(text));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Water_PushLevel
  * Module    : fx
- * Signature : uint32_t Water_PushLevel(int32_t weight)
+ * Signature : void Water_PushLevel(Water * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "fx.h"
 
-uint32_t Water_PushLevel(int32_t weight)
+void Water_PushLevel(Water * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   _globalData_00ba2040 = (double)*(float *)(weight + 0x4c1c);
   *(uint8_t **)(globalData_00a44344 + 0xdfc) = &globalData_00ba2040;
   globalData_00a81020 = globalData_00a81020 + 1;
   *(int32_t *)(&globalData_00a80308 + globalData_00a81020 * 4) = weight;
-  return 0;
+  return;
+
 }

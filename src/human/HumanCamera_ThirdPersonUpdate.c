@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_ThirdPersonUpdate
  * Module    : human
- * Signature : uint32_t HumanCamera_ThirdPersonUpdate(int32_t param1)
+ * Signature : void HumanCamera_ThirdPersonUpdate(HumanCamera * c)
  * Evidence  : CFG gate FAIL, structural score 0.667, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_ThirdPersonUpdate(int32_t param1)
+void HumanCamera_ThirdPersonUpdate(HumanCamera * c)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(c));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -92,7 +93,7 @@ uint32_t HumanCamera_ThirdPersonUpdate(int32_t param1)
   }
   else {
     Matrix_SetEuler
-              (&localVar_c4,*(uint32_t *)(param1 + 0x108),0,*(uint32_t *)(param1 + 0x10c));
+              ((Matrix *)(uintptr_t)(&localVar_c4), (float)(*(uint32_t *)(param1 + 0x108)), (float)(0), (float)(*(uint32_t *)(param1 + 0x10c)));
     floatValue4 = -*(float *)(param1 + 0x110);
     floatValue5 = localVar_c0 * floatValue4;
     localVar_70 = (double)floatValue5;
@@ -135,11 +136,11 @@ uint32_t HumanCamera_ThirdPersonUpdate(int32_t param1)
       uintPtr13 = uintPtr13 + 1;
     }
     localVar_8 = (double)((float)localVar_48 + floatValue3 * floatValue5 + floatValue2 * floatValue6 + floatValue4 * floatValue1);
-    HumanCamera_LookAt(localVar_9c,&localVar_18,localVar_58);
+    HumanCamera_LookAt((Matrix *)(uintptr_t)(localVar_9c), (const Vec3d *)(uintptr_t)(&localVar_18), (const Vec3d *)(uintptr_t)(localVar_58));
     floatValue14 = (long double)fptan((long double)0.7853981852531433);
     localVar_74 = (float)floatValue14;
   }
-  Matrix_SetRotX(&localVar_c4,0xbfc90fdb);
+  Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_c4), (float)(0xbfc90fdb));
   localVar_40 = (double)((uint64_t)(((uint64_t)(localVar_9c[0] * localVar_c0 +
                               localVar_9c[1] * localVar_b4 + localVar_9c[2] * localVar_a8) << 32) | ((uint64_t)(localVar_9c[0] * localVar_c4 +
                               localVar_9c[1] * localVar_b8 + localVar_9c[2] * localVar_ac) & 0xFFFFFFFFULL)));
@@ -166,5 +167,6 @@ uint32_t HumanCamera_ThirdPersonUpdate(int32_t param1)
     uintPtr11 = (uint64_t *)((int32_t)uintPtr11 + 4);
     uintPtr9 = uintPtr9 + 1;
   }
-  return 0;
+  return;
+
 }

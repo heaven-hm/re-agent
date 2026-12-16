@@ -3,7 +3,7 @@
  *
  * Name      : EngineEvents_Init
  * Module    : misc
- * Signature : uint32_t EngineEvents_Init(void)
+ * Signature : void EngineEvents_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t EngineEvents_Init(void)
+void EngineEvents_Init(void)
 {
   globalData_00a845e1 = TaskEvent_Alloc(0);
   globalData_00a845e0 = TaskEvent_Alloc(0);
-  return 0;
+  return;
+
 }

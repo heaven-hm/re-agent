@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Open
  * Module    : localdevice
- * Signature : int32_t LocalDevice_Open(uint32_t dev, int32_t path, int32_t mode)
+ * Signature : LocalFile * LocalDevice_Open(int arg1, const char * arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "localdevice.h"
 
-int32_t LocalDevice_Open(uint32_t dev, int32_t path, int32_t mode)
+LocalFile * LocalDevice_Open(int arg1, const char * arg2, int arg3)
 {
+  uint32_t dev = (uint32_t)(arg1);
+  int32_t path = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t mode = (int32_t)(arg3);
   int32_t * ptrVal1;
   uint8_t ** uintPtrPtr2;
   int32_t open;
@@ -35,7 +38,7 @@ int32_t LocalDevice_Open(uint32_t dev, int32_t path, int32_t mode)
   intValue4 = path;
 label_0050a3a6:
   if (intValue4 == 0) {
-    return 0;
+    return (LocalFile *)igi_guest_ptr((uint32_t)(0));
   }
   if (mode == 1) {
     uintPtrPtr2 = (uint8_t **)&globalData_00536298;
@@ -45,7 +48,7 @@ label_0050a3a6:
   }
   else {
     if (mode != 3) {
-      Error_Show(string_Illegal_openmode_X_for_file_0054e9c4,mode,path);
+      Error_Show((const char *)(uintptr_t)(string_Illegal_openmode_X_for_file_0054e9c4), mode, path);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -54,12 +57,13 @@ label_0050a3a6:
   }
   open = File_Open(path,uintPtrPtr2);
   if (open == 0) {
-    return 0;
+    return (LocalFile *)igi_guest_ptr((uint32_t)(0));
   }
   *((int32_t *)igi_ptr((uintptr_t)((intValue4 + 0x98)))) = open;
   *((int32_t *)igi_ptr((uintptr_t)((intValue4 + 0xa4)))) = mode;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue4 + 0xa8)))) = 1;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue4 + 0x9c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue4 + 0xa0)))) = 0;
-  return intValue4;
+  return (LocalFile *)igi_guest_ptr((uint32_t)(intValue4));
+
 }

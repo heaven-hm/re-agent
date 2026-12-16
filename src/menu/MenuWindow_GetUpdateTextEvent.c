@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_GetUpdateTextEvent
  * Module    : menu
- * Signature : uint32_t MenuWindow_GetUpdateTextEvent(void)
+ * Signature : int MenuWindow_GetUpdateTextEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_GetUpdateTextEvent(void)
+int MenuWindow_GetUpdateTextEvent(void)
 {
-  return globalData_0053b91c;
+  return (int)(globalData_0053b91c);
+
 }

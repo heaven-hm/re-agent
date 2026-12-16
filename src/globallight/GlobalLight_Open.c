@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_Open
  * Module    : globallight
- * Signature : uint32_t GlobalLight_Open(void)
+ * Signature : void GlobalLight_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "globallight.h"
 
-uint32_t GlobalLight_Open(void)
+void GlobalLight_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -54,7 +54,7 @@ uint32_t GlobalLight_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(GlobalLightKeyframe_ParamsChanged);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL))),rootType);
-  globalData_00a84088 = ParamTable_New(6);
+  globalData_00a84088 = ParamTable_New((int)(6));
   rootType = Param_Real32(7,0);
   ParamTable_Add(globalData_00a84088,localVar_1b8,localVar_170,rootType);
   rootType = Param_RGB(7,0);
@@ -67,7 +67,7 @@ uint32_t GlobalLight_Open(void)
   ParamTable_Add(globalData_00a84088,localVar_1b8,localVar_3,rootType);
   rootType = Param_PushButton(6,0);
   ParamTable_Add(globalData_00a84088,localVar_1b8,&localVar_4,rootType);
-  globalData_00a83f44 = ParamTable_New(0x28);
+  globalData_00a83f44 = ParamTable_New((int)(0x28));
   rootType = Param_PushButton(7,0);
   ParamTable_Add(globalData_00a83f44,&globalData_00a84130,&globalData_00a842d0,rootType);
   intValue3 = 0;
@@ -107,5 +107,6 @@ uint32_t GlobalLight_Open(void)
   rootType = Param_Real32(7,0);
   ParamTable_Add(globalData_00a83f44,&globalData_00a84130,&globalData_00a84174,rootType);
   Viewport_AddCallback(Task_Nothing);
-  return 0;
+  return;
+
 }

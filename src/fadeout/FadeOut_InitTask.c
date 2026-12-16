@@ -3,7 +3,7 @@
  *
  * Name      : FadeOut_InitTask
  * Module    : fadeout
- * Signature : uint32_t FadeOut_InitTask(int32_t filePtr)
+ * Signature : void FadeOut_InitTask(FadeOut * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "fadeout.h"
 
-uint32_t FadeOut_InitTask(int32_t filePtr)
+void FadeOut_InitTask(FadeOut * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x2c)))) = 0xff;
-  Scene_Init(filePtr + 0x30,1);
-  return 0;
+  Scene_Init((Scene *)(uintptr_t)(filePtr + 0x30), (int)(1));
+  return;
+
 }

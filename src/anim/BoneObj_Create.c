@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Create
  * Module    : anim
- * Signature : uint32_t BoneObj_Create(int32_t * object, int32_t type)
+ * Signature : void BoneObj_Create(BoneObj * o, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_Create(int32_t * object, int32_t type)
+void BoneObj_Create(BoneObj * o, int arg2)
 {
+  int32_t * object = (int32_t *)igi_ptr((uintptr_t)(o));
+  int32_t type = (int32_t)(arg2);
   int32_t * ptrVal1;
   char mode;
   int32_t alloc;
@@ -32,7 +34,7 @@ uint32_t BoneObj_Create(int32_t * object, int32_t type)
   localVar_84[0] = 0xffffffff;
   if (*ptrVal1 == 0) {
     object[2] = 0;
-    Error_Show(string_Failed_to_create_boneobj_of_type_00548514,type);
+    Error_Show((const char *)(uintptr_t)(string_Failed_to_create_boneobj_of_type_00548514), type);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -49,9 +51,10 @@ uint32_t BoneObj_Create(int32_t * object, int32_t type)
   }
   globalData_00a5467c = object[2];
   globalData_00a54638 = ptrVal1;
-  BoneObj_Build(localVar_84,0xffffffff);
+  BoneObj_Build((Bone *)(uintptr_t)(localVar_84), (int)(0xffffffff));
   for (; localVar_c != 0; localVar_c = *((int32_t *)igi_ptr((uintptr_t)((localVar_c + 0x7c))))) {
     *((uint32_t *)igi_ptr((uintptr_t)((localVar_c + 0x74)))) = 0;
   }
-  return 0;
+  return;
+
 }

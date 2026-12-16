@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LeafLineHit
  * Module    : physics
- * Signature : uint32_t Coll_LeafLineHit(int16_t * leaf, double * base, double * text, double * entry, uint32_t * hit, uint32_t shift, uint32_t * side, uint32_t * side2, uint32_t flags, float * normal)
+ * Signature : int Coll_LeafLineHit(const short * arg1, const Vec3d * arg2, const Vec3d * s, const Vec3d * e, Vec3d * arg5, int arg6, int * arg7, int * arg8, unsigned int arg9, Vec3f * arg10)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,18 @@
  */
 #include "physics.h"
 
-uint32_t Coll_LeafLineHit(int16_t * leaf, double * base, double * text, double * entry, uint32_t * hit, uint32_t shift, uint32_t * side, uint32_t * side2, uint32_t flags, float * normal)
+int Coll_LeafLineHit(const short * arg1, const Vec3d * arg2, const Vec3d * s, const Vec3d * e, Vec3d * arg5, int arg6, int * arg7, int * arg8, unsigned int arg9, Vec3f * arg10)
 {
+  int16_t * leaf = (int16_t *)igi_ptr((uintptr_t)(arg1));
+  double * base = (double *)igi_ptr((uintptr_t)(arg2));
+  double * text = (double *)igi_ptr((uintptr_t)(s));
+  double * entry = (double *)igi_ptr((uintptr_t)(e));
+  uint32_t * hit = (uint32_t *)igi_ptr((uintptr_t)(arg5));
+  uint32_t shift = (uint32_t)(arg6);
+  uint32_t * side = (uint32_t *)igi_ptr((uintptr_t)(arg7));
+  uint32_t * side2 = (uint32_t *)igi_ptr((uintptr_t)(arg8));
+  uint32_t flags = (uint32_t)(arg9);
+  float * normal = (float *)igi_ptr((uintptr_t)(arg10));
   double * doublePtr1;
   double doubleValue2;
   double doubleValue3;
@@ -199,7 +209,7 @@ uint32_t Coll_LeafLineHit(int16_t * leaf, double * base, double * text, double *
   }
   byteValue10 = false;
   if (localVar_74c < 1) {
-    return 0;
+    return (int)(0);
   }
   do {
     uintValue14 = *uintPtr17;
@@ -216,8 +226,8 @@ uint32_t Coll_LeafLineHit(int16_t * leaf, double * base, double * text, double *
     localVar_650 = localVar_608[uintValue14 * 3] - *doublePtr18;
     localVar_648 = localVar_608[uintValue14 * 3 + 1] - *doublePtr21;
     localVar_640 = localVar_608[uintValue14 * 3 + 2] - *doublePtr1;
-    Vec3d_Cross(&localVar_6b0,&localVar_668,&localVar_650);
-    Vec3d_Normalize(&localVar_6b0);
+    Vec3d_Cross((Vec3d *)(uintptr_t)(&localVar_6b0), (const Vec3d *)(uintptr_t)(&localVar_668), (const Vec3d *)(uintptr_t)(&localVar_650));
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_6b0));
     localVar_680 = (float)localVar_668;
     localVar_67c = (float)localVar_660;
     localVar_678 = (float)localVar_658;
@@ -229,9 +239,9 @@ uint32_t Coll_LeafLineHit(int16_t * leaf, double * base, double * text, double *
     localVar_68c = (float)((long double)localVar_638 - (long double)*doublePtr18);
     localVar_688 = (float)((long double)localVar_630 - (long double)*doublePtr21);
     localVar_684 = (float)((long double)localVar_628 - (long double)*doublePtr1);
-    entryOffset = Vec3_RayPlane(&localVar_6bc,&localVar_68c,&localVar_698,&localVar_728);
+    entryOffset = Vec3_RayPlane((float *)(uintptr_t)(&localVar_6bc), (const float *)(uintptr_t)(&localVar_68c), (const float *)(uintptr_t)(&localVar_698), (const float *)(uintptr_t)(&localVar_728));
     if (entryOffset != 0) {
-      charValue12 = Vec3_TriangleCoords(0,0,&localVar_6bc,&localVar_680,&localVar_674,&localVar_728);
+      charValue12 = Vec3_TriangleCoords((float *)(uintptr_t)(0), (float *)(uintptr_t)(0), (const float *)(uintptr_t)(&localVar_6bc), (const float *)(uintptr_t)(&localVar_680), (const float *)(uintptr_t)(&localVar_674), (const float *)(uintptr_t)(&localVar_728));
       if (charValue12 != '\0') {
         localVar_6d4 = (double)(localVar_6bc + (float)*doublePtr18);
         localVar_6cc = (double)(localVar_6b8 + (float)*doublePtr21);
@@ -333,9 +343,10 @@ label_004cd9df:
           uintPtr19 = uintPtr19 + 1;
           hit = hit + 1;
         }
-        return 1;
+        return (int)(1);
       }
-      return 0;
+      return (int)(0);
     }
   } while( true );
+
 }

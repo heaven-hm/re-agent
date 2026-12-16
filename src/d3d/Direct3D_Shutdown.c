@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_Shutdown
  * Module    : d3d
- * Signature : uint32_t Direct3D_Shutdown(void)
+ * Signature : void Direct3D_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_Shutdown(void)
+void Direct3D_Shutdown(void)
 {
   Direct3D_RemoveRestoreCallback(Direct3D_RestoreVertexBuffers);
   AppMain_RemoveWinProcCallback(Direct3D_WinProcCB);
-  PtrList_Clear(globalData_00bcadc4,globalData_00bcacec);
-  PtrList_Clear(globalData_00bcadc4,globalData_00bcade0);
-  QTaskList_Free(globalData_00bcade8);
-  QTaskList_Free(globalData_00bcad7c);
-  QTaskList_Free(globalData_00bcadac);
-  QTaskList_Free(globalData_00bcadc4);
-  RenderMode_Delete(globalData_005ca0e0);
-  return 0;
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadc4), (int)(globalData_00bcacec));
+  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadc4), (int)(globalData_00bcade0));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00bcade8));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00bcad7c));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00bcadac));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00bcadc4));
+  RenderMode_Delete((int)(globalData_005ca0e0));
+  return;
+
 }

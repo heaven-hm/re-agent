@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_Init
  * Module    : ai
- * Signature : uint32_t AIGraph_Init(void)
+ * Signature : void AIGraph_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_Init(void)
+void AIGraph_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -65,8 +65,8 @@ uint32_t AIGraph_Init(void)
   _globalData_00a7b2b4 = 0x3ff00000;
   _globalData_00a7b2a8 = 0x47ae147b;
   _globalData_00a7b2ac = 0x3f847ae1;
-  type = Graph_GetParamTable(7);
-  globalData_00a7b2cc = ParamTable_Extend(type);
+  type = Graph_GetParamTable();
+  globalData_00a7b2cc = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_Real64(7,0);
   ParamTable_Add(globalData_00a7b2cc,localVar_c0,localVar_40,type);
   type = Param_Real64(5,0);
@@ -81,10 +81,11 @@ uint32_t AIGraph_Init(void)
   ParamTable_Add(globalData_00a7b2cc,localVar_c0,localVar_4,type);
   type = Param_Real64(7,&globalData_00a7b2a8);
   ParamTable_Add(globalData_00a7b2cc,localVar_c0,localVar_18,type);
-  Graph_SetNodeSize(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054e83c) & 0xFFFFULL))),0x240);
-  globalData_00a7b2d0 = NodeCriteria_Register(string_NODECRITERIA_DOOR_0054e874);
-  globalData_00a7b2d4 = NodeCriteria_Register(string_NODECRITERIA_VIEW_0054e860);
-  globalData_00a7b2d8 = NodeCriteria_Register(string_NODECRITERIA_STAIR_0054e84c);
+  Graph_SetNodeSize((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054e83c) & 0xFFFFULL)))), (int)(0x240));
+  globalData_00a7b2d0 = NodeCriteria_Register((const char *)(uintptr_t)(string_NODECRITERIA_DOOR_0054e874));
+  globalData_00a7b2d4 = NodeCriteria_Register((const char *)(uintptr_t)(string_NODECRITERIA_VIEW_0054e860));
+  globalData_00a7b2d8 = NodeCriteria_Register((const char *)(uintptr_t)(string_NODECRITERIA_STAIR_0054e84c));
   GraphStream_AddHandler(string_RouteTable_0054e840,10,AIGraph_ReadRouteTable);
-  return 0;
+  return;
+
 }

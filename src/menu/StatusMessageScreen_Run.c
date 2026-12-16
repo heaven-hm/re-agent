@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Run
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_Run(int32_t text)
+ * Signature : void StatusMessageScreen_Run(StatusMessageScreen * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_Run(int32_t text)
+void StatusMessageScreen_Run(StatusMessageScreen * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   char paused;
   int32_t intValue2;
   char * charPtr3;
@@ -27,11 +28,12 @@ uint32_t StatusMessageScreen_Run(int32_t text)
     charPtr3 = (char *)(text + 0x40);
     do {
       if (*charPtr3 != '\0') {
-        StatusMessageScreen_UpdateLine(text,intValue2);
+        StatusMessageScreen_UpdateLine((StatusMessageScreen *)(uintptr_t)(text), (int)(intValue2));
       }
       intValue2 = intValue2 + 1;
       charPtr3 = charPtr3 + 0x102c;
     } while (intValue2 < 0x18);
   }
-  return 0;
+  return;
+
 }

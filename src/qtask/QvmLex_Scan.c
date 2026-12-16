@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_Scan
  * Module    : qtask
- * Signature : uint32_t QvmLex_Scan(int32_t tok, int32_t * lex)
+ * Signature : int QvmLex_Scan(QvmToken * arg1, QvmLexer * arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t QvmLex_Scan(int32_t tok, int32_t * lex)
+int QvmLex_Scan(QvmToken * arg1, QvmLexer * arg2)
 {
+  int32_t tok = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t * lex = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -55,14 +57,14 @@ uint32_t QvmLex_Scan(int32_t tok, int32_t * lex)
       uintPtr8 = (uint32_t *)((int32_t)uintPtr8 + 1);
     }
     *(int32_t *)(tok + 0x2c4) = ptrVal1[0xb1];
-    List_Remove(ptrVal1);
-    Mem_Free(ptrVal1);
-    return 1;
+    List_Remove((Node *)(uintptr_t)(ptrVal1));
+    Mem_Free((void *)(uintptr_t)(ptrVal1));
+    return (int)(1);
   }
   while (**(char **)lex[1] == '\0') {
-    intValue2 = Reader_Refill((uint32_t *)lex[1]);
+    intValue2 = Reader_Refill((Reader *)(uintptr_t)((uint32_t *)lex[1]));
     if (intValue2 == 0) {
-      return 0;
+      return (int)(0);
     }
   }
   uintPtr8 = (uint32_t *)*lex;
@@ -70,18 +72,18 @@ uint32_t QvmLex_Scan(int32_t tok, int32_t * lex)
   ptrVal1 = *(int32_t **)*uintPtr8;
   ptrVal5 = (int32_t *)*uintPtr8;
   if (ptrVal1 == (int32_t *)0x0) {
-    return 0;
+    return (int)(0);
   }
   do {
     ptrVal7 = ptrVal1;
-    intValue2 = Regex_Run(&localVar_4,0,*(uint32_t *)uintPtr4[1],ptrVal5 + 0x42,ptrVal5 + 0xa42,0);
+    intValue2 = Regex_Run((int *)(uintptr_t)(&localVar_4), (int *)(uintptr_t)(0), (const char *)(uintptr_t)(*(uint32_t *)uintPtr4[1]), (RegexState *)(uintptr_t)(ptrVal5 + 0x42), (const char *)(uintptr_t)(ptrVal5 + 0xa42), (int)(0));
     if (((intValue2 != 0) && ((int32_t)uintValue6 <= (int32_t)localVar_4)) &&
        (uintValue6 = localVar_4, lex = ptrVal5, ptrVal5[0x1242] != 0)) break;
     ptrVal1 = (int32_t *)*ptrVal7;
     ptrVal5 = ptrVal7;
   } while (ptrVal1 != (int32_t *)0x0);
   if (lex == (int32_t *)0x0) {
-    return 0;
+    return (int)(0);
   }
   uintValue3 = uintValue6;
   if (699 < uintValue6) {
@@ -95,5 +97,6 @@ uint32_t QvmLex_Scan(int32_t tok, int32_t * lex)
   *(uint8_t *)(uintValue3 + 8 + tok) = 0;
   *(int32_t *)uintPtr4[1] = *(int32_t *)uintPtr4[1] + uintValue6;
   *(int32_t *)(tok + 0x2c4) = lex[0x1243];
-  return 1;
+  return (int)(1);
+
 }

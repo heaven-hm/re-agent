@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Delete
  * Module    : editrigidobj
- * Signature : uint32_t EditRigidObj_Delete(int32_t object)
+ * Signature : void EditRigidObj_Delete(EditRigidObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "editrigidobj.h"
 
-uint32_t EditRigidObj_Delete(int32_t object)
+void EditRigidObj_Delete(EditRigidObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8)))) != 0) {
-    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8)))));
+    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8))))));
   }
-  Sector_RemoveObject(object);
+  Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(object));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x68)))),object);
-  return 0;
+  return;
+
 }

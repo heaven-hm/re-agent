@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Init
  * Module    : ai
- * Signature : uint32_t CellMask_Init(void)
+ * Signature : void CellMask_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "ai.h"
 
-uint32_t CellMask_Init(void)
+void CellMask_Init(void)
 {
   uint32_t rootType;
 
   rootType = Task_GetRootType();
   globalData_00a5e408 = TaskEvent_Alloc(rootType);
   Pool_Init(&globalData_00b019e0,4,1000,0);
-  return 0;
+  return;
+
 }

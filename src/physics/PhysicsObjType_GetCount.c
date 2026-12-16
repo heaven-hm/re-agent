@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_GetCount
  * Module    : physics
- * Signature : uint32_t PhysicsObjType_GetCount(void)
+ * Signature : int PhysicsObjType_GetCount(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObjType_GetCount(void)
+int PhysicsObjType_GetCount(void)
 {
-  return globalData_00a5efd8;
+  return (int)(globalData_00a5efd8);
+
 }

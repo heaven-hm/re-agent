@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_DeleteAll
  * Module    : weapon
- * Signature : uint32_t Weapon_DeleteAll(int32_t owner)
+ * Signature : void Weapon_DeleteAll(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t Weapon_DeleteAll(int32_t owner)
+void Weapon_DeleteAll(Task * arg1)
 {
+  int32_t owner = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
@@ -26,11 +27,11 @@ uint32_t Weapon_DeleteAll(int32_t owner)
   intValue2 = *ptrVal1;
   do {
     if (intValue2 == 0) {
-      return 0;
+      return;
     }
     while( true ) {
       if (ptrVal1 == (int32_t *)0x0) {
-        return 0;
+        return;
       }
       owner = 0;
       if (((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(ptrVal1 + 7)] !=
@@ -39,14 +40,15 @@ uint32_t Weapon_DeleteAll(int32_t owner)
                     (ptrVal1,&owner), owner != 0)) break;
       ptrVal1 = (int32_t *)*ptrVal1;
       if (ptrVal1 == (int32_t *)0x0) {
-        return 0;
+        return;
       }
       if (*ptrVal1 == 0) {
-        return 0;
+        return;
       }
     }
-    Task_Delete(ptrVal1);
+    Task_Delete((Task *)(uintptr_t)(ptrVal1));
     ptrVal1 = *(int32_t **)(intValue3 + 8);
     intValue2 = *ptrVal1;
   } while( true );
+
 }

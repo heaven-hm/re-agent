@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_GetTime
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_GetTime(uint32_t dev, LPFILETIME time, LPCSTR path)
+ * Signature : int LocalDevice_GetTime(int arg1, FILETIME * arg2, const char * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,21 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_GetTime(uint32_t dev, LPFILETIME time, LPCSTR path)
+int LocalDevice_GetTime(int arg1, FILETIME * arg2, const char * arg3)
 {
+  uint32_t dev = (uint32_t)(arg1);
+  LPFILETIME time = (LPFILETIME)igi_guest_addr((const void *)(arg2));
+  LPCSTR path = (LPCSTR)igi_guest_addr((const void *)(arg3));
   HANDLE hFile;
 
   time->dwLowDateTime = 0;
   time->dwHighDateTime = 0;
   hFile = CreateFileA(path,0,0,(LPSECURITY_ATTRIBUTES)0x0,3,0x80,(HANDLE)0x0);
   if (hFile == (HANDLE)0xffffffff) {
-    return 0xffffffff;
+    return (int)(0xffffffff);
   }
   GetFileTime(hFile,(LPFILETIME)0x0,(LPFILETIME)0x0,time);
   CloseHandle(hFile);
-  return 0;
+  return (int)(0);
+
 }

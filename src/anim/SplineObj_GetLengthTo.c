@@ -22,13 +22,13 @@ long double SplineObj_GetLengthTo(double itemId, int32_t index)
   uint16_t extraOutVar;
   int32_t intValue3;
 
-  byId = Task_FindById(itemId);
+  byId = Task_FindById((int)(itemId));
   intValue3 = 0;
   itemId = 0.0;
   if (byId == 0) {
     return (long double)0.0;
   }
-  byId = Task_FindChild(byId,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+  byId = Task_FindChild((Task *)(uintptr_t)(byId), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
   if (byId != 0) {
     do {
       if (intValue3 == index + 1) break;
@@ -37,7 +37,7 @@ long double SplineObj_GetLengthTo(double itemId, int32_t index)
         itemId = itemId + *(float *)(intValue1 + 0xf8);
       }
       intValue3 = intValue3 + 1;
-      byId = Task_FindNext(byId,((uint32_t)(((uint64_t)((int16_t)((uint32_t)intValue1 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+      byId = Task_FindNext((Task *)(uintptr_t)(byId), (uint16_t)(((uint32_t)(((uint64_t)((int16_t)((uint32_t)intValue1 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
     } while (byId != 0);
   }
   return (long double)itemId;

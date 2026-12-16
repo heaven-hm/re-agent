@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_LookForTarget
  * Module    : ai
- * Signature : uint32_t AICombat_LookForTarget(int32_t aiState, int32_t valueA)
+ * Signature : void AICombat_LookForTarget(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,24 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_LookForTarget(int32_t aiState, int32_t valueA)
+void AICombat_LookForTarget(HumanAI * ai, AIAction * a)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
   uint8_t stackBytes_18 [24];
 
   intValue1 = *(int32_t *)(valueA + 0x28);
   Debug_Log(aiState,0xffffffff,string_Combat_LookForTarget_005418dc);
   *(uint32_t *)(aiState + 0x3cdc) = 0x3f800000;
-  AICombat_Update(aiState,intValue1 + 8);
+  AICombat_Update((HumanAI *)(uintptr_t)(aiState), (CombatData *)(uintptr_t)(intValue1 + 8));
   if (*(int32_t *)(aiState + 0x3de4) == 0) {
-    HumanAI_EndAction(aiState,valueA);
-    return 0;
+    HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
+    return;
   }
-  HumanAI_GetTargetPos(stackBytes_18,aiState);
-  HumanAI_FaceTo(aiState,stackBytes_18,0x3d0efa35,0);
+  HumanAI_GetTargetPos((Vec3d *)(uintptr_t)(stackBytes_18), (HumanAI *)(uintptr_t)(aiState));
+  HumanAI_FaceTo((HumanAI *)(uintptr_t)(aiState), (const Vec3d *)(uintptr_t)(stackBytes_18), (float)(0x3d0efa35), (char)(0));
   AIAction_SetStep(aiState,valueA,*(uint32_t *)(valueA + 0x1c),0);
-  return 0;
+  return;
+
 }

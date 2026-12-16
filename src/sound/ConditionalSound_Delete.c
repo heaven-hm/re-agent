@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Delete
  * Module    : sound
- * Signature : uint32_t ConditionalSound_Delete(int32_t section)
+ * Signature : void ConditionalSound_Delete(ConditionalSound * cs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_Delete(int32_t section)
+void ConditionalSound_Delete(ConditionalSound * cs)
 {
+  int32_t section = (int32_t)igi_guest_addr((const void *)(cs));
   int32_t deactivateEvent;
 
-  ConditionalSound_Stop(section);
-  deactivateEvent = Task_GetId(section);
+  ConditionalSound_Stop((ConditionalSound *)(uintptr_t)(section));
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(section));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(section + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(section + 0x1c)])(section);
     }
   }
-  VarString_Free(section + 0x20);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(section + 0x20));
+  return;
+
 }

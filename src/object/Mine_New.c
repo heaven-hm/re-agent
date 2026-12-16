@@ -68,7 +68,7 @@ int32_t Mine_New(uint32_t parent, uint32_t * position, uint32_t * matrix, char *
   *(uint32_t *)(intValue2 + 0x244) = radius;
   *(uint8_t *)(intValue2 + 0x249) = remote;
   ExplodeObject_Setup(intValue2,0x3f800000,power,0,0x3f800000,0,5,1,string_explo_proxy_0054063c);
-  Mine_ParamChangedHandler(intValue2,0);
+  Mine_ParamChangedHandler((Mine *)(uintptr_t)(intValue2), (void *)(uintptr_t)(0));
   Mem_PopMode();
   return intValue2;
 }

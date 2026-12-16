@@ -3,7 +3,7 @@
  *
  * Name      : LODSettings_Create
  * Module    : render
- * Signature : uint32_t LODSettings_Create(int32_t text)
+ * Signature : void LODSettings_Create(LODSettings * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t LODSettings_Create(int32_t text)
+void LODSettings_Create(LODSettings * s)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x28)))) = 0;
@@ -25,5 +26,6 @@ uint32_t LODSettings_Create(int32_t text)
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x34)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x38)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x3c)))) = 0x40800000;
-  return 0;
+  return;
+
 }

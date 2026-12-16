@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetWeaponBoneHandler
  * Module    : human
- * Signature : uint32_t Human_GetWeaponBoneHandler(int32_t param1, int32_t * param2)
+ * Signature : void Human_GetWeaponBoneHandler(Human * h, HumanBoneMsg * msg)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_GetWeaponBoneHandler(int32_t param1, int32_t * param2)
+void Human_GetWeaponBoneHandler(Human * h, HumanBoneMsg * msg)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t * param2 = (int32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
   float floatValue2;
   int32_t intValue3;
@@ -41,7 +43,7 @@ uint32_t Human_GetWeaponBoneHandler(int32_t param1, int32_t * param2)
       ptrVal6 = ptrVal6 + 1;
     }
     *param2 = 0;
-    return 0;
+    return;
   }
   intValue3 = *(int32_t *)(intValue4 + 0x70);
   floatValue1 = *(float *)(intValue3 + 0x1a8);
@@ -56,5 +58,6 @@ uint32_t Human_GetWeaponBoneHandler(int32_t param1, int32_t * param2)
     ptrVal5 = ptrVal5 + 1;
     ptrVal6 = ptrVal6 + 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindNextChunk
  * Module    : iff
- * Signature : int32_t * Iff_FindNextChunk(int32_t * num, int32_t itemId)
+ * Signature : IffNode * Iff_FindNextChunk(IffNode * n, int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,33 @@
  */
 #include "iff.h"
 
-int32_t * Iff_FindNextChunk(int32_t * num, int32_t itemId)
+IffNode * Iff_FindNextChunk(IffNode * n, int id)
 {
+  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(n));
+  int32_t itemId = (int32_t)(id);
   int32_t intValue1;
   int32_t * ptrVal2;
 
   if (num == (int32_t *)0x0) {
-    return (int32_t *)0x0;
+    return (IffNode *)((int32_t *)0x0);
   }
   do {
     ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(*num)));
     if (ptrVal2 == (int32_t *)0x0) {
       if (((int32_t *)igi_ptr((uintptr_t)(num[1]))) == (int32_t *)0x0) {
-        return (int32_t *)0x0;
+        return (IffNode *)((int32_t *)0x0);
       }
       intValue1 = *((int32_t *)igi_ptr((uintptr_t)(num[1])));
       if (intValue1 == 0) {
-        return (int32_t *)0x0;
+        return (IffNode *)((int32_t *)0x0);
       }
       ptrVal2 = *((int32_t **)igi_ptr((uintptr_t)((intValue1 + 8))));
     }
     if (ptrVal2 == (int32_t *)0x0) {
-      return (int32_t *)0x0;
+      return (IffNode *)((int32_t *)0x0);
     }
     num = ptrVal2;
   } while (ptrVal2[4] != itemId);
-  return ptrVal2;
+  return (IffNode *)(ptrVal2);
+
 }

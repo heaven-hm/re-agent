@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_Open
  * Module    : radardish
- * Signature : uint32_t RadarDish_Open(void)
+ * Signature : void RadarDish_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "radardish.h"
 
-uint32_t RadarDish_Open(void)
+void RadarDish_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -38,8 +38,9 @@ uint32_t RadarDish_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c20c) & 0xFFFFULL))),type);
   type = Game_GetEvent9(RadarDish_Stop);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c20c) & 0xFFFFULL))),type);
-  type = Sound_GetInfoEvent(RadarDish_GetSoundSource);
+  type = Sound_GetInfoEvent();
   TaskType_SetHandler(_globalData_0057c20c & 0xffff,type);
-  Script_RegisterConstant(string_TASKTYPE_RADARDISH_0053c834,_globalData_0057c20c & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_RADARDISH_0053c834), (int)(_globalData_0057c20c & 0xffff));
+  return;
+
 }

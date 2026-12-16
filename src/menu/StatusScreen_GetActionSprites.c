@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_GetActionSprites
  * Module    : menu
- * Signature : uint32_t * StatusScreen_GetActionSprites(void)
+ * Signature : const char ** StatusScreen_GetActionSprites(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t * StatusScreen_GetActionSprites(void)
+const char ** StatusScreen_GetActionSprites(void)
 {
-  return &globalData_005c8a4c;
+  return (const char **)(&globalData_005c8a4c);
+
 }

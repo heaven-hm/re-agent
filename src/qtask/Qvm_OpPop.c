@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPop
  * Module    : qtask
- * Signature : uint32_t Qvm_OpPop(int32_t virtualMachine)
+ * Signature : void Qvm_OpPop(Qvm * vm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpPop(int32_t virtualMachine)
+void Qvm_OpPop(Qvm * vm)
 {
-  Qvm_Pop(virtualMachine,0,0,0);
+  int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
+  Qvm_Pop((Qvm *)(uintptr_t)(virtualMachine), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
   *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x14)))) = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x14)))) + 1;
-  return 0;
+  return;
+
 }

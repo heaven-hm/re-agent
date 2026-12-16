@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Render
  * Module    : object
- * Signature : uint32_t QCube_Render(int32_t weight, char * flags, int32_t full)
+ * Signature : void QCube_Render(Terrain * w, const char * arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "object.h"
 
-uint32_t QCube_Render(int32_t weight, char * flags, int32_t full)
+void QCube_Render(Terrain * w, const char * arg2, int arg3)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  char * flags = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t full = (int32_t)(arg3);
   uint32_t enclosingEvent;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -42,18 +45,18 @@ uint32_t QCube_Render(int32_t weight, char * flags, int32_t full)
     globalData_00a538cc = 0;
     globalData_00a538d0 = 0;
     globalData_00a538d4 = 0;
-    return 0;
+    return;
   }
   if (full != 0) {
-    QCube_Begin(weight);
+    QCube_Begin((Terrain *)(uintptr_t)(weight));
   }
   if ((*(int32_t *)(weight + 0xc) != 0) && (full != 0)) {
-    TerrainMesh_SetTextures(weight);
+    TerrainMesh_SetTextures((Terrain *)(uintptr_t)(weight));
     TerrainMesh_Update();
   }
   QCube_UpdateNearPlane(weight,flags);
   if (*flags != '\0') {
-    QCube_RunTaskList(*(uint32_t *)(weight + 0xd18));
+    QCube_RunTaskList((DynCubeObj *)(uintptr_t)(*(uint32_t *)(weight + 0xd18)));
   }
   if (full != 0) {
     localVar_28 = 0;
@@ -80,18 +83,18 @@ uint32_t QCube_Render(int32_t weight, char * flags, int32_t full)
   }
   if (*(int32_t *)(weight + 0xc) != 0) {
     if (full == 0) goto label_004d27a2;
-    TerrainMesh_SetTextures(weight);
+    TerrainMesh_SetTextures((Terrain *)(uintptr_t)(weight));
     TerrainMesh_Render();
   }
   if (full != 0) {
-    QCube_DrawObjects(weight);
+    QCube_DrawObjects((Terrain *)(uintptr_t)(weight));
   }
 label_004d27a2:
   intValue2 = 0;
   uintPtr3 = (uint32_t *)(weight + 0xd1c);
   do {
     if (flags[intValue2 + 1] != '\0') {
-      QCube_RunTaskList(*uintPtr3);
+      QCube_RunTaskList((DynCubeObj *)(uintptr_t)(*uintPtr3));
     }
     intValue2 = intValue2 + 1;
     uintPtr3 = uintPtr3 + 1;
@@ -100,5 +103,6 @@ label_004d27a2:
   globalData_00a538d0 = 0;
   globalData_00a538cc = 0;
   globalData_0054843c = 1;
-  return 0;
+  return;
+
 }

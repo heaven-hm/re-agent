@@ -21,7 +21,7 @@ uint32_t AIFunction_DefaultHandler(uint32_t * param1)
   uint8_t ** uintPtrPtr2;
   uint8_t * stackPtrArray_18 [6];
 
-  Script_Run((&globalData_0058a9f4)[*((int32_t *)igi_ptr((uintptr_t)((&globalData_0053c94c + *(int32_t *)(globalData_005bda58 + 0x3d38) * 4))))]);
+  Script_Run((Script *)(uintptr_t)((&globalData_0058a9f4)[*((int32_t *)igi_ptr((uintptr_t)((&globalData_0053c94c + *(int32_t *)(globalData_005bda58 + 0x3d38) * 4))))]));
   stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
   stackPtrArray_18[2] = (uint8_t *)0x0;
   stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));

@@ -18,7 +18,7 @@
 uint32_t Unresolved_004A6B6C(IGI_FILE * _File)
 {
   if (((_File->_flag & 0x83U) != 0) && ((_File->_flag & 8U) != 0)) {
-    crt_free(_File->_base);
+    crt_free((void *)(uintptr_t)(_File->_base));
     *(uint16_t *)&_File->_flag = (uint16_t)_File->_flag & 0xfbf7;
     _File->_ptr = (char *)0x0;
     _File->_base = (char *)0x0;

@@ -3,7 +3,7 @@
  *
  * Name      : ScreenGrab_Open
  * Module    : render
- * Signature : uint32_t ScreenGrab_Open(void)
+ * Signature : void ScreenGrab_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t ScreenGrab_Open(void)
+void ScreenGrab_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -38,7 +38,7 @@ uint32_t ScreenGrab_Open(void)
   TaskType_SetHandler(globalData_0054dcb8,rootType);
   rootType = Param_GetTableEvent(ScreenGrab_GetParams);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054dcb8) & 0xFFFFULL))),rootType);
-  globalData_00a70c60 = ParamTable_New(2);
+  globalData_00a70c60 = ParamTable_New((int)(2));
   rootType = Param_VarString(7,0);
   ParamTable_Add(globalData_00a70c60,localVar_28,localVar_8,rootType);
   rootType = Param_Bool8(7,0);
@@ -46,5 +46,6 @@ uint32_t ScreenGrab_Open(void)
   globalData_00a70c64 = 0;
   globalData_00a70c5b = 0;
   globalData_00a70c5a = 0;
-  return 0;
+  return;
+
 }

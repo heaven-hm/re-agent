@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter04
  * Module    : human
- * Signature : uint32_t HumanState_Enter04(int32_t param1, int32_t param2)
+ * Signature : void HumanState_Enter04(HumanPlayerSM * sm, HumanPlayer * p)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanState_Enter04(int32_t param1, int32_t param2)
+void HumanState_Enter04(HumanPlayerSM * sm, HumanPlayer * p)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(p));
   int32_t intValue1;
   long double phase;
   long double length;
@@ -25,7 +27,7 @@ uint32_t HumanState_Enter04(int32_t param1, int32_t param2)
 
   intValue1 = param2 + 0x68;
   *(uint8_t *)(param2 + 0x33d) = 0;
-  phase = (long double)Anim_GetPhase(intValue1,0);
+  phase = (long double)Anim_GetPhase((BoneObj *)(uintptr_t)(intValue1), (int)(0));
   if (*(int32_t *)(param1 + 0xc) == 0x1c) {
     uintValue4 = *(uint32_t *)(param1 + 0x10);
     uintValue5 = 0;
@@ -34,16 +36,17 @@ uint32_t HumanState_Enter04(int32_t param1, int32_t param2)
     uintValue4 = *(uint32_t *)(param1 + 0x10);
     uintValue5 = 0x3e4ccccd;
   }
-  Human_PlayAnimSlot(param2,uintValue4,uintValue5);
+  Human_PlayAnimSlot((Human *)(uintptr_t)(param2), (int)(uintValue4), (float)(uintValue5));
   switch(igi_float_bits(*(uint32_t *)(param1 + 0xc))) {
   case 1084227584u:
   case 1086324736u:
   case 0xc:
   case 0x17:
-    length = (long double)Anim_GetLength(intValue1,0);
-    Anim_SetTime(intValue1,0,(float)(length * (long double)(float)phase));
+    length = (long double)Anim_GetLength((BoneObj *)(uintptr_t)(intValue1), (int)(0));
+    Anim_SetTime((BoneObj *)(uintptr_t)(intValue1), (int)(0), (float)((float)(length * (long double)(float)phase)));
   }
-  HumanPlayer_RequestWeaponAnim(param2,3);
+  HumanPlayer_RequestWeaponAnim((HumanPlayer *)(uintptr_t)(param2), (int)(3));
   *(CodePointer **)(param1 + 0x14) = HumanState_Update04;
-  return 0;
+  return;
+
 }

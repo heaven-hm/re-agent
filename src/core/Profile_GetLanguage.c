@@ -3,7 +3,7 @@
  *
  * Name      : Profile_GetLanguage
  * Module    : core
- * Signature : uint32_t Profile_GetLanguage(void)
+ * Signature : int Profile_GetLanguage(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "core.h"
 
-uint32_t Profile_GetLanguage(void)
+int Profile_GetLanguage(void)
 {
   int32_t active;
 
   active = Profile_GetActive();
-  return *((uint32_t *)igi_ptr((uintptr_t)((active + 4))));
+  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((active + 4)))));
+
 }

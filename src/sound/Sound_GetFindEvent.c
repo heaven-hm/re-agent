@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetFindEvent
  * Module    : sound
- * Signature : uint32_t Sound_GetFindEvent(void)
+ * Signature : uint8_t Sound_GetFindEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Sound_GetFindEvent(void)
+uint8_t Sound_GetFindEvent(void)
 {
-  if (globalData_00548814 == -1) {
-    globalData_00548814 = TaskEvent_Alloc(0);
+  if (gSoundFindEvent == 0xFF) {
+    gSoundFindEvent = (uint8_t)TaskEvent_Alloc(0);
   }
-  return 0;
+  return gSoundFindEvent;
 }

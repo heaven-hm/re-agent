@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Create
  * Module    : world
- * Signature : uint32_t Sector_Create(int32_t text, uint32_t * arg)
+ * Signature : void Sector_Create(Sector * s, MagicCreateArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Sector_Create(int32_t text, uint32_t * arg)
+void Sector_Create(Sector * s, MagicCreateArg * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t find;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -37,9 +39,9 @@ uint32_t Sector_Create(int32_t text, uint32_t * arg)
     uintPtr3 = uintPtr3 + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  find = VirModel_Find(*arg);
+  find = VirModel_Find((const char *)(uintptr_t)(*arg));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x6c)))) = find;
-  find = MagicObjContainer_New(0,text);
+  find = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(text));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0xe8)))) = find;
   RigidDynCubeObj_CreateMagicObjs(find,text,text);
   uintPtr3 = arg + 8;
@@ -57,5 +59,6 @@ uint32_t Sector_Create(int32_t text, uint32_t * arg)
     uintPtr4 = uintPtr4 + 1;
   }
   Pool_Init(text + 0x130,4,100,0);
-  return 0;
+  return;
+
 }

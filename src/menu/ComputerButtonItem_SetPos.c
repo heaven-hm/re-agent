@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_SetPos
  * Module    : menu
- * Signature : uint32_t ComputerButtonItem_SetPos(int32_t item, uint32_t coordX, uint32_t coordY)
+ * Signature : void ComputerButtonItem_SetPos(ComputerButtonItem * it, float x, float y)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,15 @@
  */
 #include "menu.h"
 
-uint32_t ComputerButtonItem_SetPos(int32_t item, uint32_t coordX, uint32_t coordY)
+void ComputerButtonItem_SetPos(ComputerButtonItem * it, float x, float y)
 {
+  int32_t item = (int32_t)igi_guest_addr((const void *)(it));
+  uint32_t coordX = (uint32_t)(x);
+  uint32_t coordY = (uint32_t)(y);
   *(uint32_t *)(item + 0x78) = coordX;
   *(uint32_t *)(item + 0x7c) = coordY;
   *(uint32_t *)(item + 0x5c) = coordX;
   *(uint32_t *)(item + 0x60) = coordY;
-  return 0;
+  return;
+
 }

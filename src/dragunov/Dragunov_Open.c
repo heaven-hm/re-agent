@@ -3,7 +3,7 @@
  *
  * Name      : Dragunov_Open
  * Module    : dragunov
- * Signature : uint32_t Dragunov_Open(void)
+ * Signature : void Dragunov_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "dragunov.h"
 
-uint32_t Dragunov_Open(void)
+void Dragunov_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -29,7 +29,7 @@ uint32_t Dragunov_Open(void)
   _globalData_005be358 = ((uint32_t)(((uint64_t)(globalData_005be358_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
   TaskType_SetHandler(type,0,Dragunov_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),2,Gun_Delete);
-  type = Human_GetEvent0(Dragunov_Use);
+  type = Human_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),type);
   type = StatusScreen_GetEvent(Dragunov_Render);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),type);
@@ -39,9 +39,10 @@ uint32_t Dragunov_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),type);
   type = WeaponConfig_GetEvent(Dragunov_Config);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_GUNDRAGUNOV_005403e0,_globalData_005be358 & 0xffff);
-  globalData_005be360 = Game_AddSprite(string_snipersight_spr_005403d0);
-  globalData_005be364 = Game_AddSprite(string_snipersight_x_spr_005403bc);
-  globalData_005be35c = Game_AddSprite(string_snipersight_y_spr_005403a8);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNDRAGUNOV_005403e0), (int)(_globalData_005be358 & 0xffff));
+  globalData_005be360 = Game_AddSprite((const char *)(uintptr_t)(string_snipersight_spr_005403d0));
+  globalData_005be364 = Game_AddSprite((const char *)(uintptr_t)(string_snipersight_x_spr_005403bc));
+  globalData_005be35c = Game_AddSprite((const char *)(uintptr_t)(string_snipersight_y_spr_005403a8));
+  return;
+
 }

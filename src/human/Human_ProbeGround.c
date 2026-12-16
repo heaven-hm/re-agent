@@ -3,7 +3,7 @@
  *
  * Name      : Human_ProbeGround
  * Module    : human
- * Signature : uint32_t Human_ProbeGround(int32_t human, double * from, double * targetOffset, uint32_t velocity, uint32_t * bits, double reach)
+ * Signature : void Human_ProbeGround(Human * h, double * arg2, double * to, float * vel, uint32_t * arg5, float arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "human.h"
 
-uint32_t Human_ProbeGround(int32_t human, double * from, double * targetOffset, uint32_t velocity, uint32_t * bits, double reach)
+void Human_ProbeGround(Human * h, double * arg2, double * to, float * vel, uint32_t * arg5, float arg6)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  double * from = (double *)igi_ptr((uintptr_t)(arg2));
+  double * targetOffset = (double *)igi_ptr((uintptr_t)(to));
+  uint32_t velocity = (uint32_t)igi_guest_addr((const void *)(vel));
+  uint32_t * bits = (uint32_t *)igi_ptr((uintptr_t)(arg5));
+  double reach = (double)(arg6);
   float * floatPtr1;
   double doubleValue2;
   float floatValue3;
@@ -86,7 +92,7 @@ uint32_t Human_ProbeGround(int32_t human, double * from, double * targetOffset, 
   *(uint32_t *)(human + 0x710) = 0;
   byteValue4 = false;
   *(uint32_t *)(human + 0x714) = 0x41d00000;
-  uintPtr6 = (uint64_t *)(uintptr_t)(int64_t)(Human_GetBonePos(&localVar_1d0,human,0));
+  uintPtr6 = (uint64_t *)(uintptr_t)(int64_t)(Human_GetBonePos((Vec3f *)(uintptr_t)(&localVar_1d0), (Human *)(uintptr_t)(human), (int)(0)));
   localVar_210 = (double)*uintPtr6;
   localVar_208 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_208), 4)) << 32) | ((uint64_t)(*(float *)(uintPtr6 + 1)) & 0xFFFFFFFFULL)));
   if (*(char *)(human + 0x33d) == '\0') {
@@ -118,7 +124,7 @@ uint32_t Human_ProbeGround(int32_t human, double * from, double * targetOffset, 
     event13 = Game_GetWorld(localVar_188,&localVar_a8,2,&localVar_1e0,event13);
     Coll_DropPointsEx(event13);
     if ((localVar_c0 != 0) && (localVar_d8 < 0.0)) {
-      doublePtr9 = (double *)(uintptr_t)(int64_t)(Human_GetBonePos(localVar_220,human,0));
+      doublePtr9 = (double *)(uintptr_t)(int64_t)(Human_GetBonePos((Vec3f *)(uintptr_t)(localVar_220), (Human *)(uintptr_t)(human), (int)(0)));
       localVar_1d0 = *doublePtr9;
       localVar_1c8 = *(float *)(doublePtr9 + 1);
       floatValue3 = *(float *)(doublePtr9 + 1) + (float)localVar_b8;
@@ -190,7 +196,7 @@ label_0046285a:
     *(uint32_t *)(human + 0x710) = 0;
     *(uint32_t *)(human + 0x714) = 0;
     if (*(int32_t *)(intValue12 + 0x3b6c) != 0) {
-      node = Graph_GetNode(*(int32_t *)(intValue12 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x3e2c)));
+      node = Graph_GetNode((Graph *)(uintptr_t)(*(int32_t *)(intValue12 + 0x3b6c)), (int)(*(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x3e2c))));
       doublePtr9 = targetOffset;
       doublePtr15 = &localVar_180;
       for (intValue11 = 6; intValue11 != 0; intValue11 = intValue11 + -1) {
@@ -206,11 +212,11 @@ label_0046285a:
         localVar_14c = 0;
         localVar_148 = 0x3f800000;
       }
-      node = List_Count();
+      node = List_Count((List *)(uintptr_t)((List *)0));
       if (node < 1) {
-        node = Graph_GetNode(*(uint32_t *)(intValue12 + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x3e2c)));
+        node = Graph_GetNode((Graph *)(uintptr_t)(*(uint32_t *)(intValue12 + 0x3b6c)), (int)(*(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x3e2c))));
         if (node != 0) {
-          Graph_GetNodePos(&localVar_1f8,node);
+          Graph_GetNodePos((Vec3d *)(uintptr_t)(&localVar_1f8), (GraphNode *)(uintptr_t)(node));
           localVar_170 = localVar_1e8;
         }
       }
@@ -236,8 +242,8 @@ label_0046285a:
             }
             ptrVal13 = igi_subpiece32((const void *)&(localVar_220[0]), 0);
           }
-          event13 = MoveItem_GetPos(ptrVal13,(uint32_t *)(human + 0x820));
-          floatValue17 = (long double)Vec3d_Distance(event13);
+          event13 = MoveItem_GetPos((char *)(uintptr_t)((char *)(ptrVal13)));
+          floatValue17 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)((const Vec3d *)(event13)), (const Vec3d *)(uintptr_t)((const Vec3d *)0));
           if ((long double)100.0 < floatValue17) {
             pos = (uint32_t *)(human + 0x820);
             uintPtr14 = (uint32_t *)(human + 0x808);
@@ -246,7 +252,7 @@ label_0046285a:
               pos = pos + 1;
               uintPtr14 = uintPtr14 + 1;
             }
-            pos = (uint32_t *)MoveItem_GetPos();
+            pos = (uint32_t *)MoveItem_GetPos((char *)(uintptr_t)((char *)0));
             uintPtr14 = (uint32_t *)(human + 0x820);
             for (node = 6; node != 0; node = node + -1) {
               *uintPtr14 = *pos;
@@ -260,15 +266,15 @@ label_0046285a:
           localVar_1e8 = *(double *)(human + 0x830) - localVar_170;
           zero = Vec3d_IsZero();
           if (zero == '\0') {
-            floatValue17 = (long double)Vec3d_Length();
+            floatValue17 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)((const Vec3d *)0));
             localVar_220[0] = (double)floatValue17;
             localVar_1d0 = *(double *)(human + 0x830) - *(double *)(human + 0x818);
             intValue11 = human + 0x808;
-            floatValue17 = (long double)Vec3d_Distance(node,intValue11);
+            floatValue17 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(node), (const Vec3d *)(uintptr_t)(intValue11));
             if ((long double)0.0 <= (long double)localVar_220[0] / floatValue17) {
-              floatValue17 = (long double)Vec3d_Distance(node,intValue11);
+              floatValue17 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(node), (const Vec3d *)(uintptr_t)(intValue11));
               if ((long double)localVar_220[0] / floatValue17 <= (long double)1.0) {
-                floatValue17 = (long double)Vec3d_Distance(node,intValue11);
+                floatValue17 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(node), (const Vec3d *)(uintptr_t)(intValue11));
                 floatValue17 = (long double)localVar_220[0] / floatValue17;
               }
               else {
@@ -287,10 +293,10 @@ label_0046285a:
         }
       }
       if (*(char *)(*(int32_t *)(intValue12 + 0x3b6c) + 100) == '\0') {
-        Human_ClearPlatform();
+        Human_ClearPlatform((Human *)(uintptr_t)((Human *)0));
       }
       else if (*(int32_t *)(human + 0x76c) == 0) {
-        Human_SetPlatform(human,*(uint32_t *)(*(int32_t *)(intValue12 + 0x3b6c) + 0x14));
+        Human_SetPlatform((Human *)(uintptr_t)(human), (Task *)(uintptr_t)(*(uint32_t *)(*(int32_t *)(intValue12 + 0x3b6c) + 0x14)));
         byteValue4 = true;
         goto label_00462846;
       }
@@ -303,7 +309,7 @@ label_00462984:
 label_0046298b:
     if (!byteValue4) {
       *bits = *bits & 0xfffffffb;
-      Human_SetGround(human,0);
+      Human_SetGround((Human *)(uintptr_t)(human), (Task *)(uintptr_t)(0));
       *(uint32_t *)(human + 0x728) = 0;
       *(uint32_t *)(human + 0x72c) = 0;
       *(uint32_t *)(human + 0x730) = 0;
@@ -313,13 +319,13 @@ label_0046298b:
   *bits = *bits | 4;
   targetOffset[2] = (double)(igi_subpiece32((const void *)&(localVar_208), 0) + (float)localVar_170);
   if (intValue12 == 0) {
-    Human_SetGround(human,0);
+    Human_SetGround((Human *)(uintptr_t)(human), (Task *)(uintptr_t)(0));
     *(uint32_t *)(human + 0x728) = 0;
     *(uint32_t *)(human + 0x72c) = 0;
     *(uint32_t *)(human + 0x730) = 0;
   }
   else {
-    Human_SetGround(human,intValue12);
+    Human_SetGround((Human *)(uintptr_t)(human), (Task *)(uintptr_t)(intValue12));
   }
   stackUint_200 = 0;
   localVar_210 = *targetOffset - *from;
@@ -329,7 +335,7 @@ label_0046298b:
     floatValue17 = (long double)0.0;
   }
   else {
-    floatValue17 = (long double)Vec3d_Length();
+    floatValue17 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)((const Vec3d *)0));
     floatValue18 = (long double)targetOffset[2] - (long double)from[2];
     floatValue17 = (long double)Math_ASin((double)(floatValue18 / SQRT(floatValue17 * floatValue17 + floatValue18 * floatValue18)));
   }
@@ -345,7 +351,7 @@ label_00462a8a:
   }
   if (localVar_130 == 0) {
     *(uint32_t *)(human + 0x7ec) = 0;
-    return 0;
+    return;
   }
   doublePtr9 = &localVar_180;
   pos = (uint32_t *)(human + 2000);
@@ -369,5 +375,6 @@ label_00462a8a:
     *(float *)(human + 0x7fc) = *(float *)(human + 0x7fc) * floatValue3;
   }
   *(uint32_t *)(human + 0x7ec) = 1;
-  return 0;
+  return;
+
 }

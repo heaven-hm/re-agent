@@ -40,18 +40,18 @@ uint32_t AICombat_FindCover(void)
   intValue7 = 0;
   *inStack00001430 = 0;
   if (0x3ff < *(int32_t *)(*(int32_t *)(inStack00001434 + 0x3b6c) + 0x5c)) {
-    Warning_Show();
+    Warning_Show((const char *)(uintptr_t)((const char *)0));
     return 0;
   }
-  ptrVal2 = (int32_t *)HumanMonitor_FindTargetNode();
+  ptrVal2 = (int32_t *)HumanMonitor_FindTargetNode((HumanAI *)(uintptr_t)((HumanAI *)0));
   if (ptrVal2 == (int32_t *)0x0) {
-    Warning_Show();
+    Warning_Show((const char *)(uintptr_t)((const char *)0));
     return 0;
   }
-  HumanAI_GetTargetPos();
+  HumanAI_GetTargetPos((Vec3d *)(uintptr_t)((Vec3d *)0), (HumanAI *)(uintptr_t)((HumanAI *)0));
   globalData_005c8bb4 = *ptrVal2;
   globalData_005c8bac = *(uint32_t *)(uintptr_t)(int64_t)((inStack00001434 + 0x3e2c));
-  charValue1 = AICombat_TryNode();
+  charValue1 = AICombat_TryNode((HumanAI *)(uintptr_t)((HumanAI *)0), (GraphNode *)(uintptr_t)((GraphNode *)0), (char)((char)0), (char)((char)0));
   if (charValue1 != '\0') {
     *inStack00001430 = ptrVal2;
     return 0;
@@ -66,7 +66,7 @@ uint32_t AICombat_FindCover(void)
   *(uint8_t *)((int32_t)&uStack0000002c + node) = 1;
   if (node != -1) {
     while (intValue7 < inStack0000143c) {
-      node = Graph_GetNode();
+      node = Graph_GetNode((Graph *)(uintptr_t)((Graph *)0), (int)((int)0));
       piStack00000008 = (int32_t *)(node + 0x13c);
       iStack0000000c = 0;
       ptrVal2 = (int32_t *)((int32_t)register0x00000010 + iStack00000004 * 4 + 0x42c);
@@ -79,8 +79,8 @@ uint32_t AICombat_FindCover(void)
             intValue5 = *(int32_t *)(node + 0xc);
           }
           if (*(char *)((int32_t)&uStack0000002c + intValue5) == '\0') {
-            node2 = Graph_GetNode();
-            charValue1 = AICombat_TryNode();
+            node2 = Graph_GetNode((Graph *)(uintptr_t)((Graph *)0), (int)((int)0));
+            charValue1 = AICombat_TryNode((HumanAI *)(uintptr_t)((HumanAI *)0), (GraphNode *)(uintptr_t)((GraphNode *)0), (char)((char)0), (char)((char)0));
             if (charValue1 != '\0') {
               *inStack00001430 = node2;
               return 0;

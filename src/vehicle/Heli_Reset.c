@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Reset
  * Module    : vehicle
- * Signature : uint32_t Heli_Reset(int32_t handle)
+ * Signature : void Heli_Reset(Heli * h)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_Reset(int32_t handle)
+void Heli_Reset(Heli * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   float floatValue1;
   uint32_t world;
   long double radius;
@@ -59,18 +60,19 @@ uint32_t Heli_Reset(int32_t handle)
   *(uint32_t *)(handle + 0x748) = world;
   *(uint32_t *)(handle + 0x74c) = 0;
   *(uint8_t *)(handle + 0x154) = 0;
-  Vehicle_Init(handle);
+  Vehicle_Init((Vehicle *)(uintptr_t)(handle));
   *(uint32_t *)(handle + 0x740) = 0x3f800000;
   *(uint8_t *)(handle + 0x750) = 0;
   *(uint32_t *)(handle + 0x754) = 0xffffffff;
-  VarString_Init(handle + 0x758);
-  VarString_Init(handle + 0x7a8);
-  VarString_Init(handle + 0x7f8);
+  VarString_Init((VarString *)(uintptr_t)(handle + 0x758));
+  VarString_Init((VarString *)(uintptr_t)(handle + 0x7a8));
+  VarString_Init((VarString *)(uintptr_t)(handle + 0x7f8));
   *(uint8_t *)(handle + 0x751) = 0;
-  world = Game_GetTaskList4(handle);
-  QTaskList_Add(world);
+  world = Game_GetTaskList4();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(world)), (void *)(uintptr_t)((void *)0));
   *(uint32_t *)(handle + 0x2cf0) = 0x43340000;
   *(uint32_t *)(handle + 0x2cf4) = 0x43b40000;
   *(uint32_t *)(handle + 0x2cf8) = 0x42700000;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_UpdateInput
  * Module    : human
- * Signature : uint32_t Soldier_UpdateInput(int32_t stateMachine, int32_t human)
+ * Signature : void Soldier_UpdateInput(HumanSM * sm, Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Soldier_UpdateInput(int32_t stateMachine, int32_t human)
+void Soldier_UpdateInput(HumanSM * sm, Human * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   int32_t state;
   uint32_t uintValue3;
@@ -71,11 +73,11 @@ uint32_t Soldier_UpdateInput(int32_t stateMachine, int32_t human)
   }
   if (*(float *)(human + 0x210) != 0.0) {
     uintValue4 = uintValue4 | 0x400000;
-    state = Human_GetState(human);
+    state = Human_GetState((Human *)(uintptr_t)(human));
     if (state != 0x24) {
       stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(human + 0x210));
       *(uint32_t *)(human + 0xd10) = stackUint_8;
-      SoldierPistol_UseTarget(human);
+      SoldierPistol_UseTarget((Soldier *)(uintptr_t)(human));
       *(uint32_t *)(human + 0x210) = 0;
     }
   }
@@ -90,13 +92,13 @@ uint32_t Soldier_UpdateInput(int32_t stateMachine, int32_t human)
   }
   if (*(float *)(human + 0x220) != 0.0) {
     stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(human + 0x220));
-    state = Task_FindWeapon(human,stackUint_8);
+    state = Task_FindWeapon((void *)(uintptr_t)(human), (int)(stackUint_8));
     if (state == 0) {
-      uintValue3 = Task_GetId(human,stackUint_8);
-      Warning_Show(string_d_is_trying_to_change_to_inval_0053e660,uintValue3);
+      uintValue3 = Task_GetId((Task *)(uintptr_t)((Task *)(human)));
+      Warning_Show((const char *)(uintptr_t)(string_d_is_trying_to_change_to_inval_0053e660), uintValue3);
     }
     else {
-      WeaponSlots_Set(human + 0x4c4,0,state);
+      WeaponSlots_Set((Task **)(uintptr_t)(human + 0x4c4), (int)(0), (Task *)(uintptr_t)(state));
     }
   }
   if (*(float *)(human + 0x224) != 0.0) {
@@ -106,5 +108,6 @@ uint32_t Soldier_UpdateInput(int32_t stateMachine, int32_t human)
     uintValue4 = uintValue4 | 0x8000000;
   }
   *(uint32_t *)(stateMachine + 8) = uintValue4;
-  return 0;
+  return;
+
 }

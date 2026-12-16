@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Draw
  * Module    : menu
- * Signature : uint32_t PictureBox_Draw(double progressBar)
+ * Signature : void PictureBox_Draw(PictureBox * pb)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t PictureBox_Draw(double progressBar)
+void PictureBox_Draw(PictureBox * pb)
 {
+  double progressBar = (double)igi_guest_addr((const void *)(pb));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -28,7 +29,7 @@ uint32_t PictureBox_Draw(double progressBar)
   int32_t mode2;
 
   intValue5 = (int32_t)progressBar;
-  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)progressBar + 0x44)));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)progressBar + 0x44))));
   progressBar = (float)(fade + -8) * 0.125;
   if (progressBar <= 0.0) {
     progressBar = 0.0;
@@ -46,9 +47,9 @@ uint32_t PictureBox_Draw(double progressBar)
     floatValue2 = (float)(*(int32_t *)(intValue5 + 0x28) + -4 + mode);
     floatValue3 = (float)mode;
     floatValue4 = (float)mode2;
-    QVertex_DrawQuadEx(fade,floatValue3,floatValue4,floatValue2,floatValue4,floatValue3,floatValue1,floatValue2,floatValue1,0x43000000,0x43000000,
-                        0x43000000,0x3f800000,progressBar,0,0x80000,0);
+    QVertex_DrawQuadEx((Sprite *)(uintptr_t)(fade), (float)(floatValue3), (float)(floatValue4), (float)(floatValue2), (float)(floatValue4), (float)(floatValue3), (float)(floatValue1), (float)(floatValue2), (float)(floatValue1), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (float)(0x3f800000), (float)(progressBar), (int)(0), (unsigned int)(0x80000), (int)(0));
   }
-  MenuWindow_DrawEnd(intValue5,0x3f000000,progressBar,0);
-  return 0;
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(intValue5), (float)(0x3f000000), (float)(progressBar), (int)(0));
+  return;
+
 }

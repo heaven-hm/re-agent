@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_CountCommands
  * Module    : patrolpath
- * Signature : int32_t PatrolPath_CountCommands(int32_t param)
+ * Signature : int PatrolPath_CountCommands(PatrolPath * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "patrolpath.h"
 
-int32_t PatrolPath_CountCommands(int32_t param)
+int PatrolPath_CountCommands(PatrolPath * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   int32_t intValue1;
   int32_t * ptrVal2;
 
@@ -24,14 +25,15 @@ int32_t PatrolPath_CountCommands(int32_t param)
   intValue1 = 0;
   while( true ) {
     if (ptrVal2 == (int32_t *)0x0) {
-      return intValue1;
+      return (int)(intValue1);
     }
     ptrVal2 = (int32_t *)*ptrVal2;
     intValue1 = intValue1 + 1;
     if (ptrVal2 == (int32_t *)0x0) break;
     if (*ptrVal2 == 0) {
-      return intValue1;
+      return (int)(intValue1);
     }
   }
-  return intValue1;
+  return (int)(intValue1);
+
 }

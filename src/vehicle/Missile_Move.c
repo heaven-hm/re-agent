@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Move
  * Module    : vehicle
- * Signature : uint32_t Missile_Move(int32_t matrix)
+ * Signature : void Missile_Move(Missile * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_Move(int32_t matrix)
+void Missile_Move(Missile * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   float floatValue1;
   int32_t intValue2;
   float floatValue3;
@@ -88,7 +89,7 @@ label_00428d8a:
   *(float *)(matrix + 0x72c) = floatValue4;
   if (((floatValue1 != 0.0) || (floatValue3 != 0.0)) || (floatValue4 != 0.0)) {
     floatValue3 = *(float *)(intValue2 + 0x14);
-    Matrix_SetRotX(&localVar_50,floatValue1 * *(float *)(intValue2 + 4) * 0.017453292);
+    Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_50), (float)(floatValue1 * *(float *)(intValue2 + 4) * 0.017453292));
     floatPtr13 = (float *)(matrix + 0x70);
     localVar_28[0] = localVar_44 * *(float *)(matrix + 0x74) +
                   localVar_50 * *(float *)(matrix + 0x70) + localVar_38 * *(float *)(matrix + 0x78);
@@ -116,7 +117,7 @@ label_00428d8a:
       floatPtr10 = floatPtr10 + 1;
       floatPtr12 = floatPtr12 + 1;
     }
-    Matrix_SetRotZ(&localVar_50,floatValue4 * floatValue3 * 0.017453292);
+    Matrix_SetRotZ((Matrix *)(uintptr_t)(&localVar_50), (float)(floatValue4 * floatValue3 * 0.017453292));
     localVar_28[0] = localVar_44 * *(float *)(matrix + 0x74) +
                   localVar_50 * *floatPtr13 + localVar_38 * *(float *)(matrix + 0x78);
     localVar_28[1] = localVar_40 * *(float *)(matrix + 0x74) +
@@ -144,13 +145,11 @@ label_00428d8a:
     }
   }
   if (*(float *)(matrix + 0x864) == 0.0) {
-    floatValue14 = (long double)Random_Float(&globalData_0057bc88);
-    floatValue15 = (long double)Random_Float(&globalData_0057bc88);
-    floatValue16 = (long double)Random_Float(&globalData_0057bc88);
+    floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bc88));
+    floatValue15 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bc88));
+    floatValue16 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bc88));
     Matrix_SetEuler
-              (&localVar_50,(float)(((long double)0.5 - floatValue14) * (long double)0.1),
-               (float)(((long double)0.7 - floatValue15) * (long double)0.1),
-               (float)(((long double)0.3 - floatValue16) * (long double)0.1));
+              ((Matrix *)(uintptr_t)(&localVar_50), (float)((float)(((long double)0.5 - floatValue14) * (long double)0.1)), (float)((float)(((long double)0.7 - floatValue15) * (long double)0.1)), (float)((float)(((long double)0.3 - floatValue16) * (long double)0.1)));
     floatPtr13 = (float *)(matrix + 0x70);
     localVar_28[0] = localVar_50 * *floatPtr13 +
                   localVar_38 * *(float *)(matrix + 0x78) + localVar_44 * *(float *)(matrix + 0x74);
@@ -185,7 +184,7 @@ label_00428d8a:
     localVar_44 = 0.0;
     localVar_40 = 0.0;
     localVar_3c = 0.0;
-    Body_AddForce(matrix + 0xf0,&localVar_50);
+    Body_AddForce((Body *)(uintptr_t)(matrix + 0xf0), (BodyForce *)(uintptr_t)(&localVar_50));
   }
   floatValue1 = *(float *)(matrix + 0x864) - *(float *)(intValue2 + 0x124);
   *(float *)(matrix + 0x864) = floatValue1;
@@ -193,7 +192,7 @@ label_00428d8a:
     floatValue1 = 0.0;
   }
   *(float *)(matrix + 0x864) = floatValue1;
-  resting = PhysicsObj_IsResting(matrix);
+  resting = PhysicsObj_IsResting((PhysObj *)(uintptr_t)(matrix));
   if (resting == 0) {
     localVar_4c = (float)matrix;
     if (*(uint32_t **)(matrix + 0x858) == (uint32_t *)0x0) {
@@ -213,12 +212,11 @@ label_00428d8a:
       localVar_5c = -*(float *)(matrix + 0x108);
       localVar_58 = -*(float *)(matrix + 0x10c);
       localVar_54 = -*(float *)(matrix + 0x110);
-      Body_AddAeroForces(matrix + 0x748,*(uint32_t *)(intValue2 + 0x28),0x39ab7132,matrix + 0xf0,
-                         matrix + 0x70,&localVar_5c);
+      Body_AddAeroForces((AeroPart *)(uintptr_t)(matrix + 0x748), (int)(*(uint32_t *)(intValue2 + 0x28)), (float)(0x39ab7132), (Body *)(uintptr_t)(matrix + 0xf0), (const float *)(uintptr_t)(matrix + 0x70), (const float *)(uintptr_t)(&localVar_5c));
     }
     event7 = Game_GetEvent7(&localVar_50);
     event7 = Game_GetWorld(event7);
-    PhysicsObj_Collide(matrix,0x4232674f,0x3f733333,0x3f6b851f,event7);
+    PhysicsObj_Collide((PhysObj *)(uintptr_t)((PhysObj *)(matrix)), (float)((float)(0x4232674f)), (float)((float)(0x3f733333)), (float)((float)(0x3f6b851f)), (void *)(uintptr_t)((void *)(event7)), (int)((int)0), (void *)(uintptr_t)((void *)0));
   }
   if (*(int32_t *)(matrix + 0xe8) != 0) {
     localVar_50 = (float)(matrix + 0x20);
@@ -247,5 +245,6 @@ label_00428d8a:
       } while (uintPtr11 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Task_BroadcastChildren
  * Module    : qtask
- * Signature : uint32_t Task_BroadcastChildren(int32_t task, uint32_t slot, uint32_t arg)
+ * Signature : void Task_BroadcastChildren(Task * arg1, uint8_t arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,27 @@
  */
 #include "qtask.h"
 
-uint32_t Task_BroadcastChildren(int32_t task, uint32_t slot, uint32_t arg)
+void Task_BroadcastChildren(Task * arg1, uint8_t arg2, void * arg3)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t slot = (uint32_t)(arg2);
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t * ptrVal1;
 
   ptrVal1 = *((int32_t **)igi_ptr((uintptr_t)((task + 8))));
   if ((*ptrVal1 != 0) && (ptrVal1 != (int32_t *)0x0)) {
     while( true ) {
-      Task_Broadcast(ptrVal1,slot,arg);
+      Task_Broadcast((Task *)(uintptr_t)(ptrVal1), (uint8_t)(slot), (void *)(uintptr_t)(arg));
       ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal1)));
       if (ptrVal1 == (int32_t *)0x0) break;
       if (*ptrVal1 == 0) {
-        return 0;
+        return;
       }
       if (ptrVal1 == (int32_t *)0x0) {
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

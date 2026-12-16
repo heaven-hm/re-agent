@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_AddItems
  * Module    : menu
- * Signature : uint32_t MenuManager_AddItems(int32_t minimap, int32_t task)
+ * Signature : void MenuManager_AddItems(MenuManager * mm, Task * t)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_AddItems(int32_t minimap, int32_t task)
+void MenuManager_AddItems(MenuManager * mm, Task * t)
 {
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char charValue1;
   uint32_t type;
   int32_t * ptrVal3;
 
   type = MenuWindow_GetType();
-  charValue1 = TaskType_IsA(*(uint16_t *)(task + 0x1c),type);
+  charValue1 = TaskType_IsA((uint16_t)(*(uint16_t *)(task + 0x1c)), (uint16_t)(type));
   if ((charValue1 != '\0') && (*(char *)(task + 0x4c) != '\0')) {
     *(int32_t *)(minimap + 0x3c + *(int32_t *)(minimap + 0xbc) * 4) = task;
     *(int32_t *)(minimap + 0xbc) = *(int32_t *)(minimap + 0xbc) + 1;
-    return 0;
+    return;
   }
   ptrVal3 = *(int32_t **)(task + 8);
   if ((*ptrVal3 != 0) && (ptrVal3 != (int32_t *)0x0)) {
@@ -35,12 +37,13 @@ uint32_t MenuManager_AddItems(int32_t minimap, int32_t task)
       ptrVal3 = (int32_t *)*ptrVal3;
       if (ptrVal3 == (int32_t *)0x0) break;
       if (*ptrVal3 == 0) {
-        return 0;
+        return;
       }
       if (ptrVal3 == (int32_t *)0x0) {
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

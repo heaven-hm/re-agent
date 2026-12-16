@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_GetName
  * Module    : qtask
- * Signature : uint32_t TaskType_GetName(uint32_t type)
+ * Signature : const char * TaskType_GetName(uint16_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_GetName(uint32_t type)
+const char * TaskType_GetName(uint16_t arg1)
 {
-  return (&globalData_00af5ee0)[(type & 0xffff) * 0xc];
+  uint32_t type = (uint32_t)(arg1);
+  return (const char *)igi_guest_ptr((uint32_t)((&globalData_00af5ee0)[(type & 0xffff) * 0xc]));
+
 }

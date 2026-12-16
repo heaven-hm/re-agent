@@ -27,7 +27,7 @@ uint32_t HumanAI_Create(int32_t param1)
   char * charPtr8;
   int32_t localVar_c;
 
-  Human_SetAI(*(uint32_t *)(param1 + 0x14),param1);
+  Human_SetAI((Human *)(uintptr_t)(*(uint32_t *)(param1 + 0x14)), (HumanAI *)(uintptr_t)(param1));
   *(uint32_t *)(param1 + 0x3b68) = 0xffffffff;
   *(uint8_t *)(param1 + 0x3b70) = 0;
   *(uint32_t *)(param1 + 0x3b6c) = 0;
@@ -36,7 +36,7 @@ uint32_t HumanAI_Create(int32_t param1)
   *(uint32_t *)(param1 + 0xe0) = (uint32_t *)(param1 + 0xe4);
   *(uint32_t **)(param1 + 0xe8) = (uint32_t *)(param1 + 0xe0);
   *(uint32_t *)(param1 + 0xe4) = 0;
-  HumanAI_InitEvents(param1);
+  HumanAI_InitEvents((HumanAI *)(uintptr_t)(param1));
   *(uint32_t *)(param1 + 0x8fc) = (uint32_t *)(param1 + 0x900);
   *(uint32_t **)(param1 + 0x904) = (uint32_t *)(param1 + 0x8fc);
   *(uint32_t *)(param1 + 0x900) = 0;
@@ -55,7 +55,7 @@ uint32_t HumanAI_Create(int32_t param1)
   do {
     uintPtr6[1] = 0;
     *uintPtr6 = 0;
-    List_AddTail(param1 + 0x1508,uintPtr6);
+    List_AddTail((List *)(uintptr_t)(param1 + 0x1508), (Node *)(uintptr_t)(uintPtr6));
     uintPtr6 = uintPtr6 + 0xc;
     localVar_c = localVar_c + -1;
   } while (localVar_c != 0);

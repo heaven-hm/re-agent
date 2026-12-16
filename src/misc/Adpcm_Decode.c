@@ -3,7 +3,7 @@
  *
  * Name      : Adpcm_Decode
  * Module    : misc
- * Signature : uint32_t Adpcm_Decode(uint8_t * source, uint8_t * destination, int32_t frames, int16_t * state)
+ * Signature : void Adpcm_Decode(const unsigned char * src, short * dst, int arg3, AdpcmState * st)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "misc.h"
 
-uint32_t Adpcm_Decode(uint8_t * source, uint8_t * destination, int32_t frames, int16_t * state)
+void Adpcm_Decode(const unsigned char * src, short * dst, int arg3, AdpcmState * st)
 {
+  uint8_t * source = (uint8_t *)igi_ptr((uintptr_t)(src));
+  uint8_t * destination = (uint8_t *)igi_ptr((uintptr_t)(dst));
+  int32_t frames = (int32_t)(arg3);
+  int16_t * state = (int16_t *)igi_ptr((uintptr_t)(st));
   int16_t shortValue1;
   int16_t shortValue2;
   uint8_t * bytePtr3;
@@ -107,5 +111,6 @@ uint32_t Adpcm_Decode(uint8_t * source, uint8_t * destination, int32_t frames, i
   state[1] = shortValue1;
   state[2] = shortValue2;
   state[4] = shortValue4;
-  return 0;
+  return;
+
 }

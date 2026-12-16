@@ -40,9 +40,9 @@ uint32_t EditRigidObj_ParamsChanged(int32_t param1)
     uintPtr6 = uintPtr6 + 1;
     uintPtr8 = uintPtr8 + 1;
   }
-  find = VirModel_Find(param1 + 0x130);
+  find = VirModel_Find((const char *)(uintptr_t)(param1 + 0x130));
   if (find != 0) {
-    RigidDynCubeObj_SetModel(param1,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(param1), (void **)(uintptr_t)(find));
   }
   if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
     floatValue1 = *(float *)(param1 + 0xa0);
@@ -67,9 +67,9 @@ uint32_t EditRigidObj_ParamsChanged(int32_t param1)
   ;
   Sector_MoveObject(*(uint32_t *)(param1 + 0x68),param1,param1 + 0xf0);
   if (*(int32_t *)(param1 + 0xe8) != 0) {
-    Task_Delete(*(int32_t *)(param1 + 0xe8));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(param1 + 0xe8)));
   }
-  uintValue3 = MagicObjContainer_New(0,param1);
+  uintValue3 = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(param1));
   *(uint32_t *)(param1 + 0xe8) = uintValue3;
   RigidDynCubeObj_CreateMagicObjs(uintValue3,param1,param1);
   uintPtr7 = *(uint32_t **)(*(int32_t *)(param1 + 0xe8) + 8);
@@ -93,6 +93,6 @@ uint32_t EditRigidObj_ParamsChanged(int32_t param1)
       uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  EditRigidObj_Attach(param1);
+  EditRigidObj_Attach((EditRigidObj *)(uintptr_t)(param1));
   return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AmmoType_GetEnum
  * Module    : weapon
- * Signature : uint8_t * AmmoType_GetEnum(void)
+ * Signature : void * AmmoType_GetEnum(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "weapon.h"
 
-uint8_t * AmmoType_GetEnum(void)
+void * AmmoType_GetEnum(void)
 {
-  return &globalData_005c10f0;
+  return (void *)(&globalData_005c10f0);
+
 }

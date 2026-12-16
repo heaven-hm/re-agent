@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateFall
  * Module    : human
- * Signature : uint32_t HumanPlayer_UpdateFall(int32_t param)
+ * Signature : void HumanPlayer_UpdateFall(HumanPlayer * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_UpdateFall(int32_t param)
+void HumanPlayer_UpdateFall(HumanPlayer * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -58,7 +59,7 @@ uint32_t HumanPlayer_UpdateFall(int32_t param)
   floatValue2 = floatValue2 + localVar_54 * *(float *)(param + 0x90) + floatValue3 * *(float *)(param + 0x94);
   *(float *)(param + 0x66c) = floatValue2;
   if ((*(uint8_t *)(param + 0x2f4) & 4) == 0) {
-    return 0;
+    return;
   }
   if (floatValue2 < 0.0) {
     floatValue2 = -floatValue2;
@@ -73,7 +74,7 @@ uint32_t HumanPlayer_UpdateFall(int32_t param)
   else {
     floatValue3 = 0.0;
   }
-  HumanView_SetDip(*(uint32_t *)(param + 0x4ec),floatValue3 * -1024.0);
+  HumanView_SetDip((HumanView *)(uintptr_t)(*(uint32_t *)(param + 0x4ec)), (float)(floatValue3 * -1024.0));
   floatValue2 = floatValue2 - 14.0;
   localVar_30 = 0x46a00000;
   if (0.0 < floatValue2) {
@@ -108,6 +109,7 @@ uint32_t HumanPlayer_UpdateFall(int32_t param)
   position = DynCubeObj_GetPosition(param);
   localVar_28 = param;
   localVar_24 = param;
-  HumanAI_Broadcast(&localVar_3c);
-  return 0;
+  HumanAI_Broadcast((AIMessage *)(uintptr_t)(&localVar_3c));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_WakeIfVisible
  * Module    : human
- * Signature : uint32_t Human_WakeIfVisible(int32_t human)
+ * Signature : void Human_WakeIfVisible(Human * h)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_WakeIfVisible(int32_t human)
+void Human_WakeIfVisible(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t boneMeshLOD;
   long double floatValue2;
   long double floatValue3;
@@ -43,13 +44,14 @@ uint32_t Human_WakeIfVisible(int32_t human)
     localVar_c = localVar_18;
     localVar_8 = localVar_14;
     localVar_4 = localVar_10;
-    boneMeshLOD = Mesh3D_Exclude(&localVar_c,*(uint32_t *)(human + 0xa0),localVar_1c);
+    boneMeshLOD = Mesh3D_Exclude((float *)(uintptr_t)(&localVar_c), (float)(*(uint32_t *)(human + 0xa0)), (void *)(uintptr_t)(localVar_1c));
     if (boneMeshLOD == 0) {
-      boneMeshLOD = Mesh3D_GetBoneMeshLOD(human);
+      boneMeshLOD = Mesh3D_GetBoneMeshLOD((BoneMeshObj *)(uintptr_t)(human));
       if ((boneMeshLOD != -1) && (boneMeshLOD < 4)) {
-        Human_Wake(human);
+        Human_Wake((Human *)(uintptr_t)(human));
       }
     }
   }
-  return 0;
+  return;
+
 }

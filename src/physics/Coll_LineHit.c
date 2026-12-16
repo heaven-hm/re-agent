@@ -344,7 +344,7 @@ label_004cd129:
       inStack00000140 = (double)(int32_t)(uintPtr10[3] - *(int32_t *)(uintValue5 + 0xde0));
       inStack00000148 = (double)(int32_t)(uintPtr10[4] - *(int32_t *)(uintValue5 + 0xde4));
       inStack00000150 = (double)(int32_t)(uintPtr10[5] - *(int32_t *)(uintValue5 + 0xde8));
-      intValue9 = Coll_LeafLineHit();
+      intValue9 = Coll_LeafLineHit((const short *)(uintptr_t)((const short *)0), (const Vec3d *)(uintptr_t)((const Vec3d *)0), (const Vec3d *)(uintptr_t)((const Vec3d *)0), (const Vec3d *)(uintptr_t)((const Vec3d *)0), (Vec3d *)(uintptr_t)((Vec3d *)0), (int)((int)0), (int *)(uintptr_t)((int *)0), (int *)(uintptr_t)((int *)0), (unsigned int)((unsigned int)0), (Vec3f *)(uintptr_t)((Vec3f *)0));
       if (intValue9 != 0) {
         *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 0x38)) = param50;
         *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 0x3c)) = param51;
@@ -370,7 +370,7 @@ label_004cd129:
           uintValue7 = *(uint32_t *)(param16 + 0xd3c + param30 * 4);
         }
         *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 0x50)) = uintValue7;
-        floatValue20 = (long double)Vec3d_Distance();
+        floatValue20 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)((const Vec3d *)0), (const Vec3d *)(uintptr_t)((const Vec3d *)0));
         *(double *)igi_ptr((uintptr_t)((intptr_t)param1 + 0x60)) = (double)floatValue20;
         Coll_RestoreMods();
         return 1;

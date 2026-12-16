@@ -3,7 +3,7 @@
  *
  * Name      : Display_EndFrame
  * Module    : display
- * Signature : uint32_t Display_EndFrame(void)
+ * Signature : void Display_EndFrame(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "display.h"
 
-uint32_t Display_EndFrame(void)
+void Display_EndFrame(void)
 {
   Scene_DrawAll();
-  Display_RunCallbacks(globalData_00bcadfc);
-  return 0;
+  Display_RunCallbacks((DisplayCallback *)(uintptr_t)(globalData_00bcadfc));
+  return;
+
 }

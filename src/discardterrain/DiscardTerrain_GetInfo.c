@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_GetInfo
  * Module    : discardterrain
- * Signature : uint32_t DiscardTerrain_GetInfo(int32_t deltaTime, uint32_t * info)
+ * Signature : void DiscardTerrain_GetInfo(DiscardTerrain * dt, ObjInfo * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "discardterrain.h"
 
-uint32_t DiscardTerrain_GetInfo(int32_t deltaTime, uint32_t * info)
+void DiscardTerrain_GetInfo(DiscardTerrain * dt, ObjInfo * arg2)
 {
+  int32_t deltaTime = (int32_t)igi_guest_addr((const void *)(dt));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t uintValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -45,5 +47,6 @@ uint32_t DiscardTerrain_GetInfo(int32_t deltaTime, uint32_t * info)
   uintValue1 = *(uint32_t *)(deltaTime + 0x150);
   info[0x14] = 0;
   info[0x13] = (float)(0x40000000 >> ((uint8_t)uintValue1 & 0x1f));
-  return 0;
+  return;
+
 }

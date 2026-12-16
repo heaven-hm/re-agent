@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Create
  * Module    : world
- * Signature : uint32_t ElevatorFloorIndicator_Create(int32_t filePtr)
+ * Signature : void ElevatorFloorIndicator_Create(ElevatorFloorIndicator * f)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t ElevatorFloorIndicator_Create(int32_t filePtr)
+void ElevatorFloorIndicator_Create(ElevatorFloorIndicator * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   float floatValue1;
   long double radius;
   uint32_t stackUint_18;
@@ -66,7 +67,8 @@ uint32_t ElevatorFloorIndicator_Create(int32_t filePtr)
   *(uint8_t *)(filePtr + 0x180) = 0;
   *(uint8_t *)(filePtr + 400) = 0;
   *(uint8_t *)(filePtr + 0x1a0) = 0;
-  VarString_Init(filePtr + 0x1a4);
-  VarString_Init(filePtr + 500);
-  return 0;
+  VarString_Init((VarString *)(uintptr_t)(filePtr + 0x1a4));
+  VarString_Init((VarString *)(uintptr_t)(filePtr + 500));
+  return;
+
 }

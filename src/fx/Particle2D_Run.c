@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Run
  * Module    : fx
- * Signature : uint32_t Particle2D_Run(int32_t task)
+ * Signature : void Particle2D_Run(Particle2DTask * t)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_Run(int32_t task)
+void Particle2D_Run(Particle2DTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   uint32_t * uintPtr2;
   int32_t entryOffset;
@@ -49,7 +50,7 @@ uint32_t Particle2D_Run(int32_t task)
   intValue7 = 0;
   if (*(int32_t *)(task + 0xf0) == 0) {
     if (*(char *)(task + 0xfd) != '\0') {
-      Task_Delete(task);
+      Task_Delete((Task *)(uintptr_t)(task));
     }
   }
   else {
@@ -90,7 +91,7 @@ uint32_t Particle2D_Run(int32_t task)
         floatValue1 = *(float *)(doublePtr9 + 6) - *(float *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 0x34));
         *(float *)(doublePtr9 + 6) = floatValue1;
         if ((0.0 < floatValue1) && (0.0 < *(float *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 0x3c)))) goto label_004fd792;
-        Particle2D_Remove(task,intValue7);
+        Particle2D_Remove((Particle2DTask *)(uintptr_t)(task), (int)(intValue7));
       }
       else {
         *(int16_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 0x26)) = *(int16_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 0x26)) + -1;
@@ -157,8 +158,8 @@ label_004fd792:
           ptrVal5 = ptrVal5 + 1;
           doublePtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr9 + 4));
         }
-        radius = (long double)Particle2D_GetRadius(task);
-        Particle2D_GetCenter(&localVar_78,task);
+        radius = (long double)Particle2D_GetRadius((Particle2DTask *)(uintptr_t)(task));
+        Particle2D_GetCenter((Vec3d *)(uintptr_t)(&localVar_78), (Particle2DTask *)(uintptr_t)(task));
         DynCube_Move(*(uint32_t *)(task + 0xb8),task,&localVar_78,(float)radius)
         ;
       }
@@ -252,16 +253,17 @@ label_004fd792:
             }
             localVar_40[0] = localVar_ac[0xc];
             (**(CodePointer **)(task + 0xec))(localVar_40);
-            Particle2D_Remove(task,*(uint32_t *)(*(int32_t *)(task + 0x7c) + localVar_bc * 4));
+            Particle2D_Remove((Particle2DTask *)(uintptr_t)(task), (int)(*(uint32_t *)(*(int32_t *)(task + 0x7c) + localVar_bc * 4)));
             intValue7 = localVar_b0;
           }
           localVar_bc = localVar_bc + 1;
           localVar_b8 = localVar_b8 + 0x70;
           localVar_b4 = localVar_b4 + 0x18;
         } while (localVar_bc < intValue7);
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

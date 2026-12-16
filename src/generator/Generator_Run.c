@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Run
  * Module    : generator
- * Signature : uint32_t Generator_Run(int32_t group)
+ * Signature : void Generator_Run(Generator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "generator.h"
 
-uint32_t Generator_Run(int32_t group)
+void Generator_Run(Generator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   char charValue1;
   char expr;
   uint32_t type;
@@ -28,9 +29,9 @@ uint32_t Generator_Run(int32_t group)
   type = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(group);
   if (*(char *)(group + 400) == '\0') {
-    expr = VarString_HasExpr(group + 0x240);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(group + 0x240));
     if (expr != '\0') {
-      floatValue5 = (long double)VarString_EvalReal(group + 0x240,group);
+      floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(group + 0x240), (Task *)(uintptr_t)(group));
       igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackUint_8))){(const void *)&(stackUint_8)}), 0, (uint8_t)(int64_t)ROUND(floatValue5));
       *(uint8_t *)(group + 0x23c) = (uint8_t)stackUint_8;
     }
@@ -59,7 +60,7 @@ uint32_t Generator_Run(int32_t group)
     if (charValue1 != '\0') {
       intValue4 = Sound_Play(group,group + 0x2a0);
       if (intValue4 != 0) {
-        Sound_SetPos(intValue4,group + 0x20);
+        Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(group + 0x20));
       }
     }
   }
@@ -67,9 +68,10 @@ uint32_t Generator_Run(int32_t group)
     intValue4 = Sound_Play(group,group + 0x290);
     *(int32_t *)(group + 0x238) = intValue4;
     if (intValue4 != 0) {
-      Sound_SetPos(intValue4,group + 0x20);
-      return 0;
+      Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(group + 0x20));
+      return;
     }
   }
-  return 0;
+  return;
+
 }

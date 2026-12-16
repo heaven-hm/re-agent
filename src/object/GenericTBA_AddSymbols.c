@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_AddSymbols
  * Module    : object
- * Signature : uint32_t GenericTBA_AddSymbols(int32_t task)
+ * Signature : void GenericTBA_AddSymbols(GenericTBA * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t GenericTBA_AddSymbols(int32_t task)
+void GenericTBA_AddSymbols(GenericTBA * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint16_t type;
   int32_t activateEvent;
   uint8_t stackBytes_c0 [64];
@@ -27,17 +28,18 @@ uint32_t GenericTBA_AddSymbols(int32_t task)
     type = ExplodeObject_GetType();
     activateEvent = Level_GetActivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + activateEvent * 0x180])(task);
-    Task_GetName(stackBytes_c0,task);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(task));
     Game_DataSymbolLoad(stackBytes_80,string_s_isInUse_0053c4f4,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,task + 0x239);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(task + 0x239));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLastInUse_0053c4e4,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,task + 0x23a);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(task + 0x23a));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,task + 0x240);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(task + 0x240));
     Game_DataSymbolLoad(stackBytes_80,string_s_isFinished_0053c804,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,task + 0x241);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(task + 0x241));
     Game_DataSymbolLoad(stackBytes_80,string_s_isFinishedThisTick_0053c7ec,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,task + 0x242);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(task + 0x242));
   }
-  return 0;
+  return;
+
 }

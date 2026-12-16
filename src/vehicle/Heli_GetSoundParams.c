@@ -3,7 +3,7 @@
  *
  * Name      : Heli_GetSoundParams
  * Module    : vehicle
- * Signature : uint32_t Heli_GetSoundParams(int32_t handle, int32_t * out)
+ * Signature : void Heli_GetSoundParams(Heli * h, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_GetSoundParams(int32_t handle, int32_t * out)
+void Heli_GetSoundParams(Heli * h, void ** arg2)
 {
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   out[1] = 0;
   *out = handle + 0x20;
   out[2] = *((int32_t *)igi_ptr((uintptr_t)((handle + 0x748))));
-  return 0;
+  return;
+
 }

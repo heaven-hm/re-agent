@@ -3,7 +3,7 @@
  *
  * Name      : Human_LinesHitBounds
  * Module    : human
- * Signature : uint32_t Human_LinesHitBounds(int32_t human, double * text, double * entry, int32_t count)
+ * Signature : int Human_LinesHitBounds(Human * h, const double * s, const double * e, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "human.h"
 
-uint32_t Human_LinesHitBounds(int32_t human, double * text, double * entry, int32_t count)
+int Human_LinesHitBounds(Human * h, const double * s, const double * e, int arg4)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  double * text = (double *)igi_ptr((uintptr_t)(s));
+  double * entry = (double *)igi_ptr((uintptr_t)(e));
+  int32_t count = (int32_t)(arg4);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -81,12 +85,13 @@ uint32_t Human_LinesHitBounds(int32_t human, double * text, double * entry, int3
              floatValue7 * floatValue7) && (floatValue8 <= floatValue7)) && (floatValue10 <= floatValue7)) &&
          (((floatValue11 <= floatValue7 && (floatValue1 = -floatValue7, floatValue1 <= floatValue12)) &&
           ((floatValue1 <= floatValue13 && (floatValue1 <= floatValue14)))))) {
-        return 1;
+        return (int)(1);
       }
       text = text + 3;
       entry = entry + 3;
       intValue15 = intValue15 + 1;
     } while (intValue15 < count);
   }
-  return 0;
+  return (int)(0);
+
 }

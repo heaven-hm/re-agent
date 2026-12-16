@@ -3,7 +3,7 @@
  *
  * Name      : Script_SetBreakEnabled
  * Module    : script
- * Signature : uint32_t Script_SetBreakEnabled(uint32_t enabled)
+ * Signature : void Script_SetBreakEnabled(int on)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t Script_SetBreakEnabled(uint32_t enabled)
+void Script_SetBreakEnabled(int on)
 {
+  uint32_t enabled = (uint32_t)(on);
   globalData_00a965a0 = enabled;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Computer_Get
  * Module    : menu
- * Signature : uint32_t Computer_Get(void)
+ * Signature : Computer * Computer_Get(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t Computer_Get(void)
+Computer * Computer_Get(void)
 {
-  return globalData_005be2cc;
+  return (Computer *)igi_guest_ptr((uint32_t)(globalData_005be2cc));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_Draw
  * Module    : menu
- * Signature : uint32_t ComputerObjectives_Draw(int32_t object)
+ * Signature : void ComputerObjectives_Draw(ComputerObjectives * o)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjectives_Draw(int32_t object)
+void ComputerObjectives_Draw(ComputerObjectives * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   char charValue1;
   int32_t * ptrVal2;
   int32_t mode;
@@ -39,7 +40,7 @@ uint32_t ComputerObjectives_Draw(int32_t object)
 
   mode = Display_GetMode();
   mode = *(int32_t *)(mode + 4);
-  mode2 = Display_GetMode(mode);
+  mode2 = Display_GetMode();
   mode2 = *(int32_t *)(mode2 + 8);
   Draw_RectZ(0,0,(float)mode,(float)mode2,0,0,0,0x40040000,0xffffffff,0x44079eb8);
   ComputerRes_Get();
@@ -57,7 +58,7 @@ uint32_t ComputerObjectives_Draw(int32_t object)
   stackInt_144 = 0;
   stackInt_14c = (int32_t)(int64_t)ROUND((double)mode2 * 0.1);
   do {
-    get = (char *)ComputerObjective_Get(stackInt_144);
+    get = (char *)ComputerObjective_Get((int)(stackInt_144));
     if (get != (char *)0x0) {
       mode2 = -1;
       charPtr11 = get;
@@ -71,7 +72,7 @@ uint32_t ComputerObjectives_Draw(int32_t object)
         mapEnabled = Computer_IsMapEnabled();
         mode2 = mode;
         if (mapEnabled != 0) {
-          ComputerButtonItem_SetPos(*stackUintPtr_150,(float)(mode + -0x22),(float)(stackInt_14c + 2));
+          ComputerButtonItem_SetPos((ComputerButtonItem *)(uintptr_t)(*stackUintPtr_150), (float)((float)(mode + -0x22)), (float)((float)(stackInt_14c + 2)));
           mode2 = mode;
         }
         font = Resource_Load(string_OBJECTIVE_0053f744,0,stackInt_144 + 1);
@@ -121,9 +122,9 @@ uint32_t ComputerObjectives_Draw(int32_t object)
           charPtr11 = charPtr11 + 1;
           charPtr14 = charPtr14 + 1;
         }
-        font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,2);
+        font = MenuManager_FindFont((MenuManager *)(uintptr_t)((MenuManager *)(*(uint32_t *)(globalData_00bc2360 + 0x120))), (const char *)(uintptr_t)((const char *)(string_font3_fnt_0053b55c)));
         mode = mode2;
-        font = Computer_DrawWrapped(mode2,stackInt_14c,0x44029eb8,400,0x78,acStack_100,font);
+        font = Computer_DrawWrapped((int)((int)(mode2)), (int)((int)(stackInt_14c)), (float)((float)(0x44029eb8)), (int)((int)(400)), (int)((int)(0x78)), (const char *)(uintptr_t)((const char *)(acStack_100)), (Sprite *)(uintptr_t)((Sprite *)(font)), (int)((int)0));
         mapEnabled = Resource_Find(get);
         if (mapEnabled == 0) {
           Game_DataSymbolLoad(acStack_100,string_RM_s_00539ac8,get);
@@ -132,8 +133,8 @@ uint32_t ComputerObjectives_Draw(int32_t object)
         else {
           get = (char *)Resource_Load(get,0);
         }
-        font2 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,1);
-        stackInt_14c = Computer_DrawWrapped(mode2,font,0x44029eb8,400,0x78,get,font2);
+        font2 = MenuManager_FindFont((MenuManager *)(uintptr_t)((MenuManager *)(*(uint32_t *)(globalData_00bc2360 + 0x120))), (const char *)(uintptr_t)((const char *)(string_font4_fnt_0053b550)));
+        stackInt_14c = Computer_DrawWrapped((int)((int)(mode2)), (int)((int)(font)), (float)((float)(0x44029eb8)), (int)((int)(400)), (int)((int)(0x78)), (const char *)(uintptr_t)((const char *)(get)), (Sprite *)(uintptr_t)((Sprite *)(font2)), (int)((int)0));
         stackInt_14c = stackInt_14c + 8;
       }
     }
@@ -161,7 +162,8 @@ uint32_t ComputerObjectives_Draw(int32_t object)
           uintPtr12 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (uintPtr12 != (uint32_t *)0x0);
       }
-      return 0;
+      return;
     }
   } while( true );
+
 }

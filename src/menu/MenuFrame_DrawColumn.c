@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_DrawColumn
  * Module    : menu
- * Signature : uint32_t MenuFrame_DrawColumn(int32_t modelFile, int32_t coordX, int32_t coordY, int32_t handle, int32_t index, int32_t right)
+ * Signature : void MenuFrame_DrawColumn(MenuFrame * mf, int x, int y, int h, int arg5, int arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,33 @@
  */
 #include "menu.h"
 
-uint32_t MenuFrame_DrawColumn(int32_t modelFile, int32_t coordX, int32_t coordY, int32_t handle, int32_t index, int32_t right)
+void MenuFrame_DrawColumn(MenuFrame * mf, int x, int y, int h, int arg5, int arg6)
 {
+  int32_t modelFile = (int32_t)igi_guest_addr((const void *)(mf));
+  int32_t coordX = (int32_t)(x);
+  int32_t coordY = (int32_t)(y);
+  int32_t handle = (int32_t)(h);
+  int32_t index = (int32_t)(arg5);
+  int32_t right = (int32_t)(arg6);
   int32_t intValue1;
   int32_t intValue2;
 
   intValue1 = *(int32_t *)(modelFile + 0x94 + index * 4);
   if (intValue1 != 0) {
-    intValue1 = Sprite_Height(intValue1);
+    intValue1 = Sprite_Height((Sprite *)(uintptr_t)(intValue1));
     handle = handle / intValue1;
     if (right != 0) {
-      intValue2 = Sprite_Width(*(uint32_t *)(modelFile + 0x94 + index * 4));
+      intValue2 = Sprite_Width((Sprite *)(uintptr_t)(*(uint32_t *)(modelFile + 0x94 + index * 4)));
       coordX = coordX - intValue2;
     }
     if (0 < handle) {
       do {
-        Draw_Sprite(*(uint32_t *)(modelFile + 0x94 + index * 4),(float)coordX,(float)coordY,
-                    0x43000000,0x43000000,0x43000000,0,0,0xffffffff);
+        Draw_Sprite((const Sprite *)(uintptr_t)(*(uint32_t *)(modelFile + 0x94 + index * 4)), (float)((float)coordX), (float)((float)coordY), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (int)(0), (int)(0), (int)(0xffffffff));
         coordY = coordY + intValue1;
         handle = handle + -1;
       } while (handle != 0);
     }
   }
-  return 0;
+  return;
+
 }

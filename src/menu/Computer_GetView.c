@@ -3,7 +3,7 @@
  *
  * Name      : Computer_GetView
  * Module    : menu
- * Signature : uint32_t Computer_GetView(void)
+ * Signature : Task * Computer_GetView(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t Computer_GetView(void)
+Task * Computer_GetView(void)
 {
   if (globalData_005be2cc == 0) {
-    return 0;
+    return (Task *)igi_guest_ptr((uint32_t)(0));
   }
-  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_005be2cc + 0x130))));
+  return (Task *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_005be2cc + 0x130))))));
+
 }

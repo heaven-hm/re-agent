@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Get
  * Module    : render
- * Signature : uint8_t Grid_Get(int32_t group, int32_t coordX, int32_t coordY)
+ * Signature : char Grid_Get(Grid * g, int x, int y)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,11 @@
  */
 #include "render.h"
 
-uint8_t Grid_Get(int32_t group, int32_t coordX, int32_t coordY)
+char Grid_Get(Grid * g, int x, int y)
 {
-  return *((uint8_t *)igi_ptr((uintptr_t)((*((int16_t *)igi_ptr((uintptr_t)((group + 4)))) * coordY + group + 0x10 + coordX))));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  int32_t coordX = (int32_t)(x);
+  int32_t coordY = (int32_t)(y);
+  return (char)(*((uint8_t *)igi_ptr((uintptr_t)((*((int16_t *)igi_ptr((uintptr_t)((group + 4)))) * coordY + group + 0x10 + coordX)))));
+
 }

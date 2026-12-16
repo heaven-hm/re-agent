@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_Create
  * Module    : flatsky
- * Signature : uint32_t FlatSky_Create(int32_t text)
+ * Signature : void FlatSky_Create(FlatSky * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "flatsky.h"
 
-uint32_t FlatSky_Create(int32_t text)
+void FlatSky_Create(FlatSky * s)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint32_t uintValue1;
 
   uintValue1 = globalData_00a44344;
@@ -27,7 +28,7 @@ uint32_t FlatSky_Create(int32_t text)
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x78)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x7c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x80)))) = 0;
-  DynCube_ListAdd(uintValue1,text,0xffffffff);
+  DynCube_ListAdd((Terrain *)(uintptr_t)(uintValue1), (DynCubeObj *)(uintptr_t)(text), (int)(0xffffffff));
   uintValue1 = SkyDome_New();
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x84)))) = uintValue1;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x88)))) = 0x41700000;
@@ -47,5 +48,6 @@ uint32_t FlatSky_Create(int32_t text)
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb0)))) = 0x3e428f5c;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb4)))) = 0x3e99999a;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb8)))) = 0x3edc28f6;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Shutdown
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Shutdown(void)
+ * Signature : void SoundDefTriggerOnce_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Shutdown(void)
+void SoundDefTriggerOnce_Shutdown(void)
 {
-  TaskType_Free(globalData_0054da60);
+  TaskType_Free((uint16_t)(globalData_0054da60));
   globalData_0054da60 = 0x181;
   globalData_0054da62 = 0x181;
-  return 0;
+  return;
+
 }

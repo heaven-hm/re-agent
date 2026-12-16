@@ -18,9 +18,9 @@
 uint32_t Script_GetArgString(int32_t args, int32_t index, uint32_t buffer, uint32_t size)
 {
   if (*(int32_t *)(args + 4) == 0) {
-    Expr_EvalString(*(uint32_t *)(*(int32_t *)(args + 8) + index * 4),buffer,size);
+    Expr_EvalString((Expr *)(uintptr_t)(*(uint32_t *)(*(int32_t *)(args + 8) + index * 4)), (char *)(uintptr_t)(buffer), (int)(size));
     return 0;
   }
-  Qvm_GetStringArg(args,index,buffer,size);
+  Qvm_GetStringArg((QvmArgs *)(uintptr_t)(args), (int)(index), (char *)(uintptr_t)(buffer), (int)(size));
   return 0;
 }

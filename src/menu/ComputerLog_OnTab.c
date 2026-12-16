@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_OnTab
  * Module    : menu
- * Signature : uint32_t ComputerLog_OnTab(uint32_t item, int32_t * itemId)
+ * Signature : void ComputerLog_OnTab(ComputerItem * arg1, int * id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,22 @@
  */
 #include "menu.h"
 
-uint32_t ComputerLog_OnTab(uint32_t item, int32_t * itemId)
+void ComputerLog_OnTab(ComputerItem * arg1, int * id)
 {
+  uint32_t item = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(id));
   uint32_t pressed;
 
   pressed = ComputerMenu_GetPressed();
   if ((pressed & 0x10) != 0) {
     if (*itemId == 1) {
-      ComputerMenu_SetScreen(1);
+      ComputerMenu_SetScreen((int)(1));
     }
     else if (*itemId == 2) {
-      ComputerMenu_SetScreen(2);
-      return 0;
+      ComputerMenu_SetScreen((int)(2));
+      return;
     }
   }
-  return 0;
+  return;
+
 }

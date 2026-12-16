@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SoundInfoHandler
  * Module    : human
- * Signature : uint32_t HumanView_SoundInfoHandler(int32_t vector, int32_t * arg)
+ * Signature : void HumanView_SoundInfoHandler(HumanView * v, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "human.h"
 
-uint32_t HumanView_SoundInfoHandler(int32_t vector, int32_t * arg)
+void HumanView_SoundInfoHandler(HumanView * v, void * arg2)
 {
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   *arg = vector + 0xe0;
   arg[1] = vector + 0xf8;
   arg[2] = 0;
-  return 0;
+  return;
+
 }

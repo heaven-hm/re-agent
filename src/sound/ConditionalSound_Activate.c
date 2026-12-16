@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Activate
  * Module    : sound
- * Signature : uint32_t ConditionalSound_Activate(int32_t section)
+ * Signature : void ConditionalSound_Activate(ConditionalSound * cs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_Activate(int32_t section)
+void ConditionalSound_Activate(ConditionalSound * cs)
 {
+  int32_t section = (int32_t)igi_guest_addr((const void *)(cs));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(section + 0xb4) == '\0') {
     *(uint8_t *)(section + 0xb4) = 1;
-    Task_GetName(stackBytes_c0,section);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(section));
     Game_DataSymbolLoad(stackBytes_80,string_s_isRun_0053ba44,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,section + 0xb0);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(section + 0xb0));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLastRun_0053ba34,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,section + 0xb1);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(section + 0xb1));
     Game_DataSymbolLoad(stackBytes_80,string_s_isPlaying_0053ba24,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,section + 0xb2);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(section + 0xb2));
     Game_DataSymbolLoad(stackBytes_80,string_s_nPlayTick_0053ba14,stackBytes_c0);
-    Script_RegisterInt2(stackBytes_80,section + 0xac);
+    Script_RegisterInt2((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(section + 0xac));
   }
-  return 0;
+  return;
+
 }

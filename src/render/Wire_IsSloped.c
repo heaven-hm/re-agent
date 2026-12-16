@@ -3,7 +3,7 @@
  *
  * Name      : Wire_IsSloped
  * Module    : render
- * Signature : int32_t Wire_IsSloped(double weight)
+ * Signature : char Wire_IsSloped(Wire * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,25 @@
  */
 #include "render.h"
 
-int32_t Wire_IsSloped(double weight)
+char Wire_IsSloped(Wire * w)
 {
+  double weight = (double)igi_guest_addr((const void *)(w));
   uint16_t extraOutVar;
   uint3 uintValue1;
   uint8_t localVar_30 [4];
   uint8_t localVar_2c [4];
   uint8_t localVar_28 [40];
 
-  Wire_GetMatrix(localVar_28,weight);
-  Matrix_GetEuler(localVar_28,&weight,localVar_2c,localVar_30);
+  Wire_GetMatrix((Matrix *)(uintptr_t)(localVar_28), (Wire *)(uintptr_t)(weight));
+  Matrix_GetEuler((const Matrix *)(uintptr_t)(localVar_28), (float *)(uintptr_t)(&weight), (float *)(uintptr_t)(localVar_2c), (float *)(uintptr_t)(localVar_30));
   if (weight < 0.0) {
     weight = -weight;
   }
   uintValue1 = (uint3)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(weight < 0.034906585) << 8 | (uint16_t)igi_nan_cmp(weight) << 10 |
                            (uint16_t)(weight == 0.034906585) << 0xe) & 0xFFFFULL))) >> 8);
   if (weight < 0.034906585 || (weight == 0.034906585) != 0) {
-    return (uint32_t)uintValue1 << 8;
+    return (char)((uint32_t)uintValue1 << 8);
   }
-  return ((uint32_t)(((uint64_t)(uintValue1) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  return (char)(((uint32_t)(((uint64_t)(uintValue1) << 8) | ((uint64_t)(1) & 0xFFULL))));
+
 }

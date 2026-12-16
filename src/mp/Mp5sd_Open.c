@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Open
  * Module    : mp
- * Signature : uint32_t Mp5sd_Open(void)
+ * Signature : void Mp5sd_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "mp.h"
 
-uint32_t Mp5sd_Open(void)
+void Mp5sd_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -29,7 +29,7 @@ uint32_t Mp5sd_Open(void)
   _globalData_005be374 = ((uint32_t)(((uint64_t)(globalData_005be374_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
   TaskType_SetHandler(type,0,Mp5sd_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),2,Gun_Delete);
-  type = Human_GetEvent0(Mp5sd_Use);
+  type = Human_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),type);
   type = WeaponType_GetInitEvent2(Gun_ReadZoomArg);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),type);
@@ -39,6 +39,7 @@ uint32_t Mp5sd_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),type);
   type = Weapon_GetDeselectEvent(Mp5sd_Unzoom);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_GUNMP5SD_005404ec,_globalData_005be374 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNMP5SD_005404ec), (int)(_globalData_005be374 & 0xffff));
+  return;
+
 }

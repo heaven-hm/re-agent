@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Open
  * Module    : editrigidobj
- * Signature : uint32_t EditRigidObj_Open(void)
+ * Signature : void EditRigidObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editrigidobj.h"
 
-uint32_t EditRigidObj_Open(void)
+void EditRigidObj_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -48,7 +48,7 @@ uint32_t EditRigidObj_Open(void)
   TaskType_SetHandler(_globalData_0054e1ac & 0xffff,type);
   type = World_GetEvent0(EditRigidObj_Activate);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054e1ac) & 0xFFFFULL))),type);
-  globalData_00a76c14 = ParamTable_New(5);
+  globalData_00a76c14 = ParamTable_New((int)(5));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a76c14,localVar_1a0,localVar_b0,type);
   type = Param_Real32x9(7,0);
@@ -61,6 +61,7 @@ uint32_t EditRigidObj_Open(void)
   type = Param_Range02();
   type = Param_RGB(7,type);
   ParamTable_Add(globalData_00a76c14,localVar_1a0,localVar_54,type);
-  Script_RegisterConstant(string_TASKTYPE_EDITRIGIDOBJ_0054e1b0,_globalData_0054e1ac & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_EDITRIGIDOBJ_0054e1b0), (int)(_globalData_0054e1ac & 0xffff));
+  return;
+
 }

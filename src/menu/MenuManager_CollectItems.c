@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_CollectItems
  * Module    : menu
- * Signature : uint32_t MenuManager_CollectItems(int32_t minimap, uint32_t root)
+ * Signature : void MenuManager_CollectItems(MenuManager * mm, MenuWindow * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_CollectItems(int32_t minimap, uint32_t root)
+void MenuManager_CollectItems(MenuManager * mm, MenuWindow * arg2)
 {
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
+  uint32_t root = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0xc0)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x3c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0xbc)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x26c2)))) = 1;
   if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))) != 0) {
-    MenuManager_AddItems(minimap,root);
+    MenuManager_AddItems((MenuManager *)(uintptr_t)(minimap), (Task *)(uintptr_t)(root));
   }
-  MenuManager_SetFocus(minimap,0);
-  return 0;
+  MenuManager_SetFocus((MenuManager *)(uintptr_t)(minimap), (int)(0));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Run
  * Module    : vehicle
- * Signature : uint32_t Wheel_Run(double weight)
+ * Signature : void Wheel_Run(Wheel * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Wheel_Run(double weight)
+void Wheel_Run(Wheel * w)
 {
+  double weight = (double)igi_guest_addr((const void *)(w));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
@@ -39,12 +40,11 @@ uint32_t Wheel_Run(double weight)
   intValue2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)weight + 0x130));
   type2 = Vehicle_GetType();
   charValue7 = TaskType_IsA
-                    (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0x130)) + 0x1c))) & 0xFFFFULL))),
-                     type2);
+                    ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0x130)) + 0x1c))) & 0xFFFFULL)))), (uint16_t)(type2));
   if (charValue7 != '\0') {
     if (*(char *)(uintptr_t)(int64_t)(((int32_t)weight + 0x150)) != '\0') {
-      Task_Delete(weight);
-      return 0;
+      Task_Delete((Task *)(uintptr_t)(weight));
+      return;
     }
     intValue3 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)weight + 0x130));
     type = Car_GetType();
@@ -65,14 +65,14 @@ uint32_t Wheel_Run(double weight)
         }
       }
       else {
-        Body_GetPointVelocity(&stackFloat_c,intValue3 + 0xf0,intValue3 + intValue11 * 0x38 + 0x1c8);
+        Body_GetPointVelocity((float *)(uintptr_t)(&stackFloat_c), (Body *)(uintptr_t)(intValue3 + 0xf0), (const float *)(uintptr_t)(intValue3 + intValue11 * 0x38 + 0x1c8));
         weight = SQRT(stackFloat_4 * stackFloat_4 + stackFloat_8 * stackFloat_8 + stackFloat_c * stackFloat_c);
         if (weight < 40.96) {
           weight = 0.0;
         }
       }
       if (*(char *)(entryOffset + 0x261) != '\0') {
-        trackFactor = (long double)Car_GetTrackFactor(intValue3,intValue11);
+        trackFactor = (long double)Car_GetTrackFactor((Car *)(uintptr_t)(intValue3), (int)(intValue11));
         weight = (float)(trackFactor * (long double)weight);
       }
       entryOffset = entryOffset + *(int32_t *)(intValue6 + 0x148) * 0x14;
@@ -86,9 +86,7 @@ uint32_t Wheel_Run(double weight)
       if ((*(float *)(intValue6 + 0x13c) != 0.0) && (-1 < *(int32_t *)(entryOffset + 0x124))) {
         intValue4 = *(int32_t *)(*(int32_t *)(intValue6 + 0x14c) + 0x2d4);
         Car_LiftJoint
-                  (intValue3,*(int32_t *)(entryOffset + 0x124),
-                   *(float *)(intValue6 + 0x13c) * *(float *)(intValue4 + 0x2ec),
-                   *(uint32_t *)(intValue4 + 0x2ec));
+                  ((Car *)(uintptr_t)(intValue3), (int)(*(int32_t *)(entryOffset + 0x124)), (float)(*(float *)(intValue6 + 0x13c) * *(float *)(intValue4 + 0x2ec)), (float)(*(uint32_t *)(intValue4 + 0x2ec)));
       }
     }
     else {
@@ -122,5 +120,6 @@ uint32_t Wheel_Run(double weight)
       } while (uintPtr12 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

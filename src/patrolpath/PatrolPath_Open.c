@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_Open
  * Module    : patrolpath
- * Signature : uint32_t PatrolPath_Open(void)
+ * Signature : void PatrolPath_Open(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "patrolpath.h"
 
-uint32_t PatrolPath_Open(void)
+void PatrolPath_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -40,9 +40,10 @@ uint32_t PatrolPath_Open(void)
   intValue3 = 0;
   uintPtrPtr2 = &globalPointer_string_PATROLPATHCOMMAND_NONE_0053e2a0;
   do {
-    Script_RegisterConstant(*uintPtrPtr2,intValue3 + -1);
+    Script_RegisterConstant((const char *)(uintptr_t)(*uintPtrPtr2), (int)(intValue3 + -1));
     uintPtrPtr2 = uintPtrPtr2 + 1;
     intValue3 = intValue3 + 1;
   } while ((int32_t)uintPtrPtr2 < 0x53e2c8);
-  return 0;
+  return;
+
 }

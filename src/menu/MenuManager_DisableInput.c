@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_DisableInput
  * Module    : menu
- * Signature : uint32_t MenuManager_DisableInput(int32_t minimap)
+ * Signature : void MenuManager_DisableInput(MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_DisableInput(int32_t minimap)
+void MenuManager_DisableInput(MenuManager * mm)
 {
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
   *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x26c2)))) = 0;
-  return 0;
+  return;
+
 }

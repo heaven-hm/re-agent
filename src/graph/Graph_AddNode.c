@@ -31,16 +31,16 @@ int32_t * Graph_AddNode(int32_t group, int32_t itemId, int32_t * position, int32
     return (int32_t *)0x0;
   }
   if (*(int32_t *)(group + 0x58) <= itemId) {
-    Graph_Grow(group,itemId);
+    Graph_Grow((Graph *)(uintptr_t)(group), (int)(itemId));
   }
-  node = Graph_GetNode(group,itemId);
+  node = Graph_GetNode((Graph *)(uintptr_t)(group), (int)(itemId));
   if (node != 0) {
-    Error_Show(string_GRAPHNODE_ID_ALREADY_USED_0054e3ac);
+    Error_Show((const char *)(uintptr_t)(string_GRAPHNODE_ID_ALREADY_USED_0054e3ac));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  nodeSize = Graph_GetNodeSize(group);
+  nodeSize = Graph_GetNodeSize((Graph *)(uintptr_t)(group));
   node = *(int32_t *)(group + 0x6c);
   *(float *)(nodeSize * itemId + 0x28 + node) = radius + radius;
   ptrVal6 = (int32_t *)(nodeSize * itemId + node);
@@ -77,7 +77,7 @@ int32_t * Graph_AddNode(int32_t group, int32_t itemId, int32_t * position, int32
     ptrVal7 = ptrVal7 + 1;
   }
   ptrVal6[0x4d] = group;
-  node = Script_EvalExpr(ptrVal6 + 0xd);
+  node = Script_EvalExpr((const char *)(uintptr_t)(ptrVal6 + 0xd));
   ptrVal6[0xc] = node;
   ptrVal6[0x4e] = material;
   ptrVal7 = ptrVal6 + 0x4f;

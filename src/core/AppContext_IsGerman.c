@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_IsGerman
  * Module    : core
- * Signature : uint32_t AppContext_IsGerman(void)
+ * Signature : int AppContext_IsGerman(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t AppContext_IsGerman(void)
+int AppContext_IsGerman(void)
 {
-  return globalData_005c8bdc;
+  return (int)(globalData_005c8bdc);
+
 }

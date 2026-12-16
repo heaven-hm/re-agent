@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_Project
  * Module    : menu
- * Signature : uint32_t ComputerObject_Project(float * out, float * input, int32_t quat)
+ * Signature : void ComputerObject_Project(float * arg1, float * in, MapQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_Project(float * out, float * input, int32_t quat)
+void ComputerObject_Project(float * arg1, float * in, MapQuery * q)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  float * input = (float *)igi_ptr((uintptr_t)(in));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
   float floatValue1;
   float floatValue2;
   int32_t mode;
@@ -30,5 +33,6 @@ uint32_t ComputerObject_Project(float * out, float * input, int32_t quat)
   floatValue1 = input[1];
   mode = Display_GetMode();
   out[1] = (float)*(int32_t *)(mode + 8) * 0.5 + (float)(aspect * (long double)floatValue1 * (long double)floatValue2);
-  return 0;
+  return;
+
 }

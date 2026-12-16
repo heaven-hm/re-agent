@@ -164,7 +164,7 @@ uint32_t Coll_GetPointMaterials(int32_t task, int32_t * results, uint32_t * poin
     if (0x10 < intValue3) {
       intValue3 = 0x10;
     }
-    uintValue1 = Coll_Descend(task,&localVar_68,&localVar_68,points,intValue3);
+    uintValue1 = Coll_Descend((Terrain *)(uintptr_t)(task), (CollCursor *)(uintptr_t)(&localVar_68), (CollCursor *)(uintptr_t)(&localVar_68), (const Vec3d *)(uintptr_t)(points), (int)(intValue3));
     intValue3 = 0;
     if (0 < (int32_t)count) {
       do {
@@ -175,7 +175,7 @@ uint32_t Coll_GetPointMaterials(int32_t task, int32_t * results, uint32_t * poin
           }
         }
         else if ((leafMaterial == 0) || (*(float *)(leafMaterial + 0xc) == 0.0)) {
-          leafMaterial = Coll_GetLeafMaterial(&localVar_68,points,uintValue1);
+          leafMaterial = Coll_GetLeafMaterial((CollCursor *)(uintptr_t)(&localVar_68), (const Vec3d *)(uintptr_t)(points), (int)(uintValue1));
           *results = leafMaterial;
         }
         intValue3 = intValue3 + 1;

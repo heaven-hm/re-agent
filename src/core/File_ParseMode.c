@@ -3,7 +3,7 @@
  *
  * Name      : File_ParseMode
  * Module    : core
- * Signature : uint32_t File_ParseMode(uint8_t * mode)
+ * Signature : int File_ParseMode(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t File_ParseMode(uint8_t * mode)
+int File_ParseMode(const char * arg1)
 {
+  uint8_t * mode = (uint8_t *)igi_ptr((uintptr_t)(arg1));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   int32_t intValue3;
@@ -49,12 +50,13 @@ label_004b165f:
       intValue3 = 0;
 label_004b1664:
       if (intValue3 == 0) {
-        return (&globalData_00534a70)[intValue4];
+        return (int)((&globalData_00534a70)[intValue4]);
       }
       bytePtr5 = uintPtrPtr6[1];
       uintPtrPtr6 = uintPtrPtr6 + 1;
       intValue4 = intValue4 + 1;
     } while (bytePtr5 != (uint8_t *)0x0);
   }
-  return 0;
+  return (int)(0);
+
 }

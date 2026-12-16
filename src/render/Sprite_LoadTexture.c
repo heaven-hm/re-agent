@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_LoadTexture
  * Module    : render
- * Signature : uint32_t Sprite_LoadTexture(uint32_t * text, int32_t index, uint32_t pixels, uint32_t valueA, uint32_t weight, uint32_t handle, uint32_t format, uint32_t valueB, uint32_t count)
+ * Signature : void Sprite_LoadTexture(Sprite * s, int i, void * arg3, int a, int w, int h, int arg7, int b, int c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,19 @@
  */
 #include "render.h"
 
-uint32_t Sprite_LoadTexture(uint32_t * text, int32_t index, uint32_t pixels, uint32_t valueA, uint32_t weight, uint32_t handle, uint32_t format, uint32_t valueB, uint32_t count)
+void Sprite_LoadTexture(Sprite * s, int i, void * arg3, int a, int w, int h, int arg7, int b, int c)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
+  int32_t index = (int32_t)(i);
+  uint32_t pixels = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t valueA = (uint32_t)(a);
+  uint32_t weight = (uint32_t)(w);
+  uint32_t handle = (uint32_t)(h);
+  uint32_t format = (uint32_t)(arg7);
+  uint32_t valueB = (uint32_t)(b);
+  uint32_t count = (uint32_t)(c);
   Texture_Create(text[1] + index * 0x24,*text,valueA,weight,handle,format,valueB,
                  count,pixels);
-  return 0;
+  return;
+
 }

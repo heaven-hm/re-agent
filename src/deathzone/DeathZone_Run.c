@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Run
  * Module    : deathzone
- * Signature : uint32_t DeathZone_Run(int32_t coordZ)
+ * Signature : void DeathZone_Run(DeathZone * z)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "deathzone.h"
 
-uint32_t DeathZone_Run(int32_t coordZ)
+void DeathZone_Run(DeathZone * z)
 {
+  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(z));
   uint16_t uintValue1;
   CodePointer * charPtr2;
   char charValue3;
@@ -34,8 +35,7 @@ uint32_t DeathZone_Run(int32_t coordZ)
   if (*(int32_t *)(coordZ + 0x130) != 0) {
     type2 = Vehicle_GetType();
     charValue3 = TaskType_IsA
-                      (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(coordZ + 0x130) + 0x1c)) & 0xFFFFULL))),
-                       type2);
+                      ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(coordZ + 0x130) + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type2));
     if (charValue3 != '\0') {
       intValue10 = *(int32_t *)(coordZ + 0x130);
       type = Train_GetType();
@@ -57,18 +57,18 @@ uint32_t DeathZone_Run(int32_t coordZ)
               uintValue1 = *(uint16_t *)(*(int32_t *)(list + resting) + 0x1c);
               event = DeathZone_GetEvent();
               charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event & 0xff) * 0x180];
-              list = Human_GetList(&stackInt_8);
+              list = Human_GetList();
               (*charPtr2)(*(uint32_t *)(list + resting));
               intValue10 = intValue10 + 1;
               resting = resting + 4;
               ptrVal6 = (int32_t *)Human_GetList();
             } while (intValue10 < *ptrVal6);
-            return 0;
+            return;
           }
         }
       }
       else {
-        resting = PhysicsObj_IsResting(intValue10);
+        resting = PhysicsObj_IsResting((PhysObj *)(uintptr_t)(intValue10));
         if (resting == 0) {
           stackInt_4 = intValue10 + 0x108;
           stackInt_8 = coordZ;
@@ -81,7 +81,7 @@ uint32_t DeathZone_Run(int32_t coordZ)
               uintValue1 = *(uint16_t *)(*(int32_t *)(list + resting) + 0x1c);
               event = DeathZone_GetEvent();
               charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event & 0xff) * 0x180];
-              list = Human_GetList(&stackInt_8);
+              list = Human_GetList();
               (*charPtr2)(*(uint32_t *)(list + resting));
               intValue10 = intValue10 + 1;
               resting = resting + 4;
@@ -92,5 +92,6 @@ uint32_t DeathZone_Run(int32_t coordZ)
       }
     }
   }
-  return 0;
+  return;
+
 }

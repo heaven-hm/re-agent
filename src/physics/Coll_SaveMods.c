@@ -3,7 +3,7 @@
  *
  * Name      : Coll_SaveMods
  * Module    : physics
- * Signature : uint32_t Coll_SaveMods(void)
+ * Signature : void Coll_SaveMods(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "physics.h"
 
-uint32_t Coll_SaveMods(void)
+void Coll_SaveMods(void)
 {
   globalData_00b97d80 = globalData_00b97df4;
   globalData_00b97d84 = globalData_00b97d24;
   globalData_00b97d88 = globalData_00b97df8;
   globalData_00b97d8c = globalData_00ba2058;
   globalData_00b97d90 = globalData_00ba5060;
-  return 0;
+  return;
+
 }

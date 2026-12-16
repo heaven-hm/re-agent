@@ -3,7 +3,7 @@
  *
  * Name      : Modules_Close
  * Module    : misc
- * Signature : uint32_t Modules_Close(void)
+ * Signature : void Modules_Close(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Modules_Close(void)
+void Modules_Close(void)
 {
   Debug_Log();
   MenuLoader_Shutdown();
@@ -172,5 +172,6 @@ uint32_t Modules_Close(void)
   GameMaterial_Close();
   AIDetection_Shutdown();
   AllTaskTypes_Close();
-  return 0;
+  return;
+
 }

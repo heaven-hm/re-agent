@@ -3,7 +3,7 @@
  *
  * Name      : Scene_Init
  * Module    : render
- * Signature : uint32_t Scene_Init(int32_t text, int32_t queues)
+ * Signature : void Scene_Init(Scene * s, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t Scene_Init(int32_t text, int32_t queues)
+void Scene_Init(Scene * s, int arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t queues = (int32_t)(arg2);
   uint32_t alloc;
   uint32_t localVar_18;
   uint32_t localVar_14;
@@ -28,13 +30,14 @@ uint32_t Scene_Init(int32_t text, int32_t queues)
   localVar_14 = 0;
   localVar_10 = 0;
   localVar_c = 0;
-  Scene_SetRect(text,&localVar_18);
+  Scene_SetRect((Scene *)(uintptr_t)(text), (const float *)(uintptr_t)(&localVar_18));
   *(int32_t *)(text + 0x40) = queues;
   alloc = Mem_Alloc(queues * 0xc,4);
   *(uint32_t *)(text + 0x44) = alloc;
   alloc = Mem_Alloc(0xc,4);
   *(uint32_t *)(text + 0x48) = alloc;
-  RenderQueue_Init(*(uint32_t *)(text + 0x44),queues);
-  RenderQueue_Init(*(uint32_t *)(text + 0x48),1);
-  return 0;
+  RenderQueue_Init((RenderNode *)(uintptr_t)(*(uint32_t *)(text + 0x44)), (int)(queues));
+  RenderQueue_Init((RenderNode *)(uintptr_t)(*(uint32_t *)(text + 0x48)), (int)(1));
+  return;
+
 }

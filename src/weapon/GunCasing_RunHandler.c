@@ -3,7 +3,7 @@
  *
  * Name      : GunCasing_RunHandler
  * Module    : weapon
- * Signature : uint32_t GunCasing_RunHandler(int32_t count)
+ * Signature : void GunCasing_RunHandler(GunCasing * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunCasing_RunHandler(int32_t count)
+void GunCasing_RunHandler(GunCasing * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -32,8 +33,8 @@ uint32_t GunCasing_RunHandler(int32_t count)
   int32_t stackInt_4;
 
   if (*(int32_t *)(count + 0xf0) == 0) {
-    Task_Delete(count);
-    return 0;
+    Task_Delete((Task *)(uintptr_t)(count));
+    return;
   }
   floatValue1 = *(float *)(count + 0x11c) * 0.985;
   floatPtr6 = (float *)(count + 0x70);
@@ -84,5 +85,6 @@ uint32_t GunCasing_RunHandler(int32_t count)
     floatPtr5 = floatPtr5 + 1;
     floatPtr6 = floatPtr6 + 1;
   }
-  return 0;
+  return;
+
 }

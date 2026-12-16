@@ -3,7 +3,7 @@
  *
  * Name      : GOPlayer
  * Module    : misc
- * Signature : uint32_t GOPlayer(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * GOPlayer(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t GOPlayer(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * GOPlayer(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint32_t first;
   int32_t intValue2;
   uint8_t ** uintPtrPtr3;
@@ -37,5 +40,6 @@ uint32_t GOPlayer(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr3 = uintPtrPtr3 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

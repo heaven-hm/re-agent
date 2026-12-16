@@ -3,7 +3,7 @@
  *
  * Name      : Texture_ReloadAll
  * Module    : render
- * Signature : uint32_t Texture_ReloadAll(void)
+ * Signature : void Texture_ReloadAll(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t Texture_ReloadAll(void)
+void Texture_ReloadAll(void)
 {
   int32_t reloadId;
 
@@ -24,5 +24,6 @@ uint32_t Texture_ReloadAll(void)
     reloadId = Texture_GetReloadId();
     (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[reloadId]))(0);
   }
-  return 0;
+  return;
+
 }

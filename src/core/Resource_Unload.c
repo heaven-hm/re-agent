@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Unload
  * Module    : core
- * Signature : uint32_t Resource_Unload(int32_t name)
+ * Signature : void Resource_Unload(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "core.h"
 
-uint32_t Resource_Unload(int32_t name)
+void Resource_Unload(const char * arg1)
 {
+  int32_t name = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t intValue1;
   int32_t loaded;
 
   intValue1 = name;
-  loaded = Resource_IsLoaded(name,&name);
+  loaded = Resource_IsLoaded((const char *)(uintptr_t)(name), (Resource **)(uintptr_t)(&name));
   if (loaded == 0) {
-    Error_Show(string_Resource_Unload_Resource_s_0054711c,intValue1);
+    Error_Show((const char *)(uintptr_t)(string_Resource_Unload_Resource_s_0054711c), intValue1);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
   if ((*((int32_t *)igi_ptr((uintptr_t)((name + 0x24)))) != 3) && (*((int32_t *)igi_ptr((uintptr_t)((name + 0x24)))) != 1)) {
-    Resource_Free(name);
+    Resource_Free((Resource *)(uintptr_t)(name));
   }
-  return 0;
+  return;
+
 }

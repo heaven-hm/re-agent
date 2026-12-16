@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerWeaponCycle
  * Module    : script
- * Signature : uint32_t DefineHumanPlayerWeaponCycle(uint32_t * resultOut, uint32_t unused, int32_t * args)
+ * Signature : ScriptValue * DefineHumanPlayerWeaponCycle(ScriptValue * ret, void * arg2, int * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineHumanPlayerWeaponCycle(uint32_t * resultOut, uint32_t unused, int32_t * args)
+ScriptValue * DefineHumanPlayerWeaponCycle(ScriptValue * ret, void * arg2, int * arg3)
 {
+  uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t * args = (int32_t *)igi_ptr((uintptr_t)(arg3));
   uint32_t argInt;
   int32_t intValue2;
   int32_t intValue3;
@@ -28,7 +31,7 @@ uint32_t DefineHumanPlayerWeaponCycle(uint32_t * resultOut, uint32_t unused, int
   if (0 < *args) {
     do {
       intValue3 = intValue2 + 1;
-      argInt = Script_GetArgInt(args,intValue2);
+      argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue2));
       (&globalData_0056df1c)[globalData_0056df18] = argInt;
       globalData_0056df18 = globalData_0056df18 + 1;
       intValue2 = intValue3;
@@ -44,5 +47,6 @@ uint32_t DefineHumanPlayerWeaponCycle(uint32_t * resultOut, uint32_t unused, int
     uintPtrPtr4 = uintPtrPtr4 + 1;
     resultOut = resultOut + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_CollideWalls
  * Module    : human
- * Signature : uint32_t Human_CollideWalls(int32_t human, double * from, double * targetOffset, float * velocity, uint32_t * bits)
+ * Signature : void Human_CollideWalls(Human * h, double * arg2, double * to, float * vel, uint32_t * arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "human.h"
 
-uint32_t Human_CollideWalls(int32_t human, double * from, double * targetOffset, float * velocity, uint32_t * bits)
+void Human_CollideWalls(Human * h, double * arg2, double * to, float * vel, uint32_t * arg5)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  double * from = (double *)igi_ptr((uintptr_t)(arg2));
+  double * targetOffset = (double *)igi_ptr((uintptr_t)(to));
+  float * velocity = (float *)igi_ptr((uintptr_t)(vel));
+  uint32_t * bits = (uint32_t *)igi_ptr((uintptr_t)(arg5));
   double doubleValue1;
   float floatValue2;
   float floatValue3;
@@ -89,7 +94,7 @@ uint32_t Human_CollideWalls(int32_t human, double * from, double * targetOffset,
   float localVar_38;
   int32_t localVar_20;
 
-  bonePos = Human_GetBonePos(&localVar_25c,human,0);
+  bonePos = Human_GetBonePos((Vec3f *)(uintptr_t)(&localVar_25c), (Human *)(uintptr_t)(human), (int)(0));
   localVar_28c = 0;
   floatValue2 = *(float *)(bonePos + 8);
   *bits = *bits & 0xfffffff7;
@@ -100,9 +105,9 @@ uint32_t Human_CollideWalls(int32_t human, double * from, double * targetOffset,
     localVar_240 = targetOffset[2] - from[2];
     zero = Vec3d_IsZero(&localVar_250);
     if (zero != '\0') break;
-    floatValue16 = (long double)Vec3d_Length(&localVar_250);
+    floatValue16 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_250));
     doubleValue1 = (double)(floatValue16 + (long double)10.24);
-    Vec3d_Normalize(&localVar_250);
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_250));
     localVar_1a0[0] = doubleValue1 * localVar_250;
     doublePtr15 = &localVar_250;
     uintPtr14 = localVar_22c;
@@ -284,7 +289,7 @@ label_004621ec:
         localVar_274 = (double)floatPtr13[0xe];
         localVar_26c = (double)floatPtr13[0xf];
         localVar_264 = (double)floatPtr13[0x10];
-        Vec3d_Normalize(&localVar_274);
+        Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_274));
         doublePtr15 = &localVar_250;
         uintPtr14 = localVar_1c0;
         for (bonePos = 6; bonePos != 0; bonePos = bonePos + -1) {
@@ -299,7 +304,7 @@ label_004621ec:
           localVar_1cc = (float)((long double)*targetOffset - (long double)*(double *)(floatPtr13 + 2));
           localVar_1c8 = (float)((long double)targetOffset[1] - (long double)*(double *)(floatPtr13 + 4));
           localVar_1c4 = (float)((long double)targetOffset[2] - (long double)*(double *)(floatPtr13 + 6));
-          Vec3_RayPlane(&localVar_25c,&localVar_1cc,floatPtr13 + 0xe,floatPtr13 + 0xe);
+          Vec3_RayPlane((float *)(uintptr_t)(&localVar_25c), (const float *)(uintptr_t)(&localVar_1cc), (const float *)(uintptr_t)(floatPtr13 + 0xe), (const float *)(uintptr_t)(floatPtr13 + 0xe));
           *targetOffset = (double)(localVar_25c + (float)*(double *)(floatPtr13 + 2));
           targetOffset[1] = (double)(localVar_258 + (float)*(double *)(floatPtr13 + 4));
           targetOffset[2] = (double)(localVar_254 + (float)*(double *)(floatPtr13 + 6));
@@ -324,5 +329,6 @@ label_004621ec:
   velocity[1] = (float)((long double)targetOffset[1] - (long double)from[1]);
   velocity[2] = (float)((long double)targetOffset[2] - (long double)from[2]);
   Human_printf(human,string_Checks_d_0053f4c4,localVar_28c);
-  return 0;
+  return;
+
 }

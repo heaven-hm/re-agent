@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Update
  * Module    : anim
- * Signature : uint32_t BoneObj_Update(float * matrix, int32_t object)
+ * Signature : void BoneObj_Update(const Matrix * m, BoneObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_Update(float * matrix, int32_t object)
+void BoneObj_Update(const Matrix * m, BoneObj * o)
 {
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t intValue1;
   float floatValue2;
   int32_t intValue3;
@@ -73,12 +75,13 @@ uint32_t BoneObj_Update(float * matrix, int32_t object)
   localVar_48[0] = 0;
   localVar_48[1] = 0;
   localVar_48[2] = 0;
-  BoneObj_UpdateBone(localVar_28,localVar_3c,localVar_48,intValue3,0);
+  BoneObj_UpdateBone((const Matrix *)(uintptr_t)(localVar_28), (const Quat *)(uintptr_t)(localVar_3c), (const Vec3f *)(uintptr_t)(localVar_48), (Bone *)(uintptr_t)(intValue3), (BlendNode *)(uintptr_t)(0));
   *(uint32_t *)(intValue3 + 0x60) = 0;
   *(uint32_t *)(intValue3 + 100) = 0;
   *(uint32_t *)(intValue3 + 0x68) = 0;
   *(uint32_t *)(intValue3 + 0x6c) = 0x3f800000;
   *(uint32_t *)(intValue3 + 0x70) = 0;
   BoneObj_SetRoot(0,0);
-  return 0;
+  return;
+
 }

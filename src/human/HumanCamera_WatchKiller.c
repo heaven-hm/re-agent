@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_WatchKiller
  * Module    : human
- * Signature : uint32_t HumanCamera_WatchKiller(int32_t count)
+ * Signature : void HumanCamera_WatchKiller(HumanCamera * c)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_WatchKiller(int32_t count)
+void HumanCamera_WatchKiller(HumanCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   long double floatValue1;
   uint32_t event8;
   int32_t intValue3;
@@ -94,7 +95,7 @@ uint32_t HumanCamera_WatchKiller(int32_t count)
   localVar_b8 = localVar_88 - localVar_e0;
   localVar_b0 = localVar_80 - localVar_d8;
   localVar_98 = localVar_d8 + 4096.0;
-  floatValue8 = (long double)Vec3d_Length(&localVar_c0);
+  floatValue8 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_c0));
   if ((long double)0.0 < floatValue8) {
     floatValue8 = (long double)10240.0 / floatValue8;
     localVar_c0 = (double)(floatValue8 * (long double)localVar_c0);
@@ -128,7 +129,7 @@ uint32_t HumanCamera_WatchKiller(int32_t count)
       }
     }
   }
-  HumanCamera_LookAt(&localVar_138,&localVar_a8,&localVar_90);
+  HumanCamera_LookAt((Matrix *)(uintptr_t)(&localVar_138), (const Vec3d *)(uintptr_t)(&localVar_a8), (const Vec3d *)(uintptr_t)(&localVar_90));
   doublePtr6 = &localVar_a8;
   uintPtr5 = (uint32_t *)(count + 0x20);
   for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
@@ -136,7 +137,7 @@ uint32_t HumanCamera_WatchKiller(int32_t count)
     doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
     uintPtr5 = uintPtr5 + 1;
   }
-  Matrix_SetRotX(&localVar_110,0xbfc90fdb);
+  Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_110), (float)(0xbfc90fdb));
   localVar_e8 = (double)((uint64_t)(((uint64_t)(localVar_10c * localVar_138 + localVar_100 * localVar_134 + localVar_f4 * localVar_130) << 32) | ((uint64_t)(localVar_110 * localVar_138 + localVar_104 * localVar_134 + localVar_f8 * localVar_130) & 0xFFFFFFFFULL)));
   localVar_e0 = (double)((uint64_t)(((uint64_t)(localVar_12c * localVar_110 + localVar_128 * localVar_104 + localVar_124 * localVar_f8) << 32) | ((uint64_t)(localVar_108 * localVar_138 + localVar_fc * localVar_134 + localVar_f0 * localVar_130) & 0xFFFFFFFFULL)));
   localVar_d8 = (double)((uint64_t)(((uint64_t)(localVar_12c * localVar_108 + localVar_128 * localVar_fc + localVar_124 * localVar_f0) << 32) | ((uint64_t)(localVar_12c * localVar_10c + localVar_128 * localVar_100 + localVar_124 * localVar_f4) & 0xFFFFFFFFULL)));
@@ -151,5 +152,6 @@ uint32_t HumanCamera_WatchKiller(int32_t count)
     uintPtr7 = (uint64_t *)((int32_t)uintPtr7 + 4);
     uintPtr5 = uintPtr5 + 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_Changed
  * Module    : anim
- * Signature : uint32_t SplineObj_Changed(int32_t object, char * arg)
+ * Signature : void SplineObj_Changed(SplineObj * o, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t SplineObj_Changed(int32_t object, char * arg)
+void SplineObj_Changed(SplineObj * o, char * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   float floatValue2;
   float floatValue3;
@@ -75,9 +77,9 @@ uint32_t SplineObj_Changed(int32_t object, char * arg)
   }
   localVar_90 = *(float *)(object + 0x44);
   if (localVar_90 != *(float *)(object + 0x48)) {
-    child = Task_FindChild(object,globalData_00a7a620);
+    child = Task_FindChild((Task *)(uintptr_t)(object), (uint16_t)(globalData_00a7a620));
     if (child != 0) {
-      Matrix_SetRotZ(&localVar_64,*(float *)(object + 0x44) - *(float *)(object + 0x48));
+      Matrix_SetRotZ((Matrix *)(uintptr_t)(&localVar_64), (float)(*(float *)(object + 0x44) - *(float *)(object + 0x48)));
       next = child;
       do {
         floatValue20 = (long double)*(double *)(next + 0xf8) - (long double)*(double *)(child + 0xf8);
@@ -162,7 +164,7 @@ uint32_t SplineObj_Changed(int32_t object, char * arg)
           }
           localVar_18 = 0;
         }
-        next = Task_FindNext(next,((uint32_t)(((uint64_t)((int16_t)((uint32_t)intValue12 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+        next = Task_FindNext((Task *)(uintptr_t)(next), (uint16_t)(((uint32_t)(((uint64_t)((int16_t)((uint32_t)intValue12 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
       } while (next != 0);
     }
     localVar_90 = *(float *)(object + 0x44);
@@ -174,7 +176,7 @@ uint32_t SplineObj_Changed(int32_t object, char * arg)
     floatValue2 = *(float *)(object + 0x2c) - *(float *)(object + 0x38);
     floatValue3 = *(float *)(object + 0x30) - *(float *)(object + 0x3c);
     floatValue4 = *(float *)(object + 0x34) - *(float *)(object + 0x40);
-    Matrix_SetRotZ(localVar_8c,localVar_90);
+    Matrix_SetRotZ((Matrix *)(uintptr_t)(localVar_8c), (float)(localVar_90));
     floatValue5 = localVar_8c[2] * floatValue4;
     floatValue7 = localVar_8c[1] * floatValue3;
     floatValue6 = localVar_8c[0] * floatValue2;
@@ -184,8 +186,8 @@ uint32_t SplineObj_Changed(int32_t object, char * arg)
     floatValue4 = localVar_6c * floatValue4;
     floatValue3 = localVar_70 * floatValue3;
     floatValue2 = localVar_74 * floatValue2;
-    for (child = Task_FindChild(object,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))); child != 0;
-        child = Task_FindNext(child,globalData_00a7a620)) {
+    for (child = Task_FindChild((Task *)(uintptr_t)(object), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))))); child != 0;
+        child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(globalData_00a7a620))) {
       *(double *)(child + 0xf8) =
            (double)(floatValue6 + floatValue7 + floatValue5 + (float)*(double *)(child + 0xf8));
       *(double *)(child + 0x100) =
@@ -222,5 +224,6 @@ uint32_t SplineObj_Changed(int32_t object, char * arg)
       uintPtr19 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr19 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

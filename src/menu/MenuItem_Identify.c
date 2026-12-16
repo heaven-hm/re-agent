@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_Identify
  * Module    : menu
- * Signature : uint32_t MenuItem_Identify(uint32_t item, uint32_t * out)
+ * Signature : void MenuItem_Identify(MenuItem * arg1, MenuItem ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_Identify(uint32_t item, uint32_t * out)
+void MenuItem_Identify(MenuItem * arg1, MenuItem ** arg2)
 {
+  uint32_t item = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = item;
-  return 0;
+  return;
+
 }

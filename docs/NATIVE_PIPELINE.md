@@ -144,6 +144,34 @@ Report fields:
 a fault during the native phase records `native_failed`.  A registered hook with
 zero `hook_entered` is reported as unexercised, never as covered.
 
+### Per-invocation tracing (`--trace-native`)
+
+Milestone logging remains the default: `src_should_run()` in generated
+`src_dispatch.c` increments `g_src_native_calls` and logs `src C11 milestone` at
+calls 1, 100, 1000, 10000, 100000, and every 500000 calls.  Its `latest` field is
+only the function passed to that one log call; there is no stored call history.
+
+Per-invocation tracing is off unless enabled at runtime:
+
+- `--trace-native` logs every active hook entry and every generated trampoline.
+- `--trace-native=FILTER` (or `--trace-filter=FILTER`) filters by comma-separated
+  exact function names (case-insensitive) and/or hex guest addresses.  The filter
+  flag also enables tracing.
+- Each line has the standard timestamp prefix and the form
+  `native trace: active #<count> <symbol> @ <address>` or
+  `native trace: trampoline #<count> <symbol> @ <address>`.  The count is
+  per function (or trampoline), not global.
+- Tracing is disabled in the difftest retail oracle phase and for functions
+  declined by `IGI_SRC_NATIVE`/`IGI_NATIVE` because `src_should_run()` returns
+  before logging.
+
+Covered paths: entry into an active recovered C function through its `rt_src_*`
+hook, and calls from active C into a generated non-active trampoline wrapper.
+Not covered: direct C-to-C calls between active recovered C functions (these
+bypass the generated `rt_src_*` entry hooks), recompiled guest functions that
+run through `rt_dispatch`/`f_*`, hand-written runtime native/HLE functions
+(`runtime/src/native_*.c`, `crt_hle.c`, `igi_fixes.c`), and Win32 import thunks.
+
 ## Tests
 
 - `tests/test_abi_analysis.py` - synthetic CFG/ABI cases: register inputs,
@@ -154,6 +182,9 @@ zero `hook_entered` is reported as unexercised, never as covered.
 - `tests/test_native_instrumentation.py` - targeted `AddAmmo_Changed`
   (`0x0046DCB0`) hook registration, dispatch, argument conversion,
   return/fallback counters, disabled gating, `IGI_RUNTIME_REPORT` exit write.
+- `tests/test_native_trace.py` - `--trace-native` default-off milestone,
+  name/address/comma filters, per-function counts and timestamps, trampoline
+  lines, and no active trace line for a declined function.
 - `tests/test_new_active_functions.py` - targeted differential checks for 16 of
   the newly activated functions (clean guest state or simple global-pointer
   fixtures), plus ABI and source-safety checks for all 24 newly activated files.

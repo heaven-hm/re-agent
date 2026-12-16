@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_RegisterOps
  * Module    : qtask
- * Signature : uint32_t QvmDis_RegisterOps(void)
+ * Signature : void QvmDis_RegisterOps(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,31 @@
  */
 #include "qtask.h"
 
-uint32_t QvmDis_RegisterOps(void)
+void QvmDis_RegisterOps(void)
 {
   int32_t intValue1;
 
   intValue1 = 0;
   do {
-    Qvm_SetHandler(intValue1,3,QvmDis_OpPlain);
+    Qvm_SetHandler((int)(intValue1), (int)(3), (void *)(uintptr_t)(QvmDis_OpPlain));
     intValue1 = intValue1 + 1;
   } while (intValue1 < 0x31);
-  Qvm_SetHandler(2,3,QvmDis_OpPush);
-  Qvm_SetHandler(3,3,Qvm_InvokeDataSymbolLoad);
-  Qvm_SetHandler(4,3,QvmDis_OpPushW);
-  Qvm_SetHandler(5,3,QvmDis_OpPushF);
-  Qvm_SetHandler(8,3,QvmDis_OpPushIndexed);
-  Qvm_SetHandler(9,3,QvmDis_OpPushIndexed);
-  Qvm_SetHandler(10,3,QvmDis_OpPushIndexed);
-  Qvm_SetHandler(0xb,3,QvmDis_OpPushIndexed);
-  Qvm_SetHandler(0xc,3,QvmDis_OpPushIndexed);
-  Qvm_SetHandler(0xd,3,QvmDis_OpPushIndexed);
-  Qvm_SetHandler(0xe,3,QvmDis_OpPushIndexed);
-  Qvm_SetHandler(0x14,3,QvmDis_OpBranch);
-  Qvm_SetHandler(0x15,3,QvmDis_OpBranch);
-  Qvm_SetHandler(0x16,3,QvmDis_OpBranch);
-  Qvm_SetHandler(0x18,3,QvmDis_OpCall);
-  Qvm_SetHandler(7,3,Qvm_OpNotImplemented);
-  return 0;
+  Qvm_SetHandler((int)(2), (int)(3), (void *)(uintptr_t)(QvmDis_OpPush));
+  Qvm_SetHandler((int)(3), (int)(3), (void *)(uintptr_t)(Qvm_InvokeDataSymbolLoad));
+  Qvm_SetHandler((int)(4), (int)(3), (void *)(uintptr_t)(QvmDis_OpPushW));
+  Qvm_SetHandler((int)(5), (int)(3), (void *)(uintptr_t)(QvmDis_OpPushF));
+  Qvm_SetHandler((int)(8), (int)(3), (void *)(uintptr_t)(QvmDis_OpPushIndexed));
+  Qvm_SetHandler((int)(9), (int)(3), (void *)(uintptr_t)(QvmDis_OpPushIndexed));
+  Qvm_SetHandler((int)(10), (int)(3), (void *)(uintptr_t)(QvmDis_OpPushIndexed));
+  Qvm_SetHandler((int)(0xb), (int)(3), (void *)(uintptr_t)(QvmDis_OpPushIndexed));
+  Qvm_SetHandler((int)(0xc), (int)(3), (void *)(uintptr_t)(QvmDis_OpPushIndexed));
+  Qvm_SetHandler((int)(0xd), (int)(3), (void *)(uintptr_t)(QvmDis_OpPushIndexed));
+  Qvm_SetHandler((int)(0xe), (int)(3), (void *)(uintptr_t)(QvmDis_OpPushIndexed));
+  Qvm_SetHandler((int)(0x14), (int)(3), (void *)(uintptr_t)(QvmDis_OpBranch));
+  Qvm_SetHandler((int)(0x15), (int)(3), (void *)(uintptr_t)(QvmDis_OpBranch));
+  Qvm_SetHandler((int)(0x16), (int)(3), (void *)(uintptr_t)(QvmDis_OpBranch));
+  Qvm_SetHandler((int)(0x18), (int)(3), (void *)(uintptr_t)(QvmDis_OpCall));
+  Qvm_SetHandler((int)(7), (int)(3), (void *)(uintptr_t)(Qvm_OpNotImplemented));
+  return;
+
 }

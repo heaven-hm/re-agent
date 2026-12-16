@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_Skip
  * Module    : graphstream
- * Signature : uint32_t GraphStream_Skip(uint32_t text, uint32_t count)
+ * Signature : void GraphStream_Skip(GraphStream * s, int arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_Skip(uint32_t text, uint32_t count)
+void GraphStream_Skip(GraphStream * s, int arg2)
 {
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
+  uint32_t count = (uint32_t)(arg2);
   uint32_t uintValue1;
   int32_t intValue2;
   uint32_t inECX;
@@ -29,15 +31,15 @@ uint32_t GraphStream_Skip(uint32_t text, uint32_t count)
   uintValue3 = count;
   do {
     if (uintValue3 == 0) {
-      return 0;
+      return;
     }
     uintValue3 = uintValue3 - 1;
-    intValue2 = File_Eof(*(uint32_t *)(uintValue1 + 4));
+    intValue2 = File_Eof((File *)(uintptr_t)(*(uint32_t *)(uintValue1 + 4)));
     if (intValue2 != 0) {
-      return 0;
+      return;
     }
     File_Flush(*(uint32_t *)(uintValue1 + 4));
-    File_Read(*(uint32_t *)(uintValue1 + 4),&count,1);
+    File_Read((File *)(uintptr_t)(*(uint32_t *)(uintValue1 + 4)), (void *)(uintptr_t)(&count), (int)(1));
     switch(igi_float_bits(count & 0xff)) {
     case 0u:
     case 1065353216u:
@@ -60,12 +62,12 @@ uint32_t GraphStream_Skip(uint32_t text, uint32_t count)
       break;
     case 1091567616u:
       File_Flush(*(uint32_t *)(uintValue1 + 4));
-      File_Read(*(uint32_t *)(uintValue1 + 4),&text,1);
+      File_Read((File *)(uintptr_t)(*(uint32_t *)(uintValue1 + 4)), (void *)(uintptr_t)(&text), (int)(1));
       uintValue4 = text & 0xff;
       goto label_004fa47b;
     case 1092616192u:
       File_Flush(*(uint32_t *)(uintValue1 + 4));
-      File_Read(*(uint32_t *)(uintValue1 + 4),&localVar_4,4);
+      File_Read((File *)(uintptr_t)(*(uint32_t *)(uintValue1 + 4)), (void *)(uintptr_t)(&localVar_4), (int)(4));
       uintValue4 = localVar_4;
 label_004fa47b:
       if (uintValue4 != 0) break;
@@ -73,7 +75,8 @@ label_004fa47b:
       goto switchTable_004fa409_default;
     }
     File_Flush(*(uint32_t *)(uintValue1 + 4));
-    File_Seek(*(uint32_t *)(uintValue1 + 4),uintValue4,1);
+    File_Seek((File *)(uintptr_t)(*(uint32_t *)(uintValue1 + 4)), (int)(uintValue4), (int)(1));
 switchTable_004fa409_default:
   } while( true );
+
 }

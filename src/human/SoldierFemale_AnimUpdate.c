@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_AnimUpdate
  * Module    : human
- * Signature : uint32_t SoldierFemale_AnimUpdate(int32_t stateMachine, int32_t human)
+ * Signature : void SoldierFemale_AnimUpdate(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t SoldierFemale_AnimUpdate(int32_t stateMachine, int32_t human)
+void SoldierFemale_AnimUpdate(SoldierSM * sm, Soldier * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
 
@@ -27,7 +29,7 @@ uint32_t SoldierFemale_AnimUpdate(int32_t stateMachine, int32_t human)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x20);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x10000) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -35,7 +37,7 @@ uint32_t SoldierFemale_AnimUpdate(int32_t stateMachine, int32_t human)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x24);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x20000) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -43,15 +45,16 @@ uint32_t SoldierFemale_AnimUpdate(int32_t stateMachine, int32_t human)
     charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x28);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
-    return 0;
+    return;
   }
   if (((uintValue1 & 0x301fe1) != 0) || (*(int32_t *)(human + 0xd0c) == -1)) {
-    Human_EnableLook(human);
+    Human_EnableLook((Human *)(uintptr_t)(human));
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
     *(uint32_t *)(stateMachine + 0x10) = 0;
     charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

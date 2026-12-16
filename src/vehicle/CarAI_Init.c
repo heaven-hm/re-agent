@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Init
  * Module    : vehicle
- * Signature : uint32_t CarAI_Init(void)
+ * Signature : void CarAI_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_Init(void)
+void CarAI_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -36,12 +36,13 @@ uint32_t CarAI_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(CarAI_Changed);
   TaskType_SetHandler(globalData_0053ba50,rootType);
-  globalData_0057bc74 = ParamTable_New(3);
+  globalData_0057bc74 = ParamTable_New((int)(3));
   rootType = Param_Int32(7,0);
   ParamTable_Add(globalData_0057bc74,localVar_84,localVar_5c,rootType);
   rootType = Param_Int32(7,0);
   ParamTable_Add(globalData_0057bc74,localVar_84,localVar_64,rootType);
   rootType = Param_Int32(7,0);
   ParamTable_Add(globalData_0057bc74,localVar_84,localVar_60,rootType);
-  return 0;
+  return;
+
 }

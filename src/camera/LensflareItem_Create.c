@@ -3,7 +3,7 @@
  *
  * Name      : LensflareItem_Create
  * Module    : camera
- * Signature : uint32_t LensflareItem_Create(int32_t item)
+ * Signature : void LensflareItem_Create(LensflareItem * it)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t LensflareItem_Create(int32_t item)
+void LensflareItem_Create(LensflareItem * it)
 {
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x20)))) = globalData_00a44344;
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x38)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) = 0;
@@ -25,5 +26,6 @@ uint32_t LensflareItem_Create(int32_t item)
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x34)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x24)))) = 0x42800000;
-  return 0;
+  return;
+
 }

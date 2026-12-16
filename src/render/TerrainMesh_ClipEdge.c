@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_ClipEdge
  * Module    : render
- * Signature : uint32_t TerrainMesh_ClipEdge(int32_t valueA, int32_t valueB)
+ * Signature : void TerrainMesh_ClipEdge(int a, int b)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t TerrainMesh_ClipEdge(int32_t valueA, int32_t valueB)
+void TerrainMesh_ClipEdge(int a, int b)
 {
+  int32_t valueA = (int32_t)(a);
+  int32_t valueB = (int32_t)(b);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -96,5 +98,6 @@ uint32_t TerrainMesh_ClipEdge(int32_t valueA, int32_t valueB)
        (float)(((long double)floatValue7 - (long double)floatValue4) * floatValue19 + (long double)floatValue4);
   *(float *)(&globalData_00a7db28 + entryOffset) =
        (float)(((long double)floatValue8 - (long double)floatValue1) * floatValue19 + (long double)floatValue1);
-  return 0;
+  return;
+
 }

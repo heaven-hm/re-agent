@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_RunHandler
  * Module    : fx
- * Signature : uint32_t ExplodeObject_RunHandler(int32_t object)
+ * Signature : void ExplodeObject_RunHandler(ExplodeObject * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_RunHandler(int32_t object)
+void ExplodeObject_RunHandler(ExplodeObject * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
@@ -45,22 +46,23 @@ uint32_t ExplodeObject_RunHandler(int32_t object)
     } while (uintPtr5 != (uint32_t *)0x0);
   }
   if (*(char *)(object + 400) == '\0') {
-    expr = VarString_HasExpr(object + 0x194);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(object + 0x194));
     if (expr != '\0') {
-      floatValue6 = (long double)VarString_EvalReal(object + 0x194,object);
+      floatValue6 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(object + 0x194), (Task *)(uintptr_t)(object));
       stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue6);
       *(uint8_t *)(uintptr_t)(int64_t)((object + 0x1e4)) = stackUint_8;
     }
     if ((*(char *)(uintptr_t)(int64_t)((object + 0x1e4)) != '\0') || (*(int32_t *)(object + 500) == 0)) {
-      ExplodeObject_Explode(object);
-      find = VirModel_Find(object + 0x180);
+      ExplodeObject_Explode((ExplodeObject *)(uintptr_t)(object));
+      find = VirModel_Find((const char *)(uintptr_t)(object + 0x180));
       if (find == 0) {
-        return 0;
+        return;
       }
     }
     if (0 < *(int32_t *)(object + 500)) {
       *(int32_t *)(object + 500) = *(int32_t *)(object + 500) + -1;
     }
   }
-  return 0;
+  return;
+
 }

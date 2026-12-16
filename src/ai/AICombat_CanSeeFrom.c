@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_CanSeeFrom
  * Module    : ai
- * Signature : uint32_t AICombat_CanSeeFrom(double node, int32_t aiState)
+ * Signature : char AICombat_CanSeeFrom(GraphNode * arg1, HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_CanSeeFrom(double node, int32_t aiState)
+char AICombat_CanSeeFrom(GraphNode * arg1, HumanAI * ai)
 {
+  double node = (double)igi_guest_addr((const void *)(arg1));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   int32_t intValue1;
   char charValue2;
   uint32_t event8;
@@ -26,20 +28,21 @@ uint32_t AICombat_CanSeeFrom(double node, int32_t aiState)
   double localVar_20;
   uint8_t localVar_18 [24];
 
-  Graph_GetNodePos(localVar_30,node);
+  Graph_GetNodePos((Vec3d *)(uintptr_t)(localVar_30), (GraphNode *)(uintptr_t)(node));
   intValue1 = aiState;
   localVar_20 = *(double *)(*(int32_t *)(aiState + 0x3b6c) + 0x80) * 4096.0 + localVar_20;
-  HumanAI_GetTargetPos(localVar_18,aiState);
+  HumanAI_GetTargetPos((Vec3d *)(uintptr_t)(localVar_18), (HumanAI *)(uintptr_t)(aiState));
   localVar_34 = *(uint32_t *)(intValue1 + 0x14);
   localVar_38[0] = 1;
   event8 = Game_GetEvent8(localVar_38,0xffffffff,0xffffffff,&node);
   event8 = Game_GetWorld(localVar_30,localVar_18,event8);
   charValue2 = Coll_LineOfSight(event8);
   if (charValue2 != '\0') {
-    return 1;
+    return (char)(1);
   }
   if (0.79 <= node) {
-    return 1;
+    return (char)(1);
   }
-  return 0;
+  return (char)(0);
+
 }

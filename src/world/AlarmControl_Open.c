@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Open
  * Module    : world
- * Signature : uint32_t AlarmControl_Open(void)
+ * Signature : void AlarmControl_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t AlarmControl_Open(void)
+void AlarmControl_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -41,11 +41,12 @@ uint32_t AlarmControl_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c164) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(AlarmControl_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c164) & 0xFFFFULL))),type);
-  type = Terminal_GetParams(2);
-  globalData_0057c168 = ParamTable_Extend(type);
+  type = Terminal_GetParams();
+  globalData_0057c168 = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057c168,localVar_350,localVar_a4,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057c168,localVar_350,localVar_54,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIClaim_Set
  * Module    : ai
- * Signature : int32_t * AIClaim_Set(int32_t task, int32_t claim)
+ * Signature : Claim * AIClaim_Set(void * arg1, char arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-int32_t * AIClaim_Set(int32_t task, int32_t claim)
+Claim * AIClaim_Set(void * arg1, char arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t claim = (int32_t)(arg2);
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   uint32_t * uintPtr3;
@@ -31,22 +33,23 @@ int32_t * AIClaim_Set(int32_t task, int32_t claim)
         uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr3)));
         uintPtr4 = uintPtr3;
         if (uintPtr1 == (uint32_t *)0x0) {
-          return (int32_t *)0x0;
+          return (Claim *)((int32_t *)0x0);
         }
       }
-      List_Remove(uintPtr4);
+      List_Remove((Node *)(uintptr_t)(uintPtr4));
       uintPtr4[1] = 0;
       *uintPtr4 = 0;
-      List_AddTail(&globalData_0057d758,uintPtr4);
+      List_AddTail((List *)(uintptr_t)(&globalData_0057d758), (Node *)(uintptr_t)(uintPtr4));
     }
   }
   else if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_0057d758)) != 0) {
-    List_Remove(globalData_0057d758);
+    List_Remove((Node *)(uintptr_t)(globalData_0057d758));
     ptrVal2[1] = 0;
     *ptrVal2 = 0;
-    List_AddTail(&globalData_005bda28,ptrVal2);
+    List_AddTail((List *)(uintptr_t)(&globalData_005bda28), (Node *)(uintptr_t)(ptrVal2));
     ptrVal2[2] = task;
-    return ptrVal2;
+    return (Claim *)(ptrVal2);
   }
-  return (int32_t *)0x0;
+  return (Claim *)((int32_t *)0x0);
+
 }

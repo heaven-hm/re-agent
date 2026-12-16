@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_FreeAll
  * Module    : physics
- * Signature : uint32_t PhysicsObjType_FreeAll(void)
+ * Signature : void PhysicsObjType_FreeAll(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObjType_FreeAll(void)
+void PhysicsObjType_FreeAll(void)
 {
   int32_t count;
   int32_t intValue2;
@@ -25,11 +25,12 @@ uint32_t PhysicsObjType_FreeAll(void)
   intValue2 = 0;
   if (0 < count) {
     do {
-      get = (uint16_t *)PhysicsObjType_Get(intValue2);
+      get = (uint16_t *)PhysicsObjType_Get((int)(intValue2));
       (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054dc32 * 0x180 + (uint32_t)*get])(0,&get);
       intValue2 = intValue2 + 1;
     } while (intValue2 < count);
   }
   globalData_00a5efd8 = 0;
-  return 0;
+  return;
+
 }

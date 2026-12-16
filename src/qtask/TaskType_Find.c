@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_Find
  * Module    : qtask
- * Signature : uint32_t TaskType_Find(uint8_t * name)
+ * Signature : uint16_t TaskType_Find(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_Find(uint8_t * name)
+uint16_t TaskType_Find(const char * arg1)
 {
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg1));
   uint8_t byteValue1;
   uint8_t * name2;
   int32_t intValue3;
@@ -29,7 +30,7 @@ uint32_t TaskType_Find(uint8_t * name)
   charPtr6 = &globalData_00af5f05;
   do {
     if (*charPtr6 != '\0') {
-      name2 = ((uint8_t *)igi_ptr((uintptr_t)(TaskType_GetName(uintValue4))));
+      name2 = ((uint8_t *)igi_ptr((uintptr_t)(TaskType_GetName((uint16_t)(uintValue4)))));
       bytePtr5 = name;
       do {
         byteValue1 = *name2;
@@ -49,16 +50,17 @@ label_00401ab3:
       intValue3 = 0;
 label_00401ab8:
       if (intValue3 == 0) {
-        return uintValue4 & 0xffff;
+        return (uint16_t)(uintValue4 & 0xffff);
       }
     }
     charPtr6 = charPtr6 + 0x30;
     uintValue4 = uintValue4 + 1;
     if (0xafa704 < (int32_t)charPtr6) {
-      Error_Show(string_QTask_type_s_not_defined_005361e4,name);
+      Error_Show((const char *)(uintptr_t)(string_QTask_type_s_not_defined_005361e4), name);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
   } while( true );
+
 }

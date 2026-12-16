@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_DeathCameraControlInput
  * Module    : human
- * Signature : uint32_t HumanCamera_DeathCameraControlInput(int32_t count)
+ * Signature : void HumanCamera_DeathCameraControlInput(HumanCamera * c)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_DeathCameraControlInput(int32_t count)
+void HumanCamera_DeathCameraControlInput(HumanCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   float floatValue1;
   int32_t killer;
 
-  killer = HumanCamera_HasKiller(count);
+  killer = HumanCamera_HasKiller((HumanCamera *)(uintptr_t)(count));
   if ((killer == 0) || ((*(uint8_t *)(count + 0x124) & 1) == 0)) {
     if (*(float *)(count + 0x114) <= *(float *)(count + 0x110)) {
       if ((*(float *)(count + 0x114) < *(float *)(count + 0x110)) &&
@@ -36,22 +37,23 @@ uint32_t HumanCamera_DeathCameraControlInput(int32_t count)
         *(uint32_t *)(count + 0x110) = *(uint32_t *)(count + 0x114);
       }
     }
-    killer = Game_CheatKeyDown(0x49);
+    killer = Game_CheatKeyDown((int)(0x49));
     if (killer != 0) {
       *(float *)(count + 0x114) = *(float *)(count + 0x114) - 512.0;
     }
-    killer = Game_CheatKeyDown(0x51);
+    killer = Game_CheatKeyDown((int)(0x51));
     if (killer != 0) {
       *(float *)(count + 0x114) = *(float *)(count + 0x114) + 512.0;
     }
-    HumanCamera_DeathCameraCollide(count,globalData_00bc20f8 * 0.69813174,globalData_00bc20f4 * 0.69813174);
+    HumanCamera_DeathCameraCollide((HumanCamera *)(uintptr_t)(count), (float)(globalData_00bc20f8 * 0.69813174), (float)(globalData_00bc20f4 * 0.69813174));
     if (*(float *)(count + 0x108) < -1.3089969) {
       *(uint32_t *)(count + 0x108) = 0xbfa78d36;
-      return 0;
+      return;
     }
     if (1.3089969 < *(float *)(count + 0x108)) {
       *(uint32_t *)(count + 0x108) = 0x3fa78d36;
     }
   }
-  return 0;
+  return;
+
 }

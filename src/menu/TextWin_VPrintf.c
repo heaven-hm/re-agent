@@ -18,6 +18,6 @@
 uint32_t TextWin_VPrintf(uint32_t weight, uint32_t format, uint32_t argList)
 {
   String_VFormat(&globalData_00a5ea78,format,argList);
-  TextWin_Print(weight,&globalData_00a5ea78);
+  TextWin_Print((TextWin *)(uintptr_t)(weight), (char *)(uintptr_t)(&globalData_00a5ea78));
   return 0;
 }

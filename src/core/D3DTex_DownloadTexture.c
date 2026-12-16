@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_DownloadTexture
  * Module    : core
- * Signature : uint32_t D3DTex_DownloadTexture(int32_t * data)
+ * Signature : void D3DTex_DownloadTexture(TextureDesc * d)
  * Evidence  : CFG gate PASS, structural score 0.895, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_DownloadTexture(int32_t * data)
+void D3DTex_DownloadTexture(TextureDesc * d)
 {
+  int32_t * data = (int32_t *)igi_ptr((uintptr_t)(d));
   uint32_t uintValue1;
   int32_t * ptrVal2;
   int32_t alloc;
@@ -57,7 +58,7 @@ uint32_t D3DTex_DownloadTexture(int32_t * data)
       (uintValue1 = data[7], (~(uintValue1 - 1) & uintValue1) != uintValue1)))) {
     stackCharPtr_5ac = string_Trying_to_download_mipmap_textur_0054ea5c;
     stackInt_5b0 = 0x50add7;
-    Error_Show();
+    Error_Show((const char *)(uintptr_t)((const char *)0));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -83,7 +84,7 @@ label_0050ae33:
   if (0x42 < data[8] - 1U) {
 switchTable_0050ae48_caseD_6:
     piStack_5c4 = (int32_t *)string_Unsupported_texture_format_0054ea2c;
-    Error_Show();
+    Error_Show((const char *)(uintptr_t)((const char *)0));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -127,7 +128,7 @@ switchTable_0050ae48_caseD_6:
   if (*(int32_t *)(*data + 0x20) != 0) {
     globalData_00a7ceb4 = globalData_00a7ceb4 + -1;
     piStack_5c4 = *(int32_t **)(*data + 0x20);
-    _globalData_005ca128 = D3DTex_SurfaceBytes();
+    _globalData_005ca128 = D3DTex_SurfaceBytes((IDirectDrawSurface7 *)(uintptr_t)((IDirectDrawSurface7 *)0));
     _globalData_005ca128 = globalData_00a7ceb8 - _globalData_005ca128;
     globalData_005ca124 = globalData_00a7ceb4;
     piStack_5c4 = *(int32_t **)(*data + 0x20);
@@ -168,7 +169,7 @@ switchTable_0050ae48_caseD_6:
     }
     piStack_5c4 = aiStack_58c + -5;
     sizeId = Texture_GetSizeId();
-    sizeId = Direct3D_GetRenderMode(sizeId);
+    sizeId = Direct3D_GetRenderMode();
     RenderMode_Call(sizeId);
     stackInt_580 = stackInt_598;
     piStack_584 = apiStack_594[0];
@@ -184,19 +185,19 @@ switchTable_0050ae48_caseD_6:
     stackUint_524 = stackUint_524 | 0x400008;
     aiStack_58c[1] = aiStack_58c[1] | 0x20000;
     piStack_5c4 = piStack_584;
-    stackInt_574 = D3DTex_MipLevels(stackInt_580);
+    stackInt_574 = D3DTex_MipLevels((int)((int)(stackInt_580)), (int)((int)0));
     if (stackInt_574 + -1 <= (int32_t)unaffEDI) {
       unaffEDI = (int32_t *)(stackInt_574 + -1);
     }
   }
   piStack_5c4 = *(int32_t **)(*data + 0x18);
-  D3DTex_FindFormat(stackBytes_544,data[8],data[9]);
+  D3DTex_FindFormat((DDPIXELFORMAT *)(uintptr_t)((DDPIXELFORMAT *)(stackBytes_544)), (int)((int)(data[8])), (unsigned)((unsigned)(data[9])), (float)((float)0));
   piStack_5c4 = (int32_t *)0x0;
   intValue6 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca10c)) + 0x18))(globalData_005ca10c,aiStack_58c,*data + 0x20);
   if (intValue6 != 0) {
     Game_DataSymbolLoad(stackBytes_428,string_Couldn_t_create_texture_surface_005422f0);
     sizeId = DDraw_GetErrorString(intValue6);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_428,sizeId);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_428, sizeId);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -206,7 +207,7 @@ switchTable_0050ae48_caseD_6:
   if (intValue6 != 0) {
     Game_DataSymbolLoad(stackBytes_430,string_Couldn_t_get_surface_description_0054ea08);
     sizeId = DDraw_GetErrorString(intValue6);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_430,sizeId);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_430, sizeId);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -225,13 +226,13 @@ switchTable_0050ae48_caseD_6:
       do {
         if ((intValue5 == 0) || (aiStack_58c[0] + (int32_t)piStack_5c0 <= intValue8)) break;
         if (((int32_t)piStack_5c0 <= intValue8) &&
-           ((D3DTex_Upload(piStack_5c4,intValue6,intValue5,piStack_5bc,intValue6,intValue5),
+           ((D3DTex_Upload((IDirectDrawSurface7 *)(uintptr_t)(piStack_5c4), (int)(intValue6), (int)(intValue5), (const uint32_t *)(uintptr_t)(piStack_5bc), (int)(intValue6), (int)(intValue5)),
             intValue8 != aiStack_58c[0] + -1 + (int32_t)piStack_5c0 &&
             (alloc = (**(CodePointer **)(*piStack_5c4 + 0x30))(piStack_5c4,&stackCharPtr_5b8,&piStack_5c4),
             alloc != 0)))) {
           Game_DataSymbolLoad(stackBytes_430,string_Couldn_t_get_mipmap_0054ea48);
           sizeId = DDraw_GetErrorString(alloc);
-          Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_430,sizeId);
+          Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_430, sizeId);
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
@@ -255,7 +256,7 @@ switchTable_0050ae48_caseD_6:
       if (intValue8 != 0) {
         Game_DataSymbolLoad(stackBytes_430,string_Couldn_t_get_surface_description_0054ea08);
         sizeId = DDraw_GetErrorString(intValue8);
-        Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_430,sizeId);
+        Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_430, sizeId);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -265,19 +266,19 @@ switchTable_0050ae48_caseD_6:
       if (0 < stackInt_510 + (int32_t)piStack_5c0) {
         do {
           if ((((int32_t)piStack_5c0 <= (int32_t)piStack_5c4) &&
-              (D3DTex_Upload(piStack_5bc,intValue6,intValue5,ptrVal7,intValue6,intValue5),
+              (D3DTex_Upload((IDirectDrawSurface7 *)(uintptr_t)(piStack_5bc), (int)(intValue6), (int)(intValue5), (const uint32_t *)(uintptr_t)(ptrVal7), (int)(intValue6), (int)(intValue5)),
               piStack_5c4 != (int32_t *)(aiStack_58c[0] + -1 + (int32_t)piStack_5c0))) &&
              (intValue8 = (**(CodePointer **)(*piStack_5bc + 0x30))(piStack_5bc,&stackCharPtr_5b8,&piStack_5bc),
              intValue8 != 0)) {
             Game_DataSymbolLoad(stackBytes_430,string_Couldn_t_get_mipmap_0054ea48);
             sizeId = DDraw_GetErrorString(intValue8);
-            Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_430,sizeId);
+            Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_430, sizeId);
             do {
                     // WARNING: Do nothing block with infinite loop
             } while( true );
           }
           ptrVal2 = ptrVal7 + intValue5 * intValue6;
-          Pixel_Halve32(ptrVal7 + intValue5 * intValue6,ptrVal7,intValue6,intValue5);
+          Pixel_Halve32((uint32_t *)(uintptr_t)(ptrVal7 + intValue5 * intValue6), (const uint32_t *)(uintptr_t)(ptrVal7), (int)(intValue6), (int)(intValue5));
           ptrVal7 = ptrVal2;
           intValue6 = intValue6 >> 1;
           intValue5 = intValue5 >> 1;
@@ -288,13 +289,14 @@ switchTable_0050ae48_caseD_6:
     }
   }
   D3DTex_Upload
-            (*(uint32_t *)(*data + 0x20),stackInt_598,unaffEBX,unaffEDI,intValue6,intValue5);
+            ((IDirectDrawSurface7 *)(uintptr_t)(*(uint32_t *)(*data + 0x20)), (int)(stackInt_598), (int)(unaffEBX), (const uint32_t *)(uintptr_t)(unaffEDI), (int)(intValue6), (int)(intValue5));
 label_0050b407:
-  Mem_Free(unaffEDI);
+  Mem_Free((void *)(uintptr_t)(unaffEDI));
   globalData_00a7ceb4 = globalData_00a7ceb4 + 1;
-  intValue8 = D3DTex_SurfaceBytes(*(uint32_t *)(*data + 0x20));
+  intValue8 = D3DTex_SurfaceBytes((IDirectDrawSurface7 *)(uintptr_t)(*(uint32_t *)(*data + 0x20)));
   globalData_00a7ceb8 = globalData_00a7ceb8 + intValue8;
   globalData_005ca124 = globalData_00a7ceb4;
   _globalData_005ca128 = globalData_00a7ceb8;
-  return 0;
+  return;
+
 }

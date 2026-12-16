@@ -98,8 +98,8 @@ uint32_t SoundSys_StopSoundSample(uint32_t * param1, uint32_t * param2, uint32_t
       localVar_7c = doubleValue1 * (localVar_94 - localVar_7c) + localVar_7c;
       localVar_74 = doubleValue1 * (localVar_8c - localVar_74) + localVar_74;
     }
-    TransContext_Project(&localVar_64,&localVar_a0,&localVar_84);
-    TransContext_Project(&localVar_6c,&localVar_a4,&localVar_9c);
+    TransContext_Project((float *)(uintptr_t)(&localVar_64), (float *)(uintptr_t)(&localVar_a0), (const double *)(uintptr_t)(&localVar_84));
+    TransContext_Project((float *)(uintptr_t)(&localVar_6c), (float *)(uintptr_t)(&localVar_a4), (const double *)(uintptr_t)(&localVar_9c));
     localVar_30 = *param3;
     localVar_2c = param3[1];
     localVar_28 = param3[2];

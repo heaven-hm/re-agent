@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Attach
  * Module    : world
- * Signature : uint32_t StationaryGun_Attach(int32_t object, uint32_t * matrix)
+ * Signature : void StationaryGun_Attach(StatGun * o, AttachMsg * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_Attach(int32_t object, uint32_t * matrix)
+void StationaryGun_Attach(StatGun * o, AttachMsg * m)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   if (matrix[0x11] == 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((object + 0x208)))) = *matrix;
     *((uint8_t *)igi_ptr((uintptr_t)((object + 0x21c)))) = 1;
-    return 0;
+    return;
   }
   *((uint8_t *)igi_ptr((uintptr_t)((object + 0x21c)))) = 1;
-  return 0;
+  return;
+
 }

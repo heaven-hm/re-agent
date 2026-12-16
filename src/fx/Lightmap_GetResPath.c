@@ -3,7 +3,7 @@
  *
  * Name      : Lightmap_GetResPath
  * Module    : fx
- * Signature : uint8_t * Lightmap_GetResPath(void)
+ * Signature : char * Lightmap_GetResPath(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "fx.h"
 
-uint8_t * Lightmap_GetResPath(void)
+char * Lightmap_GetResPath(void)
 {
   Game_DataSymbolLoad(&globalData_00a83b54,string_MISSION_s_s_0054f070,string_lightmaps_0054f064,
                       string_lightmaps_res_0054f080);
-  return &globalData_00a83b54;
+  return (char *)(&globalData_00a83b54);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Changed
  * Module    : world
- * Signature : uint32_t HeightMap_Changed(int32_t hitMask)
+ * Signature : void HeightMap_Changed(HeightMap * hm)
  * Evidence  : CFG gate PASS, structural score 0.938, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t HeightMap_Changed(int32_t hitMask)
+void HeightMap_Changed(HeightMap * hm)
 {
+  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
   uint8_t uintValue1;
   double doubleValue2;
   double doubleValue3;
@@ -67,7 +68,7 @@ uint32_t HeightMap_Changed(int32_t hitMask)
       Mem_SetDefaultMode();
     }
     if (*(int32_t *)(hitMask + 0xfc) != 0) {
-      Task_Delete(*(int32_t *)(hitMask + 0xfc));
+      Task_Delete((Task *)(uintptr_t)(*(int32_t *)(hitMask + 0xfc)));
       *(uint32_t *)(hitMask + 0xfc) = 0;
     }
     entryOffset = globalData_00a7b250;
@@ -77,7 +78,7 @@ uint32_t HeightMap_Changed(int32_t hitMask)
       *(int32_t *)(hitMask + 0xf8) = entryOffset;
       globalData_00a7b250 = globalData_00a7b250 + 1;
       if (0xff < globalData_00a7b250) {
-        Error_Show(string_Too_many_texturemodfiers_0054e7c4);
+        Error_Show((const char *)(uintptr_t)(string_Too_many_texturemodfiers_0054e7c4));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -151,9 +152,9 @@ label_00507570:
   *(double *)(hitMask + 0xa8) = *(double *)(hitMask + 0xa8) - (double)*(int32_t *)(entryOffset + 0xde4);
   *(double *)(hitMask + 0xb0) = *(double *)(hitMask + 0xb0) - (double)*(int32_t *)(entryOffset + 0xde8);
   if (*(char *)(hitMask + 0xdf) != '\0') {
-    DynCube_AddBox(entryOffset,hitMask,&localVar_e8,doublePtr15,doublePtr13,4);
+    DynCube_AddBox((Terrain *)(uintptr_t)(entryOffset), (DynCubeObj *)(uintptr_t)(hitMask), (const Vec3d *)(uintptr_t)(&localVar_e8), (const Vec3d *)(uintptr_t)(doublePtr15), (const Vec3d *)(uintptr_t)(doublePtr13), (int)(4));
   }
-  DynCube_MoveBox(*(uint32_t *)(hitMask + 0x68),hitMask,&localVar_e8,hitMask + 0x88,hitMask + 0xa0);
+  DynCube_MoveBox((Terrain *)(uintptr_t)(*(uint32_t *)(hitMask + 0x68)), (DynCubeObj *)(uintptr_t)(hitMask), (const Vec3d *)(uintptr_t)(&localVar_e8), (const Vec3d *)(uintptr_t)(hitMask + 0x88), (const Vec3d *)(uintptr_t)(hitMask + 0xa0));
   if (*(char *)(hitMask + 0xe0) == '\0') {
     if (*(int32_t *)(hitMask + 0xbc) != -1) {
       entryOffset = TextureModifier_RoundSize(*(uint32_t *)(hitMask + 0xe4));
@@ -168,7 +169,7 @@ label_00507570:
           ptrVal8 = ptrVal8 + 3;
         } while (intValue6 < 0x100);
         if (intValue6 == 0x100) {
-          Warning_Show(string_limit_reached_0054e7b4);
+          Warning_Show((const char *)(uintptr_t)(string_limit_reached_0054e7b4));
           intValue6 = 0xff;
         }
         (localVar_104 + intValue6 * 3)[2] = entryOffset;
@@ -194,7 +195,7 @@ label_00507570:
           ptrVal8 = localVar_104 + intValue6 * 3;
           if (localVar_104[intValue6 * 3 + 2] != entryOffset) {
             if ((&globalData_00b81920)[intValue6] == '\0') {
-              Mem_Free(*ptrVal8);
+              Mem_Free((void *)(uintptr_t)(*ptrVal8));
               *ptrVal8 = 0;
             }
             else {
@@ -237,7 +238,7 @@ label_00507570:
       }
       else {
         if (entryOffset != 8) {
-          Error_Show(string_Illegal_shift_size_0054e314);
+          Error_Show((const char *)(uintptr_t)(string_Illegal_shift_size_0054e314));
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
@@ -249,7 +250,7 @@ label_00507570:
     }
     if ((*(int32_t *)(hitMask + 0xbc) == -1) && (intValue6 = *(int32_t *)(hitMask + 0xc0), intValue6 != -1)) {
       if ((&globalData_00b81920)[intValue6] == '\0') {
-        Mem_Free(localVar_104[intValue6 * 3]);
+        Mem_Free((void *)(uintptr_t)(localVar_104[intValue6 * 3]));
         localVar_104[*(int32_t *)(hitMask + 0xc0) * 3] = 0;
       }
       localVar_104[*(int32_t *)(hitMask + 0xc0) * 3] = 0;
@@ -295,10 +296,10 @@ label_00507570:
           alloc = alloc + 1;
           doublePtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr15 + 4));
         }
-        floatValue17 = (long double)Random_Float(&globalData_00a7b138);
+        floatValue17 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a7b138));
         localVar_a8 = (double)(((floatValue17 + floatValue17) - (long double)1.0) * (long double)intValue6 + (long double)localVar_a8)
         ;
-        floatValue17 = (long double)Random_Float(&globalData_00a7b138);
+        floatValue17 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a7b138));
         localVar_a0 = (double)(((floatValue17 + floatValue17) - (long double)1.0) * (long double)intValue6 + (long double)localVar_a0)
         ;
         localVar_98 = localVar_98 + 268435456.0;
@@ -334,7 +335,7 @@ label_00507570:
             byteValue4 = true;
           }
           localVar_b8 = localVar_b8 - doubleValue2;
-          HeightMap_NewChild(*(uint32_t *)(hitMask + 0xfc),hitMask,localVar_c8);
+          HeightMap_NewChild((Task *)(uintptr_t)(*(uint32_t *)(hitMask + 0xfc)), (HeightMap *)(uintptr_t)(hitMask), (Vec3d *)(uintptr_t)(localVar_c8));
           localVar_b8 = localVar_b8 - doubleValue2;
         } while (localVar_d0 < localVar_b8);
       }
@@ -353,7 +354,7 @@ label_00507570:
           byteValue4 = true;
         }
         localVar_b8 = localVar_b8 + doubleValue2;
-        HeightMap_NewChild(*(uint32_t *)(hitMask + 0xfc),hitMask,localVar_c8);
+        HeightMap_NewChild((Task *)(uintptr_t)(*(uint32_t *)(hitMask + 0xfc)), (HeightMap *)(uintptr_t)(hitMask), (Vec3d *)(uintptr_t)(localVar_c8));
       }
     }
     if (localVar_ec == 0) {
@@ -377,5 +378,6 @@ label_00507570:
   *(uint8_t *)(hitMask + 0xdf) = 0;
   *(uint8_t *)(hitMask + 0xdc) = uintValue1;
   globalData_00b97d20 = 1;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Close
  * Module    : camera
- * Signature : uint32_t Camera_Close(void)
+ * Signature : void Camera_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t Camera_Close(void)
+void Camera_Close(void)
 {
   TaskEvent_Free(globalData_00548644);
-  QTaskList_Free(globalData_00a54690);
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a54690));
+  return;
+
 }

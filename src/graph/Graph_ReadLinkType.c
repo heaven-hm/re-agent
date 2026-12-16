@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadLinkType
  * Module    : graph
- * Signature : uint32_t Graph_ReadLinkType(int32_t vector)
+ * Signature : void Graph_ReadLinkType(GraphStreamValue * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ReadLinkType(int32_t vector)
+void Graph_ReadLinkType(GraphStreamValue * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   uint32_t uintValue1;
 
-  GraphStream_ReadValue(vector,&globalData_00a76d24,0);
-  uintValue1 = Graph_AddLink(*((uint32_t *)igi_ptr((uintptr_t)((vector + 4)))),globalData_00a77258,globalData_00a77254,globalData_00a76d24);
+  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&globalData_00a76d24), (int)(0));
+  uintValue1 = Graph_AddLink((Graph *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((vector + 4))))), (int)(globalData_00a77258), (int)(globalData_00a77254), (int)(globalData_00a76d24));
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc)))) = uintValue1;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_GetBreakCutSceneKey
  * Module    : core
- * Signature : uint32_t LevelFlow_GetBreakCutSceneKey(uint32_t * resultOut)
+ * Signature : ScriptValue * LevelFlow_GetBreakCutSceneKey(ScriptValue * ret)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_GetBreakCutSceneKey(uint32_t * resultOut)
+ScriptValue * LevelFlow_GetBreakCutSceneKey(ScriptValue * ret)
 {
+  uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t stackBytes_18 [2];
@@ -32,5 +33,6 @@ uint32_t LevelFlow_GetBreakCutSceneKey(uint32_t * resultOut)
     uintPtr2 = uintPtr2 + 1;
     resultOut = resultOut + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

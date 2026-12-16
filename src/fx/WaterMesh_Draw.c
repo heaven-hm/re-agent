@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Draw
  * Module    : fx
- * Signature : uint32_t WaterMesh_Draw(uint32_t node)
+ * Signature : void WaterMesh_Draw(WaterDrawNode * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_Draw(uint32_t node)
+void WaterMesh_Draw(WaterDrawNode * arg1)
 {
+  uint32_t node = (uint32_t)igi_guest_addr((const void *)(arg1));
   double * doublePtr1;
   float floatValue2;
   int32_t intValue3;
@@ -51,7 +52,7 @@ uint32_t WaterMesh_Draw(uint32_t node)
   stackUint_4 = 0x3f800000;
   globalData_00a8457c = 0;
   _globalData_00a84580 = 0;
-  WaterMesh_Light(intValue3,intValue3 + 0x4a6c,&stackUint_c);
+  WaterMesh_Light((WaterMesh *)(uintptr_t)(intValue3), (float *)(uintptr_t)(intValue3 + 0x4a6c), (const float *)(uintptr_t)(&stackUint_c));
   floatValue2 = *(float *)(intValue3 + 0x4a94);
   doublePtr1 = (double *)(intValue3 + 0x4870);
   uintPtr11 = &globalData_00bcab08;
@@ -72,9 +73,9 @@ uint32_t WaterMesh_Draw(uint32_t node)
   stackUint_14 = (uint64_t)(*(uint32_t *)(intValue3 + 0x4aa8) % *(uint32_t *)(intValue3 + 0x4aac));
   *(float *)(intValue3 + 0x4a8c) =
        ((float)stackUint_14 * *(float *)(intValue3 + 0x4a84)) / (float)(int32_t)*(uint32_t *)(intValue3 + 0x4aac);
-  WaterMesh_UpdateWaves(intValue3);
+  WaterMesh_UpdateWaves((WaterMesh *)(uintptr_t)(intValue3));
   Debug_Log();
-  Haze_GetVisible(intValue3 + 0x4acc,intValue3 + 0x4ad0);
+  Haze_GetVisible((HazeLayer ***)(uintptr_t)(intValue3 + 0x4acc), (int *)(uintptr_t)(intValue3 + 0x4ad0));
   uintValue12 = *(uint32_t *)(intValue3 + 0x4ab4);
   stackUint_14 = (uint64_t)*(uint32_t *)(intValue3 + 0x4a9c);
   doubleValue5 = (double)stackUint_14;
@@ -136,7 +137,7 @@ uint32_t WaterMesh_Draw(uint32_t node)
             }
             *uintPtr13 = uintValue6;
             uintPtr13[6] = intValue3 + 0x10;
-            WaterMesh_Subdivide(intValue3,uintPtr13 + -5);
+            WaterMesh_Subdivide((WaterMesh *)(uintptr_t)(intValue3), (WaterNode *)(uintptr_t)(uintPtr13 + -5));
           }
           else {
             if ((stackUint_20 == stackUint_1c + uintValue8) && (stackUint_24 == node)) {
@@ -174,7 +175,7 @@ uint32_t WaterMesh_Draw(uint32_t node)
                   }
                   *uintPtr13 = uintValue6;
                   uintPtr13[6] = intValue3 + 0x10;
-                  WaterMesh_Subdivide(intValue3,uintPtr13 + -5);
+                  WaterMesh_Subdivide((WaterMesh *)(uintptr_t)(intValue3), (WaterNode *)(uintptr_t)(uintPtr13 + -5));
                 }
                 else {
                   uintPtr13[5] = 0;
@@ -197,7 +198,7 @@ uint32_t WaterMesh_Draw(uint32_t node)
                 uintPtr13[6] = intValue3 + 0x10;
               }
             }
-            WaterMesh_Subdivide(intValue3,uintPtr13 + -5);
+            WaterMesh_Subdivide((WaterMesh *)(uintptr_t)(intValue3), (WaterNode *)(uintptr_t)(uintPtr13 + -5));
           }
 label_0052e128:
           stackUint_24 = stackUint_24 + 1;
@@ -209,6 +210,7 @@ label_0052e128:
       igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_14))){(const void *)&(stackUint_14)}), 0, (uint32_t *)stackUint_14 + 0x60);
     } while (stackUint_20 < uintValue12);
   }
-  WaterMesh_DrawCells(intValue3);
-  return 0;
+  WaterMesh_DrawCells((WaterMesh *)(uintptr_t)(intValue3));
+  return;
+
 }

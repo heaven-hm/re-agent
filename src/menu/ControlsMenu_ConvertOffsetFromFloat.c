@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_ConvertOffsetFromFloat
  * Module    : menu
- * Signature : uint32_t ControlsMenu_ConvertOffsetFromFloat(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * ControlsMenu_ConvertOffsetFromFloat(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_ConvertOffsetFromFloat(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * ControlsMenu_ConvertOffsetFromFloat(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   float floatValue1;
   int32_t actionCount;
   uint32_t * uintPtr3;
@@ -26,7 +29,7 @@ uint32_t ControlsMenu_ConvertOffsetFromFloat(uint32_t * out, uint32_t data, uint
   double stackDouble_10;
   uint8_t * stackUintPtr_8;
 
-  argReal = (long double)Script_GetArgReal(args,0);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0));
   actionCount = Config_GetActionCount();
   stackUintPtr_8 = &globalData_00567c74;
   floatValue1 = (float)(actionCount + -10) * (float)argReal + 0.5;
@@ -39,5 +42,6 @@ uint32_t ControlsMenu_ConvertOffsetFromFloat(uint32_t * out, uint32_t data, uint
     uintPtr3 = uintPtr3 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

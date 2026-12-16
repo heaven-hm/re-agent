@@ -3,7 +3,7 @@
  *
  * Name      : ScreenGrab_Draw
  * Module    : render
- * Signature : uint32_t ScreenGrab_Draw(int32_t group)
+ * Signature : void ScreenGrab_Draw(ScreenGrab * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "render.h"
 
-uint32_t ScreenGrab_Draw(int32_t group)
+void ScreenGrab_Draw(ScreenGrab * g)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   char active;
 
   active = ScreenGrab_IsActive();
   if (active != '\0') {
-    ScreenGrab_Save(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x20)))));
+    ScreenGrab_Save((char *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x20))))));
   }
-  return 0;
+  return;
+
 }

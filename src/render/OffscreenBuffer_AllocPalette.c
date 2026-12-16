@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_AllocPalette
  * Module    : render
- * Signature : uint32_t OffscreenBuffer_AllocPalette(int32_t * data)
+ * Signature : void OffscreenBuffer_AllocPalette(PaletteDesc * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBuffer_AllocPalette(int32_t * data)
+void OffscreenBuffer_AllocPalette(PaletteDesc * d)
 {
+  int32_t * data = (int32_t *)igi_ptr((uintptr_t)(d));
   uint8_t * bytePtr1;
   uint8_t * bytePtr2;
   uint8_t byteValue3;
@@ -49,5 +50,6 @@ uint32_t OffscreenBuffer_AllocPalette(int32_t * data)
     *uintPtr6 = ((uint16_t)(*bytePtr1 & 0xf8) << 5 | byteValue3 & 0xfffc) << 3 | (uint16_t)(*bytePtr2 >> 3);
     uintPtr6 = uintPtr6 + 1;
   } while ((int32_t)bytePtr4 < 0xbc8e01);
-  return 0;
+  return;
+
 }

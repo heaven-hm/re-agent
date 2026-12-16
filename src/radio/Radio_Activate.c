@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Activate
  * Module    : radio
- * Signature : uint32_t Radio_Activate(int32_t result)
+ * Signature : void Radio_Activate(Radio * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "radio.h"
 
-uint32_t Radio_Activate(int32_t result)
+void Radio_Activate(Radio * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   uint16_t type;
   int32_t activateEvent;
   uint8_t stackBytes_c0 [64];
@@ -27,9 +28,10 @@ uint32_t Radio_Activate(int32_t result)
     type = ExplodeObject_GetType();
     activateEvent = Level_GetActivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + activateEvent * 0x180])(result);
-    Task_GetName(stackBytes_c0,result);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(result));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,result + 0x240);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(result + 0x240));
   }
-  return 0;
+  return;
+
 }

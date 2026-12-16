@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_Render
  * Module    : flatsky
- * Signature : uint32_t FlatSky_Render(int32_t text)
+ * Signature : void FlatSky_Render(FlatSky * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "flatsky.h"
 
-uint32_t FlatSky_Render(int32_t text)
+void FlatSky_Render(FlatSky * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -116,8 +117,8 @@ uint32_t FlatSky_Render(int32_t text)
     stackFloat_3b4 = stackFloat_44c;
     stackFloat_3b0 = stackFloat_448;
     stackFloat_3ac = stackFloat_444;
-    TransContext_ProjectView(&stackFloat_464,&stackFloat_3b4);
-    TransContext_ProjectView(&stackFloat_440,&stackFloat_3ec);
+    TransContext_ProjectView((float *)(uintptr_t)(&stackFloat_464), (const float *)(uintptr_t)(&stackFloat_3b4));
+    TransContext_ProjectView((float *)(uintptr_t)(&stackFloat_440), (const float *)(uintptr_t)(&stackFloat_3ec));
     afStack_414[0] = globalData_00bcabb8;
     afStack_414[1] = globalData_00bcabbc;
     afStack_414[2] = _globalData_00bcabc0 + globalData_00bcabb8;
@@ -128,7 +129,7 @@ uint32_t FlatSky_Render(int32_t text)
     stackFloat_428 = stackFloat_43c - stackFloat_460;
     stackFloat_3fc = afStack_414[2];
     stackFloat_3f8 = stackFloat_400;
-    Vec2_Normalize(&stackFloat_42c);
+    Vec2_Normalize((float *)(uintptr_t)(&stackFloat_42c));
     stackFloat_434 = -stackFloat_42c;
     stackFloat_438 = stackFloat_428;
     stackFloat_468 = -1.0;
@@ -178,8 +179,8 @@ uint32_t FlatSky_Render(int32_t text)
       } while (intValue6 != 0);
       stackFloat_420 = _globalData_00bcabc8 + globalData_00bcabb8;
       stackFloat_41c = _globalData_00bcabcc + globalData_00bcabbc;
-      for (intValue6 = Task_FindChild(text,((uint32_t)(((uint64_t)((int16_t)((uint32_t)floatPtr5 >> 0x10)) << 16) | ((uint64_t)(globalData_00ba1fdc) & 0xFFFFULL))));
-          intValue6 != 0; intValue6 = Task_FindNext(intValue6,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00ba1fdc) & 0xFFFFULL))))) {
+      for (intValue6 = Task_FindChild((Task *)(uintptr_t)(text), (uint16_t)(((uint32_t)(((uint64_t)((int16_t)((uint32_t)floatPtr5 >> 0x10)) << 16) | ((uint64_t)(globalData_00ba1fdc) & 0xFFFFULL)))));
+          intValue6 != 0; intValue6 = Task_FindNext((Task *)(uintptr_t)(intValue6), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00ba1fdc) & 0xFFFFULL)))))) {
         intValue7 = 0x1a;
         floatPtr5 = afStack_3a4;
         do {
@@ -234,5 +235,6 @@ uint32_t FlatSky_Render(int32_t text)
       }
     }
   }
-  return 0;
+  return;
+
 }

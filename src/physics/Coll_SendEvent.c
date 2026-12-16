@@ -44,11 +44,11 @@ uint32_t Coll_SendEvent(int32_t task, uint32_t slot, uint32_t arg, double * para
   double localVar_18;
   double localVar_10;
 
-  DynCube_UpdateSlotCounts(task,tree);
+  DynCube_UpdateSlotCounts((Terrain *)(uintptr_t)(task), (int)(tree));
   if (*(int16_t *)(task + 0x118 + ((slot & 0xff) + tree * 0xfe) * 2) == 0) {
     return 0;
   }
-  DynCube_UpdateStart(task,tree);
+  DynCube_UpdateStart((Terrain *)(uintptr_t)(task), (int)(tree));
   doubleValue1 = *param;
   doublePtr11 = param;
   doublePtr16 = &localVar_20;
@@ -82,7 +82,7 @@ uint32_t Coll_SendEvent(int32_t task, uint32_t slot, uint32_t arg, double * para
       localVar_54 = (uint32_t)(int64_t)ROUND(doubleValue3 * (doubleValue1 + (*param - localVar_38)));
       uintValue4 = localVar_54;
       localVar_54 = (uint32_t)(int64_t)ROUND(doubleValue3 * (doubleValue1 + (param[1] - localVar_30)));
-      intValue9 = CellMask_Test(uintValue6,uintValue4,localVar_54);
+      intValue9 = CellMask_Test((CellMask *)(uintptr_t)(uintValue6), (int)(uintValue4), (int)(localVar_54));
       if (intValue9 == 0) {
         return 0;
       }

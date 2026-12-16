@@ -3,7 +3,7 @@
  *
  * Name      : Sprite3D_Shutdown
  * Module    : render
- * Signature : uint32_t Sprite3D_Shutdown(void)
+ * Signature : void Sprite3D_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "render.h"
 
-uint32_t Sprite3D_Shutdown(void)
+void Sprite3D_Shutdown(void)
 {
   uint16_t extraOutVar;
 
-  Pool_Free(&globalData_00c28fa0);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00c28f98) & 0xFFFFULL))));
-  return 0;
+  Pool_Free((Pool *)(uintptr_t)(&globalData_00c28fa0));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00c28f98) & 0xFFFFULL)))));
+  return;
+
 }

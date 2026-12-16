@@ -3,7 +3,7 @@
  *
  * Name      : Lensflare_Init
  * Module    : camera
- * Signature : uint32_t Lensflare_Init(void)
+ * Signature : void Lensflare_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-uint32_t Lensflare_Init(void)
+void Lensflare_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -54,8 +54,8 @@ uint32_t Lensflare_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a83968) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(LensflareItem_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a83968) & 0xFFFFULL))),rootType);
-  globalData_00a8389c = ParamTable_New(3);
-  globalData_00a83970 = ParamTable_New(4);
+  globalData_00a8389c = ParamTable_New((int)(3));
+  globalData_00a83970 = ParamTable_New((int)(4));
   rootType = Param_Real32();
   globalData_00a83898 = ParamType_New(string_RangeReal32_0054f018,rootType);
   rootType = Param_Real32x3(7,0);
@@ -71,7 +71,7 @@ uint32_t Lensflare_Init(void)
   ParamTable_Add(globalData_00a83970,localVar_d8,localVar_b4,rootType);
   rootType = Param_Int32(7,0);
   ParamTable_Add(globalData_00a83970,localVar_d8,localVar_9c,rootType);
-  Random_Init(&globalData_00a83888);
+  Random_Init((Random *)(uintptr_t)(&globalData_00a83888));
   uintPtr2 = &globalData_00ba1e20;
   for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
     *uintPtr2 = 0;
@@ -88,5 +88,6 @@ uint32_t Lensflare_Init(void)
     *uintPtr2 = 0;
     uintPtr2 = uintPtr2 + 1;
   }
-  return 0;
+  return;
+
 }

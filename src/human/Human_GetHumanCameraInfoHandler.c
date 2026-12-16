@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetHumanCameraInfoHandler
  * Module    : human
- * Signature : uint32_t Human_GetHumanCameraInfoHandler(int32_t human, uint32_t * info)
+ * Signature : void Human_GetHumanCameraInfoHandler(Human * h, HumanCameraInfo * arg2)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "human.h"
 
-uint32_t Human_GetHumanCameraInfoHandler(int32_t human, uint32_t * info)
+void Human_GetHumanCameraInfoHandler(Human * h, HumanCameraInfo * arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
   uint32_t * uintPtr4;
 
   intValue1 = *(int32_t *)(human + 0x4ec);
-  HumanView_GetEye(info,intValue1);
-  HumanView_GetMatrix(info + 6,*(uint32_t *)(human + 0x4ec));
+  HumanView_GetEye((double *)(uintptr_t)(info), (HumanView *)(uintptr_t)(intValue1));
+  HumanView_GetMatrix((Matrix *)(uintptr_t)(info + 6), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
   info[0x10] = *(uint32_t *)(uintptr_t)(int64_t)((intValue1 + 0x1e4));
   uintPtr3 = (uint32_t *)(human + 0x78);
   uintPtr4 = info + 0x11;
@@ -58,5 +60,6 @@ uint32_t Human_GetHumanCameraInfoHandler(int32_t human, uint32_t * info)
   if (*(char *)(human + 0x4f4) != '\0') {
     info[0x1c] = 2;
   }
-  return 0;
+  return;
+
 }

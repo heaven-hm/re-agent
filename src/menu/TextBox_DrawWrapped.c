@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_DrawWrapped
  * Module    : menu
- * Signature : int32_t TextBox_DrawWrapped(int32_t coordX, int32_t coordY, uint32_t scale, int32_t width, uint32_t height, char * text, uint32_t font, int32_t task, uint32_t alpha)
+ * Signature : int TextBox_DrawWrapped(int x, int y, float arg3, int arg4, int arg5, const char * s, Sprite * arg7, Text * t, float arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,17 @@
  */
 #include "menu.h"
 
-int32_t TextBox_DrawWrapped(int32_t coordX, int32_t coordY, uint32_t scale, int32_t width, uint32_t height, char * text, uint32_t font, int32_t task, uint32_t alpha)
+int TextBox_DrawWrapped(int x, int y, float arg3, int arg4, int arg5, const char * s, Sprite * arg7, Text * t, float arg9)
 {
+  int32_t coordX = (int32_t)(x);
+  int32_t coordY = (int32_t)(y);
+  uint32_t scale = (uint32_t)(arg3);
+  int32_t width = (int32_t)(arg4);
+  uint32_t height = (uint32_t)(arg5);
+  char * text = (char *)igi_ptr((uintptr_t)(s));
+  uint32_t font = (uint32_t)igi_guest_addr((const void *)(arg7));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t alpha = (uint32_t)(arg9);
   char charValue1;
   bool byteValue2;
   int32_t intValue3;
@@ -57,7 +66,7 @@ int32_t TextBox_DrawWrapped(int32_t coordX, int32_t coordY, uint32_t scale, int3
     byteValue2 = true;
     localVar_200[intValue3] = '\0';
 label_0041b043:
-    intValue3 = Sprite_StringWidth(font,localVar_200);
+    intValue3 = Sprite_StringWidth((Sprite *)(uintptr_t)(font), (const char *)(uintptr_t)(localVar_200));
     if (intValue3 < height2) {
       uintValue4 = 0xffffffff;
       height2 = height2 - intValue3;
@@ -123,14 +132,15 @@ label_0041b043:
         charPtr10 = charPtr10 + 1;
       }
     }
-    Text_SetString(task,localVar_200);
+    Text_SetString((Text *)(uintptr_t)(task), (const char *)(uintptr_t)(localVar_200));
     *(float *)(task + 4) = (float)localVar_20c;
     *(float *)(task + 8) = (float)localVar_208;
-    Text_DrawAlt(task);
+    Text_DrawAlt((Text *)(uintptr_t)(task));
     localVar_20c = localVar_20c + intValue3;
     if (byteValue2) {
       height2 = Sprite_GetHeight(font,localVar_100);
-      return height2 + localVar_208;
+      return (int)(height2 + localVar_208);
     }
   } while( true );
+
 }

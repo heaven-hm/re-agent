@@ -13,16 +13,15 @@
 extern "C" {
 #endif
 
-uint32_t RotatingObject_Changed();
-uint32_t RotatingObject_Close();
-uint32_t RotatingObject_Create();
-uint32_t RotatingObject_Delete();
-uint32_t RotatingObject_GetParams();
-uint32_t RotatingObject_GetSoundInfo();
-uint32_t RotatingObject_Init();
-uint32_t RotatingObject_Run();
-uint32_t RotatingObject_Stop();
-
+void RotatingObject_Changed(RotatingObject * t);
+void RotatingObject_Close(void);
+void RotatingObject_Create(RotatingObject * t);
+void RotatingObject_Delete(RotatingObject * t);
+void RotatingObject_GetParams(void * t, void ** arg2);
+void RotatingObject_GetSoundInfo(RotatingObject * t, SoundInfo * arg2);
+void RotatingObject_Init(void);
+void RotatingObject_Run(RotatingObject * t);
+void RotatingObject_Stop(RotatingObject * t);
 #ifdef __cplusplus
 }
 #endif

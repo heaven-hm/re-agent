@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_Run
  * Module    : scameracontrol
- * Signature : uint32_t SCameraControl_Run(int32_t count)
+ * Signature : void SCameraControl_Run(SCameraControl * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "scameracontrol.h"
 
-uint32_t SCameraControl_Run(int32_t count)
+void SCameraControl_Run(SCameraControl * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   char expr;
   uint32_t type;
   long double floatValue3;
@@ -25,16 +26,17 @@ uint32_t SCameraControl_Run(int32_t count)
   type = Terminal_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(count);
   if (*(char *)(count + 400) == '\0') {
-    expr = VarString_HasExpr(count + 0x2a4);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(count + 0x2a4));
     if (expr != '\0') {
-      floatValue3 = (long double)VarString_EvalReal(count + 0x2a4,count);
+      floatValue3 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(count + 0x2a4), (Task *)(uintptr_t)(count));
       stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue3);
       *(uint8_t *)(count + 0x2a0) = stackUint_8;
-      return 0;
+      return;
     }
   }
   else {
     *(uint8_t *)(count + 0x2a0) = 0;
   }
-  return 0;
+  return;
+
 }

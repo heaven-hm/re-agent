@@ -3,7 +3,7 @@
  *
  * Name      : Human_DeleteHandler
  * Module    : human
- * Signature : uint32_t Human_DeleteHandler(int32_t human)
+ * Signature : void Human_DeleteHandler(Human * h)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,35 @@
  */
 #include "human.h"
 
-uint32_t Human_DeleteHandler(int32_t human)
+void Human_DeleteHandler(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t taskList3;
   int32_t deactivateEvent;
   int32_t * ptrVal3;
 
-  taskList3 = Game_GetTaskList3(human);
-  QTaskList_Remove(taskList3);
-  QTaskList_Remove(globalData_005bdc24,human);
-  AIDetection_Remove(human);
-  HumanCamera_RemoveHuman(human);
-  Human_RemoveRefs(human);
+  taskList3 = Game_GetTaskList3();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)(globalData_005bdc24), (void *)(uintptr_t)(human));
+  AIDetection_Remove((void *)(uintptr_t)(human));
+  HumanCamera_RemoveHuman((Task *)(uintptr_t)(human));
+  Human_RemoveRefs((Human *)(uintptr_t)(human));
   ptrVal3 = (int32_t *)(human + 0x854);
   deactivateEvent = 0x20;
   do {
     if (*ptrVal3 != 0) {
-      Text_Free(*ptrVal3);
+      Text_Free((Text *)(uintptr_t)(*ptrVal3));
     }
     ptrVal3 = ptrVal3 + 1;
     deactivateEvent = deactivateEvent + -1;
   } while (deactivateEvent != 0);
-  deactivateEvent = Task_GetId(human);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(human));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(human + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(human + 0x1c)])(human);
     }
   }
-  return 0;
+  return;
+
 }

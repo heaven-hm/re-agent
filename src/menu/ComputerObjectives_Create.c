@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_Create
  * Module    : menu
- * Signature : uint32_t ComputerObjectives_Create(int32_t object)
+ * Signature : void ComputerObjectives_Create(ComputerObjectives * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjectives_Create(int32_t object)
+void ComputerObjectives_Create(ComputerObjectives * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   float floatValue2;
   int32_t get;
@@ -32,32 +33,31 @@ uint32_t ComputerObjectives_Create(int32_t object)
   mode = *(int32_t *)(mode + 4);
   mode2 = Display_GetMode();
   mode2 = *(int32_t *)(mode2 + 8);
-  uintValue6 = MenuItemTask_New(object);
-  ComputerMenu_SetPanel(uintValue6);
+  uintValue6 = MenuItemTask_New((void *)(uintptr_t)(object));
+  ComputerMenu_SetPanel((Task *)(uintptr_t)(uintValue6));
   mapEnabled = Computer_IsMapEnabled();
   if (mapEnabled != 0) {
     font = Resource_Load(&globalData_0053f6fc,0,1,ComputerObjectives_OnTab);
-    font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,font);
-    ComputerTextItem_New(uintValue6,1,0,0,0,0,0,(float)mode * 0.1,(float)mode2 * 0.80833334,font);
+    font = MenuManager_FindFont((MenuManager *)(uintptr_t)((MenuManager *)(*(uint32_t *)(globalData_00bc2360 + 0x120))), (const char *)(uintptr_t)((const char *)(string_font3_fnt_0053b55c)));
+    ComputerTextItem_New((Task *)(uintptr_t)((Task *)(uintValue6)), (int)((int)(1)), (int)((int)(0)), (int)((int)(0)), (int)((int)(0)), (int)((int)(0)), (char)((char)(0)), (float)((float)((float)mode * 0.1)), (float)((float)((float)mode2 * 0.80833334)), (Sprite *)(uintptr_t)((Sprite *)(font)), (const char *)(uintptr_t)((const char *)0), (int)((int)0), (void *)(uintptr_t)((void *)0));
   }
   floatValue1 = (float)mode2;
   floatValue2 = (float)mode;
   font = Resource_Load(&globalData_0053f714,0,1,ComputerObjectives_OnTab);
-  font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,font);
-  ComputerTextItem_New(uintValue6,2,0,0,0,0,0,floatValue2 * 0.1,floatValue1 * 0.775,font);
+  font = MenuManager_FindFont((MenuManager *)(uintptr_t)((MenuManager *)(*(uint32_t *)(globalData_00bc2360 + 0x120))), (const char *)(uintptr_t)((const char *)(string_font3_fnt_0053b55c)));
+  ComputerTextItem_New((Task *)(uintptr_t)((Task *)(uintValue6)), (int)((int)(2)), (int)((int)(0)), (int)((int)(0)), (int)((int)(0)), (int)((int)(0)), (char)((char)(0)), (float)((float)(floatValue2 * 0.1)), (float)((float)(floatValue1 * 0.775)), (Sprite *)(uintptr_t)((Sprite *)(font)), (const char *)(uintptr_t)((const char *)0), (int)((int)0), (void *)(uintptr_t)((void *)0));
   mode = Computer_IsMapEnabled();
   if (mode != 0) {
     mode = 0;
     uintPtr9 = (uint32_t *)(object + 0x20);
     do {
       font = ComputerButtonItem_New
-                        (uintValue6,mode + 3,0,0,0,0,0,floatValue2 * -0.125,floatValue1 * -0.16666667,0,0,
-                         &globalData_00567c74,get + 0x2b8,get + 0x2d0,get + 0x2d0,
-                         ComputerObjectives_OnSelect);
+                        ((Task *)(uintptr_t)(uintValue6), (int)(mode + 3), (int)(0), (int)(0), (int)(0), (int)(0), (char)(0), (float)(floatValue2 * -0.125), (float)(floatValue1 * -0.16666667), (char)(0), (Sprite *)(uintptr_t)(0), (const char *)(uintptr_t)(&globalData_00567c74), (Sprite *)(uintptr_t)(get + 0x2b8), (Sprite *)(uintptr_t)(get + 0x2d0), (Sprite *)(uintptr_t)(get + 0x2d0), (void *)(uintptr_t)(ComputerObjectives_OnSelect));
       *uintPtr9 = font;
       mode = mode + 1;
       uintPtr9 = uintPtr9 + 1;
     } while (mode < 6);
   }
-  return 0;
+  return;
+
 }

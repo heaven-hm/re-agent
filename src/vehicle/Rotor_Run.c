@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_Run
  * Module    : vehicle
- * Signature : uint32_t Rotor_Run(int32_t object)
+ * Signature : void Rotor_Run(Part * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_Run(int32_t object)
+void Rotor_Run(Part * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t intValue1;
   char * charPtr2;
   int32_t * ptrVal3;
@@ -63,7 +64,7 @@ uint32_t Rotor_Run(int32_t object)
     stackUint_18 = 0;
     stackFloat_14 = (float)(floatValue7 * (long double)floatValue4);
     stackFloat_10 = floatValue4;
-    Body_AddForce(intValue1 + 0xf0,&stackUint_18);
+    Body_AddForce((Body *)(uintptr_t)(intValue1 + 0xf0), (BodyForce *)(uintptr_t)(&stackUint_18));
   }
   if ((*(float *)(intValue1 + 0x720) != 0.0) &&
      (((charPtr2[1] != '\0' || (*charPtr2 != '\0')) && (*(int32_t *)(intValue1 + 0x1b8) == 0)))) {
@@ -81,7 +82,7 @@ uint32_t Rotor_Run(int32_t object)
     else {
       stackFloat_30 = -(*(float *)(*(int32_t *)(intValue1 + 0x1b4) + 8) * *(float *)(intValue1 + 0x720) * 2.5);
     }
-    Body_AddForce(intValue1 + 0xf0,&stackFloat_30);
+    Body_AddForce((Body *)(uintptr_t)(intValue1 + 0xf0), (BodyForce *)(uintptr_t)(&stackFloat_30));
   }
   *(float *)(object + 0x138) =
        (float)*(int32_t *)(charPtr2 + 0xc) * *(float *)(charPtr2 + 8) * *(float *)(intValue1 + 0x720) +
@@ -105,5 +106,6 @@ uint32_t Rotor_Run(int32_t object)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

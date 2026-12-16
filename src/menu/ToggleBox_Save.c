@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Save
  * Module    : menu
- * Signature : uint32_t ToggleBox_Save(int32_t textBox)
+ * Signature : void ToggleBox_Save(ToggleBox * tb)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Save(int32_t textBox)
+void ToggleBox_Save(ToggleBox * tb)
 {
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
   int32_t saveEvent;
   uint32_t * uintPtr5;
 
-  expr = VarString_HasExpr(textBox + 0xfc);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(textBox + 0xfc));
   if (expr != '\0') {
     MenuExpr_Eval(textBox + 0xfc,textBox);
   }
@@ -47,5 +48,6 @@ uint32_t ToggleBox_Save(int32_t textBox)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

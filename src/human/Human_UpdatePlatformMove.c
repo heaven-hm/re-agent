@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdatePlatformMove
  * Module    : human
- * Signature : uint32_t Human_UpdatePlatformMove(int32_t human)
+ * Signature : void Human_UpdatePlatformMove(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_UpdatePlatformMove(int32_t human)
+void Human_UpdatePlatformMove(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   uint32_t event14;
   float * floatPtr3;
@@ -50,7 +51,7 @@ uint32_t Human_UpdatePlatformMove(int32_t human)
   *(uint32_t *)(human + 0x758) = 0;
   *(uint32_t *)(human + 0x764) = 0;
   if ((intValue1 == 0) && (intValue1 = Human_GetGround(human), intValue1 == 0)) {
-    return 0;
+    return;
   }
   event14 = Game_GetEvent14();
   if ((&globalData_00a96ae0)[(event14 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] != 0) {
@@ -82,9 +83,9 @@ uint32_t Human_UpdatePlatformMove(int32_t human)
         floatPtr3 = floatPtr3 + 1;
         floatPtr4 = floatPtr4 + 1;
       }
-      Matrix_GetEuler(stackFloatPtr_50,(uint32_t *)(human + 0x75c),human + 0x760,
-                          (uint32_t *)(human + 0x764));
+      Matrix_GetEuler((const Matrix *)(uintptr_t)(stackFloatPtr_50), (float *)(uintptr_t)((uint32_t *)(human + 0x75c)), (float *)(uintptr_t)(human + 0x760), (float *)(uintptr_t)((uint32_t *)(human + 0x764)));
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_Init
  * Module    : render
- * Signature : uint32_t RenderMode_Init(void)
+ * Signature : void RenderMode_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t RenderMode_Init(void)
+void RenderMode_Init(void)
 {
   int32_t intValue1;
   uint32_t * uintPtr2;
@@ -37,5 +37,6 @@ uint32_t RenderMode_Init(void)
   }
   globalData_00942304 = 8;
   globalData_00a94a64 = 0xffffffff;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GunShotEffect_ParseArgs
  * Module    : weapon
- * Signature : uint32_t GunShotEffect_ParseArgs(uint32_t task, int32_t * valueA)
+ * Signature : void GunShotEffect_ParseArgs(void * t, ParseArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t GunShotEffect_ParseArgs(uint32_t task, int32_t * valueA)
+void GunShotEffect_ParseArgs(void * t, ParseArg * a)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
   char charValue1;
   int32_t intValue2;
   uint8_t * uintPtr3;
@@ -30,14 +32,14 @@ uint32_t GunShotEffect_ParseArgs(uint32_t task, int32_t * valueA)
   intValue2 = valueA[2];
   uintPtr3 = (uint8_t *)*valueA;
   intValue6 = valueA[1];
-  argInt = Script_GetArgInt(intValue6,intValue2);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(intValue6), (int)(intValue2));
   *uintPtr3 = argInt;
-  argInt = Script_GetArgInt(intValue6,intValue2 + 1);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(intValue6), (int)(intValue2 + 1));
   uintPtr3[1] = argInt;
   charPtr8 = uintPtr3 + 2;
   Script_GetArgString(intValue6,intValue2 + 2,charPtr8,0x18);
   Script_GetArgString(intValue6,intValue2 + 3,uintPtr3 + 0x1a,0x18);
-  argReal = (long double)Script_GetArgReal(intValue6,intValue2 + 4);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue6), (int)(intValue2 + 4));
   *(float *)(uintPtr3 + 0x54) = (float)(argReal * (long double)4096.0);
   Script_GetArgString(intValue6,intValue2 + 5,uintPtr3 + 0x32,0x20);
   intValue6 = -1;
@@ -52,7 +54,7 @@ uint32_t GunShotEffect_ParseArgs(uint32_t task, int32_t * valueA)
     *(uint32_t *)(uintPtr3 + 0x58) = 0;
   }
   else {
-    uintValue5 = Game_AddTexture(charPtr8);
+    uintValue5 = Game_AddTexture((const char *)(uintptr_t)(charPtr8));
     *(uint32_t *)(uintPtr3 + 0x58) = uintValue5;
   }
   intValue6 = -1;
@@ -66,10 +68,11 @@ uint32_t GunShotEffect_ParseArgs(uint32_t task, int32_t * valueA)
   if (intValue6 == -2) {
     *(uint32_t *)(uintPtr3 + 0x5c) = 0;
     valueA[3] = (intValue2 + 6) - valueA[2];
-    return 0;
+    return;
   }
-  uintValue5 = Game_AddTexture(uintPtr3 + 0x1a);
+  uintValue5 = Game_AddTexture((const char *)(uintptr_t)(uintPtr3 + 0x1a));
   *(uint32_t *)(uintPtr3 + 0x5c) = uintValue5;
   valueA[3] = (intValue2 + 6) - valueA[2];
-  return 0;
+  return;
+
 }

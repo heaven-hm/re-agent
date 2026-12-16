@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_GetInput
  * Module    : menu
- * Signature : int32_t MenuManager_GetInput(int32_t minimap)
+ * Signature : MenuInput * MenuManager_GetInput(MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "menu.h"
 
-int32_t MenuManager_GetInput(int32_t minimap)
+MenuInput * MenuManager_GetInput(MenuManager * mm)
 {
-  return minimap + 0x27cc;
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
+  return (MenuInput *)igi_guest_ptr((uint32_t)(minimap + 0x27cc));
+
 }

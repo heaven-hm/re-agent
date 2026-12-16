@@ -3,7 +3,7 @@
  *
  * Name      : AIFireAtNode_Update
  * Module    : ai
- * Signature : uint32_t AIFireAtNode_Update(int32_t param1, int32_t param2)
+ * Signature : void AIFireAtNode_Update(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 0.222, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIFireAtNode_Update(int32_t param1, int32_t param2)
+void AIFireAtNode_Update(HumanAI * ai, AIAction * a)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
   int32_t intValue2;
   char charValue3;
@@ -25,44 +27,45 @@ uint32_t AIFireAtNode_Update(int32_t param1, int32_t param2)
   int32_t aiStack_8 [2];
 
   intValue1 = *(int32_t *)(param2 + 0x28);
-  get = WeaponSlots_Get(*(int32_t *)(param1 + 0x14) + 0x4c4,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(*(int32_t *)(param1 + 0x14) + 0x4c4), (int)(0));
   Debug_Log
             (param1,0xffffffff,string_Fire_At_Node_d_d_00541cb4,*(uint32_t *)(intValue1 + 8),
              *(uint32_t *)(intValue1 + 0xc));
   intValue2 = *(int32_t *)(intValue1 + 0xc);
   *(int32_t *)(intValue1 + 0xc) = intValue2 + -1;
   if ((intValue2 < 0) || (get == 0)) {
-    HumanAI_EndAction(param1,param2);
+    HumanAI_EndAction((HumanAI *)(uintptr_t)(param1), (AIAction *)(uintptr_t)(param2));
   }
   else {
-    Weapon_GetAmmo(get,aiStack_8);
+    Weapon_GetAmmo((Task *)(uintptr_t)(get), (int *)(uintptr_t)(aiStack_8));
     if (aiStack_8[0] == 0) {
       if (*(char *)(intValue1 + 0x18) != '\0') {
         *(uint32_t *)(param1 + 0x3c94) = 0x3f800000;
-        return 0;
+        return;
       }
       Weapon_UseAmmo(get,1);
       *(uint8_t *)(intValue1 + 0x19) = 0;
     }
-    node = Graph_GetNode(*(uint32_t *)(param1 + 0x3b6c),*(uint32_t *)(intValue1 + 8));
-    Graph_GetNodePos(param1 + 0x3e88,node);
+    node = Graph_GetNode((Graph *)(uintptr_t)(*(uint32_t *)(param1 + 0x3b6c)), (int)(*(uint32_t *)(intValue1 + 8)));
+    Graph_GetNodePos((Vec3d *)(uintptr_t)(param1 + 0x3e88), (GraphNode *)(uintptr_t)(node));
     if (*(char *)(intValue1 + 0x19) == '\0') {
-      AICombat_StartBurst(param1,0);
+      AICombat_StartBurst((HumanAI *)(uintptr_t)(param1), (char)(0));
       *(uint8_t *)(intValue1 + 0x19) = 1;
       if (*(char *)(intValue1 + 0x19) == '\0') {
-        return 0;
+        return;
       }
     }
     if (-1 < *(int32_t *)(intValue1 + 0x14)) {
       *(int32_t *)(intValue1 + 0x14) = *(int32_t *)(intValue1 + 0x14) + -1;
-      return 0;
+      return;
     }
-    charValue3 = AICombat_Fire(param1);
+    charValue3 = AICombat_Fire((HumanAI *)(uintptr_t)(param1));
     if (charValue3 != '\0') {
       *(uint8_t *)(intValue1 + 0x19) = 0;
       *(uint32_t *)(intValue1 + 0x14) = *(uint32_t *)(intValue1 + 0x10);
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

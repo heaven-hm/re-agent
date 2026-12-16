@@ -3,7 +3,7 @@
  *
  * Name      : Anim_SetTime
  * Module    : anim
- * Signature : uint32_t Anim_SetTime(uint32_t object, uint32_t track, uint32_t time)
+ * Signature : void Anim_SetTime(BoneObj * o, int arg2, float arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,15 @@
  */
 #include "anim.h"
 
-uint32_t Anim_SetTime(uint32_t object, uint32_t track, uint32_t time)
+void Anim_SetTime(BoneObj * o, int arg2, float arg3)
 {
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
+  uint32_t track = (uint32_t)(arg2);
+  uint32_t time = (uint32_t)(arg3);
   int32_t inst;
 
-  inst = Anim_GetInst(object,track);
+  inst = Anim_GetInst((BoneObj *)(uintptr_t)(object), (int)(track));
   *((uint32_t *)igi_ptr((uintptr_t)((inst + 0x2c)))) = time;
-  return 0;
+  return;
+
 }

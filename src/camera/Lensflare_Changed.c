@@ -3,7 +3,7 @@
  *
  * Name      : Lensflare_Changed
  * Module    : camera
- * Signature : uint32_t Lensflare_Changed(int32_t length)
+ * Signature : void Lensflare_Changed(Lensflare * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t Lensflare_Changed(int32_t length)
+void Lensflare_Changed(Lensflare * l)
 {
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   int16_t type;
   int32_t byId;
 
@@ -35,7 +36,7 @@ uint32_t Lensflare_Changed(int32_t length)
     }
   }
   else {
-    byId = Task_FindById(*((int32_t *)igi_ptr((uintptr_t)((length + 0x84)))));
+    byId = Task_FindById((int)(*((int32_t *)igi_ptr((uintptr_t)((length + 0x84))))));
     if (byId != 0) {
       type = Dirlight_GetType();
       if (*((int16_t *)igi_ptr((uintptr_t)((byId + 0x1c)))) == type) {
@@ -45,9 +46,10 @@ uint32_t Lensflare_Changed(int32_t length)
         *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x30))));
         *((uint32_t *)igi_ptr((uintptr_t)((length + 0x7c)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x34))));
         *((uint32_t *)igi_ptr((uintptr_t)((length + 0x80)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x38))));
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

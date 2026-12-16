@@ -22,14 +22,14 @@ uint32_t AI_AnimationDNotFound(int32_t param1, int32_t param2)
   *(uint8_t *)(param2 + 0x33d) = 0;
   *(uint8_t *)(param2 + 0x696) = 0;
   if (*(int32_t *)(param2 + 0xcfc) == -1) {
-    Human_PlayAnimSlot(param2,*(uint32_t *)(param1 + 0x10),0);
+    Human_PlayAnimSlot((Human *)(uintptr_t)(param2), (int)(*(uint32_t *)(param1 + 0x10)), (float)(0));
     *(CodePointer **)(param1 + 0x14) = SoldierFemale_StandUpdate;
     return 0;
   }
-  intValue1 = Anim_Exists(param2 + 0x68,0,*(int32_t *)(param2 + 0xcfc));
+  intValue1 = Anim_Exists((BoneObj *)(uintptr_t)(param2 + 0x68), (int)(0), (int)(*(int32_t *)(param2 + 0xcfc)));
   if (intValue1 == 0) {
-    Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(param2 + 0xcfc));
-    Human_PlayAnimSlot(param2,*(uint32_t *)(param1 + 0x10),0);
+    Warning_Show((const char *)(uintptr_t)(string_Animation_d_not_found_0053e628), *(uint32_t *)(param2 + 0xcfc));
+    Human_PlayAnimSlot((Human *)(uintptr_t)(param2), (int)(*(uint32_t *)(param1 + 0x10)), (float)(0));
     *(CodePointer **)(param1 + 0x14) = SoldierFemale_StandUpdate;
     return 0;
   }

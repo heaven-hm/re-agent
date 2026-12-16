@@ -20,14 +20,14 @@ uint32_t MeshBatch_Add(int32_t list, uint32_t mesh, int32_t verts)
   int32_t intValue1;
 
   if (0xffff < (&globalData_00721560)[list * 0x3ea] + verts) {
-    MeshBatch_Flush(list);
+    MeshBatch_Flush((int)(list));
   }
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_007205c0 + (&globalData_00721564)[list * 0x3ea] * 4 + list * 0xfa8)))) = mesh;
   intValue1 = (&globalData_00721564)[list * 0x3ea];
   (&globalData_00721564)[list * 0x3ea] = intValue1 + 1;
   (&globalData_00721560)[list * 0x3ea] = (&globalData_00721560)[list * 0x3ea] + verts;
   if (intValue1 + 1 == 1000) {
-    MeshBatch_Flush(list);
+    MeshBatch_Flush((int)(list));
   }
   return 0;
 }

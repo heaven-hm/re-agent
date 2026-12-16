@@ -46,8 +46,8 @@ uint32_t Human_ApplyLook(double human)
     localVar_20 = *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x78));
     localVar_1c = *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x84));
     localVar_18 = *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x90));
-    Quat_SetAxisAngle(localVar_14,&localVar_20,localVar_24);
-    Bone_Rotate(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x70)) + 0x84,localVar_14,0,0x32,0x32);
+    Quat_SetAxisAngle((Quat *)(uintptr_t)(localVar_14), (const Vec3f *)(uintptr_t)(&localVar_20), (float)(localVar_24));
+    Bone_Rotate((Bone *)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x70)) + 0x84), (const Quat *)(uintptr_t)(localVar_14), (int)(0), (int)(0x32), (int)(0x32));
     if (-0.95993114 <= floatValue1) {
       if (floatValue1 <= 0.95993114) goto label_0048a0cc;
       floatValue1 = floatValue1 - 0.95993114;
@@ -59,8 +59,8 @@ uint32_t Human_ApplyLook(double human)
       localVar_20 = *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x78));
       localVar_1c = *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x84));
       localVar_18 = *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x90));
-      Quat_SetAxisAngle(localVar_14,&localVar_20,floatValue1);
-      Bone_Rotate(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x70)) + 0x210,localVar_14,0,0x32,0x32);
+      Quat_SetAxisAngle((Quat *)(uintptr_t)(localVar_14), (const Vec3f *)(uintptr_t)(&localVar_20), (float)(floatValue1));
+      Bone_Rotate((Bone *)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x70)) + 0x210), (const Quat *)(uintptr_t)(localVar_14), (int)(0), (int)(0x32), (int)(0x32));
     }
   }
 label_0048a0cc:
@@ -83,8 +83,8 @@ label_0048a0cc:
       localVar_1c = localVar_1c * floatValue1;
       localVar_18 = localVar_18 * floatValue1;
     }
-    Quat_SetAxisAngle(localVar_14,&localVar_20,human);
-    Bone_Rotate(*(int32_t *)(intValue4 + 0x70) + 0x84,localVar_14,0,0x32,0x32);
+    Quat_SetAxisAngle((Quat *)(uintptr_t)(localVar_14), (const Vec3f *)(uintptr_t)(&localVar_20), (float)(human));
+    Bone_Rotate((Bone *)(uintptr_t)(*(int32_t *)(intValue4 + 0x70) + 0x84), (const Quat *)(uintptr_t)(localVar_14), (int)(0), (int)(0x32), (int)(0x32));
     if (-0.95993114 <= floatValue2) {
       if (floatValue2 <= 0.95993114) {
         return 0;
@@ -105,8 +105,8 @@ label_0048a0cc:
         localVar_1c = localVar_1c * floatValue1;
         localVar_18 = localVar_18 * floatValue1;
       }
-      Quat_SetAxisAngle(localVar_14,&localVar_20,floatValue2);
-      Bone_Rotate(*(int32_t *)(intValue4 + 0x70) + 0x210,localVar_14,0,0x32,0x32);
+      Quat_SetAxisAngle((Quat *)(uintptr_t)(localVar_14), (const Vec3f *)(uintptr_t)(&localVar_20), (float)(floatValue2));
+      Bone_Rotate((Bone *)(uintptr_t)(*(int32_t *)(intValue4 + 0x70) + 0x210), (const Quat *)(uintptr_t)(localVar_14), (int)(0), (int)(0x32), (int)(0x32));
     }
   }
   return 0;

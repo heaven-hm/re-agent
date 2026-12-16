@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_DeleteHandler
  * Module    : physics
- * Signature : uint32_t PhysicsObj_DeleteHandler(void)
+ * Signature : void PhysicsObj_DeleteHandler(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_DeleteHandler(void)
+void PhysicsObj_DeleteHandler(void)
 {
-  Error_Show(string_PhysicsObj_delete_handler_must_b_0054e50c);
+  Error_Show((const char *)(uintptr_t)(string_PhysicsObj_delete_handler_must_b_0054e50c));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

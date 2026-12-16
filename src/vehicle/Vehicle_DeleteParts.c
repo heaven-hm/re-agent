@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_DeleteParts
  * Module    : vehicle
- * Signature : uint32_t Vehicle_DeleteParts(int32_t vector)
+ * Signature : void Vehicle_DeleteParts(Vehicle * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_DeleteParts(int32_t vector)
+void Vehicle_DeleteParts(Vehicle * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))) != 0) {
-    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))));
+    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8))))));
     *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))) = 0;
   }
-  return 0;
+  return;
+
 }

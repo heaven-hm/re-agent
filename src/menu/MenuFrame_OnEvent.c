@@ -30,7 +30,7 @@ uint32_t MenuFrame_OnEvent(int32_t param1, uint32_t param2)
     do {
       intValue1 = intValue1 + 1;
       Game_DataSymbolLoad(stackBytes_40,string_s_d_spr_0053b848,param1 + 0x54,intValue1);
-      sprite = MenuManager_FindSprite(*(uint32_t *)(param1 + 0x44),stackBytes_40);
+      sprite = MenuManager_FindSprite((MenuManager *)(uintptr_t)(*(uint32_t *)(param1 + 0x44)), (const char *)(uintptr_t)(stackBytes_40));
       *uintPtr5 = sprite;
       uintPtr5 = uintPtr5 + 1;
     } while (intValue1 < 8);

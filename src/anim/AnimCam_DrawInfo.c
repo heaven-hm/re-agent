@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_DrawInfo
  * Module    : anim
- * Signature : uint32_t AnimCam_DrawInfo(int32_t count)
+ * Signature : void AnimCam_DrawInfo(AnimCam * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,23 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_DrawInfo(int32_t count)
+void AnimCam_DrawInfo(AnimCam * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   uint8_t * uintPtr1;
   char charValue2;
   uint32_t localVar_4;
 
   localVar_4 = globalPointer_globalData_0054f494;
-  DebugText_SetCursor(0x14,5);
+  DebugText_SetCursor((int)(0x14), (int)(5));
   Debug_printf(&globalData_0053f730,count + 0x1a8);
-  DebugText_SetCursor(0x14,6);
+  DebugText_SetCursor((int)(0x14), (int)(6));
   Debug_printf(&globalData_0054f48c,*(uint32_t *)(count + 0x1b8));
-  DebugText_SetCursor(0x14,7);
+  DebugText_SetCursor((int)(0x14), (int)(7));
   Debug_printf(&globalData_0054f484,*(uint32_t *)(count + 0x1bc));
-  DebugText_SetCursor(0x14,8);
+  DebugText_SetCursor((int)(0x14), (int)(8));
   Debug_printf(string_U_2f_0054f47c,(double)*(float *)(count + 0x1f0));
-  DebugText_SetCursor(0x14,9);
+  DebugText_SetCursor((int)(0x14), (int)(9));
   Debug_printf(string_U_2f_0054f47c,(double)*(float *)(count + 0x1f0));
   uintPtr1 = localVar_4;
   charValue2 = (char)localVar_4 + (*(char *)(count + 0x214) != '\0') * -0x20;
@@ -39,21 +40,22 @@ uint32_t AnimCam_DrawInfo(int32_t count)
   igi_store_subpiece8((void *)&((__typeof__((const void *)&(localVar_4))){(const void *)&(localVar_4)}), 2, igi_subpiece32((const void *)&(uintPtr1), 2));
   igi_store_subpiece8((void *)&((__typeof__((const void *)&(localVar_4))){(const void *)&(localVar_4)}), 2, igi_subpiece8((const void *)&(localVar_4), 2) + (*(char *)(count + 0x216) != '\0') * -0x20);
   igi_store_subpiece8((void *)&((__typeof__((const void *)&(localVar_4))){(const void *)&(localVar_4)}), 3, igi_subpiece32((const void *)&(uintPtr1), 3));
-  DebugText_SetCursor(0x14,10);
+  DebugText_SetCursor((int)(0x14), (int)(10));
   Debug_printf(&globalData_0054f474,&localVar_4);
-  DebugText_SetCursor(0x14,0xb);
+  DebugText_SetCursor((int)(0x14), (int)(0xb));
   switch(igi_float_bits(*(uint32_t *)(count + 0x218))) {
   case 0u:
     Debug_printf();
-    return 0;
+    return;
   case 1065353216u:
     Debug_printf();
-    return 0;
+    return;
   case 1073741824u:
     Debug_printf();
-    return 0;
+    return;
   case 1077936128u:
     Debug_printf();
   }
-  return 0;
+  return;
+
 }

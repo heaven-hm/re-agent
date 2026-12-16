@@ -17,7 +17,6 @@
 
 uint32_t PhysicsObj_ContactImpulse(int32_t param1, uint32_t param2, uint32_t param3, uint32_t * param4, uint32_t param5, int32_t param6)
 {
-  Body_ApplyImpulse(param1 + 0xf0,param1 + 0x70,param2,param3,*param4,param5,
-                    *(uint32_t *)(param1 + 0x1c4 + param6 * 0x38));
+  Body_ApplyImpulse((Body *)(uintptr_t)(param1 + 0xf0), (const float *)(uintptr_t)(param1 + 0x70), (const float *)(uintptr_t)(param2), (const float *)(uintptr_t)(param3), (float)(*param4), (float)(param5), (float)(*(uint32_t *)(param1 + 0x1c4 + param6 * 0x38)));
   return 0;
 }

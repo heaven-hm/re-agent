@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DeinitModels
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_DeinitModels(void)
+ * Signature : void Direct3DRender_DeinitModels(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_DeinitModels(void)
+void Direct3DRender_DeinitModels(void)
 {
   int32_t intValue1;
   uint32_t * uintPtr2;
@@ -24,7 +24,7 @@ uint32_t Direct3DRender_DeinitModels(void)
   intValue3 = 0;
   if (globalData_0072350c < 1) {
     globalData_0072350c = 0;
-    return 0;
+    return;
   }
   uintPtr2 = &globalData_007ac0a0;
   do {
@@ -35,5 +35,6 @@ uint32_t Direct3DRender_DeinitModels(void)
     uintPtr2 = uintPtr2 + 9;
   } while (intValue3 < intValue1);
   globalData_0072350c = 0;
-  return 0;
+  return;
+
 }

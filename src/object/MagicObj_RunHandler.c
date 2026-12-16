@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_RunHandler
  * Module    : object
- * Signature : uint32_t MagicObj_RunHandler(int32_t object)
+ * Signature : void MagicObj_RunHandler(MagicObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t MagicObj_RunHandler(int32_t object)
+void MagicObj_RunHandler(MagicObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -40,5 +41,6 @@ uint32_t MagicObj_RunHandler(int32_t object)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

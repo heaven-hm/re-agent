@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_DrawOnMap
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_DrawOnMap(int32_t length, uint32_t * arg)
+ * Signature : void SCameraLens_DrawOnMap(SCameraLens * l, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_DrawOnMap(int32_t length, uint32_t * arg)
+void SCameraLens_DrawOnMap(SCameraLens * l, void ** arg2)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -54,13 +56,13 @@ uint32_t SCameraLens_DrawOnMap(int32_t length, uint32_t * arg)
       uintValue8 = *(uint32_t *)(uintptr_t)(int64_t)((length + 0x25e0));
       get = get + 0x498;
     }
-    ComputerObject_Project(&stackFloat_18,&stackFloat_c,arg);
-    intValue7 = Sprite_Width(get);
+    ComputerObject_Project((float *)(uintptr_t)(&stackFloat_18), (float *)(uintptr_t)(&stackFloat_c), (MapQuery *)(uintptr_t)(arg));
+    intValue7 = Sprite_Width((Sprite *)(uintptr_t)(get));
     stackFloat_18 = stackFloat_18 - (float)intValue7 * 0.5;
-    intValue7 = Sprite_Height(get);
+    intValue7 = Sprite_Height((Sprite *)(uintptr_t)(get));
     stackFloat_14 = stackFloat_14 - (float)intValue7 * 0.5;
-    QVertex_DrawFrame(get,stackFloat_18,stackFloat_14,0x43000000,0x43000000,0x43000000,0x3f800000,
-                      0x44051eb8,uintValue8,0x400c0000,0xffffffff);
+    QVertex_DrawFrame((Sprite *)(uintptr_t)(get), (float)(stackFloat_18), (float)(stackFloat_14), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (float)(0x3f800000), (float)(0x44051eb8), (int)(uintValue8), (unsigned int)(0x400c0000), (int)(0xffffffff));
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AILookAtEvent_Update
  * Module    : ai
- * Signature : uint32_t AILookAtEvent_Update(uint32_t aiState, int32_t valueA)
+ * Signature : void AILookAtEvent_Update(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AILookAtEvent_Update(uint32_t aiState, int32_t valueA)
+void AILookAtEvent_Update(HumanAI * ai, AIAction * a)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
   char charValue2;
   int32_t frames;
@@ -31,12 +33,13 @@ uint32_t AILookAtEvent_Update(uint32_t aiState, int32_t valueA)
     stackInt_8 = (int32_t)(int64_t)ROUND(*(float *)(intValue1 + 0x20) * -30.0);
     *(int32_t *)(intValue1 + 0x24) = frames - stackInt_8;
   }
-  charValue2 = HumanAI_FaceTo(aiState,intValue1 + 8,0x3d0efa35,0);
+  charValue2 = HumanAI_FaceTo((HumanAI *)(uintptr_t)(aiState), (const Vec3d *)(uintptr_t)(intValue1 + 8), (float)(0x3d0efa35), (char)(0));
   if (charValue2 != '\0') {
     frames = Flow_GetFrames();
     if (*(int32_t *)(intValue1 + 0x24) < frames) {
-      HumanAI_EndAction(aiState,valueA);
+      HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
     }
   }
-  return 0;
+  return;
+
 }

@@ -87,9 +87,9 @@ uint32_t Human_Bleed(int32_t human, float * direction, int32_t source)
     if (((localVar_18 != 0) && (localVar_24 != 0)) &&
        ((localVar_20 == 0 && (*(int32_t *)(*(int32_t *)(localVar_24 + 600) + 0x58) != 0)))) {
       event8 = Game_GetRandom();
-      floatValue9 = (long double)Random_Float(event8);
+      floatValue9 = (long double)Random_Float((Random *)(uintptr_t)(event8));
       localVar_d4 = (float)((floatValue9 + (long double)1.0) * (long double)614.4);
-      event8 = Game_GetRandom(2);
+      event8 = Game_GetRandom();
       active = Random_Int(event8);
       if (active == 0) {
         localVar_98 = (float)(globalData_005bdb08 + 0x18);
@@ -126,9 +126,9 @@ uint32_t Human_Bleed(int32_t human, float * direction, int32_t source)
       event8 = Level_GetDynamic(event8);
       active = Particle2D_New(event8);
       if (*(int32_t *)(human + 0x838) != 0) {
-        TaskRef_Remove(*(int32_t *)(human + 0x838));
+        TaskRef_Remove((Task **)(uintptr_t)(*(int32_t *)(human + 0x838)));
       }
-      event8 = TaskRef_Add(active);
+      event8 = TaskRef_Add((Task *)(uintptr_t)(active));
       *(uint32_t *)(human + 0x838) = event8;
     }
     uintPtr7 = uintPtr1;
@@ -141,7 +141,7 @@ uint32_t Human_Bleed(int32_t human, float * direction, int32_t source)
     stackUint_ac = 0;
     stackUint_a8 = 0;
     stackUint_a4 = 0;
-    Particle2D_Add(active,&localVar_90,&stackUint_ac,0x3f800000,0,0,0x3f800000,0xf,0);
+    Particle2D_Add((Particle2DTask *)(uintptr_t)(active), (const Vec3d *)(uintptr_t)(&localVar_90), (const float *)(uintptr_t)(&stackUint_ac), (float)(0x3f800000), (float)(0), (float)(0), (float)(0x3f800000), (int)(0xf), (int)(0));
     localVar_e8 = 0;
     localVar_e4 = 0;
     localVar_e0 = 0xc16ddf15;
@@ -157,18 +157,18 @@ uint32_t Human_Bleed(int32_t human, float * direction, int32_t source)
       event8 = Level_GetDynamic(event8);
       active = Particle2D_New(event8);
       if (*(int32_t *)(human + 0x83c) != 0) {
-        TaskRef_Remove(*(int32_t *)(human + 0x83c));
+        TaskRef_Remove((Task **)(uintptr_t)(*(int32_t *)(human + 0x83c)));
       }
-      event8 = TaskRef_Add(active);
+      event8 = TaskRef_Add((Task *)(uintptr_t)(active));
       *(uint32_t *)(human + 0x83c) = event8;
     }
-    event8 = Game_GetRandom(3);
+    event8 = Game_GetRandom();
     intValue6 = Random_Int(event8);
     intValue6 = intValue6 + 3;
     if (0 < intValue6) {
       do {
         event8 = Game_GetRandom();
-        floatValue9 = (long double)Random_Float(event8);
+        floatValue9 = (long double)Random_Float((Random *)(uintptr_t)(event8));
         Particle2D_Emit(active,uintPtr1,&localVar_f4,0x3e32b8c3,0x43bd8000,0x44178000,0x3f800000,
                         (float)(((floatValue9 - (long double)0.5) + (floatValue9 - (long double)0.5)) *
                                 (long double)0.05235988 + (long double)0.012799081),0,0x3f800000,0x1e,7);
@@ -190,13 +190,13 @@ uint32_t Human_Bleed(int32_t human, float * direction, int32_t source)
     localVar_e8 = 0;
     localVar_e4 = 0;
     localVar_e0 = 0xc232674f;
-    event8 = Game_GetRandom(3);
+    event8 = Game_GetRandom();
     intValue6 = Random_Int(event8);
     intValue6 = intValue6 + 2;
     if (0 < intValue6) {
       do {
         event8 = Game_GetRandom();
-        floatValue9 = (long double)Random_Float(event8);
+        floatValue9 = (long double)Random_Float((Random *)(uintptr_t)(event8));
         Particle2D_Emit(active,uintPtr1,&localVar_f4,0x3f9c61aa,0x42140000,0x42e20000,0x3f800000,
                         (float)(((floatValue9 - (long double)0.5) + (floatValue9 - (long double)0.5)) *
                                 (long double)0.05235988 + (long double)0.012799081),0,0x3f800000,0x1e,7);

@@ -3,7 +3,7 @@
  *
  * Name      : Rudder_Move
  * Module    : misc
- * Signature : uint32_t Rudder_Move(int32_t object, uint32_t * valueA)
+ * Signature : void Rudder_Move(PlanePart * o, PartMoveArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Rudder_Move(int32_t object, uint32_t * valueA)
+void Rudder_Move(PlanePart * o, PartMoveArg * a)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   int32_t intValue2;
   double * doublePtr3;
@@ -112,7 +114,7 @@ uint32_t Rudder_Move(int32_t object, uint32_t * valueA)
     stackFloat_94 = *(float *)(intValue2 + 4);
   }
 label_00436483:
-  Matrix_SetRotX(afStack_68,stackFloat_94);
+  Matrix_SetRotX((Matrix *)(uintptr_t)(afStack_68), (float)(stackFloat_94));
   afStack_90[0] =
        afStack_68[3] * *(float *)(object + 0x10c) +
        afStack_68[0] * *(float *)(object + 0x108) + stackFloat_50 * *(float *)(object + 0x110);
@@ -161,5 +163,6 @@ label_00436483:
     floatPtr11 = floatPtr11 + 1;
     floatPtr10 = floatPtr10 + 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Remove
  * Module    : script
- * Signature : uint32_t SymbolTable_Remove(uint32_t table, uint32_t name)
+ * Signature : void SymbolTable_Remove(SymbolTable * arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,23 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Remove(uint32_t table, uint32_t name)
+void SymbolTable_Remove(SymbolTable * arg1, const char * arg2)
 {
+  uint32_t table = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t uintValue1;
   char find;
 
   uintValue1 = name;
-  find = SymbolTable_Find(table,&name,name);
+  find = SymbolTable_Find((SymbolTable *)(uintptr_t)(table), (Symbol **)(uintptr_t)(&name), (const char *)(uintptr_t)(name));
   if (find != '\0') {
-    List_Remove(name);
-    Mem_Free(name);
-    return 0;
+    List_Remove((Node *)(uintptr_t)(name));
+    Mem_Free((void *)(uintptr_t)(name));
+    return;
   }
-  Error_Show(string_Unable_to_remove_symbol_s_no_00547e48,uintValue1);
+  Error_Show((const char *)(uintptr_t)(string_Unable_to_remove_symbol_s_no_00547e48), uintValue1);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

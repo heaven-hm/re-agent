@@ -3,7 +3,7 @@
  *
  * Name      : CD_Open
  * Module    : misc
- * Signature : uint32_t CD_Open(void)
+ * Signature : void CD_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t CD_Open(void)
+void CD_Open(void)
 {
   MCIERROR MVar1;
   uint8_t localVar_14 [4];
@@ -30,5 +30,6 @@ uint32_t CD_Open(void)
     globalData_005ca188 = 0;
     globalData_00676ab4 = 0;
   }
-  return 0;
+  return;
+
 }

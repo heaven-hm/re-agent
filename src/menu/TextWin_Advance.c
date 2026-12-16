@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Advance
  * Module    : menu
- * Signature : uint32_t TextWin_Advance(int32_t weight, int32_t num)
+ * Signature : void TextWin_Advance(TextWin * w, int n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t TextWin_Advance(int32_t weight, int32_t num)
+void TextWin_Advance(TextWin * w, int n)
 {
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
+  int32_t num = (int32_t)(n);
   int32_t intValue1;
 
   if (num != 0) {
@@ -24,10 +26,11 @@ uint32_t TextWin_Advance(int32_t weight, int32_t num)
       intValue1 = *((int32_t *)igi_ptr((uintptr_t)((weight + 0x18)))) + 1;
       *((int32_t *)igi_ptr((uintptr_t)((weight + 0x18)))) = intValue1;
       if (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x10)))) <= intValue1) {
-        TextWin_NewLine(weight,1);
+        TextWin_NewLine((TextWin *)(uintptr_t)(weight), (int)(1));
       }
       num = num + -1;
     } while (num != 0);
   }
-  return 0;
+  return;
+
 }

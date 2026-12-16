@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Clear
  * Module    : object
- * Signature : uint32_t QCube_Clear(void)
+ * Signature : void QCube_Clear(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t QCube_Clear(void)
+void QCube_Clear(void)
 {
   uint32_t * uintPtr1;
 
@@ -25,8 +25,9 @@ uint32_t QCube_Clear(void)
     *uintPtr1 = 0;
     uintPtr1 = uintPtr1 + 7;
   } while ((int32_t)uintPtr1 < 0xb12358);
-  Pool_Free(&globalData_00b12b60);
-  Pool_Free(&globalData_00b12c40);
-  Pool_Free(&globalData_00b16cc0);
-  return 0;
+  Pool_Free((Pool *)(uintptr_t)(&globalData_00b12b60));
+  Pool_Free((Pool *)(uintptr_t)(&globalData_00b12c40));
+  Pool_Free((Pool *)(uintptr_t)(&globalData_00b16cc0));
+  return;
+
 }

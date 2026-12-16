@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Substitute
  * Module    : script
- * Signature : uint32_t Regex_Substitute(char * out, int32_t size, char * tmpl, uint32_t source)
+ * Signature : void Regex_Substitute(char * arg1, int arg2, const char * arg3, const char * src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "script.h"
 
-uint32_t Regex_Substitute(char * out, int32_t size, char * tmpl, uint32_t source)
+void Regex_Substitute(char * arg1, int arg2, const char * arg3, const char * src)
 {
+  char * out = (char *)igi_ptr((uintptr_t)(arg1));
+  int32_t size = (int32_t)(arg2);
+  char * tmpl = (char *)igi_ptr((uintptr_t)(arg3));
+  uint32_t source = (uint32_t)igi_guest_addr((const void *)(src));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -25,7 +29,7 @@ uint32_t Regex_Substitute(char * out, int32_t size, char * tmpl, uint32_t source
   intValue2 = 0;
   if (size + -1 < 1) {
     *out = '\0';
-    return 0;
+    return;
   }
   do {
     charValue1 = *tmpl;
@@ -34,7 +38,7 @@ uint32_t Regex_Substitute(char * out, int32_t size, char * tmpl, uint32_t source
       charValue1 = tmpl[1];
       tmpl = tmpl + 1;
       if ((charValue1 < '0') || ('9' < charValue1)) goto label_004b0ad9;
-      Regex_GetGroup(out + intValue2,size - intValue2,source,charValue1 + -0x30);
+      Regex_GetGroup((char *)(uintptr_t)(out + intValue2), (int)(size - intValue2), (const char *)(uintptr_t)(source), (int)(charValue1 + -0x30));
       uintValue3 = 0xffffffff;
       charPtr4 = out;
       do {
@@ -53,5 +57,6 @@ label_004b0ad9:
     tmpl = tmpl + 1;
   } while (intValue2 < size + -1);
   out[intValue2] = '\0';
-  return 0;
+  return;
+
 }

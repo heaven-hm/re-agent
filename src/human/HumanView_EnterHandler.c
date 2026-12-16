@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_EnterHandler
  * Module    : human
- * Signature : uint32_t HumanView_EnterHandler(int32_t vector, uint32_t arg)
+ * Signature : void HumanView_EnterHandler(HumanView * v, void * arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanView_EnterHandler(int32_t vector, uint32_t arg)
+void HumanView_EnterHandler(HumanView * v, void * arg2)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   int32_t get;
   int32_t currentCamera;
@@ -33,20 +35,21 @@ uint32_t HumanView_EnterHandler(int32_t vector, uint32_t arg)
      (*(int32_t *)(get + 0xe8) == 1)) {
     get = Computer_Get();
     if (get == 0) {
-      HumanView_ApplyRot(vector);
+      HumanView_ApplyRot((HumanView *)(uintptr_t)(vector));
       type = BoneDynCubeObj_GetType();
       (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(vector,arg);
-      get = WeaponSlots_Get(intValue1 + 0x4c4,0);
+      get = WeaponSlots_Get((Task **)(uintptr_t)(intValue1 + 0x4c4), (int)(0));
       if (get != 0) {
         stackBytes_48[0] = 1;
         type = Gun_GetEvent2();
         (*(CodePointer *)(&globalData_00a96ae0)[(type & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
                   (intValue1,stackBytes_48);
-        Weapon_Move(get,stackBytes_40,stackBytes_28);
+        Weapon_Move((Task *)(uintptr_t)(get), (Vec3d *)(uintptr_t)(stackBytes_40), (Matrix *)(uintptr_t)(stackBytes_28));
         type = RigidDynCubeObj_GetType();
         (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(get,0);
       }
     }
   }
-  return 0;
+  return;
+
 }

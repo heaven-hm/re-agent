@@ -34,7 +34,7 @@ uint32_t Ladder_ClimbTick(int32_t param1, int32_t param2)
   uintValue1 = *(uint32_t *)(param1 + 8);
   if ((*(int32_t *)(param2 + 0x538) == 8) &&
      (*(float *)(param2 + 0x540) != *(float *)(param2 + 0xd88))) {
-    Anim_SetSpeed(param2 + 0x68,0,0);
+    Anim_SetSpeed((BoneObj *)(uintptr_t)(param2 + 0x68), (int)(0), (float)(0));
     intValue5 = *(int32_t *)(param2 + 0xd84);
     *(uint32_t *)(param2 + 0xd88) = *(uint32_t *)(param2 + 0x540);
     *(uint32_t *)(param2 + 0xd84) = 0;
@@ -46,7 +46,7 @@ uint32_t Ladder_ClimbTick(int32_t param1, int32_t param2)
     dynamic = Level_GetDynamic(stackBytes_20);
     intValue5 = Sound_Play(dynamic);
     if (intValue5 != 0) {
-      Sound_SetPos(intValue5,param2 + 0x20);
+      Sound_SetPos((Task *)(uintptr_t)(intValue5), (Vec3d *)(uintptr_t)(param2 + 0x20));
     }
     stackUint_38 = *(uint32_t *)(param2 + 0xfc);
     stackUint_3c = 0xe;
@@ -55,7 +55,7 @@ uint32_t Ladder_ClimbTick(int32_t param1, int32_t param2)
     position = DynCubeObj_GetPosition(param2);
     stackInt_28 = param2;
     stackInt_24 = param2;
-    HumanAI_Broadcast(&stackUint_3c);
+    HumanAI_Broadcast((AIMessage *)(uintptr_t)(&stackUint_3c));
   }
   if (*(int32_t *)(param2 + 0xd84) == 0) {
     if ((uintValue1 & 0x80) != 0) {
@@ -68,7 +68,7 @@ uint32_t Ladder_ClimbTick(int32_t param1, int32_t param2)
         return 0;
       }
       *(uint32_t *)(param2 + 0xd84) = 1;
-      Anim_SetSpeed(param2 + 0x68,0,0x3f800000);
+      Anim_SetSpeed((BoneObj *)(uintptr_t)(param2 + 0x68), (int)(0), (float)(0x3f800000));
     }
     if ((uintValue1 & 0x100) != 0) {
       if (*(int32_t *)(param2 + 0xd80) == 0) {
@@ -81,7 +81,7 @@ uint32_t Ladder_ClimbTick(int32_t param1, int32_t param2)
         return 0;
       }
       *(uint32_t *)(param2 + 0xd84) = 0xffffffff;
-      Anim_SetSpeed(param2 + 0x68,0,0xbf800000);
+      Anim_SetSpeed((BoneObj *)(uintptr_t)(param2 + 0x68), (int)(0), (float)(0xbf800000));
     }
   }
   if ((*(float *)(param2 + 0x1d4) != 0.0) && (*(float *)(param2 + 0x134) == 0.0)) {

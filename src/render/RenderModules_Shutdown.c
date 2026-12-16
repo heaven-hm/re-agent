@@ -3,7 +3,7 @@
  *
  * Name      : RenderModules_Shutdown
  * Module    : render
- * Signature : uint32_t RenderModules_Shutdown(void)
+ * Signature : void RenderModules_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t RenderModules_Shutdown(void)
+void RenderModules_Shutdown(void)
 {
   Direct3DRender_Shutdown();
   Debug_Log();
@@ -38,5 +38,6 @@ uint32_t RenderModules_Shutdown(void)
   LightObj_Shutdown();
   Model_Shutdown();
   TerrainModules_Shutdown();
-  return 0;
+  return;
+
 }

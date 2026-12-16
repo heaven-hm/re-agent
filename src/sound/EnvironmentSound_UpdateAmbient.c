@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_UpdateAmbient
  * Module    : sound
- * Signature : uint32_t EnvironmentSound_UpdateAmbient(int32_t task)
+ * Signature : void EnvironmentSound_UpdateAmbient(EnvSound * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "sound.h"
 
-uint32_t EnvironmentSound_UpdateAmbient(int32_t task)
+void EnvironmentSound_UpdateAmbient(EnvSound * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t uintValue1;
   long double rainingAt;
 
-  rainingAt = (long double)RainDynCubeObj_IsRainingAt(globalData_0057bdac + 0x28);
+  rainingAt = (long double)RainDynCubeObj_IsRainingAt((const Vec3d *)(uintptr_t)(globalData_0057bdac + 0x28));
   if (rainingAt == (long double)0.0) {
     *(float *)(task + 0x34) = *(float *)(task + 0x34) - 0.02;
   }
@@ -41,6 +42,7 @@ uint32_t EnvironmentSound_UpdateAmbient(int32_t task)
   }
   *(uint32_t *)(task + 0x34) = uintValue1;
   Sound_SetVolume(*(uint32_t *)(task + 0x38),0xbf800000,uintValue1);
-  Sound_SetPos(*(uint32_t *)(task + 0x38),globalData_0057bdac + 0x28);
-  return 0;
+  Sound_SetPos((Task *)(uintptr_t)(*(uint32_t *)(task + 0x38)), (Vec3d *)(uintptr_t)(globalData_0057bdac + 0x28));
+  return;
+
 }

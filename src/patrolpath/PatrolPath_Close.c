@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_Close
  * Module    : patrolpath
- * Signature : uint32_t PatrolPath_Close(void)
+ * Signature : void PatrolPath_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "patrolpath.h"
 
-uint32_t PatrolPath_Close(void)
+void PatrolPath_Close(void)
 {
-  TaskType_Free(globalData_0053e29c);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_0053e29c));
+  return;
+
 }

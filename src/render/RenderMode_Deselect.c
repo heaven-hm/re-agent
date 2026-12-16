@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_Deselect
  * Module    : render
- * Signature : uint32_t RenderMode_Deselect(void)
+ * Signature : void RenderMode_Deselect(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t RenderMode_Deselect(void)
+void RenderMode_Deselect(void)
 {
   globalData_00a94a64 = 0xffffffff;
-  return 0;
+  return;
+
 }

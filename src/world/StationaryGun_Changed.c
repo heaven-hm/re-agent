@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Changed
  * Module    : world
- * Signature : uint32_t StationaryGun_Changed(int32_t object)
+ * Signature : void StationaryGun_Changed(StatGun * o)
  * Evidence  : CFG gate PASS, structural score 0.933, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_Changed(int32_t object)
+void StationaryGun_Changed(StatGun * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   uint32_t find;
   int32_t find2;
@@ -24,8 +25,8 @@ uint32_t StationaryGun_Changed(int32_t object)
   uint32_t * uintPtr5;
   long double radius;
 
-  find = VirModel_Find(object + 0x1b0);
-  RigidDynCubeObj_SetModel(object,find);
+  find = VirModel_Find((const char *)(uintptr_t)(object + 0x1b0));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(object), (void **)(uintptr_t)(find));
   if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
     floatValue1 = *(float *)(object + 0xa0);
   }
@@ -62,17 +63,18 @@ uint32_t StationaryGun_Changed(int32_t object)
   *(uint32_t *)(object + 0x208) = 0;
   *(uint32_t *)(object + 0x218) = 0xffffffff;
   *(uint8_t *)(object + 0x21c) = 0;
-  WeaponSlots_Init(object + 0x20c);
-  Weapon_DeleteAll(object);
+  WeaponSlots_Init((Task **)(uintptr_t)(object + 0x20c));
+  Weapon_DeleteAll((Task *)(uintptr_t)(object));
   Mem_PushMode(1);
-  find = Script_EvalExpr(object + 0x1c0);
+  find = Script_EvalExpr((const char *)(uintptr_t)(object + 0x1c0));
   Mem_PopMode();
-  find2 = WeaponType_Find(find);
+  find2 = WeaponType_Find((int)(find));
   if (find2 != 0) {
     Gun_New(object,0,find,*(uint32_t *)(object + 0x1ec),0);
     WeaponSlots_SelectNext(object,object + 0x20c,0);
-    StationaryGun_Aim(object,object + 0x70);
+    StationaryGun_Aim((StatGun *)(uintptr_t)((StatGun *)(object)));
   }
-  StationaryGun_UpdateCarrier(object);
-  return 0;
+  StationaryGun_UpdateCarrier((StatGun *)(uintptr_t)(object));
+  return;
+
 }

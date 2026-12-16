@@ -3,7 +3,7 @@
  *
  * Name      : Light_Pop
  * Module    : light
- * Signature : uint32_t Light_Pop(void)
+ * Signature : void Light_Pop(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "light.h"
 
-uint32_t Light_Pop(void)
+void Light_Pop(void)
 {
   if (globalData_00b03f90 == globalData_00b03df0) {
     globalData_00b03df0 = globalData_00b03df0 + -1;
   }
   globalData_00b03f90 = globalData_00b03f90 + -1;
-  return 0;
+  return;
+
 }

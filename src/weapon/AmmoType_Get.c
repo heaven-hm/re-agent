@@ -3,7 +3,7 @@
  *
  * Name      : AmmoType_Get
  * Module    : weapon
- * Signature : uint8_t * AmmoType_Get(int32_t index)
+ * Signature : AmmoType * AmmoType_Get(int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "weapon.h"
 
-uint8_t * AmmoType_Get(int32_t index)
+AmmoType * AmmoType_Get(int i)
 {
-  return &globalData_005be3e0 + index * 0x168;
+  int32_t index = (int32_t)(i);
+  return (AmmoType *)(&globalData_005be3e0 + index * 0x168);
+
 }

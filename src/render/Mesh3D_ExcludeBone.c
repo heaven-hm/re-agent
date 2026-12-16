@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_ExcludeBone
  * Module    : render
- * Signature : uint32_t Mesh3D_ExcludeBone(int32_t object, uint32_t clip)
+ * Signature : int Mesh3D_ExcludeBone(BoneMeshObj * o, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_ExcludeBone(int32_t object, uint32_t clip)
+int Mesh3D_ExcludeBone(BoneMeshObj * o, void * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t clip = (uint32_t)igi_guest_addr((const void *)(arg2));
   long double floatValue1;
   long double floatValue2;
   long double floatValue3;
@@ -33,7 +35,8 @@ uint32_t Mesh3D_ExcludeBone(int32_t object, uint32_t clip)
                    (long double)_globalData_00bcaaf0 * floatValue2 + (long double)_globalData_00bcaaf4 * floatValue3);
   localVar_4 = (float)((long double)globalData_00bcaaf8 * floatValue1 +
                    (long double)globalData_00bcaafc * floatValue2 + (long double)globalData_00bcab00 * floatValue3);
-  Mesh3D_Exclude(&localVar_c,*(float *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(object + 0x74) + 0xc) + 0xc)
-                                         + 0x3c) * 1.41,clip);
-  return 0;
+  Mesh3D_Exclude((float *)(uintptr_t)(&localVar_c), (float)(*(float *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(object + 0x74) + 0xc) + 0xc)
+                                         + 0x3c) * 1.41), (void *)(uintptr_t)(clip));
+  return (int)(0);
+
 }

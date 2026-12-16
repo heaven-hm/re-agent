@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Draw
  * Module    : menu
- * Signature : uint32_t ScrollListBox_Draw(double listBox)
+ * Signature : void ScrollListBox_Draw(ScrollListBox * lb)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ScrollListBox_Draw(double listBox)
+void ScrollListBox_Draw(ScrollListBox * lb)
 {
+  double listBox = (double)igi_guest_addr((const void *)(lb));
   int32_t intValue1;
   int32_t fade;
   int32_t mode;
@@ -28,7 +29,7 @@ uint32_t ScrollListBox_Draw(double listBox)
   int32_t stackInt_10;
 
   intValue1 = (int32_t)listBox;
-  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)listBox + 0x44)));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)listBox + 0x44))));
   listBox = (float)(fade + -8) * 0.125;
   if (listBox <= 0.0) {
     listBox = 0.0;
@@ -43,7 +44,7 @@ uint32_t ScrollListBox_Draw(double listBox)
   mode2 = Display_GetMode();
   stackInt_14 = (*(int32_t *)(mode2 + 8) >> 1) + -0xee + *(int32_t *)(intValue1 + 0x24);
   if (fade < *(int32_t *)(intValue1 + 0x1254)) {
-    fade = SlideBar_GetPos(*(uint32_t *)(intValue1 + 0x13f4));
+    fade = SlideBar_GetPos((SlideBar *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x13f4)));
   }
   else {
     fade = 0;
@@ -56,7 +57,7 @@ uint32_t ScrollListBox_Draw(double listBox)
   if (0 < stackInt_10) {
     uintPtr6 = (uint32_t *)(intValue1 + 0x98 + fade * 0x48);
     do {
-      Text_SetString(*(uint32_t *)(intValue1 + 0x12ac),*uintPtr6);
+      Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x12ac)), (const char *)(uintptr_t)(*uintPtr6));
       *(float *)(*(int32_t *)(intValue1 + 0x12ac) + 4) = (float)(mode + 4);
       *(float *)(*(int32_t *)(intValue1 + 0x12ac) + 8) = (float)stackInt_14;
       if (intValue7 == mode2) {
@@ -75,11 +76,9 @@ uint32_t ScrollListBox_Draw(double listBox)
       *(uint32_t *)(*(int32_t *)(intValue1 + 0x12ac) + 0x24) =
            *(uint32_t *)(*(int32_t *)(intValue1 + 0x12ac) + 0x24) | 0x80000;
       *(float *)(*(int32_t *)(intValue1 + 0x12ac) + 0x10) = listBox;
-      Text_DrawAlt(*(uint32_t *)(intValue1 + 0x12ac));
+      Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x12ac)));
       if (intValue7 == mode2) {
-        Draw_RectA((float)mode + 2.0,(float)stackInt_14,
-                   (float)*(int32_t *)(*(int32_t *)(intValue1 + 0x13f8) + 0x28) - 4.0,
-                   (float)*(int32_t *)(intValue1 + 0x13f0),0,0x42a00000,0,listBox,0x80000,0);
+        Draw_RectA((float)((float)mode + 2.0), (float)((float)stackInt_14), (float)((float)*(int32_t *)(*(int32_t *)(intValue1 + 0x13f8) + 0x28) - 4.0), (float)((float)*(int32_t *)(intValue1 + 0x13f0)), (float)(0), (float)(0x42a00000), (float)(0), (float)(listBox), (int)(0x80000), (int)(0));
       }
       stackInt_14 = stackInt_14 + *(int32_t *)(intValue1 + 0x13f0);
       intValue7 = intValue7 + 1;
@@ -91,7 +90,7 @@ uint32_t ScrollListBox_Draw(double listBox)
     mode = Screen_GetDrawEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[mode * 0x180 + (uint32_t)*(uint16_t *)(fade + 0x1c)])(fade);
   }
-  MenuWindow_DrawEnd(*(uint32_t *)(intValue1 + 0x13f8),0x3f000000,listBox,
-                     (int32_t)*(char *)(intValue1 + 0x12aa));
-  return 0;
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x13f8)), (float)(0x3f000000), (float)(listBox), (int)((int32_t)*(char *)(intValue1 + 0x12aa)));
+  return;
+
 }

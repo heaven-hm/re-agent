@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Walk
  * Module    : object
- * Signature : uint32_t QCube_Walk(int32_t weight)
+ * Signature : void QCube_Walk(Terrain * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t QCube_Walk(int32_t weight)
+void QCube_Walk(Terrain * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   uint8_t byteValue1;
   uint16_t uintValue2;
   float floatValue3;
@@ -429,7 +430,7 @@ label_004d22a2:
                               (&globalData_00b04350)[uintValue18 * 7] = uintValue12;
                               byteValue40 = false;
                               if ((&globalData_00b04358)[uintValue18 * 7] == 0) {
-                                Error_Show(string_Should_have_allocated_data_for_c_00548490);
+                                Error_Show((const char *)(uintptr_t)(string_Should_have_allocated_data_for_c_00548490));
                                 do {
                     // WARNING: Do nothing block with infinite loop
                                 } while( true );
@@ -440,7 +441,7 @@ label_004d22a2:
                             }
                             else {
                               if ((&globalData_00b04358)[uintValue18 * 7] != 0) {
-                                Error_Show(string_Should_t_have_allocate_hash_data_00548464);
+                                Error_Show((const char *)(uintptr_t)(string_Should_t_have_allocate_hash_data_00548464));
                                 do {
                     // WARNING: Do nothing block with infinite loop
                                 } while( true );
@@ -611,7 +612,7 @@ label_004d22e6:
         }
         else {
           if (intValue25 != 2) {
-            Error_Show(string_Illegal_alloc_info_00548450);
+            Error_Show((const char *)(uintptr_t)(string_Illegal_alloc_info_00548450));
             do {
                     // WARNING: Do nothing block with infinite loop
             } while( true );
@@ -636,7 +637,8 @@ label_004d24e8:
     localVar_61c = localVar_61c + 7;
     localVar_624 = localVar_624 + 1;
     if (0x7ff < localVar_624) {
-      return 0;
+      return;
     }
   } while( true );
+
 }

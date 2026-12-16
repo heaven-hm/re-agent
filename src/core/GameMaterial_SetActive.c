@@ -21,7 +21,7 @@ uint32_t GameMaterial_SetActive(uint32_t * out, uint32_t data, uint32_t args)
   uint8_t ** uintPtrPtr2;
   uint8_t * stackPtrArray_18 [6];
 
-  globalData_0053851c = Script_GetArgInt(args,0);
+  globalData_0053851c = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
   stackPtrArray_18[2] = (uint8_t *)0x0;
   stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));

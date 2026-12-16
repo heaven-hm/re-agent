@@ -3,7 +3,7 @@
  *
  * Name      : M203_Open
  * Module    : core
- * Signature : uint32_t M203_Open(void)
+ * Signature : void M203_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t M203_Open(void)
+void M203_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -30,7 +30,8 @@ uint32_t M203_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),2,M203_DeleteHandler);
   type = Game_GetEvent7(Game_CollFilterSkip3);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_M203_00540654,_globalData_005be3b0 & 0xffff);
-  globalData_005be3ac = Game_AddSprite(string_smoke1_spr_0053c13c);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_M203_00540654), (int)(_globalData_005be3b0 & 0xffff));
+  globalData_005be3ac = Game_AddSprite((const char *)(uintptr_t)(string_smoke1_spr_0053c13c));
+  return;
+
 }

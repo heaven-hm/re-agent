@@ -60,9 +60,9 @@ uint32_t Rain_Update_00499CF0(double result)
           if ((int32_t)floatValue3 < 0) {
             intValue2 = Random_Int(&globalData_00c311d0,0x1e);
             floatPtr5[3] = (float)((int32_t)floatPtr5[3] + intValue2 + 0x1e);
-            floatValue6 = (long double)Random_Float(&globalData_00c311d0);
+            floatValue6 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00c311d0));
             floatPtr5[4] = (float)((floatValue6 - (long double)0.5) * (long double)136.53334);
-            floatValue6 = (long double)Random_Float(&globalData_00c311d0);
+            floatValue6 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00c311d0));
             floatPtr5[5] = (float)((floatValue6 - (long double)0.5) * (long double)136.53334);
           }
           floatValue3 = *floatPtr5;
@@ -99,8 +99,8 @@ label_00499eae:
     *(float *)(intValue1 + 0x564c) = floatValue3;
     while ((307.2 < floatValue3 && (*(int32_t *)(intValue1 + 0xe3c) != 0x50))) {
       floatPtr5 = (float *)(intValue1 + 0x57c + *(int32_t *)(intValue1 + 0xe3c) * 0x1c);
-      floatValue6 = (long double)Random_Float(&globalData_00c311d0);
-      floatValue7 = (long double)Random_Float(&globalData_00c311d0);
+      floatValue6 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00c311d0));
+      floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00c311d0));
       *floatPtr5 = (float)(floatValue6 * (long double)10895.36);
       floatPtr5[3] = 0.0;
       floatPtr5[1] = (float)(floatValue7 * (long double)10895.36);

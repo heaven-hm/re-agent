@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_ParseConfigFile
  * Module    : physics
- * Signature : uint32_t PhysicsObjType_ParseConfigFile(uint32_t path)
+ * Signature : void PhysicsObjType_ParseConfigFile(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObjType_ParseConfigFile(uint32_t path)
+void PhysicsObjType_ParseConfigFile(const char * arg1)
 {
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t intValue1;
 
   intValue1 = Crt_StringSearch(path,string_vssver_00547fb8);
   if (intValue1 == 0) {
-    intValue1 = Script_Load(path);
+    intValue1 = Script_Load((const char *)(uintptr_t)(path));
     if (intValue1 == 0) {
-      Error_Show(string_PhysicsObjType_ParseConfigFile_0054dc7c,path);
+      Error_Show((const char *)(uintptr_t)(string_PhysicsObjType_ParseConfigFile_0054dc7c), path);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    Script_Run(intValue1);
-    Script_Free(intValue1);
+    Script_Run((Script *)(uintptr_t)(intValue1));
+    Script_Free((Script *)(uintptr_t)(intValue1));
   }
-  return 0;
+  return;
+
 }

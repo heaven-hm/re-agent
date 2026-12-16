@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Delete
  * Module    : menu
- * Signature : uint32_t SlideBar_Delete(int32_t slideBar)
+ * Signature : void SlideBar_Delete(SlideBar * sb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_Delete(int32_t slideBar)
+void SlideBar_Delete(SlideBar * sb)
 {
+  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(sb));
   int32_t deactivateEvent;
 
-  VarString_Free(slideBar + 0xb8);
-  VarString_Free(slideBar + 0x108);
-  VarString_Free(slideBar + 0x158);
-  VarString_Free(slideBar + 0x1a8);
-  VarString_Free(slideBar + 0x1f8);
-  MenuManager_Free(*(uint32_t *)(slideBar + 0x98));
-  MenuManager_Free(*(uint32_t *)(slideBar + 0x9c));
+  VarString_Free((VarString *)(uintptr_t)(slideBar + 0xb8));
+  VarString_Free((VarString *)(uintptr_t)(slideBar + 0x108));
+  VarString_Free((VarString *)(uintptr_t)(slideBar + 0x158));
+  VarString_Free((VarString *)(uintptr_t)(slideBar + 0x1a8));
+  VarString_Free((VarString *)(uintptr_t)(slideBar + 0x1f8));
+  MenuManager_Free((void *)(uintptr_t)(*(uint32_t *)(slideBar + 0x98)));
+  MenuManager_Free((void *)(uintptr_t)(*(uint32_t *)(slideBar + 0x9c)));
   deactivateEvent = Level_GetDeactivateEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(slideBar + 0x1c)])(slideBar);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Run
  * Module    : menu
- * Signature : uint32_t ComputerObjective_Run(int32_t count)
+ * Signature : void ComputerObjective_Run(ComputerObjective * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,48 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjective_Run(int32_t count)
+void ComputerObjective_Run(ComputerObjective * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   char expr;
   int32_t intValue2;
   int32_t * ptrVal3;
   long double floatValue4;
   char stackChar_8;
 
-  expr = VarString_HasExpr(count + 0x20);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(count + 0x20));
   if (expr != '\0') {
-    floatValue4 = (long double)VarString_EvalReal(count + 0x20,count);
+    floatValue4 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(count + 0x20), (Task *)(uintptr_t)(count));
     stackChar_8 = (char)(int64_t)ROUND(floatValue4);
     if (stackChar_8 == '\0') {
-      return 0;
+      return;
     }
   }
   globalData_005bdc78 = count;
   ptrVal3 = (int32_t *)(count + 0x134);
   intValue2 = 6;
   do {
-    expr = VarString_HasExpr(ptrVal3 + -0x28);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(ptrVal3 + -0x28));
     if (expr == '\0') {
       *ptrVal3 = 0;
     }
     else {
-      floatValue4 = (long double)VarString_EvalReal(ptrVal3 + -0x28,count);
+      floatValue4 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(ptrVal3 + -0x28), (Task *)(uintptr_t)(count));
       stackChar_8 = (char)(int64_t)ROUND(floatValue4);
       *ptrVal3 = (int32_t)stackChar_8;
     }
-    expr = VarString_HasExpr(ptrVal3 + -0x14);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(ptrVal3 + -0x14));
     if (expr == '\0') {
       ptrVal3[1] = 0;
     }
     else {
-      floatValue4 = (long double)VarString_EvalReal(ptrVal3 + -0x14,count);
+      floatValue4 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(ptrVal3 + -0x14), (Task *)(uintptr_t)(count));
       stackChar_8 = (char)(int64_t)ROUND(floatValue4);
       ptrVal3[1] = (int32_t)stackChar_8;
     }
     ptrVal3 = ptrVal3 + 0x33;
     intValue2 = intValue2 + -1;
   } while (intValue2 != 0);
-  return 0;
+  return;
+
 }

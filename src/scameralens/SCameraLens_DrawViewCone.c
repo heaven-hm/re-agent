@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_DrawViewCone
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_DrawViewCone(int32_t length, uint32_t arg)
+ * Signature : void SCameraLens_DrawViewCone(SCameraLens * l, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_DrawViewCone(int32_t length, uint32_t arg)
+void SCameraLens_DrawViewCone(SCameraLens * l, void * arg2)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   float floatValue2;
   uint32_t event8;
@@ -97,9 +99,9 @@ uint32_t SCameraLens_DrawViewCone(int32_t length, uint32_t arg)
 
   localVar_29c = *(int32_t *)(length + 0x25d0);
   if (*(char *)(localVar_29c + 0x170) != '\0') {
-    return 0;
+    return;
   }
-  Model_GetPoint(&localVar_264,length,1);
+  Model_GetPoint((int *)(uintptr_t)(&localVar_264), (ModelTask *)(uintptr_t)(length), (int)(1));
   localVar_264 = localVar_264 + *(double *)(length + 0x20);
   floatPtr6 = (float *)(length + 0x70);
   floatPtr9 = localVar_24c;
@@ -110,7 +112,7 @@ uint32_t SCameraLens_DrawViewCone(int32_t length, uint32_t arg)
   }
   localVar_25c = localVar_25c + *(double *)(length + 0x28);
   localVar_254 = localVar_254 + *(double *)(length + 0x30);
-  Matrix_GetEuler(localVar_24c,&localVar_2a0,&localVar_298,&localVar_2c4);
+  Matrix_GetEuler((const Matrix *)(uintptr_t)(localVar_24c), (float *)(uintptr_t)(&localVar_2a0), (float *)(uintptr_t)(&localVar_298), (float *)(uintptr_t)(&localVar_2c4));
   localVar_1b4 = length;
   localVar_2a0 = 0;
   localVar_298 = 0;
@@ -130,7 +132,7 @@ uint32_t SCameraLens_DrawViewCone(int32_t length, uint32_t arg)
     localVar_2b8 = 0.0;
     localVar_2a8 = 0.0;
     localVar_2b0 = (double)(*(float *)(localVar_29c + 0x158) * 4096.0);
-    Matrix_SetEuler(localVar_24c,localVar_2a0,localVar_298,localVar_2c4);
+    Matrix_SetEuler((Matrix *)(uintptr_t)(localVar_24c), (float)(localVar_2a0), (float)(localVar_298), (float)(localVar_2c4));
     floatValue1 = localVar_24c[0] * (float)localVar_2b8 +
             localVar_24c[1] * (float)localVar_2b0 + localVar_24c[2] * (float)localVar_2a8;
     localVar_1b0 = (double)floatValue1;
@@ -158,7 +160,7 @@ uint32_t SCameraLens_DrawViewCone(int32_t length, uint32_t arg)
       localVar_294 = localVar_190 - localVar_27c;
       localVar_28c = localVar_188 - localVar_274;
       localVar_284 = localVar_180 - localVar_26c;
-      Vec3d_Normalize(&localVar_294);
+      Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_294));
       localVar_28c = localVar_28c * 20.48;
       localVar_284 = localVar_284 * 20.48;
       localVar_27c = localVar_294 * 20.48 + localVar_190;
@@ -189,7 +191,7 @@ label_004430f1:
       localVar_284 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_284), 4)) << 32) | ((uint64_t)(&localVar_224) & 0xFFFFFFFFULL)));
       localVar_294 = 3.5;
       localVar_28c = 8.48798316336702e-314;
-      ComputerObject_ProjectPos(&localVar_2c0,&localVar_2c8,&localVar_264,arg);
+      ComputerObject_ProjectPos((float *)(uintptr_t)(&localVar_2c0), (float *)(uintptr_t)(&localVar_2c8), (Vec3d *)(uintptr_t)(&localVar_264), (MapQuery *)(uintptr_t)(arg));
       localVar_224 = localVar_2c0;
       localVar_220 = localVar_2bc;
       localVar_21c = 0x44051eb8;
@@ -202,7 +204,7 @@ label_004430f1:
       uintPtr8 = localVar_110;
       intValue4 = 0xb;
       do {
-        ComputerObject_ProjectPos(&localVar_2c0,&localVar_2c8,uintPtr8 + -0x18,arg);
+        ComputerObject_ProjectPos((float *)(uintptr_t)(&localVar_2c0), (float *)(uintptr_t)(&localVar_2c8), (Vec3d *)(uintptr_t)(uintPtr8 + -0x18), (MapQuery *)(uintptr_t)(arg));
         localVar_200 = localVar_2c0;
         localVar_1fc = localVar_2bc;
         localVar_1f8 = 0x44051eb8;
@@ -212,7 +214,7 @@ label_004430f1:
         localVar_1ec = 0x3eb33333;
         localVar_1f4 = 0;
         localVar_1f0 = 0;
-        ComputerObject_ProjectPos(&localVar_2c0,&localVar_2c8,uintPtr8,arg);
+        ComputerObject_ProjectPos((float *)(uintptr_t)(&localVar_2c0), (float *)(uintptr_t)(&localVar_2c8), (Vec3d *)(uintptr_t)(uintPtr8), (MapQuery *)(uintptr_t)(arg));
         localVar_1dc = localVar_2c0;
         localVar_1d8 = localVar_2bc;
         localVar_1d4 = 0x44051eb8;
@@ -226,7 +228,8 @@ label_004430f1:
         uintPtr8 = uintPtr8 + 0x18;
         intValue4 = intValue4 + -1;
       } while (intValue4 != 0);
-      return 0;
+      return;
     }
   } while( true );
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Game_Quit
  * Module    : core
- * Signature : uint32_t Game_Quit(void)
+ * Signature : void Game_Quit(void)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Game_Quit(void)
+void Game_Quit(void)
 {
-                    // WARNING: Subroutine does not return
-  Crt_LongJmp((int32_t *)&globalData_0054f8e0,1);
+                    // WARNING: Subroutine does not (void)(Crt_LongJmp((int32_t *)&globalData_0054f8e0,1)); return;
+
 }

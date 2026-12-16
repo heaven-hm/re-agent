@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_Close
  * Module    : core
- * Signature : uint32_t LevelTimer_Close(void)
+ * Signature : void LevelTimer_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "core.h"
 
-uint32_t LevelTimer_Close(void)
+void LevelTimer_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_00a83778);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83774) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83778));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83774) & 0xFFFFULL)))));
+  return;
+
 }

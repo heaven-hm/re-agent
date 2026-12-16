@@ -3,7 +3,7 @@
  *
  * Name      : SoundList_Remove
  * Module    : sound
- * Signature : uint32_t SoundList_Remove(uint32_t lists, uint32_t text)
+ * Signature : void SoundList_Remove(SoundList * arg1, Sound * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "sound.h"
 
-uint32_t SoundList_Remove(uint32_t lists, uint32_t text)
+void SoundList_Remove(SoundList * arg1, Sound * s)
 {
-  List_Remove(text);
-  return 0;
+  uint32_t lists = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  List_Remove((Node *)(uintptr_t)(text));
+  return;
+
 }

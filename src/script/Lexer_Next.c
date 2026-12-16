@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_Next
  * Module    : script
- * Signature : bool Lexer_Next(uint32_t * lex, int32_t * tok)
+ * Signature : int Lexer_Next(Lexer * arg1, Token * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-bool Lexer_Next(uint32_t * lex, int32_t * tok)
+int Lexer_Next(Lexer * arg1, Token * arg2)
 {
+  uint32_t * lex = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * tok = (int32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t * ptrVal2;
   uint8_t * uintPtr3;
@@ -60,9 +62,9 @@ bool Lexer_Next(uint32_t * lex, int32_t * tok)
       charPtr8 = charPtr8 + 1;
       charPtr10 = charPtr10 + 1;
     }
-    List_Remove(ptrVal2);
-    Mem_Free(ptrVal2);
-    return true;
+    List_Remove((Node *)(uintptr_t)(ptrVal2));
+    Mem_Free((void *)(uintptr_t)(ptrVal2));
+    return (int)(true);
   }
   tok = (int32_t *)0x1;
   integer = 0;
@@ -74,9 +76,9 @@ bool Lexer_Next(uint32_t * lex, int32_t * tok)
   }
   charValue1 = *(char *)*ptrVal2;
   while (charValue1 == '\0') {
-    intValue5 = Reader_Refill(ptrVal2);
+    intValue5 = Reader_Refill((Reader *)(uintptr_t)(ptrVal2));
     if (intValue5 == 0) {
-      return false;
+      return (int)(false);
     }
     while( true ) {
       charValue1 = *(char *)*ptrVal2;
@@ -271,17 +273,18 @@ label_004bfeee:
       tok = (int32_t *)((int32_t)tok + -1);
     } while (tok != (int32_t *)0x0);
   }
-  if ((ptrVal4[3] == 5) && (integer = Lexer_IsNumber(ptrVal4), integer != 0)) {
-    integer = Lexer_IsInteger(ptrVal4);
+  if ((ptrVal4[3] == 5) && (integer = Lexer_IsNumber((Token *)(uintptr_t)(ptrVal4)), integer != 0)) {
+    integer = Lexer_IsInteger((Token *)(uintptr_t)(ptrVal4));
     if (integer != 0) {
       integer = Str_ToInt(ptrVal4[5]);
       ptrVal4[3] = 7;
       ptrVal4[8] = integer;
-      return ptrVal4[3] != 8;
+      return (int)(ptrVal4[3] != 8);
     }
-    floatValue11 = (long double)Str_ToFloat(ptrVal4[5]);
+    floatValue11 = (long double)Str_ToFloat((const char *)(uintptr_t)(ptrVal4[5]));
     *(double *)(ptrVal4 + 6) = (double)floatValue11;
     ptrVal4[3] = 6;
   }
-  return ptrVal4[3] != 8;
+  return (int)(ptrVal4[3] != 8);
+
 }

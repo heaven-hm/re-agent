@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_Update
  * Module    : human
- * Signature : uint32_t SoldierRPG_Update(int32_t human)
+ * Signature : void SoldierRPG_Update(Soldier * h)
  * Evidence  : CFG gate PASS, structural score 0.765, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,27 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_Update(int32_t human)
+void SoldierRPG_Update(Soldier * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
   float floatValue4;
   uint32_t ground;
 
-  Soldier_EnsureWeapon();
-  Human_UpdatePlatformMove(human);
-  StateMachine_Update(human + 0x2ec,human);
+  Soldier_EnsureWeapon((Human *)(uintptr_t)((Human *)0));
+  Human_UpdatePlatformMove((Human *)(uintptr_t)(human));
+  StateMachine_Update((StateMachine *)(uintptr_t)(human + 0x2ec), (void *)(uintptr_t)(human));
   if (*(float *)(human + 0x200) != 0.0) {
     *(uint8_t *)(human + 0xd00) = *(uint8_t *)(human + 0xd00) ^ 1;
   }
   *(uint32_t *)(human + 0x2f4) = *(uint32_t *)(human + 0x2f4) & 0xfffeffff;
-  Human_UpdateBody();
-  HumanView_UpdateView(*(uint32_t *)(human + 0x4ec),human);
+  Human_UpdateBody((Human *)(uintptr_t)((Human *)0));
+  HumanView_UpdateView((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)), (Human *)(uintptr_t)(human));
   floatPtr1 = (float *)(human + 0x520);
   *(uint8_t *)(human + 0xd8) = 1;
-  BoneObj_GetRootMotion(human + 0x514,floatPtr1,human + 0x68);
+  BoneObj_GetRootMotion((float *)(uintptr_t)(human + 0x514), (float *)(uintptr_t)(floatPtr1), (BoneObj *)(uintptr_t)(human + 0x68));
   floatValue2 = *floatPtr1;
   floatValue3 = *(float *)(human + 0x524);
   floatValue4 = *floatPtr1;
@@ -49,17 +50,17 @@ uint32_t SoldierRPG_Update(int32_t human)
        *(float *)(human + 0x90) * floatValue4 +
        *(float *)(human + 0x94) * floatValue3 + *(float *)(human + 0x98) * *(float *)(human + 0x528)
   ;
-  Human_FireAnimTrigger(human);
+  Human_FireAnimTrigger((Human *)(uintptr_t)(human));
   if (*(int32_t *)(human + 0x76c) == 0) {
-    Human_UpdateMove();
+    Human_UpdateMove((Human *)(uintptr_t)((Human *)0));
   }
   else {
-    Human_MoveOnPlatform();
+    Human_MoveOnPlatform((Human *)(uintptr_t)((Human *)0));
   }
-  HumanView_UpdateBody(*(uint32_t *)(human + 0x4ec),human);
-  Human_UpdateWeapon(human);
-  Human_SendPosition(human);
-  Human_Footstep(human);
+  HumanView_UpdateBody((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)), (Human *)(uintptr_t)(human));
+  Human_UpdateWeapon((Human *)(uintptr_t)(human));
+  Human_SendPosition((Human *)(uintptr_t)(human));
+  Human_Footstep((Human *)(uintptr_t)(human));
   floatValue2 = *(float *)(human + 0x66c);
   if (*(float *)(human + 0x66c) < 0.0) {
     floatValue2 = -floatValue2;
@@ -84,5 +85,6 @@ uint32_t SoldierRPG_Update(int32_t human)
   if ((*(uint8_t *)(human + 0x2f4) & 4) != 0) {
     Human_printf(human,string_Ground_00538f48);
   }
-  return 0;
+  return;
+
 }

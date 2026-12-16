@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_Seek
  * Module    : anim
- * Signature : uint32_t AnimTask_Seek(int32_t task, int32_t tick)
+ * Signature : void AnimTask_Seek(AnimTask * t, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_Seek(int32_t task, int32_t tick)
+void AnimTask_Seek(AnimTask * t, int arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t tick = (int32_t)(arg2);
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -30,18 +32,19 @@ uint32_t AnimTask_Seek(int32_t task, int32_t tick)
     if (-1 < tick) {
       tick = tick + 1;
       do {
-        AnimTask_Step(task);
+        AnimTask_Step((AnimTask *)(uintptr_t)(task));
         tick = tick + -1;
       } while (tick != 0);
     }
   }
   else if (*(int32_t *)(task + 0x20154) < tick) {
     do {
-      AnimTask_Step(task);
+      AnimTask_Step((AnimTask *)(uintptr_t)(task));
       intValue1 = *(int32_t *)(task + 0x20154) + 1;
       *(int32_t *)(task + 0x20154) = intValue1;
     } while (intValue1 < tick);
-    return 0;
+    return;
   }
-  return 0;
+  return;
+
 }

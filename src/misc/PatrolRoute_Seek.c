@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Seek
  * Module    : misc
- * Signature : uint32_t * PatrolRoute_Seek(int32_t * result, int32_t num)
+ * Signature : PatrolCommand * PatrolRoute_Seek(PatrolRoute * r, int n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t * PatrolRoute_Seek(int32_t * result, int32_t num)
+PatrolCommand * PatrolRoute_Seek(PatrolRoute * r, int n)
 {
+  int32_t * result = (int32_t *)igi_ptr((uintptr_t)(r));
+  int32_t num = (int32_t)(n);
   int32_t * ptrVal1;
   int32_t type;
   uint32_t * uintPtr3;
@@ -24,7 +26,7 @@ uint32_t * PatrolRoute_Seek(int32_t * result, int32_t num)
 
   uintPtr3 = (uint32_t *)(-(uint32_t)(**(int32_t **)(*result + 8) != 0) & (uint32_t)*(int32_t **)(*result + 8));
   for (index = 0; (uintPtr3 != (uint32_t *)0x0 && (index < num)); index = index + 1) {
-    type = PatrolPathCommand_GetType(uintPtr3);
+    type = PatrolPathCommand_GetType((PatrolCommand *)(uintptr_t)(uintPtr3));
     if (1 < type) {
       if (type < 4) {
         result[3] = (int32_t)uintPtr3;
@@ -41,5 +43,6 @@ uint32_t * PatrolRoute_Seek(int32_t * result, int32_t num)
       uintPtr3 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
     }
   }
-  return uintPtr3;
+  return (PatrolCommand *)(uintPtr3);
+
 }

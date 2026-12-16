@@ -20,8 +20,8 @@ uint32_t PictureBox_Update(int32_t param1, uint32_t param2)
   uint32_t changedEvent;
   uint32_t type;
 
-  VarString_Bind(param1 + 0x95c,param1);
-  VarString_Bind(param1 + 0x9ac,param1);
+  VarString_Bind((VarString *)(uintptr_t)(param1 + 0x95c), (Task *)(uintptr_t)(param1));
+  VarString_Bind((VarString *)(uintptr_t)(param1 + 0x9ac), (Task *)(uintptr_t)(param1));
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(param1,param2);

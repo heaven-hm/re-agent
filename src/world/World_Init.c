@@ -3,7 +3,7 @@
  *
  * Name      : World_Init
  * Module    : world
- * Signature : uint32_t World_Init(void)
+ * Signature : void World_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "world.h"
 
-uint32_t World_Init(void)
+void World_Init(void)
 {
   uint32_t alloc;
 
-  TaskEvent_Set(0,8);
-  TaskEvent_Set(0,9);
-  TaskEvent_Set(0,10);
-  TaskEvent_Set(0,0xb);
-  TaskEvent_Set(0,0xc);
-  TaskEvent_Set(0,0xd);
-  TaskEvent_MapSlot(4,0);
-  TaskEvent_MapSlot(5,1);
-  TaskEvent_MapSlot(8,3);
-  TaskEvent_MapSlot(9,4);
-  TaskEvent_MapSlot(10,5);
-  TaskEvent_MapSlot(0xb,6);
-  TaskEvent_MapSlot(0xd,2);
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(8));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(9));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(10));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(0xb));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(0xc));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(0xd));
+  TaskEvent_MapSlot((uint8_t)(4), (int)(0));
+  TaskEvent_MapSlot((uint8_t)(5), (int)(1));
+  TaskEvent_MapSlot((uint8_t)(8), (int)(3));
+  TaskEvent_MapSlot((uint8_t)(9), (int)(4));
+  TaskEvent_MapSlot((uint8_t)(10), (int)(5));
+  TaskEvent_MapSlot((uint8_t)(0xb), (int)(6));
+  TaskEvent_MapSlot((uint8_t)(0xd), (int)(2));
   globalData_00548176 = TaskEvent_Alloc(0x181);
   alloc = TaskEvent_Alloc(0x181);
   globalData_00548177 = (uint8_t)alloc;
@@ -53,5 +53,6 @@ uint32_t World_Init(void)
   _globalData_00a44380 = 0;
   _globalData_00a44384 = 0;
   _globalData_00a44388 = 0;
-  return 0;
+  return;
+
 }

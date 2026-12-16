@@ -3,7 +3,7 @@
  *
  * Name      : DefineSound
  * Module    : script
- * Signature : uint32_t DefineSound(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * DefineSound(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineSound(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * DefineSound(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t intValue1;
   uint16_t extraOutVar;
   uint8_t ** uintPtrPtr2;
@@ -42,27 +45,27 @@ uint32_t DefineSound(uint32_t * out, uint32_t data, uint32_t args)
 
   stackUintPtr_150 = stackBytes_130;
   stackUint_14c = 1;
-  SoundDefSound_Reset(stackBytes_130);
+  SoundDefSound_Reset((SoundDefSound *)(uintptr_t)(stackBytes_130));
   Script_GetArgString(args,0,stackBytes_51,0x20);
   Script_GetArgString(args,1,stackBytes_31,0x20);
-  argReal = (long double)Script_GetArgReal(args,2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(2));
   stackDouble_90 = (double)argReal;
-  argReal = (long double)Script_GetArgReal(args,3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(3));
   stackDouble_88 = (double)argReal;
-  argReal = (long double)Script_GetArgReal(args,4);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(4));
   stackDouble_80 = (double)argReal;
-  argReal = (long double)Script_GetArgReal(args,5);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(5));
   stackFloat_6c = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,6);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(6));
   stackFloat_60 = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,7);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(7));
   stackFloat_5c = (float)argReal;
-  argInt = Script_GetArgInt(args,8);
-  argInt2 = Script_GetArgInt(args,9);
-  argInt3 = Script_GetArgInt(args,10);
-  argReal = (long double)Script_GetArgReal(args,0xb);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(8));
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(9));
+  argInt3 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(10));
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0xb));
   stackFloat_c = (float)argReal;
-  argInt4 = Script_GetArgInt(args,0xc);
+  argInt4 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0xc));
   stackUint_53 = 1;
   Task_New(data,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d9b6) & 0xFFFFULL))),&stackUintPtr_150);
   stackPtrArray_148[0] = (uint8_t *)0xd;
@@ -75,5 +78,6 @@ uint32_t DefineSound(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr2 = uintPtrPtr2 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

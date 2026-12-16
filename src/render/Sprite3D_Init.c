@@ -3,7 +3,7 @@
  *
  * Name      : Sprite3D_Init
  * Module    : render
- * Signature : uint32_t Sprite3D_Init(void)
+ * Signature : void Sprite3D_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t Sprite3D_Init(void)
+void Sprite3D_Init(void)
 {
   uint32_t uintValue1;
 
@@ -23,5 +23,6 @@ uint32_t Sprite3D_Init(void)
   globalData_00c28f98 = (uint16_t)uintValue1;
   TaskType_SetHandler(uintValue1,4,Sprite3D_Draw);
   Pool_Init(&globalData_00c28fa0,0x88,100,4);
-  return 0;
+  return;
+
 }

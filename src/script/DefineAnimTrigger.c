@@ -3,7 +3,7 @@
  *
  * Name      : DefineAnimTrigger
  * Module    : script
- * Signature : uint32_t DefineAnimTrigger(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * DefineAnimTrigger(ScriptValue * arg1, void * arg2, ScriptArgs * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineAnimTrigger(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * DefineAnimTrigger(ScriptValue * arg1, void * arg2, ScriptArgs * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint32_t uintValue1;
   uint16_t argInt;
   uint32_t argInt2;
@@ -27,11 +30,11 @@ uint32_t DefineAnimTrigger(uint32_t * out, uint32_t data, uint32_t args)
   uint8_t * stackPtrArray_18 [6];
 
   uintValue1 = args;
-  argInt2 = Script_GetArgInt(args,0);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   entryOffset = globalData_00a5ef84;
   entryOffset2 = globalData_00a5ef84 * 0xc;
   (&globalData_00a5ec80)[globalData_00a5ef84 * 3] = argInt2;
-  argInt = Script_GetArgInt(uintValue1,1);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(1));
   *(uint16_t *)(&globalData_00a5ec84 + entryOffset2) = argInt;
   uintValue4 = (uint32_t)globalData_0054db81;
   (&globalData_00a5ec88)[entryOffset * 3] = 0;
@@ -58,5 +61,6 @@ uint32_t DefineAnimTrigger(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr7 = uintPtrPtr7 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

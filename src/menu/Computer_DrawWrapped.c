@@ -3,7 +3,7 @@
  *
  * Name      : Computer_DrawWrapped
  * Module    : menu
- * Signature : int32_t Computer_DrawWrapped(int32_t coordX, int32_t coordY, uint32_t coordZ, int32_t width, uint32_t unused, char * text, uint32_t font, int32_t color)
+ * Signature : int Computer_DrawWrapped(int x, int y, float z, int arg4, int arg5, const char * arg6, Sprite * arg7, int arg8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,16 @@
  */
 #include "menu.h"
 
-int32_t Computer_DrawWrapped(int32_t coordX, int32_t coordY, uint32_t coordZ, int32_t width, uint32_t unused, char * text, uint32_t font, int32_t color)
+int Computer_DrawWrapped(int x, int y, float z, int arg4, int arg5, const char * arg6, Sprite * arg7, int arg8)
 {
+  int32_t coordX = (int32_t)(x);
+  int32_t coordY = (int32_t)(y);
+  uint32_t coordZ = (uint32_t)(z);
+  int32_t width = (int32_t)(arg4);
+  uint32_t unused = (uint32_t)(arg5);
+  char * text = (char *)igi_ptr((uintptr_t)(arg6));
+  uint32_t font = (uint32_t)igi_guest_addr((const void *)(arg7));
+  int32_t color = (int32_t)(arg8);
   char charValue1;
   bool byteValue2;
   int32_t intValue3;
@@ -38,7 +46,7 @@ int32_t Computer_DrawWrapped(int32_t coordX, int32_t coordY, uint32_t coordZ, in
   localVar_20c = coordY;
   localVar_100[0] = '\0';
   Mem_PushMode(1);
-  intValue3 = Text_New(font,0,0,&globalData_00567c74);
+  intValue3 = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(&globalData_00567c74));
   Mem_PopMode();
   *(uint32_t *)(intValue3 + 0x24) = *(uint32_t *)(intValue3 + 0x24) | 0x40000;
   color = color * 0xc;
@@ -65,7 +73,7 @@ int32_t Computer_DrawWrapped(int32_t coordX, int32_t coordY, uint32_t coordZ, in
     localVar_200[intValue4] = '\0';
     byteValue2 = true;
 label_00469534:
-    intValue4 = Sprite_StringWidth(font,localVar_200);
+    intValue4 = Sprite_StringWidth((Sprite *)(uintptr_t)(font), (const char *)(uintptr_t)(localVar_200));
     if (intValue4 < height) {
       uintValue5 = 0xffffffff;
       charPtr9 = localVar_200;
@@ -141,16 +149,17 @@ label_00469534:
       }
     }
     height = height - intValue4;
-    Text_SetString(intValue3,localVar_200);
+    Text_SetString((Text *)(uintptr_t)(intValue3), (const char *)(uintptr_t)(localVar_200));
     *(uint32_t *)(intValue3 + 0x20) = 0xffffffff;
     *(float *)(intValue3 + 4) = (float)localVar_210;
     *(float *)(intValue3 + 8) = (float)localVar_20c;
-    Text_DrawAlt(intValue3);
+    Text_DrawAlt((Text *)(uintptr_t)(intValue3));
     localVar_210 = localVar_210 + intValue4;
     if (byteValue2) {
       height = Sprite_GetHeight(font,localVar_100);
-      Text_Free(intValue3);
-      return localVar_20c + height;
+      Text_Free((Text *)(uintptr_t)(intValue3));
+      return (int)(localVar_20c + height);
     }
   } while( true );
+
 }

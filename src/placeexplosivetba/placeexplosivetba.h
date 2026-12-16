@@ -13,14 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t PlaceExplosiveTBA_CheckAim();
-uint32_t PlaceExplosiveTBA_Close();
-uint32_t PlaceExplosiveTBA_Create();
-uint32_t PlaceExplosiveTBA_GetKind();
-uint32_t PlaceExplosiveTBA_GetParams();
-uint32_t PlaceExplosiveTBA_GetTargetId();
-uint32_t PlaceExplosiveTBA_Init();
-
+void PlaceExplosiveTBA_CheckAim(PlaceExplosive * t, AimArg * a);
+void PlaceExplosiveTBA_Close(void);
+void PlaceExplosiveTBA_Create(PlaceExplosive * t, void * arg2);
+void PlaceExplosiveTBA_GetKind(void * t, int * arg2);
+void PlaceExplosiveTBA_GetParams(void * t, void ** arg2);
+int PlaceExplosiveTBA_GetTargetId(PlaceExplosive * t);
+void PlaceExplosiveTBA_Init(void);
 #ifdef __cplusplus
 }
 #endif

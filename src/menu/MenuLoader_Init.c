@@ -3,7 +3,7 @@
  *
  * Name      : MenuLoader_Init
  * Module    : menu
- * Signature : uint32_t MenuLoader_Init(void)
+ * Signature : void MenuLoader_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t MenuLoader_Init(void)
+void MenuLoader_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -37,12 +37,13 @@ uint32_t MenuLoader_Init(void)
   rootType = Param_GetChangedEvent(MenuLoader_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),rootType);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),1,Task_Nothing);
-  globalData_0057baf4 = ParamTable_New(3);
+  globalData_0057baf4 = ParamTable_New((int)(3));
   rootType = Param_String256(7,0);
   ParamTable_Add(globalData_0057baf4,localVar_124,localVar_104,rootType);
   rootType = Param_PushButton(6,0);
   ParamTable_Add(globalData_0057baf4,localVar_124,&localVar_4,rootType);
   rootType = Param_PushButton(6,0);
   ParamTable_Add(globalData_0057baf4,localVar_124,localVar_3,rootType);
-  return 0;
+  return;
+
 }

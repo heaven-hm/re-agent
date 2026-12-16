@@ -186,7 +186,7 @@ label_004e5839:
         igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_24))){(const void *)&(localVar_24)}), 0, (int32_t)(int64_t)ROUND(localVar_c));
         for (; intValue4 <= (int32_t)localVar_24; intValue4 = intValue4 + 1) {
           if ((-1 < intValue4) && (intValue4 < *(int32_t *)(matrix + 8))) {
-            CellMask_Set(matrix,intValue4,uintValue5);
+            CellMask_Set((CellMask *)(uintptr_t)(matrix), (int)(intValue4), (int)(uintValue5));
           }
         }
       }

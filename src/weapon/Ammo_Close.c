@@ -3,7 +3,7 @@
  *
  * Name      : Ammo_Close
  * Module    : weapon
- * Signature : uint32_t Ammo_Close(void)
+ * Signature : void Ammo_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Ammo_Close(void)
+void Ammo_Close(void)
 {
-  ParamEnum_Free(&globalData_005c10f0);
+  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_005c10f0));
   TaskEvent_Free(globalData_005c10e8);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : LODSettings_Init
  * Module    : render
- * Signature : uint32_t LODSettings_Init(void)
+ * Signature : void LODSettings_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t LODSettings_Init(void)
+void LODSettings_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -69,8 +69,8 @@ uint32_t LODSettings_Init(void)
   TaskType_SetHandler(globalData_0054dbde,rootType);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054dbe0) & 0xFFFFULL))),0,ModelLODSettingsContainer_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054dbe0) & 0xFFFFULL))),3,ModelLODSettingsContainer_PreDelete);
-  globalData_00a5efc8 = ParamTable_New(8);
-  globalData_00a5efcc = ParamTable_New(6);
+  globalData_00a5efc8 = ParamTable_New((int)(8));
+  globalData_00a5efcc = ParamTable_New((int)(6));
   rootType = Param_Real32(7,&globalData_00a5efc0);
   ParamTable_Add(globalData_00a5efc8,localVar_84,localVar_64,rootType);
   rootType = Param_Real32(7,&globalData_00a5efc0);
@@ -99,5 +99,6 @@ uint32_t LODSettings_Init(void)
   ParamTable_Add(globalData_00a5efcc,localVar_44,localVar_8,rootType);
   rootType = Param_Real32(7,&globalData_00a5efa8);
   ParamTable_Add(globalData_00a5efcc,localVar_44,localVar_4,rootType);
-  return 0;
+  return;
+
 }

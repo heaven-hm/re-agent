@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Update
  * Module    : sound
- * Signature : uint32_t SoundDefSound_Update(int32_t text)
+ * Signature : void SoundDefSound_Update(SoundDefSound * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefSound_Update(int32_t text)
+void SoundDefSound_Update(SoundDefSound * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   float * floatPtr1;
   double * doublePtr2;
   float floatValue3;
@@ -53,7 +54,7 @@ uint32_t SoundDefSound_Update(int32_t text)
     (*(CodePointer *)(&globalData_00a96ae0)[(infoEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue9 + 0x1c)])
               (intValue9,&localVar_2c);
   }
-  SoundParams_Init(text + 0x30);
+  SoundParams_Init((SoundParams *)(uintptr_t)(text + 0x30));
   doublePtr2 = (double *)(text + 0x88);
   uintPtr14 = (uint32_t *)(text + 0xa0);
   doublePtr11 = doublePtr2;
@@ -139,7 +140,7 @@ label_004e8f48:
           bytePtr13 = bytePtr13 + 1;
           bytePtr16 = bytePtr16 + 1;
         }
-        hBucket = Sound_HashBucket((uint8_t *)(text + 0xff));
+        hBucket = Sound_HashBucket((char *)(uintptr_t)((uint8_t *)(text + 0xff)));
         *(uint32_t *)(text + 0x128) = hBucket;
         hBucket = Sound_HashName(text + 0xff);
         *(uint32_t *)(text + 300) = hBucket;
@@ -187,5 +188,6 @@ label_004e8f48:
   *(uint32_t *)(text + 0x80) = *(uint32_t *)(text + 0x120);
   floatValue19 = (long double)SoundParams_ClampVolume(floatPtr1);
   *(float *)(text + 0xd8) = (float)floatValue19;
-  return 0;
+  return;
+
 }

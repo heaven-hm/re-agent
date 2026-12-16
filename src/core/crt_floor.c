@@ -3,7 +3,7 @@
  *
  * Name      : crt_floor
  * Module    : core
- * Signature : long double crt_floor(double param1)
+ * Signature : double crt_floor(double x)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-long double crt_floor(double param1)
+double crt_floor(double x)
 {
+  double param1 = (double)(x);
   double doubleValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -29,11 +30,11 @@ long double crt_floor(double param1)
     if (0 < intValue3) {
       if (intValue3 < 3) {
         Unresolved_004A87FC(uintValue2,0xffff);
-        return (long double)param1;
+        return (double)((long double)param1);
       }
       if (intValue3 == 3) {
         floatValue4 = (long double)Unresolved_004A7FD4();
-        return floatValue4;
+        return (double)(floatValue4);
       }
     }
     doubleValue1 = param1 + 1.0;
@@ -44,10 +45,11 @@ long double crt_floor(double param1)
     doubleValue1 = (double)floatValue4;
     if ((doubleValue1 == param1) || ((uintValue2 & 0x20) != 0)) {
       Unresolved_004A87FC(uintValue2,0xffff);
-      return (long double)doubleValue1;
+      return (double)((long double)doubleValue1);
     }
     uintValue5 = 0x10;
   }
   floatValue4 = (long double)Unresolved_004A8027(uintValue5,0xb,param1,doubleValue1,uintValue2);
-  return floatValue4;
+  return (double)(floatValue4);
+
 }

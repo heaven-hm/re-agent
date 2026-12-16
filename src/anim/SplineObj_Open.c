@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_Open
  * Module    : anim
- * Signature : uint32_t SplineObj_Open(void)
+ * Signature : void SplineObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t SplineObj_Open(void)
+void SplineObj_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -83,7 +83,7 @@ uint32_t SplineObj_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))),0xb,SplineObjWaypoint_Slot11);
   _globalData_00a7a610 = 2;
   _globalData_00a7a614 = 0x14;
-  globalData_00a7a61c = ParamTable_New(10);
+  globalData_00a7a61c = ParamTable_New((int)(10));
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_00a7a61c,localVar_210,&localVar_1c,rootType);
   rootType = Param_Bool8(7,0);
@@ -104,7 +104,7 @@ uint32_t SplineObj_Open(void)
   ParamTable_Add(globalData_00a7a61c,localVar_210,localVar_1c0,rootType);
   rootType = Param_RGB(7,0);
   ParamTable_Add(globalData_00a7a61c,localVar_210,localVar_1b4,rootType);
-  globalData_00a7a508 = ParamTable_New(8);
+  globalData_00a7a508 = ParamTable_New((int)(8));
   rootType = Param_Real32x9(7,0);
   ParamTable_Add(globalData_00a7a508,localVar_1a8,localVar_98,rootType);
   rootType = Param_ObjectPos(7,0);
@@ -121,5 +121,6 @@ uint32_t SplineObj_Open(void)
   ParamTable_Add(globalData_00a7a508,localVar_1a8,&localVar_4,rootType);
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_00a7a508,localVar_1a8,localVar_3,rootType);
-  return 0;
+  return;
+
 }

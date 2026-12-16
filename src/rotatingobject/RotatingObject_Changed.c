@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_Changed
  * Module    : rotatingobject
- * Signature : uint32_t RotatingObject_Changed(int32_t task)
+ * Signature : void RotatingObject_Changed(RotatingObject * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "rotatingobject.h"
 
-uint32_t RotatingObject_Changed(int32_t task)
+void RotatingObject_Changed(RotatingObject * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   uint32_t uintValue2;
   uint32_t find;
@@ -32,8 +33,8 @@ uint32_t RotatingObject_Changed(int32_t task)
     uintPtr5 = uintPtr5 + 1;
     uintPtr6 = uintPtr6 + 1;
   }
-  find = VirModel_Find(task + 0x110);
-  RigidDynCubeObj_SetModel(task,find);
+  find = VirModel_Find((const char *)(uintptr_t)(task + 0x110));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(task), (void **)(uintptr_t)(find));
   if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
     floatValue1 = *(float *)(task + 0xa0);
   }
@@ -75,16 +76,17 @@ uint32_t RotatingObject_Changed(int32_t task)
   if (*(int32_t **)(task + 0x1a0) != (int32_t *)0x0) {
     intValue4 = **(int32_t **)(task + 0x1a0);
     if (intValue4 != 0) {
-      Task_Delete(intValue4);
+      Task_Delete((Task *)(uintptr_t)(intValue4));
     }
-    TaskRef_Remove(*(uint32_t *)(task + 0x1a0));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(task + 0x1a0)));
     *(uint32_t *)(task + 0x1a0) = 0;
   }
   intValue4 = Sound_Play(task,task + 0xf0);
   if (intValue4 != 0) {
-    find = TaskRef_Add(intValue4);
+    find = TaskRef_Add((Task *)(uintptr_t)(intValue4));
     *(uint32_t *)(task + 0x1a0) = find;
   }
-  VarString_Bind(task + 0x1ac,task);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(task + 0x1ac), (Task *)(uintptr_t)(task));
+  return;
+
 }

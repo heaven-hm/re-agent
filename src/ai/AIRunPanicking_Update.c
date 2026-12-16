@@ -3,7 +3,7 @@
  *
  * Name      : AIRunPanicking_Update
  * Module    : ai
- * Signature : uint32_t AIRunPanicking_Update(int32_t aiState, int32_t valueA)
+ * Signature : void AIRunPanicking_Update(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,24 @@
  */
 #include "ai.h"
 
-uint32_t AIRunPanicking_Update(int32_t aiState, int32_t valueA)
+void AIRunPanicking_Update(HumanAI * ai, AIAction * a)
 {
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
   int32_t intValue1;
   char charValue2;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28))));
   Debug_Log(aiState,0xffffffff,string_Run_panicking_00541b94);
   if (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x28)))) != -1) {
-    HumanAI_SetChannel(aiState,5,0x3f800000);
-    charValue2 = HumanAI_RunTo(aiState,*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x28)))),aiState + 0x3eb0,0);
+    HumanAI_SetChannel((HumanAI *)(uintptr_t)(aiState), (int)(5), (float)(0x3f800000));
+    charValue2 = HumanAI_RunTo((HumanAI *)(uintptr_t)(aiState), (int)(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x28))))), (const Vec3d *)(uintptr_t)(aiState + 0x3eb0), (char)(0));
     if (charValue2 == '\0') {
-      return 0;
+      return;
     }
     *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3de8)))) = 0xffffffff;
   }
-  HumanAI_EndAction(aiState,valueA);
-  return 0;
+  HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
+  return;
+
 }

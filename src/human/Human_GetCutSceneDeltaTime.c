@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetCutSceneDeltaTime
  * Module    : human
- * Signature : uint32_t Human_GetCutSceneDeltaTime(uint32_t * resultOut)
+ * Signature : ScriptValue * Human_GetCutSceneDeltaTime(ScriptValue * ret)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_GetCutSceneDeltaTime(uint32_t * resultOut)
+ScriptValue * Human_GetCutSceneDeltaTime(ScriptValue * ret)
 {
+  uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
   float floatValue1;
   int32_t byId;
   uint32_t * uintPtr3;
@@ -25,7 +26,7 @@ uint32_t Human_GetCutSceneDeltaTime(uint32_t * resultOut)
   double stackDouble_10;
   uint8_t * stackUintPtr_8;
 
-  byId = Task_FindById(0);
+  byId = Task_FindById((int)(0));
   floatValue1 = *(float *)(byId + 0x1b0) * 1.5;
   stackUintPtr_8 = &globalData_00567c74;
   stackUint_20 = (uint32_t)(int64_t)ROUND(floatValue1);
@@ -37,5 +38,6 @@ uint32_t Human_GetCutSceneDeltaTime(uint32_t * resultOut)
     uintPtr3 = uintPtr3 + 1;
     resultOut = resultOut + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

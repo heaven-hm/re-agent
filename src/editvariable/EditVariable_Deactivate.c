@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Deactivate
  * Module    : editvariable
- * Signature : uint32_t EditVariable_Deactivate(int32_t vector)
+ * Signature : void EditVariable_Deactivate(EditVariable * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "editvariable.h"
 
-uint32_t EditVariable_Deactivate(int32_t vector)
+void EditVariable_Deactivate(EditVariable * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(vector + 0xdc) != '\0') {
-    Task_GetName(stackBytes_c0,vector);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(vector));
     Game_DataSymbolLoad(stackBytes_80,string_s_nValue_0053b6d8,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(vector + 0xdc) = 0;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Param_Range0100
  * Module    : script
- * Signature : uint8_t * Param_Range0100(void)
+ * Signature : ParamRange * Param_Range0100(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "script.h"
 
-uint8_t * Param_Range0100(void)
+ParamRange * Param_Range0100(void)
 {
   _globalData_00a76be8 = 0;
   _globalData_00a76bec = 0x42c80000;
-  return &globalData_00a76be8;
+  return (ParamRange *)(&globalData_00a76be8);
+
 }

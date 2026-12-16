@@ -3,7 +3,7 @@
  *
  * Name      : Parse_If
  * Module    : script
- * Signature : uint32_t Parse_If(int32_t lex, uint32_t * out)
+ * Signature : int Parse_If(Lexer * arg1, Block ** arg2)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "script.h"
 
-uint32_t Parse_If(int32_t lex, uint32_t * out)
+int Parse_If(Lexer * arg1, Block ** arg2)
 {
+  int32_t lex = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t * alloc;
   int32_t intValue2;
   uint32_t * alloc2;
   int32_t intValue4;
 
-  Parse_Keyword(lex);
+  Parse_Keyword((Lexer *)(uintptr_t)(lex));
   alloc = (uint32_t *)Mem_Alloc(0x24,4);
   alloc2 = alloc;
   for (intValue4 = 9; intValue4 != 0; intValue4 = intValue4 + -1) {
@@ -37,39 +39,39 @@ uint32_t Parse_If(int32_t lex, uint32_t * out)
   alloc[6] = 0;
   alloc[7] = alloc + 5;
   *out = alloc;
-  intValue2 = Lexer_Next(lex,intValue4);
+  intValue2 = Lexer_Next((Lexer *)(uintptr_t)(lex), (Token *)(uintptr_t)(intValue4));
   if (intValue2 != 0) {
     if ((**(char **)(lex + 0x1c) != '(') ||
        (intValue2 = Expr_Parse(lex,alloc + 3,0), intValue2 == 0)) goto label_004bf7ef;
-    intValue2 = Lexer_Next(lex,intValue4);
+    intValue2 = Lexer_Next((Lexer *)(uintptr_t)(lex), (Token *)(uintptr_t)(intValue4));
     if (intValue2 != 0) {
-      intValue2 = Parse_Block(lex,alloc + 4);
+      intValue2 = Parse_Block((Lexer *)(uintptr_t)(lex), (Block **)(uintptr_t)(alloc + 4));
       if (intValue2 == 0) goto label_004bf7ef;
-      intValue2 = Lexer_Next(lex,intValue4);
+      intValue2 = Lexer_Next((Lexer *)(uintptr_t)(lex), (Token *)(uintptr_t)(intValue4));
       if (intValue2 == 0) {
-        return 1;
+        return (int)(1);
       }
-      intValue2 = Parse_Keyword(lex);
+      intValue2 = Parse_Keyword((Lexer *)(uintptr_t)(lex));
       if (intValue2 != 4) {
 label_004bf83d:
-        Lexer_Unget(intValue4,intValue4);
-        return 1;
+        Lexer_Unget((List *)(uintptr_t)(intValue4), (Token *)(uintptr_t)(intValue4));
+        return (int)(1);
       }
-      intValue2 = Lexer_Next(lex,intValue4);
+      intValue2 = Lexer_Next((Lexer *)(uintptr_t)(lex), (Token *)(uintptr_t)(intValue4));
       if (intValue2 == 0) {
         Script_Error(string_Unexpected_end_of_file_00547db8);
-        return 1;
+        return (int)(1);
       }
-      intValue2 = Parse_Keyword(lex);
+      intValue2 = Parse_Keyword((Lexer *)(uintptr_t)(lex));
       if (intValue2 != 3) {
 label_004bf80b:
-        intValue4 = Parse_Block(lex,alloc + 8);
+        intValue4 = Parse_Block((Lexer *)(uintptr_t)(lex), (Block **)(uintptr_t)(alloc + 8));
         if (intValue4 != 0) {
-          return 1;
+          return (int)(1);
         }
         goto label_004bf7ef;
       }
-      intValue2 = Lexer_Next(lex,intValue4);
+      intValue2 = Lexer_Next((Lexer *)(uintptr_t)(lex), (Token *)(uintptr_t)(intValue4));
       while (intValue2 != 0) {
         if (**(char **)(lex + 0x1c) != '(') goto label_004bf7ef;
         alloc2 = (uint32_t *)Mem_Alloc(0x14,4);
@@ -81,30 +83,31 @@ label_004bf80b:
         alloc2[1] = 0;
         *alloc2 = 0;
         alloc2[2] = 3;
-        List_AddTail(alloc + 5,alloc2);
+        List_AddTail((List *)(uintptr_t)(alloc + 5), (Node *)(uintptr_t)(alloc2));
         intValue2 = Expr_Parse(lex,alloc2 + 3,0);
         if (intValue2 == 0) goto label_004bf7ef;
-        intValue2 = Lexer_Next(lex,intValue4);
+        intValue2 = Lexer_Next((Lexer *)(uintptr_t)(lex), (Token *)(uintptr_t)(intValue4));
         if (intValue2 == 0) break;
-        intValue2 = Parse_Block(lex,alloc2 + 4);
+        intValue2 = Parse_Block((Lexer *)(uintptr_t)(lex), (Block **)(uintptr_t)(alloc2 + 4));
         if (intValue2 == 0) goto label_004bf7ef;
-        intValue2 = Lexer_Next(lex,intValue4);
+        intValue2 = Lexer_Next((Lexer *)(uintptr_t)(lex), (Token *)(uintptr_t)(intValue4));
         if (intValue2 == 0) {
-          return 1;
+          return (int)(1);
         }
-        intValue2 = Parse_Keyword(lex);
+        intValue2 = Parse_Keyword((Lexer *)(uintptr_t)(lex));
         if (intValue2 != 4) goto label_004bf83d;
-        intValue2 = Lexer_Next(lex);
+        intValue2 = Lexer_Next((Lexer *)(uintptr_t)((Lexer *)(lex)), (Token *)(uintptr_t)((Token *)0));
         if (intValue2 == 0) break;
-        intValue2 = Parse_Keyword(lex);
+        intValue2 = Parse_Keyword((Lexer *)(uintptr_t)(lex));
         if (intValue2 != 3) goto label_004bf80b;
-        intValue2 = Lexer_Next(lex,intValue4);
+        intValue2 = Lexer_Next((Lexer *)(uintptr_t)(lex), (Token *)(uintptr_t)(intValue4));
       }
     }
   }
   Script_Error(string_Unexpected_end_of_file_00547db8);
 label_004bf7ef:
-  Block_Free(*out);
+  Block_Free((Block *)(uintptr_t)(*out));
   *out = 0;
-  return 0;
+  return (int)(0);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_Deinit
  * Module    : anim
- * Signature : uint32_t BoneDynCubeObj_Deinit(int32_t object)
+ * Signature : void BoneDynCubeObj_Deinit(BoneDynCubeObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t BoneDynCubeObj_Deinit(int32_t object)
+void BoneDynCubeObj_Deinit(BoneDynCubeObj * o)
 {
-  BoneObj_Free(object + 0x68);
-  return 0;
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  BoneObj_Free((BoneObj *)(uintptr_t)(object + 0x68));
+  return;
+
 }

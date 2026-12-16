@@ -3,7 +3,7 @@
  *
  * Name      : LoadingScreen_New
  * Module    : misc
- * Signature : uint32_t * LoadingScreen_New(uint32_t steps)
+ * Signature : LoadingScreen * LoadingScreen_New(int arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t * LoadingScreen_New(uint32_t steps)
+LoadingScreen * LoadingScreen_New(int arg1)
 {
+  uint32_t steps = (uint32_t)(arg1);
   uint32_t * alloc;
   int32_t mode;
   uint32_t mode2;
@@ -41,16 +42,16 @@ uint32_t * LoadingScreen_New(uint32_t steps)
   *alloc = steps;
   alloc[2] = (*(int32_t *)(mode + 4) + -0x280) / 2 + 0x28;
   alloc[3] = (*(int32_t *)(mode + 8) + -0x1e0) / 2 + 0x1b8;
-  OffscreenBuffer_New(alloc + 4,0x230,10);
+  OffscreenBuffer_New((OffscreenBuffer *)(uintptr_t)(alloc + 4), (int)(0x230), (int)(10));
   uintPtr5 = (uint32_t *)alloc[6];
   for (uSA = 0x15e0; uSA != 0; uSA = uSA + -1) {
     *uintPtr5 = 0x7f00;
     uintPtr5 = uintPtr5 + 1;
   }
-  OffscreenBuffer_New(&localVar_34,*(uint32_t *)(mode + 4),*(uint32_t *)(mode + 8));
+  OffscreenBuffer_New((OffscreenBuffer *)(uintptr_t)(&localVar_34), (int)(*(uint32_t *)(mode + 4)), (int)(*(uint32_t *)(mode + 8)));
   mode2 = Offscreen_GetMode();
-  RenderMode_Push(mode2);
-  OffscreenBuffer_SetTarget(&localVar_34);
+  RenderMode_Push((int)(mode2));
+  OffscreenBuffer_SetTarget((OffscreenBuffer *)(uintptr_t)(&localVar_34));
   mode2 = Resource_Load(string_LOCAL_menusystem_loadingscreen_r_00541368,0);
   uSA = AppContext_IsUSA();
   if (uSA == 0) {
@@ -59,11 +60,11 @@ uint32_t * LoadingScreen_New(uint32_t steps)
   else {
     charPtr7 = string_LOCAL_menusystem_loading_us_pic_00541328;
   }
-  uSA = Text_Load(charPtr7);
+  uSA = Text_Load((const char *)(uintptr_t)(charPtr7));
   *(uint32_t *)(uSA + 0x20) = 0xffffffff;
   *(float *)(uSA + 4) = (float)((*(int32_t *)(mode + 4) + -0x280) / 2);
   *(float *)(uSA + 8) = (float)((*(int32_t *)(mode + 8) + -0x1e0) / 2);
-  Text_Draw(uSA);
+  Text_Draw((Text *)(uintptr_t)(uSA));
   RenderMode_Pop();
   ptrVal6 = localVar_28;
   for (mode = 10; mode != 0; mode = mode + -1) {
@@ -78,10 +79,11 @@ uint32_t * LoadingScreen_New(uint32_t steps)
   localVar_14 = 0;
   localVar_c = localVar_30;
   localVar_4 = 1;
-  Display_DrawPrimitive(localVar_28);
-  OffscreenBuffer_Free(&localVar_34);
-  Text_Delete(uSA);
-  Resource_Flush(mode2);
-  LoadingScreen_Step(alloc,0);
-  return alloc;
+  Display_DrawPrimitive((void *)(uintptr_t)(localVar_28));
+  OffscreenBuffer_Free((OffscreenBuffer *)(uintptr_t)(&localVar_34));
+  Text_Delete((Text *)(uintptr_t)(uSA));
+  Resource_Flush((void *)(uintptr_t)(mode2));
+  LoadingScreen_Step((LoadingScreen *)(uintptr_t)(alloc), (int)(0));
+  return (LoadingScreen *)(alloc);
+
 }

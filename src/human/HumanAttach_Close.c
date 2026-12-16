@@ -3,7 +3,7 @@
  *
  * Name      : HumanAttach_Close
  * Module    : human
- * Signature : uint32_t HumanAttach_Close(void)
+ * Signature : void HumanAttach_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAttach_Close(void)
+void HumanAttach_Close(void)
 {
-  TaskType_Free(globalData_005bdc48);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_005bdc48));
+  return;
+
 }

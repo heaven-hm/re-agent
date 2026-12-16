@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Render
  * Module    : world
- * Signature : uint32_t Sector_Render(int32_t text)
+ * Signature : void Sector_Render(Sector * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Sector_Render(int32_t text)
+void Sector_Render(Sector * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   int32_t drawRigidMethod;
   uint32_t event2;
   int32_t intValue3;
@@ -88,5 +89,6 @@ uint32_t Sector_Render(int32_t text)
       drawRigidMethod = drawRigidMethod + 1;
     } while (drawRigidMethod < *(int32_t *)(text + 0x138));
   }
-  return 0;
+  return;
+
 }

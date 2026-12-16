@@ -13,13 +13,12 @@
 extern "C" {
 #endif
 
-uint32_t Mp5sd_Close();
-uint32_t Mp5sd_Config();
-uint32_t Mp5sd_Create();
-uint32_t Mp5sd_Open();
-uint32_t Mp5sd_Unzoom();
-uint32_t Mp5sd_Use();
-
+void Mp5sd_Close(void);
+void Mp5sd_Config(void * arg1, WeaponConfigMsg * m);
+void Mp5sd_Create(ZoomGun * g, void * arg2);
+void Mp5sd_Open(void);
+void Mp5sd_Unzoom(ZoomGun * g);
+void Mp5sd_Use(ZoomGun * g, WeaponUseMsg * msg);
 #ifdef __cplusplus
 }
 #endif

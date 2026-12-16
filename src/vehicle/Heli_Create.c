@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Create
  * Module    : vehicle
- * Signature : uint32_t Heli_Create(uint32_t handle)
+ * Signature : void Heli_Create(Heli * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_Create(uint32_t handle)
+void Heli_Create(Heli * h)
 {
+  uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   uint32_t taskList3;
 
-  Heli_Reset(handle);
-  taskList3 = Game_GetTaskList3(handle);
-  QTaskList_Add(taskList3);
-  return 0;
+  Heli_Reset((Heli *)(uintptr_t)(handle));
+  taskList3 = Game_GetTaskList3();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  return;
+
 }

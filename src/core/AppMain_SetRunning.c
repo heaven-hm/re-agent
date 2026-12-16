@@ -3,7 +3,7 @@
  *
  * Name      : AppMain_SetRunning
  * Module    : core
- * Signature : uint32_t AppMain_SetRunning(uint32_t enabled)
+ * Signature : void AppMain_SetRunning(char on)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t AppMain_SetRunning(uint32_t enabled)
+void AppMain_SetRunning(char on)
 {
+  uint32_t enabled = (uint32_t)(on);
   globalData_005c8de8 = enabled;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Run
  * Module    : vehicle
- * Signature : uint32_t Heli_Run(int32_t handle)
+ * Signature : void Heli_Run(Heli * h)
  * Evidence  : CFG gate PASS, structural score 0.947, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_Run(int32_t handle)
+void Heli_Run(Heli * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   float floatValue1;
   int32_t * ptrVal2;
   char expr;
@@ -34,18 +35,18 @@ uint32_t Heli_Run(int32_t handle)
   double stackDouble_20;
   double stackDouble_18;
 
-  expr = VarString_HasExpr(handle + 0x7f8);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(handle + 0x7f8));
   if (expr != '\0') {
-    radius = (long double)VarString_EvalReal(handle + 0x7f8,handle);
+    radius = (long double)VarString_EvalReal((VarString *)(uintptr_t)(handle + 0x7f8), (Task *)(uintptr_t)(handle));
     stackInt_30 = (int32_t)(int64_t)ROUND(radius);
     if (stackInt_30 == 0) {
-      Heli_StopSound(handle);
+      Heli_StopSound((Heli *)(uintptr_t)(handle));
       goto label_0043173a;
     }
   }
   if ((*(int32_t *)(handle + 0x74c) == 0) &&
      (door = Sound_Play(handle,string_helicopter_1_0053bed8), door != 0)) {
-    random = TaskRef_Add(door);
+    random = TaskRef_Add((Task *)(uintptr_t)(door));
     *(uint32_t *)(handle + 0x74c) = random;
   }
 label_0043173a:
@@ -81,9 +82,9 @@ label_0043173a:
         if (0 < intValue8) {
           uintPtr9 = (uint32_t *)(door + 0x128);
           do {
-            random = Game_GetRandom(0x1e);
+            random = Game_GetRandom();
             random = Random_Int(random);
-            Model_GetPoint(&stackDouble_28,handle,*uintPtr9);
+            Model_GetPoint((int *)(uintptr_t)(&stackDouble_28), (ModelTask *)(uintptr_t)(handle), (int)(*uintPtr9));
             stackDouble_28 = stackDouble_28 + *(double *)(handle + 0x20);
             stackDouble_20 = stackDouble_20 + *(double *)(handle + 0x28);
             stackDouble_18 = stackDouble_18 + *(double *)(handle + 0x30);
@@ -100,24 +101,24 @@ label_0043173a:
       door = *(int32_t *)(handle + 0x754) + -1;
       *(int32_t *)(handle + 0x754) = door;
       if (door == 0) {
-        Task_Delete(handle);
-        return 0;
+        Task_Delete((Task *)(uintptr_t)(handle));
+        return;
       }
     }
   }
-  expr = VarString_HasExpr(handle + 0x758);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(handle + 0x758));
   if (expr != '\0') {
-    radius = (long double)VarString_EvalReal(handle + 0x758,handle);
+    radius = (long double)VarString_EvalReal((VarString *)(uintptr_t)(handle + 0x758), (Task *)(uintptr_t)(handle));
     stackInt_30 = (int32_t)(int64_t)ROUND(radius);
-    door = Heli_FindDoor(handle);
+    door = Heli_FindDoor((Heli *)(uintptr_t)(handle));
     if (door != 0) {
       CarDoor_SetOpen(door,stackInt_30);
     }
   }
-  expr = VarString_HasExpr(handle + 0x7a8);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(handle + 0x7a8));
   if (expr != '\0') {
     expr = *(char *)(handle + 0x751);
-    radius = (long double)VarString_EvalReal(handle + 0x7a8,handle);
+    radius = (long double)VarString_EvalReal((VarString *)(uintptr_t)(handle + 0x7a8), (Task *)(uintptr_t)(handle));
     igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackInt_30))){(const void *)&(stackInt_30)}), 0, (char)(int64_t)ROUND(radius));
     *(char *)(handle + 0x751) = (char)stackInt_30;
     if ((char)stackInt_30 != '\0') {
@@ -128,7 +129,7 @@ label_0043173a:
         uintPtr9 = uintPtr9 + 1;
         doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 4));
       }
-      Matrix_RotateX(&stackDouble_28,&stackDouble_28,0xbfc90fdb);
+      Matrix_RotateX((Matrix *)(uintptr_t)(&stackDouble_28), (const Matrix *)(uintptr_t)(&stackDouble_28), (float)(0xbfc90fdb));
       uintPtr9 = (uint32_t *)(handle + 0x20);
       uintPtr11 = (uint32_t *)(handle + 0x848);
       for (door = 6; door != 0; door = door + -1) {
@@ -144,10 +145,10 @@ label_0043173a:
         uintPtr9 = uintPtr9 + 1;
       }
       *(uint8_t *)(handle + 0x8b8) = 0;
-      AIDetector_Update(handle + 0x8c0,(uint32_t *)(handle + 0x848),handle,1);
+      AIDetector_Update((AIDetector *)(uintptr_t)(handle + 0x8c0), (DetectView *)(uintptr_t)((uint32_t *)(handle + 0x848)), (Task *)(uintptr_t)(handle), (int)(1));
     }
     if ((*(char *)(handle + 0x751) == '\0') && (expr != '\0')) {
-      AIDetection_RemoveRefs(handle + 0x8c0);
+      AIDetection_RemoveRefs((AIDetection *)(uintptr_t)(handle + 0x8c0));
       random = Human_GetMaskType(4,8);
       AIDetector_Init(handle + 0x8c0,1,4,random);
     }
@@ -171,5 +172,6 @@ label_0043173a:
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

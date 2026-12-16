@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_Create
  * Module    : menu
- * Signature : uint32_t DialogWindow_Create(int32_t dwordValue, uint32_t arg)
+ * Signature : void DialogWindow_Create(DialogWindow * dw, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t DialogWindow_Create(int32_t dwordValue, uint32_t arg)
+void DialogWindow_Create(DialogWindow * dw, void * arg2)
 {
+  int32_t dwordValue = (int32_t)igi_guest_addr((const void *)(dw));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
 
   type = MenuWindow_GetType();
@@ -26,5 +28,6 @@ uint32_t DialogWindow_Create(int32_t dwordValue, uint32_t arg)
   *(uint8_t *)(dwordValue + 0x58) = 0;
   *(uint32_t *)(dwordValue + 0x54) = 0;
   *(uint8_t *)(dwordValue + 0x59) = 1;
-  return 0;
+  return;
+
 }

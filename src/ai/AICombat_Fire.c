@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_Fire
  * Module    : ai
- * Signature : uint32_t AICombat_Fire(int32_t aiState)
+ * Signature : char AICombat_Fire(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_Fire(int32_t aiState)
+char AICombat_Fire(HumanAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   char zero;
   uint32_t get;
   uint32_t uintValue3;
@@ -34,14 +35,14 @@ uint32_t AICombat_Fire(int32_t aiState)
   double localVar_8;
 
   type = *(int32_t *)(aiState + 0x14);
-  zero = HumanAI_InPose(aiState,4);
+  zero = HumanAI_InPose((HumanAI *)(uintptr_t)(aiState), (int)(4));
   if (zero == '\0') {
-    get = WeaponSlots_Get(type + 0x4c4,0);
+    get = WeaponSlots_Get((Task **)(uintptr_t)(type + 0x4c4), (int)(0));
   }
   else {
     type = **(int32_t **)(type + 0x7b4);
-    StationaryGun_GetMuzzle(type,aiState + 0x38,aiState + 0x78);
-    get = WeaponSlots_Get(type + 0x20c,0);
+    StationaryGun_GetMuzzle((StatGun *)(uintptr_t)(type), (Vec3d *)(uintptr_t)(aiState + 0x38), (Matrix *)(uintptr_t)(aiState + 0x78));
+    get = WeaponSlots_Get((Task **)(uintptr_t)(type + 0x20c), (int)(0));
   }
   uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e88));
   doublePtr6 = &localVar_18;
@@ -63,23 +64,23 @@ uint32_t AICombat_Fire(int32_t aiState)
     *(double *)(uintptr_t)(int64_t)((aiState + 0x3e78)) = localVar_28 + *(double *)(uintptr_t)(int64_t)((aiState + 0x3e78));
     *(double *)(aiState + 16000) = localVar_20 + *(double *)(aiState + 16000);
   }
-  type = Weapon_GetType(get);
-  Weapon_GetAmmo(get,localVar_40);
+  type = Weapon_GetType((void *)(uintptr_t)(get));
+  Weapon_GetAmmo((Task *)(uintptr_t)(get), (int *)(uintptr_t)(localVar_40));
   uintValue3 = *(uint32_t *)(type + 0x610);
   if ((-1 < (int32_t)uintValue3) && ((int32_t)uintValue3 < 3)) {
     if ((*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) == 0) || (localVar_40[0] == 0)) {
       type = *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e50)) + 1;
       *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e50)) = type;
-      return ((uint32_t)(((uint64_t)((int3)((uint32_t)type >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+      return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)type >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
     }
-    HumanAI_SetChannel(aiState,6,0x3f800000);
+    HumanAI_SetChannel((HumanAI *)(uintptr_t)(aiState), (int)(6), (float)(0x3f800000));
     type = *(int32_t *)(type + 0x64c);
     if (localVar_40[0] != *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e58))) {
       *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e58)) = localVar_40[0];
       *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) = *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e54)) + -1;
       if (type == 1) {
         get = Game_GetRandom();
-        uintValue3 = Random_Float(get);
+        uintValue3 = Random_Float((Random *)(uintptr_t)(get));
         localVar_38 = (uint32_t)
                    (int64_t)
                    ROUND((extraOutST0 * (long double)*(float *)(aiState + 0x3d84) +
@@ -89,16 +90,17 @@ uint32_t AICombat_Fire(int32_t aiState)
       }
       *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e60)) = 0;
     }
-    uintValue3 = HumanAI_FaceTo(aiState,doublePtr6,0x3d0efa35,0);
+    uintValue3 = HumanAI_FaceTo((HumanAI *)(uintptr_t)(aiState), (const Vec3d *)(uintptr_t)(doublePtr6), (float)(0x3d0efa35), (char)(0));
     if ((char)uintValue3 != '\0') {
       if (*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e60)) == 0) {
         *(uint32_t *)(aiState + 0x3c8c) = 0x3f800000;
-        return 0;
+        return (char)(0);
       }
       uintValue3 = *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e60)) - 1;
       *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e60)) = uintValue3;
     }
   }
 label_0048dada:
-  return uintValue3 & 0xffffff00;
+  return (char)(uintValue3 & 0xffffff00);
+
 }

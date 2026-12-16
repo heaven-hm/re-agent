@@ -3,7 +3,7 @@
  *
  * Name      : AIStunned_Update
  * Module    : ai
- * Signature : uint32_t AIStunned_Update(uint32_t aiState, int32_t valueA)
+ * Signature : void AIStunned_Update(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIStunned_Update(uint32_t aiState, int32_t valueA)
+void AIStunned_Update(HumanAI * ai, AIAction * a)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
   char charValue2;
   int32_t frames;
@@ -31,12 +33,13 @@ uint32_t AIStunned_Update(uint32_t aiState, int32_t valueA)
   }
   frames = Flow_GetFrames();
   if (*(int32_t *)(intValue1 + 0xc) < frames) {
-    HumanAI_EndAction(aiState,valueA);
-    return 0;
+    HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
+    return;
   }
-  charValue2 = HumanAI_InPose(aiState,3);
+  charValue2 = HumanAI_InPose((HumanAI *)(uintptr_t)(aiState), (int)(3));
   if (charValue2 == '\0') {
-    HumanAI_SetChannel(aiState,3,0x42180000);
+    HumanAI_SetChannel((HumanAI *)(uintptr_t)(aiState), (int)(3), (float)(0x42180000));
   }
-  return 0;
+  return;
+
 }

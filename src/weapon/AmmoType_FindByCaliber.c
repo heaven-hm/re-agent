@@ -3,7 +3,7 @@
  *
  * Name      : AmmoType_FindByCaliber
  * Module    : weapon
- * Signature : int32_t AmmoType_FindByCaliber(int32_t caliber)
+ * Signature : AmmoType * AmmoType_FindByCaliber(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-int32_t AmmoType_FindByCaliber(int32_t caliber)
+AmmoType * AmmoType_FindByCaliber(int arg1)
 {
+  int32_t caliber = (int32_t)(arg1);
   int32_t count;
   int32_t get;
   int32_t intValue3;
@@ -25,12 +26,13 @@ int32_t AmmoType_FindByCaliber(int32_t caliber)
   intValue3 = 0;
   if (0 < count) {
     do {
-      get = AmmoType_Get(intValue3);
+      get = AmmoType_Get((int)(intValue3));
       if (*((int32_t *)igi_ptr((uintptr_t)((get + 4)))) == caliber) {
-        return get;
+        return (AmmoType *)igi_guest_ptr((uint32_t)(get));
       }
       intValue3 = intValue3 + 1;
     } while (intValue3 < count);
   }
-  return 0;
+  return (AmmoType *)igi_guest_ptr((uint32_t)(0));
+
 }

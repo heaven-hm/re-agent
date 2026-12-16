@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FreeFade
  * Module    : anim
- * Signature : uint32_t BoneObj_FreeFade(int32_t filePtr)
+ * Signature : void BoneObj_FreeFade(Fade * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_FreeFade(int32_t filePtr)
+void BoneObj_FreeFade(Fade * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -32,5 +33,6 @@ uint32_t BoneObj_FreeFade(int32_t filePtr)
     *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a54644 + intValue3 * 4)))) = uintValue2;
     *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54654 + intValue4)))) = intValue1;
   }
-  return 0;
+  return;
+
 }

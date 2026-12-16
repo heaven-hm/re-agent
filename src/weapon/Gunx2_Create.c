@@ -3,7 +3,7 @@
  *
  * Name      : Gunx2_Create
  * Module    : weapon
- * Signature : uint32_t Gunx2_Create(int32_t task, uint32_t * valueA)
+ * Signature : void Gunx2_Create(Gunx2 * t, MagicCreateArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,19 @@
  */
 #include "weapon.h"
 
-uint32_t Gunx2_Create(int32_t task, uint32_t * valueA)
+void Gunx2_Create(Gunx2 * t, MagicCreateArg * a)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   int32_t find;
   uint32_t uintValue2;
   int32_t intValue3;
   uint32_t * uintPtr4;
   uint32_t * uintPtr5;
 
-  find = VirModel_Find(*valueA);
+  find = VirModel_Find((const char *)(uintptr_t)(*valueA));
   if (find == 0) {
-    Warning_Show(string_VirModel_s_not_available_0053badc,*valueA);
+    Warning_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *valueA);
   }
   uintPtr4 = valueA + 8;
   uintPtr5 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0xf0))));
@@ -52,8 +54,9 @@ uint32_t Gunx2_Create(int32_t task, uint32_t * valueA)
   }
   uintValue2 = valueA[0x22];
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x130)))) = uintValue2;
-  uintValue2 = MagicObjContainer_New(0,uintValue2);
+  uintValue2 = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(uintValue2));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0xe8)))) = uintValue2;
   RigidDynCubeObj_CreateMagicObjs(uintValue2,task,*((uint32_t *)igi_ptr((uintptr_t)((task + 0x130)))));
-  return 0;
+  return;
+
 }

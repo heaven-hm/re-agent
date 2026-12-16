@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Changed
  * Module    : render
- * Signature : uint32_t TextureModifier_Changed(int32_t timer)
+ * Signature : void TextureModifier_Changed(TextureModifier * tm)
  * Evidence  : CFG gate PASS, structural score 0.938, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t TextureModifier_Changed(int32_t timer)
+void TextureModifier_Changed(TextureModifier * tm)
 {
+  int32_t timer = (int32_t)igi_guest_addr((const void *)(tm));
   uint8_t uintValue1;
   double doubleValue2;
   double doubleValue3;
@@ -68,7 +69,7 @@ uint32_t TextureModifier_Changed(int32_t timer)
       Mem_SetDefaultMode();
     }
     if (*(int32_t *)(timer + 0xe8) != 0) {
-      Task_Delete(*(int32_t *)(timer + 0xe8));
+      Task_Delete((Task *)(uintptr_t)(*(int32_t *)(timer + 0xe8)));
       *(uint32_t *)(timer + 0xe8) = 0;
     }
     intValue11 = globalData_00a7ad08;
@@ -78,7 +79,7 @@ uint32_t TextureModifier_Changed(int32_t timer)
       *(int32_t *)(timer + 0xe4) = intValue11;
       globalData_00a7ad08 = globalData_00a7ad08 + 1;
       if (0xff < globalData_00a7ad08) {
-        Error_Show(string_Too_many_texturemodfiers_0054e7c4);
+        Error_Show((const char *)(uintptr_t)(string_Too_many_texturemodfiers_0054e7c4));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -152,9 +153,9 @@ label_00506420:
   *(double *)(timer + 0xa8) = *(double *)(timer + 0xa8) - (double)*(int32_t *)(intValue11 + 0xde4);
   *(double *)(timer + 0xb0) = *(double *)(timer + 0xb0) - (double)*(int32_t *)(intValue11 + 0xde8);
   if (*(char *)(timer + 0xd3) != '\0') {
-    DynCube_AddBox(intValue11,timer,&localVar_e8,timer + 0x88,timer + 0xa0,4);
+    DynCube_AddBox((Terrain *)(uintptr_t)(intValue11), (DynCubeObj *)(uintptr_t)(timer), (const Vec3d *)(uintptr_t)(&localVar_e8), (const Vec3d *)(uintptr_t)(timer + 0x88), (const Vec3d *)(uintptr_t)(timer + 0xa0), (int)(4));
   }
-  DynCube_MoveBox(*(uint32_t *)(timer + 0x68),timer,&localVar_e8,timer + 0x88,timer + 0xa0);
+  DynCube_MoveBox((Terrain *)(uintptr_t)(*(uint32_t *)(timer + 0x68)), (DynCubeObj *)(uintptr_t)(timer), (const Vec3d *)(uintptr_t)(&localVar_e8), (const Vec3d *)(uintptr_t)(timer + 0x88), (const Vec3d *)(uintptr_t)(timer + 0xa0));
   if (*(char *)(timer + 0xd4) == '\0') {
     if (*(int32_t *)(timer + 0xbc) < 0x100) {
       if (*(int32_t *)(timer + 0xbc) < -1) {
@@ -177,7 +178,7 @@ label_00506420:
           ptrVal8 = ptrVal8 + 3;
         } while (intValue6 < 0x100);
         if (intValue6 == 0x100) {
-          Warning_Show(string_limit_reached_0054e7b4);
+          Warning_Show((const char *)(uintptr_t)(string_limit_reached_0054e7b4));
           intValue6 = 0xff;
         }
         (localVar_10c + intValue6 * 3)[2] = intValue11;
@@ -203,7 +204,7 @@ label_00506420:
           ptrVal8 = localVar_10c + intValue6 * 3;
           if (ptrVal8[2] != intValue11) {
             if ((&globalData_00b81a20)[intValue6] == '\0') {
-              Mem_Free(*ptrVal8);
+              Mem_Free((void *)(uintptr_t)(*ptrVal8));
               *ptrVal8 = 0;
             }
             else {
@@ -246,7 +247,7 @@ label_00506420:
       }
       else {
         if (intValue11 != 8) {
-          Error_Show(string_Illegal_shift_size_0054e314);
+          Error_Show((const char *)(uintptr_t)(string_Illegal_shift_size_0054e314));
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
@@ -258,7 +259,7 @@ label_00506420:
     }
     if ((*(int32_t *)(timer + 0xbc) == -1) && (intValue6 = *(int32_t *)(timer + 0xc0), intValue6 != -1)) {
       if ((&globalData_00b81a20)[intValue6] == '\0') {
-        Mem_Free(localVar_10c[intValue6 * 3]);
+        Mem_Free((void *)(uintptr_t)(localVar_10c[intValue6 * 3]));
         localVar_10c[*(int32_t *)(timer + 0xc0) * 3] = 0;
       }
       localVar_10c[*(int32_t *)(timer + 0xc0) * 3] = 0;
@@ -304,10 +305,10 @@ label_00506420:
           alloc = alloc + 1;
           doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
         }
-        floatValue18 = (long double)Random_Float(&globalData_00a7acf8);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a7acf8));
         localVar_b8 = (double)(((floatValue18 + floatValue18) - (long double)1.0) * (long double)intValue6 + (long double)localVar_b8)
         ;
-        floatValue18 = (long double)Random_Float(&globalData_00a7acf8);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a7acf8));
         localVar_b0 = (double)(((floatValue18 + floatValue18) - (long double)1.0) * (long double)intValue6 + (long double)localVar_b0)
         ;
         localVar_a8 = localVar_a8 + 268435456.0;
@@ -353,7 +354,7 @@ label_00506420:
           byteValue4 = true;
         }
         localVar_c0 = localVar_c0 - doubleValue2;
-        TextureModifier_NewChild(*(uint32_t *)(timer + 0xe8),timer,localVar_d0);
+        TextureModifier_NewChild((Task *)(uintptr_t)(*(uint32_t *)(timer + 0xe8)), (TextureModifier *)(uintptr_t)(timer), (Vec3d *)(uintptr_t)(localVar_d0));
       }
       alloc = localVar_98;
       uintPtr17 = localVar_d0;
@@ -370,7 +371,7 @@ label_00506420:
           byteValue4 = true;
         }
         localVar_c0 = localVar_c0 + doubleValue2;
-        TextureModifier_NewChild(*(uint32_t *)(timer + 0xe8),timer,localVar_d0);
+        TextureModifier_NewChild((Task *)(uintptr_t)(*(uint32_t *)(timer + 0xe8)), (TextureModifier *)(uintptr_t)(timer), (Vec3d *)(uintptr_t)(localVar_d0));
         localVar_88 = localVar_c0;
       }
     }
@@ -395,5 +396,6 @@ label_00506420:
   uintValue1 = *(uint8_t *)(intValue6 + 4 + *(int32_t *)(timer + 0xbc) * 0xc);
   *(uint8_t *)(timer + 0xd3) = 0;
   *(uint8_t *)(timer + 0xd0) = uintValue1;
-  return 0;
+  return;
+
 }

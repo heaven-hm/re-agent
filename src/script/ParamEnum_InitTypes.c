@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_InitTypes
  * Module    : script
- * Signature : uint32_t ParamEnum_InitTypes(void)
+ * Signature : void ParamEnum_InitTypes(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-uint32_t ParamEnum_InitTypes(void)
+void ParamEnum_InitTypes(void)
 {
   uint32_t uintValue1;
 
@@ -29,5 +29,6 @@ uint32_t ParamEnum_InitTypes(void)
   globalData_0054e158 = ParamType_New(string_EnumString32_0054e174,uintValue1);
   uintValue1 = Param_String256();
   globalData_0054e15c = ParamType_New(string_EnumString256_0054e164,uintValue1);
-  return 0;
+  return;
+
 }

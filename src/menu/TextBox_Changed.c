@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Changed
  * Module    : menu
- * Signature : uint32_t TextBox_Changed(int32_t textBox, uint32_t arg)
+ * Signature : void TextBox_Changed(TextBox * tb, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,25 @@
  */
 #include "menu.h"
 
-uint32_t TextBox_Changed(int32_t textBox, uint32_t arg)
+void TextBox_Changed(TextBox * tb, void * arg2)
 {
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t font;
   uint32_t changedEvent;
   uint32_t type;
 
-  VarString_Bind(textBox + 0x21a4,textBox);
-  VarString_Bind(textBox + 0x21f4,textBox);
+  VarString_Bind((VarString *)(uintptr_t)(textBox + 0x21a4), (Task *)(uintptr_t)(textBox));
+  VarString_Bind((VarString *)(uintptr_t)(textBox + 0x21f4), (Task *)(uintptr_t)(textBox));
   if (*(int32_t *)(textBox + 0x94) != 0) {
-    Text_Free(*(int32_t *)(textBox + 0x94));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(textBox + 0x94)));
     *(uint32_t *)(textBox + 0x94) = 0;
   }
   if (*(int32_t *)(textBox + 0x44) != 0) {
-    font = MenuManager_FindFont(*(int32_t *)(textBox + 0x44),textBox + 0x54);
+    font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*(int32_t *)(textBox + 0x44)), (const char *)(uintptr_t)(textBox + 0x54));
     *(int32_t *)(textBox + 0x98) = font;
     if (font != 0) {
-      font = Text_New(font,0,0,&globalData_00567c74);
+      font = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(&globalData_00567c74));
       *(int32_t *)(textBox + 0x94) = font;
       *(uint32_t *)(font + 0x20) = 0;
     }
@@ -39,5 +41,6 @@ uint32_t TextBox_Changed(int32_t textBox, uint32_t arg)
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(textBox,arg);
-  return 0;
+  return;
+
 }

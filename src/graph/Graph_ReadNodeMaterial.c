@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadNodeMaterial
  * Module    : graph
- * Signature : uint32_t Graph_ReadNodeMaterial(uint32_t vector)
+ * Signature : void Graph_ReadNodeMaterial(GraphStreamValue * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ReadNodeMaterial(uint32_t vector)
+void Graph_ReadNodeMaterial(GraphStreamValue * v)
 {
+  uint32_t vector = (uint32_t)igi_guest_addr((const void *)(v));
   int32_t localVar_4;
 
   localVar_4 = -1;
-  GraphStream_ReadValue(vector,&localVar_4,0);
+  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&localVar_4), (int)(0));
   if (localVar_4 == -1) {
     globalData_00a77398 = 0;
-    return 0;
+    return;
   }
-  globalData_00a77398 = Terrain_GetMaterial(globalData_00a44344,localVar_4);
-  return 0;
+  globalData_00a77398 = Terrain_GetMaterial((Terrain *)(uintptr_t)(globalData_00a44344), (int)(localVar_4));
+  return;
+
 }

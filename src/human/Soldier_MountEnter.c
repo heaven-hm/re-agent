@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_MountEnter
  * Module    : human
- * Signature : uint32_t Soldier_MountEnter(int32_t stateMachine, double human)
+ * Signature : void Soldier_MountEnter(HumanSM * sm, Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Soldier_MountEnter(int32_t stateMachine, double human)
+void Soldier_MountEnter(HumanSM * sm, Human * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  double human = (double)igi_guest_addr((const void *)(h));
   float floatValue1;
   uint32_t climbObject;
   uint8_t stackBytes_60 [4];
@@ -31,23 +33,24 @@ uint32_t Soldier_MountEnter(int32_t stateMachine, double human)
   float stackFloat_18;
 
   floatValue1 = human;
-  climbObject = Human_GetClimbObject(human);
+  climbObject = Human_GetClimbObject((Human *)(uintptr_t)(human));
   *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x696)) = 0;
-  Obj_GetUsePoint(climbObject,&stackDouble_58,stackBytes_28);
+  Obj_GetUsePoint((RigidDynCubeObj *)(uintptr_t)(climbObject), (Vec3d *)(uintptr_t)(&stackDouble_58), (Matrix *)(uintptr_t)(stackBytes_28));
   stackUint_48 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x30));
   stackUint_44 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x34));
   stackDouble_38 = (double)(stackFloat_18 * 2867.2);
   stackDouble_58 = (double)(stackFloat_24 * 2867.2 + (float)stackDouble_58);
   stackDouble_50 = stackDouble_38 + stackDouble_50;
-  Human_SetPosition(floatValue1,&stackDouble_58);
-  Matrix_GetEuler(stackBytes_28,stackBytes_5c,stackBytes_60,&human);
+  Human_SetPosition((Human *)(uintptr_t)(floatValue1), (double *)(uintptr_t)(&stackDouble_58));
+  Matrix_GetEuler((const Matrix *)(uintptr_t)(stackBytes_28), (float *)(uintptr_t)(stackBytes_5c), (float *)(uintptr_t)(stackBytes_60), (float *)(uintptr_t)(&human));
   human = human + 3.1415927;
-  Human_SetYaw(floatValue1,human);
-  Human_PlayAnim(floatValue1,0x1f,0,0);
-  HumanView_ClearAngles(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec)));
-  HumanView_LockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec)));
-  Human_FreezeView(floatValue1);
-  Human_SetPlatform(floatValue1,climbObject);
+  Human_SetYaw((Human *)(uintptr_t)(floatValue1), (float)(human));
+  Human_PlayAnim((Human *)(uintptr_t)(floatValue1), (int)(0x1f), (int)(0), (float)(0));
+  HumanView_ClearAngles((HumanView *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec))));
+  HumanView_LockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec))));
+  Human_FreezeView((Human *)(uintptr_t)(floatValue1));
+  Human_SetPlatform((Human *)(uintptr_t)(floatValue1), (Task *)(uintptr_t)(climbObject));
   *(CodePointer **)(stateMachine + 0x14) = Soldier_MountRun;
-  return 0;
+  return;
+
 }

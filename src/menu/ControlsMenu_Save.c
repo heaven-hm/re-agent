@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Save
  * Module    : menu
- * Signature : uint32_t ControlsMenu_Save(int32_t cameraMode)
+ * Signature : void ControlsMenu_Save(ControlsMenu * cm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_Save(int32_t cameraMode)
+void ControlsMenu_Save(ControlsMenu * cm)
 {
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
   int32_t * ptrVal1;
   int32_t keys;
   int32_t actionCount;
@@ -32,8 +33,8 @@ uint32_t ControlsMenu_Save(int32_t cameraMode)
   if (0 < actionCount) {
     uintPtr6 = (uint32_t *)(cameraMode + 0x254);
     do {
-      keyValue = ControlsMenu_GetKeyValue(*uintPtr6);
-      binding = ControlsMenu_FindBinding(intValue8);
+      keyValue = ControlsMenu_GetKeyValue((int)(*uintPtr6));
+      binding = ControlsMenu_FindBinding((int)(intValue8));
       binding = keys + binding * 0xc;
       intValue8 = intValue8 + 1;
       uintPtr6 = uintPtr6 + 1;
@@ -61,5 +62,6 @@ uint32_t ControlsMenu_Save(int32_t cameraMode)
       uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

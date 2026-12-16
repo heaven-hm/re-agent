@@ -3,7 +3,7 @@
  *
  * Name      : Gear_ParseDef
  * Module    : gear
- * Signature : uint32_t Gear_ParseDef(uint32_t unused, uint32_t * valueA)
+ * Signature : void Gear_ParseDef(void * arg1, DefParseArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "gear.h"
 
-uint32_t Gear_ParseDef(uint32_t unused, uint32_t * valueA)
+void Gear_ParseDef(void * arg1, DefParseArg * a)
 {
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   int32_t intValue1;
   float * floatPtr2;
   uint8_t argInt;
@@ -24,15 +26,16 @@ uint32_t Gear_ParseDef(uint32_t unused, uint32_t * valueA)
 
   intValue1 = valueA[2];
   floatPtr2 = (float *)*valueA;
-  argReal = (long double)Script_GetArgReal(valueA[1],intValue1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1));
   *floatPtr2 = (float)argReal;
-  argInt = Script_GetArgInt(valueA[1],intValue1 + 1);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 1));
   *(uint8_t *)(floatPtr2 + 1) = argInt;
-  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 2));
   floatPtr2[2] = (float)argReal;
-  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 3));
   floatPtr2[3] = (float)argReal;
-  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 4);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 4));
   floatPtr2[4] = (float)argReal;
-  return 0;
+  return;
+
 }

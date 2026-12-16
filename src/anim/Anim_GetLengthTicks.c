@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetLengthTicks
  * Module    : anim
- * Signature : uint32_t Anim_GetLengthTicks(int32_t skel, int32_t itemId)
+ * Signature : int Anim_GetLengthTicks(int arg1, int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "anim.h"
 
-uint32_t Anim_GetLengthTicks(int32_t skel, int32_t itemId)
+int Anim_GetLengthTicks(int arg1, int id)
 {
+  int32_t skel = (int32_t)(arg1);
+  int32_t itemId = (int32_t)(id);
   uint32_t localVar_8;
 
   localVar_8 = (uint32_t)(int64_t)ROUND(**(float **)((&globalData_00a538f4)[skel * 10] + itemId * 4));
-  return localVar_8;
+  return (int)(localVar_8);
+
 }

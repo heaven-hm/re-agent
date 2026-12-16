@@ -3,7 +3,7 @@
  *
  * Name      : Gun_CreateHandler
  * Module    : weapon
- * Signature : uint32_t Gun_CreateHandler(int32_t group)
+ * Signature : void Gun_CreateHandler(Gun * g)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,20 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_CreateHandler(int32_t group)
+void Gun_CreateHandler(Gun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t listeners;
 
-  listeners = Camera_GetListeners(group);
-  QTaskList_Add(listeners);
+  listeners = Camera_GetListeners();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(listeners)), (void *)(uintptr_t)((void *)0));
   listeners = Game_GetWorld(group,0);
   RigidDynCubeObj_Init(listeners);
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0xf1)))) = 1;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x100)))) = 0;
   *((uint16_t *)igi_ptr((uintptr_t)((group + 0x124)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0x104)))) = 0;
-  Gun_Reset(group);
+  Gun_Reset((Gun *)(uintptr_t)(group));
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0xfc)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x144)))) = 0xfffffffe;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x138)))) = 0xffffffff;
@@ -36,10 +37,11 @@ uint32_t Gun_CreateHandler(int32_t group)
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x128)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 300)))) = 0;
   listeners = Level_GetDynamic(group,*((uint32_t *)igi_ptr((uintptr_t)((group + 0x14)))));
-  listeners = GunShot_New(listeners);
-  listeners = TaskRef_Add(listeners);
+  listeners = GunShot_New((void *)(uintptr_t)((void *)(listeners)), (void *)(uintptr_t)((void *)0), (void *)(uintptr_t)((void *)0));
+  listeners = TaskRef_Add((Task *)(uintptr_t)(listeners));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x130)))) = listeners;
-  listeners = MagicObjContainer_New(0,group);
+  listeners = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(group));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0xe8)))) = listeners;
-  return 0;
+  return;
+
 }

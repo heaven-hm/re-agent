@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Open
  * Module    : deathzone
- * Signature : uint32_t DeathZone_Open(void)
+ * Signature : void DeathZone_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "deathzone.h"
 
-uint32_t DeathZone_Open(void)
+void DeathZone_Open(void)
 {
   uint8_t alloc;
   uint32_t type;
@@ -44,8 +44,9 @@ uint32_t DeathZone_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),9,0);
   type = AIDetection_GetEvent0(Task_FalseHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_DEATHZONE_0053f500,_globalData_0053f4fc & 0xffff);
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_DEATHZONE_0053f500), (int)(_globalData_0053f4fc & 0xffff));
   alloc = TaskEvent_Alloc(0);
   _globalData_0053f4fc = ((uint32_t)(((uint64_t)(alloc) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL)));
-  return 0;
+  return;
+
 }

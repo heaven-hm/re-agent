@@ -3,7 +3,7 @@
  *
  * Name      : Task_NewHead
  * Module    : qtask
- * Signature : int32_t Task_NewHead(int32_t parent, uint32_t type, uint32_t arg)
+ * Signature : Task * Task_NewHead(Task * arg1, uint16_t arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,20 @@
  */
 #include "qtask.h"
 
-int32_t Task_NewHead(int32_t parent, uint32_t type, uint32_t arg)
+Task * Task_NewHead(Task * arg1, uint16_t arg2, void * arg3)
 {
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t type = (uint32_t)(arg2);
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t alloc;
 
-  alloc = Task_Alloc(parent,type);
+  alloc = Task_Alloc((Task *)(uintptr_t)(parent), (uint16_t)(type));
   if (parent != 0) {
-    List_AddHead(parent + 8,alloc);
+    List_AddHead((List *)(uintptr_t)(parent + 8), (Node *)(uintptr_t)(alloc));
   }
   if ((CodePointer *)(&globalData_00a96ae0)[*(uint16_t *)(alloc + 0x1c)] != (CodePointer *)0x0) {
     (*(CodePointer *)(&globalData_00a96ae0)[*(uint16_t *)(alloc + 0x1c)])(alloc,arg);
   }
-  return alloc;
+  return (Task *)igi_guest_ptr((uint32_t)(alloc));
+
 }

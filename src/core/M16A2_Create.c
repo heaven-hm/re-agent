@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Create
  * Module    : core
- * Signature : uint32_t M16A2_Create(int32_t group, uint32_t arg)
+ * Signature : void M16A2_Create(Gun * g, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "core.h"
 
-uint32_t M16A2_Create(int32_t group, uint32_t arg)
+void M16A2_Create(Gun * g, void * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
 
   type = Gun_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(group,arg);
   Game_DataSymbolLoad(group + 0x104,string_WEAPON_ID_M16A2_00538e1c);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Close
  * Module    : world
- * Signature : uint32_t Cabinet_Close(void)
+ * Signature : void Cabinet_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "world.h"
 
-uint32_t Cabinet_Close(void)
+void Cabinet_Close(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  QTaskList_Free(globalData_0057c1a8);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c1a4) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057c1ac) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057c1a8));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c1a4) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057c1ac) & 0xFFFFULL)))));
+  return;
+
 }

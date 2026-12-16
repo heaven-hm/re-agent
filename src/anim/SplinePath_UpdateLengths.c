@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_UpdateLengths
  * Module    : anim
- * Signature : uint32_t SplinePath_UpdateLengths(int32_t param)
+ * Signature : void SplinePath_UpdateLengths(SplinePath * p)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_UpdateLengths(int32_t param)
+void SplinePath_UpdateLengths(SplinePath * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   int32_t intValue1;
   float floatValue2;
   int32_t * ptrVal3;
@@ -111,7 +112,7 @@ uint32_t SplinePath_UpdateLengths(int32_t param)
         }
         do {
           localVar_9c = localVar_9c + localVar_8c;
-          uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)(SplinePath_GetPos(localVar_18,param,localVar_94,localVar_9c));
+          uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)(SplinePath_GetPos((Vec3d *)(uintptr_t)(localVar_18), (SplinePath *)(uintptr_t)(param), (int)(localVar_94), (float)(localVar_9c)));
           uintValue6 = uintValue8 & 1;
           intValue7 = *ptrVal3;
           uintValue8 = uintValue8 + 1;
@@ -146,7 +147,7 @@ uint32_t SplinePath_UpdateLengths(int32_t param)
         do {
           localVar_9c = (float)localVar_98 * 0.1;
           *(uint32_t *)(localVar_90 + *ptrVal3) = 0;
-          uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)(SplinePath_GetPos(localVar_48,param,localVar_94,localVar_9c));
+          uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)(SplinePath_GetPos((Vec3d *)(uintptr_t)(localVar_48), (SplinePath *)(uintptr_t)(param), (int)(localVar_94), (float)(localVar_9c)));
           uintPtr9 = uintPtr4;
           doublePtr10 = localVar_78;
           for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
@@ -163,7 +164,7 @@ uint32_t SplinePath_UpdateLengths(int32_t param)
           }
           do {
             localVar_9c = localVar_9c + 0.001;
-            uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)(SplinePath_GetPos(localVar_30,param,localVar_94,localVar_9c));
+            uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)(SplinePath_GetPos((Vec3d *)(uintptr_t)(localVar_30), (SplinePath *)(uintptr_t)(param), (int)(localVar_94), (float)(localVar_9c)));
             uintValue6 = uintValue8 & 1;
             intValue7 = *ptrVal3;
             uintValue8 = uintValue8 + 1;
@@ -190,5 +191,6 @@ uint32_t SplinePath_UpdateLengths(int32_t param)
       } while (localVar_94 < intValue1);
     }
   }
-  return 0;
+  return;
+
 }

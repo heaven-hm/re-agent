@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_Hide
  * Module    : genericpickup
- * Signature : uint32_t GenericPickup_Hide(int32_t param1, uint32_t param2)
+ * Signature : void GenericPickup_Hide(GenericPickup * t, void * arg)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "genericpickup.h"
 
-uint32_t GenericPickup_Hide(int32_t param1, uint32_t param2)
+void GenericPickup_Hide(GenericPickup * t, void * arg)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(arg));
   int32_t * ptrVal1;
   uint32_t world;
   uint32_t event1;
   uint32_t * uintPtr4;
 
   if (*(char *)(param1 + 0x11a) != '\0') {
-    Sector_RemoveObject(param1);
+    Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(param1));
     world = Game_GetWorld(param1);
     DynCube_Remove(world);
     *(uint8_t *)(param1 + 0x11a) = 0;
@@ -50,5 +52,6 @@ uint32_t GenericPickup_Hide(int32_t param1, uint32_t param2)
       uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr4 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

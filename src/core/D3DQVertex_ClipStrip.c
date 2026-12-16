@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_ClipStrip
  * Module    : core
- * Signature : uint32_t D3DQVertex_ClipStrip(int32_t * text)
+ * Signature : void D3DQVertex_ClipStrip(QVertexStrip * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_ClipStrip(int32_t * text)
+void D3DQVertex_ClipStrip(QVertexStrip * s)
 {
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
   float floatValue1;
   int32_t intValue2;
   float * floatPtr3;
@@ -109,5 +110,6 @@ uint32_t D3DQVertex_ClipStrip(int32_t * text)
       uintValue6 = uintValue6 + 1;
     } while (localVar_110 < text[3]);
   }
-  return 0;
+  return;
+
 }

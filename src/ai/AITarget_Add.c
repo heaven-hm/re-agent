@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_Add
  * Module    : ai
- * Signature : uint32_t * AITarget_Add(int32_t aiState, int32_t target)
+ * Signature : AITarget * AITarget_Add(HumanAI * ai, Task * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t * AITarget_Add(int32_t aiState, int32_t target)
+AITarget * AITarget_Add(HumanAI * ai, Task * arg2)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t target = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t index;
   int32_t index2;
   uint32_t * position;
@@ -37,7 +39,7 @@ label_004510d0:
         if (*charPtr6 == '\0') {
           index2 = index * 0x130;
           uintPtr7 = (uint32_t *)(&globalData_0057d838 + index2);
-          uintValue4 = TaskRef_Add(target);
+          uintValue4 = TaskRef_Add((Task *)(uintptr_t)(target));
           (&globalData_0057d844)[index * 0x4c] = uintValue4;
           *(uint32_t *)(index2 + 0x57d960) = 1;
           (&globalData_0057d840)[index2] = 1;
@@ -54,17 +56,17 @@ label_004510d0:
           }
           *(uint32_t *)(index2 + 0x57d83c) = 0;
           *uintPtr7 = 0;
-          List_AddTail(&globalData_0058a9d8,uintPtr7);
-          return uintPtr7;
+          List_AddTail((List *)(uintptr_t)(&globalData_0058a9d8), (Node *)(uintptr_t)(uintPtr7));
+          return (AITarget *)(uintPtr7);
         }
         charPtr6 = charPtr6 + 0x130;
         index = index + 1;
       } while ((int32_t)charPtr6 < 0x57e1c0);
-      return (uint32_t *)0x0;
+      return (AITarget *)((uint32_t *)0x0);
     }
     if (((*(char *)(position2 + 2) != '\0') && (target != 0)) && (*(int32_t *)position2[3] == target)) {
-      index = Human_GetIndex(*(int32_t *)position2[3]);
-      index2 = Human_GetIndex(target);
+      index = Human_GetIndex((Human *)(uintptr_t)(*(int32_t *)position2[3]));
+      index2 = Human_GetIndex((Human *)(uintptr_t)(target));
       if (index == index2) {
         if (position2 != (uint32_t *)0x0) {
           uintValue4 = *(uint32_t *)(aiState + 0x14);
@@ -78,7 +80,7 @@ label_004510d0:
             position = position + 1;
             uintPtr7 = uintPtr7 + 1;
           }
-          return position2;
+          return (AITarget *)(position2);
         }
         goto label_004510d0;
       }
@@ -86,4 +88,5 @@ label_004510d0:
     position = (uint32_t *)*uintPtr7;
     position2 = uintPtr7;
   } while( true );
+
 }

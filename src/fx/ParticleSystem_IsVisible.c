@@ -3,7 +3,7 @@
  *
  * Name      : ParticleSystem_IsVisible
  * Module    : fx
- * Signature : uint32_t ParticleSystem_IsVisible(double * param, double radius)
+ * Signature : int ParticleSystem_IsVisible(const Vec3d * p, float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t ParticleSystem_IsVisible(double * param, double radius)
+int ParticleSystem_IsVisible(const Vec3d * p, float arg2)
 {
+  double * param = (double *)igi_ptr((uintptr_t)(p));
+  double radius = (double)(arg2);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -40,13 +42,14 @@ uint32_t ParticleSystem_IsVisible(double * param, double radius)
   floatValue3 = (float)((long double)globalData_00bcaaf8 * floatValue4 +
                  (long double)globalData_00bcaafc * floatValue5 + (long double)globalData_00bcab00 * floatValue6) + radius;
   if (floatValue3 < 0.0) {
-    return 0;
+    return (int)(0);
   }
   if ((0.0 <= floatValue1 - radius) && (globalData_00bcab20 * floatValue3 < floatValue1 - radius)) {
-    return 0;
+    return (int)(0);
   }
   if ((0.0 <= floatValue2 - radius) && (globalData_00bcab24 * floatValue3 < floatValue2 - radius)) {
-    return 0;
+    return (int)(0);
   }
-  return 1;
+  return (int)(1);
+
 }

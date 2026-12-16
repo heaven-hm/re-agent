@@ -51,10 +51,10 @@ uint32_t HumanAI_Update(int32_t param1)
     bonePos = bonePos + 1;
   }
   stackUint_51 = 0;
-  param1 = Game_CheatKeyPressed(0x37);
+  param1 = Game_CheatKeyPressed((int)(0x37));
   *(float *)(intValue8 + 0x3cc0) = (float)param1;
   intValue9 = *(int32_t *)(intValue8 + 0x14);
-  bonePos = (uint32_t *)Human_GetBonePos(stackBytes_3c,intValue9,0);
+  bonePos = (uint32_t *)Human_GetBonePos((Vec3f *)(uintptr_t)(stackBytes_3c), (Human *)(uintptr_t)(intValue9), (int)(0));
   stackUint_48 = *bonePos;
   stackUint_44 = bonePos[1];
   stackFloat_40 = (float)bonePos[2];
@@ -70,17 +70,17 @@ uint32_t HumanAI_Update(int32_t param1)
     bonePos = bonePos + 1;
     uintPtr12 = uintPtr12 + 1;
   }
-  HumanView_GetEye(intValue8 + 0x38,*(uint32_t *)(intValue9 + 0x4ec));
-  HumanView_GetMatrix(intValue8 + 0x78,*(uint32_t *)(intValue9 + 0x4ec));
+  HumanView_GetEye((double *)(uintptr_t)(intValue8 + 0x38), (HumanView *)(uintptr_t)(*(uint32_t *)(intValue9 + 0x4ec)));
+  HumanView_GetMatrix((Matrix *)(uintptr_t)(intValue8 + 0x78), (HumanView *)(uintptr_t)(*(uint32_t *)(intValue9 + 0x4ec)));
   HumanView_SetTarget(*(uint32_t *)(intValue9 + 0x4ec),0,0);
   if (*(int32_t *)(intValue8 + 0x3c70) == 0) {
-    team = Task_GetId(intValue8);
-    Warning_Show(string_No_AI_script_in_HumanAI_d_0053dd94,team);
+    team = Task_GetId((Task *)(uintptr_t)(intValue8));
+    Warning_Show((const char *)(uintptr_t)(string_No_AI_script_in_HumanAI_d_0053dd94), team);
     return 0;
   }
   if (*(int32_t *)(intValue8 + 0x3b6c) == 0) {
-    team = Task_GetId(intValue8);
-    Warning_Show(string_No_AI_graph_in_HumanAI_d_0053dd78,team);
+    team = Task_GetId((Task *)(uintptr_t)(intValue8));
+    Warning_Show((const char *)(uintptr_t)(string_No_AI_graph_in_HumanAI_d_0053dd78), team);
     return 0;
   }
   if (*(char *)(intValue8 + 0x3d14) == '\0') {
@@ -93,23 +93,23 @@ uint32_t HumanAI_Update(int32_t param1)
       (*(CodePointer *)(&globalData_00a96ae0)[(controlEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])
                 (byId,&stackUint_50);
     }
-    HumanAI_FindWeapons(intValue8);
+    HumanAI_FindWeapons((HumanAI *)(uintptr_t)(intValue8));
     *(uint8_t *)(intValue8 + 0x3d14) = 1;
     stackUint_28 = 0;
     team2 = 0;
     stackUint_30 = 0;
-    List_AddTail(intValue8 + 0x6f0,&stackUint_30);
-    HumanAI_RunScript(intValue8,0,0xffffffff);
-    List_Remove(&stackUint_30);
+    List_AddTail((List *)(uintptr_t)(intValue8 + 0x6f0), (Node *)(uintptr_t)(&stackUint_30));
+    HumanAI_RunScript((HumanAI *)(uintptr_t)(intValue8), (int)(0), (int)(0xffffffff));
+    List_Remove((Node *)(uintptr_t)(&stackUint_30));
     goto label_0044fa32;
   }
-  dead2 = HumanAI_IsDead(intValue8);
+  dead2 = HumanAI_IsDead((HumanAI *)(uintptr_t)(intValue8));
   if ((dead2 != '\0') && (*(char *)(intValue8 + 0x3aba) == '\0')) {
     param1 = -1;
     bonePos = *(uint32_t **)(intValue8 + 0x8fc);
     for (uintPtr12 = (uint32_t *)**(uint32_t **)(intValue8 + 0x8fc); uintPtr12 != (uint32_t *)0x0;
         uintPtr12 = (uint32_t *)*uintPtr12) {
-      HumanAI_EndAction(intValue8,bonePos);
+      HumanAI_EndAction((HumanAI *)(uintptr_t)(intValue8), (AIAction *)(uintptr_t)(bonePos));
       bonePos = uintPtr12;
     }
     byId = 0;
@@ -126,13 +126,13 @@ uint32_t HumanAI_Update(int32_t param1)
     stackUint_28 = 2;
     team2 = 0;
     stackUint_30 = 0;
-    List_AddTail(intValue8 + 0x708,&stackUint_30);
-    HumanAI_RunScript(intValue8,2,param1);
-    List_Remove(&stackUint_30);
-    dead = HumanAI_IsDead(intValue8);
+    List_AddTail((List *)(uintptr_t)(intValue8 + 0x708), (Node *)(uintptr_t)(&stackUint_30));
+    HumanAI_RunScript((HumanAI *)(uintptr_t)(intValue8), (int)(2), (int)(param1));
+    List_Remove((Node *)(uintptr_t)(&stackUint_30));
+    dead = HumanAI_IsDead((HumanAI *)(uintptr_t)(intValue8));
     *(uint8_t *)(intValue8 + 0x3aba) = dead;
   }
-  dead2 = HumanAI_IsDead(intValue8);
+  dead2 = HumanAI_IsDead((HumanAI *)(uintptr_t)(intValue8));
   if (dead2 == '\0') {
     team = *(uint32_t *)(intValue8 + 0xa0);
     *(double *)(intValue8 + 0x3a30) =
@@ -170,8 +170,8 @@ uint32_t HumanAI_Update(int32_t param1)
       *(uint32_t *)(intValue8 + 0x3a9c) = *(uint32_t *)(intValue8 + 0xdc);
     }
     *(uint8_t *)(intValue8 + 0x3aa0) = 1;
-    team = Human_GetTeam(intValue9);
-    AIDetector_Update(intValue8 + 0x15f8,intValue8 + 0x3a30,intValue9,team);
+    team = Human_GetTeam((Human *)(uintptr_t)(intValue9));
+    AIDetector_Update((AIDetector *)(uintptr_t)(intValue8 + 0x15f8), (DetectView *)(uintptr_t)(intValue8 + 0x3a30), (Task *)(uintptr_t)(intValue9), (int)(team));
     bonePos = *(uint32_t **)(intValue8 + 0x1610);
     for (uintPtr12 = (uint32_t *)**(uint32_t **)(intValue8 + 0x1610); uintPtr12 != (uint32_t *)0x0;
         uintPtr12 = (uint32_t *)*uintPtr12) {
@@ -179,12 +179,12 @@ uint32_t HumanAI_Update(int32_t param1)
         if ((*(int32_t *)bonePos[2] != 0) && (dead2 = Human_IsDead(*(int32_t *)bonePos[2]), dead2 == '\0')) {
           stackUint_30 = 0x16;
           stackUint_28 = 0;
-          team2 = Human_GetTeam(*(uint32_t *)bonePos[2]);
+          team2 = Human_GetTeam((Human *)(uintptr_t)(*(uint32_t *)bonePos[2]));
           stackUint_18 = *(uint32_t *)bonePos[2];
           stackUint_1c = *(uint32_t *)bonePos[2];
           position = DynCubeObj_GetPosition(*(uint32_t *)bonePos[2]);
           stackInt_24 = 0;
-          HumanAI_Send(intValue8,&stackUint_30);
+          HumanAI_Send((Task *)(uintptr_t)(intValue8), (AIMessage *)(uintptr_t)(&stackUint_30));
         }
       }
       bonePos = uintPtr12;
@@ -196,25 +196,25 @@ uint32_t HumanAI_Update(int32_t param1)
          (dead2 = Human_IsDead(*(int32_t *)bonePos[2]), dead2 != '\0')) {
         stackUint_30 = 0x17;
         stackUint_28 = 0;
-        team2 = Human_GetTeam(*(uint32_t *)bonePos[2]);
+        team2 = Human_GetTeam((Human *)(uintptr_t)(*(uint32_t *)bonePos[2]));
         stackUint_18 = *(uint32_t *)bonePos[2];
         stackUint_1c = *(uint32_t *)bonePos[2];
         position = DynCubeObj_GetPosition(*(uint32_t *)bonePos[2]);
         stackInt_24 = 0;
-        HumanAI_Send(intValue8,&stackUint_30);
+        HumanAI_Send((Task *)(uintptr_t)(intValue8), (AIMessage *)(uintptr_t)(&stackUint_30));
       }
       bonePos = uintPtr12;
     }
     if (*(int32_t *)(intValue8 + 0x3ac4) != -1) {
-      byId = Task_FindById(*(int32_t *)(intValue8 + 0x3ac4));
+      byId = Task_FindById((int)(*(int32_t *)(intValue8 + 0x3ac4)));
       if (byId == 0) {
-        Warning_Show(string_AlarmControl_ID_d_not_defined_0053da00,*(uint32_t *)(intValue8 + 0x3ac4));
+        Warning_Show((const char *)(uintptr_t)(string_AlarmControl_ID_d_not_defined_0053da00), *(uint32_t *)(intValue8 + 0x3ac4));
         *(uint32_t *)(intValue8 + 0x3ac4) = 0xffffffff;
       }
       else {
-        dead2 = AlarmControl_IsAlarm(byId);
+        dead2 = AlarmControl_IsAlarm((AlarmControl *)(uintptr_t)(byId));
         if (dead2 == '\0') {
-          dead2 = AlarmControl_IsLastAlarm(byId);
+          dead2 = AlarmControl_IsLastAlarm((char *)(uintptr_t)(byId));
           if (dead2 != '\0') {
             HumanAI_SendSimple(intValue8,9,0);
           }
@@ -229,7 +229,7 @@ uint32_t HumanAI_Update(int32_t param1)
     if ((-1 < byId) && (*(int32_t *)(intValue8 + 0x3b64) != 0)) {
       if (byId == 0) {
         HumanAI_SendSimple(intValue8,3,0);
-        team = Game_GetRandom(*(uint32_t *)(intValue8 + 0x3b5c));
+        team = Game_GetRandom();
         byId = Random_Int(team);
         byId = byId + *(int32_t *)(intValue8 + 0x3b58);
       }
@@ -245,7 +245,7 @@ uint32_t HumanAI_Update(int32_t param1)
       dead = *(uint8_t *)(intValue8 + 0x3aba);
     }
     else {
-      byId = AIDetection_FindSeen(intValue8 + 0x15f8,**(int32_t **)(byId + 0xc));
+      byId = AIDetection_FindSeen((AIDetection *)(uintptr_t)(intValue8 + 0x15f8), (Task *)(uintptr_t)(**(int32_t **)(byId + 0xc)));
       *(int32_t *)(intValue8 + 0x3aac) = byId;
       if (byId != 0) {
         stackUint_51 = 1;
@@ -254,12 +254,12 @@ uint32_t HumanAI_Update(int32_t param1)
       dead = *(uint8_t *)(intValue8 + 0x3aba);
       byId = *(int32_t *)(intValue8 + 0x3aa8);
     }
-    AITarget_Remove(byId,intValue8,dead);
+    AITarget_Remove((AITarget *)(uintptr_t)(byId), (HumanAI *)(uintptr_t)(intValue8), (char)(dead));
     *(uint32_t *)(intValue8 + 0x3aa8) = 0;
   }
 label_0044f9d2:
   *(uint8_t *)(intValue8 + 0x3abb) = stackUint_51;
-  byId = HumanAI_GetTopAction(intValue8);
+  byId = HumanAI_GetTopAction((HumanAI *)(uintptr_t)(intValue8));
   if (byId == 0) {
     stackUint_30 = 4;
     stackUint_28 = 0;
@@ -268,13 +268,13 @@ label_0044f9d2:
     stackUint_1c = 0;
     position = 0;
     stackInt_24 = byId;
-    HumanAI_Send(intValue8,&stackUint_30);
+    HumanAI_Send((Task *)(uintptr_t)(intValue8), (AIMessage *)(uintptr_t)(&stackUint_30));
   }
   Debug_Log(intValue8,0xffffffff,string_Events_d_0053dd6c,*(uint32_t *)(uintptr_t)(int64_t)((intValue8 + 0x8e0)));
 label_0044fa32:
-  HumanAI_ProcessEvents(intValue8);
-  HumanAI_RunAction(intValue8);
-  dead2 = Human_IsActive(intValue9);
+  HumanAI_ProcessEvents((HumanAI *)(uintptr_t)(intValue8));
+  HumanAI_RunAction((HumanAI *)(uintptr_t)(intValue8));
+  dead2 = Human_IsActive((Human *)(uintptr_t)(intValue9));
   if (dead2 != '\0') {
     byId = *(int32_t *)(intValue8 + 0x14);
     stackInt_4c = intValue8 + 0x3c74;
@@ -286,21 +286,20 @@ label_0044fa32:
                 (byId,&stackUint_50);
     }
   }
-  dead2 = HumanAI_IsDead(intValue8);
-  if (((dead2 != '\0') && (dead2 = Human_IsActive(intValue9), dead2 != '\0')) &&
+  dead2 = HumanAI_IsDead((HumanAI *)(uintptr_t)(intValue8));
+  if (((dead2 != '\0') && (dead2 = Human_IsActive((Human *)(uintptr_t)(intValue9)), dead2 != '\0')) &&
      (*(char *)(intValue9 + 0x33c) != '\0')) {
-    HumanAI_ClearMove(intValue8);
+    HumanAI_ClearMove((HumanAI *)(uintptr_t)(intValue8));
     if (*(int32_t *)(intValue8 + 0x3ab0) != 0) {
-      AIClaim_Release(*(int32_t *)(intValue8 + 0x3ab0));
+      AIClaim_Release((Claim *)(uintptr_t)(*(int32_t *)(intValue8 + 0x3ab0)));
       *(uint32_t *)(intValue8 + 0x3ab0) = 0;
     }
     if (*(int32_t *)(intValue8 + 0x3ab4) != 0) {
-      AIClaim_Release(*(int32_t *)(intValue8 + 0x3ab4));
+      AIClaim_Release((Claim *)(uintptr_t)(*(int32_t *)(intValue8 + 0x3ab4)));
       *(uint32_t *)(intValue8 + 0x3ab4) = 0;
     }
     if (*(int32_t *)(intValue8 + 0x3ea0) != 0) {
-      NodeGrid_Release(*(int32_t *)(intValue8 + 0x3ea0),*(uint32_t *)(intValue8 + 0x3ea4),
-                       *(uint32_t *)(intValue8 + 0x3ea4));
+      NodeGrid_Release((NodeGrid *)(uintptr_t)(*(int32_t *)(intValue8 + 0x3ea0)), (int)(*(uint32_t *)(intValue8 + 0x3ea4)), (int)(*(uint32_t *)(intValue8 + 0x3ea4)));
       *(uint32_t *)(intValue8 + 0x3ea0) = 0;
     }
     if (*(int32_t *)(uintptr_t)(int64_t)((intValue8 + 0x3e10)) < 0) {

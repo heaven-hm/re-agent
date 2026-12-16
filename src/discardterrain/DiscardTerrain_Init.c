@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Init
  * Module    : discardterrain
- * Signature : uint32_t DiscardTerrain_Init(void)
+ * Signature : void DiscardTerrain_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "discardterrain.h"
 
-uint32_t DiscardTerrain_Init(void)
+void DiscardTerrain_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -58,10 +58,11 @@ uint32_t DiscardTerrain_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar10) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),9,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),8,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),10,0);
-  globalData_00a84550 = ParamTable_New(2);
+  globalData_00a84550 = ParamTable_New((int)(2));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a84550,localVar_158,localVar_68,type);
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_00a84550,localVar_158,localVar_8,type);
-  return 0;
+  return;
+
 }

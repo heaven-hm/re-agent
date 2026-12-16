@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_UpdateInput
  * Module    : human
- * Signature : uint32_t SoldierFemale_UpdateInput(int32_t stateMachine, int32_t human)
+ * Signature : void SoldierFemale_UpdateInput(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t SoldierFemale_UpdateInput(int32_t stateMachine, int32_t human)
+void SoldierFemale_UpdateInput(SoldierSM * sm, Soldier * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   int32_t weapon;
   uint32_t uintValue3;
@@ -67,7 +69,7 @@ uint32_t SoldierFemale_UpdateInput(int32_t stateMachine, int32_t human)
     stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(human + 0x208));
     uintValue4 = uintValue4 | 0x100000;
     *(uint32_t *)(human + 0xd10) = stackUint_8;
-    SoldierFemale_UseTarget(human);
+    SoldierFemale_UseTarget((Soldier *)(uintptr_t)(human));
     *(uint32_t *)(human + 0x208) = 0;
   }
   if (*(float *)(human + 0x20c) != 0.0) {
@@ -75,15 +77,16 @@ uint32_t SoldierFemale_UpdateInput(int32_t stateMachine, int32_t human)
   }
   if (*(float *)(human + 0x210) != 0.0) {
     stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(human + 0x210));
-    weapon = Task_FindWeapon(human,stackUint_8);
+    weapon = Task_FindWeapon((void *)(uintptr_t)(human), (int)(stackUint_8));
     if (weapon != 0) {
-      WeaponSlots_Set(human + 0x4c4,0,weapon);
+      WeaponSlots_Set((Task **)(uintptr_t)(human + 0x4c4), (int)(0), (Task *)(uintptr_t)(weapon));
       *(uint32_t *)(stateMachine + 8) = uintValue4;
-      return 0;
+      return;
     }
-    uintValue3 = Task_GetId(human,stackUint_8);
-    Warning_Show(string_d_is_trying_to_change_to_inval_0053e660,uintValue3);
+    uintValue3 = Task_GetId((Task *)(uintptr_t)((Task *)(human)));
+    Warning_Show((const char *)(uintptr_t)(string_d_is_trying_to_change_to_inval_0053e660), uintValue3);
   }
   *(uint32_t *)(stateMachine + 8) = uintValue4;
-  return 0;
+  return;
+
 }

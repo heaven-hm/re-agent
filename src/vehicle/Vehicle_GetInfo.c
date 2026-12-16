@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_GetInfo
  * Module    : vehicle
- * Signature : uint32_t Vehicle_GetInfo(int32_t vector, uint32_t * out)
+ * Signature : void Vehicle_GetInfo(Vehicle * v, ObjInfo * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_GetInfo(int32_t vector, uint32_t * out)
+void Vehicle_GetInfo(Vehicle * v, ObjInfo * arg2)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -60,5 +62,6 @@ uint32_t Vehicle_GetInfo(int32_t vector, uint32_t * out)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(vector + 0x6c));
   out[0x14] = 0;
   out[0x13] = (float)(radius * (long double)floatValue1);
-  return 0;
+  return;
+
 }

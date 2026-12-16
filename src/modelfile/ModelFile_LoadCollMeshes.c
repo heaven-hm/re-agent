@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadCollMeshes
  * Module    : modelfile
- * Signature : uint32_t ModelFile_LoadCollMeshes(int32_t filePtr)
+ * Signature : void ModelFile_LoadCollMeshes(ModelFile * f)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "modelfile.h"
 
-uint32_t ModelFile_LoadCollMeshes(int32_t filePtr)
+void ModelFile_LoadCollMeshes(ModelFile * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t uintValue3;
@@ -24,14 +25,14 @@ uint32_t ModelFile_LoadCollMeshes(int32_t filePtr)
   int32_t intValue5;
   int32_t * ptrVal6;
 
-  ptrVal2 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x53564f4c,0);
+  ptrVal2 = (int32_t *)Mtp_FindChunk((const void *)(uintptr_t)(*(uint32_t *)(filePtr + 8)), (unsigned int)(0x53564f4c), (unsigned int *)(uintptr_t)(0));
   if (ptrVal2 != (int32_t *)0x0) {
     intValue5 = *ptrVal2;
     ptrVal2 = ptrVal2 + 1;
     if (0 < intValue5) {
       do {
-        uintValue3 = CollMesh_Load(ptrVal2);
-        List_AddTail(filePtr + 0x1c,uintValue3);
+        uintValue3 = CollMesh_Load((const char *)(uintptr_t)(ptrVal2));
+        List_AddTail((List *)(uintptr_t)(filePtr + 0x1c), (Node *)(uintptr_t)(uintValue3));
         uintValue4 = 0xffffffff;
         ptrVal6 = ptrVal2;
         do {
@@ -45,5 +46,6 @@ uint32_t ModelFile_LoadCollMeshes(int32_t filePtr)
       } while (intValue5 != 0);
     }
   }
-  return 0;
+  return;
+
 }

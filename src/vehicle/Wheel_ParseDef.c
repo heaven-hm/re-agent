@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_ParseDef
  * Module    : vehicle
- * Signature : uint32_t Wheel_ParseDef(uint32_t unused, int32_t * valueA)
+ * Signature : void Wheel_ParseDef(void * arg1, ScriptArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Wheel_ParseDef(uint32_t unused, int32_t * valueA)
+void Wheel_ParseDef(void * arg1, ScriptArg * a)
 {
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -29,11 +31,12 @@ uint32_t Wheel_ParseDef(uint32_t unused, int32_t * valueA)
   Script_GetArgString(intValue3,intValue2,intValue1 + 0x2d8,0x10);
   intValue2 = valueA[2];
   valueA[2] = intValue2 + 1;
-  argReal = (long double)Script_GetArgReal(intValue3,intValue2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue3), (int)(intValue2));
   *(float *)(uintptr_t)(int64_t)((intValue1 + 0x2e8)) = (float)(argReal * (long double)4096.0);
   intValue2 = valueA[2];
   valueA[2] = intValue2 + 1;
-  argReal = (long double)Script_GetArgReal(intValue3,intValue2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(intValue3), (int)(intValue2));
   *(float *)(intValue1 + 0x2ec) = (float)(argReal * (long double)4096.0);
-  return 0;
+  return;
+
 }

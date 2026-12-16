@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_AlertOthers
  * Module    : ai
- * Signature : uint32_t AICombat_AlertOthers(int32_t aiState)
+ * Signature : void AICombat_AlertOthers(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_AlertOthers(int32_t aiState)
+void AICombat_AlertOthers(HumanAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   uint32_t uintValue1;
   uint32_t localVar_1c;
   uint32_t team;
@@ -30,10 +31,11 @@ uint32_t AICombat_AlertOthers(int32_t aiState)
   localVar_14 = 0x26;
   localVar_10 = 0x46e00000;
   uintValue1 = *(uint32_t *)(aiState + 0x14);
-  team = Human_GetTeam(uintValue1);
+  team = Human_GetTeam((Human *)(uintptr_t)(uintValue1));
   position = DynCubeObj_GetPosition(uintValue1);
   localVar_4 = **(uint32_t **)(*(int32_t *)(aiState + 0x3de4) + 8);
   localVar_8 = uintValue1;
-  HumanAI_Broadcast(&localVar_1c);
-  return 0;
+  HumanAI_Broadcast((AIMessage *)(uintptr_t)(&localVar_1c));
+  return;
+
 }

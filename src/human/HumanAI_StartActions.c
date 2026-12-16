@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_StartActions
  * Module    : human
- * Signature : uint32_t HumanAI_StartActions(int32_t aiState, int32_t list)
+ * Signature : void HumanAI_StartActions(HumanAI * ai, List * arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_StartActions(int32_t aiState, int32_t list)
+void HumanAI_StartActions(HumanAI * ai, List * arg2)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t list = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   bool byteValue2;
   uint32_t * uintPtr3;
@@ -28,7 +30,7 @@ uint32_t HumanAI_StartActions(int32_t aiState, int32_t list)
 
   intValue5 = aiState;
   byteValue2 = false;
-  HumanAI_PopActions(aiState);
+  HumanAI_PopActions((HumanAI *)(uintptr_t)(aiState));
   uintPtr3 = *(uint32_t **)(list + 8);
   for (uintPtr4 = (uint32_t *)(*(uint32_t **)(list + 8))[1]; uintPtr4 != (uint32_t *)0x0;
       uintPtr4 = (uint32_t *)uintPtr4[1]) {
@@ -41,21 +43,22 @@ uint32_t HumanAI_StartActions(int32_t aiState, int32_t list)
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
     if (intValue1 == 0) {
-      List_AddHead(intValue5 + 0x8fc,uintPtr3);
+      List_AddHead((List *)(uintptr_t)(intValue5 + 0x8fc), (Node *)(uintptr_t)(uintPtr3));
       random = Game_GetRandom();
-      floatValue7 = (long double)Random_Float(random);
+      floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(random));
       localVar_8 = (uint32_t)(int64_t)ROUND((floatValue7 + (long double)1.0) * (long double)0.2 * (long double)30.0);
       uintPtr3[3] = localVar_8;
     }
     else {
-      List_AddHead(intValue5 + 0x8fc,uintPtr3);
+      List_AddHead((List *)(uintptr_t)(intValue5 + 0x8fc), (Node *)(uintptr_t)(uintPtr3));
       random = Game_GetRandom();
-      floatValue7 = (long double)Random_Float(random);
+      floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(random));
       localVar_8 = (uint32_t)(int64_t)ROUND((floatValue7 + (long double)1.0) * (long double)0.2 * (long double)30.0);
       uintPtr3[3] = localVar_8;
     }
     (*(CodePointer *)uintPtr3[5])(intValue5,uintPtr3);
     uintPtr3 = uintPtr4;
   }
-  return 0;
+  return;
+
 }

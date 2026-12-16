@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Changed
  * Module    : ai
- * Signature : uint32_t GuardGenerator_Changed(int32_t group)
+ * Signature : void GuardGenerator_Changed(GuardGenerator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t GuardGenerator_Changed(int32_t group)
+void GuardGenerator_Changed(GuardGenerator * g)
 {
-  VarString_Bind(group + 0x20,group);
-  GuardGenerator_Snapshot(group);
-  return 0;
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  VarString_Bind((VarString *)(uintptr_t)(group + 0x20), (Task *)(uintptr_t)(group));
+  GuardGenerator_Snapshot((GuardGenerator *)(uintptr_t)(group));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfigContainer_Create
  * Module    : weapon
- * Signature : uint32_t WeaponConfigContainer_Create(int32_t count)
+ * Signature : void WeaponConfigContainer_Create(WeaponConfigContainer * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponConfigContainer_Create(int32_t count)
+void WeaponConfigContainer_Create(WeaponConfigContainer * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   char charValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -47,5 +48,6 @@ uint32_t WeaponConfigContainer_Create(int32_t count)
     charPtr4 = charPtr4 + 1;
     charPtr5 = charPtr5 + 1;
   }
-  return 0;
+  return;
+
 }

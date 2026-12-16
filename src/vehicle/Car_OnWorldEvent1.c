@@ -3,7 +3,7 @@
  *
  * Name      : Car_OnWorldEvent1
  * Module    : vehicle
- * Signature : uint32_t Car_OnWorldEvent1(int32_t count, uint32_t arg)
+ * Signature : void Car_OnWorldEvent1(Car * c, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_OnWorldEvent1(int32_t count, uint32_t arg)
+void Car_OnWorldEvent1(Car * c, void * arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t event1;
   uint32_t type;
 
@@ -25,9 +27,10 @@ uint32_t Car_OnWorldEvent1(int32_t count, uint32_t arg)
     type = Vehicle_GetType();
     (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (type & 0xffff)])(count,arg);
     if (*(int32_t *)(count + 0x748) != 0) {
-      Task_Delete(*(int32_t *)(count + 0x748));
+      Task_Delete((Task *)(uintptr_t)(*(int32_t *)(count + 0x748)));
       *(uint32_t *)(count + 0x748) = 0;
     }
   }
-  return 0;
+  return;
+
 }

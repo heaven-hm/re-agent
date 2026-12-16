@@ -3,7 +3,7 @@
  *
  * Name      : Modules_Open
  * Module    : misc
- * Signature : uint32_t Modules_Open(void)
+ * Signature : void Modules_Open(void)
  * Evidence  : CFG gate FAIL, structural score 0.925, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Modules_Open(void)
+void Modules_Open(void)
 {
   AllTaskTypes_Open();
   AIDetection_Init();
@@ -173,5 +173,6 @@ uint32_t Modules_Open(void)
   MenuLoader_Init();
   Flow_CheckCD();
   VirModel_SaveCount();
-  return 0;
+  return;
+
 }

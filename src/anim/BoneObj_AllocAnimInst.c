@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AllocAnimInst
  * Module    : anim
- * Signature : uint32_t BoneObj_AllocAnimInst(void)
+ * Signature : AnimInst * BoneObj_AllocAnimInst(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_AllocAnimInst(void)
+AnimInst * BoneObj_AllocAnimInst(void)
 {
   *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54634 + *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54624 + globalData_00a54628 * 4)))) * globalData_00a54630 + globalData_00a54620)))) =
        globalData_00a54628;
   globalData_00a54628 = globalData_00a54628 + 1;
-  return 0;
+  return (AnimInst *)igi_guest_ptr((uint32_t)(0));
+
 }

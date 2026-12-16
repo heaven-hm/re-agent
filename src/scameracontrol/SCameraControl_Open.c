@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_Open
  * Module    : scameracontrol
- * Signature : uint32_t SCameraControl_Open(void)
+ * Signature : void SCameraControl_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "scameracontrol.h"
 
-uint32_t SCameraControl_Open(void)
+void SCameraControl_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -40,9 +40,10 @@ uint32_t SCameraControl_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(SCameraControl_RemoveSymbols);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),type);
-  type = Terminal_GetParams(1);
-  globalData_0057c170 = ParamTable_Extend(type);
+  type = Terminal_GetParams();
+  globalData_0057c170 = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057c170,localVar_2f8,localVar_54,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Run
  * Module    : world
- * Signature : uint32_t AlarmControl_Run(int32_t valueA)
+ * Signature : void AlarmControl_Run(AlarmControl * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t AlarmControl_Run(int32_t valueA)
+void AlarmControl_Run(AlarmControl * a)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   char expr;
   uint32_t type;
   uint32_t tick;
@@ -27,9 +28,9 @@ uint32_t AlarmControl_Run(int32_t valueA)
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(valueA);
   *(uint8_t *)(valueA + 0x2a2) = *(uint8_t *)(valueA + 0x2a1);
   if ((*(char *)(valueA + 400) == '\0') && (*(char *)(valueA + 0x240) != '\0')) {
-    expr = VarString_HasExpr(valueA + 0x2ac);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(valueA + 0x2ac));
     if (expr != '\0') {
-      floatValue4 = (long double)VarString_EvalReal(valueA + 0x2ac,valueA);
+      floatValue4 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(valueA + 0x2ac), (Task *)(uintptr_t)(valueA));
       stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue4);
       *(uint8_t *)(valueA + 0x2a0) = stackUint_8;
     }
@@ -37,17 +38,18 @@ uint32_t AlarmControl_Run(int32_t valueA)
       tick = Level_GetTick();
       *(uint32_t *)(valueA + 0x2a4) = tick;
     }
-    expr = VarString_HasExpr(valueA + 0x2fc);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(valueA + 0x2fc));
     if (expr != '\0') {
-      floatValue4 = (long double)VarString_EvalReal(valueA + 0x2fc,valueA);
+      floatValue4 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(valueA + 0x2fc), (Task *)(uintptr_t)(valueA));
       stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue4);
       *(uint8_t *)(valueA + 0x2a1) = stackUint_8;
-      return 0;
+      return;
     }
   }
   else {
     *(uint8_t *)(valueA + 0x2a0) = 0;
     *(uint8_t *)(valueA + 0x2a1) = 0;
   }
-  return 0;
+  return;
+
 }

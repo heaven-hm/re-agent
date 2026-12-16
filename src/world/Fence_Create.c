@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Create
  * Module    : world
- * Signature : uint32_t Fence_Create(int32_t filePtr)
+ * Signature : void Fence_Create(Fence * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Fence_Create(int32_t filePtr)
+void Fence_Create(Fence * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   float floatValue1;
   uint32_t taskList0;
   long double radius;
@@ -33,10 +34,10 @@ uint32_t Fence_Create(int32_t filePtr)
   localVar_14 = 0;
   localVar_10 = 0;
   localVar_c = 0;
-  taskList0 = Game_GetTaskList0(filePtr);
-  QTaskList_Add(taskList0);
-  taskList0 = Game_GetTaskList1(filePtr);
-  QTaskList_Add(taskList0);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  taskList0 = Game_GetTaskList1();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
   taskList0 = Game_GetWorld(filePtr,0);
   RigidDynCubeObj_Init(taskList0);
   if (*(float *)(filePtr + 0x9c) <= *(float *)(filePtr + 0xa0)) {
@@ -68,7 +69,8 @@ uint32_t Fence_Create(int32_t filePtr)
   *(uint32_t *)(filePtr + 0x108) = 0;
   *(uint8_t *)(filePtr + 0x10c) = 0;
   *(uint8_t *)(filePtr + 0x11c) = 0;
-  VarString_Init(filePtr + 0x120);
+  VarString_Init((VarString *)(uintptr_t)(filePtr + 0x120));
   *(uint32_t *)(filePtr + 0x170) = 0;
-  return 0;
+  return;
+
 }

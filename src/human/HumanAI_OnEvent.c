@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_OnEvent
  * Module    : human
- * Signature : uint32_t HumanAI_OnEvent(int32_t aiState, int32_t * matrix)
+ * Signature : void HumanAI_OnEvent(HumanAI * ai, AIMessage * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_OnEvent(int32_t aiState, int32_t * matrix)
+void HumanAI_OnEvent(HumanAI * ai, AIMessage * m)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(m));
   int32_t intValue1;
   bool byteValue2;
   char active;
@@ -31,41 +33,41 @@ uint32_t HumanAI_OnEvent(int32_t aiState, int32_t * matrix)
   byteValue2 = true;
   team2 = *(int32_t *)(aiState + 0x14);
   if (*(char *)(aiState + 0x3aba) != '\0') {
-    return 0;
+    return;
   }
-  active = Human_IsActive(team2);
+  active = Human_IsActive((Human *)(uintptr_t)(team2));
   if (active == '\0') {
-    return 0;
+    return;
   }
   if (*(int32_t *)(aiState + 0x3c70) == 0) {
-    return 0;
+    return;
   }
   if (team2 == matrix[6]) {
-    return 0;
+    return;
   }
   if (team2 == matrix[5]) {
-    return 0;
+    return;
   }
   intValue1 = *matrix;
   if (*(char *)(aiState + 0x3d14) == '\0') {
     if (intValue1 != 0) {
-      return 0;
+      return;
     }
   }
   else if (*(char *)(uintptr_t)(int64_t)((intValue1 + 0x8e4 + aiState)) == '\0') {
-    return 0;
+    return;
   }
   if (uintValue7 == 0) goto label_004502c2;
   if ((uintValue7 & 2) != 0) {
     uintValue7 = uintValue7 & 0xfffffffd;
-    floatValue8 = (long double)Vec3d_Distance(matrix[4],aiState + 0x20);
+    floatValue8 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(matrix[4]), (const Vec3d *)(uintptr_t)(aiState + 0x20));
     if ((long double)(float)matrix[3] < floatValue8) {
       byteValue2 = false;
     }
   }
   if (((uintValue7 & 1) != 0) && (byteValue2)) {
     uintValue7 = uintValue7 & 0xfffffffe;
-    active = AIView_CanSee(aiState + 0x20,matrix[4],*(uint8_t *)(aiState + 0x3abb));
+    active = AIView_CanSee((AIView *)(uintptr_t)(aiState + 0x20), (const Vec3d *)(uintptr_t)(matrix[4]), (char)(*(uint8_t *)(aiState + 0x3abb)));
     if (active == '\0') {
       byteValue2 = false;
     }
@@ -75,7 +77,7 @@ uint32_t HumanAI_OnEvent(int32_t aiState, int32_t * matrix)
     if (matrix[6] != 0) {
       type = Human_GetType();
       active = TaskType_IsA
-                        (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(matrix[6] + 0x1c)) & 0xFFFFULL))),type);
+                        ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(matrix[6] + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type));
       if (active != '\0') goto label_0045022f;
     }
     byteValue2 = false;
@@ -97,27 +99,28 @@ label_0045022f:
   }
   if (((uintValue7 & 0x24) != 0) && (byteValue2)) {
     uintValue7 = uintValue7 & 0xffffffdb;
-    team = Human_GetTeam(team2);
+    team = Human_GetTeam((Human *)(uintptr_t)(team2));
     if (matrix[1] != team) {
       byteValue2 = false;
     }
   }
   if ((uintValue7 & 0x44) != 0) {
     if (!byteValue2) {
-      return 0;
+      return;
     }
-    team2 = Human_GetTeam(team2);
+    team2 = Human_GetTeam((Human *)(uintptr_t)(team2));
     if (matrix[1] == team2) {
-      return 0;
+      return;
     }
   }
   if (!byteValue2) {
-    return 0;
+    return;
   }
 label_004502c2:
-  team2 = HumanAI_NewEvent(aiState,matrix);
+  team2 = HumanAI_NewEvent((HumanAI *)(uintptr_t)(aiState), (AIMessage *)(uintptr_t)(matrix));
   if (team2 != 0) {
-    List_AddTail(aiState + (intValue1 * 3 + 0x1bc) * 4,team2);
+    List_AddTail((List *)(uintptr_t)(aiState + (intValue1 * 3 + 0x1bc) * 4), (Node *)(uintptr_t)(team2));
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_SendControl
  * Module    : vehicle
- * Signature : uint32_t CarAI_SendControl(int32_t aiState, uint32_t tick, uint32_t throttle, uint32_t steer, double brake)
+ * Signature : void CarAI_SendControl(CarAI * ai, int arg2, float arg3, float arg4, float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_SendControl(int32_t aiState, uint32_t tick, uint32_t throttle, uint32_t steer, double brake)
+void CarAI_SendControl(CarAI * ai, int arg2, float arg3, float arg4, float arg5)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  uint32_t tick = (uint32_t)(arg2);
+  uint32_t throttle = (uint32_t)(arg3);
+  uint32_t steer = (uint32_t)(arg4);
+  double brake = (double)(arg5);
   int32_t intValue1;
   uint32_t controlEvent;
   uint32_t localVar_1c;
@@ -37,5 +42,6 @@ uint32_t CarAI_SendControl(int32_t aiState, uint32_t tick, uint32_t throttle, ui
   controlEvent = Vehicle_GetControlEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(controlEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
             (intValue1,&localVar_1c);
-  return 0;
+  return;
+
 }

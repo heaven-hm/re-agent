@@ -3,7 +3,7 @@
  *
  * Name      : M203_Close
  * Module    : core
- * Signature : uint32_t M203_Close(void)
+ * Signature : void M203_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t M203_Close(void)
+void M203_Close(void)
 {
-  TaskType_Free(globalData_005be3b0);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_005be3b0));
+  return;
+
 }

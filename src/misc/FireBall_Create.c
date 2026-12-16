@@ -3,7 +3,7 @@
  *
  * Name      : FireBall_Create
  * Module    : misc
- * Signature : uint32_t FireBall_Create(int32_t factorB)
+ * Signature : void FireBall_Create(FireBall * fb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t FireBall_Create(int32_t factorB)
+void FireBall_Create(FireBall * fb)
 {
+  int32_t factorB = (int32_t)igi_guest_addr((const void *)(fb));
   float floatValue1;
   uint32_t world;
   long double radius;
@@ -57,5 +58,6 @@ uint32_t FireBall_Create(int32_t factorB)
   DynCube_Add(world);
   *(uint32_t *)(factorB + 0x110) = 0;
   *(uint32_t *)(factorB + 0xf0) = 0xffffffff;
-  return 0;
+  return;
+
 }

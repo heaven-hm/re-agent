@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_OpenPopup
  * Module    : menu
- * Signature : uint32_t MenuManager_OpenPopup(int32_t minimap)
+ * Signature : void MenuManager_OpenPopup(MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_OpenPopup(int32_t minimap)
+void MenuManager_OpenPopup(MenuManager * mm)
 {
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
   int32_t byId;
   int32_t loadEvent;
 
-  byId = Task_FindById(*(uint32_t *)(minimap + 0x24));
+  byId = Task_FindById((int)(*(uint32_t *)(minimap + 0x24)));
   *(int32_t *)(minimap + 0x34) = byId;
   if (byId != 0) {
     loadEvent = MenuWindow_GetLoadEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])(byId);
     }
-    MenuManager_ArrangeWindow(minimap,*(uint32_t *)(minimap + 0x34));
-    MenuManager_CollectItems(minimap,*(uint32_t *)(minimap + 0x34));
+    MenuManager_ArrangeWindow((MenuManager *)(uintptr_t)(minimap), (Task *)(uintptr_t)(*(uint32_t *)(minimap + 0x34)));
+    MenuManager_CollectItems((MenuManager *)(uintptr_t)(minimap), (MenuWindow *)(uintptr_t)(*(uint32_t *)(minimap + 0x34)));
     *(uint8_t *)(minimap + 0x27cd) = 0;
     *(uint8_t *)(minimap + 0x27ce) = 0;
     *(uint8_t *)(minimap + 0x27cc) = 0;
@@ -37,5 +38,6 @@ uint32_t MenuManager_OpenPopup(int32_t minimap)
               (*(int32_t *)(minimap + 0x34));
     *(uint8_t *)(minimap + 0x27cf) = 0;
   }
-  return 0;
+  return;
+
 }

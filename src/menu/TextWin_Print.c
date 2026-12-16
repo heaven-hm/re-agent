@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Print
  * Module    : menu
- * Signature : uint32_t TextWin_Print(int32_t * weight, char * text)
+ * Signature : void TextWin_Print(TextWin * w, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t TextWin_Print(int32_t * weight, char * text)
+void TextWin_Print(TextWin * w, char * arg2)
 {
+  int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(w));
+  char * text = (char *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   char charValue2;
   bool byteValue3;
@@ -24,11 +26,11 @@ uint32_t TextWin_Print(int32_t * weight, char * text)
   int32_t intValue5;
 
   if (*weight == 0) {
-    return 0;
+    return;
   }
   do {
     if (text == (char *)0x0) {
-      return 0;
+      return;
     }
     byteValue3 = false;
     intValue5 = 0;
@@ -43,12 +45,12 @@ uint32_t TextWin_Print(int32_t * weight, char * text)
       intValue5 = intValue5 + 1;
       charValue2 = text[intValue1];
     }
-    Grid_Print(*weight,text,weight[6],weight[7]);
+    Grid_Print((Grid *)(uintptr_t)(*weight), (const char *)(uintptr_t)(text), (int)(weight[6]), (int)(weight[7]));
     if (!byteValue3) {
       uintValue4 = 0xffffffff;
       break;
     }
-    TextWin_NewLine(weight,1);
+    TextWin_NewLine((TextWin *)(uintptr_t)(weight), (int)(1));
     text = text + intValue5 + 1;
   } while( true );
   while( true ) {
@@ -58,6 +60,7 @@ uint32_t TextWin_Print(int32_t * weight, char * text)
     if (charValue2 == '\0') break;
     if (uintValue4 == 0) break;
   }
-  TextWin_Advance(weight,~uintValue4 - 1);
-  return 0;
+  TextWin_Advance((TextWin *)(uintptr_t)(weight), (int)(~uintValue4 - 1));
+  return;
+
 }

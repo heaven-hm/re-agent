@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponMeleeRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponMeleeRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WeaponMeleeRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponMeleeRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_WeaponMeleeRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
   uint32_t get;
   uint8_t stackBytes_8 [8];
 
-  get = WeaponSlots_Get(human + 0x4c4,0);
-  Weapon_GetType(get);
-  Weapon_GetAmmo(get,stackBytes_8);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
+  Weapon_GetType((void *)(uintptr_t)(get));
+  Weapon_GetAmmo((Task *)(uintptr_t)(get), (int *)(uintptr_t)(stackBytes_8));
   if ((*(float *)(human + 0x1c8) != 0.0) && (*(int32_t *)(uintptr_t)(int64_t)((human + 0x4e8)) < 3)) {
     *(uint8_t *)(human + 0x4d1) = 1;
   }
   uintValue1 = *(uint32_t *)(stateMachine + 8);
   if (*(char *)(human + 0x4d3) != '\0') {
-    HumanPlayer_SetWeaponAnim(human,8);
+    HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(human), (int)(8));
     *(int32_t *)(uintptr_t)(int64_t)((human + 0x4e8)) = *(int32_t *)(uintptr_t)(int64_t)((human + 0x4e8)) + 1;
   }
   if ((uintValue1 & 1) != 0) {
@@ -40,5 +42,6 @@ uint32_t HumanPlayer_WeaponMeleeRun(int32_t stateMachine, int32_t human)
     *(CodePointer **)(stateMachine + 0x14) = charPtr2;
     (*charPtr2)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

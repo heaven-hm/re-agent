@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Init
  * Module    : anim
- * Signature : uint32_t BoneMagicObj_Init(void)
+ * Signature : void BoneMagicObj_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t BoneMagicObj_Init(void)
+void BoneMagicObj_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -40,6 +40,7 @@ uint32_t BoneMagicObj_Init(void)
   type = RigidDynCubeObj_GetEvent1(HitZone_GetArgSize);
   TaskType_SetHandler(_globalData_0054f848 & 0xffff,type);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054f848) & 0xFFFFULL))),2,BoneMagicObj_Delete);
-  Script_RegisterConstant(string_TASKTYPE_BONEMAGICOBJ_0054f84c,_globalData_0054f848 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_BONEMAGICOBJ_0054f84c), (int)(_globalData_0054f848 & 0xffff));
+  return;
+
 }

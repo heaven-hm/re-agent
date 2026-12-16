@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_Footstep
  * Module    : human
- * Signature : uint32_t SoldierPistol_Footstep(int32_t human)
+ * Signature : void SoldierPistol_Footstep(Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_Footstep(int32_t human)
+void SoldierPistol_Footstep(Soldier * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   float floatValue1;
   int32_t intValue2;
   char crouching;
@@ -26,24 +27,24 @@ uint32_t SoldierPistol_Footstep(int32_t human)
   uint8_t localVar_80 [128];
 
   if (*(int32_t *)(human + 0x538) == 0x3f2) {
-    raining = Anim_GetId(human + 0x68,0);
+    raining = Anim_GetId((BoneObj *)(uintptr_t)(human + 0x68), (int)(0));
     if (*(int32_t *)(human + 0x53c) == raining) {
       raining = *(int32_t *)(human + 0x6ec);
       intValue2 = *(int32_t *)(&globalData_0053e988 + *(int32_t *)(human + 0x84c) * 4);
       *(uint32_t *)(human + 0x84c) = (*(int32_t *)(human + 0x84c) + 1U) % 0xc;
       if (raining != 0) {
         random = Game_GetRandom();
-        floatValue6 = (long double)Random_Float(random);
+        floatValue6 = (long double)Random_Float((Random *)(uintptr_t)(random));
         floatValue1 = (float)((floatValue6 * (long double)0.5 + (long double)1.0) - (long double)0.2);
         random = Level_GetDynamic(intValue2 * 0x20 + 0x54 + raining);
         raining = Sound_Play(random);
         if (raining != 0) {
-          crouching = Human_IsCrouching(human);
+          crouching = Human_IsCrouching((Human *)(uintptr_t)(human));
           if (crouching != '\0') {
             Sound_SetVolume(raining,0xbf800000,0x3f28f5c3);
           }
-          Sound_SetPos(raining,human + 0x6a8);
-          Sound_SetPitch(raining,floatValue1);
+          Sound_SetPos((Task *)(uintptr_t)(raining), (Vec3d *)(uintptr_t)(human + 0x6a8));
+          Sound_SetPitch((Task *)(uintptr_t)(raining), (float)(floatValue1));
         }
         raining = Game_IsRaining();
         if (raining != 0) {
@@ -51,12 +52,13 @@ uint32_t SoldierPistol_Footstep(int32_t human)
           random = Level_GetDynamic(localVar_80);
           raining = Sound_Play(random);
           if (raining != 0) {
-            Sound_SetPos(raining,human + 0x6a8);
-            Sound_SetPitch(raining,floatValue1);
+            Sound_SetPos((Task *)(uintptr_t)(raining), (Vec3d *)(uintptr_t)(human + 0x6a8));
+            Sound_SetPitch((Task *)(uintptr_t)(raining), (float)(floatValue1));
           }
         }
       }
     }
   }
-  return 0;
+  return;
+
 }

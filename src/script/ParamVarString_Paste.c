@@ -3,7 +3,7 @@
  *
  * Name      : ParamVarString_Paste
  * Module    : script
- * Signature : uint32_t ParamVarString_Paste(int32_t * vector, uint32_t * source)
+ * Signature : void ParamVarString_Paste(VarString * v, char ** src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamVarString_Paste(int32_t * vector, uint32_t * source)
+void ParamVarString_Paste(VarString * v, char ** src)
 {
+  int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(v));
+  uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
   char charValue1;
   char * alloc;
   int32_t intValue3;
@@ -26,7 +28,7 @@ uint32_t ParamVarString_Paste(int32_t * vector, uint32_t * source)
   char * charPtr7;
 
   if (*vector != 0) {
-    Mem_Free(*vector);
+    Mem_Free((void *)(uintptr_t)(*vector));
     *vector = 0;
   }
   intValue3 = -1;
@@ -71,5 +73,6 @@ uint32_t ParamVarString_Paste(int32_t * vector, uint32_t * source)
       alloc = alloc + 1;
     }
   }
-  return 0;
+  return;
+
 }

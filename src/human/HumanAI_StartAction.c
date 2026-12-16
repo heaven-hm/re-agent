@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_StartAction
  * Module    : human
- * Signature : uint32_t HumanAI_StartAction(int32_t aiState, uint32_t * valueA)
+ * Signature : void HumanAI_StartAction(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_StartAction(int32_t aiState, uint32_t * valueA)
+void HumanAI_StartAction(HumanAI * ai, AIAction * a)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   uint32_t random;
   long double floatValue2;
   uint32_t localVar_8;
 
-  HumanAI_PopActions(aiState);
+  HumanAI_PopActions((HumanAI *)(uintptr_t)(aiState));
   valueA[1] = 0;
   *valueA = 0;
-  List_AddHead(aiState + 0x8fc,valueA);
+  List_AddHead((List *)(uintptr_t)(aiState + 0x8fc), (Node *)(uintptr_t)(valueA));
   random = Game_GetRandom();
-  floatValue2 = (long double)Random_Float(random);
+  floatValue2 = (long double)Random_Float((Random *)(uintptr_t)(random));
   localVar_8 = (uint32_t)(int64_t)ROUND((floatValue2 + (long double)1.0) * (long double)0.2 * (long double)30.0);
   valueA[3] = localVar_8;
   (*(CodePointer *)valueA[5])(aiState,valueA);
-  return 0;
+  return;
+
 }

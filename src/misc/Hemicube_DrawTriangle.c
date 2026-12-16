@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_DrawTriangle
  * Module    : misc
- * Signature : uint32_t Hemicube_DrawTriangle(int32_t color, int32_t depth, int32_t pitch, int32_t ids, uint32_t idW, int32_t idH, int32_t minX, int32_t minY, int32_t maxX, int32_t maxY, float * valueA, float * valueB, float * count, float * target, float * textBox, float * texCoord, int32_t affine)
+ * Signature : void Hemicube_DrawTriangle(int * arg1, float * arg2, int arg3, int * arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, float * a, float * b, float * c, float * ta, float * tb, float * tc, int arg17)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,25 @@
  */
 #include "misc.h"
 
-uint32_t Hemicube_DrawTriangle(int32_t color, int32_t depth, int32_t pitch, int32_t ids, uint32_t idW, int32_t idH, int32_t minX, int32_t minY, int32_t maxX, int32_t maxY, float * valueA, float * valueB, float * count, float * target, float * textBox, float * texCoord, int32_t affine)
+void Hemicube_DrawTriangle(int * arg1, float * arg2, int arg3, int * arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, float * a, float * b, float * c, float * ta, float * tb, float * tc, int arg17)
 {
+  int32_t color = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t depth = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t pitch = (int32_t)(arg3);
+  int32_t ids = (int32_t)igi_guest_addr((const void *)(arg4));
+  uint32_t idW = (uint32_t)(arg5);
+  int32_t idH = (int32_t)(arg6);
+  int32_t minX = (int32_t)(arg7);
+  int32_t minY = (int32_t)(arg8);
+  int32_t maxX = (int32_t)(arg9);
+  int32_t maxY = (int32_t)(arg10);
+  float * valueA = (float *)igi_ptr((uintptr_t)(a));
+  float * valueB = (float *)igi_ptr((uintptr_t)(b));
+  float * count = (float *)igi_ptr((uintptr_t)(c));
+  float * target = (float *)igi_ptr((uintptr_t)(ta));
+  float * textBox = (float *)igi_ptr((uintptr_t)(tb));
+  float * texCoord = (float *)igi_ptr((uintptr_t)(tc));
+  int32_t affine = (int32_t)(arg17);
   uint32_t uintValue1;
   double doubleValue2;
   double doubleValue3;
@@ -100,7 +117,7 @@ uint32_t Hemicube_DrawTriangle(int32_t color, int32_t depth, int32_t pitch, int3
             *localVar_20;
     if (floatValue6 <= *localVar_58) {
       if (*localVar_58 <= floatValue6) {
-        return 0;
+        return;
       }
       count = localVar_80;
       valueB = localVar_88;
@@ -402,5 +419,6 @@ uint32_t Hemicube_DrawTriangle(int32_t color, int32_t depth, int32_t pitch, int3
       } while (minY != 0);
     }
   }
-  return 0;
+  return;
+
 }

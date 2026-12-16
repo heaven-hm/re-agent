@@ -3,7 +3,7 @@
  *
  * Name      : Lensflare_Delete
  * Module    : camera
- * Signature : uint32_t Lensflare_Delete(int32_t length)
+ * Signature : void Lensflare_Delete(Lensflare * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t Lensflare_Delete(int32_t length)
+void Lensflare_Delete(Lensflare * l)
 {
-  DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length,0);
-  return 0;
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  DynCube_ListRemove((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68))))), (DynCubeObj *)(uintptr_t)(length), (int)(0));
+  return;
+
 }

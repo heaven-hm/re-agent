@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Deactivate
  * Module    : editrigidobj
- * Signature : uint32_t EditRigidObj_Deactivate(int32_t object, uint32_t * message)
+ * Signature : void EditRigidObj_Deactivate(EditRigidObj * o, WorldMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "editrigidobj.h"
 
-uint32_t EditRigidObj_Deactivate(int32_t object, uint32_t * message)
+void EditRigidObj_Deactivate(EditRigidObj * o, WorldMsg * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t * ptrVal1;
   uint32_t event1;
   uint32_t * uintPtr3;
@@ -65,8 +67,9 @@ uint32_t EditRigidObj_Deactivate(int32_t object, uint32_t * message)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     }
   }
-  Sector_RemoveObject(object);
+  Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(object));
   DynCube_Remove(*message,object);
   *(uint32_t *)(object + 0x198) = 0;
-  return 0;
+  return;
+
 }

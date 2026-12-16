@@ -3,7 +3,7 @@
  *
  * Name      : Quat_SlerpPrepare
  * Module    : misc
- * Signature : uint32_t Quat_SlerpPrepare(uint8_t * flip, float * angle, float * inv_sin, uint32_t valueA, uint32_t valueB)
+ * Signature : void Quat_SlerpPrepare(char * arg1, float * arg2, float * arg3, const Quat * a, const Quat * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,18 @@
  */
 #include "misc.h"
 
-uint32_t Quat_SlerpPrepare(uint8_t * flip, float * angle, float * inv_sin, uint32_t valueA, uint32_t valueB)
+void Quat_SlerpPrepare(char * arg1, float * arg2, float * arg3, const Quat * a, const Quat * b)
 {
+  uint8_t * flip = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  float * angle = (float *)igi_ptr((uintptr_t)(arg2));
+  float * inv_sin = (float *)igi_ptr((uintptr_t)(arg3));
+  uint32_t valueA = (uint32_t)igi_guest_addr((const void *)(a));
+  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(b));
   float floatValue1;
   long double floatValue2;
 
   *flip = 0;
-  floatValue2 = (long double)Quat_Dot(valueA,valueB);
+  floatValue2 = (long double)Quat_Dot((const Quat *)(uintptr_t)(valueA), (const Quat *)(uintptr_t)(valueB));
   floatValue1 = (float)floatValue2;
   if (floatValue2 < (long double)0.0) {
     if (-1e-08 <= floatValue1) {
@@ -38,9 +43,10 @@ uint32_t Quat_SlerpPrepare(uint8_t * flip, float * angle, float * inv_sin, uint3
   *angle = (float)floatValue2;
   if (floatValue2 == (long double)0.0) {
     *inv_sin = 1.0;
-    return 0;
+    return;
   }
   floatValue2 = (long double)fsin(floatValue2);
   *inv_sin = (float)((long double)1.0 / floatValue2);
-  return 0;
+  return;
+
 }

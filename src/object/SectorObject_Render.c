@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Render
  * Module    : object
- * Signature : uint32_t SectorObject_Render(int32_t sectorObj)
+ * Signature : void SectorObject_Render(SectorObject * so)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_Render(int32_t sectorObj)
+void SectorObject_Render(SectorObject * so)
 {
+  int32_t sectorObj = (int32_t)igi_guest_addr((const void *)(so));
   int32_t intValue1;
   int32_t intValue2;
   int32_t lOD;
@@ -40,19 +41,19 @@ uint32_t SectorObject_Render(int32_t sectorObj)
   if (*(int32_t *)(sectorObj + 0x6c) != 0) {
     if (sectorObj == globalData_00a538d0) {
       if (globalData_00a538cc != 0) {
-        return 0;
+        return;
       }
       sectorObj = globalData_00a538d4;
     }
     globalData_00a5e35c = Light_GetActive(&globalData_00a5e334);
-    Haze_GetVisible(&globalData_00a5e330,&globalData_00a5e310);
+    Haze_GetVisible((HazeLayer ***)(uintptr_t)(&globalData_00a5e330), (int *)(uintptr_t)(&globalData_00a5e310));
     stackUint_18 = globalData_00bcabd0;
     stackUint_14 = globalData_00bcabd4;
     stackUint_20 = globalData_00bcabd8;
     stackUint_1c = globalData_00bcabdc;
-    lOD = ModelObj_GetLOD(sectorObj);
+    lOD = ModelObj_GetLOD((RigidMeshObj *)(uintptr_t)(sectorObj));
     if (lOD != -1) {
-      Sector_AddVisible(sectorObj,&stackUint_18,&stackUint_20,lOD);
+      Sector_AddVisible((Sector *)(uintptr_t)(sectorObj), (float *)(uintptr_t)(&stackUint_18), (float *)(uintptr_t)(&stackUint_20), (int)(lOD));
     }
     lOD = 0;
     if (0 < globalData_00a5e340) {
@@ -85,7 +86,8 @@ uint32_t SectorObject_Render(int32_t sectorObj)
         }
       } while (globalData_00a5e340 != 0);
     }
-    Scene_SetBounds(&globalData_00bcaba0,&stackUint_8,&stackUint_10);
+    Scene_SetBounds((Scene *)(uintptr_t)(&globalData_00bcaba0), (const float *)(uintptr_t)(&stackUint_8), (const float *)(uintptr_t)(&stackUint_10));
   }
-  return 0;
+  return;
+
 }

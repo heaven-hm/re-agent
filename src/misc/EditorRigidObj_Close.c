@@ -3,7 +3,7 @@
  *
  * Name      : EditorRigidObj_Close
  * Module    : misc
- * Signature : uint32_t EditorRigidObj_Close(void)
+ * Signature : void EditorRigidObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t EditorRigidObj_Close(void)
+void EditorRigidObj_Close(void)
 {
-  TaskType_Free(globalData_0054e634);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_0054e634));
+  return;
+
 }

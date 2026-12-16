@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_Delete
  * Module    : flatwater
- * Signature : uint32_t FlatWater_Delete(int32_t weight)
+ * Signature : void FlatWater_Delete(FlatWater * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "flatwater.h"
 
-uint32_t FlatWater_Delete(int32_t weight)
+void FlatWater_Delete(FlatWater * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a44344 + 0xdfc)))) = 0;
-  DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((weight + 0x68)))),weight,0xffffffff);
-  return 0;
+  DynCube_ListRemove((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((weight + 0x68))))), (DynCubeObj *)(uintptr_t)(weight), (int)(0xffffffff));
+  return;
+
 }

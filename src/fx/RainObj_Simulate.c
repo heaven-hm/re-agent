@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Simulate
  * Module    : fx
- * Signature : uint32_t RainObj_Simulate(double result)
+ * Signature : void RainObj_Simulate(RainObj * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_Simulate(double result)
+void RainObj_Simulate(RainObj * r)
 {
+  double result = (double)igi_guest_addr((const void *)(r));
   float floatValue1;
   float floatValue2;
   int32_t intValue3;
@@ -45,12 +46,12 @@ uint32_t RainObj_Simulate(double result)
   if (floatValue1 <= 0.0) {
     floatValue1 = 0.0;
   }
-  cameraOutside = RainObj_IsCameraOutside(intValue3);
+  cameraOutside = RainObj_IsCameraOutside((RainObj *)(uintptr_t)(intValue3));
   *(uint32_t *)(intValue3 + 0x2cac) = (uint32_t)(cameraOutside == 0);
-  floatValue8 = (long double)VarString_EvalReal(intValue3 + 0x2cb8,intValue3);
+  floatValue8 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(intValue3 + 0x2cb8), (Task *)(uintptr_t)(intValue3));
   if ((floatValue8 == (long double)0.0) || (*(int32_t *)(intValue3 + 0x2cac) == 0)) {
     if (*(float *)(intValue3 + 0x2d08) <= 0.0) {
-      return 0;
+      return;
     }
     floatValue2 = *(float *)(intValue3 + 0x2d08) - 1.0;
   }
@@ -70,13 +71,12 @@ label_004f6e78:
           *(float *)(intValue3 + 0x2c88) + *(float *)(intValue3 + 0x2c84);
   *(float *)(intValue3 + 0x2c84) = floatValue2;
   while (1.0 <= floatValue2) {
-    floatValue8 = (long double)Random_Float(&globalData_00a76c90);
-    floatValue9 = (long double)Random_Float(&globalData_00a76c90);
+    floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76c90));
+    floatValue9 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76c90));
     localVar_c = (float)((long double)0.5 - floatValue8) * *(float *)(intValue3 + 0x2c7c);
     localVar_8 = (float)(((long double)0.5 - floatValue9) * (long double)*(float *)(intValue3 + 0x2c7c));
     localVar_4 = *(float *)(intValue3 + 0x2c7c) * 0.5;
-    RainObj_SpawnDrop(intValue3,&localVar_c,&localVar_18,*(uint32_t *)(intValue3 + 0x2c8c),
-                      *(uint32_t *)(intValue3 + 0x2c90),*(uint32_t *)(intValue3 + 0x2c94));
+    RainObj_SpawnDrop((RainObj *)(uintptr_t)(intValue3), (const Vec3f *)(uintptr_t)(&localVar_c), (const Vec3f *)(uintptr_t)(&localVar_18), (float)(*(uint32_t *)(intValue3 + 0x2c8c)), (float)(*(uint32_t *)(intValue3 + 0x2c90)), (int)(*(uint32_t *)(intValue3 + 0x2c94)));
     floatValue2 = *(float *)(intValue3 + 0x2c84) - 1.0;
     *(float *)(intValue3 + 0x2c84) = floatValue2;
   }
@@ -97,5 +97,6 @@ label_004f6e78:
     } while (intValue7 != 0);
     cameraOutside = cameraOutside + -1;
   } while (cameraOutside != 0);
-  return 0;
+  return;
+
 }

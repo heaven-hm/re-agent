@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_Touch
  * Module    : weapon
- * Signature : uint32_t GunPickup_Touch(int32_t task, int32_t * boundY)
+ * Signature : void GunPickup_Touch(GunPickup * t, Toucher * by)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t GunPickup_Touch(int32_t task, int32_t * boundY)
+void GunPickup_Touch(GunPickup * t, Toucher * by)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t * boundY = (int32_t *)igi_ptr((uintptr_t)(by));
   float floatValue1;
   int32_t find;
   uint32_t dynamic;
@@ -59,7 +61,7 @@ uint32_t GunPickup_Touch(int32_t task, int32_t * boundY)
   }
   localVar_110 = 0;
   localVar_10c = 0;
-  radius = (long double)Vec3d_Length(&localVar_120);
+  radius = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_120));
   if ((radius < (long double)localVar_130) && (localVar_128 < 4096.0)) {
     localVar_128 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(task + 0x150)) << 32) | ((uint64_t)(*(uint32_t *)(task + 300)) & 0xFFFFFFFFULL)));
     if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(*boundY + 0x1c) + (_globalData_0053fde0 & 0xff) * 0x180]
@@ -68,10 +70,11 @@ uint32_t GunPickup_Touch(int32_t task, int32_t * boundY)
       )(*boundY,&localVar_128);
     }
     *(uint8_t *)(task + 0x129) = 1;
-    find = WeaponType_Find(*(uint32_t *)(task + 300));
+    find = WeaponType_Find((int)(*(uint32_t *)(task + 300)));
     Game_DataSymbolLoad(stackBytes_108,string_PICKEDUPWEAPON_s_0053fe14,find + 0x110);
     dynamic = Level_GetDynamic(stackBytes_108,&globalData_00567c74,&globalData_00567c74);
     StatusMessageShow(dynamic);
   }
-  return 0;
+  return;
+
 }

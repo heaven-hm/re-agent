@@ -3,7 +3,7 @@
  *
  * Name      : Task_GetCount
  * Module    : qtask
- * Signature : uint32_t Task_GetCount(void)
+ * Signature : int Task_GetCount(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "qtask.h"
 
-uint32_t Task_GetCount(void)
+int Task_GetCount(void)
 {
-  return globalData_00567c58;
+  return (int)(globalData_00567c58);
+
 }

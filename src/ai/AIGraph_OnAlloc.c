@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_OnAlloc
  * Module    : ai
- * Signature : uint32_t AIGraph_OnAlloc(uint32_t group)
+ * Signature : void AIGraph_OnAlloc(AIGraph * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_OnAlloc(uint32_t group)
+void AIGraph_OnAlloc(AIGraph * g)
 {
-  AIGraph_AllocRoutes(group);
-  return 0;
+  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  AIGraph_AllocRoutes((AIGraph *)(uintptr_t)(group));
+  return;
+
 }

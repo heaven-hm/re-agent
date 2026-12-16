@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPathCommand_Open
  * Module    : patrolpathcommand
- * Signature : uint32_t PatrolPathCommand_Open(void)
+ * Signature : void PatrolPathCommand_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "patrolpathcommand.h"
 
-uint32_t PatrolPathCommand_Open(void)
+void PatrolPathCommand_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -31,10 +31,11 @@ uint32_t PatrolPathCommand_Open(void)
   TaskType_SetHandler(globalData_0053dfcc,rootType);
   rootType = Param_GetChangedEvent(PatrolPathCommand_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053dfcc) & 0xFFFFULL))),rootType);
-  globalData_005bda68 = ParamTable_New(2);
+  globalData_005bda68 = ParamTable_New((int)(2));
   rootType = Param_Int32(7,0);
   ParamTable_Add(globalData_005bda68,localVar_28,localVar_8,rootType);
   rootType = Param_Int32(7,0);
   ParamTable_Add(globalData_005bda68,localVar_28,localVar_4,rootType);
-  return 0;
+  return;
+
 }

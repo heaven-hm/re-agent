@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindNext
  * Module    : qtask
- * Signature : int32_t * Task_FindNext(int32_t * task, int32_t type)
+ * Signature : Task * Task_FindNext(Task * arg1, uint16_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-int32_t * Task_FindNext(int32_t * task, int32_t type)
+Task * Task_FindNext(Task * arg1, uint16_t arg2)
 {
+  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t type = (int32_t)(arg2);
   int32_t intValue1;
 
   task = ((int32_t *)igi_ptr((uintptr_t)(*task)));
@@ -24,17 +26,18 @@ int32_t * Task_FindNext(int32_t * task, int32_t type)
     intValue1 = *task;
     while (intValue1 != 0) {
       if (task == (int32_t *)0x0) {
-        return (int32_t *)0x0;
+        return (Task *)((int32_t *)0x0);
       }
       if ((int16_t)task[7] == type) {
-        return task;
+        return (Task *)(task);
       }
       task = ((int32_t *)igi_ptr((uintptr_t)(*task)));
       if (task == (int32_t *)0x0) {
-        return (int32_t *)0x0;
+        return (Task *)((int32_t *)0x0);
       }
       intValue1 = *task;
     }
   }
-  return (int32_t *)0x0;
+  return (Task *)((int32_t *)0x0);
+
 }

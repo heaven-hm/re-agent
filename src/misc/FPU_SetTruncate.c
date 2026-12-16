@@ -3,7 +3,7 @@
  *
  * Name      : FPU_SetTruncate
  * Module    : misc
- * Signature : uint32_t FPU_SetTruncate(void)
+ * Signature : void FPU_SetTruncate(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t FPU_SetTruncate(void)
+void FPU_SetTruncate(void)
 {
   uint16_t inFPUControlWord;
 
   globalData_006e5bc4 = inFPUControlWord | 0xc00;
-  return 0;
+  return;
+
 }

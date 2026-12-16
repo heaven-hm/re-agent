@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_Run
  * Module    : sound
- * Signature : uint32_t SoundDefGroup_Run(int32_t group)
+ * Signature : void SoundDefGroup_Run(SoundDefGroup * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefGroup_Run(int32_t group)
+void SoundDefGroup_Run(SoundDefGroup * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -42,7 +43,8 @@ uint32_t SoundDefGroup_Run(int32_t group)
   }
   if (((**(int32_t **)(group + 8) == 0) || (*(int32_t **)(group + 8) == (int32_t *)0x0)) &&
      (*(char *)(group + 0x20) == '\0')) {
-    Task_Delete(group);
+    Task_Delete((Task *)(uintptr_t)(group));
   }
-  return 0;
+  return;
+
 }

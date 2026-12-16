@@ -13,13 +13,12 @@
 extern "C" {
 #endif
 
-uint32_t SimpointObjGenerator_Changed();
-uint32_t SimpointObjGenerator_Close();
-uint32_t SimpointObjGenerator_Create();
-uint32_t SimpointObjGenerator_GetParams();
-uint32_t SimpointObjGenerator_Init();
-uint32_t SimpointObjGenerator_Run();
-
+void SimpointObjGenerator_Changed(SimpointObjGenerator * g);
+void SimpointObjGenerator_Close(void);
+void SimpointObjGenerator_Create(SimpointObjGenerator * g);
+void SimpointObjGenerator_GetParams(void * arg1, void ** arg2);
+void SimpointObjGenerator_Init(void);
+void SimpointObjGenerator_Run(SimpointObjGenerator * g);
 #ifdef __cplusplus
 }
 #endif

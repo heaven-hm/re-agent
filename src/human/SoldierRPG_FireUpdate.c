@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_FireUpdate
  * Module    : human
- * Signature : uint32_t SoldierRPG_FireUpdate(int32_t param1, int32_t param2)
+ * Signature : void SoldierRPG_FireUpdate(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_FireUpdate(int32_t param1, int32_t param2)
+void SoldierRPG_FireUpdate(SoldierSM * sm, Soldier * h)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
   uint32_t get;
   uint8_t stackBytes_8 [8];
 
-  get = WeaponSlots_Get(param2 + 0x4c4,0);
-  Weapon_GetType(get);
-  Weapon_GetAmmo(get,stackBytes_8);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(param2 + 0x4c4), (int)(0));
+  Weapon_GetType((void *)(uintptr_t)(get));
+  Weapon_GetAmmo((Task *)(uintptr_t)(get), (int *)(uintptr_t)(stackBytes_8));
   uintValue1 = *(uint32_t *)(param1 + 8);
   if ((uintValue1 & 4) == 0) {
     *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -32,7 +34,7 @@ uint32_t SoldierRPG_FireUpdate(int32_t param1, int32_t param2)
     charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x2c);
     *(CodePointer **)(param1 + 0x14) = charPtr2;
     (*charPtr2)(param1,param2);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x10000) != 0) {
     *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -40,7 +42,7 @@ uint32_t SoldierRPG_FireUpdate(int32_t param1, int32_t param2)
     charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x30);
     *(CodePointer **)(param1 + 0x14) = charPtr2;
     (*charPtr2)(param1,param2);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x20000) != 0) {
     *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -48,7 +50,7 @@ uint32_t SoldierRPG_FireUpdate(int32_t param1, int32_t param2)
     charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x34);
     *(CodePointer **)(param1 + 0x14) = charPtr2;
     (*charPtr2)(param1,param2);
-    return 0;
+    return;
   }
   if (*(float *)(param2 + 0x1c8) != 0.0) {
     *(uint8_t *)(param2 + 0x4d1) = 1;
@@ -60,5 +62,6 @@ uint32_t SoldierRPG_FireUpdate(int32_t param1, int32_t param2)
     *(CodePointer **)(param1 + 0x14) = charPtr2;
     (*charPtr2)(param1,param2);
   }
-  return 0;
+  return;
+
 }

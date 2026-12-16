@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Init
  * Module    : menu
- * Signature : uint32_t ListBox_Init(void)
+ * Signature : void ListBox_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ListBox_Init(void)
+void ListBox_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -45,15 +45,15 @@ uint32_t ListBox_Init(void)
   TaskType_SetHandler(globalData_0053b694,type);
   type = Param_GetChangedEvent(ListBox_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b694) & 0xFFFFULL))),type);
-  type = MenuWindow_GetLoadEvent(ListBox_Layout);
+  type = MenuWindow_GetLoadEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053b694) & 0xFFFFULL))),type);
-  type = MenuWindow_GetSaveEvent(ListBox_Action);
+  type = MenuWindow_GetSaveEvent();
   TaskType_SetHandler2(globalData_0053b694,type);
   type = Level_GetActivateEvent(ListBox_Activate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b694) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(ListBox_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053b694) & 0xFFFFULL))),type);
-  globalData_0057bbdc = ParamTable_New(7);
+  globalData_0057bbdc = ParamTable_New((int)(7));
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057bbdc,localVar_d38,localVar_ce4,type);
   type = Param_String32(7,0);
@@ -68,5 +68,6 @@ uint32_t ListBox_Init(void)
   ParamTable_Add(globalData_0057bbdc,localVar_d38,localVar_a0,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057bbdc,localVar_d38,localVar_50,type);
-  return 0;
+  return;
+
 }

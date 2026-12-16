@@ -3,7 +3,7 @@
  *
  * Name      : Water_SetTint
  * Module    : fx
- * Signature : uint32_t Water_SetTint(uint32_t * count)
+ * Signature : void Water_SetTint(const float * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "fx.h"
 
-uint32_t Water_SetTint(uint32_t * count)
+void Water_SetTint(const float * c)
 {
+  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(c));
   globalData_00ba2030 = *count;
   globalData_00ba2034 = count[1];
   globalData_00ba2038 = count[2];
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : List_GetNth
  * Module    : list
- * Signature : uint32_t * List_GetNth(uint32_t * list, int32_t num)
+ * Signature : Node * List_GetNth(List * arg1, int n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "list.h"
 
-uint32_t * List_GetNth(uint32_t * list, int32_t num)
+Node * List_GetNth(List * arg1, int n)
 {
+  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t num = (int32_t)(n);
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -26,12 +28,13 @@ uint32_t * List_GetNth(uint32_t * list, int32_t num)
   uintPtr2 = *((uint32_t **)igi_ptr((uintptr_t)(*list)));
   while( true ) {
     if (uintPtr2 == (uint32_t *)0x0) {
-      return (uint32_t *)0x0;
+      return (Node *)((uint32_t *)0x0);
     }
     if (intValue3 == num) break;
     intValue3 = intValue3 + 1;
     uintPtr1 = uintPtr2;
     uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
   }
-  return uintPtr1;
+  return (Node *)(uintPtr1);
+
 }

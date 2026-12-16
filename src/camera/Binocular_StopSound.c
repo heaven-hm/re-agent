@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_StopSound
  * Module    : camera
- * Signature : uint32_t Binocular_StopSound(int32_t valueB)
+ * Signature : void Binocular_StopSound(Binocular * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_StopSound(int32_t valueB)
+void Binocular_StopSound(Binocular * b)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
   int32_t intValue1;
 
   if (*(int32_t **)(valueB + 0x1c4) != (int32_t *)0x0) {
@@ -24,8 +25,9 @@ uint32_t Binocular_StopSound(int32_t valueB)
     if (intValue1 != 0) {
       Sound_Stop(intValue1);
     }
-    TaskRef_Remove(*(uint32_t *)(valueB + 0x1c4));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(valueB + 0x1c4)));
     *(uint32_t *)(valueB + 0x1c4) = 0;
   }
-  return 0;
+  return;
+
 }

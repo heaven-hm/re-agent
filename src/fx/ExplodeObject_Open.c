@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_Open
  * Module    : fx
- * Signature : uint32_t ExplodeObject_Open(void)
+ * Signature : void ExplodeObject_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_Open(void)
+void ExplodeObject_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -72,7 +72,7 @@ uint32_t ExplodeObject_Open(void)
   _globalData_005c1174 = 0x42c80000;
   _globalData_005c1178 = 0;
   _globalData_005c117c = 1000;
-  globalData_005c1184 = ParamTable_New(0xd);
+  globalData_005c1184 = ParamTable_New((int)(0xd));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005c1184,localVar_238,localVar_148,type);
   type = Param_Real32x9(7,0);
@@ -99,5 +99,6 @@ uint32_t ExplodeObject_Open(void)
   ParamTable_Add(globalData_005c1184,localVar_238,localVar_a4,type);
   type = Param_String16(7,0);
   ParamTable_Add(globalData_005c1184,localVar_238,localVar_24,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SplineCache_Remove
  * Module    : anim
- * Signature : uint32_t SplineCache_Remove(int32_t object)
+ * Signature : void SplineCache_Remove(void * obj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplineCache_Remove(int32_t object)
+void SplineCache_Remove(void * obj)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
   int32_t * ptrVal1;
   int32_t intValue2;
 
@@ -26,10 +27,11 @@ uint32_t SplineCache_Remove(int32_t object)
     if (object == *ptrVal1) {
       (&globalData_00720558)[intValue2] = 0;
       *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00720560 + intValue2 * 4)))) = 0;
-      return 0;
+      return;
     }
     ptrVal1 = ptrVal1 + 1;
     intValue2 = intValue2 + 1;
   } while ((int32_t)ptrVal1 < 0x72055c);
-  return 0;
+  return;
+
 }

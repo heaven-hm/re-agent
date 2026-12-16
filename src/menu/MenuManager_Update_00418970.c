@@ -21,7 +21,7 @@ uint32_t MenuManager_Update_00418970(int32_t param1)
   int32_t drawEvent;
 
   if ((*(int32_t *)(param1 + 0x30) != 0) && (*(int32_t *)(param1 + 0x28) != 9)) {
-    Scene_Select(param1 + 0x266c,1);
+    Scene_Select((Scene *)(uintptr_t)(param1 + 0x266c), (int)(1));
     if (*(int32_t *)(param1 + 0x28) == 2) {
       intValue1 = *(int32_t *)(param1 + 0x27c8);
       drawEvent = Screen_GetDrawEvent();

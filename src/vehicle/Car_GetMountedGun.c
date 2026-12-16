@@ -3,7 +3,7 @@
  *
  * Name      : Car_GetMountedGun
  * Module    : vehicle
- * Signature : uint32_t Car_GetMountedGun(int32_t count)
+ * Signature : Task * Car_GetMountedGun(Car * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_GetMountedGun(int32_t count)
+Task * Car_GetMountedGun(Car * c)
 {
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   uint32_t uintValue1;
   uint32_t type;
 
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((count + 0xe8))));
   type = StationaryGun_GetType();
-  Task_FindChild(uintValue1,type);
-  return 0;
+  Task_FindChild((Task *)(uintptr_t)(uintValue1), (uint16_t)(type));
+  return (Task *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_Open
  * Module    : physics
- * Signature : uint32_t PhysicsObjType_Open(void)
+ * Signature : void PhysicsObjType_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObjType_Open(void)
+void PhysicsObjType_Open(void)
 {
   globalData_0054dc30 = TaskEvent_Alloc(0);
   globalData_0054dc31 = TaskEvent_Alloc(0);
   globalData_0054dc32 = TaskEvent_Alloc(0);
   Script_RegisterFunction(string_DefinePhysicsObjType_0054dc34,DefinePhysicsObjType,0,0xffffffff);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Train_DeleteHandler
  * Module    : vehicle
- * Signature : uint32_t Train_DeleteHandler(int32_t task)
+ * Signature : void Train_DeleteHandler(Train * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,21 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_DeleteHandler(int32_t task)
+void Train_DeleteHandler(Train * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t * ptrVal1;
   uint32_t world;
 
-  Vehicle_Free(task);
+  Vehicle_Free((Vehicle *)(uintptr_t)(task));
   if (*(int16_t *)(*(int32_t *)(task + 0x14) + 0x1c) == globalData_0057bcb8) {
     ptrVal1 = (int32_t *)(*(int32_t *)(task + 0x14) + 0x778);
     *ptrVal1 = *ptrVal1 + -1;
   }
-  VarString_Free(task + 0x890);
+  VarString_Free((VarString *)(uintptr_t)(task + 0x890));
   world = Game_GetWorld(task);
   DynCube_Remove(world);
-  QTaskList_Free(*(uint32_t *)(task + 0x884));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(*(uint32_t *)(task + 0x884)));
+  return;
+
 }

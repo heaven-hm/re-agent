@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_SetDrawInfo
  * Module    : world
- * Signature : uint32_t TerrainLightMap_SetDrawInfo(int32_t lightmap)
+ * Signature : void TerrainLightMap_SetDrawInfo(TerrainLightMap * lm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t TerrainLightMap_SetDrawInfo(int32_t lightmap)
+void TerrainLightMap_SetDrawInfo(TerrainLightMap * lm)
 {
+  int32_t lightmap = (int32_t)igi_guest_addr((const void *)(lm));
   int32_t entryOffset;
   int32_t intValue2;
 
@@ -34,5 +35,6 @@ uint32_t TerrainLightMap_SetDrawInfo(int32_t lightmap)
   *(double *)(&globalData_00ba80c0 + entryOffset) =
        *(double *)(lightmap + 0x28) -
        (double)(0x40000000 >> ((uint8_t)*(uint32_t *)(lightmap + 0xb8) & 0x1f));
-  return 0;
+  return;
+
 }

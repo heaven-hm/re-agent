@@ -3,7 +3,7 @@
  *
  * Name      : Rain_FillVB
  * Module    : fx
- * Signature : uint32_t Rain_FillVB(int32_t result)
+ * Signature : void Rain_FillVB(Rain * r)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Rain_FillVB(int32_t result)
+void Rain_FillVB(Rain * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -164,7 +165,7 @@ uint32_t Rain_FillVB(int32_t result)
       floatValue2 = globalData_00bcab00 * globalData_00bcabec;
       *(uint32_t *)(result + 0x5684) = 0;
       *(float *)(result + 0x5680) = floatValue2;
-      return 0;
+      return;
     }
     *(uint32_t *)(result + 0x565c) = 0;
     *(float *)(result + 0x5658) = floatValue2;
@@ -181,5 +182,6 @@ uint32_t Rain_FillVB(int32_t result)
     *(uint32_t *)(result + 0x5684) = 0;
     *(float *)(result + 0x5680) = floatValue2;
   }
-  return 0;
+  return;
+
 }

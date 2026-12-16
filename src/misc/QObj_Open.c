@@ -3,7 +3,7 @@
  *
  * Name      : QObj_Open
  * Module    : misc
- * Signature : uint32_t QObj_Open(void)
+ * Signature : void QObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "misc.h"
 
-uint32_t QObj_Open(void)
+void QObj_Open(void)
 {
   uint32_t rootType;
 
-  TaskEvent_Set(0,4);
-  TaskEvent_Set(0,5);
-  TaskEvent_Set(0,6);
-  TaskEvent_Set(0,7);
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(4));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(5));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(6));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(7));
   globalData_0054863a = TaskEvent_Alloc(0);
   rootType = Task_GetRootType(0,0);
   globalData_00548638 = TaskType_New(&globalData_0054863c,0x50,rootType);
-  return 0;
+  return;
+
 }

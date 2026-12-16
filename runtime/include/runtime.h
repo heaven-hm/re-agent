@@ -89,8 +89,14 @@ void src_stats_record_mismatch(uint32_t addr);
 void src_stats_record_failure(uint32_t addr);
 void src_stats_write_report(const char *path);
 
+/* Optional per-invocation native tracing (enabled with --trace-native).
+ * filter is NULL/empty for all functions, or comma-separated exact function
+ * names (case-insensitive) and/or hex guest addresses. */
+void src_native_set_trace(int enabled, const char *filter);
+
 int difftest_main(Ctx *c);
 void difftest_on_fatal(const char *msg);
+extern int g_difftest_fakes_active;
 
 /* Host pointer for a guest address. */
 static inline void *gptr(uint32_t a) { return a ? (void *)(g_mem + a) : NULL; }

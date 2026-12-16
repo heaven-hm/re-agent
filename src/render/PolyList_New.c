@@ -36,7 +36,7 @@ int32_t PolyList_New(uint32_t world, int32_t owner, uint32_t * position, uint32_
     *(uint32_t *)(intValue1 + 0xb4) = 0;
   }
   else {
-    uintValue2 = TaskRef_Add(owner);
+    uintValue2 = TaskRef_Add((Task *)(uintptr_t)(owner));
     *(uint32_t *)(intValue1 + 0xb4) = uintValue2;
   }
   uintPtr4 = (uint32_t *)(intValue1 + 0x20);
@@ -52,7 +52,7 @@ int32_t PolyList_New(uint32_t world, int32_t owner, uint32_t * position, uint32_
     uintPtr4 = uintPtr4 + 1;
   }
   if (inWorld != 0) {
-    DynCube_ListAdd(world,intValue1,0);
+    DynCube_ListAdd((Terrain *)(uintptr_t)(world), (DynCubeObj *)(uintptr_t)(intValue1), (int)(0));
   }
   return intValue1;
 }

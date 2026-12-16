@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_UnloadModel
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_UnloadModel(int32_t * arg)
+ * Signature : void Direct3DRender_UnloadModel(MeshLoadArg * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_UnloadModel(int32_t * arg)
+void Direct3DRender_UnloadModel(MeshLoadArg * arg1)
 {
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -32,7 +33,7 @@ uint32_t Direct3DRender_UnloadModel(int32_t * arg)
   }
   else if (intValue2 != 1) {
     if (intValue2 != 3) {
-      Error_Show(string_Mesh_format_not_supported_00543ce8);
+      Error_Show((const char *)(uintptr_t)(string_Mesh_format_not_supported_00543ce8));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -42,7 +43,8 @@ uint32_t Direct3DRender_UnloadModel(int32_t * arg)
       *uintPtr3 = 0;
       uintPtr3 = uintPtr3 + 1;
     }
-    return 0;
+    return;
   }
-  return 0;
+  return;
+
 }

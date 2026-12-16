@@ -3,7 +3,7 @@
  *
  * Name      : Script_DeleteSymbol
  * Module    : script
- * Signature : uint32_t Script_DeleteSymbol(uint32_t name)
+ * Signature : void Script_DeleteSymbol(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "script.h"
 
-uint32_t Script_DeleteSymbol(uint32_t name)
+void Script_DeleteSymbol(const char * arg1)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
   uint32_t uintValue1;
   int32_t symbol;
 
   uintValue1 = name;
-  symbol = Script_FindSymbol(name,&name);
+  symbol = Script_FindSymbol((const char *)(uintptr_t)(name), (ScriptSymbol **)(uintptr_t)(&name));
   if (symbol != 0) {
-    SymbolTable_Remove(globalData_00a43e88);
-    Script_ClearRefs(name);
-    Mem_Free(name);
-    return 0;
+    SymbolTable_Remove((SymbolTable *)(uintptr_t)((SymbolTable *)(globalData_00a43e88)), (const char *)(uintptr_t)((const char *)0));
+    Script_ClearRefs((ScriptSymbol *)(uintptr_t)(name));
+    Mem_Free((void *)(uintptr_t)(name));
+    return;
   }
-  Error_Show(string_Undefined_symbol_s_005476fc,uintValue1);
+  Error_Show((const char *)(uintptr_t)(string_Undefined_symbol_s_005476fc), uintValue1);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

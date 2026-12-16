@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetSetGlobalEvent
  * Module    : sound
- * Signature : uint32_t Sound_GetSetGlobalEvent(void)
+ * Signature : uint8_t Sound_GetSetGlobalEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Sound_GetSetGlobalEvent(void)
+uint8_t Sound_GetSetGlobalEvent(void)
 {
-  if (globalData_0054881b == -1) {
-    globalData_0054881b = TaskEvent_Alloc(0);
+  if (gSoundSetGlobalEvent == 0xFF) {
+    gSoundSetGlobalEvent = (uint8_t)TaskEvent_Alloc(0);
   }
-  return 0;
+  return gSoundSetGlobalEvent;
 }

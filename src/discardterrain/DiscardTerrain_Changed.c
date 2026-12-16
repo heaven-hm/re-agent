@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Changed
  * Module    : discardterrain
- * Signature : uint32_t DiscardTerrain_Changed(int32_t deltaTime, char * arg)
+ * Signature : void DiscardTerrain_Changed(DiscardTerrain * dt, const char * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "discardterrain.h"
 
-uint32_t DiscardTerrain_Changed(int32_t deltaTime, char * arg)
+void DiscardTerrain_Changed(DiscardTerrain * dt, const char * arg2)
 {
+  int32_t deltaTime = (int32_t)igi_guest_addr((const void *)(dt));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   double * doublePtr1;
   double doubleValue2;
   int32_t intValue3;
@@ -94,7 +96,7 @@ uint32_t DiscardTerrain_Changed(int32_t deltaTime, char * arg)
   *(float *)(deltaTime + 0x98) = floatValue8;
   *(float *)(deltaTime + 0x9c) = floatValue8;
   *(float *)(deltaTime + 0xa0) = floatValue8;
-  DynCube_MoveBox(intValue3,deltaTime,doublePtr1,doublePtr18,doublePtr16);
+  DynCube_MoveBox((Terrain *)(uintptr_t)(intValue3), (DynCubeObj *)(uintptr_t)(deltaTime), (const Vec3d *)(uintptr_t)(doublePtr1), (const Vec3d *)(uintptr_t)(doublePtr18), (const Vec3d *)(uintptr_t)(doublePtr16));
   if ((((arg == (char *)0x0) || (*arg == '\0')) &&
       (uintPtr17 = *(uint32_t **)(deltaTime + 8), *uintPtr17 != 0)) && (uintPtr17 != (uint32_t *)0x0)) {
     do {
@@ -117,5 +119,6 @@ uint32_t DiscardTerrain_Changed(int32_t deltaTime, char * arg)
       uintPtr17 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr17 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

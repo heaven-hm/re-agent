@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_GetSightEnum
  * Module    : weapon
- * Signature : uint8_t * WeaponType_GetSightEnum(void)
+ * Signature : void * WeaponType_GetSightEnum(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "weapon.h"
 
-uint8_t * WeaponType_GetSightEnum(void)
+void * WeaponType_GetSightEnum(void)
 {
-  return &globalData_0056e238;
+  return (void *)(&globalData_0056e238);
+
 }

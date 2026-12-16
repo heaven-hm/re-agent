@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_TryCell
  * Module    : ai
- * Signature : uint32_t AICombat_TryCell(int32_t param1, int32_t param2, uint32_t * param3, int32_t param4, int32_t param5)
+ * Signature : char AICombat_TryCell(HumanAI * ai, NodeGrid * grid, GraphNode * node, int x, int y)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_TryCell(int32_t param1, int32_t param2, uint32_t * param3, int32_t param4, int32_t param5)
+char AICombat_TryCell(HumanAI * ai, NodeGrid * grid, GraphNode * node, int x, int y)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(grid));
+  uint32_t * param3 = (uint32_t *)igi_ptr((uintptr_t)(node));
+  int32_t param4 = (int32_t)(x);
+  int32_t param5 = (int32_t)(y);
   double * doublePtr1;
   int32_t intValue2;
   float floatValue3;
@@ -40,12 +45,12 @@ uint32_t AICombat_TryCell(int32_t param1, int32_t param2, uint32_t * param3, int
   float localVar_14;
 
   if (0x18 < *(int32_t *)(param2 + 0x20 + (param5 + param4 * 0x14) * 4)) {
-    return 0;
+    return (char)(0);
   }
   intValue2 = *(int32_t *)(param2 + 0x14);
   intValue7 = *(int32_t *)(param2 + 0x18);
   Graph_GetNodeMatrix(&localVar_30,param3,1);
-  Graph_GetNodePos(&localVar_48,param3);
+  Graph_GetNodePos((Vec3d *)(uintptr_t)(&localVar_48), (GraphNode *)(uintptr_t)(param3));
   doublePtr1 = (double *)(param1 + 0x3eb0);
   *(uint32_t *)(param1 + 0x3ec0) = 0;
   *(uint32_t *)(param1 + 0x3ec4) = 0;
@@ -80,12 +85,13 @@ uint32_t AICombat_TryCell(int32_t param1, int32_t param2, uint32_t * param3, int
   *(double *)(param1 + 0x3eb8) = localVar_40 + *(double *)(param1 + 0x3eb8);
   *(double *)(param1 + 0x3ec0) = localVar_38 + *(double *)(param1 + 0x3ec0);
   if (intValue2 != 0) {
-    NodeGrid_Release(intValue2,*(uint32_t *)(param1 + 0x3ea4),*(uint32_t *)(param1 + 0x3ea8));
+    NodeGrid_Release((NodeGrid *)(uintptr_t)(intValue2), (int)(*(uint32_t *)(param1 + 0x3ea4)), (int)(*(uint32_t *)(param1 + 0x3ea8)));
     *(uint32_t *)(param1 + 0x3ea0) = 0;
   }
-  uintValue6 = NodeGrid_Acquire(*(uint32_t *)(param1 + 0x3b6c),*param3,param4,param5);
+  uintValue6 = NodeGrid_Acquire((Graph *)(uintptr_t)(*(uint32_t *)(param1 + 0x3b6c)), (int)(*param3), (int)(param4), (int)(param5));
   *(uint32_t *)(param1 + 0x3ea0) = uintValue6;
   *(int32_t *)(param1 + 0x3ea4) = param4;
   *(int32_t *)(param1 + 0x3ea8) = param5;
-  return 1;
+  return (char)(1);
+
 }

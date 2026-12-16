@@ -3,7 +3,7 @@
  *
  * Name      : Error_Show
  * Module    : error
- * Signature : uint32_t Error_Show(uint32_t param1, uint32_t param2)
+ * Signature : void Error_Show(const char * fmt, ...)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -13,32 +13,34 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+
 #include "error.h"
 
-uint32_t Error_Show(uint32_t param1, uint32_t param2)
+void Error_Show(const char * fmt, ...)
 {
-  char charValue1;
-  uint32_t uintValue2;
-  char * charPtr3;
+  fmt = (const char *)igi_ptr((uintptr_t)(fmt));
+  char *buffer;
+  uint32_t length;
+  va_list argList;
 
+  if (!fmt) {
+    fmt = "";
+  }
   if (globalData_00936268 != (CodePointer *)0x0) {
-    Game_DataSymbolLoad(&globalData_00a84640,string_Fatal_error_00546db8);
-    uintValue2 = 0xffffffff;
-    charPtr3 = &globalData_00a84640;
-    do {
-      if (uintValue2 == 0) break;
-      uintValue2 = uintValue2 - 1;
-      charValue1 = *charPtr3;
-      charPtr3 = charPtr3 + 1;
-    } while (charValue1 != '\0');
-    String_VFormat(~uintValue2 + 0xa8463f,param1,&param2);
-    (*globalData_00936268)(&globalData_00a84640);
+    buffer = (char *)&globalData_00a84640;
+    snprintf(buffer, 1024, "Fatal error:\n\n");
+    length = (uint32_t)strlen(buffer);
+    va_start(argList, fmt);
+    vsnprintf(buffer + length, 1024 - length, fmt, argList);
+    va_end(argList);
+    (*globalData_00936268)(buffer);
   }
   if (globalData_0093626c == (CodePointer *)0x0) {
-    return 0;
+    return;
   }
-                    // WARNING: Could not recover jumptable at 0x004af806. Too many branches
-                    // WARNING: Treating indirect jump as call
-  (*globalData_0093626c)();
-  return 0;
+  (*globalData_0093626c)(fmt);
+
 }

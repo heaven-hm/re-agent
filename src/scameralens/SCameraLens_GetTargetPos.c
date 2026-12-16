@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_GetTargetPos
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_GetTargetPos(uint32_t * out, int32_t task)
+ * Signature : void SCameraLens_GetTargetPos(Vec3d * arg1, Task * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_GetTargetPos(uint32_t * out, int32_t task)
+void SCameraLens_GetTargetPos(Vec3d * arg1, Task * t)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char charValue1;
   uint32_t type;
   int32_t intValue3;
   uint32_t * uintPtr4;
 
   type = Human_GetType();
-  charValue1 = TaskType_IsA(*(uint16_t *)(task + 0x1c),type);
+  charValue1 = TaskType_IsA((uint16_t)(*(uint16_t *)(task + 0x1c)), (uint16_t)(type));
   if (charValue1 != '\0') {
-    Human_GetEyePos(out,task);
-    return 0;
+    Human_GetEyePos((double *)(uintptr_t)(out), (Human *)(uintptr_t)(task));
+    return;
   }
   if (*(int16_t *)(task + 0x1c) == globalData_0057c180) {
     uintPtr4 = (uint32_t *)(task + 0xf0);
@@ -36,5 +38,6 @@ uint32_t SCameraLens_GetTargetPos(uint32_t * out, int32_t task)
       out = out + 1;
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RocketPod_Run
  * Module    : weapon
- * Signature : uint32_t RocketPod_Run(int32_t param)
+ * Signature : void RocketPod_Run(VehiclePart * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t RocketPod_Run(int32_t param)
+void RocketPod_Run(VehiclePart * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   float floatValue1;
   float floatValue2;
   int32_t intValue3;
@@ -165,5 +166,6 @@ uint32_t RocketPod_Run(int32_t param)
     }
   }
   *(int32_t *)(param + 0x13c) = *(int32_t *)(param + 0x13c) + -1;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Open
  * Module    : camera
- * Signature : uint32_t Binocular_Open(void)
+ * Signature : void Binocular_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_Open(void)
+void Binocular_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -33,9 +33,9 @@ uint32_t Binocular_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),2,Binocular_Delete);
   type = Weapon_GetMoveEvent(ProxMine_Move);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),type);
-  type = Human_GetEvent0(Binocular_Use);
+  type = Human_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),type);
-  type = Human_GetEvent1(Task_Nothing);
+  type = Human_GetEvent1();
   TaskType_SetHandler(_globalData_005be33c & 0xffff,type);
   type = StatusScreen_GetEvent(Binocular_StatusDisplay);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),type);
@@ -49,6 +49,7 @@ uint32_t Binocular_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),type);
   type = WeaponConfig_GetEvent(Binocular_Config);
   TaskType_SetHandler(_globalData_005be33c & 0xffff,type);
-  Script_RegisterConstant(string_TASKTYPE_BINOCULAR_0053ff58,_globalData_005be33c & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_BINOCULAR_0053ff58), (int)(_globalData_005be33c & 0xffff));
+  return;
+
 }

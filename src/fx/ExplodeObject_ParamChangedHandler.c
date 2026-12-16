@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_ParamChangedHandler
  * Module    : fx
- * Signature : uint32_t ExplodeObject_ParamChangedHandler(int32_t object)
+ * Signature : void ExplodeObject_ParamChangedHandler(ExplodeObject * o)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_ParamChangedHandler(int32_t object)
+void ExplodeObject_ParamChangedHandler(ExplodeObject * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   char charValue2;
   int32_t find;
@@ -34,8 +35,8 @@ uint32_t ExplodeObject_ParamChangedHandler(int32_t object)
   uint8_t stackBytes_80 [128];
 
   charPtr9 = (char *)(object + 0x170);
-  find = VirModel_Find(charPtr9);
-  find2 = VirModel_Find(object + 0x180);
+  find = VirModel_Find((const char *)(uintptr_t)(charPtr9));
+  find2 = VirModel_Find((const char *)(uintptr_t)(object + 0x180));
   if (((find == 0) && (*charPtr9 != '\0')) && (*(char *)(object + 0x171) != '*')) {
     Game_DataSymbolLoad(stackBytes_80,string_Model_s_not_available_0053bcac,charPtr9);
     uintValue6 = 0xffffffff;
@@ -91,7 +92,7 @@ uint32_t ExplodeObject_ParamChangedHandler(int32_t object)
     }
     Game_DataSymbolLoad(object + 0x180,string_s_0053bca0,acStack_100);
   }
-  RigidDynCubeObj_SetModel(object,find);
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(object), (void **)(uintptr_t)(find));
   if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
     floatValue1 = *(float *)(object + 0xa0);
   }
@@ -129,7 +130,8 @@ uint32_t ExplodeObject_ParamChangedHandler(int32_t object)
   *(uint32_t *)(object + 500) = 0xffffffff;
   *(uint32_t *)(object + 0x1ec) = *(uint32_t *)(object + 0x1f0);
   *(uint32_t *)(object + 0x200) = position;
-  VarString_Bind(object + 0x194,object);
-  Switch_UpdateLocal(object);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(object + 0x194), (Task *)(uintptr_t)(object));
+  Switch_UpdateLocal((Switch *)(uintptr_t)(object));
+  return;
+
 }

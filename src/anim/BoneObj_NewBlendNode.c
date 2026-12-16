@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_NewBlendNode
  * Module    : anim
- * Signature : uint32_t BoneObj_NewBlendNode(uint32_t time0, uint32_t point0, uint32_t time1, uint32_t point1, uint32_t unk04, uint32_t blend, uint32_t weight, uint32_t free, uint32_t select, uint32_t data)
+ * Signature : BlendNode * BoneObj_NewBlendNode(int t0, void * p0, int t1, void * p1, int arg5, void * arg6, void * arg7, void * arg8, void * arg9, void * arg10)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,23 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_NewBlendNode(uint32_t time0, uint32_t point0, uint32_t time1, uint32_t point1, uint32_t unk04, uint32_t blend, uint32_t weight, uint32_t free, uint32_t select, uint32_t data)
+BlendNode * BoneObj_NewBlendNode(int t0, void * p0, int t1, void * p1, int arg5, void * arg6, void * arg7, void * arg8, void * arg9, void * arg10)
 {
+  uint32_t time0 = (uint32_t)(t0);
+  uint32_t point0 = (uint32_t)igi_guest_addr((const void *)(p0));
+  uint32_t time1 = (uint32_t)(t1);
+  uint32_t point1 = (uint32_t)igi_guest_addr((const void *)(p1));
+  uint32_t unk04 = (uint32_t)(arg5);
+  uint32_t blend = (uint32_t)igi_guest_addr((const void *)(arg6));
+  uint32_t weight = (uint32_t)igi_guest_addr((const void *)(arg7));
+  uint32_t free = (uint32_t)igi_guest_addr((const void *)(arg8));
+  uint32_t select = (uint32_t)igi_guest_addr((const void *)(arg9));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg10));
   uint32_t allocBlendNode;
 
   allocBlendNode = BoneObj_AllocBlendNode();
   BoneObj_SetBlendNode
-            (allocBlendNode,0,time0,point0,time1,point1,unk04,blend,weight,free,select,
-             data);
-  return allocBlendNode;
+            ((BlendNode *)(uintptr_t)(allocBlendNode), (BlendNode *)(uintptr_t)(0), (int)(time0), (void *)(uintptr_t)(point0), (int)(time1), (void *)(uintptr_t)(point1), (int)(unk04), (void *)(uintptr_t)(blend), (void *)(uintptr_t)(weight), (void *)(uintptr_t)(free), (void *)(uintptr_t)(select), (void *)(uintptr_t)(data));
+  return (BlendNode *)igi_guest_ptr((uint32_t)(allocBlendNode));
+
 }

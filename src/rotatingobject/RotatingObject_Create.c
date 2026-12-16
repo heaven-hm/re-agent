@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_Create
  * Module    : rotatingobject
- * Signature : uint32_t RotatingObject_Create(int32_t task)
+ * Signature : void RotatingObject_Create(RotatingObject * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "rotatingobject.h"
 
-uint32_t RotatingObject_Create(int32_t task)
+void RotatingObject_Create(RotatingObject * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   uint32_t world;
   int32_t intValue3;
@@ -80,7 +81,8 @@ uint32_t RotatingObject_Create(int32_t task)
   *(uint32_t *)(task + 0x130) = 0x3f800000;
   *(uint32_t *)(task + 0x134) = 0x3f800000;
   *(uint8_t *)(task + 0x138) = 1;
-  VarString_Init(task + 0x1ac);
+  VarString_Init((VarString *)(uintptr_t)(task + 0x1ac));
   *(uint8_t *)(task + 0x1a8) = 0;
-  return 0;
+  return;
+
 }

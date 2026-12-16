@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_CheckContacts
  * Module    : physics
- * Signature : uint32_t PhysicsObj_CheckContacts(int32_t object, uint32_t world, uint32_t event, uint32_t message)
+ * Signature : int PhysicsObj_CheckContacts(PhysObj * o, void * arg2, int arg3, void * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_CheckContacts(int32_t object, uint32_t world, uint32_t event, uint32_t message)
+int PhysicsObj_CheckContacts(PhysObj * o, void * arg2, int arg3, void * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t world = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t event = (uint32_t)(arg3);
+  uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -104,12 +108,13 @@ uint32_t PhysicsObj_CheckContacts(int32_t object, uint32_t world, uint32_t event
         if ((ptrVal23[2] != 0) && (*ptrVal23 != 0)) {
           *(uint8_t *)(object + 0x1d6 + localVar_cc0[intValue20] * 0x38) = 1;
           *(int32_t *)(object + 0x1b8) = *(int32_t *)(object + 0x1b8) + 1;
-          return 0;
+          return (int)(0);
         }
         intValue20 = intValue20 + 1;
         ptrVal23 = ptrVal23 + 0x1c;
       } while (intValue20 < localVar_cd4);
     }
   }
-  return 1;
+  return (int)(1);
+
 }

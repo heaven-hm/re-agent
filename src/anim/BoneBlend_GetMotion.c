@@ -3,7 +3,7 @@
  *
  * Name      : BoneBlend_GetMotion
  * Module    : anim
- * Signature : uint32_t BoneBlend_GetMotion(uint32_t * position, uint32_t * rotation, int32_t block)
+ * Signature : int BoneBlend_GetMotion(float * pos, float * rot, BoneBlend * bl)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneBlend_GetMotion(uint32_t * position, uint32_t * rotation, int32_t block)
+int BoneBlend_GetMotion(float * pos, float * rot, BoneBlend * bl)
 {
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * rotation = (uint32_t *)igi_ptr((uintptr_t)(rot));
+  int32_t block = (int32_t)igi_guest_addr((const void *)(bl));
   uint32_t blendBranch;
   int32_t branchPosition;
   int32_t branchPosition2;
@@ -34,12 +37,12 @@ uint32_t BoneBlend_GetMotion(uint32_t * position, uint32_t * rotation, int32_t b
   uint32_t localVar_8;
   uint32_t localVar_4;
 
-  blendBranch = BoneObj_GetBlendBranch(block,0);
-  branchPosition = BoneObj_GetBranchPosition(&localVar_30,&localVar_24,blendBranch);
-  blendBranch = BoneObj_GetBlendBranch(block,1);
-  branchPosition2 = BoneObj_GetBranchPosition(&localVar_18,&localVar_c,blendBranch);
+  blendBranch = BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(block), (int)(0));
+  branchPosition = BoneObj_GetBranchPosition((float *)(uintptr_t)(&localVar_30), (float *)(uintptr_t)(&localVar_24), (BlendBranch *)(uintptr_t)(blendBranch));
+  blendBranch = BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(block), (int)(1));
+  branchPosition2 = BoneObj_GetBranchPosition((float *)(uintptr_t)(&localVar_18), (float *)(uintptr_t)(&localVar_c), (BlendBranch *)(uintptr_t)(blendBranch));
   if ((branchPosition == 0) && (branchPosition2 == 0)) {
-    return 0;
+    return (int)(0);
   }
   if (branchPosition == 0) {
     if (branchPosition2 != 0) {
@@ -65,18 +68,19 @@ uint32_t BoneBlend_GetMotion(uint32_t * position, uint32_t * rotation, int32_t b
       *rotation = localVar_24;
       rotation[1] = localVar_20;
       rotation[2] = localVar_1c;
-      return 1;
+      return (int)(1);
     }
   }
   else {
     floatValue4 = (long double)(**(CodePointer **)(block + 0xc))(*(uint32_t *)(block + 0x18));
     if (position != (uint32_t *)0x0) {
-      BoneObj_LerpVec(position,&localVar_30,&localVar_18,(float)floatValue4);
+      BoneObj_LerpVec((float *)(uintptr_t)(position), (const float *)(uintptr_t)(&localVar_30), (const float *)(uintptr_t)(&localVar_18), (float)((float)floatValue4));
     }
     if (rotation != (uint32_t *)0x0) {
-      BoneObj_LerpVec(rotation,&localVar_24,&localVar_c,(float)floatValue4);
-      return 1;
+      BoneObj_LerpVec((float *)(uintptr_t)(rotation), (const float *)(uintptr_t)(&localVar_24), (const float *)(uintptr_t)(&localVar_c), (float)((float)floatValue4));
+      return (int)(1);
     }
   }
-  return 1;
+  return (int)(1);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIView_GetPitch
  * Module    : ai
- * Signature : long double AIView_GetPitch(int32_t vector)
+ * Signature : long double AIView_GetPitch(AIView * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-long double AIView_GetPitch(int32_t vector)
+long double AIView_GetPitch(AIView * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -48,11 +49,12 @@ long double AIView_GetPitch(int32_t vector)
   localVar_18 = 0.0;
   zero = Vec3d_IsZero(&localVar_18);
   if (zero == '\0') {
-    Vec3d_Normalize(&localVar_18);
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_18));
   }
   floatValue8 = (long double)Math_ACos((uint32_t)localVar_10,igi_subpiece32((const void *)&(localVar_10), 4));
   if (localVar_8 < 0.0) {
     floatValue8 = -floatValue8;
   }
-  return floatValue8;
+  return (long double)(floatValue8);
+
 }

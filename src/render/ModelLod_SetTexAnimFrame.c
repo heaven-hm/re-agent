@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_SetTexAnimFrame
  * Module    : render
- * Signature : uint32_t ModelLod_SetTexAnimFrame(int32_t length, int32_t index, uint32_t frame)
+ * Signature : void ModelLod_SetTexAnimFrame(ModelLod * l, int i, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "render.h"
 
-uint32_t ModelLod_SetTexAnimFrame(int32_t length, int32_t index, uint32_t frame)
+void ModelLod_SetTexAnimFrame(ModelLod * l, int i, int arg3)
 {
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  int32_t index = (int32_t)(i);
+  uint32_t frame = (uint32_t)(arg3);
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0x14)))) + 4 + index * 0x14)))) = frame;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : World_LoadTextures
  * Module    : world
- * Signature : uint32_t World_LoadTextures(int32_t weight, char * name)
+ * Signature : void World_LoadTextures(Terrain * w, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t World_LoadTextures(int32_t weight, char * name)
+void World_LoadTextures(Terrain * w, const char * arg2)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  char * name = (char *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t intValue2;
   uint32_t alloc;
@@ -114,13 +116,13 @@ uint32_t World_LoadTextures(int32_t weight, char * name)
   }
   tMUs2 = Texture_GetTMUs();
   if (1 < tMUs2) {
-    Texture_SetActiveTMU(0);
+    Texture_SetActiveTMU((int)(0));
   }
-  alloc = TexSet_Load(localVar_480);
+  alloc = TexSet_Load((const char *)(uintptr_t)(localVar_480));
   *(uint32_t *)(weight + 0xdbc) = alloc;
   tMUs2 = Texture_GetTMUs();
   if (1 < tMUs2) {
-    Texture_SetActiveTMU(0xffffffff);
+    Texture_SetActiveTMU((int)(0xffffffff));
   }
   tMUs2 = 0;
   ptrVal4 = localVar_400;
@@ -131,7 +133,7 @@ uint32_t World_LoadTextures(int32_t weight, char * name)
   } while (tMUs2 < 0x100);
   alloc = Mem_Alloc(0xc,4);
   *(uint32_t *)(weight + 0xdf4) = alloc;
-  Palette_Create(alloc,localVar_400,1);
+  Palette_Create((Palette *)(uintptr_t)(alloc), (void *)(uintptr_t)(localVar_400), (int)(1));
   tMUs2 = AppContext_GetTerrainLightmapsUsed();
   if (tMUs2 != 0) {
     uintValue6 = 0xffffffff;
@@ -212,7 +214,7 @@ uint32_t World_LoadTextures(int32_t weight, char * name)
       charPtr10 = charPtr10 + 1;
       charPtr12 = charPtr12 + 1;
     }
-    tMUs2 = Resource_Exists(localVar_480);
+    tMUs2 = Resource_Exists((const char *)(uintptr_t)(localVar_480));
     if (tMUs2 != 0) {
       ptrVal4 = (int32_t *)Resource_Load(localVar_480,&localVar_484);
       *(int32_t **)(weight + 0xdf8) = ptrVal4;
@@ -224,13 +226,13 @@ uint32_t World_LoadTextures(int32_t weight, char * name)
           if (intValue2 != 0) {
             tMUs = Texture_GetTMUs();
             if (1 < tMUs) {
-              Texture_SetActiveTMU(1);
+              Texture_SetActiveTMU((int)(1));
             }
             Texture_Create(ptrVal9 + 2,*(uint32_t *)(weight + 0xdf4),intValue2,intValue2,intValue2,1,0,
                            0x20000000,ptrVal4);
             tMUs = Texture_GetTMUs();
             if (1 < tMUs) {
-              Texture_SetActiveTMU(0xffffffff);
+              Texture_SetActiveTMU((int)(0xffffffff));
             }
             *ptrVal9 = intValue2;
             ptrVal9[1] = (int32_t)ptrVal4;
@@ -240,8 +242,9 @@ uint32_t World_LoadTextures(int32_t weight, char * name)
           tMUs2 = tMUs2 + 4 + intValue2 * intValue2;
         } while (tMUs2 < localVar_484);
       }
-      Resource_Unload(localVar_480);
+      Resource_Unload((const char *)(uintptr_t)(localVar_480));
     }
   }
-  return 0;
+  return;
+
 }

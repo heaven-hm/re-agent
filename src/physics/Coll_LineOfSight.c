@@ -40,7 +40,7 @@ bool Coll_LineOfSight(uint32_t task, uint32_t from, uint32_t targetOffset, uint3
   intValue2 = 0;
   do {
     if ((((intValue2 == 1) || (intValue2 == 0)) || (intValue2 == 4)) || (intValue2 == 5)) {
-      childCount = DynCubeTree_GetChildCount(intValue2);
+      childCount = DynCubeTree_GetChildCount((int)(intValue2));
       if ((trees & childCount) != 0) {
         DynCube_SendEventLines(task,8,&localVar_8c,from,targetOffset,1,flags,intValue2);
       }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_Init
  * Module    : menu
- * Signature : uint32_t MenuScreen_Init(void)
+ * Signature : void MenuScreen_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t MenuScreen_Init(void)
+void MenuScreen_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -50,11 +50,11 @@ uint32_t MenuScreen_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053b800) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(MenuScreen_Deactivate);
   TaskType_SetHandler2(globalData_0053b800,type);
-  type = MenuWindow_GetLoadEvent(MenuScreen_Open);
+  type = MenuWindow_GetLoadEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b800) & 0xFFFFULL))),type);
-  type = MenuWindow_GetSaveEvent(MenuScreen_Apply);
+  type = MenuWindow_GetSaveEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053b800) & 0xFFFFULL))),type);
-  globalData_0057bc04 = ParamTable_New(8);
+  globalData_0057bc04 = ParamTable_New((int)(8));
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057bc04,localVar_1a4,localVar_150,type);
   type = Param_Int32(7,0);
@@ -71,5 +71,6 @@ uint32_t MenuScreen_Init(void)
   ParamTable_Add(globalData_0057bc04,localVar_1a4,localVar_a8,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057bc04,localVar_1a4,localVar_58,type);
-  return 0;
+  return;
+
 }

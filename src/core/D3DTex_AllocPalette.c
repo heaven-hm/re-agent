@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_AllocPalette
  * Module    : core
- * Signature : uint32_t D3DTex_AllocPalette(int32_t * data)
+ * Signature : void D3DTex_AllocPalette(PaletteDesc * d)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_AllocPalette(int32_t * data)
+void D3DTex_AllocPalette(PaletteDesc * d)
 {
+  int32_t * data = (int32_t *)igi_ptr((uintptr_t)(d));
   uint32_t * alloc;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -32,5 +33,6 @@ uint32_t D3DTex_AllocPalette(int32_t * data)
       alloc = alloc + 1;
     }
   }
-  return 0;
+  return;
+
 }

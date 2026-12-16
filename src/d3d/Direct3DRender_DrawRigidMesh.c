@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawRigidMesh
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
+ * Signature : void Direct3DRender_DrawRigidMesh(ModelObj ** arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
+void Direct3DRender_DrawRigidMesh(ModelObj ** arg1)
 {
+  int32_t * prim = (int32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t intValue1;
   uint32_t uintValue2;
   float floatValue3;
@@ -69,30 +70,30 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
   intValue1 = *prim;
   texAnimStateSize = *(int32_t *)(intValue1 + 0x6c);
   if (texAnimStateSize == 0) {
-    return 0;
+    return;
   }
   if (*(int16_t *)(texAnimStateSize + 0x3c) == 0) {
-    Error_Show(string_model_s_not_converted_00543d34,texAnimStateSize + 0x14);
+    Error_Show((const char *)(uintptr_t)(string_model_s_not_converted_00543d34), texAnimStateSize + 0x14);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  entryOffset = Mesh3D_ExcludeRigid(intValue1,stackBytes_208);
+  entryOffset = Mesh3D_ExcludeRigid((RigidMeshObj *)(uintptr_t)(intValue1), (void *)(uintptr_t)(stackBytes_208));
   if (entryOffset != 0) {
-    return 0;
+    return;
   }
-  lOD = ModelObj_GetLOD(intValue1);
+  lOD = ModelObj_GetLOD((RigidMeshObj *)(uintptr_t)(intValue1));
   if (*(int32_t *)(intValue1 + 0xec) == 0) {
     lOD = 0;
   }
   else if (lOD == -1) {
-    return 0;
+    return;
   }
   texAnimStateSize = *(int32_t *)(texAnimStateSize + lOD * 4);
   if (*(int32_t *)(*(int32_t *)(*(int32_t *)(texAnimStateSize + 0xc) + 0xc) + 0x24) == 0) {
-    return 0;
+    return;
   }
-  ModelLod_ApplyTexAnims(texAnimStateSize);
+  ModelLod_ApplyTexAnims((ModelLod *)(uintptr_t)(texAnimStateSize));
   if (*(int32_t *)(intValue1 + 0xec) == 0) {
     uintPtr11 = &globalData_00bcaae0;
     uintPtr12 = stackBytes_a8;
@@ -116,7 +117,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
     aspect = (long double)Display_GetAspect();
     stackUint_130 = 0;
     stackFloat_144 = (float)(aspect * (long double)stackFloat_148);
-    TransContext_Select(stackBytes_190);
+    TransContext_Select((TransContext *)(uintptr_t)(stackBytes_190));
   }
   stackFloat_204 = globalData_00bcabec * (float)((long double)*(double *)(intValue1 + 0x20) - (long double)_globalData_00bcab08);
   stackFloat_200 = globalData_00bcabec * (float)((long double)*(double *)(intValue1 + 0x28) - (long double)_globalData_00bcab10);
@@ -141,7 +142,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
   stackFloat_1e0 = stackFloat_1e0 * floatValue3;
   stackFloat_1dc = stackFloat_1dc * floatValue4;
   stackFloat_1d8 = stackFloat_1d8 * floatValue5;
-  Direct3D_MakeMatrix(stackBytes_e8,afStack_1f8,&stackFloat_204);
+  Direct3D_MakeMatrix((D3DMATRIX *)(uintptr_t)(stackBytes_e8), (const float *)(uintptr_t)(afStack_1f8), (const float *)(uintptr_t)(&stackFloat_204));
   uintPtr17 = stackBytes_e8;
   event4 = 1;
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x2c))(globalData_005ca114,1,uintPtr17);
@@ -193,7 +194,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
     if (stackFloatPtr_218 != (float *)0x0) {
       while( true ) {
         if (*(int16_t *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_218 + 0x16)) == 0) {
-          Direct3DRender_SetObjectFog(intValue1,stackInt_21c);
+          Direct3DRender_SetObjectFog((ModelObj *)(uintptr_t)(intValue1), (MeshHeader *)(uintptr_t)(stackInt_21c));
           if (*(uint16_t *)(stackFloatPtr_218 + 4) == 0xffff) {
             texAnimStateSize = 1;
             (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,1,3);
@@ -220,7 +221,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
         else {
           stackFloat_1a0 = *stackFloatPtr_218 * stackFloat_1b8 +
                        stackFloatPtr_218[1] * stackFloat_1b4 + stackFloatPtr_218[2] * stackFloat_1b0;
-          texAnimStateSize = ModelLod_GetTexAnimStateSize(unaffEBX);
+          texAnimStateSize = ModelLod_GetTexAnimStateSize((ModelLod *)(uintptr_t)(unaffEBX));
           uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)(SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Rigid,texAnimStateSize + 0x68,
                                   stackFloat_1a0 + stackFloat_1d4));
           if (texAnimStateSize == 0) {
@@ -231,7 +232,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
           }
           uintPtr7[0x18] = uintPtr8;
           uintPtr11 = uintPtr12;
-          ModelLod_SaveTexAnimState(unaffEBX,uintPtr8);
+          ModelLod_SaveTexAnimState((ModelLod *)(uintptr_t)(unaffEBX), (int *)(uintptr_t)(uintPtr8));
           uintPtr12 = (uint32_t *)(intValue1 + 0x20);
           uintPtr8 = uintPtr7;
           for (texAnimStateSize = 6; texAnimStateSize != 0; texAnimStateSize = texAnimStateSize + -1) {
@@ -302,7 +303,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
         while( true ) {
           if (*(int16_t *)(floatPtr10 + 4) != -1) {
             if (*(int16_t *)(floatPtr10 + 6) == 0) {
-              Direct3DRender_SetObjectFog(intValue1,stackInt_21c);
+              Direct3DRender_SetObjectFog((ModelObj *)(uintptr_t)(intValue1), (MeshHeader *)(uintptr_t)(stackInt_21c));
               entryOffset = texAnimStateSize + (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)floatPtr10 + 0x12)) * 0x2c;
               (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))
                         (globalData_005ca114,0,
@@ -387,7 +388,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
     if (floatPtr10 != (float *)0x0) {
       while( true ) {
         if (*(int16_t *)(floatPtr10 + 6) == 0) {
-          Direct3DRender_SetObjectFog(intValue1,stackInt_21c);
+          Direct3DRender_SetObjectFog((ModelObj *)(uintptr_t)(intValue1), (MeshHeader *)(uintptr_t)(stackInt_21c));
           if (*(uint16_t *)(floatPtr10 + 4) == 0xffff) {
             (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,1,3);
             (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))(globalData_005ca114,0,0);
@@ -448,8 +449,9 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
   }
 label_0049eb17:
   if (*(int32_t *)(intValue1 + 0xec) == 0) {
-    TransContext_Select(stackBytes_b4);
+    TransContext_Select((TransContext *)(uintptr_t)(stackBytes_b4));
   }
-  ModelLod_RestoreTexAnims(unaffEBX);
-  return 0;
+  ModelLod_RestoreTexAnims((ModelLod *)(uintptr_t)(unaffEBX));
+  return;
+
 }

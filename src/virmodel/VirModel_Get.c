@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_Get
  * Module    : virmodel
- * Signature : uint32_t * VirModel_Get(uint8_t * name)
+ * Signature : VirModel * VirModel_Get(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "virmodel.h"
 
-uint32_t * VirModel_Get(uint8_t * name)
+VirModel * VirModel_Get(const char * arg1)
 {
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg1));
   uint32_t ___d_00548210;
   uint8_t byteValue1;
   uint8_t * entryOffset;
@@ -54,16 +55,16 @@ label_004cec91:
 label_004cec96:
       if (intValue3 == 0) {
         if ((&globalData_00a443dc)[entryOffset2 * 0x24] == 0) {
-          return (uint32_t *)0x0;
+          return (VirModel *)((uint32_t *)0x0);
         }
-        return &globalData_00a443a0 + entryOffset2 * 0x12;
+        return (VirModel *)(&globalData_00a443a0 + entryOffset2 * 0x12);
       }
       entryOffset2 = entryOffset2 + 1;
       bytePtr6 = bytePtr6 + 0x48;
     } while (entryOffset2 < globalData_00a4edec);
   }
   if (599 < globalData_00a4edec) {
-    Error_Show(string_MTP_nLODVirModel_00548210,600);
+    Error_Show((const char *)(uintptr_t)(string_MTP_nLODVirModel_00548210), 600);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -91,10 +92,11 @@ label_004cec96:
     bytePtr6 = bytePtr6 + 1;
     entryOffset = entryOffset + 1;
   }
-  VirModel_InitLods(&globalData_00a443a0 + globalData_00a4edec * 0x12);
+  VirModel_InitLods((VirModel *)(uintptr_t)(&globalData_00a443a0 + globalData_00a4edec * 0x12));
   if ((&globalData_00a443dc)[globalData_00a4edec * 0x24] == 0) {
-    return (uint32_t *)0x0;
+    return (VirModel *)((uint32_t *)0x0);
   }
   globalData_00a4edec = globalData_00a4edec + 1;
-  return &globalData_00a443a0 + entryOffset2;
+  return (VirModel *)(&globalData_00a443a0 + entryOffset2);
+
 }

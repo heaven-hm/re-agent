@@ -30,7 +30,7 @@ uint32_t AIFunction_GetAnimationToPlay(int32_t * param1)
 
   intValue4 = *(int32_t *)(globalData_005bda58 + 0x3b64);
   if (intValue4 < 1) {
-    Warning_Show(string_No_animation_entries_defined_0053dab0);
+    Warning_Show((const char *)(uintptr_t)(string_No_animation_entries_defined_0053dab0));
     localVar_20[0] = -1;
     localVar_18 = -1.0;
     localVar_10 = &globalData_00567c74;
@@ -53,7 +53,7 @@ uint32_t AIFunction_GetAnimationToPlay(int32_t * param1)
     } while (intValue5 != 0);
     if (0.01 <= doubleValue1) {
       random = Game_GetRandom();
-      floatValue7 = (long double)Random_Float(random);
+      floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(random));
       floatValue7 = floatValue7 * (long double)doubleValue1;
       intValue4 = 0;
       if (0 < *(int32_t *)(globalData_005bda58 + 0x3b64)) {
@@ -88,7 +88,7 @@ uint32_t AIFunction_GetAnimationToPlay(int32_t * param1)
       return 0;
     }
   }
-  random = Game_GetRandom(intValue4);
+  random = Game_GetRandom();
   intValue4 = Random_Int(random);
   localVar_10 = &globalData_00567c74;
   localVar_20[0] = *(int32_t *)(intValue4 * 0x10 + 0x3b08 + globalData_005bda58);

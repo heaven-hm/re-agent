@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Create
  * Module    : origo
- * Signature : uint32_t Origo_Create(int32_t object)
+ * Signature : void Origo_Create(Origo * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "origo.h"
 
-uint32_t Origo_Create(int32_t object)
+void Origo_Create(Origo * o)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint32_t find;
 
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))) = globalData_00a44344;
@@ -27,8 +28,9 @@ uint32_t Origo_Create(int32_t object)
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x104)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x10c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x128)))) = 0;
-  find = VirModel_Find(string_johan_0053c918);
+  find = VirModel_Find((const char *)(uintptr_t)(string_johan_0053c918));
   RigidDynCubeObj_Init(*((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))),object,find);
   DynCube_Add(*((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))),object,((uint32_t *)igi_ptr((uintptr_t)((object + 0xf8)))),0x45800000,1);
-  return 0;
+  return;
+
 }

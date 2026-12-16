@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_Run
  * Module    : misc
- * Signature : uint32_t FlatLayer_Run(int32_t length)
+ * Signature : void FlatLayer_Run(FlatLayer * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t FlatLayer_Run(int32_t length)
+void FlatLayer_Run(FlatLayer * l)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
   float floatValue1;
   float floatValue2;
 
@@ -42,5 +43,6 @@ uint32_t FlatLayer_Run(int32_t length)
     floatValue1 = *(float *)(length + 600) + 1.0;
     *(float *)(length + 600) = floatValue1;
   }
-  return 0;
+  return;
+
 }

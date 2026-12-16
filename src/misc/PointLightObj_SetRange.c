@@ -3,7 +3,7 @@
  *
  * Name      : PointLightObj_SetRange
  * Module    : misc
- * Signature : uint32_t PointLightObj_SetRange(uint32_t world, int32_t length, uint32_t position, uint32_t range)
+ * Signature : void PointLightObj_SetRange(void * arg1, PointLightObj * l, const Vec3d * pos, float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,14 @@
  */
 #include "misc.h"
 
-uint32_t PointLightObj_SetRange(uint32_t world, int32_t length, uint32_t position, uint32_t range)
+void PointLightObj_SetRange(void * arg1, PointLightObj * l, const Vec3d * pos, float arg4)
 {
+  uint32_t world = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
+  uint32_t range = (uint32_t)(arg4);
   *(uint32_t *)(length + 0x74) = range;
   DynCube_Move(world,length,position,range);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_Line
  * Module    : script
- * Signature : int32_t Lexer_Line(int32_t * lex)
+ * Signature : int Lexer_Line(Lexer * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "script.h"
 
-int32_t Lexer_Line(int32_t * lex)
+int Lexer_Line(Lexer * arg1)
 {
-  return *((int32_t *)igi_ptr((uintptr_t)((*lex + 0xc)))) + 1;
+  int32_t * lex = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  return (int)(*((int32_t *)igi_ptr((uintptr_t)((*lex + 0xc)))) + 1);
+
 }

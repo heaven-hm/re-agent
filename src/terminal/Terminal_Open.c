@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_Open
  * Module    : terminal
- * Signature : uint32_t Terminal_Open(void)
+ * Signature : void Terminal_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "terminal.h"
 
-uint32_t Terminal_Open(void)
+void Terminal_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -52,13 +52,14 @@ uint32_t Terminal_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0053c680) & 0xFFFFULL))),type);
   type = Game_GetEvent6(Terminal_DrawIcon);
   TaskType_SetHandler(globalData_0053c680,type);
-  type = ComputerObject_GetEvent0(Terminal_MapHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053c680) & 0xFFFFULL))),type);
-  type = ExplodeObject_GetParams(2);
-  globalData_0057c1a0 = ParamTable_Extend(type);
+  type = ExplodeObject_GetParams();
+  globalData_0057c1a0 = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057c1a0,localVar_2a0,localVar_50,type);
   type = Param_Real32(7,0);
   ParamTable_Add(globalData_0057c1a0,localVar_2a0,localVar_54,type);
-  return 0;
+  return;
+
 }

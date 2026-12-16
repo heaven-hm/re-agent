@@ -3,7 +3,7 @@
  *
  * Name      : Water_GetInfo
  * Module    : fx
- * Signature : uint32_t Water_GetInfo(int32_t weight, uint32_t * info)
+ * Signature : void Water_GetInfo(Water * w, WaterInfo * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t Water_GetInfo(int32_t weight, uint32_t * info)
+void Water_GetInfo(Water * w, WaterInfo * arg2)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t uintValue1;
   float floatValue2;
   int32_t intValue3;
@@ -47,5 +49,6 @@ uint32_t Water_GetInfo(int32_t weight, uint32_t * info)
   info[0x14] = 0;
   floatValue2 = (float)(0x40000000 >> ((uint8_t)uintValue1 & 0x1f));
   info[0x13] = floatValue2 + floatValue2;
-  return 0;
+  return;
+
 }

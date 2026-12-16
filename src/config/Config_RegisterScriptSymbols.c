@@ -3,7 +3,7 @@
  *
  * Name      : Config_RegisterScriptSymbols
  * Module    : config
- * Signature : uint32_t Config_RegisterScriptSymbols(void)
+ * Signature : void Config_RegisterScriptSymbols(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "config.h"
 
-uint32_t Config_RegisterScriptSymbols(void)
+void Config_RegisterScriptSymbols(void)
 {
   uint32_t renderMode;
   int32_t intValue2;
@@ -80,7 +80,7 @@ uint32_t Config_RegisterScriptSymbols(void)
                      Config_GraphicOptionsSetTransparency,0,1);
   Script_RegisterFunction(string_Config_GraphicOptionsSetDevice_00537fdc,Config_GraphicOptionsSetDevice,0,1);
   Script_RegisterFunctionEx
-            (string_Config_GraphicOptionsSetGamma_00537fbc,Config_GraphicOptionsSetGamma,0,1);
+            ((const char *)(uintptr_t)(string_Config_GraphicOptionsSetGamma_00537fbc), (void *)(uintptr_t)(Config_GraphicOptionsSetGamma), (void *)(uintptr_t)(0), (int)(1));
   Script_RegisterFunction(string_Config_GraphicOptionsSetPerforma_00537f90,
                      Config_GraphicOptionsSetPerformanceFlags,0,1);
   Script_RegisterFunction(string_Config_GraphicOptionsGetResoluti_00537f6c,Config_GraphicOptionsGetResolution,
@@ -134,35 +134,35 @@ uint32_t Config_RegisterScriptSymbols(void)
   Script_RegisterFunction(string_DefineGameOptions_00537b94,0,0,1);
   charPtr5 = string_MoveLeft_00536558;
   do {
-    Script_RegisterConstant(charPtr5,*(uint32_t *)(charPtr5 + 0x20));
+    Script_RegisterConstant((const char *)(uintptr_t)(charPtr5), (int)(*(uint32_t *)(charPtr5 + 0x20)));
     charPtr5 = charPtr5 + 0x24;
   } while (charPtr5 < &globalData_00536924);
   charPtr5 = string_INPUTPORT_DEVICE_KEYBOARD_00536928;
   do {
-    Script_RegisterConstant(charPtr5,*(uint32_t *)(charPtr5 + 0x20));
+    Script_RegisterConstant((const char *)(uintptr_t)(charPtr5), (int)(*(uint32_t *)(charPtr5 + 0x20)));
     charPtr5 = charPtr5 + 0x24;
   } while (charPtr5 < &globalData_00536994);
   charPtr5 = string_KEY_ANGLE_00536998;
   do {
-    Script_RegisterConstant(charPtr5,*(uint32_t *)(charPtr5 + 0x20));
+    Script_RegisterConstant((const char *)(uintptr_t)(charPtr5), (int)(*(uint32_t *)(charPtr5 + 0x20)));
     charPtr5 = charPtr5 + 0x24;
   } while (charPtr5 < &globalData_00537b74);
   intValue8 = 0;
   charPtr5 = "ENGLISH";
   do {
-    Script_RegisterConstant(charPtr5,intValue8);
+    Script_RegisterConstant((const char *)(uintptr_t)(charPtr5), (int)(intValue8));
     charPtr5 = charPtr5 + 0x10;
     intValue8 = intValue8 + 1;
   } while ((int32_t)charPtr5 < 0x53337c);
   intValue8 = 0;
   uintPtr6 = &globalData_0053337c;
   do {
-    Script_RegisterConstant(uintPtr6,intValue8);
+    Script_RegisterConstant((const char *)(uintptr_t)(uintPtr6), (int)(intValue8));
     uintPtr6 = uintPtr6 + 0x10;
     intValue8 = intValue8 + 1;
   } while ((int32_t)uintPtr6 < 0x5333ac);
   renderMode = Direct3D_GetRenderMode();
-  RenderMode_Push(renderMode);
+  RenderMode_Push((int)(renderMode));
   intValue8 = Display_EnumModes(localVar_500,5);
   globalData_00567c90 = intValue8;
   if (0 < intValue8) {
@@ -182,9 +182,10 @@ uint32_t Config_RegisterScriptSymbols(void)
       uintPtr4 = uintPtr4 + 0x40;
     } while (intValue8 != 0);
   }
-  renderMode = Display_GetMode(8,Config_AddDisplayMode);
+  renderMode = Display_GetMode();
   Display_FindModes(renderMode);
   RenderMode_Pop();
   globalData_00bc79c8 = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Run
  * Module    : vehicle
- * Signature : uint32_t CarAI_Run(uint32_t * aiState)
+ * Signature : void CarAI_Run(CarAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_Run(uint32_t * aiState)
+void CarAI_Run(CarAI * ai)
 {
+  uint32_t * aiState = (uint32_t *)igi_ptr((uintptr_t)(ai));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   int32_t type;
@@ -26,25 +27,25 @@ uint32_t CarAI_Run(uint32_t * aiState)
 
   uintPtr2 = aiState;
   if ((*(char *)(aiState + 0x15) == '\0') && (aiState[9] != -1)) {
-    PatrolRoute_Init(aiState + 0xc,aiState[9],0);
+    PatrolRoute_Init((PatrolRoute *)(uintptr_t)(aiState + 0xc), (int)(aiState[9]), (int)(0));
     *(uint8_t *)(uintPtr2 + 0x15) = 1;
   }
   if (((uintPtr2[0x13] != 0) && (uintPtr2[0xb] != 0)) && (uintPtr1 = uintPtr2 + 0xc, uintPtr2[0xc] != 0)) {
-    type = CarAI_UpdateChase(uintPtr2);
+    type = CarAI_UpdateChase((CarAI *)(uintptr_t)(uintPtr2));
     if (type == 0) {
-      view = PatrolRoute_Current(uintPtr1);
-      type = PatrolPathCommand_GetType(view);
+      view = PatrolRoute_Current((PatrolRoute *)(uintptr_t)(uintPtr1));
+      type = PatrolPathCommand_GetType((PatrolCommand *)(uintptr_t)(view));
       if ((type == 2) || (type == 3)) {
         view3 = GameScreen_GetView(view);
-        type = CarAI_IsNear(uintPtr2,view3);
+        type = CarAI_IsNear((CarAI *)(uintptr_t)(uintPtr2), (int)(view3));
         if (type == 0) {
           view = GameScreen_GetView(view,uintPtr2);
-          view = CarAI_GetCarPos(uintPtr2,uintPtr2[0xb],view);
-          view = CarAI_NextNode(view);
+          view = CarAI_GetCarPos((CarAI *)(uintptr_t)((CarAI *)(uintPtr2)));
+          view = CarAI_NextNode((Vec3d *)(uintptr_t)((Vec3d *)(view)), (void *)(uintptr_t)((void *)0), (int)((int)0), (CarAI *)(uintptr_t)((CarAI *)0));
           uintPtr2[0x1a] = view;
           uintPtr2[0x1b] = uintPtr2[0x20];
           uintPtr2[0x1c] = 0;
-          CarAI_Drive(uintPtr2);
+          CarAI_Drive((CarAI *)(uintptr_t)(uintPtr2));
         }
         else {
           PatrolRoute_Advance(uintPtr1);
@@ -75,30 +76,31 @@ uint32_t CarAI_Run(uint32_t * aiState)
         PatrolRoute_Advance(uintPtr1);
       }
       else {
-        Warning_Show(string_Command_not_supported_by_CARAI_0053ba98,type);
+        Warning_Show((const char *)(uintptr_t)(string_Command_not_supported_by_CARAI_0053ba98), type);
         PatrolRoute_Advance(uintPtr1);
       }
     }
     else {
       view = DynCubeObj_GetPosition(uintPtr2[0x1d]);
       AIGraph_FindNearest(&aiState,uintPtr2[0xb],view);
-      type = CarAI_IsNear(uintPtr2,*aiState);
+      type = CarAI_IsNear((CarAI *)(uintptr_t)(uintPtr2), (int)(*aiState));
       if (type == 0) {
-        view = CarAI_GetCarPos(uintPtr2,uintPtr2[0xb],*aiState,uintPtr2);
-        view = CarAI_NextNode(view);
+        view = CarAI_GetCarPos((CarAI *)(uintptr_t)((CarAI *)(uintPtr2)));
+        view = CarAI_NextNode((Vec3d *)(uintptr_t)((Vec3d *)(view)), (void *)(uintptr_t)((void *)0), (int)((int)0), (CarAI *)(uintptr_t)((CarAI *)0));
         uintPtr2[0x1a] = view;
         uintPtr2[0x1b] = 0x41a00000;
         uintPtr2[0x1c] = 0;
-        CarAI_Chase(uintPtr2);
+        CarAI_Chase((CarAI *)(uintptr_t)(uintPtr2));
       }
       else {
         uintPtr2[0x1b] = 0;
         uintPtr2[0x1c] = 0x3f800000;
-        CarAI_Chase(uintPtr2);
+        CarAI_Chase((CarAI *)(uintptr_t)(uintPtr2));
       }
     }
-    CarAI_SendControl(uintPtr2,uintPtr2[0x14],uintPtr2[0x16],uintPtr2[0x17],uintPtr2[0x18]);
+    CarAI_SendControl((CarAI *)(uintptr_t)(uintPtr2), (int)(uintPtr2[0x14]), (float)(uintPtr2[0x16]), (float)(uintPtr2[0x17]), (float)(uintPtr2[0x18]));
     uintPtr2[0x14] = uintPtr2[0x14] + 1;
   }
-  return 0;
+  return;
+
 }

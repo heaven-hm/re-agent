@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteGame
  * Module    : config
- * Signature : uint32_t Config_WriteGame(uint32_t filePtr, int32_t index)
+ * Signature : void Config_WriteGame(void * f, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "config.h"
 
-uint32_t Config_WriteGame(uint32_t filePtr, int32_t index)
+void Config_WriteGame(void * f, int i)
 {
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
+  int32_t index = (int32_t)(i);
   int32_t intValue1;
   int32_t intValue2;
   char * charPtr3;
@@ -34,5 +36,6 @@ uint32_t Config_WriteGame(uint32_t filePtr, int32_t index)
   }
   intValue4 = Game_DataSymbolLoad(localVar_100 + intValue1 + intValue2,string_s_s_00538380,"GOIsBlood",charPtr3);
   File_Write(filePtr,localVar_100,intValue1 + intValue2 + intValue4);
-  return 0;
+  return;
+
 }

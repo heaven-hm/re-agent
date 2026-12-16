@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Restore
  * Module    : fx
- * Signature : uint32_t SkyDome_Restore(void)
+ * Signature : void SkyDome_Restore(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t SkyDome_Restore(void)
+void SkyDome_Restore(void)
 {
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
@@ -28,7 +28,8 @@ uint32_t SkyDome_Restore(void)
     ptrVal2 = (int32_t *)*uintPtr1;
     (**(CodePointer **)(*ptrVal2 + 8))(ptrVal2);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,stackBytes_e + -6,uintPtr1,0);
-    SkyDome_Fill(intValue3);
+    SkyDome_Fill((SkyDome *)(uintptr_t)(intValue3));
   }
-  return 0;
+  return;
+
 }

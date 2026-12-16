@@ -22,7 +22,7 @@ uint32_t Unresolved_004A7E61(uint32_t param1, int32_t * param2, int32_t * param3
   ptrVal1 = param2 + 1;
   *ptrVal1 = *ptrVal1 + -1;
   if (*ptrVal1 < 0) {
-    param1 = crt_flsbuf(param1,param2);
+    param1 = crt_flsbuf((int)(param1), (CrtFile *)(uintptr_t)(param2));
   }
   else {
     *(uint8_t *)*param2 = (uint8_t)param1;

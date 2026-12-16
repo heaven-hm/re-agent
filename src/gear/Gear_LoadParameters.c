@@ -75,6 +75,6 @@ uint32_t Gear_LoadParameters(int32_t param1, uint32_t * param2)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(param1 + 0x6c));
   world = Game_GetWorld(param1,&stackDouble_30,(float)(radius * (long double)floatValue1));
   DynCube_Move(world);
-  Gear_SetMatrix(param1,param2[1]);
+  Gear_SetMatrix((PlanePart *)(uintptr_t)(param1), (Matrix *)(uintptr_t)(param2[1]));
   return 0;
 }

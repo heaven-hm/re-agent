@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Find
  * Module    : graph
- * Signature : int32_t Graph_Find(int32_t itemId)
+ * Signature : Graph * Graph_Find(int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "graph.h"
 
-int32_t Graph_Find(int32_t itemId)
+Graph * Graph_Find(int id)
 {
+  int32_t itemId = (int32_t)(id);
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -30,16 +31,17 @@ int32_t Graph_Find(int32_t itemId)
       if ((int32_t *)uintPtr3[2] != (int32_t *)0x0) {
         intValue1 = *(int32_t *)uintPtr3[2];
         if (*(int32_t *)(intValue1 + 0x50) == -1) {
-          uintValue5 = Task_GetId(intValue1);
+          uintValue5 = Task_GetId((Task *)(uintptr_t)(intValue1));
           *(uint32_t *)(intValue1 + 0x50) = uintValue5;
         }
         if (itemId == *(int32_t *)(intValue1 + 0x50)) {
-          return intValue1;
+          return (Graph *)igi_guest_ptr((uint32_t)(intValue1));
         }
       }
       uintPtr3 = uintPtr2;
       uintPtr4 = (uint32_t *)*uintPtr2;
     }
   }
-  return 0;
+  return (Graph *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_GetDeathVelocity
  * Module    : human
- * Signature : uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, uint32_t anim)
+ * Signature : void Soldier_GetDeathVelocity(double * arg1, Human * h, int arg3, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "human.h"
 
-uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, uint32_t anim)
+void Soldier_GetDeathVelocity(double * arg1, Human * h, int arg3, int arg4)
 {
+  double * out = (double *)igi_ptr((uintptr_t)(arg1));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t model = (uint32_t)(arg3);
+  uint32_t anim = (uint32_t)(arg4);
   float floatValue1;
   char zero;
   int32_t posKeyCount;
@@ -78,7 +82,7 @@ uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, u
   localVar_674 = -1;
   Anim_GetPosKey(&localVar_624,0,human + 0x68,anim,0);
   localVar_61c = 0.0;
-  posKeyCount = Anim_GetPosKeyCount(model,anim);
+  posKeyCount = Anim_GetPosKeyCount((int)(model), (int)(anim));
   Anim_GetPosKey(&localVar_66c,0,human + 0x68,anim,posKeyCount + -1);
   localVar_66c = localVar_66c - localVar_624;
   localVar_668 = localVar_668 - localVar_620;
@@ -93,7 +97,7 @@ uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, u
     localVar_65c = (double)localVar_66c;
     localVar_654 = (double)localVar_668;
     localVar_64c = (double)localVar_664;
-    Matrix_SetRotZ(&localVar_5d8,*(uint32_t *)(human + 0x50c));
+    Matrix_SetRotZ((Matrix *)(uintptr_t)(&localVar_5d8), (float)(*(uint32_t *)(human + 0x50c)));
     localVar_670 = -3276.8;
     localVar_628 = 0;
     localVar_640 = (double)(localVar_5d8 * (float)localVar_65c +
@@ -115,7 +119,7 @@ uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, u
       posKeyCount = localVar_628;
       localVar_628 = localVar_628 + 0x48;
       do {
-        Matrix_SetRotZ(&localVar_600,(float)localVar_660 * 22.0 * 0.017453292);
+        Matrix_SetRotZ((Matrix *)(uintptr_t)(&localVar_600), (float)((float)localVar_660 * 22.0 * 0.017453292));
         doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)localVar_5a8 + posKeyCount));
         uintPtr7 = (uint32_t *)(human + 0x20);
         uintPtr8 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)localVar_4d0 + posKeyCount));
@@ -184,9 +188,9 @@ uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, u
         *out = (double)-(floatValue1 * (float)*out);
         out[1] = (double)-(floatValue1 * (float)out[1]);
         out[2] = (double)-(floatValue1 * (float)out[2]);
-        return 0;
+        return;
       }
-      floatValue11 = (long double)Vec3d_Length(&localVar_618);
+      floatValue11 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_618));
       if (floatValue11 <= (long double)localVar_644) {
         floatValue11 = (long double)1.0 - floatValue11 / (long double)localVar_644;
         localVar_65c = (double)(floatValue11 * (long double)localVar_640);
@@ -203,7 +207,7 @@ uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, u
         *out = (double)-(floatValue1 * (float)*out);
         out[1] = (double)-(floatValue1 * (float)out[1]);
         out[2] = (double)-(floatValue1 * (float)out[2]);
-        return 0;
+        return;
       }
     }
   }
@@ -213,5 +217,6 @@ uint32_t Soldier_GetDeathVelocity(double * out, int32_t human, uint32_t model, u
   *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 4)) = 0;
   *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0xc)) = 0;
   *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = 0;
-  return 0;
+  return;
+
 }

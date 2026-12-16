@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_SetMuzzlePos
  * Module    : weapon
- * Signature : uint32_t GunShot_SetMuzzlePos(int32_t text, uint32_t * vector)
+ * Signature : void GunShot_SetMuzzlePos(GunShot * s, Vec3d * v)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_SetMuzzlePos(int32_t text, uint32_t * vector)
+void GunShot_SetMuzzlePos(GunShot * s, Vec3d * v)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -26,5 +28,6 @@ uint32_t GunShot_SetMuzzlePos(int32_t text, uint32_t * vector)
     vector = vector + 1;
     uintPtr2 = uintPtr2 + 1;
   }
-  return 0;
+  return;
+
 }

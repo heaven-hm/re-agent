@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_ClipTriangle
  * Module    : render
- * Signature : uint32_t TerrainMesh_ClipTriangle(uint32_t * vertex0, uint32_t * vertex1, uint32_t * vertex2, uint32_t * point0, uint32_t * point1, uint32_t * point2, uint32_t * uv0, uint32_t * uv1, uint32_t * uv2, uint32_t code0, uint32_t code1, uint32_t code2)
+ * Signature : void TerrainMesh_ClipTriangle(const TerrainClipVertex * v0, const TerrainClipVertex * v1, const TerrainClipVertex * v2, const double * p0, const double * p1, const double * p2, const double * arg7, const double * arg8, const double * arg9, int arg10, int arg11, int arg12)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,20 @@
  */
 #include "render.h"
 
-uint32_t TerrainMesh_ClipTriangle(uint32_t * vertex0, uint32_t * vertex1, uint32_t * vertex2, uint32_t * point0, uint32_t * point1, uint32_t * point2, uint32_t * uv0, uint32_t * uv1, uint32_t * uv2, uint32_t code0, uint32_t code1, uint32_t code2)
+void TerrainMesh_ClipTriangle(const TerrainClipVertex * v0, const TerrainClipVertex * v1, const TerrainClipVertex * v2, const double * p0, const double * p1, const double * p2, const double * arg7, const double * arg8, const double * arg9, int arg10, int arg11, int arg12)
 {
+  uint32_t * vertex0 = (uint32_t *)igi_ptr((uintptr_t)(v0));
+  uint32_t * vertex1 = (uint32_t *)igi_ptr((uintptr_t)(v1));
+  uint32_t * vertex2 = (uint32_t *)igi_ptr((uintptr_t)(v2));
+  uint32_t * point0 = (uint32_t *)igi_ptr((uintptr_t)(p0));
+  uint32_t * point1 = (uint32_t *)igi_ptr((uintptr_t)(p1));
+  uint32_t * point2 = (uint32_t *)igi_ptr((uintptr_t)(p2));
+  uint32_t * uv0 = (uint32_t *)igi_ptr((uintptr_t)(arg7));
+  uint32_t * uv1 = (uint32_t *)igi_ptr((uintptr_t)(arg8));
+  uint32_t * uv2 = (uint32_t *)igi_ptr((uintptr_t)(arg9));
+  uint32_t code0 = (uint32_t)(arg10);
+  uint32_t code1 = (uint32_t)(arg11);
+  uint32_t code2 = (uint32_t)(arg12);
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -86,9 +98,9 @@ uint32_t TerrainMesh_ClipTriangle(uint32_t * vertex0, uint32_t * vertex1, uint32
   if ((code0 & 0x10) == 0) {
     if ((code1 & 0x10) != 0) {
       if ((code2 & 0x10) != 0) {
-        TerrainMesh_ClipEdge(1,0);
-        TerrainMesh_ClipEdge(2,0);
-        return 0;
+        TerrainMesh_ClipEdge((int)(1), (int)(0));
+        TerrainMesh_ClipEdge((int)(2), (int)(0));
+        return;
       }
       _globalData_00a7daa0 = globalData_00a7da80;
       uintPtr8 = &globalData_00a7dac8;
@@ -108,12 +120,12 @@ uint32_t TerrainMesh_ClipTriangle(uint32_t * vertex0, uint32_t * vertex1, uint32
       _globalData_00a7daa4 = uintValue11;
       _globalData_00a7daa8 = globalData_00a7da88;
       _globalData_00a7daac = uintValue6;
-      TerrainMesh_ClipEdge(1,0);
-      TerrainMesh_ClipEdge(3,2);
-      return 0;
+      TerrainMesh_ClipEdge((int)(1), (int)(0));
+      TerrainMesh_ClipEdge((int)(3), (int)(2));
+      return;
     }
     if ((code2 & 0x10) == 0) {
-      return 0;
+      return;
     }
     uintValue11 = 0;
     uintPtr8 = &globalData_00a7dae0;
@@ -138,14 +150,14 @@ uint32_t TerrainMesh_ClipTriangle(uint32_t * vertex0, uint32_t * vertex1, uint32
   }
   else {
     if ((code1 & 0x10) != 0) {
-      TerrainMesh_ClipEdge(0,2);
-      TerrainMesh_ClipEdge(1,2);
-      return 0;
+      TerrainMesh_ClipEdge((int)(0), (int)(2));
+      TerrainMesh_ClipEdge((int)(1), (int)(2));
+      return;
     }
     if ((code2 & 0x10) != 0) {
-      TerrainMesh_ClipEdge(0,1);
-      TerrainMesh_ClipEdge(2,1);
-      return 0;
+      TerrainMesh_ClipEdge((int)(0), (int)(1));
+      TerrainMesh_ClipEdge((int)(2), (int)(1));
+      return;
     }
     uintValue11 = 2;
     uintPtr8 = &globalData_00a7dab0;
@@ -168,7 +180,8 @@ uint32_t TerrainMesh_ClipTriangle(uint32_t * vertex0, uint32_t * vertex1, uint32
     _globalData_00a7daa8 = uintValue2;
     _globalData_00a7daac = uintValue3;
   }
-  TerrainMesh_ClipEdge(uintValue10,uintValue11);
-  TerrainMesh_ClipEdge(3,1);
-  return 0;
+  TerrainMesh_ClipEdge((int)(uintValue10), (int)(uintValue11));
+  TerrainMesh_ClipEdge((int)(3), (int)(1));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Close
  * Module    : genericphysicsobj
- * Signature : uint32_t GenericPhysicsObj_Close(void)
+ * Signature : void GenericPhysicsObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "genericphysicsobj.h"
 
-uint32_t GenericPhysicsObj_Close(void)
+void GenericPhysicsObj_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_0057c13c);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057c13c));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL)))));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Light_PushPoint
  * Module    : light
- * Signature : uint32_t Light_PushPoint(uint32_t * position, uint32_t * color, uint32_t range)
+ * Signature : void Light_PushPoint(const Vec3d * pos, const Vec3f * arg2, float arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "light.h"
 
-uint32_t Light_PushPoint(uint32_t * position, uint32_t * color, uint32_t range)
+void Light_PushPoint(const Vec3d * pos, const Vec3f * arg2, float arg3)
 {
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * color = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t range = (uint32_t)(arg3);
   int32_t entryOffset;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -38,5 +41,6 @@ uint32_t Light_PushPoint(uint32_t * position, uint32_t * color, uint32_t range)
     *(uint32_t *)(&globalData_00b03e20 + entryOffset) = color[2];
     *(uint32_t *)(&globalData_00b03e24 + entryOffset) = range;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimPositionCB
  * Module    : anim
- * Signature : uint32_t BoneObj_AnimPositionCB(uint32_t * position, uint32_t * delta, double inst)
+ * Signature : int BoneObj_AnimPositionCB(float * pos, float * arg2, AnimInst * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_AnimPositionCB(uint32_t * position, uint32_t * delta, double inst)
+int BoneObj_AnimPositionCB(float * pos, float * arg2, AnimInst * arg3)
 {
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * delta = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  double inst = (double)igi_guest_addr((const void *)(arg3));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -112,5 +115,6 @@ uint32_t BoneObj_AnimPositionCB(uint32_t * position, uint32_t * delta, double in
     delta[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x20));
     delta[2] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x24));
   }
-  return 1;
+  return (int)(1);
+
 }

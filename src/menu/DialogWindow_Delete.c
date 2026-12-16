@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_Delete
  * Module    : menu
- * Signature : uint32_t DialogWindow_Delete(int32_t dwordValue)
+ * Signature : void DialogWindow_Delete(DialogWindow * dw)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t DialogWindow_Delete(int32_t dwordValue)
+void DialogWindow_Delete(DialogWindow * dw)
 {
+  int32_t dwordValue = (int32_t)igi_guest_addr((const void *)(dw));
   int32_t deactivateEvent;
 
   deactivateEvent = Level_GetDeactivateEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(dwordValue + 0x1c)])(dwordValue);
-  return 0;
+  return;
+
 }

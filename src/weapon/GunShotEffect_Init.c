@@ -3,7 +3,7 @@
  *
  * Name      : GunShotEffect_Init
  * Module    : weapon
- * Signature : uint32_t GunShotEffect_Init(void)
+ * Signature : void GunShotEffect_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t GunShotEffect_Init(void)
+void GunShotEffect_Init(void)
 {
   uint16_t uintValue1;
   uint32_t rootType;
@@ -31,8 +31,9 @@ uint32_t GunShotEffect_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057be78) & 0xFFFFULL))),rootType);
   rootType = GameMaterial_GetSizeEvent(AIStationaryGun_GetDefSize);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057be78) & 0xFFFFULL))),rootType);
-  Script_RegisterConstant(string_TASKTYPE_GUNSHOTEFFECT_0053c1b4,_globalData_0057be78 & 0xffff);
-  globalData_0057be7c = Game_AddSprite(string_concrete1_spr_0053c1a4);
-  _globalData_0057be80 = Game_AddSprite(string_concrete2_spr_0053c194);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNSHOTEFFECT_0053c1b4), (int)(_globalData_0057be78 & 0xffff));
+  globalData_0057be7c = Game_AddSprite((const char *)(uintptr_t)(string_concrete1_spr_0053c1a4));
+  _globalData_0057be80 = Game_AddSprite((const char *)(uintptr_t)(string_concrete2_spr_0053c194));
+  return;
+
 }

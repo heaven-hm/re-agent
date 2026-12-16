@@ -3,7 +3,7 @@
  *
  * Name      : Missile_UpdateSound
  * Module    : vehicle
- * Signature : uint32_t Missile_UpdateSound(int32_t matrix)
+ * Signature : void Missile_UpdateSound(Missile * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_UpdateSound(int32_t matrix)
+void Missile_UpdateSound(Missile * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x890)))) != 0) {
-    Sound_SetPos(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x890)))),matrix + 0x20);
+    Sound_SetPos((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x890))))), (Vec3d *)(uintptr_t)(matrix + 0x20));
   }
-  return 0;
+  return;
+
 }

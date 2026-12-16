@@ -24,9 +24,9 @@ uint32_t Rudder_LoadParameters(int32_t param1, uint32_t * param2)
   uint32_t * uintPtr5;
   long double radius;
 
-  find = VirModel_Find(*param2);
+  find = VirModel_Find((const char *)(uintptr_t)(*param2));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*param2);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *param2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );

@@ -3,7 +3,7 @@
  *
  * Name      : Music_SetVolume
  * Module    : sound
- * Signature : uint32_t Music_SetVolume(double music, double master)
+ * Signature : void Music_SetVolume(float arg1, float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Music_SetVolume(double music, double master)
+void Music_SetVolume(float arg1, float arg2)
 {
+  double music = (double)(arg1);
+  double master = (double)(arg2);
   uint32_t uintValue1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -38,5 +40,6 @@ uint32_t Music_SetVolume(double music, double master)
       uintPtr2 = uintPtr2 + 0xd9;
     } while (intValue3 < globalData_005ca150);
   }
-  return 0;
+  return;
+
 }

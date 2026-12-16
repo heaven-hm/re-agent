@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x3_Parse
  * Module    : script
- * Signature : uint32_t ParamReal32x3_Parse(float * vector, int32_t * count)
+ * Signature : void ParamReal32x3_Parse(float * v, ParamCursor * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,22 @@
  */
 #include "script.h"
 
-uint32_t ParamReal32x3_Parse(float * vector, int32_t * count)
+void ParamReal32x3_Parse(float * v, ParamCursor * c)
 {
+  float * vector = (float *)igi_ptr((uintptr_t)(v));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
   int32_t intValue1;
   long double argReal;
 
-  ParamCursor_Need(count,3);
+  ParamCursor_Need((ParamCursor *)(uintptr_t)(count), (int)(3));
   intValue1 = *count;
-  argReal = (long double)Script_GetArgReal(count[1],intValue1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue1));
   *vector = (float)argReal;
-  argReal = (long double)Script_GetArgReal(count[1],intValue1 + 1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue1 + 1));
   vector[1] = (float)argReal;
-  argReal = (long double)Script_GetArgReal(count[1],intValue1 + 2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue1 + 2));
   vector[2] = (float)argReal;
   *count = *count + 3;
-  return 0;
+  return;
+
 }

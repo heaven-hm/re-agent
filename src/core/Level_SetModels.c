@@ -3,7 +3,7 @@
  *
  * Name      : Level_SetModels
  * Module    : core
- * Signature : uint32_t Level_SetModels(uint32_t models)
+ * Signature : void Level_SetModels(void * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t Level_SetModels(uint32_t models)
+void Level_SetModels(void * arg1)
 {
+  uint32_t models = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   globalData_00a70c94 = models;
-  return 0;
+  return;
+
 }

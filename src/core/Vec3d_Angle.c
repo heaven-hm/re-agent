@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_Angle
  * Module    : core
- * Signature : long double Vec3d_Angle(double * valueA, double * valueB)
+ * Signature : long double Vec3d_Angle(const Vec3d * a, const Vec3d * b)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-long double Vec3d_Angle(double * valueA, double * valueB)
+long double Vec3d_Angle(const Vec3d * a, const Vec3d * b)
 {
+  double * valueA = (double *)igi_ptr((uintptr_t)(a));
+  double * valueB = (double *)igi_ptr((uintptr_t)(b));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -29,11 +31,11 @@ long double Vec3d_Angle(double * valueA, double * valueB)
 
   zero = Vec3d_IsZero(valueA);
   if (zero != '\0') {
-    return (long double)0.0;
+    return (long double)((long double)0.0);
   }
   zero = Vec3d_IsZero(valueB);
   if (zero != '\0') {
-    return (long double)0.0;
+    return (long double)((long double)0.0);
   }
   doubleValue1 = valueA[2];
   doubleValue2 = valueB[2];
@@ -41,16 +43,17 @@ long double Vec3d_Angle(double * valueA, double * valueB)
   doubleValue4 = valueB[1];
   doubleValue5 = *valueA;
   doubleValue6 = *valueB;
-  floatValue8 = (long double)Vec3d_Length(valueA);
-  floatValue9 = (long double)Vec3d_Length(valueB);
+  floatValue8 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(valueA));
+  floatValue9 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(valueB));
   floatValue8 = (long double)(doubleValue5 * doubleValue6 + doubleValue3 * doubleValue4 + doubleValue1 * doubleValue2) /
           (floatValue9 * (long double)(double)floatValue8);
   if ((long double)1.0 <= floatValue8) {
-    return (long double)0.0;
+    return (long double)((long double)0.0);
   }
   if (floatValue8 <= (long double)-1.0) {
-    return (long double)3.1415926535897944;
+    return (long double)((long double)3.1415926535897944);
   }
   floatValue8 = (long double)crt_acos87();
-  return floatValue8;
+  return (long double)(floatValue8);
+
 }

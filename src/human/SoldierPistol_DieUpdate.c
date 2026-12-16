@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_DieUpdate
  * Module    : human
- * Signature : uint32_t SoldierPistol_DieUpdate(int32_t stateMachine, int32_t human)
+ * Signature : void SoldierPistol_DieUpdate(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_DieUpdate(int32_t stateMachine, int32_t human)
+void SoldierPistol_DieUpdate(SoldierSM * sm, Soldier * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   *(double *)(human + 0x20) = *(double *)(human + 0xd38) + *(double *)(human + 0x20);
   *(double *)(human + 0x28) = *(double *)(human + 0xd40) + *(double *)(human + 0x28);
   *(double *)(human + 0x30) = *(double *)(human + 0xd48) + *(double *)(human + 0x30);
   if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {
     *(CodePointer **)(stateMachine + 0x14) = Human_DeadRun;
   }
-  return 0;
+  return;
+
 }

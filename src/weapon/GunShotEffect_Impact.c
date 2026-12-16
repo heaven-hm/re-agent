@@ -3,7 +3,7 @@
  *
  * Name      : GunShotEffect_Impact
  * Module    : weapon
- * Signature : uint32_t GunShotEffect_Impact(uint32_t task, int32_t * valueA)
+ * Signature : void GunShotEffect_Impact(void * t, ImpactArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t GunShotEffect_Impact(uint32_t task, int32_t * valueA)
+void GunShotEffect_Impact(void * t, ImpactArg * a)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   int32_t * ptrVal2;
   char * charPtr3;
@@ -57,11 +59,11 @@ uint32_t GunShotEffect_Impact(uint32_t task, int32_t * valueA)
   }
   else {
     type = BoneDynCubeObj_GetType();
-    charValue4 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*ptrVal2 + 0x1c)) & 0xFFFFULL))),type);
+    charValue4 = TaskType_IsA((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*ptrVal2 + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type));
     intValue9 = (int32_t)charValue4;
   }
   if ((charPtr3[1] != '\0') && (intValue9 == 0)) {
-    type = Game_GetRandom(3);
+    type = Game_GetRandom();
     intValue6 = Random_Int(type);
     Explosion_New(*valueA + 8,1,0,0,0x45000000,0,0,intValue6 + 2,0,0,charPtr3 + 0x32,&globalData_00567c74,
                    0xffffffff,2,0x46a00000,valueA + 2,0x3f060a92,0x43aa0000,0x442a0000,0);
@@ -83,7 +85,7 @@ uint32_t GunShotEffect_Impact(uint32_t task, int32_t * valueA)
   }
   if ((*charPtr3 != '\0') && (intValue9 == 0)) {
     type = Game_GetRandom();
-    event = Random_Next(type);
+    event = Random_Next((Random *)(uintptr_t)(type));
     if ((event & 1) != 0) {
       stackUint_58 = 0x42fe0000;
       stackUint_54 = 0x42fe0000;
@@ -100,7 +102,7 @@ uint32_t GunShotEffect_Impact(uint32_t task, int32_t * valueA)
       stackDouble_30 = (double)(float)ptrVal2[0xe];
       stackDouble_28 = (double)(float)ptrVal2[0xf];
       stackDouble_20 = (double)(float)ptrVal2[0x10];
-      Vec3d_Normalize(&stackDouble_30);
+      Vec3d_Normalize((Vec3d *)(uintptr_t)(&stackDouble_30));
       floatValue1 = afStack_6c[0] * 3.0;
       stackDouble_30 = (double)(floatValue1 * (float)stackDouble_30) + *(double *)(ptrVal2 + 2);
       stackDouble_28 = (double)(floatValue1 * (float)stackDouble_28) + *(double *)(ptrVal2 + 4);
@@ -117,24 +119,23 @@ uint32_t GunShotEffect_Impact(uint32_t task, int32_t * valueA)
       stackInt_60 = intValue9;
       stackFloat_5c = (float)intValue9;
       random = Game_GetRandom();
-      floatValue12 = (long double)Random_Float(random);
+      floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(random));
       stackFloat_5c = (float)((floatValue12 * (long double)0.75 + (long double)0.15) * (long double)4.096e+06 *
                          (long double)9.259259e-06);
       random = Game_GetRandom();
-      floatValue12 = (long double)Random_Float(random);
+      floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(random));
       floatValue1 = (float)(floatValue12 * (long double)0.25 + (long double)0.75);
       random = Game_GetRandom();
-      floatValue12 = (long double)Random_Float(random);
-      Particle2D_Add(type,&stackDouble_30,&stackInt_64,floatValue1,
-                     (float)(((floatValue12 - (long double)0.5) + (floatValue12 - (long double)0.5)) *
-                             (long double)0.05235988 + (long double)0.012799081),0,0x3f800000,0xf,0x1e);
+      floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(random));
+      Particle2D_Add((Particle2DTask *)(uintptr_t)(type), (const Vec3d *)(uintptr_t)(&stackDouble_30), (const float *)(uintptr_t)(&stackInt_64), (float)(floatValue1), (float)((float)(((floatValue12 - (long double)0.5) + (floatValue12 - (long double)0.5)) *
+                             (long double)0.05235988 + (long double)0.012799081)), (float)(0), (float)(0x3f800000), (int)(0xf), (int)(0x1e));
       stackFloat_5c = stackFloat_5c * 1.25;
       random = Game_GetRandom();
-      floatValue12 = (long double)Random_Float(random);
-      Particle2D_Add(type,stackBytes_18,&stackInt_64,floatValue1,
-                     (float)(((floatValue12 - (long double)0.5) + (floatValue12 - (long double)0.5)) *
-                             (long double)0.05235988 + (long double)0.012799081),0,0x3f800000,0xf,0x1e);
+      floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(random));
+      Particle2D_Add((Particle2DTask *)(uintptr_t)(type), (const Vec3d *)(uintptr_t)(stackBytes_18), (const float *)(uintptr_t)(&stackInt_64), (float)(floatValue1), (float)((float)(((floatValue12 - (long double)0.5) + (floatValue12 - (long double)0.5)) *
+                             (long double)0.05235988 + (long double)0.012799081)), (float)(0), (float)(0x3f800000), (int)(0xf), (int)(0x1e));
     }
   }
-  return 0;
+  return;
+
 }

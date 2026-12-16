@@ -3,7 +3,7 @@
  *
  * Name      : Path_StripExtension
  * Module    : misc
- * Signature : int32_t Path_StripExtension(int32_t out, uint32_t size, char * path)
+ * Signature : char * Path_StripExtension(char * arg1, int arg2, const char * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-int32_t Path_StripExtension(int32_t out, uint32_t size, char * path)
+char * Path_StripExtension(char * arg1, int arg2, const char * arg3)
 {
+  int32_t out = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t size = (uint32_t)(arg2);
+  char * path = (char *)igi_ptr((uintptr_t)(arg3));
   char charValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -33,7 +36,7 @@ int32_t Path_StripExtension(int32_t out, uint32_t size, char * path)
   } while (charValue1 != '\0');
   intValue3 = ~uintValue2 - 1;
   if (intValue3 < 0) {
-    return out;
+    return (char *)igi_guest_ptr((uint32_t)(out));
   }
   charPtr5 = path + intValue3;
   while (charValue1 = *charPtr5, charValue1 != '.') {
@@ -42,7 +45,7 @@ int32_t Path_StripExtension(int32_t out, uint32_t size, char * path)
     intValue3 = intValue3 + -1;
     charPtr5 = charPtr5 + -1;
     if (intValue3 < 0) {
-      return out;
+      return (char *)igi_guest_ptr((uint32_t)(out));
     }
   }
   *(uint8_t *)(intValue3 + out) = 0;
@@ -57,5 +60,6 @@ label_004b1f7c:
       intValue3 = intValue3 + -1;
     } while (intValue3 != 0);
   }
-  return out;
+  return (char *)igi_guest_ptr((uint32_t)(out));
+
 }

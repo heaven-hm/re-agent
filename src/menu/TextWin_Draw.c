@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Draw
  * Module    : menu
- * Signature : uint32_t TextWin_Draw(int32_t * weight)
+ * Signature : void TextWin_Draw(TextWin * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "menu.h"
 
-uint32_t TextWin_Draw(int32_t * weight)
+void TextWin_Draw(TextWin * w)
 {
+  int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(w));
   if ((weight[1] != 0) && (*weight != 0)) {
-    Grid_Draw(*weight,(float)weight[2],(float)weight[3],0x43000000,0x43000000,0x43000000,
-              0x3f800000,0x3f800000,0,weight[8]);
+    Grid_Draw((Grid *)(uintptr_t)(*weight), (float)((float)weight[2]), (float)((float)weight[3]), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (float)(0x3f800000), (float)(0x3f800000), (unsigned int)(0), (int)(weight[8]));
   }
-  return 0;
+  return;
+
 }

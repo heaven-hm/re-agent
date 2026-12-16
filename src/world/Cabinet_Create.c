@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Create
  * Module    : world
- * Signature : uint32_t Cabinet_Create(int32_t count)
+ * Signature : void Cabinet_Create(Cabinet * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Cabinet_Create(int32_t count)
+void Cabinet_Create(Cabinet * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   float floatValue1;
   uint32_t taskList0;
   long double radius;
@@ -33,8 +34,8 @@ uint32_t Cabinet_Create(int32_t count)
   localVar_14 = 0;
   localVar_10 = 0;
   localVar_c = 0;
-  taskList0 = Game_GetTaskList0(count);
-  QTaskList_Add(taskList0);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
   RigidDynCubeObj_Init(globalData_00a44344,count,0);
   if (*(float *)(count + 0x9c) <= *(float *)(count + 0xa0)) {
     floatValue1 = *(float *)(count + 0xa0);
@@ -74,5 +75,6 @@ uint32_t Cabinet_Create(int32_t count)
   *(uint8_t *)(count + 0x129) = 0;
   *(uint32_t *)(count + 300) = 0x40800000;
   *(uint8_t *)(count + 0x130) = 0;
-  return 0;
+  return;
+
 }

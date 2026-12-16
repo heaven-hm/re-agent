@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_LadderOffTopUpdate
  * Module    : human
- * Signature : uint32_t HumanPlayer_LadderOffTopUpdate(int32_t param1, int32_t param2)
+ * Signature : void HumanPlayer_LadderOffTopUpdate(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_LadderOffTopUpdate(int32_t param1, int32_t param2)
+void HumanPlayer_LadderOffTopUpdate(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
   uint32_t dynamic;
@@ -40,7 +42,7 @@ uint32_t HumanPlayer_LadderOffTopUpdate(int32_t param1, int32_t param2)
     dynamic = Level_GetDynamic(stackBytes_20);
     intValue4 = Sound_Play(dynamic);
     if (intValue4 != 0) {
-      Sound_SetPos(intValue4,param2 + 0x20);
+      Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(param2 + 0x20));
     }
     stackUint_38 = *(uint32_t *)(param2 + 0xfc);
     stackUint_3c = 0xe;
@@ -49,7 +51,7 @@ uint32_t HumanPlayer_LadderOffTopUpdate(int32_t param1, int32_t param2)
     position = DynCubeObj_GetPosition(param2);
     stackInt_28 = param2;
     stackInt_24 = param2;
-    HumanAI_Broadcast(&stackUint_3c);
+    HumanAI_Broadcast((AIMessage *)(uintptr_t)(&stackUint_3c));
   }
   if ((uintValue1 & 1) != 0) {
     *(uint8_t *)(param2 + 0xd7a) = 1;
@@ -58,10 +60,11 @@ uint32_t HumanPlayer_LadderOffTopUpdate(int32_t param1, int32_t param2)
     charPtr2 = (CodePointer *)**(uint32_t **)(param1 + 4);
     *(CodePointer **)(param1 + 0x14) = charPtr2;
     (*charPtr2)(param1,param2);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x20000) != 0) {
     *(uint8_t *)(param2 + 0xd7a) = 1;
   }
-  return 0;
+  return;
+
 }

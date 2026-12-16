@@ -3,7 +3,7 @@
  *
  * Name      : Train_ParamsChanged
  * Module    : vehicle
- * Signature : uint32_t Train_ParamsChanged(int32_t task, char * arg)
+ * Signature : void Train_ParamsChanged(Train * t, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_ParamsChanged(int32_t task, char * arg)
+void Train_ParamsChanged(Train * t, char * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   uint32_t find;
   uint32_t changedEvent;
@@ -33,10 +35,10 @@ uint32_t Train_ParamsChanged(int32_t task, char * arg)
     uintValue4 = 1;
   }
   *(uint32_t *)(task + 0x768) = *(uint32_t *)(task + 0x76c);
-  find = VirModel_Find(task + 0x780);
-  RigidDynCubeObj_SetModel(task,find);
-  Model_GetLocalPoint(afStack_18,task,0);
-  Model_GetLocalPoint(afStack_c,task,1);
+  find = VirModel_Find((const char *)(uintptr_t)(task + 0x780));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(task), (void **)(uintptr_t)(find));
+  Model_GetLocalPoint((int *)(uintptr_t)(afStack_18), (ModelTask *)(uintptr_t)(task), (int)(0));
+  Model_GetLocalPoint((int *)(uintptr_t)(afStack_c), (ModelTask *)(uintptr_t)(task), (int)(1));
   afStack_c[0] = afStack_18[0] - afStack_c[0];
   if (afStack_c[0] < 0.0) {
     afStack_c[0] = -afStack_c[0];
@@ -46,15 +48,15 @@ uint32_t Train_ParamsChanged(int32_t task, char * arg)
     afStack_18[0] = -afStack_18[0];
   }
   *(float *)(task + 0x748) = afStack_18[0] / afStack_c[0];
-  PhysicsObj_SetPhysType(task,0);
-  Vehicle_ResetControls(task);
-  Vehicle_DeleteParts(task);
-  Vehicle_NewParts(task);
+  PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(task), (PhysType *)(uintptr_t)(0));
+  Vehicle_ResetControls((Vehicle *)(uintptr_t)(task));
+  Vehicle_DeleteParts((Vehicle *)(uintptr_t)(task));
+  Vehicle_NewParts((Vehicle *)(uintptr_t)(task));
   intValue6 = *(int32_t *)(task + 0x14);
   if (*(int16_t *)(intValue6 + 0x1c) != globalData_0057bcb8) {
     intValue6 = task;
   }
-  Train_Place(intValue6,uintValue4);
+  Train_Place((Train *)(uintptr_t)(intValue6), (int)(uintValue4));
   uintPtr5 = *(uint32_t **)(*(int32_t *)(task + 0xe8) + 8);
   if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
     do {
@@ -77,6 +79,7 @@ uint32_t Train_ParamsChanged(int32_t task, char * arg)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  VarString_Bind(task + 0x890,task);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(task + 0x890), (Task *)(uintptr_t)(task));
+  return;
+
 }

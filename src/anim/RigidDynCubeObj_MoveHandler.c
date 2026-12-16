@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_MoveHandler
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_MoveHandler(int32_t param1, int32_t param2)
+ * Signature : void RigidDynCubeObj_MoveHandler(RigidDynCubeObj * o, char * arg)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_MoveHandler(int32_t param1, int32_t param2)
+void RigidDynCubeObj_MoveHandler(RigidDynCubeObj * o, char * arg)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(arg));
   float floatValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -49,5 +51,6 @@ uint32_t RigidDynCubeObj_MoveHandler(int32_t param1, int32_t param2)
     uintPtr3 = uintPtr3 + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  return 0;
+  return;
+
 }

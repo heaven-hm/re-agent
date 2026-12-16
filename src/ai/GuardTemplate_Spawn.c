@@ -3,7 +3,7 @@
  *
  * Name      : GuardTemplate_Spawn
  * Module    : ai
- * Signature : uint32_t GuardTemplate_Spawn(int32_t task, int32_t parent)
+ * Signature : void GuardTemplate_Spawn(GuardTemplate * t, Task * arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t GuardTemplate_Spawn(int32_t task, int32_t parent)
+void GuardTemplate_Spawn(GuardTemplate * t, Task * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -28,7 +30,7 @@ uint32_t GuardTemplate_Spawn(int32_t task, int32_t parent)
 
   intValue4 = Task_New(parent,*(uint16_t *)(task + 0x1c),0);
   if (0 < *(int32_t *)(task + 0x20)) {
-    Level_SetTaskId(*(int32_t *)(task + 0x20),intValue4);
+    Level_SetTaskId((int)(*(int32_t *)(task + 0x20)), (Task *)(uintptr_t)(intValue4));
   }
   ptrVal5 = *(int32_t **)(task + 0x24);
   intValue8 = 0;
@@ -45,7 +47,7 @@ uint32_t GuardTemplate_Spawn(int32_t task, int32_t parent)
       intValue7 = intValue7 + 0x10;
     } while (intValue8 < *ptrVal5);
   }
-  intValue8 = List_Count((uint32_t *)(task + 8));
+  intValue8 = List_Count((List *)(uintptr_t)((uint32_t *)(task + 8)));
   if (intValue8 != 0) {
     uintPtr2 = *(uint32_t **)(task + 8);
     for (uintPtr3 = (uint32_t *)*uintPtr2; uintPtr3 != (uint32_t *)0x0; uintPtr3 = (uint32_t *)*uintPtr3
@@ -54,5 +56,6 @@ uint32_t GuardTemplate_Spawn(int32_t task, int32_t parent)
       uintPtr2 = uintPtr3;
     }
   }
-  return 0;
+  return;
+
 }

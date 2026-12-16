@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_ArrangeWindow
  * Module    : menu
- * Signature : uint32_t MenuManager_ArrangeWindow(uint32_t minimap, int32_t weight)
+ * Signature : void MenuManager_ArrangeWindow(MenuManager * mm, Task * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_ArrangeWindow(uint32_t minimap, int32_t weight)
+void MenuManager_ArrangeWindow(MenuManager * mm, Task * w)
 {
+  uint32_t minimap = (uint32_t)igi_guest_addr((const void *)(mm));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   int32_t arrangeEvent;
 
   if (weight != 0) {
     arrangeEvent = MenuWindow_GetArrangeEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[arrangeEvent * 0x180 + (uint32_t)*(uint16_t *)(weight + 0x1c)])(weight);
   }
-  return 0;
+  return;
+
 }

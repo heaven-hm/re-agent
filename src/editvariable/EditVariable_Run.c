@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Run
  * Module    : editvariable
- * Signature : uint32_t EditVariable_Run(int32_t vector)
+ * Signature : void EditVariable_Run(EditVariable * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,25 @@
  */
 #include "editvariable.h"
 
-uint32_t EditVariable_Run(int32_t vector)
+void EditVariable_Run(EditVariable * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   char expr;
   long double floatValue2;
   int32_t stackInt_8;
 
-  expr = VarString_HasExpr(vector + 0x38);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(vector + 0x38));
   if (expr != '\0') {
-    floatValue2 = (long double)VarString_EvalReal(vector + 0x38,vector);
+    floatValue2 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(vector + 0x38), (Task *)(uintptr_t)(vector));
     stackInt_8 = (int32_t)(int64_t)ROUND(floatValue2);
     *(int32_t *)(vector + 0xd8) = *(int32_t *)(vector + 0xd8) + stackInt_8;
   }
-  expr = VarString_HasExpr(vector + 0x88);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(vector + 0x88));
   if (expr != '\0') {
-    floatValue2 = (long double)VarString_EvalReal(vector + 0x88,vector);
+    floatValue2 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(vector + 0x88), (Task *)(uintptr_t)(vector));
     stackInt_8 = (int32_t)(int64_t)ROUND(floatValue2);
     *(int32_t *)(vector + 0xd8) = *(int32_t *)(vector + 0xd8) - stackInt_8;
   }
-  return 0;
+  return;
+
 }

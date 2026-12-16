@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Delete
  * Module    : menu
- * Signature : uint32_t InputBox_Delete(int32_t indexB)
+ * Signature : void InputBox_Delete(InputBox * ib)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_Delete(int32_t indexB)
+void InputBox_Delete(InputBox * ib)
 {
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
   int32_t deactivateEvent;
 
   if (*(int32_t *)(indexB + 0x19c) != 0) {
-    Text_Free(*(int32_t *)(indexB + 0x19c));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(indexB + 0x19c)));
     *(uint32_t *)(indexB + 0x19c) = 0;
   }
-  VarString_Free(indexB + 0xa4);
-  VarString_Free(indexB + 0xf4);
-  VarString_Free(indexB + 0x144);
+  VarString_Free((VarString *)(uintptr_t)(indexB + 0xa4));
+  VarString_Free((VarString *)(uintptr_t)(indexB + 0xf4));
+  VarString_Free((VarString *)(uintptr_t)(indexB + 0x144));
   deactivateEvent = Level_GetDeactivateEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(indexB + 0x1c)])(indexB);
-  return 0;
+  return;
+
 }

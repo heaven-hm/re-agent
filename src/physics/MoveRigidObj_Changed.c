@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Changed
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Changed(int32_t matrix, char * arg)
+ * Signature : void MoveRigidObj_Changed(MoveRigidObj * m, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Changed(int32_t matrix, char * arg)
+void MoveRigidObj_Changed(MoveRigidObj * m, const char * arg2)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   char charValue2;
   uint32_t find;
@@ -52,10 +54,10 @@ uint32_t MoveRigidObj_Changed(int32_t matrix, char * arg)
     stackInt_4 = stackInt_4 + -1;
     floatPtr6 = floatPtr6 + -1;
   } while (-1 < stackInt_4);
-  find = VirModel_Find(matrix + 0x180);
-  RigidDynCubeObj_SetModel(matrix,find);
-  MoveRigidObj_Apply(matrix,matrix,1);
-  Task_DeleteChildren(*(uint32_t *)(matrix + 0xe8));
+  find = VirModel_Find((const char *)(uintptr_t)(matrix + 0x180));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(matrix), (void **)(uintptr_t)(find));
+  MoveRigidObj_Apply((MoveRigidObj *)(uintptr_t)(matrix), (RigidDynCubeObj *)(uintptr_t)(matrix), (char)(1));
+  Task_DeleteChildren((Task *)(uintptr_t)(*(uint32_t *)(matrix + 0xe8)));
   RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(matrix + 0xe8),matrix,matrix);
   if (((arg == (char *)0x0) || (*arg == '\0')) &&
      ((uintPtr9 = *(uint32_t **)(matrix + 8), *uintPtr9 != 0 && (uintPtr9 != (uint32_t *)0x0)))) {
@@ -78,6 +80,7 @@ uint32_t MoveRigidObj_Changed(int32_t matrix, char * arg)
       uintPtr9 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr9 != (uint32_t *)0x0);
   }
-  VarString_Bind(matrix + 0x1b4,matrix);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(matrix + 0x1b4), (Task *)(uintptr_t)(matrix));
+  return;
+
 }

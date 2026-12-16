@@ -3,7 +3,7 @@
  *
  * Name      : Human_LeaveGround
  * Module    : human
- * Signature : uint32_t Human_LeaveGround(int32_t human)
+ * Signature : void Human_LeaveGround(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "human.h"
 
-uint32_t Human_LeaveGround(int32_t human)
+void Human_LeaveGround(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x2f4)))) = *((uint32_t *)igi_ptr((uintptr_t)((human + 0x2f4)))) & 0xfffffffb;
-  Human_SetGround(human,0);
+  Human_SetGround((Human *)(uintptr_t)(human), (Task *)(uintptr_t)(0));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x6f8)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x728)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x72c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x730)))) = 0;
-  return 0;
+  return;
+
 }

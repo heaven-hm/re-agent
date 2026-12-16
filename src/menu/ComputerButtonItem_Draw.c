@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_Draw
  * Module    : menu
- * Signature : uint32_t ComputerButtonItem_Draw(int32_t item)
+ * Signature : void ComputerButtonItem_Draw(ComputerButtonItem * it)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerButtonItem_Draw(int32_t item)
+void ComputerButtonItem_Draw(ComputerButtonItem * it)
 {
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
   uint32_t uintValue1;
 
   if (*((char *)igi_ptr((uintptr_t)((item + 0x4e)))) != '\0') {
@@ -31,11 +32,11 @@ uint32_t ComputerButtonItem_Draw(int32_t item)
   }
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((item + 0x88))));
 label_0046b5f0:
-  QVertex_DrawFrame(uintValue1,*((uint32_t *)igi_ptr((uintptr_t)((item + 0x78)))),*((uint32_t *)igi_ptr((uintptr_t)((item + 0x7c)))),0x43000000
-                    ,0x43000000,0x43000000,0x3f800000,0x44029eb8,0,0x400c0000,0xffffffff);
+  QVertex_DrawFrame((Sprite *)(uintptr_t)(uintValue1), (float)(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x78))))), (float)(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x7c))))), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (float)(0x3f800000), (float)(0x44029eb8), (int)(0), (unsigned int)(0x400c0000), (int)(0xffffffff));
   if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))) != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))) + 0x20)))) = 0xffffffff;
-    Text_DrawAlt(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x84)))));
+    Text_DrawAlt((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x84))))));
   }
-  return 0;
+  return;
+
 }

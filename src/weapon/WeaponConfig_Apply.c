@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfig_Apply
  * Module    : weapon
- * Signature : uint32_t WeaponConfig_Apply(int32_t count)
+ * Signature : void WeaponConfig_Apply(WeaponConfig * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponConfig_Apply(int32_t count)
+void WeaponConfig_Apply(WeaponConfig * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t used;
@@ -25,7 +26,7 @@ uint32_t WeaponConfig_Apply(int32_t count)
   int32_t stackInt_8;
   uint32_t * find;
 
-  find = (uint32_t *)WeaponType_Find(*(uint32_t *)(count + 0x20));
+  find = (uint32_t *)WeaponType_Find((int)(*(uint32_t *)(count + 0x20)));
   if (find != (uint32_t *)0x0) {
     uintValue1 = find[0x1b8];
     uintValue2 = find[0x1b9];
@@ -54,5 +55,6 @@ uint32_t WeaponConfig_Apply(int32_t count)
       )(0,&stackInt_8);
     }
   }
-  return 0;
+  return;
+
 }

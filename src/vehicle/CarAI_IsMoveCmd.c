@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_IsMoveCmd
  * Module    : vehicle
- * Signature : uint32_t CarAI_IsMoveCmd(int32_t type)
+ * Signature : int CarAI_IsMoveCmd(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_IsMoveCmd(int32_t type)
+int CarAI_IsMoveCmd(int arg1)
 {
+  int32_t type = (int32_t)(arg1);
   if ((type == 2) || (type == 3)) {
-    return 1;
+    return (int)(1);
   }
-  return 0;
+  return (int)(0);
+
 }

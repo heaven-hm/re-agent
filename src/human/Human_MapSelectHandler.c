@@ -3,7 +3,7 @@
  *
  * Name      : Human_MapSelectHandler
  * Module    : human
- * Signature : uint32_t Human_MapSelectHandler(int32_t human, uint32_t out)
+ * Signature : void Human_MapSelectHandler(Human * h, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint32_t Human_MapSelectHandler(int32_t human, uint32_t out)
+void Human_MapSelectHandler(Human * h, char * arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   *((bool *)igi_ptr((uintptr_t)(out))) = *((int32_t *)igi_ptr((uintptr_t)((human + 0xfc)))) == 1;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EngineModules_Init
  * Module    : misc
- * Signature : uint32_t EngineModules_Init(void)
+ * Signature : void EngineModules_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t EngineModules_Init(void)
+void EngineModules_Init(void)
 {
   CoreTask_Init();
   RenderModules_Init();
-  return 0;
+  return;
+
 }

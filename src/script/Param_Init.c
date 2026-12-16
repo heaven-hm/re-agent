@@ -3,7 +3,7 @@
  *
  * Name      : Param_Init
  * Module    : script
- * Signature : uint32_t Param_Init(void)
+ * Signature : void Param_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-uint32_t Param_Init(void)
+void Param_Init(void)
 {
   int32_t intValue1;
   uint32_t * uintPtr2;
@@ -37,5 +37,6 @@ uint32_t Param_Init(void)
   globalData_0054e0e8 = ParamEvent_Alloc();
   globalData_0054e0e9 = ParamEvent_Alloc();
   globalData_0054e0e6 = ParamEvent_Alloc();
-  return 0;
+  return;
+
 }

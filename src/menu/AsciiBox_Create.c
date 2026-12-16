@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Create
  * Module    : menu
- * Signature : uint32_t AsciiBox_Create(int32_t param1, uint32_t param2)
+ * Signature : void AsciiBox_Create(AsciiBox * ab, void * arg)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t AsciiBox_Create(int32_t param1, uint32_t param2)
+void AsciiBox_Create(AsciiBox * ab, void * arg)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(ab));
+  uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(arg));
   uint32_t type;
   uint32_t uintValue2;
 
@@ -32,7 +34,8 @@ uint32_t AsciiBox_Create(int32_t param1, uint32_t param2)
   *(uint32_t *)(param1 + 0xdc) = 0;
   *(uint8_t *)(param1 + 0x54) = 0;
   *(uint8_t *)(param1 + 0x94) = 0;
-  uintValue2 = SlideBar_NewVertical(0,*(uint32_t *)(param1 + 0x44));
+  uintValue2 = SlideBar_NewVertical((void *)(uintptr_t)(0), (void *)(uintptr_t)(*(uint32_t *)(param1 + 0x44)));
   *(uint32_t *)(param1 + 0xf4) = uintValue2;
-  return 0;
+  return;
+
 }

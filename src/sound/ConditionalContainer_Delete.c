@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Delete
  * Module    : sound
- * Signature : uint32_t ConditionalContainer_Delete(int32_t count)
+ * Signature : void ConditionalContainer_Delete(ConditionalContainer * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,21 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalContainer_Delete(int32_t count)
+void ConditionalContainer_Delete(ConditionalContainer * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId(count);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(count));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)])(count);
     }
   }
-  VarString_Free(count + 0x20);
-  VarString_Free(count + 0x70);
-  VarString_Free(count + 0xc0);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(count + 0x20));
+  VarString_Free((VarString *)(uintptr_t)(count + 0x70));
+  VarString_Free((VarString *)(uintptr_t)(count + 0xc0));
+  return;
+
 }

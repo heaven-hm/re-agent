@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_UpdatePlaying
  * Module    : sound
- * Signature : uint32_t ConditionalSound_UpdatePlaying(int32_t section)
+ * Signature : void ConditionalSound_UpdatePlaying(ConditionalSound * cs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,28 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_UpdatePlaying(int32_t section)
+void ConditionalSound_UpdatePlaying(ConditionalSound * cs)
 {
+  int32_t section = (int32_t)igi_guest_addr((const void *)(cs));
   char playing;
 
   if (*(char *)(section + 0xa8) == '\0') {
     if (*(int32_t **)(section + 0x120) != (int32_t *)0x0) {
       if (**(int32_t **)(section + 0x120) != 0) {
         *(uint8_t *)(section + 0xb2) = 1;
-        return 0;
+        return;
       }
       *(uint8_t *)(section + 0xb2) = 0;
     }
   }
   else {
-    playing = SoundHandle_IsPlaying(section + 0xb8);
+    playing = SoundHandle_IsPlaying((const SoundHandle *)(uintptr_t)(section + 0xb8));
     *(char *)(section + 0xb2) = playing;
     if (playing != '\0') {
-      SoundHandle_Play(section + 0xb8);
-      return 0;
+      SoundHandle_Play((SoundHandle *)(uintptr_t)(section + 0xb8));
+      return;
     }
   }
-  return 0;
+  return;
+
 }

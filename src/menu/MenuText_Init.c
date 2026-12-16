@@ -3,7 +3,7 @@
  *
  * Name      : MenuText_Init
  * Module    : menu
- * Signature : uint32_t MenuText_Init(void)
+ * Signature : void MenuText_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t MenuText_Init(void)
+void MenuText_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -41,9 +41,9 @@ uint32_t MenuText_Init(void)
   TaskType_SetHandler(globalData_0053b770,type);
   type = Param_GetChangedEvent(MenuUI_Processglowspr);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b770) & 0xFFFFULL))),type);
-  type = MenuWindow_GetUpdateTextEvent(MenuText_UpdateText);
+  type = MenuWindow_GetUpdateTextEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053b770) & 0xFFFFULL))),type);
-  globalData_0057bbf4 = ParamTable_New(5);
+  globalData_0057bbf4 = ParamTable_New((int)(5));
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057bbf4,localVar_170,localVar_11c,type);
   type = Param_String32(7,0);
@@ -54,9 +54,10 @@ uint32_t MenuText_Init(void)
   ParamTable_Add(globalData_0057bbf4,localVar_170,localVar_54,type);
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057bbf4,localVar_170,localVar_9c,type);
-  Script_RegisterConstant(string_TEXT_BLACK_0053b7d8,0);
-  Script_RegisterConstant(string_TEXT_WHITE_0053b7cc,1);
-  Script_RegisterConstant(string_TEXT_GREEN_0053b7c0,2);
-  Script_RegisterConstant(string_BTEXT_ORANGE_0053b7b3 + 1,3);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TEXT_BLACK_0053b7d8), (int)(0));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TEXT_WHITE_0053b7cc), (int)(1));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TEXT_GREEN_0053b7c0), (int)(2));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_BTEXT_ORANGE_0053b7b3 + 1), (int)(3));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIView_CanSee
  * Module    : ai
- * Signature : uint32_t AIView_CanSee(int32_t vector, double * position, int32_t alarm)
+ * Signature : char AIView_CanSee(AIView * v, const Vec3d * pos, char arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AIView_CanSee(int32_t vector, double * position, int32_t alarm)
+char AIView_CanSee(AIView * v, const Vec3d * pos, char arg3)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  int32_t alarm = (int32_t)(arg3);
   float floatValue1;
   double doubleValue2;
   double doubleValue3;
@@ -64,7 +67,7 @@ uint32_t AIView_CanSee(int32_t vector, double * position, int32_t alarm)
   if (localVar_18 >= 0.0) {
     stackDoublePtr_5c = &localVar_38;
     stackUint_60 = 0x450398;
-    floatValue11 = (long double)Vec3d_Length();
+    floatValue11 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)((const Vec3d *)0));
     doubleValue2 = (double)floatValue11;
     if (alarm == '\0') {
       localVar_48 = *(uint32_t *)(vector + 0x90);
@@ -136,7 +139,7 @@ uint32_t AIView_CanSee(int32_t vector, double * position, int32_t alarm)
     if (((doubleValue2 <= (double)((uint64_t)(((uint64_t)(stackUint_44) << 32) | ((uint64_t)(localVar_48) & 0xFFFFFFFFULL)))) &&
         (floatValue1 < (float)*(double *)(vector + 0x80))) &&
        (floatValue11 < (long double)*(double *)(vector + 0x88))) {
-      return 0x101;
+      return (char)(0x101);
     }
     if (alarm == '\0') {
       doubleValue3 = *(double *)(vector + 0xb0);
@@ -155,11 +158,12 @@ uint32_t AIView_CanSee(int32_t vector, double * position, int32_t alarm)
         uintValue10 = (uint16_t)(floatValue11 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue11) || igi_nan_cmp(floatValue4)) << 10 |
                  (uint16_t)(floatValue11 == floatValue4) << 0xe;
         if (floatValue11 < floatValue4) {
-          return ((uint32_t)(((uint64_t)((uint3)(uint8_t)(uintValue10 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+          return (char)(((uint32_t)(((uint64_t)((uint3)(uint8_t)(uintValue10 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
         }
-        return (uint32_t)uintValue10;
+        return (char)((uint32_t)uintValue10);
       }
     }
   }
-  return (uint32_t)uintValue10;
+  return (char)((uint32_t)uintValue10);
+
 }

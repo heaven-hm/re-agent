@@ -3,7 +3,7 @@
  *
  * Name      : App_MessageBox
  * Module    : core
- * Signature : uint32_t App_MessageBox(LPCSTR text)
+ * Signature : void App_MessageBox(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t App_MessageBox(LPCSTR text)
+void App_MessageBox(const char * arg1)
 {
+  LPCSTR text = (LPCSTR)igi_guest_addr((const void *)(arg1));
   LPCSTR lpCaption;
   HWND hWnd;
   UINT uType;
@@ -27,5 +28,6 @@ uint32_t App_MessageBox(LPCSTR text)
   hWnd = (HWND)AppContext_GethWnd();
   MessageBoxA(hWnd,text,lpCaption,uType);
   ShowCursor(0);
-  return 0;
+  return;
+
 }

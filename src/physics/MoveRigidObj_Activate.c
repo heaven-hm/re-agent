@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Activate
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Activate(int32_t task)
+ * Signature : void MoveRigidObj_Activate(MoveRigidObj * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Activate(int32_t task)
+void MoveRigidObj_Activate(MoveRigidObj * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(task + 0x204) == '\0') {
     *(uint8_t *)(task + 0x204) = 1;
-    Task_GetName(stackBytes_c0,task);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(task));
     Game_DataSymbolLoad(stackBytes_80,string_s_vValue_0053b6e4,stackBytes_c0);
-    Script_RegisterReal(stackBytes_80,task + 0x1a0);
+    Script_RegisterReal((const char *)(uintptr_t)(stackBytes_80), (double *)(uintptr_t)(task + 0x1a0));
   }
-  return 0;
+  return;
+
 }

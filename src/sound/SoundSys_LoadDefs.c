@@ -39,6 +39,6 @@ uint32_t SoundSys_LoadDefs(uint32_t parent, char * direction)
     charPtr4 = string_s_sounds_qsc_005488a8;
   }
   Game_DataSymbolLoad(localVar_400,charPtr4,direction);
-  SoundSys_NewDef(uintValue2,localVar_400);
+  SoundSys_NewDef((Task *)(uintptr_t)(uintValue2), (const char *)(uintptr_t)(localVar_400));
   return uintValue2;
 }

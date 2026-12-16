@@ -30,7 +30,7 @@ uint32_t Game_DataSymbolLoad(uint8_t * param1, uint32_t param2, uint32_t param3)
   uintValue1 = _output(&localVar_24,param2,&param3);
   localVar_20 = localVar_20 + -1;
   if (localVar_20 < 0) {
-    crt_flsbuf(0,&localVar_24);
+    crt_flsbuf((int)(0), (CrtFile *)(uintptr_t)(&localVar_24));
   }
   else {
     *localVar_24 = 0;

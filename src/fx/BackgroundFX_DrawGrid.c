@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawGrid
  * Module    : fx
- * Signature : uint32_t BackgroundFX_DrawGrid(int32_t * group, float * task)
+ * Signature : void BackgroundFX_DrawGrid(BgGrid * g, BgTransform * t)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t BackgroundFX_DrawGrid(int32_t * group, float * task)
+void BackgroundFX_DrawGrid(BgGrid * g, BgTransform * t)
 {
+  int32_t * group = (int32_t *)igi_ptr((uintptr_t)(g));
+  float * task = (float *)igi_ptr((uintptr_t)(t));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -95,5 +97,6 @@ uint32_t BackgroundFX_DrawGrid(int32_t * group, float * task)
       intValue9 = intValue9 + 1;
     } while (intValue9 <= group[1]);
   }
-  return 0;
+  return;
+
 }

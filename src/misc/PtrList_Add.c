@@ -3,7 +3,7 @@
  *
  * Name      : PtrList_Add
  * Module    : misc
- * Signature : uint32_t PtrList_Add(int32_t length, uint32_t param)
+ * Signature : int PtrList_Add(PtrList * l, void * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "misc.h"
 
-uint32_t PtrList_Add(int32_t length, uint32_t param)
+int PtrList_Add(PtrList * l, void * p)
 {
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   int32_t intValue1;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((length + 8))));
   *((int32_t *)igi_ptr((uintptr_t)((length + 8)))) = intValue1 + 1;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x14 + intValue1 * 4)))) = param;
-  return 0;
+  return intValue1;
+
 }

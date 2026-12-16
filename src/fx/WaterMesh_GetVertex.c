@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_GetVertex
  * Module    : fx
- * Signature : uint32_t WaterMesh_GetVertex(int32_t weight, int32_t out, double * position)
+ * Signature : void WaterMesh_GetVertex(WaterMesh * w, WaterVertex * arg2, const Vec3d * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_GetVertex(int32_t weight, int32_t out, double * position)
+void WaterMesh_GetVertex(WaterMesh * w, WaterVertex * arg2, const Vec3d * pos)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t out = (int32_t)igi_guest_addr((const void *)(arg2));
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
   uint32_t uintValue1;
   float floatValue2;
   float floatValue3;
@@ -71,5 +74,6 @@ uint32_t WaterMesh_GetVertex(int32_t weight, int32_t out, double * position)
   uintValue1 = *(uint32_t *)(globalData_00a44344 + 0xd3c);
   *(uint32_t *)(out + 0x58) = 1;
   *(uint32_t *)(out + 0x50) = uintValue1;
-  return 0;
+  return;
+
 }

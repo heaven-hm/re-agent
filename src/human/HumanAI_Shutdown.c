@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Shutdown
  * Module    : human
- * Signature : uint32_t HumanAI_Shutdown(void)
+ * Signature : void HumanAI_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_Shutdown(void)
+void HumanAI_Shutdown(void)
 {
   uint16_t extraOutVar;
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
 
-  QTaskList_Free(globalData_0058a9d4);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c920) & 0xFFFFULL))));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0058a9d4));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c920) & 0xFFFFULL)))));
   if (globalData_0053c922 != -1) {
     TaskEvent_Free(globalData_0053c922);
   }
@@ -35,7 +35,7 @@ uint32_t HumanAI_Shutdown(void)
   uintPtr1 = &globalData_0057d844;
   do {
     if (*(char *)(uintPtr1 + -1) != '\0') {
-      TaskRef_Remove(*uintPtr1);
+      TaskRef_Remove((Task **)(uintptr_t)(*uintPtr1));
     }
     uintPtr1 = uintPtr1 + 0x4c;
   } while ((int32_t)uintPtr1 < 0x57e1c4);
@@ -44,9 +44,10 @@ uint32_t HumanAI_Shutdown(void)
   ptrVal2 = &globalData_0058a9f4;
   do {
     if (*ptrVal2 != 0) {
-      Script_Free(*ptrVal2);
+      Script_Free((Script *)(uintptr_t)(*ptrVal2));
     }
     ptrVal2 = ptrVal2 + 1;
   } while ((int32_t)ptrVal2 < 0x58aa18);
-  return 0;
+  return;
+
 }

@@ -57,7 +57,7 @@ int32_t GunPickup_New(uint32_t parent, uint32_t * position, uint32_t matrix, uin
       (CodePointer *)0x0) {
     (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)])(intValue3,0);
   }
-  Matrix_GetEuler(matrix,&localVar_b4,&localVar_b0,&localVar_ac);
+  Matrix_GetEuler((const Matrix *)(uintptr_t)(matrix), (float *)(uintptr_t)(&localVar_b4), (float *)(uintptr_t)(&localVar_b0), (float *)(uintptr_t)(&localVar_ac));
   floatValue2 = localVar_b4;
   if ((localVar_b4 < -90.0) || (localVar_b4 = 0.0, 90.0 < floatValue2)) {
     localVar_b4 = 3.1415927;
@@ -67,7 +67,7 @@ int32_t GunPickup_New(uint32_t parent, uint32_t * position, uint32_t matrix, uin
   if (byteValue1) {
     localVar_b0 = 1.5707964;
   }
-  Matrix_SetEuler(intValue3 + 0x70,localVar_b4,localVar_b0,localVar_ac);
+  Matrix_SetEuler((Matrix *)(uintptr_t)(intValue3 + 0x70), (float)(localVar_b4), (float)(localVar_b0), (float)(localVar_ac));
   uintPtr7 = position;
   uintPtr8 = stackBytes_a0;
   for (intValue6 = 6; intValue6 != 0; intValue6 = intValue6 + -1) {

@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_RunHandler
  * Module    : weapon
- * Signature : uint32_t Grenade_RunHandler(int32_t group)
+ * Signature : void Grenade_RunHandler(Grenade * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_RunHandler(int32_t group)
+void Grenade_RunHandler(Grenade * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -35,8 +36,8 @@ uint32_t Grenade_RunHandler(int32_t group)
   aiStack_80[0] = *(int32_t *)(group + 0x720);
   if (aiStack_80[0] != 0) {
     *(int32_t *)(group + 0x720) = aiStack_80[0] + -1;
-    Grenade_UpdatePhysics(group);
-    Grenade_UpdateBounce(group);
+    Grenade_UpdatePhysics((Grenade *)(uintptr_t)(group));
+    Grenade_UpdateBounce((Grenade *)(uintptr_t)(group));
     uintPtr7 = *(uint32_t **)(group + 8);
     if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
       do {
@@ -56,7 +57,7 @@ uint32_t Grenade_RunHandler(int32_t group)
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
       } while (uintPtr7 != (uint32_t *)0x0);
     }
-    return 0;
+    return;
   }
   stackInt_74 = group;
   aiStack_80[1] = 0xc0a00000;
@@ -87,8 +88,8 @@ uint32_t Grenade_RunHandler(int32_t group)
         floatValue8 = (float)uintPtr3[1] * 4096.0;
 label_00476b6a:
         FlashBang_Explode(intValue1,stackBytes_70,floatValue8,floatValue9);
-        Task_Delete(group);
-        return 0;
+        Task_Delete((Task *)(uintptr_t)(group));
+        return;
       }
       goto label_00476c20;
     }
@@ -99,6 +100,7 @@ label_00476b6a:
   Explosion_Spawn(intValue1,1,1,event13,floatValue8,floatValue9,0x45c00000,3,1,stackBytes_70,string_1009_01_1_0053bc88,
                string_explo_02_m_0053c690,0x15,2,0x47200000,0);
 label_00476c20:
-  Task_Delete(group);
-  return 0;
+  Task_Delete((Task *)(uintptr_t)(group));
+  return;
+
 }

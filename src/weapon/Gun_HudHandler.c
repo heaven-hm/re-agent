@@ -3,7 +3,7 @@
  *
  * Name      : Gun_HudHandler
  * Module    : weapon
- * Signature : uint32_t Gun_HudHandler(int32_t group, int32_t * message)
+ * Signature : void Gun_HudHandler(Gun * g, Hud ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_HudHandler(int32_t group, int32_t * message)
+void Gun_HudHandler(Gun * g, Hud ** msg)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t * uintPtr1;
   float floatValue2;
   int32_t mode;
@@ -65,16 +67,16 @@ uint32_t Gun_HudHandler(int32_t group, int32_t * message)
   switch(igi_float_bits(uintPtr1[0x186])) {
   case 1065353216u:
   case 1084227584u:
-    Gun_DrawAmmoCount(group,intValue10);
+    Gun_DrawAmmoCount((Gun *)(uintptr_t)(group), (Hud *)(uintptr_t)(intValue10));
     break;
   case 1073741824u:
-    Gun_DrawAmmoClip(group,intValue10);
+    Gun_DrawAmmoClip((Gun *)(uintptr_t)(group), (Hud *)(uintptr_t)(intValue10));
     break;
   case 1077936128u:
-    Gun_DrawAmmoBar(group,intValue10);
+    Gun_DrawAmmoBar((Gun *)(uintptr_t)(group), (Hud *)(uintptr_t)(intValue10));
     break;
   case 1082130432u:
-    Gun_DrawAmmoItems(group,intValue10);
+    Gun_DrawAmmoItems((Gun *)(uintptr_t)(group), (Hud *)(uintptr_t)(intValue10));
   }
   if (uintPtr1[0x186] != 0) {
     uintPtr6 = uintPtr1 + 0x44;
@@ -83,13 +85,13 @@ uint32_t Gun_HudHandler(int32_t group, int32_t * message)
     if (find != 0) {
       uintPtr6 = (uint32_t *)Resource_Load(stackBytes_104,0);
     }
-    Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)),uintPtr6);
-    find = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
-    height = Text_GetHeight(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
+    Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0))), (const char *)(uintptr_t)(uintPtr6));
+    find = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0))));
+    height = Text_GetHeight((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0))));
     *(float *)(uintptr_t)(int64_t)((*(int32_t *)(intValue10 + 0x4e0) + 4)) = (float)mode * 0.984375 - (float)find;
     *(float *)(uintptr_t)(int64_t)((*(int32_t *)(intValue10 + 0x4e0) + 8)) = ((float)mode2 * 0.8958333 - 2.0) - (float)height;
-    Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
-    find = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
+    Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0))));
+    find = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0))));
     stackFloat_180 = (float)find;
   }
   switch(igi_float_bits(*uintPtr1)) {
@@ -151,13 +153,11 @@ uint32_t Gun_HudHandler(int32_t group, int32_t * message)
     find = intValue10 + 0x35c;
   }
   if (find != 0) {
-    height = Sprite_Width(find);
-    intValue8 = Sprite_Height(find);
-    height2 = Text_GetHeight(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
-    Draw_Sprite(find,(float)mode * 0.984375 - (float)height,
-                ((((float)mode2 * 0.8958333 - 2.0) - 2.0) - (float)intValue8) - (float)height2,0x43000000,
-                0x43000000,0x43000000,0,0,0);
-    find = Sprite_Width(find);
+    height = Sprite_Width((Sprite *)(uintptr_t)(find));
+    intValue8 = Sprite_Height((Sprite *)(uintptr_t)(find));
+    height2 = Text_GetHeight((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0))));
+    Draw_Sprite((const Sprite *)(uintptr_t)(find), (float)((float)mode * 0.984375 - (float)height), (float)(((((float)mode2 * 0.8958333 - 2.0) - 2.0) - (float)intValue8) - (float)height2), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (int)(0), (int)(0), (int)(0));
+    find = Sprite_Width((Sprite *)(uintptr_t)(find));
     floatValue2 = (float)find;
   }
 switchTable_00479ea4_caseD_2:
@@ -198,12 +198,11 @@ switchTable_00479ea4_caseD_2:
     mode2 = Display_GetMode();
     mode2 = *(int32_t *)(mode2 + 8);
     intValue10 = intValue10 + 0x74;
-    find = Sprite_Width(intValue10);
-    height = Sprite_Height(intValue10);
+    find = Sprite_Width((Sprite *)(uintptr_t)(intValue10));
+    height = Sprite_Height((Sprite *)(uintptr_t)(intValue10));
     stackInt_17c = (int32_t)(int64_t)ROUND((float)find * 0.5);
-    Draw_SpriteZ(intValue10,(float)mode * 0.5 - (float)stackInt_17c,
-                 (float)mode2 * 0.5 - (float)(int32_t)(int64_t)ROUND((float)height * 0.5),0x43000000,
-                 0x43000000,0x43000000,0,0,0,0x3f800000);
+    Draw_SpriteZ((const Sprite *)(uintptr_t)(intValue10), (float)((float)mode * 0.5 - (float)stackInt_17c), (float)((float)mode2 * 0.5 - (float)(int32_t)(int64_t)ROUND((float)height * 0.5)), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (int)(0), (int)(0), (int)(0), (float)(0x3f800000));
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Create
  * Module    : modelviewbox
- * Signature : uint32_t ModelViewBox_Create(int32_t moveValue, uint32_t arg)
+ * Signature : void ModelViewBox_Create(ModelViewBox * mv, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "modelviewbox.h"
 
-uint32_t ModelViewBox_Create(int32_t moveValue, uint32_t arg)
+void ModelViewBox_Create(ModelViewBox * mv, void * arg2)
 {
+  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(mv));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   uint32_t type;
   uint32_t frame;
@@ -51,10 +53,10 @@ uint32_t ModelViewBox_Create(int32_t moveValue, uint32_t arg)
   *(uint32_t *)(moveValue + 0x3c) = 1;
   *(uint32_t *)(moveValue + 0x40) = 1;
   *(uint8_t *)(moveValue + 0x54) = 0;
-  frame = World_New(0x1000);
+  frame = World_New((int)(0x1000));
   intValue1 = moveValue + 0x60;
   *(uint32_t *)(moveValue + 0x58) = frame;
-  Camera_Init(intValue1);
+  Camera_Init((Camera *)(uintptr_t)(intValue1));
   stackUint_28 = 0x3f800000;
   stackUint_24 = 0;
   stackUint_20 = 0;
@@ -65,13 +67,13 @@ uint32_t ModelViewBox_Create(int32_t moveValue, uint32_t arg)
   stackUint_c = 0;
   stackUint_8 = 0x3f800000;
   stackUint_4 = 0;
-  frame = Screen_GetFrame(moveValue,0,0);
+  frame = Screen_GetFrame();
   floatValue4 = (long double)fptan((long double)0.7853981852531433);
   Camera_Set(intValue1,&stackUint_40,&stackUint_28,(float)floatValue4,0x3f800000,0x43960000,frame);
-  frame = Viewport_New(*(uint32_t *)(*(int32_t *)(moveValue + 0x44) + 0x14),0,0,0x3f800000,0x3f800000,
-                       *(uint32_t *)(moveValue + 0x58),intValue1,0,0,0,0,0x3f800000);
+  frame = Viewport_New((void *)(uintptr_t)(*(uint32_t *)(*(int32_t *)(moveValue + 0x44) + 0x14)), (float)(0), (float)(0), (float)(0x3f800000), (float)(0x3f800000), (void *)(uintptr_t)(*(uint32_t *)(moveValue + 0x58)), (Camera *)(uintptr_t)(intValue1), (int)(0), (int)(0), (int)(0), (int)(0), (float)(0x3f800000));
   *(uint32_t *)(moveValue + 0x5c) = frame;
   TerraDrawTask_New(frame,*(uint32_t *)(moveValue + 0x58));
   Viewport_SetDrawWorld(*(uint32_t *)(moveValue + 0x5c),0);
-  return 0;
+  return;
+
 }

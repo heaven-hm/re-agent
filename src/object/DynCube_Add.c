@@ -26,8 +26,8 @@ uint32_t DynCube_Add(int32_t task, int32_t object, double * position, double rad
   int32_t intValue7;
   int32_t localVar_14;
 
-  tree = DynCube_GetTree(category,*(uint16_t *)(object + 0x1c));
-  root = DynCube_GetRoot(task,tree);
+  tree = DynCube_GetTree((int)(category), (uint16_t)(*(uint16_t *)(object + 0x1c)));
+  root = DynCube_GetRoot((Terrain *)(uintptr_t)(task), (int)(tree));
   localVar_14 = (int32_t)(int64_t)ROUND(*position);
   intValue7 = localVar_14 + *(int32_t *)(task + 0xde0);
   localVar_14 = (int32_t)(int64_t)ROUND(position[1]);
@@ -35,8 +35,7 @@ uint32_t DynCube_Add(int32_t task, int32_t object, double * position, double rad
   localVar_14 = (int32_t)(int64_t)ROUND(position[2]);
   intValue5 = localVar_14 + *(int32_t *)(task + 0xde8);
   localVar_14 = (int32_t)(int64_t)ROUND(radius);
-  uintValue3 = DynCube_CellSize(intValue7 - localVar_14,intValue4 - localVar_14,intValue5 - localVar_14,localVar_14 + intValue7,
-                           localVar_14 + intValue4,intValue5 + localVar_14);
+  uintValue3 = DynCube_CellSize((int)(intValue7 - localVar_14), (int)(intValue4 - localVar_14), (int)(intValue5 - localVar_14), (int)(localVar_14 + intValue7), (int)(localVar_14 + intValue4), (int)(intValue5 + localVar_14));
   *(uint32_t *)(object + 0x20) = *(uint32_t *)position;
   *(uint32_t *)(object + 0x24) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 4));
   *(uint32_t *)(object + 0x28) = *(uint32_t *)(position + 1);
@@ -46,7 +45,7 @@ uint32_t DynCube_Add(int32_t task, int32_t object, double * position, double rad
   *(float *)(object + 0x44) = radius;
   *(uint16_t *)(object + 0x5c) = (&globalData_00af5f08)[(uint32_t)*(uint16_t *)(object + 0x1c) * 0x18];
   *(uint32_t *)(object + 0x60) = 0;
-  DynCube_Insert(task,root,object,uintValue3,intValue7,intValue4,intValue5);
+  DynCube_Insert((Terrain *)(uintptr_t)(task), (DynCubeNode *)(uintptr_t)(root), (DynCubeObj *)(uintptr_t)(object), (unsigned int)(uintValue3), (unsigned int)(intValue7), (unsigned int)(intValue4), (unsigned int)(intValue5));
   intValue4 = 0;
   intValue5 = 0xfe;
   shortPtr6 = (int16_t *)(task + 0x118 + tree * 0x1fc);

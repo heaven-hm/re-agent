@@ -3,7 +3,7 @@
  *
  * Name      : Plane_ReadKeys
  * Module    : vehicle
- * Signature : uint32_t Plane_ReadKeys(int32_t param, int32_t * input)
+ * Signature : void Plane_ReadKeys(Plane * p, PlaneInput ** in)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_ReadKeys(int32_t param, int32_t * input)
+void Plane_ReadKeys(Plane * p, PlaneInput ** in)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t * input = (int32_t *)igi_ptr((uintptr_t)(in));
   float floatValue1;
 
   if (((globalData_00c28cff & 0x80) == 0) && ((globalData_00c28c7f & 0x80) == 0)) {
@@ -92,5 +94,6 @@ uint32_t Plane_ReadKeys(int32_t param, int32_t * input)
   if (((globalData_00c28c72 & 0x80) != 0) && ((globalData_00c28d72 & 0x80) == 0)) {
     *(uint32_t *)(*input + 0x24) = 0x3f800000;
   }
-  return 0;
+  return;
+
 }

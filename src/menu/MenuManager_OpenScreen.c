@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_OpenScreen
  * Module    : menu
- * Signature : uint32_t MenuManager_OpenScreen(int32_t minimap, uint32_t screen, int32_t checkLanguage)
+ * Signature : void MenuManager_OpenScreen(MenuManager * mm, int arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,22 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_OpenScreen(int32_t minimap, uint32_t screen, int32_t checkLanguage)
+void MenuManager_OpenScreen(MenuManager * mm, int arg2, int arg3)
 {
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
+  uint32_t screen = (uint32_t)(arg2);
+  int32_t checkLanguage = (int32_t)(arg3);
   int32_t byId;
 
   *(uint32_t *)(minimap + 0x20) = screen;
-  byId = Task_FindById(screen);
+  byId = Task_FindById((int)(screen));
   *(int32_t *)(minimap + 0x30) = byId;
   if (byId != 0) {
-    MenuManager_ArrangeWindow(minimap,byId);
+    MenuManager_ArrangeWindow((MenuManager *)(uintptr_t)(minimap), (Task *)(uintptr_t)(byId));
     if (checkLanguage != 0) {
-      MenuManager_CheckLanguage(minimap);
+      MenuManager_CheckLanguage((MenuManager *)(uintptr_t)(minimap));
     }
-    MenuManager_CollectItems(minimap,*(uint32_t *)(minimap + 0x30));
+    MenuManager_CollectItems((MenuManager *)(uintptr_t)(minimap), (MenuWindow *)(uintptr_t)(*(uint32_t *)(minimap + 0x30)));
     *(uint8_t *)(minimap + 0x27cd) = 0;
     *(uint8_t *)(minimap + 0x27ce) = 0;
     *(uint8_t *)(minimap + 0x27cc) = 0;
@@ -36,5 +39,6 @@ uint32_t MenuManager_OpenScreen(int32_t minimap, uint32_t screen, int32_t checkL
               (*(int32_t *)(minimap + 0x30));
     *(uint8_t *)(minimap + 0x27cf) = 0;
   }
-  return 0;
+  return;
+
 }

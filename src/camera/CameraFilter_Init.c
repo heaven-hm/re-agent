@@ -3,7 +3,7 @@
  *
  * Name      : CameraFilter_Init
  * Module    : camera
- * Signature : uint32_t CameraFilter_Init(void)
+ * Signature : void CameraFilter_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-uint32_t CameraFilter_Init(void)
+void CameraFilter_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -29,11 +29,11 @@ uint32_t CameraFilter_Init(void)
   uint16_t extraOutVar07;
   long double floatValue2;
 
-  Script_RegisterConstant(string_CAMERAFILTER_TYPE_NONE_00543e38,0);
-  Script_RegisterConstant(string_CAMERAFILTER_TYPE_LINE_00543e20,1);
-  Script_RegisterConstant(string_CAMERAFILTER_TYPE_BAND_00543e08,2);
-  Script_RegisterConstant(string_CAMERAFILTER_TYPE_BAND_UPDATE_00543de8,3);
-  Script_RegisterConstant(string_CAMERAFILTER_TYPE_HANDICAM_00543dcc,4);
+  Script_RegisterConstant((const char *)(uintptr_t)(string_CAMERAFILTER_TYPE_NONE_00543e38), (int)(0));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_CAMERAFILTER_TYPE_LINE_00543e20), (int)(1));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_CAMERAFILTER_TYPE_BAND_00543e08), (int)(2));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_CAMERAFILTER_TYPE_BAND_UPDATE_00543de8), (int)(3));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_CAMERAFILTER_TYPE_HANDICAM_00543dcc), (int)(4));
   rootType = Task_GetRootType(0,0);
   globalData_00543d4c = TaskType_New(string_LineFilter_00543dc0,0x38,rootType);
   rootType = Task_GetRootType(0,0);
@@ -57,25 +57,26 @@ uint32_t CameraFilter_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_00543d58) & 0xFFFFULL))),rootType);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00543d58) & 0xFFFFULL))),1,HandiCamFilter_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00543d58) & 0xFFFFULL))),2,HandiCamFilter_Delete);
-  globalData_00936010 = RenderMode_CreateMethod(string_DrawLineFilter_00543d80);
-  globalData_00935c00 = RenderMode_CreateMethod(string_DrawBandFilter_00543d70);
-  globalData_00935bfc = RenderMode_CreateMethod(string_DrawHandiCamFilter_00543d5c);
-  rootType = Direct3D_GetRenderMode(globalData_00936010,LineFilter_Render);
+  globalData_00936010 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DrawLineFilter_00543d80));
+  globalData_00935c00 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DrawBandFilter_00543d70));
+  globalData_00935bfc = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DrawHandiCamFilter_00543d5c));
+  rootType = Direct3D_GetRenderMode();
   RenderMode_SetMethod(rootType);
-  rootType = Direct3D_GetRenderMode(globalData_00935c00,DrawBandFilter);
+  rootType = Direct3D_GetRenderMode();
   RenderMode_SetMethod(rootType);
-  rootType = Direct3D_GetRenderMode(globalData_00935bfc,HandiCamFilter_Render);
+  rootType = Direct3D_GetRenderMode();
   RenderMode_SetMethod(rootType);
-  globalData_00936014 = Primitive_Register(string_LineFilter_00543dc0);
-  globalData_00936018 = Primitive_Register(string_WideScreenFilter_00543dac);
-  globalData_00935c0c = Primitive_Register(string_BandFilter_00543da0);
-  globalData_00935c08 = Primitive_Register(string_HandiCamFilter_00543d90);
-  Primitive_SetHandler(globalData_00936014,LineFilter_DrawPrim);
-  Primitive_SetHandler(globalData_00936018,WideScreenFilter_DrawPrim);
-  Primitive_SetHandler(globalData_00935c0c,BandFilter_DrawPrim);
-  Primitive_SetHandler(globalData_00935c08,HandiCamFilter_DrawPrim);
-  Random_Init(&globalData_00935bf0);
-  floatValue2 = (long double)Random_Float(&globalData_00935bf0);
+  globalData_00936014 = Primitive_Register((const char *)(uintptr_t)(string_LineFilter_00543dc0));
+  globalData_00936018 = Primitive_Register((const char *)(uintptr_t)(string_WideScreenFilter_00543dac));
+  globalData_00935c0c = Primitive_Register((const char *)(uintptr_t)(string_BandFilter_00543da0));
+  globalData_00935c08 = Primitive_Register((const char *)(uintptr_t)(string_HandiCamFilter_00543d90));
+  Primitive_SetHandler((int)(globalData_00936014), (void *)(uintptr_t)(LineFilter_DrawPrim));
+  Primitive_SetHandler((int)(globalData_00936018), (void *)(uintptr_t)(WideScreenFilter_DrawPrim));
+  Primitive_SetHandler((int)(globalData_00935c0c), (void *)(uintptr_t)(BandFilter_DrawPrim));
+  Primitive_SetHandler((int)(globalData_00935c08), (void *)(uintptr_t)(HandiCamFilter_DrawPrim));
+  Random_Init((Random *)(uintptr_t)(&globalData_00935bf0));
+  floatValue2 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00935bf0));
   _globalData_00936038 = (float)(floatValue2 * (long double)21600.0);
-  return 0;
+  return;
+
 }

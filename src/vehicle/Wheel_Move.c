@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Move
  * Module    : vehicle
- * Signature : uint32_t Wheel_Move(int32_t weight, uint32_t * valueA)
+ * Signature : void Wheel_Move(Wheel * w, PartMoveArg * a)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Wheel_Move(int32_t weight, uint32_t * valueA)
+void Wheel_Move(Wheel * w, PartMoveArg * a)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   float * floatPtr2;
   int16_t type;
@@ -111,8 +113,7 @@ uint32_t Wheel_Move(int32_t weight, uint32_t * valueA)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(weight + 0x6c));
   world = Game_GetWorld(weight,&stackDouble_18,(float)(radius * (long double)floatValue1));
   DynCube_Move(world);
-  Matrix_RotateEuler(&stackFloat_80,weight + 0x108,*(uint32_t *)(weight + 0x140),0,
-                     *(uint32_t *)(weight + 0x144));
+  Matrix_RotateEuler((Matrix *)(uintptr_t)(&stackFloat_80), (const Matrix *)(uintptr_t)(weight + 0x108), (float)(*(uint32_t *)(weight + 0x140)), (float)(0), (float)(*(uint32_t *)(weight + 0x144)));
   floatPtr2 = (float *)valueA[1];
   stackUint_58 = (double)((uint64_t)(((uint64_t)(stackFloat_7c * *floatPtr2 + stackFloat_64 * floatPtr2[2] + stackFloat_70 * floatPtr2[1]) << 32) | ((uint64_t)(stackFloat_80 * *floatPtr2 + stackFloat_68 * floatPtr2[2] + stackFloat_74 * floatPtr2[1]) & 0xFFFFFFFFULL)));
   stackUint_50 = (double)((uint64_t)(((uint64_t)(stackFloat_74 * floatPtr2[4] + stackFloat_68 * floatPtr2[5] + stackFloat_80 * floatPtr2[3]) << 32) | ((uint64_t)(stackFloat_78 * *floatPtr2 + stackFloat_60 * floatPtr2[2] + stackFloat_6c * floatPtr2[1]) & 0xFFFFFFFFULL)))
@@ -130,5 +131,6 @@ uint32_t Wheel_Move(int32_t weight, uint32_t * valueA)
     uintPtr8 = (uint64_t *)((int32_t)uintPtr8 + 4);
     uintPtr6 = uintPtr6 + 1;
   }
-  return 0;
+  return;
+
 }

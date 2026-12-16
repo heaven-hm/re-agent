@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeMagicObj_Hit
  * Module    : fx
- * Signature : uint32_t ExplodeMagicObj_Hit(int32_t object, int32_t arg)
+ * Signature : void ExplodeMagicObj_Hit(ExplodeMagicObj * o, HitArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeMagicObj_Hit(int32_t object, int32_t arg)
+void ExplodeMagicObj_Hit(ExplodeMagicObj * o, HitArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
   *(float *)(object + 0x13c) = *(float *)(arg + 4) + *(float *)(object + 0x13c);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIFireAtTask_Start
  * Module    : ai
- * Signature : uint32_t AIFireAtTask_Start(uint32_t aiState, int32_t valueA)
+ * Signature : void AIFireAtTask_Start(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "ai.h"
 
-uint32_t AIFireAtTask_Start(uint32_t aiState, int32_t valueA)
+void AIFireAtTask_Start(HumanAI * ai, AIAction * a)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
 
   intValue1 = *(int32_t *)(valueA + 0x28);
   *(CodePointer **)(valueA + 0x18) = AIFireAtTask_Update;
   *(uint8_t *)(intValue1 + 0x19) = 0;
   *(uint32_t *)(intValue1 + 0x14) = 0xffffffff;
-  return 0;
+  return;
+
 }

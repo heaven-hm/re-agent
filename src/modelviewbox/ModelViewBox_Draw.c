@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Draw
  * Module    : modelviewbox
- * Signature : uint32_t ModelViewBox_Draw(double moveValue)
+ * Signature : void ModelViewBox_Draw(ModelViewBox * mv)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "modelviewbox.h"
 
-uint32_t ModelViewBox_Draw(double moveValue)
+void ModelViewBox_Draw(ModelViewBox * mv)
 {
+  double moveValue = (double)igi_guest_addr((const void *)(mv));
   int32_t intValue1;
   uint16_t type;
   int32_t fade;
 
   intValue1 = (int32_t)moveValue;
-  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)moveValue + 0x44)));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)moveValue + 0x44))));
   moveValue = (float)(fade + -8) * 0.125;
   if (moveValue <= 0.0) {
     moveValue = 0.0;
   }
-  MenuWindow_DrawEnd(intValue1,0,moveValue,0);
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(intValue1), (float)(0), (float)(moveValue), (int)(0));
   type = MenuWindow_GetType();
   fade = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue1);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_GetVertexCount
  * Module    : render
- * Signature : int32_t ModelLod_GetVertexCount(int32_t length)
+ * Signature : int ModelLod_GetVertexCount(ModelLod * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "render.h"
 
-int32_t ModelLod_GetVertexCount(int32_t length)
+int ModelLod_GetVertexCount(ModelLod * l)
 {
-  return (int32_t)*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0xc)))) + 0x7c))));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  return (int)((int32_t)*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0xc)))) + 0x7c)))));
+
 }

@@ -21,7 +21,7 @@ uint32_t Soldier_DeleteHandler(int32_t human)
   uint32_t type;
 
   if (*(char *)(human + 0xd01) != '\0') {
-    BoneDynCubeObj_Deinit(human);
+    BoneDynCubeObj_Deinit((BoneDynCubeObj *)(uintptr_t)(human));
     world = Game_GetWorld(human);
     DynCube_Remove(world);
   }

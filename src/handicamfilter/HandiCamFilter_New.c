@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_New
  * Module    : handicamfilter
- * Signature : int32_t HandiCamFilter_New(uint32_t parent, uint32_t result, uint32_t group, uint32_t valueB, uint32_t depth)
+ * Signature : HandiCamFilter * HandiCamFilter_New(void * arg1, float r, float g, float b, float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "handicamfilter.h"
 
-int32_t HandiCamFilter_New(uint32_t parent, uint32_t result, uint32_t group, uint32_t valueB, uint32_t depth)
+HandiCamFilter * HandiCamFilter_New(void * arg1, float r, float g, float b, float arg5)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t result = (uint32_t)(r);
+  uint32_t group = (uint32_t)(g);
+  uint32_t valueB = (uint32_t)(b);
+  uint32_t depth = (uint32_t)(arg5);
   char mode;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -34,11 +39,12 @@ int32_t HandiCamFilter_New(uint32_t parent, uint32_t result, uint32_t group, uin
   uintValue3 = Timer_GetMs();
   *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x50)))) = uintValue3;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x30)))) = 0;
-  uintValue3 = Sprite_New(globalData_00936024);
+  uintValue3 = Sprite_New((const char *)(uintptr_t)(globalData_00936024));
   *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x30)))) = uintValue3;
   Sprite_Load(intValue2 + 0x34,globalData_00936020);
   if (mode == '\0') {
     Mem_ClearMode();
   }
-  return intValue2;
+  return (HandiCamFilter *)igi_guest_ptr((uint32_t)(intValue2));
+
 }

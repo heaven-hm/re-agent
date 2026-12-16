@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_MapHandler
  * Module    : terminal
- * Signature : uint32_t Terminal_MapHandler(int32_t object, int32_t arg)
+ * Signature : void Terminal_MapHandler(RigidDynCubeObj * o, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "terminal.h"
 
-uint32_t Terminal_MapHandler(int32_t object, int32_t arg)
+void Terminal_MapHandler(RigidDynCubeObj * o, char * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   long double radius;
 
@@ -41,8 +43,9 @@ uint32_t Terminal_MapHandler(int32_t object, int32_t arg)
   }
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
   *(float *)(arg + 0x14) = (float)(radius * (long double)floatValue1);
-  ComputerObject_DrawSprite(arg);
-  ComputerObject_DrawMarker(arg);
-  ComputerObject_DrawText(arg);
-  return 0;
+  ComputerObject_DrawSprite((MapQuery *)(uintptr_t)(arg));
+  ComputerObject_DrawMarker((MapQuery *)(uintptr_t)(arg));
+  ComputerObject_DrawText((MapQuery *)(uintptr_t)(arg));
+  return;
+
 }

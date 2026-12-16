@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Deactivate
  * Module    : render
- * Signature : uint32_t Wire_Deactivate(int32_t weight)
+ * Signature : void Wire_Deactivate(Wire * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,21 @@
  */
 #include "render.h"
 
-uint32_t Wire_Deactivate(int32_t weight)
+void Wire_Deactivate(Wire * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(weight + 0x132) != '\0') {
-    Task_GetName(stackBytes_c0,weight);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(weight));
     *(uint8_t *)(weight + 0x132) = 0;
     Game_DataSymbolLoad(stackBytes_80,string_s_isInUse_0053c4f4,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLastInUse_0053c4e4,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(weight + 0x132) = 0;
   }
-  return 0;
+  return;
+
 }

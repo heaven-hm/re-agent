@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_Changed
  * Module    : core
- * Signature : uint32_t LevelFlow_Changed(int32_t left)
+ * Signature : void LevelFlow_Changed(LevelFlow * lf)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_Changed(int32_t left)
+void LevelFlow_Changed(LevelFlow * lf)
 {
-  VarString_Bind(left + 0x7c,left);
-  VarString_Bind(left + 0xcc,left);
-  return 0;
+  int32_t left = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lf)))));
+  VarString_Bind((VarString *)(uintptr_t)(left + 0x7c), (Task *)(uintptr_t)(left));
+  VarString_Bind((VarString *)(uintptr_t)(left + 0xcc), (Task *)(uintptr_t)(left));
+  return;
+
 }

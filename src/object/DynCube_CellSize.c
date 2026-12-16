@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_CellSize
  * Module    : object
- * Signature : uint32_t DynCube_CellSize(uint32_t coordX0, uint32_t coordY0, uint32_t coordZ0, uint32_t coordX1, uint32_t coordY1, uint32_t coordZ1)
+ * Signature : unsigned int DynCube_CellSize(int x0, int y0, int z0, int x1, int y1, int z1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,20 @@
  */
 #include "object.h"
 
-uint32_t DynCube_CellSize(uint32_t coordX0, uint32_t coordY0, uint32_t coordZ0, uint32_t coordX1, uint32_t coordY1, uint32_t coordZ1)
+unsigned int DynCube_CellSize(int x0, int y0, int z0, int x1, int y1, int z1)
 {
+  uint32_t coordX0 = (uint32_t)(x0);
+  uint32_t coordY0 = (uint32_t)(y0);
+  uint32_t coordZ0 = (uint32_t)(z0);
+  uint32_t coordX1 = (uint32_t)(x1);
+  uint32_t coordY1 = (uint32_t)(y1);
+  uint32_t coordZ1 = (uint32_t)(z1);
   int32_t intValue1;
   uint32_t uintValue2;
 
   uintValue2 = coordX0 ^ coordX1 | coordY0 ^ coordY1 | coordZ0 ^ coordZ1;
   if (uintValue2 == 0) {
-    return 0x2000;
+    return (unsigned int)(0x2000);
   }
   intValue1 = 0x1f;
   if (uintValue2 != 0) {
@@ -31,10 +37,11 @@ uint32_t DynCube_CellSize(uint32_t coordX0, uint32_t coordY0, uint32_t coordZ0, 
   }
   uintValue2 = 1 << ((uint8_t)intValue1 & 0x1f);
   if (uintValue2 < 0x2000) {
-    return 0x2000;
+    return (unsigned int)(0x2000);
   }
   if (0x40000000 < uintValue2) {
     uintValue2 = 0x40000000;
   }
-  return uintValue2;
+  return (unsigned int)(uintValue2);
+
 }

@@ -30,7 +30,7 @@ uint32_t DisplayRender_ProcessCouldntsetrender(void)
   }
   Game_DataSymbolLoad(&stackUint_40c,string_Couldn_t_set_renderstate_005436d8);
   errorString = DDraw_GetErrorString(intValue1);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUint_40c,errorString);
+  Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackUint_40c, errorString);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

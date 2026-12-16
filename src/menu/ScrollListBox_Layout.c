@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Layout
  * Module    : menu
- * Signature : uint32_t ScrollListBox_Layout(int32_t listBox)
+ * Signature : void ScrollListBox_Layout(ScrollListBox * lb)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ScrollListBox_Layout(int32_t listBox)
+void ScrollListBox_Layout(ScrollListBox * lb)
 {
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
   char expr;
   uint32_t string;
   int32_t intValue3;
@@ -29,26 +30,26 @@ uint32_t ScrollListBox_Layout(int32_t listBox)
   long double floatValue10;
   int32_t stackInt_8;
 
-  ScrollListBox_Clear(listBox);
+  ScrollListBox_Clear((ScrollListBox *)(uintptr_t)(listBox));
   globalData_0057bbb0 = listBox;
-  expr = VarString_HasExpr(listBox + 0x12b0);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(listBox + 0x12b0));
   if (expr != '\0') {
-    VarString_EvalReal(listBox + 0x12b0,listBox);
+    VarString_EvalReal((VarString *)(uintptr_t)(listBox + 0x12b0), (Task *)(uintptr_t)(listBox));
   }
   globalData_0057bbb0 = 0;
   loadEvent = 0;
   if (0 < *(int32_t *)(listBox + 0x1254)) {
     uintPtr8 = (uint32_t *)(listBox + 0x98);
     do {
-      string = MenuManager_GetString(*(uint32_t *)(listBox + 0x44),uintPtr8 + -0x10);
+      string = MenuManager_GetString((MenuManager *)(uintptr_t)(*(uint32_t *)(listBox + 0x44)), (const char *)(uintptr_t)(uintPtr8 + -0x10));
       *uintPtr8 = string;
       loadEvent = loadEvent + 1;
       uintPtr8 = uintPtr8 + 0x12;
     } while (loadEvent < *(int32_t *)(listBox + 0x1254));
   }
-  expr = VarString_HasExpr(listBox + 0x1300);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(listBox + 0x1300));
   if (expr != '\0') {
-    floatValue10 = (long double)VarString_EvalReal(listBox + 0x1300,listBox);
+    floatValue10 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(listBox + 0x1300), (Task *)(uintptr_t)(listBox));
     loadEvent = *(int32_t *)(listBox + 0x1254);
     stackInt_8 = (int32_t)(int64_t)ROUND(floatValue10);
     intValue3 = 0;
@@ -79,10 +80,7 @@ label_0041c3f0:
   *(bool *)(listBox + 0x12a9) = intValue3 < loadEvent;
   if (intValue3 < loadEvent) {
     intValue9 = *(int32_t *)(*(int32_t *)(listBox + 0x13f4) + 0x28);
-    SlideBar_SetRange(*(int32_t *)(listBox + 0x13f4),
-                      (*(int32_t *)(listBox + 0x28) + *(int32_t *)(listBox + 0x20)) - intValue9,
-                      *(uint32_t *)(listBox + 0x24),0,*(int32_t *)(listBox + 0x2c),(loadEvent - intValue3) + 1
-                     );
+    SlideBar_SetRange((SlideBar *)(uintptr_t)(*(int32_t *)(listBox + 0x13f4)), (int)((*(int32_t *)(listBox + 0x28) + *(int32_t *)(listBox + 0x20)) - intValue9), (int)(*(uint32_t *)(listBox + 0x24)), (int)(0), (int)(*(int32_t *)(listBox + 0x2c)), (int)((loadEvent - intValue3) + 1));
     intValue9 = intValue9 + 2;
   }
   else {
@@ -114,5 +112,6 @@ label_0041c3f0:
       uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

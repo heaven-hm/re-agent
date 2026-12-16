@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Create
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_Create(int32_t length)
+ * Signature : void SCameraLens_Create(SCameraLens * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_Create(int32_t length)
+void SCameraLens_Create(SCameraLens * l)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
   float floatValue1;
   uint32_t taskList3;
   uint32_t maskType;
@@ -35,9 +36,9 @@ uint32_t SCameraLens_Create(int32_t length)
   stackUint_c = 0;
   stackUint_8 = 0;
   stackUint_4 = 0;
-  taskList3 = Game_GetTaskList3(length);
-  QTaskList_Add(taskList3);
-  QTaskList_Add(globalData_0057c18c,length);
+  taskList3 = Game_GetTaskList3();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)(globalData_0057c18c), (void *)(uintptr_t)(length));
   taskList3 = Game_GetWorld(length,0);
   RigidDynCubeObj_Init(taskList3);
   if (*(float *)(length + 0x9c) <= *(float *)(length + 0xa0)) {
@@ -83,5 +84,6 @@ uint32_t SCameraLens_Create(int32_t length)
   *(uint32_t *)(length + 0x25d8) = 0;
   *(uint32_t *)(length + 0x25dc) = 0;
   *(uint32_t *)(uintptr_t)(int64_t)((length + 0x25e0)) = 0;
-  return 0;
+  return;
+
 }

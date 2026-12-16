@@ -28,6 +28,6 @@ uint32_t HumanAI_SendSimple(uint32_t task, uint32_t type, uint32_t flags)
   localVar_8 = 0;
   localVar_c = 0;
   localVar_14 = flags;
-  HumanAI_Send(task,localVar_1c);
+  HumanAI_Send((Task *)(uintptr_t)(task), (AIMessage *)(uintptr_t)(localVar_1c));
   return 0;
 }

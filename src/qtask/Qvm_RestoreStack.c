@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_RestoreStack
  * Module    : qtask
- * Signature : uint32_t Qvm_RestoreStack(int32_t virtualMachine)
+ * Signature : void Qvm_RestoreStack(Qvm * vm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_RestoreStack(int32_t virtualMachine)
+void Qvm_RestoreStack(Qvm * vm)
 {
+  int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
   *((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) = globalData_00a44304;
   *((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18)))) = globalData_00a442f0;
-  return 0;
+  return;
+
 }

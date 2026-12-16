@@ -3,7 +3,7 @@
  *
  * Name      : Siren_Delete
  * Module    : world
- * Signature : uint32_t Siren_Delete(int32_t text)
+ * Signature : void Siren_Delete(Siren * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "world.h"
 
-uint32_t Siren_Delete(int32_t text)
+void Siren_Delete(Siren * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint32_t type;
 
   type = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(text);
-  VarString_Free(text + 0x278);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(text + 0x278));
+  return;
+
 }

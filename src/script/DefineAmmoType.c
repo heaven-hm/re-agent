@@ -3,7 +3,7 @@
  *
  * Name      : DefineAmmoType
  * Module    : script
- * Signature : uint32_t DefineAmmoType(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * DefineAmmoType(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineAmmoType(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * DefineAmmoType(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint32_t argInt;
   int32_t intValue2;
   uint8_t ** uintPtrPtr3;
@@ -24,30 +27,30 @@ uint32_t DefineAmmoType(uint32_t * out, uint32_t data, uint32_t args)
   uint8_t * stackPtrArray_98 [6];
   uint8_t stackBytes_80 [128];
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   *(uint32_t *)(&globalData_005be3e0 + globalData_005c10e4 * 0x168) = argInt;
   Script_GetArgString(args,1,stackBytes_80,0x80);
-  Script_RegisterConstant(stackBytes_80,*(uint32_t *)(&globalData_005be3e0 + globalData_005c10e4 * 0x168));
+  Script_RegisterConstant((const char *)(uintptr_t)(stackBytes_80), (int)(*(uint32_t *)(&globalData_005be3e0 + globalData_005c10e4 * 0x168)));
   Script_GetArgString(args,2,&globalData_005be408 + globalData_005c10e4 * 0x168,0x20);
   Script_GetArgString(args,3,&globalData_005be428 + globalData_005c10e4 * 0x168,0x100);
-  argInt = Script_GetArgInt(args,4);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(4));
   *(uint32_t *)(&globalData_005be3e4 + globalData_005c10e4 * 0x168) = argInt;
-  argReal = (long double)Script_GetArgReal(args,5);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(5));
   *(float *)(&globalData_005be404 + globalData_005c10e4 * 0x168) = (float)argReal;
-  argInt = Script_GetArgInt(args,6);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(6));
   *(uint32_t *)(&globalData_005be3e8 + globalData_005c10e4 * 0x168) = argInt;
-  argInt = Script_GetArgInt(args,7);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(7));
   *(uint32_t *)(&globalData_005be3ec + globalData_005c10e4 * 0x168) = argInt;
-  argInt = Script_GetArgInt(args,8);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(8));
   *(uint32_t *)(&globalData_005be3f0 + globalData_005c10e4 * 0x168) = argInt;
-  argInt = Script_GetArgInt(args,9);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(9));
   *(uint32_t *)(&globalData_005be3f4 + globalData_005c10e4 * 0x168) = argInt;
-  argInt = Script_GetArgInt(args,10);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(10));
   *(uint32_t *)(&globalData_005be3f8 + globalData_005c10e4 * 0x168) = argInt;
-  argInt = Script_GetArgInt(args,0xb);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0xb));
   intValue2 = globalData_005c10e4;
   *(uint32_t *)(&globalData_005be3fc + globalData_005c10e4 * 0x168) = argInt;
-  argInt = Script_GetArgInt(args,0xc);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0xc));
   *(uint32_t *)(&globalData_005be400 + intValue2 * 0x168) = argInt;
   Script_GetArgString(args,0xd,&globalData_005be528 + intValue2 * 0x168,0x10);
   Script_GetArgString(args,0xe,&globalData_005be538 + globalData_005c10e4 * 0x168,0x10);
@@ -62,5 +65,6 @@ uint32_t DefineAmmoType(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr3 = uintPtrPtr3 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

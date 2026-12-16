@@ -3,7 +3,7 @@
  *
  * Name      : Body_AllocForces
  * Module    : human
- * Signature : uint32_t Body_AllocForces(int32_t valueB, int32_t count)
+ * Signature : void Body_AllocForces(Body * b, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,19 @@
  */
 #include "human.h"
 
-uint32_t Body_AllocForces(int32_t valueB, int32_t count)
+void Body_AllocForces(Body * b, int arg2)
 {
+  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
+  int32_t count = (int32_t)(arg2);
   uint32_t alloc;
 
   *((int32_t *)igi_ptr((uintptr_t)((valueB + 0x58)))) = count;
   if (count < 1) {
     *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x54)))) = 0;
-    return 0;
+    return;
   }
   alloc = Mem_Alloc(count * 0x18,4);
   *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x54)))) = alloc;
-  return 0;
+  return;
+
 }

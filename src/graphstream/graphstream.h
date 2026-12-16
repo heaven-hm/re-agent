@@ -14,32 +14,31 @@ extern "C" {
 #endif
 
 uint32_t GraphStream_AddHandler();
-uint32_t * GraphStream_Find();
+GraphStreamHandler * GraphStream_Find(int arg1);
 int32_t GraphStream_Hash();
-uint32_t GraphStream_PeekByte();
-uint32_t GraphStream_ReadBlob();
-uint32_t GraphStream_ReadByte();
-uint32_t GraphStream_ReadDouble();
-uint32_t GraphStream_ReadFloat();
-uint32_t GraphStream_ReadInt();
-uint32_t GraphStream_ReadShort();
+int GraphStream_PeekByte(GraphStream * s);
+char GraphStream_ReadBlob(GraphStream * s, void * arg2, int arg3);
+char GraphStream_ReadByte(GraphStream * s, uint8_t * arg2);
+char GraphStream_ReadDouble(GraphStream * s, double * out);
+char GraphStream_ReadFloat(GraphStream * s, float * arg2);
+char GraphStream_ReadInt(GraphStream * s, int * arg2);
+char GraphStream_ReadShort(GraphStream * s, uint16_t * out);
 uint32_t GraphStream_ReadString();
-uint32_t GraphStream_ReadValue();
-uint32_t GraphStream_ReadVec3d();
-uint32_t GraphStream_Skip();
-uint32_t GraphStream_WriteBlob();
+void GraphStream_ReadValue(GraphStreamValue * v, void * arg2, int arg3);
+char GraphStream_ReadVec3d(GraphStream * s, Vec3d * arg2);
+void GraphStream_Skip(GraphStream * s, int arg2);
+char GraphStream_WriteBlob(GraphStream * s, const void * arg2, int arg3);
 uint32_t GraphStream_WriteByte();
 uint32_t GraphStream_WriteDouble();
-uint32_t GraphStream_WriteFloat();
-uint32_t GraphStream_WriteInt();
-uint32_t GraphStream_WriteShort();
-uint32_t GraphStream_WriteString();
-uint32_t GraphStream_WriteUByte();
-uint32_t GraphStream_WriteUInt();
-uint32_t GraphStream_WriteUShort();
-uint32_t GraphStream_WriteValue();
-uint32_t GraphStream_WriteVec3d();
-
+char GraphStream_WriteFloat(GraphStream * s, float v);
+char GraphStream_WriteInt(GraphStream * s, int v);
+char GraphStream_WriteShort(GraphStream * s, int16_t v);
+char GraphStream_WriteString(GraphStream * s, const char * v);
+char GraphStream_WriteUByte(GraphStream * s, uint8_t v);
+char GraphStream_WriteUInt(GraphStream * s, uint32_t v);
+char GraphStream_WriteUShort(GraphStream * s, uint16_t v);
+void GraphStream_WriteValue(GraphStream * s, const char * arg2, int arg3, const void * arg4, int arg5);
+char GraphStream_WriteVec3d(GraphStream * s, const Vec3d * v);
 #ifdef __cplusplus
 }
 #endif

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_FlashbangHandler
  * Module    : human
- * Signature : uint32_t HumanPlayer_FlashbangHandler(int32_t human, uint32_t * entry)
+ * Signature : void HumanPlayer_FlashbangHandler(HumanPlayer * h, HumanFlash * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_FlashbangHandler(int32_t human, uint32_t * entry)
+void HumanPlayer_FlashbangHandler(HumanPlayer * h, HumanFlash * e)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
   double * doublePtr1;
   long double floatValue2;
   double stackDouble_30;
@@ -26,17 +28,18 @@ uint32_t HumanPlayer_FlashbangHandler(int32_t human, uint32_t * entry)
   double stackDouble_10;
   double stackDouble_8;
 
-  HumanView_GetEye(&stackDouble_30,*(uint32_t *)(human + 0x4ec));
+  HumanView_GetEye((double *)(uintptr_t)(&stackDouble_30), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
   doublePtr1 = (double *)*entry;
   stackDouble_18 = *doublePtr1 - stackDouble_30;
   stackDouble_10 = doublePtr1[1] - stackDouble_28;
   stackDouble_8 = doublePtr1[2] - stackDouble_20;
-  floatValue2 = (long double)Vec3d_Length(&stackDouble_18);
+  floatValue2 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&stackDouble_18));
   if (floatValue2 < (long double)102400.0) {
     *(uint32_t *)(human + 0xdc8) = 0x3f800000;
   }
   if (floatValue2 - (long double)(float)entry[1] < (long double)0.0) {
     *(uint32_t *)(human + 0xddc) = 0x40000000;
   }
-  return 0;
+  return;
+
 }

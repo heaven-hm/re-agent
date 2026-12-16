@@ -3,7 +3,7 @@
  *
  * Name      : Car_GetGunnerPos
  * Module    : vehicle
- * Signature : uint32_t Car_GetGunnerPos(int32_t count, double * position, uint32_t * matrix)
+ * Signature : void Car_GetGunnerPos(Car * c, Vec3d * pos, Matrix * m)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_GetGunnerPos(int32_t count, double * position, uint32_t * matrix)
+void Car_GetGunnerPos(Car * c, Vec3d * pos, Matrix * m)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -26,9 +29,10 @@ uint32_t Car_GetGunnerPos(int32_t count, double * position, uint32_t * matrix)
     uintPtr2 = uintPtr2 + 1;
     matrix = matrix + 1;
   }
-  Model_GetPoint(position,count,8);
+  Model_GetPoint((int *)(uintptr_t)(position), (ModelTask *)(uintptr_t)(count), (int)(8));
   *position = *(double *)(count + 0x20) + *position;
   position[1] = *(double *)(count + 0x28) + position[1];
   position[2] = *(double *)(count + 0x30) + position[2];
-  return 0;
+  return;
+
 }

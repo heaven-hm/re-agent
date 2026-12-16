@@ -3,7 +3,7 @@
  *
  * Name      : TerrainModules_Shutdown
  * Module    : world
- * Signature : uint32_t TerrainModules_Shutdown(void)
+ * Signature : void TerrainModules_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 0.875, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t TerrainModules_Shutdown(void)
+void TerrainModules_Shutdown(void)
 {
   TransparencyList_Shutdown();
   HazeLayer_Close();
@@ -27,5 +27,6 @@ uint32_t TerrainModules_Shutdown(void)
   Debug_Log();
   QCube_FreeTables();
   WorldModules_Shutdown();
-  return 0;
+  return;
+
 }

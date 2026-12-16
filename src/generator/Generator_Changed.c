@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Changed
  * Module    : generator
- * Signature : uint32_t Generator_Changed(int32_t group, uint32_t arg)
+ * Signature : void Generator_Changed(Generator * g, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "generator.h"
 
-uint32_t Generator_Changed(int32_t group, uint32_t arg)
+void Generator_Changed(Generator * g, void * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t changedEvent;
   uint32_t type;
 
   changedEvent = Param_GetChangedEvent();
   type = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(group,arg);
-  VarString_Bind(group + 0x240,group);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(group + 0x240), (Task *)(uintptr_t)(group));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Train_CreateHandler
  * Module    : vehicle
- * Signature : uint32_t Train_CreateHandler(int32_t task)
+ * Signature : void Train_CreateHandler(Train * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_CreateHandler(int32_t task)
+void Train_CreateHandler(Train * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t * ptrVal1;
   float floatValue2;
   uint32_t world;
@@ -78,9 +79,10 @@ uint32_t Train_CreateHandler(int32_t task)
   DynCube_Add(world);
   world = SoundParams_New(2);
   *(uint32_t *)(task + 0x884) = world;
-  Vehicle_Init(task);
+  Vehicle_Init((Vehicle *)(uintptr_t)(task));
   *(uint32_t *)(task + 0x888) = 0xffffffff;
   *(uint32_t *)(task + 0x88c) = 0;
-  VarString_Init(task + 0x890);
-  return 0;
+  VarString_Init((VarString *)(uintptr_t)(task + 0x890));
+  return;
+
 }

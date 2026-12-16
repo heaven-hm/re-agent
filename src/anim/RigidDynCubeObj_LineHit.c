@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_LineHit
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_LineHit(int32_t object, uint32_t * quat)
+ * Signature : void RigidDynCubeObj_LineHit(RigidDynCubeObj * obj, CollLineQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_LineHit(int32_t object, uint32_t * quat)
+void RigidDynCubeObj_LineHit(RigidDynCubeObj * obj, CollLineQuery * q)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -650,5 +652,6 @@ label_004c2f3d:
       }
     }
   }
-  return 0;
+  return;
+
 }

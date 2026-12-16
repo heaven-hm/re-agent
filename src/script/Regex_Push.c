@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Push
  * Module    : script
- * Signature : uint32_t Regex_Push(int32_t stack, int32_t * top, int32_t state, int32_t position, int32_t groups, int32_t depth)
+ * Signature : void Regex_Push(RegexFrame * arg1, int * arg2, int arg3, int pos, int arg5, int arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "script.h"
 
-uint32_t Regex_Push(int32_t stack, int32_t * top, int32_t state, int32_t position, int32_t groups, int32_t depth)
+void Regex_Push(RegexFrame * arg1, int * arg2, int arg3, int pos, int arg5, int arg6)
 {
+  int32_t stack = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t * top = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t state = (int32_t)(arg3);
+  int32_t position = (int32_t)(pos);
+  int32_t groups = (int32_t)(arg5);
+  int32_t depth = (int32_t)(arg6);
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
@@ -27,7 +33,7 @@ uint32_t Regex_Push(int32_t stack, int32_t * top, int32_t state, int32_t positio
       (*(int32_t *)(intValue3 + -0xc) == position + -1)) && (*(int32_t *)(intValue3 + -0x14) == depth)) {
     *(int32_t *)(intValue3 + -4) = *(int32_t *)(intValue3 + -4) + 1;
     *(int32_t *)(intValue3 + -0xc) = *(int32_t *)(intValue3 + -0xc) + 1;
-    return 0;
+    return;
   }
   intValue3 = intValue2 + 1;
   ptrVal1 = (int32_t *)(stack + intValue2 * 0x14);
@@ -40,5 +46,6 @@ uint32_t Regex_Push(int32_t stack, int32_t * top, int32_t state, int32_t positio
     globalData_0093aad8 = intValue3;
   }
   *top = intValue3;
-  return 0;
+  return;
+
 }

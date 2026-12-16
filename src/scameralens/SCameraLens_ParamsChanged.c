@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_ParamsChanged
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_ParamsChanged(int32_t length)
+ * Signature : void SCameraLens_ParamsChanged(SCameraLens * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_ParamsChanged(int32_t length)
+void SCameraLens_ParamsChanged(SCameraLens * l)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
   float floatValue1;
   int32_t intValue2;
   int32_t find;
@@ -30,11 +31,11 @@ uint32_t SCameraLens_ParamsChanged(int32_t length)
   double stackDouble_8;
 
   intValue2 = *(int32_t *)(length + 0x25d0);
-  find = VirModel_Find(intValue2 + 0x128);
+  find = VirModel_Find((const char *)(uintptr_t)(intValue2 + 0x128));
   if (find != 0) {
-    RigidDynCubeObj_SetModel(length,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(length), (void **)(uintptr_t)(find));
   }
-  Model_GetPoint(&stackDouble_18,*(uint32_t *)(length + 0x25d0),0);
+  Model_GetPoint((int *)(uintptr_t)(&stackDouble_18), (ModelTask *)(uintptr_t)(*(uint32_t *)(length + 0x25d0)), (int)(0));
   stackDouble_18 = stackDouble_18 + *(double *)(intValue2 + 0x20);
   stackDouble_10 = stackDouble_10 + *(double *)(intValue2 + 0x28);
   stackDouble_8 = stackDouble_8 + *(double *)(intValue2 + 0x30);
@@ -63,9 +64,8 @@ uint32_t SCameraLens_ParamsChanged(int32_t length)
   position = *(uint32_t *)(intValue2 + 0x120);
   *(uint32_t *)(length + 0xf0) = position;
   Matrix_SetEuler
-            ((uint32_t *)(length + 0x70),position,0,
-             *(float *)(intValue2 + 0x108) + *(float *)(intValue2 + 0x124));
-  Model_GetPoint(&stackDouble_18,length,1);
+            ((Matrix *)(uintptr_t)((uint32_t *)(length + 0x70)), (float)(position), (float)(0), (float)(*(float *)(intValue2 + 0x108) + *(float *)(intValue2 + 0x124)));
+  Model_GetPoint((int *)(uintptr_t)(&stackDouble_18), (ModelTask *)(uintptr_t)(length), (int)(1));
   stackDouble_18 = stackDouble_18 + *(double *)(length + 0x20);
   stackDouble_10 = stackDouble_10 + *(double *)(length + 0x28);
   stackDouble_8 = stackDouble_8 + *(double *)(length + 0x30);
@@ -88,5 +88,6 @@ uint32_t SCameraLens_ParamsChanged(int32_t length)
   *(double *)(length + 0x158) = (double)((float)((int32_t)*(int16_t *)(intValue2 + 0x156) / 2) * 0.017453292)
   ;
   *(double *)(length + 0x160) = (double)(*(float *)(intValue2 + 0x158) * 4096.0);
-  return 0;
+  return;
+
 }

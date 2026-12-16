@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_Find
  * Module    : graphstream
- * Signature : uint32_t * GraphStream_Find(int32_t hash)
+ * Signature : GraphStreamHandler * GraphStream_Find(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "graphstream.h"
 
-uint32_t * GraphStream_Find(int32_t hash)
+GraphStreamHandler * GraphStream_Find(int arg1)
 {
+  int32_t hash = (int32_t)(arg1);
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -26,11 +27,12 @@ uint32_t * GraphStream_Find(int32_t hash)
   while( true ) {
     uintPtr1 = uintPtr3;
     if (uintPtr1 == (uint32_t *)0x0) {
-      return (uint32_t *)0x0;
+      return (GraphStreamHandler *)((uint32_t *)0x0);
     }
     if (uintPtr2[2] == hash) break;
     uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
     uintPtr2 = uintPtr1;
   }
-  return uintPtr2;
+  return (GraphStreamHandler *)(uintPtr2);
+
 }

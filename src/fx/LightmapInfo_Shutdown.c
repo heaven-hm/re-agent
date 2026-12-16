@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_Shutdown
  * Module    : fx
- * Signature : uint32_t LightmapInfo_Shutdown(void)
+ * Signature : void LightmapInfo_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,21 @@
  */
 #include "fx.h"
 
-uint32_t LightmapInfo_Shutdown(void)
+void LightmapInfo_Shutdown(void)
 {
   uint16_t extraOutVar;
 
   Lightmap_FreeBuffers();
-  Mem_Free(globalData_00a83b28);
+  Mem_Free((void *)(uintptr_t)(globalData_00a83b28));
   globalData_00a83b28 = 0;
-  Scene_Free(&globalData_00a83980);
+  Scene_Free((Scene *)(uintptr_t)(&globalData_00a83980));
   TaskEvent_Free(globalData_00a83b44);
   TaskEvent_Free(globalData_00a8397c);
   TaskEvent_Free(globalData_00a83a18);
-  Pool_Free(&globalData_00a83cf8);
-  Pool_Free(&globalData_00a83a00);
-  QTaskList_Free(globalData_00a83b3c);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f040) & 0xFFFFULL))));
-  return 0;
+  Pool_Free((Pool *)(uintptr_t)(&globalData_00a83cf8));
+  Pool_Free((Pool *)(uintptr_t)(&globalData_00a83a00));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83b3c));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f040) & 0xFFFFULL)))));
+  return;
+
 }

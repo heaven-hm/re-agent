@@ -145,6 +145,8 @@ void render_readback(Surface *s);
 /* Draw the surface's guest memory over the whole render target. */
 void render_writeback(Surface *s);
 void render_texture_release(Surface *s);
+/* Unbind a surface from any D3D texture stages before destruction. */
+void d3dd_unbind_surface(const Surface *s);
 /* Make sure the texture object matches the guest pixels. */
 uint32_t render_texture_get(Surface *s);
 

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_PreDelete
  * Module    : graph
- * Signature : uint32_t Graph_PreDelete(int32_t group)
+ * Signature : void Graph_PreDelete(Graph * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "graph.h"
 
-uint32_t Graph_PreDelete(int32_t group)
+void Graph_PreDelete(Graph * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -33,13 +34,13 @@ label_004fadf0:
       intValue5 = 0;
       if (0 < *((int32_t *)igi_ptr((uintptr_t)((group + 0x58))))) {
         do {
-          node = Graph_GetNode(group,intValue5);
+          node = Graph_GetNode((Graph *)(uintptr_t)(group), (int)(intValue5));
           if (node != 0) {
             ptrVal6 = ((int32_t *)igi_ptr((uintptr_t)((node + 0x13c))));
             node = 0x40;
             do {
               if (*ptrVal6 != 0) {
-                GraphLink_Free(*ptrVal6);
+                GraphLink_Free((GraphLink *)(uintptr_t)(*ptrVal6));
               }
               ptrVal6 = ptrVal6 + 1;
               node = node + -1;
@@ -48,15 +49,16 @@ label_004fadf0:
           intValue5 = intValue5 + 1;
         } while (intValue5 < *((int32_t *)igi_ptr((uintptr_t)((group + 0x58)))));
       }
-      return 0;
+      return;
     }
     if ((((int32_t *)igi_ptr((uintptr_t)(uintPtr2[2]))) != (int32_t *)0x0) && (*((int32_t *)igi_ptr((uintptr_t)(uintPtr2[2]))) == group)) {
-      TaskRef_Remove(uintPtr2[2]);
-      List_Remove(uintPtr2);
-      Mem_Free(uintPtr2);
+      TaskRef_Remove((Task **)(uintptr_t)(uintPtr2[2]));
+      List_Remove((Node *)(uintptr_t)(uintPtr2));
+      Mem_Free((void *)(uintptr_t)(uintPtr2));
       goto label_004fadf0;
     }
     uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
     uintPtr2 = uintPtr1;
   } while( true );
+
 }

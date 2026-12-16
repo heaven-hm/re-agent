@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_Close
  * Module    : vehicle
- * Signature : uint32_t Rotor_Close(void)
+ * Signature : void Rotor_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_Close(void)
+void Rotor_Close(void)
 {
-  TaskType_Free(globalData_0057bd10);
-  Primitive_Unregister(globalData_0057bd14);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_0057bd10));
+  Primitive_Unregister((int)(globalData_0057bd14));
+  return;
+
 }

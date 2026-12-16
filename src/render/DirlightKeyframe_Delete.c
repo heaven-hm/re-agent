@@ -3,7 +3,7 @@
  *
  * Name      : DirlightKeyframe_Delete
  * Module    : render
- * Signature : uint32_t DirlightKeyframe_Delete(int32_t itemIndex)
+ * Signature : void DirlightKeyframe_Delete(DirlightKeyframe * k)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t DirlightKeyframe_Delete(int32_t itemIndex)
+void DirlightKeyframe_Delete(DirlightKeyframe * k)
 {
+  int32_t itemIndex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((k)))));
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((itemIndex + 0x14)))) + 0x5c)))) = 0xff7fffff;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Attach
  * Module    : editrigidobj
- * Signature : uint32_t EditRigidObj_Attach(int32_t object)
+ * Signature : void EditRigidObj_Attach(EditRigidObj * o)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "editrigidobj.h"
 
-uint32_t EditRigidObj_Attach(int32_t object)
+void EditRigidObj_Attach(EditRigidObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   double doubleValue1;
   uint32_t type;
   int32_t ancestor;
@@ -35,7 +36,7 @@ uint32_t EditRigidObj_Attach(int32_t object)
   int32_t localVar_c;
 
   type = RigidDynCubeObj_GetType();
-  ancestor = Task_FindAncestor(object,type);
+  ancestor = Task_FindAncestor((Task *)(uintptr_t)(object), (uint16_t)(type));
   if (ancestor == 0) {
     *(uint32_t *)(object + 0x158) = 0;
     *(uint32_t *)(object + 0x160) = 0;
@@ -53,7 +54,7 @@ uint32_t EditRigidObj_Attach(int32_t object)
     *(uint32_t *)(object + 0x18c) = 0;
     *(uint32_t *)(object + 400) = 0x3f800000;
     *(uint32_t *)(object + 0x194) = 0;
-    return 0;
+    return;
   }
   doublePtr7 = (double *)(object + 0x158);
   *doublePtr7 = *(double *)(object + 0xf0) - *(double *)(ancestor + 0x20);
@@ -119,5 +120,6 @@ uint32_t EditRigidObj_Attach(int32_t object)
     floatPtr6 = floatPtr6 + 1;
     floatPtr9 = floatPtr9 + 1;
   }
-  return 0;
+  return;
+
 }

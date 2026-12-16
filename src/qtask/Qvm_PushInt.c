@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PushInt
  * Module    : qtask
- * Signature : uint32_t Qvm_PushInt(int32_t virtualMachine, uint32_t value)
+ * Signature : void Qvm_PushInt(Qvm * vm, int v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_PushInt(int32_t virtualMachine, uint32_t value)
+void Qvm_PushInt(Qvm * vm, int v)
 {
+  int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
+  uint32_t value = (uint32_t)(v);
   int32_t intValue1;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) + -1;
@@ -24,5 +26,6 @@ uint32_t Qvm_PushInt(int32_t virtualMachine, uint32_t value)
   *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) = intValue1;
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x28)))) + intValue1 * 4)))) = 1;
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x24)))) + *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18)))) * 4)))) = value;
-  return 0;
+  return;
+
 }

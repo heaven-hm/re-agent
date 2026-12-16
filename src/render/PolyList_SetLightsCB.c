@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_SetLightsCB
  * Module    : render
- * Signature : uint32_t PolyList_SetLightsCB(void)
+ * Signature : void PolyList_SetLightsCB(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t PolyList_SetLightsCB(void)
+void PolyList_SetLightsCB(void)
 {
   float * floatPtr1;
   int32_t intValue2;
@@ -98,5 +98,6 @@ uint32_t PolyList_SetLightsCB(void)
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,7,globalData_00bcad78);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0xe,0);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x17,4);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPushB
  * Module    : qtask
- * Signature : uint32_t Qvm_OpPushB(int32_t * virtualMachine)
+ * Signature : void Qvm_OpPushB(Qvm * vm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpPushB(int32_t * virtualMachine)
+void Qvm_OpPushB(Qvm * vm)
 {
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
   if (*((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) == '\x03') {
-    Qvm_PushInt(virtualMachine,(int32_t)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))))[1]);
+    Qvm_PushInt((Qvm *)(uintptr_t)(virtualMachine), (int)((int32_t)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))))[1]));
     virtualMachine[5] = virtualMachine[5] + 2;
-    return 0;
+    return;
   }
-  Error_Show(string_Internal_error_00547c20);
+  Error_Show((const char *)(uintptr_t)(string_Internal_error_00547c20));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

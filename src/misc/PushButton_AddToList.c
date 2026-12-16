@@ -3,7 +3,7 @@
  *
  * Name      : PushButton_AddToList
  * Module    : misc
- * Signature : uint32_t PushButton_AddToList(int32_t valueB, uint32_t list)
+ * Signature : void PushButton_AddToList(PushButton * b, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "misc.h"
 
-uint32_t PushButton_AddToList(int32_t valueB, uint32_t list)
+void PushButton_AddToList(PushButton * b, void * arg2)
 {
+  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
+  uint32_t list = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78)))) != 0) {
     *((int32_t *)igi_ptr((uintptr_t)((valueB + 0x74)))) = valueB;
-    Text_GetRect(*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78)))),valueB + 0x5c);
-    MenuItemTask_AddToList(list,valueB + 0x54);
+    Text_GetRect((Text *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78))))), (float *)(uintptr_t)(valueB + 0x5c));
+    MenuItemTask_AddToList((ItemList **)(uintptr_t)(list), (ItemNode *)(uintptr_t)(valueB + 0x54));
   }
-  return 0;
+  return;
+
 }

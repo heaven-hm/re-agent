@@ -3,7 +3,7 @@
  *
  * Name      : Gun_AddHandler
  * Module    : weapon
- * Signature : uint32_t Gun_AddHandler(int32_t group, uint32_t arg)
+ * Signature : void Gun_AddHandler(Gun * g, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_AddHandler(int32_t group, uint32_t arg)
+void Gun_AddHandler(Gun * g, void * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t event0;
   uint32_t type;
 
@@ -27,5 +29,6 @@ uint32_t Gun_AddHandler(int32_t group, uint32_t arg)
     (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(group,arg);
     *(uint8_t *)(group + 0xf0) = 1;
   }
-  return 0;
+  return;
+
 }

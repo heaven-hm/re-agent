@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Changed
  * Module    : menu
- * Signature : uint32_t TypeWriterBox_Changed(int32_t typewriter, uint32_t arg)
+ * Signature : void TypeWriterBox_Changed(TypeWriterBox * tw, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t TypeWriterBox_Changed(int32_t typewriter, uint32_t arg)
+void TypeWriterBox_Changed(TypeWriterBox * tw, void * arg2)
 {
+  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(tw));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t font;
   uint32_t string;
   uint32_t changedEvent;
@@ -36,7 +38,7 @@ uint32_t TypeWriterBox_Changed(int32_t typewriter, uint32_t arg)
   ptrVal5 = ptrVal9;
   do {
     if (*ptrVal5 != 0) {
-      Text_Free(*ptrVal5);
+      Text_Free((Text *)(uintptr_t)(*ptrVal5));
     }
     ptrVal5 = ptrVal5 + 1;
     intValue7 = intValue7 + -1;
@@ -49,9 +51,9 @@ uint32_t TypeWriterBox_Changed(int32_t typewriter, uint32_t arg)
     charPtrPtr6 = apcStack_10;
     intValue7 = 4;
     do {
-      font = MenuManager_FindFont(intValue8,*charPtrPtr6);
+      font = MenuManager_FindFont((MenuManager *)(uintptr_t)(intValue8), (const char *)(uintptr_t)(*charPtrPtr6));
       if (font != 0) {
-        font = Text_New(font,0,0,&globalData_00567c74);
+        font = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(&globalData_00567c74));
         *ptrVal9 = font;
         *(uint32_t *)(font + 0x20) = 0;
       }
@@ -68,7 +70,7 @@ uint32_t TypeWriterBox_Changed(int32_t typewriter, uint32_t arg)
           *(uint32_t *)(font + 0x20) = *(uint32_t *)(font + 0x1c);
         }
         else {
-          string = MenuManager_GetString(*(uint32_t *)(typewriter + 0x44),*(uint32_t *)(font + 0x1c));
+          string = MenuManager_GetString((MenuManager *)(uintptr_t)(*(uint32_t *)(typewriter + 0x44)), (const char *)(uintptr_t)(*(uint32_t *)(font + 0x1c)));
           *(uint32_t *)(font + 0x20) = string;
         }
         intValue8 = intValue8 + 1;
@@ -79,5 +81,6 @@ uint32_t TypeWriterBox_Changed(int32_t typewriter, uint32_t arg)
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(typewriter,arg);
-  return 0;
+  return;
+
 }

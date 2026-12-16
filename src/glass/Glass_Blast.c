@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Blast
  * Module    : glass
- * Signature : uint32_t Glass_Blast(int32_t group, int32_t arg)
+ * Signature : void Glass_Blast(Glass * g, BlastArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "glass.h"
 
-uint32_t Glass_Blast(int32_t group, int32_t arg)
+void Glass_Blast(Glass * g, BlastArg * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   long double floatValue2;
   double stackDouble_18;
@@ -44,8 +46,8 @@ uint32_t Glass_Blast(int32_t group, int32_t arg)
   if ((floatValue2 != (long double)0.0) && (*(char *)(group + 0x144) == '\0')) {
     *(uint8_t *)(group + 0x144) = 1;
     GlassShatter_SpawnFrom
-              (*(uint32_t *)(group + 0x6c),(float *)(group + 0x70),(double *)(group + 0x20),
-               *(uint32_t *)(arg + 4),*(uint32_t *)(arg + 0x10),0x43cccccd);
+              ((void **)(uintptr_t)(*(uint32_t *)(group + 0x6c)), (const Matrix *)(uintptr_t)((float *)(group + 0x70)), (const Vec3d *)(uintptr_t)((double *)(group + 0x20)), (const Vec3d *)(uintptr_t)(*(uint32_t *)(arg + 4)), (float)(*(uint32_t *)(arg + 0x10)), (float)(0x43cccccd));
   }
-  return 0;
+  return;
+
 }

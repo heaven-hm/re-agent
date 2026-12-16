@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_MoveHandler
  * Module    : world
- * Signature : uint32_t Elevator_MoveHandler(int32_t entry)
+ * Signature : void Elevator_MoveHandler(Elevator * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "world.h"
 
-uint32_t Elevator_MoveHandler(int32_t entry)
+void Elevator_MoveHandler(Elevator * e)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
   int32_t * ptrVal1;
   uint32_t event4;
   uint32_t * uintPtr3;
   int32_t stackInt_8;
   int32_t stackInt_4;
 
-  Elevator_UpdatePlace(entry);
+  Elevator_UpdatePlace((Elevator *)(uintptr_t)(entry));
   stackInt_8 = entry + 0xf0;
   stackInt_4 = entry + 0x70;
   uintPtr3 = *(uint32_t **)(entry + 8);
@@ -48,5 +49,6 @@ uint32_t Elevator_MoveHandler(int32_t entry)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

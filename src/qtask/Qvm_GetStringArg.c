@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_GetStringArg
  * Module    : qtask
- * Signature : uint8_t * Qvm_GetStringArg(uint32_t args, uint32_t index, uint8_t * buffer, uint32_t size)
+ * Signature : char * Qvm_GetStringArg(QvmArgs * arg1, int arg2, char * buf, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,14 @@
  */
 #include "qtask.h"
 
-uint8_t * Qvm_GetStringArg(uint32_t args, uint32_t index, uint8_t * buffer, uint32_t size)
+char * Qvm_GetStringArg(QvmArgs * arg1, int arg2, char * buf, int arg4)
 {
+  uint32_t args = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t index = (uint32_t)(arg2);
+  uint8_t * buffer = (uint8_t *)igi_ptr((uintptr_t)(buf));
+  uint32_t size = (uint32_t)(arg4);
   *buffer = 0;
-  Qvm_GetArg(buffer,size,args,index,3);
-  return buffer;
+  Qvm_GetArg((void *)(uintptr_t)(buffer), (int)(size), (QvmArgs *)(uintptr_t)(args), (int)(index), (int)(3));
+  return ((char *)igi_ptr((uintptr_t)((buffer))));
+
 }

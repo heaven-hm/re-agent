@@ -97,12 +97,12 @@ uint32_t RigidDynCubeObj_CreateMagicObjs(uint32_t parent, int32_t object, uint32
   uint32_t localVar_4;
 
   if (*(uint32_t **)(object + 0x6c) != (uint32_t *)0x0) {
-    attachCount = ModelLod_GetAttachCount(**(uint32_t **)(object + 0x6c));
+    attachCount = ModelLod_GetAttachCount((ModelLod *)(uintptr_t)(**(uint32_t **)(object + 0x6c)));
     localVar_21c = 0;
     if (0 < attachCount) {
       do {
         localVar_174 = (uint8_t *)0x0;
-        attach = (uint8_t *)ModelLod_GetAttach(**(uint32_t **)(object + 0x6c),localVar_21c);
+        attach = (uint8_t *)ModelLod_GetAttach((ModelLod *)(uintptr_t)(**(uint32_t **)(object + 0x6c)), (int)(localVar_21c));
         localVar_118 = (double)*(float *)(attach + 0x10);
         localVar_110 = (double)*(float *)(attach + 0x14);
         localVar_108 = (double)*(float *)(attach + 0x18);
@@ -284,8 +284,7 @@ uint32_t RigidDynCubeObj_CreateMagicObjs(uint32_t parent, int32_t object, uint32
         localVar_178 = 0;
         if (globalData_00a4433c < 1) {
 label_004c56b7:
-          Error_Show(string_Magic_object_type_s_not_defin_00547fc0,attach,
-                     *(int32_t *)(object + 0x6c) + 0x14);
+          Error_Show((const char *)(uintptr_t)(string_Magic_object_type_s_not_defin_00547fc0), attach, *(int32_t *)(object + 0x6c) + 0x14);
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );

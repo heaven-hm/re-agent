@@ -3,7 +3,7 @@
  *
  * Name      : Display_NextFrame
  * Module    : display
- * Signature : uint32_t Display_NextFrame(void)
+ * Signature : void Display_NextFrame(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "display.h"
 
-uint32_t Display_NextFrame(void)
+void Display_NextFrame(void)
 {
   Display_SwapBuffers();
   Display_Clear();
   Frame_Reset();
-  Display_RunCallbacks(globalData_00bcae00);
-  return 0;
+  Display_RunCallbacks((DisplayCallback *)(uintptr_t)(globalData_00bcae00));
+  return;
+
 }

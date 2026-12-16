@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetHitZone
  * Module    : human
- * Signature : int32_t Human_GetHitZone(int32_t human, int32_t * hit)
+ * Signature : int Human_GetHitZone(Human * h, HumanHit * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-int32_t Human_GetHitZone(int32_t human, int32_t * hit)
+int Human_GetHitZone(Human * h, HumanHit * arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t * hit = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   float floatValue2;
   float floatValue3;
@@ -60,7 +62,7 @@ int32_t Human_GetHitZone(int32_t human, int32_t * hit)
     }
   }
   if (floatValue2 < 0.0) {
-    return intValue6;
+    return (int)(intValue6);
   }
   if (floatValue5 < 0.0) {
     floatValue5 = -floatValue5;
@@ -70,7 +72,7 @@ int32_t Human_GetHitZone(int32_t human, int32_t * hit)
   }
 label_00489d6d:
   if (0.0 <= floatValue2) {
-    Model_GetBonePoint(&localVar_30,human,4,string_000_01_1_0054131c);
+    Model_GetBonePoint((int *)(uintptr_t)(&localVar_30), (ModelTask *)(uintptr_t)(human), (int)(4), (const char *)(uintptr_t)(string_000_01_1_0054131c));
     localVar_30 = localVar_30 + *(double *)(human + 0x20);
     intValue1 = *hit;
     localVar_28 = localVar_28 + *(double *)(human + 0x28);
@@ -78,10 +80,11 @@ label_00489d6d:
     localVar_18 = *(double *)(intValue1 + 8) - localVar_30;
     localVar_10 = *(double *)(intValue1 + 0x10) - localVar_28;
     localVar_8 = *(double *)(intValue1 + 0x18) - localVar_20;
-    floatValue7 = (long double)Vec3d_Length(&localVar_18);
+    floatValue7 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_18));
     if (floatValue7 < (long double)614.4) {
-      return 0xf;
+      return (int)(0xf);
     }
   }
-  return intValue6;
+  return (int)(intValue6);
+
 }

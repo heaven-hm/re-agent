@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_Init
  * Module    : genericpickup
- * Signature : uint32_t GenericPickup_Init(void)
+ * Signature : void GenericPickup_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "genericpickup.h"
 
-uint32_t GenericPickup_Init(void)
+void GenericPickup_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -52,18 +52,19 @@ uint32_t GenericPickup_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))),type);
   type = Game_GetEvent1(GenericPickup_Action);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))),type);
-  type = ComputerObject_GetEvent0(Terminal_MapHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(globalData_005be2d0,type);
   type = World_GetEvent1(GenericPickup_Hide);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))),type);
   type = World_GetEvent0(GenericPickup_Cleanup);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))),type);
-  globalData_005be2d4 = ParamTable_New(3);
+  globalData_005be2d4 = ParamTable_New((int)(3));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005be2d4,localVar_120,localVar_30,type);
   type = Param_Real32x9(7,0);
   ParamTable_Add(globalData_005be2d4,localVar_120,localVar_b0,type);
   type = Param_String16(7,0);
   ParamTable_Add(globalData_005be2d4,localVar_120,localVar_18,type);
-  return 0;
+  return;
+
 }

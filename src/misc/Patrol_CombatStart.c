@@ -28,9 +28,9 @@ uint32_t Patrol_CombatStart(int32_t param1, int32_t param2)
 
   intValue1 = *(int32_t *)(param2 + 0x28);
   uintPtr8 = (uint32_t *)(intValue1 + 8);
-  crouching = Human_IsCrouching(*(uint32_t *)(param1 + 0x14));
+  crouching = Human_IsCrouching((Human *)(uintptr_t)(*(uint32_t *)(param1 + 0x14)));
   if (crouching == '\0') {
-    crouching = HumanAI_InPose(param1,2);
+    crouching = HumanAI_InPose((HumanAI *)(uintptr_t)(param1), (int)(2));
     if (crouching == '\0') {
       *(CodePointer **)(param2 + 0x18) = AICombat_EnterStand;
     }
@@ -61,7 +61,7 @@ uint32_t Patrol_CombatStart(int32_t param1, int32_t param2)
         return 0;
       }
     }
-    uintValue6 = AITarget_Add(param1,intValue3);
+    uintValue6 = AITarget_Add((HumanAI *)(uintptr_t)(param1), (Task *)(uintptr_t)(intValue3));
     *(uint32_t *)(param1 + 0x3aa8) = uintValue6;
   }
   *(uint32_t *)(intValue1 + 0x20) = 0;

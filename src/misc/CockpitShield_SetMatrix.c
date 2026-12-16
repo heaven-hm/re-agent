@@ -3,7 +3,7 @@
  *
  * Name      : CockpitShield_SetMatrix
  * Module    : misc
- * Signature : uint32_t CockpitShield_SetMatrix(int32_t object, float * parent)
+ * Signature : void CockpitShield_SetMatrix(PlanePart * o, Matrix * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t CockpitShield_SetMatrix(int32_t object, float * parent)
+void CockpitShield_SetMatrix(PlanePart * o, Matrix * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  float * parent = (float *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -37,7 +39,7 @@ uint32_t CockpitShield_SetMatrix(int32_t object, float * parent)
   float localVar_c;
   float localVar_8;
 
-  Matrix_SetRotX(localVar_50,*(uint32_t *)(object + 0x13c));
+  Matrix_SetRotX((Matrix *)(uintptr_t)(localVar_50), (float)(*(uint32_t *)(object + 0x13c)));
   floatValue1 = localVar_50[0] * *(float *)(object + 0x108) +
           localVar_50[3] * *(float *)(object + 0x10c) + localVar_38 * *(float *)(object + 0x110);
   localVar_24 = localVar_50[1] * *(float *)(object + 0x108) +
@@ -73,5 +75,6 @@ uint32_t CockpitShield_SetMatrix(int32_t object, float * parent)
     floatPtr5 = floatPtr5 + 1;
     floatPtr6 = floatPtr6 + 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_UpdateTrails
  * Module    : weapon
- * Signature : uint32_t GunShot_UpdateTrails(int32_t text)
+ * Signature : void GunShot_UpdateTrails(GunShot * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_UpdateTrails(int32_t text)
+void GunShot_UpdateTrails(GunShot * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -29,7 +30,7 @@ label_0047c580:
     do {
       if (*(int32_t *)(*ptrVal2 + 0x34) == 0) {
         if (*(int32_t *)(*ptrVal2 + 0xc0) != 0) {
-          GunShot_RemoveTrailPoly(text,intValue3);
+          GunShot_RemoveTrailPoly((GunShot *)(uintptr_t)(text), (int)(intValue3));
         }
         *(uint32_t *)(*ptrVal2 + 0x30) = 0;
         intValue1 = *(int32_t *)(text + 0x9c) + -1;
@@ -53,5 +54,6 @@ label_0047c5cd:
       *(int32_t *)(intValue1 + 0x34) = *(int32_t *)(intValue1 + 0x34) + -1;
     } while (intValue3 < *(int32_t *)(text + 0x9c));
   }
-  return 0;
+  return;
+
 }

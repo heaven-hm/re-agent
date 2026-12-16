@@ -3,7 +3,7 @@
  *
  * Name      : SpriteParticleSystem_Init
  * Module    : render
- * Signature : uint32_t SpriteParticleSystem_Init(void)
+ * Signature : void SpriteParticleSystem_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "render.h"
 
-uint32_t SpriteParticleSystem_Init(void)
+void SpriteParticleSystem_Init(void)
 {
   uint32_t type;
 
   type = ParticleSystem_GetType(0,0);
   globalData_00a84608 = TaskType_New(string_SpriteParticleSystemDynCubeObj_0054f7e0,0xd8,type);
   _globalData_00a84610 = 1;
-  return 0;
+  return;
+
 }

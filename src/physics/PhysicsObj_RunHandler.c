@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_RunHandler
  * Module    : physics
- * Signature : uint32_t PhysicsObj_RunHandler(void)
+ * Signature : void PhysicsObj_RunHandler(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_RunHandler(void)
+void PhysicsObj_RunHandler(void)
 {
-  Error_Show(string_PhysicsObj_run_handler_must_be_o_0054e53c);
+  Error_Show((const char *)(uintptr_t)(string_PhysicsObj_run_handler_must_be_o_0054e53c));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

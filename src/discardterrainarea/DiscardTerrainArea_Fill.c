@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_Fill
  * Module    : discardterrainarea
- * Signature : uint32_t DiscardTerrainArea_Fill(int32_t valueA, int32_t depth, int32_t size, uint32_t * center)
+ * Signature : void DiscardTerrainArea_Fill(DiscardTerrainArea * a, int arg2, int arg3, const Vec3d * arg4)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "discardterrainarea.h"
 
-uint32_t DiscardTerrainArea_Fill(int32_t valueA, int32_t depth, int32_t size, uint32_t * center)
+void DiscardTerrainArea_Fill(DiscardTerrainArea * a, int arg2, int arg3, const Vec3d * arg4)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t depth = (int32_t)(arg2);
+  int32_t size = (int32_t)(arg3);
+  uint32_t * center = (uint32_t *)igi_ptr((uintptr_t)(arg4));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -75,10 +79,10 @@ uint32_t DiscardTerrainArea_Fill(int32_t valueA, int32_t depth, int32_t size, ui
   double localVar_10;
 
   if (depth <= *(int32_t *)(valueA + 0x6c)) {
-    solid = DiscardTerrainArea_IsSolid(valueA,size,center);
+    solid = DiscardTerrainArea_IsSolid((DiscardTerrainArea *)(uintptr_t)(valueA), (int)(size), (const Vec3d *)(uintptr_t)(center));
     if (solid == 1) {
-      DiscardTerrain_New(valueA,center,depth);
-      return 0;
+      DiscardTerrain_New((void *)(uintptr_t)(valueA), (const Vec3d *)(uintptr_t)(center), (int)(depth));
+      return;
     }
     localVar_10 = (double)size;
     igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_90))){(const void *)&(localVar_90)}), 0, 0);
@@ -148,5 +152,6 @@ uint32_t DiscardTerrainArea_Fill(int32_t valueA, int32_t depth, int32_t size, ui
       solid = solid + 8;
     } while (solid < 0x40);
   }
-  return 0;
+  return;
+
 }

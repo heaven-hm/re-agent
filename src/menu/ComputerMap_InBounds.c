@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_InBounds
  * Module    : menu
- * Signature : uint32_t ComputerMap_InBounds(uint32_t map, double * param)
+ * Signature : char ComputerMap_InBounds(ComputerMap * arg1, const Vec3d * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_InBounds(uint32_t map, double * param)
+char ComputerMap_InBounds(ComputerMap * arg1, const Vec3d * p)
 {
+  uint32_t map = (uint32_t)igi_guest_addr((const void *)(arg1));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -41,13 +43,14 @@ uint32_t ComputerMap_InBounds(uint32_t map, double * param)
        (uintValue6 = (uint32_t)(uint16_t)((uint16_t)(doubleValue4 < doubleValue2) << 8 |
                                (uint16_t)(igi_nan_cmp(doubleValue4) || igi_nan_cmp(doubleValue2)) << 10 |
                               (uint16_t)(doubleValue4 == doubleValue2) << 0xe), doubleValue4 < doubleValue2)) {
-      return uintValue6;
+      return (char)(uintValue6);
     }
     uintValue6 = (uint32_t)(uint16_t)((uint16_t)(doubleValue4 < doubleValue3) << 8 | (uint16_t)(igi_nan_cmp(doubleValue4) || igi_nan_cmp(doubleValue3)) << 10 |
                           (uint16_t)(doubleValue4 == doubleValue3) << 0xe);
     if (doubleValue4 >= doubleValue3 && (doubleValue4 == doubleValue3) == 0) {
-      return uintValue6;
+      return (char)(uintValue6);
     }
   }
-  return ((uint32_t)(((uint64_t)((int3)(uintValue6 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  return (char)(((uint32_t)(((uint64_t)((int3)(uintValue6 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
+
 }

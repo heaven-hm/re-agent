@@ -45,8 +45,7 @@ uint32_t FlashTask_LoadParameters(int32_t param1)
     *(uint32_t *)(intValue2 + 0x6c) = *(uint32_t *)(param1 + 0x58);
     *(uint32_t *)(intValue2 + 0x70) = *(uint32_t *)(param1 + 0x5c);
     PointLightObj_SetRange
-              (*(uint32_t *)(param1 + 0x24),*(uint32_t *)(param1 + 0x20),param1 + 0x28,
-               *(uint32_t *)(param1 + 0x7c));
+              ((void *)(uintptr_t)(*(uint32_t *)(param1 + 0x24)), (PointLightObj *)(uintptr_t)(*(uint32_t *)(param1 + 0x20)), (const Vec3d *)(uintptr_t)(param1 + 0x28), (float)(*(uint32_t *)(param1 + 0x7c)));
     return 0;
   }
   if (intValue2 < *(int32_t *)(param1 + 0x44) + -1) {
@@ -71,8 +70,7 @@ uint32_t FlashTask_LoadParameters(int32_t param1)
     *(uint32_t *)(intValue2 + 0x6c) = *(uint32_t *)(param1 + 0x58);
     *(uint32_t *)(intValue2 + 0x70) = *(uint32_t *)(param1 + 0x5c);
     PointLightObj_SetRange
-              (*(uint32_t *)(param1 + 0x24),*(uint32_t *)(param1 + 0x20),param1 + 0x28,
-               *(uint32_t *)(param1 + 0x7c));
+              ((void *)(uintptr_t)(*(uint32_t *)(param1 + 0x24)), (PointLightObj *)(uintptr_t)(*(uint32_t *)(param1 + 0x20)), (const Vec3d *)(uintptr_t)(param1 + 0x28), (float)(*(uint32_t *)(param1 + 0x7c)));
     return 0;
   }
   if (floatPtr1[3] == -NAN) {
@@ -81,6 +79,6 @@ uint32_t FlashTask_LoadParameters(int32_t param1)
     *(uint8_t *)(param1 + 0x50) = 1;
     return 0;
   }
-  Task_Delete(*(uint32_t *)(param1 + 0x80));
+  Task_Delete((Task *)(uintptr_t)(*(uint32_t *)(param1 + 0x80)));
   return 0;
 }

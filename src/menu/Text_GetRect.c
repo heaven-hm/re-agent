@@ -3,7 +3,7 @@
  *
  * Name      : Text_GetRect
  * Module    : menu
- * Signature : uint32_t Text_GetRect(int32_t task, float * rect)
+ * Signature : void Text_GetRect(Text * t, float * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t Text_GetRect(int32_t task, float * rect)
+void Text_GetRect(Text * t, float * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  float * rect = (float *)igi_ptr((uintptr_t)(arg2));
   int32_t width;
   int32_t localVar_8;
 
@@ -24,9 +26,10 @@ uint32_t Text_GetRect(int32_t task, float * rect)
   *rect = (float)localVar_8;
   localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 8));
   rect[1] = (float)localVar_8;
-  width = Text_GetWidth(task);
+  width = Text_GetWidth((Text *)(uintptr_t)(task));
   rect[2] = (float)width;
-  width = Text_GetHeight(task);
+  width = Text_GetHeight((Text *)(uintptr_t)(task));
   rect[3] = (float)width;
-  return 0;
+  return;
+
 }

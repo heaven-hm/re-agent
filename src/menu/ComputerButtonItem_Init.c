@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_Init
  * Module    : menu
- * Signature : uint32_t ComputerButtonItem_Init(void)
+ * Signature : void ComputerButtonItem_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ComputerButtonItem_Init(void)
+void ComputerButtonItem_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -32,5 +32,6 @@ uint32_t ComputerButtonItem_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be2b4) & 0xFFFFULL))),type);
   type = MenuItemTask_GetListEvent(ComputerItem_AddToList);
   TaskType_SetHandler(globalData_005be2b4,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetLanguageCount
  * Module    : config
- * Signature : uint32_t Config_GetLanguageCount(void)
+ * Signature : int Config_GetLanguageCount(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "config.h"
 
-uint32_t Config_GetLanguageCount(void)
+int Config_GetLanguageCount(void)
 {
-  return 6;
+  return (int)(6);
+
 }

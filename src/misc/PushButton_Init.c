@@ -3,7 +3,7 @@
  *
  * Name      : PushButton_Init
  * Module    : misc
- * Signature : uint32_t PushButton_Init(void)
+ * Signature : void PushButton_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t PushButton_Init(void)
+void PushButton_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -26,5 +26,6 @@ uint32_t PushButton_Init(void)
   TaskType_SetHandler2(globalData_0054f718,type);
   type = MenuItemTask_GetListEvent(PushButton_AddToList);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f718) & 0xFFFFULL))),type);
-  return 0;
+  return;
+
 }

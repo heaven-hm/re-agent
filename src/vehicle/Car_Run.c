@@ -3,7 +3,7 @@
  *
  * Name      : Car_Run
  * Module    : vehicle
- * Signature : uint32_t Car_Run(int32_t object)
+ * Signature : void Car_Run(Car * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Run(int32_t object)
+void Car_Run(Car * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t * ptrVal1;
   char expr;
   int32_t frames;
@@ -29,20 +30,20 @@ uint32_t Car_Run(int32_t object)
 
   frames = Flow_GetFrames();
   if (*(int32_t *)(object + 0x924) == frames) {
-    return 0;
+    return;
   }
   frames2 = Flow_GetFrames();
   *(uint32_t *)(object + 0x924) = frames2;
   if (*(char *)(object + 0x2ed5) != '\0') {
-    return 0;
+    return;
   }
-  expr = VarString_HasExpr(object + 0x9c8);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(object + 0x9c8));
   if (expr != '\0') {
-    floatValue7 = (long double)VarString_EvalReal(object + 0x9c8,object);
+    floatValue7 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(object + 0x9c8), (Task *)(uintptr_t)(object));
     stackUint_c = (int64_t)ROUND(floatValue7);
     if ((int32_t)stackUint_c == 0) {
       if (*(int32_t *)(object + 0x748) != 0) {
-        Task_Delete(*(int32_t *)(object + 0x748));
+        Task_Delete((Task *)(uintptr_t)(*(int32_t *)(object + 0x748)));
         *(uint32_t *)(object + 0x748) = 0;
       }
       goto label_0042e3ce;
@@ -54,8 +55,8 @@ uint32_t Car_Run(int32_t object)
     *(int32_t *)(object + 0x748) = frames;
   }
 label_0042e3ce:
-  Car_UpdateDoors(object);
-  Car_UpdateDetector(object);
+  Car_UpdateDoors((Car *)(uintptr_t)(object));
+  Car_UpdateDetector((Car *)(uintptr_t)(object));
   uintPtr6 = *(uint32_t **)(object + 8);
   if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
     do {
@@ -121,14 +122,15 @@ label_0042e3ce:
       }
     }
     frames2 = AIStationaryGun_GetType();
-    for (frames = Task_FindChild(*(uint32_t *)(object + 0xe8),frames2); frames != 0;
-        frames = Task_FindNext(frames,frames2)) {
+    for (frames = Task_FindChild((Task *)(uintptr_t)(*(uint32_t *)(object + 0xe8)), (uint16_t)(frames2)); frames != 0;
+        frames = Task_FindNext((Task *)(uintptr_t)(frames), (uint16_t)(frames2))) {
       (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(frames + 0x1c) * 4))(frames);
       frames2 = AIStationaryGun_GetType();
     }
   }
   *(uint8_t *)(object + 0x2ecc) = 0;
   *(uint32_t *)(object + 0x2ed0) = 0;
-  Car_UpdateExplosion(object);
-  return 0;
+  Car_UpdateExplosion((Car *)(uintptr_t)(object));
+  return;
+
 }

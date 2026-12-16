@@ -3,7 +3,7 @@
  *
  * Name      : Origo_GetBounds
  * Module    : origo
- * Signature : uint32_t Origo_GetBounds(int32_t object, uint32_t * valueB)
+ * Signature : void Origo_GetBounds(Origo * o, BoundSphere * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "origo.h"
 
-uint32_t Origo_GetBounds(int32_t object, uint32_t * valueB)
+void Origo_GetBounds(Origo * o, BoundSphere * b)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(b));
   float floatValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -63,5 +65,6 @@ uint32_t Origo_GetBounds(int32_t object, uint32_t * valueB)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
   valueB[0x14] = 0;
   valueB[0x13] = (float)(radius * (long double)floatValue1);
-  return 0;
+  return;
+
 }

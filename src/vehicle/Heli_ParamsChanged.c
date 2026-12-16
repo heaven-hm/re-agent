@@ -3,7 +3,7 @@
  *
  * Name      : Heli_ParamsChanged
  * Module    : vehicle
- * Signature : uint32_t Heli_ParamsChanged(int32_t handle)
+ * Signature : void Heli_ParamsChanged(Heli * h)
  * Evidence  : CFG gate PASS, structural score 0.933, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_ParamsChanged(int32_t handle)
+void Heli_ParamsChanged(Heli * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   char * charPtr1;
   float floatValue2;
   char charValue3;
@@ -35,7 +36,7 @@ uint32_t Heli_ParamsChanged(int32_t handle)
   uint8_t stackBytes_80 [128];
 
   charPtr1 = (char *)(handle + 0x154);
-  find = VirModel_Find(charPtr1);
+  find = VirModel_Find((const char *)(uintptr_t)(charPtr1));
   if (find == 0) {
     if ((*charPtr1 != '\0') && (*(char *)(handle + 0x155) != '*')) {
       Game_DataSymbolLoad(stackBytes_80,string_Model_s_not_available_0053bcac,charPtr1);
@@ -66,10 +67,10 @@ uint32_t Heli_ParamsChanged(int32_t handle)
     }
   }
   else {
-    RigidDynCubeObj_SetModel(handle,find);
-    find2 = PhysicsObjType_Find(charPtr1);
-    PhysicsObj_SetPhysType(handle,find2);
-    Vehicle_ResetControls(handle);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(handle), (void **)(uintptr_t)(find));
+    find2 = PhysicsObjType_Find((const char *)(uintptr_t)(charPtr1));
+    PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(handle), (PhysType *)(uintptr_t)(find2));
+    Vehicle_ResetControls((Vehicle *)(uintptr_t)(handle));
     *(double *)(handle + 0x888) = (double)(*(float *)(handle + 0x2cf0) * 0.017453292);
     *(double *)(handle + 0x890) = (double)(*(float *)(handle + 0x2cf4) * 0.017453292);
     *(double *)(handle + 0x898) = (double)(*(float *)(handle + 0x2cf8) * 4096.0);
@@ -105,8 +106,8 @@ uint32_t Heli_ParamsChanged(int32_t handle)
     uintPtr10 = uintPtr10 + 1;
     uintPtr13 = uintPtr13 + 1;
   }
-  Vehicle_DeleteParts(handle);
-  Vehicle_NewParts(handle);
+  Vehicle_DeleteParts((Vehicle *)(uintptr_t)(handle));
+  Vehicle_NewParts((Vehicle *)(uintptr_t)(handle));
   uintPtr11 = *(uint32_t **)(*(int32_t *)(handle + 0xe8) + 8);
   if ((*uintPtr11 != 0) && (uintPtr11 != (uint32_t *)0x0)) {
     do {
@@ -128,9 +129,10 @@ uint32_t Heli_ParamsChanged(int32_t handle)
       uintPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr11 != (uint32_t *)0x0);
   }
-  VarString_Bind(handle + 0x758,handle);
-  VarString_Bind(handle + 0x7a8,handle);
-  VarString_Bind(handle + 0x7f8,handle);
+  VarString_Bind((VarString *)(uintptr_t)(handle + 0x758), (Task *)(uintptr_t)(handle));
+  VarString_Bind((VarString *)(uintptr_t)(handle + 0x7a8), (Task *)(uintptr_t)(handle));
+  VarString_Bind((VarString *)(uintptr_t)(handle + 0x7f8), (Task *)(uintptr_t)(handle));
   *(uint8_t *)(handle + 0x751) = 0;
-  return 0;
+  return;
+
 }

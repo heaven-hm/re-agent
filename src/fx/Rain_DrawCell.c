@@ -3,7 +3,7 @@
  *
  * Name      : Rain_DrawCell
  * Module    : fx
- * Signature : uint32_t Rain_DrawCell(int32_t * item)
+ * Signature : void Rain_DrawCell(RainDrawItem * it)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Rain_DrawCell(int32_t * item)
+void Rain_DrawCell(RainDrawItem * it)
 {
+  int32_t * item = (int32_t *)igi_ptr((uintptr_t)(it));
   double doubleValue1;
   double * doublePtr2;
   int32_t intValue3;
@@ -35,10 +36,10 @@ uint32_t Rain_DrawCell(int32_t * item)
 
   doublePtr2 = (double *)item[1];
   intValue3 = *item;
-  floatValue9 = (long double)crt_floor(doublePtr2[1] * 9.178218688807207e-05);
+  floatValue9 = (long double)crt_floor((double)(doublePtr2[1] * 9.178218688807207e-05));
   stackUint_8 = (uint32_t)(int64_t)ROUND(floatValue9);
   uintValue6 = stackUint_8 & 1;
-  floatValue9 = (long double)crt_floor(*doublePtr2 * 9.178218688807207e-05);
+  floatValue9 = (long double)crt_floor((double)(*doublePtr2 * 9.178218688807207e-05));
   stackUint_8 = (uint32_t)(int64_t)ROUND(floatValue9);
   if (globalData_00543c58 != 0) {
     *(uint32_t *)(globalData_00bcade8 + 4) = 0xffffffff;
@@ -138,5 +139,6 @@ label_004998ac:
       intValue12 = intValue12 + -1;
     } while (intValue12 != 0);
   }
-  return 0;
+  return;
+
 }

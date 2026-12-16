@@ -3,7 +3,7 @@
  *
  * Name      : Flow_PauseEnd
  * Module    : core
- * Signature : uint32_t Flow_PauseEnd(void)
+ * Signature : void Flow_PauseEnd(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Flow_PauseEnd(void)
+void Flow_PauseEnd(void)
 {
   int32_t * ptrVal1;
   int32_t intValue2;
@@ -27,5 +27,6 @@ uint32_t Flow_PauseEnd(void)
     *ptrVal1 = *ptrVal1 + (intValue2 - globalData_00567c78);
     globalData_00567c78 = 0;
   }
-  return 0;
+  return;
+
 }

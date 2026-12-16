@@ -27,7 +27,7 @@ int32_t SplineObjSegment_New(uint32_t parent, uint32_t tree, double * from, doub
   double localVar_8;
 
   intValue1 = Task_New(parent,globalData_00a5e3f4,0);
-  find = VirModel_Find(model);
+  find = VirModel_Find((const char *)(uintptr_t)(model));
   RigidDynCubeObj_Init(tree,intValue1,find);
   *(uint32_t *)(intValue1 + 0x70) = 0x3f800000;
   *(uint32_t *)(intValue1 + 0x80) = 0x3f800000;
@@ -58,7 +58,7 @@ int32_t SplineObjSegment_New(uint32_t parent, uint32_t tree, double * from, doub
   localVar_18 = (*from + *targetOffset) * 0.5;
   localVar_10 = (from[1] + targetOffset[1]) * 0.5;
   localVar_8 = (from[2] + targetOffset[2]) * 0.5;
-  floatValue5 = (long double)Vec3d_Distance(from,targetOffset);
+  floatValue5 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(from), (const Vec3d *)(uintptr_t)(targetOffset));
   DynCube_Add(tree,intValue1,&localVar_18,(float)floatValue5,1);
   if ((*(int32_t *)from == 0) && (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)from + 4)) == -0x3eec0d22)) {
     *(uint32_t *)from = 0;

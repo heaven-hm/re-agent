@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_Open
  * Module    : human
- * Signature : uint32_t HumanPlayerInput_Open(void)
+ * Signature : void HumanPlayerInput_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayerInput_Open(void)
+void HumanPlayerInput_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -37,7 +37,7 @@ uint32_t HumanPlayerInput_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdac4) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(HumanPlayerInput_ParamsChanged);
   TaskType_SetHandler(globalData_005bdac4,rootType);
-  globalData_005bdac8 = ParamTable_New(4);
+  globalData_005bdac8 = ParamTable_New((int)(4));
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_005bdac8,localVar_1e4,&localVar_164,rootType);
   rootType = Param_Bool8(7,0);
@@ -46,5 +46,6 @@ uint32_t HumanPlayerInput_Open(void)
   ParamTable_Add(globalData_005bdac8,localVar_1e4,localVar_16,rootType);
   rootType = Param_VarString(7,0);
   ParamTable_Add(globalData_005bdac8,localVar_1e4,localVar_50,rootType);
-  return 0;
+  return;
+
 }

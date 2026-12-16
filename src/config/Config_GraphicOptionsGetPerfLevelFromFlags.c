@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsGetPerfLevelFromFlags
  * Module    : config
- * Signature : uint32_t Config_GraphicOptionsGetPerfLevelFromFlags(uint32_t * out, uint32_t data, int32_t args)
+ * Signature : ScriptValue * Config_GraphicOptionsGetPerfLevelFromFlags(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "config.h"
 
-uint32_t Config_GraphicOptionsGetPerfLevelFromFlags(uint32_t * out, uint32_t data, int32_t args)
+ScriptValue * Config_GraphicOptionsGetPerfLevelFromFlags(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t args = (int32_t)igi_guest_addr((const void *)(arg3));
   uint32_t argInt;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -31,7 +34,7 @@ uint32_t Config_GraphicOptionsGetPerfLevelFromFlags(uint32_t * out, uint32_t dat
   uint8_t * stackUintPtr_8;
 
   intValue3 = 0x1f;
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   intValue5 = 0;
   uintPtr8 = &globalData_00537b74;
   do {
@@ -60,5 +63,6 @@ uint32_t Config_GraphicOptionsGetPerfLevelFromFlags(uint32_t * out, uint32_t dat
     uintPtr7 = uintPtr7 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

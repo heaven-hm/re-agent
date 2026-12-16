@@ -3,7 +3,7 @@
  *
  * Name      : MenuButton_Changed
  * Module    : menu
- * Signature : uint32_t MenuButton_Changed(int32_t messageBox, uint32_t arg)
+ * Signature : void MenuButton_Changed(MenuButton * mb, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,32 @@
  */
 #include "menu.h"
 
-uint32_t MenuButton_Changed(int32_t messageBox, uint32_t arg)
+void MenuButton_Changed(MenuButton * mb, void * arg2)
 {
+  int32_t messageBox = (int32_t)igi_guest_addr((const void *)(mb));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t sprite;
   uint32_t uintValue2;
   uint32_t changedEvent;
   uint32_t type;
 
   if (*(int32_t *)(messageBox + 0x44) != 0) {
-    sprite = MenuManager_FindSprite(*(int32_t *)(messageBox + 0x44),messageBox + 0x54);
+    sprite = MenuManager_FindSprite((MenuManager *)(uintptr_t)(*(int32_t *)(messageBox + 0x44)), (const char *)(uintptr_t)(messageBox + 0x54));
     *(int32_t *)(messageBox + 0x94) = sprite;
     if (sprite == 0) {
       *(uint32_t *)(messageBox + 0x28) = 0;
       *(uint32_t *)(messageBox + 0x2c) = 0;
     }
     else {
-      uintValue2 = Sprite_Width(sprite);
+      uintValue2 = Sprite_Width((Sprite *)(uintptr_t)(sprite));
       *(uint32_t *)(messageBox + 0x28) = uintValue2;
-      uintValue2 = Sprite_Height(sprite);
+      uintValue2 = Sprite_Height((Sprite *)(uintptr_t)(sprite));
       *(uint32_t *)(messageBox + 0x2c) = uintValue2;
     }
   }
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(messageBox,arg);
-  return 0;
+  return;
+
 }

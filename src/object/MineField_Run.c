@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Run
  * Module    : object
- * Signature : uint32_t MineField_Run(int32_t matrix)
+ * Signature : void MineField_Run(MineField * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t MineField_Run(int32_t matrix)
+void MineField_Run(MineField * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   int32_t intValue1;
   char expr;
   long double floatValue3;
@@ -26,17 +27,18 @@ uint32_t MineField_Run(int32_t matrix)
   if (intValue1 != -1) {
     if (intValue1 != 0) {
       *(int32_t *)(matrix + 0xcc) = intValue1 + -1;
-      return 0;
+      return;
     }
-    expr = VarString_HasExpr(matrix + 0x38);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(matrix + 0x38));
     if (expr != '\0') {
-      floatValue3 = (long double)VarString_EvalReal(matrix + 0x38,matrix);
+      floatValue3 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(matrix + 0x38), (Task *)(uintptr_t)(matrix));
       if (floatValue3 != (long double)0.0) {
-        MineField_Explode(matrix);
+        MineField_Explode((MineField *)(uintptr_t)(matrix));
         stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(matrix + 0xc4) * 30.0);
         *(uint32_t *)(matrix + 0xcc) = stackUint_8;
       }
     }
   }
-  return 0;
+  return;
+
 }

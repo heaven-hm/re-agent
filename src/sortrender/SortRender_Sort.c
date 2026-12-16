@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_Sort
  * Module    : sortrender
- * Signature : uint32_t SortRender_Sort(uint32_t * param1, int32_t param2)
+ * Signature : void SortRender_Sort(SortItem * items, int count)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sortrender.h"
 
-uint32_t SortRender_Sort(uint32_t * param1, int32_t param2)
+void SortRender_Sort(SortItem * items, int count)
 {
+  uint32_t * param1 = (uint32_t *)igi_ptr((uintptr_t)(items));
+  int32_t param2 = (int32_t)(count);
   uint32_t * uintPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -104,5 +106,6 @@ uint32_t SortRender_Sort(uint32_t * param1, int32_t param2)
     localVar_18 = param1;
     param1 = uintPtr3;
   } while (localVar_14 != 0);
-  return 0;
+  return;
+
 }

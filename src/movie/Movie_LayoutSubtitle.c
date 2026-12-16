@@ -3,7 +3,7 @@
  *
  * Name      : Movie_LayoutSubtitle
  * Module    : movie
- * Signature : uint32_t Movie_LayoutSubtitle(int32_t matrix, int32_t * sub)
+ * Signature : void Movie_LayoutSubtitle(Movie * m, MovieSubtitle * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "movie.h"
 
-uint32_t Movie_LayoutSubtitle(int32_t matrix, int32_t * sub)
+void Movie_LayoutSubtitle(Movie * m, MovieSubtitle * arg2)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t * sub = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
@@ -59,7 +61,7 @@ uint32_t Movie_LayoutSubtitle(int32_t matrix, int32_t * sub)
       if (charValue5 != '\r') {
         if (charValue5 == ' ') {
           *charPtr9 = '\0';
-          intValue3 = Sprite_StringWidth(*(uint32_t *)(matrix + 0x1b8 + *ptrVal1 * 4),charPtr6);
+          intValue3 = Sprite_StringWidth((Sprite *)(uintptr_t)(*(uint32_t *)(matrix + 0x1b8 + *ptrVal1 * 4)), (const char *)(uintptr_t)(charPtr6));
           if ((float)intValue3 <= (float)intValue8) {
             stackCharPtr_18 = charPtr9;
           }
@@ -91,13 +93,12 @@ uint32_t Movie_LayoutSubtitle(int32_t matrix, int32_t * sub)
   intValue3 = intValue3 + 1;
   if (intValue3 < 1) {
     ptrVal1[9] = intValue3;
-    return 0;
+    return;
   }
   ptrVal7 = ptrVal1 + 0x16;
   intValue8 = intValue3;
   do {
-    height = Text_New(*(uint32_t *)(matrix + 0x1b8 + *ptrVal1 * 4),(float)intValue2,stackFloat_10,
-                     ptrVal7[-8]);
+    height = Text_New((Sprite *)(uintptr_t)(*(uint32_t *)(matrix + 0x1b8 + *ptrVal1 * 4)), (float)((float)intValue2), (float)(stackFloat_10), (const char *)(uintptr_t)(ptrVal7[-8]));
     *ptrVal7 = height;
     if ((char)ptrVal1[0x1e] != '\0') {
       *(uint32_t *)(height + 0x24) = *(uint32_t *)(height + 0x24) | 0x80;
@@ -106,11 +107,12 @@ uint32_t Movie_LayoutSubtitle(int32_t matrix, int32_t * sub)
     *(float *)(*ptrVal7 + 0x14) = (float)ptrVal1[10] * 128.0;
     *(float *)(*ptrVal7 + 0x18) = (float)ptrVal1[0xb] * 128.0;
     *(float *)(*ptrVal7 + 0x1c) = (float)ptrVal1[0xc] * 128.0;
-    height = Text_GetHeight(*ptrVal7);
+    height = Text_GetHeight((Text *)(uintptr_t)(*ptrVal7));
     ptrVal7 = ptrVal7 + 1;
     intValue8 = intValue8 + -1;
     stackFloat_10 = (float)height + stackFloat_10;
   } while (intValue8 != 0);
   ptrVal1[9] = intValue3;
-  return 0;
+  return;
+
 }

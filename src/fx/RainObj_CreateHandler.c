@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_CreateHandler
  * Module    : fx
- * Signature : uint32_t RainObj_CreateHandler(int32_t result)
+ * Signature : void RainObj_CreateHandler(RainObj * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_CreateHandler(int32_t result)
+void RainObj_CreateHandler(RainObj * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   uint32_t hBucket;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -58,22 +59,23 @@ uint32_t RainObj_CreateHandler(int32_t result)
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2bb0)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2bb4)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2bb8)))) = 0;
-  hBucket = Sound_HashBucket(string_gen_32_0054e2d0);
+  hBucket = Sound_HashBucket((char *)(uintptr_t)(string_gen_32_0054e2d0));
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2ba0)))) = hBucket;
   hBucket = Sound_HashName(string_gen_32_0054e2d0);
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2ba4)))) = hBucket;
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2d0c)))) = 0;
-  VarString_Init(result + 0x2cb8);
+  VarString_Init((VarString *)(uintptr_t)(result + 0x2cb8));
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x4288)))) = 0;
   intValue3 = 0;
   ptrVal2 = &globalData_00a76ca4;
   do {
     if (*ptrVal2 == 0) {
       (&globalData_00a76ca4)[intValue3] = result;
-      return 0;
+      return;
     }
     ptrVal2 = ptrVal2 + 1;
     intValue3 = intValue3 + 1;
   } while ((int32_t)ptrVal2 < 0xa76cc4);
-  return 0;
+  return;
+
 }

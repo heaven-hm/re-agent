@@ -3,7 +3,7 @@
  *
  * Name      : Car_Drive
  * Module    : vehicle
- * Signature : uint32_t Car_Drive(uint32_t object)
+ * Signature : void Car_Drive(Car * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Drive(uint32_t object)
+void Car_Drive(Car * o)
 {
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -48,8 +49,8 @@ uint32_t Car_Drive(uint32_t object)
       *(uint32_t *)(object + 0x720) = 0;
     }
   }
-  Car_UpdateWheels(object);
-  resting = PhysicsObj_IsResting(object);
+  Car_UpdateWheels((Car *)(uintptr_t)(object));
+  resting = PhysicsObj_IsResting((PhysObj *)(uintptr_t)(object));
   if (resting == 0) {
     localVar_10 = object;
     if (*(int32_t *)(*(int32_t *)(*(int32_t *)(object + 0x1b4) + 0x2d4) + 0x28) != 0) {
@@ -57,11 +58,10 @@ uint32_t Car_Drive(uint32_t object)
       localVar_8 = -*(float *)(object + 0x10c);
       localVar_4 = -*(float *)(object + 0x110);
       resting = *(int32_t *)(*(int32_t *)(object + 0x1b4) + 0x2d4);
-      Body_AddAeroForces(resting + 0x2c,*(uint32_t *)(resting + 0x28),0x39ab7132,object + 0xf0,
-                         object + 0x70,&localVar_c);
+      Body_AddAeroForces((AeroPart *)(uintptr_t)(resting + 0x2c), (int)(*(uint32_t *)(resting + 0x28)), (float)(0x39ab7132), (Body *)(uintptr_t)(object + 0xf0), (const float *)(uintptr_t)(object + 0x70), (const float *)(uintptr_t)(&localVar_c));
     }
     world = Game_GetWorld(0xc,localVar_14);
-    PhysicsObj_Collide(object,0x4232674f,0x3f7851ec,0x3f666666,world);
+    PhysicsObj_Collide((PhysObj *)(uintptr_t)((PhysObj *)(object)), (float)((float)(0x4232674f)), (float)((float)(0x3f7851ec)), (float)((float)(0x3f666666)), (void *)(uintptr_t)((void *)(world)), (int)((int)0), (void *)(uintptr_t)((void *)0));
   }
   if (*(int32_t *)(object + 0x74c) != 0) {
     *(uint32_t *)(*(int32_t *)(object + 0x74c) + 4) = *(uint32_t *)(object + 0x720);
@@ -100,5 +100,6 @@ uint32_t Car_Drive(uint32_t object)
       } while (uintPtr7 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_Open
  * Module    : human
- * Signature : uint32_t Human_Open(void)
+ * Signature : void Human_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint32_t Human_Open(void)
+void Human_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -60,14 +60,14 @@ uint32_t Human_Open(void)
   uint8_t localVar_bfc [4];
   uint8_t localVar_bf8 [3064];
 
-  Task_SetGlobalFlags(1);
+  Task_SetGlobalFlags((uint32_t)(1));
   type = BoneDynCubeObj_GetType(0,0);
   type = TaskType_New(string_Human_0053f408,0xcf8,type);
   globalData_005bdaf8 = (uint16_t)type;
-  TaskType_SetFlags(type,1);
+  TaskType_SetFlags((uint16_t)(type), (uint32_t)(1));
   globalData_0053f316 = TaskEvent_Alloc(0);
   globalData_0053f317 = TaskEvent_Alloc(0);
-  globalData_005bdc24 = QTaskList_New(0x80);
+  globalData_005bdc24 = QTaskList_New((int)(0x80));
   TaskType_SetHandler(globalData_005bdaf8,0,Human_CreateHandler);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),1,Human_RunHandler);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar16) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),2,Human_DeleteHandler);
@@ -100,13 +100,13 @@ uint32_t Human_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar21) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
   type = HumanCamera_GetEvent(Human_GetHumanCameraInfoHandler);
   TaskType_SetHandler(globalData_005bdaf8,type);
-  type = HumanAI_GetEventSlot(Human_AIEventHandler);
+  type = HumanAI_GetEventSlot();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
   type = AIDetection_GetEvent1(Human_DetectInfoHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar22) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
   type = AIDetection_GetEvent0(Car_CollFilter);
   TaskType_SetHandler(globalData_005bdaf8,type);
-  type = HumanAI_GetEvent3Slot(Human_NearestAllyHandler);
+  type = HumanAI_GetEvent3Slot();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
   type = AmmoPickup_GetEvent(WeaponAmmoPickup);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar23) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
@@ -124,18 +124,18 @@ uint32_t Human_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar25) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
   type = PhysicsObj_GetEvent0(Task_Nothing);
   TaskType_SetHandler(globalData_005bdaf8,type);
-  type = ComputerObject_GetEvent0(Human_MapMarkerHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar11) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
   type = StatusScreen_GetEvent(Human_RenderHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar26) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
-  type = Sound_GetInfoEvent(Human_GetSoundInfoHandler);
+  type = Sound_GetInfoEvent();
   TaskType_SetHandler(globalData_005bdaf8,type);
   TaskType_SetHandler
             (((uint32_t)(((uint64_t)(extraOutVar27) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),globalData_0053f316,Human_GunshotHandler);
   type = Grenade_GetEvent(Task_ReturnZero);
   TaskType_SetHandler(globalData_005bdaf8,type);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar12) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),0xc,Task_FalseHandler);
-  type = AIGraph_GetEvent(Human_ClearResult);
+  type = AIGraph_GetEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar28) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
   type = Level_GetActivateEvent(Human_RegisterVarsHandler);
   TaskType_SetHandler2(globalData_005bdaf8,type);
@@ -148,7 +148,7 @@ uint32_t Human_Open(void)
   type = ComputerMap_GetSelectEvent(Human_MapSelectHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar14) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),type);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar30) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))),3,Human_PreDeleteHandler);
-  globalData_005bdc18 = ParamTable_New(9);
+  globalData_005bdc18 = ParamTable_New((int)(9));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005bdc18,localVar_cf8,localVar_c18,type);
   type = Param_Angle(7,0);
@@ -172,7 +172,7 @@ uint32_t Human_Open(void)
   intValue5 = 0;
   uintPtrPtr4 = &globalPointer_string_HUMAN_TEAM_GOOD_0053f348;
   do {
-    Script_RegisterConstant(*uintPtrPtr4,intValue5);
+    Script_RegisterConstant((const char *)(uintptr_t)(*uintPtrPtr4), (int)(intValue5));
     uintPtrPtr4 = uintPtrPtr4 + 1;
     intValue5 = intValue5 + 1;
   } while ((int32_t)uintPtrPtr4 < 0x53f350);
@@ -182,13 +182,14 @@ uint32_t Human_Open(void)
   _globalData_005bdc34 = 0;
   _globalData_005bdc38 = 0;
   Script_RegisterFunction(string_Human_GetCutSceneDeltaTime_0053f3c8,Human_GetCutSceneDeltaTime,0,0);
-  globalData_005bdb0c = Game_AddTexture(string_shadow1_tex_0053f3bc);
-  globalData_005bdb08 = Game_AddTexture(string_hole_blood1_tex_0053f3ac);
-  globalData_005bdb10 = Game_AddTexture(string_hole_blood2_tex_0053f39c);
-  globalData_005bdb14 = Game_AddTexture(string_hole_blood3_tex_0053f38c);
-  globalData_005bdb04 = Game_AddTexture(string_hole_blood4_tex_0053f37c);
-  globalData_005bdad4 = Game_AddSprite(string_blood1_spr_0053c148);
-  globalData_005bdad0 = Game_AddSprite(string_blood2_spr_0053f370);
-  globalData_005bdc3c = AIDetection_AddMaskType(((uint32_t)(((uint64_t)(extraOutVar15) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))));
-  return 0;
+  globalData_005bdb0c = Game_AddTexture((const char *)(uintptr_t)(string_shadow1_tex_0053f3bc));
+  globalData_005bdb08 = Game_AddTexture((const char *)(uintptr_t)(string_hole_blood1_tex_0053f3ac));
+  globalData_005bdb10 = Game_AddTexture((const char *)(uintptr_t)(string_hole_blood2_tex_0053f39c));
+  globalData_005bdb14 = Game_AddTexture((const char *)(uintptr_t)(string_hole_blood3_tex_0053f38c));
+  globalData_005bdb04 = Game_AddTexture((const char *)(uintptr_t)(string_hole_blood4_tex_0053f37c));
+  globalData_005bdad4 = Game_AddSprite((const char *)(uintptr_t)(string_blood1_spr_0053c148));
+  globalData_005bdad0 = Game_AddSprite((const char *)(uintptr_t)(string_blood2_spr_0053f370));
+  globalData_005bdc3c = AIDetection_AddMaskType((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar15) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL)))));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_Open
  * Module    : world
- * Signature : uint32_t AreaActivate_Open(void)
+ * Signature : void AreaActivate_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t AreaActivate_Open(void)
+void AreaActivate_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -42,7 +42,7 @@ uint32_t AreaActivate_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054e69c) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(AreaActivate_Deactivate);
   TaskType_SetHandler2(globalData_0054e69c,type);
-  globalData_00a7a7b4 = ParamTable_New(4);
+  globalData_00a7a7b4 = ParamTable_New((int)(4));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a7a7b4,localVar_b8,localVar_68,type);
   type = Param_Real32x9(7,0);
@@ -51,5 +51,6 @@ uint32_t AreaActivate_Open(void)
   ParamTable_Add(globalData_00a7a7b4,localVar_b8,localVar_1c,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_00a7a7b4,localVar_b8,localVar_8,type);
-  return 0;
+  return;
+
 }

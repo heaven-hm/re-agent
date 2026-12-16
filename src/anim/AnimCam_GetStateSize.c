@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_GetStateSize
  * Module    : anim
- * Signature : uint32_t AnimCam_GetStateSize(uint32_t count, uint32_t * out)
+ * Signature : void AnimCam_GetStateSize(AnimCam * c, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_GetStateSize(uint32_t count, uint32_t * out)
+void AnimCam_GetStateSize(AnimCam * c, int * arg2)
 {
+  uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = 0xa8;
-  return 0;
+  return;
+
 }

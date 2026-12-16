@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawSprite
  * Module    : menu
- * Signature : uint32_t ComputerObject_DrawSprite(uint32_t * quat)
+ * Signature : void ComputerObject_DrawSprite(MapQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_DrawSprite(uint32_t * quat)
+void ComputerObject_DrawSprite(MapQuery * q)
 {
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -46,14 +47,14 @@ uint32_t ComputerObject_DrawSprite(uint32_t * quat)
     localVar_c = localVar_18;
     localVar_8 = localVar_14;
     localVar_4 = localVar_10;
-    ComputerObject_Project(&localVar_18,&localVar_c,quat);
-    intValue8 = Sprite_Width(intValue4);
+    ComputerObject_Project((float *)(uintptr_t)(&localVar_18), (float *)(uintptr_t)(&localVar_c), (MapQuery *)(uintptr_t)(quat));
+    intValue8 = Sprite_Width((Sprite *)(uintptr_t)(intValue4));
     localVar_18 = localVar_18 - (float)intValue8 * 0.5;
-    intValue8 = Sprite_Height(intValue4);
+    intValue8 = Sprite_Height((Sprite *)(uintptr_t)(intValue4));
     localVar_14 = localVar_14 - (float)intValue8 * 0.5;
     localVar_18 = localVar_18 - 10.0;
-    QVertex_DrawFrame(intValue4,localVar_18,localVar_14,0x43000000,0x43000000,0x43000000,0x3f800000,0x44051eb8
-                      ,0,0x400c0000,0xffffffff);
+    QVertex_DrawFrame((Sprite *)(uintptr_t)(intValue4), (float)(localVar_18), (float)(localVar_14), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (float)(0x3f800000), (float)(0x44051eb8), (int)(0), (unsigned int)(0x400c0000), (int)(0xffffffff));
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Level_GetStatic
  * Module    : core
- * Signature : uint32_t Level_GetStatic(void)
+ * Signature : Task * Level_GetStatic(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Level_GetStatic(void)
+Task * Level_GetStatic(void)
 {
-  return globalData_00a758b0;
+  return (Task *)igi_guest_ptr((uint32_t)(globalData_00a758b0));
+
 }

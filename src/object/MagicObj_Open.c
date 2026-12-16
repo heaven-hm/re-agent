@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_Open
  * Module    : object
- * Signature : uint32_t MagicObj_Open(void)
+ * Signature : void MagicObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t MagicObj_Open(void)
+void MagicObj_Open(void)
 {
   uint32_t uintValue1;
   uint8_t alloc;
@@ -48,6 +48,7 @@ uint32_t MagicObj_Open(void)
   type = RigidDynCubeObj_GetEvent3(Task_Nothing);
   TaskType_SetHandler(_globalData_00548648 & 0xffff,type);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),2,VehiclePart_Delete);
-  Script_RegisterConstant(string_TASKTYPE_MAGICOBJ_0054864c,_globalData_00548648 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_MAGICOBJ_0054864c), (int)(_globalData_00548648 & 0xffff));
+  return;
+
 }

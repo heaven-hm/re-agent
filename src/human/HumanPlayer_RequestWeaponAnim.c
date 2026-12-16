@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_RequestWeaponAnim
  * Module    : human
- * Signature : uint32_t HumanPlayer_RequestWeaponAnim(int32_t human, uint32_t anim)
+ * Signature : void HumanPlayer_RequestWeaponAnim(HumanPlayer * h, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_RequestWeaponAnim(int32_t human, uint32_t anim)
+void HumanPlayer_RequestWeaponAnim(HumanPlayer * h, int arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  uint32_t anim = (uint32_t)(arg2);
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0xd5c)))) = anim;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Create
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_Create(int32_t overlap)
+ * Signature : void BinocularOverlay_Create(BinocularOverlay * ov)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_Create(int32_t overlap)
+void BinocularOverlay_Create(BinocularOverlay * ov)
 {
+  int32_t overlap = (int32_t)igi_guest_addr((const void *)(ov));
   uint32_t uintValue1;
   uint16_t inCX;
   int32_t intValue2;
@@ -28,31 +29,31 @@ uint32_t BinocularOverlay_Create(int32_t overlap)
   get = overlap + 0x2b54;
   intValue2 = 0xc;
   do {
-    VUMeter_Init(get,0x1e,0x3ca3d70a);
+    VUMeter_Init((VUMeter *)(uintptr_t)(get), (int)(0x1e), (float)(0x3ca3d70a));
     get = get + 0x14;
     intValue2 = intValue2 + -1;
   } while (intValue2 != 0);
-  get = ComputerRes_Get(0,0,&globalData_00567c74);
-  uintValue1 = Text_New(*(uint32_t *)(get + 0x10));
+  get = ComputerRes_Get();
+  uintValue1 = Text_New((Sprite *)(uintptr_t)((Sprite *)(*(uint32_t *)(get + 0x10))), (float)((float)0), (float)((float)0), (const char *)(uintptr_t)((const char *)0));
   *(uint32_t *)(overlap + 0x20) = uintValue1;
-  get = ComputerRes_Get(0,0,&globalData_00567c74);
-  uintValue1 = Text_New(*(uint32_t *)(get + 0x10));
+  get = ComputerRes_Get();
+  uintValue1 = Text_New((Sprite *)(uintptr_t)((Sprite *)(*(uint32_t *)(get + 0x10))), (float)((float)0), (float)((float)0), (const char *)(uintptr_t)((const char *)0));
   *(uint32_t *)(overlap + 0x34) = uintValue1;
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_4))){(const void *)&(stackUint_4)}), 0, ((uint32_t)(((uint64_t)(globalData_005402a8) << 16) | ((uint64_t)((uint16_t)stackUint_4) & 0xFFFFULL))));
-  get = ComputerRes_Get(0,0,(int32_t)&stackUint_4 + 2);
-  uintValue1 = Text_New(*(uint32_t *)(get + 0x10));
+  get = ComputerRes_Get();
+  uintValue1 = Text_New((Sprite *)(uintptr_t)((Sprite *)(*(uint32_t *)(get + 0x10))), (float)((float)0), (float)((float)0), (const char *)(uintptr_t)((const char *)0));
   *(uint32_t *)(overlap + 0x24) = uintValue1;
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_4))){(const void *)&(stackUint_4)}), 0, ((uint32_t)(((uint64_t)(globalData_005402a9) << 16) | ((uint64_t)((uint16_t)stackUint_4) & 0xFFFFULL))));
-  get = ComputerRes_Get(0,0,(int32_t)&stackUint_4 + 2);
-  uintValue1 = Text_New(*(uint32_t *)(get + 0x10));
+  get = ComputerRes_Get();
+  uintValue1 = Text_New((Sprite *)(uintptr_t)((Sprite *)(*(uint32_t *)(get + 0x10))), (float)((float)0), (float)((float)0), (const char *)(uintptr_t)((const char *)0));
   *(uint32_t *)(overlap + 0x28) = uintValue1;
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_4))){(const void *)&(stackUint_4)}), 0, ((uint32_t)(((uint64_t)(globalData_005402aa) << 16) | ((uint64_t)((uint16_t)stackUint_4) & 0xFFFFULL))));
-  get = ComputerRes_Get(0,0,(int32_t)&stackUint_4 + 2);
-  uintValue1 = Text_New(*(uint32_t *)(get + 0x10));
+  get = ComputerRes_Get();
+  uintValue1 = Text_New((Sprite *)(uintptr_t)((Sprite *)(*(uint32_t *)(get + 0x10))), (float)((float)0), (float)((float)0), (const char *)(uintptr_t)((const char *)0));
   *(uint32_t *)(overlap + 0x2c) = uintValue1;
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_4))){(const void *)&(stackUint_4)}), 0, ((uint32_t)(((uint64_t)(globalData_005402ab) << 16) | ((uint64_t)((uint16_t)stackUint_4) & 0xFFFFULL))));
-  get = ComputerRes_Get(0,0,(int32_t)&stackUint_4 + 2);
-  uintValue1 = Text_New(*(uint32_t *)(get + 0x10));
+  get = ComputerRes_Get();
+  uintValue1 = Text_New((Sprite *)(uintptr_t)((Sprite *)(*(uint32_t *)(get + 0x10))), (float)((float)0), (float)((float)0), (const char *)(uintptr_t)((const char *)0));
   *(uint32_t *)(overlap + 0x60) = 0;
   *(uint32_t *)(overlap + 0x68) = 0;
   *(uint32_t *)(overlap + 0x70) = 0;
@@ -63,8 +64,8 @@ uint32_t BinocularOverlay_Create(int32_t overlap)
   *(uint32_t *)(overlap + 0x7c) = 0x3f800000;
   *(uint32_t *)(overlap + 0x80) = 0;
   *(uint32_t *)(overlap + 0x84) = 0;
-  Random_Init(overlap + 0x138);
-  BinocularOverlay_InitGrid(overlap + 0x14c,0x18);
+  Random_Init((Random *)(uintptr_t)(overlap + 0x138));
+  BinocularOverlay_InitGrid((char *)(uintptr_t)(overlap + 0x14c), (int)(0x18));
   *(uint32_t *)(overlap + 0x148) = 0;
   *(uint32_t *)(overlap + 0x144) = 0;
   uintPtr4 = (uint32_t *)(overlap + 0x2c44);
@@ -72,5 +73,6 @@ uint32_t BinocularOverlay_Create(int32_t overlap)
     *uintPtr4 = 0;
     uintPtr4 = uintPtr4 + 1;
   }
-  return 0;
+  return;
+
 }

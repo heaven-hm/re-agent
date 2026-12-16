@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_SetModel
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_SetModel(int32_t object, uint32_t model)
+ * Signature : void RigidDynCubeObj_SetModel(RigidDynCubeObj * o, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_SetModel(int32_t object, uint32_t model)
+void RigidDynCubeObj_SetModel(RigidDynCubeObj * o, void ** arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  uint32_t model = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x6c)))) = model;
-  return 0;
+  return;
+
 }

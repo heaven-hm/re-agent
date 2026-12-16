@@ -3,7 +3,7 @@
  *
  * Name      : Gun_UnusedPointsHandler
  * Module    : weapon
- * Signature : uint32_t Gun_UnusedPointsHandler(uint32_t object, float * out)
+ * Signature : void Gun_UnusedPointsHandler(void * obj, float * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,22 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_UnusedPointsHandler(uint32_t object, float * out)
+void Gun_UnusedPointsHandler(void * obj, float * arg2)
 {
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(obj));
+  float * out = (float *)igi_ptr((uintptr_t)(arg2));
   float stackFloat_c;
   float stackFloat_8;
   float stackFloat_4;
 
-  Model_GetLocalPoint(&stackFloat_c,object,0);
+  Model_GetLocalPoint((int *)(uintptr_t)(&stackFloat_c), (ModelTask *)(uintptr_t)(object), (int)(0));
   *out = stackFloat_c + 143.36;
   out[1] = stackFloat_8 - 389.12;
   out[2] = stackFloat_4 - 20.48;
-  Model_GetLocalPoint(&stackFloat_c,object,1);
+  Model_GetLocalPoint((int *)(uintptr_t)(&stackFloat_c), (ModelTask *)(uintptr_t)(object), (int)(1));
   out[4] = stackFloat_8;
   out[3] = stackFloat_c - 409.6;
   out[5] = stackFloat_4 + 40.96;
-  return 0;
+  return;
+
 }

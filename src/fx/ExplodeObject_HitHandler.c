@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_HitHandler
  * Module    : fx
- * Signature : uint32_t ExplodeObject_HitHandler(int32_t object, int32_t arg)
+ * Signature : void ExplodeObject_HitHandler(ExplodeObject * o, HitArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_HitHandler(int32_t object, int32_t arg)
+void ExplodeObject_HitHandler(ExplodeObject * o, HitArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
 
   if ((*(char *)(object + 400) == '\0') &&
@@ -24,5 +26,6 @@ uint32_t ExplodeObject_HitHandler(int32_t object, int32_t arg)
      *(float *)(uintptr_t)(int64_t)((object + 0x1e8)) = floatValue1, *(float *)(object + 0x1ec) <= floatValue1)) {
     *(uint32_t *)(object + 500) = 0;
   }
-  return 0;
+  return;
+
 }

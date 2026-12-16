@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_GetParams
  * Module    : terminal
- * Signature : uint32_t Terminal_GetParams(void)
+ * Signature : void * Terminal_GetParams(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "terminal.h"
 
-uint32_t Terminal_GetParams(void)
+void * Terminal_GetParams(void)
 {
-  return globalData_0057c1a0;
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057c1a0)))));
+
 }

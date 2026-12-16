@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawCircle
  * Module    : fx
- * Signature : uint32_t BackgroundFX_DrawCircle(float * count, float * task)
+ * Signature : void BackgroundFX_DrawCircle(BgCircle * c, BgTransform * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t BackgroundFX_DrawCircle(float * count, float * task)
+void BackgroundFX_DrawCircle(BgCircle * c, BgTransform * t)
 {
+  float * count = (float *)igi_ptr((uintptr_t)(c));
+  float * task = (float *)igi_ptr((uintptr_t)(t));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -96,5 +98,6 @@ uint32_t BackgroundFX_DrawCircle(float * count, float * task)
   localVar_5d4 = 0x80000;
   localVar_5d8 = 1;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_5d8);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_InitEvents
  * Module    : human
- * Signature : uint32_t HumanAI_InitEvents(int32_t aiState)
+ * Signature : void HumanAI_InitEvents(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_InitEvents(int32_t aiState)
+void HumanAI_InitEvents(HumanAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -44,10 +45,11 @@ uint32_t HumanAI_InitEvents(int32_t aiState)
   do {
     uintPtr4[1] = 0;
     *uintPtr4 = 0;
-    List_AddTail(uintPtr1,uintPtr4);
+    List_AddTail((List *)(uintptr_t)(uintPtr1), (Node *)(uintptr_t)(uintPtr4));
     uintPtr4 = uintPtr4 + 0xc;
     intValue3 = intValue3 + -1;
   } while (intValue3 != 0);
   *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) = 0;
-  return 0;
+  return;
+
 }

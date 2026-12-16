@@ -3,7 +3,7 @@
  *
  * Name      : HazeLayer_Close
  * Module    : fx
- * Signature : uint32_t HazeLayer_Close(void)
+ * Signature : void HazeLayer_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t HazeLayer_Close(void)
+void HazeLayer_Close(void)
 {
-  TaskType_Free(globalData_00a5e304);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_00a5e304));
+  return;
+
 }

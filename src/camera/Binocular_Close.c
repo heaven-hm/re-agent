@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Close
  * Module    : camera
- * Signature : uint32_t Binocular_Close(void)
+ * Signature : void Binocular_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_Close(void)
+void Binocular_Close(void)
 {
-  TaskType_Free(globalData_005be33c);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_005be33c));
+  return;
+
 }

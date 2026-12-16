@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_Delete
  * Module    : editcamera
- * Signature : uint32_t EditCamera_Delete(int32_t errorCode)
+ * Signature : void EditCamera_Delete(EditCamera * ec)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "editcamera.h"
 
-uint32_t EditCamera_Delete(int32_t errorCode)
+void EditCamera_Delete(EditCamera * ec)
 {
+  int32_t errorCode = (int32_t)igi_guest_addr((const void *)(ec));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId(errorCode);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(errorCode));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(errorCode + 0x1c)] != (CodePointer *)0x0) {
@@ -29,23 +30,24 @@ uint32_t EditCamera_Delete(int32_t errorCode)
   if (*(int32_t **)(errorCode + 0x9c) != (int32_t *)0x0) {
     deactivateEvent = **(int32_t **)(errorCode + 0x9c);
     if (deactivateEvent != 0) {
-      Task_Delete(deactivateEvent);
+      Task_Delete((Task *)(uintptr_t)(deactivateEvent));
     }
-    TaskRef_Remove(*(uint32_t *)(errorCode + 0x9c));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(errorCode + 0x9c)));
   }
   if (*(int32_t **)(errorCode + 0xa0) != (int32_t *)0x0) {
     deactivateEvent = **(int32_t **)(errorCode + 0xa0);
     if (deactivateEvent != 0) {
-      Task_Delete(deactivateEvent);
+      Task_Delete((Task *)(uintptr_t)(deactivateEvent));
     }
-    TaskRef_Remove(*(uint32_t *)(errorCode + 0xa0));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(errorCode + 0xa0)));
   }
   if (*(int32_t **)(errorCode + 0xa4) != (int32_t *)0x0) {
     deactivateEvent = **(int32_t **)(errorCode + 0xa4);
     if (deactivateEvent != 0) {
-      Task_Delete(deactivateEvent);
+      Task_Delete((Task *)(uintptr_t)(deactivateEvent));
     }
-    TaskRef_Remove(*(uint32_t *)(errorCode + 0xa4));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(errorCode + 0xa4)));
   }
-  return 0;
+  return;
+
 }

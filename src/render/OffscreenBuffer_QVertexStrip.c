@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_QVertexStrip
  * Module    : render
- * Signature : uint32_t OffscreenBuffer_QVertexStrip(int32_t text)
+ * Signature : void OffscreenBuffer_QVertexStrip(QVertexStrip * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBuffer_QVertexStrip(int32_t text)
+void OffscreenBuffer_QVertexStrip(QVertexStrip * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint32_t uintValue1;
   uint8_t * alloc;
   int32_t intValue3;
@@ -26,13 +27,13 @@ uint32_t OffscreenBuffer_QVertexStrip(int32_t text)
 
   alloc = stackBytes_84;
   if (*(int32_t *)(text + 0xc) != 2) {
-    Error_Show(string_Strip_length_not_supported_0054eb3c);
+    Error_Show((const char *)(uintptr_t)(string_Strip_length_not_supported_0054eb3c));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
   if (-1 < *(int32_t *)(text + 8)) {
-    alloc = (uint8_t *)Frame_Alloc(0x84);
+    alloc = (uint8_t *)Frame_Alloc((int)(0x84));
   }
   if (alloc != (uint8_t *)0x0) {
     *(uint32_t *)(alloc + 4) = globalData_0054e890;
@@ -78,10 +79,11 @@ uint32_t OffscreenBuffer_QVertexStrip(int32_t text)
       *(uint32_t *)(alloc + 0x54) = *(uint32_t *)(*(int32_t *)(text + 0x10) + 0x14);
     }
     if (-1 < *(int32_t *)(text + 8)) {
-      RenderQueue_Add(*(int32_t *)(text + 8),alloc);
-      return 0;
+      RenderQueue_Add((int)(*(int32_t *)(text + 8)), (void *)(uintptr_t)(alloc));
+      return;
     }
-    Primitive_Draw();
+    Primitive_Draw((RenderNode *)(uintptr_t)((RenderNode *)0));
   }
-  return 0;
+  return;
+
 }

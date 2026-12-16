@@ -3,7 +3,7 @@
  *
  * Name      : MenuLoader_Create
  * Module    : menu
- * Signature : uint32_t MenuLoader_Create(int32_t model)
+ * Signature : void MenuLoader_Create(MenuLoader * ml)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "menu.h"
 
-uint32_t MenuLoader_Create(int32_t model)
+void MenuLoader_Create(MenuLoader * ml)
 {
+  int32_t model = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ml)))));
   *((uint8_t *)igi_ptr((uintptr_t)((model + 0x20)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((model + 0x121)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((model + 0x120)))) = 0;
-  return 0;
+  return;
+
 }

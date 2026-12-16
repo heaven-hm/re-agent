@@ -14,27 +14,26 @@ extern "C" {
 #endif
 
 uint32_t CutScene_Cleanup();
-uint32_t CutScene_Close();
-uint32_t CutScene_CollectKeys();
-uint32_t CutScene_ControlHandler();
-uint32_t CutScene_CreateHandler();
-uint32_t CutScene_DeleteHandler();
-int32_t CutScene_GetKey();
-uint32_t CutScene_GetParamTableHandler();
-uint32_t CutScene_InputInfoHandler();
+void CutScene_Close(void);
+void CutScene_CollectKeys(CutKey * arg1, int * arg2, EditCamera * k, float * arg4, float arg5);
+void CutScene_ControlHandler(CutScene * c, int * arg2);
+void CutScene_CreateHandler(CutScene * c);
+void CutScene_DeleteHandler(CutScene * c);
+CutKey * CutScene_GetKey(CutKey * arg1, int arg2, int i);
+void CutScene_GetParamTableHandler(void * arg1, void ** arg2);
+void CutScene_InputInfoHandler(void * arg1, int * arg2);
 uint32_t CutScene_Interpolate();
-uint32_t CutScene_Open();
-uint32_t CutScene_ParamChangedHandler();
-uint32_t CutScene_RegisterVarsHandler();
-uint32_t CutScene_RunHandler();
-uint32_t CutScene_SetCamera();
-uint32_t CutScene_SetFilterParent();
-uint32_t CutScene_SetTicksPerSecond();
+void CutScene_Open(void);
+void CutScene_ParamChangedHandler(CutScene * c, const char * arg2);
+void CutScene_RegisterVarsHandler(CutScene * c);
+void CutScene_RunHandler(CutScene * c);
+void CutScene_SetCamera(void * arg1);
+void CutScene_SetFilterParent(void * arg1);
+void CutScene_SetTicksPerSecond(int arg1);
 uint32_t CutScene_Spline();
-uint32_t CutScene_UnregisterVarsHandler();
-uint32_t CutScene_UnwrapAngles();
-uint32_t CutScene_Update();
-
+void CutScene_UnregisterVarsHandler(CutScene * c);
+void CutScene_UnwrapAngles(CutKey * arg1, int arg2);
+void CutScene_Update(CutScene * c);
 #ifdef __cplusplus
 }
 #endif

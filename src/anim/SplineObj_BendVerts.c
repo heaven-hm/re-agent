@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_BendVerts
  * Module    : anim
- * Signature : uint32_t SplineObj_BendVerts(int32_t text, uint32_t * list)
+ * Signature : void SplineObj_BendVerts(SplineObjSegment * s, VertList * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t SplineObj_BendVerts(int32_t text, uint32_t * list)
+void SplineObj_BendVerts(SplineObjSegment * s, VertList * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t entryOffset;
   int32_t entryOffset2;
   float floatValue3;
@@ -116,8 +118,9 @@ uint32_t SplineObj_BendVerts(int32_t text, uint32_t * list)
         floatPtr17[2] = floatValue5 * floatValue12 + floatValue6 * floatValue11 + floatValue13 * floatValue10;
         floatPtr17 = floatPtr17 + 6;
       } while (intValue16 < (int32_t)list[1]);
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

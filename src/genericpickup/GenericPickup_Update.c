@@ -22,9 +22,9 @@ uint32_t GenericPickup_Update(int32_t param1)
 
   if (*(char *)(param1 + 0x118) == '\0') {
     *(uint8_t *)(param1 + 0x118) = 1;
-    Task_GetName(stackBytes_c0,param1);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(param1));
     Game_DataSymbolLoad(stackBytes_80,string_s_isPickedUp_0053fdd0,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,param1 + 0x119);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(param1 + 0x119));
   }
   return 0;
 }

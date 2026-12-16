@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_Draw
  * Module    : menu
- * Signature : uint32_t ComputerLog_Draw(int32_t log)
+ * Signature : void ComputerLog_Draw(ComputerLog * arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerLog_Draw(int32_t log)
+void ComputerLog_Draw(ComputerLog * arg1)
 {
+  int32_t log = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t * ptrVal1;
   int32_t mode;
   int32_t mode2;
@@ -40,12 +41,11 @@ uint32_t ComputerLog_Draw(int32_t log)
   if (0 < globalData_005bdd6c) {
     do {
       if (0xe < intValue6) break;
-      font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font1_fnt_0053b574,1);
+      font = MenuManager_FindFont((MenuManager *)(uintptr_t)((MenuManager *)(*(uint32_t *)(globalData_00bc2360 + 0x120))), (const char *)(uintptr_t)((const char *)(string_font1_fnt_0053b574)));
       stackInt_8 = Computer_DrawWrapped
-                           (stackInt_10,stackInt_8,0x44029eb8,400,0x78,
-                            *(uint32_t *)
+                           ((int)((int)(stackInt_10)), (int)((int)(stackInt_8)), (float)((float)(0x44029eb8)), (int)((int)(400)), (int)((int)(0x78)), (const char *)(uintptr_t)((const char *)(*(uint32_t *)
                              (&globalData_005bdc98 +
-                             ((globalData_005bdd6c - *(int32_t *)(log + 0x20)) - intValue6) * 2),font);
+                             ((globalData_005bdd6c - *(int32_t *)(log + 0x20)) - intValue6) * 2))), (Sprite *)(uintptr_t)((Sprite *)(font)), (int)((int)0));
       QVertex_DrawLine((float)stackInt_10,(float)(stackInt_8 + 2),0x44029eb8,(float)(stackInt_10 + 100),
                        (float)(stackInt_8 + 2),0x44029eb8,0x42400000,0x42c00000,0x42400000,0,
                        0x41800000,0,0,0x40040000,0xffffffff);
@@ -74,5 +74,6 @@ uint32_t ComputerLog_Draw(int32_t log)
       uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

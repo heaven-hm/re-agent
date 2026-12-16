@@ -3,7 +3,7 @@
  *
  * Name      : Sector_RemoveObject
  * Module    : world
- * Signature : uint32_t Sector_RemoveObject(int32_t object)
+ * Signature : void Sector_RemoveObject(RigidDynCubeObj * obj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Sector_RemoveObject(int32_t object)
+void Sector_RemoveObject(RigidDynCubeObj * obj)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -32,7 +33,7 @@ uint32_t Sector_RemoveObject(int32_t object)
       intValue7 = intValue7 + 1;
       ptrVal5 = ptrVal5 + 1;
       if (globalData_00a5e320 <= intValue7) {
-        return 0;
+        return;
       }
     }
     intValue7 = ptrVal4[1];
@@ -62,5 +63,6 @@ uint32_t Sector_RemoveObject(int32_t object)
     }
     *(uint32_t *)(object + 0x60) = 0;
   }
-  return 0;
+  return;
+
 }

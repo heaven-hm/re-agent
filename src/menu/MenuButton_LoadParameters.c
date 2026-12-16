@@ -24,7 +24,7 @@ uint32_t MenuButton_LoadParameters(double param1)
   int32_t mode;
 
   intValue2 = (int32_t)param1;
-  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x44)));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x44))));
   param1 = (float)(fade + -8) * 0.125;
   if (param1 <= 0.0) {
     param1 = 0.0;
@@ -37,9 +37,7 @@ uint32_t MenuButton_LoadParameters(double param1)
     fade = *(int32_t *)(fade + 4);
     intValue1 = *(int32_t *)(intValue2 + 0x20);
     mode = Display_GetMode();
-    QVertex_DrawFrame(*(uint32_t *)(intValue2 + 0x94),(float)((fade >> 1) + -0x140 + intValue1),
-                      (float)((*(int32_t *)(mode + 8) >> 1) + -0xf0 + *(int32_t *)(intValue2 + 0x24)),
-                      0x43000000,0x43000000,0x43000000,param1,0x3f800000,0,0x80000,0);
+    QVertex_DrawFrame((Sprite *)(uintptr_t)(*(uint32_t *)(intValue2 + 0x94)), (float)((float)((fade >> 1) + -0x140 + intValue1)), (float)((float)((*(int32_t *)(mode + 8) >> 1) + -0xf0 + *(int32_t *)(intValue2 + 0x24))), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (float)(param1), (float)(0x3f800000), (int)(0), (unsigned int)(0x80000), (int)(0));
   }
   return 0;
 }

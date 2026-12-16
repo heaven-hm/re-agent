@@ -40,7 +40,7 @@ uint32_t Ladder_GetOnTop(int32_t param1, int32_t param2)
     dynamic = Level_GetDynamic(stackBytes_20);
     intValue4 = Sound_Play(dynamic);
     if (intValue4 != 0) {
-      Sound_SetPos(intValue4,param2 + 0x20);
+      Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(param2 + 0x20));
     }
     stackUint_38 = *(uint32_t *)(param2 + 0xfc);
     stackUint_3c = 0xe;
@@ -49,7 +49,7 @@ uint32_t Ladder_GetOnTop(int32_t param1, int32_t param2)
     position = DynCubeObj_GetPosition(param2);
     stackInt_28 = param2;
     stackInt_24 = param2;
-    HumanAI_Broadcast(&stackUint_3c);
+    HumanAI_Broadcast((AIMessage *)(uintptr_t)(&stackUint_3c));
   }
   if ((uintValue1 & 1) != 0) {
     *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);

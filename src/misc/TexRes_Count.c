@@ -3,7 +3,7 @@
  *
  * Name      : TexRes_Count
  * Module    : misc
- * Signature : int32_t TexRes_Count(uint32_t file)
+ * Signature : int TexRes_Count(void * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,29 @@
  */
 #include "misc.h"
 
-int32_t TexRes_Count(uint32_t file)
+int TexRes_Count(void * arg1)
 {
+  uint32_t file = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
 
   intValue3 = 0;
-  intValue1 = Chunk_FirstChild(file);
+  intValue1 = Chunk_FirstChild((Chunk *)(uintptr_t)(file));
   do {
     if (intValue1 == 0) {
-      return intValue3;
+      return (int)(intValue3);
     }
     intValue2 = Chunk_Id(intValue1);
     if (intValue2 == 0x48584554) {
-      intValue1 = Chunk_Next(intValue1);
+      intValue1 = Chunk_Next((Chunk *)(uintptr_t)(intValue1));
       if (((intValue1 == 0) || (intValue2 = Chunk_Id(intValue1), intValue2 != 0x59444f42)) ||
-         (intValue2 = Chunk_Data(intValue1,file), intValue2 == 0)) {
-        return 0;
+         (intValue2 = Chunk_Data((Chunk *)(uintptr_t)(intValue1), (Chunk *)(uintptr_t)(file)), intValue2 == 0)) {
+        return (int)(0);
       }
       intValue3 = intValue3 + 1;
     }
-    intValue1 = Chunk_Next(intValue1);
+    intValue1 = Chunk_Next((Chunk *)(uintptr_t)(intValue1));
   } while( true );
+
 }

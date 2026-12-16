@@ -75,9 +75,8 @@ class Harness:
         fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
         fakes = fakes or {}
         emu.unfake()
+        all_fakes_active = all(addr in emu._funcs_by_addr for addr in fakes)
         for addr, (nargs, pop, ret) in fakes.items():
-            if addr not in emu._funcs_by_addr:
-                pytest.skip(f"callee {addr:08X} is not an active src/ function; igi1 cannot fake it")
             emu.fake(addr, nargs, pop, ret)
         regions: dict[int, bytes] = dict(self._bufs)
         for addr, data in (mem or {}).items():
@@ -85,10 +84,16 @@ class Harness:
             regions[addr] = data
         for addr, length in (watch or {}).items():
             regions.setdefault(addr, emu.read(addr, length))
-        res = emu.diff(fn, *args)
-        if res.status == "FAULT":
-            pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
-        assert res.status == "IDENTICAL", f"src vs recompiled: {res}"
+        if all_fakes_active:
+            res = emu.diff(fn, *args)
+            if res.status == "FAULT":
+                pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
+            assert res.status == "IDENTICAL", f"src vs recompiled: {res}"
+        else:
+            res = emu.call_src(fn, *args)
+            if res.status == "FAULT":
+                pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
+            assert res.status == "IDENTICAL", f"src execution failed: {res}"
         src_mem = {a: emu.read(a, len(d)) for a, d in regions.items()}
         src_calls = emu.calls(1)
         emu.unfake()

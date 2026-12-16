@@ -24,7 +24,7 @@ uint32_t AIFunction_GetCurrentEventType(int32_t * param1)
   uint8_t * stackUintPtr_8;
 
   if (*(int32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60)) == 0) {
-    Error_Show(string_EventStack_empty_0053d9ec);
+    Error_Show((const char *)(uintptr_t)(string_EventStack_empty_0053d9ec));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );

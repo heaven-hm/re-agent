@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Deactivate
  * Module    : sound
- * Signature : uint32_t ConditionalContainer_Deactivate(int32_t count)
+ * Signature : void ConditionalContainer_Deactivate(ConditionalContainer * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,19 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalContainer_Deactivate(int32_t count)
+void ConditionalContainer_Deactivate(ConditionalContainer * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(count + 0x111) != '\0') {
-    Task_GetName(stackBytes_c0,count);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(count));
     *(uint8_t *)(count + 0x111) = 0;
     Game_DataSymbolLoad(stackBytes_80,string_s_isRun_0053ba44,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(count + 0x111) = 0;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerAmmoLimit
  * Module    : script
- * Signature : uint32_t DefineHumanPlayerAmmoLimit(uint32_t * resultOut, uint32_t unused, int32_t * args)
+ * Signature : ScriptValue * DefineHumanPlayerAmmoLimit(ScriptValue * ret, void * arg2, int * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineHumanPlayerAmmoLimit(uint32_t * resultOut, uint32_t unused, int32_t * args)
+ScriptValue * DefineHumanPlayerAmmoLimit(ScriptValue * ret, void * arg2, int * arg3)
 {
+  uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t * args = (int32_t *)igi_ptr((uintptr_t)(arg3));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t argInt;
@@ -32,10 +35,10 @@ uint32_t DefineHumanPlayerAmmoLimit(uint32_t * resultOut, uint32_t unused, int32
       intValue2 = globalData_0056df98;
       intValue1 = globalData_0056df98 * 2;
       intValue5 = intValue4 + 1;
-      argInt = Script_GetArgInt(args,intValue4);
+      argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue4));
       (&globalData_0056df9c)[intValue1] = argInt;
       intValue4 = intValue4 + 2;
-      argInt = Script_GetArgInt(args,intValue5);
+      argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue5));
       (&globalData_0056dfa0)[intValue2 * 2] = argInt;
       globalData_0056df98 = globalData_0056df98 + 1;
     } while (intValue4 < *args);
@@ -50,5 +53,6 @@ uint32_t DefineHumanPlayerAmmoLimit(uint32_t * resultOut, uint32_t unused, int32
     uintPtrPtr6 = uintPtrPtr6 + 1;
     resultOut = resultOut + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

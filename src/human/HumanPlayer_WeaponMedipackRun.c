@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponMedipackRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponMedipackRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WeaponMedipackRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponMedipackRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_WeaponMedipackRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   float * floatPtr2;
   float floatValue3;
@@ -28,24 +30,24 @@ uint32_t HumanPlayer_WeaponMedipackRun(int32_t stateMachine, int32_t human)
 
   intValue1 = *(int32_t *)(human + 0x4ec);
   type3 = human + 0x4c4;
-  get = WeaponSlots_Get(type3,0);
-  type = Weapon_GetType(get);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(type3), (int)(0));
+  type = Weapon_GetType((void *)(uintptr_t)(get));
   if (*(float *)(human + 0x1c8) == 0.0) {
-    get = WeaponSlots_Get(type3,0);
-    type2 = Weapon_GetType(get);
+    get = WeaponSlots_Get((Task **)(uintptr_t)(type3), (int)(0));
+    type2 = Weapon_GetType((void *)(uintptr_t)(get));
     Anim_Play(intValue1 + 0x68,0,*(uint32_t *)(type2 + 0x68c),0,0);
     *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponWaitRun;
   }
   if (*(int32_t *)(human + 0xd6c) == 0) {
-    get = Script_EvalConst(string_AMMO_ID_MEDIPACK_00538e2c);
-    type2 = AmmoList_Find(human + 0x340,get);
+    get = Script_EvalConst((const char *)(uintptr_t)(string_AMMO_ID_MEDIPACK_00538e2c));
+    type2 = AmmoList_Find((AmmoList *)(uintptr_t)(human + 0x340), (int)(get));
     if (type2 != 0) {
       if ((*(int32_t *)(type2 + 4) == 0) || (*(float *)(human + 0x254) == 0.0)) {
-        get = WeaponSlots_Get(type3,0);
-        type3 = Weapon_GetType(get);
+        get = WeaponSlots_Get((Task **)(uintptr_t)(type3), (int)(0));
+        type3 = Weapon_GetType((void *)(uintptr_t)(get));
         Anim_Play(intValue1 + 0x68,0,*(uint32_t *)(type3 + 0x68c),0,0);
         *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponWaitRun;
-        return 0;
+        return;
       }
       floatPtr2 = *(float **)(uintptr_t)(int64_t)((type + 0x6e4));
       *(int32_t *)(type2 + 4) = *(int32_t *)(type2 + 4) + -1;
@@ -61,11 +63,12 @@ uint32_t HumanPlayer_WeaponMedipackRun(int32_t stateMachine, int32_t human)
       }
       stackUint_8 = (uint32_t)(int64_t)ROUND((60.0 / (double)*(int32_t *)(type + 0x644)) * 30.0);
       *(uint32_t *)(human + 0xd6c) = stackUint_8;
-      return 0;
+      return;
     }
   }
   else {
     *(int32_t *)(human + 0xd6c) = *(int32_t *)(human + 0xd6c) + -1;
   }
-  return 0;
+  return;
+
 }

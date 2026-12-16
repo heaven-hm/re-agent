@@ -3,7 +3,7 @@
  *
  * Name      : HumanAttach_Run
  * Module    : human
- * Signature : uint32_t HumanAttach_Run(int32_t human)
+ * Signature : void HumanAttach_Run(HumanAttach * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "human.h"
 
-uint32_t HumanAttach_Run(int32_t human)
+void HumanAttach_Run(HumanAttach * h)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   if (*((char *)igi_ptr((uintptr_t)((human + 0x138)))) == '\0') {
     Debug_Log(human);
-    return 0;
+    return;
   }
-  Task_Delete();
-  return 0;
+  Task_Delete((Task *)(uintptr_t)((Task *)0));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Init
  * Module    : camera
- * Signature : uint32_t Camera_Init(int32_t cam)
+ * Signature : void Camera_Init(Camera * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "camera.h"
 
-uint32_t Camera_Init(int32_t cam)
+void Camera_Init(Camera * arg1)
 {
+  int32_t cam = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   *((uint32_t *)igi_ptr((uintptr_t)((cam + 0x4c)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((cam + 0x50)))) = 0;
-  return 0;
+  return;
+
 }

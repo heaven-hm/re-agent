@@ -24,9 +24,9 @@ uint32_t TextBox_LoadParameters(int32_t param1)
   long double floatValue5;
   int32_t stackInt_8;
 
-  expr = VarString_HasExpr(param1 + 0x21f4);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(param1 + 0x21f4));
   if (expr != '\0') {
-    floatValue5 = (long double)VarString_EvalReal(param1 + 0x21f4,param1);
+    floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(param1 + 0x21f4), (Task *)(uintptr_t)(param1));
     stackInt_8 = (int32_t)(int64_t)ROUND(floatValue5);
     intValue2 = 0;
     if (0 < *(int32_t *)(param1 + 0x21a0)) {

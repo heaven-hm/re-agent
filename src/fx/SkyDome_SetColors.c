@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_SetColors
  * Module    : fx
- * Signature : uint32_t SkyDome_SetColors(uint32_t * data, uint32_t * top, uint32_t * vecC2, uint32_t * vecC3, uint32_t * vecC4, uint32_t * vecC5)
+ * Signature : void SkyDome_SetColors(SkyDome * d, const float * arg2, const float * c2, const float * c3, const float * c4, const float * c5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t SkyDome_SetColors(uint32_t * data, uint32_t * top, uint32_t * vecC2, uint32_t * vecC3, uint32_t * vecC4, uint32_t * vecC5)
+void SkyDome_SetColors(SkyDome * d, const float * arg2, const float * c2, const float * c3, const float * c4, const float * c5)
 {
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
+  uint32_t * top = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t * vecC2 = (uint32_t *)igi_ptr((uintptr_t)(c2));
+  uint32_t * vecC3 = (uint32_t *)igi_ptr((uintptr_t)(c3));
+  uint32_t * vecC4 = (uint32_t *)igi_ptr((uintptr_t)(c4));
+  uint32_t * vecC5 = (uint32_t *)igi_ptr((uintptr_t)(c5));
   *data = *top;
   data[1] = top[1];
   data[2] = top[2];
@@ -35,6 +41,7 @@ uint32_t SkyDome_SetColors(uint32_t * data, uint32_t * top, uint32_t * vecC2, ui
   data[0xf] = *vecC5;
   data[0x10] = vecC5[1];
   data[0x11] = vecC5[2];
-  SkyDome_Fill(data);
-  return 0;
+  SkyDome_Fill((SkyDome *)(uintptr_t)(data));
+  return;
+
 }

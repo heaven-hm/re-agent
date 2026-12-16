@@ -3,7 +3,7 @@
  *
  * Name      : MenuText_UpdateText
  * Module    : menu
- * Signature : uint32_t MenuText_UpdateText(int32_t material)
+ * Signature : void MenuText_UpdateText(MenuText * mt)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuText_UpdateText(int32_t material)
+void MenuText_UpdateText(MenuText * mt)
 {
+  int32_t material = (int32_t)igi_guest_addr((const void *)(mt));
   int32_t * ptrVal1;
   uint32_t string;
   uint32_t uintValue3;
@@ -26,11 +27,11 @@ uint32_t MenuText_UpdateText(int32_t material)
   *(uint32_t *)(material + 0x28) = 0;
   *(uint32_t *)(material + 0x2c) = 0;
   if ((*(int32_t *)(material + 0x44) != 0) && (*(int32_t *)(material + 0x114) != 0)) {
-    string = MenuManager_GetString(*(int32_t *)(material + 0x44),material + 0x54);
-    Text_SetString(*(uint32_t *)(material + 0x114),string);
-    string = Text_GetWidth(*(uint32_t *)(material + 0x114));
+    string = MenuManager_GetString((MenuManager *)(uintptr_t)(*(int32_t *)(material + 0x44)), (const char *)(uintptr_t)(material + 0x54));
+    Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(material + 0x114)), (const char *)(uintptr_t)(string));
+    string = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(material + 0x114)));
     *(uint32_t *)(material + 0x28) = string;
-    string = Text_GetHeight(*(uint32_t *)(material + 0x114));
+    string = Text_GetHeight((Text *)(uintptr_t)(*(uint32_t *)(material + 0x114)));
     *(uint32_t *)(material + 0x2c) = string;
   }
   uintPtr5 = *(uint32_t **)(material + 8);
@@ -53,5 +54,6 @@ uint32_t MenuText_UpdateText(int32_t material)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

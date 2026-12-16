@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_ParamsChanged
  * Module    : scamera
- * Signature : uint32_t SCamera_ParamsChanged(int32_t count, char * arg)
+ * Signature : void SCamera_ParamsChanged(SCamera * c, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_ParamsChanged(int32_t count, char * arg)
+void SCamera_ParamsChanged(SCamera * c, char * arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t * ptrVal2;
   uint32_t find;
@@ -24,8 +26,8 @@ uint32_t SCamera_ParamsChanged(int32_t count, char * arg)
   uint32_t * uintPtr5;
   long double radius;
 
-  find = VirModel_Find(count + 0x10c);
-  RigidDynCubeObj_SetModel(count,find);
+  find = VirModel_Find((const char *)(uintptr_t)(count + 0x10c));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(count), (void **)(uintptr_t)(find));
   if (*(float *)(count + 0x9c) <= *(float *)(count + 0xa0)) {
     floatValue1 = *(float *)(count + 0xa0);
   }
@@ -49,8 +51,8 @@ uint32_t SCamera_ParamsChanged(int32_t count, char * arg)
   ;
   find = DynCubeObj_GetPosition(count);
   Sector_MoveObject(*(uint32_t *)(count + 0x68),count,find);
-  Matrix_SetRotZ(count + 0x70,*(uint32_t *)(count + 0x108));
-  VarString_Bind(count + 0x174,count);
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(count + 0x70), (float)(*(uint32_t *)(count + 0x108)));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x174), (Task *)(uintptr_t)(count));
   if ((((arg == (char *)0x0) || (*arg == '\0')) &&
       (uintPtr5 = *(uint32_t **)(count + 8), *uintPtr5 != 0)) && (uintPtr5 != (uint32_t *)0x0)) {
     do {
@@ -72,5 +74,6 @@ uint32_t SCamera_ParamsChanged(int32_t count, char * arg)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

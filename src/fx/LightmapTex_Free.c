@@ -3,7 +3,7 @@
  *
  * Name      : LightmapTex_Free
  * Module    : fx
- * Signature : uint32_t LightmapTex_Free(uint32_t * task)
+ * Signature : void LightmapTex_Free(LightmapTex * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "fx.h"
 
-uint32_t LightmapTex_Free(uint32_t * task)
+void LightmapTex_Free(LightmapTex * t)
 {
+  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
   int32_t intValue1;
 
   Mem_PushMode(1);
-  Texture_Free(task);
+  Texture_Free((Texture *)(uintptr_t)(task));
   for (intValue1 = 9; intValue1 != 0; intValue1 = intValue1 + -1) {
     *task = 0;
     task = task + 1;
   }
   Mem_PopMode();
-  return 0;
+  return;
+
 }

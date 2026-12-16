@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_EmitTriangle
  * Module    : core
- * Signature : uint32_t D3DQVertex_EmitTriangle(int32_t * vector, int32_t text)
+ * Signature : void D3DQVertex_EmitTriangle(ClipVert ** v, QVertexStrip * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_EmitTriangle(int32_t * vector, int32_t text)
+void D3DQVertex_EmitTriangle(ClipVert ** v, QVertexStrip * s)
 {
+  int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(v));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   int32_t intValue1;
   int32_t intValue2;
 
@@ -40,6 +42,7 @@ uint32_t D3DQVertex_EmitTriangle(int32_t * vector, int32_t text)
     *(float *)(intValue2 + 0x20) = *(float *)(intValue2 + 8) * *(float *)(*vector + 0x20);
     vector = vector + 1;
   } while (intValue1 < 0x6c);
-  D3DQVertex_Emit(text);
-  return 0;
+  D3DQVertex_Emit((QVertexStrip *)(uintptr_t)(text));
+  return;
+
 }

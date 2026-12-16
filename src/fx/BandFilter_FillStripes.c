@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_FillStripes
  * Module    : fx
- * Signature : uint32_t BandFilter_FillStripes(int32_t task)
+ * Signature : void BandFilter_FillStripes(BandFilter * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t BandFilter_FillStripes(int32_t task)
+void BandFilter_FillStripes(BandFilter * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t entryOffset;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -53,5 +54,6 @@ uint32_t BandFilter_FillStripes(int32_t task)
       ptrVal7 = ptrVal7 + 1;
     }
   } while (intValue4 != 0);
-  return 0;
+  return;
+
 }

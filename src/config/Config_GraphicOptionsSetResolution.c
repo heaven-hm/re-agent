@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsSetResolution
  * Module    : config
- * Signature : uint32_t Config_GraphicOptionsSetResolution(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * Config_GraphicOptionsSetResolution(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "config.h"
 
-uint32_t Config_GraphicOptionsSetResolution(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * Config_GraphicOptionsSetResolution(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint32_t argInt;
   int32_t graphicOptions;
   uint32_t * graphicOptions2;
   uint8_t ** uintPtrPtr4;
   uint8_t * stackPtrArray_18 [6];
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   graphicOptions = Config_GetGraphicOptions();
   *((uint32_t *)igi_ptr((uintptr_t)((graphicOptions + 8)))) = (int32_t)argInt >> 0x1a & 0x3f;
   graphicOptions2 = ((uint32_t *)igi_ptr((uintptr_t)(Config_GetGraphicOptions())));
@@ -40,5 +43,6 @@ uint32_t Config_GraphicOptionsSetResolution(uint32_t * out, uint32_t data, uint3
     uintPtrPtr4 = uintPtrPtr4 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : LODSettings_Changed
  * Module    : render
- * Signature : uint32_t LODSettings_Changed(int32_t text)
+ * Signature : void LODSettings_Changed(LODSettings * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t LODSettings_Changed(int32_t text)
+void LODSettings_Changed(LODSettings * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   _globalData_00a4ee88 = *(float *)(text + 0x20) * 0.02;
   _globalData_00a4ee80 = *(float *)(text + 0x24) * 0.02;
   _globalData_00a4ee84 = *(float *)(text + 0x28) * 0.02;
@@ -25,5 +26,6 @@ uint32_t LODSettings_Changed(int32_t text)
   _globalData_00a4ee90 = *(float *)(text + 0x34) * 0.02;
   _globalData_0054835c = *(uint32_t *)(text + 0x38);
   _globalData_00a4ee98 = *(float *)(text + 0x3c) * 4096.0;
-  return 0;
+  return;
+
 }

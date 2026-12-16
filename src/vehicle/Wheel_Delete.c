@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Delete
  * Module    : vehicle
- * Signature : uint32_t Wheel_Delete(int32_t weight)
+ * Signature : void Wheel_Delete(Wheel * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Wheel_Delete(int32_t weight)
+void Wheel_Delete(Wheel * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   int32_t intValue1;
   int16_t type;
 
@@ -27,5 +28,6 @@ uint32_t Wheel_Delete(int32_t weight)
     *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x75c + *((int32_t *)igi_ptr((uintptr_t)((weight + 0x148)))) * 0x1c)))) = 0;
   }
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((weight + 0x68)))),weight);
-  return 0;
+  return;
+
 }

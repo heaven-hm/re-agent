@@ -3,7 +3,7 @@
  *
  * Name      : Spas12_Open
  * Module    : misc
- * Signature : uint32_t Spas12_Open(void)
+ * Signature : void Spas12_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Spas12_Open(void)
+void Spas12_Open(void)
 {
   uint16_t uintValue1;
   uint32_t type;
@@ -24,9 +24,10 @@ uint32_t Spas12_Open(void)
   type = Gun_GetType(0,0);
   uintValue1 = TaskType_New(string_GunSPAS12_00540388,0x1b0,type);
   _globalData_005be350 = ((uint32_t)(((uint64_t)(globalData_005be350_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
-  type = Human_GetEvent1(Spas12_Reload);
+  type = Human_GetEvent1();
   TaskType_SetHandler(_globalData_005be350 & 0xffff,type);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be350) & 0xFFFFULL))),0,Spas12_Create);
-  Script_RegisterConstant(string_TASKTYPE_GUNSPAS12_00540374,_globalData_005be350 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNSPAS12_00540374), (int)(_globalData_005be350 & 0xffff));
+  return;
+
 }

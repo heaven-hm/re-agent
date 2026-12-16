@@ -3,7 +3,7 @@
  *
  * Name      : Human_SetGround
  * Module    : human
- * Signature : uint32_t Human_SetGround(int32_t human, int32_t task)
+ * Signature : void Human_SetGround(Human * h, Task * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,20 @@
  */
 #include "human.h"
 
-uint32_t Human_SetGround(int32_t human, int32_t task)
+void Human_SetGround(Human * h, Task * t)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t uintValue1;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x768))))));
     *((uint32_t *)igi_ptr((uintptr_t)((human + 0x768)))) = 0;
   }
   if (task != 0) {
-    uintValue1 = TaskRef_Add(task);
+    uintValue1 = TaskRef_Add((Task *)(uintptr_t)(task));
     *((uint32_t *)igi_ptr((uintptr_t)((human + 0x768)))) = uintValue1;
   }
-  return 0;
+  return;
+
 }

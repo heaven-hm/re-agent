@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_Create
  * Module    : object
- * Signature : uint32_t GenericTBA_Create(int32_t task, uint32_t arg)
+ * Signature : void GenericTBA_Create(GenericTBA * t, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "object.h"
 
-uint32_t GenericTBA_Create(int32_t task, uint32_t arg)
+void GenericTBA_Create(GenericTBA * t, void * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t taskList0;
   uint32_t type;
 
-  taskList0 = Game_GetTaskList0(task);
-  QTaskList_Add(taskList0);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
   type = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(task,arg);
   ExplodeObject_Setup(task,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,
@@ -38,6 +40,7 @@ uint32_t GenericTBA_Create(int32_t task, uint32_t arg)
   *(uint8_t *)(task + 0x242) = 0;
   *(uint32_t *)(task + 0x244) = 0;
   *(uint8_t *)(task + 0x248) = 0;
-  VarString_Init(task + 600);
-  return 0;
+  VarString_Init((VarString *)(uintptr_t)(task + 600));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_UpdatePlace
  * Module    : world
- * Signature : uint32_t Elevator_UpdatePlace(double entry)
+ * Signature : void Elevator_UpdatePlace(Elevator * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Elevator_UpdatePlace(double entry)
+void Elevator_UpdatePlace(Elevator * e)
 {
+  double entry = (double)igi_guest_addr((const void *)(e));
   float floatValue1;
   double doubleValue2;
   int32_t intValue3;
@@ -67,7 +68,7 @@ uint32_t Elevator_UpdatePlace(double entry)
       SplineObj_GetPoints(*(uint32_t *)(intValue3 + 0x180),&localVar_28,intValue3 + 0xf0,&localVar_55,entry,0,
                           0,localVar_50);
       if (localVar_55 == '\0') {
-        return 0;
+        return;
       }
       if (*(char *)(intValue3 + 0x18d) == '\0') {
         localVar_50[0] = stackFloat_1c * *(float *)(intValue3 + 0x124) +
@@ -99,9 +100,9 @@ uint32_t Elevator_UpdatePlace(double entry)
       }
     }
     else {
-      waypointCount = SplineObj_GetWaypointCount(*(uint32_t *)(intValue3 + 0x180));
-      SplineObj_GetWaypointPos(localVar_50,*(uint32_t *)(intValue3 + 0x180),0);
-      SplineObj_GetWaypointPos(&localVar_28,*(uint32_t *)(intValue3 + 0x180),waypointCount + -1);
+      waypointCount = SplineObj_GetWaypointCount((int)(*(uint32_t *)(intValue3 + 0x180)));
+      SplineObj_GetWaypointPos((Vec3d *)(uintptr_t)(localVar_50), (int)(*(uint32_t *)(intValue3 + 0x180)), (int)(0));
+      SplineObj_GetWaypointPos((Vec3d *)(uintptr_t)(&localVar_28), (int)(*(uint32_t *)(intValue3 + 0x180)), (int)(waypointCount + -1));
       doubleValue2 = (double)*(float *)(intValue3 + 0x184) / (double)localVar_54;
       *(double *)(intValue3 + 0xf0) =
            doubleValue2 * ((double)((uint64_t)(((uint64_t)(stackFloat_24) << 32) | ((uint64_t)(localVar_28) & 0xFFFFFFFFULL))) - (double)((uint64_t)(((uint64_t)(localVar_50[1]) << 32) | ((uint64_t)(localVar_50[0]) & 0xFFFFFFFFULL)))
@@ -136,5 +137,6 @@ uint32_t Elevator_UpdatePlace(double entry)
       DynCube_Move(world);
     }
   }
-  return 0;
+  return;
+
 }

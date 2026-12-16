@@ -3,7 +3,7 @@
  *
  * Name      : Model_GetDeinitMethod
  * Module    : model
- * Signature : uint32_t Model_GetDeinitMethod(void)
+ * Signature : int Model_GetDeinitMethod(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "model.h"
 
-uint32_t Model_GetDeinitMethod(void)
+int Model_GetDeinitMethod(void)
 {
-  return globalData_00548204;
+  return (int)(globalData_00548204);
+
 }

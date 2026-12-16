@@ -60,7 +60,7 @@ uint32_t Camera_Set(uint32_t * cam, uint32_t * position, uint32_t * axes, uint32
         uintValue1 = *(uint16_t *)(*(int32_t *)(listeners + intValue7) + 0x1c);
         changedEvent = Camera_GetChangedEvent();
         charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (changedEvent & 0xff) * 0x180];
-        listeners = Camera_GetListeners(&priority);
+        listeners = Camera_GetListeners();
         (*charPtr2)(*(uint32_t *)(listeners + intValue7));
         intValue6 = intValue6 + 1;
         intValue7 = intValue7 + 4;

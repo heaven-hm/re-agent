@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Changed
  * Module    : modelviewbox
- * Signature : uint32_t ModelViewBox_Changed(int32_t moveValue, uint32_t arg)
+ * Signature : void ModelViewBox_Changed(ModelViewBox * mv, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "modelviewbox.h"
 
-uint32_t ModelViewBox_Changed(int32_t moveValue, uint32_t arg)
+void ModelViewBox_Changed(ModelViewBox * mv, void * arg2)
 {
+  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(mv));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t changedEvent;
   uint32_t type;
   uint32_t find;
@@ -28,7 +30,7 @@ uint32_t ModelViewBox_Changed(int32_t moveValue, uint32_t arg)
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(moveValue,arg);
-  find = VirModel_Find(string_minefield_0053b868);
+  find = VirModel_Find((const char *)(uintptr_t)(string_minefield_0053b868));
   *(uint32_t *)(moveValue + 0xc0) = find;
   find = RigidDynCubeObj_GetType(0);
   intValue4 = Task_New(moveValue,find);
@@ -40,7 +42,8 @@ uint32_t ModelViewBox_Changed(int32_t moveValue, uint32_t arg)
   *(uint32_t *)(intValue4 + 0x34) = 0;
   RigidDynCubeObj_Init
             (*(uint32_t *)(moveValue + 0x58),intValue4,*(uint32_t *)(moveValue + 0xc0));
-  DynCube_ListAdd(*(uint32_t *)(moveValue + 0x58),intValue4,1);
+  DynCube_ListAdd((Terrain *)(uintptr_t)(*(uint32_t *)(moveValue + 0x58)), (DynCubeObj *)(uintptr_t)(intValue4), (int)(1));
   *(int32_t *)(moveValue + 0xc4) = intValue4;
-  return 0;
+  return;
+
 }

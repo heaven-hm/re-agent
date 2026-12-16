@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadTextures
  * Module    : modelfile
- * Signature : uint32_t ModelFile_LoadTextures(int32_t filePtr)
+ * Signature : void ModelFile_LoadTextures(ModelFile * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "modelfile.h"
 
-uint32_t ModelFile_LoadTextures(int32_t filePtr)
+void ModelFile_LoadTextures(ModelFile * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   int32_t intValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -28,7 +29,7 @@ uint32_t ModelFile_LoadTextures(int32_t filePtr)
 
   intValue2 = filePtr;
   intValue6 = 0;
-  ptrVal3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x54455846,0);
+  ptrVal3 = (int32_t *)Mtp_FindChunk((const void *)(uintptr_t)(*(uint32_t *)(filePtr + 8)), (unsigned int)(0x54455846), (unsigned int *)(uintptr_t)(0));
   localVar_4 = *ptrVal3;
   *(int32_t *)(filePtr + 0x40) = localVar_4;
   if (localVar_4 < 1) {
@@ -61,10 +62,11 @@ uint32_t ModelFile_LoadTextures(int32_t filePtr)
         filePtr = filePtr + 0x24;
         localVar_4 = localVar_4 + -1;
         if (localVar_4 == 0) {
-          return 0;
+          return;
         }
       } while( true );
     }
   }
-  return 0;
+  return;
+
 }

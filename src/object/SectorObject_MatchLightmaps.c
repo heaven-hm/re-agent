@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_MatchLightmaps
  * Module    : object
- * Signature : uint32_t SectorObject_MatchLightmaps(int32_t sectorObj, int32_t * arg)
+ * Signature : void SectorObject_MatchLightmaps(SectorObject * so, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_MatchLightmaps(int32_t sectorObj, int32_t * arg)
+void SectorObject_MatchLightmaps(SectorObject * so, int * arg2)
 {
+  int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((so)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   if (*arg == 0) {
     arg[1] = 0;
-    return 0;
+    return;
   }
   arg[1] = (uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*arg + 4)))) == *((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x6c)))));
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Display_GetEnumMethod
  * Module    : display
- * Signature : uint32_t Display_GetEnumMethod(void)
+ * Signature : int Display_GetEnumMethod(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "display.h"
 
-uint32_t Display_GetEnumMethod(void)
+int Display_GetEnumMethod(void)
 {
-  return globalData_00542334;
+  return (int)(globalData_00542334);
+
 }

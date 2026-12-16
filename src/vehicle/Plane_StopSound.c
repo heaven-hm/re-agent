@@ -3,7 +3,7 @@
  *
  * Name      : Plane_StopSound
  * Module    : vehicle
- * Signature : uint32_t Plane_StopSound(int32_t param)
+ * Signature : void Plane_StopSound(Plane * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_StopSound(int32_t param)
+void Plane_StopSound(Plane * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   int32_t intValue1;
 
   if (*(int32_t **)(param + 0x834) != (int32_t *)0x0) {
@@ -24,7 +25,8 @@ uint32_t Plane_StopSound(int32_t param)
     if (intValue1 != 0) {
       Sound_Stop(intValue1);
     }
-    TaskRef_Remove(*(uint32_t *)(param + 0x834));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(param + 0x834)));
   }
-  return 0;
+  return;
+
 }

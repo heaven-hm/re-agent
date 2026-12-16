@@ -32,7 +32,7 @@ uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t poo
     charPtr2 = charPtr2 + 0x30;
     intValue5 = intValue5 + 1;
     if (0xafa704 < (int32_t)charPtr2) {
-      Error_Show(string_Unable_to_allocate_task_type_005361c4);
+      Error_Show((const char *)(uintptr_t)(string_Unable_to_allocate_task_type_005361c4));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

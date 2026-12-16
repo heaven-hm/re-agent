@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_DrawSplitTri
  * Module    : fx
- * Signature : uint32_t WaterMesh_DrawSplitTri(int32_t weight, int32_t node, double * task, int32_t base, int32_t count, int32_t recalc)
+ * Signature : void WaterMesh_DrawSplitTri(WaterMesh * w, WaterNode * arg2, WaterTri * t, int arg4, int arg5, int arg6)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_DrawSplitTri(int32_t weight, int32_t node, double * task, int32_t base, int32_t count, int32_t recalc)
+void WaterMesh_DrawSplitTri(WaterMesh * w, WaterNode * arg2, WaterTri * t, int arg4, int arg5, int arg6)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t node = (int32_t)igi_guest_addr((const void *)(arg2));
+  double * task = (double *)igi_ptr((uintptr_t)(t));
+  int32_t base = (int32_t)(arg4);
+  int32_t count = (int32_t)(arg5);
+  int32_t recalc = (int32_t)(arg6);
   double doubleValue1;
   double doubleValue2;
   uint32_t uintValue3;
@@ -53,7 +59,7 @@ uint32_t WaterMesh_DrawSplitTri(int32_t weight, int32_t node, double * task, int
   uintValue5 = *(uint32_t *)(node + 0x18);
   if ((uintValue5 & 10) == 0) {
     if ((uintValue5 & 0x14) == 0) {
-      return 0;
+      return;
     }
     if ((uintValue5 & 4) != 0) {
       localVar_60c = task + 9;
@@ -184,12 +190,12 @@ uint32_t WaterMesh_DrawSplitTri(int32_t weight, int32_t node, double * task, int
     uintPtr7 = localVar_2e0;
     do {
       localVar_618 = localVar_618 + 2;
-      WaterMesh_GetVertex(weight,localVar_5f8,uintPtr7 + -4);
+      WaterMesh_GetVertex((WaterMesh *)(uintptr_t)(weight), (WaterVertex *)(uintptr_t)(localVar_5f8), (const Vec3d *)(uintptr_t)(uintPtr7 + -4));
       *uintPtr7 = localVar_5e0;
       uintPtr7[1] = localVar_5dc;
-      WaterMesh_Light(weight,uintPtr9,localVar_5c0);
+      WaterMesh_Light((WaterMesh *)(uintptr_t)(weight), (float *)(uintptr_t)(uintPtr9), (const float *)(uintptr_t)(localVar_5c0));
       if (*(int32_t *)(task + 0x11) == 1) {
-        WaterMesh_CalcEnvUV(weight,localVar_618,localVar_5f0,localVar_5c0);
+        WaterMesh_CalcEnvUV((WaterMesh *)(uintptr_t)(weight), (float *)(uintptr_t)(localVar_618), (const Vec3d *)(uintptr_t)(localVar_5f0), (const float *)(uintptr_t)(localVar_5c0));
       }
       uintPtr7 = uintPtr7 + 6;
       uintPtr9 = uintPtr9 + 0xc;
@@ -271,11 +277,12 @@ uint32_t WaterMesh_DrawSplitTri(int32_t weight, int32_t node, double * task, int
           *(uint32_t *)(task + 0xd) = 0x3f800000;
         }
       }
-      TerrainMesh_DrawTriangle(task);
+      TerrainMesh_DrawTriangle((TerrainPoly *)(uintptr_t)(task));
       localVar_5fc = localVar_5fc + 1;
       localVar_61c = localVar_61c + 6;
       localVar_618 = localVar_618 + 3;
     } while ((int32_t)localVar_5fc <= count);
   }
-  return 0;
+  return;
+
 }

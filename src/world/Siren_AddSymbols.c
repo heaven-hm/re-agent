@@ -3,7 +3,7 @@
  *
  * Name      : Siren_AddSymbols
  * Module    : world
- * Signature : uint32_t Siren_AddSymbols(int32_t text)
+ * Signature : void Siren_AddSymbols(Siren * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Siren_AddSymbols(int32_t text)
+void Siren_AddSymbols(Siren * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint16_t type;
   int32_t activateEvent;
   uint8_t stackBytes_c0 [64];
@@ -27,11 +28,12 @@ uint32_t Siren_AddSymbols(int32_t text)
     type = ExplodeObject_GetType();
     activateEvent = Level_GetActivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + activateEvent * 0x180])(text);
-    Task_GetName(stackBytes_c0,text);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(text));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,text + 0x2d0);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(text + 0x2d0));
     Game_DataSymbolLoad(stackBytes_80,string_s_isLastOn_0053c734,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,text + 0x2d1);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(text + 0x2d1));
   }
-  return 0;
+  return;
+
 }

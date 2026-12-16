@@ -53,7 +53,7 @@ uint32_t MenuUI_Processfont1fnt(int32_t param1)
         *(uint32_t *)(intValue6 + 0x20) = *(uint32_t *)(intValue6 + 0x1c);
       }
       else {
-        string = MenuManager_GetString(*(uint32_t *)(param1 + 0x44),*(uint32_t *)(intValue6 + 0x1c));
+        string = MenuManager_GetString((MenuManager *)(uintptr_t)(*(uint32_t *)(param1 + 0x44)), (const char *)(uintptr_t)(*(uint32_t *)(intValue6 + 0x1c)));
         *(uint32_t *)(intValue6 + 0x20) = string;
       }
       updateTextEvent = updateTextEvent + 1;

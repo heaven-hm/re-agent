@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FadeIn
  * Module    : anim
- * Signature : uint32_t BoneObj_FadeIn(int32_t bone, int32_t source, uint32_t duration, uint32_t result)
+ * Signature : void BoneObj_FadeIn(Bone * arg1, BlendSource * src, float arg3, int arg4)
  * Evidence  : CFG gate PASS, structural score 0.571, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_FadeIn(int32_t bone, int32_t source, uint32_t duration, uint32_t result)
+void BoneObj_FadeIn(Bone * arg1, BlendSource * src, float arg3, int arg4)
 {
+  int32_t bone = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t source = (int32_t)igi_guest_addr((const void *)(src));
+  uint32_t duration = (uint32_t)(arg3);
+  uint32_t result = (uint32_t)(arg4);
   int32_t * ptrVal1;
   int32_t allocFade;
   int32_t * ptrVal3;
@@ -24,14 +28,14 @@ uint32_t BoneObj_FadeIn(int32_t bone, int32_t source, uint32_t duration, uint32_
 
   ptrVal1 = *((int32_t **)igi_ptr((uintptr_t)((bone + 0x80))));
   allocFade = BoneObj_AllocFade();
-  BoneObj_InitFade(allocFade,duration,result);
+  BoneObj_InitFade((Fade *)(uintptr_t)(allocFade), (float)(duration), (int)(result));
   if (ptrVal1 == (int32_t *)0x0) {
     ptrVal3 = ((int32_t *)igi_ptr((uintptr_t)(BoneObj_AllocBlendNode())));
     ptrVal3[7] = 1;
     ptrVal3[9] = 1;
     ptrVal3[10] = source;
     allocBlendSource = BoneObj_AllocBlendSource();
-    BoneObj_SetBlendSource(allocBlendSource,0,BoneObj_ParentOrientationCB,0,0,bone);
+    BoneObj_SetBlendSource((BlendSource *)(uintptr_t)(allocBlendSource), (void *)(uintptr_t)(0), (void *)(uintptr_t)(BoneObj_ParentOrientationCB), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(bone));
     ptrVal3[8] = allocBlendSource;
   }
   else {
@@ -54,5 +58,6 @@ uint32_t BoneObj_FadeIn(int32_t bone, int32_t source, uint32_t duration, uint32_
   ptrVal3[6] = allocFade;
   *((int32_t **)igi_ptr((uintptr_t)((bone + 0x80)))) = ptrVal3;
   *((uint32_t *)igi_ptr((uintptr_t)((bone + 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((bone + 4)))) | 0x10000;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Changed
  * Module    : menu
- * Signature : uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
+ * Signature : void SlideBar_Changed(SlideBar * sb, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
+void SlideBar_Changed(SlideBar * sb, void * arg2)
 {
+  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(sb));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
@@ -35,18 +37,18 @@ uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
   intValue4 = slideBar;
   intValue2 = *(int32_t *)(slideBar + 0x9c);
   intValue3 = *(int32_t *)(slideBar + 0x98);
-  VarString_Bind(slideBar + 0xb8,slideBar);
-  VarString_Bind(slideBar + 0x108,slideBar);
-  VarString_Bind(slideBar + 0x158,slideBar);
+  VarString_Bind((VarString *)(uintptr_t)(slideBar + 0xb8), (Task *)(uintptr_t)(slideBar));
+  VarString_Bind((VarString *)(uintptr_t)(slideBar + 0x108), (Task *)(uintptr_t)(slideBar));
+  VarString_Bind((VarString *)(uintptr_t)(slideBar + 0x158), (Task *)(uintptr_t)(slideBar));
   intValue11 = slideBar + 0x1a8;
-  VarString_Bind(intValue11,slideBar);
-  VarString_Bind(slideBar + 0x1f8,slideBar);
-  expr = VarString_HasExpr(intValue11);
+  VarString_Bind((VarString *)(uintptr_t)(intValue11), (Task *)(uintptr_t)(slideBar));
+  VarString_Bind((VarString *)(uintptr_t)(slideBar + 0x1f8), (Task *)(uintptr_t)(slideBar));
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(intValue11));
   if (expr == '\0') {
     *(uint32_t *)(slideBar + 0xa8) = 0x3d4ccccd;
   }
   else {
-    floatValue13 = (long double)VarString_EvalReal(intValue11,slideBar);
+    floatValue13 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(intValue11), (Task *)(uintptr_t)(slideBar));
     *(float *)(slideBar + 0xa8) = (float)floatValue13;
   }
   if (*(int32_t *)(slideBar + 0x44) != 0) {
@@ -100,7 +102,7 @@ uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
       charPtr12 = charPtr12 + 1;
     }
     Game_DataSymbolLoad(acStack_40,string_s_3_spr_0053b6cc,intValue11);
-    sprite = MenuManager_FindSprite(*(uint32_t *)(slideBar + 0x44),acStack_40);
+    sprite = MenuManager_FindSprite((MenuManager *)(uintptr_t)(*(uint32_t *)(slideBar + 0x44)), (const char *)(uintptr_t)(acStack_40));
     *(uint32_t *)(slideBar + 0x94) = sprite;
   }
   intValue11 = *(int32_t *)(slideBar + 0x98);
@@ -122,7 +124,7 @@ uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
       if (*(int32_t *)(intValue3 + 0x28) <= *(int32_t *)(intValue2 + 0x28)) {
         intValue11 = *(int32_t *)(intValue2 + 0x28);
       }
-      intValue7 = Sprite_Width(*(int32_t *)(intValue4 + 0x94));
+      intValue7 = Sprite_Width((Sprite *)(uintptr_t)(*(int32_t *)(intValue4 + 0x94)));
       if (intValue7 < intValue11) {
         intValue11 = *(int32_t *)(intValue2 + 0x28);
         if (intValue11 < *(int32_t *)(intValue3 + 0x28)) {
@@ -130,7 +132,7 @@ uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
         }
       }
       else {
-        intValue11 = Sprite_Width(*(uint32_t *)(intValue4 + 0x94));
+        intValue11 = Sprite_Width((Sprite *)(uintptr_t)(*(uint32_t *)(intValue4 + 0x94)));
       }
       intValue11 = intValue11 + 4;
     }
@@ -142,7 +144,7 @@ uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
       if (*(int32_t *)(intValue3 + 0x2c) <= *(int32_t *)(intValue2 + 0x2c)) {
         slideBar = *(int32_t *)(intValue2 + 0x2c);
       }
-      intValue7 = Sprite_Height(*(int32_t *)(intValue4 + 0x94));
+      intValue7 = Sprite_Height((Sprite *)(uintptr_t)(*(int32_t *)(intValue4 + 0x94)));
       if (intValue7 < slideBar) {
         if (*(int32_t *)(intValue2 + 0x2c) < *(int32_t *)(intValue3 + 0x2c)) {
           slideBar = *(int32_t *)(intValue3 + 0x2c) + 4;
@@ -152,7 +154,7 @@ uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
         }
       }
       else {
-        slideBar = Sprite_Height(*(uint32_t *)(intValue4 + 0x94));
+        slideBar = Sprite_Height((Sprite *)(uintptr_t)(*(uint32_t *)(intValue4 + 0x94)));
         slideBar = slideBar + 4;
       }
     }
@@ -162,5 +164,6 @@ uint32_t SlideBar_Changed(int32_t slideBar, uint32_t arg)
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(intValue4,arg);
-  return 0;
+  return;
+
 }

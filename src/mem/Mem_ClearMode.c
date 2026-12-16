@@ -3,7 +3,7 @@
  *
  * Name      : Mem_ClearMode
  * Module    : mem
- * Signature : uint32_t Mem_ClearMode(void)
+ * Signature : void Mem_ClearMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "mem.h"
 
-uint32_t Mem_ClearMode(void)
+void Mem_ClearMode(void)
 {
   globalData_009422fd = 0;
-  return 0;
+  return;
+
 }

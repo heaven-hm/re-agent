@@ -3,7 +3,7 @@
  *
  * Name      : PointLightObj_Push
  * Module    : misc
- * Signature : uint32_t PointLightObj_Push(int32_t length)
+ * Signature : void PointLightObj_Push(PointLightObj * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t PointLightObj_Push(int32_t length)
+void PointLightObj_Push(PointLightObj * l)
 {
-  Light_PushPoint(length + 0x20,length + 0x68,*((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))));
-  return 0;
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  Light_PushPoint((const Vec3d *)(uintptr_t)(length + 0x20), (const Vec3f *)(uintptr_t)(length + 0x68), (float)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))))));
+  return;
+
 }

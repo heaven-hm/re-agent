@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_GetCountry
  * Module    : core
- * Signature : uint32_t * AppContext_GetCountry(void)
+ * Signature : char * AppContext_GetCountry(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t * AppContext_GetCountry(void)
+char * AppContext_GetCountry(void)
 {
-  return &globalData_005c8c20;
+  return (char *)(&globalData_005c8c20);
+
 }

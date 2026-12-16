@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_AddString16
  * Module    : tagitem
- * Signature : int32_t TagItem_AddString16(uint32_t parent, char * name, char * value)
+ * Signature : TagItem * TagItem_AddString16(Task * arg1, const char * arg2, const char * arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "tagitem.h"
 
-int32_t TagItem_AddString16(uint32_t parent, char * name, char * value)
+TagItem * TagItem_AddString16(Task * arg1, const char * arg2, const char * arg3)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
+  char * name = (char *)igi_ptr((uintptr_t)(arg2));
+  char * value = (char *)igi_ptr((uintptr_t)(arg3));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -71,5 +74,6 @@ int32_t TagItem_AddString16(uint32_t parent, char * name, char * value)
     charPtr6 = charPtr6 + 1;
   }
   Debug_Log(intValue2,name);
-  return intValue2;
+  return (TagItem *)igi_guest_ptr((uint32_t)(intValue2));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_Select
  * Module    : menu
- * Signature : uint32_t MenuItem_Select(int32_t item, int32_t * eventId)
+ * Signature : void MenuItem_Select(MenuItem * arg1, MenuItemEvent * ev)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,29 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_Select(int32_t item, int32_t * eventId)
+void MenuItem_Select(MenuItem * arg1, MenuItemEvent * ev)
 {
+  int32_t item = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t * eventId = (int32_t *)igi_ptr((uintptr_t)(ev));
   uint32_t uintValue1;
 
   if (*eventId == *(int32_t *)(item + 0x38)) {
     uintValue1 = eventId[6];
     if ((uintValue1 & 1) != 0) {
-      MenuItem_Move(*(uint32_t *)(item + 0x14),0xfffffffd);
-      return 0;
+      MenuItem_Move((Task *)(uintptr_t)(*(uint32_t *)(item + 0x14)), (int)(0xfffffffd));
+      return;
     }
     if ((uintValue1 & 2) != 0) {
-      MenuItem_Move(*(uint32_t *)(item + 0x14),0xfffffffc);
-      return 0;
+      MenuItem_Move((Task *)(uintptr_t)(*(uint32_t *)(item + 0x14)), (int)(0xfffffffc));
+      return;
     }
     if ((uintValue1 & 4) != 0) {
-      MenuItem_Move(*(uint32_t *)(item + 0x14),0xffffffff);
-      return 0;
+      MenuItem_Move((Task *)(uintptr_t)(*(uint32_t *)(item + 0x14)), (int)(0xffffffff));
+      return;
     }
     if ((uintValue1 & 8) != 0) {
-      MenuItem_Move(*(uint32_t *)(item + 0x14),0xfffffffe);
-      return 0;
+      MenuItem_Move((Task *)(uintptr_t)(*(uint32_t *)(item + 0x14)), (int)(0xfffffffe));
+      return;
     }
     *(uint8_t *)(item + 0x4d) = 1;
   }
@@ -45,5 +47,6 @@ uint32_t MenuItem_Select(int32_t item, int32_t * eventId)
   if (*(CodePointer **)(item + 0x50) != (CodePointer *)0x0) {
     (**(CodePointer **)(item + 0x50))(item,eventId);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : List_Remove
  * Module    : list
- * Signature : uint32_t List_Remove(int32_t * node)
+ * Signature : void List_Remove(Node * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "list.h"
 
-uint32_t List_Remove(int32_t * node)
+void List_Remove(Node * arg1)
 {
+  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(arg1));
   *((int32_t *)igi_ptr((uintptr_t)(node[1]))) = *node;
   *((int32_t *)igi_ptr((uintptr_t)((*node + 4)))) = node[1];
   node[1] = 0;
   *node = 0;
-  return 0;
+  return;
+
 }

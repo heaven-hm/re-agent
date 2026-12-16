@@ -3,7 +3,7 @@
  *
  * Name      : Texture_BeginFileLoad
  * Module    : render
- * Signature : uint32_t Texture_BeginFileLoad(void)
+ * Signature : void Texture_BeginFileLoad(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t Texture_BeginFileLoad(void)
+void Texture_BeginFileLoad(void)
 {
   globalData_00943b3c = 1;
-  return 0;
+  return;
+
 }

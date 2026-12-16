@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Free
  * Module    : render
- * Signature : uint32_t Texture_Free(uint32_t * tex)
+ * Signature : void Texture_Free(Texture * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t Texture_Free(uint32_t * tex)
+void Texture_Free(Texture * arg1)
 {
+  uint32_t * tex = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t intValue1;
 
   RenderMode_Call(*tex,globalData_00546fac,tex);
@@ -24,5 +25,6 @@ uint32_t Texture_Free(uint32_t * tex)
     *tex = 0;
     tex = tex + 1;
   }
-  return 0;
+  return;
+
 }

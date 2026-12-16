@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetVertex
  * Module    : render
- * Signature : uint32_t Mesh3D_GetVertex(float * out, int32_t object, int32_t index)
+ * Signature : void Mesh3D_GetVertex(float * arg1, RigidMeshObj * o, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_GetVertex(float * out, int32_t object, int32_t index)
+void Mesh3D_GetVertex(float * arg1, RigidMeshObj * o, int i)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t index = (int32_t)(i);
   int32_t intValue1;
   float * floatPtr2;
 
@@ -30,5 +33,6 @@ uint32_t Mesh3D_GetVertex(float * out, int32_t object, int32_t index)
     out[1] = *(float *)(object + 0x9c) * out[1];
     out[2] = *(float *)(object + 0xa0) * out[2];
   }
-  return 0;
+  return;
+
 }

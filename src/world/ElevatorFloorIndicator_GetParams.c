@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_GetParams
  * Module    : world
- * Signature : uint32_t ElevatorFloorIndicator_GetParams(uint32_t task, uint32_t * out)
+ * Signature : void ElevatorFloorIndicator_GetParams(void * arg1, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "world.h"
 
-uint32_t ElevatorFloorIndicator_GetParams(uint32_t task, uint32_t * out)
+void ElevatorFloorIndicator_GetParams(void * arg1, void ** arg2)
 {
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_0057bf88;
-  return 0;
+  return;
+
 }

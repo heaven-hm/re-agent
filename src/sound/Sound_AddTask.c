@@ -3,7 +3,7 @@
  *
  * Name      : Sound_AddTask
  * Module    : sound
- * Signature : uint32_t Sound_AddTask(uint32_t task)
+ * Signature : void Sound_AddTask(Task * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Sound_AddTask(uint32_t task)
+void Sound_AddTask(Task * t)
 {
-  QTaskList_Add(globalData_00a5e60c,task);
-  return 0;
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  QTaskList_Add((QTaskList *)(uintptr_t)(globalData_00a5e60c), (void *)(uintptr_t)(task));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessages_Free
  * Module    : menu
- * Signature : uint32_t StatusMessages_Free(void)
+ * Signature : void StatusMessages_Free(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessages_Free(void)
+void StatusMessages_Free(void)
 {
-  Resource_Flush(globalData_005c8a40);
-  return 0;
+  Resource_Flush((void *)(uintptr_t)(globalData_005c8a40));
+  return;
+
 }

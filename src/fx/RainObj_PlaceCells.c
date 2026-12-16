@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_PlaceCells
  * Module    : fx
- * Signature : uint32_t RainObj_PlaceCells(int32_t result)
+ * Signature : void RainObj_PlaceCells(RainObj * r)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_PlaceCells(int32_t result)
+void RainObj_PlaceCells(RainObj * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -65,5 +66,6 @@ uint32_t RainObj_PlaceCells(int32_t result)
     } while (localVar_30 < 7);
     localVar_38 = localVar_38 + 1;
   } while (localVar_38 < 7);
-  return 0;
+  return;
+
 }

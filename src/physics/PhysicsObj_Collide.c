@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Collide
  * Module    : physics
- * Signature : uint32_t PhysicsObj_Collide(int32_t object, uint32_t push, uint32_t damp, uint32_t spinDamp, uint32_t world, uint32_t event, uint32_t message)
+ * Signature : void PhysicsObj_Collide(PhysObj * o, float arg2, float arg3, float arg4, void * arg5, int arg6, void * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,15 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_Collide(int32_t object, uint32_t push, uint32_t damp, uint32_t spinDamp, uint32_t world, uint32_t event, uint32_t message)
+void PhysicsObj_Collide(PhysObj * o, float arg2, float arg3, float arg4, void * arg5, int arg6, void * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t push = (uint32_t)(arg2);
+  uint32_t damp = (uint32_t)(arg3);
+  uint32_t spinDamp = (uint32_t)(arg4);
+  uint32_t world = (uint32_t)igi_guest_addr((const void *)(arg5));
+  uint32_t event = (uint32_t)(arg6);
+  uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
   float floatValue1;
   int32_t intValue2;
   float * floatPtr3;
@@ -53,7 +60,7 @@ uint32_t PhysicsObj_Collide(int32_t object, uint32_t push, uint32_t damp, uint32
     uintPtr5 = uintPtr5 + 1;
     doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
   }
-  PhysicsObj_Integrate(object,push,damp,spinDamp,world);
+  PhysicsObj_Integrate((PhysObj *)(uintptr_t)((PhysObj *)(object)), (float)((float)(push)), (float)((float)(damp)), (float)((float)(spinDamp)));
   if (*(char *)(object + 0x6d8) != '\0') {
     PhysicsObj_CollideContacts(object,push,spinDamp,world,event,message);
   }
@@ -61,7 +68,7 @@ uint32_t PhysicsObj_Collide(int32_t object, uint32_t push, uint32_t damp, uint32
     *(uint32_t *)(object + 0x108) = *(uint32_t *)(object + 0x108);
     *(uint32_t *)(object + 0x10c) = *(uint32_t *)(object + 0x10c);
     *(uint32_t *)(object + 0x110) = 0;
-    Body_Update(object + 0xf0);
+    Body_Update((Body *)(uintptr_t)(object + 0xf0));
   }
   if (40.96 < *(float *)(object + 0xf8)) {
     localVar_40 = (double)(*(float *)(object + 0x108) + (float)localVar_40);
@@ -101,7 +108,7 @@ uint32_t PhysicsObj_Collide(int32_t object, uint32_t push, uint32_t damp, uint32
   }
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
   DynCube_Move(world,object,&localVar_40,(float)(radius * (long double)floatValue1));
-  intValue2 = PhysicsObj_CheckContacts(object,world,event,message);
+  intValue2 = PhysicsObj_CheckContacts((PhysObj *)(uintptr_t)(object), (void *)(uintptr_t)(world), (int)(event), (void *)(uintptr_t)(message));
   if (intValue2 == 0) {
     if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
       floatValue1 = *(float *)(object + 0xa0);
@@ -198,5 +205,6 @@ uint32_t PhysicsObj_Collide(int32_t object, uint32_t push, uint32_t damp, uint32
     floatPtr6 = floatPtr6 + 1;
     floatPtr3 = floatPtr3 + 1;
   }
-  return 0;
+  return;
+
 }

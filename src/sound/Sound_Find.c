@@ -17,6 +17,6 @@
 
 uint32_t Sound_Find(uint32_t key1, uint32_t key2)
 {
-  SoundList_Find(&globalData_005ca1b8,key1,key2);
+  SoundList_Find((SoundList *)(uintptr_t)(&globalData_005ca1b8), (int)(key1), (int)(key2));
   return 0;
 }

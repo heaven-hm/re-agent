@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_Open
  * Module    : menu
- * Signature : uint32_t ComputerHilight_Open(void)
+ * Signature : void ComputerHilight_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_Open(void)
+void ComputerHilight_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -43,9 +43,9 @@ uint32_t ComputerHilight_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053f6d0) & 0xFFFFULL))),type);
   type = Param_GetChangedEvent(ComputerHilight_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053f6d0) & 0xFFFFULL))),type);
-  type = ComputerObject_GetEvent0(ComputerHilight_DrawOnMap);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(globalData_0053f6d0,type);
-  globalData_005bdc84 = ParamTable_New(8);
+  globalData_005bdc84 = ParamTable_New((int)(8));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005bdc84,localVar_4e0,localVar_4c0,type);
   type = Param_VarString(7,0);
@@ -62,6 +62,7 @@ uint32_t ComputerHilight_Open(void)
   ParamTable_Add(globalData_005bdc84,localVar_4e0,localVar_204,type);
   type = Param_String256(7,0);
   ParamTable_Add(globalData_005bdc84,localVar_4e0,localVar_104,type);
-  globalData_005bdc80 = QTaskList_New(0x20);
-  return 0;
+  globalData_005bdc80 = QTaskList_New((int)(0x20));
+  return;
+
 }

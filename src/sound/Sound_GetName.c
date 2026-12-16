@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetName
  * Module    : sound
- * Signature : uint32_t Sound_GetName(char * out, char * name)
+ * Signature : void Sound_GetName(char * arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Sound_GetName(char * out, char * name)
+void Sound_GetName(char * arg1, const char * arg2)
 {
+  char * out = (char *)igi_ptr((uintptr_t)(arg1));
+  char * name = (char *)igi_ptr((uintptr_t)(arg2));
   char * charPtr1;
   char * charPtr2;
   char charValue3;
@@ -30,8 +32,8 @@ uint32_t Sound_GetName(char * out, char * name)
       charValue3 = charPtr1[1];
       charPtr1 = charPtr1 + 1;
       if (charValue3 == '\0') {
-        Warning_Show(string_SOUND_Invalid_filename_s_00543a44,name);
-        return 0;
+        Warning_Show((const char *)(uintptr_t)(string_SOUND_Invalid_filename_s_00543a44), name);
+        return;
       }
     }
     if (charPtr1 != (char *)0x0) {
@@ -40,16 +42,17 @@ uint32_t Sound_GetName(char * out, char * name)
         while (((charValue3 = *charPtr2, charValue3 != '/' && (charValue3 != '\\')) && (charValue3 != ':'))) {
           charPtr2 = charPtr2 + -1;
           if (charPtr2 < name) {
-            return 0;
+            return;
           }
         }
         _Count = (int32_t)charPtr1 - (int32_t)(charPtr2 + 1);
         Crt_StringCopyBounded(out,charPtr2 + 1,_Count);
         out[_Count] = '\0';
       }
-      return 0;
+      return;
     }
   }
-  Warning_Show(string_SOUND_Invalid_filename_s_00543a44,name);
-  return 0;
+  Warning_Show((const char *)(uintptr_t)(string_SOUND_Invalid_filename_s_00543a44), name);
+  return;
+
 }

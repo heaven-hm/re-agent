@@ -3,7 +3,7 @@
  *
  * Name      : Heli_ParseConfig
  * Module    : vehicle
- * Signature : uint32_t Heli_ParseConfig(int32_t config, int32_t * next, uint32_t * args)
+ * Signature : void Heli_ParseConfig(HeliConfig * cfg, int * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,21 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_ParseConfig(int32_t config, int32_t * next, uint32_t * args)
+void Heli_ParseConfig(HeliConfig * cfg, int * arg2, void * arg3)
 {
+  int32_t config = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cfg)))));
+  int32_t * next = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t * args = (uint32_t *)igi_ptr((uintptr_t)(arg3));
   uint32_t uintValue1;
   int32_t argInt;
   uint32_t argInt2;
   int32_t intValue4;
 
   uintValue1 = args;
-  Vehicle_ParseConfig(config,next,args);
+  Vehicle_ParseConfig((VehicleConfig *)(uintptr_t)(config), (int *)(uintptr_t)(next), (void *)(uintptr_t)(args));
   argInt = *next;
   *next = argInt + 1;
-  argInt = Script_GetArgInt(args,argInt);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(argInt));
   intValue4 = 0;
   *((int32_t *)igi_ptr((uintptr_t)((config + 0x118)))) = argInt;
   if (0 < argInt) {
@@ -34,7 +37,7 @@ uint32_t Heli_ParseConfig(int32_t config, int32_t * next, uint32_t * args)
     do {
       argInt = *next;
       *next = argInt + 1;
-      argInt2 = Script_GetArgInt(uintValue1,argInt);
+      argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(argInt));
       intValue4 = intValue4 + 1;
       *args = argInt2;
       args = args + 1;
@@ -42,7 +45,7 @@ uint32_t Heli_ParseConfig(int32_t config, int32_t * next, uint32_t * args)
   }
   argInt = *next;
   *next = argInt + 1;
-  argInt = Script_GetArgInt(uintValue1,argInt);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(argInt));
   intValue4 = 0;
   *((int32_t *)igi_ptr((uintptr_t)((config + 0x150)))) = argInt;
   if (0 < argInt) {
@@ -50,11 +53,12 @@ uint32_t Heli_ParseConfig(int32_t config, int32_t * next, uint32_t * args)
     do {
       argInt = *next;
       *next = argInt + 1;
-      argInt2 = Script_GetArgInt(uintValue1,argInt);
+      argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(argInt));
       intValue4 = intValue4 + 1;
       *args = argInt2;
       args = args + 1;
     } while (intValue4 < *((int32_t *)igi_ptr((uintptr_t)((config + 0x150)))));
   }
-  return 0;
+  return;
+
 }

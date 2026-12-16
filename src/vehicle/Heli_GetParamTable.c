@@ -3,7 +3,7 @@
  *
  * Name      : Heli_GetParamTable
  * Module    : vehicle
- * Signature : uint32_t Heli_GetParamTable(uint32_t handle, uint32_t * out)
+ * Signature : void Heli_GetParamTable(Heli * h, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_GetParamTable(uint32_t handle, uint32_t * out)
+void Heli_GetParamTable(Heli * h, void ** arg2)
 {
+  uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_0057bd40;
-  return 0;
+  return;
+
 }

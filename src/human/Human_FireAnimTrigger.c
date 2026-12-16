@@ -3,7 +3,7 @@
  *
  * Name      : Human_FireAnimTrigger
  * Module    : human
- * Signature : uint32_t Human_FireAnimTrigger(int32_t human)
+ * Signature : void Human_FireAnimTrigger(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_FireAnimTrigger(int32_t human)
+void Human_FireAnimTrigger(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   double localVar_18;
   double localVar_10;
   double localVar_8;
@@ -36,7 +37,8 @@ uint32_t Human_FireAnimTrigger(int32_t human)
                        *(float *)(human + 0x94) * *(float *)(human + 0x548) +
                        *(float *)(human + 0x98) * *(float *)(human + 0x54c) +
                       (float)*(double *)(human + 0x30));
-    AnimTrigger_Fire(*(int32_t *)(human + 0x538),human,&localVar_18);
+    AnimTrigger_Fire((int)(*(int32_t *)(human + 0x538)), (void *)(uintptr_t)(human), (void *)(uintptr_t)(&localVar_18));
   }
-  return 0;
+  return;
+
 }

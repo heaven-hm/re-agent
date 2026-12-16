@@ -3,7 +3,7 @@
  *
  * Name      : Wildcard_Find
  * Module    : misc
- * Signature : uint32_t Wildcard_Find(uint32_t start, uint32_t end, uint32_t groups, uint32_t wildcard, uint32_t text, uint32_t nocase)
+ * Signature : int Wildcard_Find(int * arg1, int * arg2, int * arg3, const char * arg4, const char * str, int arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,18 @@
  */
 #include "misc.h"
 
-uint32_t Wildcard_Find(uint32_t start, uint32_t end, uint32_t groups, uint32_t wildcard, uint32_t text, uint32_t nocase)
+int Wildcard_Find(int * arg1, int * arg2, int * arg3, const char * arg4, const char * str, int arg6)
 {
+  uint32_t start = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t end = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t groups = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t wildcard = (uint32_t)igi_guest_addr((const void *)(arg4));
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(str));
+  uint32_t nocase = (uint32_t)(arg6);
   uint8_t localVar_200 [512];
 
-  Wildcard_ToRegex(localVar_200,wildcard);
-  Regex_Find(start,end,groups,localVar_200,text,nocase);
-  return 0;
+  Wildcard_ToRegex((char *)(uintptr_t)(localVar_200), (const char *)(uintptr_t)(wildcard));
+  Regex_Find((int *)(uintptr_t)(start), (int *)(uintptr_t)(end), (int *)(uintptr_t)(groups), (const char *)(uintptr_t)(localVar_200), (const char *)(uintptr_t)(text), (int)(nocase));
+  return (int)(0);
+
 }

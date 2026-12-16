@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_AddChildSpheres
  * Module    : object
- * Signature : uint32_t SectorObject_AddChildSpheres(int32_t * pool, int32_t task)
+ * Signature : void SectorObject_AddChildSpheres(Pool * arg1, Task * t)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_AddChildSpheres(int32_t * pool, int32_t task)
+void SectorObject_AddChildSpheres(Pool * arg1, Task * t)
 {
+  int32_t * pool = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t intValue1;
   uint32_t * uintPtr2;
   int32_t * ptrVal3;
@@ -36,12 +38,13 @@ uint32_t SectorObject_AddChildSpheres(int32_t * pool, int32_t task)
       ptrVal3 = (int32_t *)*ptrVal3;
       if (ptrVal3 == (int32_t *)0x0) break;
       if (*ptrVal3 == 0) {
-        return 0;
+        return;
       }
       if (ptrVal3 == (int32_t *)0x0) {
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

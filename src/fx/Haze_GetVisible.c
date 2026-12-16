@@ -3,7 +3,7 @@
  *
  * Name      : Haze_GetVisible
  * Module    : fx
- * Signature : uint32_t Haze_GetVisible(uint32_t * list, int32_t * count)
+ * Signature : void Haze_GetVisible(HazeLayer *** arg1, int * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t Haze_GetVisible(uint32_t * list, int32_t * count)
+void Haze_GetVisible(HazeLayer *** arg1, int * arg2)
 {
+  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -33,5 +35,6 @@ uint32_t Haze_GetVisible(uint32_t * list, int32_t * count)
   }
   *count = globalData_00a5e2fc;
   globalData_00a5e300 = globalData_00a5e300 + globalData_00a5e2fc;
-  return 0;
+  return;
+
 }

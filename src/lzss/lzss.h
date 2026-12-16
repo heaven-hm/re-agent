@@ -13,16 +13,15 @@
 extern "C" {
 #endif
 
-int32_t Lzss_AddString();
-uint32_t Lzss_Compress();
-uint32_t Lzss_ContractNode();
-uint32_t Lzss_Decompress();
-uint32_t Lzss_DeleteString();
-int32_t Lzss_FindNextNode();
-uint32_t Lzss_InitTree();
-uint32_t Lzss_Register();
-uint32_t Lzss_ReplaceNode();
-
+int Lzss_AddString(LzssNode * arg1, const uint8_t * arg2, short arg3, short * arg4);
+void Lzss_Compress(void * arg1, int len, uint8_t ** src, BitStream * arg4);
+void Lzss_ContractNode(LzssNode * arg1, short arg2, short arg3);
+void Lzss_Decompress(void * arg1, BitStream * in, uint8_t ** dst);
+void Lzss_DeleteString(LzssNode * arg1, short p);
+int Lzss_FindNextNode(LzssNode * arg1, short arg2);
+void Lzss_InitTree(LzssNode * arg1, short r);
+void Lzss_Register(void);
+void Lzss_ReplaceNode(LzssNode * arg1, short arg2, short arg3);
 #ifdef __cplusplus
 }
 #endif

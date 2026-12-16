@@ -3,7 +3,7 @@
  *
  * Name      : ViewModules_Init
  * Module    : misc
- * Signature : uint32_t ViewModules_Init(void)
+ * Signature : void ViewModules_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t ViewModules_Init(void)
+void ViewModules_Init(void)
 {
   EngineModules_Init();
   SoundSys_Init();
@@ -36,5 +36,6 @@ uint32_t ViewModules_Init(void)
   SpriteParticleSystem_Init();
   FlashTask_Init();
   CameraFilter_Init();
-  return 0;
+  return;
+
 }

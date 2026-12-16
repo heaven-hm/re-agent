@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Create
  * Module    : menu
- * Signature : uint32_t StatusScreen_Create(int32_t text)
+ * Signature : void StatusScreen_Create(StatusScreen * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t StatusScreen_Create(int32_t text)
+void StatusScreen_Create(StatusScreen * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   int32_t mode;
   int32_t mode2;
   uint32_t uintValue3;
@@ -34,8 +35,8 @@ uint32_t StatusScreen_Create(int32_t text)
   globalData_005c8a48 = text;
   stackUint_18 = 0;
   stackUint_14 = 0;
-  Scene_Init(text + 0x20,1);
-  Scene_SetRect(text + 0x20,&stackUint_18);
+  Scene_Init((Scene *)(uintptr_t)(text + 0x20), (int)(1));
+  Scene_SetRect((Scene *)(uintptr_t)(text + 0x20), (const float *)(uintptr_t)(&stackUint_18));
   uintValue3 = Resource_Load(string_STATUSSCREEN_status_res_0054103c,0);
   *(uint32_t *)(text + 0x70) = uintValue3;
   Sprite_Load(text + 0x74,string_STATUSSCREEN_cross_spr_00541024);
@@ -80,16 +81,17 @@ uint32_t StatusScreen_Create(int32_t text)
     uintPtrPtr4 = uintPtrPtr4 + 1;
     mode = mode + 0x18;
   } while ((int32_t)uintPtrPtr4 < 0x540b98);
-  mode = ComputerRes_Get(0x43a00000,0x43700000,&globalData_00540d40);
-  uintValue3 = Text_New(*(uint32_t *)(mode + 0x10));
+  mode = ComputerRes_Get();
+  uintValue3 = Text_New((Sprite *)(uintptr_t)((Sprite *)(*(uint32_t *)(mode + 0x10))), (float)((float)0), (float)((float)0), (const char *)(uintptr_t)((const char *)0));
   *(uint32_t *)(uintptr_t)(int64_t)((text + 0x4e0)) = uintValue3;
-  mode = ComputerRes_Get(0,0,&globalData_00567c74);
-  mode = Text_New(*(uint32_t *)(mode + 0x10));
+  mode = ComputerRes_Get();
+  mode = Text_New((Sprite *)(uintptr_t)((Sprite *)(*(uint32_t *)(mode + 0x10))), (float)((float)0), (float)((float)0), (const char *)(uintptr_t)((const char *)0));
   *(int32_t *)(text + 0x4dc) = mode;
   *(uint32_t *)(mode + 0x24) = *(uint32_t *)(mode + 0x24) | 0x80;
-  uintValue3 = StatusMessageScreen_New(text);
+  uintValue3 = StatusMessageScreen_New((void *)(uintptr_t)(text));
   *(uint32_t *)(uintptr_t)(int64_t)((text + 0x4e4)) = uintValue3;
   *(uint32_t *)(uintptr_t)(int64_t)((text + 0x4e8)) = 0;
   *(uint32_t *)(text + 0x4ec) = 0;
-  return 0;
+  return;
+
 }

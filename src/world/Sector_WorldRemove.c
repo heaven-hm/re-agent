@@ -3,7 +3,7 @@
  *
  * Name      : Sector_WorldRemove
  * Module    : world
- * Signature : uint32_t Sector_WorldRemove(int32_t text, uint32_t arg)
+ * Signature : void Sector_WorldRemove(Sector * s, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "world.h"
 
-uint32_t Sector_WorldRemove(int32_t text, uint32_t arg)
+void Sector_WorldRemove(Sector * s, void ** arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t * ptrVal1;
   uint32_t event1;
   uint32_t * uintPtr3;
 
-  Sector_RemoveAllObjects(text);
+  Sector_RemoveAllObjects((Sector *)(uintptr_t)(text));
   if (((*(int32_t *)(text + 0xe8) != 0) &&
       (uintPtr3 = *(uint32_t **)(*(int32_t *)(text + 0xe8) + 8), *uintPtr3 != 0)) && (uintPtr3 != (uint32_t *)0x0))
   {
@@ -45,5 +47,6 @@ uint32_t Sector_WorldRemove(int32_t text, uint32_t arg)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

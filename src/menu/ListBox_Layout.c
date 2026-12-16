@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Layout
  * Module    : menu
- * Signature : uint32_t ListBox_Layout(int32_t listBox)
+ * Signature : void ListBox_Layout(ListBox * lb)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ListBox_Layout(int32_t listBox)
+void ListBox_Layout(ListBox * lb)
 {
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
   char expr;
   int32_t loadEvent;
   uint32_t uintValue3;
@@ -25,16 +26,16 @@ uint32_t ListBox_Layout(int32_t listBox)
   long double floatValue6;
   int32_t stackInt_8;
 
-  ListBox_Clear(listBox);
+  ListBox_Clear((ListBox *)(uintptr_t)(listBox));
   globalData_0057bbd8 = listBox;
-  expr = VarString_HasExpr(listBox + 0xbf8);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(listBox + 0xbf8));
   if (expr != '\0') {
-    VarString_EvalReal(listBox + 0xbf8,listBox);
+    VarString_EvalReal((VarString *)(uintptr_t)(listBox + 0xbf8), (Task *)(uintptr_t)(listBox));
   }
   globalData_0057bbd8 = 0;
-  expr = VarString_HasExpr(listBox + 0xc48);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(listBox + 0xc48));
   if (expr != '\0') {
-    floatValue6 = (long double)VarString_EvalReal(listBox + 0xc48,listBox);
+    floatValue6 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(listBox + 0xc48), (Task *)(uintptr_t)(listBox));
     stackInt_8 = (int32_t)(int64_t)ROUND(floatValue6);
     loadEvent = 0;
     if (0 < *(int32_t *)(listBox + 0xbe0)) {
@@ -70,5 +71,6 @@ uint32_t ListBox_Layout(int32_t listBox)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

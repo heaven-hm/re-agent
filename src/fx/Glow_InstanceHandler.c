@@ -3,7 +3,7 @@
  *
  * Name      : Glow_InstanceHandler
  * Module    : fx
- * Signature : uint32_t Glow_InstanceHandler(int32_t param)
+ * Signature : void Glow_InstanceHandler(GlowInstancePrim * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Glow_InstanceHandler(int32_t param)
+void Glow_InstanceHandler(GlowInstancePrim * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -46,7 +47,7 @@ uint32_t Glow_InstanceHandler(int32_t param)
       *(uint32_t *)(globalData_00b015a4 + intValue1 * 4) = *(uint32_t *)(globalData_00b015a4 + intValue3 * 4);
       *(uint32_t *)(globalData_00b015a4 + intValue3 * 4) = uintValue2;
       *(int32_t *)(globalData_00b015b4 + intValue4) = intValue1;
-      return 0;
+      return;
     }
   }
   else {
@@ -104,5 +105,6 @@ uint32_t Glow_InstanceHandler(int32_t param)
       *(int32_t *)(globalData_00b015b4 + intValue4) = intValue1;
     }
   }
-  return 0;
+  return;
+
 }

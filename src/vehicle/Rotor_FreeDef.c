@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_FreeDef
  * Module    : vehicle
- * Signature : uint32_t Rotor_FreeDef(uint32_t unused, int32_t * def)
+ * Signature : void Rotor_FreeDef(void * arg1, PhysType ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,14 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_FreeDef(uint32_t unused, int32_t * def)
+void Rotor_FreeDef(void * arg1, PhysType ** arg2)
 {
+  uint32_t unused = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t * def = (int32_t *)igi_ptr((uintptr_t)(arg2));
   if (*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))) != 0) {
-    Mem_Free(*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))));
+    Mem_Free((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4))))));
     *((uint32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))) = 0;
   }
-  return 0;
+  return;
+
 }

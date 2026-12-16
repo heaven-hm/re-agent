@@ -3,7 +3,7 @@
  *
  * Name      : TexSet_Load
  * Module    : misc
- * Signature : uint32_t * TexSet_Load(uint32_t name)
+ * Signature : TexSet * TexSet_Load(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t * TexSet_Load(uint32_t name)
+TexSet * TexSet_Load(const char * arg1)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
   int32_t intValue1;
   char * charPtr2;
   uint32_t * alloc;
@@ -31,7 +32,7 @@ uint32_t * TexSet_Load(uint32_t name)
   charPtr2 = (char *)Resource_Load(name,0);
   alloc2 = 0;
   if (charPtr2 == (char *)0x0) {
-    Error_Show(string_Couldn_t_load_texture_file_s_0054ec44,name);
+    Error_Show((const char *)(uintptr_t)(string_Couldn_t_load_texture_file_s_0054ec44), name);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -46,7 +47,7 @@ uint32_t * TexSet_Load(uint32_t name)
       else {
         alloc2 = Mem_Alloc(0xc,4);
         localVar_8 = *(uint32_t *)(charPtr2 + intValue1 + 0xc);
-        Palette_Create(alloc2,charPtr2 + intValue1 + 0x10,localVar_8);
+        Palette_Create((Palette *)(uintptr_t)(alloc2), (void *)(uintptr_t)(charPtr2 + intValue1 + 0x10), (int)(localVar_8));
       }
       alloc = (uint32_t *)Mem_Alloc(*(int32_t *)(charPtr2 + 0x20) * 0x24 + 0x30,4);
       *alloc = localVar_8;
@@ -66,8 +67,8 @@ uint32_t * TexSet_Load(uint32_t name)
         } while (uintValue5 < *(uint32_t *)(charPtr2 + 0x20));
       }
       Texture_EndFileLoad();
-      Resource_Unload(name);
-      return alloc;
+      Resource_Unload((const char *)(uintptr_t)(name));
+      return (TexSet *)(alloc);
     }
     if (((charPtr2[1] == 'O') && (charPtr2[2] == 'O')) &&
        ((charPtr2[3] == 'P' && (*(int32_t *)(charPtr2 + 4) == 9)))) {
@@ -78,7 +79,7 @@ uint32_t * TexSet_Load(uint32_t name)
       else {
         alloc2 = Mem_Alloc(0xc,4);
         uintValue7 = *(uint32_t *)(charPtr2 + intValue1 + 0xc);
-        Palette_Create(alloc2,charPtr2 + intValue1 + 0x10,uintValue7);
+        Palette_Create((Palette *)(uintptr_t)(alloc2), (void *)(uintptr_t)(charPtr2 + intValue1 + 0x10), (int)(uintValue7));
       }
       alloc = (uint32_t *)Mem_Alloc(*(int32_t *)(charPtr2 + 0x20) * 0x24 + 0x30,4);
       *alloc = uintValue7;
@@ -98,12 +99,13 @@ uint32_t * TexSet_Load(uint32_t name)
         } while (uintValue5 < *(uint32_t *)(charPtr2 + 0x20));
       }
       Texture_EndFileLoad();
-      Resource_Unload(name);
-      return alloc;
+      Resource_Unload((const char *)(uintptr_t)(name));
+      return (TexSet *)(alloc);
     }
   }
-  Error_Show(string_Texture_file_not_of_required_typ_0054ec68,name);
+  Error_Show((const char *)(uintptr_t)(string_Texture_file_not_of_required_typ_0054ec68), name);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

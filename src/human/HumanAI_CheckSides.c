@@ -45,29 +45,29 @@ uint32_t HumanAI_CheckSides(int32_t aiState)
   localVar_50 = -12288.0;
   localVar_48 = 0.0;
   localVar_40 = 0.0;
-  matrix = Human_GetMatrix(uintValue3);
+  matrix = Human_GetMatrix((Human *)(uintptr_t)(uintValue3));
   floatValue1 = *(float *)(matrix + 8);
   floatValue4 = (float)localVar_40;
-  matrix = Human_GetMatrix(uintValue3);
+  matrix = Human_GetMatrix((Human *)(uintptr_t)(uintValue3));
   floatValue2 = *(float *)(matrix + 4);
   floatValue5 = (float)localVar_48;
-  matrix2 = (float *)Human_GetMatrix(uintValue3);
+  matrix2 = (float *)Human_GetMatrix((Human *)(uintptr_t)(uintValue3));
   localVar_20 = (double)(*matrix2 * (float)localVar_50 + floatValue2 * floatValue5 + floatValue1 * floatValue4);
-  matrix = Human_GetMatrix(uintValue3);
+  matrix = Human_GetMatrix((Human *)(uintptr_t)(uintValue3));
   floatValue1 = *(float *)(matrix + 0x14);
   floatValue4 = (float)localVar_40;
-  matrix = Human_GetMatrix(uintValue3);
+  matrix = Human_GetMatrix((Human *)(uintptr_t)(uintValue3));
   floatValue2 = *(float *)(matrix + 0x10);
   floatValue5 = (float)localVar_48;
-  matrix = Human_GetMatrix(uintValue3);
+  matrix = Human_GetMatrix((Human *)(uintptr_t)(uintValue3));
   localVar_18 = (double)(*(float *)(matrix + 0xc) * (float)localVar_50 + floatValue2 * floatValue5 + floatValue1 * floatValue4);
-  matrix = Human_GetMatrix(uintValue3);
+  matrix = Human_GetMatrix((Human *)(uintptr_t)(uintValue3));
   floatValue1 = *(float *)(matrix + 0x20);
   floatValue4 = (float)localVar_40;
-  matrix = Human_GetMatrix(uintValue3);
+  matrix = Human_GetMatrix((Human *)(uintptr_t)(uintValue3));
   floatValue2 = *(float *)(matrix + 0x1c);
   floatValue5 = (float)localVar_48;
-  matrix = Human_GetMatrix(uintValue3);
+  matrix = Human_GetMatrix((Human *)(uintptr_t)(uintValue3));
   doubleValue6 = localVar_20;
   floatValue1 = *(float *)(matrix + 0x18) * (float)localVar_50 + floatValue2 * floatValue5 + floatValue1 * floatValue4;
   localVar_10 = (double)floatValue1;
@@ -100,7 +100,7 @@ uint32_t HumanAI_CheckSides(int32_t aiState)
   localVar_30 = localVar_30 + *(double *)(matrix + 8);
   matrix = DynCubeObj_GetPosition(uintValue3);
   localVar_28 = localVar_28 + *(double *)(matrix + 0x10);
-  matrix = Graph_GetNode(*(uint32_t *)(aiState + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c)));
+  matrix = Graph_GetNode((Graph *)(uintptr_t)(*(uint32_t *)(aiState + 0x3b6c)), (int)(*(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c))));
   if (matrix == 0) {
     return 0;
   }

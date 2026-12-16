@@ -3,7 +3,7 @@
  *
  * Name      : Lightmap_UploadObject
  * Module    : fx
- * Signature : uint32_t Lightmap_UploadObject(int32_t object)
+ * Signature : void Lightmap_UploadObject(char * obj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Lightmap_UploadObject(int32_t object)
+void Lightmap_UploadObject(char * obj)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -27,12 +28,13 @@ uint32_t Lightmap_UploadObject(int32_t object)
     if (0 < *((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x6c)))) + 0x3c))))) {
       intValue3 = intValue1;
       do {
-        Lightmap_UploadRef(intValue3);
+        Lightmap_UploadRef((LightmapRef *)(uintptr_t)(intValue3));
         intValue2 = intValue2 + 1;
         intValue3 = intValue3 + 0x24;
       } while (intValue2 < *((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x6c)))) + 0x3c)))));
     }
     *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = 1;
   }
-  return 0;
+  return;
+
 }

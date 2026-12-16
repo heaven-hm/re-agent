@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Collect
  * Module    : world
- * Signature : uint32_t HeightMap_Collect(int32_t hitMask)
+ * Signature : void HeightMap_Collect(HeightMap * hm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "world.h"
 
-uint32_t HeightMap_Collect(int32_t hitMask)
+void HeightMap_Collect(HeightMap * hm)
 {
+  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
   if ((-1 < *(int32_t *)(hitMask + 0xbc)) &&
      (*(int32_t *)(&globalData_00ba2088 + *(int32_t *)(hitMask + 0xf8) * 0x30) != 0)) {
     *(int32_t *)(&globalData_00b97d40 + globalData_00b97df4 * 4) = *(int32_t *)(hitMask + 0xf8);
     globalData_00b97df4 = globalData_00b97df4 + 1;
   }
-  return 0;
+  return;
+
 }

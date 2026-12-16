@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_FireHandler
  * Module    : weapon
- * Signature : uint32_t Grenade_FireHandler(uint32_t type, int32_t * message)
+ * Signature : void Grenade_FireHandler(void * arg1, Task ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_FireHandler(uint32_t type, int32_t * message)
+void Grenade_FireHandler(void * arg1, Task ** msg)
 {
+  uint32_t type = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t * ptrVal1;
   uint32_t dynamic;
   int32_t * ptrVal3;
@@ -33,5 +35,6 @@ uint32_t Grenade_FireHandler(uint32_t type, int32_t * message)
   }
   dynamic = Level_GetDynamic(ptrVal1[1],ptrVal1[2],ptrVal1[3],ptrVal1[4],ptrVal1[8],ptrVal3);
   Grenade_Throw(dynamic);
-  return 0;
+  return;
+
 }

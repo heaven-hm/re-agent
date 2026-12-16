@@ -22,9 +22,9 @@ int32_t Gun_New(uint32_t parent, uint32_t count, uint32_t itemId, uint32_t round
   uint32_t changedEvent;
 
   Mem_PushMode(1);
-  find = WeaponType_Find(itemId);
+  find = WeaponType_Find((int)(itemId));
   if (find == 0) {
-    Warning_Show(string_EUnknown_weapon_type_d_005407e7 + 1,itemId);
+    Warning_Show((const char *)(uintptr_t)(string_EUnknown_weapon_type_d_005407e7 + 1), itemId);
     uintValue1 = globalData_005be3c6;
   }
   else {

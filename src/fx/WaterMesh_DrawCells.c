@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_DrawCells
  * Module    : fx
- * Signature : uint32_t WaterMesh_DrawCells(int32_t weight)
+ * Signature : void WaterMesh_DrawCells(WaterMesh * w)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_DrawCells(int32_t weight)
+void WaterMesh_DrawCells(WaterMesh * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   double doubleValue1;
   double * doublePtr2;
   uint32_t * uintPtr3;
@@ -51,7 +52,7 @@ uint32_t WaterMesh_DrawCells(int32_t weight)
         do {
           *(uint32_t *)(uintValue4 + 0x18) = 0;
           if (*(int32_t *)(uintValue4 + 0x28) == 0) {
-            WaterMesh_CheckVisible(weight,uintValue4);
+            WaterMesh_CheckVisible((WaterMesh *)(uintptr_t)(weight), (WaterNode *)(uintptr_t)(uintValue4));
             WaterMesh_DrawNode(weight,uintValue4,0,0,0);
           }
           uintValue9 = uintValue9 + 1;
@@ -194,7 +195,7 @@ uint32_t WaterMesh_DrawCells(int32_t weight)
           localVar_c8 = localVar_c0 + *(double *)(uintPtr7 + -8);
           localVar_c0 = localVar_c0 + *(double *)(uintPtr7 + -6);
           localVar_b8 = (double)*(float *)(weight + 0x4a94);
-          fade = (long double)WaterMesh_GetFade(weight,&localVar_c8,*uintPtr7);
+          fade = (long double)WaterMesh_GetFade((WaterMesh *)(uintptr_t)(weight), (const Vec3d *)(uintptr_t)(&localVar_c8), (int)(*uintPtr7));
           uintPtr7[-4] = (uint32_t)(float)fade;
           uintPtr7 = uintPtr7 + 0xc;
           intValue5 = intValue5 + -1;
@@ -217,7 +218,7 @@ uint32_t WaterMesh_DrawCells(int32_t weight)
         uintValue8 = 0;
         do {
           if (uintPtr3[4] == 0) {
-            WaterMesh_SetEdgeFlags(weight,localVar_ec,localVar_e8,uintValue8);
+            WaterMesh_SetEdgeFlags((WaterMesh *)(uintptr_t)(weight), (int)(localVar_ec), (int)(localVar_e8), (int)(uintValue8));
             WaterMesh_DrawNode(weight,uintPtr3 + -6,localVar_ec,localVar_e8,uintValue8);
           }
           else {
@@ -232,5 +233,6 @@ uint32_t WaterMesh_DrawCells(int32_t weight)
       localVar_e4 = localVar_e4 + 0xc0;
     } while (localVar_ec < *(uint32_t *)(weight + 0x4abc));
   }
-  return 0;
+  return;
+
 }

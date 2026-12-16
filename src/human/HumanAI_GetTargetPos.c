@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_GetTargetPos
  * Module    : human
- * Signature : uint32_t HumanAI_GetTargetPos(uint32_t * out, int32_t aiState)
+ * Signature : void HumanAI_GetTargetPos(Vec3d * arg1, HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_GetTargetPos(uint32_t * out, int32_t aiState)
+void HumanAI_GetTargetPos(Vec3d * arg1, HumanAI * ai)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   char crouching;
   uint32_t * position;
   int32_t intValue3;
@@ -30,11 +32,12 @@ uint32_t HumanAI_GetTargetPos(uint32_t * out, int32_t aiState)
     position = position + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  crouching = Human_IsCrouching(**(uint32_t **)(*(int32_t *)(aiState + 0x3aa8) + 0xc));
+  crouching = Human_IsCrouching((Human *)(uintptr_t)(**(uint32_t **)(*(int32_t *)(aiState + 0x3aa8) + 0xc)));
   if (crouching == '\0') {
     *(double *)(out + 4) = *(double *)(out + 4) + 2048.0;
-    return 0;
+    return;
   }
   *(double *)(out + 4) = *(double *)(out + 4) + 1024.0;
-  return 0;
+  return;
+
 }

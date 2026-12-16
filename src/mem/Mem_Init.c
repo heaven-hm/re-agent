@@ -3,7 +3,7 @@
  *
  * Name      : Mem_Init
  * Module    : mem
- * Signature : uint32_t Mem_Init(void)
+ * Signature : void Mem_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "mem.h"
 
-uint32_t Mem_Init(void)
+void Mem_Init(void)
 {
   globalData_00a960f0 = &globalData_00a960f4;
   _globalData_00a960f8 = &globalData_00a960f0;
@@ -23,5 +23,6 @@ uint32_t Mem_Init(void)
   globalData_009422fc = 1;
   Mem_SetDefaultMode();
   globalData_00a960e0 = 0x10;
-  return 0;
+  return;
+
 }

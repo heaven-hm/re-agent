@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Use
  * Module    : render
- * Signature : uint32_t Wire_Use(int32_t weight, int32_t quat)
+ * Signature : void Wire_Use(Wire * w, UseQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t Wire_Use(int32_t weight, int32_t quat)
+void Wire_Use(Wire * w, UseQuery * q)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
   double doubleValue1;
   double doubleValue2;
   int32_t intValue3;
@@ -45,7 +47,7 @@ uint32_t Wire_Use(int32_t weight, int32_t quat)
   uint32_t stackBytes_18 [2];
   double stackDouble_10;
 
-  Wire_GetMatrix(&stackFloat_70,weight);
+  Wire_GetMatrix((Matrix *)(uintptr_t)(&stackFloat_70), (Wire *)(uintptr_t)(weight));
   doubleValue1 = *(double *)(quat + 8) - *(double *)(weight + 0x20);
   stackDouble_10 = *(double *)(quat + 0x10) - *(double *)(weight + 0x28);
   doubleValue2 = *(double *)(quat + 0x18) - *(double *)(weight + 0x30);
@@ -59,8 +61,8 @@ uint32_t Wire_Use(int32_t weight, int32_t quat)
     doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
     uintPtr5 = uintPtr5 + 1;
   }
-  Model_GetLocalPoint(stackBytes_30,weight,0);
-  Model_GetLocalPoint(stackBytes_24,weight,1);
+  Model_GetLocalPoint((int *)(uintptr_t)(stackBytes_30), (ModelTask *)(uintptr_t)(weight), (int)(0));
+  Model_GetLocalPoint((int *)(uintptr_t)(stackBytes_24), (ModelTask *)(uintptr_t)(weight), (int)(1));
   if (stackFloat_2c <= (float)stackDouble_80) {
     if ((float)stackDouble_80 <= stackFloat_20) {
       stackFloat_2c = (float)stackDouble_10;
@@ -83,5 +85,6 @@ uint32_t Wire_Use(int32_t weight, int32_t quat)
   stackDouble_40 = stackDouble_40 + *(double *)(weight + 0x28);
   stackDouble_38 = stackDouble_38 + *(double *)(weight + 0x30);
   UseQuery_Consider(quat,weight,&stackDouble_48);
-  return 0;
+  return;
+
 }

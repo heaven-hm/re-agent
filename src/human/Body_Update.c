@@ -3,7 +3,7 @@
  *
  * Name      : Body_Update
  * Module    : human
- * Signature : uint32_t Body_Update(int32_t valueB)
+ * Signature : void Body_Update(Body * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Body_Update(int32_t valueB)
+void Body_Update(Body * b)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
   float floatValue1;
   long double floatValue2;
   float localVar_c;
@@ -42,5 +43,6 @@ uint32_t Body_Update(int32_t valueB)
   *(float *)(valueB + 0x24) = localVar_c;
   *(float *)(valueB + 0x28) = localVar_8;
   *(float *)(valueB + 0x2c) = localVar_4;
-  return 0;
+  return;
+
 }

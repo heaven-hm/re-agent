@@ -3,7 +3,7 @@
  *
  * Name      : GameScreen_Close
  * Module    : core
- * Signature : uint32_t GameScreen_Close(void)
+ * Signature : void GameScreen_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t GameScreen_Close(void)
+void GameScreen_Close(void)
 {
-  TaskType_Free(globalData_005c8a28);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_005c8a28));
+  return;
+
 }

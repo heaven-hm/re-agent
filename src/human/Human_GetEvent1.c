@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetEvent1
  * Module    : human
- * Signature : uint32_t Human_GetEvent1(void)
+ * Signature : uint8_t Human_GetEvent1(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "human.h"
 
-uint32_t Human_GetEvent1(void)
+uint8_t Human_GetEvent1(void)
 {
   if (globalData_0053f315 == -1) {
     globalData_0053f315 = TaskEvent_Alloc(0);
   }
-  return 0;
+  return (uint8_t)(0);
+
 }

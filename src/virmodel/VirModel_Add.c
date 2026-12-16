@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_Add
  * Module    : virmodel
- * Signature : uint32_t * VirModel_Add(char * name)
+ * Signature : VirModel * VirModel_Add(const char * arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "virmodel.h"
 
-uint32_t * VirModel_Add(char * name)
+VirModel * VirModel_Add(const char * arg1)
 {
+  char * name = (char *)igi_ptr((uintptr_t)(arg1));
   uint32_t ___d_00548210;
   char charValue1;
   int32_t entryOffset;
@@ -26,10 +27,10 @@ uint32_t * VirModel_Add(char * name)
   char * entryOffset2;
 
   if (name == (char *)0x0) {
-    return (uint32_t *)0x0;
+    return (VirModel *)((uint32_t *)0x0);
   }
   if (599 < globalData_00a4edec) {
-    Error_Show(string_MTP_nLODVirModel_00548210,600);
+    Error_Show((const char *)(uintptr_t)(string_MTP_nLODVirModel_00548210), 600);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -58,5 +59,6 @@ uint32_t * VirModel_Add(char * name)
     entryOffset2 = entryOffset2 + 1;
   }
   globalData_00a4edec = globalData_00a4edec + 1;
-  return &globalData_00a443a0 + entryOffset;
+  return (VirModel *)(&globalData_00a443a0 + entryOffset);
+
 }

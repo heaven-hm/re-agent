@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetBoneMeshLOD
  * Module    : render
- * Signature : int32_t Mesh3D_GetBoneMeshLOD(int32_t object)
+ * Signature : int Mesh3D_GetBoneMeshLOD(BoneMeshObj * o)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-int32_t Mesh3D_GetBoneMeshLOD(int32_t object)
+int Mesh3D_GetBoneMeshLOD(BoneMeshObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t intValue1;
   float floatValue2;
   float floatValue3;
@@ -37,7 +38,7 @@ int32_t Mesh3D_GetBoneMeshLOD(int32_t object)
 
   ptrVal7 = *(int32_t **)(object + 0x74);
   if (ptrVal7 == (int32_t *)0x0) {
-    return 0;
+    return (int)(0);
   }
   localVar_10[0] = (float)((long double)*(double *)(object + 0x28) - (long double)_globalData_00bcab10);
   localVar_10[1] = (float)((long double)*(double *)(object + 0x30) - (long double)_globalData_00bcab18);
@@ -53,7 +54,7 @@ int32_t Mesh3D_GetBoneMeshLOD(int32_t object)
     intValue8 = 0;
     floatValue2 = (float)((long double)globalData_00bcab20 * (floatValue15 - floatValue14));
     if ((float)ptrVal7[0xe] < floatValue2) {
-      return -1;
+      return (int)(-1);
     }
     if (((float)ptrVal7[10] == 0.0) && (intValue8 = intValue12 + -1, 1 < intValue8)) {
       intValue8 = 1;
@@ -62,14 +63,14 @@ int32_t Mesh3D_GetBoneMeshLOD(int32_t object)
     if ((float)ptrVal7[intValue8 + 10] < floatValue2) {
       do {
         if (intValue12 + -1 <= intValue8) {
-          return intValue8;
+          return (int)(intValue8);
         }
         floatPtr11 = (float *)(ptrVal10 + 1);
         ptrVal10 = ptrVal10 + 1;
         intValue8 = intValue8 + 1;
       } while (*floatPtr11 < floatValue2);
     }
-    return intValue8;
+    return (int)(intValue8);
   }
   intValue13 = 0;
   floatValue2 = (float)(((long double)1.0 - (long double)_globalData_0054835c) * ((long double)_globalData_00a4ee98 - floatValue14) +
@@ -101,8 +102,9 @@ int32_t Mesh3D_GetBoneMeshLOD(int32_t object)
       } while (floatValue4 < globalData_00bcab20 * *floatPtr11);
     }
     if ((intValue13 == intValue12 + -1) && (_globalData_00a4ee90 * floatValue2 < globalData_00bcab20 * floatValue3)) {
-      return -1;
+      return (int)(-1);
     }
   }
-  return intValue13;
+  return (int)(intValue13);
+
 }

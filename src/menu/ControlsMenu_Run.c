@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Run
  * Module    : menu
- * Signature : uint32_t ControlsMenu_Run(int32_t cameraMode)
+ * Signature : void ControlsMenu_Run(ControlsMenu * cm)
  * Evidence  : CFG gate PASS, structural score 0.933, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_Run(int32_t cameraMode)
+void ControlsMenu_Run(ControlsMenu * cm)
 {
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
   bool byteValue1;
   int32_t keyCount;
   uint32_t string;
@@ -32,22 +33,20 @@ uint32_t ControlsMenu_Run(int32_t cameraMode)
   uint8_t stackBytes_14 [20];
 
   if (*(char *)(cameraMode + 0x35a) != '\0') {
-    ControlsMenu_LoadDefaults(cameraMode);
+    ControlsMenu_LoadDefaults((ControlsMenu *)(uintptr_t)(cameraMode));
     *(uint8_t *)(cameraMode + 0x35a) = 0;
   }
   if (*(char *)(cameraMode + 0x359) == '\0') {
-    MenuWindow_HitTest(cameraMode,*(uint32_t *)(cameraMode + 0x20),*(uint32_t *)(cameraMode + 0x24),
-                       *(uint32_t *)(cameraMode + 0x28),*(uint32_t *)(cameraMode + 0x2c),stackBytes_18,
-                       &stackInt_1c);
+    MenuWindow_HitTest((MenuWindow *)(uintptr_t)(cameraMode), (int)(*(uint32_t *)(cameraMode + 0x20)), (int)(*(uint32_t *)(cameraMode + 0x24)), (int)(*(uint32_t *)(cameraMode + 0x28)), (int)(*(uint32_t *)(cameraMode + 0x2c)), (int *)(uintptr_t)(stackBytes_18), (int *)(uintptr_t)(&stackInt_1c));
     if (*(char *)(cameraMode + 0x4b) != '\0') {
       intValue7 = (stackInt_1c - *(int32_t *)(cameraMode + 0x24)) / 0x14 + *(int32_t *)(cameraMode + 0x354);
       *(int32_t *)(cameraMode + 0x35c) = intValue7;
       intValue7 = *(int32_t *)(cameraMode + 0x154 + intValue7 * 4);
       if (intValue7 != 0) {
-        string = MenuManager_GetString(*(uint32_t *)(cameraMode + 0x44),string_Select_a_key_or_button_0053b8d0);
-        Text_SetString(intValue7,string);
+        string = MenuManager_GetString((MenuManager *)(uintptr_t)(*(uint32_t *)(cameraMode + 0x44)), (const char *)(uintptr_t)(string_Select_a_key_or_button_0053b8d0));
+        Text_SetString((Text *)(uintptr_t)(intValue7), (const char *)(uintptr_t)(string));
       }
-      MenuManager_Pause(*(uint32_t *)(cameraMode + 0x44));
+      MenuManager_Pause((MenuManager *)(uintptr_t)(*(uint32_t *)(cameraMode + 0x44)));
       *(uint8_t *)(cameraMode + 0x359) = 1;
       Sound_PlayName(string_menu_sel2_0053b5d8,0,0);
     }
@@ -63,7 +62,7 @@ uint32_t ControlsMenu_Run(int32_t cameraMode)
     if (keyCount < 1) goto label_00423743;
     do {
       if (byteValue1) goto label_004235ee;
-      Config_GetKey(intValue6,&stackUint_28,0);
+      Config_GetKey((int)(intValue6), (int *)(uintptr_t)(&stackUint_28), (const char **)(uintptr_t)(0));
       type = (int32_t)stackUint_28 >> 0x1e & 3;
       if (type == 1) {
         if ((*(uint8_t *)((int32_t)&globalData_00c28c62 + (stackUint_28 & 0x3fffffff)) & 0x80) != 0)
@@ -81,19 +80,19 @@ label_004235be:
     if (!byteValue1) goto label_00423743;
 label_004235ee:
     keyCount = Config_GetActionCount();
-    type = Random_Next(&globalData_0057bc48);
+    type = Random_Next((Random *)(uintptr_t)(&globalData_0057bc48));
     Game_DataSymbolLoad(stackBytes_14,string_menu_k0_1d_0053b65c,
                         (int32_t)((type ^ (int32_t)type >> 0x1f) - ((int32_t)type >> 0x1f)) % 7 + 1);
     Sound_PlayName(stackBytes_14,0,0);
     stackUint_28 = *(uint32_t *)(cameraMode + 0x254 + intValue7 * 4);
     stackUint_24 = intValue6 - 1;
-    ControlsMenu_SetBinding(cameraMode,intValue7,stackUint_24);
+    ControlsMenu_SetBinding((ControlsMenu *)(uintptr_t)(cameraMode), (int)(intValue7), (int)(stackUint_24));
     intValue7 = 0;
     if (0 < keyCount) {
       uintPtr5 = (uint32_t *)(cameraMode + 0x254);
       do {
         if ((stackInt_20 != intValue7) && (*uintPtr5 == stackUint_24)) {
-          ControlsMenu_SetBinding(cameraMode,intValue7,stackUint_28);
+          ControlsMenu_SetBinding((ControlsMenu *)(uintptr_t)(cameraMode), (int)(intValue7), (int)(stackUint_28));
         }
         intValue7 = intValue7 + 1;
         uintPtr5 = uintPtr5 + 1;
@@ -103,16 +102,16 @@ label_004235ee:
   }
   else {
     ControlsMenu_SetBinding
-              (cameraMode,*(int32_t *)(cameraMode + 0x35c),
-               *(uint32_t *)(cameraMode + 0x254 + *(int32_t *)(cameraMode + 0x35c) * 4));
+              ((ControlsMenu *)(uintptr_t)(cameraMode), (int)(*(int32_t *)(cameraMode + 0x35c)), (int)(*(uint32_t *)(cameraMode + 0x254 + *(int32_t *)(cameraMode + 0x35c) * 4)));
     Sound_PlayName(string_menu_cancel_0053b8e8,0,0);
   }
   Keys_Clear();
-  MenuManager_Resume(*(uint32_t *)(cameraMode + 0x44));
+  MenuManager_Resume((MenuManager *)(uintptr_t)(*(uint32_t *)(cameraMode + 0x44)));
   *(uint8_t *)(cameraMode + 0x359) = 0;
   *(uint32_t *)(cameraMode + 0x35c) = 0xffffffff;
 label_00423743:
   type = MenuWindow_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(cameraMode);
-  return 0;
+  return;
+
 }

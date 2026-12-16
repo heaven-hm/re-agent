@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_DrawOnMap
  * Module    : menu
- * Signature : uint32_t ComputerHilight_DrawOnMap(uint32_t * handle, int32_t quat)
+ * Signature : void ComputerHilight_DrawOnMap(ComputerHilight * h, MapQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_DrawOnMap(uint32_t * handle, int32_t quat)
+void ComputerHilight_DrawOnMap(ComputerHilight * h, MapQuery * q)
 {
+  uint32_t * handle = (uint32_t *)igi_ptr((uintptr_t)(h));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
   int32_t intValue1;
   int32_t byId;
   uint32_t event0;
@@ -25,7 +27,7 @@ uint32_t ComputerHilight_DrawOnMap(uint32_t * handle, int32_t quat)
   int32_t stackInt_8;
 
   intValue1 = (int32_t)handle;
-  floatValue5 = (long double)VarString_EvalReal((int32_t)handle + 0x38,handle);
+  floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)((int32_t)handle + 0x38), (Task *)(uintptr_t)(handle));
   stackInt_8 = (int32_t)(int64_t)ROUND(floatValue5);
   if (stackInt_8 != 0) {
     intValue4 = 0;
@@ -37,7 +39,7 @@ uint32_t ComputerHilight_DrawOnMap(uint32_t * handle, int32_t quat)
     if (0 < *(int32_t *)igi_ptr((uintptr_t)((intptr_t)handle + 0x18c))) {
       handle = (uint32_t *)((int32_t)handle + 400);
       do {
-        byId = Task_FindById(*handle);
+        byId = Task_FindById((int)(*handle));
         if (byId != 0) {
           event0 = ComputerObject_GetEvent0();
           if ((CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] !=
@@ -51,5 +53,6 @@ uint32_t ComputerHilight_DrawOnMap(uint32_t * handle, int32_t quat)
       } while (intValue4 < *(int32_t *)(intValue1 + 0x18c));
     }
   }
-  return 0;
+  return;
+
 }

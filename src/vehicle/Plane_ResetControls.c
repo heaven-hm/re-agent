@@ -3,7 +3,7 @@
  *
  * Name      : Plane_ResetControls
  * Module    : vehicle
- * Signature : uint32_t Plane_ResetControls(int32_t param)
+ * Signature : void Plane_ResetControls(Plane * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_ResetControls(int32_t param)
+void Plane_ResetControls(Plane * p)
 {
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   uint8_t uintValue1;
 
   *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82c)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x830))));
@@ -28,7 +29,8 @@ uint32_t Plane_ResetControls(int32_t param)
   *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82e)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82f)))) = 0;
   if (*((int32_t *)igi_ptr((uintptr_t)((param + 0x1b4)))) != 0) {
-    Plane_CopyParts(param);
+    Plane_CopyParts((Plane *)(uintptr_t)(param));
   }
-  return 0;
+  return;
+
 }

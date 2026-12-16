@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_GetParamTable
  * Module    : graphnode
- * Signature : uint32_t GraphNode_GetParamTable(uint32_t num, uint32_t * out)
+ * Signature : void GraphNode_GetParamTable(GraphNodeTask * n, ParamTable ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "graphnode.h"
 
-uint32_t GraphNode_GetParamTable(uint32_t num, uint32_t * out)
+void GraphNode_GetParamTable(GraphNodeTask * n, ParamTable ** arg2)
 {
+  uint32_t num = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_00a801fc;
-  return 0;
+  return;
+
 }

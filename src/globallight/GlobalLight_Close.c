@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_Close
  * Module    : globallight
- * Signature : uint32_t GlobalLight_Close(void)
+ * Signature : void GlobalLight_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "globallight.h"
 
-uint32_t GlobalLight_Close(void)
+void GlobalLight_Close(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  QTaskList_Free(globalData_00a83f44);
-  QTaskList_Free(globalData_00a84088);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a8408c) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83f44));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a84088));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a8408c) & 0xFFFFULL)))));
+  return;
+
 }

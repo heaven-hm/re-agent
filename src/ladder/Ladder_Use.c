@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_Use
  * Module    : ladder
- * Signature : uint32_t Ladder_Use(int32_t length, int32_t * quat)
+ * Signature : void Ladder_Use(Ladder * l, UseQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ladder.h"
 
-uint32_t Ladder_Use(int32_t length, int32_t * quat)
+void Ladder_Use(Ladder * l, UseQuery * q)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  int32_t * quat = (int32_t *)igi_ptr((uintptr_t)(q));
   int32_t intValue1;
   double doubleValue2;
   double doubleValue3;
@@ -61,7 +63,7 @@ uint32_t Ladder_Use(int32_t length, int32_t * quat)
       localVar_48 = -localVar_48;
     }
     floatValue6 = (long double)Vec3_Angle(&localVar_44,&localVar_50);
-    Model_GetPoint(localVar_20,length,1);
+    Model_GetPoint((int *)(uintptr_t)(localVar_20), (ModelTask *)(uintptr_t)(length), (int)(1));
     if ((((float)floatValue6 < 0.7853982) &&
         (*(double *)(quat + 6) < localVar_10 + *(double *)(length + 0x30))) &&
        (*(double *)(length + 0x30) < *(double *)(quat + 6))) {
@@ -71,7 +73,7 @@ uint32_t Ladder_Use(int32_t length, int32_t * quat)
       *(uint8_t *)(intValue1 + 0xd7b) = 0;
     }
   }
-  Model_GetPoint(&localVar_38,length,1);
+  Model_GetPoint((int *)(uintptr_t)(&localVar_38), (ModelTask *)(uintptr_t)(length), (int)(1));
   localVar_38 = localVar_38 + *(double *)(length + 0x20);
   localVar_30 = localVar_30 + *(double *)(length + 0x28);
   localVar_28 = localVar_28 + *(double *)(length + 0x30);
@@ -81,5 +83,6 @@ uint32_t Ladder_Use(int32_t length, int32_t * quat)
      (charValue5 = UseQuery_Consider(quat,length,&localVar_38), charValue5 != '\0')) {
     *(uint8_t *)(intValue1 + 0xd7b) = 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : M203_RunHandler
  * Module    : core
- * Signature : uint32_t M203_RunHandler(int32_t group)
+ * Signature : void M203_RunHandler(M203 * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t M203_RunHandler(int32_t group)
+void M203_RunHandler(M203 * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -86,8 +87,8 @@ uint32_t M203_RunHandler(int32_t group)
     Explosion_Spawn(stackBytes_68,1,1,*(uint32_t *)(group + 0x124),
                  *(float *)(group + 0x120) * 4096.0,0,0x45800000,3,1,stackBytes_70,
                  string_1009_01_1_0053bc88,string_explo_proxy_0054063c,0x15,2,0x47c80000,0);
-    Task_Delete(group);
-    return 0;
+    Task_Delete((Task *)(uintptr_t)(group));
+    return;
   }
   if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
     floatValue1 = *(float *)(group + 0xa0);
@@ -119,16 +120,15 @@ uint32_t M203_RunHandler(int32_t group)
   stackInt_c8 = 0;
   stackFloat_c4 = 0.0;
   event7 = Game_GetRandom();
-  radius = (long double)Random_Float(event7);
+  radius = (long double)Random_Float((Random *)(uintptr_t)(event7));
   stackFloat_c4 = (float)((radius * (long double)0.75 + (long double)0.15) * (long double)4.096e+06 *
                      (long double)9.259259e-06);
   event7 = Game_GetRandom();
-  radius = (long double)Random_Float(event7);
+  radius = (long double)Random_Float((Random *)(uintptr_t)(event7));
   event7 = Game_GetRandom();
-  floatValue11 = (long double)Random_Float(event7);
-  Particle2D_Add(*(uint32_t *)(group + 0x11c),stackBytes_a0,&stackUint_cc,
-                 (float)((radius + (long double)1.0) * (long double)0.35),
-                 (float)(((floatValue11 - (long double)0.5) + (floatValue11 - (long double)0.5)) * (long double)0.05235988 +
-                        (long double)0.012799081),0,0x3f800000,7,7);
-  return 0;
+  floatValue11 = (long double)Random_Float((Random *)(uintptr_t)(event7));
+  Particle2D_Add((Particle2DTask *)(uintptr_t)(*(uint32_t *)(group + 0x11c)), (const Vec3d *)(uintptr_t)(stackBytes_a0), (const float *)(uintptr_t)(&stackUint_cc), (float)((float)((radius + (long double)1.0) * (long double)0.35)), (float)((float)(((floatValue11 - (long double)0.5) + (floatValue11 - (long double)0.5)) * (long double)0.05235988 +
+                        (long double)0.012799081)), (float)(0), (float)(0x3f800000), (int)(7), (int)(7));
+  return;
+
 }

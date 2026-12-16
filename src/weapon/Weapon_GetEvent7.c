@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_GetEvent7
  * Module    : weapon
- * Signature : uint8_t Weapon_GetEvent7(void)
+ * Signature : char Weapon_GetEvent7(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "weapon.h"
 
-uint8_t Weapon_GetEvent7(void)
+char Weapon_GetEvent7(void)
 {
-  return globalData_00a76c08;
+  return (char)(globalData_00a76c08);
+
 }

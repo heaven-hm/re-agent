@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use36Enter
  * Module    : human
- * Signature : uint32_t HumanPlayer_Use36Enter(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_Use36Enter(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Use36Enter(int32_t stateMachine, int32_t human)
+void HumanPlayer_Use36Enter(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   float * floatPtr1;
   float floatValue2;
   double doubleValue3;
@@ -59,13 +61,13 @@ uint32_t HumanPlayer_Use36Enter(int32_t stateMachine, int32_t human)
   int32_t stackInt_40;
   uint8_t stackBytes_28 [40];
 
-  climbObject = Human_GetClimbObject(human);
+  climbObject = Human_GetClimbObject((Human *)(uintptr_t)(human));
   *(uint8_t *)(human + 0x33d) = 0;
-  HumanPlayer_SetWeaponAnim(human,0);
+  HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(human), (int)(0));
   anim = GenericTBA_GetAnim(climbObject,1,0);
-  Human_PlayAnim(human,(int32_t)anim);
+  Human_PlayAnim((Human *)(uintptr_t)((Human *)(human)), (int)((int)((int32_t)anim)), (int)((int)0), (float)((float)0));
   floatPtr1 = (float *)(human + 0x520);
-  BoneObj_GetRootMotion(human + 0x514,floatPtr1,human + 0x68);
+  BoneObj_GetRootMotion((float *)(uintptr_t)(human + 0x514), (float *)(uintptr_t)(floatPtr1), (BoneObj *)(uintptr_t)(human + 0x68));
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_110))){(const void *)&(stackUint_110)}), 0, *(float *)(human + 0x78) * *floatPtr1 +
        *(float *)(human + 0x7c) * *(float *)(human + 0x524) +
        *(float *)(human + 0x80) * *(float *)(human + 0x528));
@@ -80,9 +82,9 @@ uint32_t HumanPlayer_Use36Enter(int32_t stateMachine, int32_t human)
                *(float *)(human + 0x94) * byId +
                *(float *)(human + 0x98) * *(float *)(human + 0x528);
   *(float *)(human + 0x528) = stackFloat_108;
-  GenericTBA_GetUsePos(climbObject,&stackDouble_104,stackBytes_28);
+  GenericTBA_GetUsePos((GenericTBA *)(uintptr_t)(climbObject), (Vec3d *)(uintptr_t)(&stackDouble_104), (Matrix *)(uintptr_t)(stackBytes_28));
   stackInt_b8 = human;
-  HumanView_GetEye(&stackDouble_d4,*(uint32_t *)(human + 0x4ec));
+  HumanView_GetEye((double *)(uintptr_t)(&stackDouble_d4), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
   useTime = (long double)stackDouble_104;
   doublePtr11 = &stackDouble_104;
   uintPtr10 = stackBytes_b0;
@@ -126,17 +128,17 @@ uint32_t HumanPlayer_Use36Enter(int32_t stateMachine, int32_t human)
     stackFloat_11c = stackFloat_11c * byId;
     stackFloat_118 = stackFloat_118 * byId;
   }
-  Vec3_ToAngles(&stackFloat_120,stackBytes_b4,&stackFloat_114);
+  Vec3_ToAngles((const float *)(uintptr_t)(&stackFloat_120), (float *)(uintptr_t)(stackBytes_b4), (float *)(uintptr_t)(&stackFloat_114));
   stackFloat_114 = stackFloat_114 + 1.5707964;
-  targetId = PlaceExplosiveTBA_GetTargetId(climbObject);
+  targetId = PlaceExplosiveTBA_GetTargetId((PlaceExplosive *)(uintptr_t)(climbObject));
   if (-1 < targetId) {
-    event8 = PlaceExplosiveTBA_GetTargetId(climbObject);
-    byId = (float)Task_FindById(event8);
+    event8 = PlaceExplosiveTBA_GetTargetId((PlaceExplosive *)(uintptr_t)(climbObject));
+    byId = (float)(uintptr_t)Task_FindById((int)(event8));
     igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_110))){(const void *)&(stackUint_110)}), 0, byId);
     if (byId != 0.0) {
       event8 = EditRigidObj_GetType();
       charValue4 = TaskType_IsA
-                        (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)byId + 0x1c))) & 0xFFFFULL))),event8);
+                        ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)byId + 0x1c))) & 0xFFFFULL)))), (uint16_t)(event8));
       floatValue2 = (float)stackUint_110;
       if (charValue4 != '\0') {
         doublePtr11 = &stackDouble_104;
@@ -146,33 +148,34 @@ uint32_t HumanPlayer_Use36Enter(int32_t stateMachine, int32_t human)
           doublePtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr11 + 4));
           uintPtr10 = uintPtr10 + 1;
         }
-        Matrix_SetEuler((int32_t)(float)stackUint_110 + 0x108,0x3fc90fdb,0,stackFloat_114);
-        Matrix_SetEuler((int32_t)floatValue2 + 0x70,0x3fc90fdb,0,stackFloat_114);
+        Matrix_SetEuler((Matrix *)(uintptr_t)((int32_t)(float)stackUint_110 + 0x108), (float)(0x3fc90fdb), (float)(0), (float)(stackFloat_114));
+        Matrix_SetEuler((Matrix *)(uintptr_t)((int32_t)floatValue2 + 0x70), (float)(0x3fc90fdb), (float)(0), (float)(stackFloat_114));
       }
     }
   }
-  Vec3d_Normalize(&stackDouble_ec);
+  Vec3d_Normalize((Vec3d *)(uintptr_t)(&stackDouble_ec));
   stackDouble_ec = stackDouble_ec * 2048.0;
   stackDouble_e4 = stackDouble_e4 * 2048.0;
   stackDouble_dc = stackDouble_dc * 2048.0;
   stackDouble_104 = stackDouble_104 - stackDouble_ec;
   stackDouble_fc = stackDouble_fc - stackDouble_e4;
   stackDouble_f4 = stackDouble_f4 - stackDouble_dc;
-  Human_SetPosition(human,&stackDouble_104);
-  Human_SnapToGround(human);
-  Human_SetYaw(human,stackFloat_114);
-  HumanPlayer_SetFlagD44(human);
+  Human_SetPosition((Human *)(uintptr_t)(human), (double *)(uintptr_t)(&stackDouble_104));
+  Human_SnapToGround((Human *)(uintptr_t)(human));
+  Human_SetYaw((Human *)(uintptr_t)(human), (float)(stackFloat_114));
+  HumanPlayer_SetFlagD44((HumanPlayer *)(uintptr_t)(human));
   useTime = (long double)GenericTBA_GetUseTime(climbObject);
   *(uint32_t *)(human + 0xd64) = 0;
   stackUint_110 = (int64_t)ROUND(useTime * (long double)30.0);
   *(float *)(human + 0xd60) = (float)stackUint_110;
-  HumanViewCam(human,3);
-  HumanPlayer_SetFlagD68(human);
-  Human_SetExactMotion(human);
-  HumanView_ClearAngles(*(uint32_t *)(human + 0x4ec));
-  HumanView_LockPitch(*(uint32_t *)(human + 0x4ec));
-  Human_FreezeView(human);
+  HumanViewCam((Human *)(uintptr_t)(human), (int)(3));
+  HumanPlayer_SetFlagD68((HumanPlayer *)(uintptr_t)(human));
+  Human_SetExactMotion((Human *)(uintptr_t)(human));
+  HumanView_ClearAngles((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
+  HumanView_LockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
+  Human_FreezeView((Human *)(uintptr_t)(human));
   *(uint32_t *)(human + 0xd70) = 0;
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_Use35Update;
-  return 0;
+  return;
+
 }

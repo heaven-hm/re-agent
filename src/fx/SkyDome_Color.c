@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Color
  * Module    : fx
- * Signature : uint32_t SkyDome_Color(float * vecC0, float * vecC1, float * vecC2, float * vecC3, double unsignedValue, double value)
+ * Signature : uint32_t SkyDome_Color(const float * c0, const float * c1, const float * c2, const float * c3, float u, float v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t SkyDome_Color(float * vecC0, float * vecC1, float * vecC2, float * vecC3, double unsignedValue, double value)
+uint32_t SkyDome_Color(const float * c0, const float * c1, const float * c2, const float * c3, float u, float v)
 {
+  float * vecC0 = (float *)igi_ptr((uintptr_t)(c0));
+  float * vecC1 = (float *)igi_ptr((uintptr_t)(c1));
+  float * vecC2 = (float *)igi_ptr((uintptr_t)(c2));
+  float * vecC3 = (float *)igi_ptr((uintptr_t)(c3));
+  double unsignedValue = (double)(u);
+  double value = (double)(v);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -47,5 +53,6 @@ uint32_t SkyDome_Color(float * vecC0, float * vecC1, float * vecC2, float * vecC
   if (0xfe < (int32_t)localVar_24) {
     localVar_24 = 0xff;
   }
-  return (uintValue4 << 8 | uintValue5) << 8 | localVar_24;
+  return (uint32_t)((uintValue4 << 8 | uintValue5) << 8 | localVar_24);
+
 }

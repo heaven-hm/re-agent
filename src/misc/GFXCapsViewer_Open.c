@@ -3,7 +3,7 @@
  *
  * Name      : GFXCapsViewer_Open
  * Module    : misc
- * Signature : uint32_t GFXCapsViewer_Open(void)
+ * Signature : void GFXCapsViewer_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "misc.h"
 
-uint32_t GFXCapsViewer_Open(void)
+void GFXCapsViewer_Open(void)
 {
   uint32_t debugInfoEvent;
 
   globalData_00ba2028 = TaskType_New(string_GFXCapsViewer_0054ed2c,0x20,0x181,0,0);
   debugInfoEvent = Level_GetDebugInfoEvent(GFXCapsViewer_GetCaps);
   TaskType_SetHandler(globalData_00ba2028,debugInfoEvent);
-  return 0;
+  return;
+
 }

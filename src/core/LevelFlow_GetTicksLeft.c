@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_GetTicksLeft
  * Module    : core
- * Signature : uint32_t LevelFlow_GetTicksLeft(void)
+ * Signature : int LevelFlow_GetTicksLeft(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_GetTicksLeft(void)
+int LevelFlow_GetTicksLeft(void)
 {
   uint32_t uintValue1;
   int32_t localVar_8;
 
   localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(globalData_00bc2360 + 0x74) * -30.0);
   uintValue1 = -localVar_8 - *(int32_t *)(globalData_00bc2360 + 0x68);
-  return uintValue1 & ((int32_t)uintValue1 < 1) - 1;
+  return (int)(uintValue1 & ((int32_t)uintValue1 < 1) - 1);
+
 }

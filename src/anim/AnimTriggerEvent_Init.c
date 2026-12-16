@@ -3,7 +3,7 @@
  *
  * Name      : AnimTriggerEvent_Init
  * Module    : anim
- * Signature : uint32_t AnimTriggerEvent_Init(void)
+ * Signature : void AnimTriggerEvent_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimTriggerEvent_Init(void)
+void AnimTriggerEvent_Init(void)
 {
   globalData_00a5ef88 = TaskEvent_Alloc(0);
   _globalData_00a5ef90 = 0;
-  return 0;
+  return;
+
 }

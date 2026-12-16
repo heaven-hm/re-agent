@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Changed
  * Module    : menu
- * Signature : uint32_t ControlsMenu_Changed(int32_t cameraMode, uint32_t arg)
+ * Signature : void ControlsMenu_Changed(ControlsMenu * cm, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_Changed(int32_t cameraMode, uint32_t arg)
+void ControlsMenu_Changed(ControlsMenu * cm, void * arg2)
 {
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t actionCount;
   uint32_t string;
   int32_t intValue3;
@@ -33,11 +35,11 @@ uint32_t ControlsMenu_Changed(int32_t cameraMode, uint32_t arg)
     font = actionCount;
     do {
       if (ptrVal8[-0x40] != 0) {
-        Text_Free(ptrVal8[-0x40]);
+        Text_Free((Text *)(uintptr_t)(ptrVal8[-0x40]));
         ptrVal8[-0x40] = 0;
       }
       if (*ptrVal8 != 0) {
-        Text_Free(*ptrVal8);
+        Text_Free((Text *)(uintptr_t)(*ptrVal8));
         *ptrVal8 = 0;
       }
       ptrVal8 = ptrVal8 + 1;
@@ -48,17 +50,17 @@ uint32_t ControlsMenu_Changed(int32_t cameraMode, uint32_t arg)
     font = cameraMode;
   }
   else {
-    font = MenuManager_FindFont(*(int32_t *)(cameraMode + 0x44),string_font1_fnt_0053b574);
+    font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*(int32_t *)(cameraMode + 0x44)), (const char *)(uintptr_t)(string_font1_fnt_0053b574));
   }
   if ((font != 0) && (intValue7 = 0, 0 < actionCount)) {
     ptrVal8 = (int32_t *)(cameraMode + 0x154);
     do {
-      Config_GetAction(intValue7,0,&stackUint_4);
-      string = MenuManager_GetString(*(uint32_t *)(cameraMode + 0x44),stackUint_4);
-      intValue3 = Text_New(font,0,0,string);
+      Config_GetAction((int)(intValue7), (int *)(uintptr_t)(0), (const char **)(uintptr_t)(&stackUint_4));
+      string = MenuManager_GetString((MenuManager *)(uintptr_t)(*(uint32_t *)(cameraMode + 0x44)), (const char *)(uintptr_t)(stackUint_4));
+      intValue3 = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(string));
       ptrVal8[-0x40] = intValue3;
       *(uint32_t *)(intValue3 + 0x20) = 0;
-      intValue3 = Text_New(font,0,0,&globalData_00567c74);
+      intValue3 = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(&globalData_00567c74));
       *ptrVal8 = intValue3;
       *(uint32_t *)(intValue3 + 0x20) = 0;
       intValue7 = intValue7 + 1;
@@ -68,5 +70,6 @@ uint32_t ControlsMenu_Changed(int32_t cameraMode, uint32_t arg)
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(cameraMode,arg);
-  return 0;
+  return;
+
 }

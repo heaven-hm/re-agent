@@ -34,10 +34,10 @@ uint32_t GraphStream_AddHandler(uint32_t param1, int32_t param2, int32_t param3)
         ((uint32_t *)igi_ptr((uintptr_t)globalData_00a76d18))[2] = intValue5;
         ptrVal3[3] = param2;
         ptrVal3[4] = param3;
-        List_Remove(ptrVal3);
+        List_Remove((Node *)(uintptr_t)(ptrVal3));
         ptrVal3[1] = 0;
         *ptrVal3 = 0;
-        List_AddTail(&globalData_00a774a0,ptrVal3);
+        List_AddTail((List *)(uintptr_t)(&globalData_00a774a0), (Node *)(uintptr_t)(ptrVal3));
       }
       return 0;
     }
@@ -45,6 +45,6 @@ uint32_t GraphStream_AddHandler(uint32_t param1, int32_t param2, int32_t param3)
     uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
     uintPtr2 = uintPtr1;
   }
-  Warning_Show(string_GraphStream_collision_in_hash_f_0054e3e8,param1);
+  Warning_Show((const char *)(uintptr_t)(string_GraphStream_collision_in_hash_f_0054e3e8), param1);
   return 0;
 }

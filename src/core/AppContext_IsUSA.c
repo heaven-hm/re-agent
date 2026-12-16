@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_IsUSA
  * Module    : core
- * Signature : bool AppContext_IsUSA(void)
+ * Signature : int AppContext_IsUSA(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "core.h"
 
-bool AppContext_IsUSA(void)
+int AppContext_IsUSA(void)
 {
   int32_t intValue1;
 
   intValue1 = Crt_StringCompareInsensitive((char *)&globalData_005c8c20,(char *)&globalPointer_005382c8);
-  return intValue1 == 0;
+  return (int)(intValue1 == 0);
+
 }

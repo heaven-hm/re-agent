@@ -3,7 +3,7 @@
  *
  * Name      : Flow_GetRenders
  * Module    : core
- * Signature : uint32_t Flow_GetRenders(void)
+ * Signature : int Flow_GetRenders(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Flow_GetRenders(void)
+int Flow_GetRenders(void)
 {
-  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x38))));
+  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x38)))));
+
 }

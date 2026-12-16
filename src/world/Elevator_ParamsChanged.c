@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_ParamsChanged
  * Module    : world
- * Signature : uint32_t Elevator_ParamsChanged(int32_t entry, char * arg)
+ * Signature : void Elevator_ParamsChanged(Elevator * e, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Elevator_ParamsChanged(int32_t entry, char * arg)
+void Elevator_ParamsChanged(Elevator * e, char * arg2)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   uint32_t find;
   int32_t intValue3;
@@ -26,8 +28,8 @@ uint32_t Elevator_ParamsChanged(int32_t entry, char * arg)
   uint32_t * uintPtr7;
   long double length;
 
-  find = VirModel_Find(entry + 0x170);
-  RigidDynCubeObj_SetModel(entry,find);
+  find = VirModel_Find((const char *)(uintptr_t)(entry + 0x170));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(entry), (void **)(uintptr_t)(find));
   find = *(uint32_t *)(entry + 0x1a4);
   uintPtr5 = (uint32_t *)(entry + 0x70);
   uintPtr4 = (uint32_t *)(entry + 0x120);
@@ -44,13 +46,13 @@ uint32_t Elevator_ParamsChanged(int32_t entry, char * arg)
   intValue3 = entry + 0x1c4;
   intValue6 = 10;
   do {
-    VarString_Bind(intValue3,entry);
+    VarString_Bind((VarString *)(uintptr_t)(intValue3), (Task *)(uintptr_t)(entry));
     intValue3 = intValue3 + 0x50;
     intValue6 = intValue6 + -1;
   } while (intValue6 != 0);
-  VarString_Bind(entry + 0x534,entry);
-  VarString_Bind(entry + 0x4e4,entry);
-  VarString_Bind(entry + 0x584,entry);
+  VarString_Bind((VarString *)(uintptr_t)(entry + 0x534), (Task *)(uintptr_t)(entry));
+  VarString_Bind((VarString *)(uintptr_t)(entry + 0x4e4), (Task *)(uintptr_t)(entry));
+  VarString_Bind((VarString *)(uintptr_t)(entry + 0x584), (Task *)(uintptr_t)(entry));
   length = (long double)SplineObj_GetLength(*(uint32_t *)(entry + 0x180));
   floatValue1 = (float)length;
   *(uint32_t *)(entry + 0x184) = *(uint32_t *)(entry + 0x188);
@@ -60,7 +62,7 @@ uint32_t Elevator_ParamsChanged(int32_t entry, char * arg)
   if (floatValue1 < *(float *)(entry + 0x188)) {
     *(float *)(entry + 0x184) = floatValue1;
   }
-  Elevator_UpdatePlace(entry);
+  Elevator_UpdatePlace((Elevator *)(uintptr_t)(entry));
   if ((arg != (char *)0x0) && (*arg != '\0')) {
     uintPtr4 = (uint32_t *)(entry + 0x20);
     uintPtr7 = (uint32_t *)(entry + 0x108);
@@ -94,5 +96,6 @@ uint32_t Elevator_ParamsChanged(int32_t entry, char * arg)
   *(uint8_t *)(entry + 0x5d7) = 0;
   *(uint8_t *)(entry + 0x5d8) = 0;
   *(uint8_t *)(entry + 0x640) = 1;
-  return 0;
+  return;
+
 }

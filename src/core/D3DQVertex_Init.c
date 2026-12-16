@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_Init
  * Module    : core
- * Signature : uint32_t D3DQVertex_Init(void)
+ * Signature : void D3DQVertex_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,19 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_Init(void)
+void D3DQVertex_Init(void)
 {
   uint32_t renderMode;
 
-  renderMode = Direct3D_GetRenderMode(globalData_00a84a54,D3DQVertex_Strip);
+  renderMode = Direct3D_GetRenderMode();
   RenderMode_SetMethod(renderMode);
-  renderMode = Direct3D_GetRenderMode(globalData_0054e890,D3DQVertex_DrawStrip);
+  renderMode = Direct3D_GetRenderMode();
   RenderMode_SetMethod(renderMode);
   globalData_00a7da00 = 0xffffffff;
   globalData_00a7da04 = 0;
-  globalData_00a7ced8 = PtrList_Add(globalData_00bcade8,D3DQVertex_SetTextureStates);
-  globalData_00a7d9f8 = PtrList_Add(globalData_00bcad7c,D3DQVertex_SetBlendStates);
-  globalData_00a7d9f4 = PtrList_Add(globalData_00bcadac,D3DQVertex_SetRenderStates);
-  return 0;
+  globalData_00a7ced8 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcade8), (void *)(uintptr_t)(D3DQVertex_SetTextureStates));
+  globalData_00a7d9f8 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcad7c), (void *)(uintptr_t)(D3DQVertex_SetBlendStates));
+  globalData_00a7d9f4 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcadac), (void *)(uintptr_t)(D3DQVertex_SetRenderStates));
+  return;
+
 }
