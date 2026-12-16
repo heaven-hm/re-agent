@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSortedFaceGroup_Spline
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double * param)
+ * Signature : void Direct3DRender_DrawSortedFaceGroup_Spline(SplinePrim * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double * param)
+void Direct3DRender_DrawSortedFaceGroup_Spline(SplinePrim * p)
 {
+  double * param = (double *)igi_ptr((uintptr_t)(p));
   uint32_t * uintPtr1;
   int32_t intValue2;
   int32_t intValue3;
@@ -104,7 +105,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double * param)
     stackDoublePtr_f0 = &stackDouble_a4;
     stackUint_ec = *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(*(int32_t *)((intptr_t)param + 0x1c) + 0xc) + 0xc)) + 0x3c));
     piStack_f4 = (int32_t *)0x49d27b;
-    Fog_SetRange();
+    Fog_SetRange((const Vec3d *)(uintptr_t)((const Vec3d *)0), (float)((float)0));
   }
   else {
     stackDouble_a4 = 6.76869934802508e-322;
@@ -170,7 +171,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double * param)
   stackDoublePtr_f0 = (double *)0x0;
   stackUint_ec = 0;
   piStack_e8 = (int32_t *)globalData_00bcabec;
-  Direct3D_MakeMatrix(&stackUint_c8,afStack_108,&stackFloat_114);
+  Direct3D_MakeMatrix((D3DMATRIX *)(uintptr_t)(&stackUint_c8), (const float *)(uintptr_t)(afStack_108), (const float *)(uintptr_t)(&stackFloat_114));
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x2c))(globalData_005ca114,1,&stackUint_c8);
   intValue3 = Direct3DRender_FillSplineVB(*(uint32_t *)(param + 4),*(uint32_t *)(param + 5));
   if (*(uint16_t *)(intValue2 + 0x10) == 0xffff) {
@@ -180,7 +181,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double * param)
               (globalData_005ca114,*uintPtr1,globalData_00bcad90,(uint32_t)*(uint16_t *)(intValue2 + 0x12) + intValue3,
                *(uint16_t *)(intValue2 + 0x14),intValue2 + 0x1c,*(uint16_t *)(intValue2 + 0xc),0);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,1,4);
-    return 0;
+    return;
   }
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))
             (globalData_005ca114,0,
@@ -189,5 +190,6 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double * param)
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x80))
             (globalData_005ca114,*uintPtr1,globalData_00bcad90,(uint32_t)*(uint16_t *)(intValue2 + 0x12) + intValue3,
              *(uint16_t *)(intValue2 + 0x14),intValue2 + 0x1c,*(uint16_t *)(intValue2 + 0xc),0);
-  return 0;
+  return;
+
 }

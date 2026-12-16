@@ -3,7 +3,7 @@
  *
  * Name      : Keyboard_SetPresent
  * Module    : keyboard
- * Signature : uint32_t Keyboard_SetPresent(void)
+ * Signature : void Keyboard_SetPresent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "keyboard.h"
 
-uint32_t Keyboard_SetPresent(void)
+void Keyboard_SetPresent(void)
 {
   globalData_00c28c61 = 1;
-  return 0;
+  return;
+
 }

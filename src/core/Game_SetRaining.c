@@ -3,7 +3,7 @@
  *
  * Name      : Game_SetRaining
  * Module    : core
- * Signature : uint32_t Game_SetRaining(int32_t weather)
+ * Signature : void Game_SetRaining(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "core.h"
 
-uint32_t Game_SetRaining(int32_t weather)
+void Game_SetRaining(const char * arg1)
 {
+  int32_t weather = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   globalData_0057b1a0 = *((char *)igi_ptr((uintptr_t)((weather + 1))));
   if (globalData_0057b1a0 != '\0') {
     Debug_printf(string_Raining_005397ac);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_Draw
  * Module    : menu
- * Signature : uint32_t MenuFrame_Draw(int32_t modelFile)
+ * Signature : void MenuFrame_Draw(MenuFrame * mf)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuFrame_Draw(int32_t modelFile)
+void MenuFrame_Draw(MenuFrame * mf)
 {
+  int32_t modelFile = (int32_t)igi_guest_addr((const void *)(mf));
   int32_t intValue1;
   uint16_t type;
   int32_t mode;
@@ -34,10 +35,11 @@ uint32_t MenuFrame_Draw(int32_t modelFile)
   type = MenuWindow_GetType();
   drawEvent = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + drawEvent * 0x180])(modelFile);
-  drawEvent = MenuFrame_DrawRow(modelFile,mode,mode2,intValue1,0,1,2,0);
-  intValue6 = MenuFrame_DrawRow(modelFile,mode,mode2 + intValue7,intValue1,6,5,4,1);
+  drawEvent = MenuFrame_DrawRow((MenuFrame *)(uintptr_t)(modelFile), (int)(mode), (int)(mode2), (int)(intValue1), (int)(0), (int)(1), (int)(2), (int)(0));
+  intValue6 = MenuFrame_DrawRow((MenuFrame *)(uintptr_t)(modelFile), (int)(mode), (int)(mode2 + intValue7), (int)(intValue1), (int)(6), (int)(5), (int)(4), (int)(1));
   intValue7 = intValue7 - (intValue6 + drawEvent);
-  MenuFrame_DrawColumn(modelFile,mode,mode2 + drawEvent,intValue7,7,0);
-  MenuFrame_DrawColumn(modelFile,intValue1 + mode,mode2 + drawEvent,intValue7,3,1);
-  return 0;
+  MenuFrame_DrawColumn((MenuFrame *)(uintptr_t)(modelFile), (int)(mode), (int)(mode2 + drawEvent), (int)(intValue7), (int)(7), (int)(0));
+  MenuFrame_DrawColumn((MenuFrame *)(uintptr_t)(modelFile), (int)(intValue1 + mode), (int)(mode2 + drawEvent), (int)(intValue7), (int)(3), (int)(1));
+  return;
+
 }

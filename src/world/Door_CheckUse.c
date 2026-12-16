@@ -3,7 +3,7 @@
  *
  * Name      : Door_CheckUse
  * Module    : world
- * Signature : uint32_t Door_CheckUse(int32_t data, int32_t quat)
+ * Signature : void Door_CheckUse(Door * d, UseQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Door_CheckUse(int32_t data, int32_t quat)
+void Door_CheckUse(Door * d, UseQuery * q)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -29,18 +31,18 @@ uint32_t Door_CheckUse(int32_t data, int32_t quat)
   double stackDouble_10;
   double stackDouble_8;
 
-  locked = Door_IsLocked(data);
+  locked = Door_IsLocked((Door *)(uintptr_t)(data));
   if (locked != '\0') {
-    locked = Door_IsLocked(data);
+    locked = Door_IsLocked((Door *)(uintptr_t)(data));
     if (locked == '\0') {
-      return 0;
+      return;
     }
-    locked = Door_IsPickable(data);
+    locked = Door_IsPickable((Door *)(uintptr_t)(data));
     if (locked == '\0') {
-      return 0;
+      return;
     }
   }
-  Model_GetPoint(&stackDouble_48,data,0);
+  Model_GetPoint((int *)(uintptr_t)(&stackDouble_48), (ModelTask *)(uintptr_t)(data), (int)(0));
   stackDouble_48 = stackDouble_48 + *(double *)(data + 0x20);
   stackDouble_40 = stackDouble_40 + *(double *)(data + 0x28);
   stackDouble_38 = stackDouble_38 + *(double *)(data + 0x30);
@@ -66,5 +68,6 @@ uint32_t Door_CheckUse(int32_t data, int32_t quat)
     stackDouble_38 = stackDouble_8 + stackDouble_38;
     UseQuery_Consider(quat,data,&stackDouble_48);
   }
-  return 0;
+  return;
+
 }

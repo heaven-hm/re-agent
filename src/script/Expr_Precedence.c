@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Precedence
  * Module    : script
- * Signature : uint32_t Expr_Precedence(uint32_t opcode)
+ * Signature : int Expr_Precedence(int op)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,56 @@
  */
 #include "script.h"
 
-uint32_t Expr_Precedence(uint32_t opcode)
+int Expr_Precedence(int op)
 {
+  uint32_t opcode = (uint32_t)(op);
   switch(igi_float_bits(opcode)) {
   case 1065353216u:
   case 1073741824u:
-    return 4;
+    return (int)(4);
   case 1077936128u:
   case 1082130432u:
   case 0xd:
   case 0x14:
-    return 2;
+    return (int)(2);
   case 1084227584u:
   case 1086324736u:
-    return 3;
+    return (int)(3);
   default:
-    Error_Show(string_Script_Internal_Error_Unknown_o_005475f8,opcode);
+    Error_Show((const char *)(uintptr_t)(string_Script_Internal_Error_Unknown_o_005475f8), opcode);
     break;
   case 1090519040u:
-    return 10;
+    return (int)(10);
   case 1091567616u:
-    return 9;
+    return (int)(9);
   case 1092616192u:
-    return 8;
+    return (int)(8);
   case 0xb:
   case 0xc:
-    return 5;
+    return (int)(5);
   case 0xe:
   case 0xf:
-    return 7;
+    return (int)(7);
   case 0x10:
   case 0x11:
   case 0x12:
   case 0x13:
-    return 6;
+    return (int)(6);
   case 0x18:
-    return 0xf;
+    return (int)(0xf);
   case 0x19:
-    return 0xe;
+    return (int)(0xe);
   case 0x1a:
-    return 1;
+    return (int)(1);
   case 0x1b:
-    return 0xc;
+    return (int)(0xc);
   case 0x1c:
-    return 0xb;
+    return (int)(0xb);
   case 0x1d:
-    return 0xd;
+    return (int)(0xd);
   }
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

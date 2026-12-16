@@ -3,7 +3,7 @@
  *
  * Name      : Display_RunCallbacks
  * Module    : display
- * Signature : uint32_t Display_RunCallbacks(uint32_t * list)
+ * Signature : void Display_RunCallbacks(DisplayCallback * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "display.h"
 
-uint32_t Display_RunCallbacks(uint32_t * list)
+void Display_RunCallbacks(DisplayCallback * arg1)
 {
+  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   for (; list != (uint32_t *)0x0; list = (uint32_t *)*list) {
     (*(CodePointer *)list[1])();
   }
-  return 0;
+  return;
+
 }

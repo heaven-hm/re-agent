@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Spawn
  * Module    : ai
- * Signature : uint32_t GuardGenerator_Spawn(int32_t group)
+ * Signature : void GuardGenerator_Spawn(GuardGenerator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,21 @@
  */
 #include "ai.h"
 
-uint32_t GuardGenerator_Spawn(int32_t group)
+void GuardGenerator_Spawn(GuardGenerator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t intValue1;
   uint32_t changedEvent;
 
   intValue1 = group;
   if (*(int32_t *)(group + 0x7c) != 0) {
     Mem_PushMode(1);
-    GuardTemplate_Spawn(*(uint32_t *)(intValue1 + 0x7c),intValue1);
+    GuardTemplate_Spawn((GuardTemplate *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x7c)), (Task *)(uintptr_t)(intValue1));
     group = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(group), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
     changedEvent = Param_GetChangedEvent(&group);
-    Task_BroadcastChildren(intValue1,changedEvent);
+    Task_BroadcastChildren((Task *)(uintptr_t)((Task *)(intValue1)), (uint8_t)((uint8_t)(changedEvent)), (void *)(uintptr_t)((void *)0));
     Mem_PopMode();
   }
-  return 0;
+  return;
+
 }

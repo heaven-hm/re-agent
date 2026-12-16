@@ -52,14 +52,14 @@ int32_t Missile_New(uint32_t parent, int32_t owner, int32_t target, double * pos
     uintPtr11 = uintPtr11 + 1;
     uintPtr13 = uintPtr13 + 1;
   }
-  find = VirModel_Find(model);
+  find = VirModel_Find((const char *)(uintptr_t)(model));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,model);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), model);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_SetModel(intValue7,find);
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(intValue7), (void **)(uintptr_t)(find));
   if (*(float *)(intValue7 + 0x9c) <= *(float *)(intValue7 + 0xa0)) {
     floatValue2 = *(float *)(intValue7 + 0xa0);
   }
@@ -80,10 +80,10 @@ int32_t Missile_New(uint32_t parent, int32_t owner, int32_t target, double * pos
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(intValue7 + 0x6c));
   type = Game_GetWorld(intValue7,position,(float)(radius * (long double)floatValue2));
   DynCube_Move(type);
-  find = PhysicsObjType_Find(model);
-  PhysicsObj_SetPhysType(intValue7,find);
+  find = PhysicsObjType_Find((const char *)(uintptr_t)(model));
+  PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(intValue7), (PhysType *)(uintptr_t)(find));
   *(uint32_t *)(intValue7 + 0x864) = *(uint32_t *)(*(int32_t *)(find + 0x2d4) + 0x120);
-  Missile_CopyParts(intValue7);
+  Missile_CopyParts((Missile *)(uintptr_t)(intValue7));
   uintValue9 = 0xffffffff;
   do {
     charPtr12 = model;
@@ -108,19 +108,19 @@ int32_t Missile_New(uint32_t parent, int32_t owner, int32_t target, double * pos
   }
   *(uint32_t *)(intValue7 + 0x730) = 0x3f800000;
   *(uint32_t *)(intValue7 + 0x720) = 0x3f800000;
-  Vehicle_DeleteParts(intValue7);
-  Vehicle_NewParts(intValue7);
-  Missile_InitSmoke(intValue7);
-  Missile_StartSound(intValue7);
+  Vehicle_DeleteParts((Vehicle *)(uintptr_t)(intValue7));
+  Vehicle_NewParts((Vehicle *)(uintptr_t)(intValue7));
+  Missile_InitSmoke((Missile *)(uintptr_t)(intValue7));
+  Missile_StartSound((Missile *)(uintptr_t)(intValue7));
   find = *(int32_t *)(*(int32_t *)(intValue7 + 0x1b4) + 0x2d4);
   *(uint32_t *)(intValue7 + 0x858) = 0;
   if (owner != 0) {
-    type = TaskRef_Add(owner);
+    type = TaskRef_Add((Task *)(uintptr_t)(owner));
     *(uint32_t *)(intValue7 + 0x858) = type;
   }
   *(uint32_t *)(intValue7 + 0x85c) = 0;
   if (target != 0) {
-    type = TaskRef_Add(target);
+    type = TaskRef_Add((Task *)(uintptr_t)(target));
     *(uint32_t *)(intValue7 + 0x85c) = type;
   }
   find = *(int32_t *)(find + 0x11c);
@@ -158,7 +158,7 @@ int32_t Missile_New(uint32_t parent, int32_t owner, int32_t target, double * pos
     }
   }
   else {
-    type = TaskRef_Add(follow);
+    type = TaskRef_Add((Task *)(uintptr_t)(follow));
     *(uint32_t *)(intValue7 + 0x860) = type;
   }
   floatValue2 = (float)matrix[4];
@@ -166,7 +166,7 @@ int32_t Missile_New(uint32_t parent, int32_t owner, int32_t target, double * pos
   *(float *)(intValue7 + 0x108) = (float)matrix[1] * speed * 136.53334;
   *(float *)(intValue7 + 0x10c) = floatValue2 * speed * 136.53334;
   *(float *)(intValue7 + 0x110) = floatValue3 * speed * 136.53334;
-  Body_Update(intValue7 + 0xf0);
+  Body_Update((Body *)(uintptr_t)(intValue7 + 0xf0));
   *(uint32_t *)(intValue7 + 0x894) = weapon;
   return intValue7;
 }

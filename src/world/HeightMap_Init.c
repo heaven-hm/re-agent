@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Init
  * Module    : world
- * Signature : uint32_t HeightMap_Init(void)
+ * Signature : void HeightMap_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t HeightMap_Init(void)
+void HeightMap_Init(void)
 {
   uint16_t extraOutVar;
   uint32_t tableEvent;
@@ -49,8 +49,8 @@ uint32_t HeightMap_Init(void)
   uint8_t localVar_10 [4];
   uint8_t localVar_c [12];
 
-  Random_Init(&globalData_00a7b138);
-  Random_Seed(&globalData_00a7b138,0x19111911);
+  Random_Init((Random *)(uintptr_t)(&globalData_00a7b138));
+  Random_Seed((Random *)(uintptr_t)(&globalData_00a7b138), (unsigned int)(0x19111911));
   tableEvent = TaskType_New(string_HeightMap_0054e7e0,0x100,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0);
   globalData_00a7b248 = (uint16_t)tableEvent;
   TaskType_SetHandler(tableEvent,0,HeightMap_Create);
@@ -74,7 +74,7 @@ uint32_t HeightMap_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_00a7b248) & 0xFFFFULL))),8,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar13) << 16) | ((uint64_t)(globalData_00a7b248) & 0xFFFFULL))),4,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a7b248) & 0xFFFFULL))),5,0);
-  globalData_00a7b244 = ParamTable_New(0xe);
+  globalData_00a7b244 = ParamTable_New((int)(0xe));
   tableEvent = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a7b244,localVar_100,localVar_90,tableEvent);
   tableEvent = Param_Int32(7,0);
@@ -104,5 +104,6 @@ uint32_t HeightMap_Init(void)
   tableEvent = Param_Bool8(6,0);
   ParamTable_Add(globalData_00a7b244,localVar_100,localVar_1e,tableEvent);
   globalData_00b97df4 = 0;
-  return 0;
+  return;
+
 }

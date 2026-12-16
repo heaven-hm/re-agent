@@ -47,7 +47,7 @@ int32_t BoneMesh_Skin(int32_t param1, int32_t param2)
   entryOffset = param1;
   intValue17 = *(int32_t *)(param1 + 0x10);
   if (4000 < intValue17) {
-    Error_Show(string_Bone_model_too_large_Model_s_h_00543d04,param2 + 0x14,intValue17);
+    Error_Show((const char *)(uintptr_t)(string_Bone_model_too_large_Model_s_h_00543d04), param2 + 0x14, intValue17);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );

@@ -3,7 +3,7 @@
  *
  * Name      : MipMapControl_ParamsChanged
  * Module    : misc
- * Signature : uint32_t MipMapControl_ParamsChanged(int32_t matrix)
+ * Signature : void MipMapControl_ParamsChanged(MipMapControl * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t MipMapControl_ParamsChanged(int32_t matrix)
+void MipMapControl_ParamsChanged(MipMapControl * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   int32_t renderMode;
   int32_t current;
   uint32_t errorString;
@@ -36,11 +37,12 @@ uint32_t MipMapControl_ParamsChanged(int32_t matrix)
     if (renderMode != 0) {
       Game_DataSymbolLoad(&stackUint_410,string_Couldn_t_set_texturestagestate_0054ef38);
       errorString = DDraw_GetErrorString(renderMode);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUint_410,errorString);
+      Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackUint_410, errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
   }
-  return 0;
+  return;
+
 }

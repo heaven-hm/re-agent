@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_ParamsChanged
  * Module    : flatwater
- * Signature : uint32_t FlatWater_ParamsChanged(int32_t weight)
+ * Signature : void FlatWater_ParamsChanged(FlatWater * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "flatwater.h"
 
-uint32_t FlatWater_ParamsChanged(int32_t weight)
+void FlatWater_ParamsChanged(FlatWater * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   uint32_t uintValue1;
   float floatValue2;
   int32_t child;
@@ -28,14 +29,14 @@ uint32_t FlatWater_ParamsChanged(int32_t weight)
   _globalData_00ba2008 = 0.0;
   _globalData_00ba200c = 0.0;
   _globalData_00ba2010 = 0.0;
-  child = Task_FindChild(weight,globalData_00ba2018);
+  child = Task_FindChild((Task *)(uintptr_t)(weight), (uint16_t)(globalData_00ba2018));
   if (child != 0) {
     do {
       _globalData_00ba2008 = _globalData_00ba2008 + *(float *)(child + 0x260);
       intValue4 = intValue4 + 1;
       _globalData_00ba200c = _globalData_00ba200c + *(float *)(child + 0x264);
       _globalData_00ba2010 = _globalData_00ba2010 + *(float *)(child + 0x268);
-      child = Task_FindNext(child,globalData_00ba2018);
+      child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(globalData_00ba2018));
     } while (child != 0);
     if (0 < intValue4) {
       floatValue2 = 1.0 / (float)intValue4;
@@ -70,12 +71,13 @@ uint32_t FlatWater_ParamsChanged(int32_t weight)
   *(uint32_t *)(weight + 0x84) = uintValue1;
   if (*(float *)(weight + 0x88) < 0.0) {
     *(uint32_t *)(weight + 0x88) = 0;
-    return 0;
+    return;
   }
   if (1.0 < *(float *)(weight + 0x88)) {
     *(uint32_t *)(weight + 0x88) = 0x3f800000;
-    return 0;
+    return;
   }
   *(uint32_t *)(weight + 0x88) = *(uint32_t *)(weight + 0x88);
-  return 0;
+  return;
+
 }

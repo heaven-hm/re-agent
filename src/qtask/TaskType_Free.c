@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_Free
  * Module    : qtask
- * Signature : uint32_t TaskType_Free(uint32_t type)
+ * Signature : void TaskType_Free(uint16_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_Free(uint32_t type)
+void TaskType_Free(uint16_t arg1)
 {
+  uint32_t type = (uint32_t)(arg1);
   int32_t entryOffset;
 
   entryOffset = (type & 0xffff) * 0x30;
   if ((&globalData_00af5f04)[entryOffset] != '\0') {
-    Pool_Free(&globalData_00af5eec + entryOffset);
+    Pool_Free((Pool *)(uintptr_t)(&globalData_00af5eec + entryOffset));
   }
   (&globalData_00af5f05)[entryOffset] = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Control
  * Module    : vehicle
- * Signature : uint32_t Heli_Control(double handle, int32_t * arg)
+ * Signature : void Heli_Control(Heli * h, ControlArg * arg2)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_Control(double handle, int32_t * arg)
+void Heli_Control(Heli * h, ControlArg * arg2)
 {
+  double handle = (double)igi_guest_addr((const void *)(h));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   float * floatPtr1;
   float floatValue2;
   int32_t * ptrVal3;
@@ -71,8 +73,8 @@ uint32_t Heli_Control(double handle, int32_t * arg)
       floatPtr7 = floatPtr7 + 1;
       floatPtr9 = floatPtr9 + 1;
     }
-    PhysicsObj_SetPhysType(handle,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x1b4)));
-    Vehicle_ResetControls(handle);
+    PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(handle), (PhysType *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x1b4))));
+    Vehicle_ResetControls((Vehicle *)(uintptr_t)(handle));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x720)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x740));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x730)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x740));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x724)) = 0;
@@ -81,8 +83,8 @@ uint32_t Heli_Control(double handle, int32_t * arg)
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x734)) = 0;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x738)) = 0;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0x73c)) = 0;
-    Vehicle_DeleteParts(handle);
-    Vehicle_NewParts(handle);
+    Vehicle_DeleteParts((Vehicle *)(uintptr_t)(handle));
+    Vehicle_NewParts((Vehicle *)(uintptr_t)(handle));
     stackFloat_c = *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x180)) * *floatPtr1 +
                *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x74)) * *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x184)) +
                *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x78)) * *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x188));
@@ -95,7 +97,7 @@ uint32_t Heli_Control(double handle, int32_t * arg)
     *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x108)) = stackFloat_c;
     *(float **)(uintptr_t)(int64_t)(((int32_t)handle + 0x10c)) = stackFloatPtr_8;
     *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x110)) = stackFloat_4;
-    Body_Update((int32_t)handle + 0xf0);
+    Body_Update((Body *)(uintptr_t)((int32_t)handle + 0xf0));
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0xe8)) != 0) {
       stackFloat_c = (float)((int32_t)handle + 0x20);
       stackFloat_4 = handle;
@@ -125,8 +127,9 @@ uint32_t Heli_Control(double handle, int32_t * arg)
     }
   }
   if (0 < *arg) {
-    Vehicle_RunParts(handle);
-    Heli_Move(handle);
+    Vehicle_RunParts((Vehicle *)(uintptr_t)(handle));
+    Heli_Move((Heli *)(uintptr_t)(handle));
   }
-  return 0;
+  return;
+
 }

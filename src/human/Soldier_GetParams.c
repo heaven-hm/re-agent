@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_GetParams
  * Module    : human
- * Signature : uint32_t Soldier_GetParams(uint32_t human, uint32_t * out)
+ * Signature : void Soldier_GetParams(Human * h, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint32_t Soldier_GetParams(uint32_t human, uint32_t * out)
+void Soldier_GetParams(Human * h, void ** arg2)
 {
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_005bdab4;
-  return 0;
+  return;
+
 }

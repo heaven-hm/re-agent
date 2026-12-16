@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Get
  * Module    : menu
- * Signature : uint32_t StatusScreen_Get(void)
+ * Signature : StatusScreen * StatusScreen_Get(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t StatusScreen_Get(void)
+StatusScreen * StatusScreen_Get(void)
 {
-  return globalData_005c8a48;
+  return (StatusScreen *)igi_guest_ptr((uint32_t)(globalData_005c8a48));
+
 }

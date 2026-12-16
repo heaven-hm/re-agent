@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Delete
  * Module    : weapon
- * Signature : uint32_t GunShot_Delete(int32_t text)
+ * Signature : void GunShot_Delete(GunShot * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,21 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_Delete(int32_t text)
+void GunShot_Delete(GunShot * s)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint32_t world;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x6c)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((text + 0x6c)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((text + 0x6c))))));
     *((uint32_t *)igi_ptr((uintptr_t)((text + 0x6c)))) = 0;
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x70)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((text + 0x70)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((text + 0x70))))));
     *((uint32_t *)igi_ptr((uintptr_t)((text + 0x70)))) = 0;
   }
   world = Game_GetWorld(text,0);
-  DynCube_ListRemove(world);
-  return 0;
+  DynCube_ListRemove((Terrain *)(uintptr_t)((Terrain *)(world)), (DynCubeObj *)(uintptr_t)((DynCubeObj *)0), (int)((int)0));
+  return;
+
 }

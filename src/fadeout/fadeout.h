@@ -13,13 +13,12 @@
 extern "C" {
 #endif
 
-uint32_t FadeOut_Draw();
-uint32_t FadeOut_FreeScene();
-uint32_t FadeOut_Init();
-uint32_t FadeOut_InitTask();
-uint32_t FadeOut_SetRect();
-uint32_t FadeOut_Shutdown();
-
+void FadeOut_Draw(FadeOut * f, int r, int g, int b, int arg5);
+void FadeOut_FreeScene(FadeOut * f);
+void FadeOut_Init(void);
+void FadeOut_InitTask(FadeOut * f);
+void FadeOut_SetRect(FadeOut * f);
+void FadeOut_Shutdown(void);
 #ifdef __cplusplus
 }
 #endif

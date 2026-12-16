@@ -36,9 +36,9 @@ uint32_t AIFunction_GetGunnerStatus(int32_t * param1)
     }
     return 0;
   }
-  byId = Task_FindById(*(int32_t *)(globalData_005bda58 + 0x3ac8));
+  byId = Task_FindById((int)(*(int32_t *)(globalData_005bda58 + 0x3ac8)));
   if (byId == 0) {
-    Warning_Show(string_StationaryGun_ID_d_not_defined_0053da20,*(uint32_t *)(globalData_005bda58 + 0x3ac8))
+    Warning_Show((const char *)(uintptr_t)(string_StationaryGun_ID_d_not_defined_0053da20), *(uint32_t *)(globalData_005bda58 + 0x3ac8))
     ;
     aiStack_18[0] = byId;
     stackDouble_10 = 0.0;
@@ -51,9 +51,9 @@ uint32_t AIFunction_GetGunnerStatus(int32_t * param1)
     }
     return 0;
   }
-  used = StationaryGun_IsUsed(byId);
+  used = StationaryGun_IsUsed((StatGun *)(uintptr_t)(byId));
   aiStack_18[0] = (int32_t)used;
-  used = StationaryGun_IsUsed(byId);
+  used = StationaryGun_IsUsed((StatGun *)(uintptr_t)(byId));
   stackDouble_10 = (double)(int32_t)used;
   stackUintPtr_8 = &globalData_00567c74;
   ptrVal3 = aiStack_18;

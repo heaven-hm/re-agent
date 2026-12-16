@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ParamsChanged
  * Module    : vehicle
- * Signature : uint32_t Missile_ParamsChanged(int32_t matrix)
+ * Signature : void Missile_ParamsChanged(Missile * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_ParamsChanged(int32_t matrix)
+void Missile_ParamsChanged(Missile * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   char * charPtr1;
   float floatValue2;
   char charValue3;
@@ -42,8 +43,8 @@ uint32_t Missile_ParamsChanged(int32_t matrix)
     uintPtr9 = uintPtr9 + 1;
     uintPtr12 = uintPtr12 + 1;
   }
-  find2 = VirModel_Find(charPtr1);
-  Vehicle_DeleteParts(matrix);
+  find2 = VirModel_Find((const char *)(uintptr_t)(charPtr1));
+  Vehicle_DeleteParts((Vehicle *)(uintptr_t)(matrix));
   if (find2 == 0) {
     if ((*charPtr1 != '\0') && (*(char *)(matrix + 0x155) != '*')) {
       Game_DataSymbolLoad(stackBytes_80,string_Model_s_not_available_0053bcac,charPtr1);
@@ -74,9 +75,9 @@ uint32_t Missile_ParamsChanged(int32_t matrix)
     }
   }
   else {
-    RigidDynCubeObj_SetModel(matrix,find2);
-    find = PhysicsObjType_Find(charPtr1);
-    PhysicsObj_SetPhysType(matrix,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(matrix), (void **)(uintptr_t)(find2));
+    find = PhysicsObjType_Find((const char *)(uintptr_t)(charPtr1));
+    PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(matrix), (PhysType *)(uintptr_t)(find));
   }
   *(uint32_t *)(matrix + 0x730) = *(uint32_t *)(matrix + 0x740);
   *(uint32_t *)(matrix + 0x720) = *(uint32_t *)(matrix + 0x740);
@@ -100,7 +101,7 @@ uint32_t Missile_ParamsChanged(int32_t matrix)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(matrix + 0x6c));
   find = Game_GetWorld(matrix,matrix + 0x168,(float)(radius * (long double)floatValue2));
   DynCube_Move(find);
-  Vehicle_NewParts(matrix);
+  Vehicle_NewParts((Vehicle *)(uintptr_t)(matrix));
   uintPtr11 = *(uint32_t **)(*(int32_t *)(matrix + 0xe8) + 8);
   if ((*uintPtr11 != 0) && (uintPtr11 != (uint32_t *)0x0)) {
     do {
@@ -122,5 +123,6 @@ uint32_t Missile_ParamsChanged(int32_t matrix)
       uintPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr11 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

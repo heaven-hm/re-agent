@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Build
  * Module    : anim
- * Signature : uint32_t BoneObj_Build(uint32_t parent, int32_t index)
+ * Signature : void BoneObj_Build(Bone * arg1, int arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_Build(uint32_t parent, int32_t index)
+void BoneObj_Build(Bone * arg1, int arg2)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t index = (int32_t)(arg2);
   float floatValue1;
   int32_t * ptrVal2;
   float * floatPtr3;
@@ -32,7 +34,7 @@ uint32_t BoneObj_Build(uint32_t parent, int32_t index)
     do {
       if (*(int32_t *)(ptrVal2[1] + intValue5 * 4) == index) {
         ptrVal2 = (int32_t *)(intValue4 + globalData_00a5467c);
-        Bone_Init(ptrVal2,parent);
+        Bone_Init((Bone *)(uintptr_t)(ptrVal2), (Bone *)(uintptr_t)(parent));
         *ptrVal2 = intValue5;
         floatPtr3 = (float *)(((uint32_t *)igi_ptr((uintptr_t)globalData_00a54638))[2] + localVar_4);
         ptrVal2[2] = (int32_t)*floatPtr3;
@@ -49,5 +51,6 @@ uint32_t BoneObj_Build(uint32_t parent, int32_t index)
       localVar_4 = localVar_4 + 0xc;
     } while (intValue5 < *ptrVal2);
   }
-  return 0;
+  return;
+
 }

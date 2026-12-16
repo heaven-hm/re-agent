@@ -3,7 +3,7 @@
  *
  * Name      : AIView_Contains
  * Module    : ai
- * Signature : uint32_t AIView_Contains(double * vector, double * param)
+ * Signature : char AIView_Contains(DetectView * v, Vec3d * p)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIView_Contains(double * vector, double * param)
+char AIView_Contains(DetectView * v, Vec3d * p)
 {
+  double * vector = (double *)igi_ptr((uintptr_t)(v));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
   float floatValue1;
   double doubleValue2;
   double doubleValue3;
@@ -63,7 +65,7 @@ uint32_t AIView_Contains(double * vector, double * param)
     doublePtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr11 + 4));
   }
   stackUint_58 = 0x4899f2;
-  floatValue13 = (long double)Vec3d_Length();
+  floatValue13 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)((const Vec3d *)0));
   doubleValue2 = (double)floatValue13;
   doublePtr10 = &localVar_38;
   uintPtr12 = stackBytes_68;
@@ -139,7 +141,7 @@ uint32_t AIView_Contains(double * vector, double * param)
                              (uint16_t)(igi_nan_cmp(floatValue13) || igi_nan_cmp(floatValue4)) << 10 |
                              (uint16_t)(floatValue13 == floatValue4) << 0xe) & 0xFFFFULL)));
       if (floatValue13 < floatValue4 != 0) {
-        return ((uint32_t)(((uint64_t)((int3)((uint32_t)uintValue6 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+        return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)uintValue6 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
       }
     }
   }
@@ -159,10 +161,11 @@ uint32_t AIView_Contains(double * vector, double * param)
                                (uint16_t)(igi_nan_cmp(floatValue13) || igi_nan_cmp(floatValue4)) << 10 |
                                (uint16_t)(floatValue13 == floatValue4) << 0xe) & 0xFFFFULL)));
         if (floatValue13 < floatValue4) {
-          return ((uint32_t)(((uint64_t)((int3)(uintValue7 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+          return (char)(((uint32_t)(((uint64_t)((int3)(uintValue7 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
         }
       }
     }
   }
-  return uintValue7 & 0xffffff00;
+  return (char)(uintValue7 & 0xffffff00);
+
 }

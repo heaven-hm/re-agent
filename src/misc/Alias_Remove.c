@@ -3,7 +3,7 @@
  *
  * Name      : Alias_Remove
  * Module    : misc
- * Signature : uint32_t Alias_Remove(uint8_t * name)
+ * Signature : void Alias_Remove(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t Alias_Remove(uint8_t * name)
+void Alias_Remove(const char * arg1)
 {
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg1));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   int32_t intValue3;
@@ -50,13 +51,14 @@ label_004b13e1:
 label_004b13e6:
       if (intValue3 == 0) {
         (&globalData_009423c0)[intValue4 * 0x25] = 0;
-        return 0;
+        return;
       }
     }
     bytePtr6 = bytePtr6 + 0x94;
     intValue4 = intValue4 + 1;
     if (0x9435af < (int32_t)bytePtr6) {
-      return 0;
+      return;
     }
   } while( true );
+
 }

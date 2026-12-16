@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Open
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Open(void)
+ * Signature : void MoveRigidObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Open(void)
+void MoveRigidObj_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -49,7 +49,7 @@ uint32_t MoveRigidObj_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a837cc) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(MoveRigidObj_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a837cc) & 0xFFFFULL))),type);
-  globalData_00a837d0 = ParamTable_New(0x14);
+  globalData_00a837d0 = ParamTable_New((int)(0x14));
   intValue5 = 0;
   uintPtr2 = localVar_b0;
   uintPtr3 = localVar_118;
@@ -80,6 +80,7 @@ uint32_t MoveRigidObj_Open(void)
   ParamTable_Add(globalData_00a837d0,localVar_208,localVar_68,type);
   type = Param_Bool8(3,0);
   ParamTable_Add(globalData_00a837d0,localVar_208,localVar_58,type);
-  Script_RegisterConstant(string_TASKTYPE_MOVERIGIDOBJ_0054ef9c,_globalData_00a837cc & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_MOVERIGIDOBJ_0054ef9c), (int)(_globalData_00a837cc & 0xffff));
+  return;
+
 }

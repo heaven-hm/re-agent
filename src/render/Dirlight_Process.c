@@ -24,7 +24,7 @@ uint32_t Dirlight_Process(int32_t param1)
   *(uint32_t *)(param1 + 0x5c) = 0xff7fffff;
   *(uint32_t *)(param1 + 0x54) = 0x7f7fffff;
   *(uint32_t *)(param1 + 0x58) = 0xff7fffff;
-  child = Task_FindChild(param1,((uint32_t)(((uint64_t)(0xff7f) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))));
+  child = Task_FindChild((Task *)(uintptr_t)(param1), (uint16_t)(((uint32_t)(((uint64_t)(0xff7f) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL)))));
   while (uintValue2 = (uint32_t)((uint64_t)child >> 0x20), intValue1 = (int32_t)child, intValue1 != 0) {
     if (*(float *)(param1 + 0x58) < *(float *)(intValue1 + 0x50)) {
       uintValue2 = *(uint32_t *)(intValue1 + 0x50);
@@ -33,8 +33,8 @@ uint32_t Dirlight_Process(int32_t param1)
     if (*(float *)(intValue1 + 0x50) < *(float *)(param1 + 0x54)) {
       *(uint32_t *)(param1 + 0x54) = *(uint32_t *)(intValue1 + 0x50);
     }
-    child = Task_FindNext(intValue1,((uint32_t)(((uint64_t)((int16_t)((uint32_t)uintValue2 >> 0x10)) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))));
+    child = Task_FindNext((Task *)(uintptr_t)(intValue1), (uint16_t)(((uint32_t)(((uint64_t)((int16_t)((uint32_t)uintValue2 >> 0x10)) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL)))));
   }
-  Dirlight_SetTime(0);
+  Dirlight_SetTime((float)(0));
   return 0;
 }

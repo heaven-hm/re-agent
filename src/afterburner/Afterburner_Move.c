@@ -3,7 +3,7 @@
  *
  * Name      : Afterburner_Move
  * Module    : afterburner
- * Signature : uint32_t Afterburner_Move(int32_t object, uint32_t * valueA)
+ * Signature : void Afterburner_Move(Part * o, PartMoveArg * a)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "afterburner.h"
 
-uint32_t Afterburner_Move(int32_t object, uint32_t * valueA)
+void Afterburner_Move(Part * o, PartMoveArg * a)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   double * doublePtr2;
   float floatValue3;
@@ -87,8 +89,8 @@ uint32_t Afterburner_Move(int32_t object, uint32_t * valueA)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
   world = Game_GetWorld(object,&stackDouble_18,(float)(radius * (long double)stackFloat_6c));
   DynCube_Move(world);
-  radius = (long double)Random_Float(&globalData_0057bd00);
-  Matrix_SetRotY(afStack_68,(float)radius);
+  radius = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bd00));
+  Matrix_SetRotY((Matrix *)(uintptr_t)(afStack_68), (float)((float)radius));
   afStack_94[0] =
        afStack_68[3] * *(float *)(object + 0x10c) +
        afStack_68[0] * *(float *)(object + 0x108) + stackFloat_50 * *(float *)(object + 0x110);
@@ -137,5 +139,6 @@ uint32_t Afterburner_Move(int32_t object, uint32_t * valueA)
     floatPtr9 = floatPtr9 + 1;
     floatPtr8 = floatPtr8 + 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Quat_SetEuler
  * Module    : misc
- * Signature : uint32_t Quat_SetEuler(float * quat, double axisX, double axisY, double axisZ)
+ * Signature : void Quat_SetEuler(Quat * q, float ax, float ay, float az)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "misc.h"
 
-uint32_t Quat_SetEuler(float * quat, double axisX, double axisY, double axisZ)
+void Quat_SetEuler(Quat * q, float ax, float ay, float az)
 {
+  float * quat = (float *)igi_ptr((uintptr_t)(q));
+  double axisX = (double)(ax);
+  double axisY = (double)(ay);
+  double axisZ = (double)(az);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -43,5 +47,6 @@ uint32_t Quat_SetEuler(float * quat, double axisX, double axisY, double axisZ)
   quat[1] = floatValue3 * floatValue1 + floatValue4 * floatValue2;
   quat[2] = (float)(floatValue8 * floatValue6 * (long double)floatValue1 - floatValue5 * (long double)floatValue2);
   quat[3] = (float)(floatValue5 * (long double)floatValue1 + floatValue8 * floatValue6 * (long double)floatValue2);
-  return 0;
+  return;
+
 }

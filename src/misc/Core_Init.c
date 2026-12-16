@@ -3,7 +3,7 @@
  *
  * Name      : Core_Init
  * Module    : misc
- * Signature : uint32_t Core_Init(void)
+ * Signature : void Core_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t Core_Init(void)
+void Core_Init(void)
 {
   Debug_Log();
   App_ResetErrorHandlers();
-  Error_SetUnusedFlag(1);
+  Error_SetUnusedFlag((int)(1));
   AppContext_Open();
   Debug_Log();
   Math_InitTables();
@@ -42,5 +42,6 @@ uint32_t Core_Init(void)
   Debug_Log();
   SortRender_Init();
   Display_CheckCapabilities();
-  return 0;
+  return;
+
 }

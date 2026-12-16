@@ -3,7 +3,7 @@
  *
  * Name      : Script_GetArgReal
  * Module    : script
- * Signature : uint32_t Script_GetArgReal(int32_t args, int32_t index)
+ * Signature : long double Script_GetArgReal(ScriptArgs * arg1, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "script.h"
 
-uint32_t Script_GetArgReal(int32_t args, int32_t index)
+long double Script_GetArgReal(ScriptArgs * arg1, int i)
 {
+  int32_t args = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t index = (int32_t)(i);
   if (*((int32_t *)igi_ptr((uintptr_t)((args + 4)))) == 0) {
-    Expr_EvalReal(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4)))));
-    return 0;
+    Expr_EvalReal((Expr *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4))))));
+    return (long double)(0);
   }
   Qvm_GetRealArg(args,index);
-  return 0;
+  return (long double)(0);
+
 }

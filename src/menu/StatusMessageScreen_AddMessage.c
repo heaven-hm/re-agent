@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_AddMessage
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_AddMessage(uint32_t * text, int32_t matrix)
+ * Signature : void StatusMessageScreen_AddMessage(StatusMessageScreen * s, StatusMessage * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_AddMessage(uint32_t * text, int32_t matrix)
+void StatusMessageScreen_AddMessage(StatusMessageScreen * s, StatusMessage * m)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   char charValue1;
   uint8_t byteValue2;
   int32_t intValue3;
@@ -51,7 +53,7 @@ uint32_t StatusMessageScreen_AddMessage(uint32_t * text, int32_t matrix)
   if (intValue15 != 0x18) {
     entryOffset = intValue15 * 0x102c;
     *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x40 + entryOffset)) = 1;
-    font = TaskRef_Add(matrix);
+    font = TaskRef_Add((Task *)(uintptr_t)(matrix));
     *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x20 + entryOffset)) = font;
     *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x24 + entryOffset)) = 0;
     *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x28 + entryOffset)) = 0;
@@ -91,11 +93,11 @@ label_00486713:
       } while (intValue12 < 4);
     }
     Mem_PushMode(1);
-    font = StatusMessageScreen_GetFont(intValue3,intValue15);
+    font = StatusMessageScreen_GetFont((StatusMessageScreen *)(uintptr_t)(intValue3), (int)(intValue15));
     uintPtr17 = (uint32_t *)(intValue3 + 0x30 + entryOffset);
     text = (uint32_t *)0x3;
     do {
-      uintValue7 = Text_New(font,0,0,&globalData_00567c74);
+      uintValue7 = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(&globalData_00567c74));
       *uintPtr17 = uintValue7;
       uintPtr17 = uintPtr17 + 1;
       text = (uint32_t *)((int32_t)text + -1);
@@ -141,7 +143,7 @@ label_00486713:
         charPtr18 = charPtr18 + 1;
       }
       if (*(char *)(matrix + 0x1c6) == '\0') {
-        ComputerLog_Add(charPtr8);
+        ComputerLog_Add((const char *)(uintptr_t)(charPtr8));
       }
     }
     else {
@@ -157,9 +159,10 @@ label_00486713:
         charPtr4 = charPtr4 + 1;
       } while (charValue1 != '\0');
       *(uint32_t *)(intValue3 + 0x2c + entryOffset) = ~uintValue10 + entryOffset + 0x4b + intValue3;
-      return 0;
+      return;
     }
     *(int32_t *)(intValue3 + 0x2c + entryOffset) = intValue3 + 0x4c + entryOffset;
   }
-  return 0;
+  return;
+
 }

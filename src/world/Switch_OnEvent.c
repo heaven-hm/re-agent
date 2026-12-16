@@ -26,7 +26,7 @@ uint32_t Switch_OnEvent(int32_t param1, int32_t param2)
   double stackDouble_8;
 
   if (*(char *)(param1 + 0x1c2) == '\0') {
-    Model_GetPoint(&stackDouble_30,param1,0);
+    Model_GetPoint((int *)(uintptr_t)(&stackDouble_30), (ModelTask *)(uintptr_t)(param1), (int)(0));
     stackDouble_30 = stackDouble_30 + *(double *)(param1 + 0x20);
     stackDouble_28 = stackDouble_28 + *(double *)(param1 + 0x28);
     stackDouble_20 = stackDouble_20 + *(double *)(param1 + 0x30);

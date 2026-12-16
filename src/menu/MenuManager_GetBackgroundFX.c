@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_GetBackgroundFX
  * Module    : menu
- * Signature : uint32_t MenuManager_GetBackgroundFX(int32_t minimap)
+ * Signature : Task * MenuManager_GetBackgroundFX(MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_GetBackgroundFX(int32_t minimap)
+Task * MenuManager_GetBackgroundFX(MenuManager * mm)
 {
-  return *(uint32_t *)(uintptr_t)(int64_t)((minimap + 0x27e0));
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
+  return (Task *)igi_guest_ptr((uint32_t)(*(uint32_t *)(uintptr_t)(int64_t)((minimap + 0x27e0))));
+
 }

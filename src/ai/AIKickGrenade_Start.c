@@ -3,7 +3,7 @@
  *
  * Name      : AIKickGrenade_Start
  * Module    : ai
- * Signature : uint32_t AIKickGrenade_Start(int32_t aiState, uint32_t * valueA)
+ * Signature : void AIKickGrenade_Start(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIKickGrenade_Start(int32_t aiState, uint32_t * valueA)
+void AIKickGrenade_Start(HumanAI * ai, AIAction * a)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   int32_t intValue1;
   uint32_t uintValue2;
 
@@ -27,5 +29,6 @@ uint32_t AIKickGrenade_Start(int32_t aiState, uint32_t * valueA)
   uintValue2 = *valueA;
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = uintValue2;
-  return 0;
+  return;
+
 }

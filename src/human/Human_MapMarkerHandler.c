@@ -3,7 +3,7 @@
  *
  * Name      : Human_MapMarkerHandler
  * Module    : human
- * Signature : uint32_t Human_MapMarkerHandler(double human, uint32_t * quat)
+ * Signature : void Human_MapMarkerHandler(Human * h, HumanSeeQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_MapMarkerHandler(double human, uint32_t * quat)
+void Human_MapMarkerHandler(Human * h, HumanSeeQuery * q)
 {
+  double human = (double)igi_guest_addr((const void *)(h));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -62,7 +64,7 @@ uint32_t Human_MapMarkerHandler(double human, uint32_t * quat)
         stackFloat_10 = stackFloat_1c;
         stackFloat_c = stackFloat_18;
         stackFloat_8 = stackFloat_14;
-        human = (float)Mesh3D_Exclude(&stackFloat_1c,quat[5],0);
+        human = (float)Mesh3D_Exclude((float *)(uintptr_t)(&stackFloat_1c), (float)(quat[5]), (void *)(uintptr_t)(0));
         if (human == 0.0) {
           stackFloat_c = human;
           stackFloat_8 = human;
@@ -70,11 +72,12 @@ uint32_t Human_MapMarkerHandler(double human, uint32_t * quat)
           event0 = Game_GetWorld(*uintPtr6,uintPtr6[3],event0);
           Coll_LineOfSight(event0);
           if (human != 0.0) {
-            ComputerObject_DrawMarker(uintPtr6);
+            ComputerObject_DrawMarker((MapQuery *)(uintptr_t)(uintPtr6));
           }
         }
       }
     }
   }
-  return 0;
+  return;
+
 }

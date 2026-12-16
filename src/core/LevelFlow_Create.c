@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_Create
  * Module    : core
- * Signature : uint32_t LevelFlow_Create(int32_t left)
+ * Signature : void LevelFlow_Create(LevelFlow * lf)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_Create(int32_t left)
+void LevelFlow_Create(LevelFlow * lf)
 {
+  int32_t left = (int32_t)igi_guest_addr((const void *)(lf));
   uint32_t * active;
   int32_t get;
   uint32_t uintValue3;
 
   globalData_00bc2360 = left;
   Game_ResetState();
-  VarString_Init(left + 0x7c);
-  VarString_Init(left + 0xcc);
+  VarString_Init((VarString *)(uintptr_t)(left + 0x7c));
+  VarString_Init((VarString *)(uintptr_t)(left + 0xcc));
   *(uint32_t *)(left + 0x20) = 0;
   *(uint32_t *)(left + 0x28) = 0;
   *(uint32_t *)(left + 0x30) = 0;
@@ -50,14 +51,15 @@ uint32_t LevelFlow_Create(int32_t left)
   *(uint8_t *)(left + 0x11c) = 0;
   active = (uint32_t *)Profile_GetActive();
   if (active == (uint32_t *)0x0) {
-    Warning_Show(string_LevelFlow_No_player_profile_fou_00541180);
+    Warning_Show((const char *)(uintptr_t)(string_LevelFlow_No_player_profile_fou_00541180));
     *(uint32_t *)(left + 100) = 1;
   }
   else {
     *(uint32_t *)(left + 100) = *active;
   }
-  get = Game_Get(string_LOCAL_menusystem_ingamemenu_qsc_00541160,0,0,0);
+  get = Game_Get();
   uintValue3 = MenuManager_New(*(uint32_t *)(get + 0x44));
   *(uint32_t *)(left + 0x120) = uintValue3;
-  return 0;
+  return;
+
 }

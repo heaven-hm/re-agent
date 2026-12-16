@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Blast
  * Module    : world
- * Signature : uint32_t AlarmLight_Blast(int32_t alphaAngle, uint32_t blast)
+ * Signature : void AlarmLight_Blast(AlarmLight * al, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t AlarmLight_Blast(int32_t alphaAngle, uint32_t blast)
+void AlarmLight_Blast(AlarmLight * al, void * arg2)
 {
+  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(al));
+  uint32_t blast = (uint32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   long double radius;
 
@@ -41,7 +43,8 @@ uint32_t AlarmLight_Blast(int32_t alphaAngle, uint32_t blast)
   radius = (long double)Game_BlastFalloff(blast,alphaAngle,alphaAngle + 0x20,(float)(radius * (long double)floatValue1))
   ;
   if (radius != (long double)0.0) {
-    AlarmLight_Destroy(alphaAngle);
+    AlarmLight_Destroy((AlarmLight *)(uintptr_t)(alphaAngle));
   }
-  return 0;
+  return;
+
 }

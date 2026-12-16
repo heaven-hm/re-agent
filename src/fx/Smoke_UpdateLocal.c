@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_UpdateLocal
  * Module    : fx
- * Signature : uint32_t Smoke_UpdateLocal(int32_t task)
+ * Signature : void Smoke_UpdateLocal(Smoke * t)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Smoke_UpdateLocal(int32_t task)
+void Smoke_UpdateLocal(Smoke * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   double doubleValue1;
   uint32_t type;
   int32_t ancestor;
@@ -27,7 +28,7 @@ uint32_t Smoke_UpdateLocal(int32_t task)
   double localVar_10;
 
   type = RigidDynCubeObj_GetType();
-  ancestor = Task_FindAncestor(task,type);
+  ancestor = Task_FindAncestor((Task *)(uintptr_t)(task), (uint16_t)(type));
   if (ancestor == 0) {
     *(uint32_t *)(task + 0x130) = 0;
     *(uint32_t *)(task + 0x138) = 0;
@@ -45,7 +46,7 @@ uint32_t Smoke_UpdateLocal(int32_t task)
     *(uint32_t *)(task + 0x164) = 0;
     *(uint32_t *)(task + 0x168) = 0x3f800000;
     *(uint32_t *)(task + 0x16c) = 0;
-    return 0;
+    return;
   }
   doublePtr5 = (double *)(task + 0x130);
   *doublePtr5 = *(double *)(task + 0x28) - *(double *)(ancestor + 0x20);
@@ -67,5 +68,6 @@ uint32_t Smoke_UpdateLocal(int32_t task)
     doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
     doublePtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr5 + 4));
   }
-  return 0;
+  return;
+
 }

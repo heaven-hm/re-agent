@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_SetFocus
  * Module    : menu
- * Signature : uint32_t MenuManager_SetFocus(int32_t minimap, int32_t index)
+ * Signature : void MenuManager_SetFocus(MenuManager * mm, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_SetFocus(int32_t minimap, int32_t index)
+void MenuManager_SetFocus(MenuManager * mm, int i)
 {
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
+  int32_t index = (int32_t)(i);
   int32_t intValue1;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x38)))) != 0) {
@@ -28,5 +30,6 @@ uint32_t MenuManager_SetFocus(int32_t minimap, int32_t index)
   if (intValue1 != 0) {
     *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x4d)))) = 1;
   }
-  return 0;
+  return;
+
 }

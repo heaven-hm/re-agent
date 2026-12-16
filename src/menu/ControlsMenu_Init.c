@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Init
  * Module    : menu
- * Signature : uint32_t ControlsMenu_Init(void)
+ * Signature : void ControlsMenu_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_Init(void)
+void ControlsMenu_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -41,13 +41,14 @@ uint32_t ControlsMenu_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(ControlsMenu_Deactivate);
   TaskType_SetHandler2(globalData_0053b874,type);
-  type = MenuWindow_GetLoadEvent(ControlsMenu_Load);
+  type = MenuWindow_GetLoadEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),type);
-  type = MenuWindow_GetSaveEvent(ControlsMenu_Save);
+  type = MenuWindow_GetSaveEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),type);
   Script_RegisterFunction(string_ControlsMenu_ConvertFloatFromOff_0053b89c,ControlsMenu_ConvertFloatFromOffset
                      ,0,1);
   Script_RegisterFunction(string_ControlsMenu_ConvertOffsetFromFl_0053b878,ControlsMenu_ConvertOffsetFromFloat
                      ,0,1);
-  return 0;
+  return;
+
 }

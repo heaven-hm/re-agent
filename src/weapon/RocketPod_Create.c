@@ -3,7 +3,7 @@
  *
  * Name      : RocketPod_Create
  * Module    : weapon
- * Signature : uint32_t RocketPod_Create(int32_t param, uint32_t * arg)
+ * Signature : void RocketPod_Create(VehiclePart * p, MagicCreateArg * arg2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t RocketPod_Create(int32_t param, uint32_t * arg)
+void RocketPod_Create(VehiclePart * p, MagicCreateArg * arg2)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t find;
   uint32_t random;
@@ -25,9 +27,9 @@ uint32_t RocketPod_Create(int32_t param, uint32_t * arg)
   uint32_t * uintPtr6;
   long double radius;
 
-  find = VirModel_Find(*arg);
+  find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -76,8 +78,9 @@ uint32_t RocketPod_Create(int32_t param, uint32_t * arg)
   uintPtr5 = (uint32_t *)arg[0x23];
   *(uint32_t **)(param + 0x138) = uintPtr5;
   *(uint32_t *)(param + 0x130) = arg[0x22];
-  random = Game_GetRandom(*uintPtr5);
+  random = Game_GetRandom();
   random = Random_Int(random);
   *(uint32_t *)(param + 0x13c) = random;
-  return 0;
+  return;
+
 }

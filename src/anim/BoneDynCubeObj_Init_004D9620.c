@@ -19,8 +19,8 @@ uint32_t BoneDynCubeObj_Init_004D9620(uint32_t world, int32_t object, int32_t sk
 {
   long double radius;
 
-  DynCubeObj_ClearRenderData(object);
-  BoneObj_Create(object + 0x68,(int32_t)skel);
+  DynCubeObj_ClearRenderData((DynCubeObj *)(uintptr_t)(object));
+  BoneObj_Create((BoneObj *)(uintptr_t)(object + 0x68), (int)((int32_t)skel));
   *(uint32_t *)(object + 0x74) = model;
   *(uint32_t *)(object + 0x78) = 0x3f800000;
   *(uint32_t *)(object + 0x7c) = 0;

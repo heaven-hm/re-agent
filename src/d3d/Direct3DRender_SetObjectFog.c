@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_SetObjectFog
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_SetObjectFog(int32_t object, int32_t handle)
+ * Signature : void Direct3DRender_SetObjectFog(ModelObj * o, MeshHeader * h)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_SetObjectFog(int32_t object, int32_t handle)
+void Direct3DRender_SetObjectFog(ModelObj * o, MeshHeader * h)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   double localVar_18;
   double localVar_10;
   double localVar_8;
@@ -33,6 +35,7 @@ uint32_t Direct3DRender_SetObjectFog(int32_t object, int32_t handle)
                      *(float *)(object + 0x8c) * *(float *)(handle + 0x34) +
                      *(float *)(object + 0x90) * *(float *)(handle + 0x38) +
                     (float)*(double *)(object + 0x30));
-  Fog_SetRange(&localVar_18,*(uint32_t *)(handle + 0x3c));
-  return 0;
+  Fog_SetRange((const Vec3d *)(uintptr_t)(&localVar_18), (float)(*(uint32_t *)(handle + 0x3c)));
+  return;
+
 }

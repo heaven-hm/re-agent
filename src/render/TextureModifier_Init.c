@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Init
  * Module    : render
- * Signature : uint32_t TextureModifier_Init(void)
+ * Signature : void TextureModifier_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t TextureModifier_Init(void)
+void TextureModifier_Init(void)
 {
   uint16_t extraOutVar;
   uint32_t tableEvent;
@@ -44,8 +44,8 @@ uint32_t TextureModifier_Init(void)
   uint8_t localVar_18 [8];
   uint8_t localVar_10 [16];
 
-  Random_Init(&globalData_00a7acf8);
-  Random_Seed(&globalData_00a7acf8,0x19111911);
+  Random_Init((Random *)(uintptr_t)(&globalData_00a7acf8));
+  Random_Seed((Random *)(uintptr_t)(&globalData_00a7acf8), (unsigned int)(0x19111911));
   tableEvent = TaskType_New(string_TextureModifier_0054e7a4,0xf0,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0)
   ;
   globalData_00a7a8f0 = (uint16_t)tableEvent;
@@ -69,7 +69,7 @@ uint32_t TextureModifier_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),8,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),4,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar13) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),5,0);
-  globalData_00a7a8ec = ParamTable_New(9);
+  globalData_00a7a8ec = ParamTable_New((int)(9));
   tableEvent = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a7a8ec,localVar_f0,localVar_80,tableEvent);
   tableEvent = Param_Int32(7,0);
@@ -89,5 +89,6 @@ uint32_t TextureModifier_Init(void)
   tableEvent = Param_Bool8(6,0);
   ParamTable_Add(globalData_00a7a8ec,localVar_f0,localVar_1b,tableEvent);
   globalData_00b97df8 = 0;
-  return 0;
+  return;
+
 }

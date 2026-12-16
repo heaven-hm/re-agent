@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_GetPos
  * Module    : menu
- * Signature : uint32_t SlideBar_GetPos(int32_t slideBar)
+ * Signature : int SlideBar_GetPos(SlideBar * sb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_GetPos(int32_t slideBar)
+int SlideBar_GetPos(SlideBar * sb)
 {
+  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(sb));
   uint32_t localVar_8;
 
   if (*(int32_t *)(slideBar + 0x248) == 0) {
-    return 0;
+    return (int)(0);
   }
   localVar_8 = (uint32_t)
             (int64_t)
             ROUND((double)(*(int32_t *)(slideBar + 0x248) + -1) * *(double *)(slideBar + 0xa0) + 0.5);
-  return localVar_8;
+  return (int)(localVar_8);
+
 }

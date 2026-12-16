@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLightKeyframe_Delete
  * Module    : misc
- * Signature : uint32_t GlobalLightKeyframe_Delete(int32_t itemIndex)
+ * Signature : void GlobalLightKeyframe_Delete(GlobalLightKeyframe * k)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t GlobalLightKeyframe_Delete(int32_t itemIndex)
+void GlobalLightKeyframe_Delete(GlobalLightKeyframe * k)
 {
+  int32_t itemIndex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((k)))));
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((itemIndex + 0x14)))) + 0x194)))) = 0xff7fffff;
-  return 0;
+  return;
+
 }

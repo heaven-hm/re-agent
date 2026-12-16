@@ -3,7 +3,7 @@
  *
  * Name      : Config_AddMissingKeys
  * Module    : config
- * Signature : uint32_t Config_AddMissingKeys(void)
+ * Signature : void Config_AddMissingKeys(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "config.h"
 
-uint32_t Config_AddMissingKeys(void)
+void Config_AddMissingKeys(void)
 {
   bool byteValue1;
   int32_t actionCount;
@@ -36,7 +36,7 @@ uint32_t Config_AddMissingKeys(void)
   if (0 < actionCount) {
     do {
       byteValue1 = false;
-      Config_GetAction(localVar_10,&localVar_8,0);
+      Config_GetAction((int)(localVar_10), (int *)(uintptr_t)(&localVar_8), (const char **)(uintptr_t)(0));
       actionCount = 0;
       if (keyCount < 1) {
 label_0040590e:
@@ -74,6 +74,7 @@ label_0040594b:
       localVar_10 = localVar_10 + 1;
     } while (localVar_10 < localVar_4);
   }
-  Profile_SetKeyCount(keyCount);
-  return 0;
+  Profile_SetKeyCount((int)(keyCount));
+  return;
+
 }

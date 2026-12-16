@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Init
  * Module    : menu
- * Signature : uint32_t ToggleBox_Init(void)
+ * Signature : void ToggleBox_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Init(void)
+void ToggleBox_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -40,18 +40,19 @@ uint32_t ToggleBox_Init(void)
   TaskType_SetHandler(globalData_0053b674,type);
   type = Param_GetChangedEvent(ToggleBox_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),type);
-  type = MenuWindow_GetLoadEvent(ToggleBox_Layout);
+  type = MenuWindow_GetLoadEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),type);
-  type = MenuWindow_GetSaveEvent(ToggleBox_Save);
+  type = MenuWindow_GetSaveEvent();
   TaskType_SetHandler2(globalData_0053b674,type);
   type = Level_GetActivateEvent(ToggleBox_Activate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(ToggleBox_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),type);
-  globalData_0057bbd0 = ParamTable_New(2);
+  globalData_0057bbd0 = ParamTable_New((int)(2));
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057bbd0,localVar_14c,localVar_a0,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057bbd0,localVar_14c,localVar_50,type);
-  return 0;
+  return;
+
 }

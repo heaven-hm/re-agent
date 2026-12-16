@@ -3,7 +3,7 @@
  *
  * Name      : GunParts_Open
  * Module    : weapon
- * Signature : uint32_t GunParts_Open(void)
+ * Signature : void GunParts_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t GunParts_Open(void)
+void GunParts_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -112,8 +112,9 @@ uint32_t GunParts_Open(void)
   TaskType_SetHandler(_globalData_00540750 & 0xffff,type);
   type = Game_GetEvent7(Human_ClearResult);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar11) << 16) | ((uint64_t)(globalData_00540750) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_GUNFLAME_00540780,_globalData_0054074c & 0xffff);
-  Script_RegisterConstant(string_TASKTYPE_GUNCLIP_0054076c,_globalData_0054074c >> 0x10);
-  Script_RegisterConstant(string_TASKTYPE_GUNMOVINGPART_00540754,_globalData_00540750 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNFLAME_00540780), (int)(_globalData_0054074c & 0xffff));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNCLIP_0054076c), (int)(_globalData_0054074c >> 0x10));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNMOVINGPART_00540754), (int)(_globalData_00540750 & 0xffff));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Game_Update
  * Module    : core
- * Signature : uint32_t Game_Update(void)
+ * Signature : void Game_Update(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Game_Update(void)
+void Game_Update(void)
 {
   CodePointer * charPtr1;
   int32_t get;
@@ -27,8 +27,9 @@ uint32_t Game_Update(void)
     charPtr1 = *(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(get + 0x1c) * 4);
     get2 = Flow_Get();
     (*charPtr1)(get2);
-    return 0;
+    return;
   }
-  AppMain_SetRunning(0);
-  return 0;
+  AppMain_SetRunning((char)(0));
+  return;
+
 }

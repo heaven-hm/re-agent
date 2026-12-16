@@ -3,7 +3,7 @@
  *
  * Name      : Door_MoveChildren
  * Module    : world
- * Signature : uint32_t Door_MoveChildren(int32_t data)
+ * Signature : void Door_MoveChildren(Door * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "world.h"
 
-uint32_t Door_MoveChildren(int32_t data)
+void Door_MoveChildren(Door * d)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
   int32_t * ptrVal1;
   uint32_t event4;
   uint32_t * uintPtr3;
   uint8_t localVar_8 [8];
 
-  Door_GetMoveMsg(localVar_8,data);
+  Door_GetMoveMsg((MoveArg *)(uintptr_t)(localVar_8), (RigidDynCubeObj *)(uintptr_t)(data));
   uintPtr3 = *(uint32_t **)(data + 8);
   if ((*uintPtr3 != 0) && (uintPtr3 != (uint32_t *)0x0)) {
     do {
@@ -45,5 +46,6 @@ uint32_t Door_MoveChildren(int32_t data)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

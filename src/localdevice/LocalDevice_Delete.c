@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Delete
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_Delete(uint32_t dev, uint32_t path)
+ * Signature : int LocalDevice_Delete(int arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_Delete(uint32_t dev, uint32_t path)
+int LocalDevice_Delete(int arg1, const char * arg2)
 {
-  crt_remove(path);
-  return 0;
+  uint32_t dev = (uint32_t)(arg1);
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  crt_remove((const char *)(uintptr_t)(path));
+  return (int)(0);
+
 }

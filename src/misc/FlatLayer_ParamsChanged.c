@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_ParamsChanged
  * Module    : misc
- * Signature : uint32_t FlatLayer_ParamsChanged(int32_t length)
+ * Signature : void FlatLayer_ParamsChanged(FlatLayer * l)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t FlatLayer_ParamsChanged(int32_t length)
+void FlatLayer_ParamsChanged(FlatLayer * l)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
   char * charPtr1;
   uint32_t uintValue2;
   char charValue3;
@@ -87,10 +88,10 @@ uint32_t FlatLayer_ParamsChanged(int32_t length)
     }
     intValue4 = Crt_StringSearch(charPtr1,string_File_not_found_0054ee94);
     if (intValue4 == 0) {
-      intValue4 = Resource_Exists(stackBytes_200);
+      intValue4 = Resource_Exists((const char *)(uintptr_t)(stackBytes_200));
       if (intValue4 != 0) {
         if (*(int32_t *)(length + 0x44) != 0) {
-          Texture_Free(length + 0x20);
+          Texture_Free((Texture *)(uintptr_t)(length + 0x20));
           *(uint32_t *)(length + 0x44) = 0;
         }
         Texture_LoadFile(length + 0x20,0,stackBytes_200);
@@ -102,5 +103,6 @@ uint32_t FlatLayer_ParamsChanged(int32_t length)
   }
 label_0051dd80:
   Game_DataSymbolLoad(length + 0x48,charPtr1);
-  return 0;
+  return;
+
 }

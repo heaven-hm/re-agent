@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Delete
  * Module    : world
- * Signature : uint32_t HeightMap_Delete(int32_t hitMask)
+ * Signature : void HeightMap_Delete(HeightMap * hm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "world.h"
 
-uint32_t HeightMap_Delete(int32_t hitMask)
+void HeightMap_Delete(HeightMap * hm)
 {
+  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
   int32_t intValue1;
   int32_t intValue2;
 
   if (*(char *)(hitMask + 0xe0) == '\0') {
     intValue1 = *(int32_t *)(hitMask + 0xc0);
     if ((intValue1 != -1) && ((&globalData_00b81920)[intValue1] == '\0')) {
-      Mem_Free(*(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + intValue1 * 0xc));
+      Mem_Free((void *)(uintptr_t)(*(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + intValue1 * 0xc)));
       *(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + *(int32_t *)(hitMask + 0xc0) * 0xc) =
            0;
       *(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + *(int32_t *)(hitMask + 0xc0) * 0xc) =
@@ -40,5 +41,6 @@ uint32_t HeightMap_Delete(int32_t hitMask)
     }
   }
   DynCube_Remove(*(uint32_t *)(hitMask + 0x68),hitMask);
-  return 0;
+  return;
+
 }

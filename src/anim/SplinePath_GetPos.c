@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetPos
  * Module    : anim
- * Signature : uint32_t SplinePath_GetPos(uint32_t * out, int32_t param, int32_t index, double unsignedValue)
+ * Signature : Vec3d * SplinePath_GetPos(Vec3d * arg1, SplinePath * p, int i, float u)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_GetPos(uint32_t * out, int32_t param, int32_t index, double unsignedValue)
+Vec3d * SplinePath_GetPos(Vec3d * arg1, SplinePath * p, int i, float u)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t index = (int32_t)(i);
+  double unsignedValue = (double)(u);
   int32_t intValue1;
   float floatValue2;
   float floatValue3;
@@ -54,5 +58,6 @@ uint32_t SplinePath_GetPos(uint32_t * out, int32_t param, int32_t index, double 
     doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
     out = out + 1;
   }
-  return 0;
+  return (Vec3d *)igi_guest_ptr((uint32_t)(0));
+
 }

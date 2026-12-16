@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_GetDetection
  * Module    : weapon
- * Signature : uint32_t GunHolder_GetDetection(int32_t task, int32_t * out)
+ * Signature : void GunHolder_GetDetection(GunHolder * t, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_GetDetection(int32_t task, int32_t * out)
+void GunHolder_GetDetection(GunHolder * t, void ** arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   *out = task + 0x168;
-  return 0;
+  return;
+
 }

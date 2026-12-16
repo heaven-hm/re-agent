@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Subdivide
  * Module    : fx
- * Signature : uint32_t WaterMesh_Subdivide(int32_t weight, double * num)
+ * Signature : void WaterMesh_Subdivide(WaterMesh * w, WaterNode * n)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_Subdivide(int32_t weight, double * num)
+void WaterMesh_Subdivide(WaterMesh * w, WaterNode * n)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  double * num = (double *)igi_ptr((uintptr_t)(n));
   double * doublePtr1;
   int32_t intValue2;
   int32_t intValue3;
@@ -40,9 +42,9 @@ uint32_t WaterMesh_Subdivide(int32_t weight, double * num)
         uintValue7 < (uint32_t)localVar_18)) || ((double)uintValue7 <= 131072.0)) ||
       ((float)uintValue7 * 1.5 <= (float)*(double *)(weight + 0x4a78))) &&
      (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x1c)) != 0)) {
-    WaterMesh_CheckVisible(weight,num);
+    WaterMesh_CheckVisible((WaterMesh *)(uintptr_t)(weight), (WaterNode *)(uintptr_t)(num));
     *(uint32_t *)(num + 5) = 0;
-    return 0;
+    return;
   }
   intValue2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x1c));
   *(uint32_t *)(num + 5) = 1;
@@ -109,12 +111,13 @@ uint32_t WaterMesh_Subdivide(int32_t weight, double * num)
         ((uint32_t (*)())WaterMesh_Subdivide)(weight,doublePtr1);
       }
       else {
-        WaterMesh_CheckVisible();
+        WaterMesh_CheckVisible((WaterMesh *)(uintptr_t)((WaterMesh *)0), (WaterNode *)(uintptr_t)((WaterNode *)0));
         *(uint32_t *)(doublePtr1 + 5) = 0;
       }
       uintValue7 = uintValue7 + 1;
     } while (uintValue7 < 2);
     num = (double *)(uintptr_t)(int64_t)(((int32_t)num + 1));
   } while (num < 2);
-  return 0;
+  return;
+
 }

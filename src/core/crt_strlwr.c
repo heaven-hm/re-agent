@@ -43,7 +43,7 @@ char * crt_strlwr(char * text)
        intValue2 != 0)) {
       Crt_StringCopy(text,localVar_8);
     }
-    crt_free(localVar_8);
+    crt_free((void *)(uintptr_t)(localVar_8));
   }
   return text;
 }

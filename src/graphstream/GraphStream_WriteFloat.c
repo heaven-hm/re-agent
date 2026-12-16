@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteFloat
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteFloat(int32_t param1, uint32_t param2)
+ * Signature : char GraphStream_WriteFloat(GraphStream * s, float v)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteFloat(int32_t param1, uint32_t param2)
+char GraphStream_WriteFloat(GraphStream * s, float v)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t param2 = (uint32_t)(v);
   uint8_t localVar_8;
   uint32_t localVar_7;
 
@@ -24,5 +26,6 @@ uint32_t GraphStream_WriteFloat(int32_t param1, uint32_t param2)
   localVar_7 = param2;
   File_Flush(*(uint32_t *)(param1 + 4));
   File_Write(*(uint32_t *)(param1 + 4),&localVar_8,5);
-  return 1;
+  return (char)(1);
+
 }

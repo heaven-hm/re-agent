@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Activate
  * Module    : modelviewbox
- * Signature : uint32_t ModelViewBox_Activate(int32_t moveValue)
+ * Signature : void ModelViewBox_Activate(ModelViewBox * mv)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "modelviewbox.h"
 
-uint32_t ModelViewBox_Activate(int32_t moveValue)
+void ModelViewBox_Activate(ModelViewBox * mv)
 {
+  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(mv));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(moveValue + 0x54) == '\0') {
     *(uint8_t *)(moveValue + 0x54) = 1;
-    Task_GetName(stackBytes_c0,moveValue);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(moveValue));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
   }
-  return 0;
+  return;
+
 }

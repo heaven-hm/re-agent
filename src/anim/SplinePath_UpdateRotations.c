@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_UpdateRotations
  * Module    : anim
- * Signature : uint32_t SplinePath_UpdateRotations(int32_t param)
+ * Signature : void SplinePath_UpdateRotations(SplinePath * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_UpdateRotations(int32_t param)
+void SplinePath_UpdateRotations(SplinePath * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -30,7 +31,7 @@ uint32_t SplinePath_UpdateRotations(int32_t param)
   if (0 < *(int32_t *)(param + 0x1f8)) {
     localVar_10 = (int32_t *)(param + 0x68);
     do {
-      SplinePathNode_UpdateMatrix(*localVar_10);
+      SplinePathNode_UpdateMatrix((SplinePathNode *)(uintptr_t)(*localVar_10));
       intValue1 = *localVar_10;
       floatValue4 = *(float *)(intValue1 + 0x58) + *(float *)(intValue1 + 0x48) + *(float *)(intValue1 + 0x38);
       if (floatValue4 <= 0.0) {
@@ -77,5 +78,6 @@ uint32_t SplinePath_UpdateRotations(int32_t param)
       localVar_14 = localVar_14 + 1;
     } while (localVar_14 < *(int32_t *)(param + 0x1f8));
   }
-  return 0;
+  return;
+
 }

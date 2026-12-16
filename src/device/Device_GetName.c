@@ -3,7 +3,7 @@
  *
  * Name      : Device_GetName
  * Module    : device
- * Signature : uint8_t * Device_GetName(int32_t dev)
+ * Signature : const char * Device_GetName(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "device.h"
 
-uint8_t * Device_GetName(int32_t dev)
+const char * Device_GetName(int arg1)
 {
-  return &globalData_0094372c + dev * 0x8c;
+  int32_t dev = (int32_t)(arg1);
+  return (const char *)(&globalData_0094372c + dev * 0x8c);
+
 }

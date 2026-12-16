@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Delete
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_Delete(int32_t length)
+ * Signature : void SCameraLens_Delete(SCameraLens * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,21 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_Delete(int32_t length)
+void SCameraLens_Delete(SCameraLens * l)
 {
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   uint32_t taskList3;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((length + 0x25c4)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((length + 0x25c4)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((length + 0x25c4))))));
     *((uint32_t *)igi_ptr((uintptr_t)((length + 0x25c4)))) = 0;
   }
-  taskList3 = Game_GetTaskList3(length);
-  QTaskList_Remove(taskList3);
-  QTaskList_Remove(globalData_0057c18c,length);
-  Sector_RemoveObject(length);
+  taskList3 = Game_GetTaskList3();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)(globalData_0057c18c), (void *)(uintptr_t)(length));
+  Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(length));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length);
-  AIDetection_RemoveRefs(length + 0x188);
-  return 0;
+  AIDetection_RemoveRefs((AIDetection *)(uintptr_t)(length + 0x188));
+  return;
+
 }

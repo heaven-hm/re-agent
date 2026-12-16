@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use35Update
  * Module    : human
- * Signature : uint32_t HumanPlayer_Use35Update(int32_t param1, int32_t param2)
+ * Signature : void HumanPlayer_Use35Update(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 0.182, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Use35Update(int32_t param1, int32_t param2)
+void HumanPlayer_Use35Update(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(h));
   CodePointer * charPtr1;
   bool byteValue2;
   uint32_t climbObject;
   bool byteValue4;
 
-  climbObject = Human_GetClimbObject(param2);
+  climbObject = Human_GetClimbObject((Human *)(uintptr_t)(param2));
   byteValue2 = *(float *)(param2 + 0x1d4) != 0.0;
   byteValue4 = (*(uint32_t *)(param1 + 8) & 0x20000) == 0;
   if (*(int32_t *)(param2 + 0xd64) < *(int32_t *)(param2 + 0xd60)) {
@@ -30,20 +32,20 @@ uint32_t HumanPlayer_Use35Update(int32_t param1, int32_t param2)
   }
   if (*(int32_t *)(param2 + 0xd64) == *(int32_t *)(param2 + 0xd60)) {
     if (byteValue4 && byteValue2) {
-      Terminal_SetHacked(climbObject);
+      Terminal_SetHacked((Terminal *)(uintptr_t)(climbObject));
     }
   }
   else if (byteValue4 && byteValue2) {
-    return 0;
+    return;
   }
-  HumanPlayer_ClearFlagD44(param2);
-  HumanView_UnlockPitch(*(uint32_t *)(param2 + 0x4ec));
-  Human_UnfreezeView(param2);
-  Human_EndUse(param2);
+  HumanPlayer_ClearFlagD44((HumanPlayer *)(uintptr_t)(param2));
+  HumanView_UnlockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(param2 + 0x4ec)));
+  Human_UnfreezeView((Human *)(uintptr_t)(param2));
+  Human_EndUse((Human *)(uintptr_t)(param2));
   Human_SetClimbObject(param2,0);
-  HumanViewCam(param2,1);
-  HumanPlayer_ClearFlagD68(param2);
-  Human_ClearExactMotion(param2);
+  HumanViewCam((Human *)(uintptr_t)(param2), (int)(1));
+  HumanPlayer_ClearFlagD68((HumanPlayer *)(uintptr_t)(param2));
+  Human_ClearExactMotion((Human *)(uintptr_t)(param2));
   if (*(int32_t *)(param2 + 0xd70) != 0) {
     Sound_Stop(*(int32_t *)(param2 + 0xd70));
   }
@@ -52,5 +54,6 @@ uint32_t HumanPlayer_Use35Update(int32_t param1, int32_t param2)
   charPtr1 = (CodePointer *)**(uint32_t **)(param1 + 4);
   *(CodePointer **)(param1 + 0x14) = charPtr1;
   (*charPtr1)(param1,param2);
-  return 0;
+  return;
+
 }

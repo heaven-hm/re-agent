@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_GetDuration
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_GetDuration(int32_t text, int32_t * out)
+ * Signature : void SoundDefTriggerOnce_GetDuration(SoundDefTriggerOnce * s, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_GetDuration(int32_t text, int32_t * out)
+void SoundDefTriggerOnce_GetDuration(SoundDefTriggerOnce * s, int * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t rate;
   long double duration;
   int32_t stackInt_8;
 
-  duration = (long double)Sound_GetDuration(*(uint32_t *)(text + 0x130),
-                                     *(uint32_t *)(text + 0x134));
+  duration = (long double)Sound_GetDuration((int)(*(uint32_t *)(text + 0x130)), (int)(*(uint32_t *)(text + 0x134)));
   rate = Sound_GetRate();
   stackInt_8 = (int32_t)(int64_t)ROUND((float)rate * (float)duration);
   if (*out < stackInt_8) {
     *out = stackInt_8;
   }
-  return 0;
+  return;
+
 }

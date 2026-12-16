@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterInt
  * Module    : script
- * Signature : uint32_t Script_RegisterInt(uint32_t name, uint32_t var)
+ * Signature : void Script_RegisterInt(const char * arg1, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t Script_RegisterInt(uint32_t name, uint32_t var)
+void Script_RegisterInt(const char * arg1, int * arg2)
 {
-  Script_RegisterSymbol(name,Script_IntValue,var,4,0,1,1);
-  return 0;
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t var = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  Script_RegisterSymbol((const char *)(uintptr_t)(name), (void *)(uintptr_t)(Script_IntValue), (void *)(uintptr_t)(var), (int)(4), (int)(0), (int)(1), (int)(1));
+  return;
+
 }

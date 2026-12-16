@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjLoad_Visit
  * Module    : physics
- * Signature : uint32_t PhysicsObjLoad_Visit(uint32_t * entry)
+ * Signature : void PhysicsObjLoad_Visit(DirEntry * e)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObjLoad_Visit(uint32_t * entry)
+void PhysicsObjLoad_Visit(DirEntry * e)
 {
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
   char charValue1;
   char * charPtr2;
   int32_t qvmOnly;
@@ -68,13 +69,14 @@ uint32_t PhysicsObjLoad_Visit(uint32_t * entry)
       } while (charValue1 != '\0');
       qvmOnly = Crt_StringCompareInsensitive(charPtr2 + ((~uintValue5 - 1) - (~uintValue4 - 1)),(char *)_Str2);
       if (qvmOnly == 0) {
-        PhysicsObjType_ParseConfigFile(*entry);
-        return 0;
+        PhysicsObjType_ParseConfigFile((const char *)(uintptr_t)(*entry));
+        return;
       }
     }
   }
   else {
-    PhysicsObjLoad(*entry);
+    PhysicsObjLoad((const char *)(uintptr_t)(*entry));
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ObjModules_Shutdown
  * Module    : object
- * Signature : uint32_t ObjModules_Shutdown(void)
+ * Signature : void ObjModules_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "object.h"
 
-uint32_t ObjModules_Shutdown(void)
+void ObjModules_Shutdown(void)
 {
   Light_Close();
   BoneObj_Shutdown();
   DynCubeObj_Shutdown();
   Camera_Close();
   QObj_Close();
-  return 0;
+  return;
+
 }

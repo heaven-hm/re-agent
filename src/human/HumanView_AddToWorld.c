@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_AddToWorld
  * Module    : human
- * Signature : uint32_t HumanView_AddToWorld(int32_t vector)
+ * Signature : void HumanView_AddToWorld(HumanView * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanView_AddToWorld(int32_t vector)
+void HumanView_AddToWorld(HumanView * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   uint32_t find;
   uint32_t localVar_18;
   uint32_t localVar_14;
@@ -33,12 +34,13 @@ uint32_t HumanView_AddToWorld(int32_t vector)
   localVar_4 = 0;
   *(uint8_t *)(vector + 0xd8) = 1;
   *(uint8_t *)(vector + 0xd9) = 1;
-  find = VirModel_Find(string_005_01_1_0053f4e4);
+  find = VirModel_Find((const char *)(uintptr_t)(string_005_01_1_0053f4e4));
   find = Game_GetWorld(vector,5,find);
   BoneDynCubeObj_Init_004D9620(find);
   find = Game_GetWorld(vector,&localVar_18,*(uint32_t *)(vector + 0xa0),2);
   DynCube_Add(find);
   Anim_PlayNow(vector + 0x68,0,2,0);
   *(uint32_t *)(vector + 0xd4) = 0;
-  return 0;
+  return;
+
 }

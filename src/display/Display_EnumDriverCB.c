@@ -55,7 +55,7 @@ uint32_t Display_EnumDriverCB(int32_t * param1)
     piStack_430 = (int32_t *)string_Couldn_t_create_DirectDraw_objec_005424c8;
     Game_DataSymbolLoad();
     errorString = DDraw_GetErrorString(intValue3);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,(int32_t)register0x00000010 + -0x410,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), (int32_t)register0x00000010 + -0x410, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -67,7 +67,7 @@ uint32_t Display_EnumDriverCB(int32_t * param1)
     Game_DataSymbolLoad((int32_t)register0x00000010 + -0x41c,string_Couldn_t_get_the_Direct3D_interf_005424a4
                        );
     errorString = DDraw_GetErrorString(intValue3);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,(int32_t)register0x00000010 + -0x41c,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), (int32_t)register0x00000010 + -0x41c, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -95,7 +95,7 @@ uint32_t Display_EnumDriverCB(int32_t * param1)
   if (intValue3 != 0) {
     Game_DataSymbolLoad(&piStack_428,string_Couldn_t_get_driver_caps_00542488);
     errorString = DDraw_GetErrorString(intValue3);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,&piStack_428,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &piStack_428, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -107,7 +107,7 @@ uint32_t Display_EnumDriverCB(int32_t * param1)
     if (intValue3 != 0) {
       Game_DataSymbolLoad(&stackUintPtr_434,string_Couldn_t_enumerate_Direct3D_devi_00542464);
       errorString = DDraw_GetErrorString(intValue3);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUintPtr_434,errorString);
+      Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackUintPtr_434, errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -207,7 +207,7 @@ label_004920f5:
     if (intValue3 != 0) {
       Game_DataSymbolLoad(&stackUintPtr_434,string_Couldn_t_enumerate_Direct3D_devi_00542464);
       errorString = DDraw_GetErrorString(intValue3);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUintPtr_434,errorString);
+      Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackUintPtr_434, errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

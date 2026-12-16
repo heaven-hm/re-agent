@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Draw
  * Module    : movie
- * Signature : uint32_t Movie_Draw(int32_t * matrix)
+ * Signature : char Movie_Draw(Movie * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "movie.h"
 
-uint32_t Movie_Draw(int32_t * matrix)
+char Movie_Draw(Movie * m)
 {
+  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(m));
   int32_t intValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -30,7 +31,7 @@ uint32_t Movie_Draw(int32_t * matrix)
     if ((char)matrix[0x5a] != '\0') {
       intValue5 = *matrix;
       Frame_Reset();
-      Scene_Select(matrix + 0x5b,1);
+      Scene_Select((Scene *)(uintptr_t)(matrix + 0x5b), (int)(1));
       intValue1 = matrix[0x453];
       if (intValue1 < matrix[0x452]) {
         if (matrix[intValue1 * 0x1f + 0x7a] + matrix[intValue1 * 0x1f + 0x78] +
@@ -66,7 +67,7 @@ uint32_t Movie_Draw(int32_t * matrix)
                      igi_pointer_float(matrix) * (float)ptrVal3[intValue1 * 0x1f + 0x7e] * 128.0;
                 *(uint32_t *)(*ptrVal6 + 0x24) = *(uint32_t *)(*ptrVal6 + 0x24) | 0x80000;
                 *(int32_t **)(*ptrVal6 + 0x10) = matrix;
-                Text_DrawAlt(*ptrVal6);
+                Text_DrawAlt((Text *)(uintptr_t)(*ptrVal6));
                 intValue5 = intValue5 + 1;
                 ptrVal6 = ptrVal6 + 1;
               } while (intValue5 < ptrVal3[intValue1 * 0x1f + 0x7b]);
@@ -80,5 +81,6 @@ uint32_t Movie_Draw(int32_t * matrix)
     Display_SwapBuffers();
     ptrVal3[8] = ptrVal3[7];
   }
-  return 1;
+  return (char)(1);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_SetBlendStates
  * Module    : core
- * Signature : uint32_t D3DQVertex_SetBlendStates(uint32_t * state)
+ * Signature : void D3DQVertex_SetBlendStates(StripState * st)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_SetBlendStates(uint32_t * state)
+void D3DQVertex_SetBlendStates(StripState * st)
 {
+  uint32_t * state = (uint32_t *)igi_ptr((uintptr_t)(st));
   uint32_t uintValue1;
 
   uintValue1 = *state;
@@ -24,22 +25,23 @@ uint32_t D3DQVertex_SetBlendStates(uint32_t * state)
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,1);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x13,5);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x14,2);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x10) != 0) {
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,1);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x13,1);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x14,4);
-    return 0;
+    return;
   }
   if ((uintValue1 & 0x80000000) == 0) {
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,1);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x13,5);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x14,6);
-    return 0;
+    return;
   }
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,1);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x13,1);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x14,3);
-  return 0;
+  return;
+
 }

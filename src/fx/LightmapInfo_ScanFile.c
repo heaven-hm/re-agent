@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_ScanFile
  * Module    : fx
- * Signature : uint32_t LightmapInfo_ScanFile(uint32_t * entry)
+ * Signature : void LightmapInfo_ScanFile(ScanEntry * e)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t LightmapInfo_ScanFile(uint32_t * entry)
+void LightmapInfo_ScanFile(ScanEntry * e)
 {
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
   int32_t intValue1;
 
   if (*((char *)igi_ptr((uintptr_t)((entry + 2)))) == '\0') {
@@ -25,5 +26,6 @@ uint32_t LightmapInfo_ScanFile(uint32_t * entry)
       globalData_00a83978 = 1;
     }
   }
-  return 0;
+  return;
+
 }

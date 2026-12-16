@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Config
  * Module    : core
- * Signature : uint32_t M16A2_Config(uint32_t task, uint32_t * matrix)
+ * Signature : void M16A2_Config(void * arg1, WeaponConfigMsg * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t M16A2_Config(uint32_t task, uint32_t * matrix)
+void M16A2_Config(void * arg1, WeaponConfigMsg * m)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   char charValue1;
   int32_t find;
   int32_t find2;
@@ -34,7 +36,7 @@ uint32_t M16A2_Config(uint32_t task, uint32_t * matrix)
   uint8_t stackUint_8;
 
   if (*(int32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)) != 0) {
-    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)));
+    Mem_Free((void *)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4))));
     *(uint32_t *)(uintptr_t)(int64_t)((matrix[1] + 0x6e4)) = 0;
   }
   stackBytes_10[0] = globalData_005404e0;
@@ -43,21 +45,21 @@ uint32_t M16A2_Config(uint32_t task, uint32_t * matrix)
   stackBytes_1c[2] = 0x3f800000;
   stackBytes_10[1] = globalData_005404e4;
   stackUint_8 = globalData_005404e8;
-  find = TagItem_Find(*matrix,string_M203_Muzzle_velocity_km_h_005404c0);
+  find = TagItem_Find((Task *)(uintptr_t)(*matrix), (const char *)(uintptr_t)(string_M203_Muzzle_velocity_km_h_005404c0));
   if (find == 0) {
     find = TagItem_AddReal32(*matrix,string_M203_Muzzle_velocity_km_h_005404c0,stackBytes_1c[0]);
   }
-  find2 = TagItem_Find(*matrix,string_M203_Explosion_radius_meters_0054049c);
+  find2 = TagItem_Find((Task *)(uintptr_t)(*matrix), (const char *)(uintptr_t)(string_M203_Explosion_radius_meters_0054049c));
   if (find2 == 0) {
     find2 = TagItem_AddReal32(*matrix,string_M203_Explosion_radius_meters_0054049c,stackBytes_1c[1]);
   }
-  find3 = TagItem_Find(*matrix,string_M203_Activate_radius_meters_0054047c);
+  find3 = TagItem_Find((Task *)(uintptr_t)(*matrix), (const char *)(uintptr_t)(string_M203_Activate_radius_meters_0054047c));
   if (find3 == 0) {
     find3 = TagItem_AddReal32(*matrix,string_M203_Activate_radius_meters_0054047c,stackBytes_1c[2]);
   }
-  find4 = TagItem_Find(*matrix,string_M203_Model_0054046c);
+  find4 = TagItem_Find((Task *)(uintptr_t)(*matrix), (const char *)(uintptr_t)(string_M203_Model_0054046c));
   if (find4 == 0) {
-    find4 = TagItem_AddString16(*matrix,string_M203_Model_0054046c,stackBytes_1c + 3);
+    find4 = TagItem_AddString16((Task *)(uintptr_t)(*matrix), (const char *)(uintptr_t)(string_M203_Model_0054046c), (const char *)(uintptr_t)(stackBytes_1c + 3));
   }
   stackBytes_1c[0] = *(uint32_t *)(find + 0x124);
   stackBytes_1c[1] = *(uint32_t *)(find2 + 0x124);
@@ -94,5 +96,6 @@ uint32_t M16A2_Config(uint32_t task, uint32_t * matrix)
     uintPtr10 = uintPtr10 + 1;
     uintPtr12 = uintPtr12 + 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Body_Reset
  * Module    : human
- * Signature : uint32_t Body_Reset(int32_t valueB)
+ * Signature : void Body_Reset(Body * b)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Body_Reset(int32_t valueB)
+void Body_Reset(Body * b)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
   *(uint32_t *)(valueB + 0x18) = 0;
   *(uint32_t *)(valueB + 0x1c) = 0;
   *(uint32_t *)(valueB + 0x20) = 0;
@@ -35,5 +36,6 @@ uint32_t Body_Reset(int32_t valueB)
   *(uint32_t *)(valueB + 8) = 0;
   *(uint32_t *)(valueB + 0x5c) = 0;
   *(uint32_t *)(valueB + 0x60) = 0;
-  return 0;
+  return;
+
 }

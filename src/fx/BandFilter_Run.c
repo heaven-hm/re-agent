@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_Run
  * Module    : fx
- * Signature : uint32_t BandFilter_Run(int32_t task)
+ * Signature : void BandFilter_Run(BandFilter * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t BandFilter_Run(int32_t task)
+void BandFilter_Run(BandFilter * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   float floatValue2;
   long double floatValue3;
@@ -36,12 +37,13 @@ uint32_t BandFilter_Run(int32_t task)
   }
   if (*(int32_t *)(task + 0x58) < *(int32_t *)(task + 0x5c)) {
     *(int32_t *)(task + 0x58) = *(int32_t *)(task + 0x58) + 1;
-    return 0;
+    return;
   }
-  floatValue3 = (long double)Random_Float(&globalData_00935bf0);
+  floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00935bf0));
   stackUint_8 = (uint32_t)(int64_t)ROUND(floatValue3 * (long double)*(int32_t *)(task + 0x5c) * (long double)0.7);
   *(uint32_t *)(task + 0x58) = stackUint_8;
-  floatValue3 = (long double)Random_Float(&globalData_00935bf0);
+  floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00935bf0));
   *(float *)(task + 0x24) = (float)(floatValue3 * (long double)*(float *)(task + 0x28));
-  return 0;
+  return;
+
 }

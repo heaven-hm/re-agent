@@ -189,7 +189,7 @@ label_004944fd:
   if (stackBytes_50[3] == 0) {
     piStack_f4 = (int32_t *)(uintptr_t)(int64_t)(string_Couldn_t_find_zbuffer_format_005437e0);
     piStack_f8 = (int32_t *)0x494571;
-    Error_Show();
+    Error_Show((const char *)(uintptr_t)(""));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );

@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_Open
  * Module    : anim
- * Signature : uint32_t AnimTask_Open(void)
+ * Signature : void AnimTask_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_Open(void)
+void AnimTask_Open(void)
 {
   uint32_t type;
 
@@ -41,5 +41,6 @@ uint32_t AnimTask_Open(void)
   ParamType_SetOp(globalData_0054e1e4,type);
   type = ParamOp_ArgCount(AnimData_ArgCount);
   ParamType_SetOp(globalData_0054e1e4,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetDrawBoneMethod
  * Module    : render
- * Signature : uint32_t Mesh3D_GetDrawBoneMethod(void)
+ * Signature : int Mesh3D_GetDrawBoneMethod(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_GetDrawBoneMethod(void)
+int Mesh3D_GetDrawBoneMethod(void)
 {
-  return globalData_00b81880;
+  return (int)(globalData_00b81880);
+
 }

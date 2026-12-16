@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_Create
  * Module    : patrolpath
- * Signature : uint32_t PatrolPath_Create(int32_t param)
+ * Signature : void PatrolPath_Create(PatrolPath * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "patrolpath.h"
 
-uint32_t PatrolPath_Create(int32_t param)
+void PatrolPath_Create(PatrolPath * p)
 {
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   *((uint32_t *)igi_ptr((uintptr_t)((param + 0x28)))) = 0xffffffff;
   *((uint8_t *)igi_ptr((uintptr_t)((param + 0x30)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((param + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((param + 0x20)))) = 0;
-  return 0;
+  return;
+
 }

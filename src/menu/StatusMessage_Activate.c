@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Activate
  * Module    : menu
- * Signature : uint32_t StatusMessage_Activate(int32_t matrix)
+ * Signature : void StatusMessage_Activate(StatusMessage * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,26 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessage_Activate(int32_t matrix)
+void StatusMessage_Activate(StatusMessage * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(matrix + 0x1d5) == '\0') {
     *(uint8_t *)(matrix + 0x1d5) = 1;
-    Task_GetName(stackBytes_c0,matrix);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(matrix));
     Game_DataSymbolLoad(stackBytes_80,string_s_isSendt_00540afc,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,matrix + 0x1d4);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(matrix + 0x1d4));
     Game_DataSymbolLoad(stackBytes_80,string_s_nTickSendt_00540aec,stackBytes_c0);
-    Script_RegisterInt(stackBytes_80,matrix + 0x1c8);
+    Script_RegisterInt((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(matrix + 0x1c8));
     Game_DataSymbolLoad(stackBytes_80,string_s_isFinishedDisplay_00540ad4,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,matrix + 0x1d6);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(matrix + 0x1d6));
     Game_DataSymbolLoad(stackBytes_80,string_s_nFinishedDisplay_00540ac0,stackBytes_c0);
-    Script_RegisterInt(stackBytes_80,matrix + 0x1cc);
+    Script_RegisterInt((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(matrix + 0x1cc));
     Game_DataSymbolLoad(stackBytes_80,string_s_nTicksSinceFinishedDisplay_00540aa0,stackBytes_c0);
-    Script_RegisterInt(stackBytes_80,matrix + 0x1d0);
+    Script_RegisterInt((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(matrix + 0x1d0));
   }
-  return 0;
+  return;
+
 }

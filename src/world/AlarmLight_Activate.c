@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Activate
  * Module    : world
- * Signature : uint32_t AlarmLight_Activate(int32_t alphaAngle)
+ * Signature : void AlarmLight_Activate(AlarmLight * al)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "world.h"
 
-uint32_t AlarmLight_Activate(int32_t alphaAngle)
+void AlarmLight_Activate(AlarmLight * al)
 {
+  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(al));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(alphaAngle + 0x1a2) == '\0') {
     *(uint8_t *)(alphaAngle + 0x1a2) = 1;
-    Task_GetName(stackBytes_c0,alphaAngle);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(alphaAngle));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,alphaAngle + 0x1a0);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(alphaAngle + 0x1a0));
     Game_DataSymbolLoad(stackBytes_80,string_s_isDestroyed_0053c2c0,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,alphaAngle + 0x1a1);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(alphaAngle + 0x1a1));
   }
-  return 0;
+  return;
+
 }

@@ -25,7 +25,7 @@ uint32_t Asm_Error(uint32_t param1, uint32_t param2, uint32_t param3)
     (*globalData_00a43ed8)(localVar_400,globalData_00a43ec0);
     return 0;
   }
-  Error_Show(&globalData_0053f730,localVar_400);
+  Error_Show((const char *)(uintptr_t)(&globalData_0053f730), localVar_400);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

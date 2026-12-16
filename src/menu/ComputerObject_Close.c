@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_Close
  * Module    : menu
- * Signature : uint32_t ComputerObject_Close(void)
+ * Signature : void ComputerObject_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_Close(void)
+void ComputerObject_Close(void)
 {
   uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_0053f582);
   TaskEvent_Free(globalData_0053f583);
   TaskEvent_Free(globalData_0053f584);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f580) & 0xFFFFULL))));
-  return 0;
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f580) & 0xFFFFULL)))));
+  return;
+
 }

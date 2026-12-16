@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_Init
  * Module    : menu
- * Signature : uint32_t DialogWindow_Init(void)
+ * Signature : void DialogWindow_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t DialogWindow_Init(void)
+void DialogWindow_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -45,15 +45,15 @@ uint32_t DialogWindow_Init(void)
   TaskType_SetHandler(globalData_00539c28,type);
   type = Param_GetChangedEvent(DialogWindow_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00539c28) & 0xFFFFULL))),type);
-  type = MenuWindow_GetLoadEvent(MenuWindow_ForwardLoad);
+  type = MenuWindow_GetLoadEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00539c28) & 0xFFFFULL))),type);
-  type = MenuWindow_GetSaveEvent(MenuWindow_ForwardSave);
+  type = MenuWindow_GetSaveEvent();
   TaskType_SetHandler2(globalData_00539c28,type);
   type = Level_GetActivateEvent(Task_Nothing);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00539c28) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(Task_Nothing);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00539c28) & 0xFFFFULL))),type);
-  globalData_0057bb88 = ParamTable_New(5);
+  globalData_0057bb88 = ParamTable_New((int)(5));
   type = Param_Int32(7,&globalData_0057bb80);
   ParamTable_Add(globalData_0057bb88,localVar_5c,localVar_3c,type);
   type = Param_Int32(7,&globalData_0057bb80);
@@ -64,5 +64,6 @@ uint32_t DialogWindow_Init(void)
   ParamTable_Add(globalData_0057bb88,localVar_5c,localVar_30,type);
   type = Param_Bool8(7,&globalData_0057bb80);
   ParamTable_Add(globalData_0057bb88,localVar_5c,localVar_3,type);
-  return 0;
+  return;
+
 }

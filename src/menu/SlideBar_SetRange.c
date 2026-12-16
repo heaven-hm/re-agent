@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_SetRange
  * Module    : menu
- * Signature : uint32_t SlideBar_SetRange(int32_t slideBar, uint32_t coordX, uint32_t coordY, uint32_t weight, int32_t handle, uint32_t steps)
+ * Signature : void SlideBar_SetRange(SlideBar * sb, int x, int y, int w, int h, int arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_SetRange(int32_t slideBar, uint32_t coordX, uint32_t coordY, uint32_t weight, int32_t handle, uint32_t steps)
+void SlideBar_SetRange(SlideBar * sb, int x, int y, int w, int h, int arg6)
 {
+  int32_t slideBar = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sb)))));
+  uint32_t coordX = (uint32_t)(x);
+  uint32_t coordY = (uint32_t)(y);
+  uint32_t weight = (uint32_t)(w);
+  int32_t handle = (int32_t)(h);
+  uint32_t steps = (uint32_t)(arg6);
   *((uint32_t *)igi_ptr((uintptr_t)((slideBar + 0x20)))) = coordX;
   *((uint32_t *)igi_ptr((uintptr_t)((slideBar + 0x24)))) = coordY;
   *((int32_t *)igi_ptr((uintptr_t)((slideBar + 0x2c)))) = handle;
@@ -24,5 +30,6 @@ uint32_t SlideBar_SetRange(int32_t slideBar, uint32_t coordX, uint32_t coordY, u
        ((handle - *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((slideBar + 0x9c)))) + 0x2c))))) -
        *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((slideBar + 0x98)))) + 0x2c))))) + -6;
   *((uint32_t *)igi_ptr((uintptr_t)((slideBar + 0x248)))) = steps;
-  return 0;
+  return;
+
 }

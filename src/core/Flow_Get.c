@@ -3,7 +3,7 @@
  *
  * Name      : Flow_Get
  * Module    : core
- * Signature : uint32_t Flow_Get(void)
+ * Signature : Flow * Flow_Get(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Flow_Get(void)
+Flow * Flow_Get(void)
 {
-  return globalData_00567c8c;
+  return (Flow *)igi_guest_ptr((uint32_t)(globalData_00567c8c));
+
 }

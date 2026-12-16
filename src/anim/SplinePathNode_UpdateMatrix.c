@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_UpdateMatrix
  * Module    : anim
- * Signature : uint32_t SplinePathNode_UpdateMatrix(double num)
+ * Signature : void SplinePathNode_UpdateMatrix(SplinePathNode * n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathNode_UpdateMatrix(double num)
+void SplinePathNode_UpdateMatrix(SplinePathNode * n)
 {
+  double num = (double)igi_guest_addr((const void *)(n));
   float floatValue1;
   int32_t intValue2;
   char zero;
@@ -50,7 +51,7 @@ uint32_t SplinePathNode_UpdateMatrix(double num)
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x54)) = 0;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x58)) = 0x3f800000;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x5c)) = 0;
-    return 0;
+    return;
   }
   floatValue4 = (long double)*(double *)(uintptr_t)(int64_t)(((int32_t)num + 0x78));
   floatValue5 = (long double)*(double *)(uintptr_t)(int64_t)(((int32_t)num + 0x80));
@@ -142,5 +143,6 @@ uint32_t SplinePathNode_UpdateMatrix(double num)
   *(float *)(intValue2 + 0x3c) = (float)floatValue4;
   *(float *)(intValue2 + 0x4c) = localVar_2c;
   *(float *)(intValue2 + 0x58) = localVar_28;
-  return 0;
+  return;
+
 }

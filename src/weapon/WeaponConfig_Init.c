@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfig_Init
  * Module    : weapon
- * Signature : uint32_t WeaponConfig_Init(void)
+ * Signature : void WeaponConfig_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponConfig_Init(void)
+void WeaponConfig_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -92,16 +92,16 @@ uint32_t WeaponConfig_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005384c2) & 0xFFFFULL))),rootType);
   rootType = Param_GetTableEvent(WeaponConfig_GetParams);
   TaskType_SetHandler(globalData_005384c2,rootType);
-  ParamEnum_Init(&globalData_005690e0);
-  ParamEnum_AddConstants(&globalData_005690e0,string_HUMANAI_DETECTIONEVENT_RANGE_005384d0);
-  ParamEnum_Init(&globalData_005691f0);
-  ParamEnum_AddConstants(&globalData_005691f0,string_TASKTYPE_005384c4);
-  _globalData_00569204 = ParamTable_New(2);
+  ParamEnum_Init((ParamEnum *)(uintptr_t)(&globalData_005690e0));
+  ParamEnum_AddConstants((ParamEnum *)(uintptr_t)(&globalData_005690e0), (const char *)(uintptr_t)(string_HUMANAI_DETECTIONEVENT_RANGE_005384d0));
+  ParamEnum_Init((ParamEnum *)(uintptr_t)(&globalData_005691f0));
+  ParamEnum_AddConstants((ParamEnum *)(uintptr_t)(&globalData_005691f0), (const char *)(uintptr_t)(string_TASKTYPE_005384c4));
+  _globalData_00569204 = ParamTable_New((int)(2));
   rootType = Param_PushButton(6,0);
   ParamTable_Add(_globalData_00569204,localVar_124,&localVar_104,rootType);
   rootType = Param_String256(2,0);
   ParamTable_Add(_globalData_00569204,localVar_124,localVar_103,rootType);
-  globalData_00569208 = ParamTable_New(0x32);
+  globalData_00569208 = ParamTable_New((int)(0x32));
   rootType = Param_Int32(3,0);
   ParamTable_Add(globalData_00569208,localVar_82c,localVar_80c,rootType);
   rootType = Param_String256(3,0);
@@ -205,5 +205,6 @@ uint32_t WeaponConfig_Init(void)
   ParamTable_Add(globalData_00569208,localVar_82c,localVar_134,rootType);
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_00569208,localVar_82c,localVar_130,rootType);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Delete
  * Module    : render
- * Signature : uint32_t TextureModifier_Delete(int32_t timer)
+ * Signature : void TextureModifier_Delete(TextureModifier * tm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t TextureModifier_Delete(int32_t timer)
+void TextureModifier_Delete(TextureModifier * tm)
 {
+  int32_t timer = (int32_t)igi_guest_addr((const void *)(tm));
   int32_t intValue1;
   int32_t intValue2;
 
@@ -29,5 +30,6 @@ uint32_t TextureModifier_Delete(int32_t timer)
     globalData_00a7ad08 = globalData_00a7ad08 + -1;
   }
   DynCube_Remove(*(uint32_t *)(timer + 0x68),timer);
-  return 0;
+  return;
+
 }

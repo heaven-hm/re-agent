@@ -3,7 +3,7 @@
  *
  * Name      : Body_ApplyImpulse
  * Module    : human
- * Signature : uint32_t Body_ApplyImpulse(int32_t valueB, float * matrix, float * num, float * result, double dot, uint32_t unused, double bounce)
+ * Signature : void Body_ApplyImpulse(Body * b, const float * M, const float * n, const float * r, float arg5, float arg6, float arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,15 @@
  */
 #include "human.h"
 
-uint32_t Body_ApplyImpulse(int32_t valueB, float * matrix, float * num, float * result, double dot, uint32_t unused, double bounce)
+void Body_ApplyImpulse(Body * b, const float * M, const float * n, const float * r, float arg5, float arg6, float arg7)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  float * matrix = (float *)igi_ptr((uintptr_t)(M));
+  float * num = (float *)igi_ptr((uintptr_t)(n));
+  float * result = (float *)igi_ptr((uintptr_t)(r));
+  double dot = (double)(arg5);
+  uint32_t unused = (uint32_t)(arg6);
+  double bounce = (double)(arg7);
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -42,8 +49,7 @@ uint32_t Body_ApplyImpulse(int32_t valueB, float * matrix, float * num, float * 
   float localVar_8;
 
   floatValue10 = *(float *)(valueB + 4);
-  Matrix_SetScale(&localVar_28,*(uint32_t *)(valueB + 0xc),*(uint32_t *)(valueB + 0x10),
-              *(uint32_t *)(valueB + 0x14));
+  Matrix_SetScale((Matrix *)(uintptr_t)(&localVar_28), (float)(*(uint32_t *)(valueB + 0xc)), (float)(*(uint32_t *)(valueB + 0x10)), (float)(*(uint32_t *)(valueB + 0x14)));
   floatValue2 = result[1] * num[2] - num[1] * result[2];
   floatValue5 = -(*result * num[2] - *num * result[2]);
   floatValue6 = num[1] * *result - *num * result[1];
@@ -99,6 +105,7 @@ uint32_t Body_ApplyImpulse(int32_t valueB, float * matrix, float * num, float * 
   *(float *)(valueB + 0x18) = *(float *)(valueB + 0x18) + floatValue12 * *(float *)(valueB + 4);
   *(float *)(valueB + 0x1c) = *(float *)(valueB + 0x1c) + floatValue13 * *(float *)(valueB + 4);
   *(float *)(valueB + 0x20) = *(float *)(valueB + 0x20) + floatValue11 * *(float *)(valueB + 4);
-  Body_Update(valueB);
-  return 0;
+  Body_Update((Body *)(uintptr_t)(valueB));
+  return;
+
 }

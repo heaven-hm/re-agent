@@ -13,6 +13,8 @@ import json
 import os
 import struct
 import subprocess
+import threading
+import time
 from pathlib import Path
 
 RETAIL_US_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
@@ -106,6 +108,7 @@ class Emu:
         igi1_bin: Path | None = None,
         exe_path: Path | None = None,
         extra_env: dict[str, str] | None = None,
+        args: list[str] | None = None,
     ) -> None:
         self.igi1_bin = igi1_bin or find_igi1_binary()
         self.exe_path = exe_path or find_retail_exe()
@@ -120,7 +123,7 @@ class Emu:
             env.update(extra_env)
 
         self._proc = subprocess.Popen(
-            [str(self.igi1_bin)],
+            [str(self.igi1_bin), *(args or [])],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -132,11 +135,34 @@ class Emu:
         if not banner.startswith("READY "):
             stderr = self._proc.stderr.read() if self._proc.stderr else ""
             raise RuntimeError(f"igi1 difftest server failed to start: {banner!r}\n{stderr}")
+        self._stderr_lines: list[str] = []
+        self._stderr_lock = threading.Lock()
+        self._stderr_thread = threading.Thread(target=self._drain_stderr, daemon=True)
+        self._stderr_thread.start()
         self._funcs_by_name: dict[str, ActiveFunc] = {}
         self._funcs_by_addr: dict[int, ActiveFunc] = {}
         for fn in self.list_active():
             self._funcs_by_name[fn.name] = fn
             self._funcs_by_addr[fn.addr] = fn
+
+    def _drain_stderr(self) -> None:
+        assert self._proc.stderr is not None
+        for line in self._proc.stderr:
+            with self._stderr_lock:
+                self._stderr_lines.append(line)
+
+    def stderr_text(self) -> str:
+        with self._stderr_lock:
+            return "".join(self._stderr_lines)
+
+    def wait_stderr(self, predicate, timeout: float = 2.0) -> str:
+        """Return stderr text once predicate(text) is true or timeout expires."""
+        deadline = time.monotonic() + timeout
+        while True:
+            text = self.stderr_text()
+            if predicate(text) or time.monotonic() >= deadline:
+                return text
+            time.sleep(0.01)
 
     def _readline(self) -> str:
         assert self._proc.stdout is not None
@@ -323,3 +349,30 @@ class Emu:
                 f"src_eax=0x{res.eax:08X} retail_eax=0x{res.retail_eax:08X} {res.detail}"
             )
         return res
+
+    def call_src(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
+        if isinstance(target, ActiveFunc):
+            fn = target
+        elif isinstance(target, str):
+            fn = self.by_name(target)
+        else:
+            fn = self._funcs_by_addr.get(
+                target,
+                ActiveFunc(target, "raw", f"0x{target:08X}", 0xFFFFFFFF, len(args), 0),
+            )
+        mask = fn.ret_mask if ret_mask is None else ret_mask
+        arg_hex = " ".join(f"{(a & 0xFFFFFFFF):08X}" for a in args)
+        cmd = f"CALL_SRC {fn.addr:08X} {mask:08X}" + (f" {arg_hex}" if arg_hex else "")
+        resp = self._cmd(cmd)
+        if resp.startswith("OK "):
+            kv = dict(tok.split("=", 1) for tok in resp.split()[1:])
+            eax = int(kv["eax"], 16)
+            return DiffResult("IDENTICAL", eax=eax, retail_eax=eax, writes=0)
+        if resp.startswith("FAULT "):
+            return DiffResult("FAULT", detail=resp[6:])
+        if resp.startswith("DIFFERENT "):
+            parts = resp.split(maxsplit=2)
+            seax = int(parts[1].split("=", 1)[1], 16)
+            detail = parts[2] if len(parts) > 2 else ""
+            return DiffResult("DIFFERENT", eax=seax, retail_eax=0, detail=detail)
+        raise RuntimeError(f"Unexpected CALL_SRC response for {fn.name}: {resp}")

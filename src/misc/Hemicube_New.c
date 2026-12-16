@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_New
  * Module    : misc
- * Signature : int32_t * Hemicube_New(int32_t size)
+ * Signature : Hemicube * Hemicube_New(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-int32_t * Hemicube_New(int32_t size)
+Hemicube * Hemicube_New(int arg1)
 {
+  int32_t size = (int32_t)(arg1);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -108,5 +109,6 @@ int32_t * Hemicube_New(int32_t size)
     } while (localVar_4 < size / 2);
   }
   Mem_PopMode();
-  return ptrVal5;
+  return (Hemicube *)(ptrVal5);
+
 }

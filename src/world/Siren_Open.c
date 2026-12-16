@@ -3,7 +3,7 @@
  *
  * Name      : Siren_Open
  * Module    : world
- * Signature : uint32_t Siren_Open(void)
+ * Signature : void Siren_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t Siren_Open(void)
+void Siren_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -42,15 +42,16 @@ uint32_t Siren_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c214) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(Siren_RemoveSymbols);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c214) & 0xFFFFULL))),type);
-  type = Sound_GetInfoEvent(Siren_GetSoundSource);
+  type = Sound_GetInfoEvent();
   TaskType_SetHandler(globalData_0057c214,type);
-  type = ExplodeObject_GetParams(3);
-  globalData_0057c21c = ParamTable_Extend(type);
+  type = ExplodeObject_GetParams();
+  globalData_0057c21c = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057c21c,localVar_2d8,localVar_a0,type);
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057c21c,localVar_2d8,localVar_80,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057c21c,localVar_2d8,localVar_60,type);
-  return 0;
+  return;
+
 }

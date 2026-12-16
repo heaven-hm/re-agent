@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetWinInput
  * Module    : core
- * Signature : uint32_t AppContext_SetWinInput(uint32_t enabled)
+ * Signature : void AppContext_SetWinInput(int on)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t AppContext_SetWinInput(uint32_t enabled)
+void AppContext_SetWinInput(int on)
 {
+  uint32_t enabled = (uint32_t)(on);
   globalData_005c8be0 = enabled;
-  return 0;
+  return;
+
 }

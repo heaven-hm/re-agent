@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_UpdateBone
  * Module    : anim
- * Signature : uint32_t BoneObj_UpdateBone(float * matrix, float * priorityQueue, float * ppos, int32_t valueB, int32_t inherited)
+ * Signature : void BoneObj_UpdateBone(const Matrix * m, const Quat * pq, const Vec3f * arg3, Bone * b, BlendNode * arg5)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_UpdateBone(float * matrix, float * priorityQueue, float * ppos, int32_t valueB, int32_t inherited)
+void BoneObj_UpdateBone(const Matrix * m, const Quat * pq, const Vec3f * arg3, Bone * b, BlendNode * arg5)
 {
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  float * priorityQueue = (float *)igi_ptr((uintptr_t)(pq));
+  float * ppos = (float *)igi_ptr((uintptr_t)(arg3));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  int32_t inherited = (int32_t)igi_guest_addr((const void *)(arg5));
   float floatValue1;
   uint32_t uintValue2;
   float floatValue3;
@@ -50,10 +55,10 @@ uint32_t BoneObj_UpdateBone(float * matrix, float * priorityQueue, float * ppos,
        matrix[1] * *(float *)(valueB + 0xc) + matrix[2] * *(float *)(valueB + 0x10) + *ppos;
   *(float *)(valueB + 0x1c) = localVar_28[1] + ppos[1];
   *(float *)(valueB + 0x20) = localVar_28[2] + ppos[2];
-  nodeOrientation = BoneObj_GetNodeOrientation(localVar_28,valueB,localVar_38);
+  nodeOrientation = BoneObj_GetNodeOrientation((Quat *)(uintptr_t)(localVar_28), (Bone *)(uintptr_t)(valueB), (BlendNode *)(uintptr_t)(localVar_38));
   if (nodeOrientation == -1) {
     uintValue2 = *(uint32_t *)(valueB + 4);
-    nodeOrientation = BoneObj_GetNodeOrientation(localVar_28,valueB,inherited);
+    nodeOrientation = BoneObj_GetNodeOrientation((Quat *)(uintptr_t)(localVar_28), (Bone *)(uintptr_t)(valueB), (BlendNode *)(uintptr_t)(inherited));
     *(uint32_t *)(valueB + 4) = uintValue2;
   }
   if (nodeOrientation == 0) {
@@ -150,5 +155,6 @@ uint32_t BoneObj_UpdateBone(float * matrix, float * priorityQueue, float * ppos,
   for (nodeOrientation = *(int32_t *)(valueB + 0x78); nodeOrientation != 0; nodeOrientation = *(int32_t *)(nodeOrientation + 0x7c)) {
     ((uint32_t (*)())BoneObj_UpdateBone)((float *)(valueB + 0x24),localVar_28,(float *)(valueB + 0x18),nodeOrientation,inherited);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_Close
  * Module    : anim
- * Signature : uint32_t BoneDynCubeObj_Close(void)
+ * Signature : void BoneDynCubeObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t BoneDynCubeObj_Close(void)
+void BoneDynCubeObj_Close(void)
 {
-  TaskType_Free(globalData_00548618);
+  TaskType_Free((uint16_t)(globalData_00548618));
   globalData_00548618 = 0x181;
   TaskEvent_Free(globalData_0054861a);
   globalData_0054861a = 0xff;
-  return 0;
+  return;
+
 }

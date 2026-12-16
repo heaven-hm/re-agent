@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyFlyRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_BodyFlyRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_BodyFlyRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_BodyFlyRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_BodyFlyRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   float floatValue2;
   float floatValue3;
@@ -37,7 +39,7 @@ uint32_t HumanPlayer_BodyFlyRun(int32_t stateMachine, int32_t human)
   float stackFloat_10;
   float stackFloat_c;
 
-  HumanView_GetMatrix(&stackFloat_28,*(uint32_t *)(human + 0x4ec));
+  HumanView_GetMatrix((Matrix *)(uintptr_t)(&stackFloat_28), (HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
   uintValue1 = *(uint32_t *)(stateMachine + 8);
   stackFloat_48 = 0.0;
   stackFloat_44 = 0.0;
@@ -73,7 +75,7 @@ uint32_t HumanPlayer_BodyFlyRun(int32_t stateMachine, int32_t human)
     floatValue3 = 10.0;
   }
   if (((floatValue2 == 0.0) && (stackFloat_48 == 0.0)) && (stackFloat_44 == 0.0)) {
-    return 0;
+    return;
   }
   uintPtr7 = (uint32_t *)(human + 0x20);
   uintPtr8 = &stackUint_40;
@@ -94,5 +96,6 @@ uint32_t HumanPlayer_BodyFlyRun(int32_t stateMachine, int32_t human)
   stackDouble_30 = (double)(floatValue3 * stackFloat_44 + (float)stackDouble_30);
   world = Game_GetWorld(human,&stackUint_40,*(uint32_t *)(human + 0xa0));
   DynCube_Move(world);
-  return 0;
+  return;
+
 }

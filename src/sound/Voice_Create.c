@@ -37,7 +37,7 @@ int32_t Voice_Create(uint32_t param1, uint32_t param2, uint32_t param3)
   if (((globalData_006840e9 != '\0') &&
       (intValue2 = Sound_Find(param1,param2), intValue1 = globalData_006840f8, intValue2 != 0)) &&
      (globalData_006840f8 != 0)) {
-    Voice_Unlink(globalData_006840f8,&globalData_006840f8);
+    Voice_Unlink((Voice *)(uintptr_t)(globalData_006840f8), (Voice **)(uintptr_t)(&globalData_006840f8));
     *(int32_t *)(intValue1 + 0xc) = intValue2;
     *(uint32_t *)(intValue1 + 8) = param3;
     switch(igi_float_bits(*(uint16_t *)(intValue2 + 0x14))) {
@@ -68,7 +68,7 @@ int32_t Voice_Create(uint32_t param1, uint32_t param2, uint32_t param3)
         open_004B1510 = File_Open_004B1510(*(uint32_t *)(intValue2 + 0x28),&globalData_0053b604);
         *(int32_t *)(intValue1 + 0x18) = open_004B1510;
         if (open_004B1510 != 0) {
-          File_Seek(open_004B1510,0x14,0);
+          File_Seek((File *)(uintptr_t)(open_004B1510), (int)(0x14), (int)(0));
           File_Flush(*(uint32_t *)(intValue1 + 0x18));
           *(uint32_t *)(intValue1 + 0x3c) = 0;
           *(uint32_t *)(intValue1 + 0x24) = 0;
@@ -79,7 +79,7 @@ int32_t Voice_Create(uint32_t param1, uint32_t param2, uint32_t param3)
           *(uint8_t *)(intValue1 + 0x38) = 0;
           *(uint32_t *)(intValue1 + 0x1c) = globalData_00c28c5c;
           *(int32_t *)(intValue1 + 0x34) = (*(int32_t *)(intValue2 + 0x1c) * 4000) / 2000;
-          Voice_Fill(intValue1,(((*(int32_t *)(intValue2 + 0x1c) * 4000) / 1000) * 9) / 10);
+          Voice_Fill((Voice *)(uintptr_t)(intValue1), (int)((((*(int32_t *)(intValue2 + 0x1c) * 4000) / 1000) * 9) / 10));
           goto switchTable_004968c5_default;
         }
         ptrVal6 = *(int32_t **)(intValue1 + 0x10);
@@ -94,10 +94,10 @@ int32_t Voice_Create(uint32_t param1, uint32_t param2, uint32_t param3)
       break;
     default:
 switchTable_004968c5_default:
-      Sound_ListPush(intValue1,&globalData_006840f4);
+      Sound_ListPush((SoundNode *)(uintptr_t)(intValue1), (SoundNode **)(uintptr_t)(&globalData_006840f4));
       return intValue1;
     }
-    Sound_ListPush(intValue1,&globalData_006840f8);
+    Sound_ListPush((SoundNode *)(uintptr_t)(intValue1), (SoundNode **)(uintptr_t)(&globalData_006840f8));
   }
   return 0;
 }

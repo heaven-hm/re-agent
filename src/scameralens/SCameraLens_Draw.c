@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Draw
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_Draw(double length)
+ * Signature : void SCameraLens_Draw(SCameraLens * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_Draw(double length)
+void SCameraLens_Draw(SCameraLens * l)
 {
+  double length = (double)igi_guest_addr((const void *)(l));
   int32_t intValue1;
   float floatValue2;
   uint32_t type;
@@ -39,11 +40,11 @@ uint32_t SCameraLens_Draw(double length)
   floatValue2 = length;
   intValue1 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)length + 0x25d0));
   if (*(char *)(intValue1 + 0x168) != '\0') {
-    Model_GetPoint(&stackDouble_18,length,0);
+    Model_GetPoint((int *)(uintptr_t)(&stackDouble_18), (ModelTask *)(uintptr_t)(length), (int)(0));
     stackDouble_18 = stackDouble_18 + *(double *)(uintptr_t)(int64_t)(((int32_t)floatValue2 + 0x20));
     stackDouble_10 = stackDouble_10 + *(double *)(uintptr_t)(int64_t)(((int32_t)floatValue2 + 0x28));
     stackDouble_8 = stackDouble_8 + *(double *)(uintptr_t)(int64_t)(((int32_t)floatValue2 + 0x30));
-    TransContext_Project(&stackFloat_38,&length,&stackDouble_18);
+    TransContext_Project((float *)(uintptr_t)(&stackFloat_38), (float *)(uintptr_t)(&length), (const double *)(uintptr_t)(&stackDouble_18));
     if (0.0 < length) {
       if ((*(char *)(intValue1 + 0x169) == '\0') && (*(int32_t *)(intValue1 + 0x16c) == 0)) {
         stackUint_4c = 0;
@@ -71,19 +72,18 @@ uint32_t SCameraLens_Draw(double length)
           stackFloat_3c = 1433.6;
         }
       }
-      TransContext_ScaleSize(&stackFloat_40,&stackFloat_40,length);
+      TransContext_ScaleSize((float *)(uintptr_t)(&stackFloat_40), (const float *)(uintptr_t)(&stackFloat_40), (float)(length));
       stackFloat_30 = stackFloat_38 - stackFloat_40;
       stackFloat_24 = stackFloat_34 - stackFloat_3c;
       stackFloat_28 = stackFloat_38 + stackFloat_40;
       stackFloat_2c = stackFloat_34 + stackFloat_3c;
       stackFloat_20 = stackFloat_30;
       stackFloat_1c = stackFloat_24;
-      QVertex_DrawQuadEx(globalData_0057c17c + 0x18,stackFloat_30,stackFloat_24,stackFloat_28,stackFloat_24,stackFloat_30,
-                          stackFloat_2c,stackFloat_28,stackFloat_2c,stackUint_4c,stackUint_50,0,length,0x3f000000,0,
-                          0x1040008,0);
+      QVertex_DrawQuadEx((Sprite *)(uintptr_t)(globalData_0057c17c + 0x18), (float)(stackFloat_30), (float)(stackFloat_24), (float)(stackFloat_28), (float)(stackFloat_24), (float)(stackFloat_30), (float)(stackFloat_2c), (float)(stackFloat_28), (float)(stackFloat_2c), (float)(stackUint_4c), (float)(stackUint_50), (float)(0), (float)(length), (float)(0x3f000000), (int)(0), (unsigned int)(0x1040008), (int)(0));
     }
   }
   type = RigidDynCubeObj_GetType();
   (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(floatValue2,0);
-  return 0;
+  return;
+
 }

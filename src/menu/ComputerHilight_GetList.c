@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_GetList
  * Module    : menu
- * Signature : uint32_t ComputerHilight_GetList(void)
+ * Signature : QTaskList * ComputerHilight_GetList(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_GetList(void)
+QTaskList * ComputerHilight_GetList(void)
 {
-  return globalData_005bdc80;
+  return (QTaskList *)igi_guest_ptr((uint32_t)(globalData_005bdc80));
+
 }

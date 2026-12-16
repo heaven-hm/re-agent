@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_GetEvent
  * Module    : ai
- * Signature : uint32_t AIGraph_GetEvent(void)
+ * Signature : uint8_t AIGraph_GetEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_GetEvent(void)
+uint8_t AIGraph_GetEvent(void)
 {
   if (globalData_0054e83e == -1) {
     globalData_0054e83e = TaskEvent_Alloc(0);
   }
-  return 0;
+  return (uint8_t)(0);
+
 }

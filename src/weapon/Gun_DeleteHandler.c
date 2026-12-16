@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DeleteHandler
  * Module    : weapon
- * Signature : uint32_t Gun_DeleteHandler(int32_t group)
+ * Signature : void Gun_DeleteHandler(Gun * g)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,32 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_DeleteHandler(int32_t group)
+void Gun_DeleteHandler(Gun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t listeners;
 
-  listeners = Camera_GetListeners(group);
-  QTaskList_Remove(listeners);
-  Gun_RemoveFromWorld(group);
+  listeners = Camera_GetListeners();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(listeners)), (void *)(uintptr_t)((void *)0));
+  Gun_RemoveFromWorld((Gun *)(uintptr_t)(group));
   if (**(int32_t **)(group + 0x130) != 0) {
-    GunShot_Release(**(int32_t **)(group + 0x130),1);
+    GunShot_Release((GunShot *)(uintptr_t)(**(int32_t **)(group + 0x130)), (int)(1));
   }
-  TaskRef_Remove(*(uint32_t *)(group + 0x130));
+  TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(group + 0x130)));
   ptrVal1 = *(int32_t **)(group + 0x194);
   if (ptrVal1 != (int32_t *)0x0) {
     intValue2 = *ptrVal1;
-    TaskRef_Remove(ptrVal1);
+    TaskRef_Remove((Task **)(uintptr_t)(ptrVal1));
     if (intValue2 != 0) {
-      Task_Delete(intValue2);
+      Task_Delete((Task *)(uintptr_t)(intValue2));
     }
   }
   if (*(int32_t *)(group + 400) != 0) {
-    TaskRef_Remove(*(int32_t *)(group + 400));
+    TaskRef_Remove((Task **)(uintptr_t)(*(int32_t *)(group + 400)));
   }
-  Task_Delete(*(uint32_t *)(group + 0xe8));
-  return 0;
+  Task_Delete((Task *)(uintptr_t)(*(uint32_t *)(group + 0xe8)));
+  return;
+
 }

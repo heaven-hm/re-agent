@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Delete
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_Delete(int32_t overlap)
+ * Signature : void BinocularOverlay_Delete(BinocularOverlay * ov)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_Delete(int32_t overlap)
+void BinocularOverlay_Delete(BinocularOverlay * ov)
 {
-  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x20)))));
-  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x34)))));
-  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x24)))));
-  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x28)))));
-  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x2c)))));
-  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x30)))));
-  return 0;
+  int32_t overlap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ov)))));
+  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x20))))));
+  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x34))))));
+  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x24))))));
+  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x28))))));
+  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x2c))))));
+  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x30))))));
+  return;
+
 }

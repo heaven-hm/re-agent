@@ -3,7 +3,7 @@
  *
  * Name      : ParamGraphEnvelope_Copy
  * Module    : script
- * Signature : uint32_t ParamGraphEnvelope_Copy(uint32_t * vector, uint32_t * destination)
+ * Signature : void ParamGraphEnvelope_Copy(uint32_t * v, uint32_t ** dst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamGraphEnvelope_Copy(uint32_t * vector, uint32_t * destination)
+void ParamGraphEnvelope_Copy(uint32_t * v, uint32_t ** dst)
 {
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
+  uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -26,5 +28,6 @@ uint32_t ParamGraphEnvelope_Copy(uint32_t * vector, uint32_t * destination)
     vector = vector + 1;
     uintPtr2 = uintPtr2 + 1;
   }
-  return 0;
+  return;
+
 }

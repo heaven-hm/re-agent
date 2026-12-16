@@ -36,7 +36,7 @@ uint32_t Mem_Alloc(int32_t size, int32_t align)
     if (globalData_009422fc == '\0') {
       Mem_Init();
     }
-    List_AddTail(&globalData_00a960f0,uintPtr3);
+    List_AddTail((List *)(uintptr_t)(&globalData_00a960f0), (Node *)(uintptr_t)(uintPtr3));
     uintPtr3[2] = uintValue6;
     uintPtr3[3] = _Size;
     uintPtr3[4] = size;
@@ -52,7 +52,7 @@ uint32_t Mem_Alloc(int32_t size, int32_t align)
     uintPtr3 = uintPtr1;
     uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
   }
-  Error_Show(string_Mem_Alloc_failed_to_allocate_00546e3c,_Size,intValue5,intValue4);
+  Error_Show((const char *)(uintptr_t)(string_Mem_Alloc_failed_to_allocate_00546e3c), _Size, intValue5, intValue4);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

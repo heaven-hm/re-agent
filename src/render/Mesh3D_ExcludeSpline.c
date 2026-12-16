@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_ExcludeSpline
  * Module    : render
- * Signature : uint32_t Mesh3D_ExcludeSpline(double object, uint32_t clip)
+ * Signature : int Mesh3D_ExcludeSpline(SplineMeshObj * o, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_ExcludeSpline(double object, uint32_t clip)
+int Mesh3D_ExcludeSpline(SplineMeshObj * o, void * arg2)
 {
+  double object = (double)igi_guest_addr((const void *)(o));
+  uint32_t clip = (uint32_t)igi_guest_addr((const void *)(arg2));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -56,6 +58,7 @@ uint32_t Mesh3D_ExcludeSpline(double object, uint32_t clip)
   localVar_18 = localVar_c;
   localVar_14 = localVar_8;
   localVar_10 = localVar_4;
-  Mesh3D_Exclude(&localVar_18,object,clip);
-  return 0;
+  Mesh3D_Exclude((float *)(uintptr_t)(&localVar_18), (float)(object), (void *)(uintptr_t)(clip));
+  return (int)(0);
+
 }

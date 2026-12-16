@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_AddMaskType
  * Module    : ai
- * Signature : int32_t AIDetection_AddMaskType(uint32_t type)
+ * Signature : int AIDetection_AddMaskType(uint16_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-int32_t AIDetection_AddMaskType(uint32_t type)
+int AIDetection_AddMaskType(uint16_t arg1)
 {
+  uint32_t type = (uint32_t)(arg1);
   int16_t * shortPtr1;
   int32_t intValue2;
 
@@ -25,11 +26,12 @@ int32_t AIDetection_AddMaskType(uint32_t type)
   do {
     if (*shortPtr1 == 0x181) {
       (&globalData_005c8ac4)[intValue2] = type;
-      return 1 << ((uint8_t)intValue2 & 0x1f);
+      return (int)(1 << ((uint8_t)intValue2 & 0x1f));
     }
     shortPtr1 = shortPtr1 + 1;
     intValue2 = intValue2 + 1;
   } while ((int32_t)shortPtr1 < 0x5c8b04);
-  Warning_Show(string_AIDetection_QTask_mask_is_full_00541280);
-  return 0;
+  Warning_Show((const char *)(uintptr_t)(string_AIDetection_QTask_mask_is_full_00541280));
+  return (int)(0);
+
 }

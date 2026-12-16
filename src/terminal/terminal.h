@@ -13,24 +13,23 @@
 extern "C" {
 #endif
 
-uint32_t Terminal_AddSymbols();
-uint32_t Terminal_CheckUse();
-uint32_t Terminal_Close();
-uint32_t Terminal_Create();
-uint32_t Terminal_Delete();
-uint32_t Terminal_DrawIcon();
-uint32_t Terminal_GetParams();
-uint32_t Terminal_GetParamsHandler();
+void Terminal_AddSymbols(Terminal * t);
+void Terminal_CheckUse(Terminal * t, char * arg2);
+void Terminal_Close(void);
+void Terminal_Create(Terminal * t, void * arg2);
+void Terminal_Delete(Terminal * t);
+void Terminal_DrawIcon(Terminal * t, char ** arg2);
+void * Terminal_GetParams(void);
+void Terminal_GetParamsHandler(Task * t, void ** arg2);
 uint16_t Terminal_GetType();
-uint32_t Terminal_GetUseKind();
-uint32_t Terminal_MapHandler();
-uint32_t Terminal_Open();
-uint32_t Terminal_ParamsChanged();
-uint32_t Terminal_RemoveSymbols();
-uint32_t Terminal_Run();
-uint32_t Terminal_SetHacked();
-uint32_t Terminal_Use();
-
+void Terminal_GetUseKind(Terminal * t, int * arg2);
+void Terminal_MapHandler(RigidDynCubeObj * o, char * arg2);
+void Terminal_Open(void);
+void Terminal_ParamsChanged(Terminal * t, void * arg2);
+void Terminal_RemoveSymbols(Terminal * t);
+void Terminal_Run(Terminal * t);
+void Terminal_SetHacked(Terminal * t);
+void Terminal_Use(Terminal * t);
 #ifdef __cplusplus
 }
 #endif

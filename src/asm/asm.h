@@ -13,16 +13,15 @@
 extern "C" {
 #endif
 
-uint32_t * Asm_AddArgCountFixup();
-uint32_t * Asm_AddLabelRef();
-int32_t Asm_AddName();
-int32_t Asm_AddString();
-uint32_t * Asm_DefineLabel();
+AsmRef * Asm_AddArgCountFixup(QvmAsm * a, int pos);
+AsmRef * Asm_AddLabelRef(QvmAsm * a, const char * arg2);
+int Asm_AddName(QvmAsm * a, const char * arg2);
+int Asm_AddString(QvmAsm * a, const char * arg2);
+AsmLabel * Asm_DefineLabel(QvmAsm * a, const char * arg2);
 uint32_t Asm_Error();
-uint32_t Asm_FindLabel();
-uint32_t Asm_NextToken();
-uint32_t Asm_Unescape();
-
+AsmLabel * Asm_FindLabel(QvmAsm * a, const char * arg2);
+int Asm_NextToken(void * arg1, void * arg2);
+void Asm_Unescape(char * dst, const char * src);
 #ifdef __cplusplus
 }
 #endif

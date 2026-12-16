@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysDef_Create
  * Module    : sound
- * Signature : uint32_t SoundSysDef_Create(int32_t data, char * path)
+ * Signature : void SoundSysDef_Create(SoundSysDef * d, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundSysDef_Create(int32_t data, char * path)
+void SoundSysDef_Create(SoundSysDef * d, const char * arg2)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  char * path = (char *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -47,15 +49,16 @@ uint32_t SoundSysDef_Create(int32_t data, char * path)
     charPtr5 = charPtr5 + 1;
     charPtr6 = charPtr6 + 1;
   }
-  QTaskList_Add(globalData_00a5e610,data);
-  Script_SetSymbolContext(string_DefineGroup_00548858,data);
-  Script_SetSymbolContext(string_DefineSound_0054884c,data);
-  Script_SetSymbolContext(string_DefineGraph_00548840,data);
-  Script_SetSymbolContext(string_DefineTriggerOnce_0054882c,data);
-  intValue2 = Script_Load(path);
+  QTaskList_Add((QTaskList *)(uintptr_t)(globalData_00a5e610), (void *)(uintptr_t)(data));
+  Script_SetSymbolContext((const char *)(uintptr_t)(string_DefineGroup_00548858), (void *)(uintptr_t)(data));
+  Script_SetSymbolContext((const char *)(uintptr_t)(string_DefineSound_0054884c), (void *)(uintptr_t)(data));
+  Script_SetSymbolContext((const char *)(uintptr_t)(string_DefineGraph_00548840), (void *)(uintptr_t)(data));
+  Script_SetSymbolContext((const char *)(uintptr_t)(string_DefineTriggerOnce_0054882c), (void *)(uintptr_t)(data));
+  intValue2 = Script_Load((const char *)(uintptr_t)(path));
   if (intValue2 != 0) {
-    Script_Run(intValue2);
-    Script_Free(intValue2);
+    Script_Run((Script *)(uintptr_t)(intValue2));
+    Script_Free((Script *)(uintptr_t)(intValue2));
   }
-  return 0;
+  return;
+
 }

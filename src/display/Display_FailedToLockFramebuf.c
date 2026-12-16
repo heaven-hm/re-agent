@@ -49,7 +49,7 @@ uint32_t Display_FailedToLockFramebuf(int32_t param1)
   if (intValue3 != 0) {
     Game_DataSymbolLoad(localVar_4a4,string_Failed_to_lock_framebuffer_005438bc);
     errorString = DDraw_GetErrorString(intValue3);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localVar_4a4,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), localVar_4a4, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -89,7 +89,7 @@ uint32_t Display_FailedToLockFramebuf(int32_t param1)
   localVar_28 = (localVar_8 - localVar_14) + 1;
   charPtr5 = *(char **)(param1 + 0xc);
   if ((localVar_58 & 0x40) == 0) {
-    Error_Show(string_Invalid_framebuffer_format_005438a0);
+    Error_Show((const char *)(uintptr_t)(string_Invalid_framebuffer_format_005438a0));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -122,7 +122,7 @@ uint32_t Display_FailedToLockFramebuf(int32_t param1)
   }
   else {
     if (localVar_50 != 0x10) {
-      Error_Show(string_Invalid_framebuffer_format_005438a0);
+      Error_Show((const char *)(uintptr_t)(string_Invalid_framebuffer_format_005438a0));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -158,7 +158,7 @@ uint32_t Display_FailedToLockFramebuf(int32_t param1)
   }
   Game_DataSymbolLoad(localVar_4a4,string_Failed_to_unlock_framebuffer_00543880);
   errorString = DDraw_GetErrorString(intValue3);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,localVar_4a4,errorString);
+  Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), localVar_4a4, errorString);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

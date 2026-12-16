@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Init
  * Module    : render
- * Signature : uint32_t Texture_Init(void)
+ * Signature : void Texture_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,23 @@
  */
 #include "render.h"
 
-uint32_t Texture_Init(void)
+void Texture_Init(void)
 {
-  Texture_ResetColorParams(&globalData_00943b20);
+  Texture_ResetColorParams((float *)(uintptr_t)(&globalData_00943b20));
   Texture_EndFileLoad();
-  globalData_00546fa8 = RenderMode_CreateMethod(string_AllocTexture_00547064);
-  globalData_00546fac = RenderMode_CreateMethod(string_DeAllocTexture_00547054);
-  globalData_00546fb0 = RenderMode_CreateMethod(string_DownloadTexture_00547044);
-  globalData_00546fa0 = RenderMode_CreateMethod(string_BeginTextureList_00547030);
-  globalData_00546fa4 = RenderMode_CreateMethod(string_EndTextureList_00547020);
-  globalData_00546fb4 = RenderMode_CreateMethod(string_GetTMUs_00547018);
-  globalData_00546fb8 = RenderMode_CreateMethod(string_SetActiveTMU_00547008);
-  globalData_00546fbc = RenderMode_CreateMethod(string_GetActiveTMU_00546ff8);
-  globalData_00546f9c = RenderMode_CreateMethod(string_RefreshTexture_00546fe8);
-  globalData_00546f98 = RenderMode_CreateMethod(string_ReloadTexture_00546fd8);
-  globalData_00546f94 = RenderMode_CreateMethod(string_GetTextureSize_00546fc8);
-  globalData_00546f90 = RenderMode_CreateMethod(string_SetLOD_00546fc0);
+  globalData_00546fa8 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_AllocTexture_00547064));
+  globalData_00546fac = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DeAllocTexture_00547054));
+  globalData_00546fb0 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DownloadTexture_00547044));
+  globalData_00546fa0 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_BeginTextureList_00547030));
+  globalData_00546fa4 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_EndTextureList_00547020));
+  globalData_00546fb4 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_GetTMUs_00547018));
+  globalData_00546fb8 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_SetActiveTMU_00547008));
+  globalData_00546fbc = RenderMode_CreateMethod((const char *)(uintptr_t)(string_GetActiveTMU_00546ff8));
+  globalData_00546f9c = RenderMode_CreateMethod((const char *)(uintptr_t)(string_RefreshTexture_00546fe8));
+  globalData_00546f98 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_ReloadTexture_00546fd8));
+  globalData_00546f94 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_GetTextureSize_00546fc8));
+  globalData_00546f90 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_SetLOD_00546fc0));
   D3DTex_Register();
-  return 0;
+  return;
+
 }

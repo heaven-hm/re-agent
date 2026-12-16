@@ -95,7 +95,7 @@ uint32_t FlatWater_Render(float * param1, double param2, double param3, double p
     inStack0000012c = inStack0000012c * floatValue6;
     floatValue7 = 0.0 - inStack0000012c;
     floatValue6 = 0.0 - inStack00000128;
-    iStack0000003c = Task_FindChild();
+    iStack0000003c = Task_FindChild((Task *)(uintptr_t)((Task *)0), (uint16_t)((uint16_t)0));
     if (iStack0000003c != 0) {
       floatValue8 = -floatValue5;
       do {
@@ -116,8 +116,8 @@ uint32_t FlatWater_Render(float * param1, double param2, double param3, double p
                    (-floatValue6 * floatValue5 + floatValue2) * globalData_00bcaafc +
                    (floatValue5 * 0.0 + floatValue9 + floatValue1) * globalData_00bcab00;
           if ((0.0 < floatValue12) && (0.0 < floatValue13)) {
-            TransContext_ProjectView();
-            TransContext_ProjectView();
+            TransContext_ProjectView((float *)(uintptr_t)((float *)0), (const float *)(uintptr_t)((const float *)0));
+            TransContext_ProjectView((float *)(uintptr_t)((float *)0), (const float *)(uintptr_t)((const float *)0));
             param1 = (float *)(uintptr_t)(int64_t)((param2 - param4));
             inStack0000008c = (uint32_t)(param4 < param2 != floatValue1 < 0.0);
             floatValue10 = (float)iStack00000018 * 0.1 * (float)iStack00000018 * 0.1 *
@@ -377,7 +377,7 @@ uint32_t FlatWater_Render(float * param1, double param2, double param3, double p
         lastChild = 0;
         if (0 < localVar_8) {
           do {
-            Vec3_RayPlane();
+            Vec3_RayPlane((float *)(uintptr_t)((float *)0), (const float *)(uintptr_t)((const float *)0), (const float *)(uintptr_t)((const float *)0), (const float *)(uintptr_t)((const float *)0));
             inStack00000064 = inStack00000064 - 0.0;
             inStack00000068 = inStack00000068 - 0.0;
             inStack0000006c = inStack0000006c - -floatValue1;
@@ -445,7 +445,7 @@ uint32_t FlatWater_Render(float * param1, double param2, double param3, double p
           }
           (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))();
         }
-        lastChild = Task_FindLastChild();
+        lastChild = Task_FindLastChild((Task *)(uintptr_t)((Task *)0), (uint16_t)((uint16_t)0));
         if ((iStack0000003c == lastChild) && (2 < localVar_8)) {
           globalData_00a84a50 = 0;
           if (0 < localVar_8) {
@@ -470,7 +470,7 @@ uint32_t FlatWater_Render(float * param1, double param2, double param3, double p
           }
           (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))();
         }
-        iStack0000003c = Task_FindNext();
+        iStack0000003c = Task_FindNext((Task *)(uintptr_t)((Task *)0), (uint16_t)((uint16_t)0));
       } while (iStack0000003c != 0);
     }
   }

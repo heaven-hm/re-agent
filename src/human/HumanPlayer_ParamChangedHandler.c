@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_ParamChangedHandler
  * Module    : human
- * Signature : uint32_t HumanPlayer_ParamChangedHandler(uint32_t human, uint32_t arg)
+ * Signature : void HumanPlayer_ParamChangedHandler(HumanPlayer * h, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_ParamChangedHandler(uint32_t human, uint32_t arg)
+void HumanPlayer_ParamChangedHandler(HumanPlayer * h, void * arg2)
 {
+  uint32_t human = (uint32_t)igi_guest_addr((const void *)(h));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t changedEvent;
   uint32_t type;
 
   changedEvent = Param_GetChangedEvent();
   type = Human_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(human,arg);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_Find
  * Module    : tagitem
- * Signature : int32_t * TagItem_Find(int32_t parent, uint8_t * name)
+ * Signature : TagItem * TagItem_Find(Task * arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "tagitem.h"
 
-int32_t * TagItem_Find(int32_t parent, uint8_t * name)
+TagItem * TagItem_Find(Task * arg1, const char * arg2)
 {
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg2));
   uint8_t byteValue1;
   int32_t * ptrVal2;
   char charValue3;
@@ -28,7 +30,7 @@ int32_t * TagItem_Find(int32_t parent, uint8_t * name)
   ptrVal2 = *((int32_t **)igi_ptr((uintptr_t)((parent + 8))));
   if (*ptrVal2 != 0) {
     while (ptrVal2 != (int32_t *)0x0) {
-      charValue3 = TaskType_IsA((int16_t)ptrVal2[7],globalData_00a7a4fc);
+      charValue3 = TaskType_IsA((uint16_t)((int16_t)ptrVal2[7]), (uint16_t)(globalData_00a7a4fc));
       if (charValue3 != '\0') {
         bytePtr4 = ((uint8_t *)igi_ptr((uintptr_t)((ptrVal2 + 8))));
         bytePtr6 = name;
@@ -50,17 +52,18 @@ label_004fe790:
         intValue5 = 0;
 label_004fe795:
         if (intValue5 == 0) {
-          return ptrVal2;
+          return (TagItem *)(ptrVal2);
         }
       }
       ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal2)));
       if (ptrVal2 == (int32_t *)0x0) {
-        return (int32_t *)0x0;
+        return (TagItem *)((int32_t *)0x0);
       }
       if (*ptrVal2 == 0) {
-        return (int32_t *)0x0;
+        return (TagItem *)((int32_t *)0x0);
       }
     }
   }
-  return (int32_t *)0x0;
+  return (TagItem *)((int32_t *)0x0);
+
 }

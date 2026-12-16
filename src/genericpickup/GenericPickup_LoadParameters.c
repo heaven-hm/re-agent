@@ -21,7 +21,7 @@ uint32_t GenericPickup_LoadParameters(int32_t param1)
 
   if ((*(char *)(param1 + 0x119) != '\0') && (*(char *)(param1 + 0x11a) != '\0')) {
     Sound_PlayDefined(string_pickup_0053fdc8,0,0);
-    Sector_RemoveObject(param1);
+    Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(param1));
     world = Game_GetWorld(param1);
     DynCube_Remove(world);
     *(uint8_t *)(param1 + 0x11a) = 0;

@@ -19,6 +19,6 @@ uint32_t Random_Int(uint32_t randomState, uint32_t num)
 {
   uint32_t uintValue1;
 
-  uintValue1 = Random_Next(randomState);
+  uintValue1 = Random_Next((Random *)(uintptr_t)(randomState));
   return uintValue1 % num;
 }

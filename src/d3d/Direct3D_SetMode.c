@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_SetMode
  * Module    : d3d
- * Signature : uint32_t Direct3D_SetMode(uint32_t * mode)
+ * Signature : void Direct3D_SetMode(DisplayMode * arg1)
  * Evidence  : CFG gate PASS, structural score 0.688, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_SetMode(uint32_t * mode)
+void Direct3D_SetMode(DisplayMode * arg1)
 {
+  uint32_t * mode = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   char charValue1;
   int32_t fullscreen;
   uint32_t * mode2;
@@ -120,7 +121,7 @@ uint32_t Direct3D_SetMode(uint32_t * mode)
   if (aiStack_ebc[0] == 0) {
     piStack_ed8 = (int32_t *)string_Direct3D_device_not_found_005437c4;
     hWnd = (uint8_t *)(uintptr_t)(int64_t)(0x493e42);
-    Error_Show();
+    Error_Show((const char *)(uintptr_t)((const char *)0));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -147,7 +148,7 @@ uint32_t Direct3D_SetMode(uint32_t * mode)
       stackCharPtr_ee8 = stackBytes_e94;
       piStack_eec = (int32_t *)string_s_DirectX_error_message_s_005422a4;
       tStack_f08.pt.y = 0x493ea6;
-      Error_Show();
+      Error_Show((const char *)(uintptr_t)((const char *)0));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -178,7 +179,7 @@ uint32_t Direct3D_SetMode(uint32_t * mode)
     tStack_f08.pt.x = (LONG)stackBytes_ea0;
     tStack_f08.time = (DWORD)string_s_DirectX_error_message_s_005422a4;
     tStack_f08.lParam = 0x493f0b;
-    Error_Show();
+    Error_Show((const char *)(uintptr_t)((const char *)0));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -199,7 +200,7 @@ uint32_t Direct3D_SetMode(uint32_t * mode)
     tStack_f08.wParam = (WPARAM)stackBytes_eac;
     tStack_f08.message = (UINT)string_s_DirectX_error_message_s_005422a4;
     tStack_f08.hwnd = (HWND)0x493f4f;
-    Error_Show();
+    Error_Show((const char *)(uintptr_t)((const char *)0));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -262,7 +263,7 @@ uint32_t Direct3D_SetMode(uint32_t * mode)
         tStack_f08.wParam = (WPARAM)stackBytes_eac;
         tStack_f08.message = (UINT)string_s_DirectX_error_message_s_005422a4;
         tStack_f08.hwnd = (HWND)0x494008;
-        Error_Show();
+        Error_Show((const char *)(uintptr_t)((const char *)0));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -283,7 +284,7 @@ label_0049400d:
     tStack_f08.wParam = WVar6;
     tStack_f08.message = DDraw_GetErrorString();
     tStack_f08.hwnd = aHStack_eb4;
-    Error_Show(string_s_DirectX_error_message_s_005422a4);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -300,7 +301,7 @@ label_0049400d:
     Game_DataSymbolLoad();
     tStack_f08.hwnd = windowHandle;
     errorString = DDraw_GetErrorString();
-    Error_Show(string_s_DirectX_error_message_s_005422a4,aiStack_ebc,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), aiStack_ebc, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -312,7 +313,7 @@ label_0049400d:
   if (fullscreen != 0) {
     Game_DataSymbolLoad(stackBytes_ec2 + -10,string_Couldn_t_create_clipper_0054377c);
     errorString = DDraw_GetErrorString(fullscreen);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_ec2 + -10,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_ec2 + -10, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -323,7 +324,7 @@ label_0049400d:
   if (fullscreen != 0) {
     Game_DataSymbolLoad(&piStack_ed8,string_Couldn_t_set_clipper_s_hWnd_00543760);
     errorString = DDraw_GetErrorString(fullscreen);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,&piStack_ed8,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &piStack_ed8, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -332,7 +333,7 @@ label_0049400d:
   if (fullscreen != 0) {
     Game_DataSymbolLoad(&piStack_ee0,string_Couldn_t_set_clipper_00543748);
     errorString = DDraw_GetErrorString(fullscreen);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,&piStack_ee0,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &piStack_ee0, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -342,7 +343,7 @@ label_0049400d:
      (fullscreen = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x14))(globalData_005ca114), fullscreen != 0)) {
     Game_DataSymbolLoad(&errorString2,string_BeginScene_failed_00543734);
     errorString = DDraw_GetErrorString(fullscreen);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,&errorString2,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &errorString2, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -351,8 +352,8 @@ label_0049400d:
   tStack_f08.lParam = 0;
   tStack_f08.pt.y = (LONG)(float)globalData_005ca044;
   tStack_f08.time = 0;
-  Direct3D_ClipWindow(&tStack_f08);
-  Display_RunCallbacks(globalData_005ca118);
+  Direct3D_ClipWindow((ClipRect *)(uintptr_t)(&tStack_f08));
+  Display_RunCallbacks((DisplayCallback *)(uintptr_t)(globalData_005ca118));
   Direct3D_CreateVertexBuffers();
   fullscreen = PeekMessageA(&tStack_f08,(HWND)0x0,0,0,0);
   while (fullscreen != 0) {
@@ -365,5 +366,6 @@ label_0049400d:
   }
   FPU_SetTruncate();
   Direct3D_ResetLists();
-  return 0;
+  return;
+
 }

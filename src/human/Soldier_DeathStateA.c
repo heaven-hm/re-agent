@@ -19,21 +19,21 @@ uint32_t Soldier_DeathStateA(int32_t param1, int32_t param2)
 {
   int32_t get;
 
-  get = WeaponSlots_Get(param2 + 0x4c4,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(param2 + 0x4c4), (int)(0));
   if (get != 0) {
     Weapon_Drop(get);
-    WeaponSlots_Set(param2 + 0x4c4,0,0);
+    WeaponSlots_Set((Task **)(uintptr_t)(param2 + 0x4c4), (int)(0), (Task *)(uintptr_t)(0));
   }
-  Weapon_DeleteAll(param2);
+  Weapon_DeleteAll((Task *)(uintptr_t)(param2));
   *(uint8_t *)(param2 + 0x33d) = 0;
   *(uint8_t *)(param2 + 0x696) = 1;
   Anim_Play(param2 + 0x68,0,0x18,0,0);
-  Soldier_GetDeathVelocity(param2 + 0xd38,param2,*(uint32_t *)(param2 + 0xcf8),0x18);
-  HumanViewCam(param2,3);
-  HumanView_LockPitch(*(uint32_t *)(param2 + 0x4ec));
-  Human_FreezeView(param2);
-  Human_Say(param2,string_ai_death_0053e640,4);
-  Human_DisableLook(param2);
+  Soldier_GetDeathVelocity((double *)(uintptr_t)(param2 + 0xd38), (Human *)(uintptr_t)(param2), (int)(*(uint32_t *)(param2 + 0xcf8)), (int)(0x18));
+  HumanViewCam((Human *)(uintptr_t)(param2), (int)(3));
+  HumanView_LockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(param2 + 0x4ec)));
+  Human_FreezeView((Human *)(uintptr_t)(param2));
+  Human_Say((Human *)(uintptr_t)(param2), (const char *)(uintptr_t)(string_ai_death_0053e640), (int)(4));
+  Human_DisableLook((Human *)(uintptr_t)(param2));
   *(CodePointer **)(param1 + 0x14) = Soldier_DieRun;
   return 0;
 }

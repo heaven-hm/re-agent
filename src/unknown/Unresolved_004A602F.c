@@ -55,7 +55,7 @@ uint32_t Unresolved_004A602F(void)
     charPtr6 = charPtr6 + shortValue2 + 1;
     charValue1 = *charPtr6;
   }
-  crt_free(globalData_0093604c);
+  crt_free((void *)(uintptr_t)(globalData_0093604c));
   globalData_0093604c = (char *)0x0;
   *uintPtr3 = 0;
   _globalData_00c32544 = 1;

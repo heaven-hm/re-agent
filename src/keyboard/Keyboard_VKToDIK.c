@@ -3,7 +3,7 @@
  *
  * Name      : Keyboard_VKToDIK
  * Module    : keyboard
- * Signature : uint32_t Keyboard_VKToDIK(uint32_t virtualKey, uint32_t lparam)
+ * Signature : int Keyboard_VKToDIK(WPARAM vk, LPARAM arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,28 @@
  */
 #include "keyboard.h"
 
-uint32_t Keyboard_VKToDIK(uint32_t virtualKey, uint32_t lparam)
+int Keyboard_VKToDIK(WPARAM vk, LPARAM arg2)
 {
+  uint32_t virtualKey = (uint32_t)(vk);
+  uint32_t lparam = (uint32_t)(arg2);
   switch(virtualKey) {
   case 0x11:
   case 0x12:
-    return (int32_t)((int32_t)lparam >> 1 & 0x800000U | lparam & 0x7f0000) >> 0x10;
+    return (int)((int32_t)((int32_t)lparam >> 1 & 0x800000U | lparam & 0x7f0000) >> 0x10);
   default:
-    return (int32_t)lparam >> 0x10 & 0x7f;
+    return (int)((int32_t)lparam >> 0x10 & 0x7f);
   case 0x21:
-    return 0xc9;
+    return (int)(0xc9);
   case 0x22:
-    return 0xd1;
+    return (int)(0xd1);
   case 0x25:
-    return 0xcb;
+    return (int)(0xcb);
   case 0x26:
-    return 200;
+    return (int)(200);
   case 0x27:
-    return 0xcd;
+    return (int)(0xcd);
   case 0x28:
-    return 0xd0;
+    return (int)(0xd0);
   }
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Car_Init
  * Module    : vehicle
- * Signature : uint32_t Car_Init(void)
+ * Signature : void Car_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.971, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Init(void)
+void Car_Init(void)
 {
   uint16_t uintValue1;
 
@@ -62,7 +62,7 @@ uint32_t Car_Init(void)
   TaskType_SetHandler2();
   Level_GetDeactivateEvent();
   TaskType_SetHandler2();
-  globalData_0057bd28 = ParamTable_New();
+  globalData_0057bd28 = ParamTable_New((int)((int)0));
   _globalData_0057bd20 = 0;
   _globalData_0057bd24 = 0x447a0000;
   Param_ObjectPos();
@@ -91,6 +91,7 @@ uint32_t Car_Init(void)
   ParamTable_Add();
   Param_Real32();
   ParamTable_Add();
-  Script_RegisterConstant();
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)((const char *)0), (int)((int)0));
+  return;
+
 }

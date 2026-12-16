@@ -3,7 +3,7 @@
  *
  * Name      : Display_Close
  * Module    : display
- * Signature : uint32_t Display_Close(void)
+ * Signature : void Display_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "display.h"
 
-uint32_t Display_Close(void)
+void Display_Close(void)
 {
   uint32_t closeMethod;
   uint32_t localVar_4;
 
   if (globalData_005ca02d != '\0') {
-    Display_UnsetMode(0);
+    Display_UnsetMode((DisplayMode *)(uintptr_t)(0));
   }
   closeMethod = Display_GetCloseMethod();
   localVar_4 = 0;
@@ -29,5 +29,6 @@ uint32_t Display_Close(void)
   Direct3D_Shutdown();
   Offscreen_Shutdown();
   globalData_005ca02c = 0;
-  return 0;
+  return;
+
 }

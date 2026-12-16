@@ -32,7 +32,7 @@ uint32_t Direct3D_AddCallback(uint32_t param1, uint32_t * param2)
     ptrVal1 = ptrVal1 + 2;
     intValue2 = intValue2 + 1;
   } while ((int32_t)ptrVal1 < 0xbcad74);
-  Error_Show(string_No_more_Direct3D_callbacks_avail_005438d8);
+  Error_Show((const char *)(uintptr_t)(string_No_more_Direct3D_callbacks_avail_005438d8));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

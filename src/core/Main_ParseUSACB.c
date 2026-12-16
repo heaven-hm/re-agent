@@ -17,6 +17,6 @@
 
 uint32_t Main_ParseUSACB(void)
 {
-  AppContext_SetCountry(&globalPointer_005382c8);
+  AppContext_SetCountry((const char *)(uintptr_t)(&globalPointer_005382c8));
   return 0;
 }

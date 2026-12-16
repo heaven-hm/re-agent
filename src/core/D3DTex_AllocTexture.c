@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_AllocTexture
  * Module    : core
- * Signature : uint32_t D3DTex_AllocTexture(uint32_t * data)
+ * Signature : void D3DTex_AllocTexture(TextureDesc * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_AllocTexture(uint32_t * data)
+void D3DTex_AllocTexture(TextureDesc * d)
 {
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -41,7 +42,7 @@ uint32_t D3DTex_AllocTexture(uint32_t * data)
   intValue3 = data[10];
   shortValue11 = (int16_t)data[3];
   uintValue4 = data[8];
-  D3DTex_FindFormat(stackBytes_20,uintValue4,data[9],0);
+  D3DTex_FindFormat((DDPIXELFORMAT *)(uintptr_t)(stackBytes_20), (int)(uintValue4), (unsigned)(data[9]), (float)(0));
   uintPtr5 = (uint32_t *)*data;
   uintPtr8 = uintPtr5;
   for (intValue10 = 9; intValue10 != 0; intValue10 = intValue10 + -1) {
@@ -61,8 +62,8 @@ uint32_t D3DTex_AllocTexture(uint32_t * data)
   else {
     stackInt_30 = intValue2;
     stackInt_2c = intValue1;
-    renderMode = Texture_GetSizeId(&stackInt_30);
-    renderMode = Direct3D_GetRenderMode(renderMode);
+    renderMode = Texture_GetSizeId();
+    renderMode = Direct3D_GetRenderMode();
     RenderMode_Call(renderMode);
     shortValue6 = (int16_t)stackInt_28;
     uintValue9 = (uint16_t)stackInt_24;
@@ -83,5 +84,6 @@ uint32_t D3DTex_AllocTexture(uint32_t * data)
     globalData_00a7c130 = globalData_00a7c130 + 1;
     *uintPtr8 = uintPtr5;
   }
-  return 0;
+  return;
+
 }

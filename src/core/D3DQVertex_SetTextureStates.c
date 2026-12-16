@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_SetTextureStates
  * Module    : core
- * Signature : uint32_t D3DQVertex_SetTextureStates(uint32_t * state)
+ * Signature : void D3DQVertex_SetTextureStates(StripState * st)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_SetTextureStates(uint32_t * state)
+void D3DQVertex_SetTextureStates(StripState * st)
 {
+  uint32_t * state = (uint32_t *)igi_ptr((uintptr_t)(st));
   int32_t intValue1;
   uint32_t uintValue2;
 
@@ -29,7 +30,7 @@ uint32_t D3DQVertex_SetTextureStates(uint32_t * state)
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,3,0);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,1,1,1);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))(globalData_005ca114,0,0);
-    return 0;
+    return;
   }
   if ((*state & 0x1000000) == 0) {
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0x11,1);
@@ -58,5 +59,6 @@ uint32_t D3DQVertex_SetTextureStates(uint32_t * state)
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,3,0);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,1,1,1);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))(globalData_005ca114,0,*(uint32_t *)(state[1] + 0x20));
-  return 0;
+  return;
+
 }

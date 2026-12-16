@@ -3,7 +3,7 @@
  *
  * Name      : TaskNote_Find
  * Module    : qtask
- * Signature : uint32_t * TaskNote_Find(int32_t task)
+ * Signature : TaskNote * TaskNote_Find(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t * TaskNote_Find(int32_t task)
+TaskNote * TaskNote_Find(Task * arg1)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -26,15 +27,16 @@ uint32_t * TaskNote_Find(int32_t task)
   uintPtr2 = *((uint32_t **)igi_ptr((uintptr_t)((&globalData_00a70ca8)[intValue3 * 3])));
   do {
     if (uintPtr2 == (uint32_t *)0x0) {
-      return (uint32_t *)0x0;
+      return (TaskNote *)((uint32_t *)0x0);
     }
     if (*((int32_t *)igi_ptr((uintptr_t)(uintPtr1[2]))) == 0) {
-      TaskNote_Free(uintPtr1);
+      TaskNote_Free((TaskNote *)(uintptr_t)(uintPtr1));
     }
     else if (*((int32_t *)igi_ptr((uintptr_t)(uintPtr1[2]))) == task) {
-      return uintPtr1;
+      return (TaskNote *)(uintPtr1);
     }
     uintPtr1 = uintPtr2;
     uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
   } while( true );
+
 }

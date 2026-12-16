@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Draw
  * Module    : menu
- * Signature : uint32_t ControlsMenu_Draw(double cameraMode)
+ * Signature : void ControlsMenu_Draw(ControlsMenu * cm)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_Draw(double cameraMode)
+void ControlsMenu_Draw(ControlsMenu * cm)
 {
+  double cameraMode = (double)igi_guest_addr((const void *)(cm));
   int32_t intValue1;
   uint16_t type;
   int32_t fade;
 
   intValue1 = (int32_t)cameraMode;
-  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)cameraMode + 0x44)));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)cameraMode + 0x44))));
   cameraMode = (float)(fade + -8) * 0.125;
   if (cameraMode <= 0.0) {
     cameraMode = 0.0;
@@ -30,7 +31,8 @@ uint32_t ControlsMenu_Draw(double cameraMode)
   type = MenuWindow_GetType();
   fade = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue1);
-  ControlsMenu_DrawFrame(intValue1,cameraMode);
-  ControlsMenu_DrawList(intValue1,cameraMode);
-  return 0;
+  ControlsMenu_DrawFrame((ControlsMenu *)(uintptr_t)(intValue1), (float)(cameraMode));
+  ControlsMenu_DrawList((ControlsMenu *)(uintptr_t)(intValue1), (float)(cameraMode));
+  return;
+
 }

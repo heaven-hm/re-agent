@@ -3,7 +3,7 @@
  *
  * Name      : MipMapControl_Open
  * Module    : misc
- * Signature : uint32_t MipMapControl_Open(void)
+ * Signature : void MipMapControl_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t MipMapControl_Open(void)
+void MipMapControl_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -33,14 +33,14 @@ uint32_t MipMapControl_Open(void)
   TaskType_SetHandler(globalData_0054eee0,rootType);
   rootType = Param_GetTableEvent(MipMapControl_GetParams);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054eee0) & 0xFFFFULL))),rootType);
-  globalData_00a83790 = ParamTable_New(4);
+  globalData_00a83790 = ParamTable_New((int)(4));
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_00a83790,localVar_30,localVar_4,rootType);
   _globalData_00a8378c = 2;
   _globalData_00a83788 = 0;
-  Script_RegisterConstant(string_GR_MIPMAP_DISABLE_0054ef14,0);
-  Script_RegisterConstant(string_GR_MIPMAP_NEAREST_0054ef00,1);
-  Script_RegisterConstant(string_GR_MIPMAP_NEAREST_DITHER_0054eee4,2);
+  Script_RegisterConstant((const char *)(uintptr_t)(string_GR_MIPMAP_DISABLE_0054ef14), (int)(0));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_GR_MIPMAP_NEAREST_0054ef00), (int)(1));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_GR_MIPMAP_NEAREST_DITHER_0054eee4), (int)(2));
   rootType = Param_Int32(7,&globalData_00a83788);
   ParamTable_Add(globalData_00a83790,localVar_30,localVar_8,rootType);
   _globalData_00a8379c = 0x40f80000;
@@ -49,5 +49,6 @@ uint32_t MipMapControl_Open(void)
   ParamTable_Add(globalData_00a83790,localVar_30,localVar_10,rootType);
   rootType = Param_Real32(7,&globalData_00a83798);
   ParamTable_Add(globalData_00a83790,localVar_30,localVar_c,rootType);
-  return 0;
+  return;
+
 }

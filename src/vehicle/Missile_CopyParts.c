@@ -3,7 +3,7 @@
  *
  * Name      : Missile_CopyParts
  * Module    : vehicle
- * Signature : uint32_t Missile_CopyParts(int32_t matrix)
+ * Signature : void Missile_CopyParts(Missile * m)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_CopyParts(int32_t matrix)
+void Missile_CopyParts(Missile * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   uint32_t * uintPtr1;
   int32_t intValue2;
   int32_t intValue3;
@@ -59,5 +60,6 @@ uint32_t Missile_CopyParts(int32_t matrix)
     uintPtr4 = uintPtr4 + 1;
   }
   *(float *)(matrix + 0x7b0) = -*(float *)(matrix + 0x7b0);
-  return 0;
+  return;
+
 }

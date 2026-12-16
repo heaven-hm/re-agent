@@ -13,14 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t List_AddHead();
-uint32_t List_AddTail();
-int32_t List_Count();
-uint32_t * List_GetNth();
-uint32_t List_InsertBefore();
-int32_t * List_RemHead();
-uint32_t List_Remove();
-
+void List_AddHead(List * arg1, Node * arg2);
+void List_AddTail(List * arg1, Node * arg2);
+int List_Count(List * arg1);
+Node * List_GetNth(List * arg1, int n);
+void List_InsertBefore(Node * pos, Node * arg2);
+Node * List_RemHead(List * arg1);
+void List_Remove(Node * arg1);
 #ifdef __cplusplus
 }
 #endif

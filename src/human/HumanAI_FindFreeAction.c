@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FindFreeAction
  * Module    : human
- * Signature : uint32_t HumanAI_FindFreeAction(int32_t aiState)
+ * Signature : AIAction * HumanAI_FindFreeAction(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_FindFreeAction(int32_t aiState)
+AIAction * HumanAI_FindFreeAction(HumanAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   int32_t intValue1;
 
   intValue1 = 0;
   aiState = aiState + 0x908;
   do {
-    if (*(char *)(aiState + 0x2c) == '\0') {
-      return 0;
+    if (*((char *)igi_ptr((uintptr_t)((aiState + 0x2c)))) == '\0') {
+      return (AIAction *)igi_guest_ptr((uint32_t)(0));
     }
     intValue1 = intValue1 + 1;
     aiState = aiState + 0x30;
   } while (intValue1 < 0x20);
-  Error_Show(string_ActionStack_full_0053de98);
+  Error_Show((const char *)(uintptr_t)(string_ActionStack_full_0053de98));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Mission_Init
  * Module    : misc
- * Signature : uint32_t Mission_Init(void)
+ * Signature : void Mission_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t Mission_Init(void)
+void Mission_Init(void)
 {
   Script_RegisterFunction(string_DefineMission_00540a44,DefineMission,0,0xffffffff);
-  Script_RegisterConstant(string_MISSION_NEXT_MISSION_UNDEFINED_00540a24,0xffffffff);
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MISSION_NEXT_MISSION_UNDEFINED_00540a24), (int)(0xffffffff));
   Mission_LoadAll();
-  return 0;
+  return;
+
 }

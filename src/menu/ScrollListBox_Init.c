@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Init
  * Module    : menu
- * Signature : uint32_t ScrollListBox_Init(void)
+ * Signature : void ScrollListBox_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.941, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ScrollListBox_Init(void)
+void ScrollListBox_Init(void)
 {
   Unresolved_004A54A0();
   MenuWindow_GetType();
@@ -37,7 +37,7 @@ uint32_t ScrollListBox_Init(void)
   TaskType_SetHandler2();
   Level_GetDeactivateEvent();
   TaskType_SetHandler2();
-  globalData_0057bbb4 = ParamTable_New();
+  globalData_0057bbb4 = ParamTable_New((int)((int)0));
   Param_String32();
   ParamTable_Add();
   Param_VarString();
@@ -52,5 +52,6 @@ uint32_t ScrollListBox_Init(void)
   ParamTable_Add();
   Param_VarString();
   ParamTable_Add();
-  return 0;
+  return;
+
 }

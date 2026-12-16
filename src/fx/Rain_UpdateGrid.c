@@ -3,7 +3,7 @@
  *
  * Name      : Rain_UpdateGrid
  * Module    : fx
- * Signature : uint32_t Rain_UpdateGrid(int32_t result)
+ * Signature : void Rain_UpdateGrid(Rain * r)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Rain_UpdateGrid(int32_t result)
+void Rain_UpdateGrid(Rain * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   double doubleValue1;
   uint32_t uintValue2;
   bool byteValue3;
@@ -44,10 +45,10 @@ uint32_t Rain_UpdateGrid(int32_t result)
   uint32_t localVar_5c;
 
   doublePtr7 = (double *)(result + 0xe40);
-  floatValue13 = (long double)crt_floor((_globalData_00bcab08 - 59924.48193359375) * 9.178218688807207e-05 + 0.5);
+  floatValue13 = (long double)crt_floor((double)((_globalData_00bcab08 - 59924.48193359375) * 9.178218688807207e-05 + 0.5));
   localVar_a0 = (int32_t)(int64_t)ROUND(floatValue13);
   intValue6 = localVar_a0;
-  floatValue13 = (long double)crt_floor((_globalData_00bcab10 - 59924.48193359375) * 9.178218688807207e-05 + 0.5);
+  floatValue13 = (long double)crt_floor((double)((_globalData_00bcab10 - 59924.48193359375) * 9.178218688807207e-05 + 0.5));
   localVar_a0 = (int32_t)(int64_t)ROUND(floatValue13);
   intValue5 = intValue6 % 0xc;
   intValue5 = intValue5 + ((-1 < intValue5) - 1 & 0xc);
@@ -148,5 +149,6 @@ uint32_t Rain_UpdateGrid(int32_t result)
     localVar_b8 = localVar_b8 + 1;
   } while (localVar_b8 < 0xc);
   *(uint32_t *)(result + 0x5648) = 0;
-  return 0;
+  return;
+
 }

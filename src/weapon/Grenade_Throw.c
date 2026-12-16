@@ -42,27 +42,27 @@ int32_t Grenade_Throw(uint32_t parent, int32_t owner, uint32_t position, uint32_
     *(uint32_t *)(intValue3 + 0x72c) = 0;
   }
   else {
-    world = TaskRef_Add(owner);
+    world = TaskRef_Add((Task *)(uintptr_t)(owner));
     *(uint32_t *)(intValue3 + 0x72c) = world;
   }
-  find = VirModel_Find(weight + 0x61c);
+  find = VirModel_Find((const char *)(uintptr_t)(weight + 0x61c));
   if (find == 0) {
-    Error_Show(string_VirModel_is_null_0054033c);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_is_null_0054033c));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_SetModel(intValue3,find);
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(intValue3), (void **)(uintptr_t)(find));
   mode = Mem_GetMode();
   if (mode == '\0') {
     Mem_SetDefaultMode();
-    PhysicsObj_Init(intValue3);
+    PhysicsObj_Init((PhysObj *)(uintptr_t)(intValue3));
     Mem_ClearMode();
   }
   else {
-    PhysicsObj_Init(intValue3);
+    PhysicsObj_Init((PhysObj *)(uintptr_t)(intValue3));
   }
-  find = PhysicsObjType_Find(weight + 0x61c);
+  find = PhysicsObjType_Find((const char *)(uintptr_t)(weight + 0x61c));
   localVar_8 = (int32_t)(int64_t)ROUND(**(float **)(find + 0x2d4) * -30.0);
   *(int32_t *)(intValue3 + 0x720) = -localVar_8 - cooked;
   if (-localVar_8 - cooked < 0) {
@@ -88,17 +88,17 @@ int32_t Grenade_Throw(uint32_t parent, int32_t owner, uint32_t position, uint32_
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(intValue3 + 0x6c));
   world = Game_GetWorld(intValue3,position,(float)(radius * (long double)floatValue1));
   DynCube_Move(world);
-  PhysicsObj_SetPhysType(intValue3,find);
+  PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(intValue3), (PhysType *)(uintptr_t)(find));
   *(uint32_t *)(intValue3 + 0x108) = *velocity;
   *(uint32_t *)(intValue3 + 0x10c) = velocity[1];
   *(uint32_t *)(intValue3 + 0x110) = velocity[2];
-  Body_Update(intValue3 + 0xf0);
+  Body_Update((Body *)(uintptr_t)(intValue3 + 0xf0));
   uintPtr6 = (uint32_t *)(intValue3 + 0x70);
   for (find = 10; find != 0; find = find + -1) {
     *uintPtr6 = *matrix;
     matrix = matrix + 1;
     uintPtr6 = uintPtr6 + 1;
   }
-  Grenade_MakeNoise(intValue3,0x11,1,0xbf800000);
+  Grenade_MakeNoise((Grenade *)(uintptr_t)(intValue3), (int)(0x11), (int)(1), (float)(0xbf800000));
   return intValue3;
 }

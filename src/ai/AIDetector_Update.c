@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_Update
  * Module    : ai
- * Signature : uint32_t AIDetector_Update(int32_t data, uint32_t view, int32_t self, int32_t team)
+ * Signature : void AIDetector_Update(AIDetector * d, DetectView * arg2, Task * arg3, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "ai.h"
 
-uint32_t AIDetector_Update(int32_t data, uint32_t view, int32_t self, int32_t team)
+void AIDetector_Update(AIDetector * d, DetectView * arg2, Task * arg3, int arg4)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  uint32_t view = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t self = (int32_t)igi_guest_addr((const void *)(arg3));
+  int32_t team = (int32_t)(arg4);
   char charValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -48,7 +52,7 @@ uint32_t AIDetector_Update(int32_t data, uint32_t view, int32_t self, int32_t te
         charValue1 = *(char *)(intValue4 + 0x5a);
 joined_r0x0048989e:
         if (charValue1 != '\0') {
-          AIDetector_RemoveSlot(intValue7);
+          AIDetector_RemoveSlot((AIDetectSlot *)(uintptr_t)(intValue7));
         }
       }
       else {
@@ -89,18 +93,19 @@ label_00489890:
         intValue8 = intValue5 + 0x24;
 label_0048983b:
         if (*(char *)(intValue4 + 0x5a) == '\0') {
-          AIDetector_AddSlot(intValue5,intValue8,intValue3,data);
+          AIDetector_AddSlot((AIDetector *)(uintptr_t)(intValue5), (List *)(uintptr_t)(intValue8), (Task *)(uintptr_t)(intValue3), (int)(data));
         }
         else if (**(int32_t **)(intValue4 + 0x38) != intValue3) {
-          AIDetector_RemoveSlot(intValue7);
-          AIDetector_AddSlot(intValue5,intValue8,intValue3,data);
+          AIDetector_RemoveSlot((AIDetectSlot *)(uintptr_t)(intValue7));
+          AIDetector_AddSlot((AIDetector *)(uintptr_t)(intValue5), (List *)(uintptr_t)(intValue8), (Task *)(uintptr_t)(intValue3), (int)(data));
         }
-        AIDetector_UpdateSlot(intValue5,intValue7,stackBytes_20,view,self);
+        AIDetector_UpdateSlot((AIDetector *)(uintptr_t)(intValue5), (AIDetectSlot *)(uintptr_t)(intValue7), (Vec3d *)(uintptr_t)(stackBytes_20), (DetectView *)(uintptr_t)(view), (Task *)(uintptr_t)(self));
       }
       data = data + 1;
       localVar_30 = localVar_30 + 4;
       intValue4 = intValue7;
     } while (data < intValue2);
   }
-  return 0;
+  return;
+
 }

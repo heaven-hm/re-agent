@@ -3,7 +3,7 @@
  *
  * Name      : File_Unload
  * Module    : core
- * Signature : uint32_t File_Unload(uint32_t data)
+ * Signature : void File_Unload(void * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,19 @@
  */
 #include "core.h"
 
-uint32_t File_Unload(uint32_t data)
+void File_Unload(void * arg1)
 {
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg1));
   int32_t loaded;
 
-  loaded = File_FindLoaded(data);
+  loaded = File_FindLoaded((void *)(uintptr_t)(data));
   if (*(CodePointer **)(&globalData_00943700 + *(int32_t *)(loaded + 0xc) * 0x8c) == (CodePointer *)0x0) {
-    Mem_Free(data);
-    Script_FreeRefBlock(loaded);
-    return 0;
+    Mem_Free((void *)(uintptr_t)(data));
+    Script_FreeRefBlock((Node *)(uintptr_t)(loaded));
+    return;
   }
   (**(CodePointer **)(&globalData_00943700 + *(int32_t *)(loaded + 0xc) * 0x8c))(*(int32_t *)(loaded + 0xc),loaded);
-  Script_FreeRefBlock(loaded);
-  return 0;
+  Script_FreeRefBlock((Node *)(uintptr_t)(loaded));
+  return;
+
 }

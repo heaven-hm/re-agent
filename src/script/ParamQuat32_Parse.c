@@ -3,7 +3,7 @@
  *
  * Name      : ParamQuat32_Parse
  * Module    : script
- * Signature : uint32_t ParamQuat32_Parse(uint32_t quat, int32_t * count)
+ * Signature : void ParamQuat32_Parse(float * q, ParamCursor * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,22 @@
  */
 #include "script.h"
 
-uint32_t ParamQuat32_Parse(uint32_t quat, int32_t * count)
+void ParamQuat32_Parse(float * q, ParamCursor * c)
 {
+  uint32_t quat = (uint32_t)igi_guest_addr((const void *)(q));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
   int32_t intValue1;
   long double argReal;
   long double argReal2;
   long double argReal3;
 
-  ParamCursor_Need(count,3);
+  ParamCursor_Need((ParamCursor *)(uintptr_t)(count), (int)(3));
   intValue1 = *count;
-  argReal = (long double)Script_GetArgReal(count[1],intValue1);
-  argReal2 = (long double)Script_GetArgReal(count[1],intValue1 + 1);
-  argReal3 = (long double)Script_GetArgReal(count[1],intValue1 + 2);
-  Quat_SetEuler(quat,(float)argReal,(float)argReal2,(float)argReal3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue1));
+  argReal2 = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue1 + 1));
+  argReal3 = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue1 + 2));
+  Quat_SetEuler((Quat *)(uintptr_t)(quat), (float)((float)argReal), (float)((float)argReal2), (float)((float)argReal3));
   *count = *count + 3;
-  return 0;
+  return;
+
 }

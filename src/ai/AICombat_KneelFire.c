@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_KneelFire
  * Module    : ai
- * Signature : bool AICombat_KneelFire(int32_t aiState)
+ * Signature : char AICombat_KneelFire(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "ai.h"
 
-bool AICombat_KneelFire(int32_t aiState)
+char AICombat_KneelFire(HumanAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   char charValue1;
 
   Debug_Log(aiState,0xffffffff,string_Kneel_Fire_00541a9c);
-  HumanAI_SetChannel(aiState,1,0x3f800000);
-  HumanAI_GetTargetPos(aiState + 0x3e88,aiState);
-  charValue1 = AICombat_Fire(aiState);
-  return charValue1 != '\0';
+  HumanAI_SetChannel((HumanAI *)(uintptr_t)(aiState), (int)(1), (float)(0x3f800000));
+  HumanAI_GetTargetPos((Vec3d *)(uintptr_t)(aiState + 0x3e88), (HumanAI *)(uintptr_t)(aiState));
+  charValue1 = AICombat_Fire((HumanAI *)(uintptr_t)(aiState));
+  return (char)(charValue1 != '\0');
+
 }

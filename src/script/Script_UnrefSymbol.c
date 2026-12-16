@@ -3,7 +3,7 @@
  *
  * Name      : Script_UnrefSymbol
  * Module    : script
- * Signature : uint32_t Script_UnrefSymbol(uint32_t ref)
+ * Signature : void Script_UnrefSymbol(ScriptRef * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "script.h"
 
-uint32_t Script_UnrefSymbol(uint32_t ref)
+void Script_UnrefSymbol(ScriptRef * arg1)
 {
-  List_Remove(ref);
-  List_AddHead(&globalData_00a43eb0,ref);
+  uint32_t ref = (uint32_t)igi_guest_addr((const void *)(arg1));
+  List_Remove((Node *)(uintptr_t)(ref));
+  List_AddHead((List *)(uintptr_t)(&globalData_00a43eb0), (Node *)(uintptr_t)(ref));
   globalData_00a43e8c = globalData_00a43e8c + -1;
-  return 0;
+  return;
+
 }

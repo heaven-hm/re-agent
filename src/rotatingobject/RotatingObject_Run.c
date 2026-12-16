@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_Run
  * Module    : rotatingobject
- * Signature : uint32_t RotatingObject_Run(int32_t task)
+ * Signature : void RotatingObject_Run(RotatingObject * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "rotatingobject.h"
 
-uint32_t RotatingObject_Run(int32_t task)
+void RotatingObject_Run(RotatingObject * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t intValue1;
   float floatValue2;
   float floatValue3;
@@ -45,13 +46,13 @@ uint32_t RotatingObject_Run(int32_t task)
   float stackFloat_8;
   int32_t stackInt_4;
 
-  expr = VarString_HasExpr(task + 0x1ac);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(task + 0x1ac));
   if (expr == '\0') {
 label_004390c5:
     if (*(char *)(task + 0x1a8) == '\0') goto label_004390df;
   }
   else {
-    floatValue9 = (long double)VarString_EvalReal(task + 0x1ac,task);
+    floatValue9 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(task + 0x1ac), (Task *)(uintptr_t)(task));
     stackChar_58 = (char)(int64_t)ROUND(floatValue9);
     if (stackChar_58 != '\0') goto label_004390c5;
   }
@@ -126,8 +127,7 @@ label_004390df:
     *(float *)(task + 0x15c) = floatValue4;
   }
   Matrix_SetEuler
-            (&stackFloat_50,*(float *)(task + 0x154) * 0.017453292,
-             *(float *)(task + 0x158) * 0.017453292,*(float *)(task + 0x15c) * 0.017453292);
+            ((Matrix *)(uintptr_t)(&stackFloat_50), (float)(*(float *)(task + 0x154) * 0.017453292), (float)(*(float *)(task + 0x158) * 0.017453292), (float)(*(float *)(task + 0x15c) * 0.017453292));
   afStack_28[0] =
        stackFloat_50 * *(float *)(task + 0x160) +
        stackFloat_38 * *(float *)(task + 0x168) + stackFloat_44 * *(float *)(task + 0x164);
@@ -167,11 +167,12 @@ label_004390df:
     intValue1 = *(int32_t *)(task + 0x1a4);
     if (*(float *)(intValue1 + 4) < 0.0) {
       *(uint32_t *)(intValue1 + 4) = 0;
-      return 0;
+      return;
     }
     if (1.0 < *(float *)(intValue1 + 4)) {
       *(uint32_t *)(intValue1 + 4) = 0x3f800000;
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Display_GetMode
  * Module    : display
- * Signature : uint32_t * Display_GetMode(void)
+ * Signature : DisplayMode * Display_GetMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "display.h"
 
-uint32_t * Display_GetMode(void)
+DisplayMode * Display_GetMode(void)
 {
-  return &globalData_00c28b40;
+  return (DisplayMode *)(&globalData_00c28b40);
+
 }

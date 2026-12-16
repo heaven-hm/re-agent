@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_SetUnlimitedAmmo
  * Module    : human
- * Signature : uint32_t HumanPlayer_SetUnlimitedAmmo(void)
+ * Signature : void HumanPlayer_SetUnlimitedAmmo(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_SetUnlimitedAmmo(void)
+void HumanPlayer_SetUnlimitedAmmo(void)
 {
   globalData_0056e214 = 1;
-  return 0;
+  return;
+
 }

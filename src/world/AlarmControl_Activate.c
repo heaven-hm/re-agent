@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Activate
  * Module    : world
- * Signature : uint32_t AlarmControl_Activate(int32_t valueA)
+ * Signature : void AlarmControl_Activate(AlarmControl * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t AlarmControl_Activate(int32_t valueA)
+void AlarmControl_Activate(AlarmControl * a)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   uint16_t type;
   int32_t activateEvent;
   uint8_t stackBytes_c0 [64];
@@ -27,13 +28,14 @@ uint32_t AlarmControl_Activate(int32_t valueA)
     type = Terminal_GetType();
     activateEvent = Level_GetActivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + activateEvent * 0x180])(valueA);
-    Task_GetName(stackBytes_c0,valueA);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(valueA));
     Game_DataSymbolLoad(stackBytes_80,string_s_isTrigger_0053c570,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,valueA + 0x2a0);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(valueA + 0x2a0));
     Game_DataSymbolLoad(stackBytes_80,string_s_isAlarm_0053c564,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,valueA + 0x2a1);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(valueA + 0x2a1));
     Game_DataSymbolLoad(stackBytes_80,string_s_nTriggerLastTick_0053c550,stackBytes_c0);
-    Script_RegisterInt(stackBytes_80,valueA + 0x2a4);
+    Script_RegisterInt((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(valueA + 0x2a4));
   }
-  return 0;
+  return;
+
 }

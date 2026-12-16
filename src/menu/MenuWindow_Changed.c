@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Changed
  * Module    : menu
- * Signature : uint32_t MenuWindow_Changed(int32_t weight, char * name)
+ * Signature : void MenuWindow_Changed(MenuWindow * w, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_Changed(int32_t weight, char * name)
+void MenuWindow_Changed(MenuWindow * w, const char * arg2)
 {
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
+  char * name = (char *)igi_ptr((uintptr_t)(arg2));
   if (((name == (char *)0x0) || (*name == '\0')) && (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x44)))) != 0)) {
-    MenuManager_RefreshScreen(*((int32_t *)igi_ptr((uintptr_t)((weight + 0x44)))));
+    MenuManager_RefreshScreen((MenuManager *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((weight + 0x44))))));
   }
-  return 0;
+  return;
+
 }

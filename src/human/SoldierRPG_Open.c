@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_Open
  * Module    : human
- * Signature : uint32_t SoldierRPG_Open(void)
+ * Signature : void SoldierRPG_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_Open(void)
+void SoldierRPG_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -32,7 +32,7 @@ uint32_t SoldierRPG_Open(void)
   type = Human_GetType(0,0);
   type = TaskType_New(string_HumanSoldierRPG_0053e8a8,0xd40,type);
   globalData_005bda94 = (uint16_t)type;
-  TaskType_SetFlags(type,1);
+  TaskType_SetFlags((uint16_t)(type), (uint32_t)(1));
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bda94) & 0xFFFFULL))),0,SoldierRPG_CreateHandler);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bda94) & 0xFFFFULL))),1,Human_RunBase);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005bda94) & 0xFFFFULL))),2,Soldier_DeleteHandler);
@@ -50,12 +50,13 @@ uint32_t SoldierRPG_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_005bda94) & 0xFFFFULL))),type);
   type = FlashBang_GetEvent(Task_Nothing);
   TaskType_SetHandler(globalData_005bda94,type);
-  type = Human_GetParamTable(2);
-  globalData_005bda98 = ParamTable_Extend(type);
+  type = Human_GetParamTable();
+  globalData_005bda98 = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_005bda98,localVar_d40,localVar_48,type);
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_005bda98,localVar_d40,localVar_44,type);
   _globalData_005bdaa0 = 0;
-  return 0;
+  return;
+
 }

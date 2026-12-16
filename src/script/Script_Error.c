@@ -23,7 +23,7 @@ uint32_t Script_Error(uint32_t param1, uint32_t param2)
   if (globalData_00a96598 != 0) {
     String_VFormat(localVar_400,param1,&param2);
     if (globalData_00a43e70 == (CodePointer *)0x0) {
-      Error_Show(localVar_400);
+      Error_Show((const char *)(uintptr_t)(localVar_400));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

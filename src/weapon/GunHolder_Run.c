@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Run
  * Module    : weapon
- * Signature : uint32_t GunHolder_Run(int32_t task)
+ * Signature : void GunHolder_Run(GunHolder * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_Run(int32_t task)
+void GunHolder_Run(GunHolder * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char charValue1;
   int32_t * ptrVal2;
   char expr;
@@ -31,21 +32,21 @@ uint32_t GunHolder_Run(int32_t task)
   int32_t stackInt_4;
 
   charValue1 = *(char *)(task + 0x2698);
-  expr = VarString_HasExpr(task + 0x2644);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(task + 0x2644));
   if (expr != '\0') {
-    floatValue10 = (long double)VarString_EvalReal(task + 0x2644,task);
+    floatValue10 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(task + 0x2644), (Task *)(uintptr_t)(task));
     stackUint_c = (int64_t)ROUND(floatValue10);
     *(uint32_t *)(task + 0x2694) = (uint32_t)stackUint_c;
   }
-  expr = VarString_HasExpr(task + 0x25f4);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(task + 0x25f4));
   if (expr != '\0') {
-    floatValue10 = (long double)VarString_EvalReal(task + 0x25f4,task);
+    floatValue10 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(task + 0x25f4), (Task *)(uintptr_t)(task));
     stackUint_c = (int64_t)ROUND(floatValue10);
     *(uint8_t *)(task + 0x2698) = (uint8_t)stackUint_c;
   }
   if (*(char *)(task + 0x2698) == '\0') {
     if (charValue1 != '\0') {
-      AIDetection_RemoveRefs(task + 0x168);
+      AIDetection_RemoveRefs((AIDetection *)(uintptr_t)(task + 0x168));
       maskType = Human_GetMaskType(4,8);
       AIDetector_Init(task + 0x168,1,4,maskType);
     }
@@ -66,8 +67,7 @@ uint32_t GunHolder_Run(int32_t task)
       uintPtr9 = uintPtr9 + 1;
     }
     *(uint8_t *)(task + 0x160) = 0;
-    AIDetector_Update(task + 0x168,(uint32_t *)(task + 0xf0),task,
-                       *(uint32_t *)(task + 0x2694));
+    AIDetector_Update((AIDetector *)(uintptr_t)(task + 0x168), (DetectView *)(uintptr_t)((uint32_t *)(task + 0xf0)), (Task *)(uintptr_t)(task), (int)(*(uint32_t *)(task + 0x2694)));
   }
   uintPtr7 = *(uint32_t **)(task + 8);
   if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
@@ -116,5 +116,6 @@ uint32_t GunHolder_Run(int32_t task)
       } while (uintPtr7 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

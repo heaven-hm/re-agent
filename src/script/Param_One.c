@@ -3,7 +3,7 @@
  *
  * Name      : Param_One
  * Module    : script
- * Signature : uint32_t Param_One(uint32_t vector, uint32_t * num)
+ * Signature : void Param_One(void * v, int * n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t Param_One(uint32_t vector, uint32_t * num)
+void Param_One(void * v, int * n)
 {
+  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(n));
   *num = 1;
-  return 0;
+  return;
+
 }

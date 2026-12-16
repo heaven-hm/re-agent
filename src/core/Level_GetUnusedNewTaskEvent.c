@@ -3,7 +3,7 @@
  *
  * Name      : Level_GetUnusedNewTaskEvent
  * Module    : core
- * Signature : uint32_t Level_GetUnusedNewTaskEvent(void)
+ * Signature : int Level_GetUnusedNewTaskEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Level_GetUnusedNewTaskEvent(void)
+int Level_GetUnusedNewTaskEvent(void)
 {
-  return globalData_0054ddb0;
+  return (int)(globalData_0054ddb0);
+
 }

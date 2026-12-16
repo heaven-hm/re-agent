@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Init
  * Module    : object
- * Signature : uint32_t QCube_Init(void)
+ * Signature : void QCube_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t QCube_Init(void)
+void QCube_Init(void)
 {
   uint8_t byteValue1;
   char charValue2;
@@ -166,15 +166,16 @@ uint32_t QCube_Init(void)
     } while ((int32_t)localVar_14 < 3);
     localVar_18 = localVar_18 + 1;
   } while ((int32_t)localVar_18 < 3);
-  TaskEvent_Set(0,0xf);
-  TaskEvent_Set(0,0x10);
-  TaskEvent_Set(0,0x11);
-  TaskEvent_Set(0,0x12);
-  TaskEvent_MapSlot(0xf,7);
-  TaskEvent_MapSlot(0x10,8);
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(0xf));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(0x10));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(0x11));
+  TaskEvent_Set((uint16_t)(0), (uint8_t)(0x12));
+  TaskEvent_MapSlot((uint8_t)(0xf), (int)(7));
+  TaskEvent_MapSlot((uint8_t)(0x10), (int)(8));
   globalData_00548441 = TaskEvent_Alloc(0x181);
   globalData_00548440 = TaskEvent_Alloc(0x181);
   QCube_AddCallback(1);
   QCube_RemoveCallback(1);
-  return 0;
+  return;
+
 }

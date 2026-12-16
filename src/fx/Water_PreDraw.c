@@ -3,7 +3,7 @@
  *
  * Name      : Water_PreDraw
  * Module    : fx
- * Signature : uint32_t Water_PreDraw(int32_t weight)
+ * Signature : void Water_PreDraw(Water * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Water_PreDraw(int32_t weight)
+void Water_PreDraw(Water * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   float * floatPtr1;
   uint32_t uintValue2;
 
@@ -36,5 +37,6 @@ uint32_t Water_PreDraw(int32_t weight)
   *(uint8_t **)(globalData_00a44344 + 0xdfc) = &globalData_00ba2040;
   globalData_00a81020 = globalData_00a81020 + 1;
   *(int32_t *)(&globalData_00a80308 + globalData_00a81020 * 4) = weight;
-  return 0;
+  return;
+
 }

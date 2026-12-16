@@ -3,7 +3,7 @@
  *
  * Name      : Plane_ParamsChanged
  * Module    : vehicle
- * Signature : uint32_t Plane_ParamsChanged(int32_t param)
+ * Signature : void Plane_ParamsChanged(Plane * p)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_ParamsChanged(int32_t param)
+void Plane_ParamsChanged(Plane * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   char * charPtr1;
   char charValue2;
   int32_t * ptrVal3;
@@ -36,8 +37,8 @@ uint32_t Plane_ParamsChanged(int32_t param)
   uint8_t stackBytes_80 [128];
 
   charPtr1 = (char *)(param + 0x154);
-  find = VirModel_Find(charPtr1);
-  Vehicle_DeleteParts(param);
+  find = VirModel_Find((const char *)(uintptr_t)(charPtr1));
+  Vehicle_DeleteParts((Vehicle *)(uintptr_t)(param));
   if (find == 0) {
     if ((*charPtr1 != '\0') && (*(char *)(param + 0x155) != '*')) {
       Game_DataSymbolLoad(stackBytes_80,string_Model_s_not_available_0053bcac,charPtr1);
@@ -68,10 +69,10 @@ uint32_t Plane_ParamsChanged(int32_t param)
     }
   }
   else {
-    RigidDynCubeObj_SetModel(param,find);
-    find2 = PhysicsObjType_Find(charPtr1);
-    PhysicsObj_SetPhysType(param,find2);
-    Plane_ResetControls(param);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(param), (void **)(uintptr_t)(find));
+    find2 = PhysicsObjType_Find((const char *)(uintptr_t)(charPtr1));
+    PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(param), (PhysType *)(uintptr_t)(find2));
+    Plane_ResetControls((Plane *)(uintptr_t)(param));
   }
   *(uint32_t *)(param + 0x730) = *(uint32_t *)(param + 0x740);
   *(float *)(param + 0x720) = *(float *)(param + 0x740);
@@ -90,7 +91,7 @@ uint32_t Plane_ParamsChanged(int32_t param)
     floatValue9 = *(float *)(param + 0x188);
   }
   *(float *)(param + 0x110) = floatValue9;
-  Body_Update(param + 0xf0);
+  Body_Update((Body *)(uintptr_t)(param + 0xf0));
 label_004348ed:
   if (*(float *)(param + 0x9c) <= *(float *)(param + 0xa0)) {
     floatValue9 = *(float *)(param + 0xa0);
@@ -119,7 +120,7 @@ label_004348ed:
     uintPtr11 = uintPtr11 + 1;
     uintPtr14 = uintPtr14 + 1;
   }
-  Vehicle_NewParts(param);
+  Vehicle_NewParts((Vehicle *)(uintptr_t)(param));
   uintPtr12 = *(uint32_t **)(*(int32_t *)(param + 0xe8) + 8);
   if ((*uintPtr12 != 0) && (uintPtr12 != (uint32_t *)0x0)) {
     do {
@@ -141,6 +142,7 @@ label_004348ed:
       uintPtr12 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr12 != (uint32_t *)0x0);
   }
-  VarString_Bind(param + 0x838,param);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(param + 0x838), (Task *)(uintptr_t)(param));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Text_Free
  * Module    : menu
- * Signature : uint32_t Text_Free(uint32_t * task)
+ * Signature : void Text_Free(Text * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t Text_Free(uint32_t * task)
+void Text_Free(Text * t)
 {
-  Grid_Free(*task);
-  Mem_Free(task);
-  return 0;
+  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
+  Grid_Free((Grid *)(uintptr_t)(*task));
+  Mem_Free((void *)(uintptr_t)(task));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_CollLinesHandler
  * Module    : human
- * Signature : uint32_t Human_CollLinesHandler(int32_t human, uint32_t * message)
+ * Signature : void Human_CollLinesHandler(Human * h, CollLinesMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_CollLinesHandler(int32_t human, uint32_t * message)
+void Human_CollLinesHandler(Human * h, CollLinesMsg * msg)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -31,13 +33,14 @@ uint32_t Human_CollLinesHandler(int32_t human, uint32_t * message)
      ((*(CodePointer *)(&globalData_00a96ae0)
                 [(uint32_t)*(uint8_t *)(message + 3) * 0x180 + (uint32_t)*(uint16_t *)(human + 0x1c)])
                 (human,message[4]), *(char *)message[4] == '\0')) {
-    return 0;
+    return;
   }
-  intValue3 = Human_LinesHitBounds(human,uintValue1,uintValue2,message[2]);
+  intValue3 = Human_LinesHitBounds((Human *)(uintptr_t)(human), (const double *)(uintptr_t)(uintValue1), (const double *)(uintptr_t)(uintValue2), (int)(message[2]));
   if (intValue3 != 0) {
-    Human_Wake(human);
+    Human_Wake((Human *)(uintptr_t)(human));
     type = BoneDynCubeObj_GetType();
     (**(CodePointer **)(&globalData_00a9a0e0 + (type & 0xffff) * 4))(human,message);
   }
-  return 0;
+  return;
+
 }

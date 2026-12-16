@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetDirection
  * Module    : core
- * Signature : uint32_t Matrix_SetDirection(float * matrix, float * direction)
+ * Signature : void Matrix_SetDirection(Matrix * m, const Vec3f * dir)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t Matrix_SetDirection(float * matrix, float * direction)
+void Matrix_SetDirection(Matrix * m, const Vec3f * dir)
 {
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  float * direction = (float *)igi_ptr((uintptr_t)(dir));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -97,5 +99,6 @@ label_004b40d7:
     floatPtr6 = floatPtr6 + 1;
     matrix = matrix + 1;
   }
-  return 0;
+  return;
+
 }

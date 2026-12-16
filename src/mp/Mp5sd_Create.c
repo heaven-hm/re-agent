@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Create
  * Module    : mp
- * Signature : uint32_t Mp5sd_Create(int32_t group, uint32_t arg)
+ * Signature : void Mp5sd_Create(ZoomGun * g, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "mp.h"
 
-uint32_t Mp5sd_Create(int32_t group, uint32_t arg)
+void Mp5sd_Create(ZoomGun * g, void * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
 
   type = Gun_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(group,arg);
   Game_DataSymbolLoad(group + 0x104,string_WEAPON_ID_MP5SD_0054050c);
   *(uint32_t *)(group + 0x1b0) = 0;
-  return 0;
+  return;
+
 }

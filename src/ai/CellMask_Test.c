@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Test
  * Module    : ai
- * Signature : uint8_t CellMask_Test(int32_t matrix, uint32_t coordX, int32_t coordY)
+ * Signature : int CellMask_Test(CellMask * m, int x, int y)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,14 @@
  */
 #include "ai.h"
 
-uint8_t CellMask_Test(int32_t matrix, uint32_t coordX, int32_t coordY)
+int CellMask_Test(CellMask * m, int x, int y)
 {
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
+  uint32_t coordX = (uint32_t)(x);
+  int32_t coordY = (int32_t)(y);
   uint32_t shift = *((uint32_t *)igi_ptr((uintptr_t)(uint32_t)(matrix + 4))) & 0x1f;
   uint32_t byteOffset = (uint32_t)(((coordY << shift) + (coordX & 0xfffffff8)) >> 3);
   uint8_t byteValue = *((uint8_t *)igi_ptr((uintptr_t)(uint32_t)(byteOffset + 0xc + (uint32_t)matrix)));
-  return (byteValue >> (coordX & 7)) & 1;
+  return (int)((byteValue >> (coordX & 7)) & 1);
+
 }

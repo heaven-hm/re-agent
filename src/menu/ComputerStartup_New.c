@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_New
  * Module    : menu
- * Signature : int32_t ComputerStartup_New(int32_t parent, int32_t count, int32_t frames, uint32_t * names, uint32_t * textColor, uint32_t * barColor, uint32_t depth)
+ * Signature : ComputerStartup * ComputerStartup_New(void * arg1, int arg2, const float * arg3, char ** arg4, const float * arg5, const float * arg6, float arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,15 @@
  */
 #include "menu.h"
 
-int32_t ComputerStartup_New(int32_t parent, int32_t count, int32_t frames, uint32_t * names, uint32_t * textColor, uint32_t * barColor, uint32_t depth)
+ComputerStartup * ComputerStartup_New(void * arg1, int arg2, const float * arg3, char ** arg4, const float * arg5, const float * arg6, float arg7)
 {
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t count = (int32_t)(arg2);
+  int32_t frames = (int32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t * names = (uint32_t *)igi_ptr((uintptr_t)(arg4));
+  uint32_t * textColor = (uint32_t *)igi_ptr((uintptr_t)(arg5));
+  uint32_t * barColor = (uint32_t *)igi_ptr((uintptr_t)(arg6));
+  uint32_t depth = (uint32_t)(arg7);
   char mode;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -63,10 +70,11 @@ int32_t ComputerStartup_New(int32_t parent, int32_t count, int32_t frames, uint3
     Mem_SetDefaultMode();
   }
   *(uint32_t *)(intValue2 + 0x8c) = 0;
-  uintValue3 = Sprite_New(string_LOCAL_computer_font3_fnt_0053f524);
+  uintValue3 = Sprite_New((const char *)(uintptr_t)(string_LOCAL_computer_font3_fnt_0053f524));
   *(uint32_t *)(intValue2 + 0x8c) = uintValue3;
   if (mode == '\0') {
     Mem_ClearMode();
   }
-  return intValue2;
+  return (ComputerStartup *)igi_guest_ptr((uint32_t)(intValue2));
+
 }

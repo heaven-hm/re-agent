@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_InitLods
  * Module    : virmodel
- * Signature : uint32_t VirModel_InitLods(int32_t * matrix)
+ * Signature : void VirModel_InitLods(VirModel * m)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "virmodel.h"
 
-uint32_t VirModel_InitLods(int32_t * matrix)
+void VirModel_InitLods(VirModel * m)
 {
+  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(m));
   char charValue1;
   int32_t find;
   uint32_t uintValue3;
@@ -62,11 +63,11 @@ uint32_t VirModel_InitLods(int32_t * matrix)
   ptrVal5 = matrix;
   do {
     *uintPtr6 = (int16_t)(100 / (int64_t)(intValue8 * intValue8));
-    find = ModelLod_Find(localVar_20);
+    find = ModelLod_Find((const char *)(uintptr_t)(localVar_20));
     *ptrVal5 = find;
     if (find == 0) {
       *(uint16_t *)(matrix + 0xf) = (uint16_t)localVar_24;
-      return 0;
+      return;
     }
     uintValue3 = 0xffffffff;
     uintPtr6 = uintPtr6 + 1;
@@ -92,7 +93,8 @@ uint32_t VirModel_InitLods(int32_t * matrix)
     localVar_20[~uintValue4 - 2] = localVar_20[~uintValue3 - 2] + '\x01';
     if (5 < intValue8) {
       *(int16_t *)(matrix + 0xf) = (int16_t)find;
-      return 0;
+      return;
     }
   } while( true );
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_Close
  * Module    : object
- * Signature : uint32_t MagicObj_Close(void)
+ * Signature : void MagicObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "object.h"
 
-uint32_t MagicObj_Close(void)
+void MagicObj_Close(void)
 {
-  TaskType_Free(globalData_00548648);
+  TaskType_Free((uint16_t)(globalData_00548648));
   globalData_00548648 = 0x181;
   TaskEvent_Free(globalData_0054864a);
   globalData_0054864a = 0xff;
   TaskEvent_Free(globalData_0054864b);
   globalData_0054864b = 0xff;
-  return 0;
+  return;
+
 }

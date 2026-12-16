@@ -3,7 +3,7 @@
  *
  * Name      : Train_ReadInputHandler
  * Module    : vehicle
- * Signature : uint32_t Train_ReadInputHandler(uint32_t task, int32_t * message)
+ * Signature : void Train_ReadInputHandler(Task * t, float ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_ReadInputHandler(uint32_t task, int32_t * message)
+void Train_ReadInputHandler(Task * t, float ** msg)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   *(uint32_t *)*message = 0xbf800000;
   if (((globalData_00c28c7f & 0x80) == 0) && ((globalData_00c28cff & 0x80) == 0)) {
     if ((globalData_00c28c8b & 0x80) != 0) {
@@ -89,5 +91,6 @@ uint32_t Train_ReadInputHandler(uint32_t task, int32_t * message)
       *(uint32_t *)(*message + 4) = 0;
     }
   }
-  return 0;
+  return;
+
 }

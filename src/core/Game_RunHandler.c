@@ -3,7 +3,7 @@
  *
  * Name      : Game_RunHandler
  * Module    : core
- * Signature : uint32_t Game_RunHandler(int32_t group)
+ * Signature : void Game_RunHandler(Game * g)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t Game_RunHandler(int32_t group)
+void Game_RunHandler(Game * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t * ptrVal1;
   char complete;
   int32_t find;
@@ -27,11 +28,11 @@ uint32_t Game_RunHandler(int32_t group)
 
   Game_UpdateCheats();
   complete = LevelFlow_IsComplete();
-  if ((complete != '\0') || (find = Game_CheatKeyPressed(0x58), find != 0)) {
+  if ((complete != '\0') || (find = Game_CheatKeyPressed((int)(0x58)), find != 0)) {
     Mem_PushMode(1);
-    uintValue4 = LoadingScreen_New(1);
+    uintValue4 = LoadingScreen_New((int)(1));
     Mem_PopMode();
-    find = Mission_Find(globalData_00539560);
+    find = Mission_Find((int)(globalData_00539560));
     globalData_00539560 = *(int32_t *)(find + 0x4a4);
     find = File_Open(string_ymbe_afp_00536328,&globalData_00536298);
     if (find != 0) {
@@ -40,19 +41,19 @@ uint32_t Game_RunHandler(int32_t group)
       Crt_FileClose(find);
       if (intValue5 == 0x40) {
         if (globalData_00539560 == -1) {
-          Flow_SetRequest(7);
+          Flow_SetRequest((int)(7));
         }
         else {
-          Profile_AdvanceMission(globalData_00539560);
-          Config_Write(string_LOCAL_config_qsc_005362f4);
-          Flow_SetRequest(4);
+          Profile_AdvanceMission((int)(globalData_00539560));
+          Config_Write((const char *)(uintptr_t)(string_LOCAL_config_qsc_005362f4));
+          Flow_SetRequest((int)(4));
         }
-        Task_Delete(group);
-        LoadingScreen_Delete(uintValue4);
-        return 0;
+        Task_Delete((Task *)(uintptr_t)(group));
+        LoadingScreen_Delete((LoadingScreen *)(uintptr_t)(uintValue4));
+        return;
       }
     }
-    Error_Show(string_EXCEPTION_FAULT_0x000000_005397e8);
+    Error_Show((const char *)(uintptr_t)(string_EXCEPTION_FAULT_0x000000_005397e8));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -78,8 +79,9 @@ uint32_t Game_RunHandler(int32_t group)
   }
   if (globalData_0057bac0 == '\0') {
     *(uint32_t *)(group + 0xf8) = 0;
-    return 0;
+    return;
   }
-  SoundHandle_Play(group + 0xf0);
-  return 0;
+  SoundHandle_Play((SoundHandle *)(uintptr_t)(group + 0xf0));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : VarString_Free
  * Module    : varstring
- * Signature : uint32_t VarString_Free(int32_t * vector)
+ * Signature : void VarString_Free(VarString * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "varstring.h"
 
-uint32_t VarString_Free(int32_t * vector)
+void VarString_Free(VarString * v)
 {
+  int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(v));
   int32_t * ptrVal1;
   int32_t intValue2;
 
@@ -24,23 +25,24 @@ uint32_t VarString_Free(int32_t * vector)
   if (0 < vector[0x13]) {
     ptrVal1 = vector + 3;
     do {
-      TaskRef_Remove(*ptrVal1);
+      TaskRef_Remove((Task **)(uintptr_t)(*ptrVal1));
       intValue2 = intValue2 + 1;
       ptrVal1 = ptrVal1 + 1;
     } while (intValue2 < vector[0x13]);
   }
   vector[0x13] = 0;
   if (*vector != 0) {
-    Mem_Free(*vector);
+    Mem_Free((void *)(uintptr_t)(*vector));
     *vector = 0;
   }
   if (vector[1] != 0) {
-    Mem_Free(vector[1]);
+    Mem_Free((void *)(uintptr_t)(vector[1]));
     vector[1] = 0;
   }
   if (vector[2] != 0) {
-    Expr_Free(vector[2]);
+    Expr_Free((Expr *)(uintptr_t)(vector[2]));
     vector[2] = 0;
   }
-  return 0;
+  return;
+
 }

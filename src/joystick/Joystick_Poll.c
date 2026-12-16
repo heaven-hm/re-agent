@@ -3,7 +3,7 @@
  *
  * Name      : Joystick_Poll
  * Module    : joystick
- * Signature : uint32_t Joystick_Poll(void)
+ * Signature : void Joystick_Poll(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "joystick.h"
 
-uint32_t Joystick_Poll(void)
+void Joystick_Poll(void)
 {
   int32_t intValue1;
   uint32_t * uintPtr2;
@@ -48,7 +48,7 @@ uint32_t Joystick_Poll(void)
         intValue1 = (**(CodePointer **)(*(int32_t *)*unaffEBX + 0x24))((int32_t *)*unaffEBX,0x50,uintPtr7);
         if (intValue1 < 0) {
           if (intValue1 == -0x7ff8ffe2) {
-            Joystick_Acquire(localVar_4);
+            Joystick_Acquire((int)(localVar_4));
           }
           for (intValue1 = 0x14; intValue1 != 0; intValue1 = intValue1 + -1) {
             *uintPtr7 = 0;
@@ -120,5 +120,6 @@ label_00509dfa:
       ptrVal8 = ptrVal8 + 0x14;
     } while (intValue3 != 0);
   }
-  return 0;
+  return;
+
 }

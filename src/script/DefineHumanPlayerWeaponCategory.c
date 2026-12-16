@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerWeaponCategory
  * Module    : script
- * Signature : uint32_t DefineHumanPlayerWeaponCategory(uint32_t * resultOut, uint32_t unused, uint32_t args)
+ * Signature : ScriptValue * DefineHumanPlayerWeaponCategory(ScriptValue * ret, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineHumanPlayerWeaponCategory(uint32_t * resultOut, uint32_t unused, uint32_t args)
+ScriptValue * DefineHumanPlayerWeaponCategory(ScriptValue * ret, void * arg2, void * arg3)
 {
+  uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t argInt;
   uint32_t argInt2;
   int32_t intValue3;
@@ -30,14 +33,14 @@ uint32_t DefineHumanPlayerWeaponCategory(uint32_t * resultOut, uint32_t unused, 
   argInt = 0;
   do {
     intValue3 = argInt + 1;
-    argInt = Script_GetArgInt(args,argInt);
+    argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(argInt));
     stackUintPtr_1c[-1] = argInt;
     if (0 < argInt) {
       intValue4 = intValue3;
       uintPtr6 = stackUintPtr_1c;
       do {
         intValue3 = intValue4 + 1;
-        argInt2 = Script_GetArgInt(args,intValue4);
+        argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue4));
         *uintPtr6 = argInt2;
         uintPtr6 = uintPtr6 + 1;
         argInt = argInt + -1;
@@ -57,5 +60,6 @@ uint32_t DefineHumanPlayerWeaponCategory(uint32_t * resultOut, uint32_t unused, 
     uintPtrPtr5 = uintPtrPtr5 + 1;
     resultOut = resultOut + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

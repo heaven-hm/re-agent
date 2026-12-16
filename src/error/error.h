@@ -13,14 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t Error_ResetHandlers();
+void Error_ResetHandlers(void);
 uint32_t Error_SetExitHandler();
 uint32_t Error_SetHandler();
 uint32_t Error_SetMessageBoxHandler();
-uint32_t Error_SetUnusedFlag();
-uint32_t Error_SetUnusedHandler();
-uint32_t Error_Show();
-
+void Error_SetUnusedFlag(int v);
+void Error_SetUnusedHandler(void * p);
+void Error_Show(const char * fmt, ...);
 #ifdef __cplusplus
 }
 #endif

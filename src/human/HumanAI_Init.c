@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Init
  * Module    : human
- * Signature : uint32_t HumanAI_Init(void)
+ * Signature : void HumanAI_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.947, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_Init(void)
+void HumanAI_Init(void)
 {
   uint8_t * uintPtr1;
   uint32_t uintValue2;
@@ -41,7 +41,7 @@ uint32_t HumanAI_Init(void)
   Level_GetDeactivateEvent();
   TaskType_SetHandler2();
   TaskType_SetHandler();
-  globalData_0058a9d4 = ParamTable_New();
+  globalData_0058a9d4 = ParamTable_New((int)((int)0));
   Param_String32();
   ParamTable_Add();
   Param_Int32();
@@ -65,12 +65,12 @@ uint32_t HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail();
+    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
     uintPtr3 = uintPtr3 + 10;
   } while ((int32_t)uintPtr3 < 0x58a9c8);
   intValue4 = 0;
   do {
-    uintValue2 = Script_Load();
+    uintValue2 = Script_Load((const char *)(uintptr_t)((const char *)0));
     *(uint32_t *)((int32_t)&globalData_0058a9f4 + intValue4) = uintValue2;
     intValue4 = intValue4 + 4;
   } while (intValue4 < 0x24);
@@ -84,7 +84,7 @@ uint32_t HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail();
+    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
     uintPtr5 = uintPtr3 + 0x198;
     uintPtr6 = uintPtr3 + 8;
     for (intValue4 = 400; intValue4 != 0; intValue4 = intValue4 + -1) {
@@ -108,7 +108,7 @@ uint32_t HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail();
+    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
     uintPtr3 = uintPtr3 + 3;
   } while ((int32_t)uintPtr3 < 0x57d838);
   globalData_0058aa18 = &globalData_0058aa1c;
@@ -124,7 +124,7 @@ uint32_t HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail();
+    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
     uintPtr6 = uintPtr3 + 6;
     uintPtr3[3] = uintPtr3 + 4;
     uintPtr3[5] = uintPtr3 + 3;
@@ -136,7 +136,7 @@ uint32_t HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail();
+    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
     uintPtr3[3] = 0xffffffff;
     uintPtr3[2] = 0xffffffff;
     uintPtr3[4] = 0;
@@ -150,5 +150,6 @@ uint32_t HumanAI_Init(void)
   _globalData_005bda4c = 0;
   _globalData_005bda50 = 0;
   _globalData_005bda54 = 0;
-  return 0;
+  return;
+
 }

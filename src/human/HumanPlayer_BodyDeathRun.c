@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyDeathRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_BodyDeathRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_BodyDeathRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_BodyDeathRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_BodyDeathRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
   int32_t get;
 
-  HumanPlayer_UpdateFall(human);
+  HumanPlayer_UpdateFall((HumanPlayer *)(uintptr_t)(human));
   uintValue1 = *(uint32_t *)(stateMachine + 8);
   if ((uintValue1 & 4) != 0) {
     *(uint32_t *)(human + 0x664) = 0;
@@ -31,19 +33,20 @@ uint32_t HumanPlayer_BodyDeathRun(int32_t stateMachine, int32_t human)
     *(uint32_t *)(human + 0x674) = 0;
     *(uint32_t *)(human + 0x678) = 0;
     if ((uintValue1 & 1) != 0) {
-      get = WeaponSlots_Get(human + 0x4c4,0);
+      get = WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
       if (get != 0) {
         Weapon_Drop(get);
-        WeaponSlots_Set(human + 0x4c4,0,0);
+        WeaponSlots_Set((Task **)(uintptr_t)(human + 0x4c4), (int)(0), (Task *)(uintptr_t)(0));
         *(uint32_t *)(human + 0xd04) = *(uint32_t *)(human + 0xd08);
         *(uint32_t *)(human + 0xd08) = 1;
         charPtr2 = *(CodePointer **)(*(int32_t *)(human + 0xcfc) + 4);
         *(CodePointer **)(human + 0xd0c) = charPtr2;
         (*charPtr2)(human + 0xcf8,human);
       }
-      Weapon_DeleteAll(human);
+      Weapon_DeleteAll((Task *)(uintptr_t)(human));
       *(CodePointer **)(stateMachine + 0x14) = Human_DeadRun;
     }
   }
-  return 0;
+  return;
+
 }

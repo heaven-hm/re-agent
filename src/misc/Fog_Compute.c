@@ -3,7 +3,7 @@
  *
  * Name      : Fog_Compute
  * Module    : misc
- * Signature : uint32_t Fog_Compute(float * out, uint32_t position, double depth, double scale, int32_t layers, uint32_t count)
+ * Signature : void Fog_Compute(float * arg1, const Vec3d * pos, float arg3, float arg4, int * arg5, int arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,22 @@
  */
 #include "misc.h"
 
-uint32_t Fog_Compute(float * out, uint32_t position, double depth, double scale, int32_t layers, uint32_t count)
+void Fog_Compute(float * arg1, const Vec3d * pos, float arg3, float arg4, int * arg5, int arg6)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
+  double depth = (double)(arg3);
+  double scale = (double)(arg4);
+  int32_t layers = (int32_t)igi_guest_addr((const void *)(arg5));
+  uint32_t count = (uint32_t)(arg6);
   float floatValue1;
   int32_t intValue2;
   uint8_t localVar_c [12];
 
   if (layers == 0) {
-    Haze_GetVisible(&layers,&count);
+    Haze_GetVisible((HazeLayer ***)(uintptr_t)(&layers), (int *)(uintptr_t)(&count));
   }
-  Haze_GetFog(localVar_c,out,&globalData_00bcab08,position,layers,count);
+  Haze_GetFog((float *)(uintptr_t)(localVar_c), (float *)(uintptr_t)(out), (const Vec3d *)(uintptr_t)(&globalData_00bcab08), (const Vec3d *)(uintptr_t)(position), (HazeLayer **)(uintptr_t)(layers), (int)(count));
   floatValue1 = globalData_00bcab20 * 0.83 + 0.17;
   if (floatValue1 < 1.0) {
     depth = floatValue1 * depth;
@@ -36,11 +42,12 @@ uint32_t Fog_Compute(float * out, uint32_t position, double depth, double scale,
   if (0.0 <= floatValue1) {
     if (floatValue1 <= 1.0) {
       *out = floatValue1;
-      return 0;
+      return;
     }
     *out = 1.0;
-    return 0;
+    return;
   }
   *out = 0.0;
-  return 0;
+  return;
+
 }

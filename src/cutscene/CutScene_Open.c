@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Open
  * Module    : cutscene
- * Signature : uint32_t CutScene_Open(void)
+ * Signature : void CutScene_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_Open(void)
+void CutScene_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -45,7 +45,7 @@ uint32_t CutScene_Open(void)
 
   _globalData_00a76c60 = 0;
   _globalData_00a76c64 = 0x41a00000;
-  _globalData_00a76c50 = VirModel_Add(string_1721_01_1_0054e2c0);
+  _globalData_00a76c50 = VirModel_Add((const char *)(uintptr_t)(string_1721_01_1_0054e2c0));
   type = EditorRigidObj_GetType(0,0);
   type = TaskType_New(string_CutScene_0054e2b4,0x278,type);
   _globalData_00a76c68 = ((uint32_t)(((uint64_t)(globalData_00a76c68_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
@@ -74,7 +74,7 @@ uint32_t CutScene_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_00a76c68) & 0xFFFFULL))),type);
   type = World_GetEvent1(CutScene_Cleanup);
   TaskType_SetHandler(_globalData_00a76c68 & 0xffff,type);
-  globalData_00a76c58 = ParamTable_New(0xe);
+  globalData_00a76c58 = ParamTable_New((int)(0xe));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a76c58,localVar_278,localVar_258,type);
   type = Param_Real32x9(7,0);
@@ -103,7 +103,8 @@ uint32_t CutScene_Open(void)
   ParamTable_Add(globalData_00a76c58,localVar_278,localVar_10c,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_00a76c58,localVar_278,localVar_bc,type);
-  Script_RegisterConstant(string_TASKTYPE_CUTSCENE_0054e2a0,_globalData_00a76c68 & 0xffff);
-  Random_Init(&globalData_00a76c70);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_CUTSCENE_0054e2a0), (int)(_globalData_00a76c68 & 0xffff));
+  Random_Init((Random *)(uintptr_t)(&globalData_00a76c70));
+  return;
+
 }

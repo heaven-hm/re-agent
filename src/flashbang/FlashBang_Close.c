@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Close
  * Module    : flashbang
- * Signature : uint32_t FlashBang_Close(void)
+ * Signature : void FlashBang_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "flashbang.h"
 
-uint32_t FlashBang_Close(void)
+void FlashBang_Close(void)
 {
   uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_00540914);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))));
-  return 0;
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL)))));
+  return;
+
 }

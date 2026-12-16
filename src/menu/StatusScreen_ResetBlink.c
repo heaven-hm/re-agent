@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_ResetBlink
  * Module    : menu
- * Signature : uint32_t StatusScreen_ResetBlink(int32_t text)
+ * Signature : void StatusScreen_ResetBlink(StatusScreen * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t StatusScreen_ResetBlink(int32_t text)
+void StatusScreen_ResetBlink(StatusScreen * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   *(uint32_t *)(uintptr_t)(int64_t)((text + 0x4e8)) = 0;
-  return 0;
+  return;
+
 }

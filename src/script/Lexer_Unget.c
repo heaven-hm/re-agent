@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_Unget
  * Module    : script
- * Signature : uint32_t Lexer_Unget(uint32_t pending, int32_t tok)
+ * Signature : void Lexer_Unget(List * arg1, Token * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t Lexer_Unget(uint32_t pending, int32_t tok)
+void Lexer_Unget(List * arg1, Token * arg2)
 {
+  uint32_t pending = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t tok = (int32_t)igi_guest_addr((const void *)(arg2));
   char charValue1;
   uint32_t * alloc;
   uint32_t uintValue3;
@@ -64,6 +66,7 @@ uint32_t Lexer_Unget(uint32_t pending, int32_t tok)
     charPtr5 = charPtr5 + 1;
     charPtr6 = charPtr6 + 1;
   }
-  List_AddTail(pending,alloc);
-  return 0;
+  List_AddTail((List *)(uintptr_t)(pending), (Node *)(uintptr_t)(alloc));
+  return;
+
 }

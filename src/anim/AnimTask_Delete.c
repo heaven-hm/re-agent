@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_Delete
  * Module    : anim
- * Signature : uint32_t AnimTask_Delete(int32_t task)
+ * Signature : void AnimTask_Delete(AnimTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,27 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_Delete(int32_t task)
+void AnimTask_Delete(AnimTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId(task);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(task));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])(task);
     }
   }
-  VarString_Free(task + 0x200f8);
-  List_Remove(task + 0x60);
+  VarString_Free((VarString *)(uintptr_t)(task + 0x200f8));
+  List_Remove((Node *)(uintptr_t)(task + 0x60));
   if (*(int32_t **)(task + 0x20148) != (int32_t *)0x0) {
     deactivateEvent = **(int32_t **)(task + 0x20148);
     if (deactivateEvent != 0) {
-      Task_Delete(deactivateEvent);
+      Task_Delete((Task *)(uintptr_t)(deactivateEvent));
     }
-    TaskRef_Remove(*(uint32_t *)(task + 0x20148));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(task + 0x20148)));
   }
-  return 0;
+  return;
+
 }

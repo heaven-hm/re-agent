@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_EnterHandler
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_EnterHandler(int32_t object)
+ * Signature : void RigidDynCubeObj_EnterHandler(RigidDynCubeObj * obj)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_EnterHandler(int32_t object)
+void RigidDynCubeObj_EnterHandler(RigidDynCubeObj * obj)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
   int32_t * ptrVal1;
   int32_t drawRigidMethod;
   uint32_t event2;
@@ -34,7 +35,7 @@ uint32_t RigidDynCubeObj_EnterHandler(int32_t object)
 
   stackInt_54 = object;
   active = Light_GetActive(stackBytes_4c);
-  Haze_GetVisible(stackBytes_48,stackBytes_44);
+  Haze_GetVisible((HazeLayer ***)(uintptr_t)(stackBytes_48), (int *)(uintptr_t)(stackBytes_44));
   drawRigidMethod = Mesh3D_GetDrawRigidMethod();
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[drawRigidMethod]))(&stackInt_54);
   uintPtr6 = (uint32_t *)(object + 0x20);
@@ -112,5 +113,6 @@ uint32_t RigidDynCubeObj_EnterHandler(int32_t object)
       }
     }
   }
-  return 0;
+  return;
+
 }

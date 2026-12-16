@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_State8Enter
  * Module    : human
- * Signature : uint32_t SoldierPistol_State8Enter(int32_t stateMachine, int32_t human)
+ * Signature : void SoldierPistol_State8Enter(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,14 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_State8Enter(int32_t stateMachine, int32_t human)
+void SoldierPistol_State8Enter(SoldierSM * sm, Soldier * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   *(uint8_t *)(human + 0xd18) = 0;
   *(uint8_t *)(human + 0x696) = 0;
-  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
+  Human_PlayAnimSlot((Human *)(uintptr_t)(human), (int)(*(uint32_t *)(stateMachine + 0x10)), (float)(0));
   *(CodePointer **)(stateMachine + 0x14) = Soldier_ThrowUpdate;
-  return 0;
+  return;
+
 }

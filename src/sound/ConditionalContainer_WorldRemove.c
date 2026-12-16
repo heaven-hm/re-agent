@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_WorldRemove
  * Module    : sound
- * Signature : uint32_t ConditionalContainer_WorldRemove(int32_t count, uint32_t arg)
+ * Signature : void ConditionalContainer_WorldRemove(ConditionalContainer * c, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalContainer_WorldRemove(int32_t count, uint32_t arg)
+void ConditionalContainer_WorldRemove(ConditionalContainer * c, void * arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t * ptrVal1;
   uint32_t event1;
   uint32_t * uintPtr3;
@@ -46,5 +48,6 @@ uint32_t ConditionalContainer_WorldRemove(int32_t count, uint32_t arg)
     }
     *(uint8_t *)(count + 0x112) = 0;
   }
-  return 0;
+  return;
+
 }

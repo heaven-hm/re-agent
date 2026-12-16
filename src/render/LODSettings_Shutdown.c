@@ -3,7 +3,7 @@
  *
  * Name      : LODSettings_Shutdown
  * Module    : render
- * Signature : uint32_t LODSettings_Shutdown(void)
+ * Signature : void LODSettings_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "render.h"
 
-uint32_t LODSettings_Shutdown(void)
+void LODSettings_Shutdown(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
 
-  QTaskList_Free(globalData_00a5efcc);
-  QTaskList_Free(globalData_00a5efc8);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054dbe0) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054dbde) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054dbdc) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a5efcc));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a5efc8));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054dbe0) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054dbde) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054dbdc) & 0xFFFFULL)))));
+  return;
+
 }

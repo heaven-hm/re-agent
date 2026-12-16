@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Compile
  * Module    : script
- * Signature : uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
+ * Signature : int Regex_Compile(RegexState * arg1, char * arg2, const char * arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
+int Regex_Compile(RegexState * arg1, char * arg2, const char * arg3)
 {
+  int32_t * prog = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * classes = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t pattern = (uint32_t)igi_guest_addr((const void *)(arg3));
   char charValue1;
   char charValue2;
   int32_t intValue3;
@@ -51,9 +54,9 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
   int32_t localVar_800 [256];
   int32_t localVar_400 [256];
 
-  intValue3 = Regex_Expand(localVar_a00,pattern);
+  intValue3 = Regex_Expand((char *)(uintptr_t)(localVar_a00), (const char *)(uintptr_t)(pattern));
   if (intValue3 == 0) {
-    return 0;
+    return (int)(0);
   }
   intValue3 = 0;
   localVar_b28 = 0;
@@ -61,7 +64,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
   localVar_b20 = 0;
   localVar_b04 = 0;
   localVar_b14 = -1;
-  Regex_InitClasses(classes,&localVar_b28);
+  Regex_InitClasses((char *)(uintptr_t)(classes), (int *)(uintptr_t)(&localVar_b28));
   uintValue5 = 0xffffffff;
   charPtr13 = localVar_a00;
   do {
@@ -100,7 +103,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
         break;
       case ')':
         if (localVar_b30 == 0) {
-          return 0;
+          return (int)(0);
         }
         localVar_b10 = localVar_b10 + -1;
         localVar_b24 = localVar_b24 + -1;
@@ -117,13 +120,13 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
         break;
       case '*':
         if (intValue10 == 1) {
-          return 0;
+          return (int)(0);
         }
         uintValue5 = ptrVal8[-3];
         localVar_b1c = localVar_b1c + -1;
         intValue10 = intValue10 + -1;
         if ((0xff < (int32_t)uintValue5) && ((uintValue5 & 0x11000) == 0)) {
-          return 0;
+          return (int)(0);
         }
         if ((uintValue5 & 0x10000) == 0) {
           ptrVal8[-2] = localVar_b1c;
@@ -149,7 +152,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
         goto label_004afe0c;
       case '?':
         if (intValue10 == 1) {
-          return 0;
+          return (int)(0);
         }
         localVar_b1c = localVar_b1c + -1;
         intValue10 = intValue10 + -1;
@@ -176,7 +179,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
         intValue9 = localVar_b2c;
         while (charValue2 != ']') {
           if (intValue6 <= intValue9) {
-            return 0;
+            return (int)(0);
           }
           if (charValue2 == '\\') {
             intValue3 = intValue9 + 1;
@@ -210,7 +213,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
             intValue9 = intValue9 + 2;
             intValue4 = (int32_t)charValue2;
             if (localVar_a00[intValue3] <= intValue4) {
-              return 0;
+              return (int)(0);
             }
             uintValue7 = (localVar_a00[intValue3] - intValue4) + 1;
             uintPtr14 = (uint32_t *)((int32_t)localVar_b00 + intValue4);
@@ -257,7 +260,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
             ptrVal12 = ptrVal12 + 0x40;
           } while ((int32_t)uintValue5 < (int32_t)localVar_b28);
           if (0x1f < (int32_t)uintValue5) {
-            return 0;
+            return (int)(0);
           }
         }
         if (uintValue5 == localVar_b28) {
@@ -282,10 +285,10 @@ label_004afe0f:
         break;
       case '{':
         if (localVar_b20 != 0) {
-          return 0;
+          return (int)(0);
         }
         if (localVar_b30 != 0) {
-          return 0;
+          return (int)(0);
         }
         ptrVal8[2] = 0x400;
         ptrVal8[4] = intValue10;
@@ -294,10 +297,10 @@ label_004afe0f:
         break;
       case '}':
         if (localVar_b20 != 1) {
-          return 0;
+          return (int)(0);
         }
         if (localVar_b30 != 0) {
-          return 0;
+          return (int)(0);
         }
         ptrVal8[2] = 0x800;
         ptrVal8[4] = intValue10;
@@ -316,11 +319,12 @@ label_004afe3f:
   prog[intValue3 * 5 + 2] = 0x100;
   prog[intValue3 * 5 + 4] = intValue3;
   prog[intValue3 * 5 + 3] = intValue3;
-  return 1;
+  return (int)(1);
 code_r0x004afe2f:
   if ((localVar_b20 != 0) || (localVar_b30 != 0)) {
 switchTable_004afc77_caseD_0:
-    return 0;
+    return (int)(0);
   }
   goto label_004afe3f;
+
 }

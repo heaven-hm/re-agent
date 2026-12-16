@@ -3,7 +3,7 @@
  *
  * Name      : SoundParams_InitBasic
  * Module    : sound
- * Signature : uint32_t SoundParams_InitBasic(uint32_t * param)
+ * Signature : void SoundParams_InitBasic(SoundParams * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t SoundParams_InitBasic(uint32_t * param)
+void SoundParams_InitBasic(SoundParams * p)
 {
+  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
   param[4] = 0;
   param[6] = 0;
   *param = 0x3f800000;
@@ -24,5 +25,6 @@ uint32_t SoundParams_InitBasic(uint32_t * param)
   param[2] = 0;
   param[5] = 0;
   param[7] = 0x3ff00000;
-  return 0;
+  return;
+
 }

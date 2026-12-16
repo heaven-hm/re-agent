@@ -3,7 +3,7 @@
  *
  * Name      : ParamInt32_Format
  * Module    : script
- * Signature : uint32_t ParamInt32_Format(uint32_t * vector, int32_t task)
+ * Signature : void ParamInt32_Format(int * v, ParamText * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamInt32_Format(uint32_t * vector, int32_t task)
+void ParamInt32_Format(int * v, ParamText * t)
 {
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char * charPtr1;
   char charValue2;
   char * charPtr3;
@@ -29,5 +31,6 @@ uint32_t ParamInt32_Format(uint32_t * vector, int32_t task)
     charValue2 = *charPtr1;
   }
   Game_DataSymbolLoad(charPtr3,&globalData_0053fde4,*vector);
-  return 0;
+  return;
+
 }

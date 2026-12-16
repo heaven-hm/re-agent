@@ -3,7 +3,7 @@
  *
  * Name      : AIRunPanicking_Start
  * Module    : ai
- * Signature : uint32_t AIRunPanicking_Start(int32_t aiState, int32_t valueA)
+ * Signature : void AIRunPanicking_Start(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIRunPanicking_Start(int32_t aiState, int32_t valueA)
+void AIRunPanicking_Start(HumanAI * ai, AIAction * a)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
   int32_t intValue2;
   long double floatValue3;
@@ -25,16 +27,17 @@ uint32_t AIRunPanicking_Start(int32_t aiState, int32_t valueA)
   *(CodePointer **)(valueA + 0x18) = AIRunPanicking_Update;
   intValue2 = intValue1 + 8;
   *(uint32_t *)(intValue1 + 0x28) = 0xffffffff;
-  floatValue3 = (long double)Vec3d_Distance(intValue2,aiState + 0x20);
+  floatValue3 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(intValue2), (const Vec3d *)(uintptr_t)(aiState + 0x20));
   if (floatValue3 <= (long double)*(double *)(intValue1 + 0x20) * (long double)4096.0) {
     if (0x3ff < *(int32_t *)(*(int32_t *)(aiState + 0x3b6c) + 0x5c)) {
-      Warning_Show(string_RunPanicking_stack_not_large_eno_00541b70);
-      return 0;
+      Warning_Show((const char *)(uintptr_t)(string_RunPanicking_stack_not_large_eno_00541b70));
+      return;
     }
     AIGraph_FindNearest(&valueA,*(int32_t *)(aiState + 0x3b6c),intValue2);
     if (valueA != 0) {
       AIGraph_Search(aiState,valueA,10,AIRunPanicking_Check,intValue2);
     }
   }
-  return 0;
+  return;
+
 }

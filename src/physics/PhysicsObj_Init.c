@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Init
  * Module    : physics
- * Signature : uint32_t PhysicsObj_Init(int32_t object)
+ * Signature : void PhysicsObj_Init(PhysObj * o)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_Init(int32_t object)
+void PhysicsObj_Init(PhysObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   uint8_t * uintPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -54,7 +55,7 @@ uint32_t PhysicsObj_Init(int32_t object)
     uintPtr1 = uintPtr1 + 0x38;
     intValue2 = intValue2 + -1;
   } while (intValue2 != 0);
-  Body_Init(object + 0xf0,0x447a0000,0x46133333,0x469ccccd,0x45c00000,0x20);
+  Body_Init((Body *)(uintptr_t)(object + 0xf0), (float)(0x447a0000), (float)(0x46133333), (float)(0x469ccccd), (float)(0x45c00000), (int)(0x20));
   uintPtr3 = (uint32_t *)(object + 0x20);
   uintPtr4 = (uint32_t *)(object + 0x6c0);
   for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
@@ -69,5 +70,6 @@ uint32_t PhysicsObj_Init(int32_t object)
     uintPtr3 = uintPtr3 + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  return 0;
+  return;
+
 }

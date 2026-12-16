@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadPalettes
  * Module    : modelfile
- * Signature : uint32_t ModelFile_LoadPalettes(int32_t filePtr)
+ * Signature : void ModelFile_LoadPalettes(ModelFile * f)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "modelfile.h"
 
-uint32_t ModelFile_LoadPalettes(int32_t filePtr)
+void ModelFile_LoadPalettes(ModelFile * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   int32_t intValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -27,7 +28,7 @@ uint32_t ModelFile_LoadPalettes(int32_t filePtr)
 
   intValue2 = filePtr;
   intValue6 = 0;
-  ptrVal3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x50414c46,0);
+  ptrVal3 = (int32_t *)Mtp_FindChunk((const void *)(uintptr_t)(*(uint32_t *)(filePtr + 8)), (unsigned int)(0x50414c46), (unsigned int *)(uintptr_t)(0));
   intValue1 = *ptrVal3;
   *(int32_t *)(filePtr + 0x44) = intValue1;
   if (intValue1 < 1) {
@@ -41,7 +42,7 @@ uint32_t ModelFile_LoadPalettes(int32_t filePtr)
       filePtr = intValue1;
       do {
         Game_DataSymbolLoad(&globalData_00a4ec6c,string_spalettes_s_pal_00548338,&globalData_00a4ed6c,ptrVal3);
-        Palette_Load(*(int32_t *)(intValue2 + 0x3c) + intValue6,&globalData_00a4ec6c);
+        Palette_Load((Palette *)(uintptr_t)(*(int32_t *)(intValue2 + 0x3c) + intValue6), (const char *)(uintptr_t)(&globalData_00a4ec6c));
         uintValue5 = 0xffffffff;
         ptrVal7 = ptrVal3;
         do {
@@ -54,10 +55,11 @@ uint32_t ModelFile_LoadPalettes(int32_t filePtr)
         filePtr = filePtr + -1;
         ptrVal3 = (int32_t *)((int32_t)ptrVal3 + ~uintValue5);
         if (filePtr == 0) {
-          return 0;
+          return;
         }
       } while( true );
     }
   }
-  return 0;
+  return;
+
 }

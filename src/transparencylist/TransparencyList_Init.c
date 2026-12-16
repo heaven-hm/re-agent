@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Init
  * Module    : transparencylist
- * Signature : uint32_t TransparencyList_Init(void)
+ * Signature : void TransparencyList_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "transparencylist.h"
 
-uint32_t TransparencyList_Init(void)
+void TransparencyList_Init(void)
 {
   uint32_t renderMode;
   uint16_t extraOutVar;
@@ -24,10 +24,11 @@ uint32_t TransparencyList_Init(void)
   globalData_0054f884 = (uint16_t)renderMode;
   TaskType_SetHandler(renderMode,4,TransparencyList_Render);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f884) & 0xFFFFULL))),2,TransparencyList_Delete);
-  globalData_00c28f90 = Primitive_Register(string_TransparencyListPrimitive_0054f8a8);
-  globalData_00c28f94 = Primitive_Register(string_TransparencyListStartPrimitive_0054f888);
-  Primitive_SetHandler(globalData_00c28f94,TransparencyList_Start);
-  renderMode = Direct3D_GetRenderMode(globalData_00c28f90,TransparencyList_Draw);
+  globalData_00c28f90 = Primitive_Register((const char *)(uintptr_t)(string_TransparencyListPrimitive_0054f8a8));
+  globalData_00c28f94 = Primitive_Register((const char *)(uintptr_t)(string_TransparencyListStartPrimitive_0054f888));
+  Primitive_SetHandler((int)(globalData_00c28f94), (void *)(uintptr_t)(TransparencyList_Start));
+  renderMode = Direct3D_GetRenderMode();
   RenderMode_SetMethod(renderMode);
-  return 0;
+  return;
+
 }

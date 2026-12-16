@@ -13,13 +13,12 @@
 extern "C" {
 #endif
 
-uint32_t Dragunov_Close();
-uint32_t Dragunov_Config();
-uint32_t Dragunov_Create();
-uint32_t Dragunov_Open();
-uint32_t Dragunov_Render();
-uint32_t Dragunov_Use();
-
+void Dragunov_Close(void);
+void Dragunov_Config(void * arg1, WeaponConfigMsg * m);
+void Dragunov_Create(ZoomGun * g, void * arg2);
+void Dragunov_Open(void);
+void Dragunov_Render(ZoomGun * g, void * msg);
+void Dragunov_Use(ZoomGun * g, WeaponUseMsg * msg);
 #ifdef __cplusplus
 }
 #endif

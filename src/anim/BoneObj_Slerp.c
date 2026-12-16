@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Slerp
  * Module    : anim
- * Signature : uint32_t BoneObj_Slerp(float * out, float * valueA, float * valueB, double timeValue)
+ * Signature : void BoneObj_Slerp(Quat * arg1, const Quat * a, const Quat * b, float t)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_Slerp(float * out, float * valueA, float * valueB, double timeValue)
+void BoneObj_Slerp(Quat * arg1, const Quat * a, const Quat * b, float t)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  float * valueA = (float *)igi_ptr((uintptr_t)(a));
+  float * valueB = (float *)igi_ptr((uintptr_t)(b));
+  double timeValue = (double)(t);
   int32_t intValue1;
   float * floatPtr2;
   float * floatPtr3;
@@ -35,11 +39,11 @@ uint32_t BoneObj_Slerp(float * out, float * valueA, float * valueB, double timeV
       valueB = valueB + 1;
       out = out + 1;
     }
-    return 0;
+    return;
   }
   if (timeValue < 0.999) {
     localVar_18 = 0;
-    Quat_SlerpPrepare(&localVar_18,&valueB,&valueA,valueA,valueB);
+    Quat_SlerpPrepare((char *)(uintptr_t)(&localVar_18), (float *)(uintptr_t)(&valueB), (float *)(uintptr_t)(&valueA), (const Quat *)(uintptr_t)(valueA), (const Quat *)(uintptr_t)(valueB));
     if (localVar_18 == 0) {
       floatPtr4 = localVar_14;
       for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
@@ -62,7 +66,7 @@ uint32_t BoneObj_Slerp(float * out, float * valueA, float * valueB, double timeV
         floatPtr3 = floatPtr3 + 1;
         out = out + 1;
       }
-      return 0;
+      return;
     }
     if (0.01 <= igi_pointer_float(valueB)) {
       floatValue5 = (long double)fsin((long double)igi_pointer_float(valueB) - (long double)(timeValue * igi_pointer_float(valueB)));
@@ -79,12 +83,13 @@ uint32_t BoneObj_Slerp(float * out, float * valueA, float * valueB, double timeV
     out[2] = (float)(floatValue6 * (long double)localVar_14[2] + floatValue5 * (long double)floatPtr3[2]);
     out[3] = (float)(floatValue6 * (long double)localVar_14[3] + floatValue5 * (long double)floatPtr3[3]);
     out[4] = (float)((int32_t)floatPtr3[4] + 1 + (int32_t)localVar_4);
-    return 0;
+    return;
   }
   for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
     *out = *valueA;
     valueA = valueA + 1;
     out = out + 1;
   }
-  return 0;
+  return;
+
 }

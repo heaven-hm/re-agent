@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Unregister
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_Unregister(void)
+ * Signature : void LocalDevice_Unregister(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_Unregister(void)
+void LocalDevice_Unregister(void)
 {
   uint32_t find;
 
   find = Device_Find(string_LOCAL_0053f30c);
-  Device_Shutdown(find);
-  return 0;
+  Device_Shutdown((int)(find));
+  return;
+
 }

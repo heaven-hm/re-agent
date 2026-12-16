@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_LoadDefaults
  * Module    : menu
- * Signature : uint32_t ControlsMenu_LoadDefaults(uint32_t cameraMode)
+ * Signature : void ControlsMenu_LoadDefaults(ControlsMenu * cm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_LoadDefaults(uint32_t cameraMode)
+void ControlsMenu_LoadDefaults(ControlsMenu * cm)
 {
+  uint32_t cameraMode = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cm)))));
   int32_t defaultKeys;
   int32_t actionCount;
   int32_t binding;
@@ -28,13 +29,13 @@ uint32_t ControlsMenu_LoadDefaults(uint32_t cameraMode)
   intValue5 = 0;
   if (0 < actionCount) {
     do {
-      binding = ControlsMenu_FindBinding(intValue5);
+      binding = ControlsMenu_FindBinding((int)(intValue5));
       key = ControlsMenu_FindKey
-                        (*((uint32_t *)igi_ptr((uintptr_t)((defaultKeys + 4 + binding * 0xc)))),
-                         *((uint32_t *)igi_ptr((uintptr_t)((defaultKeys + 8 + binding * 0xc)))));
-      ControlsMenu_SetBinding(cameraMode,intValue5,key);
+                        ((int)(*((uint32_t *)igi_ptr((uintptr_t)((defaultKeys + 4 + binding * 0xc))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((defaultKeys + 8 + binding * 0xc))))));
+      ControlsMenu_SetBinding((ControlsMenu *)(uintptr_t)(cameraMode), (int)(intValue5), (int)(key));
       intValue5 = intValue5 + 1;
     } while (intValue5 < actionCount);
   }
-  return 0;
+  return;
+
 }

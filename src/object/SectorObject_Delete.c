@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Delete
  * Module    : object
- * Signature : uint32_t SectorObject_Delete(int32_t sectorObj)
+ * Signature : void SectorObject_Delete(SectorObject * so)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_Delete(int32_t sectorObj)
+void SectorObject_Delete(SectorObject * so)
 {
-  Sector_RemoveAllObjects(sectorObj);
-  Pool_Free(sectorObj + 0x130);
+  int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((so)))));
+  Sector_RemoveAllObjects((Sector *)(uintptr_t)(sectorObj));
+  Pool_Free((Pool *)(uintptr_t)(sectorObj + 0x130));
   if (*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0xe8)))) != 0) {
-    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0xe8)))));
+    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0xe8))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x148)))) != 0) {
-    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x148)))));
+    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x148))))));
   }
-  return 0;
+  return;
+
 }

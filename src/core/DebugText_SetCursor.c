@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_SetCursor
  * Module    : core
- * Signature : uint32_t DebugText_SetCursor(uint32_t coordX, uint32_t coordY)
+ * Signature : void DebugText_SetCursor(int x, int y)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "core.h"
 
-uint32_t DebugText_SetCursor(uint32_t coordX, uint32_t coordY)
+void DebugText_SetCursor(int x, int y)
 {
+  uint32_t coordX = (uint32_t)(x);
+  uint32_t coordY = (uint32_t)(y);
   if (globalData_00a5ea75 != '\0') {
-    TextWin_SetCursor(globalData_00a5ebd0,coordX,coordY);
+    TextWin_SetCursor((TextWin *)(uintptr_t)(globalData_00a5ebd0), (int)(coordX), (int)(coordY));
   }
-  return 0;
+  return;
+
 }

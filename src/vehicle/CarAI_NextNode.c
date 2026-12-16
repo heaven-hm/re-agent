@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_NextNode
  * Module    : vehicle
- * Signature : int32_t * CarAI_NextNode(int32_t * position, uint32_t graph, int32_t target, int32_t aiState)
+ * Signature : int * CarAI_NextNode(Vec3d * pos, void * arg2, int arg3, CarAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "vehicle.h"
 
-int32_t * CarAI_NextNode(int32_t * position, uint32_t graph, int32_t target, int32_t aiState)
+int * CarAI_NextNode(Vec3d * pos, void * arg2, int arg3, CarAI * ai)
 {
+  int32_t * position = (int32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t graph = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t target = (int32_t)(arg3);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   uint32_t uintValue1;
   int32_t intValue2;
   uint32_t * step;
@@ -27,14 +31,14 @@ int32_t * CarAI_NextNode(int32_t * position, uint32_t graph, int32_t target, int
   intValue2 = target;
   if (position != (int32_t *)0x0) {
     if (*position != target) {
-      step = ((uint32_t *)igi_ptr((uintptr_t)(AIGraph_GetStep(uintValue1,*position,target))));
+      step = ((uint32_t *)igi_ptr((uintptr_t)(AIGraph_GetStep((AIGraph *)(uintptr_t)(uintValue1), (int)(*position), (int)(target)))));
       if (step != (uint32_t *)0x0) {
-        ptrVal4 = ((int32_t *)igi_ptr((uintptr_t)(Graph_GetNode(uintValue1,*step))));
-        return ptrVal4;
+        ptrVal4 = ((int32_t *)igi_ptr((uintptr_t)(Graph_GetNode((Graph *)(uintptr_t)(uintValue1), (int)(*step)))));
+        return (int *)(ptrVal4);
       }
-      Warning_Show(string_CarAI_Error_in_graph_d_No_lin_0053ba54,*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x20)))),
-                   *position,intValue2);
+      Warning_Show((const char *)(uintptr_t)(string_CarAI_Error_in_graph_d_No_lin_0053ba54), *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x20)))), *position, intValue2);
     }
   }
-  return position;
+  return (int *)(position);
+
 }

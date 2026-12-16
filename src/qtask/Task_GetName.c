@@ -3,7 +3,7 @@
  *
  * Name      : Task_GetName
  * Module    : qtask
- * Signature : uint32_t Task_GetName(char * out, int32_t task)
+ * Signature : void Task_GetName(char * arg1, Task * arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t Task_GetName(char * out, int32_t task)
+void Task_GetName(char * arg1, Task * arg2)
 {
+  char * out = (char *)igi_ptr((uintptr_t)(arg1));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(arg2));
   char charValue1;
   uint32_t nameEvent;
   uint32_t name;
@@ -27,10 +29,10 @@ uint32_t Task_GetName(char * out, int32_t task)
 
   nameEvent = Level_GetNameEvent();
   if ((&globalData_00a96ae0)[(nameEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)] == 0) {
-    name = Task_GetId(task);
-    name = TaskType_GetName(*(uint16_t *)(task + 0x1c),name);
+    name = Task_GetId((Task *)(uintptr_t)(task));
+    name = TaskType_GetName((uint16_t)((uint16_t)(*(uint16_t *)(task + 0x1c))));
     Game_DataSymbolLoad(out,string_s_d_0054e0c0,name);
-    return 0;
+    return;
   }
   nameEvent = Level_GetNameEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(nameEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
@@ -57,5 +59,6 @@ uint32_t Task_GetName(char * out, int32_t task)
     charPtr5 = charPtr5 + 1;
     out = out + 1;
   }
-  return 0;
+  return;
+
 }

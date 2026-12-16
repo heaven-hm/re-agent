@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_ReadSelectKeys
  * Module    : anim
- * Signature : uint32_t AnimCam_ReadSelectKeys(uint32_t unused, int32_t count)
+ * Signature : void AnimCam_ReadSelectKeys(void * arg1, AnimCam * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_ReadSelectKeys(uint32_t unused, int32_t count)
+void AnimCam_ReadSelectKeys(void * arg1, AnimCam * c)
 {
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   uint32_t * uintPtr1;
 
   *(uint8_t *)(count + 0xd4) = 1;
@@ -68,5 +70,6 @@ uint32_t AnimCam_ReadSelectKeys(uint32_t unused, int32_t count)
   if (((globalData_00c28c93 & 0x80) != 0) && ((globalData_00c28d93 & 0x80) == 0)) {
     *(uint8_t *)(count + 0x216) = *(uint8_t *)(count + 0x216) ^ 1;
   }
-  return 0;
+  return;
+
 }

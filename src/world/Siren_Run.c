@@ -3,7 +3,7 @@
  *
  * Name      : Siren_Run
  * Module    : world
- * Signature : uint32_t Siren_Run(int32_t text)
+ * Signature : void Siren_Run(Siren * s)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Siren_Run(int32_t text)
+void Siren_Run(Siren * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint32_t type;
   uint32_t uintValue2;
   long double floatValue3;
@@ -25,7 +26,7 @@ uint32_t Siren_Run(int32_t text)
   type = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(text);
   *(uint8_t *)(text + 0x2d1) = *(uint8_t *)(text + 0x2d0);
-  floatValue3 = (long double)VarString_EvalReal(text + 0x278,text);
+  floatValue3 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(text + 0x278), (Task *)(uintptr_t)(text));
   stackChar_8 = (char)(int64_t)ROUND(floatValue3);
   *(char *)(text + 0x2d0) = stackChar_8;
   if (((stackChar_8 == '\0') && (*(char *)(text + 400) == '\0')) && (*(int32_t *)(text + 0x2c8) != 0)
@@ -39,7 +40,7 @@ uint32_t Siren_Run(int32_t text)
       *(uint32_t *)(text + 0x2cc) = 0;
     }
     if (*(char *)(text + 0x2d0) == '\0') {
-      return 0;
+      return;
     }
   }
   if ((*(char *)(text + 400) == '\0') && (*(int32_t *)(text + 0x2c8) == 0)) {
@@ -56,5 +57,6 @@ uint32_t Siren_Run(int32_t text)
       *(uint32_t *)(text + 0x2cc) = uintValue2;
     }
   }
-  return 0;
+  return;
+
 }

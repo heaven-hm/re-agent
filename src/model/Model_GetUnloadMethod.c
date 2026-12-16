@@ -3,7 +3,7 @@
  *
  * Name      : Model_GetUnloadMethod
  * Module    : model
- * Signature : uint32_t Model_GetUnloadMethod(void)
+ * Signature : int Model_GetUnloadMethod(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "model.h"
 
-uint32_t Model_GetUnloadMethod(void)
+int Model_GetUnloadMethod(void)
 {
-  return globalData_0054820c;
+  return (int)(globalData_0054820c);
+
 }

@@ -23,7 +23,7 @@ uint32_t StatusMessage_Create(int32_t param1)
   *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1c4)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1c5)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1c6)))) = 0;
-  VarString_Init(param1 + 0x60);
+  VarString_Init((VarString *)(uintptr_t)(param1 + 0x60));
   *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x1c8)))) = 0xfffe7960;
   *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1d4)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1d5)))) = 0;

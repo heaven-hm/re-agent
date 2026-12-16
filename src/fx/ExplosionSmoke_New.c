@@ -3,7 +3,7 @@
  *
  * Name      : ExplosionSmoke_New
  * Module    : fx
- * Signature : uint32_t ExplosionSmoke_New(uint32_t * position, uint32_t size, uint32_t frames)
+ * Signature : ExplosionSmoke * ExplosionSmoke_New(Vec3d * pos, float arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "fx.h"
 
-uint32_t ExplosionSmoke_New(uint32_t * position, uint32_t size, uint32_t frames)
+ExplosionSmoke * ExplosionSmoke_New(Vec3d * pos, float arg2, int arg3)
 {
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t size = (uint32_t)(arg2);
+  uint32_t frames = (uint32_t)(arg3);
   uint32_t dynamic;
   int32_t intValue2;
   int32_t intValue3;
@@ -34,5 +37,6 @@ uint32_t ExplosionSmoke_New(uint32_t * position, uint32_t size, uint32_t frames)
   *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x24)))) = frames;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x44)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x40)))) = size;
-  return 0;
+  return (ExplosionSmoke *)igi_guest_ptr((uint32_t)(0));
+
 }

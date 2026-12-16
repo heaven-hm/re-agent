@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Reset
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Reset(int32_t text)
+ * Signature : void SoundDefTriggerOnce_Reset(SoundDefTriggerOnce * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Reset(int32_t text)
+void SoundDefTriggerOnce_Reset(SoundDefTriggerOnce * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   *(uint32_t *)(text + 0xb8) = 0x3f800000;
   *(uint32_t *)(text + 0xbc) = 0x3f800000;
   *(uint32_t *)(text + 0xc0) = 0x3f800000;
@@ -47,5 +48,6 @@ uint32_t SoundDefTriggerOnce_Reset(int32_t text)
   *(uint8_t *)(text + 0x103) = 0;
   *(uint32_t *)(text + 0x130) = 0;
   *(uint32_t *)(text + 0x134) = 0;
-  return 0;
+  return;
+
 }

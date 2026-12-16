@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Run
  * Module    : ai
- * Signature : uint32_t GuardGenerator_Run(int32_t group)
+ * Signature : void GuardGenerator_Run(GuardGenerator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-uint32_t GuardGenerator_Run(int32_t group)
+void GuardGenerator_Run(GuardGenerator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
@@ -24,9 +25,9 @@ uint32_t GuardGenerator_Run(int32_t group)
   long double floatValue5;
   uint8_t stackUint_8;
 
-  expr = VarString_HasExpr(group + 0x20);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(group + 0x20));
   if (expr != '\0') {
-    floatValue5 = (long double)VarString_EvalReal(group + 0x20,group);
+    floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(group + 0x20), (Task *)(uintptr_t)(group));
     stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue5);
     *(uint8_t *)(group + 0x70) = stackUint_8;
   }
@@ -38,15 +39,15 @@ uint32_t GuardGenerator_Run(int32_t group)
   else if (*(int32_t *)(group + 0x74) < *(int32_t *)(group + 0x78)) {
     ptrVal1 = *(int32_t **)(group + 8);
     if ((*ptrVal1 == 0) || (ptrVal1 == (int32_t *)0x0)) {
-      GuardGenerator_Spawn(group);
+      GuardGenerator_Spawn((GuardGenerator *)(uintptr_t)(group));
       *(uint8_t *)(group + 0x72) = 1;
       *(int32_t *)(group + 0x74) = *(int32_t *)(group + 0x74) + 1;
     }
     else {
       expr = Human_IsDead(ptrVal1);
-      if ((expr != '\0') && (expr = Human_IsActive(ptrVal1), expr == '\0')) {
-        Task_Delete(-(uint32_t)(**(int32_t **)(group + 8) != 0) & (uint32_t)*(int32_t **)(group + 8));
-        GuardGenerator_Spawn(group);
+      if ((expr != '\0') && (expr = Human_IsActive((Human *)(uintptr_t)(ptrVal1)), expr == '\0')) {
+        Task_Delete((Task *)(uintptr_t)(-(uint32_t)(**(int32_t **)(group + 8) != 0) & (uint32_t)*(int32_t **)(group + 8)));
+        GuardGenerator_Spawn((GuardGenerator *)(uintptr_t)(group));
         *(uint8_t *)(group + 0x72) = 1;
         *(int32_t *)(group + 0x74) = *(int32_t *)(group + 0x74) + 1;
       }
@@ -71,5 +72,6 @@ uint32_t GuardGenerator_Run(int32_t group)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr4 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

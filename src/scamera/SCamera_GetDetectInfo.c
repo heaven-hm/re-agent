@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_GetDetectInfo
  * Module    : scamera
- * Signature : uint32_t SCamera_GetDetectInfo(int32_t count, uint32_t * out)
+ * Signature : void SCamera_GetDetectInfo(SCamera * c, char * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_GetDetectInfo(int32_t count, uint32_t * out)
+void SCamera_GetDetectInfo(SCamera * c, char * arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   uint32_t detectMask;
   int32_t intValue3;
@@ -36,5 +38,6 @@ uint32_t SCamera_GetDetectInfo(int32_t count, uint32_t * out)
     uintPtr4 = uintPtr4 + 1;
     uintPtr5 = uintPtr5 + 1;
   }
-  return 0;
+  return;
+
 }

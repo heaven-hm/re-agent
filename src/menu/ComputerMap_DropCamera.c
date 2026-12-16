@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_DropCamera
  * Module    : menu
- * Signature : uint32_t ComputerMap_DropCamera(uint32_t map)
+ * Signature : void ComputerMap_DropCamera(ComputerMap * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_DropCamera(uint32_t map)
+void ComputerMap_DropCamera(ComputerMap * arg1)
 {
+  uint32_t map = (uint32_t)igi_guest_addr((const void *)(arg1));
   uint32_t world;
   uint32_t localVar_78;
   uint32_t localVar_74;
@@ -29,7 +30,8 @@ uint32_t ComputerMap_DropCamera(uint32_t map)
   world = Game_GetWorld(localVar_70,&globalData_005bdd78,1,&localVar_78,0xff,0,0x80000000);
   Coll_DropPointsMat(world);
   if (localVar_18 != 0) {
-    ComputerMap_LookAt(map,localVar_68);
+    ComputerMap_LookAt((ComputerMap *)(uintptr_t)(map), (const Vec3d *)(uintptr_t)(localVar_68));
   }
-  return 0;
+  return;
+
 }

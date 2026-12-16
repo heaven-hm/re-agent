@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Create
  * Module    : editormagicobj
- * Signature : uint32_t EditorMagicObj_Create(int32_t object, uint32_t * input)
+ * Signature : void EditorMagicObj_Create(EditorMagicObj * o, EditorMagicInit * in)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "editormagicobj.h"
 
-uint32_t EditorMagicObj_Create(int32_t object, uint32_t * input)
+void EditorMagicObj_Create(EditorMagicObj * o, EditorMagicInit * in)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(in));
   float floatValue1;
   uint32_t find;
   int32_t intValue3;
@@ -24,7 +26,7 @@ uint32_t EditorMagicObj_Create(int32_t object, uint32_t * input)
   uint32_t * uintPtr5;
   long double radius;
 
-  find = VirModel_Find(*input);
+  find = VirModel_Find((const char *)(uintptr_t)(*input));
   RigidDynCubeObj_Init(input[1],object,find);
   if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
     floatValue1 = *(float *)(object + 0xa0);
@@ -64,5 +66,6 @@ uint32_t EditorMagicObj_Create(int32_t object, uint32_t * input)
   find = input[0x22];
   *(uint32_t *)(object + 0x130) = find;
   RigidDynCubeObj_CreateMagicObjs(object,object,find);
-  return 0;
+  return;
+
 }

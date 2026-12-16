@@ -3,7 +3,7 @@
  *
  * Name      : Human_IsPlayer
  * Module    : human
- * Signature : bool Human_IsPlayer(int32_t human)
+ * Signature : char Human_IsPlayer(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "human.h"
 
-bool Human_IsPlayer(int32_t human)
+char Human_IsPlayer(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   int32_t player;
 
   player = Game_GetPlayer(0);
-  return human == player;
+  return (char)(human == player);
+
 }

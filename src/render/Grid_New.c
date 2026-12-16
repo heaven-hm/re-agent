@@ -3,7 +3,7 @@
  *
  * Name      : Grid_New
  * Module    : render
- * Signature : uint32_t * Grid_New(int32_t cols, int32_t rows, uint32_t text)
+ * Signature : Grid * Grid_New(int arg1, int arg2, Sprite * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "render.h"
 
-uint32_t * Grid_New(int32_t cols, int32_t rows, uint32_t text)
+Grid * Grid_New(int arg1, int arg2, Sprite * s)
 {
+  int32_t cols = (int32_t)(arg1);
+  int32_t rows = (int32_t)(arg2);
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
   uint32_t * alloc;
   int32_t fixed;
   uint32_t uintValue3;
@@ -36,7 +39,7 @@ uint32_t * Grid_New(int32_t cols, int32_t rows, uint32_t text)
     *(uint8_t *)uintPtr6 = 0;
     uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
   }
-  fixed = Sprite_IsFixed(text);
+  fixed = Sprite_IsFixed((Sprite *)(uintptr_t)(text));
   *alloc = (uint32_t)(fixed == 0);
   *(uint16_t *)(alloc + 1) = (uint16_t)cols;
   *(int16_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 6)) = (int16_t)rows;
@@ -61,5 +64,6 @@ uint32_t * Grid_New(int32_t cols, int32_t rows, uint32_t text)
       uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
     }
   }
-  return alloc;
+  return (Grid *)(alloc);
+
 }

@@ -19,14 +19,14 @@ uint32_t AsciiBox_Process(int32_t param1)
 {
   int32_t deactivateEvent;
 
-  MenuManager_Free(*(uint32_t *)(param1 + 0xf4));
+  MenuManager_Free((void *)(uintptr_t)(*(uint32_t *)(param1 + 0xf4)));
   if (*(int32_t *)(param1 + 0xd8) != 0) {
-    Text_Free(*(int32_t *)(param1 + 0xd8));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(param1 + 0xd8)));
     *(uint32_t *)(param1 + 0xd8) = 0;
   }
   if (*(int32_t *)(param1 + 0xdc) != 0) {
     Mem_PushMode(1);
-    Mem_Free(*(uint32_t *)(param1 + 0xdc));
+    Mem_Free((void *)(uintptr_t)(*(uint32_t *)(param1 + 0xdc)));
     *(uint32_t *)(param1 + 0xdc) = 0;
     Mem_PopMode();
     *(uint32_t *)(param1 + 0xdc) = 0;

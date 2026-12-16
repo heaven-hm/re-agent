@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_Open
  * Module    : anim
- * Signature : uint32_t SplinePathNode_Open(void)
+ * Signature : void SplinePathNode_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathNode_Open(void)
+void SplinePathNode_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -41,7 +41,7 @@ uint32_t SplinePathNode_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),rootType);
   TaskType_SetHandler
             (((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),7,SplinePathNode_GetInfo);
-  globalData_00a8374c = ParamTable_New(6);
+  globalData_00a8374c = ParamTable_New((int)(6));
   rootType = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a8374c,localVar_c8,localVar_a8,rootType);
   rootType = Param_Real32x9(7,0);
@@ -54,5 +54,6 @@ uint32_t SplinePathNode_Open(void)
   ParamTable_Add(globalData_00a8374c,localVar_c8,localVar_50,rootType);
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_00a8374c,localVar_c8,localVar_4,rootType);
-  return 0;
+  return;
+
 }

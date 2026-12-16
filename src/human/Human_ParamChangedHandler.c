@@ -20,16 +20,16 @@ uint32_t Human_ParamChangedHandler(int32_t param1)
   int32_t find;
   uint32_t world;
 
-  find = VirModel_Find(param1 + 0x100);
+  find = VirModel_Find((const char *)(uintptr_t)(param1 + 0x100));
   if (find != 0) {
-    BoneDynCubeObj_SetModel(param1,find);
-    BoneObj_Update(param1 + 0x78,param1 + 0x68);
+    BoneDynCubeObj_SetModel((BoneDynCubeObj *)(uintptr_t)(param1), (void **)(uintptr_t)(find));
+    BoneObj_Update((const Matrix *)(uintptr_t)(param1 + 0x78), (BoneObj *)(uintptr_t)(param1 + 0x68));
   }
   world = Game_GetWorld(param1,param1 + 0xe0,*(uint32_t *)(param1 + 0xa0));
   DynCube_Move(world);
   world = *(uint32_t *)(param1 + 0xf8);
   *(uint32_t *)(param1 + 0x50c) = world;
   *(uint32_t *)(param1 + 0x508) = world;
-  Matrix_SetRotZ(param1 + 0x78,world);
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(param1 + 0x78), (float)(world));
   return 0;
 }

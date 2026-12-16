@@ -3,7 +3,7 @@
  *
  * Name      : GunCABarrel_Follow
  * Module    : weapon
- * Signature : uint32_t GunCABarrel_Follow(int32_t object)
+ * Signature : void GunCABarrel_Follow(GunCAPart * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunCABarrel_Follow(int32_t object)
+void GunCABarrel_Follow(GunCAPart * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t currentCamera;
   uint32_t event3;
   int32_t intValue3;
@@ -52,5 +53,6 @@ uint32_t GunCABarrel_Follow(int32_t object)
     event3 = RigidDynCubeObj_GetType();
     (**(CodePointer **)(&globalData_00a982e0 + (event3 & 0xffff) * 4))(object,0);
   }
-  return 0;
+  return;
+
 }

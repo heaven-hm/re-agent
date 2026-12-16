@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_DrawList
  * Module    : menu
- * Signature : uint32_t ControlsMenu_DrawList(int32_t cameraMode, double alpha)
+ * Signature : void ControlsMenu_DrawList(ControlsMenu * cm, float arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_DrawList(int32_t cameraMode, double alpha)
+void ControlsMenu_DrawList(ControlsMenu * cm, float arg2)
 {
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
+  double alpha = (double)(arg2);
   int32_t intValue1;
   int32_t intValue2;
   float floatValue3;
@@ -48,7 +50,7 @@ uint32_t ControlsMenu_DrawList(int32_t cameraMode, double alpha)
         *(uint32_t *)(intValue1 + 0x24) = *(uint32_t *)(intValue1 + 0x24) | 0x80000;
         *(float *)(intValue1 + 0x10) = alpha;
         *(float *)(intValue1 + 8) = (float)localVar_1c + 5.0;
-        Text_DrawAlt(intValue1);
+        Text_DrawAlt((Text *)(uintptr_t)(intValue1));
         *(uint32_t *)(intValue2 + 0x24) = *(uint32_t *)(intValue2 + 0x24) | 0x80000;
         *(uint32_t *)(intValue2 + 0x14) = 0x43000000;
         *(uint32_t *)(intValue2 + 0x18) = 0x42aa0000;
@@ -56,23 +58,23 @@ uint32_t ControlsMenu_DrawList(int32_t cameraMode, double alpha)
         *(uint32_t *)(intValue2 + 0x1c) = 0;
         *(float *)(intValue2 + 0x10) = alpha;
         *(float *)(intValue2 + 8) = (float)localVar_1c + 5.0;
-        Text_DrawAlt(intValue2);
+        Text_DrawAlt((Text *)(uintptr_t)(intValue2));
       }
       localVar_14 = 0x41800000;
       if ((uintValue5 & 1) == 0) {
         localVar_14 = 0x42000000;
       }
-      Draw_RectA(floatValue3,(float)localVar_1c,0x43520000,0x41a00000,0,localVar_14,0,alpha * 0.5,0x80000,0);
+      Draw_RectA((float)(floatValue3), (float)((float)localVar_1c), (float)(0x43520000), (float)(0x41a00000), (float)(0), (float)(localVar_14), (float)(0), (float)(alpha * 0.5), (int)(0x80000), (int)(0));
       localVar_10 = 0x42000000;
       if ((uintValue5 & 1) == 0) {
         localVar_10 = 0x42400000;
       }
-      Draw_RectA(floatValue3 + 210.0,(float)localVar_1c,0x43160000,0x41a00000,0,localVar_10,0,alpha * 0.5,
-                 0x80000,0);
+      Draw_RectA((float)(floatValue3 + 210.0), (float)((float)localVar_1c), (float)(0x43160000), (float)(0x41a00000), (float)(0), (float)(localVar_10), (float)(0), (float)(alpha * 0.5), (int)(0x80000), (int)(0));
       localVar_1c = localVar_1c + 0x14;
       uintValue5 = uintValue5 + 1;
       localVar_18 = localVar_18 + 1;
     } while ((int32_t)uintValue5 < mode);
   }
-  return 0;
+  return;
+
 }

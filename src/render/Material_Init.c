@@ -3,7 +3,7 @@
  *
  * Name      : Material_Init
  * Module    : render
- * Signature : uint32_t Material_Init(void)
+ * Signature : void Material_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t Material_Init(void)
+void Material_Init(void)
 {
   uint8_t * uintPtr1;
 
@@ -30,5 +30,6 @@ uint32_t Material_Init(void)
   Script_RegisterFunction(string_SetActiveMaterial_00538544,GameMaterial_SetActive,0,0xffffffff);
   Script_RegisterFunction(string_DefineQMaterial_00538534,DefineQMaterial,0,0xffffffff);
   Script_RegisterFunction(string_DefineGameMaterial_00538520,DefineGameMaterial,0,0xffffffff);
-  return 0;
+  return;
+
 }

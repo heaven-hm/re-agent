@@ -36,10 +36,10 @@ uint32_t * TerrChunk_Get(int32_t coordX, int32_t coordY)
         uintPtr3[0xbbc] = coordY;
         uintPtr3[1] = 0;
         *uintPtr3 = 0;
-        List_AddHead(&globalData_00a7e080 + uintValue2 * 3,uintPtr3);
+        List_AddHead((List *)(uintptr_t)(&globalData_00a7e080 + uintValue2 * 3), (Node *)(uintptr_t)(uintPtr3));
         return uintPtr3;
       }
-      Error_Show(string_Out_of_terrain_renderchunks_0054ec04);
+      Error_Show((const char *)(uintptr_t)(string_Out_of_terrain_renderchunks_0054ec04));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_InitModels
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_InitModels(void)
+ * Signature : void Direct3DRender_InitModels(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_InitModels(void)
+void Direct3DRender_InitModels(void)
 {
   int32_t * ptrVal1;
   int32_t intValue2;
@@ -24,10 +24,11 @@ uint32_t Direct3DRender_InitModels(void)
   ptrVal1 = &globalData_00721564;
   do {
     if (*ptrVal1 != 0) {
-      MeshBatch_Flush(intValue2);
+      MeshBatch_Flush((int)(intValue2));
     }
     ptrVal1 = ptrVal1 + 0x3ea;
     intValue2 = intValue2 + 1;
   } while ((int32_t)ptrVal1 < 0x72445c);
-  return 0;
+  return;
+
 }

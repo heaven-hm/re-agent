@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_Delete
  * Module    : rotatingobject
- * Signature : uint32_t RotatingObject_Delete(int32_t task)
+ * Signature : void RotatingObject_Delete(RotatingObject * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "rotatingobject.h"
 
-uint32_t RotatingObject_Delete(int32_t task)
+void RotatingObject_Delete(RotatingObject * t)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))),task);
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a0)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a0)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a0))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a4)))) != 0) {
-    QTaskList_Free(*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a4)))));
+    QTaskList_Free((QTaskList *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a4))))));
   }
-  VarString_Free(task + 0x1ac);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(task + 0x1ac));
+  return;
+
 }

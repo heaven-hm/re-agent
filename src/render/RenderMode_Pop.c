@@ -25,6 +25,6 @@ int32_t RenderMode_Pop(void)
     return -1;
   }
   globalData_00942304 = globalData_00942304 + 1;
-  RenderMode_Select(intValue1);
+  RenderMode_Select((int)(intValue1));
   return intValue1;
 }

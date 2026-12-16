@@ -1087,7 +1087,7 @@ label_005143b5:
       intValue28 = globalData_00a7f880;
       stackUint_1ac = 0x5143ce;
       stackFloat_1a8 = (float)mode;
-      Terrain_SetBlendMode();
+      Terrain_SetBlendMode((int)((int)0));
       ptrVal12 = globalData_00a7f87c;
       while (intValue28 != 0) {
         intValue22 = intValue28 + -1;
@@ -1129,7 +1129,7 @@ label_005143b5:
           *(int32_t *)(globalData_00a7f88c + intValue10) = mode;
         }
         stackUint_1ac = 0x5144c6;
-        List_Remove();
+        List_Remove((Node *)(uintptr_t)((Node *)0));
         if (globalData_00a7f880 == 0) break;
         ptrVal12 = globalData_00a7f87c;
       }

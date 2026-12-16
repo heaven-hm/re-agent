@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_Draw
  * Module    : core
- * Signature : uint32_t DebugText_Draw(void)
+ * Signature : void DebugText_Draw(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,18 @@
  */
 #include "core.h"
 
-uint32_t DebugText_Draw(void)
+void DebugText_Draw(void)
 {
   if (globalData_005488d8 != '\0') {
-    Scene_Select(&globalData_00a5eb80,1);
+    Scene_Select((Scene *)(uintptr_t)(&globalData_00a5eb80), (int)(1));
   }
   if (globalData_00a5ea75 != '\0') {
     DebugText_DrawText();
   }
   if (globalData_005488d8 == '\0') {
-    return 0;
+    return;
   }
   Debug_Log();
-  return 0;
+  return;
+
 }

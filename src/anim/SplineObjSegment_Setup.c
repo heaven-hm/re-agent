@@ -80,7 +80,7 @@ uint32_t SplineObjSegment_Setup(int32_t param1, double * param2, double * param3
   if (param6 != '\0') {
     *(uint32_t *)(param1 + 0x59c) = 1;
   }
-  floatValue16 = (long double)Vec3d_Distance(param2,param3);
+  floatValue16 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(param2), (const Vec3d *)(uintptr_t)(param3));
   Hermite_Init(localVar_68,*(uint32_t *)param2,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param2 + 4)),
                *(uint32_t *)param3,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param3 + 4)),
                (double)(*param4 * (float)floatValue16),(double)(*param5 * (float)floatValue16));
@@ -90,8 +90,8 @@ uint32_t SplineObjSegment_Setup(int32_t param1, double * param2, double * param3
   Hermite_Init(localVar_28,*(uint32_t *)(param2 + 2),*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param2 + 0x14)),
                *(uint32_t *)(param3 + 2),*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param3 + 0x14)),
                (double)(param4[6] * (float)floatValue16),(double)(param5[6] * (float)floatValue16));
-  Matrix_GetEuler(param4,&localVar_74,localVar_70,localVar_6c);
-  Matrix_GetEuler(param5,&localVar_a4,localVar_a0,localVar_9c);
+  Matrix_GetEuler((const Matrix *)(uintptr_t)(param4), (float *)(uintptr_t)(&localVar_74), (float *)(uintptr_t)(localVar_70), (float *)(uintptr_t)(localVar_6c));
+  Matrix_GetEuler((const Matrix *)(uintptr_t)(param5), (float *)(uintptr_t)(&localVar_a4), (float *)(uintptr_t)(localVar_a0), (float *)(uintptr_t)(localVar_9c));
   index = *(int32_t *)(param1 + 0x59c);
   localVar_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_108), 4)) << 32) | ((uint64_t)(index) & 0xFFFFFFFFULL)));
   localVar_98 = (*param2 + *param3) * 0.5;
@@ -146,10 +146,10 @@ uint32_t SplineObjSegment_Setup(int32_t param1, double * param2, double * param3
               localVar_e0 = 0.0;
             }
             else {
-              Vec3_ToAngles();
+              Vec3_ToAngles((const float *)(uintptr_t)((const float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0));
             }
             localVar_e8 = (igi_pointer_float((int32_t *)localVar_108) - igi_pointer_float(localVar_f0)) * localVar_dc + igi_pointer_float(localVar_f0);
-            Matrix_SetEuler(param1 + 0x200 + (int32_t)localVar_120 * 0x28,localVar_e8,localVar_e4);
+            Matrix_SetEuler((Matrix *)(uintptr_t)((Matrix *)(param1 + 0x200 + (int32_t)localVar_120 * 0x28)), (float)((float)(localVar_e8)), (float)((float)(localVar_e4)), (float)((float)0));
             localVar_fc = *(float *)(index + 0x104) - *(float *)(index + 0xf8);
             localVar_f8 = *floatPtr8 - *(float *)(uintptr_t)(int64_t)((param1 + ((int32_t)localVar_120 * 3 + 0x3f) * 4));
             localVar_f4 = *(float *)(index + 0x10c) - *(float *)(index + 0x100);
@@ -204,9 +204,9 @@ uint32_t SplineObjSegment_Setup(int32_t param1, double * param2, double * param3
           localVar_78 = 0;
         }
         else {
-          Vec3_ToAngles();
+          Vec3_ToAngles((const float *)(uintptr_t)((const float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0));
         }
-        Matrix_SetRotZ((int32_t *)localVar_108);
+        Matrix_SetRotZ((Matrix *)(uintptr_t)((Matrix *)((int32_t *)localVar_108)), (float)((float)0));
         if (localVar_120 == 0.0) {
           floatValue1 = SQRT(localVar_a8 * localVar_a8 + localVar_ac * localVar_ac + localVar_b0 * localVar_b0) * localVar_ec;
           *(float *)(param1 + 0x548) = floatValue1;
@@ -218,7 +218,7 @@ label_004e4bac:
     } while ((int32_t)localVar_120 <= *(int32_t *)(param1 + 0x59c));
   }
   *(uint32_t *)(param1 + 0x548 + *(int32_t *)(param1 + 0x59c) * 4) = 0;
-  ptrVal6 = (int32_t *)VirModel_Find();
+  ptrVal6 = (int32_t *)VirModel_Find((const char *)(uintptr_t)((const char *)0));
   *(int32_t **)(param1 + 0x6c) = ptrVal6;
   if (ptrVal6 == (int32_t *)0x0) {
     return 0;
@@ -256,7 +256,7 @@ label_004e4bac:
     localVar_120 = 0.0;
     index = 0;
     do {
-      verts = SplineMesh_GetVerts(param1,0,index,1,0,&localVar_108);
+      verts = SplineMesh_GetVerts((SplineObjSegment *)(uintptr_t)(param1), (int)(0), (int)(index), (int)(1), (int)(0), (int *)(uintptr_t)(&localVar_108));
       if (0 < (int32_t)(int32_t *)localVar_108) {
         floatPtr8 = (float *)(verts + 4);
         ptrVal6 = (int32_t *)localVar_108;
@@ -366,7 +366,7 @@ label_004e4bac:
         floatPtr10 = floatPtr10 + 1;
         floatPtr13 = floatPtr13 + 1;
       }
-      Matrix_Invert(floatPtr8,floatPtr8);
+      Matrix_Invert((Matrix *)(uintptr_t)(floatPtr8), (const Matrix *)(uintptr_t)(floatPtr8));
     }
     ptrVal6 = *(int32_t **)(param1 + 0x6c);
     floatValue1 = 0.0;
@@ -385,13 +385,13 @@ label_004e4bac:
   }
   DynCube_Move(*(uint32_t *)(param1 + 0xf0),param1,&localVar_98,localVar_120);
   *(float *)(param1 + 0xf4) = localVar_120;
-  SplineCache_Remove(param1);
+  SplineCache_Remove((void *)(uintptr_t)(param1));
   if ((*(int32_t *)(param1 + 0x5b0) != *(int32_t *)(param1 + 0x6c)) || (param6 != '\0')) {
     ptrVal6 = (int32_t *)(param1 + 0x5a0);
     index = 2;
     do {
       if (*ptrVal6 != 0) {
-        Mem_Free();
+        Mem_Free((void *)(uintptr_t)((void *)0));
         *ptrVal6 = 0;
       }
       ptrVal6 = ptrVal6 + 2;
@@ -411,7 +411,7 @@ label_004e4bac:
                                                0xc) + 0xc) + 0x2c) + index;
       ptrVal15 = localVar_f0;
       if (*(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e3f8 + 0xc)) != 0) {
-        globalData_00a5e3ec = SplineMesh_GetVerts(param1,verts,localVar_11c,1,0,0);
+        globalData_00a5e3ec = SplineMesh_GetVerts((SplineObjSegment *)(uintptr_t)(param1), (int)(verts), (int)(localVar_11c), (int)(1), (int)(0), (int *)(uintptr_t)(0));
         if (*ptrVal6 == 0) {
           index = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e3f8 + 0xc));
           ptrVal6[1] = index;
@@ -432,7 +432,7 @@ label_004e4bac:
           uintPtr14 = (uint32_t *)((int32_t)uintPtr14 + 1);
         }
         globalData_00a5e3f0 = localVar_f0;
-        SplineObj_BendVerts();
+        SplineObj_BendVerts((SplineObjSegment *)(uintptr_t)((SplineObjSegment *)0), (VertList *)(uintptr_t)((VertList *)0));
         globalData_00a5e374 = *ptrVal15;
         globalData_00a5e400 = 0;
         SplineObjSegment_GrowRadius();

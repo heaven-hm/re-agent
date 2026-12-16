@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_GetCamera
  * Module    : camera
- * Signature : uint32_t Viewport_GetCamera(int32_t vector)
+ * Signature : Camera * Viewport_GetCamera(Viewport * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t Viewport_GetCamera(int32_t vector)
+Camera * Viewport_GetCamera(Viewport * v)
 {
-  return *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x50))));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  return (Camera *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0x50))))));
+
 }

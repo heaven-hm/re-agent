@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_UpdateMasks
  * Module    : qtask
- * Signature : uint32_t TaskType_UpdateMasks(void)
+ * Signature : void TaskType_UpdateMasks(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_UpdateMasks(void)
+void TaskType_UpdateMasks(void)
 {
   uint16_t mask;
   uint16_t * uintPtr2;
@@ -25,11 +25,12 @@ uint32_t TaskType_UpdateMasks(void)
   uintPtr2 = &globalData_00af5f08;
   do {
     if (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + -3)) != '\0') {
-      mask = TaskType_GetMask(intValue3);
+      mask = TaskType_GetMask((uint16_t)(intValue3));
       *uintPtr2 = mask;
     }
     uintPtr2 = uintPtr2 + 0x18;
     intValue3 = intValue3 + 1;
   } while ((int32_t)uintPtr2 < 0xafa708);
-  return 0;
+  return;
+
 }

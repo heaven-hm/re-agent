@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_IsComplete
  * Module    : core
- * Signature : uint32_t LevelFlow_IsComplete(void)
+ * Signature : char LevelFlow_IsComplete(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_IsComplete(void)
+char LevelFlow_IsComplete(void)
 {
-  return ((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_00bc2360 >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x60))))) & 0xFFULL)));
+  return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_00bc2360 >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x60))))) & 0xFFULL))));
+
 }

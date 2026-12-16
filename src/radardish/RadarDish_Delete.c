@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_Delete
  * Module    : radardish
- * Signature : uint32_t RadarDish_Delete(int32_t result)
+ * Signature : void RadarDish_Delete(RadarDish * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "radardish.h"
 
-uint32_t RadarDish_Delete(int32_t result)
+void RadarDish_Delete(RadarDish * r)
 {
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((result + 0x68)))),result);
   if (*((int32_t *)igi_ptr((uintptr_t)((result + 0x174)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((result + 0x174)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((result + 0x174))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((result + 0x178)))) != 0) {
-    QTaskList_Free(*((int32_t *)igi_ptr((uintptr_t)((result + 0x178)))));
+    QTaskList_Free((QTaskList *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((result + 0x178))))));
   }
-  return 0;
+  return;
+
 }

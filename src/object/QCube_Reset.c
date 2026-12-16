@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Reset
  * Module    : object
- * Signature : uint32_t QCube_Reset(void)
+ * Signature : void QCube_Reset(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t QCube_Reset(void)
+void QCube_Reset(void)
 {
   uint32_t * uintPtr1;
 
@@ -28,5 +28,6 @@ uint32_t QCube_Reset(void)
   Pool_Init(&globalData_00b12b60,0x640,700,0x20);
   Pool_Init(&globalData_00b12c40,0xc80,0x32,0x20);
   Pool_Init(&globalData_00b16cc0,8000,0,0x20);
-  return 0;
+  return;
+
 }

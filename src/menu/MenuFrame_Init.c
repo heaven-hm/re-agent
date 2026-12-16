@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_Init
  * Module    : menu
- * Signature : uint32_t MenuFrame_Init(void)
+ * Signature : void MenuFrame_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t MenuFrame_Init(void)
+void MenuFrame_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -46,7 +46,7 @@ uint32_t MenuFrame_Init(void)
   TaskType_SetHandler(globalData_0053b838,type);
   type = Param_GetChangedEvent(MenuFrame_OnEvent);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b838) & 0xFFFFULL))),type);
-  globalData_0057bc10 = ParamTable_New(9);
+  globalData_0057bc10 = ParamTable_New((int)(9));
   type = Param_String32(7,0);
   ParamTable_Add(globalData_0057bc10,localVar_b4,localVar_60,type);
   type = Param_Int32(7,&globalData_0057bc18);
@@ -65,5 +65,6 @@ uint32_t MenuFrame_Init(void)
   ParamTable_Add(globalData_0057bc10,localVar_b4,localVar_80,type);
   type = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057bc10,localVar_b4,localVar_68,type);
-  return 0;
+  return;
+
 }

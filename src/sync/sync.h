@@ -13,14 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t Sync_Create();
+void Sync_Create(Sync * s);
 uint32_t Sync_Delete();
-uint32_t Sync_Draw();
+void Sync_Draw(Sync * s);
 uint8_t Sync_GetEvent0();
 uint8_t Sync_GetEvent1();
-uint32_t Sync_Init();
-uint32_t Sync_Shutdown();
-
+void Sync_Init(void);
+void Sync_Shutdown(void);
 #ifdef __cplusplus
 }
 #endif

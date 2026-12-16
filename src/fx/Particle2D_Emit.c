@@ -72,17 +72,16 @@ uint32_t Particle2D_Emit(uint32_t task, uint32_t position, float * direction, do
   localVar_60 = localVar_68 * localVar_7c - localVar_64 * localVar_80;
   localVar_5c = -(localVar_6c * localVar_7c - localVar_64 * localVar_84);
   localVar_58 = localVar_6c * localVar_80 - localVar_68 * localVar_84;
-  floatValue3 = (long double)Random_Float(&globalData_00a7a4c0);
+  floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a7a4c0));
   localVar_54 = (float)(floatValue3 * (long double)spread);
-  floatValue3 = (long double)Random_Float(&globalData_00a7a4c0);
+  floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a7a4c0));
   Matrix_SetEuler
-            (localVar_28,spread * 0.5 - localVar_54,0,
-             (float)((long double)3.1415927 - floatValue3 * (long double)6.2831855));
+            ((Matrix *)(uintptr_t)(localVar_28), (float)(spread * 0.5 - localVar_54), (float)(0), (float)((float)((long double)3.1415927 - floatValue3 * (long double)6.2831855)));
   localVar_2c = localVar_4 + 2;
   localVar_48 = localVar_8 * localVar_84 + localVar_14 * localVar_6c + localVar_20 * localVar_60;
   localVar_3c = localVar_8 * localVar_80 + localVar_14 * localVar_68 + localVar_20 * localVar_5c;
   localVar_30 = localVar_8 * localVar_7c + localVar_14 * localVar_64 + localVar_20 * localVar_58;
-  floatValue3 = (long double)Random_Float(&globalData_00a7a4c0);
+  floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a7a4c0));
   localVar_78 = localVar_48;
   localVar_74 = localVar_3c;
   floatValue3 = ((long double)speedMax - (long double)speedMin) * floatValue3 + (long double)speedMin;
@@ -98,6 +97,6 @@ uint32_t Particle2D_Emit(uint32_t task, uint32_t position, float * direction, do
   localVar_78 = (float)((long double)localVar_78 * floatValue3);
   localVar_74 = (float)((long double)localVar_74 * floatValue3);
   localVar_70 = (float)(floatValue4 * floatValue3);
-  Particle2D_Add(task,position,&localVar_78,level,spin,angle,scale,delay,frames);
+  Particle2D_Add((Particle2DTask *)(uintptr_t)(task), (const Vec3d *)(uintptr_t)(position), (const float *)(uintptr_t)(&localVar_78), (float)(level), (float)(spin), (float)(angle), (float)(scale), (int)(delay), (int)(frames));
   return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadDouble
  * Module    : graphstream
- * Signature : uint32_t GraphStream_ReadDouble(int32_t param1, uint64_t * param2)
+ * Signature : char GraphStream_ReadDouble(GraphStream * s, double * out)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_ReadDouble(int32_t param1, uint64_t * param2)
+char GraphStream_ReadDouble(GraphStream * s, double * out)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(s));
+  uint64_t * param2 = (uint64_t *)igi_ptr((uintptr_t)(out));
   uint8_t localVar_c;
   uint64_t localVar_b;
 
   File_Flush(*(uint32_t *)(param1 + 4));
-  File_Read(*(uint32_t *)(param1 + 4),&localVar_c,9);
+  File_Read((File *)(uintptr_t)(*(uint32_t *)(param1 + 4)), (void *)(uintptr_t)(&localVar_c), (int)(9));
   *param2 = localVar_b;
-  return 1;
+  return (char)(1);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_ParamChangedHandler
  * Module    : cutscene
- * Signature : uint32_t CutScene_ParamChangedHandler(int32_t count, char * arg)
+ * Signature : void CutScene_ParamChangedHandler(CutScene * c, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_ParamChangedHandler(int32_t count, char * arg)
+void CutScene_ParamChangedHandler(CutScene * c, const char * arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   uint32_t changedEvent;
   uint32_t * uintPtr3;
@@ -51,10 +53,11 @@ uint32_t CutScene_ParamChangedHandler(int32_t count, char * arg)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  VarString_Bind(count + 0x7c,count);
-  VarString_Bind(count + 0xcc,count);
-  VarString_Bind(count + 0x11c,count);
-  VarString_Bind(count + 0x16c,count);
-  VarString_Bind(count + 0x1bc,count);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x7c), (Task *)(uintptr_t)(count));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0xcc), (Task *)(uintptr_t)(count));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x11c), (Task *)(uintptr_t)(count));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x16c), (Task *)(uintptr_t)(count));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x1bc), (Task *)(uintptr_t)(count));
+  return;
+
 }

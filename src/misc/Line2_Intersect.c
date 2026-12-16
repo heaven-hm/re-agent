@@ -3,7 +3,7 @@
  *
  * Name      : Line2_Intersect
  * Module    : misc
- * Signature : uint32_t Line2_Intersect(float * out, float * argValue0, float * argValue1, float * vecB0, float * vecB1)
+ * Signature : void Line2_Intersect(float * arg1, const float * a0, const float * a1, const float * b0, const float * b1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "misc.h"
 
-uint32_t Line2_Intersect(float * out, float * argValue0, float * argValue1, float * vecB0, float * vecB1)
+void Line2_Intersect(float * arg1, const float * a0, const float * a1, const float * b0, const float * b1)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  float * argValue0 = (float *)igi_ptr((uintptr_t)(a0));
+  float * argValue1 = (float *)igi_ptr((uintptr_t)(a1));
+  float * vecB0 = (float *)igi_ptr((uintptr_t)(b0));
+  float * vecB1 = (float *)igi_ptr((uintptr_t)(b1));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -28,22 +33,22 @@ uint32_t Line2_Intersect(float * out, float * argValue0, float * argValue1, floa
   if ((*argValue0 == *vecB0) && (argValue0[1] == vecB0[1])) {
     *out = *argValue0;
     out[1] = argValue0[1];
-    return 0;
+    return;
   }
   if ((*argValue0 == *vecB1) && (argValue0[1] == vecB1[1])) {
     *out = *argValue0;
     out[1] = argValue0[1];
-    return 0;
+    return;
   }
   if ((*argValue1 == *vecB0) && (argValue1[1] == vecB0[1])) {
     *out = *argValue1;
     out[1] = argValue1[1];
-    return 0;
+    return;
   }
   if ((*argValue1 == *vecB1) && (argValue1[1] == vecB1[1])) {
     *out = *argValue1;
     out[1] = argValue1[1];
-    return 0;
+    return;
   }
   floatValue1 = -(argValue1[1] - argValue0[1]);
   floatValue6 = *argValue1 - *argValue0;
@@ -54,5 +59,6 @@ uint32_t Line2_Intersect(float * out, float * argValue0, float * argValue1, floa
   floatValue2 = floatValue4 * floatValue1 - floatValue7 * floatValue6;
   *out = -((floatValue5 * floatValue4 - floatValue3 * floatValue6) / floatValue2);
   out[1] = -((floatValue3 * floatValue1 - floatValue5 * floatValue7) / floatValue2);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Gear_Create
  * Module    : gear
- * Signature : uint32_t Gear_Create(int32_t param1, uint32_t * param2)
+ * Signature : void Gear_Create(PlanePart * o, MagicCreateArg * arg)
  * Evidence  : CFG gate PASS, structural score 0.167, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "gear.h"
 
-uint32_t Gear_Create(int32_t param1, uint32_t * param2)
+void Gear_Create(PlanePart * o, MagicCreateArg * arg)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * param2 = (uint32_t *)igi_ptr((uintptr_t)(arg));
   float floatValue1;
   float * floatPtr2;
   int32_t find;
@@ -25,9 +27,9 @@ uint32_t Gear_Create(int32_t param1, uint32_t * param2)
   uint32_t * uintPtr6;
   long double radius;
 
-  find = VirModel_Find(*param2);
+  find = VirModel_Find((const char *)(uintptr_t)(*param2));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*param2);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *param2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -84,6 +86,7 @@ uint32_t Gear_Create(int32_t param1, uint32_t * param2)
     floatValue1 = 0.0;
   }
   *(float *)(param1 + 0x13c) = floatValue1;
-  Gear_SetMatrix(param1,find + 0x70);
-  return 0;
+  Gear_SetMatrix((PlanePart *)(uintptr_t)(param1), (Matrix *)(uintptr_t)(find + 0x70));
+  return;
+
 }

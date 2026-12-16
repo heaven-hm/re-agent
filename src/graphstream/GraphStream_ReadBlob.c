@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadBlob
  * Module    : graphstream
- * Signature : uint32_t GraphStream_ReadBlob(int32_t text, uint32_t out, uint32_t size)
+ * Signature : char GraphStream_ReadBlob(GraphStream * s, void * arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,19 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_ReadBlob(int32_t text, uint32_t out, uint32_t size)
+char GraphStream_ReadBlob(GraphStream * s, void * arg2, int arg3)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t size = (uint32_t)(arg3);
   int32_t intValue1;
   uint8_t localVar_4 [4];
 
   intValue1 = text;
-  GraphStream_ReadByte(text,&text);
-  GraphStream_ReadInt(intValue1,localVar_4);
+  GraphStream_ReadByte((GraphStream *)(uintptr_t)(text), (uint8_t *)(uintptr_t)(&text));
+  GraphStream_ReadInt((GraphStream *)(uintptr_t)(intValue1), (int *)(uintptr_t)(localVar_4));
   File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4)))));
-  File_Read(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4)))),out,size);
-  return 1;
+  File_Read((File *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4))))), (void *)(uintptr_t)(out), (int)(size));
+  return (char)(1);
+
 }

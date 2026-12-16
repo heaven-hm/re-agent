@@ -3,7 +3,7 @@
  *
  * Name      : EditHazinglayer_Create
  * Module    : misc
- * Signature : uint32_t EditHazinglayer_Create(int32_t handle)
+ * Signature : void EditHazinglayer_Create(EditHazinglayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t EditHazinglayer_Create(int32_t handle)
+void EditHazinglayer_Create(EditHazinglayer * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x30)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x38)))) = 0;
@@ -42,5 +43,6 @@ uint32_t EditHazinglayer_Create(int32_t handle)
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x84)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x70)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x20)))) = 0;
-  return 0;
+  return;
+
 }

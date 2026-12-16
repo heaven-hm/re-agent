@@ -27,11 +27,11 @@ uint32_t Flow_Init(void)
   TaskType_SetHandler(rootType,0,Flow_CreateHandler);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00567c7c) & 0xFFFFULL))),1,Flow_RunHandler);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00567c7c) & 0xFFFFULL))),2,Flow_DeleteHandler);
-  Script_RegisterConstant(string_FLOW_EVENT_QUIT_00536264,1);
-  Script_RegisterConstant(string_FLOW_EVENT_INTRO_00536250,2);
-  Script_RegisterConstant(string_FLOW_EVENT_MAINMENU_0053623c,3);
-  Script_RegisterConstant(string_FLOW_EVENT_GAME_0053622c,4);
-  Script_RegisterConstant(string_FLOW_EVENT_RESTART_GAME_00536214,5);
+  Script_RegisterConstant((const char *)(uintptr_t)(string_FLOW_EVENT_QUIT_00536264), (int)(1));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_FLOW_EVENT_INTRO_00536250), (int)(2));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_FLOW_EVENT_MAINMENU_0053623c), (int)(3));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_FLOW_EVENT_GAME_0053622c), (int)(4));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_FLOW_EVENT_RESTART_GAME_00536214), (int)(5));
   Script_RegisterFunction(string_Flow_RequestEvent_00536200,Flow_RequestEvent,0,1);
   return 0;
 }

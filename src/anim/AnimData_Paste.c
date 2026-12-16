@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_Paste
  * Module    : anim
- * Signature : uint32_t AnimData_Paste(int32_t task, uint32_t * input)
+ * Signature : void AnimData_Paste(AnimTask * t, AnimData ** in)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimData_Paste(int32_t task, uint32_t * input)
+void AnimData_Paste(AnimTask * t, AnimData ** in)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(in));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -36,5 +38,6 @@ uint32_t AnimData_Paste(int32_t task, uint32_t * input)
     uintPtr2 = uintPtr2 + 1;
     uintPtr3 = uintPtr3 + 1;
   }
-  return 0;
+  return;
+
 }

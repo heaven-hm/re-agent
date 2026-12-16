@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Free
  * Module    : menu
- * Signature : uint32_t TextWin_Free(int32_t * weight)
+ * Signature : void TextWin_Free(TextWin * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "menu.h"
 
-uint32_t TextWin_Free(int32_t * weight)
+void TextWin_Free(TextWin * w)
 {
+  int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(w));
   if (*weight != 0) {
-    Grid_Free(*weight);
+    Grid_Free((Grid *)(uintptr_t)(*weight));
     *weight = 0;
   }
-  Mem_Free(weight);
-  return 0;
+  Mem_Free((void *)(uintptr_t)(weight));
+  return;
+
 }

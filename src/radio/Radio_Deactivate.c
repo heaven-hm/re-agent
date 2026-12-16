@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Deactivate
  * Module    : radio
- * Signature : uint32_t Radio_Deactivate(int32_t result)
+ * Signature : void Radio_Deactivate(Radio * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "radio.h"
 
-uint32_t Radio_Deactivate(int32_t result)
+void Radio_Deactivate(Radio * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   uint16_t type;
   int32_t deactivateEvent;
   uint8_t stackBytes_c0 [64];
@@ -26,10 +27,11 @@ uint32_t Radio_Deactivate(int32_t result)
     type = ExplodeObject_GetType();
     deactivateEvent = Level_GetDeactivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deactivateEvent * 0x180])(result);
-    Task_GetName(stackBytes_c0,result);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(result));
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(result + 0x241) = 0;
   }
-  return 0;
+  return;
+
 }

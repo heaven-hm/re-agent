@@ -41,7 +41,7 @@ uint32_t StatusMessageScreen_WrapText(void)
   float inStack00002824;
 
   Unresolved_004A54A0();
-  font = StatusMessageScreen_GetFont(inStack0000281c,inStack00002820);
+  font = StatusMessageScreen_GetFont((StatusMessageScreen *)(uintptr_t)(inStack0000281c), (int)(inStack00002820));
   entryOffset2 = (char *)0x0;
   pcStack0000000c = (char *)0x3;
   iStack00000004 = 0;
@@ -51,7 +51,7 @@ uint32_t StatusMessageScreen_WrapText(void)
   **(uint8_t **)(entryOffset + 0xc) = 0;
   puStack00000008 = (uint32_t *)(entryOffset + 0x10);
   do {
-    Text_SetString(*puStack00000008,&globalData_00567c74);
+    Text_SetString((Text *)(uintptr_t)(*puStack00000008), (const char *)(uintptr_t)(&globalData_00567c74));
     puStack00000008 = puStack00000008 + 1;
     pcStack0000000c = (char *)((int32_t)pcStack0000000c + -1);
   } while (pcStack0000000c != (char *)0x0);
@@ -62,7 +62,7 @@ uint32_t StatusMessageScreen_WrapText(void)
     do {
       if (8 < iStack00000004) break;
       *charPtr9 = '\0';
-      intValue6 = Sprite_StringWidth(font,charPtr12);
+      intValue6 = Sprite_StringWidth((Sprite *)(uintptr_t)(font), (const char *)(uintptr_t)(charPtr12));
       if ((inStack00002824 <= (float)intValue6) || (charValue15 == '\n')) {
         byteValue4 = true;
       }
@@ -149,7 +149,7 @@ uint32_t StatusMessageScreen_WrapText(void)
   iStack00000004 = iStack00000004 - intValue6;
   entryOffset3 = &cStack00000018 + intValue6 * 0x400;
   do {
-    Text_SetString(*uintPtr10,entryOffset3);
+    Text_SetString((Text *)(uintptr_t)(*uintPtr10), (const char *)(uintptr_t)(entryOffset3));
     entryOffset3 = entryOffset3 + 0x400;
     uintPtr10 = uintPtr10 + 1;
     iStack00000004 = iStack00000004 + -1;

@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_SetListener
  * Module    : sound
- * Signature : uint32_t EnvironmentSound_SetListener(uint32_t length)
+ * Signature : void EnvironmentSound_SetListener(Listener * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t EnvironmentSound_SetListener(uint32_t length)
+void EnvironmentSound_SetListener(Listener * l)
 {
+  uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   globalData_0057bdac = length;
-  return 0;
+  return;
+
 }

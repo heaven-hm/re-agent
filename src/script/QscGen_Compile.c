@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Compile
  * Module    : script
- * Signature : int32_t QscGen_Compile(uint32_t path, int32_t script)
+ * Signature : int QscGen_Compile(const char * arg1, QscScript * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-int32_t QscGen_Compile(uint32_t path, int32_t script)
+int QscGen_Compile(const char * arg1, QscScript * arg2)
 {
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t script = (int32_t)igi_guest_addr((const void *)(arg2));
   uint32_t * uintPtr1;
   char charValue2;
   int32_t intValue3;
@@ -33,7 +35,7 @@ int32_t QscGen_Compile(uint32_t path, int32_t script)
   uint8_t localVar_828 [40];
   uint8_t localVar_800 [2048];
 
-  File_Delete(path);
+  File_Delete((const char *)(uintptr_t)(path));
   localVar_85c = &localVar_858;
   _globalData_00a442d0 = 0x20202020;
   localVar_854 = &localVar_85c;
@@ -47,7 +49,7 @@ int32_t QscGen_Compile(uint32_t path, int32_t script)
   open_004B1510 = 0;
   uintPtr6 = &globalData_00a43ee0;
   do {
-    Qvm_CallHandler(open_004B1510,1,&localVar_864,0);
+    Qvm_CallHandler((int)(open_004B1510), (int)(1), (void *)(uintptr_t)(&localVar_864), (void *)(uintptr_t)(0));
     *uintPtr6 = 0x20202020;
     uintPtr6[1] = 0x20202020;
     uintPtr6[2] = 0x20202020;
@@ -80,28 +82,29 @@ int32_t QscGen_Compile(uint32_t path, int32_t script)
     QscGen_Log(string_Parsing_script_and_generating_as_00547980);
     while( true ) {
       localVar_864 = 0;
-      intValue3 = Lexer_Next(localVar_830,localVar_828);
+      intValue3 = Lexer_Next((Lexer *)(uintptr_t)(localVar_830), (Token *)(uintptr_t)(localVar_828));
       if (intValue3 == 0) break;
-      intValue3 = Parse_Block(localVar_830,&localVar_864);
+      intValue3 = Parse_Block((Lexer *)(uintptr_t)(localVar_830), (Block **)(uintptr_t)(&localVar_864));
       if (intValue3 == 0) {
         globalData_00a442c8 = globalData_00a442c8 + 1;
         break;
       }
-      List_AddTail(&localVar_85c,localVar_864);
-      QscGen_Statement(open_004B1510,localVar_864);
+      List_AddTail((List *)(uintptr_t)(&localVar_85c), (Node *)(uintptr_t)(localVar_864));
+      QscGen_Statement((void *)(uintptr_t)(open_004B1510), (Block *)(uintptr_t)(localVar_864));
     }
-    QscGen_WriteOpcode(0,open_004B1510);
-    QscGen_WriteNewline(open_004B1510);
-    File_Close(open_004B1510);
+    QscGen_WriteOpcode((int)(0), (void *)(uintptr_t)(open_004B1510));
+    QscGen_WriteNewline((void *)(uintptr_t)(open_004B1510));
+    File_Close((File *)(uintptr_t)(open_004B1510));
   }
   uintPtr5 = (uint32_t *)*localVar_85c;
   uintPtr6 = localVar_85c;
   while (uintPtr1 = uintPtr5, uintPtr1 != (uint32_t *)0x0) {
-    List_Remove(uintPtr6);
-    Block_Free(uintPtr6);
+    List_Remove((Node *)(uintptr_t)(uintPtr6));
+    Block_Free((Block *)(uintptr_t)(uintPtr6));
     uintPtr6 = uintPtr1;
     uintPtr5 = (uint32_t *)*uintPtr1;
   }
-  Reader_Free(localVar_850);
-  return globalData_00a442c8;
+  Reader_Free((Reader *)(uintptr_t)(localVar_850));
+  return (int)(globalData_00a442c8);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_GetArgSize
  * Module    : editormagicobj
- * Signature : uint32_t EditorMagicObj_GetArgSize(uint32_t object, uint32_t * size)
+ * Signature : void EditorMagicObj_GetArgSize(EditorMagicObj * o, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "editormagicobj.h"
 
-uint32_t EditorMagicObj_GetArgSize(uint32_t object, uint32_t * size)
+void EditorMagicObj_GetArgSize(EditorMagicObj * o, int * arg2)
 {
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *size = 0xc;
-  return 0;
+  return;
+
 }

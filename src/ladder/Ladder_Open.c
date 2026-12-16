@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_Open
  * Module    : ladder
- * Signature : uint32_t Ladder_Open(void)
+ * Signature : void Ladder_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ladder.h"
 
-uint32_t Ladder_Open(void)
+void Ladder_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -39,6 +39,7 @@ uint32_t Ladder_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c15c) & 0xFFFFULL))),type);
   type = Game_GetEvent6(Ladder_DrawIcon);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c15c) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_LADDER_0053c528,_globalData_0057c15c & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_LADDER_0053c528), (int)(_globalData_0057c15c & 0xffff));
+  return;
+
 }

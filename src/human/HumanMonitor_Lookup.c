@@ -3,7 +3,7 @@
  *
  * Name      : HumanMonitor_Lookup
  * Module    : human
- * Signature : int32_t * HumanMonitor_Lookup(int32_t * aiState, int32_t * manager)
+ * Signature : GraphNode * HumanMonitor_Lookup(HumanAI * ai, MonitorGraph * mg)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-int32_t * HumanMonitor_Lookup(int32_t * aiState, int32_t * manager)
+GraphNode * HumanMonitor_Lookup(HumanAI * ai, MonitorGraph * mg)
 {
+  int32_t * aiState = (int32_t *)igi_ptr((uintptr_t)(ai));
+  int32_t * manager = (int32_t *)igi_ptr((uintptr_t)(mg));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t * uintPtr3;
@@ -31,10 +33,10 @@ int32_t * HumanMonitor_Lookup(int32_t * aiState, int32_t * manager)
   uint8_t localVar_18 [24];
 
   uintValue5 = aiState;
-  target = HumanAI_GetTarget(aiState);
+  target = HumanAI_GetTarget((HumanAI *)(uintptr_t)(aiState));
   intValue6 = (int32_t)manager;
   if (target == 0) {
-    Warning_Show(string_HumanMonitor_no_target_0053dfb0);
+    Warning_Show((const char *)(uintptr_t)(string_HumanMonitor_no_target_0053dfb0));
   }
   else {
     intValue1 = (int32_t)manager + 0xc;
@@ -47,20 +49,20 @@ int32_t * HumanMonitor_Lookup(int32_t * aiState, int32_t * manager)
           aiState = (int32_t *)0x0;
           frames2 = Flow_GetFrames();
           uintPtr3[3] = frames2;
-          HumanAI_GetTargetPos(localVar_18,uintValue5);
+          HumanAI_GetTargetPos((Vec3d *)(uintptr_t)(localVar_18), (HumanAI *)(uintptr_t)(uintValue5));
           AIGraph_FindNearest(&aiState,*(uint32_t *)(intValue6 + 8),localVar_18);
           if (aiState == (int32_t *)0x0) {
             uintPtr3[2] = 0xffffffff;
-            return (int32_t *)0x0;
+            return (GraphNode *)((int32_t *)0x0);
           }
           uintPtr3[2] = *aiState;
-          return aiState;
+          return (GraphNode *)(aiState);
         }
         if (uintPtr3[2] == -1) {
-          return (int32_t *)0x0;
+          return (GraphNode *)((int32_t *)0x0);
         }
-        ptrVal9 = (int32_t *)Graph_GetNode(*(uint32_t *)(intValue6 + 8),uintPtr3[2]);
-        return ptrVal9;
+        ptrVal9 = (int32_t *)Graph_GetNode((Graph *)(uintptr_t)(*(uint32_t *)(intValue6 + 8)), (int)(uintPtr3[2]));
+        return (GraphNode *)(ptrVal9);
       }
       uintPtr3 = uintPtr4;
     }
@@ -69,24 +71,25 @@ int32_t * HumanMonitor_Lookup(int32_t * aiState, int32_t * manager)
     if ((int32_t *)(uintptr_t)(int64_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_0057e1b8))) != (int32_t *)0x0) {
       do {
         manager = (int32_t *)0x0;
-        List_Remove(ptrVal9);
-        List_AddTail(intValue1,ptrVal9);
+        List_Remove((Node *)(uintptr_t)(ptrVal9));
+        List_AddTail((List *)(uintptr_t)(intValue1), (Node *)(uintptr_t)(ptrVal9));
         ptrVal9[4] = target;
         frames = Flow_GetFrames();
         ptrVal9[3] = frames;
-        HumanAI_GetTargetPos(localVar_18,aiState);
+        HumanAI_GetTargetPos((Vec3d *)(uintptr_t)(localVar_18), (HumanAI *)(uintptr_t)(aiState));
         AIGraph_FindNearest(&manager,*(uint32_t *)(intValue6 + 8),localVar_18);
         if (manager != (int32_t *)0x0) {
           ptrVal9[2] = *manager;
-          return manager;
+          return (GraphNode *)(manager);
         }
         ptrVal9[2] = -1;
         ptrVal2 = (int32_t *)*ptrVal11;
         ptrVal9 = ptrVal11;
         ptrVal11 = ptrVal2;
       } while (ptrVal2 != (int32_t *)0x0);
-      return manager;
+      return (GraphNode *)(manager);
     }
   }
-  return (int32_t *)0x0;
+  return (GraphNode *)((int32_t *)0x0);
+
 }

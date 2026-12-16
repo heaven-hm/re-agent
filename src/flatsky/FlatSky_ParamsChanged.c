@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_ParamsChanged
  * Module    : flatsky
- * Signature : uint32_t FlatSky_ParamsChanged(int32_t text)
+ * Signature : void FlatSky_ParamsChanged(FlatSky * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "flatsky.h"
 
-uint32_t FlatSky_ParamsChanged(int32_t text)
+void FlatSky_ParamsChanged(FlatSky * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint8_t uintValue1;
   uint8_t uintValue2;
   uint8_t stackUint_8;
@@ -35,9 +36,8 @@ uint32_t FlatSky_ParamsChanged(int32_t text)
     *(uint32_t *)(text + 0x9c) = *(uint32_t *)(text + 0xa8);
     *(uint32_t *)(text + 0xa0) = *(uint32_t *)(text + 0xac);
   }
-  SkyDome_SetAngle(*(uint32_t *)(text + 0x84),
-                   *(float *)(text + 0x88) * 3.1415927 * 0.0055555557);
-  SkyDome_SetColors(*(uint32_t *)(text + 0x84),text + 0x8c,text + 0xa4,text + 0x98,
-                    text + 0xbc,text + 0xb0);
-  return 0;
+  SkyDome_SetAngle((SkyDome *)(uintptr_t)(*(uint32_t *)(text + 0x84)), (float)(*(float *)(text + 0x88) * 3.1415927 * 0.0055555557));
+  SkyDome_SetColors((SkyDome *)(uintptr_t)(*(uint32_t *)(text + 0x84)), (const float *)(uintptr_t)(text + 0x8c), (const float *)(uintptr_t)(text + 0xa4), (const float *)(uintptr_t)(text + 0x98), (const float *)(uintptr_t)(text + 0xbc), (const float *)(uintptr_t)(text + 0xb0));
+  return;
+
 }

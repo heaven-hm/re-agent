@@ -3,7 +3,7 @@
  *
  * Name      : crt_splitpath
  * Module    : core
- * Signature : uint32_t crt_splitpath(uint8_t * path, uint8_t * drive, uint8_t * direction, int32_t fname, uint8_t * ext)
+ * Signature : void crt_splitpath(const char * arg1, char * arg2, char * dir, char * arg4, char * arg5)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "core.h"
 
-uint32_t crt_splitpath(uint8_t * path, uint8_t * drive, uint8_t * direction, int32_t fname, uint8_t * ext)
+void crt_splitpath(const char * arg1, char * arg2, char * dir, char * arg4, char * arg5)
 {
+  uint8_t * path = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  uint8_t * drive = (uint8_t *)igi_ptr((uintptr_t)(arg2));
+  uint8_t * direction = (uint8_t *)igi_ptr((uintptr_t)(dir));
+  int32_t fname = (int32_t)igi_guest_addr((const void *)(arg4));
+  uint8_t * ext = (uint8_t *)igi_ptr((uintptr_t)(arg5));
   uint8_t byteValue1;
   size_t shortValue2;
   uint8_t * bytePtr3;
@@ -104,5 +109,6 @@ label_00516be7:
       ext[uintValue4] = 0;
     }
   }
-  return 0;
+  return;
+
 }

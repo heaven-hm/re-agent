@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLightReflector_Run
  * Module    : world
- * Signature : uint32_t AlarmLightReflector_Run(int32_t task)
+ * Signature : void AlarmLightReflector_Run(Reflector * t)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t AlarmLightReflector_Run(int32_t task)
+void AlarmLightReflector_Run(Reflector * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t * ptrVal1;
   float floatValue2;
   float floatValue3;
@@ -44,7 +45,7 @@ uint32_t AlarmLightReflector_Run(int32_t task)
   if ((*(char *)(intValue6 + 0x1a0) != '\0') && (*(char *)(intValue6 + 0x1a1) == '\0')) {
     floatValue2 = *(float *)(task + 0x138) + 0.10471976;
     *(float *)(task + 0x138) = floatValue2;
-    Matrix_SetRotX(afStack_50,floatValue2);
+    Matrix_SetRotX((Matrix *)(uintptr_t)(afStack_50), (float)(floatValue2));
     floatValue2 = afStack_50[0] * *(float *)(task + 0x108) +
             stackFloat_38 * *(float *)(task + 0x110) + afStack_50[3] * *(float *)(task + 0x10c);
     stackFloat_24 = afStack_50[1] * *(float *)(task + 0x108) +
@@ -115,5 +116,6 @@ uint32_t AlarmLightReflector_Run(int32_t task)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Explosion_RunHandler
  * Module    : fx
- * Signature : uint32_t Explosion_RunHandler(int32_t entry)
+ * Signature : void Explosion_RunHandler(Explosion * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Explosion_RunHandler(int32_t entry)
+void Explosion_RunHandler(Explosion * e)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
   int32_t intValue1;
   uint32_t random;
 
@@ -24,16 +25,17 @@ uint32_t Explosion_RunHandler(int32_t entry)
     *(int32_t *)(entry + 0x40) = *(int32_t *)(entry + 0x40) + -1;
   }
   if ((*(int32_t *)(entry + 0x40) == 0) && (*(int32_t *)(entry + 0x38) != 0)) {
-    Explosion_Burst(entry);
+    Explosion_Burst((Explosion *)(uintptr_t)(entry));
     intValue1 = *(int32_t *)(entry + 0x38) + -1;
     *(int32_t *)(entry + 0x38) = intValue1;
     if (intValue1 == 0) {
-      Task_Delete(entry);
-      return 0;
+      Task_Delete((Task *)(uintptr_t)(entry));
+      return;
     }
-    random = Game_GetRandom(*(uint32_t *)(entry + 0x3c));
+    random = Game_GetRandom();
     random = Random_Int(random);
     *(uint32_t *)(entry + 0x40) = random;
   }
-  return 0;
+  return;
+
 }

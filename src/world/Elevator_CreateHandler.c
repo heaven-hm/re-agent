@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_CreateHandler
  * Module    : world
- * Signature : uint32_t Elevator_CreateHandler(int32_t entry)
+ * Signature : void Elevator_CreateHandler(Elevator * e)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Elevator_CreateHandler(int32_t entry)
+void Elevator_CreateHandler(Elevator * e)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
   float floatValue1;
   uint8_t * uintPtr2;
   int32_t intValue3;
@@ -89,13 +90,13 @@ uint32_t Elevator_CreateHandler(int32_t entry)
   intValue5 = entry + 0x1c4;
   do {
     *(uint8_t *)(entry + 0x1b0 + intValue3) = 0;
-    VarString_Init(intValue5);
+    VarString_Init((VarString *)(uintptr_t)(intValue5));
     intValue3 = intValue3 + 1;
     intValue5 = intValue5 + 0x50;
   } while (intValue3 < 10);
-  VarString_Init(entry + 0x4e4);
-  VarString_Init(entry + 0x534);
-  VarString_Init(entry + 0x584);
+  VarString_Init((VarString *)(uintptr_t)(entry + 0x4e4));
+  VarString_Init((VarString *)(uintptr_t)(entry + 0x534));
+  VarString_Init((VarString *)(uintptr_t)(entry + 0x584));
   uintPtr4 = (uint32_t *)(entry + 0x20);
   uintPtr6 = (uint32_t *)(entry + 0x108);
   for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
@@ -128,5 +129,6 @@ uint32_t Elevator_CreateHandler(int32_t entry)
   *(uint32_t *)(entry + 0x644) = 0xffffffff;
   *(uint8_t *)(entry + 0x18c) = 0;
   *(uint8_t *)(entry + 0x18d) = 0;
-  return 0;
+  return;
+
 }

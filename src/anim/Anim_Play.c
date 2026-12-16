@@ -27,19 +27,19 @@ uint32_t Anim_Play(uint32_t * object, int32_t track, uint32_t itemId, uint32_t f
   floatValue3 = (blend * 4800.0) / globalData_00a54658;
   entryOffset = object[2] + track * 0x84;
   intValue2 = *(int32_t *)(entryOffset + 0x80);
-  uintValue4 = BoneObj_NewAnimSource(*object,track,itemId,flags);
+  uintValue4 = BoneObj_NewAnimSource((int)(*object), (int)(track), (int)(itemId), (unsigned int)(flags));
   if ((intValue2 != 0) || (*(int32_t *)(entryOffset + 0x74) != 0)) {
     if (1.0 <= floatValue3) {
-      BoneObj_FadeIn(entryOffset,uintValue4,floatValue3,0);
+      BoneObj_FadeIn((Bone *)(uintptr_t)(entryOffset), (BlendSource *)(uintptr_t)(uintValue4), (float)(floatValue3), (int)(0));
       *(uint32_t *)(entryOffset + 4) = *(uint32_t *)(entryOffset + 4) | 0x20000;
       return 0;
     }
     if (intValue2 != 0) {
-      BoneObj_DeleteBlendNode(intValue2);
+      BoneObj_DeleteBlendNode((BlendNode *)(uintptr_t)(intValue2));
     }
   }
   allocBlendNode = BoneObj_AllocBlendNode();
-  BoneObj_SetBlendNode(allocBlendNode,0,1,uintValue4,0xffffffff,0,0,0,0,0,0,0);
+  BoneObj_SetBlendNode((BlendNode *)(uintptr_t)(allocBlendNode), (BlendNode *)(uintptr_t)(0), (int)(1), (void *)(uintptr_t)(uintValue4), (int)(0xffffffff), (void *)(uintptr_t)(0), (int)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0));
   uintValue6 = *(uint32_t *)(entryOffset + 4) & 0xfffafeff;
   *(uint32_t *)(entryOffset + 0x80) = allocBlendNode;
   *(uint32_t *)(entryOffset + 4) = uintValue6;

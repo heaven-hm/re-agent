@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_SetPos
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_SetPos(int32_t object, uint32_t * position)
+ * Signature : void BinocularOverlay_SetPos(BinocularOverlay * o, const Vec3d * pos)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_SetPos(int32_t object, uint32_t * position)
+void BinocularOverlay_SetPos(BinocularOverlay * o, const Vec3d * pos)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -26,5 +28,6 @@ uint32_t BinocularOverlay_SetPos(int32_t object, uint32_t * position)
     position = position + 1;
     uintPtr2 = uintPtr2 + 1;
   }
-  return 0;
+  return;
+
 }

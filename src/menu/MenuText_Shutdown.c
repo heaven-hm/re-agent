@@ -3,7 +3,7 @@
  *
  * Name      : MenuText_Shutdown
  * Module    : menu
- * Signature : uint32_t MenuText_Shutdown(void)
+ * Signature : void MenuText_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "menu.h"
 
-uint32_t MenuText_Shutdown(void)
+void MenuText_Shutdown(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_0057bbf4);
-  Script_UnregisterSymbol(string_TEXT_BLACK_0053b7d8);
-  Script_UnregisterSymbol(string_TEXT_WHITE_0053b7cc);
-  Script_UnregisterSymbol(string_TEXT_GREEN_0053b7c0);
-  Script_UnregisterSymbol(string_BTEXT_ORANGE_0053b7b3 + 1);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b770) & 0xFFFFULL))));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057bbf4));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_TEXT_BLACK_0053b7d8));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_TEXT_WHITE_0053b7cc));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_TEXT_GREEN_0053b7c0));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_BTEXT_ORANGE_0053b7b3 + 1));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b770) & 0xFFFFULL)))));
   globalData_0053b770 = 0x181;
-  return 0;
+  return;
+
 }

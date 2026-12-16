@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Init
  * Module    : weapon
- * Signature : uint32_t GunHolder_Init(void)
+ * Signature : void GunHolder_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.947, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_Init(void)
+void GunHolder_Init(void)
 {
   Unresolved_004A54A0();
   RigidDynCubeObj_GetType();
@@ -35,7 +35,7 @@ uint32_t GunHolder_Init(void)
   TaskType_SetHandler();
   _globalData_005be320 = 0;
   _globalData_005be324 = 0x42c80000;
-  globalData_005be328 = ParamTable_New();
+  globalData_005be328 = ParamTable_New((int)((int)0));
   Param_ObjectPos();
   ParamTable_Add();
   Param_Real32x9();
@@ -52,6 +52,7 @@ uint32_t GunHolder_Init(void)
   ParamTable_Add();
   Param_VarString();
   ParamTable_Add();
-  globalData_005be330 = QTaskList_New();
-  return 0;
+  globalData_005be330 = QTaskList_New((int)((int)0));
+  return;
+
 }

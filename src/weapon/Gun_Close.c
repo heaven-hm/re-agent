@@ -3,7 +3,7 @@
  *
  * Name      : Gun_Close
  * Module    : weapon
- * Signature : uint32_t Gun_Close(void)
+ * Signature : void Gun_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,19 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_Close(void)
+void Gun_Close(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  QTaskList_Free(globalData_005be3c0);
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005be3c0));
   TaskEvent_Free(globalData_005407bc);
   TaskEvent_Free(globalData_005407bb);
   TaskEvent_Free(globalData_005407ba);
   TaskEvent_Free(globalData_005407b9);
   TaskEvent_Free(globalData_005407b8);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3c4) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))));
-  return 0;
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3c4) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL)))));
+  return;
+
 }

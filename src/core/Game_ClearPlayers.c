@@ -3,7 +3,7 @@
  *
  * Name      : Game_ClearPlayers
  * Module    : core
- * Signature : uint32_t Game_ClearPlayers(void)
+ * Signature : void Game_ClearPlayers(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Game_ClearPlayers(void)
+void Game_ClearPlayers(void)
 {
   int32_t get;
 
@@ -25,15 +25,16 @@ uint32_t Game_ClearPlayers(void)
     StatusMessageScreen_Clear(*(uint32_t *)(uintptr_t)(int64_t)((get + 0x4e4)));
   }
   if (**(int32_t **)(globalData_0057babc + 0x54) != 0) {
-    Task_DeleteChildren(**(int32_t **)(globalData_0057babc + 0x54));
+    Task_DeleteChildren((Task *)(uintptr_t)(**(int32_t **)(globalData_0057babc + 0x54)));
   }
   get = 0xc0;
   do {
     if (*(int32_t *)(get + globalData_0057babc) != 0) {
-      TaskRef_Remove(*(int32_t *)(get + globalData_0057babc));
+      TaskRef_Remove((Task **)(uintptr_t)(*(int32_t *)(get + globalData_0057babc)));
       *(uint32_t *)(get + globalData_0057babc) = 0;
     }
     get = get + 4;
   } while (get < 0xd0);
-  return 0;
+  return;
+
 }

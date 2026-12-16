@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateDoors
  * Module    : vehicle
- * Signature : uint32_t Car_UpdateDoors(int32_t object)
+ * Signature : void Car_UpdateDoors(Car * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,25 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_UpdateDoors(int32_t object)
+void Car_UpdateDoors(Car * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   char expr;
   uint32_t type;
   int32_t child;
   long double floatValue4;
   uint32_t localVar_8;
 
-  expr = VarString_HasExpr(object + 0x928);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(object + 0x928));
   if (expr != '\0') {
-    floatValue4 = (long double)VarString_EvalReal(object + 0x928,object);
+    floatValue4 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(object + 0x928), (Task *)(uintptr_t)(object));
     localVar_8 = (uint32_t)(int64_t)ROUND(floatValue4);
     type = CarDoor_GetType();
-    child = Task_FindChild(*(uint32_t *)(object + 0xe8),type);
+    child = Task_FindChild((Task *)(uintptr_t)(*(uint32_t *)(object + 0xe8)), (uint16_t)(type));
     if (child != 0) {
       CarDoor_SetOpen(child,localVar_8);
     }
   }
-  return 0;
+  return;
+
 }

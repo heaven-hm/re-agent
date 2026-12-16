@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_IsDebugged
  * Module    : core
- * Signature : uint32_t AppContext_IsDebugged(void)
+ * Signature : int AppContext_IsDebugged(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t AppContext_IsDebugged(void)
+int AppContext_IsDebugged(void)
 {
-  return _globalData_005c8bf8;
+  return (int)(_globalData_005c8bf8);
+
 }

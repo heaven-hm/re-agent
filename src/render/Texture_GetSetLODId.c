@@ -3,7 +3,7 @@
  *
  * Name      : Texture_GetSetLODId
  * Module    : render
- * Signature : uint32_t Texture_GetSetLODId(void)
+ * Signature : int Texture_GetSetLODId(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "render.h"
 
-uint32_t Texture_GetSetLODId(void)
+int Texture_GetSetLODId(void)
 {
-  return globalData_00546f90;
+  return (int)(globalData_00546f90);
+
 }

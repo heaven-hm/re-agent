@@ -3,7 +3,7 @@
  *
  * Name      : Level_Clear
  * Module    : core
- * Signature : uint32_t Level_Clear(void)
+ * Signature : void Level_Clear(void)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,21 @@
  */
 #include "core.h"
 
-uint32_t Level_Clear(void)
+void Level_Clear(void)
 {
   int32_t * ptrVal1;
 
   if (globalData_00a758a4 != 0) {
-    Task_DeleteChildren(globalData_00a758a4);
+    Task_DeleteChildren((Task *)(uintptr_t)(globalData_00a758a4));
   }
   ptrVal1 = &globalData_00a71890;
   do {
     if (*ptrVal1 != 0) {
-      TaskRef_Remove(*ptrVal1);
+      TaskRef_Remove((Task **)(uintptr_t)(*ptrVal1));
       *ptrVal1 = 0;
     }
     ptrVal1 = ptrVal1 + 1;
   } while ((int32_t)ptrVal1 < 0xa75890);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ParamGraphEnvelope_Size
  * Module    : script
- * Signature : uint32_t ParamGraphEnvelope_Size(uint32_t vector, uint32_t * size)
+ * Signature : void ParamGraphEnvelope_Size(void * v, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t ParamGraphEnvelope_Size(uint32_t vector, uint32_t * size)
+void ParamGraphEnvelope_Size(void * v, int * arg2)
 {
+  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *size = 0x2c;
-  return 0;
+  return;
+
 }

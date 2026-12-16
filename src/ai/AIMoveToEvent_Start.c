@@ -3,7 +3,7 @@
  *
  * Name      : AIMoveToEvent_Start
  * Module    : ai
- * Signature : uint32_t AIMoveToEvent_Start(int32_t aiState, uint32_t * valueA)
+ * Signature : void AIMoveToEvent_Start(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "ai.h"
 
-uint32_t AIMoveToEvent_Start(int32_t aiState, uint32_t * valueA)
+void AIMoveToEvent_Start(HumanAI * ai, AIAction * a)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   int32_t intValue1;
 
   intValue1 = valueA[10];
   valueA[6] = AIMoveToEvent_Update;
   AIGraph_FindNearest(&valueA,*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c)))),intValue1 + 8);
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = *valueA;
-  return 0;
+  return;
+
 }

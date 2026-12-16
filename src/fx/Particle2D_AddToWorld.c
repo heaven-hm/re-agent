@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_AddToWorld
  * Module    : fx
- * Signature : uint32_t Particle2D_AddToWorld(int32_t task, int32_t message)
+ * Signature : void Particle2D_AddToWorld(Particle2DTask * t, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_AddToWorld(int32_t task, int32_t message)
+void Particle2D_AddToWorld(Particle2DTask * t, void ** msg)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t * ptrVal1;
   uint32_t event0;
   uint32_t * uintPtr3;
   long double radius;
   uint8_t stackBytes_18 [24];
 
-  radius = (long double)Particle2D_GetRadius(task);
-  Particle2D_GetCenter(stackBytes_18,task);
+  radius = (long double)Particle2D_GetRadius((Particle2DTask *)(uintptr_t)(task));
+  Particle2D_GetCenter((Vec3d *)(uintptr_t)(stackBytes_18), (Particle2DTask *)(uintptr_t)(task));
   DynCube_Add(*(uint32_t *)(message + 4),task,stackBytes_18,(float)radius,2);
   uintPtr3 = *(uint32_t **)(task + 8);
   if ((*uintPtr3 != 0) && (uintPtr3 != (uint32_t *)0x0)) {
@@ -48,5 +50,6 @@ uint32_t Particle2D_AddToWorld(int32_t task, int32_t message)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

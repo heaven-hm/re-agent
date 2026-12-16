@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Close
  * Module    : menu
- * Signature : uint32_t ComputerStartup_Close(void)
+ * Signature : void ComputerStartup_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t ComputerStartup_Close(void)
+void ComputerStartup_Close(void)
 {
   uint16_t extraOutVar;
 
-  Primitive_Unregister(globalData_005bdc50);
-  RenderMode_DeleteMethod(globalData_005bdc54);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))));
-  return 0;
+  Primitive_Unregister((int)(globalData_005bdc50));
+  RenderMode_DeleteMethod((int)(globalData_005bdc54));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL)))));
+  return;
+
 }

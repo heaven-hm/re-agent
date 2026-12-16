@@ -21,11 +21,11 @@ uint32_t Combat_Reload(int32_t param1)
   uint32_t get;
   int32_t aiStack_8 [2];
 
-  get = WeaponSlots_Get(*(int32_t *)(param1 + 0x14) + 0x4c4,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(*(int32_t *)(param1 + 0x14) + 0x4c4), (int)(0));
   Debug_Log(param1,0xffffffff,string_Stand_Reload_00541a2c);
-  Weapon_GetAmmo(get,aiStack_8);
+  Weapon_GetAmmo((Task *)(uintptr_t)(get), (int *)(uintptr_t)(aiStack_8));
   if (aiStack_8[0] != 0) {
-    charValue1 = HumanAI_InPose(param1,0);
+    charValue1 = HumanAI_InPose((HumanAI *)(uintptr_t)(param1), (int)(0));
     if (charValue1 != '\0') {
       *(uint8_t *)(param1 + 0x3df1) = *(uint8_t *)(param1 + 0x3df1) ^ 1;
       return 1;

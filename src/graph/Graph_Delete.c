@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Delete
  * Module    : graph
- * Signature : uint32_t Graph_Delete(int32_t group)
+ * Signature : void Graph_Delete(Graph * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "graph.h"
 
-uint32_t Graph_Delete(int32_t group)
+void Graph_Delete(Graph * g)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) != 0) {
-    Mem_Free(*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))));
+    Mem_Free((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c))))));
     *((uint32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) = 0;
   }
-  return 0;
+  return;
+
 }

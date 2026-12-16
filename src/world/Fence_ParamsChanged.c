@@ -3,7 +3,7 @@
  *
  * Name      : Fence_ParamsChanged
  * Module    : world
- * Signature : uint32_t Fence_ParamsChanged(int32_t filePtr)
+ * Signature : void Fence_ParamsChanged(Fence * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "world.h"
 
-uint32_t Fence_ParamsChanged(int32_t filePtr)
+void Fence_ParamsChanged(Fence * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   float floatValue1;
   int32_t find;
   uint32_t world;
   long double radius;
 
-  find = VirModel_Find(filePtr + 0x10c);
+  find = VirModel_Find((const char *)(uintptr_t)(filePtr + 0x10c));
   if (find != 0) {
-    RigidDynCubeObj_SetModel(filePtr,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(filePtr), (void **)(uintptr_t)(find));
   }
   if (*(float *)(filePtr + 0x9c) <= *(float *)(filePtr + 0xa0)) {
     floatValue1 = *(float *)(filePtr + 0xa0);
@@ -46,7 +47,8 @@ uint32_t Fence_ParamsChanged(int32_t filePtr)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(filePtr + 0x6c));
   world = Game_GetWorld(filePtr,filePtr + 0xf0,(float)(radius * (long double)floatValue1));
   DynCube_Move(world);
-  Matrix_SetRotZ(filePtr + 0x70,*(uint32_t *)(filePtr + 0x108));
-  VarString_Bind(filePtr + 0x120,filePtr);
-  return 0;
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(filePtr + 0x70), (float)(*(uint32_t *)(filePtr + 0x108)));
+  VarString_Bind((VarString *)(uintptr_t)(filePtr + 0x120), (Task *)(uintptr_t)(filePtr));
+  return;
+
 }

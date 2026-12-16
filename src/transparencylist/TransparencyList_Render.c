@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Render
  * Module    : transparencylist
- * Signature : uint32_t TransparencyList_Render(int32_t length)
+ * Signature : void TransparencyList_Render(TransparencyList * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,27 @@
  */
 #include "transparencylist.h"
 
-uint32_t TransparencyList_Render(int32_t length)
+void TransparencyList_Render(TransparencyList * l)
 {
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   uint32_t uintValue1;
   int32_t alloc;
 
-  alloc = Frame_Alloc(0x10);
+  alloc = Frame_Alloc((int)(0x10));
   *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = globalData_00c28f90;
   *((int32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = length;
-  RenderQueue_Add(0,alloc);
-  alloc = Frame_Alloc(0x10);
+  RenderQueue_Add((int)(0), (void *)(uintptr_t)(alloc));
+  alloc = Frame_Alloc((int)(0x10));
   uintValue1 = globalData_00c28f94;
   *((int32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = length;
   *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = uintValue1;
-  RenderQueue_Add(globalData_00bcabe0 + -1,alloc);
+  RenderQueue_Add((int)(globalData_00bcabe0 + -1), (void *)(uintptr_t)(alloc));
   _globalData_00a84620 = *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))));
   _globalData_00a8462c = ((uint32_t *)igi_ptr((uintptr_t)((length + 0x70))));
   _globalData_00a84624 = *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78))));
   globalData_00a84630 = ((uint32_t *)igi_ptr((uintptr_t)((length + 0x6c))));
   (*(uint32_t *)igi_ptr((uintptr_t)_globalData_00a8462c)) = 0;
   (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a84630)) = 0;
-  return 0;
+  return;
+
 }

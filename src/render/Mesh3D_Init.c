@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_Init
  * Module    : render
- * Signature : uint32_t Mesh3D_Init(void)
+ * Signature : void Mesh3D_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_Init(void)
+void Mesh3D_Init(void)
 {
   float floatValue1;
   float * floatPtr2;
@@ -39,17 +39,18 @@ uint32_t Mesh3D_Init(void)
   globalData_00548366 = TaskEvent_Alloc(0);
   globalData_00548365 = TaskEvent_Alloc(0);
   globalData_00548368 = TaskEvent_Alloc(0);
-  globalData_0054836c = TaskEvent_Alloc2(0);
-  globalData_00b817a0 = RenderMode_CreateMethod(string_GenericUVFromRenderModeUV_00548420);
-  globalData_00b8170c = RenderMode_CreateMethod(string_RenderModeUVFromGenericUV_00548404);
-  globalData_00b46d14 = RenderMode_CreateMethod(string_DrawRigidMesh_005483f4);
-  globalData_00b81880 = RenderMode_CreateMethod(string_DrawBoneMesh_005483e4);
-  globalData_00b46ce0 = RenderMode_CreateMethod(string_DrawSplineMesh_005483d4);
-  globalData_00b818dc = RenderMode_CreateMethod(string_DrawLightmapMesh_005483c0);
-  globalData_00a4ee78 = RenderMode_CreateMethod(string_ExcludeObject_005483b0);
+  globalData_0054836c = TaskEvent_Alloc2((uint16_t)(0));
+  globalData_00b817a0 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_GenericUVFromRenderModeUV_00548420));
+  globalData_00b8170c = RenderMode_CreateMethod((const char *)(uintptr_t)(string_RenderModeUVFromGenericUV_00548404));
+  globalData_00b46d14 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DrawRigidMesh_005483f4));
+  globalData_00b81880 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DrawBoneMesh_005483e4));
+  globalData_00b46ce0 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DrawSplineMesh_005483d4));
+  globalData_00b818dc = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DrawLightmapMesh_005483c0));
+  globalData_00a4ee78 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_ExcludeObject_005483b0));
   SplineCache_Reset();
   globalData_00b81700 = 0x3f800000;
   _globalData_00b81704 = 0x3f800000;
   _globalData_00b81708 = 0x3f800000;
-  return 0;
+  return;
+
 }

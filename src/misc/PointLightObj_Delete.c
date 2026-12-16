@@ -3,7 +3,7 @@
  *
  * Name      : PointLightObj_Delete
  * Module    : misc
- * Signature : uint32_t PointLightObj_Delete(uint32_t world, int32_t length)
+ * Signature : void PointLightObj_Delete(void * arg1, PointLightObj * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t PointLightObj_Delete(uint32_t world, int32_t length)
+void PointLightObj_Delete(void * arg1, PointLightObj * l)
 {
+  uint32_t world = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -33,6 +35,7 @@ uint32_t PointLightObj_Delete(uint32_t world, int32_t length)
     *((uint32_t *)igi_ptr((uintptr_t)((globalData_00afa804 + intValue3 * 4)))) = uintValue2;
     *((int32_t *)igi_ptr((uintptr_t)((globalData_00afa814 + intValue4)))) = intValue1;
   }
-  Task_Delete(length);
-  return 0;
+  Task_Delete((Task *)(uintptr_t)(length));
+  return;
+
 }

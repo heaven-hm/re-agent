@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_UpdateLighting
  * Module    : world
- * Signature : uint32_t Terrain_UpdateLighting(int32_t task)
+ * Signature : void Terrain_UpdateLighting(Terrain * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "world.h"
 
-uint32_t Terrain_UpdateLighting(int32_t task)
+void Terrain_UpdateLighting(Terrain * t)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0xdc8)))) == 0) {
     TerrainMesh_SetupLighting(task,0);
     *((uint32_t *)igi_ptr((uintptr_t)((task + 0xdc8)))) = 1;
   }
-  return 0;
+  return;
+
 }

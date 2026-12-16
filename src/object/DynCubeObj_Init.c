@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeObj_Init
  * Module    : object
- * Signature : uint32_t DynCubeObj_Init(void)
+ * Signature : void DynCubeObj_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCubeObj_Init(void)
+void DynCubeObj_Init(void)
 {
   globalData_0054875c = TaskType_New(string_DynCubeObj_00548760,0x68,globalData_00548638,0,0);
   globalData_0054875e = TaskEvent_Alloc(0x181);
-  return 0;
+  return;
+
 }

@@ -29,7 +29,7 @@ uint32_t Texture_LoadFile(uint32_t tex, uint32_t argValue2, uint32_t name)
   charPtr4 = (char *)Resource_Load(name,0);
   if (*charPtr4 != 'L') {
 label_004b259f:
-    Error_Show(string_s_is_not_a_valid_Texture_file_00547074,name);
+    Error_Show((const char *)(uintptr_t)(string_s_is_not_a_valid_Texture_file_00547074), name);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -58,7 +58,7 @@ label_004b259f:
     uintValue3 = *(uint16_t *)(charPtr4 + 0x16);
   }
   Texture_Create(tex,argValue2,uintValue6,uintValue3,uintValue2,uintValue5,uintValue1,uintValue7,charPtr8);
-  Resource_Unload(name);
+  Resource_Unload((const char *)(uintptr_t)(name));
   Texture_EndFileLoad();
   return 0;
 }

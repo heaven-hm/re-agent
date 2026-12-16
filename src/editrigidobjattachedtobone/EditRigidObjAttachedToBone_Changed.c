@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObjAttachedToBone_Changed
  * Module    : editrigidobjattachedtobone
- * Signature : uint32_t EditRigidObjAttachedToBone_Changed(int32_t object)
+ * Signature : void EditRigidObjAttachedToBone_Changed(EditRigidObjAttachedToBone * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "editrigidobjattachedtobone.h"
 
-uint32_t EditRigidObjAttachedToBone_Changed(int32_t object)
+void EditRigidObjAttachedToBone_Changed(EditRigidObjAttachedToBone * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   char * charPtr1;
   char charValue2;
   int32_t find;
@@ -28,11 +29,11 @@ uint32_t EditRigidObjAttachedToBone_Changed(int32_t object)
 
   charPtr1 = (char *)(object + 0x128);
   if ((*(char *)(object + 0x128) != '*') && (*(char *)(object + 0x128) != '\0')) {
-    find = VirModel_Find(charPtr1);
+    find = VirModel_Find((const char *)(uintptr_t)(charPtr1));
     if (find != 0) {
       *(int32_t *)(object + 0x6c) = find;
       Debug_Log(object);
-      return 0;
+      return;
     }
     uintValue4 = 0xffffffff;
     charPtr6 = charPtr1;
@@ -60,5 +61,6 @@ uint32_t EditRigidObjAttachedToBone_Changed(int32_t object)
     Game_DataSymbolLoad(charPtr1,&globalPointer_globalData_0054e5d8,acStack_10);
   }
   Debug_Log(object);
-  return 0;
+  return;
+
 }

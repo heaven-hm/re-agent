@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysDef_Delete
  * Module    : sound
- * Signature : uint32_t SoundSysDef_Delete(uint32_t data)
+ * Signature : void SoundSysDef_Delete(SoundSysDef * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundSysDef_Delete(uint32_t data)
+void SoundSysDef_Delete(SoundSysDef * d)
 {
-  QTaskList_Remove(globalData_00a5e610,data);
-  return 0;
+  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((d)))));
+  QTaskList_Remove((QTaskList *)(uintptr_t)(globalData_00a5e610), (void *)(uintptr_t)(data));
+  return;
+
 }

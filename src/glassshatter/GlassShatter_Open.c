@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_Open
  * Module    : glassshatter
- * Signature : uint32_t GlassShatter_Open(void)
+ * Signature : void GlassShatter_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "glassshatter.h"
 
-uint32_t GlassShatter_Open(void)
+void GlassShatter_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -25,19 +25,17 @@ uint32_t GlassShatter_Open(void)
   long double floatValue5;
   int32_t localVar_10;
 
-  Random_Init(&globalData_0057c230);
+  Random_Init((Random *)(uintptr_t)(&globalData_0057c230));
   localVar_10 = 0;
   uintPtr2 = &globalData_0057c280;
   do {
-    floatValue3 = (long double)Random_Float(&globalData_0057c230);
-    floatValue4 = (long double)Random_Float(&globalData_0057c230);
-    floatValue5 = (long double)Random_Float(&globalData_0057c230);
+    floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
+    floatValue4 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
+    floatValue5 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     Matrix_SetEuler
-              (uintPtr2,(float)localVar_10 * (float)(floatValue3 * (long double)40.0 - (long double)20.0) *
-                      0.0011111111,
-               (float)localVar_10 * (float)(floatValue4 * (long double)40.0 - (long double)20.0) * 0.0011111111,
-               (float)((floatValue5 * (long double)40.0 - (long double)20.0) * (long double)localVar_10 *
-                      (long double)0.0011111111));
+              ((Matrix *)(uintptr_t)(uintPtr2), (float)((float)localVar_10 * (float)(floatValue3 * (long double)40.0 - (long double)20.0) *
+                      0.0011111111), (float)((float)localVar_10 * (float)(floatValue4 * (long double)40.0 - (long double)20.0) * 0.0011111111), (float)((float)((floatValue5 * (long double)40.0 - (long double)20.0) * (long double)localVar_10 *
+                      (long double)0.0011111111)));
     uintPtr2 = uintPtr2 + 0x28;
     localVar_10 = localVar_10 + 1;
   } while ((int32_t)uintPtr2 < 0x57c730);
@@ -46,5 +44,6 @@ uint32_t GlassShatter_Open(void)
   globalData_0057c240 = (uint16_t)rootType;
   TaskType_SetHandler2(rootType,1,GlassShatter_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c240) & 0xFFFFULL))),2,GlassShatter_Delete);
-  return 0;
+  return;
+
 }

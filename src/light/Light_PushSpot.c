@@ -3,7 +3,7 @@
  *
  * Name      : Light_PushSpot
  * Module    : light
- * Signature : uint32_t Light_PushSpot(uint32_t * position, uint32_t * color, uint32_t range, uint32_t * direction, double angle)
+ * Signature : void Light_PushSpot(const Vec3d * pos, const Vec3f * arg2, float arg3, const Vec3f * dir, float arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "light.h"
 
-uint32_t Light_PushSpot(uint32_t * position, uint32_t * color, uint32_t range, uint32_t * direction, double angle)
+void Light_PushSpot(const Vec3d * pos, const Vec3f * arg2, float arg3, const Vec3f * dir, float arg5)
 {
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * color = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t range = (uint32_t)(arg3);
+  uint32_t * direction = (uint32_t *)igi_ptr((uintptr_t)(dir));
+  double angle = (double)(arg5);
   int32_t entryOffset;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -44,5 +49,6 @@ uint32_t Light_PushSpot(uint32_t * position, uint32_t * color, uint32_t range, u
     *(uint32_t *)(&globalData_00b03fd0 + entryOffset) = direction[2];
     *(float *)(&globalData_00b03fd4 + entryOffset) = (float)floatValue4;
   }
-  return 0;
+  return;
+
 }

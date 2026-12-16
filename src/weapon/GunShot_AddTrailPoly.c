@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_AddTrailPoly
  * Module    : weapon
- * Signature : uint32_t GunShot_AddTrailPoly(int32_t text, int32_t index, uint32_t argValue0, uint32_t argValue1, uint32_t row0, uint32_t group0, uint32_t vecB0, uint32_t row1, uint32_t group1, uint32_t vecB1, double * front)
+ * Signature : void GunShot_AddTrailPoly(GunShot * s, int i, float a0, float a1, float r0, float g0, float b0, float r1, float g1, float b1, int arg11)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,19 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_AddTrailPoly(int32_t text, int32_t index, uint32_t argValue0, uint32_t argValue1, uint32_t row0, uint32_t group0, uint32_t vecB0, uint32_t row1, uint32_t group1, uint32_t vecB1, double * front)
+void GunShot_AddTrailPoly(GunShot * s, int i, float a0, float a1, float r0, float g0, float b0, float r1, float g1, float b1, int arg11)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t index = (int32_t)(i);
+  uint32_t argValue0 = (uint32_t)(a0);
+  uint32_t argValue1 = (uint32_t)(a1);
+  uint32_t row0 = (uint32_t)(r0);
+  uint32_t group0 = (uint32_t)(g0);
+  uint32_t vecB0 = (uint32_t)(b0);
+  uint32_t row1 = (uint32_t)(r1);
+  uint32_t group1 = (uint32_t)(g1);
+  uint32_t vecB1 = (uint32_t)(b1);
+  double * front = (double *)igi_ptr((uintptr_t)(arg11));
   float floatValue1;
   double * doublePtr2;
   int32_t intValue3;
@@ -32,7 +43,7 @@ uint32_t GunShot_AddTrailPoly(int32_t text, int32_t index, uint32_t argValue0, u
   doublePtr2 = *(double **)(text + 0x900 + index * 4);
   intValue3 = *(int32_t *)(text + 0x914);
   if (*(int32_t *)(intValue3 + 0x9c) == 10) {
-    return 0;
+    return;
   }
   *(float *)(uintptr_t)(int64_t)(((int32_t)doublePtr2 + 0x44)) = (float)((long double)*doublePtr2 - (long double)*(double *)(text + 0x518))
   ;
@@ -49,7 +60,7 @@ uint32_t GunShot_AddTrailPoly(int32_t text, int32_t index, uint32_t argValue0, u
   localVar_10 = 0.0;
   if (localVar_18 == 0.0) {
     if (localVar_14 == 0.0) {
-      return 0;
+      return;
     }
     if (localVar_14 == 0.0) goto label_0047c77c;
   }
@@ -122,5 +133,6 @@ label_0047c77c:
   uintPtr6[1] = *(uint32_t *)(doublePtr2 + 0x12);
   uintPtr6[2] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr2 + 0x94));
   *(int32_t *)(intValue3 + 0x9c) = *(int32_t *)(intValue3 + 0x9c) + 1;
-  return 0;
+  return;
+
 }

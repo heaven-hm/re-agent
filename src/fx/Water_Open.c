@@ -3,7 +3,7 @@
  *
  * Name      : Water_Open
  * Module    : fx
- * Signature : uint32_t Water_Open(void)
+ * Signature : void Water_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.941, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t Water_Open(void)
+void Water_Open(void)
 {
   uint32_t * uintPtr1;
 
@@ -55,9 +55,9 @@ uint32_t Water_Open(void)
   TaskType_SetHandler();
   CellMask_GetDrawEvent();
   TaskType_SetHandler();
-  Task_SetGlobalFlags();
-  TaskType_SetFlags();
-  globalData_00a80304 = ParamTable_New();
+  Task_SetGlobalFlags((uint32_t)((uint32_t)0));
+  TaskType_SetFlags((uint16_t)((uint16_t)0), (uint32_t)((uint32_t)0));
+  globalData_00a80304 = ParamTable_New((int)((int)0));
   Param_Real32();
   globalData_00a80300 = ParamType_New();
   Param_ObjectPos();
@@ -73,5 +73,6 @@ uint32_t Water_Open(void)
   ParamTable_Add();
   Param_Int32();
   ParamTable_Add();
-  return 0;
+  return;
+
 }

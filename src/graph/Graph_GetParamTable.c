@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetParamTable
  * Module    : graph
- * Signature : uint32_t Graph_GetParamTable(void)
+ * Signature : void * Graph_GetParamTable(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "graph.h"
 
-uint32_t Graph_GetParamTable(void)
+void * Graph_GetParamTable(void)
 {
-  return globalData_00a76d10;
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a76d10)))));
+
 }

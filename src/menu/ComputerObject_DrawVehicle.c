@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawVehicle
  * Module    : menu
- * Signature : uint32_t ComputerObject_DrawVehicle(int32_t vector, int32_t quat)
+ * Signature : void ComputerObject_DrawVehicle(RigidDynCubeObj * v, MapQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_DrawVehicle(int32_t vector, int32_t quat)
+void ComputerObject_DrawVehicle(RigidDynCubeObj * v, MapQuery * q)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
   float floatValue1;
   int16_t zoom;
   long double radius;
@@ -48,8 +50,9 @@ uint32_t ComputerObject_DrawVehicle(int32_t vector, int32_t quat)
       *(uint32_t *)(quat + 0x1c) = 0;
       *(uint32_t *)(quat + 0x20) = 1;
       *(float *)(quat + 0x14) = (float)(radius * (long double)floatValue1);
-      ComputerObject_DrawMarker(quat);
+      ComputerObject_DrawMarker((MapQuery *)(uintptr_t)(quat));
     }
   }
-  return 0;
+  return;
+
 }

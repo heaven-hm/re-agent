@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_RayPlane
  * Module    : core
- * Signature : uint32_t Vec3_RayPlane(float * out, float * param, float * direction, float * normal)
+ * Signature : int Vec3_RayPlane(float * arg1, const float * p, const float * dir, const float * arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "core.h"
 
-uint32_t Vec3_RayPlane(float * out, float * param, float * direction, float * normal)
+int Vec3_RayPlane(float * arg1, const float * p, const float * dir, const float * arg4)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  float * param = (float *)igi_ptr((uintptr_t)(p));
+  float * direction = (float *)igi_ptr((uintptr_t)(dir));
+  float * normal = (float *)igi_ptr((uintptr_t)(arg4));
   float floatValue1;
 
   floatValue1 = normal[2] * direction[2] + *direction * *normal + direction[1] * normal[1];
@@ -24,11 +28,12 @@ uint32_t Vec3_RayPlane(float * out, float * param, float * direction, float * no
     *out = 0.0;
     out[1] = 0.0;
     out[2] = 0.0;
-    return 0;
+    return (int)(0);
   }
   floatValue1 = (param[1] * normal[1] + *param * *normal + param[2] * normal[2]) / floatValue1;
   *out = *param - floatValue1 * *direction;
   out[1] = param[1] - floatValue1 * direction[1];
   out[2] = param[2] - floatValue1 * direction[2];
-  return 1;
+  return (int)(1);
+
 }

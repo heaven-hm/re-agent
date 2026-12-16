@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Scroll
  * Module    : menu
- * Signature : uint32_t TextWin_Scroll(uint32_t * weight)
+ * Signature : void TextWin_Scroll(TextWin * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t TextWin_Scroll(uint32_t * weight)
+void TextWin_Scroll(TextWin * w)
 {
-  Grid_Scroll(*weight,1);
-  return 0;
+  uint32_t * weight = (uint32_t *)igi_ptr((uintptr_t)(w));
+  Grid_Scroll((Grid *)(uintptr_t)(*weight), (int)(1));
+  return;
+
 }

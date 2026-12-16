@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Delete
  * Module    : render
- * Signature : uint32_t Wire_Delete(int32_t weight)
+ * Signature : void Wire_Delete(Wire * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "render.h"
 
-uint32_t Wire_Delete(int32_t weight)
+void Wire_Delete(Wire * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   uint32_t taskList0;
   int32_t deactivateEvent;
 
-  taskList0 = Game_GetTaskList0(weight);
-  QTaskList_Remove(taskList0);
-  deactivateEvent = Task_GetId(weight);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(weight));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(weight + 0x1c)] != (CodePointer *)0x0) {
@@ -30,5 +31,6 @@ uint32_t Wire_Delete(int32_t weight)
     }
   }
   DynCube_Remove(*(uint32_t *)(weight + 0x68),weight);
-  return 0;
+  return;
+
 }

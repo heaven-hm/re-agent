@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Collide
  * Module    : genericphysicsobj
- * Signature : uint32_t GenericPhysicsObj_Collide(uint32_t object)
+ * Signature : void GenericPhysicsObj_Collide(PhysObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "genericphysicsobj.h"
 
-uint32_t GenericPhysicsObj_Collide(uint32_t object)
+void GenericPhysicsObj_Collide(PhysObj * o)
 {
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
   int32_t resting;
   uint32_t world;
   uint8_t localVar_8 [4];
   uint32_t localVar_4;
 
-  resting = PhysicsObj_IsResting(object);
+  resting = PhysicsObj_IsResting((PhysObj *)(uintptr_t)(object));
   if (resting == 0) {
     localVar_4 = object;
     world = Game_GetWorld(0xc,localVar_8);
-    PhysicsObj_Collide(object,0x4232674f,0x3f733333,0x3f733333,world);
+    PhysicsObj_Collide((PhysObj *)(uintptr_t)((PhysObj *)(object)), (float)((float)(0x4232674f)), (float)((float)(0x3f733333)), (float)((float)(0x3f733333)), (void *)(uintptr_t)((void *)(world)), (int)((int)0), (void *)(uintptr_t)((void *)0));
   }
-  return 0;
+  return;
+
 }

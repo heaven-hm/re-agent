@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetOrientationCB
  * Module    : anim
- * Signature : uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
+ * Signature : int BoneObj_GetOrientationCB(Quat * arg1, Bone * arg2, OrientData * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
+int BoneObj_GetOrientationCB(Quat * arg1, Bone * arg2, OrientData * d)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  float * bone = (float *)igi_ptr((uintptr_t)(arg2));
+  float * data = (float *)igi_ptr((uintptr_t)(d));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -44,12 +47,12 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
 
   floatPtr17 = data;
   if (*bone != *data) {
-    return 0xffffffff;
+    return (int)(0xffffffff);
   }
   floatValue19 = bone[0x1d];
   bone[1] = (float)((uint32_t)bone[1] | 0x40000);
   floatPtr20 = data + 2;
-  BoneObj_GetRoot(0,&data);
+  BoneObj_GetRoot((Matrix **)(uintptr_t)(0), (Quat **)(uintptr_t)(&data));
   switch(igi_float_bits(floatPtr17[1])) {
   case 0u:
     if (floatValue19 == 0.0) {
@@ -97,7 +100,7 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
       out[1] = floatValue12 * floatValue19;
       out[2] = floatValue13 * floatValue19;
       out[3] = floatValue11 * floatValue19;
-      return 0;
+      return (int)(0);
     }
     break;
   case 1u:
@@ -106,7 +109,7 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
       floatPtr20 = floatPtr20 + 1;
       out = out + 1;
     }
-    return 0;
+    return (int)(0);
   case 2u:
     if (floatValue19 == 0.0) {
       for (intValue18 = 5; intValue18 != 0; intValue18 = intValue18 + -1) {
@@ -114,7 +117,7 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
         floatPtr20 = floatPtr20 + 1;
         out = out + 1;
       }
-      return 0;
+      return (int)(0);
     }
     floatValue7 = -*(float *)(uintptr_t)(int64_t)(((int32_t)floatValue19 + 0x4c));
     floatValue11 = -*(float *)(uintptr_t)(int64_t)(((int32_t)floatValue19 + 0x50));
@@ -149,7 +152,7 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
       out[1] = floatValue12 * floatValue19;
       out[2] = floatValue13 * floatValue19;
       out[3] = floatValue10 * floatValue19;
-      return 0;
+      return (int)(0);
     }
     break;
   case 3u:
@@ -158,7 +161,7 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
       floatPtr20 = floatPtr20 + 1;
       out = out + 1;
     }
-    return 1;
+    return (int)(1);
   case 4u:
     if (floatValue19 == 0.0) {
       afStack_14[0] = -*data;
@@ -197,7 +200,7 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
     stackFloat_4 = (float)((int32_t)floatPtr17[6] + 1 + (int32_t)stackFloat_4);
     out[4] = stackFloat_4;
     if ((int32_t)stackFloat_4 < 0x3e9) {
-      return 1;
+      return (int)(1);
     }
     out[4] = 0.0;
     floatValue19 = 1.0 / SQRT(*out * *out + floatValue7 * floatValue7 + floatValue10 * floatValue10 + floatValue6 * floatValue6);
@@ -205,7 +208,7 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
     out[1] = floatValue7 * floatValue19;
     out[2] = floatValue10 * floatValue19;
     out[3] = floatValue6 * floatValue19;
-    return 1;
+    return (int)(1);
   case 5u:
     floatValue19 = data[2];
     floatValue1 = data[1];
@@ -234,7 +237,7 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
     floatValue19 = (float)((int32_t)data[4] + 1 + (int32_t)floatPtr17[6]);
     out[4] = floatValue19;
     if ((int32_t)floatValue19 < 0x3e9) {
-      return 1;
+      return (int)(1);
     }
     out[4] = 0.0;
     floatValue19 = 1.0 / SQRT(*out * *out + floatValue13 * floatValue13 + floatValue16 * floatValue16 + floatValue12 * floatValue12);
@@ -242,12 +245,13 @@ uint32_t BoneObj_GetOrientationCB(float * out, float * bone, float * data)
     out[1] = floatValue13 * floatValue19;
     out[2] = floatValue16 * floatValue19;
     out[3] = floatValue12 * floatValue19;
-    return 1;
+    return (int)(1);
   default:
-    Error_Show(string_BoneObj_GetOrientationCB_Illega_005485a4);
+    Error_Show((const char *)(uintptr_t)(string_BoneObj_GetOrientationCB_Illega_005485a4));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  return 0;
+  return (int)(0);
+
 }

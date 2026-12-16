@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Update
  * Module    : object
- * Signature : uint32_t SectorObject_Update(int32_t * sectorObj)
+ * Signature : void SectorObject_Update(SectorObject * so)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_Update(int32_t * sectorObj)
+void SectorObject_Update(SectorObject * so)
 {
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -48,17 +49,17 @@ uint32_t SectorObject_Update(int32_t * sectorObj)
   if (sectorObj[0x1b] != 0) {
     if (sectorObj[99] == 0) {
       if (sectorObj[0x3a] != 0) {
-        Task_Delete(sectorObj[0x3a]);
+        Task_Delete((Task *)(uintptr_t)(sectorObj[0x3a]));
       }
       if (sectorObj[0x52] != 0) {
-        Task_Delete(sectorObj[0x52]);
+        Task_Delete((Task *)(uintptr_t)(sectorObj[0x52]));
       }
-      intValue6 = MagicObjContainer_New(0,sectorObj);
+      intValue6 = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(sectorObj));
       sectorObj[0x3a] = intValue6;
-      intValue6 = MagicObjContainer_New(0,sectorObj);
+      intValue6 = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(sectorObj));
       sectorObj[0x52] = intValue6;
-      Sector_CreateMagicObjs(sectorObj,sectorObj);
-      SectorObject_CalcBounds(sectorObj,sectorObj + 100,sectorObj + 0x67);
+      Sector_CreateMagicObjs((Sector *)(uintptr_t)(sectorObj), (void *)(uintptr_t)(sectorObj));
+      SectorObject_CalcBounds((SectorObject *)(uintptr_t)(sectorObj), (float *)(uintptr_t)(sectorObj + 100), (float *)(uintptr_t)(sectorObj + 0x67));
       sectorObj[99] = 1;
     }
     else {
@@ -187,7 +188,7 @@ uint32_t SectorObject_Update(int32_t * sectorObj)
           }
           if (ptrVal9 == sectorObj) {
             if (ptrVal9[0x52] == 0) {
-              return 0;
+              return;
             }
             ptrVal9 = *(int32_t **)(ptrVal9[0x52] + 8);
             intValue3 = *ptrVal9;
@@ -195,18 +196,19 @@ uint32_t SectorObject_Update(int32_t * sectorObj)
           else {
             ptrVal9 = (int32_t *)*ptrVal9;
             if (ptrVal9 == (int32_t *)0x0) {
-              return 0;
+              return;
             }
             intValue3 = *ptrVal9;
           }
           if (intValue3 == 0) break;
           if (ptrVal9 == (int32_t *)0x0) {
-            return 0;
+            return;
           }
         }
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_GetEventSlot
  * Module    : human
- * Signature : uint32_t HumanAI_GetEventSlot(void)
+ * Signature : uint8_t HumanAI_GetEventSlot(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_GetEventSlot(void)
+uint8_t HumanAI_GetEventSlot(void)
 {
   if (globalData_0053c922 == -1) {
     globalData_0053c922 = TaskEvent_Alloc(0);
   }
-  return 0;
+  return (uint8_t)(0);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RainEffect_Init
  * Module    : fx
- * Signature : uint32_t RainEffect_Init(void)
+ * Signature : void RainEffect_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t RainEffect_Init(void)
+void RainEffect_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -49,7 +49,7 @@ uint32_t RainEffect_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bd84) & 0xFFFFULL))),rootType);
   rootType = Level_GetDeactivateEvent(Task_Nothing);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0057bd84) & 0xFFFFULL))),rootType);
-  globalData_0057bd88 = ParamTable_New(5);
+  globalData_0057bd88 = ParamTable_New((int)(5));
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057bd88,localVar_88,localVar_64,rootType);
   rootType = Param_Real32(7,&globalData_0057bd98);
@@ -60,6 +60,7 @@ uint32_t RainEffect_Init(void)
   ParamTable_Add(globalData_0057bd88,localVar_88,localVar_50,rootType);
   rootType = Param_Real32(7,&globalData_0057bd90);
   ParamTable_Add(globalData_0057bd88,localVar_88,localVar_58,rootType);
-  globalData_0057bd80 = Game_AddTexture(string_snow_tex_0053c08c);
-  return 0;
+  globalData_0057bd80 = Game_AddTexture((const char *)(uintptr_t)(string_snow_tex_0053c08c));
+  return;
+
 }

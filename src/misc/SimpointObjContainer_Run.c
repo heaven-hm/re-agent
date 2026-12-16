@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjContainer_Run
  * Module    : misc
- * Signature : uint32_t SimpointObjContainer_Run(int32_t count)
+ * Signature : void SimpointObjContainer_Run(SimpointObjContainer * c)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t SimpointObjContainer_Run(int32_t count)
+void SimpointObjContainer_Run(SimpointObjContainer * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -61,8 +62,8 @@ uint32_t SimpointObjContainer_Run(int32_t count)
   ptrVal8 = *(int32_t **)(count + 8);
   if ((*ptrVal8 == 0) || (ptrVal8 == (int32_t *)0x0)) {
     if (*(char *)(count + 0x60) != '\0') {
-      Task_Delete(count);
-      return 0;
+      Task_Delete((Task *)(uintptr_t)(count));
+      return;
     }
   }
   else {
@@ -74,7 +75,7 @@ uint32_t SimpointObjContainer_Run(int32_t count)
     *(float *)(count + 0x58) = floatValue2;
     localVar_24 = *(float *)(count + 0x5c) * 0.99;
     *(float *)(count + 0x5c) = localVar_24;
-    Matrix_SetEuler(&localVar_50,floatValue1,floatValue2,localVar_24);
+    Matrix_SetEuler((Matrix *)(uintptr_t)(&localVar_50), (float)(floatValue1), (float)(floatValue2), (float)(localVar_24));
     do {
       floatValue1 = (float)ptrVal8[0x3c];
       ptrVal8[0x3c] = (int32_t)(floatValue3 * floatValue1);
@@ -178,5 +179,6 @@ uint32_t SimpointObjContainer_Run(int32_t count)
       } while (uintPtr7 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

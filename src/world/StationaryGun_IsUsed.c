@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_IsUsed
  * Module    : world
- * Signature : uint8_t StationaryGun_IsUsed(int32_t object)
+ * Signature : char StationaryGun_IsUsed(StatGun * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "world.h"
 
-uint8_t StationaryGun_IsUsed(int32_t object)
+char StationaryGun_IsUsed(StatGun * o)
 {
-  return *((uint8_t *)igi_ptr((uintptr_t)((object + 0x21c))));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  return (char)(*((uint8_t *)igi_ptr((uintptr_t)((object + 0x21c)))));
+
 }

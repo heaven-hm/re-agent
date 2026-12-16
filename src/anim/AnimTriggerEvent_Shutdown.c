@@ -3,7 +3,7 @@
  *
  * Name      : AnimTriggerEvent_Shutdown
  * Module    : anim
- * Signature : uint32_t AnimTriggerEvent_Shutdown(void)
+ * Signature : void AnimTriggerEvent_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimTriggerEvent_Shutdown(void)
+void AnimTriggerEvent_Shutdown(void)
 {
   TaskEvent_Free(globalData_00a5ef88);
-  return 0;
+  return;
+
 }

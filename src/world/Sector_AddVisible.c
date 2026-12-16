@@ -3,7 +3,7 @@
  *
  * Name      : Sector_AddVisible
  * Module    : world
- * Signature : uint32_t Sector_AddVisible(double text, float * min, float * max, double lod)
+ * Signature : void Sector_AddVisible(Sector * s, float * arg2, float * arg3, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "world.h"
 
-uint32_t Sector_AddVisible(double text, float * min, float * max, double lod)
+void Sector_AddVisible(Sector * s, float * arg2, float * arg3, int arg4)
 {
+  double text = (double)igi_guest_addr((const void *)(s));
+  float * min = (float *)igi_ptr((uintptr_t)(arg2));
+  float * max = (float *)igi_ptr((uintptr_t)(arg3));
+  double lod = (double)(arg4);
   float floatValue1;
   int32_t * ptrVal2;
   float * floatPtr3;
@@ -51,10 +55,10 @@ uint32_t Sector_AddVisible(double text, float * min, float * max, double lod)
         floatPtr3[2] = floatValue1;
         if (max[1] < floatPtr3[3]) {
           floatPtr3[3] = floatPtr3[3];
-          return 0;
+          return;
         }
         floatPtr3[3] = max[1];
-        return 0;
+        return;
       }
       intValue4 = intValue4 + 1;
       ptrVal2 = ptrVal2 + 1;
@@ -71,6 +75,7 @@ uint32_t Sector_AddVisible(double text, float * min, float * max, double lod)
   floatPtr3[3] = max[1];
   floatPtr3[4] = (float)(globalData_00a5e358 + 1);
   floatPtr3[7] = 0.0;
-  Sector_FloodPortals(text,min,max,lod);
-  return 0;
+  Sector_FloodPortals((Sector *)(uintptr_t)(text), (float *)(uintptr_t)(min), (float *)(uintptr_t)(max), (int)(lod));
+  return;
+
 }

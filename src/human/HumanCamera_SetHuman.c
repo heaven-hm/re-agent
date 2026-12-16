@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_SetHuman
  * Module    : human
- * Signature : uint32_t HumanCamera_SetHuman(int32_t count, int32_t human)
+ * Signature : void HumanCamera_SetHuman(HumanCamera * c, Task * h)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_SetHuman(int32_t count, int32_t human)
+void HumanCamera_SetHuman(HumanCamera * c, Task * h)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t * uintPtr1;
   int32_t intValue2;
 
@@ -26,7 +28,7 @@ uint32_t HumanCamera_SetHuman(int32_t count, int32_t human)
     uintPtr1 = uintPtr1 + 2;
     intValue2 = intValue2 + 1;
     if (0x5c1587 < (int32_t)uintPtr1) {
-      Error_Show(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0);
+      Error_Show((const char *)(uintptr_t)(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -36,5 +38,6 @@ uint32_t HumanCamera_SetHuman(int32_t count, int32_t human)
   *(uint32_t *)(count + 0x120) = (&globalData_005c1188)[intValue2 * 2];
   *(int32_t *)(count + 0x118) = intValue2;
   *(int32_t *)(count + 0x11c) = intValue2;
-  return 0;
+  return;
+
 }

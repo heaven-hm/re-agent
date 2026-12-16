@@ -3,7 +3,7 @@
  *
  * Name      : Coll_Descend
  * Module    : physics
- * Signature : int32_t Coll_Descend(int32_t task, uint32_t * count, uint32_t unused, double * param, int32_t depth)
+ * Signature : int Coll_Descend(Terrain * t, CollCursor * c, CollCursor * arg3, const Vec3d * p, int arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "physics.h"
 
-int32_t Coll_Descend(int32_t task, uint32_t * count, uint32_t unused, double * param, int32_t depth)
+int Coll_Descend(Terrain * t, CollCursor * c, CollCursor * arg3, const Vec3d * p, int arg5)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(c));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg3));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
+  int32_t depth = (int32_t)(arg5);
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint8_t byteValue3;
@@ -127,5 +132,6 @@ int32_t Coll_Descend(int32_t task, uint32_t * count, uint32_t unused, double * p
   if (6 < globalData_00b97df8) {
     globalData_00b97df8 = 6;
   }
-  return intValue10;
+  return (int)(intValue10);
+
 }

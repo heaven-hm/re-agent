@@ -3,7 +3,7 @@
  *
  * Name      : Human_InitDamage
  * Module    : human
- * Signature : uint32_t Human_InitDamage(int32_t human, uint32_t zones)
+ * Signature : void Human_InitDamage(Human * h, HitAnims * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,14 @@
  */
 #include "human.h"
 
-uint32_t Human_InitDamage(int32_t human, uint32_t zones)
+void Human_InitDamage(Human * h, HitAnims * arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t zones = (uint32_t)igi_guest_addr((const void *)(arg2));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 600)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x25c)))) = zones;
-  Human_ResetDamage(human);
+  Human_ResetDamage((Human *)(uintptr_t)(human));
   *(uint32_t *)(uintptr_t)(int64_t)((human + 0x2e8)) = 0xffffffff;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Play
  * Module    : sound
- * Signature : uint32_t ConditionalSound_Play(int32_t section)
+ * Signature : void ConditionalSound_Play(ConditionalSound * cs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,40 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_Play(int32_t section)
+void ConditionalSound_Play(ConditionalSound * cs)
 {
+  int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cs)))));
   uint32_t hBucket;
   int32_t intValue2;
 
-  ConditionalSound_Stop(section);
+  ConditionalSound_Stop((ConditionalSound *)(uintptr_t)(section));
   if (*((char *)igi_ptr((uintptr_t)((section + 0xa8)))) != '\0') {
-    hBucket = Sound_HashBucket(section + 0x70);
+    hBucket = Sound_HashBucket((char *)(uintptr_t)(section + 0x70));
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xb8)))) = hBucket;
     hBucket = Sound_HashName(section + 0x70);
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xbc)))) = hBucket;
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xc0)))) = 0;
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xc4)))) = 0;
-    SoundParams_Init(section + 200);
-    SoundHandle_Play(((uint32_t *)igi_ptr((uintptr_t)((section + 0xb8)))));
+    SoundParams_Init((SoundParams *)(uintptr_t)(section + 200));
+    SoundHandle_Play((SoundHandle *)(uintptr_t)(((uint32_t *)igi_ptr((uintptr_t)((section + 0xb8))))));
     *((uint8_t *)igi_ptr((uintptr_t)((section + 0x124)))) = 1;
     *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
-    return 0;
+    return;
   }
   intValue2 = Sound_Play(section,section + 0x70);
   if (intValue2 != 0) {
-    hBucket = TaskRef_Add(intValue2);
+    hBucket = TaskRef_Add((Task *)(uintptr_t)(intValue2));
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0x120)))) = hBucket;
     if (*((char *)igi_ptr((uintptr_t)((section + 0xb3)))) != '\0') {
       Sound_SetGlobal(intValue2,1);
       *((uint8_t *)igi_ptr((uintptr_t)((section + 0x124)))) = 1;
       *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
-      return 0;
+      return;
     }
-    Sound_SetPos(intValue2,section + 0x90);
+    Sound_SetPos((Task *)(uintptr_t)(intValue2), (Vec3d *)(uintptr_t)(section + 0x90));
     *((uint8_t *)igi_ptr((uintptr_t)((section + 0x124)))) = 1;
     *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
   }
-  return 0;
+  return;
+
 }

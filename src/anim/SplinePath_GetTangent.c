@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetTangent
  * Module    : anim
- * Signature : uint32_t SplinePath_GetTangent(float * out, int32_t param, int32_t index, double unsignedValue)
+ * Signature : float * SplinePath_GetTangent(float * arg1, SplinePath * p, int i, float u)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_GetTangent(float * out, int32_t param, int32_t index, double unsignedValue)
+float * SplinePath_GetTangent(float * arg1, SplinePath * p, int i, float u)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t index = (int32_t)(i);
+  double unsignedValue = (double)(u);
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -54,5 +58,6 @@ uint32_t SplinePath_GetTangent(float * out, int32_t param, int32_t index, double
                (float)doubleValue3 * floatValue11 + floatValue13 * (float)doubleValue2 + floatValue12 * (float)doubleValue1;
   out[2] = (float)doubleValue8 * floatValue14 +
                (float)doubleValue7 * floatValue11 + floatValue13 * (float)doubleValue6 + floatValue12 * (float)doubleValue5;
-  return 0;
+  return (float *)igi_guest_ptr((uint32_t)(0));
+
 }

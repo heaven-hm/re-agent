@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_CalcEnvUV
  * Module    : fx
- * Signature : uint32_t WaterMesh_CalcEnvUV(int32_t weight, float * texCoordUV, double * position, float * normal)
+ * Signature : void WaterMesh_CalcEnvUV(WaterMesh * w, float * uv, const Vec3d * pos, const float * arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_CalcEnvUV(int32_t weight, float * texCoordUV, double * position, float * normal)
+void WaterMesh_CalcEnvUV(WaterMesh * w, float * uv, const Vec3d * pos, const float * arg4)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  float * texCoordUV = (float *)igi_ptr((uintptr_t)(uv));
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  float * normal = (float *)igi_ptr((uintptr_t)(arg4));
   float floatValue1;
   long double floatValue2;
   float localVar_cc;
@@ -53,18 +57,18 @@ uint32_t WaterMesh_CalcEnvUV(int32_t weight, float * texCoordUV, double * positi
     localVar_90 = *position - *(double *)(weight + 0x4870);
     localVar_88 = position[1] - *(double *)(weight + 0x4878);
     localVar_80 = (position[2] - *(double *)(weight + 0x4880)) + 819200.0;
-    Vec3d_Normalize(&localVar_90);
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_90));
     localVar_9c = (float)localVar_90;
     localVar_98 = (float)localVar_88;
     localVar_94 = (float)localVar_80;
-    Matrix_SetDirection(localVar_50,normal);
-    Matrix_SetDirection(localVar_28,&localVar_9c);
-    Matrix_GetEuler(localVar_50,&localVar_cc,&localVar_c4,&localVar_c8);
-    Matrix_GetEuler(localVar_28,&localVar_ac,&localVar_a8,&localVar_a0);
+    Matrix_SetDirection((Matrix *)(uintptr_t)(localVar_50), (const Vec3f *)(uintptr_t)(normal));
+    Matrix_SetDirection((Matrix *)(uintptr_t)(localVar_28), (const Vec3f *)(uintptr_t)(&localVar_9c));
+    Matrix_GetEuler((const Matrix *)(uintptr_t)(localVar_50), (float *)(uintptr_t)(&localVar_cc), (float *)(uintptr_t)(&localVar_c4), (float *)(uintptr_t)(&localVar_c8));
+    Matrix_GetEuler((const Matrix *)(uintptr_t)(localVar_28), (float *)(uintptr_t)(&localVar_ac), (float *)(uintptr_t)(&localVar_a8), (float *)(uintptr_t)(&localVar_a0));
     localVar_cc = localVar_cc - localVar_ac;
     localVar_c4 = localVar_c4 - localVar_a8;
     localVar_c8 = localVar_c8 - localVar_a0;
-    Matrix_SetEuler(&localVar_78,localVar_cc,localVar_c4,localVar_c8);
+    Matrix_SetEuler((Matrix *)(uintptr_t)(&localVar_78), (float)(localVar_cc), (float)(localVar_c4), (float)(localVar_c8));
     localVar_c0 = localVar_6c * normal[1] + localVar_60 * normal[2] + localVar_78 * *normal;
     localVar_bc = localVar_68 * normal[1] + localVar_5c * normal[2] + localVar_74 * *normal;
     localVar_b8 = localVar_64 * normal[1] + localVar_58 * normal[2] + localVar_70 * *normal;
@@ -78,10 +82,11 @@ uint32_t WaterMesh_CalcEnvUV(int32_t weight, float * texCoordUV, double * positi
     }
     localVar_b4 = localVar_c0;
     localVar_a4 = SQRT(localVar_c0 * localVar_c0 + localVar_b0 * localVar_b0);
-    Vec2_Normalize(&localVar_b4);
+    Vec2_Normalize((float *)(uintptr_t)(&localVar_b4));
     floatValue2 = (long double)Math_ACosF(localVar_b4);
     *texCoordUV = (float)(ABS(floatValue2) * (long double)81.16902);
     texCoordUV[1] = localVar_a4 * 255.0;
   }
-  return 0;
+  return;
+
 }

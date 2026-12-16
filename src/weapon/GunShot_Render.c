@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Render
  * Module    : weapon
- * Signature : uint32_t GunShot_Render(double text)
+ * Signature : void GunShot_Render(GunShot * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_Render(double text)
+void GunShot_Render(GunShot * s)
 {
+  double text = (double)igi_guest_addr((const void *)(s));
   int32_t intValue1;
   int32_t intValue2;
   float floatValue3;
@@ -125,8 +126,8 @@ uint32_t GunShot_Render(double text)
         else {
           text = 0.0;
         }
-        TransContext_Project(stackBytes_34,&stackFloat_3c,intValue2);
-        TransContext_Project(stackBytes_2c,&stackFloat_38,*ptrVal7 + 0x18);
+        TransContext_Project((float *)(uintptr_t)(stackBytes_34), (float *)(uintptr_t)(&stackFloat_3c), (const double *)(uintptr_t)(intValue2));
+        TransContext_Project((float *)(uintptr_t)(stackBytes_2c), (float *)(uintptr_t)(&stackFloat_38), (const double *)(uintptr_t)(*ptrVal7 + 0x18));
         if (stackFloat_38 < 0.0 == stackFloat_3c < 0.0) {
           if (0.0 <= stackFloat_38) {
             if (2.048e+06 < stackFloat_38) {
@@ -156,8 +157,7 @@ uint32_t GunShot_Render(double text)
         }
         else if (*(int32_t *)(*ptrVal7 + 0xc0) == 0) {
           GunShot_AddTrailPoly
-                    (intValue5,intValue6,stackFloat_40,text,stackFloat_18,stackFloat_14,stackFloat_10,stackFloat_24,stackFloat_20
-                     ,stackFloat_1c,0.0 < stackFloat_3c);
+                    ((GunShot *)(uintptr_t)(intValue5), (int)(intValue6), (float)(stackFloat_40), (float)(text), (float)(stackFloat_18), (float)(stackFloat_14), (float)(stackFloat_10), (float)(stackFloat_24), (float)(stackFloat_20), (float)(stackFloat_1c), (int)(0.0 < stackFloat_3c));
         }
         intValue2 = *ptrVal7;
         intValue6 = intValue6 + 1;
@@ -167,9 +167,10 @@ uint32_t GunShot_Render(double text)
     }
   }
   if (0 < *(int32_t *)(*(int32_t *)(intValue5 + 0x914) + 0x9c)) {
-    PolyList_SetPos(*(int32_t *)(intValue5 + 0x914),intValue5 + 0x518);
+    PolyList_SetPos((PolyList *)(uintptr_t)(*(int32_t *)(intValue5 + 0x914)), (const Vec3d *)(uintptr_t)(intValue5 + 0x518));
     (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(intValue5 + 0x914) + 0x1c) * 4))
               (*(int32_t *)(intValue5 + 0x914),0);
   }
-  return 0;
+  return;
+
 }

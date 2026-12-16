@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_IsAlarm
  * Module    : world
- * Signature : uint8_t AlarmControl_IsAlarm(int32_t valueA)
+ * Signature : char AlarmControl_IsAlarm(AlarmControl * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "world.h"
 
-uint8_t AlarmControl_IsAlarm(int32_t valueA)
+char AlarmControl_IsAlarm(AlarmControl * a)
 {
-  return *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x2a1))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
+  return (char)(*((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x2a1)))));
+
 }

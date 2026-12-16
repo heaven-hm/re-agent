@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_Apply
  * Module    : globallight
- * Signature : uint32_t GlobalLight_Apply(int32_t group)
+ * Signature : void GlobalLight_Apply(GlobalLight * g)
  * Evidence  : CFG gate PASS, structural score 0.375, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "globallight.h"
 
-uint32_t GlobalLight_Apply(int32_t group)
+void GlobalLight_Apply(GlobalLight * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float floatValue1;
   int32_t intValue2;
   int32_t child;
@@ -32,8 +33,8 @@ uint32_t GlobalLight_Apply(int32_t group)
   int32_t intValue10;
 
   intValue2 = group;
-  Terrain_InvalidateLighting(*(uint32_t *)(group + 0x20));
-  child = Task_FindChild(group,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL))));
+  Terrain_InvalidateLighting((Terrain *)(uintptr_t)(*(uint32_t *)(group + 0x20)));
+  child = Task_FindChild((Task *)(uintptr_t)(group), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL)))));
   if (child == 0) {
     uintPtr6 = (uint32_t *)(group + 0x50);
     child = 5;
@@ -57,8 +58,8 @@ uint32_t GlobalLight_Apply(int32_t group)
     *(uint32_t *)(group + 0x3c) = 0;
     *(uint32_t *)(group + 0x40) = 0;
     *(uint32_t *)(group + 0x44) = 0;
-    TerrainMesh_SetAmbient(group + 0x4c);
-    TerrainMesh_SetFog((uint32_t *)(group + 0x58),*(float *)(group + 100) * 0.0005);
+    TerrainMesh_SetAmbient((const float *)(uintptr_t)(group + 0x4c));
+    TerrainMesh_SetFog((const float *)(uintptr_t)((uint32_t *)(group + 0x58)), (float)(*(float *)(group + 100) * 0.0005));
     uintPtr6 = (uint32_t *)(group + 0x58);
     floatPtr8 = (float *)&globalData_00b46d00;
     child = 0;
@@ -76,13 +77,13 @@ uint32_t GlobalLight_Apply(int32_t group)
       child = child + 0xc;
     } while ((int32_t)floatPtr5 < 0xb46d14);
 label_00527c5e:
-    Sky_SetTint(intValue2 + 0x24);
-    Water_SetTint(intValue2 + 0x24);
-    Terrain_UpdateLighting(*(uint32_t *)(intValue2 + 0x20));
-    return 0;
+    Sky_SetTint((const uint32_t *)(uintptr_t)(intValue2 + 0x24));
+    Water_SetTint((const float *)(uintptr_t)(intValue2 + 0x24));
+    Terrain_UpdateLighting((Terrain *)(uintptr_t)(*(uint32_t *)(intValue2 + 0x20)));
+    return;
   }
   if (*(float *)(group + 400) == *(float *)(group + 0x18c)) {
-    child = Task_FindChild(group,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL))));
+    child = Task_FindChild((Task *)(uintptr_t)(group), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL)))));
     uintPtr6 = (uint32_t *)(group + 0x58);
     group = 5;
     uintPtr7 = (uint32_t *)(child + 0x58);
@@ -107,8 +108,8 @@ label_00527c5e:
     *(uint32_t *)(intValue2 + 0x3c) = *(uint32_t *)(child + 0x38);
     *(uint32_t *)(intValue2 + 0x40) = *(uint32_t *)(child + 0x3c);
     *(uint32_t *)(intValue2 + 0x44) = *(uint32_t *)(child + 0x40);
-    TerrainMesh_SetAmbient(intValue2 + 0x4c);
-    TerrainMesh_SetFog((uint32_t *)(intValue2 + 0x58),*(float *)(intValue2 + 100) * 0.0005);
+    TerrainMesh_SetAmbient((const float *)(uintptr_t)(intValue2 + 0x4c));
+    TerrainMesh_SetFog((const float *)(uintptr_t)((uint32_t *)(intValue2 + 0x58)), (float)(*(float *)(intValue2 + 100) * 0.0005));
     uintPtr6 = (uint32_t *)(intValue2 + 0x58);
     child = 0;
     floatPtr8 = (float *)&globalData_00b46d00;
@@ -129,7 +130,7 @@ label_00527c5e:
   }
   intValue10 = 0;
   child = 0;
-  child2 = Task_FindChild(group,((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL))));
+  child2 = Task_FindChild((Task *)(uintptr_t)(group), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL)))));
   if (child2 != 0) {
     do {
       if (*(float *)(child2 + 0x48) == *(float *)(group + 0x194)) {
@@ -145,7 +146,7 @@ label_00527c5e:
          ((child == 0 || (*(float *)(child2 + 0x48) < *(float *)(child + 0x48))))) {
         child = child2;
       }
-      child2 = Task_FindNext(child2,globalData_00a84374);
+      child2 = Task_FindNext((Task *)(uintptr_t)(child2), (uint16_t)(globalData_00a84374));
     } while (child2 != 0);
     if (intValue10 != 0) {
       if (((child != 0) && (intValue10 != child)) &&
@@ -196,8 +197,8 @@ label_00527c5e:
         *(float *)(intValue2 + 0x44) =
              (*(float *)(child + 0x40) - *(float *)(intValue10 + 0x40)) * floatValue1 +
              *(float *)(intValue10 + 0x40);
-        TerrainMesh_SetAmbient(intValue2 + 0x4c);
-        TerrainMesh_SetFog((uint32_t *)(intValue2 + 0x58),*(float *)(intValue2 + 100) * 0.0005);
+        TerrainMesh_SetAmbient((const float *)(uintptr_t)(intValue2 + 0x4c));
+        TerrainMesh_SetFog((const float *)(uintptr_t)((uint32_t *)(intValue2 + 0x58)), (float)(*(float *)(intValue2 + 100) * 0.0005));
         uintPtr6 = (uint32_t *)(intValue2 + 0x58);
         child = 0;
         floatPtr8 = (float *)&globalData_00b46d00;
@@ -240,8 +241,8 @@ label_00527c5e:
       *(uint32_t *)(intValue2 + 0x3c) = *(uint32_t *)(intValue10 + 0x38);
       *(uint32_t *)(intValue2 + 0x40) = *(uint32_t *)(intValue10 + 0x3c);
       *(uint32_t *)(intValue2 + 0x44) = *(uint32_t *)(intValue10 + 0x40);
-      TerrainMesh_SetAmbient(intValue2 + 0x4c);
-      TerrainMesh_SetFog((uint32_t *)(intValue2 + 0x58),*(float *)(intValue2 + 100) * 0.0005);
+      TerrainMesh_SetAmbient((const float *)(uintptr_t)(intValue2 + 0x4c));
+      TerrainMesh_SetFog((const float *)(uintptr_t)((uint32_t *)(intValue2 + 0x58)), (float)(*(float *)(intValue2 + 100) * 0.0005));
       uintPtr6 = (uint32_t *)(intValue2 + 0x58);
       child = 0;
       floatPtr8 = (float *)&globalData_00b46d00;
@@ -294,8 +295,8 @@ label_00527c5e:
   *(uint32_t *)(intValue2 + 0x3c) = *(uint32_t *)(child + 0x38);
   *(uint32_t *)(intValue2 + 0x40) = *(uint32_t *)(child + 0x3c);
   *(uint32_t *)(intValue2 + 0x44) = *(uint32_t *)(child + 0x40);
-  TerrainMesh_SetAmbient(intValue2 + 0x4c);
-  TerrainMesh_SetFog((uint32_t *)(intValue2 + 0x58),*(float *)(intValue2 + 100) * 0.0005);
+  TerrainMesh_SetAmbient((const float *)(uintptr_t)(intValue2 + 0x4c));
+  TerrainMesh_SetFog((const float *)(uintptr_t)((uint32_t *)(intValue2 + 0x58)), (float)(*(float *)(intValue2 + 100) * 0.0005));
   uintPtr6 = (uint32_t *)(intValue2 + 0x58);
   child = 0;
   floatPtr8 = (float *)&globalData_00b46d00;
@@ -322,8 +323,9 @@ label_00527c5e:
     floatPtr8 = floatPtr5;
   } while ((int32_t)floatPtr5 < 0xb46d14);
 label_00527a68:
-  Sky_SetTint(intValue2 + 0x24);
-  Water_SetTint(intValue2 + 0x24);
-  Terrain_UpdateLighting(*(uint32_t *)(intValue2 + 0x20));
-  return 0;
+  Sky_SetTint((const uint32_t *)(uintptr_t)(intValue2 + 0x24));
+  Water_SetTint((const float *)(uintptr_t)(intValue2 + 0x24));
+  Terrain_UpdateLighting((Terrain *)(uintptr_t)(*(uint32_t *)(intValue2 + 0x20)));
+  return;
+
 }

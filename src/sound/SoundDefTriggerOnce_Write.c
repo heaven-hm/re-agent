@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Write
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Write(uint32_t text, uint32_t * valueA)
+ * Signature : void SoundDefTriggerOnce_Write(SoundDefTriggerOnce * s, SoundWriteArg * a)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Write(uint32_t text, uint32_t * valueA)
+void SoundDefTriggerOnce_Write(SoundDefTriggerOnce * s, SoundWriteArg * a)
 {
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   char charValue1;
   char * charPtr2;
   uint32_t uintValue3;
@@ -161,5 +163,6 @@ uint32_t SoundDefTriggerOnce_Write(uint32_t text, uint32_t * valueA)
     charPtr6 = charPtr6 + 1;
     charPtr2 = charPtr2 + 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawMarker
  * Module    : menu
- * Signature : uint32_t ComputerObject_DrawMarker(uint32_t * quat)
+ * Signature : void ComputerObject_DrawMarker(MapQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_DrawMarker(uint32_t * quat)
+void ComputerObject_DrawMarker(MapQuery * q)
 {
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   int32_t entryOffset;
   float floatValue2;
   float floatValue3;
@@ -60,16 +61,14 @@ uint32_t ComputerObject_DrawMarker(uint32_t * quat)
     localVar_c = localVar_18;
     localVar_8 = localVar_14;
     localVar_4 = localVar_10;
-    ComputerObject_Project(&localVar_18,&localVar_c,uintPtr9);
+    ComputerObject_Project((float *)(uintptr_t)(&localVar_18), (float *)(uintptr_t)(&localVar_c), (MapQuery *)(uintptr_t)(uintPtr9));
     localVar_28 = igi_pointer_float(quat);
     localVar_24 = igi_pointer_float(quat);
-    TransContext_ScaleSize(&localVar_20,&localVar_28,localVar_4);
-    Matrix_GetEuler(uintPtr9[4],localVar_2c,localVar_30,&localVar_34);
+    TransContext_ScaleSize((float *)(uintptr_t)(&localVar_20), (const float *)(uintptr_t)(&localVar_28), (float)(localVar_4));
+    Matrix_GetEuler((const Matrix *)(uintptr_t)(uintPtr9[4]), (float *)(uintptr_t)(localVar_2c), (float *)(uintptr_t)(localVar_30), (float *)(uintptr_t)(&localVar_34));
     QVertex_DrawPolyline
-              ((&globalPointer_globalData_0053f5f0)[intValue5 * 2],*(uint32_t *)(&globalData_0053f5f4 + intValue5 * 8),localVar_18,
-               localVar_14,0x44051eb8,*(uint32_t *)(&globalData_0053f608 + entryOffset),
-               *(uint32_t *)(&globalData_0053f60c + entryOffset),*(uint32_t *)(&globalData_0053f610 + entryOffset),
-               0x3f400000,-localVar_34,localVar_20,localVar_1c,0x400c0000,0xffffffff);
+              ((const float *)(uintptr_t)((&globalPointer_globalData_0053f5f0)[intValue5 * 2]), (int)(*(uint32_t *)(&globalData_0053f5f4 + intValue5 * 8)), (float)(localVar_18), (float)(localVar_14), (float)(0x44051eb8), (float)(*(uint32_t *)(&globalData_0053f608 + entryOffset)), (float)(*(uint32_t *)(&globalData_0053f60c + entryOffset)), (float)(*(uint32_t *)(&globalData_0053f610 + entryOffset)), (float)(0x3f400000), (float)(-localVar_34), (float)(localVar_20), (float)(localVar_1c), (unsigned int)(0x400c0000), (int)(0xffffffff));
   }
-  return 0;
+  return;
+
 }

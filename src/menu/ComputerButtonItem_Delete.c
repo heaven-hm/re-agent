@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_Delete
  * Module    : menu
- * Signature : uint32_t ComputerButtonItem_Delete(int32_t item)
+ * Signature : void ComputerButtonItem_Delete(ComputerButtonItem * it)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "menu.h"
 
-uint32_t ComputerButtonItem_Delete(int32_t item)
+void ComputerButtonItem_Delete(ComputerButtonItem * it)
 {
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))) != 0) {
-    Text_Free(*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))));
+    Text_Free((Text *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((item + 0x84))))));
   }
-  return 0;
+  return;
+
 }

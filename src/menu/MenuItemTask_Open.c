@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_Open
  * Module    : menu
- * Signature : uint32_t MenuItemTask_Open(void)
+ * Signature : void MenuItemTask_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t MenuItemTask_Open(void)
+void MenuItemTask_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -38,5 +38,6 @@ uint32_t MenuItemTask_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054e708) & 0xFFFFULL))),rootType);
   rootType = MenuItemTask_GetPointerEvent(MenuItemTask_SetPointer);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054e708) & 0xFFFFULL))),rootType);
-  return 0;
+  return;
+
 }

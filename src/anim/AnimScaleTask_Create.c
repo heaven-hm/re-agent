@@ -3,7 +3,7 @@
  *
  * Name      : AnimScaleTask_Create
  * Module    : anim
- * Signature : uint32_t AnimScaleTask_Create(int32_t task)
+ * Signature : void AnimScaleTask_Create(AnimScaleTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimScaleTask_Create(int32_t task)
+void AnimScaleTask_Create(AnimScaleTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t list;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -45,7 +46,7 @@ uint32_t AnimScaleTask_Create(int32_t task)
   *(uint8_t *)(task + 0x200f4) = 1;
   *(uint8_t *)(task + 0x200f5) = 0;
   *(uint32_t *)(task + 0x20148) = 0;
-  VarString_Init(task + 0x200f8);
+  VarString_Init((VarString *)(uintptr_t)(task + 0x200f8));
   uintPtr3 = (uint32_t *)(task + 0x6c);
   for (intValue2 = 0x22; intValue2 != 0; intValue2 = intValue2 + -1) {
     *uintPtr3 = 0;
@@ -53,10 +54,11 @@ uint32_t AnimScaleTask_Create(int32_t task)
   }
   *(uint32_t *)(task + 100) = 0;
   *(uint32_t *)(task + 0x60) = 0;
-  list = AnimTask_GetList((uint32_t *)(task + 0x60));
-  List_AddTail(list);
+  list = AnimTask_GetList();
+  List_AddTail((List *)(uintptr_t)((List *)(list)), (Node *)(uintptr_t)((Node *)0));
   *(int32_t *)(task + 0x68) = task;
   *(uint32_t *)(task + 0x20160) = 0x3f800000;
   *(uint32_t *)(task + 0x20164) = 0;
-  return 0;
+  return;
+
 }

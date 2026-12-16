@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Changed
  * Module    : menu
- * Signature : uint32_t InputBox_Changed(int32_t indexB, uint32_t arg)
+ * Signature : void InputBox_Changed(InputBox * ib, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,31 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_Changed(int32_t indexB, uint32_t arg)
+void InputBox_Changed(InputBox * ib, void * arg2)
 {
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t changedEvent;
   uint32_t type;
   int32_t font;
   uint32_t uintValue4;
 
-  VarString_Bind(indexB + 0xa4,indexB);
-  VarString_Bind(indexB + 0xf4,indexB);
-  VarString_Bind(indexB + 0x144,indexB);
+  VarString_Bind((VarString *)(uintptr_t)(indexB + 0xa4), (Task *)(uintptr_t)(indexB));
+  VarString_Bind((VarString *)(uintptr_t)(indexB + 0xf4), (Task *)(uintptr_t)(indexB));
+  VarString_Bind((VarString *)(uintptr_t)(indexB + 0x144), (Task *)(uintptr_t)(indexB));
   if (*(int32_t *)(indexB + 0x19c) != 0) {
-    Text_Free(*(int32_t *)(indexB + 0x19c));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(indexB + 0x19c)));
     *(uint32_t *)(indexB + 0x19c) = 0;
   }
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(indexB,arg);
-  font = MenuManager_FindFont(*(uint32_t *)(indexB + 0x44),string_font1_fnt_0053b574);
+  font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*(uint32_t *)(indexB + 0x44)), (const char *)(uintptr_t)(string_font1_fnt_0053b574));
   *(int32_t *)(indexB + 0x198) = font;
   if (font != 0) {
-    uintValue4 = Text_New(font,0,0,&globalData_00567c74);
+    uintValue4 = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(&globalData_00567c74));
     *(uint32_t *)(indexB + 0x19c) = uintValue4;
   }
-  return 0;
+  return;
+
 }

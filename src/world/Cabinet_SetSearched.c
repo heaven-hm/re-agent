@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_SetSearched
  * Module    : world
- * Signature : uint32_t Cabinet_SetSearched(int32_t count)
+ * Signature : void Cabinet_SetSearched(Cabinet * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Cabinet_SetSearched(int32_t count)
+void Cabinet_SetSearched(Cabinet * c)
 {
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   *((uint8_t *)igi_ptr((uintptr_t)((count + 0x128)))) = 1;
-  return 0;
+  return;
+
 }

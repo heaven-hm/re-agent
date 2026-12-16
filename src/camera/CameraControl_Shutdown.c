@@ -3,7 +3,7 @@
  *
  * Name      : CameraControl_Shutdown
  * Module    : camera
- * Signature : uint32_t CameraControl_Shutdown(void)
+ * Signature : void CameraControl_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t CameraControl_Shutdown(void)
+void CameraControl_Shutdown(void)
 {
-  TaskType_Free(globalData_0054d974);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_0054d974));
+  return;
+
 }

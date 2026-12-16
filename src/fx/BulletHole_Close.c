@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Close
  * Module    : fx
- * Signature : uint32_t BulletHole_Close(void)
+ * Signature : void BulletHole_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "fx.h"
 
-uint32_t BulletHole_Close(void)
+void BulletHole_Close(void)
 {
   uint16_t extraOutVar;
 
-  Pool_Free(&globalData_005c1120);
-  Pool_Free(&globalData_005c1108);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))));
+  Pool_Free((Pool *)(uintptr_t)(&globalData_005c1120));
+  Pool_Free((Pool *)(uintptr_t)(&globalData_005c1108));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL)))));
   TaskEvent_Free(globalData_00540904);
   globalData_00540904 = 0xff;
-  return 0;
+  return;
+
 }

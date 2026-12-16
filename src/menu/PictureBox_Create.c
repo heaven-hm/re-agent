@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Create
  * Module    : menu
- * Signature : uint32_t PictureBox_Create(int32_t param1, uint32_t param2)
+ * Signature : void PictureBox_Create(PictureBox * pb, void * arg)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t PictureBox_Create(int32_t param1, uint32_t param2)
+void PictureBox_Create(PictureBox * pb, void * arg)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(pb));
+  uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(arg));
   uint32_t type;
 
   type = MenuWindow_GetType();
@@ -29,7 +31,8 @@ uint32_t PictureBox_Create(int32_t param1, uint32_t param2)
   *(uint32_t *)(param1 + 0x2c) = 0xc0;
   *(uint32_t *)(param1 + 0x954) = 0;
   *(uint32_t *)(param1 + 0x958) = 0;
-  VarString_Init(param1 + 0x95c);
-  VarString_Init(param1 + 0x9ac);
-  return 0;
+  VarString_Init((VarString *)(uintptr_t)(param1 + 0x95c));
+  VarString_Init((VarString *)(uintptr_t)(param1 + 0x9ac));
+  return;
+
 }

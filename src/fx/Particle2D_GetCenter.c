@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_GetCenter
  * Module    : fx
- * Signature : uint32_t Particle2D_GetCenter(double * out, int32_t task)
+ * Signature : void Particle2D_GetCenter(Vec3d * arg1, Particle2DTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_GetCenter(double * out, int32_t task)
+void Particle2D_GetCenter(Vec3d * arg1, Particle2DTask * t)
 {
+  double * out = (double *)igi_ptr((uintptr_t)(arg1));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   *out = *(double *)(task + 0xa0) + *(double *)(task + 0x88);
   out[1] = *(double *)(task + 0xa8) + *(double *)(task + 0x90);
   out[2] = *(double *)(task + 0xb0) + *(double *)(task + 0x98);
   *out = *out * 0.5;
   out[1] = out[1] * 0.5;
   out[2] = out[2] * 0.5;
-  return 0;
+  return;
+
 }

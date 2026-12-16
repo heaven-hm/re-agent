@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Clear
  * Module    : menu
- * Signature : uint32_t ScrollListBox_Clear(int32_t listBox)
+ * Signature : void ScrollListBox_Clear(ScrollListBox * lb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ScrollListBox_Clear(int32_t listBox)
+void ScrollListBox_Clear(ScrollListBox * lb)
 {
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
   uint32_t * uintPtr1;
   int32_t intValue2;
 
@@ -31,5 +32,6 @@ uint32_t ScrollListBox_Clear(int32_t listBox)
   *((uint32_t *)igi_ptr((uintptr_t)((listBox + 0x1254)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((listBox + 0x129c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((listBox + 0x12a0)))) = 0;
-  return 0;
+  return;
+
 }

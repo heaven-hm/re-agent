@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_LeaveWorldHandler
  * Module    : human
- * Signature : uint32_t HumanView_LeaveWorldHandler(int32_t vector, uint32_t * world)
+ * Signature : void HumanView_LeaveWorldHandler(HumanView * v, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "human.h"
 
-uint32_t HumanView_LeaveWorldHandler(int32_t vector, uint32_t * world)
+void HumanView_LeaveWorldHandler(HumanView * v, void ** arg2)
 {
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  uint32_t * world = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   if (*((char *)igi_ptr((uintptr_t)((vector + 0xd9)))) != '\0') {
-    BoneDynCubeObj_Deinit(vector);
+    BoneDynCubeObj_Deinit((BoneDynCubeObj *)(uintptr_t)(vector));
     DynCube_Remove(*world,vector);
     *((uint8_t *)igi_ptr((uintptr_t)((vector + 0xd9)))) = 0;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Create
  * Module    : menu
- * Signature : uint32_t ComputerObjective_Create(int32_t count)
+ * Signature : void ComputerObjective_Create(ComputerObjective * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjective_Create(int32_t count)
+void ComputerObjective_Create(ComputerObjective * c)
 {
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   int32_t intValue1;
 
-  VarString_Init(count + 0x20);
+  VarString_Init((VarString *)(uintptr_t)(count + 0x20));
   count = count + 0x94;
   intValue1 = 6;
   do {
     *((uint8_t *)igi_ptr((uintptr_t)((count + -0x24)))) = 0;
     *((uint32_t *)igi_ptr((uintptr_t)((count + -4)))) = 0xffffffff;
-    VarString_Init(count);
-    VarString_Init(count + 0x50);
+    VarString_Init((VarString *)(uintptr_t)(count));
+    VarString_Init((VarString *)(uintptr_t)(count + 0x50));
     *((uint32_t *)igi_ptr((uintptr_t)((count + 0xa0)))) = 0;
     *((uint32_t *)igi_ptr((uintptr_t)((count + 0xa4)))) = 0;
     count = count + 0xcc;
     intValue1 = intValue1 + -1;
   } while (intValue1 != 0);
-  return 0;
+  return;
+
 }

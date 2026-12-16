@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_GetUseKind
  * Module    : world
- * Signature : uint32_t StationaryGun_GetUseKind(uint32_t task, uint32_t * out)
+ * Signature : void StationaryGun_GetUseKind(void * arg1, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_GetUseKind(uint32_t task, uint32_t * out)
+void StationaryGun_GetUseKind(void * arg1, int * arg2)
 {
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = 6;
-  return 0;
+  return;
+
 }

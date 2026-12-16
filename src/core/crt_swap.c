@@ -3,7 +3,7 @@
  *
  * Name      : crt_swap
  * Module    : core
- * Signature : uint32_t crt_swap(uint8_t * valueA, uint8_t * valueB, int32_t width)
+ * Signature : void crt_swap(char * a, char * b, unsigned arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "core.h"
 
-uint32_t crt_swap(uint8_t * valueA, uint8_t * valueB, int32_t width)
+void crt_swap(char * a, char * b, unsigned arg3)
 {
+  uint8_t * valueA = (uint8_t *)igi_ptr((uintptr_t)(a));
+  uint8_t * valueB = (uint8_t *)igi_ptr((uintptr_t)(b));
+  int32_t width = (int32_t)(arg3);
   uint8_t uintValue1;
 
   if ((valueA != valueB) && (width != 0)) {
@@ -29,5 +32,6 @@ uint32_t crt_swap(uint8_t * valueA, uint8_t * valueB, int32_t width)
       width = width + -1;
     } while (width != 0);
   }
-  return 0;
+  return;
+
 }

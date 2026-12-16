@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_GetInfoHandler
  * Module    : fx
- * Signature : uint32_t RainObj_GetInfoHandler(int32_t result, uint32_t * info)
+ * Signature : void RainObj_GetInfoHandler(RainObj * r, RainInfo * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_GetInfoHandler(int32_t result, uint32_t * info)
+void RainObj_GetInfoHandler(RainObj * r, RainInfo * arg2)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   double doubleValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -75,5 +77,6 @@ uint32_t RainObj_GetInfoHandler(int32_t result, uint32_t * info)
   if (info[0x14] != 0) {
     Game_DataSymbolLoad(info[0x14],string_RainDynCubeObj_0054e2d8);
   }
-  return 0;
+  return;
+
 }

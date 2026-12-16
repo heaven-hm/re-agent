@@ -3,7 +3,7 @@
  *
  * Name      : CarDoor_Move
  * Module    : vehicle
- * Signature : uint32_t CarDoor_Move(int32_t param, uint32_t * arg)
+ * Signature : void CarDoor_Move(VehiclePart * p, PartMoveArg * arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t CarDoor_Move(int32_t param, uint32_t * arg)
+void CarDoor_Move(VehiclePart * p, PartMoveArg * arg2)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -107,13 +109,13 @@ uint32_t CarDoor_Move(int32_t param, uint32_t * arg)
   DynCube_Move(world);
   intValue8 = **(int32_t **)(param + 0x138);
   if (intValue8 == 0) {
-    Matrix_SetRotX(afStack_68,*(uint32_t *)(param + 0x13c));
+    Matrix_SetRotX((Matrix *)(uintptr_t)(afStack_68), (float)(*(uint32_t *)(param + 0x13c)));
   }
   else if (intValue8 == 1) {
-    Matrix_SetRotY(afStack_68,*(uint32_t *)(param + 0x13c));
+    Matrix_SetRotY((Matrix *)(uintptr_t)(afStack_68), (float)(*(uint32_t *)(param + 0x13c)));
   }
   else if (intValue8 == 2) {
-    Matrix_SetRotZ(afStack_68,*(uint32_t *)(param + 0x13c));
+    Matrix_SetRotZ((Matrix *)(uintptr_t)(afStack_68), (float)(*(uint32_t *)(param + 0x13c)));
   }
   floatValue1 = afStack_68[3] * *(float *)(param + 0x10c) +
           afStack_68[0] * *(float *)(param + 0x108) + stackFloat_50 * *(float *)(param + 0x110);
@@ -162,5 +164,6 @@ uint32_t CarDoor_Move(int32_t param, uint32_t * arg)
     floatPtr12 = floatPtr12 + 1;
     floatPtr11 = floatPtr11 + 1;
   }
-  return 0;
+  return;
+
 }

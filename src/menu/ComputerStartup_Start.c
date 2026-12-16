@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Start
  * Module    : menu
- * Signature : uint32_t ComputerStartup_Start(int32_t task)
+ * Signature : void ComputerStartup_Start(ComputerStartup * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "menu.h"
 
-uint32_t ComputerStartup_Start(int32_t task)
+void ComputerStartup_Start(ComputerStartup * t)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x70)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x70)))) & 0xfffffffd | 1;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x40)))) = 0;
-  return 0;
+  return;
+
 }

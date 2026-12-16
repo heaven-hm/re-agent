@@ -3,7 +3,7 @@
  *
  * Name      : FireBall_Run
  * Module    : misc
- * Signature : uint32_t FireBall_Run(int32_t factorB)
+ * Signature : void FireBall_Run(FireBall * fb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,32 @@
  */
 #include "misc.h"
 
-uint32_t FireBall_Run(int32_t factorB)
+void FireBall_Run(FireBall * fb)
 {
+  int32_t factorB = (int32_t)igi_guest_addr((const void *)(fb));
   int32_t texAnimCount;
   int32_t stackInt_8;
 
   if (0 < *(int32_t *)(factorB + 0xfc)) {
     *(int32_t *)(factorB + 0xfc) = *(int32_t *)(factorB + 0xfc) + -1;
-    return 0;
+    return;
   }
-  texAnimCount = ModelLod_GetTexAnimCount(**(uint32_t **)(factorB + 0x6c));
+  texAnimCount = ModelLod_GetTexAnimCount((ModelLod *)(uintptr_t)(**(uint32_t **)(factorB + 0x6c)));
   if (texAnimCount == 0) {
     *(uint32_t *)(factorB + 0xf0) = 0xffffffff;
   }
   else {
-    texAnimCount = ModelLod_GetTexAnimFrames(**(uint32_t **)(factorB + 0x6c),0);
+    texAnimCount = ModelLod_GetTexAnimFrames((ModelLod *)(uintptr_t)(**(uint32_t **)(factorB + 0x6c)), (int)(0));
     stackInt_8 = (int32_t)(int64_t)
                     ROUND(((long double)(*(int32_t *)(factorB + 0xf8) - *(int32_t *)(factorB + 0xf4)) /
                           (long double)*(int32_t *)(factorB + 0x108)) * (long double)texAnimCount);
     *(int32_t *)(factorB + 0xf0) = stackInt_8 % texAnimCount;
   }
   if (*(int32_t *)(factorB + 0xf4) == 0) {
-    Task_Delete(factorB);
-    return 0;
+    Task_Delete((Task *)(uintptr_t)(factorB));
+    return;
   }
   *(int32_t *)(factorB + 0xf4) = *(int32_t *)(factorB + 0xf4) + -1;
-  return 0;
+  return;
+
 }

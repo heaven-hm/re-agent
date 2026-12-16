@@ -43,7 +43,7 @@ uint32_t Guard_CombatStart(int32_t param1, int32_t param2)
         return 0;
       }
     }
-    uintValue5 = AITarget_Add(param1,intValue3);
+    uintValue5 = AITarget_Add((HumanAI *)(uintptr_t)(param1), (Task *)(uintptr_t)(intValue3));
     *(uint32_t *)(param1 + 0x3aa8) = uintValue5;
   }
   *(uint32_t *)(intValue1 + 8) = 0;

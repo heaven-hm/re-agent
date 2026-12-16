@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Changed
  * Module    : fx
- * Signature : uint32_t Smoke_Changed(int32_t task)
+ * Signature : void Smoke_Changed(Smoke * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Smoke_Changed(int32_t task)
+void Smoke_Changed(Smoke * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   uint32_t world;
   int32_t intValue3;
@@ -55,7 +56,7 @@ uint32_t Smoke_Changed(int32_t task)
   }
   if ((*(int32_t *)(task + 0xf4) != 0) &&
      (*(float *)(task + 0x124) == *(float *)(task + 0x128))) {
-    Task_Delete(*(int32_t *)(task + 0xf4));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(task + 0xf4)));
     *(uint32_t *)(task + 0xf4) = 0;
   }
   *(uint8_t *)(task + 0x171) = 0;
@@ -71,8 +72,8 @@ uint32_t Smoke_Changed(int32_t task)
   stackUint_5c = 0;
   stackUint_58 = 0x3f800000;
   stackUint_54 = 0;
-  Matrix_RotateZ(stackBytes_28,&stackUint_78,*(uint32_t *)(task + 0x80));
-  Matrix_RotateX(stackBytes_50,stackBytes_28,*(uint32_t *)(task + 0x7c));
+  Matrix_RotateZ((Matrix *)(uintptr_t)(stackBytes_28), (const Matrix *)(uintptr_t)(&stackUint_78), (float)(*(uint32_t *)(task + 0x80)));
+  Matrix_RotateX((Matrix *)(uintptr_t)(stackBytes_50), (const Matrix *)(uintptr_t)(stackBytes_28), (float)(*(uint32_t *)(task + 0x7c)));
   *(uint32_t *)(task + 0x78) = stackUint_30;
   intValue3 = *(int32_t *)(task + 0x110);
   *(uint32_t *)(task + 0x70) = stackUint_48;
@@ -119,7 +120,8 @@ label_00438168:
   *(uint32_t *)(task + 0xf4) = world;
   Particle2D_SetAutoDelete(world,0);
 label_0043821c:
-  VarString_Bind(task + 0xa4,task);
-  Smoke_UpdateLocal(task);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(task + 0xa4), (Task *)(uintptr_t)(task));
+  Smoke_UpdateLocal((Smoke *)(uintptr_t)(task));
+  return;
+
 }

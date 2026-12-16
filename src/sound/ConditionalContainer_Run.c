@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Run
  * Module    : sound
- * Signature : uint32_t ConditionalContainer_Run(int32_t count)
+ * Signature : void ConditionalContainer_Run(ConditionalContainer * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalContainer_Run(int32_t count)
+void ConditionalContainer_Run(ConditionalContainer * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -32,9 +33,9 @@ uint32_t ConditionalContainer_Run(int32_t count)
   intValue3 = count;
   expr2 = *(char *)(count + 0x110);
   intValue1 = count + 0x20;
-  expr = VarString_HasExpr(intValue1);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(intValue1));
   if (expr != '\0') {
-    floatValue9 = (long double)VarString_EvalReal(intValue1,intValue3);
+    floatValue9 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(intValue1), (Task *)(uintptr_t)(intValue3));
     stackUint_c = (uint64_t)ROUND(floatValue9);
     *(uint8_t *)(intValue3 + 0x110) = (uint8_t)stackUint_c;
   }
@@ -118,22 +119,23 @@ uint32_t ConditionalContainer_Run(int32_t count)
   }
   if (*(char *)(intValue3 + 0x110) != '\0') {
     if (expr2 == '\0') {
-      expr2 = VarString_HasExpr(intValue3 + 0x70);
+      expr2 = VarString_HasExpr((VarString *)(uintptr_t)(intValue3 + 0x70));
       if (expr2 == '\0') {
-        return 0;
+        return;
       }
-      VarString_EvalReal(intValue3 + 0x70,intValue3);
-      return 0;
+      VarString_EvalReal((VarString *)(uintptr_t)(intValue3 + 0x70), (Task *)(uintptr_t)(intValue3));
+      return;
     }
     if (*(char *)(intValue3 + 0x110) != '\0') {
-      return 0;
+      return;
     }
   }
   if (expr2 != '\0') {
-    expr2 = VarString_HasExpr(intValue3 + 0xc0);
+    expr2 = VarString_HasExpr((VarString *)(uintptr_t)(intValue3 + 0xc0));
     if (expr2 != '\0') {
-      VarString_EvalReal(intValue3 + 0xc0,intValue3);
+      VarString_EvalReal((VarString *)(uintptr_t)(intValue3 + 0xc0), (Task *)(uintptr_t)(intValue3));
     }
   }
-  return 0;
+  return;
+
 }

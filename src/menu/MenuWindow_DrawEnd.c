@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_DrawEnd
  * Module    : menu
- * Signature : uint32_t MenuWindow_DrawEnd(int32_t weight, double fill, double alpha, int32_t focused)
+ * Signature : void MenuWindow_DrawEnd(MenuWindow * w, float arg2, float arg3, int arg4)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_DrawEnd(int32_t weight, double fill, double alpha, int32_t focused)
+void MenuWindow_DrawEnd(MenuWindow * w, float arg2, float arg3, int arg4)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  double fill = (double)(arg2);
+  double alpha = (double)(arg3);
+  int32_t focused = (int32_t)(arg4);
   int32_t intValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -98,6 +102,7 @@ uint32_t MenuWindow_DrawEnd(int32_t weight, double fill, double alpha, int32_t f
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_c8);
-  Draw_RectA((float)mode,(float)mode2,(float)intValue1,(float)intValue2,0,0,0,fill * alpha,0x80000,0);
-  return 0;
+  Draw_RectA((float)((float)mode), (float)((float)mode2), (float)((float)intValue1), (float)((float)intValue2), (float)(0), (float)(0), (float)(0), (float)(fill * alpha), (int)(0x80000), (int)(0));
+  return;
+
 }

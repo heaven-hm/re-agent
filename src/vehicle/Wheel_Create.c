@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Create
  * Module    : vehicle
- * Signature : uint32_t Wheel_Create(int32_t weight, uint32_t * valueA)
+ * Signature : void Wheel_Create(Wheel * w, MagicCreateArg * a)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Wheel_Create(int32_t weight, uint32_t * valueA)
+void Wheel_Create(Wheel * w, MagicCreateArg * a)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   int16_t type;
   int32_t find;
@@ -26,9 +28,9 @@ uint32_t Wheel_Create(int32_t weight, uint32_t * valueA)
   uint32_t * uintPtr7;
   long double radius;
 
-  find = VirModel_Find(*valueA);
+  find = VirModel_Find((const char *)(uintptr_t)(*valueA));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*valueA);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *valueA);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -74,7 +76,7 @@ uint32_t Wheel_Create(int32_t weight, uint32_t * valueA)
     uintPtr6 = uintPtr6 + 1;
     uintPtr7 = uintPtr7 + 1;
   }
-  find2 = PhysicsObjType_Find(*valueA);
+  find2 = PhysicsObjType_Find((const char *)(uintptr_t)(*valueA));
   *(uint32_t *)(weight + 0x14c) = find2;
   *(uint32_t *)(weight + 0x13c) = 0;
   *(uint32_t *)(weight + 0x140) = 0;
@@ -89,5 +91,6 @@ uint32_t Wheel_Create(int32_t weight, uint32_t * valueA)
     *(uint8_t *)(find + 0x75c + *(int32_t *)(weight + 0x148) * 0x1c) = 1;
   }
   *(uint8_t *)(weight + 0x150) = 0;
-  return 0;
+  return;
+
 }

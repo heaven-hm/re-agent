@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SetWeaponAngles
  * Module    : human
- * Signature : uint32_t HumanView_SetWeaponAngles(int32_t vector, uint32_t pitch, uint32_t yaw)
+ * Signature : void HumanView_SetWeaponAngles(HumanView * v, float arg2, float arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,15 @@
  */
 #include "human.h"
 
-uint32_t HumanView_SetWeaponAngles(int32_t vector, uint32_t pitch, uint32_t yaw)
+void HumanView_SetWeaponAngles(HumanView * v, float arg2, float arg3)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  uint32_t pitch = (uint32_t)(arg2);
+  uint32_t yaw = (uint32_t)(arg3);
   *(uint32_t *)(vector + 0x1d0) = pitch;
   *(uint32_t *)(vector + 0x1dc) = yaw;
   *(uint32_t *)(vector + 0x1cc) = pitch;
   *(uint32_t *)(vector + 0x1d8) = yaw;
-  return 0;
+  return;
+
 }

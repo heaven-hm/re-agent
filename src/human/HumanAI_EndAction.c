@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_EndAction
  * Module    : human
- * Signature : uint32_t HumanAI_EndAction(uint32_t aiState, int32_t valueA)
+ * Signature : void HumanAI_EndAction(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_EndAction(uint32_t aiState, int32_t valueA)
+void HumanAI_EndAction(HumanAI * ai, AIAction * a)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   if (*(CodePointer **)(valueA + 0x20) != (CodePointer *)0x0) {
     (**(CodePointer **)(valueA + 0x20))(aiState,valueA);
   }
-  List_Remove(valueA);
+  List_Remove((Node *)(uintptr_t)(valueA));
   *(uint8_t *)(valueA + 0x2c) = 0;
   if (*(int32_t *)(valueA + 0x28) != 0) {
-    HumanAI_FreeParam(aiState,*(int32_t *)(valueA + 0x28));
+    HumanAI_FreeParam((HumanAI *)(uintptr_t)(aiState), (Node *)(uintptr_t)(*(int32_t *)(valueA + 0x28)));
   }
-  return 0;
+  return;
+
 }

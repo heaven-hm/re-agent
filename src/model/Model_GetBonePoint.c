@@ -3,7 +3,7 @@
  *
  * Name      : Model_GetBonePoint
  * Module    : model
- * Signature : uint32_t Model_GetBonePoint(uint32_t * out, int32_t task, int32_t index, uint32_t name)
+ * Signature : void Model_GetBonePoint(int * arg1, ModelTask * t, int i, const char * arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "model.h"
 
-uint32_t Model_GetBonePoint(uint32_t * out, int32_t task, int32_t index, uint32_t name)
+void Model_GetBonePoint(int * arg1, ModelTask * t, int i, const char * arg4)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t index = (int32_t)(i);
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg4));
   char charValue1;
   uint32_t type;
   uint32_t * find;
@@ -24,17 +28,17 @@ uint32_t Model_GetBonePoint(uint32_t * out, int32_t task, int32_t index, uint32_
   uint16_t extraOutVar;
 
   type = RigidDynCubeObj_GetType();
-  charValue1 = TaskType_IsA(*(uint16_t *)(task + 0x1c),type);
+  charValue1 = TaskType_IsA((uint16_t)(*(uint16_t *)(task + 0x1c)), (uint16_t)(type));
   if (charValue1 == '\0') {
     type = BoneDynCubeObj_GetType();
-    charValue1 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(task + 0x1c)) & 0xFFFFULL))),type);
+    charValue1 = TaskType_IsA((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(task + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type));
     if (charValue1 != '\0') {
-      find = (uint32_t *)VirModel_Find(name);
+      find = (uint32_t *)VirModel_Find((const char *)(uintptr_t)(name));
       if (find != (uint32_t *)0x0) {
-        vertexCount = ModelLod_GetVertexCount(*find);
+        vertexCount = ModelLod_GetVertexCount((ModelLod *)(uintptr_t)(*find));
         if (index < vertexCount) {
           Mesh3D_GetBoneWorldVertex(out,task,index,name);
-          return 0;
+          return;
         }
       }
     }
@@ -45,5 +49,6 @@ uint32_t Model_GetBonePoint(uint32_t * out, int32_t task, int32_t index, uint32_
   out[1] = 0;
   out[3] = 0;
   out[5] = 0;
-  return 0;
+  return;
+
 }

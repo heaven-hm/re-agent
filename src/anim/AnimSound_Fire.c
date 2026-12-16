@@ -3,7 +3,7 @@
  *
  * Name      : AnimSound_Fire
  * Module    : anim
- * Signature : uint32_t AnimSound_Fire(uint32_t task, uint32_t * filePtr)
+ * Signature : void AnimSound_Fire(Task * t, AnimSoundFire * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimSound_Fire(uint32_t task, uint32_t * filePtr)
+void AnimSound_Fire(Task * t, AnimSoundFire * f)
 {
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(f));
   uint32_t dynamic;
   int32_t intValue2;
 
@@ -25,12 +27,13 @@ uint32_t AnimSound_Fire(uint32_t task, uint32_t * filePtr)
     dynamic = Level_GetDynamic();
     intValue2 = Sound_Play(dynamic,intValue2);
     if (intValue2 != 0) {
-      Sound_SetPos(intValue2,filePtr[2]);
-      return 0;
+      Sound_SetPos((Task *)(uintptr_t)(intValue2), (Vec3d *)(uintptr_t)(filePtr[2]));
+      return;
     }
   }
   else {
     Sound_Play(*filePtr,intValue2);
   }
-  return 0;
+  return;
+
 }

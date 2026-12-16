@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_ForwardPointer
  * Module    : menu
- * Signature : uint32_t MenuItem_ForwardPointer(int32_t item, uint32_t arg)
+ * Signature : void MenuItem_ForwardPointer(MenuItem * arg1, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_ForwardPointer(int32_t item, uint32_t arg)
+void MenuItem_ForwardPointer(MenuItem * arg1, void * arg2)
 {
+  int32_t item = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t * ptrVal1;
   uint32_t pointerEvent;
   uint32_t * uintPtr3;
@@ -43,5 +45,6 @@ uint32_t MenuItem_ForwardPointer(int32_t item, uint32_t arg)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

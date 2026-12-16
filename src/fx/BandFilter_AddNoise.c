@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_AddNoise
  * Module    : fx
- * Signature : uint32_t BandFilter_AddNoise(int32_t task)
+ * Signature : void BandFilter_AddNoise(BandFilter * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t BandFilter_AddNoise(int32_t task)
+void BandFilter_AddNoise(BandFilter * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t entryOffset;
@@ -29,7 +30,7 @@ uint32_t BandFilter_AddNoise(int32_t task)
   intValue5 = localVar_8;
   if (0 < localVar_8) {
     do {
-      floatValue6 = (long double)Random_Float(&globalData_00935bf0);
+      floatValue6 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00935bf0));
       localVar_8 = (int32_t)(int64_t)ROUND(floatValue6 * (long double)-256.0);
       uintPtr4 = &globalData_00935c10 + -localVar_8;
       uintValue1 = *uintPtr4;
@@ -37,7 +38,7 @@ uint32_t BandFilter_AddNoise(int32_t task)
       *uintPtr4 = (int32_t)uintValue1 >> 8;
       *uintPtr4 = (int32_t)uintValue1 >> 0x10;
       *uintPtr4 = (int32_t)uintValue1 >> 0x18;
-      floatValue6 = (long double)Random_Float(&globalData_00935bf0);
+      floatValue6 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00935bf0));
       localVar_8 = (int32_t)(int64_t)ROUND((long double)((int32_t)uintValue1 >> 0x10 & 0xff) * floatValue6);
       entryOffset = localVar_8 * 0x100;
       localVar_8 = (int32_t)(int64_t)ROUND((long double)((int32_t)uintValue1 >> 8 & 0xff) * floatValue6);
@@ -47,5 +48,6 @@ uint32_t BandFilter_AddNoise(int32_t task)
       *uintPtr4 = (entryOffset * 0x100 + localVar_8) * 0x100;
     } while (intValue5 != 0);
   }
-  return 0;
+  return;
+
 }

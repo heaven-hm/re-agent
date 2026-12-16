@@ -3,7 +3,7 @@
  *
  * Name      : PlaceExplosiveTBA_CheckAim
  * Module    : placeexplosivetba
- * Signature : uint32_t PlaceExplosiveTBA_CheckAim(int32_t task, int32_t valueA)
+ * Signature : void PlaceExplosiveTBA_CheckAim(PlaceExplosive * t, AimArg * a)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "placeexplosivetba.h"
 
-uint32_t PlaceExplosiveTBA_CheckAim(int32_t task, int32_t valueA)
+void PlaceExplosiveTBA_CheckAim(PlaceExplosive * t, AimArg * a)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   float floatValue1;
   int32_t intValue2;
   double * doublePtr3;
@@ -42,7 +44,7 @@ uint32_t PlaceExplosiveTBA_CheckAim(int32_t task, int32_t valueA)
     apdStack_70[3] = &stackDouble_30;
     stackInt_60 = task;
     apdStack_70[2] = (double *)0x438a06;
-    Model_GetPoint();
+    Model_GetPoint((int *)(uintptr_t)((int *)0), (ModelTask *)(uintptr_t)((ModelTask *)0), (int)((int)0));
     stackDouble_30 = stackDouble_30 + *(double *)(task + 0x20);
     apdStack_70[2] = &stackDouble_48;
     stackDouble_28 = stackDouble_28 + *(double *)(task + 0x28);
@@ -51,7 +53,7 @@ uint32_t PlaceExplosiveTBA_CheckAim(int32_t task, int32_t valueA)
     stackDouble_40 = stackDouble_28 - *(double *)(valueA + 0x10);
     stackDouble_38 = stackDouble_20 - *(double *)(valueA + 0x18);
     apdStack_70[1] = (double *)0x438a56;
-    floatValue6 = (long double)Vec3d_Length();
+    floatValue6 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)((const Vec3d *)0));
     if ((floatValue6 < (long double)*(float *)(task + 0x2a8) * (long double)4096.0) &&
        (*(int32_t *)(valueA + 0x80) == 0)) {
       stackDouble_18 = (double)(*(float *)(valueA + 0x20) * (float)stackDouble_48 +
@@ -135,10 +137,11 @@ uint32_t PlaceExplosiveTBA_CheckAim(int32_t task, int32_t valueA)
           *(int32_t *)(valueA + 0x80) = task;
           *(float *)(valueA + 0x74) = (float)floatValue7;
           *(float *)(valueA + 0x70) = (float)floatValue6;
-          return 0;
+          return;
         }
       }
     }
   }
-  return 0;
+  return;
+
 }

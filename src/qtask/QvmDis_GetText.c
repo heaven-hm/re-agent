@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_GetText
  * Module    : qtask
- * Signature : int32_t QvmDis_GetText(int32_t task, int32_t index)
+ * Signature : const char * QvmDis_GetText(QvmTable * t, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "qtask.h"
 
-int32_t QvmDis_GetText(int32_t task, int32_t index)
+const char * QvmDis_GetText(QvmTable * t, int arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t index = (int32_t)(arg2);
   int32_t intValue1;
 
   if ((index < *((int32_t *)igi_ptr((uintptr_t)((task + 8))))) &&
      (intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0x10)))) + index * 4)))), intValue1 < *((int32_t *)igi_ptr((uintptr_t)((task + 0xc)))))) {
-    return *((int32_t *)igi_ptr((uintptr_t)((task + 0x14)))) + intValue1;
+    return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((task + 0x14)))) + intValue1)))));
   }
-  return 0;
+  return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+
 }

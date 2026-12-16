@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_ParseArgsHandler
  * Module    : weapon
- * Signature : uint32_t Grenade_ParseArgsHandler(uint32_t type, uint32_t * message)
+ * Signature : void Grenade_ParseArgsHandler(void * arg1, GrenadeArgsMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_ParseArgsHandler(uint32_t type, uint32_t * message)
+void Grenade_ParseArgsHandler(void * arg1, GrenadeArgsMsg * msg)
 {
+  uint32_t type = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   uint32_t uintValue2;
   float * floatPtr3;
@@ -26,9 +28,10 @@ uint32_t Grenade_ParseArgsHandler(uint32_t type, uint32_t * message)
   intValue1 = message[2];
   uintValue2 = message[1];
   floatPtr3 = (float *)*message;
-  argReal = (long double)Script_GetArgReal(uintValue2,intValue1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(uintValue2), (int)(intValue1));
   *floatPtr3 = (float)argReal;
-  argInt = (float)Script_GetArgInt(uintValue2,intValue1 + 1);
+  argInt = (float)Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue2), (int)(intValue1 + 1));
   floatPtr3[1] = argInt;
-  return 0;
+  return;
+
 }

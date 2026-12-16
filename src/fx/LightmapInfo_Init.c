@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_Init
  * Module    : fx
- * Signature : uint32_t LightmapInfo_Init(void)
+ * Signature : void LightmapInfo_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t LightmapInfo_Init(void)
+void LightmapInfo_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -61,7 +61,7 @@ uint32_t LightmapInfo_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f040) & 0xFFFFULL))),rootType);
   rootType = Param_GetTableEvent(LightmapInfo_GetParams);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054f040) & 0xFFFFULL))),rootType);
-  globalData_00a83b3c = ParamTable_New(0x15);
+  globalData_00a83b3c = ParamTable_New((int)(0x15));
   rootType = Param_Real32(7,&globalData_0054f050);
   ParamTable_Add(globalData_00a83b3c,localVar_e0,localVar_54,rootType);
   rootType = Param_Int32(7,0);
@@ -106,12 +106,12 @@ uint32_t LightmapInfo_Init(void)
   ParamTable_Add(globalData_00a83b3c,localVar_e0,localVar_30,rootType);
   Pool_Init(&globalData_00a83a00,4,1000,0);
   Pool_Init(&globalData_00a83cf8,4,100,0);
-  Random_Init(&globalData_00a83b30);
+  Random_Init((Random *)(uintptr_t)(&globalData_00a83b30));
   localVar_fc = 0;
   uintPtr4 = &globalData_00a83c58;
   do {
-    Matrix_SetRotX(uintPtr4,0x3fc90fdb);
-    Matrix_RotateEuler(uintPtr4,uintPtr4,0,(float)localVar_fc * 1.5707964,0);
+    Matrix_SetRotX((Matrix *)(uintptr_t)(uintPtr4), (float)(0x3fc90fdb));
+    Matrix_RotateEuler((Matrix *)(uintptr_t)(uintPtr4), (const Matrix *)(uintptr_t)(uintPtr4), (float)(0), (float)((float)localVar_fc * 1.5707964), (float)(0));
     uintPtr4 = uintPtr4 + 0x28;
     localVar_fc = localVar_fc + 1;
   } while ((int32_t)uintPtr4 < 0xa83cf8);
@@ -131,8 +131,8 @@ uint32_t LightmapInfo_Init(void)
   localVar_f4 = 0;
   localVar_f0 = 0x435c0000;
   localVar_ec = 0x42f00000;
-  Scene_Init(&globalData_00a83980,0x100);
-  Scene_SetRect(&globalData_00a83980,&localVar_f8);
+  Scene_Init((Scene *)(uintptr_t)(&globalData_00a83980), (int)(0x100));
+  Scene_SetRect((Scene *)(uintptr_t)(&globalData_00a83980), (const float *)(uintptr_t)(&localVar_f8));
   globalData_00a83b28 = Mem_Alloc(0x40000,4);
   intValue2 = 0;
   do {
@@ -140,5 +140,6 @@ uint32_t LightmapInfo_Init(void)
     *(uint32_t *)(intValue2 + globalData_00a83b28) = 0xffffffff;
     intValue2 = intValue3;
   } while (intValue3 < 0x40000);
-  return 0;
+  return;
+
 }

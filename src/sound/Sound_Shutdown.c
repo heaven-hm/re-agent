@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Shutdown
  * Module    : sound
- * Signature : uint32_t Sound_Shutdown(void)
+ * Signature : void Sound_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-uint32_t Sound_Shutdown(void)
+void Sound_Shutdown(void)
 {
   Stream_Close();
   Sound_ShutdownDirectSound();
@@ -24,5 +24,6 @@ uint32_t Sound_Shutdown(void)
     CD_Stop();
     mciSendCommandA(globalData_005ca130,0x804,0,0);
   }
-  return 0;
+  return;
+
 }

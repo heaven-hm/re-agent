@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetTasks
  * Module    : sound
- * Signature : uint32_t Sound_GetTasks(void)
+ * Signature : QTaskList * Sound_GetTasks(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "sound.h"
 
-uint32_t Sound_GetTasks(void)
+QTaskList * Sound_GetTasks(void)
 {
-  return globalData_00a5e60c;
+  return (QTaskList *)igi_guest_ptr((uint32_t)(globalData_00a5e60c));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Init
  * Module    : modelviewbox
- * Signature : uint32_t ModelViewBox_Init(void)
+ * Signature : void ModelViewBox_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "modelviewbox.h"
 
-uint32_t ModelViewBox_Init(void)
+void ModelViewBox_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -44,10 +44,11 @@ uint32_t ModelViewBox_Init(void)
   TaskType_SetHandler2(globalData_0053b854,type);
   _globalData_0057bc30 = 0;
   _globalData_0057bc34 = 0x280;
-  globalData_0057bc28 = ParamTable_New(2);
+  globalData_0057bc28 = ParamTable_New((int)(2));
   type = Param_Int32(7,&globalData_0057bc30);
   ParamTable_Add(globalData_0057bc28,localVar_c8,localVar_a0,type);
   type = Param_Int32(7,&globalData_0057bc30);
   ParamTable_Add(globalData_0057bc28,localVar_c8,localVar_9c,type);
-  return 0;
+  return;
+
 }

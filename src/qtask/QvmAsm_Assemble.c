@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_Assemble
  * Module    : qtask
- * Signature : uint32_t QvmAsm_Assemble(uint32_t path, uint32_t source)
+ * Signature : int QvmAsm_Assemble(const char * arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 0.967, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t QvmAsm_Assemble(uint32_t path, uint32_t source)
+int QvmAsm_Assemble(const char * arg1, const char * arg2)
 {
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t source = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint8_t * uintPtr1;
   char charValue2;
   uint32_t * uintPtr3;
@@ -92,7 +94,7 @@ uint32_t QvmAsm_Assemble(uint32_t path, uint32_t source)
   uint8_t localVar_188 [392];
 
   intValue11 = 0;
-  open_004B1510 = Regex_Match(0,0,string_text_00547970,path,0);
+  open_004B1510 = Regex_Match((int *)(uintptr_t)(0), (int *)(uintptr_t)(0), (const char *)(uintptr_t)(string_text_00547970), (const char *)(uintptr_t)(path), (int)(0));
   if (open_004B1510 == 0) {
     localVar_554[0] = string_LOCAL_qvmbin_tmp_0054794c[0];
     localVar_554[1] = string_LOCAL_qvmbin_tmp_0054794c[1];
@@ -113,39 +115,39 @@ uint32_t QvmAsm_Assemble(uint32_t path, uint32_t source)
     localVar_544 = string_LOCAL_qvmbin_tmp_0054794c[0x10];
   }
   else {
-    Regex_Substitute(localVar_554,0x104,string_0qvmbin_tmp_00547960,path);
+    Regex_Substitute((char *)(uintptr_t)(localVar_554), (int)(0x104), (const char *)(uintptr_t)(string_0qvmbin_tmp_00547960), (const char *)(uintptr_t)(path));
   }
   globalData_00a43ed0 = 0;
   open_004B1510 = File_Open_004B1510(path,&globalData_00538354);
   localVar_644 = open_004B1510;
   if (open_004B1510 == 0) {
     Asm_Error(localVar_620,string_Failed_to_open_file_s_for_wri_0054775c,path);
-    return globalData_00a43ed0;
+    return (int)(globalData_00a43ed0);
   }
-  intValue6 = Resource_Exists(source);
+  intValue6 = Resource_Exists((const char *)(uintptr_t)(source));
   if (intValue6 == 0) {
     Asm_Error(localVar_620,string_Failed_to_load_assembler_source_f_00547784,source);
-    File_Close(localVar_644);
-    return globalData_00a43ed0;
+    File_Close((File *)(uintptr_t)(localVar_644));
+    return (int)(globalData_00a43ed0);
   }
   uintValue7 = Resource_Load(source,&localVar_5c8);
   localVar_5d0 = uintValue7;
   QvmAsm_Log(string_Initialising_parser_00547934);
-  QvmLex_InitRules(localVar_634);
-  QvmLex_AddRule(localVar_634,string_t_n_r_00547928,1,1);
-  QvmLex_AddRule(localVar_634,string_text_00547914,2,1);
-  QvmLex_AddRule(localVar_634,string_a_zA_Z_a_zA_Z0_9_005478fc,10,1);
-  QvmLex_AddRule(localVar_634,string_0_9_0_9_005478e8,5,1);
-  QvmLex_AddRule(localVar_634,&globalData_005478e4,6,1);
-  QvmLex_AddRule(localVar_634,&globalData_005478e0,7,1);
-  QvmLex_AddRule(localVar_634,&globalData_005478dc,8,1);
-  QvmLex_AddRule(localVar_634,string_0x_0_9a_fA_F_005478cc,3,1);
-  QvmLex_AddRule(localVar_634,string_0_9a_zA_Z_005478bc,0xb,1);
-  QvmLex_AddRule(localVar_634,string_0_9a_zA_Z_005478ac,0xc,1);
-  QvmLex_AddRule(localVar_634,string_a_zA_Z_a_zA_Z0_9_00547894,9,0);
-  QvmLex_AddRule(localVar_634,string_0_9_00547888,4,0);
+  QvmLex_InitRules((List *)(uintptr_t)(localVar_634));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(string_t_n_r_00547928), (int)(1), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(string_text_00547914), (int)(2), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(string_a_zA_Z_a_zA_Z0_9_005478fc), (int)(10), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(string_0_9_0_9_005478e8), (int)(5), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(&globalData_005478e4), (int)(6), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(&globalData_005478e0), (int)(7), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(&globalData_005478dc), (int)(8), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(string_0x_0_9a_fA_F_005478cc), (int)(3), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(string_0_9a_zA_Z_005478bc), (int)(0xb), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(string_0_9a_zA_Z_005478ac), (int)(0xc), (int)(1));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(string_a_zA_Z_a_zA_Z0_9_00547894), (int)(9), (int)(0));
+  QvmLex_AddRule((List *)(uintptr_t)(localVar_634), (const char *)(uintptr_t)(string_0_9_00547888), (int)(4), (int)(0));
   Reader_InitMem(localVar_574,uintValue7,localVar_5c8);
-  QvmLex_Init(localVar_588,localVar_634,localVar_574);
+  QvmLex_Init((QvmLexer *)(uintptr_t)(localVar_588), (List *)(uintptr_t)(localVar_634), (QvmReader *)(uintptr_t)(localVar_574));
   localVar_60c = localVar_450;
   ptrVal16 = localVar_620;
   for (intValue6 = 0x14; intValue6 != 0; intValue6 = intValue6 + -1) {
@@ -168,10 +170,10 @@ uint32_t QvmAsm_Assemble(uint32_t path, uint32_t source)
   localVar_5f0 = 0;
   localVar_5d8 = 0;
   localVar_620[4] = open_004B1510;
-  create = SymbolTable_Create(0x12ccb);
+  create = SymbolTable_Create((unsigned int)(0x12ccb));
   bytePtr12 = localVar_188;
   do {
-    Qvm_CallHandler(intValue11,1,localVar_628,0);
+    Qvm_CallHandler((int)(intValue11), (int)(1), (void *)(uintptr_t)(localVar_628), (void *)(uintptr_t)(0));
     uintValue9 = 0xffffffff;
     ptrVal16 = localVar_628;
     do {
@@ -207,12 +209,12 @@ uint32_t QvmAsm_Assemble(uint32_t path, uint32_t source)
     QvmAsm_Log(string_Assembling_0054787c);
     localVar_620[3] = 2;
     localVar_620[4] = open_004B1510;
-    open_004B1510 = Asm_NextToken(localVar_450,localVar_588);
+    open_004B1510 = Asm_NextToken((void *)(uintptr_t)(localVar_450), (void *)(uintptr_t)(localVar_588));
     byteValue4 = localVar_448[0];
     while ((open_004B1510 != 0 && (localVar_620[1] == 0))) {
       localVar_448[0] = byteValue4;
       if (localVar_18c == 10) {
-        open_004B1510 = Asm_DefineLabel(localVar_620,localVar_448);
+        open_004B1510 = Asm_DefineLabel((QvmAsm *)(uintptr_t)(localVar_620), (const char *)(uintptr_t)(localVar_448));
         if (open_004B1510 != 0) {
           *(uint32_t *)(open_004B1510 + 0x14) = 1;
           *(int32_t *)(open_004B1510 + 0x18) = localVar_638;
@@ -253,7 +255,7 @@ label_004bb695:
           if (intValue11 == 0) {
             if (open_004B1510 < 0x31) {
               localVar_63c = 0;
-              Qvm_CallHandler(open_004B1510,localVar_620[3],&localVar_63c,localVar_620);
+              Qvm_CallHandler((int)(open_004B1510), (int)(localVar_620[3]), (void *)(uintptr_t)(&localVar_63c), (void *)(uintptr_t)(localVar_620));
               localVar_638 = localVar_638 + localVar_63c;
               localVar_620[0] = localVar_638;
               goto label_004bb6c4;
@@ -267,16 +269,16 @@ label_004bb695:
         Asm_Error(localVar_620,string_Unknown_opcode_s_00547868,localVar_448);
       }
 label_004bb6c4:
-      open_004B1510 = Asm_NextToken(localVar_450,localVar_588);
+      open_004B1510 = Asm_NextToken((void *)(uintptr_t)(localVar_450), (void *)(uintptr_t)(localVar_588));
       byteValue4 = localVar_448[0];
     }
-    File_Close(localVar_640);
+    File_Close((File *)(uintptr_t)(localVar_640));
     if (localVar_620[1] == 0) {
-      open_004B1510 = File_Load(localVar_554,&localVar_5cc);
+      open_004B1510 = File_Load((const char *)(uintptr_t)(localVar_554), (int *)(uintptr_t)(&localVar_5cc));
       localVar_63c = open_004B1510;
       if (open_004B1510 != 0) {
         if (localVar_5cc != localVar_638) {
-          Error_Show(string_INTERNAL_ERROR_QVMAsm_bin_file_s_00547818);
+          Error_Show((const char *)(uintptr_t)(string_INTERNAL_ERROR_QVMAsm_bin_file_s_00547818));
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
@@ -301,14 +303,14 @@ label_004bb6c4:
                 uintValue9 = uintValue9 + 1;
                 *(uint8_t *)(open_004B1510 + localVar_63c) = *uintPtr1;
               } while (uintValue9 < 4);
-              List_Remove(uintPtr3);
-              Mem_Free(uintPtr3);
+              List_Remove((Node *)(uintptr_t)(uintPtr3));
+              Mem_Free((void *)(uintptr_t)(uintPtr3));
               uintPtr3 = uintPtr17;
               ptrVal15 = localVar_640;
             }
-            SymbolTable_Remove(create,ptrVal16 + 7);
-            List_Remove(ptrVal16);
-            Mem_Free(ptrVal16);
+            SymbolTable_Remove((SymbolTable *)(uintptr_t)(create), (const char *)(uintptr_t)(ptrVal16 + 7));
+            List_Remove((Node *)(uintptr_t)(ptrVal16));
+            Mem_Free((void *)(uintptr_t)(ptrVal16));
             localVar_640 = (int32_t *)*ptrVal15;
             ptrVal16 = ptrVal15;
           } while (localVar_640 != (int32_t *)0x0);
@@ -330,8 +332,8 @@ label_004bb6c4:
             uintValue9 = uintValue9 + 1;
             *(uint8_t *)(intValue11 + open_004B1510) = *uintPtr1;
           } while (uintValue9 < 4);
-          List_Remove(uintPtr3);
-          Mem_Free(uintPtr3);
+          List_Remove((Node *)(uintptr_t)(uintPtr3));
+          Mem_Free((void *)(uintptr_t)(uintPtr3));
           uintPtr17 = (uint32_t *)*uintPtr14;
           intValue11 = localVar_644;
           uintPtr3 = uintPtr14;
@@ -462,7 +464,7 @@ label_004bb6c4:
           uintPtr3 = uintPtr14;
         }
         File_Write(intValue11,open_004B1510,localVar_638);
-        File_Unload(open_004B1510);
+        File_Unload((void *)(uintptr_t)(open_004B1510));
         goto label_004bbaa2;
       }
     }
@@ -473,24 +475,24 @@ label_004bbaa2:
   uintPtr17 = (uint32_t *)*localVar_5f4;
   uintPtr3 = localVar_5f4;
   while (uintPtr14 = uintPtr17, uintPtr14 != (uint32_t *)0x0) {
-    List_Remove(uintPtr3);
-    Mem_Free(uintPtr3);
+    List_Remove((Node *)(uintptr_t)(uintPtr3));
+    Mem_Free((void *)(uintptr_t)(uintPtr3));
     uintPtr3 = uintPtr14;
     uintPtr17 = (uint32_t *)*uintPtr14;
   }
   uintPtr17 = (uint32_t *)(uintptr_t)(int64_t)(*localVar_5e8);
   uintPtr3 = localVar_5e8;
   while (uintPtr14 = uintPtr17, uintPtr14 != (uint32_t *)0x0) {
-    List_Remove(uintPtr3);
-    Mem_Free(uintPtr3);
+    List_Remove((Node *)(uintptr_t)(uintPtr3));
+    Mem_Free((void *)(uintptr_t)(uintPtr3));
     uintPtr3 = uintPtr14;
     uintPtr17 = (uint32_t *)*uintPtr14;
   }
   uintPtr17 = (uint32_t *)*localVar_5dc;
   uintPtr3 = localVar_5dc;
   while (uintPtr14 = uintPtr17, uintPtr14 != (uint32_t *)0x0) {
-    List_Remove(uintPtr3);
-    Mem_Free(uintPtr3);
+    List_Remove((Node *)(uintptr_t)(uintPtr3));
+    Mem_Free((void *)(uintptr_t)(uintPtr3));
     uintPtr3 = uintPtr14;
     uintPtr17 = (uint32_t *)*uintPtr14;
   }
@@ -500,22 +502,23 @@ label_004bbaa2:
     uintPtr3 = (uint32_t *)ptrVal16[2];
     for (uintPtr17 = *(uint32_t **)ptrVal16[2]; uintPtr17 != (uint32_t *)0x0;
         uintPtr17 = (uint32_t *)*uintPtr17) {
-      List_Remove(uintPtr3);
-      Mem_Free(uintPtr3);
+      List_Remove((Node *)(uintptr_t)(uintPtr3));
+      Mem_Free((void *)(uintptr_t)(uintPtr3));
       uintPtr3 = uintPtr17;
     }
-    SymbolTable_Remove(create,ptrVal16 + 7);
-    List_Remove(ptrVal16);
-    Mem_Free(ptrVal16);
+    SymbolTable_Remove((SymbolTable *)(uintptr_t)(create), (const char *)(uintptr_t)(ptrVal16 + 7));
+    List_Remove((Node *)(uintptr_t)(ptrVal16));
+    Mem_Free((void *)(uintptr_t)(ptrVal16));
     ptrVal16 = localVar_640;
     ptrVal15 = (int32_t *)*localVar_640;
   }
-  SymbolTable_Destroy(create);
-  File_Delete(localVar_554);
-  Reader_Free(localVar_574);
-  QvmLex_Free(localVar_588);
-  ParamEnum_Free(localVar_634);
-  Resource_Flush(localVar_5d0);
-  File_Close(intValue11);
-  return globalData_00a43ed0;
+  SymbolTable_Destroy((SymbolTable *)(uintptr_t)(create));
+  File_Delete((const char *)(uintptr_t)(localVar_554));
+  Reader_Free((Reader *)(uintptr_t)(localVar_574));
+  QvmLex_Free((QvmLexer *)(uintptr_t)(localVar_588));
+  ParamEnum_Free((ParamEnum *)(uintptr_t)(localVar_634));
+  Resource_Flush((void *)(uintptr_t)(localVar_5d0));
+  File_Close((File *)(uintptr_t)(intValue11));
+  return (int)(globalData_00a43ed0);
+
 }

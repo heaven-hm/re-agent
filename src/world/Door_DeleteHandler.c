@@ -3,7 +3,7 @@
  *
  * Name      : Door_DeleteHandler
  * Module    : world
- * Signature : uint32_t Door_DeleteHandler(int32_t data)
+ * Signature : void Door_DeleteHandler(Door * d)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,28 @@
  */
 #include "world.h"
 
-uint32_t Door_DeleteHandler(int32_t data)
+void Door_DeleteHandler(Door * d)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
   uint32_t taskList0;
   int32_t deactivateEvent;
 
-  taskList0 = Game_GetTaskList0(data);
-  QTaskList_Remove(taskList0);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
   if (*(int32_t *)(data + 0xe8) != 0) {
-    Task_Delete(*(int32_t *)(data + 0xe8));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(data + 0xe8)));
   }
-  deactivateEvent = Task_GetId(data);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(data));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(data + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(data + 0x1c)])(data);
     }
   }
-  VarString_Free(data + 0x1a0);
-  VarString_Free(data + 0x1f0);
-  VarString_Free(data + 0x240);
+  VarString_Free((VarString *)(uintptr_t)(data + 0x1a0));
+  VarString_Free((VarString *)(uintptr_t)(data + 0x1f0));
+  VarString_Free((VarString *)(uintptr_t)(data + 0x240));
   DynCube_Remove(*(uint32_t *)(data + 0x68),data);
-  return 0;
+  return;
+
 }

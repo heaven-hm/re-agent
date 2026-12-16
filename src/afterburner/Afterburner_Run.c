@@ -3,7 +3,7 @@
  *
  * Name      : Afterburner_Run
  * Module    : afterburner
- * Signature : uint32_t Afterburner_Run(double object)
+ * Signature : void Afterburner_Run(Part * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "afterburner.h"
 
-uint32_t Afterburner_Run(double object)
+void Afterburner_Run(Part * o)
 {
+  double object = (double)igi_guest_addr((const void *)(o));
   int32_t * ptrVal1;
   float floatValue2;
   int32_t intValue3;
@@ -38,7 +39,7 @@ uint32_t Afterburner_Run(double object)
   if (object < 1.0) {
     object = 1.0;
   }
-  floatValue6 = (long double)Random_Float(&globalData_0057bd00);
+  floatValue6 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bd00));
   uintPtr5 = *(uint32_t **)(intValue3 + 8);
   *(float *)(intValue3 + 0x9c) = (float)(floatValue6 * (long double)0.2 + (long double)object);
   if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
@@ -59,5 +60,6 @@ uint32_t Afterburner_Run(double object)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

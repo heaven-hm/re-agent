@@ -99,7 +99,7 @@ uint32_t DynCube_SendEventLines(double param1, uint32_t param2, uint64_t param3,
   Unresolved_004A54A0();
   piStack0000002c = &iStack00000184;
   uStack00000048 = 0xffff;
-  DynCube_UpdateSlotCounts();
+  DynCube_UpdateSlotCounts((Terrain *)(uintptr_t)((Terrain *)0), (int)((int)0));
   uintValue25 = param2 & 0xff;
   if (*(int16_t *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x118 + (uintValue25 + param7 * 0xfe) * 2)) == 0) {
     return 0;
@@ -229,7 +229,7 @@ uint32_t DynCube_SendEventLines(double param1, uint32_t param2, uint64_t param3,
   if (*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + uintValue25)) != 0xff) {
     uStack00000048 = (uint16_t)(1 << (*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + uintValue25)) & 0x1f));
   }
-  DynCube_UpdateStart();
+  DynCube_UpdateStart((Terrain *)(uintptr_t)((Terrain *)0), (int)((int)0));
   uintPtr27 = *(uint32_t **)(uintptr_t)(int64_t)(((int32_t)param1 + 0x28 + param7 * 4));
   uintPtr38 = uintPtr27;
   uintPtr40 = &uStack00000114;
@@ -460,7 +460,7 @@ label_004c8d33:
                                  intValue10);
                     param3 = (uint64_t)*(uint32_t *)*ptrVal39;
                     param1 = (float)param3;
-                    intValue37 = CellMask_TestRect();
+                    intValue37 = CellMask_TestRect((CellMask *)(uintptr_t)((CellMask *)0), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0));
                     if (intValue37 == 0) goto label_004c8f71;
                   }
                   else {
@@ -482,7 +482,7 @@ label_004c8d33:
                                ROUND(((dStack00000080 - inStack00000174) + (double)uintValue15) *
                                      (double)floatValue19);
                     if (((byteValue42) && (uStack00000064 < uintValue16)) &&
-                       (intValue37 = CellMask_Test(), intValue37 == 0)) {
+                       (intValue37 = CellMask_Test((CellMask *)(uintptr_t)((CellMask *)0), (int)((int)0), (int)((int)0)), intValue37 == 0)) {
                       stackByte_5 = stackByte_5 & ~('\x01' << (byteValue23 & 0x1f));
                     }
                   }

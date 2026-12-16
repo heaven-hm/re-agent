@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoItems
  * Module    : weapon
- * Signature : uint32_t Gun_DrawAmmoItems(int32_t group, int32_t hud)
+ * Signature : void Gun_DrawAmmoItems(Gun * g, Hud * arg2)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_DrawAmmoItems(int32_t group, int32_t hud)
+void Gun_DrawAmmoItems(Gun * g, Hud * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t hud = (int32_t)igi_guest_addr((const void *)(arg2));
   uint32_t * uintPtr1;
   float floatValue2;
   float floatValue3;
@@ -45,7 +47,7 @@ uint32_t Gun_DrawAmmoItems(int32_t group, int32_t hud)
     (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)])
               (find,&localVar_1c);
   }
-  find = AmmoList_Find(localVar_1c,*uintPtr1);
+  find = AmmoList_Find((AmmoList *)(uintptr_t)(localVar_1c), (int)(*uintPtr1));
   if (find != 0) {
     uintValue8 = *(uint32_t *)(find + 4);
   }
@@ -54,18 +56,18 @@ uint32_t Gun_DrawAmmoItems(int32_t group, int32_t hud)
     mode2 = 0;
   }
   Game_DataSymbolLoad(stackBytes_10,&globalData_00540464,uintValue8);
-  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0)),stackBytes_10);
+  Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0))), (const char *)(uintptr_t)(stackBytes_10));
   floatValue2 = (float)mode * 0.984375 - 4.0;
   stackFloat_18 = floatValue2 - 8.0;
-  mode = Sprite_Width(hud + 0x11c);
+  mode = Sprite_Width((Sprite *)(uintptr_t)(hud + 0x11c));
   floatValue3 = stackFloat_18 - (float)mode;
-  mode = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0)));
+  mode = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0))));
   stackFloat_18 = (float)localVar_14 * 0.8958333 + 4.0;
-  Draw_Sprite(hud + 0x11c,floatValue3 - (float)mode,stackFloat_18,0x43000000,0x43000000,0x43000000,mode2,
-              0,0);
-  mode = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0)));
+  Draw_Sprite((const Sprite *)(uintptr_t)(hud + 0x11c), (float)(floatValue3 - (float)mode), (float)(stackFloat_18), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (int)(mode2), (int)(0), (int)(0));
+  mode = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0))));
   *(float *)(uintptr_t)(int64_t)((*(int32_t *)(hud + 0x4e0) + 4)) = floatValue2 - (float)mode;
   *(float *)(uintptr_t)(int64_t)((*(int32_t *)(hud + 0x4e0) + 8)) = stackFloat_18;
-  Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0)));
-  return 0;
+  Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0))));
+  return;
+
 }

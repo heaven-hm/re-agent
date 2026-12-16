@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Init
  * Module    : menu
- * Signature : uint32_t MenuManager_Init(void)
+ * Signature : void MenuManager_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.941, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_Init(void)
+void MenuManager_Init(void)
 {
   Unresolved_004A54A0();
-  Alias_Set();
+  Alias_Set((const char *)(uintptr_t)((const char *)0), (const char *)(uintptr_t)((const char *)0));
   Task_GetRootType();
   globalData_00539824 = TaskType_New();
   TaskType_SetHandler();
@@ -34,7 +34,7 @@ uint32_t MenuManager_Init(void)
   TaskType_SetHandler2();
   Level_GetDeactivateEvent();
   TaskType_SetHandler2();
-  globalData_0057bae0 = ParamTable_New();
+  globalData_0057bae0 = ParamTable_New((int)((int)0));
   Param_PushButton();
   ParamTable_Add();
   Param_Int32();
@@ -45,5 +45,6 @@ uint32_t MenuManager_Init(void)
   ParamTable_Add();
   Param_Bool8();
   ParamTable_Add();
-  return 0;
+  return;
+
 }

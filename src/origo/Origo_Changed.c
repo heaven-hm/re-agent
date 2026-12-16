@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Changed
  * Module    : origo
- * Signature : uint32_t Origo_Changed(int32_t object)
+ * Signature : void Origo_Changed(Origo * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "origo.h"
 
-uint32_t Origo_Changed(int32_t object)
+void Origo_Changed(Origo * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   uint32_t * uintPtr1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -70,5 +71,6 @@ uint32_t Origo_Changed(int32_t object)
   stackDouble_10 = stackDouble_10 - (double)*(int32_t *)(object + 0x120);
   stackDouble_8 = stackDouble_8 - (double)*(int32_t *)(object + 0x124);
   DynCube_Move(uintValue3,object,&stackDouble_18,0x45800000);
-  return 0;
+  return;
+
 }

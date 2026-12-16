@@ -3,7 +3,7 @@
  *
  * Name      : File_Load
  * Module    : core
- * Signature : uint32_t File_Load(uint32_t path, uint32_t * size_out)
+ * Signature : void * File_Load(const char * arg1, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t File_Load(uint32_t path, uint32_t * size_out)
+void * File_Load(const char * arg1, int * arg2)
 {
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * size_out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -28,37 +30,38 @@ uint32_t File_Load(uint32_t path, uint32_t * size_out)
   ptrVal1 = (int32_t *)File_Open_004B1510(path,&globalData_0053b604);
   if (ptrVal1 != (int32_t *)0x0) {
     if (*(int32_t *)(&globalData_009436e8 + *ptrVal1 * 0x8c) != 0) {
-      intValue2 = File_AddLoaded(uintValue3);
+      intValue2 = File_AddLoaded((const char *)(uintptr_t)(uintValue3));
       *(int32_t *)(intValue2 + 0xc) = *ptrVal1;
       uintValue3 = (**(CodePointer **)(&globalData_009436e8 + *ptrVal1 * 0x8c))(*ptrVal1,ptrVal1,&path,intValue2);
-      File_Close(ptrVal1);
+      File_Close((File *)(uintptr_t)(ptrVal1));
       if (size_out != (uint32_t *)0x0) {
         *size_out = path;
       }
-      return uintValue3;
+      return (void *)igi_guest_ptr((uint32_t)(uintValue3));
     }
-    size = File_GetSize(ptrVal1);
+    size = File_GetSize((File *)(uintptr_t)(ptrVal1));
     alloc = Mem_Alloc(size,4);
-    intValue2 = File_AddLoaded(uintValue3);
+    intValue2 = File_AddLoaded((const char *)(uintptr_t)(uintValue3));
     *(int32_t *)(intValue2 + 0xc) = *ptrVal1;
     *(uint32_t *)(intValue2 + 0x18) = alloc;
     *(uint32_t *)(intValue2 + 0x10) = size;
-    File_Read(ptrVal1,alloc,size);
-    File_Control(ptrVal1,0);
-    error = File_GetError(ptrVal1);
+    File_Read((File *)(uintptr_t)(ptrVal1), (void *)(uintptr_t)(alloc), (int)(size));
+    File_Control((File *)(uintptr_t)(ptrVal1), (int)(0));
+    error = File_GetError((File *)(uintptr_t)(ptrVal1));
     if (error == 0) {
       if (size_out != (uint32_t *)0x0) {
         *size_out = size;
       }
-      File_Close(ptrVal1);
-      return alloc;
+      File_Close((File *)(uintptr_t)(ptrVal1));
+      return (void *)igi_guest_ptr((uint32_t)(alloc));
     }
-    Script_FreeRefBlock(intValue2);
-    Mem_Free(alloc);
-    File_Close(ptrVal1);
+    Script_FreeRefBlock((Node *)(uintptr_t)(intValue2));
+    Mem_Free((void *)(uintptr_t)(alloc));
+    File_Close((File *)(uintptr_t)(ptrVal1));
     if (size_out != (uint32_t *)0x0) {
       *size_out = 0;
     }
   }
-  return 0;
+  return (void *)igi_guest_ptr((uint32_t)(0));
+
 }

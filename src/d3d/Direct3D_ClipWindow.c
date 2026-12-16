@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_ClipWindow
  * Module    : d3d
- * Signature : uint32_t Direct3D_ClipWindow(int32_t result)
+ * Signature : void Direct3D_ClipWindow(ClipRect * r)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_ClipWindow(int32_t result)
+void Direct3D_ClipWindow(ClipRect * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   uint32_t errorString;
   int32_t intValue2;
   float * floatPtr3;
@@ -41,12 +42,13 @@ uint32_t Direct3D_ClipWindow(int32_t result)
   localVar_408 = globalData_00bcada0;
   intValue2 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x6c))(globalData_005ca114,localVar_420);
   if (intValue2 == 0) {
-    return 0;
+    return;
   }
   Game_DataSymbolLoad(&localVar_408,string_Couldn_t_set_clipping_window_00543714);
   errorString = DDraw_GetErrorString(intValue2);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,&localVar_408,errorString);
+  Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &localVar_408, errorString);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

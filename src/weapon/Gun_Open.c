@@ -3,7 +3,7 @@
  *
  * Name      : Gun_Open
  * Module    : weapon
- * Signature : uint32_t Gun_Open(void)
+ * Signature : void Gun_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.972, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_Open(void)
+void Gun_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -85,7 +85,7 @@ uint32_t Gun_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar16) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))),type);
   type = Weapon_GetDeselectEvent(Gun_RemoveFromWorldHandler);
   TaskType_SetHandler2(globalData_005be3c6,type);
-  type = Weapon_GetEvent7(Gun_DropHandler);
+  type = Weapon_GetEvent7();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))),type);
   type = Weapon_GetTypeEvent(Gun_GetTypeHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar17) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))),type);
@@ -97,9 +97,9 @@ uint32_t Gun_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar18) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))),type);
   type = GunShot_GetEvent(Gun_GetShotSourceHandler);
   TaskType_SetHandler(globalData_005be3c6,type);
-  type = Human_GetEvent0(Gun_ShootHandler);
+  type = Human_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))),type);
-  type = Human_GetEvent1(Gun_ReloadHandler);
+  type = Human_GetEvent1();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar19) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))),type);
   type = World_GetEvent1(Gun_RemoveHandler);
   TaskType_SetHandler(globalData_005be3c6,type);
@@ -107,7 +107,7 @@ uint32_t Gun_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))),type);
   type = BulletHole_GetEvent(0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar20) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))),type);
-  globalData_005be3c0 = ParamTable_New(3);
+  globalData_005be3c0 = ParamTable_New((int)(3));
   type = WeaponType_GetIdEnum();
   type = Param_EnumString32(7,type);
   ParamTable_Add(globalData_005be3c0,localVar_1b0,localVar_ac,type);
@@ -122,6 +122,7 @@ uint32_t Gun_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar21) << 16) | ((uint64_t)(globalData_005be3c4) & 0xFFFFULL))),4,GunCasing_DrawHandler);
   type = Game_GetEvent7(Human_ClearResult);
   TaskType_SetHandler(globalData_005be3c4,type);
-  Script_RegisterConstant(string_TASKTYPE_GUN_00540800,globalData_005be3c6);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUN_00540800), (int)(globalData_005be3c6));
+  return;
+
 }

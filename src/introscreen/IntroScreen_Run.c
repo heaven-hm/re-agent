@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_Run
  * Module    : introscreen
- * Signature : uint32_t IntroScreen_Run(int32_t text)
+ * Signature : void IntroScreen_Run(IntroScreen * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "introscreen.h"
 
-uint32_t IntroScreen_Run(int32_t text)
+void IntroScreen_Run(IntroScreen * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   char charValue1;
   int32_t intValue2;
   uint32_t open;
@@ -25,7 +26,7 @@ uint32_t IntroScreen_Run(int32_t text)
   intValue2 = *(int32_t *)(text + 0x2c);
   byteValue4 = intValue2 == 0;
   if (intValue2 != 0) {
-    charValue1 = Movie_Update(intValue2);
+    charValue1 = Movie_Update((Movie *)(uintptr_t)(intValue2));
     if (charValue1 == '\0') {
       byteValue4 = true;
     }
@@ -33,7 +34,7 @@ uint32_t IntroScreen_Run(int32_t text)
   if ((igi_subpiece8((const void *)&(globalData_00c28c62), 1) & 0x80) == 0) {
     if (byteValue4) {
       if (*(int32_t *)(text + 0x2c) != 0) {
-        Movie_Close(*(int32_t *)(text + 0x2c));
+        Movie_Close((Movie *)(uintptr_t)(*(int32_t *)(text + 0x2c)));
         *(uint32_t *)(text + 0x2c) = 0;
       }
       if (*(int32_t *)(text + 0x24) < *(int32_t *)(text + 0x20)) {
@@ -52,13 +53,14 @@ uint32_t IntroScreen_Run(int32_t text)
     }
   }
   else if (*(int32_t *)(text + 0x2c) != 0) {
-    Movie_Close(*(int32_t *)(text + 0x2c));
+    Movie_Close((Movie *)(uintptr_t)(*(int32_t *)(text + 0x2c)));
     *(uint32_t *)(text + 0x2c) = 0;
   }
 label_00415431:
   if (*(int32_t *)(text + 0x2c) == 0) {
-    Flow_SetRequest(3);
-    Task_Delete(text);
+    Flow_SetRequest((int)(3));
+    Task_Delete((Task *)(uintptr_t)(text));
   }
-  return 0;
+  return;
+
 }

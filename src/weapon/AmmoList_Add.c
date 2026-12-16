@@ -3,7 +3,7 @@
  *
  * Name      : AmmoList_Add
  * Module    : weapon
- * Signature : uint32_t AmmoList_Add(int32_t * list, int32_t itemId, int32_t num)
+ * Signature : void AmmoList_Add(AmmoList * arg1, int id, int n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "weapon.h"
 
-uint32_t AmmoList_Add(int32_t * list, int32_t itemId, int32_t num)
+void AmmoList_Add(AmmoList * arg1, int id, int n)
 {
+  int32_t * list = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t itemId = (int32_t)(id);
+  int32_t num = (int32_t)(n);
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t * ptrVal3;
@@ -48,11 +51,12 @@ label_0047ce38:
   if (ptrVal3[2] != -1) {
     if (*ptrVal2 < 0) {
       *ptrVal2 = 0;
-      return 0;
+      return;
     }
     if (ptrVal3[2] < *ptrVal2) {
       *ptrVal2 = ptrVal3[2];
     }
   }
-  return 0;
+  return;
+
 }

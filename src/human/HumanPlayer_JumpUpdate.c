@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_JumpUpdate
  * Module    : human
- * Signature : uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
+ * Signature : void HumanPlayer_JumpUpdate(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
+void HumanPlayer_JumpUpdate(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   CodePointer * charPtr2;
   uint32_t dynamic;
   int32_t intValue4;
 
-  HumanPlayer_UpdateFall(param2);
+  HumanPlayer_UpdateFall((HumanPlayer *)(uintptr_t)(param2));
   uintValue1 = *(uint32_t *)(param1 + 8);
   if ((uintValue1 & 4) != 0) {
     if (*(int32_t *)(param2 + 0x6ec) != 0) {
       dynamic = Level_GetDynamic(*(int32_t *)(param2 + 0x6ec) + 0x114);
       intValue4 = Sound_Play(dynamic);
       if (intValue4 != 0) {
-        Sound_SetPos(intValue4,param2 + 0x6a8);
+        Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(param2 + 0x6a8));
       }
     }
     *(uint32_t *)(param2 + 0x664) = 0;
@@ -45,7 +47,7 @@ uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
         charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 4);
         *(CodePointer **)(param1 + 0x14) = charPtr2;
         (*charPtr2)(param1,param2);
-        return 0;
+        return;
       }
       if ((uintValue1 & 0x100) != 0) {
         *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -53,7 +55,7 @@ uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
         charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x10);
         *(CodePointer **)(param1 + 0x14) = charPtr2;
         (*charPtr2)(param1,param2);
-        return 0;
+        return;
       }
       if ((uintValue1 & 0x40) != 0) {
         *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -61,7 +63,7 @@ uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
         charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x1c);
         *(CodePointer **)(param1 + 0x14) = charPtr2;
         (*charPtr2)(param1,param2);
-        return 0;
+        return;
       }
       if ((uintValue1 & 0x20) != 0) {
         *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -69,7 +71,7 @@ uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
         charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x20);
         *(CodePointer **)(param1 + 0x14) = charPtr2;
         (*charPtr2)(param1,param2);
-        return 0;
+        return;
       }
     }
     else {
@@ -79,7 +81,7 @@ uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
         charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x24);
         *(CodePointer **)(param1 + 0x14) = charPtr2;
         (*charPtr2)(param1,param2);
-        return 0;
+        return;
       }
       if ((uintValue1 & 0x100) != 0) {
         *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -87,7 +89,7 @@ uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
         charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x30);
         *(CodePointer **)(param1 + 0x14) = charPtr2;
         (*charPtr2)(param1,param2);
-        return 0;
+        return;
       }
       if ((uintValue1 & 0x40) != 0) {
         *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -95,7 +97,7 @@ uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
         charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x3c);
         *(CodePointer **)(param1 + 0x14) = charPtr2;
         (*charPtr2)(param1,param2);
-        return 0;
+        return;
       }
       if ((uintValue1 & 0x20) != 0) {
         *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -103,7 +105,7 @@ uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
         charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x40);
         *(CodePointer **)(param1 + 0x14) = charPtr2;
         (*charPtr2)(param1,param2);
-        return 0;
+        return;
       }
     }
     *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
@@ -112,5 +114,6 @@ uint32_t HumanPlayer_JumpUpdate(int32_t param1, int32_t param2)
     *(CodePointer **)(param1 + 0x14) = charPtr2;
     (*charPtr2)(param1,param2);
   }
-  return 0;
+  return;
+
 }

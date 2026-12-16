@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterSymbol
  * Module    : script
- * Signature : uint32_t Script_RegisterSymbol(uint32_t name, uint32_t handler, uint32_t data, uint32_t size, uint32_t kind, uint32_t type, uint32_t dynamic)
+ * Signature : void Script_RegisterSymbol(const char * arg1, void * arg2, void * arg3, int arg4, int arg5, int arg6, int arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,15 @@
  */
 #include "script.h"
 
-uint32_t Script_RegisterSymbol(uint32_t name, uint32_t handler, uint32_t data, uint32_t size, uint32_t kind, uint32_t type, uint32_t dynamic)
+void Script_RegisterSymbol(const char * arg1, void * arg2, void * arg3, int arg4, int arg5, int arg6, int arg7)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t handler = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t size = (uint32_t)(arg4);
+  uint32_t kind = (uint32_t)(arg5);
+  uint32_t type = (uint32_t)(arg6);
+  uint32_t dynamic = (uint32_t)(arg7);
   uint32_t * alloc;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -29,7 +36,7 @@ uint32_t Script_RegisterSymbol(uint32_t name, uint32_t handler, uint32_t data, u
     *uintPtr4 = 0;
     uintPtr4 = uintPtr4 + 1;
   }
-  uintValue2 = SymbolTable_Add(globalData_00a43e88,name,alloc);
+  uintValue2 = SymbolTable_Add((SymbolTable *)(uintptr_t)(globalData_00a43e88), (const char *)(uintptr_t)(name), (void *)(uintptr_t)(alloc));
   alloc[5] = uintValue2;
   alloc[4] = handler;
   alloc[6] = data;
@@ -38,5 +45,6 @@ uint32_t Script_RegisterSymbol(uint32_t name, uint32_t handler, uint32_t data, u
   alloc[1] = type;
   alloc[2] = dynamic;
   Mem_PopMode();
-  return 0;
+  return;
+
 }

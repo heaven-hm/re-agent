@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_SetNoise
  * Module    : menu
- * Signature : uint32_t ComputerMap_SetNoise(int32_t map, uint32_t level, uint32_t time)
+ * Signature : void ComputerMap_SetNoise(ComputerMap * arg1, float arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_SetNoise(int32_t map, uint32_t level, uint32_t time)
+void ComputerMap_SetNoise(ComputerMap * arg1, float arg2, int arg3)
 {
+  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t level = (uint32_t)(arg2);
+  uint32_t time = (uint32_t)(arg3);
   *((uint32_t *)igi_ptr((uintptr_t)((map + 0x7c)))) = time;
   *((uint32_t *)igi_ptr((uintptr_t)((map + 0x78)))) = level;
-  return 0;
+  return;
+
 }

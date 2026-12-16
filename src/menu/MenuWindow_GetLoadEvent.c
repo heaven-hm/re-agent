@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_GetLoadEvent
  * Module    : menu
- * Signature : uint32_t MenuWindow_GetLoadEvent(void)
+ * Signature : int MenuWindow_GetLoadEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_GetLoadEvent(void)
+int MenuWindow_GetLoadEvent(void)
 {
-  return globalData_0053b914;
+  return (int)(globalData_0053b914);
+
 }

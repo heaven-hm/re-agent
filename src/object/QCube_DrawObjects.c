@@ -3,7 +3,7 @@
  *
  * Name      : QCube_DrawObjects
  * Module    : object
- * Signature : uint32_t QCube_DrawObjects(uint32_t weight)
+ * Signature : void QCube_DrawObjects(Terrain * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t QCube_DrawObjects(uint32_t weight)
+void QCube_DrawObjects(Terrain * w)
 {
+  uint32_t weight = (uint32_t)igi_guest_addr((const void *)(w));
   int32_t intValue1;
   bool byteValue2;
   uint8_t * bytePtr3;
@@ -28,7 +29,7 @@ uint32_t QCube_DrawObjects(uint32_t weight)
   float localVar_4;
 
   byteValue2 = true;
-  TerrainMesh_SetUnusedTextures(weight);
+  TerrainMesh_SetUnusedTextures((Terrain *)(uintptr_t)(weight));
   Coll_SendEventAll(weight,0x11,0,&globalData_00bcab08,0x20000000);
   if (globalData_00a538d0 == 0) {
     intValue4 = 0;
@@ -53,7 +54,7 @@ uint32_t QCube_DrawObjects(uint32_t weight)
            (long double)_globalData_00b04264 * (long double)_globalData_00b04264 < floatValue5)) {
           if (globalData_0054843c != 0) {
             if (byteValue2) {
-              Scene_SetBounds(&globalData_00bcaba0,&globalData_00b12b78,&globalData_00b16c60);
+              Scene_SetBounds((Scene *)(uintptr_t)(&globalData_00bcaba0), (const float *)(uintptr_t)(&globalData_00b12b78), (const float *)(uintptr_t)(&globalData_00b16c60));
             }
             intValue1 = *(int32_t *)(bytePtr3 + 4);
             (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*bytePtr3 * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
@@ -67,7 +68,7 @@ uint32_t QCube_DrawObjects(uint32_t weight)
             localVar_8 = globalData_00bcabb8;
             localVar_c = _globalData_00bcabc4 + globalData_00bcabbc;
             localVar_4 = globalData_00bcabbc;
-            Scene_SetBounds(&globalData_00bcaba0,&localVar_8,&localVar_10);
+            Scene_SetBounds((Scene *)(uintptr_t)(&globalData_00bcaba0), (const float *)(uintptr_t)(&localVar_8), (const float *)(uintptr_t)(&localVar_10));
           }
           intValue1 = *(int32_t *)(bytePtr3 + 4);
           (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*bytePtr3 * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
@@ -82,6 +83,7 @@ uint32_t QCube_DrawObjects(uint32_t weight)
   Coll_SendEventAll(weight,0x12,0,&globalData_00bcab08,0x20000000);
   localVar_8 = globalData_00b16c98;
   localVar_4 = (float)globalData_00b12c20;
-  QCube_RunCallbacks(globalData_00a538e4,&localVar_8);
-  return 0;
+  QCube_RunCallbacks((QCallback *)(uintptr_t)(globalData_00a538e4), (void *)(uintptr_t)(&localVar_8));
+  return;
+
 }

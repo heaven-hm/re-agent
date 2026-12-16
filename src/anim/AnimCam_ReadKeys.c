@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_ReadKeys
  * Module    : anim
- * Signature : uint32_t AnimCam_ReadKeys(uint32_t count, int32_t * message)
+ * Signature : void AnimCam_ReadKeys(AnimCam * c, float ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_ReadKeys(uint32_t count, int32_t * message)
+void AnimCam_ReadKeys(AnimCam * c, float ** msg)
 {
+  uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   int32_t intValue2;
 
@@ -26,8 +28,9 @@ uint32_t AnimCam_ReadKeys(uint32_t count, int32_t * message)
     *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + *message)))) = 0xc479c000;
     intValue1 = intValue2;
   } while (intValue2 < 0x58);
-  AnimCam_ReadSelectKeys(count,count,message);
-  AnimCam_ReadModeKeys(count,message);
-  AnimCam_DrawInfo(count,message);
-  return 0;
+  AnimCam_ReadSelectKeys((void *)(uintptr_t)((void *)(count)), (AnimCam *)(uintptr_t)((AnimCam *)(count)));
+  AnimCam_ReadModeKeys((AnimCam *)(uintptr_t)(count), (float **)(uintptr_t)(message));
+  AnimCam_DrawInfo((AnimCam *)(uintptr_t)((AnimCam *)(count)));
+  return;
+
 }

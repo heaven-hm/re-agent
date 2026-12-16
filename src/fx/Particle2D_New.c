@@ -36,7 +36,7 @@ int32_t Particle2D_New(uint32_t param1, uint32_t param2, int32_t param3, uint32_
   localVar_8 = 0;
   localVar_4 = 0;
   intValue1 = Task_New(param1,globalData_0054e568,0);
-  DynCubeObj_ClearRenderData(intValue1);
+  DynCubeObj_ClearRenderData((DynCubeObj *)(uintptr_t)(intValue1));
   DynCube_Add(param2,intValue1,&localVar_18,0x45800000,2);
   *(uint32_t *)(intValue1 + 0xf8) = param12;
   *(uint32_t *)(intValue1 + 0xb8) = param2;

@@ -3,7 +3,7 @@
  *
  * Name      : ParamEvent_Alloc
  * Module    : script
- * Signature : uint32_t ParamEvent_Alloc(void)
+ * Signature : char ParamEvent_Alloc(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-uint32_t ParamEvent_Alloc(void)
+char ParamEvent_Alloc(void)
 {
   int32_t intValue1;
 
@@ -23,12 +23,13 @@ uint32_t ParamEvent_Alloc(void)
   do {
     if ((&globalData_00a758c8)[intValue1] == '\0') {
       (&globalData_00a758c8)[intValue1] = 1;
-      return 0;
+      return (char)(0);
     }
     intValue1 = intValue1 + 1;
   } while (intValue1 < 0x10);
-  Error_Show(string_Unable_to_allocate_parameter_eve_0054e12c);
+  Error_Show((const char *)(uintptr_t)(string_Unable_to_allocate_parameter_eve_0054e12c));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

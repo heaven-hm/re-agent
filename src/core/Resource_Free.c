@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Free
  * Module    : core
- * Signature : uint32_t Resource_Free(int32_t result)
+ * Signature : void Resource_Free(Resource * r)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t Resource_Free(int32_t result)
+void Resource_Free(Resource * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   uint32_t uintValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -32,28 +33,28 @@ uint32_t Resource_Free(int32_t result)
       ((uint32_t (*)())Resource_Free)(uintPtr3[2]);
       uintPtr3 = uintPtr4;
     }
-    List_Remove(result);
-    File_Unload(*(uint32_t *)(result + 0x34));
+    List_Remove((Node *)(uintptr_t)(result));
+    File_Unload((void *)(uintptr_t)(*(uint32_t *)(result + 0x34)));
     goto label_004b5cf2;
   case 1065353216u:
   case 1082130432u:
-    List_Remove(result + 8);
+    List_Remove((Node *)(uintptr_t)(result + 8));
     break;
   case 1073741824u:
-    File_Unload(*(uint32_t *)(result + 0x34));
+    File_Unload((void *)(uintptr_t)(*(uint32_t *)(result + 0x34)));
     break;
   case 1077936128u:
-    List_Remove(result);
+    List_Remove((Node *)(uintptr_t)(result));
     globalData_00943e28 = globalData_00943e28 + -1;
     intValue6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + result));
     if (intValue6 == globalData_00943e28) {
-      return 0;
+      return;
     }
     goto label_004b5d30;
   default:
     goto switchTable_004b5ca3_default;
   }
-  List_Remove(result);
+  List_Remove((Node *)(uintptr_t)(result));
 label_004b5cf2:
   globalData_00943e28 = globalData_00943e28 + -1;
   intValue6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + result));
@@ -67,5 +68,6 @@ label_004b5d30:
     *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + intValue5)) = intValue6;
   }
 switchTable_004b5ca3_default:
-  return 0;
+  return;
+
 }

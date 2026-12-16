@@ -3,7 +3,7 @@
  *
  * Name      : Plane_CopyParts
  * Module    : vehicle
- * Signature : uint32_t Plane_CopyParts(int32_t param)
+ * Signature : void Plane_CopyParts(Plane * p)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_CopyParts(int32_t param)
+void Plane_CopyParts(Plane * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   int32_t * ptrVal1;
   int32_t intValue2;
   float floatValue3;
@@ -78,5 +79,6 @@ uint32_t Plane_CopyParts(int32_t param)
     floatPtr9 = floatPtr9 + 1;
     floatPtr11 = floatPtr11 + 1;
   }
-  return 0;
+  return;
+
 }

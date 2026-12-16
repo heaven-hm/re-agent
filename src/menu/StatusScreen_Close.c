@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Close
  * Module    : menu
- * Signature : uint32_t StatusScreen_Close(void)
+ * Signature : void StatusScreen_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "menu.h"
 
-uint32_t StatusScreen_Close(void)
+void StatusScreen_Close(void)
 {
   uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_00540b5c);
   globalData_00540b5c = 0xff;
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))));
-  Alias_Remove(string_STATUSSCREEN_00540d04);
-  return 0;
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL)))));
+  Alias_Remove((const char *)(uintptr_t)(string_STATUSSCREEN_00540d04));
+  return;
+
 }

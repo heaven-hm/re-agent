@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_AddToList
  * Module    : menu
- * Signature : uint32_t MenuItemTask_AddToList(uint32_t * list, uint32_t * node)
+ * Signature : void MenuItemTask_AddToList(ItemList ** arg1, ItemNode * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t MenuItemTask_AddToList(uint32_t * list, uint32_t * node)
+void MenuItemTask_AddToList(ItemList ** arg1, ItemNode * arg2)
 {
+  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   node[1] = 0;
   *node = 0;
-  List_AddTail(*list,node);
-  return 0;
+  List_AddTail((List *)(uintptr_t)(*list), (Node *)(uintptr_t)(node));
+  return;
+
 }

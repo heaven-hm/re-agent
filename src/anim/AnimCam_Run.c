@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Run
  * Module    : anim
- * Signature : uint32_t AnimCam_Run(int32_t count)
+ * Signature : void AnimCam_Run(AnimCam * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Run(int32_t count)
+void AnimCam_Run(AnimCam * c)
 {
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   if ((globalData_00c28c9b & 0x80) != 0) {
     *((uint8_t *)igi_ptr((uintptr_t)((count + 0x19f)))) = 0;
   }
@@ -24,6 +25,7 @@ uint32_t AnimCam_Run(int32_t count)
   if (*((char *)igi_ptr((uintptr_t)((count + 0x19f)))) != '\0') {
     *((uint8_t *)igi_ptr((uintptr_t)((count + 0xd4)))) = 1;
   }
-  AnimCam_Update(count);
-  return 0;
+  AnimCam_Update((AnimCam *)(uintptr_t)(count));
+  return;
+
 }

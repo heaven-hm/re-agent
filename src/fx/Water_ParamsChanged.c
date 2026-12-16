@@ -3,7 +3,7 @@
  *
  * Name      : Water_ParamsChanged
  * Module    : fx
- * Signature : uint32_t Water_ParamsChanged(int32_t weight)
+ * Signature : void Water_ParamsChanged(Water * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Water_ParamsChanged(int32_t weight)
+void Water_ParamsChanged(Water * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   double * doublePtr1;
   double doubleValue2;
   float floatValue3;
@@ -88,7 +89,7 @@ uint32_t Water_ParamsChanged(int32_t weight)
   *(float *)(weight + 0x98) = floatValue3;
   *(float *)(weight + 0x9c) = floatValue3;
   *(float *)(weight + 0xa0) = floatValue3;
-  DynCube_MoveBox(*(uint32_t *)(weight + 0xf0),weight,&localVar_20,doublePtr12,doublePtr1);
+  DynCube_MoveBox((Terrain *)(uintptr_t)(*(uint32_t *)(weight + 0xf0)), (DynCubeObj *)(uintptr_t)(weight), (const Vec3d *)(uintptr_t)(&localVar_20), (const Vec3d *)(uintptr_t)(doublePtr12), (const Vec3d *)(uintptr_t)(doublePtr1));
   intValue4 = *(int32_t *)(weight + 0x4c34);
   if (intValue4 < 0x1000) {
     intValue4 = 0x1000;
@@ -139,14 +140,15 @@ uint32_t Water_ParamsChanged(int32_t weight)
   *(uint32_t *)(weight + 0x4b4c) = globalData_00b818a0;
   *(uint32_t *)(weight + 0x4b50) = globalData_00b818a4;
   *(uint32_t *)(weight + 0x4b54) = globalData_00b818a8;
-  byId = Water_FindById(*(uint32_t *)(weight + 0x4c38));
+  byId = Water_FindById((int)(*(uint32_t *)(weight + 0x4c38)));
   *(uint32_t *)(weight + 0xf8) = byId;
-  byId = Water_FindById(*(uint32_t *)(weight + 0x4c3c));
+  byId = Water_FindById((int)(*(uint32_t *)(weight + 0x4c3c)));
   *(uint32_t *)(weight + 0xfc) = byId;
-  byId = Water_FindById(*(uint32_t *)(weight + 0x4c40));
+  byId = Water_FindById((int)(*(uint32_t *)(weight + 0x4c40)));
   *(uint32_t *)(weight + 0x100) = byId;
-  byId = Water_FindById(*(uint32_t *)(weight + 0x4c44));
+  byId = Water_FindById((int)(*(uint32_t *)(weight + 0x4c44)));
   *(uint32_t *)(weight + 0x104) = byId;
-  WaterMesh_Init((uint32_t *)(weight + 0xf8));
-  return 0;
+  WaterMesh_Init((WaterMesh *)(uintptr_t)((uint32_t *)(weight + 0xf8)));
+  return;
+
 }

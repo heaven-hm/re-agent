@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_Render
  * Module    : anim
- * Signature : uint32_t SplineObjSegment_Render(int32_t object)
+ * Signature : void SplineObjSegment_Render(SplineObjSegment * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjSegment_Render(int32_t object)
+void SplineObjSegment_Render(SplineObjSegment * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t * ptrVal1;
   int32_t drawSplineMethod;
   uint32_t event2;
@@ -42,7 +43,7 @@ uint32_t SplineObjSegment_Render(int32_t object)
 
   stackInt_54 = object;
   active = Light_GetActive(stackBytes_4c);
-  Haze_GetVisible(stackBytes_48,stackBytes_44);
+  Haze_GetVisible((HazeLayer ***)(uintptr_t)(stackBytes_48), (int *)(uintptr_t)(stackBytes_44));
   drawSplineMethod = Mesh3D_GetDrawSplineMethod();
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[drawSplineMethod]))(&stackInt_54);
   uintPtr4 = (uint32_t *)(object + 0x20);
@@ -84,5 +85,6 @@ uint32_t SplineObjSegment_Render(int32_t object)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Deactivate
  * Module    : ai
- * Signature : uint32_t GuardGenerator_Deactivate(int32_t group)
+ * Signature : void GuardGenerator_Deactivate(GuardGenerator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "ai.h"
 
-uint32_t GuardGenerator_Deactivate(int32_t group)
+void GuardGenerator_Deactivate(GuardGenerator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(group + 0x71) != '\0') {
-    Task_GetName(stackBytes_c0,group);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(group));
     *(uint8_t *)(group + 0x71) = 0;
     Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isSpawned_005410b4,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_nSpawns_005410a8,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(group + 0x71) = 0;
   }
-  return 0;
+  return;
+
 }

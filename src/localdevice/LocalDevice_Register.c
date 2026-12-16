@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Register
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_Register(void)
+ * Signature : void LocalDevice_Register(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_Register(void)
+void LocalDevice_Register(void)
 {
   Device_Register(string_LOCAL_0053f30c,LocalDevice_Init);
-  return 0;
+  return;
+
 }

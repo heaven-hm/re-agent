@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_GetIdEnum
  * Module    : weapon
- * Signature : uint8_t * WeaponType_GetIdEnum(void)
+ * Signature : void * WeaponType_GetIdEnum(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "weapon.h"
 
-uint8_t * WeaponType_GetIdEnum(void)
+void * WeaponType_GetIdEnum(void)
 {
-  return &globalData_0056e228;
+  return (void *)(&globalData_0056e228);
+
 }

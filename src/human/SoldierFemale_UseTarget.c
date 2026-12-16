@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_UseTarget
  * Module    : human
- * Signature : uint32_t SoldierFemale_UseTarget(int32_t human)
+ * Signature : void SoldierFemale_UseTarget(Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t SoldierFemale_UseTarget(int32_t human)
+void SoldierFemale_UseTarget(Soldier * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   CodePointer * charPtr1;
   int32_t intValue2;
   int32_t byId;
@@ -32,7 +33,7 @@ uint32_t SoldierFemale_UseTarget(int32_t human)
   uint32_t stackUint_c;
 
   intValue2 = human;
-  byId = Task_FindById(*(uint32_t *)(human + 0xd10));
+  byId = Task_FindById((int)(*(uint32_t *)(human + 0xd10)));
   if (byId != 0) {
     Human_SetClimbObject(intValue2,byId);
     human = 0;
@@ -43,10 +44,10 @@ uint32_t SoldierFemale_UseTarget(int32_t human)
                 (byId,&human);
     }
     if (human == 2) {
-      Switch_Press(byId);
+      Switch_Press((Switch *)(uintptr_t)(byId));
     }
     else if (human == 3) {
-      Door_Toggle(byId);
+      Door_Toggle((char *)(uintptr_t)(byId));
       *(uint32_t *)(intValue2 + 0x2f8) = *(uint32_t *)(intValue2 + 0x2fc);
       *(uint32_t *)(intValue2 + 0x2fc) = 0xc;
       charPtr1 = *(CodePointer **)(*(int32_t *)(intValue2 + 0x2f0) + 0x30);
@@ -76,5 +77,6 @@ uint32_t SoldierFemale_UseTarget(int32_t human)
               (byId,aiStack_50);
     *(int32_t *)(intValue2 + 0x7bc) = *(int32_t *)(intValue2 + 0x7bc) + 1;
   }
-  return 0;
+  return;
+
 }

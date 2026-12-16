@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_ListRemove
  * Module    : object
- * Signature : uint32_t DynCube_ListRemove(int32_t task, int32_t object, int32_t list)
+ * Signature : void DynCube_ListRemove(Terrain * t, DynCubeObj * obj, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "object.h"
 
-uint32_t DynCube_ListRemove(int32_t task, int32_t object, int32_t list)
+void DynCube_ListRemove(Terrain * t, DynCubeObj * obj, int arg3)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
+  int32_t list = (int32_t)(arg3);
   if (*((int32_t *)igi_ptr((uintptr_t)((object + 0x54)))) == 0) {
     if (list == -1) {
       *((uint32_t *)igi_ptr((uintptr_t)((task + 0xd18)))) = *((uint32_t *)igi_ptr((uintptr_t)((object + 0x58))));
@@ -31,5 +34,6 @@ uint32_t DynCube_ListRemove(int32_t task, int32_t object, int32_t list)
   if (*((int32_t *)igi_ptr((uintptr_t)((object + 0x58)))) != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x58)))) + 0x54)))) = *((uint32_t *)igi_ptr((uintptr_t)((object + 0x54))));
   }
-  return 0;
+  return;
+
 }

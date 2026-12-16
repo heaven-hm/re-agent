@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter01
  * Module    : human
- * Signature : uint32_t HumanState_Enter01(int32_t stateMachine, int32_t param)
+ * Signature : void HumanState_Enter01(HumanPlayerSM * sm, HumanPlayer * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "human.h"
 
-uint32_t HumanState_Enter01(int32_t stateMachine, int32_t param)
+void HumanState_Enter01(HumanPlayerSM * sm, HumanPlayer * p)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   uint32_t uintValue1;
   uint32_t uintValue2;
 
   *(uint8_t *)(param + 0x33d) = 0;
-  Anim_GetPhase(param + 0x68,0);
+  Anim_GetPhase((BoneObj *)(uintptr_t)(param + 0x68), (int)(0));
   if (*(int32_t *)(stateMachine + 0xc) == 0x1c) {
     uintValue1 = *(uint32_t *)(stateMachine + 0x10);
     uintValue2 = 0;
@@ -30,8 +32,9 @@ uint32_t HumanState_Enter01(int32_t stateMachine, int32_t param)
     uintValue1 = *(uint32_t *)(stateMachine + 0x10);
     uintValue2 = 0x3e4ccccd;
   }
-  Human_PlayAnimSlot(param,uintValue1,uintValue2);
-  HumanPlayer_RequestWeaponAnim(param,3);
+  Human_PlayAnimSlot((Human *)(uintptr_t)(param), (int)(uintValue1), (float)(uintValue2));
+  HumanPlayer_RequestWeaponAnim((HumanPlayer *)(uintptr_t)(param), (int)(3));
   *(CodePointer **)(stateMachine + 0x14) = HumanState_Update01;
-  return 0;
+  return;
+
 }

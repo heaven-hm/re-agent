@@ -3,7 +3,7 @@
  *
  * Name      : Switch_Destroy
  * Module    : world
- * Signature : uint32_t Switch_Destroy(int32_t text)
+ * Signature : void Switch_Destroy(Switch * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "world.h"
 
-uint32_t Switch_Destroy(int32_t text)
+void Switch_Destroy(Switch * s)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((char *)igi_ptr((uintptr_t)((text + 0x220)))) != '\0') {
     *((uint8_t *)igi_ptr((uintptr_t)((text + 0x1c2)))) = 1;
   }
-  return 0;
+  return;
+
 }

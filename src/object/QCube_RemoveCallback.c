@@ -24,7 +24,7 @@ uint32_t QCube_RemoveCallback(int32_t param1)
   uintPtr2 = globalData_00a538e4;
   while( true ) {
     if (uintPtr2 == (uint32_t *)0x0) {
-      Error_Show(string_Callback_not_found_00548500);
+      Error_Show((const char *)(uintptr_t)(string_Callback_not_found_00548500));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

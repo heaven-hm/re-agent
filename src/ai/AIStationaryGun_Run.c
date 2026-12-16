@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Run
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_Run(int32_t group)
+ * Signature : void AIStationaryGun_Run(AIStationaryGun * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_Run(int32_t group)
+void AIStationaryGun_Run(AIStationaryGun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float floatValue1;
   float floatValue2;
   uint32_t event2;
@@ -55,7 +56,7 @@ uint32_t AIStationaryGun_Run(int32_t group)
   stackFloat_68 = 0.0;
   charValue7 = '\0';
   aiStack_90[3] = 0x46f3bb;
-  WeaponSlots_Get();
+  WeaponSlots_Get((Task **)(uintptr_t)((Task **)0), (int)((int)0));
   position2 = *(int32_t *)(group + 0x130);
   stackInt_60 = 0;
   stackUintPtr_7c = (uint32_t *)0x46f3d1;
@@ -68,7 +69,7 @@ uint32_t AIStationaryGun_Run(int32_t group)
     (*(CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(position2 + 0x1c)])();
   }
   if (stackInt_60 == 0) {
-    return 0;
+    return;
   }
   floatPtr8 = (float *)(*(int32_t *)(group + 0x130) + 0x70);
   floatPtr10 = afStack_28;
@@ -127,8 +128,8 @@ label_0046f427:
       doublePtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr12 + 4));
     }
     stackDouble_30 = 0.0;
-    Vec3d_Normalize(&stackDouble_40);
-    Vec3d_Normalize(&stackDouble_58);
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&stackDouble_40));
+    Vec3d_Normalize((Vec3d *)(uintptr_t)(&stackDouble_58));
     floatValue13 = (long double)Math_ACosF((float)((long double)stackDouble_40 * (long double)stackDouble_58 +
                                         (long double)stackDouble_38 * (long double)stackDouble_50 +
                                         (long double)stackDouble_30 * (long double)stackDouble_48));
@@ -199,7 +200,7 @@ label_0046f5bb:
   }
   stackUintPtr_7c = (uint32_t *)group;
   aiStack_90[4] = 0x46f72e;
-  AIStationaryGun_Clamp();
+  AIStationaryGun_Clamp((AIStationaryGun *)(uintptr_t)((AIStationaryGun *)0));
   floatValue1 = *(float *)(group + 0x1bc) - stackFloat_64;
   if (floatValue1 < 0.0) {
     floatValue1 = -floatValue1;
@@ -212,7 +213,7 @@ label_0046f5bb:
     stackUintPtr_7c = (uint32_t *)0x0;
     aiStack_90[4] = group;
     aiStack_90[3] = 0x46f7df;
-    AIStationaryGun_Fire();
+    AIStationaryGun_Fire((AIStationaryGun *)(uintptr_t)((AIStationaryGun *)0), (char)((char)0));
   }
   else {
     if (((0.08726647 <= floatValue1) || (0.08726647 <= floatValue2)) ||
@@ -225,7 +226,7 @@ label_0046f5bb:
     aiStack_90[4] = group;
     aiStack_90[3] = 0x46f7b7;
     stackUintPtr_7c = (uint32_t *)position2;
-    AIStationaryGun_Fire();
+    AIStationaryGun_Fire((AIStationaryGun *)(uintptr_t)((AIStationaryGun *)0), (char)((char)0));
     if (position2 != 0) {
       *(float *)(uintptr_t)(int64_t)((group + 0x1e4)) =
            *(float *)(*(int32_t *)(group + 0x1b8) + 0x58) + *(float *)(uintptr_t)(int64_t)((group + 0x1e4));
@@ -269,7 +270,7 @@ label_0046f839:
     }
     stackUintPtr_7c = (uint32_t *)(group + 0x20);
     aiStack_90[3] = 0x46f8df;
-    Sound_SetPos();
+    Sound_SetPos((Task *)(uintptr_t)((Task *)0), (Vec3d *)(uintptr_t)((Vec3d *)0));
   }
   else {
     stackUintPtr_7c = *(uint32_t **)(group + 0x1d0);
@@ -300,10 +301,11 @@ label_0046f8e2:
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (stackUintPtr_7c != (uint32_t *)0x0);
   }
-  return 0;
+  return;
 label_0046f436:
   ptrVal11 = (int32_t *)*ptrVal4;
   ptrVal9 = ptrVal4;
   if (ptrVal11 == (int32_t *)0x0) goto label_0046f59d;
   goto label_0046f427;
+
 }

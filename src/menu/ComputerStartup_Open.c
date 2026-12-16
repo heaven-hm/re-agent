@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Open
  * Module    : menu
- * Signature : uint32_t ComputerStartup_Open(void)
+ * Signature : void ComputerStartup_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ComputerStartup_Open(void)
+void ComputerStartup_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -27,10 +27,11 @@ uint32_t ComputerStartup_Open(void)
   TaskType_SetHandler2(globalData_0053f520,rootType);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))),1,ComputerStartup_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))),2,ComputerStartup_Delete);
-  globalData_005bdc54 = RenderMode_CreateMethod(string_ComputerStartup_0053f540);
-  rootType = Direct3D_GetRenderMode(globalData_005bdc54,ComputerStartup_Render);
+  globalData_005bdc54 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_ComputerStartup_0053f540));
+  rootType = Direct3D_GetRenderMode();
   RenderMode_SetMethod(rootType);
-  globalData_005bdc50 = Primitive_Register(string_ComputerStartup_0053f540);
-  Primitive_SetHandler(globalData_005bdc50,ComputerStartup_SortDraw);
-  return 0;
+  globalData_005bdc50 = Primitive_Register((const char *)(uintptr_t)(string_ComputerStartup_0053f540));
+  Primitive_SetHandler((int)(globalData_005bdc50), (void *)(uintptr_t)(ComputerStartup_SortDraw));
+  return;
+
 }

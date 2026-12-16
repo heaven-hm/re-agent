@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_Shutdown
  * Module    : editcamera
- * Signature : uint32_t EditCamera_Shutdown(void)
+ * Signature : void EditCamera_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "editcamera.h"
 
-uint32_t EditCamera_Shutdown(void)
+void EditCamera_Shutdown(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_00a7b278);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7b260) & 0xFFFFULL))));
-  ParamEnum_Free(&globalData_00a7b268);
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a7b278));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7b260) & 0xFFFFULL)))));
+  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_00a7b268));
+  return;
+
 }

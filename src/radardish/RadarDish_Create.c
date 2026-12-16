@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_Create
  * Module    : radardish
- * Signature : uint32_t RadarDish_Create(int32_t result, uint32_t * arg)
+ * Signature : void RadarDish_Create(RadarDish * r, MagicCreateArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "radardish.h"
 
-uint32_t RadarDish_Create(int32_t result, uint32_t * arg)
+void RadarDish_Create(RadarDish * r, MagicCreateArg * arg2)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t find;
   uint32_t uintValue3;
@@ -25,9 +27,9 @@ uint32_t RadarDish_Create(int32_t result, uint32_t * arg)
   uint32_t * uintPtr6;
   long double radius;
 
-  find = VirModel_Find(*arg);
+  find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -93,8 +95,9 @@ uint32_t RadarDish_Create(int32_t result, uint32_t * arg)
   *(uint32_t *)(result + 0x178) = uintValue3;
   find = Sound_Play(result,*(uint32_t *)(result + 0x138));
   if (find != 0) {
-    uintValue3 = TaskRef_Add(find);
+    uintValue3 = TaskRef_Add((Task *)(uintptr_t)(find));
     *(uint32_t *)(result + 0x174) = uintValue3;
   }
-  return 0;
+  return;
+
 }

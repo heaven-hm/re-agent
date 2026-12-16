@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Changed
  * Module    : weapon
- * Signature : uint32_t GunHolder_Changed(int32_t task)
+ * Signature : void GunHolder_Changed(GunHolder * t)
  * Evidence  : CFG gate PASS, structural score 0.917, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_Changed(int32_t task)
+void GunHolder_Changed(GunHolder * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -28,8 +29,8 @@ uint32_t GunHolder_Changed(int32_t task)
   uint32_t * uintPtr9;
   long double radius;
 
-  find = VirModel_Find(task + 0x25d8);
-  RigidDynCubeObj_SetModel(task,find);
+  find = VirModel_Find((const char *)(uintptr_t)(task + 0x25d8));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(task), (void **)(uintptr_t)(find));
   if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
     floatValue1 = *(float *)(task + 0xa0);
   }
@@ -59,9 +60,9 @@ uint32_t GunHolder_Changed(int32_t task)
     uintPtr9 = uintPtr9 + 1;
   }
   if (intValue2 != 0) {
-    Task_Delete(intValue2);
+    Task_Delete((Task *)(uintptr_t)(intValue2));
   }
-  find = MagicObjContainer_New(0,task);
+  find = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(task));
   *(uint32_t *)(task + 0xe8) = find;
   RigidDynCubeObj_CreateMagicObjs(find,task,task);
   uintPtr8 = *(uint32_t **)(*(int32_t *)(task + 0xe8) + 8);
@@ -85,12 +86,13 @@ uint32_t GunHolder_Changed(int32_t task)
       uintPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr8 != (uint32_t *)0x0);
   }
-  VarString_Bind(task + 0x25f4,task);
-  VarString_Bind(task + 0x2644,task);
+  VarString_Bind((VarString *)(uintptr_t)(task + 0x25f4), (Task *)(uintptr_t)(task));
+  VarString_Bind((VarString *)(uintptr_t)(task + 0x2644), (Task *)(uintptr_t)(task));
   *(double *)(task + 0x130) = (double)(*(float *)(uintptr_t)(int64_t)((task + 0x25e8)) * 0.017453292);
   *(double *)(task + 0x138) = (double)(*(float *)(task + 0x25ec) * 0.017453292);
   *(double *)(task + 0x140) = (double)(*(float *)(task + 0x25f0) * 4096.0);
   find = Human_GetMaskType(4,8);
   AIDetector_Init(task + 0x168,1,4,find);
-  return 0;
+  return;
+
 }

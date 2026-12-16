@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Config
  * Module    : camera
- * Signature : uint32_t Binocular_Config(uint32_t unused, uint32_t * valueA)
+ * Signature : void Binocular_Config(void * arg1, ConfigArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_Config(uint32_t unused, uint32_t * valueA)
+void Binocular_Config(void * arg1, ConfigArg * a)
 {
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float * floatPtr1;
   int32_t find;
   int32_t find2;
@@ -27,18 +29,18 @@ uint32_t Binocular_Config(uint32_t unused, uint32_t * valueA)
   long double floatValue8;
 
   if (*(int32_t *)(uintptr_t)(int64_t)((valueA[1] + 0x6e4)) != 0) {
-    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((valueA[1] + 0x6e4)));
+    Mem_Free((void *)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)((valueA[1] + 0x6e4))));
     *(uint32_t *)(uintptr_t)(int64_t)((valueA[1] + 0x6e4)) = 0;
   }
-  find = TagItem_Find(*valueA,string_Binocular_Default_FOV_degrees_0053ffc4);
+  find = TagItem_Find((Task *)(uintptr_t)(*valueA), (const char *)(uintptr_t)(string_Binocular_Default_FOV_degrees_0053ffc4));
   if (find == 0) {
     find = TagItem_AddReal32(*valueA,string_Binocular_Default_FOV_degrees_0053ffc4,0x428c0000);
   }
-  find2 = TagItem_Find(*valueA,string_Binocular_Max_FOV_degrees_0053ffa4);
+  find2 = TagItem_Find((Task *)(uintptr_t)(*valueA), (const char *)(uintptr_t)(string_Binocular_Max_FOV_degrees_0053ffa4));
   if (find2 == 0) {
     find2 = TagItem_AddReal32(*valueA,string_Binocular_Max_FOV_degrees_0053ffa4,0x42b40000);
   }
-  find3 = TagItem_Find(*valueA,string_Binocular_Min_FOV_degrees_0053ff84);
+  find3 = TagItem_Find((Task *)(uintptr_t)(*valueA), (const char *)(uintptr_t)(string_Binocular_Min_FOV_degrees_0053ff84));
   if (find3 == 0) {
     find3 = TagItem_AddReal32(*valueA,string_Binocular_Min_FOV_degrees_0053ff84,0x40a00000);
   }
@@ -51,5 +53,6 @@ uint32_t Binocular_Config(uint32_t unused, uint32_t * valueA)
   *floatPtr1 = (float)floatValue6;
   floatPtr1[1] = (float)floatValue8;
   floatPtr1[2] = (float)floatValue7;
-  return 0;
+  return;
+
 }

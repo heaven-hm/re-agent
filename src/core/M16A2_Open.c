@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Open
  * Module    : core
- * Signature : uint32_t M16A2_Open(void)
+ * Signature : void M16A2_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t M16A2_Open(void)
+void M16A2_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -29,7 +29,7 @@ uint32_t M16A2_Open(void)
   _globalData_005be36c = ((uint32_t)(((uint64_t)(globalData_005be36c_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
   TaskType_SetHandler(type,0,M16A2_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),2,Gun_Delete);
-  type = Human_GetEvent0(M16A2_Use);
+  type = Human_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),type);
   type = StatusScreen_GetEvent(M16A2_Render);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),type);
@@ -39,6 +39,7 @@ uint32_t M16A2_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),type);
   type = WeaponConfig_GetEvent(M16A2_Config);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_GUNM16A2_00540434,_globalData_005be36c & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNM16A2_00540434), (int)(_globalData_005be36c & 0xffff));
+  return;
+
 }

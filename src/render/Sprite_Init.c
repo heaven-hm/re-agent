@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_Init
  * Module    : render
- * Signature : uint32_t Sprite_Init(uint32_t * text, uint32_t format, uint32_t coordX, uint32_t coordY, uint32_t weight, uint32_t handle, uint32_t advance, uint32_t flags, uint32_t palette, int32_t nframes, int32_t ntextures)
+ * Signature : void Sprite_Init(Sprite * s, int arg2, int x, int y, int w, int h, int arg7, unsigned int arg8, Palette * arg9, int arg10, int arg11)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,19 @@
  */
 #include "render.h"
 
-uint32_t Sprite_Init(uint32_t * text, uint32_t format, uint32_t coordX, uint32_t coordY, uint32_t weight, uint32_t handle, uint32_t advance, uint32_t flags, uint32_t palette, int32_t nframes, int32_t ntextures)
+void Sprite_Init(Sprite * s, int arg2, int x, int y, int w, int h, int arg7, unsigned int arg8, Palette * arg9, int arg10, int arg11)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
+  uint32_t format = (uint32_t)(arg2);
+  uint32_t coordX = (uint32_t)(x);
+  uint32_t coordY = (uint32_t)(y);
+  uint32_t weight = (uint32_t)(w);
+  uint32_t handle = (uint32_t)(h);
+  uint32_t advance = (uint32_t)(arg7);
+  uint32_t flags = (uint32_t)(arg8);
+  uint32_t palette = (uint32_t)igi_guest_addr((const void *)(arg9));
+  int32_t nframes = (int32_t)(arg10);
+  int32_t ntextures = (int32_t)(arg11);
   uint32_t * alloc;
   uint32_t uintValue2;
   int32_t index;
@@ -45,5 +56,6 @@ uint32_t Sprite_Init(uint32_t * text, uint32_t format, uint32_t coordX, uint32_t
   *(uint16_t *)(text[2] + 0xc + nframes) = weight;
   *(uint16_t *)(text[2] + 0xe + nframes) = handle;
   *(uint16_t *)(text[2] + 0x10 + nframes) = advance;
-  return 0;
+  return;
+
 }

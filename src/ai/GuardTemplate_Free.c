@@ -3,7 +3,7 @@
  *
  * Name      : GuardTemplate_Free
  * Module    : ai
- * Signature : uint32_t GuardTemplate_Free(int32_t task)
+ * Signature : void GuardTemplate_Free(GuardTemplate * t)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-uint32_t GuardTemplate_Free(int32_t task)
+void GuardTemplate_Free(GuardTemplate * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   uint32_t * uintPtr3;
@@ -40,14 +41,15 @@ uint32_t GuardTemplate_Free(int32_t task)
     intValue4 = 0;
     if (0 < **(int32_t **)(task + 0x24)) {
       do {
-        Mem_Free(*(uint32_t *)(*(int32_t *)(task + 0x28) + intValue4 * 4));
+        Mem_Free((void *)(uintptr_t)(*(uint32_t *)(*(int32_t *)(task + 0x28) + intValue4 * 4)));
         *(uint32_t *)(*(int32_t *)(task + 0x28) + intValue4 * 4) = 0;
         intValue4 = intValue4 + 1;
       } while (intValue4 < **(int32_t **)(task + 0x24));
     }
-    Mem_Free(*(uint32_t *)(task + 0x28));
+    Mem_Free((void *)(uintptr_t)(*(uint32_t *)(task + 0x28)));
     *(uint32_t *)(task + 0x28) = 0;
   }
-  Mem_Free(task);
-  return 0;
+  Mem_Free((void *)(uintptr_t)(task));
+  return;
+
 }

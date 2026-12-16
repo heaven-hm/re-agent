@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Close
  * Module    : world
- * Signature : uint32_t Sector_Close(void)
+ * Signature : void Sector_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "world.h"
 
-uint32_t Sector_Close(void)
+void Sector_Close(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
 
-  Pool_Free(&globalData_00a5e318);
-  Pool_Free(&globalData_00a5e338);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00548698) & 0xFFFFULL))));
-  return 0;
+  Pool_Free((Pool *)(uintptr_t)(&globalData_00a5e318));
+  Pool_Free((Pool *)(uintptr_t)(&globalData_00a5e338));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00548698) & 0xFFFFULL)))));
+  return;
+
 }

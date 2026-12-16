@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_HitHandler
  * Module    : human
- * Signature : uint32_t SoldierFemale_HitHandler(double human, uint32_t * hit)
+ * Signature : void SoldierFemale_HitHandler(Soldier * h, SoldierHit * arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t SoldierFemale_HitHandler(double human, uint32_t * hit)
+void SoldierFemale_HitHandler(Soldier * h, SoldierHit * arg2)
 {
+  double human = (double)igi_guest_addr((const void *)(h));
+  uint32_t * hit = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float * floatPtr1;
   char charValue2;
   int32_t intValue3;
@@ -35,7 +37,7 @@ uint32_t SoldierFemale_HitHandler(double human, uint32_t * hit)
   hitZone = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x800));
   floatPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)human + 0x254));
   if ((hitZone == 0) || (charValue2 = *(char *)(hitZone + 0x3abd), *(char *)(hitZone + 0x3abc) == '\0')) {
-    hitZone = Human_GetHitZone(human,hit);
+    hitZone = Human_GetHitZone((Human *)(uintptr_t)(human), (HumanHit *)(uintptr_t)(hit));
     *(int32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x2e8)) = hitZone;
     HumanDamage_GetZone(floatPtr1,hitZone);
     if (((hitZone == 0xf) || (hitZone == 0x10)) && (charValue2 != '\0')) {
@@ -67,7 +69,7 @@ uint32_t SoldierFemale_HitHandler(double human, uint32_t * hit)
       if (*(float *)(intValue3 + 0xd04) < human) {
         *(uint32_t *)(intValue3 + 0xd08) = 0;
       }
-      Human_SayTimed(intValue3,string_ai_hit_0053e690,3);
+      Human_SayTimed((Human *)(uintptr_t)(intValue3), (const char *)(uintptr_t)(string_ai_hit_0053e690), (int)(3));
     }
     *(uint32_t *)(intValue3 + 0x2f4) = uintValue5;
   }
@@ -77,6 +79,7 @@ uint32_t SoldierFemale_HitHandler(double human, uint32_t * hit)
   stackUint_18 = 1;
   stackUint_14 = 0;
   stackUint_4 = stackUint_8;
-  HumanAI_Send(*(uint32_t *)(intValue3 + 0x800),&stackUint_1c);
-  return 0;
+  HumanAI_Send((Task *)(uintptr_t)(*(uint32_t *)(intValue3 + 0x800)), (AIMessage *)(uintptr_t)(&stackUint_1c));
+  return;
+
 }

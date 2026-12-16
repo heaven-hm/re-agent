@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_DeleteHandler
  * Module    : fx
- * Signature : uint32_t ExplodeObject_DeleteHandler(int32_t object)
+ * Signature : void ExplodeObject_DeleteHandler(ExplodeObject * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_DeleteHandler(int32_t object)
+void ExplodeObject_DeleteHandler(ExplodeObject * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   uint32_t taskList3;
   int32_t deactivateEvent;
 
-  taskList3 = Game_GetTaskList3(object);
-  QTaskList_Remove(taskList3);
-  deactivateEvent = Task_GetId(object);
+  taskList3 = Game_GetTaskList3();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(object));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(object + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(object + 0x1c)])(object);
     }
   }
-  VarString_Free(object + 0x194);
-  Sector_RemoveObject(object);
+  VarString_Free((VarString *)(uintptr_t)(object + 0x194));
+  Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(object));
   DynCube_Remove(*(uint32_t *)(object + 0x68),object);
-  return 0;
+  return;
+
 }

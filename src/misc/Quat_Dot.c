@@ -3,7 +3,7 @@
  *
  * Name      : Quat_Dot
  * Module    : misc
- * Signature : long double Quat_Dot(float * valueA, float * valueB)
+ * Signature : long double Quat_Dot(const Quat * a, const Quat * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,12 @@
  */
 #include "misc.h"
 
-long double Quat_Dot(float * valueA, float * valueB)
+long double Quat_Dot(const Quat * a, const Quat * b)
 {
-  return (long double)*valueA * (long double)*valueB +
+  float * valueA = (float *)igi_ptr((uintptr_t)(a));
+  float * valueB = (float *)igi_ptr((uintptr_t)(b));
+  return (long double)((long double)*valueA * (long double)*valueB +
          (long double)valueA[1] * (long double)valueB[1] +
-         (long double)valueA[2] * (long double)valueB[2] + (long double)valueA[3] * (long double)valueB[3];
+         (long double)valueA[2] * (long double)valueB[2] + (long double)valueA[3] * (long double)valueB[3]);
+
 }

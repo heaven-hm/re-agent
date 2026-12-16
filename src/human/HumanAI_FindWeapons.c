@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FindWeapons
  * Module    : human
- * Signature : uint32_t HumanAI_FindWeapons(int32_t aiState)
+ * Signature : void HumanAI_FindWeapons(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_FindWeapons(int32_t aiState)
+void HumanAI_FindWeapons(HumanAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   float floatValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -31,12 +32,12 @@ uint32_t HumanAI_FindWeapons(int32_t aiState)
   if (*ptrVal3 != 0) {
     while (ptrVal3 != (int32_t *)0x0) {
       type = Gun_GetType();
-      charValue4 = TaskType_IsA((int16_t)ptrVal3[7],type);
+      charValue4 = TaskType_IsA((uint16_t)((int16_t)ptrVal3[7]), (uint16_t)(type));
       if (charValue4 != '\0') {
-        type2 = (uint32_t *)Weapon_GetType(ptrVal3);
+        type2 = (uint32_t *)Weapon_GetType((void *)(uintptr_t)(ptrVal3));
         if (type2 == (uint32_t *)0x0) {
-          type = Task_GetId(intValue2);
-          Warning_Show(string_Weapon_not_initialized_human_0053ddb0,type);
+          type = Task_GetId((Task *)(uintptr_t)(intValue2));
+          Warning_Show((const char *)(uintptr_t)(string_Weapon_not_initialized_human_0053ddb0), type);
         }
         else {
           find = type2[0x184];
@@ -44,10 +45,10 @@ uint32_t HumanAI_FindWeapons(int32_t aiState)
             if (find < 3) {
               *(uint8_t *)(aiState + 0x3dfc) = 1;
               *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e00)) = *type2;
-              WeaponSlots_Set(intValue2 + 0x4c4,0,ptrVal3);
+              WeaponSlots_Set((Task **)(uintptr_t)(intValue2 + 0x4c4), (int)(0), (Task *)(uintptr_t)(ptrVal3));
             }
             else if (find == 4) {
-              find = PhysicsObjType_Find(type2 + 0x187);
+              find = PhysicsObjType_Find((const char *)(uintptr_t)(type2 + 0x187));
               floatValue1 = **(float **)(find + 0x2d4);
               *(uint8_t *)(aiState + 0x3dfd) = 1;
               localVar_8 = (uint32_t)(int64_t)ROUND(floatValue1 * 30.0);
@@ -59,12 +60,13 @@ uint32_t HumanAI_FindWeapons(int32_t aiState)
       }
       ptrVal3 = (int32_t *)*ptrVal3;
       if (ptrVal3 == (int32_t *)0x0) {
-        return 0;
+        return;
       }
       if (*ptrVal3 == 0) {
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

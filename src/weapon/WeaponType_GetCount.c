@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_GetCount
  * Module    : weapon
- * Signature : uint32_t WeaponType_GetCount(void)
+ * Signature : int WeaponType_GetCount(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponType_GetCount(void)
+int WeaponType_GetCount(void)
 {
-  return globalData_0057b18c;
+  return (int)(globalData_0057b18c);
+
 }

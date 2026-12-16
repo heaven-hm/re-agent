@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_Open
  * Module    : weapon
- * Signature : uint32_t Grenade_Open(void)
+ * Signature : void Grenade_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_Open(void)
+void Grenade_Open(void)
 {
   uint16_t uintValue1;
   uint32_t type;
@@ -50,8 +50,9 @@ uint32_t Grenade_Open(void)
   TaskType_SetHandler(_globalData_0054066c & 0xffff,type);
   type = WeaponConfig_GetEvent(Grenade_WeaponConfigHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_GRENADE_005406b0,_globalData_0054066c & 0xffff);
-  Script_RegisterConstant(string_GRENADE_EXPLOSIONTYPE_NORMAL_00540690,0);
-  Script_RegisterConstant(string_GRENADE_EXPLOSIONTYPE_FLASHBANG_00540670,1);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GRENADE_005406b0), (int)(_globalData_0054066c & 0xffff));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_GRENADE_EXPLOSIONTYPE_NORMAL_00540690), (int)(0));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_GRENADE_EXPLOSIONTYPE_FLASHBANG_00540670), (int)(1));
+  return;
+
 }

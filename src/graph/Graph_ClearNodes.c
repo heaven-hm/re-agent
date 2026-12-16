@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ClearNodes
  * Module    : graph
- * Signature : uint32_t Graph_ClearNodes(int32_t group, int32_t count)
+ * Signature : void Graph_ClearNodes(Graph * g, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ClearNodes(int32_t group, int32_t count)
+void Graph_ClearNodes(Graph * g, int arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  int32_t count = (int32_t)(arg2);
   int32_t intValue1;
   int32_t intValue2;
 
-  if ((*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) != 0) && (intValue1 = Graph_GetNodeSize(group), 0 < count)
+  if ((*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) != 0) && (intValue1 = Graph_GetNodeSize((Graph *)(uintptr_t)(group)), 0 < count)
      ) {
     intValue2 = 0;
     do {
@@ -29,5 +31,6 @@ uint32_t Graph_ClearNodes(int32_t group, int32_t count)
       count = count + -1;
     } while (count != 0);
   }
-  return 0;
+  return;
+
 }

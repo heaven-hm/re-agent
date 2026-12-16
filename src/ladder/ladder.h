@@ -14,15 +14,14 @@ extern "C" {
 #endif
 
 uint32_t Ladder_ClimbTick();
-uint32_t Ladder_Close();
-uint32_t Ladder_Create();
-uint32_t Ladder_Delete();
-uint32_t Ladder_DrawIcon();
+void Ladder_Close(void);
+void Ladder_Create(Ladder * l, MagicCreateArg * arg2);
+void Ladder_Delete(Ladder * l);
+void Ladder_DrawIcon(Ladder * l, Task ** arg2);
 uint32_t Ladder_GetOnTop();
-uint32_t Ladder_GetUseKind();
-uint32_t Ladder_Open();
-uint32_t Ladder_Use();
-
+void Ladder_GetUseKind(Ladder * l, int * arg2);
+void Ladder_Open(void);
+void Ladder_Use(Ladder * l, UseQuery * q);
 #ifdef __cplusplus
 }
 #endif

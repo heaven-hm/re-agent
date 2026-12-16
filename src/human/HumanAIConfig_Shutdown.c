@@ -3,7 +3,7 @@
  *
  * Name      : HumanAIConfig_Shutdown
  * Module    : human
- * Signature : uint32_t HumanAIConfig_Shutdown(void)
+ * Signature : void HumanAIConfig_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "human.h"
 
-uint32_t HumanAIConfig_Shutdown(void)
+void HumanAIConfig_Shutdown(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  QTaskList_Free(globalData_005690b0);
-  QTaskList_Free(globalData_005690c8);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005383d8) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005383da) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005690b0));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005690c8));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005383d8) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005383da) & 0xFFFFULL)))));
+  return;
+
 }

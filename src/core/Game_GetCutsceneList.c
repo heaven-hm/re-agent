@@ -3,7 +3,7 @@
  *
  * Name      : Game_GetCutsceneList
  * Module    : core
- * Signature : uint32_t Game_GetCutsceneList(void)
+ * Signature : void * Game_GetCutsceneList(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Game_GetCutsceneList(void)
+void * Game_GetCutsceneList(void)
 {
-  return globalData_0057bab0;
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057bab0)))));
+
 }

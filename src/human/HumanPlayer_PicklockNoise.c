@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_PicklockNoise
  * Module    : human
- * Signature : uint32_t HumanPlayer_PicklockNoise(uint32_t object, int32_t human)
+ * Signature : void HumanPlayer_PicklockNoise(void * obj, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_PicklockNoise(uint32_t object, int32_t human)
+void HumanPlayer_PicklockNoise(void * obj, HumanPlayer * h)
 {
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(obj));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t localVar_1c;
   uint32_t localVar_18;
   uint32_t localVar_14;
@@ -32,6 +34,7 @@ uint32_t HumanPlayer_PicklockNoise(uint32_t object, int32_t human)
   position = DynCubeObj_GetPosition(human);
   localVar_8 = object;
   localVar_4 = human;
-  HumanAI_Broadcast(&localVar_1c);
-  return 0;
+  HumanAI_Broadcast((AIMessage *)(uintptr_t)(&localVar_1c));
+  return;
+
 }

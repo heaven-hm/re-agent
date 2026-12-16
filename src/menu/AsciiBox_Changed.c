@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Changed
  * Module    : menu
- * Signature : uint32_t AsciiBox_Changed(int32_t angleBeta, uint32_t arg)
+ * Signature : void AsciiBox_Changed(AsciiBox * ab, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,31 @@
  */
 #include "menu.h"
 
-uint32_t AsciiBox_Changed(int32_t angleBeta, uint32_t arg)
+void AsciiBox_Changed(AsciiBox * ab, void * arg2)
 {
+  int32_t angleBeta = (int32_t)igi_guest_addr((const void *)(ab));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t font;
   uint32_t changedEvent;
   uint32_t type;
 
   if (*(int32_t *)(angleBeta + 0xd8) != 0) {
-    Text_Free(*(int32_t *)(angleBeta + 0xd8));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(angleBeta + 0xd8)));
     *(uint32_t *)(angleBeta + 0xd8) = 0;
   }
   if (*(int32_t *)(angleBeta + 0x44) != 0) {
-    font = MenuManager_FindFont(*(int32_t *)(angleBeta + 0x44),angleBeta + 0x54);
+    font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*(int32_t *)(angleBeta + 0x44)), (const char *)(uintptr_t)(angleBeta + 0x54));
     *(int32_t *)(angleBeta + 0xd4) = font;
     if (font != 0) {
-      font = Text_New(font,0,0,&globalData_00567c74);
+      font = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(&globalData_00567c74));
       *(int32_t *)(angleBeta + 0xd8) = font;
       *(uint32_t *)(font + 0x20) = 0;
-      Text_SetString(*(uint32_t *)(angleBeta + 0xd8),string_ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcde_0053b608);
-      font = Text_GetHeight(*(uint32_t *)(angleBeta + 0xd8));
+      Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(angleBeta + 0xd8)), (const char *)(uintptr_t)(string_ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcde_0053b608));
+      font = Text_GetHeight((Text *)(uintptr_t)(*(uint32_t *)(angleBeta + 0xd8)));
       *(int32_t *)(angleBeta + 0xec) = font + 2;
     }
   }
-  AsciiBox_Reload(angleBeta);
+  AsciiBox_Reload((AsciiBox *)(uintptr_t)(angleBeta));
   font = *(int32_t *)(angleBeta + 0xf4);
   changedEvent = Param_GetChangedEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(font + 0x1c)])
@@ -45,5 +47,6 @@ uint32_t AsciiBox_Changed(int32_t angleBeta, uint32_t arg)
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(angleBeta,arg);
-  return 0;
+  return;
+
 }

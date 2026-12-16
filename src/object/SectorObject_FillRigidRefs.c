@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_FillRigidRefs
  * Module    : object
- * Signature : uint32_t SectorObject_FillRigidRefs(int32_t * num, int32_t set, int32_t * task)
+ * Signature : void SectorObject_FillRigidRefs(int * n, LightmapSet * arg2, Task * t)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_FillRigidRefs(int32_t * num, int32_t set, int32_t * task)
+void SectorObject_FillRigidRefs(int * n, LightmapSet * arg2, Task * t)
 {
+  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(n));
+  int32_t set = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(t));
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   char charValue3;
@@ -27,13 +30,13 @@ uint32_t SectorObject_FillRigidRefs(int32_t * num, int32_t set, int32_t * task)
   ptrVal2 = task;
   while( true ) {
     if (ptrVal2 == (int32_t *)0x0) {
-      return 0;
+      return;
     }
     type = SectorObject_GetType();
-    charValue3 = TaskType_IsA((int16_t)ptrVal2[7],type);
+    charValue3 = TaskType_IsA((uint16_t)((int16_t)ptrVal2[7]), (uint16_t)(type));
     if (charValue3 == '\0') {
       type = RigidDynCubeObj_GetType();
-      charValue3 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)ptrVal2[7]) & 0xFFFFULL))),type);
+      charValue3 = TaskType_IsA((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)ptrVal2[7]) & 0xFFFFULL)))), (uint16_t)(type));
       if (charValue3 != '\0') {
         ptrVal1 = (int32_t *)ptrVal2[0x1b];
         if ((ptrVal1 != (int32_t *)0x0) &&
@@ -68,8 +71,9 @@ uint32_t SectorObject_FillRigidRefs(int32_t * num, int32_t set, int32_t * task)
     ptrVal2 = (int32_t *)*ptrVal2;
     if (ptrVal2 == (int32_t *)0x0) break;
     if (*ptrVal2 == 0) {
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

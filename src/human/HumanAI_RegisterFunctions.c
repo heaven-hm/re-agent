@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RegisterFunctions
  * Module    : human
- * Signature : uint32_t HumanAI_RegisterFunctions(void)
+ * Signature : void HumanAI_RegisterFunctions(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_RegisterFunctions(void)
+void HumanAI_RegisterFunctions(void)
 {
   Script_RegisterFunction(string_AIAction_Patrol_0053d9dc,AIAction_Patrol,0,3);
   Script_RegisterFunction(string_AIAction_Combat_0053d9cc,AIAction_Combat,0,1);
@@ -61,30 +61,31 @@ uint32_t HumanAI_RegisterFunctions(void)
                      2);
   Script_RegisterFunction(string_AIFunction_SetScriptRealValue_0053d614,AIFunction_SetScriptRealValue,0,2);
   Script_RegisterIntFunction
-            (string_AIFunction_GetAlarmTriggerID_0053d5f4,AIFunction_GetAlarmTriggerID,0,0);
+            ((const char *)(uintptr_t)(string_AIFunction_GetAlarmTriggerID_0053d5f4), (void *)(uintptr_t)(AIFunction_GetAlarmTriggerID), (void *)(uintptr_t)(0), (int)(0));
   Script_RegisterIntFunction
-            (string_AIFunction_GetAlarmControlID_0053d5d4,AIFunction_GetAlarmControlID,0,0);
-  Script_RegisterIntFunction(string_AIFunction_GetAlarmAccess_0053d5b8,AIFunction_GetAlarmAccess,0,0);
-  Script_RegisterIntFunction(string_AIFunction_GetGunnerID_0053d5a0,AIFunction_GetGunnerID,0,0);
+            ((const char *)(uintptr_t)(string_AIFunction_GetAlarmControlID_0053d5d4), (void *)(uintptr_t)(AIFunction_GetAlarmControlID), (void *)(uintptr_t)(0), (int)(0));
+  Script_RegisterIntFunction((const char *)(uintptr_t)(string_AIFunction_GetAlarmAccess_0053d5b8), (void *)(uintptr_t)(AIFunction_GetAlarmAccess), (void *)(uintptr_t)(0), (int)(0));
+  Script_RegisterIntFunction((const char *)(uintptr_t)(string_AIFunction_GetGunnerID_0053d5a0), (void *)(uintptr_t)(AIFunction_GetGunnerID), (void *)(uintptr_t)(0), (int)(0));
   Script_RegisterIntFunction
-            (string_AIFunction_GetAlarmControlStatus_0053d57c,AIFunction_GetAlarmControlStatus,0,0);
-  Script_RegisterIntFunction(string_AIFunction_GetGunnerStatus_0053d560,AIFunction_GetGunnerStatus,0,0);
+            ((const char *)(uintptr_t)(string_AIFunction_GetAlarmControlStatus_0053d57c), (void *)(uintptr_t)(AIFunction_GetAlarmControlStatus), (void *)(uintptr_t)(0), (int)(0));
+  Script_RegisterIntFunction((const char *)(uintptr_t)(string_AIFunction_GetGunnerStatus_0053d560), (void *)(uintptr_t)(AIFunction_GetGunnerStatus), (void *)(uintptr_t)(0), (int)(0));
   Script_RegisterIntFunction
-            (string_AIFunction_GetScriptIntegerValue_0053d53c,AIFunction_GetScriptIntegerValue,0,1);
+            ((const char *)(uintptr_t)(string_AIFunction_GetScriptIntegerValue_0053d53c), (void *)(uintptr_t)(AIFunction_GetScriptIntegerValue), (void *)(uintptr_t)(0), (int)(1));
   Script_RegisterIntFunction
-            (string_AIFunction_GetCurrentEventType_0053d51c,AIFunction_GetCurrentEventType,0,0);
-  Script_RegisterIntFunction(string_AIFunction_IsEventBehind_0053d500,AIFunction_IsEventBehind,0,0);
+            ((const char *)(uintptr_t)(string_AIFunction_GetCurrentEventType_0053d51c), (void *)(uintptr_t)(AIFunction_GetCurrentEventType), (void *)(uintptr_t)(0), (int)(0));
+  Script_RegisterIntFunction((const char *)(uintptr_t)(string_AIFunction_IsEventBehind_0053d500), (void *)(uintptr_t)(AIFunction_IsEventBehind), (void *)(uintptr_t)(0), (int)(0));
   Script_RegisterFunctionEx
-            (string_AIFunction_GetScriptRealValue_0053d4e0,AIFunction_GetScriptRealValue,0,1);
-  Script_RegisterFunctionEx(string_AIFunction_GetRandomValue_0053d4c4,AIFunction_GetRandomValue,0,1);
-  Script_RegisterFunctionEx(string_AIFunction_GetEventDistance_0053d4a8,AIFunction_GetEventDistance,0,0);
+            ((const char *)(uintptr_t)(string_AIFunction_GetScriptRealValue_0053d4e0), (void *)(uintptr_t)(AIFunction_GetScriptRealValue), (void *)(uintptr_t)(0), (int)(1));
+  Script_RegisterFunctionEx((const char *)(uintptr_t)(string_AIFunction_GetRandomValue_0053d4c4), (void *)(uintptr_t)(AIFunction_GetRandomValue), (void *)(uintptr_t)(0), (int)(1));
+  Script_RegisterFunctionEx((const char *)(uintptr_t)(string_AIFunction_GetEventDistance_0053d4a8), (void *)(uintptr_t)(AIFunction_GetEventDistance), (void *)(uintptr_t)(0), (int)(0));
   Script_RegisterFunctionEx
-            (string_AIFunction_GetAlarmTriggerDistan_0053d484,AIFunction_GetAlarmTriggerDistance,0,0);
+            ((const char *)(uintptr_t)(string_AIFunction_GetAlarmTriggerDistan_0053d484), (void *)(uintptr_t)(AIFunction_GetAlarmTriggerDistance), (void *)(uintptr_t)(0), (int)(0));
   Script_RegisterFunction(string_AIFunction_SetAnimationInterval_0053d464,AIFunction_SetAnimationInterval,0,2)
   ;
   Script_RegisterFunction(string_AIFunction_AddAnimationEntry_0053d444,AIFunction_AddAnimationEntry,0,2);
   Script_RegisterIntFunction
-            (string_AIFunction_GetAnimationToPlay_0053d424,AIFunction_GetAnimationToPlay,0,0);
+            ((const char *)(uintptr_t)(string_AIFunction_GetAnimationToPlay_0053d424), (void *)(uintptr_t)(AIFunction_GetAnimationToPlay), (void *)(uintptr_t)(0), (int)(0));
   Script_RegisterFunction(string_AIFunction_SendResponse_0053d40c,AIFunction_SendResponse,0,0);
-  return 0;
+  return;
+
 }

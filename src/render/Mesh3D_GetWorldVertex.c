@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetWorldVertex
  * Module    : render
- * Signature : uint32_t Mesh3D_GetWorldVertex(double * out, int32_t object, int32_t index)
+ * Signature : void Mesh3D_GetWorldVertex(double * arg1, RigidMeshObj * o, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_GetWorldVertex(double * out, int32_t object, int32_t index)
+void Mesh3D_GetWorldVertex(double * arg1, RigidMeshObj * o, int i)
 {
+  double * out = (double *)igi_ptr((uintptr_t)(arg1));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t index = (int32_t)(i);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -45,5 +48,6 @@ uint32_t Mesh3D_GetWorldVertex(double * out, int32_t object, int32_t index)
     out[1] = (double)(floatValue7 * floatValue3 + floatValue9 * floatValue2 + floatValue8 * floatValue1);
     out[2] = (double)(floatValue7 * floatValue6 + floatValue9 * floatValue5 + floatValue8 * floatValue4);
   }
-  return 0;
+  return;
+
 }

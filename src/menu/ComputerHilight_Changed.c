@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_Changed
  * Module    : menu
- * Signature : uint32_t ComputerHilight_Changed(int32_t handle)
+ * Signature : void ComputerHilight_Changed(ComputerHilight * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_Changed(int32_t handle)
+void ComputerHilight_Changed(ComputerHilight * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   uint8_t byteValue1;
   int32_t get;
   uint32_t uintValue3;
@@ -26,7 +27,7 @@ uint32_t ComputerHilight_Changed(int32_t handle)
   int32_t get2;
   bool byteValue8;
 
-  ComputerHilight_ParseIds(handle);
+  ComputerHilight_ParseIds((ComputerHilight *)(uintptr_t)(handle));
   intValue5 = 0;
   *(uint32_t *)(handle + 0x290) = 0;
   if (*(int32_t *)(handle + 0x88) != 0) {
@@ -62,11 +63,12 @@ label_0046861f:
     } while (get2 < 0x4fc);
   }
   Mem_PushMode(1);
-  uintValue3 = Script_EvalExpr(handle + 0x294);
+  uintValue3 = Script_EvalExpr((const char *)(uintptr_t)(handle + 0x294));
   *(uint32_t *)(handle + 0x2b4) = uintValue3;
-  uintValue3 = Script_EvalExpr(handle + 0x2b8);
+  uintValue3 = Script_EvalExpr((const char *)(uintptr_t)(handle + 0x2b8));
   *(uint32_t *)(handle + 0x2d8) = uintValue3;
   Mem_PopMode();
-  VarString_Bind(handle + 0x38,handle);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(handle + 0x38), (Task *)(uintptr_t)(handle));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_RegisterDefHandlers
  * Module    : vehicle
- * Signature : uint32_t Wheel_RegisterDefHandlers(void)
+ * Signature : void Wheel_RegisterDefHandlers(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t Wheel_RegisterDefHandlers(void)
+void Wheel_RegisterDefHandlers(void)
 {
   uint32_t parseEvent;
 
@@ -25,5 +25,6 @@ uint32_t Wheel_RegisterDefHandlers(void)
   parseEvent = PhysicsObjType_GetSizeEvent(Wheel_GetDefSize);
   parseEvent = Wheel_GetType(parseEvent);
   TaskType_SetHandler(parseEvent);
-  return 0;
+  return;
+
 }

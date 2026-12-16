@@ -3,7 +3,7 @@
  *
  * Name      : PlaceExplosiveTBA_Init
  * Module    : placeexplosivetba
- * Signature : uint32_t PlaceExplosiveTBA_Init(void)
+ * Signature : void PlaceExplosiveTBA_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "placeexplosivetba.h"
 
-uint32_t PlaceExplosiveTBA_Init(void)
+void PlaceExplosiveTBA_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -34,11 +34,12 @@ uint32_t PlaceExplosiveTBA_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c1dc) & 0xFFFFULL))),type);
   type = Game_GetEvent3(PlaceExplosiveTBA_GetKind);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053c1dc) & 0xFFFFULL))),type);
-  type = GenericTBA_GetParams(2);
-  globalData_0057be8c = ParamTable_Extend(type);
+  type = GenericTBA_GetParams();
+  globalData_0057be8c = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_Real32(7,0);
   ParamTable_Add(globalData_0057be8c,localVar_2b0,localVar_8,type);
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_0057be8c,localVar_2b0,localVar_4,type);
-  return 0;
+  return;
+
 }

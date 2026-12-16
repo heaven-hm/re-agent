@@ -25,7 +25,7 @@ uint32_t QscGen_Error(uint32_t param1, uint32_t param2)
     (*globalData_00a442c4)(localVar_400,globalData_00a442b4);
     return 0;
   }
-  Error_Show(localVar_400);
+  Error_Show((const char *)(uintptr_t)(localVar_400));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

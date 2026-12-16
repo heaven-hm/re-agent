@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_MapMarkerHandler
  * Module    : human
- * Signature : uint32_t HumanPlayer_MapMarkerHandler(int32_t human, int32_t quat)
+ * Signature : void HumanPlayer_MapMarkerHandler(HumanPlayer * h, HumanShapeQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_MapMarkerHandler(int32_t human, int32_t quat)
+void HumanPlayer_MapMarkerHandler(HumanPlayer * h, HumanShapeQuery * q)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  int32_t quat = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((q)))));
   *((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) = human + 0x20;
   *((int32_t *)igi_ptr((uintptr_t)((quat + 0x10)))) = human + 0x78;
   *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x14)))) = *((uint32_t *)igi_ptr((uintptr_t)((human + 0xa0))));
   *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x1c)))) = 2;
   *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x20)))) = 3;
-  ComputerObject_DrawMarker(quat);
-  return 0;
+  ComputerObject_DrawMarker((MapQuery *)(uintptr_t)(quat));
+  return;
+
 }

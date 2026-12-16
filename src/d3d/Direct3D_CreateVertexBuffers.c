@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_CreateVertexBuffers
  * Module    : d3d
- * Signature : uint32_t Direct3D_CreateVertexBuffers(void)
+ * Signature : void Direct3D_CreateVertexBuffers(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_CreateVertexBuffers(void)
+void Direct3D_CreateVertexBuffers(void)
 {
   int32_t intValue1;
   uint32_t errorString;
@@ -48,7 +48,7 @@ uint32_t Direct3D_CreateVertexBuffers(void)
     piStack_43c = (int32_t *)0x49389a;
     stackUintPtrPtr_438 = (uint32_t **)intValue1;
     piStack_43c = (int32_t *)DDraw_GetErrorString();
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localVar_410);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), localVar_410);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -64,7 +64,7 @@ uint32_t Direct3D_CreateVertexBuffers(void)
   if (intValue1 != 0) {
     Game_DataSymbolLoad(&stackInt_420,string_Couldn_t_create_dynamic_vertex_b_005436b0);
     errorString = DDraw_GetErrorString(intValue1);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,&stackInt_420,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackInt_420, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -83,12 +83,13 @@ uint32_t Direct3D_CreateVertexBuffers(void)
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 4))(globalData_00bcad00);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 8))(globalData_00bcad00);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0x10))(globalData_00bcad00);
-    return 0;
+    return;
   }
   Game_DataSymbolLoad(&stackCharPtr_430,string_Couldn_t_create_dynamic_vertex_b_005436b0);
   errorString = DDraw_GetErrorString(intValue1);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,&stackCharPtr_430,errorString);
+  Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackCharPtr_430, errorString);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

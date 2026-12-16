@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Shutdown
  * Module    : menu
- * Signature : uint32_t ControlsMenu_Shutdown(void)
+ * Signature : void ControlsMenu_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_Shutdown(void)
+void ControlsMenu_Shutdown(void)
 {
   uint16_t extraOutVar;
 
-  Script_UnregisterSymbol(string_ControlsMenu_ConvertFloatFromOff_0053b89c);
-  Script_UnregisterSymbol(string_ControlsMenu_ConvertOffsetFromFl_0053b878);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_ControlsMenu_ConvertFloatFromOff_0053b89c));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_ControlsMenu_ConvertOffsetFromFl_0053b878));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL)))));
   globalData_0053b874 = 0x181;
-  return 0;
+  return;
+
 }

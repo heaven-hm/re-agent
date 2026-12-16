@@ -3,7 +3,7 @@
  *
  * Name      : Game_Shutdown
  * Module    : core
- * Signature : uint32_t Game_Shutdown(void)
+ * Signature : void Game_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Game_Shutdown(void)
+void Game_Shutdown(void)
 {
   int32_t count;
   uint32_t get;
@@ -23,8 +23,9 @@ uint32_t Game_Shutdown(void)
   count = Task_GetCount();
   if (count != 0) {
     get = Flow_Get();
-    Task_Delete(get);
+    Task_Delete((Task *)(uintptr_t)(get));
   }
   Modules_Close();
-  return 0;
+  return;
+
 }

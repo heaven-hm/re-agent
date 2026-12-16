@@ -3,7 +3,7 @@
  *
  * Name      : AddAmmo_Close
  * Module    : addammo
- * Signature : uint32_t AddAmmo_Close(void)
+ * Signature : void AddAmmo_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "addammo.h"
 
-uint32_t AddAmmo_Close(void)
+void AddAmmo_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_005be310);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005be310));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL)))));
+  return;
+
 }

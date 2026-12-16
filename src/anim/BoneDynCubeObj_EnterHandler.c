@@ -33,7 +33,7 @@ uint32_t BoneDynCubeObj_EnterHandler(int32_t object)
 
   localVar_54 = object;
   active = Light_GetActive(localVar_4c);
-  Haze_GetVisible(localVar_48,localVar_44);
+  Haze_GetVisible((HazeLayer ***)(uintptr_t)(localVar_48), (int *)(uintptr_t)(localVar_44));
   drawBoneMethod = Mesh3D_GetDrawBoneMethod();
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[drawBoneMethod]))(&localVar_54);
   uintPtr4 = (uint32_t *)(object + 0x20);

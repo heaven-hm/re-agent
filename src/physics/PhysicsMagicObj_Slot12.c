@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsMagicObj_Slot12
  * Module    : physics
- * Signature : uint32_t PhysicsMagicObj_Slot12(int32_t object, uint8_t * arg)
+ * Signature : void PhysicsMagicObj_Slot12(RigidDynCubeObj * o, HitCheckArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsMagicObj_Slot12(int32_t object, uint8_t * arg)
+void PhysicsMagicObj_Slot12(RigidDynCubeObj * o, HitCheckArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  uint8_t * arg = (uint8_t *)igi_ptr((uintptr_t)(arg2));
   if ((object == *((int32_t *)igi_ptr((uintptr_t)((arg + 4))))) || (*((int32_t *)igi_ptr((uintptr_t)((object + 0x130)))) == *((int32_t *)igi_ptr((uintptr_t)((arg + 4)))))) {
     *arg = 0;
-    return 0;
+    return;
   }
   *arg = 1;
-  return 0;
+  return;
+
 }

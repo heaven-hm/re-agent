@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_GetTextureSize
  * Module    : core
- * Signature : uint32_t D3DTex_GetTextureSize(uint32_t * text)
+ * Signature : void D3DTex_GetTextureSize(TexSize * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_GetTextureSize(uint32_t * text)
+void D3DTex_GetTextureSize(TexSize * s)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
   int32_t intValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -70,7 +71,7 @@ uint32_t D3DTex_GetTextureSize(uint32_t * text)
     if ((localVar_c < uintValue4 / uintValue5) && (localVar_c != 0)) {
       text[3] = ((uintValue4 / uintValue5) * uintValue5) / localVar_c;
       text[2] = uintValue4;
-      return 0;
+      return;
     }
   }
   else if ((localVar_c < uintValue5 / uintValue4) && (localVar_c != 0)) {
@@ -78,5 +79,6 @@ uint32_t D3DTex_GetTextureSize(uint32_t * text)
   }
   text[3] = uintValue5;
   text[2] = uintValue4;
-  return 0;
+  return;
+
 }

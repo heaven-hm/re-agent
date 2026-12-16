@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteBlob
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteBlob(int32_t text, uint32_t data, uint32_t size)
+ * Signature : char GraphStream_WriteBlob(GraphStream * s, const void * arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,15 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteBlob(int32_t text, uint32_t data, uint32_t size)
+char GraphStream_WriteBlob(GraphStream * s, const void * arg2, int arg3)
 {
-  GraphStream_WriteUByte(text,10);
-  GraphStream_WriteInt(text,size);
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  uint32_t size = (uint32_t)(arg3);
+  GraphStream_WriteUByte((GraphStream *)(uintptr_t)(text), (uint8_t)(10));
+  GraphStream_WriteInt((GraphStream *)(uintptr_t)(text), (int)(size));
   File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((text + 4)))));
   File_Write(*((uint32_t *)igi_ptr((uintptr_t)((text + 4)))),data,size);
-  return 1;
+  return (char)(1);
+
 }

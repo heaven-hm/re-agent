@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Set
  * Module    : ambientarea
- * Signature : uint32_t AmbientArea_Set(int32_t valueA, uint32_t * position, uint32_t * matrix, uint32_t * size, char * sounds)
+ * Signature : void AmbientArea_Set(AmbientArea * a, const Vec3d * pos, const Matrix * m, const Vec3d * arg4, const char * arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "ambientarea.h"
 
-uint32_t AmbientArea_Set(int32_t valueA, uint32_t * position, uint32_t * matrix, uint32_t * size, char * sounds)
+void AmbientArea_Set(AmbientArea * a, const Vec3d * pos, const Matrix * m, const Vec3d * arg4, const char * arg5)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg4));
+  char * sounds = (char *)igi_ptr((uintptr_t)(arg5));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -65,5 +70,6 @@ uint32_t AmbientArea_Set(int32_t valueA, uint32_t * position, uint32_t * matrix,
     charPtr5 = charPtr5 + 1;
     charPtr7 = charPtr7 + 1;
   }
-  return 0;
+  return;
+
 }

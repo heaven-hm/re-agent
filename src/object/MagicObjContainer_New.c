@@ -3,7 +3,7 @@
  *
  * Name      : MagicObjContainer_New
  * Module    : object
- * Signature : uint32_t MagicObjContainer_New(uint32_t parent, uint32_t owner)
+ * Signature : Task * MagicObjContainer_New(Task * arg1, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,14 @@
  */
 #include "object.h"
 
-uint32_t MagicObjContainer_New(uint32_t parent, uint32_t owner)
+Task * MagicObjContainer_New(Task * arg1, void * arg2)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t owner = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t intValue1;
 
   intValue1 = Task_New(parent,globalData_00a5e364,0);
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = owner;
-  return 0;
+  return (Task *)igi_guest_ptr((uint32_t)(0));
+
 }

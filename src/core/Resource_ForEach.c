@@ -29,7 +29,7 @@ uint32_t Resource_ForEach(uint32_t param1, CodePointer * param2, uint32_t param3
   uint8_t localVar_204;
   char localVar_200 [512];
 
-  loaded = Resource_IsLoaded(param1,&localVar_210);
+  loaded = Resource_IsLoaded((const char *)(uintptr_t)(param1), (Resource **)(uintptr_t)(&localVar_210));
   if ((loaded == 0) || (*(int32_t *)(localVar_210 + 0x24) != 4)) {
     File_ScanDir(param1,param2,param3);
   }
@@ -57,7 +57,7 @@ uint32_t Resource_ForEach(uint32_t param1, CodePointer * param2, uint32_t param3
           } while (charValue3 != '\0');
         }
         localVar_200[loaded2] = '\0';
-        loaded2 = Resource_IsLoaded(localVar_200,&localVar_214);
+        loaded2 = Resource_IsLoaded((const char *)(uintptr_t)(localVar_200), (Resource **)(uintptr_t)(&localVar_214));
         if (loaded2 != 0) {
           localVar_208 = *(uint32_t *)(localVar_214 + 0x28);
           (*param2)(&localVar_20c,param3);

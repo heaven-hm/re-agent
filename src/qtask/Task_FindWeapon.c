@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindWeapon
  * Module    : qtask
- * Signature : int32_t * Task_FindWeapon(int32_t task, int32_t itemId)
+ * Signature : void * Task_FindWeapon(void * arg1, int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,29 @@
  */
 #include "qtask.h"
 
-int32_t * Task_FindWeapon(int32_t task, int32_t itemId)
+void * Task_FindWeapon(void * arg1, int id)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t itemId = (int32_t)(id);
   int32_t * ptrVal1;
   int32_t * ptrVal2;
 
   ptrVal1 = *((int32_t **)igi_ptr((uintptr_t)((task + 8))));
   if (*ptrVal1 != 0) {
     while (ptrVal1 != (int32_t *)0x0) {
-      ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(Weapon_GetType(ptrVal1))));
+      ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(Weapon_GetType((void *)(uintptr_t)(ptrVal1)))));
       if ((ptrVal2 != (int32_t *)0x0) && (*ptrVal2 == itemId)) {
-        return ptrVal1;
+        return (void *)(ptrVal1);
       }
       ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal1)));
       if (ptrVal1 == (int32_t *)0x0) {
-        return (int32_t *)0x0;
+        return (void *)((int32_t *)0x0);
       }
       if (*ptrVal1 == 0) {
-        return (int32_t *)0x0;
+        return (void *)((int32_t *)0x0);
       }
     }
   }
-  return (int32_t *)0x0;
+  return (void *)((int32_t *)0x0);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Crt_LongJmp
  * Module    : core
- * Signature : uint32_t Crt_LongJmp(int32_t * _Buf, int32_t _Value)
+ * Signature : void Crt_LongJmp(void * buf, int value)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-crt-anchor (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t Crt_LongJmp(int32_t * _Buf, int32_t _Value)
+void Crt_LongJmp(void * buf, int value)
 {
+  int32_t * _Buf = (int32_t *)igi_ptr((uintptr_t)(buf));
+  int32_t _Value = (int32_t)(value);
   void * ptrVal1;
   int32_t intValue2;
 
@@ -37,5 +39,6 @@ uint32_t Crt_LongJmp(int32_t * _Buf, int32_t _Value)
                     // WARNING: Could not recover jumptable at 0x004a50f1. Too many branches
                     // WARNING: Treating indirect jump as call
   (*(CodePointer *)_Buf[5])();
-  return 0;
+  return;
+
 }

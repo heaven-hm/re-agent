@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Init
  * Module    : vehicle
- * Signature : uint32_t Wheel_Init(void)
+ * Signature : void Wheel_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t Wheel_Init(void)
+void Wheel_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -40,6 +40,7 @@ uint32_t Wheel_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),type);
   type = AIDetection_GetEvent0(VehiclePart_CollFilter);
   TaskType_SetHandler(_globalData_0057bd30 & 0xffff,type);
-  Script_RegisterConstant(string_TASKTYPE_WHEEL_0053be3c,_globalData_0057bd30 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_WHEEL_0053be3c), (int)(_globalData_0057bd30 & 0xffff));
+  return;
+
 }

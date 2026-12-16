@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_ParamsChanged
  * Module    : qtask
- * Signature : uint32_t SmoothQTask_ParamsChanged(int32_t task, char * arg)
+ * Signature : void SmoothQTask_ParamsChanged(SmoothQTask * t, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t SmoothQTask_ParamsChanged(int32_t task, char * arg)
+void SmoothQTask_ParamsChanged(SmoothQTask * t, char * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   uint32_t changedEvent;
   uint32_t * uintPtr3;
@@ -42,8 +44,9 @@ uint32_t SmoothQTask_ParamsChanged(int32_t task, char * arg)
       uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  VarString_Bind(task + 0xa8,task);
+  VarString_Bind((VarString *)(uintptr_t)(task + 0xa8), (Task *)(uintptr_t)(task));
   *(uint32_t *)(task + 0x68) = *(uint32_t *)(task + 0x78);
   *(uint32_t *)(task + 0x6c) = *(uint32_t *)(task + 0x7c);
-  return 0;
+  return;
+
 }

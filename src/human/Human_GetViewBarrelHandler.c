@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetViewBarrelHandler
  * Module    : human
- * Signature : uint32_t Human_GetViewBarrelHandler(int32_t param1, double * param2)
+ * Signature : void Human_GetViewBarrelHandler(Human * h, double * out)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_GetViewBarrelHandler(int32_t param1, double * param2)
+void Human_GetViewBarrelHandler(Human * h, double * out)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(h));
+  double * param2 = (double *)igi_ptr((uintptr_t)(out));
   int32_t intValue1;
   float floatValue2;
   float floatValue3;
@@ -40,5 +42,6 @@ uint32_t Human_GetViewBarrelHandler(int32_t param1, double * param2)
       doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
     }
   }
-  return 0;
+  return;
+
 }

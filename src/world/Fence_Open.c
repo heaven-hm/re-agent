@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Open
  * Module    : world
- * Signature : uint32_t Fence_Open(void)
+ * Signature : void Fence_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t Fence_Open(void)
+void Fence_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -51,7 +51,7 @@ uint32_t Fence_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057c154) & 0xFFFFULL))),type);
   type = Game_GetEvent6(Fence_DrawIcon);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0057c154) & 0xFFFFULL))),type);
-  globalData_0057c150 = ParamTable_New(4);
+  globalData_0057c150 = ParamTable_New((int)(4));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c150,localVar_178,localVar_88,type);
   type = Param_Angle(7,0);
@@ -60,6 +60,7 @@ uint32_t Fence_Open(void)
   ParamTable_Add(globalData_0057c150,localVar_178,localVar_6c,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057c150,localVar_178,localVar_58,type);
-  Script_RegisterConstant(string_TASKTYPE_FENCE_0053c500,_globalData_0057c154 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_FENCE_0053c500), (int)(_globalData_0057c154 & 0xffff));
+  return;
+
 }

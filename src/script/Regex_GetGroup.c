@@ -3,7 +3,7 @@
  *
  * Name      : Regex_GetGroup
  * Module    : script
- * Signature : uint32_t Regex_GetGroup(uint8_t * out, int32_t size, int32_t source, int32_t group)
+ * Signature : int Regex_GetGroup(char * arg1, int arg2, const char * src, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "script.h"
 
-uint32_t Regex_GetGroup(uint8_t * out, int32_t size, int32_t source, int32_t group)
+int Regex_GetGroup(char * arg1, int arg2, const char * src, int arg4)
 {
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t size = (int32_t)(arg2);
+  int32_t source = (int32_t)igi_guest_addr((const void *)(src));
+  int32_t group = (int32_t)(arg4);
   int32_t intValue1;
   int32_t intValue2;
 
@@ -34,11 +38,12 @@ uint32_t Regex_GetGroup(uint8_t * out, int32_t size, int32_t source, int32_t gro
         } while (intValue2 < size + -1);
       }
       out[intValue2] = 0;
-      return 1;
+      return (int)(1);
     }
   }
   else if (size != 0) {
     *out = 0;
   }
-  return 0;
+  return (int)(0);
+
 }

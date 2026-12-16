@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Leave
  * Module    : render
- * Signature : uint32_t TextureModifier_Leave(int32_t timer)
+ * Signature : void TextureModifier_Leave(TextureModifier * tm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t TextureModifier_Leave(int32_t timer)
+void TextureModifier_Leave(TextureModifier * tm)
 {
+  int32_t timer = (int32_t)igi_guest_addr((const void *)(tm));
   int32_t intValue1;
   int32_t intValue2;
 
@@ -29,5 +30,6 @@ uint32_t TextureModifier_Leave(int32_t timer)
       globalData_00ba5060 = globalData_00ba5060 | *(int32_t *)(&globalData_00b97da0 + intValue2 * 4) * 0x1000000 + 1U;
     }
   }
-  return 0;
+  return;
+
 }

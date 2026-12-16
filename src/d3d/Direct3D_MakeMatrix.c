@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_MakeMatrix
  * Module    : d3d
- * Signature : uint32_t Direct3D_MakeMatrix(uint32_t * out, uint32_t * rotation, uint32_t * position)
+ * Signature : void Direct3D_MakeMatrix(D3DMATRIX * arg1, const float * rot, const float * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_MakeMatrix(uint32_t * out, uint32_t * rotation, uint32_t * position)
+void Direct3D_MakeMatrix(D3DMATRIX * arg1, const float * rot, const float * pos)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * rotation = (uint32_t *)igi_ptr((uintptr_t)(rot));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   *out = *rotation;
   out[1] = rotation[3];
   out[2] = rotation[6];
@@ -34,11 +37,12 @@ uint32_t Direct3D_MakeMatrix(uint32_t * out, uint32_t * rotation, uint32_t * pos
     out[0xd] = 0;
     out[0xe] = 0;
     out[0xf] = 0x3f800000;
-    return 0;
+    return;
   }
   out[0xc] = *position;
   out[0xd] = position[1];
   out[0xe] = position[2];
   out[0xf] = 0x3f800000;
-  return 0;
+  return;
+
 }

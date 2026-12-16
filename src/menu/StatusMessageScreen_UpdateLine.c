@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_UpdateLine
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_UpdateLine(int32_t text, int32_t index)
+ * Signature : void StatusMessageScreen_UpdateLine(StatusMessageScreen * s, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_UpdateLine(int32_t text, int32_t index)
+void StatusMessageScreen_UpdateLine(StatusMessageScreen * s, int i)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t index = (int32_t)(i);
   int32_t message;
   uint32_t uintValue2;
   int32_t mode;
@@ -24,10 +26,10 @@ uint32_t StatusMessageScreen_UpdateLine(int32_t text, int32_t index)
   bool byteValue5;
   int32_t localVar_8;
 
-  message = StatusMessageScreen_GetMessage(text,index);
+  message = StatusMessageScreen_GetMessage((StatusMessageScreen *)(uintptr_t)(text), (int)(index));
   if (message == 0) {
-    StatusMessageScreen_RemoveLine(text,index);
-    return 0;
+    StatusMessageScreen_RemoveLine((StatusMessageScreen *)(uintptr_t)(text), (int)(index));
+    return;
   }
   if (*(char *)(message + 0x1c6) == '\0') {
     entryOffset = text + index * 0x102c;
@@ -36,20 +38,20 @@ uint32_t StatusMessageScreen_UpdateLine(int32_t text, int32_t index)
       if (mode < 2) {
         *(float *)(entryOffset + 0x48) = *(float *)(entryOffset + 0x48) + 0.5;
         *(int32_t *)(entryOffset + 0x24) = *(int32_t *)(entryOffset + 0x24) + 1;
-        return 0;
+        return;
       }
       *(float *)(entryOffset + 0x44) = *(float *)(entryOffset + 0x44) + 0.14285715;
       *(int32_t *)(entryOffset + 0x24) = *(int32_t *)(entryOffset + 0x24) + 1;
-      return 0;
+      return;
     }
     if (**(char **)(entryOffset + 0x2c) == '\0') {
       mode = *(int32_t *)(entryOffset + 0x28) + 1;
       *(int32_t *)(entryOffset + 0x28) = mode;
       localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(message + 0x1d8) * 30.0);
       if (localVar_8 < mode) {
-        StatusMessageScreen_RemoveLine(text,index);
+        StatusMessageScreen_RemoveLine((StatusMessageScreen *)(uintptr_t)(text), (int)(index));
         *(int32_t *)(entryOffset + 0x24) = *(int32_t *)(entryOffset + 0x24) + 1;
-        return 0;
+        return;
       }
     }
     else {
@@ -62,7 +64,7 @@ uint32_t StatusMessageScreen_UpdateLine(int32_t text, int32_t index)
         *(char **)(entryOffset + 0x2c) = *(char **)(entryOffset + 0x2c) + 1;
         StatusMessageScreen_WrapText(text,index,0x43650000);
         *(int32_t *)(entryOffset + 0x24) = *(int32_t *)(entryOffset + 0x24) + 1;
-        return 0;
+        return;
       }
     }
   }
@@ -74,10 +76,11 @@ uint32_t StatusMessageScreen_UpdateLine(int32_t text, int32_t index)
     }
     localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(message + 0x1d8) * 30.0);
     if (localVar_8 < *(int32_t *)(entryOffset + 0x28)) {
-      StatusMessageScreen_RemoveLine(text,index);
+      StatusMessageScreen_RemoveLine((StatusMessageScreen *)(uintptr_t)(text), (int)(index));
     }
     *(int32_t *)(entryOffset + 0x28) = *(int32_t *)(entryOffset + 0x28) + 1;
   }
   *(int32_t *)(entryOffset + 0x24) = *(int32_t *)(entryOffset + 0x24) + 1;
-  return 0;
+  return;
+
 }

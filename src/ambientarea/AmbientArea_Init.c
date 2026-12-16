@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Init
  * Module    : ambientarea
- * Signature : uint32_t AmbientArea_Init(void)
+ * Signature : void AmbientArea_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ambientarea.h"
 
-uint32_t AmbientArea_Init(void)
+void AmbientArea_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -29,7 +29,7 @@ uint32_t AmbientArea_Init(void)
   uint8_t localVar_188 [12];
   uint8_t localVar_17c [380];
 
-  _globalData_0057c73c = VirModel_Add(string_johan_0053c918);
+  _globalData_0057c73c = VirModel_Add((const char *)(uintptr_t)(string_johan_0053c918));
   type = EditorRigidObj_GetType(0,0);
   type = TaskType_New(string_AmbientArea_0053c90c,0x210,type);
   globalData_0057c734 = (uint16_t)type;
@@ -40,7 +40,7 @@ uint32_t AmbientArea_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c734) & 0xFFFFULL))),type);
   type = Param_GetChangedEvent(AmbientArea_Process);
   TaskType_SetHandler(globalData_0057c734,type);
-  globalData_0057c738 = ParamTable_New(6);
+  globalData_0057c738 = ParamTable_New((int)(6));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c738,localVar_210,localVar_1f0,type);
   type = Param_Real32x9(7,0);
@@ -53,5 +53,6 @@ uint32_t AmbientArea_Init(void)
   ParamTable_Add(globalData_0057c738,localVar_210,localVar_188,type);
   type = Param_String256(7,0);
   ParamTable_Add(globalData_0057c738,localVar_210,localVar_17c,type);
-  return 0;
+  return;
+
 }

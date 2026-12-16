@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_Find
  * Module    : virmodel
- * Signature : int32_t VirModel_Find(char * name)
+ * Signature : VirModel * VirModel_Find(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "virmodel.h"
 
-int32_t VirModel_Find(char * name)
+VirModel * VirModel_Find(const char * arg1)
 {
+  char * name = (char *)igi_ptr((uintptr_t)(arg1));
   int32_t get;
 
-  get = VirModel_Get(name);
+  get = VirModel_Get((const char *)(uintptr_t)(name));
   if (get == 0) {
     if (*name == '\0') {
-      return 0;
+      return (VirModel *)igi_guest_ptr((uint32_t)(0));
     }
-    get = VirModel_Get(string_missing_00548228);
+    get = VirModel_Get((const char *)(uintptr_t)(string_missing_00548228));
   }
-  return get;
+  return (VirModel *)igi_guest_ptr((uint32_t)(get));
+
 }

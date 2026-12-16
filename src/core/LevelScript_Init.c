@@ -3,7 +3,7 @@
  *
  * Name      : LevelScript_Init
  * Module    : core
- * Signature : uint32_t LevelScript_Init(void)
+ * Signature : void LevelScript_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t LevelScript_Init(void)
+void LevelScript_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -33,8 +33,9 @@ uint32_t LevelScript_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f6f0) & 0xFFFFULL))),rootType);
   rootType = Param_GetTableEvent(LevelScript_GetParams);
   TaskType_SetHandler(globalData_0054f6f0,rootType);
-  globalData_00a84564 = ParamTable_New(2);
+  globalData_00a84564 = ParamTable_New((int)(2));
   rootType = Param_Int32(7,0);
   ParamTable_Add(globalData_00a84564,localVar_28,localVar_8,rootType);
-  return 0;
+  return;
+
 }

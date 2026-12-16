@@ -3,7 +3,7 @@
  *
  * Name      : Missile_StartSound
  * Module    : vehicle
- * Signature : uint32_t Missile_StartSound(int32_t matrix)
+ * Signature : void Missile_StartSound(Missile * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_StartSound(int32_t matrix)
+void Missile_StartSound(Missile * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
   int32_t intValue1;
 
   intValue1 = Sound_Play(matrix,*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x1b4)))) + 0x2d4)))) + 0x23c);
   *((int32_t *)igi_ptr((uintptr_t)((matrix + 0x890)))) = intValue1;
   if (intValue1 != 0) {
-    Sound_SetPos(intValue1,matrix + 0x20);
+    Sound_SetPos((Task *)(uintptr_t)(intValue1), (Vec3d *)(uintptr_t)(matrix + 0x20));
   }
-  return 0;
+  return;
+
 }

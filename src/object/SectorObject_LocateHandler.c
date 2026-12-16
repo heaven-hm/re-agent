@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_LocateHandler
  * Module    : object
- * Signature : uint32_t SectorObject_LocateHandler(int32_t * sectorObj, uint32_t * arg)
+ * Signature : void SectorObject_LocateHandler(SectorObject * so, LocateArg * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_LocateHandler(int32_t * sectorObj, uint32_t * arg)
+void SectorObject_LocateHandler(SectorObject * so, LocateArg * arg2)
 {
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -118,7 +120,7 @@ uint32_t SectorObject_LocateHandler(int32_t * sectorObj, uint32_t * arg)
           if (ptrVal15[0x52] == 0) {
 label_004dbe39:
             if (stackInt_18 == 0) {
-              return 0;
+              return;
             }
             arg[2] = aiStack_70[0];
             arg[3] = sectorObj;
@@ -146,7 +148,7 @@ label_004dbe39:
                  (double)(floatValue11 * floatValue12 + floatValue9 * floatValue10 + floatValue7 * floatValue8 +
                          (float)*(double *)(aiStack_70[0] + 0x30));
             arg[10] = sectorObj[0x67];
-            return 0;
+            return;
           }
           ptrVal15 = *(int32_t **)(ptrVal15[0x52] + 8);
           intValue13 = *ptrVal15;
@@ -160,5 +162,6 @@ label_004dbe39:
       } while( true );
     }
   }
-  return 0;
+  return;
+
 }

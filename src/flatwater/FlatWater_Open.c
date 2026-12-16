@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_Open
  * Module    : flatwater
- * Signature : uint32_t FlatWater_Open(void)
+ * Signature : void FlatWater_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "flatwater.h"
 
-uint32_t FlatWater_Open(void)
+void FlatWater_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -59,7 +59,7 @@ uint32_t FlatWater_Open(void)
   rootType = Param_GetChangedEvent(FlatLayer_ParamsChanged);
   TaskType_SetHandler(globalData_00ba2018,rootType);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00ba2018) & 0xFFFFULL))),1,FlatLayer_Run);
-  globalData_00ba201c = ParamTable_New(4);
+  globalData_00ba201c = ParamTable_New((int)(4));
   rootType = Param_Real32(7,&globalData_0054ee68);
   ParamTable_Add(globalData_00ba201c,localVar_2fc,localVar_280,rootType);
   rootType = Param_Real64(7,0);
@@ -68,7 +68,7 @@ uint32_t FlatWater_Open(void)
   ParamTable_Add(globalData_00ba201c,localVar_2fc,localVar_284,rootType);
   rootType = Param_RGB(7,0);
   ParamTable_Add(globalData_00ba201c,localVar_2fc,localVar_27c,rootType);
-  globalData_00ba2024 = ParamTable_New(6);
+  globalData_00ba2024 = ParamTable_New((int)(6));
   rootType = Param_String256(7,0);
   ParamTable_Add(globalData_00ba2024,localVar_26c,localVar_124,rootType);
   rootType = Param_Real32(7,0);
@@ -81,5 +81,6 @@ uint32_t FlatWater_Open(void)
   ParamTable_Add(globalData_00ba2024,localVar_26c,localVar_10,rootType);
   rootType = Param_RGB(7,0);
   ParamTable_Add(globalData_00ba2024,localVar_26c,localVar_c,rootType);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Create
  * Module    : fx
- * Signature : uint32_t Particle2D_Create(int32_t task)
+ * Signature : void Particle2D_Create(Particle2DTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_Create(int32_t task)
+void Particle2D_Create(Particle2DTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x88)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x90)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x98)))) = 0xffffffff;
@@ -37,5 +38,6 @@ uint32_t Particle2D_Create(int32_t task)
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x74)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x78)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x7c)))) = 0;
-  return 0;
+  return;
+
 }

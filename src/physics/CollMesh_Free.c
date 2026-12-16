@@ -3,7 +3,7 @@
  *
  * Name      : CollMesh_Free
  * Module    : physics
- * Signature : uint32_t CollMesh_Free(int32_t matrix)
+ * Signature : void CollMesh_Free(CollMeshRes * m)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "physics.h"
 
-uint32_t CollMesh_Free(int32_t matrix)
+void CollMesh_Free(CollMeshRes * m)
 {
-  Resource_Flush(*((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x10)))));
-  List_Remove(matrix);
-  Mem_Free(matrix);
-  return 0;
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
+  Resource_Flush((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x10))))));
+  List_Remove((Node *)(uintptr_t)(matrix));
+  Mem_Free((void *)(uintptr_t)(matrix));
+  return;
+
 }

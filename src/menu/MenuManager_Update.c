@@ -19,16 +19,16 @@ uint32_t MenuManager_Update(int32_t minimap, char * reload)
 {
   uint32_t byId;
 
-  byId = Task_FindById(*(uint32_t *)(minimap + 0x20));
+  byId = Task_FindById((int)(*(uint32_t *)(minimap + 0x20)));
   *(uint32_t *)(minimap + 0x30) = byId;
   if ((reload == (char *)0x0) || (*reload == '\0')) {
-    MenuManager_ArrangeWindow(minimap,byId);
+    MenuManager_ArrangeWindow((MenuManager *)(uintptr_t)(minimap), (Task *)(uintptr_t)(byId));
   }
   else {
-    MenuManager_LoadResources(minimap);
+    MenuManager_LoadResources((MenuManager *)(uintptr_t)(minimap));
   }
-  byId = MenuManager_FindSprite(minimap,string_pointer_spr_005399ec);
-  Cursor_SetSprite(*(uint32_t *)(minimap + 0x27c8),byId);
+  byId = MenuManager_FindSprite((MenuManager *)(uintptr_t)(minimap), (const char *)(uintptr_t)(string_pointer_spr_005399ec));
+  Cursor_SetSprite((Cursor *)(uintptr_t)(*(uint32_t *)(minimap + 0x27c8)), (void *)(uintptr_t)(byId));
   byId = Profile_GetLanguage();
   *(uint32_t *)(uintptr_t)(int64_t)((minimap + 0x27e4)) = byId;
   return 0;

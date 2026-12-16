@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_AllocDrops
  * Module    : fx
- * Signature : uint32_t RainObj_AllocDrops(int32_t result)
+ * Signature : void RainObj_AllocDrops(RainObj * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_AllocDrops(int32_t result)
+void RainObj_AllocDrops(RainObj * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   char mode;
   uint32_t alloc;
   int32_t intValue3;
@@ -41,5 +42,6 @@ uint32_t RainObj_AllocDrops(int32_t result)
     ptrVal4 = ptrVal4 + 1;
   } while (intValue3 < 800);
   globalData_00a76c9c = globalData_00a76c9c + 800;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetInst
  * Module    : anim
- * Signature : uint32_t Anim_GetInst(int32_t object, int32_t track)
+ * Signature : AnimInst * Anim_GetInst(BoneObj * o, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t Anim_GetInst(int32_t object, int32_t track)
+AnimInst * Anim_GetInst(BoneObj * o, int arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  int32_t track = (int32_t)(arg2);
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t entryOffset;
@@ -27,14 +29,15 @@ uint32_t Anim_GetInst(int32_t object, int32_t track)
   if (((uintValue1 & 0x20000) != 0) && (entryOffset = *((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x80)))), entryOffset != 0)) {
     while ((uintValue1 & 0x10000) != 0) {
       if (*((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x24)))) == 1) {
-        return *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x28)))) + 0x10))));
+        return (AnimInst *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x28)))) + 0x10))))));
       }
       entryOffset = *((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x28))));
       if (entryOffset == 0) {
-        return uintValue2;
+        return (AnimInst *)igi_guest_ptr((uint32_t)(uintValue2));
       }
     }
     uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x20)))) + 0x10))));
   }
-  return uintValue2;
+  return (AnimInst *)igi_guest_ptr((uint32_t)(uintValue2));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Move
  * Module    : world
- * Signature : uint32_t Elevator_Move(int32_t entry)
+ * Signature : void Elevator_Move(Elevator * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Elevator_Move(int32_t entry)
+void Elevator_Move(Elevator * e)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
   float floatValue1;
   int32_t waypointCount;
   long double lengthTo;
@@ -25,7 +26,7 @@ uint32_t Elevator_Move(int32_t entry)
 
   if (*(int32_t *)(entry + 0x180) != -1) {
     SplineObj_GetLength(*(int32_t *)(entry + 0x180));
-    waypointCount = SplineObj_GetWaypointCount(*(uint32_t *)(entry + 0x180));
+    waypointCount = SplineObj_GetWaypointCount((int)(*(uint32_t *)(entry + 0x180)));
     if (waypointCount != 0) {
       lengthTo = (long double)SplineObj_GetLengthTo
                                  (*(uint32_t *)(entry + 0x180),*(uint32_t *)(entry + 0x19c))
@@ -68,24 +69,25 @@ uint32_t Elevator_Move(int32_t entry)
         if ((floatValue4 < (long double)-0.001) &&
            (floatValue5 = (long double)*(float *)(entry + 0x184) - (long double)floatValue1, lengthTo <= floatValue5)) {
           *(float *)(entry + 0x184) = (float)floatValue5;
-          Elevator_UpdatePlace(entry);
-          Elevator_MoveChildren(entry);
-          return 0;
+          Elevator_UpdatePlace((Elevator *)(uintptr_t)(entry));
+          Elevator_MoveChildren((Elevator *)(uintptr_t)(entry));
+          return;
         }
       }
       else {
         floatValue5 = (long double)floatValue1 + (long double)*(float *)(entry + 0x184);
         if (floatValue5 <= lengthTo) {
           *(float *)(entry + 0x184) = (float)floatValue5;
-          Elevator_UpdatePlace(entry);
-          Elevator_MoveChildren(entry);
-          return 0;
+          Elevator_UpdatePlace((Elevator *)(uintptr_t)(entry));
+          Elevator_MoveChildren((Elevator *)(uintptr_t)(entry));
+          return;
         }
       }
       *(float *)(entry + 0x184) = (float)lengthTo;
-      Elevator_UpdatePlace(entry);
-      Elevator_MoveChildren(entry);
+      Elevator_UpdatePlace((Elevator *)(uintptr_t)(entry));
+      Elevator_MoveChildren((Elevator *)(uintptr_t)(entry));
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CoreScript_Shutdown
  * Module    : misc
- * Signature : uint32_t CoreScript_Shutdown(void)
+ * Signature : void CoreScript_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t CoreScript_Shutdown(void)
+void CoreScript_Shutdown(void)
 {
   Script_Shutdown();
   Core_Shutdown();
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Game_GetRandom
  * Module    : core
- * Signature : int32_t Game_GetRandom(void)
+ * Signature : Random * Game_GetRandom(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-int32_t Game_GetRandom(void)
+Random * Game_GetRandom(void)
 {
-  return globalData_0057babc + 0x2c;
+  return (Random *)igi_guest_ptr((uint32_t)(globalData_0057babc + 0x2c));
+
 }

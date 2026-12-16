@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_DrawIcon
  * Module    : ladder
- * Signature : uint32_t Ladder_DrawIcon(uint32_t length, int32_t * human)
+ * Signature : void Ladder_DrawIcon(Ladder * l, Task ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "ladder.h"
 
-uint32_t Ladder_DrawIcon(uint32_t length, int32_t * human)
+void Ladder_DrawIcon(Ladder * l, Task ** arg2)
 {
+  uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  int32_t * human = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
 
   intValue1 = *human;
   Display_GetMode();
   Display_GetMode();
-  StatusScreen_DrawActionIcon(intValue1,intValue1 + 0x494);
-  return 0;
+  StatusScreen_DrawActionIcon((StatusScreen *)(uintptr_t)(intValue1), (void *)(uintptr_t)(intValue1 + 0x494));
+  return;
+
 }

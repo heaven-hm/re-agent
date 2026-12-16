@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_AddBox
  * Module    : object
- * Signature : uint32_t DynCube_AddBox(int32_t task, int32_t object, double * position, double * min, double * max, uint32_t category)
+ * Signature : void DynCube_AddBox(Terrain * t, DynCubeObj * obj, const Vec3d * pos, const Vec3d * arg4, const Vec3d * arg5, int arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "object.h"
 
-uint32_t DynCube_AddBox(int32_t task, int32_t object, double * position, double * min, double * max, uint32_t category)
+void DynCube_AddBox(Terrain * t, DynCubeObj * obj, const Vec3d * pos, const Vec3d * arg4, const Vec3d * arg5, int arg6)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  double * min = (double *)igi_ptr((uintptr_t)(arg4));
+  double * max = (double *)igi_ptr((uintptr_t)(arg5));
+  uint32_t category = (uint32_t)(arg6);
   uint16_t uintValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -41,8 +47,8 @@ uint32_t DynCube_AddBox(int32_t task, int32_t object, double * position, double 
   int16_t * shortPtr22;
   int32_t localVar_2c;
 
-  tree = DynCube_GetTree(category,*(uint16_t *)(object + 0x1c));
-  root = DynCube_GetRoot(task,tree);
+  tree = DynCube_GetTree((int)(category), (uint16_t)(*(uint16_t *)(object + 0x1c)));
+  root = DynCube_GetRoot((Terrain *)(uintptr_t)(task), (int)(tree));
   localVar_2c = (int32_t)(int64_t)ROUND(*position);
   intValue9 = localVar_2c;
   localVar_2c = (int32_t)(int64_t)ROUND(position[1]);
@@ -79,9 +85,8 @@ uint32_t DynCube_AddBox(int32_t task, int32_t object, double * position, double 
   uintValue1 = (&globalData_00af5f08)[(uint32_t)*(uint16_t *)(object + 0x1c) * 0x18];
   *(uint32_t *)(object + 0x60) = 0;
   *(uint16_t *)(object + 0x5c) = uintValue1;
-  uintValue19 = DynCube_CellSize(intValue12 + intValue3,intValue13 + intValue4,intValue14 + intValue5,intValue15 + intValue6 + -1,
-                            intValue16 + intValue7 + -1,localVar_2c + intValue8 + -1);
-  DynCube_Insert(task,root,object,uintValue19,intValue9 + intValue20,intValue10 + intValue21,intValue11 + intValue2);
+  uintValue19 = DynCube_CellSize((int)(intValue12 + intValue3), (int)(intValue13 + intValue4), (int)(intValue14 + intValue5), (int)(intValue15 + intValue6 + -1), (int)(intValue16 + intValue7 + -1), (int)(localVar_2c + intValue8 + -1));
+  DynCube_Insert((Terrain *)(uintptr_t)(task), (DynCubeNode *)(uintptr_t)(root), (DynCubeObj *)(uintptr_t)(object), (unsigned int)(uintValue19), (unsigned int)(intValue9 + intValue20), (unsigned int)(intValue10 + intValue21), (unsigned int)(intValue11 + intValue2));
   intValue20 = 0;
   shortPtr22 = (int16_t *)(task + 0x118 + tree * 0x1fc);
   intValue21 = 0xfe;
@@ -92,5 +97,6 @@ uint32_t DynCube_AddBox(int32_t task, int32_t object, double * position, double 
     intValue20 = intValue20 + 0x180;
     intValue21 = intValue21 + -1;
   } while (intValue21 != 0);
-  return 0;
+  return;
+
 }

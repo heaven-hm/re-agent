@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_OnButton
  * Module    : menu
- * Signature : uint32_t ComputerMap_OnButton(int32_t valueB, int32_t * itemId)
+ * Signature : void ComputerMap_OnButton(ComputerButtonItem * b, int * id)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_OnButton(int32_t valueB, int32_t * itemId)
+void ComputerMap_OnButton(ComputerButtonItem * b, int * id)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(id));
   int32_t intValue1;
   uint8_t buttons;
   int32_t get;
@@ -33,7 +35,7 @@ uint32_t ComputerMap_OnButton(int32_t valueB, int32_t * itemId)
   get = Computer_Get();
   get = *(int32_t *)(get + 0x14);
   if (*(int32_t *)(valueB + 0x38) != *itemId) {
-    return 0;
+    return;
   }
   Computer_GetCamera();
   buttons = ComputerMenu_GetButtons();
@@ -47,19 +49,19 @@ uint32_t ComputerMap_OnButton(int32_t valueB, int32_t * itemId)
   if ((buttons & 0x10) == 0) goto label_00469eea;
   switch(igi_float_bits(*(uint32_t *)(valueB + 0x38))) {
   case 1077936128u:
-    ComputerMap_ClearTarget(intValue1);
+    ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(intValue1));
     stackFloat_28 = 27306.666;
     break;
   case 1082130432u:
-    ComputerMap_ClearTarget(intValue1);
+    ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(intValue1));
     stackFloat_28 = -27306.666;
     break;
   case 1084227584u:
-    ComputerMap_ClearTarget(intValue1);
+    ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(intValue1));
     stackFloat_2c = -27306.666;
     break;
   case 1086324736u:
-    ComputerMap_ClearTarget(intValue1);
+    ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(intValue1));
     stackFloat_2c = 27306.666;
     break;
   case 1088421888u:
@@ -68,7 +70,7 @@ uint32_t ComputerMap_OnButton(int32_t valueB, int32_t * itemId)
       globalData_005bdda0 = globalData_005bdda0 + 1;
 label_00469eb9:
       ComputerObject_SetFlags(*(uint32_t *)(intValue1 + 0xa0),0);
-      ComputerStartup_Start(*(uint32_t *)(intValue1 + 0x9c));
+      ComputerStartup_Start((ComputerStartup *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x9c)));
     }
     goto label_00469ed6;
   case 1090519040u:
@@ -82,7 +84,7 @@ label_00469ed6:
   }
 label_00469eea:
   floatValue6 = (long double)fptan((long double)*(float *)(&globalData_0053f750 + (int16_t)globalData_005bdda0 * 4));
-  ComputerMap_SetFov(intValue1,(float)floatValue6);
+  ComputerMap_SetFov((ComputerMap *)(uintptr_t)(intValue1), (float)((float)floatValue6));
   if (*(int32_t *)(valueB + 0x38) == 9) {
     intValue4 = ComputerMenu_Get2();
     if ((buttons & 0x10) == 0) {
@@ -97,12 +99,13 @@ label_00469eea:
       stackFloat_2c = *(float *)(get + 0x1b0) * 409600.0;
       *(uint8_t *)(intValue4 + 0x2c) = 1;
       stackFloat_28 = stackFloat_28 * 409600.0;
-      ComputerMap_ClearTarget(intValue1);
+      ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(intValue1));
     }
   }
   floatValue6 = (long double)Unresolved_004A5760();
   _globalData_005bdd78 = (double)((float)(floatValue6 * (long double)stackFloat_2c) + (float)_globalData_005bdd78);
   _globalData_005bdd80 = (double)(floatValue6 * (long double)stackFloat_28 + (long double)_globalData_005bdd80);
   _globalData_005bdd88 = (double)((float)_globalData_005bdd88 + 0.0);
-  return 0;
+  return;
+
 }

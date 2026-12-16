@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_RunHandler
  * Module    : world
- * Signature : uint32_t Elevator_RunHandler(int32_t entry)
+ * Signature : void Elevator_RunHandler(Elevator * e)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Elevator_RunHandler(int32_t entry)
+void Elevator_RunHandler(Elevator * e)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
   uint32_t * uintPtr1;
   float floatValue2;
   float floatValue3;
@@ -41,7 +42,7 @@ uint32_t Elevator_RunHandler(int32_t entry)
   int32_t stackInt_8;
 
   intValue7 = entry;
-  waypointCount = SplineObj_GetWaypointCount(*(uint32_t *)(entry + 0x180));
+  waypointCount = SplineObj_GetWaypointCount((int)(*(uint32_t *)(entry + 0x180)));
   floatValue3 = *(float *)(entry + 0x184);
   stackInt_18 = 0;
   stackInt_20 = 0;
@@ -75,30 +76,30 @@ uint32_t Elevator_RunHandler(int32_t entry)
     intValue14 = 0;
     frames = intValue7 + 0x1c4;
     do {
-      expr = VarString_HasExpr(frames);
+      expr = VarString_HasExpr((VarString *)(uintptr_t)(frames));
       if (expr != '\0') {
-        lengthTo2 = (long double)VarString_EvalReal(frames,intValue7);
+        lengthTo2 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(frames), (Task *)(uintptr_t)(intValue7));
         igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackInt_8))){(const void *)&(stackInt_8)}), 0, (uint8_t)(int64_t)ROUND(lengthTo2));
         *(uint8_t *)(intValue14 + 0x1b0 + intValue7) = (uint8_t)stackInt_8;
       }
       intValue14 = intValue14 + 1;
       frames = frames + 0x50;
     } while (intValue14 < 10);
-    expr = VarString_HasExpr(intValue7 + 0x4e4);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(intValue7 + 0x4e4));
     if (expr != '\0') {
-      lengthTo2 = (long double)VarString_EvalReal(intValue7 + 0x4e4,intValue7);
+      lengthTo2 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(intValue7 + 0x4e4), (Task *)(uintptr_t)(intValue7));
       stackInt_8 = (int32_t)(int64_t)ROUND(lengthTo2);
       stackInt_18 = stackInt_8;
     }
-    expr = VarString_HasExpr(intValue7 + 0x534);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(intValue7 + 0x534));
     if (expr != '\0') {
-      lengthTo2 = (long double)VarString_EvalReal(intValue7 + 0x534,intValue7);
+      lengthTo2 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(intValue7 + 0x534), (Task *)(uintptr_t)(intValue7));
       stackInt_8 = (int32_t)(int64_t)ROUND(lengthTo2);
       stackInt_20 = stackInt_8;
     }
-    expr = VarString_HasExpr(intValue7 + 0x584);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(intValue7 + 0x584));
     if (expr != '\0') {
-      lengthTo2 = (long double)VarString_EvalReal(intValue7 + 0x584,intValue7);
+      lengthTo2 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(intValue7 + 0x584), (Task *)(uintptr_t)(intValue7));
       stackInt_8 = (int32_t)(int64_t)ROUND(lengthTo2);
       entry = stackInt_8;
     }
@@ -137,7 +138,7 @@ uint32_t Elevator_RunHandler(int32_t entry)
       uintPtr16 = uintPtr16 + 1;
     }
     if (entry != 0) {
-      Elevator_Move(intValue7);
+      Elevator_Move((Elevator *)(uintptr_t)(intValue7));
     }
     frames2 = *(uint32_t *)(intValue7 + 0x1a0);
     uintValue5 = *(uint32_t *)(intValue7 + 0x1a4);
@@ -175,7 +176,7 @@ uint32_t Elevator_RunHandler(int32_t entry)
         waypointCount = Sound_Play(frames2);
         *(int32_t *)(intValue7 + 0x63c) = waypointCount;
         if (waypointCount != 0) {
-          Sound_SetPos(waypointCount,uintPtr1);
+          Sound_SetPos((Task *)(uintptr_t)(waypointCount), (Vec3d *)(uintptr_t)(uintPtr1));
         }
       }
     }
@@ -189,7 +190,7 @@ uint32_t Elevator_RunHandler(int32_t entry)
       waypointCount = Sound_Play(frames2);
       *(uint8_t *)(intValue7 + 0x5d7) = 1;
       if (waypointCount != 0) {
-        Sound_SetPos(waypointCount,uintPtr1);
+        Sound_SetPos((Task *)(uintptr_t)(waypointCount), (Vec3d *)(uintptr_t)(uintPtr1));
       }
     }
     *(uint8_t *)(intValue7 + 0x5d8) = 0;
@@ -198,17 +199,18 @@ uint32_t Elevator_RunHandler(int32_t entry)
       waypointCount = Sound_Play(frames2);
       *(uint8_t *)(intValue7 + 0x5d8) = 1;
       if (waypointCount != 0) {
-        Sound_SetPos(waypointCount,uintPtr1);
+        Sound_SetPos((Task *)(uintptr_t)(waypointCount), (Vec3d *)(uintptr_t)(uintPtr1));
       }
     }
     if (((*(float *)(intValue7 + 0x184) == floatValue2) && (*(char *)(intValue7 + 0x5d6) == '\0')) &&
        (entry == *(char *)(intValue7 + 0x640))) {
       *(uint8_t *)(intValue7 + 0x640) = (uint8_t)entry;
       *(int32_t *)(intValue7 + 0x1bc) = *(int32_t *)(intValue7 + 0x1bc) + 1;
-      return 0;
+      return;
     }
     *(uint32_t *)(intValue7 + 0x1bc) = 0;
     *(uint8_t *)(intValue7 + 0x640) = (uint8_t)entry;
   }
-  return 0;
+  return;
+
 }

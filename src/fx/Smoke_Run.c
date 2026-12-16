@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Run
  * Module    : fx
- * Signature : uint32_t Smoke_Run(int32_t task)
+ * Signature : void Smoke_Run(Smoke * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Smoke_Run(int32_t task)
+void Smoke_Run(Smoke * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   int32_t * ptrVal2;
   uint32_t uintValue3;
@@ -39,7 +40,7 @@ uint32_t Smoke_Run(int32_t task)
     localVar_20 = *(double *)(task + 0x40) - *(double *)(task + 0x58);
     localVar_18 = *(double *)(task + 0x48) - *(double *)(task + 0x60);
     localVar_10 = *(double *)(task + 0x50) - *(double *)(task + 0x68);
-    Particle2D_Translate(*(uint32_t *)(task + 0xf4),&localVar_20);
+    Particle2D_Translate((Particle2DTask *)(uintptr_t)(*(uint32_t *)(task + 0xf4)), (const double *)(uintptr_t)(&localVar_20));
   }
   *(uint8_t *)(task + 0x171) = 1;
   uintPtr9 = (uint32_t *)(task + 0x40);
@@ -68,9 +69,9 @@ uint32_t Smoke_Run(int32_t task)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr8 != (uint32_t *)0x0);
   }
-  expr = VarString_HasExpr(task + 0xa4);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(task + 0xa4));
   if (expr != '\0') {
-    floatValue11 = (long double)VarString_EvalReal(task + 0xa4,task);
+    floatValue11 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(task + 0xa4), (Task *)(uintptr_t)(task));
     *(double *)(task + 0x98) = (double)floatValue11;
   }
   floatValue1 = (float)*(double *)(task + 0x98) + *(float *)(task + 0xa0);
@@ -78,10 +79,10 @@ uint32_t Smoke_Run(int32_t task)
   *(float *)(task + 0xa0) = floatValue1;
   if (30.0 < floatValue1) {
     do {
-      floatValue11 = (long double)Random_Float(&globalData_0057bde8);
-      floatValue12 = (long double)Random_Float(&globalData_0057bde8);
+      floatValue11 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bde8));
+      floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bde8));
       floatValue1 = (float)(floatValue12 * (long double)*(float *)(task + 0x94) * (long double)4096.0);
-      floatValue12 = (long double)Random_Float(&globalData_0057bde8);
+      floatValue12 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bde8));
       localVar_10 = *(double *)(task + 0x50);
       floatValue13 = (long double)fcos((long double)(float)(floatValue11 * (long double)6.2831855));
       localVar_20 = (double)(floatValue13 * (long double)floatValue1 + (long double)*(double *)(task + 0x40));
@@ -103,5 +104,6 @@ uint32_t Smoke_Run(int32_t task)
       *(float *)(task + 0xa0) = floatValue1;
     } while (30.0 < floatValue1);
   }
-  return 0;
+  return;
+
 }

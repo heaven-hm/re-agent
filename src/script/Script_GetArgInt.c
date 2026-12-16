@@ -3,7 +3,7 @@
  *
  * Name      : Script_GetArgInt
  * Module    : script
- * Signature : uint32_t Script_GetArgInt(int32_t args, int32_t index)
+ * Signature : int Script_GetArgInt(ScriptArgs * arg1, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "script.h"
 
-uint32_t Script_GetArgInt(int32_t args, int32_t index)
+int Script_GetArgInt(ScriptArgs * arg1, int i)
 {
-  if (*(int32_t *)(args + 4) == 0) {
-    Expr_EvalInt(*(uint32_t *)(*(int32_t *)(args + 8) + index * 4));
-    return 0;
+  int32_t args = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t index = (int32_t)(i);
+  if (*((int32_t *)igi_ptr((uintptr_t)((args + 4)))) == 0) {
+    Expr_EvalInt((Expr *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4))))));
+    return (int)(0);
   }
-  Qvm_GetIntArg(args,index);
-  return 0;
+  Qvm_GetIntArg((QvmArgs *)(uintptr_t)(args), (int)(index));
+  return (int)(0);
+
 }

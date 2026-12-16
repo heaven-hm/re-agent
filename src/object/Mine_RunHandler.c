@@ -3,7 +3,7 @@
  *
  * Name      : Mine_RunHandler
  * Module    : object
- * Signature : uint32_t Mine_RunHandler(int32_t matrix)
+ * Signature : void Mine_RunHandler(Mine * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t Mine_RunHandler(int32_t matrix)
+void Mine_RunHandler(Mine * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   uint32_t type;
 
   type = ExplodeObject_GetType();
@@ -33,7 +34,8 @@ uint32_t Mine_RunHandler(int32_t matrix)
     }
   }
   if (*(char *)(matrix + 400) != '\0') {
-    Task_Delete(matrix);
+    Task_Delete((Task *)(uintptr_t)(matrix));
   }
-  return 0;
+  return;
+
 }

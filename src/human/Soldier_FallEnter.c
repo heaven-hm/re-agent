@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_FallEnter
  * Module    : human
- * Signature : uint32_t Soldier_FallEnter(int32_t stateMachine, int32_t human)
+ * Signature : void Soldier_FallEnter(HumanSM * sm, Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "human.h"
 
-uint32_t Soldier_FallEnter(int32_t stateMachine, int32_t human)
+void Soldier_FallEnter(HumanSM * sm, Human * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   *(uint8_t *)(human + 0x33d) = 0;
   *(uint8_t *)(human + 0x696) = 0;
-  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
+  Human_PlayAnimSlot((Human *)(uintptr_t)(human), (int)(*(uint32_t *)(stateMachine + 0x10)), (float)(0));
   *(uint32_t *)(human + 0x664) = *(uint32_t *)(human + 0x688);
   *(uint32_t *)(human + 0x668) = *(uint32_t *)(human + 0x68c);
   *(uint32_t *)(human + 0x66c) = *(uint32_t *)(human + 0x690);
   *(CodePointer **)(stateMachine + 0x14) = Soldier_FallRun;
-  return 0;
+  return;
+
 }

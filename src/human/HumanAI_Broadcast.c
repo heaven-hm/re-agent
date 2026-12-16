@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Broadcast
  * Module    : human
- * Signature : uint32_t HumanAI_Broadcast(uint32_t matrix)
+ * Signature : void HumanAI_Broadcast(AIMessage * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_Broadcast(uint32_t matrix)
+void HumanAI_Broadcast(AIMessage * m)
 {
+  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(m));
   uint16_t uintValue1;
   CodePointer * charPtr2;
   int32_t * ptrVal3;
@@ -34,12 +35,13 @@ uint32_t HumanAI_Broadcast(uint32_t matrix)
       uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue7) + 0x1c);
       eventSlot = HumanAI_GetEventSlot();
       charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (eventSlot & 0xff) * 0x180];
-      list = Human_GetList(matrix);
+      list = Human_GetList();
       (*charPtr2)(*(uint32_t *)(list + intValue7));
       intValue6 = intValue6 + 1;
       intValue7 = intValue7 + 4;
       ptrVal3 = (int32_t *)Human_GetList();
     } while (intValue6 < *ptrVal3);
   }
-  return 0;
+  return;
+
 }

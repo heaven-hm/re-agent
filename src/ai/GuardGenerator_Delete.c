@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Delete
  * Module    : ai
- * Signature : uint32_t GuardGenerator_Delete(int32_t group)
+ * Signature : void GuardGenerator_Delete(GuardGenerator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "ai.h"
 
-uint32_t GuardGenerator_Delete(int32_t group)
+void GuardGenerator_Delete(GuardGenerator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t deactivateEvent;
 
-  GuardGenerator_FreeTree(group);
-  deactivateEvent = Task_GetId(group);
+  GuardGenerator_FreeTree((GuardGenerator *)(uintptr_t)(group));
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(group));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)])(group);
     }
   }
-  VarString_Free(group + 0x20);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(group + 0x20));
+  return;
+
 }

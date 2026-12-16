@@ -3,7 +3,7 @@
  *
  * Name      : Texture_GetRefreshId
  * Module    : render
- * Signature : uint32_t Texture_GetRefreshId(void)
+ * Signature : int Texture_GetRefreshId(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "render.h"
 
-uint32_t Texture_GetRefreshId(void)
+int Texture_GetRefreshId(void)
 {
-  return globalData_00546f9c;
+  return (int)(globalData_00546f9c);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_UseQuery
  * Module    : world
- * Signature : uint32_t StationaryGun_UseQuery(int32_t object, int32_t quat)
+ * Signature : void StationaryGun_UseQuery(StatGun * o, UseQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_UseQuery(int32_t object, int32_t quat)
+void StationaryGun_UseQuery(StatGun * o, UseQuery * q)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
   double stackDouble_18;
   double stackDouble_10;
   double stackDouble_8;
 
   if (*(char *)(object + 0x21c) == '\0') {
-    Model_GetPoint(&stackDouble_18,object,0);
+    Model_GetPoint((int *)(uintptr_t)(&stackDouble_18), (ModelTask *)(uintptr_t)(object), (int)(0));
     stackDouble_18 = stackDouble_18 + *(double *)(object + 0x20);
     stackDouble_10 = stackDouble_10 + *(double *)(object + 0x28);
     stackDouble_8 = stackDouble_8 + *(double *)(object + 0x30);
@@ -32,5 +34,6 @@ uint32_t StationaryGun_UseQuery(int32_t object, int32_t quat)
       UseQuery_Consider(quat,object,&stackDouble_18);
     }
   }
-  return 0;
+  return;
+
 }

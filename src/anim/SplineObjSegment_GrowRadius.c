@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_GrowRadius
  * Module    : anim
- * Signature : uint32_t SplineObjSegment_GrowRadius(void)
+ * Signature : void SplineObjSegment_GrowRadius(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjSegment_GrowRadius(void)
+void SplineObjSegment_GrowRadius(void)
 {
   int32_t intValue1;
   float floatValue2;
@@ -85,5 +85,6 @@ uint32_t SplineObjSegment_GrowRadius(void)
     ;
   }
   globalData_00a5e400 = entryOffset + -1;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Task_Delete
  * Module    : qtask
- * Signature : uint32_t Task_Delete(uint32_t * task)
+ * Signature : void Task_Delete(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t Task_Delete(uint32_t * task)
+void Task_Delete(Task * arg1)
 {
+  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -67,9 +68,9 @@ uint32_t Task_Delete(uint32_t * task)
       entryOffset = entryOffset + 1;
     } while (entryOffset < intValue3);
   }
-  Task_Unlink(task);
+  Task_Unlink((Task *)(uintptr_t)(task));
   if (*(char *)igi_ptr((uintptr_t)((intptr_t)task + 0x1e)) == '\0') {
-    Mem_Free(task);
+    Mem_Free((void *)(uintptr_t)(task));
   }
   else {
     entryOffset = (uint32_t)(uint16_t)task[7] * 0x30;
@@ -86,8 +87,9 @@ uint32_t Task_Delete(uint32_t * task)
       *(uint32_t *)(*(int32_t *)(&globalData_00af5ef0 + (uint32_t)(uint16_t)task[7] * 0x30) + entryOffset * 4) = uintValue1
       ;
       *(int32_t *)(*(int32_t *)(&globalData_00af5f00 + (uint32_t)(uint16_t)task[7] * 0x30) + intValue5) = intValue3;
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

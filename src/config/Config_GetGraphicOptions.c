@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetGraphicOptions
  * Module    : config
- * Signature : uint32_t * Config_GetGraphicOptions(void)
+ * Signature : GraphicOptions * Config_GetGraphicOptions(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "config.h"
 
-uint32_t * Config_GetGraphicOptions(void)
+GraphicOptions * Config_GetGraphicOptions(void)
 {
-  return &globalData_00bc2394 + globalData_00bc2384 * 0x159;
+  return (GraphicOptions *)(&globalData_00bc2394 + globalData_00bc2384 * 0x159);
+
 }

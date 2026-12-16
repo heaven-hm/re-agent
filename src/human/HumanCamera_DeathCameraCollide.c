@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_DeathCameraCollide
  * Module    : human
- * Signature : uint32_t HumanCamera_DeathCameraCollide(int32_t count, double dpitch, double dyaw)
+ * Signature : void HumanCamera_DeathCameraCollide(HumanCamera * c, float arg2, float arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_DeathCameraCollide(int32_t count, double dpitch, double dyaw)
+void HumanCamera_DeathCameraCollide(HumanCamera * c, float arg2, float arg3)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  double dpitch = (double)(arg2);
+  double dyaw = (double)(arg3);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -124,7 +127,7 @@ uint32_t HumanCamera_DeathCameraCollide(int32_t count, double dpitch, double dya
   localVar_3a0 = 0;
   localVar_39c = 0;
   Matrix_SetEuler
-            (&localVar_45c,*(uint32_t *)(count + 0x108),0,*(uint32_t *)(count + 0x10c));
+            ((Matrix *)(uintptr_t)(&localVar_45c), (float)(*(uint32_t *)(count + 0x108)), (float)(0), (float)(*(uint32_t *)(count + 0x10c)));
   intValue9 = 0;
   do {
     intValue7 = intValue9 + 0x18;
@@ -151,8 +154,7 @@ uint32_t HumanCamera_DeathCameraCollide(int32_t count, double dpitch, double dya
     intValue9 = intValue7;
   } while (intValue7 < 0x78);
   Matrix_SetEuler
-            (&localVar_45c,dpitch + *(float *)(count + 0x108),0,
-             dyaw + *(float *)(count + 0x10c));
+            ((Matrix *)(uintptr_t)(&localVar_45c), (float)(dpitch + *(float *)(count + 0x108)), (float)(0), (float)(dyaw + *(float *)(count + 0x10c)));
   intValue9 = 0;
   do {
     intValue7 = intValue9 + 0x18;
@@ -252,8 +254,9 @@ uint32_t HumanCamera_DeathCameraCollide(int32_t count, double dpitch, double dya
   }
   if (*(float *)(count + 0x114) < 10240.0) {
     *(uint32_t *)(count + 0x114) = *(uint32_t *)(count + 0x114);
-    return 0;
+    return;
   }
   *(uint32_t *)(count + 0x114) = 0x46200000;
-  return 0;
+  return;
+
 }

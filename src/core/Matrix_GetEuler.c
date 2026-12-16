@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_GetEuler
  * Module    : core
- * Signature : uint32_t Matrix_GetEuler(float * matrix, float * axisX, float * axisY, float * axisZ)
+ * Signature : void Matrix_GetEuler(const Matrix * m, float * ax, float * ay, float * az)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "core.h"
 
-uint32_t Matrix_GetEuler(float * matrix, float * axisX, float * axisY, float * axisZ)
+void Matrix_GetEuler(const Matrix * m, float * ax, float * ay, float * az)
 {
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  float * axisX = (float *)igi_ptr((uintptr_t)(ax));
+  float * axisY = (float *)igi_ptr((uintptr_t)(ay));
+  float * axisZ = (float *)igi_ptr((uintptr_t)(az));
   long double floatValue1;
   long double floatValue2;
   double localVar_18;
@@ -27,7 +31,7 @@ uint32_t Matrix_GetEuler(float * matrix, float * axisX, float * axisY, float * a
     floatValue2 = -(long double)matrix[5];
     if (matrix[4] == 0.0) {
       if (floatValue2 == (long double)0.0) {
-        Error_Show(string_Atan2_undefined_in_origo_00547098);
+        Error_Show((const char *)(uintptr_t)(string_Atan2_undefined_in_origo_00547098));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -46,7 +50,7 @@ uint32_t Matrix_GetEuler(float * matrix, float * axisX, float * axisY, float * a
     localVar_10 = (double)floatValue2;
     if (floatValue1 == (long double)0.0) {
       if (-matrix[6] == 0.0) {
-        Error_Show(string_Atan2_undefined_in_origo_00547098);
+        Error_Show((const char *)(uintptr_t)(string_Atan2_undefined_in_origo_00547098));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -67,7 +71,7 @@ uint32_t Matrix_GetEuler(float * matrix, float * axisX, float * axisY, float * a
   else {
     if (matrix[8] == 0.0) {
       if ((long double)matrix[7] == (long double)0.0) {
-        Error_Show(string_Atan2_undefined_in_origo_00547098);
+        Error_Show((const char *)(uintptr_t)(string_Atan2_undefined_in_origo_00547098));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -86,7 +90,7 @@ uint32_t Matrix_GetEuler(float * matrix, float * axisX, float * axisY, float * a
     localVar_10 = (double)floatValue2;
     if (floatValue1 == (long double)0.0) {
       if (-matrix[6] == 0.0) {
-        Error_Show(string_Atan2_undefined_in_origo_00547098);
+        Error_Show((const char *)(uintptr_t)(string_Atan2_undefined_in_origo_00547098));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -104,7 +108,7 @@ uint32_t Matrix_GetEuler(float * matrix, float * axisX, float * axisY, float * a
     }
     if (*matrix == 0.0) {
       if ((long double)matrix[3] == (long double)0.0) {
-        Error_Show(string_Atan2_undefined_in_origo_00547098);
+        Error_Show((const char *)(uintptr_t)(string_Atan2_undefined_in_origo_00547098));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -134,5 +138,6 @@ uint32_t Matrix_GetEuler(float * matrix, float * axisX, float * axisY, float * a
   *axisX = (float)floatValue2;
   *axisY = (float)floatValue1;
   *axisZ = (float)localVar_18;
-  return 0;
+  return;
+
 }

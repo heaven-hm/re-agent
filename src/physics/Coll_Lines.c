@@ -234,7 +234,7 @@ uint32_t Coll_Lines(int32_t task, uint32_t * results, double * starts, double * 
       if (0x10 < intValue2) {
         intValue2 = 0x10;
       }
-      uintValue1 = Coll_Descend(task,&localVar_88,&localVar_88,starts,intValue2);
+      uintValue1 = Coll_Descend((Terrain *)(uintptr_t)(task), (CollCursor *)(uintptr_t)(&localVar_88), (CollCursor *)(uintptr_t)(&localVar_88), (const Vec3d *)(uintptr_t)(starts), (int)(intValue2));
       if (0 < count) {
         ptrVal6 = results + 0x16;
         results = (uint32_t *)count;

@@ -3,7 +3,7 @@
  *
  * Name      : Joystick_Acquire
  * Module    : joystick
- * Signature : bool Joystick_Acquire(int32_t index)
+ * Signature : int Joystick_Acquire(int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "joystick.h"
 
-bool Joystick_Acquire(int32_t index)
+int Joystick_Acquire(int i)
 {
+  int32_t index = (int32_t)(i);
   int32_t intValue1;
 
   if ((&globalData_00a7b4e0)[index] == 0) {
-    return false;
+    return (int)(false);
   }
   intValue1 = (**(CodePointer **)(uintptr_t)(int64_t)((**(int32_t **)(&globalData_00a7b2e0 + index * 4) + 0x1c)))
                     (*(int32_t **)(&globalData_00a7b2e0 + index * 4));
-  return -1 < intValue1;
+  return (int)(-1 < intValue1);
+
 }

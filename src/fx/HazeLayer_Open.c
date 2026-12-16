@@ -3,7 +3,7 @@
  *
  * Name      : HazeLayer_Open
  * Module    : fx
- * Signature : uint32_t HazeLayer_Open(void)
+ * Signature : void HazeLayer_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t HazeLayer_Open(void)
+void HazeLayer_Open(void)
 {
   uint32_t uintValue1;
   uint16_t extraOutVar;
@@ -28,5 +28,6 @@ uint32_t HazeLayer_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),0x12,HazeLayer_Pop);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),4,HazeLayer_Enter);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),5,HazeLayer_Leave);
-  return 0;
+  return;
+
 }

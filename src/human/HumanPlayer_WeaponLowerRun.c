@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponLowerRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponLowerRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WeaponLowerRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,24 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponLowerRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_WeaponLowerRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   char charValue1;
   int32_t weapon;
 
-  charValue1 = HumanView_WeaponAtTarget(*(uint32_t *)(human + 0x4ec));
+  charValue1 = HumanView_WeaponAtTarget((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
   if (charValue1 != '\0') {
-    weapon = Task_FindWeapon(human,*(uint32_t *)(human + 0xd4c));
+    weapon = Task_FindWeapon((void *)(uintptr_t)(human), (int)(*(uint32_t *)(human + 0xd4c)));
     if (weapon != 0) {
-      WeaponSlots_Set(human + 0x4c4,0,weapon);
+      WeaponSlots_Set((Task **)(uintptr_t)(human + 0x4c4), (int)(0), (Task *)(uintptr_t)(weapon));
     }
     *(uint32_t *)(human + 0xd4c) = 0xffffffff;
-    HumanPlayer_SetWeaponAnim(human,10);
-    HumanView_SetWeaponTarget(*(uint32_t *)(human + 0x4ec),0,0,0x3d6e4bae,0x3d082b3f);
+    HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(human), (int)(10));
+    HumanView_SetWeaponTarget((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)), (float)(0), (float)(0), (float)(0x3d6e4bae), (float)(0x3d082b3f));
     *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponRaiseRun;
   }
-  return 0;
+  return;
+
 }

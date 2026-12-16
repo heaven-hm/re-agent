@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_MoveBox
  * Module    : object
- * Signature : uint32_t DynCube_MoveBox(int32_t task, int32_t object, double * position, double * min, double * max)
+ * Signature : void DynCube_MoveBox(Terrain * t, DynCubeObj * obj, const Vec3d * pos, const Vec3d * arg4, const Vec3d * arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "object.h"
 
-uint32_t DynCube_MoveBox(int32_t task, int32_t object, double * position, double * min, double * max)
+void DynCube_MoveBox(Terrain * t, DynCubeObj * obj, const Vec3d * pos, const Vec3d * arg4, const Vec3d * arg5)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
+  double * position = (double *)igi_ptr((uintptr_t)(pos));
+  double * min = (double *)igi_ptr((uintptr_t)(arg4));
+  double * max = (double *)igi_ptr((uintptr_t)(arg5));
   uint32_t _local_44;
   double doubleValue1;
   int32_t intValue2;
@@ -100,20 +105,21 @@ uint32_t DynCube_MoveBox(int32_t task, int32_t object, double * position, double
                       ((long double)max[2] - (long double)min[2]) *
                       ((long double)max[2] - (long double)min[2])) * (long double)0.5);
     _local_44 = ((uint64_t)(((uint64_t)((int32_t)((uint64_t)(int64_t)ROUND(doubleValue1) >> 0x20)) << 32) | ((uint64_t)(*localVar_4c) & 0xFFFFFFFFULL)));
-    localVar_48 = DynCube_CellSize(localVar_34,localVar_3c,localVar_48,localVar_2c,localVar_28,localVar_24);
-    uintValue6 = DynCube_CellSize(localVar_14,localVar_10,localVar_c,intValue8,intValue7,localVar_18);
+    localVar_48 = DynCube_CellSize((int)(localVar_34), (int)(localVar_3c), (int)(localVar_48), (int)(localVar_2c), (int)(localVar_28), (int)(localVar_24));
+    uintValue6 = DynCube_CellSize((int)(localVar_14), (int)(localVar_10), (int)(localVar_c), (int)(intValue8), (int)(intValue7), (int)(localVar_18));
     if (localVar_48 < uintValue6) {
       localVar_48 = uintValue6;
     }
     else if ((localVar_44 == localVar_48) && (localVar_48 == uintValue6)) {
-      return 0;
+      return;
     }
     uintValue3 = localVar_48;
-    DynCubeNode_Unlink(localVar_4c,object);
+    DynCubeNode_Unlink((DynCubeNode *)(uintptr_t)(localVar_4c), (DynCubeObj *)(uintptr_t)(object));
     if (localVar_44 < uintValue3) {
-      DynCube_Ascend(task,uintValue3,localVar_44,&localVar_4c);
+      DynCube_Ascend((Terrain *)(uintptr_t)(task), (unsigned int)(uintValue3), (unsigned int)(localVar_44), (DynCubeNode **)(uintptr_t)(&localVar_4c));
     }
-    DynCube_Insert(task,localVar_4c,object,uintValue6,localVar_2c,localVar_28,localVar_24);
+    DynCube_Insert((Terrain *)(uintptr_t)(task), (DynCubeNode *)(uintptr_t)(localVar_4c), (DynCubeObj *)(uintptr_t)(object), (unsigned int)(uintValue6), (unsigned int)(localVar_2c), (unsigned int)(localVar_28), (unsigned int)(localVar_24));
   }
-  return 0;
+  return;
+
 }

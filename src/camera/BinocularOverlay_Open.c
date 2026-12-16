@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Open
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_Open(void)
+ * Signature : void BinocularOverlay_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_Open(void)
+void BinocularOverlay_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -39,9 +39,9 @@ uint32_t BinocularOverlay_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_005401f8) & 0xFFFFULL))),rootType);
   rootType = Screen_GetDrawEvent(BinocularOverlay_DrawHandler);
   TaskType_SetHandler2(globalData_005401f8,rootType);
-  rootType = Human_GetEvent0(BinocularOverlay_UseHandler);
+  rootType = Human_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005401f8) & 0xFFFFULL))),rootType);
-  globalData_005be344 = Game_AddSprite(string_binoculars_spr_00540284);
+  globalData_005be344 = Game_AddSprite((const char *)(uintptr_t)(string_binoculars_spr_00540284));
   rootType = Task_GetRootType(0,0);
   rootType = TaskType_New(string_BinocularOverlayHolder_0054026c,0x78,rootType);
   globalData_005401fa = (uint16_t)rootType;
@@ -52,8 +52,9 @@ uint32_t BinocularOverlay_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005401fa) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(BinocularHolder_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_005401fa) & 0xFFFFULL))),rootType);
-  globalData_005be348 = ParamTable_New(1);
+  globalData_005be348 = ParamTable_New((int)(1));
   rootType = Param_VarString(7,0);
   ParamTable_Add(globalData_005be348,localVar_78,localVar_54,rootType);
-  return 0;
+  return;
+
 }

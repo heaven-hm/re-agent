@@ -13,16 +13,15 @@
 extern "C" {
 #endif
 
-uint32_t SCameraControl_AddSymbols();
-uint32_t SCameraControl_Close();
-uint32_t SCameraControl_Create();
-uint32_t SCameraControl_Delete();
-uint32_t SCameraControl_GetParams();
-uint32_t SCameraControl_Open();
-uint32_t SCameraControl_ParamsChanged();
-uint32_t SCameraControl_RemoveSymbols();
-uint32_t SCameraControl_Run();
-
+void SCameraControl_AddSymbols(SCameraControl * c);
+void SCameraControl_Close(void);
+void SCameraControl_Create(SCameraControl * c, void * arg2);
+void SCameraControl_Delete(SCameraControl * c);
+void SCameraControl_GetParams(Task * t, void ** arg2);
+void SCameraControl_Open(void);
+void SCameraControl_ParamsChanged(SCameraControl * c, void * arg2);
+void SCameraControl_RemoveSymbols(SCameraControl * c);
+void SCameraControl_Run(SCameraControl * c);
 #ifdef __cplusplus
 }
 #endif

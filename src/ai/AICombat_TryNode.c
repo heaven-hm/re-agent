@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_TryNode
  * Module    : ai
- * Signature : uint16_t AICombat_TryNode(int32_t aiState, uint32_t * node, int32_t visible, int32_t check)
+ * Signature : char AICombat_TryNode(HumanAI * ai, GraphNode * arg2, char arg3, char arg4)
  * Evidence  : CFG gate PASS, structural score 0.556, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "ai.h"
 
-uint16_t AICombat_TryNode(int32_t aiState, uint32_t * node, int32_t visible, int32_t check)
+char AICombat_TryNode(HumanAI * ai, GraphNode * arg2, char arg3, char arg4)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t visible = (int32_t)(arg3);
+  int32_t check = (int32_t)(arg4);
   double * doublePtr1;
   float floatValue2;
   float floatValue3;
@@ -45,30 +49,30 @@ uint16_t AICombat_TryNode(int32_t aiState, uint32_t * node, int32_t visible, int
   float localVar_14;
 
   if (visible != '\0') {
-    step = AIGraph_GetStep(node[0x4d],*node,globalData_005c8bb4);
-    step2 = AIGraph_GetStep(node[0x4d],*node,globalData_005c8bac);
-    step3 = AIGraph_GetStep(node[0x4d],globalData_005c8bac,globalData_005c8bb4);
+    step = AIGraph_GetStep((AIGraph *)(uintptr_t)(node[0x4d]), (int)(*node), (int)(globalData_005c8bb4));
+    step2 = AIGraph_GetStep((AIGraph *)(uintptr_t)(node[0x4d]), (int)(*node), (int)(globalData_005c8bac));
+    step3 = AIGraph_GetStep((AIGraph *)(uintptr_t)(node[0x4d]), (int)(globalData_005c8bac), (int)(globalData_005c8bb4));
     if (step == 0) {
-      return 0;
+      return (char)(0);
     }
     if (step3 == 0) {
-      return 0;
+      return (char)(0);
     }
     if (step2 == 0) {
-      return 0;
+      return (char)(0);
     }
     if (*(float *)(step3 + 4) < *(float *)(step2 + 4) + *(float *)(step + 4)) {
-      return 0;
+      return (char)(0);
     }
   }
-  step = NodeGrid_Find(*(uint32_t *)(aiState + 0x3b68),*node);
+  step = NodeGrid_Find((int)(*(uint32_t *)(aiState + 0x3b68)), (int)(*node));
   if (step == 0) {
-    if ((check == '\0') || (charValue4 = AICombat_CanSeeFrom(node,aiState), charValue4 != '\0')) {
-      NodeGrid_GetSize(&localVar_74,&localVar_6c,*(uint32_t *)(aiState + 0x3b6c),*node);
+    if ((check == '\0') || (charValue4 = AICombat_CanSeeFrom((GraphNode *)(uintptr_t)(node), (HumanAI *)(uintptr_t)(aiState)), charValue4 != '\0')) {
+      NodeGrid_GetSize((int *)(uintptr_t)(&localVar_74), (int *)(uintptr_t)(&localVar_6c), (Graph *)(uintptr_t)(*(uint32_t *)(aiState + 0x3b6c)), (int)(*node));
       localVar_70 = (float)-((int32_t)localVar_74 / 2);
       localVar_68 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_68), 4)) << 32) | ((uint64_t)(-(localVar_6c / 2)) & 0xFFFFFFFFULL)));
       Graph_GetNodeMatrix(&localVar_30,node,1);
-      Graph_GetNodePos(&localVar_48,node);
+      Graph_GetNodePos((Vec3d *)(uintptr_t)(&localVar_48), (GraphNode *)(uintptr_t)(node));
       doublePtr1 = (double *)(aiState + 0x3eb0);
       *(uint32_t *)(aiState + 0x3ec0) = 0;
       *(uint32_t *)(aiState + 0x3ec4) = 0;
@@ -107,22 +111,22 @@ uint16_t AICombat_TryNode(int32_t aiState, uint32_t * node, int32_t visible, int
       *(double *)(aiState + 0x3eb8) = localVar_40 + *(double *)(aiState + 0x3eb8);
       *(double *)(aiState + 0x3ec0) = localVar_38 + *(double *)(aiState + 0x3ec0);
       if (step != 0) {
-        NodeGrid_Release(step,*(uint32_t *)(aiState + 0x3ea4),*(uint32_t *)(aiState + 0x3ea8));
+        NodeGrid_Release((NodeGrid *)(uintptr_t)(step), (int)(*(uint32_t *)(aiState + 0x3ea4)), (int)(*(uint32_t *)(aiState + 0x3ea8)));
         *(uint32_t *)(aiState + 0x3ea0) = 0;
       }
-      uintValue8 = NodeGrid_Acquire(*(uint32_t *)(aiState + 0x3b6c),*node,0,0);
+      uintValue8 = NodeGrid_Acquire((Graph *)(uintptr_t)(*(uint32_t *)(aiState + 0x3b6c)), (int)(*node), (int)(0), (int)(0));
       *(uint32_t *)(aiState + 0x3ea0) = uintValue8;
       *(uint32_t *)(aiState + 0x3ea4) = 0;
       *(uint32_t *)(aiState + 0x3ea8) = 0;
-      return 1;
+      return (char)(1);
     }
   }
   else {
     if (step == *(int32_t *)(aiState + 0x3ea0)) {
-      return 1;
+      return (char)(1);
     }
     if ((*(int32_t *)(step + 0x10) < *(int32_t *)(step + 0x18) * *(int32_t *)(step + 0x14)) &&
-       ((check == '\0' || (charValue4 = AICombat_CanSeeFrom(node,aiState), charValue4 != '\0')))) {
+       ((check == '\0' || (charValue4 = AICombat_CanSeeFrom((GraphNode *)(uintptr_t)(node), (HumanAI *)(uintptr_t)(aiState)), charValue4 != '\0')))) {
       globalData_005c8bb8 = globalData_005c8bb8 + 1;
       switch(igi_float_bits(globalData_005c8bb8)) {
       case 1065353216u:
@@ -131,14 +135,14 @@ uint16_t AICombat_TryNode(int32_t aiState, uint32_t * node, int32_t visible, int
           do {
             localVar_70 = *(float *)(step + 0x14);
             while (localVar_70 = (float)((int32_t)localVar_70 + -1), -1 < (int32_t)localVar_70) {
-              charValue4 = AICombat_TryCell(aiState,step,node,localVar_70,localVar_74);
+              charValue4 = AICombat_TryCell((HumanAI *)(uintptr_t)(aiState), (NodeGrid *)(uintptr_t)(step), (GraphNode *)(uintptr_t)(node), (int)(localVar_70), (int)(localVar_74));
               if (charValue4 != '\0') {
-                return 1;
+                return (char)(1);
               }
             }
             localVar_74 = localVar_74 + 1;
           } while ((int32_t)localVar_74 < *(int32_t *)(step + 0x18));
-          return 0;
+          return (char)(0);
         }
         break;
       case 1073741824u:
@@ -147,14 +151,14 @@ uint16_t AICombat_TryNode(int32_t aiState, uint32_t * node, int32_t visible, int
           do {
             localVar_74 = *(uint32_t *)(step + 0x18);
             while (localVar_74 = localVar_74 - 1, -1 < (int32_t)localVar_74) {
-              charValue4 = AICombat_TryCell(aiState,step,node,localVar_70,localVar_74);
+              charValue4 = AICombat_TryCell((HumanAI *)(uintptr_t)(aiState), (NodeGrid *)(uintptr_t)(step), (GraphNode *)(uintptr_t)(node), (int)(localVar_70), (int)(localVar_74));
               if (charValue4 != '\0') {
-                return 1;
+                return (char)(1);
               }
             }
             localVar_70 = (float)((int32_t)localVar_70 + 1);
           } while ((int32_t)localVar_70 < *(int32_t *)(step + 0x14));
-          return 0;
+          return (char)(0);
         }
         break;
       case 1077936128u:
@@ -163,14 +167,14 @@ uint16_t AICombat_TryNode(int32_t aiState, uint32_t * node, int32_t visible, int
           do {
             localVar_70 = *(float *)(step + 0x14);
             while (localVar_70 = (float)((int32_t)localVar_70 + -1), -1 < (int32_t)localVar_70) {
-              charValue4 = AICombat_TryCell(aiState,step,node,localVar_70,localVar_74);
+              charValue4 = AICombat_TryCell((HumanAI *)(uintptr_t)(aiState), (NodeGrid *)(uintptr_t)(step), (GraphNode *)(uintptr_t)(node), (int)(localVar_70), (int)(localVar_74));
               if (charValue4 != '\0') {
-                return 1;
+                return (char)(1);
               }
             }
             localVar_74 = localVar_74 - 1;
           } while (-1 < (int32_t)localVar_74);
-          return 0;
+          return (char)(0);
         }
         break;
       default:
@@ -182,9 +186,9 @@ uint16_t AICombat_TryNode(int32_t aiState, uint32_t * node, int32_t visible, int
             localVar_74 = 0;
             if (0 < *(int32_t *)(step + 0x18)) {
               do {
-                charValue4 = AICombat_TryCell(aiState,step,node,localVar_70,localVar_74);
+                charValue4 = AICombat_TryCell((HumanAI *)(uintptr_t)(aiState), (NodeGrid *)(uintptr_t)(step), (GraphNode *)(uintptr_t)(node), (int)(localVar_70), (int)(localVar_74));
                 if (charValue4 != '\0') {
-                  return 1;
+                  return (char)(1);
                 }
                 localVar_74 = localVar_74 + 1;
               } while ((int32_t)localVar_74 < *(int32_t *)(step + 0x18));
@@ -195,5 +199,6 @@ uint16_t AICombat_TryNode(int32_t aiState, uint32_t * node, int32_t visible, int
       }
     }
   }
-  return 0;
+  return (char)(0);
+
 }

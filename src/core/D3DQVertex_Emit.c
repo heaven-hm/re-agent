@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_Emit
  * Module    : core
- * Signature : uint32_t D3DQVertex_Emit(uint32_t * text)
+ * Signature : void D3DQVertex_Emit(QVertexStrip * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_Emit(uint32_t * text)
+void D3DQVertex_Emit(QVertexStrip * s)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
   float floatValue1;
   uint32_t uintValue2;
   float floatValue3;
@@ -38,7 +39,7 @@ uint32_t D3DQVertex_Emit(uint32_t * text)
       alloc = &globalData_00a7cedc;
     }
     else {
-      alloc = (uint8_t *)Frame_Alloc(text[3] * 0x1c + 0x28);
+      alloc = (uint8_t *)Frame_Alloc((int)(text[3] * 0x1c + 0x28));
     }
   }
   else {
@@ -129,10 +130,11 @@ uint32_t D3DQVertex_Emit(uint32_t * text)
   }
   if (!byteValue4) {
     if ((int32_t)text[2] < 0) {
-      Primitive_Draw();
-      return 0;
+      Primitive_Draw((RenderNode *)(uintptr_t)((RenderNode *)0));
+      return;
     }
-    RenderQueue_Add(text[2],alloc);
+    RenderQueue_Add((int)(text[2]), (void *)(uintptr_t)(alloc));
   }
-  return 0;
+  return;
+
 }

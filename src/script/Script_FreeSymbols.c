@@ -3,7 +3,7 @@
  *
  * Name      : Script_FreeSymbols
  * Module    : script
- * Signature : uint32_t Script_FreeSymbols(void)
+ * Signature : void Script_FreeSymbols(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,26 @@
  */
 #include "script.h"
 
-uint32_t Script_FreeSymbols(void)
+void Script_FreeSymbols(void)
 {
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
 
   if (globalData_00a43e88 != 0) {
-    SymbolTable_Destroy(globalData_00a43e88);
+    SymbolTable_Destroy((SymbolTable *)(uintptr_t)(globalData_00a43e88));
     globalData_00a43e88 = 0;
   }
   uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a43ea0));
   uintPtr2 = globalData_00a43ea0;
   while (uintPtr1 = uintPtr3, uintPtr1 != (uint32_t *)0x0) {
-    Script_FreeRefBlock(uintPtr2);
+    Script_FreeRefBlock((Node *)(uintptr_t)(uintPtr2));
     uintPtr2 = uintPtr1;
     uintPtr3 = (uint32_t *)*uintPtr1;
   }
   if (globalData_00a43e8c != 0) {
-    Warning_Show(string_d_script_symbol_references_not_d_00547714,globalData_00a43e8c);
+    Warning_Show((const char *)(uintptr_t)(string_d_script_symbol_references_not_d_00547714), globalData_00a43e8c);
   }
-  return 0;
+  return;
+
 }

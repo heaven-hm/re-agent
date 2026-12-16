@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_Run
  * Module    : menu
- * Signature : uint32_t MenuFrame_Run(int32_t modelFile)
+ * Signature : void MenuFrame_Run(MenuFrame * mf)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuFrame_Run(int32_t modelFile)
+void MenuFrame_Run(MenuFrame * mf)
 {
+  int32_t modelFile = (int32_t)igi_guest_addr((const void *)(mf));
   int32_t * ptrVal1;
   char charValue2;
   uint32_t type;
@@ -24,16 +25,15 @@ uint32_t MenuFrame_Run(int32_t modelFile)
   uint16_t extraOutVar;
 
   if (*(char *)(modelFile + 0x4c) != '\0') {
-    MenuWindow_HitTest(modelFile,*(uint32_t *)(modelFile + 0x20),*(uint32_t *)(modelFile + 0x24),
-                       *(uint32_t *)(modelFile + 0x28),*(uint32_t *)(modelFile + 0x2c),0,0);
+    MenuWindow_HitTest((MenuWindow *)(uintptr_t)(modelFile), (int)(*(uint32_t *)(modelFile + 0x20)), (int)(*(uint32_t *)(modelFile + 0x24)), (int)(*(uint32_t *)(modelFile + 0x28)), (int)(*(uint32_t *)(modelFile + 0x2c)), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
     if ((*(char *)(modelFile + 0x49) != '\0') && (*(char *)(modelFile + 0x48) == '\0')) {
-      MenuManager_FocusItem(*(uint32_t *)(modelFile + 0x44),modelFile);
+      MenuManager_FocusItem((MenuManager *)(uintptr_t)(*(uint32_t *)(modelFile + 0x44)), (MenuWindow *)(uintptr_t)(modelFile));
     }
     ptrVal1 = *(int32_t **)(modelFile + 8);
     if (*ptrVal1 != 0) {
       while (ptrVal1 != (int32_t *)0x0) {
         type = MenuWindow_GetType();
-        charValue2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)ptrVal1[7]) & 0xFFFFULL))),type);
+        charValue2 = TaskType_IsA((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)ptrVal1[7]) & 0xFFFFULL)))), (uint16_t)(type));
         if (charValue2 != '\0') {
           ptrVal1[0x14] = *(int32_t *)(modelFile + 0x50);
           *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal1 + 0x4d)) = *(uint8_t *)(modelFile + 0x4d);
@@ -46,5 +46,6 @@ uint32_t MenuFrame_Run(int32_t modelFile)
   *(uint32_t *)(modelFile + 0x50) = 0;
   type2 = MenuWindow_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type2 & 0xffff) * 4))(modelFile);
-  return 0;
+  return;
+
 }

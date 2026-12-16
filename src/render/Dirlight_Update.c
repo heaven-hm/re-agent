@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Update
  * Module    : render
- * Signature : uint32_t Dirlight_Update(int32_t delta)
+ * Signature : void Dirlight_Update(Dirlight * dl)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t Dirlight_Update(int32_t delta)
+void Dirlight_Update(Dirlight * dl)
 {
+  int32_t delta = (int32_t)igi_guest_addr((const void *)(dl));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -50,8 +51,8 @@ uint32_t Dirlight_Update(int32_t delta)
   float localVar_c;
   float localVar_8;
 
-  Terrain_InvalidateLighting(*(uint32_t *)(delta + 0x20));
-  child = Task_FindChild(delta,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))));
+  Terrain_InvalidateLighting((Terrain *)(uintptr_t)(*(uint32_t *)(delta + 0x20)));
+  child = Task_FindChild((Task *)(uintptr_t)(delta), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL)))));
   if (child == 0) {
     uintPtr11 = *(uint32_t **)(delta + 0x48);
     uintPtr16 = (uint32_t *)(delta + 0x24);
@@ -86,11 +87,11 @@ label_00526e84:
 label_00526eb3:
     *(uint8_t *)(*(int32_t *)(delta + 0x48) + 0x24) = *(uint8_t *)(delta + 0x4c);
     *(uint8_t *)(*(int32_t *)(delta + 0x48) + 0x25) = *(uint8_t *)(delta + 0x4d);
-    Terrain_UpdateLighting(*(uint32_t *)(delta + 0x20));
-    return 0;
+    Terrain_UpdateLighting((Terrain *)(uintptr_t)(*(uint32_t *)(delta + 0x20)));
+    return;
   }
   if (*(float *)(delta + 0x58) == *(float *)(delta + 0x54)) {
-    child = Task_FindChild(delta,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))));
+    child = Task_FindChild((Task *)(uintptr_t)(delta), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL)))));
     *(uint32_t *)(delta + 0x30) = *(uint32_t *)(child + 0x34);
     *(uint32_t *)(delta + 0x34) = *(uint32_t *)(child + 0x38);
     *(uint32_t *)(delta + 0x38) = *(uint32_t *)(child + 0x3c);
@@ -116,8 +117,8 @@ label_00526eb3:
       *(uint32_t *)(child + 0x20) = *(uint32_t *)(delta + 0x44);
       *(uint8_t *)(*(int32_t *)(delta + 0x48) + 0x24) = *(uint8_t *)(delta + 0x4c);
       *(uint8_t *)(*(int32_t *)(delta + 0x48) + 0x25) = *(uint8_t *)(delta + 0x4d);
-      Terrain_UpdateLighting(*(uint32_t *)(delta + 0x20));
-      return 0;
+      Terrain_UpdateLighting((Terrain *)(uintptr_t)(*(uint32_t *)(delta + 0x20)));
+      return;
     }
     uintValue14 = (uint32_t)((uint32_t)uintPtr11 >> 8);
     uintValue12 = ((uint32_t)(((uint64_t)(uintValue14) << 8) | ((uint64_t)(*(uint8_t *)(delta + 0x4d)) & 0xFFULL)));
@@ -126,7 +127,7 @@ label_00526eb3:
   }
   intValue15 = 0;
   child = 0;
-  child2 = Task_FindChild(delta,((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))));
+  child2 = Task_FindChild((Task *)(uintptr_t)(delta), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL)))));
   if (child2 == 0) {
 label_00526a86:
     *(uint32_t *)(delta + 0x30) = *(uint32_t *)(child + 0x34);
@@ -161,7 +162,7 @@ label_00526a86:
          ((child == 0 || (*(float *)(child2 + 0x50) < *(float *)(child + 0x50))))) {
         child = child2;
       }
-      child2 = Task_FindNext(child2,globalData_00a83d4c);
+      child2 = Task_FindNext((Task *)(uintptr_t)(child2), (uint16_t)(globalData_00a83d4c));
     } while (child2 != 0);
     if (intValue15 == 0) goto label_00526a86;
     if (((child != 0) && (intValue15 != child)) &&
@@ -195,7 +196,7 @@ label_00526a86:
                   *(float *)(child + 0x28) * *(float *)(intValue15 + 0x30));
       localVar_2c = *(float *)(child + 0x2c) * *(float *)(intValue15 + 0x28) -
                  *(float *)(child + 0x28) * *(float *)(intValue15 + 0x2c);
-      Matrix_SetAxisAngle(&localVar_28,&localVar_34,(float)(floatValue17 * (long double)floatValue2));
+      Matrix_SetAxisAngle((Matrix *)(uintptr_t)(&localVar_28), (const Vec3f *)(uintptr_t)(&localVar_34), (float)((float)(floatValue17 * (long double)floatValue2)));
       floatValue6 = localVar_28 * *(float *)(intValue15 + 0x28) +
               localVar_24 * *(float *)(intValue15 + 0x2c) + localVar_20 * *(float *)(intValue15 + 0x30);
       floatValue7 = localVar_1c * *(float *)(intValue15 + 0x28) +
@@ -209,12 +210,10 @@ label_00526a86:
       *(float *)(delta + 0x2c) = floatValue2;
       floatPtr5 = *(float **)(delta + 0x48);
       if (floatPtr5 == (float *)0x0) {
-        uintValue10 = Light_Add((float *)(delta + 0x24),floatPtr1,delta + 0x3c,
-                           *(uint8_t *)(delta + 0x4c),
-                           ((uint32_t)(((uint64_t)((int3)((uint32_t)floatValue6 >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(delta + 0x4d)) & 0xFFULL))));
+        uintValue10 = Light_Add((const Vec3f *)(uintptr_t)((float *)(delta + 0x24)), (const Vec3f *)(uintptr_t)(floatPtr1), (const Vec3f *)(uintptr_t)(delta + 0x3c), (char)(*(uint8_t *)(delta + 0x4c)), (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)floatValue6 >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(delta + 0x4d)) & 0xFFULL)))));
         *(uint32_t *)(delta + 0x48) = uintValue10;
-        Terrain_UpdateLighting(*(uint32_t *)(delta + 0x20));
-        return 0;
+        Terrain_UpdateLighting((Terrain *)(uintptr_t)(*(uint32_t *)(delta + 0x20)));
+        return;
       }
       *floatPtr5 = floatValue6;
       floatPtr5[1] = floatValue7;
@@ -245,8 +244,9 @@ label_00526a86:
   uintValue12 = (uint32_t)*(uint8_t *)(delta + 0x4d);
   uintValue13 = (uint32_t)*(uint8_t *)(delta + 0x4c);
 label_00526d49:
-  uintValue10 = Light_Add(delta + 0x24,delta + 0x30,delta + 0x3c,uintValue13,uintValue12);
+  uintValue10 = Light_Add((const Vec3f *)(uintptr_t)(delta + 0x24), (const Vec3f *)(uintptr_t)(delta + 0x30), (const Vec3f *)(uintptr_t)(delta + 0x3c), (char)(uintValue13), (char)(uintValue12));
   *(uint32_t *)(delta + 0x48) = uintValue10;
-  Terrain_UpdateLighting(*(uint32_t *)(delta + 0x20));
-  return 0;
+  Terrain_UpdateLighting((Terrain *)(uintptr_t)(*(uint32_t *)(delta + 0x20)));
+  return;
+
 }

@@ -13,16 +13,15 @@
 extern "C" {
 #endif
 
-uint32_t Radio_Activate();
-uint32_t Radio_Changed();
-uint32_t Radio_Close();
-uint32_t Radio_Create();
-uint32_t Radio_Deactivate();
-uint32_t Radio_Delete();
-uint32_t Radio_GetParams();
-uint32_t Radio_Init();
-uint32_t Radio_Run();
-
+void Radio_Activate(Radio * r);
+void Radio_Changed(Radio * r, void * arg2);
+void Radio_Close(void);
+void Radio_Create(Radio * r, void * arg2);
+void Radio_Deactivate(Radio * r);
+void Radio_Delete(Radio * r);
+void Radio_GetParams(void * arg1, void ** arg2);
+void Radio_Init(void);
+void Radio_Run(Radio * r);
 #ifdef __cplusplus
 }
 #endif

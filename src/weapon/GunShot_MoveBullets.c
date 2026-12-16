@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_MoveBullets
  * Module    : weapon
- * Signature : uint32_t GunShot_MoveBullets(int32_t text)
+ * Signature : void GunShot_MoveBullets(GunShot * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_MoveBullets(int32_t text)
+void GunShot_MoveBullets(GunShot * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   float floatValue1;
   uint32_t * uintPtr2;
   uint32_t event7;
@@ -227,16 +228,16 @@ uint32_t GunShot_MoveBullets(int32_t text)
               }
               if (globalData_00540838 == -1) {
 label_0047ba93:
-                event7 = Game_GetRandom(6);
+                event7 = Game_GetRandom();
                 frames2 = Random_Int(event7);
                 event7 = Level_GetDynamic(frames2 * 0x20 + 0x154 + intValue6);
                 frames2 = Sound_Play(event7);
                 if (frames2 != 0) {
-                  Sound_SetPos(frames2,&stackDouble_64c);
+                  Sound_SetPos((Task *)(uintptr_t)(frames2), (Vec3d *)(uintptr_t)(&stackDouble_64c));
                 }
-                GunShot_PlayRicochet(&stackDouble_64c);
+                GunShot_PlayRicochet((Vec3d *)(uintptr_t)(&stackDouble_64c));
                 globalData_00540838 = Flow_GetFrames();
-                event7 = Game_GetRandom(6);
+                event7 = Game_GetRandom();
                 frames2 = Random_Int(event7);
                 globalData_005be3d8 = frames2 + 6;
               }
@@ -266,7 +267,7 @@ label_0047ba93:
                 }
                 if (*(char *)(uintPtr2 + 0x10) == '\0') {
                   event7 = Game_GetRandom();
-                  floatValue14 = (long double)Random_Float(event7);
+                  floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(event7));
                   if (floatValue14 < (long double)stackFloat_688) {
                     stackFloat_6cc = stackFloat_618;
                     stackFloat_6d0 = stackFloat_61c;
@@ -298,14 +299,14 @@ label_0047ba93:
                       localVar_6f4 = localVar_6f4 * floatValue1;
                     }
                     *(uint8_t *)(uintPtr2 + 0x10) = 1;
-                    GunShot_PlayRicochet(&stackDouble_64c);
+                    GunShot_PlayRicochet((Vec3d *)(uintptr_t)(&stackDouble_64c));
                     goto label_0047bddc;
                   }
                 }
                 floatValue1 = (float)uintPtr2[0xf] - *(float *)(intValue6 + 0x40);
                 if (floatValue1 == 0.0) {
                   event7 = Game_GetRandom();
-                  floatValue15 = (long double)Random_Float(event7);
+                  floatValue15 = (long double)Random_Float((Random *)(uintptr_t)(event7));
                   if (floatValue15 < (long double)0.6) goto label_0047bdc4;
                 }
                 else if (1.0 <= floatValue1) {
@@ -440,5 +441,6 @@ label_0047c2a2:
       *(int32_t *)(text + 0x94) = intValue6;
     } while (localVar_68c < intValue6);
   }
-  return 0;
+  return;
+
 }

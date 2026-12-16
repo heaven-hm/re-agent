@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_HitTest
  * Module    : menu
- * Signature : uint32_t MenuWindow_HitTest(int32_t weight, int32_t coordX, int32_t coordY, int32_t width, int32_t height, uint32_t * matrixX, uint32_t * matrixY)
+ * Signature : void MenuWindow_HitTest(MenuWindow * w, int x, int y, int arg4, int arg5, int * mx, int * my)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,15 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_HitTest(int32_t weight, int32_t coordX, int32_t coordY, int32_t width, int32_t height, uint32_t * matrixX, uint32_t * matrixY)
+void MenuWindow_HitTest(MenuWindow * w, int x, int y, int arg4, int arg5, int * mx, int * my)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t coordX = (int32_t)(x);
+  int32_t coordY = (int32_t)(y);
+  int32_t width = (int32_t)(arg4);
+  int32_t height = (int32_t)(arg5);
+  uint32_t * matrixX = (uint32_t *)igi_ptr((uintptr_t)(mx));
+  uint32_t * matrixY = (uint32_t *)igi_ptr((uintptr_t)(my));
   bool byteValue1;
   uint8_t uintValue2;
   char * input;
@@ -28,7 +35,7 @@ uint32_t MenuWindow_HitTest(int32_t weight, int32_t coordX, int32_t coordY, int3
     input = (char *)0x0;
   }
   else {
-    input = (char *)MenuManager_GetInput(*(int32_t *)(weight + 0x44));
+    input = (char *)MenuManager_GetInput((MenuManager *)(uintptr_t)(*(int32_t *)(weight + 0x44)));
   }
   if (coordX < *(int32_t *)(input + 0xc)) {
     if (((coordY < *(int32_t *)(input + 0x10)) && (*(int32_t *)(input + 0xc) < coordX + width)) &&
@@ -74,5 +81,6 @@ label_004248ee:
   if (matrixY != (uint32_t *)0x0) {
     *matrixY = *(uint32_t *)(input + 0x10);
   }
-  return 0;
+  return;
+
 }

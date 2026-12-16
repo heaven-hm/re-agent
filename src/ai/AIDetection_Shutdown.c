@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_Shutdown
  * Module    : ai
- * Signature : uint32_t AIDetection_Shutdown(void)
+ * Signature : void AIDetection_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "ai.h"
 
-uint32_t AIDetection_Shutdown(void)
+void AIDetection_Shutdown(void)
 {
   TaskEvent_Free(globalData_0054127c);
   TaskEvent_Free(globalData_0054127d);
   TaskEvent_Free(globalData_0054127e);
-  QTaskList_Free(globalData_005c8ac0);
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005c8ac0));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_Run
  * Module    : sound
- * Signature : uint32_t EnvironmentSound_Run(int32_t task)
+ * Signature : void EnvironmentSound_Run(EnvSound * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,19 @@
  */
 #include "sound.h"
 
-uint32_t EnvironmentSound_Run(int32_t task)
+void EnvironmentSound_Run(EnvSound * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
 
   if (*(char *)(task + 0x21) != '\0') {
-    EnvironmentSound_UpdateAmbient(task);
-    EnvironmentSound_UpdateSurfaces(task);
+    EnvironmentSound_UpdateAmbient((EnvSound *)(uintptr_t)(task));
+    EnvironmentSound_UpdateSurfaces((EnvSound *)(uintptr_t)(task));
   }
   if (*(char *)(task + 0x20) != '\0') {
-    EnvironmentSound_UpdateEcho(task);
+    EnvironmentSound_UpdateEcho((EnvSound *)(uintptr_t)(task));
   }
   uintPtr3 = *(uint32_t **)(task + 8);
   if ((*uintPtr3 != 0) && (uintPtr3 != (uint32_t *)0x0)) {
@@ -47,5 +48,6 @@ uint32_t EnvironmentSound_Run(int32_t task)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

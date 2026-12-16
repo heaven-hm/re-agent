@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_Create
  * Module    : fx
- * Signature : uint32_t LightmapInfo_Create(int32_t listItem)
+ * Signature : void LightmapInfo_Create(LightmapInfo * li)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,18 @@
  */
 #include "fx.h"
 
-uint32_t LightmapInfo_Create(int32_t listItem)
+void LightmapInfo_Create(LightmapInfo * li)
 {
+  int32_t listItem = (int32_t)igi_guest_addr((const void *)(li));
   uint32_t resPath;
   int32_t intValue2;
   int32_t * ptrVal3;
 
   if (globalData_00a83a08 == 0) {
     resPath = Lightmap_GetResPath();
-    intValue2 = Resource_Exists(resPath);
+    intValue2 = Resource_Exists((const char *)(uintptr_t)(resPath));
     if (intValue2 != 0) {
-      resPath = Lightmap_GetResPath(0);
+      resPath = Lightmap_GetResPath();
       Resource_Load(resPath);
     }
   }
@@ -67,7 +68,8 @@ uint32_t LightmapInfo_Create(int32_t listItem)
   *(uint32_t *)(listItem + 0xbc) = 0;
   *(uint32_t *)(listItem + 0xcc) = 1;
   *(uint32_t *)(listItem + 0xdc) = 0;
-  DynCube_ListAdd(globalData_00a44344,listItem,0);
-  LightmapInfo_MakeName(listItem);
-  return 0;
+  DynCube_ListAdd((Terrain *)(uintptr_t)(globalData_00a44344), (DynCubeObj *)(uintptr_t)(listItem), (int)(0));
+  LightmapInfo_MakeName((LightmapInfo *)(uintptr_t)(listItem));
+  return;
+
 }

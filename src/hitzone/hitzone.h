@@ -13,13 +13,12 @@
 extern "C" {
 #endif
 
-uint32_t HitZone_ClearHit();
-uint32_t HitZone_Close();
-uint32_t HitZone_Create();
-uint32_t HitZone_GetArgSize();
-uint32_t HitZone_Init();
-uint32_t HitZone_ParseArgs();
-
+void HitZone_ClearHit(void * arg1, void ** arg2);
+void HitZone_Close(void);
+void HitZone_Create(VehiclePart * p);
+void HitZone_GetArgSize(void * arg1, int * arg2);
+void HitZone_Init(void);
+void HitZone_ParseArgs(void * arg1, PartScriptArg * a);
 #ifdef __cplusplus
 }
 #endif

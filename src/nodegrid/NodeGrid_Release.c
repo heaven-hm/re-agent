@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Release
  * Module    : nodegrid
- * Signature : uint32_t NodeGrid_Release(uint32_t * group, uint32_t coordX, uint32_t coordY)
+ * Signature : void NodeGrid_Release(NodeGrid * g, int x, int y)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,19 @@
  */
 #include "nodegrid.h"
 
-uint32_t NodeGrid_Release(uint32_t * group, uint32_t coordX, uint32_t coordY)
+void NodeGrid_Release(NodeGrid * g, int x, int y)
 {
+  uint32_t * group = (uint32_t *)igi_ptr((uintptr_t)(g));
+  uint32_t coordX = (uint32_t)(x);
+  uint32_t coordY = (uint32_t)(y);
   group[4] = group[4] + -1;
-  NodeGrid_Stamp(group,coordX,coordY,0);
+  NodeGrid_Stamp((NodeGrid *)(uintptr_t)(group), (int)(coordX), (int)(coordY), (char)(0));
   if (group[4] == 0) {
-    List_Remove(group);
+    List_Remove((Node *)(uintptr_t)(group));
     group[1] = 0;
     *group = 0;
-    List_AddTail(&globalData_0058a9e8,group);
+    List_AddTail((List *)(uintptr_t)(&globalData_0058a9e8), (Node *)(uintptr_t)(group));
   }
-  return 0;
+  return;
+
 }

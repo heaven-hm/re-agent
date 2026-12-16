@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Create
  * Module    : world
- * Signature : uint32_t HeightMap_Create(int32_t hitMask)
+ * Signature : void HeightMap_Create(HeightMap * hm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t HeightMap_Create(int32_t hitMask)
+void HeightMap_Create(HeightMap * hm)
 {
+  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
   uint32_t uintValue1;
 
   uintValue1 = globalData_00a44344;
@@ -59,6 +60,7 @@ uint32_t HeightMap_Create(int32_t hitMask)
   *(uint32_t *)(hitMask + 0xd4) = 7;
   *(uint32_t *)(hitMask + 0xd8) = 7;
   *(uint8_t *)(hitMask + 0xe2) = 0;
-  Random_Seed(&globalData_00a7b138,0x19111911);
-  return 0;
+  Random_Seed((Random *)(uintptr_t)(&globalData_00a7b138), (unsigned int)(0x19111911));
+  return;
+
 }

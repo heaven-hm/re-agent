@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Init
  * Module    : flashbang
- * Signature : uint32_t FlashBang_Init(void)
+ * Signature : void FlashBang_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "flashbang.h"
 
-uint32_t FlashBang_Init(void)
+void FlashBang_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -28,7 +28,8 @@ uint32_t FlashBang_Init(void)
   TaskType_SetHandler(rootType,0,FlashBang_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),1,FlashBang_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),2,Task_Nothing);
-  globalData_005c1148 = Game_AddTexture(string_burn1_tex_00540918);
-  globalData_005c114c = Game_AddSprite(string_smoke1_spr_0053c13c);
-  return 0;
+  globalData_005c1148 = Game_AddTexture((const char *)(uintptr_t)(string_burn1_tex_00540918));
+  globalData_005c114c = Game_AddSprite((const char *)(uintptr_t)(string_smoke1_spr_0053c13c));
+  return;
+
 }

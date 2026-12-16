@@ -43,7 +43,7 @@ uint32_t HumanPlayer_OnEvent(double param1, float * param2)
   }
   ptrVal4 = (int32_t *)Profile_GetActive();
   if (ptrVal4 == (int32_t *)0x0) {
-    Warning_Show(string_No_active_playerprofile_found_00538484);
+    Warning_Show((const char *)(uintptr_t)(string_No_active_playerprofile_found_00538484));
     return 0;
   }
   stackDouble_18 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)param1 + 0x7c)) * 4096.0);
@@ -58,7 +58,7 @@ uint32_t HumanPlayer_OnEvent(double param1, float * param2)
   position = DynCubeObj_GetPosition(param1);
   position2 = DynCubeObj_GetPosition(param2[1]);
   stackDouble_20 = *(double *)(position + 0x10) - *(double *)(position2 + 0x10);
-  Vec3d_Normalize(&stackDouble_30);
+  Vec3d_Normalize((Vec3d *)(uintptr_t)(&stackDouble_30));
   position = 0xe;
   if (stackDouble_30 * stackDouble_18 + stackDouble_28 * stackDouble_10 + stackDouble_20 * stackDouble_8 < 0.0) {
     position = 0xd;
@@ -75,7 +75,7 @@ uint32_t HumanPlayer_OnEvent(double param1, float * param2)
       param1 = param1 * 1.25;
     }
     else {
-      Warning_Show(string_Difficulty_level_not_defined_d_005390cc,position2);
+      Warning_Show((const char *)(uintptr_t)(string_Difficulty_level_not_defined_d_005390cc), position2);
     }
   }
   charValue3 = PlayerXPHit();
@@ -84,9 +84,9 @@ uint32_t HumanPlayer_OnEvent(double param1, float * param2)
     *floatPtr1 = param1 + *floatPtr1;
   }
   if (*(char *)(intValue2 + 0xcf5) == '\0') {
-    Human_SayTimed(intValue2,string_player_hit_005390c0,4);
+    Human_SayTimed((Human *)(uintptr_t)(intValue2), (const char *)(uintptr_t)(string_player_hit_005390c0), (int)(4));
     random = Game_GetRandom();
-    uintValue10 = Random_Next(random);
+    uintValue10 = Random_Next((Random *)(uintptr_t)(random));
     if ((uintValue10 & 1) == 0) {
       random = *(uint32_t *)(intValue2 + 0x4ec);
       charPtr12 = string_punched_02_005390fc;
@@ -98,7 +98,7 @@ uint32_t HumanPlayer_OnEvent(double param1, float * param2)
     Sound_Play(random,charPtr12);
   }
   random = Game_GetRandom();
-  floatValue11 = (long double)Random_Float(random);
+  floatValue11 = (long double)Random_Float((Random *)(uintptr_t)(random));
   if ((long double)0.25 <= floatValue11) {
     if ((long double)1.0 < floatValue11) {
       floatValue11 = (long double)1.0;
@@ -110,16 +110,16 @@ uint32_t HumanPlayer_OnEvent(double param1, float * param2)
   HumanView_Shake(*(uint32_t *)(intValue2 + 0x4ec),(float)(floatValue11 * (long double)204.8),
                   (float)(floatValue11 * (long double)0.01308997),0xf);
   random = Game_GetRandom();
-  floatValue11 = (long double)Random_Float(random);
+  floatValue11 = (long double)Random_Float((Random *)(uintptr_t)(random));
   *(float *)(intValue2 + 0xdcc) = (float)((floatValue11 + (long double)1.0) * (long double)0.4);
   random = Game_GetRandom();
-  floatValue11 = (long double)Random_Float(random);
+  floatValue11 = (long double)Random_Float((Random *)(uintptr_t)(random));
   *(float *)(intValue2 + 0xdd0) = (float)((floatValue11 + (long double)1.0) * (long double)0.4);
   random = Game_GetRandom();
-  floatValue11 = (long double)Random_Float(random);
+  floatValue11 = (long double)Random_Float((Random *)(uintptr_t)(random));
   *(float *)(intValue2 + 0xdd4) = (float)((floatValue11 + (long double)1.0) * (long double)0.4);
   random = Game_GetRandom();
-  floatValue11 = (long double)Random_Float(random);
+  floatValue11 = (long double)Random_Float((Random *)(uintptr_t)(random));
   *(float *)(intValue2 + 0xdd8) = (float)((floatValue11 + (long double)1.0) * (long double)0.4);
   return 0;
 }

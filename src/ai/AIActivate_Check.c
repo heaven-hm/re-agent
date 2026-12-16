@@ -3,7 +3,7 @@
  *
  * Name      : AIActivate_Check
  * Module    : ai
- * Signature : uint32_t AIActivate_Check(uint32_t aiState, uint32_t * node, uint32_t * out)
+ * Signature : char AIActivate_Check(HumanAI * ai, GraphNode * arg2, int * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,18 @@
  */
 #include "ai.h"
 
-uint32_t AIActivate_Check(uint32_t aiState, uint32_t * node, uint32_t * out)
+char AIActivate_Check(HumanAI * ai, GraphNode * arg2, int * arg3)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg3));
   char charValue1;
 
-  charValue1 = AICombat_TryNode(aiState,node,0,0);
+  charValue1 = AICombat_TryNode((HumanAI *)(uintptr_t)(aiState), (GraphNode *)(uintptr_t)(node), (char)(0), (char)(0));
   if (charValue1 == '\0') {
-    return 0;
+    return (char)(0);
   }
   *out = *node;
-  return 1;
+  return (char)(1);
+
 }

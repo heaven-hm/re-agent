@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use34Update
  * Module    : human
- * Signature : uint32_t HumanPlayer_Use34Update(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_Use34Update(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,26 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Use34Update(int32_t stateMachine, int32_t human)
+void HumanPlayer_Use34Update(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sm)))));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   uint32_t climbObject;
 
-  climbObject = Human_GetClimbObject(human);
+  climbObject = Human_GetClimbObject((Human *)(uintptr_t)(human));
   if ((*((uint8_t *)igi_ptr((uintptr_t)((stateMachine + 8)))) & 1) != 0) {
-    Human_EnableCollision(human);
-    Human_ClearExactMotion(human);
-    HumanView_UnlockPitch(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))));
-    Human_UnfreezeView(human);
-    Human_EndUse(human);
+    Human_EnableCollision((Human *)(uintptr_t)(human));
+    Human_ClearExactMotion((Human *)(uintptr_t)(human));
+    HumanView_UnlockPitch((HumanView *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x4ec))))));
+    Human_UnfreezeView((Human *)(uintptr_t)(human));
+    Human_EndUse((Human *)(uintptr_t)(human));
     Human_SetClimbObject(human,0);
-    HumanViewCam(human,1);
-    Human_SnapToGround(human);
-    climbObject = Car_GetMountedGun(climbObject);
+    HumanViewCam((Human *)(uintptr_t)(human), (int)(1));
+    Human_SnapToGround((Human *)(uintptr_t)(human));
+    climbObject = Car_GetMountedGun((Car *)(uintptr_t)(climbObject));
     Human_SetAttached(human,climbObject);
-    HumanPlayer_StartAction(human,6);
+    HumanPlayer_StartAction((HumanPlayer *)(uintptr_t)(human), (int)(6));
   }
-  return 0;
+  return;
+
 }

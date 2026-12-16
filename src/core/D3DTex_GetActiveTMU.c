@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_GetActiveTMU
  * Module    : core
- * Signature : uint32_t D3DTex_GetActiveTMU(uint32_t * out)
+ * Signature : void D3DTex_GetActiveTMU(int * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_GetActiveTMU(uint32_t * out)
+void D3DTex_GetActiveTMU(int * arg1)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   *out = globalData_00a7ceac;
-  return 0;
+  return;
+
 }

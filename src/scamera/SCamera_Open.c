@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_Open
  * Module    : scamera
- * Signature : uint32_t SCamera_Open(void)
+ * Signature : void SCamera_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_Open(void)
+void SCamera_Open(void)
 {
   uint16_t uintValue1;
   uint32_t type;
@@ -83,7 +83,7 @@ uint32_t SCamera_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar16) << 16) | ((uint64_t)(globalData_0057c180) & 0xFFFFULL))),type);
   type = World_GetEvent0(SCamera_WorldAdd);
   TaskType_SetHandler(globalData_0057c180,type);
-  globalData_0057c184 = ParamTable_New(0xf);
+  globalData_0057c184 = ParamTable_New((int)(0xf));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c184,localVar_1c8,localVar_d8,type);
   type = Param_Angle(7,0);
@@ -129,16 +129,16 @@ uint32_t SCamera_Open(void)
   type = AIDetection_GetEvent0(SCameraLens_IsOther);
   TaskType_SetHandler(globalData_0057c190,type);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_0057c190) & 0xFFFFULL))),4,SCameraLens_Draw);
-  type = ComputerObject_GetEvent0(SCameraLens_DrawOnMap);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar19) << 16) | ((uint64_t)(globalData_0057c190) & 0xFFFFULL))),type);
-  type = ComputerObject_GetEvent1(SCameraLens_DrawViewCone);
+  type = ComputerObject_GetEvent1();
   TaskType_SetHandler(globalData_0057c190,type);
   type = World_GetEvent1(SCamera_WorldRemove);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_0057c190) & 0xFFFFULL))),type);
   type = World_GetEvent0(SCameraLens_WorldAdd);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar20) << 16) | ((uint64_t)(globalData_0057c190) & 0xFFFFULL))),type);
-  globalData_0057c17c = Game_AddSprite(string_alarmlight_spr_0053c25c);
-  globalData_0057c18c = QTaskList_New(0x40);
+  globalData_0057c17c = Game_AddSprite((const char *)(uintptr_t)(string_alarmlight_spr_0053c25c));
+  globalData_0057c18c = QTaskList_New((int)(0x40));
   type = MagicObj_GetType(0,0);
   uintValue1 = TaskType_New(string_SCameraLensViewCone_0053c5c0,0x138,type);
   _globalData_0057c188 = ((uint32_t)(((uint64_t)(globalData_0057c188_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
@@ -158,7 +158,8 @@ uint32_t SCamera_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c188) & 0xFFFFULL))),0xc,0);
   type = QCube_GetNearClipEvent(0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar13) << 16) | ((uint64_t)(globalData_0057c188) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_SCAMERALENSVIEWCONE_0053c5a0,_globalData_0057c188 & 0xffff);
-  globalData_0057c198 = AIDetection_AddMaskType(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057c180) & 0xFFFFULL))));
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_SCAMERALENSVIEWCONE_0053c5a0), (int)(_globalData_0057c188 & 0xffff));
+  globalData_0057c198 = AIDetection_AddMaskType((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057c180) & 0xFFFFULL)))));
+  return;
+
 }

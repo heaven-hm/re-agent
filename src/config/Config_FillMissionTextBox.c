@@ -3,7 +3,7 @@
  *
  * Name      : Config_FillMissionTextBox
  * Module    : config
- * Signature : uint32_t Config_FillMissionTextBox(uint32_t * out)
+ * Signature : ScriptValue * Config_FillMissionTextBox(ScriptValue * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "config.h"
 
-uint32_t Config_FillMissionTextBox(uint32_t * out)
+ScriptValue * Config_FillMissionTextBox(ScriptValue * arg1)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t first;
   int32_t find;
   uint8_t ** uintPtrPtr3;
@@ -24,8 +25,8 @@ uint32_t Config_FillMissionTextBox(uint32_t * out)
 
   first = Mission_GetFirst();
   while (first != -1) {
-    find = Mission_Find(first);
-    TextBox_AddItem(find + 0x24,first);
+    find = Mission_Find((int)(first));
+    TextBox_AddItem((const char *)(uintptr_t)(find + 0x24), (int)(first));
     first = *((int32_t *)igi_ptr((uintptr_t)((find + 0x4a4))));
   }
   stackPtrArray_18[0] = (uint8_t *)0x0;
@@ -38,5 +39,6 @@ uint32_t Config_FillMissionTextBox(uint32_t * out)
     uintPtrPtr3 = uintPtrPtr3 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Draw
  * Module    : menu
- * Signature : uint32_t ComputerStartup_Draw(int32_t task)
+ * Signature : void ComputerStartup_Draw(ComputerStartup * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerStartup_Draw(int32_t task)
+void ComputerStartup_Draw(ComputerStartup * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   uint32_t uintValue2;
   char mode;
@@ -36,8 +37,7 @@ uint32_t ComputerStartup_Draw(int32_t task)
     stackInt_10 = (int32_t)(int64_t)ROUND(_globalData_00bcabc4);
     uintValue2 = *(uint32_t *)(task + 0x5c + *(int32_t *)(task + 0x20) * 4);
     height = Sprite_GetHeight(*(uint32_t *)(task + 0x8c),uintValue2,uintValue2);
-    height = Text_New(*(uint32_t *)(task + 0x8c),(float)stackInt_8 * 0.15,
-                     ((float)stackInt_10 * 0.65 - (float)height) - 2.0);
+    height = Text_New((Sprite *)(uintptr_t)((Sprite *)(*(uint32_t *)(task + 0x8c))), (float)((float)((float)stackInt_8 * 0.15)), (float)((float)(((float)stackInt_10 * 0.65 - (float)height) - 2.0)), (const char *)(uintptr_t)((const char *)0));
     *(float *)(height + 0x14) = *(float *)(task + 0x34) * 127.0;
     *(float *)(height + 0x18) = *(float *)(task + 0x38) * 127.0;
     floatValue1 = *(float *)(task + 0x3c);
@@ -45,11 +45,12 @@ uint32_t ComputerStartup_Draw(int32_t task)
     *(float *)(height + 0x1c) = floatValue1 * 127.0;
     *(uint32_t *)(height + 0xc) = *(uint32_t *)(task + 0x58);
     *(uint32_t *)(height + 0x20) = 0xffffffff;
-    Text_DrawAlt(height);
-    Text_Free(height);
+    Text_DrawAlt((Text *)(uintptr_t)(height));
+    Text_Free((Text *)(uintptr_t)(height));
     if (mode == '\0') {
       Mem_ClearMode();
     }
   }
-  return 0;
+  return;
+
 }

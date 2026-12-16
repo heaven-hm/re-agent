@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Close
  * Module    : vehicle
- * Signature : uint32_t Missile_Close(void)
+ * Signature : void Missile_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_Close(void)
+void Missile_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_0057bc94);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053bb8c) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057bc94));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053bb8c) & 0xFFFFULL)))));
+  return;
+
 }

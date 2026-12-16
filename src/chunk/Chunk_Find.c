@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_Find
  * Module    : chunk
- * Signature : int32_t * Chunk_Find(int32_t * count, int32_t itemId)
+ * Signature : Chunk * Chunk_Find(Chunk * c, unsigned int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "chunk.h"
 
-int32_t * Chunk_Find(int32_t * count, int32_t itemId)
+Chunk * Chunk_Find(Chunk * c, unsigned int id)
 {
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  int32_t itemId = (int32_t)(id);
   while( true ) {
     if (count == (int32_t *)0x0) {
-      return (int32_t *)0x0;
+      return (Chunk *)((int32_t *)0x0);
     }
     if (*count == itemId) break;
-    count = ((int32_t *)igi_ptr((uintptr_t)(Chunk_Next(count))));
+    count = ((int32_t *)igi_ptr((uintptr_t)(Chunk_Next((Chunk *)(uintptr_t)(count)))));
   }
-  return count;
+  return (Chunk *)(count);
+
 }

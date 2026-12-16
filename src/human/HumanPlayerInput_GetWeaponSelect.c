@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_GetWeaponSelect
  * Module    : human
- * Signature : uint32_t HumanPlayerInput_GetWeaponSelect(void)
+ * Signature : int HumanPlayerInput_GetWeaponSelect(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayerInput_GetWeaponSelect(void)
+int HumanPlayerInput_GetWeaponSelect(void)
 {
-  return 0xffffffff;
+  return (int)(0xffffffff);
+
 }

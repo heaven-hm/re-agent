@@ -3,7 +3,7 @@
  *
  * Name      : Level_GetTick
  * Module    : core
- * Signature : uint32_t Level_GetTick(void)
+ * Signature : int Level_GetTick(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Level_GetTick(void)
+int Level_GetTick(void)
 {
-  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a758a4 + 0x28))));
+  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00a758a4 + 0x28)))));
+
 }

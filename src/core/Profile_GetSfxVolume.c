@@ -3,7 +3,7 @@
  *
  * Name      : Profile_GetSfxVolume
  * Module    : core
- * Signature : long double Profile_GetSfxVolume(void)
+ * Signature : float Profile_GetSfxVolume(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "core.h"
 
-long double Profile_GetSfxVolume(void)
+float Profile_GetSfxVolume(void)
 {
   int32_t active;
 
   active = Profile_GetActive();
-  return (long double)*(float *)(active + 0x224);
+  return (float)((long double)*(float *)(active + 0x224));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Integrate
  * Module    : physics
- * Signature : uint32_t PhysicsObj_Integrate(int32_t object, double push, double damp, double spinDamp)
+ * Signature : int PhysicsObj_Integrate(PhysObj * o, float arg2, float arg3, float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_Integrate(int32_t object, double push, double damp, double spinDamp)
+int PhysicsObj_Integrate(PhysObj * o, float arg2, float arg3, float arg4)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  double push = (double)(arg2);
+  double damp = (double)(arg3);
+  double spinDamp = (double)(arg4);
   int32_t intValue1;
   uint32_t uintValue2;
   float localVar_18;
@@ -34,14 +38,15 @@ uint32_t PhysicsObj_Integrate(int32_t object, double push, double damp, double s
   localVar_18 = localVar_10 * *(float *)(object + 0x88);
   localVar_14 = localVar_10 * *(float *)(object + 0x8c);
   localVar_10 = localVar_10 * *(float *)(object + 0x90);
-  Body_AddForce(intValue1,&localVar_18);
-  uintValue2 = Body_Integrate(intValue1,object + 0x70);
+  Body_AddForce((Body *)(uintptr_t)(intValue1), (BodyForce *)(uintptr_t)(&localVar_18));
+  uintValue2 = Body_Integrate((Body *)(uintptr_t)(intValue1), (float *)(uintptr_t)(object + 0x70));
   *(float *)(object + 0x120) = *(float *)(object + 0x120) * spinDamp;
   *(float *)(object + 0x124) = *(float *)(object + 0x124) * spinDamp;
   *(float *)(object + 0x128) = *(float *)(object + 0x128) * spinDamp;
   *(float *)(object + 0x108) = *(float *)(object + 0x108) * damp;
   *(float *)(object + 0x10c) = *(float *)(object + 0x10c) * damp;
   *(float *)(object + 0x110) = *(float *)(object + 0x110) * damp;
-  Body_Update(intValue1);
-  return uintValue2;
+  Body_Update((Body *)(uintptr_t)(intValue1));
+  return (int)(uintValue2);
+
 }

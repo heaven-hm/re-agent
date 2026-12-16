@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_ApplyRot
  * Module    : human
- * Signature : uint32_t HumanView_ApplyRot(int32_t vector)
+ * Signature : void HumanView_ApplyRot(HumanView * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "human.h"
 
-uint32_t HumanView_ApplyRot(int32_t vector)
+void HumanView_ApplyRot(HumanView * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   if (*((char *)igi_ptr((uintptr_t)((vector + 0xda)))) != '\0') {
-    BoneObj_Update(vector + 0x78,vector + 0x68);
+    BoneObj_Update((const Matrix *)(uintptr_t)(vector + 0x78), (BoneObj *)(uintptr_t)(vector + 0x68));
     *((uint8_t *)igi_ptr((uintptr_t)((vector + 0xda)))) = 0;
   }
-  return 0;
+  return;
+
 }

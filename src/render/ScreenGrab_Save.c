@@ -3,7 +3,7 @@
  *
  * Name      : ScreenGrab_Save
  * Module    : render
- * Signature : uint32_t ScreenGrab_Save(char * direction)
+ * Signature : void ScreenGrab_Save(char * dir)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t ScreenGrab_Save(char * direction)
+void ScreenGrab_Save(char * dir)
 {
+  char * direction = (char *)igi_ptr((uintptr_t)(dir));
   char active;
   int32_t open_004B1510;
   int32_t mode;
@@ -56,10 +57,10 @@ uint32_t ScreenGrab_Save(char * direction)
     Game_DataSymbolLoad(localVar_400,string_s_empty_dat_0054dcfc,localVar_800);
     open_004B1510 = File_Open_004B1510(localVar_400,&globalData_00538354);
     if (open_004B1510 == 0) {
-      Warning_Show(string_s_DOESN_T_EXIST_0054dce8,localVar_800);
-      return 0;
+      Warning_Show((const char *)(uintptr_t)(string_s_DOESN_T_EXIST_0054dce8), localVar_800);
+      return;
     }
-    File_Close(open_004B1510);
+    File_Close((File *)(uintptr_t)(open_004B1510));
     do {
       Game_DataSymbolLoad(localVar_400,string_s_A_07d_tga_0054dcd8,localVar_800,globalData_00a70c64);
       open_004B1510 = File_Open_004B1510(localVar_400,&globalData_0053b604);
@@ -67,7 +68,7 @@ uint32_t ScreenGrab_Save(char * direction)
         globalData_0054dcbc = 1;
       }
       else {
-        File_Close(open_004B1510);
+        File_Close((File *)(uintptr_t)(open_004B1510));
       }
       globalData_00a70c64 = globalData_00a70c64 + globalData_0054dcbc;
     } while (open_004B1510 != 0);
@@ -75,7 +76,7 @@ uint32_t ScreenGrab_Save(char * direction)
     if (active == '\0') {
       Mem_SetDefaultMode();
     }
-    open_004B1510 = Display_GetMode(4);
+    open_004B1510 = Display_GetMode();
     mode = Display_GetMode();
     open_004B1510 = Mem_Alloc(*(int32_t *)(open_004B1510 + 8) * *(int32_t *)(mode + 4) * 3);
     if (active == '\0') {
@@ -84,18 +85,19 @@ uint32_t ScreenGrab_Save(char * direction)
     if (open_004B1510 != 0) {
       mode = File_Open_004B1510(localVar_400,&globalData_00538354);
       if (mode != 0) {
-        Display_Snapshot(open_004B1510);
+        Display_Snapshot((void *)(uintptr_t)(open_004B1510));
         mode2 = Display_GetMode();
-        mode2 = Display_GetMode(*(uint32_t *)(mode2 + 8));
-        Tga_WriteHeader(mode,&globalData_00a70c48,*(uint32_t *)(mode2 + 4));
+        mode2 = Display_GetMode();
+        Tga_WriteHeader((void *)(uintptr_t)((void *)(mode)), (TgaHeader *)(uintptr_t)((TgaHeader *)(&globalData_00a70c48)), (uint16_t)((uint16_t)(*(uint32_t *)(mode2 + 4))), (uint16_t)((uint16_t)0));
         mode2 = Display_GetMode();
         mode3 = Display_GetMode();
         File_Write(mode,open_004B1510,*(int32_t *)(mode2 + 8) * *(int32_t *)(mode3 + 4) * 3);
         File_Flush(mode);
-        File_Close(mode);
+        File_Close((File *)(uintptr_t)(mode));
       }
-      Mem_Free(open_004B1510);
+      Mem_Free((void *)(uintptr_t)(open_004B1510));
     }
   }
-  return 0;
+  return;
+
 }

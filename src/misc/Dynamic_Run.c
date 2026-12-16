@@ -3,7 +3,7 @@
  *
  * Name      : Dynamic_Run
  * Module    : misc
- * Signature : uint32_t Dynamic_Run(int32_t task)
+ * Signature : void Dynamic_Run(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t Dynamic_Run(int32_t task)
+void Dynamic_Run(Task * arg1)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -40,5 +41,6 @@ uint32_t Dynamic_Run(int32_t task)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr3 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QCube_InitTables
  * Module    : object
- * Signature : uint32_t QCube_InitTables(void)
+ * Signature : void QCube_InitTables(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t QCube_InitTables(void)
+void QCube_InitTables(void)
 {
   uint32_t uintValue1;
   int32_t intValue2;
@@ -76,5 +76,6 @@ uint32_t QCube_InitTables(void)
     } while ((int32_t)bytePtr5 < 0x5487a9);
     uintValue1 = uintValue1 + 1;
   } while ((int32_t)uintValue1 < 0x40);
-  return 0;
+  return;
+
 }

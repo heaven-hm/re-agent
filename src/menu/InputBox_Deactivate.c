@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Deactivate
  * Module    : menu
- * Signature : uint32_t InputBox_Deactivate(int32_t indexB)
+ * Signature : void InputBox_Deactivate(InputBox * ib)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_Deactivate(int32_t indexB)
+void InputBox_Deactivate(InputBox * ib)
 {
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(indexB + 0x194) != '\0') {
-    Task_GetName(stackBytes_c0,indexB);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(indexB));
     Game_DataSymbolLoad(stackBytes_80,string_s_zData_0053b668,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(indexB + 0x194) = 0;
   }
-  return 0;
+  return;
+
 }

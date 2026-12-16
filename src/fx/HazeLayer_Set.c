@@ -39,6 +39,6 @@ uint32_t HazeLayer_Set(int32_t param1, double * param2, double * param3, uint32_
   localVar_20 = (*param3 - *param2) * 0.5 + *param2;
   localVar_18 = (param3[1] - param2[1]) * 0.5 + param2[1];
   localVar_10 = (param3[2] - param2[2]) * 0.5 + param2[2];
-  DynCube_MoveBox(*(uint32_t *)(param1 + 0x68),param1,&localVar_20,param2,param3);
+  DynCube_MoveBox((Terrain *)(uintptr_t)(*(uint32_t *)(param1 + 0x68)), (DynCubeObj *)(uintptr_t)(param1), (const Vec3d *)(uintptr_t)(&localVar_20), (const Vec3d *)(uintptr_t)(param2), (const Vec3d *)(uintptr_t)(param3));
   return 0;
 }

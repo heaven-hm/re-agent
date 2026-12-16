@@ -3,7 +3,7 @@
  *
  * Name      : GameScreen_Init
  * Module    : core
- * Signature : uint32_t GameScreen_Init(void)
+ * Signature : void GameScreen_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t GameScreen_Init(void)
+void GameScreen_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -30,5 +30,6 @@ uint32_t GameScreen_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),2,Task_Nothing);
   rootType = Screen_GetDrawEvent(MenuWindow_Draw);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),rootType);
-  return 0;
+  return;
+
 }

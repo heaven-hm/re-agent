@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_CreateHandler
  * Module    : cutscene
- * Signature : uint32_t CutScene_CreateHandler(int32_t count)
+ * Signature : void CutScene_CreateHandler(CutScene * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_CreateHandler(int32_t count)
+void CutScene_CreateHandler(CutScene * c)
 {
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   uint32_t uintValue1;
 
-  VarString_Init(count + 0x7c);
-  VarString_Init(count + 0xcc);
-  VarString_Init(count + 0x11c);
-  VarString_Init(count + 0x16c);
-  VarString_Init(count + 0x1bc);
+  VarString_Init((VarString *)(uintptr_t)(count + 0x7c));
+  VarString_Init((VarString *)(uintptr_t)(count + 0xcc));
+  VarString_Init((VarString *)(uintptr_t)(count + 0x11c));
+  VarString_Init((VarString *)(uintptr_t)(count + 0x16c));
+  VarString_Init((VarString *)(uintptr_t)(count + 0x1bc));
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x30)))) = 0;
@@ -57,5 +58,6 @@ uint32_t CutScene_CreateHandler(int32_t count)
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x260)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x268)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x270)))) = 0xffffffff;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_IsNear
  * Module    : vehicle
- * Signature : uint32_t CarAI_IsNear(int32_t aiState, uint32_t itemId)
+ * Signature : int CarAI_IsNear(CarAI * ai, int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,24 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_IsNear(int32_t aiState, uint32_t itemId)
+int CarAI_IsNear(CarAI * ai, int id)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  uint32_t itemId = (uint32_t)(id);
   uint32_t node;
   double * carPos;
   double localVar_18;
   double localVar_10;
   double localVar_8;
 
-  node = Graph_GetNode(*(uint32_t *)(aiState + 0x2c),itemId);
-  Graph_GetNodePos(&localVar_18,node);
-  carPos = (double *)CarAI_GetCarPos(aiState);
+  node = Graph_GetNode((Graph *)(uintptr_t)(*(uint32_t *)(aiState + 0x2c)), (int)(itemId));
+  Graph_GetNodePos((Vec3d *)(uintptr_t)(&localVar_18), (GraphNode *)(uintptr_t)(node));
+  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)(aiState));
   if ((localVar_18 - *carPos) * (localVar_18 - *carPos) +
       (localVar_10 - carPos[1]) * (localVar_10 - carPos[1]) +
       (localVar_8 - carPos[2]) * (localVar_8 - carPos[2]) < 150994944.0) {
-    return 1;
+    return (int)(1);
   }
-  return 0;
+  return (int)(0);
+
 }

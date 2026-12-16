@@ -3,7 +3,7 @@
  *
  * Name      : Script_GetArgLine
  * Module    : script
- * Signature : uint32_t Script_GetArgLine(int32_t args, int32_t index)
+ * Signature : int Script_GetArgLine(ScriptArgs * arg1, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "script.h"
 
-uint32_t Script_GetArgLine(int32_t args, int32_t index)
+int Script_GetArgLine(ScriptArgs * arg1, int i)
 {
+  int32_t args = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t index = (int32_t)(i);
   uint32_t argLine;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((args + 4)))) == 0) {
-    return *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4)))) + 0x24))));
+    return (int)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4)))) + 0x24)))));
   }
   argLine = Qvm_GetArgLine(args,index);
-  return argLine;
+  return (int)(argLine);
+
 }

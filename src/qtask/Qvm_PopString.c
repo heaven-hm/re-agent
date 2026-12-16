@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopString
  * Module    : qtask
- * Signature : uint32_t Qvm_PopString(int32_t virtualMachine, uint32_t * out, uint32_t * length, int32_t * type)
+ * Signature : int Qvm_PopString(Qvm * vm, char ** arg2, int * len, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_PopString(int32_t virtualMachine, uint32_t * out, uint32_t * length, int32_t * type)
+int Qvm_PopString(Qvm * vm, char ** arg2, int * len, int arg4)
 {
+  int32_t virtualMachine = (int32_t)igi_guest_addr((const void *)(vm));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t * length = (uint32_t *)igi_ptr((uintptr_t)(len));
+  int32_t * type = (int32_t *)igi_ptr((uintptr_t)(arg4));
   char charValue1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -25,7 +29,7 @@ uint32_t Qvm_PopString(int32_t virtualMachine, uint32_t * out, uint32_t * length
 
   uintPtr2 = out;
   if (*(int32_t **)(*(int32_t *)(virtualMachine + 0x28) + *(int32_t *)(virtualMachine + 0x1c) * 4) != type) {
-    intValue3 = Qvm_PopSymbol(virtualMachine,&type);
+    intValue3 = Qvm_PopSymbol((Qvm *)(uintptr_t)(virtualMachine), (ScriptSymbol **)(uintptr_t)(&type));
     if (intValue3 != 0) {
       if ((*type == 0) || (*type == 2)) {
         if (type[1] == 3) {
@@ -40,14 +44,14 @@ uint32_t Qvm_PopString(int32_t virtualMachine, uint32_t * out, uint32_t * length
           } while (charValue1 != '\0');
           *length = ~uintValue4;
         }
-        return 1;
+        return (int)(1);
       }
     }
     *out = 0;
     *length = 0;
-    return 0;
+    return (int)(0);
   }
-  Qvm_Pop(virtualMachine,out,&virtualMachine,0);
+  Qvm_Pop((Qvm *)(uintptr_t)(virtualMachine), (int *)(uintptr_t)(out), (int *)(uintptr_t)(&virtualMachine), (int *)(uintptr_t)(0));
   uintValue4 = 0xffffffff;
   charPtr5 = (char *)*uintPtr2;
   do {
@@ -57,5 +61,6 @@ uint32_t Qvm_PopString(int32_t virtualMachine, uint32_t * out, uint32_t * length
     charPtr5 = charPtr5 + 1;
   } while (charValue1 != '\0');
   *length = ~uintValue4;
-  return 1;
+  return (int)(1);
+
 }

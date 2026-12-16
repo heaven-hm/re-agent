@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_Setup
  * Module    : modelfile
- * Signature : uint32_t ModelFile_Setup(int32_t filePtr, uint32_t name, int32_t textures)
+ * Signature : void ModelFile_Setup(ModelFile * f, const char * arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 0.917, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "modelfile.h"
 
-uint32_t ModelFile_Setup(int32_t filePtr, uint32_t name, int32_t textures)
+void ModelFile_Setup(ModelFile * f, const char * arg2, int arg3)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t textures = (int32_t)(arg3);
   int32_t intValue1;
   uint32_t nth;
   int32_t * ptrVal3;
@@ -33,25 +36,25 @@ uint32_t ModelFile_Setup(int32_t filePtr, uint32_t name, int32_t textures)
   uint8_t localVar_100 [256];
 
   intValue1 = globalData_00a4ec60;
-  ModelFile_LoadAnims(filePtr);
+  ModelFile_LoadAnims((ModelFile *)(uintptr_t)(filePtr));
   if (textures != 0) {
     Game_DataSymbolLoad(localVar_100,string_stextures_s_res_00548280,&globalData_00a4ed6c,name);
     Resource_Load(localVar_100,0);
-    ModelFile_LoadTextures(filePtr);
-    ModelFile_LoadPalettes(filePtr);
-    Resource_Unload(localVar_100);
+    ModelFile_LoadTextures((ModelFile *)(uintptr_t)(filePtr));
+    ModelFile_LoadPalettes((ModelFile *)(uintptr_t)(filePtr));
+    Resource_Unload((const char *)(uintptr_t)(localVar_100));
   }
   Game_DataSymbolLoad(localVar_100,string_smodels_s_res_00548270,&globalData_00a4ed6c,name);
   nth = Resource_Load(localVar_100,0);
   *(uint32_t *)(filePtr + 0xc) = nth;
-  ModelFile_LoadMeshes(filePtr);
-  ModelFile_LoadCollMeshes(filePtr);
-  localVar_104 = (int32_t *)(uintptr_t)(int64_t)(Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x564e414d,0));
+  ModelFile_LoadMeshes((ModelFile *)(uintptr_t)(filePtr));
+  ModelFile_LoadCollMeshes((ModelFile *)(uintptr_t)(filePtr));
+  localVar_104 = (int32_t *)(uintptr_t)(int64_t)(Mtp_FindChunk((const void *)(uintptr_t)(*(uint32_t *)(filePtr + 8)), (unsigned int)(0x564e414d), (unsigned int *)(uintptr_t)(0)));
   localVar_108 = *localVar_104;
   localVar_104 = localVar_104 + localVar_108 + 1;
-  ptrVal3 = (int32_t *)(uintptr_t)(int64_t)(Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x494e5354,0));
+  ptrVal3 = (int32_t *)(uintptr_t)(int64_t)(Mtp_FindChunk((const void *)(uintptr_t)(*(uint32_t *)(filePtr + 8)), (unsigned int)(0x494e5354), (unsigned int *)(uintptr_t)(0)));
   if (localVar_108 < 1) {
-    return 0;
+    return;
   }
   do {
     intValue4 = *ptrVal3;
@@ -62,7 +65,7 @@ uint32_t ModelFile_Setup(int32_t filePtr, uint32_t name, int32_t textures)
       intValue4 = intValue4 + -0x2000;
       chunk = intValue1;
     }
-    nth = List_GetNth(chunk + 0x10,intValue4);
+    nth = List_GetNth((List *)(uintptr_t)(chunk + 0x10), (int)(intValue4));
     intValue4 = ptrVal3[1];
     ptrVal3 = ptrVal3 + 2;
     alloc = (uint32_t *)Mem_Alloc(intValue4 * 8 + 0x1c,4);
@@ -71,7 +74,7 @@ uint32_t ModelFile_Setup(int32_t filePtr, uint32_t name, int32_t textures)
     alloc[6] = intValue4;
     alloc[1] = 0;
     *alloc = 0;
-    List_AddTail(filePtr + 0x28,alloc);
+    List_AddTail((List *)(uintptr_t)(filePtr + 0x28), (Node *)(uintptr_t)(alloc));
     alloc[3] = nth;
     uintValue7 = 0xffffffff;
     alloc[2] = localVar_104;
@@ -83,7 +86,7 @@ uint32_t ModelFile_Setup(int32_t filePtr, uint32_t name, int32_t textures)
       ptrVal10 = (int32_t *)((int32_t)ptrVal10 + 1);
     } while ((char)chunk != '\0');
     localVar_104 = (int32_t *)((int32_t)localVar_104 + ~uintValue7);
-    chunk = Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x47545420,0);
+    chunk = Mtp_FindChunk((const void *)(uintptr_t)(*(uint32_t *)(filePtr + 8)), (unsigned int)(0x47545420), (unsigned int *)(uintptr_t)(0));
     localVar_110 = 0;
     if (0 < intValue4) {
       do {
@@ -124,7 +127,8 @@ label_004cf2b6:
     }
     localVar_108 = localVar_108 + -1;
     if (localVar_108 == 0) {
-      return 0;
+      return;
     }
   } while( true );
+
 }

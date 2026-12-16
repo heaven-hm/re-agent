@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_EnterStand
  * Module    : ai
- * Signature : uint32_t AICombat_EnterStand(int32_t aiState, int32_t valueA)
+ * Signature : void AICombat_EnterStand(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,13 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_EnterStand(int32_t aiState, int32_t valueA)
+void AICombat_EnterStand(HumanAI * ai, AIAction * a)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   *(CodePointer **)(valueA + 0x18) = AICombat_Stand;
   *(CodePointer **)(valueA + 0x1c) = AICombat_EnterStand;
   *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e50)) = 0;
-  return 0;
+  return;
+
 }

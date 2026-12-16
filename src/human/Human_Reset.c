@@ -3,7 +3,7 @@
  *
  * Name      : Human_Reset
  * Module    : human
- * Signature : uint32_t Human_Reset(int32_t human)
+ * Signature : void Human_Reset(Human * h)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_Reset(int32_t human)
+void Human_Reset(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -33,7 +34,7 @@ uint32_t Human_Reset(int32_t human)
   *(uint8_t *)(human + 0x250) = 0;
   *(uint8_t *)(human + 0x33c) = 0;
   *(uint8_t *)(human + 0x33d) = 0;
-  AmmoList_Init(human + 0x340);
+  AmmoList_Init((AmmoList *)(uintptr_t)(human + 0x340));
   *(uint32_t *)(human + 0x4f0) = 1;
   *(uint8_t *)(human + 0x4f4) = 0;
   *(uint32_t *)(human + 0x4f8) = 0;
@@ -75,7 +76,7 @@ uint32_t Human_Reset(int32_t human)
     *uintPtr2 = 0;
     uintPtr2 = uintPtr2 + 1;
   }
-  Human_EnableCollision(human);
+  Human_EnableCollision((Human *)(uintptr_t)(human));
   *(uint32_t *)(human + 0x710) = 0;
   *(uint32_t *)(human + 0x720) = 0;
   *(uint32_t *)(human + 0x714) = 0x41d00000;
@@ -96,5 +97,6 @@ uint32_t Human_Reset(int32_t human)
   *(uint32_t *)(human + 0x84c) = 0;
   *(uint8_t *)(human + 0xcf5) = 0;
   *(uint8_t *)(human + 0xcf6) = 1;
-  return 0;
+  return;
+
 }

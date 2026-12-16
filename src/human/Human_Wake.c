@@ -3,7 +3,7 @@
  *
  * Name      : Human_Wake
  * Module    : human
- * Signature : uint32_t Human_Wake(int32_t human)
+ * Signature : void Human_Wake(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "human.h"
 
-uint32_t Human_Wake(int32_t human)
+void Human_Wake(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   uint32_t uintValue1;
 
   if (*((char *)igi_ptr((uintptr_t)((human + 0xd8)))) != '\0') {
     *((uint8_t *)igi_ptr((uintptr_t)((human + 0xd8)))) = 0;
-    BoneObj_Update(human + 0x78,human + 0x68);
-    uintValue1 = Anim_GetId(human + 0x68,0);
+    BoneObj_Update((const Matrix *)(uintptr_t)(human + 0x78), (BoneObj *)(uintptr_t)(human + 0x68));
+    uintValue1 = Anim_GetId((BoneObj *)(uintptr_t)(human + 0x68), (int)(0));
     Human_ApplyLook(human,uintValue1);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_CollFilter
  * Module    : weapon
- * Signature : uint32_t Gun_CollFilter(int32_t group, uint8_t * message)
+ * Signature : void Gun_CollFilter(Gun * g, char * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_CollFilter(int32_t group, uint8_t * message)
+void Gun_CollFilter(Gun * g, char * msg)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint8_t * message = (uint8_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   char charValue2;
   uint32_t type;
@@ -27,16 +29,16 @@ uint32_t Gun_CollFilter(int32_t group, uint8_t * message)
       (*(int32_t *)(message + 0xc) == group)) || (*(int32_t *)(message + 0xc) == intValue1)) {
 label_0047a935:
     *message = 0;
-    return 0;
+    return;
   }
   if (intValue1 != 0) {
     type = MagicObj_GetType();
     charValue2 = TaskType_IsA
-                      (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(group + 0x14) + 0x1c)) & 0xFFFFULL))),type
-                      );
+                      ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(group + 0x14) + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type));
     if ((charValue2 != '\0') && (*(int32_t *)(message + 8) == *(int32_t *)(*(int32_t *)(group + 0x14) + 0x130)))
     goto label_0047a935;
   }
   *message = 1;
-  return 0;
+  return;
+
 }

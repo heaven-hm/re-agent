@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetDifficultyName
  * Module    : config
- * Signature : uint8_t * Config_GetDifficultyName(int32_t difficulty)
+ * Signature : const char * Config_GetDifficultyName(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "config.h"
 
-uint8_t * Config_GetDifficultyName(int32_t difficulty)
+const char * Config_GetDifficultyName(int arg1)
 {
-  return &globalData_0053337c + difficulty * 0x10;
+  int32_t difficulty = (int32_t)(arg1);
+  return (const char *)(&globalData_0053337c + difficulty * 0x10);
+
 }

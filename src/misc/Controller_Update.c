@@ -3,7 +3,7 @@
  *
  * Name      : Controller_Update
  * Module    : misc
- * Signature : uint32_t Controller_Update(uint32_t * count, uint32_t arg)
+ * Signature : void Controller_Update(Controller * c, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Controller_Update(uint32_t * count, uint32_t arg)
+void Controller_Update(Controller * c, void * arg2)
 {
+  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(c));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t uintValue1;
   int16_t * shortPtr2;
   int32_t intValue3;
@@ -39,5 +41,6 @@ uint32_t Controller_Update(uint32_t * count, uint32_t arg)
     intValue3 = intValue3 + 1;
     shortPtr2 = shortPtr2 + 1;
   } while (intValue3 < 0x20);
-  return 0;
+  return;
+
 }

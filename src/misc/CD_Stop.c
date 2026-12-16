@@ -3,7 +3,7 @@
  *
  * Name      : CD_Stop
  * Module    : misc
- * Signature : uint32_t CD_Stop(void)
+ * Signature : void CD_Stop(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "misc.h"
 
-uint32_t CD_Stop(void)
+void CD_Stop(void)
 {
   uint32_t localVar_4;
 
   localVar_4 = 0;
   mciSendCommandA(globalData_005ca130,0x808,0,(uintptr_t)&localVar_4);
   _globalData_00543918 = 0xffffffff;
-  return 0;
+  return;
+
 }

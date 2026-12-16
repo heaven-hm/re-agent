@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Delete
  * Module    : object
- * Signature : uint32_t MineField_Delete(int32_t matrix)
+ * Signature : void MineField_Delete(MineField * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t MineField_Delete(int32_t matrix)
+void MineField_Delete(MineField * m)
 {
-  VarString_Free(matrix + 0x38);
-  return 0;
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
+  VarString_Free((VarString *)(uintptr_t)(matrix + 0x38));
+  return;
+
 }

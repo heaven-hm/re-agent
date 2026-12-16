@@ -3,7 +3,7 @@
  *
  * Name      : DefineMagicObj
  * Module    : script
- * Signature : uint32_t DefineMagicObj(uint32_t * resultOut, uint32_t data, uint32_t args)
+ * Signature : MagicScriptValue * DefineMagicObj(MagicScriptValue * ret, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineMagicObj(uint32_t * resultOut, uint32_t data, uint32_t args)
+MagicScriptValue * DefineMagicObj(MagicScriptValue * ret, void * arg2, void * arg3)
 {
+  uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint16_t argInt;
@@ -30,7 +33,7 @@ uint32_t DefineMagicObj(uint32_t * resultOut, uint32_t data, uint32_t args)
   Script_GetArgString(args,0,&globalData_00b97e00 + entryOffset,0x10);
   Script_GetArgString(uintValue2,1,&globalData_00b97e10 + globalData_00a4433c * 0x28,0x10);
   entryOffset = globalData_00a4433c;
-  argInt = Script_GetArgInt(uintValue2,2);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue2), (int)(2));
   (&globalData_00b97e20)[entryOffset * 0x14] = argInt;
   uintValue1 = globalData_00547f3c >> 8;
   (&globalData_00b97e24)[entryOffset * 10] = 0;
@@ -58,5 +61,6 @@ uint32_t DefineMagicObj(uint32_t * resultOut, uint32_t data, uint32_t args)
     uintPtrPtr5 = uintPtrPtr5 + 1;
     resultOut = resultOut + 1;
   }
-  return 0;
+  return (MagicScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

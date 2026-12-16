@@ -3,7 +3,7 @@
  *
  * Name      : Human_CountCriteria
  * Module    : human
- * Signature : uint32_t Human_CountCriteria(uint32_t * message)
+ * Signature : void Human_CountCriteria(void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_CountCriteria(uint32_t * message)
+void Human_CountCriteria(void ** msg)
 {
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   char charValue1;
   int32_t * ptrVal2;
   int32_t list;
@@ -29,7 +30,7 @@ uint32_t Human_CountCriteria(uint32_t * message)
     intValue5 = 8;
     do {
       list = Human_GetList();
-      charValue1 = AreaActivate_Contains(*message,*(int32_t *)(list + intValue5) + 0x20);
+      charValue1 = AreaActivate_Contains((AreaActivate *)(uintptr_t)(*message), (Vec3d *)(uintptr_t)(*(int32_t *)(list + intValue5) + 0x20));
       if (charValue1 != '\0') {
         message[1] = message[1] + 1;
       }
@@ -37,5 +38,6 @@ uint32_t Human_CountCriteria(uint32_t * message)
       intValue4 = intValue4 + -1;
     } while (intValue4 != 0);
   }
-  return 0;
+  return;
+
 }

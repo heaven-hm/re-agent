@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_DeleteChar
  * Module    : menu
- * Signature : uint32_t InputBox_DeleteChar(int32_t indexB, int32_t position)
+ * Signature : void InputBox_DeleteChar(InputBox * ib, int pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_DeleteChar(int32_t indexB, int32_t position)
+void InputBox_DeleteChar(InputBox * ib, int pos)
 {
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
+  int32_t position = (int32_t)(pos);
   char * charPtr1;
   char charValue2;
   uint8_t * uintPtr3;
@@ -31,5 +33,6 @@ uint32_t InputBox_DeleteChar(int32_t indexB, int32_t position)
   }
   *((int32_t *)igi_ptr((uintptr_t)((indexB + 0x1a0)))) = position;
   Sound_PlayName(string_menu_k01_0053b650,0,0);
-  return 0;
+  return;
+
 }

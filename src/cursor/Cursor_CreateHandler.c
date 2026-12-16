@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_CreateHandler
  * Module    : cursor
- * Signature : uint32_t Cursor_CreateHandler(int32_t param1, uint32_t param2)
+ * Signature : void Cursor_CreateHandler(Cursor * c, void * owner)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "cursor.h"
 
-uint32_t Cursor_CreateHandler(int32_t param1, uint32_t param2)
+void Cursor_CreateHandler(Cursor * c, void * owner)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(c));
+  uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(owner));
   *(uint32_t *)(param1 + 0x20) = param2;
   *(uint32_t *)(param1 + 0x34) = 0;
   *(uint32_t *)(param1 + 0x24) = 0x140;
@@ -25,5 +27,6 @@ uint32_t Cursor_CreateHandler(int32_t param1, uint32_t param2)
   *(uint32_t *)(param1 + 0x30) = 0;
   *(uint32_t *)(param1 + 0x38) = 0;
   *(uint32_t *)(param1 + 0x3c) = 0;
-  return 0;
+  return;
+
 }

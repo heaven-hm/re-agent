@@ -3,7 +3,7 @@
  *
  * Name      : ComputerRes_Get
  * Module    : menu
- * Signature : uint8_t * ComputerRes_Get(void)
+ * Signature : ComputerRes * ComputerRes_Get(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint8_t * ComputerRes_Get(void)
+ComputerRes * ComputerRes_Get(void)
 {
-  return &globalData_005bddb0;
+  return (ComputerRes *)(&globalData_005bddb0);
+
 }

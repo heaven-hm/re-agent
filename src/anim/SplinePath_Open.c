@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_Open
  * Module    : anim
- * Signature : uint32_t SplinePath_Open(void)
+ * Signature : void SplinePath_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_Open(void)
+void SplinePath_Open(void)
 {
   uint32_t tableEvent;
   uint16_t extraOutVar;
@@ -27,5 +27,6 @@ uint32_t SplinePath_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed4e) & 0xFFFFULL))),2,Task_Nothing);
   tableEvent = Param_GetTableEvent(SplinePath_GetParamTable);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ed4e) & 0xFFFFULL))),tableEvent);
-  return 0;
+  return;
+
 }

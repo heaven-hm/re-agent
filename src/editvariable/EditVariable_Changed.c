@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Changed
  * Module    : editvariable
- * Signature : uint32_t EditVariable_Changed(int32_t vector)
+ * Signature : void EditVariable_Changed(EditVariable * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "editvariable.h"
 
-uint32_t EditVariable_Changed(int32_t vector)
+void EditVariable_Changed(EditVariable * v)
 {
-  VarString_Bind(vector + 0x38,vector);
-  VarString_Bind(vector + 0x88,vector);
-  return 0;
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  VarString_Bind((VarString *)(uintptr_t)(vector + 0x38), (Task *)(uintptr_t)(vector));
+  VarString_Bind((VarString *)(uintptr_t)(vector + 0x88), (Task *)(uintptr_t)(vector));
+  return;
+
 }

@@ -48,7 +48,7 @@ uint32_t Movie_BlitFrame(void)
     stackCharPtr_4a4 = string_Couldn_t_read_pixel_format_005422c4;
     Game_DataSymbolLoad(stackBytes_408);
     errorString = DDraw_GetErrorString(intValue2);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_408,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_408, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -77,7 +77,7 @@ uint32_t Movie_BlitFrame(void)
   }
   Game_DataSymbolLoad(stackBytes_418,string_Couldn_t_create_texture_surface_005422f0);
   errorString = DDraw_GetErrorString(intValue2);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_418,errorString);
+  Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_418, errorString);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

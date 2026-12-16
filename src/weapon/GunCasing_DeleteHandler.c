@@ -3,7 +3,7 @@
  *
  * Name      : GunCasing_DeleteHandler
  * Module    : weapon
- * Signature : uint32_t GunCasing_DeleteHandler(uint32_t count)
+ * Signature : void GunCasing_DeleteHandler(GunCasing * c)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "weapon.h"
 
-uint32_t GunCasing_DeleteHandler(uint32_t count)
+void GunCasing_DeleteHandler(GunCasing * c)
 {
+  uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   uint32_t world;
 
   world = Game_GetWorld(count,0);
-  DynCube_ListRemove(world);
-  return 0;
+  DynCube_ListRemove((Terrain *)(uintptr_t)((Terrain *)(world)), (DynCubeObj *)(uintptr_t)((DynCubeObj *)0), (int)((int)0));
+  return;
+
 }

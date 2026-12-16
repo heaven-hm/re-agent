@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSortedFaceGroup_Lightmap
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_DrawSortedFaceGroup_Lightmap(double * param)
+ * Signature : void Direct3DRender_DrawSortedFaceGroup_Lightmap(SortedPrim * p)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_DrawSortedFaceGroup_Lightmap(double * param)
+void Direct3DRender_DrawSortedFaceGroup_Lightmap(SortedPrim * p)
 {
+  double * param = (double *)igi_ptr((uintptr_t)(p));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -119,7 +120,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Lightmap(double * param)
   stackUintPtr_208 = &stackUint_1a8;
   stackFloat_204 = *(float *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)(param + 10) + 0xc) + 0xc) + 0x3c));
   piStack_20c = (int32_t *)0x49f3ab;
-  Fog_SetRange();
+  Fog_SetRange((const Vec3d *)(uintptr_t)((const Vec3d *)0), (float)((float)0));
   if ((*(uint8_t *)(intValue4 + 0x1c) & 1) == 0) {
     if (*(int32_t *)(param + 0xc) == 0) {
       stackFloat_204 = 1.4013e-45;
@@ -202,7 +203,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Lightmap(double * param)
   piStack_20c = (int32_t *)(uintptr_t)(int64_t)((igi_pointer_float(piStack_20c) * floatValue5));
   stackUintPtr_208 = (uint64_t *)(uintptr_t)(int64_t)((igi_pointer_float(stackUintPtr_208) * floatValue6));
   stackFloat_204 = stackFloat_204 * floatValue7;
-  Direct3D_MakeMatrix(stackBytes_134,afStack_224,&stackFloat_230);
+  Direct3D_MakeMatrix((D3DMATRIX *)(uintptr_t)(stackBytes_134), (const float *)(uintptr_t)(afStack_224), (const float *)(uintptr_t)(&stackFloat_230));
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x2c))(globalData_005ca114,1,stackBytes_134);
   if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x5c)) == 0) {
     stackFloat_204 = globalData_00b81700 * _globalData_00bcabc4;
@@ -227,7 +228,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Lightmap(double * param)
     aspect = (long double)Display_GetAspect();
     stackUint_188 = 0;
     stackUint_1a0 = (double)((uint64_t)(((uint64_t)((float)(aspect * (long double)(float)stackUint_1a0)) << 32) | ((uint64_t)((float)stackUint_1a0) & 0xFFFFFFFFULL)));
-    TransContext_Select(afStack_1e8);
+    TransContext_Select((TransContext *)(uintptr_t)(afStack_1e8));
   }
   if (*(uint16_t *)(intValue4 + 0x10) != 0xffff) {
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))
@@ -245,7 +246,8 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Lightmap(double * param)
                *(uint16_t *)(intValue4 + 0x16),intValue4 + 0x20,*(uint16_t *)(intValue4 + 0xc),0);
   }
   if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x5c)) == 0) {
-    TransContext_Select(afStack_100);
+    TransContext_Select((TransContext *)(uintptr_t)(afStack_100));
   }
-  return 0;
+  return;
+
 }

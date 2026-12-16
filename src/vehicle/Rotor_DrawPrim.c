@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_DrawPrim
  * Module    : vehicle
- * Signature : uint32_t Rotor_DrawPrim(int32_t param)
+ * Signature : void Rotor_DrawPrim(Prim * p)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_DrawPrim(int32_t param)
+void Rotor_DrawPrim(Prim * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   uint32_t * uintPtr1;
   float floatValue2;
   float floatValue3;
@@ -137,8 +138,8 @@ uint32_t Rotor_DrawPrim(int32_t param)
     if (0 < *(int32_t *)(stackInt_160 + 0xc)) {
       intValue4 = stackInt_5c + 1;
       do {
-        Matrix_SetRotZ(&stackFloat_158,stackFloat_21c);
-        Matrix_SetRotX(afStack_80,stackFloat_238);
+        Matrix_SetRotZ((Matrix *)(uintptr_t)(&stackFloat_158), (float)(stackFloat_21c));
+        Matrix_SetRotX((Matrix *)(uintptr_t)(afStack_80), (float)(stackFloat_238));
         afStack_200[0] =
              afStack_80[0] * afStack_130[0] +
              afStack_80[3] * afStack_130[1] + stackFloat_68 * afStack_130[2];
@@ -279,5 +280,6 @@ uint32_t Rotor_DrawPrim(int32_t param)
       } while (stackInt_15c < *(int32_t *)(stackInt_160 + 0xc));
     }
   }
-  return 0;
+  return;
+
 }

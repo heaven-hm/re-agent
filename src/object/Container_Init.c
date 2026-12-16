@@ -3,7 +3,7 @@
  *
  * Name      : Container_Init
  * Module    : object
- * Signature : uint32_t Container_Init(void)
+ * Signature : void Container_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t Container_Init(void)
+void Container_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -33,5 +33,6 @@ uint32_t Container_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a7a7bc) & 0xFFFFULL))),rootType);
   rootType = World_GetEvent0(GuardGenerator_WorldAdd);
   TaskType_SetHandler(globalData_00a7a7bc,rootType);
-  return 0;
+  return;
+
 }

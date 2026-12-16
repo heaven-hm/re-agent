@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetRootMotion
  * Module    : anim
- * Signature : uint32_t BoneObj_GetRootMotion(uint32_t * position, uint32_t * rotation, int32_t object)
+ * Signature : void BoneObj_GetRootMotion(float * pos, float * rot, BoneObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetRootMotion(uint32_t * position, uint32_t * rotation, int32_t object)
+void BoneObj_GetRootMotion(float * pos, float * rot, BoneObj * o)
 {
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * rotation = (uint32_t *)igi_ptr((uintptr_t)(rot));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   int32_t motion;
 
   motion = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 8)))) + 0x80))));
@@ -33,7 +36,7 @@ uint32_t BoneObj_GetRootMotion(uint32_t * position, uint32_t * rotation, int32_t
     }
   }
   else {
-    motion = BoneBlend_GetMotion(position,rotation,motion);
+    motion = BoneBlend_GetMotion((float *)(uintptr_t)(position), (float *)(uintptr_t)(rotation), (BoneBlend *)(uintptr_t)(motion));
     if (motion == 0) {
       if (position != (uint32_t *)0x0) {
         *position = 0;
@@ -44,9 +47,10 @@ uint32_t BoneObj_GetRootMotion(uint32_t * position, uint32_t * rotation, int32_t
         *rotation = 0;
         rotation[1] = 0;
         rotation[2] = 0;
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

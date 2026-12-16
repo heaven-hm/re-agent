@@ -3,7 +3,7 @@
  *
  * Name      : Switch_MoveHandler
  * Module    : world
- * Signature : uint32_t Switch_MoveHandler(int32_t text, int32_t * message)
+ * Signature : void Switch_MoveHandler(Switch * s, MoveArg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Switch_MoveHandler(int32_t text, int32_t * message)
+void Switch_MoveHandler(Switch * s, MoveArg * msg)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   double * doublePtr1;
   float floatValue2;
   float * floatPtr3;
@@ -141,5 +143,6 @@ uint32_t Switch_MoveHandler(int32_t text, int32_t * message)
       uintPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr8 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Water_Close
  * Module    : fx
- * Signature : uint32_t Water_Close(void)
+ * Signature : void Water_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t Water_Close(void)
+void Water_Close(void)
 {
   uint16_t extraOutVar;
 
-  ParamType_Free(globalData_00a80300);
-  QTaskList_Free(globalData_00a80304);
-  Task_ClearGlobalFlags(0x40000000);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a81014) & 0xFFFFULL))));
-  return 0;
+  ParamType_Free((int)(globalData_00a80300));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a80304));
+  Task_ClearGlobalFlags((uint32_t)(0x40000000));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a81014) & 0xFFFFULL)))));
+  return;
+
 }

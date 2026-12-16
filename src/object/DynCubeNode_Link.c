@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeNode_Link
  * Module    : object
- * Signature : uint32_t DynCubeNode_Link(int32_t node, int32_t object)
+ * Signature : void DynCubeNode_Link(DynCubeNode * arg1, DynCubeObj * obj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCubeNode_Link(int32_t node, int32_t object)
+void DynCubeNode_Link(DynCubeNode * arg1, DynCubeObj * obj)
 {
+  int32_t node = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
   int32_t intValue1;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((node + 0x2c))));
@@ -25,12 +27,13 @@ uint32_t DynCubeNode_Link(int32_t node, int32_t object)
     *((uint32_t *)igi_ptr((uintptr_t)((object + 0x54)))) = 0;
     *((int32_t *)igi_ptr((uintptr_t)((object + 0x50)))) = node;
     *((int32_t *)igi_ptr((uintptr_t)((node + 0x2c)))) = object;
-    return 0;
+    return;
   }
   *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x54)))) = object;
   *((int32_t *)igi_ptr((uintptr_t)((object + 0x58)))) = intValue1;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x54)))) = 0;
   *((int32_t *)igi_ptr((uintptr_t)((object + 0x50)))) = node;
   *((int32_t *)igi_ptr((uintptr_t)((node + 0x2c)))) = object;
-  return 0;
+  return;
+
 }

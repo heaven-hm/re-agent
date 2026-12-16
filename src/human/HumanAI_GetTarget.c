@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_GetTarget
  * Module    : human
- * Signature : uint32_t HumanAI_GetTarget(int32_t aiState)
+ * Signature : Task * HumanAI_GetTarget(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_GetTarget(int32_t aiState)
+Task * HumanAI_GetTarget(HumanAI * ai)
 {
-  return **(uint32_t **)(*(int32_t *)(aiState + 0x3aa8) + 0xc);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  return (Task *)igi_guest_ptr((uint32_t)(**(uint32_t **)(*(int32_t *)(aiState + 0x3aa8) + 0xc)));
+
 }

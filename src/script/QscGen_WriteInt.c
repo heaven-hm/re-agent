@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_WriteInt
  * Module    : script
- * Signature : uint32_t QscGen_WriteInt(uint32_t filePtr, uint32_t value)
+ * Signature : void QscGen_WriteInt(void * f, int v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t QscGen_WriteInt(uint32_t filePtr, uint32_t value)
+void QscGen_WriteInt(void * f, int v)
 {
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
+  uint32_t value = (uint32_t)(v);
   char charValue1;
   uint32_t uintValue2;
   char * charPtr3;
@@ -32,5 +34,6 @@ uint32_t QscGen_WriteInt(uint32_t filePtr, uint32_t value)
     charPtr3 = charPtr3 + 1;
   } while (charValue1 != '\0');
   File_Write(filePtr,localVar_100,~uintValue2 - 1);
-  return 0;
+  return;
+
 }

@@ -25,14 +25,14 @@ uint32_t Anim_PlayOriented(uint32_t * object, int32_t track, uint32_t mode, uint
   floatValue2 = (blend * 4800.0) / globalData_00a54658;
   entryOffset = object[2] + track * 0x84;
   if (itemId < 0) {
-    uintValue3 = BoneObj_NewParentSource(entryOffset);
+    uintValue3 = BoneObj_NewParentSource((Bone *)(uintptr_t)(entryOffset));
   }
   else {
-    uintValue3 = BoneObj_NewAnimSource(*object,track,itemId,flags);
+    uintValue3 = BoneObj_NewAnimSource((int)(*object), (int)(track), (int)(itemId), (unsigned int)(flags));
   }
-  uintValue4 = BoneObj_NewOrientationSource(track,mode,quat);
-  uintValue3 = BoneObj_NewBlendNode(1,uintValue4,1,uintValue3,0,0,0,0,0,0);
-  BoneObj_BlendTo(entryOffset,uintValue3,floatValue2,0);
+  uintValue4 = BoneObj_NewOrientationSource((int)(track), (int)(mode), (const Quat *)(uintptr_t)(quat));
+  uintValue3 = BoneObj_NewBlendNode((int)(1), (void *)(uintptr_t)(uintValue4), (int)(1), (void *)(uintptr_t)(uintValue3), (int)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0));
+  BoneObj_BlendTo((Bone *)(uintptr_t)(entryOffset), (BlendNode *)(uintptr_t)(uintValue3), (float)(floatValue2), (int)(0));
   *(uint32_t *)(entryOffset + 4) = *(uint32_t *)(entryOffset + 4) | 0x20000;
   return 0;
 }

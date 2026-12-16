@@ -3,7 +3,7 @@
  *
  * Name      : Error_SetUnusedFlag
  * Module    : error
- * Signature : uint32_t Error_SetUnusedFlag(uint32_t value)
+ * Signature : void Error_SetUnusedFlag(int v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "error.h"
 
-uint32_t Error_SetUnusedFlag(uint32_t value)
+void Error_SetUnusedFlag(int v)
 {
+  uint32_t value = (uint32_t)(v);
   _globalData_0093627c = value;
-  return 0;
+  return;
+
 }

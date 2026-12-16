@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_RunHandler
  * Module    : human
- * Signature : uint32_t HumanPlayerInput_RunHandler(int32_t task)
+ * Signature : void HumanPlayerInput_RunHandler(HumanPlayerInput * t)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayerInput_RunHandler(int32_t task)
+void HumanPlayerInput_RunHandler(HumanPlayerInput * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t intValue1;
   char expr;
   uint32_t controlEvent;
@@ -56,14 +57,14 @@ uint32_t HumanPlayerInput_RunHandler(int32_t task)
     }
     *(int32_t *)(task + 0x18c) = intValue5 + 1;
   }
-  expr = VarString_HasExpr(task + 0x194);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(task + 0x194));
   if (expr == '\0') {
-    Computer_SetMapEnabled(1);
+    Computer_SetMapEnabled((int)(1));
   }
   else {
-    floatValue8 = (long double)VarString_EvalReal(task + 0x194,task);
+    floatValue8 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(task + 0x194), (Task *)(uintptr_t)(task));
     lStack_a8 = (int64_t)ROUND(floatValue8);
-    Computer_SetMapEnabled((uint32_t)lStack_a8);
+    Computer_SetMapEnabled((int)((uint32_t)lStack_a8));
   }
   stackUintPtr_ac = stackBytes_a0;
   stackUint_b0 = 0xffffffff;
@@ -73,5 +74,6 @@ uint32_t HumanPlayerInput_RunHandler(int32_t task)
     (*(CodePointer *)(&globalData_00a96ae0)[(controlEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
               (intValue1,&stackUint_b0);
   }
-  return 0;
+  return;
+
 }

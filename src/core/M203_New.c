@@ -26,11 +26,11 @@ int32_t M203_New(uint32_t parent, int32_t owner, int32_t other, uint32_t * posit
   Mem_PushMode(1);
   intValue1 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),0);
   if (owner != 0) {
-    find = TaskRef_Add(owner);
+    find = TaskRef_Add((Task *)(uintptr_t)(owner));
     *(uint32_t *)(intValue1 + 0x114) = find;
   }
   if (other != 0) {
-    find = TaskRef_Add(other);
+    find = TaskRef_Add((Task *)(uintptr_t)(other));
     *(uint32_t *)(intValue1 + 0x118) = find;
   }
   uintPtr4 = (uint32_t *)(intValue1 + 0xf0);
@@ -48,8 +48,8 @@ int32_t M203_New(uint32_t parent, int32_t owner, int32_t other, uint32_t * posit
   *(uint32_t *)(intValue1 + 0x108) = *velocity;
   *(uint32_t *)(intValue1 + 0x10c) = velocity[1];
   *(uint32_t *)(intValue1 + 0x110) = velocity[2];
-  find = VirModel_Find(model);
-  RigidDynCubeObj_SetModel(intValue1,find);
+  find = VirModel_Find((const char *)(uintptr_t)(model));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(intValue1), (void **)(uintptr_t)(find));
   *(uint32_t *)(intValue1 + 0x120) = damage;
   *(uint32_t *)(intValue1 + 0x124) = power;
   Mem_PopMode();

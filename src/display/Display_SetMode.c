@@ -3,7 +3,7 @@
  *
  * Name      : Display_SetMode
  * Module    : display
- * Signature : uint32_t Display_SetMode(int32_t mode)
+ * Signature : void Display_SetMode(DisplayMode * arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "display.h"
 
-uint32_t Display_SetMode(int32_t mode)
+void Display_SetMode(DisplayMode * arg1)
 {
+  int32_t mode = (int32_t)igi_guest_addr((const void *)(arg1));
   uint8_t byteValue1;
   char charValue2;
   uint8_t * bytePtr3;
@@ -96,13 +97,13 @@ label_00491b4e:
       fullscreen = 0;
 label_00491b53:
       if (fullscreen == 0) {
-        return 0;
+        return;
       }
     }
   }
-  Display_RunCallbacks(globalData_00bcadec);
+  Display_RunCallbacks((DisplayCallback *)(uintptr_t)(globalData_00bcadec));
   if (globalData_005ca02d != '\0') {
-    Display_UnsetMode(mode);
+    Display_UnsetMode((DisplayMode *)(uintptr_t)(mode));
   }
   fullscreen = AppContext_IsFullscreen();
   if (fullscreen == 0) {
@@ -137,7 +138,7 @@ label_00491b53:
   UpdateWindow(hWnd);
   hWnd = (HWND)AppContext_GethWnd();
   SetFocus(hWnd);
-  RenderMode_Select(*(uint32_t *)(mode + 0x18));
+  RenderMode_Select((int)(*(uint32_t *)(mode + 0x18)));
   fullscreen = Display_GetSetModeMethod();
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[fullscreen]))(mode);
   globalData_005ca02d = 1;
@@ -165,5 +166,6 @@ label_00491b53:
     charPtr10 = charPtr10 + 1;
     charPtr12 = charPtr12 + 1;
   }
-  return 0;
+  return;
+
 }

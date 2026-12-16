@@ -3,7 +3,7 @@
  *
  * Name      : Mine_GetParamTableHandler
  * Module    : object
- * Signature : uint32_t Mine_GetParamTableHandler(uint32_t matrix, uint32_t * out)
+ * Signature : void Mine_GetParamTableHandler(Mine * m, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "object.h"
 
-uint32_t Mine_GetParamTableHandler(uint32_t matrix, uint32_t * out)
+void Mine_GetParamTableHandler(Mine * m, void ** arg2)
 {
+  uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_005be39c;
-  return 0;
+  return;
+
 }

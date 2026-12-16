@@ -3,7 +3,7 @@
  *
  * Name      : CameraFilter_Close
  * Module    : camera
- * Signature : uint32_t CameraFilter_Close(void)
+ * Signature : void CameraFilter_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,24 @@
  */
 #include "camera.h"
 
-uint32_t CameraFilter_Close(void)
+void CameraFilter_Close(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
 
-  Primitive_Unregister(globalData_00935c08);
-  Primitive_Unregister(globalData_00935c0c);
-  Primitive_Unregister(globalData_00936018);
-  Primitive_Unregister(globalData_00936014);
-  RenderMode_DeleteMethod(globalData_00935bfc);
-  RenderMode_DeleteMethod(globalData_00935c00);
-  RenderMode_DeleteMethod(globalData_00936010);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00543d58) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00543d50) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00543d4e) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00543d4c) & 0xFFFFULL))));
-  return 0;
+  Primitive_Unregister((int)(globalData_00935c08));
+  Primitive_Unregister((int)(globalData_00935c0c));
+  Primitive_Unregister((int)(globalData_00936018));
+  Primitive_Unregister((int)(globalData_00936014));
+  RenderMode_DeleteMethod((int)(globalData_00935bfc));
+  RenderMode_DeleteMethod((int)(globalData_00935c00));
+  RenderMode_DeleteMethod((int)(globalData_00936010));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00543d58) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00543d50) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00543d4e) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00543d4c) & 0xFFFFULL)))));
+  return;
+
 }

@@ -17,6 +17,6 @@
 
 uint32_t CombatState_Invoke2(uint32_t param1)
 {
-  HumanAI_PopRoute(param1);
+  HumanAI_PopRoute((HumanAI *)(uintptr_t)(param1));
   return 0;
 }

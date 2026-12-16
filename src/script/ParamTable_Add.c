@@ -25,7 +25,7 @@ uint32_t ParamTable_Add(int32_t * task, int32_t base, int32_t field, int32_t typ
     *task = *task + 1;
     return 0;
   }
-  Error_Show(string_Undefined_parameter_type_0054e110);
+  Error_Show((const char *)(uintptr_t)(string_Undefined_parameter_type_0054e110));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_Changed
  * Module    : anim
- * Signature : uint32_t SplineObjWaypoint_Changed(int32_t weight)
+ * Signature : void SplineObjWaypoint_Changed(Waypoint * w)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjWaypoint_Changed(int32_t weight)
+void SplineObjWaypoint_Changed(Waypoint * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   char * charPtr1;
   float floatValue2;
   float floatValue3;
@@ -84,8 +85,8 @@ uint32_t SplineObjWaypoint_Changed(int32_t weight)
   float stackFloat_8;
   uint32_t stackUint_4;
 
-  next2 = Task_FindNext(weight,globalData_00a7a620);
-  prev = Task_FindPrev(weight,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+  next2 = Task_FindNext((Task *)(uintptr_t)(weight), (uint16_t)(globalData_00a7a620));
+  prev = Task_FindPrev((Task *)(uintptr_t)(weight), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
   intValue5 = *(int32_t *)(weight + 0x14);
   if (((*(char *)(intValue5 + 0x4f) == '\0') && (*(char *)(weight + 0x1a5) == '\0')) ||
      ((prev == 0 && (next2 == 0)))) {
@@ -287,7 +288,7 @@ label_00501472:
   }
   uintValue15 = 0;
   if ((charValue4 != '*') && (charValue4 != '\0')) {
-    find = VirModel_Find(charPtr1);
+    find = VirModel_Find((const char *)(uintptr_t)(charPtr1));
     if (find == 0) {
       uintValue12 = 0xffffffff;
       charPtr26 = charPtr1;
@@ -328,7 +329,7 @@ label_00501472:
   }
   if (prev == 0) {
     if (*(int32_t *)(weight + 0xf0) != 0) {
-      MenuManager_Free(*(int32_t *)(weight + 0xf0));
+      MenuManager_Free((void *)(uintptr_t)(*(int32_t *)(weight + 0xf0)));
       *(uint32_t *)(weight + 0xf0) = 0;
       uintValue15 = extraOutVar05;
     }
@@ -386,11 +387,11 @@ label_00501472:
       next2 = weight;
     }
     stackInt_68 = next2;
-    find = Task_FindPrev(next2,globalData_00a7a620);
+    find = Task_FindPrev((Task *)(uintptr_t)(next2), (uint16_t)(globalData_00a7a620));
     if (*(char *)(next2 + 0x1a1) != '\0') {
       do {
         if (find == 0) break;
-        prev2 = Task_FindPrev(find,globalData_00a7a620);
+        prev2 = Task_FindPrev((Task *)(uintptr_t)(find), (uint16_t)(globalData_00a7a620));
         charPtr1 = (char *)(find + 0x1a1);
         prev = prev + 1;
         next2 = find;
@@ -398,7 +399,7 @@ label_00501472:
       } while (*charPtr1 != '\0');
       stackInt_60 = prev;
     }
-    next = Task_FindNext(stackInt_68,globalData_00a7a620);
+    next = Task_FindNext((Task *)(uintptr_t)(stackInt_68), (uint16_t)(globalData_00a7a620));
     uintValue15 = (uint16_t)((uint32_t)extraOutECX >> 0x10);
     uintValue17 = (uint16_t)((uint64_t)next >> 0x30);
     uintValue14 = extraOutECX;
@@ -408,7 +409,7 @@ label_00501472:
         uintValue17 = (uint16_t)((uint64_t)next >> 0x30);
         uintValue15 = (uint16_t)((uint32_t)uintValue14 >> 0x10);
         if (*(char *)(prev + 0x1a1) == '\0') break;
-        next = Task_FindNext(prev,((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+        next = Task_FindNext((Task *)(uintptr_t)(prev), (uint16_t)(((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
         uintValue15 = (uint16_t)((uint32_t)extraOutECX00 >> 0x10);
         uintValue17 = (uint16_t)((uint64_t)next >> 0x30);
         stackInt_60 = stackInt_60 + 1;
@@ -417,7 +418,7 @@ label_00501472:
       } while ((int32_t)next != 0);
     }
     if (next2 != stackInt_68) {
-      prev = Task_FindNext(next2,((uint32_t)(((uint64_t)(uintValue17) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+      prev = Task_FindNext((Task *)(uintptr_t)(next2), (uint16_t)(((uint32_t)(((uint64_t)(uintValue17) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
       afStack_38[2] = (float)((long double)1.0 / (long double)stackInt_60);
       afStack_38[0] =
            (float)(((long double)1.0 / (long double)stackInt_60) *
@@ -431,8 +432,8 @@ label_00501472:
            afStack_38[2] *
            (float)((long double)*(double *)(stackInt_68 + 0x108) - (long double)*(double *)(next2 + 0x108)
                   );
-      Vec3_ToAngles(afStack_38,&stackUint_54,&stackUint_58);
-      Matrix_SetEuler(afStack_28,0,stackUint_54,stackUint_58);
+      Vec3_ToAngles((const float *)(uintptr_t)(afStack_38), (float *)(uintptr_t)(&stackUint_54), (float *)(uintptr_t)(&stackUint_58));
+      Matrix_SetEuler((Matrix *)(uintptr_t)(afStack_28), (float)(0), (float)(stackUint_54), (float)(stackUint_58));
       doublePtr21 = (double *)(next2 + 0xf8);
       uintPtr22 = &stackUint_50;
       for (find = 6; find != 0; find = find + -1) {
@@ -456,7 +457,7 @@ label_00501472:
       }
       uintValue15 = extraOutVar12;
       if (*(int32_t *)(next2 + 0xf0) != 0) {
-        find = Task_FindPrev(next2,globalData_00a7a620);
+        find = Task_FindPrev((Task *)(uintptr_t)(next2), (uint16_t)(globalData_00a7a620));
         if ((*(char *)(next2 + 0x1a2) == '\0') && (*(char *)(next2 + 0x1a1) == '\0')) {
           uintValue14 = 0;
         }
@@ -504,7 +505,7 @@ label_00501472:
           uintValue15 = extraOutVar07;
         }
         if (*(int32_t *)(prev + 0xf0) != 0) {
-          find = Task_FindPrev(prev,((uint32_t)(((uint64_t)((int16_t)((uint32_t)*(int32_t *)(prev + 0xf0) >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+          find = Task_FindPrev((Task *)(uintptr_t)(prev), (uint16_t)(((uint32_t)(((uint64_t)((int16_t)((uint32_t)*(int32_t *)(prev + 0xf0) >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
           if ((*(char *)(prev + 0x1a2) == '\0') && (*(char *)(prev + 0x1a1) == '\0')) {
             uintValue14 = 0;
           }
@@ -518,7 +519,7 @@ label_00501472:
                      *(uint32_t *)(intValue5 + 0x20),prev + 0x188);
           uintValue15 = extraOutVar08;
         }
-        prev = Task_FindNext(prev,((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+        prev = Task_FindNext((Task *)(uintptr_t)(prev), (uint16_t)(((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
         uintValue15 = extraOutVar14;
       }
       prev = *(int32_t *)(stackInt_68 + 0xf0);
@@ -539,7 +540,7 @@ label_00501472:
       }
       uintValue17 = 0;
       if (prev != 0) {
-        prev = Task_FindPrev(stackInt_68,((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+        prev = Task_FindPrev((Task *)(uintptr_t)(stackInt_68), (uint16_t)(((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
         if ((*(char *)(stackInt_68 + 0x1a2) == '\0') && (*(char *)(stackInt_68 + 0x1a1) == '\0')) {
           uintValue14 = 0;
         }
@@ -553,7 +554,7 @@ label_00501472:
                    *(uint32_t *)(intValue5 + 0x20),stackInt_68 + 0x188);
         uintValue17 = extraOutVar09;
       }
-      prev = Task_FindNext(stackInt_68,((uint32_t)(((uint64_t)(uintValue17) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+      prev = Task_FindNext((Task *)(uintptr_t)(stackInt_68), (uint16_t)(((uint32_t)(((uint64_t)(uintValue17) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
       uintValue15 = extraOutVar10;
       if ((prev != 0) && (*(int32_t *)(prev + 0xf0) != 0)) {
         if ((*(char *)(prev + 0x1a2) == '\0') && (*(char *)(prev + 0x1a1) == '\0')) {
@@ -570,11 +571,11 @@ label_00501472:
       }
     }
   }
-  prev = Task_FindChild(intValue5,((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+  prev = Task_FindChild((Task *)(uintptr_t)(intValue5), (uint16_t)(((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
   *(uint32_t *)(intValue5 + 0x28) = 0;
   if (prev != 0) {
-    for (prev = Task_FindNext(prev,((uint32_t)(((uint64_t)(extraOutVar15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))); prev != 0;
-        prev = Task_FindNext(prev,((uint32_t)(((uint64_t)((int16_t)((uint32_t)find >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))))) {
+    for (prev = Task_FindNext((Task *)(uintptr_t)(prev), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar15) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))))); prev != 0;
+        prev = Task_FindNext((Task *)(uintptr_t)(prev), (uint16_t)(((uint32_t)(((uint64_t)((int16_t)((uint32_t)find >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))))) {
       find = *(int32_t *)(prev + 0xf0);
       if (find != 0) {
         *(float *)(intValue5 + 0x28) = *(float *)(find + 0xf8) + *(float *)(intValue5 + 0x28);
@@ -591,6 +592,7 @@ label_00501472:
     *(uint32_t *)(prev + 0xb8) = *(uint32_t *)(intValue5 + 0x60);
     *(uint32_t *)(prev + 0xbc) = *(uint32_t *)(intValue5 + 100);
   }
-  SplineObjWaypoint_UpdateAttach(weight);
-  return 0;
+  SplineObjWaypoint_UpdateAttach((SplineObjWaypoint *)(uintptr_t)(weight));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_AddString
  * Module    : lzss
- * Signature : int32_t Lzss_AddString(int32_t tree, int32_t window, uint32_t node, int16_t * match)
+ * Signature : int Lzss_AddString(LzssNode * arg1, const uint8_t * arg2, short arg3, short * arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "lzss.h"
 
-int32_t Lzss_AddString(int32_t tree, int32_t window, uint32_t node, int16_t * match)
+int Lzss_AddString(LzssNode * arg1, const uint8_t * arg2, short arg3, short * arg4)
 {
+  int32_t tree = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t window = (int32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t node = (uint32_t)(arg3);
+  int16_t * match = (int16_t *)igi_ptr((uintptr_t)(arg4));
   int16_t shortValue1;
   uint32_t uintValue2;
   int16_t shortValue3;
@@ -29,7 +33,7 @@ int32_t Lzss_AddString(int32_t tree, int32_t window, uint32_t node, int16_t * ma
 
   shortValue3 = (int16_t)node;
   if (shortValue3 == 0) {
-    return 0;
+    return (int)(0);
   }
   stackInt_8 = 0;
   shortValue1 = *((int16_t *)igi_ptr((uintptr_t)((tree + 0x3004))));
@@ -46,8 +50,8 @@ int32_t Lzss_AddString(int32_t tree, int32_t window, uint32_t node, int16_t * ma
       uintValue6 = uintValue6 + 1;
     } while (intValue8 < 0x82);
     if ((stackInt_8 <= intValue8) && (*match = shortValue1, stackInt_8 = intValue8, 0x81 < intValue8)) {
-      Lzss_ReplaceNode(tree,shortValue1,node);
-      return intValue8;
+      Lzss_ReplaceNode((LzssNode *)(uintptr_t)(tree), (short)(shortValue1), (short)(node));
+      return (int)(intValue8);
     }
     if ((int32_t)(uintValue2 - uintValue7) < 0) {
       shortPtr5 = ((int16_t *)igi_ptr((uintptr_t)((tree + 2 + shortValue1 * 6))));
@@ -61,8 +65,9 @@ int32_t Lzss_AddString(int32_t tree, int32_t window, uint32_t node, int16_t * ma
       *shortPtr5 = shortValue1;
       shortPtr5[2] = 0;
       shortPtr5[1] = 0;
-      return stackInt_8;
+      return (int)(stackInt_8);
     }
     shortValue1 = *shortPtr5;
   } while( true );
+
 }

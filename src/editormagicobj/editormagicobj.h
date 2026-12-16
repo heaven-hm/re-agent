@@ -13,14 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t EditorMagicObj_Close();
-uint32_t EditorMagicObj_Create();
-uint32_t EditorMagicObj_Delete();
-uint32_t EditorMagicObj_GetArgSize();
-uint32_t EditorMagicObj_Move();
-uint32_t EditorMagicObj_Open();
-uint32_t EditorMagicObj_Parse();
-
+void EditorMagicObj_Close(void);
+void EditorMagicObj_Create(EditorMagicObj * o, EditorMagicInit * in);
+void EditorMagicObj_Delete(EditorMagicObj * o);
+void EditorMagicObj_GetArgSize(EditorMagicObj * o, int * arg2);
+void EditorMagicObj_Move(EditorMagicObj * o, MagicMove * mv);
+void EditorMagicObj_Open(void);
+void EditorMagicObj_Parse(EditorMagicObj * o, MagicParse * p);
 #ifdef __cplusplus
 }
 #endif

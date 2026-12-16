@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Create
  * Module    : render
- * Signature : uint32_t TransContext_Create(uint32_t * context, uint32_t * rotation, uint32_t * position, double fov)
+ * Signature : void TransContext_Create(TransContext * ctx, const float * rot, const double * pos, float arg4)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "render.h"
 
-uint32_t TransContext_Create(uint32_t * context, uint32_t * rotation, uint32_t * position, double fov)
+void TransContext_Create(TransContext * ctx, const float * rot, const double * pos, float arg4)
 {
+  uint32_t * context = (uint32_t *)igi_ptr((uintptr_t)(ctx));
+  uint32_t * rotation = (uint32_t *)igi_ptr((uintptr_t)(rot));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  double fov = (double)(arg4);
   float floatValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -71,5 +75,6 @@ uint32_t TransContext_Create(uint32_t * context, uint32_t * rotation, uint32_t *
   context[0x16] = 1;
   context[0x18] = 1;
   context[0x15] = floatValue1;
-  return 0;
+  return;
+
 }

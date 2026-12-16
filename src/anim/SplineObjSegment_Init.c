@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_Init
  * Module    : anim
- * Signature : uint32_t SplineObjSegment_Init(void)
+ * Signature : void SplineObjSegment_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjSegment_Init(void)
+void SplineObjSegment_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -37,7 +37,8 @@ uint32_t SplineObjSegment_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),0xc,Task_YesHandler);
   type = CellMask_GetDrawEvent(SplineObjSegment_DrawMask);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),type);
-  Task_SetGlobalFlags(0x10000000);
-  TaskType_SetFlags(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),0x10000000);
-  return 0;
+  Task_SetGlobalFlags((uint32_t)(0x10000000));
+  TaskType_SetFlags((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL)))), (uint32_t)(0x10000000));
+  return;
+
 }

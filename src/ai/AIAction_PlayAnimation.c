@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_PlayAnimation
  * Module    : ai
- * Signature : uint32_t AIAction_PlayAnimation(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * AIAction_PlayAnimation(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,20 @@
  */
 #include "ai.h"
 
-uint32_t AIAction_PlayAnimation(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * AIAction_PlayAnimation(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t allocParam;
   uint32_t argInt;
   uint8_t ** uintPtrPtr3;
   uint8_t * stackPtrArray_18 [6];
 
-  allocParam = HumanAI_AllocParam(globalData_005bda58);
-  argInt = Script_GetArgInt(args,0);
+  allocParam = HumanAI_AllocParam((HumanAI *)(uintptr_t)(globalData_005bda58));
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   *((uint32_t *)igi_ptr((uintptr_t)((allocParam + 8)))) = argInt;
-  argInt = Script_GetArgInt(args,1);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(1));
   HumanAI_PushAction(AIPlayAnim_Start,allocParam,argInt);
   stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x2)));
   stackPtrArray_18[2] = (uint8_t *)0x0;
@@ -37,5 +40,6 @@ uint32_t AIAction_PlayAnimation(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr3 = uintPtrPtr3 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

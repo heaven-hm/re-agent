@@ -3,7 +3,7 @@
  *
  * Name      : Siren_Create
  * Module    : world
- * Signature : uint32_t Siren_Create(int32_t text, uint32_t arg)
+ * Signature : void Siren_Create(Siren * s, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Siren_Create(int32_t text, uint32_t arg)
+void Siren_Create(Siren * s, void * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
 
   type = ExplodeObject_GetType();
@@ -30,6 +32,7 @@ uint32_t Siren_Create(int32_t text, uint32_t arg)
   *(uint8_t *)(text + 600) = 0;
   *(uint32_t *)(text + 0x2c8) = 0;
   *(uint32_t *)(text + 0x2cc) = 0;
-  VarString_Init(text + 0x278);
-  return 0;
+  VarString_Init((VarString *)(uintptr_t)(text + 0x278));
+  return;
+
 }

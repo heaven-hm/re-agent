@@ -3,7 +3,7 @@
  *
  * Name      : QCube_FlushCache
  * Module    : object
- * Signature : uint32_t QCube_FlushCache(void)
+ * Signature : void QCube_FlushCache(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t QCube_FlushCache(void)
+void QCube_FlushCache(void)
 {
   uint32_t uintValue1;
   int32_t intValue2;
@@ -59,7 +59,7 @@ label_004d2b3d:
       }
       else {
         if (intValue3 != 2) {
-          Error_Show(string_Illegal_alloc_info_00548450);
+          Error_Show((const char *)(uintptr_t)(string_Illegal_alloc_info_00548450));
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
@@ -83,7 +83,8 @@ label_004d2b3d:
     localVar_4 = localVar_4 + 1;
     ptrVal5 = ptrVal5 + 7;
     if (0x7ff < localVar_4) {
-      return 0;
+      return;
     }
   } while( true );
+
 }

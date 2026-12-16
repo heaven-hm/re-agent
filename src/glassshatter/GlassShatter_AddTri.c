@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_AddTri
  * Module    : glassshatter
- * Signature : uint32_t GlassShatter_AddTri(float * valueA, float * valueB, float * count)
+ * Signature : void GlassShatter_AddTri(float * a, float * b, float * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "glassshatter.h"
 
-uint32_t GlassShatter_AddTri(float * valueA, float * valueB, float * count)
+void GlassShatter_AddTri(float * a, float * b, float * c)
 {
+  float * valueA = (float *)igi_ptr((uintptr_t)(a));
+  float * valueB = (float *)igi_ptr((uintptr_t)(b));
+  float * count = (float *)igi_ptr((uintptr_t)(c));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -305,14 +308,14 @@ label_0044abae:
   localVar_18 = localVar_8c * 4505.6 + 409.6;
   if (((floatValue2 * floatValue2 < localVar_38) || (floatValue3 * floatValue3 < localVar_34)) || (localVar_18 * localVar_18 < localVar_3c)
      ) {
-    Random_Float(&globalData_0057c230);
+    Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     if ((localVar_34 <= localVar_38) && (localVar_3c <= localVar_38)) {
       if (localVar_34 <= localVar_3c) {
         floatValue2 = 1.0 - SQRT(localVar_34) / SQRT(localVar_38);
         if (floatValue2 <= 0.5) {
           floatValue2 = 0.5;
         }
-        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
         floatValue14 = (long double)floatValue2 - floatValue14 * (long double)0.1;
       }
       else {
@@ -320,7 +323,7 @@ label_0044abae:
         if (0.5 <= floatValue2) {
           floatValue2 = 0.5;
         }
-        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
         floatValue14 = floatValue14 * (long double)0.1 + (long double)floatValue2;
       }
       localVar_48 = (float)(((long double)*valueB - (long double)*valueA) * floatValue14 + (long double)*valueA);
@@ -330,7 +333,7 @@ label_0044abae:
       ;
       ((uint32_t (*)())GlassShatter_AddTri)(valueB,count,&localVar_48);
       ((uint32_t (*)())GlassShatter_AddTri)(&localVar_48,count,valueA);
-      return 0;
+      return;
     }
     if ((localVar_38 <= localVar_34) && (localVar_3c <= localVar_34)) {
       if (localVar_3c <= localVar_38) {
@@ -338,7 +341,7 @@ label_0044abae:
         if (floatValue2 <= 0.5) {
           floatValue2 = 0.5;
         }
-        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
         floatValue14 = (long double)floatValue2 - floatValue14 * (long double)0.1;
       }
       else {
@@ -346,7 +349,7 @@ label_0044abae:
         if (0.5 <= floatValue2) {
           floatValue2 = 0.5;
         }
-        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
         floatValue14 = floatValue14 * (long double)0.1 + (long double)floatValue2;
       }
       localVar_48 = (float)(((long double)*count - (long double)*valueB) * floatValue14 + (long double)*valueB);
@@ -356,7 +359,7 @@ label_0044abae:
       ;
       ((uint32_t (*)())GlassShatter_AddTri)(count,valueA,&localVar_48);
       ((uint32_t (*)())GlassShatter_AddTri)(&localVar_48,valueA,valueB);
-      return 0;
+      return;
     }
     if ((localVar_38 <= localVar_3c) && (localVar_34 <= localVar_3c)) {
       if (localVar_38 <= localVar_34) {
@@ -364,7 +367,7 @@ label_0044abae:
         if (floatValue2 <= 0.5) {
           floatValue2 = 0.5;
         }
-        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
         floatValue14 = (long double)floatValue2 - floatValue14 * (long double)0.1;
       }
       else {
@@ -372,7 +375,7 @@ label_0044abae:
         if (0.5 <= floatValue2) {
           floatValue2 = 0.5;
         }
-        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
         floatValue14 = floatValue14 * (long double)0.1 + (long double)floatValue2;
       }
       localVar_48 = (float)(((long double)*valueA - (long double)*count) * floatValue14 + (long double)*count);
@@ -382,7 +385,7 @@ label_0044abae:
       ;
       ((uint32_t (*)())GlassShatter_AddTri)(valueA,valueB,&localVar_48);
       ((uint32_t (*)())GlassShatter_AddTri)(&localVar_48,valueB,count);
-      return 0;
+      return;
     }
   }
   uintPtr12 = globalData_0057c27c;
@@ -405,7 +408,7 @@ label_0044abae:
       localVar_70 = localVar_60;
     }
     if (999 < *(int32_t *)(globalData_0057c25c + 0xb8)) {
-      return 0;
+      return;
     }
     floatValue10 = (*valueA + *valueB + *count) * 0.33333334;
     floatValue11 = (valueB[1] + valueA[1] + count[1]) * 0.33333334;
@@ -424,7 +427,7 @@ label_0044abae:
     ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0xf] = *count;
     uintPtr12[0x10] = count[1];
     uintPtr12[0x11] = count[2];
-    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     localVar_78 = (uint32_t)
                (int64_t)
                ROUND((((long double)1.0 - (long double)localVar_70) + floatValue14) * (long double)0.5 * (long double)30.0);
@@ -460,15 +463,15 @@ label_0044abae:
       ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] * floatValue2;
     }
     floatPtr1 = (float *)(globalData_0057c27c + 0x13);
-    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
                      (long double)*floatPtr1);
     floatPtr1 = (float *)(globalData_0057c27c + 0x14);
-    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
                      (long double)*floatPtr1);
     floatPtr1 = (float *)(globalData_0057c27c + 0x15);
-    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
                      (long double)*floatPtr1);
     ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x17] = 1;
@@ -491,7 +494,7 @@ label_0044abae:
   }
   else {
     if (globalData_0057c244 != 1) {
-      return 0;
+      return;
     }
     if (localVar_8c <= localVar_7c) {
       floatValue2 = localVar_8c;
@@ -511,7 +514,7 @@ label_0044abae:
       localVar_70 = localVar_60;
     }
     if (999 < *(int32_t *)(globalData_0057c25c + 0xb8)) {
-      return 0;
+      return;
     }
     floatValue10 = (*valueA + *valueB + *count) * 0.33333334;
     floatValue11 = (valueB[1] + valueA[1] + count[1]) * 0.33333334;
@@ -530,7 +533,7 @@ label_0044abae:
     ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0xf] = *count;
     uintPtr12[0x10] = count[1];
     uintPtr12[0x11] = count[2];
-    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     localVar_78 = (uint32_t)
                (int64_t)
                ROUND((((long double)1.0 - (long double)localVar_70) + floatValue14) * (long double)0.5 * (long double)30.0);
@@ -566,15 +569,15 @@ label_0044abae:
       ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] * floatValue2;
     }
     floatPtr1 = (float *)(globalData_0057c27c + 0x13);
-    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
                      (long double)*floatPtr1);
     floatPtr1 = (float *)(globalData_0057c27c + 0x14);
-    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
                      (long double)*floatPtr1);
     floatPtr1 = (float *)(globalData_0057c27c + 0x15);
-    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    floatValue14 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057c230));
     *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
                      (long double)*floatPtr1);
     ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x17] = 1;
@@ -606,5 +609,6 @@ label_0044bd3c:
   globalData_0057c27c = globalData_0057c27c + 0x18;
   globalData_0057c26c = globalData_0057c26c + 0x14;
   *(int32_t *)(globalData_0057c25c + 0xb8) = *(int32_t *)(globalData_0057c25c + 0xb8) + 1;
-  return 0;
+  return;
+
 }

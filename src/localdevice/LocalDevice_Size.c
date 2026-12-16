@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Size
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_Size(uint32_t dev, int32_t filePtr)
+ * Signature : int LocalDevice_Size(int arg1, LocalFile * f)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_Size(uint32_t dev, int32_t filePtr)
+int LocalDevice_Size(int arg1, LocalFile * f)
 {
+  uint32_t dev = (uint32_t)(arg1);
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -26,5 +28,6 @@ uint32_t LocalDevice_Size(uint32_t dev, int32_t filePtr)
   Crt_FileSeek(uintValue1,0,2);
   uintValue3 = Crt_FileTell(uintValue1);
   Crt_FileSeek(uintValue1,uintValue2,0);
-  return uintValue3;
+  return (int)(uintValue3);
+
 }

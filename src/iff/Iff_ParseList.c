@@ -3,7 +3,7 @@
  *
  * Name      : Iff_ParseList
  * Module    : iff
- * Signature : uint32_t * Iff_ParseList(uint32_t * data, int32_t size, uint32_t parent)
+ * Signature : IffNode * Iff_ParseList(unsigned char * arg1, int arg2, IffNode * arg3)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "iff.h"
 
-uint32_t * Iff_ParseList(uint32_t * data, int32_t size, uint32_t parent)
+IffNode * Iff_ParseList(unsigned char * arg1, int arg2, IffNode * arg3)
 {
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t size = (int32_t)(arg2);
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * alloc;
@@ -60,5 +63,6 @@ uint32_t * Iff_ParseList(uint32_t * data, int32_t size, uint32_t parent)
       uintValue5 = uintValue5 + 1;
     }
   }
-  return localVar_4;
+  return (IffNode *)(localVar_4);
+
 }

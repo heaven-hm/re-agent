@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Layout
  * Module    : menu
- * Signature : uint32_t ToggleBox_Layout(int32_t textBox)
+ * Signature : void ToggleBox_Layout(ToggleBox * tb)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Layout(int32_t textBox)
+void ToggleBox_Layout(ToggleBox * tb)
 {
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
   int32_t * ptrVal1;
   char expr;
   int32_t loadEvent;
@@ -26,15 +27,15 @@ uint32_t ToggleBox_Layout(int32_t textBox)
   uint32_t * uintPtr7;
 
   string2 = *(uint32_t *)(textBox + 0x44);
-  expr = VarString_HasExpr(textBox + 0xac);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(textBox + 0xac));
   if (expr != '\0') {
     loadEvent = MenuExpr_Eval(textBox + 0xac,textBox);
     *(uint32_t *)(textBox + 0xa4) = (uint32_t)(loadEvent != 0);
   }
-  string = MenuManager_GetString(string2,&globalPointer_globalData_0053b688);
-  Text_SetString(*(uint32_t *)(textBox + 0x9c),string);
-  string2 = MenuManager_GetString(string2,&globalData_0053b684);
-  Text_SetString(*(uint32_t *)(textBox + 0xa0),string2);
+  string = MenuManager_GetString((MenuManager *)(uintptr_t)(string2), (const char *)(uintptr_t)(&globalPointer_globalData_0053b688));
+  Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(textBox + 0x9c)), (const char *)(uintptr_t)(string));
+  string2 = MenuManager_GetString((MenuManager *)(uintptr_t)(string2), (const char *)(uintptr_t)(&globalData_0053b684));
+  Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(textBox + 0xa0)), (const char *)(uintptr_t)(string2));
   uintPtr7 = *(uint32_t **)(textBox + 8);
   if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
     do {
@@ -55,5 +56,6 @@ uint32_t ToggleBox_Layout(int32_t textBox)
       uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

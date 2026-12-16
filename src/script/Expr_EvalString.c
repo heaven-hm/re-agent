@@ -3,7 +3,7 @@
  *
  * Name      : Expr_EvalString
  * Module    : script
- * Signature : char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
+ * Signature : char * Expr_EvalString(Expr * e, char * buf, int arg3)
  * Evidence  : CFG gate PASS, structural score 0.429, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
+char * Expr_EvalString(Expr * e, char * buf, int arg3)
 {
+  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(e));
+  char * buffer = (char *)igi_ptr((uintptr_t)(buf));
+  int32_t size = (int32_t)(arg3);
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -28,7 +31,7 @@ char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
 
   if (entry == (uint8_t *)0x0) {
     *(uint16_t *)buffer = globalData_005474d8;
-    return (char *)0x0;
+    return (char *)((char *)0x0);
   }
   switch(igi_float_bits(entry[1])) {
   case 0u:
@@ -37,7 +40,7 @@ char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
     case 1077936128u:
       Script_Error(string_Numeric_member_in_string_express_005474a8,*(uint32_t *)(entry + 0x24));
       *(uint16_t *)buffer = globalData_005474d8;
-      return (char *)0x0;
+      return (char *)((char *)0x0);
     case 1073741824u:
       charPtr5 = *(char **)(entry + 8);
       shortValue4 = size - 1;
@@ -45,7 +48,7 @@ char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
     case 1082130432u:
     case 1084227584u:
       if (*(int32_t *)(entry + 8) == 0) {
-        uintValue3 = Script_RefSymbol(*(uint32_t *)(entry + 0x10));
+        uintValue3 = Script_RefSymbol((const char *)(uintptr_t)(*(uint32_t *)(entry + 0x10)));
         *(uint32_t *)(entry + 8) = uintValue3;
       }
       if ((*(int32_t *)(entry + 8) == 0) || (intValue2 = *(int32_t *)(*(int32_t *)(entry + 8) + 8), intValue2 == 0))
@@ -72,11 +75,11 @@ char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
       break;
     default:
       *(uint16_t *)buffer = globalData_005474d8;
-      return (char *)0x0;
+      return (char *)((char *)0x0);
     }
     Crt_StringCopyBounded(buffer,charPtr5,shortValue4);
     buffer[size + -1] = '\0';
-    return buffer;
+    return (char *)(buffer);
   case 1065353216u:
     shortValue4 = size - 1;
     _Count = shortValue4;
@@ -85,7 +88,7 @@ char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
     charPtr5 = (char *)((char * (*)())Expr_EvalString)(*(uint32_t *)(entry + 0x1c),localVar_800,0x800);
     crt_strncat(buffer,charPtr5,shortValue4);
     buffer[size + -1] = '\0';
-    return buffer;
+    return (char *)(buffer);
   default:
     uintValue3 = *(uint32_t *)(entry + 0x24);
     charPtr5 = string_Syntax_error_in_string_expressio_005473c4;
@@ -93,19 +96,19 @@ char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
   case 0x18:
     ((char * (*)())Expr_EvalString)(*(uint32_t *)(entry + 0x18),buffer,size);
     charPtr5 = (char *)((char * (*)())Expr_EvalString)(*(uint32_t *)(entry + 0x1c),buffer,size);
-    return charPtr5;
+    return (char *)(charPtr5);
   case 0x19:
     charPtr5 = *(char **)(entry + 0x18);
     if (charPtr5 == (char *)0x0) goto label_004b8fce;
     if (*charPtr5 != '\x04') {
       if (*charPtr5 != '\x05') {
-        Error_Show(string_Internal_script_error_Invalid_a_00547444,*(uint32_t *)(entry + 0x24));
+        Error_Show((const char *)(uintptr_t)(string_Internal_script_error_Invalid_a_00547444), *(uint32_t *)(entry + 0x24));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
       if (*(int32_t *)(charPtr5 + 8) == 0) {
-        uintValue3 = Script_RefSymbol(*(uint32_t *)(charPtr5 + 0x10));
+        uintValue3 = Script_RefSymbol((const char *)(uintptr_t)(*(uint32_t *)(charPtr5 + 0x10)));
         *(uint32_t *)(*(int32_t *)(entry + 0x18) + 8) = uintValue3;
       }
     }
@@ -117,9 +120,9 @@ char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
       goto label_004b8fce;
     }
     if (*ptrVal1 == 0) {
-      Expr_Assign(*(uint32_t *)(entry + 0x1c),ptrVal1);
+      Expr_Assign((Expr *)(uintptr_t)(*(uint32_t *)(entry + 0x1c)), (ScriptSymbol *)(uintptr_t)(ptrVal1));
       charPtr5 = (char *)((char * (*)())Expr_EvalString)(*(uint32_t *)(entry + 0x1c),buffer,size);
-      return charPtr5;
+      return (char *)(charPtr5);
     }
     if (*ptrVal1 == 2) {
       uintValue3 = *(uint32_t *)(entry + 0x24);
@@ -133,5 +136,6 @@ char * Expr_EvalString(uint8_t * entry, char * buffer, int32_t size)
   Script_Error(charPtr5,uintValue3);
 label_004b8fce:
   *(uint16_t *)buffer = globalData_005474d8;
-  return (char *)0x0;
+  return (char *)((char *)0x0);
+
 }

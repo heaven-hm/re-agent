@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_CollLine
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_CollLine(int32_t object, uint32_t * quat)
+ * Signature : void RigidDynCubeObj_CollLine(RigidDynCubeObj * o, RigidLineQuery * q)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_CollLine(int32_t object, uint32_t * quat)
+void RigidDynCubeObj_CollLine(RigidDynCubeObj * o, RigidLineQuery * q)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   float floatValue1;
   float floatValue2;
   uint16_t uintValue3;
@@ -206,7 +208,7 @@ label_004c3b13:
       }
     }
   }
-  return 0;
+  return;
 code_r0x004c3b2c:
   floatValue16 = floatPtr9[(uint32_t)uintValue3 * 6] - floatValue1;
   floatPtr35 = floatPtr9 + (uint32_t)uintValue3 * 6;
@@ -375,7 +377,7 @@ joined_r0x004c4489:
                       if (uintValue3 == 0xffff) {
 label_004c4508:
                         quat[6] = 0;
-                        return 0;
+                        return;
                       }
                       floatPtr33 = *(float **)(quat[4] + 0xd3c + (uint32_t)uintValue3 * 4);
                       if (floatValue26 < 0.0) {
@@ -397,4 +399,5 @@ label_004c427a:
     }
   }
   goto label_004c3b13;
+
 }

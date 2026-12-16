@@ -3,7 +3,7 @@
  *
  * Name      : FireBall_Draw
  * Module    : misc
- * Signature : uint32_t FireBall_Draw(double factorB)
+ * Signature : void FireBall_Draw(FireBall * fb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t FireBall_Draw(double factorB)
+void FireBall_Draw(FireBall * fb)
 {
+  double factorB = (double)igi_guest_addr((const void *)(fb));
   int32_t * ptrVal1;
   float floatValue2;
   uint32_t event2;
@@ -154,7 +155,7 @@ uint32_t FireBall_Draw(double factorB)
     afStack_bc[6] = 0.0;
     afStack_bc[7] = 0.0;
     afStack_bc[8] = 1.0;
-    Matrix_RotateZ(afStack_bc,afStack_bc,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)factorB + 0x110)));
+    Matrix_RotateZ((Matrix *)(uintptr_t)(afStack_bc), (const Matrix *)(uintptr_t)(afStack_bc), (float)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)factorB + 0x110))));
     *(float *)(uintptr_t)(int64_t)(((int32_t)factorB + 0x110)) =
          *(float *)(uintptr_t)(int64_t)(((int32_t)factorB + 0x114)) + *(float *)(uintptr_t)(int64_t)(((int32_t)factorB + 0x110));
     afStack_70[0] = *floatPtr7;
@@ -211,13 +212,13 @@ uint32_t FireBall_Draw(double factorB)
       floatPtr9 = floatPtr9 + 1;
     }
     Light_GetActive(&stackFloat_74);
-    Haze_GetVisible(stackBytes_48,stackBytes_44);
+    Haze_GetVisible((HazeLayer ***)(uintptr_t)(stackBytes_48), (int *)(uintptr_t)(stackBytes_44));
     if (-1 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)factorB + 0xf0))) {
       ModelLod_SetTexAnimFrame
-                (**(uint32_t **)(uintptr_t)(int64_t)(((int32_t)factorB + 0x6c)),0,*(int32_t *)(uintptr_t)(int64_t)(((int32_t)factorB + 0xf0)));
+                ((ModelLod *)(uintptr_t)(**(uint32_t **)(uintptr_t)(int64_t)(((int32_t)factorB + 0x6c))), (int)(0), (int)(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)factorB + 0xf0))));
       stackFloat_94 = factorB;
       active = (float)Light_GetActive(&stackFloat_8c);
-      Haze_GetVisible(stackBytes_88,stackBytes_84);
+      Haze_GetVisible((HazeLayer ***)(uintptr_t)(stackBytes_88), (int *)(uintptr_t)(stackBytes_84));
       drawRigidMethod = Mesh3D_GetDrawRigidMethod();
       (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[drawRigidMethod]))(&stackFloat_94);
     }
@@ -257,5 +258,6 @@ uint32_t FireBall_Draw(double factorB)
       } while (uintPtr8 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

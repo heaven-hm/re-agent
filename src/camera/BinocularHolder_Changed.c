@@ -3,7 +3,7 @@
  *
  * Name      : BinocularHolder_Changed
  * Module    : camera
- * Signature : uint32_t BinocularHolder_Changed(int32_t handle)
+ * Signature : void BinocularHolder_Changed(BinocularHolder * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t BinocularHolder_Changed(int32_t handle)
+void BinocularHolder_Changed(BinocularHolder * h)
 {
-  VarString_Bind(handle + 0x24,handle);
-  return 0;
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  VarString_Bind((VarString *)(uintptr_t)(handle + 0x24), (Task *)(uintptr_t)(handle));
+  return;
+
 }

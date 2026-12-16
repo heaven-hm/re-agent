@@ -31,13 +31,13 @@ uint32_t Voice_ReadAdpcm(uint32_t param1, int32_t param2, uint32_t param3)
   intValue3 = intValue3 + 1;
 label_00496d1c:
   if (0 < intValue3) {
-    File_Read(*(uint32_t *)(param2 + 0x18),&globalData_005ca674,intValue3);
+    File_Read((File *)(uintptr_t)(*(uint32_t *)(param2 + 0x18)), (void *)(uintptr_t)(&globalData_005ca674), (int)(intValue3));
     File_Flush(*(uint32_t *)(param2 + 0x18));
     if (byteValue2) {
-      File_Seek(*(uint32_t *)(param2 + 0x18),0xffffffff,1);
+      File_Seek((File *)(uintptr_t)(*(uint32_t *)(param2 + 0x18)), (int)(0xffffffff), (int)(1));
       File_Flush(*(uint32_t *)(param2 + 0x18));
     }
-    Adpcm_Decode(&globalData_005ca674,param1,param3,param2 + 0x40);
+    Adpcm_Decode((const unsigned char *)(uintptr_t)(&globalData_005ca674), (short *)(uintptr_t)(param1), (int)(param3), (AdpcmState *)(uintptr_t)(param2 + 0x40));
   }
   return 0;
 }

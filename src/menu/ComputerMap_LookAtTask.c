@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_LookAtTask
  * Module    : menu
- * Signature : uint32_t ComputerMap_LookAtTask(uint32_t map, int32_t task)
+ * Signature : void ComputerMap_LookAtTask(ComputerMap * arg1, Task * t)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_LookAtTask(uint32_t map, int32_t task)
+void ComputerMap_LookAtTask(ComputerMap * arg1, Task * t)
 {
+  uint32_t map = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint8_t localVar_58 [80];
   uint32_t localVar_8;
 
   localVar_8 = 0;
   (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(task + 0x1c) * 4))(task,localVar_58);
-  ComputerMap_LookAt(map,localVar_58);
-  return 0;
+  ComputerMap_LookAt((ComputerMap *)(uintptr_t)(map), (const Vec3d *)(uintptr_t)(localVar_58));
+  return;
+
 }

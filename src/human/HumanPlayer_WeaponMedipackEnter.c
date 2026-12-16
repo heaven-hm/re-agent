@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponMedipackEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponMedipackEnter(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WeaponMedipackEnter(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,20 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponMedipackEnter(int32_t stateMachine, int32_t human)
+void HumanPlayer_WeaponMedipackEnter(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   uint32_t get;
   int32_t type;
 
   intValue1 = *(int32_t *)(human + 0x4ec);
-  get = WeaponSlots_Get(human + 0x4c4,0);
-  type = Weapon_GetType(get);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
+  type = Weapon_GetType((void *)(uintptr_t)(get));
   Anim_Play(intValue1 + 0x68,0,*(uint32_t *)(type + 0x684),0,0);
   *(uint32_t *)(human + 0xd6c) = 0;
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponMedipackStartRun;
-  return 0;
+  return;
+
 }

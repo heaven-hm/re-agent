@@ -3,7 +3,7 @@
  *
  * Name      : Resource_CompareTime
  * Module    : core
- * Signature : uint32_t Resource_CompareTime(uint32_t valueA, uint32_t valueB)
+ * Signature : int Resource_CompareTime(const int * a, const int * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "core.h"
 
-uint32_t Resource_CompareTime(uint32_t valueA, uint32_t valueB)
+int Resource_CompareTime(const int * a, const int * b)
 {
-  File_CompareTime(valueA,valueB);
-  return 0;
+  uint32_t valueA = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
+  uint32_t valueB = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
+  File_CompareTime((const FILETIME *)(uintptr_t)(valueA), (const FILETIME *)(uintptr_t)(valueB));
+  return (int)(0);
+
 }

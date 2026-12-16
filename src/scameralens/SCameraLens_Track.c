@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Track
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_Track(int32_t length)
+ * Signature : void SCameraLens_Track(SCameraLens * l)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_Track(int32_t length)
+void SCameraLens_Track(SCameraLens * l)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
   float floatValue1;
   int16_t shortValue2;
   int32_t intValue3;
@@ -82,7 +83,7 @@ uint32_t SCameraLens_Track(int32_t length)
     }
     apdStack_64[4] = &localVar_30;
     apdStack_64[3] = (double *)0x441ccb;
-    SCameraLens_GetTargetPos();
+    SCameraLens_GetTargetPos((Vec3d *)(uintptr_t)((Vec3d *)0), (Task *)(uintptr_t)((Task *)0));
     localVar_30 = localVar_30 - *(double *)(length + 0x20);
     localVar_28 = localVar_28 - *(double *)(length + 0x28);
     localVar_20 = localVar_20 - *(double *)(length + 0x30);
@@ -197,9 +198,10 @@ label_00441fb1:
     if (apdStack_64[4] != (double *)0x0) {
       stackCharPtr_50 = (char *)(length + 0x20);
       apdStack_64[3] = (double *)0x441fee;
-      Sound_SetPos();
-      return 0;
+      Sound_SetPos((Task *)(uintptr_t)((Task *)0), (Vec3d *)(uintptr_t)((Vec3d *)0));
+      return;
     }
   }
-  return 0;
+  return;
+
 }

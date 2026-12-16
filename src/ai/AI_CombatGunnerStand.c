@@ -40,7 +40,7 @@ label_0048d328:
       return 0;
     }
     if (((int32_t *)uintPtr3[0xb] != (int32_t *)0x0) && (intValue2 = *(int32_t *)uintPtr3[0xb], intValue2 != 0)) {
-      uintValue5 = AITarget_Add(param1,intValue2);
+      uintValue5 = AITarget_Add((HumanAI *)(uintptr_t)(param1), (Task *)(uintptr_t)(intValue2));
       *(uint32_t *)(param1 + 0x3aa8) = uintValue5;
       goto label_0048d328;
     }

@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_LoadLightmaps
  * Module    : object
- * Signature : uint32_t SectorObject_LoadLightmaps(int32_t * sectorObj, int32_t * arg)
+ * Signature : void SectorObject_LoadLightmaps(SectorObject * so, LightmapSet ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_LoadLightmaps(int32_t * sectorObj, int32_t * arg)
+void SectorObject_LoadLightmaps(SectorObject * so, LightmapSet ** arg2)
 {
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   uint32_t event2;
@@ -39,8 +41,7 @@ uint32_t SectorObject_LoadLightmaps(int32_t * sectorObj, int32_t * arg)
     if (ptrVal1[0x1b] != 0) {
       stackInt_8 = stackInt_8 + *(int16_t *)(ptrVal1[0x1b] + 0x3c);
       SectorObject_CountMagicLods
-                (&stackInt_8,
-                 -(uint32_t)(**(int32_t **)(ptrVal1[0x3a] + 8) != 0) & (uint32_t)*(int32_t **)(ptrVal1[0x3a] + 8));
+                ((int *)(uintptr_t)(&stackInt_8), (Task *)(uintptr_t)(-(uint32_t)(**(int32_t **)(ptrVal1[0x3a] + 8) != 0) & (uint32_t)*(int32_t **)(ptrVal1[0x3a] + 8)));
     }
     if (ptrVal1 == sectorObj) {
       if (ptrVal1[0x52] == 0) break;
@@ -53,7 +54,7 @@ uint32_t SectorObject_LoadLightmaps(int32_t * sectorObj, int32_t * arg)
       intValue5 = *ptrVal1;
     }
   }
-  SectorObject_CountRigidLods(&stackInt_8,-(uint32_t)(*(int32_t *)sectorObj[2] != 0) & (uint32_t)sectorObj[2]);
+  SectorObject_CountRigidLods((int *)(uintptr_t)(&stackInt_8), (Task *)(uintptr_t)(-(uint32_t)(*(int32_t *)sectorObj[2] != 0) & (uint32_t)sectorObj[2]));
   if (stackInt_8 != 0) {
     ptrVal4 = (int32_t *)Mem_Alloc(stackInt_8 * 0x24 + 0x18,4);
     *ptrVal4 = stackInt_8;
@@ -83,9 +84,7 @@ uint32_t SectorObject_LoadLightmaps(int32_t * sectorObj, int32_t * arg)
             } while (intValue5 < (int16_t)ptrVal2[0xf]);
           }
           SectorObject_FillMagicRefs
-                    (&stackInt_c,ptrVal4,
-                     -(uint32_t)(**(int32_t **)(ptrVal1[0x3a] + 8) != 0) & (uint32_t)*(int32_t **)(ptrVal1[0x3a] + 8),
-                     ptrVal1 == sectorObj);
+                    ((int *)(uintptr_t)(&stackInt_c), (LightmapSet *)(uintptr_t)(ptrVal4), (Task *)(uintptr_t)(-(uint32_t)(**(int32_t **)(ptrVal1[0x3a] + 8) != 0) & (uint32_t)*(int32_t **)(ptrVal1[0x3a] + 8)), (int)(ptrVal1 == sectorObj));
         }
         if (ptrVal1 == sectorObj) {
           if (ptrVal1[0x52] == 0) break;
@@ -100,10 +99,11 @@ uint32_t SectorObject_LoadLightmaps(int32_t * sectorObj, int32_t * arg)
         if (intValue5 == 0) break;
       }
     }
-    SectorObject_FillRigidRefs(&stackInt_c,ptrVal4,-(uint32_t)(*(int32_t *)sectorObj[2] != 0) & (uint32_t)sectorObj[2])
+    SectorObject_FillRigidRefs((int *)(uintptr_t)(&stackInt_c), (LightmapSet *)(uintptr_t)(ptrVal4), (Task *)(uintptr_t)(-(uint32_t)(*(int32_t *)sectorObj[2] != 0) & (uint32_t)sectorObj[2]))
     ;
-    SectorObject_GetBounds(sectorObj,ptrVal4 + 3,ptrVal4 + 2);
+    SectorObject_GetBounds((SectorObject *)(uintptr_t)(sectorObj), (Vec3f *)(uintptr_t)(ptrVal4 + 3), (float *)(uintptr_t)(ptrVal4 + 2));
     *arg = (int32_t)ptrVal4;
   }
-  return 0;
+  return;
+
 }

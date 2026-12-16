@@ -3,7 +3,7 @@
  *
  * Name      : Heli_UpdateWheels
  * Module    : vehicle
- * Signature : uint32_t Heli_UpdateWheels(int32_t handle)
+ * Signature : void Heli_UpdateWheels(Heli * h)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_UpdateWheels(int32_t handle)
+void Heli_UpdateWheels(Heli * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   float floatValue1;
   double doubleValue2;
   bool byteValue3;
@@ -53,7 +54,7 @@ uint32_t Heli_UpdateWheels(int32_t handle)
 
   localVar_324 = (double *)0x0;
   type = HeliWheel_GetType();
-  child = Task_FindChild(*(uint32_t *)(handle + 0xe8),type);
+  child = Task_FindChild((Task *)(uintptr_t)(*(uint32_t *)(handle + 0xe8)), (uint16_t)(type));
   byteValue3 = false;
   localVar_310 = -1.7976931348623157e+308;
   *(uint32_t *)(handle + 0x1b8) = 0;
@@ -88,7 +89,7 @@ uint32_t Heli_UpdateWheels(int32_t handle)
       localVar_324 = (double *)(uintptr_t)(int64_t)(((int32_t)localVar_324 + 1));
       floatPtr11 = floatPtr11 + 3;
       type = HeliWheel_GetType();
-      child = Task_FindNext(child,type);
+      child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(type));
       if (child == 0) break;
       intValue8 = intValue8 + 0x18;
       localVar_320 = localVar_320 + 1;
@@ -137,7 +138,7 @@ uint32_t Heli_UpdateWheels(int32_t handle)
               }
               localVar_300[3] = *(float *)localVar_320;
               localVar_2f0 = *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_320 + 4));
-              Body_AddForce(handle + 0xf0,localVar_300);
+              Body_AddForce((Body *)(uintptr_t)(handle + 0xf0), (BodyForce *)(uintptr_t)(localVar_300));
               *(int32_t *)(handle + 0x1b8) = *(int32_t *)(handle + 0x1b8) + 1;
               *(float *)(handle + 0x108) = *(float *)(handle + 0x108) * 0.95;
               *(float *)(handle + 0x10c) = *(float *)(handle + 0x10c) * 0.95;
@@ -185,5 +186,6 @@ uint32_t Heli_UpdateWheels(int32_t handle)
       }
     }
   }
-  return 0;
+  return;
+
 }

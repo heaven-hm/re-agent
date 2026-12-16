@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_CreateHandler
  * Module    : fx
- * Signature : uint32_t ExplodeObject_CreateHandler(int32_t object)
+ * Signature : void ExplodeObject_CreateHandler(ExplodeObject * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_CreateHandler(int32_t object)
+void ExplodeObject_CreateHandler(ExplodeObject * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   uint32_t taskList3;
   long double radius;
@@ -33,8 +34,8 @@ uint32_t ExplodeObject_CreateHandler(int32_t object)
   stackUint_c = 0;
   stackUint_8 = 0;
   stackUint_4 = 0;
-  taskList3 = Game_GetTaskList3(object);
-  QTaskList_Add(taskList3);
+  taskList3 = Game_GetTaskList3();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
   RigidDynCubeObj_Init(globalData_00a44344,object,0);
   if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
     floatValue1 = *(float *)(object + 0xa0);
@@ -92,8 +93,9 @@ uint32_t ExplodeObject_CreateHandler(int32_t object)
   *(uint32_t *)(object + 0x210) = 3;
   *(uint32_t *)(object + 0x208) = 0x3f800000;
   *(uint32_t *)(object + 500) = 0xffffffff;
-  VarString_Init(object + 0x194);
+  VarString_Init((VarString *)(uintptr_t)(object + 0x194));
   *(uint8_t *)(object + 0x214) = 0;
   *(uint8_t *)(object + 0x234) = 1;
-  return 0;
+  return;
+
 }

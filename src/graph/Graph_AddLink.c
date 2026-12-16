@@ -3,7 +3,7 @@
  *
  * Name      : Graph_AddLink
  * Module    : graph
- * Signature : uint32_t * Graph_AddLink(int32_t group, uint32_t valueA, uint32_t valueB, uint32_t cost)
+ * Signature : GraphLink * Graph_AddLink(Graph * g, int a, int b, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "graph.h"
 
-uint32_t * Graph_AddLink(int32_t group, uint32_t valueA, uint32_t valueB, uint32_t cost)
+GraphLink * Graph_AddLink(Graph * g, int a, int b, int arg4)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  uint32_t valueA = (uint32_t)(a);
+  uint32_t valueB = (uint32_t)(b);
+  uint32_t cost = (uint32_t)(arg4);
   uint32_t * alloc;
   uint32_t node;
 
@@ -29,11 +33,12 @@ uint32_t * Graph_AddLink(int32_t group, uint32_t valueA, uint32_t valueB, uint32
   alloc[5] = group;
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail(group + 0x70,alloc);
-  node = Graph_GetNode(group,alloc[2],alloc);
-  GraphNode_AddLink(node);
-  node = Graph_GetNode(group,alloc[3],alloc);
-  GraphNode_AddLink(node);
+  List_AddTail((List *)(uintptr_t)(group + 0x70), (Node *)(uintptr_t)(alloc));
+  node = Graph_GetNode((Graph *)(uintptr_t)((Graph *)(group)), (int)((int)(alloc[2])));
+  GraphNode_AddLink((GraphNode *)(uintptr_t)((GraphNode *)(node)), (GraphLink *)(uintptr_t)((GraphLink *)0));
+  node = Graph_GetNode((Graph *)(uintptr_t)((Graph *)(group)), (int)((int)(alloc[3])));
+  GraphNode_AddLink((GraphNode *)(uintptr_t)((GraphNode *)(node)), (GraphLink *)(uintptr_t)((GraphLink *)0));
   *((int32_t *)igi_ptr((uintptr_t)((group + 0x60)))) = *((int32_t *)igi_ptr((uintptr_t)((group + 0x60)))) + 1;
-  return alloc;
+  return (GraphLink *)(alloc);
+
 }

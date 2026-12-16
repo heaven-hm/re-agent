@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateFenceClimb
  * Module    : human
- * Signature : uint32_t HumanPlayer_UpdateFenceClimb(double human)
+ * Signature : void HumanPlayer_UpdateFenceClimb(HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_UpdateFenceClimb(double human)
+void HumanPlayer_UpdateFenceClimb(HumanPlayer * h)
 {
+  double human = (double)igi_guest_addr((const void *)(h));
   float * floatPtr1;
   CodePointer * charPtr2;
   double doubleValue3;
@@ -38,7 +39,7 @@ uint32_t HumanPlayer_UpdateFenceClimb(double human)
   float localVar_4;
 
   floatValue4 = human;
-  climbObject = Human_GetClimbObject(human);
+  climbObject = Human_GetClimbObject((Human *)(uintptr_t)(human));
   if (*(char *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0xd90)) != '\0') {
     localVar_34 = *(double *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x20)) - *(double *)(climbObject + 0x20);
     floatPtr1 = (float *)(climbObject + 0x70);
@@ -88,10 +89,10 @@ uint32_t HumanPlayer_UpdateFenceClimb(double human)
     localVar_34 = localVar_1c + *(double *)(climbObject + 0x20);
     localVar_2c = localVar_2c + *(double *)(climbObject + 0x28);
     localVar_24 = localVar_24 + *(double *)(climbObject + 0x30);
-    Human_SetPosition(floatValue4,&localVar_34);
-    Matrix_GetEuler(floatPtr1,localVar_38,localVar_3c,&human);
+    Human_SetPosition((Human *)(uintptr_t)(floatValue4), (double *)(uintptr_t)(&localVar_34));
+    Matrix_GetEuler((const Matrix *)(uintptr_t)(floatPtr1), (float *)(uintptr_t)(localVar_38), (float *)(uintptr_t)(localVar_3c), (float *)(uintptr_t)(&human));
     human = human + localVar_40;
-    Human_SetYaw(floatValue4,human);
+    Human_SetYaw((Human *)(uintptr_t)(floatValue4), (float)(human));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x664)) = 0;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x668)) = 0;
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x66c)) = 0;
@@ -100,22 +101,22 @@ uint32_t HumanPlayer_UpdateFenceClimb(double human)
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x678)) = 0;
     *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0xd90)) = 0;
     *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0xd91)) = 1;
-    Human_BeginUse(floatValue4);
-    Human_FreezeView(floatValue4);
-    HumanView_ClearAngles(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4ec)));
-    HumanView_LockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4ec)));
-    Human_DisableCollision(floatValue4);
-    Human_HideShadow(floatValue4);
-    Human_LeaveGround(floatValue4);
-    Human_SetExactMotion(floatValue4);
-    HumanViewCam(floatValue4,3);
-    HumanPlayer_SetFlagD44(floatValue4);
+    Human_BeginUse((Human *)(uintptr_t)(floatValue4));
+    Human_FreezeView((Human *)(uintptr_t)(floatValue4));
+    HumanView_ClearAngles((HumanView *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4ec))));
+    HumanView_LockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4ec))));
+    Human_DisableCollision((Human *)(uintptr_t)(floatValue4));
+    Human_HideShadow((Human *)(uintptr_t)(floatValue4));
+    Human_LeaveGround((Human *)(uintptr_t)(floatValue4));
+    Human_SetExactMotion((Human *)(uintptr_t)(floatValue4));
+    HumanViewCam((Human *)(uintptr_t)(floatValue4), (int)(3));
+    HumanPlayer_SetFlagD44((HumanPlayer *)(uintptr_t)(floatValue4));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2fc));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2fc)) = 0x29;
     charPtr2 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue4 + 0x2f0)) + 0xa4));
     *(CodePointer **)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x300)) = charPtr2;
     (*charPtr2)((int32_t)floatValue4 + 0x2ec,floatValue4);
-    return 0;
+    return;
   }
   if (*(char *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0xd92)) == '\0') {
     localVar_1c = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0xfc))) << 32) | ((uint64_t)(0xd) & 0xFFFFFFFFULL)));
@@ -123,29 +124,30 @@ uint32_t HumanPlayer_UpdateFenceClimb(double human)
     position = DynCubeObj_GetPosition(floatValue4);
     localVar_c = (double)((uint64_t)(((uint64_t)(floatValue4) << 32) | ((uint64_t)(position) & 0xFFFFFFFFULL)));
     localVar_4 = floatValue4;
-    HumanAI_Broadcast(&localVar_1c);
+    HumanAI_Broadcast((AIMessage *)(uintptr_t)(&localVar_1c));
   }
   else {
     *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0xd92)) = 0;
     *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0xd91)) = 0;
-    Human_EndUse(floatValue4);
-    Human_UnfreezeView(floatValue4);
-    HumanView_UnlockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4ec)));
-    Human_ShowShadow(floatValue4);
-    Human_EnableCollision(floatValue4);
-    Human_ClearExactMotion(floatValue4);
-    HumanViewCam(floatValue4,1);
-    HumanPlayer_ClearFlagD44(floatValue4);
+    Human_EndUse((Human *)(uintptr_t)(floatValue4));
+    Human_UnfreezeView((Human *)(uintptr_t)(floatValue4));
+    HumanView_UnlockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x4ec))));
+    Human_ShowShadow((Human *)(uintptr_t)(floatValue4));
+    Human_EnableCollision((Human *)(uintptr_t)(floatValue4));
+    Human_ClearExactMotion((Human *)(uintptr_t)(floatValue4));
+    HumanViewCam((Human *)(uintptr_t)(floatValue4), (int)(1));
+    HumanPlayer_ClearFlagD44((HumanPlayer *)(uintptr_t)(floatValue4));
     Human_SetClimbObject(floatValue4,0);
-    Human_PlayAnimSlot(floatValue4,0,0);
+    Human_PlayAnimSlot((Human *)(uintptr_t)(floatValue4), (int)(0), (float)(0));
     if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2f4)) & 0x20000) != 0) {
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2fc));
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2fc)) = 0x2f;
       charPtr2 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue4 + 0x2f0)) + 0xbc));
       *(CodePointer **)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x300)) = charPtr2;
       (*charPtr2)((int32_t)floatValue4 + 0x2ec,floatValue4);
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

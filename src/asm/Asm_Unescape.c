@@ -3,7 +3,7 @@
  *
  * Name      : Asm_Unescape
  * Module    : asm
- * Signature : uint32_t Asm_Unescape(uint8_t * destination, char * source)
+ * Signature : void Asm_Unescape(char * dst, const char * src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "asm.h"
 
-uint32_t Asm_Unescape(uint8_t * destination, char * source)
+void Asm_Unescape(char * dst, const char * src)
 {
+  uint8_t * destination = (uint8_t *)igi_ptr((uintptr_t)(dst));
+  char * source = (char *)igi_ptr((uintptr_t)(src));
   char charValue1;
   int32_t intValue2;
   char * charPtr3;
@@ -24,7 +26,7 @@ uint32_t Asm_Unescape(uint8_t * destination, char * source)
   intValue2 = 0;
   if (source[1] == '\"') {
     *destination = 0;
-    return 0;
+    return;
   }
   do {
     charPtr3 = source + 1;
@@ -51,5 +53,6 @@ uint32_t Asm_Unescape(uint8_t * destination, char * source)
     source = charPtr3;
   } while (charPtr3[1] != '\"');
   destination[intValue2] = 0;
-  return 0;
+  return;
+
 }

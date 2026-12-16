@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Chase
  * Module    : vehicle
- * Signature : uint32_t CarAI_Chase(int32_t aiState)
+ * Signature : void CarAI_Chase(CarAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_Chase(int32_t aiState)
+void CarAI_Chase(CarAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   uint32_t * uintPtr1;
   float floatValue2;
   bool byteValue3;
@@ -42,12 +43,12 @@ uint32_t CarAI_Chase(int32_t aiState)
   byteValue3 = *(float *)(aiState + 0x6c) == 0.0;
   stackInt_5c = aiState;
   apdStack_70[4] = (double *)0x42631a;
-  carPos = (double *)CarAI_GetCarPos();
+  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)((CarAI *)0));
   intValue8 = *(int32_t *)(aiState + 0x4c);
   apdStack_70[4] = *(double **)(aiState + 0x68);
   apdStack_70[3] = &localVar_18;
   apdStack_70[2] = (double *)0x426330;
-  Graph_GetNodePos();
+  Graph_GetNodePos((Vec3d *)(uintptr_t)((Vec3d *)0), (GraphNode *)(uintptr_t)((GraphNode *)0));
   localVar_48 = localVar_18 - *carPos;
   apdStack_70[2] = &localVar_48;
   localVar_40 = localVar_10 - carPos[1];
@@ -122,7 +123,7 @@ uint32_t CarAI_Chase(int32_t aiState)
   else {
     stackInt_5c = aiState;
     apdStack_70[4] = (double *)0x4264b1;
-    chaseSpeed = (long double)CarAI_GetChaseSpeed();
+    chaseSpeed = (long double)CarAI_GetChaseSpeed((CarAI *)(uintptr_t)((CarAI *)0));
   }
   *(float *)(aiState + 100) = (float)chaseSpeed;
 label_004264b7:
@@ -131,16 +132,17 @@ label_004264b7:
   apdStack_70[3] = (double *)(aiState + 0x58);
   apdStack_70[2] = (double *)0x4264c5;
   apdStack_70[4] = (double *)uintPtr1;
-  CarAI_GetPedals();
+  CarAI_GetPedals((float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (CarAI *)(uintptr_t)((CarAI *)0));
   if (byteValue3) {
     if (floatValue2 < 0.0) {
       floatValue2 = -floatValue2;
     }
     if (0.17453294 < floatValue2) {
       *uintPtr1 = 0;
-      return 0;
+      return;
     }
   }
   *uintPtr1 = *(uint32_t *)(aiState + 0x70);
-  return 0;
+  return;
+
 }

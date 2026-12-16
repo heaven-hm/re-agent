@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Expression
  * Module    : script
- * Signature : uint32_t QscGen_Expression(int32_t filePtr, uint8_t * entry)
+ * Signature : void QscGen_Expression(void * f, Expr * e)
  * Evidence  : CFG gate PASS, structural score 0.9, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t QscGen_Expression(int32_t filePtr, uint8_t * entry)
+void QscGen_Expression(void * f, Expr * e)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(e));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
@@ -25,111 +27,111 @@ uint32_t QscGen_Expression(int32_t filePtr, uint8_t * entry)
 
   uintValue4 = filePtr;
   if (entry == (uint8_t *)0x0) {
-    return 0;
+    return;
   }
   do {
     switch(igi_float_bits(*entry)) {
     case 1065353216u:
-      QscGen_WriteOpcode(2,filePtr);
-      QscGen_WriteInt(filePtr,*(uint32_t *)(entry + 8));
-      QscGen_WriteNewline(filePtr);
-      return 0;
+      QscGen_WriteOpcode((int)(2), (void *)(uintptr_t)(filePtr));
+      QscGen_WriteInt((void *)(uintptr_t)(filePtr), (int)(*(uint32_t *)(entry + 8)));
+      QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
+      return;
     case 1073741824u:
-      QscGen_WriteOpcode(7,filePtr);
-      QscGen_WriteString(filePtr,*(uint32_t *)(entry + 8));
-      QscGen_WriteNewline(filePtr);
-      return 0;
+      QscGen_WriteOpcode((int)(7), (void *)(uintptr_t)(filePtr));
+      QscGen_WriteString((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(*(uint32_t *)(entry + 8)));
+      QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
+      return;
     case 1077936128u:
-      QscGen_WriteOpcode(5,filePtr);
+      QscGen_WriteOpcode((int)(5), (void *)(uintptr_t)(filePtr));
       QscGen_WriteFloat(filePtr,*(uint32_t *)(entry + 8),*(uint32_t *)(entry + 0xc));
-      QscGen_WriteNewline(filePtr);
-      return 0;
+      QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
+      return;
     case 1082130432u:
     case 1084227584u:
-      QscGen_WriteOpcode(0xb,filePtr);
-      QscGen_WriteText(filePtr,*(uint32_t *)(entry + 0x10));
-      QscGen_WriteNewline(filePtr);
+      QscGen_WriteOpcode((int)(0xb), (void *)(uintptr_t)(filePtr));
+      QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(*(uint32_t *)(entry + 0x10)));
+      QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
       ptrVal1 = *(int32_t **)(entry + 0xc);
       if (ptrVal1 == (int32_t *)0x0) {
-        return 0;
+        return;
       }
       intValue2 = *ptrVal1;
-      QscGen_WriteOpcode(0x18,filePtr);
-      QscGen_WriteText(filePtr,&globalData_00547a4c);
+      QscGen_WriteOpcode((int)(0x18), (void *)(uintptr_t)(filePtr));
+      QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(&globalData_00547a4c));
       intValue3 = 0;
       filePtr = 0;
       if (0 < intValue2) {
         do {
           if (4 < filePtr) {
             filePtr = 0;
-            QscGen_WriteNewline(uintValue4);
-            QscGen_WriteIndent(uintValue4);
+            QscGen_WriteNewline((void *)(uintptr_t)(uintValue4));
+            QscGen_WriteIndent((void *)(uintptr_t)(uintValue4));
           }
-          QscGen_MakeLabel(localVar_40,&globalPointer_globalData_00547a48,*(uint32_t *)(ptrVal1[2] + intValue3 * 4));
-          QscGen_WriteText(uintValue4,localVar_40);
+          QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalPointer_globalData_00547a48), (const void *)(uintptr_t)(*(uint32_t *)(ptrVal1[2] + intValue3 * 4)));
+          QscGen_WriteText((void *)(uintptr_t)(uintValue4), (const char *)(uintptr_t)(localVar_40));
           if (intValue3 < intValue2 + -1) {
-            QscGen_WriteText(uintValue4,&globalData_00547a44);
+            QscGen_WriteText((void *)(uintptr_t)(uintValue4), (const char *)(uintptr_t)(&globalData_00547a44));
           }
           intValue3 = intValue3 + 1;
           filePtr = filePtr + 1;
         } while (intValue3 < intValue2);
       }
-      QscGen_WriteText(uintValue4,&globalData_00547a40);
-      QscGen_WriteNewline(uintValue4);
-      QscGen_MakeLabel(localVar_40,&globalData_00547a3c,ptrVal1);
-      QscGen_WriteOpcode(0x14,uintValue4);
-      QscGen_WriteText(uintValue4,localVar_40);
-      QscGen_WriteNewline(uintValue4);
+      QscGen_WriteText((void *)(uintptr_t)(uintValue4), (const char *)(uintptr_t)(&globalData_00547a40));
+      QscGen_WriteNewline((void *)(uintptr_t)(uintValue4));
+      QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalData_00547a3c), (const void *)(uintptr_t)(ptrVal1));
+      QscGen_WriteOpcode((int)(0x14), (void *)(uintptr_t)(uintValue4));
+      QscGen_WriteText((void *)(uintptr_t)(uintValue4), (const char *)(uintptr_t)(localVar_40));
+      QscGen_WriteNewline((void *)(uintptr_t)(uintValue4));
       intValue3 = 0;
       if (0 < intValue2) {
         do {
-          QscGen_MakeLabel(localVar_40,&globalPointer_globalData_00547a48,*(uint32_t *)(ptrVal1[2] + intValue3 * 4));
-          QscGen_WriteText(uintValue4,localVar_40);
-          QscGen_WriteText(uintValue4,&globalData_005479e8);
-          QscGen_WriteNewline(uintValue4);
+          QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalPointer_globalData_00547a48), (const void *)(uintptr_t)(*(uint32_t *)(ptrVal1[2] + intValue3 * 4)));
+          QscGen_WriteText((void *)(uintptr_t)(uintValue4), (const char *)(uintptr_t)(localVar_40));
+          QscGen_WriteText((void *)(uintptr_t)(uintValue4), (const char *)(uintptr_t)(&globalData_005479e8));
+          QscGen_WriteNewline((void *)(uintptr_t)(uintValue4));
           ((uint32_t (*)())QscGen_Expression)(uintValue4,*(uint32_t *)(ptrVal1[2] + intValue3 * 4));
-          QscGen_WriteOpcode(0,uintValue4);
-          QscGen_WriteNewline(uintValue4);
+          QscGen_WriteOpcode((int)(0), (void *)(uintptr_t)(uintValue4));
+          QscGen_WriteNewline((void *)(uintptr_t)(uintValue4));
           intValue3 = intValue3 + 1;
         } while (intValue3 < intValue2);
       }
-      QscGen_MakeLabel(localVar_40,&globalData_00547a3c,ptrVal1);
-      QscGen_WriteText(uintValue4,localVar_40);
-      QscGen_WriteText(uintValue4,&globalData_005479e8);
-      QscGen_WriteNewline(uintValue4);
-      return 0;
+      QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalData_00547a3c), (const void *)(uintptr_t)(ptrVal1));
+      QscGen_WriteText((void *)(uintptr_t)(uintValue4), (const char *)(uintptr_t)(localVar_40));
+      QscGen_WriteText((void *)(uintptr_t)(uintValue4), (const char *)(uintptr_t)(&globalData_005479e8));
+      QscGen_WriteNewline((void *)(uintptr_t)(uintValue4));
+      return;
     case 1086324736u:
       entry = *(uint8_t **)(entry + 8);
       if (entry == (uint8_t *)0x0) {
-        return 0;
+        return;
       }
       break;
     case 1088421888u:
       ((uint32_t (*)())QscGen_Expression)(filePtr,*(uint32_t *)(entry + 8));
-      QscGen_WriteOpcode(0x15,filePtr);
-      QscGen_MakeLabel(localVar_40,&globalData_00547a38,*(uint32_t *)(entry + 0x1c));
-      QscGen_WriteText(filePtr,localVar_40);
-      QscGen_WriteNewline(filePtr);
+      QscGen_WriteOpcode((int)(0x15), (void *)(uintptr_t)(filePtr));
+      QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalData_00547a38), (const void *)(uintptr_t)(*(uint32_t *)(entry + 0x1c)));
+      QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(localVar_40));
+      QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
       ((uint32_t (*)())QscGen_Expression)(filePtr,*(uint32_t *)(entry + 0x18));
-      QscGen_WriteOpcode(0x14,filePtr);
-      QscGen_MakeLabel(localVar_40,&globalData_00547a34,entry);
-      QscGen_WriteText(filePtr,localVar_40);
-      QscGen_MakeLabel(localVar_40,&globalData_00547a38,*(uint32_t *)(entry + 0x1c));
-      QscGen_WriteText(filePtr,localVar_40);
-      QscGen_WriteNewline(filePtr);
+      QscGen_WriteOpcode((int)(0x14), (void *)(uintptr_t)(filePtr));
+      QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalData_00547a34), (const void *)(uintptr_t)(entry));
+      QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(localVar_40));
+      QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalData_00547a38), (const void *)(uintptr_t)(*(uint32_t *)(entry + 0x1c)));
+      QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(localVar_40));
+      QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
       ((uint32_t (*)())QscGen_Expression)(filePtr,*(uint32_t *)(entry + 0x1c));
-      QscGen_MakeLabel(localVar_40,&globalData_00547a34,entry);
-      QscGen_WriteText(filePtr,localVar_40);
-      QscGen_WriteText(filePtr,&globalData_005479e8);
-      QscGen_WriteNewline(filePtr);
-      return 0;
+      QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalData_00547a34), (const void *)(uintptr_t)(entry));
+      QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(localVar_40));
+      QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(&globalData_005479e8));
+      QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
+      return;
     case 1090519040u:
       if (*(int32_t *)(entry + 0x18) != 0) {
         ((uint32_t (*)())QscGen_Expression)(filePtr,*(int32_t *)(entry + 0x18));
       }
       if (entry[1] == '\x18') {
-        QscGen_WriteOpcode(0x12,filePtr);
-        QscGen_WriteNewline(filePtr);
+        QscGen_WriteOpcode((int)(0x12), (void *)(uintptr_t)(filePtr));
+        QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
       }
       if (*(int32_t *)(entry + 0x1c) != 0) {
         ((uint32_t (*)())QscGen_Expression)(filePtr,*(int32_t *)(entry + 0x1c));
@@ -154,7 +156,7 @@ uint32_t QscGen_Expression(int32_t filePtr, uint8_t * entry)
         uintValue4 = 0x1c;
         break;
       default:
-        Error_Show(string_Unknown_operator_in_expression_00547a14);
+        Error_Show((const char *)(uintptr_t)(string_Unknown_operator_in_expression_00547a14));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -208,15 +210,16 @@ uint32_t QscGen_Expression(int32_t filePtr, uint8_t * entry)
       case 0x1c:
         uintValue4 = 0x22;
       }
-      QscGen_WriteOpcode(uintValue4,filePtr);
+      QscGen_WriteOpcode((int)(uintValue4), (void *)(uintptr_t)(filePtr));
 switchTable_004bc632_caseD_18:
-      QscGen_WriteNewline(filePtr);
-      return 0;
+      QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
+      return;
     default:
-      Error_Show(string_Unknown_expression_type_005479fc);
+      Error_Show((const char *)(uintptr_t)(string_Unknown_expression_type_005479fc));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
   } while( true );
+
 }

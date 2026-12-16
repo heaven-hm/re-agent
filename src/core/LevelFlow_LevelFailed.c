@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_LevelFailed
  * Module    : core
- * Signature : uint32_t LevelFlow_LevelFailed(int32_t * resultOut)
+ * Signature : ScriptValue * LevelFlow_LevelFailed(ScriptValue * ret)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_LevelFailed(int32_t * resultOut)
+ScriptValue * LevelFlow_LevelFailed(ScriptValue * ret)
 {
+  int32_t * resultOut = (int32_t *)igi_ptr((uintptr_t)(ret));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t aiStack_18 [2];
@@ -32,5 +33,6 @@ uint32_t LevelFlow_LevelFailed(int32_t * resultOut)
     ptrVal2 = ptrVal2 + 1;
     resultOut = resultOut + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

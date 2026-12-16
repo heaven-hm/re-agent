@@ -24,10 +24,10 @@ uint32_t Sound_PlayName(uint32_t name, uint32_t flags, uint32_t * params)
   uint32_t localVar_58 [22];
 
   if (globalData_00a5e60a == '\0') {
-    hBucket = Sound_HashBucket(name);
+    hBucket = Sound_HashBucket((char *)(uintptr_t)(name));
     hName = Sound_HashName(name);
     if (params == (uint32_t *)0x0) {
-      SoundParams_Init(localVar_58);
+      SoundParams_Init((SoundParams *)(uintptr_t)(localVar_58));
     }
     else {
       uintPtr4 = localVar_58;
@@ -39,7 +39,7 @@ uint32_t Sound_PlayName(uint32_t name, uint32_t flags, uint32_t * params)
     }
     intValue3 = globalData_00a5e5f8;
     globalData_00a5e5f8 = globalData_00a5e5f8 + 1;
-    SoundInst_Request(intValue3,hBucket,hName,flags | 1,localVar_58);
+    SoundInst_Request((int)(intValue3), (int)(hBucket), (int)(hName), (uint32_t)(flags | 1), (const SoundParams *)(uintptr_t)(localVar_58));
   }
   return 0;
 }

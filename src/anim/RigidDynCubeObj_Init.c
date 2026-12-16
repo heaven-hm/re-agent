@@ -17,7 +17,7 @@
 
 uint32_t RigidDynCubeObj_Init(uint32_t unk68, int32_t object, uint32_t model)
 {
-  DynCubeObj_ClearRenderData(object);
+  DynCubeObj_ClearRenderData((DynCubeObj *)(uintptr_t)(object));
   *(uint32_t *)(object + 0x68) = unk68;
   *(uint32_t *)(object + 0x6c) = model;
   *(uint32_t *)(object + 0x70) = 0x3f800000;

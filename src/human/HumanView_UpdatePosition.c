@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_UpdatePosition
  * Module    : human
- * Signature : uint32_t HumanView_UpdatePosition(int32_t vector)
+ * Signature : void HumanView_UpdatePosition(HumanView * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanView_UpdatePosition(int32_t vector)
+void HumanView_UpdatePosition(HumanView * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -26,7 +27,7 @@ uint32_t HumanView_UpdatePosition(int32_t vector)
   double localVar_8;
 
   if (*(char *)(vector + 0xd9) != '\0') {
-    HumanView_GetEye(&localVar_18,vector);
+    HumanView_GetEye((double *)(uintptr_t)(&localVar_18), (HumanView *)(uintptr_t)(vector));
     floatValue1 = *(float *)(vector + 0x1f0);
     floatValue2 = *(float *)(vector + 500);
     floatValue3 = *(float *)(vector + 0x1f8);
@@ -42,5 +43,6 @@ uint32_t HumanView_UpdatePosition(int32_t vector)
     world = Game_GetWorld(vector,&localVar_18,*(uint32_t *)(vector + 0xa0));
     DynCube_Move(world);
   }
-  return 0;
+  return;
+
 }

@@ -29,11 +29,11 @@ uint32_t MenuUI_Processglowspr(int32_t param1, uint32_t param2)
   *(uint32_t *)(param1 + 0x28) = 0;
   *(uint32_t *)(param1 + 0x2c) = 0;
   if (*(int32_t *)(param1 + 0x44) != 0) {
-    font = MenuManager_FindFont(*(int32_t *)(param1 + 0x44),param1 + 0x94);
-    sprite = MenuManager_FindSprite(*(uint32_t *)(param1 + 0x44),string_glow_spr_0053b758);
+    font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*(int32_t *)(param1 + 0x44)), (const char *)(uintptr_t)(param1 + 0x94));
+    sprite = MenuManager_FindSprite((MenuManager *)(uintptr_t)(*(uint32_t *)(param1 + 0x44)), (const char *)(uintptr_t)(string_glow_spr_0053b758));
     *(uint32_t *)(param1 + 0x16c) = sprite;
     if (*(int32_t *)(param1 + 0x114) != 0) {
-      Text_Free(*(int32_t *)(param1 + 0x114));
+      Text_Free((Text *)(uintptr_t)(*(int32_t *)(param1 + 0x114)));
       *(uint32_t *)(param1 + 0x114) = 0;
     }
     if (font != 0) {
@@ -43,18 +43,17 @@ uint32_t MenuUI_Processglowspr(int32_t param1, uint32_t param2)
       mode2 = Display_GetMode();
       mode2 = *(int32_t *)(mode2 + 8);
       intValue2 = *(int32_t *)(param1 + 0x24);
-      sprite = MenuManager_GetString(*(uint32_t *)(param1 + 0x44),param1 + 0x54);
-      font = Text_New(font,(float)((mode >> 1) + -0x140 + intValue1),
-                       (float)((mode2 >> 1) + -0xf0 + intValue2),sprite);
+      sprite = MenuManager_GetString((MenuManager *)(uintptr_t)(*(uint32_t *)(param1 + 0x44)), (const char *)(uintptr_t)(param1 + 0x54));
+      font = Text_New((Sprite *)(uintptr_t)(font), (float)((float)((mode >> 1) + -0x140 + intValue1)), (float)((float)((mode2 >> 1) + -0xf0 + intValue2)), (const char *)(uintptr_t)(sprite));
       *(int32_t *)(param1 + 0x114) = font;
       *(uint32_t *)(font + 0x20) = 0;
-      sprite = Text_GetWidth(*(uint32_t *)(param1 + 0x114));
+      sprite = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(param1 + 0x114)));
       *(uint32_t *)(param1 + 0x28) = sprite;
-      sprite = Text_GetHeight(*(uint32_t *)(param1 + 0x114));
+      sprite = Text_GetHeight((Text *)(uintptr_t)(*(uint32_t *)(param1 + 0x114)));
       *(uint32_t *)(param1 + 0x2c) = sprite;
     }
   }
-  VarString_Bind((int32_t *)(param1 + 0x11c),param1);
+  VarString_Bind((VarString *)(uintptr_t)((int32_t *)(param1 + 0x11c)), (Task *)(uintptr_t)(param1));
   if (*(int32_t *)(param1 + 0x11c) != 0) {
     *(uint8_t *)(param1 + 0x4c) = 1;
   }

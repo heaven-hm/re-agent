@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_RegisterModeCB
  * Module    : render
- * Signature : uint32_t TransContext_RegisterModeCB(uint32_t * mode)
+ * Signature : void TransContext_RegisterModeCB(const int * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t TransContext_RegisterModeCB(uint32_t * mode)
+void TransContext_RegisterModeCB(const int * arg1)
 {
+  uint32_t * mode = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   RenderMode_SetMethod(*mode,globalData_00543a68,TransContext_DrawPrim);
-  return 0;
+  return;
+
 }

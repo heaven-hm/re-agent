@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_Delete
  * Module    : introscreen
- * Signature : uint32_t IntroScreen_Delete(int32_t text)
+ * Signature : void IntroScreen_Delete(IntroScreen * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "introscreen.h"
 
-uint32_t IntroScreen_Delete(int32_t text)
+void IntroScreen_Delete(IntroScreen * s)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x30)))) != 0) {
-    Resource_Flush(*((int32_t *)igi_ptr((uintptr_t)((text + 0x30)))));
+    Resource_Flush((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((text + 0x30))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x2c)))) != 0) {
-    Movie_Close(*((int32_t *)igi_ptr((uintptr_t)((text + 0x2c)))));
+    Movie_Close((Movie *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((text + 0x2c))))));
   }
-  return 0;
+  return;
+
 }

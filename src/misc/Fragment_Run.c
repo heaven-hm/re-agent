@@ -3,7 +3,7 @@
  *
  * Name      : Fragment_Run
  * Module    : misc
- * Signature : uint32_t Fragment_Run(int32_t filePtr)
+ * Signature : void Fragment_Run(Fragment * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "misc.h"
 
-uint32_t Fragment_Run(int32_t filePtr)
+void Fragment_Run(Fragment * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   uint32_t type;
 
   if (*(int32_t *)(filePtr + 0x104) != 0) {
-    Fragment_Smoke(filePtr);
+    Fragment_Smoke((Fragment *)(uintptr_t)(filePtr));
   }
   type = SimpointObj_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(filePtr);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLightReflector_Create
  * Module    : world
- * Signature : uint32_t AlarmLightReflector_Create(int32_t task, uint32_t * valueA)
+ * Signature : void AlarmLightReflector_Create(Reflector * t, MagicCreateArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t AlarmLightReflector_Create(int32_t task, uint32_t * valueA)
+void AlarmLightReflector_Create(Reflector * t, MagicCreateArg * a)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   uint32_t uintValue2;
   int32_t find;
@@ -38,9 +40,9 @@ uint32_t AlarmLightReflector_Create(int32_t task, uint32_t * valueA)
     uintPtr4 = uintPtr4 + 1;
     uintPtr5 = uintPtr5 + 1;
   }
-  find = VirModel_Find(*valueA);
+  find = VirModel_Find((const char *)(uintptr_t)(*valueA));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*valueA);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *valueA);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -76,5 +78,6 @@ uint32_t AlarmLightReflector_Create(int32_t task, uint32_t * valueA)
   *(uint32_t *)(task + 0x130) = uintValue2;
   RigidDynCubeObj_CreateMagicObjs(task,task,uintValue2);
   *(uint32_t *)(task + 0x138) = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Draw_RectGradient
  * Module    : draw
- * Signature : uint32_t Draw_RectGradient(double coordX, double coordY, double weight, double handle, double row0, double group0, double vecB0, double row1, double group1, double vecB1, double row2, double group2, double vecB2, double row3, double group3, double vecB3, uint32_t argValue0, uint32_t argValue1, uint32_t argValue2, uint32_t argValue3, uint32_t coordZ, uint32_t unk4, uint32_t unk8)
+ * Signature : void Draw_RectGradient(float x, float y, float w, float h, float r0, float g0, float b0, float r1, float g1, float b1, float r2, float g2, float b2, float r3, float g3, float b3, float a0, float a1, float a2, float a3, float z, int arg22, int arg23)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,31 @@
  */
 #include "draw.h"
 
-uint32_t Draw_RectGradient(double coordX, double coordY, double weight, double handle, double row0, double group0, double vecB0, double row1, double group1, double vecB1, double row2, double group2, double vecB2, double row3, double group3, double vecB3, uint32_t argValue0, uint32_t argValue1, uint32_t argValue2, uint32_t argValue3, uint32_t coordZ, uint32_t unk4, uint32_t unk8)
+void Draw_RectGradient(float x, float y, float w, float h, float r0, float g0, float b0, float r1, float g1, float b1, float r2, float g2, float b2, float r3, float g3, float b3, float a0, float a1, float a2, float a3, float z, int arg22, int arg23)
 {
+  double coordX = (double)(x);
+  double coordY = (double)(y);
+  double weight = (double)(w);
+  double handle = (double)(h);
+  double row0 = (double)(r0);
+  double group0 = (double)(g0);
+  double vecB0 = (double)(b0);
+  double row1 = (double)(r1);
+  double group1 = (double)(g1);
+  double vecB1 = (double)(b1);
+  double row2 = (double)(r2);
+  double group2 = (double)(g2);
+  double vecB2 = (double)(b2);
+  double row3 = (double)(r3);
+  double group3 = (double)(g3);
+  double vecB3 = (double)(b3);
+  uint32_t argValue0 = (uint32_t)(a0);
+  uint32_t argValue1 = (uint32_t)(a1);
+  uint32_t argValue2 = (uint32_t)(a2);
+  uint32_t argValue3 = (uint32_t)(a3);
+  uint32_t coordZ = (uint32_t)(z);
+  uint32_t unk4 = (uint32_t)(arg22);
+  uint32_t unk8 = (uint32_t)(arg23);
   uint32_t localVar_a4;
   uint32_t localVar_a0;
   uint32_t localVar_9c;
@@ -103,5 +126,6 @@ uint32_t Draw_RectGradient(double coordX, double coordY, double weight, double h
   localVar_24 = localVar_6c;
   localVar_20 = localVar_44;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_a4);
-  return 0;
+  return;
+
 }

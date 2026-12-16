@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_New
  * Module    : render
- * Signature : uint32_t Sprite_New(uint32_t name)
+ * Signature : Sprite * Sprite_New(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "render.h"
 
-uint32_t Sprite_New(uint32_t name)
+Sprite * Sprite_New(const char * arg1)
 {
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t alloc;
   int32_t intValue2;
 
   alloc = Mem_Alloc(0x18,4);
   intValue2 = Sprite_Load(alloc,name);
   if (intValue2 == 0) {
-    Mem_Free(alloc);
-    return 0;
+    Mem_Free((void *)(uintptr_t)(alloc));
+    return (Sprite *)igi_guest_ptr((uint32_t)(0));
   }
-  return alloc;
+  return (Sprite *)igi_guest_ptr((uint32_t)(alloc));
+
 }

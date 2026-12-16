@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Draw
  * Module    : menu
- * Signature : uint32_t SlideBar_Draw(int32_t slideBar)
+ * Signature : void SlideBar_Draw(SlideBar * sb)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_Draw(int32_t slideBar)
+void SlideBar_Draw(SlideBar * sb)
 {
+  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(sb));
   int32_t * ptrVal1;
   char charValue2;
   int32_t intValue3;
@@ -35,7 +36,7 @@ uint32_t SlideBar_Draw(int32_t slideBar)
   mode = *(int32_t *)(slideBar + 0x98);
   drawEvent2 = *(int32_t *)(slideBar + 0x9c);
   charValue2 = *(char *)(slideBar + 0xb4);
-  fade = MenuManager_GetFade(*(uint32_t *)(slideBar + 0x44));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(slideBar + 0x44)));
   floatValue4 = (float)(fade + -8) * 0.125;
   if (floatValue4 <= 0.0) {
     floatValue4 = 0.0;
@@ -68,14 +69,14 @@ uint32_t SlideBar_Draw(int32_t slideBar)
   if (mode != 0) {
     if (charValue2 == '\0') {
       stackInt_8 = 0;
-      mode = Sprite_Height(mode);
+      mode = Sprite_Height((Sprite *)(uintptr_t)(mode));
       stackInt_10 = (int32_t)(int64_t)
                        ROUND((double)(*(int32_t *)(slideBar + 0xac) - mode) *
                              *(double *)(slideBar + 0xa0));
       slideBar = stackInt_10;
     }
     else {
-      mode = Sprite_Width(mode);
+      mode = Sprite_Width((Sprite *)(uintptr_t)(mode));
       ptrVal1 = (int32_t *)(slideBar + 0xac);
       slideBar = 0;
       stackInt_8 = (int32_t)(int64_t)ROUND((double)(*ptrVal1 - mode) * *(double *)(intValue5 + 0xa0));
@@ -83,11 +84,9 @@ uint32_t SlideBar_Draw(int32_t slideBar)
     mode = Display_GetMode();
     mode = *(int32_t *)(mode + 4);
     drawEvent2 = Display_GetMode();
-    QVertex_DrawFrame(*(uint32_t *)(intValue5 + 0x94),
-                      (float)stackInt_8 + (float)((mode >> 1) + -0x140 + fade),
-                      (float)slideBar + (float)(intValue11 + -0xf0 + (*(int32_t *)(drawEvent2 + 8) >> 1)),
-                      0x43000000,0x43000000,0x43000000,floatValue4,0x3f800000,0,0x80000,0);
+    QVertex_DrawFrame((Sprite *)(uintptr_t)(*(uint32_t *)(intValue5 + 0x94)), (float)((float)stackInt_8 + (float)((mode >> 1) + -0x140 + fade)), (float)((float)slideBar + (float)(intValue11 + -0xf0 + (*(int32_t *)(drawEvent2 + 8) >> 1))), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (float)(floatValue4), (float)(0x3f800000), (int)(0), (unsigned int)(0x80000), (int)(0));
   }
-  MenuWindow_DrawEnd(intValue5,0x3f000000,floatValue4,(int32_t)*(char *)(intValue5 + 0x4d));
-  return 0;
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(intValue5), (float)(0x3f000000), (float)(floatValue4), (int)((int32_t)*(char *)(intValue5 + 0x4d)));
+  return;
+
 }

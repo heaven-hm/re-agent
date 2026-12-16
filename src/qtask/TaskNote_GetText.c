@@ -3,7 +3,7 @@
  *
  * Name      : TaskNote_GetText
  * Module    : qtask
- * Signature : uint8_t * TaskNote_GetText(uint32_t task)
+ * Signature : const char * TaskNote_GetText(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "qtask.h"
 
-uint8_t * TaskNote_GetText(uint32_t task)
+const char * TaskNote_GetText(Task * arg1)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
   int32_t find;
 
-  find = TaskNote_Find(task);
+  find = TaskNote_Find((Task *)(uintptr_t)(task));
   if (find == 0) {
-    return &globalData_00567c74;
+    return (const char *)(&globalData_00567c74);
   }
-  return ((uint8_t *)igi_ptr((uintptr_t)((find + 0xc))));
+  return (const char *)(((uint8_t *)igi_ptr((uintptr_t)((find + 0xc)))));
+
 }

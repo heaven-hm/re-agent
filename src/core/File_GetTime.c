@@ -3,7 +3,7 @@
  *
  * Name      : File_GetTime
  * Module    : core
- * Signature : uint32_t File_GetTime(uint32_t filetime, uint32_t path)
+ * Signature : int File_GetTime(void * arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t File_GetTime(uint32_t filetime, uint32_t path)
+int File_GetTime(void * arg1, const char * arg2)
 {
+  uint32_t filetime = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg2));
   char * charPtr1;
   char charValue2;
   int32_t find;
@@ -39,8 +41,9 @@ uint32_t File_GetTime(uint32_t filetime, uint32_t path)
     intValue4 = (**(CodePointer **)(&globalData_009436f0 + find * 0x8c))(find,filetime,acStack_1ff + intValue4);
     if (intValue4 == 0) break;
     if (intValue5 == 0) {
-      return 0xffffffff;
+      return (int)(0xffffffff);
     }
   }
-  return 0;
+  return (int)(0);
+
 }

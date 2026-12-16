@@ -3,7 +3,7 @@
  *
  * Name      : Door_CreateHandler
  * Module    : world
- * Signature : uint32_t Door_CreateHandler(int32_t data)
+ * Signature : void Door_CreateHandler(Door * d)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Door_CreateHandler(int32_t data)
+void Door_CreateHandler(Door * d)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
   float floatValue1;
   uint32_t taskList0;
   uint8_t * uintPtr3;
@@ -25,8 +26,8 @@ uint32_t Door_CreateHandler(int32_t data)
   uint32_t * uintPtr6;
   long double radius;
 
-  taskList0 = Game_GetTaskList0(data);
-  QTaskList_Add(taskList0);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
   taskList0 = Game_GetWorld(data,0);
   RigidDynCubeObj_Init(taskList0);
   *(uint32_t *)(data + 0xf8) = 0;
@@ -83,9 +84,9 @@ uint32_t Door_CreateHandler(int32_t data)
   *(uint8_t *)(data + 0x198) = 0;
   *(uint8_t *)(data + 0x19d) = 0;
   *(uint8_t *)(data + 0x19e) = 0;
-  VarString_Init(data + 0x1a0);
-  VarString_Init(data + 0x1f0);
-  VarString_Init(data + 0x240);
+  VarString_Init((VarString *)(uintptr_t)(data + 0x1a0));
+  VarString_Init((VarString *)(uintptr_t)(data + 0x1f0));
+  VarString_Init((VarString *)(uintptr_t)(data + 0x240));
   *(uint8_t *)(data + 0x290) = 0;
   *(uint32_t *)(data + 0x294) = 0x40800000;
   *(uint32_t *)(data + 0x298) = 0;
@@ -99,5 +100,6 @@ uint32_t Door_CreateHandler(int32_t data)
     intValue4 = intValue4 + -1;
   } while (intValue4 != 0);
   *(uint32_t *)(uintptr_t)(int64_t)((data + 0x2e0)) = 0;
-  return 0;
+  return;
+
 }

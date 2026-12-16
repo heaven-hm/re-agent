@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_Commit
  * Module    : menu
- * Signature : uint32_t MenuItem_Commit(int32_t item, uint32_t arg)
+ * Signature : void MenuItem_Commit(MenuItem * arg1, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_Commit(int32_t item, uint32_t arg)
+void MenuItem_Commit(MenuItem * arg1, void * arg2)
 {
+  int32_t item = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t * ptrVal1;
   uint8_t uintValue2;
   uint32_t commitEvent;
@@ -30,7 +32,7 @@ uint32_t MenuItem_Commit(int32_t item, uint32_t arg)
   *(uint8_t *)(item + 0x4e) = uintValue2;
   if ((*uintPtr4 == 0) || (uintPtr4 == (uint32_t *)0x0)) {
     *(uint8_t *)(item + 0x4d) = 0;
-    return 0;
+    return;
   }
   do {
     ptrVal1 = (int32_t *)*uintPtr4;
@@ -50,5 +52,6 @@ uint32_t MenuItem_Commit(int32_t item, uint32_t arg)
     uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
   } while (uintPtr4 != (uint32_t *)0x0);
   *(uint8_t *)(item + 0x4d) = 0;
-  return 0;
+  return;
+
 }

@@ -190,7 +190,7 @@ uint32_t Coll_DropPointsMat(int32_t task, int32_t results, uint32_t * points, in
   if (0x10 < intValue6) {
     intValue6 = 0x10;
   }
-  uintValue4 = Coll_Descend(task,&localVar_68,&localVar_68,points,intValue6);
+  uintValue4 = Coll_Descend((Terrain *)(uintptr_t)(task), (CollCursor *)(uintptr_t)(&localVar_68), (CollCursor *)(uintptr_t)(&localVar_68), (const Vec3d *)(uintptr_t)(points), (int)(intValue6));
   _local_14 = ((uint64_t)(((uint64_t)(uintValue4) << 32) | ((uint64_t)(localVar_14) & 0xFFFFFFFFULL)));
   if ((flags & 0x7fffffff) != 0) {
     Coll_Lines(task,results,points,localVar_350,count,unknownValue,unk2,flags & 0x7fffffff);
@@ -206,7 +206,7 @@ uint32_t Coll_DropPointsMat(int32_t task, int32_t results, uint32_t * points, in
       }
       intValue6 = (int32_t)localVar_c;
       localVar_c = (int64_t)ROUND(*doublePtr8);
-      intValue6 = Coll_VerticalHit(localVar_d8,&localVar_68,deltaZ + -2,0.0 < *doublePtr8,intValue6,stackInt_10,1);
+      intValue6 = Coll_VerticalHit((CollHit *)(uintptr_t)(localVar_d8), (CollCursor *)(uintptr_t)(&localVar_68), (const Vec3d *)(uintptr_t)(deltaZ + -2), (int)(0.0 < *doublePtr8), (int)(intValue6), (int)(stackInt_10), (int)(1));
       if (intValue6 != 0) {
         if (*(int32_t *)(doublePtr3 + 8) != 0) {
           doubleValue1 = *deltaZ - localVar_c0;

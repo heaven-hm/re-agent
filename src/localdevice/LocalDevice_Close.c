@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Close
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_Close(uint32_t dev, int32_t filePtr)
+ * Signature : int LocalDevice_Close(int arg1, LocalFile * f)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,12 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_Close(uint32_t dev, int32_t filePtr)
+int LocalDevice_Close(int arg1, LocalFile * f)
 {
+  uint32_t dev = (uint32_t)(arg1);
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0xa8)))) = 0;
   Crt_FileClose(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))));
-  return 0;
+  return (int)(0);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_SetPhysType
  * Module    : physics
- * Signature : uint32_t PhysicsObj_SetPhysType(int32_t object, int32_t phys)
+ * Signature : void PhysicsObj_SetPhysType(PhysObj * o, PhysType * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_SetPhysType(int32_t object, int32_t phys)
+void PhysicsObj_SetPhysType(PhysObj * o, PhysType * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t phys = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t size;
@@ -30,16 +32,16 @@ uint32_t PhysicsObj_SetPhysType(int32_t object, int32_t phys)
 
   intValue2 = object;
   if (phys == 0) {
-    Body_SetBox(object + 0xf0,0x447a0000,0x46133333,0x469ccccd,0x45c00000);
+    Body_SetBox((Body *)(uintptr_t)(object + 0xf0), (float)(0x447a0000), (float)(0x46133333), (float)(0x469ccccd), (float)(0x45c00000));
     *(uint32_t *)(object + 0x68c) = 0;
   }
   else {
     *(int32_t *)(object + 0x1b4) = phys;
-    size = PhysicsObjType_GetSize(phys);
-    size = PhysicsObjType_GetSize(*(uint32_t *)(object + 0x1b4),*(float *)(size + 8) * 4096.0);
+    size = PhysicsObjType_GetSize((PhysicsObjType *)(uintptr_t)(phys));
+    size = PhysicsObjType_GetSize((PhysicsObjType *)(uintptr_t)((PhysicsObjType *)(*(uint32_t *)(object + 0x1b4))));
     floatPtr4 = (float *)(uintptr_t)(int64_t)(PhysicsObjType_GetSize
-                                (*(uint32_t *)(object + 0x1b4),*(float *)(size + 4) * 4096.0));
-    Body_SetBox(object + 0xf0,*(uint32_t *)(*(int32_t *)(object + 0x1b4) + 8),*floatPtr4 * 4096.0);
+                                ((PhysicsObjType *)(uintptr_t)((PhysicsObjType *)(*(uint32_t *)(object + 0x1b4)))));
+    Body_SetBox((Body *)(uintptr_t)((Body *)(object + 0xf0)), (float)((float)(*(uint32_t *)(*(int32_t *)(object + 0x1b4) + 8))), (float)((float)(*floatPtr4 * 4096.0)), (float)((float)0), (float)((float)0));
     size = 0x16;
     *(float *)(object + 0xfc) = *(float *)(object + 0xfc) * 1.01;
     *(float *)(object + 0x100) = *(float *)(object + 0x100) * 1.01;
@@ -66,8 +68,7 @@ uint32_t PhysicsObj_SetPhysType(int32_t object, int32_t phys)
         uintPtr6[7] = *(uint32_t *)(size + 0x15c + *(int32_t *)(intValue2 + 0x1b4));
         uintPtr6[8] = *(uint32_t *)(size + 0x160 + *(int32_t *)(intValue2 + 0x1b4));
         uintPtr6[0xd] = 0;
-        Mesh3D_GetModelVertex(&localVar_c,intValue2,*(uint32_t *)(size + 0x14c + *(int32_t *)(intValue2 + 0x1b4)),
-                           phys + 0x138);
+        Mesh3D_GetModelVertex((float *)(uintptr_t)(&localVar_c), (RigidMeshObj *)(uintptr_t)(intValue2), (int)(*(uint32_t *)(size + 0x14c + *(int32_t *)(intValue2 + 0x1b4))), (const char *)(uintptr_t)(phys + 0x138));
         size = size + 0x18;
         uintPtr6[3] = localVar_c;
         uintPtr6[4] = localVar_8;
@@ -109,5 +110,6 @@ uint32_t PhysicsObj_SetPhysType(int32_t object, int32_t phys)
   *(uint32_t *)(intValue2 + 0x6f8) = 0;
   *(uint32_t *)(intValue2 + 0x6fc) = 0x3f800000;
   *(uint32_t *)(intValue2 + 0x700) = 0;
-  return 0;
+  return;
+
 }

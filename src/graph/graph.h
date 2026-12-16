@@ -13,49 +13,48 @@
 extern "C" {
 #endif
 
-uint32_t * Graph_AddLink();
+GraphLink * Graph_AddLink(Graph * g, int a, int b, int arg4);
 int32_t * Graph_AddNode();
-uint32_t Graph_ClearNodes();
-uint32_t Graph_Close();
+void Graph_ClearNodes(Graph * g, int arg2);
+void Graph_Close(void);
 uint32_t Graph_Create();
-uint32_t Graph_Delete();
-uint32_t Graph_EdgePoint();
-int32_t Graph_Find();
+void Graph_Delete(Graph * g);
+void Graph_EdgePoint(Vec3d * arg1, GraphNode * arg2, const Vec3d * c, const Vec3d * dir, char arg5);
+Graph * Graph_Find(int id);
 uint8_t Graph_GetAllocEvent();
 uint8_t Graph_GetLoadEvent();
-uint32_t Graph_GetNode();
+GraphNode * Graph_GetNode(Graph * g, int id);
 uint8_t Graph_GetNodeAddEvent();
 uint8_t Graph_GetNodeLoadEvent();
 uint32_t Graph_GetNodeMatrix();
-uint32_t Graph_GetNodePos();
-uint32_t Graph_GetNodeSize();
-uint32_t Graph_GetParamTable();
-uint32_t Graph_GetParams();
+void Graph_GetNodePos(Vec3d * arg1, GraphNode * arg2);
+int Graph_GetNodeSize(Graph * g);
+void * Graph_GetParamTable(void);
+void Graph_GetParams(Graph * g, void ** arg2);
 uint8_t Graph_GetSaveEvent();
 uint16_t Graph_GetType();
 uint8_t Graph_GetUnusedEvent0();
 uint8_t Graph_GetUnusedEvent1();
-uint32_t Graph_GetWorldPos();
-uint32_t Graph_Grow();
+void Graph_GetWorldPos(Vec3d * arg1, Graph * g);
+void Graph_Grow(Graph * g, int id);
 uint32_t Graph_IsInNode();
-uint32_t Graph_Open();
+void Graph_Open(void);
 uint32_t Graph_ParamsChanged();
-uint32_t Graph_ParseParam();
-uint32_t Graph_PreDelete();
-uint32_t Graph_Read();
-uint32_t Graph_ReadLinkID1();
-uint32_t Graph_ReadLinkID2();
-uint32_t Graph_ReadLinkType();
-uint32_t Graph_ReadMaxNodes();
-uint32_t Graph_ReadNodeCriteria();
-uint32_t Graph_ReadNodeGamma();
-uint32_t Graph_ReadNodeID();
-uint32_t Graph_ReadNodeMaterial();
-uint32_t Graph_ReadNodePosition();
-uint32_t Graph_ReadNodeRadius();
-uint32_t Graph_SetNodeSize();
-uint32_t Graph_SetWorldPos();
-
+void Graph_ParseParam(Graph * g, ParamCursor * arg2);
+void Graph_PreDelete(Graph * g);
+void Graph_Read(Graph * g, GraphStream * s);
+void Graph_ReadLinkID1(GraphStreamValue * v);
+void Graph_ReadLinkID2(GraphStreamValue * v);
+void Graph_ReadLinkType(GraphStreamValue * v);
+void Graph_ReadMaxNodes(GraphStreamValue * v);
+void Graph_ReadNodeCriteria(GraphStreamValue * v);
+void Graph_ReadNodeGamma(GraphStreamValue * v);
+void Graph_ReadNodeID(GraphStreamValue * v);
+void Graph_ReadNodeMaterial(GraphStreamValue * v);
+void Graph_ReadNodePosition(GraphStreamValue * v);
+void Graph_ReadNodeRadius(GraphStreamValue * v);
+void Graph_SetNodeSize(uint16_t arg1, int arg2);
+void Graph_SetWorldPos(Graph * g, const Vec3d * pos);
 #ifdef __cplusplus
 }
 #endif

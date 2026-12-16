@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_FindCell
  * Module    : fx
- * Signature : double * RainObj_FindCell(int32_t result, double * param)
+ * Signature : RainCell * RainObj_FindCell(RainObj * r, const Vec3d * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-double * RainObj_FindCell(int32_t result, double * param)
+RainCell * RainObj_FindCell(RainObj * r, const Vec3d * p)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
   float floatValue1;
   double * doublePtr2;
   int32_t intValue3;
@@ -38,7 +40,7 @@ double * RainObj_FindCell(int32_t result, double * param)
         if (((ABS(*doublePtr2 - *param) <= (double)floatValue1) &&
             (ABS((float)((long double)doublePtr2[1] - (long double)param[1])) <= floatValue1)) &&
            (ABS((float)((long double)doublePtr2[2] - (long double)param[2])) <= floatValue1)) {
-          return doublePtr2;
+          return (RainCell *)(doublePtr2);
         }
         intValue3 = intValue3 + 1;
         doublePtr2 = doublePtr2 + 4;
@@ -49,7 +51,8 @@ double * RainObj_FindCell(int32_t result, double * param)
     doublePtr4 = doublePtr4 + 0xc4;
     localVar_10 = localVar_10 + 1;
     if (6 < localVar_10) {
-      return (double *)0x0;
+      return (RainCell *)((double *)0x0);
     }
   } while( true );
+
 }

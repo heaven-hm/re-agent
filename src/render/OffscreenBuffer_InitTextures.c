@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_InitTextures
  * Module    : render
- * Signature : uint32_t OffscreenBuffer_InitTextures(void)
+ * Signature : void OffscreenBuffer_InitTextures(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBuffer_InitTextures(void)
+void OffscreenBuffer_InitTextures(void)
 {
   uint32_t mode;
 
@@ -28,5 +28,6 @@ uint32_t OffscreenBuffer_InitTextures(void)
   RenderMode_SetMethod(mode,globalData_00a84a44,Task_Nothing);
   _globalData_00a7cec8 = 0;
   _globalData_00a7cecc = 0;
-  return 0;
+  return;
+
 }

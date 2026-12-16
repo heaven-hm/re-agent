@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_SetVolume
  * Module    : sound
- * Signature : uint32_t SoundDefGraph_SetVolume(int32_t task, float * vector)
+ * Signature : void SoundDefGraph_SetVolume(void * t, const float * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefGraph_SetVolume(int32_t task, float * vector)
+void SoundDefGraph_SetVolume(void * t, const float * v)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  float * vector = (float *)igi_ptr((uintptr_t)(v));
   if (0.0 <= *vector) {
     *(float *)(task + 0xb8) = *vector;
   }
   if (0.0 <= vector[1]) {
     *(float *)(task + 0xbc) = vector[1];
   }
-  return 0;
+  return;
+
 }

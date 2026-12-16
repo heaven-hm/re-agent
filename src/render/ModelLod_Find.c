@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_Find
  * Module    : render
- * Signature : uint32_t * ModelLod_Find(uint8_t * name)
+ * Signature : ModelLod * ModelLod_Find(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t * ModelLod_Find(uint8_t * name)
+ModelLod * ModelLod_Find(const char * arg1)
 {
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg1));
   uint8_t byteValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -31,7 +32,7 @@ uint32_t * ModelLod_Find(uint8_t * name)
   do {
     uintPtr2 = uintPtr4;
     if (uintPtr2 == (uint32_t *)0x0) {
-      return (uint32_t *)0x0;
+      return (ModelLod *)((uint32_t *)0x0);
     }
     uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(uintPtr3[10])));
     for (uintPtr3 = *((uint32_t **)igi_ptr((uintptr_t)(uintPtr3[10]))); uintPtr3 != (uint32_t *)0x0;
@@ -56,11 +57,12 @@ label_004cee74:
       intValue6 = 0;
 label_004cee79:
       if (intValue6 == 0) {
-        return uintPtr4;
+        return (ModelLod *)(uintPtr4);
       }
       uintPtr4 = uintPtr3;
     }
     uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
     uintPtr3 = uintPtr2;
   } while( true );
+
 }

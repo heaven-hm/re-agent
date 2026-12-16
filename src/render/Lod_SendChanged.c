@@ -3,7 +3,7 @@
  *
  * Name      : Lod_SendChanged
  * Module    : render
- * Signature : uint32_t Lod_SendChanged(void)
+ * Signature : void Lod_SendChanged(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "render.h"
 
-uint32_t Lod_SendChanged(void)
+void Lod_SendChanged(void)
 {
   uint32_t changedEvent;
 
   if (globalData_00a5efd4 != 0) {
     changedEvent = Param_GetChangedEvent(0);
-    Task_Broadcast(globalData_00a5efd4,changedEvent);
+    Task_Broadcast((Task *)(uintptr_t)((Task *)(globalData_00a5efd4)), (uint8_t)((uint8_t)(changedEvent)), (void *)(uintptr_t)((void *)0));
   }
-  return 0;
+  return;
+
 }

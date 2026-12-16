@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_Free
  * Module    : misc
- * Signature : uint32_t Hemicube_Free(int32_t handle)
+ * Signature : void Hemicube_Free(Hemicube * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,31 @@
  */
 #include "misc.h"
 
-uint32_t Hemicube_Free(int32_t handle)
+void Hemicube_Free(Hemicube * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
-  Mem_Free(*(uint32_t *)(handle + 0x34));
+  Mem_Free((void *)(uintptr_t)(*(uint32_t *)(handle + 0x34)));
   *(uint32_t *)(handle + 0x34) = 0;
-  Mem_Free(*(uint32_t *)(handle + 0x30));
+  Mem_Free((void *)(uintptr_t)(*(uint32_t *)(handle + 0x30)));
   *(uint32_t *)(handle + 0x30) = 0;
-  Mem_Free(*(uint32_t *)(handle + 0x1c));
+  Mem_Free((void *)(uintptr_t)(*(uint32_t *)(handle + 0x1c)));
   *(uint32_t *)(handle + 0x1c) = 0;
-  Mem_Free(*(uint32_t *)(handle + 8));
+  Mem_Free((void *)(uintptr_t)(*(uint32_t *)(handle + 8)));
   *(uint32_t *)(handle + 8) = 0;
   uintPtr2 = (uint32_t *)(handle + 0xc);
   intValue1 = 4;
   do {
-    Mem_Free(uintPtr2[5]);
+    Mem_Free((void *)(uintptr_t)(uintPtr2[5]));
     uintPtr2[5] = 0;
-    Mem_Free(*uintPtr2);
+    Mem_Free((void *)(uintptr_t)(*uintPtr2));
     *uintPtr2 = 0;
     uintPtr2 = uintPtr2 + 1;
     intValue1 = intValue1 + -1;
   } while (intValue1 != 0);
-  Mem_Free(handle);
-  return 0;
+  Mem_Free((void *)(uintptr_t)(handle));
+  return;
+
 }

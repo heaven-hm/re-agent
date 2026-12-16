@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_ClipLines
  * Module    : core
- * Signature : uint32_t D3DQVertex_ClipLines(uint32_t * text)
+ * Signature : void D3DQVertex_ClipLines(QVertexStrip * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_ClipLines(uint32_t * text)
+void D3DQVertex_ClipLines(QVertexStrip * s)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
   int32_t intValue1;
   float * floatPtr2;
   uint32_t uintValue3;
@@ -86,7 +87,7 @@ uint32_t D3DQVertex_ClipLines(uint32_t * text)
           ppfStack_c8 = localVar_5c;
           localVar_5c[0] = (float *)0x1;
           stackCharPtr_cc = (CodePointer *)(uintptr_t)(int64_t)(0x50e418);
-          D3DQVertex_Emit();
+          D3DQVertex_Emit((QVertexStrip *)(uintptr_t)((QVertexStrip *)0));
         }
         else if ((uintValue3 & uintValue4) == 0) {
           localVar_ac[2] = 1.0 / floatPtr2[-7];
@@ -142,5 +143,6 @@ uint32_t D3DQVertex_ClipLines(uint32_t * text)
       uintValue3 = uintValue4;
     } while (localVar_b0 < (int32_t)text[3]);
   }
-  return 0;
+  return;
+
 }

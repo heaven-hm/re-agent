@@ -3,7 +3,7 @@
  *
  * Name      : Gun_GetAmmoTextPos
  * Module    : weapon
- * Signature : uint32_t Gun_GetAmmoTextPos(float * coordX, float * coordY, int32_t group, int32_t hud)
+ * Signature : void Gun_GetAmmoTextPos(float * x, float * y, Gun * g, Hud * arg4)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_GetAmmoTextPos(float * coordX, float * coordY, int32_t group, int32_t hud)
+void Gun_GetAmmoTextPos(float * x, float * y, Gun * g, Hud * arg4)
 {
+  float * coordX = (float *)igi_ptr((uintptr_t)(x));
+  float * coordY = (float *)igi_ptr((uintptr_t)(y));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t hud = (int32_t)igi_guest_addr((const void *)(arg4));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -43,22 +47,23 @@ uint32_t Gun_GetAmmoTextPos(float * coordX, float * coordY, int32_t group, int32
     (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)])
               (find,&group);
   }
-  find = AmmoList_Find(group,*uintPtr2);
+  find = AmmoList_Find((AmmoList *)(uintptr_t)(group), (int)(*uintPtr2));
   if (find != 0) {
     uintValue8 = *(uint32_t *)(find + 4);
   }
   Game_DataSymbolLoad(stackBytes_10,&globalData_00540464,uintValue8);
   intValue3 = hud;
-  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0)),stackBytes_10);
+  Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((hud + 0x4e0))), (const char *)(uintptr_t)(stackBytes_10));
   find = intValue3 + 0x14c;
   if (*ptrVal1 != 0xc) {
     find = intValue3 + 0xec;
   }
   *coordX = ((float)mode * 0.984375 - 4.0) - 8.0;
   *coordY = (float)mode2 * 0.8958333 + 4.0;
-  hud = Sprite_Width(find);
+  hud = Sprite_Width((Sprite *)(uintptr_t)(find));
   *coordX = *coordX - (float)hud;
-  mode = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((intValue3 + 0x4e0)));
+  mode = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue3 + 0x4e0))));
   *coordX = *coordX - (float)mode;
-  return 0;
+  return;
+
 }

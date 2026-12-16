@@ -3,7 +3,7 @@
  *
  * Name      : CoreTask_Shutdown
  * Module    : misc
- * Signature : uint32_t CoreTask_Shutdown(void)
+ * Signature : void CoreTask_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t CoreTask_Shutdown(void)
+void CoreTask_Shutdown(void)
 {
   Debug_Log();
   Task_ShutdownSystem();
   CoreScript_Shutdown();
-  return 0;
+  return;
+
 }

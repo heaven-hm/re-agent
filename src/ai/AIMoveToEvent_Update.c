@@ -3,7 +3,7 @@
  *
  * Name      : AIMoveToEvent_Update
  * Module    : ai
- * Signature : uint32_t AIMoveToEvent_Update(uint32_t aiState, int32_t valueA)
+ * Signature : void AIMoveToEvent_Update(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,26 @@
  */
 #include "ai.h"
 
-uint32_t AIMoveToEvent_Update(uint32_t aiState, int32_t valueA)
+void AIMoveToEvent_Update(HumanAI * ai, AIAction * a)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
   int32_t intValue1;
   char charValue2;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28))));
   if (*((char *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) == '\0') {
-    HumanAI_SetWalk(aiState);
+    HumanAI_SetWalk((HumanAI *)(uintptr_t)(aiState));
   }
   else {
-    HumanAI_SetRun();
+    HumanAI_SetRun((HumanAI *)(uintptr_t)((HumanAI *)0));
   }
   Debug_Log
             (aiState,0xffffffff,string_Move_to_event_d_00541b30,*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))));
-  charValue2 = HumanAI_RunTo(aiState,*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))),intValue1 + 8,1);
+  charValue2 = HumanAI_RunTo((HumanAI *)(uintptr_t)(aiState), (int)(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))))), (const Vec3d *)(uintptr_t)(intValue1 + 8), (char)(1));
   if (charValue2 != '\0') {
-    HumanAI_EndAction(aiState,valueA);
+    HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
   }
-  return 0;
+  return;
+
 }

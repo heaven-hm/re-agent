@@ -45,7 +45,7 @@ uint32_t AIGraph_Search(uint32_t param1)
     }
     (&param1)[node] = 1;
     while (node != -1) {
-      node = Graph_GetNode();
+      node = Graph_GetNode((Graph *)(uintptr_t)((Graph *)0), (int)((int)0));
       charValue1 = (*inStack00001414)();
       if (charValue1 != '\0') {
         return 1;

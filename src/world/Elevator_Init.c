@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Init
  * Module    : world
- * Signature : uint32_t Elevator_Init(void)
+ * Signature : void Elevator_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t Elevator_Init(void)
+void Elevator_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -67,7 +67,7 @@ uint32_t Elevator_Init(void)
   _globalData_0057c0d4 = 0x461c4000;
   _globalData_0057c0d8 = 0;
   _globalData_0057c0dc = 0x3f800000;
-  globalData_0057c0e0 = ParamTable_New(0x19);
+  globalData_0057c0e0 = ParamTable_New((int)(0x19));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c0e0,localVar_648,localVar_558,type);
   type = Param_Real32x9(7,0);
@@ -111,5 +111,6 @@ uint32_t Elevator_Init(void)
     uintPtr2 = uintPtr2 + 0x20;
     intValue4 = intValue4 + -1;
   } while (intValue4 != 0);
-  return 0;
+  return;
+
 }

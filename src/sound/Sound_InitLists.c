@@ -3,7 +3,7 @@
  *
  * Name      : Sound_InitLists
  * Module    : sound
- * Signature : uint32_t Sound_InitLists(int32_t lists)
+ * Signature : void Sound_InitLists(SoundList * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t Sound_InitLists(int32_t lists)
+void Sound_InitLists(SoundList * arg1)
 {
+  int32_t lists = (int32_t)igi_guest_addr((const void *)(arg1));
   uint32_t * uintPtr1;
   int32_t intValue2;
 
@@ -29,5 +30,6 @@ uint32_t Sound_InitLists(int32_t lists)
     uintPtr1 = uintPtr1 + 3;
     intValue2 = intValue2 + -1;
   } while (intValue2 != 0);
-  return 0;
+  return;
+
 }

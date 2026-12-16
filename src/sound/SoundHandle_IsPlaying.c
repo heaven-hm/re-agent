@@ -3,7 +3,7 @@
  *
  * Name      : SoundHandle_IsPlaying
  * Module    : sound
- * Signature : uint32_t SoundHandle_IsPlaying(int32_t handle)
+ * Signature : char SoundHandle_IsPlaying(const SoundHandle * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t SoundHandle_IsPlaying(int32_t handle)
+char SoundHandle_IsPlaying(const SoundHandle * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   int32_t intValue1;
   uint32_t playing;
 
@@ -26,13 +27,14 @@ uint32_t SoundHandle_IsPlaying(int32_t handle)
       if ((*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x10)))) == *((int32_t *)igi_ptr((uintptr_t)((handle + 4))))) &&
          (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x14)))) == *((int32_t *)igi_ptr((uintptr_t)((handle + 8)))))) {
         if (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))) == 0) {
-          return 1;
+          return (char)(1);
         }
-        playing = Voice_IsPlaying(*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))));
-        return playing;
+        playing = Voice_IsPlaying((Voice *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c))))));
+        return (char)(playing);
       }
       intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 4))));
     } while (intValue1 != 0);
   }
-  return 0;
+  return (char)(0);
+
 }

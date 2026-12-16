@@ -3,7 +3,7 @@
  *
  * Name      : Portal_GetScreenRect
  * Module    : misc
- * Signature : uint32_t Portal_GetScreenRect(int32_t text, int32_t lod, int32_t itemIndex, float * clipMin, float * clipMax, float * outMin, float * outMax)
+ * Signature : int Portal_GetScreenRect(Sector * s, int arg2, int k, float * arg4, float * arg5, float * arg6, float * arg7)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,15 @@
  */
 #include "misc.h"
 
-uint32_t Portal_GetScreenRect(int32_t text, int32_t lod, int32_t itemIndex, float * clipMin, float * clipMax, float * outMin, float * outMax)
+int Portal_GetScreenRect(Sector * s, int arg2, int k, float * arg4, float * arg5, float * arg6, float * arg7)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t lod = (int32_t)(arg2);
+  int32_t itemIndex = (int32_t)(k);
+  float * clipMin = (float *)igi_ptr((uintptr_t)(arg4));
+  float * clipMax = (float *)igi_ptr((uintptr_t)(arg5));
+  float * outMin = (float *)igi_ptr((uintptr_t)(arg6));
+  float * outMax = (float *)igi_ptr((uintptr_t)(arg7));
   float floatValue1;
   int32_t intValue2;
   int32_t entryOffset;
@@ -153,12 +160,12 @@ uint32_t Portal_GetScreenRect(int32_t text, int32_t lod, int32_t itemIndex, floa
       stackUint_b94 = 0x4ddb8c;
       localVar_b60 = localVar_b64;
       localVar_b50 = localVar_b5c;
-      Vec3_RayPlane();
+      Vec3_RayPlane((float *)(uintptr_t)((float *)0), (const float *)(uintptr_t)((const float *)0), (const float *)(uintptr_t)((const float *)0), (const float *)(uintptr_t)((const float *)0));
       if (167772.17 <
           (localVar_b58 - localVar_b2c) * (localVar_b58 - localVar_b2c) +
           (localVar_b5c - localVar_b30) * (localVar_b5c - localVar_b30) +
           (localVar_b60 - localVar_b34) * (localVar_b60 - localVar_b34)) {
-        return 0;
+        return (int)(0);
       }
     }
     localVar_b08 = (float)((long double)*(double *)(text + 0x20) - (long double)_globalData_00bcab08);
@@ -255,10 +262,11 @@ uint32_t Portal_GetScreenRect(int32_t text, int32_t lod, int32_t itemIndex, floa
           outMin[1] = localVar_b20;
           *outMax = localVar_b1c;
           outMax[1] = localVar_b18;
-          return 1;
+          return (int)(1);
         }
       }
     }
   }
-  return 0;
+  return (int)(0);
+
 }

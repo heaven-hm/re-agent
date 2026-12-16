@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_GetCurrent
  * Module    : camera
- * Signature : uint32_t Viewport_GetCurrent(void)
+ * Signature : Viewport * Viewport_GetCurrent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "camera.h"
 
-uint32_t Viewport_GetCurrent(void)
+Viewport * Viewport_GetCurrent(void)
 {
-  return globalData_00a5ec68;
+  return (Viewport *)igi_guest_ptr((uint32_t)(globalData_00a5ec68));
+
 }

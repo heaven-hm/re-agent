@@ -3,7 +3,7 @@
  *
  * Name      : Line3D_Draw2
  * Module    : misc
- * Signature : uint32_t Line3D_Draw2(uint32_t * valueA, uint32_t * valueB, uint32_t * camera, double angleAlpha, uint32_t * callback, double angleBeta)
+ * Signature : void Line3D_Draw2(const Vec3d * a, const Vec3d * b, const float * ca, float aa, const float * cb, float ab)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "misc.h"
 
-uint32_t Line3D_Draw2(uint32_t * valueA, uint32_t * valueB, uint32_t * camera, double angleAlpha, uint32_t * callback, double angleBeta)
+void Line3D_Draw2(const Vec3d * a, const Vec3d * b, const float * ca, float aa, const float * cb, float ab)
 {
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(b));
+  uint32_t * camera = (uint32_t *)igi_ptr((uintptr_t)(ca));
+  double angleAlpha = (double)(aa);
+  uint32_t * callback = (uint32_t *)igi_ptr((uintptr_t)(cb));
+  double angleBeta = (double)(ab);
   double doubleValue1;
   int32_t intValue2;
   double * doublePtr3;
@@ -91,15 +97,15 @@ uint32_t Line3D_Draw2(uint32_t * valueA, uint32_t * valueB, uint32_t * camera, d
     }
     else {
       if (localVar_a4 <= 409.6) {
-        return 0;
+        return;
       }
       doubleValue1 = (409.6000061035156 - (double)localVar_a0) / ((double)localVar_a4 - (double)localVar_a0);
       localVar_84 = doubleValue1 * (localVar_9c - localVar_84) + localVar_84;
       localVar_7c = doubleValue1 * (localVar_94 - localVar_7c) + localVar_7c;
       localVar_74 = doubleValue1 * (localVar_8c - localVar_74) + localVar_74;
     }
-    TransContext_Project(&localVar_64,&localVar_a0,&localVar_84);
-    TransContext_Project(&localVar_6c,&localVar_a4,&localVar_9c);
+    TransContext_Project((float *)(uintptr_t)(&localVar_64), (float *)(uintptr_t)(&localVar_a0), (const double *)(uintptr_t)(&localVar_84));
+    TransContext_Project((float *)(uintptr_t)(&localVar_6c), (float *)(uintptr_t)(&localVar_a4), (const double *)(uintptr_t)(&localVar_9c));
     localVar_30 = *camera;
     localVar_2c = camera[1];
     localVar_28 = camera[2];
@@ -129,5 +135,6 @@ uint32_t Line3D_Draw2(uint32_t * valueA, uint32_t * valueB, uint32_t * camera, d
     localVar_50 = 2;
     (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_5c);
   }
-  return 0;
+  return;
+
 }

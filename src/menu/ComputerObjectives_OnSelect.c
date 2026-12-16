@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_OnSelect
  * Module    : menu
- * Signature : uint32_t ComputerObjectives_OnSelect(int32_t valueB, int32_t * itemId)
+ * Signature : void ComputerObjectives_OnSelect(ComputerButtonItem * b, int * id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjectives_OnSelect(int32_t valueB, int32_t * itemId)
+void ComputerObjectives_OnSelect(ComputerButtonItem * b, int * id)
 {
+  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
+  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(id));
   uint8_t buttons;
   uint32_t byId;
   int32_t get;
@@ -48,14 +50,15 @@ uint32_t ComputerObjectives_OnSelect(int32_t valueB, int32_t * itemId)
       default:
         goto switchTable_00469098_default;
       }
-      get = ComputerObjective_Get(byId);
+      get = ComputerObjective_Get((int)(byId));
       if (*((int32_t *)igi_ptr((uintptr_t)((get + 0x20)))) != -1) {
-        byId = Task_FindById(*((int32_t *)igi_ptr((uintptr_t)((get + 0x20)))));
-        ComputerMap_SetStartTask(byId);
-        ComputerMenu_SetScreen(1);
+        byId = Task_FindById((int)(*((int32_t *)igi_ptr((uintptr_t)((get + 0x20))))));
+        ComputerMap_SetStartTask((Task *)(uintptr_t)(byId));
+        ComputerMenu_SetScreen((int)(1));
       }
     }
   }
 switchTable_00469098_default:
-  return 0;
+  return;
+
 }

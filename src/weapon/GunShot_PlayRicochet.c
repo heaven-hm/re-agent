@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_PlayRicochet
  * Module    : weapon
- * Signature : uint32_t GunShot_PlayRicochet(uint32_t position)
+ * Signature : void GunShot_PlayRicochet(Vec3d * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_PlayRicochet(uint32_t position)
+void GunShot_PlayRicochet(Vec3d * pos)
 {
+  uint32_t position = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pos)))));
   int32_t frames;
   int32_t frames2;
   uint32_t random;
@@ -32,19 +33,20 @@ uint32_t GunShot_PlayRicochet(uint32_t position)
       frames = globalData_00540834;
     }
     if (frames2 - frames <= globalData_005be3d4) {
-      return 0;
+      return;
     }
   }
-  random = Game_GetRandom(4);
+  random = Game_GetRandom();
   frames = Random_Int(random);
   random = Level_GetDynamic((&globalPointer_string_riccochet_1_0054083c)[frames]);
   frames = Sound_Play(random);
   if (frames != 0) {
-    Sound_SetPos(frames,position);
+    Sound_SetPos((Task *)(uintptr_t)(frames), (Vec3d *)(uintptr_t)(position));
   }
   globalData_00540834 = Flow_GetFrames();
-  random = Game_GetRandom(6);
+  random = Game_GetRandom();
   frames = Random_Int(random);
   globalData_005be3d4 = frames + 6;
-  return 0;
+  return;
+
 }

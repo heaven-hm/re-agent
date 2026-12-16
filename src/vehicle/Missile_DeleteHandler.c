@@ -3,7 +3,7 @@
  *
  * Name      : Missile_DeleteHandler
  * Module    : vehicle
- * Signature : uint32_t Missile_DeleteHandler(int32_t matrix)
+ * Signature : void Missile_DeleteHandler(Missile * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_DeleteHandler(int32_t matrix)
+void Missile_DeleteHandler(Missile * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
   uint32_t world;
 
-  Vehicle_Free(matrix);
+  Vehicle_Free((Vehicle *)(uintptr_t)(matrix));
   if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x858)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x858)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x858))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x85c)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x85c)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x85c))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x860)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x860)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x860))))));
   }
   world = Game_GetWorld(matrix);
   DynCube_Remove(world);
-  return 0;
+  return;
+
 }

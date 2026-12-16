@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Init
  * Module    : core
- * Signature : uint32_t Resource_Init(void)
+ * Signature : void Resource_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "core.h"
 
-uint32_t Resource_Init(void)
+void Resource_Init(void)
 {
   globalData_00943e38 = &globalData_00943e3c;
   globalData_00943e40 = &globalData_00943e38;
   _globalData_00943e3c = 0;
   Pool_Init(&globalData_00943e20,0x244,10000,0);
   _globalData_00943b90 = 0;
-  return 0;
+  return;
+
 }

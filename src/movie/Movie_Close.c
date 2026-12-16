@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Close
  * Module    : movie
- * Signature : uint32_t Movie_Close(uint32_t * matrix)
+ * Signature : void Movie_Close(Movie * m)
  * Evidence  : CFG gate PASS, structural score 0.636, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "movie.h"
 
-uint32_t Movie_Close(uint32_t * matrix)
+void Movie_Close(Movie * m)
 {
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -33,12 +34,12 @@ uint32_t Movie_Close(uint32_t * matrix)
       ptrVal3 = uintPtr4 + 0x7b;
       do {
         intValue2 = 0;
-        Mem_Free(ptrVal3[4]);
+        Mem_Free((void *)(uintptr_t)(ptrVal3[4]));
         ptrVal3[4] = 0;
         if (0 < *ptrVal3) {
           ptrVal1 = ptrVal3 + 0xd;
           do {
-            Text_Free(*ptrVal1);
+            Text_Free((Text *)(uintptr_t)(*ptrVal1));
             intValue2 = intValue2 + 1;
             ptrVal1 = ptrVal1 + 1;
           } while (intValue2 < *ptrVal3);
@@ -51,27 +52,27 @@ uint32_t Movie_Close(uint32_t * matrix)
     intValue2 = 4;
     do {
       if (*ptrVal3 != 0) {
-        Sprite_Delete(*ptrVal3);
+        Sprite_Delete((Sprite *)(uintptr_t)(*ptrVal3));
       }
       ptrVal3 = ptrVal3 + 1;
       intValue2 = intValue2 + -1;
     } while (intValue2 != 0);
-    Scene_Free(uintPtr4 + 0x5b);
+    Scene_Free((Scene *)(uintptr_t)(uintPtr4 + 0x5b));
   }
   if ((uintPtr4[0x56] != 0) && (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr4 + 0x29)) != '\0')) {
-    Voice_Stop(uintPtr4[0x56]);
-    Voice_Free(uintPtr4[0x56]);
+    Voice_Stop((Voice *)(uintptr_t)(uintPtr4[0x56]));
+    Voice_Free((Voice *)(uintptr_t)(uintPtr4[0x56]));
   }
   if (uintPtr4[0x58] != 0) {
-    Mem_Free(uintPtr4[0x58]);
+    Mem_Free((void *)(uintptr_t)(uintPtr4[0x58]));
     uintPtr4[0x58] = 0;
   }
   if (uintPtr4[0x59] != 0) {
-    Mem_Free(uintPtr4[0x59]);
+    Mem_Free((void *)(uintptr_t)(uintPtr4[0x59]));
     uintPtr4[0x59] = 0;
   }
   if (uintPtr4[0x55] != 0) {
-    Mem_Free(uintPtr4[0x55]);
+    Mem_Free((void *)(uintptr_t)(uintPtr4[0x55]));
     uintPtr4[0x55] = 0;
   }
   if (uintPtr4[0x57] != 0) {
@@ -88,5 +89,6 @@ uint32_t Movie_Close(uint32_t * matrix)
     *uintPtr4 = 0;
     uintPtr4 = uintPtr4 + 1;
   }
-  return 0;
+  return;
+
 }

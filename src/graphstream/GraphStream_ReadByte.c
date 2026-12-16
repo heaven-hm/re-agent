@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadByte
  * Module    : graphstream
- * Signature : uint32_t GraphStream_ReadByte(int32_t text, uint8_t * out)
+ * Signature : char GraphStream_ReadByte(GraphStream * s, uint8_t * arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_ReadByte(int32_t text, uint8_t * out)
+char GraphStream_ReadByte(GraphStream * s, uint8_t * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
 
   intValue1 = text;
   File_Flush(*(uint32_t *)(text + 4));
-  File_Read(*(uint32_t *)(intValue1 + 4),&text,2);
+  File_Read((File *)(uintptr_t)(*(uint32_t *)(intValue1 + 4)), (void *)(uintptr_t)(&text), (int)(2));
   *out = igi_subpiece8((const void *)&(text), 1);
-  return 1;
+  return (char)(1);
+
 }

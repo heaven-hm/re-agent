@@ -3,7 +3,7 @@
  *
  * Name      : Config_FillMissionSelectionBox
  * Module    : config
- * Signature : uint32_t Config_FillMissionSelectionBox(uint32_t * out)
+ * Signature : ScriptValue * Config_FillMissionSelectionBox(ScriptValue * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "config.h"
 
-uint32_t Config_FillMissionSelectionBox(uint32_t * out)
+ScriptValue * Config_FillMissionSelectionBox(ScriptValue * arg1)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   bool byteValue1;
   int32_t first;
   int32_t find;
@@ -27,8 +28,8 @@ uint32_t Config_FillMissionSelectionBox(uint32_t * out)
   first = Mission_GetFirst();
   byteValue1 = true;
   while ((first != -1 && (byteValue1))) {
-    find = Mission_Find(first);
-    ScrollListBox_AddItem(find + 4,first);
+    find = Mission_Find((int)(first));
+    ScrollListBox_AddItem((const char *)(uintptr_t)(find + 4), (int)(first));
     active = Profile_GetActive();
     if (first == *((int32_t *)igi_ptr((uintptr_t)((active + 0x560))))) {
       byteValue1 = false;
@@ -47,5 +48,6 @@ uint32_t Config_FillMissionSelectionBox(uint32_t * out)
     uintPtrPtr5 = uintPtrPtr5 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

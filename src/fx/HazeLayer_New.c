@@ -43,6 +43,6 @@ int32_t HazeLayer_New(double * param1, double * param2, uint32_t * param3, uint3
   localVar_20 = (*param2 - *param1) * 0.5 + *param1;
   localVar_18 = (param2[1] - param1[1]) * 0.5 + param1[1];
   localVar_10 = (param2[2] - param1[2]) * 0.5 + param1[2];
-  DynCube_AddBox(*(uint32_t *)(intValue1 + 0x68),intValue1,&localVar_20,param1,param2,4);
+  DynCube_AddBox((Terrain *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x68)), (DynCubeObj *)(uintptr_t)(intValue1), (const Vec3d *)(uintptr_t)(&localVar_20), (const Vec3d *)(uintptr_t)(param1), (const Vec3d *)(uintptr_t)(param2), (int)(4));
   return intValue1;
 }

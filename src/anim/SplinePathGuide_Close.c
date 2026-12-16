@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_Close
  * Module    : anim
- * Signature : uint32_t SplinePathGuide_Close(void)
+ * Signature : void SplinePathGuide_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,18 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathGuide_Close(void)
+void SplinePathGuide_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_00a83760);
-  QTaskList_Free(globalData_00a83754);
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83760));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83754));
   TaskEvent_Free(globalData_0054ed52);
   globalData_0054ed52 = 0xff;
   TaskEvent_Free(globalData_0054ed53);
   globalData_0054ed53 = 0xff;
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed50) & 0xFFFFULL))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed50) & 0xFFFFULL)))));
   globalData_0054ed50 = 0x181;
-  return 0;
+  return;
+
 }

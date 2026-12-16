@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_Close
  * Module    : menu
- * Signature : uint32_t ComputerHilight_Close(void)
+ * Signature : void ComputerHilight_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_Close(void)
+void ComputerHilight_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_005bdc84);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f6d0) & 0xFFFFULL))));
-  QTaskList_Free(globalData_005bdc80);
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005bdc84));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f6d0) & 0xFFFFULL)))));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005bdc80));
+  return;
+
 }

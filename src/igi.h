@@ -20,6 +20,7 @@
 #include <string.h>
 
 #include "win32.h"
+#include "recovered_types.h"
 
 /* Address of an indirect call target in the retail image. */
 typedef uint32_t (*CodePointer)();
@@ -46,7 +47,18 @@ static inline uint32_t igi_addr(const void *pointer) {
     return (uint32_t)(uintptr_t)pointer;
 }
 
+/* Convert a 32-bit guest address to a host pointer. */
+static inline void *igi_guest_ptr(uint32_t value) {
+    return igi_ptr((uintptr_t)value);
+}
+
+/* Convert a host pointer to its 32-bit guest address. */
+static inline uint32_t igi_guest_addr(const void *pointer) {
+    return (uint32_t)(uintptr_t)pointer;
+}
+
 #include "globals.h"
+#include "typed_globals.h"
 #if defined(_WIN32)
 /* CRT routines reconstructed from the retail image keep their paths; rename the
  * two that collide with the Windows C library declarations. */

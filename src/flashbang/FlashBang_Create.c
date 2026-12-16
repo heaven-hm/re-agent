@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Create
  * Module    : flashbang
- * Signature : uint32_t FlashBang_Create(int32_t task)
+ * Signature : void FlashBang_Create(FlashBang * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "flashbang.h"
 
-uint32_t FlashBang_Create(int32_t task)
+void FlashBang_Create(FlashBang * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t world;
   uint32_t stackUint_20;
   uint32_t stackUint_1c;
@@ -40,5 +41,6 @@ uint32_t FlashBang_Create(int32_t task)
   world = Level_GetDynamic(world);
   world = Particle2D_New(world);
   *(uint32_t *)(task + 0x38) = world;
-  return 0;
+  return;
+
 }

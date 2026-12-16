@@ -54,9 +54,9 @@ uint32_t CameraBase_Init(void)
   globalData_0054dd14 = TaskType_New(string_CameraBase_0054dff0,0x20,rootType);
   globalData_0054dda4 = TaskEvent_Alloc(0);
   globalData_0054dda5 = TaskEvent_Alloc(0);
-  globalData_0054dda8 = TaskEvent_Alloc2(0);
-  globalData_0054ddac = TaskEvent_Alloc2(0);
-  globalData_0054ddb0 = TaskEvent_Alloc2(0);
+  globalData_0054dda8 = TaskEvent_Alloc2((uint16_t)(0));
+  globalData_0054ddac = TaskEvent_Alloc2((uint16_t)(0));
+  globalData_0054ddb0 = TaskEvent_Alloc2((uint16_t)(0));
   TaskType_SetHandler2(globalData_0054dd0c,1,Level_Run);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054dd0c) & 0xFFFFULL))),0,Level_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_0054dd0c) & 0xFFFFULL))),2,Level_Delete);

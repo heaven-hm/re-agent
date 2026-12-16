@@ -39,7 +39,7 @@ uint32_t Gun_Reload(int32_t param1, char * param2)
     (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)])
               (find,&param1);
   }
-  find = AmmoList_Find(param1,*uintPtr1);
+  find = AmmoList_Find((AmmoList *)(uintptr_t)(param1), (int)(*uintPtr1));
   if ((find != 0) && (intValue2 = *(int32_t *)(find + 4), intValue2 != 0)) {
     intValue6 = *(int32_t *)(intValue6 + 0x648) - *(int32_t *)(intValue3 + 0x144);
     if (intValue6 != 0) {

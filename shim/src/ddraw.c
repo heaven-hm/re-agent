@@ -172,6 +172,7 @@ static void surface_destroy(Surface *s)
 {
     if (s->attached && s->attached->parent == s)
         surface_destroy(s->attached);
+    d3dd_unbind_surface(s);
     render_texture_release(s);
     for (int i = 0; i < 8; i++) {
         if (s->objs[i]) {

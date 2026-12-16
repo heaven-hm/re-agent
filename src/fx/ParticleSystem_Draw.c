@@ -3,7 +3,7 @@
  *
  * Name      : ParticleSystem_Draw
  * Module    : fx
- * Signature : uint32_t ParticleSystem_Draw(int32_t particleSystem)
+ * Signature : void ParticleSystem_Draw(ParticleSystem * ps)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t ParticleSystem_Draw(int32_t particleSystem)
+void ParticleSystem_Draw(ParticleSystem * ps)
 {
+  int32_t particleSystem = (int32_t)igi_guest_addr((const void *)(ps));
   CodePointer * charPtr1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -90,7 +91,7 @@ uint32_t ParticleSystem_Draw(int32_t particleSystem)
           stackDouble_10 = (double)intValue10;
           stackDouble_18 = (double)stackInt_84;
           stackDouble_20 = (double)stackInt_80;
-          visible = ParticleSystem_IsVisible(&stackDouble_20,*(uint32_t *)(particleSystem + 0x84));
+          visible = ParticleSystem_IsVisible((const Vec3d *)(uintptr_t)(&stackDouble_20), (float)(*(uint32_t *)(particleSystem + 0x84)));
           if (visible != 0) {
             stackUint_28 = (double)intValue10;
             stackUint_30 = (double)stackInt_84;
@@ -107,5 +108,6 @@ uint32_t ParticleSystem_Draw(int32_t particleSystem)
       stackInt_60 = stackInt_60 + -1;
     } while (stackInt_60 != 0);
   }
-  return 0;
+  return;
+
 }

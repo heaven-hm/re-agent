@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_Init
  * Module    : core
- * Signature : uint32_t LevelFlow_Init(void)
+ * Signature : void LevelFlow_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_Init(void)
+void LevelFlow_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -33,7 +33,7 @@ uint32_t LevelFlow_Init(void)
   uint8_t localVar_ac [80];
   uint8_t localVar_5c [92];
 
-  _globalData_005c8ab4 = VirModel_Add(string_306_01_1_00541154);
+  _globalData_005c8ab4 = VirModel_Add((const char *)(uintptr_t)(string_306_01_1_00541154));
   type = EditorRigidObj_GetType(0,0);
   type = TaskType_New(string_LevelFlow_00541148,0x128,type);
   _globalData_005c8ab8 = ((uint32_t)(((uint64_t)(globalData_005c8ab8_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
@@ -49,7 +49,7 @@ uint32_t LevelFlow_Init(void)
   type = Level_GetDeactivateEvent(LevelFlow_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_005c8ab8) & 0xFFFFULL))),type);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c8ab8) & 0xFFFFULL))),7,0);
-  globalData_005c8aa4 = ParamTable_New(7);
+  globalData_005c8aa4 = ParamTable_New((int)(7));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005c8aa4,localVar_128,localVar_108,type);
   type = Param_Real32x9(7,0);
@@ -65,9 +65,10 @@ uint32_t LevelFlow_Init(void)
   ParamTable_Add(globalData_005c8aa4,localVar_128,localVar_b8,type);
   type = Param_Real32(7,0);
   ParamTable_Add(globalData_005c8aa4,localVar_128,localVar_b4,type);
-  Script_RegisterConstant(string_TASKTYPE_LEVELFLOW_00541134,_globalData_005c8ab8 & 0xffff);
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_LEVELFLOW_00541134), (int)(_globalData_005c8ab8 & 0xffff));
   Script_RegisterFunction(string_LevelFlow_GetBreakCutSceneKey_00541114,LevelFlow_GetBreakCutSceneKey,0,0);
   Script_RegisterFunction(string_LevelFlow_LevelFailed_005410fc,LevelFlow_LevelFailed,0,0);
   Script_RegisterFunction(string_LevelFlow_IsCountryUSA_005410e4,LevelFlow_IsCountryUSA,0,0);
-  return 0;
+  return;
+
 }

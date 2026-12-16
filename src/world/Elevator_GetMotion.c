@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_GetMotion
  * Module    : world
- * Signature : uint32_t Elevator_GetMotion(int32_t entry, int32_t * out)
+ * Signature : void Elevator_GetMotion(Elevator * e, void ** arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Elevator_GetMotion(int32_t entry, int32_t * out)
+void Elevator_GetMotion(Elevator * e, void ** arg2)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   float * floatPtr2;
   float * floatPtr3;
@@ -89,5 +91,6 @@ uint32_t Elevator_GetMotion(int32_t entry, int32_t * out)
   *out = entry + 0x20;
   out[2] = (int32_t)&globalData_0057c0f0;
   out[1] = (int32_t)&globalData_0057c110;
-  return 0;
+  return;
+
 }

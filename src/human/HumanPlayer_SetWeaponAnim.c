@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_SetWeaponAnim
  * Module    : human
- * Signature : uint32_t HumanPlayer_SetWeaponAnim(int32_t human, int32_t anim)
+ * Signature : void HumanPlayer_SetWeaponAnim(HumanPlayer * h, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_SetWeaponAnim(int32_t human, int32_t anim)
+void HumanPlayer_SetWeaponAnim(HumanPlayer * h, int arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t anim = (int32_t)(arg2);
   int32_t intValue1;
   int32_t intValue2;
   int32_t get;
@@ -43,13 +45,13 @@ uint32_t HumanPlayer_SetWeaponAnim(int32_t human, int32_t anim)
   if (anim == 0) {
     *(uint32_t *)(human + 0xd5c) = 0;
     Human_StopWeaponAnim(human,0);
-    return 0;
+    return;
   }
-  get = WeaponSlots_Get(human + 0x4c4,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
   if (get == 0) {
-    return 0;
+    return;
   }
-  get = Weapon_GetType(get);
+  get = Weapon_GetType((void *)(uintptr_t)(get));
   switch(igi_float_bits(anim)) {
   case 1065353216u:
   case 1091567616u:
@@ -88,7 +90,7 @@ uint32_t HumanPlayer_SetWeaponAnim(int32_t human, int32_t anim)
     localVar_10 = 0;
     localVar_c = 0;
     random = Game_GetRandom();
-    floatValue9 = (long double)Random_Float(random);
+    floatValue9 = (long double)Random_Float((Random *)(uintptr_t)(random));
     ticksPerFrame = (long double)BoneObj_GetTicksPerFrame();
     localVar_8 = (float)(ticksPerFrame * (long double)(float)(floatValue9 * (long double)0.175) * (long double)30.0);
     break;
@@ -123,12 +125,13 @@ label_004139c0:
   default:
     goto switchTable_0041386d_default;
   }
-  if ((intValue7 != -1) && (HumanPlayer_PlayAnim(human,intValue7,uintValue5,localVar_10), localVar_8 != 0.0)) {
-    Anim_SetTime(intValue1 + 0x68,0,localVar_8);
+  if ((intValue7 != -1) && (HumanPlayer_PlayAnim((Human *)(uintptr_t)(human), (int)(intValue7), (int)(uintValue5), (float)(localVar_10)), localVar_8 != 0.0)) {
+    Anim_SetTime((BoneObj *)(uintptr_t)(intValue1 + 0x68), (int)(0), (float)(localVar_8));
   }
   if (intValue8 != -1) {
-    Human_PlayWeaponAnim(human,intValue8,uintValue6,localVar_c);
+    Human_PlayWeaponAnim((Human *)(uintptr_t)(human), (int)(intValue8), (int)(uintValue6), (float)(localVar_c));
   }
 switchTable_0041386d_default:
-  return 0;
+  return;
+
 }

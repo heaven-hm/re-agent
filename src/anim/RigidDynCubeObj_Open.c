@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_Open
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_Open(void)
+ * Signature : void RigidDynCubeObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_Open(void)
+void RigidDynCubeObj_Open(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
@@ -51,7 +51,8 @@ uint32_t RigidDynCubeObj_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL))),drawEvent);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL))),6,RigidDynCubeObj_MoveHandler);
   Script_RegisterFunction(string_DefineMagicObj_00547f5c,DefineMagicObj,0,0xffffffff);
-  Task_SetGlobalFlags(0x8000000);
-  TaskType_SetFlags(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL))),0x8000000);
-  return 0;
+  Task_SetGlobalFlags((uint32_t)(0x8000000));
+  TaskType_SetFlags((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL)))), (uint32_t)(0x8000000));
+  return;
+
 }

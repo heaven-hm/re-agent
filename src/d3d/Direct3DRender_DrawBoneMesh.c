@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawBoneMesh
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_DrawBoneMesh(float * arg)
+ * Signature : void Direct3DRender_DrawBoneMesh(MeshDrawArg * arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_DrawBoneMesh(float * arg)
+void Direct3DRender_DrawBoneMesh(MeshDrawArg * arg1)
 {
+  float * arg = (float *)igi_ptr((uintptr_t)(arg1));
   float floatValue1;
   int32_t boneMeshLOD;
   int32_t intValue3;
@@ -53,14 +54,14 @@ uint32_t Direct3DRender_DrawBoneMesh(float * arg)
   floatValue5 = *arg;
   intValue4 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue5 + 0x74));
   if ((intValue4 != 0) &&
-     (stackInt_1cc = intValue4, stackFloat_1bc = floatValue5, boneMeshLOD = Mesh3D_ExcludeBone(floatValue5,stackBytes_1d0),
+     (stackInt_1cc = intValue4, stackFloat_1bc = floatValue5, boneMeshLOD = Mesh3D_ExcludeBone((BoneMeshObj *)(uintptr_t)(floatValue5), (void *)(uintptr_t)(stackBytes_1d0)),
      boneMeshLOD == 0)) {
-    boneMeshLOD = Mesh3D_GetBoneMeshLOD(floatValue5);
+    boneMeshLOD = Mesh3D_GetBoneMeshLOD((BoneMeshObj *)(uintptr_t)(floatValue5));
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue5 + 0xd4)) == 0) {
       boneMeshLOD = 0;
     }
     else if (boneMeshLOD == -1) {
-      return 0;
+      return;
     }
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue5 + 0xd4)) == 0) {
       uintPtr6 = &globalData_00bcaae0;
@@ -85,7 +86,7 @@ uint32_t Direct3DRender_DrawBoneMesh(float * arg)
       aspect = (long double)Display_GetAspect();
       stackUint_130 = 0;
       stackFloat_144 = (float)(aspect * (long double)stackFloat_148);
-      TransContext_Select(stackBytes_190);
+      TransContext_Select((TransContext *)(uintptr_t)(stackBytes_190));
       intValue4 = stackInt_1cc;
     }
     intValue4 = *(int32_t *)(*(int32_t *)(*(int32_t *)(intValue4 + boneMeshLOD * 4) + 0xc) + 0xc);
@@ -105,9 +106,9 @@ uint32_t Direct3DRender_DrawBoneMesh(float * arg)
     stackUint_1a0 = 0;
     stackUint_19c = 0;
     stackFloat_198 = globalData_00bcabec;
-    Direct3D_MakeMatrix(stackBytes_e8,afStack_1b8,&stackFloat_1c8);
+    Direct3D_MakeMatrix((D3DMATRIX *)(uintptr_t)(stackBytes_e8), (const float *)(uintptr_t)(afStack_1b8), (const float *)(uintptr_t)(&stackFloat_1c8));
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x2c))(globalData_005ca114,1,stackBytes_e8);
-    Fog_SetRange((double *)(uintptr_t)(int64_t)(((int32_t)floatValue5 + 0x20)),*(uint32_t *)(intValue4 + 0x3c));
+    Fog_SetRange((const Vec3d *)(uintptr_t)((double *)(uintptr_t)(int64_t)(((int32_t)floatValue5 + 0x20))), (float)(*(uint32_t *)(intValue4 + 0x3c)));
     if (*(int32_t *)(intValue4 + 0x20) == 1) {
       uintPtr6 = *(uint32_t **)(intValue4 + 0x24);
       intValue4 = uintPtr6[7];
@@ -165,8 +166,9 @@ uint32_t Direct3DRender_DrawBoneMesh(float * arg)
       }
     }
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue5 + 0xd4)) == 0) {
-      TransContext_Select(stackBytes_b4);
+      TransContext_Select((TransContext *)(uintptr_t)(stackBytes_b4));
     }
   }
-  return 0;
+  return;
+
 }

@@ -116,11 +116,20 @@ static void arm_watchdog_ms(unsigned ms)
 
 static void install_fault_handlers(void)
 {
+    /* Recover from host-stack exhaustion in deep/recursive synthetic calls:
+     * deliver the signal on an alternate stack so siglongjmp can unwind it. */
+    static char alt_stack[1u << 20];
+    stack_t ss;
+    memset(&ss, 0, sizeof(ss));
+    ss.ss_sp = alt_stack;
+    ss.ss_size = sizeof(alt_stack);
+    sigaltstack(&ss, NULL);
+
     struct sigaction sa;
     memset(&sa, 0, sizeof(sa));
     sa.sa_handler = fault_handler;
     sigemptyset(&sa.sa_mask);
-    sa.sa_flags = SA_NODEFER;
+    sa.sa_flags = SA_NODEFER | SA_ONSTACK;
     sigaction(SIGSEGV, &sa, NULL);
     sigaction(SIGBUS, &sa, NULL);
     sigaction(SIGFPE, &sa, NULL);
@@ -175,6 +184,7 @@ static unsigned n_fakes;
 static FakeCall calls[MAX_CALLS];
 static unsigned n_calls;
 static uint8_t g_phase;
+int g_difftest_fakes_active;
 
 static int fake_hook(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret)
 {
@@ -235,17 +245,18 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
 #if !defined(_WIN32)
     int sig = sigsetjmp(fault_jmp, 1);
     if (sig != 0) {
+        int fault_phase = g_phase;
         fault_armed = 0;
         arm_watchdog_ms(0);
-        if (g_phase == 1)
+        if (fault_phase == 1)
             src_stats_record_failure(addr);
         g_igi_src_native = saved_src_native;
         g_native_decline = saved_decline;
         *c = c_saved;
         restore_snap(&pre_snap);
         if (detail && detail_cap)
-            snprintf(detail, detail_cap, "signal_%d", sig);
-        return -1;
+            snprintf(detail, detail_cap, fault_phase == 1 ? "src_fault_signal_%d" : "signal_%d", sig);
+        return fault_phase == 1 ? 1 : -1;
     }
     fault_armed = 1;
     arm_watchdog_ms(30);
@@ -444,6 +455,7 @@ static int stdio_loop(Ctx *c)
             f.ret = (uint32_t)strtoul(p, NULL, 16);
             if (n_fakes < MAX_FAKES) {
                 fakes[n_fakes++] = f;
+                g_difftest_fakes_active = 1;
                 printf("OK\n");
             } else {
                 printf("ERR too_many_fakes\n");
@@ -452,6 +464,7 @@ static int stdio_loop(Ctx *c)
         }
         if (strcmp(line, "UNFAKE") == 0) {
             n_fakes = 0;
+            g_difftest_fakes_active = 0;
             printf("OK\n");
             continue;
         }
@@ -474,6 +487,86 @@ static int stdio_loop(Ctx *c)
                 path++;
             src_stats_write_report(*path ? path : NULL);
             printf("OK\n");
+            continue;
+        }
+        if (strncmp(line, "CALL_SRC ", 9) == 0) {
+            n_calls = 0;
+            char *p = line + 9;
+            uint32_t fn = (uint32_t)strtoul(p, &p, 16);
+            uint32_t rmask = (uint32_t)strtoul(p, &p, 16);
+            uint32_t args[16] = { 0 };
+            int nargs = 0;
+            while (*p && nargs < 16) {
+                while (*p == ' ')
+                    p++;
+                if (!*p)
+                    break;
+                args[nargs++] = (uint32_t)strtoul(p, &p, 16);
+            }
+            Ctx c_saved = *c;
+            Ctx c_entry = *c;
+            rt_fninit(&c_entry);
+            c_entry.r[0] = 0xAAAAAAAAu;
+            c_entry.r[1] = 0xCCCCCCCCu;
+            c_entry.r[2] = 0xDDDDDDDDu;
+            c_entry.r[3] = SENTINEL_EBX;
+            c_entry.r[5] = SENTINEL_EBP;
+            c_entry.r[6] = SENTINEL_ESI;
+            c_entry.r[7] = SENTINEL_EDI;
+            uint32_t esp = STACK_HI - 256u;
+            for (int i = nargs - 1; i >= 0; i--) {
+                esp -= 4u;
+                WR32(esp, args[i]);
+            }
+            esp -= 4u;
+            WR32(esp, GUEST_RETURN_MAGIC);
+            c_entry.r[4] = esp;
+            save_snap(&pre_snap);
+            int saved_src_native = g_igi_src_native;
+            uint32_t saved_decline = g_native_decline;
+            int sig = 0;
+#if !defined(_WIN32)
+            sig = sigsetjmp(fault_jmp, 1);
+            if (sig != 0) {
+                fault_armed = 0;
+                arm_watchdog_ms(0);
+                src_stats_record_failure(fn);
+                g_igi_src_native = saved_src_native;
+                g_native_decline = saved_decline;
+                *c = c_saved;
+                restore_snap(&pre_snap);
+                printf("DIFFERENT eax=00000000 src_fault_signal_%d\n", sig);
+                continue;
+            }
+            fault_armed = 1;
+            arm_watchdog_ms(30);
+#endif
+            win32_difftest_reset_clock();
+            *c = c_entry;
+            g_igi_src_native = 1;
+            g_native_decline = 0;
+            g_phase = 1;
+            uint64_t r_src = rt_call_indirect(c, fn, esp, c->r[1], c->r[0]);
+            Ctx c_src = *c;
+#if !defined(_WIN32)
+            fault_armed = 0;
+            arm_watchdog_ms(0);
+#endif
+            *c = c_saved;
+            g_igi_src_native = saved_src_native;
+            g_native_decline = saved_decline;
+            uint32_t eax_src = (uint32_t)r_src & rmask;
+            uint32_t esp_src = (uint32_t)(r_src >> 32);
+            if (esp_src != esp + 4u) {
+                printf("DIFFERENT eax=%08X esp(src=%08X,expected=%08X)\n", eax_src, esp_src, esp + 4u);
+                continue;
+            }
+            if (c_src.r[3] != SENTINEL_EBX || c_src.r[5] != SENTINEL_EBP ||
+                c_src.r[6] != SENTINEL_ESI || c_src.r[7] != SENTINEL_EDI) {
+                printf("DIFFERENT eax=%08X callee_saved_clobbered\n", eax_src);
+                continue;
+            }
+            printf("OK eax=%08X esp=%08X\n", eax_src, esp_src);
             continue;
         }
         if (strncmp(line, "DIFF ", 5) == 0) {

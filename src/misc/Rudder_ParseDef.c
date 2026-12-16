@@ -3,7 +3,7 @@
  *
  * Name      : Rudder_ParseDef
  * Module    : misc
- * Signature : uint32_t Rudder_ParseDef(uint32_t task, int32_t * valueA)
+ * Signature : void Rudder_ParseDef(void * t, ParseArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Rudder_ParseDef(uint32_t task, int32_t * valueA)
+void Rudder_ParseDef(void * t, ParseArg * a)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t argInt;
@@ -24,9 +26,10 @@ uint32_t Rudder_ParseDef(uint32_t task, int32_t * valueA)
 
   intValue1 = valueA[2];
   uintPtr2 = (uint32_t *)*valueA;
-  argInt = Script_GetArgInt(valueA[1],intValue1);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1));
   *uintPtr2 = argInt;
-  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 1));
   uintPtr2[1] = (float)argReal;
-  return 0;
+  return;
+
 }

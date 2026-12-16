@@ -3,7 +3,7 @@
  *
  * Name      : AISetCombat_Update
  * Module    : ai
- * Signature : uint32_t AISetCombat_Update(int32_t aiState, int32_t valueA)
+ * Signature : void AISetCombat_Update(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AISetCombat_Update(int32_t aiState, int32_t valueA)
+void AISetCombat_Update(HumanAI * ai, AIAction * a)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -32,7 +34,7 @@ uint32_t AISetCombat_Update(int32_t aiState, int32_t valueA)
   uintValue2 = *(uint32_t *)(aiState + 0x14);
   Debug_Log(aiState,0xffffffff,string_Set_Combat_00541bac);
   stackUint_1c = 7;
-  team = Human_GetTeam(uintValue2);
+  team = Human_GetTeam((Human *)(uintptr_t)(uintValue2));
   stackUint_14 = 0;
   stackUint_10 = 0;
   stackInt_4 = 0;
@@ -44,7 +46,8 @@ uint32_t AISetCombat_Update(int32_t aiState, int32_t valueA)
     stackInt_8 = intValue3;
   }
   stackInt_c = intValue1 + 8;
-  HumanAI_Send(aiState,&stackUint_1c);
-  HumanAI_EndAction(aiState,valueA);
-  return 0;
+  HumanAI_Send((Task *)(uintptr_t)(aiState), (AIMessage *)(uintptr_t)(&stackUint_1c));
+  HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
+  return;
+
 }

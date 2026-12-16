@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObj_Open
  * Module    : simpointobj
- * Signature : uint32_t SimpointObj_Open(void)
+ * Signature : void SimpointObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "simpointobj.h"
 
-uint32_t SimpointObj_Open(void)
+void SimpointObj_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -37,6 +37,7 @@ uint32_t SimpointObj_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))),2,SimpointObj_Delete);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))),1,SimpointObj_Run);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a7a62a) & 0xFFFFULL))),0xc,Task_FalseHandler);
-  Random_Init(&globalData_00a7a630);
-  return 0;
+  Random_Init((Random *)(uintptr_t)(&globalData_00a7a630));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_NearZHandler
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_NearZHandler(int32_t object, int32_t arg)
+ * Signature : void RigidDynCubeObj_NearZHandler(RigidDynCubeObj * obj, NearZArg * arg2)
  * Evidence  : CFG gate FAIL, structural score 0.333, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_NearZHandler(int32_t object, int32_t arg)
+void RigidDynCubeObj_NearZHandler(RigidDynCubeObj * obj, NearZArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   int32_t * ptrVal2;
   float floatValue3;
@@ -119,7 +121,7 @@ uint32_t RigidDynCubeObj_NearZHandler(int32_t object, int32_t arg)
     stackFloat_34 = stackFloat_88;
     stackUintPtr_30 = stackUintPtr_84;
     stackUintPtr_2c = stackUintPtr_80;
-    intValue5 = Mesh3D_Exclude();
+    intValue5 = Mesh3D_Exclude((float *)(uintptr_t)((float *)0), (float)((float)0), (void *)(uintptr_t)((void *)0));
     if ((intValue5 == 0) &&
        (floatValue1 = igi_pointer_float(stackUintPtr_2c) - igi_pointer_float(stackFloatPtr_9c), floatValue1 <= *(float *)(arg + 8))) {
       if (*(int32_t *)(intValue7 + 0x20) == 0) {
@@ -439,9 +441,10 @@ uint32_t RigidDynCubeObj_NearZHandler(int32_t object, int32_t arg)
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
           floatPtr10 = (float *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (floatPtr10 != (float *)0x0);
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

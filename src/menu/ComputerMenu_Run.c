@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_Run
  * Module    : menu
- * Signature : uint32_t ComputerMenu_Run(int32_t matrix)
+ * Signature : void ComputerMenu_Run(ComputerMenu * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMenu_Run(int32_t matrix)
+void ComputerMenu_Run(ComputerMenu * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   float floatValue1;
   uint32_t uintValue2;
   int32_t * ptrVal3;
@@ -44,8 +45,8 @@ uint32_t ComputerMenu_Run(int32_t matrix)
   paused = Game_IsPaused();
   if (paused == '\0') {
     if (*(int32_t *)(matrix + 0x38) != 0) {
-      Task_DeleteChildren(matrix);
-      ComputerMenu_OpenScreen(*(uint32_t *)(matrix + 0x38));
+      Task_DeleteChildren((Task *)(uintptr_t)(matrix));
+      ComputerMenu_OpenScreen((int)(*(uint32_t *)(matrix + 0x38)));
       *(uint32_t *)(matrix + 0x38) = 0;
     }
     if (*(char *)(matrix + 0x2c) == '\0') {
@@ -80,7 +81,7 @@ uint32_t ComputerMenu_Run(int32_t matrix)
     stackUint_4 = 0;
     stackUint_14 = (uint32_t)(int64_t)ROUND(*(float *)(matrix + 0x28));
     stackUint_8 = stackUint_14;
-    MenuItemTask_SendPointer(*(uint32_t *)(matrix + 0x20),&stackUint_c);
+    MenuItemTask_SendPointer((MenuItemTask *)(uintptr_t)(*(uint32_t *)(matrix + 0x20)), (int *)(uintptr_t)(&stackUint_c));
     uintValue2 = *(uint32_t *)(matrix + 0x30);
     uintPtr11 = *(uint32_t **)(matrix + 8);
     *(uint32_t *)(matrix + 0x30) = uintValue12;
@@ -104,5 +105,6 @@ uint32_t ComputerMenu_Run(int32_t matrix)
       } while (uintPtr11 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

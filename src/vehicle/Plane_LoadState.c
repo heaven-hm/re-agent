@@ -3,7 +3,7 @@
  *
  * Name      : Plane_LoadState
  * Module    : vehicle
- * Signature : uint32_t Plane_LoadState(int32_t param, int32_t * message)
+ * Signature : void Plane_LoadState(Plane * p, void ** msg)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_LoadState(int32_t param, int32_t * message)
+void Plane_LoadState(Plane * p, void ** msg)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
   int32_t intValue2;
   uint32_t world;
   long double radius;
 
   intValue2 = *message;
-  Vehicle_LoadState(param,message);
+  Vehicle_LoadState((Vehicle *)(uintptr_t)(param), (void **)(uintptr_t)(message));
   *(uint8_t *)(param + 0x82c) = *(uint8_t *)(intValue2 + 0x70);
   *(uint8_t *)(param + 0x82d) = *(uint8_t *)(intValue2 + 0x71);
   *(uint8_t *)(param + 0x744) = *(uint8_t *)(intValue2 + 0x72);
@@ -49,5 +51,6 @@ uint32_t Plane_LoadState(int32_t param, int32_t * message)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(param + 0x6c));
   world = Game_GetWorld(param,intValue2 + 0x10,(float)(radius * (long double)floatValue1));
   DynCube_Move(world);
-  return 0;
+  return;
+
 }

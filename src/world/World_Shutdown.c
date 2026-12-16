@@ -3,7 +3,7 @@
  *
  * Name      : World_Shutdown
  * Module    : world
- * Signature : uint32_t World_Shutdown(void)
+ * Signature : void World_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "world.h"
 
-uint32_t World_Shutdown(void)
+void World_Shutdown(void)
 {
-  TaskEvent_UnmapSlot(4);
-  TaskEvent_UnmapSlot(5);
-  TaskEvent_UnmapSlot(8);
-  TaskEvent_UnmapSlot(9);
-  TaskEvent_UnmapSlot(10);
-  TaskEvent_UnmapSlot(0xb);
-  TaskEvent_UnmapSlot(0xd);
+  TaskEvent_UnmapSlot((uint8_t)(4));
+  TaskEvent_UnmapSlot((uint8_t)(5));
+  TaskEvent_UnmapSlot((uint8_t)(8));
+  TaskEvent_UnmapSlot((uint8_t)(9));
+  TaskEvent_UnmapSlot((uint8_t)(10));
+  TaskEvent_UnmapSlot((uint8_t)(0xb));
+  TaskEvent_UnmapSlot((uint8_t)(0xd));
   TaskEvent_Free(8);
   TaskEvent_Free(9);
   TaskEvent_Free(10);
@@ -32,5 +32,6 @@ uint32_t World_Shutdown(void)
   TaskEvent_Free(0xd);
   TaskEvent_Free(globalData_00548176);
   TaskEvent_Free(globalData_00548177);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_Close
  * Module    : physics
- * Signature : uint32_t PhysicsObjType_Close(void)
+ * Signature : void PhysicsObjType_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObjType_Close(void)
+void PhysicsObjType_Close(void)
 {
   TaskEvent_Free(globalData_0054dc30);
   TaskEvent_Free(globalData_0054dc31);
   TaskEvent_Free(globalData_0054dc32);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Destroy
  * Module    : weapon
- * Signature : uint32_t GunHolder_Destroy(int32_t task)
+ * Signature : void GunHolder_Destroy(GunHolder * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,16 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_Destroy(int32_t task)
+void GunHolder_Destroy(GunHolder * t)
 {
-  VarString_Free(task + 0x25f4);
-  VarString_Free(task + 0x2644);
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  VarString_Free((VarString *)(uintptr_t)(task + 0x25f4));
+  VarString_Free((VarString *)(uintptr_t)(task + 0x2644));
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0xe8)))) != 0) {
-    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((task + 0xe8)))));
+    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((task + 0xe8))))));
   }
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))),task);
-  AIDetection_RemoveRefs(task + 0x168);
-  return 0;
+  AIDetection_RemoveRefs((AIDetection *)(uintptr_t)(task + 0x168));
+  return;
+
 }

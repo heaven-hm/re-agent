@@ -3,7 +3,7 @@
  *
  * Name      : Text_Load
  * Module    : menu
- * Signature : uint32_t * Text_Load(uint32_t name)
+ * Signature : Text * Text_Load(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t * Text_Load(uint32_t name)
+Text * Text_Load(const char * arg1)
 {
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t uintValue1;
   int32_t alloc;
   int32_t intValue3;
@@ -25,13 +26,13 @@ uint32_t * Text_Load(uint32_t name)
   alloc = Mem_Alloc(0x18,4);
   intValue3 = Sprite_Load(alloc,name);
   if (intValue3 == 0) {
-    Mem_Free(alloc);
-    return (uint32_t *)0x0;
+    Mem_Free((void *)(uintptr_t)(alloc));
+    return (Text *)((uint32_t *)0x0);
   }
   alloc2 = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x28,4))));
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((alloc + 0xc))));
   *alloc2 = uintValue1;
-  Grid_UpdateRow(uintValue1,0);
+  Grid_UpdateRow((Grid *)(uintptr_t)(uintValue1), (int)(0));
   alloc2[4] = 0x3f800000;
   alloc2[3] = 0x3f800000;
   alloc2[1] = 0;
@@ -41,5 +42,6 @@ uint32_t * Text_Load(uint32_t name)
   alloc2[2] = 0;
   alloc2[8] = 0;
   alloc2[9] = 0;
-  return alloc2;
+  return (Text *)(alloc2);
+
 }

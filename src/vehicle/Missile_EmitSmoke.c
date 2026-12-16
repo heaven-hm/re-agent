@@ -3,7 +3,7 @@
  *
  * Name      : Missile_EmitSmoke
  * Module    : vehicle
- * Signature : uint32_t Missile_EmitSmoke(int32_t matrix)
+ * Signature : void Missile_EmitSmoke(Missile * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_EmitSmoke(int32_t matrix)
+void Missile_EmitSmoke(Missile * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   float floatValue1;
   float floatValue2;
   int16_t shortValue3;
@@ -46,7 +47,7 @@ uint32_t Missile_EmitSmoke(int32_t matrix)
   localVar_50 = (int32_t)(int64_t)ROUND(*(float *)(matrix + 0x880));
   *(int32_t *)(matrix + 0x878) = intValue7;
   if (localVar_50 <= intValue7) {
-    floatValue10 = (long double)Random_Float(&globalData_0057bc88);
+    floatValue10 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bc88));
     floatValue4 = *(float *)(matrix + 0xf8);
     shortValue3 = *(int16_t *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(matrix + 0x6c) + 0xc) + 0xc) + 0x7c);
     *(uint32_t *)(matrix + 0x878) = 0;
@@ -61,7 +62,7 @@ uint32_t Missile_EmitSmoke(int32_t matrix)
     }
     else {
       if (shortValue3 == 1) {
-        Model_GetLocalPoint(&localVar_48,matrix,0);
+        Model_GetLocalPoint((int *)(uintptr_t)(&localVar_48), (ModelTask *)(uintptr_t)(matrix), (int)(0));
         floatValue11 = -(long double)igi_subpiece32((const void *)&(localVar_48), 4);
         floatValue1 = *(float *)(matrix + 0x78);
         floatValue2 = *(float *)(matrix + 0x70);
@@ -84,7 +85,7 @@ uint32_t Missile_EmitSmoke(int32_t matrix)
                  (long double)localVar_40 * (long double)*(float *)(matrix + 0x90) + (long double)localVar_8;
       }
       else {
-        Model_GetPoint(&localVar_18,matrix,1);
+        Model_GetPoint((int *)(uintptr_t)(&localVar_18), (ModelTask *)(uintptr_t)(matrix), (int)(1));
         localVar_18 = localVar_18 + *(double *)(matrix + 0x20);
         localVar_10 = localVar_10 + *(double *)(matrix + 0x28);
         floatValue11 = (long double)localVar_8 + (long double)*(double *)(matrix + 0x30);
@@ -105,20 +106,18 @@ uint32_t Missile_EmitSmoke(int32_t matrix)
     localVar_2c = (double)(floatValue4 * *(float *)(intValue5 + 0x110));
     if (0 < matrix) {
       do {
-        Random_Float(&globalData_0057bc88);
-        Random_Float(&globalData_0057bc88);
-        Random_Float(&globalData_0057bc88);
+        Random_Float((Random *)(uintptr_t)(&globalData_0057bc88));
+        Random_Float((Random *)(uintptr_t)(&globalData_0057bc88));
+        Random_Float((Random *)(uintptr_t)(&globalData_0057bc88));
         localVar_48 = (int64_t)ROUND(*(float *)(intValue5 + 0x88c) * 3.0);
         uintValue6 = (float)localVar_48;
-        floatValue11 = (long double)Random_Float(&globalData_0057bc88);
+        floatValue11 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_0057bc88));
         localVar_48 = (int64_t)
                    ROUND((floatValue11 * (long double)0.3 + (long double)0.6) * (long double)*(float *)(intValue5 + 0x88c)
                          * (long double)30.0);
-        floatValue11 = (long double)Random_Float(&globalData_0057bc88,0x3f800000,uintValue6,(float)localVar_48);
-        floatValue11 = (long double)Random_Float(&globalData_0057bc88,(float)(floatValue11 * (long double)6.2831855));
-        Particle2D_Add(*(uint32_t *)(intValue5 + 0x868),&localVar_18,&localVar_24,
-                       (float)(floatValue10 * (long double)0.3 + (long double)0.15),
-                       (float)(((long double)0.5 - floatValue11) * (long double)0.037699115));
+        floatValue11 = (long double)Random_Float((Random *)(uintptr_t)((Random *)(&globalData_0057bc88)));
+        floatValue11 = (long double)Random_Float((Random *)(uintptr_t)((Random *)(&globalData_0057bc88)));
+        Particle2D_Add((Particle2DTask *)(uintptr_t)((Particle2DTask *)(*(uint32_t *)(intValue5 + 0x868))), (const Vec3d *)(uintptr_t)((const Vec3d *)(&localVar_18)), (const float *)(uintptr_t)((const float *)(&localVar_24)), (float)((float)((float)(floatValue10 * (long double)0.3 + (long double)0.15))), (float)((float)((float)(((long double)0.5 - floatValue11) * (long double)0.037699115))), (float)((float)0), (float)((float)0), (int)((int)0), (int)((int)0));
         localVar_18 = localVar_3c + localVar_18;
         matrix = matrix + -1;
         localVar_10 = localVar_34 + localVar_10;
@@ -126,5 +125,6 @@ uint32_t Missile_EmitSmoke(int32_t matrix)
       } while (matrix != 0);
     }
   }
-  return 0;
+  return;
+
 }

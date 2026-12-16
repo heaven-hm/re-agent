@@ -3,7 +3,7 @@
  *
  * Name      : Scene_InitList
  * Module    : render
- * Signature : uint32_t Scene_InitList(void)
+ * Signature : void Scene_InitList(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "render.h"
 
-uint32_t Scene_InitList(void)
+void Scene_InitList(void)
 {
   globalData_00684100 = &globalData_00684104;
   _globalData_00684108 = &globalData_00684100;
   _globalData_00684104 = 0;
-  return 0;
+  return;
+
 }

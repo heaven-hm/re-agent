@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_GetPanel
  * Module    : menu
- * Signature : uint32_t ComputerMenu_GetPanel(void)
+ * Signature : Task * ComputerMenu_GetPanel(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMenu_GetPanel(void)
+Task * ComputerMenu_GetPanel(void)
 {
   int32_t intValue1;
 
   intValue1 = ComputerMenu_Get2();
-  return *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))));
+  return (Task *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))))));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_IsFixed
  * Module    : render
- * Signature : uint32_t Sprite_IsFixed(int32_t text)
+ * Signature : int Sprite_IsFixed(Sprite * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t Sprite_IsFixed(int32_t text)
+int Sprite_IsFixed(Sprite * s)
 {
-  return *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 4 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24)))) >> 0x10 & 1
-  ;
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 4 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24)))) >> 0x10 & 1);
+
 }

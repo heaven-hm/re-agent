@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_Create
  * Module    : genericpickup
- * Signature : uint32_t GenericPickup_Create(int32_t task)
+ * Signature : void GenericPickup_Create(GenericPickup * t)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "genericpickup.h"
 
-uint32_t GenericPickup_Create(int32_t task)
+void GenericPickup_Create(GenericPickup * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   uint32_t taskList2;
   long double radius;
 
-  taskList2 = Game_GetTaskList2(task);
-  QTaskList_Add(taskList2);
+  taskList2 = Game_GetTaskList2();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList2)), (void *)(uintptr_t)((void *)0));
   *(uint32_t *)(task + 0xf0) = 0;
   *(uint32_t *)(task + 0xf8) = 0;
   *(uint32_t *)(task + 0x100) = 0;
@@ -58,5 +59,6 @@ uint32_t GenericPickup_Create(int32_t task)
   *(uint8_t *)(task + 0x119) = 0;
   *(uint8_t *)(task + 0x11a) = 1;
   *(uint8_t *)(task + 0x108) = 0;
-  return 0;
+  return;
+
 }

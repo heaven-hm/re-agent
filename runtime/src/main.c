@@ -5,6 +5,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 char g_game_dir[1024];
 
@@ -194,6 +195,14 @@ uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args)
     esp -= 4u;
     WR32(esp, GUEST_RETURN_MAGIC);
     c->r[4] = esp;
+    if (__builtin_expect(g_difftest_fakes_active != 0 && g_native_hook != 0, 0)) {
+        uint64_t hr_ = 0;
+        if (g_native_hook(fn, c, esp, c->r[1], c->r[0], &hr_) > 0) {
+            uint32_t ret = (uint32_t)hr_;
+            memcpy(c->r, saved, sizeof(saved));
+            return ret;
+        }
+    }
     rt_dispatch(c, fn);
     uint32_t ret = c->r[0];
     memcpy(c->r, saved, sizeof(saved));
@@ -342,12 +351,36 @@ static void terrain_setting(void)
 
 int main(int argc, char **argv)
 {
-    /* Game folder: argv[1], else $IGI_PATH, else legacy $IGI_DIR, else ".". */
+    /* Game folder: first positional argument, else $IGI_PATH, else legacy
+     * $IGI_DIR, else ".".  Optional --trace-native[=FILTER] enables per-call
+     * tracing; --trace-filter=FILTER is an alias that also enables tracing. */
     const char *dir = getenv("IGI_PATH");
     if (!dir || !*dir)
         dir = getenv("IGI_DIR");
-    if (argc > 1)
-        dir = argv[1];
+    int trace_native = 0;
+    const char *trace_filter = NULL;
+    int have_dir_arg = 0;
+    for (int i = 1; i < argc; i++) {
+        const char *a = argv[i];
+        if (strcmp(a, "--trace-native") == 0) {
+            trace_native = 1;
+            continue;
+        }
+        if (strncmp(a, "--trace-native=", 15) == 0) {
+            trace_native = 1;
+            trace_filter = a + 15;
+            continue;
+        }
+        if (strncmp(a, "--trace-filter=", 15) == 0) {
+            trace_native = 1;
+            trace_filter = a + 15;
+            continue;
+        }
+        if (!have_dir_arg) {
+            dir = a;
+            have_dir_arg = 1;
+        }
+    }
     if (!dir)
         dir = ".";
     log_file = fopen("igi.log", "w");
@@ -360,6 +393,7 @@ int main(int argc, char **argv)
            (void *)g_mem, g_guest_mem_size / (1024u * 1024u));
     native_setting();
     src_native_init();
+    src_native_set_trace(trace_native, trace_filter);
     terrain_setting();
     capture_init();
     const char *difftest_mode = getenv("IGI_DIFFTEST");

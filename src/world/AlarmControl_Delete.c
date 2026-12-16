@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Delete
  * Module    : world
- * Signature : uint32_t AlarmControl_Delete(int32_t valueA)
+ * Signature : void AlarmControl_Delete(AlarmControl * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,23 @@
  */
 #include "world.h"
 
-uint32_t AlarmControl_Delete(int32_t valueA)
+void AlarmControl_Delete(AlarmControl * a)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   uint32_t type;
   int32_t deactivateEvent;
 
   type = Terminal_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(valueA);
-  deactivateEvent = Task_GetId(valueA);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(valueA));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(valueA + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(valueA + 0x1c)])(valueA);
     }
   }
-  VarString_Free(valueA + 0x2ac);
-  VarString_Free(valueA + 0x2fc);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(valueA + 0x2ac));
+  VarString_Free((VarString *)(uintptr_t)(valueA + 0x2fc));
+  return;
+
 }

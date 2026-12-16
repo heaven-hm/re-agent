@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Find
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Find(int32_t text, uint32_t * valueA)
+ * Signature : void SoundDefTriggerOnce_Find(SoundDefTriggerOnce * s, SoundFindArg * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Find(int32_t text, uint32_t * valueA)
+void SoundDefTriggerOnce_Find(SoundDefTriggerOnce * s, SoundFindArg * a)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   int32_t intValue3;
@@ -47,5 +49,6 @@ label_004e9d78:
       valueA[1] = text;
     }
   }
-  return 0;
+  return;
+
 }

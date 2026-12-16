@@ -3,7 +3,7 @@
  *
  * Name      : SoundManager_ParamsChanged
  * Module    : sound
- * Signature : uint32_t SoundManager_ParamsChanged(uint8_t * matrix, char * arg)
+ * Signature : void SoundManager_ParamsChanged(SoundManager * m, char * arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundManager_ParamsChanged(uint8_t * matrix, char * arg)
+void SoundManager_ParamsChanged(SoundManager * m, char * arg2)
 {
+  uint8_t * matrix = (uint8_t *)igi_ptr((uintptr_t)(m));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   uint8_t byteValue1;
   int32_t * ptrVal2;
   int32_t * ptrVal3;
@@ -34,12 +36,12 @@ uint32_t SoundManager_ParamsChanged(uint8_t * matrix, char * arg)
   if (matrix[0x20] == 0) {
     if ((ptrVal2 != (int32_t *)0x0) && (*ptrVal2 != 0)) {
       Sound_Stop(*ptrVal2);
-      TaskRef_Remove(ptrVal2);
+      TaskRef_Remove((Task **)(uintptr_t)(ptrVal2));
       bytePtr4[0x40] = 0;
       bytePtr4[0x41] = 0;
       bytePtr4[0x42] = 0;
       bytePtr4[0x43] = 0;
-      return 0;
+      return;
     }
   }
   else {
@@ -95,13 +97,13 @@ label_0051c232:
           intValue7 = 0;
 label_0051c237:
           if (intValue7 == 0) {
-            return 0;
+            return;
           }
         }
       }
       if (*ptrVal2 != 0) {
         Sound_Stop(*ptrVal2);
-        TaskRef_Remove(ptrVal2);
+        TaskRef_Remove((Task **)(uintptr_t)(ptrVal2));
         bytePtr4[0x40] = 0;
         bytePtr4[0x41] = 0;
         bytePtr4[0x42] = 0;
@@ -110,9 +112,10 @@ label_0051c237:
     }
     intValue7 = Sound_Play(bytePtr4,bytePtr4 + 0x20);
     if (intValue7 != 0) {
-      uintValue8 = TaskRef_Add(intValue7);
+      uintValue8 = TaskRef_Add((Task *)(uintptr_t)(intValue7));
       *(uint32_t *)(bytePtr4 + 0x40) = uintValue8;
     }
   }
-  return 0;
+  return;
+
 }

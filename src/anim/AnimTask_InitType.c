@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_InitType
  * Module    : anim
- * Signature : uint32_t AnimTask_InitType(void)
+ * Signature : void AnimTask_InitType(void)
  * Evidence  : CFG gate PASS, structural score 0.947, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_InitType(void)
+void AnimTask_InitType(void)
 {
   Unresolved_004A54A0();
   TaskType_SetHandler();
@@ -35,7 +35,7 @@ uint32_t AnimTask_InitType(void)
   TaskType_SetHandler2();
   Level_GetDeactivateEvent();
   TaskType_SetHandler2();
-  globalData_00a76c3c = ParamTable_New();
+  globalData_00a76c3c = ParamTable_New((int)((int)0));
   Param_ObjectPos();
   ParamTable_Add();
   Param_Real32x9();
@@ -58,5 +58,6 @@ uint32_t AnimTask_InitType(void)
   _globalData_00a76c2c = 0;
   _globalData_00a76c20 = 0x3c;
   _globalData_00a76c34 = 0x400;
-  return 0;
+  return;
+
 }

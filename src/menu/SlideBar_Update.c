@@ -29,9 +29,9 @@ uint32_t SlideBar_Update(int32_t param1, int32_t param2)
   *(uint32_t *)(param1 + 0x94) = 0;
   *(uint32_t *)(param1 + 0xac) = 0x32;
   *(uint8_t *)(param1 + 0xb4) = 1;
-  uintValue2 = MenuButton_New(0);
+  uintValue2 = MenuButton_New((void *)(uintptr_t)(0));
   *(uint32_t *)(param1 + 0x98) = uintValue2;
-  uintValue2 = MenuButton_New(0);
+  uintValue2 = MenuButton_New((void *)(uintptr_t)(0));
   *(uint32_t *)(param1 + 0x9c) = uintValue2;
   *(uint32_t *)(*(int32_t *)(param1 + 0x98) + 0x44) = *(uint32_t *)(param1 + 0x44);
   *(uint32_t *)(*(int32_t *)(param1 + 0x9c) + 0x44) = *(uint32_t *)(param1 + 0x44);
@@ -43,11 +43,11 @@ uint32_t SlideBar_Update(int32_t param1, int32_t param2)
   *(uint32_t *)(param1 + 0x24) = 0xe6;
   *(uint32_t *)(param1 + 0x3c) = 1;
   *(uint32_t *)(param1 + 0x40) = 1;
-  VarString_Init(param1 + 0xb8);
-  VarString_Init(param1 + 0x108);
-  VarString_Init(param1 + 0x158);
-  VarString_Init(param1 + 0x1a8);
-  VarString_Init(param1 + 0x1f8);
+  VarString_Init((VarString *)(uintptr_t)(param1 + 0xb8));
+  VarString_Init((VarString *)(uintptr_t)(param1 + 0x108));
+  VarString_Init((VarString *)(uintptr_t)(param1 + 0x158));
+  VarString_Init((VarString *)(uintptr_t)(param1 + 0x1a8));
+  VarString_Init((VarString *)(uintptr_t)(param1 + 0x1f8));
   *(uint32_t *)(param1 + 0xa0) = 0;
   *(uint8_t *)(param1 + 0xb5) = 0;
   *(uint32_t *)(param1 + 0xa8) = 0x3d4ccccd;

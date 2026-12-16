@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_New
  * Module    : ambientarea
- * Signature : uint32_t AmbientArea_New(uint32_t parent)
+ * Signature : AmbientArea * AmbientArea_New(void * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "ambientarea.h"
 
-uint32_t AmbientArea_New(uint32_t parent)
+AmbientArea * AmbientArea_New(void * arg1)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
   uint16_t extraOutVar;
   uint32_t uintValue1;
 
   Mem_PushMode(1);
   uintValue1 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c734) & 0xFFFFULL))),0);
   Mem_PopMode();
-  return uintValue1;
+  return (AmbientArea *)igi_guest_ptr((uint32_t)(uintValue1));
+
 }

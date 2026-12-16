@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Open
  * Module    : fx
- * Signature : uint32_t RainObj_Open(void)
+ * Signature : void RainObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.944, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_Open(void)
+void RainObj_Open(void)
 {
   int32_t intValue1;
   uint32_t * uintPtr2;
@@ -31,7 +31,7 @@ uint32_t RainObj_Open(void)
   Param_GetTableEvent();
   TaskType_SetHandler();
   TaskType_SetHandler();
-  globalData_00a76ccc = ParamTable_New();
+  globalData_00a76ccc = ParamTable_New((int)((int)0));
   Param_ObjectPos();
   ParamTable_Add();
   Param_Real64();
@@ -54,16 +54,17 @@ uint32_t RainObj_Open(void)
   ParamTable_Add();
   Param_VarString();
   ParamTable_Add();
-  globalData_00a76c8c = Primitive_Register();
-  Primitive_SetHandler();
-  Random_Init();
+  globalData_00a76c8c = Primitive_Register((const char *)(uintptr_t)((const char *)0));
+  Primitive_SetHandler((int)((int)0), (void *)(uintptr_t)((void *)0));
+  Random_Init((Random *)(uintptr_t)((Random *)0));
   Timer_GetMs();
-  Random_Seed();
+  Random_Seed((Random *)(uintptr_t)((Random *)0), (unsigned int)((unsigned int)0));
   uintPtr2 = &globalData_00a76ca4;
   for (intValue1 = 8; intValue1 != 0; intValue1 = intValue1 + -1) {
     *uintPtr2 = 0;
     uintPtr2 = uintPtr2 + 1;
   }
   globalData_00a76c9c = 0;
-  return 0;
+  return;
+
 }

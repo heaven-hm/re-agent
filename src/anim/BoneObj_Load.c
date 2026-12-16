@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Load
  * Module    : anim
- * Signature : uint32_t BoneObj_Load(uint32_t name)
+ * Signature : void BoneObj_Load(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_Load(uint32_t name)
+void BoneObj_Load(const char * arg1)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
   uint32_t uintValue1;
   uint32_t form;
   int32_t intValue3;
@@ -34,23 +35,23 @@ uint32_t BoneObj_Load(uint32_t name)
   int32_t localVar_2c;
 
   form = Resource_Load(name,0);
-  intValue3 = Iff_Parse(form);
+  intValue3 = Iff_Parse((unsigned char *)(uintptr_t)(form));
   if (intValue3 == 0) {
-    Warning_Show(string_File_s_is_not_IFF_file_005485fc,name);
-    return 0;
+    Warning_Show((const char *)(uintptr_t)(string_File_s_is_not_IFF_file_005485fc), name);
+    return;
   }
-  form2 = Iff_FindForm(intValue3,0x424f424a);
+  form2 = Iff_FindForm((IffNode *)(uintptr_t)(intValue3), (int)(0x424f424a));
   if (form2 == 0) {
-    Warning_Show(string_IFF_File_s_is_not_of_correct_ty_005485d8,name);
-    return 0;
+    Warning_Show((const char *)(uintptr_t)(string_IFF_File_s_is_not_of_correct_ty_005485d8), name);
+    return;
   }
-  form = Iff_FindForm(form2,0x424f4248);
-  chunk = Iff_FindChunk(form,0x424f5348);
-  ptrVal6 = (int32_t *)Iff_GetData(chunk);
+  form = Iff_FindForm((IffNode *)(uintptr_t)(form2), (int)(0x424f4248));
+  chunk = Iff_FindChunk((IffNode *)(uintptr_t)(form), (int)(0x424f5348));
+  ptrVal6 = (int32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
   form2 = *ptrVal6;
   uintValue1 = ptrVal6[1];
   if ((int32_t)uintValue1 < 1) {
-    Iff_FindNextForm(form,0x424f4248);
+    Iff_FindNextForm((IffNode *)(uintptr_t)(form), (int)(0x424f4248));
   }
   else {
     (&globalData_00a542f0)[form2 * 3] = uintValue1;
@@ -58,9 +59,9 @@ uint32_t BoneObj_Load(uint32_t name)
     (&globalData_00a542f4)[form2 * 3] = chunk;
     chunk = Mem_Alloc(uintValue1 * 0xc,4);
     (&globalData_00a542f8)[form2 * 3] = chunk;
-    chunk = Iff_FindChunk(form,0x504c5354);
-    chunk2 = Iff_FindChunk(form,0x544c5354);
-    data = (uint32_t *)Iff_GetData(chunk);
+    chunk = Iff_FindChunk((IffNode *)(uintptr_t)(form), (int)(0x504c5354));
+    chunk2 = Iff_FindChunk((IffNode *)(uintptr_t)(form), (int)(0x544c5354));
+    data = (uint32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
     data2 = (uint32_t *)(&globalData_00a542f4)[form2 * 3];
     for (entryOffset = uintValue1 & 0x3fffffff; entryOffset != 0; entryOffset = entryOffset - 1) {
       *data2 = *data;
@@ -72,7 +73,7 @@ uint32_t BoneObj_Load(uint32_t name)
       data = (uint32_t *)((int32_t)data + 1);
       data2 = (uint32_t *)((int32_t)data2 + 1);
     }
-    data = (uint32_t *)Iff_GetData(chunk2);
+    data = (uint32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk2));
     data2 = (uint32_t *)(&globalData_00a542f8)[form2 * 3];
     for (entryOffset = uintValue1 * 0xc >> 2; entryOffset != 0; entryOffset = entryOffset - 1) {
       *data2 = *data;
@@ -84,10 +85,10 @@ uint32_t BoneObj_Load(uint32_t name)
       data = (uint32_t *)((int32_t)data + 1);
       data2 = (uint32_t *)((int32_t)data2 + 1);
     }
-    form = Iff_FindNextForm(form,0x424f414c);
-    Iff_FindNextForm(form,0x424f4248);
-    form = Iff_FindChunk(form,0x42414c48);
-    ptrVal6 = (int32_t *)Iff_GetData(form);
+    form = Iff_FindNextForm((IffNode *)(uintptr_t)(form), (int)(0x424f414c));
+    Iff_FindNextForm((IffNode *)(uintptr_t)(form), (int)(0x424f4248));
+    form = Iff_FindChunk((IffNode *)(uintptr_t)(form), (int)(0x42414c48));
+    ptrVal6 = (int32_t *)Iff_GetData((IffNode *)(uintptr_t)(form));
     localVar_2c = *ptrVal6;
     entryOffset = ptrVal6[1];
     (&globalData_00a53914)[form2 * 10] = entryOffset;
@@ -105,9 +106,9 @@ uint32_t BoneObj_Load(uint32_t name)
     }
     if (0 < localVar_2c) {
       do {
-        form = Iff_FindNextForm(form,0x424f414e);
-        chunk = Iff_FindChunk(form,0x424f4148);
-        data = (uint32_t *)Iff_GetData(chunk);
+        form = Iff_FindNextForm((IffNode *)(uintptr_t)(form), (int)(0x424f414e));
+        chunk = Iff_FindChunk((IffNode *)(uintptr_t)(form), (int)(0x424f4148));
+        data = (uint32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
         chunk = *data;
         chunk2 = data[1];
         index = data[2];
@@ -120,18 +121,18 @@ uint32_t BoneObj_Load(uint32_t name)
         chunk = Mem_Alloc(uintValue1 << 4,4);
         *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) = chunk;
         *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0x10) = 0;
-        chunk = Iff_FindChunk(form,0x424f5448);
-        ptrVal6 = (int32_t *)Iff_GetData(chunk);
+        chunk = Iff_FindChunk((IffNode *)(uintptr_t)(form), (int)(0x424f5448));
+        ptrVal6 = (int32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
         innerIndex = *ptrVal6;
         **(int32_t **)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) = innerIndex;
         if (0 < innerIndex) {
-          chunk = Iff_FindChunk(form,0x424f5444);
+          chunk = Iff_FindChunk((IffNode *)(uintptr_t)(form), (int)(0x424f5444));
           if (innerIndex < 2) {
             entryOffset = innerIndex << 4;
             chunk2 = Mem_Alloc(entryOffset,4);
             *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) + 4) =
                  chunk2;
-            data2 = (uint32_t *)Iff_GetData(chunk);
+            data2 = (uint32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
             data = *(uint32_t **)
                       (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) + 4);
           }
@@ -140,7 +141,7 @@ uint32_t BoneObj_Load(uint32_t name)
             chunk2 = Mem_Alloc(entryOffset,4);
             *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) + 4) =
                  chunk2;
-            data2 = (uint32_t *)Iff_GetData(chunk);
+            data2 = (uint32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
             data = *(uint32_t **)
                       (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) + 4);
           }
@@ -159,8 +160,8 @@ uint32_t BoneObj_Load(uint32_t name)
           localVar_38 = 0;
           localVar_30 = uintValue1;
           do {
-            chunk = Iff_FindNextChunk(chunk,0x424f5248);
-            ptrVal6 = (int32_t *)Iff_GetData(chunk);
+            chunk = Iff_FindNextChunk((IffNode *)(uintptr_t)(chunk), (int)(0x424f5248));
+            ptrVal6 = (int32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
             innerIndex = *ptrVal6;
             *(int32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + localVar_38)
                  = innerIndex;
@@ -182,9 +183,9 @@ uint32_t BoneObj_Load(uint32_t name)
             *(uint32_t *)
              (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + 0xc + localVar_38) =
                  0;
-            chunk = Iff_FindNextChunk(chunk,0x424f5244);
+            chunk = Iff_FindNextChunk((IffNode *)(uintptr_t)(chunk), (int)(0x424f5244));
             if (innerIndex < 2) {
-              data = (uint32_t *)Iff_GetData(chunk);
+              data = (uint32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
               data2 = *(uint32_t **)
                         (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + 4 +
                         localVar_38);
@@ -195,7 +196,7 @@ uint32_t BoneObj_Load(uint32_t name)
               }
             }
             else {
-              data = (uint32_t *)Iff_GetData(chunk);
+              data = (uint32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
               data2 = *(uint32_t **)
                         (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + 4 +
                         localVar_38);
@@ -214,8 +215,8 @@ uint32_t BoneObj_Load(uint32_t name)
             localVar_30 = localVar_30 - 1;
           } while (localVar_30 != 0);
         }
-        chunk = Iff_FindChunk(form,0x424f4548);
-        ptrVal6 = (int32_t *)Iff_GetData(chunk);
+        chunk = Iff_FindChunk((IffNode *)(uintptr_t)(form), (int)(0x424f4548));
+        ptrVal6 = (int32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
         innerIndex = *ptrVal6;
         if (0 < innerIndex) {
           chunk = Mem_Alloc(8,4);
@@ -224,8 +225,8 @@ uint32_t BoneObj_Load(uint32_t name)
           chunk = Mem_Alloc(innerIndex * 0x18,4);
           *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0x10) + 4) =
                chunk;
-          chunk = Iff_FindChunk(form,0x424f4544);
-          data = (uint32_t *)Iff_GetData(chunk);
+          chunk = Iff_FindChunk((IffNode *)(uintptr_t)(form), (int)(0x424f4544));
+          data = (uint32_t *)Iff_GetData((IffNode *)(uintptr_t)(chunk));
           data2 = *(uint32_t **)
                     (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0x10) + 4);
           for (entryOffset = (uint32_t)(innerIndex * 0x18) >> 2; entryOffset != 0; entryOffset = entryOffset - 1) {
@@ -243,8 +244,9 @@ uint32_t BoneObj_Load(uint32_t name)
       } while (localVar_2c != 0);
     }
   }
-  Anim_PrepareSlerps(form2);
-  Iff_Free(intValue3);
-  Resource_Unload(name);
-  return 0;
+  Anim_PrepareSlerps((int)(form2));
+  Iff_Free((IffNode *)(uintptr_t)(intValue3));
+  Resource_Unload((const char *)(uintptr_t)(name));
+  return;
+
 }

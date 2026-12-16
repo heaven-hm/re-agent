@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_NewVertical
  * Module    : menu
- * Signature : uint32_t SlideBar_NewVertical(uint32_t parent, uint32_t menu)
+ * Signature : SlideBar * SlideBar_NewVertical(void * arg1, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_NewVertical(uint32_t parent, uint32_t menu)
+SlideBar * SlideBar_NewVertical(void * arg1, void * arg2)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t menu = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint16_t uintValue1;
   int32_t intValue2;
 
@@ -28,5 +30,6 @@ uint32_t SlideBar_NewVertical(uint32_t parent, uint32_t menu)
   *(uint32_t *)(intValue2 + 0xac) = 0x32;
   *(uint16_t *)(intValue2 + 0x5c) = uintValue1;
   *(uint32_t *)(intValue2 + 0x248) = 3;
-  return 0;
+  return (SlideBar *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_DeAllocTexture
  * Module    : render
- * Signature : uint32_t OffscreenBuffer_DeAllocTexture(int32_t task)
+ * Signature : void OffscreenBuffer_DeAllocTexture(Texture * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBuffer_DeAllocTexture(int32_t task)
+void OffscreenBuffer_DeAllocTexture(Texture * t)
 {
-  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc)))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc))))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0xc)))) = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MagicObjContainer_Open
  * Module    : object
- * Signature : uint32_t MagicObjContainer_Open(void)
+ * Signature : void MagicObjContainer_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t MagicObjContainer_Open(void)
+void MagicObjContainer_Open(void)
 {
   uint32_t rootType;
 
@@ -25,5 +25,6 @@ uint32_t MagicObjContainer_Open(void)
   TaskType_SetHandler2(rootType,1,SubLevel_Run);
   rootType = RigidDynCubeObj_GetEvent2(MagicObjContainer_Event);
   TaskType_SetHandler(globalData_00a5e364,rootType);
-  return 0;
+  return;
+
 }

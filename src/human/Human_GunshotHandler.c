@@ -3,7 +3,7 @@
  *
  * Name      : Human_GunshotHandler
  * Module    : human
- * Signature : uint32_t Human_GunshotHandler(int32_t human, uint32_t * message)
+ * Signature : void Human_GunshotHandler(Human * h, GunshotMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_GunshotHandler(int32_t human, uint32_t * message)
+void Human_GunshotHandler(Human * h, GunshotMsg * msg)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   char player;
   uint32_t type;
   int32_t frames;
@@ -39,17 +41,17 @@ uint32_t Human_GunshotHandler(int32_t human, uint32_t * message)
     frames = *(int32_t *)message[2];
     intValue6 = 1;
     if (frames == human) {
-      return 0;
+      return;
     }
     if (frames != 0) {
       type = Human_GetType();
-      player = TaskType_IsA(*(uint16_t *)(frames + 0x1c),type);
+      player = TaskType_IsA((uint16_t)(*(uint16_t *)(frames + 0x1c)), (uint16_t)(type));
       if (player != '\0') {
         intValue6 = *(int32_t *)(frames + 0xfc);
       }
     }
     if (*(int32_t *)(human + 0xfc) == intValue6) {
-      return 0;
+      return;
     }
   }
   type = *message;
@@ -64,7 +66,7 @@ uint32_t Human_GunshotHandler(int32_t human, uint32_t * message)
   if (0 < near) {
     uintPtr5 = stackBytes_300;
     do {
-      player = Human_IsPlayer(human);
+      player = Human_IsPlayer((Human *)(uintptr_t)(human));
       if (player == '\0') {
         stackUint_320 = *message;
         stackUint_334 = 0x14;
@@ -78,17 +80,17 @@ uint32_t Human_GunshotHandler(int32_t human, uint32_t * message)
         else {
           stackInt_31c = *(int32_t *)message[2];
           if (stackInt_31c != 0) {
-            team = Human_GetTeam(stackInt_31c);
+            team = Human_GetTeam((Human *)(uintptr_t)(stackInt_31c));
           }
         }
-        HumanAI_Broadcast(&stackUint_334);
+        HumanAI_Broadcast((AIMessage *)(uintptr_t)(&stackUint_334));
       }
       else {
         frames = Flow_GetFrames();
         if (*(int32_t *)(human + 0x848) < frames) {
           frames = Sound_Play(human,string_gunshotmiss_0053f420);
           if (frames != 0) {
-            Sound_SetPos(frames,uintPtr5);
+            Sound_SetPos((Task *)(uintptr_t)(frames), (Vec3d *)(uintptr_t)(uintPtr5));
           }
           frames = Flow_GetFrames();
           *(int32_t *)(human + 0x848) = frames + 5;
@@ -98,5 +100,6 @@ uint32_t Human_GunshotHandler(int32_t human, uint32_t * message)
       near = near + -1;
     } while (near != 0);
   }
-  return 0;
+  return;
+
 }

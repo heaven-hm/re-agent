@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Open
  * Module    : editormagicobj
- * Signature : uint32_t EditorMagicObj_Open(void)
+ * Signature : void EditorMagicObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editormagicobj.h"
 
-uint32_t EditorMagicObj_Open(void)
+void EditorMagicObj_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -42,6 +42,7 @@ uint32_t EditorMagicObj_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),9,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),10,0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),0xb,0);
-  Script_RegisterConstant(string_TASKTYPE_EDITORMAGICOBJ_0054edf4,_globalData_00a8376c & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_EDITORMAGICOBJ_0054edf4), (int)(_globalData_00a8376c & 0xffff));
+  return;
+
 }

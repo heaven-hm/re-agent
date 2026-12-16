@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Open
  * Module    : render
- * Signature : uint32_t Wire_Open(void)
+ * Signature : void Wire_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t Wire_Open(void)
+void Wire_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -59,12 +59,13 @@ uint32_t Wire_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0057c144) & 0xFFFFULL))),8,0);
   type = BulletHole_GetEvent(0);
   TaskType_SetHandler(globalData_0057c144,type);
-  globalData_0057c148 = ParamTable_New(3);
+  globalData_0057c148 = ParamTable_New((int)(3));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c148,localVar_138,localVar_48,type);
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c148,localVar_138,localVar_30,type);
   type = Param_String16(7,0);
   ParamTable_Add(globalData_0057c148,localVar_138,localVar_18,type);
-  return 0;
+  return;
+
 }

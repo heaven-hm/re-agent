@@ -3,7 +3,7 @@
  *
  * Name      : Wire_DrawIcon
  * Module    : render
- * Signature : uint32_t Wire_DrawIcon(uint32_t weight, int32_t * human)
+ * Signature : void Wire_DrawIcon(Wire * w, Task ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "render.h"
 
-uint32_t Wire_DrawIcon(uint32_t weight, int32_t * human)
+void Wire_DrawIcon(Wire * w, Task ** arg2)
 {
-  StatusScreen_DrawActionIcon(*human,*human + 0x4ac);
-  return 0;
+  uint32_t weight = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
+  int32_t * human = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  StatusScreen_DrawActionIcon((StatusScreen *)(uintptr_t)(*human), (void *)(uintptr_t)(*human + 0x4ac));
+  return;
+
 }

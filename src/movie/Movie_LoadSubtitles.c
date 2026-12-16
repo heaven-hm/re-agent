@@ -30,7 +30,7 @@ bool Movie_LoadSubtitles(int32_t param1, uint32_t param2, CodePointer * param3)
   float localVar_40c;
   char localVar_400 [1024];
 
-  Path_StripExtension(localVar_400,0x400,param2);
+  Path_StripExtension((char *)(uintptr_t)(localVar_400), (int)(0x400), (const char *)(uintptr_t)(param2));
   uintValue2 = 0xffffffff;
   charPtr5 = &globalData_005422e8;
   do {
@@ -65,7 +65,7 @@ bool Movie_LoadSubtitles(int32_t param1, uint32_t param2, CodePointer * param3)
     charPtr7 = charPtr7 + 1;
   }
   *(uint8_t *)(param1 + 0x168) = 1;
-  Scene_Init(&globalData_005c8fb4,1);
+  Scene_Init((Scene *)(uintptr_t)(&globalData_005c8fb4), (int)(1));
   localVar_418 = 0;
   localVar_414 = 0;
   localVar_410 = (float)*(int32_t *)(*(int32_t *)(param1 + 0x154) + 4);
@@ -74,7 +74,7 @@ bool Movie_LoadSubtitles(int32_t param1, uint32_t param2, CodePointer * param3)
     intValue3 = -intValue3;
   }
   localVar_40c = (float)intValue3;
-  Scene_SetRect(&globalData_005c8fb4,&localVar_418);
+  Scene_SetRect((Scene *)(uintptr_t)(&globalData_005c8fb4), (const float *)(uintptr_t)(&localVar_418));
   charValue1 = (*param3)(param1,localVar_400);
   return charValue1 != '\0';
 }

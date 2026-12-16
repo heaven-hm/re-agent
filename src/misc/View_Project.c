@@ -3,7 +3,7 @@
  *
  * Name      : View_Project
  * Module    : misc
- * Signature : uint32_t View_Project(float * vector, float * out, float * depth, double * param)
+ * Signature : void View_Project(TransContext * v, float * arg2, float * arg3, const Vec3d * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "misc.h"
 
-uint32_t View_Project(float * vector, float * out, float * depth, double * param)
+void View_Project(TransContext * v, float * arg2, float * arg3, const Vec3d * p)
 {
+  float * vector = (float *)igi_ptr((uintptr_t)(v));
+  float * out = (float *)igi_ptr((uintptr_t)(arg2));
+  float * depth = (float *)igi_ptr((uintptr_t)(arg3));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -48,7 +52,8 @@ uint32_t View_Project(float * vector, float * out, float * depth, double * param
                          (long double)(float)(floatValue7 * (long double)floatValue6 +
                                          floatValue8 * (long double)floatValue5 + floatValue9 * (long double)floatValue4) *
                          ((long double)1.0 / floatValue10) + (long double)vector[0x15]);
-    return 0;
+    return;
   }
-  return 0;
+  return;
+
 }

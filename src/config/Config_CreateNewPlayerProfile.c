@@ -3,7 +3,7 @@
  *
  * Name      : Config_CreateNewPlayerProfile
  * Module    : config
- * Signature : uint32_t Config_CreateNewPlayerProfile(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * Config_CreateNewPlayerProfile(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "config.h"
 
-uint32_t Config_CreateNewPlayerProfile(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * Config_CreateNewPlayerProfile(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   char charValue1;
   int32_t entryOffset;
   uint32_t uintValue3;
@@ -49,7 +52,7 @@ uint32_t Config_CreateNewPlayerProfile(uint32_t * out, uint32_t data, uint32_t a
       charPtr12 = charPtr12 + 4;
       out = out + 1;
     }
-    return 0;
+    return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
   }
   Script_GetArgString(args,0,acStack_20,0x20);
   uintValue8 = 0xffffffff;
@@ -82,7 +85,7 @@ label_004050f5:
       charPtr12 = charPtr12 + 4;
       out = out + 1;
     }
-    return 0;
+    return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
   }
   entryOffset3 = 0;
   acStack_20[uintValue3] = '\0';
@@ -106,7 +109,7 @@ label_004050f5:
           charPtr12 = charPtr12 + 4;
           out = out + 1;
         }
-        return 0;
+        return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
       }
       entryOffset3 = entryOffset3 + 1;
       charPtr12 = charPtr12 + 0x564;
@@ -136,7 +139,7 @@ label_004050f5:
         entryOffset4 = entryOffset4 + 1;
         entryOffset5 = entryOffset5 + 1;
       }
-      argInt = Script_GetArgInt(args,1);
+      argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(1));
       *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc2388 + entryOffset3)))) = argInt;
       globalData_00bc2384 = globalData_00bc2380;
       globalData_00bc2380 = globalData_00bc2380 + 1;
@@ -148,7 +151,7 @@ label_004050f5:
   }
   Config_ResetProfiles();
   Script_GetArgString(args,0,&globalData_00bc28c8,0x20);
-  _globalData_00bc2388 = Script_GetArgInt(args,1);
+  _globalData_00bc2388 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(1));
 label_0040528c:
   acStack_20[0] = '\x01';
   acStack_20[1] = '\0';
@@ -163,5 +166,6 @@ label_0040528c:
     charPtr12 = charPtr12 + 4;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

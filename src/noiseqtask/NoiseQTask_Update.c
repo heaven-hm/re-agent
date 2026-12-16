@@ -3,7 +3,7 @@
  *
  * Name      : NoiseQTask_Update
  * Module    : noiseqtask
- * Signature : uint32_t NoiseQTask_Update(int32_t num)
+ * Signature : void NoiseQTask_Update(NoiseQTask * n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "noiseqtask.h"
 
-uint32_t NoiseQTask_Update(int32_t num)
+void NoiseQTask_Update(NoiseQTask * n)
 {
+  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
   int32_t * ptrVal1;
   double doubleValue2;
   char expr;
@@ -44,13 +45,13 @@ uint32_t NoiseQTask_Update(int32_t num)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr6 != (uint32_t *)0x0);
   }
-  expr = VarString_HasExpr(num + 0xd8);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(num + 0xd8));
   if (expr == '\0') {
     *(uint32_t *)(num + 0x60) = *(uint32_t *)(num + 0x88);
     *(uint32_t *)(num + 100) = *(uint32_t *)(num + 0x8c);
   }
   else {
-    floatValue7 = (long double)VarString_EvalReal(num + 0xd8,num);
+    floatValue7 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(num + 0xd8), (Task *)(uintptr_t)(num));
     *(double *)(num + 0x60) = (double)floatValue7;
   }
   if (*(double *)(num + 0x60) <= *(double *)(num + 0x70)) {
@@ -80,7 +81,7 @@ uint32_t NoiseQTask_Update(int32_t num)
     *(uint32_t *)(num + 0x78) = *(uint32_t *)(num + 0xa8);
     *(uint32_t *)(num + 0x7c) = *(uint32_t *)(num + 0xac);
     if (0.0 < doubleValue2) {
-      floatValue7 = (long double)Random_Float(&globalData_00a83840);
+      floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a83840));
       *(double *)(num + 0x78) =
            (double)(floatValue7 * (long double)doubleValue2 + (long double)*(double *)(num + 0x78));
     }
@@ -103,8 +104,9 @@ uint32_t NoiseQTask_Update(int32_t num)
     if (*(double *)(num + 200) < *(double *)(num + 0x68)) {
       *(uint64_t *)(num + 0x68) = *(uint64_t *)(num + 200);
     }
-    return 0;
+    return;
   }
   *(uint64_t *)(num + 0x68) = *(uint64_t *)(num + 0xc0);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Delete
  * Module    : world
- * Signature : uint32_t Sector_Delete(int32_t text)
+ * Signature : void Sector_Delete(Sector * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "world.h"
 
-uint32_t Sector_Delete(int32_t text)
+void Sector_Delete(Sector * s)
 {
-  Sector_RemoveAllObjects(text);
-  Pool_Free(text + 0x130);
-  Task_Delete(*((uint32_t *)igi_ptr((uintptr_t)((text + 0xe8)))));
-  return 0;
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  Sector_RemoveAllObjects((Sector *)(uintptr_t)(text));
+  Pool_Free((Pool *)(uintptr_t)(text + 0x130));
+  Task_Delete((Task *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((text + 0xe8))))));
+  return;
+
 }

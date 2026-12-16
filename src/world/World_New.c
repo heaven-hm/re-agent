@@ -3,7 +3,7 @@
  *
  * Name      : World_New
  * Module    : world
- * Signature : int32_t World_New(uint32_t * rooms)
+ * Signature : Terrain * World_New(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-int32_t World_New(uint32_t * rooms)
+Terrain * World_New(int arg1)
 {
+  uint32_t * rooms = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t alloc;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -64,7 +65,7 @@ int32_t World_New(uint32_t * rooms)
     uintPtr2[-0x36] = intValue3;
     DynCubeNode_Init(alloc,intValue3,0,0x40000000,intValue4);
     *uintPtr2 = 0;
-    DynCube_UpdateStart(alloc,intValue4);
+    DynCube_UpdateStart((Terrain *)(uintptr_t)(alloc), (int)(intValue4));
     uintPtr5 = rooms;
     for (intValue3 = 0x7f; intValue3 != 0; intValue3 = intValue3 + -1) {
       *uintPtr5 = 0;
@@ -79,5 +80,6 @@ int32_t World_New(uint32_t * rooms)
   *(uint32_t *)(alloc + 0xdf0) = 0;
   globalData_00b97d20 = 0;
   Coll_ResetMods();
-  return alloc;
+  return (Terrain *)igi_guest_ptr((uint32_t)(alloc));
+
 }

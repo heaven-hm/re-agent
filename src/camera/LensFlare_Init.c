@@ -3,7 +3,7 @@
  *
  * Name      : LensFlare_Init
  * Module    : camera
- * Signature : uint32_t LensFlare_Init(void)
+ * Signature : void LensFlare_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "camera.h"
 
-uint32_t LensFlare_Init(void)
+void LensFlare_Init(void)
 {
   Pool_Init(&globalData_00b015a0,0x1000,10,0);
   Pool_Init(&globalData_00a800d0,0x24,10,4);
   Glow_Init();
-  return 0;
+  return;
+
 }

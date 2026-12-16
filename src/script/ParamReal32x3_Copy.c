@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x3_Copy
  * Module    : script
- * Signature : uint32_t ParamReal32x3_Copy(uint32_t * vector, int32_t * destination)
+ * Signature : void ParamReal32x3_Copy(uint32_t * v, uint32_t ** dst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "script.h"
 
-uint32_t ParamReal32x3_Copy(uint32_t * vector, int32_t * destination)
+void ParamReal32x3_Copy(uint32_t * v, uint32_t ** dst)
 {
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
+  int32_t * destination = (int32_t *)igi_ptr((uintptr_t)(dst));
   uint32_t * uintPtr1;
 
   uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*destination)));
   *uintPtr1 = *vector;
   uintPtr1[1] = vector[1];
   uintPtr1[2] = vector[2];
-  return 0;
+  return;
+
 }

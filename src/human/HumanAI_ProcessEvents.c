@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_ProcessEvents
  * Module    : human
- * Signature : uint32_t HumanAI_ProcessEvents(int32_t * aiState)
+ * Signature : void HumanAI_ProcessEvents(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_ProcessEvents(int32_t * aiState)
+void HumanAI_ProcessEvents(HumanAI * ai)
 {
+  int32_t * aiState = (int32_t *)igi_ptr((uintptr_t)(ai));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -30,9 +31,9 @@ uint32_t HumanAI_ProcessEvents(int32_t * aiState)
   localVar_4 = 0x18;
   localVar_5 = '\0';
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)aiState + 0x3c70)) != 0) {
-    topAction = HumanAI_GetTopAction(aiState);
+    topAction = HumanAI_GetTopAction((HumanAI *)(uintptr_t)(aiState));
     if (topAction != 0) {
-      topAction = HumanAI_GetTopAction(aiState);
+      topAction = HumanAI_GetTopAction((HumanAI *)(uintptr_t)(aiState));
       localVar_4 = *(int32_t *)(topAction + 8);
     }
     topAction = 0;
@@ -40,15 +41,15 @@ uint32_t HumanAI_ProcessEvents(int32_t * aiState)
       aiState = (int32_t *)((int32_t)aiState + 0x81c);
       do {
         intValue1 = *aiState;
-        if (((topAction < localVar_4) && (intValue6 = List_Count(intValue4 + (intValue1 * 3 + 0x1bc) * 4), intValue6 != 0))
+        if (((topAction < localVar_4) && (intValue6 = List_Count((List *)(uintptr_t)(intValue4 + (intValue1 * 3 + 0x1bc) * 4)), intValue6 != 0))
            && (localVar_5 == '\0')) {
-          localVar_5 = HumanAI_RunScript(intValue4,intValue1,topAction);
+          localVar_5 = HumanAI_RunScript((HumanAI *)(uintptr_t)(intValue4), (int)(intValue1), (int)(topAction));
         }
         *(uint32_t *)(intValue4 + 0x87c + intValue1 * 4) = 0;
         uintPtr2 = *(uint32_t **)(intValue4 + (intValue1 * 3 + 0x1bc) * 4);
         for (uintPtr3 = (uint32_t *)*uintPtr2; uintPtr3 != (uint32_t *)0x0;
             uintPtr3 = (uint32_t *)*uintPtr3) {
-          HumanAI_FreeEvent(intValue4,uintPtr2);
+          HumanAI_FreeEvent((HumanAI *)(uintptr_t)(intValue4), (AIEvent *)(uintptr_t)(uintPtr2));
           *(int32_t *)(intValue4 + 0x87c + intValue1 * 4) = *(int32_t *)(intValue4 + 0x87c + intValue1 * 4) + 1;
           uintPtr2 = uintPtr3;
         }
@@ -57,5 +58,6 @@ uint32_t HumanAI_ProcessEvents(int32_t * aiState)
       } while (topAction < *(int32_t *)(intValue4 + 0x8dc));
     }
   }
-  return 0;
+  return;
+
 }

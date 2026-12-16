@@ -3,7 +3,7 @@
  *
  * Name      : Human_BlastHandler
  * Module    : human
- * Signature : uint32_t Human_BlastHandler(int32_t human, uint32_t message)
+ * Signature : void Human_BlastHandler(Human * h, void * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "human.h"
 
-uint32_t Human_BlastHandler(int32_t human, uint32_t message)
+void Human_BlastHandler(Human * h, void * msg)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
   float * floatPtr1;
   char player;
   uint32_t uintValue3;
   long double floatValue4;
 
   floatPtr1 = (float *)(human + 0x254);
-  player = Human_IsPlayer(human);
+  player = Human_IsPlayer((Human *)(uintptr_t)(human));
   if (((player == '\0') || (player = PlayerXPHit(), player == '\0')) &&
      (*(char *)(human + 0xcf6) != '\0')) {
     *(uint32_t *)(uintptr_t)(int64_t)((human + 0x2e8)) = 0xd;
@@ -41,8 +43,9 @@ uint32_t Human_BlastHandler(int32_t human, uint32_t message)
         *(uint8_t *)(human + 0xcf5) = 1;
       }
       *(uint32_t *)(human + 0x2f4) = uintValue3;
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

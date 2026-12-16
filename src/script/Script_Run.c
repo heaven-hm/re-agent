@@ -3,7 +3,7 @@
  *
  * Name      : Script_Run
  * Module    : script
- * Signature : uint32_t Script_Run(int32_t text)
+ * Signature : void Script_Run(Script * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "script.h"
 
-uint32_t Script_Run(int32_t text)
+void Script_Run(Script * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   int32_t intValue1;
   uint32_t localVar_854;
   uint8_t localVar_850 [32];
@@ -32,28 +33,29 @@ uint32_t Script_Run(int32_t text)
     do {
       if ((globalData_00a965a0 != 0) && (globalData_00a965a4 != 0)) goto label_004b86c1;
       localVar_854 = 0;
-      intValue1 = Lexer_Next(localVar_830,localVar_828);
+      intValue1 = Lexer_Next((Lexer *)(uintptr_t)(localVar_830), (Token *)(uintptr_t)(localVar_828));
       if (intValue1 == 0) goto label_004b86c1;
-      intValue1 = Parse_Block(localVar_830,&localVar_854);
+      intValue1 = Parse_Block((Lexer *)(uintptr_t)(localVar_830), (Block **)(uintptr_t)(&localVar_854));
       if (intValue1 == 0) break;
-      Block_Exec(localVar_854);
-      Block_Free(localVar_854);
+      Block_Exec((Block *)(uintptr_t)(localVar_854));
+      Block_Free((Block *)(uintptr_t)(localVar_854));
     } while (globalData_00a965a8 == 0);
     if (globalData_00a96598 != 0) {
       Script_Error(string_An_error_occured_in_script_file_00547298,text);
     }
     globalData_00a965a8 = 0;
 label_004b86c1:
-    Reader_Free(localVar_850);
+    Reader_Free((Reader *)(uintptr_t)(localVar_850));
   }
   else {
-    intValue1 = Qvm_Run(*(int32_t *)(text + 0x8c));
+    intValue1 = Qvm_Run((Qvm *)(uintptr_t)(*(int32_t *)(text + 0x8c)));
     if (intValue1 != 0) {
       Script_Error(string_Error_in_QVM_program_s_s_005472bc,text,*(int32_t *)(text + 0x8c) + 0x268);
       globalData_00a965a4 = 0;
-      return 0;
+      return;
     }
   }
   globalData_00a965a4 = 0;
-  return 0;
+  return;
+
 }

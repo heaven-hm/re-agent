@@ -3,7 +3,7 @@
  *
  * Name      : MeshBatch_Flush
  * Module    : render
- * Signature : uint32_t MeshBatch_Flush(int32_t list)
+ * Signature : void MeshBatch_Flush(int arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t MeshBatch_Flush(int32_t list)
+void MeshBatch_Flush(int arg1)
 {
+  int32_t list = (int32_t)(arg1);
   uint32_t register0x00000010;
   int32_t intValue1;
   uint32_t uintValue2;
@@ -93,7 +94,7 @@ uint32_t MeshBatch_Flush(int32_t list)
         (**(CodePointer **)(*(int32_t *)**(uint32_t **)(intValue1 + 0x28) + 0x10))
                   ((int32_t *)**(uint32_t **)(intValue1 + 0x28));
         localVar_c[5] = 0x20;
-        List_AddTail(localVar_c + 6,intValue1 + 0x18);
+        List_AddTail((List *)(uintptr_t)(localVar_c + 6), (Node *)(uintptr_t)(intValue1 + 0x18));
         intValue1 = *(int32_t *)(intValue1 + 0xc);
 label_0049b6a7:
         intValue5 = intValue5 + intValue1;
@@ -102,7 +103,7 @@ label_0049b6a7:
       }
       else if (index != 1) {
         if (index != 3) {
-          Error_Show(string_Mesh_format_not_supported_00543ce8);
+          Error_Show((const char *)(uintptr_t)(string_Mesh_format_not_supported_00543ce8));
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
@@ -130,7 +131,7 @@ label_0049b6a7:
         (**(CodePointer **)(*(int32_t *)**(uint32_t **)(intValue1 + 0x30) + 0x10))
                   ((int32_t *)**(uint32_t **)(intValue1 + 0x30));
         localVar_c[5] = 0x28;
-        List_AddTail(localVar_c + 6,intValue1 + 0x20);
+        List_AddTail((List *)(uintptr_t)(localVar_c + 6), (Node *)(uintptr_t)(intValue1 + 0x20));
         intValue1 = *(int32_t *)(intValue1 + 0x10);
         goto label_0049b6a7;
       }
@@ -140,5 +141,6 @@ label_0049b6a7:
   }
   ptrVal4[0x3e9] = 0;
   ptrVal4[1000] = 0;
-  return 0;
+  return;
+
 }

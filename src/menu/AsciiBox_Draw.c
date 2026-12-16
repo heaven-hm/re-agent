@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Draw
  * Module    : menu
- * Signature : uint32_t AsciiBox_Draw(double angleBeta)
+ * Signature : void AsciiBox_Draw(AsciiBox * ab)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t AsciiBox_Draw(double angleBeta)
+void AsciiBox_Draw(AsciiBox * ab)
 {
+  double angleBeta = (double)igi_guest_addr((const void *)(ab));
   char * charPtr1;
   char charValue2;
   int32_t intValue3;
@@ -29,15 +30,12 @@ uint32_t AsciiBox_Draw(double angleBeta)
   int32_t stackInt_8;
 
   intValue3 = (int32_t)angleBeta;
-  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)angleBeta + 0x44)));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)angleBeta + 0x44))));
   angleBeta = (float)(fade + -8) * 0.125;
   if (angleBeta <= 0.0) {
     angleBeta = 0.0;
   }
-  SlideBar_SetRange(*(uint32_t *)(intValue3 + 0xf4),
-                    *(int32_t *)(intValue3 + 0x28) + -0x13 + *(int32_t *)(intValue3 + 0x20),
-                    *(uint32_t *)(intValue3 + 0x24),0,*(uint32_t *)(intValue3 + 0x2c),
-                    *(uint32_t *)(intValue3 + 0xe4));
+  SlideBar_SetRange((SlideBar *)(uintptr_t)(*(uint32_t *)(intValue3 + 0xf4)), (int)(*(int32_t *)(intValue3 + 0x28) + -0x13 + *(int32_t *)(intValue3 + 0x20)), (int)(*(uint32_t *)(intValue3 + 0x24)), (int)(0), (int)(*(uint32_t *)(intValue3 + 0x2c)), (int)(*(uint32_t *)(intValue3 + 0xe4)));
   type = MenuWindow_GetType();
   fade = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue3);
@@ -58,7 +56,7 @@ uint32_t AsciiBox_Draw(double angleBeta)
     stackInt_c = (*(int32_t *)(mode + 8) >> 1) + -0xec + *(int32_t *)(intValue3 + 0x24);
     if (0 < stackInt_8) {
       do {
-        Text_SetString(*(uint32_t *)(intValue3 + 0xd8),charPtr8);
+        Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(intValue3 + 0xd8)), (const char *)(uintptr_t)(charPtr8));
         *(float *)(*(int32_t *)(intValue3 + 0xd8) + 4) = (float)((fade >> 1) + -0x13c + drawEvent);
         *(float *)(*(int32_t *)(intValue3 + 0xd8) + 8) = (float)stackInt_c;
         *(uint32_t *)(*(int32_t *)(intValue3 + 0xd8) + 0x14) = 0x43000000;
@@ -67,7 +65,7 @@ uint32_t AsciiBox_Draw(double angleBeta)
         *(uint32_t *)(*(int32_t *)(intValue3 + 0xd8) + 0x24) =
              *(uint32_t *)(*(int32_t *)(intValue3 + 0xd8) + 0x24) | 0x80000;
         *(float *)(*(int32_t *)(intValue3 + 0xd8) + 0x10) = angleBeta;
-        Text_DrawAlt(*(uint32_t *)(intValue3 + 0xd8));
+        Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(intValue3 + 0xd8)));
         charValue2 = *charPtr8;
         while (charValue2 != '\0') {
           charPtr1 = charPtr8 + 1;
@@ -81,7 +79,8 @@ uint32_t AsciiBox_Draw(double angleBeta)
     }
   }
   *(int32_t *)(intValue3 + 0x28) = *(int32_t *)(intValue3 + 0x28) + -0x14;
-  MenuWindow_DrawEnd(intValue3,0x3f000000,angleBeta,0);
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(intValue3), (float)(0x3f000000), (float)(angleBeta), (int)(0));
   *(int32_t *)(intValue3 + 0x28) = *(int32_t *)(intValue3 + 0x28) + 0x14;
-  return 0;
+  return;
+
 }

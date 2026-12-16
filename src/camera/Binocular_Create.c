@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Create
  * Module    : camera
- * Signature : uint32_t Binocular_Create(int32_t valueB, uint32_t arg)
+ * Signature : void Binocular_Create(Binocular * b, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_Create(int32_t valueB, uint32_t arg)
+void Binocular_Create(Binocular * b, void * arg2)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
   uint32_t uintValue2;
 
@@ -27,9 +29,10 @@ uint32_t Binocular_Create(int32_t valueB, uint32_t arg)
   *(uint32_t *)(valueB + 0x1b4) = 0;
   *(uint32_t *)(valueB + 0x1b8) = 0;
   *(uint32_t *)(valueB + 0x1bc) = 0;
-  uintValue2 = BinocularOverlay_New(valueB);
-  uintValue2 = TaskRef_Add(uintValue2);
+  uintValue2 = BinocularOverlay_New((void *)(uintptr_t)(valueB));
+  uintValue2 = TaskRef_Add((Task *)(uintptr_t)(uintValue2));
   *(uint32_t *)(valueB + 0x1c4) = 0;
   *(uint32_t *)(valueB + 0x1c0) = uintValue2;
-  return 0;
+  return;
+
 }

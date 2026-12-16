@@ -3,7 +3,7 @@
  *
  * Name      : Game_DeleteTasksOfType
  * Module    : core
- * Signature : uint32_t Game_DeleteTasksOfType(int32_t parent)
+ * Signature : void Game_DeleteTasksOfType(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t Game_DeleteTasksOfType(int32_t parent)
+void Game_DeleteTasksOfType(Task * arg1)
 {
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   int16_t type;
@@ -34,7 +35,7 @@ uint32_t Game_DeleteTasksOfType(int32_t parent)
       }
       type = TerrainLightMap_GetType();
       if ((int16_t)uintPtr2[7] == type) {
-        Task_Delete();
+        Task_Delete((Task *)(uintptr_t)((Task *)0));
         uintPtr2 = uintPtr4;
       }
       else {
@@ -43,5 +44,6 @@ uint32_t Game_DeleteTasksOfType(int32_t parent)
       }
     }
   }
-  return 0;
+  return;
+
 }

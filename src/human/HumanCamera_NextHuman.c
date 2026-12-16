@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_NextHuman
  * Module    : human
- * Signature : uint32_t HumanCamera_NextHuman(int32_t count)
+ * Signature : void HumanCamera_NextHuman(HumanCamera * c)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_NextHuman(int32_t count)
+void HumanCamera_NextHuman(HumanCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   int32_t intValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -36,16 +37,17 @@ uint32_t HumanCamera_NextHuman(int32_t count)
     uintValue2 = uintValue2 + 1;
     if (0x7f < intValue4) {
       *(int32_t *)(count + 0x118) = intValue1;
-      return 0;
+      return;
     }
   }
   if (*(int32_t *)(&globalData_005c1188)[uintValue3 * 2] != 0) {
     *(int32_t **)(count + 0x68) = (int32_t *)(&globalData_005c1188)[uintValue3 * 2];
     *(uint32_t *)(count + 0x118) = uintValue3;
-    return 0;
+    return;
   }
-  Error_Show(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0);
+  Error_Show((const char *)(uintptr_t)(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

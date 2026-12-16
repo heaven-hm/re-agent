@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjContainer_Add
  * Module    : misc
- * Signature : int32_t SimpointObjContainer_Add(int32_t count, uint32_t type, uint32_t * position, uint32_t * matrix, uint32_t * velocity)
+ * Signature : SimpointObj * SimpointObjContainer_Add(SimpointObjContainer * c, uint16_t arg2, Vec3d * pos, Matrix * m, Vec3f * vel)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,26 @@
  */
 #include "misc.h"
 
-int32_t SimpointObjContainer_Add(int32_t count, uint32_t type, uint32_t * position, uint32_t * matrix, uint32_t * velocity)
+SimpointObj * SimpointObjContainer_Add(SimpointObjContainer * c, uint16_t arg2, Vec3d * pos, Matrix * m, Vec3f * vel)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  uint32_t type = (uint32_t)(arg2);
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t * velocity = (uint32_t *)igi_ptr((uintptr_t)(vel));
   int32_t intValue1;
   int32_t find;
   uint32_t * uintPtr3;
 
   intValue1 = Task_New(count,type,0);
-  find = VirModel_Find(count + 0x24);
+  find = VirModel_Find((const char *)(uintptr_t)(count + 0x24));
   if (find == 0) {
-    Error_Show(string_VirModel_is_null_0054033c);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_is_null_0054033c));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_SetModel(intValue1,find);
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(intValue1), (void **)(uintptr_t)(find));
   uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))));
   for (find = 6; find != 0; find = find + -1) {
     *uintPtr3 = *position;
@@ -46,5 +51,6 @@ int32_t SimpointObjContainer_Add(int32_t count, uint32_t type, uint32_t * positi
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0xf4)))) = velocity[1];
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0xf8)))) = velocity[2];
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0xfc)))) = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x20))));
-  return intValue1;
+  return (SimpointObj *)igi_guest_ptr((uint32_t)(intValue1));
+
 }

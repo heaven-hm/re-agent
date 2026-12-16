@@ -3,7 +3,7 @@
  *
  * Name      : ModelObj_GetLOD
  * Module    : misc
- * Signature : int32_t ModelObj_GetLOD(int32_t object)
+ * Signature : int ModelObj_GetLOD(RigidMeshObj * o)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-int32_t ModelObj_GetLOD(int32_t object)
+int ModelObj_GetLOD(RigidMeshObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -36,7 +37,7 @@ int32_t ModelObj_GetLOD(int32_t object)
 
   ptrVal4 = *(int32_t **)(object + 0x6c);
   if (ptrVal4 == (int32_t *)0x0) {
-    return 0;
+    return (int)(0);
   }
   intValue10 = *ptrVal4;
   localVar_14[1] = (float)((long double)*(double *)(object + 0x28) - (long double)_globalData_00bcab10);
@@ -68,7 +69,7 @@ int32_t ModelObj_GetLOD(int32_t object)
     intValue10 = 0;
     floatValue2 = (float)((long double)globalData_00bcab20 * (floatValue15 - floatValue14) * (long double)_globalData_00548370);
     if ((float)ptrVal4[0xe] < floatValue2) {
-      return -1;
+      return (int)(-1);
     }
     if (((float)ptrVal4[10] == 0.0) && (intValue10 = intValue12 + -1, 1 < intValue10)) {
       intValue10 = 1;
@@ -77,14 +78,14 @@ int32_t ModelObj_GetLOD(int32_t object)
     if ((float)ptrVal4[intValue10 + 10] < floatValue2) {
       do {
         if (intValue12 + -1 <= intValue10) {
-          return intValue10;
+          return (int)(intValue10);
         }
         floatPtr9 = (float *)(ptrVal11 + 1);
         ptrVal11 = ptrVal11 + 1;
         intValue10 = intValue10 + 1;
       } while (*floatPtr9 < floatValue2);
     }
-    return intValue10;
+    return (int)(intValue10);
   }
   intValue13 = 0;
   floatValue2 = (float)(((long double)1.0 - (long double)_globalData_0054835c) * ((long double)_globalData_00a4ee98 - floatValue14) +
@@ -100,8 +101,7 @@ int32_t ModelObj_GetLOD(int32_t object)
       ptrVal11 = ptrVal4 + 1;
       do {
         if (*(int32_t *)(intValue8 + 0x60) < *(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal11 + 0xc) + 0xc) + 0x60)) {
-          Warning_Show(string_Detail_level_d_is_more_complex_00548373 + 1,intValue13,
-                       *(uint32_t *)(intValue10 + 8));
+          Warning_Show((const char *)(uintptr_t)(string_Detail_level_d_is_more_complex_00548373 + 1), intValue13, *(uint32_t *)(intValue10 + 8));
         }
         intValue10 = *ptrVal4;
         intValue13 = intValue13 + 1;
@@ -123,8 +123,9 @@ int32_t ModelObj_GetLOD(int32_t object)
       } while (floatValue5 < globalData_00bcab20 * *floatPtr1);
     }
     if ((intValue13 == intValue12 + -1) && (_globalData_00a4ee8c * floatValue2 < globalData_00bcab20 * floatValue3)) {
-      return -1;
+      return (int)(-1);
     }
   }
-  return intValue13;
+  return (int)(intValue13);
+
 }

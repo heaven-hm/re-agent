@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Create
  * Module    : menu
- * Signature : uint32_t ComputerMap_Create(int32_t map)
+ * Signature : void ComputerMap_Create(ComputerMap * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_Create(int32_t map)
+void ComputerMap_Create(ComputerMap * arg1)
 {
+  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -58,64 +59,57 @@ uint32_t ComputerMap_Create(int32_t map)
   mode2 = Display_GetMode();
   floatValue1 = (float)*(int32_t *)(mode2 + 8);
   globalData_005bdd98 = map;
-  Matrix_SetRotX(map + 0x48,0xbfc90fdb);
-  Matrix_RotateX(map + 0x20,map + 0x48,0xbfc90fdb);
+  Matrix_SetRotX((Matrix *)(uintptr_t)(map + 0x48), (float)(0xbfc90fdb));
+  Matrix_RotateX((Matrix *)(uintptr_t)(map + 0x20), (const Matrix *)(uintptr_t)(map + 0x48), (float)(0xbfc90fdb));
   if (_globalData_005bdd9c != 0) {
-    ComputerMap_LookAtTask(map,_globalData_005bdd9c);
-    ComputerMap_SetStartTask(0);
+    ComputerMap_LookAtTask((ComputerMap *)(uintptr_t)(map), (Task *)(uintptr_t)(_globalData_005bdd9c));
+    ComputerMap_SetStartTask((Task *)(uintptr_t)(0));
   }
   hour = (long double)fptan((long double)*(float *)(&globalData_0053f750 + globalData_005bdda0 * 4));
   *(float *)(map + 0x70) = (float)hour;
   hour = (long double)LevelFlow_GetHour(0);
-  frame = Screen_GetFrame(map,(float)hour);
+  frame = Screen_GetFrame();
   Camera_Set(camera,&globalData_005bdd78,map + 0x20,*(uint32_t *)(map + 0x70),0x3f800000,
                      0x43960000,frame);
-  camera = Computer_GetView(1);
+  camera = Computer_GetView();
   Viewport_SetDrawWorld(camera);
-  camera = Computer_GetView(0,1);
+  camera = Computer_GetView();
   Viewport_SetList(camera);
   *(uint32_t *)(map + 0x80) = 0;
   *(uint32_t *)(map + 0x84) = 0;
-  camera = ComputerObject_New(map);
+  camera = ComputerObject_New((void *)(uintptr_t)(map));
   *(uint32_t *)(map + 0xa0) = camera;
   camera = LineFilter_New(map,0,0,0,0x440a1eb8,0);
   *(uint32_t *)(map + 0x74) = camera;
   *(uint32_t *)(map + 0x78) = 0x3f800000;
   *(uint32_t *)(map + 0x7c) = 0x3c;
-  camera = MenuItemTask_New(map);
-  ComputerMenu_SetPanel(camera);
+  camera = MenuItemTask_New((void *)(uintptr_t)(map));
+  ComputerMenu_SetPanel((Task *)(uintptr_t)(camera));
   floatValue2 = (float)mode * 0.834375;
   floatValue3 = floatValue1 * 0.7125;
   *(uint32_t *)(map + 0x90) = 0;
   *(uint32_t *)(map + 0xa4) = 0;
   ComputerButtonItem_New
-            (camera,3,0,0,0,0,0,floatValue2 - 23.0,floatValue3 - 47.0,0,0,&globalData_00567c74,get + 0x30,get + 0x48
-             ,get + 0x60,ComputerMap_OnButton);
+            ((Task *)(uintptr_t)(camera), (int)(3), (int)(0), (int)(0), (int)(0), (int)(0), (char)(0), (float)(floatValue2 - 23.0), (float)(floatValue3 - 47.0), (char)(0), (Sprite *)(uintptr_t)(0), (const char *)(uintptr_t)(&globalData_00567c74), (Sprite *)(uintptr_t)(get + 0x30), (Sprite *)(uintptr_t)(get + 0x48), (Sprite *)(uintptr_t)(get + 0x60), (void *)(uintptr_t)(ComputerMap_OnButton));
   ComputerButtonItem_New
-            (camera,4,0,0,0,0,0,floatValue2 - 23.0,floatValue3 + 18.0,0,0,&globalData_00567c74,get + 0xc0,get + 0xd8
-             ,get + 0xf0,ComputerMap_OnButton);
+            ((Task *)(uintptr_t)(camera), (int)(4), (int)(0), (int)(0), (int)(0), (int)(0), (char)(0), (float)(floatValue2 - 23.0), (float)(floatValue3 + 18.0), (char)(0), (Sprite *)(uintptr_t)(0), (const char *)(uintptr_t)(&globalData_00567c74), (Sprite *)(uintptr_t)(get + 0xc0), (Sprite *)(uintptr_t)(get + 0xd8), (Sprite *)(uintptr_t)(get + 0xf0), (void *)(uintptr_t)(ComputerMap_OnButton));
   ComputerButtonItem_New
-            (camera,5,0,0,0,0,0,floatValue2 - 47.0,floatValue3 - 23.0,0,0,&globalData_00567c74,get + 0x108,
-             get + 0x120,get + 0x138,ComputerMap_OnButton);
+            ((Task *)(uintptr_t)(camera), (int)(5), (int)(0), (int)(0), (int)(0), (int)(0), (char)(0), (float)(floatValue2 - 47.0), (float)(floatValue3 - 23.0), (char)(0), (Sprite *)(uintptr_t)(0), (const char *)(uintptr_t)(&globalData_00567c74), (Sprite *)(uintptr_t)(get + 0x108), (Sprite *)(uintptr_t)(get + 0x120), (Sprite *)(uintptr_t)(get + 0x138), (void *)(uintptr_t)(ComputerMap_OnButton));
   ComputerButtonItem_New
-            (camera,6,0,0,0,0,0,floatValue2 + 18.0,floatValue3 - 23.0,0,0,&globalData_00567c74,get + 0x78,get + 0x90
-             ,get + 0xa8,ComputerMap_OnButton);
+            ((Task *)(uintptr_t)(camera), (int)(6), (int)(0), (int)(0), (int)(0), (int)(0), (char)(0), (float)(floatValue2 + 18.0), (float)(floatValue3 - 23.0), (char)(0), (Sprite *)(uintptr_t)(0), (const char *)(uintptr_t)(&globalData_00567c74), (Sprite *)(uintptr_t)(get + 0x78), (Sprite *)(uintptr_t)(get + 0x90), (Sprite *)(uintptr_t)(get + 0xa8), (void *)(uintptr_t)(ComputerMap_OnButton));
   ComputerButtonItem_New
-            (camera,7,0,0,0,0,0,floatValue2 - 48.0,floatValue3 + 48.0,0,0,&globalData_00567c74,get + 0x1e0,
-             get + 0x1f8,get + 0x210,ComputerMap_OnButton);
+            ((Task *)(uintptr_t)(camera), (int)(7), (int)(0), (int)(0), (int)(0), (int)(0), (char)(0), (float)(floatValue2 - 48.0), (float)(floatValue3 + 48.0), (char)(0), (Sprite *)(uintptr_t)(0), (const char *)(uintptr_t)(&globalData_00567c74), (Sprite *)(uintptr_t)(get + 0x1e0), (Sprite *)(uintptr_t)(get + 0x1f8), (Sprite *)(uintptr_t)(get + 0x210), (void *)(uintptr_t)(ComputerMap_OnButton));
   ComputerButtonItem_New
-            (camera,8,0,0,0,0,0,floatValue2 + 24.0,floatValue3 + 48.0,0,0,&globalData_00567c74,get + 0x228,
-             get + 0x240,get + 600,ComputerMap_OnButton);
+            ((Task *)(uintptr_t)(camera), (int)(8), (int)(0), (int)(0), (int)(0), (int)(0), (char)(0), (float)(floatValue2 + 24.0), (float)(floatValue3 + 48.0), (char)(0), (Sprite *)(uintptr_t)(0), (const char *)(uintptr_t)(&globalData_00567c74), (Sprite *)(uintptr_t)(get + 0x228), (Sprite *)(uintptr_t)(get + 0x240), (Sprite *)(uintptr_t)(get + 600), (void *)(uintptr_t)(ComputerMap_OnButton));
   ComputerButtonItem_New
-            (camera,9,0,0,0,0,0,floatValue2 - 17.0,floatValue3 - 17.0,0,0,&globalData_00567c74,get + 0x270,
-             get + 0x288,get + 0x2a0,ComputerMap_OnButton);
+            ((Task *)(uintptr_t)(camera), (int)(9), (int)(0), (int)(0), (int)(0), (int)(0), (char)(0), (float)(floatValue2 - 17.0), (float)(floatValue3 - 17.0), (char)(0), (Sprite *)(uintptr_t)(0), (const char *)(uintptr_t)(&globalData_00567c74), (Sprite *)(uintptr_t)(get + 0x270), (Sprite *)(uintptr_t)(get + 0x288), (Sprite *)(uintptr_t)(get + 0x2a0), (void *)(uintptr_t)(ComputerMap_OnButton));
   floatValue2 = (float)mode * 0.1;
   frame = Resource_Load(string_OBJECTIVES_0053f6f0,0,1,ComputerMap_OnTab);
-  frame = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,frame);
-  ComputerTextItem_New(camera,1,0,0,0,0,0,floatValue2,floatValue1 * 0.80833334,frame);
+  frame = MenuManager_FindFont((MenuManager *)(uintptr_t)((MenuManager *)(*(uint32_t *)(globalData_00bc2360 + 0x120))), (const char *)(uintptr_t)((const char *)(string_font3_fnt_0053b55c)));
+  ComputerTextItem_New((Task *)(uintptr_t)((Task *)(camera)), (int)((int)(1)), (int)((int)(0)), (int)((int)(0)), (int)((int)(0)), (int)((int)(0)), (char)((char)(0)), (float)((float)(floatValue2)), (float)((float)(floatValue1 * 0.80833334)), (Sprite *)(uintptr_t)((Sprite *)(frame)), (const char *)(uintptr_t)((const char *)0), (int)((int)0), (void *)(uintptr_t)((void *)0));
   frame = Resource_Load(&globalData_0053f714,0,1,ComputerMap_OnTab);
-  frame = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,frame);
-  ComputerTextItem_New(camera,2,0,0,0,0,0,floatValue2,floatValue1 * 0.775,frame);
+  frame = MenuManager_FindFont((MenuManager *)(uintptr_t)((MenuManager *)(*(uint32_t *)(globalData_00bc2360 + 0x120))), (const char *)(uintptr_t)((const char *)(string_font3_fnt_0053b55c)));
+  ComputerTextItem_New((Task *)(uintptr_t)((Task *)(camera)), (int)((int)(2)), (int)((int)(0)), (int)((int)(0)), (int)((int)(0)), (int)((int)(0)), (char)((char)(0)), (float)((float)(floatValue2)), (float)((float)(floatValue1 * 0.775)), (Sprite *)(uintptr_t)((Sprite *)(frame)), (const char *)(uintptr_t)((const char *)0), (int)((int)0), (void *)(uintptr_t)((void *)0));
   stackUint_54 = 0x41100000;
   stackUint_50 = 0x40900000;
   stackUint_4c = 0x41100000;
@@ -140,12 +134,13 @@ uint32_t ComputerMap_Create(int32_t map)
   stackUint_c = 0x3dcccccd;
   stackUint_8 = 0x3f800000;
   stackUint_4 = 0x3dcccccd;
-  camera = ComputerStartup_New(map,3,&stackUint_54,&stackCharPtr_60,&stackUint_24,&stackUint_48,0x44051eb8);
+  camera = ComputerStartup_New((void *)(uintptr_t)(map), (int)(3), (const float *)(uintptr_t)(&stackUint_54), (char **)(uintptr_t)(&stackCharPtr_60), (const float *)(uintptr_t)(&stackUint_24), (const float *)(uintptr_t)(&stackUint_48), (float)(0x44051eb8));
   *(uint32_t *)(map + 0x9c) = camera;
   ComputerStartup_SetCallback(camera,0,ComputerMap_OnStatus);
   ComputerStartup_SetCallback(*(uint32_t *)(map + 0x9c),1,ComputerMap_OnStatus);
   ComputerStartup_SetCallback(*(uint32_t *)(map + 0x9c),2,ComputerMap_OnStatus);
-  ComputerStartup_Start(*(uint32_t *)(map + 0x9c));
+  ComputerStartup_Start((ComputerStartup *)(uintptr_t)(*(uint32_t *)(map + 0x9c)));
   *(uint32_t *)(map + 0xa8) = 0;
-  return 0;
+  return;
+
 }

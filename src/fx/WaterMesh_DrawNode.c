@@ -133,7 +133,7 @@ uint32_t WaterMesh_DrawNode(uint32_t param1, double * param2)
             param2 = (double *)0x0;
           }
           if ((*(uint32_t *)(intValue12 + 0x4abc) <= entryOffset + 2U) || (param2 != (double *)0x0)) {
-            WaterMesh_GetVertex();
+            WaterMesh_GetVertex((WaterMesh *)(uintptr_t)((WaterMesh *)0), (WaterVertex *)(uintptr_t)((WaterVertex *)0), (const Vec3d *)(uintptr_t)((const Vec3d *)0));
             uintPtr17 = &uStack000000e0;
             uintPtr19 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + ((int32_t)localVar_8 + uintValue22) * 0x18 + 0x1668));
             for (entryOffset = 6; entryOffset != 0; entryOffset = entryOffset + -1) {
@@ -283,8 +283,8 @@ label_0052e92a:
         intValue12 = 0;
         do {
           if (byteValue4) {
-            WaterMesh_Light();
-            WaterMesh_CalcEnvUV();
+            WaterMesh_Light((WaterMesh *)(uintptr_t)((WaterMesh *)0), (float *)(uintptr_t)((float *)0), (const float *)(uintptr_t)((const float *)0));
+            WaterMesh_CalcEnvUV((WaterMesh *)(uintptr_t)((WaterMesh *)0), (float *)(uintptr_t)((float *)0), (const Vec3d *)(uintptr_t)((const Vec3d *)0), (const float *)(uintptr_t)((const float *)0));
           }
           else {
             entryOffset = param1 + intValue12;
@@ -392,21 +392,21 @@ label_0052e92a:
           if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param2 + 0x18)) & (uint32_t)localVar_8 & 0x14) == 0) {
             inStack000000c8 = 0;
             inStack000000cc = *(uint32_t *)(param1 + 0x4aa0);
-            TerrainMesh_DrawTriangle();
+            TerrainMesh_DrawTriangle((TerrainPoly *)(uintptr_t)((TerrainPoly *)0));
             if ((*(int32_t *)(param1 + 0x4ac0) != 0) && (byteValue4)) {
               inStack000000cc = *(uint32_t *)(param1 + 0x4aa4);
               inStack000000c8 = 1;
-              TerrainMesh_DrawTriangle();
+              TerrainMesh_DrawTriangle((TerrainPoly *)(uintptr_t)((TerrainPoly *)0));
             }
           }
           else {
             inStack000000cc = *(uint32_t *)(param1 + 0x4aa0);
             inStack000000c8 = 0;
-            WaterMesh_DrawSplitTri();
+            WaterMesh_DrawSplitTri((WaterMesh *)(uintptr_t)((WaterMesh *)0), (WaterNode *)(uintptr_t)((WaterNode *)0), (WaterTri *)(uintptr_t)((WaterTri *)0), (int)((int)0), (int)((int)0), (int)((int)0));
             if ((*(int32_t *)(param1 + 0x4ac0) != 0) && (byteValue4)) {
               inStack000000cc = *(uint32_t *)(param1 + 0x4aa4);
               inStack000000c8 = 1;
-              WaterMesh_DrawSplitTri();
+              WaterMesh_DrawSplitTri((WaterMesh *)(uintptr_t)((WaterMesh *)0), (WaterNode *)(uintptr_t)((WaterNode *)0), (WaterTri *)(uintptr_t)((WaterTri *)0), (int)((int)0), (int)((int)0), (int)((int)0));
             }
           }
           uintPtr17 = (uint32_t *)((int32_t)register0x00000010 + entryOffset2 + 0x1680);
@@ -469,21 +469,21 @@ label_0052e92a:
           if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param2 + 0x18)) & (uint32_t)localVar_8 & 10) == 0) {
             inStack000000c8 = 0;
             inStack000000cc = *(uint32_t *)(param1 + 0x4aa0);
-            TerrainMesh_DrawTriangle();
+            TerrainMesh_DrawTriangle((TerrainPoly *)(uintptr_t)((TerrainPoly *)0));
             if ((*(int32_t *)(param1 + 0x4ac0) != 0) && (byteValue4)) {
               inStack000000cc = *(uint32_t *)(param1 + 0x4aa4);
               inStack000000c8 = 1;
-              TerrainMesh_DrawTriangle();
+              TerrainMesh_DrawTriangle((TerrainPoly *)(uintptr_t)((TerrainPoly *)0));
             }
           }
           else {
             inStack000000cc = *(uint32_t *)(param1 + 0x4aa0);
             inStack000000c8 = 0;
-            WaterMesh_DrawSplitTri();
+            WaterMesh_DrawSplitTri((WaterMesh *)(uintptr_t)((WaterMesh *)0), (WaterNode *)(uintptr_t)((WaterNode *)0), (WaterTri *)(uintptr_t)((WaterTri *)0), (int)((int)0), (int)((int)0), (int)((int)0));
             if ((*(int32_t *)(param1 + 0x4ac0) != 0) && (byteValue4)) {
               inStack000000cc = *(uint32_t *)(param1 + 0x4aa4);
               inStack000000c8 = 1;
-              WaterMesh_DrawSplitTri();
+              WaterMesh_DrawSplitTri((WaterMesh *)(uintptr_t)((WaterMesh *)0), (WaterNode *)(uintptr_t)((WaterNode *)0), (WaterTri *)(uintptr_t)((WaterTri *)0), (int)((int)0), (int)((int)0), (int)((int)0));
             }
           }
           intValue12 = intValue12 + 1;

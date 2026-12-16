@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Explode
  * Module    : genericphysicsobj
- * Signature : uint32_t GenericPhysicsObj_Explode(int32_t object, int32_t message)
+ * Signature : void GenericPhysicsObj_Explode(PhysObj * o, HitMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "genericphysicsobj.h"
 
-uint32_t GenericPhysicsObj_Explode(int32_t object, int32_t message)
+void GenericPhysicsObj_Explode(PhysObj * o, HitMsg * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   float floatValue1;
   double * doublePtr2;
   float floatValue3;
@@ -47,6 +49,7 @@ uint32_t GenericPhysicsObj_Explode(int32_t object, int32_t message)
   stackFloat_14 = stackFloat_14 * floatValue3;
   stackUint_10 = (uint64_t)(uint32_t)(floatValue1 * floatValue3);
   stackUint_8 = 0;
-  Body_AddForce(object + 0xf0,&stackFloat_18);
-  return 0;
+  Body_AddForce((Body *)(uintptr_t)(object + 0xf0), (BodyForce *)(uintptr_t)(&stackFloat_18));
+  return;
+
 }

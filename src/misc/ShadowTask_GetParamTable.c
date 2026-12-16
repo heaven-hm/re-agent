@@ -3,7 +3,7 @@
  *
  * Name      : ShadowTask_GetParamTable
  * Module    : misc
- * Signature : uint32_t ShadowTask_GetParamTable(uint32_t text, uint32_t * out)
+ * Signature : void ShadowTask_GetParamTable(ShadowTask * s, ParamTable ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t ShadowTask_GetParamTable(uint32_t text, uint32_t * out)
+void ShadowTask_GetParamTable(ShadowTask * s, ParamTable ** arg2)
 {
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_00a83744;
-  return 0;
+  return;
+
 }

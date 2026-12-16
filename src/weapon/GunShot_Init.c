@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Init
  * Module    : weapon
- * Signature : uint32_t GunShot_Init(void)
+ * Signature : void GunShot_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_Init(void)
+void GunShot_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -32,6 +32,7 @@ uint32_t GunShot_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),4,GunShot_Render);
   rootType = Weapon_GetFireEvent(GunShot_FireHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),rootType);
-  Script_RegisterConstant(string_TASKTYPE_GUNSHOT_0054087c,globalData_005be3ce);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNSHOT_0054087c), (int)(globalData_005be3ce));
+  return;
+
 }

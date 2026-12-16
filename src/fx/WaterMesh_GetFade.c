@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_GetFade
  * Module    : fx
- * Signature : long double WaterMesh_GetFade(int32_t weight, double * param, int32_t size)
+ * Signature : long double WaterMesh_GetFade(WaterMesh * w, const Vec3d * p, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "fx.h"
 
-long double WaterMesh_GetFade(int32_t weight, double * param, int32_t size)
+long double WaterMesh_GetFade(WaterMesh * w, const Vec3d * p, int arg3)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
+  int32_t size = (int32_t)(arg3);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -41,10 +44,11 @@ long double WaterMesh_GetFade(int32_t weight, double * param, int32_t size)
   }
   floatValue4 = ((long double)size * (long double)1.5 - floatValue4) / ((long double)size * (long double)0.5);
   if (floatValue4 < (long double)0.0) {
-    return (long double)0.0;
+    return (long double)((long double)0.0);
   }
   if ((long double)1.0 < floatValue4) {
     floatValue4 = (long double)1.0;
   }
-  return floatValue4;
+  return (long double)(floatValue4);
+
 }

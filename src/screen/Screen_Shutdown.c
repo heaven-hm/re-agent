@@ -3,7 +3,7 @@
  *
  * Name      : Screen_Shutdown
  * Module    : screen
- * Signature : uint32_t Screen_Shutdown(void)
+ * Signature : void Screen_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "screen.h"
 
-uint32_t Screen_Shutdown(void)
+void Screen_Shutdown(void)
 {
   uint16_t extraOutVar;
 
   TaskEvent_Free2(globalData_005488c8);
   globalData_005488c8 = 0xff;
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL)))));
   globalData_00a5ea66 = 0;
-  return 0;
+  return;
+
 }

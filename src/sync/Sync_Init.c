@@ -3,7 +3,7 @@
  *
  * Name      : Sync_Init
  * Module    : sync
- * Signature : uint32_t Sync_Init(void)
+ * Signature : void Sync_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sync.h"
 
-uint32_t Sync_Init(void)
+void Sync_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -30,5 +30,6 @@ uint32_t Sync_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a7b298) & 0xFFFFULL))),2,Sync_Delete);
   rootType = Screen_GetDrawEvent(Sync_Draw);
   TaskType_SetHandler2(globalData_00a7b298,rootType);
-  return 0;
+  return;
+
 }

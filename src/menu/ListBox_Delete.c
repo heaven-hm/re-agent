@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Delete
  * Module    : menu
- * Signature : uint32_t ListBox_Delete(int32_t listBox)
+ * Signature : void ListBox_Delete(ListBox * lb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "menu.h"
 
-uint32_t ListBox_Delete(int32_t listBox)
+void ListBox_Delete(ListBox * lb)
 {
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
   int32_t deactivateEvent;
 
   if (*(int32_t *)(listBox + 0xbf4) != 0) {
-    Text_Free(*(int32_t *)(listBox + 0xbf4));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(listBox + 0xbf4)));
     *(uint32_t *)(listBox + 0xbf4) = 0;
   }
-  ListBox_Clear(listBox);
-  MenuManager_Free(*(uint32_t *)(listBox + 0xd4));
-  MenuManager_Free(*(uint32_t *)(listBox + 0xd8));
-  VarString_Free(listBox + 0xbf8);
-  VarString_Free(listBox + 0xc48);
-  VarString_Free(listBox + 0xc98);
-  VarString_Free(listBox + 0xce8);
+  ListBox_Clear((ListBox *)(uintptr_t)(listBox));
+  MenuManager_Free((void *)(uintptr_t)(*(uint32_t *)(listBox + 0xd4)));
+  MenuManager_Free((void *)(uintptr_t)(*(uint32_t *)(listBox + 0xd8)));
+  VarString_Free((VarString *)(uintptr_t)(listBox + 0xbf8));
+  VarString_Free((VarString *)(uintptr_t)(listBox + 0xc48));
+  VarString_Free((VarString *)(uintptr_t)(listBox + 0xc98));
+  VarString_Free((VarString *)(uintptr_t)(listBox + 0xce8));
   deactivateEvent = Level_GetDeactivateEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(listBox + 0x1c)])(listBox);
-  return 0;
+  return;
+
 }

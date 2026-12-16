@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Create
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_Create(int32_t group, uint32_t * arg)
+ * Signature : void AIStationaryGun_Create(AIStationaryGun * g, MagicCreateArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_Create(int32_t group, uint32_t * arg)
+void AIStationaryGun_Create(AIStationaryGun * g, MagicCreateArg * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t find;
   uint32_t * byKey;
@@ -24,9 +26,9 @@ uint32_t AIStationaryGun_Create(int32_t group, uint32_t * arg)
   uint32_t * uintPtr5;
   long double radius;
 
-  find = VirModel_Find(*arg);
+  find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -90,15 +92,16 @@ uint32_t AIStationaryGun_Create(int32_t group, uint32_t * arg)
   }
   *(uint32_t *)(group + 0x1bc) = 0;
   *(uint32_t *)(group + 0x1c0) = 0;
-  WeaponSlots_Init(group + 0x1c4);
-  byKey = (uint32_t *)WeaponType_FindByKey(*(uint32_t *)(group + 0x1b8));
+  WeaponSlots_Init((Task **)(uintptr_t)(group + 0x1c4));
+  byKey = (uint32_t *)WeaponType_FindByKey((const char *)(uintptr_t)(*(uint32_t *)(group + 0x1b8)));
   Gun_New(group,0,*byKey,*(uint32_t *)(*(int32_t *)(group + 0x1b8) + 0x2c),0);
   WeaponSlots_SelectNext(group,group + 0x1c4,0);
-  AIStationaryGun_PlaceInitial(group,*(int32_t *)(group + 0x130) + 0x70);
+  AIStationaryGun_PlaceInitial((AIStationaryGun *)(uintptr_t)(group), (Matrix *)(uintptr_t)(*(int32_t *)(group + 0x130) + 0x70));
   RigidDynCubeObj_CreateMagicObjs(group,group,*(uint32_t *)(group + 0x130));
   *(uint32_t *)(group + 0x1d0) = 0;
   *(uint32_t *)(group + 0x1d4) = 0;
   *(uint32_t *)(uintptr_t)(int64_t)((group + 0x1e4)) = 0;
   *(uint8_t *)(group + 0x1d8) = 0;
-  return 0;
+  return;
+
 }

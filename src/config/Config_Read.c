@@ -3,7 +3,7 @@
  *
  * Name      : Config_Read
  * Module    : config
- * Signature : uint32_t Config_Read(uint32_t path)
+ * Signature : void Config_Read(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "config.h"
 
-uint32_t Config_Read(uint32_t path)
+void Config_Read(const char * arg1)
 {
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t intValue1;
 
-  intValue1 = Script_Load(path);
+  intValue1 = Script_Load((const char *)(uintptr_t)(path));
   if (intValue1 == 0) {
     Config_ResetProfiles();
     Config_AddMissingKeys();
     Config_FixDisplayModes();
     Config_Apply();
-    return 0;
+    return;
   }
-  Script_Run(intValue1);
-  Script_Free(intValue1);
+  Script_Run((Script *)(uintptr_t)(intValue1));
+  Script_Free((Script *)(uintptr_t)(intValue1));
   Config_AddMissingKeys();
   Config_FixDisplayModes();
   Config_Apply();
-  return 0;
+  return;
+
 }

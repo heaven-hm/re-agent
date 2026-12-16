@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Close
  * Module    : fx
- * Signature : uint32_t Particle2D_Close(void)
+ * Signature : void Particle2D_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_Close(void)
+void Particle2D_Close(void)
 {
   uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_0054e56a);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL)))));
   globalData_0054e568 = 0x181;
-  return 0;
+  return;
+
 }

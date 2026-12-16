@@ -3,7 +3,7 @@
  *
  * Name      : Explosion_Burst
  * Module    : fx
- * Signature : uint32_t Explosion_Burst(int32_t entry)
+ * Signature : void Explosion_Burst(Explosion * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Explosion_Burst(int32_t entry)
+void Explosion_Burst(Explosion * e)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
   int64_t longValue1;
   float floatValue2;
   uint16_t uintValue3;
@@ -119,7 +120,7 @@ uint32_t Explosion_Burst(int32_t entry)
       if (1 < intValue7) {
         localVar_1a4 = (float)(floatValue18 * (long double)0.75);
       }
-      localVar_50 = FireBall_New(localVar_20,string_1006_01_1_0054093c,localVar_1a4,0x4b,0,0x3c,0,0x4b,0,0);
+      localVar_50 = FireBall_New((Vec3d *)(uintptr_t)(localVar_20), (const char *)(uintptr_t)(string_1006_01_1_0054093c), (float)(localVar_1a4), (int)(0x4b), (int)(0), (int)(0x3c), (int)(0), (int)(0x4b), (float)(0), (float)(0));
       floatValue18 = (long double)localVar_110;
     }
     if (0 < *(int32_t *)(entry + 0x6c) + -1) {
@@ -127,21 +128,21 @@ uint32_t Explosion_Burst(int32_t entry)
       intValue7 = 0;
       do {
         random = Game_GetRandom();
-        floatValue18 = (long double)Random_Float(random);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(random));
         localVar_4c = (float)((floatValue18 * (long double)0.25 + (long double)0.5) * (long double)localVar_130);
         random = Game_GetRandom();
-        Random_Float(random);
+        Random_Float((Random *)(uintptr_t)(random));
         random = Game_GetRandom();
-        floatValue18 = (long double)Random_Float(random);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(random));
         localVar_120 = (double)((floatValue18 - (long double)0.5) * (long double)localVar_110);
         random = Game_GetRandom();
-        floatValue18 = (long double)Random_Float(random);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(random));
         localVar_168 = (double)((floatValue18 - (long double)0.5) * (long double)localVar_110);
         random = Game_GetRandom();
-        floatValue18 = (long double)Random_Float(random);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(random));
         localVar_178 = (double)((floatValue18 - (long double)0.5) * (long double)localVar_110);
         random = Game_GetRandom();
-        floatValue18 = (long double)Random_Float(random);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(random));
         taskList3 = localVar_50;
         longValue1 = (int64_t)
                 ROUND((floatValue18 + (long double)1.0) * (long double)*(int32_t *)(localVar_50 + 0xf8) * (long double)0.5);
@@ -150,7 +151,7 @@ uint32_t Explosion_Burst(int32_t entry)
         igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_ac))){(const void *)&(localVar_ac)}), 4, (uint32_t)((uint64_t)longValue1 >> 0x20));
         localVar_ac = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_ac), 4)) << 32) | ((uint64_t)(intValue7 + 1) & 0xFFFFFFFFULL)));
         random = Game_GetRandom();
-        floatValue18 = (long double)Random_Float(random);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(random));
         localVar_12c = (int64_t)ROUND(floatValue18 * (long double)-15.0);
         intValue7 = (int32_t)(0x4b / (int64_t)*(int32_t *)(entry + 0x6c)) * (intValue7 + 1) - (int32_t)localVar_12c;
         uintPtr13 = (uint32_t *)(taskList3 + 0x20);
@@ -164,8 +165,7 @@ uint32_t Explosion_Burst(int32_t entry)
         localVar_198 = localVar_198 + localVar_168;
         localVar_190 = localVar_190 + localVar_178;
         localVar_178 = (double)(int64_t)ROUND((float)intValue11 * 0.9);
-        FireBall_New(&localVar_1a0,string_1006_01_1_0054093c,localVar_4c,intValue11,0,(uint32_t)localVar_178,
-                          intValue7,intValue11,0,0);
+        FireBall_New((Vec3d *)(uintptr_t)(&localVar_1a0), (const char *)(uintptr_t)(string_1006_01_1_0054093c), (float)(localVar_4c), (int)(intValue11), (int)(0), (int)((uint32_t)localVar_178), (int)(intValue7), (int)(intValue11), (float)(0), (float)(0));
         intValue7 = (int32_t)localVar_ac;
       } while ((int32_t)localVar_ac < *(int32_t *)(entry + 0x6c) + -1);
       floatValue18 = (long double)localVar_110;
@@ -180,7 +180,7 @@ uint32_t Explosion_Burst(int32_t entry)
       random = (uint32_t)localVar_178;
     }
     if (intValue7 != 0) {
-      ExplosionSmoke_New(localVar_20,(float)(floatValue18 * (long double)0.8999999761581421),random);
+      ExplosionSmoke_New((Vec3d *)(uintptr_t)(localVar_20), (float)((float)(floatValue18 * (long double)0.8999999761581421)), (int)(random));
     }
     if (*(int32_t *)(entry + 0x68) != 0) {
       localVar_130 = 0.0;
@@ -191,10 +191,10 @@ uint32_t Explosion_Burst(int32_t entry)
           localVar_110 = *(double *)(entry + 0x44);
           localVar_108 = *(float *)(entry + 0x4c);
           random = Game_GetRandom();
-          floatValue18 = (long double)Random_Float(random);
+          floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(random));
           floatValue2 = (float)(((long double)*(float *)(entry + 100) - (long double)*(float *)(entry + 0x60))
                           * floatValue18 + (long double)*(float *)(entry + 0x60));
-          Matrix_SetDirection(&localVar_1a0,&localVar_ac);
+          Matrix_SetDirection((Matrix *)(uintptr_t)(&localVar_1a0), (const Vec3f *)(uintptr_t)(&localVar_ac));
           localVar_48[0] = (float)localVar_1a0;
           localVar_48[2] = localVar_188;
           localVar_48[1] = igi_subpiece32((const void *)&(localVar_198), 4);
@@ -213,8 +213,8 @@ uint32_t Explosion_Burst(int32_t entry)
             floatPtr17 = floatPtr17 + 1;
           }
           random = Game_GetRandom();
-          floatValue18 = (long double)Random_Float(random);
-          Matrix_SetRotZ(&localVar_158,(float)(floatValue18 * (long double)3.1415927));
+          floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(random));
+          Matrix_SetRotZ((Matrix *)(uintptr_t)(&localVar_158), (float)((float)(floatValue18 * (long double)3.1415927)));
           localVar_d4[0] = localVar_158 * (float)localVar_1a0 +
                         localVar_14c * igi_subpiece32((const void *)&(localVar_1a0), 4) + localVar_140 * (float)localVar_198;
           localVar_d4[1] = localVar_154 * (float)localVar_1a0 +
@@ -283,8 +283,8 @@ uint32_t Explosion_Burst(int32_t entry)
             localVar_b0 = 0;
           }
           random = Game_GetRandom();
-          floatValue18 = (long double)Random_Float(random);
-          Matrix_SetRotX(&localVar_158,(float)(floatValue18 * (long double)*(float *)(entry + 0x5c)));
+          floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(random));
+          Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_158), (float)((float)(floatValue18 * (long double)*(float *)(entry + 0x5c))));
           localVar_fc[0] = localVar_158 * (float)localVar_1a0 +
                         localVar_14c * igi_subpiece32((const void *)&(localVar_1a0), 4) + localVar_140 * (float)localVar_198;
           localVar_fc[1] = localVar_154 * (float)localVar_1a0 +
@@ -355,8 +355,8 @@ uint32_t Explosion_Burst(int32_t entry)
           localVar_110 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_190), 4) * floatValue2) << 32) | ((uint64_t)((float)localVar_198 * floatValue2) & 0xFFFFFFFFULL)));
           localVar_108 = localVar_180 * floatValue2;
           random = Game_GetRandom();
-          Random_Float(random);
-          Fragment_New(entry,localVar_20,&localVar_110,0,0x434ccccd);
+          Random_Float((Random *)(uintptr_t)(random));
+          Fragment_New((Explosion *)(uintptr_t)(entry), (Vec3d *)(uintptr_t)(localVar_20), (Vec3f *)(uintptr_t)(&localVar_110), (int)(0), (float)(0x434ccccd));
           localVar_130 = (float)((int32_t)localVar_130 + 1);
         } while ((int32_t)localVar_130 < *(int32_t *)(entry + 0x68));
       }
@@ -365,7 +365,7 @@ uint32_t Explosion_Burst(int32_t entry)
     random = Level_GetDynamic(entry + 0x70);
     intValue7 = Sound_Play(random);
     if (intValue7 != 0) {
-      Sound_SetPos(intValue7,localVar_20);
+      Sound_SetPos((Task *)(uintptr_t)(intValue7), (Vec3d *)(uintptr_t)(localVar_20));
     }
     if (*(float *)(entry + 0x50) != 0.0) {
       localVar_198 = *(double *)(entry + 0x50);
@@ -381,15 +381,16 @@ uint32_t Explosion_Burst(int32_t entry)
           uintValue3 = *(uint16_t *)(*(int32_t *)(taskList3 + intValue11) + 0x1c);
           event11 = Game_GetEvent11();
           charPtr4 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue3 + (event11 & 0xff) * 0x180];
-          taskList3 = Game_GetTaskList3(&localVar_1a0);
+          taskList3 = Game_GetTaskList3();
           (*charPtr4)(*(uint32_t *)(taskList3 + intValue11));
           intValue7 = intValue7 + 1;
           intValue11 = intValue11 + 4;
           ptrVal8 = (int32_t *)Game_GetTaskList3();
         } while (intValue7 < *ptrVal8);
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

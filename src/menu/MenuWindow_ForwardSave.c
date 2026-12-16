@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_ForwardSave
  * Module    : menu
- * Signature : uint32_t MenuWindow_ForwardSave(int32_t task)
+ * Signature : void MenuWindow_ForwardSave(Task * t)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_ForwardSave(int32_t task)
+void MenuWindow_ForwardSave(Task * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   int32_t saveEvent;
@@ -42,5 +43,6 @@ uint32_t MenuWindow_ForwardSave(int32_t task)
       uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr4 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_SetStart
  * Module    : anim
- * Signature : uint32_t SplinePathGuide_SetStart(int32_t group)
+ * Signature : void SplinePathGuide_SetStart(SplinePathGuide * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathGuide_SetStart(int32_t group)
+void SplinePathGuide_SetStart(SplinePathGuide * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t intValue1;
   int32_t intValue2;
   float floatValue3;
@@ -24,7 +25,7 @@ uint32_t SplinePathGuide_SetStart(int32_t group)
   int32_t * ptrVal5;
   int32_t intValue6;
 
-  byId = Task_FindById(*(uint32_t *)(group + 0x20));
+  byId = Task_FindById((int)(*(uint32_t *)(group + 0x20)));
   if ((byId != 0) && (2 < *(int32_t *)(byId + 0x1f8))) {
     floatValue3 = 0.0;
     intValue1 = *(int32_t *)(byId + 0x1f8) + -1;
@@ -47,7 +48,7 @@ uint32_t SplinePathGuide_SetStart(int32_t group)
         if (floatValue3 <= *(float *)(byId + 0x98)) {
           *(int32_t *)(group + 0x28) = intValue6;
           *(float *)(group + 0x38) = floatValue3 / *(float *)(byId + 0x98);
-          return 0;
+          return;
         }
         floatValue3 = floatValue3 - *(float *)(byId + 0x98);
         intValue6 = intValue6 + 1;
@@ -55,5 +56,6 @@ uint32_t SplinePathGuide_SetStart(int32_t group)
       } while (intValue6 < intValue1);
     }
   }
-  return 0;
+  return;
+
 }

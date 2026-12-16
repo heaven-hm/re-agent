@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Run
  * Module    : vehicle
- * Signature : uint32_t Plane_Run(int32_t param)
+ * Signature : void Plane_Run(Plane * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_Run(int32_t param)
+void Plane_Run(Plane * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   int32_t * ptrVal1;
   char expr;
   int32_t intValue3;
@@ -26,17 +27,17 @@ uint32_t Plane_Run(int32_t param)
   long double floatValue7;
   int32_t stackInt_8;
 
-  expr = VarString_HasExpr(param + 0x838);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(param + 0x838));
   if (expr != '\0') {
-    floatValue7 = (long double)VarString_EvalReal(param + 0x838,param);
+    floatValue7 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(param + 0x838), (Task *)(uintptr_t)(param));
     stackInt_8 = (int32_t)(int64_t)ROUND(floatValue7);
     if (stackInt_8 == 0) {
-      Plane_StopSound(param);
+      Plane_StopSound((Plane *)(uintptr_t)(param));
       goto label_004336f8;
     }
   }
   if ((*(int32_t *)(param + 0x834) == 0) && (intValue3 = Sound_Play(param,&globalData_0053bfcc), intValue3 != 0)) {
-    uintValue4 = TaskRef_Add(intValue3);
+    uintValue4 = TaskRef_Add((Task *)(uintptr_t)(intValue3));
     *(uint32_t *)(param + 0x834) = uintValue4;
   }
 label_004336f8:
@@ -59,5 +60,6 @@ label_004336f8:
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

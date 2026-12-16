@@ -3,7 +3,7 @@
  *
  * Name      : Train_GetInfo
  * Module    : vehicle
- * Signature : uint32_t Train_GetInfo(int32_t task, uint32_t * out)
+ * Signature : void Train_GetInfo(Train * t, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_GetInfo(int32_t task, uint32_t * out)
+void Train_GetInfo(Train * t, char * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   char * charPtr2;
   int32_t intValue3;
@@ -60,7 +62,7 @@ uint32_t Train_GetInfo(int32_t task, uint32_t * out)
     uintPtr4 = uintPtr4 + 1;
     uintPtr6 = uintPtr6 + 1;
   }
-  Matrix_SetRotZ(&stackFloat_50,0xbfc90fdb);
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(&stackFloat_50), (float)(0xbfc90fdb));
   floatPtr7 = (float *)(out + 9);
   afStack_28[0] =
        stackFloat_50 * *floatPtr7 + stackFloat_38 * (float)out[0xb] + stackFloat_44 * (float)out[10];
@@ -112,5 +114,6 @@ uint32_t Train_GetInfo(int32_t task, uint32_t * out)
     *(uint32_t *)charPtr2 = igi_subpiece32((const void *)&(string_Train_0053bd1c), 0);
     *(uint16_t *)(charPtr2 + 4) = igi_subpiece16((const void *)&(string_Train_0053bd1c), 4);
   }
-  return 0;
+  return;
+
 }

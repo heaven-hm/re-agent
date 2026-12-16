@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_CollectKeys
  * Module    : cutscene
- * Signature : uint32_t CutScene_CollectKeys(int32_t keys, int32_t * count, int32_t itemIndex, float * time, double scale)
+ * Signature : void CutScene_CollectKeys(CutKey * arg1, int * arg2, EditCamera * k, float * arg4, float arg5)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_CollectKeys(int32_t keys, int32_t * count, int32_t itemIndex, float * time, double scale)
+void CutScene_CollectKeys(CutKey * arg1, int * arg2, EditCamera * k, float * arg4, float arg5)
 {
+  int32_t keys = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t itemIndex = (int32_t)igi_guest_addr((const void *)(k));
+  float * time = (float *)igi_ptr((uintptr_t)(arg4));
+  double scale = (double)(arg5);
   int16_t type;
   uint32_t type2;
   int32_t child;
@@ -29,13 +34,14 @@ uint32_t CutScene_CollectKeys(int32_t keys, int32_t * count, int32_t itemIndex, 
       *time = scale * *(float *)(itemIndex + 0x38) + *time;
       *count = *count + 1;
       type2 = EditCamera_GetType();
-      child = Task_FindChild(itemIndex,type2);
+      child = Task_FindChild((Task *)(uintptr_t)(itemIndex), (uint16_t)(type2));
       if (child != 0) {
         ((uint32_t (*)())CutScene_CollectKeys)(keys,count,child,time,scale);
       }
       type2 = EditCamera_GetType();
-      itemIndex = Task_FindNext(itemIndex,type2);
+      itemIndex = Task_FindNext((Task *)(uintptr_t)(itemIndex), (uint16_t)(type2));
     } while ((itemIndex != 0) && (type = EditCamera_GetType(), *(int16_t *)(itemIndex + 0x1c) == type));
   }
-  return 0;
+  return;
+
 }

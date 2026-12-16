@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadAnims
  * Module    : modelfile
- * Signature : uint32_t ModelFile_LoadAnims(int32_t filePtr)
+ * Signature : void ModelFile_LoadAnims(ModelFile * f)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "modelfile.h"
 
-uint32_t ModelFile_LoadAnims(int32_t filePtr)
+void ModelFile_LoadAnims(ModelFile * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t uintValue3;
@@ -24,7 +25,7 @@ uint32_t ModelFile_LoadAnims(int32_t filePtr)
   int32_t * ptrVal5;
   uint8_t localVar_40 [64];
 
-  ptrVal2 = (int32_t *)(uintptr_t)(int64_t)(Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x42414e4d,0));
+  ptrVal2 = (int32_t *)(uintptr_t)(int64_t)(Mtp_FindChunk((const void *)(uintptr_t)(*(uint32_t *)(filePtr + 8)), (unsigned int)(0x42414e4d), (unsigned int *)(uintptr_t)(0)));
   if (ptrVal2 != (int32_t *)0x0) {
     intValue4 = *ptrVal2;
     ptrVal2 = ptrVal2 + 1;
@@ -32,7 +33,7 @@ uint32_t ModelFile_LoadAnims(int32_t filePtr)
       if (0 < intValue4) {
         do {
           Game_DataSymbolLoad(localVar_40,string_sanims_s_iff_0054834c,&globalData_00a4ed6c,ptrVal2);
-          BoneObj_Load(localVar_40);
+          BoneObj_Load((const char *)(uintptr_t)(localVar_40));
           uintValue3 = 0xffffffff;
           ptrVal5 = ptrVal2;
           do {
@@ -44,7 +45,7 @@ uint32_t ModelFile_LoadAnims(int32_t filePtr)
           intValue4 = intValue4 + -1;
           ptrVal2 = (int32_t *)((int32_t)ptrVal2 + ~uintValue3);
           if (intValue4 == 0) {
-            return 0;
+            return;
           }
         } while( true );
       }
@@ -52,7 +53,7 @@ uint32_t ModelFile_LoadAnims(int32_t filePtr)
     else if (0 < intValue4) {
       do {
         Game_DataSymbolLoad(localVar_40,string_sanims_s_iff_0054834c,&globalData_00a4edf8,ptrVal2);
-        BoneObj_Load(localVar_40);
+        BoneObj_Load((const char *)(uintptr_t)(localVar_40));
         uintValue3 = 0xffffffff;
         ptrVal5 = ptrVal2;
         do {
@@ -66,5 +67,6 @@ uint32_t ModelFile_LoadAnims(int32_t filePtr)
       } while (intValue4 != 0);
     }
   }
-  return 0;
+  return;
+
 }

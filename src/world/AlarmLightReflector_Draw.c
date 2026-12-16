@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLightReflector_Draw
  * Module    : world
- * Signature : uint32_t AlarmLightReflector_Draw(int32_t task, uint32_t arg)
+ * Signature : void AlarmLightReflector_Draw(Reflector * t, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,19 @@
  */
 #include "world.h"
 
-uint32_t AlarmLightReflector_Draw(int32_t task, uint32_t arg)
+void AlarmLightReflector_Draw(Reflector * t, void * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
 
   if (*(char *)(*(int32_t *)(task + 0x130) + 0x1a1) == '\0') {
     if (*(char *)(*(int32_t *)(task + 0x130) + 0x1a0) != '\0') {
-      AlarmLightReflector_DrawFlare(task,0);
+      AlarmLightReflector_DrawFlare((Reflector *)(uintptr_t)(task), (int)(0));
     }
     type = RigidDynCubeObj_GetType();
     (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(task,arg);
   }
-  return 0;
+  return;
+
 }

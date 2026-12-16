@@ -3,7 +3,7 @@
  *
  * Name      : Palette_Create
  * Module    : misc
- * Signature : uint32_t Palette_Create(uint32_t * param, uint32_t colors, uint32_t count)
+ * Signature : void Palette_Create(Palette * p, void * arg2, int arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t Palette_Create(uint32_t * param, uint32_t colors, uint32_t count)
+void Palette_Create(Palette * p, void * arg2, int arg3)
 {
+  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
+  uint32_t colors = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t count = (uint32_t)(arg3);
   uint32_t current;
   uint32_t * localVar_c;
   uint32_t localVar_8;
@@ -28,5 +31,6 @@ uint32_t Palette_Create(uint32_t * param, uint32_t colors, uint32_t count)
   *param = current;
   localVar_8 = count;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a48]))(&localVar_c);
-  return 0;
+  return;
+
 }

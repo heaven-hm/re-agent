@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Delete
  * Module    : render
- * Signature : uint32_t Dirlight_Delete(int32_t delta)
+ * Signature : void Dirlight_Delete(Dirlight * dl)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "render.h"
 
-uint32_t Dirlight_Delete(int32_t delta)
+void Dirlight_Delete(Dirlight * dl)
 {
+  int32_t delta = (int32_t)igi_guest_addr((const void *)(dl));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;
   int32_t intValue4;
 
   if (*(int32_t *)(delta + 0x48) != 0) {
-    Light_Remove(*(int32_t *)(delta + 0x48));
+    Light_Remove((Light *)(uintptr_t)(*(int32_t *)(delta + 0x48)));
   }
   intValue1 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(delta + 0x60) + globalData_00ba1e14));
   globalData_00ba1e08 = globalData_00ba1e08 + -1;
@@ -35,6 +36,7 @@ uint32_t Dirlight_Delete(int32_t delta)
     *(uint32_t *)(uintptr_t)(int64_t)((globalData_00ba1e04 + intValue3 * 4)) = uintValue2;
     *(int32_t *)(uintptr_t)(int64_t)((globalData_00ba1e14 + intValue4)) = intValue1;
   }
-  LightSource_Remove(delta);
-  return 0;
+  LightSource_Remove((void *)(uintptr_t)(delta));
+  return;
+
 }

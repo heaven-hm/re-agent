@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Changed
  * Module    : radio
- * Signature : uint32_t Radio_Changed(int32_t result, uint32_t arg)
+ * Signature : void Radio_Changed(Radio * r, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "radio.h"
 
-uint32_t Radio_Changed(int32_t result, uint32_t arg)
+void Radio_Changed(Radio * r, void * arg2)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t changedEvent;
   uint32_t type;
 
@@ -25,6 +27,7 @@ uint32_t Radio_Changed(int32_t result, uint32_t arg)
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(result,arg);
   *(uint8_t *)(result + 0x240) = 0;
   *(uint32_t *)(result + 0x23c) = 0;
-  VarString_Bind(result + 0x244,result);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(result + 0x244), (Task *)(uintptr_t)(result));
+  return;
+
 }

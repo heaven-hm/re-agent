@@ -74,15 +74,15 @@ uint32_t HumanPlayerInput_ReadChannels(float * param1)
   param1[0x1f] = (float)(uintValue2 & 0x40000000);
   param1[0x22] = (float)(uintValue2 & 0x10000);
   param1[0x20] = (float)(uintValue2 & 0x20000);
-  active = Game_CheatKeyDown(0x4e);
+  active = Game_CheatKeyDown((int)(0x4e));
   param1[0x10] = (float)active;
-  active = Game_CheatKeyDown(0x4a);
+  active = Game_CheatKeyDown((int)(0x4a));
   param1[0x11] = (float)active;
-  active = Game_CheatKeyPressed(0x9c);
+  active = Game_CheatKeyPressed((int)(0x9c));
   param1[0x12] = (float)active;
-  active = Game_CheatKeyPressed(0x37);
+  active = Game_CheatKeyPressed((int)(0x37));
   param1[0x13] = (float)active;
-  active = Game_CheatKeyPressed(0x21);
+  active = Game_CheatKeyPressed((int)(0x21));
   param1[0x21] = (float)active;
   return 0;
 }

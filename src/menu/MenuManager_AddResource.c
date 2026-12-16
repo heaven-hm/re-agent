@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_AddResource
  * Module    : menu
- * Signature : uint32_t MenuManager_AddResource(int32_t * info, int32_t minimap)
+ * Signature : void MenuManager_AddResource(ResourceInfo * arg1, MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_AddResource(int32_t * info, int32_t minimap)
+void MenuManager_AddResource(ResourceInfo * arg1, MenuManager * mm)
 {
+  int32_t * info = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
   char * charPtr1;
   char charValue2;
   char * charPtr3;
@@ -126,10 +128,10 @@ uint32_t MenuManager_AddResource(int32_t * info, int32_t minimap)
         charPtr9 = charPtr9 + 1;
         charPtr10 = charPtr10 + 1;
       }
-      uintValue5 = Text_Load(charPtr3);
+      uintValue5 = Text_Load((const char *)(uintptr_t)(charPtr3));
       *(uint32_t *)(charPtr11 + 0x40) = uintValue5;
       *(int16_t *)(minimap + 0x2668) = *(int16_t *)(minimap + 0x2668) + 1;
-      return 0;
+      return;
     }
     if (charValue8 == '\x02') {
       uintValue6 = 0xffffffff;
@@ -157,8 +159,9 @@ uint32_t MenuManager_AddResource(int32_t * info, int32_t minimap)
       }
       Sprite_Load(charPtr1 + 0x40,charPtr3);
       *(int16_t *)(minimap + 0x2666) = *(int16_t *)(minimap + 0x2666) + 1;
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

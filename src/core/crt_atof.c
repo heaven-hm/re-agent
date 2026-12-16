@@ -3,7 +3,7 @@
  *
  * Name      : crt_atof
  * Module    : core
- * Signature : long double crt_atof(uint8_t * text)
+ * Signature : double crt_atof(const char * s)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-long double crt_atof(uint8_t * text)
+double crt_atof(const char * s)
 {
+  uint8_t * text = (uint8_t *)igi_ptr((uintptr_t)(s));
   uint32_t uintValue1;
   size_t shortValue2;
   int32_t intValue3;
@@ -37,5 +38,6 @@ long double crt_atof(uint8_t * text)
   uintValue4 = 0;
   shortValue2 = Crt_StringLength((char *)text);
   intValue3 = crt_fltin(text,shortValue2,uintValue4,uintValue5);
-  return (long double)*(double *)(intValue3 + 0x10);
+  return (double)((long double)*(double *)(intValue3 + 0x10));
+
 }

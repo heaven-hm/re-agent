@@ -3,7 +3,7 @@
  *
  * Name      : Sector_FloodPortals
  * Module    : world
- * Signature : uint32_t Sector_FloodPortals(int32_t * text, float * min, float * max, int32_t lod)
+ * Signature : void Sector_FloodPortals(Sector * s, float * arg2, float * arg3, int arg4)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "world.h"
 
-uint32_t Sector_FloodPortals(int32_t * text, float * min, float * max, int32_t lod)
+void Sector_FloodPortals(Sector * s, float * arg2, float * arg3, int arg4)
 {
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
+  float * min = (float *)igi_ptr((uintptr_t)(arg2));
+  float * max = (float *)igi_ptr((uintptr_t)(arg3));
+  int32_t lod = (int32_t)(arg4);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -38,7 +42,7 @@ uint32_t Sector_FloodPortals(int32_t * text, float * min, float * max, int32_t l
     localVar_20 = 0;
     do {
       intValue2 = *(int32_t *)(*(int32_t *)(intValue1 + 0x98) + 0x10 + localVar_20);
-      screenRect = Portal_GetScreenRect(text,lod,localVar_24,min,max,&localVar_8,&localVar_10);
+      screenRect = Portal_GetScreenRect((Sector *)(uintptr_t)(text), (int)(lod), (int)(localVar_24), (float *)(uintptr_t)(min), (float *)(uintptr_t)(max), (float *)(uintptr_t)(&localVar_8), (float *)(uintptr_t)(&localVar_10));
       if (screenRect != 0) {
         if (localVar_8 <= *min) {
           localVar_8 = *min;
@@ -57,7 +61,7 @@ uint32_t Sector_FloodPortals(int32_t * text, float * min, float * max, int32_t l
         do {
           if (ptrVal4 == (int32_t *)0x0) break;
           if (ptrVal4 != text) {
-            screenRect = ModelObj_GetLOD(ptrVal4);
+            screenRect = ModelObj_GetLOD((RigidMeshObj *)(uintptr_t)(ptrVal4));
             if (screenRect != -1) {
               intValue7 = 0;
               intValue3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(ptrVal4[0x1b] + screenRect * 4) + 0xc) + 0xc);
@@ -65,7 +69,7 @@ uint32_t Sector_FloodPortals(int32_t * text, float * min, float * max, int32_t l
                 intValue8 = 0;
                 do {
                   if (*(int32_t *)(*(int32_t *)(intValue3 + 0x98) + 0x10 + intValue8) == intValue2) {
-                    Sector_AddVisible(ptrVal4,&localVar_8,&localVar_10,screenRect);
+                    Sector_AddVisible((Sector *)(uintptr_t)(ptrVal4), (float *)(uintptr_t)(&localVar_8), (float *)(uintptr_t)(&localVar_10), (int)(screenRect));
                   }
                   intValue7 = intValue7 + 1;
                   intValue8 = intValue8 + 0x14;
@@ -90,5 +94,6 @@ uint32_t Sector_FloodPortals(int32_t * text, float * min, float * max, int32_t l
       localVar_24 = localVar_24 + 1;
     } while (localVar_24 < *(int16_t *)(intValue1 + 0x84));
   }
-  return 0;
+  return;
+
 }

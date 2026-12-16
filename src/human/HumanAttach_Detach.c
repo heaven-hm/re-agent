@@ -3,7 +3,7 @@
  *
  * Name      : HumanAttach_Detach
  * Module    : human
- * Signature : uint32_t HumanAttach_Detach(int32_t human, uint32_t arg)
+ * Signature : void HumanAttach_Detach(HumanAttach * h, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanAttach_Detach(int32_t human, uint32_t arg)
+void HumanAttach_Detach(HumanAttach * h, void * arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t dynamic;
   int32_t intValue2;
   uint32_t event9;
@@ -28,7 +30,7 @@ uint32_t HumanAttach_Detach(int32_t human, uint32_t arg)
   stackUint_8 = 0;
   stackUint_4 = 0;
   dynamic = Level_GetDynamic(human + 0x20,human + 0x70,human + 0x128,&stackUint_c);
-  intValue2 = GenericPhysicsObj_New(dynamic);
+  intValue2 = GenericPhysicsObj_New((void *)(uintptr_t)((void *)(dynamic)), (const Vec3d *)(uintptr_t)((const Vec3d *)0), (const Matrix *)(uintptr_t)((const Matrix *)0), (const char *)(uintptr_t)((const char *)0), (const Vec3f *)(uintptr_t)((const Vec3f *)0));
   event9 = Game_GetEvent9();
   if ((CodePointer *)(&globalData_00a96ae0)[(event9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c)] !=
       (CodePointer *)0x0) {
@@ -36,5 +38,6 @@ uint32_t HumanAttach_Detach(int32_t human, uint32_t arg)
               (intValue2,arg);
   }
   *(uint8_t *)(human + 0x138) = 1;
-  return 0;
+  return;
+
 }

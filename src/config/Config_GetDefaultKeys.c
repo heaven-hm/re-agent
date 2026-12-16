@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetDefaultKeys
  * Module    : config
- * Signature : uint32_t * Config_GetDefaultKeys(void)
+ * Signature : InputRemap * Config_GetDefaultKeys(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "config.h"
 
-uint32_t * Config_GetDefaultKeys(void)
+InputRemap * Config_GetDefaultKeys(void)
 {
-  return &globalData_00536410;
+  return (InputRemap *)(&globalData_00536410);
+
 }

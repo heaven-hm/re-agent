@@ -3,7 +3,7 @@
  *
  * Name      : Level_ClearTaskId
  * Module    : core
- * Signature : uint32_t Level_ClearTaskId(int32_t itemId)
+ * Signature : void Level_ClearTaskId(int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "core.h"
 
-uint32_t Level_ClearTaskId(int32_t itemId)
+void Level_ClearTaskId(int id)
 {
-  TaskRef_Remove((&globalData_00a71890)[itemId]);
+  int32_t itemId = (int32_t)(id);
+  TaskRef_Remove((Task **)(uintptr_t)((&globalData_00a71890)[itemId]));
   (&globalData_00a71890)[itemId] = 0;
-  return 0;
+  return;
+
 }

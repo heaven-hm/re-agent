@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_AddSlot
  * Module    : ai
- * Signature : uint32_t * AIDetector_AddSlot(int32_t data, uint32_t list, uint32_t task, int32_t index)
+ * Signature : AIDetectSlot * AIDetector_AddSlot(AIDetector * d, List * arg2, Task * arg3, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,17 @@
  */
 #include "ai.h"
 
-uint32_t * AIDetector_AddSlot(int32_t data, uint32_t list, uint32_t task, int32_t index)
+AIDetectSlot * AIDetector_AddSlot(AIDetector * d, List * arg2, Task * arg3, int i)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  uint32_t list = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg3));
+  int32_t index = (int32_t)(i);
   uint32_t frames;
   uint32_t * uintPtr2;
 
   uintPtr2 = (uint32_t *)((index * 3 + 3) * 0x10 + data);
-  frames = TaskRef_Add(task);
+  frames = TaskRef_Add((Task *)(uintptr_t)(task));
   uintPtr2[2] = frames;
   uintPtr2[4] = 0;
   uintPtr2[5] = 0;
@@ -34,6 +38,7 @@ uint32_t * AIDetector_AddSlot(int32_t data, uint32_t list, uint32_t task, int32_
   *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 0x2a)) = 1;
   uintPtr2[1] = 0;
   *uintPtr2 = 0;
-  List_AddTail(list,uintPtr2);
-  return uintPtr2;
+  List_AddTail((List *)(uintptr_t)(list), (Node *)(uintptr_t)(uintPtr2));
+  return (AIDetectSlot *)(uintPtr2);
+
 }

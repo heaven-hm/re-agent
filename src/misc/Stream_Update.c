@@ -3,7 +3,7 @@
  *
  * Name      : Stream_Update
  * Module    : misc
- * Signature : uint32_t Stream_Update(void)
+ * Signature : void Stream_Update(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Stream_Update(void)
+void Stream_Update(void)
 {
   int32_t intValue1;
   int32_t * ptrVal2;
@@ -26,17 +26,18 @@ uint32_t Stream_Update(void)
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca190)) + 0x10))(globalData_005ca190,localVar_4,0);
     if (ptrVal2 < globalData_005ca1a4) {
       if (globalData_005ca198 == 0) {
-        return 0;
+        return;
       }
     }
     else if (globalData_005ca198 != 0) {
-      return 0;
+      return;
     }
-    intValue1 = Stream_Fill(globalData_005ca190,globalData_005ca198,globalData_005ca1a4);
+    intValue1 = Stream_Fill((IDirectSoundBuffer *)(uintptr_t)(globalData_005ca190), (DWORD)(globalData_005ca198), (DWORD)(globalData_005ca1a4));
     if ((intValue1 != 0) && (globalData_005ca1b0 == 0)) {
       Stream_Stop();
     }
     globalData_005ca198 = globalData_005ca198 ^ (uint32_t)globalData_005ca1a4;
   }
-  return 0;
+  return;
+
 }

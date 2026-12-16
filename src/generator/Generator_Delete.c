@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Delete
  * Module    : generator
- * Signature : uint32_t Generator_Delete(int32_t group)
+ * Signature : void Generator_Delete(Generator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "generator.h"
 
-uint32_t Generator_Delete(int32_t group)
+void Generator_Delete(Generator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   uint32_t type;
 
   type = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(group);
-  VarString_Free(group + 0x240);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(group + 0x240));
+  return;
+
 }

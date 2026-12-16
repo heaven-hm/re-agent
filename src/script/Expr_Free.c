@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Free
  * Module    : script
- * Signature : uint32_t Expr_Free(char * entry)
+ * Signature : void Expr_Free(Expr * e)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "script.h"
 
-uint32_t Expr_Free(char * entry)
+void Expr_Free(Expr * e)
 {
+  char * entry = (char *)igi_ptr((uintptr_t)(e));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
@@ -29,7 +30,7 @@ uint32_t Expr_Free(char * entry)
     }
     if ((*entry == '\x04') || (*entry == '\x05')) {
       if (*(int32_t *)(entry + 8) != 0) {
-        Script_UnrefSymbol(*(int32_t *)(entry + 8));
+        Script_UnrefSymbol((ScriptRef *)(uintptr_t)(*(int32_t *)(entry + 8)));
       }
       ptrVal1 = *(int32_t **)(entry + 0xc);
       if (ptrVal1 != (int32_t *)0x0) {
@@ -42,17 +43,18 @@ uint32_t Expr_Free(char * entry)
           } while (intValue2 != 0);
         }
         if (*(int32_t *)(*(int32_t *)(entry + 0xc) + 8) != 0) {
-          Mem_Free(*(int32_t *)(*(int32_t *)(entry + 0xc) + 8));
+          Mem_Free((void *)(uintptr_t)(*(int32_t *)(*(int32_t *)(entry + 0xc) + 8)));
           *(uint32_t *)(*(int32_t *)(entry + 0xc) + 8) = 0;
         }
-        Mem_Free(*(uint32_t *)(entry + 0xc));
+        Mem_Free((void *)(uintptr_t)(*(uint32_t *)(entry + 0xc)));
         entry[0xc] = '\0';
         entry[0xd] = '\0';
         entry[0xe] = '\0';
         entry[0xf] = '\0';
       }
     }
-    Mem_Free(entry);
+    Mem_Free((void *)(uintptr_t)(entry));
   }
-  return 0;
+  return;
+
 }

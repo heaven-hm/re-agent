@@ -3,7 +3,7 @@
  *
  * Name      : Regex_InitClasses
  * Module    : script
- * Signature : uint32_t Regex_InitClasses(uint32_t * classes, uint32_t * count)
+ * Signature : void Regex_InitClasses(char * arg1, int * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t Regex_InitClasses(uint32_t * classes, uint32_t * count)
+void Regex_InitClasses(char * arg1, int * arg2)
 {
+  uint32_t * classes = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
 
   for (intValue1 = 0x40; intValue1 != 0; intValue1 = intValue1 + -1) {
@@ -24,5 +26,6 @@ uint32_t Regex_InitClasses(uint32_t * classes, uint32_t * count)
     classes = classes + 1;
   }
   *count = 1;
-  return 0;
+  return;
+
 }

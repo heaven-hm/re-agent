@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_Activate
  * Module    : qtask
- * Signature : uint32_t SmoothQTask_Activate(int32_t task)
+ * Signature : void SmoothQTask_Activate(SmoothQTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "qtask.h"
 
-uint32_t SmoothQTask_Activate(int32_t task)
+void SmoothQTask_Activate(SmoothQTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(task + 0xf8) == '\0') {
     *(uint8_t *)(task + 0xf8) = 1;
-    Task_GetName(stackBytes_c0,task);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(task));
     Game_DataSymbolLoad(stackBytes_80,string_s_vRealValue_0054ef8c,stackBytes_c0);
-    Script_RegisterReal(stackBytes_80,task + 0x68);
+    Script_RegisterReal((const char *)(uintptr_t)(stackBytes_80), (double *)(uintptr_t)(task + 0x68));
     Game_DataSymbolLoad(stackBytes_80,string_s_vIdealValue_0054ef7c,stackBytes_c0);
-    Script_RegisterReal(stackBytes_80,task + 0x68);
+    Script_RegisterReal((const char *)(uintptr_t)(stackBytes_80), (double *)(uintptr_t)(task + 0x68));
   }
-  return 0;
+  return;
+
 }

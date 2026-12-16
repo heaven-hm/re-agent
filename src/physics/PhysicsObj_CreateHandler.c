@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_CreateHandler
  * Module    : physics
- * Signature : uint32_t PhysicsObj_CreateHandler(void)
+ * Signature : void PhysicsObj_CreateHandler(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_CreateHandler(void)
+void PhysicsObj_CreateHandler(void)
 {
-  Error_Show(string_PhysicsObj_create_handler_must_b_0054e4dc);
+  Error_Show((const char *)(uintptr_t)(string_PhysicsObj_create_handler_must_b_0054e4dc));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

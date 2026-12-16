@@ -3,7 +3,7 @@
  *
  * Name      : GunPart_HideHandler
  * Module    : weapon
- * Signature : uint32_t GunPart_HideHandler(int32_t param, int32_t * hide)
+ * Signature : void GunPart_HideHandler(GunPart * p, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t GunPart_HideHandler(int32_t param, int32_t * hide)
+void GunPart_HideHandler(GunPart * p, int * arg2)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t * hide = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t event1;
@@ -33,9 +35,10 @@ uint32_t GunPart_HideHandler(int32_t param, int32_t * hide)
               (intValue1,&param);
     if (param != 0) {
       *(uint32_t *)(intValue2 + 0xec) = 0;
-      return 0;
+      return;
     }
     *(uint32_t *)(intValue2 + 0xec) = 1;
   }
-  return 0;
+  return;
+
 }

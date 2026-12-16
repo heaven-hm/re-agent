@@ -3,7 +3,7 @@
  *
  * Name      : Switch_DeleteHandler
  * Module    : world
- * Signature : uint32_t Switch_DeleteHandler(int32_t text)
+ * Signature : void Switch_DeleteHandler(Switch * s)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "world.h"
 
-uint32_t Switch_DeleteHandler(int32_t text)
+void Switch_DeleteHandler(Switch * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint32_t taskList0;
   int32_t deactivateEvent;
 
-  taskList0 = Game_GetTaskList0(text);
-  QTaskList_Remove(taskList0);
-  deactivateEvent = Task_GetId(text);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(text));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(text + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(text + 0x1c)])(text);
     }
   }
-  VarString_Free(text + 0x1d0);
-  Sector_RemoveObject(text);
+  VarString_Free((VarString *)(uintptr_t)(text + 0x1d0));
+  Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(text));
   DynCube_Remove(*(uint32_t *)(text + 0x68),text);
-  return 0;
+  return;
+
 }

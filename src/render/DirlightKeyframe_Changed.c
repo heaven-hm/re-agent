@@ -3,7 +3,7 @@
  *
  * Name      : DirlightKeyframe_Changed
  * Module    : render
- * Signature : uint32_t DirlightKeyframe_Changed(int32_t itemIndex)
+ * Signature : void DirlightKeyframe_Changed(DirlightKeyframe * k)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t DirlightKeyframe_Changed(int32_t itemIndex)
+void DirlightKeyframe_Changed(DirlightKeyframe * k)
 {
+  int32_t itemIndex = (int32_t)igi_guest_addr((const void *)(k));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -40,8 +41,7 @@ uint32_t DirlightKeyframe_Changed(int32_t itemIndex)
   *(uint32_t *)(itemIndex + 0x2c) = 0;
   *(uint32_t *)(itemIndex + 0x30) = 0;
   Matrix_SetEuler
-            (&stackFloat_28,0,6.2831855 - *(float *)(itemIndex + 0x20),
-             6.2831855 - *(float *)(itemIndex + 0x24));
+            ((Matrix *)(uintptr_t)(&stackFloat_28), (float)(0), (float)(6.2831855 - *(float *)(itemIndex + 0x20)), (float)(6.2831855 - *(float *)(itemIndex + 0x24)));
   floatValue1 = *(float *)(itemIndex + 0x28);
   floatValue2 = *(float *)(itemIndex + 0x2c);
   floatValue3 = *(float *)(itemIndex + 0x28);
@@ -63,10 +63,11 @@ uint32_t DirlightKeyframe_Changed(int32_t itemIndex)
   }
   type = Lensflare_GetType(0);
   type = Param_GetChangedEvent(type);
-  type = Level_Get(type);
-  Task_BroadcastType(type);
+  type = Level_Get();
+  Task_BroadcastType((Task *)(uintptr_t)((Task *)(type)), (uint8_t)((uint8_t)0), (uint16_t)((uint16_t)0), (void *)(uintptr_t)((void *)0));
   if (globalData_00a83d54 == itemIndex) {
     globalData_00a83d54 = 0;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_Init
  * Module    : introscreen
- * Signature : uint32_t IntroScreen_Init(void)
+ * Signature : void IntroScreen_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "introscreen.h"
 
-uint32_t IntroScreen_Init(void)
+void IntroScreen_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -27,7 +27,8 @@ uint32_t IntroScreen_Init(void)
   TaskType_SetHandler(rootType,0,IntroScreen_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),1,IntroScreen_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),2,IntroScreen_Delete);
-  Alias_Set(string_INTROSCREEN_005394a4,string_LOCAL_screens_intro_005394b4);
-  SoundLoad(string_LOCAL_screens_intro_005394b4);
-  return 0;
+  Alias_Set((const char *)(uintptr_t)(string_INTROSCREEN_005394a4), (const char *)(uintptr_t)(string_LOCAL_screens_intro_005394b4));
+  SoundLoad((const char *)(uintptr_t)(string_LOCAL_screens_intro_005394b4));
+  return;
+
 }

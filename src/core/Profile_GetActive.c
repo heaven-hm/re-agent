@@ -3,7 +3,7 @@
  *
  * Name      : Profile_GetActive
  * Module    : core
- * Signature : uint8_t * Profile_GetActive(void)
+ * Signature : PlayerProfile * Profile_GetActive(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint8_t * Profile_GetActive(void)
+PlayerProfile * Profile_GetActive(void)
 {
-  return &globalData_00bc2388 + globalData_00bc2384 * 0x564;
+  return (PlayerProfile *)(&globalData_00bc2388 + globalData_00bc2384 * 0x564);
+
 }

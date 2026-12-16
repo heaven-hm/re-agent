@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_InitRules
  * Module    : qtask
- * Signature : uint32_t QvmLex_InitRules(uint32_t * rules)
+ * Signature : void QvmLex_InitRules(List * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "qtask.h"
 
-uint32_t QvmLex_InitRules(uint32_t * rules)
+void QvmLex_InitRules(List * arg1)
 {
+  uint32_t * rules = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   rules[2] = rules;
   *rules = rules + 1;
   rules[1] = 0;
-  return 0;
+  return;
+
 }

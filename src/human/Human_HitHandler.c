@@ -3,7 +3,7 @@
  *
  * Name      : Human_HitHandler
  * Module    : human
- * Signature : uint32_t Human_HitHandler(int32_t human, uint32_t * message)
+ * Signature : void Human_HitHandler(Human * h, int * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_HitHandler(int32_t human, uint32_t * message)
+void Human_HitHandler(Human * h, int * msg)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   float * floatPtr1;
   float floatValue2;
   char player;
@@ -25,12 +27,12 @@ uint32_t Human_HitHandler(int32_t human, uint32_t * message)
 
   floatPtr1 = (float *)(human + 0x254);
   Human_Bleed(human,message + 2,*message);
-  player = Human_IsPlayer(human);
+  player = Human_IsPlayer((Human *)(uintptr_t)(human));
   if ((player != '\0') && (player = PlayerXPHit(), player != '\0')) {
-    return 0;
+    return;
   }
   if (*(char *)(human + 0xcf6) != '\0') {
-    hitZone = Human_GetHitZone(human,message);
+    hitZone = Human_GetHitZone((Human *)(uintptr_t)(human), (HumanHit *)(uintptr_t)(message));
     *(int32_t *)(uintptr_t)(int64_t)((human + 0x2e8)) = hitZone;
     HumanDamage_GetZone(floatPtr1,hitZone);
     floatValue2 = *(float *)(human + 0x264 + hitZone * 8) * (float)message[1];
@@ -44,5 +46,6 @@ uint32_t Human_HitHandler(int32_t human, uint32_t * message)
     }
     *(uint32_t *)(human + 0x2f4) = uintValue5;
   }
-  return 0;
+  return;
+
 }

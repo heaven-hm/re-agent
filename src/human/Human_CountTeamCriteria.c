@@ -3,7 +3,7 @@
  *
  * Name      : Human_CountTeamCriteria
  * Module    : human
- * Signature : uint32_t Human_CountTeamCriteria(uint32_t * message)
+ * Signature : void Human_CountTeamCriteria(void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_CountTeamCriteria(uint32_t * message)
+void Human_CountTeamCriteria(void ** msg)
 {
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   char charValue1;
   int32_t * ptrVal2;
   uint32_t mask;
@@ -26,18 +27,19 @@ uint32_t Human_CountTeamCriteria(uint32_t * message)
 
   ptrVal2 = (int32_t *)Human_GetList();
   intValue6 = *ptrVal2;
-  mask = AreaActivate_GetMask(*message);
+  mask = AreaActivate_GetMask((AreaActivate *)(uintptr_t)(*message));
   if (0 < intValue6) {
     intValue5 = 8;
     do {
       list = Human_GetList();
       if ((((&globalData_005bdad8)[*(int32_t *)(*(int32_t *)(list + intValue5) + 0xfc)] & mask) != 0) &&
-         (charValue1 = AreaActivate_Contains(*message,*(int32_t *)(list + intValue5) + 0x20), charValue1 != '\0')) {
+         (charValue1 = AreaActivate_Contains((AreaActivate *)(uintptr_t)(*message), (Vec3d *)(uintptr_t)(*(int32_t *)(list + intValue5) + 0x20)), charValue1 != '\0')) {
         message[1] = message[1] + 1;
       }
       intValue5 = intValue5 + 4;
       intValue6 = intValue6 + -1;
     } while (intValue6 != 0);
   }
-  return 0;
+  return;
+
 }

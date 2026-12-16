@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_IsVisible
  * Module    : ai
- * Signature : uint32_t AIDetection_IsVisible(double self, uint32_t from, uint32_t target, uint32_t targetOffset)
+ * Signature : char AIDetection_IsVisible(Task * arg1, const Vec3d * arg2, Task * arg3, const Vec3d * to)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "ai.h"
 
-uint32_t AIDetection_IsVisible(double self, uint32_t from, uint32_t target, uint32_t targetOffset)
+char AIDetection_IsVisible(Task * arg1, const Vec3d * arg2, Task * arg3, const Vec3d * to)
 {
+  double self = (double)igi_guest_addr((const void *)(arg1));
+  uint32_t from = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t target = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t targetOffset = (uint32_t)igi_guest_addr((const void *)(to));
   char charValue1;
   uint32_t event0;
   uint8_t localVar_10 [4];
@@ -31,10 +35,11 @@ uint32_t AIDetection_IsVisible(double self, uint32_t from, uint32_t target, uint
   event0 = Game_GetWorld(from,targetOffset,event0);
   charValue1 = Coll_LineOfSight(event0);
   if (charValue1 != '\0') {
-    return 1;
+    return (char)(1);
   }
   if (0.79 <= self) {
-    return 1;
+    return (char)(1);
   }
-  return 0;
+  return (char)(0);
+
 }

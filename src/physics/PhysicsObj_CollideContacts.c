@@ -102,7 +102,7 @@ uint32_t PhysicsObj_CollideContacts(int32_t param1)
            *(double *)(param1 + 0x28) + *(double *)(&uStack00000190 + intValue19);
       *(double *)(&uStack00000198 + intValue19) =
            *(double *)(param1 + 0x30) + *(double *)(&uStack00000198 + intValue19);
-      Body_GetPointVelocity();
+      Body_GetPointVelocity((float *)(uintptr_t)((float *)0), (Body *)(uintptr_t)((Body *)0), (const float *)(uintptr_t)((const float *)0));
       floatValue2 = *(float *)((int32_t)register0x00000010 + intValue22 + 0x398);
       doubleValue15 = *(double *)(&uStack00000188 + intValue19);
       *localVar_8 = iStack00000014;
@@ -178,13 +178,13 @@ uint32_t PhysicsObj_CollideContacts(int32_t param1)
         *(float *)(uintptr_t)(int64_t)((entryOffset + 0x1e0)) = *floatPtr1;
         *(int32_t *)(uintptr_t)(int64_t)((entryOffset + 0x1e4)) = ptrVal20[-7];
         *(int32_t *)(uintptr_t)(int64_t)((entryOffset + 0x1e8)) = ptrVal20[-6];
-        entryOffset = Contact_Classify();
+        entryOffset = Contact_Classify((const float *)(uintptr_t)((const float *)0), (Body *)(uintptr_t)((Body *)0), (const float *)(uintptr_t)((const float *)0), (const Matrix *)(uintptr_t)((const Matrix *)0), (float *)(uintptr_t)((float *)0));
         if (entryOffset == 2) {
           *(int32_t *)(param1 + 0x1b8) = *(int32_t *)(param1 + 0x1b8) + 1;
           *(uint8_t *)
            (param1 + 0x1d6 + *(int32_t *)((int32_t)&iStack00000130 + iStack00000014 * 4) * 0x38) = 1;
           PhysicsObj_ContactImpulse();
-          PhysicsObj_ContactFriction();
+          PhysicsObj_ContactFriction((PhysObj *)(uintptr_t)((PhysObj *)0), (void *)(uintptr_t)((void *)0), (const float *)(uintptr_t)((const float *)0), (float)((float)0), (int)((int)0), (const float *)(uintptr_t)((const float *)0), (float)((float)0));
           return 2;
         }
       }

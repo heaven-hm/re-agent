@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_Parse
  * Module    : anim
- * Signature : uint32_t AnimData_Parse(int32_t task, int32_t * message)
+ * Signature : void AnimData_Parse(AnimTask * t, TaskParseMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimData_Parse(int32_t task, int32_t * message)
+void AnimData_Parse(AnimTask * t, TaskParseMsg * msg)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   char argInt;
   int32_t argInt2;
   float * floatPtr3;
@@ -26,21 +28,21 @@ uint32_t AnimData_Parse(int32_t task, int32_t * message)
   int32_t stackInt_8;
 
   intValue5 = *message + 1;
-  argInt2 = Script_GetArgInt(message[1],*message);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(message[1]), (int)(*message));
   intValue4 = 0;
   *(int32_t *)(task + 0x20150) = argInt2;
   if (0 < argInt2) {
     floatPtr3 = (float *)(task + 0xf8);
     do {
-      argInt = Script_GetArgInt(message[1],intValue5);
+      argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(message[1]), (int)(intValue5));
       *(char *)(floatPtr3 + -1) = argInt;
       if (argInt == ' ') {
-        argReal = (long double)Script_GetArgReal(message[1],intValue5 + 1);
+        argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(message[1]), (int)(intValue5 + 1));
         stackInt_8 = (int32_t)(int64_t)ROUND(argReal);
         argReal = (long double)stackInt_8;
       }
       else {
-        argReal = (long double)Script_GetArgReal(message[1],intValue5 + 1);
+        argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(message[1]), (int)(intValue5 + 1));
       }
       intValue5 = intValue5 + 2;
       intValue4 = intValue4 + 1;
@@ -49,5 +51,6 @@ uint32_t AnimData_Parse(int32_t task, int32_t * message)
     } while (intValue4 < *(int32_t *)(task + 0x20150));
   }
   *message = intValue5;
-  return 0;
+  return;
+
 }

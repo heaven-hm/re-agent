@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_ParseConfig
  * Module    : vehicle
- * Signature : uint32_t Vehicle_ParseConfig(float * config, float * next, uint32_t args)
+ * Signature : void Vehicle_ParseConfig(VehicleConfig * cfg, int * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_ParseConfig(float * config, float * next, uint32_t args)
+void Vehicle_ParseConfig(VehicleConfig * cfg, int * arg2, void * arg3)
 {
+  float * config = (float *)igi_ptr((uintptr_t)(cfg));
+  float * next = (float *)igi_ptr((uintptr_t)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t * ptrVal1;
   float argInt;
   int32_t intValue3;
@@ -25,60 +28,60 @@ uint32_t Vehicle_ParseConfig(float * config, float * next, uint32_t args)
   ptrVal1 = (int32_t *)next;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   *config = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[1] = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[2] = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[3] = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[4] = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[5] = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[6] = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[7] = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[8] = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[9] = (float)argReal;
   intValue3 = (int32_t)*next;
   *next = (float)(intValue3 + 1);
-  argInt = (float)Script_GetArgInt(args,intValue3);
+  argInt = (float)Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   intValue3 = 0;
   config[10] = argInt;
   if (0 < (int32_t)argInt) {
     next = config + 0xb;
     do {
-      argReal = (long double)Script_GetArgReal(args,*ptrVal1 + 6);
-      argReal = (long double)Script_GetArgReal(args,*ptrVal1 + 5,(float)argReal);
-      argReal = (long double)Script_GetArgReal(args,*ptrVal1 + 4,(float)argReal);
-      argReal = (long double)Script_GetArgReal(args,*ptrVal1 + 3,(float)argReal);
-      argReal = (long double)Script_GetArgReal(args,*ptrVal1 + 2,(float)(argReal * (long double)4096.0));
-      argReal = (long double)Script_GetArgReal(args,*ptrVal1 + 1,(float)(argReal * (long double)4096.0));
-      argReal = (long double)Script_GetArgReal(args,*ptrVal1,(float)(argReal * (long double)4096.0));
-      AeroPart_Init(next,(float)argReal);
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(*ptrVal1 + 6));
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)((ScriptArgs *)(args)), (int)((int)(*ptrVal1 + 5)));
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)((ScriptArgs *)(args)), (int)((int)(*ptrVal1 + 4)));
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)((ScriptArgs *)(args)), (int)((int)(*ptrVal1 + 3)));
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)((ScriptArgs *)(args)), (int)((int)(*ptrVal1 + 2)));
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)((ScriptArgs *)(args)), (int)((int)(*ptrVal1 + 1)));
+      argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)((ScriptArgs *)(args)), (int)((int)(*ptrVal1)));
+      AeroPart_Init((AeroPart *)(uintptr_t)((AeroPart *)(next)), (float)((float)((float)argReal)), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0));
       *ptrVal1 = *ptrVal1 + 7;
       intValue3 = intValue3 + 1;
       next = next + 7;
@@ -86,15 +89,16 @@ uint32_t Vehicle_ParseConfig(float * config, float * next, uint32_t args)
   }
   intValue3 = *ptrVal1;
   *ptrVal1 = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[0x43] = (float)(argReal * (long double)4096.0);
   intValue3 = *ptrVal1;
   *ptrVal1 = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[0x44] = (float)(argReal * (long double)0.5 * (long double)0.017453292);
   intValue3 = *ptrVal1;
   *ptrVal1 = intValue3 + 1;
-  argReal = (long double)Script_GetArgReal(args,intValue3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue3));
   config[0x45] = (float)(argReal * (long double)0.5 * (long double)0.017453292);
-  return 0;
+  return;
+
 }

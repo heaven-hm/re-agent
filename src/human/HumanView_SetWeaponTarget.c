@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SetWeaponTarget
  * Module    : human
- * Signature : uint32_t HumanView_SetWeaponTarget(int32_t vector, uint32_t pitch, uint32_t yaw, uint32_t pitchSpeed, uint32_t yawSpeed)
+ * Signature : void HumanView_SetWeaponTarget(HumanView * v, float arg2, float arg3, float arg4, float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,17 @@
  */
 #include "human.h"
 
-uint32_t HumanView_SetWeaponTarget(int32_t vector, uint32_t pitch, uint32_t yaw, uint32_t pitchSpeed, uint32_t yawSpeed)
+void HumanView_SetWeaponTarget(HumanView * v, float arg2, float arg3, float arg4, float arg5)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  uint32_t pitch = (uint32_t)(arg2);
+  uint32_t yaw = (uint32_t)(arg3);
+  uint32_t pitchSpeed = (uint32_t)(arg4);
+  uint32_t yawSpeed = (uint32_t)(arg5);
   *(uint32_t *)(vector + 0x1dc) = yaw;
   *(uint32_t *)(vector + 0x1d4) = pitchSpeed;
   *(uint32_t *)(vector + 0x1d0) = pitch;
   *(uint32_t *)(uintptr_t)(int64_t)((vector + 0x1e0)) = yawSpeed;
-  return 0;
+  return;
+
 }

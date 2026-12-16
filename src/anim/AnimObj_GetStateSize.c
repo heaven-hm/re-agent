@@ -3,7 +3,7 @@
  *
  * Name      : AnimObj_GetStateSize
  * Module    : anim
- * Signature : uint32_t AnimObj_GetStateSize(uint32_t object, uint32_t * out)
+ * Signature : void AnimObj_GetStateSize(AnimObj * o, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t AnimObj_GetStateSize(uint32_t object, uint32_t * out)
+void AnimObj_GetStateSize(AnimObj * o, int * arg2)
 {
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = 0x40;
-  return 0;
+  return;
+
 }

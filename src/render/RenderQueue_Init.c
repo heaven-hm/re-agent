@@ -3,7 +3,7 @@
  *
  * Name      : RenderQueue_Init
  * Module    : render
- * Signature : uint32_t RenderQueue_Init(uint32_t * quat, int32_t num)
+ * Signature : void RenderQueue_Init(RenderNode * q, int n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t RenderQueue_Init(uint32_t * quat, int32_t num)
+void RenderQueue_Init(RenderNode * q, int n)
 {
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  int32_t num = (int32_t)(n);
   if (num != 0) {
     *quat = 0;
     quat[1] = 0xffffffff;
@@ -26,5 +28,6 @@ uint32_t RenderQueue_Init(uint32_t * quat, int32_t num)
       quat = quat + 3;
     }
   }
-  return 0;
+  return;
+
 }

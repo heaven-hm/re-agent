@@ -3,7 +3,7 @@
  *
  * Name      : GFXCapsViewer_GetCaps
  * Module    : misc
- * Signature : uint32_t GFXCapsViewer_GetCaps(uint32_t task, uint32_t * out)
+ * Signature : void GFXCapsViewer_GetCaps(Task * t, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "misc.h"
 
-uint32_t GFXCapsViewer_GetCaps(uint32_t task, uint32_t * out)
+void GFXCapsViewer_GetCaps(Task * t, void ** arg2)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t gFXCapsMethod;
 
   gFXCapsMethod = Display_GetGFXCapsMethod();
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[gFXCapsMethod]))(&globalData_00a81028);
   *out = &globalData_00a81028;
-  return 0;
+  return;
+
 }

@@ -46,7 +46,7 @@ label_004b1034:
       for (intValue2 = index; intValue2 != 0; intValue2 = intValue2 + -1) {
         intValue3 = Crt_StringFindChar(entryOffset,0x3b);
         if (intValue3 == 0) {
-          Error_Show(string_Error_in_alias_path_s_00546f1c,&globalData_00942340 + intValue7 * 0x94);
+          Error_Show((const char *)(uintptr_t)(string_Error_in_alias_path_s_00546f1c), &globalData_00942340 + intValue7 * 0x94);
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );

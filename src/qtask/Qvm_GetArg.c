@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_GetArg
  * Module    : qtask
- * Signature : uint32_t Qvm_GetArg(int32_t * out, int32_t size, int32_t args, int32_t index, int32_t type)
+ * Signature : int Qvm_GetArg(void * arg1, int arg2, QvmArgs * arg3, int arg4, int arg5)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_GetArg(int32_t * out, int32_t size, int32_t args, int32_t index, int32_t type)
+int Qvm_GetArg(void * arg1, int arg2, QvmArgs * arg3, int arg4, int arg5)
 {
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t size = (int32_t)(arg2);
+  int32_t args = (int32_t)igi_guest_addr((const void *)(arg3));
+  int32_t index = (int32_t)(arg4);
+  int32_t type = (int32_t)(arg5);
   uint32_t uintValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -33,27 +38,27 @@ uint32_t Qvm_GetArg(int32_t * out, int32_t size, int32_t args, int32_t index, in
   uintValue1 = *(uint32_t *)(intValue4 + 0x14);
   intValue2 = *(int32_t *)(intValue4 + 0x1c);
   *(uint32_t *)(intValue4 + 0x14) = *(uint32_t *)(*(int32_t *)(args + 0x10) + index * 4);
-  Qvm_Execute(*(uint32_t *)(args + 0xc));
+  Qvm_Execute((Qvm *)(uintptr_t)(*(uint32_t *)(args + 0xc)));
   intValue4 = *(int32_t *)(intValue3 + 0xc);
   if ((*(int32_t *)(intValue4 + 0x1c) < intValue2) && (*(int32_t *)(intValue4 + 0x20) == 0)) {
     if (type == 1) {
-      intValue4 = Qvm_PopNumber(intValue4,&index,&args);
+      intValue4 = Qvm_PopNumber((Qvm *)(uintptr_t)(intValue4), (int *)(uintptr_t)(&index), (float *)(uintptr_t)(&args));
       if (intValue4 == 0) goto label_004bcbd2;
       *out = index;
     }
     else if (type == 2) {
-      intValue4 = Qvm_PopNumber(intValue4,&index,&args);
+      intValue4 = Qvm_PopNumber((Qvm *)(uintptr_t)(intValue4), (int *)(uintptr_t)(&index), (float *)(uintptr_t)(&args));
       if (intValue4 == 0) goto label_004bcbd2;
       *out = args;
     }
     else {
       if (type != 3) {
-        Error_Show(string_Unknown_data_type_00547ab4);
+        Error_Show((const char *)(uintptr_t)(string_Unknown_data_type_00547ab4));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      intValue4 = Qvm_PopString(intValue4,&localVar_c,localVar_4,3);
+      intValue4 = Qvm_PopString((Qvm *)(uintptr_t)(intValue4), (char **)(uintptr_t)(&localVar_c), (int *)(uintptr_t)(localVar_4), (int)(3));
       if (intValue4 == 0) goto label_004bcbd2;
       Crt_StringCopyBounded((char *)out,localVar_c,size - 1);
       *(char *)igi_ptr((uintptr_t)((intptr_t)out + size + -1)) = '\0';
@@ -64,5 +69,6 @@ label_004bcbd2:
   *(uint32_t *)(*(int32_t *)(intValue3 + 0xc) + 0x14) = uintValue1;
   *(int32_t *)(*(int32_t *)(intValue3 + 0xc) + 0x1c) = intValue2;
   *(uint32_t *)(*(int32_t *)(intValue3 + 0xc) + 0x18) = localVar_8;
-  return uintValue5;
+  return (int)(uintValue5);
+
 }

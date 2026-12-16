@@ -25,9 +25,9 @@ uint32_t VehiclePhysics_ProcessVirModelsnotavai(int32_t param1, uint32_t * param
   uint32_t * uintPtr6;
   long double radius;
 
-  find = VirModel_Find(*param2);
+  find = VirModel_Find((const char *)(uintptr_t)(*param2));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*param2);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *param2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -84,6 +84,6 @@ uint32_t VehiclePhysics_ProcessVirModelsnotavai(int32_t param1, uint32_t * param
     floatValue1 = *floatPtr2 * 0.017453292;
   }
   *(float *)(param1 + 0x13c) = floatValue1;
-  CockpitShield_SetMatrix(param1,find + 0x70);
+  CockpitShield_SetMatrix((PlanePart *)(uintptr_t)(param1), (Matrix *)(uintptr_t)(find + 0x70));
   return 0;
 }

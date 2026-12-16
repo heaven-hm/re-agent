@@ -3,7 +3,7 @@
  *
  * Name      : SkyTask_Init
  * Module    : fx
- * Signature : uint32_t SkyTask_Init(void)
+ * Signature : void SkyTask_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t SkyTask_Init(void)
+void SkyTask_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -35,10 +35,11 @@ uint32_t SkyTask_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),rootType);
   rootType = Param_GetTableEvent(SkyTask_GetParams);
   TaskType_SetHandler(globalData_0054f6e4,rootType);
-  globalData_00a84558 = ParamTable_New(2);
+  globalData_00a84558 = ParamTable_New((int)(2));
   rootType = Param_Real32(7,0);
   ParamTable_Add(globalData_00a84558,localVar_78,localVar_8,rootType);
   rootType = Param_Angle(7,0);
   ParamTable_Add(globalData_00a84558,localVar_78,localVar_c,rootType);
-  return 0;
+  return;
+
 }

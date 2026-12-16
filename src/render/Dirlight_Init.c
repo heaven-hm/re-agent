@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Init
  * Module    : render
- * Signature : uint32_t Dirlight_Init(void)
+ * Signature : void Dirlight_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t Dirlight_Init(void)
+void Dirlight_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -53,8 +53,8 @@ uint32_t Dirlight_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(DirlightKeyframe_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))),rootType);
-  globalData_00a83d30 = ParamTable_New(4);
-  globalData_00a83d48 = ParamTable_New(6);
+  globalData_00a83d30 = ParamTable_New((int)(4));
+  globalData_00a83d48 = ParamTable_New((int)(6));
   rootType = Param_Bool8(7,0);
   ParamTable_Add(globalData_00a83d30,localVar_64,&localVar_18,rootType);
   rootType = Param_Bool8(7,0);
@@ -73,7 +73,8 @@ uint32_t Dirlight_Init(void)
   rootType = Param_Real32(7,0);
   ParamTable_Add(globalData_00a83d48,localVar_b8,localVar_6c,rootType);
   Pool_Init(&globalData_00ba1e00,4,3,4);
-  Random_Init(&globalData_00a83d38);
+  Random_Init((Random *)(uintptr_t)(&globalData_00a83d38));
   Viewport_AddCallback(Task_Nothing);
-  return 0;
+  return;
+
 }

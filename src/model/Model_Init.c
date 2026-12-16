@@ -3,7 +3,7 @@
  *
  * Name      : Model_Init
  * Module    : model
- * Signature : uint32_t Model_Init(void)
+ * Signature : void Model_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "model.h"
 
-uint32_t Model_Init(void)
+void Model_Init(void)
 {
   int32_t intValue1;
   uint32_t * uintPtr2;
@@ -31,9 +31,10 @@ uint32_t Model_Init(void)
   igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_00a4ed6c))){(const void *)&(globalData_00a4ed6c)}), 0, 0);
   globalData_00a4edec = 0;
   globalData_00a4edf0 = 0;
-  globalData_00548200 = RenderMode_CreateMethod(string_InitModels_00548258);
-  globalData_00548204 = RenderMode_CreateMethod(string_DeinitModels_00548248);
-  globalData_00548208 = RenderMode_CreateMethod(string_LoadModel_0054823c);
-  globalData_0054820c = RenderMode_CreateMethod(string_UnloadModel_00548230);
-  return 0;
+  globalData_00548200 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_InitModels_00548258));
+  globalData_00548204 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DeinitModels_00548248));
+  globalData_00548208 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_LoadModel_0054823c));
+  globalData_0054820c = RenderMode_CreateMethod((const char *)(uintptr_t)(string_UnloadModel_00548230));
+  return;
+
 }

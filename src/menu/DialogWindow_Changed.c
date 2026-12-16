@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_Changed
  * Module    : menu
- * Signature : uint32_t DialogWindow_Changed(uint32_t dwordValue, uint32_t arg)
+ * Signature : void DialogWindow_Changed(DialogWindow * dw, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "menu.h"
 
-uint32_t DialogWindow_Changed(uint32_t dwordValue, uint32_t arg)
+void DialogWindow_Changed(DialogWindow * dw, void * arg2)
 {
+  uint32_t dwordValue = (uint32_t)igi_guest_addr((const void *)(dw));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t changedEvent;
   uint32_t type;
 
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(dwordValue,arg);
-  return 0;
+  return;
+
 }

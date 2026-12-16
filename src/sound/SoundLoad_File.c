@@ -3,7 +3,7 @@
  *
  * Name      : SoundLoad_File
  * Module    : sound
- * Signature : uint32_t SoundLoad_File(uint32_t * filePtr)
+ * Signature : void SoundLoad_File(FileInfo * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t SoundLoad_File(uint32_t * filePtr)
+void SoundLoad_File(FileInfo * f)
 {
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(f));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   int32_t intValue3;
@@ -47,8 +48,8 @@ label_004e6952:
     intValue3 = 0;
 label_004e6957:
     if (intValue3 == 0) {
-      Sound_LoadResource(*filePtr);
-      return 0;
+      Sound_LoadResource((const char *)(uintptr_t)(*filePtr));
+      return;
     }
     bytePtr4 = &globalData_005488b8;
     bytePtr2 = abStack_c;
@@ -73,5 +74,6 @@ label_004e69a3:
       Sound_Load(*filePtr,filePtr[1]);
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_Decompress
  * Module    : lzss
- * Signature : uint32_t Lzss_Decompress(uint32_t unused, uint32_t input, uint32_t * destination)
+ * Signature : void Lzss_Decompress(void * arg1, BitStream * in, uint8_t ** dst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "lzss.h"
 
-uint32_t Lzss_Decompress(uint32_t unused, uint32_t input, uint32_t * destination)
+void Lzss_Decompress(void * arg1, BitStream * in, uint8_t ** dst)
 {
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t input = (uint32_t)igi_guest_addr((const void *)(in));
+  uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   uint8_t uintValue1;
   int32_t alloc;
   int32_t intValue3;
@@ -30,16 +33,16 @@ uint32_t Lzss_Decompress(uint32_t unused, uint32_t input, uint32_t * destination
   alloc = Mem_Alloc(0x800,4);
   uintValue6 = 1;
   while( true ) {
-    while (intValue3 = BitStream_ReadBit(input), intValue3 != 0) {
-      uintValue1 = BitStream_ReadBits(input,8);
+    while (intValue3 = BitStream_ReadBit((BitStream *)(uintptr_t)(input)), intValue3 != 0) {
+      uintValue1 = BitStream_ReadBits((BitStream *)(uintptr_t)(input), (int)(8));
       *uintPtr7 = uintValue1;
       uintPtr7 = uintPtr7 + 1;
       *(uint8_t *)(uintValue6 + alloc) = uintValue1;
       uintValue6 = uintValue6 + 1 & 0x7ff;
     }
-    intValue3 = BitStream_ReadBits(input,0xb);
+    intValue3 = BitStream_ReadBits((BitStream *)(uintptr_t)(input), (int)(0xb));
     if (intValue3 == 0) break;
-    intValue4 = BitStream_ReadBits(input,7);
+    intValue4 = BitStream_ReadBits((BitStream *)(uintptr_t)(input), (int)(7));
     intValue5 = 0;
     uintPtr8 = uintPtr7;
     if (-1 < intValue4 + 2) {
@@ -55,6 +58,7 @@ uint32_t Lzss_Decompress(uint32_t unused, uint32_t input, uint32_t * destination
     }
   }
   *destination = uintPtr7;
-  Mem_Free(alloc);
-  return 0;
+  Mem_Free((void *)(uintptr_t)(alloc));
+  return;
+
 }

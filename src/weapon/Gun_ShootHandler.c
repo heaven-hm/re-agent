@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ShootHandler
  * Module    : weapon
- * Signature : uint32_t Gun_ShootHandler(int32_t group, int32_t matrix)
+ * Signature : void Gun_ShootHandler(Gun * g, FireMsg * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_ShootHandler(int32_t group, int32_t matrix)
+void Gun_ShootHandler(Gun * g, FireMsg * m)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -47,16 +49,16 @@ uint32_t Gun_ShootHandler(int32_t group, int32_t matrix)
       stackUint_4 = 0;
     }
     else {
-      team = Human_GetTeam(*(int32_t *)(matrix + 0x2c));
+      team = Human_GetTeam((Human *)(uintptr_t)(*(int32_t *)(matrix + 0x2c)));
       stackUint_4 = *(uint32_t *)(matrix + 0x2c);
     }
-    HumanAI_Broadcast(&stackUint_1c);
+    HumanAI_Broadcast((AIMessage *)(uintptr_t)(&stackUint_1c));
     do {
       random = Game_GetRandom();
-      floatValue7 = (long double)Random_Float(random);
+      floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(random));
       floatValue1 = (float)((floatValue7 - (long double)0.5) + (floatValue7 - (long double)0.5));
       random = Game_GetRandom();
-      floatValue7 = (long double)Random_Float(random);
+      floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(random));
       floatValue7 = (floatValue7 - (long double)0.5) + (floatValue7 - (long double)0.5);
     } while ((long double)1.0 < SQRT((long double)floatValue1 * (long double)floatValue1 + floatValue7 * floatValue7));
     floatValue2 = *(float *)(intValue4 + 0x678);
@@ -67,5 +69,6 @@ uint32_t Gun_ShootHandler(int32_t group, int32_t matrix)
          (float)((long double)floatValue3 * (long double)0.017453292 +
                 (long double)floatValue2 * (long double)0.017453292 * floatValue7);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_GetAttach
  * Module    : render
- * Signature : int32_t ModelLod_GetAttach(int32_t length, int32_t index)
+ * Signature : void * ModelLod_GetAttach(ModelLod * l, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,10 @@
  */
 #include "render.h"
 
-int32_t ModelLod_GetAttach(int32_t length, int32_t index)
+void * ModelLod_GetAttach(ModelLod * l, int i)
 {
-  return *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0xc)))) + 0x8c)))) + index * 0x44;
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  int32_t index = (int32_t)(i);
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0xc)))) + 0x8c)))) + index * 0x44)))));
+
 }

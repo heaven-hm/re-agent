@@ -3,7 +3,7 @@
  *
  * Name      : Car_ParamsChanged
  * Module    : vehicle
- * Signature : uint32_t Car_ParamsChanged(int32_t count)
+ * Signature : void Car_ParamsChanged(Car * c)
  * Evidence  : CFG gate PASS, structural score 0.941, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_ParamsChanged(int32_t count)
+void Car_ParamsChanged(Car * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   char * charPtr1;
   float floatValue2;
   char charValue3;
@@ -35,7 +36,7 @@ uint32_t Car_ParamsChanged(int32_t count)
   uint8_t stackBytes_80 [128];
 
   charPtr1 = (char *)(count + 0x154);
-  find = VirModel_Find(charPtr1);
+  find = VirModel_Find((const char *)(uintptr_t)(charPtr1));
   *(uint8_t *)(count + 0x91c) = 0;
   *(uint8_t *)(count + 0x2ed5) = 0;
   if (find == 0) {
@@ -68,13 +69,13 @@ uint32_t Car_ParamsChanged(int32_t count)
     }
   }
   else {
-    RigidDynCubeObj_SetModel(count,find);
-    find = PhysicsObjType_Find(charPtr1);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(count), (void **)(uintptr_t)(find));
+    find = PhysicsObjType_Find((const char *)(uintptr_t)(charPtr1));
     if (find != 0) {
-      PhysicsObj_SetPhysType(count,find);
-      Vehicle_ResetControls(count);
-      Car_ApplyWheelDrop(count);
-      Car_InitWheels(count);
+      PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(count), (PhysType *)(uintptr_t)(find));
+      Vehicle_ResetControls((Vehicle *)(uintptr_t)(count));
+      Car_ApplyWheelDrop((Car *)(uintptr_t)(count));
+      Car_InitWheels((Car *)(uintptr_t)(count));
       *(double *)(count + 0xa58) = (double)(*(float *)(count + 0x2ec0) * 0.017453292);
       *(double *)(count + 0xa60) = (double)(*(float *)(count + 0x2ec4) * 0.017453292);
       *(double *)(count + 0xa68) = (double)(*(float *)(count + 0x2ec8) * 4096.0);
@@ -112,8 +113,8 @@ uint32_t Car_ParamsChanged(int32_t count)
     uintPtr10 = uintPtr10 + 1;
     uintPtr13 = uintPtr13 + 1;
   }
-  Vehicle_DeleteParts(count);
-  Vehicle_NewParts(count);
+  Vehicle_DeleteParts((Vehicle *)(uintptr_t)(count));
+  Vehicle_NewParts((Vehicle *)(uintptr_t)(count));
   uintPtr11 = *(uint32_t **)(*(int32_t *)(count + 0xe8) + 8);
   if ((*uintPtr11 != 0) && (uintPtr11 != (uint32_t *)0x0)) {
     do {
@@ -135,8 +136,9 @@ uint32_t Car_ParamsChanged(int32_t count)
       uintPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr11 != (uint32_t *)0x0);
   }
-  VarString_Bind(count + 0x928,count);
-  VarString_Bind(count + 0x978,count);
-  VarString_Bind(count + 0x9c8,count);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x928), (Task *)(uintptr_t)(count));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x978), (Task *)(uintptr_t)(count));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x9c8), (Task *)(uintptr_t)(count));
+  return;
+
 }

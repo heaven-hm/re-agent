@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_Run
  * Module    : core
- * Signature : uint32_t LevelTimer_Run(int32_t timeValue)
+ * Signature : void LevelTimer_Run(LevelTimer * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t LevelTimer_Run(int32_t timeValue)
+void LevelTimer_Run(LevelTimer * t)
 {
+  int32_t timeValue = (int32_t)igi_guest_addr((const void *)(t));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
@@ -43,19 +44,20 @@ uint32_t LevelTimer_Run(int32_t timeValue)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr4 != (uint32_t *)0x0);
   }
-  expr = VarString_HasExpr(timeValue + 0x6c);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(timeValue + 0x6c));
   if (expr != '\0') {
-    floatValue5 = (long double)VarString_EvalReal(timeValue + 0x6c,timeValue);
+    floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(timeValue + 0x6c), (Task *)(uintptr_t)(timeValue));
     stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue5);
     *(uint8_t *)(timeValue + 0x60) = stackUint_8;
   }
-  expr = VarString_HasExpr(timeValue + 0xbc);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(timeValue + 0xbc));
   if ((expr != '\0') &&
-     (floatValue5 = (long double)VarString_EvalReal(timeValue + 0xbc,timeValue), floatValue5 != (long double)0.0)) {
+     (floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(timeValue + 0xbc), (Task *)(uintptr_t)(timeValue)), floatValue5 != (long double)0.0)) {
     *(uint32_t *)(timeValue + 100) = 0;
   }
   if (*(char *)(timeValue + 0x60) != '\0') {
     *(int32_t *)(timeValue + 100) = *(int32_t *)(timeValue + 100) + 1;
   }
-  return 0;
+  return;
+
 }

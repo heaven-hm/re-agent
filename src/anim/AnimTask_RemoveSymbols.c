@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_RemoveSymbols
  * Module    : anim
- * Signature : uint32_t AnimTask_RemoveSymbols(int32_t task)
+ * Signature : void AnimTask_RemoveSymbols(AnimTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,20 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_RemoveSymbols(int32_t task)
+void AnimTask_RemoveSymbols(AnimTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(task + 0x200f5) != '\0') {
-    Task_GetName(stackBytes_c0,task);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(task));
     *(uint8_t *)(task + 0x200f5) = 0;
     Game_DataSymbolLoad(stackBytes_80,string_s_isRun_0053ba44,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_nTick_00541254,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
   }
-  return 0;
+  return;
+
 }

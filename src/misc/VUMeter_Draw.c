@@ -3,7 +3,7 @@
  *
  * Name      : VUMeter_Draw
  * Module    : misc
- * Signature : uint32_t VUMeter_Draw(float * matrix, double coordX, double coordY, double weight, double handle, double vertical, int32_t flip)
+ * Signature : void VUMeter_Draw(VUMeter * m, float x, float y, float w, float h, int arg6, int arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,15 @@
  */
 #include "misc.h"
 
-uint32_t VUMeter_Draw(float * matrix, double coordX, double coordY, double weight, double handle, double vertical, int32_t flip)
+void VUMeter_Draw(VUMeter * m, float x, float y, float w, float h, int arg6, int arg7)
 {
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  double coordX = (double)(x);
+  double coordY = (double)(y);
+  double weight = (double)(w);
+  double handle = (double)(h);
+  double vertical = (double)(arg6);
+  int32_t flip = (int32_t)(arg7);
   float * floatPtr1;
   float localVar_4;
 
@@ -42,6 +49,7 @@ uint32_t VUMeter_Draw(float * matrix, double coordX, double coordY, double weigh
       coordX = (1.0 - *floatPtr1) * weight + coordY;
     }
   }
-  Draw_RectA(coordX,vertical,localVar_4,matrix,*floatPtr1 * 64.0,0x42800000,0,0x3f000000,0x80000,0);
-  return 0;
+  Draw_RectA((float)(coordX), (float)(vertical), (float)(localVar_4), (float)(uintptr_t)(matrix), (float)(*floatPtr1 * 64.0), (float)(0x42800000), (float)(0), (float)(0x3f000000), (int)(0x80000), (int)(0));
+  return;
+
 }

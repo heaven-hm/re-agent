@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Init
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Init(void)
+ * Signature : void SoundDefTriggerOnce_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Init(void)
+void SoundDefTriggerOnce_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -45,25 +45,25 @@ uint32_t SoundDefTriggerOnce_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),2,SoundDefTriggerOnce_Delete);
   rootType = SoundSysMicrophone_GetPlayEvent(SoundDefTriggerOnce_Play);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetListEvent(SoundDefTriggerOnce_Write);
+  rootType = Sound_GetListEvent();
   TaskType_SetHandler(globalData_0054da60,rootType);
-  rootType = Sound_GetFindEvent(SoundDefTriggerOnce_Find);
+  rootType = Sound_GetFindEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetNameEvent(SoundDefTriggerOnce_GetName);
+  rootType = Sound_GetNameEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar10) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetSetPosEvent(SoundDef_SetPos);
+  rootType = Sound_GetSetPosEvent();
   TaskType_SetHandler(globalData_0054da60,rootType);
-  rootType = Sound_GetSetVolumeEvent(SoundDefGraph_SetVolume);
+  rootType = Sound_GetSetVolumeEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetSetPitchEvent(SoundDefTriggerOnce_SetPitch);
+  rootType = Sound_GetSetPitchEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar11) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetSetGlobalEvent(SoundDef_SetGlobal);
+  rootType = Sound_GetSetGlobalEvent();
   TaskType_SetHandler(globalData_0054da60,rootType);
-  rootType = Sound_GetRangeEvent(SoundDefTriggerOnce_GetRange);
+  rootType = Sound_GetRangeEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetDurationEvent(SoundDefTriggerOnce_GetDuration);
+  rootType = Sound_GetDurationEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar12) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),rootType);
-  rootType = Sound_GetStopEvent(SoundDefTriggerOnce_Stop);
+  rootType = Sound_GetStopEvent();
   TaskType_SetHandler2(globalData_0054da60,rootType);
   rootType = QCube_GetNearClipEvent(0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),rootType);
@@ -77,5 +77,6 @@ uint32_t SoundDefTriggerOnce_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar15) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),rootType);
   rootType = World_GetEvent0(0);
   TaskType_SetHandler(globalData_0054da60,rootType);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoundManager_Delete
  * Module    : sound
- * Signature : uint32_t SoundManager_Delete(int32_t matrix)
+ * Signature : void SoundManager_Delete(SoundManager * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "sound.h"
 
-uint32_t SoundManager_Delete(int32_t matrix)
+void SoundManager_Delete(SoundManager * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x40)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x40)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x40))))));
   }
-  return 0;
+  return;
+
 }

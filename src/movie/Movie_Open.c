@@ -28,26 +28,26 @@ uint32_t * Movie_Open(uint32_t param1, int32_t param2, uint32_t param3)
   }
   _globalData_005c8e60 = param3;
   globalData_005c8e40 = 0;
-  openFile = Movie_OpenFile(&globalData_005c8e48,param1);
+  openFile = Movie_OpenFile((Movie *)(uintptr_t)(&globalData_005c8e48), (const char *)(uintptr_t)(param1));
   if (openFile == '\0') {
-    Movie_Close();
+    Movie_Close((Movie *)(uintptr_t)((Movie *)0));
     return (uint32_t *)0x0;
   }
-  openFile = Movie_InitVideo(&globalData_005c8e48);
+  openFile = Movie_InitVideo((Movie *)(uintptr_t)(&globalData_005c8e48));
   if (openFile == '\0') {
-    Movie_Close(&globalData_005c8e48);
+    Movie_Close((Movie *)(uintptr_t)(&globalData_005c8e48));
     return (uint32_t *)0x0;
   }
   if (param2 != 0) {
     openFile = Movie_LoadSubtitles(&globalData_005c8e48,param1,param2);
     if (openFile == '\0') {
-      Movie_Close(&globalData_005c8e48);
+      Movie_Close((Movie *)(uintptr_t)(&globalData_005c8e48));
       return (uint32_t *)0x0;
     }
   }
-  openFile = Movie_OpenSound(&globalData_005c8e48,param1);
+  openFile = Movie_OpenSound((Movie *)(uintptr_t)(&globalData_005c8e48), (const char *)(uintptr_t)(param1));
   if (openFile == '\0') {
-    Movie_Close(&globalData_005c8e48);
+    Movie_Close((Movie *)(uintptr_t)(&globalData_005c8e48));
     return (uint32_t *)0x0;
   }
   AppMain_AddWinProcCallback(Movie_WinProcCB);

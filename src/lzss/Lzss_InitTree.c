@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_InitTree
  * Module    : lzss
- * Signature : uint32_t Lzss_InitTree(uint32_t * tree, int32_t result)
+ * Signature : void Lzss_InitTree(LzssNode * arg1, short r)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "lzss.h"
 
-uint32_t Lzss_InitTree(uint32_t * tree, int32_t result)
+void Lzss_InitTree(LzssNode * arg1, short r)
 {
+  uint32_t * tree = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t result = (int32_t)(r);
   uint16_t * uintPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -32,5 +34,6 @@ uint32_t Lzss_InitTree(uint32_t * tree, int32_t result)
   *uintPtr1 = 0x800;
   uintPtr1[2] = 0;
   uintPtr1[1] = 0;
-  return 0;
+  return;
+
 }

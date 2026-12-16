@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Aim
  * Module    : world
- * Signature : uint32_t StationaryGun_Aim(int32_t object)
+ * Signature : void StationaryGun_Aim(StatGun * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_Aim(int32_t object)
+void StationaryGun_Aim(StatGun * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t * ptrVal1;
   int32_t get;
   int32_t intValue3;
@@ -44,11 +45,11 @@ uint32_t StationaryGun_Aim(int32_t object)
   float localVar_8;
   int32_t localVar_4;
 
-  get = WeaponSlots_Get(object + 0x20c,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(object + 0x20c), (int)(0));
   localVar_7c = 1;
   if (get != 0) {
     floatPtr6 = (float *)(object + 0x70);
-    Matrix_SetRotZ(floatPtr6,*(uint32_t *)(object + 0x204));
+    Matrix_SetRotZ((Matrix *)(uintptr_t)(floatPtr6), (float)(*(uint32_t *)(object + 0x204)));
     localVar_28[0] = *(float *)(object + 0x10c) * *(float *)(object + 0x7c) +
                   *(float *)(object + 0x110) * *(float *)(object + 0x88) +
                   *(float *)(object + 0x108) * *floatPtr6;
@@ -89,11 +90,11 @@ uint32_t StationaryGun_Aim(int32_t object)
     {
       localVar_7c = 0;
     }
-    Model_GetPoint(&localVar_68,object,localVar_7c);
+    Model_GetPoint((int *)(uintptr_t)(&localVar_68), (ModelTask *)(uintptr_t)(object), (int)(localVar_7c));
     localVar_68 = localVar_68 + *(double *)(object + 0x20);
     localVar_60 = localVar_60 + *(double *)(object + 0x28);
     localVar_58 = localVar_58 + *(double *)(object + 0x30);
-    Matrix_SetEuler(localVar_50,*(uint32_t *)(object + 0x200),0,0x40490fdb);
+    Matrix_SetEuler((Matrix *)(uintptr_t)(localVar_50), (float)(*(uint32_t *)(object + 0x200)), (float)(0), (float)(0x40490fdb));
     localVar_28[0] = localVar_50[3] * *(float *)(object + 0x74) +
                   localVar_38 * *(float *)(object + 0x78) + localVar_50[0] * *floatPtr6;
     localVar_28[1] = localVar_40 * *(float *)(object + 0x74) +
@@ -120,7 +121,7 @@ uint32_t StationaryGun_Aim(int32_t object)
       floatPtr6 = floatPtr6 + 1;
       floatPtr4 = floatPtr4 + 1;
     }
-    Weapon_Move(get,&localVar_68,localVar_50);
+    Weapon_Move((Task *)(uintptr_t)(get), (Vec3d *)(uintptr_t)(&localVar_68), (Matrix *)(uintptr_t)(localVar_50));
     doublePtr5 = &localVar_68;
     uintPtr8 = (uint32_t *)(object + 0x170);
     for (get = 6; get != 0; get = get + -1) {
@@ -140,8 +141,9 @@ uint32_t StationaryGun_Aim(int32_t object)
       localVar_68 = (double)((localVar_50[2] * 819.2 - localVar_50[1] * 2048.0) + (float)localVar_68);
       localVar_60 = (double)((localVar_3c * 819.2 - localVar_40 * 2048.0) + (float)localVar_60);
       localVar_58 = (double)((localVar_30 * 819.2 - localVar_34 * 2048.0) + (float)localVar_58);
-      HumanView_SetCamera(*(uint32_t *)(get + 0x4ec),&localVar_68,localVar_50);
+      HumanView_SetCamera((HumanView *)(uintptr_t)(*(uint32_t *)(get + 0x4ec)), (const double *)(uintptr_t)(&localVar_68), (const Matrix *)(uintptr_t)(localVar_50));
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_ClearPlatform
  * Module    : human
- * Signature : uint32_t Human_ClearPlatform(int32_t human)
+ * Signature : void Human_ClearPlatform(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "human.h"
 
-uint32_t Human_ClearPlatform(int32_t human)
+void Human_ClearPlatform(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x76c)))) = 0;
-  Human_ShowShadow(human);
-  return 0;
+  Human_ShowShadow((Human *)(uintptr_t)(human));
+  return;
+
 }

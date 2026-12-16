@@ -3,7 +3,7 @@
  *
  * Name      : Building_Open
  * Module    : world
- * Signature : uint32_t Building_Open(void)
+ * Signature : void Building_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t Building_Open(void)
+void Building_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -39,19 +39,20 @@ uint32_t Building_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057c200) & 0xFFFFULL))),type);
   type = Game_GetEvent13(Game_CollFilterSkip);
   TaskType_SetHandler(_globalData_0057c200 & 0xffff,type);
-  type = ComputerObject_GetEvent0(Terminal_MapHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c200) & 0xFFFFULL))),type);
   type = World_GetEvent1(Building_WorldRemove);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c200) & 0xFFFFULL))),type);
   type = World_GetEvent0(Building_WorldAdd);
   TaskType_SetHandler(_globalData_0057c200 & 0xffff,type);
-  globalData_0057c204 = ParamTable_New(3);
+  globalData_0057c204 = ParamTable_New((int)(3));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c204,localVar_1f0,localVar_18,type);
   type = Param_Real32x9(7,0);
   ParamTable_Add(globalData_0057c204,localVar_1f0,localVar_50,type);
   type = Param_String16(7,0);
   ParamTable_Add(globalData_0057c204,localVar_1f0,localVar_28,type);
-  Script_RegisterConstant(string_TASKTYPE_BUILDING_0053c814,_globalData_0057c200 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_BUILDING_0053c814), (int)(_globalData_0057c200 & 0xffff));
+  return;
+
 }

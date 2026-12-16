@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_AddBullet
  * Module    : weapon
- * Signature : uint32_t GunShot_AddBullet(int32_t text, int32_t * position, int32_t * direction, int32_t type, int32_t argValue5, int32_t argValue6)
+ * Signature : void GunShot_AddBullet(GunShot * s, Vec3d * pos, Vec3f * dir, char * arg4, int a5, int a6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_AddBullet(int32_t text, int32_t * position, int32_t * direction, int32_t type, int32_t argValue5, int32_t argValue6)
+void GunShot_AddBullet(GunShot * s, Vec3d * pos, Vec3f * dir, char * arg4, int a5, int a6)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t * position = (int32_t *)igi_ptr((uintptr_t)(pos));
+  int32_t * direction = (int32_t *)igi_ptr((uintptr_t)(dir));
+  int32_t type = (int32_t)igi_guest_addr((const void *)(arg4));
+  int32_t argValue5 = (int32_t)(a5);
+  int32_t argValue6 = (int32_t)(a6);
   float floatValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -26,7 +32,7 @@ uint32_t GunShot_AddBullet(int32_t text, int32_t * position, int32_t * direction
 
   if (0xe < *(int32_t *)(text + 0x94)) {
     *(int32_t *)(text + 0x90) = *(int32_t *)(text + 0x90) + 1;
-    return 0;
+    return;
   }
   intValue5 = 0;
   floatValue1 = *(float *)(type + 0x650);
@@ -61,5 +67,6 @@ uint32_t GunShot_AddBullet(int32_t text, int32_t * position, int32_t * direction
   ptrVal4[0xc] = argValue5;
   *(int32_t *)(text + 0x94) = *(int32_t *)(text + 0x94) + 1;
   *(int32_t *)(text + 0x90) = *(int32_t *)(text + 0x90) + 1;
-  return 0;
+  return;
+
 }

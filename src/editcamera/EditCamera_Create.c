@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_Create
  * Module    : editcamera
- * Signature : uint32_t EditCamera_Create(int32_t errorCode)
+ * Signature : void EditCamera_Create(EditCamera * ec)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "editcamera.h"
 
-uint32_t EditCamera_Create(int32_t errorCode)
+void EditCamera_Create(EditCamera * ec)
 {
+  int32_t errorCode = (int32_t)igi_guest_addr((const void *)(ec));
   int32_t intValue1;
   char * charPtr2;
   uint32_t * uintPtr3;
@@ -57,5 +58,6 @@ uint32_t EditCamera_Create(int32_t errorCode)
   *((uint16_t *)igi_ptr((uintptr_t)(uintPtr3))) = *((uint16_t *)igi_ptr((uintptr_t)(charPtr2)));
   *(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr3 + 2)) = charPtr2[2];
   *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xcc)))) = 0;
-  return 0;
+  return;
+
 }

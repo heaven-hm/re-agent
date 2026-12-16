@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_GetEvent0
  * Module    : menu
- * Signature : uint32_t ComputerObject_GetEvent0(void)
+ * Signature : uint8_t ComputerObject_GetEvent0(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_GetEvent0(void)
+uint8_t ComputerObject_GetEvent0(void)
 {
   if (globalData_0053f582 == -1) {
     globalData_0053f582 = TaskEvent_Alloc(0x181);
   }
-  return 0;
+  return (uint8_t)(0);
+
 }

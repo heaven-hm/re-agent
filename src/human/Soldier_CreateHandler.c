@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_CreateHandler
  * Module    : human
- * Signature : uint32_t Soldier_CreateHandler(int32_t human, uint32_t arg)
+ * Signature : void Soldier_CreateHandler(Human * h, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Soldier_CreateHandler(int32_t human, uint32_t arg)
+void Soldier_CreateHandler(Human * h, void * arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -31,12 +33,13 @@ uint32_t Soldier_CreateHandler(int32_t human, uint32_t arg)
   StateMachine_Init(human + 0x2ec,Soldier_UpdateInput,&globalPointer_Soldier_StandEnter_0053ec10,0,1,
                     &globalData_0053ecd8);
   *(uint8_t **)(human + 0x338) = &globalData_0053ed10;
-  Human_InitDamage(human,&globalData_0053f1d0);
+  Human_InitDamage((Human *)(uintptr_t)(human), (HitAnims *)(uintptr_t)(&globalData_0053f1d0));
   *(uint32_t *)(human + 0xcfc) = 0xffffffff;
   *(uint8_t *)(human + 0xd00) = 1;
   *(uint8_t *)(human + 0xd01) = 0;
   *(uint32_t *)(human + 0xd08) = 0;
   *(uint32_t *)(human + 0xd04) = 0x3ea8f5c3;
   *(uint32_t *)(human + 0xcf8) = 1;
-  return 0;
+  return;
+
 }

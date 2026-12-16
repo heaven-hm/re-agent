@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Touch
  * Module    : glass
- * Signature : uint32_t Glass_Touch(int32_t group, int32_t * arg)
+ * Signature : void Glass_Touch(Glass * g, TouchArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "glass.h"
 
-uint32_t Glass_Touch(int32_t group, int32_t * arg)
+void Glass_Touch(Glass * g, TouchArg * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   arg[2] = 1;
   if (*((char *)igi_ptr((uintptr_t)((group + 0x144)))) == '\0') {
     *((uint32_t *)igi_ptr((uintptr_t)((group + 0x13c)))) = *((uint32_t *)igi_ptr((uintptr_t)((group + 0x140))));
     *((uint8_t *)igi_ptr((uintptr_t)((group + 0x144)))) = 1;
     GlassShatter_SpawnFrom
-              (*((uint32_t *)igi_ptr((uintptr_t)((group + 0x6c)))),group + 0x70,group + 0x20,*arg + 0x20,
-               0x46400000,0x434ccccd);
+              ((void **)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x6c))))), (const Matrix *)(uintptr_t)(group + 0x70), (const Vec3d *)(uintptr_t)(group + 0x20), (const Vec3d *)(uintptr_t)(*arg + 0x20), (float)(0x46400000), (float)(0x434ccccd));
   }
-  return 0;
+  return;
+
 }

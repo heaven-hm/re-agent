@@ -3,7 +3,7 @@
  *
  * Name      : Human_RunHandler
  * Module    : human
- * Signature : uint32_t Human_RunHandler(int32_t human)
+ * Signature : void Human_RunHandler(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_RunHandler(int32_t human)
+void Human_RunHandler(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t * ptrVal1;
   uint8_t * uintPtr2;
   uint32_t uintValue3;
@@ -32,8 +33,8 @@ uint32_t Human_RunHandler(int32_t human)
   } while (intValue4 != 0);
   *(uint32_t *)(human + 0x850) = 0;
   if (*(char *)(human + 0x7c8) != '\0') {
-    Task_Delete(human);
-    return 0;
+    Task_Delete((Task *)(uintptr_t)(human));
+    return;
   }
   uintPtr5 = *(uint32_t **)(human + 8);
   if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
@@ -54,5 +55,6 @@ uint32_t Human_RunHandler(int32_t human)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_GetPointMotion
  * Module    : physics
- * Signature : uint32_t PhysicsObj_GetPointMotion(int32_t object, uint32_t * message)
+ * Signature : void PhysicsObj_GetPointMotion(PhysObj * o, PhysPointMsg * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_GetPointMotion(int32_t object, uint32_t * message)
+void PhysicsObj_GetPointMotion(PhysObj * o, PhysPointMsg * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t _local_28;
   uint32_t _local_20;
   uint32_t _local_48;
@@ -121,5 +123,6 @@ uint32_t PhysicsObj_GetPointMotion(int32_t object, uint32_t * message)
     floatPtr18 = floatPtr18 + 1;
     floatPtr19 = floatPtr19 + 1;
   }
-  return 0;
+  return;
+
 }

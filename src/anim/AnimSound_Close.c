@@ -3,7 +3,7 @@
  *
  * Name      : AnimSound_Close
  * Module    : anim
- * Signature : uint32_t AnimSound_Close(void)
+ * Signature : void AnimSound_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimSound_Close(void)
+void AnimSound_Close(void)
 {
-  TaskType_Free(globalData_00a83764);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_00a83764));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_GetArrangeEvent
  * Module    : menu
- * Signature : uint32_t MenuWindow_GetArrangeEvent(void)
+ * Signature : int MenuWindow_GetArrangeEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_GetArrangeEvent(void)
+int MenuWindow_GetArrangeEvent(void)
 {
-  return globalData_0053b910;
+  return (int)(globalData_0053b910);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GameMaterial_Close
  * Module    : core
- * Signature : uint32_t GameMaterial_Close(void)
+ * Signature : void GameMaterial_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t GameMaterial_Close(void)
+void GameMaterial_Close(void)
 {
   int32_t * ptrVal1;
 
@@ -23,11 +23,11 @@ uint32_t GameMaterial_Close(void)
   do {
     if ((char)ptrVal1[1] != '\0') {
       if (ptrVal1[-2] != 0) {
-        Mem_Free(ptrVal1[-2]);
+        Mem_Free((void *)(uintptr_t)(ptrVal1[-2]));
         ptrVal1[-2] = 0;
       }
       if (*ptrVal1 != 0) {
-        Mem_Free(*ptrVal1);
+        Mem_Free((void *)(uintptr_t)(*ptrVal1));
         *ptrVal1 = 0;
       }
       *((uint8_t *)igi_ptr((uintptr_t)((ptrVal1 + 1)))) = 0;
@@ -37,5 +37,6 @@ uint32_t GameMaterial_Close(void)
   TaskEvent_Free(globalData_00538518);
   TaskEvent_Free(globalData_00538519);
   TaskEvent_Free(globalData_0053851a);
-  return 0;
+  return;
+
 }

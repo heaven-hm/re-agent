@@ -3,7 +3,7 @@
  *
  * Name      : QCube_RunTaskList
  * Module    : object
- * Signature : uint32_t QCube_RunTaskList(int32_t task)
+ * Signature : void QCube_RunTaskList(DynCubeObj * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "object.h"
 
-uint32_t QCube_RunTaskList(int32_t task)
+void QCube_RunTaskList(DynCubeObj * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   CodePointer * charPtr1;
   uint32_t renderData;
 
   for (; task != 0; task = *(int32_t *)(task + 0x58)) {
     charPtr1 = *(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(task + 0x1c) * 4);
     if (charPtr1 != (CodePointer *)0x0) {
-      renderData = QObj_GetRenderData(task);
+      renderData = QObj_GetRenderData((QObj *)(uintptr_t)(task));
       (*charPtr1)(task,renderData);
     }
     charPtr1 = *(CodePointer **)(&globalData_00a988e0 + (uint32_t)*(uint16_t *)(task + 0x1c) * 4);
     if (charPtr1 != (CodePointer *)0x0) {
-      renderData = QObj_GetRenderData(task);
+      renderData = QObj_GetRenderData((QObj *)(uintptr_t)(task));
       (*charPtr1)(task,renderData);
     }
   }
-  return 0;
+  return;
+
 }

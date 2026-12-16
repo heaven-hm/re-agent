@@ -3,7 +3,7 @@
  *
  * Name      : Human_CrushHandler
  * Module    : human
- * Signature : uint32_t Human_CrushHandler(int32_t human, int32_t * message)
+ * Signature : void Human_CrushHandler(Human * h, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_CrushHandler(int32_t human, int32_t * message)
+void Human_CrushHandler(Human * h, void ** msg)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
   int32_t intValue2;
   float * floatPtr3;
@@ -89,7 +91,7 @@ uint32_t Human_CrushHandler(int32_t human, int32_t * message)
       floatValue1 = *(float *)(intValue2 + 0x98);
     }
     radius = (long double)VirModel_GetRadius(*(uint32_t *)(intValue2 + 0x6c));
-    floatValue10 = (long double)Vec3d_Length(&stackDouble_88);
+    floatValue10 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&stackDouble_88));
     if (floatValue10 <= (long double)(double)(radius * (long double)floatValue1)) {
       stackDoublePtr_dc = &stackDouble_a0;
       stackDoublePtr_d8 = &stackDouble_b8;
@@ -112,9 +114,9 @@ uint32_t Human_CrushHandler(int32_t human, int32_t * message)
           stackFloat_e4 = 10000.0;
         }
         *(uint32_t *)(uintptr_t)(int64_t)((human + 0x2e8)) = 0xd;
-        player = Human_IsPlayer(human);
+        player = Human_IsPlayer((Human *)(uintptr_t)(human));
         if ((player != '\0') && (player = PlayerXPHit(), player != '\0')) {
-          return 0;
+          return;
         }
         if ((*(int32_t *)(human + 0x800) == 0) ||
            (*(char *)(*(int32_t *)(human + 0x800) + 0x3abc) == '\0')) {
@@ -129,5 +131,6 @@ uint32_t Human_CrushHandler(int32_t human, int32_t * message)
       }
     }
   }
-  return 0;
+  return;
+
 }

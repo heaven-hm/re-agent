@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetMatrix
  * Module    : anim
- * Signature : uint32_t SplinePath_GetMatrix(int32_t param, float * out, int32_t index, double unsignedValue)
+ * Signature : void SplinePath_GetMatrix(SplinePath * p, float * arg2, int i, float u)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_GetMatrix(int32_t param, float * out, int32_t index, double unsignedValue)
+void SplinePath_GetMatrix(SplinePath * p, float * arg2, int i, float u)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  float * out = (float *)igi_ptr((uintptr_t)(arg2));
+  int32_t index = (int32_t)(i);
+  double unsignedValue = (double)(u);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -40,8 +44,7 @@ uint32_t SplinePath_GetMatrix(int32_t param, float * out, int32_t index, double 
   float localVar_14;
   float localVar_8;
 
-  Quat_SlerpPrepare(&localVar_75,&localVar_74,localVar_6c,*(int32_t *)(param + 0x68 + index * 4) + 0x60,
-                    *(int32_t *)(param + 0x6c + index * 4) + 0x60);
+  Quat_SlerpPrepare((char *)(uintptr_t)(&localVar_75), (float *)(uintptr_t)(&localVar_74), (float *)(uintptr_t)(localVar_6c), (const Quat *)(uintptr_t)(*(int32_t *)(param + 0x68 + index * 4) + 0x60), (const Quat *)(uintptr_t)(*(int32_t *)(param + 0x6c + index * 4) + 0x60));
   if (localVar_75 == '\0') {
     floatPtr5 = (float *)(*(int32_t *)(param + 0x6c + index * 4) + 0x60);
     floatPtr7 = localVar_50;
@@ -94,7 +97,7 @@ uint32_t SplinePath_GetMatrix(int32_t param, float * out, int32_t index, double 
                     (floatValue8 * (long double)localVar_3c[0] + floatValue8 * (long double)localVar_3c[0]));
   localVar_8 = (1.0 - (localVar_3c[0] * localVar_3c[0] + localVar_3c[0] * localVar_3c[0])) -
             (localVar_3c[1] * localVar_3c[1] + localVar_3c[1] * localVar_3c[1]);
-  floatPtr5 = (float *)(uintptr_t)(int64_t)(SplinePath_GetTangent(localVar_3c,param,index,unsignedValue));
+  floatPtr5 = (float *)(uintptr_t)(int64_t)(SplinePath_GetTangent((float *)(uintptr_t)(localVar_3c), (SplinePath *)(uintptr_t)(param), (int)(index), (float)(unsignedValue)));
   floatValue1 = *floatPtr5;
   localVar_64 = floatPtr5[1];
   localVar_60 = floatPtr5[2];
@@ -131,5 +134,6 @@ uint32_t SplinePath_GetMatrix(int32_t param, float * out, int32_t index, double 
   out[7] = localVar_60;
   out[2] = localVar_3c[0];
   out[5] = localVar_3c[1];
-  return 0;
+  return;
+
 }

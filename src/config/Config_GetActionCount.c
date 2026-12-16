@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetActionCount
  * Module    : config
- * Signature : uint32_t Config_GetActionCount(void)
+ * Signature : int Config_GetActionCount(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "config.h"
 
-uint32_t Config_GetActionCount(void)
+int Config_GetActionCount(void)
 {
-  return 0x1b;
+  return (int)(0x1b);
+
 }

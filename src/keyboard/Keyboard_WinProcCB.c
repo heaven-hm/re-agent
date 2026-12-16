@@ -22,12 +22,12 @@ uint32_t Keyboard_WinProcCB(uint32_t hwnd, uint32_t message, uint32_t wparam, ui
   switch(message) {
   case 0x100:
   case 0x104:
-    intValue1 = Keyboard_VKToDIK(wparam,lparam);
+    intValue1 = Keyboard_VKToDIK((WPARAM)(wparam), (LPARAM)(lparam));
     *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00c28e80 + intValue1)) = 0x80;
     return 1;
   case 0x101:
   case 0x105:
-    intValue1 = Keyboard_VKToDIK(wparam,lparam);
+    intValue1 = Keyboard_VKToDIK((WPARAM)(wparam), (LPARAM)(lparam));
     *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00c28e80 + intValue1)) = 0;
   }
   return 1;

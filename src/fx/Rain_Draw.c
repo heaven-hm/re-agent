@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Draw
  * Module    : fx
- * Signature : uint32_t Rain_Draw(int32_t result)
+ * Signature : void Rain_Draw(Rain * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Rain_Draw(int32_t result)
+void Rain_Draw(Rain * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   float floatValue1;
   float floatValue2;
   uint32_t uintValue3;
@@ -31,12 +32,12 @@ uint32_t Rain_Draw(int32_t result)
   int32_t stackInt_c;
 
   intValue7 = (*(int32_t *)(result + 0x5644) + 0x8b + *(int32_t *)(result + 0x5640) * 0x18) * 0x20 + result;
-  floatValue9 = (long double)crt_floor((_globalData_00bcab18 - 36864.0) * 4.0690104166666664e-05 + 0.5);
+  floatValue9 = (long double)crt_floor((double)((_globalData_00bcab18 - 36864.0) * 4.0690104166666664e-05 + 0.5));
   doubleValue4 = (double)(floatValue9 * (long double)24576.0);
-  Rain_FillVB(result);
+  Rain_FillVB((Rain *)(uintptr_t)(result));
   stackInt_c = (int32_t)((uint64_t)doubleValue4 >> 0x20);
   localVar_10 = igi_subpiece64((const void *)&(doubleValue4), 0);
-  Rain_ClipCells(result,doubleValue4);
+  Rain_ClipCells((Rain *)(uintptr_t)(result), (double)(doubleValue4));
   localVar_14 = 9;
   do {
     intValue6 = 9;
@@ -82,5 +83,6 @@ uint32_t Rain_Draw(int32_t result)
     intValue7 = intValue8 + 0x200;
     localVar_14 = localVar_14 + -1;
   } while (localVar_14 != 0);
-  return 0;
+  return;
+
 }

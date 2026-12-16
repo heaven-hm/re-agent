@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x9_Format
  * Module    : script
- * Signature : uint32_t ParamReal32x9_Format(float * matrix, int32_t task)
+ * Signature : void ParamReal32x9_Format(float * m, ParamText * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamReal32x9_Format(float * matrix, int32_t task)
+void ParamReal32x9_Format(float * m, ParamText * t)
 {
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char * charPtr1;
   char charValue2;
   char * charPtr3;
@@ -31,5 +33,6 @@ uint32_t ParamReal32x9_Format(float * matrix, int32_t task)
   Game_DataSymbolLoad(charPtr3,string_f_f_f_f_f_f_f_f_0054e018,(double)*matrix,
                       (double)matrix[1],(double)matrix[2],(double)matrix[3],(double)matrix[4],
                       (double)matrix[5],(double)matrix[6],(double)matrix[7],(double)matrix[8]);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_OpCall
  * Module    : qtask
- * Signature : uint32_t QvmAsm_OpCall(int32_t * size, int32_t * valueA)
+ * Signature : void QvmAsm_OpCall(int * arg1, QvmAsm * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "qtask.h"
 
-uint32_t QvmAsm_OpCall(int32_t * size, int32_t * valueA)
+void QvmAsm_OpCall(int * arg1, QvmAsm * a)
 {
+  int32_t * size = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -27,7 +29,7 @@ uint32_t QvmAsm_OpCall(int32_t * size, int32_t * valueA)
   uint8_t stackBytes_2bf [699];
   int32_t stackInt_4;
 
-  intValue1 = Asm_NextToken(stackBytes_2c8,valueA[6]);
+  intValue1 = Asm_NextToken((void *)(uintptr_t)(stackBytes_2c8), (void *)(uintptr_t)(valueA[6]));
   if (intValue1 != 0) {
     intValue1 = *valueA;
     intValue3 = 0;
@@ -36,7 +38,7 @@ uint32_t QvmAsm_OpCall(int32_t * size, int32_t * valueA)
       stackUint_2cd = 0x18;
       File_Write(valueA[4],&stackUint_2cd,1);
       File_Write(valueA[4],&stackUint_2cc,4);
-      intValue2 = Asm_NextToken(stackBytes_2c8,valueA[6]);
+      intValue2 = Asm_NextToken((void *)(uintptr_t)(stackBytes_2c8), (void *)(uintptr_t)(valueA[6]));
       if (intValue2 != 0) {
         intValue1 = intValue1 + 5;
         do {
@@ -48,13 +50,13 @@ uint32_t QvmAsm_OpCall(int32_t * size, int32_t * valueA)
 joined_r0x004c10a3:
             if (stackInt_4 == 8) {
               *size = intValue3 * 4 + 5;
-              intValue1 = Asm_AddArgCountFixup(valueA,*valueA + 1);
+              intValue1 = Asm_AddArgCountFixup((QvmAsm *)(uintptr_t)(valueA), (int)(*valueA + 1));
               *(int32_t *)(intValue1 + 0xc) = intValue3;
-              return 0;
+              return;
             }
             break;
           }
-          intValue2 = Asm_AddLabelRef(valueA,&stackUint_2c0);
+          intValue2 = Asm_AddLabelRef((QvmAsm *)(uintptr_t)(valueA), (const char *)(uintptr_t)(&stackUint_2c0));
           if (intValue2 == 0) break;
           *(int32_t *)(intValue2 + 8) = intValue1;
           *(uint32_t *)(intValue2 + 0xc) = 0;
@@ -62,14 +64,15 @@ label_004c104a:
           File_Write(valueA[4],&stackUint_2cc,4);
           intValue3 = intValue3 + 1;
           intValue1 = intValue1 + 4;
-          intValue2 = Asm_NextToken(stackBytes_2c8,valueA[6]);
+          intValue2 = Asm_NextToken((void *)(uintptr_t)(stackBytes_2c8), (void *)(uintptr_t)(valueA[6]));
           if (intValue2 == 0) break;
           if (stackInt_4 != 6) goto joined_r0x004c10a3;
-          intValue2 = Asm_NextToken(stackBytes_2c8,valueA[6]);
+          intValue2 = Asm_NextToken((void *)(uintptr_t)(stackBytes_2c8), (void *)(uintptr_t)(valueA[6]));
         } while (intValue2 != 0);
       }
     }
   }
   valueA[1] = 1;
-  return 0;
+  return;
+
 }

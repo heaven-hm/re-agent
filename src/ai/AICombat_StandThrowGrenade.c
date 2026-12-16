@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_StandThrowGrenade
  * Module    : ai
- * Signature : uint8_t AICombat_StandThrowGrenade(uint32_t aiState)
+ * Signature : char AICombat_StandThrowGrenade(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "ai.h"
 
-uint8_t AICombat_StandThrowGrenade(uint32_t aiState)
+char AICombat_StandThrowGrenade(HumanAI * ai)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   char charValue1;
 
   Debug_Log(aiState,0xffffffff,string_Stand_Throwing_grenade_00541a58);
-  charValue1 = HumanAI_InPose(aiState,0);
+  charValue1 = HumanAI_InPose((HumanAI *)(uintptr_t)(aiState), (int)(0));
   if (charValue1 == '\0') {
-    return 1;
+    return (char)(1);
   }
-  HumanAI_SetChannel(aiState,8,0x3f800000);
-  return 0;
+  HumanAI_SetChannel((HumanAI *)(uintptr_t)(aiState), (int)(8), (float)(0x3f800000));
+  return (char)(0);
+
 }

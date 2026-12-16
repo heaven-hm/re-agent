@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_Run
  * Module    : weapon
- * Signature : uint32_t GunPickup_Run(int32_t task)
+ * Signature : void GunPickup_Run(GunPickup * t)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t GunPickup_Run(int32_t task)
+void GunPickup_Run(GunPickup * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   double doubleValue2;
   uint32_t random;
@@ -29,7 +30,7 @@ uint32_t GunPickup_Run(int32_t task)
     *(uint32_t *)(task + 0x104) = *(uint32_t *)(task + 0x11c);
     *(double *)(task + 0x120) = *(double *)(task + 0x120) * -0.5;
     random = Game_GetRandom();
-    radius = (long double)Random_Float(random);
+    radius = (long double)Random_Float((Random *)(uintptr_t)(random));
     charPtr4 = string_weapondrop_01_0053fe04;
     if (radius <= (long double)0.5) {
       charPtr4 = string_weapondrop_02_0053fdf4;
@@ -37,7 +38,7 @@ uint32_t GunPickup_Run(int32_t task)
     random = Level_GetDynamic(charPtr4);
     intValue5 = Sound_Play(random);
     if (intValue5 != 0) {
-      Sound_SetPos(intValue5,task + 0xf0);
+      Sound_SetPos((Task *)(uintptr_t)(intValue5), (Vec3d *)(uintptr_t)(task + 0xf0));
     }
   }
   if (*(double *)(task + 0x100) <= *(double *)(task + 0x118)) {
@@ -75,7 +76,8 @@ label_0046cf9f:
   random = Game_GetWorld(task,task + 0xf0,(float)(radius * (long double)floatValue1));
   DynCube_Move(random);
   if (*(char *)(task + 0x129) != '\0') {
-    Task_Delete(task);
+    Task_Delete((Task *)(uintptr_t)(task));
   }
-  return 0;
+  return;
+
 }

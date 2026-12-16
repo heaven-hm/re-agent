@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_CheckUse
  * Module    : terminal
- * Signature : uint32_t Terminal_CheckUse(int32_t task, int32_t user)
+ * Signature : void Terminal_CheckUse(Terminal * t, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "terminal.h"
 
-uint32_t Terminal_CheckUse(int32_t task, int32_t user)
+void Terminal_CheckUse(Terminal * t, char * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t user = (int32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   double stackDouble_30;
   double stackDouble_28;
@@ -26,7 +28,7 @@ uint32_t Terminal_CheckUse(int32_t task, int32_t user)
   double stackDouble_8;
 
   if (*(char *)(task + 0x240) != '\0') {
-    Model_GetPoint(&stackDouble_30,task,1);
+    Model_GetPoint((int *)(uintptr_t)(&stackDouble_30), (ModelTask *)(uintptr_t)(task), (int)(1));
     stackDouble_30 = stackDouble_30 + *(double *)(task + 0x20);
     stackDouble_28 = stackDouble_28 + *(double *)(task + 0x28);
     stackDouble_20 = stackDouble_20 + *(double *)(task + 0x30);
@@ -44,9 +46,10 @@ uint32_t Terminal_CheckUse(int32_t task, int32_t user)
       }
       if (floatValue1 < 3072.0) {
         UseQuery_Consider(user,task,&stackDouble_30);
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

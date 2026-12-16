@@ -3,7 +3,7 @@
  *
  * Name      : SoundSys_Shutdown
  * Module    : sound
- * Signature : uint32_t SoundSys_Shutdown(void)
+ * Signature : void SoundSys_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "sound.h"
 
-uint32_t SoundSys_Shutdown(void)
+void SoundSys_Shutdown(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  QTaskList_Free(globalData_00a5e60c);
-  QTaskList_Free(globalData_00a5e610);
-  Mem_Free(globalData_00a5e600);
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a5e60c));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a5e610));
+  Mem_Free((void *)(uintptr_t)(globalData_00a5e600));
   globalData_00a5e600 = 0;
   if (globalData_00548812 != -1) {
     TaskEvent_Free(globalData_00548812);
@@ -57,12 +57,13 @@ uint32_t SoundSys_Shutdown(void)
   if (globalData_0054881c != 0xff) {
     TaskEvent_Free2(globalData_0054881c);
   }
-  TaskType_Free(globalData_00548808);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054880e) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))));
-  Script_UnregisterSymbol(string_DefineGroup_00548858);
-  Script_UnregisterSymbol(string_DefineSound_0054884c);
-  Script_UnregisterSymbol(string_DefineGraph_00548840);
-  Script_UnregisterSymbol(string_DefineTriggerOnce_0054882c);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_00548808));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054880e) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL)))));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_DefineGroup_00548858));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_DefineSound_0054884c));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_DefineGraph_00548840));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_DefineTriggerOnce_0054882c));
+  return;
+
 }

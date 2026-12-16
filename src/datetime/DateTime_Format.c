@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Format
  * Module    : datetime
- * Signature : int32_t DateTime_Format(uint32_t deltaTime, char * buffer, uint32_t size, int32_t date, int32_t time, int32_t milliseconds)
+ * Signature : int DateTime_Format(const DateTime * dt, char * buf, int arg3, int arg4, int arg5, int ms)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "datetime.h"
 
-int32_t DateTime_Format(uint32_t deltaTime, char * buffer, uint32_t size, int32_t date, int32_t time, int32_t milliseconds)
+int DateTime_Format(const DateTime * dt, char * buf, int arg3, int arg4, int arg5, int ms)
 {
+  uint32_t deltaTime = (uint32_t)igi_guest_addr((const void *)(dt));
+  char * buffer = (char *)igi_ptr((uintptr_t)(buf));
+  uint32_t size = (uint32_t)(arg3);
+  int32_t date = (int32_t)(arg4);
+  int32_t time = (int32_t)(arg5);
+  int32_t milliseconds = (int32_t)(ms);
   char charValue1;
   bool byteValue2;
   uint32_t uintValue3;
@@ -134,5 +140,6 @@ int32_t DateTime_Format(uint32_t deltaTime, char * buffer, uint32_t size, int32_
     intValue4 = DateTime_FormatMs(deltaTime,buffer,size);
     intValue6 = intValue6 + intValue4;
   }
-  return intValue6;
+  return (int)(intValue6);
+
 }

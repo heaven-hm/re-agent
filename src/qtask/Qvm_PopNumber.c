@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopNumber
  * Module    : qtask
- * Signature : int32_t Qvm_PopNumber(int32_t * virtualMachine, int32_t * index, float * factor)
+ * Signature : int Qvm_PopNumber(Qvm * vm, int * i, float * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "qtask.h"
 
-int32_t Qvm_PopNumber(int32_t * virtualMachine, int32_t * index, float * factor)
+int Qvm_PopNumber(Qvm * vm, int * i, float * f)
 {
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
+  int32_t * index = (int32_t *)igi_ptr((uintptr_t)(i));
+  float * factor = (float *)igi_ptr((uintptr_t)(f));
   float * floatPtr1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -30,17 +33,17 @@ int32_t Qvm_PopNumber(int32_t * virtualMachine, int32_t * index, float * factor)
   ptrVal3 = index;
   intValue2 = *(int32_t *)(virtualMachine[10] + virtualMachine[7] * 4);
   if (intValue2 == 1) {
-    Qvm_Pop(virtualMachine,index,0,0);
+    Qvm_Pop((Qvm *)(uintptr_t)(virtualMachine), (int *)(uintptr_t)(index), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
     *factor = (float)*ptrVal3;
-    return 1;
+    return (int)(1);
   }
   if (intValue2 == 2) {
-    Qvm_Pop(virtualMachine,factor,0,0);
+    Qvm_Pop((Qvm *)(uintptr_t)(virtualMachine), (int *)(uintptr_t)(factor), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
     localVar_20 = (int32_t)(int64_t)ROUND(*floatPtr1);
     *index = localVar_20;
-    return 2;
+    return (int)(2);
   }
-  intValue2 = Qvm_PopSymbol(virtualMachine,&virtualMachine);
+  intValue2 = Qvm_PopSymbol((Qvm *)(uintptr_t)(virtualMachine), (ScriptSymbol **)(uintptr_t)(&virtualMachine));
   if (intValue2 != 0) {
     if ((*virtualMachine == 0) || (*virtualMachine == 2)) {
       ptrVal3 = (int32_t *)(*(CodePointer *)virtualMachine[4])(localVar_18,virtualMachine[6],0);
@@ -54,15 +57,16 @@ int32_t Qvm_PopNumber(int32_t * virtualMachine, int32_t * index, float * factor)
       if (intValue2 == 1) {
         *index = localVar_18[0];
         *factor = (float)localVar_18[0];
-        return intValue2;
+        return (int)(intValue2);
       }
       if (intValue2 == 2) {
         localVar_20 = (int32_t)(int64_t)ROUND(stackDouble_10);
         *index = localVar_20;
         *factor = (float)stackDouble_10;
-        return intValue2;
+        return (int)(intValue2);
       }
     }
   }
-  return 0;
+  return (int)(0);
+
 }

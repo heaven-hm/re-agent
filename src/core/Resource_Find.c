@@ -17,6 +17,6 @@
 
 uint32_t Resource_Find(uint32_t name)
 {
-  Resource_IsLoaded(name,0);
+  Resource_IsLoaded((const char *)(uintptr_t)(name), (Resource **)(uintptr_t)(0));
   return 0;
 }

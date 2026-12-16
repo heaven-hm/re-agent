@@ -3,7 +3,7 @@
  *
  * Name      : Human_SendPosition
  * Module    : human
- * Signature : uint32_t Human_SendPosition(int32_t human)
+ * Signature : void Human_SendPosition(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_SendPosition(int32_t human)
+void Human_SendPosition(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint16_t uintValue1;
   uint32_t uintValue2;
   CodePointer * charPtr3;
@@ -50,12 +51,13 @@ uint32_t Human_SendPosition(int32_t human)
       uintValue1 = *(uint16_t *)(*(int32_t *)(taskList1 + intValue9) + 0x1c);
       event0 = Game_GetEvent0();
       charPtr3 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event0 & 0xff) * 0x180];
-      taskList1 = Game_GetTaskList1(localVar_28);
+      taskList1 = Game_GetTaskList1();
       (*charPtr3)(*(uint32_t *)(taskList1 + intValue9));
       intValue7 = intValue7 + 1;
       intValue9 = intValue9 + 4;
       ptrVal4 = (int32_t *)Game_GetTaskList1();
     } while (intValue7 < *ptrVal4);
   }
-  return 0;
+  return;
+
 }

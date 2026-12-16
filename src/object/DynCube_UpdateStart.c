@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_UpdateStart
  * Module    : object
- * Signature : uint32_t DynCube_UpdateStart(int32_t * task, int32_t tree)
+ * Signature : void DynCube_UpdateStart(Terrain * t, int arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCube_UpdateStart(int32_t * task, int32_t tree)
+void DynCube_UpdateStart(Terrain * t, int arg2)
 {
+  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(t));
+  int32_t tree = (int32_t)(arg2);
   uint32_t uintValue1;
   int32_t intValue2;
   uint8_t byteValue3;
@@ -103,7 +105,7 @@ uint32_t DynCube_UpdateStart(int32_t * task, int32_t tree)
       }
       *(int32_t *)(intValue2 + 0xd0 + tree * 4) = localVar_14;
       *(uint32_t *)(intValue2 + 0xe8 + tree * 4) = 1;
-      return 0;
+      return;
     }
     *(uint32_t *)(intValue2 + 0x28 + tree * 4) = *(uint32_t *)(intValue2 + 0x10 + tree * 4);
     doublePtr8 = &localVar_30;
@@ -116,5 +118,6 @@ uint32_t DynCube_UpdateStart(int32_t * task, int32_t tree)
     *(uint32_t *)(intValue2 + 0xd0 + tree * 4) = 0x1e;
     *(uint32_t *)(intValue2 + 0xe8 + tree * 4) = 1;
   }
-  return 0;
+  return;
+
 }

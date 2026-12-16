@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetEuler
  * Module    : core
- * Signature : uint32_t Matrix_SetEuler(float * matrix, uint32_t axisX, uint32_t axisY, uint32_t axisZ)
+ * Signature : void Matrix_SetEuler(Matrix * m, float ax, float ay, float az)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "core.h"
 
-uint32_t Matrix_SetEuler(float * matrix, uint32_t axisX, uint32_t axisY, uint32_t axisZ)
+void Matrix_SetEuler(Matrix * m, float ax, float ay, float az)
 {
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  uint32_t axisX = (uint32_t)(ax);
+  uint32_t axisY = (uint32_t)(ay);
+  uint32_t axisZ = (uint32_t)(az);
   int32_t intValue1;
   float * floatPtr2;
   float * floatPtr3;
@@ -38,8 +42,8 @@ uint32_t Matrix_SetEuler(float * matrix, uint32_t axisX, uint32_t axisY, uint32_
   float localVar_8;
   int32_t localVar_4;
 
-  Matrix_SetRotZ(matrix,axisZ);
-  Matrix_SetRotY(&localVar_50,axisY);
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(matrix), (float)(axisZ));
+  Matrix_SetRotY((Matrix *)(uintptr_t)(&localVar_50), (float)(axisY));
   localVar_28[0] = localVar_44 * matrix[1] + localVar_38 * matrix[2] + localVar_50 * *matrix;
   localVar_28[1] = localVar_40 * matrix[1] + localVar_34 * matrix[2] + localVar_4c * *matrix;
   localVar_28[2] = localVar_3c * matrix[1] + localVar_30 * matrix[2] + localVar_48 * *matrix;
@@ -57,7 +61,7 @@ uint32_t Matrix_SetEuler(float * matrix, uint32_t axisX, uint32_t axisY, uint32_
     floatPtr2 = floatPtr2 + 1;
     floatPtr3 = floatPtr3 + 1;
   }
-  Matrix_SetRotX(&localVar_50,axisX);
+  Matrix_SetRotX((Matrix *)(uintptr_t)(&localVar_50), (float)(axisX));
   localVar_28[0] = localVar_44 * matrix[1] + localVar_38 * matrix[2] + localVar_50 * *matrix;
   localVar_28[1] = localVar_40 * matrix[1] + localVar_34 * matrix[2] + localVar_4c * *matrix;
   localVar_28[2] = localVar_3c * matrix[1] + localVar_30 * matrix[2] + localVar_48 * *matrix;
@@ -76,5 +80,6 @@ uint32_t Matrix_SetEuler(float * matrix, uint32_t axisX, uint32_t axisY, uint32_
     floatPtr3 = floatPtr3 + 1;
   }
   matrix[9] = 0.0;
-  return 0;
+  return;
+
 }

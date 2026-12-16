@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_Run
  * Module    : anim
- * Signature : uint32_t AnimTask_Run(int32_t task)
+ * Signature : void AnimTask_Run(AnimTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,22 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_Run(int32_t task)
+void AnimTask_Run(AnimTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char expr;
   long double floatValue2;
   uint8_t stackUint_8;
 
-  expr = VarString_HasExpr(task + 0x200f8);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(task + 0x200f8));
   if (expr != '\0') {
-    floatValue2 = (long double)VarString_EvalReal(task + 0x200f8,task);
+    floatValue2 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(task + 0x200f8), (Task *)(uintptr_t)(task));
     stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue2);
     *(uint8_t *)(task + 0x200f4) = stackUint_8;
   }
   if (*(char *)(task + 0x200f4) != '\0') {
-    AnimTask_Seek(task,*(int32_t *)(task + 0x20154) + 1);
+    AnimTask_Seek((AnimTask *)(uintptr_t)(task), (int)(*(int32_t *)(task + 0x20154) + 1));
   }
-  return 0;
+  return;
+
 }

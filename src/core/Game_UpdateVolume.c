@@ -3,7 +3,7 @@
  *
  * Name      : Game_UpdateVolume
  * Module    : core
- * Signature : uint32_t Game_UpdateVolume(uint32_t * out)
+ * Signature : ScriptValue * Game_UpdateVolume(ScriptValue * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,19 @@
  */
 #include "core.h"
 
-uint32_t Game_UpdateVolume(uint32_t * out)
+ScriptValue * Game_UpdateVolume(ScriptValue * arg1)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t intValue1;
   uint8_t ** uintPtrPtr2;
   long double musicVolume;
   uint8_t * stackPtrArray_18 [6];
 
   musicVolume = (long double)Profile_GetMusicVolume();
-  musicVolume = (long double)Profile_GetMusicVolume((float)musicVolume);
-  Music_SetVolume((float)musicVolume);
+  musicVolume = (long double)Profile_GetMusicVolume();
+  Music_SetVolume((float)((float)((float)musicVolume)), (float)((float)0));
   musicVolume = (long double)Profile_GetSfxVolume();
-  Music_SetSfxVolume((float)musicVolume);
+  Music_SetSfxVolume((float)((float)musicVolume));
   stackPtrArray_18[0] = (uint8_t *)0x1;
   stackPtrArray_18[2] = (uint8_t *)0x0;
   stackPtrArray_18[3] = (uint8_t *)0x3ff00000;
@@ -37,5 +38,6 @@ uint32_t Game_UpdateVolume(uint32_t * out)
     uintPtrPtr2 = uintPtrPtr2 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

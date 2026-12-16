@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_RestoreVertexBuffers
  * Module    : d3d
- * Signature : uint32_t Direct3D_RestoreVertexBuffers(void)
+ * Signature : void Direct3D_RestoreVertexBuffers(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_RestoreVertexBuffers(void)
+void Direct3D_RestoreVertexBuffers(void)
 {
   Direct3D_FreeVertexBuffers();
   Direct3D_CreateVertexBuffers();
-  return 0;
+  return;
+
 }

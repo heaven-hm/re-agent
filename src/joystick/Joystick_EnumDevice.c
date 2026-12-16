@@ -27,7 +27,7 @@ uint32_t Joystick_EnumDevice(void)
 
   intValue1 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a7b4f0)) + 0xc))();
   if (intValue1 < 0) {
-    Error_Show();
+    Error_Show((const char *)(uintptr_t)(""));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -39,7 +39,7 @@ uint32_t Joystick_EnumDevice(void)
   (**(CodePointer **)(uintptr_t)(int64_t)((**(int32_t **)(&globalData_00a7b2e0 + globalData_00a7b638 * 4) + 8)))
             (*(int32_t **)(&globalData_00a7b2e0 + globalData_00a7b638 * 4));
   if (intValue1 < 0) {
-    Error_Show(string_Failed_to_obtain_interface_0054e998);
+    Error_Show((const char *)(uintptr_t)(string_Failed_to_obtain_interface_0054e998));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );

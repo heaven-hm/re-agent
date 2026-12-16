@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_GetInfo
  * Module    : anim
- * Signature : uint32_t SplineObjWaypoint_GetInfo(int32_t weight, uint32_t * out)
+ * Signature : void SplineObjWaypoint_GetInfo(SplineObjWaypoint * w, ObjInfo * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjWaypoint_GetInfo(int32_t weight, uint32_t * out)
+void SplineObjWaypoint_GetInfo(SplineObjWaypoint * w, ObjInfo * arg2)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -63,5 +65,6 @@ uint32_t SplineObjWaypoint_GetInfo(int32_t weight, uint32_t * out)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(weight + 0x6c));
   out[0x14] = 0;
   out[0x13] = (float)(radius * (long double)floatValue1);
-  return 0;
+  return;
+
 }

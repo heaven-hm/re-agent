@@ -3,7 +3,7 @@
  *
  * Name      : Coll_VerticalHit
  * Module    : physics
- * Signature : uint32_t Coll_VerticalHit(int32_t out, int32_t * count, double * param, uint32_t upVector, int32_t range, int32_t depth, int32_t material)
+ * Signature : int Coll_VerticalHit(CollHit * arg1, CollCursor * c, const Vec3d * p, int up, int arg5, int arg6, int arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,15 @@
  */
 #include "physics.h"
 
-uint32_t Coll_VerticalHit(int32_t out, int32_t * count, double * param, uint32_t upVector, int32_t range, int32_t depth, int32_t material)
+int Coll_VerticalHit(CollHit * arg1, CollCursor * c, const Vec3d * p, int up, int arg5, int arg6, int arg7)
 {
+  int32_t out = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
+  uint32_t upVector = (uint32_t)(up);
+  int32_t range = (int32_t)(arg5);
+  int32_t depth = (int32_t)(arg6);
+  int32_t material = (int32_t)(arg7);
   uint32_t _local_2d8;
   double doubleValue1;
   uint16_t uintValue2;
@@ -191,8 +198,7 @@ uint32_t Coll_VerticalHit(int32_t out, int32_t * count, double * param, uint32_t
       stackDouble_290 = (double)(int32_t)(((localVar_2b4 & 0xffff8000) - localVar_2d8) + localVar_2ec);
       localVar_2f0 = localVar_304 - localVar_2c8;
       stackDouble_288 = (double)(int32_t)localVar_2f0;
-      intValue4 = Coll_LeafHit(*(uint32_t *)(hitMaterial + 0x1c),&stackDouble_298,param,&stackUint_2b0,0x10,
-                           &localVar_300,uintValue3,upVector,&localVar_2e8);
+      intValue4 = Coll_LeafHit((const short *)(uintptr_t)(*(uint32_t *)(hitMaterial + 0x1c)), (const Vec3d *)(uintptr_t)(&stackDouble_298), (const Vec3d *)(uintptr_t)(param), (Vec3d *)(uintptr_t)(&stackUint_2b0), (int)(0x10), (int *)(uintptr_t)(&localVar_300), (unsigned int)(uintValue3), (int)(upVector), (Vec3f *)(uintptr_t)(&localVar_2e8));
       intValue9 = localVar_300;
       if (intValue4 != 0) {
         doubleValue1 = param[2] - (double)((uint64_t)(((uint64_t)(stackUint_29c) << 32) | ((uint64_t)(stackUint_2a0) & 0xFFFFFFFFULL)));
@@ -216,7 +222,7 @@ uint32_t Coll_VerticalHit(int32_t out, int32_t * count, double * param, uint32_t
           *(uint32_t *)(out + 0x58) = 1;
           *(double *)(out + 0x60) = doubleValue1;
           if (material != 0) {
-            hitMaterial = Coll_GetHitMaterial(count[7],out + 8);
+            hitMaterial = Coll_GetHitMaterial((Terrain *)(uintptr_t)(count[7]), (const Vec3d *)(uintptr_t)(out + 8));
             if (localVar_300 != 0) {
               localVar_300 = hitMaterial;
             }
@@ -228,11 +234,11 @@ uint32_t Coll_VerticalHit(int32_t out, int32_t * count, double * param, uint32_t
             *(uint32_t *)(out + 0x50) = *(uint32_t *)(count[7] + 0xd3c + intValue10 * 4);
           }
           Coll_RestoreMods();
-          return 1;
+          return (int)(1);
         }
 label_004cb7f2:
         Coll_RestoreMods();
-        return 0;
+        return (int)(0);
       }
     }
     if ((stackBytes_280[intValue10] == 0) || (0xf < intValue10)) {
@@ -309,4 +315,5 @@ label_004cb7f2:
       }
     }
   } while( true );
+
 }

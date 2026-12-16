@@ -22,17 +22,17 @@ uint32_t DefineQMaterial(uint32_t * out, uint32_t data, uint32_t args)
   long double argReal;
   uint8_t * stackPtrArray_18 [6];
 
-  argReal = (long double)Script_GetArgReal(args,0);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0));
   *(float *)(&globalData_00569210 + globalData_0053851c * 0x268) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(1));
   *(float *)(globalData_0053851c * 0x268 + 0x56921c) = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(2));
   *(float *)(globalData_0053851c * 0x268 + 0x569218) = (float)argReal;
-  argInt = Script_GetArgInt(args,3);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(3));
   *(float *)(globalData_0053851c * 0x268 + 0x569224) = (float)argInt * 9.536743e-07;
-  argInt = Script_GetArgInt(args,4);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(4));
   *(float *)(globalData_0053851c * 0x268 + 0x569228) = (float)argInt * 9.536743e-07;
-  argInt = Script_GetArgInt(args,5);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(5));
   stackPtrArray_18[0] = (uint8_t *)0x1;
   stackPtrArray_18[2] = (uint8_t *)0x0;
   stackPtrArray_18[3] = (uint8_t *)0x3ff00000;

@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Parse
  * Module    : editormagicobj
- * Signature : uint32_t EditorMagicObj_Parse(uint32_t object, uint32_t * param)
+ * Signature : void EditorMagicObj_Parse(EditorMagicObj * o, MagicParse * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "editormagicobj.h"
 
-uint32_t EditorMagicObj_Parse(uint32_t object, uint32_t * param)
+void EditorMagicObj_Parse(EditorMagicObj * o, MagicParse * p)
 {
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
+  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
   int32_t intValue1;
   float * floatPtr2;
   float argInt;
@@ -24,11 +26,12 @@ uint32_t EditorMagicObj_Parse(uint32_t object, uint32_t * param)
 
   intValue1 = param[2];
   floatPtr2 = (float *)*param;
-  argReal = (long double)Script_GetArgReal(param[1],intValue1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(param[1]), (int)(intValue1));
   *floatPtr2 = (float)argReal;
-  argInt = (float)Script_GetArgInt(param[1],intValue1 + 1);
+  argInt = (float)Script_GetArgInt((ScriptArgs *)(uintptr_t)(param[1]), (int)(intValue1 + 1));
   floatPtr2[1] = argInt;
-  argInt = (float)Script_GetArgInt(param[1],intValue1 + 2);
+  argInt = (float)Script_GetArgInt((ScriptArgs *)(uintptr_t)(param[1]), (int)(intValue1 + 2));
   floatPtr2[2] = argInt;
-  return 0;
+  return;
+
 }

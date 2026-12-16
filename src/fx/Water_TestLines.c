@@ -3,7 +3,7 @@
  *
  * Name      : Water_TestLines
  * Module    : fx
- * Signature : uint32_t Water_TestLines(int32_t weight, uint32_t * quat)
+ * Signature : void Water_TestLines(Water * w, WaterLineQuery * q)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t Water_TestLines(int32_t weight, uint32_t * quat)
+void Water_TestLines(Water * w, WaterLineQuery * q)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   float floatValue1;
   float floatValue2;
   int32_t intValue3;
@@ -86,5 +88,6 @@ uint32_t Water_TestLines(int32_t weight, uint32_t * quat)
       localVar_7c = localVar_7c + 1;
     } while (localVar_7c < (int32_t)quat[2]);
   }
-  return 0;
+  return;
+
 }

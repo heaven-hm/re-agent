@@ -95,10 +95,11 @@ def is_safe_scalar_or_ptr_ctype(ctype: str, allow_void: bool = False) -> bool:
     if t == "void":
         return allow_void
     if "*" in t:
-        if t.count("*") > 1:
-            return False
-        base = t.replace("*", "").strip()
-        return base == "void" or base in SAFE_SCALARS
+        base = t.replace("*", "").replace("struct", " ").replace("union", " ")
+        base = re.sub(r"\s+", " ", base).strip()
+        # Recovered IGI-RE signatures use typed pointers to named structs and
+        # typedefs; the bridge passes them as 32-bit guest pointer slots.
+        return base == "void" or base in SAFE_SCALARS or bool(re.fullmatch(r"[A-Za-z_]\w*", base))
     return t in SAFE_SCALARS or t in SAFE_PTR_TYPEDEFS
 
 
@@ -359,7 +360,12 @@ def parse_src_signature(path: Path):
     brace = code.find("\n{")
     if brace < 0:
         return None
-    def_line = code[:brace].strip()
+    head = code[:brace].strip()
+    # IGI-RE signature adapters place a local raw-implementation prototype
+    # before the public typed definition.  Take the last top-level declaration
+    # before the body so the wrapper is parsed as the function signature.
+    decl_end = head.rfind(";")
+    def_line = head[decl_end + 1:].strip() if decl_end >= 0 else head
     body = code[brace + 1 :]
     m = re.match(r"^(?P<ret>.+?)\s+(?P<name>[A-Za-z_]\w*)\s*\((?P<params>.*)\)$", def_line)
     if not m:
@@ -415,10 +421,29 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     for tok in bad_tokens:
         if tok in body:
             return fail(f"uses-{tok}", f"token={tok}", token=tok)
-    # Reject address-of-local-variable escaping or pointer arrays to host stack
+    # Reject address-of-local-variable or local-array escaping to host stack
+    # (guest_call_host mirrors 512B from a host pointer, which smashes smaller locals).
+    param_names = {pn for _, pn in params}
+    local_names: set[str] = set()
+    for line in body.splitlines()[1:]:
+        s = line.strip()
+        if not s or s.startswith(("/*", "//")):
+            continue
+        if not s.endswith(";"):
+            break
+        if re.match(r"^(?:[A-Za-z_][\w\s\*]*?)\b[A-Za-z_]\w*\s*\[[^\]]*\]\s*;$", s):
+            return fail("local-stack-array", s, expression=s[:120])
+        dm = re.match(r"^(?:[A-Za-z_][\w\s\*]*?)\s+([A-Za-z_]\w*)\s*(?:=[^;]*)?;$", s)
+        if dm:
+            local_names.add(dm.group(1))
     host_addr = re.search(r"&(?:localVar_|stack|param\d+)", body)
     if host_addr:
         return fail("takes-host-stack-addr", host_addr.group(0), expression=host_addr.group(0))
+    clean_body = re.sub(r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'", " ", body, flags=re.S)
+    stack_vars = param_names | local_names
+    for am in re.finditer(r"&\s*([A-Za-z_]\w*)", clean_body):
+        if am.group(1) in stack_vars:
+            return fail("takes-host-stack-addr", am.group(0), expression=am.group(0))
     fd = re.search(r"\b(?:float|double)\b", body)
     if fd:
         return fail("uses-float-double", fd.group(0), token=fd.group(0))
@@ -934,8 +959,107 @@ __TRAMP_META__
 static uint64_t g_src_tramp_exec[SRC_TRAMPOLINE_COUNT ? SRC_TRAMPOLINE_COUNT : 1u];
 static int g_src_stats_on = 0;
 static char g_src_stats_path[900] = "build/reports/native_runtime_coverage.json";
+static int g_src_trace_on = 0;
+static char g_src_trace_filter[256] = "";
+static uint64_t g_src_trace_active[SRC_ACTIVE_COUNT ? SRC_ACTIVE_COUNT : 1u];
+static uint64_t g_src_trace_tramp[SRC_TRAMPOLINE_COUNT ? SRC_TRAMPOLINE_COUNT : 1u];
 
 int src_stats_enabled(void) { return g_src_stats_on; }
+static int src_name_eq(const char *a, const char *b, size_t n)
+{
+    if (strlen(a) != n)
+        return 0;
+    for (size_t i = 0; i < n; i++) {
+        int ca = (unsigned char)a[i], cb = (unsigned char)b[i];
+        if (ca >= 'A' && ca <= 'Z') ca += 'a' - 'A';
+        if (cb >= 'A' && cb <= 'Z') cb += 'a' - 'A';
+        if (ca != cb)
+            return 0;
+    }
+    return a[n] == '\0';
+}
+static int src_trace_token_match(const char *tok, size_t len, uint32_t addr, const char *name)
+{
+    while (len && (*tok == ' ' || *tok == '\t')) { tok++; len--; }
+    while (len && (tok[len - 1] == ' ' || tok[len - 1] == '\t')) len--;
+    if (!len)
+        return 0;
+    if (src_name_eq(name, tok, len))
+        return 1;
+    if (len < 32) {
+        char buf[32];
+        memcpy(buf, tok, len);
+        buf[len] = '\0';
+        const char *p = buf;
+        if (p[0] == '0' && (p[1] == 'x' || p[1] == 'X'))
+            p += 2;
+        int all_hex = *p != '\0';
+        for (const char *q = p; *q; q++) {
+            char ch = *q;
+            if (!((ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f') || (ch >= 'A' && ch <= 'F'))) {
+                all_hex = 0;
+                break;
+            }
+        }
+        if (all_hex) {
+            char *end = NULL;
+            unsigned long v = strtoul(p, &end, 16);
+            if (end && *end == '\0' && (uint32_t)v == addr)
+                return 1;
+        }
+    }
+    return 0;
+}
+static int src_trace_match(uint32_t addr, const char *name)
+{
+    if (!g_src_trace_filter[0])
+        return 1;
+    char buf[256];
+    snprintf(buf, sizeof(buf), "%s", g_src_trace_filter);
+    char *p = buf;
+    while (p && *p) {
+        char *comma = strchr(p, ',');
+        size_t len = comma ? (size_t)(comma - p) : strlen(p);
+        if (src_trace_token_match(p, len, addr, name))
+            return 1;
+        if (!comma)
+            break;
+        p = comma + 1;
+    }
+    return 0;
+}
+static void src_trace_active(uint32_t idx, uint32_t addr, const char *name)
+{
+    if (__builtin_expect(!g_src_trace_on, 1))
+        return;
+    if (!src_trace_match(addr, name))
+        return;
+    uint64_t n = idx < SRC_ACTIVE_COUNT ? SRC_STAT_INC(g_src_trace_active[idx]) : 1u;
+    rt_log("native trace: active #%llu %s @ %08X", (unsigned long long)n, name, addr);
+}
+static void src_trace_tramp(uint32_t idx, uint32_t addr, const char *name)
+{
+    if (__builtin_expect(!g_src_trace_on, 1))
+        return;
+    if (!src_trace_match(addr, name))
+        return;
+    uint64_t n = idx < SRC_TRAMPOLINE_COUNT ? SRC_STAT_INC(g_src_trace_tramp[idx]) : 1u;
+    rt_log("native trace: trampoline #%llu %s @ %08X", (unsigned long long)n, name, addr);
+}
+void src_native_set_trace(int enabled, const char *filter)
+{
+    g_src_trace_on = enabled ? 1 : 0;
+    if (g_src_trace_on && filter && *filter)
+        snprintf(g_src_trace_filter, sizeof(g_src_trace_filter), "%s", filter);
+    else
+        g_src_trace_filter[0] = '\0';
+    if (g_src_trace_on) {
+        if (g_src_trace_filter[0])
+            rt_log("native trace: enabled (filter: %s)", g_src_trace_filter);
+        else
+            rt_log("native trace: enabled");
+    }
+}
 static int src_stats_find(uint32_t addr)
 {
     uint32_t lo = 0, hi = g_src_active_meta_count;
@@ -1136,13 +1260,15 @@ void src_stats_write_report(const char *path)
         "    return v ? (void *)(g_mem + v) : NULL;",
         "}",
         "",
-        "static inline int src_should_run(uint32_t addr, const char *name)",
+        "static inline int src_should_run(uint32_t idx, uint32_t addr, const char *name)",
         "{",
         "    if (!g_igi_src_native || addr == g_src_native_decline || addr == g_native_decline ||",
         "        addr < g_src_native_range_lo || addr > g_src_native_range_hi) {",
         "        return 0;",
         "    }",
         "    uint64_t n = ++g_src_native_calls;",
+        "    if (__builtin_expect(g_src_trace_on != 0, 0))",
+        "        src_trace_active(idx, addr, name);",
         "    if (n == 1 || n == 100 || n == 1000 || n == 10000 || n == 100000 || (n % 500000ull) == 0) {",
         '        rt_log("src C11 milestone: %llu native calls (latest: %s @ %08X)",',
         "               (unsigned long long)n, name, addr);",
@@ -1173,7 +1299,7 @@ void src_stats_write_report(const char *path)
         lines.append(f"    if (__builtin_expect(g_src_stats_on != 0, 0)) src_stats_enter({meta_idx}u);")
         # Differential hook: IGI_NATIVE_CHECK / IGI_NATIVE_DUMP (runtime/src/capture.c)
         lines.append(f"    if (__builtin_expect(g_native_hook != 0, 0)) {{ int hr_ = g_native_hook(0x{addr:08X}u, c, esp, ecx, eax, ret); if (hr_ >= 0) return hr_; }}")
-        lines.append(f'    if (!src_should_run(0x{addr:08X}u, "{name}")) {{')
+        lines.append(f'    if (!src_should_run({meta_idx}u, 0x{addr:08X}u, "{name}")) {{')
         lines.append(f'        if (__builtin_expect(g_src_stats_on != 0, 0)) src_stats_fallback({meta_idx}u);')
         lines.append("        return 0;")
         lines.append("    }")
@@ -1249,12 +1375,14 @@ void src_stats_write_report(const char *path)
             lines.append(f"{ret_sig} {callee}({pdecl})")
             lines.append("{")
             lines.append(f"    if (__builtin_expect(g_src_stats_on != 0, 0)) SRC_STAT_INC(g_src_tramp_exec[{tramp_idx}u]);")
+            lines.append(f"    if (__builtin_expect(g_src_trace_on != 0, 0)) src_trace_tramp({tramp_idx}u, 0x{c_addr:08X}u, \"{callee}\");")
             lines.append(f"    uintptr_t args[{len(c_params)}] = {{ {arr_init} }};")
             lines.append(f"    uint32_t rv = guest_call_host(rt_current_ctx(), 0x{c_addr:08X}u, {len(c_params)}, args);")
         else:
             lines.append(f"{ret_sig} {callee}(void)")
             lines.append("{")
             lines.append(f"    if (__builtin_expect(g_src_stats_on != 0, 0)) SRC_STAT_INC(g_src_tramp_exec[{tramp_idx}u]);")
+            lines.append(f"    if (__builtin_expect(g_src_trace_on != 0, 0)) src_trace_tramp({tramp_idx}u, 0x{c_addr:08X}u, \"{callee}\");")
             lines.append(f"    uint32_t rv = guest_call(rt_current_ctx(), 0x{c_addr:08X}u, 0, NULL);")
         rmask = detect_return_mask(funcs[c_addr]) if c_addr in funcs else ""
         if ret_sig == "void *":

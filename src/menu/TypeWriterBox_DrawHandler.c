@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_DrawHandler
  * Module    : menu
- * Signature : uint32_t TypeWriterBox_DrawHandler(int32_t typewriter)
+ * Signature : void TypeWriterBox_DrawHandler(TypeWriterBox * tw)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t TypeWriterBox_DrawHandler(int32_t typewriter)
+void TypeWriterBox_DrawHandler(TypeWriterBox * tw)
 {
+  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(tw));
   int32_t * ptrVal1;
   int32_t intValue2;
   float floatValue3;
@@ -35,7 +36,7 @@ uint32_t TypeWriterBox_DrawHandler(int32_t typewriter)
   int32_t stackInt_108;
   char acStack_100 [256];
 
-  fade = MenuManager_GetFade(*(uint32_t *)(typewriter + 0x44));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(typewriter + 0x44)));
   stackFloat_128 = (float)(fade + -8) * 0.125;
   if (stackFloat_128 <= 0.0) {
     stackFloat_128 = 0.0;
@@ -68,13 +69,13 @@ uint32_t TypeWriterBox_DrawHandler(int32_t typewriter)
               stackFloat_11c = (stackFloat_11c - 128.0) * floatValue3 + 128.0;
             }
           }
-          Text_SetString(fade,ptrVal1[8]);
+          Text_SetString((Text *)(uintptr_t)(fade), (const char *)(uintptr_t)(ptrVal1[8]));
           if (stackInt_130 == 0) {
-            width = Text_GetWidth(fade);
+            width = Text_GetWidth((Text *)(uintptr_t)(fade));
             stackInt_130 = *(int32_t *)(typewriter + 0x28) - width >> 1;
           }
           else if (stackInt_130 < 0) {
-            width = Text_GetWidth(fade);
+            width = Text_GetWidth((Text *)(uintptr_t)(fade));
             stackInt_130 = stackInt_130 + -8 + (*(int32_t *)(typewriter + 0x28) - width);
           }
           else {
@@ -92,19 +93,18 @@ uint32_t TypeWriterBox_DrawHandler(int32_t typewriter)
           if (stackInt_114 == *(int32_t *)(typewriter + 0x60)) {
             Crt_StringCopyBounded(acStack_100,(char *)ptrVal1[8],*(size_t *)(typewriter + 0x68));
             acStack_100[*(int32_t *)(typewriter + 0x68)] = '\0';
-            Text_SetString(fade,acStack_100);
-            Text_DrawAlt(fade);
+            Text_SetString((Text *)(uintptr_t)(fade), (const char *)(uintptr_t)(acStack_100));
+            Text_DrawAlt((Text *)(uintptr_t)(fade));
             if ((*(uint8_t *)(typewriter + 0x70) & 8) != 0) {
-              width = Text_GetWidth(fade);
+              width = Text_GetWidth((Text *)(uintptr_t)(fade));
               stackInt_108 = (int32_t)(int64_t)ROUND(*(float *)(fade + 4));
               stackInt_110 = (int32_t)(int64_t)ROUND(*(float *)(fade + 8));
-              fade = Text_GetHeight(fade);
-              Draw_RectA((float)(width + stackInt_108),(float)stackInt_110,(float)(fade * 3 >> 2),
-                         (float)fade,stackFloat_12c,stackFloat_124,stackFloat_11c,stackFloat_118,0x80000,0);
+              fade = Text_GetHeight((Text *)(uintptr_t)(fade));
+              Draw_RectA((float)((float)(width + stackInt_108)), (float)((float)stackInt_110), (float)((float)(fade * 3 >> 2)), (float)((float)fade), (float)(stackFloat_12c), (float)(stackFloat_124), (float)(stackFloat_11c), (float)(stackFloat_118), (int)(0x80000), (int)(0));
             }
           }
           else {
-            Text_DrawAlt(fade);
+            Text_DrawAlt((Text *)(uintptr_t)(fade));
           }
         }
       }
@@ -116,6 +116,7 @@ uint32_t TypeWriterBox_DrawHandler(int32_t typewriter)
   type = MenuWindow_GetType();
   fade = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(typewriter);
-  MenuWindow_DrawEnd(typewriter,0x3f000000,stackFloat_128,0);
-  return 0;
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(typewriter), (float)(0x3f000000), (float)(stackFloat_128), (int)(0));
+  return;
+
 }

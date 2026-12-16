@@ -21,10 +21,10 @@ int32_t Level_CountTaskIds(void)
   int32_t intValue2;
 
   intValue2 = 0;
-  byId = Task_FindById(0);
+  byId = Task_FindById((int)(0));
   while (byId != 0) {
     intValue2 = intValue2 + 1;
-    byId = Task_FindById(intValue2);
+    byId = Task_FindById((int)(intValue2));
   }
   return intValue2;
 }

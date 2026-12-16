@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_Create
  * Module    : anim
- * Signature : uint32_t SplineObjWaypoint_Create(int32_t weight)
+ * Signature : void SplineObjWaypoint_Create(Waypoint * w)
  * Evidence  : CFG gate FAIL, structural score 0.6, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjWaypoint_Create(int32_t weight)
+void SplineObjWaypoint_Create(Waypoint * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   char charValue1;
   uint16_t uintValue2;
   float floatValue3;
@@ -42,9 +43,9 @@ uint32_t SplineObjWaypoint_Create(int32_t weight)
 
   next = *(int32_t *)(weight + 0x14);
   byteValue6 = false;
-  prev = Task_FindPrev(weight,globalData_00a7a620);
+  prev = Task_FindPrev((Task *)(uintptr_t)(weight), (uint16_t)(globalData_00a7a620));
   if (prev == 0) {
-    prev = Task_FindNext(weight,globalData_00a7a620);
+    prev = Task_FindNext((Task *)(uintptr_t)(weight), (uint16_t)(globalData_00a7a620));
     if (prev == 0) {
       *(char *)(weight + 0x178) = globalData_00567c74;
       charValue1 = globalData_00567c74;
@@ -139,7 +140,7 @@ uint32_t SplineObjWaypoint_Create(int32_t weight)
         stackFloat_8 = floatValue3 * floatValue5;
         stackFloat_4 = stackFloat_4 * floatValue5;
       }
-      prev = Task_FindNext(prev,((uint32_t)(((uint64_t)((int16_t)((uint32_t)floatValue3 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+      prev = Task_FindNext((Task *)(uintptr_t)(prev), (uint16_t)(((uint32_t)(((uint64_t)((int16_t)((uint32_t)floatValue3 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
       if (prev == 0) {
         stackFloat_c = _globalData_0054e5d4 * stackFloat_c;
         stackFloat_8 = _globalData_0054e5d4 * stackFloat_8;
@@ -249,16 +250,17 @@ uint32_t SplineObjWaypoint_Create(int32_t weight)
   *(uint32_t *)(weight + 0x198) = *(uint32_t *)(next + 0x24);
   *(uint8_t *)(weight + 0x1a4) = 0;
   *(uint8_t *)(weight + 0x1a0) = 0;
-  find = VirModel_Find(weight + 0x178);
+  find = VirModel_Find((const char *)(uintptr_t)(weight + 0x178));
   RigidDynCubeObj_Init(globalData_00a44344,weight,find);
   *(uint32_t *)(weight + 0x19c) = globalData_00a44344;
   if (byteValue6) {
-    next = Task_FindNext(weight,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+    next = Task_FindNext((Task *)(uintptr_t)(weight), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
     uintValue2 = *(uint16_t *)(next + 0x1c);
     changedEvent = Param_GetChangedEvent();
     charPtr4 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue2 + (changedEvent & 0xff) * 0x180];
-    find = Task_FindNext(weight,globalData_00a7a620,0);
+    find = Task_FindNext((Task *)(uintptr_t)((Task *)(weight)), (uint16_t)((uint16_t)(globalData_00a7a620)));
     (*charPtr4)(find);
   }
-  return 0;
+  return;
+
 }

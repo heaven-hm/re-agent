@@ -24,13 +24,13 @@ uint32_t Explosion_Spawn(uint32_t position, uint32_t count, uint32_t delay, uint
   float localVar_4;
 
   random = Game_GetRandom();
-  floatValue2 = (long double)Random_Float(random);
+  floatValue2 = (long double)Random_Float((Random *)(uintptr_t)(random));
   localVar_c = (float)(floatValue2 - (long double)0.5);
   random = Game_GetRandom();
-  floatValue2 = (long double)Random_Float(random);
+  floatValue2 = (long double)Random_Float((Random *)(uintptr_t)(random));
   localVar_8 = (float)(floatValue2 - (long double)0.5);
   random = Game_GetRandom();
-  floatValue2 = (long double)Random_Float(random);
+  floatValue2 = (long double)Random_Float((Random *)(uintptr_t)(random));
   localVar_4 = (float)(floatValue2 - (long double)0.3);
   Explosion_New(position,count,delay,unk50,radius,unk58,burnSize,unk68,unk6C,burn,
                  sprite,sound,noiseType,noiseUnk8,noiseRadius,&localVar_c,0x3fc90fdb,0x43880000,

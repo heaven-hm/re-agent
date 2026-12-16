@@ -3,7 +3,7 @@
  *
  * Name      : AnimSound_Open
  * Module    : anim
- * Signature : uint32_t AnimSound_Open(void)
+ * Signature : void AnimSound_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t AnimSound_Open(void)
+void AnimSound_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -33,6 +33,7 @@ uint32_t AnimSound_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),rootType);
   rootType = AnimTrigger_GetFireEvent(AnimSound_Fire);
   TaskType_SetHandler(_globalData_00a83764 & 0xffff,rootType);
-  Script_RegisterConstant(string_TASKTYPE_ANIMSOUND_0054edd4,_globalData_00a83764 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_ANIMSOUND_0054edd4), (int)(_globalData_00a83764 & 0xffff));
+  return;
+
 }

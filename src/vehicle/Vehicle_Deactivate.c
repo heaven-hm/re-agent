@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_Deactivate
  * Module    : vehicle
- * Signature : uint32_t Vehicle_Deactivate(int32_t vector, uint32_t message)
+ * Signature : void Vehicle_Deactivate(Vehicle * v, void * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_Deactivate(int32_t vector, uint32_t message)
+void Vehicle_Deactivate(Vehicle * v, void * msg)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
   int32_t * ptrVal1;
   uint32_t event1;
   uint32_t type;
@@ -49,5 +51,6 @@ uint32_t Vehicle_Deactivate(int32_t vector, uint32_t message)
   event1 = World_GetEvent1();
   type = RigidDynCubeObj_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (type & 0xffff)])(vector,message);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : View_ScaleSize
  * Module    : misc
- * Signature : uint32_t View_ScaleSize(int32_t vector, float * out, float * size, double depth)
+ * Signature : void View_ScaleSize(TransContext * v, float * arg2, const float * arg3, float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,14 @@
  */
 #include "misc.h"
 
-uint32_t View_ScaleSize(int32_t vector, float * out, float * size, double depth)
+void View_ScaleSize(TransContext * v, float * arg2, const float * arg3, float arg4)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  float * out = (float *)igi_ptr((uintptr_t)(arg2));
+  float * size = (float *)igi_ptr((uintptr_t)(arg3));
+  double depth = (double)(arg4);
   *out = *(float *)(vector + 0x48) * *size * (1.0 / depth);
   out[1] = *(float *)(vector + 0x4c) * size[1] * (1.0 / depth);
-  return 0;
+  return;
+
 }

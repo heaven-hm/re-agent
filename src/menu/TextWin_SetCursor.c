@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_SetCursor
  * Module    : menu
- * Signature : uint32_t TextWin_SetCursor(int32_t weight, uint32_t coordX, uint32_t coordY)
+ * Signature : void TextWin_SetCursor(TextWin * w, int x, int y)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t TextWin_SetCursor(int32_t weight, uint32_t coordX, uint32_t coordY)
+void TextWin_SetCursor(TextWin * w, int x, int y)
 {
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
+  uint32_t coordX = (uint32_t)(x);
+  uint32_t coordY = (uint32_t)(y);
   *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x18)))) = coordX;
   *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x1c)))) = coordY;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_SplineNearZ
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_SplineNearZ(int32_t object, int32_t quat)
+ * Signature : void Direct3DRender_SplineNearZ(ModelObj * o, NearZQuery * q)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_SplineNearZ(int32_t object, int32_t quat)
+void Direct3DRender_SplineNearZ(ModelObj * o, NearZQuery * q)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
   uint32_t _stackF_70;
   int64_t longValue1;
   float floatValue2;
@@ -110,7 +112,7 @@ uint32_t Direct3DRender_SplineNearZ(int32_t object, int32_t quat)
     stackFloat_54 = stackFloat_3c;
     stackFloat_50 = stackFloat_38;
     stackFloat_70 = igi_pointer_float(stackFloatPtr_8c);
-    entryOffset = Mesh3D_Exclude();
+    entryOffset = Mesh3D_Exclude((float *)(uintptr_t)((float *)0), (float)((float)0), (void *)(uintptr_t)((void *)0));
     if (((entryOffset == 0) && (floatValue17 = stackFloat_50 - stackFloat_70, floatValue17 <= *(float *)(quat + 8))) &&
        (*(int32_t *)(entryOffset2 + 0x20) == 0)) {
       stackFloat_74 = *(float *)(quat + 8);
@@ -335,8 +337,9 @@ uint32_t Direct3DRender_SplineNearZ(int32_t object, int32_t quat)
         }
       }
       *(float *)(quat + 8) = stackFloat_74;
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

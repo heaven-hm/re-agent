@@ -26,7 +26,7 @@ uint32_t AppMain_RemoveWinProcCallback(int32_t callback)
   while( true ) {
     uintPtr1 = uintPtr3;
     if (uintPtr1 == (uint32_t *)0x0) {
-      Error_Show(string_Unable_to_remove_WinProc_callbac_00541d98);
+      Error_Show((const char *)(uintptr_t)(string_Unable_to_remove_WinProc_callbac_00541d98));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -35,7 +35,7 @@ uint32_t AppMain_RemoveWinProcCallback(int32_t callback)
     uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
     uintPtr2 = uintPtr1;
   }
-  List_Remove(uintPtr2);
+  List_Remove((Node *)(uintptr_t)(uintPtr2));
   uintPtr2[2] = 0;
   return 0;
 }

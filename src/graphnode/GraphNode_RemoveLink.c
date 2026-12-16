@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_RemoveLink
  * Module    : graphnode
- * Signature : uint32_t GraphNode_RemoveLink(int32_t node, int32_t link)
+ * Signature : void GraphNode_RemoveLink(GraphNode * arg1, GraphLink * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "graphnode.h"
 
-uint32_t GraphNode_RemoveLink(int32_t node, int32_t link)
+void GraphNode_RemoveLink(GraphNode * arg1, GraphLink * arg2)
 {
+  int32_t node = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t link = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   int32_t * ptrVal2;
 
@@ -25,10 +27,11 @@ uint32_t GraphNode_RemoveLink(int32_t node, int32_t link)
   do {
     if (*ptrVal2 == link) {
       *((uint32_t *)igi_ptr((uintptr_t)((node + 0x13c + intValue1 * 4)))) = 0;
-      return 0;
+      return;
     }
     intValue1 = intValue1 + 1;
     ptrVal2 = ptrVal2 + 1;
   } while (intValue1 < 0x40);
-  return 0;
+  return;
+
 }

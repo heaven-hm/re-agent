@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_Close
  * Module    : vehicle
- * Signature : uint32_t Vehicle_Close(void)
+ * Signature : void Vehicle_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_Close(void)
+void Vehicle_Close(void)
 {
-  TaskType_Free(globalData_0054e200);
+  TaskType_Free((uint16_t)(globalData_0054e200));
   AreaActivate_RemoveCriteria(globalData_00a76c48);
   TaskEvent_Free(globalData_0054e202);
   TaskEvent_Free(globalData_0054e203);
-  return 0;
+  return;
+
 }

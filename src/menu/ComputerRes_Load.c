@@ -3,7 +3,7 @@
  *
  * Name      : ComputerRes_Load
  * Module    : menu
- * Signature : uint32_t ComputerRes_Load(void)
+ * Signature : void ComputerRes_Load(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ComputerRes_Load(void)
+void ComputerRes_Load(void)
 {
   uint8_t * uintPtr1;
   uint32_t * get;
@@ -30,11 +30,11 @@ uint32_t ComputerRes_Load(void)
   get[1] = uintValue3;
   uintValue3 = Resource_Load(string_LANGUAGE_objectives_res_0053fd28,0);
   get[2] = uintValue3;
-  uintValue3 = Sprite_New(string_LOCAL_computer_font1_fnt_00539588);
+  uintValue3 = Sprite_New((const char *)(uintptr_t)(string_LOCAL_computer_font1_fnt_00539588));
   get[3] = uintValue3;
-  uintValue3 = Sprite_New(string_LOCAL_computer_font3_fnt_0053f524);
+  uintValue3 = Sprite_New((const char *)(uintptr_t)(string_LOCAL_computer_font3_fnt_0053f524));
   get[4] = uintValue3;
-  uintValue3 = Sprite_New(string_LOCAL_computer_font4_fnt_0053fd0c);
+  uintValue3 = Sprite_New((const char *)(uintptr_t)(string_LOCAL_computer_font4_fnt_0053fd0c));
   get[5] = uintValue3;
   Sprite_Load(get + 6,string_COMPUTER_pointer_spr_0053fcf4);
   Sprite_Load(get + 0xc,string_COMPUTER_arrow1_1_spr_0053fcdc);
@@ -77,5 +77,6 @@ uint32_t ComputerRes_Load(void)
     get = get + 6;
     uintPtr4 = uintPtr4 + 1;
   } while ((int32_t)uintPtrPtr5 < 0x53f84c);
-  return 0;
+  return;
+
 }

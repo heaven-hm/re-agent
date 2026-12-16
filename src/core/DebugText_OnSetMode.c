@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_OnSetMode
  * Module    : core
- * Signature : uint32_t DebugText_OnSetMode(void)
+ * Signature : void DebugText_OnSetMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "core.h"
 
-uint32_t DebugText_OnSetMode(void)
+void DebugText_OnSetMode(void)
 {
   if ((globalData_00a5ea75 != '\0') && (globalData_00a5ea74 = 1, globalData_00a5ebd4 != 0)) {
-    Grid_Free((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)));
-    Sprite_Delete(globalData_00a5ebd4);
+    Grid_Free((Grid *)(uintptr_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0))));
+    Sprite_Delete((Sprite *)(uintptr_t)(globalData_00a5ebd4));
     globalData_00a5ebd4 = 0;
     (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)) = 0;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AmmoPickup_Changed
  * Module    : weapon
- * Signature : uint32_t AmmoPickup_Changed(int32_t task)
+ * Signature : void AmmoPickup_Changed(AmmoPickup * t)
  * Evidence  : CFG gate PASS, structural score 0.545, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,23 @@
  */
 #include "weapon.h"
 
-uint32_t AmmoPickup_Changed(int32_t task)
+void AmmoPickup_Changed(AmmoPickup * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   uint32_t world;
   int32_t find;
   long double radius;
 
   Mem_PushMode(1);
-  world = Script_EvalExpr(task + 0x110);
+  world = Script_EvalExpr((const char *)(uintptr_t)(task + 0x110));
   *(uint32_t *)(task + 0x10c) = world;
   Mem_PopMode();
-  find = AmmoType_Find(*(uint32_t *)(task + 0x10c));
+  find = AmmoType_Find((int)(*(uint32_t *)(task + 0x10c)));
   if (find != 0) {
-    find = VirModel_Find(find + 0x148);
+    find = VirModel_Find((const char *)(uintptr_t)(find + 0x148));
     if (find != 0) {
-      RigidDynCubeObj_SetModel(task,find);
+      RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(task), (void **)(uintptr_t)(find));
     }
     if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
       floatValue1 = *(float *)(task + 0xa0);
@@ -55,5 +56,6 @@ uint32_t AmmoPickup_Changed(int32_t task)
     world = DynCubeObj_GetPosition(task);
     Sector_MoveObject(*(uint32_t *)(task + 0x68),task,world);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Detect
  * Module    : world
- * Signature : uint32_t StationaryGun_Detect(int32_t object, uint8_t * matrix)
+ * Signature : void StationaryGun_Detect(StatGun * o, DetectMsg * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_Detect(int32_t object, uint8_t * matrix)
+void StationaryGun_Detect(StatGun * o, DetectMsg * m)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  uint8_t * matrix = (uint8_t *)igi_ptr((uintptr_t)(m));
   if ((((*((int32_t *)igi_ptr((uintptr_t)((matrix + 8)))) == object) || (*((int32_t *)igi_ptr((uintptr_t)((matrix + 8)))) == *((int32_t *)igi_ptr((uintptr_t)((object + 0x208))))))
       || (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0xc)))) == object)) ||
      (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0xc)))) == *((int32_t *)igi_ptr((uintptr_t)((object + 0x208)))))) {
     *matrix = 0;
-    return 0;
+    return;
   }
   *matrix = 1;
-  return 0;
+  return;
+
 }

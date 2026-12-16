@@ -3,7 +3,7 @@
  *
  * Name      : Car_InitWheels
  * Module    : vehicle
- * Signature : uint32_t Car_InitWheels(int32_t count)
+ * Signature : void Car_InitWheels(Car * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_InitWheels(int32_t count)
+void Car_InitWheels(Car * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   int32_t intValue1;
   int32_t intValue2;
   char * charPtr3;
@@ -45,5 +46,6 @@ uint32_t Car_InitWheels(int32_t count)
       intValue2 = intValue2 + 0x1c;
     } while (intValue4 < *(int32_t *)(intValue1 + 0x118));
   }
-  return 0;
+  return;
+
 }

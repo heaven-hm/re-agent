@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_OnScroll
  * Module    : menu
- * Signature : uint32_t ComputerLog_OnScroll(int32_t valueB, int32_t * itemId)
+ * Signature : void ComputerLog_OnScroll(ComputerButtonItem * b, int * id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ComputerLog_OnScroll(int32_t valueB, int32_t * itemId)
+void ComputerLog_OnScroll(ComputerButtonItem * b, int * id)
 {
+  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
+  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(id));
   char charValue1;
   int32_t intValue2;
   uint8_t buttons;
@@ -36,9 +38,10 @@ uint32_t ComputerLog_OnScroll(int32_t valueB, int32_t * itemId)
       else if (((*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x38)))) == 4) && (charValue1 == '\0')) &&
               (*((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) < globalData_005bdd6c + -0xf)) {
         *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) = *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) + 1;
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

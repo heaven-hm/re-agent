@@ -3,7 +3,7 @@
  *
  * Name      : ParticleSystem_Init
  * Module    : fx
- * Signature : uint32_t ParticleSystem_Init(void)
+ * Signature : void ParticleSystem_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t ParticleSystem_Init(void)
+void ParticleSystem_Init(void)
 {
   uint32_t uintValue1;
   uint16_t extraOutVar;
@@ -24,6 +24,7 @@ uint32_t ParticleSystem_Init(void)
   globalData_0054f7b0 = (uint16_t)uintValue1;
   TaskType_SetHandler(uintValue1,4,ParticleSystem_Draw);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f7b0) & 0xFFFFULL))),2,ParticleSystem_Delete);
-  Random_Init(&globalData_00a845f8);
-  return 0;
+  Random_Init((Random *)(uintptr_t)(&globalData_00a845f8));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_CreateHandler
  * Module    : weapon
- * Signature : uint32_t Grenade_CreateHandler(int32_t group)
+ * Signature : void Grenade_CreateHandler(Grenade * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_CreateHandler(int32_t group)
+void Grenade_CreateHandler(Grenade * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float floatValue1;
   uint32_t frames;
   long double radius;
@@ -60,7 +61,8 @@ uint32_t Grenade_CreateHandler(int32_t group)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(group + 0x6c),2);
   frames = Game_GetWorld(group,&stackUint_18,(float)(radius * (long double)floatValue1));
   DynCube_Add(frames);
-  frames = Game_GetCutsceneList(group);
-  QTaskList_Add(frames);
-  return 0;
+  frames = Game_GetCutsceneList();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(frames)), (void *)(uintptr_t)((void *)0));
+  return;
+
 }

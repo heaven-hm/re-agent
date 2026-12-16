@@ -3,7 +3,7 @@
  *
  * Name      : Offscreen_Open
  * Module    : offscreen
- * Signature : uint32_t Offscreen_Open(void)
+ * Signature : int Offscreen_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "offscreen.h"
 
-uint32_t Offscreen_Open(void)
+int Offscreen_Open(void)
 {
   int32_t intValue1;
   uint32_t * uintPtr2;
@@ -28,5 +28,6 @@ uint32_t Offscreen_Open(void)
     uintPtr2 = uintPtr2 + 1;
   }
   globalData_00bcaaa8 = 0;
-  return 1;
+  return (int)(1);
+
 }

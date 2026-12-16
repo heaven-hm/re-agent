@@ -3,7 +3,7 @@
  *
  * Name      : Water_TestPoints
  * Module    : fx
- * Signature : uint32_t Water_TestPoints(int32_t weight, uint32_t * quat)
+ * Signature : void Water_TestPoints(Water * w, WaterPointQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t Water_TestPoints(int32_t weight, uint32_t * quat)
+void Water_TestPoints(Water * w, WaterPointQuery * q)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   double * doublePtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -38,5 +40,6 @@ uint32_t Water_TestPoints(int32_t weight, uint32_t * quat)
       intValue2 = intValue2 + 1;
     } while (intValue2 < (int32_t)quat[1]);
   }
-  return 0;
+  return;
+
 }

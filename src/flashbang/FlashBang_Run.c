@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Run
  * Module    : flashbang
- * Signature : uint32_t FlashBang_Run(int32_t task)
+ * Signature : void FlashBang_Run(FlashBang * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "flashbang.h"
 
-uint32_t FlashBang_Run(int32_t task)
+void FlashBang_Run(FlashBang * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t * uintPtr1;
   int32_t intValue2;
   uint32_t random;
@@ -52,23 +53,21 @@ uint32_t FlashBang_Run(int32_t task)
     stackUint_3c = 0;
     stackFloat_38 = 0.0;
     random = Game_GetRandom();
-    floatValue7 = (long double)Random_Float(random);
+    floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(random));
     stackFloat_38 = (float)((floatValue7 + (long double)1.0) * (long double)1.5 * (long double)4.096e+06 *
                        (long double)9.259259e-06);
     random = Game_GetRandom();
-    floatValue7 = (long double)Random_Float(random);
+    floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(random));
     random = Game_GetRandom();
-    floatValue8 = (long double)Random_Float(random);
-    Particle2D_Add(*(uint32_t *)(intValue2 + 0x38),stackBytes_34,&stackUint_40,
-                   (float)((floatValue7 + (long double)1.0) * (long double)0.25),
-                   (float)(((floatValue8 - (long double)0.5) + (floatValue8 - (long double)0.5)) * (long double)0.043633234
-                          + (long double)0.020362176),0,0x3f800000,0x5a,0x1e);
+    floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(random));
+    Particle2D_Add((Particle2DTask *)(uintptr_t)(*(uint32_t *)(intValue2 + 0x38)), (const Vec3d *)(uintptr_t)(stackBytes_34), (const float *)(uintptr_t)(&stackUint_40), (float)((float)((floatValue7 + (long double)1.0) * (long double)0.25)), (float)((float)(((floatValue8 - (long double)0.5) + (floatValue8 - (long double)0.5)) * (long double)0.043633234
+                          + (long double)0.020362176)), (float)(0), (float)(0x3f800000), (int)(0x5a), (int)(0x1e));
     task = task + -1;
   } while (task != 0);
   random = Level_GetDynamic(string_explo_flash_00540930);
   intValue4 = Sound_Play(random);
   if (intValue4 != 0) {
-    Sound_SetPos(intValue4,uintPtr1);
+    Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(uintPtr1));
   }
   stackUint_1c = 0x13;
   stackUint_18 = 0xffffffff;
@@ -77,7 +76,8 @@ uint32_t FlashBang_Run(int32_t task)
   stackUint_4 = 0;
   stackInt_8 = intValue2;
   stackUintPtr_c = uintPtr1;
-  HumanAI_Broadcast(&stackUint_1c);
-  Task_Delete(intValue2);
-  return 0;
+  HumanAI_Broadcast((AIMessage *)(uintptr_t)(&stackUint_1c));
+  Task_Delete((Task *)(uintptr_t)(intValue2));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_Info
  * Module    : sound
- * Signature : uint32_t SoundDefGroup_Info(int32_t group, int32_t * info)
+ * Signature : void SoundDefGroup_Info(SoundDefGroup * g, SoundInfo * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefGroup_Info(int32_t group, int32_t * info)
+void SoundDefGroup_Info(SoundDefGroup * g, SoundInfo * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t * info = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t intValue1;
   uint32_t infoEvent;
 
@@ -30,5 +32,6 @@ uint32_t SoundDefGroup_Info(int32_t group, int32_t * info)
   if (*info == 0) {
     *info = group + 0x48;
   }
-  return 0;
+  return;
+
 }

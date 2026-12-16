@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_SetTarget
  * Module    : render
- * Signature : uint32_t OffscreenBuffer_SetTarget(int32_t * valueB)
+ * Signature : void OffscreenBuffer_SetTarget(OffscreenBuffer * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBuffer_SetTarget(int32_t * valueB)
+void OffscreenBuffer_SetTarget(OffscreenBuffer * b)
 {
+  int32_t * valueB = (int32_t *)igi_ptr((uintptr_t)(b));
   globalData_00bcaaa0 = *valueB;
   globalData_00bcaaa4 = valueB[1];
   globalData_00bcaac0 = 0;
@@ -24,5 +25,6 @@ uint32_t OffscreenBuffer_SetTarget(int32_t * valueB)
   globalData_00bcaac4 = 0;
   _globalData_00bcaac8 = (float)*valueB;
   _globalData_00bcaacc = (float)valueB[1];
-  return 0;
+  return;
+
 }

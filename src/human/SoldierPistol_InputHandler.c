@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_InputHandler
  * Module    : human
- * Signature : uint32_t SoldierPistol_InputHandler(int32_t human, int32_t message)
+ * Signature : void SoldierPistol_InputHandler(Soldier * h, SoldierInputMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_InputHandler(int32_t human, int32_t message)
+void SoldierPistol_InputHandler(Soldier * h, SoldierInputMsg * msg)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -37,6 +39,7 @@ uint32_t SoldierPistol_InputHandler(int32_t human, int32_t message)
       uintPtr3 = uintPtr3 + 1;
     }
   }
-  SoldierPistol_Update(human);
-  return 0;
+  SoldierPistol_Update((Soldier *)(uintptr_t)(human));
+  return;
+
 }

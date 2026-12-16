@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_GetList
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_GetList(void)
+ * Signature : void * SCameraLens_GetList(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_GetList(void)
+void * SCameraLens_GetList(void)
 {
-  return globalData_0057c18c;
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057c18c)))));
+
 }

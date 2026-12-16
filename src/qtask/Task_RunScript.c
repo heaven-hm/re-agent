@@ -19,13 +19,13 @@ uint32_t Task_RunScript(uint32_t parent, uint32_t path, uint32_t insertHead)
 {
   int32_t intValue1;
 
-  Script_SetSymbolContext(string_Task_New_00539abc,parent);
-  intValue1 = Script_Load(path);
+  Script_SetSymbolContext((const char *)(uintptr_t)(string_Task_New_00539abc), (void *)(uintptr_t)(parent));
+  intValue1 = Script_Load((const char *)(uintptr_t)(path));
   if (intValue1 == 0) {
     return 0;
   }
   ScriptInit(path,1,0,insertHead);
-  Script_Run(intValue1);
-  Script_Free(intValue1);
+  Script_Run((Script *)(uintptr_t)(intValue1));
+  Script_Free((Script *)(uintptr_t)(intValue1));
   return globalData_00a758a8;
 }

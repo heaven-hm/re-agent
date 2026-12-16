@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_Die2Enter
  * Module    : human
- * Signature : uint32_t SoldierPistol_Die2Enter(int32_t param1, int32_t param2)
+ * Signature : void SoldierPistol_Die2Enter(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,28 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_Die2Enter(int32_t param1, int32_t param2)
+void SoldierPistol_Die2Enter(SoldierSM * sm, Soldier * h)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(h));
   int32_t get;
 
-  get = WeaponSlots_Get(param2 + 0x4c4,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(param2 + 0x4c4), (int)(0));
   if (get != 0) {
     Weapon_Drop(get);
-    WeaponSlots_Set(param2 + 0x4c4,0,0);
+    WeaponSlots_Set((Task **)(uintptr_t)(param2 + 0x4c4), (int)(0), (Task *)(uintptr_t)(0));
   }
-  Weapon_DeleteAll(param2);
+  Weapon_DeleteAll((Task *)(uintptr_t)(param2));
   *(uint8_t *)(param2 + 0x33d) = 0;
   *(uint8_t *)(param2 + 0x696) = 1;
   Anim_Play(param2 + 0x68,0,0x1d,0,0);
-  Soldier_GetDeathVelocity(param2 + 0xd38,param2,*(uint32_t *)(param2 + 0xcf8),0x1d);
-  HumanViewCam(param2,3);
-  HumanView_LockPitch(*(uint32_t *)(param2 + 0x4ec));
-  Human_FreezeView(param2);
-  Human_Say(param2,string_ai_death_0053e640,4);
-  Human_DisableLook(param2);
+  Soldier_GetDeathVelocity((double *)(uintptr_t)(param2 + 0xd38), (Human *)(uintptr_t)(param2), (int)(*(uint32_t *)(param2 + 0xcf8)), (int)(0x1d));
+  HumanViewCam((Human *)(uintptr_t)(param2), (int)(3));
+  HumanView_LockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(param2 + 0x4ec)));
+  Human_FreezeView((Human *)(uintptr_t)(param2));
+  Human_Say((Human *)(uintptr_t)(param2), (const char *)(uintptr_t)(string_ai_death_0053e640), (int)(4));
+  Human_DisableLook((Human *)(uintptr_t)(param2));
   *(CodePointer **)(param1 + 0x14) = SoldierPistol_DieUpdate;
-  return 0;
+  return;
+
 }

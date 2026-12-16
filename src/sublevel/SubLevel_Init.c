@@ -3,7 +3,7 @@
  *
  * Name      : SubLevel_Init
  * Module    : sublevel
- * Signature : uint32_t SubLevel_Init(void)
+ * Signature : void SubLevel_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sublevel.h"
 
-uint32_t SubLevel_Init(void)
+void SubLevel_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -35,8 +35,9 @@ uint32_t SubLevel_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005c8a90) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(SubLevel_Load);
   TaskType_SetHandler(globalData_005c8a90,rootType);
-  globalData_005c8a94 = ParamTable_New(1);
+  globalData_005c8a94 = ParamTable_New((int)(1));
   rootType = Param_String256(7,0);
   ParamTable_Add(globalData_005c8a94,localVar_120,localVar_100,rootType);
-  return 0;
+  return;
+
 }

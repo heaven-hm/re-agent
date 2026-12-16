@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_SetTextures
  * Module    : render
- * Signature : uint32_t TerrainMesh_SetTextures(int32_t task)
+ * Signature : void TerrainMesh_SetTextures(Terrain * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t TerrainMesh_SetTextures(int32_t task)
+void TerrainMesh_SetTextures(Terrain * t)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   globalData_00c30060 = *((uint32_t *)igi_ptr((uintptr_t)((task + 0xdbc))));
-  return 0;
+  return;
+
 }

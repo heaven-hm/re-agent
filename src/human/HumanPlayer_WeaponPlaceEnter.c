@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponPlaceEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponPlaceEnter(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WeaponPlaceEnter(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,12 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponPlaceEnter(int32_t stateMachine, int32_t human)
+void HumanPlayer_WeaponPlaceEnter(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   *(uint8_t *)(human + 0x4d1) = 1;
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponPlaceRun;
-  return 0;
+  return;
+
 }

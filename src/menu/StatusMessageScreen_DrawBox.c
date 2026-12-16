@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_DrawBox
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_DrawBox(int32_t text, int32_t index, double coordX, double coordY, uint32_t flags)
+ * Signature : void StatusMessageScreen_DrawBox(StatusMessageScreen * s, int i, float x, float y, int arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_DrawBox(int32_t text, int32_t index, double coordX, double coordY, uint32_t flags)
+void StatusMessageScreen_DrawBox(StatusMessageScreen * s, int i, float x, float y, int arg5)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t index = (int32_t)(i);
+  double coordX = (double)(x);
+  double coordY = (double)(y);
+  uint32_t flags = (uint32_t)(arg5);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -78,7 +83,7 @@ uint32_t StatusMessageScreen_DrawBox(int32_t text, int32_t index, double coordX,
     floatValue4 = 37.0;
   }
   else {
-    intValue6 = Sprite_Height(*(int32_t *)(text + 0x3c));
+    intValue6 = Sprite_Height((Sprite *)(uintptr_t)(*(int32_t *)(text + 0x3c)));
     floatValue4 = (float)intValue6;
   }
   globalData_00a84a50 = 0;
@@ -90,7 +95,7 @@ uint32_t StatusMessageScreen_DrawBox(int32_t text, int32_t index, double coordX,
   floatValue4 = coordY - floatValue2;
   floatValue1 = floatValue1 + coordX + 117.5;
   floatValue2 = floatValue2 + coordY;
-  Draw_RectAZ(floatValue5,floatValue4,floatValue1 - floatValue5,floatValue2 - floatValue4,0,0,0,0x3ea8f5c3,0x3f800000,0x80000,flags);
+  Draw_RectAZ((float)(floatValue5), (float)(floatValue4), (float)(floatValue1 - floatValue5), (float)(floatValue2 - floatValue4), (float)(0), (float)(0), (float)(0), (float)(0x3ea8f5c3), (float)(0x3f800000), (int)(0x80000), (int)(flags));
   localVar_9c = 0;
   localVar_98 = 0x3f000000;
   localVar_94 = 0;
@@ -166,5 +171,6 @@ uint32_t StatusMessageScreen_DrawBox(int32_t text, int32_t index, double coordX,
   localVar_c0 = flags;
   localVar_bc = 5;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_c8);
-  return 0;
+  return;
+
 }

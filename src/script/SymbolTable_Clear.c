@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Clear
  * Module    : script
- * Signature : uint32_t SymbolTable_Clear(int32_t * table)
+ * Signature : void SymbolTable_Clear(SymbolTable * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Clear(int32_t * table)
+void SymbolTable_Clear(SymbolTable * arg1)
 {
+  int32_t * table = (int32_t *)igi_ptr((uintptr_t)(arg1));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -29,17 +30,18 @@ uint32_t SymbolTable_Clear(int32_t * table)
       uintPtr1 = *(uint32_t **)(intValue3 + *table);
       for (uintPtr2 = (uint32_t *)**(uint32_t **)(intValue3 + *table); uintPtr2 != (uint32_t *)0x0;
           uintPtr2 = (uint32_t *)*uintPtr2) {
-        List_Remove(uintPtr1);
+        List_Remove((Node *)(uintptr_t)(uintPtr1));
         if (uintPtr1[3] != 0) {
-          Mem_Free(uintPtr1[3]);
+          Mem_Free((void *)(uintptr_t)(uintPtr1[3]));
           uintPtr1[3] = 0;
         }
-        Mem_Free(uintPtr1);
+        Mem_Free((void *)(uintptr_t)(uintPtr1));
         uintPtr1 = uintPtr2;
       }
       localVar_4 = localVar_4 + 1;
       intValue3 = intValue3 + 0xc;
     } while (localVar_4 < (uint32_t)table[1]);
   }
-  return 0;
+  return;
+
 }

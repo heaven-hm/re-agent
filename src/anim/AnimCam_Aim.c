@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Aim
  * Module    : anim
- * Signature : uint32_t AnimCam_Aim(int32_t param1)
+ * Signature : void AnimCam_Aim(AnimCam * c)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Aim(int32_t param1)
+void AnimCam_Aim(AnimCam * c)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(c));
   double doubleValue1;
   double doubleValue2;
   float floatValue3;
@@ -97,7 +98,7 @@ uint32_t AnimCam_Aim(int32_t param1)
     }
   }
   else {
-    byId = Task_FindById(*(int32_t *)(param1 + 0x108));
+    byId = Task_FindById((int)(*(int32_t *)(param1 + 0x108)));
     if (byId != 0) {
       localVar_10 = 0;
       if (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4) != (CodePointer *)0x0) {
@@ -132,7 +133,7 @@ uint32_t AnimCam_Aim(int32_t param1)
     }
   }
   if ((-1 < *(int32_t *)(param1 + 0x10c)) &&
-     (byId = Task_FindById(*(int32_t *)(param1 + 0x10c)), byId != 0)) {
+     (byId = Task_FindById((int)(*(int32_t *)(param1 + 0x10c))), byId != 0)) {
     localVar_10 = 0;
     if (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4) != (CodePointer *)0x0) {
       (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4))(byId,localVar_60);
@@ -208,7 +209,7 @@ label_005294b0:
   stackFloat_84 = stackFloat_160;
   stackFloat_80 = localVar_13c[0];
   stackFloat_e8 = localVar_13c[1];
-  Matrix_SetRotX(&stackFloat_e0,0xbfc90fdb);
+  Matrix_SetRotX((Matrix *)(uintptr_t)(&stackFloat_e0), (float)(0xbfc90fdb));
   stackFloat_10c = stackFloat_80;
   stackFloat_114 = stackFloat_88;
   stackFloat_110 = stackFloat_84;
@@ -290,5 +291,6 @@ label_005294b0:
   *(double *)(param1 + 0x148) = doubleValue1 + doubleValue2;
   *(double *)(param1 + 0x150) = *(double *)(param1 + 0x168) + *(double *)(param1 + 0x150);
   *(double *)(param1 + 0x158) = *(double *)(param1 + 0x170) + *(double *)(param1 + 0x158);
-  return 0;
+  return;
+
 }

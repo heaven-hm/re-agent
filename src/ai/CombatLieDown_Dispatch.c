@@ -23,13 +23,13 @@ uint32_t CombatLieDown_Dispatch(int32_t param1, int32_t param2)
 
   intValue1 = *(int32_t *)(param2 + 0x28);
   Debug_Log(param1,0xffffffff,string_Combat_Liedown_00541844);
-  AICombat_Update(param1,intValue1 + 8);
+  AICombat_Update((HumanAI *)(uintptr_t)(param1), (CombatData *)(uintptr_t)(intValue1 + 8));
   if (*(int32_t *)(param1 + 0x3de4) == 0) {
 switchTable_0048c622_caseD_7:
-    HumanAI_EndAction(param1,param2);
+    HumanAI_EndAction((HumanAI *)(uintptr_t)(param1), (AIAction *)(uintptr_t)(param2));
     return 0;
   }
-  HumanAI_SetChannel(param1,2,0x3f800000);
+  HumanAI_SetChannel((HumanAI *)(uintptr_t)(param1), (int)(2), (float)(0x3f800000));
   if (*(CodePointer **)(param2 + 0x24) != (CodePointer *)0x0) {
     charValue2 = (**(CodePointer **)(param2 + 0x24))(param1,param2);
     if (charValue2 == '\0') {
@@ -38,19 +38,19 @@ switchTable_0048c622_caseD_7:
     *(uint32_t *)(param2 + 0x24) = 0;
     return 0;
   }
-  charValue2 = HumanAI_InPose(param1,2);
+  charValue2 = HumanAI_InPose((HumanAI *)(uintptr_t)(param1), (int)(2));
   if (charValue2 == '\0') {
-    HumanAI_InPose(param1,3);
+    HumanAI_InPose((HumanAI *)(uintptr_t)(param1), (int)(3));
     Debug_Log(param1,0xffffffff,string_Waiting_for_liedown_state_00541828);
     return 0;
   }
   if (*(double *)(param1 + 0x3db8) < 0.0) {
 switchTable_0048c622_caseD_3:
-    HumanAI_SetChannel(param1,2,0);
+    HumanAI_SetChannel((HumanAI *)(uintptr_t)(param1), (int)(2), (float)(0));
     AIAction_SetStep(param1,param2,AICombat_EnterStand,0);
     return 0;
   }
-  uintValue3 = AICombat_Decide(param1,intValue1 + 8);
+  uintValue3 = AICombat_Decide((HumanAI *)(uintptr_t)(param1), (CombatData *)(uintptr_t)(intValue1 + 8));
   switch(igi_float_bits(uintValue3)) {
   case 0u:
     AIAction_SetStep(param1,param2,0,AICombat_LieDownReload);
@@ -59,25 +59,25 @@ switchTable_0048c622_caseD_3:
     Debug_Log(param1,0xffffffff,string_liedown_throw_grenade_00541810);
     return 0;
   case 1073741824u:
-    HumanAI_GetTargetPos(param1 + 0x3e88,param1);
-    AICombat_StartBurst(param1,*(uint8_t *)(intValue1 + 0x28));
+    HumanAI_GetTargetPos((Vec3d *)(uintptr_t)(param1 + 0x3e88), (HumanAI *)(uintptr_t)(param1));
+    AICombat_StartBurst((HumanAI *)(uintptr_t)(param1), (char)(*(uint8_t *)(intValue1 + 0x28)));
     *(uint8_t *)(intValue1 + 0x28) = 0;
     AIAction_SetStep(param1,param2,0,AICombat_LieDownFire);
     return 0;
   case 1077936128u:
     goto switchTable_0048c622_caseD_3;
   case 1082130432u:
-    HumanAI_SetChannel(param1,2,0);
+    HumanAI_SetChannel((HumanAI *)(uintptr_t)(param1), (int)(2), (float)(0));
     AIAction_SetStep(param1,param2,AICombat_EnterStand,0);
     AIAction_SetStep(param1,param2,AICombat_EnterReposition,0);
     return 0;
   case 1084227584u:
-    HumanAI_SetChannel(param1,2,0);
+    HumanAI_SetChannel((HumanAI *)(uintptr_t)(param1), (int)(2), (float)(0));
     AIAction_SetStep(param1,param2,AICombat_EnterStand,0);
     AIAction_SetStep(param1,param2,AICombat_EnterFollow,0);
     return 0;
   case 1086324736u:
-    HumanAI_SetChannel(param1,2,0);
+    HumanAI_SetChannel((HumanAI *)(uintptr_t)(param1), (int)(2), (float)(0));
     AIAction_SetStep(param1,param2,AICombat_EnterStand,0);
     AIAction_SetStep(param1,param2,AICombat_EnterLookForTarget,0);
     return 0;

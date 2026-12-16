@@ -3,7 +3,7 @@
  *
  * Name      : Timer_Open
  * Module    : qtask
- * Signature : uint32_t Timer_Open(void)
+ * Signature : void Timer_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t Timer_Open(void)
+void Timer_Open(void)
 {
   _globalData_005c8e34 = GetTickCount();
-  return 0;
+  return;
+
 }

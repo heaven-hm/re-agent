@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_ThrowUpdate
  * Module    : human
- * Signature : uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
+ * Signature : void Soldier_ThrowUpdate(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
+void Soldier_ThrowUpdate(SoldierSM * sm, Soldier * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   float floatValue1;
   float floatValue2;
   uint32_t uintValue3;
@@ -41,7 +43,7 @@ uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
     charPtr5 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x74);
     *(CodePointer **)(stateMachine + 0x14) = charPtr5;
     (*charPtr5)(stateMachine,human);
-    return 0;
+    return;
   }
   if ((uintValue3 & 0x10000) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -49,7 +51,7 @@ uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
     charPtr5 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x78);
     *(CodePointer **)(stateMachine + 0x14) = charPtr5;
     (*charPtr5)(stateMachine,human);
-    return 0;
+    return;
   }
   if ((uintValue3 & 0x20000) != 0) {
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
@@ -57,18 +59,18 @@ uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
     charPtr5 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x80);
     *(CodePointer **)(stateMachine + 0x14) = charPtr5;
     (*charPtr5)(stateMachine,human);
-    return 0;
+    return;
   }
-  target = AI_HasTarget(intValue4);
+  target = AI_HasTarget((HumanAI *)(uintptr_t)(intValue4));
   if ((target == 1) && (*(int32_t *)(human + 0x538) == 0xb)) {
-    target = Anim_GetId(human + 0x68,0);
+    target = Anim_GetId((BoneObj *)(uintptr_t)(human + 0x68), (int)(0));
     if ((*(int32_t *)(human + 0x53c) == target) && (*(char *)(human + 0xd18) == '\0')) {
       random = Game_GetRandom();
-      floatValue8 = (long double)Random_Float(random);
+      floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(random));
       floatValue1 = *(float *)(intValue4 + 0x3d9c);
       floatValue2 = *(float *)(intValue4 + 0x3d98);
       random = Game_GetRandom();
-      floatValue9 = (long double)Random_Float(random);
+      floatValue9 = (long double)Random_Float((Random *)(uintptr_t)(random));
       target = *(int32_t *)(human + 0x70);
       stackUint_54 = (uint32_t)
                   (int64_t)
@@ -77,9 +79,8 @@ uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
       stackDouble_40 = (double)(*(float *)(target + 0x858) + (float)*(double *)(human + 0x20));
       stackDouble_38 = (double)(*(float *)(target + 0x85c) + (float)*(double *)(human + 0x28));
       stackDouble_30 = (double)(*(float *)(target + 0x860) + (float)*(double *)(human + 0x30));
-      AI_AimThrow(stackBytes_28,stackBytes_4c,intValue4,&stackDouble_40,
-                  (float)(floatValue8 * (long double)floatValue1 + (long double)floatValue2));
-      random = WeaponType_Find(*(uint32_t *)(uintptr_t)(int64_t)((intValue4 + 0x3e04)),stackUint_54);
+      AI_AimThrow((Matrix *)(uintptr_t)(stackBytes_28), (float *)(uintptr_t)(stackBytes_4c), (ViewObj *)(uintptr_t)(intValue4), (const double *)(uintptr_t)(&stackDouble_40), (float)((float)(floatValue8 * (long double)floatValue1 + (long double)floatValue2)));
+      random = WeaponType_Find((int)((int)(*(uint32_t *)(uintptr_t)(int64_t)((intValue4 + 0x3e04)))));
       random = Level_GetDynamic(human,&stackDouble_40,stackBytes_28,stackBytes_4c,random);
       Grenade_Throw(random);
       *(uint8_t *)(human + 0xd18) = 1;
@@ -92,7 +93,7 @@ uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
       charPtr5 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x28);
       *(CodePointer **)(stateMachine + 0x14) = charPtr5;
       (*charPtr5)(stateMachine,human);
-      return 0;
+      return;
     }
     *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
     *(uint32_t *)(stateMachine + 0x10) = 0;
@@ -100,5 +101,6 @@ uint32_t Soldier_ThrowUpdate(int32_t stateMachine, int32_t human)
     *(CodePointer **)(stateMachine + 0x14) = charPtr5;
     (*charPtr5)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

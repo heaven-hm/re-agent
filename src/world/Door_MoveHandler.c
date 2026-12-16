@@ -3,7 +3,7 @@
  *
  * Name      : Door_MoveHandler
  * Module    : world
- * Signature : uint32_t Door_MoveHandler(int32_t data, int32_t * message)
+ * Signature : void Door_MoveHandler(Door * d, MoveArg * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Door_MoveHandler(int32_t data, int32_t * message)
+void Door_MoveHandler(Door * d, MoveArg * msg)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   double * doublePtr1;
   float floatValue2;
   int32_t intValue3;
@@ -84,7 +86,7 @@ uint32_t Door_MoveHandler(int32_t data, int32_t * message)
     floatPtr6 = floatPtr6 + 1;
     floatPtr5 = floatPtr5 + 1;
   }
-  Door_Place(data);
+  Door_Place((Door *)(uintptr_t)(data));
   floatPtr6 = (float *)(data + 0x110);
   localVar_30[0] = *floatPtr6;
   localVar_30[1] = *(float *)(data + 0x114);
@@ -133,6 +135,7 @@ uint32_t Door_MoveHandler(int32_t data, int32_t * message)
     floatPtr6 = floatPtr6 + 1;
     floatPtr5 = floatPtr5 + 1;
   }
-  Door_MoveChildren(data);
-  return 0;
+  Door_MoveChildren((Door *)(uintptr_t)(data));
+  return;
+
 }

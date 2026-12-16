@@ -3,7 +3,7 @@
  *
  * Name      : AIActivate_Start
  * Module    : ai
- * Signature : uint32_t AIActivate_Start(int32_t * aiState, int32_t valueA)
+ * Signature : void AIActivate_Start(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIActivate_Start(int32_t * aiState, int32_t valueA)
+void AIActivate_Start(HumanAI * ai, AIAction * a)
 {
+  int32_t * aiState = (int32_t *)igi_ptr((uintptr_t)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   bool byteValue1;
   int32_t * ptrVal2;
   char claimed;
@@ -32,29 +34,29 @@ uint32_t AIActivate_Start(int32_t * aiState, int32_t valueA)
   byteValue1 = false;
   byId2 = 0;
   if (*(int32_t *)(intValue6 + 8) == aiState[0xeb0]) {
-    byId2 = Task_FindById(aiState[0xeb1]);
+    byId2 = Task_FindById((int)(aiState[0xeb1]));
     if (byId2 == 0) {
-      Warning_Show(string_Level_QTask_ID_d_not_defined_00541bb8,ptrVal2[0xeb1]);
+      Warning_Show((const char *)(uintptr_t)(string_Level_QTask_ID_d_not_defined_00541bb8), ptrVal2[0xeb1]);
       *(uint32_t *)(intValue6 + 0xc) = 0xffffffff;
-      return 0;
+      return;
     }
     byteValue1 = true;
   }
-  byId = Task_FindById(*(uint32_t *)(intValue6 + 8));
+  byId = Task_FindById((int)(*(uint32_t *)(intValue6 + 8)));
   if (byId == 0) {
-    Warning_Show(string_Level_QTask_ID_d_not_defined_00541bb8,*(uint32_t *)(intValue6 + 8));
+    Warning_Show((const char *)(uintptr_t)(string_Level_QTask_ID_d_not_defined_00541bb8), *(uint32_t *)(intValue6 + 8));
     *(uint32_t *)(intValue6 + 0xc) = 0xffffffff;
-    return 0;
+    return;
   }
   *(uint32_t *)(intValue6 + 0xc) = 0xffffffff;
   *(uint32_t *)(intValue6 + 0x10) = 0xffffffff;
-  claimed = AIClaim_IsClaimed(byId);
+  claimed = AIClaim_IsClaimed((void *)(uintptr_t)(byId));
   if (claimed == '\0') {
-    if ((byteValue1) && (claimed = AIClaim_IsClaimed(byId2), claimed != '\0')) {
-      return 0;
+    if ((byteValue1) && (claimed = AIClaim_IsClaimed((void *)(uintptr_t)(byId2)), claimed != '\0')) {
+      return;
     }
     type = RigidDynCubeObj_GetType();
-    claimed = TaskType_IsA(*(uint16_t *)(byId + 0x1c),type);
+    claimed = TaskType_IsA((uint16_t)(*(uint16_t *)(byId + 0x1c)), (uint16_t)(type));
     if ((claimed != '\0') &&
        (AIGraph_FindNearest(&aiState,ptrVal2[0xedb],byId + 0x20), aiState != (int32_t *)0x0)) {
       valueA = -1;
@@ -68,13 +70,14 @@ uint32_t AIActivate_Start(int32_t * aiState, int32_t valueA)
           *(int32_t *)(intValue6 + 0x10) = valueA;
         }
       }
-      intValue6 = AIClaim_Set(byId,1);
+      intValue6 = AIClaim_Set((void *)(uintptr_t)(byId), (char)(1));
       ptrVal2[0xeac] = intValue6;
       if (byteValue1) {
-        intValue6 = AIClaim_Set(byId2,1);
+        intValue6 = AIClaim_Set((void *)(uintptr_t)(byId2), (char)(1));
         ptrVal2[0xead] = intValue6;
       }
     }
   }
-  return 0;
+  return;
+
 }

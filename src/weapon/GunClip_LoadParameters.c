@@ -23,11 +23,11 @@ uint32_t GunClip_LoadParameters(int32_t param1, uint32_t * param2)
   uint32_t * uintPtr4;
   uint32_t * uintPtr5;
 
-  listeners = Camera_GetListeners(param1);
-  QTaskList_Add(listeners);
-  find = VirModel_Find(*param2);
+  listeners = Camera_GetListeners();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(listeners)), (void *)(uintptr_t)((void *)0));
+  find = VirModel_Find((const char *)(uintptr_t)(*param2));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*param2);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *param2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );

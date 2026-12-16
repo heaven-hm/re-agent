@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_ParamsChanged
  * Module    : human
- * Signature : uint32_t HumanAI_ParamsChanged(int32_t * aiState)
+ * Signature : void HumanAI_ParamsChanged(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_ParamsChanged(int32_t * aiState)
+void HumanAI_ParamsChanged(HumanAI * ai)
 {
+  int32_t * aiState = (int32_t *)igi_ptr((uintptr_t)(ai));
   int32_t * ptrVal1;
   int32_t find;
   uint32_t position;
 
   ptrVal1 = aiState;
   globalData_005bda58 = aiState;
-  find = Script_EvalExpr((int32_t)aiState + 0x3d15);
+  find = Script_EvalExpr((const char *)(uintptr_t)((int32_t)aiState + 0x3d15));
   ptrVal1[0xf4e] = find;
   if (ptrVal1[0xf1c] != 0) {
-    Script_Free(ptrVal1[0xf1c]);
+    Script_Free((Script *)(uintptr_t)(ptrVal1[0xf1c]));
     ptrVal1[0xf1c] = 0;
   }
-  find = Task_GetId(ptrVal1);
+  find = Task_GetId((Task *)(uintptr_t)(ptrVal1));
   if (find != -1) {
-    position = Task_GetId(ptrVal1);
+    position = Task_GetId((Task *)(uintptr_t)(ptrVal1));
     Game_DataSymbolLoad(ptrVal1 + 0xedc,string_MISSION_AI_d_qsc_0053de84,position);
-    find = Script_Load(ptrVal1 + 0xedc);
+    find = Script_Load((const char *)(uintptr_t)(ptrVal1 + 0xedc));
     ptrVal1[0xf1c] = find;
     ptrVal1[0x237] = 0;
   }
   if (ptrVal1[0xeda] != -1) {
-    find = Graph_Find(ptrVal1[0xeda]);
+    find = Graph_Find((int)(ptrVal1[0xeda]));
     ptrVal1[0xedb] = find;
     if (find == 0) {
-      position = Task_GetId(ptrVal1,ptrVal1[0xeda]);
-      Warning_Show(string_HumanAI_d_has_AIGraph_ID_d_0053de40,position);
+      position = Task_GetId((Task *)(uintptr_t)((Task *)(ptrVal1)));
+      Warning_Show((const char *)(uintptr_t)(string_HumanAI_d_has_AIGraph_ID_d_0053de40), position);
     }
     else {
       position = DynCubeObj_GetPosition(ptrVal1[5]);
       AIGraph_FindNearest(&aiState,ptrVal1[0xedb],position);
       if (aiState == (int32_t *)0x0) {
-        position = Task_GetId(ptrVal1,ptrVal1[0xeda]);
-        Warning_Show(string_HumanAI_d_couldn_t_find_closes_0053de0c,position);
+        position = Task_GetId((Task *)(uintptr_t)((Task *)(ptrVal1)));
+        Warning_Show((const char *)(uintptr_t)(string_HumanAI_d_couldn_t_find_closes_0053de0c), position);
       }
       else {
         if (ptrVal1[0xf8b] != *aiState) {
           position = DynCubeObj_GetPosition(ptrVal1[5]);
-          find = NodeGrid_Place(ptrVal1 + 0xfa9,ptrVal1 + 0xfaa,ptrVal1 + 0xfac,ptrVal1[0xedb],*aiState
-                                 ,position);
+          find = NodeGrid_Place((int *)(uintptr_t)(ptrVal1 + 0xfa9), (int *)(uintptr_t)(ptrVal1 + 0xfaa), (double *)(uintptr_t)(ptrVal1 + 0xfac), (Graph *)(uintptr_t)(ptrVal1[0xedb]), (int)(*aiState), (const double *)(uintptr_t)(position));
           ptrVal1[0xfa8] = find;
         }
         ptrVal1[0xf8b] = *aiState;
@@ -63,9 +63,10 @@ uint32_t HumanAI_ParamsChanged(int32_t * aiState)
     }
   }
   position = Human_GetMaskType(4,8);
-  position = Human_GetTeam(ptrVal1[5],6,position);
+  position = Human_GetTeam((Human *)(uintptr_t)((Human *)(ptrVal1[5])));
   AIDetector_Init(ptrVal1 + 0x57e,position);
   *((uint8_t *)igi_ptr((uintptr_t)((ptrVal1 + 0xe8a)))) = 1;
-  HumanAIConfig_Apply(ptrVal1);
-  return 0;
+  HumanAIConfig_Apply((HumanAI *)(uintptr_t)(ptrVal1));
+  return;
+
 }

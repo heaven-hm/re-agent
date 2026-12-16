@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_CreateHandler
  * Module    : object
- * Signature : uint32_t MagicObj_CreateHandler(int32_t object, uint32_t * arg)
+ * Signature : void MagicObj_CreateHandler(MagicObj * o, MagicCreateArg * arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t MagicObj_CreateHandler(int32_t object, uint32_t * arg)
+void MagicObj_CreateHandler(MagicObj * o, MagicCreateArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   uint32_t uintValue2;
   int32_t find;
@@ -25,9 +27,9 @@ uint32_t MagicObj_CreateHandler(int32_t object, uint32_t * arg)
   uint32_t * uintPtr6;
   long double radius;
 
-  find = VirModel_Find(*arg);
+  find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
-    Warning_Show(string_VirModel_s_not_available_0053badc,*arg);
+    Warning_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
   }
   RigidDynCubeObj_Init(arg[1],object,find);
   if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
@@ -76,5 +78,6 @@ uint32_t MagicObj_CreateHandler(int32_t object, uint32_t * arg)
   if (find != 0) {
     RigidDynCubeObj_CreateMagicObjs(object,object,uintValue2);
   }
-  return 0;
+  return;
+
 }

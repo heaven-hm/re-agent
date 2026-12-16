@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Open
  * Module    : camera
- * Signature : uint32_t Camera_Open(void)
+ * Signature : void Camera_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t Camera_Open(void)
+void Camera_Open(void)
 {
   globalData_00548644 = TaskEvent_Alloc(0);
-  globalData_00a54690 = QTaskList_New(0x100);
-  return 0;
+  globalData_00a54690 = QTaskList_New((int)(0x100));
+  return;
+
 }

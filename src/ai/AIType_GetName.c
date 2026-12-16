@@ -3,7 +3,7 @@
  *
  * Name      : AIType_GetName
  * Module    : ai
- * Signature : uint8_t * AIType_GetName(int32_t type)
+ * Signature : const char * AIType_GetName(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "ai.h"
 
-uint8_t * AIType_GetName(int32_t type)
+const char * AIType_GetName(int arg1)
 {
-  return (&globalPointer_string_AITYPE_RPG_0053c9c0)[type];
+  int32_t type = (int32_t)(arg1);
+  return (const char *)((&globalPointer_string_AITYPE_RPG_0053c9c0)[type]);
+
 }

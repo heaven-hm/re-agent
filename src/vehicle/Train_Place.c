@@ -3,7 +3,7 @@
  *
  * Name      : Train_Place
  * Module    : vehicle
- * Signature : uint32_t Train_Place(double task, int32_t quiet)
+ * Signature : void Train_Place(Train * t, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_Place(double task, int32_t quiet)
+void Train_Place(Train * t, int arg2)
 {
+  double task = (double)igi_guest_addr((const void *)(t));
+  int32_t quiet = (int32_t)(arg2);
   float floatValue1;
   int32_t * ptrVal2;
   char charValue3;
@@ -61,7 +63,7 @@ uint32_t Train_Place(double task, int32_t quiet)
   double localVar_1f0;
   double localVar_1e8;
 
-  child = Task_FindChild(task,globalData_0057bcb8);
+  child = Task_FindChild((Task *)(uintptr_t)(task), (uint16_t)(globalData_0057bcb8));
   localVar_2b8 = (float *)(uintptr_t)(int64_t)((*(float *)igi_ptr((uintptr_t)((intptr_t)task + 0x770)) * 4096.0));
   localVar_2b4 = *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0x774)) * 4096.0;
   if (*(char *)(uintptr_t)(int64_t)(((int32_t)task + 0x880)) == '\0') {
@@ -79,7 +81,7 @@ uint32_t Train_Place(double task, int32_t quiet)
         floatValue1 = -floatValue1;
       }
       *floatPtr7 = floatValue1;
-      child = Task_FindNext(child,globalData_0057bcb8);
+      child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(globalData_0057bcb8));
     } while (child != 0);
   }
   SplineObj_GetPoints(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x77c)),0,&localVar_210,&localVar_2c9,
@@ -106,7 +108,7 @@ uint32_t Train_Place(double task, int32_t quiet)
       localVar_2c8 = (float)((long double)localVar_1f8 - (long double)localVar_210);
       localVar_2c4 = (float)((long double)localVar_1f0 - (long double)localVar_208);
       localVar_2c0 = (float)((long double)localVar_1e8 - (long double)localVar_200);
-      Matrix_SetDirection(floatPtr7,&localVar_2c8);
+      Matrix_SetDirection((Matrix *)(uintptr_t)(floatPtr7), (const Vec3f *)(uintptr_t)(&localVar_2c8));
       floatPtr9 = (float *)(uintptr_t)(int64_t)(((int32_t)task + 0x88));
       localVar_2c0 = *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0x90));
       localVar_2c8 = -*floatPtr9;
@@ -240,8 +242,9 @@ uint32_t Train_Place(double task, int32_t quiet)
       }
     }
     if (localVar_2c9 != '\0') {
-      Train_PlaceWagons(task,&localVar_1f8,quiet);
+      Train_PlaceWagons((Train *)(uintptr_t)(task), (Vec3d *)(uintptr_t)(&localVar_1f8), (int)(quiet));
     }
   }
-  return 0;
+  return;
+
 }

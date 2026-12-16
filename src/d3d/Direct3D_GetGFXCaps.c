@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_GetGFXCaps
  * Module    : d3d
- * Signature : uint32_t Direct3D_GetGFXCaps(int32_t out)
+ * Signature : void Direct3D_GetGFXCaps(char * arg1)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_GetGFXCaps(int32_t out)
+void Direct3D_GetGFXCaps(char * arg1)
 {
+  int32_t out = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t intValue1;
   uint32_t errorString;
   uint8_t ** uintPtrPtr3;
@@ -42,7 +43,7 @@ uint32_t Direct3D_GetGFXCaps(int32_t out)
   if (intValue1 != 0) {
     Game_DataSymbolLoad(stackBytes_408,string_Couldn_t_get_device_caps_00542844);
     errorString = DDraw_GetErrorString(intValue1);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_408,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_408, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -53,7 +54,7 @@ uint32_t Direct3D_GetGFXCaps(int32_t out)
   if (intValue1 != 0) {
     Game_DataSymbolLoad(stackBytes_414,string_Couldn_t_get_driver_caps_00542488);
     errorString = DDraw_GetErrorString(intValue1);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_414,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_414, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -147,5 +148,6 @@ uint32_t Direct3D_GetGFXCaps(int32_t out)
                       (double)((float)_globalData_005ca128 * 9.536743e-07));
   Game_DataSymbolLoad(out,string_s_VRAM_usage_2f_mb_00542578,out,
                       (double)((float)(uint32_t)(stackInt_6e0 - stackInt_6dc) * 9.536743e-07));
-  return 0;
+  return;
+
 }

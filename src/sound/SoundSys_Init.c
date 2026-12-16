@@ -3,7 +3,7 @@
  *
  * Name      : SoundSys_Init
  * Module    : sound
- * Signature : uint32_t SoundSys_Init(void)
+ * Signature : void SoundSys_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-uint32_t SoundSys_Init(void)
+void SoundSys_Init(void)
 {
   char ready;
   uint32_t rootType;
@@ -30,9 +30,9 @@ uint32_t SoundSys_Init(void)
   int32_t intValue4;
   uint32_t * uintPtr5;
 
-  Sound_SetUnusedOff(0);
-  globalData_00a5e60c = QTaskList_New(0x100);
-  globalData_00a5e610 = QTaskList_New(8);
+  Sound_SetUnusedOff((int)(0));
+  globalData_00a5e60c = QTaskList_New((int)(0x100));
+  globalData_00a5e610 = QTaskList_New((int)(8));
   rootType = Task_GetRootType(0,0);
   globalData_00548808 = TaskType_New(string_SoundSysController_00548884,0x20,rootType);
   rootType = Task_GetRootType(0,0);
@@ -46,7 +46,7 @@ uint32_t SoundSys_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00548808) & 0xFFFFULL))),2,Task_Nothing);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))),0,SoundSysDef_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))),2,SoundSysDef_Delete);
-  rootType = Sound_GetFindEvent(SoundSysDef_Find);
+  rootType = Sound_GetFindEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))),rootType);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054880e) & 0xFFFFULL))),0,SoundSysDefParent_Create);
   globalData_00a5e5f8 = 1;
@@ -66,7 +66,7 @@ uint32_t SoundSys_Init(void)
   if (0 < globalData_00a5e5f0) {
     index = 0;
     do {
-      SoundInst_Push((uint8_t *)(uintptr_t)(int64_t)((index + (int32_t)globalData_00a5e600)),&globalData_00a5e5ec);
+      SoundInst_Push((SoundInst *)(uintptr_t)((uint8_t *)(uintptr_t)(int64_t)((index + (int32_t)globalData_00a5e600))), (SoundInst **)(uintptr_t)(&globalData_00a5e5ec));
       intValue4 = intValue4 + 1;
       index = index + 0x78;
     } while (intValue4 < globalData_00a5e5f0);
@@ -77,5 +77,6 @@ uint32_t SoundSys_Init(void)
   Script_RegisterFunction(string_DefineTriggerOnce_0054882c,DefineTriggerOnce,0,0xffffffff);
   ready = Sound_IsReady();
   globalData_00a5e60a = ready == '\0';
-  return 0;
+  return;
+
 }

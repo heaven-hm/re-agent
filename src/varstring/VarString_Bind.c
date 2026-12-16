@@ -3,7 +3,7 @@
  *
  * Name      : VarString_Bind
  * Module    : varstring
- * Signature : uint32_t VarString_Bind(uint32_t * vector, uint32_t task)
+ * Signature : void VarString_Bind(VarString * v, Task * arg2)
  * Evidence  : CFG gate PASS, structural score 0.941, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "varstring.h"
 
-uint32_t VarString_Bind(uint32_t * vector, uint32_t task)
+void VarString_Bind(VarString * v, Task * arg2)
 {
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg2));
   char mode;
   uint32_t alloc;
   uint32_t uintValue3;
@@ -43,14 +45,14 @@ uint32_t VarString_Bind(uint32_t * vector, uint32_t task)
   if (0 < (int32_t)vector[0x13]) {
     uintPtr6 = vector + 3;
     do {
-      TaskRef_Remove(*uintPtr6);
+      TaskRef_Remove((Task **)(uintptr_t)(*uintPtr6));
       *uintPtr6 = 0;
       byId = byId + 1;
       uintPtr6 = uintPtr6 + 1;
     } while (byId < (int32_t)vector[0x13]);
   }
   if (vector[2] != 0) {
-    Expr_Free(vector[2]);
+    Expr_Free((Expr *)(uintptr_t)(vector[2]));
   }
   vector[0x13] = 0;
   while ((localVar_584 != (char *)0x0 && (*localVar_584 != '\0'))) {
@@ -67,12 +69,12 @@ uint32_t VarString_Bind(uint32_t * vector, uint32_t task)
     else {
       byId = VarString_ParseId(&localVar_580);
       if ((-1 < byId) && (((char)localVar_580 < '0' || ('9' < (char)localVar_580)))) {
-        byId = Task_FindById(byId);
+        byId = Task_FindById((int)(byId));
         if (byId == 0) {
           localVar_580 = globalData_0054e0e0;
         }
         else {
-          VarString_AddRef(vector,byId,task);
+          VarString_AddRef((VarString *)(uintptr_t)((VarString *)(vector)), (Task *)(uintptr_t)((Task *)(byId)));
         }
       }
       if (((((char)localVar_580 == 't') && (igi_subpiece8((const void *)&(localVar_580), 1) == 'h')) && (localVar_57e == 'i')) &&
@@ -100,7 +102,7 @@ uint32_t VarString_Bind(uint32_t * vector, uint32_t task)
           charPtr7 = charPtr7 + 1;
           charPtr9 = charPtr9 + 1;
         }
-        Task_GetName(localVar_480,task);
+        Task_GetName((char *)(uintptr_t)(localVar_480), (Task *)(uintptr_t)(task));
         Game_DataSymbolLoad(&localVar_580,string_s_s_0054e0d8,localVar_480,localVar_500);
       }
       byId = Crt_StringSearch(&localVar_580,string_isExists_0054e0cc);
@@ -144,13 +146,13 @@ uint32_t VarString_Bind(uint32_t * vector, uint32_t task)
   *charPtr5 = ';';
   charPtr5[1] = '\0';
   if (vector[1] != 0) {
-    Mem_Free(vector[1]);
+    Mem_Free((void *)(uintptr_t)(vector[1]));
     vector[1] = 0;
   }
   mode = Mem_GetMode();
   if (mode == '\0') {
     Mem_SetDefaultMode();
-    Script_PushWarningLevel(0);
+    Script_PushWarningLevel((int)(0));
     uintValue3 = 0xffffffff;
     charPtr5 = localVar_400;
     do {
@@ -161,13 +163,13 @@ uint32_t VarString_Bind(uint32_t * vector, uint32_t task)
     } while (mode != '\0');
     alloc = Mem_Alloc(~uintValue3,4);
     vector[1] = alloc;
-    alloc = Script_ParseExpr(localVar_400);
+    alloc = Script_ParseExpr((const char *)(uintptr_t)(localVar_400));
     vector[2] = alloc;
     Script_PopWarningLevel();
     Mem_ClearMode();
   }
   else {
-    Script_PushWarningLevel(0);
+    Script_PushWarningLevel((int)(0));
     uintValue3 = 0xffffffff;
     charPtr5 = localVar_400;
     do {
@@ -178,7 +180,7 @@ uint32_t VarString_Bind(uint32_t * vector, uint32_t task)
     } while (mode != '\0');
     alloc = Mem_Alloc(~uintValue3,4);
     vector[1] = alloc;
-    alloc = Script_ParseExpr(localVar_400);
+    alloc = Script_ParseExpr((const char *)(uintptr_t)(localVar_400));
     vector[2] = alloc;
     Script_PopWarningLevel();
   }
@@ -205,5 +207,6 @@ uint32_t VarString_Bind(uint32_t * vector, uint32_t task)
     charPtr5 = charPtr5 + 1;
     charPtr7 = charPtr7 + 1;
   }
-  return 0;
+  return;
+
 }

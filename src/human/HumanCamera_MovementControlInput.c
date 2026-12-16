@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_MovementControlInput
  * Module    : human
- * Signature : uint32_t HumanCamera_MovementControlInput(int32_t count)
+ * Signature : void HumanCamera_MovementControlInput(HumanCamera * c)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_MovementControlInput(int32_t count)
+void HumanCamera_MovementControlInput(HumanCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   float floatValue1;
   int32_t active;
   int32_t intValue3;
@@ -36,11 +37,11 @@ uint32_t HumanCamera_MovementControlInput(int32_t count)
       *(uint32_t *)(count + 0x110) = *(uint32_t *)(count + 0x114);
     }
   }
-  intValue3 = Game_CheatKeyDown(0x49);
+  intValue3 = Game_CheatKeyDown((int)(0x49));
   if (intValue3 != 0) {
     *(float *)(count + 0x114) = *(float *)(count + 0x114) - 512.0;
   }
-  intValue3 = Game_CheatKeyDown(0x51);
+  intValue3 = Game_CheatKeyDown((int)(0x51));
   if (intValue3 != 0) {
     *(float *)(count + 0x114) = *(float *)(count + 0x114) + 512.0;
   }
@@ -59,5 +60,6 @@ uint32_t HumanCamera_MovementControlInput(int32_t count)
     *(uint32_t *)(count + 0x108) = 0xbfa78d36;
   }
   *(float *)(count + 0x10c) = globalData_00bc20f4 * -0.69813174 + *(float *)(count + 0x10c);
-  return 0;
+  return;
+
 }

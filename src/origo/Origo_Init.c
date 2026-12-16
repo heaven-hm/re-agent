@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Init
  * Module    : origo
- * Signature : uint32_t Origo_Init(void)
+ * Signature : void Origo_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "origo.h"
 
-uint32_t Origo_Init(void)
+void Origo_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -53,8 +53,9 @@ uint32_t Origo_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),0xc,0);
   type = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_MaskVisible);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),type);
-  globalData_00a83850 = ParamTable_New(1);
+  globalData_00a83850 = ParamTable_New((int)(1));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a83850,localVar_130,localVar_38,type);
-  return 0;
+  return;
+
 }

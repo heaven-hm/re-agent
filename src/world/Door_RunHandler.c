@@ -3,7 +3,7 @@
  *
  * Name      : Door_RunHandler
  * Module    : world
- * Signature : uint32_t Door_RunHandler(double data)
+ * Signature : void Door_RunHandler(Door * d)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Door_RunHandler(double data)
+void Door_RunHandler(Door * d)
 {
+  double data = (double)igi_guest_addr((const void *)(d));
   double * doublePtr1;
   float floatValue2;
   int16_t shortValue3;
@@ -87,9 +88,9 @@ uint32_t Door_RunHandler(double data)
     uintPtr13 = uintPtr13 + 1;
   }
   if (expr != '\0') {
-    expr = VarString_HasExpr((int32_t)data + 0x1a0);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)((int32_t)data + 0x1a0));
     if ((expr != '\0') &&
-       (floatValue14 = (long double)VarString_EvalReal((int32_t)data + 0x1a0,data), floatValue14 != (long double)0.0))
+       (floatValue14 = (long double)VarString_EvalReal((VarString *)(uintptr_t)((int32_t)data + 0x1a0), (Task *)(uintptr_t)(data)), floatValue14 != (long double)0.0))
     {
       *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x290)) = 1;
     }
@@ -99,16 +100,16 @@ uint32_t Door_RunHandler(double data)
   }
   else {
     *(int32_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x298)) = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x298)) + 1;
-    expr = VarString_HasExpr((int32_t)data + 0x1f0);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)((int32_t)data + 0x1f0));
     if ((expr != '\0') &&
-       (floatValue14 = (long double)VarString_EvalReal((int32_t)data + 0x1f0,data), floatValue14 != (long double)0.0))
+       (floatValue14 = (long double)VarString_EvalReal((VarString *)(uintptr_t)((int32_t)data + 0x1f0), (Task *)(uintptr_t)(data)), floatValue14 != (long double)0.0))
     {
       *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x290)) = 0;
     }
   }
-  expr = VarString_HasExpr((int32_t)data + 0x240);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)((int32_t)data + 0x240));
   if (expr != '\0') {
-    floatValue14 = (long double)VarString_EvalReal((int32_t)data + 0x240,data);
+    floatValue14 = (long double)VarString_EvalReal((VarString *)(uintptr_t)((int32_t)data + 0x240), (Task *)(uintptr_t)(data));
     stackUint_a8 = (int64_t)ROUND(floatValue14);
     *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x198)) = (uint8_t)stackUint_a8;
   }
@@ -149,8 +150,7 @@ uint32_t Door_RunHandler(double data)
         *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x18c)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x188));
       }
     }
-    Matrix_RotateZ((int32_t)data + 0x70,(int32_t)data + 0x110,
-                      *(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x18c)) * 0.017453292);
+    Matrix_RotateZ((Matrix *)(uintptr_t)((int32_t)data + 0x70), (const Matrix *)(uintptr_t)((int32_t)data + 0x110), (float)(*(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x18c)) * 0.017453292));
     stackInt_ac = 1;
   }
   if (((*(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x108)) == 0.0) && (*(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x10c)) == 0.0)) ||
@@ -175,7 +175,7 @@ uint32_t Door_RunHandler(double data)
         *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x138)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)data + 400));
       }
     }
-    Door_Place(data);
+    Door_Place((Door *)(uintptr_t)(data));
     stackInt_ac = 1;
   }
   if ((*(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x188)) == *(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x18c))) &&
@@ -195,9 +195,9 @@ uint32_t Door_RunHandler(double data)
   }
   if (stackInt_ac != 0) {
     shortValue3 = *(int16_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(**(int32_t **)((intptr_t)data + 0x6c) + 0xc) + 0xc)) + 0x7c));
-    Door_UpdateLocal(data);
+    Door_UpdateLocal((Door *)(uintptr_t)(data));
     if (shortValue3 != 0) {
-      Model_GetLocalPoint(&stackFloat_c4,data,1);
+      Model_GetLocalPoint((int *)(uintptr_t)(&stackFloat_c4), (ModelTask *)(uintptr_t)(data), (int)(1));
       stackFloat_b8 = stackFloat_c0 * *(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x2a0)) +
                   stackFloat_c4 * *(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x29c)) +
                   stackFloat_bc * *(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x2a4));
@@ -213,7 +213,7 @@ uint32_t Door_RunHandler(double data)
       stackFloat_c4 = stackFloat_b8;
       stackFloat_c0 = stackFloat_b4;
       stackFloat_b0 = stackFloat_bc;
-      Model_GetLocalPoint(&stackFloat_c4,data,2);
+      Model_GetLocalPoint((int *)(uintptr_t)(&stackFloat_c4), (ModelTask *)(uintptr_t)(data), (int)(2));
       stackFloat_b8 = stackFloat_c0 * *(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x2a0)) +
                   stackFloat_c4 * *(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x29c)) +
                   stackFloat_bc * *(float *)(uintptr_t)(int64_t)(((int32_t)data + 0x2a4));
@@ -240,7 +240,7 @@ uint32_t Door_RunHandler(double data)
         *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x290)) = 1;
       }
     }
-    Door_MoveChildren(data);
+    Door_MoveChildren((Door *)(uintptr_t)(data));
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)data + 0xe8)) != 0) {
       stackFloat_b8 = (float)((int32_t)data + 0x20);
       stackFloat_b0 = data;
@@ -271,18 +271,18 @@ uint32_t Door_RunHandler(double data)
   }
   if (((*(char *)(uintptr_t)(int64_t)(((int32_t)data + 0x19a)) != '\0') && (*(char *)(uintptr_t)(int64_t)(((int32_t)data + 0x19c)) == '\0')) &&
      (intValue10 = Sound_Play(data,(int32_t)data + 0x168), intValue10 != 0)) {
-    Sound_SetPos(intValue10,(int32_t)data + 0x20);
+    Sound_SetPos((Task *)(uintptr_t)(intValue10), (Vec3d *)(uintptr_t)((int32_t)data + 0x20));
   }
   if (((*(char *)(uintptr_t)(int64_t)(((int32_t)data + 0x199)) != '\0') && (*(char *)(uintptr_t)(int64_t)(((int32_t)data + 0x19b)) == '\0')) &&
      (intValue10 = Sound_Play(data,(int32_t)data + 0x158), intValue10 != 0)) {
-    Sound_SetPos(intValue10,(int32_t)data + 0x20);
+    Sound_SetPos((Task *)(uintptr_t)(intValue10), (Vec3d *)(uintptr_t)((int32_t)data + 0x20));
   }
   if ((*(char *)(uintptr_t)(int64_t)(((int32_t)data + 0x19a)) == '\0') && (*(char *)(uintptr_t)(int64_t)(((int32_t)data + 0x199)) == '\0')) {
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x2e0)) == 0) {
       intValue10 = Sound_Play(data,(int32_t)data + 0x178);
       *(int32_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x2e0)) = intValue10;
       if (intValue10 != 0) {
-        Sound_SetPos(intValue10,(int32_t)data + 0x20);
+        Sound_SetPos((Task *)(uintptr_t)(intValue10), (Vec3d *)(uintptr_t)((int32_t)data + 0x20));
       }
     }
   }
@@ -294,5 +294,6 @@ uint32_t Door_RunHandler(double data)
   if (intValue10 != 0) {
     (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(intValue10 + 0x1c) * 4))(intValue10);
   }
-  return 0;
+  return;
+
 }

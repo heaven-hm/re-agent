@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Update
  * Module    : human
- * Signature : uint32_t HumanPlayer_Update(int32_t human)
+ * Signature : void HumanPlayer_Update(HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 0.882, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Update(int32_t human)
+void HumanPlayer_Update(HumanPlayer * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -38,16 +39,16 @@ uint32_t HumanPlayer_Update(int32_t human)
   uint32_t stackUint_34;
   uint32_t stackBytes_30 [11];
 
-  HumanPlayer_CheckDeath();
-  Human_UpdatePlatformMove(human);
-  Human_UpdateUse();
+  HumanPlayer_CheckDeath((HumanPlayer *)(uintptr_t)((HumanPlayer *)0));
+  Human_UpdatePlatformMove((Human *)(uintptr_t)(human));
+  Human_UpdateUse((Human *)(uintptr_t)((Human *)0));
   get = Computer_Get();
   if (get == 0) {
-    HumanPlayer_SelectWeaponCategory();
-    HumanPlayer_CycleWeapon();
+    HumanPlayer_SelectWeaponCategory((HumanPlayer *)(uintptr_t)((HumanPlayer *)0));
+    HumanPlayer_CycleWeapon((HumanPlayer *)(uintptr_t)((HumanPlayer *)0), (int)((int)0));
   }
-  StateMachine_Update(human + 0x2ec,human);
-  StateMachine_Update(human + 0xcf8,human);
+  StateMachine_Update((StateMachine *)(uintptr_t)(human + 0x2ec), (void *)(uintptr_t)(human));
+  StateMachine_Update((StateMachine *)(uintptr_t)(human + 0xcf8), (void *)(uintptr_t)(human));
   if ((*(float *)(human + 0x200) != 0.0) && (*(float *)(human + 0x160) == 0.0)) {
     *(uint8_t *)(human + 0xd45) = *(uint8_t *)(human + 0xd45) ^ 1;
   }
@@ -74,26 +75,26 @@ uint32_t HumanPlayer_Update(int32_t human)
   (*charPtr7)(human + 0x2ec,human);
 label_00410ae3:
   if ((*(char *)(human + 0xd78) != '\0') || (*(char *)(human + 0xd79) != '\0')) {
-    HumanPlayer_UpdateLadder();
+    HumanPlayer_UpdateLadder((HumanPlayer *)(uintptr_t)((HumanPlayer *)0));
   }
   if ((*(char *)(human + 0xd90) != '\0') || (*(char *)(human + 0xd91) != '\0')) {
-    HumanPlayer_UpdateFenceClimb();
+    HumanPlayer_UpdateFenceClimb((HumanPlayer *)(uintptr_t)((HumanPlayer *)0));
   }
   if ((*(char *)(human + 0xd93) != '\0') || (*(char *)(human + 0xd94) != '\0')) {
-    HumanPlayer_UpdateWire();
+    HumanPlayer_UpdateWire((HumanPlayer *)(uintptr_t)((HumanPlayer *)0));
   }
   if ((*(char *)(human + 0xda0) != '\0') || (*(char *)(human + 0xda1) != '\0')) {
-    HumanPlayer_UpdateZipline();
+    HumanPlayer_UpdateZipline((HumanPlayer *)(uintptr_t)((HumanPlayer *)0));
   }
   *(uint32_t *)(human + 0x2f4) = *(uint32_t *)(human + 0x2f4) & 0xfffeffff;
   get = human;
-  Human_UpdateBody();
+  Human_UpdateBody((Human *)(uintptr_t)((Human *)0));
   ground = *(uint32_t *)(human + 0x4ec);
   uintValue11 = ((uint64_t)(((uint64_t)(get) << 32) | ((uint64_t)(human) & 0xFFFFFFFFULL)));
-  HumanView_UpdateView();
+  HumanView_UpdateView((HumanView *)(uintptr_t)((HumanView *)0), (Human *)(uintptr_t)((Human *)0));
   floatPtr1 = (float *)(human + 0x520);
   *(uint8_t *)(human + 0xd8) = 1;
-  BoneObj_GetRootMotion(human + 0x514,floatPtr1,human + 0x68,ground,uintValue11);
+  BoneObj_GetRootMotion((float *)(uintptr_t)((float *)(human + 0x514)), (float *)(uintptr_t)((float *)(floatPtr1)), (BoneObj *)(uintptr_t)((BoneObj *)(human + 0x68)));
   if (*(char *)(human + 0x52c) == '\0') {
     *floatPtr1 = _globalData_0056e1e8 * *floatPtr1;
     *(float *)(human + 0x524) = _globalData_0056e1e8 * *(float *)(human + 0x524);
@@ -113,24 +114,24 @@ label_00410ae3:
        *(float *)(human + 0x90) * floatValue4 +
        *(float *)(human + 0x94) * floatValue3 + *(float *)(human + 0x98) * *(float *)(human + 0x528)
   ;
-  Human_FireAnimTrigger();
+  Human_FireAnimTrigger((Human *)(uintptr_t)((Human *)0));
   if (*(int32_t *)(human + 0x2fc) != 0x30) {
     if (*(int32_t *)(human + 0x76c) == 0) {
-      Human_UpdateMove();
+      Human_UpdateMove((Human *)(uintptr_t)((Human *)0));
     }
     else {
-      Human_MoveOnPlatform();
+      Human_MoveOnPlatform((Human *)(uintptr_t)((Human *)0));
     }
   }
-  HumanView_UpdateBody(*(uint32_t *)(human + 0x4ec),human);
-  Human_UpdateWeapon();
-  Human_SendPosition(human);
-  HumanPlayer_SendPosition();
-  Human_Footstep(human);
-  HumanPlayer_UpdateEarRinging(human);
-  HumanPlayer_FadeHitFlash(human);
-  HumanPlayer_FadeFlash(human);
-  HumanPlayer_UpdateFenceTimer(human);
+  HumanView_UpdateBody((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)), (Human *)(uintptr_t)(human));
+  Human_UpdateWeapon((Human *)(uintptr_t)((Human *)0));
+  Human_SendPosition((Human *)(uintptr_t)(human));
+  HumanPlayer_SendPosition((HumanPlayer *)(uintptr_t)((HumanPlayer *)0));
+  Human_Footstep((Human *)(uintptr_t)(human));
+  HumanPlayer_UpdateEarRinging((HumanPlayer *)(uintptr_t)(human));
+  HumanPlayer_FadeHitFlash((HumanPlayer *)(uintptr_t)(human));
+  HumanPlayer_FadeFlash((HumanPlayer *)(uintptr_t)(human));
+  HumanPlayer_UpdateFenceTimer((HumanPlayer *)(uintptr_t)(human));
   floatValue2 = *(float *)(human + 0x66c);
   if (*(float *)(human + 0x66c) < 0.0) {
     floatValue2 = -floatValue2;
@@ -155,7 +156,7 @@ label_00410ae3:
   if ((*(uint8_t *)(human + 0x2f4) & 4) != 0) {
     Human_printf(human,string_Ground_00538f48);
   }
-  get = Game_CheatKeyPressed();
+  get = Game_CheatKeyPressed((int)((int)0));
   if (get != 0) {
     globalData_0056df94 = globalData_0056df94 ^ 1;
   }
@@ -185,11 +186,12 @@ label_00410ae3:
         uintPtr9 = uintPtr9 + 1;
         uintPtr10 = uintPtr10 + 1;
       }
-      Vec3_ToAngles();
+      Vec3_ToAngles((const float *)(uintptr_t)((const float *)0), (float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0));
       for (; stackFloat_6c < 0.0; stackFloat_6c = stackFloat_6c + 6.2831855) {
       }
       Debug_printf();
     }
   }
-  return 0;
+  return;
+
 }

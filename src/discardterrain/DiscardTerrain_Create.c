@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Create
  * Module    : discardterrain
- * Signature : uint32_t DiscardTerrain_Create(int32_t deltaTime)
+ * Signature : void DiscardTerrain_Create(DiscardTerrain * dt)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "discardterrain.h"
 
-uint32_t DiscardTerrain_Create(int32_t deltaTime)
+void DiscardTerrain_Create(DiscardTerrain * dt)
 {
+  int32_t deltaTime = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dt)))));
   uint32_t find;
 
   *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0xf8)))) = 0;
@@ -38,8 +39,9 @@ uint32_t DiscardTerrain_Create(int32_t deltaTime)
   *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 300)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x134)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x150)))) = 10;
-  find = VirModel_Find(string_johan_0053c918);
+  find = VirModel_Find((const char *)(uintptr_t)(string_johan_0053c918));
   RigidDynCubeObj_Init(globalData_00a44344,deltaTime,find);
   DynCube_Add(*((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x68)))),deltaTime,((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0xf0)))),0x45800000,4);
-  return 0;
+  return;
+
 }

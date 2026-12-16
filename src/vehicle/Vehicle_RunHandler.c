@@ -17,7 +17,7 @@
 
 uint32_t Vehicle_RunHandler(void)
 {
-  Error_Show(string_Vehicle_run_handler_must_be_over_0054e25c);
+  Error_Show((const char *)(uintptr_t)(string_Vehicle_run_handler_must_be_over_0054e25c));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

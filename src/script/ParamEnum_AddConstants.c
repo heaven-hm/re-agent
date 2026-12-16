@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_AddConstants
  * Module    : script
- * Signature : uint32_t ParamEnum_AddConstants(uint32_t entry, uint32_t pattern)
+ * Signature : void ParamEnum_AddConstants(ParamEnum * e, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "script.h"
 
-uint32_t ParamEnum_AddConstants(uint32_t entry, uint32_t pattern)
+void ParamEnum_AddConstants(ParamEnum * e, const char * arg2)
 {
+  uint32_t entry = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((e)))));
+  uint32_t pattern = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   uint32_t * alloc;
 
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x480c,4))));
   alloc[0x1202] = pattern;
   alloc[1] = 0;
   *alloc = 0;
-  Regex_Compile(alloc + 2,alloc + 0xa02,pattern);
-  List_AddTail(entry,alloc);
-  return 0;
+  Regex_Compile((RegexState *)(uintptr_t)(alloc + 2), (char *)(uintptr_t)(alloc + 0xa02), (const char *)(uintptr_t)(pattern));
+  List_AddTail((List *)(uintptr_t)(entry), (Node *)(uintptr_t)(alloc));
+  return;
+
 }

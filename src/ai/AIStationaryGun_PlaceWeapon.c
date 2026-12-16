@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_PlaceWeapon
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_PlaceWeapon(int32_t group)
+ * Signature : void AIStationaryGun_PlaceWeapon(AIStationaryGun * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_PlaceWeapon(int32_t group)
+void AIStationaryGun_PlaceWeapon(AIStationaryGun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float floatValue1;
   uint32_t get;
   int32_t intValue3;
@@ -53,13 +54,13 @@ uint32_t AIStationaryGun_PlaceWeapon(int32_t group)
   double localVar_10;
   double localVar_8;
 
-  get = WeaponSlots_Get(group + 0x1c4,0);
-  Model_GetPoint(&localVar_18,group,1);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(group + 0x1c4), (int)(0));
+  Model_GetPoint((int *)(uintptr_t)(&localVar_18), (ModelTask *)(uintptr_t)(group), (int)(1));
   localVar_18 = localVar_18 + *(double *)(group + 0x20);
   localVar_10 = localVar_10 + *(double *)(group + 0x28);
   localVar_8 = localVar_8 + *(double *)(group + 0x30);
   Matrix_SetEuler
-            (&localVar_94,*(uint32_t *)(group + 0x1bc),0,*(uint32_t *)(group + 0x1c0));
+            ((Matrix *)(uintptr_t)(&localVar_94), (float)(*(uint32_t *)(group + 0x1bc)), (float)(0), (float)(*(uint32_t *)(group + 0x1c0)));
   intValue3 = *(int32_t *)(group + 0x130);
   localVar_44[0] = localVar_94 * *(float *)(intValue3 + 0x70) +
                 localVar_7c * *(float *)(intValue3 + 0x78) + localVar_88 * *(float *)(intValue3 + 0x74);
@@ -90,7 +91,7 @@ uint32_t AIStationaryGun_PlaceWeapon(int32_t group)
   }
   localVar_1c = floatValue1;
   if (floatValue1 != 0.0) {
-    Matrix_SetRotY(&localVar_94,floatValue1);
+    Matrix_SetRotY((Matrix *)(uintptr_t)(&localVar_94), (float)(floatValue1));
     localVar_44[0] = localVar_6c[0] * localVar_94 + localVar_6c[1] * localVar_88 + localVar_6c[2] * localVar_7c;
     localVar_44[1] = localVar_6c[0] * localVar_90 + localVar_6c[1] * localVar_84 + localVar_6c[2] * localVar_78;
     localVar_44[2] = localVar_6c[0] * localVar_8c + localVar_6c[1] * localVar_80 + localVar_6c[2] * localVar_74;
@@ -109,7 +110,7 @@ uint32_t AIStationaryGun_PlaceWeapon(int32_t group)
       floatPtr7 = floatPtr7 + 1;
     }
   }
-  Weapon_Move(get,&localVar_18,localVar_6c);
+  Weapon_Move((Task *)(uintptr_t)(get), (Vec3d *)(uintptr_t)(&localVar_18), (Matrix *)(uintptr_t)(localVar_6c));
   doublePtr4 = &localVar_18;
   uintPtr6 = (uint32_t *)(group + 0x178);
   for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
@@ -124,5 +125,6 @@ uint32_t AIStationaryGun_PlaceWeapon(int32_t group)
     floatPtr5 = floatPtr5 + 1;
     floatPtr7 = floatPtr7 + 1;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Open
  * Module    : genericphysicsobj
- * Signature : uint32_t GenericPhysicsObj_Open(void)
+ * Signature : void GenericPhysicsObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "genericphysicsobj.h"
 
-uint32_t GenericPhysicsObj_Open(void)
+void GenericPhysicsObj_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -45,7 +45,7 @@ uint32_t GenericPhysicsObj_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),type);
   type = Game_GetEvent11(GenericPhysicsObj_Explode);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),type);
-  globalData_0057c13c = ParamTable_New(0x14);
+  globalData_0057c13c = ParamTable_New((int)(0x14));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c13c,localVar_720,localVar_5b8,type);
   type = Param_Real32x9(7,0);
@@ -58,6 +58,7 @@ uint32_t GenericPhysicsObj_Open(void)
   ParamTable_Add(globalData_0057c13c,localVar_720,&localVar_48,type);
   type = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057c13c,localVar_720,localVar_47,type);
-  Script_RegisterConstant(string_TASKTYPE_GENERICPHYSICSOBJ_0053c4ac,_globalData_0053c4a8 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GENERICPHYSICSOBJ_0053c4ac), (int)(_globalData_0053c4a8 & 0xffff));
+  return;
+
 }

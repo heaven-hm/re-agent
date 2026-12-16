@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_GetRadius
  * Module    : fx
- * Signature : long double Particle2D_GetRadius(int32_t task)
+ * Signature : long double Particle2D_GetRadius(Particle2DTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-long double Particle2D_GetRadius(int32_t task)
+long double Particle2D_GetRadius(Particle2DTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   long double floatValue1;
   double localVar_18;
   double localVar_10;
@@ -26,12 +27,13 @@ long double Particle2D_GetRadius(int32_t task)
   localVar_10 = *(double *)(task + 0xa8) - *(double *)(task + 0x90);
   localVar_8 = *(double *)(task + 0xb0) - *(double *)(task + 0x98);
   if (((localVar_18 == 0.0) && (localVar_10 == 0.0)) && (localVar_8 == 0.0)) {
-    return (long double)1.0;
+    return (long double)((long double)1.0);
   }
-  floatValue1 = (long double)Vec3d_Length(&localVar_18);
+  floatValue1 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_18));
   floatValue1 = floatValue1 * (long double)0.5 + (long double)8192.0;
   if (floatValue1 < (long double)1.0) {
     floatValue1 = (long double)1.0;
   }
-  return floatValue1;
+  return (long double)(floatValue1);
+
 }

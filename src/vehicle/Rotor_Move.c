@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_Move
  * Module    : vehicle
- * Signature : uint32_t Rotor_Move(int32_t object, uint32_t * valueA)
+ * Signature : void Rotor_Move(Part * o, PartMoveArg * a)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_Move(int32_t object, uint32_t * valueA)
+void Rotor_Move(Part * o, PartMoveArg * a)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   float floatValue1;
   float * floatPtr2;
   double * doublePtr3;
@@ -135,5 +137,6 @@ uint32_t Rotor_Move(int32_t object, uint32_t * valueA)
       uintPtr9 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr9 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

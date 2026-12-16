@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawShape
  * Module    : fx
- * Signature : uint32_t BackgroundFX_DrawShape(int32_t * text, uint32_t task)
+ * Signature : void BackgroundFX_DrawShape(BgShape * s, BgTransform * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,28 @@
  */
 #include "fx.h"
 
-uint32_t BackgroundFX_DrawShape(int32_t * text, uint32_t task)
+void BackgroundFX_DrawShape(BgShape * s, BgTransform * t)
 {
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t intValue1;
   int32_t intValue2;
 
   if (*text != 0) {
-    BackgroundFX_DrawLines(*text,task);
+    BackgroundFX_DrawLines((BgLines *)(uintptr_t)(*text), (BgTransform *)(uintptr_t)(task));
   }
   intValue2 = 0;
   if (0 < text[1]) {
     intValue1 = 0;
     do {
-      BackgroundFX_DrawCircle(intValue1 + text[2],task);
+      BackgroundFX_DrawCircle((BgCircle *)(uintptr_t)(intValue1 + text[2]), (BgTransform *)(uintptr_t)(task));
       intValue2 = intValue2 + 1;
       intValue1 = intValue1 + 0xc;
     } while (intValue2 < text[1]);
   }
   if (text[3] != 0) {
-    BackgroundFX_DrawGrid(text[3],task);
+    BackgroundFX_DrawGrid((BgGrid *)(uintptr_t)(text[3]), (BgTransform *)(uintptr_t)(task));
   }
-  return 0;
+  return;
+
 }

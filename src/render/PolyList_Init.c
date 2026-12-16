@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_Init
  * Module    : render
- * Signature : uint32_t PolyList_Init(void)
+ * Signature : void PolyList_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t PolyList_Init(void)
+void PolyList_Init(void)
 {
   uint32_t renderMode;
   uint16_t extraOutVar;
@@ -24,12 +24,13 @@ uint32_t PolyList_Init(void)
   globalData_00543c64 = (uint16_t)renderMode;
   TaskType_SetHandler(renderMode,4,PolyList_Render);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00543c64) & 0xFFFFULL))),2,PolyList_Delete);
-  globalData_00c311bc = Primitive_Register(string_PolyListDynCubeObjPrimitive_00543c68);
-  renderMode = Direct3D_GetRenderMode(globalData_00c311bc,PolyList_Draw);
+  globalData_00c311bc = Primitive_Register((const char *)(uintptr_t)(string_PolyListDynCubeObjPrimitive_00543c68));
+  renderMode = Direct3D_GetRenderMode();
   RenderMode_SetMethod(renderMode);
-  globalData_0072057c = PtrList_Add(globalData_00bcade8,PolyList_SetStagesCB);
-  globalData_007205a4 = PtrList_Add(globalData_00bcad7c,Task_Nothing);
-  globalData_007205a8 = PtrList_Add(globalData_00bcadac,PolyList_SetLightsCB);
-  globalData_007205a0 = PtrList_Add(globalData_00bcadc4,Task_Nothing);
-  return 0;
+  globalData_0072057c = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcade8), (void *)(uintptr_t)(PolyList_SetStagesCB));
+  globalData_007205a4 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcad7c), (void *)(uintptr_t)(Task_Nothing));
+  globalData_007205a8 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcadac), (void *)(uintptr_t)(PolyList_SetLightsCB));
+  globalData_007205a0 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcadc4), (void *)(uintptr_t)(Task_Nothing));
+  return;
+
 }

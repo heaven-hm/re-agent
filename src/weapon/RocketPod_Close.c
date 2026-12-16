@@ -3,7 +3,7 @@
  *
  * Name      : RocketPod_Close
  * Module    : weapon
- * Signature : uint32_t RocketPod_Close(void)
+ * Signature : void RocketPod_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t RocketPod_Close(void)
+void RocketPod_Close(void)
 {
-  TaskType_Free(globalData_0053bb3c);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_0053bb3c));
+  return;
+
 }

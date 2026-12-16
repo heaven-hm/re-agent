@@ -3,7 +3,7 @@
  *
  * Name      : Sync_Shutdown
  * Module    : sync
- * Signature : uint32_t Sync_Shutdown(void)
+ * Signature : void Sync_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "sync.h"
 
-uint32_t Sync_Shutdown(void)
+void Sync_Shutdown(void)
 {
   uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_0054e830);
   TaskEvent_Free(globalData_0054e831);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7b298) & 0xFFFFULL))));
-  return 0;
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7b298) & 0xFFFFULL)))));
+  return;
+
 }

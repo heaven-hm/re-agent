@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Draw
  * Module    : menu
- * Signature : uint32_t InputBox_Draw(int32_t indexB)
+ * Signature : void InputBox_Draw(InputBox * ib)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_Draw(int32_t indexB)
+void InputBox_Draw(InputBox * ib)
 {
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -52,7 +53,7 @@ uint32_t InputBox_Draw(int32_t indexB)
   char acStack_12c [44];
   char acStack_100 [256];
 
-  fade = MenuManager_GetFade(*(uint32_t *)(indexB + 0x44));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(indexB + 0x44)));
   stackFloat_18c = (float)(fade + -8) * 0.125;
   if (stackFloat_18c <= 0.0) {
     stackFloat_18c = 0.0;
@@ -91,13 +92,13 @@ uint32_t InputBox_Draw(int32_t indexB)
       acStack_100[uintValue8] = '\0';
       charPtr10 = acStack_100;
     }
-    Text_SetString(*(uint32_t *)(indexB + 0x19c),charPtr10);
+    Text_SetString((Text *)(uintptr_t)(*(uint32_t *)(indexB + 0x19c)), (const char *)(uintptr_t)(charPtr10));
     *(float *)(*(int32_t *)(indexB + 0x19c) + 4) = (float)(fade + 2);
     *(float *)(*(int32_t *)(indexB + 0x19c) + 8) = (float)(intValue2 + 2);
     *(uint32_t *)(*(int32_t *)(indexB + 0x19c) + 0x24) =
          *(uint32_t *)(*(int32_t *)(indexB + 0x19c) + 0x24) | 0x80000;
     *(float *)(*(int32_t *)(indexB + 0x19c) + 0x10) = stackFloat_18c;
-    Text_DrawAlt(*(uint32_t *)(indexB + 0x19c));
+    Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(indexB + 0x19c)));
     if (*(char *)(indexB + 0x195) != '\0') {
       frames = Flow_GetFrames();
       fps = Flow_GetFps();
@@ -107,8 +108,8 @@ uint32_t InputBox_Draw(int32_t indexB)
         uintValue3 = *(uint32_t *)(indexB + 0x19c);
         acStack_12c[frames] = 'a';
         acStack_12c[frames + 1] = '\0';
-        Text_SetString(uintValue3,acStack_12c);
-        frames = Text_GetWidth(*(uint32_t *)(indexB + 0x19c));
+        Text_SetString((Text *)(uintptr_t)(uintValue3), (const char *)(uintptr_t)(acStack_12c));
+        frames = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(indexB + 0x19c)));
         stackUint_138 = 0x3f800000;
         frames = fade + -4 + frames;
         stackFloat_174 = (float)frames;
@@ -137,6 +138,7 @@ uint32_t InputBox_Draw(int32_t indexB)
       }
     }
   }
-  MenuWindow_DrawEnd(indexB,0x3f000000,stackFloat_18c,(int32_t)*(char *)(indexB + 0x4d));
-  return 0;
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(indexB), (float)(0x3f000000), (float)(stackFloat_18c), (int)((int32_t)*(char *)(indexB + 0x4d)));
+  return;
+
 }

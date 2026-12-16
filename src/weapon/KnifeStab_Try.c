@@ -3,7 +3,7 @@
  *
  * Name      : KnifeStab_Try
  * Module    : weapon
- * Signature : uint32_t KnifeStab_Try(uint32_t * filePtr, uint32_t angle)
+ * Signature : int KnifeStab_Try(FireArgs * f, float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t KnifeStab_Try(uint32_t * filePtr, uint32_t angle)
+int KnifeStab_Try(FireArgs * f, float arg2)
 {
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(f));
+  uint32_t angle = (uint32_t)(arg2);
   float floatValue1;
   char charValue2;
   uint32_t event7;
@@ -57,7 +59,7 @@ uint32_t KnifeStab_Try(uint32_t * filePtr, uint32_t angle)
   localVar_e0 = 0;
   localVar_dc = 0;
   localVar_d8 = 0;
-  Matrix_RotateZ(localVar_b0,filePtr[5],angle);
+  Matrix_RotateZ((Matrix *)(uintptr_t)(localVar_b0), (const Matrix *)(uintptr_t)(filePtr[5]), (float)(angle));
   localVar_d4 = localVar_ac;
   localVar_100 = (double)localVar_a0 * 8192.0;
   uintPtr6 = (uint32_t *)filePtr[2];
@@ -98,9 +100,9 @@ uint32_t KnifeStab_Try(uint32_t * filePtr, uint32_t angle)
       if ((&globalData_00a96ae0)[(event9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(localVar_70[0] + 0x1c)] != 0) {
         event7 = Human_GetType();
         charValue2 = TaskType_IsA
-                          (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(localVar_70[0] + 0x1c)) & 0xFFFFULL))),event7);
+                          ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(localVar_70[0] + 0x1c)) & 0xFFFFULL)))), (uint16_t)(event7));
         if ((charValue2 != '\0') && (*(int32_t *)(localVar_70[0] + 0x800) != 0)) {
-          target = AI_HasTarget(*(int32_t *)(localVar_70[0] + 0x800));
+          target = AI_HasTarget((HumanAI *)(uintptr_t)(*(int32_t *)(localVar_70[0] + 0x800)));
           if (target == 0) {
             localVar_108[1] = (int32_t *)0x447a0000;
           }
@@ -108,9 +110,10 @@ uint32_t KnifeStab_Try(uint32_t * filePtr, uint32_t angle)
         event9 = Game_GetEvent9();
         (*(CodePointer *)(&globalData_00a96ae0)[(event9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(localVar_70[0] + 0x1c)])
                   (localVar_70[0],localVar_108);
-        return 1;
+        return (int)(1);
       }
     }
   }
-  return 0;
+  return (int)(0);
+
 }

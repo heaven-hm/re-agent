@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_HitHandler
  * Module    : weapon
- * Signature : uint32_t Grenade_HitHandler(int32_t group)
+ * Signature : void Grenade_HitHandler(Grenade * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_HitHandler(int32_t group)
+void Grenade_HitHandler(Grenade * g)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x720)))) = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_Create
  * Module    : anim
- * Signature : uint32_t SplinePathGuide_Create(int32_t group)
+ * Signature : void SplinePathGuide_Create(SplinePathGuide * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathGuide_Create(int32_t group)
+void SplinePathGuide_Create(SplinePathGuide * g)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x20)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x24)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x3c)))) = 0x3f800000;
@@ -26,6 +27,7 @@ uint32_t SplinePathGuide_Create(int32_t group)
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x40)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x30)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x34)))) = 0;
-  QTaskList_Add(globalData_00a83760,group);
-  return 0;
+  QTaskList_Add((QTaskList *)(uintptr_t)(globalData_00a83760), (void *)(uintptr_t)(group));
+  return;
+
 }

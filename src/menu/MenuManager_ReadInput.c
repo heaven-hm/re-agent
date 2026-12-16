@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_ReadInput
  * Module    : menu
- * Signature : uint32_t MenuManager_ReadInput(int32_t minimap)
+ * Signature : void MenuManager_ReadInput(MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_ReadInput(int32_t minimap)
+void MenuManager_ReadInput(MenuManager * mm)
 {
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
   int32_t count;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -40,7 +41,7 @@ uint32_t MenuManager_ReadInput(int32_t minimap)
     while (count != 0) {
       uintValue2 = Keys_Pop();
       if ((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34)))) != 0) &&
-         (count = DialogWindow_IsHorizontal(*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34))))), count != 0)) {
+         (count = DialogWindow_IsHorizontal((MenuWindow *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34)))))), count != 0)) {
         switch(uintValue2) {
         case 0xfffffffc:
           uintValue2 = 0xfffffffe;
@@ -81,11 +82,12 @@ uint32_t MenuManager_ReadInput(int32_t minimap)
           intValue3 = *((int32_t *)igi_ptr((uintptr_t)((minimap + 0xbc)))) + -1;
         }
 label_00418651:
-        MenuManager_SetFocus(minimap,intValue3);
+        MenuManager_SetFocus((MenuManager *)(uintptr_t)(minimap), (int)(intValue3));
         Sound_PlayName(string_menu_high_00539a70,0,0);
       }
       count = Keys_GetCount();
     }
   }
-  return 0;
+  return;
+
 }

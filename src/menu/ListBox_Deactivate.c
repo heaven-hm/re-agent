@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Deactivate
  * Module    : menu
- * Signature : uint32_t ListBox_Deactivate(int32_t listBox)
+ * Signature : void ListBox_Deactivate(ListBox * lb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t ListBox_Deactivate(int32_t listBox)
+void ListBox_Deactivate(ListBox * lb)
 {
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(listBox + 0xbf0) != '\0') {
-    Task_GetName(stackBytes_c0,listBox);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(listBox));
     Game_DataSymbolLoad(stackBytes_80,string_s_nActiveID_0053b5e4,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(listBox + 0xbf0) = 0;
   }
-  return 0;
+  return;
+
 }

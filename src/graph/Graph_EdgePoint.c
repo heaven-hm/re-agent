@@ -3,7 +3,7 @@
  *
  * Name      : Graph_EdgePoint
  * Module    : graph
- * Signature : uint32_t Graph_EdgePoint(double * out, int32_t node, double * count, double * direction, int32_t add)
+ * Signature : void Graph_EdgePoint(Vec3d * arg1, GraphNode * arg2, const Vec3d * c, const Vec3d * dir, char arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "graph.h"
 
-uint32_t Graph_EdgePoint(double * out, int32_t node, double * count, double * direction, int32_t add)
+void Graph_EdgePoint(Vec3d * arg1, GraphNode * arg2, const Vec3d * c, const Vec3d * dir, char arg5)
 {
+  double * out = (double *)igi_ptr((uintptr_t)(arg1));
+  int32_t node = (int32_t)igi_guest_addr((const void *)(arg2));
+  double * count = (double *)igi_ptr((uintptr_t)(c));
+  double * direction = (double *)igi_ptr((uintptr_t)(dir));
+  int32_t add = (int32_t)(arg5);
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -49,13 +54,13 @@ uint32_t Graph_EdgePoint(double * out, int32_t node, double * count, double * di
           out[1] = count[1] - doubleValue2;
           *(uint32_t *)(out + 2) = *(uint32_t *)(count + 2);
           *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)count + 0x14));
-          return 0;
+          return;
         }
         *out = doubleValue1 + *count;
         out[1] = doubleValue2 + count[1];
         *(uint32_t *)(out + 2) = *(uint32_t *)(count + 2);
         *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)count + 0x14));
-        return 0;
+        return;
       }
     }
     if ((doubleValue1 < direction[1]) || (direction[1] < -doubleValue1)) {
@@ -81,13 +86,13 @@ uint32_t Graph_EdgePoint(double * out, int32_t node, double * count, double * di
           out[1] = count[1] - doubleValue1;
           *(uint32_t *)(out + 2) = *(uint32_t *)(count + 2);
           *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)count + 0x14));
-          return 0;
+          return;
         }
         *out = doubleValue2 + *count;
         out[1] = doubleValue1 + count[1];
         *(uint32_t *)(out + 2) = *(uint32_t *)(count + 2);
         *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)count + 0x14));
-        return 0;
+        return;
       }
     }
   }
@@ -96,5 +101,6 @@ uint32_t Graph_EdgePoint(double * out, int32_t node, double * count, double * di
     count = (double *)(uintptr_t)(int64_t)(((int32_t)count + 4));
     out = (double *)(uintptr_t)(int64_t)(((int32_t)out + 4));
   }
-  return 0;
+  return;
+
 }

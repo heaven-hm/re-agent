@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetKey
  * Module    : config
- * Signature : uint32_t Config_GetKey(int32_t index, uint32_t * value, int32_t * name)
+ * Signature : void Config_GetKey(int i, int * arg2, const char ** arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,17 @@
  */
 #include "config.h"
 
-uint32_t Config_GetKey(int32_t index, uint32_t * value, int32_t * name)
+void Config_GetKey(int i, int * arg2, const char ** arg3)
 {
+  int32_t index = (int32_t)(i);
+  uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t * name = (int32_t *)igi_ptr((uintptr_t)(arg3));
   if (name != (int32_t *)0x0) {
     *name = (int32_t)(string_KEY_ANGLE_00536998 + index * 0x24);
   }
   if (value != (uint32_t *)0x0) {
     *value = (&globalData_005369b8)[index * 9];
   }
-  return 0;
+  return;
+
 }

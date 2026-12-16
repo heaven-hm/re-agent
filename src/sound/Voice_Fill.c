@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Fill
  * Module    : sound
- * Signature : uint32_t Voice_Fill(int32_t vector, int32_t frames)
+ * Signature : void Voice_Fill(Voice * v, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Voice_Fill(int32_t vector, int32_t frames)
+void Voice_Fill(Voice * v, int arg2)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t frames = (int32_t)(arg2);
   int32_t intValue1;
   int32_t intValue2;
   uint32_t uintValue3;
@@ -42,7 +44,7 @@ uint32_t Voice_Fill(int32_t vector, int32_t frames)
                       (*(int32_t **)(vector + 0x10),0,0,localVar_8,uintPtr7,0,0,2);
     if (intValue2 != 0) {
       *(uint32_t *)(vector + 0x3c) = 0xffffffff;
-      return 0;
+      return;
     }
     while (frames != 0) {
       if (unaffEDI < 0) {
@@ -69,7 +71,7 @@ uint32_t Voice_Fill(int32_t vector, int32_t frames)
               Voice_ReadAdpcm();
             }
             else {
-              Voice_ReadPcm(uintPtr6,vector,intValue2,intValue1);
+              Voice_ReadPcm((void *)(uintptr_t)(uintPtr6), (Voice *)(uintptr_t)(vector), (int)(intValue2), (int)(intValue1));
             }
           }
         }
@@ -106,7 +108,7 @@ uint32_t Voice_Fill(int32_t vector, int32_t frames)
           }
         }
         else {
-          File_Seek(*(uint32_t *)(vector + 0x18),0x14,0);
+          File_Seek((File *)(uintptr_t)(*(uint32_t *)(vector + 0x18)), (int)(0x14), (int)(0));
           File_Flush(*(uint32_t *)(vector + 0x18));
           *(uint32_t *)(vector + 0x24) = 0;
           Adpcm_Init(vector + 0x40,(int32_t)*(int16_t *)(*(int32_t *)(vector + 0xc) + 0x18));
@@ -120,9 +122,10 @@ uint32_t Voice_Fill(int32_t vector, int32_t frames)
                       (*(int32_t **)(vector + 0x10),intValue8,uintValue9,0);
     if (intValue1 != 0) {
       *(uint32_t *)(vector + 0x3c) = 0xffffffff;
-      return 0;
+      return;
     }
     *(uint32_t *)(vector + 0x3c) = (uint32_t)(intValue2 != 0);
   }
-  return 0;
+  return;
+
 }

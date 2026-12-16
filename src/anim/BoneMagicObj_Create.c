@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Create
  * Module    : anim
- * Signature : uint32_t BoneMagicObj_Create(int32_t object, uint32_t * valueA)
+ * Signature : void BoneMagicObj_Create(BoneMagicObj * o, BoneMagicArgs * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,19 @@
  */
 #include "anim.h"
 
-uint32_t BoneMagicObj_Create(int32_t object, uint32_t * valueA)
+void BoneMagicObj_Create(BoneMagicObj * o, BoneMagicArgs * a)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   uint16_t * uintPtr1;
   int32_t find;
   uint16_t extraOutVar;
   uint32_t * uintPtr3;
   uint32_t * uintPtr4;
 
-  find = VirModel_Find(*valueA);
+  find = VirModel_Find((const char *)(uintptr_t)(*valueA));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*valueA);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *valueA);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -56,10 +58,11 @@ uint32_t BoneMagicObj_Create(int32_t object, uint32_t * valueA)
     uintPtr3 = uintPtr3 + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  BoneObj_Update((uint32_t *)(object + 0x78),object + 0x68);
+  BoneObj_Update((const Matrix *)(uintptr_t)((uint32_t *)(object + 0x78)), (BoneObj *)(uintptr_t)(object + 0x68));
   *(uint32_t *)(object + 0x118) = valueA[0x22];
   *(uint32_t *)(object + 0x120) = 0;
   *(uint32_t *)(object + 0x124) = 0;
   *(uint32_t *)(object + 0x128) = 0;
-  return 0;
+  return;
+
 }

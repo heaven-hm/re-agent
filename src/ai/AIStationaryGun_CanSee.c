@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_CanSee
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_CanSee(int32_t group, uint8_t * quat)
+ * Signature : void AIStationaryGun_CanSee(AIStationaryGun * g, DetectQuery * q)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_CanSee(int32_t group, uint8_t * quat)
+void AIStationaryGun_CanSee(AIStationaryGun * g, DetectQuery * q)
 {
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  uint8_t * quat = (uint8_t *)igi_ptr((uintptr_t)(q));
   int32_t intValue1;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((quat + 8))));
@@ -25,8 +27,9 @@ uint32_t AIStationaryGun_CanSee(int32_t group, uint8_t * quat)
      ((*((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) == *((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))) || (intValue1 == *((int32_t *)igi_ptr((uintptr_t)((group + 0x130)))))))
      ) {
     *quat = 0;
-    return 0;
+    return;
   }
   *quat = 1;
-  return 0;
+  return;
+
 }

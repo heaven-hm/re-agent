@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetInfo
  * Module    : anim
- * Signature : uint32_t SplineObj_GetInfo(uint32_t object, uint32_t * out)
+ * Signature : void SplineObj_GetInfo(SplineObj * o, ObjInfo * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t SplineObj_GetInfo(uint32_t object, uint32_t * out)
+void SplineObj_GetInfo(SplineObj * o, ObjInfo * arg2)
 {
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t child;
   int32_t intValue3;
@@ -24,7 +26,7 @@ uint32_t SplineObj_GetInfo(uint32_t object, uint32_t * out)
   uint32_t * uintPtr5;
   long double radius;
 
-  child = Task_FindChild(object,globalData_00a7a620);
+  child = Task_FindChild((Task *)(uintptr_t)(object), (uint16_t)(globalData_00a7a620));
   *out = 0;
   out[2] = 0;
   out[4] = 0;
@@ -74,5 +76,6 @@ uint32_t SplineObj_GetInfo(uint32_t object, uint32_t * out)
   out[9] = 0x3f800000;
   out[0xd] = 0x3f800000;
   out[0x11] = 0x3f800000;
-  return 0;
+  return;
+
 }

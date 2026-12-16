@@ -3,7 +3,7 @@
  *
  * Name      : HumanAIConfig_Init
  * Module    : human
- * Signature : uint32_t HumanAIConfig_Init(void)
+ * Signature : void HumanAIConfig_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint32_t HumanAIConfig_Init(void)
+void HumanAIConfig_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -73,7 +73,7 @@ uint32_t HumanAIConfig_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005383d8) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(Task_Nothing);
   TaskType_SetHandler(globalData_005383d8,rootType);
-  globalData_005690b0 = ParamTable_New(1);
+  globalData_005690b0 = ParamTable_New((int)(1));
   rootType = Param_PushButton(7,0);
   ParamTable_Add(globalData_005690b0,localVar_180,localVar_160,rootType);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005383da) & 0xFFFFULL))),0,HumanAIConfigItem_Create);
@@ -87,7 +87,7 @@ uint32_t HumanAIConfig_Init(void)
   _globalData_005690bc = 0x3c;
   _globalData_005690c0 = 0;
   _globalData_005690c4 = 0x41200000;
-  globalData_005690c8 = ParamTable_New(0x22);
+  globalData_005690c8 = ParamTable_New((int)(0x22));
   rootType = Param_String256(3,0);
   ParamTable_Add(globalData_005690c8,localVar_428,localVar_300,rootType);
   rootType = Param_String256(3,0);
@@ -180,5 +180,6 @@ uint32_t HumanAIConfig_Init(void)
   ParamTable_Add(globalData_005690c8,localVar_428,localVar_190,rootType);
   rootType = Param_Real32(7,&globalData_005690c0);
   ParamTable_Add(globalData_005690c8,localVar_428,localVar_18c,rootType);
-  return 0;
+  return;
+
 }

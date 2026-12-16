@@ -3,7 +3,7 @@
  *
  * Name      : ParamQuat32_Size
  * Module    : script
- * Signature : uint32_t ParamQuat32_Size(uint32_t quat, uint32_t * size)
+ * Signature : void ParamQuat32_Size(void * q, int * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t ParamQuat32_Size(uint32_t quat, uint32_t * size)
+void ParamQuat32_Size(void * q, int * arg2)
 {
+  uint32_t quat = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((q)))));
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *size = 0x14;
-  return 0;
+  return;
+
 }

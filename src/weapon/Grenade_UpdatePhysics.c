@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_UpdatePhysics
  * Module    : weapon
- * Signature : uint32_t Grenade_UpdatePhysics(int32_t group)
+ * Signature : void Grenade_UpdatePhysics(Grenade * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t Grenade_UpdatePhysics(int32_t group)
+void Grenade_UpdatePhysics(Grenade * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   int32_t resting;
   uint32_t event8;
   uint8_t localVar_14 [4];
@@ -25,12 +26,12 @@ uint32_t Grenade_UpdatePhysics(int32_t group)
   float localVar_8;
   float localVar_4;
 
-  resting = PhysicsObj_IsResting(group);
+  resting = PhysicsObj_IsResting((PhysObj *)(uintptr_t)(group));
   if (resting == 0) {
     localVar_10 = group;
     event8 = Game_GetEvent8(localVar_14);
     event8 = Game_GetWorld(event8);
-    PhysicsObj_Collide(group,0x4232674f,0x3f800000,0x3f6b851f,event8);
+    PhysicsObj_Collide((PhysObj *)(uintptr_t)((PhysObj *)(group)), (float)((float)(0x4232674f)), (float)((float)(0x3f800000)), (float)((float)(0x3f6b851f)), (void *)(uintptr_t)((void *)(event8)), (int)((int)0), (void *)(uintptr_t)((void *)0));
     if (*(int32_t *)(group + 0x1b8) == 0) {
       localVar_c = *(float *)(group + 0x108) * 0.985;
       localVar_8 = *(float *)(group + 0x10c) * 0.985;
@@ -38,8 +39,9 @@ uint32_t Grenade_UpdatePhysics(int32_t group)
       localVar_4 = *(float *)(group + 0x110) * 0.985;
       *(float *)(group + 0x10c) = localVar_8;
       *(float *)(group + 0x110) = localVar_4;
-      Body_Update(group + 0xf0);
+      Body_Update((Body *)(uintptr_t)(group + 0xf0));
     }
   }
-  return 0;
+  return;
+
 }

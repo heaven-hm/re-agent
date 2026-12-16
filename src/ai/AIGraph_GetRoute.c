@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_GetRoute
  * Module    : ai
- * Signature : int32_t AIGraph_GetRoute(int32_t group, int32_t from, int32_t targetOffset)
+ * Signature : GraphStep * AIGraph_GetRoute(AIGraph * g, int arg2, int to)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,11 @@
  */
 #include "ai.h"
 
-int32_t AIGraph_GetRoute(int32_t group, int32_t from, int32_t targetOffset)
+GraphStep * AIGraph_GetRoute(AIGraph * g, int arg2, int to)
 {
-  return *((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) + (*((int32_t *)igi_ptr((uintptr_t)((group + 0x58)))) * targetOffset + from) * 8;
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  int32_t from = (int32_t)(arg2);
+  int32_t targetOffset = (int32_t)(to);
+  return (GraphStep *)igi_guest_ptr((uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) + (*((int32_t *)igi_ptr((uintptr_t)((group + 0x58)))) * targetOffset + from) * 8));
+
 }

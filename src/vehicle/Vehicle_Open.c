@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_Open
  * Module    : vehicle
- * Signature : uint32_t Vehicle_Open(void)
+ * Signature : void Vehicle_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_Open(void)
+void Vehicle_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -49,5 +49,6 @@ uint32_t Vehicle_Open(void)
   globalData_00a76c48 = AreaActivate_AddCriteria(string_CRITERIA_VEHICLE_0054e284,Vehicle_CountInCriteria);
   globalData_0054e202 = TaskEvent_Alloc(0);
   globalData_0054e203 = TaskEvent_Alloc(0);
-  return 0;
+  return;
+
 }

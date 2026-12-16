@@ -3,7 +3,7 @@
  *
  * Name      : Config_WritePlayer
  * Module    : config
- * Signature : uint32_t Config_WritePlayer(uint32_t filePtr, int32_t index)
+ * Signature : void Config_WritePlayer(void * f, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "config.h"
 
-uint32_t Config_WritePlayer(uint32_t filePtr, int32_t index)
+void Config_WritePlayer(void * f, int i)
 {
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
+  int32_t index = (int32_t)(i);
   uint32_t uintValue1;
   uint8_t localVar_100 [256];
 
@@ -26,9 +28,10 @@ uint32_t Config_WritePlayer(uint32_t filePtr, int32_t index)
   uintValue1 = Game_DataSymbolLoad(localVar_100,string_s_d_00538358,"GOActiveMission",
                               *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc28e8 + index * 0x564)))));
   File_Write(filePtr,localVar_100,uintValue1);
-  Config_WriteInput(filePtr,index);
-  Config_WriteGfx(filePtr,index);
-  Config_WriteGame(filePtr,index);
-  Config_WriteSound(filePtr,index);
-  return 0;
+  Config_WriteInput((void *)(uintptr_t)(filePtr), (int)(index));
+  Config_WriteGfx((void *)(uintptr_t)(filePtr), (int)(index));
+  Config_WriteGame((void *)(uintptr_t)(filePtr), (int)(index));
+  Config_WriteSound((void *)(uintptr_t)(filePtr), (int)(index));
+  return;
+
 }

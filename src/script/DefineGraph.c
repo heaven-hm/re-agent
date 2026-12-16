@@ -3,7 +3,7 @@
  *
  * Name      : DefineGraph
  * Module    : script
- * Signature : uint32_t DefineGraph(int32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * DefineGraph(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineGraph(int32_t * out, uint32_t data, uint32_t args)
+ScriptValue * DefineGraph(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint16_t extraOutVar;
   int32_t intValue1;
   float * floatPtr2;
@@ -48,30 +51,30 @@ uint32_t DefineGraph(int32_t * out, uint32_t data, uint32_t args)
 
   stackUintPtr_1a8 = stackBytes_188;
   stackUint_1a4 = 1;
-  SoundDefGraph_Reset(stackBytes_188);
+  SoundDefGraph_Reset((SoundDefGraph *)(uintptr_t)(stackBytes_188));
   Script_GetArgString(args,0,stackBytes_48,0x20);
   Script_GetArgString(args,1,stackBytes_28,0x20);
-  argReal = (long double)Script_GetArgReal(args,2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(2));
   stackDouble_e8 = (double)argReal;
-  argReal = (long double)Script_GetArgReal(args,3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(3));
   stackDouble_e0 = (double)argReal;
-  argReal = (long double)Script_GetArgReal(args,4);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(4));
   stackDouble_d8 = (double)argReal;
-  argReal = (long double)Script_GetArgReal(args,5);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(5));
   stackFloat_d0 = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,6);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(6));
   stackFloat_c0 = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,7);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(7));
   stackFloat_bc = (float)argReal;
-  argInt = Script_GetArgInt(args,8);
-  argInt2 = Script_GetArgInt(args,9);
-  argInt4 = Script_GetArgInt(args,10);
-  argInt3 = Script_GetArgInt(args,0xb);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(8));
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(9));
+  argInt4 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(10));
+  argInt3 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0xb));
   floatPtr2 = afStack_a0;
   intValue1 = 0xc;
   do {
     intValue4 = intValue1 + 1;
-    argReal = (long double)Script_GetArgReal(args,intValue1);
+    argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue1));
     *floatPtr2 = (float)argReal;
     intValue5 = intValue1 + -0xb;
     floatPtr2 = floatPtr2 + 1;
@@ -81,7 +84,7 @@ uint32_t DefineGraph(int32_t * out, uint32_t data, uint32_t args)
   intValue1 = 0xb;
   do {
     intValue5 = intValue4 + 1;
-    argReal = (long double)Script_GetArgReal(args,intValue4);
+    argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue4));
     *floatPtr2 = (float)argReal;
     floatPtr2 = floatPtr2 + 1;
     intValue1 = intValue1 + -1;
@@ -98,5 +101,6 @@ uint32_t DefineGraph(int32_t * out, uint32_t data, uint32_t args)
     ptrVal3 = ptrVal3 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -96,12 +96,12 @@ uint32_t SplineObj_GetPoints(uint32_t itemId, float * matrix, double * out, uint
 
   localVar_140 = 0.0;
   localVar_130 = 0;
-  byId = Task_FindById(itemId);
+  byId = Task_FindById((int)(itemId));
   if (byId == 0) {
     *found = 0;
     return 0;
   }
-  child = Task_FindChild(byId,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+  child = Task_FindChild((Task *)(uintptr_t)(byId), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
   if (child == 0) {
     *found = 0;
     return 0;
@@ -121,7 +121,7 @@ uint32_t SplineObj_GetPoints(uint32_t itemId, float * matrix, double * out, uint
     if (dist != 0.0) {
       if (0.0 < dist) {
         do {
-          child = Task_FindNext(child,((uint32_t)(((uint64_t)(uintValue12) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+          child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(((uint32_t)(((uint64_t)(uintValue12) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
           if (child == 0) {
             *found = 0;
             return 0;
@@ -294,7 +294,7 @@ uint32_t SplineObj_GetPoints(uint32_t itemId, float * matrix, double * out, uint
             }
             localVar_104 = *(int32_t *)(next + 0x24c);
             localVar_130 = intValue19;
-            Quat_SlerpPrepare(&localVar_139,&localVar_118,&localVar_9c,localVar_c8,localVar_114);
+            Quat_SlerpPrepare((char *)(uintptr_t)(&localVar_139), (float *)(uintptr_t)(&localVar_118), (float *)(uintptr_t)(&localVar_9c), (const Quat *)(uintptr_t)(localVar_c8), (const Quat *)(uintptr_t)(localVar_114));
             if (localVar_139 != '\0') {
               localVar_114[0] = -localVar_114[0];
               localVar_114[1] = -localVar_114[1];
@@ -409,7 +409,7 @@ label_004ff5c5:
                   byId = entryOffset;
                 }
                 else {
-                  next = Task_FindNext(child,globalData_00a7a620);
+                  next = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(globalData_00a7a620));
                   if ((next == 0) || (byId = *(int32_t *)(next + 0xf0), byId == 0))
                   goto label_0050081a;
                   floatValue2 = *(float *)(entryOffset + 0x548 + localVar_130 * 4);
@@ -555,7 +555,7 @@ label_004ff5c5:
               next = localVar_130;
               do {
                 if (next == 0) {
-                  prev = Task_FindPrev(child,globalData_00a7a620);
+                  prev = Task_FindPrev((Task *)(uintptr_t)(child), (uint16_t)(globalData_00a7a620));
                   byId = *(int32_t *)(prev + 0xf0);
                   if (byId == 0) goto label_0050081a;
                   next = *(int32_t *)(byId + 0x59c);
@@ -768,7 +768,7 @@ label_004ff5c5:
               localVar_114[2] = -((*(float *)(prev + 0x22c) - *(float *)(prev + 0x234)) * floatValue1);
             }
             localVar_104 = *(int32_t *)(prev + 0x24c);
-            Quat_SlerpPrepare(&localVar_139,&localVar_118,&localVar_9c,localVar_c8,localVar_114);
+            Quat_SlerpPrepare((char *)(uintptr_t)(&localVar_139), (float *)(uintptr_t)(&localVar_118), (float *)(uintptr_t)(&localVar_9c), (const Quat *)(uintptr_t)(localVar_c8), (const Quat *)(uintptr_t)(localVar_114));
             if (localVar_139 != '\0') {
               localVar_114[0] = -localVar_114[0];
               localVar_114[1] = -localVar_114[1];

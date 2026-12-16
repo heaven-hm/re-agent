@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Run
  * Module    : sound
- * Signature : uint32_t SoundDefSound_Run(int32_t text)
+ * Signature : void SoundDefSound_Run(SoundDefSound * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,32 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefSound_Run(int32_t text)
+void SoundDefSound_Run(SoundDefSound * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   char playing;
   int32_t rate;
   long double duration;
 
   if (*(char *)(text + 0xde) != '\0') {
-    Task_Delete(text);
-    return 0;
+    Task_Delete((Task *)(uintptr_t)(text));
+    return;
   }
   if (*(char *)(text + 0xdc) != '\0') {
-    SoundDefSound_Update(text);
-    return 0;
+    SoundDefSound_Update((SoundDefSound *)(uintptr_t)(text));
+    return;
   }
-  duration = (long double)Sound_GetDuration(*(uint32_t *)(text + 0x128),*(uint32_t *)(text + 300)
-                                    );
+  duration = (long double)Sound_GetDuration((int)(*(uint32_t *)(text + 0x128)), (int)(*(uint32_t *)(text + 300)));
   if (duration <= (long double)*(float *)(text + 0x120)) {
-    playing = SoundHandle_IsPlaying(text + 0x20);
+    playing = SoundHandle_IsPlaying((const SoundHandle *)(uintptr_t)(text + 0x20));
     if (playing == '\0') {
-      Task_Delete(text);
-      return 0;
+      Task_Delete((Task *)(uintptr_t)(text));
+      return;
     }
   }
-  SoundDefSound_Update(text);
+  SoundDefSound_Update((SoundDefSound *)(uintptr_t)(text));
   rate = Sound_GetRate();
   *(float *)(text + 0x120) = 1.0 / (float)rate + *(float *)(text + 0x120);
-  return 0;
+  return;
+
 }

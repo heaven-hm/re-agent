@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_SetEnabled
  * Module    : menu
- * Signature : uint32_t MenuManager_SetEnabled(uint32_t * out, int32_t minimap, uint32_t args)
+ * Signature : ScriptValue * MenuManager_SetEnabled(ScriptValue * arg1, MenuManager * mm, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_SetEnabled(uint32_t * out, int32_t minimap, uint32_t args)
+ScriptValue * MenuManager_SetEnabled(ScriptValue * arg1, MenuManager * mm, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t argInt;
   uint8_t ** uintPtrPtr2;
   uint8_t * stackPtrArray_18 [6];
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   if (argInt == 1) {
     *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x28)))) = 0x11;
   }
@@ -38,5 +41,6 @@ uint32_t MenuManager_SetEnabled(uint32_t * out, int32_t minimap, uint32_t args)
     uintPtrPtr2 = uintPtrPtr2 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

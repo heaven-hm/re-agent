@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_LadderSlideUpdate
  * Module    : human
- * Signature : uint32_t HumanPlayer_LadderSlideUpdate(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_LadderSlideUpdate(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_LadderSlideUpdate(int32_t stateMachine, int32_t human)
+void HumanPlayer_LadderSlideUpdate(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   CodePointer * charPtr1;
 
   *(float *)(human + 0x664) = *(float *)(human + 0x664) * 0.99;
@@ -40,5 +42,6 @@ uint32_t HumanPlayer_LadderSlideUpdate(int32_t stateMachine, int32_t human)
     *(CodePointer **)(stateMachine + 0x14) = charPtr1;
     (*charPtr1)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

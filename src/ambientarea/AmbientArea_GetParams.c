@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_GetParams
  * Module    : ambientarea
- * Signature : uint32_t AmbientArea_GetParams(uint32_t task, uint32_t * out)
+ * Signature : void AmbientArea_GetParams(void * t, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ambientarea.h"
 
-uint32_t AmbientArea_GetParams(uint32_t task, uint32_t * out)
+void AmbientArea_GetParams(void * t, void ** arg2)
 {
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_0057c738;
-  return 0;
+  return;
+
 }

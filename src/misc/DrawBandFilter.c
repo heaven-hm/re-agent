@@ -276,10 +276,10 @@ uint32_t DrawBandFilter(int32_t param1)
     stackUint_348 = (float)((uint32_t)(((uint64_t)(mode) << 24) | ((uint64_t)((uint32_t)stackUint_348) & 0xFFFFFFULL)));
     igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_36c))){(const void *)&(stackUint_36c)}), 0, 0x4a3c43);
     igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackUint_36c))){(const void *)&(stackUint_36c)}), 4, param1);
-    BandFilter_FillStripes();
+    BandFilter_FillStripes((BandFilter *)(uintptr_t)((BandFilter *)0));
     stackUint_36c = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackUint_36c), 4)) << 32) | ((uint64_t)(param1) & 0xFFFFFFFFULL)));
     stackFloatPtr_370 = (float *)0x4a3c49;
-    BandFilter_AddNoise();
+    BandFilter_AddNoise((BandFilter *)(uintptr_t)((BandFilter *)0));
     if (igi_subpiece8((const void *)&(stackUint_348), 3) == '\0') {
       stackUint_36c = ((uint64_t)(((uint64_t)(0x4a3c59) << 32) | ((uint64_t)((int32_t)stackUint_36c) & 0xFFFFFFFFULL)));
       Mem_SetDefaultMode();
@@ -384,8 +384,8 @@ uint32_t DrawBandFilter(int32_t param1)
       (**(CodePointer **)((int32_t)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x7c))(globalData_005ca114);
       mode = Mem_GetMode();
       stackUint_380 = (int32_t *)((uint32_t)(((uint64_t)(mode) << 24) | ((uint64_t)((uint32_t)stackUint_380) & 0xFFFFFFULL)));
-      BandFilter_FillSolid();
-      BandFilter_AddNoise(param1);
+      BandFilter_FillSolid((BandFilter *)(uintptr_t)((BandFilter *)0));
+      BandFilter_AddNoise((BandFilter *)(uintptr_t)(param1));
       if (igi_subpiece8((const void *)&(stackUint_380), 3) == '\0') {
         Mem_SetDefaultMode();
       }

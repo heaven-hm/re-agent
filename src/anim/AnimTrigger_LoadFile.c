@@ -3,7 +3,7 @@
  *
  * Name      : AnimTrigger_LoadFile
  * Module    : anim
- * Signature : uint32_t AnimTrigger_LoadFile(uint32_t * filePtr)
+ * Signature : void AnimTrigger_LoadFile(FileInfo * f)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t AnimTrigger_LoadFile(uint32_t * filePtr)
+void AnimTrigger_LoadFile(FileInfo * f)
 {
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(f));
   char charValue1;
   char * charPtr2;
   int32_t qvmOnly;
@@ -68,9 +69,10 @@ uint32_t AnimTrigger_LoadFile(uint32_t * filePtr)
       } while (charValue1 != '\0');
       qvmOnly = Crt_StringCompareInsensitive(charPtr2 + ((~uintValue5 - 1) - (~uintValue4 - 1)),(char *)_Str2);
       if (qvmOnly == 0) {
-        AnimTrigger_ParseConfigFile(*filePtr);
+        AnimTrigger_ParseConfigFile((const char *)(uintptr_t)(*filePtr));
       }
     }
   }
-  return 0;
+  return;
+
 }

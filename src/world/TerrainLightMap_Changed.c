@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Changed
  * Module    : world
- * Signature : uint32_t TerrainLightMap_Changed(int32_t lightmap)
+ * Signature : void TerrainLightMap_Changed(TerrainLightMap * lm)
  * Evidence  : CFG gate PASS, structural score 0.636, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t TerrainLightMap_Changed(int32_t lightmap)
+void TerrainLightMap_Changed(TerrainLightMap * lm)
 {
+  int32_t lightmap = (int32_t)igi_guest_addr((const void *)(lm));
   char charValue1;
   double doubleValue2;
   double doubleValue3;
@@ -75,7 +76,7 @@ uint32_t TerrainLightMap_Changed(int32_t lightmap)
         Mem_SetDefaultMode();
       }
       if (*(int32_t *)(lightmap + 0x10c) != 0) {
-        Task_Delete(*(int32_t *)(lightmap + 0x10c));
+        Task_Delete((Task *)(uintptr_t)(*(int32_t *)(lightmap + 0x10c)));
         *(uint32_t *)(lightmap + 0x10c) = 0;
       }
       if (*(char *)(lightmap + 199) == '\0') {
@@ -96,7 +97,7 @@ uint32_t TerrainLightMap_Changed(int32_t lightmap)
           terrainLightmapsUsed = terrainLightmapsUsed + 1;
         }
         if (0x7ff < terrainLightmapsUsed) {
-          Error_Show(string_Too_many_lightmaps_whene_generat_0054e340);
+          Error_Show((const char *)(uintptr_t)(string_Too_many_lightmaps_whene_generat_0054e340));
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
@@ -105,25 +106,25 @@ uint32_t TerrainLightMap_Changed(int32_t lightmap)
         terrainLightmapsUsed = *(int32_t *)(lightmap + 0xdc);
         if (*(int32_t *)(*(int32_t *)(lightmap + 0x68) + 0xdf8) == 0) {
           if (terrainLightmapsUsed != -1) {
-            crt_splitpath(&globalData_00b97c20,localVar_188,localVar_208,localVar_108,localVar_88);
+            crt_splitpath((const char *)(uintptr_t)(&globalData_00b97c20), (char *)(uintptr_t)(localVar_188), (char *)(uintptr_t)(localVar_208), (char *)(uintptr_t)(localVar_108), (char *)(uintptr_t)(localVar_88));
             Game_DataSymbolLoad(localVar_288,string_s_slightmap_s_d_lmp_0054e328,localVar_188,localVar_208,
                                 localVar_108,*(uint32_t *)(lightmap + 0xdc));
-            terrainLightmapsUsed = Resource_Exists(localVar_288);
+            terrainLightmapsUsed = Resource_Exists((const char *)(uintptr_t)(localVar_288));
             if (terrainLightmapsUsed != 0) {
               uintValue8 = Resource_Load(localVar_288,0);
               rootType = *(uint32_t *)(lightmap + 0xd4);
               terrainLightmapsUsed = Texture_GetTMUs();
               if (1 < terrainLightmapsUsed) {
-                Texture_SetActiveTMU(1);
+                Texture_SetActiveTMU((int)(1));
               }
               Texture_Create(*(uint32_t *)(lightmap + 0x108),
                              *(uint32_t *)(*(int32_t *)(lightmap + 0x68) + 0xdf4),rootType,rootType,rootType,1,0
                              ,0,uintValue8);
               terrainLightmapsUsed = Texture_GetTMUs();
               if (1 < terrainLightmapsUsed) {
-                Texture_SetActiveTMU(0xffffffff);
+                Texture_SetActiveTMU((int)(0xffffffff));
               }
-              Resource_Unload(localVar_288);
+              Resource_Unload((const char *)(uintptr_t)(localVar_288));
             }
           }
         }
@@ -201,10 +202,9 @@ label_004f8a43:
     *(uint8_t *)(lightmap + 199) = 1;
     *(double *)(lightmap + 0xb0) = *(double *)(lightmap + 0xb0) - (double)intValue5;
     if (charValue1 == '\0') {
-      DynCube_AddBox(terrainLightmapsUsed,lightmap,&localVar_368,doublePtr16,doublePtr13,4);
+      DynCube_AddBox((Terrain *)(uintptr_t)(terrainLightmapsUsed), (DynCubeObj *)(uintptr_t)(lightmap), (const Vec3d *)(uintptr_t)(&localVar_368), (const Vec3d *)(uintptr_t)(doublePtr16), (const Vec3d *)(uintptr_t)(doublePtr13), (int)(4));
     }
-    DynCube_MoveBox(*(uint32_t *)(lightmap + 0x68),lightmap,&localVar_368,lightmap + 0x88,lightmap + 0xa0
-                   );
+    DynCube_MoveBox((Terrain *)(uintptr_t)(*(uint32_t *)(lightmap + 0x68)), (DynCubeObj *)(uintptr_t)(lightmap), (const Vec3d *)(uintptr_t)(&localVar_368), (const Vec3d *)(uintptr_t)(lightmap + 0x88), (const Vec3d *)(uintptr_t)(lightmap + 0xa0));
     if (*(char *)(lightmap + 0xca) == '\0') {
       intValue5 = *(int32_t *)(lightmap + 0xd4);
       if (intValue5 == 0x100) {
@@ -224,7 +224,7 @@ label_004f8a43:
       }
       else {
         if (intValue5 != 8) {
-          Error_Show(string_Illegal_shift_size_0054e314);
+          Error_Show((const char *)(uintptr_t)(string_Illegal_shift_size_0054e314));
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
@@ -253,10 +253,10 @@ label_004f8a43:
           uintPtr14 = uintPtr14 + 1;
           doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
         }
-        floatValue18 = (long double)Random_Float(&globalData_00a76cd0);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76cd0));
         localVar_330 = (double)(((floatValue18 + floatValue18) - (long double)1.0) * (long double)intValue5 +
                             (long double)localVar_330);
-        floatValue18 = (long double)Random_Float(&globalData_00a76cd0);
+        floatValue18 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76cd0));
         localVar_328 = (double)(((floatValue18 + floatValue18) - (long double)1.0) * (long double)intValue5 +
                             (long double)localVar_328);
         localVar_320 = localVar_320 + 268435456.0;
@@ -290,7 +290,7 @@ label_004f8a43:
           byteValue4 = true;
         }
         localVar_340 = localVar_340 - doubleValue2;
-        TerrainLightMap_NewChild(*(uint32_t *)(lightmap + 0x10c),lightmap,localVar_350);
+        TerrainLightMap_NewChild((Task *)(uintptr_t)(*(uint32_t *)(lightmap + 0x10c)), (TerrainLightMap *)(uintptr_t)(lightmap), (const Vec3d *)(uintptr_t)(localVar_350));
       }
       uintPtr14 = localVar_318;
       uintPtr17 = localVar_350;
@@ -307,14 +307,15 @@ label_004f8a43:
           byteValue4 = true;
         }
         localVar_340 = localVar_340 + doubleValue2;
-        TerrainLightMap_NewChild(*(uint32_t *)(lightmap + 0x10c),lightmap,localVar_350);
+        TerrainLightMap_NewChild((Task *)(uintptr_t)(*(uint32_t *)(lightmap + 0x10c)), (TerrainLightMap *)(uintptr_t)(lightmap), (const Vec3d *)(uintptr_t)(localVar_350));
         localVar_308 = localVar_340;
       }
       if (mode == '\0') {
         Mem_ClearMode();
       }
     }
-    TerrainLightMap_SetDrawInfo(lightmap);
+    TerrainLightMap_SetDrawInfo((TerrainLightMap *)(uintptr_t)(lightmap));
   }
-  return 0;
+  return;
+
 }

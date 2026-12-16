@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_CreateHandler
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_CreateHandler(int32_t object, uint32_t * arg)
+ * Signature : void RigidDynCubeObj_CreateHandler(RigidDynCubeObj * o, RigidCreateArg * arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_CreateHandler(int32_t object, uint32_t * arg)
+void RigidDynCubeObj_CreateHandler(RigidDynCubeObj * o, RigidCreateArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t find;
   uint32_t * uintPtr3;
@@ -24,9 +26,9 @@ uint32_t RigidDynCubeObj_CreateHandler(int32_t object, uint32_t * arg)
   long double radius;
 
   if (arg != (uint32_t *)0x0) {
-    find = VirModel_Find(*arg);
+    find = VirModel_Find((const char *)(uintptr_t)(*arg));
     if (find == 0) {
-      Error_Show(string_VirModel_s_not_available_0053badc,*arg);
+      Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -66,5 +68,6 @@ uint32_t RigidDynCubeObj_CreateHandler(int32_t object, uint32_t * arg)
     *(uint32_t *)(object + 0xcc) = 0;
     *(uint32_t *)(object + 0xd0) = 0;
   }
-  return 0;
+  return;
+
 }

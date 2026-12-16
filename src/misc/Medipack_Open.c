@@ -3,7 +3,7 @@
  *
  * Name      : Medipack_Open
  * Module    : misc
- * Signature : uint32_t Medipack_Open(void)
+ * Signature : void Medipack_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t Medipack_Open(void)
+void Medipack_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -29,9 +29,9 @@ uint32_t Medipack_Open(void)
   TaskType_SetHandler(type,0,Medipack_Create);
   type = Weapon_GetMoveEvent(ProxMine_Move);
   TaskType_SetHandler(_globalData_005be334 & 0xffff,type);
-  type = Human_GetEvent0(Task_Nothing);
+  type = Human_GetEvent0();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),type);
-  type = Human_GetEvent1(Task_Nothing);
+  type = Human_GetEvent1();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),type);
   type = WeaponType_GetInitEvent2(Medipack_ParseArg);
   TaskType_SetHandler(_globalData_005be334 & 0xffff,type);
@@ -39,6 +39,7 @@ uint32_t Medipack_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),type);
   type = WeaponConfig_GetEvent(Medipack_Config);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_MEDIPACK_0053fef0,_globalData_005be334 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_MEDIPACK_0053fef0), (int)(_globalData_005be334 & 0xffff));
+  return;
+
 }

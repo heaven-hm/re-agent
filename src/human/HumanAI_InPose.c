@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_InPose
  * Module    : human
- * Signature : bool HumanAI_InPose(int32_t aiState, int32_t pose)
+ * Signature : char HumanAI_InPose(HumanAI * ai, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-bool HumanAI_InPose(int32_t aiState, int32_t pose)
+char HumanAI_InPose(HumanAI * ai, int arg2)
 {
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
+  int32_t pose = (int32_t)(arg2);
     int32_t state;
     int32_t index;
     uint32_t poseTableGuest;
     int32_t *poseTable;
 
-    state = Human_GetState(
-        *((uint32_t *)igi_ptr((uintptr_t)(aiState + 0x14)))
-    );
+    state = Human_GetState((Human *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(aiState + 0x14)))));
 
     index = *((int32_t *)igi_ptr(
         (uintptr_t)(aiState + 0x3d38)
@@ -34,8 +34,9 @@ bool HumanAI_InPose(int32_t aiState, int32_t pose)
     poseTable = (int32_t *)igi_ptr((uintptr_t)poseTableGuest);
 
     if (poseTable[pose] == -1) {
-        return false;
+        return (char)(false);
     }
 
-    return state == poseTable[pose];
+    return (char)(state == poseTable[pose]);
+
 }

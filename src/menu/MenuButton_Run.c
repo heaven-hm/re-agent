@@ -3,7 +3,7 @@
  *
  * Name      : MenuButton_Run
  * Module    : menu
- * Signature : uint32_t MenuButton_Run(int32_t messageBox)
+ * Signature : void MenuButton_Run(MenuButton * mb)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuButton_Run(int32_t messageBox)
+void MenuButton_Run(MenuButton * mb)
 {
-  MenuWindow_HitTest(messageBox,*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x20)))),*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x24)))),
-                     *((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x28)))),*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x2c)))),0,0);
-  return 0;
+  int32_t messageBox = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mb)))));
+  MenuWindow_HitTest((MenuWindow *)(uintptr_t)(messageBox), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x20))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x24))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x28))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x2c))))), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
+  return;
+
 }

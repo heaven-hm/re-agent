@@ -3,7 +3,7 @@
  *
  * Name      : QCube_UpdateViewScale
  * Module    : object
- * Signature : uint32_t QCube_UpdateViewScale(void)
+ * Signature : void QCube_UpdateViewScale(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-uint32_t QCube_UpdateViewScale(void)
+void QCube_UpdateViewScale(void)
 {
   double doubleValue1;
   float floatValue2;
@@ -45,5 +45,6 @@ uint32_t QCube_UpdateViewScale(void)
   } while ((int32_t)doublePtr4 < 0xb04348);
   _globalData_00a5e410 = _globalData_00a5e410 * _globalData_00b015b8 * 1.2;
   _globalData_00a5e418 = doubleValue1 * _globalData_00b015c0 * 1.2;
-  return 0;
+  return;
+
 }

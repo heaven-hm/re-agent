@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_InitQVertex
  * Module    : render
- * Signature : uint32_t OffscreenBuffer_InitQVertex(void)
+ * Signature : void OffscreenBuffer_InitQVertex(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBuffer_InitQVertex(void)
+void OffscreenBuffer_InitQVertex(void)
 {
   uint32_t mode;
 
-  mode = Offscreen_GetMode(globalData_00a84a54,OffscreenBuffer_QVertexStrip);
+  mode = Offscreen_GetMode();
   RenderMode_SetMethod(mode);
-  mode = Offscreen_GetMode(globalData_0054e890,OffscreenBufferSprite_Draw);
+  mode = Offscreen_GetMode();
   RenderMode_SetMethod(mode);
-  return 0;
+  return;
+
 }

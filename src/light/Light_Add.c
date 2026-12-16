@@ -3,7 +3,7 @@
  *
  * Name      : Light_Add
  * Module    : light
- * Signature : uint32_t Light_Add(uint32_t * direction, uint32_t * color, uint32_t * unk18, uint32_t unk24, uint32_t enabled)
+ * Signature : Light * Light_Add(const Vec3f * dir, const Vec3f * arg2, const Vec3f * arg3, char arg4, char on)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "light.h"
 
-uint32_t Light_Add(uint32_t * direction, uint32_t * color, uint32_t * unk18, uint32_t unk24, uint32_t enabled)
+Light * Light_Add(const Vec3f * dir, const Vec3f * arg2, const Vec3f * arg3, char arg4, char on)
 {
+  uint32_t * direction = (uint32_t *)igi_ptr((uintptr_t)(dir));
+  uint32_t * color = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t * unk18 = (uint32_t *)igi_ptr((uintptr_t)(arg3));
+  uint32_t unk24 = (uint32_t)(arg4);
+  uint32_t enabled = (uint32_t)(on);
   uint32_t * uintPtr1;
 
   uintPtr1 = (uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00b041e4 + globalData_00b041e8 * 4) * globalData_00b041f0 + globalData_00b041e0));
@@ -33,5 +38,6 @@ uint32_t Light_Add(uint32_t * direction, uint32_t * color, uint32_t * unk18, uin
   uintPtr1[8] = unk18[2];
   *(uint8_t *)(uintPtr1 + 9) = unk24;
   *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0x25)) = enabled;
-  return 0;
+  return (Light *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_Draw
  * Module    : render
- * Signature : uint32_t PolyList_Draw(int32_t message)
+ * Signature : void PolyList_Draw(void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t PolyList_Draw(int32_t message)
+void PolyList_Draw(void ** msg)
 {
+  int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t event;
@@ -134,7 +135,7 @@ uint32_t PolyList_Draw(int32_t message)
   stackDoublePtr_fc = &stackDouble_68;
   stackDoublePtr_f8 = (double *)stackUint_50;
   piStack_100 = (int32_t *)0x49ac41;
-  Fog_SetRange();
+  Fog_SetRange((const Vec3d *)(uintptr_t)((const Vec3d *)0), (float)((float)0));
   stackDoublePtr_f8 = (double *)0x0;
   stackDoublePtr_fc = (double *)0x89;
   piStack_100 = globalData_005ca114;
@@ -165,7 +166,7 @@ uint32_t PolyList_Draw(int32_t message)
   stackFloat_88 = stackFloat_88 * globalData_00bcabec;
   stackFloat_84 = stackFloat_84 * globalData_00bcabec;
   stackFloat_110 = 6.76617e-39;
-  Direct3D_MakeMatrix();
+  Direct3D_MakeMatrix((D3DMATRIX *)(uintptr_t)((D3DMATRIX *)0), (const float *)(uintptr_t)((const float *)0), (const float *)(uintptr_t)((const float *)0));
   stackFloatPtr_104 = (float *)stackBytes_4c;
   stackUint_10c = ((uint64_t)(((uint64_t)(1) << 32) | ((uint64_t)(globalData_005ca114) & 0xFFFFFFFFULL)));
   stackFloat_110 = 6.766203e-39;
@@ -224,7 +225,7 @@ label_0049ae03:
   stackUintPtr_134 = &globalData_00720570;
   stackInt_80 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 0x94)) + 1 + globalData_00bcab04;
   stackFloatPtr_138 = (float *)0x49ae24;
-  Random_Init();
+  Random_Init((Random *)(uintptr_t)((Random *)0));
   stackFloat_ac = globalData_00bcadc0 * 1.01;
   stackFloatPtr_138 = (float *)0x49ae43;
   nearClipMethod = TransContext_GetNearClipMethod();
@@ -329,10 +330,10 @@ label_0049ae03:
             }
             globalData_00bcad88 = nearClipMethod;
             if (intValue6 != 0) {
-              return 0;
+              return;
             }
             if (piStack_130 == (int32_t *)0x0) {
-              return 0;
+              return;
             }
             goto label_0049b207;
           }
@@ -380,10 +381,10 @@ label_0049ae03:
           }
           globalData_00bcad88 = nearClipMethod;
           if (intValue6 != 0) {
-            return 0;
+            return;
           }
           if (piStack_130 == (int32_t *)0x0) {
-            return 0;
+            return;
           }
 label_0049b207:
           nearClipMethod = 0;
@@ -404,5 +405,6 @@ label_0049b207:
     piStack_14c = (int32_t *)0x49b24b;
     (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[nearClipMethod]))();
   }
-  return 0;
+  return;
+
 }

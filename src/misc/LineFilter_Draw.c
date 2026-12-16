@@ -3,7 +3,7 @@
  *
  * Name      : LineFilter_Draw
  * Module    : misc
- * Signature : uint32_t LineFilter_Draw(int32_t task)
+ * Signature : void LineFilter_Draw(LineFilter * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t LineFilter_Draw(int32_t task)
+void LineFilter_Draw(LineFilter * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   uint32_t uintValue1;
   int32_t intValue2;
   uint8_t stackBytes_10 [4];
@@ -26,12 +27,13 @@ uint32_t LineFilter_Draw(int32_t task)
   if (*(int32_t *)(task + 0x34) == 0) {
     stackUint_c = globalData_00936014;
     stackInt_4 = task;
-    LineFilter_DrawPrim(stackBytes_10);
-    return 0;
+    LineFilter_DrawPrim((FilterPrim *)(uintptr_t)(stackBytes_10));
+    return;
   }
   intValue2 = SortRender_Add(LineFilter_DrawPrim,0x10,*(uint32_t *)(task + 0x2c));
   uintValue1 = globalData_00936014;
   *(int32_t *)(intValue2 + 0xc) = task;
   *(uint32_t *)(intValue2 + 4) = uintValue1;
-  return 0;
+  return;
+
 }

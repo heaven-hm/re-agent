@@ -66,18 +66,17 @@ uint32_t DynCube_Move(int32_t task, int32_t object, double * position, double ra
     *(uint32_t *)(object + 0x34) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 0x14));
     *(float *)(object + 0x44) = radius;
     _local_28 = ((uint64_t)(((uint64_t)((int32_t)((uint64_t)(int64_t)ROUND(doubleValue1) >> 0x20)) << 32) | ((uint64_t)(*localVar_2c) & 0xFFFFFFFFULL)));
-    uintValue5 = DynCube_CellSize(intValue4,localVar_1c,intValue8,localVar_14,localVar_10,localVar_c);
-    uintValue6 = DynCube_CellSize(localVar_14 - intValue2,localVar_10 - intValue2,localVar_c - intValue2,localVar_14 + intValue2,
-                             localVar_10 + intValue2,localVar_c + intValue2);
+    uintValue5 = DynCube_CellSize((int)(intValue4), (int)(localVar_1c), (int)(intValue8), (int)(localVar_14), (int)(localVar_10), (int)(localVar_c));
+    uintValue6 = DynCube_CellSize((int)(localVar_14 - intValue2), (int)(localVar_10 - intValue2), (int)(localVar_c - intValue2), (int)(localVar_14 + intValue2), (int)(localVar_10 + intValue2), (int)(localVar_c + intValue2));
     if (uintValue5 < uintValue6) {
       uintValue5 = uintValue6;
     }
     else if ((localVar_28 == uintValue5) && (uintValue5 == uintValue6)) {
       return 0;
     }
-    DynCubeNode_Unlink(localVar_2c,object);
+    DynCubeNode_Unlink((DynCubeNode *)(uintptr_t)(localVar_2c), (DynCubeObj *)(uintptr_t)(object));
     if (localVar_28 < uintValue5) {
-      DynCube_Ascend(task,uintValue5,localVar_28,&localVar_2c);
+      DynCube_Ascend((Terrain *)(uintptr_t)(task), (unsigned int)(uintValue5), (unsigned int)(localVar_28), (DynCubeNode **)(uintptr_t)(&localVar_2c));
     }
     else {
       uintValue7 = 0x8000;
@@ -86,7 +85,7 @@ uint32_t DynCube_Move(int32_t task, int32_t object, double * position, double ra
       }
       *(uint16_t *)(localVar_2c + 0xe) = uintValue7;
     }
-    DynCube_Insert(task,localVar_2c,object,uintValue6,localVar_14,localVar_10,localVar_c);
+    DynCube_Insert((Terrain *)(uintptr_t)(task), (DynCubeNode *)(uintptr_t)(localVar_2c), (DynCubeObj *)(uintptr_t)(object), (unsigned int)(uintValue6), (unsigned int)(localVar_14), (unsigned int)(localVar_10), (unsigned int)(localVar_c));
   }
   return 0;
 }

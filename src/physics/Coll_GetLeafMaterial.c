@@ -3,7 +3,7 @@
  *
  * Name      : Coll_GetLeafMaterial
  * Module    : physics
- * Signature : uint32_t Coll_GetLeafMaterial(int32_t * count, double * param, int32_t depth)
+ * Signature : void * Coll_GetLeafMaterial(CollCursor * c, const Vec3d * p, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "physics.h"
 
-uint32_t Coll_GetLeafMaterial(int32_t * count, double * param, int32_t depth)
+void * Coll_GetLeafMaterial(CollCursor * c, const Vec3d * p, int arg3)
 {
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  double * param = (double *)igi_ptr((uintptr_t)(p));
+  int32_t depth = (int32_t)(arg3);
   int32_t intValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -96,5 +99,6 @@ uint32_t Coll_GetLeafMaterial(int32_t * count, double * param, int32_t depth)
   localVar_10 = (double)(int32_t)(((uintValue17 & uintValue6) - *(int32_t *)(intValue1 + 0xde4)) + intValue9);
   localVar_8 = (double)(int32_t)(((uintValue17 & uintValue15) - *(int32_t *)(intValue1 + 0xde8)) + intValue9);
   Coll_LeafPointInside(*(uint32_t *)(intValue14 + 0x1c),&localVar_18,param,depth,&param,uintValue3);
-  return *(uint32_t *)(uintptr_t)(int64_t)((count[7] + 0xd3c + (int32_t)param * 4));
+  return (void *)igi_guest_ptr((uint32_t)(*(uint32_t *)(uintptr_t)(int64_t)((count[7] + 0xd3c + (int32_t)param * 4))));
+
 }

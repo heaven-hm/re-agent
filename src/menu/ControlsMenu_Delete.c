@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Delete
  * Module    : menu
- * Signature : uint32_t ControlsMenu_Delete(int32_t param1)
+ * Signature : void ControlsMenu_Delete(ControlsMenu * cm)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_Delete(int32_t param1)
+void ControlsMenu_Delete(ControlsMenu * cm)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(cm));
   int32_t actionCount;
   int32_t * ptrVal2;
 
@@ -25,11 +26,11 @@ uint32_t ControlsMenu_Delete(int32_t param1)
     ptrVal2 = (int32_t *)(param1 + 0x154);
     do {
       if (ptrVal2[-0x40] != 0) {
-        Text_Free(ptrVal2[-0x40]);
+        Text_Free((Text *)(uintptr_t)(ptrVal2[-0x40]));
         ptrVal2[-0x40] = 0;
       }
       if (*ptrVal2 != 0) {
-        Text_Free(*ptrVal2);
+        Text_Free((Text *)(uintptr_t)(*ptrVal2));
         *ptrVal2 = 0;
       }
       ptrVal2 = ptrVal2 + 1;
@@ -38,5 +39,6 @@ uint32_t ControlsMenu_Delete(int32_t param1)
   }
   actionCount = Level_GetDeactivateEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[actionCount * 0x180 + (uint32_t)*(uint16_t *)(param1 + 0x1c)])(param1);
-  return 0;
+  return;
+
 }

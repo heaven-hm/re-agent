@@ -3,7 +3,7 @@
  *
  * Name      : Switch_ParamsChanged
  * Module    : world
- * Signature : uint32_t Switch_ParamsChanged(int32_t text)
+ * Signature : void Switch_ParamsChanged(Switch * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Switch_ParamsChanged(int32_t text)
+void Switch_ParamsChanged(Switch * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   float floatValue1;
   uint8_t uintValue2;
   uint32_t find;
@@ -25,8 +26,8 @@ uint32_t Switch_ParamsChanged(int32_t text)
   uint32_t * uintPtr6;
   long double radius;
 
-  find = VirModel_Find(text + 0x170);
-  RigidDynCubeObj_SetModel(text,find);
+  find = VirModel_Find((const char *)(uintptr_t)(text + 0x170));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(text), (void **)(uintptr_t)(find));
   if (*(float *)(text + 0x9c) <= *(float *)(text + 0xa0)) {
     floatValue1 = *(float *)(text + 0xa0);
   }
@@ -59,7 +60,8 @@ uint32_t Switch_ParamsChanged(int32_t text)
     uintPtr6 = uintPtr6 + 1;
   }
   *(uint8_t *)(text + 0x1c1) = uintValue2;
-  VarString_Bind(text + 0x1d0,text);
-  Switch_UpdateLocal(text);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(text + 0x1d0), (Task *)(uintptr_t)(text));
+  Switch_UpdateLocal((Switch *)(uintptr_t)(text));
+  return;
+
 }

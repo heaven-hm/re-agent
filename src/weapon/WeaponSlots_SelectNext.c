@@ -23,7 +23,7 @@ uint32_t WeaponSlots_SelectNext(int32_t owner, uint32_t slots, int32_t index)
   int32_t * ptrVal4;
 
   intValue2 = index;
-  ptrVal3 = (int32_t *)WeaponSlots_Get(slots,index);
+  ptrVal3 = (int32_t *)WeaponSlots_Get((Task **)(uintptr_t)(slots), (int)(index));
   intValue1 = owner;
   if (ptrVal3 == (int32_t *)0x0) {
     ptrVal3 = *(int32_t **)(owner + 8);
@@ -35,7 +35,7 @@ uint32_t WeaponSlots_SelectNext(int32_t owner, uint32_t slots, int32_t index)
              ((*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(ptrVal3 + 7)])
                         (ptrVal3,&owner), owner != 0)) && (*(int32_t *)(owner + 4) == intValue2)) &&
            (*(char *)(owner + 8) == '\0')) {
-          WeaponSlots_Set(slots,intValue2,ptrVal3);
+          WeaponSlots_Set((Task **)(uintptr_t)(slots), (int)(intValue2), (Task *)(uintptr_t)(ptrVal3));
           return 1;
         }
         ptrVal3 = (int32_t *)*ptrVal3;
@@ -60,7 +60,7 @@ uint32_t WeaponSlots_SelectNext(int32_t owner, uint32_t slots, int32_t index)
           ((*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(ptrVal4 + 7)])
                      (ptrVal4,&owner), owner != 0)) &&
          ((*(int32_t *)(owner + 4) == index && (*(char *)(owner + 8) == '\0')))) {
-        WeaponSlots_Set(slots,index,ptrVal4);
+        WeaponSlots_Set((Task **)(uintptr_t)(slots), (int)(index), (Task *)(uintptr_t)(ptrVal4));
         return 1;
       }
       ptrVal4 = (int32_t *)*ptrVal4;

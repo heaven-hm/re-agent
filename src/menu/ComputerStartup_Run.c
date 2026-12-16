@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Run
  * Module    : menu
- * Signature : uint32_t ComputerStartup_Run(int32_t task)
+ * Signature : void ComputerStartup_Run(ComputerStartup * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerStartup_Run(int32_t task)
+void ComputerStartup_Run(ComputerStartup * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t intValue1;
   CodePointer * charPtr2;
   float floatValue3;
@@ -33,10 +34,11 @@ uint32_t ComputerStartup_Run(int32_t task)
       if (*(int32_t *)(task + 0x20) < *(int32_t *)(task + 0x24) + -1) {
         *(uint32_t *)(task + 0x40) = 0;
         *(int32_t *)(task + 0x20) = *(int32_t *)(task + 0x20) + 1;
-        return 0;
+        return;
       }
       *(uint32_t *)(task + 0x70) = *(uint32_t *)(task + 0x70) & 0xfffffffe | 2;
     }
   }
-  return 0;
+  return;
+
 }

@@ -145,14 +145,14 @@ uint32_t * Lightmap_BuildLod(int32_t param1, int32_t param2, uint32_t param3, ui
     if ((*(int32_t *)(alloc2 + 8) != 0) && (alloc2 != 0)) {
       *(uint32_t *)(alloc2 + 0x28) = 0;
       localVar_488 = alloc2;
-      dir = Lightmap_GetDir(param4,param5);
+      dir = Lightmap_GetDir();
       Game_DataSymbolLoad(localVar_200,string_s_s_05d_olm_0054f09c,dir);
-      intValue15 = Resource_Exists(localVar_200);
+      intValue15 = Resource_Exists((const char *)(uintptr_t)(localVar_200));
       if (intValue15 != 0) {
         ptrVal16 = (int32_t *)Resource_Load(localVar_200,0);
         if ((((*ptrVal16 == 0x3df5c28f) &&
              (floatPtr22 = *(float **)(*(int32_t *)(param1 + 0xc) + 0xc), *floatPtr22 == (float)ptrVal16[1]))
-            && (intValue15 = DateTime_Compare(floatPtr22 + 1,ptrVal16 + 2), intValue15 < 0)) &&
+            && (intValue15 = DateTime_Compare((const DateTime *)(uintptr_t)(floatPtr22 + 1), (const DateTime *)(uintptr_t)(ptrVal16 + 2)), intValue15 < 0)) &&
            (*(int32_t *)(alloc2 + 4) == ptrVal16[0xb])) {
           if (param6 == 0) {
             uintPtr18 = (uint32_t *)Resource_Load(localVar_200,0);
@@ -165,7 +165,7 @@ uint32_t * Lightmap_BuildLod(int32_t param1, int32_t param2, uint32_t param3, ui
               do {
                 *(uint32_t **)(shortPtr27 + -3) = alloc;
                 alloc = alloc + (int32_t)shortPtr27[-1] * (int32_t)*shortPtr27;
-                LightmapTex_Alloc(shortPtr27 + -0x15);
+                LightmapTex_Alloc((LightmapTex *)(uintptr_t)(shortPtr27 + -0x15));
                 intValue24 = intValue24 + 1;
                 shortPtr27 = shortPtr27 + 0x16;
               } while (intValue24 < (int32_t)uintPtr18[0xb]);
@@ -176,7 +176,7 @@ uint32_t * Lightmap_BuildLod(int32_t param1, int32_t param2, uint32_t param3, ui
           }
         }
         else {
-          Resource_Flush(ptrVal16);
+          Resource_Flush((void *)(uintptr_t)(ptrVal16));
         }
       }
       alloc = (uint32_t *)Mem_Alloc(*(int32_t *)(alloc2 + 4) * 0x2c + 0x3c,4);
@@ -191,7 +191,7 @@ uint32_t * Lightmap_BuildLod(int32_t param1, int32_t param2, uint32_t param3, ui
       alloc[0xd] = 0;
       alloc[1] = 0x3dcccccd;
       *alloc = 0x3df5c28f;
-      DateTime_Get(alloc + 2);
+      DateTime_Get((DateTime *)(uintptr_t)(alloc + 2));
       localVar_474 = 0;
       if ((int32_t)alloc[0xb] < 1) {
         return alloc;
@@ -229,7 +229,7 @@ uint32_t * Lightmap_BuildLod(int32_t param1, int32_t param2, uint32_t param3, ui
             localVar_4f0 = localVar_4f0 + 1;
           } while (localVar_4f0 < *(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)));
         }
-        LightmapTex_Alloc(uintPtr18);
+        LightmapTex_Alloc((LightmapTex *)(uintptr_t)(uintPtr18));
         if (ptrVal16 != (int32_t *)0x0) {
           alloc2 = Mem_Alloc((int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
                              0xc,4);
@@ -464,12 +464,8 @@ label_00524721:
                                       } while (alloc2 < 3);
                                       alloc2 = localVar_3f4 + 2;
                                       intValue15 = localVar_3f4 * 2;
-                                      Line2_Intersect(localVar_504 + ((localVar_3f4 + 1) % 3) * 2,
-                                                      localVar_504 + ((localVar_3f4 + 1) % 3) * 2,
-                                                      localVar_504 + intValue15,floatPtr22,floatPtr23);
-                                      Line2_Intersect(localVar_504 + (alloc2 % 3) * 2,
-                                                      localVar_504 + (alloc2 % 3) * 2,
-                                                      localVar_504 + intValue15,floatPtr22,floatPtr23);
+                                      Line2_Intersect((float *)(uintptr_t)(localVar_504 + ((localVar_3f4 + 1) % 3) * 2), (const float *)(uintptr_t)(localVar_504 + ((localVar_3f4 + 1) % 3) * 2), (const float *)(uintptr_t)(localVar_504 + intValue15), (const float *)(uintptr_t)(floatPtr22), (const float *)(uintptr_t)(floatPtr23));
+                                      Line2_Intersect((float *)(uintptr_t)(localVar_504 + (alloc2 % 3) * 2), (const float *)(uintptr_t)(localVar_504 + (alloc2 % 3) * 2), (const float *)(uintptr_t)(localVar_504 + intValue15), (const float *)(uintptr_t)(floatPtr22), (const float *)(uintptr_t)(floatPtr23));
                                     }
                                     else {
                                       alloc2 = 0;
@@ -486,15 +482,12 @@ label_00524721:
                                       localVar_46c[-2] = localVar_504[intValue15 * 2];
                                       localVar_46c[-1] = (localVar_504 + intValue15 * 2)[1];
                                       floatPtr26 = localVar_504 + localVar_3f8 * 2;
-                                      Line2_Intersect(localVar_46c,localVar_504 + (alloc2 % 3) * 2,floatPtr26
-                                                      ,floatPtr22,floatPtr23);
+                                      Line2_Intersect((float *)(uintptr_t)(localVar_46c), (const float *)(uintptr_t)(localVar_504 + (alloc2 % 3) * 2), (const float *)(uintptr_t)(floatPtr26), (const float *)(uintptr_t)(floatPtr22), (const float *)(uintptr_t)(floatPtr23));
                                       floatPtr20 = localVar_46c;
-                                      Line2_Intersect(localVar_46c + 2,localVar_504 + intValue15 * 2,floatPtr26,
-                                                      floatPtr22,floatPtr23);
+                                      Line2_Intersect((float *)(uintptr_t)(localVar_46c + 2), (const float *)(uintptr_t)(localVar_504 + intValue15 * 2), (const float *)(uintptr_t)(floatPtr26), (const float *)(uintptr_t)(floatPtr22), (const float *)(uintptr_t)(floatPtr23));
                                       localVar_4f8 = localVar_4f8 + 1;
                                       localVar_46c = floatPtr20 + 6;
-                                      Line2_Intersect(floatPtr26,localVar_504 + (alloc2 % 3) * 2,floatPtr26,
-                                                      floatPtr22,floatPtr23);
+                                      Line2_Intersect((float *)(uintptr_t)(floatPtr26), (const float *)(uintptr_t)(localVar_504 + (alloc2 % 3) * 2), (const float *)(uintptr_t)(floatPtr26), (const float *)(uintptr_t)(floatPtr22), (const float *)(uintptr_t)(floatPtr23));
                                     }
                                   }
                                 }
@@ -732,7 +725,7 @@ label_00524ca6:
     localVar_3e4 = localVar_4d8 - floatPtr22[8];
     localVar_3e0 = localVar_4d4 - floatPtr22[9];
     localVar_3dc = 0;
-    Vec3_TriangleCoords(&localVar_45c,&localVar_460,&localVar_3e4,&localVar_3d8,&localVar_3cc,&localVar_440);
+    Vec3_TriangleCoords((float *)(uintptr_t)(&localVar_45c), (float *)(uintptr_t)(&localVar_460), (const float *)(uintptr_t)(&localVar_3e4), (const float *)(uintptr_t)(&localVar_3d8), (const float *)(uintptr_t)(&localVar_3cc), (const float *)(uintptr_t)(&localVar_440));
     localVar_4a8 = localVar_45c * localVar_4a8;
     floatValue4 = floatPtr22[2];
     localVar_4a4 = localVar_45c * localVar_4a4;

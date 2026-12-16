@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Apply
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Apply(int32_t task, int32_t object, int32_t force)
+ * Signature : void MoveRigidObj_Apply(MoveRigidObj * t, RigidDynCubeObj * o, char arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Apply(int32_t task, int32_t object, int32_t force)
+void MoveRigidObj_Apply(MoveRigidObj * t, RigidDynCubeObj * o, char arg3)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t force = (int32_t)(arg3);
   int32_t entryOffset;
   int32_t entryOffset2;
   float floatValue3;
@@ -45,13 +48,10 @@ uint32_t MoveRigidObj_Apply(int32_t task, int32_t object, int32_t force)
     localVar_8 = (double)(floatValue3 * (float)*(double *)(entryOffset + 0x100) +
                       floatValue4 * (float)*(double *)(entryOffset2 + 0x100));
     Matrix_SetEuler
-              (object + 0x70,
-               floatValue4 * *(float *)(task + 0x150 + uintValue5 * 4) +
-               floatValue3 * *(float *)(task + 0x150 + localVar_20 * 4),
-               floatValue4 * *(float *)(task + 0x158 + uintValue5 * 4) +
-               floatValue3 * *(float *)(task + 0x158 + localVar_20 * 4),
-               floatValue4 * *(float *)(task + 0x160 + uintValue5 * 4) +
-               floatValue3 * *(float *)(task + 0x160 + localVar_20 * 4));
+              ((Matrix *)(uintptr_t)(object + 0x70), (float)(floatValue4 * *(float *)(task + 0x150 + uintValue5 * 4) +
+               floatValue3 * *(float *)(task + 0x150 + localVar_20 * 4)), (float)(floatValue4 * *(float *)(task + 0x158 + uintValue5 * 4) +
+               floatValue3 * *(float *)(task + 0x158 + localVar_20 * 4)), (float)(floatValue4 * *(float *)(task + 0x160 + uintValue5 * 4) +
+               floatValue3 * *(float *)(task + 0x160 + localVar_20 * 4)));
     if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
       floatValue3 = *(float *)(object + 0xa0);
     }
@@ -75,5 +75,6 @@ uint32_t MoveRigidObj_Apply(int32_t task, int32_t object, int32_t force)
     *(uint32_t *)(task + 0x1a8) = *(uint32_t *)(task + 0x1a0);
     *(uint32_t *)(task + 0x1ac) = *(uint32_t *)(task + 0x1a4);
   }
-  return 0;
+  return;
+
 }

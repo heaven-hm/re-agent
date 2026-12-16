@@ -3,7 +3,7 @@
  *
  * Name      : Palette_Load
  * Module    : misc
- * Signature : uint32_t Palette_Load(uint32_t param, uint32_t name)
+ * Signature : void Palette_Load(Palette * p, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,22 @@
  */
 #include "misc.h"
 
-uint32_t Palette_Load(uint32_t param, uint32_t name)
+void Palette_Load(Palette * p, const char * arg2)
 {
+  uint32_t param = (uint32_t)igi_guest_addr((const void *)(p));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
   char * charPtr1;
 
   charPtr1 = (char *)Resource_Load(name,0);
   if ((((*charPtr1 == 'L') && (charPtr1[1] == 'O')) && (charPtr1[2] == 'O')) &&
      ((charPtr1[3] == 'P' && (*(int32_t *)(charPtr1 + 4) == 3)))) {
-    Palette_Create(param,charPtr1 + 0x10,*(uint32_t *)(charPtr1 + 0xc));
-    Resource_Unload(name);
-    return 0;
+    Palette_Create((Palette *)(uintptr_t)(param), (void *)(uintptr_t)(charPtr1 + 0x10), (int)(*(uint32_t *)(charPtr1 + 0xc)));
+    Resource_Unload((const char *)(uintptr_t)(name));
+    return;
   }
-  Error_Show(string_s_is_not_a_valid_palette_file_0054721c,name);
+  Error_Show((const char *)(uintptr_t)(string_s_is_not_a_valid_palette_file_0054721c), name);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_GetFont
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_GetFont(uint32_t text, uint32_t index)
+ * Signature : void * StatusMessageScreen_GetFont(StatusMessageScreen * s, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,22 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_GetFont(uint32_t text, uint32_t index)
+void * StatusMessageScreen_GetFont(StatusMessageScreen * s, int i)
 {
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  uint32_t index = (uint32_t)(i);
   int32_t message;
   uint32_t font;
 
-  message = StatusMessageScreen_GetMessage(text,index);
+  message = StatusMessageScreen_GetMessage((StatusMessageScreen *)(uintptr_t)(text), (int)(index));
   if (message == 0) {
-    return 0;
+    return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }
   if (*((char *)igi_ptr((uintptr_t)((message + 0x1c6)))) == '\0') {
-    font = MenuManager_FindFont(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120)))),string_font1_fnt_0053b574);
-    return font;
+    font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120))))), (const char *)(uintptr_t)(string_font1_fnt_0053b574));
+    return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(font)))));
   }
-  font = MenuManager_FindFont(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120)))),string_font4_fnt_0053b550);
-  return font;
+  font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120))))), (const char *)(uintptr_t)(string_font4_fnt_0053b550));
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(font)))));
+
 }

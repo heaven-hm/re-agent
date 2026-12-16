@@ -3,7 +3,7 @@
  *
  * Name      : GunFlame_RenderHandler
  * Module    : weapon
- * Signature : uint32_t GunFlame_RenderHandler(int32_t param, int32_t frame)
+ * Signature : void GunFlame_RenderHandler(GunPart * p, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t GunFlame_RenderHandler(int32_t param, int32_t frame)
+void GunFlame_RenderHandler(GunPart * p, char * arg2)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t frame = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t frame2;
   uint32_t random2;
   int32_t intValue3;
@@ -35,12 +37,12 @@ uint32_t GunFlame_RenderHandler(int32_t param, int32_t frame)
       *(int32_t *)(param + 0x13c) = frame2;
     }
     if ((frame2 - *(int32_t *)(param + 0x13c) & 1U) == 0) {
-      random2 = Game_GetRandom2(3);
+      random2 = Game_GetRandom2();
       intValue3 = Random_Int(random2);
       aiStack_18[0] = 0;
       aiStack_18[1] = 4;
       aiStack_18[2] = 7;
-      Matrix_RotateY(param + 0x70,param + 0x70,(float)aiStack_18[intValue3] * 0.017453292);
+      Matrix_RotateY((Matrix *)(uintptr_t)(param + 0x70), (const Matrix *)(uintptr_t)(param + 0x70), (float)((float)aiStack_18[intValue3] * 0.017453292));
       aiStack_18[3] = frame;
       stackInt_8 = frame + 0x18;
       stackInt_4 = param;
@@ -52,8 +54,9 @@ uint32_t GunFlame_RenderHandler(int32_t param, int32_t frame)
       }
       moveEvent = RigidDynCubeObj_GetType();
       (**(CodePointer **)(&globalData_00a982e0 + (moveEvent & 0xffff) * 4))(param,0);
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

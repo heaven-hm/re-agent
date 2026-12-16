@@ -3,7 +3,7 @@
  *
  * Name      : Level_GetNameEvent
  * Module    : core
- * Signature : uint8_t Level_GetNameEvent(void)
+ * Signature : char Level_GetNameEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint8_t Level_GetNameEvent(void)
+char Level_GetNameEvent(void)
 {
-  return globalData_0054dda5;
+  return (char)(globalData_0054dda5);
+
 }

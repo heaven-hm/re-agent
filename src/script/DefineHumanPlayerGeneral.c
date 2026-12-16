@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerGeneral
  * Module    : script
- * Signature : uint32_t DefineHumanPlayerGeneral(uint32_t * resultOut, uint32_t unused, uint32_t args)
+ * Signature : ScriptValue * DefineHumanPlayerGeneral(ScriptValue * ret, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t DefineHumanPlayerGeneral(uint32_t * resultOut, uint32_t unused, uint32_t args)
+ScriptValue * DefineHumanPlayerGeneral(ScriptValue * ret, void * arg2, void * arg3)
 {
+  uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t intValue1;
   int32_t intValue2;
   float * floatPtr3;
@@ -26,30 +29,30 @@ uint32_t DefineHumanPlayerGeneral(uint32_t * resultOut, uint32_t unused, uint32_
   uint32_t stackUint_20;
   uint8_t * stackPtrArray_18 [6];
 
-  argReal = (long double)Script_GetArgReal(args,0);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(0));
   _globalData_0056e1e8 = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(1));
   _globalData_0056e1ec = (float)(argReal * (long double)4.096e+06 * (long double)9.259259e-06);
-  argReal = (long double)Script_GetArgReal(args,2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(2));
   _globalData_0056e1f0 = (float)(argReal * (long double)4.096e+06 * (long double)9.259259e-06);
-  argReal = (long double)Script_GetArgReal(args,3);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(3));
   _globalData_0056e1f4 = (float)(argReal * (long double)4.096e+06 * (long double)9.259259e-06);
-  argReal = (long double)Script_GetArgReal(args,4);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(4));
   globalData_0056e1f8 = (float)(argReal * (long double)4096.0);
-  argReal = (long double)Script_GetArgReal(args,5);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(5));
   globalData_0056e1fc = (float)(argReal * (long double)4096.0);
-  argReal = (long double)Script_GetArgReal(args,6);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(6));
   stackUint_20 = (uint32_t)(int64_t)ROUND(argReal * (long double)30.0);
   _globalData_0056e200 = stackUint_20;
-  argReal = (long double)Script_GetArgReal(args,7);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(7));
   globalData_0056e204 = (float)argReal;
-  argReal = (long double)Script_GetArgReal(args,8);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(8));
   _globalData_0056e208 = (float)argReal;
   floatPtr3 = (float *)&globalData_005389f8;
   intValue2 = 9;
   do {
     intValue5 = intValue2 + 1;
-    argReal = (long double)Script_GetArgReal(args,intValue2);
+    argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue2));
     *floatPtr3 = (float)argReal;
     intValue1 = intValue2 + -8;
     floatPtr3 = floatPtr3 + 4;
@@ -57,7 +60,7 @@ uint32_t DefineHumanPlayerGeneral(uint32_t * resultOut, uint32_t unused, uint32_
   } while (intValue1 < 0x11);
   floatPtr3 = (float *)&globalData_00538b08;
   do {
-    argReal = (long double)Script_GetArgReal(args,intValue5);
+    argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(intValue5));
     *floatPtr3 = (float)argReal;
     floatPtr3 = floatPtr3 + 4;
     intValue5 = intValue5 + 1;
@@ -72,5 +75,6 @@ uint32_t DefineHumanPlayerGeneral(uint32_t * resultOut, uint32_t unused, uint32_
     uintPtrPtr4 = uintPtrPtr4 + 1;
     resultOut = resultOut + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

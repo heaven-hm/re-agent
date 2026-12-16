@@ -17,6 +17,6 @@
 
 uint32_t Main_ParseWinInputCB(void)
 {
-  AppContext_SetWinInput(1);
+  AppContext_SetWinInput((int)(1));
   return 0;
 }

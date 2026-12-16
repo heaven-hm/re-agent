@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_PrevHuman
  * Module    : human
- * Signature : uint32_t HumanCamera_PrevHuman(int32_t count)
+ * Signature : void HumanCamera_PrevHuman(HumanCamera * c)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_PrevHuman(int32_t count)
+void HumanCamera_PrevHuman(HumanCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -46,17 +47,18 @@ uint32_t HumanCamera_PrevHuman(int32_t count)
     intValue8 = intValue8 + -1;
     if (0x7f < intValue7) {
       *((int32_t *)igi_ptr((uintptr_t)((count + 0x118)))) = intValue1;
-      return 0;
+      return;
     }
   }
   ptrVal2 = *(int32_t **)((int32_t)&globalData_005c1188 + intValue4);
   if (*ptrVal2 != 0) {
     *((int32_t *)igi_ptr((uintptr_t)((count + 0x118)))) = intValue6;
     *((int32_t **)igi_ptr((uintptr_t)((count + 0x68)))) = ptrVal2;
-    return 0;
+    return;
   }
-  Error_Show(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0);
+  Error_Show((const char *)(uintptr_t)(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

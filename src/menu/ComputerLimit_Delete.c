@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLimit_Delete
  * Module    : menu
- * Signature : uint32_t ComputerLimit_Delete(void)
+ * Signature : void ComputerLimit_Delete(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerLimit_Delete(void)
+void ComputerLimit_Delete(void)
 {
   globalData_005bdc68 = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_Close
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_Close(void)
+ * Signature : void RigidDynCubeObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_Close(void)
+void RigidDynCubeObj_Close(void)
 {
   uint16_t extraOutVar;
   int32_t * ptrVal1;
   int32_t intValue2;
 
-  Task_ClearGlobalFlags(0x8000000);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL))));
+  Task_ClearGlobalFlags((uint32_t)(0x8000000));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL)))));
   intValue2 = 0;
   globalData_00547f42 = 0x181;
   if (0 < globalData_00a4433c) {
     ptrVal1 = &globalData_00b97e24;
     do {
       if (*ptrVal1 != 0) {
-        Mem_Free(*ptrVal1);
+        Mem_Free((void *)(uintptr_t)(*ptrVal1));
         *ptrVal1 = 0;
       }
       intValue2 = intValue2 + 1;
@@ -41,5 +41,6 @@ uint32_t RigidDynCubeObj_Close(void)
   TaskEvent_Free(igi_subpiece8((const void *)&(globalData_00547f3c), 2));
   TaskEvent_Free(igi_subpiece8((const void *)&(globalData_00547f3c), 3));
   TaskEvent_Free(globalData_00547f40);
-  return 0;
+  return;
+
 }

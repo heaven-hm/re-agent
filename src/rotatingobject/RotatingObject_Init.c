@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_Init
  * Module    : rotatingobject
- * Signature : uint32_t RotatingObject_Init(void)
+ * Signature : void RotatingObject_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "rotatingobject.h"
 
-uint32_t RotatingObject_Init(void)
+void RotatingObject_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -47,11 +47,11 @@ uint32_t RotatingObject_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057be98) & 0xFFFFULL))),type);
   type = Game_GetEvent9(RotatingObject_Stop);
   TaskType_SetHandler(globalData_0057be98,type);
-  type = Sound_GetInfoEvent(RotatingObject_GetSoundInfo);
+  type = Sound_GetInfoEvent();
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057be98) & 0xFFFFULL))),type);
   type = Param_GetTableEvent(RotatingObject_GetParams);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057be98) & 0xFFFFULL))),type);
-  globalData_0057be90 = ParamTable_New(0xc);
+  globalData_0057be90 = ParamTable_New((int)(0xc));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057be90,localVar_200,localVar_78,type);
   type = Param_Real32x9(7,0);
@@ -76,5 +76,6 @@ uint32_t RotatingObject_Init(void)
   ParamTable_Add(globalData_0057be90,localVar_200,localVar_c8,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057be90,localVar_200,localVar_54,type);
-  return 0;
+  return;
+
 }

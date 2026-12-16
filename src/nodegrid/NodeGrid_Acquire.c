@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Acquire
  * Module    : nodegrid
- * Signature : int32_t * NodeGrid_Acquire(int32_t graph, int32_t nodeId, uint32_t coordX, uint32_t coordY)
+ * Signature : NodeGrid * NodeGrid_Acquire(Graph * arg1, int arg2, int x, int y)
  * Evidence  : CFG gate PASS, structural score 0.4, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,31 @@
  */
 #include "nodegrid.h"
 
-int32_t * NodeGrid_Acquire(int32_t graph, int32_t nodeId, uint32_t coordX, uint32_t coordY)
+NodeGrid * NodeGrid_Acquire(Graph * arg1, int arg2, int x, int y)
 {
+  int32_t graph = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t nodeId = (int32_t)(arg2);
+  uint32_t coordX = (uint32_t)(x);
+  uint32_t coordY = (uint32_t)(y);
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   int32_t node;
   int32_t localVar_8;
 
-  ptrVal2 = (int32_t *)NodeGrid_Find(*(uint32_t *)(graph + 0x50),nodeId);
+  ptrVal2 = (int32_t *)NodeGrid_Find((int)(*(uint32_t *)(graph + 0x50)), (int)(nodeId));
   ptrVal1 = globalData_0058a9e8;
   if (ptrVal2 != (int32_t *)0x0) {
 label_00452cf9:
     ptrVal2[4] = ptrVal2[4] + 1;
-    NodeGrid_Stamp(ptrVal2,coordX,coordY,1);
-    return ptrVal2;
+    NodeGrid_Stamp((NodeGrid *)(uintptr_t)(ptrVal2), (int)(coordX), (int)(coordY), (char)(1));
+    return (NodeGrid *)(ptrVal2);
   }
   if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_0058a9e8)) != 0) {
-    List_Remove(globalData_0058a9e8);
+    List_Remove((Node *)(uintptr_t)(globalData_0058a9e8));
     ptrVal1[1] = 0;
     *ptrVal1 = 0;
-    List_AddTail(&globalData_0057d768,ptrVal1);
-    node = Graph_GetNode(graph,nodeId);
+    List_AddTail((List *)(uintptr_t)(&globalData_0057d768), (Node *)(uintptr_t)(ptrVal1));
+    node = Graph_GetNode((Graph *)(uintptr_t)(graph), (int)(nodeId));
     ptrVal1[4] = 0;
     ptrVal1[2] = *(int32_t *)(graph + 0x50);
     ptrVal1[3] = nodeId;
@@ -46,5 +50,6 @@ label_00452cf9:
     ptrVal2 = ptrVal1;
     if (ptrVal1 != (int32_t *)0x0) goto label_00452cf9;
   }
-  return (int32_t *)0x0;
+  return (NodeGrid *)((int32_t *)0x0);
+
 }

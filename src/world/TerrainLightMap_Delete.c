@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Delete
  * Module    : world
- * Signature : uint32_t TerrainLightMap_Delete(int32_t lightmap)
+ * Signature : void TerrainLightMap_Delete(TerrainLightMap * lm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t TerrainLightMap_Delete(int32_t lightmap)
+void TerrainLightMap_Delete(TerrainLightMap * lm)
 {
+  int32_t lightmap = (int32_t)igi_guest_addr((const void *)(lm));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -34,10 +35,11 @@ uint32_t TerrainLightMap_Delete(int32_t lightmap)
       *(int32_t *)(*(int32_t *)(lightmap + 0x68) + 0xdec) = intValue1;
       if ((*(int32_t *)(lightmap + 0x108) != 0) && ((&globalData_00b81b24)[*(int32_t *)(lightmap + 0xdc) * 0xb] == 0)
          ) {
-        Texture_Free(*(int32_t *)(lightmap + 0x108));
+        Texture_Free((Texture *)(uintptr_t)(*(int32_t *)(lightmap + 0x108)));
       }
     }
     DynCube_Remove(*(uint32_t *)(lightmap + 0x68),lightmap);
   }
-  return 0;
+  return;
+
 }

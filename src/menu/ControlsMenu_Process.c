@@ -44,6 +44,6 @@ uint32_t ControlsMenu_Process(int32_t param1, uint32_t param2)
   *(uint32_t *)(param1 + 0x35c) = 0xffffffff;
   *(uint8_t *)(param1 + 0x359) = 0;
   *(uint8_t *)(param1 + 0x35a) = 0;
-  Random_Init(&globalData_0057bc48);
+  Random_Init((Random *)(uintptr_t)(&globalData_0057bc48));
   return 0;
 }

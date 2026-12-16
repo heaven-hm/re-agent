@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_Init
  * Module    : menu
- * Signature : uint32_t ComputerMenu_Init(void)
+ * Signature : void ComputerMenu_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMenu_Init(void)
+void ComputerMenu_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -30,6 +30,7 @@ uint32_t ComputerMenu_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),2,ComputerMenu_Delete);
   rootType = Screen_GetDrawEvent(ComputerMenu_Draw);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),rootType);
-  Alias_Set(string_COMPUTER_0053f9ec,string_LOCAL_computer_0053f9f8);
-  return 0;
+  Alias_Set((const char *)(uintptr_t)(string_COMPUTER_0053f9ec), (const char *)(uintptr_t)(string_LOCAL_computer_0053f9f8));
+  return;
+
 }

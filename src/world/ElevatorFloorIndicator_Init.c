@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Init
  * Module    : world
- * Signature : uint32_t ElevatorFloorIndicator_Init(void)
+ * Signature : void ElevatorFloorIndicator_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t ElevatorFloorIndicator_Init(void)
+void ElevatorFloorIndicator_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -48,7 +48,7 @@ uint32_t ElevatorFloorIndicator_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bf84) & 0xFFFFULL))),type);
   type = BulletHole_GetEvent(0);
   TaskType_SetHandler(globalData_0057bf84,type);
-  globalData_0057bf88 = ParamTable_New(7);
+  globalData_0057bf88 = ParamTable_New((int)(7));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057bf88,localVar_248,localVar_158,type);
   type = Param_Real32x9(7,0);
@@ -63,5 +63,6 @@ uint32_t ElevatorFloorIndicator_Init(void)
   ParamTable_Add(globalData_0057bf88,localVar_248,localVar_a4,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057bf88,localVar_248,localVar_54,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_InitEvents
  * Module    : weapon
- * Signature : uint32_t Weapon_InitEvents(void)
+ * Signature : void Weapon_InitEvents(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t Weapon_InitEvents(void)
+void Weapon_InitEvents(void)
 {
   globalData_00a76c02 = TaskEvent_Alloc(0);
   globalData_00a76c03 = TaskEvent_Alloc(0);
@@ -23,8 +23,9 @@ uint32_t Weapon_InitEvents(void)
   globalData_00a76c00 = TaskEvent_Alloc(0);
   globalData_00a76c01 = TaskEvent_Alloc(0);
   globalData_00a76c10 = TaskEvent_Alloc(0);
-  globalData_00a76bfc = TaskEvent_Alloc2(0);
-  globalData_00a76c04 = TaskEvent_Alloc2(0);
+  globalData_00a76bfc = TaskEvent_Alloc2((uint16_t)(0));
+  globalData_00a76c04 = TaskEvent_Alloc2((uint16_t)(0));
   globalData_00a76c08 = TaskEvent_Alloc(0);
-  return 0;
+  return;
+
 }

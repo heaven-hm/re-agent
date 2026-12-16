@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_GetFilterEnum
  * Module    : editcamera
- * Signature : uint8_t * EditCamera_GetFilterEnum(void)
+ * Signature : void * EditCamera_GetFilterEnum(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "editcamera.h"
 
-uint8_t * EditCamera_GetFilterEnum(void)
+void * EditCamera_GetFilterEnum(void)
 {
-  return &globalData_00a7b268;
+  return (void *)(&globalData_00a7b268);
+
 }

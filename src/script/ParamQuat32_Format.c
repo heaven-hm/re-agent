@@ -3,7 +3,7 @@
  *
  * Name      : ParamQuat32_Format
  * Module    : script
- * Signature : uint32_t ParamQuat32_Format(float * quat, int32_t task)
+ * Signature : void ParamQuat32_Format(float * q, ParamText * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamQuat32_Format(float * quat, int32_t task)
+void ParamQuat32_Format(float * q, ParamText * t)
 {
+  float * quat = (float *)igi_ptr((uintptr_t)(q));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char * charPtr1;
   char charValue2;
   float floatValue3;
@@ -73,5 +75,6 @@ uint32_t ParamQuat32_Format(float * quat, int32_t task)
     floatValue14 = floatValue14 + (long double)6.283185307179589;
   }
   Game_DataSymbolLoad(charPtr11,string_f_f_f_0054e00c,(double)floatValue12,(double)floatValue13,(double)floatValue14);
-  return 0;
+  return;
+
 }

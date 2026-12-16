@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_IsOther
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_IsOther(int32_t length, uint8_t * arg)
+ * Signature : void SCameraLens_IsOther(SCameraLens * l, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_IsOther(int32_t length, uint8_t * arg)
+void SCameraLens_IsOther(SCameraLens * l, char * arg2)
 {
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  uint8_t * arg = (uint8_t *)igi_ptr((uintptr_t)(arg2));
   if ((*((int32_t *)igi_ptr((uintptr_t)((arg + 8)))) == *((int32_t *)igi_ptr((uintptr_t)((length + 0x25d0))))) ||
      (*((int32_t *)igi_ptr((uintptr_t)((arg + 0xc)))) == *((int32_t *)igi_ptr((uintptr_t)((length + 0x25d0)))))) {
     *arg = 0;
-    return 0;
+    return;
   }
   *arg = 1;
-  return 0;
+  return;
+
 }

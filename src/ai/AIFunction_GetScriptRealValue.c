@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetScriptRealValue
  * Module    : ai
- * Signature : uint32_t AIFunction_GetScriptRealValue(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * AIFunction_GetScriptRealValue(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_GetScriptRealValue(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * AIFunction_GetScriptRealValue(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t argInt;
   uint32_t * uintPtr2;
   uint32_t stackUint_20;
@@ -24,7 +27,7 @@ uint32_t AIFunction_GetScriptRealValue(uint32_t * out, uint32_t data, uint32_t a
   uint64_t stackUint_10;
   uint8_t * stackUintPtr_8;
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   stackUintPtr_8 = &globalData_00567c74;
   stackUint_20 = (uint32_t)(int64_t)ROUND(*(double *)(globalData_005bda58 + 0x3ae8 + argInt * 8));
   stackBytes_18[0] = stackUint_20;
@@ -35,5 +38,6 @@ uint32_t AIFunction_GetScriptRealValue(uint32_t * out, uint32_t data, uint32_t a
     uintPtr2 = uintPtr2 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_GetSphereHandler
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_GetSphereHandler(int32_t object, double * out)
+ * Signature : void RigidDynCubeObj_GetSphereHandler(RigidDynCubeObj * obj, SphereArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_GetSphereHandler(int32_t object, double * out)
+void RigidDynCubeObj_GetSphereHandler(RigidDynCubeObj * obj, SphereArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
+  double * out = (double *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -35,7 +37,7 @@ uint32_t RigidDynCubeObj_GetSphereHandler(int32_t object, double * out)
   ptrVal13 = *(int32_t **)(object + 0x6c);
   if (ptrVal13 != (int32_t *)0x0) {
     if ((int16_t)ptrVal13[0xf] == 0) {
-      Error_Show(string_model_s_not_converted_00543d34,ptrVal13 + 5);
+      Error_Show((const char *)(uintptr_t)(string_model_s_not_converted_00543d34), ptrVal13 + 5);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -63,5 +65,6 @@ uint32_t RigidDynCubeObj_GetSphereHandler(int32_t object, double * out)
                          (float)*(double *)(object + 0x30));
     *(uint32_t *)(out + 3) = *(uint32_t *)(intValue14 + 0x3c);
   }
-  return 0;
+  return;
+
 }

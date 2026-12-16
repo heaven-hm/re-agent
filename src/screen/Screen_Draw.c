@@ -3,7 +3,7 @@
  *
  * Name      : Screen_Draw
  * Module    : screen
- * Signature : uint32_t Screen_Draw(int32_t task)
+ * Signature : void Screen_Draw(Task * t)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "screen.h"
 
-uint32_t Screen_Draw(int32_t task)
+void Screen_Draw(Task * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t drawEvent;
@@ -27,7 +28,7 @@ uint32_t Screen_Draw(int32_t task)
   uint32_t * uintPtr8;
 
   if (globalData_00a5ea65 != '\0') {
-    Display_SetMode(&globalData_00a5e620);
+    Display_SetMode((DisplayMode *)(uintptr_t)(&globalData_00a5e620));
     uintPtr6 = &globalData_00a5e620;
     uintPtr8 = &globalData_00a5e940;
     for (drawEvent2 = 0x47; drawEvent2 != 0; drawEvent2 = drawEvent2 + -1) {
@@ -71,5 +72,6 @@ uint32_t Screen_Draw(int32_t task)
   }
   Display_EndFrame();
   globalData_00a5ea60 = globalData_00a5ea60 + 1;
-  return 0;
+  return;
+
 }

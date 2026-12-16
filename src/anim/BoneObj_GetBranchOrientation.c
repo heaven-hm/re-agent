@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetBranchOrientation
  * Module    : anim
- * Signature : uint32_t BoneObj_GetBranchOrientation(uint32_t out, uint32_t bone, int32_t * barrel)
+ * Signature : int BoneObj_GetBranchOrientation(Quat * arg1, Bone * arg2, BlendBranch * br)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetBranchOrientation(uint32_t out, uint32_t bone, int32_t * barrel)
+int BoneObj_GetBranchOrientation(Quat * arg1, Bone * arg2, BlendBranch * br)
 {
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t bone = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t * barrel = (int32_t *)igi_ptr((uintptr_t)(br));
   CodePointer * charPtr1;
   uint32_t nodeOrientation;
 
@@ -25,11 +28,12 @@ uint32_t BoneObj_GetBranchOrientation(uint32_t out, uint32_t bone, int32_t * bar
     charPtr1 = *(CodePointer **)(barrel[1] + 4);
     if (charPtr1 != (CodePointer *)0x0) {
       nodeOrientation = (*charPtr1)(out,bone,*(uint32_t *)(barrel[1] + 0x10));
-      return nodeOrientation;
+      return (int)(nodeOrientation);
     }
   }
   else if (*barrel == 0) {
-    nodeOrientation = BoneObj_GetNodeOrientation(out,bone,barrel[1]);
+    nodeOrientation = BoneObj_GetNodeOrientation((Quat *)(uintptr_t)(out), (Bone *)(uintptr_t)(bone), (BlendNode *)(uintptr_t)(barrel[1]));
   }
-  return nodeOrientation;
+  return (int)(nodeOrientation);
+
 }

@@ -13,14 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t ProxMine_Close();
-uint32_t ProxMine_Config();
-uint32_t ProxMine_Create();
-uint32_t ProxMine_Move();
-uint32_t ProxMine_Open();
-uint32_t ProxMine_ReadArgs();
-uint32_t ProxMine_Use();
-
+void ProxMine_Close(void);
+void ProxMine_Config(void * arg1, WeaponConfigMsg * m);
+void ProxMine_Create(Gun * g, void * arg2);
+void ProxMine_Move(Gun * g, GunMoveMsg * m);
+void ProxMine_Open(void);
+void ProxMine_ReadArgs(void * arg1, WeaponInitArgs * a);
+void ProxMine_Use(Gun * g, WeaponUseMsg * msg);
 #ifdef __cplusplus
 }
 #endif

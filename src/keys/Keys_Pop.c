@@ -3,7 +3,7 @@
  *
  * Name      : Keys_Pop
  * Module    : keys
- * Signature : uint32_t Keys_Pop(void)
+ * Signature : int Keys_Pop(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "keys.h"
 
-uint32_t Keys_Pop(void)
+int Keys_Pop(void)
 {
   uint32_t uintValue1;
 
@@ -28,5 +28,6 @@ uint32_t Keys_Pop(void)
     }
     globalData_005c8ba4 = globalData_005c8ba4 + -1;
   }
-  return uintValue1;
+  return (int)(uintValue1);
+
 }

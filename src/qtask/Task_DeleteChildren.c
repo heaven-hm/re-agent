@@ -3,7 +3,7 @@
  *
  * Name      : Task_DeleteChildren
  * Module    : qtask
- * Signature : uint32_t Task_DeleteChildren(int32_t task)
+ * Signature : void Task_DeleteChildren(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t Task_DeleteChildren(int32_t task)
+void Task_DeleteChildren(Task * arg1)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   uint32_t * uintPtr3;
@@ -31,9 +32,10 @@ uint32_t Task_DeleteChildren(int32_t task)
       else {
         uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((-(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2))));
       }
-      Task_Delete(uintPtr1);
+      Task_Delete((Task *)(uintptr_t)(uintPtr1));
       uintPtr1 = uintPtr3;
     }
   }
-  return 0;
+  return;
+
 }

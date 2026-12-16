@@ -3,7 +3,7 @@
  *
  * Name      : DefineMission
  * Module    : script
- * Signature : uint32_t DefineMission(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * DefineMission(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,21 @@
  */
 #include "script.h"
 
-uint32_t DefineMission(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * DefineMission(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint32_t argInt;
   int32_t find;
   uint8_t ** uintPtrPtr3;
   uint8_t * stackPtrArray_18 [6];
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   (&globalData_005c1590)[globalData_005c89fc * 0x12a] = argInt;
-  find = Mission_Find(argInt);
+  find = Mission_Find((int)(argInt));
   if (find != 0) {
-    Error_Show(string_Mission_ID_d_not_unique_00540a54,(&globalData_005c1590)[globalData_005c89fc * 0x12a]);
+    Error_Show((const char *)(uintptr_t)(string_Mission_ID_d_not_unique_00540a54), (&globalData_005c1590)[globalData_005c89fc * 0x12a]);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -35,7 +38,7 @@ uint32_t DefineMission(uint32_t * out, uint32_t data, uint32_t args)
   Script_GetArgString(args,2,&globalData_005c15b4 + globalData_005c89fc * 0x4a8,0x100);
   Script_GetArgString(args,3,&globalData_005c16b4 + globalData_005c89fc * 0x4a8,0x20);
   find = globalData_005c89fc * 0x4a8;
-  argInt = Script_GetArgInt(args,4);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(4));
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_005c1a34 + find)))) = argInt;
   Script_GetArgString(args,5,&globalData_005c16d4 + find,0x100);
   Script_GetArgString(args,6,&globalData_005c17d4 + globalData_005c89fc * 0x4a8,0x100);
@@ -54,5 +57,6 @@ uint32_t DefineMission(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr3 = uintPtrPtr3 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

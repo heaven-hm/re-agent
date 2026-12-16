@@ -3,7 +3,7 @@
  *
  * Name      : Text_New
  * Module    : menu
- * Signature : uint32_t * Text_New(uint32_t text, uint32_t coordX, uint32_t coordY, uint32_t text2)
+ * Signature : Text * Text_New(Sprite * s, float x, float y, const char * str)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "menu.h"
 
-uint32_t * Text_New(uint32_t text, uint32_t coordX, uint32_t coordY, uint32_t text2)
+Text * Text_New(Sprite * s, float x, float y, const char * str)
 {
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
+  uint32_t coordX = (uint32_t)(x);
+  uint32_t coordY = (uint32_t)(y);
+  uint32_t text2 = (uint32_t)igi_guest_addr((const void *)(str));
   uint32_t * alloc;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -28,7 +32,7 @@ uint32_t * Text_New(uint32_t text, uint32_t coordX, uint32_t coordY, uint32_t te
     *uintPtr4 = 0;
     uintPtr4 = uintPtr4 + 1;
   }
-  uintValue2 = Grid_New(0x100,1,text);
+  uintValue2 = Grid_New((int)(0x100), (int)(1), (Sprite *)(uintptr_t)(text));
   *alloc = uintValue2;
   alloc[5] = 0x43000000;
   alloc[6] = 0x43000000;
@@ -38,6 +42,7 @@ uint32_t * Text_New(uint32_t text, uint32_t coordX, uint32_t coordY, uint32_t te
   alloc[4] = 0x3f800000;
   alloc[1] = coordX;
   alloc[2] = coordY;
-  Text_SetString(alloc,text2);
-  return alloc;
+  Text_SetString((Text *)(uintptr_t)(alloc), (const char *)(uintptr_t)(text2));
+  return (Text *)(alloc);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BlastHandler
  * Module    : human
- * Signature : uint32_t HumanPlayer_BlastHandler(double human, int32_t entry)
+ * Signature : void HumanPlayer_BlastHandler(HumanPlayer * h, HumanBlast * e)
  * Evidence  : CFG gate PASS, structural score 0.545, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_BlastHandler(double human, int32_t entry)
+void HumanPlayer_BlastHandler(HumanPlayer * h, HumanBlast * e)
 {
+  double human = (double)igi_guest_addr((const void *)(h));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
   float * floatPtr1;
   double * doublePtr2;
   int32_t intValue3;
@@ -38,19 +40,19 @@ uint32_t HumanPlayer_BlastHandler(double human, int32_t entry)
   intValue4 = (int32_t)human;
   floatPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)human + 0x254));
   if (*(char *)(uintptr_t)(int64_t)(((int32_t)human + 0xcf6)) == '\0') {
-    return 0;
+    return;
   }
   ptrVal6 = (int32_t *)Profile_GetActive();
   if (ptrVal6 == (int32_t *)0x0) {
-    Warning_Show(string_No_active_playerprofile_found_00538484);
-    return 0;
+    Warning_Show((const char *)(uintptr_t)(string_No_active_playerprofile_found_00538484));
+    return;
   }
-  HumanView_GetEye(&stackDouble_18,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x4ec)));
+  HumanView_GetEye((double *)(uintptr_t)(&stackDouble_18), (HumanView *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x4ec))));
   doublePtr2 = *(double **)(entry + 4);
   stackDouble_30 = stackDouble_18 - *doublePtr2;
   stackDouble_28 = stackDouble_10 - doublePtr2[1];
   stackDouble_20 = stackDouble_8 - doublePtr2[2];
-  floatValue8 = (long double)Vec3d_Length(&stackDouble_30);
+  floatValue8 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&stackDouble_30));
   if ((floatValue8 < ((long double)*(float *)(entry + 0x10) + (long double)*(float *)(entry + 0xc)) *
                (long double)1.5) && (*(char *)(uintptr_t)(int64_t)(((int32_t)human + 0x52c)) == '\0')) {
     floatValue9 = (long double)stackDouble_30;
@@ -88,7 +90,7 @@ label_00412b90:
   floatValue8 = (long double)Game_BlastFalloff(entry,human,(int32_t)human + 0x20,
                                      *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0xa0)) * 0.33333334,1);
   if (floatValue8 == (long double)0.0) {
-    return 0;
+    return;
   }
   intValue3 = *ptrVal6;
   human = (float)(floatValue8 * (long double)*(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x2cc)));
@@ -100,7 +102,7 @@ label_00412b90:
       human = human * 1.25;
     }
     else {
-      Warning_Show(string_Difficulty_level_not_defined_d_005390cc,intValue3);
+      Warning_Show((const char *)(uintptr_t)(string_Difficulty_level_not_defined_d_005390cc), intValue3);
     }
   }
   charValue5 = PlayerXPHit();
@@ -109,19 +111,20 @@ label_00412b90:
     *floatPtr1 = human + *floatPtr1;
   }
   if (*(char *)(intValue4 + 0xcf5) == '\0') {
-    Human_SayTimed(intValue4,string_player_xplhit_005390ec,1);
+    Human_SayTimed((Human *)(uintptr_t)(intValue4), (const char *)(uintptr_t)(string_player_xplhit_005390ec), (int)(1));
   }
   random = Game_GetRandom();
-  floatValue8 = (long double)Random_Float(random);
+  floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(random));
   *(float *)(intValue4 + 0xdcc) = (float)((floatValue8 + (long double)1.0) * (long double)0.4);
   random = Game_GetRandom();
-  floatValue8 = (long double)Random_Float(random);
+  floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(random));
   *(float *)(intValue4 + 0xdd0) = (float)((floatValue8 + (long double)1.0) * (long double)0.4);
   random = Game_GetRandom();
-  floatValue8 = (long double)Random_Float(random);
+  floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(random));
   *(float *)(intValue4 + 0xdd4) = (float)((floatValue8 + (long double)1.0) * (long double)0.4);
   random = Game_GetRandom();
-  floatValue8 = (long double)Random_Float(random);
+  floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(random));
   *(float *)(intValue4 + 0xdd8) = (float)((floatValue8 + (long double)1.0) * (long double)0.4);
-  return 0;
+  return;
+
 }

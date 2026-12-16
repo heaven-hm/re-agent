@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Delete
  * Module    : sound
- * Signature : uint32_t SoundDefSound_Delete(int32_t text)
+ * Signature : void SoundDefSound_Delete(SoundDefSound * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefSound_Delete(int32_t text)
+void SoundDefSound_Delete(SoundDefSound * s)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((char *)igi_ptr((uintptr_t)((text + 0xdd)))) == '\0') {
-    Sound_RemoveTask(text);
+    Sound_RemoveTask((void *)(uintptr_t)(text));
   }
-  return 0;
+  return;
+
 }

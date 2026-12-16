@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysController_Run
  * Module    : sound
- * Signature : uint32_t SoundSysController_Run(void)
+ * Signature : void SoundSysController_Run(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundSysController_Run(void)
+void SoundSysController_Run(void)
 {
   SoundSys_Update();
   Stream_Update();
-  return 0;
+  return;
+
 }

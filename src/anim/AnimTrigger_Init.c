@@ -3,7 +3,7 @@
  *
  * Name      : AnimTrigger_Init
  * Module    : anim
- * Signature : uint32_t AnimTrigger_Init(void)
+ * Signature : void AnimTrigger_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t AnimTrigger_Init(void)
+void AnimTrigger_Init(void)
 {
   globalData_0054db80 = TaskEvent_Alloc(0);
   globalData_0054db81 = TaskEvent_Alloc(0);
   globalData_0054db82 = TaskEvent_Alloc(0);
   Script_RegisterFunction(string_DefineAnimTrigger_0054db84,DefineAnimTrigger,0,0xffffffff);
-  return 0;
+  return;
+
 }

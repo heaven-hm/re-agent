@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Layout
  * Module    : menu
- * Signature : uint32_t SlideBar_Layout(int32_t slideBar)
+ * Signature : void SlideBar_Layout(SlideBar * sb)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_Layout(int32_t slideBar)
+void SlideBar_Layout(SlideBar * sb)
 {
+  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(sb));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
@@ -25,23 +26,23 @@ uint32_t SlideBar_Layout(int32_t slideBar)
   long double floatValue6;
   uint32_t stackUint_8;
 
-  expr = VarString_HasExpr(slideBar + 0x1f8);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(slideBar + 0x1f8));
   if (expr != '\0') {
-    floatValue6 = (long double)VarString_EvalReal(slideBar + 0x1f8,slideBar);
+    floatValue6 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(slideBar + 0x1f8), (Task *)(uintptr_t)(slideBar));
     stackUint_8 = (uint32_t)(int64_t)ROUND(floatValue6);
     *(uint32_t *)(slideBar + 0x248) = stackUint_8;
   }
   loadEvent = slideBar + 0xb8;
-  expr = VarString_HasExpr(loadEvent);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(loadEvent));
   if (expr != '\0') {
     if (*(int32_t *)(slideBar + 0x248) == 0) {
-      floatValue6 = (long double)VarString_EvalReal(loadEvent,slideBar);
+      floatValue6 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(loadEvent), (Task *)(uintptr_t)(slideBar));
       *(double *)(slideBar + 0xa0) = (double)floatValue6;
     }
     else {
-      floatValue6 = (long double)VarString_EvalReal(loadEvent,slideBar);
+      floatValue6 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(loadEvent), (Task *)(uintptr_t)(slideBar));
       stackUint_8 = (uint32_t)(int64_t)ROUND(floatValue6);
-      SlideBar_SetPos(slideBar,stackUint_8);
+      SlideBar_SetPos((SlideBar *)(uintptr_t)(slideBar), (int)(stackUint_8));
     }
   }
   uintPtr5 = *(uint32_t **)(slideBar + 8);
@@ -64,5 +65,6 @@ uint32_t SlideBar_Layout(int32_t slideBar)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

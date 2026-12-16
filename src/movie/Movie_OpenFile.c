@@ -3,7 +3,7 @@
  *
  * Name      : Movie_OpenFile
  * Module    : movie
- * Signature : uint32_t Movie_OpenFile(int32_t matrix, uint32_t path)
+ * Signature : char Movie_OpenFile(Movie * m, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 0.4, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "movie.h"
 
-uint32_t Movie_OpenFile(int32_t matrix, uint32_t path)
+char Movie_OpenFile(Movie * m, const char * arg2)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg2));
   bool byteValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -39,19 +41,19 @@ uint32_t Movie_OpenFile(int32_t matrix, uint32_t path)
   stackInt_4a8 = 0;
   stackUint_4ac = 0x20;
   stackUintPtr_4b4 = (uint32_t *)0x4906bf;
-  stackUintPtr_4b0 = (uint8_t *)Path_SkipDevice();
+  stackUintPtr_4b0 = (uint8_t *)Path_SkipDevice((const char *)(uintptr_t)((const char *)0));
   aiStack_4bc[1] = 0x4906c9;
   stackUintPtr_4b4 = (uint32_t *)(matrix + 0x2c);
   uintValue2 = ImportThunk_AVIFileOpenA();
   if (uintValue2 != 0) {
-    return uintValue2 & 0xffffff00;
+    return (char)(uintValue2 & 0xffffff00);
   }
   aiStack_4bc[0] = matrix + 0x30;
   aiStack_4bc[1] = 0x6c;
   intValue3 = ImportThunk_AVIFileInfoA(*(uint32_t *)(matrix + 0x2c));
   if (intValue3 != 0) {
-    uintValue2 = Movie_Close(&globalData_005c8e48);
-    return uintValue2 & 0xffffff00;
+    Movie_Close((Movie *)(uintptr_t)(&globalData_005c8e48)); uintValue2 = 0;
+    return (char)(uintValue2 & 0xffffff00);
   }
   uintValue2 = 0;
   if (*(int32_t *)(matrix + 0x3c) != 0) {
@@ -85,20 +87,21 @@ uint32_t Movie_OpenFile(int32_t matrix, uint32_t path)
       *(uint32_t *)(matrix + 0xc) =
            (uint32_t)(*(int32_t *)(matrix + 0xc0) * 1000) /
            (*(uint32_t *)(matrix + 0xb8) / *(uint32_t *)(matrix + 0xb4));
-      Sound_SetUpdateRate(0x3c);
+      Sound_SetUpdateRate((int)(0x3c));
       ImportThunk_AVIStreamReadFormat(*(uint32_t *)(matrix + 0x9c),0,0,&stackUint_4ac);
       if (aiStack_4bc[0] != 0x28) {
-        uintValue2 = Movie_Close(&globalData_005c8e48);
-        return uintValue2 & 0xffffff00;
+        Movie_Close((Movie *)(uintptr_t)(&globalData_005c8e48)); uintValue2 = 0;
+        return (char)(uintValue2 & 0xffffff00);
       }
       intValue3 = ImportThunk_AVIStreamReadFormat(*(uint32_t *)(matrix + 0x9c),0,matrix + 300,aiStack_4bc);
       if (intValue3 == 0) {
-        return 1;
+        return (char)(1);
       }
-      uintValue2 = Movie_Close(&globalData_005c8e48);
-      return uintValue2 & 0xffffff00;
+      Movie_Close((Movie *)(uintptr_t)(&globalData_005c8e48)); uintValue2 = 0;
+      return (char)(uintValue2 & 0xffffff00);
     }
   }
-  uintValue2 = Movie_Close(&globalData_005c8e48);
-  return uintValue2 & 0xffffff00;
+  Movie_Close((Movie *)(uintptr_t)(&globalData_005c8e48)); uintValue2 = 0;
+  return (char)(uintValue2 & 0xffffff00);
+
 }

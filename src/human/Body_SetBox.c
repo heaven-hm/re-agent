@@ -3,7 +3,7 @@
  *
  * Name      : Body_SetBox
  * Module    : human
- * Signature : uint32_t Body_SetBox(uint32_t valueB, double mass, double coordX, double coordY, double coordZ)
+ * Signature : void Body_SetBox(Body * b, float arg2, float x, float y, float z)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,14 @@
  */
 #include "human.h"
 
-uint32_t Body_SetBox(uint32_t valueB, double mass, double coordX, double coordY, double coordZ)
+void Body_SetBox(Body * b, float arg2, float x, float y, float z)
 {
-  Body_SetMass(valueB,mass,(coordZ * coordZ + coordY * coordY) * mass * 0.083333336,
-               (coordZ * coordZ + coordX * coordX) * mass * 0.083333336,
-               (coordY * coordY + coordX * coordX) * mass * 0.083333336);
-  return 0;
+  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(b));
+  double mass = (double)(arg2);
+  double coordX = (double)(x);
+  double coordY = (double)(y);
+  double coordZ = (double)(z);
+  Body_SetMass((Body *)(uintptr_t)(valueB), (float)(mass), (float)((coordZ * coordZ + coordY * coordY) * mass * 0.083333336), (float)((coordZ * coordZ + coordX * coordX) * mass * 0.083333336), (float)((coordY * coordY + coordX * coordX) * mass * 0.083333336));
+  return;
+
 }

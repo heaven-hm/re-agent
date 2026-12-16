@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_SetRun
  * Module    : human
- * Signature : uint32_t HumanAI_SetRun(int32_t aiState)
+ * Signature : void HumanAI_SetRun(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 0.2, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_SetRun(int32_t aiState)
+void HumanAI_SetRun(HumanAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   int32_t intValue1;
   char charValue2;
   int16_t type;
@@ -47,6 +48,7 @@ uint32_t HumanAI_SetRun(int32_t aiState)
       }
     }
   }
-  HumanAI_SetChannel(aiState,0,(float)(int32_t)charValue2);
-  return 0;
+  HumanAI_SetChannel((HumanAI *)(uintptr_t)(aiState), (int)(0), (float)((float)(int32_t)charValue2));
+  return;
+
 }

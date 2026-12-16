@@ -3,7 +3,7 @@
  *
  * Name      : GlowTask_Draw
  * Module    : fx
- * Signature : uint32_t GlowTask_Draw(void)
+ * Signature : void GlowTask_Draw(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t GlowTask_Draw(void)
+void GlowTask_Draw(void)
 {
   Glow_QueueAll();
-  return 0;
+  return;
+
 }

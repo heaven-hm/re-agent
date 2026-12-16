@@ -3,7 +3,7 @@
  *
  * Name      : Stream_Close
  * Module    : misc
- * Signature : uint32_t Stream_Close(void)
+ * Signature : void Stream_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "misc.h"
 
-uint32_t Stream_Close(void)
+void Stream_Close(void)
 {
   if (globalData_005ca194 != 0) {
-    File_Close(globalData_005ca194);
+    File_Close((File *)(uintptr_t)(globalData_005ca194));
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca190)) + 0x48))(globalData_005ca190);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca190)) + 8))(globalData_005ca190);
   }
-  return 0;
+  return;
+
 }

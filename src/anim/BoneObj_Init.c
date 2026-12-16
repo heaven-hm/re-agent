@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Init
  * Module    : anim
- * Signature : uint32_t BoneObj_Init(void)
+ * Signature : void BoneObj_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_Init(void)
+void BoneObj_Init(void)
 {
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
@@ -42,5 +42,6 @@ uint32_t BoneObj_Init(void)
   _globalData_00a54684 = 0;
   _globalData_00a54688 = 0;
   globalData_00a54658 = 0;
-  return 0;
+  return;
+
 }

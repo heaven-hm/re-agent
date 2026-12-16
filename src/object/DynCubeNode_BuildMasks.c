@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeNode_BuildMasks
  * Module    : object
- * Signature : uint32_t DynCubeNode_BuildMasks(uint32_t task, int32_t * node, uint32_t unknownValue, uint32_t * position)
+ * Signature : void DynCubeNode_BuildMasks(Terrain * t, DynCubeNode * arg2, int unk, const Vec3d * pos)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "object.h"
 
-uint32_t DynCubeNode_BuildMasks(uint32_t task, int32_t * node, uint32_t unknownValue, uint32_t * position)
+void DynCubeNode_BuildMasks(Terrain * t, DynCubeNode * arg2, int unk, const Vec3d * pos)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t unknownValue = (uint32_t)(unk);
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   int32_t * ptrVal1;
   int32_t create;
   int32_t intValue3;
@@ -50,11 +54,12 @@ uint32_t DynCubeNode_BuildMasks(uint32_t task, int32_t * node, uint32_t unknownV
     localVar_1c = localVar_1c + 1;
   } while ((int32_t)uintValue4 < 8);
   if (node[0xf] != 0) {
-    CellMask_Free(node[0xf]);
+    CellMask_Free((CellMask *)(uintptr_t)(node[0xf]));
   }
   if (*node == 0x100000) {
-    create = CellMask_Create(0x100,task,unknownValue,position,0x49800000);
+    create = CellMask_Create((int)(0x100), (void *)(uintptr_t)(task), (int)(unknownValue), (Vec3d *)(uintptr_t)(position), (float)(0x49800000));
     node[0xf] = create;
   }
-  return 0;
+  return;
+
 }

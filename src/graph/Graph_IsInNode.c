@@ -37,7 +37,7 @@ uint32_t Graph_IsInNode(double * position, int32_t node, double tol, int32_t che
   float localVar_10;
   float localVar_c;
 
-  Graph_GetNodePos(&localVar_40,node);
+  Graph_GetNodePos((Vec3d *)(uintptr_t)(&localVar_40), (GraphNode *)(uintptr_t)(node));
   localVar_58 = *position - localVar_40;
   localVar_50 = position[1] - localVar_38;
   localVar_30 = position[2] - localVar_30;

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_RemoveFromWorldHandler
  * Module    : weapon
- * Signature : uint32_t Gun_RemoveFromWorldHandler(uint32_t group)
+ * Signature : void Gun_RemoveFromWorldHandler(Gun * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_RemoveFromWorldHandler(uint32_t group)
+void Gun_RemoveFromWorldHandler(Gun * g)
 {
-  Gun_RemoveFromWorld(group);
-  return 0;
+  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  Gun_RemoveFromWorld((Gun *)(uintptr_t)(group));
+  return;
+
 }

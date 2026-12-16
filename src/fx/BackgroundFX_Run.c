@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_Run
  * Module    : fx
- * Signature : uint32_t BackgroundFX_Run(int32_t effect)
+ * Signature : void BackgroundFX_Run(BackgroundFX * fx)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t BackgroundFX_Run(int32_t effect)
+void BackgroundFX_Run(BackgroundFX * fx)
 {
+  int32_t effect = (int32_t)igi_guest_addr((const void *)(fx));
   *(float *)(effect + 0x20) = *(float *)(effect + 0x20) + 1.0;
-  return 0;
+  return;
+
 }

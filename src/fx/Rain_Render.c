@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Render
  * Module    : fx
- * Signature : uint32_t Rain_Render(int32_t result)
+ * Signature : void Rain_Render(Rain * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Rain_Render(int32_t result)
+void Rain_Render(Rain * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   int32_t renderMode;
   int32_t current;
 
@@ -25,10 +26,11 @@ uint32_t Rain_Render(int32_t result)
   if (current == renderMode) {
     if (*(float *)(result + 0x56a8) == 0.0) {
       *(uint8_t *)(result + 0x56ad) = 0;
-      return 0;
+      return;
     }
-    Rain_UpdateGrid(result);
-    Rain_Draw(result);
+    Rain_UpdateGrid((Rain *)(uintptr_t)(result));
+    Rain_Draw((Rain *)(uintptr_t)(result));
   }
-  return 0;
+  return;
+
 }

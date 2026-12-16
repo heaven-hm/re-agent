@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Fire
  * Module    : world
- * Signature : uint32_t StationaryGun_Fire(int32_t object, uint32_t fire)
+ * Signature : void StationaryGun_Fire(StatGun * o, char arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_Fire(int32_t object, uint32_t fire)
+void StationaryGun_Fire(StatGun * o, char arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t fire = (uint32_t)(arg2);
   int32_t get;
   uint32_t event0;
   uint8_t localVar_30;
@@ -30,7 +32,7 @@ uint32_t StationaryGun_Fire(int32_t object, uint32_t fire)
   uint32_t localVar_8;
   int32_t localVar_4;
 
-  get = WeaponSlots_Get(object + 0x20c,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(object + 0x20c), (int)(0));
   if (get != 0) {
     localVar_4 = *(int32_t *)(object + 0x208);
     localVar_30 = fire;
@@ -53,5 +55,6 @@ uint32_t StationaryGun_Fire(int32_t object, uint32_t fire)
     *(uint32_t *)(object + 0x1f0) = localVar_10;
     *(uint32_t *)(object + 500) = localVar_c;
   }
-  return 0;
+  return;
+
 }

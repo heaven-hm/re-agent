@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Ascend
  * Module    : object
- * Signature : uint32_t DynCube_Ascend(int32_t task, uint32_t size, uint32_t cur, int32_t * node)
+ * Signature : void DynCube_Ascend(Terrain * t, unsigned int arg2, unsigned int arg3, DynCubeNode ** arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "object.h"
 
-uint32_t DynCube_Ascend(int32_t task, uint32_t size, uint32_t cur, int32_t * node)
+void DynCube_Ascend(Terrain * t, unsigned int arg2, unsigned int arg3, DynCubeNode ** arg4)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t size = (uint32_t)(arg2);
+  uint32_t cur = (uint32_t)(arg3);
+  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(arg4));
   uint16_t * uintPtr1;
   int32_t intValue2;
   int32_t intValue3;
@@ -35,7 +39,7 @@ uint32_t DynCube_Ascend(int32_t task, uint32_t size, uint32_t cur, int32_t * nod
   localVar_14 = *node;
   if (size <= cur) {
     *node = localVar_14;
-    return 0;
+    return;
   }
   do {
     intValue8 = localVar_14;
@@ -84,7 +88,7 @@ uint32_t DynCube_Ascend(int32_t task, uint32_t size, uint32_t cur, int32_t * nod
     if ((*(char *)(intValue8 + 0x30) == '\0') && (intValue3 == 0)) {
       intValue3 = *(int32_t *)(*(int32_t *)(intValue4 + 0xc + intValue2 * 4) + 0x3c);
       if (intValue3 != 0) {
-        CellMask_Free(intValue3);
+        CellMask_Free((CellMask *)(uintptr_t)(intValue3));
       }
       intValue3 = *(int32_t *)(*(int32_t *)(intValue7 + 0xd14) + *(int32_t *)(intValue4 + 0xc + intValue2 * 4));
       intValue8 = *(int32_t *)(intValue7 + 0xd08) + -1;
@@ -105,5 +109,6 @@ uint32_t DynCube_Ascend(int32_t task, uint32_t size, uint32_t cur, int32_t * nod
     localVar_14 = intValue4;
   } while (cur < size);
   *node = intValue4;
-  return 0;
+  return;
+
 }

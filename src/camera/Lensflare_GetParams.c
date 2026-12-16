@@ -3,7 +3,7 @@
  *
  * Name      : Lensflare_GetParams
  * Module    : camera
- * Signature : uint32_t Lensflare_GetParams(uint32_t length, uint32_t * out)
+ * Signature : void Lensflare_GetParams(Lensflare * l, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "camera.h"
 
-uint32_t Lensflare_GetParams(uint32_t length, uint32_t * out)
+void Lensflare_GetParams(Lensflare * l, void ** arg2)
 {
+  uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_00a8389c;
-  return 0;
+  return;
+
 }

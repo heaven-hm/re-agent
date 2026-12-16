@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_Changed
  * Module    : discardterrainarea
- * Signature : uint32_t DiscardTerrainArea_Changed(int32_t valueA)
+ * Signature : void DiscardTerrainArea_Changed(DiscardTerrainArea * a)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "discardterrainarea.h"
 
-uint32_t DiscardTerrainArea_Changed(int32_t valueA)
+void DiscardTerrainArea_Changed(DiscardTerrainArea * a)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   int32_t intValue1;
   char charValue2;
   double doubleValue3;
@@ -91,9 +92,10 @@ uint32_t DiscardTerrainArea_Changed(int32_t valueA)
     uintPtr13 = uintPtr13 + 1;
   }
   if (charValue2 != '\0') {
-    Task_DeleteChildren(valueA);
-    DiscardTerrainArea_Fill(valueA,*(uint32_t *)(valueA + 0x68),intValue12,&stackDouble_48);
+    Task_DeleteChildren((Task *)(uintptr_t)(valueA));
+    DiscardTerrainArea_Fill((DiscardTerrainArea *)(uintptr_t)(valueA), (int)(*(uint32_t *)(valueA + 0x68)), (int)(intValue12), (const Vec3d *)(uintptr_t)(&stackDouble_48));
     *(uint8_t *)(valueA + 0x70) = 0;
   }
-  return 0;
+  return;
+
 }

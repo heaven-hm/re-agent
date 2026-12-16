@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_GetTopAction
  * Module    : human
- * Signature : uint32_t HumanAI_GetTopAction(int32_t aiState)
+ * Signature : AIAction * HumanAI_GetTopAction(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_GetTopAction(int32_t aiState)
+AIAction * HumanAI_GetTopAction(HumanAI * ai)
 {
-  return -(uint32_t)(**(int32_t **)(aiState + 0x8fc) != 0) & (uint32_t)*(int32_t **)(aiState + 0x8fc);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  return (AIAction *)igi_guest_ptr((uint32_t)(-(uint32_t)(**(int32_t **)(aiState + 0x8fc) != 0) & (uint32_t)*(int32_t **)(aiState + 0x8fc)));
+
 }

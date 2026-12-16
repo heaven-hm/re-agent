@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_SetModel
  * Module    : object
- * Signature : uint32_t SectorObject_SetModel(int32_t sectorObj, uint32_t name)
+ * Signature : void SectorObject_SetModel(SectorObject * so, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_SetModel(int32_t sectorObj, uint32_t name)
+void SectorObject_SetModel(SectorObject * so, const char * arg2)
 {
+  int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((so)))));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t find;
 
-  find = VirModel_Find(name);
+  find = VirModel_Find((const char *)(uintptr_t)(name));
   if (*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x6c)))) != find) {
     *((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x6c)))) = find;
     *((uint32_t *)igi_ptr((uintptr_t)((sectorObj + 0x18c)))) = 0;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Mem_GetMode
  * Module    : mem
- * Signature : uint8_t Mem_GetMode(void)
+ * Signature : char Mem_GetMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "mem.h"
 
-uint8_t Mem_GetMode(void)
+char Mem_GetMode(void)
 {
-  return globalData_009422fd;
+  return (char)(globalData_009422fd);
+
 }

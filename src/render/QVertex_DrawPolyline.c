@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_DrawPolyline
  * Module    : render
- * Signature : uint32_t QVertex_DrawPolyline(float * param, double num, double offsetX, double offsetY, uint32_t coordZ, uint32_t result, uint32_t group, uint32_t valueB, uint32_t valueA, double angle, double scaleX, double scaleY, uint32_t flags, uint32_t unk20)
+ * Signature : void QVertex_DrawPolyline(const float * p, int n, float ox, float oy, float z, float r, float g, float b, float a, float arg10, float sx, float sy, unsigned int arg13, int arg14)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,22 @@
  */
 #include "render.h"
 
-uint32_t QVertex_DrawPolyline(float * param, double num, double offsetX, double offsetY, uint32_t coordZ, uint32_t result, uint32_t group, uint32_t valueB, uint32_t valueA, double angle, double scaleX, double scaleY, uint32_t flags, uint32_t unk20)
+void QVertex_DrawPolyline(const float * p, int n, float ox, float oy, float z, float r, float g, float b, float a, float arg10, float sx, float sy, unsigned int arg13, int arg14)
 {
+  float * param = (float *)igi_ptr((uintptr_t)(p));
+  double num = (double)(n);
+  double offsetX = (double)(ox);
+  double offsetY = (double)(oy);
+  uint32_t coordZ = (uint32_t)(z);
+  uint32_t result = (uint32_t)(r);
+  uint32_t group = (uint32_t)(g);
+  uint32_t valueB = (uint32_t)(b);
+  uint32_t valueA = (uint32_t)(a);
+  double angle = (double)(arg10);
+  double scaleX = (double)(sx);
+  double scaleY = (double)(sy);
+  uint32_t flags = (uint32_t)(arg13);
+  uint32_t unk20 = (uint32_t)(arg14);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -57,5 +71,6 @@ uint32_t QVertex_DrawPolyline(float * param, double num, double offsetX, double 
       floatPtr8 = param;
     }
   }
-  return 0;
+  return;
+
 }

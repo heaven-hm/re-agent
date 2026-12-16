@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Open
  * Module    : vehicle
- * Signature : uint32_t Missile_Open(void)
+ * Signature : void Missile_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_Open(void)
+void Missile_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -59,22 +59,23 @@ uint32_t Missile_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0053bb8c) & 0xFFFFULL))),0xc,Task_FalseHandler);
   type = WeaponConfig_GetEvent(Missile_ConfigWeapon);
   TaskType_SetHandler(_globalData_0053bb8c & 0xffff,type);
-  globalData_0057bc94 = ParamTable_New(3);
+  globalData_0057bc94 = ParamTable_New((int)(3));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057bc94,localVar_898,localVar_730,type);
   type = Param_Real32x9(7,0);
   ParamTable_Add(globalData_0057bc94,localVar_898,localVar_828,type);
   type = Param_String16(7,0);
   ParamTable_Add(globalData_0057bc94,localVar_898,localVar_744,type);
-  Script_RegisterConstant(string_TASKTYPE_MISSILE_0053bc6c,_globalData_0053bb8c & 0xffff);
-  Script_RegisterConstant(string_MISSILE_SMOKE_NONE_0053bc58,0);
-  Script_RegisterConstant(string_MISSILE_SMOKE_NORMAL_0053bc40,1);
-  Script_RegisterConstant(string_MISSILE_TYPE_MISSILE_DIRECT_0053bc24,0);
-  Script_RegisterConstant(string_MISSILE_TYPE_MISSILE_BALLISTIC_0053bc04,2);
-  Script_RegisterConstant(string_MISSILE_TYPE_MISSILE_ANTITANK_0053bbe4,3);
-  Script_RegisterConstant(string_MISSILE_TYPE_MISSILE_KEYBOARD_0053bbc4,4);
-  Script_RegisterConstant(string_MISSILE_TYPE_BOMB_0053bbb0,5);
-  Script_RegisterConstant(string_MISSILE_TYPE_HIND_HELICOPTER_0053bb90,1);
-  Random_Init(&globalData_0057bc88);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_MISSILE_0053bc6c), (int)(_globalData_0053bb8c & 0xffff));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MISSILE_SMOKE_NONE_0053bc58), (int)(0));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MISSILE_SMOKE_NORMAL_0053bc40), (int)(1));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MISSILE_TYPE_MISSILE_DIRECT_0053bc24), (int)(0));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MISSILE_TYPE_MISSILE_BALLISTIC_0053bc04), (int)(2));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MISSILE_TYPE_MISSILE_ANTITANK_0053bbe4), (int)(3));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MISSILE_TYPE_MISSILE_KEYBOARD_0053bbc4), (int)(4));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MISSILE_TYPE_BOMB_0053bbb0), (int)(5));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MISSILE_TYPE_HIND_HELICOPTER_0053bb90), (int)(1));
+  Random_Init((Random *)(uintptr_t)(&globalData_0057bc88));
+  return;
+
 }

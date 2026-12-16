@@ -3,7 +3,7 @@
  *
  * Name      : RainDynCubeObj_GetHits
  * Module    : fx
- * Signature : uint32_t RainDynCubeObj_GetHits(int32_t hits, int32_t counts, int32_t * num)
+ * Signature : void RainDynCubeObj_GetHits(void ** arg1, int * arg2, int * n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "fx.h"
 
-uint32_t RainDynCubeObj_GetHits(int32_t hits, int32_t counts, int32_t * num)
+void RainDynCubeObj_GetHits(void ** arg1, int * arg2, int * n)
 {
+  int32_t hits = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t counts = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(n));
   int32_t intValue1;
   int32_t * ptrVal2;
 
@@ -31,5 +34,6 @@ uint32_t RainDynCubeObj_GetHits(int32_t hits, int32_t counts, int32_t * num)
     }
     ptrVal2 = ptrVal2 + 1;
   } while ((int32_t)ptrVal2 < 0xa76cc4);
-  return 0;
+  return;
+
 }

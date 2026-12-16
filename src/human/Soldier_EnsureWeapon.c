@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_EnsureWeapon
  * Module    : human
- * Signature : uint32_t Soldier_EnsureWeapon(int32_t human)
+ * Signature : void Soldier_EnsureWeapon(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Soldier_EnsureWeapon(int32_t human)
+void Soldier_EnsureWeapon(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   int32_t intValue1;
   int32_t intValue2;
   int32_t get;
@@ -25,7 +26,7 @@ uint32_t Soldier_EnsureWeapon(int32_t human)
 
   intValue2 = human;
   intValue1 = human + 0x4c4;
-  get = WeaponSlots_Get(intValue1,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(intValue1), (int)(0));
   if (get == 0) {
     intValue5 = 0;
     get = WeaponType_GetMaxId();
@@ -37,13 +38,14 @@ uint32_t Soldier_EnsureWeapon(int32_t human)
         if (get <= intValue5) {
           intValue5 = 0;
         }
-        weapon = Task_FindWeapon(intValue2,intValue5);
+        weapon = Task_FindWeapon((void *)(uintptr_t)(intValue2), (int)(intValue5));
         if (weapon != 0) {
-          WeaponSlots_Set(intValue1,0,weapon);
+          WeaponSlots_Set((Task **)(uintptr_t)(intValue1), (int)(0), (Task *)(uintptr_t)(weapon));
         }
         human = human + -1;
       } while (human != 0);
     }
   }
-  return 0;
+  return;
+
 }

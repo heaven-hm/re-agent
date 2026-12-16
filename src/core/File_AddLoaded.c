@@ -3,7 +3,7 @@
  *
  * Name      : File_AddLoaded
  * Module    : core
- * Signature : uint32_t * File_AddLoaded(char * name)
+ * Signature : LoadedFile * File_AddLoaded(const char * arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t * File_AddLoaded(char * name)
+LoadedFile * File_AddLoaded(const char * arg1)
 {
+  char * name = (char *)igi_ptr((uintptr_t)(arg1));
   char charValue1;
   uint32_t * alloc;
   uint32_t uintValue3;
@@ -42,7 +43,7 @@ uint32_t * File_AddLoaded(char * name)
   }
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail(&globalData_00943970,alloc);
+  List_AddTail((List *)(uintptr_t)(&globalData_00943970), (Node *)(uintptr_t)(alloc));
   uintValue3 = 0xffffffff;
   alloc[2] = alloc + 7;
   do {
@@ -66,5 +67,6 @@ uint32_t * File_AddLoaded(char * name)
     charPtr6 = charPtr6 + 1;
     charPtr8 = charPtr8 + 1;
   }
-  return alloc;
+  return (LoadedFile *)(alloc);
+
 }

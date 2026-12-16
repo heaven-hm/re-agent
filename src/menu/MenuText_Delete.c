@@ -3,7 +3,7 @@
  *
  * Name      : MenuText_Delete
  * Module    : menu
- * Signature : uint32_t MenuText_Delete(int32_t material)
+ * Signature : void MenuText_Delete(MenuText * mt)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "menu.h"
 
-uint32_t MenuText_Delete(int32_t material)
+void MenuText_Delete(MenuText * mt)
 {
+  int32_t material = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mt)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((material + 0x114)))) != 0) {
-    Text_Free(*((int32_t *)igi_ptr((uintptr_t)((material + 0x114)))));
+    Text_Free((Text *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((material + 0x114))))));
     *((uint32_t *)igi_ptr((uintptr_t)((material + 0x114)))) = 0;
   }
-  VarString_Free(material + 0x11c);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(material + 0x11c));
+  return;
+
 }

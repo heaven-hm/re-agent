@@ -3,7 +3,7 @@
  *
  * Name      : InputPort_Init
  * Module    : inputport
- * Signature : uint32_t InputPort_Init(void)
+ * Signature : void InputPort_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "inputport.h"
 
-uint32_t InputPort_Init(void)
+void InputPort_Init(void)
 {
   uint32_t rootType;
 
@@ -27,5 +27,6 @@ uint32_t InputPort_Init(void)
   globalData_00bc2150 = 0;
   _globalData_00bc2200 = 0;
   _globalData_00bc22b0 = 0;
-  return 0;
+  return;
+
 }

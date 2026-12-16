@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Slot8
  * Module    : object
- * Signature : uint32_t SectorObject_Slot8(int32_t sectorObj, uint32_t arg)
+ * Signature : void SectorObject_Slot8(SectorObject * so, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_Slot8(int32_t sectorObj, uint32_t arg)
+void SectorObject_Slot8(SectorObject * so, void * arg2)
 {
+  int32_t sectorObj = (int32_t)igi_guest_addr((const void *)(so));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   uint32_t uintValue3;
@@ -40,5 +42,6 @@ uint32_t SectorObject_Slot8(int32_t sectorObj, uint32_t arg)
       uintPtr2 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr2 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

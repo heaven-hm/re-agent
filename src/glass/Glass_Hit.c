@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Hit
  * Module    : glass
- * Signature : uint32_t Glass_Hit(int32_t group, uint32_t * arg)
+ * Signature : void Glass_Hit(Glass * g, HitArg * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "glass.h"
 
-uint32_t Glass_Hit(int32_t group, uint32_t * arg)
+void Glass_Hit(Glass * g, HitArg * arg2)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   float stackFloat_c;
   float stackFloat_8;
@@ -29,8 +31,8 @@ uint32_t Glass_Hit(int32_t group, uint32_t * arg)
     stackFloat_c = (float)arg[2] * 0.007;
     stackFloat_8 = (float)arg[3] * 0.007;
     stackFloat_4 = (float)arg[4] * 0.007;
-    GlassShatter_Spawn(*(uint32_t *)(group + 0x6c),&stackFloat_c,group + 0x20,group + 0x70,
-                       *arg);
+    GlassShatter_Spawn((void **)(uintptr_t)(*(uint32_t *)(group + 0x6c)), (Vec3f *)(uintptr_t)(&stackFloat_c), (Vec3d *)(uintptr_t)(group + 0x20), (Matrix *)(uintptr_t)(group + 0x70), (void *)(uintptr_t)(*arg));
   }
-  return 0;
+  return;
+
 }

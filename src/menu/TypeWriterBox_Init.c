@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Init
  * Module    : menu
- * Signature : uint32_t TypeWriterBox_Init(void)
+ * Signature : void TypeWriterBox_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t TypeWriterBox_Init(void)
+void TypeWriterBox_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -40,20 +40,21 @@ uint32_t TypeWriterBox_Init(void)
   TaskType_SetHandler(globalData_00539c40,type);
   type = Param_GetChangedEvent(TypeWriterBox_Changed);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),type);
-  type = MenuWindow_GetLoadEvent(TypeWriterBox_Restart);
+  type = MenuWindow_GetLoadEvent();
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),type);
-  type = MenuWindow_GetSaveEvent(MenuWindow_ForwardSave);
+  type = MenuWindow_GetSaveEvent();
   TaskType_SetHandler2(globalData_00539c40,type);
   type = Level_GetActivateEvent(TypeWriterBox_Activate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(TypeWriterBox_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),type);
-  type = MenuWindow_GetUpdateTextEvent(MenuUI_Processfont1fnt);
+  type = MenuWindow_GetUpdateTextEvent();
   TaskType_SetHandler2(globalData_00539c40,type);
-  globalData_0057bb90 = ParamTable_New(2);
+  globalData_0057bb90 = ParamTable_New((int)(2));
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_0057bb90,localVar_88,localVar_60,type);
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_0057bb90,localVar_88,localVar_5c,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Close
  * Module    : deathzone
- * Signature : uint32_t DeathZone_Close(void)
+ * Signature : void DeathZone_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "deathzone.h"
 
-uint32_t DeathZone_Close(void)
+void DeathZone_Close(void)
 {
-  TaskType_Free(globalData_0053f4fc);
+  TaskType_Free((uint16_t)(globalData_0053f4fc));
   TaskEvent_Free(globalData_0053f4fe);
-  return 0;
+  return;
+
 }

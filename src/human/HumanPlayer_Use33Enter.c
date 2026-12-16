@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use33Enter
  * Module    : human
- * Signature : uint32_t HumanPlayer_Use33Enter(int32_t stateMachine, double human)
+ * Signature : void HumanPlayer_Use33Enter(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Use33Enter(int32_t stateMachine, double human)
+void HumanPlayer_Use33Enter(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  double human = (double)igi_guest_addr((const void *)(h));
   float floatValue1;
   uint32_t climbObject;
   uint8_t stackBytes_60 [4];
@@ -32,32 +34,33 @@ uint32_t HumanPlayer_Use33Enter(int32_t stateMachine, double human)
   float stackFloat_c;
 
   floatValue1 = human;
-  climbObject = Human_GetClimbObject(human);
-  Obj_GetUsePoint(climbObject,&stackDouble_58,stackBytes_28);
+  climbObject = Human_GetClimbObject((Human *)(uintptr_t)(human));
+  Obj_GetUsePoint((RigidDynCubeObj *)(uintptr_t)(climbObject), (Vec3d *)(uintptr_t)(&stackDouble_58), (Matrix *)(uintptr_t)(stackBytes_28));
   if ((double)stackFloat_24 * (*(double *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x20)) - stackDouble_58) +
       (double)stackFloat_18 * (*(double *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x28)) - stackDouble_50) +
       (double)stackFloat_c * (*(double *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x30)) - (double)((uint64_t)(((uint64_t)(stackUint_44) << 32) | ((uint64_t)(stackUint_48) & 0xFFFFFFFFULL)))) <
       0.0) {
-    Matrix_RotateZ(stackBytes_28,stackBytes_28,0x40490fdb);
+    Matrix_RotateZ((Matrix *)(uintptr_t)(stackBytes_28), (const Matrix *)(uintptr_t)(stackBytes_28), (float)(0x40490fdb));
   }
   stackUint_48 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x30));
   stackUint_44 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x34));
   stackDouble_38 = (double)(stackFloat_18 * 2867.2);
   stackDouble_58 = (double)(stackFloat_24 * 2867.2 + (float)stackDouble_58);
   stackDouble_50 = stackDouble_38 + stackDouble_50;
-  Human_SetPosition(floatValue1,&stackDouble_58);
-  Matrix_GetEuler(stackBytes_28,stackBytes_5c,stackBytes_60,&human);
+  Human_SetPosition((Human *)(uintptr_t)(floatValue1), (double *)(uintptr_t)(&stackDouble_58));
+  Matrix_GetEuler((const Matrix *)(uintptr_t)(stackBytes_28), (float *)(uintptr_t)(stackBytes_5c), (float *)(uintptr_t)(stackBytes_60), (float *)(uintptr_t)(&human));
   human = human + 3.1415927;
-  Human_SetYaw(floatValue1,human);
-  HumanPlayer_SetWeaponAnim(floatValue1,0);
-  HumanPlayer_SetFlagD44(floatValue1);
-  Human_PlayAnim(floatValue1,0xc6,0,0);
-  HumanView_ClearAngles(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec)));
-  HumanView_LockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec)));
-  Human_FreezeView(floatValue1);
-  Human_SetPlatform(floatValue1,climbObject);
-  Human_SetExactMotion(floatValue1);
+  Human_SetYaw((Human *)(uintptr_t)(floatValue1), (float)(human));
+  HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(floatValue1), (int)(0));
+  HumanPlayer_SetFlagD44((HumanPlayer *)(uintptr_t)(floatValue1));
+  Human_PlayAnim((Human *)(uintptr_t)(floatValue1), (int)(0xc6), (int)(0), (float)(0));
+  HumanView_ClearAngles((HumanView *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec))));
+  HumanView_LockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4ec))));
+  Human_FreezeView((Human *)(uintptr_t)(floatValue1));
+  Human_SetPlatform((Human *)(uintptr_t)(floatValue1), (Task *)(uintptr_t)(climbObject));
+  Human_SetExactMotion((Human *)(uintptr_t)(floatValue1));
   *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x4d0)) = 0;
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_Use33Update;
-  return 0;
+  return;
+
 }

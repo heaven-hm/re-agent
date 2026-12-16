@@ -28,7 +28,7 @@ long double Game_BlastFalloff(int32_t text, uint32_t unused, double * position, 
   localVar_18 = *doublePtr2 - *position;
   localVar_10 = doublePtr2[1] - position[1];
   localVar_8 = doublePtr2[2] - position[2];
-  floatValue3 = (long double)Vec3d_Length(&localVar_18);
+  floatValue3 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_18));
   floatValue3 = (floatValue3 - (long double)radius) - (long double)*(float *)(text + 0xc);
   floatValue1 = (float)floatValue3;
   if (floatValue3 < (long double)0.0) {

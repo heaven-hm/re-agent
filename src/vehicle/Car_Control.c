@@ -3,7 +3,7 @@
  *
  * Name      : Car_Control
  * Module    : vehicle
- * Signature : uint32_t Car_Control(int32_t object, int32_t * arg)
+ * Signature : void Car_Control(Car * o, CarControlArg * arg2)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Control(int32_t object, int32_t * arg)
+void Car_Control(Car * o, CarControlArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t * ptrVal2;
   uint32_t world;
@@ -65,9 +67,9 @@ uint32_t Car_Control(int32_t object, int32_t * arg)
     }
     *(uint32_t *)(arg[1] + 4) = 0xbf800000;
     *(uint32_t *)(arg[1] + 8) = 0xc0000000;
-    PhysicsObj_SetPhysType(object,*(uint32_t *)(object + 0x1b4));
-    Vehicle_ResetControls(object);
-    Car_ApplyWheelDrop(object);
+    PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(object), (PhysType *)(uintptr_t)(*(uint32_t *)(object + 0x1b4)));
+    Vehicle_ResetControls((Vehicle *)(uintptr_t)(object));
+    Car_ApplyWheelDrop((Car *)(uintptr_t)(object));
     *(uint32_t *)(object + 0x720) = *(uint32_t *)(object + 0x740);
     *(uint32_t *)(object + 0x730) = *(uint32_t *)(object + 0x740);
     *(uint8_t *)(object + 0x91c) = 0;
@@ -99,14 +101,15 @@ uint32_t Car_Control(int32_t object, int32_t * arg)
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
           uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (uintPtr7 != (uint32_t *)0x0);
-        return 0;
+        return;
       }
     }
   }
   else {
-    Vehicle_RunParts(object);
+    Vehicle_RunParts((Vehicle *)(uintptr_t)(object));
     *(uint8_t *)(object + 0x2ecc) = 1;
-    Car_Drive(object);
+    Car_Drive((Car *)(uintptr_t)(object));
   }
-  return 0;
+  return;
+
 }

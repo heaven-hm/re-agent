@@ -3,7 +3,7 @@
  *
  * Name      : Body_ApplyFriction
  * Module    : human
- * Signature : uint32_t Body_ApplyFriction(int32_t valueB, float * num, double push, double multiplier, double damp)
+ * Signature : void Body_ApplyFriction(Body * b, const float * n, float arg3, float mu, float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "human.h"
 
-uint32_t Body_ApplyFriction(int32_t valueB, float * num, double push, double multiplier, double damp)
+void Body_ApplyFriction(Body * b, const float * n, float arg3, float mu, float arg5)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  float * num = (float *)igi_ptr((uintptr_t)(n));
+  double push = (double)(arg3);
+  double multiplier = (double)(mu);
+  double damp = (double)(arg5);
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -29,7 +34,7 @@ uint32_t Body_ApplyFriction(int32_t valueB, float * num, double push, double mul
     push = -push;
   }
   if (push == 0.0) {
-    return 0;
+    return;
   }
   localVar_18 = *(float *)(valueB + 0x28) * num[2] - *(float *)(valueB + 0x2c) * num[1];
   localVar_14 = -(*(float *)(valueB + 0x24) * num[2] - *(float *)(valueB + 0x2c) * *num);
@@ -65,9 +70,10 @@ uint32_t Body_ApplyFriction(int32_t valueB, float * num, double push, double mul
   *(float *)(valueB + 0x18) = localVar_18 * floatValue1 + *(float *)(valueB + 0x18);
   *(float *)(valueB + 0x1c) = localVar_14 * floatValue1 + *(float *)(valueB + 0x1c);
   *(float *)(valueB + 0x20) = floatValue1 * localVar_10 + *(float *)(valueB + 0x20);
-  Body_Update(valueB);
+  Body_Update((Body *)(uintptr_t)(valueB));
   *(float *)(valueB + 0x30) = *(float *)(valueB + 0x30) * damp;
   *(float *)(valueB + 0x34) = *(float *)(valueB + 0x34) * damp;
   *(float *)(valueB + 0x38) = *(float *)(valueB + 0x38) * damp;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_Init
  * Module    : editcamera
- * Signature : uint32_t EditCamera_Init(void)
+ * Signature : void EditCamera_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editcamera.h"
 
-uint32_t EditCamera_Init(void)
+void EditCamera_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -41,9 +41,9 @@ uint32_t EditCamera_Init(void)
   uint8_t localVar_14 [12];
   uint8_t localVar_8 [8];
 
-  ParamEnum_Init(&globalData_00a7b268);
-  ParamEnum_AddConstants(&globalData_00a7b268,string_CAMERAFILTER_TYPE_0054e818);
-  _globalData_00a7b290 = VirModel_Add(string_1717_01_1_0054e80c);
+  ParamEnum_Init((ParamEnum *)(uintptr_t)(&globalData_00a7b268));
+  ParamEnum_AddConstants((ParamEnum *)(uintptr_t)(&globalData_00a7b268), (const char *)(uintptr_t)(string_CAMERAFILTER_TYPE_0054e818));
+  _globalData_00a7b290 = VirModel_Add((const char *)(uintptr_t)(string_1717_01_1_0054e80c));
   type = EditorRigidObj_GetType(0,0);
   type = TaskType_New(string_EditCamera_0054e800,0xe8,type);
   _globalData_00a7b260 = ((uint32_t)(((uint64_t)(globalData_00a7b260_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
@@ -55,7 +55,7 @@ uint32_t EditCamera_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a7b260) & 0xFFFFULL))),type);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a7b260) & 0xFFFFULL))),1,SubLevel_Run);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a7b260) & 0xFFFFULL))),4,0);
-  globalData_00a7b278 = ParamTable_New(0x11);
+  globalData_00a7b278 = ParamTable_New((int)(0x11));
   _globalData_00a7b280 = 0;
   _globalData_00a7b284 = 0x3f800000;
   _globalData_00a7b288 = 0;
@@ -93,6 +93,7 @@ uint32_t EditCamera_Init(void)
   ParamTable_Add(globalData_00a7b278,localVar_e8,localVar_14,type);
   type = Param_Real32(7,&globalData_00a7b288);
   ParamTable_Add(globalData_00a7b278,localVar_e8,localVar_8,type);
-  Script_RegisterConstant(string_TASKTYPE_EDITCAMERA_0054e7ec,_globalData_00a7b260 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_EDITCAMERA_0054e7ec), (int)(_globalData_00a7b260 & 0xffff));
+  return;
+
 }

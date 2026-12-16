@@ -25,7 +25,7 @@ uint32_t AsciiBox_LoadParameters(int32_t param1)
   int32_t intValue6;
 
   if (*(int32_t *)(param1 + 0xdc) != 0) {
-    pos = SlideBar_GetPos(*(uint32_t *)(param1 + 0xf4));
+    pos = SlideBar_GetPos((SlideBar *)(uintptr_t)(*(uint32_t *)(param1 + 0xf4)));
     intValue6 = *(int32_t *)(param1 + 0xe8);
     while (pos < intValue6) {
       intValue6 = *(int32_t *)(param1 + 0xe0);

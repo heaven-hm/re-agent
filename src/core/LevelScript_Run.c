@@ -3,7 +3,7 @@
  *
  * Name      : LevelScript_Run
  * Module    : core
- * Signature : uint32_t LevelScript_Run(int32_t list)
+ * Signature : void LevelScript_Run(LevelScript * ls)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t LevelScript_Run(int32_t list)
+void LevelScript_Run(LevelScript * ls)
 {
+  int32_t list = (int32_t)igi_guest_addr((const void *)(ls));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t changedEvent;
@@ -63,5 +64,6 @@ uint32_t LevelScript_Run(int32_t list)
       *(uint32_t *)(list + 0x24) = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
     }
   }
-  return 0;
+  return;
+
 }

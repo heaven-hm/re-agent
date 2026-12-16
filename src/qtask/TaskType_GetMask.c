@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_GetMask
  * Module    : qtask
- * Signature : uint32_t TaskType_GetMask(uint32_t type)
+ * Signature : uint16_t TaskType_GetMask(uint16_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_GetMask(uint32_t type)
+uint16_t TaskType_GetMask(uint16_t arg1)
 {
+  uint32_t type = (uint32_t)(arg1);
   uint32_t uintValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -31,5 +32,6 @@ uint32_t TaskType_GetMask(uint32_t type)
     }
     intValue2 = intValue2 + 1;
   } while (intValue2 < 0x10);
-  return uintValue1 | 0x8000;
+  return (uint16_t)(uintValue1 | 0x8000);
+
 }

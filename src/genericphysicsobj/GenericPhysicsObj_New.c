@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_New
  * Module    : genericphysicsobj
- * Signature : int32_t GenericPhysicsObj_New(uint32_t parent, uint32_t * position, uint32_t * matrix, char * name, uint32_t * velocity)
+ * Signature : PhysObj * GenericPhysicsObj_New(void * arg1, const Vec3d * pos, const Matrix * m, const char * arg4, const Vec3f * vel)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "genericphysicsobj.h"
 
-int32_t GenericPhysicsObj_New(uint32_t parent, uint32_t * position, uint32_t * matrix, char * name, uint32_t * velocity)
+PhysObj * GenericPhysicsObj_New(void * arg1, const Vec3d * pos, const Matrix * m, const char * arg4, const Vec3f * vel)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  char * name = (char *)igi_ptr((uintptr_t)(arg4));
+  uint32_t * velocity = (uint32_t *)igi_ptr((uintptr_t)(vel));
   char mode;
   uint16_t extraOutVar;
   int32_t intValue2;
@@ -79,5 +84,6 @@ int32_t GenericPhysicsObj_New(uint32_t parent, uint32_t * position, uint32_t * m
       (CodePointer *)0x0) {
     (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c)])(intValue2,0);
   }
-  return intValue2;
+  return (PhysObj *)igi_guest_ptr((uint32_t)(intValue2));
+
 }

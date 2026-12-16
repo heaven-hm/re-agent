@@ -3,7 +3,7 @@
  *
  * Name      : Heli_LoadState
  * Module    : vehicle
- * Signature : uint32_t Heli_LoadState(uint32_t handle, uint32_t message)
+ * Signature : void Heli_LoadState(Heli * h, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_LoadState(uint32_t handle, uint32_t message)
+void Heli_LoadState(Heli * h, void ** msg)
 {
-  Vehicle_LoadState(handle,message);
-  return 0;
+  uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  uint32_t message = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg)))));
+  Vehicle_LoadState((Vehicle *)(uintptr_t)(handle), (void **)(uintptr_t)(message));
+  return;
+
 }

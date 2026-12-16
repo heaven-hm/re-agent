@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_InsertChar
  * Module    : menu
- * Signature : uint32_t InputBox_InsertChar(int32_t indexB, int32_t position, int32_t count)
+ * Signature : void InputBox_InsertChar(InputBox * ib, int pos, char c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_InsertChar(int32_t indexB, int32_t position, int32_t count)
+void InputBox_InsertChar(InputBox * ib, int pos, char c)
 {
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
+  int32_t position = (int32_t)(pos);
+  int32_t count = (int32_t)(c);
   char charValue1;
   uint32_t uintValue2;
   char * charPtr3;
@@ -40,5 +43,6 @@ uint32_t InputBox_InsertChar(int32_t indexB, int32_t position, int32_t count)
   Game_DataSymbolLoad(localVar_40,string_menu_k0_1d_0053b65c,(int32_t)(((int32_t)count ^ uintValue2) - uintValue2) % 7 + 1)
   ;
   Sound_PlayName(localVar_40,0,0);
-  return 0;
+  return;
+
 }

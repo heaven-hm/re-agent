@@ -47,11 +47,11 @@ uint32_t AIGraph_FindNearest(int32_t * out, int32_t group, uint32_t position)
   localVar_48 = 0;
   if (0 < *(int32_t *)(group + 0x58)) {
     do {
-      node = Graph_GetNode(group,localVar_48);
+      node = Graph_GetNode((Graph *)(uintptr_t)(group), (int)(localVar_48));
       if ((node != 0) &&
          (uintValue2 = AIGraph_GetViewCriteria(), (*(uint32_t *)(node + 0x30) & uintValue2) == 0)) {
-        Graph_GetNodePos(localVar_20,node);
-        floatValue10 = (long double)Vec3d_Distance(localVar_20,position);
+        Graph_GetNodePos((Vec3d *)(uintptr_t)(localVar_20), (GraphNode *)(uintptr_t)(node));
+        floatValue10 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(localVar_20), (const Vec3d *)(uintptr_t)(position));
         intValue5 = 0;
         doublePtr6 = (double *)&localVar_38;
         ptrVal3 = (int32_t *)&localVar_44;
@@ -89,7 +89,7 @@ label_005097b0:
       localVar_48 = localVar_48 + 1;
     } while (localVar_48 < *(int32_t *)(group + 0x58));
     if ((int32_t)localVar_44 != 0) {
-      Graph_GetNodePos(localVar_20,(int32_t)localVar_44);
+      Graph_GetNodePos((Vec3d *)(uintptr_t)(localVar_20), (GraphNode *)(uintptr_t)((int32_t)localVar_44));
       if (0.0 <= (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_38), 4)) << 32) | ((uint64_t)((uint32_t)localVar_38) & 0xFFFFFFFFULL)))) {
         *out = node;
         return 1;

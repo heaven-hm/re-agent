@@ -3,7 +3,7 @@
  *
  * Name      : GraphOpen
  * Module    : misc
- * Signature : uint32_t GraphOpen(uint32_t group, int32_t path)
+ * Signature : void GraphOpen(Graph * g, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t GraphOpen(uint32_t group, int32_t path)
+void GraphOpen(Graph * g, const char * arg2)
 {
+  uint32_t group = (uint32_t)igi_guest_addr((const void *)(g));
+  int32_t path = (int32_t)igi_guest_addr((const void *)(arg2));
   uint32_t uintValue1;
   int32_t find;
   uint32_t localVar_20;
@@ -31,38 +33,39 @@ uint32_t GraphOpen(uint32_t group, int32_t path)
   find = path;
   open_004B1510 = File_Open_004B1510(path,&globalData_0053b604);
   if (open_004B1510 == 0) {
-    Warning_Show(string_Unable_to_open_s_for_reading_0054e410,find);
-    return 0;
+    Warning_Show((const char *)(uintptr_t)(string_Unable_to_open_s_for_reading_0054e410), find);
+    return;
   }
   localVar_14 = localVar_1c;
-  File_Read(open_004B1510,&path,4);
+  File_Read((File *)(uintptr_t)(open_004B1510), (void *)(uintptr_t)(&path), (int)(4));
   uintValue1 = group;
   if (path == -0x112234) {
     localVar_10 = group;
     localVar_c = 0;
     localVar_8 = 0;
-    find = File_Eof(open_004B1510);
+    find = File_Eof((File *)(uintptr_t)(open_004B1510));
     while (find == 0) {
-      GraphStream_ReadInt(localVar_1c,&localVar_20);
-      find = GraphStream_Find(localVar_20);
+      GraphStream_ReadInt((GraphStream *)(uintptr_t)(localVar_1c), (int *)(uintptr_t)(&localVar_20));
+      find = GraphStream_Find((int)(localVar_20));
       if (find == 0) {
-        GraphStream_Skip(localVar_1c,2);
+        GraphStream_Skip((GraphStream *)(uintptr_t)(localVar_1c), (int)(2));
       }
       else {
-        GraphStream_ReadByte(localVar_1c,&group);
+        GraphStream_ReadByte((GraphStream *)(uintptr_t)(localVar_1c), (uint8_t *)(uintptr_t)(&group));
         localVar_4 = group & 0xff;
         (**(CodePointer **)(find + 0x10))(&localVar_14);
       }
-      find = File_Eof(open_004B1510);
+      find = File_Eof((File *)(uintptr_t)(open_004B1510));
     }
     Debug_Log(uintValue1,0);
   }
   else {
     File_Flush(open_004B1510);
-    File_Seek(open_004B1510,0,0);
-    Graph_Read(group,localVar_1c);
+    File_Seek((File *)(uintptr_t)(open_004B1510), (int)(0), (int)(0));
+    Graph_Read((Graph *)(uintptr_t)(group), (GraphStream *)(uintptr_t)(localVar_1c));
   }
   File_Flush(open_004B1510);
-  File_Close(open_004B1510);
-  return 0;
+  File_Close((File *)(uintptr_t)(open_004B1510));
+  return;
+
 }

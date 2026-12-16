@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Run
  * Module    : radio
- * Signature : uint32_t Radio_Run(int32_t result)
+ * Signature : void Radio_Run(Radio * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "radio.h"
 
-uint32_t Radio_Run(int32_t result)
+void Radio_Run(Radio * r)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
   char charValue1;
   int32_t * ptrVal2;
   char expr;
@@ -31,9 +32,9 @@ uint32_t Radio_Run(int32_t result)
   type = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(result);
   if (*(char *)(result + 400) == '\0') {
-    expr = VarString_HasExpr(result + 0x244);
+    expr = VarString_HasExpr((VarString *)(uintptr_t)(result + 0x244));
     if (expr != '\0') {
-      floatValue8 = (long double)VarString_EvalReal(result + 0x244,result);
+      floatValue8 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(result + 0x244), (Task *)(uintptr_t)(result));
       stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue8);
       *(uint8_t *)(result + 0x240) = stackUint_8;
     }
@@ -47,39 +48,40 @@ uint32_t Radio_Run(int32_t result)
       if (*ptrVal2 != 0) {
         Sound_Stop(*ptrVal2);
       }
-      TaskRef_Remove(*(uint32_t *)(result + 0x238));
+      TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(result + 0x238)));
       *(uint32_t *)(result + 0x238) = 0;
     }
     if ((charValue1 != '\0') && (intValue6 = Sound_Play(result,result + 0x2d4), intValue6 != 0)) {
-      Sound_SetPos(intValue6,result + 0x20);
+      Sound_SetPos((Task *)(uintptr_t)(intValue6), (Vec3d *)(uintptr_t)(result + 0x20));
     }
   }
   else {
     if (ptrVal2 != (int32_t *)0x0) {
       if (*ptrVal2 != 0) {
-        return 0;
+        return;
       }
       if (ptrVal2 != (int32_t *)0x0) {
-        TaskRef_Remove(ptrVal2);
+        TaskRef_Remove((Task **)(uintptr_t)(ptrVal2));
         *(uint32_t *)(result + 0x238) = 0;
       }
     }
     if (*(int32_t *)(result + 0x23c) != 0) {
       *(int32_t *)(result + 0x23c) = *(int32_t *)(result + 0x23c) + -1;
-      return 0;
+      return;
     }
-    random = Game_GetRandom(4);
+    random = Game_GetRandom();
     intValue6 = Random_Int(random);
     intValue6 = Sound_Play(result,intValue6 * 0x10 + 0x294 + result);
-    random = Game_GetRandom(0x96);
+    random = Game_GetRandom();
     intValue7 = Random_Int(random);
     *(int32_t *)(result + 0x23c) = intValue7 + 0x96;
     if (intValue6 != 0) {
-      random = TaskRef_Add(intValue6);
+      random = TaskRef_Add((Task *)(uintptr_t)(intValue6));
       *(uint32_t *)(result + 0x238) = random;
-      Sound_SetPos(intValue6,result + 0x20);
-      return 0;
+      Sound_SetPos((Task *)(uintptr_t)(intValue6), (Vec3d *)(uintptr_t)(result + 0x20));
+      return;
     }
   }
-  return 0;
+  return;
+
 }

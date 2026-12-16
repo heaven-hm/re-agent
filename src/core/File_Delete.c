@@ -3,7 +3,7 @@
  *
  * Name      : File_Delete
  * Module    : core
- * Signature : uint32_t File_Delete(uint32_t path)
+ * Signature : void File_Delete(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t File_Delete(uint32_t path)
+void File_Delete(const char * arg1)
 {
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg1));
   char * charPtr1;
   char charValue2;
   int32_t intValue3;
@@ -28,14 +29,14 @@ uint32_t File_Delete(uint32_t path)
   find = Device_Find(&globalData_00943a98);
   while( true ) {
     if ((find < 1) || (4 < find)) {
-      Error_Show(string_Illegal_device_name_in_path_s_00546f4c,&globalData_00943a98);
+      Error_Show((const char *)(uintptr_t)(string_Illegal_device_name_in_path_s_00546f4c), &globalData_00943a98);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
     if (*(int32_t *)(&globalData_00943708 + find * 0x8c) == 0) {
-      name = Device_GetName(find);
-      Error_Show(string_Device_not_present_s_00546f34,name);
+      name = Device_GetName((int)(find));
+      Error_Show((const char *)(uintptr_t)(string_Device_not_present_s_00546f34), name);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -54,5 +55,6 @@ uint32_t File_Delete(uint32_t path)
     intValue3 = File_ResolvePath(&globalData_00943a98,path,intValue3);
     find = Device_Find(&globalData_00943a98);
   }
-  return 0;
+  return;
+
 }

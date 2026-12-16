@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_ControlListInput
  * Module    : human
- * Signature : uint32_t HumanCamera_ControlListInput(int32_t count)
+ * Signature : void HumanCamera_ControlListInput(HumanCamera * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,26 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_ControlListInput(int32_t count)
+void HumanCamera_ControlListInput(HumanCamera * c)
 {
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   int32_t intValue1;
 
-  intValue1 = Game_CheatKeyPressed(0x10);
+  intValue1 = Game_CheatKeyPressed((int)(0x10));
   if (intValue1 != 0) {
-    HumanCamera_NextHuman(count);
-    return 0;
+    HumanCamera_NextHuman((HumanCamera *)(uintptr_t)(count));
+    return;
   }
-  intValue1 = Game_CheatKeyPressed(0x1e);
+  intValue1 = Game_CheatKeyPressed((int)(0x1e));
   if (intValue1 != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((count + 0x68)))) = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x120))));
     *((uint32_t *)igi_ptr((uintptr_t)((count + 0x118)))) = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x11c))));
-    return 0;
+    return;
   }
-  intValue1 = Game_CheatKeyPressed(0x12);
+  intValue1 = Game_CheatKeyPressed((int)(0x12));
   if (intValue1 != 0) {
-    HumanCamera_PrevHuman(count);
+    HumanCamera_PrevHuman((HumanCamera *)(uintptr_t)(count));
   }
-  return 0;
+  return;
+
 }

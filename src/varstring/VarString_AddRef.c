@@ -3,7 +3,7 @@
  *
  * Name      : VarString_AddRef
  * Module    : varstring
- * Signature : uint32_t VarString_AddRef(int32_t vector, int32_t task)
+ * Signature : void VarString_AddRef(VarString * v, Task * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "varstring.h"
 
-uint32_t VarString_AddRef(int32_t vector, int32_t task)
+void VarString_AddRef(VarString * v, Task * arg2)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -26,14 +28,15 @@ uint32_t VarString_AddRef(int32_t vector, int32_t task)
     uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc))));
     do {
       if (*((int32_t *)igi_ptr((uintptr_t)(*uintPtr3))) == task) {
-        return 0;
+        return;
       }
       intValue1 = intValue1 + 1;
       uintPtr3 = uintPtr3 + 1;
     } while (intValue1 < *((int32_t *)igi_ptr((uintptr_t)((vector + 0x4c)))));
   }
-  uintValue2 = TaskRef_Add(task);
+  uintValue2 = TaskRef_Add((Task *)(uintptr_t)(task));
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc + *(int32_t *)(vector + 0x4c) * 4)))) = uintValue2;
   *((int32_t *)igi_ptr((uintptr_t)((vector + 0x4c)))) = *((int32_t *)igi_ptr((uintptr_t)((vector + 0x4c)))) + 1;
-  return 0;
+  return;
+
 }

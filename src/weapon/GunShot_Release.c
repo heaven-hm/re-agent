@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Release
  * Module    : weapon
- * Signature : uint32_t GunShot_Release(int32_t text, uint32_t value)
+ * Signature : void GunShot_Release(GunShot * s, int v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_Release(int32_t text, uint32_t value)
+void GunShot_Release(GunShot * s, int v)
 {
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  uint32_t value = (uint32_t)(v);
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x94)))) == 0) {
-    Task_Delete(text);
-    return 0;
+    Task_Delete((Task *)(uintptr_t)(text));
+    return;
   }
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x68)))) = value;
-  return 0;
+  return;
+
 }

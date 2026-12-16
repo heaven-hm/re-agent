@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_Close
  * Module    : human
- * Signature : uint32_t HumanCamera_Close(void)
+ * Signature : void HumanCamera_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_Close(void)
+void HumanCamera_Close(void)
 {
   char * charPtr1;
   uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_00540992);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL)))));
   charPtr1 = &globalData_005c118d;
   do {
     if (*charPtr1 != '\0') {
-      Error_Show(string_HumanCamera_humanlist_not_empty_005409c0);
+      Error_Show((const char *)(uintptr_t)(string_HumanCamera_humanlist_not_empty_005409c0));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
     charPtr1 = charPtr1 + 8;
   } while ((int32_t)charPtr1 < 0x5c158d);
-  return 0;
+  return;
+
 }

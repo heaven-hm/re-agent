@@ -20,6 +20,6 @@ long double Qvm_GetRealArg(uint32_t args, uint32_t index)
   float localVar_4;
 
   localVar_4 = 0.0;
-  Qvm_GetArg(&localVar_4,4,args,index,2);
+  Qvm_GetArg((void *)(uintptr_t)(&localVar_4), (int)(4), (QvmArgs *)(uintptr_t)(args), (int)(index), (int)(2));
   return (long double)localVar_4;
 }

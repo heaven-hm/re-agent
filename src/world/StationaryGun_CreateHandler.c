@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_CreateHandler
  * Module    : world
- * Signature : uint32_t StationaryGun_CreateHandler(int32_t object)
+ * Signature : void StationaryGun_CreateHandler(StatGun * o)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_CreateHandler(int32_t object)
+void StationaryGun_CreateHandler(StatGun * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   uint32_t taskList0;
   int32_t intValue3;
@@ -24,8 +25,8 @@ uint32_t StationaryGun_CreateHandler(int32_t object)
   uint32_t * uintPtr5;
   long double radius;
 
-  taskList0 = Game_GetTaskList0(object);
-  QTaskList_Add(taskList0);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
   taskList0 = Game_GetWorld(object,0);
   RigidDynCubeObj_Init(taskList0);
   *(uint32_t *)(object + 0x100) = 0;
@@ -86,5 +87,6 @@ uint32_t StationaryGun_CreateHandler(int32_t object)
   *(uint32_t *)(uintptr_t)(int64_t)((object + 0x1e0)) = 0x41c80000;
   *(uint32_t *)(uintptr_t)(int64_t)((object + 0x1e4)) = 0xc1c80000;
   *(uint32_t *)(uintptr_t)(int64_t)((object + 0x1e8)) = 0x42b40000;
-  return 0;
+  return;
+
 }

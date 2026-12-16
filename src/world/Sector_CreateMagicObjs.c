@@ -3,7 +3,7 @@
  *
  * Name      : Sector_CreateMagicObjs
  * Module    : world
- * Signature : uint32_t Sector_CreateMagicObjs(int32_t text, uint32_t owner)
+ * Signature : void Sector_CreateMagicObjs(Sector * s, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Sector_CreateMagicObjs(int32_t text, uint32_t owner)
+void Sector_CreateMagicObjs(Sector * s, void * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  uint32_t owner = (uint32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -99,12 +101,12 @@ uint32_t Sector_CreateMagicObjs(int32_t text, uint32_t owner)
   uint32_t localVar_4;
 
   if (*(uint32_t **)(text + 0x6c) != (uint32_t *)0x0) {
-    attachCount = ModelLod_GetAttachCount(**(uint32_t **)(text + 0x6c));
+    attachCount = ModelLod_GetAttachCount((ModelLod *)(uintptr_t)(**(uint32_t **)(text + 0x6c)));
     localVar_21c = 0;
     if (0 < attachCount) {
       do {
         localVar_174 = (uint8_t *)0x0;
-        attach = (uint8_t *)ModelLod_GetAttach(**(uint32_t **)(text + 0x6c),localVar_21c);
+        attach = (uint8_t *)ModelLod_GetAttach((ModelLod *)(uintptr_t)(**(uint32_t **)(text + 0x6c)), (int)(localVar_21c));
         localVar_118 = (double)*(float *)(attach + 0x10);
         localVar_110 = (double)*(float *)(attach + 0x14);
         localVar_108 = (double)*(float *)(attach + 0x18);
@@ -284,8 +286,7 @@ uint32_t Sector_CreateMagicObjs(int32_t text, uint32_t owner)
         localVar_178 = 0;
         if (globalData_00a4433c < 1) {
 label_004e06e5:
-          Warning_Show(string_Magic_object_type_s_not_defin_00547fc0,attach,
-                       *(int32_t *)(text + 0x6c) + 0x14);
+          Warning_Show((const char *)(uintptr_t)(string_Magic_object_type_s_not_defin_00547fc0), attach, *(int32_t *)(text + 0x6c) + 0x14);
         }
         else {
           bytePtr16 = &globalData_00b97e00;
@@ -325,9 +326,9 @@ label_004e06ff:
           attach = bytePtr6 + 0x10;
           localVar_b0 = owner;
           localVar_138 = attach;
-          ptrVal7 = (int32_t *)VirModel_Find(attach);
+          ptrVal7 = (int32_t *)VirModel_Find((const char *)(uintptr_t)(attach));
           if (ptrVal7 == (int32_t *)0x0) {
-            Warning_Show(string_Magic_object_model_s_not_foun_005486cc,attach);
+            Warning_Show((const char *)(uintptr_t)(string_Magic_object_model_s_not_foun_005486cc), attach);
           }
           else {
             intValue9 = *(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal7 + 0xc) + 0xc) + 0x98);
@@ -356,5 +357,6 @@ label_004e06ff:
       } while (localVar_21c < attachCount);
     }
   }
-  return 0;
+  return;
+
 }

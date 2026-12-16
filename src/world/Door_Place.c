@@ -3,7 +3,7 @@
  *
  * Name      : Door_Place
  * Module    : world
- * Signature : uint32_t Door_Place(int32_t data)
+ * Signature : void Door_Place(Door * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Door_Place(int32_t data)
+void Door_Place(Door * d)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
   float floatValue1;
   float floatValue2;
   uint32_t world;
@@ -53,5 +54,6 @@ uint32_t Door_Place(int32_t data)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(data + 0x6c));
   world = Game_GetWorld(data,&localVar_18,(float)(radius * (long double)floatValue1));
   DynCube_Move(world);
-  return 0;
+  return;
+
 }

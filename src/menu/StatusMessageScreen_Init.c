@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Init
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_Init(void)
+ * Signature : void StatusMessageScreen_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_Init(void)
+void StatusMessageScreen_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -32,5 +32,6 @@ uint32_t StatusMessageScreen_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),rootType);
   Script_RegisterFunction(string_StatusMessageScreen_ClearMessage_00540b0c,StatusMessageScreen_ClearMessages,0
                      ,0);
-  return 0;
+  return;
+
 }

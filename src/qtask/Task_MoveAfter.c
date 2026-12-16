@@ -3,7 +3,7 @@
  *
  * Name      : Task_MoveAfter
  * Module    : qtask
- * Signature : uint32_t Task_MoveAfter(int32_t task, int32_t after)
+ * Signature : void Task_MoveAfter(Task * arg1, Task * arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,16 @@
  */
 #include "qtask.h"
 
-uint32_t Task_MoveAfter(int32_t task, int32_t after)
+void Task_MoveAfter(Task * arg1, Task * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t after = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   uint32_t uintValue1;
 
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((after + 0x14))));
-  Task_Unlink(task);
-  List_InsertBefore(after,task);
+  Task_Unlink((Task *)(uintptr_t)(task));
+  List_InsertBefore((Node *)(uintptr_t)(after), (Node *)(uintptr_t)(task));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x14)))) = uintValue1;
-  return 0;
+  return;
+
 }

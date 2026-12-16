@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_ChooseEvade
  * Module    : ai
- * Signature : uint32_t AICombat_ChooseEvade(int32_t aiState, int32_t cdDrive)
+ * Signature : int AICombat_ChooseEvade(HumanAI * ai, CombatData * cd)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_ChooseEvade(int32_t aiState, int32_t cdDrive)
+int AICombat_ChooseEvade(HumanAI * ai, CombatData * cd)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t cdDrive = (int32_t)igi_guest_addr((const void *)(cd));
   bool byteValue1;
   bool byteValue2;
   char criteria;
@@ -28,35 +30,35 @@ uint32_t AICombat_ChooseEvade(int32_t aiState, int32_t cdDrive)
   long double floatValue9;
 
   random = Game_GetRandom();
-  floatValue8 = (long double)Random_Float(random);
+  floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(random));
   if (-1 < *(int32_t *)(aiState + 0x3df8)) {
     frames = Flow_GetFrames();
     if (frames <= *(int32_t *)(aiState + 0x3df8)) {
-      return 0xffffffff;
+      return (int)(0xffffffff);
     }
   }
   frames = Flow_GetFrames();
   *(int32_t *)(aiState + 0x3df8) = frames + 10;
   if (((*(int32_t *)(aiState + 0x8cc) == 0) && (*(int32_t *)(aiState + 0x8bc) == 0)) &&
      (*(int32_t *)(aiState + 0x8b8) == 0)) {
-    return 0xffffffff;
+    return (int)(0xffffffff);
   }
-  random = Graph_GetNode(*(uint32_t *)(aiState + 0x3b6c),*(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c)));
+  random = Graph_GetNode((Graph *)(uintptr_t)(*(uint32_t *)(aiState + 0x3b6c)), (int)(*(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e2c))));
   stairCriteria = AIGraph_GetStairCriteria();
   criteria = GraphNode_HasCriteria(random,stairCriteria);
   if (criteria != '\0') {
-    return 0xffffffff;
+    return (int)(0xffffffff);
   }
   random = Game_GetRandom();
-  floatValue9 = (long double)Random_Float(random);
+  floatValue9 = (long double)Random_Float((Random *)(uintptr_t)(random));
   if (floatValue9 <= (long double)*(float *)(aiState + 0x3d54)) {
     if ((*(float *)(aiState + 0x3d58) == 0.0) ||
        ((*(float *)(aiState + 0x3d58) < (float)floatValue8 &&
         (*(double *)(aiState + 0x3db8) < *(double *)(cdDrive + 8))))) {
-      return 0;
+      return (int)(0);
     }
     random = Game_GetRandom();
-    floatValue8 = (long double)Random_Float(random);
+    floatValue8 = (long double)Random_Float((Random *)(uintptr_t)(random));
     uintValue7 = HumanAI_CheckSides(aiState);
     if (((uintValue7 & 1) == 0) || (*(int32_t *)(aiState + 0x3df4) == 1)) {
       byteValue1 = false;
@@ -72,13 +74,14 @@ uint32_t AICombat_ChooseEvade(int32_t aiState, int32_t cdDrive)
     }
     if ((byteValue1) &&
        ((*(float *)(aiState + 0x3d60) == 0.0 || (*(float *)(aiState + 0x3d60) < (float)floatValue8)))) {
-      return 1;
+      return (int)(1);
     }
     if ((byteValue2) &&
        ((*(int32_t *)(aiState + 0x3d60) == 0x3f800000 || ((float)floatValue8 <= *(float *)(aiState + 0x3d60)))
        )) {
-      return 2;
+      return (int)(2);
     }
   }
-  return 0xffffffff;
+  return (int)(0xffffffff);
+
 }

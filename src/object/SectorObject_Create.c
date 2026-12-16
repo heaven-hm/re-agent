@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Create
  * Module    : object
- * Signature : uint32_t SectorObject_Create(int32_t sectorObj)
+ * Signature : void SectorObject_Create(SectorObject * so)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_Create(int32_t sectorObj)
+void SectorObject_Create(SectorObject * so)
 {
+  int32_t sectorObj = (int32_t)igi_guest_addr((const void *)(so));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -39,5 +40,6 @@ uint32_t SectorObject_Create(int32_t sectorObj)
   }
   *((uint32_t *)igi_ptr((uintptr_t)((sectorObj + 0x18c)))) = 1;
   Pool_Init(sectorObj + 0x130,4,100,0);
-  return 0;
+  return;
+
 }

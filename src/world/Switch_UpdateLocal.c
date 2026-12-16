@@ -3,7 +3,7 @@
  *
  * Name      : Switch_UpdateLocal
  * Module    : world
- * Signature : uint32_t Switch_UpdateLocal(int32_t text)
+ * Signature : void Switch_UpdateLocal(Switch * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Switch_UpdateLocal(int32_t text)
+void Switch_UpdateLocal(Switch * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   double doubleValue1;
   uint32_t type;
   int32_t ancestor;
@@ -35,7 +36,7 @@ uint32_t Switch_UpdateLocal(int32_t text)
   int32_t localVar_c;
 
   type = RigidDynCubeObj_GetType();
-  ancestor = Task_FindAncestor(text,type);
+  ancestor = Task_FindAncestor((Task *)(uintptr_t)(text), (uint16_t)(type));
   if (ancestor == 0) {
     *(uint32_t *)(text + 0x130) = 0;
     *(uint32_t *)(text + 0x138) = 0;
@@ -53,7 +54,7 @@ uint32_t Switch_UpdateLocal(int32_t text)
     *(uint32_t *)(text + 0x164) = 0;
     *(uint32_t *)(text + 0x168) = 0x3f800000;
     *(uint32_t *)(text + 0x16c) = 0;
-    return 0;
+    return;
   }
   doublePtr7 = (double *)(text + 0x130);
   *doublePtr7 = *(double *)(text + 0xf0) - *(double *)(ancestor + 0x20);
@@ -119,5 +120,6 @@ uint32_t Switch_UpdateLocal(int32_t text)
     floatPtr6 = floatPtr6 + 1;
     floatPtr9 = floatPtr9 + 1;
   }
-  return 0;
+  return;
+
 }

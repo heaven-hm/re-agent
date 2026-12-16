@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FadeWeightCB
  * Module    : anim
- * Signature : long double BoneObj_FadeWeightCB(int32_t filePtr)
+ * Signature : long double BoneObj_FadeWeightCB(Fade * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "anim.h"
 
-long double BoneObj_FadeWeightCB(int32_t filePtr)
+long double BoneObj_FadeWeightCB(Fade * f)
 {
-  return (long double)*(float *)(filePtr + 8);
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  return (long double)((long double)*(float *)(filePtr + 8));
+
 }

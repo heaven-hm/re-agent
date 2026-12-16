@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_ParamsChanged
  * Module    : world
- * Signature : uint32_t AlarmControl_ParamsChanged(int32_t valueA, uint32_t arg)
+ * Signature : void AlarmControl_ParamsChanged(AlarmControl * a, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "world.h"
 
-uint32_t AlarmControl_ParamsChanged(int32_t valueA, uint32_t arg)
+void AlarmControl_ParamsChanged(AlarmControl * a, void * arg2)
 {
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t changedEvent;
   uint32_t type;
 
   changedEvent = Param_GetChangedEvent();
   type = Terminal_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(valueA,arg);
-  VarString_Bind(valueA + 0x2ac,valueA);
-  VarString_Bind(valueA + 0x2fc,valueA);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(valueA + 0x2ac), (Task *)(uintptr_t)(valueA));
+  VarString_Bind((VarString *)(uintptr_t)(valueA + 0x2fc), (Task *)(uintptr_t)(valueA));
+  return;
+
 }

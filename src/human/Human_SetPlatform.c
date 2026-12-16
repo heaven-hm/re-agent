@@ -3,7 +3,7 @@
  *
  * Name      : Human_SetPlatform
  * Module    : human
- * Signature : uint32_t Human_SetPlatform(int32_t human, int32_t task)
+ * Signature : void Human_SetPlatform(Human * h, Task * t)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_SetPlatform(int32_t human, int32_t task)
+void Human_SetPlatform(Human * h, Task * t)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -104,6 +106,7 @@ uint32_t Human_SetPlatform(int32_t human, int32_t task)
     floatPtr14 = floatPtr14 + 1;
     floatPtr16 = floatPtr16 + 1;
   }
-  Human_HideShadow(human);
-  return 0;
+  Human_HideShadow((Human *)(uintptr_t)(human));
+  return;
+
 }

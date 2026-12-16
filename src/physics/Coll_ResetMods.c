@@ -3,7 +3,7 @@
  *
  * Name      : Coll_ResetMods
  * Module    : physics
- * Signature : uint32_t Coll_ResetMods(void)
+ * Signature : void Coll_ResetMods(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "physics.h"
 
-uint32_t Coll_ResetMods(void)
+void Coll_ResetMods(void)
 {
   globalData_00b97df4 = 0;
   globalData_00b97d24 = 0;
   globalData_00b97df8 = 0;
   globalData_00ba2058 = 0;
   globalData_00ba5060 = 0;
-  return 0;
+  return;
+
 }

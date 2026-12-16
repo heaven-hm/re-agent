@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_ClippingOff
  * Module    : d3d
- * Signature : uint32_t Direct3D_ClippingOff(void)
+ * Signature : void Direct3D_ClippingOff(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_ClippingOff(void)
+void Direct3D_ClippingOff(void)
 {
   int32_t intValue1;
   uint32_t errorString;
@@ -26,12 +26,13 @@ uint32_t Direct3D_ClippingOff(void)
   stackUint_40c = 0x88;
   intValue1 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114);
   if (intValue1 == 0) {
-    return 0;
+    return;
   }
   Game_DataSymbolLoad(&stackUint_40c,string_Couldn_t_set_renderstate_005436d8);
   errorString = DDraw_GetErrorString(intValue1);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUint_40c,errorString);
+  Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackUint_40c, errorString);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_GetMaxId
  * Module    : weapon
- * Signature : uint32_t WeaponType_GetMaxId(void)
+ * Signature : int WeaponType_GetMaxId(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponType_GetMaxId(void)
+int WeaponType_GetMaxId(void)
 {
-  return globalData_005391b4;
+  return (int)(globalData_005391b4);
+
 }

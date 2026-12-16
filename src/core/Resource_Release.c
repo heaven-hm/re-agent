@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Release
  * Module    : core
- * Signature : uint32_t Resource_Release(uint32_t name)
+ * Signature : void Resource_Release(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "core.h"
 
-uint32_t Resource_Release(uint32_t name)
+void Resource_Release(const char * arg1)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
   int32_t loaded;
 
-  loaded = Resource_IsLoaded(name,&name);
+  loaded = Resource_IsLoaded((const char *)(uintptr_t)(name), (Resource **)(uintptr_t)(&name));
   if (loaded != 0) {
-    Resource_Free(name);
+    Resource_Free((Resource *)(uintptr_t)(name));
   }
-  return 0;
+  return;
+
 }

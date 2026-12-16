@@ -3,7 +3,7 @@
  *
  * Name      : Profile_AdvanceMission
  * Module    : core
- * Signature : uint32_t Profile_AdvanceMission(int32_t mission)
+ * Signature : void Profile_AdvanceMission(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,16 @@
  */
 #include "core.h"
 
-uint32_t Profile_AdvanceMission(int32_t mission)
+void Profile_AdvanceMission(int arg1)
 {
+  int32_t mission = (int32_t)(arg1);
   int32_t first;
   int32_t find;
   int32_t active;
 
   first = Mission_GetFirst();
   while ((first != -1 && (first != mission))) {
-    find = Mission_Find(first);
+    find = Mission_Find((int)(first));
     active = Profile_GetActive();
     if (first == *((int32_t *)igi_ptr((uintptr_t)((active + 0x560))))) {
       first = Profile_GetActive();
@@ -31,5 +32,6 @@ uint32_t Profile_AdvanceMission(int32_t mission)
     }
     first = *((int32_t *)igi_ptr((uintptr_t)((find + 0x4a4))));
   }
-  return 0;
+  return;
+
 }

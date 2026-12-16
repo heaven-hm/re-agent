@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLimit_Open
  * Module    : menu
- * Signature : uint32_t ComputerLimit_Open(void)
+ * Signature : void ComputerLimit_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ComputerLimit_Open(void)
+void ComputerLimit_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -34,10 +34,11 @@ uint32_t ComputerLimit_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),type);
   type = Param_GetChangedEvent(Task_Nothing);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),type);
-  globalData_005bdc5c = ParamTable_New(2);
+  globalData_005bdc5c = ParamTable_New((int)(2));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005bdc5c,localVar_40,localVar_20,type);
   type = Param_Real32(7,0);
   ParamTable_Add(globalData_005bdc5c,localVar_40,localVar_8,type);
-  return 0;
+  return;
+
 }

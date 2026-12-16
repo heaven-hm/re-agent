@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Changed
  * Module    : world
- * Signature : uint32_t AlarmLight_Changed(int32_t alphaAngle, char * arg)
+ * Signature : void AlarmLight_Changed(AlarmLight * al, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t AlarmLight_Changed(int32_t alphaAngle, char * arg)
+void AlarmLight_Changed(AlarmLight * al, const char * arg2)
 {
+  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(al));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -28,8 +30,8 @@ uint32_t AlarmLight_Changed(int32_t alphaAngle, char * arg)
   uint32_t * uintPtr9;
   long double radius;
 
-  find = VirModel_Find(alphaAngle + 0x140);
-  RigidDynCubeObj_SetModel(alphaAngle,find);
+  find = VirModel_Find((const char *)(uintptr_t)(alphaAngle + 0x140));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(alphaAngle), (void **)(uintptr_t)(find));
   if (*(float *)(alphaAngle + 0x9c) <= *(float *)(alphaAngle + 0xa0)) {
     floatValue1 = *(float *)(alphaAngle + 0xa0);
   }
@@ -62,9 +64,9 @@ uint32_t AlarmLight_Changed(int32_t alphaAngle, char * arg)
     uintPtr9 = uintPtr9 + 1;
   }
   if (intValue2 != 0) {
-    Task_Delete(intValue2);
+    Task_Delete((Task *)(uintptr_t)(intValue2));
   }
-  find = MagicObjContainer_New(0,alphaAngle);
+  find = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(alphaAngle));
   *(uint32_t *)(alphaAngle + 0xe8) = find;
   RigidDynCubeObj_CreateMagicObjs(find,alphaAngle,alphaAngle);
   if ((((arg == (char *)0x0) || (*arg == '\0')) &&
@@ -89,6 +91,7 @@ uint32_t AlarmLight_Changed(int32_t alphaAngle, char * arg)
       uintPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr8 != (uint32_t *)0x0);
   }
-  VarString_Bind(alphaAngle + 0x1a4,alphaAngle);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(alphaAngle + 0x1a4), (Task *)(uintptr_t)(alphaAngle));
+  return;
+
 }

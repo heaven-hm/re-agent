@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Delete
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Delete(int32_t task)
+ * Signature : void MoveRigidObj_Delete(MoveRigidObj * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,21 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Delete(int32_t task)
+void MoveRigidObj_Delete(MoveRigidObj * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId(task);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(task));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])(task);
     }
   }
-  VarString_Free(task + 0x1b4);
+  VarString_Free((VarString *)(uintptr_t)(task + 0x1b4));
   DynCube_Remove(*(uint32_t *)(task + 0x68),task);
-  Task_Delete(*(uint32_t *)(task + 0xe8));
-  return 0;
+  Task_Delete((Task *)(uintptr_t)(*(uint32_t *)(task + 0xe8)));
+  return;
+
 }

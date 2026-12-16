@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_Run
  * Module    : sound
- * Signature : uint32_t SoundSysMicrophone_Run(int32_t matrix)
+ * Signature : void SoundSysMicrophone_Run(SoundSysMicrophone * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t SoundSysMicrophone_Run(int32_t matrix)
+void SoundSysMicrophone_Run(SoundSysMicrophone * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   CodePointer * charPtr1;
   int32_t * ptrVal2;
   int32_t tasks;
@@ -38,7 +39,7 @@ uint32_t SoundSysMicrophone_Run(int32_t matrix)
       charPtr1 = (CodePointer *)(&globalData_00a96ae0)
                        [(uint32_t)*(uint16_t *)(*(int32_t *)(tasks + intValue6) + 0x1c) +
                         (uint32_t)globalData_0054db6a * 0x180];
-      tasks = Sound_GetTasks(&stackInt_8);
+      tasks = Sound_GetTasks();
       (*charPtr1)(*(uint32_t *)(tasks + intValue6));
       intValue7 = intValue7 + 1;
       intValue6 = intValue6 + 4;
@@ -64,5 +65,6 @@ uint32_t SoundSysMicrophone_Run(int32_t matrix)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

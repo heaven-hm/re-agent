@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_Apply
  * Module    : menu
- * Signature : uint32_t MenuScreen_Apply(int32_t milliseconds)
+ * Signature : void MenuScreen_Apply(MenuScreen * ms)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t MenuScreen_Apply(int32_t milliseconds)
+void MenuScreen_Apply(MenuScreen * ms)
 {
+  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(ms));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
   int32_t saveEvent;
   uint32_t * uintPtr5;
 
-  expr = VarString_HasExpr(milliseconds + 0x14c);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(milliseconds + 0x14c));
   if (expr != '\0') {
-    VarString_EvalReal(milliseconds + 0x14c,milliseconds);
+    VarString_EvalReal((VarString *)(uintptr_t)(milliseconds + 0x14c), (Task *)(uintptr_t)(milliseconds));
   }
   uintPtr5 = *(uint32_t **)(milliseconds + 8);
   if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
@@ -47,5 +48,6 @@ uint32_t MenuScreen_Apply(int32_t milliseconds)
       uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

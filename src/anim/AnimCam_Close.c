@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Close
  * Module    : anim
- * Signature : uint32_t AnimCam_Close(void)
+ * Signature : void AnimCam_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Close(void)
+void AnimCam_Close(void)
 {
   uint16_t extraOutVar;
 
-  QTaskList_Free(globalData_00a84388);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f198) & 0xFFFFULL))));
-  return 0;
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a84388));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f198) & 0xFFFFULL)))));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_New
  * Module    : menu
- * Signature : uint32_t * TextWin_New(int32_t sprite, uint32_t cols, uint32_t rows)
+ * Signature : TextWin * TextWin_New(void * arg1, int arg2, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "menu.h"
 
-uint32_t * TextWin_New(int32_t sprite, uint32_t cols, uint32_t rows)
+TextWin * TextWin_New(void * arg1, int arg2, int arg3)
 {
+  int32_t sprite = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t cols = (uint32_t)(arg2);
+  uint32_t rows = (uint32_t)(arg3);
   uint32_t * alloc;
   uint32_t uintValue2;
 
@@ -25,7 +28,7 @@ uint32_t * TextWin_New(int32_t sprite, uint32_t cols, uint32_t rows)
     uintValue2 = 0;
   }
   else {
-    uintValue2 = Grid_New(cols,rows,sprite);
+    uintValue2 = Grid_New((int)(cols), (int)(rows), (Sprite *)(uintptr_t)(sprite));
   }
   *alloc = uintValue2;
   alloc[6] = 0;
@@ -35,5 +38,6 @@ uint32_t * TextWin_New(int32_t sprite, uint32_t cols, uint32_t rows)
   alloc[1] = 0;
   alloc[4] = cols;
   alloc[5] = rows;
-  return alloc;
+  return (TextWin *)(alloc);
+
 }

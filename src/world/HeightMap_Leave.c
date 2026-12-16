@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Leave
  * Module    : world
- * Signature : uint32_t HeightMap_Leave(int32_t hitMask)
+ * Signature : void HeightMap_Leave(HeightMap * hm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t HeightMap_Leave(int32_t hitMask)
+void HeightMap_Leave(HeightMap * hm)
 {
+  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
   int32_t intValue1;
   int32_t intValue2;
 
@@ -29,5 +30,6 @@ uint32_t HeightMap_Leave(int32_t hitMask)
       globalData_00ba2058 = *(uint32_t *)(&globalData_00b97d40 + intValue2 * 4);
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : World_Free
  * Module    : world
- * Signature : uint32_t World_Free(int32_t * weight)
+ * Signature : void World_Free(Terrain * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t World_Free(int32_t * weight)
+void World_Free(Terrain * w)
 {
+  int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(w));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -28,20 +29,20 @@ uint32_t World_Free(int32_t * weight)
 
   intValue3 = (int32_t)weight;
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdc0)) != 0) {
-    Mem_Free(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdc0)));
+    Mem_Free((void *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdc0))));
     *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdc0)) = 0;
   }
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdc4)) != 0) {
-    Mem_Free(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdc4)));
+    Mem_Free((void *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdc4))));
     *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdc4)) = 0;
   }
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdbc)) != 0) {
-    TexSet_Free(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdbc)));
+    TexSet_Free((TexSet *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdbc))));
     *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdbc)) = 0;
   }
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdf4)) != 0) {
-    Palette_Free(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdf4)));
-    Mem_Free(*(uint32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdf4)));
+    Palette_Free((Palette *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdf4))));
+    Mem_Free((void *)(uintptr_t)(*(uint32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdf4))));
     *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdf4)) = 0;
   }
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdcc)) != 0) {
@@ -50,7 +51,7 @@ uint32_t World_Free(int32_t * weight)
     do {
       intValue1 = *(int32_t *)igi_ptr((uintptr_t)(intValue6 + *(int32_t *)((intptr_t)weight + 0xdcc)));
       if ((intValue1 != 0) && ((&globalData_00b81a20)[intValue5] == '\0')) {
-        Mem_Free(intValue1);
+        Mem_Free((void *)(uintptr_t)(intValue1));
         *(uint32_t *)igi_ptr((uintptr_t)(intValue6 + *(int32_t *)((intptr_t)weight + 0xdcc))) = 0;
       }
       intValue6 = intValue6 + 0xc;
@@ -63,7 +64,7 @@ uint32_t World_Free(int32_t * weight)
     do {
       intValue1 = *(int32_t *)igi_ptr((uintptr_t)(intValue6 + *(int32_t *)((intptr_t)weight + 0xdd0)));
       if ((intValue1 != 0) && ((&globalData_00b81920)[intValue5] == '\0')) {
-        Mem_Free(intValue1);
+        Mem_Free((void *)(uintptr_t)(intValue1));
         *(uint32_t *)igi_ptr((uintptr_t)(intValue6 + *(int32_t *)((intptr_t)weight + 0xdd0))) = 0;
       }
       intValue6 = intValue6 + 0xc;
@@ -71,25 +72,25 @@ uint32_t World_Free(int32_t * weight)
     } while (intValue6 < 0xc00);
   }
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 8)) != 0) {
-    Resource_Flush(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 8)));
+    Resource_Flush((void *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 8))));
   }
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xc)) != 0) {
-    Resource_Flush(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xc)));
+    Resource_Flush((void *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xc))));
     QCube_Clear();
   }
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 4)) != 0) {
-    Resource_Flush(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 4)));
+    Resource_Flush((void *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 4))));
   }
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdcc)) != 0) {
-    Resource_Flush(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdcc)));
+    Resource_Flush((void *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdcc))));
   }
   if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdd0)) != 0) {
-    Resource_Flush(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdd0)));
+    Resource_Flush((void *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0xdd0))));
   }
   uintPtr7 = &globalData_00b81b28;
   do {
     if (*(int32_t *)(uintPtr7 + -4) != 0) {
-      Texture_Free(uintPtr7);
+      Texture_Free((Texture *)(uintptr_t)(uintPtr7));
     }
     uintPtr7 = uintPtr7 + 0x2c;
   } while ((int32_t)uintPtr7 < 0xb97b28);
@@ -97,7 +98,7 @@ uint32_t World_Free(int32_t * weight)
   localVar_4 = 6;
   do {
     if (*(int32_t *)(*weight + 0x3c) != 0) {
-      CellMask_Free(*(int32_t *)(*weight + 0x3c));
+      CellMask_Free((CellMask *)(uintptr_t)(*(int32_t *)(*weight + 0x3c)));
     }
     intValue5 = *(int32_t *)(*(int32_t *)(intValue3 + 0xd14) + *weight);
     intValue6 = *(int32_t *)(intValue3 + 0xd08) + -1;
@@ -114,7 +115,8 @@ uint32_t World_Free(int32_t * weight)
     weight = weight + 1;
     localVar_4 = localVar_4 + -1;
   } while (localVar_4 != 0);
-  Pool_Free(intValue3 + 0xd00);
-  Mem_Free(intValue3);
-  return 0;
+  Pool_Free((Pool *)(uintptr_t)(intValue3 + 0xd00));
+  Mem_Free((void *)(uintptr_t)(intValue3));
+  return;
+
 }

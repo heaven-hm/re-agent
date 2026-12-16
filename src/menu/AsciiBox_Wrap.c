@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Wrap
  * Module    : menu
- * Signature : int32_t AsciiBox_Wrap(uint32_t task, uint32_t font, char * text, int32_t width)
+ * Signature : int AsciiBox_Wrap(Text * t, Sprite * arg2, char * s, int arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "menu.h"
 
-int32_t AsciiBox_Wrap(uint32_t task, uint32_t font, char * text, int32_t width)
+int AsciiBox_Wrap(Text * t, Sprite * arg2, char * s, int arg4)
 {
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  uint32_t font = (uint32_t)igi_guest_addr((const void *)(arg2));
+  char * text = (char *)igi_ptr((uintptr_t)(s));
+  int32_t width = (int32_t)(arg4);
   char charValue1;
   char * charPtr2;
   int32_t width2;
@@ -25,7 +29,7 @@ int32_t AsciiBox_Wrap(uint32_t task, uint32_t font, char * text, int32_t width)
 
   localVar_4 = 0;
   if (text == (char *)0x0) {
-    return 0;
+    return (int)(0);
   }
   charValue1 = *text;
   charPtr4 = text;
@@ -36,9 +40,9 @@ int32_t AsciiBox_Wrap(uint32_t task, uint32_t font, char * text, int32_t width)
     }
     charValue1 = *charPtr2;
     *charPtr2 = '\0';
-    Text_SetString(task,text);
+    Text_SetString((Text *)(uintptr_t)(task), (const char *)(uintptr_t)(text));
     *charPtr2 = charValue1;
-    width2 = Text_GetWidth(task);
+    width2 = Text_GetWidth((Text *)(uintptr_t)(task));
     if ((width < width2) && (charPtr4 != text)) {
       charPtr4[-1] = '\0';
       localVar_4 = localVar_4 + 1;
@@ -61,5 +65,6 @@ int32_t AsciiBox_Wrap(uint32_t task, uint32_t font, char * text, int32_t width)
     }
     charValue1 = *charPtr4;
   }
-  return localVar_4;
+  return (int)(localVar_4);
+
 }

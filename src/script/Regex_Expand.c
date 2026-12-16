@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Expand
  * Module    : script
- * Signature : uint32_t Regex_Expand(uint8_t * out, char * pattern)
+ * Signature : int Regex_Expand(char * arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t Regex_Expand(uint8_t * out, char * pattern)
+int Regex_Expand(char * arg1, const char * arg2)
 {
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  char * pattern = (char *)igi_ptr((uintptr_t)(arg2));
   char * charPtr1;
   bool byteValue2;
   bool byteValue3;
@@ -39,7 +41,7 @@ uint32_t Regex_Expand(uint8_t * out, char * pattern)
   intValue4 = 0;
   if (*pattern == '\0') {
     *out = 0;
-    return 1;
+    return (int)(1);
   }
   do {
     charValue8 = pattern[intValue7];
@@ -51,7 +53,7 @@ uint32_t Regex_Expand(uint8_t * out, char * pattern)
       break;
     case ')':
       if (localVar_410 == 0) {
-        return 0;
+        return (int)(0);
       }
       localVar_410 = localVar_410 + -1;
       break;
@@ -59,7 +61,7 @@ uint32_t Regex_Expand(uint8_t * out, char * pattern)
       goto joined_r0x004b017e;
     case '+':
       if (byteValue2) {
-        return 0;
+        return (int)(0);
       }
       if (localVar_414 != (uint8_t *)0x0) {
         intValue5 = intValue4 - localVar_404;
@@ -110,7 +112,7 @@ uint32_t Regex_Expand(uint8_t * out, char * pattern)
     case '?':
 joined_r0x004b017e:
       if (byteValue2) {
-        return 0;
+        return (int)(0);
       }
 label_004b0185:
       byteValue2 = true;
@@ -123,7 +125,7 @@ label_004b0185:
       intValue5 = intValue4;
       while (charValue8 != ']') {
         if (charValue8 == '\0') {
-          return 0;
+          return (int)(0);
         }
         if ((charValue8 == '/') || (charValue8 == '\\')) {
           out[intValue5] = charValue8;
@@ -146,16 +148,16 @@ label_004b0185:
       goto label_004b008e;
     case '{':
       if (localVar_410 != 0) {
-        return 0;
+        return (int)(0);
       }
       if (byteValue3) {
-        return 0;
+        return (int)(0);
       }
       byteValue3 = true;
       break;
     case '}':
       if (!byteValue3) {
-        return 0;
+        return (int)(0);
       }
       byteValue3 = false;
     }
@@ -168,7 +170,8 @@ label_004b008e:
     intValue4 = intValue6;
     if (pattern[intValue7] == '\0') {
       out[intValue6] = 0;
-      return 1;
+      return (int)(1);
     }
   } while( true );
+
 }

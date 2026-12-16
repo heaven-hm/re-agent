@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_UpdateEcho
  * Module    : sound
- * Signature : uint32_t EnvironmentSound_UpdateEcho(int32_t task)
+ * Signature : void EnvironmentSound_UpdateEcho(EnvSound * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t EnvironmentSound_UpdateEcho(int32_t task)
+void EnvironmentSound_UpdateEcho(EnvSound * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   float floatValue1;
   int64_t longValue2;
   uint32_t event8;
@@ -159,5 +160,6 @@ uint32_t EnvironmentSound_UpdateEcho(int32_t task)
   Debug_printf(string_Right_ecco_2f_2f_2f_2f_0053c0c0,(double)*localVar_14c,
                (double)*(float *)(task + 0x50),(double)*(float *)(task + 0x54),
                (double)*(float *)(task + 0x58));
-  return 0;
+  return;
+
 }

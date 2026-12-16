@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_Upload
  * Module    : core
- * Signature : uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uint32_t * source, int32_t srcW, uint32_t * srcH)
+ * Signature : void D3DTex_Upload(IDirectDrawSurface7 * dst, int arg2, int arg3, const uint32_t * src, int arg5, int arg6)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uint32_t * source, int32_t srcW, uint32_t * srcH)
+void D3DTex_Upload(IDirectDrawSurface7 * dst, int arg2, int arg3, const uint32_t * src, int arg5, int arg6)
 {
+  int32_t * destination = (int32_t *)igi_ptr((uintptr_t)(dst));
+  int32_t width = (int32_t)(arg2);
+  int32_t height = (int32_t)(arg3);
+  uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
+  int32_t srcW = (int32_t)(arg5);
+  uint32_t * srcH = (uint32_t *)igi_ptr((uintptr_t)(arg6));
   uint16_t uintValue1;
   uint8_t byteValue2;
   int32_t index;
@@ -68,7 +74,7 @@ uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uin
   if (index != 0) {
     Game_DataSymbolLoad(localVar_530,string_Couldn_t_get_surfacedesc_0054eb20);
     errorString = DDraw_GetErrorString(index);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localVar_530,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), localVar_530, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -94,7 +100,7 @@ uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uin
   if (index != 0) {
     Game_DataSymbolLoad(localVar_530,string_Couldn_t_create_surface_0054eb08);
     errorString = DDraw_GetErrorString(index);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localVar_530,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), localVar_530, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -103,7 +109,7 @@ uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uin
   if (index != 0) {
     Game_DataSymbolLoad(localVar_530,string_Couldn_t_lock_surface_0054eaf0);
     errorString = DDraw_GetErrorString(index);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localVar_530,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), localVar_530, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -162,7 +168,7 @@ uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uin
   localVar_18 = (localVar_28 - localVar_c) + 7;
   byteValue5 = (byteValue2 - (char)index) + 0x17;
   if ((localVar_68 & 0x40) == 0) {
-    Error_Show(string_Invalid_texture_format_0054ead8);
+    Error_Show((const char *)(uintptr_t)(string_Invalid_texture_format_0054ead8));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -257,7 +263,7 @@ uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uin
   }
   else {
     if (localVar_60 != 0x10) {
-      Error_Show(string_Invalid_texture_format_0054ead8);
+      Error_Show((const char *)(uintptr_t)(string_Invalid_texture_format_0054ead8));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -342,7 +348,7 @@ uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uin
   if (index != 0) {
     Game_DataSymbolLoad(localVar_530,string_Couldn_t_unlock_surface_0054eac0);
     errorString = DDraw_GetErrorString(index);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localVar_530,errorString);
+    Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), localVar_530, errorString);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -350,12 +356,13 @@ uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uin
   index = (**(CodePointer **)(*destination + 0x14))(destination,0,localVar_8,0,0x1000000,0);
   if (index == 0) {
     (**(CodePointer **)(*localVar_8 + 8))(localVar_8);
-    return 0;
+    return;
   }
   Game_DataSymbolLoad(localVar_530,string_Couldn_t_blit_surface_0054eaa8);
   errorString = DDraw_GetErrorString(index);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,localVar_530,errorString);
+  Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), localVar_530, errorString);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

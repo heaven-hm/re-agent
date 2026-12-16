@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_ReadModeKeys
  * Module    : anim
- * Signature : uint32_t AnimCam_ReadModeKeys(int32_t count, int32_t * message)
+ * Signature : void AnimCam_ReadModeKeys(AnimCam * c, float ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_ReadModeKeys(int32_t count, int32_t * message)
+void AnimCam_ReadModeKeys(AnimCam * c, float ** msg)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
   int32_t byId;
   double localVar_90;
@@ -39,7 +41,7 @@ label_00529d45:
     floatValue1 = (float)localVar_80;
   }
   else {
-    byId = Task_FindById(*(int32_t *)(count + 0x1bc));
+    byId = Task_FindById((int)(*(int32_t *)(count + 0x1bc)));
     if (byId == 0) goto label_00529d45;
     localVar_10 = 0;
     if (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4) == (CodePointer *)0x0)
@@ -107,5 +109,6 @@ label_00529dd9:
   if ((globalData_00c28c74 & 0x80) != 0) {
     *(uint32_t *)*message = 0x40800000;
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Plane_CheckWheels
  * Module    : vehicle
- * Signature : uint32_t Plane_CheckWheels(int32_t param)
+ * Signature : void Plane_CheckWheels(Plane * p)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_CheckWheels(int32_t param)
+void Plane_CheckWheels(Plane * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -57,7 +58,7 @@ uint32_t Plane_CheckWheels(int32_t param)
 
   localVar_318 = 0;
   type = Gear_GetType();
-  child = Task_FindChild(*(uint32_t *)(param + 0xe8),type);
+  child = Task_FindChild((Task *)(uintptr_t)(*(uint32_t *)(param + 0xe8)), (uint16_t)(type));
   byteValue7 = false;
   localVar_310 = -1.7976931348623157e+308;
   if (child != 0) {
@@ -68,7 +69,7 @@ uint32_t Plane_CheckWheels(int32_t param)
     do {
       if (0x5f < localVar_31c) break;
       doublePtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)localVar_2d8 + localVar_31c));
-      Model_GetPoint(doublePtr11,child,0);
+      Model_GetPoint((int *)(uintptr_t)(doublePtr11), (ModelTask *)(uintptr_t)(child), (int)(0));
       *localVar_324 = (float)*doublePtr11;
       localVar_324[1] = (float)*(double *)(uintptr_t)(int64_t)(((int32_t)localVar_2d8 + localVar_31c + 8));
       floatValue6 = (float)*(double *)(uintptr_t)(int64_t)(((int32_t)localVar_2d8 + localVar_31c + 0x10));
@@ -112,7 +113,7 @@ uint32_t Plane_CheckWheels(int32_t param)
       localVar_328 = localVar_328 + 1;
       localVar_320 = (double *)(uintptr_t)(int64_t)(((int32_t)localVar_320 + 4));
       type = Gear_GetType();
-      child = Task_FindNext(child,type);
+      child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(type));
     } while (child != 0);
     if (localVar_318 != 0) {
       localVar_2dc = param;
@@ -151,7 +152,7 @@ uint32_t Plane_CheckWheels(int32_t param)
               }
               localVar_2f8 = *(float *)localVar_328;
               localVar_2f4 = *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_328 + 4));
-              Body_AddForce(param + 0xf0,localVar_304);
+              Body_AddForce((Body *)(uintptr_t)(param + 0xf0), (BodyForce *)(uintptr_t)(localVar_304));
               *(float *)(param + 0x108) =
                    *(float *)(param + 0x108) * *(float *)(param + 0x720) * 0.8;
               *(float *)(param + 0x10c) =
@@ -199,5 +200,6 @@ uint32_t Plane_CheckWheels(int32_t param)
       }
     }
   }
-  return 0;
+  return;
+
 }

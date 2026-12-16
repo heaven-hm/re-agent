@@ -3,7 +3,7 @@
  *
  * Name      : AeroPart_Init
  * Module    : misc
- * Signature : uint32_t AeroPart_Init(uint32_t * param, uint32_t area, uint32_t coordX, uint32_t coordY, uint32_t coordZ, double normalX, double normalY, double normalZ)
+ * Signature : void AeroPart_Init(AeroPart * p, float arg2, float x, float y, float z, float nx, float ny, float nz)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,16 @@
  */
 #include "misc.h"
 
-uint32_t AeroPart_Init(uint32_t * param, uint32_t area, uint32_t coordX, uint32_t coordY, uint32_t coordZ, double normalX, double normalY, double normalZ)
+void AeroPart_Init(AeroPart * p, float arg2, float x, float y, float z, float nx, float ny, float nz)
 {
+  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
+  uint32_t area = (uint32_t)(arg2);
+  uint32_t coordX = (uint32_t)(x);
+  uint32_t coordY = (uint32_t)(y);
+  uint32_t coordZ = (uint32_t)(z);
+  double normalX = (double)(nx);
+  double normalY = (double)(ny);
+  double normalZ = (double)(nz);
   float localVar_c;
   float localVar_8;
   float localVar_4;
@@ -37,5 +45,6 @@ uint32_t AeroPart_Init(uint32_t * param, uint32_t area, uint32_t coordX, uint32_
   param[5] = coordY;
   param[6] = coordZ;
   *param = area;
-  return 0;
+  return;
+
 }

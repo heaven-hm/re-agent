@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Grow
  * Module    : graph
- * Signature : uint32_t Graph_Grow(int32_t group, int32_t itemId)
+ * Signature : void Graph_Grow(Graph * g, int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "graph.h"
 
-uint32_t Graph_Grow(int32_t group, int32_t itemId)
+void Graph_Grow(Graph * g, int id)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t itemId = (int32_t)(id);
   int32_t intValue1;
   uint32_t * uintPtr2;
   int32_t nodeSize;
@@ -28,10 +30,10 @@ uint32_t Graph_Grow(int32_t group, int32_t itemId)
 
   uintPtr2 = *(uint32_t **)(group + 0x6c);
   intValue1 = *(int32_t *)(group + 0x58) + ((itemId - *(int32_t *)(group + 0x58)) / 100 + 1) * 100;
-  nodeSize = Graph_GetNodeSize(group);
+  nodeSize = Graph_GetNodeSize((Graph *)(uintptr_t)(group));
   alloc = Mem_Alloc(nodeSize * intValue1,4);
   *(uint32_t *)(group + 0x6c) = alloc;
-  Graph_ClearNodes(group,intValue1);
+  Graph_ClearNodes((Graph *)(uintptr_t)(group), (int)(intValue1));
   if (uintPtr2 != (uint32_t *)0x0) {
     uintValue5 = *(int32_t *)(group + 0x58) * nodeSize;
     uintPtr7 = uintPtr2;
@@ -46,7 +48,7 @@ uint32_t Graph_Grow(int32_t group, int32_t itemId)
       uintPtr7 = (uint32_t *)((int32_t)uintPtr7 + 1);
       uintPtr8 = (uint32_t *)((int32_t)uintPtr8 + 1);
     }
-    Mem_Free(uintPtr2);
+    Mem_Free((void *)(uintptr_t)(uintPtr2));
   }
   *(int32_t *)(group + 0x58) = intValue1;
   allocEvent = Graph_GetAllocEvent();
@@ -55,5 +57,6 @@ uint32_t Graph_Grow(int32_t group, int32_t itemId)
     (*(CodePointer *)(&globalData_00a96ae0)[(allocEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)])
               (group,0);
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : FireBall_New
  * Module    : misc
- * Signature : int32_t FireBall_New(uint32_t position, uint32_t model, double scale, uint32_t life, uint32_t argValue5, uint32_t argValue6, uint32_t delay, uint32_t animFrames, uint32_t angle, uint32_t spin)
+ * Signature : FireBall * FireBall_New(Vec3d * pos, const char * arg2, float arg3, int arg4, int a5, int a6, int arg7, int arg8, float arg9, float arg10)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,18 @@
  */
 #include "misc.h"
 
-int32_t FireBall_New(uint32_t position, uint32_t model, double scale, uint32_t life, uint32_t argValue5, uint32_t argValue6, uint32_t delay, uint32_t animFrames, uint32_t angle, uint32_t spin)
+FireBall * FireBall_New(Vec3d * pos, const char * arg2, float arg3, int arg4, int a5, int a6, int arg7, int arg8, float arg9, float arg10)
 {
+  uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
+  uint32_t model = (uint32_t)igi_guest_addr((const void *)(arg2));
+  double scale = (double)(arg3);
+  uint32_t life = (uint32_t)(arg4);
+  uint32_t argValue5 = (uint32_t)(a5);
+  uint32_t argValue6 = (uint32_t)(a6);
+  uint32_t delay = (uint32_t)(arg7);
+  uint32_t animFrames = (uint32_t)(arg8);
+  uint32_t angle = (uint32_t)(arg9);
+  uint32_t spin = (uint32_t)(arg10);
   float floatValue1;
   uint32_t dynamic;
   int32_t intValue3;
@@ -25,14 +35,14 @@ int32_t FireBall_New(uint32_t position, uint32_t model, double scale, uint32_t l
 
   dynamic = Level_GetDynamic(globalData_005c1168,0);
   intValue3 = Task_New(dynamic);
-  find = VirModel_Find(model);
+  find = VirModel_Find((const char *)(uintptr_t)(model));
   if (find == 0) {
-    Error_Show(string_VirModel_is_null_0054033c);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_is_null_0054033c));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_SetModel(intValue3,find);
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(intValue3), (void **)(uintptr_t)(find));
   if (*(float *)(intValue3 + 0x9c) <= *(float *)(intValue3 + 0xa0)) {
     floatValue1 = *(float *)(intValue3 + 0xa0);
   }
@@ -66,5 +76,6 @@ int32_t FireBall_New(uint32_t position, uint32_t model, double scale, uint32_t l
   *(uint32_t *)(intValue3 + 0x110) = angle;
   *(uint32_t *)(intValue3 + 0x114) = spin;
   Debug_Log(intValue3 + 0xc0,find);
-  return intValue3;
+  return (FireBall *)igi_guest_ptr((uint32_t)(intValue3));
+
 }

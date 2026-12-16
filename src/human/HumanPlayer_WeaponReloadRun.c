@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponReloadRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponReloadRun(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WeaponReloadRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponReloadRun(int32_t stateMachine, int32_t human)
+void HumanPlayer_WeaponReloadRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   uint32_t uintValue2;
   CodePointer * charPtr3;
@@ -31,7 +33,7 @@ uint32_t HumanPlayer_WeaponReloadRun(int32_t stateMachine, int32_t human)
   uint8_t stackUint_3;
 
   intValue1 = *(int32_t *)(human + 0x4ec);
-  get = WeaponSlots_Get(human + 0x4c4,0);
+  get = WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
   *(uint8_t *)(human + 0x4d0) = 0;
   stackInt_24 = human;
   uintPtr7 = (uint32_t *)(intValue1 + 0x208);
@@ -54,5 +56,6 @@ uint32_t HumanPlayer_WeaponReloadRun(int32_t stateMachine, int32_t human)
     *(CodePointer **)(stateMachine + 0x14) = charPtr3;
     (*charPtr3)(stateMachine,human);
   }
-  return 0;
+  return;
+
 }

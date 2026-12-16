@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_Create
  * Module    : flatwater
- * Signature : uint32_t FlatWater_Create(int32_t weight)
+ * Signature : void FlatWater_Create(FlatWater * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "flatwater.h"
 
-uint32_t FlatWater_Create(int32_t weight)
+void FlatWater_Create(FlatWater * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   uint32_t * uintPtr1;
 
   *(int32_t *)(weight + 0x68) = globalData_00a44344;
@@ -27,10 +28,11 @@ uint32_t FlatWater_Create(int32_t weight)
   *(uint32_t *)(weight + 0x80) = 0;
   *(uint32_t *)(weight + 0x84) = 0;
   *(uint32_t *)(weight + 0x88) = 0;
-  DynCube_ListAdd(*(uint32_t *)(weight + 0x68),weight,0xffffffff);
+  DynCube_ListAdd((Terrain *)(uintptr_t)(*(uint32_t *)(weight + 0x68)), (DynCubeObj *)(uintptr_t)(weight), (int)(0xffffffff));
   *(uint8_t **)(globalData_00a44344 + 0xdfc) = &globalData_00ba2000;
   uintPtr1 = *(uint32_t **)(globalData_00a44344 + 0xdfc);
   *uintPtr1 = *(uint32_t *)(weight + 0x70);
   uintPtr1[1] = *(uint32_t *)(weight + 0x74);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : LevelQuit
  * Module    : core
- * Signature : uint32_t LevelQuit(void)
+ * Signature : void LevelQuit(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t LevelQuit(void)
+void LevelQuit(void)
 {
   char mode;
   int32_t deinitMethod;
@@ -26,15 +26,15 @@ uint32_t LevelQuit(void)
   }
   Sound_StopAll();
   Level_Clear();
-  TaskRef_Remove(*(uint32_t *)(globalData_0057babc + 0x54));
+  TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(globalData_0057babc + 0x54)));
   if (*(int32_t *)(globalData_0057babc + 0x48) != 0) {
-    Task_Delete(*(int32_t *)(globalData_0057babc + 0x48));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(globalData_0057babc + 0x48)));
   }
-  Task_Delete(*(uint32_t *)(globalData_0057babc + 0x44));
+  Task_Delete((Task *)(uintptr_t)(*(uint32_t *)(globalData_0057babc + 0x44)));
   Game_FreeSprites();
-  Resource_Flush(*(uint32_t *)(globalData_0057babc + 0xe8));
+  Resource_Flush((void *)(uintptr_t)(*(uint32_t *)(globalData_0057babc + 0xe8)));
   Game_FreeTextures();
-  Resource_Flush(*(uint32_t *)(globalData_0057babc + 0xec));
+  Resource_Flush((void *)(uintptr_t)(*(uint32_t *)(globalData_0057babc + 0xec)));
   ComputerRes_Free();
   StatusMessages_Free();
   deinitMethod = Model_GetDeinitMethod();
@@ -43,13 +43,14 @@ uint32_t LevelQuit(void)
     (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[deinitMethod]))(0);
   }
   Level_FreeModels();
-  SoundFree(string_MISSION_sounds_00539728);
-  SoundFree(string_LOCAL_common_sounds_00539738);
+  SoundFree((const char *)(uintptr_t)(string_MISSION_sounds_00539728));
+  SoundFree((const char *)(uintptr_t)(string_LOCAL_common_sounds_00539738));
   BoneObj_FreeAll();
-  ModelFile_Free(*(uint32_t *)(globalData_0057babc + 0x24));
-  World_Free(*(uint32_t *)(globalData_0057babc + 0x20));
+  ModelFile_Free((ModelFile *)(uintptr_t)(*(uint32_t *)(globalData_0057babc + 0x24)));
+  World_Free((Terrain *)(uintptr_t)(*(uint32_t *)(globalData_0057babc + 0x20)));
   Debug_Log(0);
-  Alias_Remove(string_MISSION_00539770);
+  Alias_Remove((const char *)(uintptr_t)(string_MISSION_00539770));
   globalData_0057babc = 0;
-  return 0;
+  return;
+
 }

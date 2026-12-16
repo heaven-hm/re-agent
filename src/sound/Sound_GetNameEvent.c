@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetNameEvent
  * Module    : sound
- * Signature : uint32_t Sound_GetNameEvent(void)
+ * Signature : uint8_t Sound_GetNameEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Sound_GetNameEvent(void)
+uint8_t Sound_GetNameEvent(void)
 {
-  if (globalData_00548815 == -1) {
-    globalData_00548815 = TaskEvent_Alloc(0);
+  if (gSoundNameEvent == 0xFF) {
+    gSoundNameEvent = (uint8_t)TaskEvent_Alloc(0);
   }
-  return 0;
+  return gSoundNameEvent;
 }

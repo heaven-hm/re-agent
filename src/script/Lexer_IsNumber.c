@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_IsNumber
  * Module    : script
- * Signature : uint32_t Lexer_IsNumber(int32_t tok)
+ * Signature : int Lexer_IsNumber(Token * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "script.h"
 
-uint32_t Lexer_IsNumber(int32_t tok)
+int Lexer_IsNumber(Token * arg1)
 {
+  int32_t tok = (int32_t)igi_guest_addr((const void *)(arg1));
   char charValue1;
   char charValue2;
   char * charPtr3;
@@ -24,15 +25,16 @@ uint32_t Lexer_IsNumber(int32_t tok)
   charPtr3 = *((char **)igi_ptr((uintptr_t)((tok + 0x14))));
   charValue1 = *charPtr3;
   if (('/' < charValue1) && (charValue1 < ':')) {
-    return 1;
+    return (int)(1);
   }
   if ((charValue1 == '$') &&
      ((((charValue2 = charPtr3[1], '/' < charValue2 && (charValue2 < ':')) || (('`' < charValue2 && (charValue2 < 'g')))) ||
       (('@' < charValue2 && (charValue2 < 'G')))))) {
-    return 1;
+    return (int)(1);
   }
   if (((charValue1 == '0') && (charPtr3[1] == 'x')) || (charPtr3[1] == 'X')) {
-    return 1;
+    return (int)(1);
   }
-  return 0;
+  return (int)(0);
+
 }

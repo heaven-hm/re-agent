@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBufferSprite_RenderSprite
  * Module    : render
- * Signature : uint32_t OffscreenBufferSprite_RenderSprite(int32_t text)
+ * Signature : void OffscreenBufferSprite_RenderSprite(OffscreenSprite * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBufferSprite_RenderSprite(int32_t text)
+void OffscreenBufferSprite_RenderSprite(OffscreenSprite * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint16_t uintValue1;
   int32_t intValue2;
   float floatValue3;
@@ -125,7 +126,7 @@ uint32_t OffscreenBufferSprite_RenderSprite(int32_t text)
         }
         else {
           if (*(int16_t *)(text + 0x16) != 3) {
-            Error_Show(string_OffscreenBufferSprite_RenderSpri_0054eb58);
+            Error_Show((const char *)(uintptr_t)(string_OffscreenBufferSprite_RenderSpri_0054eb58));
             do {
                     // WARNING: Do nothing block with infinite loop
             } while( true );
@@ -197,7 +198,7 @@ uint32_t OffscreenBufferSprite_RenderSprite(int32_t text)
               localVar_78 = localVar_78 + ((int32_t)*(int16_t *)(text + 0x14) & 0xfffffffcU);
               localVar_7c = localVar_7c + -1;
             } while (localVar_7c != 0);
-            return 0;
+            return;
           }
         }
       }
@@ -239,10 +240,11 @@ uint32_t OffscreenBufferSprite_RenderSprite(int32_t text)
             localVar_6c = localVar_6c + 1;
             intValue11 = intValue11 + 1;
           } while (localVar_6c < *(int16_t *)(text + 0x12));
-          return 0;
+          return;
         }
       }
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_BlendTo
  * Module    : anim
- * Signature : uint32_t BoneObj_BlendTo(int32_t bone, int32_t node, double duration, uint32_t result)
+ * Signature : void BoneObj_BlendTo(Bone * arg1, BlendNode * arg2, float arg3, int arg4)
  * Evidence  : CFG gate PASS, structural score 0.625, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_BlendTo(int32_t bone, int32_t node, double duration, uint32_t result)
+void BoneObj_BlendTo(Bone * arg1, BlendNode * arg2, float arg3, int arg4)
 {
+  int32_t bone = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t node = (int32_t)igi_guest_addr((const void *)(arg2));
+  double duration = (double)(arg3);
+  uint32_t result = (uint32_t)(arg4);
   int32_t * ptrVal1;
   int32_t allocFade;
   int32_t * ptrVal3;
@@ -27,14 +31,14 @@ uint32_t BoneObj_BlendTo(int32_t bone, int32_t node, double duration, uint32_t r
   if ((ptrVal1 != (int32_t *)0x0) || (*(int32_t *)(bone + 0x74) != 0)) {
     if (1.0 <= duration) {
       allocFade = BoneObj_AllocFade();
-      BoneObj_InitFade(allocFade,duration,result);
+      BoneObj_InitFade((Fade *)(uintptr_t)(allocFade), (float)(duration), (int)(result));
       if (ptrVal1 == (int32_t *)0x0) {
         ptrVal3 = (int32_t *)BoneObj_AllocBlendNode();
         ptrVal3[7] = 1;
         ptrVal3[9] = 0;
         ptrVal3[10] = node;
         allocBlendSource = BoneObj_AllocBlendSource();
-        BoneObj_SetBlendSource(allocBlendSource,0,BoneObj_ParentOrientationCB,0,0,bone);
+        BoneObj_SetBlendSource((BlendSource *)(uintptr_t)(allocBlendSource), (void *)(uintptr_t)(0), (void *)(uintptr_t)(BoneObj_ParentOrientationCB), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(bone));
         ptrVal3[8] = allocBlendSource;
       }
       else {
@@ -57,15 +61,16 @@ uint32_t BoneObj_BlendTo(int32_t bone, int32_t node, double duration, uint32_t r
       ptrVal3[6] = allocFade;
       *(int32_t **)(bone + 0x80) = ptrVal3;
       *(uint32_t *)(bone + 4) = *(uint32_t *)(bone + 4) | 0x10000;
-      return 0;
+      return;
     }
     if (ptrVal1 != (int32_t *)0x0) {
-      BoneObj_DeleteBlendNode(ptrVal1);
+      BoneObj_DeleteBlendNode((BlendNode *)(uintptr_t)(ptrVal1));
     }
   }
   uintValue5 = *(uint32_t *)(bone + 4) & 0xfffafeff;
   *(int32_t *)(bone + 0x80) = node;
   *(uint32_t *)(bone + 4) = uintValue5;
   *(uint32_t *)(bone + 4) = uintValue5 | 0x10000;
-  return 0;
+  return;
+
 }

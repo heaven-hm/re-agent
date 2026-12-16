@@ -3,7 +3,7 @@
  *
  * Name      : Asm_AddLabelRef
  * Module    : asm
- * Signature : uint32_t * Asm_AddLabelRef(uint32_t valueA, uint32_t name)
+ * Signature : AsmRef * Asm_AddLabelRef(QvmAsm * a, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,21 @@
  */
 #include "asm.h"
 
-uint32_t * Asm_AddLabelRef(uint32_t valueA, uint32_t name)
+AsmRef * Asm_AddLabelRef(QvmAsm * a, const char * arg2)
 {
+  uint32_t valueA = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t label;
   uint32_t * alloc;
 
-  label = Asm_FindLabel(valueA,name);
+  label = Asm_FindLabel((QvmAsm *)(uintptr_t)(valueA), (const char *)(uintptr_t)(name));
   if (label == 0) {
-    label = Asm_DefineLabel(valueA,name);
+    label = Asm_DefineLabel((QvmAsm *)(uintptr_t)(valueA), (const char *)(uintptr_t)(name));
   }
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x10,4))));
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail(label + 8,alloc);
-  return alloc;
+  List_AddTail((List *)(uintptr_t)(label + 8), (Node *)(uintptr_t)(alloc));
+  return (AsmRef *)(alloc);
+
 }

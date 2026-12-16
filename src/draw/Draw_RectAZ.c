@@ -3,7 +3,7 @@
  *
  * Name      : Draw_RectAZ
  * Module    : draw
- * Signature : uint32_t Draw_RectAZ(double coordX, double coordY, double weight, double handle, double result, double group, double valueB, uint32_t unk14, uint32_t coordZ, uint32_t unk4, uint32_t unk8)
+ * Signature : void Draw_RectAZ(float x, float y, float w, float h, float r, float g, float b, float arg8, float z, int arg10, int arg11)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,19 @@
  */
 #include "draw.h"
 
-uint32_t Draw_RectAZ(double coordX, double coordY, double weight, double handle, double result, double group, double valueB, uint32_t unk14, uint32_t coordZ, uint32_t unk4, uint32_t unk8)
+void Draw_RectAZ(float x, float y, float w, float h, float r, float g, float b, float arg8, float z, int arg10, int arg11)
 {
+  double coordX = (double)(x);
+  double coordY = (double)(y);
+  double weight = (double)(w);
+  double handle = (double)(h);
+  double result = (double)(r);
+  double group = (double)(g);
+  double valueB = (double)(b);
+  uint32_t unk14 = (uint32_t)(arg8);
+  uint32_t coordZ = (uint32_t)(z);
+  uint32_t unk4 = (uint32_t)(arg10);
+  uint32_t unk8 = (uint32_t)(arg11);
   uint32_t localVar_5c;
   uint32_t localVar_58;
   uint32_t localVar_54;
@@ -67,5 +78,6 @@ uint32_t Draw_RectAZ(double coordX, double coordY, double weight, double handle,
   localVar_8 = localVar_2c;
   localVar_4 = localVar_28;
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_5c);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_SetPosition
  * Module    : human
- * Signature : uint32_t Human_SetPosition(int32_t human, uint32_t * position)
+ * Signature : void Human_SetPosition(Human * h, double * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "human.h"
 
-uint32_t Human_SetPosition(int32_t human, uint32_t * position)
+void Human_SetPosition(Human * h, double * pos)
 {
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   uint32_t world;
 
   world = Game_GetWorld(human,position,*((uint32_t *)igi_ptr((uintptr_t)((human + 0xa0)))));
   DynCube_Move(world);
-  HumanView_UpdatePosition(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))),human);
+  HumanView_UpdatePosition((HumanView *)(uintptr_t)((HumanView *)(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))))));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 2000)))) = *position;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7d4)))) = position[1];
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7d8)))) = position[2];
@@ -32,5 +34,6 @@ uint32_t Human_SetPosition(int32_t human, uint32_t * position)
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x670)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x674)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x678)))) = 0;
-  return 0;
+  return;
+
 }

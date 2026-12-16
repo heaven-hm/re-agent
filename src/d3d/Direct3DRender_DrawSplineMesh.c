@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSplineMesh
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_DrawSplineMesh(int32_t * prim)
+ * Signature : void Direct3DRender_DrawSplineMesh(ModelObj ** arg1)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_DrawSplineMesh(int32_t * prim)
+void Direct3DRender_DrawSplineMesh(ModelObj ** arg1)
 {
+  int32_t * prim = (int32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t uintValue3;
@@ -44,9 +45,9 @@ uint32_t Direct3DRender_DrawSplineMesh(int32_t * prim)
   intValue1 = *prim;
   intValue6 = *(int32_t *)(intValue1 + 0x6c);
   if (intValue6 != 0) {
-    splineMeshLOD = Mesh3D_ExcludeSpline(intValue1,stackBytes_8c);
+    splineMeshLOD = Mesh3D_ExcludeSpline((SplineMeshObj *)(uintptr_t)(intValue1), (void *)(uintptr_t)(stackBytes_8c));
     if (splineMeshLOD == 0) {
-      splineMeshLOD = Mesh3D_GetSplineMeshLOD(intValue1);
+      splineMeshLOD = Mesh3D_GetSplineMeshLOD((SplineMeshObj *)(uintptr_t)(intValue1));
       if (splineMeshLOD != -1) {
         intValue6 = *(int32_t *)(*(int32_t *)(*(int32_t *)(intValue6 + splineMeshLOD * 4) + 0xc) + 0xc);
         stackFloat_84 = globalData_00bcabec *
@@ -66,7 +67,7 @@ uint32_t Direct3DRender_DrawSplineMesh(int32_t * prim)
         stackUint_58 = 0;
         stackFloat_54 = globalData_00bcabec;
         stackInt_78 = intValue6;
-        Direct3D_MakeMatrix(stackBytes_40,afStack_74,&stackFloat_84);
+        Direct3D_MakeMatrix((D3DMATRIX *)(uintptr_t)(stackBytes_40), (const float *)(uintptr_t)(afStack_74), (const float *)(uintptr_t)(&stackFloat_84));
         uintPtr9 = stackBytes_40;
         (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x2c))(globalData_005ca114,1,uintPtr9);
         if (*(int32_t *)(intValue6 + 0x20) == 0) {
@@ -103,7 +104,7 @@ uint32_t Direct3DRender_DrawSplineMesh(int32_t * prim)
           }
           while( true ) {
             if (*(int16_t *)(intValue6 + 0x16) == 0) {
-              Direct3DRender_SetObjectFog(intValue1,stackFloat_84);
+              Direct3DRender_SetObjectFog((ModelObj *)(uintptr_t)(intValue1), (MeshHeader *)(uintptr_t)(stackFloat_84));
               if (*(uint16_t *)(intValue6 + 0x10) == 0xffff) {
                 splineMeshLOD = 1;
                 (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,1,3);
@@ -155,5 +156,6 @@ uint32_t Direct3DRender_DrawSplineMesh(int32_t * prim)
       }
     }
   }
-  return 0;
+  return;
+
 }

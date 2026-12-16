@@ -3,7 +3,7 @@
  *
  * Name      : Door_UpdateLocal
  * Module    : world
- * Signature : uint32_t Door_UpdateLocal(int32_t data)
+ * Signature : void Door_UpdateLocal(Door * d)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Door_UpdateLocal(int32_t data)
+void Door_UpdateLocal(Door * d)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
   double doubleValue1;
   uint32_t type;
   int32_t ancestor;
@@ -35,7 +36,7 @@ uint32_t Door_UpdateLocal(int32_t data)
   int32_t localVar_c;
 
   type = RigidDynCubeObj_GetType();
-  ancestor = Task_FindAncestor(data,type);
+  ancestor = Task_FindAncestor((Task *)(uintptr_t)(data), (uint16_t)(type));
   if (ancestor == 0) {
     *(uint32_t *)(uintptr_t)(int64_t)((data + 0x2e8)) = 0;
     *(uint32_t *)(data + 0x2f0) = 0;
@@ -53,7 +54,7 @@ uint32_t Door_UpdateLocal(int32_t data)
     *(uint32_t *)(data + 0x31c) = 0;
     *(uint32_t *)(data + 800) = 0x3f800000;
     *(uint32_t *)(data + 0x324) = 0;
-    return 0;
+    return;
   }
   doublePtr7 = (double *)(uintptr_t)(int64_t)((data + 0x2e8));
   *doublePtr7 = *(double *)(data + 0xf0) - *(double *)(ancestor + 0x20);
@@ -119,5 +120,6 @@ uint32_t Door_UpdateLocal(int32_t data)
     floatPtr6 = floatPtr6 + 1;
     floatPtr9 = floatPtr9 + 1;
   }
-  return 0;
+  return;
+
 }

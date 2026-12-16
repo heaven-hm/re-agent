@@ -3,7 +3,7 @@
  *
  * Name      : Display_UnsetMode
  * Module    : display
- * Signature : uint32_t Display_UnsetMode(uint32_t next)
+ * Signature : void Display_UnsetMode(DisplayMode * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "display.h"
 
-uint32_t Display_UnsetMode(uint32_t next)
+void Display_UnsetMode(DisplayMode * arg1)
 {
+  uint32_t next = (uint32_t)igi_guest_addr((const void *)(arg1));
   int32_t unsetModeMethod;
 
   if (globalData_005ca02d != '\0') {
@@ -26,5 +27,6 @@ uint32_t Display_UnsetMode(uint32_t next)
     RenderMode_Deselect();
     globalData_005ca02d = '\0';
   }
-  return 0;
+  return;
+
 }

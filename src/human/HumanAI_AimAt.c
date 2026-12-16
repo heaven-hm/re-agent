@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_AimAt
  * Module    : human
- * Signature : uint32_t HumanAI_AimAt(int32_t aiState, uint32_t position, uint32_t tol, uint32_t flat)
+ * Signature : char HumanAI_AimAt(HumanAI * ai, const Vec3d * pos, float arg3, char arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,15 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_AimAt(int32_t aiState, uint32_t position, uint32_t tol, uint32_t flat)
+char HumanAI_AimAt(HumanAI * ai, const Vec3d * pos, float arg3, char arg4)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
+  uint32_t tol = (uint32_t)(arg3);
+  uint32_t flat = (uint32_t)(arg4);
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3ec8)))) = 0x3cd4629b;
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3ecc)))) = 0x3cd4629b;
-  HumanAI_TurnTo(aiState,position,tol,flat);
-  return 0;
+  HumanAI_TurnTo((HumanAI *)(uintptr_t)(aiState), (const Vec3d *)(uintptr_t)(position), (float)(tol), (char)(flat));
+  return (char)(0);
+
 }

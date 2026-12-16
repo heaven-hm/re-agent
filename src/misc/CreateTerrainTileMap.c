@@ -3,7 +3,7 @@
  *
  * Name      : CreateTerrainTileMap
  * Module    : misc
- * Signature : uint32_t CreateTerrainTileMap(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * CreateTerrainTileMap(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t CreateTerrainTileMap(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * CreateTerrainTileMap(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t intValue1;
   uint8_t argInt;
   int32_t argInt2;
@@ -24,11 +27,11 @@ uint32_t CreateTerrainTileMap(uint32_t * out, uint32_t data, uint32_t args)
   uint8_t ** uintPtrPtr5;
   uint8_t * stackPtrArray_18 [6];
 
-  argInt2 = Script_GetArgInt(args,0);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   intValue4 = 0;
   do {
     intValue1 = intValue4 + 1;
-    argInt = Script_GetArgInt(args,intValue1);
+    argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(intValue1));
     (&globalData_00c30080)[intValue4 + argInt2 * 0x40] = argInt;
     intValue4 = intValue1;
   } while (intValue1 < 0x40);
@@ -42,5 +45,6 @@ uint32_t CreateTerrainTileMap(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr5 = uintPtrPtr5 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

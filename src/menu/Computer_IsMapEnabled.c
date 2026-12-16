@@ -3,7 +3,7 @@
  *
  * Name      : Computer_IsMapEnabled
  * Module    : menu
- * Signature : uint32_t Computer_IsMapEnabled(void)
+ * Signature : int Computer_IsMapEnabled(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t Computer_IsMapEnabled(void)
+int Computer_IsMapEnabled(void)
 {
-  return globalData_0053fd98;
+  return (int)(globalData_0053fd98);
+
 }

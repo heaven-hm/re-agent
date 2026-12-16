@@ -3,7 +3,7 @@
  *
  * Name      : GOInRemap
  * Module    : misc
- * Signature : uint32_t GOInRemap(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * GOInRemap(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t GOInRemap(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * GOInRemap(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t intValue1;
   uint32_t argInt;
   uint32_t argInt2;
@@ -26,11 +29,11 @@ uint32_t GOInRemap(uint32_t * out, uint32_t data, uint32_t args)
 
   entryOffset = globalData_00bc2380 * 0x564;
   intValue1 = globalData_00bc2380 * 0x73 + -0x73 + *((int32_t *)igi_ptr((uintptr_t)((&globalData_00bc2358 + globalData_00bc2380 * 0x564))));
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   (&globalData_00bc25bc)[intValue1 * 3] = argInt;
-  argInt = Script_GetArgInt(args,1);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(1));
   (&globalData_00bc25c0)[intValue1 * 3] = argInt;
-  argInt2 = Script_GetArgInt(args,2);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(2));
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc25c4 + intValue1 * 0xc)))) = argInt2 & 0x3fffffff;
   *((int32_t *)igi_ptr((uintptr_t)((&globalData_00bc2358 + entryOffset)))) = *((int32_t *)igi_ptr((uintptr_t)((&globalData_00bc2358 + entryOffset)))) + 1;
   stackPtrArray_18[0] = (uint8_t *)0x0;
@@ -43,5 +46,6 @@ uint32_t GOInRemap(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr5 = uintPtrPtr5 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

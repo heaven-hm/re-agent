@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Set
  * Module    : render
- * Signature : uint32_t Grid_Set(int32_t group, int32_t coordX, int32_t coordY, uint32_t count)
+ * Signature : void Grid_Set(Grid * g, int x, int y, int c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "render.h"
 
-uint32_t Grid_Set(int32_t group, int32_t coordX, int32_t coordY, uint32_t count)
+void Grid_Set(Grid * g, int x, int y, int c)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t coordX = (int32_t)(x);
+  int32_t coordY = (int32_t)(y);
+  uint32_t count = (uint32_t)(c);
   *(uint8_t *)(*(int16_t *)(group + 4) * coordY + group + 0x10 + coordX) = count;
-  return 0;
+  return;
+
 }

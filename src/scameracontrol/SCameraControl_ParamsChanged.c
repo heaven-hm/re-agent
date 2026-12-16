@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_ParamsChanged
  * Module    : scameracontrol
- * Signature : uint32_t SCameraControl_ParamsChanged(int32_t count, uint32_t arg)
+ * Signature : void SCameraControl_ParamsChanged(SCameraControl * c, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,17 @@
  */
 #include "scameracontrol.h"
 
-uint32_t SCameraControl_ParamsChanged(int32_t count, uint32_t arg)
+void SCameraControl_ParamsChanged(SCameraControl * c, void * arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t changedEvent;
   uint32_t type;
 
   changedEvent = Param_GetChangedEvent();
   type = Terminal_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(count,arg);
-  VarString_Bind(count + 0x2a4,count);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x2a4), (Task *)(uintptr_t)(count));
+  return;
+
 }

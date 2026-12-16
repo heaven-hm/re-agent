@@ -105,21 +105,21 @@ int32_t MenuManager_New(uint32_t parent, char * script, int32_t ownsDisplay, int
       charPtr11 = charPtr11 + 1;
     }
     Screen_RequestMode(localVar_11c,0);
-    Display_SetMode(localVar_11c);
+    Display_SetMode((DisplayMode *)(uintptr_t)(localVar_11c));
   }
-  active = Script_Load(script);
+  active = Script_Load((const char *)(uintptr_t)(script));
   if (active == 0) {
-    Error_Show(string_Failed_to_load_menumanager_s_00539a7c,script);
+    Error_Show((const char *)(uintptr_t)(string_Failed_to_load_menumanager_s_00539a7c), script);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
   ScriptInit(script,1,0,0);
-  Script_SetSymbolContext(string_Task_New_00539abc,parent);
-  Script_Run(active);
-  Script_Free(active);
+  Script_SetSymbolContext((const char *)(uintptr_t)(string_Task_New_00539abc), (void *)(uintptr_t)(parent));
+  Script_Run((Script *)(uintptr_t)(active));
+  Script_Free((Script *)(uintptr_t)(active));
   type = MenuManager_GetType();
-  active = Task_FindChild(parent,type);
+  active = Task_FindChild((Task *)(uintptr_t)(parent), (uint16_t)(type));
   uintValue8 = 0xffffffff;
   do {
     charPtr3 = script;
@@ -144,7 +144,7 @@ int32_t MenuManager_New(uint32_t parent, char * script, int32_t ownsDisplay, int
   }
   localVar_11d = 1;
   type = Param_GetChangedEvent(&localVar_11d);
-  Task_Broadcast(parent,type);
+  Task_Broadcast((Task *)(uintptr_t)((Task *)(parent)), (uint8_t)((uint8_t)(type)), (void *)(uintptr_t)((void *)0));
   localVar_11d = 0;
   *(uint32_t *)(active + 0x28) = (-(uint32_t)(start != '\0') & 0xfffffff7) + 9;
   if (globalData_00539828 == 0) {
@@ -156,11 +156,11 @@ int32_t MenuManager_New(uint32_t parent, char * script, int32_t ownsDisplay, int
     *(uint8_t *)(active + 0x282c) = 0;
   }
   else {
-    type = BackgroundFX_New(active);
+    type = BackgroundFX_New((Task *)(uintptr_t)(active));
     *(uint32_t *)(uintptr_t)(int64_t)((active + 0x27e0)) = type;
     type = Flow_GetFps();
     *(uint32_t *)(active + 0x26b8) = type;
-    FramesSet(0x3c);
+    FramesSet((int)(0x3c));
     *(uint8_t *)(active + 0x282c) = 1;
   }
   *(uint32_t *)(active + 0x2838) = 0;
@@ -174,7 +174,7 @@ int32_t MenuManager_New(uint32_t parent, char * script, int32_t ownsDisplay, int
       return active;
     }
   }
-  Error_Show(string_EXCEPTION_FAULT_0x000004_00539aa0);
+  Error_Show((const char *)(uintptr_t)(string_EXCEPTION_FAULT_0x000004_00539aa0));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

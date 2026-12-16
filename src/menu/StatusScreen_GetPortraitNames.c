@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_GetPortraitNames
  * Module    : menu
- * Signature : uint8_t ** StatusScreen_GetPortraitNames(void)
+ * Signature : const char ** StatusScreen_GetPortraitNames(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "menu.h"
 
-uint8_t ** StatusScreen_GetPortraitNames(void)
+const char ** StatusScreen_GetPortraitNames(void)
 {
-  return &globalPointer_string_STATUSSCREEN_anya_spr_00540b60;
+  return (const char **)(&globalPointer_string_STATUSSCREEN_anya_spr_00540b60);
+
 }

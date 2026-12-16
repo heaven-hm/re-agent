@@ -3,7 +3,7 @@
  *
  * Name      : NodeCriteria_Register
  * Module    : misc
- * Signature : int32_t NodeCriteria_Register(uint32_t name)
+ * Signature : int NodeCriteria_Register(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-int32_t NodeCriteria_Register(uint32_t name)
+int NodeCriteria_Register(const char * arg1)
 {
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
   char * charPtr1;
   int32_t intValue2;
   int32_t intValue3;
@@ -28,14 +29,15 @@ int32_t NodeCriteria_Register(uint32_t name)
       (&globalData_00a800f8)[intValue2 * 8] = 1;
       intValue3 = 1 << ((uint8_t)intValue2 & 0x1f);
       (&globalData_00a800fc)[intValue2 * 2] = name;
-      Script_RegisterConstant(name,intValue3);
-      return intValue3;
+      Script_RegisterConstant((const char *)(uintptr_t)(name), (int)(intValue3));
+      return (int)(intValue3);
     }
     charPtr1 = charPtr1 + 8;
     intValue2 = intValue2 + 1;
   } while ((int32_t)charPtr1 < 0xa801f8);
-  Error_Show(string_Unable_to_register_NodeCriteria_0054ecdb + 1,name);
+  Error_Show((const char *)(uintptr_t)(string_Unable_to_register_NodeCriteria_0054ecdb + 1), name);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Create
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Create(int32_t text, int32_t * arg)
+ * Signature : void SoundDefTriggerOnce_Create(SoundDefTriggerOnce * s, SoundCreateArg * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Create(int32_t text, int32_t * arg)
+void SoundDefTriggerOnce_Create(SoundDefTriggerOnce * s, SoundCreateArg * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t intValue2;
   uint32_t hBucket;
@@ -29,7 +31,7 @@ uint32_t SoundDefTriggerOnce_Create(int32_t text, int32_t * arg)
   char * charPtr10;
   char * charPtr11;
 
-  SoundDefTriggerOnce_Reset(text);
+  SoundDefTriggerOnce_Reset((SoundDefTriggerOnce *)(uintptr_t)(text));
   if (arg == (int32_t *)0x0) {
     *(uint8_t *)(text + 0xe2) = 1;
   }
@@ -108,7 +110,7 @@ uint32_t SoundDefTriggerOnce_Create(int32_t text, int32_t * arg)
       charPtr8 = charPtr8 + 1;
       charPtr11 = charPtr11 + 1;
     }
-    hBucket = Sound_HashBucket(charPtr10);
+    hBucket = Sound_HashBucket((char *)(uintptr_t)(charPtr10));
     *(uint32_t *)(text + 0x130) = hBucket;
     hBucket = Sound_HashName(charPtr10);
     *(uint32_t *)(text + 0x134) = hBucket;
@@ -120,10 +122,11 @@ uint32_t SoundDefTriggerOnce_Create(int32_t text, int32_t * arg)
   *(uint8_t *)(text + 0x123) = 0;
   *(uint8_t *)(text + 0x124) = 0;
   *(uint32_t *)(text + 0x2c) = 2;
-  SoundParams_Init(text + 0x30);
+  SoundParams_Init((SoundParams *)(uintptr_t)(text + 0x30));
   if (*(char *)(text + 0xe2) == '\0') {
-    Sound_AddTask(text);
+    Sound_AddTask((Task *)(uintptr_t)(text));
   }
-  SoundDefTriggerOnce_Update(text);
-  return 0;
+  SoundDefTriggerOnce_Update((SoundDefTriggerOnce *)(uintptr_t)(text));
+  return;
+
 }

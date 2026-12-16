@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_Use
  * Module    : proxmine
- * Signature : uint32_t ProxMine_Use(int32_t group, char * message)
+ * Signature : void ProxMine_Use(Gun * g, WeaponUseMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "proxmine.h"
 
-uint32_t ProxMine_Use(int32_t group, char * message)
+void ProxMine_Use(Gun * g, WeaponUseMsg * msg)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  char * message = (char *)igi_ptr((uintptr_t)(msg));
   float * floatPtr1;
   float * floatPtr2;
   float * floatPtr3;
@@ -108,7 +110,7 @@ label_00475751:
   else {
     event7 = Human_GetType();
     charValue10 = TaskType_IsA
-                       (((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(*(uint16_t *)(aiStack_c8[0] + 0x1c)) & 0xFFFFULL))),event7);
+                       ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(*(uint16_t *)(aiStack_c8[0] + 0x1c)) & 0xFFFFULL)))), (uint16_t)(event7));
     if (charValue10 == '\0') goto label_00475751;
     byteValue7 = true;
   }
@@ -119,7 +121,7 @@ label_00475787:
   else {
     event7 = Human_GetType();
     charValue10 = TaskType_IsA
-                       (((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(aiStack_c8[0] + 0x14) + 0x1c)) & 0xFFFFULL))),event7);
+                       ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(aiStack_c8[0] + 0x14) + 0x1c)) & 0xFFFFULL)))), (uint16_t)(event7));
     if (charValue10 == '\0') goto label_00475787;
     byteValue8 = true;
   }
@@ -134,7 +136,7 @@ label_004757d1:
       if (*(int16_t *)(aiStack_c8[0] + 0x1c) != type) {
         event7 = Vehicle_GetType();
         charValue10 = TaskType_IsA
-                           (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(aiStack_c8[0] + 0x1c)) & 0xFFFFULL))),event7);
+                           ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(aiStack_c8[0] + 0x1c)) & 0xFFFFULL)))), (uint16_t)(event7));
         if (charValue10 == '\0') goto label_004757d1;
       }
     }
@@ -147,7 +149,7 @@ label_004757d1:
       stackFloat_8c = stackFloat_8c * floatValue4;
       stackFloat_88 = stackFloat_88 * floatValue4;
     }
-    Matrix_SetYAxis(stackBytes_28,&stackFloat_90);
+    Matrix_SetYAxis((float *)(uintptr_t)(stackBytes_28), (const Vec3f *)(uintptr_t)(&stackFloat_90));
     floatPtr1 = (float *)lStack_d0 + 3;
     floatPtr2 = (float *)lStack_d0 + 2;
     floatPtr3 = (float *)lStack_d0 + 1;
@@ -162,5 +164,6 @@ label_004757d1:
   }
 label_004758dd:
   *(char *)(group + 0x134) = *message;
-  return 0;
+  return;
+
 }

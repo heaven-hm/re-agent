@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Update
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Update(int32_t text)
+ * Signature : void SoundDefTriggerOnce_Update(SoundDefTriggerOnce * s)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Update(int32_t text)
+void SoundDefTriggerOnce_Update(SoundDefTriggerOnce * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   float * floatPtr1;
   double * doublePtr2;
   float floatValue3;
@@ -57,7 +58,7 @@ uint32_t SoundDefTriggerOnce_Update(int32_t text)
     (*(CodePointer *)(&globalData_00a96ae0)[(infoEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue10 + 0x1c)])
               (intValue10,&localVar_2c);
   }
-  SoundParams_Init(text + 0x30);
+  SoundParams_Init((SoundParams *)(uintptr_t)(text + 0x30));
   doublePtr2 = (double *)(text + 0x88);
   uintPtr15 = (uint32_t *)(text + 0xa0);
   doublePtr12 = doublePtr2;
@@ -156,7 +157,7 @@ label_004ea20d:
           bytePtr14 = bytePtr14 + 1;
           bytePtr17 = bytePtr17 + 1;
         }
-        hBucket = Sound_HashBucket((uint8_t *)(text + 0x103));
+        hBucket = Sound_HashBucket((char *)(uintptr_t)((uint8_t *)(text + 0x103)));
         *(uint32_t *)(text + 0x130) = hBucket;
         hBucket = Sound_HashName(text + 0x103);
         *(uint32_t *)(text + 0x134) = hBucket;
@@ -213,17 +214,18 @@ label_004ea20d:
   else {
     if (*(float *)(text + 300) < 0.0) {
       if ((*(char *)(text + 0xe0) == '\0') &&
-         (charValue7 = SoundHandle_IsPlaying(text + 0x20), charValue7 != '\0')) {
-        return 0;
+         (charValue7 = SoundHandle_IsPlaying((const SoundHandle *)(uintptr_t)(text + 0x20)), charValue7 != '\0')) {
+        return;
       }
     }
     else if (*(float *)(text + 0x128) < *(float *)(text + 300)) {
-      return 0;
+      return;
     }
     if (localVar_35 == '\0') {
       *(uint8_t *)(text + 0x123) = 0;
-      return 0;
+      return;
     }
   }
-  return 0;
+  return;
+
 }

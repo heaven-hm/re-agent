@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_Init
  * Module    : vehicle
- * Signature : uint32_t Rotor_Init(void)
+ * Signature : void Rotor_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_Init(void)
+void Rotor_Init(void)
 {
   uint16_t uintValue1;
   uint32_t type;
@@ -32,8 +32,8 @@ uint32_t Rotor_Init(void)
   type = MagicObj_GetType(0,0);
   uintValue1 = TaskType_New(string_Rotor_0053bda0,0x140,type);
   _globalData_0057bd10 = ((uint32_t)(((uint64_t)(globalData_0057bd10_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
-  globalData_0057bd14 = Primitive_Register(string_RotorPrimitive_0053bd90);
-  Primitive_SetHandler(globalData_0057bd14,Rotor_DrawPrim);
+  globalData_0057bd14 = Primitive_Register((const char *)(uintptr_t)(string_RotorPrimitive_0053bd90));
+  Primitive_SetHandler((int)(globalData_0057bd14), (void *)(uintptr_t)(Rotor_DrawPrim));
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),0,Rotor_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),1,Rotor_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),2,EditorMagicObj_Delete);
@@ -56,6 +56,7 @@ uint32_t Rotor_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),type);
   type = BulletHole_GetEvent(0);
   TaskType_SetHandler(_globalData_0057bd10 & 0xffff,type);
-  Script_RegisterConstant(string_TASKTYPE_ROTOR_0053bd80,_globalData_0057bd10 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_ROTOR_0053bd80), (int)(_globalData_0057bd10 & 0xffff));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Search
  * Module    : script
- * Signature : uint32_t Regex_Search(int32_t * start, uint32_t * end, uint32_t groups, char * text, uint32_t prog, uint32_t classes, uint32_t nocase)
+ * Signature : int Regex_Search(int * arg1, int * arg2, int * arg3, const char * str, RegexState * arg5, const char * arg6, int arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,15 @@
  */
 #include "script.h"
 
-uint32_t Regex_Search(int32_t * start, uint32_t * end, uint32_t groups, char * text, uint32_t prog, uint32_t classes, uint32_t nocase)
+int Regex_Search(int * arg1, int * arg2, int * arg3, const char * str, RegexState * arg5, const char * arg6, int arg7)
 {
+  int32_t * start = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * end = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t groups = (uint32_t)igi_guest_addr((const void *)(arg3));
+  char * text = (char *)igi_ptr((uintptr_t)(str));
+  uint32_t prog = (uint32_t)igi_guest_addr((const void *)(arg5));
+  uint32_t classes = (uint32_t)igi_guest_addr((const void *)(arg6));
+  uint32_t nocase = (uint32_t)(arg7);
   char charValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -36,7 +43,7 @@ uint32_t Regex_Search(int32_t * start, uint32_t * end, uint32_t groups, char * t
   intValue5 = 0;
   if (0 < (int32_t)(~uintValue4 - 1)) {
     do {
-      intValue3 = Regex_Run(&nocase,groups,text + intValue5,prog,classes,uintValue2);
+      intValue3 = Regex_Run((int *)(uintptr_t)(&nocase), (int *)(uintptr_t)(groups), (const char *)(uintptr_t)(text + intValue5), (RegexState *)(uintptr_t)(prog), (const char *)(uintptr_t)(classes), (int)(uintValue2));
       if (intValue3 != 0) {
         if (start != (int32_t *)0x0) {
           *start = intValue5;
@@ -44,10 +51,11 @@ uint32_t Regex_Search(int32_t * start, uint32_t * end, uint32_t groups, char * t
         if (end != (uint32_t *)0x0) {
           *end = nocase;
         }
-        return 1;
+        return (int)(1);
       }
       intValue5 = intValue5 + 1;
     } while (intValue5 < (int32_t)(~uintValue4 - 1));
   }
-  return 0;
+  return (int)(0);
+
 }

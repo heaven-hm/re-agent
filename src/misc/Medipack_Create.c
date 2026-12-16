@@ -3,7 +3,7 @@
  *
  * Name      : Medipack_Create
  * Module    : misc
- * Signature : uint32_t Medipack_Create(int32_t task, uint32_t arg)
+ * Signature : void Medipack_Create(char * t, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,15 @@
  */
 #include "misc.h"
 
-uint32_t Medipack_Create(int32_t task, uint32_t arg)
+void Medipack_Create(char * t, void * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
 
   type = Gun_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(task,arg);
   Game_DataSymbolLoad(task + 0x104,string_WEAPON_ID_MEDIPACK_0053ff10);
-  return 0;
+  return;
+
 }

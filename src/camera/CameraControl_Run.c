@@ -3,7 +3,7 @@
  *
  * Name      : CameraControl_Run
  * Module    : camera
- * Signature : uint32_t CameraControl_Run(int32_t callConv)
+ * Signature : void CameraControl_Run(CameraControl * cc)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "camera.h"
 
-uint32_t CameraControl_Run(int32_t callConv)
+void CameraControl_Run(CameraControl * cc)
 {
+  int32_t callConv = (int32_t)igi_guest_addr((const void *)(cc));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -44,7 +45,8 @@ uint32_t CameraControl_Run(int32_t callConv)
   _globalData_00a5ebdc = 0;
   if (*(int32_t *)(callConv + 0x28) != 0) {
     SoundSysMicrophone_Set
-              (*(int32_t *)(callConv + 0x28),*(int32_t *)(callConv + 0x20),*(int32_t *)(callConv + 0x20) + 0x28);
+              ((SoundSysMicrophone *)(uintptr_t)(*(int32_t *)(callConv + 0x28)), (float *)(uintptr_t)(*(int32_t *)(callConv + 0x20)), (double *)(uintptr_t)(*(int32_t *)(callConv + 0x20) + 0x28));
   }
-  return 0;
+  return;
+
 }

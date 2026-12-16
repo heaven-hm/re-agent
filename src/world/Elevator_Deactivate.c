@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Deactivate
  * Module    : world
- * Signature : uint32_t Elevator_Deactivate(int32_t entry)
+ * Signature : void Elevator_Deactivate(Elevator * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,38 @@
  */
 #include "world.h"
 
-uint32_t Elevator_Deactivate(int32_t entry)
+void Elevator_Deactivate(Elevator * e)
 {
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
   int32_t intValue1;
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(entry + 0x1c0) != '\0') {
-    Task_GetName(stackBytes_c0,entry);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(entry));
     *(uint8_t *)(entry + 0x1c0) = 0;
     Game_DataSymbolLoad(stackBytes_80,string_s_vFloor_0053c460,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_vLastFloor_0053c450,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     intValue1 = 0;
     do {
       Game_DataSymbolLoad(stackBytes_80,string_s_isWantedFloor_d_0053c43c,stackBytes_c0,intValue1);
-      Script_RemoveSymbol(stackBytes_80);
+      Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
       intValue1 = intValue1 + 1;
     } while (intValue1 < 10);
     Game_DataSymbolLoad(stackBytes_80,string_s_nInactive_0053c42c,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_nWantedFloor_0053c41c,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isMoving_0053c410,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isStart_0053c404,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     Game_DataSymbolLoad(stackBytes_80,string_s_isStop_0053c3f8,stackBytes_c0);
-    Script_RemoveSymbol(stackBytes_80);
+    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
     *(uint8_t *)(entry + 0x1c0) = 0;
   }
-  return 0;
+  return;
+
 }

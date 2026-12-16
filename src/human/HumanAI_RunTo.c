@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RunTo
  * Module    : human
- * Signature : uint32_t HumanAI_RunTo(int32_t aiState, uint32_t dest, uint32_t position, uint32_t replan)
+ * Signature : char HumanAI_RunTo(HumanAI * ai, int arg2, const Vec3d * pos, char arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,15 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_RunTo(int32_t aiState, uint32_t dest, uint32_t position, uint32_t replan)
+char HumanAI_RunTo(HumanAI * ai, int arg2, const Vec3d * pos, char arg4)
 {
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
+  uint32_t dest = (uint32_t)(arg2);
+  uint32_t position = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pos)))));
+  uint32_t replan = (uint32_t)(arg4);
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3ec8)))) = 0x40490fdb;
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3ecc)))) = 0x40490fdb;
-  HumanAI_MoveTo(aiState,dest,position,replan);
-  return 0;
+  HumanAI_MoveTo((HumanAI *)(uintptr_t)(aiState), (int)(dest), (const Vec3d *)(uintptr_t)(position), (char)(replan));
+  return (char)(0);
+
 }

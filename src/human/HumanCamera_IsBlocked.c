@@ -169,7 +169,7 @@ label_00483d32:
       localVar_158 = localVar_70 - *doublePtr2;
       localVar_150 = localVar_68 - doublePtr2[1];
       localVar_148 = localVar_60 - doublePtr2[2];
-      Vec3d_Normalize(&localVar_158);
+      Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_158));
       localVar_158 = localVar_158 * 20.48;
       localVar_150 = localVar_150 * 20.48;
       localVar_148 = localVar_148 * 20.48;

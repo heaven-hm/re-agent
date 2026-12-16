@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Init
  * Module    : fx
- * Signature : uint32_t CubeModifier_Init(void)
+ * Signature : void CubeModifier_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t CubeModifier_Init(void)
+void CubeModifier_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -43,12 +43,13 @@ uint32_t CubeModifier_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a843a8) & 0xFFFFULL))),type);
   type = Param_GetChangedEvent(CubeModifier_Changed);
   TaskType_SetHandler(globalData_00a843a8,type);
-  globalData_00a843a4 = ParamTable_New(3);
+  globalData_00a843a4 = ParamTable_New((int)(3));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a843a4,localVar_178,localVar_150,type);
   type = Param_Int32(7,0);
   ParamTable_Add(globalData_00a843a4,localVar_178,localVar_108,type);
   type = Param_String256(7,0);
   ParamTable_Add(globalData_00a843a4,localVar_178,localVar_104,type);
-  return 0;
+  return;
+
 }

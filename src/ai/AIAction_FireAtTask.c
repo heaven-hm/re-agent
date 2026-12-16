@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_FireAtTask
  * Module    : ai
- * Signature : uint32_t AIAction_FireAtTask(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * AIAction_FireAtTask(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AIAction_FireAtTask(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * AIAction_FireAtTask(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint8_t argInt;
   int32_t allocParam;
   uint32_t argInt2;
@@ -25,18 +28,18 @@ uint32_t AIAction_FireAtTask(uint32_t * out, uint32_t data, uint32_t args)
   uint32_t stackUint_20;
   uint8_t * stackPtrArray_18 [6];
 
-  allocParam = HumanAI_AllocParam(globalData_005bda58);
-  argInt2 = Script_GetArgInt(args,0);
+  allocParam = HumanAI_AllocParam((HumanAI *)(uintptr_t)(globalData_005bda58));
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   *(uint32_t *)(allocParam + 8) = argInt2;
-  argReal = (long double)Script_GetArgReal(args,1);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(1));
   stackUint_20 = (uint32_t)(int64_t)ROUND(argReal * (long double)30.0);
   *(uint32_t *)(allocParam + 0xc) = stackUint_20;
-  argReal = (long double)Script_GetArgReal(args,2);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(args), (int)(2));
   stackUint_20 = (uint32_t)(int64_t)ROUND(argReal * (long double)30.0);
   *(uint32_t *)(allocParam + 0x10) = stackUint_20;
-  argInt = Script_GetArgInt(args,3);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(3));
   *(uint8_t *)(allocParam + 0x18) = argInt;
-  argInt2 = Script_GetArgInt(args,4);
+  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(4));
   HumanAI_PushAction(AIFireAtTask_Start,allocParam,argInt2);
   stackPtrArray_18[0] = (uint8_t *)0x5;
   stackPtrArray_18[2] = (uint8_t *)0x0;
@@ -48,5 +51,6 @@ uint32_t AIAction_FireAtTask(uint32_t * out, uint32_t data, uint32_t args)
     uintPtrPtr4 = uintPtrPtr4 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

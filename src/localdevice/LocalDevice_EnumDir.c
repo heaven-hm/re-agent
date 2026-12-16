@@ -141,7 +141,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
   hFindFile = FindFirstFileA(acStack_104,&_Stack_244);
   stackCharPtr_354 = acStack_348;
   if (hFindFile != (HANDLE)0xffffffff) {
-    name = (char *)Device_GetName(param1);
+    name = (char *)Device_GetName((int)(param1));
     uintValue3 = 0xffffffff;
     do {
       charPtr10 = name;
@@ -270,7 +270,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
     }
     intValue5 = FindNextFileA(hFindFile,&_Stack_244);
     while (intValue5 != 0) {
-      name = (char *)Device_GetName(param1);
+      name = (char *)Device_GetName((int)(param1));
       uintValue3 = 0xffffffff;
       do {
         charPtr10 = name;

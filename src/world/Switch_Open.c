@@ -3,7 +3,7 @@
  *
  * Name      : Switch_Open
  * Module    : world
- * Signature : uint32_t Switch_Open(void)
+ * Signature : void Switch_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t Switch_Open(void)
+void Switch_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -66,11 +66,11 @@ uint32_t Switch_Open(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c1b8) & 0xFFFFULL))),type);
   type = RigidDynCubeObj_GetEvent4(Switch_MoveHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_0057c1b8) & 0xFFFFULL))),type);
-  type = ComputerObject_GetEvent0(Terminal_MapHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(globalData_0057c1b8,type);
   type = BulletHole_GetEvent(0);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0057c1b8) & 0xFFFFULL))),type);
-  globalData_0057c1b4 = ParamTable_New(10);
+  globalData_0057c1b4 = ParamTable_New((int)(10));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057c1b4,localVar_228,localVar_138,type);
   type = Param_Real32x9(7,0);
@@ -91,5 +91,6 @@ uint32_t Switch_Open(void)
   ParamTable_Add(globalData_0057c1b4,localVar_228,localVar_78,type);
   type = Param_Bool8(7,0);
   ParamTable_Add(globalData_0057c1b4,localVar_228,localVar_8,type);
-  return 0;
+  return;
+
 }

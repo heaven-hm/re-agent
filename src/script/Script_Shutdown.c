@@ -3,7 +3,7 @@
  *
  * Name      : Script_Shutdown
  * Module    : script
- * Signature : uint32_t Script_Shutdown(void)
+ * Signature : void Script_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "script.h"
 
-uint32_t Script_Shutdown(void)
+void Script_Shutdown(void)
 {
   Debug_Log();
   Debug_Log();
   Debug_Log();
   Debug_Log();
   Script_FreeSymbols();
-  return 0;
+  return;
+
 }

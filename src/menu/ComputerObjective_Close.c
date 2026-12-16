@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Close
  * Module    : menu
- * Signature : uint32_t ComputerObjective_Close(void)
+ * Signature : void ComputerObjective_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjective_Close(void)
+void ComputerObjective_Close(void)
 {
-  TaskType_Free(globalData_005bdc70);
-  QTaskList_Free(globalData_005bdc6c);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_005bdc70));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005bdc6c));
+  return;
+
 }

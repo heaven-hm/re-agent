@@ -3,7 +3,7 @@
  *
  * Name      : Water_FindById
  * Module    : fx
- * Signature : int32_t Water_FindById(int32_t itemId)
+ * Signature : void * Water_FindById(int id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-int32_t Water_FindById(int32_t itemId)
+void * Water_FindById(int id)
 {
+  int32_t itemId = (int32_t)(id);
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -33,5 +34,6 @@ int32_t Water_FindById(int32_t itemId)
       intValue3 = intValue3 + -1;
     } while (intValue3 != 0);
   }
-  return intValue1;
+  return (void *)igi_guest_ptr((uint32_t)(intValue1));
+
 }

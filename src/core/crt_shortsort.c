@@ -30,7 +30,7 @@ uint32_t crt_shortsort(uint32_t param1, uint32_t param2, int32_t param3, CodePoi
         uintValue2 = uintValue3;
       }
     }
-    crt_swap(uintValue2,param2,param3);
+    crt_swap((char *)(uintptr_t)(uintValue2), (char *)(uintptr_t)(param2), (unsigned)(param3));
   }
   return 0;
 }

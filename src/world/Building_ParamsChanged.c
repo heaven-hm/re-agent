@@ -3,7 +3,7 @@
  *
  * Name      : Building_ParamsChanged
  * Module    : world
- * Signature : uint32_t Building_ParamsChanged(int32_t valueB)
+ * Signature : void Building_ParamsChanged(Building * b)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "world.h"
 
-uint32_t Building_ParamsChanged(int32_t valueB)
+void Building_ParamsChanged(Building * b)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
   float floatValue1;
   uint32_t world;
   long double radius;
 
-  SectorObject_SetModel(valueB,valueB + 0x1c8);
+  SectorObject_SetModel((SectorObject *)(uintptr_t)(valueB), (const char *)(uintptr_t)(valueB + 0x1c8));
   if (*(float *)(valueB + 0x9c) <= *(float *)(valueB + 0xa0)) {
     floatValue1 = *(float *)(valueB + 0xa0);
   }
@@ -42,7 +43,8 @@ uint32_t Building_ParamsChanged(int32_t valueB)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(valueB + 0x6c));
   world = Game_GetWorld(valueB,valueB + 0x1d8,(float)(radius * (long double)floatValue1));
   DynCube_Move(world);
-  SectorObject_SetMatrix(valueB,valueB + 0x1a0);
-  SectorObject_Update(valueB);
-  return 0;
+  SectorObject_SetMatrix((SectorObject *)(uintptr_t)(valueB), (const Matrix *)(uintptr_t)(valueB + 0x1a0));
+  SectorObject_Update((SectorObject *)(uintptr_t)(valueB));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_SetLightmapStages
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_SetLightmapStages(void)
+ * Signature : void Direct3DRender_SetLightmapStages(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_SetLightmapStages(void)
+void Direct3DRender_SetLightmapStages(void)
 {
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0x11,2);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0x10,2);
@@ -38,5 +38,6 @@ uint32_t Direct3DRender_SetLightmapStages(void)
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,1,0x11,2);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,1,0x10,2);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,2,1,1);
-  return 0;
+  return;
+
 }

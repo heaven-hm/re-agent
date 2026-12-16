@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterConstant
  * Module    : script
- * Signature : uint32_t Script_RegisterConstant(uint32_t name, uint32_t value)
+ * Signature : void Script_RegisterConstant(const char * arg1, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "script.h"
 
-uint32_t Script_RegisterConstant(uint32_t name, uint32_t value)
+void Script_RegisterConstant(const char * arg1, int arg2)
 {
-  Script_RegisterSymbol(name,Script_ConstantValue,value,4,2,1,0);
-  return 0;
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t value = (uint32_t)(arg2);
+  Script_RegisterSymbol((const char *)(uintptr_t)(name), (void *)(uintptr_t)(Script_ConstantValue), (void *)(uintptr_t)(value), (int)(4), (int)(2), (int)(1), (int)(0));
+  return;
+
 }

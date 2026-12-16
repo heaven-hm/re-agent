@@ -13,16 +13,15 @@
 extern "C" {
 #endif
 
-uint32_t NoiseQTask_Changed();
-uint32_t NoiseQTask_Create();
-uint32_t NoiseQTask_Delete();
-uint32_t NoiseQTask_GetParams();
-uint32_t NoiseQTask_Init();
-uint32_t NoiseQTask_Register();
-uint32_t NoiseQTask_Shutdown();
-uint32_t NoiseQTask_Unregister();
-uint32_t NoiseQTask_Update();
-
+void NoiseQTask_Changed(NoiseQTask * n, const char * arg2);
+void NoiseQTask_Create(NoiseQTask * n);
+void NoiseQTask_Delete(NoiseQTask * n);
+void NoiseQTask_GetParams(NoiseQTask * n, void ** arg2);
+void NoiseQTask_Init(void);
+void NoiseQTask_Register(NoiseQTask * n);
+void NoiseQTask_Shutdown(void);
+void NoiseQTask_Unregister(NoiseQTask * n);
+void NoiseQTask_Update(NoiseQTask * n);
 #ifdef __cplusplus
 }
 #endif

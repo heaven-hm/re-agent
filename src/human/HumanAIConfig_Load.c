@@ -3,7 +3,7 @@
  *
  * Name      : HumanAIConfig_Load
  * Module    : human
- * Signature : uint32_t HumanAIConfig_Load(int32_t parent)
+ * Signature : void HumanAIConfig_Load(void * arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAIConfig_Load(int32_t parent)
+void HumanAIConfig_Load(void * arg1)
 {
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg1));
   uint32_t type;
   int32_t intValue2;
   uint32_t changedEvent;
@@ -31,8 +32,8 @@ uint32_t HumanAIConfig_Load(int32_t parent)
   type = HumanAIConfig_GetType(0);
   intValue2 = Task_New(parent,type);
   if (intValue2 == 0) {
-    Warning_Show(string_Unable_to_create_HumanAIConfig_t_00538428);
-    return 0;
+    Warning_Show((const char *)(uintptr_t)(string_Unable_to_create_HumanAIConfig_t_00538428));
+    return;
   }
   uintPtr8 = (uint32_t *)(intValue2 + 0x24);
   uintPtr7 = uintPtr8;
@@ -47,8 +48,8 @@ uint32_t HumanAIConfig_Load(int32_t parent)
     do {
       intValue5 = 0;
       do {
-        name = AIType_GetName(intValue4);
-        difficultyName = Config_GetDifficultyName(intValue5);
+        name = AIType_GetName((int)(intValue4));
+        difficultyName = Config_GetDifficultyName((int)(intValue5));
         type = HumanAIConfigItem_GetType(&difficultyName);
         type = Task_New(intValue2,type);
         *uintPtr8 = type;
@@ -58,12 +59,12 @@ uint32_t HumanAIConfig_Load(int32_t parent)
       intValue4 = intValue4 + 1;
     } while (intValue4 < 0x1d);
     type = Param_GetChangedEvent(0);
-    Task_BroadcastChildren(intValue2,type);
-    return 0;
+    Task_BroadcastChildren((Task *)(uintptr_t)((Task *)(intValue2)), (uint8_t)((uint8_t)(type)), (void *)(uintptr_t)((void *)0));
+    return;
   }
   ptrVal6 = (int32_t *)(-(uint32_t)(**(int32_t **)(intValue2 + 8) != 0) & (uint32_t)*(int32_t **)(intValue2 + 8));
   type = Param_GetChangedEvent(0);
-  Task_BroadcastChildren(intValue2,type);
+  Task_BroadcastChildren((Task *)(uintptr_t)((Task *)(intValue2)), (uint8_t)((uint8_t)(type)), (void *)(uintptr_t)((void *)0));
   while (ptrVal6 != (int32_t *)0x0) {
     *(int32_t **)(intValue2 + ((ptrVal6[9] + 3) * 3 + ptrVal6[8]) * 4) = ptrVal6;
     ptrVal6 = (int32_t *)*ptrVal6;
@@ -75,8 +76,8 @@ uint32_t HumanAIConfig_Load(int32_t parent)
     intValue4 = 0;
     do {
       if (*ptrVal6 == 0) {
-        name = AIType_GetName(parent);
-        difficultyName = Config_GetDifficultyName(intValue4);
+        name = AIType_GetName((int)(parent));
+        difficultyName = Config_GetDifficultyName((int)(intValue4));
         type = HumanAIConfigItem_GetType(&difficultyName);
         intValue5 = Task_New(intValue2,type);
         *ptrVal6 = intValue5;
@@ -89,5 +90,6 @@ uint32_t HumanAIConfig_Load(int32_t parent)
     } while (intValue4 < 3);
     parent = parent + 1;
   } while (parent < 0x1d);
-  return 0;
+  return;
+
 }

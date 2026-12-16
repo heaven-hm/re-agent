@@ -22,24 +22,24 @@ int32_t PatrolRoute_Advance(int32_t result)
   int32_t type;
   int32_t intValue4;
 
-  intValue2 = PatrolRoute_Next(result);
+  intValue2 = PatrolRoute_Next((PatrolRoute *)(uintptr_t)(result));
   intValue4 = intValue2;
   if (intValue2 != 0) {
-    type = PatrolPathCommand_GetType(intValue2);
+    type = PatrolPathCommand_GetType((PatrolCommand *)(uintptr_t)(intValue2));
     if (type == 6) {
       if (intValue2 == *((int32_t *)igi_ptr((uintptr_t)((result + 8))))) {
         return 0;
       }
       *((int32_t *)igi_ptr((uintptr_t)((result + 4)))) = intValue2;
       *((int32_t *)igi_ptr((uintptr_t)((result + 8)))) = intValue2;
-      intValue4 = PatrolRoute_Next(result);
+      intValue4 = PatrolRoute_Next((PatrolRoute *)(uintptr_t)(result));
       if (intValue4 == intValue2) {
         return 0;
       }
       if (intValue4 == 0) {
         return 0;
       }
-      type = PatrolPathCommand_GetType(intValue4);
+      type = PatrolPathCommand_GetType((PatrolCommand *)(uintptr_t)(intValue4));
     }
     if (1 < type) {
       if (type < 4) {
@@ -48,7 +48,7 @@ int32_t PatrolRoute_Advance(int32_t result)
         *((uint32_t *)igi_ptr((uintptr_t)((result + 0x10)))) = uintValue1;
       }
       else if (type == 6) {
-        Error_Show(string_END_command_following_END_comman_0053e3dc);
+        Error_Show((const char *)(uintptr_t)(string_END_command_following_END_comman_0053e3dc));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );

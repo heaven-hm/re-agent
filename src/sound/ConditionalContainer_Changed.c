@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Changed
  * Module    : sound
- * Signature : uint32_t ConditionalContainer_Changed(int32_t count)
+ * Signature : void ConditionalContainer_Changed(ConditionalContainer * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalContainer_Changed(int32_t count)
+void ConditionalContainer_Changed(ConditionalContainer * c)
 {
-  VarString_Bind(count + 0x20,count);
-  VarString_Bind(count + 0x70,count);
-  VarString_Bind(count + 0xc0,count);
-  return 0;
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x20), (Task *)(uintptr_t)(count));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0x70), (Task *)(uintptr_t)(count));
+  VarString_Bind((VarString *)(uintptr_t)(count + 0xc0), (Task *)(uintptr_t)(count));
+  return;
+
 }

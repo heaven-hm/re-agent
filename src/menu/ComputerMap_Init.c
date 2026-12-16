@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Init
  * Module    : menu
- * Signature : uint32_t ComputerMap_Init(void)
+ * Signature : void ComputerMap_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_Init(void)
+void ComputerMap_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -31,6 +31,7 @@ uint32_t ComputerMap_Init(void)
   rootType = Screen_GetDrawEvent(MenuWindow_Draw);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),rootType);
   globalData_0053f760 = TaskEvent_Alloc(0);
-  Script_RegisterInt16(string_Computer_nZoomLevel_0053f764,&globalData_005bdda0);
-  return 0;
+  Script_RegisterInt16((const char *)(uintptr_t)(string_Computer_nZoomLevel_0053f764), (short *)(uintptr_t)(&globalData_005bdda0));
+  return;
+
 }

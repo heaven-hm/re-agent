@@ -44,7 +44,7 @@ uint32_t ParamType_New(uint32_t name, int32_t parent)
     ptrVal2 = ptrVal2 + 0x13;
     intValue1 = intValue1 + 1;
   } while ((int32_t)ptrVal2 < 0xa76c28);
-  Error_Show(string_Unable_to_allocate_parameter_typ_0054e0ec);
+  Error_Show((const char *)(uintptr_t)(string_Unable_to_allocate_parameter_typ_0054e0ec));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

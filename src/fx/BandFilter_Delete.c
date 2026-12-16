@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_Delete
  * Module    : fx
- * Signature : uint32_t BandFilter_Delete(int32_t task)
+ * Signature : void BandFilter_Delete(BandFilter * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "fx.h"
 
-uint32_t BandFilter_Delete(int32_t task)
+void BandFilter_Delete(BandFilter * t)
 {
-  Sprite_Delete(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x70)))));
-  Texture_Free(task + 0x2c);
-  return 0;
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  Sprite_Delete((Sprite *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x70))))));
+  Texture_Free((Texture *)(uintptr_t)(task + 0x2c));
+  return;
+
 }

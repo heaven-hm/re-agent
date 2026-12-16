@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Layout
  * Module    : menu
- * Signature : uint32_t TextBox_Layout(int32_t textBox)
+ * Signature : void TextBox_Layout(TextBox * tb)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t TextBox_Layout(int32_t textBox)
+void TextBox_Layout(TextBox * tb)
 {
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
   int32_t * ptrVal1;
   char expr;
   uint32_t string;
@@ -27,16 +28,16 @@ uint32_t TextBox_Layout(int32_t textBox)
 
   *(uint32_t *)(textBox + 0x219c) = 0;
   globalData_0057bba0 = textBox;
-  expr = VarString_HasExpr(textBox + 0x21a4);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(textBox + 0x21a4));
   if (expr != '\0') {
-    VarString_EvalReal(textBox + 0x21a4,textBox);
+    VarString_EvalReal((VarString *)(uintptr_t)(textBox + 0x21a4), (Task *)(uintptr_t)(textBox));
   }
   globalData_0057bba0 = 0;
   intValue5 = 0;
   loadEvent = textBox + 0x9c;
   if (0 < *(int32_t *)(textBox + 0x21a0)) {
     do {
-      string = MenuManager_GetString(*(uint32_t *)(textBox + 0x44),loadEvent);
+      string = MenuManager_GetString((MenuManager *)(uintptr_t)(*(uint32_t *)(textBox + 0x44)), (const char *)(uintptr_t)(loadEvent));
       *(uint32_t *)(loadEvent + 0x104) = string;
       loadEvent = loadEvent + 0x108;
       intValue5 = intValue5 + 1;
@@ -62,5 +63,6 @@ uint32_t TextBox_Layout(int32_t textBox)
       uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

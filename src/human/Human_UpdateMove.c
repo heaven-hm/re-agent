@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdateMove
  * Module    : human
- * Signature : uint32_t Human_UpdateMove(int32_t human)
+ * Signature : void Human_UpdateMove(Human * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Human_UpdateMove(int32_t human)
+void Human_UpdateMove(Human * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;
@@ -142,7 +143,7 @@ label_0046177e:
   localVar_28 = (double)(localVar_54 + floatValue4);
   if (*(char *)(human + 0x694) == '\0') {
     if (*(char *)(human + 0x696) != '\0') {
-      Human_CollideWalls(human,&localVar_20,&localVar_38,&localVar_5c,&localVar_68);
+      Human_CollideWalls((Human *)(uintptr_t)(human), (double *)(uintptr_t)(&localVar_20), (double *)(uintptr_t)(&localVar_38), (float *)(uintptr_t)(&localVar_5c), (uint32_t *)(uintptr_t)(&localVar_68));
     }
     if (*(char *)(human + 0x695) != '\0') {
       localVar_64 = 0.0;
@@ -152,10 +153,10 @@ label_0046177e:
       if (byteValue6) {
         localVar_64 = 8192.0;
       }
-      Human_ProbeGround(human,&localVar_20,&localVar_38,&localVar_5c,&localVar_68,localVar_64);
+      Human_ProbeGround((Human *)(uintptr_t)(human), (double *)(uintptr_t)(&localVar_20), (double *)(uintptr_t)(&localVar_38), (float *)(uintptr_t)(&localVar_5c), (uint32_t *)(uintptr_t)(&localVar_68), (float)(localVar_64));
     }
     if (*(char *)(human + 0x698) != '\0') {
-      Human_AvoidHumans(human,&localVar_20,&localVar_38,&localVar_5c);
+      Human_AvoidHumans((Human *)(uintptr_t)(human), (double *)(uintptr_t)(&localVar_20), (double *)(uintptr_t)(&localVar_38), (float *)(uintptr_t)(&localVar_5c));
     }
   }
   if ((localVar_68 & 0x10) != 0) {
@@ -179,5 +180,6 @@ label_0046177e:
   Human_printf(human,string_SpeedX_2f_0053f464,(double)localVar_5c);
   Human_printf(human,string_SpeedY_2f_0053f454,(double)localVar_58);
   Human_printf(human,string_SpeedZ_2f_0053f444,(double)localVar_54);
-  return 0;
+  return;
+
 }

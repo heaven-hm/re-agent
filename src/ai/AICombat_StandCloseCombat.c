@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_StandCloseCombat
  * Module    : ai
- * Signature : bool AICombat_StandCloseCombat(uint32_t aiState)
+ * Signature : char AICombat_StandCloseCombat(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "ai.h"
 
-bool AICombat_StandCloseCombat(uint32_t aiState)
+char AICombat_StandCloseCombat(HumanAI * ai)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   char charValue1;
 
   Debug_Log(aiState,0xffffffff,string_Stand_CloseCombat_Trigger_00541a3c);
-  HumanAI_SetChannel(aiState,9,0x3f800000);
-  charValue1 = HumanAI_InPose(aiState,0);
-  return charValue1 == '\0';
+  HumanAI_SetChannel((HumanAI *)(uintptr_t)(aiState), (int)(9), (float)(0x3f800000));
+  charValue1 = HumanAI_InPose((HumanAI *)(uintptr_t)(aiState), (int)(0));
+  return (char)(charValue1 == '\0');
+
 }

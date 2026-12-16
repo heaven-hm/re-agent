@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadNodeGamma
  * Module    : graph
- * Signature : uint32_t Graph_ReadNodeGamma(uint32_t vector)
+ * Signature : void Graph_ReadNodeGamma(GraphStreamValue * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ReadNodeGamma(uint32_t vector)
+void Graph_ReadNodeGamma(GraphStreamValue * v)
 {
-  GraphStream_ReadValue(vector,&globalData_00a77280,0);
-  return 0;
+  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&globalData_00a77280), (int)(0));
+  return;
+
 }

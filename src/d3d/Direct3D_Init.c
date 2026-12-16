@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_Init
  * Module    : d3d
- * Signature : uint32_t Direct3D_Init(void)
+ * Signature : void Direct3D_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_Init(void)
+void Direct3D_Init(void)
 {
   uint32_t openMethod;
   int32_t intValue2;
   uint32_t * uintPtr3;
 
-  globalData_005ca0e0 = RenderMode_Create(string_Direct3D_005436a4);
-  openMethod = Display_GetOpenMethod(Direct3D_DisplayOpen);
+  globalData_005ca0e0 = RenderMode_Create((const char *)(uintptr_t)(string_Direct3D_005436a4));
+  openMethod = Display_GetOpenMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetCloseMethod(Task_Nothing);
+  openMethod = Display_GetCloseMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetSetModeMethod(Direct3D_SetMode);
+  openMethod = Display_GetSetModeMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetUnsetModeMethod(Direct3D_UnsetMode);
+  openMethod = Display_GetUnsetModeMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetVSyncMethod(DisplayRender_ProcessCouldntwaitforvb);
+  openMethod = Display_GetVSyncMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetSwapBuffersMethod(Direct3D_SwapBuffers);
+  openMethod = Display_GetSwapBuffersMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetClearMethod(DisplayRender_ProcessCouldntclearscre);
+  openMethod = Display_GetClearMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetEnumMethod(Display_InitDirectDraw);
+  openMethod = Display_GetEnumMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetBlitPrim(Direct3D_Blit);
+  openMethod = Display_GetBlitPrim();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetClipWindowPrim(Direct3D_ClipWindow);
+  openMethod = Display_GetClipWindowPrim();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetSnapshotPrim(Display_FailedToLockFramebuf);
+  openMethod = Display_GetSnapshotPrim();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
-  openMethod = Display_GetGFXCapsMethod(Direct3D_GetGFXCaps);
+  openMethod = Display_GetGFXCapsMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
   globalData_00bcad78 = 1;
   globalData_005ca0f8 = 1;
@@ -73,13 +73,14 @@ uint32_t Direct3D_Init(void)
   globalData_00bcad8c = 0x3f800000;
   globalData_00bcade4 = 0x3f800000;
   globalData_00bcad9c = 0x3f800000;
-  globalData_00bcade8 = PtrList_New(10);
-  globalData_00bcad7c = PtrList_New(10);
-  globalData_00bcadac = PtrList_New(10);
-  globalData_00bcadc4 = PtrList_New(10);
-  globalData_00bcacec = PtrList_Add(globalData_00bcadc4,DisplayRender_ProcessCouldntsetrender);
-  globalData_00bcade0 = PtrList_Add(globalData_00bcadc4,Direct3D_ClippingOff);
+  globalData_00bcade8 = PtrList_New((int)(10));
+  globalData_00bcad7c = PtrList_New((int)(10));
+  globalData_00bcadac = PtrList_New((int)(10));
+  globalData_00bcadc4 = PtrList_New((int)(10));
+  globalData_00bcacec = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcadc4), (void *)(uintptr_t)(DisplayRender_ProcessCouldntsetrender));
+  globalData_00bcade0 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcadc4), (void *)(uintptr_t)(Direct3D_ClippingOff));
   AppMain_AddWinProcCallback(Direct3D_WinProcCB);
   Direct3D_AddRestoreCallback(Direct3D_RestoreVertexBuffers);
-  return 0;
+  return;
+
 }

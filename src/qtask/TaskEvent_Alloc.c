@@ -18,22 +18,24 @@
 uint32_t TaskEvent_Alloc(uint32_t type)
 {
   int32_t intValue1;
+  int32_t slot;
   char * charPtr2;
 
   intValue1 = 0x20;
   charPtr2 = &globalData_0054f9f2;
   do {
     if (*charPtr2 == '\0') {
+      slot = intValue1;
       intValue1 = intValue1 * 6;
       (&globalData_0054f932)[intValue1] = 1;
       *((uint16_t *)igi_ptr((uintptr_t)((&globalData_0054f930 + intValue1)))) = type;
       (&globalData_0054f933)[intValue1] = 1;
-      return 0;
+      return slot;
     }
     charPtr2 = charPtr2 + 6;
     intValue1 = intValue1 + 1;
   } while ((int32_t)charPtr2 < 0x54ff26);
-  Error_Show(string_Unable_to_allocate_event_005361a8);
+  Error_Show((const char *)(uintptr_t)(string_Unable_to_allocate_event_005361a8));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

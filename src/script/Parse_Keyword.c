@@ -3,7 +3,7 @@
  *
  * Name      : Parse_Keyword
  * Module    : script
- * Signature : int32_t Parse_Keyword(int32_t lex)
+ * Signature : int Parse_Keyword(Lexer * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "script.h"
 
-int32_t Parse_Keyword(int32_t lex)
+int Parse_Keyword(Lexer * arg1)
 {
+  int32_t lex = (int32_t)igi_guest_addr((const void *)(arg1));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   int32_t intValue3;
@@ -46,7 +47,7 @@ label_004bf3d9:
   intValue3 = 0;
 label_004bf3de:
   if (intValue3 == 0) {
-    return 1;
+    return (int)(1);
   }
   bytePtr5 = &globalData_00547dec;
   bytePtr2 = bytePtr4;
@@ -68,7 +69,7 @@ label_004bf41a:
   intValue3 = 0;
 label_004bf41f:
   if (intValue3 == 0) {
-    return 2;
+    return (int)(2);
   }
   bytePtr5 = &globalData_00547de8;
   bytePtr2 = bytePtr4;
@@ -90,7 +91,7 @@ label_004bf45b:
   intValue3 = 0;
 label_004bf460:
   if (intValue3 == 0) {
-    return 3;
+    return (int)(3);
   }
   bytePtr5 = &globalData_00547de0;
   bytePtr2 = bytePtr4;
@@ -112,7 +113,7 @@ label_004bf49c:
   intValue3 = 0;
 label_004bf4a1:
   if (intValue3 == 0) {
-    return 4;
+    return (int)(4);
   }
   bytePtr5 = &globalData_00547ddc;
   bytePtr2 = bytePtr4;
@@ -134,7 +135,7 @@ label_004bf4dd:
   intValue3 = 0;
 label_004bf4e2:
   if (intValue3 == 0) {
-    return 5;
+    return (int)(5);
   }
   charPtr6 = string_while_00547dd4;
   bytePtr2 = bytePtr4;
@@ -156,7 +157,7 @@ label_004bf51e:
   intValue3 = 0;
 label_004bf523:
   if (intValue3 == 0) {
-    return 6;
+    return (int)(6);
   }
   bytePtr2 = &globalData_00547dd0;
   while( true ) {
@@ -164,7 +165,7 @@ label_004bf523:
     byteValue7 = byteValue1 < *bytePtr2;
     if (byteValue1 != *bytePtr2) break;
     if (byteValue1 == 0) {
-      return 7;
+      return (int)(7);
     }
     byteValue1 = bytePtr4[1];
     byteValue7 = byteValue1 < bytePtr2[1];
@@ -172,8 +173,9 @@ label_004bf523:
     bytePtr4 = bytePtr4 + 2;
     bytePtr2 = bytePtr2 + 2;
     if (byteValue1 == 0) {
-      return 7;
+      return (int)(7);
     }
   }
-  return (-(uint32_t)(1 - byteValue7 != (uint32_t)(byteValue7 != 0)) & 0xfffffff9) + 7;
+  return (int)((-(uint32_t)(1 - byteValue7 != (uint32_t)(byteValue7 != 0)) & 0xfffffff9) + 7);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_Delete
  * Module    : scameracontrol
- * Signature : uint32_t SCameraControl_Delete(int32_t count)
+ * Signature : void SCameraControl_Delete(SCameraControl * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,22 @@
  */
 #include "scameracontrol.h"
 
-uint32_t SCameraControl_Delete(int32_t count)
+void SCameraControl_Delete(SCameraControl * c)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
   uint32_t type;
   int32_t deactivateEvent;
 
   type = Terminal_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(count);
-  deactivateEvent = Task_GetId(count);
+  deactivateEvent = Task_GetId((Task *)(uintptr_t)(count));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)])(count);
     }
   }
-  VarString_Free(count + 0x2a4);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(count + 0x2a4));
+  return;
+
 }

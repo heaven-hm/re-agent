@@ -3,7 +3,7 @@
  *
  * Name      : Movie_InitVideo
  * Module    : movie
- * Signature : uint32_t Movie_InitVideo(int32_t matrix)
+ * Signature : char Movie_InitVideo(Movie * m)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "movie.h"
 
-uint32_t Movie_InitVideo(int32_t matrix)
+char Movie_InitVideo(Movie * m)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
   char charValue1;
   int32_t fullscreen;
   HDC hdc;
@@ -127,7 +128,7 @@ uint32_t Movie_InitVideo(int32_t matrix)
   }
   modes = Display_FindModes(localVar_51c,7,0);
   if (modes != 0) {
-    Display_SetMode(localVar_51c);
+    Display_SetMode((DisplayMode *)(uintptr_t)(localVar_51c));
     if (globalData_005ca100 != (int32_t *)0x0) {
       uintPtr9 = localVar_53c;
       for (modes = 8; modes != 0; modes = modes + -1) {
@@ -140,7 +141,7 @@ uint32_t Movie_InitVideo(int32_t matrix)
       if (modes != 0) {
         Game_DataSymbolLoad(stackBytes_408,string_Couldn_t_read_pixel_format_005422c4);
         errorString = DDraw_GetErrorString(modes);
-        Error_Show(string_s_DirectX_error_message_s_005422a4,stackBytes_408,errorString);
+        Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), stackBytes_408, errorString);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -179,7 +180,7 @@ uint32_t Movie_InitVideo(int32_t matrix)
             modes = Mem_Alloc(*(uint32_t *)(*(int32_t *)(matrix + 0x154) + 0x14),4);
             *(int32_t *)(matrix + 0x164) = modes;
             if (modes != 0) {
-              return 1;
+              return (char)(1);
             }
           }
         }
@@ -187,6 +188,7 @@ uint32_t Movie_InitVideo(int32_t matrix)
     }
   }
 label_00490b57:
-  Movie_Close(&globalData_005c8e48);
-  return 0;
+  Movie_Close((Movie *)(uintptr_t)(&globalData_005c8e48));
+  return (char)(0);
+
 }

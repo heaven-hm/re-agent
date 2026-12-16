@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Open
  * Module    : graph
- * Signature : uint32_t Graph_Open(void)
+ * Signature : void Graph_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "graph.h"
 
-uint32_t Graph_Open(void)
+void Graph_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -53,7 +53,7 @@ uint32_t Graph_Open(void)
   type = ParamOp_Parse(Graph_ParseParam);
   type = Param_Graph(type);
   ParamType_SetOp(type);
-  globalData_00a76d10 = ParamTable_New(5);
+  globalData_00a76d10 = ParamTable_New((int)(5));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_00a76d10,localVar_80,localVar_60,type);
   type = Param_PushButton(7,0);
@@ -73,7 +73,7 @@ uint32_t Graph_Open(void)
     *uintPtr2 = 0;
     uintPtr2 = uintPtr2 + 2;
   } while ((int32_t)uintPtr2 < 0xa7724c);
-  Graph_SetNodeSize(((uint32_t)(((uint64_t)((int16_t)((uint32_t)uintPtr2 >> 0x10)) << 16) | ((uint64_t)(globalData_0054e364) & 0xFFFFULL))),0x240);
+  Graph_SetNodeSize((uint16_t)(((uint32_t)(((uint64_t)((int16_t)((uint32_t)uintPtr2 >> 0x10)) << 16) | ((uint64_t)(globalData_0054e364) & 0xFFFFULL)))), (int)(0x240));
   globalData_00a774a0 = &globalData_00a774a4;
   _globalData_00a774a8 = &globalData_00a774a0;
   _globalData_00a774a4 = 0;
@@ -84,7 +84,7 @@ uint32_t Graph_Open(void)
   do {
     uintPtr2[1] = 0;
     *uintPtr2 = 0;
-    List_AddTail(&globalData_00a76d18,uintPtr2);
+    List_AddTail((List *)(uintptr_t)(&globalData_00a76d18), (Node *)(uintptr_t)(uintPtr2));
     uintPtr2 = uintPtr2 + 5;
   } while ((int32_t)uintPtr2 < 0xa77228);
   GraphStream_AddHandler(string_nMaxNodes_0054e4a4,5,Graph_ReadMaxNodes);
@@ -97,5 +97,6 @@ uint32_t Graph_Open(void)
   GraphStream_AddHandler(string_nLinkID1_0054e448,5,Graph_ReadLinkID1);
   GraphStream_AddHandler(string_nLinkID2_0054e43c,5,Graph_ReadLinkID2);
   GraphStream_AddHandler(string_eLinkType_0054e430,5,Graph_ReadLinkType);
-  return 0;
+  return;
+
 }

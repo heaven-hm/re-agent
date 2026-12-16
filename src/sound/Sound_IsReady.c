@@ -3,7 +3,7 @@
  *
  * Name      : Sound_IsReady
  * Module    : sound
- * Signature : uint8_t Sound_IsReady(void)
+ * Signature : char Sound_IsReady(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "sound.h"
 
-uint8_t Sound_IsReady(void)
+char Sound_IsReady(void)
 {
-  return globalData_006840e9;
+  return (char)(globalData_006840e9);
+
 }

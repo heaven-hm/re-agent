@@ -3,7 +3,7 @@
  *
  * Name      : Resource_GetTime
  * Module    : core
- * Signature : uint32_t Resource_GetTime(uint32_t * time, int32_t name)
+ * Signature : int Resource_GetTime(int * arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,22 @@
  */
 #include "core.h"
 
-uint32_t Resource_GetTime(uint32_t * time, int32_t name)
+int Resource_GetTime(int * arg1, const char * arg2)
 {
+  uint32_t * time = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t name = (int32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   int32_t loaded;
   uint32_t time2;
 
   intValue1 = name;
-  loaded = Resource_IsLoaded(name,&name);
+  loaded = Resource_IsLoaded((const char *)(uintptr_t)(name), (Resource **)(uintptr_t)(&name));
   if (loaded == 0) {
-    time2 = File_GetTime(time,intValue1);
-    return time2;
+    time2 = File_GetTime((void *)(uintptr_t)(time), (const char *)(uintptr_t)(intValue1));
+    return (int)(time2);
   }
   *time = *((uint32_t *)igi_ptr((uintptr_t)((name + 0x23c))));
   time[1] = *((uint32_t *)igi_ptr((uintptr_t)((name + 0x240))));
-  return 0;
+  return (int)(0);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EditHazeLayer_Delete
  * Module    : misc
- * Signature : uint32_t EditHazeLayer_Delete(int32_t entry)
+ * Signature : void EditHazeLayer_Delete(EditHazeLayer * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t EditHazeLayer_Delete(int32_t entry)
+void EditHazeLayer_Delete(EditHazeLayer * e)
 {
-  HazeLayer_Delete(*((uint32_t *)igi_ptr((uintptr_t)((entry + 0x20)))));
-  return 0;
+  int32_t entry = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((e)))));
+  HazeLayer_Delete((HazeLayer *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((entry + 0x20))))));
+  return;
+
 }

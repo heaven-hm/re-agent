@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Lookup
  * Module    : script
- * Signature : uint32_t SymbolTable_Lookup(uint32_t table, uint32_t * value, int32_t name)
+ * Signature : char * SymbolTable_Lookup(SymbolTable * arg1, void ** arg2, const char * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -17,8 +17,11 @@
 
 extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
 
-uint32_t SymbolTable_Lookup(uint32_t table, uint32_t * value, int32_t name)
+char * SymbolTable_Lookup(SymbolTable * arg1, void ** arg2, const char * arg3)
 {
+  uint32_t table = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t name = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
   /* The entry out-parameter is written by retail code, so it must live in
    * guest memory (a host stack address would be truncated to 32 bits). */
   static uint32_t entrySlot;
@@ -28,16 +31,17 @@ uint32_t SymbolTable_Lookup(uint32_t table, uint32_t * value, int32_t name)
   if (entrySlot == 0) {
     entrySlot = scratch_alloc(4, 4);
   }
-  find = SymbolTable_Find(table,entrySlot,name);
+  find = SymbolTable_Find((SymbolTable *)(uintptr_t)(table), (Symbol **)(uintptr_t)(entrySlot), (const char *)(uintptr_t)(name));
   entry = *((uint32_t *)igi_ptr((uintptr_t)entrySlot));
   if (find == '\0') {
     if (value != (uint32_t *)0x0) {
       *value = 0;
     }
-    return 0;
+    return ((char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }
   if (value != (uint32_t *)0x0) {
     *value = *((uint32_t *)igi_ptr((uintptr_t)((entry + 0xc))));
   }
-  return *((uint32_t *)igi_ptr((uintptr_t)((entry + 8))));
+  return ((char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((entry + 8)))))))));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ParamVarString_Parse
  * Module    : script
- * Signature : uint32_t ParamVarString_Parse(int32_t * vector, int32_t * count)
+ * Signature : void ParamVarString_Parse(VarString * v, ParamCursor * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t ParamVarString_Parse(int32_t * vector, int32_t * count)
+void ParamVarString_Parse(VarString * v, ParamCursor * c)
 {
+  int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(v));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
   char charValue1;
   char * alloc;
   int32_t intValue3;
@@ -27,10 +29,10 @@ uint32_t ParamVarString_Parse(int32_t * vector, int32_t * count)
   char acStack_400 [1024];
 
   if (*vector != 0) {
-    Mem_Free(*vector);
+    Mem_Free((void *)(uintptr_t)(*vector));
     *vector = 0;
   }
-  ParamCursor_Need(count,1);
+  ParamCursor_Need((ParamCursor *)(uintptr_t)(count), (int)(1));
   Script_GetArgString(count[1],*count,acStack_400,0x400);
   intValue3 = -1;
   alloc = acStack_400;
@@ -75,5 +77,6 @@ uint32_t ParamVarString_Parse(int32_t * vector, int32_t * count)
     }
   }
   *count = *count + 1;
-  return 0;
+  return;
+
 }

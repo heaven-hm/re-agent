@@ -3,7 +3,7 @@
  *
  * Name      : Shadow_MagicObjEnterHandler
  * Module    : misc
- * Signature : uint32_t Shadow_MagicObjEnterHandler(int32_t shader)
+ * Signature : void Shadow_MagicObjEnterHandler(Shadow * sh)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t Shadow_MagicObjEnterHandler(int32_t shader)
+void Shadow_MagicObjEnterHandler(Shadow * sh)
 {
+  int32_t shader = (int32_t)igi_guest_addr((const void *)(sh));
   float * floatPtr1;
   float floatValue2;
   uint32_t uintValue3;
@@ -56,7 +57,7 @@ uint32_t Shadow_MagicObjEnterHandler(int32_t shader)
     *floatPtr1 = floatValue2 * *floatPtr1;
     *(float *)(shader + 0x11c) = floatValue2 * *(float *)(shader + 0x11c);
     *(float *)(shader + 0x120) = floatValue2 * *(float *)(shader + 0x120);
-    Matrix_SetDirection(&stackFloat_28,*(uint32_t *)(shader + 0x34));
+    Matrix_SetDirection((Matrix *)(uintptr_t)(&stackFloat_28), (const Vec3f *)(uintptr_t)(*(uint32_t *)(shader + 0x34)));
     floatValue4 = -*(float *)(shader + 0x3c);
     *(float *)(shader + 0x4c) = floatValue4;
     *(float *)(shader + 0x5c) = floatValue4;
@@ -99,5 +100,6 @@ uint32_t Shadow_MagicObjEnterHandler(int32_t shader)
     (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(shader + 0x74) + 0x1c) * 4))
               (*(int32_t *)(shader + 0x74),0);
   }
-  return 0;
+  return;
+
 }

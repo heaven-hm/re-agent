@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WireDragUpdate
  * Module    : human
- * Signature : uint32_t HumanPlayer_WireDragUpdate(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_WireDragUpdate(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WireDragUpdate(int32_t stateMachine, int32_t human)
+void HumanPlayer_WireDragUpdate(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t uintValue1;
   int32_t intValue2;
   uint8_t stackBytes_20 [32];
@@ -24,18 +26,18 @@ uint32_t HumanPlayer_WireDragUpdate(int32_t stateMachine, int32_t human)
   uintValue1 = *(uint32_t *)(stateMachine + 8);
   if ((*(int32_t *)(human + 0x538) == 8) &&
      (*(float *)(human + 0x540) != *(float *)(human + 0xd98))) {
-    Anim_SetSpeed(human + 0x68,0,0);
+    Anim_SetSpeed((BoneObj *)(uintptr_t)(human + 0x68), (int)(0), (float)(0));
     *(uint32_t *)(human + 0xd98) = *(uint32_t *)(human + 0x540);
     *(uint32_t *)(human + 0xd84) = 0;
   }
   if (*(int32_t *)(human + 0xd84) == 0) {
     if ((uintValue1 & 0x80) != 0) {
       *(uint32_t *)(human + 0xd84) = 1;
-      Anim_SetSpeed(human + 0x68,0,0x3f800000);
+      Anim_SetSpeed((BoneObj *)(uintptr_t)(human + 0x68), (int)(0), (float)(0x3f800000));
     }
     if ((uintValue1 & 0x100) != 0) {
       *(uint32_t *)(human + 0xd84) = 0xffffffff;
-      Anim_SetSpeed(human + 0x68,0,0xbf800000);
+      Anim_SetSpeed((BoneObj *)(uintptr_t)(human + 0x68), (int)(0), (float)(0xbf800000));
     }
     if (*(int32_t *)(human + 0xd84) != 0) {
       intValue2 = *(int32_t *)(&globalData_00538c48 + *(int32_t *)(human + 0xd9c) * 4);
@@ -44,5 +46,6 @@ uint32_t HumanPlayer_WireDragUpdate(int32_t stateMachine, int32_t human)
       Sound_Play(human,stackBytes_20);
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIRunPanicking_Check
  * Module    : ai
- * Signature : uint32_t AIRunPanicking_Check(uint32_t aiState, uint32_t * node, int32_t data)
+ * Signature : char AIRunPanicking_Check(HumanAI * ai, GraphNode * arg2, PanicData * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AIRunPanicking_Check(uint32_t aiState, uint32_t * node, int32_t data)
+char AIRunPanicking_Check(HumanAI * ai, GraphNode * arg2, PanicData * d)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
   uint32_t uintValue1;
   uint16_t extraOutVar;
   uint32_t uintValue2;
@@ -24,18 +27,19 @@ uint32_t AIRunPanicking_Check(uint32_t aiState, uint32_t * node, int32_t data)
   long double floatValue4;
   uint8_t stackBytes_18 [24];
 
-  Graph_GetNodePos(stackBytes_18,node);
-  floatValue3 = (long double)Vec3d_Distance(data,stackBytes_18);
+  Graph_GetNodePos((Vec3d *)(uintptr_t)(stackBytes_18), (GraphNode *)(uintptr_t)(node));
+  floatValue3 = (long double)Vec3d_Distance((const Vec3d *)(uintptr_t)(data), (const Vec3d *)(uintptr_t)(stackBytes_18));
   floatValue4 = (long double)*(double *)(data + 0x18) * (long double)4096.0;
   uintValue2 = ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(floatValue4 < floatValue3) << 8 | (uint16_t)(igi_nan_cmp(floatValue4) || igi_nan_cmp(floatValue3)) << 10 |
                    (uint16_t)(floatValue4 == floatValue3) << 0xe) & 0xFFFFULL)));
   if (floatValue4 < floatValue3) {
-    uintValue2 = AICombat_TryNode(aiState,node,0,0);
+    uintValue2 = AICombat_TryNode((HumanAI *)(uintptr_t)(aiState), (GraphNode *)(uintptr_t)(node), (char)(0), (char)(0));
     if ((char)uintValue2 != '\0') {
       uintValue1 = *node;
       *(uint32_t *)(data + 0x20) = uintValue1;
-      return ((uint32_t)(((uint64_t)((int3)((uint32_t)uintValue1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+      return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)uintValue1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
     }
   }
-  return uintValue2 & 0xffffff00;
+  return (char)(uintValue2 & 0xffffff00);
+
 }

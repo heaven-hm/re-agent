@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_ZiplineEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_ZiplineEnter(int32_t stateMachine, int32_t human)
+ * Signature : void HumanPlayer_ZiplineEnter(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,13 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_ZiplineEnter(int32_t stateMachine, int32_t human)
+void HumanPlayer_ZiplineEnter(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   *(uint8_t *)(human + 0x33d) = 0;
-  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
-  HumanPlayer_SetWeaponAnim(human,0);
+  Human_PlayAnimSlot((Human *)(uintptr_t)(human), (int)(*(uint32_t *)(stateMachine + 0x10)), (float)(0));
+  HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(human), (int)(0));
   *(uint32_t *)(human + 0x664) = 0;
   *(uint32_t *)(human + 0x668) = 0;
   *(uint32_t *)(human + 0x66c) = 0;
@@ -27,5 +29,6 @@ uint32_t HumanPlayer_ZiplineEnter(int32_t stateMachine, int32_t human)
   *(uint32_t *)(human + 0x674) = 0;
   *(uint32_t *)(human + 0x678) = 0;
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_ZiplineUpdate;
-  return 0;
+  return;
+
 }

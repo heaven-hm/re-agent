@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_AnimEnter
  * Module    : human
- * Signature : uint32_t SoldierRPG_AnimEnter(int32_t stateMachine, int32_t human)
+ * Signature : void SoldierRPG_AnimEnter(SoldierSM * sm, Soldier * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,30 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_AnimEnter(int32_t stateMachine, int32_t human)
+void SoldierRPG_AnimEnter(SoldierSM * sm, Soldier * h)
 {
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
 
   *(uint8_t *)(human + 0x696) = 0;
   if (*(int32_t *)(human + 0xd04) == -1) {
-    Human_PlayAnimSlot(human,2,0);
+    Human_PlayAnimSlot((Human *)(uintptr_t)(human), (int)(2), (float)(0));
     *(uint32_t *)(human + 0xd04) = 0;
     *(CodePointer **)(stateMachine + 0x14) = SoldierRPG_AnimUpdate;
-    return 0;
+    return;
   }
-  intValue1 = Anim_Exists(human + 0x68,0,*(int32_t *)(human + 0xd04));
+  intValue1 = Anim_Exists((BoneObj *)(uintptr_t)(human + 0x68), (int)(0), (int)(*(int32_t *)(human + 0xd04)));
   if (intValue1 == 0) {
-    Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(human + 0xd04));
-    Human_PlayAnimSlot(human,2,0);
+    Warning_Show((const char *)(uintptr_t)(string_Animation_d_not_found_0053e628), *(uint32_t *)(human + 0xd04));
+    Human_PlayAnimSlot((Human *)(uintptr_t)(human), (int)(2), (float)(0));
     *(uint32_t *)(human + 0xd04) = 0;
     *(CodePointer **)(stateMachine + 0x14) = SoldierRPG_AnimUpdate;
-    return 0;
+    return;
   }
-  Human_PlayAnim(human,*(uint32_t *)(human + 0xd04),0,0);
+  Human_PlayAnim((Human *)(uintptr_t)(human), (int)(*(uint32_t *)(human + 0xd04)), (int)(0), (float)(0));
   *(uint32_t *)(human + 0xd04) = 0;
   *(CodePointer **)(stateMachine + 0x14) = SoldierRPG_AnimUpdate;
-  return 0;
+  return;
+
 }

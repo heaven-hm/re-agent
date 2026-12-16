@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetWaypointPos
  * Module    : anim
- * Signature : uint32_t SplineObj_GetWaypointPos(uint32_t * out, uint32_t itemId, int32_t index)
+ * Signature : void SplineObj_GetWaypointPos(Vec3d * arg1, int id, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,21 @@
  */
 #include "anim.h"
 
-uint32_t SplineObj_GetWaypointPos(uint32_t * out, uint32_t itemId, int32_t index)
+void SplineObj_GetWaypointPos(Vec3d * arg1, int id, int arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t itemId = (uint32_t)(id);
+  int32_t index = (int32_t)(arg3);
   uint32_t byId;
   int32_t child;
   uint16_t extraOutVar;
   int32_t intValue3;
   uint32_t * uintPtr4;
 
-  byId = Task_FindById(itemId);
-  child = Task_FindChild(byId,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+  byId = Task_FindById((int)(itemId));
+  child = Task_FindChild((Task *)(uintptr_t)(byId), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))));
   for (; index != 0; index = index + -1) {
-    child = Task_FindNext(child,globalData_00a7a620);
+    child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(globalData_00a7a620));
   }
   uintPtr4 = (uint32_t *)(child + 0xf8);
   for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
@@ -34,5 +37,6 @@ uint32_t SplineObj_GetWaypointPos(uint32_t * out, uint32_t itemId, int32_t index
     uintPtr4 = uintPtr4 + 1;
     out = out + 1;
   }
-  return 0;
+  return;
+
 }

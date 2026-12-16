@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Init
  * Module    : world
- * Signature : uint32_t AlarmLight_Init(void)
+ * Signature : void AlarmLight_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-uint32_t AlarmLight_Init(void)
+void AlarmLight_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -54,8 +54,8 @@ uint32_t AlarmLight_Init(void)
   TaskType_SetHandler2(globalData_0057bea2,type);
   type = Level_GetDeactivateEvent(AlarmLight_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bea2) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_ALARMLIGHT_0053c2a0,globalData_0057bea2);
-  globalData_0057be9c = ParamTable_New(8);
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_ALARMLIGHT_0053c2a0), (int)(globalData_0057bea2));
+  globalData_0057be9c = ParamTable_New((int)(8));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_0057be9c,localVar_1f8,localVar_108,type);
   type = Param_Real32x9(7,0);
@@ -85,7 +85,8 @@ uint32_t AlarmLight_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0057bea0) & 0xFFFFULL))),1,AlarmLightReflector_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0057bea0) & 0xFFFFULL))),2,VehiclePart_Delete);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bea0) & 0xFFFFULL))),4,AlarmLightReflector_Draw);
-  Script_RegisterConstant(string_TASKTYPE_ALARMLIGHTREFLECTOR_0053c26c,_globalData_0057bea0 & 0xffff);
-  globalData_0057bea4 = Game_AddSprite(string_alarmlight_spr_0053c25c);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_ALARMLIGHTREFLECTOR_0053c26c), (int)(_globalData_0057bea0 & 0xffff));
+  globalData_0057bea4 = Game_AddSprite((const char *)(uintptr_t)(string_alarmlight_spr_0053c25c));
+  return;
+
 }

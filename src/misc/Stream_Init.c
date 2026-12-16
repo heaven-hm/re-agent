@@ -3,7 +3,7 @@
  *
  * Name      : Stream_Init
  * Module    : misc
- * Signature : uint32_t Stream_Init(void)
+ * Signature : void Stream_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "misc.h"
 
-uint32_t Stream_Init(void)
+void Stream_Init(void)
 {
   if (globalData_006840e9 != '\0') {
     globalData_005ca194 = 0;
     globalData_005ca190 = 0;
   }
   globalData_005ca1b4 = globalData_006840e9 != '\0';
-  return 0;
+  return;
+
 }

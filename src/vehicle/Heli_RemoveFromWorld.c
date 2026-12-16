@@ -3,7 +3,7 @@
  *
  * Name      : Heli_RemoveFromWorld
  * Module    : vehicle
- * Signature : uint32_t Heli_RemoveFromWorld(int32_t handle, uint32_t arg)
+ * Signature : void Heli_RemoveFromWorld(Heli * h, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_RemoveFromWorld(int32_t handle, uint32_t arg)
+void Heli_RemoveFromWorld(Heli * h, void * arg2)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t intValue1;
   uint32_t event1;
   uint32_t type;
@@ -29,8 +31,9 @@ uint32_t Heli_RemoveFromWorld(int32_t handle, uint32_t arg)
     if (intValue1 != 0) {
       Sound_Stop(intValue1);
     }
-    TaskRef_Remove(*(uint32_t *)(handle + 0x74c));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(handle + 0x74c)));
     *(uint32_t *)(handle + 0x74c) = 0;
   }
-  return 0;
+  return;
+
 }

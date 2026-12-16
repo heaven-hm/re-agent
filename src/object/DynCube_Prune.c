@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Prune
  * Module    : object
- * Signature : uint32_t DynCube_Prune(int32_t param1, int32_t param2)
+ * Signature : void DynCube_Prune(Terrain * t, DynCubeNode * node)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCube_Prune(int32_t param1, int32_t param2)
+void DynCube_Prune(Terrain * t, DynCubeNode * node)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(node));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -38,12 +40,12 @@ uint32_t DynCube_Prune(int32_t param1, int32_t param2)
     intValue9 = *(int32_t *)(param2 + 4);
     intValue1 = *(int32_t *)(param2 + 8);
     if (intValue1 == 0) {
-      return 0;
+      return;
     }
     if ((*(char *)(param2 + 0x30) == '\0') && (*(int32_t *)(param2 + 0x2c) == 0)) {
       intValue2 = *(int32_t *)(*(int32_t *)(intValue1 + 0xc + intValue9 * 4) + 0x3c);
       if (intValue2 != 0) {
-        CellMask_Free(intValue2);
+        CellMask_Free((CellMask *)(uintptr_t)(intValue2));
       }
       intValue2 = *(int32_t *)(*(int32_t *)(intValue1 + 0xc + intValue9 * 4) + *(int32_t *)(param1 + 0xd14));
       intValue5 = *(int32_t *)(param1 + 0xd08) + -1;
@@ -63,7 +65,7 @@ uint32_t DynCube_Prune(int32_t param1, int32_t param2)
     }
     else {
       if (!byteValue10) {
-        return 0;
+        return;
       }
 label_004c76ff:
       uintValue8 = 0x8000;
@@ -84,4 +86,5 @@ label_004c76ff:
     }
     param2 = intValue1;
   } while( true );
+
 }

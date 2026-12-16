@@ -37,7 +37,7 @@ uint32_t DisplayRender_ProcessCouldntclearscre(void)
     if (intValue1 != 0) {
       Game_DataSymbolLoad(&stackUint_41c,string_Couldn_t_clear_screen_0054253c);
       errorString = DDraw_GetErrorString(intValue1);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUint_41c,errorString);
+      Error_Show((const char *)(uintptr_t)(string_s_DirectX_error_message_s_005422a4), &stackUint_41c, errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

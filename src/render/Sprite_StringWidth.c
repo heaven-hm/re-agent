@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_StringWidth
  * Module    : render
- * Signature : int32_t Sprite_StringWidth(int32_t text, char * text2)
+ * Signature : int Sprite_StringWidth(Sprite * s, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-int32_t Sprite_StringWidth(int32_t text, char * text2)
+int Sprite_StringWidth(Sprite * s, const char * arg2)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  char * text2 = (char *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   char * charPtr2;
   uint8_t get;
@@ -33,13 +35,13 @@ int32_t Sprite_StringWidth(int32_t text, char * text2)
     charValue1 = *text2;
     text2 = text2 + 1;
   } while (charValue1 != '\0');
-  intValue4 = Sprite_Advance(text);
+  intValue4 = Sprite_Advance((Sprite *)(uintptr_t)(text));
   intValue5 = 0;
   intValue7 = 0;
   text2 = (char *)0x0;
   if (0 < (int32_t)(~uintValue6 - 1)) {
     do {
-      get = Grid_Get(*(uint32_t *)(text + 0xc),charPtr2[intValue7],0);
+      get = Grid_Get((Grid *)(uintptr_t)(*(uint32_t *)(text + 0xc)), (int)(charPtr2[intValue7]), (int)(0));
       if (get == 0) {
         intValue5 = intValue4;
       }
@@ -51,5 +53,6 @@ int32_t Sprite_StringWidth(int32_t text, char * text2)
       text2 = (char *)intValue5;
     } while (intValue7 < (int32_t)(~uintValue6 - 1));
   }
-  return intValue5;
+  return (int)(intValue5);
+
 }

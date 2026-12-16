@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_Open
  * Module    : menu
- * Signature : uint32_t ComputerObject_Open(void)
+ * Signature : void ComputerObject_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_Open(void)
+void ComputerObject_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -31,18 +31,19 @@ uint32_t ComputerObject_Open(void)
   globalData_0053f582 = ComputerObject_GetEvent0();
   globalData_0053f583 = ComputerObject_GetEvent1();
   globalData_0053f584 = ComputerObject_GetEvent2();
-  rootType = ComputerObject_GetEvent0(ComputerObject_DrawVehicle);
+  rootType = ComputerObject_GetEvent0();
   rootType = Vehicle_GetType(rootType);
   TaskType_SetHandler(rootType);
-  rootType = ComputerObject_GetEvent2(ComputerObject_DrawLine);
+  rootType = ComputerObject_GetEvent2();
   rootType = RigidDynCubeObj_GetType(rootType);
   TaskType_SetHandler(rootType);
-  Script_RegisterConstant(string_MARKER_NONE_0053f6b4,0xffffffff);
-  Script_RegisterConstant(string_MARKER_BOX_0053f6a8,0);
-  Script_RegisterConstant(string_MARKER_COLOR_NONE_0053f694,0xffffffff);
-  Script_RegisterConstant(string_MARKER_COLOR_RED_0053f680,0);
-  Script_RegisterConstant(string_MARKER_COLOR_YELLOW_0053f66c,1);
-  Script_RegisterConstant(string_MARKER_COLOR_GREEN_0053f658,2);
-  Script_RegisterConstant(string_CMARKER_COLOR_BLUE_0053f643 + 1,4);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MARKER_NONE_0053f6b4), (int)(0xffffffff));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MARKER_BOX_0053f6a8), (int)(0));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MARKER_COLOR_NONE_0053f694), (int)(0xffffffff));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MARKER_COLOR_RED_0053f680), (int)(0));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MARKER_COLOR_YELLOW_0053f66c), (int)(1));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_MARKER_COLOR_GREEN_0053f658), (int)(2));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_CMARKER_COLOR_BLUE_0053f643 + 1), (int)(4));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPathCommand_Close
  * Module    : patrolpathcommand
- * Signature : uint32_t PatrolPathCommand_Close(void)
+ * Signature : void PatrolPathCommand_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "patrolpathcommand.h"
 
-uint32_t PatrolPathCommand_Close(void)
+void PatrolPathCommand_Close(void)
 {
-  TaskType_Free(globalData_0053dfcc);
-  QTaskList_Free(globalData_005bda68);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_0053dfcc));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005bda68));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Open
  * Module    : glass
- * Signature : uint32_t Glass_Open(void)
+ * Signature : void Glass_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "glass.h"
 
-uint32_t Glass_Open(void)
+void Glass_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -43,6 +43,7 @@ uint32_t Glass_Open(void)
   TaskType_SetHandler(_globalData_0057c220 & 0xffff,type);
   type = AIDetection_GetEvent0(Task_FalseHandler);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),type);
-  Script_RegisterConstant(string_TASKTYPE_GLASS_0053c868,_globalData_0057c220 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GLASS_0053c868), (int)(_globalData_0057c220 & 0xffff));
+  return;
+
 }

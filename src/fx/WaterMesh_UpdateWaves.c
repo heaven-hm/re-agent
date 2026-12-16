@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_UpdateWaves
  * Module    : fx
- * Signature : uint32_t WaterMesh_UpdateWaves(int32_t weight)
+ * Signature : uint32_t WaterMesh_UpdateWaves(WaterMesh * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_UpdateWaves(int32_t weight)
+uint32_t WaterMesh_UpdateWaves(WaterMesh * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -59,5 +60,6 @@ uint32_t WaterMesh_UpdateWaves(int32_t weight)
     } while (intValue8 != 0);
     intValue7 = intValue7 + 1;
   } while (intValue7 < 6);
-  return uintValue2 / uintValue1;
+  return (uint32_t)(uintValue2 / uintValue1);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_InitAllLods
  * Module    : virmodel
- * Signature : uint32_t VirModel_InitAllLods(void)
+ * Signature : void VirModel_InitAllLods(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "virmodel.h"
 
-uint32_t VirModel_InitAllLods(void)
+void VirModel_InitAllLods(void)
 {
   uint32_t * uintPtr1;
 
   uintPtr1 = &globalData_00a443a0;
   do {
     if (uintPtr1 != ((uint32_t *)igi_ptr((uintptr_t)(0xffffffec)))) {
-      VirModel_InitLods(uintPtr1);
+      VirModel_InitLods((VirModel *)(uintptr_t)(uintPtr1));
     }
     uintPtr1 = uintPtr1 + 0x12;
   } while ((int32_t)uintPtr1 < 0xa4ec60);
-  return 0;
+  return;
+
 }

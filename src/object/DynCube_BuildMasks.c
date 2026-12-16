@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_BuildMasks
  * Module    : object
- * Signature : uint32_t DynCube_BuildMasks(int32_t task, int32_t unknownValue)
+ * Signature : void DynCube_BuildMasks(Terrain * t, int unk)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCube_BuildMasks(int32_t task, int32_t unknownValue)
+void DynCube_BuildMasks(Terrain * t, int unk)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t unknownValue = (int32_t)(unk);
   uint32_t * uintPtr1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -57,8 +59,9 @@ uint32_t DynCube_BuildMasks(int32_t task, int32_t unknownValue)
       uintValue3 = uintValue3 - 1;
     } while (uintValue3 < 0x80000000);
     CellMask_Disable();
-    DynCubeNode_BuildMasks(task,localVar_40,0,&localVar_58);
+    DynCubeNode_BuildMasks((Terrain *)(uintptr_t)(task), (DynCubeNode *)(uintptr_t)(localVar_40), (int)(0), (const Vec3d *)(uintptr_t)(&localVar_58));
     CellMask_Enable();
   }
-  return 0;
+  return;
+
 }

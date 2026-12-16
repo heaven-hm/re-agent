@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjGenerator_Changed
  * Module    : simpointobjgenerator
- * Signature : uint32_t SimpointObjGenerator_Changed(int32_t group)
+ * Signature : void SimpointObjGenerator_Changed(SimpointObjGenerator * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "simpointobjgenerator.h"
 
-uint32_t SimpointObjGenerator_Changed(int32_t group)
+void SimpointObjGenerator_Changed(SimpointObjGenerator * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   char * charPtr1;
   char charValue2;
   int32_t find;
@@ -28,7 +29,7 @@ uint32_t SimpointObjGenerator_Changed(int32_t group)
   uint8_t stackBytes_80 [128];
 
   charPtr1 = (char *)(group + 0xf4);
-  find = VirModel_Find(charPtr1);
+  find = VirModel_Find((const char *)(uintptr_t)(charPtr1));
   if (((find == 0) && (charPtr1 != (char *)0x0)) && (*(char *)(group + 0xf5) != '*')) {
     Game_DataSymbolLoad(stackBytes_80,string_Model_s_not_available_0053bcac,charPtr1);
     uintValue4 = 0xffffffff;
@@ -56,7 +57,8 @@ uint32_t SimpointObjGenerator_Changed(int32_t group)
     }
     Game_DataSymbolLoad(charPtr1,string_s_0053bca0,acStack_100);
   }
-  RigidDynCubeObj_SetModel(group,find);
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(group), (void **)(uintptr_t)(find));
   *(uint32_t *)(group + 0xf0) = 0;
-  return 0;
+  return;
+
 }

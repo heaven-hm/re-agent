@@ -3,7 +3,7 @@
  *
  * Name      : Contact_Classify
  * Module    : physics
- * Signature : uint32_t Contact_Classify(float * num, uint32_t valueB, uint32_t result, uint32_t matrix, float * dot)
+ * Signature : int Contact_Classify(const float * n, Body * b, const float * r, const Matrix * m, float * arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,29 @@
  */
 #include "physics.h"
 
-uint32_t Contact_Classify(float * num, uint32_t valueB, uint32_t result, uint32_t matrix, float * dot)
+int Contact_Classify(const float * n, Body * b, const float * r, const Matrix * m, float * arg5)
 {
+  float * num = (float *)igi_ptr((uintptr_t)(n));
+  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(b));
+  uint32_t result = (uint32_t)igi_guest_addr((const void *)(r));
+  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(m));
+  float * dot = (float *)igi_ptr((uintptr_t)(arg5));
   float floatValue1;
   uint32_t uintValue2;
   float localVar_c;
   float localVar_8;
   float localVar_4;
 
-  Body_GetPointVelocity(&localVar_c,valueB,result);
+  Body_GetPointVelocity((float *)(uintptr_t)(&localVar_c), (Body *)(uintptr_t)(valueB), (const float *)(uintptr_t)(result));
   floatValue1 = localVar_c * *num + localVar_8 * num[1] + localVar_4 * num[2];
   *dot = floatValue1;
   if (1.0 < floatValue1) {
-    return 0;
+    return (int)(0);
   }
   uintValue2 = 1;
   if (floatValue1 <= -1.0) {
     uintValue2 = 2;
   }
-  return uintValue2;
+  return (int)(uintValue2);
+
 }

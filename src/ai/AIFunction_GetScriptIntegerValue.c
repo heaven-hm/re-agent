@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetScriptIntegerValue
  * Module    : ai
- * Signature : uint32_t AIFunction_GetScriptIntegerValue(int32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * AIFunction_GetScriptIntegerValue(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,18 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_GetScriptIntegerValue(int32_t * out, uint32_t data, uint32_t args)
+ScriptValue * AIFunction_GetScriptIntegerValue(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   int32_t argInt;
   int32_t * ptrVal2;
   int32_t aiStack_18 [2];
   double stackDouble_10;
   uint8_t * stackUintPtr_8;
 
-  argInt = Script_GetArgInt(args,0);
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   stackUintPtr_8 = &globalData_00567c74;
   aiStack_18[0] = *(int32_t *)(globalData_005bda58 + 0x3ad4 + argInt * 4);
   stackDouble_10 = (double)aiStack_18[0];
@@ -33,5 +36,6 @@ uint32_t AIFunction_GetScriptIntegerValue(int32_t * out, uint32_t data, uint32_t
     ptrVal2 = ptrVal2 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

@@ -72,7 +72,7 @@ uint32_t DynCube_SendEventBox(int32_t task, uint32_t slot, uint32_t arg, double 
 
   localVar_504 = &localVar_3f0;
   localVar_4d4 = 0xffff;
-  DynCube_UpdateSlotCounts(task,tree);
+  DynCube_UpdateSlotCounts((Terrain *)(uintptr_t)(task), (int)(tree));
   slot = slot & 0xff;
   if (*(int16_t *)(task + 0x118 + (slot + tree * 0xfe) * 2) == 0) {
     return 0;
@@ -112,7 +112,7 @@ uint32_t DynCube_SendEventBox(int32_t task, uint32_t slot, uint32_t arg, double 
   if (*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + slot)) != 0xff) {
     localVar_4d4 = (uint16_t)(1 << (*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + slot)) & 0x1f));
   }
-  DynCube_UpdateStart(task,tree);
+  DynCube_UpdateStart((Terrain *)(uintptr_t)(task), (int)(tree));
   uintPtr8 = *(uint32_t **)(task + 0x28 + tree * 4);
   uintPtr9 = uintPtr8;
   uintPtr25 = localVar_460;
@@ -335,16 +335,14 @@ label_004c7c75:
                       localVar_50c = (uint64_t)*(uint32_t *)*stackUintPtr_4f8;
                       floatValue2 = (float)localVar_50c;
                       floatValue4 = ((float)*(int32_t *)(intValue15 + 8) * 0.5) / floatValue2;
-                      intValue15 = CellMask_TestRect(intValue15,(((float)*min -
+                      intValue15 = CellMask_TestRect((CellMask *)(uintptr_t)(intValue15), (float)((((float)*min -
                                                          (float)(((ptrVal22[-1] << (byteValue12 & 0x1f)) -
                                                                  *(int32_t *)(task + 0xde0)) +
-                                                                (int32_t)uintPtr8)) + floatValue2) * floatValue4,
-                                                 (((float)min[1] - (float)intValue10) + floatValue2) *
-                                                 floatValue4,(float)((long double)floatValue4 *
+                                                                (int32_t)uintPtr8)) + floatValue2) * floatValue4), (float)((((float)min[1] - (float)intValue10) + floatValue2) *
+                                                 floatValue4), (float)((float)((long double)floatValue4 *
                                                               ((long double)*max - (long double)*min
-                                                              )),
-                                                 (float)(((long double)max[1] - (long double)min[1])
-                                                        * (long double)floatValue4));
+                                                              ))), (float)((float)(((long double)max[1] - (long double)min[1])
+                                                        * (long double)floatValue4)));
                     }
                     else {
                       uintValue16 = *(uint32_t *)(intValue15 + 8);
@@ -362,7 +360,7 @@ label_004c7c75:
                                          ROUND(((min[1] - localVar_400) + (double)uintValue1) *
                                                (double)floatValue2);
                       if ((uintValue16 <= uintValue5) || (uintValue16 <= stackUint_4b0)) goto label_004c804a;
-                      intValue15 = CellMask_Test(intValue15,uintValue5,stackUint_4b0);
+                      intValue15 = CellMask_Test((CellMask *)(uintptr_t)(intValue15), (int)(uintValue5), (int)(stackUint_4b0));
                     }
                     if (intValue15 == 0) {
                       byteValue11 = byteValue11 & ~('\x01' << (byteValue7 & 0x1f));

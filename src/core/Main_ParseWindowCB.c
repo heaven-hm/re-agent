@@ -17,6 +17,6 @@
 
 uint32_t Main_ParseWindowCB(void)
 {
-  AppContext_SetFullscreen(0);
+  AppContext_SetFullscreen((char)(0));
   return 0;
 }

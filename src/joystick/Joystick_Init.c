@@ -3,7 +3,7 @@
  *
  * Name      : Joystick_Init
  * Module    : joystick
- * Signature : uint32_t Joystick_Init(void)
+ * Signature : void Joystick_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "joystick.h"
 
-uint32_t Joystick_Init(void)
+void Joystick_Init(void)
 {
   int32_t * ptrVal1;
   uint32_t hInstance;
@@ -29,7 +29,7 @@ uint32_t Joystick_Init(void)
   hInstance = AppContext_GethInstance(0x700,&globalData_00a7b4f0,0);
   intValue3 = ImportThunk_DirectInputCreateA(hInstance);
   if (intValue3 != 0) {
-    Error_Show(string_Could_not_create_DirectInput_joy_0054e950);
+    Error_Show((const char *)(uintptr_t)(string_Could_not_create_DirectInput_joy_0054e950));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -39,9 +39,9 @@ uint32_t Joystick_Init(void)
     uintPtr4 = &globalData_00a7b4e0;
     uintPtr6 = &globalData_00a7b430;
     do {
-      intValue3 = Joystick_Acquire(intValue5);
+      intValue3 = Joystick_Acquire((int)(intValue5));
       if (intValue3 == 0) {
-        Error_Show(string_Could_not_acquire_one_or_more_jo_0054e920);
+        Error_Show((const char *)(uintptr_t)(string_Could_not_acquire_one_or_more_jo_0054e920));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -50,16 +50,17 @@ uint32_t Joystick_Init(void)
       *uintPtr6 = 0x2c;
       intValue3 = (**(CodePointer **)(*ptrVal1 + 0xc))(ptrVal1,uintPtr6);
       if (intValue3 != 0) {
-        Error_Show(string_Could_not_get_capabilities_for_o_0054e8e8);
+        Error_Show((const char *)(uintptr_t)(string_Could_not_get_capabilities_for_o_0054e8e8));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      Joystick_InitInput(intValue5);
+      Joystick_InitInput((int)(intValue5));
       intValue5 = intValue5 + 1;
       uintPtr6 = uintPtr6 + 0xb;
       uintPtr4 = uintPtr4 + 1;
     } while (intValue5 < globalData_00a7b638);
   }
-  return 0;
+  return;
+
 }

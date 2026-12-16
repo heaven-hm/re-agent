@@ -3,7 +3,7 @@
  *
  * Name      : Door_ParamsChanged
  * Module    : world
- * Signature : uint32_t Door_ParamsChanged(int32_t data, char * arg)
+ * Signature : void Door_ParamsChanged(Door * d, char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "world.h"
 
-uint32_t Door_ParamsChanged(int32_t data, char * arg)
+void Door_ParamsChanged(Door * d, char * arg2)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t * ptrVal2;
   float floatValue3;
@@ -33,7 +35,7 @@ uint32_t Door_ParamsChanged(int32_t data, char * arg)
   uint8_t stackBytes_80 [128];
 
   charPtr8 = (char *)(data + 0x148);
-  find = VirModel_Find(charPtr8);
+  find = VirModel_Find((const char *)(uintptr_t)(charPtr8));
   if (((find == 0) && (charPtr8 != (char *)0x0)) && (*(char *)(data + 0x149) != '*')) {
     Game_DataSymbolLoad(stackBytes_80,string_Model_s_not_available_0053bcac,charPtr8);
     changedEvent = 0xffffffff;
@@ -60,8 +62,8 @@ uint32_t Door_ParamsChanged(int32_t data, char * arg)
     }
     Game_DataSymbolLoad(data + 0x148,string_s_0053bca0,acStack_100);
   }
-  RigidDynCubeObj_SetModel(data,find);
-  Door_Place(data);
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(data), (void **)(uintptr_t)(find));
+  Door_Place((Door *)(uintptr_t)(data));
   uintPtr10 = (uint32_t *)(data + 0x110);
   uintPtr12 = (uint32_t *)(data + 0x70);
   for (find = 10; find != 0; find = find + -1) {
@@ -85,9 +87,9 @@ uint32_t Door_ParamsChanged(int32_t data, char * arg)
       uintPtr12 = uintPtr12 + 1;
     }
   }
-  VarString_Bind(data + 0x1a0,data);
-  VarString_Bind(data + 0x1f0,data);
-  VarString_Bind(data + 0x240,data);
+  VarString_Bind((VarString *)(uintptr_t)(data + 0x1a0), (Task *)(uintptr_t)(data));
+  VarString_Bind((VarString *)(uintptr_t)(data + 0x1f0), (Task *)(uintptr_t)(data));
+  VarString_Bind((VarString *)(uintptr_t)(data + 0x240), (Task *)(uintptr_t)(data));
   *(uint8_t *)(data + 0x19a) = 1;
   *(uint8_t *)(data + 0x19c) = 1;
   *(uint8_t *)(data + 0x199) = 0;
@@ -99,15 +101,15 @@ uint32_t Door_ParamsChanged(int32_t data, char * arg)
     floatValue3 = -floatValue3;
   }
   *(float *)(data + 0x194) = floatValue3;
-  Door_UpdateLocal(data);
+  Door_UpdateLocal((Door *)(uintptr_t)(data));
   if (*(int32_t *)(uintptr_t)(int64_t)((data + 0x2e0)) != 0) {
     Sound_Stop(*(int32_t *)(uintptr_t)(int64_t)((data + 0x2e0)));
     *(uint32_t *)(uintptr_t)(int64_t)((data + 0x2e0)) = 0;
   }
   if (*(int32_t *)(data + 0xe8) != 0) {
-    Task_Delete(*(int32_t *)(data + 0xe8));
+    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(data + 0xe8)));
   }
-  uintValue5 = MagicObjContainer_New(0,data);
+  uintValue5 = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(data));
   *(uint32_t *)(data + 0xe8) = uintValue5;
   RigidDynCubeObj_CreateMagicObjs(uintValue5,data,data);
   uintPtr9 = *(uint32_t **)(data + 8);
@@ -146,5 +148,6 @@ uint32_t Door_ParamsChanged(int32_t data, char * arg)
     uintPtr10 = uintPtr10 + 1;
     uintPtr12 = uintPtr12 + 1;
   }
-  return 0;
+  return;
+
 }

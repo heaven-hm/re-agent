@@ -28,13 +28,13 @@ uint32_t Direct3D_WinProcCB(HWND hwnd, int32_t message, uint32_t wparam, int32_t
         current = AppContext_IsActive();
         if (current != 0) {
           InvalidateRect(hwnd,(RECT *)0x0,0);
-          AppContext_SetActive(0);
+          AppContext_SetActive((int)(0));
           return 1;
         }
       }
       current = AppContext_IsActive();
       if (current == 0) {
-        AppContext_SetActive(1);
+        AppContext_SetActive((int)(1));
       }
     }
     else if (message == 0x24) {

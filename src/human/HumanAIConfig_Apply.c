@@ -3,7 +3,7 @@
  *
  * Name      : HumanAIConfig_Apply
  * Module    : human
- * Signature : uint32_t HumanAIConfig_Apply(int32_t aiState)
+ * Signature : void HumanAIConfig_Apply(HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanAIConfig_Apply(int32_t aiState)
+void HumanAIConfig_Apply(HumanAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   int32_t intValue1;
   int32_t intValue2;
   int16_t type;
@@ -27,19 +28,19 @@ uint32_t HumanAIConfig_Apply(int32_t aiState)
   intValue2 = globalData_005690d0;
   intValue1 = *(int32_t *)(aiState + 0x14);
   if (globalData_005690d0 == 0) {
-    Warning_Show(string_No_HumanAIConfig_task_found_005384a4);
-    return 0;
+    Warning_Show((const char *)(uintptr_t)(string_No_HumanAIConfig_task_found_005384a4));
+    return;
   }
   ptrVal4 = (int32_t *)Profile_GetActive();
   if (ptrVal4 == (int32_t *)0x0) {
-    Warning_Show(string_No_active_playerprofile_found_00538484);
-    return 0;
+    Warning_Show((const char *)(uintptr_t)(string_No_active_playerprofile_found_00538484));
+    return;
   }
   intValue2 = *(int32_t *)(intValue2 + (*ptrVal4 + (*(int32_t *)(aiState + 0x3d38) + 3) * 3) * 4);
   if (intValue2 == 0) {
-    name = AIType_GetName(*(int32_t *)(aiState + 0x3d38),*ptrVal4);
-    Warning_Show(string_No_configuration_found_for_AITyp_0053844c,name);
-    return 0;
+    name = AIType_GetName((int)((int)(*(int32_t *)(aiState + 0x3d38))));
+    Warning_Show((const char *)(uintptr_t)(string_No_configuration_found_for_AITyp_0053844c), name);
+    return;
   }
   localVar_8 = (uint32_t)(int64_t)ROUND(*(float *)(intValue2 + 0x230) * 30.0);
   *(uint32_t *)(aiState + 0x3d48) = localVar_8;
@@ -79,5 +80,6 @@ uint32_t HumanAIConfig_Apply(int32_t aiState)
   if (*(int16_t *)(intValue1 + 0x1c) == type) {
     *(uint32_t *)(intValue1 + 0xd04) = *(uint32_t *)(intValue2 + 0x2a4);
   }
-  return 0;
+  return;
+
 }

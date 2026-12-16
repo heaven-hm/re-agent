@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_UpdateChase
  * Module    : vehicle
- * Signature : uint32_t CarAI_UpdateChase(int32_t aiState)
+ * Signature : int CarAI_UpdateChase(CarAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_UpdateChase(int32_t aiState)
+int CarAI_UpdateChase(CarAI * ai)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -26,18 +27,18 @@ uint32_t CarAI_UpdateChase(int32_t aiState)
   if (*(char *)(intValue1 + 0x91d) == '\0') {
     *(uint32_t *)(aiState + 0x74) = 0;
     *(uint32_t *)(aiState + 0x78) = 0;
-    return 0;
+    return (int)(0);
   }
   if ((*(int32_t *)(aiState + 0x74) != 0) &&
      (charValue4 = Human_IsDead(*(int32_t *)(aiState + 0x74)), charValue4 != '\0')) {
     *(uint32_t *)(aiState + 0x74) = 0;
     *(uint32_t *)(aiState + 0x78) = 0;
-    return 0;
+    return (int)(0);
   }
   if (*(int32_t *)(*(int32_t *)(aiState + 0x4c) + 0x2ed0) != 0) {
     *(uint32_t *)(aiState + 0x78) = 600;
     *(uint32_t *)(aiState + 0x74) = *(uint32_t *)(*(int32_t *)(aiState + 0x4c) + 0x2ed0);
-    return 1;
+    return (int)(1);
   }
   uintPtr2 = *(uint32_t **)(intValue1 + 0xaa8);
   uintPtr3 = (uint32_t *)*uintPtr2;
@@ -45,10 +46,10 @@ uint32_t CarAI_UpdateChase(int32_t aiState)
     if (uintPtr3 == (uint32_t *)0x0) {
       if (*(int32_t *)(aiState + 0x78) == 0) {
         *(uint32_t *)(aiState + 0x74) = 0;
-        return 0;
+        return (int)(0);
       }
       *(int32_t *)(aiState + 0x78) = *(int32_t *)(aiState + 0x78) + -1;
-      return 1;
+      return (int)(1);
     }
     if ((*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 0x29)) != '\0') && (*(int32_t *)uintPtr2[2] != 0)) break;
     uintPtr2 = uintPtr3;
@@ -56,5 +57,6 @@ uint32_t CarAI_UpdateChase(int32_t aiState)
   }
   *(uint32_t *)(aiState + 0x78) = 600;
   *(uint32_t *)(aiState + 0x74) = *(uint32_t *)uintPtr2[2];
-  return 1;
+  return (int)(1);
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetDurationEvent
  * Module    : sound
- * Signature : uint32_t Sound_GetDurationEvent(void)
+ * Signature : uint8_t Sound_GetDurationEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t Sound_GetDurationEvent(void)
+uint8_t Sound_GetDurationEvent(void)
 {
-  if (globalData_0054881a == -1) {
-    globalData_0054881a = TaskEvent_Alloc(0);
+  if (gSoundDurationEvent == 0xFF) {
+    gSoundDurationEvent = (uint8_t)TaskEvent_Alloc(0);
   }
-  return 0;
+  return gSoundDurationEvent;
 }

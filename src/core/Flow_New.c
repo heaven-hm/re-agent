@@ -3,7 +3,7 @@
  *
  * Name      : Flow_New
  * Module    : core
- * Signature : uint32_t Flow_New(uint32_t parent)
+ * Signature : void Flow_New(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "core.h"
 
-uint32_t Flow_New(uint32_t parent)
+void Flow_New(Task * arg1)
 {
+  uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   Task_New(parent,globalData_00567c7c,0);
-  return 0;
+  return;
+
 }

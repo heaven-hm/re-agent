@@ -20,13 +20,13 @@ long double SplineObj_GetLength(double itemId)
   int32_t byId;
   uint16_t extraOutVar;
 
-  byId = Task_FindById(itemId);
+  byId = Task_FindById((int)(itemId));
   itemId = 0.0;
   if (byId == 0) {
     return (long double)0.0;
   }
-  for (byId = Task_FindChild(byId,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))); byId != 0;
-      byId = Task_FindNext(byId,globalData_00a7a620)) {
+  for (byId = Task_FindChild((Task *)(uintptr_t)(byId), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))))); byId != 0;
+      byId = Task_FindNext((Task *)(uintptr_t)(byId), (uint16_t)(globalData_00a7a620))) {
     if (*(int32_t *)(byId + 0xf0) != 0) {
       itemId = itemId + *(float *)(*(int32_t *)(byId + 0xf0) + 0xf8);
     }

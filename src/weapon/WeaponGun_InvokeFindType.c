@@ -151,7 +151,7 @@ uint32_t WeaponGun_InvokeFindType(int32_t param1, int32_t * param2)
           *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e8)) = intValue12 + 1;
           entryOffset = intValue2 + 0x20 + intValue12 * 0x58;
         }
-        BulletHole_Place(param1 + 0x20,param1 + 0x70,intValue2,entryOffset,intValue1,0,param2[2],param2[3])
+        BulletHole_Place((const Vec3d *)(uintptr_t)(param1 + 0x20), (const Matrix *)(uintptr_t)(param1 + 0x70), (BulletHole *)(uintptr_t)(intValue2), (Hole *)(uintptr_t)(entryOffset), (HoleHit *)(uintptr_t)(intValue1), (int)(0), (void *)(uintptr_t)(param2[2]), (float)(param2[3]))
         ;
         world = Timer_GetMs();
         *(uint32_t *)(intValue2 + 0xe144) = world;
@@ -179,7 +179,7 @@ uint32_t WeaponGun_InvokeFindType(int32_t param1, int32_t * param2)
         entryOffset = entryOffset + -1;
       } while (entryOffset != 0);
     }
-    Task_Delete(intValue12);
+    Task_Delete((Task *)(uintptr_t)(intValue12));
     uintValue15 = extraOutVar;
   }
   intValue12 = Task_New(param1,((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))),0);
@@ -192,11 +192,11 @@ uint32_t WeaponGun_InvokeFindType(int32_t param1, int32_t * param2)
   world = Game_GetWorld(intValue12,param1 + 0x20,param1 + 0x70,intValue12 + 0x44ec,0,0,0,1,0,0);
   world = PolyList_New(world);
   *(uint32_t *)(intValue12 + 0xe12c) = world;
-  PolyList_SetUnusedMode(world,2);
+  PolyList_SetUnusedMode((PolyList *)(uintptr_t)(world), (int)(2));
   *(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x44e8)) = 1;
   *(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x44e0)) = 0;
   *(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x44e4)) = 0;
-  BulletHole_Place(param1 + 0x20,param1 + 0x70,intValue12,intValue12 + 0x20,intValue1,0,param2[2],param2[3])
+  BulletHole_Place((const Vec3d *)(uintptr_t)(param1 + 0x20), (const Matrix *)(uintptr_t)(param1 + 0x70), (BulletHole *)(uintptr_t)(intValue12), (Hole *)(uintptr_t)(intValue12 + 0x20), (HoleHit *)(uintptr_t)(intValue1), (int)(0), (void *)(uintptr_t)(param2[2]), (float)(param2[3]))
   ;
   world = Timer_GetMs();
   *(uint32_t *)(intValue12 + 0xe144) = world;

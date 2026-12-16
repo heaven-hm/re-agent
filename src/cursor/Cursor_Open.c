@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_Open
  * Module    : cursor
- * Signature : uint32_t Cursor_Open(void)
+ * Signature : void Cursor_Open(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "cursor.h"
 
-uint32_t Cursor_Open(void)
+void Cursor_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -31,5 +31,6 @@ uint32_t Cursor_Open(void)
   rootType = Screen_GetDrawEvent(Cursor_Draw);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bc60) & 0xFFFFULL))),rootType);
   AppMain_AddWinProcCallback(Cursor_WinProc);
-  return 0;
+  return;
+
 }

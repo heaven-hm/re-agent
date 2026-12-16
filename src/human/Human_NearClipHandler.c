@@ -3,7 +3,7 @@
  *
  * Name      : Human_NearClipHandler
  * Module    : human
- * Signature : uint32_t Human_NearClipHandler(int32_t human, uint32_t arg)
+ * Signature : void Human_NearClipHandler(Human * h, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Human_NearClipHandler(int32_t human, uint32_t arg)
+void Human_NearClipHandler(Human * h, void * arg2)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t get;
   int32_t currentCamera;
   uint32_t nearClipEvent;
@@ -30,21 +32,22 @@ uint32_t Human_NearClipHandler(int32_t human, uint32_t arg)
   currentCamera = Viewport_GetCurrentCamera();
   if (((*(int32_t *)(currentCamera + 0x54) != get) || (**(int32_t **)(get + 0x68) != human)) ||
      (*(int32_t *)(get + 0xe8) != 1)) {
-    Human_WakeIfVisible(human);
+    Human_WakeIfVisible((Human *)(uintptr_t)(human));
     nearClipEvent = QCube_GetNearClipEvent();
     type = BoneDynCubeObj_GetType();
     (*(CodePointer *)(&globalData_00a96ae0)[(nearClipEvent & 0xff) * 0x180 + (type & 0xffff)])(human,arg);
-    get = WeaponSlots_Get(human + 0x4c4,0);
+    get = WeaponSlots_Get((Task **)(uintptr_t)(human + 0x4c4), (int)(0));
     if (get != 0) {
       stackBytes_48[0] = 0;
       nearClipEvent = Gun_GetEvent2();
       (*(CodePointer *)(&globalData_00a96ae0)[(nearClipEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(human + 0x1c)])
                 (human,stackBytes_48);
-      Weapon_Move(get,stackBytes_40,stackBytes_28);
+      Weapon_Move((Task *)(uintptr_t)(get), (Vec3d *)(uintptr_t)(stackBytes_40), (Matrix *)(uintptr_t)(stackBytes_28));
       nearClipEvent = QCube_GetNearClipEvent();
       type = RigidDynCubeObj_GetType();
       (*(CodePointer *)(&globalData_00a96ae0)[(nearClipEvent & 0xff) * 0x180 + (type & 0xffff)])(get,arg);
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_Shutdown
  * Module    : render
- * Signature : uint32_t QVertex_Shutdown(void)
+ * Signature : void QVertex_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "render.h"
 
-uint32_t QVertex_Shutdown(void)
+void QVertex_Shutdown(void)
 {
   QVertex_ShutdownDriver();
-  RenderMode_DeleteMethod(globalData_00a84a54);
-  return 0;
+  RenderMode_DeleteMethod((int)(globalData_00a84a54));
+  return;
+
 }

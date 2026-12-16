@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_Shutdown
  * Module    : sortrender
- * Signature : uint32_t SortRender_Shutdown(void)
+ * Signature : void SortRender_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sortrender.h"
 
-uint32_t SortRender_Shutdown(void)
+void SortRender_Shutdown(void)
 {
-  Primitive_Unregister(globalData_00943e48);
-  return 0;
+  Primitive_Unregister((int)(globalData_00943e48));
+  return;
+
 }

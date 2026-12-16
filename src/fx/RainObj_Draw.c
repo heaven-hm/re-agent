@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Draw
  * Module    : fx
- * Signature : uint32_t RainObj_Draw(int32_t prim)
+ * Signature : void RainObj_Draw(RainPrim * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_Draw(int32_t prim)
+void RainObj_Draw(RainPrim * arg1)
 {
+  int32_t prim = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t intValue1;
   float * floatPtr2;
   uint32_t * uintPtr3;
@@ -60,7 +61,7 @@ uint32_t RainObj_Draw(int32_t prim)
             localVar_28 = (double)((floatPtr2[8] + floatPtr2[2] + (float)doublePtr4[1]) -
                                *(float *)(intValue1 + 0x2c5c));
             Line3D_Draw2
-                      (&localVar_20,&localVar_38,&localVar_44,0,&localVar_44,floatPtr2[9] * *(float *)(doublePtr4 + 2))
+                      ((const Vec3d *)(uintptr_t)(&localVar_20), (const Vec3d *)(uintptr_t)(&localVar_38), (const float *)(uintptr_t)(&localVar_44), (float)(0), (const float *)(uintptr_t)(&localVar_44), (float)(floatPtr2[9] * *(float *)(doublePtr4 + 2)))
             ;
             localVar_58 = localVar_58 + 1;
             uintPtr3 = uintPtr3 + 1;
@@ -73,5 +74,6 @@ uint32_t RainObj_Draw(int32_t prim)
     } while (localVar_50 != 0);
     localVar_4c = localVar_4c + -1;
   } while (localVar_4c != 0);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Game_Init
  * Module    : core
- * Signature : uint32_t Game_Init(void)
+ * Signature : void Game_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Game_Init(void)
+void Game_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -42,16 +42,16 @@ uint32_t Game_Init(void)
   TaskType_SetHandler(globalData_0057b1a2,0,LevelStart);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),1,Game_RunHandler);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),2,LevelQuit);
-  globalData_0057ba9c = QTaskList_New(0x200);
-  globalData_0057baa0 = QTaskList_New(0x40);
-  globalData_0057baa4 = QTaskList_New(0x100);
-  globalData_0057baa8 = QTaskList_New(0x100);
-  globalData_0057baac = QTaskList_New(0x10);
-  globalData_0057bab0 = QTaskList_New(0x80);
-  Vehicle_SetTaskList(globalData_0057baac);
-  Script_RegisterConstant(string_GAME_FREQUENCY_00539670,0x1e);
-  Script_RegisterRealConstant(string_WORLD_METER_00539664,&globalData_00539558);
-  Script_RegisterRealConstant(string_MATH_PI_0053965c,&globalData_00539550);
+  globalData_0057ba9c = QTaskList_New((int)(0x200));
+  globalData_0057baa0 = QTaskList_New((int)(0x40));
+  globalData_0057baa4 = QTaskList_New((int)(0x100));
+  globalData_0057baa8 = QTaskList_New((int)(0x100));
+  globalData_0057baac = QTaskList_New((int)(0x10));
+  globalData_0057bab0 = QTaskList_New((int)(0x80));
+  Vehicle_SetTaskList((void *)(uintptr_t)(globalData_0057baac));
+  Script_RegisterConstant((const char *)(uintptr_t)(string_GAME_FREQUENCY_00539670), (int)(0x1e));
+  Script_RegisterRealConstant((const char *)(uintptr_t)(string_WORLD_METER_00539664), (double *)(uintptr_t)(&globalData_00539558));
+  Script_RegisterRealConstant((const char *)(uintptr_t)(string_MATH_PI_0053965c), (double *)(uintptr_t)(&globalData_00539550));
   Script_RegisterFunction(string_Game_SetMission_0053964c,Game_SetMission,0,1);
   Script_RegisterFunction(string_Game_UpdateVolume_00539638,Game_UpdateVolume,0,0);
   Script_RegisterFunction(string_Game_DisablePlayerInput_00539620,Game_DisablePlayerInput,0,0);
@@ -61,8 +61,9 @@ uint32_t Game_Init(void)
   Script_RegisterFunction(string_Game_EnableMusic_005395cc,Game_EnableMusic,0,0);
   Script_RegisterFunction(string_Game_DisableMusic_005395b8,Game_DisableMusic,0,0);
   Script_RegisterFunction(string_Game_CutsceneDelete_005395a4,Game_CutsceneDelete,0,1);
-  HandiCamFilter_SetFont(string_LOCAL_computer_font1_fnt_00539588,0x75,0x14);
-  HandiCamFilter_SetSprite(string_LOCAL_common_sprites_battery_spr_00539564,4,2);
-  BandFilter_SetFont(string_LOCAL_computer_font1_fnt_00539588,0x3f666666,0x3e4ccccd,0xc2480000,0);
-  return 0;
+  HandiCamFilter_SetFont((const char *)(uintptr_t)(string_LOCAL_computer_font1_fnt_00539588), (int)(0x75), (int)(0x14));
+  HandiCamFilter_SetSprite((const char *)(uintptr_t)(string_LOCAL_common_sprites_battery_spr_00539564), (int)(4), (int)(2));
+  BandFilter_SetFont((const char *)(uintptr_t)(string_LOCAL_computer_font1_fnt_00539588), (float)(0x3f666666), (float)(0x3e4ccccd), (float)(0xc2480000), (float)(0));
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_CheckLanguage
  * Module    : menu
- * Signature : uint32_t MenuManager_CheckLanguage(int32_t minimap)
+ * Signature : void MenuManager_CheckLanguage(MenuManager * mm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_CheckLanguage(int32_t minimap)
+void MenuManager_CheckLanguage(MenuManager * mm)
 {
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
   int32_t intValue1;
   int32_t loadEvent;
   int32_t language;
@@ -30,7 +31,8 @@ uint32_t MenuManager_CheckLanguage(int32_t minimap)
   language = Profile_GetLanguage();
   *(int32_t *)(uintptr_t)(int64_t)((minimap + 0x27e4)) = language;
   if (language != intValue1) {
-    MenuManager_Refresh(minimap,1);
+    MenuManager_Refresh((MenuManager *)(uintptr_t)(minimap), (int)(1));
   }
-  return 0;
+  return;
+
 }

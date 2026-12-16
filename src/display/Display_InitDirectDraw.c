@@ -97,7 +97,7 @@ uint32_t Display_InitDirectDraw(void)
       if (intValue3 != 0) {
         Game_DataSymbolLoad();
         DDraw_GetErrorString();
-        Error_Show();
+        Error_Show((const char *)(uintptr_t)(""));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -106,7 +106,7 @@ uint32_t Display_InitDirectDraw(void)
       if (intValue3 != 0) {
         Game_DataSymbolLoad();
         DDraw_GetErrorString();
-        Error_Show();
+        Error_Show((const char *)(uintptr_t)(""));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );

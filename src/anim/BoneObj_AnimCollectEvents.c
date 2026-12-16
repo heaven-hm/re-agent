@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimCollectEvents
  * Module    : anim
- * Signature : int32_t BoneObj_AnimCollectEvents(int32_t eventId, int32_t num, uint32_t * bone, int32_t inst, double from, double targetOffset)
+ * Signature : int BoneObj_AnimCollectEvents(BoneEvent * ev, int n, Bone * arg3, AnimInst * arg4, float arg5, float to)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,14 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_AnimCollectEvents(int32_t eventId, int32_t num, uint32_t * bone, int32_t inst, double from, double targetOffset)
+int BoneObj_AnimCollectEvents(BoneEvent * ev, int n, Bone * arg3, AnimInst * arg4, float arg5, float to)
 {
+  int32_t eventId = (int32_t)igi_guest_addr((const void *)(ev));
+  int32_t num = (int32_t)(n);
+  uint32_t * bone = (uint32_t *)igi_ptr((uintptr_t)(arg3));
+  int32_t inst = (int32_t)igi_guest_addr((const void *)(arg4));
+  double from = (double)(arg5);
+  double targetOffset = (double)(to);
   int32_t * ptrVal1;
   int32_t intValue2;
   bool byteValue3;
@@ -44,7 +50,7 @@ int32_t BoneObj_AnimCollectEvents(int32_t eventId, int32_t num, uint32_t * bone,
       uintPtr4 = (uint32_t *)(eventId + 8 + num * 0x1c);
       do {
         if (from < *floatPtr5) {
-          return num;
+          return (int)(num);
         }
         if ((localVar_c == from) && (*floatPtr5 == localVar_c)) {
 label_004d4eb7:
@@ -65,10 +71,11 @@ label_004d4eb7:
         intValue6 = intValue6 + 1;
         floatPtr5 = floatPtr5 + 6;
         if (intValue2 <= intValue6) {
-          return num;
+          return (int)(num);
         }
       } while( true );
     }
   }
-  return num;
+  return (int)(num);
+
 }

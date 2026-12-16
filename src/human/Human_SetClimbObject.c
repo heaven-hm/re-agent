@@ -20,11 +20,11 @@ uint32_t Human_SetClimbObject(int32_t human, int32_t task)
   uint32_t uintValue1;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4))))));
     *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) = 0;
   }
   if (task != 0) {
-    uintValue1 = TaskRef_Add(task);
+    uintValue1 = TaskRef_Add((Task *)(uintptr_t)(task));
     *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) = uintValue1;
   }
   return 0;

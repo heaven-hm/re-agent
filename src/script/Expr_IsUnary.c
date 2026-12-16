@@ -3,7 +3,7 @@
  *
  * Name      : Expr_IsUnary
  * Module    : script
- * Signature : uint32_t Expr_IsUnary(uint32_t opcode)
+ * Signature : int Expr_IsUnary(int op)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,17 @@
  */
 #include "script.h"
 
-uint32_t Expr_IsUnary(uint32_t opcode)
+int Expr_IsUnary(int op)
 {
+  uint32_t opcode = (uint32_t)(op);
   switch(igi_float_bits(opcode)) {
   case 1077936128u:
   case 1082130432u:
   case 0xd:
   case 0x14:
-    return 1;
+    return (int)(1);
   default:
-    return 0;
+    return (int)(0);
   }
+
 }

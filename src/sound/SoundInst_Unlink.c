@@ -3,7 +3,7 @@
  *
  * Name      : SoundInst_Unlink
  * Module    : sound
- * Signature : uint32_t SoundInst_Unlink(int32_t * text, int32_t * list)
+ * Signature : void SoundInst_Unlink(SoundInst * s, SoundInst ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t SoundInst_Unlink(int32_t * text, int32_t * list)
+void SoundInst_Unlink(SoundInst * s, SoundInst ** arg2)
 {
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
+  int32_t * list = (int32_t *)igi_ptr((uintptr_t)(arg2));
   if (((int32_t *)igi_ptr((uintptr_t)(text[1]))) != (int32_t *)0x0) {
     *((int32_t *)igi_ptr((uintptr_t)(text[1]))) = *text;
   }
@@ -26,5 +28,6 @@ uint32_t SoundInst_Unlink(int32_t * text, int32_t * list)
   if (((int32_t *)igi_ptr((uintptr_t)(*list))) == text) {
     *list = text[1];
   }
-  return 0;
+  return;
+
 }

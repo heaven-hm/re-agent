@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_NewEvent
  * Module    : human
- * Signature : int32_t * HumanAI_NewEvent(int32_t aiState, int32_t * matrix)
+ * Signature : AIEvent * HumanAI_NewEvent(HumanAI * ai, AIMessage * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-int32_t * HumanAI_NewEvent(int32_t aiState, int32_t * matrix)
+AIEvent * HumanAI_NewEvent(HumanAI * ai, AIMessage * m)
 {
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(m));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -24,9 +26,9 @@ int32_t * HumanAI_NewEvent(int32_t aiState, int32_t * matrix)
 
   ptrVal1 = *((int32_t **)igi_ptr((uintptr_t)((aiState + 0x810))));
   if ((*ptrVal1 == 0) || (ptrVal1 == (int32_t *)0x0)) {
-    return (int32_t *)0x0;
+    return (AIEvent *)((int32_t *)0x0);
   }
-  List_Remove(ptrVal1);
+  List_Remove((Node *)(uintptr_t)(ptrVal1));
   ptrVal1[1] = 0;
   *ptrVal1 = 0;
   ptrVal1[2] = *matrix;
@@ -44,16 +46,17 @@ int32_t * HumanAI_NewEvent(int32_t aiState, int32_t * matrix)
     ptrVal1[0xb] = 0;
   }
   else {
-    intValue2 = TaskRef_Add(matrix[6]);
+    intValue2 = TaskRef_Add((Task *)(uintptr_t)(matrix[6]));
     ptrVal1[0xb] = intValue2;
   }
   if (matrix[5] == 0) {
     ptrVal1[10] = 0;
   }
   else {
-    intValue2 = TaskRef_Add(matrix[5]);
+    intValue2 = TaskRef_Add((Task *)(uintptr_t)(matrix[5]));
     ptrVal1[10] = intValue2;
   }
   *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) = *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) + 1;
-  return ptrVal1;
+  return (AIEvent *)(ptrVal1);
+
 }

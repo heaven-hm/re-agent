@@ -3,7 +3,7 @@
  *
  * Name      : Mtp_FindChunk
  * Module    : misc
- * Signature : uint32_t * Mtp_FindChunk(int32_t file, uint32_t itemId, uint32_t * size)
+ * Signature : void * Mtp_FindChunk(const void * arg1, unsigned int id, unsigned int * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t * Mtp_FindChunk(int32_t file, uint32_t itemId, uint32_t * size)
+void * Mtp_FindChunk(const void * arg1, unsigned int id, unsigned int * arg3)
 {
+  int32_t file = (int32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t itemId = (uint32_t)(id);
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg3));
   uint32_t * uintPtr1;
   uint32_t uintValue2;
   uint32_t uintValue3;
@@ -31,7 +34,7 @@ uint32_t * Mtp_FindChunk(int32_t file, uint32_t itemId, uint32_t * size)
         uintValue2 = uintPtr1[1];
         *size = (uintValue2 & 0xff0000 | uintValue2 >> 0x10) >> 8 | (uintValue2 & 0xff00 | uintValue2 << 0x10) << 8;
       }
-      return uintPtr1 + 2;
+      return (void *)(uintPtr1 + 2);
     }
     uintValue3 = uintPtr1[1];
     uintPtr1 = (uint32_t *)((int32_t)uintPtr1 +
@@ -42,5 +45,6 @@ uint32_t * Mtp_FindChunk(int32_t file, uint32_t itemId, uint32_t * size)
     uintValue3 = *uintPtr1;
     uintValue3 = (uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 | (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8;
   }
-  return (uint32_t *)0x0;
+  return (void *)((uint32_t *)0x0);
+
 }

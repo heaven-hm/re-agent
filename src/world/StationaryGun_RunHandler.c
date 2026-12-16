@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_RunHandler
  * Module    : world
- * Signature : uint32_t StationaryGun_RunHandler(int32_t object)
+ * Signature : void StationaryGun_RunHandler(StatGun * o)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_RunHandler(int32_t object)
+void StationaryGun_RunHandler(StatGun * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
   int32_t * ptrVal2;
   float floatValue3;
@@ -46,22 +47,22 @@ uint32_t StationaryGun_RunHandler(int32_t object)
           *(float *)(object + 0x1f8) = floatValue1;
         }
       }
-      StationaryGun_Fire(object,0);
+      StationaryGun_Fire((StatGun *)(uintptr_t)(object), (char)(0));
     }
     else {
       *(float *)(object + 0x1f8) =
            *(float *)(frames + 0x1b4) * 3.1415927 + *(float *)(object + 0x1f8);
       *(float *)(object + 0x1fc) =
            -(*(float *)(frames + 0x1b0) * 3.1415927) + *(float *)(object + 0x1fc);
-      StationaryGun_Clamp(object);
+      StationaryGun_Clamp((StatGun *)(uintptr_t)(object));
       floatValue1 = *(float *)(frames + 0x1c8);
       *(float *)(object + 0x200) = *(float *)(object + 0x1f8) + *(float *)(object + 0x1f0);
       *(float *)(object + 0x204) = *(float *)(object + 0x1fc) + *(float *)(object + 500);
       *(float *)(object + 0x1f0) = *(float *)(object + 0x1f0) * 0.9;
       *(float *)(object + 500) = *(float *)(object + 500) * 0.9;
-      StationaryGun_Fire(object,floatValue1 != 0.0);
+      StationaryGun_Fire((StatGun *)(uintptr_t)(object), (char)(floatValue1 != 0.0));
     }
-    StationaryGun_Aim(object,object + 0x70);
+    StationaryGun_Aim((StatGun *)(uintptr_t)((StatGun *)(object)));
     uintPtr7 = *(uint32_t **)(object + 8);
     if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
       do {
@@ -82,5 +83,6 @@ uint32_t StationaryGun_RunHandler(int32_t object)
       } while (uintPtr7 != (uint32_t *)0x0);
     }
   }
-  return 0;
+  return;
+
 }

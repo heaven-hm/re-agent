@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Shutdown
  * Module    : transparencylist
- * Signature : uint32_t TransparencyList_Shutdown(void)
+ * Signature : void TransparencyList_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "transparencylist.h"
 
-uint32_t TransparencyList_Shutdown(void)
+void TransparencyList_Shutdown(void)
 {
-  TaskType_Free(globalData_0054f884);
-  Primitive_Unregister(globalData_00c28f90);
-  Primitive_Unregister(globalData_00c28f94);
-  return 0;
+  TaskType_Free((uint16_t)(globalData_0054f884));
+  Primitive_Unregister((int)(globalData_00c28f90));
+  Primitive_Unregister((int)(globalData_00c28f94));
+  return;
+
 }

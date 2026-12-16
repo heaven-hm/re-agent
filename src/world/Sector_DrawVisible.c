@@ -24,7 +24,7 @@ uint32_t Sector_DrawVisible(int32_t param1, uint32_t * param2, uint32_t * param3
     _globalData_00b16c64 = param3[1];
     globalData_0054843c = 1;
   }
-  Scene_SetBounds(&globalData_00bcaba0,param2,param3);
+  Scene_SetBounds((Scene *)(uintptr_t)(&globalData_00bcaba0), (const float *)(uintptr_t)(param2), (const float *)(uintptr_t)(param3));
   (**(CodePointer **)(&globalData_00a982e0 + (globalData_00548694 & 0xffff) * 4))(param1,0);
   return 0;
 }

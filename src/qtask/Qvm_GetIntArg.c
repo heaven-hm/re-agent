@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_GetIntArg
  * Module    : qtask
- * Signature : uint32_t Qvm_GetIntArg(uint32_t args, uint32_t index)
+ * Signature : int Qvm_GetIntArg(QvmArgs * arg1, int arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,14 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_GetIntArg(uint32_t args, uint32_t index)
+int Qvm_GetIntArg(QvmArgs * arg1, int arg2)
 {
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t index = (uint32_t)(arg2);
   uint32_t localVar_4;
 
   localVar_4 = 0;
-  Qvm_GetArg(&localVar_4,4,args,index,1);
-  return localVar_4;
+  Qvm_GetArg((void *)(uintptr_t)(&localVar_4), (int)(4), (QvmArgs *)(uintptr_t)(args), (int)(index), (int)(1));
+  return (int)(localVar_4);
+
 }

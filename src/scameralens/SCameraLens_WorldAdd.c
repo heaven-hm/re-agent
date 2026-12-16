@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_WorldAdd
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_WorldAdd(int32_t length, int32_t arg)
+ * Signature : void SCameraLens_WorldAdd(SCameraLens * l, void ** arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_WorldAdd(int32_t length, int32_t arg)
+void SCameraLens_WorldAdd(SCameraLens * l, void ** arg2)
 {
+  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -29,7 +31,7 @@ uint32_t SCameraLens_WorldAdd(int32_t length, int32_t arg)
   double stackDouble_8;
 
   intValue2 = *(int32_t *)(length + 0x25d0);
-  Model_GetPoint(&stackDouble_18,intValue2,0);
+  Model_GetPoint((int *)(uintptr_t)(&stackDouble_18), (ModelTask *)(uintptr_t)(intValue2), (int)(0));
   stackDouble_18 = stackDouble_18 + *(double *)(intValue2 + 0x20);
   stackDouble_10 = stackDouble_10 + *(double *)(intValue2 + 0x28);
   stackDouble_8 = stackDouble_8 + *(double *)(intValue2 + 0x30);
@@ -76,5 +78,6 @@ uint32_t SCameraLens_WorldAdd(int32_t length, int32_t arg)
       uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

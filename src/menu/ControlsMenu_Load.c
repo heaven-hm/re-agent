@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Load
  * Module    : menu
- * Signature : uint32_t ControlsMenu_Load(int32_t cameraMode)
+ * Signature : void ControlsMenu_Load(ControlsMenu * cm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_Load(int32_t cameraMode)
+void ControlsMenu_Load(ControlsMenu * cm)
 {
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
   int32_t * ptrVal1;
   int32_t keys;
   int32_t actionCount;
@@ -36,14 +37,13 @@ uint32_t ControlsMenu_Load(int32_t cameraMode)
   if (0 < actionCount) {
     uintPtr9 = (uint32_t *)(cameraMode + 0x54);
     do {
-      binding = ControlsMenu_FindBinding(intValue10);
+      binding = ControlsMenu_FindBinding((int)(intValue10));
       key = ControlsMenu_FindKey
-                        (*(uint32_t *)(keys + binding * 0xc + 4),
-                         *(uint32_t *)(keys + 8 + binding * 0xc));
-      Config_GetAction(intValue10,0,&cameraMode);
-      string = MenuManager_GetString(*(uint32_t *)(loadEvent + 0x44),cameraMode);
-      Text_SetString(*uintPtr9,string);
-      ControlsMenu_SetBinding(loadEvent,intValue10,key);
+                        ((int)(*(uint32_t *)(keys + binding * 0xc + 4)), (int)(*(uint32_t *)(keys + 8 + binding * 0xc)));
+      Config_GetAction((int)(intValue10), (int *)(uintptr_t)(0), (const char **)(uintptr_t)(&cameraMode));
+      string = MenuManager_GetString((MenuManager *)(uintptr_t)(*(uint32_t *)(loadEvent + 0x44)), (const char *)(uintptr_t)(cameraMode));
+      Text_SetString((Text *)(uintptr_t)(*uintPtr9), (const char *)(uintptr_t)(string));
+      ControlsMenu_SetBinding((ControlsMenu *)(uintptr_t)(loadEvent), (int)(intValue10), (int)(key));
       intValue10 = intValue10 + 1;
       uintPtr9 = uintPtr9 + 1;
     } while (intValue10 < actionCount);
@@ -68,5 +68,6 @@ uint32_t ControlsMenu_Load(int32_t cameraMode)
       uintPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uintPtr11 != (uint32_t *)0x0);
   }
-  return 0;
+  return;
+
 }

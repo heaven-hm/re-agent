@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_GetDetectMask
  * Module    : scamera
- * Signature : uint32_t SCamera_GetDetectMask(void)
+ * Signature : int SCamera_GetDetectMask(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_GetDetectMask(void)
+int SCamera_GetDetectMask(void)
 {
-  return globalData_0057c198;
+  return (int)(globalData_0057c198);
+
 }

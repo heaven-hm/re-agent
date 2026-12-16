@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Init
  * Module    : misc
- * Signature : uint32_t PatrolRoute_Init(uint32_t * result, uint32_t itemId, uint32_t start)
+ * Signature : void PatrolRoute_Init(PatrolRoute * r, int id, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,28 @@
  */
 #include "misc.h"
 
-uint32_t PatrolRoute_Init(uint32_t * result, uint32_t itemId, uint32_t start)
+void PatrolRoute_Init(PatrolRoute * r, int id, int arg3)
 {
+  uint32_t * result = (uint32_t *)igi_ptr((uintptr_t)(r));
+  uint32_t itemId = (uint32_t)(id);
+  uint32_t start = (uint32_t)(arg3);
   uint32_t find;
   int32_t type;
 
-  find = PatrolPath_Find(itemId);
+  find = PatrolPath_Find((int)(itemId));
   *result = find;
   result[2] = 0;
   result[4] = 0;
   *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)result + 0x15)) = 1;
   *((uint8_t *)igi_ptr((uintptr_t)((result + 5)))) = 0;
   result[6] = 0xffffffff;
-  find = PatrolRoute_Seek(result,start);
+  find = PatrolRoute_Seek((PatrolRoute *)(uintptr_t)(result), (int)(start));
   result[1] = find;
-  type = PatrolPathCommand_GetType(find);
+  type = PatrolPathCommand_GetType((PatrolCommand *)(uintptr_t)(find));
   if (type == 6) {
-    find = PatrolRoute_Next(result);
+    find = PatrolRoute_Next((PatrolRoute *)(uintptr_t)(result));
     result[1] = find;
   }
-  return 0;
+  return;
+
 }

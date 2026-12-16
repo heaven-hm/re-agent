@@ -190,7 +190,7 @@ uint32_t Coll_DropPointsEx(int32_t param1, int32_t param2, uint32_t * param3, in
   if (0x10 < intValue6) {
     intValue6 = 0x10;
   }
-  uintValue4 = Coll_Descend(param1,&localVar_68,&localVar_68,param3,intValue6);
+  uintValue4 = Coll_Descend((Terrain *)(uintptr_t)(param1), (CollCursor *)(uintptr_t)(&localVar_68), (CollCursor *)(uintptr_t)(&localVar_68), (const Vec3d *)(uintptr_t)(param3), (int)(intValue6));
   _local_14 = ((uint64_t)(((uint64_t)(uintValue4) << 32) | ((uint64_t)(localVar_14) & 0xFFFFFFFFULL)));
   if ((param8 & 0x7fffffff) != 0) {
     Coll_LinesEx(param1,param2,param3,localVar_350,param4,param6,param7,param8 & 0x7fffffff,
@@ -207,7 +207,7 @@ uint32_t Coll_DropPointsEx(int32_t param1, int32_t param2, uint32_t * param3, in
       }
       intValue6 = (int32_t)localVar_c;
       localVar_c = (int64_t)ROUND(*doublePtr8);
-      intValue6 = Coll_VerticalHit(localVar_d8,&localVar_68,param5 + -2,0.0 < *doublePtr8,intValue6,stackInt_10,1);
+      intValue6 = Coll_VerticalHit((CollHit *)(uintptr_t)(localVar_d8), (CollCursor *)(uintptr_t)(&localVar_68), (const Vec3d *)(uintptr_t)(param5 + -2), (int)(0.0 < *doublePtr8), (int)(intValue6), (int)(stackInt_10), (int)(1));
       if (intValue6 != 0) {
         if (*(int32_t *)(doublePtr3 + 8) != 0) {
           doubleValue1 = *param5 - localVar_c0;

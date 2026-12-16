@@ -27,13 +27,13 @@ uint32_t AppMain_AddWinProcCallback(uint32_t callback)
       (&globalData_005c8d30)[intValue2 * 3] = callback;
       (&globalData_005c8d2c)[intValue2 * 3] = 0;
       (&globalData_005c8d28)[intValue2 * 3] = 0;
-      List_AddTail(&globalData_005c8df0,&globalData_005c8d28 + intValue2 * 3);
+      List_AddTail((List *)(uintptr_t)(&globalData_005c8df0), (Node *)(uintptr_t)(&globalData_005c8d28 + intValue2 * 3));
       return 0;
     }
     ptrVal1 = ptrVal1 + 3;
     intValue2 = intValue2 + 1;
   } while ((int32_t)ptrVal1 < 0x5c8df0);
-  Error_Show(string_Failed_to_register_WinProc_callb_00541d70);
+  Error_Show((const char *)(uintptr_t)(string_Failed_to_register_WinProc_callb_00541d70));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

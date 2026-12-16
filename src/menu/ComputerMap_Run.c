@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Run
  * Module    : menu
- * Signature : uint32_t ComputerMap_Run(int32_t map)
+ * Signature : void ComputerMap_Run(ComputerMap * arg1)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_Run(int32_t map)
+void ComputerMap_Run(ComputerMap * arg1)
 {
+  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
   int32_t * ptrVal1;
   float floatValue2;
   uint32_t camera;
@@ -46,21 +47,21 @@ uint32_t ComputerMap_Run(int32_t map)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  ComputerMap_Trace(map);
-  ComputerMap_DropCamera(map);
+  ComputerMap_Trace((ComputerMap *)(uintptr_t)(map));
+  ComputerMap_DropCamera((ComputerMap *)(uintptr_t)(map));
   ComputerMap_ClampCamera(map);
   hour = (long double)LevelFlow_GetHour(0);
-  frame = Screen_GetFrame(map,(float)hour);
+  frame = Screen_GetFrame();
   Camera_Set(camera,&globalData_005bdd78,map + 0x20,*(uint32_t *)(map + 0x70),0x3f800000,
                      0x43960000,frame);
   if (*(int32_t *)(map + 0x7c) == 0) {
     *(uint32_t *)(map + 0x78) = 0x3dcccccd;
     camera = Game_GetRandom();
-    hour = (long double)Random_Float(camera);
+    hour = (long double)Random_Float((Random *)(uintptr_t)(camera));
     *(uint32_t *)(map + 0x7c) = 0xf;
     *(float *)(map + 0x78) = (float)(hour * (long double)0.4 + (long double)*(float *)(map + 0x78))
     ;
-    camera = Game_GetRandom(0x4b);
+    camera = Game_GetRandom();
     intValue6 = Random_Int(camera);
     *(int32_t *)(map + 0x7c) = *(int32_t *)(map + 0x7c) + intValue6;
   }
@@ -69,6 +70,7 @@ uint32_t ComputerMap_Run(int32_t map)
   }
   floatValue2 = *(float *)(map + 0x78) - 0.033333335;
   *(float *)(map + 0x78) = floatValue2;
-  LineFilter_SetLevel(*(uint32_t *)(map + 0x74),floatValue2);
-  return 0;
+  LineFilter_SetLevel((LineFilter *)(uintptr_t)(*(uint32_t *)(map + 0x74)), (float)(floatValue2));
+  return;
+
 }

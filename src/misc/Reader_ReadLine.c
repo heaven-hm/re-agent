@@ -3,7 +3,7 @@
  *
  * Name      : Reader_ReadLine
  * Module    : misc
- * Signature : uint32_t Reader_ReadLine(uint32_t * result)
+ * Signature : int Reader_ReadLine(Reader * r)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t Reader_ReadLine(uint32_t * result)
+int Reader_ReadLine(Reader * r)
 {
+  uint32_t * result = (uint32_t *)igi_ptr((uintptr_t)(r));
   int32_t intValue1;
   char charValue2;
   char * charPtr3;
@@ -24,10 +25,10 @@ uint32_t Reader_ReadLine(uint32_t * result)
 
   charValue2 = *((char *)igi_ptr((uintptr_t)(*result)));
   if (((charValue2 != '\0') && (charValue2 != '\n')) && (charValue2 != '\r')) {
-    return 1;
+    return (int)(1);
   }
   if ((int32_t)result[4] <= (int32_t)result[5]) {
-    return 0;
+    return (int)(0);
   }
   intValue4 = 0;
   if (0 < globalData_00a969c4 + -2) {
@@ -64,7 +65,7 @@ label_004bf13f:
   charPtr3 = ((char *)igi_ptr((uintptr_t)(result[1])));
   *result = charPtr3;
   if (*charPtr3 == '\0') {
-    return 1;
+    return (int)(1);
   }
   do {
     charValue2 = charPtr3[intValue1];
@@ -85,12 +86,12 @@ label_004bf13f:
     if ((charPtr3[intValue1] == '/') && (charPtr3[intValue1 + 1] == '/')) {
 label_004bf1a2:
       charPtr3[intValue1] = '\0';
-      return 1;
+      return (int)(1);
     }
     intValue4 = intValue1 + 1;
     intValue1 = intValue1 + 1;
     if (charPtr3[intValue4] == '\0') {
-      return 1;
+      return (int)(1);
     }
   } while( true );
 label_004bf093:
@@ -107,7 +108,7 @@ label_004bf0be:
       charPtr3 = ((char *)igi_ptr((uintptr_t)(result[1])));
       *result = charPtr3;
       if (*charPtr3 == '\0') {
-        return 1;
+        return (int)(1);
       }
       do {
         charValue2 = charPtr3[intValue1];
@@ -129,7 +130,7 @@ label_004bf0be:
         intValue4 = intValue1 + 1;
         intValue1 = intValue1 + 1;
         if (charPtr3[intValue4] == '\0') {
-          return 1;
+          return (int)(1);
         }
       } while( true );
     }
@@ -140,4 +141,5 @@ label_004bf0a3:
   if ((int32_t)result[4] <= result[5] + intValue4) goto label_004bf0be;
   charValue2 = *((char *)igi_ptr((uintptr_t)((result[7] + result[5] + intValue4))));
   goto label_004bf093;
+
 }

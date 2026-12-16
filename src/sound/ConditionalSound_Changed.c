@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Changed
  * Module    : sound
- * Signature : uint32_t ConditionalSound_Changed(int32_t section)
+ * Signature : void ConditionalSound_Changed(ConditionalSound * cs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalSound_Changed(int32_t section)
+void ConditionalSound_Changed(ConditionalSound * cs)
 {
-  VarString_Bind(section + 0x20,section);
-  return 0;
+  int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cs)))));
+  VarString_Bind((VarString *)(uintptr_t)(section + 0x20), (Task *)(uintptr_t)(section));
+  return;
+
 }

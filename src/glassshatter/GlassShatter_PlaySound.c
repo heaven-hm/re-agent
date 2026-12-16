@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_PlaySound
  * Module    : glassshatter
- * Signature : uint32_t GlassShatter_PlaySound(uint32_t position)
+ * Signature : void GlassShatter_PlaySound(Vec3d * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,19 @@
  */
 #include "glassshatter.h"
 
-uint32_t GlassShatter_PlaySound(uint32_t position)
+void GlassShatter_PlaySound(Vec3d * pos)
 {
+  uint32_t position = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pos)))));
   uint32_t random;
   int32_t intValue2;
 
-  random = Game_GetRandom(3);
+  random = Game_GetRandom();
   intValue2 = Random_Int(random);
   random = Level_GetDynamic(string_glass_crush_1_0053c880 + intValue2 * 0x20);
   intValue2 = Sound_Play(random);
   if (intValue2 != 0) {
-    Sound_SetPos(intValue2,position);
+    Sound_SetPos((Task *)(uintptr_t)(intValue2), (Vec3d *)(uintptr_t)(position));
   }
-  return 0;
+  return;
+
 }

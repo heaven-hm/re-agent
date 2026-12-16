@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Run
  * Module    : world
- * Signature : uint32_t ElevatorFloorIndicator_Run(int32_t filePtr)
+ * Signature : void ElevatorFloorIndicator_Run(ElevatorFloorIndicator * f)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t ElevatorFloorIndicator_Run(int32_t filePtr)
+void ElevatorFloorIndicator_Run(ElevatorFloorIndicator * f)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;
@@ -46,35 +47,36 @@ uint32_t ElevatorFloorIndicator_Run(int32_t filePtr)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr7 != (uint32_t *)0x0);
   }
-  expr = VarString_HasExpr(filePtr + 0x1a4);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(filePtr + 0x1a4));
   if (expr == '\0') {
     intValue6 = filePtr;
   }
   else {
-    floatValue8 = (long double)VarString_EvalReal(filePtr + 0x1a4,filePtr);
+    floatValue8 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(filePtr + 0x1a4), (Task *)(uintptr_t)(filePtr));
     stackInt_8 = (int32_t)(int64_t)ROUND(floatValue8);
     intValue6 = stackInt_8;
   }
-  expr = VarString_HasExpr(filePtr + 500);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(filePtr + 500));
   if (expr == '\0') {
     stackInt_8 = filePtr;
   }
   else {
-    floatValue8 = (long double)VarString_EvalReal(filePtr + 500,filePtr);
+    floatValue8 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(filePtr + 500), (Task *)(uintptr_t)(filePtr));
     stackInt_8 = (int32_t)(int64_t)ROUND(floatValue8);
   }
   intValue4 = filePtr + 0x170;
   if (intValue6 == 0) {
     intValue4 = filePtr + 0x180;
   }
-  find = VirModel_Find(intValue4);
-  RigidDynCubeObj_SetModel(filePtr,find);
+  find = VirModel_Find((const char *)(uintptr_t)(intValue4));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(filePtr), (void **)(uintptr_t)(find));
   if (stackInt_8 != 0) {
     find = Level_GetDynamic(filePtr + 400);
     intValue6 = Sound_Play(find);
     if (intValue6 != 0) {
-      Sound_SetPos(intValue6,filePtr + 0x20);
+      Sound_SetPos((Task *)(uintptr_t)(intValue6), (Vec3d *)(uintptr_t)(filePtr + 0x20));
     }
   }
-  return 0;
+  return;
+
 }

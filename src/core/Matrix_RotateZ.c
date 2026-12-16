@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_RotateZ
  * Module    : core
- * Signature : uint32_t Matrix_RotateZ(float * out, float * matrix, uint32_t valueA)
+ * Signature : void Matrix_RotateZ(Matrix * arg1, const Matrix * m, float a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "core.h"
 
-uint32_t Matrix_RotateZ(float * out, float * matrix, uint32_t valueA)
+void Matrix_RotateZ(Matrix * arg1, const Matrix * m, float a)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  uint32_t valueA = (uint32_t)(a);
   int32_t intValue1;
   float * floatPtr2;
   float localVar_50;
@@ -37,7 +40,7 @@ uint32_t Matrix_RotateZ(float * out, float * matrix, uint32_t valueA)
   float localVar_8;
   int32_t localVar_4;
 
-  Matrix_SetRotZ(&localVar_50,valueA);
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(&localVar_50), (float)(valueA));
   localVar_28[0] = localVar_44 * matrix[1] + localVar_38 * matrix[2] + localVar_50 * *matrix;
   localVar_28[1] = localVar_40 * matrix[1] + localVar_34 * matrix[2] + localVar_4c * *matrix;
   localVar_28[2] = localVar_3c * matrix[1] + localVar_30 * matrix[2] + localVar_48 * *matrix;
@@ -54,5 +57,6 @@ uint32_t Matrix_RotateZ(float * out, float * matrix, uint32_t valueA)
     floatPtr2 = floatPtr2 + 1;
     out = out + 1;
   }
-  return 0;
+  return;
+
 }

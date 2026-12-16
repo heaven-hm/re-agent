@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Create
  * Module    : fx
- * Signature : uint32_t CubeModifier_Create(int32_t cameraMode)
+ * Signature : void CubeModifier_Create(CubeModifier * cm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t CubeModifier_Create(int32_t cameraMode)
+void CubeModifier_Create(CubeModifier * cm)
 {
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -54,5 +55,6 @@ uint32_t CubeModifier_Create(int32_t cameraMode)
     } while (*ptrVal1 != 0);
   }
   (&globalData_00a843ac)[intValue4] = cameraMode;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Anim_PrepareSlerps
  * Module    : anim
- * Signature : uint32_t Anim_PrepareSlerps(int32_t skel)
+ * Signature : void Anim_PrepareSlerps(int arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t Anim_PrepareSlerps(int32_t skel)
+void Anim_PrepareSlerps(int arg1)
 {
+  int32_t skel = (int32_t)(arg1);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -97,7 +98,7 @@ uint32_t Anim_PrepareSlerps(int32_t skel)
                     localVar_44 = *(uint32_t *)(entryOffset + 0xc + intValue5);
                     intValue5 = ptrVal7[1] + alloc * 8;
                     localVar_40 = 0;
-                    Quat_SlerpPrepare(&skel,intValue5,intValue5 + 4,&localVar_3c,&localVar_50);
+                    Quat_SlerpPrepare((char *)(uintptr_t)(&skel), (float *)(uintptr_t)(intValue5), (float *)(uintptr_t)(intValue5 + 4), (const Quat *)(uintptr_t)(&localVar_3c), (const Quat *)(uintptr_t)(&localVar_50));
                     if (skel != 0) {
                       *(float *)(ptrVal7[1] + alloc * 8) =
                            *(float *)(ptrVal7[1] + alloc * 8) + 6.2831855;
@@ -115,7 +116,7 @@ uint32_t Anim_PrepareSlerps(int32_t skel)
                       localVar_1c = *(uint32_t *)(entryOffset + 0x30 + intValue5);
                       localVar_18 = 0;
                       intValue5 = ptrVal7[2] + alloc * 8;
-                      Quat_SlerpPrepare(&skel,intValue5,intValue5 + 4,&localVar_14,&localVar_28);
+                      Quat_SlerpPrepare((char *)(uintptr_t)(&skel), (float *)(uintptr_t)(intValue5), (float *)(uintptr_t)(intValue5 + 4), (const Quat *)(uintptr_t)(&localVar_14), (const Quat *)(uintptr_t)(&localVar_28));
                       if (skel != 0) {
                         *(float *)(ptrVal7[2] + alloc * 8) =
                              *(float *)(ptrVal7[2] + alloc * 8) + 6.2831855;
@@ -136,5 +137,6 @@ uint32_t Anim_PrepareSlerps(int32_t skel)
       } while (localVar_60 != 0);
     }
   }
-  return 0;
+  return;
+
 }

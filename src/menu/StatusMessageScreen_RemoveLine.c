@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_RemoveLine
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_RemoveLine(int32_t text, int32_t index)
+ * Signature : void StatusMessageScreen_RemoveLine(StatusMessageScreen * s, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_RemoveLine(int32_t text, int32_t index)
+void StatusMessageScreen_RemoveLine(StatusMessageScreen * s, int i)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t index = (int32_t)(i);
   int32_t message;
   uint32_t * uintPtr2;
 
-  message = StatusMessageScreen_GetMessage(text,index);
+  message = StatusMessageScreen_GetMessage((StatusMessageScreen *)(uintptr_t)(text), (int)(index));
   if (message != 0) {
     if (globalData_00bc2360 == 0) {
       *(uint32_t *)(message + 0x1cc) = 0;
@@ -32,16 +34,17 @@ uint32_t StatusMessageScreen_RemoveLine(int32_t text, int32_t index)
     *(uint32_t *)(message + 0x1d0) = 0;
   }
   message = text + index * 0x102c;
-  TaskRef_Remove(*(uint32_t *)(text + 0x20 + index * 0x102c));
+  TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(text + 0x20 + index * 0x102c)));
   *(uint32_t *)(message + 0x20) = 0;
   *(uint8_t *)(message + 0x40) = 0;
   uintPtr2 = (uint32_t *)(message + 0x30);
   message = 3;
   do {
-    Text_Free(*uintPtr2);
+    Text_Free((Text *)(uintptr_t)(*uintPtr2));
     *uintPtr2 = 0;
     uintPtr2 = uintPtr2 + 1;
     message = message + -1;
   } while (message != 0);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Init
  * Module    : radio
- * Signature : uint32_t Radio_Init(void)
+ * Signature : void Radio_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "radio.h"
 
-uint32_t Radio_Init(void)
+void Radio_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -45,10 +45,10 @@ uint32_t Radio_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053c2e0) & 0xFFFFULL))),type);
   type = Level_GetDeactivateEvent(Radio_Deactivate);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053c2e0) & 0xFFFFULL))),type);
-  type = ComputerObject_GetEvent0(Terminal_MapHandler);
+  type = ComputerObject_GetEvent0();
   TaskType_SetHandler(globalData_0053c2e0,type);
-  type = ExplodeObject_GetParams(6);
-  globalData_0057bef8 = ParamTable_Extend(type);
+  type = ExplodeObject_GetParams();
+  globalData_0057bef8 = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   intValue4 = 0;
   uintPtr2 = localVar_54;
   uintPtr3 = &globalData_0057befc;
@@ -64,5 +64,6 @@ uint32_t Radio_Init(void)
   ParamTable_Add(globalData_0057bef8,localVar_2e8,localVar_14,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_0057bef8,localVar_2e8,localVar_a4,type);
-  return 0;
+  return;
+
 }

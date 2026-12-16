@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_Create
  * Module    : globallight
- * Signature : uint32_t GlobalLight_Create(int32_t group)
+ * Signature : void GlobalLight_Create(GlobalLight * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "globallight.h"
 
-uint32_t GlobalLight_Create(int32_t group)
+void GlobalLight_Create(GlobalLight * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   uint32_t * uintPtr1;
   int32_t intValue2;
 
@@ -43,9 +44,10 @@ uint32_t GlobalLight_Create(int32_t group)
     uintPtr1 = uintPtr1 + 0x10;
     intValue2 = intValue2 + -1;
   } while (intValue2 != 0);
-  Texture_ResetColorParams(group + 0x198);
+  Texture_ResetColorParams((float *)(uintptr_t)(group + 0x198));
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0x1b5)))) = 1;
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0x1b4)))) = 0;
   globalData_00a8437c = group;
-  return 0;
+  return;
+
 }

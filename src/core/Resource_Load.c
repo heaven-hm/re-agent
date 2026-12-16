@@ -23,7 +23,7 @@ uint32_t Resource_Load(int32_t name, uint32_t * size)
   uint32_t localVar_4;
 
   intValue1 = name;
-  loaded = Resource_IsLoaded(name,&name);
+  loaded = Resource_IsLoaded((const char *)(uintptr_t)(name), (Resource **)(uintptr_t)(&name));
   if (loaded != 0) {
     if (size != (uint32_t *)0x0) {
       *size = *(uint32_t *)(name + 0x28);
@@ -31,9 +31,9 @@ uint32_t Resource_Load(int32_t name, uint32_t * size)
     *(uint32_t *)(name + 0x2c) = 1;
     return *(uint32_t *)(name + 0x34);
   }
-  loaded = File_Load(intValue1,&localVar_4);
+  loaded = File_Load((const char *)(uintptr_t)(intValue1), (int *)(uintptr_t)(&localVar_4));
   if (loaded == 0) {
-    Error_Show(string_Failed_to_load_resource_s_005470d0,intValue1);
+    Error_Show((const char *)(uintptr_t)(string_Failed_to_load_resource_s_005470d0), intValue1);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -41,7 +41,7 @@ uint32_t Resource_Load(int32_t name, uint32_t * size)
   if (size != (uint32_t *)0x0) {
     *size = localVar_4;
   }
-  expandedPath = File_GetExpandedPath(loaded,localVar_4);
-  expandedPath = Resource_Add(expandedPath);
+  expandedPath = File_GetExpandedPath();
+  expandedPath = Resource_Add((const char *)(uintptr_t)((const char *)(expandedPath)), (void *)(uintptr_t)((void *)0), (int)((int)0));
   return expandedPath;
 }

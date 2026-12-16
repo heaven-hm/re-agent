@@ -13,20 +13,19 @@
 extern "C" {
 #endif
 
-uint32_t DiscardTerrain_Changed();
-uint32_t DiscardTerrain_CollQuery();
-uint32_t DiscardTerrain_Create();
-uint32_t DiscardTerrain_Draw();
-uint32_t DiscardTerrain_GetInfo();
-uint32_t DiscardTerrain_GetParams();
-uint32_t DiscardTerrain_Init();
+void DiscardTerrain_Changed(DiscardTerrain * dt, const char * arg2);
+void DiscardTerrain_CollQuery(DiscardTerrain * dt, CollQuery * q);
+void DiscardTerrain_Create(DiscardTerrain * dt);
+int DiscardTerrain_Draw(void);
+void DiscardTerrain_GetInfo(DiscardTerrain * dt, ObjInfo * arg2);
+void DiscardTerrain_GetParams(void * arg1, void ** arg2);
+void DiscardTerrain_Init(void);
 uint32_t DiscardTerrain_MaskVisible();
-int32_t DiscardTerrain_New();
-uint32_t DiscardTerrain_Shutdown();
-uint32_t DiscardTerrain_Visit();
-uint32_t DiscardTerrain_WorldAdd();
-uint32_t DiscardTerrain_WorldRemove();
-
+DiscardTerrain * DiscardTerrain_New(void * arg1, const Vec3d * pos, int arg3);
+void DiscardTerrain_Shutdown(void);
+void DiscardTerrain_Visit(void);
+void DiscardTerrain_WorldAdd(DiscardTerrain * dt, WorldEventArg * arg2);
+void DiscardTerrain_WorldRemove(DiscardTerrain * dt, Terrain ** arg2);
 #ifdef __cplusplus
 }
 #endif

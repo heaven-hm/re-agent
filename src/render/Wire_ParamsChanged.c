@@ -3,7 +3,7 @@
  *
  * Name      : Wire_ParamsChanged
  * Module    : render
- * Signature : uint32_t Wire_ParamsChanged(int32_t weight)
+ * Signature : void Wire_ParamsChanged(Wire * w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t Wire_ParamsChanged(int32_t weight)
+void Wire_ParamsChanged(Wire * w)
 {
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
   float floatValue1;
   uint32_t find;
   int32_t intValue3;
@@ -37,12 +38,12 @@ uint32_t Wire_ParamsChanged(int32_t weight)
   stackDouble_58 = *(double *)(weight + 0x108) - *(double *)(weight + 0xf0);
   stackDouble_50 = *(double *)(weight + 0x110) - *(double *)(weight + 0xf8);
   stackDouble_48 = *(double *)(weight + 0x118) - *(double *)(weight + 0x100);
-  radius = (long double)Vec3d_Length(&stackDouble_58);
-  Vec3d_Normalize(&stackDouble_58);
+  radius = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&stackDouble_58));
+  Vec3d_Normalize((Vec3d *)(uintptr_t)(&stackDouble_58));
   stackFloat_64 = (float)stackDouble_58;
   stackFloat_60 = (float)stackDouble_50;
   stackFloat_5c = (float)stackDouble_48;
-  Matrix_SetYAxis(stackBytes_28,&stackFloat_64);
+  Matrix_SetYAxis((float *)(uintptr_t)(stackBytes_28), (const Vec3f *)(uintptr_t)(&stackFloat_64));
   uintPtr4 = stackBytes_28;
   uintPtr5 = (uint32_t *)(weight + 0x70);
   for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
@@ -51,8 +52,8 @@ uint32_t Wire_ParamsChanged(int32_t weight)
     uintPtr5 = uintPtr5 + 1;
   }
   *(float *)(weight + 0x9c) = (float)((long double)(double)radius * (long double)0.000244140625);
-  find = VirModel_Find(weight + 0x120);
-  RigidDynCubeObj_SetModel(weight,find);
+  find = VirModel_Find((const char *)(uintptr_t)(weight + 0x120));
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(weight), (void **)(uintptr_t)(find));
   stackDouble_40 = (*(double *)(weight + 0x108) + *(double *)(weight + 0xf0)) * 0.5;
   stackDouble_38 = (*(double *)(weight + 0xf8) + *(double *)(weight + 0x110)) * 0.5;
   stackDouble_30 = (*(double *)(weight + 0x100) + *(double *)(weight + 0x118)) * 0.5;
@@ -76,5 +77,6 @@ uint32_t Wire_ParamsChanged(int32_t weight)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(weight + 0x6c));
   DynCube_Move
             (*(uint32_t *)(weight + 0x68),weight,&stackDouble_40,(float)(radius * (long double)floatValue1));
-  return 0;
+  return;
+
 }

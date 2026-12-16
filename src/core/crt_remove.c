@@ -3,7 +3,7 @@
  *
  * Name      : crt_remove
  * Module    : core
- * Signature : uint32_t crt_remove(LPCSTR path)
+ * Signature : int crt_remove(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t crt_remove(LPCSTR path)
+int crt_remove(const char * arg1)
 {
+  LPCSTR path = (LPCSTR)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   BOOL BVar1;
   DWORD DVar2;
 
@@ -28,8 +29,9 @@ uint32_t crt_remove(LPCSTR path)
     DVar2 = 0;
   }
   if (DVar2 == 0) {
-    return 0;
+    return (int)(0);
   }
   Crt_DosMapError(DVar2);
-  return 0xffffffff;
+  return (int)(0xffffffff);
+
 }

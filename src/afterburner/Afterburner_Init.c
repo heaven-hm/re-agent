@@ -3,7 +3,7 @@
  *
  * Name      : Afterburner_Init
  * Module    : afterburner
- * Signature : uint32_t Afterburner_Init(void)
+ * Signature : void Afterburner_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "afterburner.h"
 
-uint32_t Afterburner_Init(void)
+void Afterburner_Init(void)
 {
   uint16_t uintValue1;
   uint32_t type;
@@ -28,8 +28,8 @@ uint32_t Afterburner_Init(void)
   type = MagicObj_GetType(0,0);
   uintValue1 = TaskType_New(string_Afterburner_0053bd74,0x140,type);
   _globalData_0057bcf8 = ((uint32_t)(((uint64_t)(globalData_0057bcf8_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
-  globalData_00bc2364 = Primitive_Register(string_AfterburnerPrimitive_0053bd5c);
-  Primitive_SetHandler(globalData_00bc2364,Afterburner_DrawPrim);
+  globalData_00bc2364 = Primitive_Register((const char *)(uintptr_t)(string_AfterburnerPrimitive_0053bd5c));
+  Primitive_SetHandler((int)(globalData_00bc2364), (void *)(uintptr_t)(Afterburner_DrawPrim));
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),0,Afterburner_Create);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),1,Afterburner_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),2,EditorMagicObj_Delete);
@@ -40,6 +40,7 @@ uint32_t Afterburner_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),type);
   type = RigidDynCubeObj_GetEvent2(0);
   TaskType_SetHandler(_globalData_0057bcf8 & 0xffff,type);
-  Script_RegisterConstant(string_TASKTYPE_AFTERBURNER_0053bd44,_globalData_0057bcf8 & 0xffff);
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_AFTERBURNER_0053bd44), (int)(_globalData_0057bcf8 & 0xffff));
+  return;
+
 }

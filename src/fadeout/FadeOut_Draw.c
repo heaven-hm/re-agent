@@ -3,7 +3,7 @@
  *
  * Name      : FadeOut_Draw
  * Module    : fadeout
- * Signature : uint32_t FadeOut_Draw(int32_t filePtr, uint32_t result, uint32_t group, uint32_t valueB, int32_t alpha)
+ * Signature : void FadeOut_Draw(FadeOut * f, int r, int g, int b, int arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "fadeout.h"
 
-uint32_t FadeOut_Draw(int32_t filePtr, uint32_t result, uint32_t group, uint32_t valueB, int32_t alpha)
+void FadeOut_Draw(FadeOut * f, int r, int g, int b, int arg5)
 {
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  uint32_t result = (uint32_t)(r);
+  uint32_t group = (uint32_t)(g);
+  uint32_t valueB = (uint32_t)(b);
+  int32_t alpha = (int32_t)(arg5);
   float floatValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -26,7 +31,7 @@ uint32_t FadeOut_Draw(int32_t filePtr, uint32_t result, uint32_t group, uint32_t
 
   uintValue5 = (0xff - alpha) / 2;
   if ((((uintValue5 != 0) || (result != 0)) || (group != 0)) || (valueB != 0)) {
-    Scene_Select(filePtr + 0x30,1);
+    Scene_Select((Scene *)(uintptr_t)(filePtr + 0x30), (int)(1));
     if (uintValue5 != 0) {
       floatValue1 = (float)(uintValue5 & 0xff);
       localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x54));
@@ -36,7 +41,7 @@ uint32_t FadeOut_Draw(int32_t filePtr, uint32_t result, uint32_t group, uint32_t
       localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x4c));
       intValue2 = (int32_t)localVar_8;
       localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x48));
-      Draw_Rect((float)(int32_t)localVar_8,(float)intValue2,(float)intValue4,(float)intValue3,floatValue1,floatValue1,floatValue1,0x10,0)
+      Draw_Rect((float)((float)(int32_t)localVar_8), (float)((float)intValue2), (float)((float)intValue4), (float)((float)intValue3), (float)(floatValue1), (float)(floatValue1), (float)(floatValue1), (int)(0x10), (int)(0))
       ;
     }
     if (((result != 0) || (group != 0)) || (valueB != 0)) {
@@ -47,10 +52,10 @@ uint32_t FadeOut_Draw(int32_t filePtr, uint32_t result, uint32_t group, uint32_t
       localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x4c));
       intValue3 = (int32_t)localVar_8;
       localVar_8 = (int16_t)(int64_t)ROUND(*(float *)(filePtr + 0x48));
-      Draw_Rect((float)(int32_t)localVar_8,(float)intValue3,(float)intValue2,(float)intValue4,(float)(result & 0xff),
-                (float)(group & 0xff),(float)(valueB & 0xff),8,0);
+      Draw_Rect((float)((float)(int32_t)localVar_8), (float)((float)intValue3), (float)((float)intValue2), (float)((float)intValue4), (float)((float)(result & 0xff)), (float)((float)(group & 0xff)), (float)((float)(valueB & 0xff)), (int)(8), (int)(0));
     }
     Debug_Log();
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_ParamsChanged
  * Module    : object
- * Signature : uint32_t GenericTBA_ParamsChanged(int32_t task, uint32_t arg)
+ * Signature : void GenericTBA_ParamsChanged(GenericTBA * t, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t GenericTBA_ParamsChanged(int32_t task, uint32_t arg)
+void GenericTBA_ParamsChanged(GenericTBA * t, void * arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint8_t byteValue1;
   int32_t get;
   uint32_t changedEvent;
@@ -64,6 +66,7 @@ label_0044828b:
       actionSprites = actionSprites + 1;
     } while (intValue9 < 10);
   }
-  VarString_Bind(task + 600,task);
-  return 0;
+  VarString_Bind((VarString *)(uintptr_t)(task + 600), (Task *)(uintptr_t)(task));
+  return;
+
 }

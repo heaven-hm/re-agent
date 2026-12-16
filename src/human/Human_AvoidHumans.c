@@ -3,7 +3,7 @@
  *
  * Name      : Human_AvoidHumans
  * Module    : human
- * Signature : uint32_t Human_AvoidHumans(uint32_t human, double * from, double * targetOffset, float * out)
+ * Signature : void Human_AvoidHumans(Human * h, double * arg2, double * to, float * arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "human.h"
 
-uint32_t Human_AvoidHumans(uint32_t human, double * from, double * targetOffset, float * out)
+void Human_AvoidHumans(Human * h, double * arg2, double * to, float * arg4)
 {
+  uint32_t human = (uint32_t)igi_guest_addr((const void *)(h));
+  double * from = (double *)igi_ptr((uintptr_t)(arg2));
+  double * targetOffset = (double *)igi_ptr((uintptr_t)(to));
+  float * out = (float *)igi_ptr((uintptr_t)(arg4));
   int32_t intValue1;
   double doubleValue2;
   int32_t * ptrVal3;
@@ -45,13 +49,13 @@ uint32_t Human_AvoidHumans(uint32_t human, double * from, double * targetOffset,
         if (doubleValue2 < 7372.8) {
           localVar_10 = 0;
           localVar_c = 0;
-          floatValue4 = (long double)Vec3d_Length(&localVar_20);
+          floatValue4 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_20));
           if (floatValue4 < (long double)2252.8) {
             localVar_20 = *from - *(double *)(intValue1 + 0x20);
             localVar_10 = 0;
             localVar_c = 0;
             localVar_18 = from[1] - *(double *)(intValue1 + 0x28);
-            floatValue5 = (long double)Vec3d_Length(&localVar_20);
+            floatValue5 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(&localVar_20));
             if ((long double)(double)floatValue4 < floatValue5) {
               *(uint32_t *)targetOffset = *(uint32_t *)from;
               *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)targetOffset + 4)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)from + 4));
@@ -68,5 +72,6 @@ uint32_t Human_AvoidHumans(uint32_t human, double * from, double * targetOffset,
   *out = (float)((long double)*targetOffset - (long double)*from);
   out[1] = (float)((long double)targetOffset[1] - (long double)from[1]);
   out[2] = (float)((long double)targetOffset[2] - (long double)from[2]);
-  return 0;
+  return;
+
 }

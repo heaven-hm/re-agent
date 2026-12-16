@@ -3,7 +3,7 @@
  *
  * Name      : Flow_CheckCD
  * Module    : core
- * Signature : uint32_t Flow_CheckCD(void)
+ * Signature : void Flow_CheckCD(void)
  * Evidence  : CFG gate PASS, structural score 0.4, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t Flow_CheckCD(void)
+void Flow_CheckCD(void)
 {
   int32_t open;
   int32_t intValue2;
@@ -32,13 +32,14 @@ uint32_t Flow_CheckCD(void)
       intValue2 = Crt_FileGetChar(open);
       Crt_FileClose(open);
       if (intValue2 == 0x40) {
-        return 0;
+        return;
       }
     }
     charValue3 = charValue3 + '\x01';
   } while (charValue3 < '[');
-  Error_Show(string_IGI_CD_not_found_Please_insert_C_005363d8);
+  Error_Show((const char *)(uintptr_t)(string_IGI_CD_not_found_Please_insert_C_005363d8));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

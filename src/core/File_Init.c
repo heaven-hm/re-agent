@@ -3,7 +3,7 @@
  *
  * Name      : File_Init
  * Module    : core
- * Signature : uint32_t File_Init(void)
+ * Signature : void File_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t File_Init(void)
+void File_Init(void)
 {
   int32_t intValue1;
   uint32_t * uintPtr2;
@@ -33,5 +33,6 @@ uint32_t File_Init(void)
   globalData_00943970 = &globalData_00943974;
   _globalData_00943978 = &globalData_00943970;
   _globalData_00943974 = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DirectX_GetVersion
  * Module    : d3d
- * Signature : uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
+ * Signature : void DirectX_GetVersion(DWORD * arg1, DWORD * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "d3d.h"
 
-uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
+void DirectX_GetVersion(DWORD * arg1, DWORD * arg2)
 {
+  uint32_t * version = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * platform = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t iRam00000000;
   BOOL BVar1;
   HMODULE moduleHandle;
@@ -51,29 +53,29 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
   if (BVar1 == 0) {
     *platform = 0;
     *version = 0;
-    return 0;
+    return;
   }
   if (igi_subpiece32((const void *)&(localVar_94), 16) == 2) {
     *platform = 2;
     if ((uint32_t)igi_subpiece32((const void *)&(localVar_94), 4) < 4) {
       *version = 0;
-      return 0;
+      return;
     }
     if (igi_subpiece32((const void *)&(localVar_94), 4) == 4) {
       *version = 0x200;
       moduleHandle = LoadLibraryA(string_DINPUT_DLL_00543c4c);
       if (moduleHandle == (HMODULE)0x0) {
         OutputDebugStringA(string_Couldn_t_LoadLibrary_DInput_00543c2c);
-        return 0;
+        return;
       }
       pFVar3 = GetProcAddress(moduleHandle,string_DirectInputCreateA_00543c18);
       FreeLibrary(moduleHandle);
       if (pFVar3 == (FARPROC)0x0) {
         OutputDebugStringA(string_Couldn_t_GetProcAddress_DInputCr_00543bf0);
-        return 0;
+        return;
       }
       *version = 0x300;
-      return 0;
+      return;
     }
   }
   else {
@@ -84,7 +86,7 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
     *version = 0;
     *platform = 0;
     FreeLibrary((HMODULE)0x0);
-    return 0;
+    return;
   }
   pFVar3 = GetProcAddress(moduleHandle,string_DirectDrawCreate_00543bd0);
   if (pFVar3 == (FARPROC)0x0) {
@@ -92,7 +94,7 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
     *platform = 0;
     FreeLibrary(moduleHandle);
     OutputDebugStringA(string_Couldn_t_LoadLibrary_DDraw_00543bb0);
-    return 0;
+    return;
   }
   ptrVal8 = localVar_11c;
   intValue4 = (*pFVar3)();
@@ -103,7 +105,7 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
     FreeLibrary(moduleHandle);
     stackUintPtr_140 = (uint8_t *)0x498627;
     OutputDebugStringA(string_Couldn_t_create_DDraw_00543b98);
-    return 0;
+    return;
   }
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x100);
   stackUintPtr_140 = &globalData_00534a60;
@@ -115,7 +117,7 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
     (**(CodePointer **)(*piStack_148 + 8))();
     FreeLibrary(moduleHandle);
     OutputDebugStringA(string_Couldn_t_QI_DDraw2_00543b80);
-    return 0;
+    return;
   }
   (**(CodePointer **)(*unaffEDI + 8))();
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x200);
@@ -124,7 +126,7 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
     OutputDebugStringA(string_Couldn_t_LoadLibrary_DInput_00543c2c);
     (**(CodePointer **)(iRam00000000 + 8))();
     FreeLibrary(moduleHandle);
-    return 0;
+    return;
   }
   pFVar3 = GetProcAddress(hModule,string_DirectInputCreateA_00543c18);
   if (pFVar3 == (FARPROC)0x0) {
@@ -132,7 +134,7 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
     FreeLibrary(moduleHandle);
     (**(CodePointer **)(iRam00000000 + 8))();
     OutputDebugStringA(string_Couldn_t_GetProcAddress_DInputCr_00543bf0);
-    return 0;
+    return;
   }
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x300);
   FreeLibrary(hModule);
@@ -153,7 +155,7 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
     igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0);
     piStack_160 = (int32_t *)0x498764;
     OutputDebugStringA(string_Couldn_t_Set_coop_level_00543b64);
-    return 0;
+    return;
   }
   uintPtrPtr7 = &stackUintPtr_140;
   piStack_160 = localVar_11c + -3;
@@ -166,7 +168,7 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
     FreeLibrary(moduleHandle);
     igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0);
     OutputDebugStringA(string_Couldn_t_CreateSurface_00543b48);
-    return 0;
+    return;
   }
   ppiStack_168 = &piStack_144;
   ptrVal6 = (int32_t *)&globalData_00534a40;
@@ -174,14 +176,14 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
   if (intValue4 < 0) {
     (**(CodePointer **)(*piStack_160 + 8))(piStack_160);
     FreeLibrary(moduleHandle);
-    return 0;
+    return;
   }
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x500);
   intValue4 = (**(CodePointer **)*uintPtrPtr7)(uintPtrPtr7,&globalData_00534a30,&piStack_148);
   if (intValue4 < 0) {
     (**(CodePointer **)(*ptrVal6 + 8))(ptrVal6);
     FreeLibrary(moduleHandle);
-    return 0;
+    return;
   }
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x600);
   (*(CodePointer *)(*ppiStack_168)[2])(ppiStack_168);
@@ -193,7 +195,7 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
   if (HVar5 < 0) {
     OutputDebugStringA(string_Couldn_t_create_CLSID_DirectMusi_00543b24);
     FreeLibrary(moduleHandle);
-    return 0;
+    return;
   }
   igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_94))){(const void *)&(localVar_94)}), 140, 0x601);
   (*(CodePointer *)(*ppiStack_168)[2])(ppiStack_168);
@@ -207,5 +209,6 @@ uint32_t DirectX_GetVersion(uint32_t * version, uint32_t * platform)
     }
   }
   FreeLibrary(moduleHandle);
-  return 0;
+  return;
+
 }

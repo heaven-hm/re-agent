@@ -3,7 +3,7 @@
  *
  * Name      : Keys_Install
  * Module    : keys
- * Signature : uint32_t Keys_Install(void)
+ * Signature : void Keys_Install(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "keys.h"
 
-uint32_t Keys_Install(void)
+void Keys_Install(void)
 {
   globalData_005c8ba0 = 0;
   globalData_005c8ba4 = 0;
   globalData_005c8ba8 = 1;
   AppMain_AddWinProcCallback(Keys_WndProc);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsMagicObj_Create
  * Module    : physics
- * Signature : uint32_t PhysicsMagicObj_Create(int32_t object, uint32_t * arg)
+ * Signature : void PhysicsMagicObj_Create(PhysicsMagicObj * o, MagicCreateArg * arg2)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsMagicObj_Create(int32_t object, uint32_t * arg)
+void PhysicsMagicObj_Create(PhysicsMagicObj * o, MagicCreateArg * arg2)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float floatValue1;
   int32_t find;
   uint32_t find2;
@@ -24,9 +26,9 @@ uint32_t PhysicsMagicObj_Create(int32_t object, uint32_t * arg)
   uint32_t * uintPtr5;
   long double radius;
 
-  find = VirModel_Find(*arg);
+  find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -73,9 +75,10 @@ uint32_t PhysicsMagicObj_Create(int32_t object, uint32_t * arg)
     uintPtr5 = uintPtr5 + 1;
   }
   *(uint32_t *)(object + 0x760) = arg[0x22];
-  PhysicsObj_Init(object);
-  find2 = PhysicsObjType_Find(*arg);
-  PhysicsObj_SetPhysType(object,find2);
+  PhysicsObj_Init((PhysObj *)(uintptr_t)(object));
+  find2 = PhysicsObjType_Find((const char *)(uintptr_t)(*arg));
+  PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(object), (PhysType *)(uintptr_t)(find2));
   RigidDynCubeObj_CreateMagicObjs(object,object,arg[0x22]);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Draw
  * Module    : discardterrain
- * Signature : uint32_t DiscardTerrain_Draw(void)
+ * Signature : int DiscardTerrain_Draw(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "discardterrain.h"
 
-uint32_t DiscardTerrain_Draw(void)
+int DiscardTerrain_Draw(void)
 {
   Level_IsRunning();
-  return 0;
+  return (int)(0);
+
 }

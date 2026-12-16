@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Create
  * Module    : radio
- * Signature : uint32_t Radio_Create(int32_t result, uint32_t arg)
+ * Signature : void Radio_Create(Radio * r, void * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "radio.h"
 
-uint32_t Radio_Create(int32_t result, uint32_t arg)
+void Radio_Create(Radio * r, void * arg2)
 {
+  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   uint32_t type;
   uint8_t * uintPtr2;
   int32_t intValue3;
@@ -27,7 +29,7 @@ uint32_t Radio_Create(int32_t result, uint32_t arg)
   *(uint32_t *)(result + 0x23c) = 0;
   *(uint8_t *)(result + 0x240) = 0;
   *(uint8_t *)(result + 0x241) = 0;
-  VarString_Init(result + 0x244);
+  VarString_Init((VarString *)(uintptr_t)(result + 0x244));
   uintPtr2 = (uint8_t *)(result + 0x294);
   intValue3 = 4;
   do {
@@ -36,5 +38,6 @@ uint32_t Radio_Create(int32_t result, uint32_t arg)
     intValue3 = intValue3 + -1;
   } while (intValue3 != 0);
   *(uint8_t *)(result + 0x2d4) = 0;
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIStunned_Start
  * Module    : ai
- * Signature : uint32_t AIStunned_Start(uint32_t aiState, int32_t valueA)
+ * Signature : void AIStunned_Start(HumanAI * ai, AIAction * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,12 @@
  */
 #include "ai.h"
 
-uint32_t AIStunned_Start(uint32_t aiState, int32_t valueA)
+void AIStunned_Start(HumanAI * ai, AIAction * a)
 {
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
   *(CodePointer **)(valueA + 0x18) = AIStunned_Update;
   *(uint32_t *)(*(int32_t *)(valueA + 0x28) + 0xc) = 0xffffffff;
-  return 0;
+  return;
+
 }

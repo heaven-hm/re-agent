@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_Compress
  * Module    : lzss
- * Signature : uint32_t Lzss_Compress(uint32_t unused, int32_t length, uint32_t * source, uint32_t out)
+ * Signature : void Lzss_Compress(void * arg1, int len, uint8_t ** src, BitStream * arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,12 @@
  */
 #include "lzss.h"
 
-uint32_t Lzss_Compress(uint32_t unused, int32_t length, uint32_t * source, uint32_t out)
+void Lzss_Compress(void * arg1, int len, uint8_t ** src, BitStream * arg4)
 {
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
+  int32_t length = (int32_t)(len);
+  uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg4));
   uint8_t uintValue1;
   int32_t intValue2;
   uint32_t alloc;
@@ -40,38 +44,38 @@ uint32_t Lzss_Compress(uint32_t unused, int32_t length, uint32_t * source, uint3
     stackUintPtr_10 = stackUintPtr_10 + 1;
     source = (uint32_t *)((int32_t)source + 1);
   } while ((int32_t)source < 0x82);
-  Lzss_InitTree(alloc,1);
+  Lzss_InitTree((LzssNode *)(uintptr_t)(alloc), (short)(1));
   intValue5 = 0;
   stackUint_8 = 0;
   intValue2 = stackInt_4;
 joined_r0x00530346:
   stackInt_4 = intValue2;
   if ((int32_t)source < 1) {
-    BitStream_WriteBit(out,0);
-    BitStream_WriteBits(out,0,0xb);
-    Mem_Free(alloc);
-    Mem_Free(alloc2);
-    return 0;
+    BitStream_WriteBit((BitStream *)(uintptr_t)(out), (int)(0));
+    BitStream_WriteBits((BitStream *)(uintptr_t)(out), (uint32_t)(0), (int)(0xb));
+    Mem_Free((void *)(uintptr_t)(alloc));
+    Mem_Free((void *)(uintptr_t)(alloc2));
+    return;
   }
   if ((int32_t)source < intValue5) {
     intValue5 = (int32_t)source;
   }
   if (2 < intValue5) goto label_00530385;
-  BitStream_WriteBit(out,1);
-  BitStream_WriteBits(out,*(uint8_t *)((int16_t)uintValue6 + alloc2),8);
+  BitStream_WriteBit((BitStream *)(uintptr_t)(out), (int)(1));
+  BitStream_WriteBits((BitStream *)(uintptr_t)(out), (uint32_t)(*(uint8_t *)((int16_t)uintValue6 + alloc2)), (int)(8));
   intValue7 = 1;
   goto label_005303b4;
 label_00530385:
-  BitStream_WriteBit(out,0);
-  BitStream_WriteBits(out,(int32_t)(int16_t)stackUint_8,0xb);
-  BitStream_WriteBits(out,intValue5 + -3,7);
+  BitStream_WriteBit((BitStream *)(uintptr_t)(out), (int)(0));
+  BitStream_WriteBits((BitStream *)(uintptr_t)(out), (uint32_t)((int32_t)(int16_t)stackUint_8), (int)(0xb));
+  BitStream_WriteBits((BitStream *)(uintptr_t)(out), (uint32_t)(intValue5 + -3), (int)(7));
   intValue7 = intValue5;
   intValue2 = stackInt_4;
   if (0 < intValue5) {
 label_005303b4:
     stackInt_4 = intValue7;
     do {
-      Lzss_DeleteString(alloc,uintValue6 + 0x82 & 0x7ff);
+      Lzss_DeleteString((LzssNode *)(uintptr_t)(alloc), (short)(uintValue6 + 0x82 & 0x7ff));
       if (length == 0) {
         source = (uint32_t *)((int32_t)source + -1);
       }
@@ -83,11 +87,12 @@ label_005303b4:
       }
       uintValue6 = uintValue6 + 1 & 0x7ff;
       if (source != (uint32_t *)0x0) {
-        intValue5 = Lzss_AddString(alloc,alloc2,uintValue6,&stackUint_8);
+        intValue5 = Lzss_AddString((LzssNode *)(uintptr_t)(alloc), (const uint8_t *)(uintptr_t)(alloc2), (short)(uintValue6), (short *)(uintptr_t)(&stackUint_8));
       }
       stackInt_4 = stackInt_4 + -1;
       intValue2 = 0;
     } while (stackInt_4 != 0);
   }
   goto joined_r0x00530346;
+
 }

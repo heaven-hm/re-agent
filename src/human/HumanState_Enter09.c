@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter09
  * Module    : human
- * Signature : uint32_t HumanState_Enter09(int32_t param1, int32_t param2)
+ * Signature : void HumanState_Enter09(HumanPlayerSM * sm, HumanPlayer * p)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,28 @@
  */
 #include "human.h"
 
-uint32_t HumanState_Enter09(int32_t param1, int32_t param2)
+void HumanState_Enter09(HumanPlayerSM * sm, HumanPlayer * p)
 {
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(sm));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(p));
   int32_t intValue1;
   long double phase;
   long double length;
 
   intValue1 = param2 + 0x68;
   *(uint8_t *)(param2 + 0x33d) = 0;
-  phase = (long double)Anim_GetPhase(intValue1,0);
-  Human_PlayAnimSlot(param2,*(uint32_t *)(param1 + 0x10),0x3e4ccccd);
+  phase = (long double)Anim_GetPhase((BoneObj *)(uintptr_t)(intValue1), (int)(0));
+  Human_PlayAnimSlot((Human *)(uintptr_t)(param2), (int)(*(uint32_t *)(param1 + 0x10)), (float)(0x3e4ccccd));
   switch(igi_float_bits(*(uint32_t *)(param1 + 0xc))) {
   case 1065353216u:
   case 1092616192u:
   case 0xb:
   case 0x14:
-    length = (long double)Anim_GetLength(intValue1,0);
-    Anim_SetTime(intValue1,0,(float)(length * (long double)(float)phase));
+    length = (long double)Anim_GetLength((BoneObj *)(uintptr_t)(intValue1), (int)(0));
+    Anim_SetTime((BoneObj *)(uintptr_t)(intValue1), (int)(0), (float)((float)(length * (long double)(float)phase)));
   }
-  HumanPlayer_RequestWeaponAnim(param2,2);
+  HumanPlayer_RequestWeaponAnim((HumanPlayer *)(uintptr_t)(param2), (int)(2));
   *(CodePointer **)(param1 + 0x14) = HumanState_Update09;
-  return 0;
+  return;
+
 }

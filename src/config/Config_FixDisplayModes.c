@@ -3,7 +3,7 @@
  *
  * Name      : Config_FixDisplayModes
  * Module    : config
- * Signature : uint32_t Config_FixDisplayModes(void)
+ * Signature : void Config_FixDisplayModes(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "config.h"
 
-uint32_t Config_FixDisplayModes(void)
+void Config_FixDisplayModes(void)
 {
   char charValue1;
   uint8_t byteValue2;
@@ -41,7 +41,7 @@ uint32_t Config_FixDisplayModes(void)
     localVar_c = &globalData_00bc2394;
     do {
       if (globalData_00567c90 == 0) {
-        Error_Show(string_No_D3D_drivers_with_hardware_acc_005382e8);
+        Error_Show((const char *)(uintptr_t)(string_No_D3D_drivers_with_hardware_acc_005382e8));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
@@ -151,5 +151,6 @@ label_00405a5c:
       localVar_c = localVar_c + 0x159;
     } while (localVar_10 < globalData_00bc2380);
   }
-  return 0;
+  return;
+
 }

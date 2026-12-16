@@ -68,7 +68,7 @@ label_004a638c:
         intValue5 = WideCharToMultiByte(0,0,lpWideCharStr,intValue5,pCVar6,_Size,(LPCSTR)0x0,(LPBOOL)0x0);
         localVar_8 = pCVar6;
         if (intValue5 == 0) {
-          crt_free(pCVar6);
+          crt_free((void *)(uintptr_t)(pCVar6));
           localVar_8 = (LPSTR)0x0;
         }
       }

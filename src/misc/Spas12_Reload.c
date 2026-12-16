@@ -3,7 +3,7 @@
  *
  * Name      : Spas12_Reload
  * Module    : misc
- * Signature : uint32_t Spas12_Reload(int32_t group, uint32_t * message)
+ * Signature : void Spas12_Reload(Gun * g, ReloadMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Spas12_Reload(int32_t group, uint32_t * message)
+void Spas12_Reload(Gun * g, ReloadMsg * msg)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -40,7 +42,7 @@ uint32_t Spas12_Reload(int32_t group, uint32_t * message)
     (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(find + 0x1c)])
               (find,&group);
   }
-  find = AmmoList_Find(group,*uintPtr2);
+  find = AmmoList_Find((AmmoList *)(uintptr_t)(group), (int)(*uintPtr2));
   uintValue6 = message;
   *(uint8_t *)(uintPtr5 + 8) = 0;
   if (((find == 0) || (*(int32_t *)(find + 4) == 0)) && (*(int32_t *)(intValue4 + 0x1ac) == 0)) {
@@ -49,19 +51,19 @@ uint32_t Spas12_Reload(int32_t group, uint32_t * message)
   else {
     switch(igi_float_bits(*(uint32_t *)(intValue4 + 0x1ac))) {
     case 0u:
-      HumanPlayer_PlayAnim(message,0x3d,0,0x3ecccccd);
+      HumanPlayer_PlayAnim((Human *)(uintptr_t)(message), (int)(0x3d), (int)(0), (float)(0x3ecccccd));
       *(uint32_t *)(intValue4 + 0x1ac) = 1;
-      return 0;
+      return;
     case 1065353216u:
-      charValue7 = HumanPlayer_AnimDone(message);
+      charValue7 = HumanPlayer_AnimDone((Human *)(uintptr_t)(message));
       if (charValue7 != '\0') {
-        HumanPlayer_PlayAnim(uintValue6,0x3e,0,0);
+        HumanPlayer_PlayAnim((Human *)(uintptr_t)(uintValue6), (int)(0x3e), (int)(0), (float)(0));
         *(uint32_t *)(intValue4 + 0x1ac) = 2;
-        return 0;
+        return;
       }
       break;
     case 1073741824u:
-      charValue7 = HumanPlayer_AnimDone(message);
+      charValue7 = HumanPlayer_AnimDone((Human *)(uintptr_t)(message));
       if (charValue7 != '\0') {
         intValue3 = *(int32_t *)(intValue4 + 0x144);
         intValue1 = *(int32_t *)(intValue1 + 0x648);
@@ -69,23 +71,24 @@ uint32_t Spas12_Reload(int32_t group, uint32_t * message)
           *(int32_t *)(find + 4) = *(int32_t *)(find + 4) + -1;
           *(int32_t *)(intValue4 + 0x144) = *(int32_t *)(intValue4 + 0x144) + 1;
           if (intValue1 - intValue3 != 1) {
-            HumanPlayer_PlayAnim(uintValue6,0x3e,0,0);
-            return 0;
+            HumanPlayer_PlayAnim((Human *)(uintptr_t)(uintValue6), (int)(0x3e), (int)(0), (float)(0));
+            return;
           }
         }
-        HumanPlayer_PlayAnim(uintValue6,0x3f,0,0);
+        HumanPlayer_PlayAnim((Human *)(uintptr_t)(uintValue6), (int)(0x3f), (int)(0), (float)(0));
         *(uint32_t *)(intValue4 + 0x1ac) = 3;
-        return 0;
+        return;
       }
       break;
     case 1077936128u:
-      charValue7 = HumanPlayer_AnimDone(message);
+      charValue7 = HumanPlayer_AnimDone((Human *)(uintptr_t)(message));
       if (charValue7 != '\0') {
         *(uint8_t *)(uintPtr5 + 8) = 1;
         *(uint32_t *)(intValue4 + 0x1ac) = 0;
-        return 0;
+        return;
       }
     }
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Open
  * Module    : menu
- * Signature : uint32_t ComputerObjective_Open(void)
+ * Signature : void ComputerObjective_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjective_Open(void)
+void ComputerObjective_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -58,7 +58,7 @@ uint32_t ComputerObjective_Open(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdc70) & 0xFFFFULL))),type);
   type = Param_GetChangedEvent(ComputerObjective_Changed);
   TaskType_SetHandler(globalData_005bdc70,type);
-  globalData_005bdc6c = ParamTable_New(0x19);
+  globalData_005bdc6c = ParamTable_New((int)(0x19));
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_005bdc6c,localVar_538,localVar_518,type);
   type = Param_String32(7,0);
@@ -109,5 +109,6 @@ uint32_t ComputerObjective_Open(void)
   ParamTable_Add(globalData_005bdc6c,localVar_538,localVar_a8,type);
   type = Param_VarString(7,0);
   ParamTable_Add(globalData_005bdc6c,localVar_538,localVar_58,type);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_GetRect
  * Module    : camera
- * Signature : int32_t Viewport_GetRect(int32_t vector)
+ * Signature : float * Viewport_GetRect(Viewport * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,9 @@
  */
 #include "camera.h"
 
-int32_t Viewport_GetRect(int32_t vector)
+float * Viewport_GetRect(Viewport * v)
 {
-  return vector + 0x34;
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  return (float *)igi_guest_ptr((uint32_t)(vector + 0x34));
+
 }

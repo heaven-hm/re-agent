@@ -26,14 +26,14 @@ int32_t Voice_Play(uint32_t key1, uint32_t key2, uint32_t flags, uint8_t * param
     return 0;
   }
   if (param == (uint8_t *)0x0) {
-    SoundParams_Init(localVar_58);
+    SoundParams_Init((SoundParams *)(uintptr_t)(localVar_58));
     param = localVar_58;
   }
   create = Voice_Create(key1,key2,flags,param);
   if (create == 0) {
     return 0;
   }
-  Voice_SetParams(create,param);
+  Voice_SetParams((Voice *)(uintptr_t)(create), (SoundParams *)(uintptr_t)(param));
   intValue2 = *(int32_t *)(create + 0xc);
   if ((*(int16_t *)(intValue2 + 0x14) == 2) || (*(int16_t *)(intValue2 + 0x14) == 0)) {
     (**(CodePointer **)(**(int32_t **)(create + 0x10) + 0x30))(*(int32_t **)(create + 0x10),0,0,1);

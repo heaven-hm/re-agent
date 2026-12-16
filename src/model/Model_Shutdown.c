@@ -3,7 +3,7 @@
  *
  * Name      : Model_Shutdown
  * Module    : model
- * Signature : uint32_t Model_Shutdown(void)
+ * Signature : void Model_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,23 @@
  */
 #include "model.h"
 
-uint32_t Model_Shutdown(void)
+void Model_Shutdown(void)
 {
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
 
-  RenderMode_DeleteMethod(globalData_0054820c);
-  RenderMode_DeleteMethod(globalData_00548208);
-  RenderMode_DeleteMethod(globalData_00548204);
-  RenderMode_DeleteMethod(globalData_00548200);
+  RenderMode_DeleteMethod((int)(globalData_0054820c));
+  RenderMode_DeleteMethod((int)(globalData_00548208));
+  RenderMode_DeleteMethod((int)(globalData_00548204));
+  RenderMode_DeleteMethod((int)(globalData_00548200));
   intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a4ec68 + 4))));
   intValue2 = globalData_00a4ec68;
   while (intValue1 = intValue3, intValue1 != 0) {
-    ModelFile_Free(intValue2);
+    ModelFile_Free((ModelFile *)(uintptr_t)(intValue2));
     intValue2 = intValue1;
     intValue3 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 4))));
   }
-  return 0;
+  return;
+
 }

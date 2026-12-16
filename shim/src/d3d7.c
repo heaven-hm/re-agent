@@ -718,6 +718,19 @@ static void dev_GetRenderState(Ctx *c)
     stdcall_ret(c, D3D_OK, 3);
 }
 
+void d3dd_unbind_surface(const Surface *s)
+{
+    if (!s)
+        return;
+    for (uint32_t i = 0; i < MAX_STAGES; i++) {
+        if (g_rs.stage[i].texture == s) {
+            render_state_changing();
+            g_rs_parts |= RS_PART_STAGE;
+            g_rs.stage[i].texture = NULL;
+        }
+    }
+}
+
 void d3dd_set_texture(uint32_t stage, uint32_t tex)
 {
     if (stage < MAX_STAGES) {

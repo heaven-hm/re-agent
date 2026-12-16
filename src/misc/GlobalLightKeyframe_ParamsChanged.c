@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLightKeyframe_ParamsChanged
  * Module    : misc
- * Signature : uint32_t GlobalLightKeyframe_ParamsChanged(int32_t itemIndex)
+ * Signature : void GlobalLightKeyframe_ParamsChanged(GlobalLightKeyframe * k)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t GlobalLightKeyframe_ParamsChanged(int32_t itemIndex)
+void GlobalLightKeyframe_ParamsChanged(GlobalLightKeyframe * k)
 {
+  int32_t itemIndex = (int32_t)igi_guest_addr((const void *)(k));
   int32_t entryOffset;
   int32_t intValue2;
   int32_t intValue3;
@@ -83,5 +84,6 @@ uint32_t GlobalLightKeyframe_ParamsChanged(int32_t itemIndex)
   if (globalData_00a84380 == intValue2) {
     globalData_00a84380 = 0;
   }
-  return 0;
+  return;
+
 }

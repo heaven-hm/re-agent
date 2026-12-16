@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_UpdateSlotCounts
  * Module    : object
- * Signature : uint32_t DynCube_UpdateSlotCounts(int32_t task, int32_t tree)
+ * Signature : void DynCube_UpdateSlotCounts(Terrain * t, int arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "object.h"
 
-uint32_t DynCube_UpdateSlotCounts(int32_t task, int32_t tree)
+void DynCube_UpdateSlotCounts(Terrain * t, int arg2)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t tree = (int32_t)(arg2);
   uint32_t root;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -27,9 +29,10 @@ uint32_t DynCube_UpdateSlotCounts(int32_t task, int32_t tree)
       *uintPtr3 = 0;
       uintPtr3 = uintPtr3 + 1;
     }
-    root = DynCube_GetRoot(task,tree);
-    DynCube_CountSlots(task,root);
+    root = DynCube_GetRoot((Terrain *)(uintptr_t)(task), (int)(tree));
+    DynCube_CountSlots((Terrain *)(uintptr_t)(task), (DynCubeNode *)(uintptr_t)(root));
     *(int32_t *)(task + 0x100 + tree * 4) = globalData_00536148;
   }
-  return 0;
+  return;
+
 }

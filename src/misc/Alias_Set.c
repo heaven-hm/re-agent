@@ -3,7 +3,7 @@
  *
  * Name      : Alias_Set
  * Module    : misc
- * Signature : uint32_t Alias_Set(char * name, char * path)
+ * Signature : void Alias_Set(const char * arg1, const char * arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Alias_Set(char * name, char * path)
+void Alias_Set(const char * arg1, const char * arg2)
 {
+  char * name = (char *)igi_ptr((uintptr_t)(arg1));
+  char * path = (char *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t find;
   int32_t intValue3;
@@ -28,14 +30,14 @@ uint32_t Alias_Set(char * name, char * path)
 
   find = Device_Find(path);
   if (find != 0) {
-    Alias_Remove(name);
+    Alias_Remove((const char *)(uintptr_t)(name));
     intValue3 = 0;
     ptrVal4 = &globalData_009423c0;
     while (*ptrVal4 != 0) {
       ptrVal4 = ptrVal4 + 0x25;
       intValue3 = intValue3 + 1;
       if (0x94363f < (int32_t)ptrVal4) {
-        return 0;
+        return;
       }
     }
     uintValue5 = 0xffffffff;
@@ -84,5 +86,6 @@ uint32_t Alias_Set(char * name, char * path)
     }
     (&globalData_009423c0)[intValue3 * 0x25] = find;
   }
-  return 0;
+  return;
+
 }

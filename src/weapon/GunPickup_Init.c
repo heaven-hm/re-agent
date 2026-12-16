@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_Init
  * Module    : weapon
- * Signature : uint32_t GunPickup_Init(void)
+ * Signature : void GunPickup_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t GunPickup_Init(void)
+void GunPickup_Init(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
@@ -49,7 +49,7 @@ uint32_t GunPickup_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_005be2e0) & 0xFFFFULL))),type);
   type = Game_GetEvent1(GunPickup_Touch);
   TaskType_SetHandler(globalData_005be2e0,type);
-  globalData_005be2f8 = ParamTable_New(3);
+  globalData_005be2f8 = ParamTable_New((int)(3));
   type = Param_ObjectPos(7,0);
   ParamTable_Add(globalData_005be2f8,localVar_158,localVar_68,type);
   type = Param_Real32x9(7,0);
@@ -57,5 +57,6 @@ uint32_t GunPickup_Init(void)
   type = WeaponType_GetIdEnum();
   type = Param_EnumString32(7,type);
   ParamTable_Add(globalData_005be2f8,localVar_158,localVar_28,type);
-  return 0;
+  return;
+
 }

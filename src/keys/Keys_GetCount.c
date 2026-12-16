@@ -3,7 +3,7 @@
  *
  * Name      : Keys_GetCount
  * Module    : keys
- * Signature : bool Keys_GetCount(void)
+ * Signature : int Keys_GetCount(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "keys.h"
 
-bool Keys_GetCount(void)
+int Keys_GetCount(void)
 {
-  return globalData_005c8ba4 != 0;
+  return (int)(globalData_005c8ba4 != 0);
+
 }

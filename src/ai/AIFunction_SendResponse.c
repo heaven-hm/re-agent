@@ -22,7 +22,7 @@ uint32_t AIFunction_SendResponse(uint32_t * param1)
   uint8_t * stackPtrArray_18 [6];
 
   if (*(int32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60)) == 0) {
-    Error_Show(string_No_EVENT_to_respond_0053dad0);
+    Error_Show((const char *)(uintptr_t)(string_No_EVENT_to_respond_0053dad0));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );

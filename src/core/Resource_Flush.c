@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Flush
  * Module    : core
- * Signature : uint32_t Resource_Flush(int32_t data)
+ * Signature : void Resource_Flush(void * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "core.h"
 
-uint32_t Resource_Flush(int32_t data)
+void Resource_Flush(void * arg1)
 {
+  int32_t data = (int32_t)igi_guest_addr((const void *)(arg1));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -26,7 +27,7 @@ uint32_t Resource_Flush(int32_t data)
   while( true ) {
     uintPtr1 = uintPtr3;
     if (uintPtr1 == (uint32_t *)0x0) {
-      Error_Show(string_Resource_Flush_Couldn_t_loca_00547150,data);
+      Error_Show((const char *)(uintptr_t)(string_Resource_Flush_Couldn_t_loca_00547150), data);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -36,7 +37,8 @@ uint32_t Resource_Flush(int32_t data)
     uintPtr2 = uintPtr1;
   }
   if ((uintPtr2[9] != 3) && (uintPtr2[9] != 1)) {
-    Resource_Free(uintPtr2);
+    Resource_Free((Resource *)(uintptr_t)(uintPtr2));
   }
-  return 0;
+  return;
+
 }

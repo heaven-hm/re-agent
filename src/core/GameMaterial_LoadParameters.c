@@ -3,7 +3,7 @@
  *
  * Name      : GameMaterial_LoadParameters
  * Module    : core
- * Signature : uint32_t GameMaterial_LoadParameters(void)
+ * Signature : void GameMaterial_LoadParameters(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,19 @@
  */
 #include "core.h"
 
-uint32_t GameMaterial_LoadParameters(void)
+void GameMaterial_LoadParameters(void)
 {
   int32_t intValue1;
 
-  intValue1 = Script_Load(string_LOCAL_material_material_qsc_00538590);
+  intValue1 = Script_Load((const char *)(uintptr_t)(string_LOCAL_material_material_qsc_00538590));
   if (intValue1 != 0) {
-    Script_Run(intValue1);
-    Script_Free(intValue1);
-    return 0;
+    Script_Run((Script *)(uintptr_t)(intValue1));
+    Script_Free((Script *)(uintptr_t)(intValue1));
+    return;
   }
-  Error_Show(string_GameMaterial_LoadParameters_Cou_00538558,string_LOCAL_material_material_qsc_00538590);
+  Error_Show((const char *)(uintptr_t)(string_GameMaterial_LoadParameters_Cou_00538558), string_LOCAL_material_material_qsc_00538590);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );
+
 }

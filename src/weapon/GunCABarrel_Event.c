@@ -3,7 +3,7 @@
  *
  * Name      : GunCABarrel_Event
  * Module    : weapon
- * Signature : uint32_t GunCABarrel_Event(int32_t object, int32_t message)
+ * Signature : void GunCABarrel_Event(GunCAPart * o, GunCAMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "weapon.h"
 
-uint32_t GunCABarrel_Event(int32_t object, int32_t message)
+void GunCABarrel_Event(GunCAPart * o, GunCAMsg * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   uint32_t dynamic;
   int32_t find;
   float localVar_2c;
@@ -29,7 +31,7 @@ uint32_t GunCABarrel_Event(int32_t object, int32_t message)
   if (*(int32_t *)(message + 8) == 5) {
     find = 0;
     do {
-      Model_GetPoint(&localVar_20,object,find);
+      Model_GetPoint((int *)(uintptr_t)(&localVar_20), (ModelTask *)(uintptr_t)(object), (int)(find));
       localVar_20 = localVar_20 + *(double *)(object + 0x20);
       localVar_18 = localVar_18 + *(double *)(object + 0x28);
       localVar_10 = localVar_10 + *(double *)(object + 0x30);
@@ -40,18 +42,19 @@ uint32_t GunCABarrel_Event(int32_t object, int32_t message)
       GunCasing_New(dynamic);
       find = find + 1;
     } while (find < 6);
-    dynamic = VirModel_Find(string_101_02_1_0054035c);
-    RigidDynCubeObj_SetModel(object,dynamic);
+    dynamic = VirModel_Find((const char *)(uintptr_t)(string_101_02_1_0054035c));
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(object), (void **)(uintptr_t)(dynamic));
   }
   if (*(int32_t *)(message + 8) == 6) {
-    find = VirModel_Find(string_101_05_1_00540350);
+    find = VirModel_Find((const char *)(uintptr_t)(string_101_05_1_00540350));
     if (find == 0) {
-      Error_Show(string_VirModel_is_null_0054033c);
+      Error_Show((const char *)(uintptr_t)(string_VirModel_is_null_0054033c));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    RigidDynCubeObj_SetModel(object,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(object), (void **)(uintptr_t)(find));
   }
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetNodeOrientation
  * Module    : anim
- * Signature : int32_t BoneObj_GetNodeOrientation(float * out, int32_t valueB, CodePointer * num)
+ * Signature : int BoneObj_GetNodeOrientation(Quat * arg1, Bone * b, BlendNode * n)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_GetNodeOrientation(float * out, int32_t valueB, CodePointer * num)
+int BoneObj_GetNodeOrientation(Quat * arg1, Bone * b, BlendNode * n)
 {
+  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  CodePointer * num = (CodePointer *)igi_ptr((uintptr_t)(n));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -40,11 +43,11 @@ int32_t BoneObj_GetNodeOrientation(float * out, int32_t valueB, CodePointer * nu
   uint8_t localVar_14 [20];
 
   intValue14 = (int32_t)num;
-  blendBranch = BoneObj_GetBlendBranch(num,0);
+  blendBranch = BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(num), (int)(0));
   intValue5 = valueB;
-  blendBranch = BoneObj_GetBranchOrientation(localVar_14,valueB,blendBranch);
-  blendBranch2 = BoneObj_GetBlendBranch(intValue14,1);
-  blendBranch2 = BoneObj_GetBranchOrientation(localVar_28,intValue5,blendBranch2);
+  blendBranch = BoneObj_GetBranchOrientation((Quat *)(uintptr_t)(localVar_14), (Bone *)(uintptr_t)(valueB), (BlendBranch *)(uintptr_t)(blendBranch));
+  blendBranch2 = BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(intValue14), (int)(1));
+  blendBranch2 = BoneObj_GetBranchOrientation((Quat *)(uintptr_t)(localVar_28), (Bone *)(uintptr_t)(intValue5), (BlendBranch *)(uintptr_t)(blendBranch2));
   num = *(CodePointer **)(intValue14 + 0xc);
   if (num == (CodePointer *)0x0) {
     num = (CodePointer *)0x0;
@@ -55,7 +58,7 @@ int32_t BoneObj_GetNodeOrientation(float * out, int32_t valueB, CodePointer * nu
   }
   floatPtr11 = out;
   if (*(CodePointer **)(intValue14 + 8) == (CodePointer *)0x0) {
-    intValue14 = BoneObj_BlendOrientations(out,blendBranch,localVar_14,blendBranch2,localVar_28,num);
+    intValue14 = BoneObj_BlendOrientations((Quat *)(uintptr_t)(out), (int)(blendBranch), (Quat *)(uintptr_t)(localVar_14), (int)(blendBranch2), (Quat *)(uintptr_t)(localVar_28), (float)(uintptr_t)(num));
   }
   else {
     intValue14 = (**(CodePointer **)(intValue14 + 8))(out,blendBranch,localVar_14,blendBranch2,localVar_28,num);
@@ -63,7 +66,7 @@ int32_t BoneObj_GetNodeOrientation(float * out, int32_t valueB, CodePointer * nu
   if (intValue14 == 1) {
     intValue5 = *(int32_t *)(intValue5 + 0x74);
     if (intValue5 == 0) {
-      BoneObj_GetRoot(0,&out);
+      BoneObj_GetRoot((Matrix **)(uintptr_t)(0), (Quat **)(uintptr_t)(&out));
       floatValue16 = *out;
       floatValue1 = out[1];
       stackFloat_30 = out[3];
@@ -104,9 +107,10 @@ int32_t BoneObj_GetNodeOrientation(float * out, int32_t valueB, CodePointer * nu
       floatPtr11[1] = floatPtr11[1] * floatValue16;
       floatPtr11[2] = floatValue9 * floatValue16;
       floatPtr11[3] = floatValue10 * floatValue16;
-      return 0;
+      return (int)(0);
     }
     intValue14 = 0;
   }
-  return intValue14;
+  return (int)(intValue14);
+
 }

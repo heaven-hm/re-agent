@@ -3,7 +3,7 @@
  *
  * Name      : Scene_DrawAll
  * Module    : render
- * Signature : uint32_t Scene_DrawAll(void)
+ * Signature : void Scene_DrawAll(void)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t Scene_DrawAll(void)
+void Scene_DrawAll(void)
 {
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
@@ -35,11 +35,11 @@ uint32_t Scene_DrawAll(void)
       uintPtr5 = uintPtr5 + 1;
     }
     if (uintPtr2[2] != -1) {
-      RenderMode_Push(uintPtr2[2]);
+      RenderMode_Push((int)(uintPtr2[2]));
     }
-    Primitive_Draw(uintPtr2 + 3);
-    RenderQueue_Draw(uintPtr2[0x11] + -0xc + uintPtr2[0x10] * 0xc);
-    RenderQueue_Init(uintPtr2[0x11],uintPtr2[0x10]);
+    Primitive_Draw((RenderNode *)(uintptr_t)(uintPtr2 + 3));
+    RenderQueue_Draw((RenderNode *)(uintptr_t)(uintPtr2[0x11] + -0xc + uintPtr2[0x10] * 0xc));
+    RenderQueue_Init((RenderNode *)(uintptr_t)(uintPtr2[0x11]), (int)(uintPtr2[0x10]));
     if (uintPtr2[2] != -1) {
       RenderMode_Pop();
     }
@@ -51,5 +51,6 @@ uint32_t Scene_DrawAll(void)
   _globalData_00684104 = 0;
   TransContext_Invalidate();
   Debug_Log();
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Init
  * Module    : menu
- * Signature : uint32_t StatusScreen_Init(void)
+ * Signature : void StatusScreen_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-uint32_t StatusScreen_Init(void)
+void StatusScreen_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -32,7 +32,7 @@ uint32_t StatusScreen_Init(void)
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))),2,StatusScreen_Delete);
   rootType = Screen_GetDrawEvent(StatusScreen_Draw);
   TaskType_SetHandler2(globalData_005c8a74,rootType);
-  Alias_Set(string_STATUSSCREEN_00540d04,string_LOCAL_screens_game_status_00540d14);
+  Alias_Set((const char *)(uintptr_t)(string_STATUSSCREEN_00540d04), (const char *)(uintptr_t)(string_LOCAL_screens_game_status_00540d14));
   uintPtrPtr3 = &globalPointer_string_STATUSSCREEN_action_searchcab_sp_00540b70;
   uintPtr4 = &globalData_005c8a4c;
   for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
@@ -40,5 +40,6 @@ uint32_t StatusScreen_Init(void)
     uintPtrPtr3 = uintPtrPtr3 + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  return 0;
+  return;
+
 }

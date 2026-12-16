@@ -38,7 +38,7 @@ int32_t Unresolved_004AC119(void)
           }
         }
         if (0x13 < intValue1) {
-          crt_free(*(uint32_t *)(globalData_00c311dc + intValue1 * 4));
+          crt_free((void *)(uintptr_t)(*(uint32_t *)(globalData_00c311dc + intValue1 * 4)));
           *(uint32_t *)(globalData_00c311dc + intValue1 * 4) = 0;
         }
       }

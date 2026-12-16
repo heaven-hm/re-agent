@@ -17,6 +17,6 @@
 
 uint32_t Sprite_GetHeight(uint32_t text)
 {
-  Sprite_Height(text);
+  Sprite_Height((Sprite *)(uintptr_t)(text));
   return 0;
 }

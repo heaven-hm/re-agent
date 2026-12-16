@@ -3,7 +3,7 @@
  *
  * Name      : Joystick_Shutdown
  * Module    : joystick
- * Signature : uint32_t Joystick_Shutdown(void)
+ * Signature : void Joystick_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "joystick.h"
 
-uint32_t Joystick_Shutdown(void)
+void Joystick_Shutdown(void)
 {
   int32_t * ptrVal1;
   int32_t * ptrVal2;
@@ -23,7 +23,7 @@ uint32_t Joystick_Shutdown(void)
 
   if (globalData_00a7b4f0 == (int32_t *)0x0) {
     globalData_00a7b638 = 0;
-    return 0;
+    return;
   }
   intValue3 = 0;
   if (0 < globalData_00a7b638) {
@@ -42,5 +42,6 @@ uint32_t Joystick_Shutdown(void)
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a7b4f0)) + 8))(globalData_00a7b4f0);
   globalData_00a7b4f0 = (int32_t *)0x0;
   globalData_00a7b638 = 0;
-  return 0;
+  return;
+
 }

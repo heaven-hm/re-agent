@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_ResetAll
  * Module    : qtask
- * Signature : uint32_t TaskEvent_ResetAll(void)
+ * Signature : void TaskEvent_ResetAll(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-uint32_t TaskEvent_ResetAll(void)
+void TaskEvent_ResetAll(void)
 {
   uint8_t * uintPtr1;
 
@@ -24,5 +24,6 @@ uint32_t TaskEvent_ResetAll(void)
     *uintPtr1 = 0;
     uintPtr1 = uintPtr1 + 6;
   } while ((int32_t)uintPtr1 < 0x54ff26);
-  return 0;
+  return;
+
 }

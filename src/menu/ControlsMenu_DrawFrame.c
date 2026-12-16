@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_DrawFrame
  * Module    : menu
- * Signature : uint32_t ControlsMenu_DrawFrame(int32_t cameraMode, uint32_t alpha)
+ * Signature : void ControlsMenu_DrawFrame(ControlsMenu * cm, float arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_DrawFrame(int32_t cameraMode, uint32_t alpha)
+void ControlsMenu_DrawFrame(ControlsMenu * cm, float arg2)
 {
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
+  uint32_t alpha = (uint32_t)(arg2);
   int32_t intValue1;
   int32_t intValue2;
   float floatValue3;
@@ -93,5 +95,6 @@ uint32_t ControlsMenu_DrawFrame(int32_t cameraMode, uint32_t alpha)
   localVar_b4[1] = floatValue4;
   localVar_90 = localVar_b4[0];
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_c8);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_Open
  * Module    : flatsky
- * Signature : uint32_t FlatSky_Open(void)
+ * Signature : void FlatSky_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "flatsky.h"
 
-uint32_t FlatSky_Open(void)
+void FlatSky_Open(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -66,7 +66,7 @@ uint32_t FlatSky_Open(void)
   rootType = Param_GetChangedEvent(FlatLayer_ParamsChanged);
   TaskType_SetHandler(globalData_00ba1fdc,rootType);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00ba1fdc) & 0xFFFFULL))),1,FlatLayer_Run);
-  globalData_00ba1fe4 = ParamTable_New(0xb);
+  globalData_00ba1fe4 = ParamTable_New((int)(0xb));
   rootType = Param_Real32(7,&globalData_0054eeb0);
   ParamTable_Add(globalData_00ba1fe4,localVar_33c,localVar_2c8,rootType);
   rootType = Param_Real32(7,0);
@@ -89,7 +89,7 @@ uint32_t FlatSky_Open(void)
   ParamTable_Add(globalData_00ba1fe4,localVar_33c,localVar_280,rootType);
   rootType = Param_RGB(7,0);
   ParamTable_Add(globalData_00ba1fe4,localVar_33c,localVar_28c,rootType);
-  globalData_00ba1fe0 = ParamTable_New(6);
+  globalData_00ba1fe0 = ParamTable_New((int)(6));
   rootType = Param_String256(7,0);
   ParamTable_Add(globalData_00ba1fe0,localVar_26c,localVar_124,rootType);
   rootType = Param_Real32(7,0);
@@ -102,5 +102,6 @@ uint32_t FlatSky_Open(void)
   ParamTable_Add(globalData_00ba1fe0,localVar_26c,localVar_10,rootType);
   rootType = Param_RGB(7,0);
   ParamTable_Add(globalData_00ba1fe0,localVar_26c,localVar_c,rootType);
-  return 0;
+  return;
+
 }

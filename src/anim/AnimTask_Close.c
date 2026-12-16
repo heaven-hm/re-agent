@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_Close
  * Module    : anim
- * Signature : uint32_t AnimTask_Close(void)
+ * Signature : void AnimTask_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_Close(void)
+void AnimTask_Close(void)
 {
-  TaskType_Free(globalData_0054e1d8);
+  TaskType_Free((uint16_t)(globalData_0054e1d8));
   globalData_0054e1d8 = 0x181;
-  ParamType_Free(globalData_0054e1e4);
+  ParamType_Free((int)(globalData_0054e1e4));
   globalData_0054e1e4 = 0xffffffff;
-  QTaskList_Free(globalData_00a76c3c);
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a76c3c));
   TaskEvent_Free(globalData_0054e1da);
   TaskEvent_Free(globalData_0054e1db);
   TaskEvent_Free(globalData_0054e1dc);
@@ -35,5 +35,6 @@ uint32_t AnimTask_Close(void)
   globalData_0054e1dd = 0xff;
   globalData_0054e1de = 0xff;
   globalData_0054e1df = 0xff;
-  return 0;
+  return;
+
 }

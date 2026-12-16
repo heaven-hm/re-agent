@@ -3,7 +3,7 @@
  *
  * Name      : AddAmmo_Init
  * Module    : addammo
- * Signature : uint32_t AddAmmo_Init(void)
+ * Signature : void AddAmmo_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "addammo.h"
 
-uint32_t AddAmmo_Init(void)
+void AddAmmo_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -35,11 +35,12 @@ uint32_t AddAmmo_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),rootType);
   rootType = Param_GetChangedEvent(AddAmmo_Changed);
   TaskType_SetHandler(globalData_005be30c,rootType);
-  globalData_005be310 = ParamTable_New(2);
+  globalData_005be310 = ParamTable_New((int)(2));
   rootType = AmmoType_GetEnum();
   rootType = Param_EnumString32(7,rootType);
   ParamTable_Add(globalData_005be310,localVar_48,localVar_24,rootType);
   rootType = Param_Int16(7,0);
   ParamTable_Add(globalData_005be310,localVar_48,localVar_4,rootType);
-  return 0;
+  return;
+
 }

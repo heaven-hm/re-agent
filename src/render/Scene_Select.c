@@ -3,7 +3,7 @@
  *
  * Name      : Scene_Select
  * Module    : render
- * Signature : uint32_t Scene_Select(uint32_t * text, int32_t add)
+ * Signature : void Scene_Select(Scene * s, int arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "render.h"
 
-uint32_t Scene_Select(uint32_t * text, int32_t add)
+void Scene_Select(Scene * s, int arg2)
 {
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
+  int32_t add = (int32_t)(arg2);
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -32,7 +34,8 @@ uint32_t Scene_Select(uint32_t * text, int32_t add)
   if (add != 0) {
     text[1] = 0;
     *text = 0;
-    List_AddTail(&globalData_00684100,text);
+    List_AddTail((List *)(uintptr_t)(&globalData_00684100), (Node *)(uintptr_t)(text));
   }
-  return 0;
+  return;
+
 }

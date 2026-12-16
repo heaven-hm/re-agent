@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_Delete
  * Module    : render
- * Signature : uint32_t PolyList_Delete(int32_t param)
+ * Signature : void PolyList_Delete(PolyList * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,15 @@
  */
 #include "render.h"
 
-uint32_t PolyList_Delete(int32_t param)
+void PolyList_Delete(PolyList * p)
 {
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((param + 0xa8)))) != 0) {
-    DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x68)))),param,0);
+    DynCube_ListRemove((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x68))))), (DynCubeObj *)(uintptr_t)(param), (int)(0));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((param + 0xb4)))) != 0) {
-    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((param + 0xb4)))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((param + 0xb4))))));
   }
-  return 0;
+  return;
+
 }

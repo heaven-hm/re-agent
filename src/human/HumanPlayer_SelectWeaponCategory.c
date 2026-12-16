@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_SelectWeaponCategory
  * Module    : human
- * Signature : uint32_t HumanPlayer_SelectWeaponCategory(int32_t human)
+ * Signature : void HumanPlayer_SelectWeaponCategory(HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_SelectWeaponCategory(int32_t human)
+void HumanPlayer_SelectWeaponCategory(HumanPlayer * h)
 {
+  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   int32_t intValue2;
   int32_t weapon;
@@ -50,7 +51,7 @@ uint32_t HumanPlayer_SelectWeaponCategory(int32_t human)
   }
   if ((*(float *)(human + 0x22c) == 0.0) || (*(float *)(human + 0x18c) != 0.0)) {
     if (intValue4 == -1) {
-      return 0;
+      return;
     }
   }
   else {
@@ -68,16 +69,17 @@ uint32_t HumanPlayer_SelectWeaponCategory(int32_t human)
       if ((int32_t)(&globalData_0056e0a0)[intValue4 * 9] <= weapon) {
         *(uint32_t *)(intValue2 + 0xd54) = 0;
       }
-      weapon = Task_FindWeapon(intValue2,intValue1);
+      weapon = Task_FindWeapon((void *)(uintptr_t)(intValue2), (int)(intValue1));
       if (weapon != 0) break;
       human = human + 1;
       if ((int32_t)(&globalData_0056e0a0)[intValue4 * 9] <= human) {
         *(int32_t *)(intValue2 + 0xd50) = intValue4;
-        return 0;
+        return;
       }
     }
     *(float *)(uintptr_t)(int64_t)((intValue2 + 0x1e4)) = (float)intValue1;
   }
   *(int32_t *)(intValue2 + 0xd50) = intValue4;
-  return 0;
+  return;
+
 }

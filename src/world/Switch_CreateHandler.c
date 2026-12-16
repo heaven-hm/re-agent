@@ -3,7 +3,7 @@
  *
  * Name      : Switch_CreateHandler
  * Module    : world
- * Signature : uint32_t Switch_CreateHandler(int32_t text)
+ * Signature : void Switch_CreateHandler(Switch * s)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Switch_CreateHandler(int32_t text)
+void Switch_CreateHandler(Switch * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   float floatValue1;
   uint32_t taskList0;
   uint8_t * uintPtr3;
@@ -35,8 +36,8 @@ uint32_t Switch_CreateHandler(int32_t text)
   stackUint_c = 0;
   stackUint_8 = 0;
   stackUint_4 = 0;
-  taskList0 = Game_GetTaskList0(text);
-  QTaskList_Add(taskList0);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
   RigidDynCubeObj_Init(globalData_00a44344,text,0);
   if (*(float *)(text + 0x9c) <= *(float *)(text + 0xa0)) {
     floatValue1 = *(float *)(text + 0xa0);
@@ -95,6 +96,7 @@ uint32_t Switch_CreateHandler(int32_t text)
   *(uint32_t *)(text + 0x1c8) = 0;
   *(uint8_t *)(text + 0x1cc) = 0;
   *(uint8_t *)(text + 0x220) = 1;
-  VarString_Init(text + 0x1d0);
-  return 0;
+  VarString_Init((VarString *)(uintptr_t)(text + 0x1d0));
+  return;
+
 }

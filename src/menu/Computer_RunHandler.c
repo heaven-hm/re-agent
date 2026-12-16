@@ -3,7 +3,7 @@
  *
  * Name      : Computer_RunHandler
  * Module    : menu
- * Signature : uint32_t Computer_RunHandler(int32_t task)
+ * Signature : void Computer_RunHandler(Computer * t)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t Computer_RunHandler(int32_t task)
+void Computer_RunHandler(Computer * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t intValue1;
   float * floatPtr2;
   float * floatPtr3;
@@ -39,9 +40,9 @@ uint32_t Computer_RunHandler(int32_t task)
   int32_t stackInt_4;
 
   intValue1 = *(int32_t *)(task + 0x14);
-  HumanView_GetEye((double *)(task + 0xf0),*(uint32_t *)(intValue1 + 0x4ec));
+  HumanView_GetEye((double *)(uintptr_t)((double *)(task + 0xf0)), (HumanView *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x4ec)));
   floatPtr2 = (float *)(task + 0x108);
-  HumanView_GetMatrix(floatPtr2,*(uint32_t *)(intValue1 + 0x4ec));
+  HumanView_GetMatrix((Matrix *)(uintptr_t)(floatPtr2), (HumanView *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x4ec)));
   *(double *)(task + 0x20) =
        (double)((*(float *)(task + 0x10c) * 532.48 - *(float *)(task + 0x110) * 40.96) +
                (float)*(double *)(task + 0xf0));
@@ -51,7 +52,7 @@ uint32_t Computer_RunHandler(int32_t task)
   *(double *)(task + 0x30) =
        (double)((*(float *)(task + 0x124) * 532.48 - *(float *)(task + 0x128) * 40.96) +
                (float)*(double *)(task + 0x100));
-  Matrix_SetRotX(&stackFloat_50,0x3fc90fdb);
+  Matrix_SetRotX((Matrix *)(uintptr_t)(&stackFloat_50), (float)(0x3fc90fdb));
   afStack_28[0] =
        stackFloat_38 * *(float *)(task + 0x110) +
        stackFloat_50 * *floatPtr2 + stackFloat_44 * *(float *)(task + 0x10c);
@@ -82,5 +83,6 @@ uint32_t Computer_RunHandler(int32_t task)
     floatPtr2 = floatPtr2 + 1;
     floatPtr3 = floatPtr3 + 1;
   }
-  return 0;
+  return;
+
 }

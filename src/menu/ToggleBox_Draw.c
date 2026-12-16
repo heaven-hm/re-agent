@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Draw
  * Module    : menu
- * Signature : uint32_t ToggleBox_Draw(double textBox)
+ * Signature : void ToggleBox_Draw(ToggleBox * tb)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_Draw(double textBox)
+void ToggleBox_Draw(ToggleBox * tb)
 {
+  double textBox = (double)igi_guest_addr((const void *)(tb));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -44,7 +45,7 @@ uint32_t ToggleBox_Draw(double textBox)
     stackInt_10 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)textBox + 0x94));
   }
   intValue8 = stackInt_10;
-  fade = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)textBox + 0x44)));
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)textBox + 0x44))));
   textBox = (float)(fade + -8) * 0.125;
   if (textBox <= 0.0) {
     textBox = 0.0;
@@ -53,13 +54,13 @@ uint32_t ToggleBox_Draw(double textBox)
   fade = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue7);
   if ((*(int32_t *)(intValue7 + 0x9c) != 0) && (*(int32_t *)(intValue7 + 0xa0) != 0)) {
-    height = Text_GetHeight(*(int32_t *)(intValue7 + 0x9c));
+    height = Text_GetHeight((Text *)(uintptr_t)(*(int32_t *)(intValue7 + 0x9c)));
     fade = *(int32_t *)(intValue7 + 0x2c);
     intValue1 = *(int32_t *)(intValue7 + 0x24);
-    width = Text_GetWidth(*(uint32_t *)(intValue7 + 0x9c));
+    width = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(intValue7 + 0x9c)));
     intValue2 = *(int32_t *)(intValue7 + 0x28);
     intValue3 = *(int32_t *)(intValue7 + 0x20);
-    width2 = Text_GetWidth(*(uint32_t *)(intValue7 + 0xa0));
+    width2 = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(intValue7 + 0xa0)));
     intValue5 = *(int32_t *)(intValue7 + 0x28) * 3;
     intValue4 = *(int32_t *)(intValue7 + 0x20);
     mode = Display_GetMode();
@@ -78,7 +79,7 @@ uint32_t ToggleBox_Draw(double textBox)
                 (mode >> 1));
     floatValue6 = (float)((fade - height) / 2 + intValue1 + -0xf0 + (mode3 >> 1));
     *(float *)(*(int32_t *)(intValue7 + 0x9c) + 8) = floatValue6;
-    Text_DrawAlt(*(uint32_t *)(intValue7 + 0x9c));
+    Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(intValue7 + 0x9c)));
     *(uint32_t *)(*(int32_t *)(intValue7 + 0xa0) + 0x14) = 0;
     *(uint32_t *)(*(int32_t *)(intValue7 + 0xa0) + 0x18) = 0;
     *(uint32_t *)(*(int32_t *)(intValue7 + 0xa0) + 0x1c) = 0;
@@ -88,7 +89,7 @@ uint32_t ToggleBox_Draw(double textBox)
          (float)((mode2 >> 1) + -0x140 +
                 (((int32_t)(intValue5 + (intValue5 >> 0x1f & 3U)) >> 2) - width2 / 2) + intValue4);
     *(float *)(*(int32_t *)(intValue7 + 0xa0) + 8) = floatValue6;
-    Text_DrawAlt(*(uint32_t *)(intValue7 + 0xa0));
+    Text_DrawAlt((Text *)(uintptr_t)(*(uint32_t *)(intValue7 + 0xa0)));
   }
   stackInt_10 = 0x42800000;
   if (*(char *)(intValue7 + 0x4d) == '\0') {
@@ -99,11 +100,11 @@ uint32_t ToggleBox_Draw(double textBox)
     stackUint_c = 0;
   }
   fade = Display_GetMode
-                     ((float)*(int32_t *)(intValue8 + 0x28),(float)*(int32_t *)(intValue8 + 0x2c),stackUint_c,
-                      0x43000000,stackInt_10,textBox,0x3f800000,0x80000,0);
+                     ();
   fade = Display_GetMode
-                     ((float)((*(int32_t *)(fade + 8) >> 1) + -0xf0 + *(int32_t *)(intValue8 + 0x24)));
-  Draw_RectAZ((float)((*(int32_t *)(fade + 4) >> 1) + -0x140 + *(int32_t *)(intValue8 + 0x20)));
-  MenuWindow_DrawEnd(intValue7,0x3f000000,textBox,(int32_t)*(char *)(intValue7 + 0x4d));
-  return 0;
+                     ();
+  Draw_RectAZ((float)((float)((float)((*(int32_t *)(fade + 4) >> 1) + -0x140 + *(int32_t *)(intValue8 + 0x20)))), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0), (float)((float)0), (int)((int)0), (int)((int)0));
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(intValue7), (float)(0x3f000000), (float)(textBox), (int)((int32_t)*(char *)(intValue7 + 0x4d)));
+  return;
+
 }

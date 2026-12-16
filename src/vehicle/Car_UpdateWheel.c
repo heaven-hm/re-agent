@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateWheel
  * Module    : vehicle
- * Signature : uint32_t Car_UpdateWheel(int32_t count, int32_t index, int32_t joint)
+ * Signature : void Car_UpdateWheel(Car * c, int i, int arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_UpdateWheel(int32_t count, int32_t index, int32_t joint)
+void Car_UpdateWheel(Car * c, int i, int arg3)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t index = (int32_t)(i);
+  int32_t joint = (int32_t)(arg3);
   int32_t entryOffset;
   int32_t entryOffset2;
   int32_t entryOffset3;
@@ -71,7 +74,7 @@ uint32_t Car_UpdateWheel(int32_t count, int32_t index, int32_t joint)
       localVar_38 = floatValue9 * *(float *)(entryOffset + 0x764) - floatValue6 * *(float *)(entryOffset + 0x760);
     }
     if (*(char *)(entryOffset3 + 0x261) != '\0') {
-      trackFactor = (long double)Car_GetTrackFactor(count,joint);
+      trackFactor = (long double)Car_GetTrackFactor((Car *)(uintptr_t)(count), (int)(joint));
       floatValue10 = trackFactor * (long double)(float)floatValue10;
     }
     floatValue10 = floatValue10 - (long double)floatValue4;
@@ -87,14 +90,14 @@ uint32_t Car_UpdateWheel(int32_t count, int32_t index, int32_t joint)
     localVar_38 = (float)((long double)floatValue5 * (long double)*(float *)(count + 0x84) +
                       floatValue10 * (long double)*(float *)(count + 0x90) +
                       (long double)floatValue4 * (long double)*(float *)(count + 0x78));
-    Matrix_SetRotZ(&localVar_28,-localVar_54);
+    Matrix_SetRotZ((Matrix *)(uintptr_t)(&localVar_28), (float)(-localVar_54));
     localVar_20 = localVar_20 * localVar_38;
     localVar_1c = localVar_1c * localVar_40;
     localVar_14 = localVar_14 * localVar_38;
     localVar_38 = localVar_c * localVar_3c + localVar_8 * localVar_38 + localVar_10 * localVar_40;
     localVar_40 = localVar_24 * localVar_3c + localVar_20 + localVar_28 * localVar_40;
     localVar_3c = localVar_18 * localVar_3c + localVar_14 + localVar_1c;
-    Body_AddForce(count + 0xf0,&localVar_40);
+    Body_AddForce((Body *)(uintptr_t)(count + 0xf0), (BodyForce *)(uintptr_t)(&localVar_40));
   }
   entryOffset3 = count + index * 0x1c;
   if ((*(char *)(count + 0x75d + index * 0x1c) != '\0') && (-1 < joint)) {
@@ -111,5 +114,6 @@ uint32_t Car_UpdateWheel(int32_t count, int32_t index, int32_t joint)
     Car_WheelForce(count + 0xf0,count + 0x70,entryOffset3 + 0x76c,entryOffset3 + 0x760,localVar_54,uintValue8,
                         joint,0x42a3d70a);
   }
-  return 0;
+  return;
+
 }

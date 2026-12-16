@@ -3,7 +3,7 @@
  *
  * Name      : Missile_SteerTo
  * Module    : vehicle
- * Signature : uint32_t Missile_SteerTo(int32_t matrix, double * target)
+ * Signature : void Missile_SteerTo(Missile * m, Vec3d * arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_SteerTo(int32_t matrix, double * target)
+void Missile_SteerTo(Missile * m, Vec3d * arg2)
 {
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  double * target = (double *)igi_ptr((uintptr_t)(arg2));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;
@@ -77,5 +79,6 @@ uint32_t Missile_SteerTo(int32_t matrix, double * target)
   }
   *(float *)(matrix + 0x734) = (float)localVar_28;
   *(float *)(matrix + 0x73c) = (float)floatValue7;
-  return 0;
+  return;
+
 }

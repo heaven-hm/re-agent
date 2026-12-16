@@ -3,7 +3,7 @@
  *
  * Name      : Texture_SetActiveTMU
  * Module    : render
- * Signature : uint32_t Texture_SetActiveTMU(uint32_t tmu)
+ * Signature : void Texture_SetActiveTMU(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "render.h"
 
-uint32_t Texture_SetActiveTMU(uint32_t tmu)
+void Texture_SetActiveTMU(int arg1)
 {
+  uint32_t tmu = (uint32_t)(arg1);
   if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb8]) != (CodePointer *)0x0) {
     (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb8]))(&tmu);
   }
-  return 0;
+  return;
+
 }

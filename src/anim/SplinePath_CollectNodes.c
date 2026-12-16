@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_CollectNodes
  * Module    : anim
- * Signature : uint32_t SplinePath_CollectNodes(int32_t param)
+ * Signature : void SplinePath_CollectNodes(SplinePath * p)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_CollectNodes(int32_t param)
+void SplinePath_CollectNodes(SplinePath * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
 
@@ -30,5 +31,6 @@ uint32_t SplinePath_CollectNodes(int32_t param)
     }
     uintPtr1 = uintPtr2;
   }
-  return 0;
+  return;
+
 }

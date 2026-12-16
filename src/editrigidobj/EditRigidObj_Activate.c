@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Activate
  * Module    : editrigidobj
- * Signature : uint32_t EditRigidObj_Activate(int32_t object, int32_t message)
+ * Signature : void EditRigidObj_Activate(EditRigidObj * o, WorldMsg * msg)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "editrigidobj.h"
 
-uint32_t EditRigidObj_Activate(int32_t object, int32_t message)
+void EditRigidObj_Activate(EditRigidObj * o, WorldMsg * msg)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   float floatValue1;
   int32_t * ptrVal2;
   uint32_t position;
@@ -90,5 +92,6 @@ uint32_t EditRigidObj_Activate(int32_t object, int32_t message)
     }
   }
   *(uint32_t *)(object + 0x198) = 1;
-  return 0;
+  return;
+
 }

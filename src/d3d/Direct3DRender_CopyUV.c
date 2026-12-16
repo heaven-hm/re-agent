@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_CopyUV
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_CopyUV(int32_t texCoordUV)
+ * Signature : void Direct3DRender_CopyUV(int * uv)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_CopyUV(int32_t texCoordUV)
+void Direct3DRender_CopyUV(int * uv)
 {
+  int32_t texCoordUV = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((uv)))));
   *((uint32_t *)igi_ptr((uintptr_t)((texCoordUV + 0x10)))) = *((uint32_t *)igi_ptr((uintptr_t)((texCoordUV + 8))));
   *((uint32_t *)igi_ptr((uintptr_t)((texCoordUV + 0x14)))) = *((uint32_t *)igi_ptr((uintptr_t)((texCoordUV + 0xc))));
-  return 0;
+  return;
+
 }

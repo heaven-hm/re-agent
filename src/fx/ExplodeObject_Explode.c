@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_Explode
  * Module    : fx
- * Signature : uint32_t ExplodeObject_Explode(int32_t object)
+ * Signature : void ExplodeObject_Explode(ExplodeObject * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_Explode(int32_t object)
+void ExplodeObject_Explode(ExplodeObject * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   int32_t * ptrVal1;
   int32_t find;
   uint32_t uintValue3;
@@ -28,7 +29,7 @@ uint32_t ExplodeObject_Explode(int32_t object)
   double stackDouble_10;
   double stackDouble_8;
 
-  find = VirModel_Find(object + 0x180);
+  find = VirModel_Find((const char *)(uintptr_t)(object + 0x180));
   doublePtr5 = (double *)(object + 0x20);
   doublePtr7 = &localVar_18;
   for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
@@ -37,7 +38,7 @@ uint32_t ExplodeObject_Explode(int32_t object)
     doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
   }
   if (find != 0) {
-    RigidDynCubeObj_SetModel(object,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(object), (void **)(uintptr_t)(find));
     uintPtr6 = *(uint32_t **)(object + 8);
     *(uint32_t *)(object + 0xdc) = 0;
     if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
@@ -60,7 +61,7 @@ uint32_t ExplodeObject_Explode(int32_t object)
       } while (uintPtr6 != (uint32_t *)0x0);
     }
   }
-  Model_GetPoint(&localVar_18,object,0);
+  Model_GetPoint((int *)(uintptr_t)(&localVar_18), (ModelTask *)(uintptr_t)(object), (int)(0));
   localVar_18 = localVar_18 + *(double *)(object + 0x20);
   stackDouble_10 = stackDouble_10 + *(double *)(object + 0x28);
   stackDouble_8 = stackDouble_8 + *(double *)(object + 0x30);
@@ -69,5 +70,6 @@ uint32_t ExplodeObject_Explode(int32_t object)
                *(uint32_t *)(object + 0x210),0,string_1009_01_1_0053bc88,object + 0x214,0x15,2,
                0x47c80000,0);
   *(uint8_t *)(object + 400) = 1;
-  return 0;
+  return;
+
 }

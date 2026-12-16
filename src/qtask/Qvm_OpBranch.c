@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpBranch
  * Module    : qtask
- * Signature : uint32_t Qvm_OpBranch(int32_t * virtualMachine)
+ * Signature : void Qvm_OpBranch(Qvm * vm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpBranch(int32_t * virtualMachine)
+void Qvm_OpBranch(Qvm * vm)
 {
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
   char charValue1;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -29,18 +30,18 @@ uint32_t Qvm_OpBranch(int32_t * virtualMachine)
   intValue4 = *(int32_t *)((char *)(*virtualMachine + intValue3) + 1);
   if (charValue1 == '\x14') goto label_004bd845;
   if (charValue1 == '\x15') {
-    intValue3 = Qvm_PopNumber(virtualMachine,&virtualMachine,&stackFloat_4);
+    intValue3 = Qvm_PopNumber((Qvm *)(uintptr_t)(virtualMachine), (int *)(uintptr_t)(&virtualMachine), (float *)(uintptr_t)(&stackFloat_4));
     if (intValue3 == 1) {
       if (virtualMachine != (int32_t *)0x0) {
         ptrVal2[5] = ptrVal2[5] + 5;
-        return 0;
+        return;
       }
       goto label_004bd845;
     }
     if (intValue3 == 2) {
       if (stackFloat_4 != 0.0) {
         ptrVal2[5] = ptrVal2[5] + 5;
-        return 0;
+        return;
       }
       goto label_004bd845;
     }
@@ -50,20 +51,20 @@ uint32_t Qvm_OpBranch(int32_t * virtualMachine)
       virtualMachine[8] = 3;
       virtualMachine[4] = intValue3;
       virtualMachine[5] = intValue3 + 5;
-      return 0;
+      return;
     }
-    intValue3 = Qvm_PopNumber(virtualMachine,&virtualMachine,&stackFloat_4);
+    intValue3 = Qvm_PopNumber((Qvm *)(uintptr_t)(virtualMachine), (int *)(uintptr_t)(&virtualMachine), (float *)(uintptr_t)(&stackFloat_4));
     if (intValue3 == 1) {
       if (virtualMachine == (int32_t *)0x0) {
         ptrVal2[5] = ptrVal2[5] + 5;
-        return 0;
+        return;
       }
       goto label_004bd845;
     }
     if (intValue3 == 2) {
       if (stackFloat_4 == 0.0) {
         ptrVal2[5] = ptrVal2[5] + 5;
-        return 0;
+        return;
       }
       goto label_004bd845;
     }
@@ -73,5 +74,6 @@ uint32_t Qvm_OpBranch(int32_t * virtualMachine)
   intValue4 = 0;
 label_004bd845:
   ptrVal2[5] = ptrVal2[5] + intValue4 + 5;
-  return 0;
+  return;
+
 }

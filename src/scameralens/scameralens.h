@@ -13,22 +13,21 @@
 extern "C" {
 #endif
 
-uint32_t SCameraLens_Blast();
-uint32_t SCameraLens_Create();
-uint32_t SCameraLens_Delete();
-uint32_t SCameraLens_Draw();
-uint32_t SCameraLens_DrawOnMap();
-uint32_t SCameraLens_DrawViewCone();
-uint32_t SCameraLens_GetList();
-uint32_t SCameraLens_GetTargetPos();
-uint32_t SCameraLens_Hit();
-uint32_t SCameraLens_IsOther();
-uint32_t SCameraLens_ParamsChanged();
-uint32_t SCameraLens_Run();
-uint32_t SCameraLens_Track();
-uint32_t SCameraLens_UpdateSounds();
-uint32_t SCameraLens_WorldAdd();
-
+void SCameraLens_Blast(SCameraLens * l, void * arg2);
+void SCameraLens_Create(SCameraLens * l);
+void SCameraLens_Delete(SCameraLens * l);
+void SCameraLens_Draw(SCameraLens * l);
+void SCameraLens_DrawOnMap(SCameraLens * l, void ** arg2);
+void SCameraLens_DrawViewCone(SCameraLens * l, void * arg2);
+void * SCameraLens_GetList(void);
+void SCameraLens_GetTargetPos(Vec3d * arg1, Task * t);
+void SCameraLens_Hit(SCameraLens * l, float * arg2);
+void SCameraLens_IsOther(SCameraLens * l, char * arg2);
+void SCameraLens_ParamsChanged(SCameraLens * l);
+void SCameraLens_Run(SCameraLens * l);
+void SCameraLens_Track(SCameraLens * l);
+void SCameraLens_UpdateSounds(SCameraLens * l);
+void SCameraLens_WorldAdd(SCameraLens * l, void ** arg2);
 #ifdef __cplusplus
 }
 #endif

@@ -37,7 +37,7 @@ uint32_t IntroScreen_New(uint32_t parent, int32_t mode, uint32_t loop)
   }
   else {
     if (mode != 1) {
-      Error_Show(string_Invalid_introscreen_mode_00539524);
+      Error_Show((const char *)(uintptr_t)(string_Invalid_introscreen_mode_00539524));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteSound
  * Module    : config
- * Signature : uint32_t Config_WriteSound(uint32_t filePtr, int32_t index)
+ * Signature : void Config_WriteSound(void * f, int i)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "config.h"
 
-uint32_t Config_WriteSound(uint32_t filePtr, int32_t index)
+void Config_WriteSound(void * f, int i)
 {
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
+  int32_t index = (int32_t)(i);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -33,5 +35,6 @@ uint32_t Config_WriteSound(uint32_t filePtr, int32_t index)
                               (int32_t)(char)(&globalData_00bc25b8)[index],
                               (double)*(float *)(&globalData_00bc25ac + index));
   File_Write(filePtr,localVar_400,intValue1 + intValue2 + intValue3);
-  return 0;
+  return;
+
 }

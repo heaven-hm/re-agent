@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_ParamsChanged
  * Module    : genericphysicsobj
- * Signature : uint32_t GenericPhysicsObj_ParamsChanged(int32_t object)
+ * Signature : void GenericPhysicsObj_ParamsChanged(PhysObj * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "genericphysicsobj.h"
 
-uint32_t GenericPhysicsObj_ParamsChanged(int32_t object)
+void GenericPhysicsObj_ParamsChanged(PhysObj * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   char * charPtr1;
   float floatValue2;
   char charValue3;
@@ -40,7 +41,7 @@ uint32_t GenericPhysicsObj_ParamsChanged(int32_t object)
     uintPtr8 = uintPtr8 + 1;
     uintPtr10 = uintPtr10 + 1;
   }
-  find2 = VirModel_Find(charPtr1);
+  find2 = VirModel_Find((const char *)(uintptr_t)(charPtr1));
   if (find2 == 0) {
     if ((*charPtr1 != '\0') && (*(char *)(object + 0x155) != '*')) {
       Game_DataSymbolLoad(stackBytes_80,string_Model_s_not_available_0053bcac,charPtr1);
@@ -71,14 +72,14 @@ uint32_t GenericPhysicsObj_ParamsChanged(int32_t object)
     }
   }
   else {
-    RigidDynCubeObj_SetModel(object,find2);
-    find = PhysicsObjType_Find(charPtr1);
-    PhysicsObj_SetPhysType(object,find);
+    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(object), (void **)(uintptr_t)(find2));
+    find = PhysicsObjType_Find((const char *)(uintptr_t)(charPtr1));
+    PhysicsObj_SetPhysType((PhysObj *)(uintptr_t)(object), (PhysType *)(uintptr_t)(find));
   }
   *(uint32_t *)(object + 0x108) = *(uint32_t *)(object + 0x180);
   *(uint32_t *)(object + 0x10c) = *(uint32_t *)(object + 0x184);
   *(uint32_t *)(object + 0x110) = *(uint32_t *)(object + 0x188);
-  Body_Update(object + 0xf0);
+  Body_Update((Body *)(uintptr_t)(object + 0xf0));
   if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
     floatValue2 = *(float *)(object + 0xa0);
   }
@@ -99,5 +100,6 @@ uint32_t GenericPhysicsObj_ParamsChanged(int32_t object)
   radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
   find = Game_GetWorld(object,object + 0x168,(float)(radius * (long double)floatValue2));
   DynCube_Move(find);
-  return 0;
+  return;
+
 }

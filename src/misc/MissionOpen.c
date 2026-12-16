@@ -3,7 +3,7 @@
  *
  * Name      : MissionOpen
  * Module    : misc
- * Signature : uint32_t MissionOpen(uint32_t * entry)
+ * Signature : void MissionOpen(DirEntry * e)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t MissionOpen(uint32_t * entry)
+void MissionOpen(DirEntry * e)
 {
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
   char charValue1;
   int32_t qvmOnly;
   uint32_t uintValue3;
@@ -55,15 +56,15 @@ uint32_t MissionOpen(uint32_t * entry)
     if (qvmOnly == 0) {
       charPtr6 = string_mission_qsc_00540a0c;
     }
-    qvmOnly = Wildcard_Find(0,0,0,charPtr6,acStack_104,1);
+    qvmOnly = Wildcard_Find((int *)(uintptr_t)(0), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0), (const char *)(uintptr_t)(charPtr6), (const char *)(uintptr_t)(acStack_104), (int)(1));
     if (qvmOnly != 0) {
-      qvmOnly = Script_Load(*entry);
+      qvmOnly = Script_Load((const char *)(uintptr_t)(*entry));
       if (qvmOnly != 0) {
-        Script_Run(qvmOnly);
-        Script_Free(qvmOnly);
-        return 0;
+        Script_Run((Script *)(uintptr_t)(qvmOnly));
+        Script_Free((Script *)(uintptr_t)(qvmOnly));
+        return;
       }
-      Error_Show(string_Mission_Open_Couldn_t_load_sc_005409e0,charPtr6);
+      Error_Show((const char *)(uintptr_t)(string_Mission_Open_Couldn_t_load_sc_005409e0), charPtr6);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -72,5 +73,6 @@ uint32_t MissionOpen(uint32_t * entry)
   else {
     File_ScanDir(*entry,MissionOpen,0);
   }
-  return 0;
+  return;
+
 }

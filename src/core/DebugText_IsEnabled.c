@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_IsEnabled
  * Module    : core
- * Signature : uint8_t DebugText_IsEnabled(void)
+ * Signature : char DebugText_IsEnabled(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint8_t DebugText_IsEnabled(void)
+char DebugText_IsEnabled(void)
 {
-  return globalData_00a5ea75;
+  return (char)(globalData_00a5ea75);
+
 }

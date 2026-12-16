@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_NewParts
  * Module    : vehicle
- * Signature : uint32_t Vehicle_NewParts(int32_t vector)
+ * Signature : void Vehicle_NewParts(Vehicle * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_NewParts(int32_t vector)
+void Vehicle_NewParts(Vehicle * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   uint32_t uintValue1;
 
-  uintValue1 = MagicObjContainer_New(0,vector);
+  uintValue1 = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(vector));
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))) = uintValue1;
   RigidDynCubeObj_CreateMagicObjs(uintValue1,vector,vector);
-  return 0;
+  return;
+
 }

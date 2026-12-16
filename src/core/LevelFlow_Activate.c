@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_Activate
  * Module    : core
- * Signature : uint32_t LevelFlow_Activate(int32_t left)
+ * Signature : void LevelFlow_Activate(LevelFlow * lf)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,34 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_Activate(int32_t left)
+void LevelFlow_Activate(LevelFlow * lf)
 {
+  int32_t left = (int32_t)igi_guest_addr((const void *)(lf));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 
   if (*(char *)(left + 0x78) == '\0') {
     *(uint8_t *)(left + 0x78) = 1;
-    Task_GetName(stackBytes_c0,left);
+    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(left));
     Game_DataSymbolLoad(stackBytes_80,string_s_isComplete_0054126c,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,left + 0x60);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(left + 0x60));
     Game_DataSymbolLoad(stackBytes_80,string_s_isFailed_00541260,stackBytes_c0);
-    Script_RegisterBool8(stackBytes_80,left + 0x61);
+    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(left + 0x61));
     Game_DataSymbolLoad(stackBytes_80,string_s_nTick_00541254,stackBytes_c0);
-    Script_RegisterInt(stackBytes_80,left + 0x68);
+    Script_RegisterInt((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(left + 0x68));
     Game_DataSymbolLoad(stackBytes_80,string_s_eDifficulty_00541244,stackBytes_c0);
-    Script_RegisterInt(stackBytes_80,left + 100);
-    Script_RegisterBool8(string_Key0_isPressed_00541234,&globalData_005c8aa8);
-    Script_RegisterBool8(string_Key1_isPressed_00541224,&globalData_005c8aa9);
-    Script_RegisterBool8(string_Key2_isPressed_00541214,&globalData_005c8aaa);
-    Script_RegisterBool8(string_Key3_isPressed_00541204,&globalData_005c8aab);
-    Script_RegisterBool8(string_Key4_isPressed_005411f4,&globalData_005c8aac);
-    Script_RegisterBool8(string_Key5_isPressed_005411e4,&globalData_005c8aad);
-    Script_RegisterBool8(string_Key6_isPressed_005411d4,&globalData_005c8aae);
-    Script_RegisterBool8(string_Key7_isPressed_005411c4,&globalData_005c8aaf);
-    Script_RegisterBool8(string_Key8_isPressed_005411b4,&globalData_005c8ab0);
-    Script_RegisterBool8(string_Key9_isPressed_005411a4,&globalData_005c8ab1);
+    Script_RegisterInt((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(left + 100));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key0_isPressed_00541234), (char *)(uintptr_t)(&globalData_005c8aa8));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key1_isPressed_00541224), (char *)(uintptr_t)(&globalData_005c8aa9));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key2_isPressed_00541214), (char *)(uintptr_t)(&globalData_005c8aaa));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key3_isPressed_00541204), (char *)(uintptr_t)(&globalData_005c8aab));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key4_isPressed_005411f4), (char *)(uintptr_t)(&globalData_005c8aac));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key5_isPressed_005411e4), (char *)(uintptr_t)(&globalData_005c8aad));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key6_isPressed_005411d4), (char *)(uintptr_t)(&globalData_005c8aae));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key7_isPressed_005411c4), (char *)(uintptr_t)(&globalData_005c8aaf));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key8_isPressed_005411b4), (char *)(uintptr_t)(&globalData_005c8ab0));
+    Script_RegisterBool8((const char *)(uintptr_t)(string_Key9_isPressed_005411a4), (char *)(uintptr_t)(&globalData_005c8ab1));
   }
-  return 0;
+  return;
+
 }

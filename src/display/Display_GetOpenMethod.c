@@ -3,7 +3,7 @@
  *
  * Name      : Display_GetOpenMethod
  * Module    : display
- * Signature : uint32_t Display_GetOpenMethod(void)
+ * Signature : int Display_GetOpenMethod(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "display.h"
 
-uint32_t Display_GetOpenMethod(void)
+int Display_GetOpenMethod(void)
 {
-  return globalData_00542314;
+  return (int)(globalData_00542314);
+
 }

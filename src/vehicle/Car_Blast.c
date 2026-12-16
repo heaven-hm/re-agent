@@ -3,7 +3,7 @@
  *
  * Name      : Car_Blast
  * Module    : vehicle
- * Signature : uint32_t Car_Blast(int32_t count, int32_t blast)
+ * Signature : void Car_Blast(Car * c, char * arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Blast(int32_t count, int32_t blast)
+void Car_Blast(Car * c, char * arg2)
 {
+  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t blast = (int32_t)igi_guest_addr((const void *)(arg2));
   float floatValue1;
   long double radius;
 
@@ -45,5 +47,6 @@ uint32_t Car_Blast(int32_t count, int32_t blast)
       *(uint8_t *)(count + 0x91c) = 1;
     }
   }
-  return 0;
+  return;
+
 }

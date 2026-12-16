@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ResetHandler
  * Module    : weapon
- * Signature : uint32_t Gun_ResetHandler(int32_t group)
+ * Signature : void Gun_ResetHandler(Gun * g)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_ResetHandler(int32_t group)
+void Gun_ResetHandler(Gun * g)
 {
+  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
   float floatValue1;
   uint32_t world;
   long double radius;
@@ -33,7 +34,7 @@ uint32_t Gun_ResetHandler(int32_t group)
   stackUint_c = 0;
   stackUint_8 = 0;
   stackUint_4 = 0;
-  Gun_Reset(group);
+  Gun_Reset((Gun *)(uintptr_t)(group));
   if (*(char *)(group + 0xf1) == '\0') {
     if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
       floatValue1 = *(float *)(group + 0xa0);
@@ -57,5 +58,6 @@ uint32_t Gun_ResetHandler(int32_t group)
     DynCube_Add(world);
     *(uint8_t *)(group + 0xf0) = 1;
   }
-  return 0;
+  return;
+
 }

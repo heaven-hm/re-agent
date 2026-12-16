@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetSoundOptions
  * Module    : config
- * Signature : uint8_t * Config_GetSoundOptions(void)
+ * Signature : SoundOptions * Config_GetSoundOptions(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "config.h"
 
-uint8_t * Config_GetSoundOptions(void)
+SoundOptions * Config_GetSoundOptions(void)
 {
-  return &globalData_00bc25ac + globalData_00bc2384 * 0x564;
+  return (SoundOptions *)(&globalData_00bc25ac + globalData_00bc2384 * 0x564);
+
 }

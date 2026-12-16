@@ -3,7 +3,7 @@
  *
  * Name      : CameraControl_Init
  * Module    : camera
- * Signature : uint32_t CameraControl_Init(void)
+ * Signature : void CameraControl_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-uint32_t CameraControl_Init(void)
+void CameraControl_Init(void)
 {
   uint32_t rootType;
   uint16_t extraOutVar;
@@ -25,5 +25,6 @@ uint32_t CameraControl_Init(void)
   globalData_0054d974 = (uint16_t)rootType;
   TaskType_SetHandler2(rootType,1,CameraControl_Run);
   TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d974) & 0xFFFFULL))),2,Task_Nothing);
-  return 0;
+  return;
+
 }

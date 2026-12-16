@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_Changed
  * Module    : sound
- * Signature : uint32_t EnvironmentSound_Changed(uint32_t task)
+ * Signature : void EnvironmentSound_Changed(EnvSound * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
-uint32_t EnvironmentSound_Changed(uint32_t task)
+void EnvironmentSound_Changed(EnvSound * t)
 {
-  EnvironmentSound_Reset(task);
-  return 0;
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  EnvironmentSound_Reset((EnvSound *)(uintptr_t)(task));
+  return;
+
 }

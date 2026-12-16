@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetKeyCount
  * Module    : config
- * Signature : uint32_t Config_GetKeyCount(void)
+ * Signature : int Config_GetKeyCount(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "config.h"
 
-uint32_t Config_GetKeyCount(void)
+int Config_GetKeyCount(void)
 {
-  return 0x7f;
+  return (int)(0x7f);
+
 }

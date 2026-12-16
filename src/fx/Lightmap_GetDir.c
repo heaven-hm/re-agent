@@ -3,7 +3,7 @@
  *
  * Name      : Lightmap_GetDir
  * Module    : fx
- * Signature : uint8_t * Lightmap_GetDir(void)
+ * Signature : char * Lightmap_GetDir(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint8_t * Lightmap_GetDir(void)
+char * Lightmap_GetDir(void)
 {
   Game_DataSymbolLoad(&globalData_00a83a20,string_AMISSION_s_0054f056 + 2,string_lightmaps_0054f064);
-  return &globalData_00a83a20;
+  return (char *)(&globalData_00a83a20);
+
 }

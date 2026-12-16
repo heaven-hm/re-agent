@@ -3,7 +3,7 @@
  *
  * Name      : Heli_StopSound
  * Module    : vehicle
- * Signature : uint32_t Heli_StopSound(int32_t handle)
+ * Signature : void Heli_StopSound(Heli * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_StopSound(int32_t handle)
+void Heli_StopSound(Heli * h)
 {
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
   int32_t intValue1;
 
   if (*(int32_t **)(handle + 0x74c) != (int32_t *)0x0) {
@@ -24,8 +25,9 @@ uint32_t Heli_StopSound(int32_t handle)
     if (intValue1 != 0) {
       Sound_Stop(intValue1);
     }
-    TaskRef_Remove(*(uint32_t *)(handle + 0x74c));
+    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(handle + 0x74c)));
     *(uint32_t *)(handle + 0x74c) = 0;
   }
-  return 0;
+  return;
+
 }

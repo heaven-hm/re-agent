@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_DeleteHandler
  * Module    : world
- * Signature : uint32_t StationaryGun_DeleteHandler(int32_t object)
+ * Signature : void StationaryGun_DeleteHandler(StatGun * o)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_DeleteHandler(int32_t object)
+void StationaryGun_DeleteHandler(StatGun * o)
 {
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint32_t taskList0;
 
-  taskList0 = Game_GetTaskList0(object);
-  QTaskList_Remove(taskList0);
+  taskList0 = Game_GetTaskList0();
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x68)))),object);
-  return 0;
+  return;
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Draw
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_Draw(int32_t text)
+ * Signature : void StatusMessageScreen_Draw(StatusMessageScreen * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_Draw(int32_t text)
+void StatusMessageScreen_Draw(StatusMessageScreen * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   float floatValue1;
   int32_t mode;
   int32_t mode2;
@@ -36,17 +37,18 @@ uint32_t StatusMessageScreen_Draw(int32_t text)
   stackFloat_10 = (float)mode2 * 0.020833334;
   do {
     if (*charPtr4 != '\0') {
-      mode = StatusMessageScreen_GetMessage(text,intValue5);
+      mode = StatusMessageScreen_GetMessage((StatusMessageScreen *)(uintptr_t)(text), (int)(intValue5));
       if (*(char *)(mode + 0x1c6) == '\0') {
-        StatusMessageScreen_DrawLine(text,intValue5,floatValue1,stackFloat_10);
+        StatusMessageScreen_DrawLine((StatusMessageScreen *)(uintptr_t)(text), (int)(intValue5), (float)(floatValue1), (float)(stackFloat_10));
       }
       else {
-        StatusMessageScreen_DrawPlainLine(text,intValue5,floatValue1,(float)mode2 * 0.8645833);
+        StatusMessageScreen_DrawPlainLine((StatusMessageScreen *)(uintptr_t)(text), (int)(intValue5), (float)(floatValue1), (float)((float)mode2 * 0.8645833));
       }
       stackFloat_10 = stackFloat_10 + 42.0;
     }
     intValue5 = intValue5 + 1;
     charPtr4 = charPtr4 + 0x102c;
   } while (intValue5 < 0x18);
-  return 0;
+  return;
+
 }

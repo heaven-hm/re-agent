@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Reset
  * Module    : vehicle
- * Signature : uint32_t Plane_Reset(int32_t param)
+ * Signature : void Plane_Reset(Plane * p)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_Reset(int32_t param)
+void Plane_Reset(Plane * p)
 {
+  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
   float floatValue1;
   uint32_t world;
   long double radius;
@@ -59,10 +60,11 @@ uint32_t Plane_Reset(int32_t param)
   *(uint32_t *)(param + 0x828) = world;
   *(uint32_t *)(param + 0x834) = 0;
   *(uint8_t *)(param + 0x154) = 0;
-  Vehicle_Init(param);
+  Vehicle_Init((Vehicle *)(uintptr_t)(param));
   *(uint32_t *)(param + 0x740) = 0x3f800000;
   *(uint8_t *)(param + 0x830) = 0;
   *(uint8_t *)(param + 0x831) = 1;
-  Plane_ResetControls(param);
-  return 0;
+  Plane_ResetControls((Plane *)(uintptr_t)(param));
+  return;
+
 }

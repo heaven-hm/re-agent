@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_DrawText
  * Module    : core
- * Signature : uint32_t DebugText_DrawText(void)
+ * Signature : void DebugText_DrawText(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-uint32_t DebugText_DrawText(void)
+void DebugText_DrawText(void)
 {
   char mode;
   int32_t mode2;
@@ -37,16 +37,17 @@ uint32_t DebugText_DrawText(void)
       localVar_10 = (float)*(int32_t *)(mode2 + 4);
       mode2 = Display_GetMode();
       localVar_c = (float)*(int32_t *)(mode2 + 8);
-      Scene_SetRect(&globalData_00a5eb80,&localVar_18);
+      Scene_SetRect((Scene *)(uintptr_t)(&globalData_00a5eb80), (const float *)(uintptr_t)(&localVar_18));
     }
-    globalData_00a5ebd4 = Sprite_New(string_LOCAL_debug_fnt_0054d958);
-    uintValue3 = Grid_New(((uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0))[4],((uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0))[5],globalData_00a5ebd4);
+    globalData_00a5ebd4 = Sprite_New((const char *)(uintptr_t)(string_LOCAL_debug_fnt_0054d958));
+    uintValue3 = Grid_New((int)(((uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0))[4]), (int)(((uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0))[5]), (Sprite *)(uintptr_t)(globalData_00a5ebd4));
     (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)) = uintValue3;
     globalData_00a5ea74 = '\0';
     if (mode == '\0') {
       Mem_ClearMode();
     }
   }
-  TextWin_Draw(globalData_00a5ebd0);
-  return 0;
+  TextWin_Draw((TextWin *)(uintptr_t)(globalData_00a5ebd0));
+  return;
+
 }

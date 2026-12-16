@@ -30,7 +30,7 @@ uint32_t Crt_FileClose(IGI_FILE * param1)
         uintValue2 = 0xffffffff;
       }
       else if (param1->_tmpfname != (char *)0x0) {
-        crt_free(param1->_tmpfname);
+        crt_free((void *)(uintptr_t)(param1->_tmpfname));
         param1->_tmpfname = (char *)0x0;
       }
     }

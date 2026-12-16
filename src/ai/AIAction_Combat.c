@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_Combat
  * Module    : ai
- * Signature : uint32_t AIAction_Combat(uint32_t * out, uint32_t data, uint32_t args)
+ * Signature : ScriptValue * AIAction_Combat(ScriptValue * arg1, void * arg2, void * arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AIAction_Combat(uint32_t * out, uint32_t data, uint32_t args)
+ScriptValue * AIAction_Combat(ScriptValue * arg1, void * arg2, void * arg3)
 {
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
   uint32_t uintValue1;
   int32_t allocParam;
   uint32_t argInt;
@@ -24,8 +27,8 @@ uint32_t AIAction_Combat(uint32_t * out, uint32_t data, uint32_t args)
   CodePointer * charPtr5;
   uint8_t * stackPtrArray_18 [6];
 
-  allocParam = HumanAI_AllocParam(globalData_005bda58);
-  argInt = Script_GetArgInt(args,0);
+  allocParam = HumanAI_AllocParam((HumanAI *)(uintptr_t)(globalData_005bda58));
+  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
   uintValue1 = globalData_005bda60;
   *(uint8_t *)(allocParam + 0x28) = 1;
   *(uint32_t *)(allocParam + 8) = uintValue1;
@@ -84,5 +87,6 @@ switchTable_0044d1b2_caseD_6:
     uintPtrPtr4 = uintPtrPtr4 + 1;
     out = out + 1;
   }
-  return 0;
+  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+
 }

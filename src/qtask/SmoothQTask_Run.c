@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_Run
  * Module    : qtask
- * Signature : uint32_t SmoothQTask_Run(int32_t task)
+ * Signature : void SmoothQTask_Run(SmoothQTask * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "qtask.h"
 
-uint32_t SmoothQTask_Run(int32_t task)
+void SmoothQTask_Run(SmoothQTask * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   int32_t * ptrVal1;
   double doubleValue2;
   char expr;
@@ -44,13 +45,13 @@ uint32_t SmoothQTask_Run(int32_t task)
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
     } while (uintPtr5 != (uint32_t *)0x0);
   }
-  expr = VarString_HasExpr(task + 0xa8);
+  expr = VarString_HasExpr((VarString *)(uintptr_t)(task + 0xa8));
   if (expr == '\0') {
     *(uint32_t *)(task + 0x60) = *(uint32_t *)(task + 0x70);
     *(uint32_t *)(task + 100) = *(uint32_t *)(task + 0x74);
   }
   else {
-    floatValue6 = (long double)VarString_EvalReal(task + 0xa8,task);
+    floatValue6 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(task + 0xa8), (Task *)(uintptr_t)(task));
     *(double *)(task + 0x60) = (double)floatValue6;
   }
   if (*(double *)(task + 0x60) <= *(double *)(task + 0x68)) {
@@ -77,8 +78,9 @@ uint32_t SmoothQTask_Run(int32_t task)
     if (*(double *)(task + 0x98) < *(double *)(task + 0x68)) {
       *(uint64_t *)(task + 0x68) = *(uint64_t *)(task + 0x98);
     }
-    return 0;
+    return;
   }
   *(uint64_t *)(task + 0x68) = *(uint64_t *)(task + 0x90);
-  return 0;
+  return;
+
 }

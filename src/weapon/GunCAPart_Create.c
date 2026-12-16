@@ -3,7 +3,7 @@
  *
  * Name      : GunCAPart_Create
  * Module    : weapon
- * Signature : uint32_t GunCAPart_Create(int32_t object, uint32_t * valueA)
+ * Signature : void GunCAPart_Create(GunCAPart * o, GunCAArgs * a)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,19 @@
  */
 #include "weapon.h"
 
-uint32_t GunCAPart_Create(int32_t object, uint32_t * valueA)
+void GunCAPart_Create(GunCAPart * o, GunCAArgs * a)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   uint32_t uintValue1;
   int32_t find;
   int32_t intValue3;
   uint32_t * uintPtr4;
   uint32_t * uintPtr5;
 
-  find = VirModel_Find(*valueA);
+  find = VirModel_Find((const char *)(uintptr_t)(*valueA));
   if (find == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*valueA);
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *valueA);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -56,5 +58,6 @@ uint32_t GunCAPart_Create(int32_t object, uint32_t * valueA)
   uintValue1 = valueA[0x22];
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x130)))) = uintValue1;
   RigidDynCubeObj_CreateMagicObjs(object,object,uintValue1);
-  return 0;
+  return;
+
 }

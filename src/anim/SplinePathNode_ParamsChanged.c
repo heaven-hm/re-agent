@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_ParamsChanged
  * Module    : anim
- * Signature : uint32_t SplinePathNode_ParamsChanged(int32_t num)
+ * Signature : void SplinePathNode_ParamsChanged(SplinePathNode * n)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathNode_ParamsChanged(int32_t num)
+void SplinePathNode_ParamsChanged(SplinePathNode * n)
 {
+  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
   uint32_t uintValue1;
   int32_t intValue2;
 
   intValue2 = *(int32_t *)(num + 0x14);
   if (*(int16_t *)(intValue2 + 0x1c) != globalData_0054ed4e) {
-    Warning_Show(string_Parent_must_be_of_type_SplinePat_0054ed78);
+    Warning_Show((const char *)(uintptr_t)(string_Parent_must_be_of_type_SplinePat_0054ed78));
   }
   if (*(float *)(num + 0x90) <= 0.0) {
     uintValue1 = 0;
@@ -31,8 +32,9 @@ uint32_t SplinePathNode_ParamsChanged(int32_t num)
     uintValue1 = *(uint32_t *)(num + 0x90);
   }
   *(uint32_t *)(num + 0x90) = uintValue1;
-  SplinePath_CollectNodes(intValue2);
-  SplinePath_UpdateLengths(intValue2);
-  SplinePath_UpdateRotations(intValue2);
-  return 0;
+  SplinePath_CollectNodes((SplinePath *)(uintptr_t)(intValue2));
+  SplinePath_UpdateLengths((SplinePath *)(uintptr_t)(intValue2));
+  SplinePath_UpdateRotations((SplinePath *)(uintptr_t)(intValue2));
+  return;
+
 }

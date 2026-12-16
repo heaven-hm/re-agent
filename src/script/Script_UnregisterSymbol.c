@@ -3,7 +3,7 @@
  *
  * Name      : Script_UnregisterSymbol
  * Module    : script
- * Signature : uint32_t Script_UnregisterSymbol(uint32_t name)
+ * Signature : void Script_UnregisterSymbol(const char * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "script.h"
 
-uint32_t Script_UnregisterSymbol(uint32_t name)
+void Script_UnregisterSymbol(const char * arg1)
 {
-  Script_DeleteSymbol(name);
-  return 0;
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  Script_DeleteSymbol((const char *)(uintptr_t)(name));
+  return;
+
 }

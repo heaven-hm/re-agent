@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_GetList
  * Module    : weapon
- * Signature : uint32_t GunHolder_GetList(void)
+ * Signature : void * GunHolder_GetList(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_GetList(void)
+void * GunHolder_GetList(void)
 {
-  return globalData_005be330;
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005be330)))));
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sector_RemoveAllObjects
  * Module    : world
- * Signature : uint32_t Sector_RemoveAllObjects(int32_t text)
+ * Signature : void Sector_RemoveAllObjects(Sector * s)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Sector_RemoveAllObjects(int32_t text)
+void Sector_RemoveAllObjects(Sector * s)
 {
+  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
   uint32_t uintValue1;
   bool byteValue2;
   int32_t * ptrVal3;
@@ -59,7 +60,7 @@ uint32_t Sector_RemoveAllObjects(int32_t text)
           intValue8 = intValue8 + -1;
         } while (-1 < intValue8);
       }
-      return 0;
+      return;
     }
     intValue8 = *(int32_t *)(text + 0x130);
     localVar_c = 0;
@@ -106,4 +107,5 @@ uint32_t Sector_RemoveAllObjects(int32_t text)
     intValue8 = *(int32_t *)(text + 0x138);
     intValue9 = globalData_00a5e32c;
   } while( true );
+
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Display_GetClearMethod
  * Module    : display
- * Signature : uint32_t Display_GetClearMethod(void)
+ * Signature : int Display_GetClearMethod(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "display.h"
 
-uint32_t Display_GetClearMethod(void)
+int Display_GetClearMethod(void)
 {
-  return globalData_00542330;
+  return (int)(globalData_00542330);
+
 }

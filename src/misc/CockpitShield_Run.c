@@ -3,7 +3,7 @@
  *
  * Name      : CockpitShield_Run
  * Module    : misc
- * Signature : uint32_t CockpitShield_Run(int32_t object)
+ * Signature : void CockpitShield_Run(PlanePart * o)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t CockpitShield_Run(int32_t object)
+void CockpitShield_Run(PlanePart * o)
 {
+  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
   float floatValue1;
 
   if (*(char *)(*(int32_t *)(object + 0x130) + 0x82c) == '\0') {
@@ -26,8 +27,9 @@ uint32_t CockpitShield_Run(int32_t object)
     floatValue1 = **(float **)(object + 0x138) * 0.017453292;
   }
   if (floatValue1 == *(float *)(object + 0x13c)) {
-    return 0;
+    return;
   }
   *(float *)(object + 0x13c) = floatValue1 * 0.01999998 + *(float *)(object + 0x13c) * 0.98;
-  return 0;
+  return;
+
 }

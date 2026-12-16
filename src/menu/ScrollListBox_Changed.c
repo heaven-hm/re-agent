@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Changed
  * Module    : menu
- * Signature : uint32_t ScrollListBox_Changed(int32_t listBox, uint32_t arg)
+ * Signature : void ScrollListBox_Changed(ScrollListBox * lb, void * arg2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,24 @@
  */
 #include "menu.h"
 
-uint32_t ScrollListBox_Changed(int32_t listBox, uint32_t arg)
+void ScrollListBox_Changed(ScrollListBox * lb, void * arg2)
 {
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
   int32_t font;
   uint32_t changedEvent;
   uint32_t type;
 
-  font = MenuManager_FindFont(*(uint32_t *)(listBox + 0x44),listBox + 0x125c);
+  font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*(uint32_t *)(listBox + 0x44)), (const char *)(uintptr_t)(listBox + 0x125c));
   if (*(int32_t *)(listBox + 0x12ac) != 0) {
-    Text_Free(*(int32_t *)(listBox + 0x12ac));
+    Text_Free((Text *)(uintptr_t)(*(int32_t *)(listBox + 0x12ac)));
     *(uint32_t *)(listBox + 0x12ac) = 0;
   }
   if (font != 0) {
-    font = Text_New(font,0,0,string_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345_0053b5b0);
+    font = Text_New((Sprite *)(uintptr_t)(font), (float)(0), (float)(0), (const char *)(uintptr_t)(string_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345_0053b5b0));
     *(int32_t *)(listBox + 0x12ac) = font;
     *(uint32_t *)(font + 0x20) = 0;
-    font = Text_GetHeight(*(uint32_t *)(listBox + 0x12ac));
+    font = Text_GetHeight((Text *)(uintptr_t)(*(uint32_t *)(listBox + 0x12ac)));
     *(int32_t *)(listBox + 0x13f0) = font + 1;
   }
   *(uint8_t *)(listBox + 0x12a9) = 0;
@@ -38,10 +40,10 @@ uint32_t ScrollListBox_Changed(int32_t listBox, uint32_t arg)
   *(uint32_t *)(*(int32_t *)(listBox + 0x13f8) + 0x2c) = *(uint32_t *)(listBox + 0x2c);
   *(uint32_t *)(*(int32_t *)(listBox + 0x13f8) + 0x20) = *(uint32_t *)(listBox + 0x20);
   *(uint32_t *)(*(int32_t *)(listBox + 0x13f8) + 0x24) = *(uint32_t *)(listBox + 0x24);
-  VarString_Bind(listBox + 0x12b0,listBox);
-  VarString_Bind(listBox + 0x1300,listBox);
-  VarString_Bind(listBox + 0x1350,listBox);
-  VarString_Bind(listBox + 0x13a0,listBox);
+  VarString_Bind((VarString *)(uintptr_t)(listBox + 0x12b0), (Task *)(uintptr_t)(listBox));
+  VarString_Bind((VarString *)(uintptr_t)(listBox + 0x1300), (Task *)(uintptr_t)(listBox));
+  VarString_Bind((VarString *)(uintptr_t)(listBox + 0x1350), (Task *)(uintptr_t)(listBox));
+  VarString_Bind((VarString *)(uintptr_t)(listBox + 0x13a0), (Task *)(uintptr_t)(listBox));
   font = *(int32_t *)(listBox + 0x13f4);
   changedEvent = Param_GetChangedEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(font + 0x1c)])
@@ -49,5 +51,6 @@ uint32_t ScrollListBox_Changed(int32_t listBox, uint32_t arg)
   changedEvent = Param_GetChangedEvent();
   type = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(listBox,arg);
-  return 0;
+  return;
+
 }

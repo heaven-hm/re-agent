@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_Build
  * Module    : render
- * Signature : uint32_t TerrainMesh_Build(void)
+ * Signature : void TerrainMesh_Build(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-uint32_t TerrainMesh_Build(void)
+void TerrainMesh_Build(void)
 {
   float * floatPtr1;
   int64_t longValue2;
@@ -767,5 +767,6 @@ label_005114c4:
       localVar_b98 = localVar_b98 + 0xc;
     } while (localVar_b58 < localVar_b08);
   }
-  return 0;
+  return;
+
 }

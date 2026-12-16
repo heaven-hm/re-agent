@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Create
  * Module    : world
- * Signature : uint32_t AlarmLight_Create(int32_t alphaAngle)
+ * Signature : void AlarmLight_Create(AlarmLight * al)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t AlarmLight_Create(int32_t alphaAngle)
+void AlarmLight_Create(AlarmLight * al)
 {
+  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(al));
   float floatValue1;
   uint32_t position;
   uint8_t * uintPtr3;
@@ -87,9 +88,10 @@ uint32_t AlarmLight_Create(int32_t alphaAngle)
   *(uint8_t *)(alphaAngle + 0x1a0) = 0;
   *(uint8_t *)(alphaAngle + 0x1a1) = 0;
   *(uint8_t *)(alphaAngle + 0x1a2) = 0;
-  VarString_Init(alphaAngle + 0x1a4);
+  VarString_Init((VarString *)(uintptr_t)(alphaAngle + 0x1a4));
   *(uint32_t *)(alphaAngle + 500) = 0;
-  position = Game_GetTaskList3(alphaAngle);
-  QTaskList_Add(position);
-  return 0;
+  position = Game_GetTaskList3();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(position)), (void *)(uintptr_t)((void *)0));
+  return;
+
 }

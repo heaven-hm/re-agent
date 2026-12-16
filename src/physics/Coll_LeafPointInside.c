@@ -199,9 +199,9 @@ uint32_t Coll_LeafPointInside(int16_t * leaf, double * base, double * param, uin
       localVar_638 = localVar_608[uintValue13 * 3] - *doublePtr18;
       localVar_630 = localVar_608[uintValue13 * 3 + 1] - *doublePtr20;
       localVar_628 = localVar_608[uintValue13 * 3 + 2] - *doublePtr1;
-      Vec3d_Cross(&localVar_668,&localVar_650,&localVar_638);
+      Vec3d_Cross((Vec3d *)(uintptr_t)(&localVar_668), (const Vec3d *)(uintptr_t)(&localVar_650), (const Vec3d *)(uintptr_t)(&localVar_638));
       if (((localVar_668 != 0.0) || (localVar_660 != 0.0)) || (localVar_658 != 0.0)) {
-        Vec3d_Normalize(&localVar_668);
+        Vec3d_Normalize((Vec3d *)(uintptr_t)(&localVar_668));
         localVar_718 = (double)((uint64_t)(((uint64_t)((float)localVar_648) << 32) | ((uint64_t)((float)localVar_650) & 0xFFFFFFFFULL)));
         localVar_710 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_710), 4)) << 32) | ((uint64_t)((float)localVar_640) & 0xFFFFFFFFULL)));
         localVar_68c = (float)localVar_638;
@@ -216,10 +216,10 @@ uint32_t Coll_LeafPointInside(int16_t * leaf, double * base, double * param, uin
         localVar_674 = (float)((long double)localVar_6a4 - (long double)*param);
         localVar_670 = (float)((long double)localVar_69c - (long double)param[1]);
         localVar_66c = (float)((long double)localVar_694 - (long double)param[2]);
-        entryOffset = Vec3_RayPlane(&localVar_728,&localVar_680,&localVar_674,&localVar_700);
+        entryOffset = Vec3_RayPlane((float *)(uintptr_t)(&localVar_728), (const float *)(uintptr_t)(&localVar_680), (const float *)(uintptr_t)(&localVar_674), (const float *)(uintptr_t)(&localVar_700));
         localVar_700 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_700), 4)) << 32) | ((uint64_t)((float)localVar_700) & 0xFFFFFFFFULL)));
         if (entryOffset != 0) {
-          charValue11 = Vec3_TriangleCoords(0,0,&localVar_728,&localVar_718,&localVar_68c,&localVar_700);
+          charValue11 = Vec3_TriangleCoords((float *)(uintptr_t)(0), (float *)(uintptr_t)(0), (const float *)(uintptr_t)(&localVar_728), (const float *)(uintptr_t)(&localVar_718), (const float *)(uintptr_t)(&localVar_68c), (const float *)(uintptr_t)(&localVar_700));
           localVar_700 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_700), 4)) << 32) | ((uint64_t)((float)localVar_700) & 0xFFFFFFFFULL)));
           if (charValue11 != '\0') {
             localVar_6bc = (*doublePtr18 - *param) + (double)localVar_728;

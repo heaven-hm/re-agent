@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Init
  * Module    : vehicle
- * Signature : uint32_t Heli_Init(void)
+ * Signature : void Heli_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.971, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_Init(void)
+void Heli_Init(void)
 {
   uint16_t uintValue1;
 
@@ -60,7 +60,7 @@ uint32_t Heli_Init(void)
   TaskType_SetHandler();
   AIDetection_GetEvent2();
   TaskType_SetHandler();
-  globalData_0057bd40 = ParamTable_New();
+  globalData_0057bd40 = ParamTable_New((int)((int)0));
   _globalData_0057bd38 = 0;
   _globalData_0057bd3c = 0x447a0000;
   Param_ObjectPos();
@@ -90,6 +90,7 @@ uint32_t Heli_Init(void)
   ParamTable_Add();
   Param_Real32();
   ParamTable_Add();
-  Script_RegisterConstant();
-  return 0;
+  Script_RegisterConstant((const char *)(uintptr_t)((const char *)0), (int)((int)0));
+  return;
+
 }

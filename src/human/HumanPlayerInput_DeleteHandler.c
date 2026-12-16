@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_DeleteHandler
  * Module    : human
- * Signature : uint32_t HumanPlayerInput_DeleteHandler(int32_t task)
+ * Signature : void HumanPlayerInput_DeleteHandler(HumanPlayerInput * t)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayerInput_DeleteHandler(int32_t task)
+void HumanPlayerInput_DeleteHandler(HumanPlayerInput * t)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
   char charValue1;
   int32_t open_004B1510;
   uint32_t uintValue3;
@@ -32,7 +33,7 @@ uint32_t HumanPlayerInput_DeleteHandler(int32_t task)
 
   if ((*(char *)(task + 0x80) == '\0') || (*(int32_t *)(task + 400) == 0)) {
     if ((*(char *)(task + 0x81) != '\0') && (*(int32_t *)(task + 0x184) != 0)) {
-      File_Unload(*(int32_t *)(task + 0x184));
+      File_Unload((void *)(uintptr_t)(*(int32_t *)(task + 0x184)));
     }
   }
   else {
@@ -81,13 +82,14 @@ uint32_t HumanPlayerInput_DeleteHandler(int32_t task)
     open_004B1510 = File_Open_004B1510(acStack_100,&globalData_00538354);
     if (open_004B1510 != 0) {
       File_Write(open_004B1510,*(uint32_t *)(task + 0x188),*(int32_t *)(task + 400) * 0xa0);
-      File_Close(open_004B1510);
+      File_Close((File *)(uintptr_t)(open_004B1510));
     }
   }
   if (*(int32_t *)(task + 0x188) != 0) {
-    Mem_Free(*(int32_t *)(task + 0x188));
+    Mem_Free((void *)(uintptr_t)(*(int32_t *)(task + 0x188)));
     *(uint32_t *)(task + 0x188) = 0;
   }
-  VarString_Free(task + 0x194);
-  return 0;
+  VarString_Free((VarString *)(uintptr_t)(task + 0x194));
+  return;
+
 }

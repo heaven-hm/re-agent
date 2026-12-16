@@ -3,7 +3,7 @@
  *
  * Name      : Body_Integrate
  * Module    : human
- * Signature : uint32_t Body_Integrate(int32_t valueB, float * matrix)
+ * Signature : int Body_Integrate(Body * b, float * m)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t Body_Integrate(int32_t valueB, float * matrix)
+int Body_Integrate(Body * b, float * m)
 {
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  float * matrix = (float *)igi_ptr((uintptr_t)(m));
   float floatValue1;
   float floatValue2;
   float floatValue3;
@@ -139,8 +141,7 @@ uint32_t Body_Integrate(int32_t valueB, float * matrix)
   }
   if (((*(float *)(valueB + 0x30) != 0.0) || (*(float *)(valueB + 0x34) != 0.0)) ||
      (*(float *)(valueB + 0x38) != 0.0)) {
-    Matrix_SetScale(&localVar_28,*(uint32_t *)(valueB + 0xc),*(uint32_t *)(valueB + 0x10),
-                *(uint32_t *)(valueB + 0x14));
+    Matrix_SetScale((Matrix *)(uintptr_t)(&localVar_28), (float)(*(uint32_t *)(valueB + 0xc)), (float)(*(uint32_t *)(valueB + 0x10)), (float)(*(uint32_t *)(valueB + 0x14)));
     floatPtr11 = (float *)(valueB + 0x48);
     *floatPtr11 = localVar_28 * *(float *)(valueB + 0x30) +
                localVar_24 * *(float *)(valueB + 0x34) + localVar_20 * *(float *)(valueB + 0x38);
@@ -215,6 +216,7 @@ uint32_t Body_Integrate(int32_t valueB, float * matrix)
     matrix[7] = localVar_40 + localVar_3c;
     matrix[8] = (1.0 - localVar_2c) - localVar_70;
   }
-  Body_Update(valueB);
-  return uintValue14;
+  Body_Update((Body *)(uintptr_t)(valueB));
+  return (int)(uintValue14);
+
 }

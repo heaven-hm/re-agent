@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_OpPlain
  * Module    : qtask
- * Signature : uint32_t QvmDis_OpPlain(uint32_t * data)
+ * Signature : void QvmDis_OpPlain(QvmDis * d)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "qtask.h"
 
-uint32_t QvmDis_OpPlain(uint32_t * data)
+void QvmDis_OpPlain(QvmDis * d)
 {
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
   File_Write(*data,&globalData_00534364,2);
   data[2] = data[2] + 1;
-  return 0;
+  return;
+
 }

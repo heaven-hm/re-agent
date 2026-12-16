@@ -3,7 +3,7 @@
  *
  * Name      : Rain_New
  * Module    : fx
- * Signature : int32_t Rain_New(uint32_t world, uint32_t texture, int32_t rain, double height, double depth)
+ * Signature : Rain * Rain_New(void * arg1, char * arg2, int arg3, float arg4, float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,13 @@
  */
 #include "fx.h"
 
-int32_t Rain_New(uint32_t world, uint32_t texture, int32_t rain, double height, double depth)
+Rain * Rain_New(void * arg1, char * arg2, int arg3, float arg4, float arg5)
 {
+  uint32_t world = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t texture = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t rain = (int32_t)(arg3);
+  double height = (double)(arg4);
+  double depth = (double)(arg5);
   int32_t intValue1;
   uint32_t * uintPtr2;
   int32_t intValue3;
@@ -28,7 +33,7 @@ int32_t Rain_New(uint32_t world, uint32_t texture, int32_t rain, double height, 
   intValue1 = Task_New(0,globalData_00c311c0,0);
   *(uint32_t *)(intValue1 + 0xe3c) = 0;
   *(uint32_t *)(intValue1 + 0x564c) = 0;
-  DynCube_ListAdd(world,intValue1,0);
+  DynCube_ListAdd((Terrain *)(uintptr_t)(world), (DynCubeObj *)(uintptr_t)(intValue1), (int)(0));
   *(uint32_t *)(intValue1 + 0x68) = world;
   *(uint32_t *)(intValue1 + 0x5650) = (uint32_t)(rain == 0);
   *(uint32_t *)(intValue1 + 0x5654) = texture;
@@ -43,7 +48,7 @@ int32_t Rain_New(uint32_t world, uint32_t texture, int32_t rain, double height, 
   } while (intValue3 != 0);
   *(double *)(intValue1 + 0x56a0) = (double)height;
   *(double *)(intValue1 + 0x5698) = (double)(height + depth);
-  Rain_SetAlpha(intValue1,0x3ea00000);
+  Rain_SetAlpha((Rain *)(uintptr_t)(intValue1), (float)(0x3ea00000));
   localVar_c = (-(uint32_t)(globalData_00bcad74 != 0) & 0xfffff800) + 0x800 | 0x10000;
   localVar_10 = 0x10;
   localVar_4 = 0x780;
@@ -51,5 +56,6 @@ int32_t Rain_New(uint32_t world, uint32_t texture, int32_t rain, double height, 
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,&localVar_10,intValue1 + 0x56cc,0);
   *(uint8_t *)(intValue1 + 0x56ad) = 0;
   globalData_006e5bd0 = intValue1;
-  return intValue1;
+  return (Rain *)igi_guest_ptr((uint32_t)(intValue1));
+
 }

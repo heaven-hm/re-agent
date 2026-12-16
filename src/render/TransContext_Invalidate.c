@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Invalidate
  * Module    : render
- * Signature : uint32_t TransContext_Invalidate(void)
+ * Signature : void TransContext_Invalidate(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "render.h"
 
-uint32_t TransContext_Invalidate(void)
+void TransContext_Invalidate(void)
 {
   globalData_006e5bb0 = 0;
-  return 0;
+  return;
+
 }

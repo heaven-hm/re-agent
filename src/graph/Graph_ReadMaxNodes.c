@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadMaxNodes
  * Module    : graph
- * Signature : uint32_t Graph_ReadMaxNodes(int32_t vector)
+ * Signature : void Graph_ReadMaxNodes(GraphStreamValue * v)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ReadMaxNodes(int32_t vector)
+void Graph_ReadMaxNodes(GraphStreamValue * v)
 {
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
   int32_t intValue1;
   int32_t nodeSize;
   uint32_t alloc;
@@ -25,14 +26,15 @@ uint32_t Graph_ReadMaxNodes(int32_t vector)
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((vector + 4))));
   vector = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x58))));
   if (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c)))) != 0) {
-    Mem_Free(*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c)))));
+    Mem_Free((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c))))));
     *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c)))) = 0;
   }
-  GraphStream_ReadValue(nodeSize,&vector,0);
-  nodeSize = Graph_GetNodeSize(intValue1);
+  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(nodeSize), (void *)(uintptr_t)(&vector), (int)(0));
+  nodeSize = Graph_GetNodeSize((Graph *)(uintptr_t)(intValue1));
   alloc = Mem_Alloc(nodeSize * vector,4);
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c)))) = alloc;
-  Graph_ClearNodes(intValue1,vector);
+  Graph_ClearNodes((Graph *)(uintptr_t)(intValue1), (int)(vector));
   *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x58)))) = vector;
-  return 0;
+  return;
+
 }

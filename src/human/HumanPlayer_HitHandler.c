@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_HitHandler
  * Module    : human
- * Signature : uint32_t HumanPlayer_HitHandler(double human, uint32_t * hit)
+ * Signature : void HumanPlayer_HitHandler(HumanPlayer * h, HumanHit * arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_HitHandler(double human, uint32_t * hit)
+void HumanPlayer_HitHandler(HumanPlayer * h, HumanHit * arg2)
 {
+  double human = (double)igi_guest_addr((const void *)(h));
+  uint32_t * hit = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   float * floatPtr1;
   int32_t intValue2;
   float floatValue3;
@@ -37,14 +39,14 @@ uint32_t HumanPlayer_HitHandler(double human, uint32_t * hit)
   intValue8 = (int32_t)human;
   floatPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)human + 0x254));
   if (*(char *)(uintptr_t)(int64_t)(((int32_t)human + 0xcf6)) == '\0') {
-    return 0;
+    return;
   }
   ptrVal10 = (int32_t *)Profile_GetActive();
   if (ptrVal10 == (int32_t *)0x0) {
-    Warning_Show(string_No_active_playerprofile_found_00538484);
-    return 0;
+    Warning_Show((const char *)(uintptr_t)(string_No_active_playerprofile_found_00538484));
+    return;
   }
-  hitZone = Human_GetHitZone(human,hit);
+  hitZone = Human_GetHitZone((Human *)(uintptr_t)(human), (HumanHit *)(uintptr_t)(hit));
   *(int32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x2e8)) = hitZone;
   HumanDamage_GetZone(floatPtr1,hitZone);
   human = *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x264 + hitZone * 8)) * (float)hit[1];
@@ -57,7 +59,7 @@ uint32_t HumanPlayer_HitHandler(double human, uint32_t * hit)
       human = human * 1.25;
     }
     else {
-      Warning_Show(string_Difficulty_level_not_defined_d_005390cc,intValue2);
+      Warning_Show((const char *)(uintptr_t)(string_Difficulty_level_not_defined_d_005390cc), intValue2);
     }
   }
   charValue9 = PlayerXPHit();
@@ -67,18 +69,17 @@ uint32_t HumanPlayer_HitHandler(double human, uint32_t * hit)
   }
   if ((((*(float *)(intValue8 + 600) <= *floatPtr1) && (*(int32_t *)(intValue8 + 0xde8) == 0)) && (hit[5] != 0)
       ) && (charValue9 = TaskType_IsA
-                              (((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(*(uint16_t *)(hit[5] + 0x1c)) & 0xFFFFULL))),
-                               ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00548638) & 0xFFFFULL)))), charValue9 != '\0')) {
-    random = TaskRef_Add(hit[5]);
+                              ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(*(uint16_t *)(hit[5] + 0x1c)) & 0xFFFFULL)))), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00548638) & 0xFFFFULL))))), charValue9 != '\0')) {
+    random = TaskRef_Add((Task *)(uintptr_t)(hit[5]));
     *(uint32_t *)(intValue8 + 0xde8) = random;
   }
   floatPtr1 = (float *)(hit + 2);
   Human_Bleed(intValue8,floatPtr1,*hit);
   if (*(char *)(intValue8 + 0xcf5) == '\0') {
-    Human_SayTimed(intValue8,string_player_hit_005390c0,4);
+    Human_SayTimed((Human *)(uintptr_t)(intValue8), (const char *)(uintptr_t)(string_player_hit_005390c0), (int)(4));
   }
   random = Game_GetRandom();
-  floatValue13 = (long double)Random_Float(random);
+  floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(random));
   if ((long double)0.25 <= floatValue13) {
     if ((long double)1.0 < floatValue13) {
       floatValue13 = (long double)1.0;
@@ -91,7 +92,7 @@ uint32_t HumanPlayer_HitHandler(double human, uint32_t * hit)
                   (float)(floatValue13 * (long double)0.01308997),0xf);
   if (((*floatPtr1 == 0.0) && ((float)hit[3] == 0.0)) && ((float)hit[4] == 0.0)) {
     random = Game_GetRandom();
-    floatValue13 = (long double)Random_Float(random);
+    floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(random));
     floatValue13 = (floatValue13 + (long double)1.0) * (long double)0.4;
 label_00412622:
     *(float *)(intValue8 + 0xdcc) = (float)floatValue13;
@@ -100,7 +101,7 @@ label_00412622:
   }
   else {
     random = Game_GetRandom();
-    floatValue13 = (long double)Random_Float(random);
+    floatValue13 = (long double)Random_Float((Random *)(uintptr_t)(random));
     intValue2 = *(int32_t *)(intValue8 + 0x4ec);
     floatValue13 = (floatValue13 + (long double)1.0) * (long double)0.4;
     floatValue3 = *(float *)(intValue2 + 0x104) * (float)hit[3] +
@@ -196,5 +197,6 @@ label_0041288a:
     *(float *)(intValue8 + 0x670) = floatValue3 * 189.62962 + *(float *)(intValue8 + 0x670);
     *(float *)(intValue8 + 0x674) = stackFloat_8 * 189.62962 + *(float *)(intValue8 + 0x674);
   }
-  return 0;
+  return;
+
 }

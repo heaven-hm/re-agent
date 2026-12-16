@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Get
  * Module    : datetime
- * Signature : uint32_t DateTime_Get(uint32_t * deltaTime)
+ * Signature : void DateTime_Get(DateTime * dt)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "datetime.h"
 
-uint32_t DateTime_Get(uint32_t * deltaTime)
+void DateTime_Get(DateTime * dt)
 {
+  uint32_t * deltaTime = (uint32_t *)igi_ptr((uintptr_t)(dt));
   _SYSTEMTIME localVar_14;
 
   GetLocalTime(&localVar_14);
@@ -27,5 +28,6 @@ uint32_t DateTime_Get(uint32_t * deltaTime)
   deltaTime[4] = (uint32_t)localVar_14.wMinute;
   deltaTime[5] = (uint32_t)localVar_14.wSecond;
   deltaTime[6] = (uint32_t)localVar_14.wMilliseconds;
-  return 0;
+  return;
+
 }

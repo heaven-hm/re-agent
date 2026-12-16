@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyLeanRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_BodyLeanRun(uint32_t stateMachine, double human)
+ * Signature : void HumanPlayer_BodyLeanRun(HumanPlayerSM * sm, HumanPlayer * h)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,10 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_BodyLeanRun(uint32_t stateMachine, double human)
+void HumanPlayer_BodyLeanRun(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  uint32_t stateMachine = (uint32_t)igi_guest_addr((const void *)(sm));
+  double human = (double)igi_guest_addr((const void *)(h));
   int32_t intValue1;
   bool byteValue2;
   float floatValue3;
@@ -99,7 +101,7 @@ label_0040e20a:
         *(float *)(intValue1 + 0x1a4) = floatValue3;
         if (0.0 < floatValue3) {
           *(uint32_t *)(intValue1 + 0x1a4) = 0;
-          return 0;
+          return;
         }
       }
     }
@@ -112,7 +114,7 @@ label_0040e20a:
            (floatValue3 = *(float *)(intValue1 + 0x1a4) - *(float *)(intValue1 + 0x1b0),
            *(float *)(intValue1 + 0x1a4) = floatValue3, floatValue3 < globalData_0056e1fc)) {
           *(float *)(intValue1 + 0x1a4) = globalData_0056e1fc;
-          return 0;
+          return;
         }
       }
       else {
@@ -120,10 +122,11 @@ label_0040e20a:
         *(float *)(intValue1 + 0x1a4) = floatValue3;
         if (globalData_0056e1fc < floatValue3) {
           *(float *)(intValue1 + 0x1a4) = globalData_0056e1fc;
-          return 0;
+          return;
         }
       }
     }
   }
-  return 0;
+  return;
+
 }

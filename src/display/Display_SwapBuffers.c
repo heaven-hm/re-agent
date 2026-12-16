@@ -3,7 +3,7 @@
  *
  * Name      : Display_SwapBuffers
  * Module    : display
- * Signature : uint32_t Display_SwapBuffers(void)
+ * Signature : void Display_SwapBuffers(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "display.h"
 
-uint32_t Display_SwapBuffers(void)
+void Display_SwapBuffers(void)
 {
   int32_t swapBuffersMethod;
 
@@ -24,5 +24,6 @@ uint32_t Display_SwapBuffers(void)
     (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[swapBuffersMethod]))(0);
   }
   globalData_00c10380 = globalData_00c10380 + 1;
-  return 0;
+  return;
+
 }

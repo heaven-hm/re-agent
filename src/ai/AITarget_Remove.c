@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_Remove
  * Module    : ai
- * Signature : uint32_t AITarget_Remove(int32_t task, int32_t aiState, int32_t count)
+ * Signature : void AITarget_Remove(AITarget * t, HumanAI * ai, char arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AITarget_Remove(int32_t task, int32_t aiState, int32_t count)
+void AITarget_Remove(AITarget * t, HumanAI * ai, char arg3)
 {
+  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t count = (int32_t)(arg3);
   int32_t intValue1;
   int32_t intValue2;
   int32_t * ptrVal3;
@@ -24,8 +27,8 @@ uint32_t AITarget_Remove(int32_t task, int32_t aiState, int32_t count)
   intValue1 = *(int32_t *)(task + 0x128);
   if (intValue1 == 1) {
     *(uint32_t *)(task + 0x128) = 0;
-    AITarget_Free(task);
-    return 0;
+    AITarget_Free((AITarget *)(uintptr_t)(task));
+    return;
   }
   intValue2 = 0;
   if (0 < intValue1) {
@@ -34,7 +37,7 @@ uint32_t AITarget_Remove(int32_t task, int32_t aiState, int32_t count)
       intValue2 = intValue2 + 1;
       ptrVal3 = ptrVal3 + 1;
       if (intValue1 <= intValue2) {
-        return 0;
+        return;
       }
     }
     *(int32_t *)(task + 0x128) = intValue1 + -1;
@@ -46,5 +49,6 @@ uint32_t AITarget_Remove(int32_t task, int32_t aiState, int32_t count)
       *(int32_t *)(task + 300) = *(int32_t *)(task + 300) + 1;
     }
   }
-  return 0;
+  return;
+
 }

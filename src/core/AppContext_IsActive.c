@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_IsActive
  * Module    : core
- * Signature : uint32_t AppContext_IsActive(void)
+ * Signature : int AppContext_IsActive(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,8 @@
  */
 #include "core.h"
 
-uint32_t AppContext_IsActive(void)
+int AppContext_IsActive(void)
 {
-  return globalData_005c8bfc;
+  return (int)(globalData_005c8bfc);
+
 }

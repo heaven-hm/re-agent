@@ -36,7 +36,7 @@ uint32_t RainObj_AddDrop(int32_t param1, uint32_t * param2, float * param3)
     *floatPtr1 = *(float *)(param1 + 0x2c80) * *floatPtr1;
     uintPtr2[7] = *(float *)(param1 + 0x2c80) * (float)uintPtr2[7];
     uintPtr2[8] = *(float *)(param1 + 0x2c80) * (float)uintPtr2[8];
-    floatValue3 = (long double)Random_Float(&globalData_00a76c90);
+    floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a76c90));
     uintPtr2[9] = (float)(floatValue3 * (long double)0.3 + (long double)0.7);
     *(int32_t *)(param1 + 0x2ca8) = *(int32_t *)(param1 + 0x2ca8) + 1;
   }
