@@ -17,6 +17,6 @@
 
 StatusScreen * StatusScreen_Get(void)
 {
-  return (StatusScreen *)igi_guest_ptr((uint32_t)(globalData_005c8a48));
+  return ((StatusScreen *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005c8a48)))));
 
 }

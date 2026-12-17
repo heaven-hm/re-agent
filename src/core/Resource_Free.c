@@ -25,8 +25,8 @@ void Resource_Free(Resource * r)
   int32_t intValue5;
   int32_t intValue6;
 
-  switch(igi_float_bits(*(uint32_t *)(result + 0x24))) {
-  case 0u:
+  switch(*(uint32_t *)(result + 0x24)) {
+  case 0:
     uintPtr3 = *(uint32_t **)(result + 0x14);
     for (uintPtr4 = (uint32_t *)**(uint32_t **)(result + 0x14); uintPtr4 != (uint32_t *)0x0;
         uintPtr4 = (uint32_t *)*uintPtr4) {
@@ -36,14 +36,14 @@ void Resource_Free(Resource * r)
     List_Remove((Node *)(uintptr_t)(result));
     File_Unload((void *)(uintptr_t)(*(uint32_t *)(result + 0x34)));
     goto label_004b5cf2;
-  case 1065353216u:
-  case 1082130432u:
+  case 1:
+  case 4:
     List_Remove((Node *)(uintptr_t)(result + 8));
     break;
-  case 1073741824u:
+  case 2:
     File_Unload((void *)(uintptr_t)(*(uint32_t *)(result + 0x34)));
     break;
-  case 1077936128u:
+  case 3:
     List_Remove((Node *)(uintptr_t)(result));
     globalData_00943e28 = globalData_00943e28 + -1;
     intValue6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + result));

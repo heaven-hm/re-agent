@@ -19,7 +19,7 @@ void BinocularHolder_Create(BinocularHolder * h)
 {
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x74)))) = 0;
-  VarString_Init((VarString *)(uintptr_t)(handle + 0x24));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((handle + 0x24)))));
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x20)))) = 0;
   return;
 

@@ -17,21 +17,21 @@
 
 void DynCube_UpdateSlotCounts(Terrain * t, int arg2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t tree = (int32_t)(arg2);
   uint32_t root;
   int32_t intValue2;
   uint32_t * uintPtr3;
 
-  if (*(int32_t *)(task + 0x100 + tree * 4) != globalData_00536148) {
-    uintPtr3 = (uint32_t *)(task + 0x118 + tree * 0x1fc);
+  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x100 + tree * 4)))) != globalData_00536148) {
+    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0x118 + tree * 0x1fc))));
     for (intValue2 = 0x7f; intValue2 != 0; intValue2 = intValue2 + -1) {
       *uintPtr3 = 0;
       uintPtr3 = uintPtr3 + 1;
     }
-    root = DynCube_GetRoot((Terrain *)(uintptr_t)(task), (int)(tree));
-    DynCube_CountSlots((Terrain *)(uintptr_t)(task), (DynCubeNode *)(uintptr_t)(root));
-    *(int32_t *)(task + 0x100 + tree * 4) = globalData_00536148;
+    root = DynCube_GetRoot(((Terrain *)igi_ptr((uintptr_t)((task)))), (int)(tree));
+    DynCube_CountSlots(((Terrain *)igi_ptr((uintptr_t)((task)))), ((DynCubeNode *)igi_ptr((uintptr_t)((root)))));
+    *((int32_t *)igi_ptr((uintptr_t)((task + 0x100 + tree * 4)))) = globalData_00536148;
   }
   return;
 

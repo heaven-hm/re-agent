@@ -18,7 +18,7 @@
 void BoneDynCubeObj_Deinit(BoneDynCubeObj * o)
 {
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  BoneObj_Free((BoneObj *)(uintptr_t)(object + 0x68));
+  BoneObj_Free(((BoneObj *)igi_ptr((uintptr_t)((object + 0x68)))));
   return;
 
 }

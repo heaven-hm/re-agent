@@ -54,11 +54,11 @@ void RainObj_Open(void)
   ParamTable_Add();
   Param_VarString();
   ParamTable_Add();
-  globalData_00a76c8c = Primitive_Register((const char *)(uintptr_t)((const char *)0));
-  Primitive_SetHandler((int)((int)0), (void *)(uintptr_t)((void *)0));
-  Random_Init((Random *)(uintptr_t)((Random *)0));
+  globalData_00a76c8c = Primitive_Register(((const char *)igi_ptr((uintptr_t)(((const char *)0)))));
+  Primitive_SetHandler((int)((int)0), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
+  Random_Init(((Random *)igi_ptr((uintptr_t)(((Random *)0)))));
   Timer_GetMs();
-  Random_Seed((Random *)(uintptr_t)((Random *)0), (unsigned int)((unsigned int)0));
+  Random_Seed(((Random *)igi_ptr((uintptr_t)(((Random *)0)))), (unsigned int)((unsigned int)0));
   uintPtr2 = &globalData_00a76ca4;
   for (intValue1 = 8; intValue1 != 0; intValue1 = intValue1 + -1) {
     *uintPtr2 = 0;

@@ -17,7 +17,7 @@
 
 void AnimCam_LoadState(AnimCam * c, void ** msg)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   uint32_t * uintPtr2;

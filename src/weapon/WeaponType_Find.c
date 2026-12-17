@@ -28,7 +28,7 @@ WeaponType * WeaponType_Find(int id)
     do {
       ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(WeaponType_Get((int)(intValue3)))));
       if (*ptrVal2 == itemId) {
-        return (WeaponType *)(ptrVal2);
+        return ((WeaponType *)igi_ptr((uintptr_t)((ptrVal2))));
       }
       intValue3 = intValue3 + 1;
     } while (intValue3 < count);

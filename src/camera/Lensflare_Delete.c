@@ -18,7 +18,7 @@
 void Lensflare_Delete(Lensflare * l)
 {
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  DynCube_ListRemove((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68))))), (DynCubeObj *)(uintptr_t)(length), (int)(0));
+  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((length)))), (int)(0));
   return;
 
 }

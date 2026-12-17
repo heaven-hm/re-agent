@@ -17,29 +17,29 @@
 
 void Hemicube_Free(Hemicube * h)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
-  Mem_Free((void *)(uintptr_t)(*(uint32_t *)(handle + 0x34)));
-  *(uint32_t *)(handle + 0x34) = 0;
-  Mem_Free((void *)(uintptr_t)(*(uint32_t *)(handle + 0x30)));
-  *(uint32_t *)(handle + 0x30) = 0;
-  Mem_Free((void *)(uintptr_t)(*(uint32_t *)(handle + 0x1c)));
-  *(uint32_t *)(handle + 0x1c) = 0;
-  Mem_Free((void *)(uintptr_t)(*(uint32_t *)(handle + 8)));
-  *(uint32_t *)(handle + 8) = 0;
-  uintPtr2 = (uint32_t *)(handle + 0xc);
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((handle + 0x34)))))))));
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x34)))) = 0;
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((handle + 0x30)))))))));
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x30)))) = 0;
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((handle + 0x1c)))))))));
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x1c)))) = 0;
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((handle + 8)))))))));
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 8)))) = 0;
+  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((handle + 0xc))));
   intValue1 = 4;
   do {
-    Mem_Free((void *)(uintptr_t)(uintPtr2[5]));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((uintPtr2[5])))));
     uintPtr2[5] = 0;
-    Mem_Free((void *)(uintptr_t)(*uintPtr2));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*uintPtr2)))));
     *uintPtr2 = 0;
     uintPtr2 = uintPtr2 + 1;
     intValue1 = intValue1 + -1;
   } while (intValue1 != 0);
-  Mem_Free((void *)(uintptr_t)(handle));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((handle)))));
   return;
 
 }

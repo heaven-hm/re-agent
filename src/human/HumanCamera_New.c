@@ -23,6 +23,6 @@ HumanCamera * HumanCamera_New(void * arg1, void * arg2)
 
   intValue1 = Task_New(parent,globalData_00540990,0);
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 100)))) = camera;
-  return (HumanCamera *)igi_guest_ptr((uint32_t)(0));
+  return ((HumanCamera *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

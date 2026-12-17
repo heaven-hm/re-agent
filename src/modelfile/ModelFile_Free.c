@@ -21,18 +21,18 @@ void ModelFile_Free(ModelFile * f)
   int32_t entryOffset;
   int32_t intValue2;
 
-  List_Remove((Node *)(uintptr_t)(filePtr));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((filePtr)))));
   intValue2 = 0;
   if (0 < *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x44))))) {
     entryOffset = 0;
     do {
-      Palette_Free((Palette *)(uintptr_t)(entryOffset + *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x3c))))));
+      Palette_Free(((Palette *)igi_ptr((uintptr_t)((entryOffset + *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x3c)))))))));
       intValue2 = intValue2 + 1;
       entryOffset = entryOffset + 0xc;
     } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x44)))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x3c)))) != 0) {
-    Mem_Free((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x3c))))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x3c)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x3c)))) = 0;
   }
   intValue2 = 0;
@@ -40,50 +40,50 @@ void ModelFile_Free(ModelFile * f)
     entryOffset = 0;
     do {
       if (*((int32_t *)igi_ptr((uintptr_t)((entryOffset + 4 + *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x38)))))))) != 0) {
-        Palette_Free((Palette *)(uintptr_t)(entryOffset + *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x38))))));
+        Palette_Free(((Palette *)igi_ptr((uintptr_t)((entryOffset + *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x38)))))))));
       }
       intValue2 = intValue2 + 1;
       entryOffset = entryOffset + 0xc;
     } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x40)))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x38)))) != 0) {
-    Mem_Free((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x38))))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x38)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x38)))) = 0;
   }
   intValue2 = *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x40))));
   if (-1 < intValue2 + -1) {
     entryOffset = (intValue2 + -1) * 0x24;
     do {
-      Texture_Free((Texture *)(uintptr_t)(entryOffset + *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x34))))));
+      Texture_Free(((Texture *)igi_ptr((uintptr_t)((entryOffset + *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x34)))))))));
       entryOffset = entryOffset + -0x24;
       intValue2 = intValue2 + -1;
     } while (intValue2 != 0);
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x34)))) != 0) {
-    Mem_Free((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x34))))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x34)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x34)))) = 0;
   }
   intValue2 = *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x24))));
   for (entryOffset = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x24)))) + 4)))); entryOffset != 0; entryOffset = *((int32_t *)igi_ptr((uintptr_t)((entryOffset + 4))))) {
-    CollMesh_Free((CollMeshRes *)(uintptr_t)(intValue2));
+    CollMesh_Free(((CollMeshRes *)igi_ptr((uintptr_t)((intValue2)))));
     intValue2 = entryOffset;
   }
   intValue2 = *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x18))));
   for (entryOffset = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x18)))) + 4)))); entryOffset != 0; entryOffset = *((int32_t *)igi_ptr((uintptr_t)((entryOffset + 4))))) {
-    Mesh_Free((Mesh *)(uintptr_t)(intValue2));
+    Mesh_Free(((Mesh *)igi_ptr((uintptr_t)((intValue2)))));
     intValue2 = entryOffset;
   }
   intValue2 = *((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x30))));
   for (entryOffset = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x30)))) + 4)))); entryOffset != 0; entryOffset = *((int32_t *)igi_ptr((uintptr_t)((entryOffset + 4))))) {
-    List_Remove((Node *)(uintptr_t)(intValue2));
-    Mem_Free((void *)(uintptr_t)(intValue2));
+    List_Remove(((Node *)igi_ptr((uintptr_t)((intValue2)))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((intValue2)))));
     intValue2 = entryOffset;
   }
-  Resource_Flush((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0xc))))));
+  Resource_Flush(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0xc)))))))));
   if (*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0x48)))) == 0) {
-    Resource_Flush((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 8))))));
+    Resource_Flush(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 8)))))))));
   }
-  Mem_Free((void *)(uintptr_t)(filePtr));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((filePtr)))));
   VirModel_InitAllLods();
   return;
 

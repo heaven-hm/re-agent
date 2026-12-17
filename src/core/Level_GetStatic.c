@@ -17,6 +17,6 @@
 
 Task * Level_GetStatic(void)
 {
-  return (Task *)igi_guest_ptr((uint32_t)(globalData_00a758b0));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a758b0)))));
 
 }

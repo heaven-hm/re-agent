@@ -22,8 +22,8 @@ void Human_Wake(Human * h)
 
   if (*((char *)igi_ptr((uintptr_t)((human + 0xd8)))) != '\0') {
     *((uint8_t *)igi_ptr((uintptr_t)((human + 0xd8)))) = 0;
-    BoneObj_Update((const Matrix *)(uintptr_t)(human + 0x78), (BoneObj *)(uintptr_t)(human + 0x68));
-    uintValue1 = Anim_GetId((BoneObj *)(uintptr_t)(human + 0x68), (int)(0));
+    BoneObj_Update(((const Matrix *)igi_ptr((uintptr_t)((human + 0x78)))), ((BoneObj *)igi_ptr((uintptr_t)((human + 0x68)))));
+    uintValue1 = Anim_GetId(((BoneObj *)igi_ptr((uintptr_t)((human + 0x68)))), (int)(0));
     Human_ApplyLook(human,uintValue1);
   }
   return;

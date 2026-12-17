@@ -23,7 +23,7 @@ void OffscreenBuffer_Free(OffscreenBuffer * b)
     globalData_00bcaaa4 = 0;
     globalData_00bcaaa0 = 0;
   }
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((valueB + 8))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((valueB + 8)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((valueB + 8)))) = 0;
   return;
 

@@ -18,8 +18,8 @@
 void Plane_Create(Plane * p)
 {
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
-  Plane_Reset((Plane *)(uintptr_t)(param));
-  VarString_Init((VarString *)(uintptr_t)(param + 0x838));
+  Plane_Reset(((Plane *)igi_ptr((uintptr_t)((param)))));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((param + 0x838)))));
   return;
 
 }

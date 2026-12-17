@@ -22,7 +22,7 @@ char AIActivate_Check(HumanAI * ai, GraphNode * arg2, int * arg3)
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg3));
   char charValue1;
 
-  charValue1 = AICombat_TryNode((HumanAI *)(uintptr_t)(aiState), (GraphNode *)(uintptr_t)(node), (char)(0), (char)(0));
+  charValue1 = AICombat_TryNode(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), ((GraphNode *)igi_ptr((uintptr_t)((node)))), (char)(0), (char)(0));
   if (charValue1 == '\0') {
     return (char)(0);
   }

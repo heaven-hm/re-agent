@@ -28,7 +28,7 @@ void Model_Shutdown(void)
   intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a4ec68 + 4))));
   intValue2 = globalData_00a4ec68;
   while (intValue1 = intValue3, intValue1 != 0) {
-    ModelFile_Free((ModelFile *)(uintptr_t)(intValue2));
+    ModelFile_Free(((ModelFile *)igi_ptr((uintptr_t)((intValue2)))));
     intValue2 = intValue1;
     intValue3 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 4))));
   }

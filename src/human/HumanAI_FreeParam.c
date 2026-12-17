@@ -21,7 +21,7 @@ void HumanAI_FreeParam(HumanAI * ai, Node * p)
   uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
   param[1] = 0;
   *param = 0;
-  List_AddTail((List *)(uintptr_t)(aiState + 0x1508), (Node *)(uintptr_t)(param));
+  List_AddTail(((List *)igi_ptr((uintptr_t)((aiState + 0x1508)))), ((Node *)igi_ptr((uintptr_t)((param)))));
   return;
 
 }

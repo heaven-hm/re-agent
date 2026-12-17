@@ -19,7 +19,7 @@ void Vehicle_DeleteParts(Vehicle * v)
 {
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8))))));
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))) = 0;
   }
   return;

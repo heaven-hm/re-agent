@@ -24,7 +24,7 @@ void Movie_SetFont(Movie * m, int arg2, const char * arg3)
 
   if ((((-1 < index) && (index < 4)) && (name != 0)) &&
      ((matrix != 0 && (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x1b8 + index * 4)))) == 0)))) {
-    uintValue1 = Sprite_New((const char *)(uintptr_t)(name));
+    uintValue1 = Sprite_New(((const char *)igi_ptr((uintptr_t)((name)))));
     *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x1b8 + index * 4)))) = uintValue1;
   }
   return;

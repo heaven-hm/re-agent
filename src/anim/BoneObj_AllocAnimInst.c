@@ -20,6 +20,6 @@ AnimInst * BoneObj_AllocAnimInst(void)
   *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54634 + *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54624 + globalData_00a54628 * 4)))) * globalData_00a54630 + globalData_00a54620)))) =
        globalData_00a54628;
   globalData_00a54628 = globalData_00a54628 + 1;
-  return (AnimInst *)igi_guest_ptr((uint32_t)(0));
+  return ((AnimInst *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

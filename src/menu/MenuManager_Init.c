@@ -18,7 +18,7 @@
 void MenuManager_Init(void)
 {
   Unresolved_004A54A0();
-  Alias_Set((const char *)(uintptr_t)((const char *)0), (const char *)(uintptr_t)((const char *)0));
+  Alias_Set(((const char *)igi_ptr((uintptr_t)(((const char *)0)))), ((const char *)igi_ptr((uintptr_t)(((const char *)0)))));
   Task_GetRootType();
   globalData_00539824 = TaskType_New();
   TaskType_SetHandler();

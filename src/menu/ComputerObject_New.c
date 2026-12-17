@@ -22,6 +22,6 @@ ComputerObject * ComputerObject_New(void * arg1)
 
   intValue1 = Task_New(parent,globalData_0053f580,0);
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = 0;
-  return (ComputerObject *)igi_guest_ptr((uint32_t)(0));
+  return ((ComputerObject *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

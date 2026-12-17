@@ -22,7 +22,7 @@ void HumanView_DeleteHandler(HumanView * v)
 
   if (*((char *)igi_ptr((uintptr_t)((vector + 0xd9)))) != '\0') {
     *((uint8_t *)igi_ptr((uintptr_t)((vector + 0xd9)))) = 0;
-    BoneDynCubeObj_Deinit((BoneDynCubeObj *)(uintptr_t)(vector));
+    BoneDynCubeObj_Deinit(((BoneDynCubeObj *)igi_ptr((uintptr_t)((vector)))));
     world = Game_GetWorld(vector);
     DynCube_Remove(world);
   }

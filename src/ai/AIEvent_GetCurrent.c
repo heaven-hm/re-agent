@@ -17,6 +17,6 @@
 
 AIEvent * AIEvent_GetCurrent(void)
 {
-  return (AIEvent *)igi_guest_ptr((uint32_t)(-(uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60))))) != 0) & (*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60))));
+  return ((AIEvent *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(-(uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60))))) != 0) & (*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60)))))));
 
 }

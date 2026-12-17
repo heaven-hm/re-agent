@@ -30,15 +30,15 @@ IffNode * Iff_FindNextForm(IffNode * n, int arg2)
     }
     if (num[4] == 0x464f524d) {
       if (num[5] == type) {
-        return (IffNode *)(num);
+        return ((IffNode *)igi_ptr((uintptr_t)((num))));
       }
       if ((num[2] != 0) &&
-         (uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(Iff_FindForm((IffNode *)(uintptr_t)(num[2]), (int)(type))))), uintPtr1 != (uint32_t *)0x0)) {
-        return (IffNode *)(uintPtr1);
+         (uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(Iff_FindForm(((IffNode *)igi_ptr((uintptr_t)((num[2])))), (int)(type))))), uintPtr1 != (uint32_t *)0x0)) {
+        return ((IffNode *)igi_ptr((uintptr_t)((uintPtr1))));
       }
     }
     else if (num[5] == type) {
-      return (IffNode *)(num);
+      return ((IffNode *)igi_ptr((uintptr_t)((num))));
     }
     num = ((uint32_t *)igi_ptr((uintptr_t)(*num)));
   } while( true );

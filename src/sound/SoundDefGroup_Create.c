@@ -17,7 +17,7 @@
 
 void SoundDefGroup_Create(SoundDefGroup * g, SoundCreateArg * arg2)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t intValue2;
@@ -51,7 +51,7 @@ void SoundDefGroup_Create(SoundDefGroup * g, SoundCreateArg * arg2)
     charPtr5 = charPtr6;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  charPtr5 = charPtr6 + -uintValue3;
+  charPtr5 = charPtr6 - uintValue3;
   charPtr6 = ((char *)igi_ptr((uintptr_t)((group + 0x22))));
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *((uint32_t *)igi_ptr((uintptr_t)(charPtr6))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr5)));

@@ -18,7 +18,7 @@
 void SoundManager_Close(void)
 {
   TaskType_Free((uint16_t)(globalData_0054ee3c));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83780));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a83780)))));
   return;
 
 }

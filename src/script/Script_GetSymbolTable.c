@@ -17,6 +17,6 @@
 
 SymbolTable * Script_GetSymbolTable(void)
 {
-  return (SymbolTable *)igi_guest_ptr((uint32_t)(globalData_00a43e88));
+  return ((SymbolTable *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a43e88)))));
 
 }

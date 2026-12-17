@@ -21,9 +21,9 @@ void Text_Delete(Text * t)
   uint32_t uintValue1;
 
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((*task + 8))));
-  Sprite_Free((Sprite *)(uintptr_t)(uintValue1));
-  Mem_Free((void *)(uintptr_t)(uintValue1));
-  Mem_Free((void *)(uintptr_t)(task));
+  Sprite_Free(((Sprite *)igi_ptr((uintptr_t)((uintValue1)))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((uintValue1)))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((task)))));
   return;
 
 }

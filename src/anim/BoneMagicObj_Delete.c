@@ -18,7 +18,7 @@
 void BoneMagicObj_Delete(BoneMagicObj * o)
 {
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  BoneDynCubeObj_Deinit((BoneDynCubeObj *)(uintptr_t)(object));
+  BoneDynCubeObj_Deinit(((BoneDynCubeObj *)igi_ptr((uintptr_t)((object)))));
   DynCube_Remove(globalData_00a44344,object);
   return;
 

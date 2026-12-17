@@ -17,6 +17,6 @@
 
 Flow * Flow_Get(void)
 {
-  return (Flow *)igi_guest_ptr((uint32_t)(globalData_00567c8c));
+  return ((Flow *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00567c8c)))));
 
 }

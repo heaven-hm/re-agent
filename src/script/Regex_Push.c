@@ -17,7 +17,7 @@
 
 void Regex_Push(RegexFrame * arg1, int * arg2, int arg3, int pos, int arg5, int arg6)
 {
-  int32_t stack = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t stack = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * top = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t state = (int32_t)(arg3);
   int32_t position = (int32_t)(pos);
@@ -29,14 +29,14 @@ void Regex_Push(RegexFrame * arg1, int * arg2, int arg3, int pos, int arg5, int 
 
   intValue2 = *top;
   if ((((intValue2 != 0) &&
-       (intValue3 = stack + intValue2 * 0x14, *(int32_t *)(stack + -8 + intValue2 * 0x14) == state)) &&
-      (*(int32_t *)(intValue3 + -0xc) == position + -1)) && (*(int32_t *)(intValue3 + -0x14) == depth)) {
-    *(int32_t *)(intValue3 + -4) = *(int32_t *)(intValue3 + -4) + 1;
-    *(int32_t *)(intValue3 + -0xc) = *(int32_t *)(intValue3 + -0xc) + 1;
+       (intValue3 = stack + intValue2 * 0x14, *((int32_t *)igi_ptr((uintptr_t)((stack + -8 + intValue2 * 0x14)))) == state)) &&
+      (*((int32_t *)igi_ptr((uintptr_t)((intValue3 + -0xc)))) == position + -1)) && (*((int32_t *)igi_ptr((uintptr_t)((intValue3 + -0x14)))) == depth)) {
+    *((int32_t *)igi_ptr((uintptr_t)((intValue3 + -4)))) = *((int32_t *)igi_ptr((uintptr_t)((intValue3 + -4)))) + 1;
+    *((int32_t *)igi_ptr((uintptr_t)((intValue3 + -0xc)))) = *((int32_t *)igi_ptr((uintptr_t)((intValue3 + -0xc)))) + 1;
     return;
   }
   intValue3 = intValue2 + 1;
-  ptrVal1 = (int32_t *)(stack + intValue2 * 0x14);
+  ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((stack + intValue2 * 0x14))));
   ptrVal1[4] = 0;
   ptrVal1[3] = state;
   ptrVal1[2] = position;

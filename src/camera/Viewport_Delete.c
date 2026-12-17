@@ -18,12 +18,12 @@
 void Viewport_Delete(Viewport * v)
 {
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  QTaskList_Free((QTaskList *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc4))))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc4)))))))));
   globalData_00a5ec60 = globalData_00a5ec60 + -1;
   if (globalData_00a5ec60 == 0) {
     Debug_Log();
   }
-  Scene_Free((Scene *)(uintptr_t)(vector + 0x54));
+  Scene_Free(((Scene *)igi_ptr((uintptr_t)((vector + 0x54)))));
   ViewSlot_Free((int)(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0xac))))));
   return;
 

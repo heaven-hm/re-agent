@@ -20,10 +20,10 @@ int Script_GetArgInt(ScriptArgs * arg1, int i)
   int32_t args = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t index = (int32_t)(i);
   if (*((int32_t *)igi_ptr((uintptr_t)((args + 4)))) == 0) {
-    Expr_EvalInt((Expr *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4))))));
+    Expr_EvalInt(((Expr *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4)))))))));
     return (int)(0);
   }
-  Qvm_GetIntArg((QvmArgs *)(uintptr_t)(args), (int)(index));
+  Qvm_GetIntArg(((QvmArgs *)igi_ptr((uintptr_t)((args)))), (int)(index));
   return (int)(0);
 
 }

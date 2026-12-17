@@ -17,7 +17,7 @@
 
 void InputBox_DeleteChar(InputBox * ib, int pos)
 {
-  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
+  int32_t indexB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ib)))));
   int32_t position = (int32_t)(pos);
   char * charPtr1;
   char charValue2;

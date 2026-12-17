@@ -22,7 +22,7 @@ int Asm_NextToken(void * arg1, void * arg2)
   int32_t intValue1;
 
   do {
-    intValue1 = QvmLex_Scan((QvmToken *)(uintptr_t)(lex), (QvmLexer *)(uintptr_t)(token));
+    intValue1 = QvmLex_Scan(((QvmToken *)igi_ptr((uintptr_t)((lex)))), ((QvmLexer *)igi_ptr((uintptr_t)((token)))));
     if (intValue1 == 0) {
       return (int)(0);
     }

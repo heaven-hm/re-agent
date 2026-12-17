@@ -18,7 +18,7 @@
 void GlassShatter_Delete(GlassShatter * g)
 {
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  Task_Delete((Task *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x2b040))))));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((group + 0x2b040)))))))));
   return;
 
 }

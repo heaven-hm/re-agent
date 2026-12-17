@@ -23,11 +23,11 @@ void GameMaterial_Close(void)
   do {
     if ((char)ptrVal1[1] != '\0') {
       if (ptrVal1[-2] != 0) {
-        Mem_Free((void *)(uintptr_t)(ptrVal1[-2]));
+        Mem_Free(((void *)igi_ptr((uintptr_t)((ptrVal1[-2])))));
         ptrVal1[-2] = 0;
       }
       if (*ptrVal1 != 0) {
-        Mem_Free((void *)(uintptr_t)(*ptrVal1));
+        Mem_Free(((void *)igi_ptr((uintptr_t)((*ptrVal1)))));
         *ptrVal1 = 0;
       }
       *((uint8_t *)igi_ptr((uintptr_t)((ptrVal1 + 1)))) = 0;

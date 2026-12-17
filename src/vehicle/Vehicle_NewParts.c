@@ -20,7 +20,7 @@ void Vehicle_NewParts(Vehicle * v)
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   uint32_t uintValue1;
 
-  uintValue1 = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(vector));
+  uintValue1 = MagicObjContainer_New(((Task *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((vector)))));
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))) = uintValue1;
   RigidDynCubeObj_CreateMagicObjs(uintValue1,vector,vector);
   return;

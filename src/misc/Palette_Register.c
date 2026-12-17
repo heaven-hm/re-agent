@@ -17,9 +17,9 @@
 
 void Palette_Register(void)
 {
-  globalData_00a84a48 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_AllocPalette_0054720c));
-  globalData_00a84a40 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DeAllocPalette_005471fc));
-  globalData_00a84a44 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DownloadPalette_005471ec));
+  globalData_00a84a48 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_AllocPalette_0054720c)))));
+  globalData_00a84a40 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_DeAllocPalette_005471fc)))));
+  globalData_00a84a44 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_DownloadPalette_005471ec)))));
   return;
 
 }

@@ -74,9 +74,9 @@ uint32_t Sound_Load(char * name)
       ptrVal10 = ptrVal10 + 1;
       ptrVal13 = ptrVal13 + 1;
     }
-    switch(igi_float_bits(*(uint16_t *)(alloc + 5))) {
-    case 0u:
-    case 1073741824u:
+    switch(*(uint16_t *)(alloc + 5)) {
+    case 0:
+    case 2:
       uintValue8 = 0xffffffff;
       charPtr11 = name;
       do {
@@ -116,10 +116,10 @@ uint32_t Sound_Load(char * name)
         charPtr14 = charPtr14 + 1;
       }
       break;
-    case 1065353216u:
+    case 1:
       alloc[0xb] = ptrVal2 + 5;
       break;
-    case 1077936128u:
+    case 3:
       find = alloc[8];
       alloc2 = Mem_Alloc((uint32_t)((int32_t)*(int16_t *)(alloc + 6) * (int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 0x16)) *
                               find) >> 3,4);

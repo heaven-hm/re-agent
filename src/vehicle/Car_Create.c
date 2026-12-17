@@ -20,9 +20,9 @@ void Car_Create(Car * o)
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint32_t taskList3;
 
-  Car_Reset((Car *)(uintptr_t)(object));
+  Car_Reset(((Car *)igi_ptr((uintptr_t)((object)))));
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList3)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
   return;
 
 }

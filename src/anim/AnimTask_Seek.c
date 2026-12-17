@@ -17,31 +17,31 @@
 
 void AnimTask_Seek(AnimTask * t, int arg2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t tick = (int32_t)(arg2);
   int32_t intValue1;
   uint32_t * uintPtr2;
 
-  if ((tick == 0) || (tick < *(int32_t *)(task + 0x20154))) {
-    uintPtr2 = (uint32_t *)(task + 0x6c);
+  if ((tick == 0) || (tick < *((int32_t *)igi_ptr((uintptr_t)((task + 0x20154)))))) {
+    uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c))));
     for (intValue1 = 0x22; intValue1 != 0; intValue1 = intValue1 + -1) {
       *uintPtr2 = 0;
       uintPtr2 = uintPtr2 + 1;
     }
-    *(uint32_t *)(task + 0x20154) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20154)))) = 0;
     if (-1 < tick) {
       tick = tick + 1;
       do {
-        AnimTask_Step((AnimTask *)(uintptr_t)(task));
+        AnimTask_Step(((AnimTask *)igi_ptr((uintptr_t)((task)))));
         tick = tick + -1;
       } while (tick != 0);
     }
   }
-  else if (*(int32_t *)(task + 0x20154) < tick) {
+  else if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x20154)))) < tick) {
     do {
-      AnimTask_Step((AnimTask *)(uintptr_t)(task));
-      intValue1 = *(int32_t *)(task + 0x20154) + 1;
-      *(int32_t *)(task + 0x20154) = intValue1;
+      AnimTask_Step(((AnimTask *)igi_ptr((uintptr_t)((task)))));
+      intValue1 = *((int32_t *)igi_ptr((uintptr_t)((task + 0x20154)))) + 1;
+      *((int32_t *)igi_ptr((uintptr_t)((task + 0x20154)))) = intValue1;
     } while (intValue1 < tick);
     return;
   }

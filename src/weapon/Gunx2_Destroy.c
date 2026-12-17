@@ -18,7 +18,7 @@
 void Gunx2_Destroy(Gunx2 * t)
 {
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  Task_Delete((Task *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xe8))))));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0xe8)))))))));
   return;
 
 }

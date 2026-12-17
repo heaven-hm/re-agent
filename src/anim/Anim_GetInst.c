@@ -29,15 +29,15 @@ AnimInst * Anim_GetInst(BoneObj * o, int arg2)
   if (((uintValue1 & 0x20000) != 0) && (entryOffset = *((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x80)))), entryOffset != 0)) {
     while ((uintValue1 & 0x10000) != 0) {
       if (*((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x24)))) == 1) {
-        return (AnimInst *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x28)))) + 0x10))))));
+        return ((AnimInst *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x28)))) + 0x10)))))))));
       }
       entryOffset = *((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x28))));
       if (entryOffset == 0) {
-        return (AnimInst *)igi_guest_ptr((uint32_t)(uintValue2));
+        return ((AnimInst *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(uintValue2)))));
       }
     }
     uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((entryOffset + 0x20)))) + 0x10))));
   }
-  return (AnimInst *)igi_guest_ptr((uint32_t)(uintValue2));
+  return ((AnimInst *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(uintValue2)))));
 
 }

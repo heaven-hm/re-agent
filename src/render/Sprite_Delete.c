@@ -18,8 +18,8 @@
 void Sprite_Delete(Sprite * s)
 {
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  Sprite_Free((Sprite *)(uintptr_t)(text));
-  Mem_Free((void *)(uintptr_t)(text));
+  Sprite_Free(((Sprite *)igi_ptr((uintptr_t)((text)))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((text)))));
   return;
 
 }

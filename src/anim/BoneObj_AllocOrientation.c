@@ -20,6 +20,6 @@ OrientData * BoneObj_AllocOrientation(void)
   *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5461c + *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5460c + globalData_00a54610 * 4)))) * globalData_00a54618 + globalData_00a54608)))) =
        globalData_00a54610;
   globalData_00a54610 = globalData_00a54610 + 1;
-  return (OrientData *)igi_guest_ptr((uint32_t)(0));
+  return ((OrientData *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

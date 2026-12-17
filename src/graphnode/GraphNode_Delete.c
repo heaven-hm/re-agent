@@ -17,16 +17,16 @@
 
 void GraphNode_Delete(GraphNodeTask * n)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
   int32_t * ptrVal1;
   int32_t intValue2;
 
-  if (*(char *)(num + 0x3c) != '\0') {
-    ptrVal1 = (int32_t *)(num + 0x4c);
+  if (*((char *)igi_ptr((uintptr_t)((num + 0x3c)))) != '\0') {
+    ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((num + 0x4c))));
     intValue2 = 3;
     do {
       if (*ptrVal1 != 0) {
-        Text_Free((Text *)(uintptr_t)(*ptrVal1));
+        Text_Free(((Text *)igi_ptr((uintptr_t)((*ptrVal1)))));
       }
       ptrVal1 = ptrVal1 + 1;
       intValue2 = intValue2 + -1;

@@ -18,8 +18,8 @@
 void Text_Free(Text * t)
 {
   uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
-  Grid_Free((Grid *)(uintptr_t)(*task));
-  Mem_Free((void *)(uintptr_t)(task));
+  Grid_Free(((Grid *)igi_ptr((uintptr_t)((*task)))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((task)))));
   return;
 
 }

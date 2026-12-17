@@ -18,8 +18,8 @@
 void BandFilter_Delete(BandFilter * t)
 {
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  Sprite_Delete((Sprite *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x70))))));
-  Texture_Free((Texture *)(uintptr_t)(task + 0x2c));
+  Sprite_Delete(((Sprite *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x70)))))))));
+  Texture_Free(((Texture *)igi_ptr((uintptr_t)((task + 0x2c)))));
   return;
 
 }

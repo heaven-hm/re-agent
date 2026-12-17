@@ -17,8 +17,8 @@
 
 Grid * Grid_LoadCharMap(const char * arg1, Sprite * s)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
+  int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint8_t uintValue1;
   int32_t intValue2;
   int32_t intValue3;
@@ -26,27 +26,27 @@ Grid * Grid_LoadCharMap(const char * arg1, Sprite * s)
   uint8_t * uintPtr5;
   int32_t intValue6;
 
-  Sprite_SetFixed((Sprite *)(uintptr_t)(text), (int)(1));
-  intValue2 = Grid_New((int)(*(uint32_t *)(data + 0x10)), (int)(*(uint32_t *)(data + 0x14)), (Sprite *)(uintptr_t)(text));
+  Sprite_SetFixed(((Sprite *)igi_ptr((uintptr_t)((text)))), (int)(1));
+  intValue2 = Grid_New((int)(*((uint32_t *)igi_ptr((uintptr_t)((data + 0x10))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((data + 0x14))))), ((Sprite *)igi_ptr((uintptr_t)((text)))));
   intValue3 = 0;
   intValue4 = 0;
-  if (*(int32_t *)(data + 0x14) < 1) {
-    return (Grid *)igi_guest_ptr((uint32_t)(intValue2));
+  if (*((int32_t *)igi_ptr((uintptr_t)((data + 0x14)))) < 1) {
+    return ((Grid *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(intValue2)))));
   }
   do {
     intValue6 = 0;
-    if (0 < *(int32_t *)(data + 0x10)) {
-      uintPtr5 = (uint8_t *)(intValue4 * 0x10 + 0x24 + data);
+    if (0 < *((int32_t *)igi_ptr((uintptr_t)((data + 0x10))))) {
+      uintPtr5 = ((uint8_t *)igi_ptr((uintptr_t)((intValue4 * 0x10 + 0x24 + data))));
       do {
         uintValue1 = *uintPtr5;
         uintPtr5 = uintPtr5 + 0x10;
-        *(uint8_t *)(intValue4 + 0x10 + intValue2) = uintValue1;
+        *((uint8_t *)igi_ptr((uintptr_t)((intValue4 + 0x10 + intValue2)))) = uintValue1;
         intValue4 = intValue4 + 1;
         intValue6 = intValue6 + 1;
-      } while (intValue6 < *(int32_t *)(data + 0x10));
+      } while (intValue6 < *((int32_t *)igi_ptr((uintptr_t)((data + 0x10)))));
     }
     intValue3 = intValue3 + 1;
-  } while (intValue3 < *(int32_t *)(data + 0x14));
-  return (Grid *)igi_guest_ptr((uint32_t)(intValue2));
+  } while (intValue3 < *((int32_t *)igi_ptr((uintptr_t)((data + 0x14)))));
+  return ((Grid *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(intValue2)))));
 
 }

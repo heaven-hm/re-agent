@@ -26,10 +26,10 @@ void Heli_ParseConfig(HeliConfig * cfg, int * arg2, void * arg3)
   int32_t intValue4;
 
   uintValue1 = args;
-  Vehicle_ParseConfig((VehicleConfig *)(uintptr_t)(config), (int *)(uintptr_t)(next), (void *)(uintptr_t)(args));
+  Vehicle_ParseConfig(((VehicleConfig *)igi_ptr((uintptr_t)((config)))), ((int *)igi_ptr((uintptr_t)((next)))), ((void *)igi_ptr((uintptr_t)((args)))));
   argInt = *next;
   *next = argInt + 1;
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(argInt));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((args)))), (int)(argInt));
   intValue4 = 0;
   *((int32_t *)igi_ptr((uintptr_t)((config + 0x118)))) = argInt;
   if (0 < argInt) {
@@ -37,7 +37,7 @@ void Heli_ParseConfig(HeliConfig * cfg, int * arg2, void * arg3)
     do {
       argInt = *next;
       *next = argInt + 1;
-      argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(argInt));
+      argInt2 = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((uintValue1)))), (int)(argInt));
       intValue4 = intValue4 + 1;
       *args = argInt2;
       args = args + 1;
@@ -45,7 +45,7 @@ void Heli_ParseConfig(HeliConfig * cfg, int * arg2, void * arg3)
   }
   argInt = *next;
   *next = argInt + 1;
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(argInt));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((uintValue1)))), (int)(argInt));
   intValue4 = 0;
   *((int32_t *)igi_ptr((uintptr_t)((config + 0x150)))) = argInt;
   if (0 < argInt) {
@@ -53,7 +53,7 @@ void Heli_ParseConfig(HeliConfig * cfg, int * arg2, void * arg3)
     do {
       argInt = *next;
       *next = argInt + 1;
-      argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(uintValue1), (int)(argInt));
+      argInt2 = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((uintValue1)))), (int)(argInt));
       intValue4 = intValue4 + 1;
       *args = argInt2;
       args = args + 1;

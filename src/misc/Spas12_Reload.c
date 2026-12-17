@@ -49,12 +49,12 @@ void Spas12_Reload(Gun * g, ReloadMsg * msg)
     *(uint8_t *)(uintPtr5 + 8) = 1;
   }
   else {
-    switch(igi_float_bits(*(uint32_t *)(intValue4 + 0x1ac))) {
-    case 0u:
+    switch(*(uint32_t *)(intValue4 + 0x1ac)) {
+    case 0:
       HumanPlayer_PlayAnim((Human *)(uintptr_t)(message), (int)(0x3d), (int)(0), (float)(0x3ecccccd));
       *(uint32_t *)(intValue4 + 0x1ac) = 1;
       return;
-    case 1065353216u:
+    case 1:
       charValue7 = HumanPlayer_AnimDone((Human *)(uintptr_t)(message));
       if (charValue7 != '\0') {
         HumanPlayer_PlayAnim((Human *)(uintptr_t)(uintValue6), (int)(0x3e), (int)(0), (float)(0));
@@ -62,7 +62,7 @@ void Spas12_Reload(Gun * g, ReloadMsg * msg)
         return;
       }
       break;
-    case 1073741824u:
+    case 2:
       charValue7 = HumanPlayer_AnimDone((Human *)(uintptr_t)(message));
       if (charValue7 != '\0') {
         intValue3 = *(int32_t *)(intValue4 + 0x144);
@@ -80,7 +80,7 @@ void Spas12_Reload(Gun * g, ReloadMsg * msg)
         return;
       }
       break;
-    case 1077936128u:
+    case 3:
       charValue7 = HumanPlayer_AnimDone((Human *)(uintptr_t)(message));
       if (charValue7 != '\0') {
         *(uint8_t *)(uintPtr5 + 8) = 1;

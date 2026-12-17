@@ -17,8 +17,8 @@
 
 void SplinePath_RemoveNode(SplinePath * p, SplinePathNode * n)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
-  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -43,9 +43,9 @@ void SplinePath_RemoveNode(SplinePath * p, SplinePathNode * n)
         uintPtr3 = uintPtr3 + 1;
       } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((param + 0x1f8)))) + -1);
     }
-    *((uint32_t *)igi_ptr((uintptr_t)((param + 100 + *(int32_t *)(param + 0x1f8) * 4)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((param + 100 + *((int32_t *)igi_ptr((uintptr_t)((param + 0x1f8)))) * 4)))) = 0;
     *((int32_t *)igi_ptr((uintptr_t)((param + 0x1f8)))) = *((int32_t *)igi_ptr((uintptr_t)((param + 0x1f8)))) + -1;
-    SplinePath_UpdateLengths((SplinePath *)(uintptr_t)(param));
+    SplinePath_UpdateLengths(((SplinePath *)igi_ptr((uintptr_t)((param)))));
   }
   return;
 

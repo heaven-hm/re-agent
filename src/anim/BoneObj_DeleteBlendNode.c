@@ -17,37 +17,37 @@
 
 void BoneObj_DeleteBlendNode(BlendNode * n)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t uintValue3;
   int32_t * ptrVal4;
   int32_t intValue5;
 
-  if (*(int32_t *)(num + 0x10) == 0) {
-    ptrVal4 = (int32_t *)BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(num), (int)(0));
+  if (*((int32_t *)igi_ptr((uintptr_t)((num + 0x10)))) == 0) {
+    ptrVal4 = ((int32_t *)igi_ptr((uintptr_t)(BoneObj_GetBlendBranch(((BlendNode *)igi_ptr((uintptr_t)((num)))), (int)(0)))));
     if (*ptrVal4 != -1) {
-      BoneObj_DeleteBlendNodeBranch((BlendNode *)(uintptr_t)(num), (int)(0));
+      BoneObj_DeleteBlendNodeBranch(((BlendNode *)igi_ptr((uintptr_t)((num)))), (int)(0));
     }
-    ptrVal4 = (int32_t *)BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(num), (int)(1));
+    ptrVal4 = ((int32_t *)igi_ptr((uintptr_t)(BoneObj_GetBlendBranch(((BlendNode *)igi_ptr((uintptr_t)((num)))), (int)(1)))));
     if (*ptrVal4 != -1) {
-      BoneObj_DeleteBlendNodeBranch((BlendNode *)(uintptr_t)(num), (int)(1));
+      BoneObj_DeleteBlendNodeBranch(((BlendNode *)igi_ptr((uintptr_t)((num)))), (int)(1));
     }
   }
   else {
-    BoneObj_ReleaseBlendNodeData((BlendNode *)(uintptr_t)(num));
-    BoneObj_DeleteBlendNodeBranch((BlendNode *)(uintptr_t)(num), (int)(0));
-    BoneObj_DeleteBlendNodeBranch((BlendNode *)(uintptr_t)(num), (int)(1));
+    BoneObj_ReleaseBlendNodeData(((BlendNode *)igi_ptr((uintptr_t)((num)))));
+    BoneObj_DeleteBlendNodeBranch(((BlendNode *)igi_ptr((uintptr_t)((num)))), (int)(0));
+    BoneObj_DeleteBlendNodeBranch(((BlendNode *)igi_ptr((uintptr_t)((num)))), (int)(1));
   }
   globalData_00a54668 = globalData_00a54668 + -1;
-  intValue1 = *(int32_t *)(globalData_00a54674 + num);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54674 + num))));
   if (intValue1 != globalData_00a54668) {
-    intValue5 = *(int32_t *)(globalData_00a54664 + globalData_00a54668 * 4) * globalData_00a54670 + globalData_00a54660;
-    intValue2 = *(int32_t *)(globalData_00a54674 + intValue5);
-    uintValue3 = *(uint32_t *)(globalData_00a54664 + intValue1 * 4);
-    *(uint32_t *)(globalData_00a54664 + intValue1 * 4) = *(uint32_t *)(globalData_00a54664 + intValue2 * 4);
-    *(uint32_t *)(globalData_00a54664 + intValue2 * 4) = uintValue3;
-    *(int32_t *)(globalData_00a54674 + intValue5) = intValue1;
+    intValue5 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54664 + globalData_00a54668 * 4)))) * globalData_00a54670 + globalData_00a54660;
+    intValue2 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54674 + intValue5))));
+    uintValue3 = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a54664 + intValue1 * 4))));
+    *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a54664 + intValue1 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a54664 + intValue2 * 4))));
+    *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a54664 + intValue2 * 4)))) = uintValue3;
+    *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54674 + intValue5)))) = intValue1;
   }
   return;
 

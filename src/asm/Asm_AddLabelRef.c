@@ -22,14 +22,14 @@ AsmRef * Asm_AddLabelRef(QvmAsm * a, const char * arg2)
   int32_t label;
   uint32_t * alloc;
 
-  label = Asm_FindLabel((QvmAsm *)(uintptr_t)(valueA), (const char *)(uintptr_t)(name));
+  label = Asm_FindLabel(((QvmAsm *)igi_ptr((uintptr_t)((valueA)))), ((const char *)igi_ptr((uintptr_t)((name)))));
   if (label == 0) {
-    label = Asm_DefineLabel((QvmAsm *)(uintptr_t)(valueA), (const char *)(uintptr_t)(name));
+    label = Asm_DefineLabel(((QvmAsm *)igi_ptr((uintptr_t)((valueA)))), ((const char *)igi_ptr((uintptr_t)((name)))));
   }
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x10,4))));
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail((List *)(uintptr_t)(label + 8), (Node *)(uintptr_t)(alloc));
-  return (AsmRef *)(alloc);
+  List_AddTail(((List *)igi_ptr((uintptr_t)((label + 8)))), ((Node *)igi_ptr((uintptr_t)((alloc)))));
+  return ((AsmRef *)igi_ptr((uintptr_t)((alloc))));
 
 }

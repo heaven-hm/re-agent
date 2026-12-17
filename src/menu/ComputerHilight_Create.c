@@ -18,7 +18,7 @@
 void ComputerHilight_Create(ComputerHilight * h)
 {
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  VarString_Init((VarString *)(uintptr_t)(handle + 0x38));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((handle + 0x38)))));
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x8c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x88)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) = 0;
@@ -29,7 +29,7 @@ void ComputerHilight_Create(ComputerHilight * h)
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x2d8)))) = 0xffffffff;
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x2dc)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x3dc)))) = 0;
-  QTaskList_Add((QTaskList *)(uintptr_t)(globalData_005bdc80), (void *)(uintptr_t)(handle));
+  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((globalData_005bdc80)))), ((void *)igi_ptr((uintptr_t)((handle)))));
   return;
 
 }

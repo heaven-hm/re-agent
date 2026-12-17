@@ -17,7 +17,7 @@
 
 void RainObj_AllocDrops(RainObj * r)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
   char mode;
   uint32_t alloc;
   int32_t intValue3;

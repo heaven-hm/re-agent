@@ -23,7 +23,7 @@ void RocketPod_ParseArgs(void * arg1, PartScriptArg * a)
   int32_t argInt;
 
   ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)(*valueA)));
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(valueA[2]));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((valueA[1])))), (int)(valueA[2]));
   *ptrVal1 = argInt * 0x1e;
   return;
 

@@ -996,7 +996,12 @@ def is_type_cast(text: str) -> bool:
     if not words:
         return False
     if any(word not in C_BASE_TYPES for word in words):
-        return False
+        # Recovered IGI-RE signatures use named struct/typedef pointer casts
+        # such as `(Glass *)` and `(const Vec3d *)`.  Accept those when the
+        # cast content is only identifiers plus a trailing pointer star.
+        if re.search(r"[^A-Za-z0-9_\s\*\[\]]", text):
+            return False
+        return text.rstrip().endswith("*")
     return not re.search(r"[^A-Za-z0-9_\s\*\[\]]", text)
 
 
@@ -1262,6 +1267,7 @@ def rewrite_array_assignments(body: str) -> str:
 
 def rewrite_float_switches(body: str) -> str:
     """A switch over a float is an integer switch over its bit pattern."""
+    depths, floats = collect_declarations(body)
     pattern = re.compile(r"\bswitch\s*\(")
     case_pattern = re.compile(
         r"\bcase\s+([-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?[fFlL]?)\s*:"
@@ -1294,6 +1300,14 @@ def rewrite_float_switches(body: str) -> str:
         labels = case_pattern.findall(block)
         if labels:
             expr = body[open_paren + 1:close_paren].strip()
+            has_float_label = any(
+                "." in literal or "e" in literal.lower()
+                or literal[-1:] in ("f", "F", "l", "L")
+                for literal in labels
+            )
+            if not has_float_label and not expression_is_float(expr, depths, floats):
+                position = match.start() + 1
+                continue
             new_block = block
             for literal in labels:
                 try:

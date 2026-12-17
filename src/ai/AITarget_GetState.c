@@ -17,21 +17,21 @@
 
 int AITarget_GetState(AITarget * t, HumanAI * ai)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   int32_t intValue1;
   int32_t * ptrVal2;
 
   intValue1 = 0;
-  if (0 < *(int32_t *)(task + 0x128)) {
-    ptrVal2 = (int32_t *)(task + 0x10);
+  if (0 < *((int32_t *)igi_ptr((uintptr_t)((task + 0x128))))) {
+    ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)((task + 0x10))));
     do {
-      if (*(int32_t *)(aiState + 0x14) == *ptrVal2) {
-        return (int)(*(uint32_t *)(task + 0x90 + intValue1 * 4));
+      if (*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x14)))) == *ptrVal2) {
+        return (int)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x90 + intValue1 * 4)))));
       }
       intValue1 = intValue1 + 1;
       ptrVal2 = ptrVal2 + 1;
-    } while (intValue1 < *(int32_t *)(task + 0x128));
+    } while (intValue1 < *((int32_t *)igi_ptr((uintptr_t)((task + 0x128)))));
   }
   return (int)(0xffffffff);
 

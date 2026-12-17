@@ -18,7 +18,7 @@
 void BoneObj_AnimFreeCB(AnimInst * arg1)
 {
   uint32_t inst = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  BoneObj_FreeAnimInst((AnimInst *)(uintptr_t)(inst));
+  BoneObj_FreeAnimInst(((AnimInst *)igi_ptr((uintptr_t)((inst)))));
   return;
 
 }

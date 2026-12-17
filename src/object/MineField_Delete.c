@@ -18,7 +18,7 @@
 void MineField_Delete(MineField * m)
 {
   int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
-  VarString_Free((VarString *)(uintptr_t)(matrix + 0x38));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((matrix + 0x38)))));
   return;
 
 }

@@ -41,7 +41,7 @@ void MenuManager_ReadInput(MenuManager * mm)
     while (count != 0) {
       uintValue2 = Keys_Pop();
       if ((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34)))) != 0) &&
-         (count = DialogWindow_IsHorizontal((MenuWindow *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34)))))), count != 0)) {
+         (count = DialogWindow_IsHorizontal(((MenuWindow *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34))))))))), count != 0)) {
         switch(uintValue2) {
         case 0xfffffffc:
           uintValue2 = 0xfffffffe;
@@ -82,7 +82,7 @@ void MenuManager_ReadInput(MenuManager * mm)
           intValue3 = *((int32_t *)igi_ptr((uintptr_t)((minimap + 0xbc)))) + -1;
         }
 label_00418651:
-        MenuManager_SetFocus((MenuManager *)(uintptr_t)(minimap), (int)(intValue3));
+        MenuManager_SetFocus(((MenuManager *)igi_ptr((uintptr_t)((minimap)))), (int)(intValue3));
         Sound_PlayName(string_menu_high_00539a70,0,0);
       }
       count = Keys_GetCount();

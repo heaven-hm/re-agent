@@ -24,9 +24,9 @@ void MenuManager_CollectItems(MenuManager * mm, MenuWindow * arg2)
   *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0xbc)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x26c2)))) = 1;
   if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))) != 0) {
-    MenuManager_AddItems((MenuManager *)(uintptr_t)(minimap), (Task *)(uintptr_t)(root));
+    MenuManager_AddItems(((MenuManager *)igi_ptr((uintptr_t)((minimap)))), ((Task *)igi_ptr((uintptr_t)((root)))));
   }
-  MenuManager_SetFocus((MenuManager *)(uintptr_t)(minimap), (int)(0));
+  MenuManager_SetFocus(((MenuManager *)igi_ptr((uintptr_t)((minimap)))), (int)(0));
   return;
 
 }

@@ -27,6 +27,6 @@ MenuItemTask * MenuItemTask_New(void * arg1)
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x38)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x3c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x40)))) = 0;
-  return (MenuItemTask *)igi_guest_ptr((uint32_t)(0));
+  return ((MenuItemTask *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

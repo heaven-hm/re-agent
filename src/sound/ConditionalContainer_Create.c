@@ -18,9 +18,9 @@
 void ConditionalContainer_Create(ConditionalContainer * c)
 {
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  VarString_Init((VarString *)(uintptr_t)(count + 0x20));
-  VarString_Init((VarString *)(uintptr_t)(count + 0x70));
-  VarString_Init((VarString *)(uintptr_t)(count + 0xc0));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0x20)))));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0x70)))));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0xc0)))));
   *((uint8_t *)igi_ptr((uintptr_t)((count + 0x110)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((count + 0x112)))) = 1;
   *((uint8_t *)igi_ptr((uintptr_t)((count + 0x111)))) = 0;

@@ -17,19 +17,19 @@
 
 void Train_DeleteHandler(Train * t)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t * ptrVal1;
   uint32_t world;
 
-  Vehicle_Free((Vehicle *)(uintptr_t)(task));
-  if (*(int16_t *)(*(int32_t *)(task + 0x14) + 0x1c) == globalData_0057bcb8) {
-    ptrVal1 = (int32_t *)(*(int32_t *)(task + 0x14) + 0x778);
+  Vehicle_Free(((Vehicle *)igi_ptr((uintptr_t)((task)))));
+  if (*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0x14)))) + 0x1c)))) == globalData_0057bcb8) {
+    ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0x14)))) + 0x778))));
     *ptrVal1 = *ptrVal1 + -1;
   }
-  VarString_Free((VarString *)(uintptr_t)(task + 0x890));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((task + 0x890)))));
   world = Game_GetWorld(task);
   DynCube_Remove(world);
-  QTaskList_Free((QTaskList *)(uintptr_t)(*(uint32_t *)(task + 0x884)));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x884)))))))));
   return;
 
 }

@@ -18,7 +18,7 @@
 void ConditionalSound_Reset(ConditionalSound * cs)
 {
   int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cs)))));
-  ConditionalSound_Stop((ConditionalSound *)(uintptr_t)(section));
+  ConditionalSound_Stop(((ConditionalSound *)igi_ptr((uintptr_t)((section)))));
   *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb0)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb1)))) = 0;
   return;

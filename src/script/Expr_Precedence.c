@@ -18,26 +18,26 @@
 int Expr_Precedence(int op)
 {
   uint32_t opcode = (uint32_t)(op);
-  switch(igi_float_bits(opcode)) {
-  case 1065353216u:
-  case 1073741824u:
+  switch(opcode) {
+  case 1:
+  case 2:
     return (int)(4);
-  case 1077936128u:
-  case 1082130432u:
+  case 3:
+  case 4:
   case 0xd:
   case 0x14:
     return (int)(2);
-  case 1084227584u:
-  case 1086324736u:
+  case 5:
+  case 6:
     return (int)(3);
   default:
-    Error_Show((const char *)(uintptr_t)(string_Script_Internal_Error_Unknown_o_005475f8), opcode);
+    Error_Show(((const char *)igi_ptr((uintptr_t)((string_Script_Internal_Error_Unknown_o_005475f8)))), opcode);
     break;
-  case 1090519040u:
+  case 8:
     return (int)(10);
-  case 1091567616u:
+  case 9:
     return (int)(9);
-  case 1092616192u:
+  case 10:
     return (int)(8);
   case 0xb:
   case 0xc:

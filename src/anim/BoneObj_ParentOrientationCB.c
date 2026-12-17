@@ -22,8 +22,8 @@ int BoneObj_ParentOrientationCB(Quat * arg1, Bone * arg2, Bone * arg3)
   uint32_t self = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
   int32_t blendParent;
 
-  blendParent = BoneObj_FindBlendParent((Bone *)(uintptr_t)(self));
-  BoneObj_GetNodeOrientation((Quat *)(uintptr_t)(out), (Bone *)(uintptr_t)(bone), (BlendNode *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((blendParent + 0x80))))));
+  blendParent = BoneObj_FindBlendParent(((Bone *)igi_ptr((uintptr_t)((self)))));
+  BoneObj_GetNodeOrientation(((Quat *)igi_ptr((uintptr_t)((out)))), ((Bone *)igi_ptr((uintptr_t)((bone)))), ((BlendNode *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((blendParent + 0x80)))))))));
   return (int)(0);
 
 }

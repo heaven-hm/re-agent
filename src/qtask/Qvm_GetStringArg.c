@@ -22,7 +22,7 @@ char * Qvm_GetStringArg(QvmArgs * arg1, int arg2, char * buf, int arg4)
   uint8_t * buffer = (uint8_t *)igi_ptr((uintptr_t)(buf));
   uint32_t size = (uint32_t)(arg4);
   *buffer = 0;
-  Qvm_GetArg((void *)(uintptr_t)(buffer), (int)(size), (QvmArgs *)(uintptr_t)(args), (int)(index), (int)(3));
+  Qvm_GetArg(((void *)igi_ptr((uintptr_t)((buffer)))), (int)(size), ((QvmArgs *)igi_ptr((uintptr_t)((args)))), (int)(index), (int)(3));
   return ((char *)igi_ptr((uintptr_t)((buffer))));
 
 }

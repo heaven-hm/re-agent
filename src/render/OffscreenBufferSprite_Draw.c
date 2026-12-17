@@ -19,10 +19,10 @@ void OffscreenBufferSprite_Draw(OffscreenSprite * s)
 {
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((int16_t *)igi_ptr((uintptr_t)((text + 0x42)))) == 0) {
-    OffscreenBufferSprite_RenderRect((OffscreenSprite *)(uintptr_t)(text));
+    OffscreenBufferSprite_RenderRect(((OffscreenSprite *)igi_ptr((uintptr_t)((text)))));
     return;
   }
-  OffscreenBufferSprite_RenderSprite((OffscreenSprite *)(uintptr_t)((OffscreenSprite *)0));
+  OffscreenBufferSprite_RenderSprite(((OffscreenSprite *)igi_ptr((uintptr_t)(((OffscreenSprite *)0)))));
   return;
 
 }

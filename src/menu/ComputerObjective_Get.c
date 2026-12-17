@@ -19,8 +19,8 @@ Objective * ComputerObjective_Get(int i)
 {
   int32_t index = (int32_t)(i);
   if (globalData_005bdc78 == 0) {
-    return (Objective *)igi_guest_ptr((uint32_t)(0));
+    return ((Objective *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }
-  return (Objective *)igi_guest_ptr((uint32_t)(globalData_005bdc78 + 0x70 + index * 0xcc));
+  return ((Objective *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdc78 + 0x70 + index * 0xcc)))));
 
 }

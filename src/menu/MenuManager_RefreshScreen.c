@@ -19,7 +19,7 @@ void MenuManager_RefreshScreen(MenuManager * mm)
 {
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))) != 0) {
-    MenuManager_ArrangeWindow((MenuManager *)(uintptr_t)(minimap), (Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30))))));
+    MenuManager_ArrangeWindow(((MenuManager *)igi_ptr((uintptr_t)((minimap)))), ((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))))))));
   }
   return;
 

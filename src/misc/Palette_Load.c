@@ -17,18 +17,18 @@
 
 void Palette_Load(Palette * p, const char * arg2)
 {
-  uint32_t param = (uint32_t)igi_guest_addr((const void *)(p));
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   char * charPtr1;
 
-  charPtr1 = (char *)Resource_Load(name,0);
+  charPtr1 = ((char *)igi_ptr((uintptr_t)(Resource_Load(name,0))));
   if ((((*charPtr1 == 'L') && (charPtr1[1] == 'O')) && (charPtr1[2] == 'O')) &&
-     ((charPtr1[3] == 'P' && (*(int32_t *)(charPtr1 + 4) == 3)))) {
-    Palette_Create((Palette *)(uintptr_t)(param), (void *)(uintptr_t)(charPtr1 + 0x10), (int)(*(uint32_t *)(charPtr1 + 0xc)));
-    Resource_Unload((const char *)(uintptr_t)(name));
+     ((charPtr1[3] == 'P' && (*((int32_t *)igi_ptr((uintptr_t)((charPtr1 + 4)))) == 3)))) {
+    Palette_Create(((Palette *)igi_ptr((uintptr_t)((param)))), ((void *)igi_ptr((uintptr_t)((charPtr1 + 0x10)))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((charPtr1 + 0xc))))));
+    Resource_Unload(((const char *)igi_ptr((uintptr_t)((name)))));
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_s_is_not_a_valid_palette_file_0054721c), name);
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_s_is_not_a_valid_palette_file_0054721c)))), name);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

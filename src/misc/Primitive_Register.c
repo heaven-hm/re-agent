@@ -18,7 +18,7 @@
 int Primitive_Register(const char * arg1)
 {
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  RenderMode_CreateMethod((const char *)(uintptr_t)(name));
+  RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((name)))));
   return (int)(0);
 
 }

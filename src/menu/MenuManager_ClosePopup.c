@@ -21,8 +21,8 @@ void MenuManager_ClosePopup(MenuManager * mm)
   if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34)))) != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x34)))) = 0;
     if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))) != 0) {
-      MenuManager_ArrangeWindow((MenuManager *)(uintptr_t)(minimap), (Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30))))));
-      MenuManager_CollectItems((MenuManager *)(uintptr_t)(minimap), (MenuWindow *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x30))))));
+      MenuManager_ArrangeWindow(((MenuManager *)igi_ptr((uintptr_t)((minimap)))), ((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))))))));
+      MenuManager_CollectItems(((MenuManager *)igi_ptr((uintptr_t)((minimap)))), ((MenuWindow *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))))))));
     }
   }
   return;

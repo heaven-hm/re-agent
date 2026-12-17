@@ -36,7 +36,7 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
     def setup(hh):
         out = []
         for i in range(fn.nargs):
-            if fn.arg_is_ptr == 0 or fn.arg_is_ptr & (1 << i):
+            if fn.arg_is_ptr & (1 << i):
                 out.append(hh.alloc(bytes(rng.getrandbits(8) if j % 4 else 0 for j in range(256))))
             else:
                 out.append(rng.randrange(0, 8))

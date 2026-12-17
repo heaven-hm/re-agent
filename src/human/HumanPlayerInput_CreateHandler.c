@@ -25,7 +25,7 @@ void HumanPlayerInput_CreateHandler(HumanPlayerInput * t)
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x188)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x18c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 400)))) = 0;
-  VarString_Init((VarString *)(uintptr_t)(task + 0x194));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((task + 0x194)))));
   return;
 
 }

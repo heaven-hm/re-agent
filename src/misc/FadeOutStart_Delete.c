@@ -18,7 +18,7 @@
 void FadeOutStart_Delete(FadeOut * f)
 {
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
-  FadeOut_FreeScene((FadeOut *)(uintptr_t)(filePtr));
+  FadeOut_FreeScene(((FadeOut *)igi_ptr((uintptr_t)((filePtr)))));
   return;
 
 }

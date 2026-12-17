@@ -23,6 +23,6 @@ Task * MagicObjContainer_New(Task * arg1, void * arg2)
 
   intValue1 = Task_New(parent,globalData_00a5e364,0);
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = owner;
-  return (Task *)igi_guest_ptr((uint32_t)(0));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

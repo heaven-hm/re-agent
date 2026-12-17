@@ -20,7 +20,7 @@ void ModelLODSettings_Delete(ModelLODSettings * s)
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   int32_t find;
 
-  find = VirModel_Find((const char *)(uintptr_t)(text + 0x20));
+  find = VirModel_Find(((const char *)igi_ptr((uintptr_t)((text + 0x20)))));
   if (find != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((find + 0x24)))) = 0;
   }

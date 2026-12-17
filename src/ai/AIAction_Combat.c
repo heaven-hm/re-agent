@@ -34,15 +34,15 @@ ScriptValue * AIAction_Combat(ScriptValue * arg1, void * arg2, void * arg3)
   *(uint32_t *)(allocParam + 8) = uintValue1;
   *(uint8_t *)(allocParam + 0x29) = 0;
   *(uint32_t *)(allocParam + 0x24) = 0;
-  switch(igi_float_bits(*(uint32_t *)(globalData_005bda58 + 0x3d38))) {
-  case 0u:
+  switch(*(uint32_t *)(globalData_005bda58 + 0x3d38)) {
+  case 0:
     charPtr5 = AI_CombatRPGStand;
     break;
-  case 1065353216u:
+  case 1:
     charPtr5 = AI_CombatGunnerStand;
     break;
-  case 1073741824u:
-  case 1084227584u:
+  case 2:
+  case 5:
   case 0xb:
   case 0xc:
   case 0xd:
@@ -55,16 +55,16 @@ ScriptValue * AIAction_Combat(ScriptValue * arg1, void * arg2, void * arg3)
   case 0x1c:
     charPtr5 = Guard_CombatStart;
     break;
-  case 1077936128u:
-  case 1082130432u:
+  case 3:
+  case 4:
     charPtr5 = AICombatAnya_Start;
     break;
   default:
     goto switchTable_0044d1b2_caseD_6;
-  case 1088421888u:
-  case 1090519040u:
-  case 1091567616u:
-  case 1092616192u:
+  case 7:
+  case 8:
+  case 9:
+  case 10:
   case 0xf:
   case 0x10:
   case 0x11:

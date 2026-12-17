@@ -24,12 +24,12 @@ AIAction * HumanAI_FindFreeAction(HumanAI * ai)
   aiState = aiState + 0x908;
   do {
     if (*((char *)igi_ptr((uintptr_t)((aiState + 0x2c)))) == '\0') {
-      return (AIAction *)igi_guest_ptr((uint32_t)(0));
+      return ((AIAction *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
     }
     intValue1 = intValue1 + 1;
     aiState = aiState + 0x30;
   } while (intValue1 < 0x20);
-  Error_Show((const char *)(uintptr_t)(string_ActionStack_full_0053de98));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_ActionStack_full_0053de98)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

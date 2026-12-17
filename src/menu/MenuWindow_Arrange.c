@@ -60,35 +60,35 @@ void MenuWindow_Arrange(MenuWindow * w)
     ptrVal5 = (int32_t *)*ptrVal5;
     if ((ptrVal5 == (int32_t *)0x0) || (*ptrVal5 == 0)) break;
   }
-  switch(igi_float_bits(*(uint32_t *)(intValue6 + 0x38))) {
-  case 1065353216u:
+  switch(*(uint32_t *)(intValue6 + 0x38)) {
+  case 1:
     stackInt_8 = *(int32_t *)(intValue6 + 0x34);
     stackInt_10 = *(int32_t *)(intValue6 + 0x24) + stackInt_8;
     stackUint_17 = 1;
     break;
-  case 1073741824u:
+  case 2:
     stackUint_17 = 1;
     stackInt_8 = (*(int32_t *)(intValue6 + 0x2c) - weight) / (intValue4 + 1);
     stackInt_10 = *(int32_t *)(intValue6 + 0x24) + stackInt_8;
     break;
-  case 1077936128u:
+  case 3:
     stackInt_8 = *(int32_t *)(intValue6 + 0x34);
     stackUint_17 = 1;
     stackInt_10 = ((*(int32_t *)(intValue6 + 0x2c) - stackInt_8 * intValue4) + *(int32_t *)(intValue6 + 0x24)) - weight;
     break;
-  case 1082130432u:
+  case 4:
     stackInt_c = *(int32_t *)(intValue6 + 0x30);
     stackInt_14 = *(int32_t *)(intValue6 + 0x20) + stackInt_c;
     goto label_00424665;
-  case 1084227584u:
+  case 5:
     stackInt_c = (*(int32_t *)(intValue6 + 0x28) - intValue3) / (intValue4 + 1);
     stackInt_14 = *(int32_t *)(intValue6 + 0x20) + stackInt_c;
     goto label_00424665;
-  case 1086324736u:
+  case 6:
     stackInt_c = *(int32_t *)(intValue6 + 0x30);
     stackInt_14 = ((*(int32_t *)(intValue6 + 0x28) - stackInt_c * intValue4) + *(int32_t *)(intValue6 + 0x20)) - intValue3;
     goto label_00424665;
-  case 1088421888u:
+  case 7:
     stackInt_10 = *(int32_t *)(intValue6 + 0x24) + *(int32_t *)(intValue6 + 0x34);
     intValue4 = intValue4 + -1;
     if (intValue4 < 1) {
@@ -97,7 +97,7 @@ void MenuWindow_Arrange(MenuWindow * w)
     stackUint_17 = 1;
     stackInt_8 = ((*(int32_t *)(intValue6 + 0x2c) + *(int32_t *)(intValue6 + 0x34) * -2) - weight) / intValue4;
     break;
-  case 1090519040u:
+  case 8:
     intValue4 = intValue4 + -1;
     stackInt_14 = *(int32_t *)(intValue6 + 0x20) + *(int32_t *)(intValue6 + 0x30);
     if (intValue4 < 1) {

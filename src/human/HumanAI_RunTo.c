@@ -23,7 +23,7 @@ char HumanAI_RunTo(HumanAI * ai, int arg2, const Vec3d * pos, char arg4)
   uint32_t replan = (uint32_t)(arg4);
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3ec8)))) = 0x40490fdb;
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3ecc)))) = 0x40490fdb;
-  HumanAI_MoveTo((HumanAI *)(uintptr_t)(aiState), (int)(dest), (const Vec3d *)(uintptr_t)(position), (char)(replan));
+  HumanAI_MoveTo(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), (int)(dest), ((const Vec3d *)igi_ptr((uintptr_t)((position)))), (char)(replan));
   return (char)(0);
 
 }

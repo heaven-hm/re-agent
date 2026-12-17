@@ -24,7 +24,7 @@ void QTaskList_Add(QTaskList * l, void * arg2)
     *length = *length + 1;
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_QTaskList_is_full_00547ef4));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_QTaskList_is_full_00547ef4)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

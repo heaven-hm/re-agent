@@ -17,17 +17,17 @@
 
 void Sprite_SetFixed(Sprite * s, int on)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   int32_t enabled = (int32_t)(on);
   uint32_t * uintPtr1;
 
   if (enabled == 0) {
-    *(uint32_t *)(*(int32_t *)(text + 8) + 4 + (uint32_t)*(uint16_t *)(text + 0x14) * 0x24) =
-         *(uint32_t *)(*(int32_t *)(text + 8) + 4 + (uint32_t)*(uint16_t *)(text + 0x14) * 0x24) &
+    *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 4 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24)))) =
+         *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 4 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24)))) &
          0xfffeffff;
     return;
   }
-  uintPtr1 = (uint32_t *)(*(int32_t *)(text + 8) + 4 + (uint32_t)*(uint16_t *)(text + 0x14) * 0x24);
+  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 4 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24))));
   *uintPtr1 = *uintPtr1 | 0x10000;
   return;
 

@@ -17,7 +17,7 @@
 
 void Sky_Init(void)
 {
-  _globalData_00a84570 = VirModel_Add((const char *)(uintptr_t)(&globalPointer_globalData_0054f72c));
+  _globalData_00a84570 = VirModel_Add(((const char *)igi_ptr((uintptr_t)((&globalPointer_globalData_0054f72c)))));
   return;
 
 }

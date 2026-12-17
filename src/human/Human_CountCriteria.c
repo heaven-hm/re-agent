@@ -24,13 +24,13 @@ void Human_CountCriteria(void ** msg)
   int32_t intValue4;
   int32_t intValue5;
 
-  ptrVal2 = (int32_t *)Human_GetList();
+  ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(Human_GetList())));
   intValue4 = *ptrVal2;
   if (0 < intValue4) {
     intValue5 = 8;
     do {
       list = Human_GetList();
-      charValue1 = AreaActivate_Contains((AreaActivate *)(uintptr_t)(*message), (Vec3d *)(uintptr_t)(*(int32_t *)(list + intValue5) + 0x20));
+      charValue1 = AreaActivate_Contains(((AreaActivate *)igi_ptr((uintptr_t)((*message)))), ((Vec3d *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((list + intValue5)))) + 0x20)))));
       if (charValue1 != '\0') {
         message[1] = message[1] + 1;
       }

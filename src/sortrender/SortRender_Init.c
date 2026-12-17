@@ -17,8 +17,8 @@
 
 void SortRender_Init(void)
 {
-  globalData_00943e48 = Primitive_Register((const char *)(uintptr_t)(string_SortRender_005471e0));
-  Primitive_SetHandler((int)(globalData_00943e48), (void *)(uintptr_t)(SortRender_Flush));
+  globalData_00943e48 = Primitive_Register(((const char *)igi_ptr((uintptr_t)((string_SortRender_005471e0)))));
+  Primitive_SetHandler((int)(globalData_00943e48), ((void *)igi_ptr((uintptr_t)((SortRender_Flush)))));
   return;
 
 }

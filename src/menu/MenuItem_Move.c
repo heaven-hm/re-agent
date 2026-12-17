@@ -34,17 +34,17 @@ int MenuItem_Move(Task * arg1, int dir)
     }
     else {
       while( true ) {
-        switch(igi_float_bits(direction)) {
-        case 3229614080u:
+        switch(direction) {
+        case -4:
           selected2 = *(int32_t *)(selected2 + 0x40);
           break;
-        case 3225419776u:
+        case -3:
           selected2 = *(int32_t *)(selected2 + 0x3c);
           break;
-        case 3221225472u:
+        case -2:
           selected2 = *(int32_t *)(selected2 + 0x48);
           break;
-        case 3212836864u:
+        case -1:
           selected2 = *(int32_t *)(selected2 + 0x44);
           break;
         default:

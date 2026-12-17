@@ -27,7 +27,7 @@ void Door_DrawIcon(Door * d, char ** arg2)
   if (*((char *)igi_ptr((uintptr_t)((data + 0x198)))) == '\0') {
     intValue2 = intValue1 + 0x464;
   }
-  StatusScreen_DrawActionIcon((StatusScreen *)(uintptr_t)(intValue1), (void *)(uintptr_t)(intValue2));
+  StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((intValue1)))), ((void *)igi_ptr((uintptr_t)((intValue2)))));
   return;
 
 }

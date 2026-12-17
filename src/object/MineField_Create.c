@@ -29,7 +29,7 @@ void MineField_Create(MineField * m)
   *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0xcc)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((matrix + 200)))) = 1;
   *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0xc0)))) = 0;
-  VarString_Init((VarString *)(uintptr_t)(matrix + 0x38));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((matrix + 0x38)))));
   return;
 
 }

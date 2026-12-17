@@ -19,7 +19,7 @@ void GenericTBA_DrawIcon(GenericTBA * t, char ** arg2)
 {
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  StatusScreen_DrawActionIcon((StatusScreen *)(uintptr_t)(*arg), (void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x254))))));
+  StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*arg)))), ((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x254)))))))));
   return;
 
 }

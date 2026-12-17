@@ -18,8 +18,8 @@
 void LevelTimer_Create(LevelTimer * t)
 {
   int32_t timeValue = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  VarString_Init((VarString *)(uintptr_t)(timeValue + 0x6c));
-  VarString_Init((VarString *)(uintptr_t)(timeValue + 0xbc));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((timeValue + 0x6c)))));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((timeValue + 0xbc)))));
   *((uint32_t *)igi_ptr((uintptr_t)((timeValue + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((timeValue + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((timeValue + 0x30)))) = 0;

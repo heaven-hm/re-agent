@@ -17,7 +17,7 @@
 
 void AmbientArea_Create(AmbientArea * a)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
   uint8_t * uintPtr1;
   int32_t intValue2;
 
@@ -60,7 +60,7 @@ void AmbientArea_Create(AmbientArea * a)
     intValue2 = intValue2 + -1;
   } while (intValue2 != 0);
   *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x1b8)))) = 0;
-  VarString_Init((VarString *)(uintptr_t)(valueA + 0x1bc));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((valueA + 0x1bc)))));
   return;
 
 }

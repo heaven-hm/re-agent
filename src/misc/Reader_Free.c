@@ -18,7 +18,7 @@
 void Reader_Free(Reader * r)
 {
   int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((result + 4))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((result + 4)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((result + 4)))) = 0;
   return;
 

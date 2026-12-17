@@ -21,7 +21,7 @@ void StationaryGun_DeleteHandler(StatGun * o)
   uint32_t taskList0;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x68)))),object);
   return;
 

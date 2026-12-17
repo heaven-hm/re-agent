@@ -41,7 +41,7 @@ label_004bcd14:
     if ((intValue2 != 3) && (intValue2 != 4)) {
       if (intValue2 == 6) goto label_004bcd14;
       if (intValue2 != 7) {
-        Error_Show((const char *)(uintptr_t)(string_Unknown_data_type_00547ab4));
+        Error_Show(((const char *)igi_ptr((uintptr_t)((string_Unknown_data_type_00547ab4)))));
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );

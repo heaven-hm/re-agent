@@ -24,8 +24,8 @@ CutKey * CutScene_GetKey(CutKey * arg1, int arg2, int i)
     index = 0;
   }
   if (index < count) {
-    return (CutKey *)igi_guest_ptr((uint32_t)(keys + index * 8));
+    return ((CutKey *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(keys + index * 8)))));
   }
-  return (CutKey *)igi_guest_ptr((uint32_t)(keys + -8 + count * 8));
+  return ((CutKey *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(keys + -8 + count * 8)))));
 
 }

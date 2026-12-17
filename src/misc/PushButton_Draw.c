@@ -19,7 +19,7 @@ void PushButton_Draw(PushButton * b)
 {
   int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78)))) != 0) {
-    Text_DrawAlt((Text *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78))))));
+    Text_DrawAlt(((Text *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78)))))))));
   }
   return;
 

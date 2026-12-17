@@ -18,7 +18,7 @@
 void DebugText_Clear(void)
 {
   if (globalData_00a5ea75 != '\0') {
-    TextWin_Clear((TextWin *)(uintptr_t)(globalData_00a5ebd0));
+    TextWin_Clear(((TextWin *)igi_ptr((uintptr_t)((globalData_00a5ebd0)))));
   }
   return;
 

@@ -30,22 +30,22 @@ void Qvm_DumpStack(Qvm * vm)
   intValue4 = *(int32_t *)(virtualMachine + 0x18);
   if (intValue3 < *(int32_t *)(virtualMachine + 0xc)) {
     do {
-      switch(igi_float_bits(*(uint32_t *)(*(int32_t *)(virtualMachine + 0x28) + intValue3 * 4))) {
-      case 1065353216u:
+      switch(*(uint32_t *)(*(int32_t *)(virtualMachine + 0x28) + intValue3 * 4)) {
+      case 1:
         Game_DataSymbolLoad(&local_res02,&globalData_0053fde4,
                             *(uint32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4));
         intValue4 = intValue4 + 1;
         break;
-      case 1073741824u:
+      case 2:
         Game_DataSymbolLoad(&local_res02,&globalData_00547a60,
                             (double)*(float *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4));
         intValue4 = intValue4 + 1;
         break;
-      case 1077936128u:
+      case 3:
         Game_DataSymbolLoad(&local_res02,&globalData_00547aac,*(int32_t *)(virtualMachine + 0x24) + 4 + intValue4 * 4);
         intValue4 = intValue4 + 1 + *(int32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4);
         break;
-      case 1082130432u:
+      case 4:
         Game_DataSymbolLoad(&local_res02,&globalData_0053f730,*(int32_t *)(virtualMachine + 0x24) + 4 + intValue4 * 4);
         intValue4 = intValue4 + 1 + *(int32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4);
         break;
@@ -53,7 +53,7 @@ void Qvm_DumpStack(Qvm * vm)
         Game_DataSymbolLoad();
         byteValue2 = true;
         break;
-      case 1088421888u:
+      case 7:
         intValue1 = *(int32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue4 * 4);
         Game_DataSymbolLoad(&local_res02,string_d_words_of_data_00547a98,intValue1);
         intValue4 = intValue4 + 1 + intValue1;

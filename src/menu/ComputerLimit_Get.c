@@ -18,8 +18,8 @@
 Vec3d * ComputerLimit_Get(void)
 {
   if (globalData_005bdc68 == 0) {
-    return (Vec3d *)igi_guest_ptr((uint32_t)(0));
+    return ((Vec3d *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }
-  return (Vec3d *)igi_guest_ptr((uint32_t)(globalData_005bdc68 + 0x20));
+  return ((Vec3d *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdc68 + 0x20)))));
 
 }

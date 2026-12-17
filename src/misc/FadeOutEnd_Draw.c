@@ -33,7 +33,7 @@ void FadeOutEnd_Draw(void)
   if (0xfe < intValue1) {
     intValue1 = 0xff;
   }
-  FadeOut_Draw((FadeOut *)(uintptr_t)(globalData_00a5ec74), (int)(intValue1), (int)(intValue2), (int)(intValue3), (int)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec74 + 0x2c))))));
+  FadeOut_Draw(((FadeOut *)igi_ptr((uintptr_t)((globalData_00a5ec74)))), (int)(intValue1), (int)(intValue2), (int)(intValue3), (int)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec74 + 0x2c))))));
   globalData_00a5ec74 = 0;
   return;
 

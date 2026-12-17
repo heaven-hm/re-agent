@@ -29,32 +29,32 @@ long double Unresolved_004A8DB7(void)
   long double inST6;
   long double inST7;
 
-  switch(igi_float_bits(inEAX & 0x3f)) {
-  case 0u:
+  switch(inEAX & 0x3f) {
+  case 0:
     return inST0 / inST0;
-  case 1065353216u:
+  case 1:
     charPtr1 = (CodePointer *)swi(6);
     inST0 = (long double)(*charPtr1)();
-  case 1073741824u:
+  case 2:
     return inST0 / inST0;
-  case 1077936128u:
+  case 3:
     charPtr1 = (CodePointer *)swi(6);
     inST0 = (long double)(*charPtr1)();
-  case 1082130432u:
+  case 4:
     return inST0 / inST0;
-  case 1084227584u:
+  case 5:
     return inST1;
-  case 1086324736u:
+  case 6:
     return inST0 / inST0;
-  case 1088421888u:
+  case 7:
     return inST1;
-  case 1090519040u:
+  case 8:
     floatValue2 = (long double)Unresolved_004A8CA0();
     return floatValue2;
-  case 1091567616u:
+  case 9:
     charPtr1 = (CodePointer *)swi(6);
     (*charPtr1)();
-  case 1092616192u:
+  case 10:
     floatValue2 = (long double)Unresolved_004A8CA0();
     return floatValue2;
   case 0xb:

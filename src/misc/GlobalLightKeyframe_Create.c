@@ -17,7 +17,7 @@
 
 void GlobalLightKeyframe_Create(GlobalLightKeyframe * k)
 {
-  int32_t itemIndex = (int32_t)igi_guest_addr((const void *)(k));
+  int32_t itemIndex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((k)))));
   uint32_t * uintPtr1;
   int32_t intValue2;
 

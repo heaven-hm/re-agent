@@ -21,7 +21,7 @@ void MenuItemTask_AddToList(ItemList ** arg1, ItemNode * arg2)
   uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   node[1] = 0;
   *node = 0;
-  List_AddTail((List *)(uintptr_t)(*list), (Node *)(uintptr_t)(node));
+  List_AddTail(((List *)igi_ptr((uintptr_t)((*list)))), ((Node *)igi_ptr((uintptr_t)((node)))));
   return;
 
 }

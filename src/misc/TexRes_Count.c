@@ -23,21 +23,21 @@ int TexRes_Count(void * arg1)
   int32_t intValue3;
 
   intValue3 = 0;
-  intValue1 = Chunk_FirstChild((Chunk *)(uintptr_t)(file));
+  intValue1 = Chunk_FirstChild(((Chunk *)igi_ptr((uintptr_t)((file)))));
   do {
     if (intValue1 == 0) {
       return (int)(intValue3);
     }
     intValue2 = Chunk_Id(intValue1);
     if (intValue2 == 0x48584554) {
-      intValue1 = Chunk_Next((Chunk *)(uintptr_t)(intValue1));
+      intValue1 = Chunk_Next(((Chunk *)igi_ptr((uintptr_t)((intValue1)))));
       if (((intValue1 == 0) || (intValue2 = Chunk_Id(intValue1), intValue2 != 0x59444f42)) ||
-         (intValue2 = Chunk_Data((Chunk *)(uintptr_t)(intValue1), (Chunk *)(uintptr_t)(file)), intValue2 == 0)) {
+         (intValue2 = Chunk_Data(((Chunk *)igi_ptr((uintptr_t)((intValue1)))), ((Chunk *)igi_ptr((uintptr_t)((file))))), intValue2 == 0)) {
         return (int)(0);
       }
       intValue3 = intValue3 + 1;
     }
-    intValue1 = Chunk_Next((Chunk *)(uintptr_t)(intValue1));
+    intValue1 = Chunk_Next(((Chunk *)igi_ptr((uintptr_t)((intValue1)))));
   } while( true );
 
 }

@@ -26,13 +26,13 @@ void Qvm_Free(Qvm * vm)
     do {
       intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 100)))) + intValue2 * 4))));
       if (intValue1 != 0) {
-        Script_UnrefSymbol((ScriptRef *)(uintptr_t)(intValue1));
+        Script_UnrefSymbol(((ScriptRef *)igi_ptr((uintptr_t)((intValue1)))));
       }
       intValue2 = intValue2 + 1;
     } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x50)))));
   }
-  Resource_Flush((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x468))))));
-  Mem_Free((void *)(uintptr_t)(virtualMachine));
+  Resource_Flush(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x468)))))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((virtualMachine)))));
   return;
 
 }

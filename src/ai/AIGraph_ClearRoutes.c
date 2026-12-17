@@ -30,7 +30,7 @@ void AIGraph_ClearRoutes(AIGraph * g)
       intValue4 = 0;
       if (0 < intValue1) {
         do {
-          route = ((uint32_t *)igi_ptr((uintptr_t)(AIGraph_GetRoute((AIGraph *)(uintptr_t)(group), (int)(intValue3), (int)(intValue4)))));
+          route = ((uint32_t *)igi_ptr((uintptr_t)(AIGraph_GetRoute(((AIGraph *)igi_ptr((uintptr_t)((group)))), (int)(intValue3), (int)(intValue4)))));
           *route = 0xffffffff;
           route[1] = 0xbf800000;
           intValue4 = intValue4 + 1;

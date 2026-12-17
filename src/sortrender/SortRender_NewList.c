@@ -23,6 +23,6 @@ SortList * SortRender_NewList(int arg1)
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(capacity * 0xc + 8,4))));
   alloc[1] = capacity;
   *alloc = 0;
-  return (SortList *)igi_guest_ptr((uint32_t)(0));
+  return ((SortList *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

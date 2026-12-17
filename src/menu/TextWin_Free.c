@@ -19,10 +19,10 @@ void TextWin_Free(TextWin * w)
 {
   int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(w));
   if (*weight != 0) {
-    Grid_Free((Grid *)(uintptr_t)(*weight));
+    Grid_Free(((Grid *)igi_ptr((uintptr_t)((*weight)))));
     *weight = 0;
   }
-  Mem_Free((void *)(uintptr_t)(weight));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((weight)))));
   return;
 
 }

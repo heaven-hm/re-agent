@@ -18,10 +18,10 @@
 void TransparencyList_Delete(TransparencyList * l)
 {
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  DynCube_ListRemove((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68))))), (DynCubeObj *)(uintptr_t)(length), (int)(0xffffffff));
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))))));
+  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((length)))), (int)(0xffffffff));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = 0;
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x78))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = 0;
   return;
 

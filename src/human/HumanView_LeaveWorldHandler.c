@@ -20,7 +20,7 @@ void HumanView_LeaveWorldHandler(HumanView * v, void ** arg2)
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   uint32_t * world = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   if (*((char *)igi_ptr((uintptr_t)((vector + 0xd9)))) != '\0') {
-    BoneDynCubeObj_Deinit((BoneDynCubeObj *)(uintptr_t)(vector));
+    BoneDynCubeObj_Deinit(((BoneDynCubeObj *)igi_ptr((uintptr_t)((vector)))));
     DynCube_Remove(*world,vector);
     *((uint8_t *)igi_ptr((uintptr_t)((vector + 0xd9)))) = 0;
   }

@@ -22,7 +22,7 @@ void HumanCamera_ControlListInput(HumanCamera * c)
 
   intValue1 = Game_CheatKeyPressed((int)(0x10));
   if (intValue1 != 0) {
-    HumanCamera_NextHuman((HumanCamera *)(uintptr_t)(count));
+    HumanCamera_NextHuman(((HumanCamera *)igi_ptr((uintptr_t)((count)))));
     return;
   }
   intValue1 = Game_CheatKeyPressed((int)(0x1e));
@@ -33,7 +33,7 @@ void HumanCamera_ControlListInput(HumanCamera * c)
   }
   intValue1 = Game_CheatKeyPressed((int)(0x12));
   if (intValue1 != 0) {
-    HumanCamera_PrevHuman((HumanCamera *)(uintptr_t)(count));
+    HumanCamera_PrevHuman(((HumanCamera *)igi_ptr((uintptr_t)((count)))));
   }
   return;
 

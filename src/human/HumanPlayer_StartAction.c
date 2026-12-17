@@ -29,19 +29,19 @@ void HumanPlayer_StartAction(HumanPlayer * h, int arg2)
   Human_SetClimbObject(human,attached);
   Human_BeginUse((Human *)(uintptr_t)(human));
   *(uint32_t *)(human + 0x7bc) = 0;
-  switch(igi_float_bits(action)) {
-  case 1065353216u:
+  switch(action) {
+  case 1:
     attached = Human_GetClimbObject((Human *)(uintptr_t)(human));
     Human_MarkDelete((Human *)(uintptr_t)(attached));
     goto label_0040cd8c;
-  case 1073741824u:
+  case 2:
     attached = Human_GetClimbObject((Human *)(uintptr_t)(human));
     Switch_Press((Switch *)(uintptr_t)(attached));
 label_0040cd8c:
     Human_EndUse((Human *)(uintptr_t)(human));
     Human_SetClimbObject(human,0);
     return;
-  case 1077936128u:
+  case 3:
     attached = Human_GetClimbObject((Human *)(uintptr_t)(human));
     locked = Door_IsLocked((Door *)(uintptr_t)(attached));
     if (locked == '\0') {
@@ -61,35 +61,35 @@ label_0040cd8c:
       return;
     }
     break;
-  case 1082130432u:
+  case 4:
     *(uint32_t *)(human + 0x2f8) = *(uint32_t *)(human + 0x2fc);
     *(uint32_t *)(human + 0x2fc) = 0x1f;
     charPtr2 = *(CodePointer **)(*(int32_t *)(human + 0x2f0) + 0x7c);
     *(CodePointer **)(human + 0x300) = charPtr2;
     (*charPtr2)(intValue1,human);
     return;
-  case 1084227584u:
+  case 5:
     *(uint32_t *)(human + 0x2f8) = *(uint32_t *)(human + 0x2fc);
     *(uint32_t *)(human + 0x2fc) = 0x20;
     charPtr2 = *(CodePointer **)(*(int32_t *)(human + 0x2f0) + 0x80);
     *(CodePointer **)(human + 0x300) = charPtr2;
     (*charPtr2)(intValue1,human);
     return;
-  case 1086324736u:
+  case 6:
     *(uint32_t *)(human + 0x2f8) = *(uint32_t *)(human + 0x2fc);
     *(uint32_t *)(human + 0x2fc) = 0x21;
     charPtr2 = *(CodePointer **)(*(int32_t *)(human + 0x2f0) + 0x84);
     *(CodePointer **)(human + 0x300) = charPtr2;
     (*charPtr2)(intValue1,human);
     return;
-  case 1088421888u:
+  case 7:
     *(uint32_t *)(human + 0x2f8) = *(uint32_t *)(human + 0x2fc);
     *(uint32_t *)(human + 0x2fc) = 0x22;
     charPtr2 = *(CodePointer **)(*(int32_t *)(human + 0x2f0) + 0x88);
     *(CodePointer **)(human + 0x300) = charPtr2;
     (*charPtr2)(intValue1,human);
     return;
-  case 1091567616u:
+  case 9:
     attached = Human_GetClimbObject((Human *)(uintptr_t)(human));
     locked = Wire_IsSloped((Wire *)(uintptr_t)(attached));
     if (locked == '\0') {
@@ -98,7 +98,7 @@ label_0040cd8c:
     }
     *(uint8_t *)(human + 0xda0) = 1;
     return;
-  case 1092616192u:
+  case 10:
     *(uint8_t *)(human + 0xd78) = 1;
     return;
   case 0xb:

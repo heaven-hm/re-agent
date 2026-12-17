@@ -17,7 +17,7 @@
 
 void Sound_InitLists(SoundList * arg1)
 {
-  int32_t lists = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t lists = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t * uintPtr1;
   int32_t intValue2;
 

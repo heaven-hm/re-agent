@@ -25,7 +25,7 @@ GuardTemplate * GuardTemplate_New(GuardTemplate * arg1, Task * arg2)
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x2c,4))));
   alloc[10] = 0;
   alloc[9] = 0;
-  uintValue2 = Task_GetId((Task *)(uintptr_t)(task));
+  uintValue2 = Task_GetId(((Task *)igi_ptr((uintptr_t)((task)))));
   alloc[8] = uintValue2;
   *((uint16_t *)igi_ptr((uintptr_t)((alloc + 7)))) = *((uint16_t *)igi_ptr((uintptr_t)((task + 0x1c))));
   alloc[5] = parent;
@@ -35,8 +35,8 @@ GuardTemplate * GuardTemplate_New(GuardTemplate * arg1, Task * arg2)
   alloc[4] = alloc + 2;
   alloc[3] = 0;
   if (parent != 0) {
-    List_AddTail((List *)(uintptr_t)(parent + 8), (Node *)(uintptr_t)(alloc));
+    List_AddTail(((List *)igi_ptr((uintptr_t)((parent + 8)))), ((Node *)igi_ptr((uintptr_t)((alloc)))));
   }
-  return (GuardTemplate *)(alloc);
+  return ((GuardTemplate *)igi_ptr((uintptr_t)((alloc))));
 
 }

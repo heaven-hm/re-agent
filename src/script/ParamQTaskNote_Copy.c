@@ -17,7 +17,7 @@
 
 void ParamQTaskNote_Copy(void * v, char ** dst)
 {
-  uint32_t vector = (uint32_t)igi_guest_addr((const void *)(v));
+  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   char charValue1;
   char * text;
@@ -25,7 +25,7 @@ void ParamQTaskNote_Copy(void * v, char ** dst)
   uint32_t uintValue4;
   char * charPtr5;
 
-  text = ((char *)igi_ptr((uintptr_t)(TaskNote_GetText((Task *)(uintptr_t)(vector)))));
+  text = ((char *)igi_ptr((uintptr_t)(TaskNote_GetText(((Task *)igi_ptr((uintptr_t)((vector))))))));
   uintValue3 = 0xffffffff;
   do {
     charPtr5 = text;
@@ -36,7 +36,7 @@ void ParamQTaskNote_Copy(void * v, char ** dst)
     text = charPtr5;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  text = charPtr5 + -uintValue3;
+  text = charPtr5 - uintValue3;
   charPtr5 = ((char *)igi_ptr((uintptr_t)(*destination)));
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *((uint32_t *)igi_ptr((uintptr_t)(charPtr5))) = *((uint32_t *)igi_ptr((uintptr_t)(text)));

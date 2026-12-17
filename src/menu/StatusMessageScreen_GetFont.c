@@ -22,15 +22,15 @@ void * StatusMessageScreen_GetFont(StatusMessageScreen * s, int i)
   int32_t message;
   uint32_t font;
 
-  message = StatusMessageScreen_GetMessage((StatusMessageScreen *)(uintptr_t)(text), (int)(index));
+  message = StatusMessageScreen_GetMessage(((StatusMessageScreen *)igi_ptr((uintptr_t)((text)))), (int)(index));
   if (message == 0) {
     return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }
   if (*((char *)igi_ptr((uintptr_t)((message + 0x1c6)))) == '\0') {
-    font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120))))), (const char *)(uintptr_t)(string_font1_fnt_0053b574));
+    font = MenuManager_FindFont(((MenuManager *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120)))))))), ((const char *)igi_ptr((uintptr_t)((string_font1_fnt_0053b574)))));
     return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(font)))));
   }
-  font = MenuManager_FindFont((MenuManager *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120))))), (const char *)(uintptr_t)(string_font4_fnt_0053b550));
+  font = MenuManager_FindFont(((MenuManager *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120)))))))), ((const char *)igi_ptr((uintptr_t)((string_font4_fnt_0053b550)))));
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(font)))));
 
 }

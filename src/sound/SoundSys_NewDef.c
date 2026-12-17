@@ -20,6 +20,6 @@ Task * SoundSys_NewDef(Task * arg1, const char * arg2)
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   Task_New(parent,globalData_0054880c,path);
-  return (Task *)igi_guest_ptr((uint32_t)(0));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

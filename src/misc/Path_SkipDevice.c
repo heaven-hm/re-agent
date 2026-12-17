@@ -18,7 +18,7 @@
 const char * Path_SkipDevice(const char * arg1)
 {
   uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  Path_CopyNoDevice((char *)(uintptr_t)(0), (int)(0), (const char *)(uintptr_t)(path));
+  Path_CopyNoDevice(((char *)igi_ptr((uintptr_t)((0)))), (int)(0), ((const char *)igi_ptr((uintptr_t)((path)))));
   return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

@@ -21,7 +21,7 @@ void PatrolPathCommand_Changed(PatrolCommand * c)
   if ((*((int32_t *)igi_ptr((uintptr_t)((count + 0x20)))) < -1) || (8 < *((int32_t *)igi_ptr((uintptr_t)((count + 0x20)))))) {
     *((uint32_t *)igi_ptr((uintptr_t)((count + 0x20)))) = 0xffffffff;
   }
-  PatrolPathCommand_SetName((PatrolCommand *)(uintptr_t)(count));
+  PatrolPathCommand_SetName(((PatrolCommand *)igi_ptr((uintptr_t)((count)))));
   return;
 
 }

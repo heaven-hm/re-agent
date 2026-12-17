@@ -18,7 +18,7 @@
 void EditHazeLayer_Delete(EditHazeLayer * e)
 {
   int32_t entry = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((e)))));
-  HazeLayer_Delete((HazeLayer *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((entry + 0x20))))));
+  HazeLayer_Delete(((HazeLayer *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((entry + 0x20)))))))));
   return;
 
 }

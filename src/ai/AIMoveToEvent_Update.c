@@ -24,16 +24,16 @@ void AIMoveToEvent_Update(HumanAI * ai, AIAction * a)
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28))));
   if (*((char *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) == '\0') {
-    HumanAI_SetWalk((HumanAI *)(uintptr_t)(aiState));
+    HumanAI_SetWalk(((HumanAI *)igi_ptr((uintptr_t)((aiState)))));
   }
   else {
-    HumanAI_SetRun((HumanAI *)(uintptr_t)((HumanAI *)0));
+    HumanAI_SetRun(((HumanAI *)igi_ptr((uintptr_t)(((HumanAI *)0)))));
   }
   Debug_Log
             (aiState,0xffffffff,string_Move_to_event_d_00541b30,*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))));
-  charValue2 = HumanAI_RunTo((HumanAI *)(uintptr_t)(aiState), (int)(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))))), (const Vec3d *)(uintptr_t)(intValue1 + 8), (char)(1));
+  charValue2 = HumanAI_RunTo(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))))), ((const Vec3d *)igi_ptr((uintptr_t)((intValue1 + 8)))), (char)(1));
   if (charValue2 != '\0') {
-    HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
+    HumanAI_EndAction(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), ((AIAction *)igi_ptr((uintptr_t)((valueA)))));
   }
   return;
 

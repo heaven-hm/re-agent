@@ -43,8 +43,8 @@ void AIPatrol_Update(HumanAI * ai, AIAction * a)
   }
   type = PatrolPathCommand_GetType((PatrolCommand *)(uintptr_t)(view));
   view = GameScreen_GetView(view);
-  switch(igi_float_bits(type)) {
-  case 0u:
+  switch(type) {
+  case 0:
     Debug_Log(aiState,0xffffffff,string_Patrolling_Standaction_d_00541c44,view);
     if (*(int32_t *)(entryOffset + 0x18) == -1) {
       *(uint32_t *)(entryOffset + 0x18) = 0;
@@ -53,7 +53,7 @@ void AIPatrol_Update(HumanAI * ai, AIAction * a)
     }
     charValue2 = HumanAI_InPose((HumanAI *)(uintptr_t)(aiState), (int)(*(char *)(entryOffset + 0x14) != '\0'));
     break;
-  case 1065353216u:
+  case 1:
     if (*(int32_t *)(entryOffset + 0x18) == -1) {
       type = Flow_GetFrames();
       *(int32_t *)(entryOffset + 0x18) = type + view;
@@ -66,8 +66,8 @@ void AIPatrol_Update(HumanAI * ai, AIAction * a)
       return;
     }
     goto label_0048eaf3;
-  case 1073741824u:
-  case 1077936128u:
+  case 2:
+  case 3:
     if (type == 2) {
       *(uint8_t *)(entryOffset + 0x14) = 0;
       *(uint8_t *)(entryOffset + 0x15) = 1;
@@ -85,10 +85,10 @@ label_0048ead6:
     }
     charValue2 = HumanAI_RunTo((HumanAI *)(uintptr_t)(aiState), (int)(view), (const Vec3d *)(uintptr_t)(0), (char)(1));
     break;
-  case 1082130432u:
+  case 4:
     *(uint8_t *)(entryOffset + 0x14) = 1;
     goto label_0048eaf3;
-  case 1084227584u:
+  case 5:
     Debug_Log(aiState,0xffffffff,string_Patrolling_LookAtNode_d_00541c28,view);
     node = Graph_GetNode((Graph *)(uintptr_t)(*(uint32_t *)(aiState + 0x3b6c)), (int)(view));
     Graph_GetNodePos((Vec3d *)(uintptr_t)(stackBytes_18), (GraphNode *)(uintptr_t)(node));
@@ -96,7 +96,7 @@ label_0048ead6:
     break;
   default:
     goto switchTable_0048e9a2_caseD_6;
-  case 1088421888u:
+  case 7:
     HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
     return;
   }

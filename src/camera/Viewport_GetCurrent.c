@@ -17,6 +17,6 @@
 
 Viewport * Viewport_GetCurrent(void)
 {
-  return (Viewport *)igi_guest_ptr((uint32_t)(globalData_00a5ec68));
+  return ((Viewport *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a5ec68)))));
 
 }

@@ -17,6 +17,6 @@
 
 ComputerMenu * ComputerMenu_Get(void)
 {
-  return (ComputerMenu *)igi_guest_ptr((uint32_t)(globalData_005be2b0));
+  return ((ComputerMenu *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005be2b0)))));
 
 }

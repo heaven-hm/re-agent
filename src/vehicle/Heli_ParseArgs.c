@@ -19,7 +19,7 @@ void Heli_ParseArgs(Task * t, void ** msg)
 {
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
-  Heli_ParseConfig((HeliConfig *)(uintptr_t)(*message), (int *)(uintptr_t)(message + 2), (void *)(uintptr_t)(message[1]));
+  Heli_ParseConfig(((HeliConfig *)igi_ptr((uintptr_t)((*message)))), ((int *)igi_ptr((uintptr_t)((message + 2)))), ((void *)igi_ptr((uintptr_t)((message[1])))));
   return;
 
 }

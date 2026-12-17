@@ -21,12 +21,12 @@ void ComputerObjective_Changed(ComputerObjective * c)
   int32_t intValue1;
   int32_t intValue2;
 
-  VarString_Bind((VarString *)(uintptr_t)(count + 0x20), (Task *)(uintptr_t)(count));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((count + 0x20)))), ((Task *)igi_ptr((uintptr_t)((count)))));
   intValue2 = count + 0xe4;
   intValue1 = 6;
   do {
-    VarString_Bind((VarString *)(uintptr_t)(intValue2 + -0x50), (Task *)(uintptr_t)(count));
-    VarString_Bind((VarString *)(uintptr_t)(intValue2), (Task *)(uintptr_t)(count));
+    VarString_Bind(((VarString *)igi_ptr((uintptr_t)((intValue2 + -0x50)))), ((Task *)igi_ptr((uintptr_t)((count)))));
+    VarString_Bind(((VarString *)igi_ptr((uintptr_t)((intValue2)))), ((Task *)igi_ptr((uintptr_t)((count)))));
     intValue2 = intValue2 + 0xcc;
     intValue1 = intValue1 + -1;
   } while (intValue1 != 0);

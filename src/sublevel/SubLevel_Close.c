@@ -18,7 +18,7 @@
 void SubLevel_Close(void)
 {
   TaskType_Free((uint16_t)(globalData_005c8a90));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005c8a94));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_005c8a94)))));
   return;
 
 }

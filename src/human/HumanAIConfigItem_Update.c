@@ -20,11 +20,11 @@ void HumanAIConfigItem_Update(HumanAIConfigItem * arg1)
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t uintValue1;
 
-  uintValue1 = Script_EvalExpr((const char *)(uintptr_t)(item + 0x128));
+  uintValue1 = Script_EvalExpr(((const char *)igi_ptr((uintptr_t)((item + 0x128)))));
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x24)))) = uintValue1;
-  uintValue1 = Script_EvalExpr((const char *)(uintptr_t)(item + 0x28));
+  uintValue1 = Script_EvalExpr(((const char *)igi_ptr((uintptr_t)((item + 0x28)))));
   *((uint32_t *)igi_ptr((uintptr_t)((item + 0x20)))) = uintValue1;
-  HumanAIConfigItem_UpdateName((HumanAIConfigItem *)(uintptr_t)(item));
+  HumanAIConfigItem_UpdateName(((HumanAIConfigItem *)igi_ptr((uintptr_t)((item)))));
   return;
 
 }

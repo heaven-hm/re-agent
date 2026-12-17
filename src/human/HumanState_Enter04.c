@@ -37,9 +37,9 @@ void HumanState_Enter04(HumanPlayerSM * sm, HumanPlayer * p)
     uintValue5 = 0x3e4ccccd;
   }
   Human_PlayAnimSlot((Human *)(uintptr_t)(param2), (int)(uintValue4), (float)(uintValue5));
-  switch(igi_float_bits(*(uint32_t *)(param1 + 0xc))) {
-  case 1084227584u:
-  case 1086324736u:
+  switch(*(uint32_t *)(param1 + 0xc)) {
+  case 5:
+  case 6:
   case 0xc:
   case 0x17:
     length = (long double)Anim_GetLength((BoneObj *)(uintptr_t)(intValue1), (int)(0));

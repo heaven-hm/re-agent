@@ -34,8 +34,8 @@ void HumanCamera_RunHandler(HumanCamera * c)
   intValue1 = *(int32_t *)(count + 0xe0);
   byteValue3 = *(int32_t *)(count + 0xe8) != intValue1;
   *(int32_t *)(count + 0xe8) = intValue1;
-  switch(igi_float_bits(intValue1)) {
-  case 1065353216u:
+  switch(intValue1) {
+  case 1:
     if (byteValue3) {
       HumanCamera_FirstPersonEnter((HumanCamera *)(uintptr_t)(count));
     }
@@ -43,28 +43,28 @@ void HumanCamera_RunHandler(HumanCamera * c)
     Camera_FirstPerson_Update(count);
     frame = 1;
     break;
-  case 1073741824u:
+  case 2:
     if (byteValue3) {
       HumanCamera_ThirdPersonEnter((HumanCamera *)(uintptr_t)(count));
     }
     HumanCamera_ThirdPersonControlInput((HumanCamera *)(uintptr_t)(count));
     HumanCamera_ThirdPersonUpdate((HumanCamera *)(uintptr_t)(count));
     break;
-  case 1077936128u:
+  case 3:
     if (byteValue3) {
       HumanCamera_MovementEnter((HumanCamera *)(uintptr_t)(count));
     }
     HumanCamera_MovementControlInput((HumanCamera *)(uintptr_t)(count));
     HumanCamera_MovementUpdate((HumanCamera *)(uintptr_t)(count));
     break;
-  case 1082130432u:
+  case 4:
     if (byteValue3) {
       Task_Nothing(count);
     }
     Task_Nothing(count);
     Camera_FirstPerson_Update(count);
     break;
-  case 1084227584u:
+  case 5:
     if (byteValue3) {
       HumanCamera_DeathCameraEnter((HumanCamera *)(uintptr_t)(count));
     }

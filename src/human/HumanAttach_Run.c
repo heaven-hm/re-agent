@@ -22,7 +22,7 @@ void HumanAttach_Run(HumanAttach * h)
     Debug_Log(human);
     return;
   }
-  Task_Delete((Task *)(uintptr_t)((Task *)0));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)(((Task *)0)))));
   return;
 
 }

@@ -40,32 +40,32 @@ void GraphStream_Skip(GraphStream * s, int arg2)
     }
     File_Flush(*(uint32_t *)(uintValue1 + 4));
     File_Read((File *)(uintptr_t)(*(uint32_t *)(uintValue1 + 4)), (void *)(uintptr_t)(&count), (int)(1));
-    switch(igi_float_bits(count & 0xff)) {
-    case 0u:
-    case 1065353216u:
+    switch(count & 0xff) {
+    case 0:
+    case 1:
       uintValue4 = 1;
       break;
-    case 1073741824u:
-    case 1077936128u:
+    case 2:
+    case 3:
       uintValue4 = 2;
       break;
-    case 1082130432u:
-    case 1084227584u:
-    case 1086324736u:
+    case 4:
+    case 5:
+    case 6:
       uintValue4 = 4;
       break;
-    case 1088421888u:
+    case 7:
       uintValue4 = 8;
       break;
-    case 1090519040u:
+    case 8:
       uintValue4 = 0x18;
       break;
-    case 1091567616u:
+    case 9:
       File_Flush(*(uint32_t *)(uintValue1 + 4));
       File_Read((File *)(uintptr_t)(*(uint32_t *)(uintValue1 + 4)), (void *)(uintptr_t)(&text), (int)(1));
       uintValue4 = text & 0xff;
       goto label_004fa47b;
-    case 1092616192u:
+    case 10:
       File_Flush(*(uint32_t *)(uintValue1 + 4));
       File_Read((File *)(uintptr_t)(*(uint32_t *)(uintValue1 + 4)), (void *)(uintptr_t)(&localVar_4), (int)(4));
       uintValue4 = localVar_4;

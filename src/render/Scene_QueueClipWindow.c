@@ -33,7 +33,7 @@ void Scene_QueueClipWindow(const void * arg1, int arg2)
   }
   clipWindowPrim = Display_GetClipWindowPrim();
   alloc[1] = clipWindowPrim;
-  RenderQueue_Add((int)(queue), (void *)(uintptr_t)(alloc));
+  RenderQueue_Add((int)(queue), ((void *)igi_ptr((uintptr_t)((alloc)))));
   return;
 
 }

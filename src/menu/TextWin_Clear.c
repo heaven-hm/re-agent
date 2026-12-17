@@ -19,8 +19,8 @@ void TextWin_Clear(TextWin * w)
 {
   int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(w));
   if (*weight != 0) {
-    Grid_Clear((Grid *)(uintptr_t)(*weight));
-    TextWin_SetCursor((TextWin *)(uintptr_t)(weight), (int)(0), (int)(0));
+    Grid_Clear(((Grid *)igi_ptr((uintptr_t)((*weight)))));
+    TextWin_SetCursor(((TextWin *)igi_ptr((uintptr_t)((weight)))), (int)(0), (int)(0));
   }
   return;
 

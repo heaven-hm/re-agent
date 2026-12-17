@@ -28,7 +28,7 @@ void Origo_Create(Origo * o)
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x104)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x10c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x128)))) = 0;
-  find = VirModel_Find((const char *)(uintptr_t)(string_johan_0053c918));
+  find = VirModel_Find(((const char *)igi_ptr((uintptr_t)((string_johan_0053c918)))));
   RigidDynCubeObj_Init(*((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))),object,find);
   DynCube_Add(*((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))),object,((uint32_t *)igi_ptr((uintptr_t)((object + 0xf8)))),0x45800000,1);
   return;

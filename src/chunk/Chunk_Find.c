@@ -24,8 +24,8 @@ Chunk * Chunk_Find(Chunk * c, unsigned int id)
       return (Chunk *)((int32_t *)0x0);
     }
     if (*count == itemId) break;
-    count = ((int32_t *)igi_ptr((uintptr_t)(Chunk_Next((Chunk *)(uintptr_t)(count)))));
+    count = ((int32_t *)igi_ptr((uintptr_t)(Chunk_Next(((Chunk *)igi_ptr((uintptr_t)((count))))))));
   }
-  return (Chunk *)(count);
+  return ((Chunk *)igi_ptr((uintptr_t)((count))));
 
 }

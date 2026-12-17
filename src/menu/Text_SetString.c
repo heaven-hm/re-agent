@@ -19,8 +19,8 @@ void Text_SetString(Text * t, const char * s)
 {
   uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  Grid_Clear((Grid *)(uintptr_t)(*task));
-  Grid_Print((Grid *)(uintptr_t)(*task), (const char *)(uintptr_t)(text), (int)(0), (int)(0));
+  Grid_Clear(((Grid *)igi_ptr((uintptr_t)((*task)))));
+  Grid_Print(((Grid *)igi_ptr((uintptr_t)((*task)))), ((const char *)igi_ptr((uintptr_t)((text)))), (int)(0), (int)(0));
   return;
 
 }

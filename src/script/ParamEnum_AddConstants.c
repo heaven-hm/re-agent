@@ -25,8 +25,8 @@ void ParamEnum_AddConstants(ParamEnum * e, const char * arg2)
   alloc[0x1202] = pattern;
   alloc[1] = 0;
   *alloc = 0;
-  Regex_Compile((RegexState *)(uintptr_t)(alloc + 2), (char *)(uintptr_t)(alloc + 0xa02), (const char *)(uintptr_t)(pattern));
-  List_AddTail((List *)(uintptr_t)(entry), (Node *)(uintptr_t)(alloc));
+  Regex_Compile(((RegexState *)igi_ptr((uintptr_t)((alloc + 2)))), ((char *)igi_ptr((uintptr_t)((alloc + 0xa02)))), ((const char *)igi_ptr((uintptr_t)((pattern)))));
+  List_AddTail(((List *)igi_ptr((uintptr_t)((entry)))), ((Node *)igi_ptr((uintptr_t)((alloc)))));
   return;
 
 }

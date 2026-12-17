@@ -18,7 +18,7 @@
 void Qvm_OpPush1(Qvm * vm)
 {
   int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
-  Qvm_PushInt((Qvm *)(uintptr_t)(virtualMachine), (int)(1));
+  Qvm_PushInt(((Qvm *)igi_ptr((uintptr_t)((virtualMachine)))), (int)(1));
   *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x14)))) = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x14)))) + 1;
   return;
 

@@ -17,8 +17,8 @@
 
 void RainDynCubeObj_GetHits(void ** arg1, int * arg2, int * n)
 {
-  int32_t hits = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t counts = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t hits = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t counts = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t * num = (int32_t *)igi_ptr((uintptr_t)(n));
   int32_t intValue1;
   int32_t * ptrVal2;

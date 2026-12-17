@@ -26,29 +26,29 @@ void AnimCam_Control(AnimCam * c, AnimControlMsg * msg)
     *(uint8_t *)(count + 0xd4) = 1;
   }
   stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)message[1]);
-  switch(igi_float_bits(stackUint_8)) {
-  case 0u:
+  switch(stackUint_8) {
+  case 0:
     *(CodePointer **)(count + 0x100) = Task_Nothing;
     *(uint32_t *)(count + 0x1a8) = globalData_0054f444;
     *(uint16_t *)(count + 0x1ac) = globalData_0054f448;
     break;
-  case 1065353216u:
+  case 1:
     *(CodePointer **)(count + 0x100) = Task_Nothing;
     *(uint32_t *)(count + 0x1a8) = igi_subpiece32((const void *)&(string_Circle_0054f42c), 0);
     *(uint16_t *)(count + 0x1ac) = igi_subpiece16((const void *)&(string_Circle_0054f42c), 4);
     *(char *)(count + 0x1ae) = string_Circle_0054f42c[6];
     break;
-  case 1073741824u:
+  case 2:
     *(CodePointer **)(count + 0x100) = AnimCam_Aim;
     *(uint8_t **)(count + 0x1a8) = globalPointer_globalData_0054f440;
     break;
-  case 1077936128u:
+  case 3:
     *(CodePointer **)(count + 0x100) = AnimCam_Relative;
     *(uint32_t *)(count + 0x1a8) = igi_subpiece32((const void *)&(string_Relative_0054f434), 0);
     *(uint32_t *)(count + 0x1ac) = igi_subpiece32((const void *)&(string_Relative_0054f434), 4);
     *(char *)(count + 0x1b0) = string_Relative_0054f434[8];
     break;
-  case 1082130432u:
+  case 4:
     *(CodePointer **)(count + 0x100) = AnimCam_Disable;
     *(uint32_t *)(count + 0x1a8) = globalData_0054f424;
     *(uint16_t *)(count + 0x1ac) = globalData_0054f428;

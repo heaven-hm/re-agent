@@ -17,6 +17,6 @@
 
 QTaskList * ComputerHilight_GetList(void)
 {
-  return (QTaskList *)igi_guest_ptr((uint32_t)(globalData_005bdc80));
+  return ((QTaskList *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdc80)))));
 
 }

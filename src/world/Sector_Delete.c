@@ -18,9 +18,9 @@
 void Sector_Delete(Sector * s)
 {
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  Sector_RemoveAllObjects((Sector *)(uintptr_t)(text));
-  Pool_Free((Pool *)(uintptr_t)(text + 0x130));
-  Task_Delete((Task *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((text + 0xe8))))));
+  Sector_RemoveAllObjects(((Sector *)igi_ptr((uintptr_t)((text)))));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((text + 0x130)))));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((text + 0xe8)))))))));
   return;
 
 }

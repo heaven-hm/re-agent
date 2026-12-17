@@ -26,13 +26,13 @@ Text * Text_Load(const char * arg1)
   alloc = Mem_Alloc(0x18,4);
   intValue3 = Sprite_Load(alloc,name);
   if (intValue3 == 0) {
-    Mem_Free((void *)(uintptr_t)(alloc));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((alloc)))));
     return (Text *)((uint32_t *)0x0);
   }
   alloc2 = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x28,4))));
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((alloc + 0xc))));
   *alloc2 = uintValue1;
-  Grid_UpdateRow((Grid *)(uintptr_t)(uintValue1), (int)(0));
+  Grid_UpdateRow(((Grid *)igi_ptr((uintptr_t)((uintValue1)))), (int)(0));
   alloc2[4] = 0x3f800000;
   alloc2[3] = 0x3f800000;
   alloc2[1] = 0;
@@ -42,6 +42,6 @@ Text * Text_Load(const char * arg1)
   alloc2[2] = 0;
   alloc2[8] = 0;
   alloc2[9] = 0;
-  return (Text *)(alloc2);
+  return ((Text *)igi_ptr((uintptr_t)((alloc2))));
 
 }

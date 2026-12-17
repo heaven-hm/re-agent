@@ -20,11 +20,11 @@ void Soldier_RunHandler(Human * h)
   int32_t human = (int32_t)igi_guest_addr((const void *)(h));
   uint32_t type;
 
-  switch(igi_float_bits(*(uint32_t *)(*(int32_t *)(human + 0x800) + 0x3d38))) {
-  case 1084227584u:
+  switch(*(uint32_t *)(*(int32_t *)(human + 0x800) + 0x3d38)) {
+  case 5:
     *(uint8_t **)(human + 0x338) = &globalData_0053ef70;
     break;
-  case 1086324736u:
+  case 6:
     *(uint8_t **)(human + 0x338) = &globalData_0053f0a0;
     break;
   default:

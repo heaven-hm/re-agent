@@ -22,22 +22,22 @@ void Sprite_Free(Sprite * s)
   int32_t intValue2;
 
   if (*text != 0) {
-    Palette_Free((Palette *)(uintptr_t)(*text));
-    Mem_Free((void *)(uintptr_t)(*text));
+    Palette_Free(((Palette *)igi_ptr((uintptr_t)((*text)))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*text)))));
     *text = 0;
   }
   if (text[3] != 0) {
-    Grid_Free((Grid *)(uintptr_t)(text[3]));
+    Grid_Free(((Grid *)igi_ptr((uintptr_t)((text[3])))));
   }
   if ((text[4] != 0) && (intValue2 = 0, 0 < text[4])) {
     intValue1 = 0;
     do {
-      Texture_Free((Texture *)(uintptr_t)(text[1] + intValue1));
+      Texture_Free(((Texture *)igi_ptr((uintptr_t)((text[1] + intValue1)))));
       intValue2 = intValue2 + 1;
       intValue1 = intValue1 + 0x24;
     } while (intValue2 < text[4]);
   }
-  Mem_Free((void *)(uintptr_t)(text[2]));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((text[2])))));
   text[2] = 0;
   return;
 

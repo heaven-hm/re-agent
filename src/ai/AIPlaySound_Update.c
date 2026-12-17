@@ -24,15 +24,15 @@ void AIPlaySound_Update(HumanAI * ai, AIAction * a)
 
   if (*((char *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) + 0x28)))) != '\0') {
     Sound_Play(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x14)))));
-    HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
+    HumanAI_EndAction(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), ((AIAction *)igi_ptr((uintptr_t)((valueA)))));
     return;
   }
   dynamic = Level_GetDynamic(*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) + 8);
   intValue2 = Sound_Play(dynamic);
   if (intValue2 != 0) {
-    Sound_SetPos((Task *)(uintptr_t)(intValue2), (Vec3d *)(uintptr_t)(aiState + 0x20));
+    Sound_SetPos(((Task *)igi_ptr((uintptr_t)((intValue2)))), ((Vec3d *)igi_ptr((uintptr_t)((aiState + 0x20)))));
   }
-  HumanAI_EndAction((HumanAI *)(uintptr_t)(aiState), (AIAction *)(uintptr_t)(valueA));
+  HumanAI_EndAction(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), ((AIAction *)igi_ptr((uintptr_t)((valueA)))));
   return;
 
 }

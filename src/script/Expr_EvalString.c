@@ -33,20 +33,20 @@ char * Expr_EvalString(Expr * e, char * buf, int arg3)
     *(uint16_t *)buffer = globalData_005474d8;
     return (char *)((char *)0x0);
   }
-  switch(igi_float_bits(entry[1])) {
-  case 0u:
+  switch(entry[1]) {
+  case 0:
     switch(*entry) {
-    case 1065353216u:
-    case 1077936128u:
+    case 1:
+    case 3:
       Script_Error(string_Numeric_member_in_string_express_005474a8,*(uint32_t *)(entry + 0x24));
       *(uint16_t *)buffer = globalData_005474d8;
       return (char *)((char *)0x0);
-    case 1073741824u:
+    case 2:
       charPtr5 = *(char **)(entry + 8);
       shortValue4 = size - 1;
       break;
-    case 1082130432u:
-    case 1084227584u:
+    case 4:
+    case 5:
       if (*(int32_t *)(entry + 8) == 0) {
         uintValue3 = Script_RefSymbol((const char *)(uintptr_t)(*(uint32_t *)(entry + 0x10)));
         *(uint32_t *)(entry + 8) = uintValue3;
@@ -69,7 +69,7 @@ char * Expr_EvalString(Expr * e, char * buf, int arg3)
                         (localVar_818,*(uint32_t *)(intValue2 + 0x18),*(uint32_t *)(entry + 0xc));
       charPtr5 = *(char **)(intValue2 + 0x10);
       break;
-    case 1086324736u:
+    case 6:
       shortValue4 = size - 1;
       charPtr5 = (char *)((char * (*)())Expr_EvalString)(*(uint32_t *)(entry + 8),localVar_800,0x800);
       break;
@@ -80,7 +80,7 @@ char * Expr_EvalString(Expr * e, char * buf, int arg3)
     Crt_StringCopyBounded(buffer,charPtr5,shortValue4);
     buffer[size + -1] = '\0';
     return (char *)(buffer);
-  case 1065353216u:
+  case 1:
     shortValue4 = size - 1;
     _Count = shortValue4;
     charPtr5 = (char *)((char * (*)())Expr_EvalString)(*(uint32_t *)(entry + 0x18),localVar_800,0x800);

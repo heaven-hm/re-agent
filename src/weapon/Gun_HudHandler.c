@@ -64,18 +64,18 @@ void Gun_HudHandler(Gun * g, Hud ** msg)
   mode2 = *(int32_t *)(mode2 + 8);
   stackFloat_180 = 0.0;
   floatValue2 = 0.0;
-  switch(igi_float_bits(uintPtr1[0x186])) {
-  case 1065353216u:
-  case 1084227584u:
+  switch(uintPtr1[0x186]) {
+  case 1:
+  case 5:
     Gun_DrawAmmoCount((Gun *)(uintptr_t)(group), (Hud *)(uintptr_t)(intValue10));
     break;
-  case 1073741824u:
+  case 2:
     Gun_DrawAmmoClip((Gun *)(uintptr_t)(group), (Hud *)(uintptr_t)(intValue10));
     break;
-  case 1077936128u:
+  case 3:
     Gun_DrawAmmoBar((Gun *)(uintptr_t)(group), (Hud *)(uintptr_t)(intValue10));
     break;
-  case 1082130432u:
+  case 4:
     Gun_DrawAmmoItems((Gun *)(uintptr_t)(group), (Hud *)(uintptr_t)(intValue10));
   }
   if (uintPtr1[0x186] != 0) {
@@ -94,35 +94,35 @@ void Gun_HudHandler(Gun * g, Hud ** msg)
     find = Text_GetWidth((Text *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0))));
     stackFloat_180 = (float)find;
   }
-  switch(igi_float_bits(*uintPtr1)) {
-  case 1065353216u:
+  switch(*uintPtr1) {
+  case 1:
     find = intValue10 + 0x254;
     break;
   default:
     goto switchTable_00479ea4_caseD_2;
-  case 1077936128u:
+  case 3:
     find = intValue10 + 0x20c;
     break;
-  case 1082130432u:
+  case 4:
     find = intValue10 + 0x2cc;
     break;
-  case 1084227584u:
+  case 5:
     find = intValue10 + 0x1c4;
     break;
-  case 1086324736u:
+  case 6:
   case 0xd:
     find = intValue10 + 0x374;
     break;
-  case 1088421888u:
+  case 7:
     find = intValue10 + 0x2e4;
     break;
-  case 1090519040u:
+  case 8:
     find = intValue10 + 0x32c;
     break;
-  case 1091567616u:
+  case 9:
     find = intValue10 + 0x284;
     break;
-  case 1092616192u:
+  case 10:
     find = intValue10 + 0x314;
     break;
   case 0xb:

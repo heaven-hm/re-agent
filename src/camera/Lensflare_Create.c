@@ -30,7 +30,7 @@ void Lensflare_Create(Lensflare * l)
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x8c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x90)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x94)))) = 0;
-  DynCube_ListAdd((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68))))), (DynCubeObj *)(uintptr_t)(length), (int)(0));
+  DynCube_ListAdd(((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((length)))), (int)(0));
   return;
 
 }

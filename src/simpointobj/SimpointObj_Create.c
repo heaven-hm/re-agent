@@ -19,7 +19,7 @@ void SimpointObj_Create(SimpointObj * o)
 {
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   RigidDynCubeObj_Init(globalData_00a44344,object,0);
-  DynCube_ListAdd((Terrain *)(uintptr_t)(globalData_00a44344), (DynCubeObj *)(uintptr_t)(object), (int)(0));
+  DynCube_ListAdd(((Terrain *)igi_ptr((uintptr_t)((globalData_00a44344)))), ((DynCubeObj *)igi_ptr((uintptr_t)((object)))), (int)(0));
   return;
 
 }

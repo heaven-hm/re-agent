@@ -18,7 +18,7 @@
 void AIGraph_OnAlloc(AIGraph * g)
 {
   uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  AIGraph_AllocRoutes((AIGraph *)(uintptr_t)(group));
+  AIGraph_AllocRoutes(((AIGraph *)igi_ptr((uintptr_t)((group)))));
   return;
 
 }

@@ -24,7 +24,7 @@ void Game_FreeSprites(void)
   if (0 < globalData_0057bab8) {
     uintPtr2 = &globalData_0057b1c0;
     do {
-      Sprite_Free((Sprite *)(uintptr_t)(uintPtr2));
+      Sprite_Free(((Sprite *)igi_ptr((uintptr_t)((uintPtr2)))));
       intValue1 = intValue1 + 1;
       uintPtr2 = uintPtr2 + 0x30;
     } while (intValue1 < globalData_0057bab8);

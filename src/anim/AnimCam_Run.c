@@ -25,7 +25,7 @@ void AnimCam_Run(AnimCam * c)
   if (*((char *)igi_ptr((uintptr_t)((count + 0x19f)))) != '\0') {
     *((uint8_t *)igi_ptr((uintptr_t)((count + 0xd4)))) = 1;
   }
-  AnimCam_Update((AnimCam *)(uintptr_t)(count));
+  AnimCam_Update(((AnimCam *)igi_ptr((uintptr_t)((count)))));
   return;
 
 }

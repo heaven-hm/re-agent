@@ -21,11 +21,11 @@ int Keys_WndProc(void * arg1, unsigned msg, int arg3)
   int32_t message = (int32_t)(msg);
   int32_t key = (int32_t)(arg3);
   if (message == 0x100) {
-    switch(igi_float_bits(key)) {
-    case 1090519040u:
+    switch(key) {
+    case 8:
       Keys_Push((int)(0xfffffffb));
       return (int)(1);
-    case 1091567616u:
+    case 9:
       Keys_Push((int)(0xfffffff5));
       return (int)(1);
     case 0xd:

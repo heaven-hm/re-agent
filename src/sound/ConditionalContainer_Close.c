@@ -18,7 +18,7 @@
 void ConditionalContainer_Close(void)
 {
   TaskType_Free((uint16_t)(globalData_005c8a80));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005c8a7c));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_005c8a7c)))));
   return;
 
 }

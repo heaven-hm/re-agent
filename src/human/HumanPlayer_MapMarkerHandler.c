@@ -24,7 +24,7 @@ void HumanPlayer_MapMarkerHandler(HumanPlayer * h, HumanShapeQuery * q)
   *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x14)))) = *((uint32_t *)igi_ptr((uintptr_t)((human + 0xa0))));
   *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x1c)))) = 2;
   *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x20)))) = 3;
-  ComputerObject_DrawMarker((MapQuery *)(uintptr_t)(quat));
+  ComputerObject_DrawMarker(((MapQuery *)igi_ptr((uintptr_t)((quat)))));
   return;
 
 }

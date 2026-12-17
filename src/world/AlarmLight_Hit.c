@@ -18,7 +18,7 @@
 void AlarmLight_Hit(AlarmLight * al)
 {
   uint32_t alphaAngle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((al)))));
-  AlarmLight_Destroy((AlarmLight *)(uintptr_t)(alphaAngle));
+  AlarmLight_Destroy(((AlarmLight *)igi_ptr((uintptr_t)((alphaAngle)))));
   return;
 
 }

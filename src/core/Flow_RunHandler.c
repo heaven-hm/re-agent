@@ -194,36 +194,36 @@ void Flow_RunHandler(Flow * arg1)
   if (drawEvent == 0) goto switchTable_00402651_default;
   *(int32_t *)(globalData_00567c8c + 0x28) = drawEvent;
   *(uint32_t *)(globalData_00567c8c + 0x2c) = 0;
-  switch(igi_float_bits(drawEvent)) {
-  case 1065353216u:
+  switch(drawEvent) {
+  case 1:
     Game_Quit();
     return;
-  case 1073741824u:
+  case 2:
     uintValue8 = 0;
     get = 0;
     goto label_004026d6;
-  case 1082130432u:
+  case 4:
     Game_New(flow);
     FramesSet((int)(0x1e));
     break;
-  case 1084227584u:
+  case 5:
     LevelRestart();
     FramesSet((int)(0x1e));
     *(uint32_t *)(globalData_00567c8c + 0x28) = 4;
     break;
-  case 1086324736u:
+  case 6:
     get = Game_Get();
     Task_Delete((Task *)(uintptr_t)(get));
     *(uint32_t *)(globalData_00567c8c + 0x28) = 3;
-  case 1077936128u:
+  case 3:
     get = Flow_GetScreen();
     MenuManager_New(get);
     break;
-  case 1088421888u:
+  case 7:
     uintValue8 = 0;
     get = 1;
     goto label_004026d6;
-  case 1090519040u:
+  case 8:
     uintValue8 = 1;
     get = 0;
 label_004026d6:

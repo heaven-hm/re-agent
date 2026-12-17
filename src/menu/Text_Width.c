@@ -18,7 +18,7 @@
 int Text_Width(Text * t)
 {
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  Text_GetWidth((Text *)(uintptr_t)(task));
+  Text_GetWidth(((Text *)igi_ptr((uintptr_t)((task)))));
   return (int)(0);
 
 }

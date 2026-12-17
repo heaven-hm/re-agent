@@ -19,13 +19,13 @@ void HumanPlayer_LoadParameters(void)
 {
   int32_t intValue1;
 
-  intValue1 = Script_Load((const char *)(uintptr_t)(string_LOCAL_humanplayer_humanplayer_qs_00539188));
+  intValue1 = Script_Load(((const char *)igi_ptr((uintptr_t)((string_LOCAL_humanplayer_humanplayer_qs_00539188)))));
   if (intValue1 != 0) {
-    Script_Run((Script *)(uintptr_t)(intValue1));
-    Script_Free((Script *)(uintptr_t)(intValue1));
+    Script_Run(((Script *)igi_ptr((uintptr_t)((intValue1)))));
+    Script_Free(((Script *)igi_ptr((uintptr_t)((intValue1)))));
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_HumanPlayer_LoadParameters_Coul_00539150), string_LOCAL_humanplayer_humanplayer_qs_00539188);
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_HumanPlayer_LoadParameters_Coul_00539150)))), string_LOCAL_humanplayer_humanplayer_qs_00539188);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

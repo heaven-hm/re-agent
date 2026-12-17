@@ -20,12 +20,12 @@ void ComputerObjective_Delete(ComputerObjective * c)
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   int32_t intValue1;
 
-  VarString_Free((VarString *)(uintptr_t)(count + 0x20));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((count + 0x20)))));
   count = count + 0xe4;
   intValue1 = 6;
   do {
-    VarString_Free((VarString *)(uintptr_t)(count + -0x50));
-    VarString_Free((VarString *)(uintptr_t)(count));
+    VarString_Free(((VarString *)igi_ptr((uintptr_t)((count + -0x50)))));
+    VarString_Free(((VarString *)igi_ptr((uintptr_t)((count)))));
     count = count + 0xcc;
     intValue1 = intValue1 + -1;
   } while (intValue1 != 0);

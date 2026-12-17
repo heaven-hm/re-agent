@@ -19,7 +19,7 @@ void Switch_DrawIcon(void * arg1, char ** arg2)
 {
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  StatusScreen_DrawActionIcon((StatusScreen *)(uintptr_t)(*arg), (void *)(uintptr_t)(*arg + 0x44c));
+  StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*arg)))), ((void *)igi_ptr((uintptr_t)((*arg + 0x44c)))));
   return;
 
 }

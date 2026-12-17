@@ -18,8 +18,8 @@
 void GuardGenerator_Changed(GuardGenerator * g)
 {
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  VarString_Bind((VarString *)(uintptr_t)(group + 0x20), (Task *)(uintptr_t)(group));
-  GuardGenerator_Snapshot((GuardGenerator *)(uintptr_t)(group));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((group + 0x20)))), ((Task *)igi_ptr((uintptr_t)((group)))));
+  GuardGenerator_Snapshot(((GuardGenerator *)igi_ptr((uintptr_t)((group)))));
   return;
 
 }

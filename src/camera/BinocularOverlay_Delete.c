@@ -18,12 +18,12 @@
 void BinocularOverlay_Delete(BinocularOverlay * ov)
 {
   int32_t overlap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ov)))));
-  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x20))))));
-  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x34))))));
-  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x24))))));
-  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x28))))));
-  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x2c))))));
-  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x30))))));
+  Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x20)))))))));
+  Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x34)))))))));
+  Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x24)))))))));
+  Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x28)))))))));
+  Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x2c)))))))));
+  Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x30)))))))));
   return;
 
 }

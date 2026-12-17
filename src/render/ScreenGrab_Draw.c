@@ -22,7 +22,7 @@ void ScreenGrab_Draw(ScreenGrab * g)
 
   active = ScreenGrab_IsActive();
   if (active != '\0') {
-    ScreenGrab_Save((char *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x20))))));
+    ScreenGrab_Save(((char *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((group + 0x20)))))))));
   }
   return;
 

@@ -18,8 +18,8 @@
 void ElevatorFloorIndicator_Delete(ElevatorFloorIndicator * f)
 {
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
-  VarString_Free((VarString *)(uintptr_t)(filePtr + 0x1a4));
-  VarString_Free((VarString *)(uintptr_t)(filePtr + 500));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((filePtr + 0x1a4)))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((filePtr + 500)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x68)))),filePtr);
   return;
 

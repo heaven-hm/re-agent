@@ -23,25 +23,25 @@ void Config_Write(const char * arg1)
 
   open_004B1510 = File_Open_004B1510(path,&globalData_00538354);
   if (open_004B1510 == 0) {
-    Error_Show((const char *)(uintptr_t)(string_Could_not_create_config_file_s_00538330), path);
+    Error_Show(((const char *)igi_ptr((uintptr_t)((string_Could_not_create_config_file_s_00538330)))), path);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  Config_WriteStart((void *)(uintptr_t)(open_004B1510));
-  Config_WriteContentControl((void *)(uintptr_t)(open_004B1510));
+  Config_WriteStart(((void *)igi_ptr((uintptr_t)((open_004B1510)))));
+  Config_WriteContentControl(((void *)igi_ptr((uintptr_t)((open_004B1510)))));
   intValue2 = 0;
   if (0 < globalData_00bc2380) {
     do {
-      Config_WritePlayer((void *)(uintptr_t)(open_004B1510), (int)(intValue2));
+      Config_WritePlayer(((void *)igi_ptr((uintptr_t)((open_004B1510)))), (int)(intValue2));
       intValue2 = intValue2 + 1;
     } while (intValue2 < globalData_00bc2380);
   }
-  File_Close((File *)(uintptr_t)(open_004B1510));
+  File_Close(((File *)igi_ptr((uintptr_t)((open_004B1510)))));
   open_004B1510 = AppContext_GetQvmOnly();
   if (open_004B1510 != 0) {
-    Script_Compile((const char *)(uintptr_t)(path));
-    File_Delete((const char *)(uintptr_t)(path));
+    Script_Compile(((const char *)igi_ptr((uintptr_t)((path)))));
+    File_Delete(((const char *)igi_ptr((uintptr_t)((path)))));
   }
   return;
 

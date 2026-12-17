@@ -17,8 +17,8 @@
 
 void WaterMesh_Open(void)
 {
-  globalData_00a84578 = Primitive_Register((const char *)(uintptr_t)(string_WaterMesh_0054f75c));
-  Primitive_SetHandler((int)(globalData_00a84578), (void *)(uintptr_t)(WaterMesh_Draw));
+  globalData_00a84578 = Primitive_Register(((const char *)igi_ptr((uintptr_t)((string_WaterMesh_0054f75c)))));
+  Primitive_SetHandler((int)(globalData_00a84578), ((void *)igi_ptr((uintptr_t)((WaterMesh_Draw)))));
   return;
 
 }

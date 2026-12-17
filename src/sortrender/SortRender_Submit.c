@@ -23,7 +23,7 @@ void SortRender_Submit(SortList * l)
   alloc = Frame_Alloc((int)(0x10));
   *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = globalData_00943e48;
   *((uint32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = length;
-  RenderQueue_Add((int)(0), (void *)(uintptr_t)(alloc));
+  RenderQueue_Add((int)(0), ((void *)igi_ptr((uintptr_t)((alloc)))));
   globalData_00a43e50 = 0;
   globalData_00a84a4c = 0;
   return;

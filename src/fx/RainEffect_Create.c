@@ -24,7 +24,7 @@ void RainEffect_Create(RainEffect * t)
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x2c)))) = 0x41a00000;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x30)))) = 0x3ea00000;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x34)))) = 0x3ea00000;
-  VarString_Init((VarString *)(uintptr_t)(task + 0x38));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((task + 0x38)))));
   return;
 
 }

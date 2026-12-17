@@ -27,9 +27,9 @@ void ParamCursor_Need(ParamCursor * c, int arg2)
   intValue1 = *count;
   if (0 < count2) {
     do {
-      arg = Script_HasArg((ScriptArgs *)(uintptr_t)(count[1]), (int)(intValue3 + intValue1));
+      arg = Script_HasArg(((ScriptArgs *)igi_ptr((uintptr_t)((count[1])))), (int)(intValue3 + intValue1));
       if (arg == 0) {
-        Error_Show((const char *)(uintptr_t)(string_Too_few_parameters_in_line_d_of_0054e03c), count[3], count[2]);
+        Error_Show(((const char *)igi_ptr((uintptr_t)((string_Too_few_parameters_in_line_d_of_0054e03c)))), count[3], count[2]);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );

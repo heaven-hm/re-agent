@@ -19,9 +19,9 @@ void EditRigidObj_Delete(EditRigidObj * o)
 {
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8)))) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8))))));
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8)))))))));
   }
-  Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(object));
+  Sector_RemoveObject(((RigidDynCubeObj *)igi_ptr((uintptr_t)((object)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x68)))),object);
   return;
 

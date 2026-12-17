@@ -18,13 +18,13 @@
 void SectorObject_Delete(SectorObject * so)
 {
   int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((so)))));
-  Sector_RemoveAllObjects((Sector *)(uintptr_t)(sectorObj));
-  Pool_Free((Pool *)(uintptr_t)(sectorObj + 0x130));
+  Sector_RemoveAllObjects(((Sector *)igi_ptr((uintptr_t)((sectorObj)))));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((sectorObj + 0x130)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0xe8)))) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0xe8))))));
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0xe8)))))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x148)))) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x148))))));
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x148)))))))));
   }
   return;
 

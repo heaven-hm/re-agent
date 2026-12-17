@@ -32,7 +32,7 @@ void ControlsMenu_LoadDefaults(ControlsMenu * cm)
       binding = ControlsMenu_FindBinding((int)(intValue5));
       key = ControlsMenu_FindKey
                         ((int)(*((uint32_t *)igi_ptr((uintptr_t)((defaultKeys + 4 + binding * 0xc))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((defaultKeys + 8 + binding * 0xc))))));
-      ControlsMenu_SetBinding((ControlsMenu *)(uintptr_t)(cameraMode), (int)(intValue5), (int)(key));
+      ControlsMenu_SetBinding(((ControlsMenu *)igi_ptr((uintptr_t)((cameraMode)))), (int)(intValue5), (int)(key));
       intValue5 = intValue5 + 1;
     } while (intValue5 < actionCount);
   }

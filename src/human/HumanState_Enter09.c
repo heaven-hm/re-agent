@@ -27,9 +27,9 @@ void HumanState_Enter09(HumanPlayerSM * sm, HumanPlayer * p)
   *(uint8_t *)(param2 + 0x33d) = 0;
   phase = (long double)Anim_GetPhase((BoneObj *)(uintptr_t)(intValue1), (int)(0));
   Human_PlayAnimSlot((Human *)(uintptr_t)(param2), (int)(*(uint32_t *)(param1 + 0x10)), (float)(0x3e4ccccd));
-  switch(igi_float_bits(*(uint32_t *)(param1 + 0xc))) {
-  case 1065353216u:
-  case 1092616192u:
+  switch(*(uint32_t *)(param1 + 0xc)) {
+  case 1:
+  case 10:
   case 0xb:
   case 0x14:
     length = (long double)Anim_GetLength((BoneObj *)(uintptr_t)(intValue1), (int)(0));

@@ -23,13 +23,13 @@ char IntroScreen_LoadSubtitles(void * arg1, const char * arg2)
 
   Script_RegisterFunction(string_MovieSubtitle_RegisterFont_00539508,MovieSubtitle_RegisterFont,movie,0);
   Script_RegisterFunction(string_MovieSubtitle_RegisterText_005394ec,MovieSubtitle_RegisterText,movie,0);
-  intValue1 = Script_Load((const char *)(uintptr_t)(path));
+  intValue1 = Script_Load(((const char *)igi_ptr((uintptr_t)((path)))));
   if (intValue1 != 0) {
-    Script_Run((Script *)(uintptr_t)(intValue1));
-    Script_Free((Script *)(uintptr_t)(intValue1));
+    Script_Run(((Script *)igi_ptr((uintptr_t)((intValue1)))));
+    Script_Free(((Script *)igi_ptr((uintptr_t)((intValue1)))));
   }
-  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MovieSubtitle_RegisterFont_00539508));
-  Script_UnregisterSymbol((const char *)(uintptr_t)(string_MovieSubtitle_RegisterText_005394ec));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_MovieSubtitle_RegisterFont_00539508)))));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_MovieSubtitle_RegisterText_005394ec)))));
   return (char)(1);
 
 }

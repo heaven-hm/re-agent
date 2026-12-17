@@ -18,7 +18,7 @@
 int Text_Height(Text * t)
 {
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  Text_GetHeight((Text *)(uintptr_t)(task));
+  Text_GetHeight(((Text *)igi_ptr((uintptr_t)((task)))));
   return (int)(0);
 
 }

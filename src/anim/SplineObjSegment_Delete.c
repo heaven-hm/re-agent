@@ -17,16 +17,16 @@
 
 void SplineObjSegment_Delete(SplineObjSegment * o)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   int32_t * ptrVal1;
   int32_t intValue2;
 
-  DynCube_Remove(*(uint32_t *)(object + 0xf0),object);
-  ptrVal1 = (int32_t *)(object + 0x5a0);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))),object);
+  ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((object + 0x5a0))));
   intValue2 = 2;
   do {
     if (*ptrVal1 != 0) {
-      Mem_Free((void *)(uintptr_t)(*ptrVal1));
+      Mem_Free(((void *)igi_ptr((uintptr_t)((*ptrVal1)))));
       *ptrVal1 = 0;
     }
     ptrVal1 = ptrVal1 + 2;

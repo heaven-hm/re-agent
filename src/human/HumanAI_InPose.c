@@ -24,7 +24,7 @@ char HumanAI_InPose(HumanAI * ai, int arg2)
     uint32_t poseTableGuest;
     int32_t *poseTable;
 
-    state = Human_GetState((Human *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(aiState + 0x14)))));
+    state = Human_GetState(((Human *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)(aiState + 0x14))))))));
 
     index = *((int32_t *)igi_ptr(
         (uintptr_t)(aiState + 0x3d38)

@@ -23,7 +23,7 @@ void Human_SetPosition(Human * h, double * pos)
 
   world = Game_GetWorld(human,position,*((uint32_t *)igi_ptr((uintptr_t)((human + 0xa0)))));
   DynCube_Move(world);
-  HumanView_UpdatePosition((HumanView *)(uintptr_t)((HumanView *)(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))))));
+  HumanView_UpdatePosition(((HumanView *)igi_ptr((uintptr_t)((((HumanView *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))))))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 2000)))) = *position;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7d4)))) = position[1];
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7d8)))) = position[2];

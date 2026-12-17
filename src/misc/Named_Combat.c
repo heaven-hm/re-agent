@@ -40,32 +40,32 @@ switchTable_0048ad77_caseD_7:
       return 0;
     }
     uintValue3 = AICombat_DecideFemale((HumanAI *)(uintptr_t)(param1), (CombatData *)(uintptr_t)(intValue1 + 8));
-    switch(igi_float_bits(uintValue3)) {
-    case 0u:
+    switch(uintValue3) {
+    case 0:
       AIAction_SetStep(param1,param2,0,Combat_Reload);
       return 0;
-    case 1065353216u:
+    case 1:
       AIAction_SetStep(param1,param2,0,AICombat_StandThrowGrenade);
       return 0;
-    case 1073741824u:
+    case 2:
       HumanAI_GetTargetPos((Vec3d *)(uintptr_t)(param1 + 0x3e88), (HumanAI *)(uintptr_t)(param1));
       AICombat_StartBurst((HumanAI *)(uintptr_t)(param1), (char)(*(uint8_t *)(intValue1 + 0x28)));
       *(uint8_t *)(intValue1 + 0x28) = 0;
       AIAction_SetStep(param1,param2,0,AICombat_StandFire);
       return 0;
-    case 1077936128u:
+    case 3:
       AIAction_SetStep(param1,param2,0,AICombat_StandCloseCombat);
       return 0;
-    case 1082130432u:
+    case 4:
       AIAction_SetStep(param1,param2,AICombat_EnterReposition,0);
       return 0;
-    case 1084227584u:
+    case 5:
       AIAction_SetStep(param1,param2,AICombat_EnterFollow,0);
       return 0;
-    case 1086324736u:
+    case 6:
       AIAction_SetStep(param1,param2,AICombat_EnterLookForTarget,0);
       return 0;
-    case 1088421888u:
+    case 7:
       goto switchTable_0048ad77_caseD_7;
     case 0xffffffff:
       Debug_Log(param1,0xffffffff,string_Waiting_for_patrol_command_00541738);

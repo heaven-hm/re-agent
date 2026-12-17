@@ -17,7 +17,7 @@
 
 void InputPort_Run(Task * t)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint8_t * uintPtr1;
   int32_t intValue2;
 
@@ -27,9 +27,9 @@ void InputPort_Run(Task * t)
   intValue2 = 0;
   uintPtr1 = &globalData_00bc20f0;
   do {
-    if (*(int32_t *)(uintPtr1 + -0x50) != 0) {
+    if (*((int32_t *)igi_ptr((uintptr_t)((uintPtr1 + -0x50)))) != 0) {
       globalData_00a5ef9c = intValue2;
-      Controller_Update((Controller *)(uintptr_t)(uintPtr1), (void *)(uintptr_t)(task));
+      Controller_Update(((Controller *)igi_ptr((uintptr_t)((uintPtr1)))), ((void *)igi_ptr((uintptr_t)((task)))));
     }
     uintPtr1 = uintPtr1 + 0xb0;
     intValue2 = intValue2 + 1;

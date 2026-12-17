@@ -18,7 +18,7 @@
 void Pool_Free(Pool * arg1)
 {
   uint32_t * pool = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  Mem_Free((void *)(uintptr_t)(*pool));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*pool)))));
   *pool = 0;
   return;
 

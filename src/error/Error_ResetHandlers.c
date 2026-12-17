@@ -19,7 +19,7 @@ void Error_ResetHandlers(void)
 {
   Error_SetHandler(0);
   Error_SetExitHandler(0);
-  Error_SetUnusedHandler((void *)(uintptr_t)(0));
+  Error_SetUnusedHandler(((void *)igi_ptr((uintptr_t)((0)))));
   Warning_SetHandler(0);
   Error_SetMessageBoxHandler(0);
   Error_SetUnusedFlag((int)(0));

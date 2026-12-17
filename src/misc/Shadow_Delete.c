@@ -18,7 +18,7 @@
 void Shadow_Delete(Shadow * sh)
 {
   int32_t shader = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sh)))));
-  Task_Delete((Task *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((shader + 0x74))))));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((shader + 0x74)))))))));
   return;
 
 }

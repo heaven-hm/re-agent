@@ -17,15 +17,15 @@
 
 IffNode * Iff_Parse(unsigned char * arg1)
 {
-  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t intValue1;
   uint32_t uintValue2;
 
   intValue1 = Iff_ReadLong(data);
   if (intValue1 == 0x464f524d) {
-    uintValue2 = Iff_ParseList((unsigned char *)(uintptr_t)(data), (int)(1), (IffNode *)(uintptr_t)(0));
-    return (IffNode *)igi_guest_ptr((uint32_t)(uintValue2));
+    uintValue2 = Iff_ParseList(((unsigned char *)igi_ptr((uintptr_t)((data)))), (int)(1), ((IffNode *)igi_ptr((uintptr_t)((0)))));
+    return ((IffNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(uintValue2)))));
   }
-  return (IffNode *)igi_guest_ptr((uint32_t)(0));
+  return ((IffNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

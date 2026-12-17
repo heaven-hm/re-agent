@@ -17,7 +17,7 @@
 
 unsigned int AreaActivate_GetMask(AreaActivate * a)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
   return (unsigned int)(*((uint32_t *)igi_ptr((uintptr_t)((valueA + 0xac)))));
 
 }

@@ -17,8 +17,8 @@
 
 void Lzss_Decompress(void * arg1, BitStream * in, uint8_t ** dst)
 {
-  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t input = (uint32_t)igi_guest_addr((const void *)(in));
+  uint32_t unused = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t input = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((in)))));
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   uint8_t uintValue1;
   int32_t alloc;
@@ -29,28 +29,28 @@ void Lzss_Decompress(void * arg1, BitStream * in, uint8_t ** dst)
   uint8_t * uintPtr7;
   uint8_t * uintPtr8;
 
-  uintPtr7 = (uint8_t *)*destination;
+  uintPtr7 = ((uint8_t *)igi_ptr((uintptr_t)(*destination)));
   alloc = Mem_Alloc(0x800,4);
   uintValue6 = 1;
   while( true ) {
-    while (intValue3 = BitStream_ReadBit((BitStream *)(uintptr_t)(input)), intValue3 != 0) {
-      uintValue1 = BitStream_ReadBits((BitStream *)(uintptr_t)(input), (int)(8));
+    while (intValue3 = BitStream_ReadBit(((BitStream *)igi_ptr((uintptr_t)((input))))), intValue3 != 0) {
+      uintValue1 = BitStream_ReadBits(((BitStream *)igi_ptr((uintptr_t)((input)))), (int)(8));
       *uintPtr7 = uintValue1;
       uintPtr7 = uintPtr7 + 1;
-      *(uint8_t *)(uintValue6 + alloc) = uintValue1;
+      *((uint8_t *)igi_ptr((uintptr_t)((uintValue6 + alloc)))) = uintValue1;
       uintValue6 = uintValue6 + 1 & 0x7ff;
     }
-    intValue3 = BitStream_ReadBits((BitStream *)(uintptr_t)(input), (int)(0xb));
+    intValue3 = BitStream_ReadBits(((BitStream *)igi_ptr((uintptr_t)((input)))), (int)(0xb));
     if (intValue3 == 0) break;
-    intValue4 = BitStream_ReadBits((BitStream *)(uintptr_t)(input), (int)(7));
+    intValue4 = BitStream_ReadBits(((BitStream *)igi_ptr((uintptr_t)((input)))), (int)(7));
     intValue5 = 0;
     uintPtr8 = uintPtr7;
     if (-1 < intValue4 + 2) {
       do {
         uintPtr7 = uintPtr8 + 1;
-        uintValue1 = *(uint8_t *)(alloc + (intValue3 + intValue5 & 0x7ffU));
+        uintValue1 = *((uint8_t *)igi_ptr((uintptr_t)((alloc + (intValue3 + intValue5 & 0x7ffU)))));
         *uintPtr8 = uintValue1;
-        *(uint8_t *)(uintValue6 + alloc) = uintValue1;
+        *((uint8_t *)igi_ptr((uintptr_t)((uintValue6 + alloc)))) = uintValue1;
         uintValue6 = uintValue6 + 1 & 0x7ff;
         intValue5 = intValue5 + 1;
         uintPtr8 = uintPtr7;
@@ -58,7 +58,7 @@ void Lzss_Decompress(void * arg1, BitStream * in, uint8_t ** dst)
     }
   }
   *destination = uintPtr7;
-  Mem_Free((void *)(uintptr_t)(alloc));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((alloc)))));
   return;
 
 }

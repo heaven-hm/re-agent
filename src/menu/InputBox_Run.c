@@ -57,18 +57,18 @@ void InputBox_Run(InputBox * ib)
             charPtr5 = charPtr5 + 1;
           } while (expr != '\0');
           intValue4 = ~type - 1;
-          switch(igi_float_bits(input)) {
-          case 3240099840u:
+          switch(input) {
+          case -10:
             *(int32_t *)(indexB + 0x1a0) = intValue4;
             break;
-          case 3239051264u:
+          case -9:
             *(uint32_t *)(indexB + 0x1a0) = 0;
             break;
-          case 3238002688u:
+          case -8:
             MenuManager_Resume((MenuManager *)(uintptr_t)(*(uint32_t *)(indexB + 0x44)));
             *(uint8_t *)(indexB + 0x195) = 0;
             break;
-          case 3235905536u:
+          case -7:
             MenuManager_Resume((MenuManager *)(uintptr_t)(*(uint32_t *)(indexB + 0x44)));
             *(uint8_t *)(indexB + 0x195) = 0;
             expr = VarString_HasExpr((VarString *)(uintptr_t)(indexB + 0x144));
@@ -76,27 +76,27 @@ void InputBox_Run(InputBox * ib)
               VarString_EvalReal((VarString *)(uintptr_t)(indexB + 0x144), (Task *)(uintptr_t)(indexB));
             }
             break;
-          case 3233808384u:
+          case -6:
             if (*(int32_t *)(indexB + 0x1a0) < intValue4) {
               InputBox_DeleteChar((InputBox *)(uintptr_t)(indexB), (int)(*(int32_t *)(indexB + 0x1a0)));
             }
             break;
-          case 3231711232u:
+          case -5:
             if (0 < *(int32_t *)(indexB + 0x1a0)) {
               InputBox_DeleteChar((InputBox *)(uintptr_t)(indexB), (int)(*(int32_t *)(indexB + 0x1a0) + -1));
             }
             break;
-          case 3229614080u:
-          case 3225419776u:
+          case -4:
+          case -3:
             break;
-          case 3221225472u:
+          case -2:
             input = *(int32_t *)(indexB + 0x1a0) + 1;
             if (intValue4 < input) {
               input = intValue4;
             }
             *(int32_t *)(indexB + 0x1a0) = input;
             break;
-          case 3212836864u:
+          case -1:
             type = *(int32_t *)(indexB + 0x1a0) - 1;
             *(uint32_t *)(indexB + 0x1a0) = type & ((int32_t)type < 0) - 1;
             break;

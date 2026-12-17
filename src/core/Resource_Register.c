@@ -20,7 +20,7 @@ Resource * Resource_Register(const char * arg1, int arg2, void * arg3)
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t size = (uint32_t)(arg2);
   uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
-  Resource_Create((const char *)(uintptr_t)(name), (const char *)(uintptr_t)(0), (void *)(uintptr_t)(data), (int)(size), (int)(3), (const int *)(uintptr_t)(0));
-  return (Resource *)igi_guest_ptr((uint32_t)(0));
+  Resource_Create(((const char *)igi_ptr((uintptr_t)((name)))), ((const char *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((data)))), (int)(size), (int)(3), ((const int *)igi_ptr((uintptr_t)((0)))));
+  return ((Resource *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

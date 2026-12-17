@@ -19,7 +19,7 @@ void Fence_DrawIcon(Fence * f, Task ** arg2)
 {
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   int32_t * human = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  StatusScreen_DrawActionIcon((StatusScreen *)(uintptr_t)(*human), (void *)(uintptr_t)(*human + 0x47c));
+  StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*human)))), ((void *)igi_ptr((uintptr_t)((*human + 0x47c)))));
   return;
 
 }

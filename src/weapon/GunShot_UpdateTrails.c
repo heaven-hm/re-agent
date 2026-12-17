@@ -17,42 +17,42 @@
 
 void GunShot_UpdateTrails(GunShot * s)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t intValue3;
 
   intValue3 = 0;
-  if (0 < *(int32_t *)(text + 0x9c)) {
-    ptrVal2 = (int32_t *)(text + 0x900);
-    if (*(int32_t *)(text + 0x9c) < 1) goto label_0047c5cd;
+  if (0 < *((int32_t *)igi_ptr((uintptr_t)((text + 0x9c))))) {
+    ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)((text + 0x900))));
+    if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x9c)))) < 1) goto label_0047c5cd;
 label_0047c580:
     do {
-      if (*(int32_t *)(*ptrVal2 + 0x34) == 0) {
-        if (*(int32_t *)(*ptrVal2 + 0xc0) != 0) {
-          GunShot_RemoveTrailPoly((GunShot *)(uintptr_t)(text), (int)(intValue3));
+      if (*((int32_t *)igi_ptr((uintptr_t)((*ptrVal2 + 0x34)))) == 0) {
+        if (*((int32_t *)igi_ptr((uintptr_t)((*ptrVal2 + 0xc0)))) != 0) {
+          GunShot_RemoveTrailPoly(((GunShot *)igi_ptr((uintptr_t)((text)))), (int)(intValue3));
         }
-        *(uint32_t *)(*ptrVal2 + 0x30) = 0;
-        intValue1 = *(int32_t *)(text + 0x9c) + -1;
-        *(int32_t *)(text + 0x9c) = intValue1;
-        *ptrVal2 = *(int32_t *)(text + 0x900 + intValue1 * 4);
-        *(uint32_t *)(text + 0x900 + *(int32_t *)(text + 0x9c) * 4) = 0;
-        if (intValue3 < *(int32_t *)(text + 0x9c)) goto label_0047c580;
+        *((uint32_t *)igi_ptr((uintptr_t)((*ptrVal2 + 0x30)))) = 0;
+        intValue1 = *((int32_t *)igi_ptr((uintptr_t)((text + 0x9c)))) + -1;
+        *((int32_t *)igi_ptr((uintptr_t)((text + 0x9c)))) = intValue1;
+        *ptrVal2 = *((int32_t *)igi_ptr((uintptr_t)((text + 0x900 + intValue1 * 4))));
+        *((uint32_t *)igi_ptr((uintptr_t)((text + 0x900 + *((int32_t *)igi_ptr((uintptr_t)((text + 0x9c)))) * 4)))) = 0;
+        if (intValue3 < *((int32_t *)igi_ptr((uintptr_t)((text + 0x9c))))) goto label_0047c580;
       }
 label_0047c5cd:
       intValue3 = intValue3 + 1;
       ptrVal2 = ptrVal2 + 1;
-    } while (intValue3 < *(int32_t *)(text + 0x9c));
+    } while (intValue3 < *((int32_t *)igi_ptr((uintptr_t)((text + 0x9c)))));
   }
   intValue3 = 0;
-  if (0 < *(int32_t *)(text + 0x9c)) {
-    ptrVal2 = (int32_t *)(text + 0x900);
+  if (0 < *((int32_t *)igi_ptr((uintptr_t)((text + 0x9c))))) {
+    ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)((text + 0x900))));
     do {
       intValue1 = *ptrVal2;
       ptrVal2 = ptrVal2 + 1;
       intValue3 = intValue3 + 1;
-      *(int32_t *)(intValue1 + 0x34) = *(int32_t *)(intValue1 + 0x34) + -1;
-    } while (intValue3 < *(int32_t *)(text + 0x9c));
+      *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x34)))) = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x34)))) + -1;
+    } while (intValue3 < *((int32_t *)igi_ptr((uintptr_t)((text + 0x9c)))));
   }
   return;
 

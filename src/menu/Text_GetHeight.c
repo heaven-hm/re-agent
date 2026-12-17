@@ -18,7 +18,7 @@
 int Text_GetHeight(Text * t)
 {
   uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
-  Grid_Height((Grid *)(uintptr_t)(*task));
+  Grid_Height(((Grid *)igi_ptr((uintptr_t)((*task)))));
   return (int)(0);
 
 }

@@ -17,7 +17,7 @@
 
 unsigned int Chunk_FormType(Chunk * c)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   if (count == 0) {
     return (unsigned int)(0);
   }

@@ -19,11 +19,11 @@ void Qvm_OpPushW(Qvm * vm)
 {
   int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
   if (*((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) == '\x04') {
-    Qvm_PushInt((Qvm *)(uintptr_t)(virtualMachine), (int)((int32_t)*(int16_t *)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) + 1)));
+    Qvm_PushInt(((Qvm *)igi_ptr((uintptr_t)((virtualMachine)))), (int)((int32_t)*(int16_t *)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) + 1)));
     virtualMachine[5] = virtualMachine[5] + 3;
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_Internal_error_00547c20));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Internal_error_00547c20)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

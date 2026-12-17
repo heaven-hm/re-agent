@@ -17,7 +17,7 @@
 
 void Qvm_OpNotImplemented(void)
 {
-  Error_Show((const char *)(uintptr_t)(string_Instruction_not_implemented_00547a64));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Instruction_not_implemented_00547a64)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

@@ -18,7 +18,7 @@
 int Text_GetWidth(Text * t)
 {
   uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
-  Grid_Width((Grid *)(uintptr_t)(*task));
+  Grid_Width(((Grid *)igi_ptr((uintptr_t)((*task)))));
   return (int)(0);
 
 }

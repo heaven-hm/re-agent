@@ -21,7 +21,7 @@ void SectorObject_SetModel(SectorObject * so, const char * arg2)
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t find;
 
-  find = VirModel_Find((const char *)(uintptr_t)(name));
+  find = VirModel_Find(((const char *)igi_ptr((uintptr_t)((name)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x6c)))) != find) {
     *((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x6c)))) = find;
     *((uint32_t *)igi_ptr((uintptr_t)((sectorObj + 0x18c)))) = 0;

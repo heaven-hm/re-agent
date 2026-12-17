@@ -18,7 +18,7 @@
 void Config_RemoveLanguageAlias(void)
 {
   if (globalData_00537b90 != '\0') {
-    Alias_Remove((const char *)(uintptr_t)(string_LANGUAGE_005382dc));
+    Alias_Remove(((const char *)igi_ptr((uintptr_t)((string_LANGUAGE_005382dc)))));
   }
   return;
 

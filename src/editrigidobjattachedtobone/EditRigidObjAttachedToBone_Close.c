@@ -18,7 +18,7 @@
 void EditRigidObjAttachedToBone_Close(void)
 {
   TaskType_Free((uint16_t)(globalData_00ba8084));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00ba8080));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00ba8080)))));
   return;
 
 }

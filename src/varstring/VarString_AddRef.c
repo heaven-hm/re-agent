@@ -17,8 +17,8 @@
 
 void VarString_AddRef(VarString * v, Task * arg2)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t intValue1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -34,8 +34,8 @@ void VarString_AddRef(VarString * v, Task * arg2)
       uintPtr3 = uintPtr3 + 1;
     } while (intValue1 < *((int32_t *)igi_ptr((uintptr_t)((vector + 0x4c)))));
   }
-  uintValue2 = TaskRef_Add((Task *)(uintptr_t)(task));
-  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc + *(int32_t *)(vector + 0x4c) * 4)))) = uintValue2;
+  uintValue2 = TaskRef_Add(((Task *)igi_ptr((uintptr_t)((task)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc + *((int32_t *)igi_ptr((uintptr_t)((vector + 0x4c)))) * 4)))) = uintValue2;
   *((int32_t *)igi_ptr((uintptr_t)((vector + 0x4c)))) = *((int32_t *)igi_ptr((uintptr_t)((vector + 0x4c)))) + 1;
   return;
 

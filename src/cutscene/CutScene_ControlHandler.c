@@ -21,7 +21,7 @@ void CutScene_ControlHandler(CutScene * c, int * arg2)
   uint32_t * tick = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *((uint32_t *)igi_ptr((uintptr_t)((count + 100)))) = *tick;
   *((uint8_t *)igi_ptr((uintptr_t)((count + 0x26c)))) = 1;
-  CutScene_Update((CutScene *)(uintptr_t)(count));
+  CutScene_Update(((CutScene *)igi_ptr((uintptr_t)((count)))));
   return;
 
 }

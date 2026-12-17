@@ -18,7 +18,7 @@
 void SimpointObj_Delete(SimpointObj * o)
 {
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  DynCube_ListRemove((Terrain *)(uintptr_t)(globalData_00a44344), (DynCubeObj *)(uintptr_t)(object), (int)(0));
+  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((globalData_00a44344)))), ((DynCubeObj *)igi_ptr((uintptr_t)((object)))), (int)(0));
   return;
 
 }

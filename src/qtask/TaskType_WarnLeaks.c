@@ -26,7 +26,7 @@ void TaskType_WarnLeaks(void)
   do {
     if (*charPtr2 != '\0') {
       name = TaskType_GetName((uint16_t)(intValue3));
-      Warning_Show((const char *)(uintptr_t)(string_QTasktype_s_not_deallocated_0053616c), name);
+      Warning_Show(((const char *)igi_ptr((uintptr_t)((string_QTasktype_s_not_deallocated_0053616c)))), name);
     }
     charPtr2 = charPtr2 + 0x30;
     intValue3 = intValue3 + 1;

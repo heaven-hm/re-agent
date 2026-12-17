@@ -128,8 +128,8 @@ char AICombat_TryNode(HumanAI * ai, GraphNode * arg2, char arg3, char arg4)
     if ((*(int32_t *)(step + 0x10) < *(int32_t *)(step + 0x18) * *(int32_t *)(step + 0x14)) &&
        ((check == '\0' || (charValue4 = AICombat_CanSeeFrom((GraphNode *)(uintptr_t)(node), (HumanAI *)(uintptr_t)(aiState)), charValue4 != '\0')))) {
       globalData_005c8bb8 = globalData_005c8bb8 + 1;
-      switch(igi_float_bits(globalData_005c8bb8)) {
-      case 1065353216u:
+      switch(globalData_005c8bb8) {
+      case 1:
         localVar_74 = 0;
         if (0 < *(int32_t *)(step + 0x18)) {
           do {
@@ -145,7 +145,7 @@ char AICombat_TryNode(HumanAI * ai, GraphNode * arg2, char arg3, char arg4)
           return (char)(0);
         }
         break;
-      case 1073741824u:
+      case 2:
         localVar_70 = 0.0;
         if (0 < *(int32_t *)(step + 0x14)) {
           do {
@@ -161,7 +161,7 @@ char AICombat_TryNode(HumanAI * ai, GraphNode * arg2, char arg3, char arg4)
           return (char)(0);
         }
         break;
-      case 1077936128u:
+      case 3:
         localVar_74 = *(int32_t *)(step + 0x18) - 1;
         if (-1 < (int32_t)localVar_74) {
           do {
@@ -179,7 +179,7 @@ char AICombat_TryNode(HumanAI * ai, GraphNode * arg2, char arg3, char arg4)
         break;
       default:
         globalData_005c8bb8 = 0;
-      case 0u:
+      case 0:
         localVar_70 = 0.0;
         if (0 < *(int32_t *)(step + 0x14)) {
           do {

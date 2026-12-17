@@ -62,32 +62,32 @@ switchTable_0048bcd8_caseD_7:
         return;
       }
       uintValue4 = AICombat_Decide((HumanAI *)(uintptr_t)(aiState), (CombatData *)(uintptr_t)(intValue5));
-      switch(igi_float_bits(uintValue4)) {
-      case 0u:
+      switch(uintValue4) {
+      case 0:
         AIAction_SetStep(aiState,valueA,0,Combat_Reload);
         return;
-      case 1065353216u:
+      case 1:
         AIAction_SetStep(aiState,valueA,0,AICombat_StandThrowGrenade);
         return;
-      case 1073741824u:
+      case 2:
         HumanAI_GetTargetPos((Vec3d *)(uintptr_t)(aiState + 0x3e88), (HumanAI *)(uintptr_t)(aiState));
         AICombat_StartBurst((HumanAI *)(uintptr_t)(aiState), (char)(*(uint8_t *)(intValue1 + 0x28)));
         *(uint8_t *)(intValue1 + 0x28) = 0;
         AIAction_SetStep(aiState,valueA,0,AICombat_StandFire);
         return;
-      case 1077936128u:
+      case 3:
         AIAction_SetStep(aiState,valueA,0,AICombat_StandCloseCombat);
         return;
-      case 1082130432u:
+      case 4:
         AIAction_SetStep(aiState,valueA,AICombat_EnterReposition,0);
         return;
-      case 1084227584u:
+      case 5:
         AIAction_SetStep(aiState,valueA,AICombat_EnterFollow,0);
         return;
-      case 1086324736u:
+      case 6:
         AIAction_SetStep(aiState,valueA,AICombat_EnterLookForTarget,0);
         return;
-      case 1088421888u:
+      case 7:
         goto switchTable_0048bcd8_caseD_7;
       case 0xffffffff:
         Debug_Log(aiState,0xffffffff,string_Waiting_for_patrol_command_00541738);

@@ -17,7 +17,7 @@
 
 void ModelLod_SaveTexAnimState(ModelLod * l, int * arg2)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t * uintPtr1;
   int32_t intValue2;
@@ -26,17 +26,17 @@ void ModelLod_SaveTexAnimState(ModelLod * l, int * arg2)
 
   if (out != (uint32_t *)0x0) {
     intValue4 = 0;
-    intValue2 = *(int32_t *)(length + 0xc);
-    if (0 < *(int32_t *)(intValue2 + 0x10)) {
+    intValue2 = *((int32_t *)igi_ptr((uintptr_t)((length + 0xc))));
+    if (0 < *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x10))))) {
       intValue3 = 0;
       do {
         intValue4 = intValue4 + 1;
-        uintPtr1 = (uint32_t *)(*(int32_t *)(intValue2 + 0x14) + 4 + intValue3);
+        uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x14)))) + 4 + intValue3))));
         intValue3 = intValue3 + 0x14;
         *out = *uintPtr1;
-        intValue2 = *(int32_t *)(length + 0xc);
+        intValue2 = *((int32_t *)igi_ptr((uintptr_t)((length + 0xc))));
         out = out + 1;
-      } while (intValue4 < *(int32_t *)(intValue2 + 0x10));
+      } while (intValue4 < *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x10)))));
     }
   }
   return;

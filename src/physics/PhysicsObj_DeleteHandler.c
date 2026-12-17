@@ -17,7 +17,7 @@
 
 void PhysicsObj_DeleteHandler(void)
 {
-  Error_Show((const char *)(uintptr_t)(string_PhysicsObj_delete_handler_must_b_0054e50c));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_PhysicsObj_delete_handler_must_b_0054e50c)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

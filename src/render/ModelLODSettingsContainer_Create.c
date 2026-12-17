@@ -21,12 +21,12 @@ void ModelLODSettingsContainer_Create(Task * t)
   int32_t intValue1;
 
   globalData_00a5efd4 = task;
-  Script_SetSymbolContext((const char *)(uintptr_t)(string_Task_New_00539abc), (void *)(uintptr_t)(task));
-  intValue1 = Script_Load((const char *)(uintptr_t)(string_LOCAL_lod_qsc_0054dc20));
+  Script_SetSymbolContext(((const char *)igi_ptr((uintptr_t)((string_Task_New_00539abc)))), ((void *)igi_ptr((uintptr_t)((task)))));
+  intValue1 = Script_Load(((const char *)igi_ptr((uintptr_t)((string_LOCAL_lod_qsc_0054dc20)))));
   if (intValue1 != 0) {
     ScriptInit(string_LOCAL_lod_qsc_0054dc20,1,0,0);
-    Script_Run((Script *)(uintptr_t)(intValue1));
-    Script_Free((Script *)(uintptr_t)(intValue1));
+    Script_Run(((Script *)igi_ptr((uintptr_t)((intValue1)))));
+    Script_Free(((Script *)igi_ptr((uintptr_t)((intValue1)))));
   }
   return;
 

@@ -17,6 +17,6 @@
 
 uint32_t Script_RegisterFunction(uint32_t name, uint32_t callback, uint32_t data, uint32_t argc)
 {
-  Script_RegisterSymbol((const char *)(uintptr_t)(name), (void *)(uintptr_t)(callback), (void *)(uintptr_t)(data), (int)(argc), (int)(1), (int)(0), (int)(0));
+  Script_RegisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((void *)igi_ptr((uintptr_t)((callback)))), ((void *)igi_ptr((uintptr_t)((data)))), (int)(argc), (int)(1), (int)(0), (int)(0));
   return 0;
 }
