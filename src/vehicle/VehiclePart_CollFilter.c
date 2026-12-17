@@ -3,7 +3,7 @@
  *
  * Name      : VehiclePart_CollFilter
  * Module    : vehicle
- * Signature : void VehiclePart_CollFilter(Task * t, SightFilter * f)
+ * Signature : void VehiclePart_CollFilter(Task * task, SightFilter * filterMessage)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,17 +14,21 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "vehicle.h"
+#include "../us_guest_types.h"
 
-void VehiclePart_CollFilter(Task * t, SightFilter * f)
+void VehiclePart_CollFilter(Task * task, SightFilter * filterMessage)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint8_t * filePtr = (uint8_t *)igi_ptr((uintptr_t)(f));
-  if (((*((int32_t *)igi_ptr((uintptr_t)((filePtr + 8)))) == task) || (*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0xc)))) == task)) ||
-     (*((int32_t *)igi_ptr((uintptr_t)((task + 0x130)))) == *((int32_t *)igi_ptr((uintptr_t)((filePtr + 8)))))) {
-    *filePtr = 0;
+  GuestDetectMsg *filter = (GuestDetectMsg *)igi_ptr((uintptr_t)(filterMessage));
+  GuestVehiclePart *part = (GuestVehiclePart *)igi_ptr((uintptr_t)(task));
+  uint32_t taskAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(task))));
+
+  if (filter->a == taskAddress ||
+      filter->b == taskAddress ||
+      part->owner == filter->a) {
+    filter->visible = 0;
     return;
   }
-  *filePtr = 1;
+  filter->visible = 1;
   return;
 
 }

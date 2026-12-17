@@ -758,6 +758,25 @@ typedef struct GuestSkip3Filter {
 } GuestSkip3Filter;
 _Static_assert(offsetof(GuestSkip3Filter, excluded) == 0x04, "GuestSkip3Filter.excluded");
 
+typedef struct GuestMissileFilter {
+    uint8_t visible;                /* 0x00 */
+    uint8_t pad01[3];
+    uint32_t skip[3];               /* 0x04 missile, 0x08 owner, 0x0C target */
+} GuestMissileFilter;
+_Static_assert(offsetof(GuestMissileFilter, skip) == 0x04, "GuestMissileFilter.skip");
+
+typedef struct GuestTaskType {
+    uint8_t prefix[0x1C];
+    uint16_t type;                  /* 0x1C */
+} GuestTaskType;
+_Static_assert(offsetof(GuestTaskType, type) == 0x1C, "GuestTaskType.type");
+
+typedef struct GuestVehiclePart {
+    uint8_t prefix[0x130];
+    uint32_t owner;                 /* 0x130 */
+} GuestVehiclePart;
+_Static_assert(offsetof(GuestVehiclePart, owner) == 0x130, "GuestVehiclePart.owner");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
