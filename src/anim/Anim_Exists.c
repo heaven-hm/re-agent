@@ -14,20 +14,30 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "anim.h"
+#include "../us_guest_types.h"
 
 int Anim_Exists(BoneObj * obj, int arg2, int id)
 {
-  int32_t * object = (int32_t *)igi_ptr((uintptr_t)(obj));
   int32_t bone = (int32_t)(arg2);
   int32_t itemId = (int32_t)(id);
-  int32_t intValue1;
 
-  if ((((object != (int32_t *)0x0) && (intValue1 = *object, object[2] != 0)) && (-1 < bone)) &&
-     (bone < (int32_t)(&globalData_00a542f0)[intValue1 * 3])) {
-    if (((&globalData_00a53914)[intValue1 * 10] != 0) && (itemId < (int32_t)(&globalData_00a53914)[intValue1 * 10])) {
-      return (int)(*(int32_t *)((&globalData_00a538f4)[intValue1 * 10] + itemId * 4) != 0);
-    }
+  if (obj == (BoneObj *)0x0) {
+    return (int)(false);
   }
-  return (int)(false);
-
+  GuestBoneObj *object = (GuestBoneObj *)igi_ptr((uintptr_t)(obj));
+  if (object->bones == 0 || bone < 0) {
+    return (int)(false);
+  }
+  GuestSkeleton *skeleton = (GuestSkeleton *)igi_ptr((uintptr_t)(US_SKELETONS_BASE +
+                                                               (uint32_t)object->skel * sizeof(GuestSkeleton)));
+  if (bone >= skeleton->count) {
+    return (int)(false);
+  }
+  GuestAnimSet *set = (GuestAnimSet *)igi_ptr((uintptr_t)(US_ANIM_SETS_BASE +
+                                                         (uint32_t)object->skel * sizeof(GuestAnimSet)));
+  if (set->count == 0 || itemId >= set->count) {
+    return (int)(false);
+  }
+  uint32_t byId = *((uint32_t *)igi_ptr((uintptr_t)(set->byId + (uint32_t)itemId * 4u)));
+  return (int)(byId != 0);
 }

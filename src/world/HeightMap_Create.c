@@ -14,53 +14,35 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
 void HeightMap_Create(HeightMap * hm)
 {
-  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
-  uint32_t uintValue1;
-
-  uintValue1 = globalData_00a44344;
-  *(uint32_t *)(hitMask + 0xc0) = 0xffffffff;
-  *(uint32_t *)(hitMask + 0xf8) = 0xffffffff;
-  *(uint32_t *)(hitMask + 0x68) = uintValue1;
-  *(uint8_t *)(hitMask + 0xdf) = 1;
-  *(uint8_t *)(hitMask + 0xe1) = 1;
-  *(uint32_t *)(hitMask + 0x70) = 0;
-  *(uint32_t *)(hitMask + 0x78) = 0;
-  *(uint32_t *)(hitMask + 0x80) = 0;
-  *(uint32_t *)(hitMask + 0x88) = 0;
-  *(uint32_t *)(hitMask + 0x90) = 0;
-  *(uint32_t *)(hitMask + 0x98) = 0;
-  *(uint32_t *)(hitMask + 0xa0) = 0;
-  *(uint32_t *)(hitMask + 0xa8) = 0;
-  *(uint32_t *)(hitMask + 0xb0) = 0;
-  *(uint32_t *)(hitMask + 0x74) = 0;
-  *(uint32_t *)(hitMask + 0x7c) = 0;
-  *(uint32_t *)(hitMask + 0x84) = 0;
-  *(uint32_t *)(hitMask + 0x8c) = 0;
-  *(uint32_t *)(hitMask + 0x94) = 0;
-  *(uint32_t *)(hitMask + 0x9c) = 0;
-  *(uint32_t *)(hitMask + 0xa4) = 0;
-  *(uint32_t *)(hitMask + 0xac) = 0;
-  *(uint32_t *)(hitMask + 0xb4) = 0;
-  *(uint32_t *)(hitMask + 0xb8) = 0xc;
-  *(uint32_t *)(hitMask + 0xbc) = 0xff;
-  *(uint32_t *)(hitMask + 0xc4) = 0;
-  *(uint8_t *)(hitMask + 0xdc) = 0;
-  *(uint32_t *)(hitMask + 0xe4) = 0x80;
-  *(uint8_t *)(hitMask + 0xdd) = 0;
-  *(uint8_t *)(hitMask + 0xe0) = 0;
-  *(uint32_t *)(hitMask + 0xec) = 0;
-  *(uint8_t *)(hitMask + 0xde) = 0;
-  *(uint32_t *)(hitMask + 0xfc) = 0;
-  *(uint32_t *)(hitMask + 0xf0) = 0;
-  *(uint32_t *)(hitMask + 0xf4) = 0;
-  *(uint32_t *)(hitMask + 0xd0) = 8;
-  *(uint32_t *)(hitMask + 0xd4) = 7;
-  *(uint32_t *)(hitMask + 0xd8) = 7;
-  *(uint8_t *)(hitMask + 0xe2) = 0;
-  Random_Seed((Random *)(uintptr_t)(&globalData_00a7b138), (unsigned int)(0x19111911));
+  GuestHeightMap *h = (GuestHeightMap *)igi_ptr((uintptr_t)(hm));
+  h->lastHmp = -1;
+  h->slot = -1;
+  h->world = globalData_00a44344;
+  h->moved = 1;
+  h->dropToGround = 1;
+  h->place.x = h->place.y = h->place.z = 0.0;
+  h->min.x = h->min.y = h->min.z = 0.0;
+  h->max.x = h->max.y = h->max.z = 0.0;
+  h->shift = 12;
+  h->hmpIndex = 0xFF;
+  h->unkC4 = 0;
+  h->exclusive = 0;
+  h->size = 0x80;
+  h->unkDD = 0;
+  h->isChild = 0;
+  h->unkEC = 0;
+  h->shared = 0;
+  h->children = 0;
+  h->unkF0 = 0;
+  h->unkF4 = 0;
+  h->unkD0 = 8;
+  h->unkD4 = 7;
+  h->unkD8 = 7;
+  h->unkE2 = 0;
+  Random_Seed(((Random *)igi_ptr((uintptr_t)(US_HEIGHTMAP_RANDOM_BASE))), (unsigned int)(0x19111911));
   return;
-
 }

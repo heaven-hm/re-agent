@@ -18,6 +18,6 @@
 const char * Device_GetName(int arg1)
 {
   int32_t dev = (int32_t)(arg1);
-  return (const char *)(&globalData_0094372c + dev * 0x8c);
+  return ((const char *)igi_ptr((uintptr_t)((&globalData_0094372c + dev * 0x8c))));
 
 }

@@ -20,8 +20,8 @@ Task * Task_FindById(int id)
   int32_t itemId = (int32_t)(id);
   if (((itemId < 0) || (0xfff < itemId)) ||
      (((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a71890)[itemId]))) == (uint32_t *)0x0)) {
-    return (Task *)igi_guest_ptr((uint32_t)(0));
+    return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }
-  return (Task *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a71890)[itemId])))));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a71890)[itemId]))))))));
 
 }

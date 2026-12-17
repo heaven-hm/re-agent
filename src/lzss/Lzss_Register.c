@@ -17,7 +17,7 @@
 
 void Lzss_Register(void)
 {
-  Codec_Register((int)(0), (Codec *)(uintptr_t)(&globalData_0054f778));
+  Codec_Register((int)(0), ((Codec *)igi_ptr((uintptr_t)((&globalData_0054f778)))));
   return;
 
 }

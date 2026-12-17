@@ -14,18 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "anim.h"
+#include "../us_guest_types.h"
 
 void BoneObj_FreeSkeleton(int arg1)
 {
-  int32_t skel = (int32_t)(arg1);
-  if ((&globalData_00a542f0)[skel * 3] != 0) {
-    Mem_Free((void *)(uintptr_t)((&globalData_00a542f4)[skel * 3]));
-    (&globalData_00a542f4)[skel * 3] = 0;
-    Mem_Free((void *)(uintptr_t)((&globalData_00a542f8)[skel * 3]));
-    (&globalData_00a542f0)[skel * 3] = 0;
-    (&globalData_00a542f4)[skel * 3] = 0;
-    (&globalData_00a542f8)[skel * 3] = 0;
+  GuestSkeleton *s = (GuestSkeleton *)igi_ptr((uintptr_t)(US_SKELETONS_BASE + (uint32_t)arg1 * sizeof(GuestSkeleton)));
+  if (s->count != 0) {
+    Mem_Free(((void *)igi_ptr((uintptr_t)(s->parents))));
+    s->parents = 0;
+    Mem_Free(((void *)igi_ptr((uintptr_t)(s->offsets))));
+    s->count = 0;
+    s->parents = 0;
+    s->offsets = 0;
   }
-  return;
-
 }

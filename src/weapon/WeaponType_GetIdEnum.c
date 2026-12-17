@@ -17,6 +17,6 @@
 
 void * WeaponType_GetIdEnum(void)
 {
-  return (void *)(&globalData_0056e228);
+  return ((void *)igi_ptr((uintptr_t)((&globalData_0056e228))));
 
 }

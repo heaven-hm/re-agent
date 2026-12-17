@@ -18,6 +18,6 @@
 const char * TaskType_GetName(uint16_t arg1)
 {
   uint32_t type = (uint32_t)(arg1);
-  return (const char *)igi_guest_ptr((uint32_t)((&globalData_00af5ee0)[(type & 0xffff) * 0xc]));
+  return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)((&globalData_00af5ee0)[(type & 0xffff) * 0xc])))));
 
 }

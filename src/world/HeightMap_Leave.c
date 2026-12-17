@@ -17,17 +17,17 @@
 
 void HeightMap_Leave(HeightMap * hm)
 {
-  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
+  int32_t hitMask = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hm)))));
   int32_t intValue1;
   int32_t intValue2;
 
-  if (*(int32_t *)(hitMask + 0xe8) != 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xe8)))) != 0) {
     globalData_00ba2058 = 0;
     intValue1 = globalData_00b97df4 + -1;
     intValue2 = globalData_00b97df4 + -2;
     globalData_00b97df4 = intValue1;
     if (-1 < intValue2) {
-      globalData_00ba2058 = *(uint32_t *)(&globalData_00b97d40 + intValue2 * 4);
+      globalData_00ba2058 = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00b97d40 + intValue2 * 4))));
     }
   }
   return;

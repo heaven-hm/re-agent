@@ -21,12 +21,12 @@ void NodeGrid_Release(NodeGrid * g, int x, int y)
   uint32_t coordX = (uint32_t)(x);
   uint32_t coordY = (uint32_t)(y);
   group[4] = group[4] + -1;
-  NodeGrid_Stamp((NodeGrid *)(uintptr_t)(group), (int)(coordX), (int)(coordY), (char)(0));
+  NodeGrid_Stamp(((NodeGrid *)igi_ptr((uintptr_t)((group)))), (int)(coordX), (int)(coordY), (char)(0));
   if (group[4] == 0) {
-    List_Remove((Node *)(uintptr_t)(group));
+    List_Remove(((Node *)igi_ptr((uintptr_t)((group)))));
     group[1] = 0;
     *group = 0;
-    List_AddTail((List *)(uintptr_t)(&globalData_0058a9e8), (Node *)(uintptr_t)(group));
+    List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_0058a9e8)))), ((Node *)igi_ptr((uintptr_t)((group)))));
   }
   return;
 

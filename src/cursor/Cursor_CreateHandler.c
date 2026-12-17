@@ -17,16 +17,16 @@
 
 void Cursor_CreateHandler(Cursor * c, void * owner)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(c));
-  uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(owner));
-  *(uint32_t *)(param1 + 0x20) = param2;
-  *(uint32_t *)(param1 + 0x34) = 0;
-  *(uint32_t *)(param1 + 0x24) = 0x140;
-  *(uint32_t *)(param1 + 0x28) = 0xf0;
-  *(uint32_t *)(param1 + 0x2c) = 0xfffffffe;
-  *(uint32_t *)(param1 + 0x30) = 0;
-  *(uint32_t *)(param1 + 0x38) = 0;
-  *(uint32_t *)(param1 + 0x3c) = 0;
+  int32_t param1 = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  uint32_t param2 = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((owner)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x20)))) = param2;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x34)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x24)))) = 0x140;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x28)))) = 0xf0;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x2c)))) = 0xfffffffe;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x30)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x38)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x3c)))) = 0;
   return;
 
 }

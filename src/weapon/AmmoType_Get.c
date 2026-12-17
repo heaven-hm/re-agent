@@ -18,6 +18,6 @@
 AmmoType * AmmoType_Get(int i)
 {
   int32_t index = (int32_t)(i);
-  return (AmmoType *)(&globalData_005be3e0 + index * 0x168);
+  return ((AmmoType *)igi_ptr((uintptr_t)((&globalData_005be3e0 + index * 0x168))));
 
 }

@@ -17,6 +17,6 @@
 
 PlayerProfile * Profile_GetActive(void)
 {
-  return (PlayerProfile *)(&globalData_00bc2388 + globalData_00bc2384 * 0x564);
+  return ((PlayerProfile *)igi_ptr((uintptr_t)((&globalData_00bc2388 + globalData_00bc2384 * 0x564))));
 
 }

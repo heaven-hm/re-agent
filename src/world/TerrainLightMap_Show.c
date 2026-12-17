@@ -17,25 +17,25 @@
 
 void TerrainLightMap_Show(TerrainLightMap * lm)
 {
-  int32_t lightmap = (int32_t)igi_guest_addr((const void *)(lm));
+  int32_t lightmap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lm)))));
   char running;
 
   running = Level_IsRunning();
   if (running == '\0') {
-    if (*(int32_t *)(lightmap + 0x108) != 0) {
-      *(uint32_t *)(lightmap + 0xe0) = 1;
-      *(uint32_t *)(&globalData_00b97b20 + globalData_00b97d24 * 4) = *(uint32_t *)(lightmap + 0xd8);
+    if (*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0x108)))) != 0) {
+      *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xe0)))) = 1;
+      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00b97b20 + globalData_00b97d24 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd8))));
       globalData_00b97d24 = globalData_00b97d24 + 1;
       return;
     }
   }
-  else if (*(int32_t *)(lightmap + 0x108) != 0) {
-    *(uint32_t *)(lightmap + 0xe0) = 1;
-    *(uint32_t *)(&globalData_00b97b20 + globalData_00b97d24 * 4) = *(uint32_t *)(lightmap + 0xd8);
+  else if (*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0x108)))) != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xe0)))) = 1;
+    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00b97b20 + globalData_00b97d24 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd8))));
     globalData_00b97d24 = globalData_00b97d24 + 1;
     return;
   }
-  *(uint32_t *)(lightmap + 0xe0) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xe0)))) = 0;
   return;
 
 }

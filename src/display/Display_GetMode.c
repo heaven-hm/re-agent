@@ -17,6 +17,6 @@
 
 DisplayMode * Display_GetMode(void)
 {
-  return (DisplayMode *)(&globalData_00c28b40);
+  return ((DisplayMode *)igi_ptr((uintptr_t)((&globalData_00c28b40))));
 
 }

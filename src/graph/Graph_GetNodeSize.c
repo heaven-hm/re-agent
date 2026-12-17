@@ -17,20 +17,20 @@
 
 int Graph_GetNodeSize(Graph * g)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   int16_t * shortPtr1;
   int32_t intValue2;
 
   intValue2 = 0;
   shortPtr1 = &globalData_00a77228;
   do {
-    if (*(int16_t *)(group + 0x1c) == *shortPtr1) {
+    if (*((int16_t *)igi_ptr((uintptr_t)((group + 0x1c)))) == *shortPtr1) {
       return (int)((&globalData_00a7722c)[intValue2 * 2]);
     }
     shortPtr1 = shortPtr1 + 4;
     intValue2 = intValue2 + 1;
   } while ((int32_t)shortPtr1 < 0xa77248);
-  Error_Show((const char *)(uintptr_t)(string_Undefined_GraphNodeDataSize_0054e390));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Undefined_GraphNodeDataSize_0054e390)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

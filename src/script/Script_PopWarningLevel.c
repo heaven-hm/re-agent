@@ -22,7 +22,7 @@ void Script_PopWarningLevel(void)
     globalData_00a9659c = globalData_00a9659c + 1;
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_Script_Stack_overflow_00547328));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Script_Stack_overflow_00547328)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

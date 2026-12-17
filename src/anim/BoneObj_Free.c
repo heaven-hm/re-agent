@@ -14,34 +14,30 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "anim.h"
+#include "../us_guest_types.h"
 
 void BoneObj_Free(BoneObj * o)
 {
-  int32_t * object = (int32_t *)igi_ptr((uintptr_t)(o));
-  int32_t intValue1;
-  int32_t intValue2;
-  int32_t intValue3;
-
-  intValue2 = 0;
-  if (0 < (int32_t)(&globalData_00a542f0)[*object * 3]) {
-    intValue3 = 0;
-    do {
-      intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue3 + 0x80 + object[2]))));
-      if (intValue1 != 0) {
-        BoneObj_DeleteBlendNode((BlendNode *)(uintptr_t)(intValue1));
+  GuestBoneObj *object = (GuestBoneObj *)igi_ptr((uintptr_t)(o));
+  GuestSkeleton *skeleton = (GuestSkeleton *)igi_ptr((uintptr_t)(US_SKELETONS_BASE +
+                                                               (uint32_t)object->skel * sizeof(GuestSkeleton)));
+  int32_t count = skeleton->count;
+  if (count > 0) {
+    uint32_t bones = object->bones;
+    for (int32_t i = 0; i < count; i++) {
+      uint32_t bone = bones + (uint32_t)i * 0x84u;
+      uint32_t *node = (uint32_t *)igi_ptr((uintptr_t)(bone + 0x80u));
+      if (*node != 0) {
+        BoneObj_DeleteBlendNode((BlendNode *)igi_ptr((uintptr_t)(*node)));
       }
-      intValue2 = intValue2 + 1;
-      *((uint32_t *)igi_ptr((uintptr_t)((intValue3 + 0x80 + object[2])))) = 0;
-      intValue3 = intValue3 + 0x84;
-    } while (intValue2 < (int32_t)(&globalData_00a542f0)[*object * 3]);
+      *((uint32_t *)igi_ptr((uintptr_t)(bone + 0x80u))) = 0;
+    }
   }
-  if (object[2] != 0) {
-    Mem_Free((void *)(uintptr_t)(object[2]));
-    object[2] = 0;
+  if (object->bones != 0) {
+    Mem_Free(((void *)igi_ptr((uintptr_t)(object->bones))));
+    object->bones = 0;
   }
-  *object = 0;
-  object[1] = 0;
-  object[2] = 0;
-  return;
-
+  object->skel = 0;
+  object->unk4 = 0;
+  object->bones = 0;
 }

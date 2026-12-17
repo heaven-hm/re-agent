@@ -17,21 +17,21 @@
 
 uint32_t CutScene_Cleanup(int32_t param1)
 {
-  if (*(int32_t *)(param1 + 0x260) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(param1 + 0x260)));
-    *(uint32_t *)(param1 + 0x260) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x260)))) != 0) {
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x260)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x260)))) = 0;
   }
-  if (*(int32_t *)(param1 + 0x25c) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(param1 + 0x25c)));
-    *(uint32_t *)(param1 + 0x25c) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x25c)))) != 0) {
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x25c)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x25c)))) = 0;
   }
-  if (*(int32_t *)(param1 + 0x264) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(param1 + 0x264)));
-    *(uint32_t *)(param1 + 0x264) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x264)))) != 0) {
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x264)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x264)))) = 0;
   }
-  if (*(int32_t *)(param1 + 0x268) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*(int32_t *)(param1 + 0x268)));
-    *(uint32_t *)(param1 + 0x268) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x268)))) != 0) {
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x268)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x268)))) = 0;
   }
   return 0;
 }

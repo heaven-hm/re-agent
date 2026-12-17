@@ -17,6 +17,6 @@
 
 ComputerRes * ComputerRes_Get(void)
 {
-  return (ComputerRes *)(&globalData_005bddb0);
+  return ((ComputerRes *)igi_ptr((uintptr_t)((&globalData_005bddb0))));
 
 }

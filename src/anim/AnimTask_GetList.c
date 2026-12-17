@@ -17,6 +17,6 @@
 
 void * AnimTask_GetList(void)
 {
-  return (void *)(&globalData_00a76c28);
+  return ((void *)igi_ptr((uintptr_t)((&globalData_00a76c28))));
 
 }

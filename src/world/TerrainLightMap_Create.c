@@ -17,7 +17,7 @@
 
 void TerrainLightMap_Create(TerrainLightMap * lm)
 {
-  int32_t lightmap = (int32_t)igi_guest_addr((const void *)(lm));
+  int32_t lightmap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lm)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -66,7 +66,7 @@ void TerrainLightMap_Create(TerrainLightMap * lm)
   *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xcd)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd4)))) = 0x40;
   *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x108)))) = 0;
-  Random_Seed((Random *)(uintptr_t)(&globalData_00a76cd0), (unsigned int)(0x19111911));
+  Random_Seed(((Random *)igi_ptr((uintptr_t)((&globalData_00a76cd0)))), (unsigned int)(0x19111911));
   return;
 
 }

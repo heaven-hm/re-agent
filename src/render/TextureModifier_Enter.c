@@ -17,20 +17,20 @@
 
 void TextureModifier_Enter(TextureModifier * tm)
 {
-  int32_t timer = (int32_t)igi_guest_addr((const void *)(tm));
-  if ((*(int32_t *)(timer + 0xbc) < 0) ||
-     (*(int32_t *)(*(int32_t *)(*(int32_t *)(timer + 0x68) + 0xdcc) + *(int32_t *)(timer + 0xbc) * 0xc) == 0)) {
-    *(uint32_t *)(timer + 0xdc) = 0;
+  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tm)))));
+  if ((*((int32_t *)igi_ptr((uintptr_t)((timer + 0xbc)))) < 0) ||
+     (*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((timer + 0x68)))) + 0xdcc)))) + *((int32_t *)igi_ptr((uintptr_t)((timer + 0xbc)))) * 0xc)))) == 0)) {
+    *((uint32_t *)igi_ptr((uintptr_t)((timer + 0xdc)))) = 0;
     return;
   }
   if (globalData_00b97df8 < 0x14) {
-    *(uint32_t *)(timer + 0xdc) = 1;
-    *(uint32_t *)(&globalData_00b97da0 + globalData_00b97df8 * 4) = *(uint32_t *)(timer + 0xe4);
-    globalData_00ba5060 = globalData_00ba5060 << 8 | *(int32_t *)(timer + 0xe4) + 1U;
+    *((uint32_t *)igi_ptr((uintptr_t)((timer + 0xdc)))) = 1;
+    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00b97da0 + globalData_00b97df8 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((timer + 0xe4))));
+    globalData_00ba5060 = globalData_00ba5060 << 8 | *((int32_t *)igi_ptr((uintptr_t)((timer + 0xe4)))) + 1U;
     globalData_00b97df8 = globalData_00b97df8 + 1;
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_Too_many_items_in_texture_modifi_0054e778));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Too_many_items_in_texture_modifi_0054e778)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

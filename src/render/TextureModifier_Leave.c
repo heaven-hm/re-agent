@@ -17,17 +17,17 @@
 
 void TextureModifier_Leave(TextureModifier * tm)
 {
-  int32_t timer = (int32_t)igi_guest_addr((const void *)(tm));
+  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tm)))));
   int32_t intValue1;
   int32_t intValue2;
 
-  if (*(int32_t *)(timer + 0xdc) != 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((timer + 0xdc)))) != 0) {
     intValue1 = globalData_00b97df8 + -1;
     intValue2 = globalData_00b97df8 + -5;
     globalData_00ba5060 = globalData_00ba5060 >> 8;
     globalData_00b97df8 = intValue1;
     if (-1 < intValue2) {
-      globalData_00ba5060 = globalData_00ba5060 | *(int32_t *)(&globalData_00b97da0 + intValue2 * 4) * 0x1000000 + 1U;
+      globalData_00ba5060 = globalData_00ba5060 | *((int32_t *)igi_ptr((uintptr_t)((&globalData_00b97da0 + intValue2 * 4)))) * 0x1000000 + 1U;
     }
   }
   return;

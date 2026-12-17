@@ -17,6 +17,6 @@
 
 char * AppContext_GetCountry(void)
 {
-  return (char *)(&globalData_005c8c20);
+  return ((char *)igi_ptr((uintptr_t)((&globalData_005c8c20))));
 
 }

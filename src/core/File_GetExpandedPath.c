@@ -17,6 +17,6 @@
 
 char * File_GetExpandedPath(void)
 {
-  return (char *)(&globalData_00943a18);
+  return ((char *)igi_ptr((uintptr_t)((&globalData_00943a18))));
 
 }
