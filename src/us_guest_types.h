@@ -918,6 +918,19 @@ typedef struct GuestGameScreen {
 } GuestGameScreen;
 _Static_assert(offsetof(GuestGameScreen, view) == 0x24, "GuestGameScreen.view");
 
+/* props/wire.c Wire guest layout (0x138). */
+typedef struct GuestWire {
+    uint8_t prefix0[0x130];
+    uint8_t isInUse;                /* 0x130 */
+    uint8_t isLastInUse;            /* 0x131 */
+    uint8_t registered;             /* 0x132 */
+    uint8_t unk133[5];
+} GuestWire;
+_Static_assert(sizeof(GuestWire) == 0x138, "GuestWire");
+_Static_assert(offsetof(GuestWire, isInUse) == 0x130, "GuestWire.isInUse");
+_Static_assert(offsetof(GuestWire, isLastInUse) == 0x131, "GuestWire.isLastInUse");
+_Static_assert(offsetof(GuestWire, registered) == 0x132, "GuestWire.registered");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
