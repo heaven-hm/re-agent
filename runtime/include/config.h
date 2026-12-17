@@ -29,6 +29,11 @@ typedef enum {
     RT_CAT_RESOURCE,
     RT_CAT_MEMORY,
     RT_CAT_AUDIO,
+    RT_CAT_PLAYER,
+    RT_CAT_MOVEMENT,
+    RT_CAT_PHYSICS,
+    RT_CAT_COLLISION,
+    RT_CAT_ANIMATION,
     RT_CAT_COUNT
 } RtLogCat;
 
@@ -36,8 +41,8 @@ typedef enum {
 
 typedef enum {
     RT_EXEC_ORIGINAL = 0,   /* original guest x86 only */
-    RT_EXEC_HYBRID = 1,     /* verified native C11 + guest x86 fallback */
-    RT_EXEC_NATIVE = 2      /* registered native C11, unregistered stays guest */
+    RT_EXEC_HYBRID = 1,     /* registered native C11 + guest x86 fallback */
+    RT_EXEC_NATIVE = 2      /* registered native C11 only; no guest game code */
 } RtExecMode;
 
 typedef struct RuntimeConfig {
@@ -49,6 +54,7 @@ typedef struct RuntimeConfig {
     int guest_calls;                    /* guest x86 function call logging */
     int dispatch_log;                   /* native/guest dispatch diagnostics */
     char filter[256];                   /* comma-separated function names / hex addresses */
+    int sample_hz;                      /* player/physics position/velocity sample rate */
     char path[1024];                    /* INI file actually loaded, or "" */
     char error[512];                    /* load error message, empty on success */
 } RuntimeConfig;

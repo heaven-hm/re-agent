@@ -12,6 +12,8 @@ int g_igi_native = 1;
 int g_terrain_exact;
 NativeHook g_native_hook;
 uint32_t g_native_decline;
+/* Set only around reference guest runs (differential oracle, capture check). */
+int g_native_allow_guest_ref;
 
 /* Camera projection and clip rectangle. */
 #define G_PROJ_SX        0x00BCAB28u

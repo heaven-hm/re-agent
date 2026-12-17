@@ -132,7 +132,8 @@ Names are never invented. When the evidence does not support a name, the file ke
 ;   4. $IGI_PATH/igi.ini
 
 [execution]
-; native, hybrid, or original
+; original = guest x86 only; hybrid = native C11 + guest fallback;
+; native = native C11 only (unregistered/declined game functions fail loudly).
 mode = hybrid
 
 [logging]
@@ -148,7 +149,17 @@ resources = true
 memory = true
 audio = true
 
-; Optional comma-separated function names or hex addresses.
+; Player/physics diagnostics (default off; state transitions only, samples at
+; sample_hz; still obey enabled/level and filter).
+player = false
+movement = false
+physics = false
+collision = false
+animation = false
+sample_hz = 1
+
+; Optional comma-separated function names, hex addresses, or diagnostic
+; category names (player, movement, physics, collision, animation).
 ; Empty = all functions.
 filter =
 ```
@@ -156,6 +167,8 @@ filter =
 ## Building
 
 On macOS, use the included [`build_igi.sh`](https://github.com/heaven-hm/project-igi-decomp/blob/feature/build_igi.sh) script. It checks the game executable, installs missing Homebrew dependencies, configures the build and launches the game:
+
+In `mode = native`, only registered native C11 game-function hooks are executed. An unregistered function or a hook that declines fails with a diagnostic that reports the function address, caller address, symbol and reason; it never falls back to guest x86 game code in that mode. `mode = hybrid` keeps the guest fallback for those cases, and `mode = original` bypasses native hooks entirely.
 
 ```sh
 ./build_igi.sh /path/to/IGI

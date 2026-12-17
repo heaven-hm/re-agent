@@ -382,7 +382,7 @@ void rt_dispatch(Ctx *c, uint32_t target)
                                    rt_config_exec_mode() == RT_EXEC_NATIVE)) &&
                                      !src_is_active_addr(target),
                                  0)) {
-                if (rt_config_guest_calls_enabled())
+                if (rt_config_guest_calls_enabled() && !rt_native_strict())
                     rt_guest_call_event(target, NULL);
                 if (rt_config_dispatch_log_enabled() && rt_config_exec_mode() == RT_EXEC_NATIVE)
                     rt_dispatch_event(target, NULL, 0, "unregistered");
@@ -393,6 +393,9 @@ void rt_dispatch(Ctx *c, uint32_t target)
     }
     if (target == GUEST_RETURN_MAGIC)
         rt_fatal(c, "guest returned to the host return address as a jump target");
+    if (rt_native_strict())
+        rt_native_fail(c, target, RD32(c->r[4]), NULL,
+                       "unregistered function (no generated or native entry)");
     rt_fatal(c, "dispatch to unknown address %08X (return address %08X)", target, RD32(c->r[4]));
 }
 
@@ -433,7 +436,7 @@ uint64_t rt_call_indirect_ic(Ctx *c, uint32_t target, uint32_t esp, uint32_t ecx
                            rt_config_exec_mode() == RT_EXEC_NATIVE)) &&
                              !src_is_active_addr(target),
                          0)) {
-        if (rt_config_guest_calls_enabled())
+        if (rt_config_guest_calls_enabled() && !rt_native_strict())
             rt_guest_call_event(target, NULL);
         if (rt_config_dispatch_log_enabled() && rt_config_exec_mode() == RT_EXEC_NATIVE)
             rt_dispatch_event(target, NULL, 0, "unregistered");
@@ -462,7 +465,7 @@ uint64_t rt_call_indirect(Ctx *c, uint32_t target, uint32_t esp, uint32_t ecx, u
                            rt_config_exec_mode() == RT_EXEC_NATIVE)) &&
                              !src_is_active_addr(target),
                          0)) {
-        if (rt_config_guest_calls_enabled())
+        if (rt_config_guest_calls_enabled() && !rt_native_strict())
             rt_guest_call_event(target, NULL);
         if (rt_config_dispatch_log_enabled() && rt_config_exec_mode() == RT_EXEC_NATIVE)
             rt_dispatch_event(target, NULL, 0, "unregistered");

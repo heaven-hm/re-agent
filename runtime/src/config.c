@@ -11,11 +11,12 @@ RuntimeConfig g_rt_config = {
     .exec_mode = RT_EXEC_HYBRID,
     .log_enabled = 1,
     .log_level = RT_LOG_INFO,
-    .cat_enabled = { 1, 1, 1, 1, 1, 1, 1, 1 },
+    .cat_enabled = { 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0 },
     .native_calls = 1,
     .guest_calls = 0,
     .dispatch_log = 0,
     .filter = "",
+    .sample_hz = 1,
     .path = "",
     .error = "",
 };
@@ -43,6 +44,11 @@ const char *rt_log_cat_name(RtLogCat cat)
     case RT_CAT_RESOURCE: return "resources";
     case RT_CAT_MEMORY: return "memory";
     case RT_CAT_AUDIO: return "audio";
+    case RT_CAT_PLAYER: return "player";
+    case RT_CAT_MOVEMENT: return "movement";
+    case RT_CAT_PHYSICS: return "physics";
+    case RT_CAT_COLLISION: return "collision";
+    case RT_CAT_ANIMATION: return "animation";
     default: return "?";
     }
 }
@@ -214,6 +220,43 @@ static int apply_key(const char *section, const char *key, const char *val, int 
             g_rt_config.cat_enabled[RT_CAT_AUDIO] = b;
             return 0;
         }
+        if (ieq(key, "player") || ieq(key, "player_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_PLAYER] = b;
+            return 0;
+        }
+        if (ieq(key, "movement") || ieq(key, "movement_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_MOVEMENT] = b;
+            return 0;
+        }
+        if (ieq(key, "physics") || ieq(key, "physics_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_PHYSICS] = b;
+            return 0;
+        }
+        if (ieq(key, "collision") || ieq(key, "collision_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_COLLISION] = b;
+            return 0;
+        }
+        if (ieq(key, "animation") || ieq(key, "animation_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_ANIMATION] = b;
+            return 0;
+        }
+        if (ieq(key, "sample_hz") || ieq(key, "sample_rate") || ieq(key, "position_sample_hz")) {
+            char *end = NULL;
+            long hz = strtol(val, &end, 10);
+            while (end && (*end == ' ' || *end == '\t')) end++;
+            if (!*val || !end || *end || hz < 1 || hz > 1000) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                         "%s:%d: invalid sample rate '%s' (expected 1..1000 Hz)", path, line, val);
+                return -1;
+            }
+            g_rt_config.sample_hz = (int)hz;
+            return 0;
+        }
         if (ieq(key, "filter") || ieq(key, "function_filter") || ieq(key, "call_filter")) {
             snprintf(g_rt_config.filter, sizeof(g_rt_config.filter), "%s", val);
             return 0;
@@ -335,6 +378,22 @@ static void apply_env(void)
     apply_env_bool("IGI_LOG_RESOURCES", &g_rt_config.cat_enabled[RT_CAT_RESOURCE]);
     apply_env_bool("IGI_LOG_MEMORY", &g_rt_config.cat_enabled[RT_CAT_MEMORY]);
     apply_env_bool("IGI_LOG_AUDIO", &g_rt_config.cat_enabled[RT_CAT_AUDIO]);
+    apply_env_bool("IGI_LOG_PLAYER", &g_rt_config.cat_enabled[RT_CAT_PLAYER]);
+    apply_env_bool("IGI_LOG_MOVEMENT", &g_rt_config.cat_enabled[RT_CAT_MOVEMENT]);
+    apply_env_bool("IGI_LOG_PHYSICS", &g_rt_config.cat_enabled[RT_CAT_PHYSICS]);
+    apply_env_bool("IGI_LOG_COLLISION", &g_rt_config.cat_enabled[RT_CAT_COLLISION]);
+    apply_env_bool("IGI_LOG_ANIMATION", &g_rt_config.cat_enabled[RT_CAT_ANIMATION]);
+    v = getenv("IGI_LOG_SAMPLE_HZ");
+    if (v && *v) {
+        char *end = NULL;
+        long hz = strtol(v, &end, 10);
+        while (end && (*end == ' ' || *end == '\t')) end++;
+        if (end && !*end && hz >= 1 && hz <= 1000)
+            g_rt_config.sample_hz = (int)hz;
+        else
+            snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                     "IGI_LOG_SAMPLE_HZ: invalid sample rate '%s' (expected 1..1000 Hz)", v);
+    }
     v = getenv("IGI_LOG_FILTER");
     if (v && *v)
         snprintf(g_rt_config.filter, sizeof(g_rt_config.filter), "%s", v);
