@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PushAddress
  * Module    : qtask
- * Signature : void Qvm_PushAddress(Qvm * vm, int v)
+ * Signature : void Qvm_PushAddress(Qvm * vm, int value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,18 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
 
-void Qvm_PushAddress(Qvm * vm, int v)
+void Qvm_PushAddress(Qvm * qvm, int value)
 {
-  int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
-  uint32_t value = (uint32_t)(v);
-  int32_t intValue1;
-
-  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) + -1;
-  *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18)))) = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18)))) + -1;
-  *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) = intValue1;
-  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x28)))) + intValue1 * 4)))) = 5;
-  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x24)))) + *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18)))) * 4)))) = value;
+  GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
+  int32_t *types = (int32_t *)igi_ptr(machine->types);
+  int32_t *stack = (int32_t *)igi_ptr(machine->stack);
+  machine->sp--;
+  machine->tsp--;
+  types[machine->tsp] = QVM_ADDRESS;
+  stack[machine->sp] = value;
   return;
 
 }

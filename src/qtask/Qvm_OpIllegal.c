@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpIllegal
  * Module    : qtask
- * Signature : void Qvm_OpIllegal(Qvm * vm)
+ * Signature : void Qvm_OpIllegal(Qvm * qvm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
 
-void Qvm_OpIllegal(Qvm * vm)
+void Qvm_OpIllegal(Qvm * qvm)
 {
-  int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x20)))) = 5;
-  *((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x10)))) = *((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x14))));
+  GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
+  machine->error = QVM_ERR_ILLEGAL;
+  machine->errorPc = machine->pc;
   return;
 
 }

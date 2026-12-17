@@ -223,6 +223,61 @@ _Static_assert(offsetof(GuestHumanView, fovX) == 0x1E4, "GuestHumanView.fovX");
 _Static_assert(offsetof(GuestHumanView, zoomed) == 0x1EC, "GuestHumanView.zoomed");
 _Static_assert(offsetof(GuestHumanView, weaponPos) == 0x1F0, "GuestHumanView.weaponPos");
 
+/* qvm/qvmtypes.h Qvm guest layout (size 0x46C); pointers are guest addresses. */
+typedef struct GuestQvmStrings {
+    int32_t unk00;
+    int32_t unk04;
+    int32_t count;
+    int32_t size;
+    uint32_t offsets;       /* guest pointer (int *) */
+    uint32_t data;          /* guest pointer (char *) */
+} GuestQvmStrings;
+_Static_assert(sizeof(GuestQvmStrings) == 0x18, "GuestQvmStrings");
+
+typedef struct GuestQvm {
+    uint32_t code;          /* guest pointer (unsigned char *) */
+    int32_t codeSize;
+    int32_t stackSize;
+    int32_t typeStackSize;
+    int32_t errorPc;
+    int32_t pc;
+    int32_t sp;
+    int32_t tsp;
+    int32_t error;
+    uint32_t stack;         /* guest pointer (int *) */
+    uint32_t types;         /* guest pointer (int *) */
+    int32_t stop;
+    GuestQvmStrings strings;
+    GuestQvmStrings names;
+    uint32_t symVars;       /* guest pointer (ScriptSymbol **) */
+    uint32_t symRefs;       /* guest pointer (ScriptRef **) */
+    uint8_t name[0x200];
+    uint8_t message[0x200];
+    uint32_t file;          /* guest pointer (char *) */
+} GuestQvm;
+_Static_assert(sizeof(GuestQvm) == 0x46C, "GuestQvm");
+_Static_assert(offsetof(GuestQvm, pc) == 0x14, "GuestQvm.pc");
+_Static_assert(offsetof(GuestQvm, sp) == 0x18, "GuestQvm.sp");
+_Static_assert(offsetof(GuestQvm, tsp) == 0x1C, "GuestQvm.tsp");
+_Static_assert(offsetof(GuestQvm, error) == 0x20, "GuestQvm.error");
+_Static_assert(offsetof(GuestQvm, stack) == 0x24, "GuestQvm.stack");
+_Static_assert(offsetof(GuestQvm, types) == 0x28, "GuestQvm.types");
+_Static_assert(offsetof(GuestQvm, names) == 0x48, "GuestQvm.names");
+_Static_assert(offsetof(GuestQvm, symRefs) == 0x64, "GuestQvm.symRefs");
+_Static_assert(offsetof(GuestQvm, file) == 0x468, "GuestQvm.file");
+
+/* qvm/qvm.h stack slot types and qsc/qvmop.c address/symbol aliases. */
+enum {
+    QVM_INT = 1,
+    QVM_REAL = 2,
+    QVM_STRING = 3,
+    QVM_NAME = 4,
+    QVM_ADDRESS = 5,
+    QVM_SYMBOL = 6,
+    QVM_DATA = 7,
+    QVM_ERR_ILLEGAL = 5
+};
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
