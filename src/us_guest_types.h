@@ -423,6 +423,15 @@ _Static_assert(offsetof(GuestHuman, ai) == 0x800, "GuestHuman.ai");
 _Static_assert(offsetof(GuestHuman, dead) == 0xCF5, "GuestHuman.dead");
 _Static_assert(offsetof(GuestHuman, active) == 0xCF6, "GuestHuman.active");
 
+/* sound/soundtypes.h SoundFindArg guest layout (8 bytes). */
+typedef struct GuestSoundFindArg {
+    uint32_t name;                  /* guest pointer (const char *) */
+    uint32_t found;                 /* guest pointer (Task *) */
+} GuestSoundFindArg;
+_Static_assert(sizeof(GuestSoundFindArg) == 8, "GuestSoundFindArg");
+_Static_assert(offsetof(GuestSoundFindArg, name) == 0, "GuestSoundFindArg.name");
+_Static_assert(offsetof(GuestSoundFindArg, found) == 4, "GuestSoundFindArg.found");
+
 /* define/definetypes.h SoundDefGraph guest layout (0x188). */
 typedef struct GuestSoundDefGraph {
     uint8_t prefix0[0x34];

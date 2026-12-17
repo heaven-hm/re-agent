@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Find
  * Module    : sound
- * Signature : void SoundDefGraph_Find(SoundDefGraph * s, SoundFindArg * a)
+ * Signature : void SoundDefGraph_Find(SoundDefGraph * soundDef, SoundFindArg * findArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,40 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
+#include <string.h>
 
-void SoundDefGraph_Find(SoundDefGraph * s, SoundFindArg * a)
+void SoundDefGraph_Find(SoundDefGraph * soundDef, SoundFindArg * findArg)
 {
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
-  uint8_t byteValue1;
-  uint8_t * bytePtr2;
-  int32_t intValue3;
-  uint8_t * bytePtr4;
-  bool byteValue5;
+  GuestSoundDefGraph *self = (GuestSoundDefGraph *)igi_ptr((uintptr_t)(soundDef));
+  GuestSoundFindArg *arg = (GuestSoundFindArg *)igi_ptr((uintptr_t)(findArg));
 
-  if (valueA[1] == 0) {
-    bytePtr2 = ((uint8_t *)igi_ptr((uintptr_t)(*valueA)));
-    bytePtr4 = ((uint8_t *)igi_ptr((uintptr_t)((text + 0x140))));
-    do {
-      byteValue1 = *bytePtr2;
-      byteValue5 = byteValue1 < *bytePtr4;
-      if (byteValue1 != *bytePtr4) {
-label_004eab73:
-        intValue3 = (1 - (uint32_t)byteValue5) - (uint32_t)(byteValue5 != 0);
-        goto label_004eab78;
-      }
-      if (byteValue1 == 0) break;
-      byteValue1 = bytePtr2[1];
-      byteValue5 = byteValue1 < bytePtr4[1];
-      if (byteValue1 != bytePtr4[1]) goto label_004eab73;
-      bytePtr2 = bytePtr2 + 2;
-      bytePtr4 = bytePtr4 + 2;
-    } while (byteValue1 != 0);
-    intValue3 = 0;
-label_004eab78:
-    if (intValue3 == 0) {
-      valueA[1] = text;
-    }
+  if (arg->found == 0 &&
+      strcmp((const char *)igi_ptr(arg->name), self->name) == 0) {
+    arg->found = (uint32_t)igi_guest_addr(self);
   }
   return;
 
