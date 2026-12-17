@@ -194,7 +194,7 @@ void Bone_Rotate(Bone * b, const Quat * q, int arg3, int arg4, int arg5);
 void RigidDynCubeObj_ActivateHandler(RigidDynCubeObj * o, int * arg2);
 uint32_t RigidDynCubeObj_Cleanup();
 void RigidDynCubeObj_Close(void);
-void RigidDynCubeObj_CollFilter(RigidDynCubeObj * o, char * arg2);
+void RigidDynCubeObj_CollFilter(RigidDynCubeObj * object, char * context);
 void RigidDynCubeObj_CollLine(RigidDynCubeObj * o, RigidLineQuery * q);
 void RigidDynCubeObj_CreateHandler(RigidDynCubeObj * o, RigidCreateArg * arg2);
 uint32_t RigidDynCubeObj_CreateMagicObjs();

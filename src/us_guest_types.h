@@ -742,6 +742,22 @@ typedef struct GuestDynCubeObj {
 _Static_assert(offsetof(GuestDynCubeObj, prev) == 0x54, "GuestDynCubeObj.prev");
 _Static_assert(offsetof(GuestDynCubeObj, next) == 0x58, "GuestDynCubeObj.next");
 
+/* Collision/search filter output contexts. */
+typedef struct GuestSkipFilter {
+    uint8_t visible;                /* 0x00 */
+    uint8_t pad01[3];
+    uint32_t excluded;              /* 0x04 */
+} GuestSkipFilter;
+_Static_assert(offsetof(GuestSkipFilter, visible) == 0x00, "GuestSkipFilter.visible");
+_Static_assert(offsetof(GuestSkipFilter, excluded) == 0x04, "GuestSkipFilter.excluded");
+
+typedef struct GuestSkip3Filter {
+    uint8_t visible;                /* 0x00 */
+    uint8_t pad01[3];
+    uint32_t excluded[3];           /* 0x04, 0x08, 0x0C */
+} GuestSkip3Filter;
+_Static_assert(offsetof(GuestSkip3Filter, excluded) == 0x04, "GuestSkip3Filter.excluded");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
