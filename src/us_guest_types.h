@@ -796,6 +796,23 @@ _Static_assert(offsetof(GuestTask, prev) == 0x04, "GuestTask.prev");
 _Static_assert(offsetof(GuestTask, parent) == 0x14, "GuestTask.parent");
 _Static_assert(offsetof(GuestTask, type) == 0x1C, "GuestTask.type");
 
+/* flow/flow.h Flow guest layout; globalData_00567c8c is a Flow pointer. */
+typedef struct GuestFlow {
+    uint8_t taskPrefix[0x20];
+    uint32_t screen;                /* 0x20 */
+    uint32_t unk24;                 /* 0x24 */
+    int32_t event;                  /* 0x28 */
+    int32_t request;                /* 0x2C */
+    int32_t startTime;              /* 0x30 */
+    int32_t frames;                 /* 0x34 */
+    int32_t renders;                /* 0x38 */
+    int32_t fps;                    /* 0x3C */
+} GuestFlow;
+_Static_assert(offsetof(GuestFlow, screen) == 0x20, "GuestFlow.screen");
+_Static_assert(offsetof(GuestFlow, request) == 0x2C, "GuestFlow.request");
+_Static_assert(offsetof(GuestFlow, renders) == 0x38, "GuestFlow.renders");
+_Static_assert(offsetof(GuestFlow, fps) == 0x3C, "GuestFlow.fps");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
