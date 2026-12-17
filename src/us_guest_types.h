@@ -931,6 +931,22 @@ _Static_assert(offsetof(GuestWire, isInUse) == 0x130, "GuestWire.isInUse");
 _Static_assert(offsetof(GuestWire, isLastInUse) == 0x131, "GuestWire.isLastInUse");
 _Static_assert(offsetof(GuestWire, registered) == 0x132, "GuestWire.registered");
 
+/* props/alarmcontrol.c AlarmControl guest layout (0x350). */
+typedef struct GuestAlarmControl {
+    uint8_t prefix0[0x2A1];
+    uint8_t isAlarm;                /* 0x2A1 */
+    uint8_t lastAlarm;              /* 0x2A2 */
+    uint8_t pad2A3;
+    int32_t nTriggerLastTick;       /* 0x2A4 */
+    uint8_t registered;             /* 0x2A8 */
+    uint8_t pad2A9[3];
+    uint8_t triggerAndAlarm[0x350 - 0x2AC];
+} GuestAlarmControl;
+_Static_assert(sizeof(GuestAlarmControl) == 0x350, "GuestAlarmControl");
+_Static_assert(offsetof(GuestAlarmControl, isAlarm) == 0x2A1, "GuestAlarmControl.isAlarm");
+_Static_assert(offsetof(GuestAlarmControl, lastAlarm) == 0x2A2, "GuestAlarmControl.lastAlarm");
+_Static_assert(offsetof(GuestAlarmControl, nTriggerLastTick) == 0x2A4, "GuestAlarmControl.nTriggerLastTick");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
