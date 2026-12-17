@@ -15,20 +15,20 @@ extern "C" {
 
 GraphLink * Graph_AddLink(Graph * g, int a, int b, int arg4);
 int32_t * Graph_AddNode();
-void Graph_ClearNodes(Graph * g, int arg2);
+void Graph_ClearNodes(Graph * graph, int count);
 void Graph_Close(void);
 uint32_t Graph_Create();
-void Graph_Delete(Graph * g);
+void Graph_Delete(Graph * graph);
 void Graph_EdgePoint(Vec3d * arg1, GraphNode * arg2, const Vec3d * c, const Vec3d * dir, char arg5);
 Graph * Graph_Find(int id);
 uint8_t Graph_GetAllocEvent();
 uint8_t Graph_GetLoadEvent();
-GraphNode * Graph_GetNode(Graph * g, int id);
+GraphNode * Graph_GetNode(Graph * graph, int id);
 uint8_t Graph_GetNodeAddEvent();
 uint8_t Graph_GetNodeLoadEvent();
 uint32_t Graph_GetNodeMatrix();
 void Graph_GetNodePos(Vec3d * arg1, GraphNode * arg2);
-int Graph_GetNodeSize(Graph * g);
+int Graph_GetNodeSize(Graph * graph);
 void * Graph_GetParamTable(void);
 void Graph_GetParams(Graph * g, void ** arg2);
 uint8_t Graph_GetSaveEvent();
