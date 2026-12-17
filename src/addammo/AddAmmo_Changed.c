@@ -3,7 +3,7 @@
  *
  * Name      : AddAmmo_Changed
  * Module    : addammo
- * Signature : void AddAmmo_Changed(AddAmmo * t)
+ * Signature : void AddAmmo_Changed(AddAmmo * taskPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "addammo.h"
 
-void AddAmmo_Changed(AddAmmo * t)
+void AddAmmo_Changed(AddAmmo * taskPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((taskPtr)))));
   uint32_t uintValue1;
 
   Mem_PushMode(1);
