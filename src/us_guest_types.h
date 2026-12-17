@@ -544,6 +544,51 @@ _Static_assert(offsetof(GuestCursor, sprite) == 0x34, "GuestCursor.sprite");
 _Static_assert(offsetof(GuestCursor, prevButtons) == 0x38, "GuestCursor.prevButtons");
 _Static_assert(offsetof(GuestCursor, buttons) == 0x3C, "GuestCursor.buttons");
 
+/* door/door.h Door guest layout (0x328); only active simple fields named. */
+typedef struct GuestDoor {
+    uint8_t prefix0[0x13C];
+    uint8_t pickable;               /* 0x13C */
+    uint8_t unk13D[3];
+    uint8_t fields140[0x198 - 0x140];
+    uint8_t isLocked;               /* 0x198 */
+    uint8_t isOpen;                 /* 0x199 */
+    uint8_t isClosed;               /* 0x19A */
+    uint8_t isLastOpen;             /* 0x19B */
+    uint8_t isLastClosed;           /* 0x19C */
+    uint8_t isPicked;               /* 0x19D */
+    uint8_t registered;             /* 0x19E */
+    uint8_t unk19F;
+    uint8_t expressions[0x290 - 0x1A0];
+    uint8_t opening;                /* 0x290 */
+    uint8_t tail[0x328 - 0x291];
+} GuestDoor;
+_Static_assert(sizeof(GuestDoor) == 0x328, "GuestDoor");
+_Static_assert(offsetof(GuestDoor, pickable) == 0x13C, "GuestDoor.pickable");
+_Static_assert(offsetof(GuestDoor, isLocked) == 0x198, "GuestDoor.isLocked");
+_Static_assert(offsetof(GuestDoor, isOpen) == 0x199, "GuestDoor.isOpen");
+_Static_assert(offsetof(GuestDoor, isClosed) == 0x19A, "GuestDoor.isClosed");
+_Static_assert(offsetof(GuestDoor, opening) == 0x290, "GuestDoor.opening");
+
+/* door/doortypes.h Cabinet guest layout (0x138). */
+typedef struct GuestCabinet {
+    uint8_t prefix0[0x11E];
+    uint8_t reset;                  /* 0x11E */
+    uint8_t inUse;                  /* 0x11F */
+    uint8_t lastInUse;              /* 0x120 */
+    uint8_t unk121[3];
+    int32_t useTick;                /* 0x124 */
+    uint8_t searched;               /* 0x128 */
+    uint8_t registered;             /* 0x129 */
+    uint8_t unk12A[2];
+    float searchTime;               /* 0x12C */
+    uint8_t moving;                 /* 0x130 */
+    uint8_t tail[7];                /* 0x131 */
+} GuestCabinet;
+_Static_assert(sizeof(GuestCabinet) == 0x138, "GuestCabinet");
+_Static_assert(offsetof(GuestCabinet, reset) == 0x11E, "GuestCabinet.reset");
+_Static_assert(offsetof(GuestCabinet, searched) == 0x128, "GuestCabinet.searched");
+_Static_assert(offsetof(GuestCabinet, moving) == 0x130, "GuestCabinet.moving");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
