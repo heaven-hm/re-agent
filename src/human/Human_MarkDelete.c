@@ -3,7 +3,7 @@
  *
  * Name      : Human_MarkDelete
  * Module    : human
- * Signature : void Human_MarkDelete(Human * h)
+ * Signature : void Human_MarkDelete(Human * human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void Human_MarkDelete(Human * h)
+void Human_MarkDelete(Human * human)
 {
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((human + 0x7c8)))) = 1;
+  GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
+  self->deleteMe = 1;
   return;
 
 }

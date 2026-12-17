@@ -14,8 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-uint8_t Human_IsDead(int32_t human)
+uint8_t Human_IsDead(int32_t humanAddress)
 {
-  return *((uint8_t *)igi_ptr((uintptr_t)((human + 0xcf5))));
+  GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)humanAddress);
+  return self->dead;
 }

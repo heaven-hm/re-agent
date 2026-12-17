@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetIndex
  * Module    : human
- * Signature : int Human_GetIndex(Human * h)
+ * Signature : int Human_GetIndex(Human * human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-int Human_GetIndex(Human * h)
+int Human_GetIndex(Human * human)
 {
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x7c0)))));
+  GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
+  return self->index;
 
 }

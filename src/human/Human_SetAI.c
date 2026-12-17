@@ -3,7 +3,7 @@
  *
  * Name      : Human_SetAI
  * Module    : human
- * Signature : void Human_SetAI(Human * h, HumanAI * ai)
+ * Signature : void Human_SetAI(Human * human, HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void Human_SetAI(Human * h, HumanAI * ai)
+void Human_SetAI(Human * human, HumanAI * ai)
 {
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x800)))) = aiState;
+  GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
+  self->ai = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(ai))));
   return;
 
 }

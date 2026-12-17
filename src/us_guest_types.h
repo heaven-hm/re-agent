@@ -351,6 +351,61 @@ _Static_assert(sizeof(GuestHazeLayer) == 0x90, "GuestHazeLayer");
 _Static_assert(offsetof(GuestHazeLayer, world) == 0x68, "GuestHazeLayer.world");
 _Static_assert(offsetof(GuestHazeLayer, visible) == 0x8C, "GuestHazeLayer.visible");
 
+/* humanbase/humanbasetypes.h Human guest layout (0xCF8). Only fields used by
+ * active simple accessors are named; the rest stays as reserved byte runs. */
+typedef struct GuestHuman {
+    uint8_t prefix0[0xFC];
+    int32_t team;                   /* 0x0FC */
+    uint8_t prefix100[0x250 - 0x100];
+    uint8_t inputLocked;            /* 0x250 */
+    uint8_t unk251[3];
+    uint8_t damageAndSm[0x2FC - 0x254];
+    int32_t state;                  /* 0x2FC */
+    uint8_t unk300[0x33C - 0x300];
+    uint8_t deadState;              /* 0x33C */
+    uint8_t crouch;                 /* 0x33D */
+    uint8_t unk33E[2];
+    uint8_t ammoWeaponsView[0x510 - 0x340];
+    uint8_t frozenView;             /* 0x510 */
+    uint8_t unk511[0x52C - 0x511];
+    uint8_t exactMotion;            /* 0x52C: IGI-RE labels this deltaScaled */
+    uint8_t unk52D[0x64C - 0x52D];
+    uint8_t look;                   /* 0x64C */
+    uint8_t unk64D[0x694 - 0x64D];
+    uint8_t collisionDisabled;      /* 0x694: 0 enabled, 1 disabled */
+    uint8_t unk695[0x7B8 - 0x695];
+    uint8_t useActive;              /* 0x7B8 */
+    uint8_t useEnded;               /* 0x7B9 */
+    uint8_t unk7BA[2];
+    int32_t unk7BC;
+    int32_t index;                  /* 0x7C0 */
+    int32_t unk7C4;
+    uint8_t deleteMe;               /* 0x7C8 */
+    uint8_t unk7C9[0x800 - 0x7C9];
+    uint32_t ai;                    /* 0x800: guest pointer (HumanAI *) */
+    uint8_t unk804[0xCF5 - 0x804];
+    uint8_t dead;                   /* 0xCF5 */
+    uint8_t active;                 /* 0xCF6: IGI-RE labels this byte vulnerable */
+    uint8_t unkCF7;
+} GuestHuman;
+_Static_assert(sizeof(GuestHuman) == 0xCF8, "GuestHuman");
+_Static_assert(offsetof(GuestHuman, team) == 0xFC, "GuestHuman.team");
+_Static_assert(offsetof(GuestHuman, inputLocked) == 0x250, "GuestHuman.inputLocked");
+_Static_assert(offsetof(GuestHuman, state) == 0x2FC, "GuestHuman.state");
+_Static_assert(offsetof(GuestHuman, deadState) == 0x33C, "GuestHuman.deadState");
+_Static_assert(offsetof(GuestHuman, crouch) == 0x33D, "GuestHuman.crouch");
+_Static_assert(offsetof(GuestHuman, frozenView) == 0x510, "GuestHuman.frozenView");
+_Static_assert(offsetof(GuestHuman, exactMotion) == 0x52C, "GuestHuman.exactMotion");
+_Static_assert(offsetof(GuestHuman, look) == 0x64C, "GuestHuman.look");
+_Static_assert(offsetof(GuestHuman, collisionDisabled) == 0x694, "GuestHuman.collisionDisabled");
+_Static_assert(offsetof(GuestHuman, useActive) == 0x7B8, "GuestHuman.useActive");
+_Static_assert(offsetof(GuestHuman, useEnded) == 0x7B9, "GuestHuman.useEnded");
+_Static_assert(offsetof(GuestHuman, index) == 0x7C0, "GuestHuman.index");
+_Static_assert(offsetof(GuestHuman, deleteMe) == 0x7C8, "GuestHuman.deleteMe");
+_Static_assert(offsetof(GuestHuman, ai) == 0x800, "GuestHuman.ai");
+_Static_assert(offsetof(GuestHuman, dead) == 0xCF5, "GuestHuman.dead");
+_Static_assert(offsetof(GuestHuman, active) == 0xCF6, "GuestHuman.active");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
