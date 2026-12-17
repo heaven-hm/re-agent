@@ -344,7 +344,7 @@ void rq_start(void)
         return;
     started = 1;
     if (!want_thread()) {
-        rt_log("render thread: off");
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "render thread: off");
         platform_gl_init();
         return;
     }
@@ -367,7 +367,7 @@ void rq_start(void)
         sema_wait_game(&game_sema);
     atomic_store(&game_waiting, 0);
     rq_on = 1;
-    rt_log("render thread: on");
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "render thread: on");
 }
 
 static void cmd_swap(const void *a)
@@ -410,7 +410,7 @@ void rq_shutdown(void)
     SDL_WaitThread(render_thr, NULL);
     render_thr = NULL;
     rq_on = 0;
-    rt_log("render thread: stopped");
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "render thread: stopped");
 }
 
 void render_shutdown(void)

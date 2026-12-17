@@ -239,10 +239,10 @@ static int audio_open(void)
     want.callback = mix;
     dev = SDL_OpenAudioDevice(NULL, 0, &want, &have, 0);
     if (!dev) {
-        rt_log("SDL_OpenAudioDevice: %s", SDL_GetError());
+        rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "SDL_OpenAudioDevice: %s", SDL_GetError());
         return 0;
     }
-    rt_log("audio device opened: %d Hz, %d channels", have.freq, have.channels);
+    rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "audio device opened: %d Hz, %d channels", have.freq, have.channels);
     SDL_PauseAudioDevice(dev, 0);
     return 1;
 }
@@ -301,7 +301,7 @@ static void b_QueryInterface(Ctx *c)
         o = listener_obj;
     }
     if (!o) {
-        rt_log("IDirectSoundBuffer::QueryInterface(%s): no interface", guid_str(&iid));
+        rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "IDirectSoundBuffer::QueryInterface(%s): no interface", guid_str(&iid));
         WR32(ARG(2), 0);
         stdcall_ret(c, E_NOINTERFACE, 3);
         return;
@@ -438,7 +438,7 @@ static void b_Play(Ctx *c)
     b->playing = 1;
     SDL_UnlockAudioDevice(dev);
     if (trace_sound())
-        rt_log("DS Play %08X loop %d vol %d pan %d freq %u 3d %d gain %.3f/%.3f", b->obj, b->looping, b->volume,
+        rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "DS Play %08X loop %d vol %d pan %d freq %u 3d %d gain %.3f/%.3f", b->obj, b->looping, b->volume,
                b->pan, b->freq, b->is3d, (double)b->gain_l, (double)b->gain_r);
     stdcall_ret(c, DS_OK, 4);
 }
@@ -770,7 +770,7 @@ static SoundBuffer *buffer_new(void)
     }
     SDL_UnlockAudioDevice(dev);
     if (slot < 0)
-        rt_log("DirectSound: more than %d buffers, this one will be silent", MAX_BUFFERS);
+        rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "DirectSound: more than %d buffers, this one will be silent", MAX_BUFFERS);
     return b;
 }
 
@@ -809,7 +809,7 @@ static void ds_CreateSoundBuffer(Ctx *c)
     b->freq = (uint32_t)b->rate;
     update_gain(b);
     if (trace_sound())
-        rt_log("DS CreateSoundBuffer flags %08X bytes %u fmt %dch %dbit %dHz -> %08X", flags, bytes, b->channels,
+        rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "DS CreateSoundBuffer flags %08X bytes %u fmt %dch %dbit %dHz -> %08X", flags, bytes, b->channels,
                b->bits, b->rate, b->obj);
     WR32(ARG(2), b->obj);
     stdcall_ret(c, DS_OK, 4);
@@ -838,7 +838,7 @@ static void ds_DuplicateSoundBuffer(Ctx *c)
     b->max_dist = src->max_dist;
     update_gain(b);
     if (trace_sound())
-        rt_log("DS DuplicateSoundBuffer %08X -> %08X", src->obj, b->obj);
+        rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "DS DuplicateSoundBuffer %08X -> %08X", src->obj, b->obj);
     WR32(ARG(2), b->obj);
     stdcall_ret(c, DS_OK, 3);
 }

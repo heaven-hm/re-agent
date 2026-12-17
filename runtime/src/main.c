@@ -55,24 +55,124 @@ static double log_time(void)
     return (double)win32_perf_counter_ms() / 1000.0;
 }
 
+static void log_emit_line(RtLogCat cat, RtLogSev sev, const char *fmt, va_list ap, int force)
+{
+    if (!force && !rt_config_log_enabled(cat, sev))
+        return;
+    va_list ap2;
+    va_copy(ap2, ap);
+    double t = log_time();
+    fprintf(stderr, "[%7.3f] ", t);
+    vfprintf(stderr, fmt, ap);
+    fputc('\n', stderr);
+    if (log_file) {
+        fprintf(log_file, "[%7.3f] ", t);
+        vfprintf(log_file, fmt, ap2);
+        fputc('\n', log_file);
+        fflush(log_file);
+    }
+    va_end(ap2);
+}
+
+void rt_log_cat(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    log_emit_line(cat, sev, fmt, ap, 0);
+    va_end(ap);
+}
+
 void rt_log(const char *fmt, ...)
 {
     va_list ap;
-    fprintf(stderr, "[%7.3f] ", log_time());
-    if (log_file)
-        fprintf(log_file, "[%7.3f] ", log_time());
     va_start(ap, fmt);
-    vfprintf(stderr, fmt, ap);
-    fputc('\n', stderr);
+    log_emit_line(RT_CAT_CORE, RT_LOG_INFO, fmt, ap, 0);
     va_end(ap);
-    if (log_file) {
-        va_start(ap, fmt);
-        vfprintf(log_file, fmt, ap);
-        fputc('\n', log_file);
-        fflush(log_file);
-        va_end(ap);
+}
+
+static void rt_log_force(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    log_emit_line(cat, sev, fmt, ap, 1);
+    va_end(ap);
+}
+
+/* ---- call / dispatch diagnostics --------------------------------------- */
+
+#define EVENT_SLOTS 512u
+typedef struct EventSlot {
+    uint32_t addr;
+    uint64_t count;
+} EventSlot;
+static EventSlot event_slots[EVENT_SLOTS];
+
+static uint64_t event_count(uint32_t addr)
+{
+    uint32_t i = (addr * 0x9E3779B1u) & (EVENT_SLOTS - 1u);
+    for (uint32_t n = 0; n < 8u; n++, i = (i + 1u) & (EVENT_SLOTS - 1u)) {
+        if (event_slots[i].addr == addr) {
+            event_slots[i].count++;
+            return event_slots[i].count;
+        }
+        if (!event_slots[i].addr) {
+            event_slots[i].addr = addr;
+            event_slots[i].count = 1;
+            return 1;
+        }
+    }
+    event_slots[(addr * 0x9E3779B1u) & (EVENT_SLOTS - 1u)].addr = addr;
+    event_slots[(addr * 0x9E3779B1u) & (EVENT_SLOTS - 1u)].count = 1;
+    return 1;
+}
+
+static int event_should_log(uint64_t n)
+{
+    return n <= 8u || (n % 100000ull) == 0ull;
+}
+
+void rt_native_call_event(uint32_t addr, const char *name, uint64_t index, int trampoline)
+{
+    if (!rt_config_native_calls_enabled() || !rt_config_filter_match(addr, name))
+        return;
+    uint64_t n = event_count(addr);
+    if (!event_should_log(n) && index > 8ull)
+        return;
+    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "native call #%llu: %s %s @ %08X",
+               (unsigned long long)index, trampoline ? "trampoline" : "active", name ? name : "?", addr);
+}
+
+void rt_guest_call_event(uint32_t addr, const char *name)
+{
+    if (!rt_config_guest_calls_enabled() || !rt_config_filter_match(addr, name))
+        return;
+    uint64_t n = event_count(addr ^ 0x80000000u);
+    if (!event_should_log(n))
+        return;
+    if (name && *name)
+        rt_log_cat(RT_CAT_GUEST, RT_LOG_INFO, "guest x86 call #%llu: %s @ %08X",
+                   (unsigned long long)n, name, addr);
+    else
+        rt_log_cat(RT_CAT_GUEST, RT_LOG_INFO, "guest x86 call #%llu: %08X",
+                   (unsigned long long)n, addr);
+}
+
+void rt_dispatch_event(uint32_t addr, const char *name, int native, const char *reason)
+{
+    if (!rt_config_dispatch_log_enabled() || !rt_config_filter_match(addr, name))
+        return;
+    uint64_t n = event_count(addr ^ 0x40000000u);
+    if (!event_should_log(n))
+        return;
+    if (native) {
+        rt_log_cat(RT_CAT_DISPATCH, RT_LOG_INFO, "dispatch #%llu: %s @ %08X -> native C11",
+                   (unsigned long long)n, name ? name : "?", addr);
+    } else {
+        rt_log_cat(RT_CAT_DISPATCH, RT_LOG_INFO, "dispatch #%llu: %s @ %08X -> guest x86 (%s)",
+                   (unsigned long long)n, name ? name : "?", addr, reason ? reason : "fallback");
     }
 }
+
 
 void rt_fatal(Ctx *c, const char *fmt, ...)
 {
@@ -82,16 +182,18 @@ void rt_fatal(Ctx *c, const char *fmt, ...)
     vsnprintf(msg, sizeof(msg), fmt, ap);
     va_end(ap);
     difftest_on_fatal(msg);
-    rt_log("FATAL: %s", msg);
+    rt_log_force(RT_CAT_CORE, RT_LOG_ERROR, "FATAL: %s", msg);
     if (c) {
-        rt_log("  eax=%08X ecx=%08X edx=%08X ebx=%08X", c->r[0], c->r[1], c->r[2], c->r[3]);
-        rt_log("  esp=%08X ebp=%08X esi=%08X edi=%08X", c->r[4], c->r[5], c->r[6], c->r[7]);
-        rt_log("  stack:");
+        rt_log_force(RT_CAT_CORE, RT_LOG_ERROR,
+                     "  eax=%08X ecx=%08X edx=%08X ebx=%08X", c->r[0], c->r[1], c->r[2], c->r[3]);
+        rt_log_force(RT_CAT_CORE, RT_LOG_ERROR,
+                     "  esp=%08X ebp=%08X esi=%08X edi=%08X", c->r[4], c->r[5], c->r[6], c->r[7]);
+        rt_log_force(RT_CAT_CORE, RT_LOG_ERROR, "  stack:");
         for (uint32_t i = 0; i < 16u; i++) {
             uint32_t a = c->r[4] + i * 4u;
             if (a < GUEST_STACK_BASE || a >= GUEST_STACK_BASE + GUEST_STACK_SIZE)
                 break;
-            rt_log("    [esp+%02X] %08X", i * 4u, RD32(a));
+            rt_log_force(RT_CAT_CORE, RT_LOG_ERROR, "    [esp+%02X] %08X", i * 4u, RD32(a));
         }
     }
     platform_shutdown();
@@ -357,15 +459,27 @@ extern void win32_init(int argc, char **argv);
 static void native_setting(void)
 {
     const char *v = getenv("IGI_NATIVE");
+    RtExecMode mode = rt_config_exec_mode();
+    if (mode == RT_EXEC_ORIGINAL) {
+        g_igi_native = 0;
+        rt_log("native game functions: off (execution mode: original)");
+        return;
+    }
     if (v && v[0] == '-') {
         /* -FN (hex guest address): only that one runs the recompiled code (A/B timing). */
         g_native_decline = (uint32_t)strtoul(v + 1, NULL, 16);
         rt_log("native game functions: on, except %08X", g_native_decline);
         return;
     }
-    if (v)
+    if (mode == RT_EXEC_NATIVE) {
+        g_igi_native = 1;
+    } else if (v) {
         g_igi_native = v[0] != '0';
-    rt_log("native game functions: %s", g_igi_native ? "on" : "off (recompiled code)");
+    } else {
+        g_igi_native = 1;
+    }
+    rt_log("native game functions: %s (execution mode: %s)", g_igi_native ? "on" : "off (recompiled code)",
+           rt_config_exec_mode_name());
 }
 
 /* Terrain renderer version: IGI_TERRAIN_EXACT=0|1 (desktop) or terrain_exact=0|1
@@ -388,6 +502,7 @@ int main(int argc, char **argv)
         dir = getenv("IGI_DIR");
     int trace_native = 0;
     const char *trace_filter = NULL;
+    const char *config_path = NULL;
     int have_dir_arg = 0;
     for (int i = 1; i < argc; i++) {
         const char *a = argv[i];
@@ -405,6 +520,10 @@ int main(int argc, char **argv)
             trace_filter = a + 15;
             continue;
         }
+        if (strncmp(a, "--config=", 9) == 0) {
+            config_path = a + 9;
+            continue;
+        }
         if (!have_dir_arg) {
             dir = a;
             have_dir_arg = 1;
@@ -412,10 +531,23 @@ int main(int argc, char **argv)
     }
     if (!dir)
         dir = ".";
-    log_file = fopen("igi.log", "w");
     snprintf(g_game_dir, sizeof(g_game_dir), "%s", dir);
-    if (log_file)
-        setvbuf(log_file, NULL, _IONBF, 0);
+    if (rt_config_load(g_game_dir, config_path) != 0) {
+        fprintf(stderr, "[config] ERROR: %s\n", g_rt_config.error[0] ? g_rt_config.error : "invalid configuration");
+        return 2;
+    }
+    if (g_rt_config.log_enabled) {
+        log_file = fopen("igi.log", "w");
+        if (log_file)
+            setvbuf(log_file, NULL, _IONBF, 0);
+    }
+    rt_log("config: %s | execution.mode=%s | logging=%s level=%s native_calls=%d guest_calls=%d dispatch=%d "
+           "render=%d resources=%d memory=%d audio=%d filter='%s'",
+           g_rt_config.path[0] ? g_rt_config.path : "(defaults)", rt_config_exec_mode_name(),
+           g_rt_config.log_enabled ? "on" : "off", rt_log_sev_name(g_rt_config.log_level),
+           g_rt_config.native_calls, g_rt_config.guest_calls, g_rt_config.dispatch_log,
+           g_rt_config.cat_enabled[RT_CAT_RENDER], g_rt_config.cat_enabled[RT_CAT_RESOURCE],
+           g_rt_config.cat_enabled[RT_CAT_MEMORY], g_rt_config.cat_enabled[RT_CAT_AUDIO], g_rt_config.filter);
 
     mem_init();
     rt_log("guest memory base: %p (4 GiB aligned, %u MiB usable)",

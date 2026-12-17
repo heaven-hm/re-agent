@@ -44,7 +44,7 @@ SHIM(ole32, CoCreateInstance)
         stdcall_ret(c, S_OK, 5);
         return;
     }
-    rt_log("CoCreateInstance(%s, %s): class not available", guid_str(&clsid), guid_str(&iid));
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "CoCreateInstance(%s, %s): class not available", guid_str(&clsid), guid_str(&iid));
     WR32(ARG(4), 0);
     stdcall_ret(c, REGDB_E_CLASSNOTREG, 5);
 }

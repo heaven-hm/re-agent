@@ -205,7 +205,7 @@ void render_diag_cycle(void)
 {
     diag_mode = (diag_mode + 1) % DIAG_COUNT;
     g_tex_epoch++;
-    rt_log("diagnostic mode %d: %s", diag_mode, diag_names[diag_mode]);
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "diagnostic mode %d: %s", diag_mode, diag_names[diag_mode]);
 }
 /* 1: remap D3D clip z [0,w] to GL [-w,w] (desktop GL). zremap=0 in igi.cfg disables it.
  * GXM clips z to [0,w] like D3D, so on the the original the remap would clip away the
@@ -222,7 +222,7 @@ static void load_aspect_setting(void)
     if (cv)
         cull_override = strncmp(cv, "off", 3) == 0 ? 1 : strncmp(cv, "flip", 4) == 0 ? 2 : 0;
     if (cull_override)
-        rt_log("culling override: %s", cull_override == 1 ? "off" : "flipped");
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "culling override: %s", cull_override == 1 ? "off" : "flipped");
 }
 
 static void update_letterbox(void)
@@ -312,7 +312,7 @@ void render_init(int w, int h)
     if (!pack_decided) {
         pack_decided = 1;
         g_pack_thread = rq_on && want_pack_thread();
-        rt_log("pack thread: %s", g_pack_thread ? "on" : "off");
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "pack thread: %s", g_pack_thread ? "on" : "off");
         const char *e = getenv("IGI_BATCH");
         batch_enabled = !(e && e[0] == '0');
     }
@@ -447,10 +447,10 @@ void render_present(void)
     maybe_screenshot();   /* before the trace state advances: saves the traced frame */
     if (g_trace_next_frame == 2) {
         g_trace_next_frame = 0;
-        rt_log("---- frame trace end ----");
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "---- frame trace end ----");
     } else if (g_trace_next_frame == 1) {
         g_trace_next_frame = 2;
-        rt_log("---- frame trace begin ----");
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "---- frame trace begin ----");
     }
     perf_frame_begin_swap();
     perf_swap();
@@ -932,10 +932,10 @@ static void send_lights(void)
         if (g_rs.lights[i].enabled)
             rt_copy_small(&cur->lights[i], &g_rs.lights[i], sizeof(Light));
     if (g_trace_next_frame == 2) {
-        rt_log("lights: ambient %08X colorvertex %u diffsrc %u ambsrc %u specsrc %u emissrc %u specular %u normalize %u",
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "lights: ambient %08X colorvertex %u diffsrc %u ambsrc %u specsrc %u emissrc %u specular %u normalize %u",
                rs[139], rs[141], rs[145], rs[147], rs[146], rs[148], rs[29], rs[143]);
         const float *m = cur->mat;
-        rt_log("    material: diff %.2f %.2f %.2f %.2f amb %.2f %.2f %.2f %.2f spec %.2f %.2f %.2f %.2f "
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "    material: diff %.2f %.2f %.2f %.2f amb %.2f %.2f %.2f %.2f spec %.2f %.2f %.2f %.2f "
                "emis %.2f %.2f %.2f %.2f power %.1f",
                (double)m[0], (double)m[1], (double)m[2], (double)m[3], (double)m[4], (double)m[5], (double)m[6],
                (double)m[7], (double)m[8], (double)m[9], (double)m[10], (double)m[11], (double)m[12], (double)m[13],
@@ -943,7 +943,7 @@ static void send_lights(void)
         for (int i = 0; i < MAX_LIGHTS; i++) {
             const Light *l = &cur->lights[i];
             if (l->enabled)
-                rt_log("    light %d: type %u diff %.2f %.2f %.2f amb %.2f %.2f %.2f spec %.2f %.2f %.2f pos %.1f %.1f "
+                rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "    light %d: type %u diff %.2f %.2f %.2f amb %.2f %.2f %.2f spec %.2f %.2f %.2f pos %.1f %.1f "
                        "%.1f dir %.2f %.2f %.2f range %.1f att %.4f %.6f %.8f theta %.2f phi %.2f falloff %.2f",
                        i, l->type, (double)l->diffuse[0], (double)l->diffuse[1], (double)l->diffuse[2],
                        (double)l->ambient[0], (double)l->ambient[1], (double)l->ambient[2], (double)l->specular[0],
@@ -1369,7 +1369,7 @@ static void trace_draw(int prim, const RVertex *v, uint32_t nv, uint32_t ni, int
     if (g_pack_thread) {
         /* On the render thread: the state snapshot (texture names, not surfaces). */
         const DrawCmd *d = &rs_cur.d;
-        rt_log("draw prim %d nv %u ni %u tl %d n %d c %d s %d t %d box %.1f,%.1f-%.1f,%.1f col0 %08X | z %u/%u "
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "draw prim %d nv %u ni %u tl %d n %d c %d s %d t %d box %.1f,%.1f-%.1f,%.1f col0 %08X | z %u/%u "
                "blend %u %u/%u atest %u %u/%u ck %u fog %u light %u cull %u | s0 c%u(%X,%X) a%u(%X,%X) tex %u "
                "| s1 c%u a%u tex %u tf %08X | vp %d,%d %dx%d world %.1f %.1f %.1f",
                prim, nv, ni, pretransformed, has_normal, has_color, has_spec, ntex, (double)x0, (double)y0,
@@ -1389,12 +1389,12 @@ static void trace_draw(int prim, const RVertex *v, uint32_t nv, uint32_t ni, int
             smin = a < smin ? a : smin;
             smax = a > smax ? a : smax;
         }
-        rt_log("    fog: table %u vertex %u start %.1f end %.1f density %.5f color %08X spec alpha %u..%u",
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "    fog: table %u vertex %u start %.1f end %.1f density %.5f color %08X spec alpha %u..%u",
                d->fogtablemode, d->fogvertexmode, (double)fs, (double)fe, (double)fd, d->fogcolor, smin, smax);
         return;
     }
     const StageState *s0 = &g_rs.stage[0], *s1 = &g_rs.stage[1];
-    rt_log("draw prim %d nv %u ni %u tl %d n %d c %d s %d t %d box %.1f,%.1f-%.1f,%.1f col0 %08X | z %u/%u "
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "draw prim %d nv %u ni %u tl %d n %d c %d s %d t %d box %.1f,%.1f-%.1f,%.1f col0 %08X | z %u/%u "
            "blend %u %u/%u atest %u %u/%u ck %u fog %u light %u cull %u | s0 c%u(%X,%X) a%u(%X,%X) tex %ux%u/%ubpp ck%d "
            "| s1 c%u a%u tex %ux%u tf %08X | vp %d,%d %dx%d",
            prim, nv, ni, pretransformed, has_normal, has_color, has_spec, ntex, (double)x0, (double)y0, (double)x1,
@@ -1422,7 +1422,7 @@ static void trace_draw(int prim, const RVertex *v, uint32_t nv, uint32_t ni, int
         wmin = w < wmin ? w : wmin;
         wmax = w > wmax ? w : wmax;
     }
-    rt_log("    depth: zfunc %u z %.6f..%.6f %s %.4f..%.4f range %.3f..%.3f fogcol %08X world %.1f %.1f %.1f tex %08X",
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "    depth: zfunc %u z %.6f..%.6f %s %.4f..%.4f range %.3f..%.3f fogcol %08X world %.1f %.1f %.1f tex %08X",
            g_rs.rs[23], (double)zmin, (double)zmax, pretransformed ? "rhw" : "w", (double)wmin, (double)wmax,
            (double)g_rs.vp_minz, (double)g_rs.vp_maxz, g_rs.rs[34], (double)g_rs.world[12], (double)g_rs.world[13],
            (double)g_rs.world[14], g_rs.stage[0].texture ? g_rs.stage[0].texture->mem : 0u);
@@ -1430,13 +1430,13 @@ static void trace_draw(int prim, const RVertex *v, uint32_t nv, uint32_t ni, int
         for (uint32_t i = 0; i < nv; i++) {
             float cz = v[i].x * m[2] + v[i].y * m[6] + v[i].z * m[10] + m[14];
             float cw = v[i].x * m[3] + v[i].y * m[7] + v[i].z * m[11] + m[15];
-            rt_log("    o%u: %.2f %.2f %.2f clip z %.4f w %.4f", i, (double)v[i].x, (double)v[i].y, (double)v[i].z,
+            rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "    o%u: %.2f %.2f %.2f clip z %.4f w %.4f", i, (double)v[i].x, (double)v[i].y, (double)v[i].z,
                    (double)cz, (double)cw);
         }
     }
     if (pretransformed && nv <= 8) {
         for (uint32_t i = 0; i < nv; i++)
-            rt_log("    v%u: %.1f %.1f z %.4f rhw %.4f col %08X spec %08X uv %.3f %.3f", i, (double)v[i].x,
+            rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "    v%u: %.1f %.1f z %.4f rhw %.4f col %08X spec %08X uv %.3f %.3f", i, (double)v[i].x,
                    (double)v[i].y, (double)v[i].z, (double)v[i].w, v[i].color, v[i].spec, (double)v[i].uv[0][0],
                    (double)v[i].uv[0][1]);
     }
@@ -1477,7 +1477,7 @@ static int rhw_invisible(int prim, const RVertex *v, uint32_t nv)
     static int reported;
     if (reported < 8) {
         reported++;
-        rt_log("dropping pre-transformed prim %d (%u verts): rhw %g..%g, color %08X", prim, nv, (double)min_rhw,
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "dropping pre-transformed prim %d (%u verts): rhw %g..%g, color %08X", prim, nv, (double)min_rhw,
                (double)max_rhw, v[0].color);
     }
     return 1;
@@ -2612,12 +2612,12 @@ static void perf_frame_begin_swap(void)
         /* Once a second into igi.log, only while measuring: each log line is
          * flushed to the memory card, which can stall the game on the the original. */
         if (perf.enabled || bench_enabled()) {
-        rt_log("perf: %.1f fps, frame %.1f ms = game %.1f + draw %.1f + swap %.1f, %u draws -> %u gpu draws; "
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "perf: %.1f fps, frame %.1f ms = game %.1f + draw %.1f + swap %.1f, %u draws -> %u gpu draws; "
                "render thread busy %.1f ms",
                (double)perf.fps, (double)perf.ms_frame, (double)perf.ms_game, (double)perf.ms_draw,
                (double)perf.ms_swap, perf.draws_per_frame, perf.gpu_draws_per_frame,
                (double)rq_take_busy_us() / n / 1000.0);
-        rt_log("perf: draw = state %.2f + tex %.2f + pack %.2f + gl %.2f ms (+ rest); %.0f verts %.0f idx; "
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "perf: draw = state %.2f + tex %.2f + pack %.2f + gl %.2f ms (+ rest); %.0f verts %.0f idx; "
                "tex %.1f uploads %.1f skipped %.0f KB; 2d %.1f blits %.2f ms %.0f KB; %.1f readbacks",
                (double)(a[PC_STATE_US] / 1000.0f), (double)(a[PC_TEX_US] / 1000.0f),
                (double)(a[PC_PACK_US] / 1000.0f), (double)(a[PC_GL_US] / 1000.0f), (double)a[PC_VERTS],

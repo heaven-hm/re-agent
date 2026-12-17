@@ -83,7 +83,7 @@ void platform_scripted_input(void)
         input_debug = getenv("IGI_INPUT_DEBUG") != NULL;
     if (input_debug && now / 2000u != dbg) {
         dbg = now / 2000u;
-        rt_log("[input-debug] now %u rel %u/%d at %u next '%.12s'", now, release_dik, release_lmb, release_at,
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "[input-debug] now %u rel %u/%d at %u next '%.12s'", now, release_dik, release_lmb, release_at,
                script ? script : "(end)");
     }
     if ((release_dik || release_lmb) && now >= release_at) {
@@ -109,7 +109,7 @@ void platform_scripted_input(void)
         size_t n = end ? (size_t)(end - act) : strlen(act);
         char buf[32];
         snprintf(buf, sizeof(buf), "%.*s", (int)n, act);
-        rt_log("[input] t=%lu %s", at, buf);
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "[input] t=%lu %s", at, buf);
         if (strcmp(buf, "trace") == 0) {
             g_trace_next_frame = 1;   /* log the next frame's draws and save it */
             script = end ? end + 1 : NULL;

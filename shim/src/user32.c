@@ -105,7 +105,7 @@ SHIM(user32, RegisterClassA)
         if (!classes[i].name[0]) {
             snprintf(classes[i].name, sizeof(classes[i].name), "%s", name);
             classes[i].wndproc = RD32(wc + 4u);
-            rt_log("RegisterClassA(%s) wndproc=%08X", name, classes[i].wndproc);
+            rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "RegisterClassA(%s) wndproc=%08X", name, classes[i].wndproc);
             stdcall_ret(c, 0xC000u + (uint32_t)i, 1);
             return;
         }
@@ -129,7 +129,7 @@ SHIM(user32, CreateWindowExA)
         w = 640;
     if (h <= 0 || (uint32_t)h == 0x80000000u)
         h = 480;
-    rt_log("CreateWindowExA(%s, \"%s\", style %08X, %dx%d)", cname ? cname : "#atom", title ? gstr(title) : "",
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "CreateWindowExA(%s, \"%s\", style %08X, %dx%d)", cname ? cname : "#atom", title ? gstr(title) : "",
            style, w, h);
     wnd.exists = 1;
     wnd.wndproc = proc;
@@ -263,7 +263,7 @@ SHIM(user32, ShowCursor)
 
 SHIM(user32, MessageBoxA)
 {
-    rt_log("MessageBoxA(\"%s\", \"%s\")", ARG(2) ? gstr(ARG(2)) : "", ARG(1) ? gstr(ARG(1)) : "");
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "MessageBoxA(\"%s\", \"%s\")", ARG(2) ? gstr(ARG(2)) : "", ARG(1) ? gstr(ARG(1)) : "");
     stdcall_ret(c, 1, 4);   /* IDOK */
 }
 

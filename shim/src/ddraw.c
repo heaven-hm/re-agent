@@ -248,7 +248,7 @@ static void surf_QueryInterface(Ctx *c)
     else if (guid_eq(&iid, "06675A80-3B9B-11D2-B92F-00609797EA5B")) v = 7;
     else if (guid_eq(&iid, "00000000-0000-0000-C000-000000000046")) v = 7;
     if (v < 0) {
-        rt_log("IDirectDrawSurface::QueryInterface(%s): no interface", guid_str(&iid));
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "IDirectDrawSurface::QueryInterface(%s): no interface", guid_str(&iid));
         WR32(ARG(2), 0);
         stdcall_ret(c, E_NOINTERFACE, 3);
         return;
@@ -455,7 +455,7 @@ static void surf_Blt(Ctx *c)
     if (blt_log_left > 0 && g_frame_serial > 600u) {
         Surface *s2 = surface_from_obj(ARG(2));
         blt_log_left--;
-        rt_log("Blt frame %u: dst %ux%u rt %d mem %d <- src %ux%u flags %08X rect %s", g_frame_serial,
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "Blt frame %u: dst %ux%u rt %d mem %d <- src %ux%u flags %08X rect %s", g_frame_serial,
                surface_from_obj(THIS)->w, surface_from_obj(THIS)->h, is_render_target(surface_from_obj(THIS)),
                surface_from_obj(THIS)->client_mem, s2 ? s2->w : 0u, s2 ? s2->h : 0u, ARG(4), ARG(1) ? "yes" : "full");
     }
@@ -463,7 +463,7 @@ static void surf_Blt(Ctx *c)
     if (dd_trace_left > 0) {
         Surface *s2 = surface_from_obj(ARG(2));
         dd_trace_left--;
-        rt_log("Blt to %ux%u (rt %d) from %ux%u flags %08X", dst->w, dst->h, is_render_target(dst), s2 ? s2->w : 0u,
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "Blt to %ux%u (rt %d) from %ux%u flags %08X", dst->w, dst->h, is_render_target(dst), s2 ? s2->w : 0u,
                s2 ? s2->h : 0u, ARG(4));
     }
     Rect dr, sr;
@@ -519,7 +519,7 @@ static void surf_BltFast(Ctx *c)
     Surface *dst = surface_from_obj(THIS);
     if (dd_trace_left > 0) {
         dd_trace_left--;
-        rt_log("BltFast to %ux%u (rt %d) at %d,%d", dst->w, dst->h, is_render_target(dst), (int32_t)ARG(1), (int32_t)ARG(2));
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "BltFast to %ux%u (rt %d) at %d,%d", dst->w, dst->h, is_render_target(dst), (int32_t)ARG(1), (int32_t)ARG(2));
     }
     int32_t x = (int32_t)ARG(1), y = (int32_t)ARG(2);
     Surface *src = surface_from_obj(ARG(3));
@@ -635,7 +635,7 @@ static void surf_Lock(Ctx *c)
     Surface *s = surface_from_obj(THIS);
     if (dd_trace_left > 0 && !s->is_texture) {
         dd_trace_left--;
-        rt_log("Lock %ux%u %ubpp primary %d back %d mem %08X", s->w, s->h, s->pf.bits, s->is_primary, s->is_back, s->mem);
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "Lock %ux%u %ubpp primary %d back %d mem %08X", s->w, s->h, s->pf.bits, s->is_primary, s->is_back, s->mem);
     }
     uint32_t rect = ARG(1), desc = ARG(2), flags = ARG(3);
     surface_alloc_mem(s);
@@ -823,7 +823,7 @@ static void dd_QueryInterface(Ctx *c)
     else if (guid_eq(&iid, "F5049E77-4861-11D2-A407-00A0C90629A8"))
         o = d3d7_create();
     if (!o) {
-        rt_log("IDirectDraw::QueryInterface(%s): no interface", guid_str(&iid));
+        rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "IDirectDraw::QueryInterface(%s): no interface", guid_str(&iid));
         WR32(ARG(2), 0);
         stdcall_ret(c, E_NOINTERFACE, 3);
         return;
@@ -843,13 +843,13 @@ static void dd_Release(Ctx *c)
 
 static void dd_SetCooperativeLevel(Ctx *c)
 {
-    rt_log("SetCooperativeLevel(flags %08X)", ARG(2));
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "SetCooperativeLevel(flags %08X)", ARG(2));
     stdcall_ret(c, DD_OK, 3);
 }
 
 static void set_mode(int w, int h, int bpp)
 {
-    rt_log("SetDisplayMode(%d, %d, %d)", w, h, bpp);
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "SetDisplayMode(%d, %d, %d)", w, h, bpp);
     g_dd_width = w;
     g_dd_height = h;
     g_dd_bpp = bpp;

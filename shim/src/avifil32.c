@@ -146,7 +146,7 @@ SHIM(avifil32, AVIFileOpenA)
     WR32(out, 0);
     FILE *fp = fopen(path, "rb");
     if (!fp) {
-        rt_log("AVIFileOpenA(%s): not found", win);
+        rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "AVIFileOpenA(%s): not found", win);
         stdcall_ret(c, AVIERR_FILEOPEN, 4);
         return;
     }
@@ -160,7 +160,7 @@ SHIM(avifil32, AVIFileOpenA)
         free(f->data);
         free(f->index);
         free(f);
-        rt_log("AVIFileOpenA(%s): unsupported AVI", win);
+        rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "AVIFileOpenA(%s): unsupported AVI", win);
         stdcall_ret(c, AVIERR_FILEOPEN, 4);
         return;
     }
@@ -181,7 +181,7 @@ SHIM(avifil32, AVIFileOpenA)
     files[slot] = f;
     f->guest_handle = heap_alloc(16);
     f->stream_handle = heap_alloc(16);
-    rt_log("AVIFileOpenA(%s): %ux%u, %u frames, %u/%u fps, codec %.4s", win, f->width, f->height, f->index_count,
+    rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "AVIFileOpenA(%s): %ux%u, %u frames, %u/%u fps, codec %.4s", win, f->width, f->height, f->index_count,
            f->rate, f->scale, (const char *)&f->fcc_handler);
     WR32(out, f->guest_handle);
     stdcall_ret(c, AVIERR_OK, 4);
@@ -348,7 +348,7 @@ SHIM(msvfw32, ICLocate)
             continue;
         VideoDecoder *d = video_decoder_open(fourcc, w, h);
         if (!d) {
-            rt_log("ICLocate(%.4s %dx%d): no decoder available", (const char *)&fourcc, w, h);
+            rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "ICLocate(%.4s %dx%d): no decoder available", (const char *)&fourcc, w, h);
             stdcall_ret(c, 0, 5);
             return;
         }
@@ -403,7 +403,7 @@ SHIM(msvfw32, ICDecompress)
     static int logged;
     if (logged < 1 && bi_out) {
         logged++;
-        rt_log("ICDecompress(hic %08X flags %08X data %08X bits %08X): out %dx%d %ubpp comp %u size %u", ARG(0), ARG(1),
+        rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "ICDecompress(hic %08X flags %08X data %08X bits %08X): out %dx%d %ubpp comp %u size %u", ARG(0), ARG(1),
                data, bits, (int32_t)RD32(bi_out + 4u), (int32_t)RD32(bi_out + 8u), RD16(bi_out + 14u),
                RD32(bi_out + 16u), RD32(bi_out + 20u));
     }

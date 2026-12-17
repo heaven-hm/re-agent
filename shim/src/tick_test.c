@@ -143,7 +143,7 @@ static int tick_enabled(void)
         n_shots = parse_times(getenv("IGI_TICK_SHOT"), shots);
         e = getenv("IGI_TICK_END");
         end_t = e ? atof(e) : -1.0;
-        rt_log("tick test: %d inputs, %d watches, %d snapshots, %d screenshots, end %.2f", n_inputs, n_watches,
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "tick test: %d inputs, %d watches, %d snapshots, %d screenshots, end %.2f", n_inputs, n_watches,
                n_snaps, n_shots, end_t);
     }
     return enabled;
@@ -163,7 +163,7 @@ void tick_test_set_rate(uint32_t ret, uint32_t hz)
     if (ret == 0x004026B0u || ret == 0x004026C1u) {
         epoch = 1;
         last_steps = 0xFFFFFFFFu;
-        rt_log("tick test: gameplay at %u Hz", hz);
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "tick test: gameplay at %u Hz", hz);
         if (!trace) {
             char path[600];
             snprintf(path, sizeof(path), "%s_trace.txt", prefix);
@@ -301,7 +301,7 @@ void tick_test_scheduler(void)
         char path[600];
         snprintf(path, sizeof(path), "%s_snap_%g.bin", prefix, at);
         write_snapshot(path);
-        rt_log("tick test: snapshot %s (step %u)", path, steps);
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "tick test: snapshot %s (step %u)", path, steps);
     }
     if (time_hit(t, dt, shots, n_shots, &at)) {
         snprintf(shot_name, sizeof(shot_name), "%s_shot_%g.bmp", prefix, at);
@@ -310,7 +310,7 @@ void tick_test_scheduler(void)
     if (end_t >= 0.0 && t >= end_t) {
         if (trace)
             fclose(trace);
-        rt_log("tick test: end at t %.3f (step %u)", t, steps);
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "tick test: end at t %.3f (step %u)", t, steps);
         platform_shutdown();
         exit(0);
     }
