@@ -502,6 +502,26 @@ _Static_assert(offsetof(GuestTagItem, name) == 0x20, "GuestTagItem.name");
 _Static_assert(offsetof(GuestTagItem, paramType) == 0x120, "GuestTagItem.paramType");
 _Static_assert(offsetof(GuestTagItem, value) == 0x124, "GuestTagItem.value");
 
+/* graphnode/graphnodetypes.h Graph guest layout (0x80). */
+typedef struct GuestGraph {
+    uint8_t taskPrefix[0x1C];
+    uint16_t taskType;              /* 0x1C */
+    uint8_t taskTail[2];
+    uint8_t graphPrefix[0x58 - 0x20];
+    int32_t capacity;               /* 0x58 */
+    int32_t nodeCount;              /* 0x5C */
+    int32_t linkCount;              /* 0x60 */
+    uint8_t flags[0x6C - 0x64];
+    uint32_t nodes;                 /* 0x6C: guest pointer */
+    uint8_t links[0x10];            /* 0x70: guest List */
+} GuestGraph;
+_Static_assert(sizeof(GuestGraph) == 0x80, "GuestGraph");
+_Static_assert(offsetof(GuestGraph, taskType) == 0x1C, "GuestGraph.taskType");
+_Static_assert(offsetof(GuestGraph, capacity) == 0x58, "GuestGraph.capacity");
+_Static_assert(offsetof(GuestGraph, linkCount) == 0x60, "GuestGraph.linkCount");
+_Static_assert(offsetof(GuestGraph, nodes) == 0x6C, "GuestGraph.nodes");
+_Static_assert(offsetof(GuestGraph, links) == 0x70, "GuestGraph.links");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ClearNodes
  * Module    : graph
- * Signature : void Graph_ClearNodes(Graph * g, int arg2)
+ * Signature : void Graph_ClearNodes(Graph * graph, int count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,22 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "graph.h"
+#include "../us_guest_types.h"
 
-void Graph_ClearNodes(Graph * g, int arg2)
+void Graph_ClearNodes(Graph * graph, int count)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  int32_t count = (int32_t)(arg2);
-  int32_t intValue1;
-  int32_t intValue2;
+  GuestGraph *self = (GuestGraph *)igi_ptr((uintptr_t)(graph));
 
-  if ((*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) != 0) && (intValue1 = Graph_GetNodeSize(((Graph *)igi_ptr((uintptr_t)((group))))), 0 < count)
-     ) {
-    intValue2 = 0;
-    do {
-      *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + *((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))))))) = 0xffffffff;
-      intValue2 = intValue2 + intValue1;
-      count = count + -1;
-    } while (count != 0);
+  if (self->nodes != 0) {
+    int32_t nodeSize = Graph_GetNodeSize((Graph *)self);
+    uint8_t *nodes = (uint8_t *)igi_ptr(self->nodes);
+
+    for (int32_t index = 0; index < count; index++) {
+      *(int32_t *)(nodes + (uint32_t)index * (uint32_t)nodeSize) = -1;
+    }
   }
   return;
 
