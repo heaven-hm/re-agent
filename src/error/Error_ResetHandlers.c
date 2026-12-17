@@ -17,6 +17,7 @@
 
 void Error_ResetHandlers(void)
 {
+  rt_native_method_enter(0x004AF8C0u, "Error_ResetHandlers", 0u);
   Error_SetHandler(0);
   Error_SetExitHandler(0);
   Error_SetUnusedHandler(((void *)igi_ptr((uintptr_t)((0)))));

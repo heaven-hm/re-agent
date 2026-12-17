@@ -17,6 +17,7 @@
 
 void EnvironmentSound_SetListener(Listener * l)
 {
+  rt_native_method_enter(0x00437500u, "EnvironmentSound_SetListener", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
   uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   globalData_0057bdac = length;
   return;

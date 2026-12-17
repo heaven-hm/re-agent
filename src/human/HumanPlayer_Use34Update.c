@@ -17,6 +17,7 @@
 
 void HumanPlayer_Use34Update(HumanPlayerSM * sm, HumanPlayer * h)
 {
+  rt_native_method_enter(0x0040CCC0u, "HumanPlayer_Use34Update", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sm)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
   int32_t stateMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sm)))));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   uint32_t climbObject;

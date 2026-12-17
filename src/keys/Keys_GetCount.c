@@ -17,6 +17,7 @@
 
 int Keys_GetCount(void)
 {
+  rt_native_method_enter(0x0048A910u, "Keys_GetCount", 0u);
   return (int)(globalData_005c8ba4 != 0);
 
 }

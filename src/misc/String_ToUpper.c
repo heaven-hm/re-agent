@@ -17,6 +17,7 @@
 
 void String_ToUpper(char * dst, const char * src)
 {
+  rt_native_method_enter(0x004B5AF0u, "String_ToUpper", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
   uint8_t * destination = (uint8_t *)igi_ptr((uintptr_t)(dst));
   char * source = (char *)igi_ptr((uintptr_t)(src));
   char charValue1;

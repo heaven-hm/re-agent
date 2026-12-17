@@ -17,6 +17,7 @@
 
 void TaskType_SetFlags(uint16_t arg1, uint32_t arg2)
 {
+  rt_native_method_enter(0x00401FA0u, "TaskType_SetFlags", 2u, (uint64_t)(uint32_t)(arg1), (uint64_t)(uint32_t)(arg2));
   uint32_t type = (uint32_t)(arg1);
   uint32_t flags = (uint32_t)(arg2);
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + (type & 0xffff) * 0x30)))) = flags | 0x20000000;

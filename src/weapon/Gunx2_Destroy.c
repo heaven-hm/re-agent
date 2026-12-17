@@ -17,6 +17,7 @@
 
 void Gunx2_Destroy(Gunx2 * t)
 {
+  rt_native_method_enter(0x0046DEE0u, "Gunx2_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   Task_Delete(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0xe8)))))))));
   return;

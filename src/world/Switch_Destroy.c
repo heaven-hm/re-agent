@@ -17,6 +17,7 @@
 
 void Switch_Destroy(Switch * s)
 {
+  rt_native_method_enter(0x00445840u, "Switch_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((char *)igi_ptr((uintptr_t)((text + 0x220)))) != '\0') {
     *((uint8_t *)igi_ptr((uintptr_t)((text + 0x1c2)))) = 1;

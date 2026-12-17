@@ -17,5 +17,6 @@
 
 uint16_t GenericTBA_GetType(void)
 {
+  rt_native_method_enter(0x00448550u, "GenericTBA_GetType", 0u);
   return globalData_0053c7dc;
 }

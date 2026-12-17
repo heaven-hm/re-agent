@@ -17,6 +17,7 @@
 
 int32_t TextureModifier_RoundSize(int32_t num)
 {
+  rt_native_method_enter(0x00506C60u, "TextureModifier_RoundSize", 1u, (uint64_t)(uint32_t)(num));
   if (0xff < num) {
     return 0x100;
   }

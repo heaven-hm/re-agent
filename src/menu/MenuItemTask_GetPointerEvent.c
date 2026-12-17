@@ -17,5 +17,6 @@
 
 uint8_t MenuItemTask_GetPointerEvent(void)
 {
+  rt_native_method_enter(0x00504E00u, "MenuItemTask_GetPointerEvent", 0u);
   return globalData_0054e70a;
 }

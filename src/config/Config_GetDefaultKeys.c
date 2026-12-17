@@ -17,6 +17,7 @@
 
 InputRemap * Config_GetDefaultKeys(void)
 {
+  rt_native_method_enter(0x004061B0u, "Config_GetDefaultKeys", 0u);
   return ((InputRemap *)igi_ptr((uintptr_t)((&globalData_00536410))));
 
 }

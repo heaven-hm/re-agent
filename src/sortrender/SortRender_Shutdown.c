@@ -17,6 +17,7 @@
 
 void SortRender_Shutdown(void)
 {
+  rt_native_method_enter(0x004B73E0u, "SortRender_Shutdown", 0u);
   Primitive_Unregister((int)(globalData_00943e48));
   return;
 

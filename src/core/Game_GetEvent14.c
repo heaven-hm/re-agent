@@ -17,5 +17,6 @@
 
 uint8_t Game_GetEvent14(void)
 {
+  rt_native_method_enter(0x00416890u, "Game_GetEvent14", 0u);
   return globalData_0053954e;
 }

@@ -17,6 +17,7 @@
 
 Chunk * Chunk_Next(Chunk * c)
 {
+  rt_native_method_enter(0x004B7470u, "Chunk_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   if ((count == 0) || (*((int32_t *)igi_ptr((uintptr_t)((count + 0xc)))) == 0)) {
     return ((Chunk *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));

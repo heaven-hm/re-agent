@@ -17,6 +17,7 @@
 
 void Shadow_Delete(Shadow * sh)
 {
+  rt_native_method_enter(0x004E09C0u, "Shadow_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sh)));
   int32_t shader = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sh)))));
   Task_Delete(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((shader + 0x74)))))))));
   return;

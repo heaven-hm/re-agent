@@ -17,6 +17,7 @@
 
 void DebugText_Create(void)
 {
+  rt_native_method_enter(0x004E7950u, "DebugText_Create", 0u);
   globalData_00a5ea74 = 1;
   return;
 

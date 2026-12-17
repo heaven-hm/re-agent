@@ -376,6 +376,10 @@ def test_src_human_HumanCamera_GetEvent(h) -> None:
     check_native_file(h, 0x00484D30, "HumanCamera_GetEvent", "src/human/HumanCamera_GetEvent.c")
 
 
+def test_src_human_HumanCamera_AddHuman(h) -> None:
+    check_native_file(h, 0x00484DC0, "HumanCamera_AddHuman", "src/human/HumanCamera_AddHuman.c")
+
+
 def test_src_human_HumanDamage_GetZone(h) -> None:
     check_native_file(h, 0x00489E10, "HumanDamage_GetZone", "src/human/HumanDamage_GetZone.c")
 

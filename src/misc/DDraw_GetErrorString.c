@@ -17,6 +17,7 @@
 
 char * DDraw_GetErrorString(int32_t hresult)
 {
+  rt_native_method_enter(0x00492BE0u, "DDraw_GetErrorString", 1u, (uint64_t)(uint32_t)(hresult));
   if (hresult < -0x7789fdc2) {
     if (hresult == -0x7789fdc3) {
       return string_DDERR_NOPALETTEHW_00542ffc;

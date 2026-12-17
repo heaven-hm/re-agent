@@ -17,6 +17,7 @@
 
 PtrList * PtrList_New(int arg1)
 {
+  rt_native_method_enter(0x004B73F0u, "PtrList_New", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t capacity = (int32_t)(arg1);
   uint32_t * alloc;
 

@@ -17,6 +17,7 @@
 
 void Keys_Clear(void)
 {
+  rt_native_method_enter(0x0048A8C0u, "Keys_Clear", 0u);
   globalData_005c8ba0 = 0;
   globalData_005c8ba4 = 0;
   return;

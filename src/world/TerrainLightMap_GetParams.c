@@ -17,6 +17,7 @@
 
 void TerrainLightMap_GetParams(TerrainLightMap * lm, void ** arg2)
 {
+  rt_native_method_enter(0x004F8770u, "TerrainLightMap_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lm)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t lightmap = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lm)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_00a76d04;

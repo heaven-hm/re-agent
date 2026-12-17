@@ -17,6 +17,7 @@
 
 int ModelLod_GetAttachCount(ModelLod * l)
 {
+  rt_native_method_enter(0x004D0D10u, "ModelLod_GetAttachCount", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   return (int)((int32_t)*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0xc)))) + 0x7e)))));
 

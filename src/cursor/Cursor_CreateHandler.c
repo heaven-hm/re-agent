@@ -17,6 +17,7 @@
 
 void Cursor_CreateHandler(Cursor * c, void * owner)
 {
+  rt_native_method_enter(0x00424C10u, "Cursor_CreateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(owner)));
   int32_t param1 = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   uint32_t param2 = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((owner)))));
   *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x20)))) = param2;

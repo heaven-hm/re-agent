@@ -17,6 +17,7 @@
 
 GraphNode * Graph_GetNode(Graph * g, int id)
 {
+  rt_native_method_enter(0x004F9720u, "Graph_GetNode", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)(id));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   int32_t itemId = (int32_t)(id);
   int32_t nodeSize;

@@ -17,6 +17,7 @@
 
 void SymbolTable_Destroy(SymbolTable * arg1)
 {
+  rt_native_method_enter(0x004C03C0u, "SymbolTable_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t * table = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   SymbolTable_Clear(((SymbolTable *)igi_ptr((uintptr_t)((table)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*table)))));

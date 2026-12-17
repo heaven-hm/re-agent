@@ -17,5 +17,6 @@
 
 uint32_t LocalDevice_Control(void)
 {
+  rt_native_method_enter(0x0050A5C0u, "LocalDevice_Control", 0u);
   return 0;
 }

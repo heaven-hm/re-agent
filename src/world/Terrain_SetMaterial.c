@@ -17,6 +17,7 @@
 
 void Terrain_SetMaterial(Terrain * t, int i, void * m)
 {
+  rt_native_method_enter(0x004CE3E0u, "Terrain_SetMaterial", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)(i), (uint64_t)(uint32_t)igi_guest_addr((const void *)(m)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t index = (int32_t)(i);
   uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));

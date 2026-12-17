@@ -17,6 +17,7 @@
 
 LONG File_CompareTime(const FILETIME * a, const FILETIME * b)
 {
+  rt_native_method_enter(0x005098F0u, "File_CompareTime", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(b)));
   FILETIME * valueA = (FILETIME *)igi_ptr((uintptr_t)(a));
   FILETIME * valueB = (FILETIME *)igi_ptr((uintptr_t)(b));
   CompareFileTime(valueA,valueB);

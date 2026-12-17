@@ -42,6 +42,8 @@ TYPE_NAMES = {
 EXTERNAL_CALLS = {
     # Runtime guest-memory allocator (runtime/src/memory.c).
     "scratch_alloc",
+    # Runtime native-method entry logging hook (runtime/src/main.c).
+    "rt_native_method_enter",
     # x87 pseudo-intrinsics and floating-point flags printed by Ghidra.
     "ABS", "CARRY4", "NAN", "ROUND", "SQRT", "f2xm1", "fcos", "fpatan",
     "fptan", "fscale", "fsin", "log2",

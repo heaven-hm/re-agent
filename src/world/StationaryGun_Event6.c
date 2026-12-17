@@ -17,6 +17,7 @@
 
 void StationaryGun_Event6(void * arg1, Human ** msg)
 {
+  rt_native_method_enter(0x00474F10u, "StationaryGun_Event6", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*message)))), ((void *)igi_ptr((uintptr_t)((*message + 0x434)))));

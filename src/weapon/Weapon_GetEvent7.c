@@ -17,6 +17,7 @@
 
 char Weapon_GetEvent7(void)
 {
+  rt_native_method_enter(0x004F2040u, "Weapon_GetEvent7", 0u);
   return (char)(globalData_00a76c08);
 
 }

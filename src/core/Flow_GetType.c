@@ -17,5 +17,6 @@
 
 uint16_t Flow_GetType(void)
 {
+  rt_native_method_enter(0x004027F0u, "Flow_GetType", 0u);
   return globalData_00567c7c;
 }

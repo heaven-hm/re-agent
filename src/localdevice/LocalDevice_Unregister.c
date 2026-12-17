@@ -17,6 +17,7 @@
 
 void LocalDevice_Unregister(void)
 {
+  rt_native_method_enter(0x005098D0u, "LocalDevice_Unregister", 0u);
   uint32_t find;
 
   find = Device_Find(((void *)igi_ptr((uintptr_t)(string_LOCAL_0053f30c))));

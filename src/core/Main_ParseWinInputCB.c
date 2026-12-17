@@ -17,6 +17,7 @@
 
 uint32_t Main_ParseWinInputCB(void)
 {
+  rt_native_method_enter(0x0048F920u, "Main_ParseWinInputCB", 0u);
   AppContext_SetWinInput((int)(1));
   return 0;
 }

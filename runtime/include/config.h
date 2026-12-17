@@ -51,6 +51,7 @@ typedef struct RuntimeConfig {
     RtLogSev log_level;                 /* minimum severity printed */
     int cat_enabled[RT_CAT_COUNT];      /* per-subsystem switches */
     int native_calls;                   /* native function call logging */
+    int native_methods;                 /* per-entry native C11 method logging */
     int guest_calls;                    /* guest x86 function call logging */
     int dispatch_log;                   /* native/guest dispatch diagnostics */
     char filter[256];                   /* comma-separated function names / hex addresses */
@@ -93,6 +94,15 @@ static inline int rt_config_native_calls_enabled(void)
            g_rt_config.cat_enabled[RT_CAT_NATIVE] && g_rt_config.native_calls;
 }
 
+/* Per-entry recovered native C11 method logging (the [logging] native_methods
+ * switch).  It is independent of the older aggregate native_calls milestone
+ * logging and does not require any subsystem category switch. */
+static inline int rt_config_native_methods_enabled(void)
+{
+    return g_rt_config.log_enabled && (int)RT_LOG_INFO <= (int)g_rt_config.log_level &&
+           g_rt_config.native_methods;
+}
+
 static inline int rt_config_native_debug_enabled(void)
 {
     return g_rt_config.log_enabled && (int)RT_LOG_DEBUG <= (int)g_rt_config.log_level &&
@@ -118,6 +128,7 @@ int rt_config_filter_match(uint32_t addr, const char *name);
 void rt_log_cat(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
     __attribute__((format(printf, 3, 4)));
 void rt_native_call_event(uint32_t addr, const char *name, uint64_t index, int trampoline);
+void rt_native_method_enter(uint32_t addr, const char *name, unsigned arg_count, ...);
 void rt_guest_call_event(uint32_t addr, const char *name);
 void rt_dispatch_event(uint32_t addr, const char *name, int native, const char *reason);
 

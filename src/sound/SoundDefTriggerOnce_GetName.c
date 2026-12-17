@@ -17,6 +17,7 @@
 
 void SoundDefTriggerOnce_GetName(SoundDefTriggerOnce * s, const char ** arg2)
 {
+  rt_native_method_enter(0x004E9D90u, "SoundDefTriggerOnce_GetName", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   if (*((char *)igi_ptr((uintptr_t)((text + 0xe3)))) != '\0') {

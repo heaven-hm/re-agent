@@ -17,6 +17,7 @@
 
 void D3DTex_SetLOD(int * in)
 {
+  rt_native_method_enter(0x0050BBD0u, "D3DTex_SetLOD", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(in)));
   uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(in));
   globalData_00a7ceb0 = *input;
   return;

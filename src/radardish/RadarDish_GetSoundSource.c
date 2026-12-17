@@ -17,6 +17,7 @@
 
 void RadarDish_GetSoundSource(RadarDish * r, void ** arg2)
 {
+  rt_native_method_enter(0x00449270u, "RadarDish_GetSoundSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   *out = result + 0x20;

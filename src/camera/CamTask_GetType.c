@@ -17,5 +17,6 @@
 
 uint16_t CamTask_GetType(void)
 {
+  rt_native_method_enter(0x00530260u, "CamTask_GetType", 0u);
   return globalData_0054f768;
 }

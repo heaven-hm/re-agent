@@ -263,3 +263,10 @@ def test_src_world_HeightMap_GetParams(h) -> None:
 def test_src_world_HeightMap_Collect(h) -> None:
     check_native_file(h, 0x00507D00, "HeightMap_Collect", "src/world/HeightMap_Collect.c")
 
+
+def test_src_world_AreaActivate_RemoveCriteria(h) -> None:
+    check_native_file(h, 0x00504A90, "AreaActivate_RemoveCriteria", "src/world/AreaActivate_RemoveCriteria.c")
+
+
+def test_src_world_HeightMap_Enter(h) -> None:
+    check_native_file(h, 0x00506F00, "HeightMap_Enter", "src/world/HeightMap_Enter.c")

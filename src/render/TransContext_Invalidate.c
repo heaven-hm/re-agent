@@ -17,6 +17,7 @@
 
 void TransContext_Invalidate(void)
 {
+  rt_native_method_enter(0x00497ED0u, "TransContext_Invalidate", 0u);
   globalData_006e5bb0 = 0;
   return;
 

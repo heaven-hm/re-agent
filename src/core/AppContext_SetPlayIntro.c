@@ -17,6 +17,7 @@
 
 uint32_t AppContext_SetPlayIntro(uint32_t enabled)
 {
+  rt_native_method_enter(0x0048F210u, "AppContext_SetPlayIntro", 1u, (uint64_t)(uint32_t)(enabled));
   globalData_005c8c08 = enabled;
   return 0;
 }

@@ -17,6 +17,7 @@
 
 void BackgroundFX_Create(BackgroundFX * fx)
 {
+  rt_native_method_enter(0x004197F0u, "BackgroundFX_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fx)));
   int32_t effect = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fx)))));
   *((uint32_t *)igi_ptr((uintptr_t)((effect + 0x20)))) = 0;
   return;

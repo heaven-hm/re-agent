@@ -17,6 +17,7 @@
 
 void Alias_Clear(void)
 {
+  rt_native_method_enter(0x004B12D0u, "Alias_Clear", 0u);
   uint32_t * uintPtr1;
 
   uintPtr1 = &globalData_009423c0;

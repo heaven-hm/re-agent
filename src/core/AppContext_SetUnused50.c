@@ -17,6 +17,7 @@
 
 void AppContext_SetUnused50(int v)
 {
+  rt_native_method_enter(0x0048F2A0u, "AppContext_SetUnused50", 1u, (uint64_t)(uint32_t)(v));
   uint32_t value = (uint32_t)(v);
   _globalData_005c8c10 = value;
   return;

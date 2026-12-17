@@ -17,6 +17,7 @@
 
 int AITarget_GetState(AITarget * t, HumanAI * ai)
 {
+  rt_native_method_enter(0x00451230u, "AITarget_GetState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   int32_t intValue1;

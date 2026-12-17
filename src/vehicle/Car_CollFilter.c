@@ -17,6 +17,7 @@
 
 void Car_CollFilter(Task * t, char * msg)
 {
+  rt_native_method_enter(0x0042FC50u, "Car_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint8_t * message = (uint8_t *)igi_ptr((uintptr_t)(msg));
   if ((*((int32_t *)igi_ptr((uintptr_t)((message + 8)))) == task) || (*((int32_t *)igi_ptr((uintptr_t)((message + 0xc)))) == task)) {

@@ -17,6 +17,7 @@
 
 char Grid_Get(Grid * g, int x, int y)
 {
+  rt_native_method_enter(0x004B7710u, "Grid_Get", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)(x), (uint64_t)(uint32_t)(y));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   int32_t coordX = (int32_t)(x);
   int32_t coordY = (int32_t)(y);

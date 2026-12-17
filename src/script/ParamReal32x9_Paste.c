@@ -17,6 +17,7 @@
 
 void ParamReal32x9_Paste(uint32_t * m, uint32_t ** src)
 {
+  rt_native_method_enter(0x004EFCB0u, "ParamReal32x9_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(m)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
   uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
   int32_t intValue1;

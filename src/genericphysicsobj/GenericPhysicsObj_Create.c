@@ -17,6 +17,7 @@
 
 void GenericPhysicsObj_Create(PhysObj * o)
 {
+  rt_native_method_enter(0x0043EAA0u, "GenericPhysicsObj_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   GenericPhysicsObj_Init(((PhysObj *)igi_ptr((uintptr_t)((object)))));
   return;

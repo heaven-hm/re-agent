@@ -17,6 +17,7 @@
 
 void Mp5sd_Close(void)
 {
+  rt_native_method_enter(0x00473D20u, "Mp5sd_Close", 0u);
   TaskType_Free((uint16_t)(globalData_005be374));
   return;
 

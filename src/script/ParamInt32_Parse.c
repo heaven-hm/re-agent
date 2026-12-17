@@ -17,6 +17,7 @@
 
 void ParamInt32_Parse(int * v, ParamCursor * c)
 {
+  rt_native_method_enter(0x004F00B0u, "ParamInt32_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
   uint32_t argInt;

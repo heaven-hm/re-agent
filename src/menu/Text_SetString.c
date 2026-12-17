@@ -17,6 +17,7 @@
 
 void Text_SetString(Text * t, const char * s)
 {
+  rt_native_method_enter(0x004B6E90u, "Text_SetString", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   Grid_Clear(((Grid *)igi_ptr((uintptr_t)((*task)))));

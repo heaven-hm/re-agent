@@ -17,10 +17,11 @@
 
 int Game_CheatKeyDown(int arg1)
 {
+  rt_native_method_enter(0x00414FD0u, "Game_CheatKeyDown", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t key = (int32_t)(arg1);
   int32_t active;
 
-  if ((((*(uint8_t *)((int32_t)&globalData_00c28c62 + key) & 0x80) != 0) && ((globalData_00c28c7f & 0x80) != 0)) &&
+  if ((((*((uint8_t *)igi_ptr((uintptr_t)((&globalData_00c28c62 + key)))) & 0x80) != 0) && ((globalData_00c28c7f & 0x80) != 0)) &&
      ((globalData_00c28c8c & 0x80) != 0)) {
     active = Profile_GetActive();
     if (active != 0) {

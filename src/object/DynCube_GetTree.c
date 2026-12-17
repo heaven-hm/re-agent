@@ -17,6 +17,7 @@
 
 int DynCube_GetTree(int arg1, uint16_t arg2)
 {
+  rt_native_method_enter(0x004C7290u, "DynCube_GetTree", 2u, (uint64_t)(uint32_t)(arg1), (uint64_t)(uint32_t)(arg2));
   int32_t category = (int32_t)(arg1);
   uint32_t type = (uint32_t)(arg2);
   bool byteValue1;

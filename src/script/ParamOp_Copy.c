@@ -17,5 +17,6 @@
 
 uint8_t ParamOp_Copy(void)
 {
+  rt_native_method_enter(0x004F1BA0u, "ParamOp_Copy", 0u);
   return globalData_0054e0e7;
 }

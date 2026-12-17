@@ -17,6 +17,7 @@
 
 void Resource_FreeAll(void)
 {
+  rt_native_method_enter(0x004B5EE0u, "Resource_FreeAll", 0u);
   while ((*(uint32_t *)igi_ptr((uintptr_t)globalData_00943e38)) != 0) {
     Resource_Free(((Resource *)igi_ptr((uintptr_t)((globalData_00943e38)))));
   }

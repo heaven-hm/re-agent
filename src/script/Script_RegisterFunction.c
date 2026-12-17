@@ -17,6 +17,7 @@
 
 uint32_t Script_RegisterFunction(uint32_t name, uint32_t callback, uint32_t data, uint32_t argc)
 {
+  rt_native_method_enter(0x004B8890u, "Script_RegisterFunction", 4u, (uint64_t)(uint32_t)(name), (uint64_t)(uint32_t)(callback), (uint64_t)(uint32_t)(data), (uint64_t)(uint32_t)(argc));
   Script_RegisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((void *)igi_ptr((uintptr_t)((callback)))), ((void *)igi_ptr((uintptr_t)((data)))), (int)(argc), (int)(1), (int)(0), (int)(0));
   return 0;
 }

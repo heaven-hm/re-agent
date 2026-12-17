@@ -17,6 +17,7 @@
 
 void Profile_AdvanceMission(int arg1)
 {
+  rt_native_method_enter(0x00406340u, "Profile_AdvanceMission", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t mission = (int32_t)(arg1);
   int32_t first;
   int32_t find;

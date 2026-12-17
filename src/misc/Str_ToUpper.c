@@ -17,6 +17,7 @@
 
 uint32_t Str_ToUpper(char * text)
 {
+  rt_native_method_enter(0x00517580u, "Str_ToUpper", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   char * charPtr1;
   char charValue2;
 

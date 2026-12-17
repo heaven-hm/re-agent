@@ -17,6 +17,7 @@
 
 void ConditionalSound_Play(ConditionalSound * cs)
 {
+  rt_native_method_enter(0x00425200u, "ConditionalSound_Play", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cs)));
   int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cs)))));
   uint32_t hBucket;
   int32_t intValue2;

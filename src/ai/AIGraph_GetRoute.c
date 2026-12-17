@@ -17,6 +17,7 @@
 
 GraphStep * AIGraph_GetRoute(AIGraph * g, int arg2, int to)
 {
+  rt_native_method_enter(0x00509390u, "AIGraph_GetRoute", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)(arg2), (uint64_t)(uint32_t)(to));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   int32_t from = (int32_t)(arg2);
   int32_t targetOffset = (int32_t)(to);

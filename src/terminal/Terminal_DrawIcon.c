@@ -17,6 +17,7 @@
 
 void Terminal_DrawIcon(Terminal * t, char ** arg2)
 {
+  rt_native_method_enter(0x00443DA0u, "Terminal_DrawIcon", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*arg)))), ((void *)igi_ptr((uintptr_t)((*arg + 0x404)))));

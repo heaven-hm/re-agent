@@ -17,6 +17,7 @@
 
 void AppContext_SetFileSysCfg(const char * arg1)
 {
+  rt_native_method_enter(0x0048F0F0u, "AppContext_SetFileSysCfg", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   _globalData_005c8bcc = path;
   return;

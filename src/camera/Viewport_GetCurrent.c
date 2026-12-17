@@ -17,6 +17,7 @@
 
 Viewport * Viewport_GetCurrent(void)
 {
+  rt_native_method_enter(0x004E8280u, "Viewport_GetCurrent", 0u);
   return ((Viewport *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a5ec68)))));
 
 }

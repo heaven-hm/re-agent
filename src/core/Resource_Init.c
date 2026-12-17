@@ -14,14 +14,16 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 void Resource_Init(void)
 {
-  globalData_00943e38 = &globalData_00943e3c;
-  globalData_00943e40 = &globalData_00943e38;
-  _globalData_00943e3c = 0;
-  Pool_Init(&globalData_00943e20,0x244,10000,0);
-  _globalData_00943b90 = 0;
+  rt_native_method_enter(0x004B5E70u, "Resource_Init", 0u);
+  GuestResourceList *resources = (GuestResourceList *)igi_ptr(US_RESOURCE_LIST_ADDR);
+  resources->head = US_RESOURCE_LIST_ADDR + (uint32_t)offsetof(GuestResourceList, tail);
+  resources->tailpred = US_RESOURCE_LIST_ADDR + (uint32_t)offsetof(GuestResourceList, head);
+  resources->tail = 0;
+  Pool_Init((int32_t *)igi_ptr(US_RESOURCE_POOL_ADDR), 0x244, 10000, 0);
+  *(int32_t *)igi_ptr(US_RESOURCE_UNUSED_ADDR) = 0;
   return;
-
 }

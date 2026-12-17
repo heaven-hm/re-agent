@@ -17,6 +17,7 @@
 
 void Display_CallMethodCB(RenderModeInfo * arg1, int * arg2)
 {
+  rt_native_method_enter(0x00491910u, "Display_CallMethodCB", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   uint32_t * args = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   RenderMode_Call(*info,*args,args[1]);

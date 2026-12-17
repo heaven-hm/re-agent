@@ -17,6 +17,7 @@
 
 void Sound_Shutdown(void)
 {
+  rt_native_method_enter(0x00495A90u, "Sound_Shutdown", 0u);
   Stream_Close();
   Sound_ShutdownDirectSound();
   Mixer_Shutdown();

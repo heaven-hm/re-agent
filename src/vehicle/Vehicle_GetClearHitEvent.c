@@ -17,5 +17,6 @@
 
 uint8_t Vehicle_GetClearHitEvent(void)
 {
+  rt_native_method_enter(0x004F4860u, "Vehicle_GetClearHitEvent", 0u);
   return globalData_0054e203;
 }

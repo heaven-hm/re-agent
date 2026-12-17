@@ -17,6 +17,7 @@
 
 void DeathZone_Close(void)
 {
+  rt_native_method_enter(0x00466210u, "DeathZone_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0053f4fc));
   TaskEvent_Free(globalData_0053f4fe);
   return;

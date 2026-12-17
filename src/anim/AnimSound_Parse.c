@@ -17,6 +17,7 @@
 
 void AnimSound_Parse(Task * t, AnimSoundParse * p)
 {
+  rt_native_method_enter(0x0051B4B0u, "AnimSound_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t * param = (int32_t *)igi_ptr((uintptr_t)(p));
   int32_t intValue1;

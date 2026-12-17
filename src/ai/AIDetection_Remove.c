@@ -17,6 +17,7 @@
 
 void AIDetection_Remove(void * arg1)
 {
+  rt_native_method_enter(0x004896A0u, "AIDetection_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((globalData_005c8ac0)))), ((void *)igi_ptr((uintptr_t)((task)))));
   return;

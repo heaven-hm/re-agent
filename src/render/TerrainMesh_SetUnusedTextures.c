@@ -17,6 +17,7 @@
 
 void TerrainMesh_SetUnusedTextures(Terrain * t)
 {
+  rt_native_method_enter(0x005116B0u, "TerrainMesh_SetUnusedTextures", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   _globalData_00a7da40 = *((uint32_t *)igi_ptr((uintptr_t)((task + 0xdbc))));
   return;

@@ -17,6 +17,7 @@
 
 int Door_GetState(Door * d)
 {
+  rt_native_method_enter(0x00447D70u, "Door_GetState", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(d)));
   int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((d)))));
   if (*((char *)igi_ptr((uintptr_t)((data + 0x199)))) != '\0') {
     return (int)(0);

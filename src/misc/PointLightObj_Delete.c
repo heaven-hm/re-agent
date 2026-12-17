@@ -17,6 +17,7 @@
 
 void PointLightObj_Delete(void * arg1, PointLightObj * l)
 {
+  rt_native_method_enter(0x00531250u, "PointLightObj_Delete", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
   uint32_t world = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   int32_t intValue1;

@@ -17,6 +17,7 @@
 
 void Gun_GetParamTableHandler(Gun * g, void ** arg2)
 {
+  rt_native_method_enter(0x004789B0u, "Gun_GetParamTableHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_005be3c0;

@@ -17,6 +17,7 @@
 
 void QVertex_Shutdown(void)
 {
+  rt_native_method_enter(0x004B59D0u, "QVertex_Shutdown", 0u);
   QVertex_ShutdownDriver();
   RenderMode_DeleteMethod((int)(globalData_00a84a54));
   return;

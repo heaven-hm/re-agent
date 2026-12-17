@@ -17,5 +17,6 @@
 
 uint8_t StatusScreen_GetEvent(void)
 {
+  rt_native_method_enter(0x00487190u, "StatusScreen_GetEvent", 0u);
   return globalData_00540b5c;
 }

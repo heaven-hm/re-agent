@@ -17,5 +17,6 @@
 
 uint16_t GenericTBA_GetAnim(int32_t task)
 {
+  rt_native_method_enter(0x004485D0u, "GenericTBA_GetAnim", 1u, (uint64_t)(uint32_t)(task));
   return *((uint16_t *)igi_ptr((uintptr_t)((task + 0x24a))));
 }

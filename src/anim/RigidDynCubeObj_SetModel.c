@@ -17,6 +17,7 @@
 
 void RigidDynCubeObj_SetModel(RigidDynCubeObj * o, void ** arg2)
 {
+  rt_native_method_enter(0x004C48D0u, "RigidDynCubeObj_SetModel", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint32_t model = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x6c)))) = model;

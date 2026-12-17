@@ -17,6 +17,7 @@
 
 uint32_t ScreenGrab_IsActive(void)
 {
+  rt_native_method_enter(0x004EE940u, "ScreenGrab_IsActive", 0u);
   if ((globalData_00a70c5b == '\0') && (globalData_00a70c5a == '\0')) {
     return 0;
   }

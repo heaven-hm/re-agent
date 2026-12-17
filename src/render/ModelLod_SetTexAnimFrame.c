@@ -17,6 +17,7 @@
 
 void ModelLod_SetTexAnimFrame(ModelLod * l, int i, int arg3)
 {
+  rt_native_method_enter(0x004D0DC0u, "ModelLod_SetTexAnimFrame", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)), (uint64_t)(uint32_t)(i), (uint64_t)(uint32_t)(arg3));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   int32_t index = (int32_t)(i);
   uint32_t frame = (uint32_t)(arg3);

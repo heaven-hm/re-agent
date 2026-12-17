@@ -17,6 +17,7 @@
 
 void MenuManager_ReadInput(MenuManager * mm)
 {
+  rt_native_method_enter(0x00418580u, "MenuManager_ReadInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mm)));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
   int32_t count;
   uint32_t uintValue2;

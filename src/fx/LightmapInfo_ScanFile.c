@@ -17,6 +17,7 @@
 
 void LightmapInfo_ScanFile(ScanEntry * e)
 {
+  rt_native_method_enter(0x00523420u, "LightmapInfo_ScanFile", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(e)));
   uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
   int32_t intValue1;
 

@@ -17,6 +17,7 @@
 
 void ComputerHilight_ParseIds(ComputerHilight * h)
 {
+  rt_native_method_enter(0x00468690u, "ComputerHilight_ParseIds", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   char charValue1;
   bool byteValue2;

@@ -17,6 +17,7 @@
 
 char DebugText_IsEnabled(void)
 {
+  rt_native_method_enter(0x004E7C30u, "DebugText_IsEnabled", 0u);
   return (char)(globalData_00a5ea75);
 
 }

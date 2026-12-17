@@ -14,20 +14,18 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "object.h"
+#include "../us_guest_types.h"
 
 void QCube_Clear(void)
 {
-  uint32_t * uintPtr1;
-
-  uintPtr1 = &globalData_00b04358;
-  do {
-    uintPtr1[-2] = 0xffffffff;
-    *uintPtr1 = 0;
-    uintPtr1 = uintPtr1 + 7;
-  } while ((int32_t)uintPtr1 < 0xb12358);
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b12b60)))));
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b12c40)))));
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b16cc0)))));
+  rt_native_method_enter(0x004D1220u, "QCube_Clear", 0u);
+  GuestQCubeCacheEntry *entries = (GuestQCubeCacheEntry *)igi_ptr(US_QCUBE_CACHE_BASE);
+  for (uint32_t index = 0; index < US_QCUBE_CACHE_COUNT; index++) {
+    entries[index].frame = -1;
+    entries[index].data = 0;
+  }
+  Pool_Free((Pool *)igi_ptr(US_QCUBE_POOL0_ADDR));
+  Pool_Free((Pool *)igi_ptr(US_QCUBE_POOL1_ADDR));
+  Pool_Free((Pool *)igi_ptr(US_QCUBE_POOL2_ADDR));
   return;
-
 }

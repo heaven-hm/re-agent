@@ -17,5 +17,6 @@
 
 uint32_t Level_GetDeactivateEvent(void)
 {
+  rt_native_method_enter(0x004F1220u, "Level_GetDeactivateEvent", 0u);
   return globalData_0054ddac;
 }

@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "script.h"
+#include "../us_guest_types.h"
 
-void Script_UnrefSymbol(ScriptRef * arg1)
+void Script_UnrefSymbol(ScriptRef *ref)
 {
-  uint32_t ref = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  List_Remove(((Node *)igi_ptr((uintptr_t)((ref)))));
-  List_AddHead(((List *)igi_ptr((uintptr_t)((&globalData_00a43eb0)))), ((Node *)igi_ptr((uintptr_t)((ref)))));
-  globalData_00a43e8c = globalData_00a43e8c + -1;
-  return;
+  rt_native_method_enter(0x004BACA0u, "Script_UnrefSymbol", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ref)));
+  uint32_t *count = (uint32_t *)igi_ptr((uintptr_t)US_SCRIPT_REF_COUNT_ADDR);
 
+  List_Remove(((Node *)igi_ptr((uintptr_t)(ref))));
+  List_AddHead((List *)igi_ptr((uintptr_t)US_SCRIPT_REF_FREE_LIST_BASE), ((Node *)igi_ptr((uintptr_t)(ref))));
+  *count -= 1;
 }

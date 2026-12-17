@@ -17,6 +17,7 @@
 
 char * Qvm_GetStringArg(QvmArgs * arg1, int arg2, char * buf, int arg4)
 {
+  rt_native_method_enter(0x004BD040u, "Qvm_GetStringArg", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)(arg2), (uint64_t)(uint32_t)igi_guest_addr((const void *)(buf)), (uint64_t)(uint32_t)(arg4));
   uint32_t args = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t index = (uint32_t)(arg2);
   uint8_t * buffer = (uint8_t *)igi_ptr((uintptr_t)(buf));

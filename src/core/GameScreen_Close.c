@@ -17,6 +17,7 @@
 
 void GameScreen_Close(void)
 {
+  rt_native_method_enter(0x004852F0u, "GameScreen_Close", 0u);
   TaskType_Free((uint16_t)(globalData_005c8a28));
   return;
 

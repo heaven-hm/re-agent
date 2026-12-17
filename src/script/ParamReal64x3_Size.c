@@ -17,6 +17,7 @@
 
 void ParamReal64x3_Size(void * v, int * arg2)
 {
+  rt_native_method_enter(0x004F00A0u, "ParamReal64x3_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *size = 0x18;

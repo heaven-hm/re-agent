@@ -17,6 +17,7 @@
 
 uint32_t Float_Log2(int32_t bits)
 {
+  rt_native_method_enter(0x00499FF0u, "Float_Log2", 1u, (uint64_t)(uint32_t)(bits));
   if (bits + 0xc0800000U == 0 || bits < 0x3f800000) {
     return 0;
   }

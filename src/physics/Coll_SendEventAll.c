@@ -17,6 +17,7 @@
 
 uint32_t Coll_SendEventAll(uint32_t task, uint32_t slot, uint32_t arg, uint32_t param, uint32_t mask)
 {
+  rt_native_method_enter(0x004CE390u, "Coll_SendEventAll", 5u, (uint64_t)(uint32_t)(task), (uint64_t)(uint32_t)(slot), (uint64_t)(uint32_t)(arg), (uint64_t)(uint32_t)(param), (uint64_t)(uint32_t)(mask));
   int32_t intValue1;
 
   intValue1 = 0;

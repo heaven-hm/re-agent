@@ -17,6 +17,7 @@
 
 uint32_t Main_ParseUSACB(void)
 {
+  rt_native_method_enter(0x0048F950u, "Main_ParseUSACB", 0u);
   AppContext_SetCountry(((const char *)igi_ptr((uintptr_t)((&globalPointer_005382c8)))));
   return 0;
 }

@@ -17,5 +17,6 @@
 
 uint16_t SectorInteriorObject_GetType(void)
 {
+  rt_native_method_enter(0x004E0830u, "SectorInteriorObject_GetType", 0u);
   return globalData_00548698;
 }

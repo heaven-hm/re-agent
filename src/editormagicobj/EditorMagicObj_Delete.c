@@ -17,6 +17,7 @@
 
 void EditorMagicObj_Delete(EditorMagicObj * o)
 {
+  rt_native_method_enter(0x0051B940u, "EditorMagicObj_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x68)))),object);
   return;

@@ -17,6 +17,7 @@
 
 void Text_Free(Text * t)
 {
+  rt_native_method_enter(0x004B6F30u, "Text_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
   Grid_Free(((Grid *)igi_ptr((uintptr_t)((*task)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((task)))));

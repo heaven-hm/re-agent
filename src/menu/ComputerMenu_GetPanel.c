@@ -17,6 +17,7 @@
 
 Task * ComputerMenu_GetPanel(void)
 {
+  rt_native_method_enter(0x0046B050u, "ComputerMenu_GetPanel", 0u);
   int32_t intValue1;
 
   intValue1 = ComputerMenu_Get2();

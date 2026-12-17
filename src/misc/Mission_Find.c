@@ -17,6 +17,7 @@
 
 Mission * Mission_Find(int id)
 {
+  rt_native_method_enter(0x00485170u, "Mission_Find", 1u, (uint64_t)(uint32_t)(id));
   int32_t itemId = (int32_t)(id);
   int32_t intValue1;
   int32_t * ptrVal2;

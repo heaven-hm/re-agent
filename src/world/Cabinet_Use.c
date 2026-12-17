@@ -17,6 +17,7 @@
 
 void Cabinet_Use(Cabinet * c, CabinetUseArg * arg2)
 {
+  rt_native_method_enter(0x00444940u, "Cabinet_Use", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   int32_t arg = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11f)))) = 1;

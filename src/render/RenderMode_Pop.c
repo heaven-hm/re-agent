@@ -17,6 +17,7 @@
 
 int32_t RenderMode_Pop(void)
 {
+  rt_native_method_enter(0x004B0F90u, "RenderMode_Pop", 0u);
   int32_t intValue1;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((&globalData_00942308 + globalData_00942304 * 4))));

@@ -17,6 +17,7 @@
 
 Level * Level_Get(void)
 {
+  rt_native_method_enter(0x004F17C0u, "Level_Get", 0u);
   return ((Level *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a758a4)))));
 
 }

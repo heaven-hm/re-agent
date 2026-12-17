@@ -17,6 +17,7 @@
 
 void Direct3DRender_CopyUV(int * uv)
 {
+  rt_native_method_enter(0x0049FAF0u, "Direct3DRender_CopyUV", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(uv)));
   int32_t texCoordUV = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((uv)))));
   *((uint32_t *)igi_ptr((uintptr_t)((texCoordUV + 0x10)))) = *((uint32_t *)igi_ptr((uintptr_t)((texCoordUV + 8))));
   *((uint32_t *)igi_ptr((uintptr_t)((texCoordUV + 0x14)))) = *((uint32_t *)igi_ptr((uintptr_t)((texCoordUV + 0xc))));

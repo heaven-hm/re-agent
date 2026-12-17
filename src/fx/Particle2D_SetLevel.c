@@ -17,6 +17,7 @@
 
 uint32_t Particle2D_SetLevel(int32_t particleSystem, uint32_t level)
 {
+  rt_native_method_enter(0x004FE5E0u, "Particle2D_SetLevel", 2u, (uint64_t)(uint32_t)(particleSystem), (uint64_t)(uint32_t)(level));
   int32_t intValue1;
   int32_t intValue2;
 

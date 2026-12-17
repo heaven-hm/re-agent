@@ -17,6 +17,7 @@
 
 void CarDoor_Close(void)
 {
+  rt_native_method_enter(0x00426D60u, "CarDoor_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0053babc));
   return;
 

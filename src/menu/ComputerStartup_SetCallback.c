@@ -17,6 +17,7 @@
 
 uint32_t ComputerStartup_SetCallback(int32_t param1, int32_t param2, uint32_t param3)
 {
+  rt_native_method_enter(0x00466390u, "ComputerStartup_SetCallback", 3u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)(param2), (uint64_t)(uint32_t)(param3));
   *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x74 + param2 * 4)))) = param3;
   return 0;
 }

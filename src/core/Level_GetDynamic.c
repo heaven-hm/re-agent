@@ -17,5 +17,6 @@
 
 uint32_t Level_GetDynamic(void)
 {
+  rt_native_method_enter(0x004F0EE0u, "Level_GetDynamic", 0u);
   return globalData_00a758ac;
 }

@@ -17,6 +17,7 @@
 
 void HumanView_LeaveWorldHandler(HumanView * v, void ** arg2)
 {
+  rt_native_method_enter(0x00464580u, "HumanView_LeaveWorldHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   uint32_t * world = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   if (*((char *)igi_ptr((uintptr_t)((vector + 0xd9)))) != '\0') {

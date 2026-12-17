@@ -17,6 +17,7 @@
 
 void Voice_Unlink(Voice * v, Voice ** arg2)
 {
+  rt_native_method_enter(0x004966B0u, "Voice_Unlink", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(v));
   int32_t * head = (int32_t *)igi_ptr((uintptr_t)(arg2));
   if (*vector != 0) {

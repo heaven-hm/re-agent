@@ -17,6 +17,7 @@
 
 uint32_t MeshBatch_Add(int32_t list, uint32_t mesh, int32_t verts)
 {
+  rt_native_method_enter(0x0049B430u, "MeshBatch_Add", 3u, (uint64_t)(uint32_t)(list), (uint64_t)(uint32_t)(mesh), (uint64_t)(uint32_t)(verts));
   int32_t intValue1;
 
   if (0xffff < (&globalData_00721560)[list * 0x3ea] + verts) {

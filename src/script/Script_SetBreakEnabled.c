@@ -17,6 +17,7 @@
 
 void Script_SetBreakEnabled(int on)
 {
+  rt_native_method_enter(0x004B8A10u, "Script_SetBreakEnabled", 1u, (uint64_t)(uint32_t)(on));
   uint32_t enabled = (uint32_t)(on);
   globalData_00a965a0 = enabled;
   return;

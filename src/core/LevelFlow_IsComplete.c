@@ -17,6 +17,7 @@
 
 char LevelFlow_IsComplete(void)
 {
+  rt_native_method_enter(0x00489450u, "LevelFlow_IsComplete", 0u);
   return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_00bc2360 >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x60))))) & 0xFFULL))));
 
 }

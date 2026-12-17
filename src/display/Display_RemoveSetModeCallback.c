@@ -17,6 +17,7 @@
 
 uint32_t Display_RemoveSetModeCallback(uint32_t param1)
 {
+  rt_native_method_enter(0x004916A0u, "Display_RemoveSetModeCallback", 1u, (uint64_t)(uint32_t)(param1));
   Direct3D_RemoveCallback(param1,&globalData_00bcadec);
   return 0;
 }

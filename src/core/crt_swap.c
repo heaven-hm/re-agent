@@ -17,6 +17,7 @@
 
 void crt_swap(char * a, char * b, unsigned arg3)
 {
+  rt_native_method_enter(0x00532392u, "crt_swap", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(b)), (uint64_t)(uint32_t)(arg3));
   uint8_t * valueA = (uint8_t *)igi_ptr((uintptr_t)(a));
   uint8_t * valueB = (uint8_t *)igi_ptr((uintptr_t)(b));
   int32_t width = (int32_t)(arg3);

@@ -17,6 +17,7 @@
 
 void GenericTBA_DrawIcon(GenericTBA * t, char ** arg2)
 {
+  rt_native_method_enter(0x00448510u, "GenericTBA_DrawIcon", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*arg)))), ((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x254)))))))));

@@ -17,6 +17,7 @@
 
 void MenuWindow_FindMenu(MenuWindow * w, Task * t)
 {
+  rt_native_method_enter(0x00424220u, "MenuWindow_FindMenu", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int16_t type;

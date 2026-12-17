@@ -17,6 +17,7 @@
 
 PhysicsObjType * PhysicsObjType_Get(int i)
 {
+  rt_native_method_enter(0x004EE120u, "PhysicsObjType_Get", 1u, (uint64_t)(uint32_t)(i));
   int32_t index = (int32_t)(i);
   return ((PhysicsObjType *)igi_ptr((uintptr_t)((&globalData_00a5efe0 + index * 0x2d8))));
 

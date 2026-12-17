@@ -17,6 +17,7 @@
 
 int Model_GetLoadMethod(void)
 {
+  rt_native_method_enter(0x004CEA80u, "Model_GetLoadMethod", 0u);
   return (int)(globalData_00548208);
 
 }

@@ -17,6 +17,7 @@
 
 void CarAI_Create(CarAI * ai)
 {
+  rt_native_method_enter(0x00425D90u, "CarAI_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x28)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x20)))) = 0xffffffff;

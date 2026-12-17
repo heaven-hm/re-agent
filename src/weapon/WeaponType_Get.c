@@ -18,6 +18,7 @@
 
 WeaponType * WeaponType_Get(int i)
 {
+  rt_native_method_enter(0x00413B90u, "WeaponType_Get", 1u, (uint64_t)(uint32_t)(i));
   /* US x86 0x413B90: base 0x56E258 + index * 0x6E8 (sizeof(WeaponType)). */
   uint32_t offset = (uint32_t)i * US_WEAPON_TYPE_SIZE;
   return (WeaponType *)igi_ptr((uintptr_t)(US_WEAPON_TYPES_BASE + offset));

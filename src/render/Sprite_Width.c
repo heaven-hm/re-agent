@@ -17,6 +17,7 @@
 
 int Sprite_Width(Sprite * s)
 {
+  rt_native_method_enter(0x004B6CE0u, "Sprite_Width", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   return (int)((int32_t)*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 0xc + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24)))));
 

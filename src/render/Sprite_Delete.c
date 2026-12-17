@@ -17,6 +17,7 @@
 
 void Sprite_Delete(Sprite * s)
 {
+  rt_native_method_enter(0x004B7030u, "Sprite_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   Sprite_Free(((Sprite *)igi_ptr((uintptr_t)((text)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((text)))));

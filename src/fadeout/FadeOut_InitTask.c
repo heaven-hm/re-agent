@@ -17,6 +17,7 @@
 
 void FadeOut_InitTask(FadeOut * f)
 {
+  rt_native_method_enter(0x004E9090u, "FadeOut_InitTask", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x24)))) = 0;

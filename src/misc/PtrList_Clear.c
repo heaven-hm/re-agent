@@ -17,6 +17,7 @@
 
 void PtrList_Clear(PtrList * l, int i)
 {
+  rt_native_method_enter(0x004B7450u, "PtrList_Clear", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)), (uint64_t)(uint32_t)(i));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   int32_t index = (int32_t)(i);
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x14 + index * 4)))) = 0;

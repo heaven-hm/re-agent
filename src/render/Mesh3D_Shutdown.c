@@ -17,6 +17,7 @@
 
 void Mesh3D_Shutdown(void)
 {
+  rt_native_method_enter(0x004D0C50u, "Mesh3D_Shutdown", 0u);
   RenderMode_DeleteMethod((int)(globalData_00b817a0));
   RenderMode_DeleteMethod((int)(globalData_00b8170c));
   RenderMode_DeleteMethod((int)(globalData_00b46d14));

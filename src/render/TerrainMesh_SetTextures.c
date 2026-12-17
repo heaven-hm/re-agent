@@ -17,6 +17,7 @@
 
 void TerrainMesh_SetTextures(Terrain * t)
 {
+  rt_native_method_enter(0x0050FD00u, "TerrainMesh_SetTextures", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   globalData_00c30060 = *((uint32_t *)igi_ptr((uintptr_t)((task + 0xdbc))));
   return;

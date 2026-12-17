@@ -17,5 +17,6 @@
 
 uint32_t Game_GetWorld(void)
 {
+  rt_native_method_enter(0x00416920u, "Game_GetWorld", 0u);
   return *((uint32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0x20))));
 }

@@ -17,6 +17,7 @@
 
 const char * AppContext_GetName(void)
 {
+  rt_native_method_enter(0x0048F0B0u, "AppContext_GetName", 0u);
   return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005c8bd4)))));
 
 }

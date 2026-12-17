@@ -17,6 +17,7 @@
 
 uint32_t HumanCamera_CleanupList(int32_t param1)
 {
+  rt_native_method_enter(0x00484CE0u, "HumanCamera_CleanupList", 1u, (uint64_t)(uint32_t)(param1));
   *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x68)))) = 0;
   return 0;
 }

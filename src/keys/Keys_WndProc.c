@@ -17,6 +17,7 @@
 
 int Keys_WndProc(void * arg1, unsigned msg, int arg3)
 {
+  rt_native_method_enter(0x0048A730u, "Keys_WndProc", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)(msg), (uint64_t)(uint32_t)(arg3));
   uint32_t hwnd = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t message = (int32_t)(msg);
   int32_t key = (int32_t)(arg3);

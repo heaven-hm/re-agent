@@ -17,6 +17,7 @@
 
 void AIStationaryGun_CanSee(AIStationaryGun * g, DetectQuery * q)
 {
+  rt_native_method_enter(0x0046FB60u, "AIStationaryGun_CanSee", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(q)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint8_t * quat = (uint8_t *)igi_ptr((uintptr_t)(q));
   int32_t intValue1;

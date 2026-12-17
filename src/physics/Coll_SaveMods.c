@@ -17,6 +17,7 @@
 
 void Coll_SaveMods(void)
 {
+  rt_native_method_enter(0x004C5830u, "Coll_SaveMods", 0u);
   globalData_00b97d80 = globalData_00b97df4;
   globalData_00b97d84 = globalData_00b97d24;
   globalData_00b97d88 = globalData_00b97df8;

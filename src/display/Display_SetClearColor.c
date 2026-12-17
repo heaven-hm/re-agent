@@ -17,6 +17,7 @@
 
 uint32_t Display_SetClearColor(uint32_t result, uint32_t group, uint32_t valueB)
 {
+  rt_native_method_enter(0x00491E70u, "Display_SetClearColor", 3u, (uint64_t)(uint32_t)(result), (uint64_t)(uint32_t)(group), (uint64_t)(uint32_t)(valueB));
   globalData_00bcadf0 = result & 0xff;
   globalData_00bcadf4 = group & 0xff;
   globalData_00bcadf8 = valueB & 0xff;

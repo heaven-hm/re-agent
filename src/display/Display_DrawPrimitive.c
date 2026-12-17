@@ -17,6 +17,7 @@
 
 void Display_DrawPrimitive(void * arg1)
 {
+  rt_native_method_enter(0x00491D70u, "Display_DrawPrimitive", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t prim = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   Primitive_Draw(((RenderNode *)igi_ptr((uintptr_t)((prim)))));
   return;

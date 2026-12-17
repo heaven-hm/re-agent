@@ -17,6 +17,7 @@
 
 void ConditionalContainer_Changed(ConditionalContainer * c)
 {
+  rt_native_method_enter(0x004877A0u, "ConditionalContainer_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   VarString_Bind(((VarString *)igi_ptr((uintptr_t)((count + 0x20)))), ((Task *)igi_ptr((uintptr_t)((count)))));
   VarString_Bind(((VarString *)igi_ptr((uintptr_t)((count + 0x70)))), ((Task *)igi_ptr((uintptr_t)((count)))));

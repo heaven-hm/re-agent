@@ -17,6 +17,7 @@
 
 void Human_SetAI(Human * h, HumanAI * ai)
 {
+  rt_native_method_enter(0x00460C70u, "Human_SetAI", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x800)))) = aiState;

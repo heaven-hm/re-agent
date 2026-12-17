@@ -17,6 +17,7 @@
 
 void MenuManager_Activate(MenuManager * mm)
 {
+  rt_native_method_enter(0x00418A80u, "MenuManager_Activate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mm)));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
   if (*((char *)igi_ptr((uintptr_t)((minimap + 0x26bd)))) == '\0') {
     *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x26bd)))) = 1;

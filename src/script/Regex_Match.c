@@ -17,6 +17,7 @@
 
 int Regex_Match(int * arg1, int * arg2, const char * arg3, const char * str, int arg5)
 {
+  rt_native_method_enter(0x004B08A0u, "Regex_Match", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(str)), (uint64_t)(uint32_t)(arg5));
   uint32_t end = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t groups = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   uint32_t pattern = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));

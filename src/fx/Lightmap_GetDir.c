@@ -17,6 +17,7 @@
 
 char * Lightmap_GetDir(void)
 {
+  rt_native_method_enter(0x005210C0u, "Lightmap_GetDir", 0u);
   Game_DataSymbolLoad(&globalData_00a83a20,string_AMISSION_s_0054f056 + 2,string_lightmaps_0054f064);
   return ((char *)igi_ptr((uintptr_t)((&globalData_00a83a20))));
 

@@ -17,6 +17,7 @@
 
 void ModelLod_LoadTexAnimState(ModelLod * l, const int * in)
 {
+  rt_native_method_enter(0x004D0EA0u, "ModelLod_LoadTexAnimState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(in)));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(in));
   uint32_t uintValue1;

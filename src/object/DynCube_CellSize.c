@@ -17,6 +17,7 @@
 
 unsigned int DynCube_CellSize(int x0, int y0, int z0, int x1, int y1, int z1)
 {
+  rt_native_method_enter(0x004C67E0u, "DynCube_CellSize", 6u, (uint64_t)(uint32_t)(x0), (uint64_t)(uint32_t)(y0), (uint64_t)(uint32_t)(z0), (uint64_t)(uint32_t)(x1), (uint64_t)(uint32_t)(y1), (uint64_t)(uint32_t)(z1));
   uint32_t coordX0 = (uint32_t)(x0);
   uint32_t coordY0 = (uint32_t)(y0);
   uint32_t coordZ0 = (uint32_t)(z0);

@@ -14,15 +14,16 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "anim.h"
+#include "../us_guest_types.h"
 
 void BoneObj_Shutdown(void)
 {
+  rt_native_method_enter(0x004D2CF0u, "BoneObj_Shutdown", 0u);
   BoneObj_FreeAll();
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a54640)))));
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a54620)))));
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a54608)))));
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a54660)))));
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a545f0)))));
+  Pool_Free((Pool *)igi_ptr(US_BONEOBJ_FADE_POOL_ADDR));
+  Pool_Free((Pool *)igi_ptr(US_BONEOBJ_INST_POOL_ADDR));
+  Pool_Free((Pool *)igi_ptr(US_BONEOBJ_ORIENT_POOL_ADDR));
+  Pool_Free((Pool *)igi_ptr(US_BONEOBJ_NODE_POOL_ADDR));
+  Pool_Free((Pool *)igi_ptr(US_BONEOBJ_SOURCE_POOL_ADDR));
   return;
-
 }

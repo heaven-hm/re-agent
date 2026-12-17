@@ -17,6 +17,7 @@
 
 AmmoType * AmmoType_Get(int i)
 {
+  rt_native_method_enter(0x0047CD10u, "AmmoType_Get", 1u, (uint64_t)(uint32_t)(i));
   int32_t index = (int32_t)(i);
   return ((AmmoType *)igi_ptr((uintptr_t)((&globalData_005be3e0 + index * 0x168))));
 

@@ -17,6 +17,7 @@
 
 int Lexer_Line(Lexer * arg1)
 {
+  rt_native_method_enter(0x004BF390u, "Lexer_Line", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   int32_t * lex = (int32_t *)igi_ptr((uintptr_t)(arg1));
   return (int)(*((int32_t *)igi_ptr((uintptr_t)((*lex + 0xc)))) + 1);
 

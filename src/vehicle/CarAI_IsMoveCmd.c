@@ -17,6 +17,7 @@
 
 int CarAI_IsMoveCmd(int arg1)
 {
+  rt_native_method_enter(0x004258C0u, "CarAI_IsMoveCmd", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t type = (int32_t)(arg1);
   if ((type == 2) || (type == 3)) {
     return (int)(1);

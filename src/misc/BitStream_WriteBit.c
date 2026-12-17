@@ -17,6 +17,7 @@
 
 void BitStream_WriteBit(BitStream * bs, int arg2)
 {
+  rt_native_method_enter(0x00530810u, "BitStream_WriteBit", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bs)), (uint64_t)(uint32_t)(arg2));
   int32_t * baseValue = (int32_t *)igi_ptr((uintptr_t)(bs));
   int32_t bit = (int32_t)(arg2);
   int32_t intValue1;

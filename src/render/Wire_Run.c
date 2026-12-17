@@ -17,6 +17,7 @@
 
 void Wire_Run(Wire * w)
 {
+  rt_native_method_enter(0x0043F340u, "Wire_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   *((uint8_t *)igi_ptr((uintptr_t)((weight + 0x131)))) = *((uint8_t *)igi_ptr((uintptr_t)((weight + 0x130))));
   return;

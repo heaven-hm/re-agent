@@ -17,6 +17,7 @@
 
 void ViewSlot_Alloc(int * arg1)
 {
+  rt_native_method_enter(0x005181F0u, "ViewSlot_Alloc", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   int32_t * slot = (int32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t intValue1;
   int32_t intValue2;

@@ -14,19 +14,32 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
 void HeightMap_Enter(HeightMap * hm)
 {
-  int32_t hitMask = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hm)))));
-  if ((*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xbc)))) < 0) ||
-     (*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0x68)))) + 0xdd0)))) + *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xbc)))) * 0xc)))) == 0)) {
-    *((uint32_t *)igi_ptr((uintptr_t)((hitMask + 0xe8)))) = 0;
+  rt_native_method_enter(0x00506F00u, "HeightMap_Enter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(hm)));
+  GuestHeightMap *heightMap = (GuestHeightMap *)igi_ptr(igi_guest_addr(hm));
+  GuestTerrainHmpState *worldState;
+  GuestTerrainMap *maps;
+  int32_t depth;
+  int32_t bumpSlot;
+
+  if (heightMap->hmpIndex < 0) {
+    heightMap->shown = 0;
     return;
   }
-  *((uint32_t *)igi_ptr((uintptr_t)((hitMask + 0xe8)))) = 1;
-  *((int32_t *)igi_ptr((uintptr_t)((&globalData_00b97d40 + globalData_00b97df4 * 4)))) = *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xf8)))) + 1;
-  globalData_00ba2058 = *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xf8)))) + 1;
-  globalData_00b97df4 = globalData_00b97df4 + 1;
+  worldState = (GuestTerrainHmpState *)igi_ptr(heightMap->world);
+  maps = (GuestTerrainMap *)igi_ptr(worldState->hmp);
+  if (maps[heightMap->hmpIndex].data == 0) {
+    heightMap->shown = 0;
+    return;
+  }
+  heightMap->shown = 1;
+  bumpSlot = heightMap->slot + 1;
+  depth = *(int32_t *)igi_ptr(US_COLL_BUMP_DEPTH_ADDR);
+  ((int32_t *)igi_ptr(US_COLL_BUMP_LIST_BASE))[depth] = bumpSlot;
+  *(int32_t *)igi_ptr(US_COLL_BUMP_TOP_ADDR) = bumpSlot;
+  *(int32_t *)igi_ptr(US_COLL_BUMP_DEPTH_ADDR) = depth + 1;
   return;
-
 }

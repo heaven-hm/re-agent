@@ -17,5 +17,6 @@
 
 uint32_t Param_Graph(void)
 {
+  rt_native_method_enter(0x004F1020u, "Param_Graph", 0u);
   return globalData_00a70ca0;
 }

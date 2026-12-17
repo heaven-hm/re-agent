@@ -17,6 +17,7 @@
 
 void ModelLODSettingsContainer_Create(Task * t)
 {
+  rt_native_method_enter(0x004EDC00u, "ModelLODSettingsContainer_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t intValue1;
 

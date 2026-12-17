@@ -17,6 +17,7 @@
 
 void GunHolder_Destroy(GunHolder * t)
 {
+  rt_native_method_enter(0x0046E7A0u, "GunHolder_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((task + 0x25f4)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((task + 0x2644)))));

@@ -17,6 +17,7 @@
 
 void MenuWindow_Create(MenuWindow * w, void * arg2)
 {
+  rt_native_method_enter(0x004241C0u, "MenuWindow_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   int32_t menu = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x30)))) = 4;

@@ -17,6 +17,7 @@
 
 void MenuWindow_GetSize(MenuWindow * w, ChildSize * arg2)
 {
+  rt_native_method_enter(0x00424400u, "MenuWindow_GetSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(arg2));
   *out = 1;

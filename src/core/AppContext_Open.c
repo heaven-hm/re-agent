@@ -17,6 +17,7 @@
 
 void AppContext_Open(void)
 {
+  rt_native_method_enter(0x0048F020u, "AppContext_Open", 0u);
   int32_t intValue1;
 
   if ((char)globalData_005c8c20 == '\0') {

@@ -17,6 +17,7 @@
 
 void HumanPlayerInput_CreateHandler(HumanPlayerInput * t)
 {
+  rt_native_method_enter(0x0045DCB0u, "HumanPlayerInput_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x80)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x81)))) = 0;

@@ -17,6 +17,7 @@
 
 void AIDetection_Shutdown(void)
 {
+  rt_native_method_enter(0x004895D0u, "AIDetection_Shutdown", 0u);
   TaskEvent_Free(globalData_0054127c);
   TaskEvent_Free(globalData_0054127d);
   TaskEvent_Free(globalData_0054127e);

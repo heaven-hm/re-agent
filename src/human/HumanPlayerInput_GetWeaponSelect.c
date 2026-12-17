@@ -17,6 +17,7 @@
 
 int HumanPlayerInput_GetWeaponSelect(void)
 {
+  rt_native_method_enter(0x0045E3C0u, "HumanPlayerInput_GetWeaponSelect", 0u);
   return (int)(0xffffffff);
 
 }

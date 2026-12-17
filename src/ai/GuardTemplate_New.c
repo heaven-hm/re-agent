@@ -17,6 +17,7 @@
 
 GuardTemplate * GuardTemplate_New(GuardTemplate * arg1, Task * arg2)
 {
+  rt_native_method_enter(0x004883C0u, "GuardTemplate_New", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t parent = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   uint32_t * alloc;

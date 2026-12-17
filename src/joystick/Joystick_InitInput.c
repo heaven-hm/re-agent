@@ -17,6 +17,7 @@
 
 void Joystick_InitInput(int i)
 {
+  rt_native_method_enter(0x00509F00u, "Joystick_InitInput", 1u, (uint64_t)(uint32_t)(i));
   int32_t index = (int32_t)(i);
   int32_t entryOffset;
 

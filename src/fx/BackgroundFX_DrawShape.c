@@ -17,6 +17,7 @@
 
 void BackgroundFX_DrawShape(BgShape * s, BgTransform * t)
 {
+  rt_native_method_enter(0x00419950u, "BackgroundFX_DrawShape", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t intValue1;

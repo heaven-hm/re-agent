@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_Create
  * Module    : render
- * Signature : int RenderMode_Create(const char * arg1)
+ * Signature : int RenderMode_Create(const char * name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,27 +14,22 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-int RenderMode_Create(const char * arg1)
+int RenderMode_Create(const char *name)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t intValue1;
-  char * charPtr2;
+  rt_native_method_enter(0x004B0E00u, "RenderMode_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
+  GuestRenderMode *modes = (GuestRenderMode *)igi_ptr((uintptr_t)US_RENDER_MODES_BASE);
+  int modeIndex;
 
-  intValue1 = 0;
-  charPtr2 = &globalData_00a952a4;
-  do {
-    if (*charPtr2 == '\0') {
-      (&globalData_00a950a0)[intValue1 * 0x82] = name;
-      (&globalData_00a952a4)[intValue1 * 0x208] = 1;
-      return (int)(0);
+  for (modeIndex = 0; modeIndex < (int)US_RENDER_MODE_MAX; modeIndex++) {
+    if (!modes[modeIndex].used) {
+      modes[modeIndex].name = (uint32_t)igi_guest_addr(name);
+      modes[modeIndex].used = 1;
+      return modeIndex;
     }
-    charPtr2 = charPtr2 + 0x208;
-    intValue1 = intValue1 + 1;
-  } while ((int32_t)charPtr2 < 0xa962e4);
-  Error_Show((const char *)(uintptr_t)(string_RenderMode_Failed_to_create_new_00546ea0), name);
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
-
+  }
+  Error_Show(((const char *)igi_ptr((uintptr_t)(string_RenderMode_Failed_to_create_new_00546ea0))), (uint32_t)igi_guest_addr(name));
+  for (;;) {
+  }
 }

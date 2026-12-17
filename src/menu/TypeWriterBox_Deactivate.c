@@ -17,6 +17,7 @@
 
 void TypeWriterBox_Deactivate(TypeWriterBox * tw)
 {
+  rt_native_method_enter(0x0041AAA0u, "TypeWriterBox_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tw)));
   int32_t typewriter = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tw)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) = 0;

@@ -17,6 +17,7 @@
 
 void EnvironmentSound_Changed(EnvSound * t)
 {
+  rt_native_method_enter(0x004374D0u, "EnvironmentSound_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   EnvironmentSound_Reset(((EnvSound *)igi_ptr((uintptr_t)((task)))));
   return;

@@ -17,5 +17,6 @@
 
 uint16_t TerrainLightMap_GetType(void)
 {
+  rt_native_method_enter(0x004F8FD0u, "TerrainLightMap_GetType", 0u);
   return globalData_00a76cdc;
 }

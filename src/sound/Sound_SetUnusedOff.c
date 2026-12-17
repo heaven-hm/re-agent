@@ -17,6 +17,7 @@
 
 void Sound_SetUnusedOff(int v)
 {
+  rt_native_method_enter(0x004E7350u, "Sound_SetUnusedOff", 1u, (uint64_t)(uint32_t)(v));
   int32_t value = (int32_t)(v);
   _globalData_00a5e5e8 = (uint32_t)(value == 0);
   return;

@@ -17,5 +17,6 @@
 
 uint8_t Human_IsDead(int32_t human)
 {
+  rt_native_method_enter(0x00463170u, "Human_IsDead", 1u, (uint64_t)(uint32_t)(human));
   return *((uint8_t *)igi_ptr((uintptr_t)((human + 0xcf5))));
 }

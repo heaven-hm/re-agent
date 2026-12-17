@@ -17,5 +17,6 @@
 
 uint16_t Soldier_GetType(void)
 {
+  rt_native_method_enter(0x0045D5A0u, "Soldier_GetType", 0u);
   return globalData_005bdabc;
 }

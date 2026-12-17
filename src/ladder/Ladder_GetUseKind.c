@@ -17,6 +17,7 @@
 
 void Ladder_GetUseKind(Ladder * l, int * arg2)
 {
+  rt_native_method_enter(0x004406C0u, "Ladder_GetUseKind", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = 10;

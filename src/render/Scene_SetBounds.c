@@ -17,6 +17,7 @@
 
 void Scene_SetBounds(Scene * s, const float * arg2, const float * arg3)
 {
+  rt_native_method_enter(0x00497520u, "Scene_SetBounds", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint32_t * min = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t * max = (uint32_t *)igi_ptr((uintptr_t)(arg3));

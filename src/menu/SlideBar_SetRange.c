@@ -17,6 +17,7 @@
 
 void SlideBar_SetRange(SlideBar * sb, int x, int y, int w, int h, int arg6)
 {
+  rt_native_method_enter(0x00420240u, "SlideBar_SetRange", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sb)), (uint64_t)(uint32_t)(x), (uint64_t)(uint32_t)(y), (uint64_t)(uint32_t)(w), (uint64_t)(uint32_t)(h), (uint64_t)(uint32_t)(arg6));
   int32_t slideBar = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sb)))));
   uint32_t coordX = (uint32_t)(x);
   uint32_t coordY = (uint32_t)(y);

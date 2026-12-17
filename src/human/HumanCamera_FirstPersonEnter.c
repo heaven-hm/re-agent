@@ -17,6 +17,7 @@
 
 void HumanCamera_FirstPersonEnter(HumanCamera * c)
 {
+  rt_native_method_enter(0x00482A30u, "HumanCamera_FirstPersonEnter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x110)))) = 0;
   return;

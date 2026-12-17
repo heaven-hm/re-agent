@@ -14,19 +14,26 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 void DebugText_Delete(void)
 {
-  if (globalData_00a5ebd4 != 0) {
-    Grid_Free(((Grid *)igi_ptr((uintptr_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)))))));
-    Sprite_Delete(((Sprite *)igi_ptr((uintptr_t)((globalData_00a5ebd4)))));
-    globalData_00a5ebd4 = 0;
-    (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)) = 0;
-  }
-  if (globalData_005488d8 != '\0') {
-    Scene_Free(((Scene *)igi_ptr((uintptr_t)((&globalData_00a5eb80)))));
-  }
-  globalData_00a5ea70 = 0;
-  return;
+  rt_native_method_enter(0x004E7A60u, "DebugText_Delete", 0u);
+  uint32_t *font = (uint32_t *)igi_ptr((uintptr_t)US_DEBUG_TEXT_FONT_ADDR);
+  uint32_t *winAddress = (uint32_t *)igi_ptr((uintptr_t)US_DEBUG_TEXT_WIN_ADDR);
+  uint8_t *ownScene = (uint8_t *)igi_ptr((uintptr_t)US_DEBUG_TEXT_OWN_SCENE_ADDR);
+  uint32_t *task = (uint32_t *)igi_ptr((uintptr_t)US_DEBUG_TEXT_TASK_ADDR);
 
+  if (*font != 0) {
+    GuestTextWin *win = (GuestTextWin *)igi_ptr((uintptr_t)*winAddress);
+
+    Grid_Free((Grid *)igi_ptr((uintptr_t)win->grid));
+    Sprite_Delete((Sprite *)igi_ptr((uintptr_t)*font));
+    *font = 0;
+    win->grid = 0;
+  }
+  if (*ownScene != 0) {
+    Scene_Free((Scene *)igi_ptr((uintptr_t)US_DEBUG_TEXT_SCENE_ADDR));
+  }
+  *task = 0;
 }

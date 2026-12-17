@@ -17,6 +17,7 @@
 
 void ModelLODSettings_Delete(ModelLODSettings * s)
 {
+  rt_native_method_enter(0x004EDBD0u, "ModelLODSettings_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   int32_t find;
 

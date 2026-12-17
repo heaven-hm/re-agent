@@ -17,6 +17,7 @@
 
 void QscGen_WriteNewline(void * f)
 {
+  rt_native_method_enter(0x004BBF60u, "QscGen_WriteNewline", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   File_Write(((void *)igi_ptr((uintptr_t)(filePtr))),&globalData_00546db4,1);
   return;

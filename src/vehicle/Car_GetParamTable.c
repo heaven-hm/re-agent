@@ -17,6 +17,7 @@
 
 void Car_GetParamTable(Car * o, void ** arg2)
 {
+  rt_native_method_enter(0x0042EA00u, "Car_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_0057bd28;

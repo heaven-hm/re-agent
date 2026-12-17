@@ -17,6 +17,7 @@
 
 int Regex_ClassHas(int c, const char * arg2, int arg3)
 {
+  rt_native_method_enter(0x004B0670u, "Regex_ClassHas", 3u, (uint64_t)(uint32_t)(c), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)(arg3));
   int32_t count = (int32_t)(c);
   int32_t classes = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t index = (int32_t)(arg3);

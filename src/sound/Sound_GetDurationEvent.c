@@ -17,6 +17,7 @@
 
 uint8_t Sound_GetDurationEvent(void)
 {
+  rt_native_method_enter(0x004E6710u, "Sound_GetDurationEvent", 0u);
   if (gSoundDurationEvent == 0xFF) {
     gSoundDurationEvent = (uint8_t)TaskEvent_Alloc(0);
   }

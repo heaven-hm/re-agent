@@ -17,6 +17,7 @@
 
 void Vehicle_ParseArgs(void * arg1, ParseMsg * msg)
 {
+  rt_native_method_enter(0x004F43B0u, "Vehicle_ParseArgs", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   Vehicle_ParseConfig(((VehicleConfig *)igi_ptr((uintptr_t)((*message)))), ((int *)igi_ptr((uintptr_t)((message + 2)))), ((void *)igi_ptr((uintptr_t)((message[1])))));

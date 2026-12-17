@@ -17,6 +17,7 @@
 
 void BoneMagicObj_ReadArgs(BoneMagicObj * o, BoneScriptArgs * a)
 {
+  rt_native_method_enter(0x00531CD0u, "BoneMagicObj_ReadArgs", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
   int32_t intValue1;

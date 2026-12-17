@@ -17,6 +17,7 @@
 
 void EditVariable_Create(EditVariable * v)
 {
+  rt_native_method_enter(0x00488980u, "EditVariable_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   VarString_Init(((VarString *)igi_ptr((uintptr_t)((vector + 0x38)))));
   VarString_Init(((VarString *)igi_ptr((uintptr_t)((vector + 0x88)))));

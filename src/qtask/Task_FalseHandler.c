@@ -17,6 +17,7 @@
 
 void Task_FalseHandler(void * arg1, char * arg2)
 {
+  rt_native_method_enter(0x0045F920u, "Task_FalseHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(arg2));
   *out = 0;

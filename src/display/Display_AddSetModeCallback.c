@@ -17,6 +17,7 @@
 
 uint32_t Display_AddSetModeCallback(uint32_t param1)
 {
+  rt_native_method_enter(0x00491630u, "Display_AddSetModeCallback", 1u, (uint64_t)(uint32_t)(param1));
   Display_AddCallback(param1,&globalData_00bcadec);
   return 0;
 }

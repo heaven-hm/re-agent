@@ -17,6 +17,7 @@
 
 void Qvm_OpIllegal(Qvm * vm)
 {
+  rt_native_method_enter(0x004BEC90u, "Qvm_OpIllegal", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vm)));
   int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
   *((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x20)))) = 5;
   *((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x10)))) = *((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x14))));

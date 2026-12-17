@@ -17,6 +17,7 @@
 
 void DirlightKeyframe_Create(DirlightKeyframe * k)
 {
+  rt_native_method_enter(0x005272F0u, "DirlightKeyframe_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(k)));
   int32_t itemIndex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((k)))));
   *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x4c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x50)))) = 0;

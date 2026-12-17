@@ -17,5 +17,6 @@
 
 uint8_t Graph_GetUnusedEvent0(void)
 {
+  rt_native_method_enter(0x004F9250u, "Graph_GetUnusedEvent0", 0u);
   return globalData_0054e36e;
 }

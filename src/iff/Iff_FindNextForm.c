@@ -17,6 +17,7 @@
 
 IffNode * Iff_FindNextForm(IffNode * n, int arg2)
 {
+  rt_native_method_enter(0x005178E0u, "Iff_FindNextForm", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)), (uint64_t)(uint32_t)(arg2));
   uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(n));
   int32_t type = (int32_t)(arg2);
   uint32_t * uintPtr1;

@@ -17,6 +17,7 @@
 
 void VehiclePart_CollFilter(Task * t, SightFilter * f)
 {
+  rt_native_method_enter(0x00426D30u, "VehiclePart_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint8_t * filePtr = (uint8_t *)igi_ptr((uintptr_t)(f));
   if (((*((int32_t *)igi_ptr((uintptr_t)((filePtr + 8)))) == task) || (*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0xc)))) == task)) ||

@@ -17,6 +17,7 @@
 
 uint32_t CutScene_Cleanup(int32_t param1)
 {
+  rt_native_method_enter(0x004F6520u, "CutScene_Cleanup", 1u, (uint64_t)(uint32_t)(param1));
   if (*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x260)))) != 0) {
     Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x260)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x260)))) = 0;

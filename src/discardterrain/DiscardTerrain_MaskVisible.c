@@ -17,6 +17,7 @@
 
 uint32_t DiscardTerrain_MaskVisible(uint32_t task, uint32_t * out)
 {
+  rt_native_method_enter(0x0052BFE0u, "DiscardTerrain_MaskVisible", 2u, (uint64_t)(uint32_t)(task), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)));
   *out = 0;
   return 0;
 }

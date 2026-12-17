@@ -17,6 +17,7 @@
 
 void ExplodeMagicObj_Close(void)
 {
+  rt_native_method_enter(0x0043C380u, "ExplodeMagicObj_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0057bf7c));
   return;
 

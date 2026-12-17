@@ -17,6 +17,7 @@
 
 void MenuWindow_Place(MenuWindow * w, LineUp * l)
 {
+  rt_native_method_enter(0x00424420u, "MenuWindow_Place", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   char * length = (char *)igi_ptr((uintptr_t)(l));
   int32_t intValue1;

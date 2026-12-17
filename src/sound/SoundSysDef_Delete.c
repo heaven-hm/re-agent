@@ -17,6 +17,7 @@
 
 void SoundSysDef_Delete(SoundSysDef * d)
 {
+  rt_native_method_enter(0x004E5F50u, "SoundSysDef_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(d)));
   uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((d)))));
   QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a5e610)))), ((void *)igi_ptr((uintptr_t)((data)))));
   return;

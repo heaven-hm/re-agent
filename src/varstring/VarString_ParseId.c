@@ -17,6 +17,7 @@
 
 int32_t VarString_ParseId(char * text)
 {
+  rt_native_method_enter(0x004F17D0u, "VarString_ParseId", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   bool byteValue1;
   char charValue2;
   int32_t intValue3;

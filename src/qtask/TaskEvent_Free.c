@@ -17,6 +17,7 @@
 
 uint32_t TaskEvent_Free(uint32_t index)
 {
+  rt_native_method_enter(0x004018C0u, "TaskEvent_Free", 1u, (uint64_t)(uint32_t)(index));
   (&globalData_0054f932)[(index & 0xff) * 6] = 0;
   return 0;
 }

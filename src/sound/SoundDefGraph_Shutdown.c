@@ -17,6 +17,7 @@
 
 void SoundDefGraph_Shutdown(void)
 {
+  rt_native_method_enter(0x004EACE0u, "SoundDefGraph_Shutdown", 0u);
   TaskType_Free((uint16_t)(globalData_0054dad8));
   globalData_0054dad8 = 0x181;
   globalData_0054dada = 0x181;

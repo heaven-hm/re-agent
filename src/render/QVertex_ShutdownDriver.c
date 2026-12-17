@@ -17,6 +17,7 @@
 
 void QVertex_ShutdownDriver(void)
 {
+  rt_native_method_enter(0x00509960u, "QVertex_ShutdownDriver", 0u);
   Debug_Log();
   Debug_Log();
   Debug_Log();

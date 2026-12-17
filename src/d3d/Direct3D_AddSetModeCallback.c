@@ -17,6 +17,7 @@
 
 uint32_t Direct3D_AddSetModeCallback(uint32_t param1)
 {
+  rt_native_method_enter(0x00495170u, "Direct3D_AddSetModeCallback", 1u, (uint64_t)(uint32_t)(param1));
   Direct3D_AddCallback(param1,&globalData_005ca118);
   return 0;
 }

@@ -17,5 +17,6 @@
 
 uint32_t Param_Bool8(void)
 {
+  rt_native_method_enter(0x004F1000u, "Param_Bool8", 0u);
   return globalData_00a70c90;
 }

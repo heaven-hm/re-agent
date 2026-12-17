@@ -17,6 +17,7 @@
 
 void HumanView_SetZoomed(HumanView * v)
 {
+  rt_native_method_enter(0x004659D0u, "HumanView_SetZoomed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x1ec)))) = 1;
   return;

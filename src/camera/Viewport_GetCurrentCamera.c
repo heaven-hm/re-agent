@@ -17,6 +17,7 @@
 
 Camera * Viewport_GetCurrentCamera(void)
 {
+  rt_native_method_enter(0x004E81F0u, "Viewport_GetCurrentCamera", 0u);
   return ((Camera *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec68 + 0x50)))))))));
 
 }

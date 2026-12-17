@@ -17,6 +17,7 @@
 
 char Game_Start(void)
 {
+  rt_native_method_enter(0x00401000u, "Game_Start", 0u);
   int32_t playIntro;
 
   AppContext_SetName(((const char *)igi_ptr((uintptr_t)((&globalPointer_00536144)))));

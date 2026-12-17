@@ -17,5 +17,6 @@
 
 uint32_t Profile_GetKeyCount(void)
 {
+  rt_native_method_enter(0x004061E0u, "Profile_GetKeyCount", 0u);
   return *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc28bc + globalData_00bc2384 * 0x564))));
 }

@@ -17,5 +17,6 @@
 
 uint16_t PhysicsMagicObj_GetType(void)
 {
+  rt_native_method_enter(0x005042A0u, "PhysicsMagicObj_GetType", 0u);
   return globalData_0054e66c;
 }

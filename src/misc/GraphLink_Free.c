@@ -17,6 +17,7 @@
 
 void GraphLink_Free(GraphLink * l)
 {
+  rt_native_method_enter(0x004F9C50u, "GraphLink_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   int32_t * ptrVal1;
   uint32_t node;

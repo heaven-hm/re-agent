@@ -17,6 +17,7 @@
 
 void HumanView_Free(void)
 {
+  rt_native_method_enter(0x00464600u, "HumanView_Free", 0u);
   TaskType_Free((uint16_t)(globalData_005bdc40));
   return;
 

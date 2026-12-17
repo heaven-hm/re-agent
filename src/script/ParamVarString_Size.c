@@ -17,6 +17,7 @@
 
 void ParamVarString_Size(VarString * v, int * arg2)
 {
+  rt_native_method_enter(0x004F0320u, "ParamVarString_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
   uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;

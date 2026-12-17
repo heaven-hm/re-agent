@@ -17,6 +17,7 @@
 
 void MenuButton_Run(MenuButton * mb)
 {
+  rt_native_method_enter(0x004215D0u, "MenuButton_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mb)));
   int32_t messageBox = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mb)))));
   MenuWindow_HitTest(((MenuWindow *)igi_ptr((uintptr_t)((messageBox)))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x20))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x24))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x28))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x2c))))), ((int *)igi_ptr((uintptr_t)((0)))), ((int *)igi_ptr((uintptr_t)((0)))));
   return;

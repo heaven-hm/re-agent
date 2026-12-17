@@ -17,6 +17,7 @@
 
 void Computer_SetMapEnabled(int on)
 {
+  rt_native_method_enter(0x0046C0A0u, "Computer_SetMapEnabled", 1u, (uint64_t)(uint32_t)(on));
   uint32_t enabled = (uint32_t)(on);
   globalData_0053fd98 = enabled;
   return;

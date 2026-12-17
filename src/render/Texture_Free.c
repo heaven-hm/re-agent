@@ -17,6 +17,7 @@
 
 void Texture_Free(Texture * arg1)
 {
+  rt_native_method_enter(0x004B22F0u, "Texture_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t * tex = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t intValue1;
 

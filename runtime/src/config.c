@@ -13,6 +13,7 @@ RuntimeConfig g_rt_config = {
     .log_level = RT_LOG_INFO,
     .cat_enabled = { 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0 },
     .native_calls = 1,
+    .native_methods = 0,
     .guest_calls = 0,
     .dispatch_log = 0,
     .filter = "",
@@ -180,6 +181,15 @@ static int apply_key(const char *section, const char *key, const char *val, int 
                 return -1;
             }
             g_rt_config.native_calls = b;
+            return 0;
+        }
+        if (ieq(key, "native_methods") || ieq(key, "log_native_methods")) {
+            if (!parse_bool(val, &b)) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error), "%s:%d: invalid boolean '%s'",
+                         path, line, val);
+                return -1;
+            }
+            g_rt_config.native_methods = b;
             return 0;
         }
         if (ieq(key, "guest_calls") || ieq(key, "log_guest_calls") || ieq(key, "guest_trace")) {
@@ -372,6 +382,7 @@ static void apply_env(void)
     }
     apply_env_bool("IGI_LOG_ENABLED", &g_rt_config.log_enabled);
     apply_env_bool("IGI_LOG_NATIVE_CALLS", &g_rt_config.native_calls);
+    apply_env_bool("IGI_LOG_NATIVE_METHODS", &g_rt_config.native_methods);
     apply_env_bool("IGI_LOG_GUEST_CALLS", &g_rt_config.guest_calls);
     apply_env_bool("IGI_LOG_DISPATCH", &g_rt_config.dispatch_log);
     apply_env_bool("IGI_LOG_RENDERING", &g_rt_config.cat_enabled[RT_CAT_RENDER]);

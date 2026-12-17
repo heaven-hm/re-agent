@@ -17,6 +17,7 @@
 
 uint32_t Task_RunScript(uint32_t parent, uint32_t path, uint32_t insertHead)
 {
+  rt_native_method_enter(0x004F0CF0u, "Task_RunScript", 3u, (uint64_t)(uint32_t)(parent), (uint64_t)(uint32_t)(path), (uint64_t)(uint32_t)(insertHead));
   int32_t intValue1;
 
   Script_SetSymbolContext(((const char *)igi_ptr((uintptr_t)((string_Task_New_00539abc)))), ((void *)igi_ptr((uintptr_t)((parent)))));

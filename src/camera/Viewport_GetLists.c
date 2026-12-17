@@ -17,6 +17,7 @@
 
 uint8_t * Viewport_GetLists(Viewport * v)
 {
+  rt_native_method_enter(0x004E8240u, "Viewport_GetLists", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   return ((uint8_t *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(vector + 0xb0)))));
 

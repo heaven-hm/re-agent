@@ -17,6 +17,7 @@
 
 Task * ComputerLog_New(void * arg1)
 {
+  rt_native_method_enter(0x00468DB0u, "ComputerLog_New", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   Task_New(parent,globalData_005bdc98,0);
   return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));

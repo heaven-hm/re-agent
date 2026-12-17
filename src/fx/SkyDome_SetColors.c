@@ -17,6 +17,7 @@
 
 void SkyDome_SetColors(SkyDome * d, const float * arg2, const float * c2, const float * c3, const float * c4, const float * c5)
 {
+  rt_native_method_enter(0x0052D2B0u, "SkyDome_SetColors", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(d)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c5)));
   uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
   uint32_t * top = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t * vecC2 = (uint32_t *)igi_ptr((uintptr_t)(c2));

@@ -17,6 +17,7 @@
 
 void QTaskList_Free(QTaskList * l)
 {
+  rt_native_method_enter(0x004C1830u, "QTaskList_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
   uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((length)))));
   return;

@@ -17,6 +17,7 @@
 
 void Door_GetMoveMsg(MoveArg * msg, RigidDynCubeObj * o)
 {
+  rt_native_method_enter(0x00446450u, "Door_GetMoveMsg", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   *message = object + 0x20;

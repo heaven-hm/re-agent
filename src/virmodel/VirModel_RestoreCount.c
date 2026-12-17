@@ -17,6 +17,7 @@
 
 void VirModel_RestoreCount(void)
 {
+  rt_native_method_enter(0x004CEEA0u, "VirModel_RestoreCount", 0u);
   globalData_00a4edec = globalData_00a4edf0;
   return;
 

@@ -17,5 +17,6 @@
 
 uint32_t Param_Int16(void)
 {
+  rt_native_method_enter(0x004F0FB0u, "Param_Int16", 0u);
   return globalData_00a70c78;
 }

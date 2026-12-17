@@ -17,6 +17,7 @@
 
 const char * Device_GetName(int arg1)
 {
+  rt_native_method_enter(0x004B1DE0u, "Device_GetName", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t dev = (int32_t)(arg1);
   return ((const char *)igi_ptr((uintptr_t)((&globalData_0094372c + dev * 0x8c))));
 

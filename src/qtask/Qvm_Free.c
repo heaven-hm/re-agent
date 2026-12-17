@@ -17,6 +17,7 @@
 
 void Qvm_Free(Qvm * vm)
 {
+  rt_native_method_enter(0x004BD380u, "Qvm_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vm)));
   int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
   int32_t intValue1;
   int32_t intValue2;

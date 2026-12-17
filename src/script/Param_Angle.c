@@ -17,5 +17,6 @@
 
 uint32_t Param_Angle(void)
 {
+  rt_native_method_enter(0x004F0F20u, "Param_Angle", 0u);
   return globalData_00a70c84;
 }

@@ -17,5 +17,6 @@
 
 uint8_t Param_GetChangedEvent(void)
 {
+  rt_native_method_enter(0x004F1A70u, "Param_GetChangedEvent", 0u);
   return globalData_0054e0e5;
 }

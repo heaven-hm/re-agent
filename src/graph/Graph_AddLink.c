@@ -17,6 +17,7 @@
 
 GraphLink * Graph_AddLink(Graph * g, int a, int b, int arg4)
 {
+  rt_native_method_enter(0x004F9B80u, "Graph_AddLink", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)(a), (uint64_t)(uint32_t)(b), (uint64_t)(uint32_t)(arg4));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t valueA = (uint32_t)(a);
   uint32_t valueB = (uint32_t)(b);

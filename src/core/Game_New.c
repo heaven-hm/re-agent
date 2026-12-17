@@ -17,6 +17,7 @@
 
 uint32_t Game_New(uint32_t parent)
 {
+  rt_native_method_enter(0x00416900u, "Game_New", 1u, (uint64_t)(uint32_t)(parent));
   Task_New(parent,globalData_0057b1a2,0);
   return globalData_0057babc;
 }

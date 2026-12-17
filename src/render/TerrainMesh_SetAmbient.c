@@ -17,6 +17,7 @@
 
 void TerrainMesh_SetAmbient(const float * arg1)
 {
+  rt_native_method_enter(0x0050FE40u, "TerrainMesh_SetAmbient", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t * rgb = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   _globalData_00a7da20 = *rgb;
   _globalData_00a7da24 = rgb[1];

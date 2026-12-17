@@ -17,6 +17,7 @@
 
 void SoundDefGroup_SetPos(SoundDefGroup * g, double * pos)
 {
+  rt_native_method_enter(0x004EB760u, "SoundDefGroup_SetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   int32_t intValue1;

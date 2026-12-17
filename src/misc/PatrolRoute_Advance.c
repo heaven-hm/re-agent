@@ -17,6 +17,7 @@
 
 int32_t PatrolRoute_Advance(int32_t result)
 {
+  rt_native_method_enter(0x00453760u, "PatrolRoute_Advance", 1u, (uint64_t)(uint32_t)(result));
   uint32_t uintValue1;
   int32_t intValue2;
   int32_t type;

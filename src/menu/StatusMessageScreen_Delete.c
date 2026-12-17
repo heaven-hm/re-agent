@@ -17,6 +17,7 @@
 
 void StatusMessageScreen_Delete(StatusMessageScreen * s)
 {
+  rt_native_method_enter(0x00486010u, "StatusMessageScreen_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   StatusMessageScreen_Clear(text);
   return;

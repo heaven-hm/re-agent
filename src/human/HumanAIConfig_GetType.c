@@ -17,5 +17,6 @@
 
 uint16_t HumanAIConfig_GetType(void)
 {
+  rt_native_method_enter(0x00406DD0u, "HumanAIConfig_GetType", 0u);
   return globalData_005383d8;
 }

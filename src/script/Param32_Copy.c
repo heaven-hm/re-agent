@@ -17,6 +17,7 @@
 
 void Param32_Copy(uint32_t * v, uint32_t ** dst)
 {
+  rt_native_method_enter(0x004EFA90u, "Param32_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
   uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   *((uint32_t *)igi_ptr((uintptr_t)(*destination))) = *vector;

@@ -17,6 +17,7 @@
 
 void Gun_GetStateHandler(Gun * g, char ** arg2)
 {
+  rt_native_method_enter(0x00478A80u, "Gun_GetStateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   *out = group + 0xf4;

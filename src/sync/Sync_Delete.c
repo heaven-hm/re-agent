@@ -17,6 +17,7 @@
 
 uint32_t Sync_Delete(void)
 {
+  rt_native_method_enter(0x00508E30u, "Sync_Delete", 0u);
   _globalData_00a7b2a0 = 0;
   return 0;
 }

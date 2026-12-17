@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
 void LensFlare_Shutdown(void)
 {
+  rt_native_method_enter(0x00518290u, "LensFlare_Shutdown", 0u);
   Glow_Shutdown();
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a800d0)))));
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b015a0)))));
+  Pool_Free((Pool *)igi_ptr(US_LENSFLARE_POOL_ADDR));
+  Pool_Free((Pool *)igi_ptr(US_LENSFLARE_GLOW_POOL_ADDR));
   return;
-
 }

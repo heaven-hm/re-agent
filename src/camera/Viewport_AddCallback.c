@@ -17,6 +17,7 @@
 
 uint32_t Viewport_AddCallback(uint32_t callback)
 {
+  rt_native_method_enter(0x004E8290u, "Viewport_AddCallback", 1u, (uint64_t)(uint32_t)(callback));
   int32_t * ptrVal1;
   int32_t intValue2;
 

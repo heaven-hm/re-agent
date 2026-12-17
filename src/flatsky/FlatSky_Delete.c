@@ -17,6 +17,7 @@
 
 void FlatSky_Delete(FlatSky * s)
 {
+  rt_native_method_enter(0x0051EB00u, "FlatSky_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   SkyDome_Free(((SkyDome *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((text + 0x84)))))))));
   DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((text + 0x68)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((text)))), (int)(0xffffffff));

@@ -17,6 +17,7 @@
 
 int AppContext_IsUSA(void)
 {
+  rt_native_method_enter(0x0048F2D0u, "AppContext_IsUSA", 0u);
   int32_t intValue1;
 
   intValue1 = Crt_StringCompareInsensitive(((void *)igi_ptr((uintptr_t)((char *)&globalData_005c8c20))),((void *)igi_ptr((uintptr_t)((char *)&globalPointer_005382c8))));

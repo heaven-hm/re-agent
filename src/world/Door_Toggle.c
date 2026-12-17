@@ -17,6 +17,7 @@
 
 void Door_Toggle(char * arg1)
 {
+  rt_native_method_enter(0x00447DA0u, "Door_Toggle", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   int32_t door = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   *((uint8_t *)igi_ptr((uintptr_t)((door + 0x290)))) = *((uint8_t *)igi_ptr((uintptr_t)((door + 0x290)))) ^ 1;
   return;

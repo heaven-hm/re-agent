@@ -17,6 +17,7 @@
 
 void Lensflare_Create(Lensflare * l)
 {
+  rt_native_method_enter(0x00520EC0u, "Lensflare_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))) = globalData_00a44344;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = 0x3f800000;

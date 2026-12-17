@@ -17,6 +17,7 @@
 
 int Direct3D_DisplayOpen(void)
 {
+  rt_native_method_enter(0x00493B20u, "Direct3D_DisplayOpen", 0u);
   return (int)(1);
 
 }

@@ -17,6 +17,7 @@
 
 void AnimCam_GetInputInfo(AnimCam * c, AnimInputMsg * msg)
 {
+  rt_native_method_enter(0x00529A70u, "AnimCam_GetInputInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;

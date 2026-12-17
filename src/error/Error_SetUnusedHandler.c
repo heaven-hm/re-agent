@@ -17,6 +17,7 @@
 
 void Error_SetUnusedHandler(void * p)
 {
+  rt_native_method_enter(0x004AF870u, "Error_SetUnusedHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
   uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   _globalData_00936270 = param;
   return;

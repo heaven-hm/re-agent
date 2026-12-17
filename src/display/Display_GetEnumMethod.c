@@ -17,6 +17,7 @@
 
 int Display_GetEnumMethod(void)
 {
+  rt_native_method_enter(0x00491E60u, "Display_GetEnumMethod", 0u);
   return (int)(globalData_00542334);
 
 }

@@ -17,6 +17,7 @@
 
 int AppContext_IsActive(void)
 {
+  rt_native_method_enter(0x0048F170u, "AppContext_IsActive", 0u);
   return (int)(globalData_005c8bfc);
 
 }

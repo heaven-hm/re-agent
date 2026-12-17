@@ -17,6 +17,7 @@
 
 AmmoType * AmmoType_FindByCaliber(int arg1)
 {
+  rt_native_method_enter(0x0047CD70u, "AmmoType_FindByCaliber", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t caliber = (int32_t)(arg1);
   int32_t count;
   int32_t get;

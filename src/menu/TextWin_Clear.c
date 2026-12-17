@@ -17,6 +17,7 @@
 
 void TextWin_Clear(TextWin * w)
 {
+  rt_native_method_enter(0x004E75E0u, "TextWin_Clear", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)));
   int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(w));
   if (*weight != 0) {
     Grid_Clear(((Grid *)igi_ptr((uintptr_t)((*weight)))));

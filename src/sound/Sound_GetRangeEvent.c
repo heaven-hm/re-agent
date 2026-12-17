@@ -17,6 +17,7 @@
 
 uint8_t Sound_GetRangeEvent(void)
 {
+  rt_native_method_enter(0x004E66F0u, "Sound_GetRangeEvent", 0u);
   if (gSoundRangeEvent == 0xFF) {
     gSoundRangeEvent = (uint8_t)TaskEvent_Alloc(0);
   }

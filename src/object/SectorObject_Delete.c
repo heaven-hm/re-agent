@@ -17,6 +17,7 @@
 
 void SectorObject_Delete(SectorObject * so)
 {
+  rt_native_method_enter(0x004DDFF0u, "SectorObject_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(so)));
   int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((so)))));
   Sector_RemoveAllObjects(((Sector *)igi_ptr((uintptr_t)((sectorObj)))));
   Pool_Free(((Pool *)igi_ptr((uintptr_t)((sectorObj + 0x130)))));

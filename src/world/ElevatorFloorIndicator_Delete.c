@@ -17,6 +17,7 @@
 
 void ElevatorFloorIndicator_Delete(ElevatorFloorIndicator * f)
 {
+  rt_native_method_enter(0x0043CB30u, "ElevatorFloorIndicator_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((filePtr + 0x1a4)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((filePtr + 500)))));

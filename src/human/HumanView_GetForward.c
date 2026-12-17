@@ -17,6 +17,7 @@
 
 void HumanView_GetForward(float * arg1, HumanView * v)
 {
+  rt_native_method_enter(0x004658A0u, "HumanView_GetForward", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   *out = *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xfc))));

@@ -17,6 +17,7 @@
 
 void ComputerObjective_Delete(ComputerObjective * c)
 {
+  rt_native_method_enter(0x004674D0u, "ComputerObjective_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   int32_t intValue1;
 

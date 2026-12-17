@@ -17,6 +17,7 @@
 
 void CutScene_CreateHandler(CutScene * c)
 {
+  rt_native_method_enter(0x004F4EE0u, "CutScene_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   uint32_t uintValue1;
 

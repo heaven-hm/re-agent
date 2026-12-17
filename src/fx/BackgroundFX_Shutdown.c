@@ -17,6 +17,7 @@
 
 void BackgroundFX_Shutdown(void)
 {
+  rt_native_method_enter(0x004199B0u, "BackgroundFX_Shutdown", 0u);
   TaskType_Free((uint16_t)(globalData_00539af0));
   globalData_00539af0 = 0x181;
   return;

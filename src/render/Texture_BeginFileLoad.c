@@ -17,6 +17,7 @@
 
 void Texture_BeginFileLoad(void)
 {
+  rt_native_method_enter(0x004B26A0u, "Texture_BeginFileLoad", 0u);
   globalData_00943b3c = 1;
   return;
 

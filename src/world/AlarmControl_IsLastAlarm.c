@@ -17,6 +17,7 @@
 
 char AlarmControl_IsLastAlarm(char * ac)
 {
+  rt_native_method_enter(0x00440C10u, "AlarmControl_IsLastAlarm", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ac)));
   int32_t actor = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ac)))));
   return (char)(*((uint8_t *)igi_ptr((uintptr_t)((actor + 0x2a2)))));
 

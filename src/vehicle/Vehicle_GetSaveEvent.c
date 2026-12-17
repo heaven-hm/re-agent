@@ -17,5 +17,6 @@
 
 uint8_t Vehicle_GetSaveEvent(void)
 {
+  rt_native_method_enter(0x004F4120u, "Vehicle_GetSaveEvent", 0u);
   return globalData_0054e1de;
 }

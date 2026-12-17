@@ -17,6 +17,7 @@
 
 void * ExplodeObject_GetParams(void)
 {
+  rt_native_method_enter(0x00481350u, "ExplodeObject_GetParams", 0u);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005c1184)))));
 
 }
