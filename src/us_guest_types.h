@@ -638,6 +638,27 @@ _Static_assert(offsetof(GuestMeshHeader, vertexCount) == 0x7C, "GuestMeshHeader.
 _Static_assert(offsetof(GuestMeshHeader, attachCount) == 0x7E, "GuestMeshHeader.attachCount");
 _Static_assert(offsetof(GuestMeshHeader, attach) == 0x8C, "GuestMeshHeader.attach");
 
+/* humanai/humanaitypes.h AITarget guest layout (0x130). */
+typedef struct GuestAITarget {
+    uint8_t prefix0[0x10];
+    uint32_t humans[32];            /* 0x10: Task * */
+    int32_t states[32];             /* 0x90 */
+    uint8_t pos[24];                /* 0x110: Vec3d */
+    int32_t count;                  /* 0x128 */
+    int32_t removed;                /* 0x12C */
+} GuestAITarget;
+_Static_assert(sizeof(GuestAITarget) == 0x130, "GuestAITarget");
+_Static_assert(offsetof(GuestAITarget, humans) == 0x10, "GuestAITarget.humans");
+_Static_assert(offsetof(GuestAITarget, states) == 0x90, "GuestAITarget.states");
+_Static_assert(offsetof(GuestAITarget, count) == 0x128, "GuestAITarget.count");
+
+/* HumanAI begins with its Task; Task.parent is at 0x14. */
+typedef struct GuestHumanAI {
+    uint8_t taskPrefix[0x14];
+    uint32_t humanTask;             /* 0x14: Task *parent */
+} GuestHumanAI;
+_Static_assert(offsetof(GuestHumanAI, humanTask) == 0x14, "GuestHumanAI.humanTask");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
