@@ -377,6 +377,16 @@ void rt_dispatch(Ctx *c, uint32_t target)
     } else {
         fn = lookup_func(target);
         if (fn) {
+            if (__builtin_expect((rt_config_guest_calls_enabled() ||
+                                  (rt_config_dispatch_log_enabled() &&
+                                   rt_config_exec_mode() == RT_EXEC_NATIVE)) &&
+                                     !src_is_active_addr(target),
+                                 0)) {
+                if (rt_config_guest_calls_enabled())
+                    rt_guest_call_event(target, NULL);
+                if (rt_config_dispatch_log_enabled() && rt_config_exec_mode() == RT_EXEC_NATIVE)
+                    rt_dispatch_event(target, NULL, 0, "unregistered");
+            }
             fn(c);
             return;
         }
@@ -418,6 +428,16 @@ uint64_t rt_call_indirect_ic(Ctx *c, uint32_t target, uint32_t esp, uint32_t ecx
         }
         return call_thunk(c, target, esp, ecx, eax);
     }
+    if (__builtin_expect((rt_config_guest_calls_enabled() ||
+                          (rt_config_dispatch_log_enabled() &&
+                           rt_config_exec_mode() == RT_EXEC_NATIVE)) &&
+                             !src_is_active_addr(target),
+                         0)) {
+        if (rt_config_guest_calls_enabled())
+            rt_guest_call_event(target, NULL);
+        if (rt_config_dispatch_log_enabled() && rt_config_exec_mode() == RT_EXEC_NATIVE)
+            rt_dispatch_event(target, NULL, 0, "unregistered");
+    }
     uint32_t mask = g_guest_func_hash_mask;
     uint32_t i = GUEST_FUNC_HASH(target) & mask;
     for (;;) {
@@ -437,6 +457,16 @@ uint64_t rt_call_indirect(Ctx *c, uint32_t target, uint32_t esp, uint32_t ecx, u
 {
     if (target - THUNK_BASE < THUNK_MAX * THUNK_STRIDE)
         return call_thunk(c, target, esp, ecx, eax);
+    if (__builtin_expect((rt_config_guest_calls_enabled() ||
+                          (rt_config_dispatch_log_enabled() &&
+                           rt_config_exec_mode() == RT_EXEC_NATIVE)) &&
+                             !src_is_active_addr(target),
+                         0)) {
+        if (rt_config_guest_calls_enabled())
+            rt_guest_call_event(target, NULL);
+        if (rt_config_dispatch_log_enabled() && rt_config_exec_mode() == RT_EXEC_NATIVE)
+            rt_dispatch_event(target, NULL, 0, "unregistered");
+    }
     uint32_t mask = g_guest_func_hash_mask;
     uint32_t i = GUEST_FUNC_HASH(target) & mask;
     for (;;) {

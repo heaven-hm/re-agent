@@ -291,7 +291,7 @@ void rt_prof_start(void)
     pthread_t t;
     if (pthread_create(&t, NULL, sampler_thread, NULL) == 0)
         pthread_detach(t);
-    rt_log("profiler: sampling every %u us into %s", SAMPLE_US, PROFILE_PATH);
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "profiler: sampling every %u us into %s", SAMPLE_US, PROFILE_PATH);
 }
 
 #endif

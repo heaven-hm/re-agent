@@ -2077,21 +2077,31 @@ class Generator:
             print('  unsupported %-30s %d' % (k, v))
 
     def wrap(self, entry, body, fg):
+        n_hooks = 0
         if entry in self.probes:
             # Diagnostic probe requested at configure time (IGI_PROBES).
             body = ['    c->r[0] = eax; c->r[1] = ecx; c->r[4] = esp; rt_probe(c, 0x%08Xu);' % entry] + body
+            n_hooks += 1
         gate = tick_rate.GATES.get(entry)
         if gate is not None:
             # Update-rate gate (runtime/src/tick_rate.c): may skip or repeat the call.
             body = ['    { uint64_t hr; if (rt_tick_gate(c, 0x%08Xu, esp, %du, &hr)) { return hr; } }'
                     % (entry, gate[0])] + body
+            n_hooks += 1
         repl = tick_rate.HOOKS.get(entry)
         if repl:
             # Update-rate fix (runtime/src/tick_rate.c): may handle the call itself.
             body = ['    { uint64_t hr; if (%s(c, esp, ecx, eax, &hr)) { return hr; } }' % repl] + body
+            n_hooks += 1
         hle = self.hle.get(entry)
         if hle:
             body = ['    { uint64_t hr; if (%s(c, esp, ecx, eax, &hr)) { return hr; } }' % hle] + body
+            n_hooks += 1
+        # Executed only when every entry hook declined and the recompiled guest
+        # body runs.  Cheap branch when guest-call logging is off (the default).
+        body.insert(n_hooks,
+                    '    if (__builtin_expect(rt_config_guest_calls_enabled(), 0)) '
+                    'rt_guest_call_event(0x%08Xu, NULL);' % entry)
         # Profiler hooks (empty unless IGI_PROFILE): every exit restores the caller.
         body = [re.sub(r'\breturn\b', 'PROF_EXIT; return', line) for line in body]
         text = '\n'.join(body)

@@ -64,6 +64,8 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/tools/gen_src_bridge.py"
     "${CMAKE_SOURCE_DIR}/tools/abi_analysis.py"
     "${CMAKE_SOURCE_DIR}/symbols/symbols.tsv"
+    "${CMAKE_SOURCE_DIR}/tools/us_verified_catalog.txt"
+    "${CMAKE_SOURCE_DIR}/tools/us_verified_native_batch.txt"
     "${IGI_EXE}")
 
 message(STATUS "Generating src/ C11 bridge for ${IGI_EXE}")

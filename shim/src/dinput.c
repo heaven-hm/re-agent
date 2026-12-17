@@ -237,7 +237,7 @@ static void di_QueryInterface(Ctx *c)
 {
     Guid iid;
     guid_read(ARG(1), &iid);
-    rt_log("IDirectInput::QueryInterface(%s)", guid_str(&iid));
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "IDirectInput::QueryInterface(%s)", guid_str(&iid));
     WR32(ARG(2), di_obj);
     stdcall_ret(c, DI_OK, 3);
 }
@@ -255,7 +255,7 @@ static uint32_t create_device(uint32_t guid_addr)
     } else if (guid_eq(&g, GUID_SYSMOUSE)) {
         d->kind = KIND_MOUSE;
     } else {
-        rt_log("DirectInput CreateDevice(%s): unknown device", guid_str(&g));
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "DirectInput CreateDevice(%s): unknown device", guid_str(&g));
         free(d);
         return 0;
     }

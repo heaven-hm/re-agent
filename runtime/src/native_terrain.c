@@ -209,7 +209,7 @@ static inline uint32_t fist_u31(Ctx *c, double v)
 static void note_stale(void)
 {
     if (stale_reads++ == 0)
-        rt_log("native terrain: patch data references undefined stack data (reads zero)");
+        rt_log_cat(RT_CAT_NATIVE, RT_LOG_WARN, "native terrain: patch data references undefined stack data (reads zero)");
 }
 
 /* Calls guest code (function or COM method) with stack arguments; returns eax. */
@@ -1673,7 +1673,7 @@ static void fclip_emit(FClip *cl, const FCV *v)
     const Frame *f = cl->f;
     if (w->ncv + 3u > FAST_MAX_CLIPV) {
         if (clip_overflow++ == 0)
-            rt_log("native terrain (fast): clipper output of a patch over %u vertices, dropped", FAST_MAX_CLIPV);
+            rt_log_cat(RT_CAT_NATIVE, RT_LOG_WARN, "native terrain (fast): clipper output of a patch over %u vertices, dropped", FAST_MAX_CLIPV);
         return;
     }
     for (int k = 0; k < 3; k++) {

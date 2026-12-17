@@ -3,6 +3,7 @@
 #define IGI_RUNTIME_H
 
 #include "recomp.h"
+#include "config.h"
 
 #include <stdarg.h>
 #include <stddef.h>
@@ -119,6 +120,10 @@ void capture_init(void);
 void rt_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 void rt_fatal(Ctx *c, const char *fmt, ...) __attribute__((format(printf, 2, 3), noreturn));
 void rt_missing_import(Ctx *c, const char *name);
+
+/* Look up active recovered C11 metadata by guest address (NULL if unregistered). */
+const SrcFuncMeta *src_active_lookup(uint32_t addr);
+int src_is_active_addr(uint32_t addr);
 
 /* Game data directory (contains IGI.exe and the game folders). */
 extern char g_game_dir[1024];

@@ -73,7 +73,7 @@ static int extra_available(Ctx *c, uint32_t esp)
         c->r[4] = esp - 64u;   /* below the caller's frame */
         extra_state = guest_call(c, GAME_FILE_EXISTS, 1, &path) != 0;
         c->r[4] = saved_esp;
-        rt_log("language: %s %s", extra_name, extra_state ? "installed" : "not installed");
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "language: %s %s", extra_name, extra_state ? "installed" : "not installed");
     }
     return extra_state;
 }

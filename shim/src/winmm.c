@@ -7,7 +7,7 @@
 
 SHIM(winmm, mciSendCommandA)
 {
-    rt_log("mciSendCommandA(dev %u, msg %03X): no CD audio device", ARG(0), ARG(1));
+    rt_log_cat(RT_CAT_AUDIO, RT_LOG_INFO, "mciSendCommandA(dev %u, msg %03X): no CD audio device", ARG(0), ARG(1));
     stdcall_ret(c, MCIERR_DEVICE_OPEN, 4);
 }
 

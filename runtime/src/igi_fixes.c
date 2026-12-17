@@ -245,15 +245,15 @@ static void loading_screen(uint32_t func, uint32_t sp)
     if (func == 0x0048A440u) {
         start_us = last_us = now;
         done = 0;
-        rt_log("loading screen: up, %u steps", RD32(sp + 4u));
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "loading screen: up, %u steps", RD32(sp + 4u));
     } else if (func == 0x0048A620u) {
         done += RD32(sp + 8u);
         if (done > 0u)
-            rt_log("loading screen: step %u after %.2f s (+%.2f s)", done, (double)(now - start_us) / 1e6,
+            rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "loading screen: step %u after %.2f s (+%.2f s)", done, (double)(now - start_us) / 1e6,
                    (double)(now - last_us) / 1e6);
         last_us = now;
     } else if (start_us) {
-        rt_log("loading screen: down after %.2f s", (double)(now - start_us) / 1e6);
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "loading screen: down after %.2f s", (double)(now - start_us) / 1e6);
         start_us = 0;
     }
 }
@@ -291,7 +291,7 @@ static void bench_select_mission(uint32_t window)
                 WR32(a + 0x12a0u, item);
                 static uint32_t logged;
                 if (logged != item) {
-                    rt_log("bench: mission list box %08X count %u selected %u (item id %u)", a, count, idx, item);
+                    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench: mission list box %08X count %u selected %u (item id %u)", a, count, idx, item);
                     logged = item;
                 }
             }
@@ -316,14 +316,14 @@ static void mission_dump(uint32_t window)
     if (frames++ % 60u != 0u)
         return;
     uint32_t count = RD32(window + WINDOW_WIDGET_COUNT);
-    rt_log("[mdump] window %08X state %u widgetcount %u focus %u cursor %d,%d | g539560=%d g539564=%d",
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "[mdump] window %08X state %u widgetcount %u focus %u cursor %d,%d | g539560=%d g539564=%d",
            window, RD32(window + 0x28u), count, RD32(window + WINDOW_FOCUS_INDEX),
            (int32_t)RD32(window + 0x27CCu + 0xCu), (int32_t)RD32(window + 0x27CCu + 0x10u),
            (int32_t)RD32(0x00539560u), (int32_t)RD32(0x00539564u));
     for (uint32_t i = 0; i < count && i < WIDGET_MAX; i++) {
         uint32_t w = RD32(window + WINDOW_WIDGETS + i * 4u);
         if (w)
-            rt_log("[mdump]  widget[%u] %08X rect %d,%d %dx%d cmd %08X", i, w, (int32_t)RD32(w + WIDGET_X),
+            rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "[mdump]  widget[%u] %08X rect %d,%d %dx%d cmd %08X", i, w, (int32_t)RD32(w + WIDGET_X),
                    (int32_t)RD32(w + WIDGET_Y), (int32_t)RD32(w + WIDGET_W), (int32_t)RD32(w + WIDGET_H),
                    RD32(w + 0x50u));
     }
@@ -350,13 +350,13 @@ static void mission_dump(uint32_t window)
         /* The mission ScrollListBox: a tall list at x~140, h~230 with the vtable's
          * item array at +0x180 ({index,nameptr} entries). Narrow to it. */
         if (x >= 130 && x <= 150 && w >= 150 && w <= 200 && h >= 200) {
-            rt_log("[mdump]  SCROLLBOX %08X rect %d,%d %dx%d full dump:", a, x, y, w, h);
+            rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "[mdump]  SCROLLBOX %08X rect %d,%d %dx%d full dump:", a, x, y, w, h);
             for (uint32_t off = 0u; off < 0x200u; off += 0x10u)
-                rt_log("[mdump]   +%03X: %08X %08X %08X %08X", off, RD32(a + off), RD32(a + off + 4u),
+                rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "[mdump]   +%03X: %08X %08X %08X %08X", off, RD32(a + off), RD32(a + off + 4u),
                        RD32(a + off + 8u), RD32(a + off + 0xCu));
             uint32_t vt = RD32(a);
             for (uint32_t s = 0u; s < 0x40u; s += 4u)
-                rt_log("[mdump]   vt+%02X: %08X", s, RD32(vt + s));
+                rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "[mdump]   vt+%02X: %08X", s, RD32(vt + s));
             /* IGI_SB_SET=OFF:VAL writes VAL (decimal) to this object+OFF (hex) every
              * dumped frame, to find which field is nActiveID (the preview changes). */
             static int parsed;
@@ -377,7 +377,7 @@ static void mission_dump(uint32_t window)
             }
             if (set_on) {
                 WR32(a + set_off, (uint32_t)set_val);
-                rt_log("[mdump]  SET +%03X = %d", set_off, set_val);
+                rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "[mdump]  SET +%03X = %d", set_off, set_val);
             }
         }
     }
@@ -400,7 +400,7 @@ void rt_probe(Ctx *c, uint32_t func)
         if (log_states < 0)
             log_states = getenv("IGI_STATE_LOG") != NULL;
         if (log_states && (obj != ui_window || state != ui_state))
-            rt_log("ui window %08X state %u", obj, state);
+            rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "ui window %08X state %u", obj, state);
         if (obj == ui_window && ui_state == WINDOW_STATE_ACTIVE && state != WINDOW_STATE_ACTIVE)
             save_config(c);   /* a menu screen is being left (OK/back on the options, main or in-game menu) */
         ui_window = obj;
@@ -447,6 +447,6 @@ void rt_probe(Ctx *c, uint32_t func)
     if (log_probes < 0)
         log_probes = getenv("IGI_PROBE_LOG") != NULL;
     if (log_probes)
-        rt_log("probe %08X from %08X args %08X %08X %08X %08X", func, RD32(sp), RD32(sp + 4u), RD32(sp + 8u),
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "probe %08X from %08X args %08X %08X %08X %08X", func, RD32(sp), RD32(sp + 4u), RD32(sp + 8u),
                RD32(sp + 12u), RD32(sp + 16u));
 }

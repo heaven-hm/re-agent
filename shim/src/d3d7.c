@@ -92,7 +92,7 @@ static void d3d_QueryInterface(Ctx *c)
 {
     Guid iid;
     guid_read(ARG(1), &iid);
-    rt_log("IDirect3D7::QueryInterface(%s)", guid_str(&iid));
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "IDirect3D7::QueryInterface(%s)", guid_str(&iid));
     WR32(ARG(2), 0);
     stdcall_ret(c, E_NOINTERFACE, 3);
 }
@@ -127,7 +127,7 @@ static void d3d_CreateDevice(Ctx *c)
     Guid g;
     guid_read(ARG(1), &g);
     Surface *rt = surface_from_obj(ARG(2));
-    rt_log("IDirect3D7::CreateDevice(%s, %ux%u)", guid_str(&g), rt ? rt->w : 0u, rt ? rt->h : 0u);
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "IDirect3D7::CreateDevice(%s, %ux%u)", guid_str(&g), rt ? rt->w : 0u, rt ? rt->h : 0u);
     if (rt)
         g_backbuffer = rt;
     if (!device_obj)
@@ -404,7 +404,7 @@ static void dev_QueryInterface(Ctx *c)
 {
     Guid iid;
     guid_read(ARG(1), &iid);
-    rt_log("IDirect3DDevice7::QueryInterface(%s)", guid_str(&iid));
+    rt_log_cat(RT_CAT_RENDER, RT_LOG_INFO, "IDirect3DDevice7::QueryInterface(%s)", guid_str(&iid));
     WR32(ARG(2), 0);
     stdcall_ret(c, E_NOINTERFACE, 3);
 }

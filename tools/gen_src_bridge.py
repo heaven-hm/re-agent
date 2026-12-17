@@ -564,7 +564,10 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
 
     if row["gate"] != "PASS":
         return fail("gate-fail", f"gate={row['gate']}")
-    if row["verification"] not in ("callgraph", "registrar", "name-agrees"):
+    strong_verifications = ("callgraph", "registrar", "name-agrees")
+    if row["verification"] not in strong_verifications and not relaxed_verified:
+        return fail("weak-verification", f"verification={row['verification']}")
+    if row["verification"] == "none":
         return fail("weak-verification", f"verification={row['verification']}")
     if len(params) > 6:
         return fail("too-many-params", f"params={len(params)}")
@@ -629,12 +632,15 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     if body_has_indirect_call(body):
         return fail("indirect-call", "call through function-pointer expression")
     # Untyped &globalData_ indexing: globals.h has lost the original array element
-    # type, so the byte stride may not match the retail code.
+    # type, so the byte stride may not match the retail code.  A function verified
+    # against the US retail executable through the differential suite may use the
+    # relocated guest-memory form directly.
     global_arith = re.search(r"&\(\s*globalData_[0-9a-fA-F_]+\s*\)|\(\s*&\s*globalData_[0-9a-fA-F_]+\s*\)\s*\[|&\s*globalData_[0-9a-fA-F_]+\s*\+", body)
     if global_arith or "(&globalData_" in body or re.search(r"&\s*globalData_[0-9a-fA-F_]+\s*\+", body):
-        m = re.search(r"globalData_[0-9a-fA-F_]+", body)
-        return fail("untyped-global-arith", "indexed or offset globalData expression",
-                    symbol=m.group(0) if m else None)
+        if not relaxed_verified:
+            m = re.search(r"globalData_[0-9a-fA-F_]+", body)
+            return fail("untyped-global-arith", "indexed or offset globalData expression",
+                        symbol=m.group(0) if m else None)
     # Implicit integer-to-pointer local assignments: a guest address assigned to
     # a pointer local must pass through igi_ptr() to become a host pointer.
     ptr_locals = set()
@@ -774,15 +780,16 @@ def main() -> int:
     verified_addr_count = 0
 
     relaxed_verified: set[int] = set()
-    verified_path = root / "tools" / "us_verified_catalog.txt"
-    if verified_path.is_file():
-        for raw in verified_path.read_text().splitlines():
-            raw = raw.split("#", 1)[0].strip().split()
-            if raw:
-                try:
-                    relaxed_verified.add(int(raw[0], 16))
-                except ValueError:
-                    pass
+    for verified_path in (root / "tools" / "us_verified_catalog.txt",
+                          root / "tools" / "us_verified_native_batch.txt"):
+        if verified_path.is_file():
+            for raw in verified_path.read_text().splitlines():
+                raw = raw.split("#", 1)[0].strip().split()
+                if raw:
+                    try:
+                        relaxed_verified.add(int(raw[0], 16))
+                    except ValueError:
+                        pass
 
     for p in all_src_files:
         info = parsed_by_path.get(p)
@@ -1203,7 +1210,7 @@ static int src_trace_token_match(const char *tok, size_t len, uint32_t addr, con
 static int src_trace_match(uint32_t addr, const char *name)
 {
     if (!g_src_trace_filter[0])
-        return 1;
+        return rt_config_filter_match(addr, name);
     char buf[256];
     snprintf(buf, sizeof(buf), "%s", g_src_trace_filter);
     char *p = buf;
@@ -1225,7 +1232,7 @@ static void src_trace_active(uint32_t idx, uint32_t addr, const char *name)
     if (!src_trace_match(addr, name))
         return;
     uint64_t n = idx < SRC_ACTIVE_COUNT ? SRC_STAT_INC(g_src_trace_active[idx]) : 1u;
-    rt_log("native trace: active #%llu %s @ %08X", (unsigned long long)n, name, addr);
+    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "native trace: active #%llu %s @ %08X", (unsigned long long)n, name, addr);
 }
 static void src_trace_tramp(uint32_t idx, uint32_t addr, const char *name)
 {
@@ -1234,7 +1241,7 @@ static void src_trace_tramp(uint32_t idx, uint32_t addr, const char *name)
     if (!src_trace_match(addr, name))
         return;
     uint64_t n = idx < SRC_TRAMPOLINE_COUNT ? SRC_STAT_INC(g_src_trace_tramp[idx]) : 1u;
-    rt_log("native trace: trampoline #%llu %s @ %08X", (unsigned long long)n, name, addr);
+    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "native trace: trampoline #%llu %s @ %08X", (unsigned long long)n, name, addr);
 }
 void src_native_set_trace(int enabled, const char *filter)
 {
@@ -1245,9 +1252,9 @@ void src_native_set_trace(int enabled, const char *filter)
         g_src_trace_filter[0] = '\0';
     if (g_src_trace_on) {
         if (g_src_trace_filter[0])
-            rt_log("native trace: enabled (filter: %s)", g_src_trace_filter);
+            rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "native trace: enabled (filter: %s)", g_src_trace_filter);
         else
-            rt_log("native trace: enabled");
+            rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "native trace: enabled");
     }
 }
 static int src_stats_find(uint32_t addr)
@@ -1409,9 +1416,11 @@ void src_stats_write_report(const char *path)
     lines.extend(stats_block.splitlines())
     lines += [
         "",
+        "static int g_src_native_strict = 0;",
+        "",
         "static void src_native_atexit(void)",
         "{",
-        '    rt_log("src C11 execution summary: %llu calls across %u active functions (%u total compiled)",',
+        '    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "src C11 execution summary: %llu calls across %u active functions (%u total compiled)",',
         "           (unsigned long long)g_src_native_calls, g_src_active_total, g_src_compiled_total);",
         "    if (g_src_stats_on)",
         "        src_stats_write_report(NULL);",
@@ -1419,8 +1428,11 @@ void src_stats_write_report(const char *path)
         "",
         "void src_native_init(void)",
         "{",
+        "    RtExecMode mode = rt_config_exec_mode();",
+        "    g_igi_src_native = (mode == RT_EXEC_ORIGINAL) ? 0 : 1;",
+        "    g_src_native_strict = (mode == RT_EXEC_NATIVE) ? 1 : 0;",
         '    const char *v = getenv("IGI_SRC_NATIVE");',
-        "    if (v && *v) {",
+        "    if (v && *v && mode != RT_EXEC_ORIGINAL && !g_src_native_strict) {",
         "        if (v[0] == '0' && v[1] == '\\0') {",
         "            g_igi_src_native = 0;",
         "        } else if (v[0] == '-') {",
@@ -1431,18 +1443,18 @@ void src_stats_write_report(const char *path)
         "            g_src_native_range_hi = (uint32_t)strtoul(dash + 1, NULL, 16);",
         "        }",
         "    }",
-        "    const char *rp = getenv(\"IGI_RUNTIME_REPORT\");",
-        "    const char *st = getenv(\"IGI_NATIVE_STATS\");",
+        '    const char *rp = getenv("IGI_RUNTIME_REPORT");',
+        '    const char *st = getenv("IGI_NATIVE_STATS");',
         "    if ((rp && *rp) || (st && *st && !(st[0] == '0' && st[1] == '\\0'))) {",
         "        g_src_stats_on = 1;",
         "        if (rp && *rp) {",
-        "            snprintf(g_src_stats_path, sizeof(g_src_stats_path), \"%s\", rp);",
+        '            snprintf(g_src_stats_path, sizeof(g_src_stats_path), "%s", rp);',
         "        }",
         "    }",
         "    atexit(src_native_atexit);",
-        '    rt_log("src C11 catalog: %u files compiled, %u active native hooks (%s)",',
+        '    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "src C11 catalog: %u files compiled, %u active native hooks (%s; execution mode %s)",',
         "           g_src_compiled_total, g_src_active_total,",
-        '           g_igi_src_native ? "on" : "off");',
+        '           g_igi_src_native ? "on" : "off", rt_config_exec_mode_name());',
         "}",
         "",
         "static inline void *src_ptr(uint32_t v)",
@@ -1452,17 +1464,31 @@ void src_stats_write_report(const char *path)
         "",
         "static inline int src_should_run(uint32_t idx, uint32_t addr, const char *name)",
         "{",
-        "    if (!g_igi_src_native || addr == g_src_native_decline || addr == g_native_decline ||",
-        "        addr < g_src_native_range_lo || addr > g_src_native_range_hi) {",
+        "    RtExecMode mode = rt_config_exec_mode();",
+        "    if (mode == RT_EXEC_ORIGINAL)",
+        "        return 0;",
+        "    int declined = !g_igi_src_native || addr == g_src_native_decline ||",
+        "                   addr == g_native_decline ||",
+        "                   addr < g_src_native_range_lo || addr > g_src_native_range_hi;",
+        "    if (g_src_native_strict)",
+        "        declined = !g_igi_src_native || addr == g_native_decline;",
+        "    if (declined) {",
+        "        if (__builtin_expect(g_rt_config.dispatch_log != 0, 0) &&",
+        "            rt_config_filter_match(addr, name))",
+        '            rt_dispatch_event(addr, name, 0, "native declined");',
         "        return 0;",
         "    }",
         "    uint64_t n = ++g_src_native_calls;",
         "    if (__builtin_expect(g_src_trace_on != 0, 0))",
         "        src_trace_active(idx, addr, name);",
         "    if (n == 1 || n == 100 || n == 1000 || n == 10000 || n == 100000 || (n % 500000ull) == 0) {",
-        '        rt_log("src C11 milestone: %llu native calls (latest: %s @ %08X)",',
-        "               (unsigned long long)n, name, addr);",
+        "        if (rt_config_native_calls_enabled() && rt_config_filter_match(addr, name))",
+        '            rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "src C11 milestone: %llu native calls (latest: %s @ %08X)",',
+        "                   (unsigned long long)n, name, addr);",
         "    }",
+        "    if (__builtin_expect(g_rt_config.dispatch_log != 0, 0) &&",
+        "        rt_config_filter_match(addr, name))",
+        "        rt_dispatch_event(addr, name, 1, NULL);",
         "    return 1;",
         "}",
         "",
@@ -1491,6 +1517,8 @@ void src_stats_write_report(const char *path)
         lines.append(f"    if (__builtin_expect(g_native_hook != 0, 0)) {{ int hr_ = g_native_hook(0x{addr:08X}u, c, esp, ecx, eax, ret); if (hr_ >= 0) return hr_; }}")
         lines.append(f'    if (!src_should_run({meta_idx}u, 0x{addr:08X}u, "{name}")) {{')
         lines.append(f'        if (__builtin_expect(g_src_stats_on != 0, 0)) src_stats_fallback({meta_idx}u);')
+        lines.append(f'        if (__builtin_expect(rt_config_guest_calls_enabled(), 0)) rt_guest_call_event(0x{addr:08X}u, "{name}");')
+        lines.append(f'        if (__builtin_expect(g_rt_config.dispatch_log != 0, 0) && rt_config_filter_match(0x{addr:08X}u, "{name}")) rt_dispatch_event(0x{addr:08X}u, "{name}", 0, "native declined");')
         lines.append("        return 0;")
         lines.append("    }")
         lines.append("    uint32_t saved_esp = c->r[4];")
@@ -1549,6 +1577,23 @@ void src_stats_write_report(const char *path)
     lines.append("        if (a < addr) lo = mid + 1u; else hi = mid;")
     lines.append("    }")
     lines.append("    return 0xFFFFFFFFu;")
+    lines.append("}")
+    lines.append("")
+    lines.append("const SrcFuncMeta *src_active_lookup(uint32_t addr)")
+    lines.append("{")
+    lines.append("    uint32_t lo = 0, hi = g_src_active_meta_count;")
+    lines.append("    while (lo < hi) {")
+    lines.append("        uint32_t mid = lo + (hi - lo) / 2u;")
+    lines.append("        uint32_t a = g_src_active_meta[mid].addr;")
+    lines.append("        if (a == addr) return &g_src_active_meta[mid];")
+    lines.append("        if (a < addr) lo = mid + 1u; else hi = mid;")
+    lines.append("    }")
+    lines.append("    return NULL;")
+    lines.append("}")
+    lines.append("")
+    lines.append("int src_is_active_addr(uint32_t addr)")
+    lines.append("{")
+    lines.append("    return src_active_lookup(addr) != NULL;")
     lines.append("}")
 
     lines.append("")

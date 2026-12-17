@@ -152,7 +152,7 @@ int bench_enabled(void)
         if (e)
             slow_ms = atoi(e);
         if (bench_secs > 0)
-            rt_log("bench: enabled, %d s of gameplay, mission %d, %d views", bench_secs, mission, views);
+            rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench: enabled, %d s of gameplay, mission %d, %d views", bench_secs, mission, views);
         else
             bench_secs = 0;
     }
@@ -175,7 +175,7 @@ static void hold(const char *name)
         return;
     char line[64];
     snprintf(line, sizeof(line), "hold: %s", name);
-    rt_log("bench: %s, %d s", line, hold_secs);
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench: %s, %d s", line, hold_secs);
     write_phase(line);
     usleep((useconds_t)hold_secs * 1000000u);
 }
@@ -209,7 +209,7 @@ static void unlock_all_missions(void)
     uint32_t prof = 0x00bc2388u + RD32(0x00bc2384u) * 0x564u;
     WR32(prof + 0x560u, (uint32_t)last);
     if (logged_last != last) {
-        rt_log("bench: unlocked %u missions, active mission id %d", count, last);
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench: unlocked %u missions, active mission id %d", count, last);
         logged_last = last;
     }
 }
@@ -217,7 +217,7 @@ static void unlock_all_missions(void)
 static void set_phase(Phase p, uint64_t now)
 {
     static const char *const names[] = { "boot", "main menu", "wait missions", "missions", "loading", "settle", "run" };
-    rt_log("bench: phase %s (ui state %d, %.1f s, frame %u)", names[p], (int)igi_ui_state(),
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench: phase %s (ui state %d, %.1f s, frame %u)", names[p], (int)igi_ui_state(),
            (double)(now - start_us) / 1e6, g_frame_serial);
     if (p == PH_MAIN_MENU || p == PH_SETTLE)
         hold(names[p]);
@@ -294,7 +294,7 @@ static void run_views(void)
     if (view > 0 && view_frames < (int)VIEW_TURN_FRAMES)
         g_mouse.dx += step;
     if (++view_frames >= (int)(VIEW_TURN_FRAMES + VIEW_SETTLE_FRAMES) && !g_trace_next_frame) {
-        rt_log("bench: view %d", view);
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench: view %d", view);
         g_trace_next_frame = 1;
         view_pending = 1;
     }
@@ -428,15 +428,15 @@ static void finish(uint64_t now)
     snprintf(slow_name, sizeof(slow_name), "busy >= %d ms", thr);
     breakdown(slow, sizeof(slow), slow_name, (float)thr);
     write_frames();
-    rt_log("%s", line);
-    rt_log("bench %s", all);
-    rt_log("bench %s", slow);
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "%s", line);
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench %s", all);
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench %s", slow);
     FILE *f = fopen(BENCH_RESULT, "w");
     if (f) {
         fprintf(f, "%s\n%s\n%s\n", line, all, slow);
         fclose(f);
     } else {
-        rt_log("bench: cannot write %s", BENCH_RESULT);
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench: cannot write %s", BENCH_RESULT);
     }
 #ifdef IGI_PROFILE
     rt_prof_flush();
@@ -481,7 +481,7 @@ void bench_frame(uint64_t now, uint64_t frame_us, uint64_t draw_us, uint64_t swa
     static uint64_t beat;
     if ((now - start_us) / 10000000u != beat) {
         beat = (now - start_us) / 10000000u;
-        rt_log("bench: %.0f s, phase %d, ui state %d", (double)(now - start_us) / 1e6, (int)phase, (int)state);
+        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "bench: %.0f s, phase %d, ui state %d", (double)(now - start_us) / 1e6, (int)phase, (int)state);
     }
 
     switch (phase) {

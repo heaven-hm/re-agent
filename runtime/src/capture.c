@@ -52,7 +52,7 @@ static void write_capture(uint32_t fn, const uint8_t *mem, const Ctx *c, uint32_
     snprintf(path, sizeof(path), "%s_%u.bin", prefix, written++);
     FILE *f = fopen(path, "wb");
     if (!f) {
-        rt_log("capture: cannot write %s", path);
+        rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "capture: cannot write %s", path);
         return;
     }
     uint32_t r[8];
@@ -94,7 +94,7 @@ static void write_capture(uint32_t fn, const uint8_t *mem, const Ctx *c, uint32_
     }
     wr(f, 0);
     fclose(f);
-    rt_log("capture: %s (%08X call %u, %u pages, esp %08X)", path, fn, calls, pages, esp);
+    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "capture: %s (%08X call %u, %u pages, esp %08X)", path, fn, calls, pages, esp);
 }
 
 static double now_us(void)
@@ -172,23 +172,23 @@ static int check(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
                 break;
         }
         if (memcmp(res_native + a, g_mem + a, 4) != 0 && n++ < 24)
-            rt_log("check %08X: mem %08X native %08X recompiled %08X", fn, a, *(uint32_t *)(res_native + a), RD32(a));
+            rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "check %08X: mem %08X native %08X recompiled %08X", fn, a, *(uint32_t *)(res_native + a), RD32(a));
     }
     static const int regs[] = { 3, 5, 6, 7 };   /* callee-saved: ebx, ebp, esi, edi */
     for (unsigned i = 0; i < sizeof(regs) / sizeof(regs[0]); i++)
         if (cn.r[regs[i]] != c->r[regs[i]] && n++ < 48)
-            rt_log("check %08X: r%d native %08X recompiled %08X", fn, regs[i], cn.r[regs[i]], c->r[regs[i]]);
+            rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "check %08X: r%d native %08X recompiled %08X", fn, regs[i], cn.r[regs[i]], c->r[regs[i]]);
     if ((rn >> 32) != (rr >> 32) && n++ < 48)
-        rt_log("check %08X: esp native %08X recompiled %08X", fn, (uint32_t)(rn >> 32), (uint32_t)(rr >> 32));
+        rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "check %08X: esp native %08X recompiled %08X", fn, (uint32_t)(rn >> 32), (uint32_t)(rr >> 32));
     if ((((uint32_t)rn ^ (uint32_t)rr) & rmask) != 0u && n++ < 48)
-        rt_log("check %08X: eax(mask %08X) native %08X recompiled %08X", fn, rmask, (uint32_t)rn, (uint32_t)rr);
+        rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "check %08X: eax(mask %08X) native %08X recompiled %08X", fn, rmask, (uint32_t)rn, (uint32_t)rr);
     if (cn.ftop != c->ftop && n++ < 48)
-        rt_log("check %08X: x87 top native %u recompiled %u", fn, cn.ftop, c->ftop);
+        rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "check %08X: x87 top native %u recompiled %u", fn, cn.ftop, c->ftop);
     /* Registers live at the entry (the function leaves them alone). */
     for (uint32_t k = c0.ftop; k != 0 && k < 8u && cn.ftop == c->ftop; k++)
         if (memcmp(&cn.st[k], &c->st[k], 8) != 0 && n++ < 48)
-            rt_log("check %08X: st phys %u differs", fn, k);
-    rt_log("check %08X: call %u %s (%u differences, eax %08X/%08X)", fn, check_calls, n ? "DIFFERENT" : "identical",
+            rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "check %08X: st phys %u differs", fn, k);
+    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "check %08X: call %u %s (%u differences, eax %08X/%08X)", fn, check_calls, n ? "DIFFERENT" : "identical",
            n, (uint32_t)rn, (uint32_t)rr);
     if (n)
         src_stats_record_mismatch(fn);
@@ -223,9 +223,9 @@ void capture_init(void)
         g_native_hook = hook;
         /* Only the bit-exact terrain renderer matches the recompiled code. */
         g_terrain_exact = 1;
-        rt_log("check: comparing native and recompiled code for %u calls of %08X, every %u", check_left, check_fn,
+        rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "check: comparing native and recompiled code for %u calls of %08X, every %u", check_left, check_fn,
                check_every);
-        rt_log("check: terrain renderer set to bit-exact");
+        rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "check: terrain renderer set to bit-exact");
     }
     const char *e = getenv("IGI_NATIVE_DUMP");
     if (e && *e) {
@@ -257,5 +257,5 @@ void capture_init(void)
     if (m)
         min_us = atof(m);
     g_native_hook = hook;
-    rt_log("capture: calls of %08X to %s_N.bin, every %u after %u, up to %u", dump_fn, prefix, every, skip, count);
+    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "capture: calls of %08X to %s_N.bin, every %u after %u, up to %u", dump_fn, prefix, every, skip, count);
 }

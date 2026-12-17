@@ -196,7 +196,7 @@ SHIM(kernel32, LoadLibraryA)
 {
     const char *name = gstr(ARG(0));
     uint32_t h = module_handle(name);
-    rt_log("LoadLibraryA(%s) -> %08X", name, h);
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "LoadLibraryA(%s) -> %08X", name, h);
     if (!h)
         win32_set_last_error(126);
     stdcall_ret(c, h, 1);
@@ -213,7 +213,7 @@ SHIM(kernel32, GetProcAddress)
         if (i < sizeof(known_modules) / sizeof(known_modules[0]))
             r = win32_get_proc(known_modules[i], gstr(name));
     }
-    rt_log("GetProcAddress(%08X, %s) -> %08X", h, name >= 0x10000u ? gstr(name) : "#ordinal", r);
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "GetProcAddress(%08X, %s) -> %08X", h, name >= 0x10000u ? gstr(name) : "#ordinal", r);
     stdcall_ret(c, r, 2);
 }
 
@@ -240,14 +240,14 @@ void platform_shutdown(void);
 
 SHIM(kernel32, ExitProcess)
 {
-    rt_log("ExitProcess(%u)", ARG(0));
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "ExitProcess(%u)", ARG(0));
     platform_shutdown();
     exit((int)ARG(0));
 }
 
 SHIM(kernel32, TerminateProcess)
 {
-    rt_log("TerminateProcess(%u)", ARG(1));
+    rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "TerminateProcess(%u)", ARG(1));
     platform_shutdown();
     exit((int)ARG(1));
 }
@@ -268,7 +268,7 @@ SHIM(kernel32, DebugBreak) { rt_fatal(c, "DebugBreak"); }
 
 SHIM(kernel32, OutputDebugStringA)
 {
-    rt_log("[debug] %s", gstr(ARG(0)));
+    rt_log_cat(RT_CAT_CORE, RT_LOG_DEBUG, "[debug] %s", gstr(ARG(0)));
     stdcall_ret(c, 0, 1);
 }
 
@@ -336,7 +336,7 @@ SHIM(kernel32, HeapAlloc)
     if (p && (flags & 0x8u))
         memset(gptr(p), 0, size);
     if (!p)
-        rt_log("HeapAlloc(%u) failed", size);
+        rt_log_cat(RT_CAT_MEMORY, RT_LOG_WARN, "HeapAlloc(%u) failed", size);
     stdcall_ret(c, p, 3);
 }
 
@@ -377,7 +377,7 @@ SHIM(kernel32, VirtualAlloc)
             if (regions[i].base && addr >= regions[i].base && addr + size <= regions[i].base + regions[i].size)
                 r = addr & ~0xFFFu;
         if (!r)
-            rt_log("VirtualAlloc(%08X, %u, %X): address outside any reservation", addr, size, type);
+            rt_log_cat(RT_CAT_MEMORY, RT_LOG_WARN, "VirtualAlloc(%08X, %u, %X): address outside any reservation", addr, size, type);
     } else {
         uint32_t sz = (size + 0xFFFFu) & ~0xFFFFu;
         uint32_t raw = heap_alloc(sz + 0x10000u);
@@ -439,12 +439,12 @@ SHIM(kernel32, CreateFileA)
     if (fd < 0) {
         win32_set_last_error(errno == EEXIST ? ERROR_FILE_EXISTS :
                              errno == EACCES ? ERROR_ACCESS_DENIED : ERROR_FILE_NOT_FOUND);
-        rt_log("CreateFileA(%s) -> not found", win);
+        rt_log_cat(RT_CAT_RESOURCE, RT_LOG_WARN, "CreateFileA(%s) -> not found", win);
         stdcall_ret(c, INVALID_HANDLE_VALUE, 7);
         return;
     }
     if (rw)
-        rt_log("CreateFileA(%s, write, disp %u) -> %s", win, disp, path);
+        rt_log_cat(RT_CAT_RESOURCE, RT_LOG_INFO, "CreateFileA(%s, write, disp %u) -> %s", win, disp, path);
     g_bench_ctr.file_opens++;
     uint32_t h = handle_new(H_FILE);
     handle_get(h, H_FILE)->fd = fd;
@@ -518,7 +518,7 @@ static int pf_start(void)
         pf_done = SDL_CreateCond();
         started = pf_lock && pf_work && pf_done && SDL_CreateThread(pf_thread, "igi-io", NULL) != NULL;
         if (!started)
-            rt_log("I/O read-ahead thread unavailable: reads stay synchronous");
+            rt_log_cat(RT_CAT_RESOURCE, RT_LOG_WARN, "I/O read-ahead thread unavailable: reads stay synchronous");
     }
     return started;
 #endif
@@ -691,7 +691,7 @@ SHIM(kernel32, ReadFile)
     if (io_log < 0)
         io_log = getenv("IGI_IO_LOG") != NULL;
     if (io_log && t1 - io_last >= 5000000u) {
-        rt_log("io: %u ReadFile calls, %llu KB, %.1f ms in the last %.1f s", io_calls,
+        rt_log_cat(RT_CAT_RESOURCE, RT_LOG_INFO, "io: %u ReadFile calls, %llu KB, %.1f ms in the last %.1f s", io_calls,
                (unsigned long long)(io_bytes / 1024u), (double)io_us / 1000.0, (double)(t1 - io_last) / 1e6);
         io_last = t1;
         io_us = io_bytes = 0;

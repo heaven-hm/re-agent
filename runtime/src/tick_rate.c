@@ -51,6 +51,8 @@ uint32_t tick_game_hz(void)
 {
     if (game_hz < 0) {
         game_hz = 0;
+        if (rt_config_exec_mode() == RT_EXEC_ORIGINAL)
+            return 0;
         const char *e = getenv("IGI_GAME_HZ");
         if (e)
             game_hz = atoi(e);
@@ -60,7 +62,7 @@ uint32_t tick_game_hz(void)
         if (game_hz > 240)
             game_hz = 240;
         if (game_hz)
-            rt_log("gameplay rate: %d Hz", game_hz);
+            rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "gameplay rate: %d Hz", game_hz);
     }
     return (uint32_t)game_hz;
 }
@@ -131,7 +133,8 @@ uint32_t tick_set_rate(uint32_t ret, uint32_t hz)
     if (over && hz == ORIGINAL_GAMEPLAY_HZ)
         hz = over;
     cur_hz = hz;
-    active = over && gameplay && hz != ORIGINAL_GAMEPLAY_HZ;
+    active = rt_config_exec_mode() != RT_EXEC_ORIGINAL && over && gameplay &&
+             hz != ORIGINAL_GAMEPLAY_HZ;
     fill_slots(-1);
     return hz;
 }

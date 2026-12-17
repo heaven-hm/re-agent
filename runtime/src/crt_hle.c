@@ -15,6 +15,8 @@
 /* _stricmp(s1, s2), C locale only (the locale-aware path calls tolower). */
 int rt_hle_stricmp(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret)
 {
+    if (rt_config_exec_mode() == RT_EXEC_ORIGINAL)
+        return 0;
     (void)eax;
     if (RD32(0x009361E4u) != 0)          /* __lc_handle[LC_CTYPE] */
         return 0;
@@ -52,6 +54,8 @@ int rt_hle_stricmp(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *r
 /* memset(dst, value, count) */
 int rt_hle_memset(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret)
 {
+    if (rt_config_exec_mode() == RT_EXEC_ORIGINAL)
+        return 0;
     (void)ecx;
     (void)eax;
     uint32_t dst = RD32(esp + 4u), n = RD32(esp + 12u);
