@@ -17,6 +17,7 @@
 
 int TransContext_GetNearClipMethod(void)
 {
+  rt_native_method_enter(0x00498070u, "TransContext_GetNearClipMethod", 0u);
   return (int)(globalData_006e5ba8);
 
 }

@@ -17,6 +17,7 @@
 
 void BoneObj_FadeFreeCB(Fade * f)
 {
+  rt_native_method_enter(0x004D63F0u, "BoneObj_FadeFreeCB", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   BoneObj_FreeFade(((Fade *)igi_ptr((uintptr_t)((filePtr)))));
   return;

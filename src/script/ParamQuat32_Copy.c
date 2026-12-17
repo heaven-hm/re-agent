@@ -17,6 +17,7 @@
 
 void ParamQuat32_Copy(uint32_t * q, uint32_t ** dst)
 {
+  rt_native_method_enter(0x004EFEE0u, "ParamQuat32_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(q)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
   uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   int32_t intValue1;

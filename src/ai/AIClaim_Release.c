@@ -17,6 +17,7 @@
 
 void AIClaim_Release(Claim * c)
 {
+  rt_native_method_enter(0x00453390u, "AIClaim_Release", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   AIClaim_Set(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((count + 8)))))))), (char)(0));
   return;

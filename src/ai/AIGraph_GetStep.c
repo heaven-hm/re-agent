@@ -17,6 +17,7 @@
 
 GraphStep * AIGraph_GetStep(AIGraph * g, int arg2, int to)
 {
+  rt_native_method_enter(0x005096C0u, "AIGraph_GetStep", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)(arg2), (uint64_t)(uint32_t)(to));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t from = (uint32_t)(arg2);
   uint32_t targetOffset = (uint32_t)(to);

@@ -17,5 +17,6 @@
 
 uint8_t Gun_GetEvent3(void)
 {
+  rt_native_method_enter(0x00477C30u, "Gun_GetEvent3", 0u);
   return globalData_005407bb;
 }

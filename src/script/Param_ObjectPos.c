@@ -17,5 +17,6 @@
 
 uint32_t Param_ObjectPos(void)
 {
+  rt_native_method_enter(0x004F1010u, "Param_ObjectPos", 0u);
   return globalData_00a70c88;
 }

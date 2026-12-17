@@ -17,6 +17,7 @@
 
 void StationaryGun_Attach(StatGun * o, AttachMsg * m)
 {
+  rt_native_method_enter(0x00474EE0u, "StationaryGun_Attach", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(m)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
   if (matrix[0x11] == 0) {

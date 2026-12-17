@@ -17,6 +17,7 @@
 
 uint32_t QObj_SetRenderData(int32_t object, uint32_t data)
 {
+  rt_native_method_enter(0x004D97F0u, "QObj_SetRenderData", 2u, (uint64_t)(uint32_t)(object), (uint64_t)(uint32_t)(data));
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x48)))) = data;
   return 0;
 }

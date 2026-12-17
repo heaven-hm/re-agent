@@ -17,6 +17,7 @@
 
 void ParamInt16_Parse(int16_t * v, ParamCursor * c)
 {
+  rt_native_method_enter(0x004F0110u, "ParamInt16_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   uint16_t * vector = (uint16_t *)igi_ptr((uintptr_t)(v));
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
   uint16_t argInt;

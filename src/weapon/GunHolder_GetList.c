@@ -17,6 +17,7 @@
 
 void * GunHolder_GetList(void)
 {
+  rt_native_method_enter(0x0046EAD0u, "GunHolder_GetList", 0u);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005be330)))));
 
 }

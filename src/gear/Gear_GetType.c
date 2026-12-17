@@ -17,5 +17,6 @@
 
 uint16_t Gear_GetType(void)
 {
+  rt_native_method_enter(0x00435C40u, "Gear_GetType", 0u);
   return globalData_0057bd64;
 }

@@ -17,6 +17,7 @@
 
 uint8_t Sound_GetSetGlobalEvent(void)
 {
+  rt_native_method_enter(0x004E66D0u, "Sound_GetSetGlobalEvent", 0u);
   if (gSoundSetGlobalEvent == 0xFF) {
     gSoundSetGlobalEvent = (uint8_t)TaskEvent_Alloc(0);
   }

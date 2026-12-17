@@ -17,6 +17,7 @@
 
 void HumanPlayer_InputChannelHandler(void * arg1, InputChannelQuery * q)
 {
+  rt_native_method_enter(0x004123F0u, "HumanPlayer_InputChannelHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(q)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * quat = (int32_t *)igi_ptr((uintptr_t)(q));
   int32_t intValue1;

@@ -17,6 +17,7 @@
 
 VirModel * VirModel_Find(const char * arg1)
 {
+  rt_native_method_enter(0x004CEC10u, "VirModel_Find", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   char * name = (char *)igi_ptr((uintptr_t)(arg1));
   int32_t get;
 

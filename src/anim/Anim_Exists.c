@@ -18,6 +18,7 @@
 
 int Anim_Exists(BoneObj * obj, int arg2, int id)
 {
+  rt_native_method_enter(0x004D74F0u, "Anim_Exists", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)), (uint64_t)(uint32_t)(arg2), (uint64_t)(uint32_t)(id));
   int32_t bone = (int32_t)(arg2);
   int32_t itemId = (int32_t)(id);
 

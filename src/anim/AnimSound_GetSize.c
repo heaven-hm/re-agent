@@ -17,6 +17,7 @@
 
 void AnimSound_GetSize(Task * t, int * arg2)
 {
+  rt_native_method_enter(0x0051B4E0u, "AnimSound_GetSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *size = 0x21;

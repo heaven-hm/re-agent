@@ -17,6 +17,7 @@
 
 void * ModelLod_GetAttach(ModelLod * l, int i)
 {
+  rt_native_method_enter(0x004D0CF0u, "ModelLod_GetAttach", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)), (uint64_t)(uint32_t)(i));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   int32_t index = (int32_t)(i);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0xc)))) + 0x8c)))) + index * 0x44)))));

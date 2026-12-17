@@ -17,5 +17,6 @@
 
 uint8_t Vehicle_GetStateSizeEvent(void)
 {
+  rt_native_method_enter(0x004F4110u, "Vehicle_GetStateSizeEvent", 0u);
   return globalData_0054e1dd;
 }

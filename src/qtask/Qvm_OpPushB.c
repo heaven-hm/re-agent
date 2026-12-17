@@ -17,6 +17,7 @@
 
 void Qvm_OpPushB(Qvm * vm)
 {
+  rt_native_method_enter(0x004BE870u, "Qvm_OpPushB", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vm)));
   int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
   if (*((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) == '\x03') {
     Qvm_PushInt(((Qvm *)igi_ptr((uintptr_t)((virtualMachine)))), (int)((int32_t)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))))[1]));

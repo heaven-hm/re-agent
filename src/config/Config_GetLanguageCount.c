@@ -17,6 +17,7 @@
 
 int Config_GetLanguageCount(void)
 {
+  rt_native_method_enter(0x00406310u, "Config_GetLanguageCount", 0u);
   return (int)(6);
 
 }

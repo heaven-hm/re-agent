@@ -17,6 +17,7 @@
 
 uint32_t RenderMode_SetMethod(int32_t mode, int32_t method, uint32_t callback)
 {
+  rt_native_method_enter(0x004B0EC0u, "RenderMode_SetMethod", 3u, (uint64_t)(uint32_t)(mode), (uint64_t)(uint32_t)(method), (uint64_t)(uint32_t)(callback));
   (&globalData_00a950a4)[method + mode * 0x82] = callback;
   return 0;
 }

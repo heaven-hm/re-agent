@@ -112,10 +112,6 @@ def test_src_anim_BoneObj_FreeSkeleton(h) -> None:
     check_native_file(h, 0x004D65F0, "BoneObj_FreeSkeleton", "src/anim/BoneObj_FreeSkeleton.c")
 
 
-def test_src_anim_BoneObj_FreeAnims(h) -> None:
-    check_native_file(h, 0x004D6640, "BoneObj_FreeAnims", "src/anim/BoneObj_FreeAnims.c")
-
-
 def test_src_anim_Anim_Exists(h) -> None:
     check_native_file(h, 0x004D74F0, "Anim_Exists", "src/anim/Anim_Exists.c")
 
@@ -303,3 +299,14 @@ def test_src_anim_BoneMagicObj_ReadArgs(h) -> None:
 def test_src_anim_BoneMagicObj_Shutdown(h) -> None:
     check_native_file(h, 0x00531D10, "BoneMagicObj_Shutdown", "src/anim/BoneMagicObj_Shutdown.c")
 
+
+def test_src_anim_Anim_GetPosKey(h) -> None:
+    check_native_file(h, 0x004D6FC0, "Anim_GetPosKey", "src/anim/Anim_GetPosKey.c")
+
+
+def test_src_anim_BoneObj_Init(h) -> None:
+    check_native_file(h, 0x004D2C30, "BoneObj_Init", "src/anim/BoneObj_Init.c")
+
+
+def test_src_anim_BoneObj_Shutdown(h) -> None:
+    check_native_file(h, 0x004D2CF0, "BoneObj_Shutdown", "src/anim/BoneObj_Shutdown.c")

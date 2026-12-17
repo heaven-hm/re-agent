@@ -17,6 +17,7 @@
 
 void Mem_PopMode(void)
 {
+  rt_native_method_enter(0x004B0D90u, "Mem_PopMode", 0u);
   globalData_009422fd = (&globalData_009422e8)[globalData_00a960e0];
   globalData_00a960e0 = globalData_00a960e0 + 1;
   return;

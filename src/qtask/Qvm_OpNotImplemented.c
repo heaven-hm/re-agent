@@ -17,6 +17,7 @@
 
 void Qvm_OpNotImplemented(void)
 {
+  rt_native_method_enter(0x004BC950u, "Qvm_OpNotImplemented", 0u);
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_Instruction_not_implemented_00547a64)))));
   do {
                     // WARNING: Do nothing block with infinite loop

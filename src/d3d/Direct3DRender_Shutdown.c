@@ -17,6 +17,7 @@
 
 void Direct3DRender_Shutdown(void)
 {
+  rt_native_method_enter(0x004A0110u, "Direct3DRender_Shutdown", 0u);
   PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcad7c)))), (int)(globalData_007205b8));
   PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadac)))), (int)(globalData_00723508));
   PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadac)))), (int)(globalData_007205bc));

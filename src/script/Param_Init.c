@@ -17,6 +17,7 @@
 
 void Param_Init(void)
 {
+  rt_native_method_enter(0x004F1840u, "Param_Init", 0u);
   int32_t intValue1;
   uint32_t * uintPtr2;
 

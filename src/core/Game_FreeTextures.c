@@ -17,6 +17,7 @@
 
 void Game_FreeTextures(void)
 {
+  rt_native_method_enter(0x00416660u, "Game_FreeTextures", 0u);
   int32_t intValue1;
   uint8_t * uintPtr2;
 

@@ -17,6 +17,7 @@
 
 void Primitive_Unregister(int id)
 {
+  rt_native_method_enter(0x004978E0u, "Primitive_Unregister", 1u, (uint64_t)(uint32_t)(id));
   uint32_t itemId = (uint32_t)(id);
   RenderMode_DeleteMethod((int)(itemId));
   return;

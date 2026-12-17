@@ -17,6 +17,7 @@
 
 void Keys_Push(int arg1)
 {
+  rt_native_method_enter(0x0048A6D0u, "Keys_Push", 1u, (uint64_t)(uint32_t)(arg1));
   uint32_t key = (uint32_t)(arg1);
   uint32_t uintValue1;
 

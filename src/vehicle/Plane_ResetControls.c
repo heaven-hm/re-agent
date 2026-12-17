@@ -17,6 +17,7 @@
 
 void Plane_ResetControls(Plane * p)
 {
+  rt_native_method_enter(0x00433530u, "Plane_ResetControls", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   uint8_t uintValue1;
 

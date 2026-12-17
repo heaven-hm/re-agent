@@ -17,6 +17,7 @@
 
 void WeaponAmmoPickup(Human * h, int * msg)
 {
+  rt_native_method_enter(0x0045FF80u, "WeaponAmmoPickup", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   if (*((char *)igi_ptr((uintptr_t)((human + 0xcf5)))) == '\0') {

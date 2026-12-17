@@ -17,6 +17,7 @@
 
 void NodeGrid_Release(NodeGrid * g, int x, int y)
 {
+  rt_native_method_enter(0x00452C10u, "NodeGrid_Release", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)(x), (uint64_t)(uint32_t)(y));
   uint32_t * group = (uint32_t *)igi_ptr((uintptr_t)(g));
   uint32_t coordX = (uint32_t)(x);
   uint32_t coordY = (uint32_t)(y);

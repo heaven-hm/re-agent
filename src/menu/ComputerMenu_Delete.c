@@ -17,6 +17,7 @@
 
 void ComputerMenu_Delete(void)
 {
+  rt_native_method_enter(0x0046AE20u, "ComputerMenu_Delete", 0u);
   globalData_005be2b0 = 0;
   return;
 

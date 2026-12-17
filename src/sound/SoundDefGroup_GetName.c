@@ -17,6 +17,7 @@
 
 void SoundDefGroup_GetName(SoundDefGroup * g, const char ** arg2)
 {
+  rt_native_method_enter(0x004EB740u, "SoundDefGroup_GetName", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   if (*((char *)igi_ptr((uintptr_t)((group + 0x22)))) != '\0') {

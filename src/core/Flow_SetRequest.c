@@ -17,6 +17,7 @@
 
 void Flow_SetRequest(int arg1)
 {
+  rt_native_method_enter(0x004028A0u, "Flow_SetRequest", 1u, (uint64_t)(uint32_t)(arg1));
   uint32_t event = (uint32_t)(arg1);
   *((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x2c)))) = event;
   return;

@@ -17,6 +17,7 @@
 
 void Dirlight_IsLightSource(void * dl, int * arg2)
 {
+  rt_native_method_enter(0x00525450u, "Dirlight_IsLightSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dl)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t delta = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dl)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = 1;

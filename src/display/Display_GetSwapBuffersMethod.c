@@ -17,6 +17,7 @@
 
 int Display_GetSwapBuffersMethod(void)
 {
+  rt_native_method_enter(0x00491E40u, "Display_GetSwapBuffersMethod", 0u);
   return (int)(globalData_0054232c);
 
 }

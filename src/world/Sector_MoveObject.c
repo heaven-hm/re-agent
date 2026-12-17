@@ -17,6 +17,7 @@
 
 uint32_t Sector_MoveObject(uint32_t world, uint32_t object, uint32_t position)
 {
+  rt_native_method_enter(0x004DCF00u, "Sector_MoveObject", 3u, (uint64_t)(uint32_t)(world), (uint64_t)(uint32_t)(object), (uint64_t)(uint32_t)(position));
   Sector_RemoveObject(((RigidDynCubeObj *)igi_ptr((uintptr_t)((object)))));
   Sector_AddObject(world,object,position);
   return 0;

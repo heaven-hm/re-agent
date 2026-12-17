@@ -17,6 +17,7 @@
 
 void HumanAI_GetParams(HumanAI * ai, void ** arg2)
 {
+  rt_native_method_enter(0x004505C0u, "HumanAI_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_0058a9d4;

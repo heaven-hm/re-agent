@@ -17,6 +17,7 @@
 
 void Game_CollFilterSkip(void * arg1, char * ctx)
 {
+  rt_native_method_enter(0x00416AB0u, "Game_CollFilterSkip", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(ctx)));
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t context = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ctx)))));
   *((bool *)igi_ptr((uintptr_t)(context))) = item != *((int32_t *)igi_ptr((uintptr_t)((context + 4))));

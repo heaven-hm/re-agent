@@ -17,6 +17,7 @@
 
 void Config_GetAction(int i, int * arg2, const char ** arg3)
 {
+  rt_native_method_enter(0x00406280u, "Config_GetAction", 3u, (uint64_t)(uint32_t)(i), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)));
   int32_t index = (int32_t)(i);
   uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t * name = (int32_t *)igi_ptr((uintptr_t)(arg3));

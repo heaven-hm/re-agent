@@ -17,6 +17,7 @@
 
 int BoneMagicObj_IsOther(BoneMagicObj * o, BoneIgnoreArgs * a)
 {
+  rt_native_method_enter(0x00531CA0u, "BoneMagicObj_IsOther", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint8_t * valueA = (uint8_t *)igi_ptr((uintptr_t)(a));
   if ((object == *((int32_t *)igi_ptr((uintptr_t)((valueA + 4))))) || (*((int32_t *)igi_ptr((uintptr_t)((object + 0x118)))) == *((int32_t *)igi_ptr((uintptr_t)((valueA + 4)))))) {

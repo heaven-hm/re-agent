@@ -17,6 +17,7 @@
 
 int Expr_Precedence(int op)
 {
+  rt_native_method_enter(0x004BA3D0u, "Expr_Precedence", 1u, (uint64_t)(uint32_t)(op));
   uint32_t opcode = (uint32_t)(op);
   switch(opcode) {
   case 1:

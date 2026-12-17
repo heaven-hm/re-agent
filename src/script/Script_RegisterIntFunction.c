@@ -17,6 +17,7 @@
 
 void Script_RegisterIntFunction(const char * arg1, void * fn, void * arg3, int arg4)
 {
+  rt_native_method_enter(0x004B88C0u, "Script_RegisterIntFunction", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(fn)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)), (uint64_t)(uint32_t)(arg4));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fn)))));
   uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));

@@ -17,6 +17,7 @@
 
 int Model_GetInitMethod(void)
 {
+  rt_native_method_enter(0x004CEA60u, "Model_GetInitMethod", 0u);
   return (int)(globalData_00548200);
 
 }

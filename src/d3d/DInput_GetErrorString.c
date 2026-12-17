@@ -17,6 +17,7 @@
 
 char * DInput_GetErrorString(int32_t hresult)
 {
+  rt_native_method_enter(0x0048FA80u, "DInput_GetErrorString", 1u, (uint64_t)(uint32_t)(hresult));
   if (hresult < -0x7ffbfdf6) {
     if (hresult == -0x7ffbfdf7) {
       return string_DIERR_UNPLUGGED_00542004;

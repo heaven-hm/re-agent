@@ -17,6 +17,7 @@
 
 void AsciiBox_Deactivate(AsciiBox * ab)
 {
+  rt_native_method_enter(0x0041D030u, "AsciiBox_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ab)));
   int32_t angleBeta = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ab)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) = 0;

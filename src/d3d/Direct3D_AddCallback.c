@@ -18,6 +18,7 @@
 
 uint32_t Direct3D_AddCallback(uint32_t param1, uint32_t * param2)
 {
+  rt_native_method_enter(0x00495190u, "Direct3D_AddCallback", 2u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)igi_guest_addr((const void *)(param2)));
   GuestD3DCallback *pool = (GuestD3DCallback *)igi_ptr((uintptr_t)(US_D3D_CALLBACK_POOL_BASE));
   for (int32_t i = 0; i < 10; i++) {
     if (pool[i].fn == 0) {

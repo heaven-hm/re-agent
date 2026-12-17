@@ -17,6 +17,7 @@
 
 void HumanAI_FreeParam(HumanAI * ai, Node * p)
 {
+  rt_native_method_enter(0x00451050u, "HumanAI_FreeParam", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
   param[1] = 0;

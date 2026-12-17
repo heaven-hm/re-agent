@@ -5,7 +5,7 @@
  * Module    : script
  * Signature : char ParamEvent_Alloc(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -14,22 +14,21 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "script.h"
+#include "../us_guest_types.h"
 
 char ParamEvent_Alloc(void)
 {
-  int32_t intValue1;
+  rt_native_method_enter(0x004F1B20u, "ParamEvent_Alloc", 0u);
+  uint8_t *used = (uint8_t *)igi_ptr((uintptr_t)US_PARAM_EVENT_USED_BASE);
+  int eventIndex;
 
-  intValue1 = 0;
-  do {
-    if ((&globalData_00a758c8)[intValue1] == '\0') {
-      (&globalData_00a758c8)[intValue1] = 1;
-      return (char)(0);
+  for (eventIndex = 0; eventIndex < 16; eventIndex++) {
+    if (!used[eventIndex]) {
+      used[eventIndex] = 1;
+      return (char)eventIndex;
     }
-    intValue1 = intValue1 + 1;
-  } while (intValue1 < 0x10);
-  Error_Show((const char *)(uintptr_t)(string_Unable_to_allocate_parameter_eve_0054e12c));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
-
+  }
+  Error_Show(((const char *)igi_ptr((uintptr_t)(string_Unable_to_allocate_parameter_eve_0054e12c))));
+  for (;;) {
+  }
 }

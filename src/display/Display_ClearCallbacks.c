@@ -17,6 +17,7 @@
 
 void Display_ClearCallbacks(void)
 {
+  rt_native_method_enter(0x00491860u, "Display_ClearCallbacks", 0u);
   uint32_t * uintPtr1;
 
   uintPtr1 = &globalData_00c28a44;

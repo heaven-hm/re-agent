@@ -17,6 +17,7 @@
 
 int Screen_GetFrame(void)
 {
+  rt_native_method_enter(0x004E75A0u, "Screen_GetFrame", 0u);
   return (int)(globalData_00a5ea60);
 
 }

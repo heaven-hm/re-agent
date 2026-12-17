@@ -17,6 +17,7 @@
 
 int Qvm_Pop(Qvm * vm, int * arg2, int * arg3, int * arg4)
 {
+  rt_native_method_enter(0x004BCCC0u, "Qvm_Pop", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vm)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg4)));
   int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
   int32_t * value = (int32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t * size = (int32_t *)igi_ptr((uintptr_t)(arg3));

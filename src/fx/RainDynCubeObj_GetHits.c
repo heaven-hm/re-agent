@@ -17,6 +17,7 @@
 
 void RainDynCubeObj_GetHits(void ** arg1, int * arg2, int * n)
 {
+  rt_native_method_enter(0x004F8140u, "RainDynCubeObj_GetHits", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)));
   int32_t hits = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t counts = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t * num = (int32_t *)igi_ptr((uintptr_t)(n));

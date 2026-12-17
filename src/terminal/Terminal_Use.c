@@ -17,6 +17,7 @@
 
 void Terminal_Use(Terminal * t)
 {
+  rt_native_method_enter(0x00443D80u, "Terminal_Use", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x238)))) = 1;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x23c)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));

@@ -17,6 +17,7 @@
 
 void * Human_GetParamTable(void)
 {
+  rt_native_method_enter(0x00460C50u, "Human_GetParamTable", 0u);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdc18)))));
 
 }

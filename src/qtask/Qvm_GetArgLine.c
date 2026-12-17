@@ -17,5 +17,6 @@
 
 uint32_t Qvm_GetArgLine(void)
 {
+  rt_native_method_enter(0x004BD070u, "Qvm_GetArgLine", 0u);
   return 0;
 }

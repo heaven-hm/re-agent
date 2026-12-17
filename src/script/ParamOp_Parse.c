@@ -17,5 +17,6 @@
 
 uint8_t ParamOp_Parse(void)
 {
+  rt_native_method_enter(0x004F1B60u, "ParamOp_Parse", 0u);
   return globalData_0054e0ea;
 }

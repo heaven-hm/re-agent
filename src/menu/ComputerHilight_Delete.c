@@ -17,6 +17,7 @@
 
 void ComputerHilight_Delete(ComputerHilight * h)
 {
+  rt_native_method_enter(0x00468570u, "ComputerHilight_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((handle + 0x38)))));
   QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((globalData_005bdc80)))), ((void *)igi_ptr((uintptr_t)((handle)))));

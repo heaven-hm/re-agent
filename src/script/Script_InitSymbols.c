@@ -17,6 +17,7 @@
 
 void Script_InitSymbols(void)
 {
+  rt_native_method_enter(0x004BACD0u, "Script_InitSymbols", 0u);
   globalData_00a43e88 = SymbolTable_Create((unsigned int)(4999));
   globalData_00a43eac = 0;
   globalData_00a43e8c = 0;

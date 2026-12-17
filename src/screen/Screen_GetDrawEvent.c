@@ -17,5 +17,6 @@
 
 uint32_t Screen_GetDrawEvent(void)
 {
+  rt_native_method_enter(0x004E7530u, "Screen_GetDrawEvent", 0u);
   return globalData_005488c8;
 }

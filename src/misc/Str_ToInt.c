@@ -17,6 +17,7 @@
 
 int32_t Str_ToInt(char * text)
 {
+  rt_native_method_enter(0x00517510u, "Str_ToInt", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   uint8_t byteValue1;
   int32_t intValue2;
 

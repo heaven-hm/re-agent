@@ -17,6 +17,7 @@
 
 int CarAI_IsStopCmd(int arg1)
 {
+  rt_native_method_enter(0x004258E0u, "CarAI_IsStopCmd", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t type = (int32_t)(arg1);
   if ((type == 7) || (type == 6)) {
     return (int)(1);

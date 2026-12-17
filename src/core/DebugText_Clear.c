@@ -17,6 +17,7 @@
 
 void DebugText_Clear(void)
 {
+  rt_native_method_enter(0x004E7BB0u, "DebugText_Clear", 0u);
   if (globalData_00a5ea75 != '\0') {
     TextWin_Clear(((TextWin *)igi_ptr((uintptr_t)((globalData_00a5ebd0)))));
   }

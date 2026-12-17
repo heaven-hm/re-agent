@@ -17,6 +17,7 @@
 
 void TaskEvent_ResetAll(void)
 {
+  rt_native_method_enter(0x004011D0u, "TaskEvent_ResetAll", 0u);
   uint8_t * uintPtr1;
 
   uintPtr1 = &globalData_0054f932;

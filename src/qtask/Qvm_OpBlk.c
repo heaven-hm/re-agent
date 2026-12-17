@@ -17,6 +17,7 @@
 
 void Qvm_OpBlk(Qvm * vm)
 {
+  rt_native_method_enter(0x004BE980u, "Qvm_OpBlk", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vm)));
   int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
   virtualMachine[5] = virtualMachine[5] + 5 + *((int32_t *)igi_ptr((uintptr_t)((*virtualMachine + 1 + virtualMachine[5]))));
   return;

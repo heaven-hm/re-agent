@@ -17,6 +17,7 @@
 
 void HazeLayer_Delete(HazeLayer * t)
 {
+  rt_native_method_enter(0x004DA160u, "HazeLayer_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))),task);
   Task_Delete(((Task *)igi_ptr((uintptr_t)((task)))));

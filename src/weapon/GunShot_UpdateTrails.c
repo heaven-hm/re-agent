@@ -17,6 +17,7 @@
 
 void GunShot_UpdateTrails(GunShot * s)
 {
+  rt_native_method_enter(0x0047C560u, "GunShot_UpdateTrails", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   int32_t intValue1;
   int32_t * ptrVal2;

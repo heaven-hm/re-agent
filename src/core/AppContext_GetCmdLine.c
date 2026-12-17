@@ -17,6 +17,7 @@
 
 const char * AppContext_GetCmdLine(void)
 {
+  rt_native_method_enter(0x0048F080u, "AppContext_GetCmdLine", 0u);
   return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005c8bc8)))));
 
 }

@@ -17,5 +17,6 @@
 
 uint16_t SimpointObj_GetType(void)
 {
+  rt_native_method_enter(0x00503BF0u, "SimpointObj_GetType", 0u);
   return globalData_00a7a62a;
 }

@@ -17,6 +17,7 @@
 
 void Random_Seed(Random * r, unsigned int arg2)
 {
+  rt_native_method_enter(0x004B47E0u, "Random_Seed", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)), (uint64_t)(uint32_t)(arg2));
   uint32_t * randomState = (uint32_t *)igi_ptr((uintptr_t)(r));
   uint32_t seed = (uint32_t)(arg2);
   Random_Init(((Random *)igi_ptr((uintptr_t)((randomState)))));

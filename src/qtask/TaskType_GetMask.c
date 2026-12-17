@@ -17,6 +17,7 @@
 
 uint16_t TaskType_GetMask(uint16_t arg1)
 {
+  rt_native_method_enter(0x004014E0u, "TaskType_GetMask", 1u, (uint64_t)(uint32_t)(arg1));
   uint32_t type = (uint32_t)(arg1);
   uint32_t mask = 0;
 

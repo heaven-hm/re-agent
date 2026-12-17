@@ -17,5 +17,6 @@
 
 uint8_t GameMaterial_GetParseEvent(void)
 {
+  rt_native_method_enter(0x00408330u, "GameMaterial_GetParseEvent", 0u);
   return globalData_00538519;
 }

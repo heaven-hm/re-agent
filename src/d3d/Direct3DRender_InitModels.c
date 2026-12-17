@@ -17,6 +17,7 @@
 
 void Direct3DRender_InitModels(void)
 {
+  rt_native_method_enter(0x0049C7D0u, "Direct3DRender_InitModels", 0u);
   int32_t * ptrVal1;
   int32_t intValue2;
 

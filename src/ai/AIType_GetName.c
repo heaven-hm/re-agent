@@ -17,6 +17,7 @@
 
 const char * AIType_GetName(int arg1)
 {
+  rt_native_method_enter(0x00452910u, "AIType_GetName", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t type = (int32_t)(arg1);
   return (const char *)((&globalPointer_string_AITYPE_RPG_0053c9c0)[type]);
 

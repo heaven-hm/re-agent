@@ -17,6 +17,7 @@
 
 void * Game_GetTaskList1(void)
 {
+  rt_native_method_enter(0x004168B0u, "Game_GetTaskList1", 0u);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057baa0)))));
 
 }

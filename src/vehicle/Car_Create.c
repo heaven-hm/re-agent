@@ -17,6 +17,7 @@
 
 void Car_Create(Car * o)
 {
+  rt_native_method_enter(0x0042E160u, "Car_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint32_t taskList3;
 

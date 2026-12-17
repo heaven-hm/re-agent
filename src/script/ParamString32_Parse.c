@@ -17,6 +17,7 @@
 
 void ParamString32_Parse(char * arg1, ParamCursor * c)
 {
+  rt_native_method_enter(0x004F03A0u, "ParamString32_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   uint32_t field = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
   ParamCursor_Need(((ParamCursor *)igi_ptr((uintptr_t)((count)))), (int)(1));

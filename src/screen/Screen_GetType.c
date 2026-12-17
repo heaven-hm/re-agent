@@ -17,5 +17,6 @@
 
 uint16_t Screen_GetType(void)
 {
+  rt_native_method_enter(0x004E75B0u, "Screen_GetType", 0u);
   return globalData_00a5e618;
 }

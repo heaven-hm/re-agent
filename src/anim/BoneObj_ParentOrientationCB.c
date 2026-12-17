@@ -17,6 +17,7 @@
 
 int BoneObj_ParentOrientationCB(Quat * arg1, Bone * arg2, Bone * arg3)
 {
+  rt_native_method_enter(0x004D4780u, "BoneObj_ParentOrientationCB", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)));
   uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t bone = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   uint32_t self = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));

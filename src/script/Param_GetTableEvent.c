@@ -17,5 +17,6 @@
 
 uint8_t Param_GetTableEvent(void)
 {
+  rt_native_method_enter(0x004F1A60u, "Param_GetTableEvent", 0u);
   return globalData_0054e0e4;
 }

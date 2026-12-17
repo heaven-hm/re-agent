@@ -17,6 +17,7 @@
 
 void DynCube_ListRemove(Terrain * t, DynCubeObj * obj, int arg3)
 {
+  rt_native_method_enter(0x004C6840u, "DynCube_ListRemove", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)), (uint64_t)(uint32_t)(arg3));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
   int32_t list = (int32_t)(arg3);

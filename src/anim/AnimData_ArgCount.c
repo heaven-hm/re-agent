@@ -17,6 +17,7 @@
 
 void AnimData_ArgCount(void * t, ArgCountMsg * msg)
 {
+  rt_native_method_enter(0x004F3610u, "AnimData_ArgCount", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t argInt;

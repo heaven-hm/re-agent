@@ -718,6 +718,9 @@ def main() -> int:
         if not parsed:
             continue
         _, _, def_line, ret_type, name, params, body = parsed
+        # Generated entry hooks are not part of the recovered body.  Strip an
+        # existing hook before safety/call analysis so regeneration is idempotent.
+        body = re.sub(r"\A\{\n  rt_native_method_enter\([^\n]*\);\n", "{\n", body, count=1)
         parsed_by_path[p] = (addr, ret_type, name, params, body, txt)
         parsed_by_name[name] = (addr, ret_type, params, p)
 
@@ -990,6 +993,33 @@ def main() -> int:
                 reject(p, "dependency-pruning", "unsafe-callee-abi", ev_call)
                 changed = True
         active_files, active_entries = kept_files, kept_entries
+
+    # Instrument every active recovered C11 function at entry so direct
+    # native-to-native calls are logged as well as dispatcher-mediated calls.
+    # Keep the generated call first in the body; do not duplicate it on reruns.
+    for p, (addr, name, _ret_type, params) in zip(active_files, active_entries):
+        txt = p.read_text()
+        entry_args = []
+        for param_type, param_name in params:
+            clean_type = re.sub(r"\b(?:const|volatile)\b", " ", param_type)
+            clean_type = re.sub(r"\s+", " ", clean_type).strip()
+            if is_pointer_ctype(param_type) or "*" in param_type:
+                entry_args.append(f"(uint64_t)(uint32_t)igi_guest_addr((const void *)({param_name}))")
+            elif "64" in clean_type:
+                entry_args.append(f"(uint64_t)({param_name})")
+            else:
+                entry_args.append(f"(uint64_t)(uint32_t)({param_name})")
+        if entry_args:
+            entry_line = (f'  rt_native_method_enter(0x{addr:08X}u, "{name}", '
+                          f'{len(entry_args)}u, {", ".join(entry_args)});\n')
+        else:
+            entry_line = f'  rt_native_method_enter(0x{addr:08X}u, "{name}", 0u);\n'
+        pattern = re.compile(r"(\n\{\n)(?:  rt_native_method_enter\([^\n]*\);\n)?")
+        new_txt, count = pattern.subn(lambda m: m.group(1) + entry_line, txt, count=1)
+        if count != 1:
+            raise RuntimeError(f"cannot insert native-method entry hook in {p}")
+        if new_txt != txt:
+            p.write_text(new_txt)
 
     # Find all non-active internal src/ callees referenced by active_files so we can
     # emit C trampolines (`guest_call`) in src_dispatch.c.

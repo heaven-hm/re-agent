@@ -171,3 +171,6 @@ def test_src_ai_AIGraph_GetStairCriteria(h) -> None:
 def test_src_ai_AIGraph_GetType(h) -> None:
     check_native_file(h, 0x005098A0, "AIGraph_GetType", "src/ai/AIGraph_GetType.c")
 
+
+def test_src_ai_CellMask_Shutdown(h) -> None:
+    check_native_file(h, 0x004E55F0, "CellMask_Shutdown", "src/ai/CellMask_Shutdown.c")

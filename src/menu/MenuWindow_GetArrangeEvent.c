@@ -17,6 +17,7 @@
 
 int MenuWindow_GetArrangeEvent(void)
 {
+  rt_native_method_enter(0x00424860u, "MenuWindow_GetArrangeEvent", 0u);
   return (int)(globalData_0053b910);
 
 }

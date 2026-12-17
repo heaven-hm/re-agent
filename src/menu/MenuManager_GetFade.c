@@ -17,6 +17,7 @@
 
 int MenuManager_GetFade(MenuManager * mm)
 {
+  rt_native_method_enter(0x00419030u, "MenuManager_GetFade", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mm)));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
   return (int)(*((uint32_t *)igi_ptr((uintptr_t)((minimap + 0xd0)))));
 

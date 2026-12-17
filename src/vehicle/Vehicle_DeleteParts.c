@@ -17,6 +17,7 @@
 
 void Vehicle_DeleteParts(Vehicle * v)
 {
+  rt_native_method_enter(0x004F4820u, "Vehicle_DeleteParts", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))) != 0) {
     Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))))))));

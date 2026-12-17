@@ -17,6 +17,7 @@
 
 int LocalDevice_Write(int arg1, LocalFile * f, const void * buf, int arg4)
 {
+  rt_native_method_enter(0x0050A490u, "LocalDevice_Write", 4u, (uint64_t)(uint32_t)(arg1), (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(buf)), (uint64_t)(uint32_t)(arg4));
   uint32_t dev = (uint32_t)(arg1);
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   uint32_t buffer = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((buf)))));

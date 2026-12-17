@@ -17,5 +17,6 @@
 
 uint16_t MenuItem_GetType(void)
 {
+  rt_native_method_enter(0x00505C80u, "MenuItem_GetType", 0u);
   return globalData_0054e720;
 }

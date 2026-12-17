@@ -17,6 +17,7 @@
 
 void ComputerMap_SetStartTask(Task * t)
 {
+  rt_native_method_enter(0x0046AB50u, "ComputerMap_SetStartTask", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   _globalData_005bdd9c = task;
   return;

@@ -17,6 +17,7 @@
 
 WeaponType * WeaponType_Find(int id)
 {
+  rt_native_method_enter(0x00413BD0u, "WeaponType_Find", 1u, (uint64_t)(uint32_t)(id));
   int32_t itemId = (int32_t)(id);
   int32_t count;
   int32_t * ptrVal2;

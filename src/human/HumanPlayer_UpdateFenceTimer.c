@@ -17,6 +17,7 @@
 
 void HumanPlayer_UpdateFenceTimer(HumanPlayer * h)
 {
+  rt_native_method_enter(0x004113C0u, "HumanPlayer_UpdateFenceTimer", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0xde0)))) != 0) {
     *((int32_t *)igi_ptr((uintptr_t)((human + 0xde0)))) = *((int32_t *)igi_ptr((uintptr_t)((human + 0xde0)))) + -1;

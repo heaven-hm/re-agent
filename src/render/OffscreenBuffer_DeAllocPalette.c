@@ -14,11 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-void OffscreenBuffer_DeAllocPalette(Palette * p)
+void OffscreenBuffer_DeAllocPalette(Palette *p)
 {
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
-  *(uint8_t *)((int32_t)&globalData_00a7cec4 + *((int32_t *)igi_ptr((uintptr_t)((param + 4)))) + 3) = 0;
-  return;
+  rt_native_method_enter(0x0050BF10u, "OffscreenBuffer_DeAllocPalette", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
+  GuestPalette *palette = (GuestPalette *)igi_ptr((uintptr_t)p);
+  uint8_t *slots = (uint8_t *)igi_ptr((uintptr_t)US_PALETTE_SLOTS_BASE);
 
+  slots[palette->slot - 1] = 0;
 }

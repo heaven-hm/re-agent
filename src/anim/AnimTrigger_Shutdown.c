@@ -17,6 +17,7 @@
 
 void AnimTrigger_Shutdown(void)
 {
+  rt_native_method_enter(0x004EBFC0u, "AnimTrigger_Shutdown", 0u);
   int32_t * ptrVal1;
   int32_t intValue2;
 

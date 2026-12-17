@@ -17,6 +17,7 @@
 
 int Viewport_GetDrawWorld(Viewport * v)
 {
+  rt_native_method_enter(0x004E8260u, "Viewport_GetDrawWorld", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   return (int)(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc0)))));
 

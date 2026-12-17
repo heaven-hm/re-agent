@@ -17,6 +17,7 @@
 
 void AnimTask_Seek(AnimTask * t, int arg2)
 {
+  rt_native_method_enter(0x004F3EF0u, "AnimTask_Seek", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)(arg2));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t tick = (int32_t)(arg2);
   int32_t intValue1;

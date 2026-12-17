@@ -17,6 +17,7 @@
 
 void RocketPod_ParseArgs(void * arg1, PartScriptArg * a)
 {
+  rt_native_method_enter(0x00427D40u, "RocketPod_ParseArgs", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   int32_t * ptrVal1;

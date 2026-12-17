@@ -17,6 +17,7 @@
 
 void HumanView_ApplyRot(HumanView * v)
 {
+  rt_native_method_enter(0x00465700u, "HumanView_ApplyRot", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   if (*((char *)igi_ptr((uintptr_t)((vector + 0xda)))) != '\0') {
     BoneObj_Update(((const Matrix *)igi_ptr((uintptr_t)((vector + 0x78)))), ((BoneObj *)igi_ptr((uintptr_t)((vector + 0x68)))));

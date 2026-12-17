@@ -17,6 +17,7 @@
 
 void OffscreenBufferSprite_Draw(OffscreenSprite * s)
 {
+  rt_native_method_enter(0x0050EDA0u, "OffscreenBufferSprite_Draw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((int16_t *)igi_ptr((uintptr_t)((text + 0x42)))) == 0) {
     OffscreenBufferSprite_RenderRect(((OffscreenSprite *)igi_ptr((uintptr_t)((text)))));

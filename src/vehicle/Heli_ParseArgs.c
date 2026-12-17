@@ -17,6 +17,7 @@
 
 void Heli_ParseArgs(Task * t, void ** msg)
 {
+  rt_native_method_enter(0x00432F60u, "Heli_ParseArgs", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   Heli_ParseConfig(((HeliConfig *)igi_ptr((uintptr_t)((*message)))), ((int *)igi_ptr((uintptr_t)((message + 2)))), ((void *)igi_ptr((uintptr_t)((message[1])))));

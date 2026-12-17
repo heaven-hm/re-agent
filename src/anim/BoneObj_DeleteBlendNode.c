@@ -17,6 +17,7 @@
 
 void BoneObj_DeleteBlendNode(BlendNode * n)
 {
+  rt_native_method_enter(0x004D34A0u, "BoneObj_DeleteBlendNode", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)));
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
   int32_t intValue1;
   int32_t intValue2;

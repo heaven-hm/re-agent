@@ -17,6 +17,7 @@
 
 void ComputerObjective_Close(void)
 {
+  rt_native_method_enter(0x00467570u, "ComputerObjective_Close", 0u);
   TaskType_Free((uint16_t)(globalData_005bdc70));
   QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_005bdc6c)))));
   return;

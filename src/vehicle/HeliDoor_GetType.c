@@ -17,5 +17,6 @@
 
 uint16_t HeliDoor_GetType(void)
 {
+  rt_native_method_enter(0x00427820u, "HeliDoor_GetType", 0u);
   return globalData_0053bb18;
 }

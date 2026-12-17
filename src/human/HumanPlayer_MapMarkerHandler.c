@@ -17,6 +17,7 @@
 
 void HumanPlayer_MapMarkerHandler(HumanPlayer * h, HumanShapeQuery * q)
 {
+  rt_native_method_enter(0x00413730u, "HumanPlayer_MapMarkerHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(q)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   int32_t quat = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((q)))));
   *((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) = human + 0x20;

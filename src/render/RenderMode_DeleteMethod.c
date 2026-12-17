@@ -17,6 +17,7 @@
 
 void RenderMode_DeleteMethod(int arg1)
 {
+  rt_native_method_enter(0x004B0EB0u, "RenderMode_DeleteMethod", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t method = (int32_t)(arg1);
   (&globalData_00a94a84)[method * 8] = 0;
   return;

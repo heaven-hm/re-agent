@@ -17,6 +17,7 @@
 
 void Controller_Init(void)
 {
+  rt_native_method_enter(0x00507E70u, "Controller_Init", 0u);
   globalData_00a7b254 = TaskEvent_Alloc(0);
   return;
 

@@ -17,6 +17,7 @@
 
 void SoundDefTriggerOnce_Delete(SoundDefTriggerOnce * s)
 {
+  rt_native_method_enter(0x004E9B60u, "SoundDefTriggerOnce_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((char *)igi_ptr((uintptr_t)((text + 0xe2)))) == '\0') {
     Sound_RemoveTask(((void *)igi_ptr((uintptr_t)((text)))));

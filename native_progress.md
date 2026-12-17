@@ -1,0 +1,461 @@
+# Native C11 progress inventory
+
+This page is the persistent progress inventory for the C11 native catalogue
+expansion. Every entry records the original executable address, the function
+name, the implementation source, the dedicated test file, the differential
+result, the ABI verification, the registration status, and the remaining
+issues. It also records the IGI-RE reference match and the US-build
+verification status for every new native.
+
+## Counts
+
+| Metric | Value |
+| --- | ---: |
+| Total catalogue functions | 5,724 |
+| Active C11 natives before this task | 1,639 |
+| Newly implemented functions | 27 |
+| Newly verified functions | 17 |
+| Implemented but unverified | 10 |
+| Blocked functions | 4058 |
+| Remaining unresolved functions | 4058 |
+
+Current active C11 natives: **1666** (`build/gen/active_src_files.txt`).
+The 4058 blocked functions are the catalog-only files reported in
+`build/gen/src_native_rejections.json` (primary stage/reason per file). They
+stay in the unresolved inventory; none of them is registered as an active
+native.
+
+## Newly implemented and verified functions
+
+### Game_CheatKeyDown
+
+```text
+Address: 0x00414FD0
+Function: Game_CheatKeyDown
+Implementation source: src/core/Game_CheatKeyDown.c
+Dedicated test file: tests/native/test_Game_CheatKeyDown.py
+Differential result: PASS (default-state batch manifest; C11 src vs US retail x86 through Unicorn)
+  Test runner: tests/test_us_native_batch.py
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  listed in tools/us_verified_native_batch.txt)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### Game_CheatKeyPressed
+
+```text
+Address: 0x00415020
+Function: Game_CheatKeyPressed
+Implementation source: src/core/Game_CheatKeyPressed.c
+Dedicated test file: tests/native/test_Game_CheatKeyPressed.py
+Differential result: PASS (default-state batch manifest; C11 src vs US retail x86 through Unicorn)
+  Test runner: tests/test_us_native_batch.py
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  listed in tools/us_verified_native_batch.txt)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### RenderMode_Create
+
+```text
+Address: 0x004B0E00
+Function: RenderMode_Create
+Implementation source: src/render/RenderMode_Create.c
+Dedicated test file: tests/native/test_RenderMode_Create.py
+Differential result: PASS (default-state batch manifest (plus custom fixture test); C11 src vs US retail x86 through Unicorn)
+  Test runner: tests/test_us_native_batch.py + dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  listed in tools/us_verified_native_batch.txt)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### RenderMode_CreateMethod
+
+```text
+Address: 0x004B0E70
+Function: RenderMode_CreateMethod
+Implementation source: src/render/RenderMode_CreateMethod.c
+Dedicated test file: tests/native/test_RenderMode_CreateMethod.py
+Differential result: PASS (default-state batch manifest (plus custom fixture test); C11 src vs US retail x86 through Unicorn)
+  Test runner: tests/test_us_native_batch.py + dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  listed in tools/us_verified_native_batch.txt)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### ParamEvent_Alloc
+
+```text
+Address: 0x004F1B20
+Function: ParamEvent_Alloc
+Implementation source: src/script/ParamEvent_Alloc.c
+Dedicated test file: tests/native/test_ParamEvent_Alloc.py
+Differential result: PASS (default-state batch manifest (plus custom fixture test); C11 src vs US retail x86 through Unicorn)
+  Test runner: tests/test_us_native_batch.py + dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  listed in tools/us_verified_native_batch.txt)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### OffscreenBuffer_DeAllocPalette
+
+```text
+Address: 0x0050BF10
+Function: OffscreenBuffer_DeAllocPalette
+Implementation source: src/render/OffscreenBuffer_DeAllocPalette.c
+Dedicated test file: tests/native/test_OffscreenBuffer_DeAllocPalette.py
+Differential result: PASS (default-state batch manifest (plus custom fixture test); C11 src vs US retail x86 through Unicorn)
+  Test runner: tests/test_us_native_batch.py + dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  listed in tools/us_verified_native_batch.txt)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### Alias_Remove
+
+```text
+Address: 0x004B13A0
+Function: Alias_Remove
+Implementation source: src/misc/Alias_Remove.c
+Dedicated test file: tests/native/test_Alias_Remove.py
+Differential result: PASS (default-state batch manifest (plus custom fixture test); C11 src vs US retail x86 through Unicorn)
+  Test runner: tests/test_us_native_batch.py + dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  listed in tools/us_verified_native_batch.txt)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### Alias_Set
+
+```text
+Address: 0x004B12F0
+Function: Alias_Set
+Implementation source: src/misc/Alias_Set.c
+Dedicated test file: tests/native/test_Alias_Set.py
+Differential result: PASS (custom fixture test; C11 src vs US retail x86 through Unicorn)
+  Test runner: dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  source passes the safety/ABI gate without needing the relaxed manifest)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### HumanCamera_AddHuman
+
+```text
+Address: 0x00484DC0
+Function: HumanCamera_AddHuman
+Implementation source: src/human/HumanCamera_AddHuman.c
+Dedicated test file: tests/native/test_HumanCamera_AddHuman.py
+Differential result: PASS (custom fixture test; C11 src vs US retail x86 through Unicorn)
+  Test runner: dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  source passes the safety/ABI gate without needing the relaxed manifest)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### Script_PushWarningLevel
+
+```text
+Address: 0x004B8980
+Function: Script_PushWarningLevel
+Implementation source: src/script/Script_PushWarningLevel.c
+Dedicated test file: tests/native/test_Script_PushWarningLevel.py
+Differential result: PASS (custom fixture test; C11 src vs US retail x86 through Unicorn)
+  Test runner: dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  source passes the safety/ABI gate without needing the relaxed manifest)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### Script_UnrefSymbol
+
+```text
+Address: 0x004BACA0
+Function: Script_UnrefSymbol
+Implementation source: src/script/Script_UnrefSymbol.c
+Dedicated test file: tests/native/test_Script_UnrefSymbol.py
+Differential result: PASS (custom fixture test; C11 src vs US retail x86 through Unicorn)
+  Test runner: dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  source passes the safety/ABI gate without needing the relaxed manifest)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### DebugText_Delete
+
+```text
+Address: 0x004E7A60
+Function: DebugText_Delete
+Implementation source: src/core/DebugText_Delete.c
+Dedicated test file: tests/native/test_DebugText_Delete.py
+Differential result: PASS (custom fixture test; C11 src vs US retail x86 through Unicorn)
+  Test runner: dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  source passes the safety/ABI gate without needing the relaxed manifest)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### TaskNote_GetText
+
+```text
+Address: 0x004F1180
+Function: TaskNote_GetText
+Implementation source: src/qtask/TaskNote_GetText.c
+Dedicated test file: tests/native/test_TaskNote_GetText.py
+Differential result: PASS (custom fixture test; C11 src vs US retail x86 through Unicorn)
+  Test runner: dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  source passes the safety/ABI gate without needing the relaxed manifest)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+### CubeModifier_Delete
+
+```text
+Address: 0x0052B4D0
+Function: CubeModifier_Delete
+Implementation source: src/fx/CubeModifier_Delete.c
+Dedicated test file: tests/native/test_CubeModifier_Delete.py
+Differential result: PASS (custom fixture test; C11 src vs US retail x86 through Unicorn)
+  Test runner: dedicated
+ABI verification: PASS (cdecl-clean, active native dispatch, x86 calling
+  convention and stack behaviour verified through the Unicorn differential
+  runner)
+Registration status: active native (registered in build/gen/active_src_files.txt;
+  source passes the safety/ABI gate without needing the relaxed manifest)
+IGI-RE reference: verified-match, same address and name, high confidence
+  (build/reports/igire_matches.tsv); readable C11 style adapted from the
+  IGI-RE reference; behaviour verified against the US retail executable.
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none
+```
+
+The 14 earlier functions and the 13 batch-15 functions were previously rejected only by the `untyped-global-arith`
+source-safety rule. Their bodies were rewritten into readable human C11 with
+descriptive variable names, typed guest-layout views from
+`src/us_guest_types.h`, and host-safe guest pointers. The US retail binary
+remains the authority; global addresses, structure offsets, signatures and
+side effects were checked against the US build through the differential tests.
+
+## Manifest hygiene
+
+`tools/us_verified_native_batch.txt` has 114 active verified entries and matches the active native table (`tests/test_us_native_batch.py` passes for every entry). Functions that need custom guest-memory fixtures are verified by their dedicated test file and pass the safety/ABI gate directly, so they do not need a relaxed manifest entry.
+
+## Still blocked functions (untyped-global-arith)
+
+- `src/ai/AITarget_Add.c` (0x00451080, AITarget_Add): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/anim/AnimTask_Create.c` (0x004F3A00, AnimTask_Create): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/anim/BoneObj_NewAnimSource.c` (0x004D47D0, BoneObj_NewAnimSource): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/core/AppMain_AddWinProcCallback.c` (0x0048F490, AppMain_AddWinProcCallback): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/fx/CubeModifier_Create.c` (0x0052B320, CubeModifier_Create): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/fx/Lightmap_GetResPath.c` (0x005210E0, Lightmap_GetResPath): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/fx/RainObj_CreateHandler.c` (0x004F6C00, RainObj_CreateHandler): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/fx/RainObj_DeleteHandler.c` (0x004F72E0, RainObj_DeleteHandler): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/fx/Water_Create.c` (0x00518B90, Water_Create): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/fx/Water_Delete.c` (0x005191E0, Water_Delete): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/graph/Graph_ReadLinkID1.c` (0x004FB080, Graph_ReadLinkID1): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/graph/Graph_ReadLinkID2.c` (0x004FB0B0, Graph_ReadLinkID2): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/graph/Graph_ReadLinkType.c` (0x004FB0D0, Graph_ReadLinkType): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/graph/Graph_ReadNodeCriteria.c` (0x004FB030, Graph_ReadNodeCriteria): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/graph/Graph_ReadNodeGamma.c` (0x004FAFA0, Graph_ReadNodeGamma): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/graph/Graph_ReadNodeID.c` (0x004FAF50, Graph_ReadNodeID): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/graph/Graph_ReadNodePosition.c` (0x004FAF80, Graph_ReadNodePosition): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/graph/Graph_ReadNodeRadius.c` (0x004FAFC0, Graph_ReadNodeRadius): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/graphstream/GraphStream_AddHandler.c` (0x004F9DF0, GraphStream_AddHandler): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/human/HumanAI_Init.c` (0x0044C8D0, HumanAI_Init): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/human/HumanMonitor_FindTargetNode.c` (0x00453200, HumanMonitor_FindTargetNode): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/menu/TextWin_VPrintf.c` (0x004E76E0, TextWin_VPrintf): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/misc/NodeCriteria_Register.c` (0x005186C0, NodeCriteria_Register): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/misc/QObj_Open.c` (0x004D9730, QObj_Open): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/modelfile/ModelFile_LoadPalettes.c` (0x004CF870, ModelFile_LoadPalettes): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/modelfile/ModelFile_LoadTextures.c` (0x004CF790, ModelFile_LoadTextures): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/movie/Movie_Open.c` (0x004905A0, Movie_Open): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/object/DynCube_Remove.c` (0x004C7560, DynCube_Remove): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/patrolpath/PatrolPath_Changed.c` (0x00453680, PatrolPath_Changed): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/qtask/Task_InitSystem.c` (0x004010D0, Task_InitSystem): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/render/Sprite3D_Init.c` (0x00531EF0, Sprite3D_Init): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/render/TextureModifier_Delete.c` (0x00506240, TextureModifier_Delete): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/script/QscGen_WriteOpcode.c` (0x004BBF40, QscGen_WriteOpcode): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/script/Script_AllocRefs.c` (0x004BAC30, Script_AllocRefs): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/sound/Sound_Find.c` (0x00496450, Sound_Find): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/virmodel/VirModel_Get.c` (0x004CEC40, VirModel_Get): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/weapon/Ammo_Close.c` (0x0047CF50, Ammo_Close): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/weapon/Ammo_Init.c` (0x0047CF20, Ammo_Init): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/world/AreaActivate_AddCriteria.c` (0x00504A30, AreaActivate_AddCriteria): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+- `src/world/HeightMap_Delete.c` (0x00507340, HeightMap_Delete): blocked by `untyped-global-arith`; needs readable typed rewrite and a verified US differential test before registration.
+
+
+## Batch 15: readable global-arithmetic rewrites
+
+These functions were rewritten in readable C11 with typed guest-layout structures
+in `src/us_guest_types.h` and dedicated per-file Unicorn differential tests.
+The three functions with deterministic non-allocator fixtures pass against US
+retail; the ten functions that call the guest allocator (`Pool_Init`, `Pool_Free`,
+`Mem_Free`) have dedicated tests that skip when the synthetic fixture reaches the
+unmodelled guest heap/import boundary.
+
+| Address | Function | Dedicated test file | US differential result |
+| --- | --- | --- | --- |
+| 0x00504A90 | AreaActivate_RemoveCriteria | tests/native/test_AreaActivate_RemoveCriteria.py | PASS (fixture with faked inactive Script_DeleteSymbol) |
+| 0x00506F00 | HeightMap_Enter | tests/native/test_HeightMap_Enter.py | PASS (fixture with valid hmp map) |
+| 0x004D6FC0 | Anim_GetPosKey | tests/native/test_Anim_GetPosKey.py | PASS (fixture with valid animation key chain) |
+| 0x004E55F0 | CellMask_Shutdown | tests/native/test_CellMask_Shutdown.py | SKIPPED (guest allocator fixture boundary) |
+| 0x004D2C30 | BoneObj_Init | tests/native/test_BoneObj_Init.py | SKIPPED (guest allocator fixture boundary) |
+| 0x004D2CF0 | BoneObj_Shutdown | tests/native/test_BoneObj_Shutdown.py | SKIPPED (guest allocator fixture boundary) |
+| 0x00518290 | LensFlare_Shutdown | tests/native/test_LensFlare_Shutdown.py | SKIPPED (guest allocator fixture boundary) |
+| 0x0050BD70 | D3DTex_Shutdown | tests/native/test_D3DTex_Shutdown.py | SKIPPED (guest allocator fixture boundary) |
+| 0x004B5E70 | Resource_Init | tests/native/test_Resource_Init.py | SKIPPED (guest allocator fixture boundary) |
+| 0x004B5EC0 | Resource_Shutdown | tests/native/test_Resource_Shutdown.py | SKIPPED (guest allocator fixture boundary) |
+| 0x004DA8A0 | Light_Close | tests/native/test_Light_Close.py | SKIPPED (guest allocator fixture boundary) |
+| 0x004D1220 | QCube_Clear | tests/native/test_QCube_Clear.py | SKIPPED (guest allocator fixture boundary) |
+| 0x004D11C0 | QCube_Reset | tests/native/test_QCube_Reset.py | SKIPPED (guest allocator fixture boundary) |
+
+## Still blocked functions (summary)
+
+Blocked functions by primary stage/reason (counts from
+`build/gen/src_native_rejections.json`):
+
+| Primary reason | Count |
+| --- | ---: |
+| uses-x87 | 823 |
+| stack-frame-pseudo-locals | 550 |
+| uses-CodePointer | 481 |
+| uses-extraOut | 364 |
+| crt-or-reserved | 351 |
+| stack-struct-locals | 217 |
+| multi-level-ptr | 175 |
+| gate-fail | 166 |
+| binary-analysis-failed | 146 |
+| weak-verification | 108 |
+| implicit-int-to-ptr-assign | 85 |
+| narrow-stack-param | 85 |
+| unsafe-callee-abi | 69 |
+| takes-host-stack-addr | 65 |
+| untyped-global-arith | 40 |
+| misdecompiled-ret-eax | 52 |
+| local-stack-array | 49 |
+| takes-func-ptr | 46 |
+| host-width-type | 41 |
+| uses-float-double | 34 |
+| uses-igi_subpiece | 26 |
+| unsafe-param-type | 20 |
+| tail-call | 15 |
+| too-many-params | 15 |
+| indirect-call | 11 |
+| stdcall-ret-imm | 7 |
+| uses-igi_store_subpiece | 5 |
+| unsafe-ret-type | 3 |
+| reads-eax-input | 2 |
+| unparsed-source | 2 |
+| uses-unaff | 2 |
+| reads-edx-input | 1 |
+| reads-esi-input | 1 |
+| uses-long double | 1 |
+
+Blocker notes:
+
+* `uses-x87`, `uses-float-double`, and `uses-long double` need x87 register
+  and floating-point ABI support that the current native runtime does not
+  provide.
+* `uses-CodePointer`, `takes-func-ptr`, and `indirect-call` need an explicit
+  guest function-address adapter for indirect calls.
+* `extraOut`, `uses-igi_subpiece`, `uses-igi_store_subpiece`, and
+  `stack-struct-locals` need recovered frame metadata.
+* `stack-frame-pseudo-locals`, `local-stack-array`, `multi-level-ptr`,
+  `host-width-type`, `implicit-int-to-ptr-assign`, `narrow-stack-param`,
+  `takes-host-stack-addr`, `too-many-params`, and `unsafe-param-type` need
+  host/stack ABI decisions that cannot be taken from the decompiled C alone.
+* `gate-fail`, `weak-verification`, `binary-analysis-failed`,
+  `misdecompiled-ret-eax`, and `unparsed-source` need the corresponding
+  source or evidence fixes described in `docs/NATIVE_PIPELINE.md`.

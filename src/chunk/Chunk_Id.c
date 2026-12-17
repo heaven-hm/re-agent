@@ -17,6 +17,7 @@
 
 uint32_t Chunk_Id(uint32_t * count)
 {
+  rt_native_method_enter(0x004B7580u, "Chunk_Id", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(count)));
   if (count == (uint32_t *)0x0) {
     return 0;
   }

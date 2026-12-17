@@ -17,6 +17,7 @@
 
 void Rotor_FreeDef(void * arg1, PhysType ** arg2)
 {
+  rt_native_method_enter(0x0042DA70u, "Rotor_FreeDef", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t unused = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * def = (int32_t *)igi_ptr((uintptr_t)(arg2));
   if (*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))) != 0) {

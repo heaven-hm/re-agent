@@ -17,6 +17,7 @@
 
 void AppContext_SetGerman(int on)
 {
+  rt_native_method_enter(0x0048F2B0u, "AppContext_SetGerman", 1u, (uint64_t)(uint32_t)(on));
   uint32_t enabled = (uint32_t)(on);
   globalData_005c8bdc = enabled;
   return;

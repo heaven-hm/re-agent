@@ -17,5 +17,6 @@
 
 uint8_t Vehicle_GetKeysEvent(void)
 {
+  rt_native_method_enter(0x004F4140u, "Vehicle_GetKeysEvent", 0u);
   return globalData_0054e1e0;
 }

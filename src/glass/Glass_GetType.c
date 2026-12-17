@@ -17,5 +17,6 @@
 
 uint16_t Glass_GetType(void)
 {
+  rt_native_method_enter(0x00449D20u, "Glass_GetType", 0u);
   return globalData_0057c220;
 }

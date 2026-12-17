@@ -17,6 +17,7 @@
 
 void Mission_Close(void)
 {
+  rt_native_method_enter(0x00485140u, "Mission_Close", 0u);
   globalData_005c89fc = 0;
   return;
 

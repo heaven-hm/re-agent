@@ -17,6 +17,7 @@
 
 void Dynamic_Delete(void)
 {
+  rt_native_method_enter(0x004F06F0u, "Dynamic_Delete", 0u);
   globalData_00a758ac = 0;
   return;
 

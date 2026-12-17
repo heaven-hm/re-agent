@@ -17,6 +17,7 @@
 
 BlendBranch * BoneObj_GetBlendBranch(BlendNode * arg1, int i)
 {
+  rt_native_method_enter(0x004D3720u, "BoneObj_GetBlendBranch", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)(i));
   int32_t node = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t index = (int32_t)(i);
   return ((BlendBranch *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(node + 0x1c + index * 8)))));

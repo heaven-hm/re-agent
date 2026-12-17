@@ -17,6 +17,7 @@
 
 uint32_t Flow_DeleteHandler(void)
 {
+  rt_native_method_enter(0x00402740u, "Flow_DeleteHandler", 0u);
   AppContext_SetActiveCallback(0,0);
   Config_Write(((const char *)igi_ptr((uintptr_t)((string_LOCAL_config_qsc_005362f4)))));
   PhysicsObjType_FreeAll();

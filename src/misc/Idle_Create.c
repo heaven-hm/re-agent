@@ -17,6 +17,7 @@
 
 void Idle_Create(Task * arg1)
 {
+  rt_native_method_enter(0x004F0700u, "Idle_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   _globalData_00a758b4 = task;
   return;

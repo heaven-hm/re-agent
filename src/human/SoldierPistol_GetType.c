@@ -17,5 +17,6 @@
 
 uint16_t SoldierPistol_GetType(void)
 {
+  rt_native_method_enter(0x0045A7E0u, "SoldierPistol_GetType", 0u);
   return globalData_005bdaa8;
 }

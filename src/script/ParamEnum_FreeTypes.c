@@ -17,6 +17,7 @@
 
 void ParamEnum_FreeTypes(void)
 {
+  rt_native_method_enter(0x004F1EA0u, "ParamEnum_FreeTypes", 0u);
   ParamType_Free((int)(globalData_0054e160));
   ParamType_Free((int)(globalData_0054e150));
   ParamType_Free((int)(globalData_0054e154));

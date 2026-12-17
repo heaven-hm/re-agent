@@ -17,6 +17,7 @@
 
 void HazeLayer_Leave(HazeLayer * t)
 {
+  rt_native_method_enter(0x004DA2C0u, "HazeLayer_Leave", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x8c)))) == 0) {
     globalData_00a5e2fc = globalData_00a5e2fc + -1;

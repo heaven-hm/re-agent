@@ -17,6 +17,7 @@
 
 void RainObj_RemoveDrop(RainObj * r, int i)
 {
+  rt_native_method_enter(0x004F7120u, "RainObj_RemoveDrop", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)), (uint64_t)(uint32_t)(i));
   int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
   int32_t index = (int32_t)(i);
   int32_t intValue1;

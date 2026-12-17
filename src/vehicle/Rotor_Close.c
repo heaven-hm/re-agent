@@ -17,6 +17,7 @@
 
 void Rotor_Close(void)
 {
+  rt_native_method_enter(0x0042DAA0u, "Rotor_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0057bd10));
   Primitive_Unregister((int)(globalData_0057bd14));
   return;

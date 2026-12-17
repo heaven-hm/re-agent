@@ -17,6 +17,7 @@
 
 void Car_GetLight(Car * c, void ** arg2)
 {
+  rt_native_method_enter(0x0042FC70u, "Car_GetLight", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
   *out = count + 0xa90;

@@ -17,6 +17,7 @@
 
 int Flow_GetRenders(void)
 {
+  rt_native_method_enter(0x004028C0u, "Flow_GetRenders", 0u);
   return (int)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x38)))));
 
 }

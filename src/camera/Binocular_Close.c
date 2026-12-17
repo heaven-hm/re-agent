@@ -17,6 +17,7 @@
 
 void Binocular_Close(void)
 {
+  rt_native_method_enter(0x00470EB0u, "Binocular_Close", 0u);
   TaskType_Free((uint16_t)(globalData_005be33c));
   return;
 

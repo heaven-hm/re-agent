@@ -17,6 +17,7 @@
 
 void TextureModifier_Create(TextureModifier * tm)
 {
+  rt_native_method_enter(0x00505D50u, "TextureModifier_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tm)));
   int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tm)))));
   *((uint32_t *)igi_ptr((uintptr_t)((timer + 0x68)))) = globalData_00a44344;
   *((uint32_t *)igi_ptr((uintptr_t)((timer + 0xbc)))) = 0xffffffff;

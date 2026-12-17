@@ -17,6 +17,7 @@
 
 Text * Text_Load(const char * arg1)
 {
+  rt_native_method_enter(0x004B6DB0u, "Text_Load", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t uintValue1;
   int32_t alloc;

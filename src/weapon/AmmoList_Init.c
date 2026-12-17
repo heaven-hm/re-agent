@@ -17,6 +17,7 @@
 
 void AmmoList_Init(AmmoList * arg1)
 {
+  rt_native_method_enter(0x0047CDD0u, "AmmoList_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg1));
   int32_t intValue1;
 

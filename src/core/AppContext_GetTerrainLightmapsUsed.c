@@ -17,6 +17,7 @@
 
 int AppContext_GetTerrainLightmapsUsed(void)
 {
+  rt_native_method_enter(0x0048F250u, "AppContext_GetTerrainLightmapsUsed", 0u);
   return (int)(globalData_005c8be8);
 
 }

@@ -17,6 +17,7 @@
 
 uint32_t Main_ParseHardcoreGermanCB(void)
 {
+  rt_native_method_enter(0x0048F960u, "Main_ParseHardcoreGermanCB", 0u);
   AppContext_SetGerman((int)(0));
   return 0;
 }

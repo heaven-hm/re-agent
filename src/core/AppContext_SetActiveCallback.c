@@ -17,6 +17,7 @@
 
 uint32_t AppContext_SetActiveCallback(uint32_t param1, uint32_t param2)
 {
+  rt_native_method_enter(0x0048F180u, "AppContext_SetActiveCallback", 2u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)(param2));
   globalData_005c8c18 = param1;
   globalData_005c8c1c = param2;
   return 0;

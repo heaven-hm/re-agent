@@ -17,6 +17,7 @@
 
 const char * Config_GetDifficultyName(int arg1)
 {
+  rt_native_method_enter(0x00406330u, "Config_GetDifficultyName", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t difficulty = (int32_t)(arg1);
   return ((const char *)igi_ptr((uintptr_t)((&globalData_0053337c + difficulty * 0x10))));
 

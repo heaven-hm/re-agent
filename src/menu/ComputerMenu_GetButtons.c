@@ -17,6 +17,7 @@
 
 uint32_t ComputerMenu_GetButtons(void)
 {
+  rt_native_method_enter(0x0046B4F0u, "ComputerMenu_GetButtons", 0u);
   int32_t intValue1;
 
   intValue1 = ComputerMenu_Get2();

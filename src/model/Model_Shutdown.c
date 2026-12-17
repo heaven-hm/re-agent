@@ -17,6 +17,7 @@
 
 void Model_Shutdown(void)
 {
+  rt_native_method_enter(0x004CEF40u, "Model_Shutdown", 0u);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

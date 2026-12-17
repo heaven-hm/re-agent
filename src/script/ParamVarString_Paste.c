@@ -17,6 +17,7 @@
 
 void ParamVarString_Paste(VarString * v, char ** src)
 {
+  rt_native_method_enter(0x004F02B0u, "ParamVarString_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
   int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(v));
   uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
   char charValue1;

@@ -17,6 +17,7 @@
 
 void SortRender_Begin(SortList * l)
 {
+  rt_native_method_enter(0x004B73A0u, "SortRender_Begin", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
   uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   globalData_00a84a4c = 1;
   globalData_00a43e50 = length;

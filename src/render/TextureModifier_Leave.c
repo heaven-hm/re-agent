@@ -17,6 +17,7 @@
 
 void TextureModifier_Leave(TextureModifier * tm)
 {
+  rt_native_method_enter(0x00505ED0u, "TextureModifier_Leave", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tm)));
   int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tm)))));
   int32_t intValue1;
   int32_t intValue2;

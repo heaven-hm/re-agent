@@ -17,6 +17,7 @@
 
 uint32_t Main_ParseGermanyCB(void)
 {
+  rt_native_method_enter(0x0048F930u, "Main_ParseGermanyCB", 0u);
   AppContext_SetCountry(((const char *)igi_ptr((uintptr_t)((string_Germany_00541d60)))));
   AppContext_SetGerman((int)(1));
   return 0;

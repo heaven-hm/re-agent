@@ -17,6 +17,7 @@
 
 void FadeOutStart_Draw(FadeOut * f)
 {
+  rt_native_method_enter(0x004E9360u, "FadeOutStart_Draw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   globalData_00a5ec74 = filePtr;
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x2c)))) = 0xff;

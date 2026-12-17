@@ -17,6 +17,7 @@
 
 void Gunx2_Close(void)
 {
+  rt_native_method_enter(0x0046DF00u, "Gunx2_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0053fe68));
   return;
 

@@ -17,6 +17,7 @@
 
 char AIActivate_Check(HumanAI * ai, GraphNode * arg2, int * arg3)
 {
+  rt_native_method_enter(0x0048E7A0u, "AIActivate_Check", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)));
   uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
   uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg3));

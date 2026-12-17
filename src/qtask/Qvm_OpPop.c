@@ -17,6 +17,7 @@
 
 void Qvm_OpPop(Qvm * vm)
 {
+  rt_native_method_enter(0x004BD860u, "Qvm_OpPop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vm)));
   int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
   Qvm_Pop(((Qvm *)igi_ptr((uintptr_t)((virtualMachine)))), ((int *)igi_ptr((uintptr_t)((0)))), ((int *)igi_ptr((uintptr_t)((0)))), ((int *)igi_ptr((uintptr_t)((0)))));
   *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x14)))) = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x14)))) + 1;

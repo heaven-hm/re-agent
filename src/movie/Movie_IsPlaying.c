@@ -17,6 +17,7 @@
 
 uint32_t Movie_IsPlaying(void)
 {
+  rt_native_method_enter(0x00491220u, "Movie_IsPlaying", 0u);
   if ((globalData_005c8e71 == '\0') && (globalData_005c8e70 == '\0')) {
     return 0;
   }

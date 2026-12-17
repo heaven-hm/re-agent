@@ -17,6 +17,7 @@
 
 uint32_t Vehicle_CreateHandler(void)
 {
+  rt_native_method_enter(0x004F4160u, "Vehicle_CreateHandler", 0u);
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_Vehicle_create_handler_must_be_o_0054e204)))));
   do {
                     // WARNING: Do nothing block with infinite loop

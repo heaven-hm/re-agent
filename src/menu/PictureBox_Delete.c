@@ -17,6 +17,7 @@
 
 void PictureBox_Delete(PictureBox * pb)
 {
+  rt_native_method_enter(0x0041B500u, "PictureBox_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pb)));
   int32_t progressBar = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pb)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((progressBar + 0x95c)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((progressBar + 0x9ac)))));

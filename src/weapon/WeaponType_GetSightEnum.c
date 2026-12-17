@@ -17,6 +17,7 @@
 
 void * WeaponType_GetSightEnum(void)
 {
+  rt_native_method_enter(0x00413DC0u, "WeaponType_GetSightEnum", 0u);
   return ((void *)igi_ptr((uintptr_t)((&globalData_0056e238))));
 
 }

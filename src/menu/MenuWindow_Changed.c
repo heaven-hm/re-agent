@@ -17,6 +17,7 @@
 
 void MenuWindow_Changed(MenuWindow * w, const char * arg2)
 {
+  rt_native_method_enter(0x00424260u, "MenuWindow_Changed", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   char * name = (char *)igi_ptr((uintptr_t)(arg2));
   if (((name == (char *)0x0) || (*name == '\0')) && (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x44)))) != 0)) {

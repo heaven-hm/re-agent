@@ -49,6 +49,7 @@ LANGUAGE/
 .codex
 /.zed/
 .venv
+.opencode
 
 /ghidra-project
 build

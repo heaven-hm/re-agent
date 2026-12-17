@@ -17,6 +17,7 @@
 
 int SCamera_GetDetectMask(void)
 {
+  rt_native_method_enter(0x00443670u, "SCamera_GetDetectMask", 0u);
   return (int)(globalData_0057c198);
 
 }

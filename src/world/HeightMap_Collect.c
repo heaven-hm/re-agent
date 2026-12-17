@@ -17,6 +17,7 @@
 
 void HeightMap_Collect(HeightMap * hm)
 {
+  rt_native_method_enter(0x00507D00u, "HeightMap_Collect", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(hm)));
   int32_t hitMask = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hm)))));
   if ((-1 < *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xbc))))) &&
      (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00ba2088 + *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xf8)))) * 0x30)))) != 0)) {

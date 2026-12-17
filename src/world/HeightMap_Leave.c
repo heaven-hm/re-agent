@@ -17,6 +17,7 @@
 
 void HeightMap_Leave(HeightMap * hm)
 {
+  rt_native_method_enter(0x00506F60u, "HeightMap_Leave", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(hm)));
   int32_t hitMask = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hm)))));
   int32_t intValue1;
   int32_t intValue2;

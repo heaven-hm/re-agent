@@ -17,5 +17,6 @@
 
 uint8_t AIDetection_GetEvent2(void)
 {
+  rt_native_method_enter(0x00489630u, "AIDetection_GetEvent2", 0u);
   return globalData_0054127e;
 }

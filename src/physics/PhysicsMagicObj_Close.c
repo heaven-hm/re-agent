@@ -17,6 +17,7 @@
 
 void PhysicsMagicObj_Close(void)
 {
+  rt_native_method_enter(0x00504280u, "PhysicsMagicObj_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0054e66c));
   globalData_0054e66c = 0x181;
   return;

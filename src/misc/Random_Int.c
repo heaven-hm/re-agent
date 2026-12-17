@@ -17,6 +17,7 @@
 
 uint32_t Random_Int(uint32_t randomState, uint32_t num)
 {
+  rt_native_method_enter(0x004B47C0u, "Random_Int", 2u, (uint64_t)(uint32_t)(randomState), (uint64_t)(uint32_t)(num));
   uint32_t uintValue1;
 
   uintValue1 = Random_Next(((Random *)igi_ptr((uintptr_t)((randomState)))));

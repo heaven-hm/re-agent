@@ -64,6 +64,10 @@ def test_src_script_Script_SetWarningLevel(h) -> None:
     check_native_file(h, 0x004B8970, "Script_SetWarningLevel", "src/script/Script_SetWarningLevel.c")
 
 
+def test_src_script_Script_PushWarningLevel(h) -> None:
+    check_native_file(h, 0x004B8980, "Script_PushWarningLevel", "src/script/Script_PushWarningLevel.c")
+
+
 def test_src_script_Script_PopWarningLevel(h) -> None:
     check_native_file(h, 0x004B89C0, "Script_PopWarningLevel", "src/script/Script_PopWarningLevel.c")
 
@@ -98,6 +102,10 @@ def test_src_script_Expr_Precedence(h) -> None:
 
 def test_src_script_Script_GetSymbolTable(h) -> None:
     check_native_file(h, 0x004BABA0, "Script_GetSymbolTable", "src/script/Script_GetSymbolTable.c")
+
+
+def test_src_script_Script_UnrefSymbol(h) -> None:
+    check_native_file(h, 0x004BACA0, "Script_UnrefSymbol", "src/script/Script_UnrefSymbol.c")
 
 
 def test_src_script_Script_InitSymbols(h) -> None:
@@ -394,6 +402,10 @@ def test_src_script_Param_GetTableEvent(h) -> None:
 
 def test_src_script_Param_GetChangedEvent(h) -> None:
     check_native_file(h, 0x004F1A70, "Param_GetChangedEvent", "src/script/Param_GetChangedEvent.c")
+
+
+def test_src_script_ParamEvent_Alloc(h) -> None:
+    check_native_file(h, 0x004F1B20, "ParamEvent_Alloc", "src/script/ParamEvent_Alloc.c")
 
 
 def test_src_script_ParamOp_Parse(h) -> None:

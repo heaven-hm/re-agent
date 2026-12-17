@@ -17,6 +17,7 @@
 
 Task * WeaponSlots_Get(Task ** arg1, int i)
 {
+  rt_native_method_enter(0x004F2060u, "WeaponSlots_Get", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)(i));
   int32_t slots = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t index = (int32_t)(i);
   return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((slots + index * 4)))))))));

@@ -17,6 +17,7 @@
 
 uint32_t Lex_ReadToken(int32_t text, int32_t * end, uint8_t * out, int32_t size)
 {
+  rt_native_method_enter(0x00517260u, "Lex_ReadToken", 4u, (uint64_t)(uint32_t)(text), (uint64_t)(uint32_t)igi_guest_addr((const void *)(end)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)), (uint64_t)(uint32_t)(size));
   bool byteValue1;
   bool byteValue2;
   bool byteValue3;

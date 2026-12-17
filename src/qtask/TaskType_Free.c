@@ -17,6 +17,7 @@
 
 void TaskType_Free(uint16_t arg1)
 {
+  rt_native_method_enter(0x00401A20u, "TaskType_Free", 1u, (uint64_t)(uint32_t)(arg1));
   uint32_t type = (uint32_t)(arg1);
   int32_t entryOffset;
 

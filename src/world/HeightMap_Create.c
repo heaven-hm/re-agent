@@ -18,6 +18,7 @@
 
 void HeightMap_Create(HeightMap * hm)
 {
+  rt_native_method_enter(0x00506DE0u, "HeightMap_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(hm)));
   GuestHeightMap *h = (GuestHeightMap *)igi_ptr((uintptr_t)(hm));
   h->lastHmp = -1;
   h->slot = -1;

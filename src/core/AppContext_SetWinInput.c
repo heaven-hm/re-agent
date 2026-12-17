@@ -17,6 +17,7 @@
 
 void AppContext_SetWinInput(int on)
 {
+  rt_native_method_enter(0x0048F280u, "AppContext_SetWinInput", 1u, (uint64_t)(uint32_t)(on));
   uint32_t enabled = (uint32_t)(on);
   globalData_005c8be0 = enabled;
   return;

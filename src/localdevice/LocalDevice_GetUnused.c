@@ -17,6 +17,7 @@
 
 int LocalDevice_GetUnused(int arg1, LocalFile * f)
 {
+  rt_native_method_enter(0x0050A5A0u, "LocalDevice_GetUnused", 2u, (uint64_t)(uint32_t)(arg1), (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
   uint32_t dev = (uint32_t)(arg1);
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   return (int)(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0xa0)))));

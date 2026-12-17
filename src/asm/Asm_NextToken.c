@@ -17,6 +17,7 @@
 
 int Asm_NextToken(void * arg1, void * arg2)
 {
+  rt_native_method_enter(0x004BB240u, "Asm_NextToken", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t lex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t token = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t intValue1;

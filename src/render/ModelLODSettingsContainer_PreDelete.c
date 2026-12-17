@@ -17,6 +17,7 @@
 
 uint32_t ModelLODSettingsContainer_PreDelete(void)
 {
+  rt_native_method_enter(0x004EDC50u, "ModelLODSettingsContainer_PreDelete", 0u);
   globalData_00a5efd4 = 0;
   return 0;
 }

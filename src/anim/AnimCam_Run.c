@@ -17,6 +17,7 @@
 
 void AnimCam_Run(AnimCam * c)
 {
+  rt_native_method_enter(0x0052A180u, "AnimCam_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   if ((globalData_00c28c9b & 0x80) != 0) {
     *((uint8_t *)igi_ptr((uintptr_t)((count + 0x19f)))) = 0;

@@ -17,5 +17,6 @@
 
 uint32_t GameScreen_GetView(int32_t text)
 {
+  rt_native_method_enter(0x00485320u, "GameScreen_GetView", 1u, (uint64_t)(uint32_t)(text));
   return *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24))));
 }

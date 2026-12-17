@@ -17,6 +17,7 @@
 
 char AlarmControl_IsAlarm(AlarmControl * a)
 {
+  rt_native_method_enter(0x00440C00u, "AlarmControl_IsAlarm", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)));
   int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
   return (char)(*((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x2a1)))));
 

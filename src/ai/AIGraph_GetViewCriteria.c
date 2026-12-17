@@ -17,6 +17,7 @@
 
 int AIGraph_GetViewCriteria(void)
 {
+  rt_native_method_enter(0x00509870u, "AIGraph_GetViewCriteria", 0u);
   return (int)(globalData_00a7b2d4);
 
 }

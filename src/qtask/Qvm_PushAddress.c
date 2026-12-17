@@ -17,6 +17,7 @@
 
 void Qvm_PushAddress(Qvm * vm, int v)
 {
+  rt_native_method_enter(0x004BE950u, "Qvm_PushAddress", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vm)), (uint64_t)(uint32_t)(v));
   int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
   uint32_t value = (uint32_t)(v);
   int32_t intValue1;

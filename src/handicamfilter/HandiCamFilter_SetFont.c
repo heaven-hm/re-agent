@@ -17,6 +17,7 @@
 
 void HandiCamFilter_SetFont(const char * arg1, int x, int y)
 {
+  rt_native_method_enter(0x004A29E0u, "HandiCamFilter_SetFont", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)(x), (uint64_t)(uint32_t)(y));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t coordX = (uint32_t)(x);
   uint32_t coordY = (uint32_t)(y);

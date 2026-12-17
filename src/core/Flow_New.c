@@ -17,6 +17,7 @@
 
 void Flow_New(Task * arg1)
 {
+  rt_native_method_enter(0x00402800u, "Flow_New", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   Task_New(parent,globalData_00567c7c,0);
   return;

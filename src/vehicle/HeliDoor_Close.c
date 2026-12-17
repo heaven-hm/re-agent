@@ -17,6 +17,7 @@
 
 void HeliDoor_Close(void)
 {
+  rt_native_method_enter(0x00427810u, "HeliDoor_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0053bb18));
   return;
 

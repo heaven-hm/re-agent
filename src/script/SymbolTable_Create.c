@@ -17,6 +17,7 @@
 
 SymbolTable * SymbolTable_Create(unsigned int arg1)
 {
+  rt_native_method_enter(0x004C0360u, "SymbolTable_Create", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t count = (int32_t)(arg1);
   int32_t * ptrVal1;
   int32_t alloc;

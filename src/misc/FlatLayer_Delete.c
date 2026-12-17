@@ -17,6 +17,7 @@
 
 void FlatLayer_Delete(FlatLayer * l)
 {
+  rt_native_method_enter(0x0051EC30u, "FlatLayer_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((length + 0x44)))) != 0) {
     Texture_Free(((Texture *)igi_ptr((uintptr_t)((length + 0x20)))));

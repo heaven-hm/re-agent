@@ -17,6 +17,7 @@
 
 int CellMask_Test(CellMask * m, int x, int y)
 {
+  rt_native_method_enter(0x004E5580u, "CellMask_Test", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(m)), (uint64_t)(uint32_t)(x), (uint64_t)(uint32_t)(y));
   int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
   uint32_t coordX = (uint32_t)(x);
   int32_t coordY = (int32_t)(y);

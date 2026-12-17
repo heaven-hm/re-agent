@@ -17,6 +17,7 @@
 
 void Missile_Init(Missile * m)
 {
+  rt_native_method_enter(0x00428270u, "Missile_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(m)));
   uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
   Missile_Reset(((Missile *)igi_ptr((uintptr_t)((matrix)))));
   return;

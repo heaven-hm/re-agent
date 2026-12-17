@@ -17,6 +17,7 @@
 
 int32_t Level_CountTaskIds(void)
 {
+  rt_native_method_enter(0x004F1240u, "Level_CountTaskIds", 0u);
   int32_t byId;
   int32_t intValue2;
 

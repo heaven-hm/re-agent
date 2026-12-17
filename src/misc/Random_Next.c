@@ -17,6 +17,7 @@
 
 unsigned int Random_Next(Random * r)
 {
+  rt_native_method_enter(0x004B4740u, "Random_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)));
   uint32_t * randomState = (uint32_t *)igi_ptr((uintptr_t)(r));
   uint32_t uintValue1;
 

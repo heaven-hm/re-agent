@@ -17,6 +17,7 @@
 
 void BinocularHolder_Create(BinocularHolder * h)
 {
+  rt_native_method_enter(0x00471310u, "BinocularHolder_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x74)))) = 0;
   VarString_Init(((VarString *)igi_ptr((uintptr_t)((handle + 0x24)))));

@@ -17,6 +17,7 @@
 
 int Sound_GetStopEvent(void)
 {
+  rt_native_method_enter(0x004E6730u, "Sound_GetStopEvent", 0u);
   if (gSoundStopEvent == 0xff) {
     gSoundStopEvent = TaskEvent_Alloc2((uint16_t)(0));
   }

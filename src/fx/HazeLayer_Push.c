@@ -17,6 +17,7 @@
 
 void HazeLayer_Push(HazeLayer * t)
 {
+  rt_native_method_enter(0x004DA240u, "HazeLayer_Push", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   (&globalData_00a54694)[globalData_00a5e2fc] = task;
   globalData_00a5e2fc = globalData_00a5e2fc + 1;

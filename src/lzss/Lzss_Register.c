@@ -17,6 +17,7 @@
 
 void Lzss_Register(void)
 {
+  rt_native_method_enter(0x00530800u, "Lzss_Register", 0u);
   Codec_Register((int)(0), ((Codec *)igi_ptr((uintptr_t)((&globalData_0054f778)))));
   return;
 

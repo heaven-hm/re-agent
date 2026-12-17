@@ -17,6 +17,7 @@
 
 uint32_t QCube_AddCallback(uint32_t param1)
 {
+  rt_native_method_enter(0x004D2B80u, "QCube_AddCallback", 1u, (uint64_t)(uint32_t)(param1));
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   int32_t intValue3;

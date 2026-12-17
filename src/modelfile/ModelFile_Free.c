@@ -17,6 +17,7 @@
 
 void ModelFile_Free(ModelFile * f)
 {
+  rt_native_method_enter(0x004CF9D0u, "ModelFile_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
   int32_t entryOffset;
   int32_t intValue2;

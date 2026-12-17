@@ -17,6 +17,7 @@
 
 void BinocularOverlay_Delete(BinocularOverlay * ov)
 {
+  rt_native_method_enter(0x004713C0u, "BinocularOverlay_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ov)));
   int32_t overlap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ov)))));
   Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x20)))))))));
   Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x34)))))))));

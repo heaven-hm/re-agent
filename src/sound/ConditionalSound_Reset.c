@@ -17,6 +17,7 @@
 
 void ConditionalSound_Reset(ConditionalSound * cs)
 {
+  rt_native_method_enter(0x00425560u, "ConditionalSound_Reset", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cs)));
   int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cs)))));
   ConditionalSound_Stop(((ConditionalSound *)igi_ptr((uintptr_t)((section)))));
   *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb0)))) = 0;

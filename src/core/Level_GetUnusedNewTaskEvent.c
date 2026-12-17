@@ -17,6 +17,7 @@
 
 int Level_GetUnusedNewTaskEvent(void)
 {
+  rt_native_method_enter(0x004F1230u, "Level_GetUnusedNewTaskEvent", 0u);
   return (int)(globalData_0054ddb0);
 
 }

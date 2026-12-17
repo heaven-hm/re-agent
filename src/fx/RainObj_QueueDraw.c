@@ -17,6 +17,7 @@
 
 void RainObj_QueueDraw(RainObj * r)
 {
+  rt_native_method_enter(0x004F7960u, "RainObj_QueueDraw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)));
   uint32_t result = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
   int32_t alloc;
 

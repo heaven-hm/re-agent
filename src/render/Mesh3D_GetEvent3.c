@@ -17,5 +17,6 @@
 
 uint8_t Mesh3D_GetEvent3(void)
 {
+  rt_native_method_enter(0x004CFC90u, "Mesh3D_GetEvent3", 0u);
   return globalData_00548365;
 }

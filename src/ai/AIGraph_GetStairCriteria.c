@@ -17,5 +17,6 @@
 
 uint32_t AIGraph_GetStairCriteria(void)
 {
+  rt_native_method_enter(0x00509880u, "AIGraph_GetStairCriteria", 0u);
   return globalData_00a7b2d8;
 }

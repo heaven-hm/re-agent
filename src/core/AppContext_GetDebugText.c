@@ -17,5 +17,6 @@
 
 uint32_t AppContext_GetDebugText(void)
 {
+  rt_native_method_enter(0x0048F1F0u, "AppContext_GetDebugText", 0u);
   return globalData_005c8bf4;
 }

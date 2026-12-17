@@ -14,26 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "fx.h"
+#include "../us_guest_types.h"
 
-void CubeModifier_Delete(CubeModifier * cm)
+void CubeModifier_Delete(CubeModifier *modifier)
 {
-  int32_t cameraMode = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cm)))));
-  int32_t * ptrVal1;
-  uint32_t * uintPtr2;
-  int32_t intValue3;
+  rt_native_method_enter(0x0052B4D0u, "CubeModifier_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modifier)));
+  uint32_t *modifiers = (uint32_t *)igi_ptr((uintptr_t)US_CUBE_MODIFIERS_BASE);
+  uint32_t target = (uint32_t)igi_guest_addr(modifier);
+  int searchIndex;
 
-  intValue3 = 0;
-  if (globalData_00a843ac == cameraMode) {
-    globalData_00a843ac = 0;
+  if (modifiers[0] == target) {
+    modifiers[0] = 0;
     return;
   }
-  uintPtr2 = &globalData_00a843ac;
-  do {
-    ptrVal1 = uintPtr2 + 1;
-    uintPtr2 = uintPtr2 + 1;
-    intValue3 = intValue3 + 1;
-  } while (*ptrVal1 != cameraMode);
-  (&globalData_00a843ac)[intValue3] = 0;
-  return;
-
+  for (searchIndex = 1; modifiers[searchIndex] != target; searchIndex++) {
+  }
+  modifiers[searchIndex] = 0;
 }

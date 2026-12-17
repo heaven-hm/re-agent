@@ -17,6 +17,7 @@
 
 char Door_IsLocked(Door * d)
 {
+  rt_native_method_enter(0x00447D40u, "Door_IsLocked", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(d)));
   int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((d)))));
   return (char)(*((uint8_t *)igi_ptr((uintptr_t)((data + 0x198)))));
 

@@ -17,6 +17,7 @@
 
 void DebugText_OnSetMode(void)
 {
+  rt_native_method_enter(0x004E7900u, "DebugText_OnSetMode", 0u);
   if ((globalData_00a5ea75 != '\0') && (globalData_00a5ea74 = 1, globalData_00a5ebd4 != 0)) {
     Grid_Free(((Grid *)igi_ptr((uintptr_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)))))));
     Sprite_Delete(((Sprite *)igi_ptr((uintptr_t)((globalData_00a5ebd4)))));

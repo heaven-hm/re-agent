@@ -17,5 +17,6 @@
 
 uint32_t * Profile_GetKeys(void)
 {
+  rt_native_method_enter(0x004061C0u, "Profile_GetKeys", 0u);
   return &globalData_00bc25bc + globalData_00bc2384 * 0x159;
 }

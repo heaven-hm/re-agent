@@ -17,6 +17,7 @@
 
 void GameMaterial_Close(void)
 {
+  rt_native_method_enter(0x004082B0u, "GameMaterial_Close", 0u);
   int32_t * ptrVal1;
 
   ptrVal1 = &globalData_00569470;

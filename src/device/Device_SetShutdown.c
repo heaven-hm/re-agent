@@ -17,6 +17,7 @@
 
 void Device_SetShutdown(int arg1, void * fn)
 {
+  rt_native_method_enter(0x004B1C00u, "Device_SetShutdown", 2u, (uint64_t)(uint32_t)(arg1), (uint64_t)(uint32_t)igi_guest_addr((const void *)(fn)));
   int32_t dev = (int32_t)(arg1);
   uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fn)))));
   (&globalData_009436b4)[dev * 0x23] = callback;

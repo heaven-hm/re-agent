@@ -17,6 +17,7 @@
 
 void Palette_Load(Palette * p, const char * arg2)
 {
+  rt_native_method_enter(0x004B7D50u, "Palette_Load", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   char * charPtr1;

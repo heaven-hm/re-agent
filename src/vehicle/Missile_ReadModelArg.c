@@ -17,6 +17,7 @@
 
 void Missile_ReadModelArg(Task * t, void ** msg)
 {
+  rt_native_method_enter(0x004298E0u, "Missile_ReadModelArg", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   Script_GetArgString(message[1],message[2],*message,0x10);

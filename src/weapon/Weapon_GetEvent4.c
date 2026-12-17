@@ -17,5 +17,6 @@
 
 uint8_t Weapon_GetEvent4(void)
 {
+  rt_native_method_enter(0x004F2010u, "Weapon_GetEvent4", 0u);
   return globalData_00a76c10;
 }

@@ -17,6 +17,7 @@
 
 void HumanPlayer_ClearFlagD68(HumanPlayer * h)
 {
+  rt_native_method_enter(0x0040C2E0u, "HumanPlayer_ClearFlagD68", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   *((uint8_t *)igi_ptr((uintptr_t)((human + 0xd68)))) = 0;
   return;

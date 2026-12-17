@@ -17,6 +17,7 @@
 
 void GameMaterial_LoadParameters(void)
 {
+  rt_native_method_enter(0x00408350u, "GameMaterial_LoadParameters", 0u);
   int32_t intValue1;
 
   intValue1 = Script_Load(((const char *)igi_ptr((uintptr_t)((string_LOCAL_material_material_qsc_00538590)))));

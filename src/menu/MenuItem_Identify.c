@@ -17,6 +17,7 @@
 
 void MenuItem_Identify(MenuItem * arg1, MenuItem ** arg2)
 {
+  rt_native_method_enter(0x00505840u, "MenuItem_Identify", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t item = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = item;

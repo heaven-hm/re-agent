@@ -17,6 +17,7 @@
 
 void GlowTask_Shutdown(void)
 {
+  rt_native_method_enter(0x004E94E0u, "GlowTask_Shutdown", 0u);
   TaskType_Free((uint16_t)(globalData_0054da50));
   globalData_0054da50 = 0x181;
   return;

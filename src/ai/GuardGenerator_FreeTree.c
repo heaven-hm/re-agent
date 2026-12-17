@@ -17,6 +17,7 @@
 
 void GuardGenerator_FreeTree(GuardGenerator * g)
 {
+  rt_native_method_enter(0x00488140u, "GuardGenerator_FreeTree", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x7c)))) != 0) {
     GuardTemplate_Free(((GuardTemplate *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0x7c)))))))));

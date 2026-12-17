@@ -17,5 +17,6 @@
 
 uint32_t TaskRef_Hash(uint32_t key)
 {
+  rt_native_method_enter(0x004EE960u, "TaskRef_Hash", 1u, (uint64_t)(uint32_t)(key));
   return key % 0xfb;
 }

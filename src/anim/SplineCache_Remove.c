@@ -17,6 +17,7 @@
 
 void SplineCache_Remove(void * obj)
 {
+  rt_native_method_enter(0x0049A010u, "SplineCache_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
   int32_t * ptrVal1;
   int32_t intValue2;

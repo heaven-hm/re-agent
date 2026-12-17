@@ -18,6 +18,7 @@
 
 void BoneObj_FreeSkeleton(int arg1)
 {
+  rt_native_method_enter(0x004D65F0u, "BoneObj_FreeSkeleton", 1u, (uint64_t)(uint32_t)(arg1));
   GuestSkeleton *s = (GuestSkeleton *)igi_ptr((uintptr_t)(US_SKELETONS_BASE + (uint32_t)arg1 * sizeof(GuestSkeleton)));
   if (s->count != 0) {
     Mem_Free(((void *)igi_ptr((uintptr_t)(s->parents))));

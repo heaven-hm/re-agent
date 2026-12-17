@@ -17,6 +17,7 @@
 
 Objective * ComputerObjective_Get(int i)
 {
+  rt_native_method_enter(0x00467590u, "ComputerObjective_Get", 1u, (uint64_t)(uint32_t)(i));
   int32_t index = (int32_t)(i);
   if (globalData_005bdc78 == 0) {
     return ((Objective *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));

@@ -17,5 +17,6 @@
 
 uint8_t Game_GetEvent6(void)
 {
+  rt_native_method_enter(0x00416820u, "Game_GetEvent6", 0u);
   return globalData_00539546;
 }

@@ -17,6 +17,7 @@
 
 void ConditionalSound_Changed(ConditionalSound * cs)
 {
+  rt_native_method_enter(0x004253A0u, "ConditionalSound_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cs)));
   int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cs)))));
   VarString_Bind(((VarString *)igi_ptr((uintptr_t)((section + 0x20)))), ((Task *)igi_ptr((uintptr_t)((section)))));
   return;

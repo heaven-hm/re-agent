@@ -17,5 +17,6 @@
 
 uint8_t RigidDynCubeObj_GetEvent4(void)
 {
+  rt_native_method_enter(0x004C5800u, "RigidDynCubeObj_GetEvent4", 0u);
   return globalData_00547f40;
 }

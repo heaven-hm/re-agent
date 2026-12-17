@@ -17,6 +17,7 @@
 
 void ParamReal64x3_Paste(uint32_t * v, uint32_t ** src)
 {
+  rt_native_method_enter(0x004F0080u, "ParamReal64x3_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
   uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
   uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
   int32_t intValue1;

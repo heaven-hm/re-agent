@@ -17,6 +17,7 @@
 
 void GraphNode_GetParamTable(GraphNodeTask * n, ParamTable ** arg2)
 {
+  rt_native_method_enter(0x005188B0u, "GraphNode_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t num = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_00a801fc;

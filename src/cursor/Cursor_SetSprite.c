@@ -17,6 +17,7 @@
 
 void Cursor_SetSprite(Cursor * c, void * arg2)
 {
+  rt_native_method_enter(0x00424E40u, "Cursor_SetSprite", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   uint32_t sprite = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x34)))) = sprite;

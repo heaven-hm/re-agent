@@ -17,6 +17,7 @@
 
 void CameraBase_Delete(void)
 {
+  rt_native_method_enter(0x004F0730u, "CameraBase_Delete", 0u);
   _globalData_00a758b8 = 0;
   return;
 

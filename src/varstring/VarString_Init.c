@@ -17,6 +17,7 @@
 
 void VarString_Init(VarString * v)
 {
+  rt_native_method_enter(0x004F1320u, "VarString_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
   uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
   *vector = 0;
   vector[1] = 0;

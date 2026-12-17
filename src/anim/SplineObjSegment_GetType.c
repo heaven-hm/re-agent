@@ -17,5 +17,6 @@
 
 uint16_t SplineObjSegment_GetType(void)
 {
+  rt_native_method_enter(0x004E5350u, "SplineObjSegment_GetType", 0u);
   return globalData_00a5e3f4;
 }

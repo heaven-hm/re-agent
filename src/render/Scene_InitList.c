@@ -17,6 +17,7 @@
 
 void Scene_InitList(void)
 {
+  rt_native_method_enter(0x00497550u, "Scene_InitList", 0u);
   globalData_00684100 = &globalData_00684104;
   _globalData_00684108 = &globalData_00684100;
   _globalData_00684104 = 0;

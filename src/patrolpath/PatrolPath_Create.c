@@ -17,6 +17,7 @@
 
 void PatrolPath_Create(PatrolPath * p)
 {
+  rt_native_method_enter(0x00453630u, "PatrolPath_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   *((uint32_t *)igi_ptr((uintptr_t)((param + 0x28)))) = 0xffffffff;
   *((uint8_t *)igi_ptr((uintptr_t)((param + 0x30)))) = 0;

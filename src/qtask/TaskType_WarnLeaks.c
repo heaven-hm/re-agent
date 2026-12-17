@@ -17,6 +17,7 @@
 
 void TaskType_WarnLeaks(void)
 {
+  rt_native_method_enter(0x00401230u, "TaskType_WarnLeaks", 0u);
   uint32_t name;
   char * charPtr2;
   int32_t intValue3;

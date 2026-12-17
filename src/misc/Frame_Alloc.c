@@ -17,6 +17,7 @@
 
 void * Frame_Alloc(int arg1)
 {
+  rt_native_method_enter(0x00497800u, "Frame_Alloc", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t size = (int32_t)(arg1);
   int32_t intValue1;
   uint32_t uintValue2;

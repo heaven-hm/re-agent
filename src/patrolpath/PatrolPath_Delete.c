@@ -17,6 +17,7 @@
 
 void PatrolPath_Delete(PatrolPath * p)
 {
+  rt_native_method_enter(0x00453650u, "PatrolPath_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   if (*((char *)igi_ptr((uintptr_t)((param + 0x30)))) != '\0') {
     List_Remove(((Node *)igi_ptr((uintptr_t)((param + 0x20)))));

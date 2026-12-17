@@ -17,6 +17,7 @@
 
 void SectorObject_Create(SectorObject * so)
 {
+  rt_native_method_enter(0x004DDF60u, "SectorObject_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(so)));
   int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((so)))));
   int32_t intValue1;
   uint32_t * uintPtr2;

@@ -17,6 +17,7 @@
 
 int DialogWindow_IsHorizontal(MenuWindow * w)
 {
+  rt_native_method_enter(0x0041A1D0u, "DialogWindow_IsHorizontal", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   return (int)((int32_t)*((char *)igi_ptr((uintptr_t)((weight + 0x59)))));
 

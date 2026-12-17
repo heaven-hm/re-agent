@@ -17,6 +17,7 @@
 
 void SoundDefGraph_SetPitch(SoundDefGraph * s, const float * v)
 {
+  rt_native_method_enter(0x004EAC10u, "SoundDefGraph_SetPitch", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x34)))) = *vector;

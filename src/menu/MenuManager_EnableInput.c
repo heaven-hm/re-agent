@@ -17,6 +17,7 @@
 
 void MenuManager_EnableInput(MenuManager * mm)
 {
+  rt_native_method_enter(0x004190C0u, "MenuManager_EnableInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mm)));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
   *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x26c2)))) = 1;
   return;

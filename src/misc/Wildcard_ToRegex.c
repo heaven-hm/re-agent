@@ -17,6 +17,7 @@
 
 void Wildcard_ToRegex(char * arg1, const char * arg2)
 {
+  rt_native_method_enter(0x004B08F0u, "Wildcard_ToRegex", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(arg1));
   char * wildcard = (char *)igi_ptr((uintptr_t)(arg2));
   char charValue1;

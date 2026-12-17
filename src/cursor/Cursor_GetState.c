@@ -17,6 +17,7 @@
 
 void Cursor_GetState(Cursor * c, int * x, int * y, int * arg4, int * arg5)
 {
+  rt_native_method_enter(0x00424E50u, "Cursor_GetState", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(x)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(y)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg5)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   uint32_t * coordX = (uint32_t *)igi_ptr((uintptr_t)(x));
   uint32_t * coordY = (uint32_t *)igi_ptr((uintptr_t)(y));

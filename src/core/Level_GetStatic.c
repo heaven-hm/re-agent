@@ -17,6 +17,7 @@
 
 Task * Level_GetStatic(void)
 {
+  rt_native_method_enter(0x004F0ED0u, "Level_GetStatic", 0u);
   return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a758b0)))));
 
 }

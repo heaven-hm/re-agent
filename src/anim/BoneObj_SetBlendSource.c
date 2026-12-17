@@ -17,6 +17,7 @@
 
 void BoneObj_SetBlendSource(BlendSource * s, void * arg2, void * arg3, void * arg4, void * arg5, void * arg6)
 {
+  rt_native_method_enter(0x004D4750u, "BoneObj_SetBlendSource", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg5)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg6)));
   uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
   uint32_t getPosition = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   uint32_t getOrientation = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));

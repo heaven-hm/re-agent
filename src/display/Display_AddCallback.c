@@ -17,6 +17,7 @@
 
 uint32_t Display_AddCallback(uint32_t param1, int32_t * param2)
 {
+  rt_native_method_enter(0x00491650u, "Display_AddCallback", 2u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)igi_guest_addr((const void *)(param2)));
   int32_t * ptrVal1;
   int32_t intValue2;
 

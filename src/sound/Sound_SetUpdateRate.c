@@ -17,6 +17,7 @@
 
 void Sound_SetUpdateRate(int v)
 {
+  rt_native_method_enter(0x00495CC0u, "Sound_SetUpdateRate", 1u, (uint64_t)(uint32_t)(v));
   uint32_t value = (uint32_t)(v);
   globalData_0054391c = value;
   return;

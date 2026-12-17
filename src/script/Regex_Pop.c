@@ -17,6 +17,7 @@
 
 int Regex_Pop(RegexFrame * arg1, int * arg2, int * arg3, int * pos, int * arg5, int * arg6)
 {
+  rt_native_method_enter(0x004B0720u, "Regex_Pop", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg5)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg6)));
   int32_t stack = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * top = (int32_t *)igi_ptr((uintptr_t)(arg2));
   uint32_t * state = (uint32_t *)igi_ptr((uintptr_t)(arg3));

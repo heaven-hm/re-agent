@@ -17,6 +17,7 @@
 
 void SoundDefGroup_Create(SoundDefGroup * g, SoundCreateArg * arg2)
 {
+  rt_native_method_enter(0x004EB360u, "SoundDefGroup_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;

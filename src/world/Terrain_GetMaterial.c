@@ -17,6 +17,7 @@
 
 void * Terrain_GetMaterial(Terrain * t, int i)
 {
+  rt_native_method_enter(0x004CE400u, "Terrain_GetMaterial", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)(i));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t index = (int32_t)(i);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xd3c + index * 4)))))))));

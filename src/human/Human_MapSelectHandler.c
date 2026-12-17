@@ -17,6 +17,7 @@
 
 void Human_MapSelectHandler(Human * h, char * arg2)
 {
+  rt_native_method_enter(0x004609F0u, "Human_MapSelectHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   *((bool *)igi_ptr((uintptr_t)(out))) = *((int32_t *)igi_ptr((uintptr_t)((human + 0xfc)))) == 1;

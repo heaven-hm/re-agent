@@ -17,6 +17,7 @@
 
 void SoundParams_InitBasic(SoundParams * p)
 {
+  rt_native_method_enter(0x004974E0u, "SoundParams_InitBasic", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
   uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
   param[4] = 0;
   param[6] = 0;

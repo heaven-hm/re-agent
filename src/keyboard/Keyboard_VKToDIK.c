@@ -17,6 +17,7 @@
 
 int Keyboard_VKToDIK(WPARAM vk, LPARAM arg2)
 {
+  rt_native_method_enter(0x00490190u, "Keyboard_VKToDIK", 2u, (uint64_t)(uint32_t)(vk), (uint64_t)(uint32_t)(arg2));
   uint32_t virtualKey = (uint32_t)(vk);
   uint32_t lparam = (uint32_t)(arg2);
   switch(virtualKey) {

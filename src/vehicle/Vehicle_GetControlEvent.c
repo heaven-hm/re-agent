@@ -17,5 +17,6 @@
 
 uint8_t Vehicle_GetControlEvent(void)
 {
+  rt_native_method_enter(0x004F40D0u, "Vehicle_GetControlEvent", 0u);
   return globalData_0054e1da;
 }

@@ -17,6 +17,7 @@
 
 void EditHazeLayer_Delete(EditHazeLayer * e)
 {
+  rt_native_method_enter(0x0052B1C0u, "EditHazeLayer_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(e)));
   int32_t entry = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((e)))));
   HazeLayer_Delete(((HazeLayer *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((entry + 0x20)))))))));
   return;

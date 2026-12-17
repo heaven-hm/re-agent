@@ -17,6 +17,7 @@
 
 void Heli_GetConfigSize(Task * t, int * arg2)
 {
+  rt_native_method_enter(0x00432F80u, "Heli_GetConfigSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = 0x154;

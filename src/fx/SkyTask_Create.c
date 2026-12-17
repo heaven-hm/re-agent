@@ -17,6 +17,7 @@
 
 void SkyTask_Create(SkyTask * t)
 {
+  rt_native_method_enter(0x0052C7C0u, "SkyTask_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))) = globalData_00a44344;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c)))) = 0;

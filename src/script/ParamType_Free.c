@@ -17,6 +17,7 @@
 
 void ParamType_Free(int arg1)
 {
+  rt_native_method_enter(0x004F1A40u, "ParamType_Free", 1u, (uint64_t)(uint32_t)(arg1));
   int32_t type = (int32_t)(arg1);
   (&globalData_00a75928)[type * 0x13] = 0;
   return;

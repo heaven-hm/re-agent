@@ -17,6 +17,7 @@
 
 void AppContext_SetQvmOnly(int on)
 {
+  rt_native_method_enter(0x0048F330u, "AppContext_SetQvmOnly", 1u, (uint64_t)(uint32_t)(on));
   uint32_t enabled = (uint32_t)(on);
   globalData_005c8bf0 = enabled;
   return;

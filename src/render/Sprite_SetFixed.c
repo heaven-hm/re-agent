@@ -17,6 +17,7 @@
 
 void Sprite_SetFixed(Sprite * s, int on)
 {
+  rt_native_method_enter(0x004B6D60u, "Sprite_SetFixed", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)(on));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   int32_t enabled = (int32_t)(on);
   uint32_t * uintPtr1;

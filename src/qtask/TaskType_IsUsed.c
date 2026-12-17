@@ -17,6 +17,7 @@
 
 int32_t TaskType_IsUsed(int32_t type)
 {
+  rt_native_method_enter(0x00407CD0u, "TaskType_IsUsed", 1u, (uint64_t)(uint32_t)(type));
   if ((type < 0) || (0x17f < type)) {
     return 0;
   }

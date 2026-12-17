@@ -17,6 +17,7 @@
 
 AsmRef * Asm_AddArgCountFixup(QvmAsm * a, int pos)
 {
+  rt_native_method_enter(0x004BADC0u, "Asm_AddArgCountFixup", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)), (uint64_t)(uint32_t)(pos));
   int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
   uint32_t position = (uint32_t)(pos);
   uint32_t * alloc;

@@ -17,6 +17,7 @@
 
 void ScreenGrab_Run(void)
 {
+  rt_native_method_enter(0x004EE540u, "ScreenGrab_Run", 0u);
   if (((((globalData_00c28c7f & 0x80) != 0) && ((globalData_00c28d17 & 0x80) != 0)) &&
       ((globalData_00c28e17 & 0x80) == 0)) ||
      (((globalData_00c28ca8 & 0x80) != 0 && ((globalData_00c28da8 & 0x80) == 0)))) {

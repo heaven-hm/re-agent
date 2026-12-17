@@ -17,6 +17,7 @@
 
 void Grenade_HitHandler(Grenade * g)
 {
+  rt_native_method_enter(0x00476EA0u, "Grenade_HitHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x720)))) = 0;
   return;

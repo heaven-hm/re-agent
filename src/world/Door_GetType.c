@@ -17,5 +17,6 @@
 
 uint16_t Door_GetType(void)
 {
+  rt_native_method_enter(0x00447D20u, "Door_GetType", 0u);
   return globalData_0057c1c0;
 }

@@ -17,6 +17,7 @@
 
 void GraphNode_Run(GraphNodeTask * n)
 {
+  rt_native_method_enter(0x005188C0u, "GraphNode_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)));
   uint32_t num = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
   Task_Delete(((Task *)igi_ptr((uintptr_t)((num)))));
   return;

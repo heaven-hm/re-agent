@@ -17,6 +17,7 @@
 
 void KnifeStab_Close(void)
 {
+  rt_native_method_enter(0x0046E200u, "KnifeStab_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0053fe84));
   return;
 

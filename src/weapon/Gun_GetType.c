@@ -17,5 +17,6 @@
 
 uint16_t Gun_GetType(void)
 {
+  rt_native_method_enter(0x00477BF0u, "Gun_GetType", 0u);
   return globalData_005be3c6;
 }

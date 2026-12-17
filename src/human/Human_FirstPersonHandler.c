@@ -17,6 +17,7 @@
 
 void Human_FirstPersonHandler(Human * h, int * msg)
 {
+  rt_native_method_enter(0x00460090u, "Human_FirstPersonHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   if ((*message == 0) || (*((char *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))) + 0xd9)))) == '\0')) {

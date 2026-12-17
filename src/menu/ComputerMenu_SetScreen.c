@@ -17,6 +17,7 @@
 
 void ComputerMenu_SetScreen(int arg1)
 {
+  rt_native_method_enter(0x0046B4E0u, "ComputerMenu_SetScreen", 1u, (uint64_t)(uint32_t)(arg1));
   uint32_t screen = (uint32_t)(arg1);
   int32_t intValue1;
 

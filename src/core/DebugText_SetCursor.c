@@ -17,6 +17,7 @@
 
 void DebugText_SetCursor(int x, int y)
 {
+  rt_native_method_enter(0x004E7B80u, "DebugText_SetCursor", 2u, (uint64_t)(uint32_t)(x), (uint64_t)(uint32_t)(y));
   uint32_t coordX = (uint32_t)(x);
   uint32_t coordY = (uint32_t)(y);
   if (globalData_00a5ea75 != '\0') {

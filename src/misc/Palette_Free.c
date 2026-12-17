@@ -17,6 +17,7 @@
 
 void Palette_Free(Palette * p)
 {
+  rt_native_method_enter(0x004B7D30u, "Palette_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
   uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
   RenderMode_Call(*param,globalData_00a84a40,param);
   return;

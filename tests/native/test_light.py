@@ -11,3 +11,6 @@ from tests.native_case_runner import check_native_file
 def test_src_light_Light_ResetFrame(h) -> None:
     check_native_file(h, 0x004DA8B0, "Light_ResetFrame", "src/light/Light_ResetFrame.c")
 
+
+def test_src_light_Light_Close(h) -> None:
+    check_native_file(h, 0x004DA8A0, "Light_Close", "src/light/Light_Close.c")
