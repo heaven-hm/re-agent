@@ -3,7 +3,7 @@
  *
  * Name      : Task_MoveAfter
  * Module    : qtask
- * Signature : void Task_MoveAfter(Task * arg1, Task * arg2)
+ * Signature : void Task_MoveAfter(Task * task, Task * after)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,17 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
 
-void Task_MoveAfter(Task * arg1, Task * arg2)
+void Task_MoveAfter(Task * task, Task * after)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  int32_t after = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  uint32_t uintValue1;
+  GuestTask *taskView = (GuestTask *)igi_ptr((uintptr_t)(task));
+  GuestTask *afterView = (GuestTask *)igi_ptr((uintptr_t)(after));
+  uint32_t parentAddress = afterView->parent;
 
-  uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((after + 0x14))));
-  Task_Unlink(((Task *)igi_ptr((uintptr_t)((task)))));
-  List_InsertBefore(((Node *)igi_ptr((uintptr_t)((after)))), ((Node *)igi_ptr((uintptr_t)((task)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x14)))) = uintValue1;
+  Task_Unlink((Task *)taskView);
+  List_InsertBefore((Node *)afterView, (Node *)taskView);
+  taskView->parent = parentAddress;
   return;
 
 }

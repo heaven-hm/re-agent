@@ -777,6 +777,25 @@ typedef struct GuestVehiclePart {
 } GuestVehiclePart;
 _Static_assert(offsetof(GuestVehiclePart, owner) == 0x130, "GuestVehiclePart.owner");
 
+/* task/tasktypes.h common Task header (0x20). */
+typedef struct GuestTask {
+    uint32_t next;                  /* 0x00 */
+    uint32_t prev;                  /* 0x04 */
+    uint32_t head;                  /* 0x08 */
+    uint32_t tail;                  /* 0x0C */
+    uint32_t tailpred;              /* 0x10 */
+    uint32_t parent;                /* 0x14 */
+    int32_t refs;                   /* 0x18 */
+    uint16_t type;                  /* 0x1C */
+    uint8_t pooled;                 /* 0x1E */
+    uint8_t unk1F;                  /* 0x1F */
+} GuestTask;
+_Static_assert(sizeof(GuestTask) == 0x20, "GuestTask");
+_Static_assert(offsetof(GuestTask, next) == 0x00, "GuestTask.next");
+_Static_assert(offsetof(GuestTask, prev) == 0x04, "GuestTask.prev");
+_Static_assert(offsetof(GuestTask, parent) == 0x14, "GuestTask.parent");
+_Static_assert(offsetof(GuestTask, type) == 0x1C, "GuestTask.type");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
