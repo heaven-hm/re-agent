@@ -17,6 +17,6 @@
 
 void Game_Quit(void)
 {
-                    // WARNING: Subroutine does not (void)(Crt_LongJmp((int32_t *)&globalData_0054f8e0,1)); return;
+                    // WARNING: non-returning Crt_LongJmp path; recovered C leaves the no-return longjmp unreachable.
 
 }

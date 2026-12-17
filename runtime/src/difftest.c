@@ -1,3 +1,5 @@
+#define _GNU_SOURCE
+
 /* Differential test engine comparing src/ C11 functions against retail IGI.EXE.
  *
  * Activated via IGI_DIFFTEST:

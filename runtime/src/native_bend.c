@@ -35,6 +35,13 @@
 #include "native.h"
 #include "recomp_gen.h"
 
+/* The minimal CI syntax-check header (build/gen/recomp_gen.h replaced by an
+ * empty stub) does not carry generated prototypes. These match the real
+ * recompiler-generated definitions and are compatible redeclarations when the
+ * full header is present. */
+uint64_t f_004D03D0(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax);
+uint64_t f_004A0340(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax);
+
 #if defined(__clang__)
 /* The guest rounds after every x87 operation: no fused multiply-add. */
 #pragma STDC FP_CONTRACT OFF

@@ -65,7 +65,7 @@ jobs:
         run: |
           SDL_CFLAGS=$(sdl2-config --cflags)
           mkdir -p /tmp/igi_gen
-          printf '#ifndef RECOMP_GEN_H\n#define RECOMP_GEN_H\n#include "recomp.h"\n#endif\n' > /tmp/igi_gen/recomp_gen.h
+          printf '#ifndef RECOMP_GEN_H\n#define RECOMP_GEN_H\n#include "recomp.h"\n#include "ci_f_protos.h"\n#endif\n' > /tmp/igi_gen/recomp_gen.h
           for f in runtime/src/*.c shim/src/*.c; do
             cc -std=c11 -c -Iruntime/include -Ishim/include -I/tmp/igi_gen $SDL_CFLAGS "$f" -o /tmp/igi_gen/obj.o
           done
