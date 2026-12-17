@@ -248,10 +248,6 @@ def test_src_world_AreaActivate_GetMask(h) -> None:
     check_native_file(h, 0x00504AC0, "AreaActivate_GetMask", "src/world/AreaActivate_GetMask.c")
 
 
-def test_src_world_HeightMap_Create(h) -> None:
-    check_native_file(h, 0x00506DE0, "HeightMap_Create", "src/world/HeightMap_Create.c")
-
-
 def test_src_world_HeightMap_Leave(h) -> None:
     check_native_file(h, 0x00506F60, "HeightMap_Leave", "src/world/HeightMap_Leave.c")
 

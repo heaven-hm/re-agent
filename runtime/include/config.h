@@ -55,8 +55,9 @@ typedef struct RuntimeConfig {
 
 extern RuntimeConfig g_rt_config;
 
-/* Load <game_dir>/igi.ini (or IGI_CONFIG, igi.ini in CWD, --config).  Returns 0
- * on success and -1 on a configuration error (message in g_rt_config.error). */
+/* Load <game_dir>/igi.ini (or IGI_CONFIG, $IGI_PATH/igi.ini, igi.ini in CWD,
+ * --config).  Returns 0 on success and -1 on a configuration error (message in
+ * g_rt_config.error). */
 int rt_config_load(const char *game_dir, const char *explicit_path);
 
 static inline RtExecMode rt_config_exec_mode(void)

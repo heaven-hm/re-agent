@@ -17,50 +17,25 @@
 
 void Config_AddDisplayMode(DisplayMode * arg1)
 {
-  int32_t mode = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * uintPtr1;
-  uint8_t byteValue2;
-  uint8_t * bytePtr3;
-  int32_t intValue4;
-  int32_t intValue5;
-  uint8_t * bytePtr6;
-  int32_t intValue7;
-  bool byteValue8;
+  uint32_t mode = igi_guest_addr(igi_ptr((uintptr_t)arg1));
+  int32_t count = *((int32_t *)igi_ptr((uintptr_t)((g_mem + 0x00567C90u))));
 
-  if ((((mode != -0x1c) && (0x27f < *((int32_t *)igi_ptr((uintptr_t)((mode + 4)))))) && (0x1df < *((int32_t *)igi_ptr((uintptr_t)((mode + 8))))))
-     && (intValue5 = 0, 0 < globalData_00567c90)) {
-    intValue7 = 0;
-    do {
-      bytePtr6 = &globalData_00567c98 + intValue7;
-      bytePtr3 = ((uint8_t *)igi_ptr((uintptr_t)((mode + 0x1c))));
-      do {
-        byteValue2 = *bytePtr3;
-        byteValue8 = byteValue2 < *bytePtr6;
-        if (byteValue2 != *bytePtr6) {
-label_004043f7:
-          intValue4 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
-          goto label_004043fc;
-        }
-        if (byteValue2 == 0) break;
-        byteValue2 = bytePtr3[1];
-        byteValue8 = byteValue2 < bytePtr6[1];
-        if (byteValue2 != bytePtr6[1]) goto label_004043f7;
-        bytePtr3 = bytePtr3 + 2;
-        bytePtr6 = bytePtr6 + 2;
-      } while (byteValue2 != 0);
-      intValue4 = 0;
-label_004043fc:
-      if (intValue4 == 0) {
-        uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((&globalData_00567d98 + *(int32_t *)((int32_t)&globalData_00568098 + intValue7) * 0xc + intValue7))));
-        *uintPtr1 = *((uint32_t *)igi_ptr((uintptr_t)((mode + 4))));
-        uintPtr1[1] = *((uint32_t *)igi_ptr((uintptr_t)((mode + 8))));
-        uintPtr1[2] = *((uint32_t *)igi_ptr((uintptr_t)((mode + 0x10))));
-        *(int32_t *)((int32_t)&globalData_00568098 + intValue7) = *(int32_t *)((int32_t)&globalData_00568098 + intValue7) + 1;
-      }
-      intValue5 = intValue5 + 1;
-      intValue7 = intValue7 + 0x404;
-    } while (intValue5 < globalData_00567c90);
+  if (mode == 0xFFFFFFE4u) return;
+  if (*((int32_t *)igi_ptr((uintptr_t)((g_mem + mode + 4u)))) < 0x280) return;
+  if (*((int32_t *)igi_ptr((uintptr_t)((g_mem + mode + 8u)))) < 0x1e0) return;
+  if (count <= 0) return;
+
+  for (int32_t i = 0, off = 0; i < count; i++, off += 0x404) {
+    const char *modeName = ((const char *)igi_ptr((uintptr_t)((g_mem + mode + 0x1Cu))));
+    const char *deviceName = ((const char *)igi_ptr((uintptr_t)((g_mem + 0x00567C98u + (uint32_t)off))));
+    if (strcmp(modeName, deviceName) != 0)
+      continue;
+
+    int32_t n = *((int32_t *)igi_ptr((uintptr_t)((g_mem + 0x00568098u + (uint32_t)off))));
+    uint32_t *out = ((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x00567D98u + (uint32_t)off + (uint32_t)n * 0xCu))));
+    out[0] = *((uint32_t *)igi_ptr((uintptr_t)((g_mem + mode + 4u))));
+    out[1] = *((uint32_t *)igi_ptr((uintptr_t)((g_mem + mode + 8u))));
+    out[2] = *((uint32_t *)igi_ptr((uintptr_t)((g_mem + mode + 0x10u))));
+    *((int32_t *)igi_ptr((uintptr_t)((g_mem + 0x00568098u + (uint32_t)off)))) = n + 1;
   }
-  return;
-
 }

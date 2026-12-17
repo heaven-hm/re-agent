@@ -14,6 +14,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install Python test dependencies
+        run: python3 -m pip install -r requirements.txt
+
       - name: Check tool and differential test syntax
         run: |
           python3 -m py_compile \
@@ -27,7 +30,14 @@ jobs:
             tests/emu.py \
             tests/test_active_catalog_parity.py \
             tests/test_modules_igire_style.py \
-            tests/test_live_engine_boot.py
+            tests/test_live_engine_boot.py \
+            tests/conftest.py \
+            tests/harness.py \
+            tests/fixtures/ammo_type.py \
+            tests/fixtures/task_system.py \
+            tests/fixtures/objects.py \
+            tests/helpers/assertions.py \
+            tests/modules/*.py
 
       - name: Check the reconstructed tree
         run: python3 tools/verify_sources.py

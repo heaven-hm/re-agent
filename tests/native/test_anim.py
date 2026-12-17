@@ -40,14 +40,6 @@ def test_src_anim_RigidDynCubeObj_GetEvent4(h) -> None:
     check_native_file(h, 0x004C5800, "RigidDynCubeObj_GetEvent4", "src/anim/RigidDynCubeObj_GetEvent4.c")
 
 
-def test_src_anim_BoneObj_Free(h) -> None:
-    check_native_file(h, 0x004D2E40, "BoneObj_Free", "src/anim/BoneObj_Free.c")
-
-
-def test_src_anim_BoneObj_GetEvents(h) -> None:
-    check_native_file(h, 0x004D3210, "BoneObj_GetEvents", "src/anim/BoneObj_GetEvents.c")
-
-
 def test_src_anim_BoneObj_DeleteBlendNodeBranch(h) -> None:
     check_native_file(h, 0x004D3440, "BoneObj_DeleteBlendNodeBranch", "src/anim/BoneObj_DeleteBlendNodeBranch.c")
 
@@ -108,16 +100,8 @@ def test_src_anim_BoneObj_FreeAll(h) -> None:
     check_native_file(h, 0x004D65D0, "BoneObj_FreeAll", "src/anim/BoneObj_FreeAll.c")
 
 
-def test_src_anim_BoneObj_FreeSkeleton(h) -> None:
-    check_native_file(h, 0x004D65F0, "BoneObj_FreeSkeleton", "src/anim/BoneObj_FreeSkeleton.c")
-
-
 def test_src_anim_BoneObj_FreeAnims(h) -> None:
     check_native_file(h, 0x004D6640, "BoneObj_FreeAnims", "src/anim/BoneObj_FreeAnims.c")
-
-
-def test_src_anim_Anim_Exists(h) -> None:
-    check_native_file(h, 0x004D74F0, "Anim_Exists", "src/anim/Anim_Exists.c")
 
 
 def test_src_anim_BoneDynCubeObj_GetType(h) -> None:

@@ -378,6 +378,16 @@ int rt_config_load(const char *game_dir, const char *explicit_path)
             path = candidate;
             loaded = 1;
         }
+        if (!loaded) {
+            const char *env_dir = getenv("IGI_PATH");
+            if (env_dir && *env_dir) {
+                snprintf(candidate, sizeof(candidate), "%s/igi.ini", env_dir);
+                if (file_exists(candidate)) {
+                    path = candidate;
+                    loaded = 1;
+                }
+            }
+        }
     }
 
     if (path && *path) {

@@ -49,7 +49,7 @@ That branch holds my per-address C exports, headers, evidence notes and catalogs
 
 Two rules keep the work honest:
 
-- **IGI-RE is used only as a function-name reference.** The EU v1.1 IGI-RE project ([neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) provides naming references only. Its C implementations, research, methods, structures and signatures are not the source of this project's recovered code. Candidate names are checked against the US retail executable before adoption.
+- **IGI-RE is a comparative reference.** The EU v1.1 IGI-RE project ([neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) is used only as a reference for function and method names, parameter and local variable names, signatures, types, structures, globals, and behavioural differences. The recovered C11 implementations in this repository remain the primary codebase. Any IGI-RE-derived correction must be independently verified against the US retail executable using Ghidra 12.2, Binary Ninja, and Unicorn differential testing.
 - **The runtime follows igi-recomp.** [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) shows how to run IGI on macOS and other systems with SDL and portable shims. This project carries that portable desktop runtime and its recompiler.
 
 ## Status
@@ -64,7 +64,7 @@ Two rules keep the work honest:
 
 - The **US retail v1.0** `IGI.EXE` (SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`) and its game folder. Other releases are not supported by this tree.
 - CMake 3.20 or later, Ninja and a C11 compiler.
-- Python 3 with `capstone` (used by the recompiler at configure time).
+- Python 3 with `capstone` (used by the recompiler at configure time), or install the shared Python test dependencies with `pip3 install -r requirements.txt`.
 - SDL2 and OpenGL. FFmpeg is optional and enables the AVI cutscenes.
 
 On macOS:
@@ -227,7 +227,7 @@ Over 95% of the code addresses coincide with the EU v1.1 build, which is why a s
 
 ## Comparison with the EU v1.1 retail build
 
-A second retail build (EU v1.1, dated 24/11/2000, SHA-256 `ae93669a027d30b5f3f6c311594d9676acd72788dd7283b359f328265f6c3289`) is close enough that its published symbol vocabulary is useful as a function-name reference. It is not the source of this project's recovered C implementations. Every adopted external name must pass verification against the US executable.
+A second retail build (EU v1.1, dated 24/11/2000, SHA-256 `ae93669a027d30b5f3f6c311594d9676acd72788dd7283b359f328265f6c3289`) is close enough that its published symbol vocabulary is useful as a comparative reference. It is not the source of this project's recovered C implementations. Every adopted external name or semantic correction must pass verification against the US executable using Ghidra 12.2, Binary Ninja, and Unicorn differential testing.
 
 | Property | This tree (US v1.0) | EU v1.1 |
 | --- | --- | --- |
@@ -253,7 +253,18 @@ cmake --build build --target check
 
 # Differential testing of active src/ C11 functions + live boot against US retail IGI.EXE.
 cmake --build build --target difftest
+
+# Regenerate the per-active-C11-native tests in tests/native.
+python3 tools/gen_native_tests.py
 ```
+
+The test tree follows an IGI-RE-style layout:
+
+- `tests/native/` — generated differential tests, one per active C11 native function file.
+- `tests/modules/` — module-level behavioural tests.
+- `tests/fixtures/` — reusable game-state builders.
+- `tests/helpers/` — shared assertions and memory helpers.
+- A full pytest run writes `build/reports/test_report.json`, summarizing active native functions, generated native tests, passed/failed/skipped counts, module tests, runtime tests, and the unverified test list.
 
 The executable target is described in [Running the game](#running-the-game).
 
@@ -300,7 +311,7 @@ The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
 ## Thanks
 
 - HenryKun55's [igi-recomp](https://github.com/HenryKun55/igi-recomp) for the portable macOS runtime, SDL/OpenGL shims and x86-to-C recompiler; the `runtime/`, `shim/` and `tools/recomp/` folders are adapted from it.
-- The IGI-RE project [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE) for reference function names only; its implementations and methods are not used as the source of the recovered C code.
+- The IGI-RE project [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE) as a comparative reference for names, parameters, locals, signatures, types, structures, globals, and behavioural differences; its implementations are not the source of the recovered C code.
 - The Ghidra, Binary Ninja, SDL and C11 compiler projects this work stands on.
 
 ## License

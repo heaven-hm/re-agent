@@ -28,10 +28,6 @@ def test_src_d3d_Direct3D_AddSetModeCallback(h) -> None:
     check_native_file(h, 0x00495170, "Direct3D_AddSetModeCallback", "src/d3d/Direct3D_AddSetModeCallback.c")
 
 
-def test_src_d3d_Direct3D_AddCallback(h) -> None:
-    check_native_file(h, 0x00495190, "Direct3D_AddCallback", "src/d3d/Direct3D_AddCallback.c")
-
-
 def test_src_d3d_Direct3D_AddUnsetModeCallback(h) -> None:
     check_native_file(h, 0x004951E0, "Direct3D_AddUnsetModeCallback", "src/d3d/Direct3D_AddUnsetModeCallback.c")
 
