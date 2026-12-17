@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_SetPitch
  * Module    : sound
- * Signature : void SoundDefGraph_SetPitch(SoundDefGraph * s, const float * v)
+ * Signature : void SoundDefGraph_SetPitch(SoundDefGraph * soundDef, const float * value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
 
-void SoundDefGraph_SetPitch(SoundDefGraph * s, const float * v)
+void SoundDefGraph_SetPitch(SoundDefGraph * soundDef, const float * value)
 {
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x34)))) = *vector;
+  GuestSoundDefGraph *self = (GuestSoundDefGraph *)igi_ptr((uintptr_t)(soundDef));
+  self->pitch = *(const float *)igi_ptr((uintptr_t)(value));
   return;
 
 }
