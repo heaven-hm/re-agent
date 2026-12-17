@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "menu.h"
+#include "../us_guest_types.h"
 
 void MenuManager_Resume(MenuManager * mm)
 {
-  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x28)))) = 2;
+  GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(mm));
+  self->state = 2;
   return;
 
 }

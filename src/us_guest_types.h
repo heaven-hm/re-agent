@@ -813,6 +813,25 @@ _Static_assert(offsetof(GuestFlow, request) == 0x2C, "GuestFlow.request");
 _Static_assert(offsetof(GuestFlow, renders) == 0x38, "GuestFlow.renders");
 _Static_assert(offsetof(GuestFlow, fps) == 0x3C, "GuestFlow.fps");
 
+/* Partial menu/menutypes.h MenuManager view for simple state/input handlers. */
+typedef struct GuestMenuManager {
+    uint8_t prefix0[0x28];
+    int32_t state;                  /* 0x28 */
+    uint8_t unk2C[0xD0 - 0x2C];
+    int32_t drawFade;               /* 0xD0 */
+    uint8_t unkD4[0x26C2 - 0xD4];
+    uint8_t inputEnabled;           /* 0x26C2 */
+    uint8_t idleTimeout;            /* 0x26C3 */
+    uint8_t busy;                   /* 0x26C4 */
+    uint8_t unk26C5[0x27CC - 0x26C5];
+    uint8_t input;                  /* 0x27CC: embedded MenuInput */
+} GuestMenuManager;
+_Static_assert(offsetof(GuestMenuManager, state) == 0x28, "GuestMenuManager.state");
+_Static_assert(offsetof(GuestMenuManager, drawFade) == 0xD0, "GuestMenuManager.drawFade");
+_Static_assert(offsetof(GuestMenuManager, inputEnabled) == 0x26C2, "GuestMenuManager.inputEnabled");
+_Static_assert(offsetof(GuestMenuManager, busy) == 0x26C4, "GuestMenuManager.busy");
+_Static_assert(offsetof(GuestMenuManager, input) == 0x27CC, "GuestMenuManager.input");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
