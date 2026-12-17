@@ -1,3 +1,5 @@
+#define _GNU_SOURCE
+
 /* Loads IGI.exe into guest memory, wires imports to host thunks, and runs it. */
 #include "native.h"
 #include "runtime.h"
