@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_UnlockPitch
  * Module    : human
- * Signature : void HumanView_UnlockPitch(HumanView * v)
+ * Signature : void HumanView_UnlockPitch(HumanView * view)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void HumanView_UnlockPitch(HumanView * v)
+void HumanView_UnlockPitch(HumanView * view)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((vector + 0x138)))) = 0;
+  GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
+  self->unk138 = 0;
   return;
 
 }
