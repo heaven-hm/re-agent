@@ -365,7 +365,21 @@ typedef struct GuestHuman {
     uint8_t deadState;              /* 0x33C */
     uint8_t crouch;                 /* 0x33D */
     uint8_t unk33E[2];
-    uint8_t ammoWeaponsView[0x510 - 0x340];
+    int32_t ammo[0x61];             /* 0x340 */
+    uint32_t weapons[3];            /* 0x4C4 */
+    uint8_t weaponReady;            /* 0x4D0 */
+    uint8_t fire;                   /* 0x4D1 */
+    uint8_t altFire;                /* 0x4D2 */
+    uint8_t fired;                  /* 0x4D3 */
+    float aimError;                 /* 0x4D4 */
+    uint8_t grenadeTicking;         /* 0x4D8 */
+    uint8_t unk4D9[3];
+    int32_t grenadeFuse;            /* 0x4DC */
+    int32_t cookTime;               /* 0x4E0 */
+    int32_t grenadeSound;           /* 0x4E4 */
+    int32_t meleeCount;             /* 0x4E8 */
+    uint32_t view;                  /* 0x4EC: guest pointer (HumanView *) */
+    uint8_t camAndRot[0x510 - 0x4F0];
     uint8_t frozenView;             /* 0x510 */
     uint8_t unk511[0x52C - 0x511];
     uint8_t exactMotion;            /* 0x52C: IGI-RE labels this deltaScaled */
@@ -394,6 +408,9 @@ _Static_assert(offsetof(GuestHuman, inputLocked) == 0x250, "GuestHuman.inputLock
 _Static_assert(offsetof(GuestHuman, state) == 0x2FC, "GuestHuman.state");
 _Static_assert(offsetof(GuestHuman, deadState) == 0x33C, "GuestHuman.deadState");
 _Static_assert(offsetof(GuestHuman, crouch) == 0x33D, "GuestHuman.crouch");
+_Static_assert(offsetof(GuestHuman, ammo) == 0x340, "GuestHuman.ammo");
+_Static_assert(offsetof(GuestHuman, weapons) == 0x4C4, "GuestHuman.weapons");
+_Static_assert(offsetof(GuestHuman, view) == 0x4EC, "GuestHuman.view");
 _Static_assert(offsetof(GuestHuman, frozenView) == 0x510, "GuestHuman.frozenView");
 _Static_assert(offsetof(GuestHuman, exactMotion) == 0x52C, "GuestHuman.exactMotion");
 _Static_assert(offsetof(GuestHuman, look) == 0x64C, "GuestHuman.look");

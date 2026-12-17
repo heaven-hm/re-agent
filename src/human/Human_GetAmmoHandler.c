@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetAmmoHandler
  * Module    : human
- * Signature : void Human_GetAmmoHandler(Human * h, void ** arg2)
+ * Signature : void Human_GetAmmoHandler(Human * human, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void Human_GetAmmoHandler(Human * h, void ** arg2)
+void Human_GetAmmoHandler(Human * human, void ** outParams)
 {
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  *out = human + 0x340;
+  GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  *out = (uint32_t)igi_guest_addr(self->ammo);
   return;
 
 }
