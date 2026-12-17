@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_CleanupList
  * Module    : human
- * Signature : uint32_t HumanCamera_CleanupList(int32_t param1)
+ * Signature : uint32_t HumanCamera_CleanupList(int32_t cameraAddress)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,9 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-uint32_t HumanCamera_CleanupList(int32_t param1)
+uint32_t HumanCamera_CleanupList(int32_t cameraAddress)
 {
-  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x68)))) = 0;
+  GuestHumanCamera *self = (GuestHumanCamera *)igi_ptr((uintptr_t)(cameraAddress));
+  self->ref = 0;
   return 0;
 }

@@ -118,7 +118,10 @@ _Static_assert(offsetof(GuestHeightMap, children) == 0xFC, "GuestHeightMap.child
  * offsets. Fields before the camera tail are left as an opaque prefix until a
  * native implementation needs them. */
 typedef struct GuestHumanCamera {
-    uint8_t prefix[0x108];
+    uint8_t task_prefix[0x68];
+    uint32_t ref;           /* guest pointer (Task **) at 0x68 */
+    int32_t unk6C;          /* 0x6C */
+    uint8_t middle_prefix[0x98];
     float pitch;
     float yaw;
     float dist;
@@ -129,10 +132,15 @@ typedef struct GuestHumanCamera {
     uint32_t flags;
 } GuestHumanCamera;
 _Static_assert(sizeof(GuestHumanCamera) == 0x128, "GuestHumanCamera");
+_Static_assert(offsetof(GuestHumanCamera, ref) == 0x68, "GuestHumanCamera.ref");
+_Static_assert(offsetof(GuestHumanCamera, unk6C) == 0x6C, "GuestHumanCamera.unk6C");
 _Static_assert(offsetof(GuestHumanCamera, pitch) == 0x108, "GuestHumanCamera.pitch");
 _Static_assert(offsetof(GuestHumanCamera, yaw) == 0x10C, "GuestHumanCamera.yaw");
 _Static_assert(offsetof(GuestHumanCamera, dist) == 0x110, "GuestHumanCamera.dist");
 _Static_assert(offsetof(GuestHumanCamera, target) == 0x114, "GuestHumanCamera.target");
+_Static_assert(offsetof(GuestHumanCamera, index) == 0x118, "GuestHumanCamera.index");
+_Static_assert(offsetof(GuestHumanCamera, savedIndex) == 0x11C, "GuestHumanCamera.savedIndex");
+_Static_assert(offsetof(GuestHumanCamera, savedRef) == 0x120, "GuestHumanCamera.savedRef");
 _Static_assert(offsetof(GuestHumanCamera, flags) == 0x124, "GuestHumanCamera.flags");
 
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */

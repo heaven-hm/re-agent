@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_ThirdPersonEnter
  * Module    : human
- * Signature : void HumanCamera_ThirdPersonEnter(HumanCamera * c)
+ * Signature : void HumanCamera_ThirdPersonEnter(HumanCamera * camera)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void HumanCamera_ThirdPersonEnter(HumanCamera * c)
+void HumanCamera_ThirdPersonEnter(HumanCamera * camera)
 {
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((count + 0x110)))) = 0x44800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((count + 0x108)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((count + 0x10c)))) = 0;
+  GuestHumanCamera *self = (GuestHumanCamera *)igi_ptr((uintptr_t)(camera));
+  self->dist = 1024.0f;
+  self->pitch = 0.0f;
+  self->yaw = 0.0f;
   return;
-
 }
