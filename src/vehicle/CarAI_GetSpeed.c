@@ -44,7 +44,7 @@ long double CarAI_GetSpeed(CarAI * ai)
 
   apdStack_a8[5] = aiState;
   apdStack_a8[4] = (double *)0x4255b7;
-  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)((CarAI *)0));
+  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)(ai));
   apdStack_a8[3] = (double *)0x4255c2;
   apdStack_a8[4] = aiState + 6;
   type = PatrolRoute_Current((PatrolRoute *)(uintptr_t)((PatrolRoute *)0));

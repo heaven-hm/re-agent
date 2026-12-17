@@ -42,7 +42,7 @@ void PolyList_SetLightsCB(void)
   if (0 < globalData_00b041e8) {
     do {
       afStack_68[0] = 4.2039e-45;
-      intValue2 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00b041e4 + intValue3 * 4)) * globalData_00b041f0;
+      intValue2 = *(int32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00b041e4) + (intValue3 * 4))))) * globalData_00b041f0;
       afStack_68[1] = globalData_00bcabec * *(float *)(uintptr_t)(int64_t)((intValue2 + 0xc + globalData_00b041e0));
       afStack_68[2] = globalData_00bcabec * *(float *)(uintptr_t)(int64_t)((intValue2 + 0x10 + globalData_00b041e0));
       floatPtr1 = (float *)(uintptr_t)(int64_t)((intValue2 + globalData_00b041e0));

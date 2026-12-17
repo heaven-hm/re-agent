@@ -24,14 +24,14 @@ void Heli_Delete(Heli * h)
   world = Game_GetWorld(handle);
   DynCube_Remove(world);
   world = Game_GetTaskList3();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((world)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((world)))))))), ((void *)igi_ptr((uintptr_t)((h)))));
   QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((handle + 0x748)))))))));
   Heli_StopSound(((Heli *)igi_ptr((uintptr_t)((handle)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((handle + 0x758)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((handle + 0x7a8)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((handle + 0x7f8)))));
   world = Game_GetTaskList4();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((world)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((world)))))))), ((void *)igi_ptr((uintptr_t)((h)))));
   AIDetection_RemoveRefs(((AIDetection *)igi_ptr((uintptr_t)((handle + 0x8c0)))));
   return;
 

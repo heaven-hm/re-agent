@@ -17,6 +17,6 @@
 
 uint32_t Anim_PlayNow(uint32_t object, uint32_t track, uint32_t itemId, uint32_t flags)
 {
-  Anim_Play(object,track,itemId,flags,0);
+  Anim_Play(((void *)igi_ptr((uintptr_t)(object))),track,itemId,flags,0);
   return 0;
 }

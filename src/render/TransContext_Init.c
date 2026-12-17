@@ -21,7 +21,7 @@ void TransContext_Init(void)
 
   TransContext_Invalidate();
   globalData_00543a68 = Primitive_Register(((const char *)igi_ptr((uintptr_t)((string_TransContextPrimitive_00543a9c)))));
-  RenderMode_ForEach(TransContext_RegisterModeCB,0);
+  RenderMode_ForEach(((void *)igi_ptr((uintptr_t)(TransContext_RegisterModeCB))),0);
   globalData_006e5ba4 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_SetActiveTransContext_00543a84)))));
   globalData_006e5ba8 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_SetNearClippingPlane_00543a6c)))));
   TransContext_SetAutoNear((int)(1));

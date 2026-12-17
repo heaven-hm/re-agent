@@ -28,8 +28,8 @@ void FlatLayer_Create(FlatLayer * l)
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x260)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x264)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x268)))) = 0x3f800000;
-  Game_DataSymbolLoad(length + 0x48,&globalData_00567c74);
-  Game_DataSymbolLoad(length + 0x148,&globalData_00567c74);
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(length + 0x48))),&globalData_00567c74);
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(length + 0x148))),&globalData_00567c74);
   return;
 
 }

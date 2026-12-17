@@ -23,9 +23,9 @@ void ComputerHilight_Create(ComputerHilight * h)
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x88)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x290)))) = 0;
-  Game_DataSymbolLoad(handle + 0x294,string_MARKER_NONE_0053f6b4);
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(handle + 0x294))),string_MARKER_NONE_0053f6b4);
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x2b4)))) = 0xffffffff;
-  Game_DataSymbolLoad(handle + 0x2b8,string_MARKER_COLOR_NONE_0053f694);
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(handle + 0x2b8))),string_MARKER_COLOR_NONE_0053f694);
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x2d8)))) = 0xffffffff;
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x2dc)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x3dc)))) = 0;

@@ -18,7 +18,7 @@
 void ParamEnum_Init(ParamEnum * e)
 {
   uint32_t entry = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((e)))));
-  ParamEnum_Setup(entry,ParamEnum_ForEachConstant);
+  ParamEnum_Setup(((void *)igi_ptr((uintptr_t)(entry))),ParamEnum_ForEachConstant);
   return;
 
 }

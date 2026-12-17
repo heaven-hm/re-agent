@@ -305,11 +305,122 @@ def detect_return_mask(fn) -> str:
     return ""
 
 
-def wrap_guest_pointer_casts(body: str) -> str:
+def _ctype_is_pointer(ctype: str) -> bool:
+    t = re.sub(r"\b(?:const|volatile)\b", " ", ctype).strip()
+    if "*" in t or t in PTR_TYPES:
+        return True
+    return False
+
+
+def _call_arg_spans(body: str, open_idx: int, close_idx: int) -> list[tuple[int, int]]:
+    spans: list[tuple[int, int]] = []
+    depth = 0
+    start = open_idx + 1
+    for k in range(open_idx + 1, close_idx + 1):
+        c = body[k] if k < close_idx else ","
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        if c == "," and depth == 0:
+            s, e = start, k
+            while s < e and body[s].isspace():
+                s += 1
+            while e > s and body[e - 1].isspace():
+                e -= 1
+            if e > s:
+                spans.append((s, e))
+            start = k + 1
+    return spans
+
+
+def _body_pointer_vars(body: str, own_params) -> set[str]:
+    names: set[str] = set()
+    for ptype, pname in own_params or []:
+        if _ctype_is_pointer(ptype):
+            names.add(pname)
+    for line in body.splitlines():
+        s = line.strip()
+        if not s.endswith(";") or "(" in s or "=" in s:
+            continue
+        m = re.match(r"^([A-Za-z_][\w\s\*]*?)\s*\b([A-Za-z_]\w*)\s*(\[[^\]]*\])?\s*;$", s)
+        if not m:
+            continue
+        if _ctype_is_pointer(m.group(1)) or m.group(3):
+            names.add(m.group(2))
+    return names
+
+
+def _needs_pointer_wrap(expr: str, pointer_vars: set[str]) -> bool:
+    a = expr.strip()
+    if not a:
+        return False
+    if a in ("0", "0u", "0U", "0L", "0UL", "NULL"):
+        return False
+    if "igi_ptr" in a or "igi_guest_ptr" in a:
+        return False
+    if a.startswith(("&", '"', "'")):
+        return False
+    if re.fullmatch(r"\(\s*[A-Za-z_][\w\s]*\*\s*\)\s*(?:0|0x0|0[uUlL]*|NULL)", a):
+        return False
+    if re.fullmatch(r"[A-Za-z_]\w*", a) and a in pointer_vars:
+        return False
+    return True
+
+
+def wrap_implicit_pointer_call_args(body: str, callee_sigs: dict, own_params) -> str:
+    """Wrap scalar guest-address expressions passed to pointer parameters.
+
+    Ghidra/BinaryNinja sometimes omits an explicit `(T *)` cast at call sites
+    that take a pointer, leaving e.g. `Sound_HashName(section + 0x70)`.  The
+    generated C would then pass a 32-bit guest address as a 64-bit host pointer
+    and fault on dereference.  Wrap those arguments through igi_ptr() so direct
+    active-to-active calls receive a host pointer and trampoline calls mirror or
+    forward it correctly.
+    """
+    pointer_vars = _body_pointer_vars(body, own_params)
+    call_pat = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z_]\w*)\s*\(")
+    while True:
+        changed = False
+        for m in call_pat.finditer(body):
+            name = m.group(1)
+            sig = callee_sigs.get(name)
+            if not sig:
+                continue
+            _, _ret, params, _p = sig
+            if not params:
+                continue
+            open_idx = body.find("(", m.start())
+            close_idx = matching_paren(body, open_idx)
+            if close_idx < 0:
+                continue
+            spans = _call_arg_spans(body, open_idx, close_idx)
+            for idx, (st, en) in enumerate(spans):
+                if idx >= len(params):
+                    break
+                ptype, _pn = params[idx]
+                if not _ctype_is_pointer(ptype):
+                    continue
+                arg = body[st:en]
+                if not _needs_pointer_wrap(arg, pointer_vars):
+                    continue
+                new = f"((void *)igi_ptr((uintptr_t)({arg})))"
+                body = body[:st] + new + body[en:]
+                changed = True
+                break
+            if changed:
+                break
+        if not changed:
+            return body
+
+
+def wrap_guest_pointer_casts(body: str, callee_sigs: dict | None = None, own_params=None) -> str:
     """Wrap `(Type *)expr` casts through `igi_ptr((uintptr_t)(expr))` idempotently.
 
     After wrapping an outer cast, scanning continues inside its operand so
-    nested casts (e.g. `*(T *)(*(U *)(p) + n)`) are wrapped as well.
+    nested casts (e.g. `*(T *)(*(U *)(p) + n)`) are wrapped as well.  When
+    callee_sigs is given, also wrap implicit integer-to-pointer arguments at
+    call sites (see wrap_implicit_pointer_call_args).
     """
     prefix = "igi_ptr((uintptr_t)("
     position = 0
@@ -354,6 +465,8 @@ def wrap_guest_pointer_casts(body: str) -> str:
                 position = open_idx + 1 + len(cast_str) + len(prefix)
                 continue
         position = open_idx + 1
+    if callee_sigs:
+        body = wrap_implicit_pointer_call_args(body, callee_sigs, own_params)
     return body
 
 
@@ -741,7 +854,7 @@ def main() -> int:
         head_inc, rest = txt[:inc_pos], txt[inc_pos:]
         inc_line, _, func_code = rest.partition("\n")
         sig_part, sep, body_part = func_code.partition("\n{")
-        wrapped_body = wrap_guest_pointer_casts("{" + body_part)
+        wrapped_body = wrap_guest_pointer_casts("{" + body_part, parsed_by_name, params)
         new_txt = head_inc + inc_line + "\n" + sig_part + "\n" + wrapped_body
         if new_txt != txt:
             p.write_text(new_txt)

@@ -48,7 +48,7 @@ long double CarAI_GetChaseSpeed(CarAI * ai)
 
   stackDoublePtr_94 = (double *)aiState;
   position = (double *)0x425916;
-  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)((CarAI *)0));
+  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)(ai));
   position = *(double **)(aiState + 0x68);
   node = &localVar_50;
   stackDoublePtr_a0 = (double *)0x425926;

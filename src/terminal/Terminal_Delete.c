@@ -23,7 +23,7 @@ void Terminal_Delete(Terminal * t)
   int32_t deactivateEvent;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(t));
   type = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(task);
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(task));

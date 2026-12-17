@@ -55,7 +55,7 @@ void * ExplosionSmoke_Emit(ExplosionSmoke * s, int arg2, float * arg3, float arg
   floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(random));
   random = Game_GetRandom();
   floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(random));
-  Particle2D_Add((Particle2DTask *)(uintptr_t)((Particle2DTask *)(world)), (const Vec3d *)(uintptr_t)((const Vec3d *)(text + 0x28)), (const float *)(uintptr_t)((const float *)(&localVar_c)), (float)((float)(psize)), (float)((float)((float)(((long double)0.5 - floatValue3) * (long double)0.018849557))), (float)((float)0), (float)((float)0), (int)((int)0), (int)((int)0));
+  Particle2D_Add((Particle2DTask *)(uintptr_t)((Particle2DTask *)(world)), (const Vec3d *)(uintptr_t)((const Vec3d *)(text + 0x28)), (const float *)(uintptr_t)((const float *)(&localVar_c)), (float)((float)(psize)), (float)((float)((float)(((long double)0.5 - floatValue3) * (long double)0.018849557))), (float)((float)0), (float)((float)0), (int)(a5), (int)(a6));
   return (void *)igi_guest_ptr((uint32_t)(world));
 
 }

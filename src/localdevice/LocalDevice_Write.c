@@ -23,7 +23,7 @@ int LocalDevice_Write(int arg1, LocalFile * f, const void * buf, int arg4)
   int32_t size = (int32_t)(arg4);
   int32_t intValue1;
 
-  intValue1 = crt_fwrite(buffer,1,size,*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))));
+  intValue1 = crt_fwrite(((void *)igi_ptr((uintptr_t)(buffer))),1,size,*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))));
   if (intValue1 < size) {
     *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x9c)))) = 1;
   }

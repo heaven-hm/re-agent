@@ -18,7 +18,7 @@
 void QscGen_WriteNewline(void * f)
 {
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
-  File_Write(filePtr,&globalData_00546db4,1);
+  File_Write(((void *)igi_ptr((uintptr_t)(filePtr))),&globalData_00546db4,1);
   return;
 
 }

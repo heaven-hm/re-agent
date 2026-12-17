@@ -18,7 +18,7 @@
 void QvmDis_OpPlain(QvmDis * d)
 {
   uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
-  File_Write(*data,&globalData_00534364,2);
+  File_Write(((void *)igi_ptr((uintptr_t)(*data))),&globalData_00534364,2);
   data[2] = data[2] + 1;
   return;
 

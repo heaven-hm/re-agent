@@ -22,7 +22,7 @@ void OffscreenBufferSprite_Draw(OffscreenSprite * s)
     OffscreenBufferSprite_RenderRect(((OffscreenSprite *)igi_ptr((uintptr_t)((text)))));
     return;
   }
-  OffscreenBufferSprite_RenderSprite(((OffscreenSprite *)igi_ptr((uintptr_t)(((OffscreenSprite *)0)))));
+  OffscreenBufferSprite_RenderSprite(s);
   return;
 
 }

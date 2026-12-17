@@ -23,7 +23,7 @@ void Gun_DeleteHandler(Gun * g)
   uint32_t listeners;
 
   listeners = Camera_GetListeners();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(listeners)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(listeners)), (void *)(uintptr_t)(g));
   Gun_RemoveFromWorld((Gun *)(uintptr_t)(group));
   if (**(int32_t **)(group + 0x130) != 0) {
     GunShot_Release((GunShot *)(uintptr_t)(**(int32_t **)(group + 0x130)), (int)(1));

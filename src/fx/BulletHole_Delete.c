@@ -26,11 +26,11 @@ void BulletHole_Delete(BulletHole * bh)
   globalData_005c1110 = globalData_005c1110 + -1;
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((behavior + 0xe134)))) + globalData_005c111c))));
   if (intValue1 != globalData_005c1110) {
-    intValue4 = *((int32_t *)igi_ptr((uintptr_t)((globalData_005c110c + globalData_005c1110 * 4)))) * globalData_005c1118 + globalData_005c1108;
-    uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((globalData_005c110c + intValue1 * 4))));
+    intValue4 = *((int32_t *)igi_ptr((uintptr_t)((((uint32_t *)(((uint8_t *)igi_ptr((uintptr_t)((globalData_005c110c)))) + (globalData_005c1110 * 4))))))) * globalData_005c1118 + globalData_005c1108;
+    uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((((uint32_t *)(((uint8_t *)igi_ptr((uintptr_t)((globalData_005c110c)))) + (intValue1 * 4)))))));
     intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_005c111c + intValue4))));
-    *((uint32_t *)igi_ptr((uintptr_t)((globalData_005c110c + intValue1 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_005c110c + intValue3 * 4))));
-    *((uint32_t *)igi_ptr((uintptr_t)((globalData_005c110c + intValue3 * 4)))) = uintValue2;
+    *((uint32_t *)igi_ptr((uintptr_t)((((uint32_t *)(((uint8_t *)igi_ptr((uintptr_t)((globalData_005c110c)))) + (intValue1 * 4))))))) = *((uint32_t *)igi_ptr((uintptr_t)((((uint32_t *)(((uint8_t *)igi_ptr((uintptr_t)((globalData_005c110c)))) + (intValue3 * 4)))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((((uint32_t *)(((uint8_t *)igi_ptr((uintptr_t)((globalData_005c110c)))) + (intValue3 * 4))))))) = uintValue2;
     *((int32_t *)igi_ptr((uintptr_t)((globalData_005c111c + intValue4)))) = intValue1;
   }
   return;

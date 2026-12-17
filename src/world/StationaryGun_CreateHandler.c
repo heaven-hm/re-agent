@@ -26,7 +26,7 @@ void StationaryGun_CreateHandler(StatGun * o)
   long double radius;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(o));
   taskList0 = Game_GetWorld(object,0);
   RigidDynCubeObj_Init(taskList0);
   *(uint32_t *)(object + 0x100) = 0;

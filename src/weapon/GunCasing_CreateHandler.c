@@ -24,7 +24,7 @@ void GunCasing_CreateHandler(GunCasing * c)
   RigidDynCubeObj_Init(world);
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0xec)))) = 0;
   world = Game_GetWorld(count,0);
-  DynCube_ListAdd(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)(((DynCubeObj *)0)))), (int)((int)0));
+  DynCube_ListAdd(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((c)))), (int)((int)0));
   return;
 
 }

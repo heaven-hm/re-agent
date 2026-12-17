@@ -21,7 +21,7 @@ void M203_DeleteHandler(M203 * g)
   uint32_t cutsceneList;
 
   cutsceneList = Game_GetCutsceneList();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(cutsceneList)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(cutsceneList)), (void *)(uintptr_t)(g));
   cutsceneList = Game_GetWorld(group);
   DynCube_Remove(cutsceneList);
   if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x114)))) != 0) {

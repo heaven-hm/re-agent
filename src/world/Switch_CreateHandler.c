@@ -37,7 +37,7 @@ void Switch_CreateHandler(Switch * s)
   stackUint_8 = 0;
   stackUint_4 = 0;
   taskList0 = Game_GetTaskList0();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(s));
   RigidDynCubeObj_Init(globalData_00a44344,text,0);
   if (*(float *)(text + 0x9c) <= *(float *)(text + 0xa0)) {
     floatValue1 = *(float *)(text + 0xa0);

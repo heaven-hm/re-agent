@@ -26,7 +26,7 @@ void Human_CreateHandler(Human * h)
   QTaskList_Add((QTaskList *)(uintptr_t)(globalData_005bdc24), (void *)(uintptr_t)(human));
   AIDetection_Add((void *)(uintptr_t)(human));
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(h));
   HumanCamera_AddHuman((Task *)(uintptr_t)(human));
   Human_Reset((Human *)(uintptr_t)(human));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0xe0)))) = 0;

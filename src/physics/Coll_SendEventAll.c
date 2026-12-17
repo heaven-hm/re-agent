@@ -21,7 +21,7 @@ uint32_t Coll_SendEventAll(uint32_t task, uint32_t slot, uint32_t arg, uint32_t 
 
   intValue1 = 0;
   do {
-    Coll_SendEvent(task,slot,arg,param,mask,intValue1);
+    Coll_SendEvent(task,slot,arg,((void *)igi_ptr((uintptr_t)(param))),mask,intValue1);
     intValue1 = intValue1 + 1;
   } while (intValue1 < 6);
   return 0;

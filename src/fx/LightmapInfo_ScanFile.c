@@ -21,7 +21,7 @@ void LightmapInfo_ScanFile(ScanEntry * e)
   int32_t intValue1;
 
   if (*((char *)igi_ptr((uintptr_t)((entry + 2)))) == '\0') {
-    intValue1 = Crt_StringSearch(*entry,globalData_00a83b24);
+    intValue1 = Crt_StringSearch(((void *)igi_ptr((uintptr_t)(*entry))),((void *)igi_ptr((uintptr_t)(globalData_00a83b24))));
     if (intValue1 != 0) {
       globalData_00a83978 = 1;
     }

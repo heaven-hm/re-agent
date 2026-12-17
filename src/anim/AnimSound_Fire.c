@@ -25,14 +25,14 @@ void AnimSound_Fire(Task * t, AnimSoundFire * f)
   intValue2 = filePtr[1];
   if (*((char *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) == '\0') {
     dynamic = Level_GetDynamic();
-    intValue2 = Sound_Play(dynamic,intValue2);
+    intValue2 = Sound_Play(dynamic,((void *)igi_ptr((uintptr_t)(intValue2))));
     if (intValue2 != 0) {
       Sound_SetPos(((Task *)igi_ptr((uintptr_t)((intValue2)))), ((Vec3d *)igi_ptr((uintptr_t)((filePtr[2])))));
       return;
     }
   }
   else {
-    Sound_Play(*filePtr,intValue2);
+    Sound_Play(*filePtr,((void *)igi_ptr((uintptr_t)(intValue2))));
   }
   return;
 

@@ -18,7 +18,7 @@
 void QscGen_WriteIndent(void * f)
 {
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
-  File_Write(filePtr,&globalData_00a442d0,0x14);
+  File_Write(((void *)igi_ptr((uintptr_t)(filePtr))),&globalData_00a442d0,0x14);
   return;
 
 }

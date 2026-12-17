@@ -22,7 +22,7 @@ void Switch_DeleteHandler(Switch * s)
   int32_t deactivateEvent;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(s));
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(text));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();

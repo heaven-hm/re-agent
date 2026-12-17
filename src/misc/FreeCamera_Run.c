@@ -22,7 +22,7 @@ void FreeCamera_Run(FreeCamera * c)
 
   if (*((char *)igi_ptr((uintptr_t)((count + 0x84)))) != '\0') {
     frame = Screen_GetFrame();
-    Camera_Set(*((uint32_t *)igi_ptr((uintptr_t)((count + 0x88)))),count + 0x48,count + 0x20,
+    Camera_Set(*((uint32_t *)igi_ptr((uintptr_t)((count + 0x88)))),((void *)igi_ptr((uintptr_t)(count + 0x48))),((void *)igi_ptr((uintptr_t)(count + 0x20))),
                        *((uint32_t *)igi_ptr((uintptr_t)((count + 0x60)))),0x3f800000,0x42c80000,frame);
   }
   return;

@@ -23,11 +23,11 @@ void Mine_Create(Mine * m, void * arg2)
   uint32_t type;
 
   taskList1 = Game_GetTaskList1();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)(m));
   taskList1 = Mine_GetList();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)(m));
   taskList1 = Game_GetCutsceneList();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)(m));
   type = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(matrix,arg);
   ExplodeObject_Setup(matrix,0x3f800000,0x40000000,0,0x3f800000,0,5,1,string_explo_proxy_0054063c);

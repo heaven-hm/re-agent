@@ -212,10 +212,135 @@ def declaration(name: str, assigned: bool, indexed: bool, called: bool = False,
 
     if called:
         return f"#define {name} (*(CodePointer *)(g_mem + 0x{addr:08X}u))"
-    if kind == "string" or (indexed and not assigned):
+    if kind == "string":
         return f"#define {name} (*( {base_array} (*)[256] )(g_mem + 0x{addr:08X}u))"
+    if indexed and not assigned:
+        # A non-string indexed/global-dereferenced symbol is a 32-bit global
+        # holding a guest pointer (pool free list, COM object, ctype mapping,
+        # ...), not an inline array at the symbol address.  Load the pointer
+        # value from g_mem and translate it to a host pointer.  gPointer tables
+        # are indexed as byte offsets in the decompiled bodies.
+        elem = "uint8_t" if kind == "globalPointer" else base_array
+        return (f"#define {name} (({elem} *)"
+                f"igi_ptr((uintptr_t)(*(uint32_t *)(g_mem + 0x{addr:08X}u))))")
     return f"#define {name} (*({base_scalar} *)(g_mem + 0x{addr:08X}u))"
 
+
+def pointer_global_names(seen, assigned, indexed, dereferenced, called):
+    """Non-string globals whose decompiled bodies index/deref a loaded pointer."""
+    names = set()
+    for name in seen:
+        if name in called or prefix_of(name) == "string":
+            continue
+        if name.startswith("globalPointer_"):
+            # Byte tables already use uint8_t * indexing and byte arithmetic.
+            continue
+        if (indexed[name] or dereferenced[name]) and not assigned[name]:
+            names.add(name)
+    return names
+
+
+def rewrite_pointer_global_arithmetic(root: Path, names: set[str]) -> int:
+    """Keep byte-offset arithmetic on loaded pointer globals in guest semantics.
+
+    Generated bodies write `name + idx * 4` where `name` is a pointer variable
+    loaded from a global slot.  A typed uint32_t * macro would scale that
+    addition by four again, so add through a byte pointer and cast back to the
+    global's element type.  Expressions that dereference the pointer first
+    (`*name + off`) must not be rewritten: there the addition applies to the
+    dereferenced value, not to the loaded pointer.
+    """
+    if not names:
+        return 0
+    names = set(names)
+    changed = 0
+    ident = re.compile(r"[A-Za-z_]\w*")
+    for path in sorted(root.glob("src/*/*.c")):
+        text = path.read_text()
+        out: list[str] = []
+        i = 0
+        n = len(text)
+        last = 0
+        in_comment = None
+        quote = None
+        while i < n:
+            c = text[i]
+            if in_comment:
+                if in_comment == "//" and c == "\n":
+                    in_comment = None
+                elif in_comment == "/*" and text.startswith("*/", i):
+                    in_comment = None
+                    i += 2
+                    continue
+                i += 1
+                continue
+            if quote:
+                if c == "\\":
+                    i += 2
+                    continue
+                if c == quote:
+                    quote = None
+                i += 1
+                continue
+            if c == "/" and i + 1 < n and text[i + 1] == "/":
+                in_comment = "//"
+                i += 2
+                continue
+            if c == "/" and i + 1 < n and text[i + 1] == "*":
+                in_comment = "/*"
+                i += 2
+                continue
+            if c in ('"', "'"):
+                quote = c
+                i += 1
+                continue
+            if c.isalpha() or c == "_":
+                m = ident.match(text, i)
+                assert m is not None
+                word = m.group(0)
+                if word in names:
+                    j = m.end()
+                    while j < n and text[j].isspace():
+                        j += 1
+                    if j < n and text[j] in "+-":
+                        # Skip dereferenced / member-qualified uses: `*name + n`,
+                        # `x * name + n`, `p->name + n`, `&name + n`.
+                        before = i - 1
+                        while before >= 0 and text[before].isspace():
+                            before -= 1
+                        prev = text[before] if before >= 0 else " "
+                        op = text[j]
+                        k = j + 1
+                        depth = 0
+                        while k < n:
+                            ch = text[k]
+                            if ch in "([":
+                                depth += 1
+                            elif ch in ")]":
+                                if depth == 0:
+                                    break
+                                depth -= 1
+                            elif depth == 0 and (ch in ";,=<>!&|^?:" or ch == "\n"):
+                                break
+                            k += 1
+                        operand = text[j + 1:k].strip()
+                        if operand and prev not in "*&.>)]" :
+                            replacement = (
+                                f"((uint32_t *)((uint8_t *)({word}) {op} ({operand})))"
+                            )
+                            out.append(text[last:i])
+                            out.append(replacement)
+                            last = k
+                            changed += 1
+                i = m.end()
+                continue
+            i += 1
+        if last:
+            out.append(text[last:])
+            new_text = "".join(out)
+            if new_text != text:
+                path.write_text(new_text)
+    return changed
 
 def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
@@ -262,8 +387,10 @@ def main() -> int:
         )
     lines += ["", "#endif", ""]
     (root / "src" / "globals.h").write_text("\n".join(lines))
+    ptr_names = pointer_global_names(seen, assigned, indexed, dereferenced, called)
+    rewritten = rewrite_pointer_global_arithmetic(root, ptr_names)
     print(f"globals: {len(names)} "
-          f"(assigned {len(assigned)}, indexed {len(indexed)}, byte_arith {len(byte_arith)}, us_widths {len(us_widths)})")
+          f"(assigned {len(assigned)}, indexed {len(indexed)}, byte_arith {len(byte_arith)}, us_widths {len(us_widths)}, pointer_globals {len(ptr_names)}, arithmetic_rewritten {rewritten})")
     return 0
 
 

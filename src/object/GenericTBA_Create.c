@@ -23,7 +23,7 @@ void GenericTBA_Create(GenericTBA * t, void * arg2)
   uint32_t type;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(t));
   type = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(task,arg);
   ExplodeObject_Setup(task,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,

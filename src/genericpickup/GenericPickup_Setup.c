@@ -21,7 +21,7 @@ uint32_t GenericPickup_Setup(int32_t param1)
   int32_t deactivateEvent;
 
   taskList2 = Game_GetTaskList2();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList2)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList2)), (void *)(uintptr_t)(param1));
   if (*(char *)(param1 + 0x11a) != '\0') {
     Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(param1));
     taskList2 = Game_GetWorld(param1);
