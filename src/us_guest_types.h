@@ -861,6 +861,29 @@ _Static_assert(offsetof(GuestHumanPlayer, showBar) == 0xD68, "GuestHumanPlayer.s
 _Static_assert(offsetof(GuestHumanPlayer, actionSound) == 0xD70, "GuestHumanPlayer.actionSound");
 _Static_assert(offsetof(GuestHumanPlayer, fenceTimer) == 0xDE0, "GuestHumanPlayer.fenceTimer");
 
+/* animtrig/sounddef.c SoundDefGroup guest layout (0x60). */
+typedef struct GuestSoundDefGroup {
+    uint8_t taskPrefix[0x20];
+    uint8_t keep;                   /* 0x20 */
+    uint8_t stopped;                /* 0x21 */
+    char name[0x26];                /* 0x22 */
+    double pos[3];                  /* 0x48 */
+} GuestSoundDefGroup;
+_Static_assert(sizeof(GuestSoundDefGroup) == 0x60, "GuestSoundDefGroup");
+_Static_assert(offsetof(GuestSoundDefGroup, keep) == 0x20, "GuestSoundDefGroup.keep");
+_Static_assert(offsetof(GuestSoundDefGroup, stopped) == 0x21, "GuestSoundDefGroup.stopped");
+_Static_assert(offsetof(GuestSoundDefGroup, name) == 0x22, "GuestSoundDefGroup.name");
+_Static_assert(offsetof(GuestSoundDefGroup, pos) == 0x48, "GuestSoundDefGroup.pos");
+
+typedef struct GuestSoundCreateArg {
+    uint32_t def;                   /* 0x00: source SoundDefGroup pointer */
+    uint8_t isDef;                  /* 0x04 */
+    uint8_t pad05[3];
+} GuestSoundCreateArg;
+_Static_assert(sizeof(GuestSoundCreateArg) == 0x08, "GuestSoundCreateArg");
+_Static_assert(offsetof(GuestSoundCreateArg, def) == 0x00, "GuestSoundCreateArg.def");
+_Static_assert(offsetof(GuestSoundCreateArg, isDef) == 0x04, "GuestSoundCreateArg.isDef");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
