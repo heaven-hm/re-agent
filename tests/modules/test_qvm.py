@@ -36,6 +36,16 @@ def _machine(h, sp: int = 0x10, tsp: int = 0x10):
     return qvm, stack, types
 
 
+def _machine_with_code(h, code_bytes: bytes = b"", pc: int = 0):
+    qvm, stack, types = _machine(h)
+    code = h.alloc(max(len(code_bytes), 16))
+    if code_bytes:
+        h.write(code, code_bytes)
+    _u32(h, qvm + 0x00, code)
+    _u32(h, qvm + 0x14, pc)
+    return qvm, stack, types, code
+
+
 def _push_setup(value: int):
     def setup(h):
         qvm, _stack, _types = _machine(h)
@@ -108,3 +118,68 @@ def test_qvm_restore_stack(h) -> None:
     h.check("Qvm_RestoreStack", setup=setup,
             mem={SAVED_TSP: (0x11).to_bytes(4, "little"),
                  SAVED_SP: (0x22).to_bytes(4, "little")})
+
+
+@pytest.mark.parametrize("opcode", [2, 6])
+@pytest.mark.parametrize("value", [0, 1, -1, 0x12345678])
+def test_qvm_op_push_immediate(h, opcode: int, value: int) -> None:
+    code = bytes([opcode]) + struct.pack("<i", value)
+
+    def setup(h):
+        qvm, _stack, _types, _code = _machine_with_code(h, code)
+        return [qvm]
+
+    h.check("Qvm_OpPush", setup=setup)
+
+
+@pytest.mark.parametrize("value", [0, 1, 0x7F, 0x80, 0xFF])
+def test_qvm_op_pushb(h, value: int) -> None:
+    code = bytes([3, value])
+
+    def setup(h):
+        qvm, _stack, _types, _code = _machine_with_code(h, code)
+        return [qvm]
+
+    h.check("Qvm_OpPushB", setup=setup)
+
+
+@pytest.mark.parametrize("value", [-32768, -1, 0, 1234, 32767])
+def test_qvm_op_pushw(h, value: int) -> None:
+    code = bytes([4]) + struct.pack("<h", value)
+
+    def setup(h):
+        qvm, _stack, _types, _code = _machine_with_code(h, code)
+        return [qvm]
+
+    h.check("Qvm_OpPushW", setup=setup)
+
+
+@pytest.mark.parametrize("name", ["Qvm_OpPush0", "Qvm_OpPush1", "Qvm_OpPushM",
+                                    "Qvm_OpNop", "Qvm_OpBrk"])
+def test_qvm_simple_opcodes(h, name: str) -> None:
+    def setup(h):
+        qvm, _stack, _types, _code = _machine_with_code(h)
+        return [qvm]
+
+    h.check(name, setup=setup)
+
+
+def test_qvm_op_pop(h) -> None:
+    def setup(h):
+        qvm, stack, types, _code = _machine_with_code(h)
+        _u32(h, types + 0x10 * 4, QVM_INT)
+        _u32(h, stack + 0x10 * 4, 0x12345678)
+        return [qvm]
+
+    h.check("Qvm_OpPop", setup=setup)
+
+
+@pytest.mark.parametrize("skip", [0, 7, 100])
+def test_qvm_op_blk(h, skip: int) -> None:
+    code = bytes([0]) + struct.pack("<i", skip) + bytes(64)
+
+    def setup(h):
+        qvm, _stack, _types, _code = _machine_with_code(h, code)
+        return [qvm]
+
+    h.check("Qvm_OpBlk", setup=setup)
