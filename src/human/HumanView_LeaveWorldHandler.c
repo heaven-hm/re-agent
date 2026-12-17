@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_LeaveWorldHandler
  * Module    : human
- * Signature : void HumanView_LeaveWorldHandler(HumanView * v, void ** arg2)
+ * Signature : void HumanView_LeaveWorldHandler(HumanView * v, void ** worldOut)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,15 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void HumanView_LeaveWorldHandler(HumanView * v, void ** arg2)
+void HumanView_LeaveWorldHandler(HumanView * view, void ** worldOut)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  uint32_t * world = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  if (*((char *)igi_ptr((uintptr_t)((vector + 0xd9)))) != '\0') {
-    BoneDynCubeObj_Deinit(((BoneDynCubeObj *)igi_ptr((uintptr_t)((vector)))));
-    DynCube_Remove(*world,vector);
-    *((uint8_t *)igi_ptr((uintptr_t)((vector + 0xd9)))) = 0;
+  GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
+  uint32_t *world = (uint32_t *)igi_ptr((uintptr_t)(worldOut));
+  uint32_t viewAddress = igi_guest_addr(self);
+  if (self->inWorld != 0) {
+    BoneDynCubeObj_Deinit((BoneDynCubeObj *)self);
+    DynCube_Remove(*world, viewAddress);
+    self->inWorld = 0;
   }
   return;
 

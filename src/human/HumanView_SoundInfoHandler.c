@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SoundInfoHandler
  * Module    : human
- * Signature : void HumanView_SoundInfoHandler(HumanView * v, void * arg2)
+ * Signature : void HumanView_SoundInfoHandler(HumanView * v, void * earArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,14 +14,16 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void HumanView_SoundInfoHandler(HumanView * v, void * arg2)
+void HumanView_SoundInfoHandler(HumanView * view, void * earArg)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  *arg = vector + 0xe0;
-  arg[1] = vector + 0xf8;
-  arg[2] = 0;
+  GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
+  uint32_t *ear = (uint32_t *)igi_ptr((uintptr_t)(earArg));
+  uint32_t viewAddress = igi_guest_addr(self);
+  ear[0] = viewAddress + (uint32_t)offsetof(GuestHumanView, eye);
+  ear[1] = viewAddress + (uint32_t)offsetof(GuestHumanView, cam);
+  ear[2] = 0;
   return;
 
 }

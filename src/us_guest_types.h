@@ -143,6 +143,86 @@ _Static_assert(offsetof(GuestHumanCamera, savedIndex) == 0x11C, "GuestHumanCamer
 _Static_assert(offsetof(GuestHumanCamera, savedRef) == 0x120, "GuestHumanCamera.savedRef");
 _Static_assert(offsetof(GuestHumanCamera, flags) == 0x124, "GuestHumanCamera.flags");
 
+/* viewcam/viewcamtypes.h HumanView guest layout (size 0x328).
+ * Host recovered_types.h HumanView contains 64-bit pointers; this view keeps
+ * the verified 32-bit US guest offsets for active natives. */
+typedef struct GuestHumanView {
+    uint8_t prefix68[0x68];
+    uint8_t anim[8];
+    uint32_t motion;        /* guest pointer (HumanMotion *) */
+    int32_t unk74;
+    Matrix rot;
+    float radius;
+    uint8_t unkA4[0x30];
+    int32_t unkD4;
+    uint8_t unkD8;
+    uint8_t inWorld;
+    uint8_t rotDirty;
+    uint8_t unkDB[5];
+    double eye[3];
+    Matrix cam;
+    float pitch;
+    float pitchInput;
+    float recoilPitch;
+    float yaw;
+    float unk130;
+    float recoilYaw;
+    uint8_t unk138;
+    uint8_t unk139;
+    uint8_t camOverride;
+    uint8_t unk13B[5];
+    double camPos[3];
+    Matrix camRot;
+    union {
+        double target[3];
+        int32_t targetWords[6];
+    };
+    uint8_t hasTarget;
+    uint8_t unk199[3];
+    float lean[3];
+    float leanSpeed[3];
+    float shake;
+    float shakeAmount;
+    float shakeAngle;
+    float shakeStep;
+    float dip;
+    float dipPhase;
+    float weaponPitch;
+    float weaponPitchTarget;
+    float weaponPitchSpeed;
+    float weaponYaw;
+    float weaponYawTarget;
+    float weaponYawSpeed;
+    float fovX;
+    float fovY;
+    int32_t zoomed;
+    float weaponPos[3];
+    float unk1FC[3];
+    uint8_t animEvent[0x1C];
+    uint8_t unk224[0xFC];
+    float duck;
+    float duckNow;
+} GuestHumanView;
+_Static_assert(sizeof(GuestHumanView) == 0x328, "GuestHumanView");
+_Static_assert(offsetof(GuestHumanView, anim) == 0x68, "GuestHumanView.anim");
+_Static_assert(offsetof(GuestHumanView, rot) == 0x78, "GuestHumanView.rot");
+_Static_assert(offsetof(GuestHumanView, unkD8) == 0xD8, "GuestHumanView.unkD8");
+_Static_assert(offsetof(GuestHumanView, inWorld) == 0xD9, "GuestHumanView.inWorld");
+_Static_assert(offsetof(GuestHumanView, rotDirty) == 0xDA, "GuestHumanView.rotDirty");
+_Static_assert(offsetof(GuestHumanView, eye) == 0xE0, "GuestHumanView.eye");
+_Static_assert(offsetof(GuestHumanView, cam) == 0xF8, "GuestHumanView.cam");
+_Static_assert(offsetof(GuestHumanView, pitch) == 0x120, "GuestHumanView.pitch");
+_Static_assert(offsetof(GuestHumanView, camOverride) == 0x13A, "GuestHumanView.camOverride");
+_Static_assert(offsetof(GuestHumanView, target) == 0x180, "GuestHumanView.target");
+_Static_assert(offsetof(GuestHumanView, shake) == 0x1B4, "GuestHumanView.shake");
+_Static_assert(offsetof(GuestHumanView, weaponPitch) == 0x1CC, "GuestHumanView.weaponPitch");
+_Static_assert(offsetof(GuestHumanView, weaponPitchTarget) == 0x1D0, "GuestHumanView.weaponPitchTarget");
+_Static_assert(offsetof(GuestHumanView, weaponYaw) == 0x1D8, "GuestHumanView.weaponYaw");
+_Static_assert(offsetof(GuestHumanView, weaponYawTarget) == 0x1DC, "GuestHumanView.weaponYawTarget");
+_Static_assert(offsetof(GuestHumanView, fovX) == 0x1E4, "GuestHumanView.fovX");
+_Static_assert(offsetof(GuestHumanView, zoomed) == 0x1EC, "GuestHumanView.zoomed");
+_Static_assert(offsetof(GuestHumanView, weaponPos) == 0x1F0, "GuestHumanView.weaponPos");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
