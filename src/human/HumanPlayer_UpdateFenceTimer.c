@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateFenceTimer
  * Module    : human
- * Signature : void HumanPlayer_UpdateFenceTimer(HumanPlayer * h)
+ * Signature : void HumanPlayer_UpdateFenceTimer(HumanPlayer * human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void HumanPlayer_UpdateFenceTimer(HumanPlayer * h)
+void HumanPlayer_UpdateFenceTimer(HumanPlayer * human)
 {
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  if (*((int32_t *)igi_ptr((uintptr_t)((human + 0xde0)))) != 0) {
-    *((int32_t *)igi_ptr((uintptr_t)((human + 0xde0)))) = *((int32_t *)igi_ptr((uintptr_t)((human + 0xde0)))) + -1;
+  GuestHumanPlayer *self = (GuestHumanPlayer *)igi_ptr((uintptr_t)(human));
+  if (self->fenceTimer != 0) {
+    self->fenceTimer = self->fenceTimer - 1;
   }
   return;
 

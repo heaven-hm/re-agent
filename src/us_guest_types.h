@@ -832,6 +832,35 @@ _Static_assert(offsetof(GuestMenuManager, inputEnabled) == 0x26C2, "GuestMenuMan
 _Static_assert(offsetof(GuestMenuManager, busy) == 0x26C4, "GuestMenuManager.busy");
 _Static_assert(offsetof(GuestMenuManager, input) == 0x27CC, "GuestMenuManager.input");
 
+/* Partial humanplayer/humanplayertypes.h HumanPlayer view (0xDF0). */
+typedef struct GuestHumanPlayer {
+    uint8_t prefix0[0xD44];
+    uint8_t weaponLock;             /* 0xD44 */
+    uint8_t unkD45;
+    uint8_t unkD46[2];
+    int32_t cycleIndex;             /* 0xD48 */
+    int32_t nextWeapon;             /* 0xD4C */
+    int32_t weaponCategory;         /* 0xD50 */
+    int32_t weaponCycle;            /* 0xD54 */
+    int32_t weaponAnim;             /* 0xD58 */
+    int32_t weaponAnimReq;          /* 0xD5C */
+    int32_t actionFrames;           /* 0xD60 */
+    int32_t actionFrame;            /* 0xD64 */
+    uint8_t showBar;                /* 0xD68 */
+    uint8_t unkD69[3];
+    int32_t medipackDelay;          /* 0xD6C */
+    uint32_t actionSound;           /* 0xD70 */
+    uint8_t fieldD74[0xDE0 - 0xD74];
+    int32_t fenceTimer;             /* 0xDE0 */
+    uint8_t tail[0xDF0 - 0xDE4];
+} GuestHumanPlayer;
+_Static_assert(sizeof(GuestHumanPlayer) == 0xDF0, "GuestHumanPlayer");
+_Static_assert(offsetof(GuestHumanPlayer, weaponLock) == 0xD44, "GuestHumanPlayer.weaponLock");
+_Static_assert(offsetof(GuestHumanPlayer, weaponAnimReq) == 0xD5C, "GuestHumanPlayer.weaponAnimReq");
+_Static_assert(offsetof(GuestHumanPlayer, showBar) == 0xD68, "GuestHumanPlayer.showBar");
+_Static_assert(offsetof(GuestHumanPlayer, actionSound) == 0xD70, "GuestHumanPlayer.actionSound");
+_Static_assert(offsetof(GuestHumanPlayer, fenceTimer) == 0xDE0, "GuestHumanPlayer.fenceTimer");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
