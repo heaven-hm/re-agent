@@ -63,9 +63,9 @@ jobs:
         shell: bash
         if: runner.os != 'Windows'
         run: |
-          SDL_CFLAGS=$(sdl2-config --cflags)
+          SDL_CFLAGS="$(sdl2-config --cflags) -D_GNU_SOURCE -D_DEFAULT_SOURCE"
           mkdir -p /tmp/igi_gen
           printf '#ifndef RECOMP_GEN_H\n#define RECOMP_GEN_H\n#include "recomp.h"\n#include "ci_f_protos.h"\n#endif\n' > /tmp/igi_gen/recomp_gen.h
           for f in runtime/src/*.c shim/src/*.c; do
-            cc -std=c11 -c -Iruntime/include -Ishim/include -I/tmp/igi_gen $SDL_CFLAGS "$f" -o /tmp/igi_gen/obj.o
+            cc -std=gnu11 -c -Iruntime/include -Ishim/include -I/tmp/igi_gen $SDL_CFLAGS "$f" -o /tmp/igi_gen/obj.o
           done
