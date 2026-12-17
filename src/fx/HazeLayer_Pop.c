@@ -3,7 +3,7 @@
  *
  * Name      : HazeLayer_Pop
  * Module    : fx
- * Signature : void HazeLayer_Pop(HazeLayer * t)
+ * Signature : void HazeLayer_Pop(HazeLayer * layer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "fx.h"
+#include "../us_guest_types.h"
 
-void HazeLayer_Pop(HazeLayer * t)
+void HazeLayer_Pop(HazeLayer * layer)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  GuestHazeLayer *self = (GuestHazeLayer *)igi_ptr((uintptr_t)(layer));
   globalData_00a5e2fc = globalData_00a5e2fc + -1;
-  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x8c)))) = 0;
+  self->visible = 0;
   return;
 
 }

@@ -14,9 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
 Camera * Viewport_GetCurrentCamera(void)
 {
-  return ((Camera *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec68 + 0x50)))))))));
+  GuestViewport *current = (GuestViewport *)igi_ptr((uintptr_t)(globalData_00a5ec68));
+  return (Camera *)igi_ptr(current->camera);
 
 }

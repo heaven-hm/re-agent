@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_GetLists
  * Module    : camera
- * Signature : uint8_t * Viewport_GetLists(Viewport * v)
+ * Signature : uint8_t * Viewport_GetLists(Viewport * view)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
-uint8_t * Viewport_GetLists(Viewport * v)
+uint8_t * Viewport_GetLists(Viewport * view)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  return ((uint8_t *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(vector + 0xb0)))));
+  GuestViewport *self = (GuestViewport *)igi_ptr((uintptr_t)(view));
+  return self->lists;
 
 }

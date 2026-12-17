@@ -278,6 +278,79 @@ enum {
     QVM_ERR_ILLEGAL = 5
 };
 
+/* res/restypes.h SpriteFrame/Sprite guest layout (0x24 / 0x18). */
+#define FRAME_FIXED 0x10000u
+typedef struct GuestSpriteFrame {
+    uint32_t texture;       /* guest pointer (Texture *) */
+    uint32_t flags;
+    int16_t x, y;
+    int16_t w, h;
+    int16_t advance;
+    int16_t pad;
+    float uv[4];
+} GuestSpriteFrame;
+_Static_assert(sizeof(GuestSpriteFrame) == 0x24, "GuestSpriteFrame");
+_Static_assert(offsetof(GuestSpriteFrame, flags) == 0x4, "GuestSpriteFrame.flags");
+_Static_assert(offsetof(GuestSpriteFrame, w) == 0xC, "GuestSpriteFrame.w");
+_Static_assert(offsetof(GuestSpriteFrame, h) == 0xE, "GuestSpriteFrame.h");
+_Static_assert(offsetof(GuestSpriteFrame, advance) == 0x10, "GuestSpriteFrame.advance");
+
+typedef struct GuestSprite {
+    uint32_t palette;       /* guest pointer (Palette *) */
+    uint32_t textures;      /* guest pointer (Texture *) */
+    uint32_t frames;        /* guest pointer (SpriteFrame *) */
+    uint32_t map;           /* guest pointer (Grid *) */
+    int32_t ntextures;
+    uint16_t nframes;
+    uint8_t format;
+    uint8_t pad;
+} GuestSprite;
+_Static_assert(sizeof(GuestSprite) == 0x18, "GuestSprite");
+_Static_assert(offsetof(GuestSprite, frames) == 0x8, "GuestSprite.frames");
+_Static_assert(offsetof(GuestSprite, ntextures) == 0x10, "GuestSprite.ntextures");
+_Static_assert(offsetof(GuestSprite, nframes) == 0x14, "GuestSprite.nframes");
+
+/* viewport/viewport.h Viewport guest layout (200 bytes, 0xC8). */
+typedef struct GuestViewport {
+    uint8_t task_prefix[0x20];
+    float x, y, w, h;
+    float fovScale;
+    float rect[4];
+    int32_t unk44, unk48;
+    uint32_t world;         /* guest pointer */
+    uint32_t camera;        /* guest pointer (Camera *) */
+    uint8_t scene[0x4C];
+    int32_t unkA0, unkA4, unkA8, slot;
+    uint8_t lists[9];
+    uint8_t padB9[3];
+    int32_t fog;
+    int32_t world3d;
+    uint32_t sortList;      /* guest pointer (QTaskList *) */
+} GuestViewport;
+_Static_assert(sizeof(GuestViewport) == 0xC8, "GuestViewport");
+_Static_assert(offsetof(GuestViewport, camera) == 0x50, "GuestViewport.camera");
+_Static_assert(offsetof(GuestViewport, scene) == 0x54, "GuestViewport.scene");
+_Static_assert(offsetof(GuestViewport, slot) == 0xAC, "GuestViewport.slot");
+_Static_assert(offsetof(GuestViewport, lists) == 0xB0, "GuestViewport.lists");
+_Static_assert(offsetof(GuestViewport, fog) == 0xBC, "GuestViewport.fog");
+_Static_assert(offsetof(GuestViewport, world3d) == 0xC0, "GuestViewport.world3d");
+_Static_assert(offsetof(GuestViewport, sortList) == 0xC4, "GuestViewport.sortList");
+
+/* haze/haze.h HazeLayer guest layout (0x90). */
+typedef struct GuestHazeLayer {
+    uint8_t task_prefix[0x20];
+    uint8_t unk20[0x48];
+    uint32_t world;         /* guest pointer */
+    float density;
+    double bottom;
+    double top;
+    float color[3];
+    int32_t visible;
+} GuestHazeLayer;
+_Static_assert(sizeof(GuestHazeLayer) == 0x90, "GuestHazeLayer");
+_Static_assert(offsetof(GuestHazeLayer, world) == 0x68, "GuestHazeLayer.world");
+_Static_assert(offsetof(GuestHazeLayer, visible) == 0x8C, "GuestHazeLayer.visible");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
