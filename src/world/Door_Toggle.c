@@ -3,7 +3,7 @@
  *
  * Name      : Door_Toggle
  * Module    : world
- * Signature : void Door_Toggle(char * arg1)
+ * Signature : void Door_Toggle(char * doorBytes)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void Door_Toggle(char * arg1)
+void Door_Toggle(char * doorBytes)
 {
-  int32_t door = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((door + 0x290)))) = *((uint8_t *)igi_ptr((uintptr_t)((door + 0x290)))) ^ 1;
+  GuestDoor *self = (GuestDoor *)igi_ptr((uintptr_t)(doorBytes));
+  self->opening = self->opening ^ 1;
   return;
 
 }
