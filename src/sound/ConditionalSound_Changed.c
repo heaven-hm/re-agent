@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Changed
  * Module    : sound
- * Signature : void ConditionalSound_Changed(ConditionalSound * cs)
+ * Signature : void ConditionalSound_Changed(ConditionalSound * sound)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
 
-void ConditionalSound_Changed(ConditionalSound * cs)
+void ConditionalSound_Changed(ConditionalSound * sound)
 {
-  int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cs)))));
-  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((section + 0x20)))), ((Task *)igi_ptr((uintptr_t)((section)))));
+  GuestConditionalSound *self = (GuestConditionalSound *)igi_ptr((uintptr_t)(sound));
+  VarString_Bind((VarString *)self->cond, (Task *)self);
   return;
 
 }
