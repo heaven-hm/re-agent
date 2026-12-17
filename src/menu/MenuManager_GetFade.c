@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "menu.h"
+#include "../us_guest_types.h"
 
 int MenuManager_GetFade(MenuManager * mm)
 {
-  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
-  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((minimap + 0xd0)))));
+  GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(mm));
+  return self->drawFade;
 
 }
