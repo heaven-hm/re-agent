@@ -717,7 +717,8 @@ _Static_assert(offsetof(GuestMoveArg, matrix) == 0x04, "GuestMoveArg.matrix");
 typedef struct GuestTerrain {
     uint8_t prefix0[0x10];
     uint32_t roots[6];              /* 0x10: DynCubeNode * */
-    uint8_t unk28[0xD3C - 0x28];
+    uint8_t unk28[0xD18 - 0x28];
+    uint32_t lists[9];              /* 0xD18: DynCubeObj *; list index is handler list + 1 */
     uint32_t materials[32];         /* 0xD3C: GameMaterial * */
     uint32_t textures;              /* 0xDBC */
     uint32_t unkDC0;
@@ -727,9 +728,19 @@ typedef struct GuestTerrain {
 } GuestTerrain;
 _Static_assert(sizeof(GuestTerrain) == 0xF00, "GuestTerrain");
 _Static_assert(offsetof(GuestTerrain, roots) == 0x10, "GuestTerrain.roots");
+_Static_assert(offsetof(GuestTerrain, lists) == 0xD18, "GuestTerrain.lists");
 _Static_assert(offsetof(GuestTerrain, materials) == 0xD3C, "GuestTerrain.materials");
 _Static_assert(offsetof(GuestTerrain, textures) == 0xDBC, "GuestTerrain.textures");
 _Static_assert(offsetof(GuestTerrain, ready) == 0xDC8, "GuestTerrain.ready");
+
+/* terrain/terraintypes.h DynCubeObj intrusive list node fields. */
+typedef struct GuestDynCubeObj {
+    uint8_t prefix0[0x54];
+    uint32_t prev;                  /* 0x54 */
+    uint32_t next;                  /* 0x58 */
+} GuestDynCubeObj;
+_Static_assert(offsetof(GuestDynCubeObj, prev) == 0x54, "GuestDynCubeObj.prev");
+_Static_assert(offsetof(GuestDynCubeObj, next) == 0x58, "GuestDynCubeObj.next");
 
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
