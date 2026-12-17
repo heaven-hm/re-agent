@@ -17,22 +17,22 @@
 
 void PatrolPath_Changed(PatrolPath * p)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   int32_t intValue1;
   uint32_t uintValue2;
 
-  intValue1 = Task_GetId((Task *)(uintptr_t)(param));
-  uintValue2 = PatrolPath_CountCommands((PatrolPath *)(uintptr_t)(param));
-  *(uint32_t *)(param + 0x2c) = uintValue2;
+  intValue1 = Task_GetId(((Task *)igi_ptr((uintptr_t)((param)))));
+  uintValue2 = PatrolPath_CountCommands(((PatrolPath *)igi_ptr((uintptr_t)((param)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((param + 0x2c)))) = uintValue2;
   if (intValue1 != -1) {
-    if (*(char *)(param + 0x30) != '\0') {
-      List_Remove((Node *)(uintptr_t)((uint32_t *)(param + 0x20)));
-      *(uint32_t *)(param + 0x20) = 0;
-      *(uint32_t *)(param + 0x24) = 0;
+    if (*((char *)igi_ptr((uintptr_t)((param + 0x30)))) != '\0') {
+      List_Remove(((Node *)igi_ptr((uintptr_t)((((uint32_t *)igi_ptr((uintptr_t)((param + 0x20)))))))));
+      *((uint32_t *)igi_ptr((uintptr_t)((param + 0x20)))) = 0;
+      *((uint32_t *)igi_ptr((uintptr_t)((param + 0x24)))) = 0;
     }
-    *(int32_t *)(param + 0x28) = intValue1;
-    List_AddTail((List *)(uintptr_t)(&globalData_005bda70), (Node *)(uintptr_t)(param + 0x20));
-    *(uint8_t *)(param + 0x30) = 1;
+    *((int32_t *)igi_ptr((uintptr_t)((param + 0x28)))) = intValue1;
+    List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_005bda70)))), ((Node *)igi_ptr((uintptr_t)((param + 0x20)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((param + 0x30)))) = 1;
   }
   return;
 

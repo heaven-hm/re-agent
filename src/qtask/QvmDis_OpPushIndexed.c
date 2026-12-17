@@ -70,10 +70,10 @@ label_004c1478:
         charValue1 = *charPtr5;
         charPtr5 = charPtr5 + 1;
       } while (charValue1 != '\0');
-      File_Write(*data,text,~uintValue3 - 1);
+      File_Write(((void *)igi_ptr((uintptr_t)(*data))),text,~uintValue3 - 1);
     }
   }
-  File_Write(*data,&globalData_00534364,2);
+  File_Write(((void *)igi_ptr((uintptr_t)(*data))),&globalData_00534364,2);
   return;
 
 }

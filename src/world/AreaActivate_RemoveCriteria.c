@@ -24,6 +24,6 @@ uint32_t AreaActivate_RemoveCriteria(uint32_t bit)
     intValue1 = intValue1 + 1;
   }
   (&globalData_00a7a640)[intValue1 * 0xc] = 0;
-  Script_UnregisterSymbol((const char *)(uintptr_t)((&globalData_00a7a644)[intValue1 * 3]));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)(((&globalData_00a7a644)[intValue1 * 3])))));
   return 0;
 }

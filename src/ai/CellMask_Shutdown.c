@@ -17,7 +17,7 @@
 
 void CellMask_Shutdown(void)
 {
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00b019e0));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b019e0)))));
   TaskEvent_Free(globalData_00a5e408);
   return;
 

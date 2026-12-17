@@ -27,7 +27,7 @@ void EnvironmentSound_Reset(EnvSound * t)
     Sound_Stop(*((int32_t *)igi_ptr((uintptr_t)((task + 0x38)))));
     *((uint32_t *)igi_ptr((uintptr_t)((task + 0x38)))) = 0;
   }
-  uintValue1 = Sound_Play(task,task + 0x24);
+  uintValue1 = Sound_Play(task,((void *)igi_ptr((uintptr_t)(task + 0x24))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x38)))) = uintValue1;
   Sound_SetVolume(uintValue1,0xbf800000,*((uint32_t *)igi_ptr((uintptr_t)((task + 0x34)))));
   uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0x4c))));

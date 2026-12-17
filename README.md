@@ -4,7 +4,7 @@
 
 # Project IGI Decomp
 
-**A reconstruction of the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000) executable as readable C source code, with a portable runtime that plays the game on macOS, Linux and Windows.**
+**An independent reverse-engineering project for the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000). It recovers readable C11 representations from the original machine code using Ghidra 12.2 and Binary Ninja, with a portable runtime for macOS, Linux and Windows. The recovered C is a reading aid, not the original source code.**
 
 ![Project I.G.I. running on macOS](docs/media/igi-running.jpg)
 
@@ -37,11 +37,11 @@ Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE
 
 ## Where this work started
 
-The research behind this tree is my own work, started about **two months before** the IGI decompilation and recompilation projects. The first records are in my earlier repository:
+The research behind this tree is my own independent work, started about **two months before** the IGI decompilation and recompilation projects. I independently analysed the US retail executable using **Ghidra 12.2 and Binary Ninja**. The recovered C representations come from that analysis; they are not copied from another project's implementations. The first research records are in my earlier repository:
 
 - **Full research tree:** https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets
 
-That branch holds the per-address C exports, headers, evidence notes and catalogs from Binary Ninja and Ghidra, including the verified native list this reconstruction grew from. Everything in this repository comes from static analysis of the US retail `IGI.EXE`; no other decompilation or recompilation project is its source.
+That branch holds my per-address C exports, headers, evidence notes and catalogs produced through Binary Ninja and Ghidra, including the verified native list this reconstruction grew from. The recovered function bodies in this repository come from my independent static analysis of the US retail `IGI.EXE`; no other decompilation project's implementations are their source.
 
 ## The goal
 
@@ -49,7 +49,7 @@ That branch holds the per-address C exports, headers, evidence notes and catalog
 
 Two rules keep the work honest:
 
-- **Names and methods from IGI-RE are used only when this binary agrees.** The EU v1.1 IGI-RE project ([neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) and its US address notes are a name and method reference. A name is adopted only when the call-graph check in `IGI.EXE` passes. No name is copied on address alone.
+- **IGI-RE is used only as a function-name reference.** The EU v1.1 IGI-RE project ([neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) provides naming references only. Its C implementations, research, methods, structures and signatures are not the source of this project's recovered code. Candidate names are checked against the US retail executable before adoption.
 - **The runtime follows igi-recomp.** [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) shows how to run IGI on macOS and other systems with SDL and portable shims. This project carries that portable desktop runtime and its recompiler.
 
 ## Status
@@ -88,7 +88,7 @@ The main menu opens after the intro video. This is the US retail executable; the
 
 ## How the reconstruction works
 
-1. **Recover the functions.** Ghidra 12.2 analyses `IGI.EXE` and decompiles every function, including code reached only through pointer tables. Functions that mode misses are created at the addresses in the catalog and decompiled.
+1. **Recover the functions independently.** Ghidra 12.2 and Binary Ninja analyse the US retail `IGI.EXE`. Function bodies are recovered from the executable's machine code and represented as readable C; the C is not original source code or copied implementations.
 2. **Recover the names from the binary.** The script registrar table at `0x004B8890` gives 120 `(name, function pointer)` pairs that the binary itself states.
 3. **Resolve the remaining names by address.** A placeholder name is looked up in the reference symbol vocabulary for the other retail build.
 4. **Verify the name against the code.** A candidate is adopted only when the callee address sets in this binary and the candidate agree with Jaccard similarity at least 0.80. Names that fail or lack callee evidence keep a weaker evidence level.
@@ -227,7 +227,7 @@ Over 95% of the code addresses coincide with the EU v1.1 build, which is why a s
 
 ## Comparison with the EU v1.1 retail build
 
-A second retail build (EU v1.1, dated 24/11/2000, SHA-256 `ae93669a027d30b5f3f6c311594d9676acd72788dd7283b359f328265f6c3289`) is close enough that its published symbol vocabulary is useful. It is used only as an address-indexed name reference, and every adopted name has to pass the call-graph check.
+A second retail build (EU v1.1, dated 24/11/2000, SHA-256 `ae93669a027d30b5f3f6c311594d9676acd72788dd7283b359f328265f6c3289`) is close enough that its published symbol vocabulary is useful as a function-name reference. It is not the source of this project's recovered C implementations. Every adopted external name must pass verification against the US executable.
 
 | Property | This tree (US v1.0) | EU v1.1 |
 | --- | --- | --- |
@@ -300,7 +300,7 @@ The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
 ## Thanks
 
 - HenryKun55's [igi-recomp](https://github.com/HenryKun55/igi-recomp) for the portable macOS runtime, SDL/OpenGL shims and x86-to-C recompiler; the `runtime/`, `shim/` and `tools/recomp/` folders are adapted from it.
-- The IGI-RE project [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE) for the reference name vocabulary and methods, used only where this binary verifies them.
+- The IGI-RE project [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE) for reference function names only; its implementations and methods are not used as the source of the recovered C code.
 - The Ghidra, Binary Ninja, SDL and C11 compiler projects this work stands on.
 
 ## License

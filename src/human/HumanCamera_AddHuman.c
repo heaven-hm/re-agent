@@ -17,7 +17,7 @@
 
 void HumanCamera_AddHuman(Task * h)
 {
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(h));
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   char * charPtr1;
   uint32_t uintValue2;
   int32_t intValue3;
@@ -26,7 +26,7 @@ void HumanCamera_AddHuman(Task * h)
   charPtr1 = &globalData_005c118d;
   do {
     if (*charPtr1 == '\0') {
-      uintValue2 = TaskRef_Add((Task *)(uintptr_t)(human));
+      uintValue2 = TaskRef_Add(((Task *)igi_ptr((uintptr_t)((human)))));
       (&globalData_005c1188)[intValue3 * 2] = uintValue2;
       (&globalData_005c118d)[intValue3 * 8] = 1;
       return;

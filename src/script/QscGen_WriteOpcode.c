@@ -18,8 +18,8 @@
 void QscGen_WriteOpcode(int op, void * f)
 {
   int32_t opcode = (int32_t)(op);
-  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
-  File_Write(filePtr,&globalData_00a43ee0 + opcode * 5,0x13);
+  uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
+  File_Write(((void *)igi_ptr((uintptr_t)(filePtr))),&globalData_00a43ee0 + opcode * 5,0x13);
   return;
 
 }

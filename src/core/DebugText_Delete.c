@@ -18,13 +18,13 @@
 void DebugText_Delete(void)
 {
   if (globalData_00a5ebd4 != 0) {
-    Grid_Free((Grid *)(uintptr_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0))));
-    Sprite_Delete((Sprite *)(uintptr_t)(globalData_00a5ebd4));
+    Grid_Free(((Grid *)igi_ptr((uintptr_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)))))));
+    Sprite_Delete(((Sprite *)igi_ptr((uintptr_t)((globalData_00a5ebd4)))));
     globalData_00a5ebd4 = 0;
     (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)) = 0;
   }
   if (globalData_005488d8 != '\0') {
-    Scene_Free((Scene *)(uintptr_t)(&globalData_00a5eb80));
+    Scene_Free(((Scene *)igi_ptr((uintptr_t)((&globalData_00a5eb80)))));
   }
   globalData_00a5ea70 = 0;
   return;

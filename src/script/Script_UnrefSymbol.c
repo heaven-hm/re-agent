@@ -17,9 +17,9 @@
 
 void Script_UnrefSymbol(ScriptRef * arg1)
 {
-  uint32_t ref = (uint32_t)igi_guest_addr((const void *)(arg1));
-  List_Remove((Node *)(uintptr_t)(ref));
-  List_AddHead((List *)(uintptr_t)(&globalData_00a43eb0), (Node *)(uintptr_t)(ref));
+  uint32_t ref = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((ref)))));
+  List_AddHead(((List *)igi_ptr((uintptr_t)((&globalData_00a43eb0)))), ((Node *)igi_ptr((uintptr_t)((ref)))));
   globalData_00a43e8c = globalData_00a43e8c + -1;
   return;
 

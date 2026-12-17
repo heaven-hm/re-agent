@@ -17,26 +17,26 @@
 
 void RainObj_DeleteHandler(RainObj * r)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
   int32_t * ptrVal1;
   int32_t intValue2;
 
-  VarString_Free((VarString *)(uintptr_t)(result + 0x2cb8));
-  Mem_Free((void *)(uintptr_t)(*(uint32_t *)(result + 0x2b48)));
-  *(uint32_t *)(result + 0x2b48) = 0;
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((result + 0x2cb8)))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((result + 0x2b48)))))))));
+  *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2b48)))) = 0;
   globalData_00a76c9c = globalData_00a76c9c + -0x45b0;
   intValue2 = 0;
   ptrVal1 = &globalData_00a76ca4;
   do {
     if (*ptrVal1 == result) {
       (&globalData_00a76ca4)[intValue2] = 0;
-      DynCube_ListRemove((Terrain *)(uintptr_t)(globalData_00a44344), (DynCubeObj *)(uintptr_t)(result), (int)(0));
+      DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((globalData_00a44344)))), ((DynCubeObj *)igi_ptr((uintptr_t)((result)))), (int)(0));
       return;
     }
     ptrVal1 = ptrVal1 + 1;
     intValue2 = intValue2 + 1;
   } while ((int32_t)ptrVal1 < 0xa76cc4);
-  DynCube_ListRemove((Terrain *)(uintptr_t)(globalData_00a44344), (DynCubeObj *)(uintptr_t)(result), (int)(0));
+  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((globalData_00a44344)))), ((DynCubeObj *)igi_ptr((uintptr_t)((result)))), (int)(0));
   return;
 
 }

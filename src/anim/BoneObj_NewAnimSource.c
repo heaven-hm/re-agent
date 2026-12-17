@@ -28,9 +28,9 @@ BlendSource * BoneObj_NewAnimSource(int arg1, int arg2, int id, unsigned int arg
   allocBlendSource = BoneObj_AllocBlendSource();
   uintValue1 = *(uint32_t *)((&globalData_00a538f4)[skel * 10] + itemId * 4);
   allocAnimInst = BoneObj_AllocAnimInst();
-  BoneObj_InitAnimInst((AnimInst *)(uintptr_t)(allocAnimInst), (AnimDesc *)(uintptr_t)(uintValue1), (unsigned int)(flags | 0x8000), (int)(skel), (int)(bone), (int)(itemId));
+  BoneObj_InitAnimInst(((AnimInst *)igi_ptr((uintptr_t)((allocAnimInst)))), ((AnimDesc *)igi_ptr((uintptr_t)((uintValue1)))), (unsigned int)(flags | 0x8000), (int)(skel), (int)(bone), (int)(itemId));
   BoneObj_SetBlendSource
-            ((BlendSource *)(uintptr_t)(allocBlendSource), (void *)(uintptr_t)(BoneObj_AnimPositionCB), (void *)(uintptr_t)(BoneObj_AnimOrientationCB), (void *)(uintptr_t)(BoneObj_AnimEventsCB), (void *)(uintptr_t)(BoneObj_AnimFreeCB), (void *)(uintptr_t)(allocAnimInst));
-  return (BlendSource *)igi_guest_ptr((uint32_t)(allocBlendSource));
+            (((BlendSource *)igi_ptr((uintptr_t)((allocBlendSource)))), ((void *)igi_ptr((uintptr_t)((BoneObj_AnimPositionCB)))), ((void *)igi_ptr((uintptr_t)((BoneObj_AnimOrientationCB)))), ((void *)igi_ptr((uintptr_t)((BoneObj_AnimEventsCB)))), ((void *)igi_ptr((uintptr_t)((BoneObj_AnimFreeCB)))), ((void *)igi_ptr((uintptr_t)((allocAnimInst)))));
+  return ((BlendSource *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(allocBlendSource)))));
 
 }

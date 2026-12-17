@@ -17,7 +17,7 @@
 
 void CubeModifier_Create(CubeModifier * cm)
 {
-  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
+  int32_t cameraMode = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cm)))));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;
@@ -45,7 +45,7 @@ void CubeModifier_Create(CubeModifier * cm)
   *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 100)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x6c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x70)))) = 10;
-  Game_DataSymbolLoad(cameraMode + 0x74,&globalData_00567c74);
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(cameraMode + 0x74))),&globalData_00567c74);
   if (globalData_00a843ac != 0) {
     uintPtr3 = &globalData_00a843ac;
     do {

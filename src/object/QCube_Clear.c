@@ -25,9 +25,9 @@ void QCube_Clear(void)
     *uintPtr1 = 0;
     uintPtr1 = uintPtr1 + 7;
   } while ((int32_t)uintPtr1 < 0xb12358);
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00b12b60));
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00b12c40));
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00b16cc0));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b12b60)))));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b12c40)))));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b16cc0)))));
   return;
 
 }

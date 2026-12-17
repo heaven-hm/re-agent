@@ -17,30 +17,30 @@
 
 void HeightMap_Delete(HeightMap * hm)
 {
-  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
+  int32_t hitMask = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hm)))));
   int32_t intValue1;
   int32_t intValue2;
 
-  if (*(char *)(hitMask + 0xe0) == '\0') {
-    intValue1 = *(int32_t *)(hitMask + 0xc0);
+  if (*((char *)igi_ptr((uintptr_t)((hitMask + 0xe0)))) == '\0') {
+    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xc0))));
     if ((intValue1 != -1) && ((&globalData_00b81920)[intValue1] == '\0')) {
-      Mem_Free((void *)(uintptr_t)(*(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + intValue1 * 0xc)));
-      *(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + *(int32_t *)(hitMask + 0xc0) * 0xc) =
+      Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0x68)))) + 0xdd0)))) + intValue1 * 0xc)))))))));
+      *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0x68)))) + 0xdd0)))) + *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xc0)))) * 0xc)))) =
            0;
-      *(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + *(int32_t *)(hitMask + 0xc0) * 0xc) =
+      *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0x68)))) + 0xdd0)))) + *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xc0)))) * 0xc)))) =
            0;
     }
-    intValue1 = *(int32_t *)(hitMask + 0xf8);
+    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xf8))));
     if (intValue1 != -1) {
       if (intValue1 != globalData_00a7b250 + -1) {
-        intValue2 = *(int32_t *)(&globalData_00a7ad0c + globalData_00a7b250 * 4);
-        *(int32_t *)(&globalData_00a7ad10 + intValue1 * 4) = intValue2;
-        *(int32_t *)(intValue2 + 0xf8) = intValue1;
+        intValue2 = *((int32_t *)igi_ptr((uintptr_t)((&globalData_00a7ad0c + globalData_00a7b250 * 4))));
+        *((int32_t *)igi_ptr((uintptr_t)((&globalData_00a7ad10 + intValue1 * 4)))) = intValue2;
+        *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0xf8)))) = intValue1;
       }
       globalData_00a7b250 = globalData_00a7b250 + -1;
     }
   }
-  DynCube_Remove(*(uint32_t *)(hitMask + 0x68),hitMask);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((hitMask + 0x68)))),hitMask);
   return;
 
 }

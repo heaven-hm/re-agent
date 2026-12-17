@@ -24,7 +24,7 @@ void Script_PushWarningLevel(int arg1)
     Script_SetWarningLevel((int)(level));
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_Script_Stack_underflow_0054730c));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Script_Stack_underflow_0054730c)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

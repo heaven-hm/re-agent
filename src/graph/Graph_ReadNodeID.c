@@ -17,7 +17,7 @@
 
 void Graph_ReadNodeID(GraphStreamValue * v)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -27,7 +27,7 @@ void Graph_ReadNodeID(GraphStreamValue * v)
     uintPtr2 = uintPtr2 + 1;
   }
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 8)))) = 0;
-  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&globalData_00a77260), (int)(0));
+  GraphStream_ReadValue(((GraphStreamValue *)igi_ptr((uintptr_t)((vector)))), ((void *)igi_ptr((uintptr_t)((&globalData_00a77260)))), (int)(0));
   return;
 
 }

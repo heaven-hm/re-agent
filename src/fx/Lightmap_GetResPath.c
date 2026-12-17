@@ -19,6 +19,6 @@ char * Lightmap_GetResPath(void)
 {
   Game_DataSymbolLoad(&globalData_00a83b54,string_MISSION_s_s_0054f070,string_lightmaps_0054f064,
                       string_lightmaps_res_0054f080);
-  return (char *)(&globalData_00a83b54);
+  return ((char *)igi_ptr((uintptr_t)((&globalData_00a83b54))));
 
 }

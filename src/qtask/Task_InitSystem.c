@@ -55,7 +55,7 @@ void Task_InitSystem(void)
     uintPtr3 = uintPtr3 + 1;
   }
   Pool_Init(&globalData_00567c38,4,0x17b0,0);
-  Script_RegisterConstant((const char *)(uintptr_t)(string_QTASK_TYPE_UNDEFINED_0053614c), (int)(0x181));
+  Script_RegisterConstant(((const char *)igi_ptr((uintptr_t)((string_QTASK_TYPE_UNDEFINED_0053614c)))), (int)(0x181));
   return;
 
 }

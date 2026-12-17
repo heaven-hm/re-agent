@@ -57,7 +57,7 @@ label_004b259f:
     uintValue6 = (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((charPtr4 + 0x1e)))) * (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((charPtr4 + 0x1a))));
     uintValue3 = *((uint16_t *)igi_ptr((uintptr_t)((charPtr4 + 0x16))));
   }
-  Texture_Create(tex,argValue2,uintValue6,uintValue3,uintValue2,uintValue5,uintValue1,uintValue7,charPtr8);
+  Texture_Create(((void *)igi_ptr((uintptr_t)(tex))),argValue2,uintValue6,uintValue3,uintValue2,uintValue5,uintValue1,uintValue7,charPtr8);
   Resource_Unload(((const char *)igi_ptr((uintptr_t)((name)))));
   Texture_EndFileLoad();
   return 0;

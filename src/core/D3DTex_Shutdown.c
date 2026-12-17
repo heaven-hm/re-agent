@@ -17,7 +17,7 @@
 
 void D3DTex_Shutdown(void)
 {
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00a7c128));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a7c128)))));
   return;
 
 }

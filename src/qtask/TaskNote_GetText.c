@@ -17,12 +17,12 @@
 
 const char * TaskNote_GetText(Task * arg1)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t find;
 
-  find = TaskNote_Find((Task *)(uintptr_t)(task));
+  find = TaskNote_Find(((Task *)igi_ptr((uintptr_t)((task)))));
   if (find == 0) {
-    return (const char *)(&globalData_00567c74);
+    return ((const char *)igi_ptr((uintptr_t)((&globalData_00567c74))));
   }
   return (const char *)(((uint8_t *)igi_ptr((uintptr_t)((find + 0xc)))));
 

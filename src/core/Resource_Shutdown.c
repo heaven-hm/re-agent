@@ -18,7 +18,7 @@
 void Resource_Shutdown(void)
 {
   Resource_FreeAll();
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00943e20));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00943e20)))));
   return;
 
 }

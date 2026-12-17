@@ -20,7 +20,7 @@ void Graph_ReadNodeCriteria(GraphStreamValue * v)
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   uint32_t uintValue1;
 
-  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&globalData_00a77294), (int)(0x100));
+  GraphStream_ReadValue(((GraphStreamValue *)igi_ptr((uintptr_t)((vector)))), ((void *)igi_ptr((uintptr_t)((&globalData_00a77294)))), (int)(0x100));
   uintValue1 = Graph_AddNode
                     (*((uint32_t *)igi_ptr((uintptr_t)((vector + 4)))),globalData_00a77260,&globalData_00a77268,globalData_00a77280,
                      globalData_00a77284,globalData_00a77398,&globalData_00a77294,0);
