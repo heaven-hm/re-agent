@@ -87,6 +87,12 @@ static inline int rt_config_native_calls_enabled(void)
            g_rt_config.cat_enabled[RT_CAT_NATIVE] && g_rt_config.native_calls;
 }
 
+static inline int rt_config_native_debug_enabled(void)
+{
+    return g_rt_config.log_enabled && (int)RT_LOG_DEBUG <= (int)g_rt_config.log_level &&
+           g_rt_config.cat_enabled[RT_CAT_NATIVE] && g_rt_config.native_calls;
+}
+
 static inline int rt_config_guest_calls_enabled(void)
 {
     return g_rt_config.log_enabled && (int)RT_LOG_INFO <= (int)g_rt_config.log_level &&

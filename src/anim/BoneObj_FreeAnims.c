@@ -14,72 +14,79 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "anim.h"
+#include "../us_guest_types.h"
+
+static int32_t BoneObj_Read32(uint32_t addr)
+{
+  return *(int32_t *)igi_ptr((uintptr_t)addr);
+}
+
+static void BoneObj_Write32(uint32_t addr, uint32_t value)
+{
+  *(uint32_t *)igi_ptr((uintptr_t)addr) = value;
+}
 
 void BoneObj_FreeAnims(int arg1)
 {
-  int32_t skel = (int32_t)(arg1);
-  int32_t intValue1;
-  int32_t intValue2;
-  int32_t intValue3;
-  int32_t * ptrVal4;
-  int32_t entryOffset;
-  int32_t intValue6;
+  uint32_t skel = (uint32_t)arg1;
+  GuestAnimSet *set = (GuestAnimSet *)igi_ptr((uintptr_t)(US_ANIM_SETS_BASE + skel * sizeof(GuestAnimSet)));
+  GuestSkeleton *skeleton = (GuestSkeleton *)igi_ptr((uintptr_t)(US_SKELETONS_BASE + skel * sizeof(GuestSkeleton)));
+  uint32_t *byId;
+  int32_t boneCount;
+  int32_t i;
 
-  intValue3 = skel;
-  entryOffset = skel * 0x28;
-  if (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a53910 + entryOffset)))) != 0) {
-    Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a538f8 + entryOffset)))));
-    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a53910 + entryOffset)))) = 0;
+  if (set->hasCaches != 0) {
+    Pool_Free((Pool *)igi_ptr((uintptr_t)(US_ANIM_SETS_BASE + skel * sizeof(GuestAnimSet) + offsetof(GuestAnimSet, caches))));
+    set->hasCaches = 0;
   }
-  entryOffset = (&globalData_00a53914)[skel * 10];
-  if (0 < entryOffset) {
-    intValue1 = (&globalData_00a542f0)[skel * 3];
-    if ((intValue1 != 0) && (skel = 0, 0 < entryOffset)) {
-      do {
-        intValue2 = *(int32_t *)((&globalData_00a538f4)[intValue3 * 10] + skel * 4);
-        if (intValue2 != 0) {
-          *(uint32_t *)((&globalData_00a538f4)[intValue3 * 10] + skel * 4) = 0;
-          intValue6 = *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x10))));
-          if (intValue6 != 0) {
-            Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((intValue6 + 4)))))))));
-            *((uint32_t *)igi_ptr((uintptr_t)((intValue6 + 4)))) = 0;
-            Mem_Free(((void *)igi_ptr((uintptr_t)((intValue6)))));
-          }
-          intValue6 = *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 8))));
-          Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((intValue6 + 4)))))))));
-          *((uint32_t *)igi_ptr((uintptr_t)((intValue6 + 4)))) = 0;
-          Mem_Free(((void *)igi_ptr((uintptr_t)((intValue6)))));
-          intValue2 = *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0xc))));
-          if (0 < intValue1) {
-            ptrVal4 = ((int32_t *)igi_ptr((uintptr_t)((intValue2 + 8))));
-            intValue6 = intValue1;
-            do {
-              Mem_Free(((void *)igi_ptr((uintptr_t)((ptrVal4[-1])))));
-              ptrVal4[-1] = 0;
-              if (*ptrVal4 != 0) {
-                Mem_Free(((void *)igi_ptr((uintptr_t)((*ptrVal4)))));
-                *ptrVal4 = 0;
-              }
-              if (ptrVal4[1] != 0) {
-                Mem_Free(((void *)igi_ptr((uintptr_t)((ptrVal4[1])))));
-                ptrVal4[1] = 0;
-              }
-              ptrVal4 = ptrVal4 + 4;
-              intValue6 = intValue6 + -1;
-            } while (intValue6 != 0);
-          }
-          Mem_Free(((void *)igi_ptr((uintptr_t)((intValue2)))));
+  if (set->count <= 0) {
+    return;
+  }
+  boneCount = skeleton->count;
+  if (boneCount != 0) {
+    byId = (uint32_t *)igi_ptr((uintptr_t)set->byId);
+    for (i = 0; i < set->count; i++) {
+      uint32_t obj = byId[i];
+      if (obj != 0) {
+        uint32_t p;
+        uint32_t anims;
+        int32_t k;
+
+        byId[i] = 0;
+        p = (uint32_t)BoneObj_Read32(obj + 0x10);
+        if (p != 0) {
+          Mem_Free(igi_ptr((uintptr_t)(uint32_t)BoneObj_Read32(p + 4)));
+          BoneObj_Write32(p + 4, 0);
+          Mem_Free(igi_ptr((uintptr_t)p));
         }
-        skel = skel + 1;
-      } while (skel < entryOffset);
+        p = (uint32_t)BoneObj_Read32(obj + 8);
+        Mem_Free(igi_ptr((uintptr_t)(uint32_t)BoneObj_Read32(p + 4)));
+        BoneObj_Write32(p + 4, 0);
+        Mem_Free(igi_ptr((uintptr_t)p));
+        anims = (uint32_t)BoneObj_Read32(obj + 0xc);
+        if (boneCount > 0) {
+          uint32_t *slot = (uint32_t *)igi_ptr((uintptr_t)(anims + 8));
+          for (k = 0; k < boneCount; k++) {
+            Mem_Free(igi_ptr((uintptr_t)slot[-1]));
+            slot[-1] = 0;
+            if (slot[0] != 0) {
+              Mem_Free(igi_ptr((uintptr_t)slot[0]));
+              slot[0] = 0;
+            }
+            if (slot[1] != 0) {
+              Mem_Free(igi_ptr((uintptr_t)slot[1]));
+              slot[1] = 0;
+            }
+            slot += 4;
+          }
+        }
+        Mem_Free(igi_ptr((uintptr_t)anims));
+      }
     }
-    Mem_Free(((void *)igi_ptr((uintptr_t)(((&globalData_00a538f0)[intValue3 * 10])))));
-    (&globalData_00a538f0)[intValue3 * 10] = 0;
-    Mem_Free(((void *)igi_ptr((uintptr_t)(((&globalData_00a538f4)[intValue3 * 10])))));
-    (&globalData_00a538f0)[intValue3 * 10] = 0;
-    (&globalData_00a53914)[intValue3 * 10] = 0;
-    (&globalData_00a538f4)[intValue3 * 10] = 0;
   }
-  return;
-
+  Mem_Free(igi_ptr((uintptr_t)set->descs));
+  set->descs = 0;
+  Mem_Free(igi_ptr((uintptr_t)set->byId));
+  set->byId = 0;
+  set->count = 0;
 }

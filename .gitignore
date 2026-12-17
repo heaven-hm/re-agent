@@ -48,6 +48,7 @@ LANGUAGE/
 .claude
 .codex
 /.zed/
+.venv
 
 /ghidra-project
 build
@@ -55,8 +56,8 @@ build2
 out
 out2
 
-.csv
-.txt
+*.csv
+*.txt
 /bench
-.log
+*.log
 /logs

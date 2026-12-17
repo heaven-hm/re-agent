@@ -16,41 +16,4 @@ void igi_end_frame(void);
 #define IGI_UI_NONE 0xFFFFFFFFu
 uint32_t igi_ui_state(void);
 
-/* 1 while the map computer screen is up. That screen keeps its own mouse cursor,
- * which it moves only by the relative mouse motion from DirectInput (it ignores
- * the absolute position and WM_MOUSEMOVE); its tabs are clicked with that cursor.
- * The front touch panel must therefore drive it by relative motion, not by
- * jumping the cursor to the finger . */
-int igi_computer_active(void);
-
-/* The current menu screen's own mouse cursor (game-screen coordinates), when a
- * menu window is up: 1 with the position stored, else 0. The menus (main menu,
- * options, mission select, the controls screen) keep this cursor and move it
- * only by the relative DirectInput mouse motion, hit-testing every widget
- * against it. The front touch reads it and posts a relative delta to place it
- * exactly on the touched point, with no accumulated drift. */
-int igi_menu_cursor(int32_t *x, int32_t *y);
-
-/* One focusable widget of the current menu window, with its screen rectangle
- * (game-screen coordinates, the space of the menu cursor). */
-typedef struct IgiMenuWidget {
-    uint32_t widget;      /* the widget object */
-    int index;            /* its index in the window's widget array */
-    int32_t x, y, w, h;   /* its screen rectangle */
-} IgiMenuWidget;
-
-/* The current menu window's focusable widgets, in the window's own order (top to
- * bottom on the stock screens), with their screen rectangles. Fills up to `max`
- * entries, returns the count and stores the window's current focus index in
- * *focus (may be NULL). 0 when no live menu window is up. The pad's D-pad walks
- * these to move the game's own menu cursor between items, exactly as the
- * controls screen walks its binding rows (shim/src/platform_common.c). */
-int igi_menu_widgets(IgiMenuWidget *out, int max, int *focus);
-
-/* Press a focusable widget (one of the objects igi_menu_widgets returned) the way
- * the game's keyboard focus does, by setting its command field so it fires on the
- * next update. The D-pad presses the widget it navigated to this way, which needs
- * no pixel-perfect cursor and always hits the intended widget. 0 is ignored. */
-void igi_menu_activate_widget(uint32_t widget);
-
 #endif

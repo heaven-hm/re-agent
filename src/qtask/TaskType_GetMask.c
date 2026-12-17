@@ -18,20 +18,16 @@
 uint16_t TaskType_GetMask(uint16_t arg1)
 {
   uint32_t type = (uint32_t)(arg1);
-  uint32_t uintValue1;
-  int32_t intValue2;
-  int32_t intValue3;
+  uint32_t mask = 0;
 
-  uintValue1 = 0;
-  intValue2 = 0;
-  do {
-    if ((&globalData_0054ff24)[intValue2] != 0xff) {
-      intValue3 = (uint32_t)(uint8_t)(&globalData_0054ff24)[intValue2] * 0x180 + (type & 0xffff);
-      uintValue1 = uintValue1 | ((uint32_t)(((uint64_t)((int16_t)((uint32_t)intValue3 >> 0x10)) << 16) | ((uint64_t)((int16_t)((&globalData_00a96ae0)[intValue3] != 0)) & 0xFFFFULL))) <<
-                      ((uint8_t)intValue2 & 0x1f);
-    }
-    intValue2 = intValue2 + 1;
-  } while (intValue2 < 0x10);
-  return (uint16_t)(uintValue1 | 0x8000);
-
+  for (int32_t i = 0; i < 0x10; i++) {
+    uint8_t slot = ((const uint8_t *)&globalData_0054ff24)[i];
+    if (slot == 0xff)
+      continue;
+    uint32_t index = (uint32_t)slot * 0x180u + (type & 0xffffu);
+    uint32_t handler = *((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x00A96AE0u + index * 4u))));
+    if (handler != 0)
+      mask |= 1u << i;
+  }
+  return (uint16_t)(mask | 0x8000u);
 }

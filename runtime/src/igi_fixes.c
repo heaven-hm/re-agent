@@ -10,8 +10,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-void igi_language_probe(Ctx *c, uint32_t func, uint32_t sp);
-
 /* ---- cutscene window ------------------------------------------------------
  * During an in-engine cutscene (the mission 1/2 ANYA fly-over briefing and the
  * end-of-mission scene) a UI window (render function 0x418970) sits in state 16.

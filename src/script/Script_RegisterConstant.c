@@ -17,9 +17,9 @@
 
 void Script_RegisterConstant(const char * arg1, int arg2)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t value = (uint32_t)(arg2);
-  Script_RegisterSymbol((const char *)(uintptr_t)(name), (void *)(uintptr_t)(Script_ConstantValue), (void *)(uintptr_t)(value), (int)(4), (int)(2), (int)(1), (int)(0));
+  Script_RegisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((void *)igi_ptr((uintptr_t)((Script_ConstantValue)))), ((void *)igi_ptr((uintptr_t)((value)))), (int)(4), (int)(2), (int)(1), (int)(0));
   return;
 
 }
