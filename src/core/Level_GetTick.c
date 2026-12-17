@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 int Level_GetTick(void)
 {
-  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00a758a4 + 0x28)))));
-
+  GuestLevel *level = (GuestLevel *)igi_ptr((uintptr_t)globalData_00a758a4);
+  return level->tick;
 }

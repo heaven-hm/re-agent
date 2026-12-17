@@ -884,6 +884,40 @@ _Static_assert(sizeof(GuestSoundCreateArg) == 0x08, "GuestSoundCreateArg");
 _Static_assert(offsetof(GuestSoundCreateArg, def) == 0x00, "GuestSoundCreateArg.def");
 _Static_assert(offsetof(GuestSoundCreateArg, isDef) == 0x04, "GuestSoundCreateArg.isDef");
 
+/* Partial core context views: Game, LevelFlow, Level, GameScreen. */
+typedef struct GuestGame {
+    uint8_t taskPrefix[0x20];
+    uint32_t world;                 /* 0x20 */
+    uint32_t models;                /* 0x24 */
+    int32_t unk28;                  /* 0x28 */
+    uint8_t random1[0x0C];          /* 0x2C: embedded Random */
+    uint8_t random2[0x0C];          /* 0x38: embedded Random */
+    uint8_t fields44[0xE0 - 0x44];
+    uint8_t paused;                 /* 0xE0 */
+} GuestGame;
+_Static_assert(offsetof(GuestGame, world) == 0x20, "GuestGame.world");
+_Static_assert(offsetof(GuestGame, random1) == 0x2C, "GuestGame.random1");
+_Static_assert(offsetof(GuestGame, random2) == 0x38, "GuestGame.random2");
+_Static_assert(offsetof(GuestGame, paused) == 0xE0, "GuestGame.paused");
+
+typedef struct GuestLevelFlow {
+    uint8_t prefix0[0x60];
+    uint8_t isComplete;             /* 0x60 */
+} GuestLevelFlow;
+_Static_assert(offsetof(GuestLevelFlow, isComplete) == 0x60, "GuestLevelFlow.isComplete");
+
+typedef struct GuestLevel {
+    uint8_t prefix0[0x28];
+    int32_t tick;                   /* 0x28 */
+} GuestLevel;
+_Static_assert(offsetof(GuestLevel, tick) == 0x28, "GuestLevel.tick");
+
+typedef struct GuestGameScreen {
+    uint8_t prefix0[0x24];
+    uint32_t view;                  /* 0x24 */
+} GuestGameScreen;
+_Static_assert(offsetof(GuestGameScreen, view) == 0x24, "GuestGameScreen.view");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

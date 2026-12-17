@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 char LevelFlow_IsComplete(void)
 {
-  return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_00bc2360 >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x60))))) & 0xFFULL))));
-
+  GuestLevelFlow *flow = (GuestLevelFlow *)igi_ptr((uintptr_t)globalData_00bc2360);
+  return (char)flow->isComplete;
 }
