@@ -704,6 +704,15 @@ typedef struct GuestAIGraph {
 _Static_assert(offsetof(GuestAIGraph, graph.capacity) == 0x58, "GuestAIGraph.capacity");
 _Static_assert(offsetof(GuestAIGraph, routes) == 0xB8, "GuestAIGraph.routes");
 
+/* Task movement message output: pos and matrix guest pointers. */
+typedef struct GuestMoveArg {
+    uint32_t pos;                   /* 0x00 */
+    uint32_t matrix;                /* 0x04 */
+} GuestMoveArg;
+_Static_assert(sizeof(GuestMoveArg) == 0x08, "GuestMoveArg");
+_Static_assert(offsetof(GuestMoveArg, pos) == 0x00, "GuestMoveArg.pos");
+_Static_assert(offsetof(GuestMoveArg, matrix) == 0x04, "GuestMoveArg.matrix");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
