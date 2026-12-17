@@ -3,7 +3,7 @@
  *
  * Name      : HazeLayer_Enter
  * Module    : fx
- * Signature : void HazeLayer_Enter(HazeLayer * t)
+ * Signature : void HazeLayer_Enter(HazeLayer * layer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "fx.h"
+#include "../us_guest_types.h"
 
-void HazeLayer_Enter(HazeLayer * t)
+void HazeLayer_Enter(HazeLayer * layer)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x8c)))) == 0) {
-    (&globalData_00a54694)[globalData_00a5e2fc] = task;
+  GuestHazeLayer *self = (GuestHazeLayer *)igi_ptr((uintptr_t)(layer));
+  uint32_t layerAddress = igi_guest_addr(self);
+  if (self->visible == 0) {
+    (&globalData_00a54694)[globalData_00a5e2fc] = layerAddress;
     globalData_00a5e2fc = globalData_00a5e2fc + 1;
   }
   return;

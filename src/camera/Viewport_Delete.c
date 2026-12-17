@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_Delete
  * Module    : camera
- * Signature : void Viewport_Delete(Viewport * v)
+ * Signature : void Viewport_Delete(Viewport * view)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,17 +14,18 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
-void Viewport_Delete(Viewport * v)
+void Viewport_Delete(Viewport * view)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc4)))))))));
+  GuestViewport *self = (GuestViewport *)igi_ptr((uintptr_t)(view));
+  QTaskList_Free((QTaskList *)igi_ptr(self->sortList));
   globalData_00a5ec60 = globalData_00a5ec60 + -1;
   if (globalData_00a5ec60 == 0) {
     Debug_Log();
   }
-  Scene_Free(((Scene *)igi_ptr((uintptr_t)((vector + 0x54)))));
-  ViewSlot_Free((int)(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0xac))))));
+  Scene_Free((Scene *)self->scene);
+  ViewSlot_Free((int)self->slot);
   return;
 
 }
