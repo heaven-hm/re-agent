@@ -32,6 +32,10 @@ def test_src_weapon_WeaponType_GetInitEvent2(h) -> None:
     check_native_file(h, 0x00413B40, "WeaponType_GetInitEvent2", "src/weapon/WeaponType_GetInitEvent2.c")
 
 
+def test_src_weapon_WeaponType_Get(h) -> None:
+    check_native_file(h, 0x00413B90, "WeaponType_Get", "src/weapon/WeaponType_Get.c")
+
+
 def test_src_weapon_WeaponType_GetCount(h) -> None:
     check_native_file(h, 0x00413BB0, "WeaponType_GetCount", "src/weapon/WeaponType_GetCount.c")
 
