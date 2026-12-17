@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_GetName
  * Module    : sound
- * Signature : void SoundDefTriggerOnce_GetName(SoundDefTriggerOnce * s, const char ** arg2)
+ * Signature : void SoundDefTriggerOnce_GetName(SoundDefTriggerOnce * soundDef, const char ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
 
-void SoundDefTriggerOnce_GetName(SoundDefTriggerOnce * s, const char ** arg2)
+void SoundDefTriggerOnce_GetName(SoundDefTriggerOnce * soundDef, const char ** outParams)
 {
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  if (*((char *)igi_ptr((uintptr_t)((text + 0xe3)))) != '\0') {
-    *out = ((char *)igi_ptr((uintptr_t)((text + 0xe3))));
+  GuestSoundDefTriggerOnce *self = (GuestSoundDefTriggerOnce *)igi_ptr((uintptr_t)(soundDef));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  if (self->name[0] != '\0') {
+    *out = (uint32_t)igi_guest_addr(self->name);
   }
   return;
 

@@ -423,6 +423,60 @@ _Static_assert(offsetof(GuestHuman, ai) == 0x800, "GuestHuman.ai");
 _Static_assert(offsetof(GuestHuman, dead) == 0xCF5, "GuestHuman.dead");
 _Static_assert(offsetof(GuestHuman, active) == 0xCF6, "GuestHuman.active");
 
+/* define/definetypes.h SoundDefGraph guest layout (0x188). */
+typedef struct GuestSoundDefGraph {
+    uint8_t prefix0[0x34];
+    float pitch;                    /* 0x34: sound parameter pitch */
+    uint8_t unk38[0xD4 - 0x38];
+    uint8_t isDef;                  /* 0xD4 */
+    uint8_t stop;                   /* 0xD5 */
+    uint8_t padD6[2];
+    uint8_t definitionData[0x140 - 0xD8];
+    char name[0x20];                /* 0x140 */
+    char sample[0x20];              /* 0x160 */
+    int32_t bucket;                 /* 0x180 */
+    int32_t hash;                   /* 0x184 */
+} GuestSoundDefGraph;
+_Static_assert(sizeof(GuestSoundDefGraph) == 0x188, "GuestSoundDefGraph");
+_Static_assert(offsetof(GuestSoundDefGraph, pitch) == 0x34, "GuestSoundDefGraph.pitch");
+_Static_assert(offsetof(GuestSoundDefGraph, isDef) == 0xD4, "GuestSoundDefGraph.isDef");
+_Static_assert(offsetof(GuestSoundDefGraph, stop) == 0xD5, "GuestSoundDefGraph.stop");
+_Static_assert(offsetof(GuestSoundDefGraph, name) == 0x140, "GuestSoundDefGraph.name");
+
+/* define/define.h SoundDefSound guest layout (0x130). */
+typedef struct GuestSoundDefSound {
+    uint8_t prefix0[0xCC];
+    float pitch;                    /* 0xCC */
+    uint8_t unkD0[0xDD - 0xD0];
+    uint8_t isDef;                  /* 0xDD */
+    uint8_t stop;                   /* 0xDE */
+    char name[0x20];                /* 0xDF */
+    uint8_t tail[0x130 - (0xDF + 0x20)];
+} GuestSoundDefSound;
+_Static_assert(sizeof(GuestSoundDefSound) == 0x130, "GuestSoundDefSound");
+_Static_assert(offsetof(GuestSoundDefSound, pitch) == 0xCC, "GuestSoundDefSound.pitch");
+_Static_assert(offsetof(GuestSoundDefSound, isDef) == 0xDD, "GuestSoundDefSound.isDef");
+_Static_assert(offsetof(GuestSoundDefSound, stop) == 0xDE, "GuestSoundDefSound.stop");
+_Static_assert(offsetof(GuestSoundDefSound, name) == 0xDF, "GuestSoundDefSound.name");
+
+/* define/define.h SoundDefTriggerOnce guest layout (0x138). */
+typedef struct GuestSoundDefTriggerOnce {
+    uint8_t prefix0[0xC0];
+    float pitch;                    /* 0xC0 */
+    uint8_t unkC4[0xE2 - 0xC4];
+    uint8_t isDef;                  /* 0xE2 */
+    char name[0x20];                /* 0xE3 */
+    char sample[0x20];              /* 0x103 */
+    uint8_t active;                 /* 0x123 */
+    uint8_t stop;                   /* 0x124 */
+    uint8_t tail[0x138 - 0x125];
+} GuestSoundDefTriggerOnce;
+_Static_assert(sizeof(GuestSoundDefTriggerOnce) == 0x138, "GuestSoundDefTriggerOnce");
+_Static_assert(offsetof(GuestSoundDefTriggerOnce, pitch) == 0xC0, "GuestSoundDefTriggerOnce.pitch");
+_Static_assert(offsetof(GuestSoundDefTriggerOnce, isDef) == 0xE2, "GuestSoundDefTriggerOnce.isDef");
+_Static_assert(offsetof(GuestSoundDefTriggerOnce, name) == 0xE3, "GuestSoundDefTriggerOnce.name");
+_Static_assert(offsetof(GuestSoundDefTriggerOnce, stop) == 0x124, "GuestSoundDefTriggerOnce.stop");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
