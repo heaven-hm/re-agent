@@ -23,7 +23,7 @@ void GenericPickup_Create(GenericPickup * t)
   long double radius;
 
   taskList2 = Game_GetTaskList2();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList2)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList2)), (void *)(uintptr_t)(t));
   *(uint32_t *)(task + 0xf0) = 0;
   *(uint32_t *)(task + 0xf8) = 0;
   *(uint32_t *)(task + 0x100) = 0;

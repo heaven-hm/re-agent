@@ -21,7 +21,7 @@ void AppContext_Open(void)
 
   if ((char)globalData_005c8c20 == '\0') {
     GetLocaleInfoA(0x400,0x1002,(LPSTR)&globalData_005c8c20,0x100);
-    intValue1 = Crt_StringCompareInsensitive((char *)&globalData_005c8c20,string_Germany_00541d60);
+    intValue1 = Crt_StringCompareInsensitive(((void *)igi_ptr((uintptr_t)((char *)&globalData_005c8c20))),((void *)igi_ptr((uintptr_t)(string_Germany_00541d60))));
     if (intValue1 == 0) {
       AppContext_SetGerman((int)(1));
     }

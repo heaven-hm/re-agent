@@ -35,7 +35,7 @@ void ExplodeObject_CreateHandler(ExplodeObject * o)
   stackUint_8 = 0;
   stackUint_4 = 0;
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(o));
   RigidDynCubeObj_Init(globalData_00a44344,object,0);
   if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
     floatValue1 = *(float *)(object + 0xa0);

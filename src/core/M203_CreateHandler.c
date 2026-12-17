@@ -43,7 +43,7 @@ void M203_CreateHandler(M203 * g)
   stackUint_8 = 0;
   stackUint_4 = 0;
   cutsceneList = Game_GetCutsceneList();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(cutsceneList)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(cutsceneList)), (void *)(uintptr_t)(g));
   cutsceneList = Game_GetWorld(group,0);
   RigidDynCubeObj_Init(cutsceneList);
   if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {

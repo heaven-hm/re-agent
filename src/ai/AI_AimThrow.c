@@ -53,7 +53,7 @@ void AI_AimThrow(Matrix * arg1, float * arg2, ViewObj * obj, const double * arg4
   apdStack_8c[4] = &localVar_68;
   stackInt_78 = object;
   apdStack_8c[3] = (double *)0x452956;
-  HumanAI_GetTargetPos((Vec3d *)(uintptr_t)((Vec3d *)0), (HumanAI *)(uintptr_t)((HumanAI *)0));
+  HumanAI_GetTargetPos((Vec3d *)(uintptr_t)((Vec3d *)0), (HumanAI *)(uintptr_t)(obj));
   localVar_68 = localVar_68 - *from;
   localVar_60 = localVar_60 - from[1];
   localVar_58 = localVar_58 - from[2];

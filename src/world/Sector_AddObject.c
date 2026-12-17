@@ -37,7 +37,7 @@ uint32_t Sector_AddObject(uint32_t world, int32_t object, uint32_t position)
     *(uint32_t *)(object + 0x60) = 0;
     return 0;
   }
-  ptrVal2 = (int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00a5e31c + globalData_00a5e320 * 4) * globalData_00a5e328 + globalData_00a5e318));
+  ptrVal2 = (int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(((uint32_t *)((uint8_t *)(globalData_00a5e31c) + (globalData_00a5e320 * 4)))) * globalData_00a5e328 + globalData_00a5e318));
   *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + (int32_t)ptrVal2)) = globalData_00a5e320;
   globalData_00a5e320 = globalData_00a5e320 + 1;
   ptrVal2[1] = localVar_28;

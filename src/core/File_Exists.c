@@ -20,7 +20,7 @@ int File_Exists(const char * arg1)
   uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t open_004B1510;
 
-  open_004B1510 = File_Open_004B1510(path,&globalData_0053b604);
+  open_004B1510 = File_Open_004B1510(((void *)igi_ptr((uintptr_t)(path))),&globalData_0053b604);
   if (open_004B1510 == 0) {
     return (int)(0);
   }

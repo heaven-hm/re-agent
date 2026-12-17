@@ -27,7 +27,7 @@ void Door_CreateHandler(Door * d)
   long double radius;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(d));
   taskList0 = Game_GetWorld(data,0);
   RigidDynCubeObj_Init(taskList0);
   *(uint32_t *)(data + 0xf8) = 0;

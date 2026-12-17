@@ -22,7 +22,7 @@ void AlarmLight_Delete(AlarmLight * al)
   int32_t deactivateEvent;
 
   taskList3 = Game_GetTaskList3();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(al));
   VarString_Free((VarString *)(uintptr_t)(alphaAngle + 0x1a4));
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(alphaAngle));
   if (-1 < deactivateEvent) {

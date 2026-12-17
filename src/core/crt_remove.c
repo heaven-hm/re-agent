@@ -31,7 +31,7 @@ int crt_remove(const char * arg1)
   if (DVar2 == 0) {
     return (int)(0);
   }
-  Crt_DosMapError(DVar2);
+  Crt_DosMapError(((void *)igi_ptr((uintptr_t)(DVar2))));
   return (int)(0xffffffff);
 
 }

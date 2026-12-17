@@ -50,7 +50,7 @@ void Sector_RemoveAllObjects(Sector * s)
               intValue5 = *(int32_t *)(uintptr_t)(int64_t)((intValue6 + globalData_00a5e320 * 4)) * globalData_00a5e328 + globalData_00a5e318;
               intValue10 = *(int32_t *)(intValue9 + intValue5);
               *(uint32_t *)(intValue6 + intValue7 * 4) = *(uint32_t *)(intValue6 + intValue10 * 4);
-              *(uint32_t *)(uintptr_t)(int64_t)((globalData_00a5e31c + intValue10 * 4)) = uintValue1;
+              *(uint32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00a5e31c) + (intValue10 * 4))))) = uintValue1;
               *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + intValue5)) = intValue7;
               intValue6 = globalData_00a5e31c;
               intValue9 = globalData_00a5e32c;
@@ -89,11 +89,11 @@ void Sector_RemoveAllObjects(Sector * s)
           globalData_00a5e320 = globalData_00a5e320 + -1;
           intValue6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + (int32_t)ptrVal3));
           if (intValue6 != globalData_00a5e320) {
-            intValue5 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e31c + globalData_00a5e320 * 4)) * globalData_00a5e328 + globalData_00a5e318;
-            uintValue1 = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00a5e31c + intValue6 * 4));
+            intValue5 = *(int32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00a5e31c) + (globalData_00a5e320 * 4))))) * globalData_00a5e328 + globalData_00a5e318;
+            uintValue1 = *(uint32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00a5e31c) + (intValue6 * 4)))));
             intValue10 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + intValue5));
-            *(uint32_t *)(uintptr_t)(int64_t)((globalData_00a5e31c + intValue6 * 4)) = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00a5e31c + intValue10 * 4));
-            *(uint32_t *)(uintptr_t)(int64_t)((globalData_00a5e31c + intValue10 * 4)) = uintValue1;
+            *(uint32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00a5e31c) + (intValue6 * 4))))) = *(uint32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00a5e31c) + (intValue10 * 4)))));
+            *(uint32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00a5e31c) + (intValue10 * 4))))) = uintValue1;
             *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + intValue5)) = intValue6;
           }
           byteValue2 = true;

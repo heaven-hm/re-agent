@@ -21,9 +21,9 @@ void Fence_Delete(Fence * f)
   uint32_t taskList0;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)((f)))));
   taskList0 = Game_GetTaskList1();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)((f)))));
   taskList0 = Game_GetWorld(filePtr);
   DynCube_Remove(taskList0);
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((filePtr + 0x120)))));

@@ -28,7 +28,7 @@ void Glass_Create(Glass * g, MagicCreateArg * arg2)
   long double radius;
 
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(g));
   find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
     Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);

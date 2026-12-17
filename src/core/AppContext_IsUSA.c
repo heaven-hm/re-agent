@@ -19,7 +19,7 @@ int AppContext_IsUSA(void)
 {
   int32_t intValue1;
 
-  intValue1 = Crt_StringCompareInsensitive((char *)&globalData_005c8c20,(char *)&globalPointer_005382c8);
+  intValue1 = Crt_StringCompareInsensitive(((void *)igi_ptr((uintptr_t)((char *)&globalData_005c8c20))),((void *)igi_ptr((uintptr_t)((char *)&globalPointer_005382c8))));
   return (int)(intValue1 == 0);
 
 }

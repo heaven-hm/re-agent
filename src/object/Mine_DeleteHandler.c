@@ -22,11 +22,11 @@ void Mine_DeleteHandler(Mine * m)
   uint32_t type;
 
   taskList1 = Game_GetTaskList1();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)(m));
   taskList1 = Mine_GetList();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)(m));
   taskList1 = Game_GetCutsceneList();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList1)), (void *)(uintptr_t)(m));
   type = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(matrix);
   return;

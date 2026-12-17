@@ -20,7 +20,7 @@ void QscGen_MakeLabel(char * buf, const char * arg2, const void * p)
   uint32_t buffer = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((buf)))));
   uint32_t prefix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
-  Game_DataSymbolLoad(buffer,&globalData_005479f4,prefix,param);
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(buffer))),&globalData_005479f4,prefix,param);
   return;
 
 }

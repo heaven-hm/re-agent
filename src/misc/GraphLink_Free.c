@@ -22,9 +22,9 @@ void GraphLink_Free(GraphLink * l)
   uint32_t node;
 
   node = Graph_GetNode(((Graph *)igi_ptr((uintptr_t)((((Graph *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((length + 0x14)))))))))))), (int)((int)(*((uint32_t *)igi_ptr((uintptr_t)((length + 8)))))));
-  GraphNode_RemoveLink(((GraphNode *)igi_ptr((uintptr_t)((((GraphNode *)igi_ptr((uintptr_t)((node)))))))), ((GraphLink *)igi_ptr((uintptr_t)(((GraphLink *)0)))));
+  GraphNode_RemoveLink(((GraphNode *)igi_ptr((uintptr_t)((((GraphNode *)igi_ptr((uintptr_t)((node)))))))), ((GraphLink *)igi_ptr((uintptr_t)((l)))));
   node = Graph_GetNode(((Graph *)igi_ptr((uintptr_t)((((Graph *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((length + 0x14)))))))))))), (int)((int)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0xc)))))));
-  GraphNode_RemoveLink(((GraphNode *)igi_ptr((uintptr_t)((((GraphNode *)igi_ptr((uintptr_t)((node)))))))), ((GraphLink *)igi_ptr((uintptr_t)(((GraphLink *)0)))));
+  GraphNode_RemoveLink(((GraphNode *)igi_ptr((uintptr_t)((((GraphNode *)igi_ptr((uintptr_t)((node)))))))), ((GraphLink *)igi_ptr((uintptr_t)((l)))));
   ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0x14)))) + 0x60))));
   *ptrVal1 = *ptrVal1 + -1;
   List_Remove(((Node *)igi_ptr((uintptr_t)((length)))));

@@ -78,7 +78,7 @@ void D3DTex_AllocTexture(TextureDesc * d)
   *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr5 + 10)) = stackUint_34;
   uintPtr5[6] = 0;
   if (data[8] == 1) {
-    uintPtr8 = (uint32_t *)(*(int32_t *)(globalData_00a7c12c + globalData_00a7c130 * 4) * globalData_00a7c138 + globalData_00a7c128)
+    uintPtr8 = (uint32_t *)(*(int32_t *)(((uint32_t *)((uint8_t *)(globalData_00a7c12c) + (globalData_00a7c130 * 4)))) * globalData_00a7c138 + globalData_00a7c128)
     ;
     *(int32_t *)igi_ptr((uintptr_t)(globalData_00a7c13c + (intptr_t)uintPtr8)) = globalData_00a7c130;
     globalData_00a7c130 = globalData_00a7c130 + 1;

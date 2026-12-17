@@ -180,6 +180,40 @@ static void hold(const char *name)
     usleep((useconds_t)hold_secs * 1000000u);
 }
 
+static void unlock_all_missions(void)
+{
+    static int32_t logged_last = -1;
+    if (mission <= 1)
+        return;
+    uint32_t count = RD32(0x005c89fcu);
+    if (!count || count > 64u)
+        return;
+    int32_t id = 1, last = 1;
+    for (int guard = 0; guard < 64; guard++) {
+        int32_t rec = -1;
+        for (uint32_t i = 0; i < count; i++) {
+            uint32_t base = 0x005c1590u + i * 0x4a8u;
+            if ((int32_t)RD32(base) == id) {
+                rec = (int32_t)base;
+                break;
+            }
+        }
+        if (rec < 0)
+            break;
+        last = id;
+        int32_t next = (int32_t)RD32((uint32_t)rec + 0x4a4u);
+        if (next == -1 || next == id)
+            break;
+        id = next;
+    }
+    uint32_t prof = 0x00bc2388u + RD32(0x00bc2384u) * 0x564u;
+    WR32(prof + 0x560u, (uint32_t)last);
+    if (logged_last != last) {
+        rt_log("bench: unlocked %u missions, active mission id %d", count, last);
+        logged_last = last;
+    }
+}
+
 static void set_phase(Phase p, uint64_t now)
 {
     static const char *const names[] = { "boot", "main menu", "wait missions", "missions", "loading", "settle", "run" };
@@ -431,6 +465,8 @@ void bench_frame(uint64_t now, uint64_t frame_us, uint64_t draw_us, uint64_t swa
     }
     double dt = (double)(now - last_us) / 1e6;
     last_us = now;
+    if (phase <= PH_MISSIONS)
+        unlock_all_missions();
     uint32_t state = igi_ui_state();
     /* Esc must be up before gameplay starts, or it opens the pause menu there. */
     release_keys(now, held_key == DIK_ESCAPE && phase == PH_LOADING && state != UI_CUTSCENE);

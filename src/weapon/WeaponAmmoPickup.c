@@ -21,7 +21,7 @@ void WeaponAmmoPickup(Human * h, int * msg)
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   if (*((char *)igi_ptr((uintptr_t)((human + 0xcf5)))) == '\0') {
     AmmoList_Add(((AmmoList *)igi_ptr((uintptr_t)((human + 0x340)))), (int)(*message), (int)(message[1]));
-    Sound_PlayDefined(string_weaponpickup_1_0053f410,0,0);
+    Sound_PlayDefined(((void *)igi_ptr((uintptr_t)(string_weaponpickup_1_0053f410))),0,0);
   }
   return;
 

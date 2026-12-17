@@ -19,13 +19,14 @@ void TerraDraw_Draw(TerraDraw * t)
 {
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t current;
+  int32_t full;
 
   if (globalData_0054d9a2 != 0) {
-    current = Viewport_GetCurrent();
-    current = Viewport_GetDrawWorld(((Viewport *)igi_ptr((uintptr_t)((current)))));
-    current = Viewport_GetCurrent();
-    current = Viewport_GetLists(((Viewport *)igi_ptr((uintptr_t)((current)))));
-    QCube_Render(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))))))))))), ((const char *)igi_ptr((uintptr_t)((((const char *)igi_ptr((uintptr_t)((current)))))))), (int)((int)0));
+    current = (uint32_t)Viewport_GetCurrent();
+    full = Viewport_GetDrawWorld(((Viewport *)igi_ptr((uintptr_t)((current)))));
+    current = (uint32_t)Viewport_GetCurrent();
+    current = (uint32_t)Viewport_GetLists(((Viewport *)igi_ptr((uintptr_t)((current)))));
+    QCube_Render(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))))))))))), ((const char *)igi_ptr((uintptr_t)((((const char *)igi_ptr((uintptr_t)((current)))))))), (int)(full));
   }
   return;
 

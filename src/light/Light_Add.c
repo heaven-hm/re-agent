@@ -24,7 +24,7 @@ Light * Light_Add(const Vec3f * dir, const Vec3f * arg2, const Vec3f * arg3, cha
   uint32_t enabled = (uint32_t)(on);
   uint32_t * uintPtr1;
 
-  uintPtr1 = (uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00b041e4 + globalData_00b041e8 * 4) * globalData_00b041f0 + globalData_00b041e0));
+  uintPtr1 = (uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(((uint32_t *)((uint8_t *)(globalData_00b041e4) + (globalData_00b041e8 * 4)))) * globalData_00b041f0 + globalData_00b041e0));
   *(int32_t *)igi_ptr((uintptr_t)(globalData_00b041f4 + (intptr_t)uintPtr1)) = globalData_00b041e8;
   globalData_00b041e8 = globalData_00b041e8 + 1;
   *uintPtr1 = *direction;

@@ -28,10 +28,10 @@ int TexRes_Count(void * arg1)
     if (intValue1 == 0) {
       return (int)(intValue3);
     }
-    intValue2 = Chunk_Id(intValue1);
+    intValue2 = Chunk_Id(((void *)igi_ptr((uintptr_t)(intValue1))));
     if (intValue2 == 0x48584554) {
       intValue1 = Chunk_Next(((Chunk *)igi_ptr((uintptr_t)((intValue1)))));
-      if (((intValue1 == 0) || (intValue2 = Chunk_Id(intValue1), intValue2 != 0x59444f42)) ||
+      if (((intValue1 == 0) || (intValue2 = Chunk_Id(((void *)igi_ptr((uintptr_t)(intValue1)))), intValue2 != 0x59444f42)) ||
          (intValue2 = Chunk_Data(((Chunk *)igi_ptr((uintptr_t)((intValue1)))), ((Chunk *)igi_ptr((uintptr_t)((file))))), intValue2 == 0)) {
         return (int)(0);
       }

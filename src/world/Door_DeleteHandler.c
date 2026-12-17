@@ -22,7 +22,7 @@ void Door_DeleteHandler(Door * d)
   int32_t deactivateEvent;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(d));
   if (*(int32_t *)(data + 0xe8) != 0) {
     Task_Delete((Task *)(uintptr_t)(*(int32_t *)(data + 0xe8)));
   }

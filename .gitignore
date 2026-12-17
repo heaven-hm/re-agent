@@ -54,3 +54,9 @@ build
 build2
 out
 out2
+
+.csv
+.txt
+/bench
+.log
+/logs

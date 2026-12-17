@@ -27,10 +27,10 @@ void Mixer_Shutdown(void)
       if (uintPtr1[-0xd6] != 0) {
         if (uintPtr1[-0xc9] != 0) {
           if ((uintPtr1[-0x9f] != 0) && (uintPtr1[-0x4b] != 0)) {
-            Mixer_SetVolume(uintPtr1[-0xd6],uintPtr1 + -0x9f,uintPtr1 + -0x4b,uintPtr1[-1],*uintPtr1);
+            Mixer_SetVolume(((void *)igi_ptr((uintptr_t)(uintPtr1[-0xd6]))),uintPtr1 + -0x9f,uintPtr1 + -0x4b,uintPtr1[-1],*uintPtr1);
           }
           if (uintPtr1[-0x75] != 0) {
-            Mixer_SetVolume(uintPtr1[-0xd6],uintPtr1 + -0x75,uintPtr1 + -0x26,uintPtr1[1],uintPtr1[2]);
+            Mixer_SetVolume(((void *)igi_ptr((uintptr_t)(uintPtr1[-0xd6]))),uintPtr1 + -0x75,uintPtr1 + -0x26,uintPtr1[1],uintPtr1[2]);
           }
         }
         mixerClose((HMIXER)uintPtr1[-0xd6]);

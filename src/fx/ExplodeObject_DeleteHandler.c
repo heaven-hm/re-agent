@@ -22,7 +22,7 @@ void ExplodeObject_DeleteHandler(ExplodeObject * o)
   int32_t deactivateEvent;
 
   taskList3 = Game_GetTaskList3();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(o));
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(object));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();

@@ -37,7 +37,7 @@ void AICombat_Reposition(HumanAI * ai, AIAction * a)
   }
   else {
     node = Graph_GetNode(((Graph *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c)))))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3ea0)))) + 0xc))))));
-    inNode = Graph_IsInNode(aiState + 0x3eb0,node,0x33333333,0x3fd33333,0);
+    inNode = Graph_IsInNode(((void *)igi_ptr((uintptr_t)(aiState + 0x3eb0))),node,0x33333333,0x3fd33333,0);
     if (inNode == '\0') {
       Debug_Log
                 (aiState,0xffffffff,string_Position_not_on_node_d_00541880,

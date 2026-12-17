@@ -21,7 +21,7 @@ void ParamEnum_ForEachConstant(ParamEnumVisitor * v)
   uint32_t symbolTable;
 
   symbolTable = Script_GetSymbolTable();
-  SymbolTable_ForEachFiltered(symbolTable);
+  SymbolTable_ForEachFiltered(((void *)igi_ptr((uintptr_t)(symbolTable))));
   return;
 
 }

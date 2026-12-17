@@ -20,7 +20,7 @@ void AnimTrigger_ParseConfigFile(const char * arg1)
   uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t intValue1;
 
-  intValue1 = Crt_StringSearch(path,string_vssver_00547fb8);
+  intValue1 = Crt_StringSearch(((void *)igi_ptr((uintptr_t)(path))),((void *)igi_ptr((uintptr_t)(string_vssver_00547fb8))));
   if (intValue1 == 0) {
     intValue1 = Script_Load(((const char *)igi_ptr((uintptr_t)((path)))));
     if (intValue1 == 0) {

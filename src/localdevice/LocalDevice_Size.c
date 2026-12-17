@@ -24,9 +24,9 @@ int LocalDevice_Size(int arg1, LocalFile * f)
   uint32_t uintValue3;
 
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98))));
-  uintValue2 = Crt_FileTell(uintValue1);
+  uintValue2 = Crt_FileTell(((void *)igi_ptr((uintptr_t)(uintValue1))));
   Crt_FileSeek(uintValue1,0,2);
-  uintValue3 = Crt_FileTell(uintValue1);
+  uintValue3 = Crt_FileTell(((void *)igi_ptr((uintptr_t)(uintValue1))));
   Crt_FileSeek(uintValue1,uintValue2,0);
   return (int)(uintValue3);
 

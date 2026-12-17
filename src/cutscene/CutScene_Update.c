@@ -44,7 +44,7 @@ void CutScene_Update(CutScene * c)
   localVar_344 = 0.0;
   localVar_340 = (float)*(int32_t *)(count + 100) / (float)_globalData_00a76c54;
   EditCamera_GetType();
-  child = Task_FindChild((Task *)(uintptr_t)((Task *)0), (uint16_t)((uint16_t)0));
+  child = Task_FindChild((Task *)(uintptr_t)(c), (uint16_t)((uint16_t)0));
   if (child != 0) {
     uintValue7 = *(uint32_t *)(count + 0x6c);
     floatPtr5 = &localVar_344;

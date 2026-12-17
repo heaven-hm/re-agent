@@ -21,7 +21,7 @@ void GunCasing_DeleteHandler(GunCasing * c)
   uint32_t world;
 
   world = Game_GetWorld(count,0);
-  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)(((DynCubeObj *)0)))), (int)((int)0));
+  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((c)))), (int)((int)0));
   return;
 
 }

@@ -36,16 +36,16 @@ void CarAI_Drive(CarAI * ai)
 
   stackInt_44 = aiState;
   stackInt_48 = 0x426151;
-  speed = (long double)CarAI_GetSpeed((CarAI *)(uintptr_t)((CarAI *)0));
+  speed = (long double)CarAI_GetSpeed((CarAI *)(uintptr_t)(ai));
   *(float *)(aiState + 100) = (float)speed;
   stackInt_4c = aiState + 0x60;
   stackInt_48 = aiState;
   aiStack_58[1] = 0x426162;
   stackFloatPtr_50 = (float *)(aiState + 0x58);
-  CarAI_GetPedals((float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (CarAI *)(uintptr_t)((CarAI *)0));
+  CarAI_GetPedals((float *)(uintptr_t)((float *)0), (float *)(uintptr_t)((float *)0), (CarAI *)(uintptr_t)(ai));
   aiStack_58[1] = aiState;
   aiStack_58[0] = 0x426168;
-  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)((CarAI *)0));
+  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)(ai));
   aiStack_58[0] = *(int32_t *)(aiState + 0x68);
   intValue2 = *(int32_t *)(aiState + 0x4c);
   Graph_GetNodePos((Vec3d *)(uintptr_t)((Vec3d *)(&localVar_30)), (GraphNode *)(uintptr_t)((GraphNode *)0));

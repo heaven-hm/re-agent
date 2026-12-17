@@ -21,7 +21,7 @@ IffNode * Iff_Parse(unsigned char * arg1)
   int32_t intValue1;
   uint32_t uintValue2;
 
-  intValue1 = Iff_ReadLong(data);
+  intValue1 = Iff_ReadLong(((void *)igi_ptr((uintptr_t)(data))));
   if (intValue1 == 0x464f524d) {
     uintValue2 = Iff_ParseList(((unsigned char *)igi_ptr((uintptr_t)((data)))), (int)(1), ((IffNode *)igi_ptr((uintptr_t)((0)))));
     return ((IffNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(uintValue2)))));

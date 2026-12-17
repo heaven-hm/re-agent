@@ -18,7 +18,7 @@
 void Sound_LoadResourceEntry(ResourceEntry * e)
 {
   uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
-  Sound_Load(*entry,entry[1]);
+  Sound_Load(((void *)igi_ptr((uintptr_t)(*entry))),entry[1]);
   return;
 
 }

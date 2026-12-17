@@ -21,7 +21,7 @@ void Config_Write(const char * arg1)
   int32_t open_004B1510;
   int32_t intValue2;
 
-  open_004B1510 = File_Open_004B1510(path,&globalData_00538354);
+  open_004B1510 = File_Open_004B1510(((void *)igi_ptr((uintptr_t)(path))),&globalData_00538354);
   if (open_004B1510 == 0) {
     Error_Show(((const char *)igi_ptr((uintptr_t)((string_Could_not_create_config_file_s_00538330)))), path);
     do {

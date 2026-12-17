@@ -22,7 +22,7 @@ void SubLevel_Load(SubLevel * s)
 
   Task_DeleteChildren(((Task *)igi_ptr((uintptr_t)((text)))));
   if (*((char *)igi_ptr((uintptr_t)((text + 0x20)))) != '\0') {
-    open_004B1510 = File_Open_004B1510(text + 0x20,&globalData_0053b604);
+    open_004B1510 = File_Open_004B1510(((void *)igi_ptr((uintptr_t)(text + 0x20))),&globalData_0053b604);
     if (open_004B1510 != 0) {
       File_Close(((File *)igi_ptr((uintptr_t)((open_004B1510)))));
       open_004B1510 = Script_Load(((const char *)igi_ptr((uintptr_t)((text + 0x20)))));

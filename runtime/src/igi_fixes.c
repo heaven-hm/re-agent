@@ -261,6 +261,45 @@ static void loading_screen(uint32_t func, uint32_t sp)
 /* TEMP DIAGNOSTIC: dump the mission-select window so the ScrollListBox object,
  * its rect and its selected-index field can be found empirically. Enabled by
  * IGI_MISSION_DUMP=1. Removed before the final change. */
+/* Automated mission selection: IGI_BENCH_MISSION=N sets the selected row of the
+ * mission ScrollListBox before the benchmark presses Enter. */
+static void bench_select_mission(uint32_t window)
+{
+    static int want = -2;
+    if (want == -2) {
+        const char *e = getenv("IGI_BENCH_MISSION");
+        want = e ? atoi(e) : 0;
+        if (want <= 1)
+            want = 0;
+    }
+    if (!want)
+        return;
+    uint32_t lo = window > 0x20000u ? window - 0x20000u : 0x02000000u;
+    uint32_t hi = window + 0x20000u;
+    if (hi > 0x03000000u)
+        hi = 0x03000000u;
+    for (uint32_t a = lo & ~3u; a < hi; a += 4u) {
+        if (RD32(a + 0x44u) != window)
+            continue;
+        int32_t x = (int32_t)RD32(a + 0x20u), w = (int32_t)RD32(a + 0x28u), h = (int32_t)RD32(a + 0x2Cu);
+        if (x >= 130 && x <= 150 && w >= 150 && w <= 200 && h >= 200) {
+            uint32_t count = RD32(a + 0x1254u);
+            if (count && (uint32_t)want <= count) {
+                uint32_t idx = (uint32_t)(want - 1);
+                uint32_t item = RD32(a + 0x54u + idx * 0x48u);
+                WR32(a + 0x129cu, idx);
+                WR32(a + 0x12a0u, item);
+                static uint32_t logged;
+                if (logged != item) {
+                    rt_log("bench: mission list box %08X count %u selected %u (item id %u)", a, count, idx, item);
+                    logged = item;
+                }
+            }
+            return;
+        }
+    }
+}
+
 static void mission_dump(uint32_t window)
 {
     static int on = -1;
@@ -353,8 +392,10 @@ void rt_probe(Ctx *c, uint32_t func)
         uint32_t state = RD32(obj + 0x28u);
         if (state == WINDOW_STATE_CUTSCENE)
             cutscene_window = obj;
-        if (state == WINDOW_STATE_ACTIVE)
+        if (state == WINDOW_STATE_ACTIVE) {
+            bench_select_mission(obj);
             mission_dump(obj);
+        }
         static int log_states = -1;
         if (log_states < 0)
             log_states = getenv("IGI_STATE_LOG") != NULL;

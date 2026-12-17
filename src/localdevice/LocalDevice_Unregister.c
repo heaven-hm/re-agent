@@ -19,7 +19,7 @@ void LocalDevice_Unregister(void)
 {
   uint32_t find;
 
-  find = Device_Find(string_LOCAL_0053f30c);
+  find = Device_Find(((void *)igi_ptr((uintptr_t)(string_LOCAL_0053f30c))));
   Device_Shutdown((int)(find));
   return;
 

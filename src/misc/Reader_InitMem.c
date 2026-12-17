@@ -17,6 +17,6 @@
 
 uint32_t Reader_InitMem(uint32_t result, uint32_t source, uint32_t size)
 {
-  Reader_Init(result,source,size,Reader_ReadLine);
+  Reader_Init(((void *)igi_ptr((uintptr_t)(result))),source,size,Reader_ReadLine);
   return 0;
 }

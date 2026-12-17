@@ -25,7 +25,7 @@ void ConditionalSound_Play(ConditionalSound * cs)
   if (*((char *)igi_ptr((uintptr_t)((section + 0xa8)))) != '\0') {
     hBucket = Sound_HashBucket(((char *)igi_ptr((uintptr_t)((section + 0x70)))));
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xb8)))) = hBucket;
-    hBucket = Sound_HashName(section + 0x70);
+    hBucket = Sound_HashName(((void *)igi_ptr((uintptr_t)(section + 0x70))));
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xbc)))) = hBucket;
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xc0)))) = 0;
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xc4)))) = 0;
@@ -35,7 +35,7 @@ void ConditionalSound_Play(ConditionalSound * cs)
     *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
     return;
   }
-  intValue2 = Sound_Play(section,section + 0x70);
+  intValue2 = Sound_Play(section,((void *)igi_ptr((uintptr_t)(section + 0x70))));
   if (intValue2 != 0) {
     hBucket = TaskRef_Add(((Task *)igi_ptr((uintptr_t)((intValue2)))));
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0x120)))) = hBucket;

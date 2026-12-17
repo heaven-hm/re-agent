@@ -27,7 +27,7 @@ Sprite * MenuManager_FindFont(MenuManager * mm, const char * arg2)
   if (0 < *((int16_t *)igi_ptr((uintptr_t)((minimap + 0x2666))))) {
     _Str2 = ((char *)igi_ptr((uintptr_t)((minimap + 0x264))));
     do {
-      intValue1 = Crt_StringCompareInsensitive(name,_Str2);
+      intValue1 = Crt_StringCompareInsensitive(((void *)igi_ptr((uintptr_t)(name))),_Str2);
       if (intValue1 == 0) {
         return ((Sprite *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(minimap + 0x2a4 + intValue2 * 0x58)))));
       }

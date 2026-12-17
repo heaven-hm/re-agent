@@ -22,7 +22,7 @@ void ModelLODSettings_Create(ModelLODSettings * s)
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x34)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x38)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x3c)))) = 0;
-  Game_DataSymbolLoad(text + 0x20,&globalData_00567c74);
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(text + 0x20))),&globalData_00567c74);
   return;
 
 }
