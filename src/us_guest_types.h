@@ -522,6 +522,28 @@ _Static_assert(offsetof(GuestGraph, linkCount) == 0x60, "GuestGraph.linkCount");
 _Static_assert(offsetof(GuestGraph, nodes) == 0x6C, "GuestGraph.nodes");
 _Static_assert(offsetof(GuestGraph, links) == 0x70, "GuestGraph.links");
 
+/* widget/widgettypes.h Cursor guest layout (0x40). */
+typedef struct GuestCursor {
+    uint8_t taskPrefix[0x20];
+    uint32_t owner;                 /* 0x20 */
+    int32_t x;                      /* 0x24 */
+    int32_t y;                      /* 0x28 */
+    int32_t hotX;                   /* 0x2C */
+    int32_t hotY;                   /* 0x30 */
+    uint32_t sprite;                /* 0x34 */
+    int32_t prevButtons;            /* 0x38 */
+    int32_t buttons;                /* 0x3C */
+} GuestCursor;
+_Static_assert(sizeof(GuestCursor) == 0x40, "GuestCursor");
+_Static_assert(offsetof(GuestCursor, owner) == 0x20, "GuestCursor.owner");
+_Static_assert(offsetof(GuestCursor, x) == 0x24, "GuestCursor.x");
+_Static_assert(offsetof(GuestCursor, y) == 0x28, "GuestCursor.y");
+_Static_assert(offsetof(GuestCursor, hotX) == 0x2C, "GuestCursor.hotX");
+_Static_assert(offsetof(GuestCursor, hotY) == 0x30, "GuestCursor.hotY");
+_Static_assert(offsetof(GuestCursor, sprite) == 0x34, "GuestCursor.sprite");
+_Static_assert(offsetof(GuestCursor, prevButtons) == 0x38, "GuestCursor.prevButtons");
+_Static_assert(offsetof(GuestCursor, buttons) == 0x3C, "GuestCursor.buttons");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
