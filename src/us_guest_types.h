@@ -659,6 +659,34 @@ typedef struct GuestHumanAI {
 } GuestHumanAI;
 _Static_assert(offsetof(GuestHumanAI, humanTask) == 0x14, "GuestHumanAI.humanTask");
 
+/* statgun/statguntypes.h StatGun partial guest layout. */
+typedef struct GuestStatGun {
+    uint8_t prefix0[0x208];
+    uint32_t user;                  /* 0x208: carrier Human/Task pointer */
+    uint8_t prefix20C[0x21C - 0x20C];
+    uint8_t used;                   /* 0x21C */
+} GuestStatGun;
+_Static_assert(offsetof(GuestStatGun, user) == 0x208, "GuestStatGun.user");
+_Static_assert(offsetof(GuestStatGun, used) == 0x21C, "GuestStatGun.used");
+
+typedef struct GuestAttachMsg {
+    uint32_t h;                     /* 0x00 */
+    uint8_t pad04[0x44 - 0x04];
+    uint32_t unk44;                 /* 0x44 */
+} GuestAttachMsg;
+_Static_assert(offsetof(GuestAttachMsg, h) == 0x00, "GuestAttachMsg.h");
+_Static_assert(offsetof(GuestAttachMsg, unk44) == 0x44, "GuestAttachMsg.unk44");
+
+typedef struct GuestDetectMsg {
+    uint8_t visible;                /* 0x00 */
+    uint8_t pad01[7];
+    uint32_t a;                     /* 0x08 */
+    uint32_t b;                     /* 0x0C */
+} GuestDetectMsg;
+_Static_assert(offsetof(GuestDetectMsg, visible) == 0x00, "GuestDetectMsg.visible");
+_Static_assert(offsetof(GuestDetectMsg, a) == 0x08, "GuestDetectMsg.a");
+_Static_assert(offsetof(GuestDetectMsg, b) == 0x0C, "GuestDetectMsg.b");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Attach
  * Module    : world
- * Signature : void StationaryGun_Attach(StatGun * o, AttachMsg * m)
+ * Signature : void StationaryGun_Attach(StatGun * gun, AttachMsg * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,17 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void StationaryGun_Attach(StatGun * o, AttachMsg * m)
+void StationaryGun_Attach(StatGun * gun, AttachMsg * message)
 {
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
-  if (matrix[0x11] == 0) {
-    *((uint32_t *)igi_ptr((uintptr_t)((object + 0x208)))) = *matrix;
-    *((uint8_t *)igi_ptr((uintptr_t)((object + 0x21c)))) = 1;
-    return;
+  GuestStatGun *self = (GuestStatGun *)igi_ptr((uintptr_t)(gun));
+  GuestAttachMsg *msg = (GuestAttachMsg *)igi_ptr((uintptr_t)(message));
+
+  if (msg->unk44 == 0) {
+    self->user = msg->h;
   }
-  *((uint8_t *)igi_ptr((uintptr_t)((object + 0x21c)))) = 1;
+  self->used = 1;
   return;
 
 }
