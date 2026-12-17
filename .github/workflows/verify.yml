@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -69,3 +69,31 @@ jobs:
           for f in runtime/src/*.c shim/src/*.c; do
             cc -std=gnu11 -c -Iruntime/include -Ishim/include -I/tmp/igi_gen $SDL_CFLAGS "$f" -o /tmp/igi_gen/obj.o
           done
+
+  windows-mingw:
+    name: host-compile (windows-mingw64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: mingw64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-pkg-config
+            mingw-w64-x86_64-SDL2
+
+      - name: Compile-check runtime and shims (MinGW64)
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          SDL_CFLAGS="$(sdl2-config --cflags)"
+          mkdir -p /tmp/igi_gen
+          printf '#ifndef RECOMP_GEN_H\n#define RECOMP_GEN_H\n#include "recomp.h"\n#include "ci_f_protos.h"\n#endif\n' > /tmp/igi_gen/recomp_gen.h
+          for f in runtime/src/*.c shim/src/*.c; do
+            gcc -std=gnu11 -c -Iruntime/include -Ishim/include -I/tmp/igi_gen $SDL_CFLAGS "$f" -o /tmp/igi_gen/obj.o
+          done
+          echo "MinGW64 runtime/shim syntax compile passed."
+          echo "Game-dependent Unicorn/differential tests are blocked in public CI: no US IGI.EXE or retail game data."
