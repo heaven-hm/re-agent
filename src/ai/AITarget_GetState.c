@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_GetState
  * Module    : ai
- * Signature : int AITarget_GetState(AITarget * t, HumanAI * ai)
+ * Signature : int AITarget_GetState(AITarget * target, HumanAI * ai)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,25 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "ai.h"
+#include "../us_guest_types.h"
 
-int AITarget_GetState(AITarget * t, HumanAI * ai)
+int AITarget_GetState(AITarget * target, HumanAI * ai)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
-  int32_t intValue1;
-  int32_t * ptrVal2;
+  GuestAITarget *self = (GuestAITarget *)igi_ptr((uintptr_t)(target));
+  GuestHumanAI *aiView = (GuestHumanAI *)igi_ptr((uintptr_t)(ai));
+  uint32_t aiHuman = aiView->humanTask;
 
-  intValue1 = 0;
-  if (0 < *((int32_t *)igi_ptr((uintptr_t)((task + 0x128))))) {
-    ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)((task + 0x10))));
-    do {
-      if (*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x14)))) == *ptrVal2) {
-        return (int)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x90 + intValue1 * 4)))));
-      }
-      intValue1 = intValue1 + 1;
-      ptrVal2 = ptrVal2 + 1;
-    } while (intValue1 < *((int32_t *)igi_ptr((uintptr_t)((task + 0x128)))));
+  for (int32_t index = 0; index < self->count; index++) {
+    if (aiHuman == self->humans[index]) {
+      return self->states[index];
+    }
   }
-  return (int)(0xffffffff);
+  return -1;
 
 }
