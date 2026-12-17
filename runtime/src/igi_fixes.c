@@ -10,6 +10,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+void igi_language_probe(Ctx *c, uint32_t func, uint32_t sp);
+
 /* ---- cutscene window ------------------------------------------------------
  * During an in-engine cutscene (the mission 1/2 ANYA fly-over briefing and the
  * end-of-mission scene) a UI window (render function 0x418970) sits in state 16.
@@ -31,30 +33,10 @@
 #define WINDOW_NODE_OFFSET 0x266Cu   /* 2D queue node embedded in the window */
 #define NODE_STATE_OFFSET 0xCu       /* argument passed to the per-node setup */
 
-/* A menu window keeps its own mouse cursor at window+0x27CC (WINDOW_MOUSE):
- * +0xC x, +0x10 y, in game-screen coordinates (the same space as the widget
- * rects and the controls list, see runtime/src/igi_fixes.c). The menu moves
- * it only by the relative DirectInput mouse motion (window update 0x418415 adds
- * the read delta each frame; it ignores any absolute position), and every menu
- * widget is hit-tested against it by the shared 0x4248A0. So the front touch
- * must drive it by posting a relative delta to reach the finger, not by jumping
- * an absolute position -- analogous to the map computer (see
- * shim/src/platform_vita.c front_menu_touch and igi_computer_active). */
-#define WINDOW_MOUSE 0x27CCu
-#define WINDOW_MOUSE_X 0xCu
-#define WINDOW_MOUSE_Y 0x10u
-
 /* Every menu window holds its focusable widgets as an inline array of object
  * pointers at window+0x3C, with the count at window+0xBC and the index of the
- * widget in focus at window+0xC0 (confirmed in IGI.exe: FUN_004186e0 sets focus
- * via *(window+0x3C+index*4), FUN_004187f0 clears the array and count on reset,
- * FUN_00418fe0 finds a widget's index to focus it when the cursor enters it).
- * Each widget keeps its screen rectangle at +0x20 x, +0x24 y, +0x28 w, +0x2C h
- * (the same fields the controls list uses) and a back-pointer to its window at
- * +0x44; the shared hit-test FUN_004248A0 flags it hovered (+0x4b)/focused
- * (+0x4d) when the window cursor is inside that rect. So moving the window
- * cursor onto a widget's centre focuses it and a click there presses it -- the
- * port drives D-pad menu navigation this way (shim/src/platform_common.c). */
+ * widget in focus at window+0xC0. Each widget keeps its screen rectangle at
+ * +0x20 x, +0x24 y, +0x28 w, +0x2C h. */
 #define WINDOW_WIDGETS 0x3Cu       /* inline array of widget object pointers */
 #define WINDOW_WIDGET_COUNT 0xBCu  /* number of focusable widgets */
 #define WINDOW_FOCUS_INDEX 0xC0u   /* index of the widget in focus */
@@ -68,8 +50,6 @@ static uint32_t cutscene_window;     /* window object seen in the cutscene state
 static uint32_t ui_window, ui_state = IGI_UI_NONE;   /* last UI window rendered and its state */
 static uint32_t ui_frames;           /* frames presented since a UI window was last rendered */
 static uint32_t flushing_state;      /* node state of the 2D queue entry being drawn */
-static uint32_t computer_frames = 3; /* frames presented since the map computer last updated */
-#define COMPUTER_SEEN_FRAMES 2u
 
 int igi_skip_cutscene_2d(void)
 {
@@ -85,8 +65,6 @@ void igi_end_frame(void)
     flushing_state = 0;
     if (++ui_frames > 2u)
         ui_state = IGI_UI_NONE;   /* no UI window drawn lately (videos, loading) */
-    if (computer_frames <= COMPUTER_SEEN_FRAMES)
-        computer_frames++;
 }
 
 uint32_t igi_ui_state(void)
@@ -94,94 +72,10 @@ uint32_t igi_ui_state(void)
     return ui_state;
 }
 
-int igi_computer_active(void)
-{
-    return computer_frames <= COMPUTER_SEEN_FRAMES;
-}
-
-/* The current menu window's own mouse cursor (window+0x27CC+0xC/+0x10), in
- * game-screen coordinates, when a menu screen is up (the last window rendered is
- * a live menu window, not gameplay, a cutscene or none). 1 on success. Used by
- * the front touch to move the cursor to the touched point by a relative delta
- * , so a tap lands exactly where the finger is with no
- * drift, whatever the resolution or aspect. */
-int igi_menu_cursor(int32_t *x, int32_t *y)
-{
-    if (!ui_window || ui_state == IGI_UI_NONE || ui_state == WINDOW_STATE_GAMEPLAY ||
-        ui_state == WINDOW_STATE_CUTSCENE)
-        return 0;
-    *x = (int32_t)RD32(ui_window + WINDOW_MOUSE + WINDOW_MOUSE_X);
-    *y = (int32_t)RD32(ui_window + WINDOW_MOUSE + WINDOW_MOUSE_Y);
-    return 1;
-}
-
-/* Press a focusable widget the way the game's own keyboard focus does: a widget
- * fires when its command field (+0x50) is -7 on the next update (FUN_00421070
- * checks exactly that, and FUN_00418580 sets it when Enter/Space activates the
- * focused widget). The D-pad walks the window's widgets and presses the one it is
- * on this way (shim/src/platform_common.c), which is exact -- it needs no pixel-perfect
- * cursor on a small button and so cannot land on the wrong one. `widget` must be
- * one of the objects igi_menu_widgets returned for the live window; 0 is ignored. */
-#define WIDGET_COMMAND 0x50u
-#define WIDGET_CMD_ACTIVATE 0xFFFFFFF9u   /* -7: "activate this widget" */
-void igi_menu_activate_widget(uint32_t widget)
-{
-    int32_t cx, cy;
-    if (!widget || !igi_menu_cursor(&cx, &cy))
-        return;
-    /* Confirm the object is still a focusable widget of the live window. */
-    uint32_t count = RD32(ui_window + WINDOW_WIDGET_COUNT);
-    if (count > WIDGET_MAX)
-        return;
-    for (uint32_t i = 0; i < count; i++)
-        if (RD32(ui_window + WINDOW_WIDGETS + i * 4u) == widget) {
-            WR32(widget + WIDGET_COMMAND, WIDGET_CMD_ACTIVATE);
-            return;
-        }
-}
-
-/* The current menu window's focusable widgets and their screen rectangles, for
- * the pad's D-pad navigation (shim/src/platform_common.c). Fills up to `max` rects in
- * document order (the window's own order, top to bottom on every stock screen),
- * returns the number of widgets, and reports the window's current focus index.
- * 0 when no menu window is up. A widget with a zero or negative size is skipped
- * (a hidden or placeholder entry), so the pad only lands on real, clickable
- * items. */
-int igi_menu_widgets(IgiMenuWidget *out, int max, int *focus)
-{
-    int32_t cx, cy;
-    if (!igi_menu_cursor(&cx, &cy))
-        return 0;
-    uint32_t count = RD32(ui_window + WINDOW_WIDGET_COUNT);
-    if (count == 0u || count > WIDGET_MAX)
-        return 0;
-    int focus_idx = (int)RD32(ui_window + WINDOW_FOCUS_INDEX);
-    int n = 0;
-    for (uint32_t i = 0; i < count && n < max; i++) {
-        uint32_t w = RD32(ui_window + WINDOW_WIDGETS + i * 4u);
-        if (!w)
-            continue;
-        int32_t ww = (int32_t)RD32(w + WIDGET_W), wh = (int32_t)RD32(w + WIDGET_H);
-        if (ww <= 0 || wh <= 0)
-            continue;   /* hidden / placeholder */
-        out[n].widget = w;
-        out[n].index = (int)i;
-        out[n].x = (int32_t)RD32(w + WIDGET_X);
-        out[n].y = (int32_t)RD32(w + WIDGET_Y);
-        out[n].w = ww;
-        out[n].h = wh;
-        n++;
-    }
-    if (focus)
-        *focus = focus_idx;
-    return n;
-}
-
 /* ---- saving the options ---------------------------------------------------
  * The game writes its settings (pc/config.qvm, via 0x405BD0 "LOCAL:config.qsc")
- * only at a normal exit; the options screens just change them in memory. On the
- *  the app is closed with the PS button, so settings were never kept. The
- * port also saves whenever a menu screen is left: the window leaves state 2
+ * only at a normal exit; the options screens just change them in memory. This
+ * port saves whenever a menu screen is left: the window leaves state 2
  * (screen active) for 6 (main menu screen closing) or 14 (in-game menu switching
  * screens). At most once every two seconds. */
 #define WINDOW_STATE_ACTIVE 2u
@@ -433,13 +327,6 @@ void rt_probe(Ctx *c, uint32_t func)
     case 0x0048A5D0u:
         loading_screen(func, sp);
         break;
-    case 0x0046AC30u:
-        computer_frames = 0;   /* the map computer screen is updating */
-        break;
-    case 0x004A53B3u:
-    case 0x004B8810u:
-        igi_language_probe(c, func, sp);
-        return;   /* frequent: kept out of the probe log */
     default:
         break;
     }

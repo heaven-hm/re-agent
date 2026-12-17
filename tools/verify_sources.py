@@ -48,8 +48,8 @@ EXTERNAL_CALLS = {
     # Inline assembly that has no C body.
     "call", "swi",
     # Compiler builtins / standard C library calls.
-    "builtin_memcpy", "builtin_strncpy", "memcpy", "strncpy",
-    "snprintf", "strlen", "vsnprintf", "va_start", "va_end",
+    "builtin_memcpy", "builtin_strncpy", "memcpy", "strncpy", "strcmp",
+    "snprintf", "fprintf", "printf", "strlen", "vsnprintf", "va_start", "va_end",
     # Imported ordinal and multimedia entry points.
     "Ordinal_1", "mciSendCommandA",
     "mixerClose", "mixerGetControlDetailsA", "mixerGetDevCapsA",
