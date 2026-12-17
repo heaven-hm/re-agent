@@ -39,6 +39,7 @@ class Harness:
         verify_retail_sha256(exe)
         self.emu = Emu()
         self.oracle = UnicornOracle(exe)
+        self._bufs: dict[int, bytes] = {}
 
     def close(self) -> None:
         self.emu.close()
@@ -69,7 +70,6 @@ class Harness:
         setup: callable(harness) run after reset to build buffers; returns args."""
         emu = self.emu
         emu.reset()
-        self._bufs: dict[int, bytes] = {}
         if setup:
             args = setup(self)
         fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
@@ -79,6 +79,9 @@ class Harness:
         for addr, (nargs, pop, ret) in fakes.items():
             emu.fake(addr, nargs, pop, ret)
         regions: dict[int, bytes] = dict(self._bufs)
+        # Buffers allocated before/inside this check are now captured; drop the
+        # live registry so the next check starts from its own allocations.
+        self._bufs = {}
         for addr, data in (mem or {}).items():
             emu.write(addr, data)
             regions[addr] = data

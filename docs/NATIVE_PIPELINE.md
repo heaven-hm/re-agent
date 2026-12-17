@@ -174,6 +174,15 @@ run through `rt_dispatch`/`f_*`, hand-written runtime native/HLE functions
 
 ## Tests
 
+The test tree uses an IGI-RE-style layout:
+
+- `tests/native/` — generated differential tests, one per active C11 native function file.
+- `tests/modules/` — module-level behavioural tests.
+- `tests/fixtures/` — reusable game-state builders.
+- `tests/helpers/` — shared assertions and memory helpers.
+- A full pytest run writes `build/reports/test_report.json`, summarizing active native functions, generated native tests, passed/failed/skipped counts, module tests, runtime tests, and the unverified test list.
+- Top-level tests — runtime, ABI, instrumentation, catalog, and typed-global tests.
+
 - `tests/test_abi_analysis.py` - synthetic CFG/ABI cases: register inputs,
   partial lanes, xor initialization, branches/loops, x87 prefixes, narrow stack
   parameters/local vs parameter, cdecl vs stdcall, interprocedural propagation.

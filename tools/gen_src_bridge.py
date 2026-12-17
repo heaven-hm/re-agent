@@ -520,7 +520,10 @@ def parse_src_signature(path: Path):
     inc = txt.find("#include ")
     if inc < 0:
         return None
-    code = txt[inc:].split("\n", 1)[1].strip()
+    code_lines = txt[inc:].splitlines()
+    while code_lines and (not code_lines[0].strip() or code_lines[0].lstrip().startswith("#")):
+        code_lines.pop(0)
+    code = "\n".join(code_lines).strip()
     brace = code.find("\n{")
     if brace < 0:
         return None
