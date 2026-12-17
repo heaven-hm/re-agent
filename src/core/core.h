@@ -185,7 +185,7 @@ void Flow_PauseBegin(void);
 void Flow_PauseEnd(void);
 ScriptValue * Flow_RequestEvent(ScriptValue * ret, void * arg2, void * arg3);
 void Flow_RunHandler(Flow * arg1);
-void Flow_SetRequest(int arg1);
+void Flow_SetRequest(int event);
 void GameMaterial_Attach(void * obj);
 void GameMaterial_Close(void);
 uint8_t GameMaterial_GetImpactEvent();

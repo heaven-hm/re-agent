@@ -3,7 +3,7 @@
  *
  * Name      : Flow_SetRequest
  * Module    : core
- * Signature : void Flow_SetRequest(int arg1)
+ * Signature : void Flow_SetRequest(int event)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
-void Flow_SetRequest(int arg1)
+void Flow_SetRequest(int event)
 {
-  uint32_t event = (uint32_t)(arg1);
-  *((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x2c)))) = event;
+  GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)globalData_00567c8c);
+  flow->request = event;
   return;
 
 }
