@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_GetAttach
  * Module    : render
- * Signature : void * ModelLod_GetAttach(ModelLod * l, int i)
+ * Signature : void * ModelLod_GetAttach(ModelLod * lod, int index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-void * ModelLod_GetAttach(ModelLod * l, int i)
+void * ModelLod_GetAttach(ModelLod * lod, int index)
 {
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  int32_t index = (int32_t)(i);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0xc)))) + 0x8c)))) + index * 0x44)))));
+  GuestModelLod *self = (GuestModelLod *)igi_ptr((uintptr_t)(lod));
+  GuestMesh *mesh = (GuestMesh *)igi_ptr(self->mesh);
+  GuestMeshHeader *header = (GuestMeshHeader *)igi_ptr(mesh->header);
+  uint8_t *attach = (uint8_t *)igi_ptr(header->attach);
+  return (void *)(attach + (uint32_t)index * 0x44u);
 
 }

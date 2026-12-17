@@ -602,6 +602,42 @@ _Static_assert(offsetof(GuestConditionalSound, cond) == 0x20, "GuestConditionalS
 _Static_assert(offsetof(GuestConditionalSound, isRun) == 0xB0, "GuestConditionalSound.isRun");
 _Static_assert(offsetof(GuestConditionalSound, isLastRun) == 0xB1, "GuestConditionalSound.isLastRun");
 
+/* model/modeltypes.h ModelLod -> Mesh -> MeshHeader guest layouts. */
+typedef struct GuestModelLod {
+    uint8_t nodePrefix[0x8];
+    uint32_t name;                  /* 0x08 */
+    uint32_t mesh;                  /* 0x0C */
+    uint32_t textures;              /* 0x10 */
+    uint32_t texinfo;               /* 0x14 */
+    int32_t count;                  /* 0x18 */
+} GuestModelLod;
+_Static_assert(sizeof(GuestModelLod) == 0x1C, "GuestModelLod");
+_Static_assert(offsetof(GuestModelLod, mesh) == 0x0C, "GuestModelLod.mesh");
+
+typedef struct GuestMesh {
+    uint8_t nodePrefix[0x8];
+    uint32_t res;                   /* 0x08 */
+    uint32_t header;                /* 0x0C */
+    int32_t animCount;              /* 0x10 */
+    uint32_t anims;                 /* 0x14 */
+} GuestMesh;
+_Static_assert(offsetof(GuestMesh, header) == 0x0C, "GuestMesh.header");
+_Static_assert(offsetof(GuestMesh, animCount) == 0x10, "GuestMesh.animCount");
+_Static_assert(offsetof(GuestMesh, anims) == 0x14, "GuestMesh.anims");
+
+typedef struct GuestMeshHeader {
+    uint8_t prefix0[0x7C];
+    int16_t vertexCount;            /* 0x7C */
+    int16_t attachCount;            /* 0x7E */
+    uint8_t unk80[8];
+    uint32_t verts;                 /* 0x88 */
+    uint32_t attach;                /* 0x8C */
+} GuestMeshHeader;
+_Static_assert(sizeof(GuestMeshHeader) == 0x90, "GuestMeshHeader");
+_Static_assert(offsetof(GuestMeshHeader, vertexCount) == 0x7C, "GuestMeshHeader.vertexCount");
+_Static_assert(offsetof(GuestMeshHeader, attachCount) == 0x7E, "GuestMeshHeader.attachCount");
+_Static_assert(offsetof(GuestMeshHeader, attach) == 0x8C, "GuestMeshHeader.attach");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
