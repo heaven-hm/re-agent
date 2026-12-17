@@ -3,7 +3,7 @@
  *
  * Name      : Game_CollFilterSkip3
  * Module    : core
- * Signature : void Game_CollFilterSkip3(void * arg1, char * ctx)
+ * Signature : void Game_CollFilterSkip3(void * item, char * context)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,17 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
-void Game_CollFilterSkip3(void * arg1, char * ctx)
+void Game_CollFilterSkip3(void * item, char * context)
 {
-  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint8_t * context = (uint8_t *)igi_ptr((uintptr_t)(ctx));
-  if (((item == *((int32_t *)igi_ptr((uintptr_t)((context + 4))))) || (item == *((int32_t *)igi_ptr((uintptr_t)((context + 8)))))) ||
-     (item == *((int32_t *)igi_ptr((uintptr_t)((context + 0xc)))))) {
-    *context = 0;
+  GuestSkip3Filter *filter = (GuestSkip3Filter *)igi_ptr((uintptr_t)(context));
+  uint32_t itemAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(item))));
+
+  if (itemAddress == filter->excluded[0] ||
+      itemAddress == filter->excluded[1] ||
+      itemAddress == filter->excluded[2]) {
+    filter->visible = 0;
     return;
   }
-  *context = 1;
+  filter->visible = 1;
   return;
 
 }
