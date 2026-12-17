@@ -17,5 +17,7 @@
 
 char * Config_GetLanguageName(int32_t language)
 {
-  return "ENGLISH" + language * 0x10;
+  if (language < 0 || language >= 6)
+    language = 0;
+  return ((char *)igi_ptr((uintptr_t)(0x0053331Cu + (uint32_t)language * 0x10u)));
 }

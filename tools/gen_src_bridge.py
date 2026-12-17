@@ -1163,6 +1163,7 @@ static int g_src_trace_on = 0;
 static char g_src_trace_filter[256] = "";
 static uint64_t g_src_trace_active[SRC_ACTIVE_COUNT ? SRC_ACTIVE_COUNT : 1u];
 static uint64_t g_src_trace_tramp[SRC_TRAMPOLINE_COUNT ? SRC_TRAMPOLINE_COUNT : 1u];
+static uint8_t g_src_native_seen[SRC_ACTIVE_COUNT ? SRC_ACTIVE_COUNT : 1u];
 
 int src_stats_enabled(void) { return g_src_stats_on; }
 static int src_name_eq(const char *a, const char *b, size_t n)
@@ -1484,6 +1485,14 @@ void src_stats_write_report(const char *path)
         "    uint64_t n = ++g_src_native_calls;",
         "    if (__builtin_expect(g_src_trace_on != 0, 0))",
         "        src_trace_active(idx, addr, name);",
+        "    if (__builtin_expect(rt_config_native_debug_enabled(), 0) &&",
+        "        rt_config_filter_match(addr, name)) {",
+        "        size_t si = idx < SRC_ACTIVE_COUNT ? idx : 0u;",
+        "        if (!g_src_native_seen[si] || g_rt_config.filter[0]) {",
+        "            g_src_native_seen[si] = 1;",
+        '            rt_log_cat(RT_CAT_NATIVE, RT_LOG_DEBUG, "C11 native: %s @ %08X", name, addr);',
+        "        }",
+        "    }",
         "    if (n == 1 || n == 100 || n == 1000 || n == 10000 || n == 100000 || (n % 500000ull) == 0) {",
         "        if (rt_config_native_calls_enabled() && rt_config_filter_match(addr, name))",
         '            rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "src C11 milestone: %llu native calls (latest: %s @ %08X)",',

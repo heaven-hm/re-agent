@@ -356,7 +356,9 @@ int rt_native_terrain_collect(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
                                     GW32(S - 4u, GR32(obj + 0x48u));
                                     GW32(S - 8u, obj);
                                     r = (Regs){ cu, id, GR32(obj + 0x48u), level, ebp, sp, obj };
-                                    call_guest(c, &fsw, GR32(G_LEAVE_FN + 4u * id), S - 8u, RET_LEAVE, &r, &ic_leave);
+                                    uint32_t leave_fn = GR32(G_LEAVE_FN + 4u * id);
+                                    if (leave_fn)
+                                        call_guest(c, &fsw, leave_fn, S - 8u, RET_LEAVE, &r, &ic_leave);
                                 }
                                 obj = GR32(obj + 0x58u);
                             } while (obj);
@@ -422,8 +424,11 @@ int rt_native_terrain_collect(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
                                 GW32(S - 4u, GR32(obj + 0x48u));
                                 GW32(S - 8u, obj);
                                 r = (Regs){ GR32(obj + 0x48u), ecx_, id, level, ebp, sp, obj };
-                                call_guest(c, &fsw, GR32(G_ENTER_FN + 4u * id), S - 8u, RET_ENTER, &r, &ic_enter);
-                                ecx_ = c->r[1];
+                                uint32_t enter_fn = GR32(G_ENTER_FN + 4u * id);
+                                if (enter_fn) {
+                                    call_guest(c, &fsw, enter_fn, S - 8u, RET_ENTER, &r, &ic_enter);
+                                    ecx_ = c->r[1];
+                                }
                             }
                             obj = GR32(obj + 0x58u);
                         } while (obj);

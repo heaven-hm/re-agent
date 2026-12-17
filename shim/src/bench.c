@@ -549,8 +549,8 @@ void bench_frame(uint64_t now, uint64_t frame_us, uint64_t draw_us, uint64_t swa
 #endif
             run_start_us = now;
             set_phase(PH_RUN, now);
-            /* Tells external tools (tools/profile_vita3k.sh) the measured part began:
-             * the original only writes igi.log out when the game exits. */
+            /* Tells external tools the measured part began: igi.log is only
+             * written out when the game exits. */
             FILE *f = fopen(BENCH_RUNNING, "w");
             if (f)
                 fclose(f);
