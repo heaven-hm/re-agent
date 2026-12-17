@@ -116,43 +116,32 @@ The main menu opens after the intro video. This is the US retail executable; the
 
 Names are never invented. When the evidence does not support a name, the file keeps an address-derived name and is counted as unresolved. Names and methods shared with the EU IGI-RE vocabulary count as verified only after the gate above passes on this US binary.
 
-## Reading a source file
+## Runtime configuration
 
-Every file has the same shape: provenance header, module header, function body.
+Configure the runtime with the root [`igi.ini`](igi.ini) file. Copy it into your game folder and edit it before launching. The runtime also checks the current working directory; an explicit config path can be supplied with `--config=PATH` or `IGI_CONFIG=PATH`.
 
-```c
-/*
- * Project I.G.I. (2000) - decompiled function 00401000
- *
- * Name      : Game_Start
- * Module    : core
- * Signature : uint32_t Game_Start(void)
- * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
- * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
- */
-#include "core.h"
+- `[execution] mode`: `hybrid` (default) uses verified native C11 functions with guest x86 fallback; `native` uses eligible registered C11 functions; `original` runs the original guest x86 code.
+- `[logging] enabled` and `level`: enable logging and choose `error`, `warning`, `info`, `debug` or `trace`.
+- Logging switches: `native_calls`, `guest_calls`, `dispatch`, `rendering`, `resources`, `memory` and `audio`.
+- `filter`: optionally limit call logs to comma-separated function names or guest addresses. Leave empty to log all matching calls.
 
-uint32_t Game_Start(void)
-{
-  int32_t iVal1;
+Use `true` or `false` for switches. Changes are read when the game starts.
 
-  AppContext_SetName(&globalPointer_00536144);
-  AppContext_SetQvmOnly(1);
-  Modules_Open();
-  Flow_New(0);
-  iVal1 = AppContext_GetPlayIntro();
-  if (iVal1 == 0) {
-    Flow_SetRequest(4);
-    return 1;
-  }
-  Flow_SetRequest(2);
-  return 1;
-}
+## Building
+
+On macOS, use the included [`build_igi.sh`](https://github.com/heaven-hm/project-igi-decomp/blob/feature/build_igi.sh) script. It checks the game executable, installs missing Homebrew dependencies, configures the build and launches the game:
+
+```sh
+./build_igi.sh /path/to/IGI
 ```
 
-Globals keep their retail address in the name (`globalData_0053...`, `globalPointer_...`) so they can be checked against the binary.
+To build without launching the game:
+
+```sh
+./build_igi.sh /path/to/IGI --build-only
+```
+
+The script requires the US retail v1.0 `IGI.EXE` and currently supports macOS only.
 
 ## Coverage by module
 
