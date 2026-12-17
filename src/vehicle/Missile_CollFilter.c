@@ -3,7 +3,7 @@
  *
  * Name      : Missile_CollFilter
  * Module    : vehicle
- * Signature : void Missile_CollFilter(Task * t, char * msg)
+ * Signature : void Missile_CollFilter(Task * task, char * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,17 +14,22 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "vehicle.h"
+#include "../us_guest_types.h"
 
-void Missile_CollFilter(Task * t, char * msg)
+void Missile_CollFilter(Task * task, char * msg)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint8_t * message = (uint8_t *)igi_ptr((uintptr_t)(msg));
-  if ((((task == *((int32_t *)igi_ptr((uintptr_t)((message + 4))))) || (task == *((int32_t *)igi_ptr((uintptr_t)((message + 8)))))) ||
-      (task == *((int32_t *)igi_ptr((uintptr_t)((message + 0xc)))))) || (*((int16_t *)igi_ptr((uintptr_t)((task + 0x1c)))) == globalData_0053bb8c)) {
-    *message = 0;
+  GuestMissileFilter *filter = (GuestMissileFilter *)igi_ptr((uintptr_t)(msg));
+  GuestTaskType *taskView = (GuestTaskType *)igi_ptr((uintptr_t)(task));
+  uint32_t taskAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(task))));
+
+  if (taskAddress == filter->skip[0] ||
+      taskAddress == filter->skip[1] ||
+      taskAddress == filter->skip[2] ||
+      taskView->type == globalData_0053bb8c) {
+    filter->visible = 0;
     return;
   }
-  *message = 1;
+  filter->visible = 1;
   return;
 
 }
