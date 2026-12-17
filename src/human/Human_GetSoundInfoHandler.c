@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetSoundInfoHandler
  * Module    : human
- * Signature : void Human_GetSoundInfoHandler(Human * h, void ** arg2)
+ * Signature : void Human_GetSoundInfoHandler(Human * human, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void Human_GetSoundInfoHandler(Human * h, void ** arg2)
+void Human_GetSoundInfoHandler(Human * human, void ** outParams)
 {
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  *out = human + 0x20;
-  out[1] = human + 0x78;
+  GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  out[0] = (uint32_t)igi_guest_addr(&self->prefix0[0x20]);
+  out[1] = (uint32_t)igi_guest_addr(&self->prefix0[0x78]);
   out[2] = 0;
   return;
 

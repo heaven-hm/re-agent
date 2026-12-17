@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetParamTableHandler
  * Module    : human
- * Signature : void Human_GetParamTableHandler(Human * h, void ** arg2)
+ * Signature : void Human_GetParamTableHandler(Human * human, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Human_GetParamTableHandler(Human * h, void ** arg2)
+void Human_GetParamTableHandler(Human * human, void ** outParams)
 {
-  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)human;
   *out = globalData_005bdc18;
   return;
 
