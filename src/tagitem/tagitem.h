@@ -18,7 +18,7 @@ TagItem * TagItem_AddString16(Task * arg1, const char * arg2, const char * arg3)
 TagItem * TagItem_Find(Task * arg1, const char * arg2);
 void TagItem_Init(void);
 void TagItem_OnChanged(TagItem * t);
-void TagItem_SetParamType(TagItem * t, void * arg2);
+void TagItem_SetParamType(TagItem * tagItem, void * paramType);
 void TagItem_Shutdown(void);
 #ifdef __cplusplus
 }
