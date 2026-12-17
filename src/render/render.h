@@ -251,13 +251,13 @@ void Wire_Deactivate(Wire * w);
 void Wire_Delete(Wire * w);
 void Wire_DrawIcon(Wire * w, Task ** arg2);
 void Wire_GetMatrix(Matrix * arg1, Wire * w);
-void Wire_GetParams(void * arg1, void ** arg2);
-void Wire_GetUseKind(Wire * w, int * arg2);
+void Wire_GetParams(void * task, void ** outParams);
+void Wire_GetUseKind(Wire * wire, int * outKind);
 char Wire_IsSloped(Wire * w);
 void Wire_Open(void);
 void Wire_ParamsChanged(Wire * w);
-void Wire_Run(Wire * w);
-void Wire_SetInUse(Wire * w);
+void Wire_Run(Wire * wire);
+void Wire_SetInUse(Wire * wire);
 void Wire_Use(Wire * w, UseQuery * q);
 #ifdef __cplusplus
 }
