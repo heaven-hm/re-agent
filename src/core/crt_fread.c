@@ -52,7 +52,7 @@ uint32_t crt_fread(uint8_t * buffer, uint32_t size, uint32_t count, int32_t * fi
         if (filePtr != (int32_t *)0x0) {
           uintValue2 = (int32_t)buffer - (uint32_t)buffer % (uint32_t)filePtr;
         }
-        intValue3 = Crt_DescriptorRead(ptrVal1[4],uintPtr4,uintValue2);
+        intValue3 = Crt_DescriptorRead(ptrVal1[4],uintPtr4,((void *)igi_ptr((uintptr_t)(uintValue2))));
         if (intValue3 == 0) {
           ptrVal1[3] = ptrVal1[3] | 0x10;
 label_00516d6d:
@@ -71,7 +71,7 @@ label_00516d6d:
       if (uintValue2 <= buffer) {
         uintValue6 = uintValue2;
       }
-      Crt_MemoryCopy(uintPtr4,*ptrVal1,uintValue6);
+      Crt_MemoryCopy(uintPtr4,((void *)igi_ptr((uintptr_t)(*ptrVal1))),uintValue6);
       buffer = (uint8_t *)((int32_t)buffer - uintValue6);
       ptrVal1[1] = ptrVal1[1] - uintValue6;
       *ptrVal1 = *ptrVal1 + uintValue6;

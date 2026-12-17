@@ -18,7 +18,7 @@
 void Graph_ReadNodeGamma(GraphStreamValue * v)
 {
   uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&globalData_00a77280), (int)(0));
+  GraphStream_ReadValue(((GraphStreamValue *)igi_ptr((uintptr_t)((vector)))), ((void *)igi_ptr((uintptr_t)((&globalData_00a77280)))), (int)(0));
   return;
 
 }

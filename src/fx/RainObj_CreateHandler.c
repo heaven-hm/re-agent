@@ -17,7 +17,7 @@
 
 void RainObj_CreateHandler(RainObj * r)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
   uint32_t hBucket;
   int32_t * ptrVal2;
   int32_t intValue3;
@@ -59,12 +59,12 @@ void RainObj_CreateHandler(RainObj * r)
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2bb0)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2bb4)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2bb8)))) = 0;
-  hBucket = Sound_HashBucket((char *)(uintptr_t)(string_gen_32_0054e2d0));
+  hBucket = Sound_HashBucket(((char *)igi_ptr((uintptr_t)((string_gen_32_0054e2d0)))));
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2ba0)))) = hBucket;
-  hBucket = Sound_HashName(string_gen_32_0054e2d0);
+  hBucket = Sound_HashName(((void *)igi_ptr((uintptr_t)(string_gen_32_0054e2d0))));
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2ba4)))) = hBucket;
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x2d0c)))) = 0;
-  VarString_Init((VarString *)(uintptr_t)(result + 0x2cb8));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((result + 0x2cb8)))));
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x4288)))) = 0;
   intValue3 = 0;
   ptrVal2 = &globalData_00a76ca4;

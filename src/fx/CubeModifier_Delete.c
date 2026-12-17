@@ -17,7 +17,7 @@
 
 void CubeModifier_Delete(CubeModifier * cm)
 {
-  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
+  int32_t cameraMode = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cm)))));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   int32_t intValue3;

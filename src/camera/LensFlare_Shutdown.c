@@ -18,8 +18,8 @@
 void LensFlare_Shutdown(void)
 {
   Glow_Shutdown();
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00a800d0));
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00b015a0));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a800d0)))));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b015a0)))));
   return;
 
 }

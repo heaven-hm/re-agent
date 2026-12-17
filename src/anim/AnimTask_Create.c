@@ -17,7 +17,7 @@
 
 void AnimTask_Create(AnimTask * t)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -45,7 +45,7 @@ void AnimTask_Create(AnimTask * t)
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x200f4)))) = 1;
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x200f5)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20148)))) = 0;
-  VarString_Init((VarString *)(uintptr_t)(task + 0x200f8));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((task + 0x200f8)))));
   uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c))));
   for (intValue1 = 0x22; intValue1 != 0; intValue1 = intValue1 + -1) {
     *uintPtr2 = 0;
@@ -53,7 +53,7 @@ void AnimTask_Create(AnimTask * t)
   }
   *((uint32_t *)igi_ptr((uintptr_t)((task + 100)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x60)))) = 0;
-  List_AddTail((List *)(uintptr_t)(&globalData_00a76c28), (Node *)(uintptr_t)(((uint32_t *)igi_ptr((uintptr_t)((task + 0x60))))));
+  List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_00a76c28)))), ((Node *)igi_ptr((uintptr_t)((((uint32_t *)igi_ptr((uintptr_t)((task + 0x60)))))))));
   *((int32_t *)igi_ptr((uintptr_t)((task + 0x68)))) = task;
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x20158)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x20159)))) = 0;

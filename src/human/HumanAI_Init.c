@@ -65,12 +65,12 @@ void HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
+    List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
     uintPtr3 = uintPtr3 + 10;
   } while ((int32_t)uintPtr3 < 0x58a9c8);
   intValue4 = 0;
   do {
-    uintValue2 = Script_Load((const char *)(uintptr_t)((const char *)0));
+    uintValue2 = Script_Load(((const char *)igi_ptr((uintptr_t)(((const char *)0)))));
     *(uint32_t *)((int32_t)&globalData_0058a9f4 + intValue4) = uintValue2;
     intValue4 = intValue4 + 4;
   } while (intValue4 < 0x24);
@@ -84,7 +84,7 @@ void HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
+    List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
     uintPtr5 = uintPtr3 + 0x198;
     uintPtr6 = uintPtr3 + 8;
     for (intValue4 = 400; intValue4 != 0; intValue4 = intValue4 + -1) {
@@ -108,7 +108,7 @@ void HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
+    List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
     uintPtr3 = uintPtr3 + 3;
   } while ((int32_t)uintPtr3 < 0x57d838);
   globalData_0058aa18 = &globalData_0058aa1c;
@@ -124,7 +124,7 @@ void HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
+    List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
     uintPtr6 = uintPtr3 + 6;
     uintPtr3[3] = uintPtr3 + 4;
     uintPtr3[5] = uintPtr3 + 3;
@@ -136,7 +136,7 @@ void HumanAI_Init(void)
   do {
     uintPtr3[1] = 0;
     *uintPtr3 = 0;
-    List_AddTail((List *)(uintptr_t)((List *)0), (Node *)(uintptr_t)((Node *)0));
+    List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
     uintPtr3[3] = 0xffffffff;
     uintPtr3[2] = 0xffffffff;
     uintPtr3[4] = 0;

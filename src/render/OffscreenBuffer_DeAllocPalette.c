@@ -17,7 +17,7 @@
 
 void OffscreenBuffer_DeAllocPalette(Palette * p)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   *(uint8_t *)((int32_t)&globalData_00a7cec4 + *((int32_t *)igi_ptr((uintptr_t)((param + 4)))) + 3) = 0;
   return;
 

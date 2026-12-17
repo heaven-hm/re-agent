@@ -71,7 +71,7 @@ label_00516e7a:
         if (uintValue6 <= uintValue4) {
           uintValue3 = uintValue6;
         }
-        Crt_MemoryCopy(*ptrVal1,buffer,uintValue3);
+        Crt_MemoryCopy(((void *)igi_ptr((uintptr_t)(*ptrVal1))),buffer,uintValue3);
         ptrVal1[1] = ptrVal1[1] - uintValue3;
         *ptrVal1 = *ptrVal1 + uintValue3;
         uintValue4 = uintValue4 - uintValue3;

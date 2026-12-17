@@ -24,14 +24,14 @@ void Script_AllocRefs(int arg1)
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc((count * 3 + 3) * 4,4))));
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail((List *)(uintptr_t)(&globalData_00a43ea0), (Node *)(uintptr_t)(alloc));
+  List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_00a43ea0)))), ((Node *)igi_ptr((uintptr_t)((alloc)))));
   uintPtr2 = alloc + 3;
   alloc[2] = uintPtr2;
   if (0 < count) {
     do {
       uintPtr2[1] = 0;
       *uintPtr2 = 0;
-      List_AddTail((List *)(uintptr_t)(&globalData_00a43eb0), (Node *)(uintptr_t)(uintPtr2));
+      List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_00a43eb0)))), ((Node *)igi_ptr((uintptr_t)((uintPtr2)))));
       uintPtr2 = uintPtr2 + 3;
       count = count + -1;
     } while (count != 0);

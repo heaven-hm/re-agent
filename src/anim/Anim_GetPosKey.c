@@ -22,13 +22,13 @@ uint32_t Anim_GetPosKey(uint32_t * position, uint32_t * time, int32_t * object, 
 
   intValue2 = *(int32_t *)((&globalData_00a538f4)[*object * 10] + itemId * 4);
   if (position != (uint32_t *)0x0) {
-    uintPtr1 = (uint32_t *)(*(int32_t *)(*(int32_t *)(intValue2 + 8) + 4) + key * 0x28);
+    uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((intValue2 + 8)))) + 4)))) + key * 0x28))));
     *position = *uintPtr1;
     position[1] = uintPtr1[1];
     position[2] = uintPtr1[2];
   }
   if (time != (uint32_t *)0x0) {
-    *time = *(uint32_t *)(*(int32_t *)(*(int32_t *)(intValue2 + 8) + 4) + 0xc + key * 0x28);
+    *time = *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((intValue2 + 8)))) + 4)))) + 0xc + key * 0x28))));
   }
   return 0;
 }

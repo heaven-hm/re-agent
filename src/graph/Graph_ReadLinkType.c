@@ -20,8 +20,8 @@ void Graph_ReadLinkType(GraphStreamValue * v)
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   uint32_t uintValue1;
 
-  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&globalData_00a76d24), (int)(0));
-  uintValue1 = Graph_AddLink((Graph *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((vector + 4))))), (int)(globalData_00a77258), (int)(globalData_00a77254), (int)(globalData_00a76d24));
+  GraphStream_ReadValue(((GraphStreamValue *)igi_ptr((uintptr_t)((vector)))), ((void *)igi_ptr((uintptr_t)((&globalData_00a76d24)))), (int)(0));
+  uintValue1 = Graph_AddLink(((Graph *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((vector + 4)))))))), (int)(globalData_00a77258), (int)(globalData_00a77254), (int)(globalData_00a76d24));
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc)))) = uintValue1;
   return;
 

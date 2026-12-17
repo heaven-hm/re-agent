@@ -17,7 +17,7 @@
 
 void Ammo_Close(void)
 {
-  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_005c10f0));
+  ParamEnum_Free(((ParamEnum *)igi_ptr((uintptr_t)((&globalData_005c10f0)))));
   TaskEvent_Free(globalData_005c10e8);
   return;
 

@@ -21,7 +21,7 @@ void Graph_ReadLinkID1(GraphStreamValue * v)
   globalData_00a77258 = 0xffffffff;
   globalData_00a77254 = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc)))) = 0;
-  GraphStream_ReadValue((GraphStreamValue *)(uintptr_t)(vector), (void *)(uintptr_t)(&globalData_00a77258), (int)(0));
+  GraphStream_ReadValue(((GraphStreamValue *)igi_ptr((uintptr_t)((vector)))), ((void *)igi_ptr((uintptr_t)((&globalData_00a77258)))), (int)(0));
   return;
 
 }

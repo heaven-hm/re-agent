@@ -19,12 +19,12 @@ uint32_t GenericPickup_LoadParameters(int32_t param1)
 {
   uint32_t world;
 
-  if ((*(char *)(param1 + 0x119) != '\0') && (*(char *)(param1 + 0x11a) != '\0')) {
-    Sound_PlayDefined(string_pickup_0053fdc8,0,0);
-    Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(param1));
+  if ((*((char *)igi_ptr((uintptr_t)((param1 + 0x119)))) != '\0') && (*((char *)igi_ptr((uintptr_t)((param1 + 0x11a)))) != '\0')) {
+    Sound_PlayDefined(((void *)igi_ptr((uintptr_t)(string_pickup_0053fdc8))),0,0);
+    Sector_RemoveObject(((RigidDynCubeObj *)igi_ptr((uintptr_t)((param1)))));
     world = Game_GetWorld(param1);
     DynCube_Remove(world);
-    *(uint8_t *)(param1 + 0x11a) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x11a)))) = 0;
   }
   return 0;
 }

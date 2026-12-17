@@ -28,13 +28,13 @@ int32_t AreaActivate_AddCriteria(uint32_t param1, uint32_t param2)
       (&globalData_00a7a644)[intValue2 * 3] = param1;
       (&globalData_00a7a648)[intValue2 * 3] = param2;
       intValue2 = 1 << ((uint8_t)intValue2 & 0x1f);
-      Script_RegisterConstant((const char *)(uintptr_t)(param1), (int)(intValue2));
+      Script_RegisterConstant(((const char *)igi_ptr((uintptr_t)((param1)))), (int)(intValue2));
       return intValue2;
     }
     charPtr1 = charPtr1 + 0xc;
     intValue2 = intValue2 + 1;
   } while ((int32_t)charPtr1 < 0xa7a7b4);
-  Error_Show((const char *)(uintptr_t)(string_Unable_to_register_AreaActivate_c_0054e6bc));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Unable_to_register_AreaActivate_c_0054e6bc)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

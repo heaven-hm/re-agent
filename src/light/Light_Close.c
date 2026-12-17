@@ -17,7 +17,7 @@
 
 void Light_Close(void)
 {
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00b041e0));
+  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b041e0)))));
   return;
 
 }

@@ -17,19 +17,19 @@
 
 void TextureModifier_Delete(TextureModifier * tm)
 {
-  int32_t timer = (int32_t)igi_guest_addr((const void *)(tm));
+  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tm)))));
   int32_t intValue1;
   int32_t intValue2;
 
-  if ((*(char *)(timer + 0xd4) == '\0') && (intValue1 = *(int32_t *)(timer + 0xe4), intValue1 != -1)) {
+  if ((*((char *)igi_ptr((uintptr_t)((timer + 0xd4)))) == '\0') && (intValue1 = *((int32_t *)igi_ptr((uintptr_t)((timer + 0xe4)))), intValue1 != -1)) {
     if (intValue1 != globalData_00a7ad08 + -1) {
-      intValue2 = *(int32_t *)(&globalData_00a7a8f0 + globalData_00a7ad08 * 2);
-      *(int32_t *)(&globalData_00a7a8f4 + intValue1 * 4) = intValue2;
-      *(int32_t *)(intValue2 + 0xe4) = intValue1;
+      intValue2 = *((int32_t *)igi_ptr((uintptr_t)((&globalData_00a7a8f0 + globalData_00a7ad08 * 2))));
+      *((int32_t *)igi_ptr((uintptr_t)((&globalData_00a7a8f4 + intValue1 * 4)))) = intValue2;
+      *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0xe4)))) = intValue1;
     }
     globalData_00a7ad08 = globalData_00a7ad08 + -1;
   }
-  DynCube_Remove(*(uint32_t *)(timer + 0x68),timer);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((timer + 0x68)))),timer);
   return;
 
 }

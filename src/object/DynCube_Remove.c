@@ -27,8 +27,8 @@ uint32_t DynCube_Remove(int32_t task, int32_t object)
   intValue2 = *((int32_t *)igi_ptr((uintptr_t)((object + 0x50))));
   intValue5 = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0xe8 + *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x34)))) * 4)))) = 0;
-  DynCubeNode_Unlink((DynCubeNode *)(uintptr_t)(intValue2), (DynCubeObj *)(uintptr_t)(object));
-  DynCube_Prune((Terrain *)(uintptr_t)(task), (DynCubeNode *)(uintptr_t)(intValue2));
+  DynCubeNode_Unlink(((DynCubeNode *)igi_ptr((uintptr_t)((intValue2)))), ((DynCubeObj *)igi_ptr((uintptr_t)((object)))));
+  DynCube_Prune(((Terrain *)igi_ptr((uintptr_t)((task)))), ((DynCubeNode *)igi_ptr((uintptr_t)((intValue2)))));
   intValue4 = 0;
   object = 0xfe;
   do {
