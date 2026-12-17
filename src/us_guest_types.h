@@ -486,6 +486,22 @@ _Static_assert(offsetof(GuestSoundDefTriggerOnce, isDef) == 0xE2, "GuestSoundDef
 _Static_assert(offsetof(GuestSoundDefTriggerOnce, name) == 0xE3, "GuestSoundDefTriggerOnce.name");
 _Static_assert(offsetof(GuestSoundDefTriggerOnce, stop) == 0x124, "GuestSoundDefTriggerOnce.stop");
 
+/* tagitem/tagitem.h TagItem guest layout (0x224; value starts at 0x124). */
+typedef struct GuestTagItem {
+    uint8_t taskPrefix[0x20];
+    char name[0x100];               /* 0x20 */
+    uint32_t paramType;             /* 0x120: guest pointer */
+    union {
+        int32_t i;
+        float f;
+        char s[0x100];
+    } value;                        /* 0x124 */
+} GuestTagItem;
+_Static_assert(sizeof(GuestTagItem) == 0x224, "GuestTagItem");
+_Static_assert(offsetof(GuestTagItem, name) == 0x20, "GuestTagItem.name");
+_Static_assert(offsetof(GuestTagItem, paramType) == 0x120, "GuestTagItem.paramType");
+_Static_assert(offsetof(GuestTagItem, value) == 0x124, "GuestTagItem.value");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

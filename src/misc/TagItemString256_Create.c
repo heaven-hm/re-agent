@@ -3,7 +3,7 @@
  *
  * Name      : TagItemString256_Create
  * Module    : misc
- * Signature : void TagItemString256_Create(TagItem * t)
+ * Signature : void TagItemString256_Create(TagItem * tagItem)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,15 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
+#include "../us_guest_types.h"
 
-void TagItemString256_Create(TagItem * t)
+void TagItemString256_Create(TagItem * tagItem)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t uintValue1;
+  GuestTagItem *self = (GuestTagItem *)igi_ptr((uintptr_t)(tagItem));
+  uint32_t paramType = Param_String256();
 
-  uintValue1 = Param_String256();
-  TagItem_SetParamType(((TagItem *)igi_ptr((uintptr_t)((task)))), ((void *)igi_ptr((uintptr_t)((uintValue1)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x124)))) = 0;
+  TagItem_SetParamType((TagItem *)self, (void *)igi_ptr(paramType));
+  self->value.s[0] = '\0';
   return;
 
 }
