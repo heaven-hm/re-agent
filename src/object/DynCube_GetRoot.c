@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_GetRoot
  * Module    : object
- * Signature : DynCubeNode * DynCube_GetRoot(Terrain * t, int arg2)
+ * Signature : DynCubeNode * DynCube_GetRoot(Terrain * terrain, int tree)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "object.h"
+#include "../us_guest_types.h"
 
-DynCubeNode * DynCube_GetRoot(Terrain * t, int arg2)
+DynCubeNode * DynCube_GetRoot(Terrain * terrain, int tree)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  int32_t tree = (int32_t)(arg2);
-  return ((DynCubeNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x10 + tree * 4)))))))));
+  GuestTerrain *self = (GuestTerrain *)igi_ptr((uintptr_t)(terrain));
+  return (DynCubeNode *)igi_ptr(self->roots[tree]);
 
 }

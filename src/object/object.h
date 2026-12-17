@@ -33,7 +33,7 @@ void DynCube_Ascend(Terrain * t, unsigned int arg2, unsigned int arg3, DynCubeNo
 void DynCube_BuildMasks(Terrain * t, int unk);
 unsigned int DynCube_CellSize(int x0, int y0, int z0, int x1, int y1, int z1);
 void DynCube_CountSlots(Terrain * t, DynCubeNode * arg2);
-DynCubeNode * DynCube_GetRoot(Terrain * t, int arg2);
+DynCubeNode * DynCube_GetRoot(Terrain * terrain, int tree);
 int DynCube_GetTree(int arg1, uint16_t arg2);
 void DynCube_Insert(Terrain * t, DynCubeNode * arg2, DynCubeObj * obj, unsigned int arg4, unsigned int x, unsigned int y, unsigned int z);
 void DynCube_ListAdd(Terrain * t, DynCubeObj * obj, int arg3);

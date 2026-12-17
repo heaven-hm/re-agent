@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_GetMaterial
  * Module    : world
- * Signature : void * Terrain_GetMaterial(Terrain * t, int i)
+ * Signature : void * Terrain_GetMaterial(Terrain * terrain, int index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void * Terrain_GetMaterial(Terrain * t, int i)
+void * Terrain_GetMaterial(Terrain * terrain, int index)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  int32_t index = (int32_t)(i);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xd3c + index * 4)))))))));
+  GuestTerrain *self = (GuestTerrain *)igi_ptr((uintptr_t)(terrain));
+  return (void *)igi_ptr(self->materials[index]);
 
 }

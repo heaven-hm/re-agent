@@ -713,6 +713,24 @@ _Static_assert(sizeof(GuestMoveArg) == 0x08, "GuestMoveArg");
 _Static_assert(offsetof(GuestMoveArg, pos) == 0x00, "GuestMoveArg.pos");
 _Static_assert(offsetof(GuestMoveArg, matrix) == 0x04, "GuestMoveArg.matrix");
 
+/* terrain/terraintypes.h Terrain partial guest layout (0xF00). */
+typedef struct GuestTerrain {
+    uint8_t prefix0[0x10];
+    uint32_t roots[6];              /* 0x10: DynCubeNode * */
+    uint8_t unk28[0xD3C - 0x28];
+    uint32_t materials[32];         /* 0xD3C: GameMaterial * */
+    uint32_t textures;              /* 0xDBC */
+    uint32_t unkDC0;
+    uint32_t unkDC4;
+    int32_t ready;                  /* 0xDC8 */
+    uint8_t tail[0xF00 - 0xDCC];
+} GuestTerrain;
+_Static_assert(sizeof(GuestTerrain) == 0xF00, "GuestTerrain");
+_Static_assert(offsetof(GuestTerrain, roots) == 0x10, "GuestTerrain.roots");
+_Static_assert(offsetof(GuestTerrain, materials) == 0xD3C, "GuestTerrain.materials");
+_Static_assert(offsetof(GuestTerrain, textures) == 0xDBC, "GuestTerrain.textures");
+_Static_assert(offsetof(GuestTerrain, ready) == 0xDC8, "GuestTerrain.ready");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
