@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Detect
  * Module    : world
- * Signature : void StationaryGun_Detect(StatGun * o, DetectMsg * m)
+ * Signature : void StationaryGun_Detect(StatGun * gun, DetectMsg * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,18 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void StationaryGun_Detect(StatGun * o, DetectMsg * m)
+void StationaryGun_Detect(StatGun * gun, DetectMsg * message)
 {
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  uint8_t * matrix = (uint8_t *)igi_ptr((uintptr_t)(m));
-  if ((((*((int32_t *)igi_ptr((uintptr_t)((matrix + 8)))) == object) || (*((int32_t *)igi_ptr((uintptr_t)((matrix + 8)))) == *((int32_t *)igi_ptr((uintptr_t)((object + 0x208))))))
-      || (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0xc)))) == object)) ||
-     (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0xc)))) == *((int32_t *)igi_ptr((uintptr_t)((object + 0x208)))))) {
-    *matrix = 0;
+  GuestStatGun *self = (GuestStatGun *)igi_ptr((uintptr_t)(gun));
+  GuestDetectMsg *msg = (GuestDetectMsg *)igi_ptr((uintptr_t)(message));
+  uint32_t gunAddress = (uint32_t)igi_guest_addr(self);
+
+  if (msg->a == gunAddress || msg->a == self->user ||
+      msg->b == gunAddress || msg->b == self->user) {
+    msg->visible = 0;
     return;
   }
-  *matrix = 1;
+  msg->visible = 1;
   return;
 
 }
