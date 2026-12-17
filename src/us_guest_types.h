@@ -112,6 +112,29 @@ _Static_assert(offsetof(GuestHeightMap, size) == 0xE4, "GuestHeightMap.size");
 _Static_assert(offsetof(GuestHeightMap, slot) == 0xF8, "GuestHeightMap.slot");
 _Static_assert(offsetof(GuestHeightMap, children) == 0xFC, "GuestHeightMap.children");
 
+/* camera/cameratypes.h (US HumanCamera guest layout, size 0x128).
+ * The host recovered_types.h HumanCamera uses 64-bit pointers and therefore
+ * has different field offsets; this 32-bit guest view keeps the verified US
+ * offsets. Fields before the camera tail are left as an opaque prefix until a
+ * native implementation needs them. */
+typedef struct GuestHumanCamera {
+    uint8_t prefix[0x108];
+    float pitch;
+    float yaw;
+    float dist;
+    float target;
+    int32_t index;
+    int32_t savedIndex;
+    uint32_t savedRef;      /* guest pointer (Task **) */
+    uint32_t flags;
+} GuestHumanCamera;
+_Static_assert(sizeof(GuestHumanCamera) == 0x128, "GuestHumanCamera");
+_Static_assert(offsetof(GuestHumanCamera, pitch) == 0x108, "GuestHumanCamera.pitch");
+_Static_assert(offsetof(GuestHumanCamera, yaw) == 0x10C, "GuestHumanCamera.yaw");
+_Static_assert(offsetof(GuestHumanCamera, dist) == 0x110, "GuestHumanCamera.dist");
+_Static_assert(offsetof(GuestHumanCamera, target) == 0x114, "GuestHumanCamera.target");
+_Static_assert(offsetof(GuestHumanCamera, flags) == 0x124, "GuestHumanCamera.flags");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

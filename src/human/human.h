@@ -108,7 +108,7 @@ void HumanCamera_ControlListInput(HumanCamera * c);
 uint32_t HumanCamera_Create();
 void HumanCamera_DeathCameraCollide(HumanCamera * c, float arg2, float arg3);
 void HumanCamera_DeathCameraControlInput(HumanCamera * c);
-void HumanCamera_DeathCameraEnter(HumanCamera * c);
+void HumanCamera_DeathCameraEnter(HumanCamera * camera);
 void HumanCamera_DeathCameraUpdate(HumanCamera * c);
 void HumanCamera_FindHuman(HumanCamera * c);
 void HumanCamera_FirstPersonEnter(HumanCamera * c);
