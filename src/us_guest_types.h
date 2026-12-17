@@ -687,6 +687,23 @@ _Static_assert(offsetof(GuestDetectMsg, visible) == 0x00, "GuestDetectMsg.visibl
 _Static_assert(offsetof(GuestDetectMsg, a) == 0x08, "GuestDetectMsg.a");
 _Static_assert(offsetof(GuestDetectMsg, b) == 0x0C, "GuestDetectMsg.b");
 
+/* sysmisc/sysmisctypes.h AIGraph route table guest layout. */
+typedef struct GuestGraphStep {
+    int32_t next;                   /* 0x00 */
+    float dist;                     /* 0x04 */
+} GuestGraphStep;
+_Static_assert(sizeof(GuestGraphStep) == 0x08, "GuestGraphStep");
+_Static_assert(offsetof(GuestGraphStep, next) == 0x00, "GuestGraphStep.next");
+_Static_assert(offsetof(GuestGraphStep, dist) == 0x04, "GuestGraphStep.dist");
+
+typedef struct GuestAIGraph {
+    GuestGraph graph;               /* 0x00, size 0x80 */
+    uint8_t aiTail[0xB8 - 0x80];
+    uint32_t routes;                /* 0xB8: GraphStep[capacity][capacity] */
+} GuestAIGraph;
+_Static_assert(offsetof(GuestAIGraph, graph.capacity) == 0x58, "GuestAIGraph.capacity");
+_Static_assert(offsetof(GuestAIGraph, routes) == 0xB8, "GuestAIGraph.routes");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

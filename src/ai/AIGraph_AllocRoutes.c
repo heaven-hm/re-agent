@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_AllocRoutes
  * Module    : ai
- * Signature : void AIGraph_AllocRoutes(AIGraph * g)
+ * Signature : void AIGraph_AllocRoutes(AIGraph * aiGraph)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,23 +14,24 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "ai.h"
+#include "../us_guest_types.h"
 
-void AIGraph_AllocRoutes(AIGraph * g)
+void AIGraph_AllocRoutes(AIGraph * aiGraph)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  int32_t intValue1;
+  GuestAIGraph *self = (GuestAIGraph *)igi_ptr((uintptr_t)(aiGraph));
+  int32_t capacity;
   uint32_t alloc;
 
   Mem_PushMode(1);
-  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) != 0) {
-    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))))))));
-    *((uint32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) = 0;
+  if (self->routes != 0) {
+    Mem_Free((void *)igi_ptr(self->routes));
+    self->routes = 0;
   }
-  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((group + 0x58))));
-  if (1 < intValue1) {
-    alloc = Mem_Alloc(intValue1 * intValue1 * 8,4);
-    *((uint32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) = alloc;
-    AIGraph_ClearRoutes(((AIGraph *)igi_ptr((uintptr_t)((group)))));
+  capacity = self->graph.capacity;
+  if (1 < capacity) {
+    alloc = Mem_Alloc((uint32_t)capacity * (uint32_t)capacity * 8u, 4);
+    self->routes = alloc;
+    AIGraph_ClearRoutes((AIGraph *)self);
   }
   Mem_PopMode();
   return;
