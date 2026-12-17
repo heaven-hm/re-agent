@@ -589,6 +589,19 @@ _Static_assert(offsetof(GuestCabinet, reset) == 0x11E, "GuestCabinet.reset");
 _Static_assert(offsetof(GuestCabinet, searched) == 0x128, "GuestCabinet.searched");
 _Static_assert(offsetof(GuestCabinet, moving) == 0x130, "GuestCabinet.moving");
 
+/* vehicle/condsound.c ConditionalSound guest layout (0x128). */
+typedef struct GuestConditionalSound {
+    uint8_t taskPrefix[0x20];
+    uint8_t cond[0x90];             /* VarString at 0x20; following name/state bytes are reserved */
+    uint8_t isRun;                  /* 0xB0 */
+    uint8_t isLastRun;              /* 0xB1 */
+    uint8_t tail[0x128 - 0xB2];
+} GuestConditionalSound;
+_Static_assert(sizeof(GuestConditionalSound) == 0x128, "GuestConditionalSound");
+_Static_assert(offsetof(GuestConditionalSound, cond) == 0x20, "GuestConditionalSound.cond");
+_Static_assert(offsetof(GuestConditionalSound, isRun) == 0xB0, "GuestConditionalSound.isRun");
+_Static_assert(offsetof(GuestConditionalSound, isLastRun) == 0xB1, "GuestConditionalSound.isLastRun");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
