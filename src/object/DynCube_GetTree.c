@@ -24,15 +24,15 @@ int DynCube_GetTree(int arg1, uint16_t arg2)
   int32_t intValue3;
 
   intValue3 = (type & 0xffff) * 4;
-  if ((((*(int32_t *)(&globalData_00a982e0 + intValue3) == 0) && (*(int32_t *)(&globalData_00a988e0 + intValue3) == 0)) &&
-      (*(int32_t *)(&globalData_00a9c4e0 + intValue3) == 0)) && (*(int32_t *)(&globalData_00a9cae0 + intValue3) == 0)) {
+  if ((((*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a982e0 + intValue3)))) == 0) && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a988e0 + intValue3)))) == 0)) &&
+      (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9c4e0 + intValue3)))) == 0)) && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9cae0 + intValue3)))) == 0)) {
     byteValue1 = false;
   }
   else {
     byteValue1 = true;
   }
-  if (((*(int32_t *)(&globalData_00a9ace0 + intValue3) == 0) && (*(int32_t *)(&globalData_00a9a0e0 + intValue3) == 0)) &&
-     ((*(int32_t *)(&globalData_00a9a6e0 + intValue3) == 0 && (*(int32_t *)(&globalData_00a99ae0 + intValue3) == 0)))) {
+  if (((*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9ace0 + intValue3)))) == 0) && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9a0e0 + intValue3)))) == 0)) &&
+     ((*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9a6e0 + intValue3)))) == 0 && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a99ae0 + intValue3)))) == 0)))) {
     byteValue2 = 0;
   }
   else {
@@ -53,7 +53,7 @@ int DynCube_GetTree(int arg1, uint16_t arg2)
   if (category == 1) {
     return (int)(0);
   }
-  Error_Show((const char *)(uintptr_t)(string_Invalid_category_005481ec));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Invalid_category_005481ec)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

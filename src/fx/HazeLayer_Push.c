@@ -17,7 +17,7 @@
 
 void HazeLayer_Push(HazeLayer * t)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   (&globalData_00a54694)[globalData_00a5e2fc] = task;
   globalData_00a5e2fc = globalData_00a5e2fc + 1;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x8c)))) = 1;

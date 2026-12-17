@@ -17,6 +17,6 @@
 
 void * WeaponType_GetCategoryEnum(void)
 {
-  return (void *)(&globalData_0056e248);
+  return ((void *)igi_ptr((uintptr_t)((&globalData_0056e248))));
 
 }

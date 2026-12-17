@@ -17,6 +17,6 @@
 
 SoundOptions * Config_GetSoundOptions(void)
 {
-  return (SoundOptions *)(&globalData_00bc25ac + globalData_00bc2384 * 0x564);
+  return ((SoundOptions *)igi_ptr((uintptr_t)((&globalData_00bc25ac + globalData_00bc2384 * 0x564))));
 
 }

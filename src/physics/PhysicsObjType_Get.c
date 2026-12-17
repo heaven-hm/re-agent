@@ -18,6 +18,6 @@
 PhysicsObjType * PhysicsObjType_Get(int i)
 {
   int32_t index = (int32_t)(i);
-  return (PhysicsObjType *)(&globalData_00a5efe0 + index * 0x2d8);
+  return ((PhysicsObjType *)igi_ptr((uintptr_t)((&globalData_00a5efe0 + index * 0x2d8))));
 
 }

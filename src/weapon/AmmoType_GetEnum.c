@@ -17,6 +17,6 @@
 
 void * AmmoType_GetEnum(void)
 {
-  return (void *)(&globalData_005c10f0);
+  return ((void *)igi_ptr((uintptr_t)((&globalData_005c10f0))));
 
 }

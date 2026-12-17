@@ -18,6 +18,6 @@
 char * Lightmap_GetDir(void)
 {
   Game_DataSymbolLoad(&globalData_00a83a20,string_AMISSION_s_0054f056 + 2,string_lightmaps_0054f064);
-  return (char *)(&globalData_00a83a20);
+  return ((char *)igi_ptr((uintptr_t)((&globalData_00a83a20))));
 
 }

@@ -18,6 +18,6 @@
 const char * Config_GetDifficultyName(int arg1)
 {
   int32_t difficulty = (int32_t)(arg1);
-  return (const char *)(&globalData_0053337c + difficulty * 0x10);
+  return ((const char *)igi_ptr((uintptr_t)((&globalData_0053337c + difficulty * 0x10))));
 
 }

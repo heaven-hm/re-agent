@@ -17,6 +17,6 @@
 
 void * EditCamera_GetFilterEnum(void)
 {
-  return (void *)(&globalData_00a7b268);
+  return ((void *)igi_ptr((uintptr_t)((&globalData_00a7b268))));
 
 }

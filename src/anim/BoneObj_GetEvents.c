@@ -14,32 +14,33 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "anim.h"
+#include "../us_guest_types.h"
 
 uint32_t BoneObj_GetEvents(uint32_t eventId, int32_t * object)
 {
-  int32_t intValue1;
-  int32_t intValue2;
-  uint32_t nodeEvents;
-  int32_t localVar_4;
-
-  nodeEvents = 0;
-  localVar_4 = (&globalData_00a542f0)[*object * 3];
-  if (localVar_4 < 1) {
+  GuestBoneObj *boneObj = (GuestBoneObj *)igi_ptr((uintptr_t)(object));
+  GuestSkeleton *skeleton = (GuestSkeleton *)igi_ptr((uintptr_t)(US_SKELETONS_BASE +
+                                                               (uint32_t)boneObj->skel * sizeof(GuestSkeleton)));
+  uint32_t nodeEvents = 0;
+  int32_t count = skeleton->count;
+  if (count < 1) {
     return 0;
   }
-  intValue1 = 0;
-  do {
-    intValue2 = intValue1 + object[2];
-    if (*(int32_t *)(intValue2 + 0x80) != 0) {
-      *(uint32_t *)(intValue2 + 4) = *(uint32_t *)(intValue2 + 4) & 0xfffeffff;
-      nodeEvents = BoneObj_GetNodeEvents((BoneEvent *)(uintptr_t)(eventId), (int)(nodeEvents), (Bone *)(uintptr_t)(intValue2), (BlendNode *)(uintptr_t)(*(int32_t *)(intValue2 + 0x80)));
-      BoneObj_PruneBone((Bone *)(uintptr_t)(intValue2));
-      if (*(int32_t *)(intValue2 + 0x80) == 0) {
-        *(uint32_t *)(intValue2 + 4) = *(uint32_t *)(intValue2 + 4) & 0xfff87eff;
+  for (int32_t i = 0; i < count; i++) {
+    uint32_t bone = boneObj->bones + (uint32_t)i * 0x84u;
+    uint32_t *blendField = (uint32_t *)igi_ptr((uintptr_t)(bone + 0x80u));
+    if (*blendField != 0) {
+      *((uint32_t *)igi_ptr((uintptr_t)(bone + 4u))) =
+          *((uint32_t *)igi_ptr((uintptr_t)(bone + 4u))) & 0xfffeffffu;
+      nodeEvents = BoneObj_GetNodeEvents(((BoneEvent *)igi_ptr((uintptr_t)(eventId))), (int)nodeEvents,
+                                         ((Bone *)igi_ptr((uintptr_t)(bone))),
+                                         ((BlendNode *)igi_ptr((uintptr_t)(*blendField))));
+      BoneObj_PruneBone(((Bone *)igi_ptr((uintptr_t)(bone))));
+      if (*(uint32_t *)igi_ptr((uintptr_t)(bone + 0x80u)) == 0) {
+        *((uint32_t *)igi_ptr((uintptr_t)(bone + 4u))) =
+            *((uint32_t *)igi_ptr((uintptr_t)(bone + 4u))) & 0xfff87effu;
       }
     }
-    intValue1 = intValue1 + 0x84;
-    localVar_4 = localVar_4 + -1;
-  } while (localVar_4 != 0);
+  }
   return nodeEvents;
 }

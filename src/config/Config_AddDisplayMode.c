@@ -17,7 +17,7 @@
 
 void Config_AddDisplayMode(DisplayMode * arg1)
 {
-  int32_t mode = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t mode = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t * uintPtr1;
   uint8_t byteValue2;
   uint8_t * bytePtr3;

@@ -22,7 +22,7 @@ void TaskType_Free(uint16_t arg1)
 
   entryOffset = (type & 0xffff) * 0x30;
   if ((&globalData_00af5f04)[entryOffset] != '\0') {
-    Pool_Free((Pool *)(uintptr_t)(&globalData_00af5eec + entryOffset));
+    Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00af5eec + entryOffset)))));
   }
   (&globalData_00af5f05)[entryOffset] = 0;
   return;

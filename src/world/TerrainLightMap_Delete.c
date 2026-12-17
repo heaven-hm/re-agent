@@ -17,28 +17,28 @@
 
 void TerrainLightMap_Delete(TerrainLightMap * lm)
 {
-  int32_t lightmap = (int32_t)igi_guest_addr((const void *)(lm));
+  int32_t lightmap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lm)))));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;
 
-  if (*(char *)(lightmap + 0xcd) != '\0') {
-    if (*(char *)(lightmap + 0xca) == '\0') {
-      intValue2 = *(int32_t *)(lightmap + 0xd8);
-      intValue3 = *(int32_t *)(*(int32_t *)(lightmap + 0x68) + 0xdec);
+  if (*((char *)igi_ptr((uintptr_t)((lightmap + 0xcd)))) != '\0') {
+    if (*((char *)igi_ptr((uintptr_t)((lightmap + 0xca)))) == '\0') {
+      intValue2 = *((int32_t *)igi_ptr((uintptr_t)((lightmap + 0xd8))));
+      intValue3 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0x68)))) + 0xdec))));
       intValue1 = intValue3 + -1;
       if (intValue2 != intValue1) {
-        intValue3 = *(int32_t *)(&globalData_00bc009c + intValue3 * 4);
+        intValue3 = *((int32_t *)igi_ptr((uintptr_t)((&globalData_00bc009c + intValue3 * 4))));
         (&globalData_00bc00a0)[intValue2] = intValue3;
-        *(int32_t *)(intValue3 + 0xd8) = intValue2;
+        *((int32_t *)igi_ptr((uintptr_t)((intValue3 + 0xd8)))) = intValue2;
       }
-      *(int32_t *)(*(int32_t *)(lightmap + 0x68) + 0xdec) = intValue1;
-      if ((*(int32_t *)(lightmap + 0x108) != 0) && ((&globalData_00b81b24)[*(int32_t *)(lightmap + 0xdc) * 0xb] == 0)
+      *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0x68)))) + 0xdec)))) = intValue1;
+      if ((*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0x108)))) != 0) && ((&globalData_00b81b24)[*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0xdc)))) * 0xb] == 0)
          ) {
-        Texture_Free((Texture *)(uintptr_t)(*(int32_t *)(lightmap + 0x108)));
+        Texture_Free(((Texture *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0x108)))))))));
       }
     }
-    DynCube_Remove(*(uint32_t *)(lightmap + 0x68),lightmap);
+    DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x68)))),lightmap);
   }
   return;
 

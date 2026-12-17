@@ -17,6 +17,6 @@
 
 void * WeaponType_GetSightEnum(void)
 {
-  return (void *)(&globalData_0056e238);
+  return ((void *)igi_ptr((uintptr_t)((&globalData_0056e238))));
 
 }

@@ -33,7 +33,7 @@ uint32_t Display_AddCallback(uint32_t param1, int32_t * param2)
     ptrVal1 = ptrVal1 + 2;
     intValue2 = intValue2 + 1;
   } while ((int32_t)ptrVal1 < 0xc28b44);
-  Error_Show((const char *)(uintptr_t)(string_No_more_Display_callbacks_availa_00542344));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_No_more_Display_callbacks_availa_00542344)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

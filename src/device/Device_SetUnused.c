@@ -18,7 +18,7 @@
 void Device_SetUnused(int arg1, void * fn)
 {
   int32_t dev = (int32_t)(arg1);
-  uint32_t callback = (uint32_t)igi_guest_addr((const void *)(fn));
+  uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fn)))));
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_009436dc + dev * 0x8c)))) = callback;
   return;
 

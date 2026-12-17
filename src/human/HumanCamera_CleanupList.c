@@ -17,6 +17,6 @@
 
 uint32_t HumanCamera_CleanupList(int32_t param1)
 {
-  *(uint32_t *)(param1 + 0x68) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x68)))) = 0;
   return 0;
 }

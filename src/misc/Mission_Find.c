@@ -26,7 +26,7 @@ Mission * Mission_Find(int id)
     ptrVal2 = &globalData_005c1590;
     do {
       if (*ptrVal2 == itemId) {
-        return (Mission *)(&globalData_005c1590 + intValue1 * 0x12a);
+        return ((Mission *)igi_ptr((uintptr_t)((&globalData_005c1590 + intValue1 * 0x12a))));
       }
       intValue1 = intValue1 + 1;
       ptrVal2 = ptrVal2 + 0x12a;

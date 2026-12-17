@@ -17,6 +17,6 @@
 
 InputRemap * Config_GetDefaultKeys(void)
 {
-  return (InputRemap *)(&globalData_00536410);
+  return ((InputRemap *)igi_ptr((uintptr_t)((&globalData_00536410))));
 
 }

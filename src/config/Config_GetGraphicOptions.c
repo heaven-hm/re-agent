@@ -17,6 +17,6 @@
 
 GraphicOptions * Config_GetGraphicOptions(void)
 {
-  return (GraphicOptions *)(&globalData_00bc2394 + globalData_00bc2384 * 0x159);
+  return ((GraphicOptions *)igi_ptr((uintptr_t)((&globalData_00bc2394 + globalData_00bc2384 * 0x159))));
 
 }

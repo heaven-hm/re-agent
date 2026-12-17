@@ -17,27 +17,27 @@
 
 void MenuLoader_Changed(MenuLoader * ml)
 {
-  int32_t model = (int32_t)igi_guest_addr((const void *)(ml));
+  int32_t model = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ml)))));
   uint32_t uintValue1;
   int32_t get;
   int32_t find;
   uint32_t type;
 
   get = Game_Get();
-  if (*(char *)(model + 0x120) != '\0') {
-    File_ResolvePath(&globalData_0057baf8,model + 0x20,0);
+  if (*((char *)igi_ptr((uintptr_t)((model + 0x120)))) != '\0') {
+    File_ResolvePath(&globalData_0057baf8,((void *)igi_ptr((uintptr_t)(model + 0x20))),0);
     find = Device_Find(&globalData_0057baf8);
     if (find != 0) {
-      MenuManager_New(*(uint32_t *)(get + 0x44),model + 0x20,0,1,0);
+      MenuManager_New(*((uint32_t *)igi_ptr((uintptr_t)((get + 0x44)))),((void *)igi_ptr((uintptr_t)(model + 0x20))),0,1,0);
     }
   }
-  if (*(char *)(model + 0x121) != '\0') {
-    uintValue1 = *(uint32_t *)(get + 0x44);
+  if (*((char *)igi_ptr((uintptr_t)((model + 0x121)))) != '\0') {
+    uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((get + 0x44))));
     type = MenuManager_GetType();
-    get = Task_FindChild((Task *)(uintptr_t)(uintValue1), (uint16_t)(type));
+    get = Task_FindChild(((Task *)igi_ptr((uintptr_t)((uintValue1)))), (uint16_t)(type));
     if (get != 0) {
-      Level_ClearTaskIdTree((Task *)(uintptr_t)(get));
-      Task_Delete((Task *)(uintptr_t)(get));
+      Level_ClearTaskIdTree(((Task *)igi_ptr((uintptr_t)((get)))));
+      Task_Delete(((Task *)igi_ptr((uintptr_t)((get)))));
     }
   }
   return;

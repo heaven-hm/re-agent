@@ -17,7 +17,7 @@
 
 void Smoke_Create(Smoke * t)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x40)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x48)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x50)))) = 0;
@@ -56,8 +56,8 @@ void Smoke_Create(Smoke * t)
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x128)))) = 0x3f800000;
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x170)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x171)))) = 0;
-  VarString_Init((VarString *)(uintptr_t)(task + 0xa4));
-  Random_Init((Random *)(uintptr_t)(&globalData_0057bde8));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((task + 0xa4)))));
+  Random_Init(((Random *)igi_ptr((uintptr_t)((&globalData_0057bde8)))));
   return;
 
 }

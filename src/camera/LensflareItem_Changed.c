@@ -17,20 +17,20 @@
 
 void LensflareItem_Changed(LensflareItem * it)
 {
-  int32_t item = (int32_t)igi_guest_addr((const void *)(it));
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
   int32_t intValue1;
 
-  if (9 < *(int32_t *)(item + 0x3c)) {
-    *(uint32_t *)(item + 0x3c) = 9;
+  if (9 < *((int32_t *)igi_ptr((uintptr_t)((item + 0x3c))))) {
+    *((uint32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) = 9;
   }
   intValue1 = 0;
-  if (*(int32_t *)(item + 0x3c) < 0) {
-    *(uint32_t *)(item + 0x3c) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) < 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) = 0;
   }
-  if ((&globalData_00ba1e20)[*(int32_t *)(item + 0x3c)] != 0) {
-    intValue1 = *(int32_t *)(item + 0x3c) * 0x24 + 0xba1e60;
+  if ((&globalData_00ba1e20)[*((int32_t *)igi_ptr((uintptr_t)((item + 0x3c))))] != 0) {
+    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) * 0x24 + 0xba1e60;
   }
-  *(int32_t *)(item + 0x38) = intValue1;
+  *((int32_t *)igi_ptr((uintptr_t)((item + 0x38)))) = intValue1;
   return;
 
 }
