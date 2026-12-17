@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_GetStep
  * Module    : ai
- * Signature : GraphStep * AIGraph_GetStep(AIGraph * g, int arg2, int to)
+ * Signature : GraphStep * AIGraph_GetStep(AIGraph * aiGraph, int from, int to)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,18 +14,22 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "ai.h"
+#include "../us_guest_types.h"
 
-GraphStep * AIGraph_GetStep(AIGraph * g, int arg2, int to)
+GraphStep * AIGraph_GetStep(AIGraph * aiGraph, int from, int to)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  uint32_t from = (uint32_t)(arg2);
-  uint32_t targetOffset = (uint32_t)(to);
-  int32_t * ptrVal1;
+  GuestAIGraph *self = (GuestAIGraph *)igi_ptr((uintptr_t)(aiGraph));
+  GraphStep *route;
+  GuestGraphStep *step;
 
-  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) == 0) {
-    return ((GraphStep *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  if (self->routes == 0) {
+    return (GraphStep *)0;
   }
-  ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)(AIGraph_GetRoute(((AIGraph *)igi_ptr((uintptr_t)((group)))), (int)(from), (int)(targetOffset)))));
-  return ((GraphStep *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(-(uint32_t)(*ptrVal1 != -1) & (uint32_t)ptrVal1)))));
+  route = AIGraph_GetRoute((AIGraph *)self, from, to);
+  step = (GuestGraphStep *)route;
+  if (step->next != -1) {
+    return route;
+  }
+  return (GraphStep *)0;
 
 }
