@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_SetTexAnimFrame
  * Module    : render
- * Signature : void ModelLod_SetTexAnimFrame(ModelLod * l, int i, int arg3)
+ * Signature : void ModelLod_SetTexAnimFrame(ModelLod * lod, int index, int frameValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-void ModelLod_SetTexAnimFrame(ModelLod * l, int i, int arg3)
+void ModelLod_SetTexAnimFrame(ModelLod * lod, int index, int frameValue)
 {
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  int32_t index = (int32_t)(i);
-  uint32_t frame = (uint32_t)(arg3);
-  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0x14)))) + 4 + index * 0x14)))) = frame;
+  GuestModelLod *self = (GuestModelLod *)igi_ptr((uintptr_t)(lod));
+  GuestMesh *mesh = (GuestMesh *)igi_ptr(self->mesh);
+  uint8_t *anims = (uint8_t *)igi_ptr(mesh->anims);
+  *(uint32_t *)(anims + 4u + (uint32_t)index * 0x14u) = (uint32_t)frameValue;
   return;
 
 }
