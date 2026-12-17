@@ -92,6 +92,47 @@ void rt_log(const char *fmt, ...)
     va_end(ap);
 }
 
+/* ---- strict native execution policy ------------------------------------ */
+
+static void rt_log_force(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
+    __attribute__((format(printf, 3, 4)));
+
+int rt_native_strict(void)
+{
+    return rt_config_exec_mode() == RT_EXEC_NATIVE && !g_native_allow_guest_ref;
+}
+
+const char *rt_guest_symbol_name(uint32_t addr)
+{
+    uint32_t lo = 0, hi = g_guest_symbol_count;
+    while (lo < hi) {
+        uint32_t mid = lo + (hi - lo) / 2u;
+        uint32_t a = g_guest_symbols[mid].addr;
+        if (a == addr)
+            return g_guest_symbols[mid].name;
+        if (a < addr)
+            lo = mid + 1u;
+        else
+            hi = mid;
+    }
+    return NULL;
+}
+
+void rt_native_fail(Ctx *c, uint32_t fn, uint32_t caller, const char *symbol, const char *reason)
+{
+    if (!symbol || !*symbol)
+        symbol = rt_guest_symbol_name(fn);
+    if (!symbol || !*symbol)
+        symbol = "<unknown>";
+    char msg[640];
+    snprintf(msg, sizeof(msg), "cannot execute %s @ %08X (caller %08X): %s",
+             symbol, fn, caller, reason ? reason : "native execution unavailable");
+    /* Emit before rt_fatal: the differential harness turns rt_fatal into a fault
+     * longjmp, but the diagnostic must still be visible in every mode. */
+    rt_log_force(RT_CAT_CORE, RT_LOG_ERROR, "native mode: %s", msg);
+    rt_fatal(c, "native mode: %s", msg);
+}
+
 static void rt_log_force(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
 {
     va_list ap;
@@ -467,15 +508,23 @@ static void native_setting(void)
         rt_log("native game functions: off (execution mode: original)");
         return;
     }
+    if (mode == RT_EXEC_NATIVE) {
+        /* Strict native mode: guest game code is never allowed. IGI_NATIVE=0 is
+         * ignored; -FN forces a registered hook decline, which fails loudly. */
+        g_igi_native = 1;
+        if (v && v[0] == '-')
+            g_native_decline = (uint32_t)strtoul(v + 1, NULL, 16);
+        rt_log("native game functions: on (execution mode: native)");
+        rt_log("native execution policy: strict (guest game code forbidden)");
+        return;
+    }
     if (v && v[0] == '-') {
         /* -FN (hex guest address): only that one runs the recompiled code (A/B timing). */
         g_native_decline = (uint32_t)strtoul(v + 1, NULL, 16);
         rt_log("native game functions: on, except %08X", g_native_decline);
         return;
     }
-    if (mode == RT_EXEC_NATIVE) {
-        g_igi_native = 1;
-    } else if (v) {
+    if (v) {
         g_igi_native = v[0] != '0';
     } else {
         g_igi_native = 1;
@@ -544,12 +593,16 @@ int main(int argc, char **argv)
             setvbuf(log_file, NULL, _IONBF, 0);
     }
     rt_log("config: %s | execution.mode=%s | logging=%s level=%s native_calls=%d guest_calls=%d dispatch=%d "
-           "render=%d resources=%d memory=%d audio=%d filter='%s'",
+           "render=%d resources=%d memory=%d audio=%d filter='%s' "
+           "player=%d movement=%d physics=%d collision=%d animation=%d sample_hz=%d",
            g_rt_config.path[0] ? g_rt_config.path : "(defaults)", rt_config_exec_mode_name(),
            g_rt_config.log_enabled ? "on" : "off", rt_log_sev_name(g_rt_config.log_level),
            g_rt_config.native_calls, g_rt_config.guest_calls, g_rt_config.dispatch_log,
            g_rt_config.cat_enabled[RT_CAT_RENDER], g_rt_config.cat_enabled[RT_CAT_RESOURCE],
-           g_rt_config.cat_enabled[RT_CAT_MEMORY], g_rt_config.cat_enabled[RT_CAT_AUDIO], g_rt_config.filter);
+           g_rt_config.cat_enabled[RT_CAT_MEMORY], g_rt_config.cat_enabled[RT_CAT_AUDIO], g_rt_config.filter,
+           g_rt_config.cat_enabled[RT_CAT_PLAYER], g_rt_config.cat_enabled[RT_CAT_MOVEMENT],
+           g_rt_config.cat_enabled[RT_CAT_PHYSICS], g_rt_config.cat_enabled[RT_CAT_COLLISION],
+           g_rt_config.cat_enabled[RT_CAT_ANIMATION], g_rt_config.sample_hz);
 
     mem_init();
     rt_log("guest memory base: %p (4 GiB aligned, %u MiB usable)",

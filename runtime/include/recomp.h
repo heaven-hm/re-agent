@@ -47,6 +47,23 @@ typedef struct GuestImport {
     GuestFn fn;
 } GuestImport;
 
+typedef struct GuestSymbol {
+    uint32_t addr;
+    const char *name;
+} GuestSymbol;
+
+extern const GuestSymbol g_guest_symbols[];
+extern const uint32_t g_guest_symbol_count;
+extern int g_native_allow_guest_ref;
+
+/* Strict native execution policy (RT_EXEC_NATIVE): guest recompiled code may
+ * not run for a game function. g_native_allow_guest_ref is set only by the
+ * differential/capture reference harnesses. */
+int rt_native_strict(void);
+void rt_native_fail(Ctx *c, uint32_t fn, uint32_t caller, const char *symbol, const char *reason);
+const char *rt_guest_symbol_name(uint32_t addr);
+void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp);
+
 extern uint8_t *g_mem;
 
 extern const GuestFunc g_guest_funcs[];

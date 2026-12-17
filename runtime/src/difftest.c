@@ -270,7 +270,9 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
     g_igi_src_native = 0;
     g_native_decline = addr;
     g_phase = 0;
+    g_native_allow_guest_ref = 1;
     uint64_t r_oracle = rt_call_indirect(c, addr, esp, c->r[1], c->r[0]);
+    g_native_allow_guest_ref = 0;
     Ctx c_oracle = *c;
     save_snap(&oracle_snap);
 
@@ -546,7 +548,7 @@ static int stdio_loop(Ctx *c)
             win32_difftest_reset_clock();
             *c = c_entry;
             g_igi_src_native = 1;
-            g_native_decline = 0;
+            /* Keep an IGI_NATIVE=-FN decline so CALL_SRC can test strict native refusal. */
             g_phase = 1;
             uint64_t r_src = rt_call_indirect(c, fn, esp, c->r[1], c->r[0]);
             Ctx c_src = *c;

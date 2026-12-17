@@ -59,6 +59,45 @@ GAME_HOOKS = [
     0x0048A5D0,   # loading screen: destroy
 ]
 
+# Diagnostic entry hooks (runtime/src/diag.c): player, movement, physics,
+# collision and animation. The hook runs only when the recompiled guest body
+# is about to run, so native-strict refusals are not masked by trace output.
+DIAG_HOOKS = {
+    0x00410370,  # HumanPlayer_CreateHandler
+    0x00413770,  # HumanPlayer_Close
+    0x004109A0,  # HumanPlayer_Update
+    0x00408460,  # HumanPlayer_UpdateFall
+    0x0040BBD0,  # HumanPlayer_JumpUpdate (spec: UpdateJump)
+    0x004113E0,  # HumanPlayer_UpdateLadder
+    0x0040BDB0,  # HumanPlayer_FallEnter
+    0x0040BA70,  # HumanPlayer_JumpEnter
+    0x0040D660,  # HumanPlayer_LadderEnter
+    0x0040DF70,  # HumanPlayer_BodyLeanEnter
+    0x0040E370,  # HumanPlayer_BodyComputerEnter
+    0x0040E470,  # HumanPlayer_BodyHitEnter
+    0x0040E560,  # HumanPlayer_BodyDeathEnter
+    0x0040E6E0,  # HumanPlayer_BodyFlyEnter
+    0x004105C0,  # HumanPlayer_UpdateBodyInput
+    0x00413A80,  # HumanPlayer_GetMoveScale
+    0x0051FAA0,  # MoveRigidObj_Run
+    0x0051FBA0,  # MoveRigidObj_Apply
+    0x004FBF90,  # PhysicsObj_Integrate
+    0x004FBF50,  # PhysicsObj_ContactFriction
+    0x004FBF00,  # PhysicsObj_ContactImpulse
+    0x004FC7B0,  # PhysicsObj_IsResting
+    0x00463770,  # Human_ApplyGravity
+    0x004FC620,  # PhysicsObj_CheckContacts
+    0x004FC0E0,  # PhysicsObj_Collide
+    0x004FB9A0,  # PhysicsObj_CollideContacts
+    0x004CC810,  # Coll_LineHit
+    0x004CB050,  # Coll_VerticalHit
+    0x004D61D0,  # Anim_Play
+    0x004D6580,  # Anim_SetSpeed
+    0x004F3B40,  # AnimTask_Run
+    0x004D38C0,  # BoneObj_Update
+    0x00489F20,  # HumanPlayer_PlayAnim
+}
+
 # MSVC CRT setjmp/longjmp: setjmp call sites become host setjmp, and the
 # longjmp's final indirect jump becomes a host longjmp (see rt_jmpbuf).
 SETJMP_FUNC = 0x004A5000
@@ -893,7 +932,10 @@ class FuncGen:
             if hook:
                 # Native version of the code from here to hook[1] (BLOCK_HOOKS).
                 assert not self.has_x87() and hook[1] in fn.insns, 'block hook %08X' % a
-                code = ['SPILL; if (%s(c)) { RELOAD; goto L_%08X; } RELOAD;' % hook] + code
+                code = [('SPILL; if (%s(c)) { RELOAD; goto L_%08X; } '
+                         'if (rt_native_strict()) rt_native_fail(c, 0x%08Xu, 0u, NULL, '
+                         '"block native hook 0x%08X declined"); RELOAD;')
+                        % (hook[0], hook[1], self.fn.entry, a)] + code
             nxt = a + ins.size
             falls = self.falls_through(ins)
             if a in self.fused_pairs:
@@ -2080,11 +2122,22 @@ class Generator:
             n_hooks += 1
         hle = self.hle.get(entry)
         if hle:
-            body = ['    { uint64_t hr; if (%s(c, esp, ecx, eax, &hr)) { return hr; } }' % hle] + body
+            body = ['    { uint64_t hr; if (%s(c, esp, ecx, eax, &hr)) { return hr; } '
+                    'if (rt_native_strict()) rt_native_fail(c, 0x%08Xu, RD32(esp), NULL, '
+                    '"registered native hook declined"); }' % (hle, entry)] + body
             n_hooks += 1
+        else:
+            # Strict native mode forbids running the guest body of an unregistered function.
+            body = ['    if (rt_native_strict()) rt_native_fail(c, 0x%08Xu, RD32(esp), NULL, '
+                    '"no registered native implementation");' % entry] + body
+        has_diag = entry in DIAG_HOOKS
+        if has_diag:
+            # Entry diagnostics only when the guest body will actually run.
+            insert_at = n_hooks if hle else n_hooks + 1
+            body.insert(insert_at, '    rt_diag_entry(c, 0x%08Xu, esp);' % entry)
         # Executed only when every entry hook declined and the recompiled guest
         # body runs.  Cheap branch when guest-call logging is off (the default).
-        body.insert(n_hooks,
+        body.insert(n_hooks + (0 if hle else 1) + (1 if has_diag else 0),
                     '    if (__builtin_expect(rt_config_guest_calls_enabled(), 0)) '
                     'rt_guest_call_event(0x%08Xu, NULL);' % entry)
         # Profiler hooks (empty unless IGI_PROFILE): every exit restores the caller.
@@ -2183,6 +2236,23 @@ class Generator:
             for slot, imp in sorted(an.pe.imports.items()):
                 f.write('    { 0x%08Xu, "%s", "%s", %s },\n' % (slot, imp[0], imp[1], self.import_fn(imp)))
             f.write('};\nconst uint32_t g_guest_import_count = %d;\n' % len(an.pe.imports))
+            # Symbol names for strict-native diagnostics and call tracing.
+            symbols = []
+            sym_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'symbols', 'symbols.tsv')
+            if os.path.isfile(sym_path):
+                with open(sym_path) as sf:
+                    cols = sf.readline().rstrip('\n').split('\t')
+                    ai = cols.index('address') if 'address' in cols else 0
+                    ni = cols.index('name') if 'name' in cols else 1
+                    for line in sf:
+                        parts = line.rstrip('\n').split('\t')
+                        if len(parts) > max(ai, ni):
+                            symbols.append((int(parts[ai], 16), parts[ni]))
+            symbols.sort()
+            f.write('const GuestSymbol g_guest_symbols[] = {\n')
+            for addr, name in symbols:
+                f.write('    { 0x%08Xu, "%s" },\n' % (addr, name.replace('\\', '\\\\').replace('"', '\\"')))
+            f.write('};\nconst uint32_t g_guest_symbol_count = %d;\n' % len(symbols))
         # write_table adds imports not referenced by code; refresh the header.
         self.write_header(out_dir)
         # Weak fallbacks: any import without a host implementation fails loudly by name.
