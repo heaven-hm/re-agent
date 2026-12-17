@@ -54,11 +54,16 @@ Two rules keep the work honest:
 
 ## Status
 
-- **Done:** all 5,724 recovered functions use full descriptive C11 identifiers (zero 1–2 char variables or raw Ghidra placeholders), have zero `<windows.h>` dependency, and compile cleanly with CMake and `tools/check_compile.sh` (0 failed files, 0 errors).
-- **Done:** the catalog, US multi-signal verification (`tools/resolve_us_names.py`), and consistency checks (`tools/verify_sources.py`) pass across all 5,724 files and 5,734 symbols.
-- **Done:** `build/igi1` (`igi1.app` on macOS, `igi1.exe` on Windows, `igi1` on Linux) links `igi_src_active` (1,384 ABI-verified `src/` C11 functions) and `igi_src_catalog` (all 5,724 `src/` files), maps all 5,135 `src/globals.h` symbols onto 4 GiB-aligned `g_mem`, bridges external boundary imports to `igi-recomp`'s SDL2/OpenGL shims (`runtime/src/src_win32_bridge.c`), and runs the US retail game across macOS, Linux and Windows (`IGI_SRC_NATIVE=1`).
-- **Done:** IGI-RE-style differential testing (`tests/`, `cmake --build build --target difftest`) verifies all 1,384 active `src/` C11 functions and live headless engine startup against the US retail `IGI.EXE` oracle.
-- **In progress:** expanding direct native `src/` coverage from the 1,384 currently active C11 functions toward the remaining 4,340 functions compiled in `libigi_src_catalog.a` (x87, `__thiscall`, and indirect-call functions).
+The US retail v1.0 executable contains **5,724 recovered game functions**. All recovered functions have C11 source files and compile into the catalog; only functions that pass the ABI and safety checks are enabled for direct native C11 execution.
+
+| Coverage | Functions | Share of total |
+| --- | ---: | ---: |
+| Total recovered game functions | **5,724** | **100%** |
+| C11 source functions implemented and compiled | **5,724** | **100%** |
+| Active direct-native C11 functions | **1,384** | **24.2%** |
+| Remaining functions using recompiled x86 fallback | **4,340** | **75.8%** |
+
+The active C11 count is the direct-native execution coverage, not simply the number of C files present. The remaining functions are still available through the recompiled guest-code path.
 
 ## What you need
 
@@ -162,42 +167,6 @@ The tree is split into 102 modules. Largest by file count:
 
 The full table is in [docs/MODULES.md](docs/MODULES.md).
 
-## Layout
-
-```
-src/
-  igi.h                     fixed-width types and decompiler helper shims
-  win32.h                   declarations of the imported Windows/DirectX boundary
-  globals.h                 generated declarations for referenced data symbols
-  natives.h                 declaration of every recovered function
-  <module>/<module>.h       module header
-  <module>/<Function>.c     one recovered function per file
-runtime/
-  include/, src/            portable runtime: loader, Ctx, x87, native helpers
-shim/
-  include/, src/            Win32/DirectDraw/Direct3D7/DirectInput/DirectSound/AVI
-                            boundary on SDL + OpenGL (desktop only)
-tools/
-  recomp/                   Capstone recompiler that turns IGI.EXE into C
-  build_symbols.py          builds symbols/ from a function catalog
-  generate_sources.py       turns decompiler output into src/
-  gen_globals.py            emits globals.h from how the code uses each symbol
-  verify_sources.py         consistency check for the whole tree
-  check_compile.sh          C11 host syntax check for every source file
-  ghidra/                   headless Ghidra scripts used for the export
-symbols/
-  symbols.tsv               address, name, signature, module, evidence, origin
-docs/
-  TARGET.md                 binary identity and build comparison
-  ARCHITECTURE.md           how the reconstruction is organised
-  EVIDENCE.md               how each function was recovered and named
-  VERIFY.md                 how to check the tree against the binary
-  MODULES.md                every module with per-module counts
-  ROADMAP.md                what is still missing
-  media/                    screenshots of the running game
-THIRD_PARTY_LICENSE_igi-recomp   MIT license of the runtime source
-```
-
 ## Platform boundary
 
 The retail executable does not contain the Windows API. It imports it: `KERNEL32.dll`, `USER32.dll`, `GDI32.dll`, `DDRAW.dll`, `DINPUT.dll`, `DSOUND.dll`, `OLE32.dll`, `AVIFIL32.dll` and `WINMM.dll`. Each call in the recovered code is a jump through that table. Those libraries are Microsoft's; nothing here copies or redistributes them.
@@ -245,30 +214,6 @@ cmake --build build --target difftest
 ```
 
 The executable target is described in [Running the game](#running-the-game).
-
-## Reproducing the export
-
-The tools expect a Ghidra installation and your own copy of the executable.
-
-```sh
-# 1. Decompile every function to JSON lines.
-analyzeHeadless /tmp/igi-project igi -import /path/to/IGI.EXE \
-    -scriptPath tools/ghidra -postScript ExportDecomp.java decomp.jsonl
-
-# 2. Build the symbol table from the function catalog and the name reference.
-python3 tools/build_symbols.py --catalog IGINatives_VERIFIED.json \
-    --natives natives --reference reference_names.tsv --verify name_verification.json \
-    --out symbols
-
-# 3. Generate the source tree.
-python3 tools/generate_sources.py --symbols symbols/symbols.json \
-    --export decomp.jsonl --out .
-
-# 4. Check that the tree is consistent.
-python3 tools/verify_sources.py
-```
-
-The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
 
 ## Status and limitations
 
