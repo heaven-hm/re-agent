@@ -123,14 +123,35 @@ Names are never invented. When the evidence does not support a name, the file ke
 
 ## Runtime configuration
 
-Configure the runtime with the root [`igi.ini`](igi.ini) file. Copy it into your game folder and edit it before launching. The runtime also checks the current working directory; an explicit config path can be supplied with `--config=PATH` or `IGI_CONFIG=PATH`.
+```ini
+; Project I.G.I. (US retail v1.0) runtime configuration.
+; Loaded at startup from:
+;   1. --config=PATH or IGI_CONFIG=PATH
+;   2. <game folder>/igi.ini
+;   3. ./igi.ini (current working directory)
+;   4. $IGI_PATH/igi.ini
 
-- `[execution] mode`: `hybrid` (default) uses verified native C11 functions with guest x86 fallback; `native` uses eligible registered C11 functions; `original` runs the original guest x86 code.
-- `[logging] enabled` and `level`: enable logging and choose `error`, `warning`, `info`, `debug` or `trace`.
-- Logging switches: `native_calls`, `guest_calls`, `dispatch`, `rendering`, `resources`, `memory` and `audio`.
-- `filter`: optionally limit call logs to comma-separated function names or guest addresses. Leave empty to log all matching calls.
+[execution]
+; native, hybrid, or original
+mode = hybrid
 
-Use `true` or `false` for switches. Changes are read when the game starts.
+[logging]
+enabled = true
+level = debug
+
+; Per-subsystem diagnostics
+native_calls = true
+guest_calls = false
+dispatch = false
+rendering = true
+resources = true
+memory = true
+audio = true
+
+; Optional comma-separated function names or hex addresses.
+; Empty = all functions.
+filter =
+```
 
 ## Building
 
