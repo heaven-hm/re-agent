@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPushB
  * Module    : qtask
- * Signature : void Qvm_OpPushB(Qvm * vm)
+ * Signature : void Qvm_OpPushB(Qvm * qvm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,18 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
 
-void Qvm_OpPushB(Qvm * vm)
+void Qvm_OpPushB(Qvm * qvm)
 {
-  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
-  if (*((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) == '\x03') {
-    Qvm_PushInt(((Qvm *)igi_ptr((uintptr_t)((virtualMachine)))), (int)((int32_t)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))))[1]));
-    virtualMachine[5] = virtualMachine[5] + 2;
+  GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
+  unsigned char *code = (unsigned char *)igi_ptr(machine->code);
+  unsigned char *instruction = code + machine->pc;
+  if (instruction[0] == 3) {
+    Qvm_PushInt(qvm, (int32_t)(int8_t)instruction[1]);
+    machine->pc += 2;
     return;
   }
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_Internal_error_00547c20)))));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
+  for (;;) {
+  }
 
 }
