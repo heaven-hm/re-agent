@@ -18,7 +18,7 @@ void DiscardTerrain_CollQuery(DiscardTerrain * dt, CollQuery * q);
 void DiscardTerrain_Create(DiscardTerrain * dt);
 int DiscardTerrain_Draw(void);
 void DiscardTerrain_GetInfo(DiscardTerrain * dt, ObjInfo * arg2);
-void DiscardTerrain_GetParams(void * arg1, void ** arg2);
+void DiscardTerrain_GetParams(void * task, void ** outParams);
 void DiscardTerrain_Init(void);
 uint32_t DiscardTerrain_MaskVisible();
 DiscardTerrain * DiscardTerrain_New(void * arg1, const Vec3d * pos, int arg3);
