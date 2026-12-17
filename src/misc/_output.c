@@ -65,8 +65,8 @@ int32_t _output(uint32_t param1, uint8_t * param2, uint32_t * param3)
         uintValue3 = (uint8_t)"GAIsProcessorFeaturePresent"[(char)byteValue9 + 0x12] & 0xf;
       }
       localVar_34 = (int32_t)(char)(&globalData_00534680)[uintValue3 * 8 + localVar_34] >> 4;
-      switch(igi_float_bits(localVar_34)) {
-      case 0u:
+      switch(localVar_34) {
+      case 0:
 switchTable_004a778e_caseD_0:
         localVar_28 = 0;
         if ((globalPointer_globalData_00544070[(uint32_t)byteValue9 * 2 + 1] & 0x80) != 0) {
@@ -76,7 +76,7 @@ switchTable_004a778e_caseD_0:
         }
         Unresolved_004A7E61((int32_t)(char)byteValue9,param1,&localVar_18);
         break;
-      case 1065353216u:
+      case 1:
         localVar_14 = -1;
         localVar_38 = 0;
         localVar_2c = 0;
@@ -85,7 +85,7 @@ switchTable_004a778e_caseD_0:
         localVar_8 = 0;
         localVar_28 = 0;
         break;
-      case 1073741824u:
+      case 2:
         if (byteValue9 == 0x20) {
           localVar_8 = localVar_8 | 2;
         }
@@ -102,7 +102,7 @@ switchTable_004a778e_caseD_0:
           localVar_8 = localVar_8 | 8;
         }
         break;
-      case 1077936128u:
+      case 3:
         if (byteValue9 == 0x2a) {
           localVar_24 = Unresolved_004A7EFF(&param3);
           if (localVar_24 < 0) {
@@ -114,10 +114,10 @@ switchTable_004a778e_caseD_0:
           localVar_24 = (char)byteValue9 + -0x30 + localVar_24 * 10;
         }
         break;
-      case 1082130432u:
+      case 4:
         localVar_14 = 0;
         break;
-      case 1084227584u:
+      case 5:
         if (byteValue9 == 0x2a) {
           localVar_14 = Unresolved_004A7EFF(&param3);
           if (localVar_14 < 0) {
@@ -128,7 +128,7 @@ switchTable_004a778e_caseD_0:
           localVar_14 = (char)byteValue9 + -0x30 + localVar_14 * 10;
         }
         break;
-      case 1086324736u:
+      case 6:
         if (byteValue9 == 0x49) {
           if ((*param2 != 0x36) || (bytePtr1[2] != 0x34)) {
             localVar_34 = 0;
@@ -147,7 +147,7 @@ switchTable_004a778e_caseD_0:
           localVar_8 = localVar_8 | 0x800;
         }
         break;
-      case 1088421888u:
+      case 7:
         shortPtr6 = localVar_c;
         if ((char)byteValue9 < 'h') {
           if ('d' < (char)byteValue9) {

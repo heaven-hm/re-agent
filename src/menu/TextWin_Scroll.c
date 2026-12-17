@@ -18,7 +18,7 @@
 void TextWin_Scroll(TextWin * w)
 {
   uint32_t * weight = (uint32_t *)igi_ptr((uintptr_t)(w));
-  Grid_Scroll((Grid *)(uintptr_t)(*weight), (int)(1));
+  Grid_Scroll(((Grid *)igi_ptr((uintptr_t)((*weight)))), (int)(1));
   return;
 
 }

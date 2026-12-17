@@ -17,8 +17,8 @@
 
 void GraphNode_AddLink(GraphNode * arg1, GraphLink * arg2)
 {
-  int32_t node = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t link = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t node = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t link = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t intValue1;
   int32_t * ptrVal2;
 
@@ -32,7 +32,7 @@ void GraphNode_AddLink(GraphNode * arg1, GraphLink * arg2)
     intValue1 = intValue1 + 1;
     ptrVal2 = ptrVal2 + 1;
   } while (intValue1 < 0x40);
-  Warning_Show((const char *)(uintptr_t)(string_GRAPHNODE_LINKLIMIT_REACHED_0054e3c8));
+  Warning_Show(((const char *)igi_ptr((uintptr_t)((string_GRAPHNODE_LINKLIMIT_REACHED_0054e3c8)))));
   return;
 
 }

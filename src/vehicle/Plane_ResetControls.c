@@ -29,7 +29,7 @@ void Plane_ResetControls(Plane * p)
   *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82e)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82f)))) = 0;
   if (*((int32_t *)igi_ptr((uintptr_t)((param + 0x1b4)))) != 0) {
-    Plane_CopyParts((Plane *)(uintptr_t)(param));
+    Plane_CopyParts(((Plane *)igi_ptr((uintptr_t)((param)))));
   }
   return;
 

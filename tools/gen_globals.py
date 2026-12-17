@@ -113,9 +113,62 @@ def scan_us_binary_widths(root: Path) -> dict[int, set[int]]:
     return widths
 
 
+def reference_scalar_types(root: Path) -> dict[int, str]:
+    """Map retail global addresses to scalar C types recovered from IGI-RE.
+
+    IGI-RE's address table (src/addr.c) and typed declarations give signedness
+    the decompiler export lacks (e.g. `int` globals compared with signed `jg`).
+    Pointer/struct/array declarations are skipped so address arithmetic in the
+    generated bodies keeps integer semantics.
+    """
+    igire = root.resolve().parent / "IGI-RE"
+    if not igire.is_dir():
+        return {}
+    addr_c = igire / "src" / "addr.c"
+    if not addr_c.is_file():
+        return {}
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from igire_reference import load_reference
+    except Exception:
+        return {}
+    at: dict[str, int] = {}
+    for m in re.finditer(r"AT\s*\(\s*([A-Za-z_]\w*)\s*,\s*0x([0-9A-Fa-f]+)\s*\)", addr_c.read_text(errors="replace")):
+        at[m.group(1)] = int(m.group(2), 16)
+    try:
+        ref = load_reference(igire)
+    except Exception:
+        return {}
+    simple = {
+        "int": "int32_t", "signed int": "int32_t", "long": "int32_t",
+        "unsigned int": "uint32_t", "unsigned": "uint32_t", "uint": "uint32_t",
+        "unsigned long": "uint32_t", "int32_t": "int32_t", "uint32_t": "uint32_t",
+        "short": "int16_t", "signed short": "int16_t", "int16_t": "int16_t",
+        "unsigned short": "uint16_t", "uint16_t": "uint16_t",
+        "signed char": "int8_t", "int8_t": "int8_t", "uint8_t": "uint8_t",
+        "unsigned char": "uint8_t", "long long": "int64_t", "int64_t": "int64_t",
+        "unsigned long long": "uint64_t", "uint64_t": "uint64_t",
+    }
+    by_name: dict[str, str] = {}
+    for g in ref.globals:
+        ctype = re.sub(r"\b(?:const|volatile|register|static|extern)\b", " ", g.ctype)
+        ctype = re.sub(r"\s+", " ", ctype).strip()
+        if "*" in ctype or "[" in ctype or "(" in ctype:
+            continue
+        mapped = simple.get(ctype)
+        if mapped and g.name not in by_name:
+            by_name[g.name] = mapped
+    out: dict[int, str] = {}
+    for name, ctype in by_name.items():
+        addr = at.get(name)
+        if addr is not None:
+            out[addr] = ctype
+    return out
+
+
 def declaration(name: str, assigned: bool, indexed: bool, called: bool = False,
                 byte_arith: bool = False, bin_widths: set[int] | None = None,
-                max_span: int | None = None) -> str:
+                max_span: int | None = None, ref_scalar: str | None = None) -> str:
     kind = prefix_of(name)
     addr = parse_address(name)
     if addr is None:
@@ -149,6 +202,14 @@ def declaration(name: str, assigned: bool, indexed: bool, called: bool = False,
             base_scalar = "uint16_t"
             base_array = "uint16_t"
 
+    widths = {
+        "uint8_t": 8, "int8_t": 8, "uint16_t": 16, "int16_t": 16,
+        "uint32_t": 32, "int32_t": 32, "uint64_t": 64, "int64_t": 64,
+    }
+    if ref_scalar and widths.get(base_scalar) == widths.get(ref_scalar):
+        base_scalar = ref_scalar
+        base_array = ref_scalar
+
     if called:
         return f"#define {name} (*(CodePointer *)(g_mem + 0x{addr:08X}u))"
     if kind == "string" or (indexed and not assigned):
@@ -160,6 +221,7 @@ def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     seen, assigned, indexed, dereferenced, called, byte_arith = scan(root)
     us_widths = scan_us_binary_widths(root)
+    ref_scalars = reference_scalar_types(root)
     names = sorted(seen)
     lines = [
         "/*",
@@ -195,6 +257,7 @@ def main() -> int:
                 bool(byte_arith[name]),
                 us_widths.get(addr) if addr is not None else None,
                 next_gap.get(addr) if addr is not None else None,
+                ref_scalars.get(addr) if addr is not None else None,
             )
         )
     lines += ["", "#endif", ""]

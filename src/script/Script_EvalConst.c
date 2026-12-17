@@ -21,7 +21,7 @@ int Script_EvalConst(const char * arg1)
   uint32_t uintValue1;
 
   Mem_PushMode(1);
-  uintValue1 = Script_EvalExpr((const char *)(uintptr_t)(expr));
+  uintValue1 = Script_EvalExpr(((const char *)igi_ptr((uintptr_t)((expr)))));
   Mem_PopMode();
   return (int)(uintValue1);
 

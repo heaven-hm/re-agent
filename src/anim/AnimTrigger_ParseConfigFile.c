@@ -22,15 +22,15 @@ void AnimTrigger_ParseConfigFile(const char * arg1)
 
   intValue1 = Crt_StringSearch(path,string_vssver_00547fb8);
   if (intValue1 == 0) {
-    intValue1 = Script_Load((const char *)(uintptr_t)(path));
+    intValue1 = Script_Load(((const char *)igi_ptr((uintptr_t)((path)))));
     if (intValue1 == 0) {
-      Error_Show((const char *)(uintptr_t)(string_AnimTrigger_ParseConfigFile_C_0054db98), path);
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_AnimTrigger_ParseConfigFile_C_0054db98)))), path);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    Script_Run((Script *)(uintptr_t)(intValue1));
-    Script_Free((Script *)(uintptr_t)(intValue1));
+    Script_Run(((Script *)igi_ptr((uintptr_t)((intValue1)))));
+    Script_Free(((Script *)igi_ptr((uintptr_t)((intValue1)))));
   }
   return;
 

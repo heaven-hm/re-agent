@@ -29,17 +29,17 @@ long double Expr_EvalReal(Expr * e)
   uint8_t localVar_18 [24];
 
   if (entry != (uint8_t *)0x0) {
-    switch(igi_float_bits(entry[1])) {
-    case 0u:
+    switch(entry[1]) {
+    case 0:
       switch(*entry) {
-      case 1065353216u:
+      case 1:
         return (long double)((long double)*(int32_t *)(entry + 8));
       default:
         goto switchTable_004b9688_caseD_7;
-      case 1077936128u:
+      case 3:
         return (long double)((long double)*(double *)(entry + 8));
-      case 1082130432u:
-      case 1084227584u:
+      case 4:
+      case 5:
         if (*(int32_t *)(entry + 8) == 0) {
           uintValue4 = Script_RefSymbol((const char *)(uintptr_t)(*(uint32_t *)(entry + 0x10)));
           *(uint32_t *)(entry + 8) = uintValue4;
@@ -59,30 +59,30 @@ long double Expr_EvalReal(Expr * e)
           uintValue7 = *(uint32_t *)(*(int32_t *)(entry + 0x18) + 0x10);
         }
         break;
-      case 1086324736u:
+      case 6:
         floatValue5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 8));
         return (long double)(floatValue5);
       }
       break;
-    case 1065353216u:
+    case 1:
       floatValue5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 0x1c));
       floatValue6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 0x18));
       return (long double)(floatValue6 + (long double)(double)floatValue5);
-    case 1073741824u:
+    case 2:
       floatValue5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 0x18));
       floatValue6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 0x1c));
       return (long double)((long double)(double)floatValue5 - floatValue6);
-    case 1077936128u:
+    case 3:
       floatValue5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 0x1c));
       return (long double)(floatValue5);
-    case 1082130432u:
+    case 4:
       floatValue5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 0x1c));
       return (long double)(-floatValue5);
-    case 1084227584u:
+    case 5:
       floatValue5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 0x1c));
       floatValue6 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 0x18));
       return (long double)(floatValue6 * (long double)(double)floatValue5);
-    case 1086324736u:
+    case 6:
       floatValue5 = (long double)((long double (*)())Expr_EvalReal)(*(uint32_t *)(entry + 0x1c));
       if (floatValue5 == (long double)0.0) {
         globalData_00a965a8 = 1;

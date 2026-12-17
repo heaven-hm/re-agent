@@ -22,7 +22,7 @@ void Voice_ReadPcm(void * dst, Voice * v, int arg3, int arg4)
   int32_t frames = (int32_t)(arg3);
   int32_t frameBytes = (int32_t)(arg4);
   if (0 < frames) {
-    File_Read((File *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0x18))))), (void *)(uintptr_t)(destination), (int)(frames * frameBytes));
+    File_Read(((File *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((vector + 0x18)))))))), ((void *)igi_ptr((uintptr_t)((destination)))), (int)(frames * frameBytes));
     File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0x18)))));
   }
   return;

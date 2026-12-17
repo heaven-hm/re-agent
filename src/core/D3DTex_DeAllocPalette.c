@@ -18,7 +18,7 @@
 void D3DTex_DeAllocPalette(Palette * p)
 {
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((param + 8))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((param + 8)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((param + 8)))) = 0;
   return;
 

@@ -25,8 +25,8 @@ BlendSource * BoneObj_NewOrientationSource(int arg1, int arg2, const Quat * q)
 
   allocBlendSource = BoneObj_AllocBlendSource();
   allocOrientation = BoneObj_AllocOrientation();
-  BoneObj_SetOrientation((OrientData *)(uintptr_t)(allocOrientation), (int)(bone), (int)(mode), (const Quat *)(uintptr_t)(quat));
-  BoneObj_SetBlendSource((BlendSource *)(uintptr_t)(allocBlendSource), (void *)(uintptr_t)(0), (void *)(uintptr_t)(BoneObj_GetOrientationCB), (void *)(uintptr_t)(0), (void *)(uintptr_t)(BoneObj_FreeOrientation), (void *)(uintptr_t)(allocOrientation));
-  return (BlendSource *)igi_guest_ptr((uint32_t)(allocBlendSource));
+  BoneObj_SetOrientation(((OrientData *)igi_ptr((uintptr_t)((allocOrientation)))), (int)(bone), (int)(mode), ((const Quat *)igi_ptr((uintptr_t)((quat)))));
+  BoneObj_SetBlendSource(((BlendSource *)igi_ptr((uintptr_t)((allocBlendSource)))), ((void *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((BoneObj_GetOrientationCB)))), ((void *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((BoneObj_FreeOrientation)))), ((void *)igi_ptr((uintptr_t)((allocOrientation)))));
+  return ((BlendSource *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(allocBlendSource)))));
 
 }

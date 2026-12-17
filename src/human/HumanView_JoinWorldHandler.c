@@ -19,7 +19,7 @@ void HumanView_JoinWorldHandler(HumanView * v)
 {
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
   if (*((char *)igi_ptr((uintptr_t)((vector + 0xd8)))) != '\0') {
-    HumanView_AddToWorld((HumanView *)(uintptr_t)(vector));
+    HumanView_AddToWorld(((HumanView *)igi_ptr((uintptr_t)((vector)))));
   }
   return;
 

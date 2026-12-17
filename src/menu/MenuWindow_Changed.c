@@ -20,7 +20,7 @@ void MenuWindow_Changed(MenuWindow * w, const char * arg2)
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   char * name = (char *)igi_ptr((uintptr_t)(arg2));
   if (((name == (char *)0x0) || (*name == '\0')) && (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x44)))) != 0)) {
-    MenuManager_RefreshScreen((MenuManager *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((weight + 0x44))))));
+    MenuManager_RefreshScreen(((MenuManager *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((weight + 0x44)))))))));
   }
   return;
 

@@ -19,10 +19,10 @@ void SoundDefGraph_Run(SoundDefGraph * s)
 {
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((char *)igi_ptr((uintptr_t)((text + 0xd5)))) == '\0') {
-    SoundDefGraph_Update((SoundDefGraph *)(uintptr_t)(text));
+    SoundDefGraph_Update(((SoundDefGraph *)igi_ptr((uintptr_t)((text)))));
     return;
   }
-  Task_Delete((Task *)(uintptr_t)((Task *)0));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)(((Task *)0)))));
   return;
 
 }

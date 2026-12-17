@@ -18,7 +18,7 @@
 void ComputerMenu_Shutdown(void)
 {
   TaskType_Free((uint16_t)(globalData_005bdda8));
-  Alias_Remove((const char *)(uintptr_t)(string_COMPUTER_0053f9ec));
+  Alias_Remove(((const char *)igi_ptr((uintptr_t)((string_COMPUTER_0053f9ec)))));
   return;
 
 }

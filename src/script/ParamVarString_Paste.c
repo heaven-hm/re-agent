@@ -28,7 +28,7 @@ void ParamVarString_Paste(VarString * v, char ** src)
   char * charPtr7;
 
   if (*vector != 0) {
-    Mem_Free((void *)(uintptr_t)(*vector));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*vector)))));
     *vector = 0;
   }
   intValue3 = -1;
@@ -61,7 +61,7 @@ void ParamVarString_Paste(VarString * v, char ** src)
       charPtr6 = charPtr7;
     } while (charValue1 != '\0');
     uintValue4 = ~uintValue4;
-    charPtr6 = charPtr7 + -uintValue4;
+    charPtr6 = charPtr7 - uintValue4;
     for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
       *((uint32_t *)igi_ptr((uintptr_t)(alloc))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr6)));
       charPtr6 = charPtr6 + 4;

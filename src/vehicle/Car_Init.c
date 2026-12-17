@@ -91,7 +91,7 @@ void Car_Init(void)
   ParamTable_Add();
   Param_Real32();
   ParamTable_Add();
-  Script_RegisterConstant((const char *)(uintptr_t)((const char *)0), (int)((int)0));
+  Script_RegisterConstant(((const char *)igi_ptr((uintptr_t)(((const char *)0)))), (int)((int)0));
   return;
 
 }

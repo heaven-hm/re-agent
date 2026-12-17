@@ -18,9 +18,9 @@
 void Grid_Free(Grid * g)
 {
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((group + 0xc))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((group + 0xc)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0xc)))) = 0;
-  Mem_Free((void *)(uintptr_t)(group));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((group)))));
   return;
 
 }

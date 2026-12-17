@@ -18,7 +18,7 @@
 void Camera_Close(void)
 {
   TaskEvent_Free(globalData_00548644);
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a54690));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a54690)))));
   return;
 
 }

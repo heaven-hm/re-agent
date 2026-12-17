@@ -23,7 +23,7 @@ void RainObj_QueueDraw(RainObj * r)
   alloc = Frame_Alloc((int)(0x10));
   *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = globalData_00a76c8c;
   *((uint32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = result;
-  RenderQueue_Add((int)(0), (void *)(uintptr_t)(alloc));
+  RenderQueue_Add((int)(0), ((void *)igi_ptr((uintptr_t)((alloc)))));
   return;
 
 }

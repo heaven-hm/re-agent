@@ -24,7 +24,7 @@ int File_Exists(const char * arg1)
   if (open_004B1510 == 0) {
     return (int)(0);
   }
-  File_Close((File *)(uintptr_t)(open_004B1510));
+  File_Close(((File *)igi_ptr((uintptr_t)((open_004B1510)))));
   return (int)(1);
 
 }

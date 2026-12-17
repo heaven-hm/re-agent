@@ -29,14 +29,14 @@ void Qvm_OpPushS(Qvm * vm)
   }
   else {
     if (charValue1 != '\v') {
-      Error_Show((const char *)(uintptr_t)(string_Unhandled_opcode_00547c30));
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_Unhandled_opcode_00547c30)))));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
     uintValue2 = 4;
   }
-  Qvm_PushString((Qvm *)(uintptr_t)(virtualMachine), (const char *)(uintptr_t)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) + 1), (int)(uintValue2));
+  Qvm_PushString(((Qvm *)igi_ptr((uintptr_t)((virtualMachine)))), ((const char *)igi_ptr((uintptr_t)((((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) + 1)))), (int)(uintValue2));
   uintValue3 = 0xffffffff;
   charPtr4 = ((char *)igi_ptr((uintptr_t)((*virtualMachine + 1 + virtualMachine[5]))));
   do {

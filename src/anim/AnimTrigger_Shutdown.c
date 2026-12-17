@@ -25,7 +25,7 @@ void AnimTrigger_Shutdown(void)
     ptrVal1 = &globalData_00a5ec88;
     do {
       if (*ptrVal1 != 0) {
-        Mem_Free((void *)(uintptr_t)(*ptrVal1));
+        Mem_Free(((void *)igi_ptr((uintptr_t)((*ptrVal1)))));
         *ptrVal1 = 0;
       }
       intValue2 = intValue2 + 1;

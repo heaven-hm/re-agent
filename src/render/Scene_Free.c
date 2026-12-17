@@ -18,9 +18,9 @@
 void Scene_Free(Scene * s)
 {
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x48))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((text + 0x48)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x48)))) = 0;
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x44))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((text + 0x44)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x44)))) = 0;
   return;
 

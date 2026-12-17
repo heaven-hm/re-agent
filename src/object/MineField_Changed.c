@@ -18,7 +18,7 @@
 void MineField_Changed(MineField * m)
 {
   int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
-  VarString_Bind((VarString *)(uintptr_t)(matrix + 0x38), (Task *)(uintptr_t)(matrix));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((matrix + 0x38)))), ((Task *)igi_ptr((uintptr_t)((matrix)))));
   return;
 
 }

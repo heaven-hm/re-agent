@@ -17,7 +17,7 @@
 
 void SkyDome_InitIndices(SkyDome * d)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((d)))));
   int16_t entryOffset;
   int16_t * shortPtr2;
   int32_t intValue3;

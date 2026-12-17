@@ -27,13 +27,13 @@ void * Water_FindById(int id)
     ptrVal2 = &globalData_00a80200;
     intValue3 = globalData_00a8101c;
     do {
-      if (*(int32_t *)(*ptrVal2 + 0x4c20) == itemId) {
+      if (*((int32_t *)igi_ptr((uintptr_t)((*ptrVal2 + 0x4c20)))) == itemId) {
         intValue1 = *ptrVal2 + 0xf8;
       }
       ptrVal2 = ptrVal2 + 1;
       intValue3 = intValue3 + -1;
     } while (intValue3 != 0);
   }
-  return (void *)igi_guest_ptr((uint32_t)(intValue1));
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(intValue1)))));
 
 }

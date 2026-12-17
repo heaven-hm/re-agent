@@ -47,24 +47,24 @@ void ComputerMap_OnButton(ComputerButtonItem * b, int * id)
   stackFloat_2c = 0.0;
   stackFloat_28 = 0.0;
   if ((buttons & 0x10) == 0) goto label_00469eea;
-  switch(igi_float_bits(*(uint32_t *)(valueB + 0x38))) {
-  case 1077936128u:
+  switch(*(uint32_t *)(valueB + 0x38)) {
+  case 3:
     ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(intValue1));
     stackFloat_28 = 27306.666;
     break;
-  case 1082130432u:
+  case 4:
     ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(intValue1));
     stackFloat_28 = -27306.666;
     break;
-  case 1084227584u:
+  case 5:
     ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(intValue1));
     stackFloat_2c = -27306.666;
     break;
-  case 1086324736u:
+  case 6:
     ComputerMap_ClearTarget((ComputerMap *)(uintptr_t)(intValue1));
     stackFloat_2c = 27306.666;
     break;
-  case 1088421888u:
+  case 7:
     if (*(char *)(valueB + 0x81) != '\0') break;
     if (globalData_005bdda0 < 3) {
       globalData_005bdda0 = globalData_005bdda0 + 1;
@@ -73,7 +73,7 @@ label_00469eb9:
       ComputerStartup_Start((ComputerStartup *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x9c)));
     }
     goto label_00469ed6;
-  case 1090519040u:
+  case 8:
     if (*(char *)(valueB + 0x81) != '\0') break;
     if (globalData_005bdda0 != 0) {
       globalData_005bdda0 = globalData_005bdda0 - 1;

@@ -18,7 +18,7 @@
 void OffscreenBuffer_DeAllocTexture(Texture * t)
 {
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0xc)))) = 0;
   return;
 

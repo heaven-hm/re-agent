@@ -90,22 +90,22 @@ switchTable_0050ae48_caseD_6:
     } while( true );
   }
   intValue9 = intValue5 >> 1;
-  switch(igi_float_bits(data[8])) {
-  case 1065353216u:
+  switch(data[8]) {
+  case 1:
     piStack_5c4 = (int32_t *)0x0;
     Pixel_8To32(stackCharPtr_5ac,stackInt_5b0,intValue8,0,intValue6,*(uint32_t *)(data[1] + 8),intValue5,intValue8);
     break;
-  case 1073741824u:
+  case 2:
     piStack_5c4 = (int32_t *)0x0;
     Pixel_1555To32(stackCharPtr_5ac,stackInt_5b0,intValue8,intValue6,intValue9,intValue8);
     break;
-  case 1077936128u:
-  case 1082130432u:
+  case 3:
+  case 4:
   case 0x43:
     piStack_5c4 = (int32_t *)0x0;
     Pixel_Copy32(stackCharPtr_5ac,stackInt_5b0,intValue8,intValue6,intValue5 >> 2,intValue8);
     break;
-  case 1084227584u:
+  case 5:
     piStack_5c4 = (int32_t *)0x0;
     Pixel_565To32(stackCharPtr_5ac,stackInt_5b0,intValue8,intValue6,intValue9,intValue8);
     break;

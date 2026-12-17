@@ -26,7 +26,7 @@ void AnimSound_Parse(Task * t, AnimSoundParse * p)
   intValue1 = *param;
   intValue2 = param[2];
   Script_GetArgString(param[1],intValue2,intValue1,0x20);
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(param[1]), (int)(intValue2 + 1));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((param[1])))), (int)(intValue2 + 1));
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = argInt;
   return;
 

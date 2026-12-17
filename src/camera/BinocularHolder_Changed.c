@@ -18,7 +18,7 @@
 void BinocularHolder_Changed(BinocularHolder * h)
 {
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  VarString_Bind((VarString *)(uintptr_t)(handle + 0x24), (Task *)(uintptr_t)(handle));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((handle + 0x24)))), ((Task *)igi_ptr((uintptr_t)((handle)))));
   return;
 
 }

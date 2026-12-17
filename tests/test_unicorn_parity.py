@@ -44,7 +44,7 @@ class TestUnicornParity(unittest.TestCase):
             bufs: dict[int, bytes] = {}
             args = []
             for i in range(fn.nargs):
-                is_ptr = fn.arg_is_ptr == 0 or fn.arg_is_ptr & (1 << i)
+                is_ptr = bool(fn.arg_is_ptr & (1 << i))
                 if is_ptr:
                     a = self.emu.alloc(4096)
                     data = bytes(rng.getrandbits(8) if j % 4 else 0 for j in range(BUF))

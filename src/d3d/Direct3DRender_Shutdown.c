@@ -17,14 +17,14 @@
 
 void Direct3DRender_Shutdown(void)
 {
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcad7c), (int)(globalData_007205b8));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadac), (int)(globalData_00723508));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadac), (int)(globalData_007205bc));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcade8), (int)(globalData_00723504));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadac), (int)(globalData_007addd4));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcade8), (int)(globalData_007205b0));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcad7c), (int)(globalData_007ac09c));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadac), (int)(globalData_007234b8));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcad7c)))), (int)(globalData_007205b8));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadac)))), (int)(globalData_00723508));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadac)))), (int)(globalData_007205bc));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcade8)))), (int)(globalData_00723504));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadac)))), (int)(globalData_007addd4));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcade8)))), (int)(globalData_007205b0));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcad7c)))), (int)(globalData_007ac09c));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadac)))), (int)(globalData_007234b8));
   return;
 
 }

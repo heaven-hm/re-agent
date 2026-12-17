@@ -21,14 +21,14 @@ void MenuManager_PlayMusic(MenuManager * mm)
   uint32_t hBucket;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x2838)))) == 0) {
-    hBucket = Sound_HashBucket((char *)(uintptr_t)(string_menu_music_00539a64));
+    hBucket = Sound_HashBucket(((char *)igi_ptr((uintptr_t)((string_menu_music_00539a64)))));
     *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x2830)))) = hBucket;
     hBucket = Sound_HashName(string_menu_music_00539a64);
     *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x2834)))) = hBucket;
     *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x283c)))) = 0x30;
-    SoundParams_Init((SoundParams *)(uintptr_t)(minimap + 0x2840));
+    SoundParams_Init(((SoundParams *)igi_ptr((uintptr_t)((minimap + 0x2840)))));
   }
-  SoundHandle_Play((SoundHandle *)(uintptr_t)(minimap + 0x2830));
+  SoundHandle_Play(((SoundHandle *)igi_ptr((uintptr_t)((minimap + 0x2830)))));
   return;
 
 }

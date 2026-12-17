@@ -26,7 +26,7 @@ void Train_LoadState(Train * t, void ** msg)
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x768)))) = uintPtr1[1];
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x720)))) = uintPtr1[2];
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x730)))) = uintPtr1[3];
-  Train_Place((Train *)(uintptr_t)(task), (int)(0));
+  Train_Place(((Train *)igi_ptr((uintptr_t)((task)))), (int)(0));
   return;
 
 }

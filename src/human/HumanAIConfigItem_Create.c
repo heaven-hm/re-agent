@@ -17,7 +17,7 @@
 
 void HumanAIConfigItem_Create(HumanAIConfigItem * arg1, HumanAIConfigNames * arg2)
 {
-  int32_t item = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t * names = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   uint32_t uintValue2;
@@ -41,7 +41,7 @@ void HumanAIConfigItem_Create(HumanAIConfigItem * arg1, HumanAIConfigNames * arg
       charPtr4 = charPtr5;
     } while (charValue1 != '\0');
     uintValue2 = ~uintValue2;
-    charPtr4 = charPtr5 + -uintValue2;
+    charPtr4 = charPtr5 - uintValue2;
     charPtr5 = ((char *)igi_ptr((uintptr_t)((item + 0x128))));
     for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
       *((uint32_t *)igi_ptr((uintptr_t)(charPtr5))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr4)));
@@ -64,7 +64,7 @@ void HumanAIConfigItem_Create(HumanAIConfigItem * arg1, HumanAIConfigNames * arg
       charPtr4 = charPtr5;
     } while (charValue1 != '\0');
     uintValue2 = ~uintValue2;
-    charPtr4 = charPtr5 + -uintValue2;
+    charPtr4 = charPtr5 - uintValue2;
     charPtr5 = ((char *)igi_ptr((uintptr_t)((item + 0x28))));
     for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
       *((uint32_t *)igi_ptr((uintptr_t)(charPtr5))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr4)));

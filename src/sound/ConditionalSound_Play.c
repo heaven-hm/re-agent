@@ -21,23 +21,23 @@ void ConditionalSound_Play(ConditionalSound * cs)
   uint32_t hBucket;
   int32_t intValue2;
 
-  ConditionalSound_Stop((ConditionalSound *)(uintptr_t)(section));
+  ConditionalSound_Stop(((ConditionalSound *)igi_ptr((uintptr_t)((section)))));
   if (*((char *)igi_ptr((uintptr_t)((section + 0xa8)))) != '\0') {
-    hBucket = Sound_HashBucket((char *)(uintptr_t)(section + 0x70));
+    hBucket = Sound_HashBucket(((char *)igi_ptr((uintptr_t)((section + 0x70)))));
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xb8)))) = hBucket;
     hBucket = Sound_HashName(section + 0x70);
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xbc)))) = hBucket;
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xc0)))) = 0;
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0xc4)))) = 0;
-    SoundParams_Init((SoundParams *)(uintptr_t)(section + 200));
-    SoundHandle_Play((SoundHandle *)(uintptr_t)(((uint32_t *)igi_ptr((uintptr_t)((section + 0xb8))))));
+    SoundParams_Init(((SoundParams *)igi_ptr((uintptr_t)((section + 200)))));
+    SoundHandle_Play(((SoundHandle *)igi_ptr((uintptr_t)((((uint32_t *)igi_ptr((uintptr_t)((section + 0xb8)))))))));
     *((uint8_t *)igi_ptr((uintptr_t)((section + 0x124)))) = 1;
     *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
     return;
   }
   intValue2 = Sound_Play(section,section + 0x70);
   if (intValue2 != 0) {
-    hBucket = TaskRef_Add((Task *)(uintptr_t)(intValue2));
+    hBucket = TaskRef_Add(((Task *)igi_ptr((uintptr_t)((intValue2)))));
     *((uint32_t *)igi_ptr((uintptr_t)((section + 0x120)))) = hBucket;
     if (*((char *)igi_ptr((uintptr_t)((section + 0xb3)))) != '\0') {
       Sound_SetGlobal(intValue2,1);
@@ -45,7 +45,7 @@ void ConditionalSound_Play(ConditionalSound * cs)
       *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
       return;
     }
-    Sound_SetPos((Task *)(uintptr_t)(intValue2), (Vec3d *)(uintptr_t)(section + 0x90));
+    Sound_SetPos(((Task *)igi_ptr((uintptr_t)((intValue2)))), ((Vec3d *)igi_ptr((uintptr_t)((section + 0x90)))));
     *((uint8_t *)igi_ptr((uintptr_t)((section + 0x124)))) = 1;
     *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
   }

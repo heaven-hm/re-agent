@@ -21,7 +21,7 @@ void LightmapTex_Free(LightmapTex * t)
   int32_t intValue1;
 
   Mem_PushMode(1);
-  Texture_Free((Texture *)(uintptr_t)(task));
+  Texture_Free(((Texture *)igi_ptr((uintptr_t)((task)))));
   for (intValue1 = 9; intValue1 != 0; intValue1 = intValue1 + -1) {
     *task = 0;
     task = task + 1;

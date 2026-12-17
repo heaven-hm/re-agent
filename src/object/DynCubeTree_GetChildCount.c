@@ -18,19 +18,19 @@
 int DynCubeTree_GetChildCount(int arg1)
 {
   uint32_t kind = (uint32_t)(arg1);
-  switch(igi_float_bits(kind)) {
-  case 0u:
+  switch(kind) {
+  case 0:
     return (int)(1);
-  case 1065353216u:
-  case 1073741824u:
-  case 1077936128u:
+  case 1:
+  case 2:
+  case 3:
     return (int)(2);
-  case 1082130432u:
+  case 4:
     return (int)(4);
-  case 1084227584u:
+  case 5:
     return (int)(8);
   default:
-    Error_Show((const char *)(uintptr_t)(string_Invalid_dyncubetree_00548178));
+    Error_Show(((const char *)igi_ptr((uintptr_t)((string_Invalid_dyncubetree_00548178)))));
   }
   do {
                     // WARNING: Do nothing block with infinite loop

@@ -20,7 +20,7 @@ void Display_NextFrame(void)
   Display_SwapBuffers();
   Display_Clear();
   Frame_Reset();
-  Display_RunCallbacks((DisplayCallback *)(uintptr_t)(globalData_00bcae00));
+  Display_RunCallbacks(((DisplayCallback *)igi_ptr((uintptr_t)((globalData_00bcae00)))));
   return;
 
 }

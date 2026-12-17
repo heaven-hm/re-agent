@@ -34,18 +34,18 @@ int Expr_EvalInt(Expr * e)
   if (entry == (uint8_t *)0x0) {
     return (int)(0);
   }
-  switch(igi_float_bits(entry[1])) {
-  case 0u:
+  switch(entry[1]) {
+  case 0:
     switch(*entry) {
-    case 1065353216u:
+    case 1:
       return (int)(*(uint32_t *)(entry + 8));
     default:
       goto switchTable_004b913e_caseD_7;
-    case 1077936128u:
+    case 3:
       localVar_20 = (uint32_t)(int64_t)ROUND(*(double *)(entry + 8));
       return (int)(localVar_20);
-    case 1082130432u:
-    case 1084227584u:
+    case 4:
+    case 5:
       if (*(int32_t *)(entry + 8) == 0) {
         uintValue9 = Script_RefSymbol((const char *)(uintptr_t)(*(uint32_t *)(entry + 0x10)));
         *(uint32_t *)(entry + 8) = uintValue9;
@@ -66,30 +66,30 @@ int Expr_EvalInt(Expr * e)
         uintValue10 = *(uint32_t *)(*(int32_t *)(entry + 0x18) + 0x10);
       }
       break;
-    case 1086324736u:
+    case 6:
       uintValue6 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 8));
       return (int)(uintValue6);
     }
     break;
-  case 1065353216u:
+  case 1:
     intValue5 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x1c));
     intValue8 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x18));
     return (int)(intValue8 + intValue5);
-  case 1073741824u:
+  case 2:
     intValue5 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x1c));
     intValue8 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x18));
     return (int)(intValue8 - intValue5);
-  case 1077936128u:
+  case 3:
     uintValue6 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x1c));
     return (int)(uintValue6);
-  case 1082130432u:
+  case 4:
     intValue5 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x1c));
     return (int)(-intValue5);
-  case 1084227584u:
+  case 5:
     intValue5 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x1c));
     intValue8 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x18));
     return (int)(intValue8 * intValue5);
-  case 1086324736u:
+  case 6:
     intValue5 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x1c));
     if (intValue5 == 0) {
       globalData_00a965a8 = 1;
@@ -99,15 +99,15 @@ int Expr_EvalInt(Expr * e)
     return (int)(intValue8 / intValue5);
   default:
     goto switchTable_004b913e_caseD_7;
-  case 1090519040u:
+  case 8:
     uintValue6 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x1c));
     uintValue7 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x18));
     return (int)(uintValue7 | uintValue6);
-  case 1091567616u:
+  case 9:
     uintValue6 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x1c));
     uintValue7 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x18));
     return (int)(uintValue7 ^ uintValue6);
-  case 1092616192u:
+  case 10:
     uintValue6 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x1c));
     uintValue7 = ((uint32_t (*)())Expr_EvalInt)(*(uint32_t *)(entry + 0x18));
     return (int)(uintValue7 & uintValue6);

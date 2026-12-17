@@ -18,9 +18,9 @@
 int Expr_IsUnary(int op)
 {
   uint32_t opcode = (uint32_t)(op);
-  switch(igi_float_bits(opcode)) {
-  case 1077936128u:
-  case 1082130432u:
+  switch(opcode) {
+  case 3:
+  case 4:
   case 0xd:
   case 0x14:
     return (int)(1);

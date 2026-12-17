@@ -19,7 +19,7 @@ void ComputerButtonItem_Delete(ComputerButtonItem * it)
 {
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))) != 0) {
-    Text_Free((Text *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((item + 0x84))))));
+    Text_Free(((Text *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))))))));
   }
   return;
 

@@ -18,8 +18,8 @@
 void EditVariable_Changed(EditVariable * v)
 {
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  VarString_Bind((VarString *)(uintptr_t)(vector + 0x38), (Task *)(uintptr_t)(vector));
-  VarString_Bind((VarString *)(uintptr_t)(vector + 0x88), (Task *)(uintptr_t)(vector));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((vector + 0x38)))), ((Task *)igi_ptr((uintptr_t)((vector)))));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((vector + 0x88)))), ((Task *)igi_ptr((uintptr_t)((vector)))));
   return;
 
 }

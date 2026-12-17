@@ -23,6 +23,6 @@ MenuWindow * MenuWindow_New(void * arg1, void * arg2)
 
   type = MenuWindow_GetType(menu);
   Task_New(parent,type);
-  return (MenuWindow *)igi_guest_ptr((uint32_t)(0));
+  return ((MenuWindow *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

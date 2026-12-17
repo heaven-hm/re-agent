@@ -17,7 +17,7 @@
 
 void SoundDef_SetPos(void * t, const Vec3d * pos)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   int32_t intValue1;
   uint32_t * uintPtr2;

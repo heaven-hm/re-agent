@@ -19,9 +19,9 @@ void DebugText_Shutdown(void)
 {
   globalData_00a5ebcc = 0;
   TaskType_Free((uint16_t)(globalData_00a5ea76));
-  Resource_Release((const char *)(uintptr_t)(string_LOCAL_debug_fnt_0054d958));
+  Resource_Release(((const char *)igi_ptr((uintptr_t)((string_LOCAL_debug_fnt_0054d958)))));
   Display_RemoveSetModeCallback(DebugText_OnSetMode);
-  TextWin_Free((TextWin *)(uintptr_t)(globalData_00a5ebd0));
+  TextWin_Free(((TextWin *)igi_ptr((uintptr_t)((globalData_00a5ebd0)))));
   return;
 
 }

@@ -20,16 +20,16 @@ void SubLevel_Load(SubLevel * s)
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   int32_t open_004B1510;
 
-  Task_DeleteChildren((Task *)(uintptr_t)(text));
+  Task_DeleteChildren(((Task *)igi_ptr((uintptr_t)((text)))));
   if (*((char *)igi_ptr((uintptr_t)((text + 0x20)))) != '\0') {
     open_004B1510 = File_Open_004B1510(text + 0x20,&globalData_0053b604);
     if (open_004B1510 != 0) {
-      File_Close((File *)(uintptr_t)(open_004B1510));
-      open_004B1510 = Script_Load((const char *)(uintptr_t)(text + 0x20));
+      File_Close(((File *)igi_ptr((uintptr_t)((open_004B1510)))));
+      open_004B1510 = Script_Load(((const char *)igi_ptr((uintptr_t)((text + 0x20)))));
       if (open_004B1510 != 0) {
-        Script_SetSymbolContext((const char *)(uintptr_t)(string_Task_New_00539abc), (void *)(uintptr_t)(text));
-        Script_Run((Script *)(uintptr_t)(open_004B1510));
-        Script_Free((Script *)(uintptr_t)(open_004B1510));
+        Script_SetSymbolContext(((const char *)igi_ptr((uintptr_t)((string_Task_New_00539abc)))), ((void *)igi_ptr((uintptr_t)((text)))));
+        Script_Run(((Script *)igi_ptr((uintptr_t)((open_004B1510)))));
+        Script_Free(((Script *)igi_ptr((uintptr_t)((open_004B1510)))));
       }
     }
   }

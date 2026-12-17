@@ -20,13 +20,13 @@ VirModel * VirModel_Find(const char * arg1)
   char * name = (char *)igi_ptr((uintptr_t)(arg1));
   int32_t get;
 
-  get = VirModel_Get((const char *)(uintptr_t)(name));
+  get = VirModel_Get(((const char *)igi_ptr((uintptr_t)((name)))));
   if (get == 0) {
     if (*name == '\0') {
-      return (VirModel *)igi_guest_ptr((uint32_t)(0));
+      return ((VirModel *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
     }
-    get = VirModel_Get((const char *)(uintptr_t)(string_missing_00548228));
+    get = VirModel_Get(((const char *)igi_ptr((uintptr_t)((string_missing_00548228)))));
   }
-  return (VirModel *)igi_guest_ptr((uint32_t)(get));
+  return ((VirModel *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(get)))));
 
 }

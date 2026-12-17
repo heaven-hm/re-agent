@@ -20,7 +20,7 @@ void DebugText_SetCursor(int x, int y)
   uint32_t coordX = (uint32_t)(x);
   uint32_t coordY = (uint32_t)(y);
   if (globalData_00a5ea75 != '\0') {
-    TextWin_SetCursor((TextWin *)(uintptr_t)(globalData_00a5ebd0), (int)(coordX), (int)(coordY));
+    TextWin_SetCursor(((TextWin *)igi_ptr((uintptr_t)((globalData_00a5ebd0)))), (int)(coordX), (int)(coordY));
   }
   return;
 

@@ -17,7 +17,7 @@
 
 int AITarget_CountState(AITarget * t, int arg2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t state = (int32_t)(arg2);
   int32_t intValue1;
   int32_t * ptrVal2;

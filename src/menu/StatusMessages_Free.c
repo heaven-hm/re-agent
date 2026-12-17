@@ -17,7 +17,7 @@
 
 void StatusMessages_Free(void)
 {
-  Resource_Flush((void *)(uintptr_t)(globalData_005c8a40));
+  Resource_Flush(((void *)igi_ptr((uintptr_t)((globalData_005c8a40)))));
   return;
 
 }

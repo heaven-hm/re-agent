@@ -28,7 +28,7 @@ TextWin * TextWin_New(void * arg1, int arg2, int arg3)
     uintValue2 = 0;
   }
   else {
-    uintValue2 = Grid_New((int)(cols), (int)(rows), (Sprite *)(uintptr_t)(sprite));
+    uintValue2 = Grid_New((int)(cols), (int)(rows), ((Sprite *)igi_ptr((uintptr_t)((sprite)))));
   }
   *alloc = uintValue2;
   alloc[6] = 0;
@@ -38,6 +38,6 @@ TextWin * TextWin_New(void * arg1, int arg2, int arg3)
   alloc[1] = 0;
   alloc[4] = cols;
   alloc[5] = rows;
-  return (TextWin *)(alloc);
+  return ((TextWin *)igi_ptr((uintptr_t)((alloc))));
 
 }

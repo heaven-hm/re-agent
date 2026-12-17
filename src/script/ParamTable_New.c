@@ -24,6 +24,6 @@ ParamTable * ParamTable_New(int arg1)
   alloc[1] = max;
   *alloc = 0;
   alloc[2] = alloc + 3;
-  return (ParamTable *)igi_guest_ptr((uint32_t)(0));
+  return ((ParamTable *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

@@ -26,6 +26,6 @@ PtrList * PtrList_New(int arg1)
   alloc[2] = 0;
   *alloc = 0xabcdabcd;
   alloc[4] = 0xdcbadcba;
-  return (PtrList *)alloc;
+  return ((PtrList *)igi_ptr((uintptr_t)(alloc)));
 
 }

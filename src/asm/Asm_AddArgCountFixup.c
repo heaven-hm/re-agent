@@ -25,7 +25,7 @@ AsmRef * Asm_AddArgCountFixup(QvmAsm * a, int pos)
   alloc[2] = position;
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail((List *)(uintptr_t)(valueA + 0x44), (Node *)(uintptr_t)(alloc));
-  return (AsmRef *)(alloc);
+  List_AddTail(((List *)igi_ptr((uintptr_t)((valueA + 0x44)))), ((Node *)igi_ptr((uintptr_t)((alloc)))));
+  return ((AsmRef *)igi_ptr((uintptr_t)((alloc))));
 
 }

@@ -23,7 +23,7 @@ Task * Car_GetMountedGun(Car * c)
 
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((count + 0xe8))));
   type = StationaryGun_GetType();
-  Task_FindChild((Task *)(uintptr_t)(uintValue1), (uint16_t)(type));
-  return (Task *)igi_guest_ptr((uint32_t)(0));
+  Task_FindChild(((Task *)igi_ptr((uintptr_t)((uintValue1)))), (uint16_t)(type));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

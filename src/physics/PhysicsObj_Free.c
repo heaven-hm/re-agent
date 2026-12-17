@@ -19,7 +19,7 @@ void PhysicsObj_Free(PhysObj * o)
 {
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x1b4)))) = 0;
-  Body_Free((Body *)(uintptr_t)(object + 0xf0));
+  Body_Free(((Body *)igi_ptr((uintptr_t)((object + 0xf0)))));
   return;
 
 }

@@ -21,14 +21,14 @@ void Gun_CreateHandler(Gun * g)
   uint32_t listeners;
 
   listeners = Camera_GetListeners();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(listeners)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((listeners)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
   listeners = Game_GetWorld(group,0);
   RigidDynCubeObj_Init(listeners);
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0xf1)))) = 1;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x100)))) = 0;
   *((uint16_t *)igi_ptr((uintptr_t)((group + 0x124)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0x104)))) = 0;
-  Gun_Reset((Gun *)(uintptr_t)(group));
+  Gun_Reset(((Gun *)igi_ptr((uintptr_t)((group)))));
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0xfc)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x144)))) = 0xfffffffe;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x138)))) = 0xffffffff;
@@ -37,10 +37,10 @@ void Gun_CreateHandler(Gun * g)
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x128)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 300)))) = 0;
   listeners = Level_GetDynamic(group,*((uint32_t *)igi_ptr((uintptr_t)((group + 0x14)))));
-  listeners = GunShot_New((void *)(uintptr_t)((void *)(listeners)), (void *)(uintptr_t)((void *)0), (void *)(uintptr_t)((void *)0));
-  listeners = TaskRef_Add((Task *)(uintptr_t)(listeners));
+  listeners = GunShot_New(((void *)igi_ptr((uintptr_t)((((void *)igi_ptr((uintptr_t)((listeners)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
+  listeners = TaskRef_Add(((Task *)igi_ptr((uintptr_t)((listeners)))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x130)))) = listeners;
-  listeners = MagicObjContainer_New((Task *)(uintptr_t)(0), (void *)(uintptr_t)(group));
+  listeners = MagicObjContainer_New(((Task *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((group)))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0xe8)))) = listeners;
   return;
 

@@ -17,14 +17,14 @@
 
 void GameMaterial_Attach(void * obj)
 {
-  uint32_t object = (uint32_t)igi_guest_addr((const void *)(obj));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
   uint8_t * uintPtr1;
   int32_t intValue2;
 
   intValue2 = 0;
   uintPtr1 = &globalData_00569210;
   do {
-    Terrain_SetMaterial((Terrain *)(uintptr_t)(object), (int)(intValue2), (void *)(uintptr_t)(uintPtr1));
+    Terrain_SetMaterial(((Terrain *)igi_ptr((uintptr_t)((object)))), (int)(intValue2), ((void *)igi_ptr((uintptr_t)((uintPtr1)))));
     uintPtr1 = uintPtr1 + 0x268;
     intValue2 = intValue2 + 1;
   } while ((int32_t)uintPtr1 < 0x56df10);

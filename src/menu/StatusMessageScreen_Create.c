@@ -17,7 +17,7 @@
 
 void StatusMessageScreen_Create(StatusMessageScreen * s)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint8_t * uintPtr1;
   int32_t intValue2;
 

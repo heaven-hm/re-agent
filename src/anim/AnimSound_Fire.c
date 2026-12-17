@@ -27,7 +27,7 @@ void AnimSound_Fire(Task * t, AnimSoundFire * f)
     dynamic = Level_GetDynamic();
     intValue2 = Sound_Play(dynamic,intValue2);
     if (intValue2 != 0) {
-      Sound_SetPos((Task *)(uintptr_t)(intValue2), (Vec3d *)(uintptr_t)(filePtr[2]));
+      Sound_SetPos(((Task *)igi_ptr((uintptr_t)((intValue2)))), ((Vec3d *)igi_ptr((uintptr_t)((filePtr[2])))));
       return;
     }
   }

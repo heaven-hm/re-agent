@@ -21,7 +21,7 @@ void AnimData_ArgCount(void * t, ArgCountMsg * msg)
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t argInt;
 
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(message[2]), (int)(message[1]));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((message[2])))), (int)(message[1]));
   *message = argInt * 2 + 1;
   return;
 

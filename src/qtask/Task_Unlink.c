@@ -19,7 +19,7 @@ void Task_Unlink(Task * arg1)
 {
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x14)))) != 0) {
-    List_Remove((Node *)(uintptr_t)(task));
+    List_Remove(((Node *)igi_ptr((uintptr_t)((task)))));
   }
   return;
 

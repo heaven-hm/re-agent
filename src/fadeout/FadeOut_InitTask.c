@@ -22,7 +22,7 @@ void FadeOut_InitTask(FadeOut * f)
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x2c)))) = 0xff;
-  Scene_Init((Scene *)(uintptr_t)(filePtr + 0x30), (int)(1));
+  Scene_Init(((Scene *)igi_ptr((uintptr_t)((filePtr + 0x30)))), (int)(1));
   return;
 
 }

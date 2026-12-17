@@ -17,7 +17,7 @@
 
 void SectorObject_Create(SectorObject * so)
 {
-  int32_t sectorObj = (int32_t)igi_guest_addr((const void *)(so));
+  int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((so)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
@@ -39,7 +39,7 @@ void SectorObject_Create(SectorObject * so)
     uintPtr2 = uintPtr2 + 1;
   }
   *((uint32_t *)igi_ptr((uintptr_t)((sectorObj + 0x18c)))) = 1;
-  Pool_Init(sectorObj + 0x130,4,100,0);
+  Pool_Init((int32_t *)igi_ptr((uintptr_t)(sectorObj + 0x130)),4,100,0);
   return;
 
 }

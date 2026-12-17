@@ -22,8 +22,8 @@ void Task_MoveAfter(Task * arg1, Task * arg2)
   uint32_t uintValue1;
 
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((after + 0x14))));
-  Task_Unlink((Task *)(uintptr_t)(task));
-  List_InsertBefore((Node *)(uintptr_t)(after), (Node *)(uintptr_t)(task));
+  Task_Unlink(((Task *)igi_ptr((uintptr_t)((task)))));
+  List_InsertBefore(((Node *)igi_ptr((uintptr_t)((after)))), ((Node *)igi_ptr((uintptr_t)((task)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x14)))) = uintValue1;
   return;
 

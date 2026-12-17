@@ -17,6 +17,6 @@
 
 QTaskList * Sound_GetTasks(void)
 {
-  return (QTaskList *)igi_guest_ptr((uint32_t)(globalData_00a5e60c));
+  return ((QTaskList *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a5e60c)))));
 
 }

@@ -55,13 +55,13 @@ label_004b9cfa:
   }
   uintValue8 = 0;
 switchTable_004b9d2a_switchD:
-  switch(igi_float_bits(uintValue1)) {
+  switch(uintValue1) {
   default:
 switchTable_004b9d2a_caseD_0:
     localVar_8 = 1;
     goto label_004b9cfa;
-  case 1065353216u:
-  case 1073741824u:
+  case 1:
+  case 2:
     if (lex == (int32_t *)0x15) {
       if (charPtr3 == (char *)0x0) {
         unary = Lexer_Next((Lexer *)(uintptr_t)(ptrVal2), (Token *)(uintptr_t)(ptrVal2 + 2));
@@ -171,7 +171,7 @@ label_004ba0f6:
       localVar_c = charPtr10;
     }
     break;
-  case 1077936128u:
+  case 3:
     if (charPtr3 == (char *)0x0) {
       uintValue7 = Lexer_LineText((Lexer *)(uintptr_t)(ptrVal2));
       uintValue7 = Lexer_TextLine((Lexer *)(uintptr_t)((Lexer *)(ptrVal2)));
@@ -248,7 +248,7 @@ label_004ba16e:
     charPtr9 = localVar_c;
     localVar_10 = charPtr3;
     goto label_004b9cfa;
-  case 1082130432u:
+  case 4:
     if (charPtr3 == (char *)0x0) {
       localVar_10 = (char *)Expr_New((int)(2), (void *)(uintptr_t)(ptrVal2[7]), (int)(*(uint32_t *)(*ptrVal2 + 0xc)), (Expr *)(uintptr_t)(0));
       charPtr3 = localVar_10;
@@ -260,7 +260,7 @@ label_004ba16e:
       charPtr3 = localVar_10;
     }
     break;
-  case 1084227584u:
+  case 5:
     if (charPtr3 != (char *)0x0) {
 label_004ba1e4:
       uintValue7 = Lexer_LineText((Lexer *)(uintptr_t)(ptrVal2));
@@ -273,12 +273,12 @@ label_004ba1e4:
     localVar_10 = (char *)Expr_New((int)(5), (void *)(uintptr_t)(ptrVal2[7]), (int)(*(uint32_t *)(*ptrVal2 + 0xc)), (Expr *)(uintptr_t)(0));
     charPtr3 = localVar_10;
     break;
-  case 1086324736u:
+  case 6:
     if (charPtr3 != (char *)0x0) goto label_004ba1e4;
     localVar_10 = (char *)Expr_New((int)(3), (void *)(uintptr_t)(ptrVal2 + 8), (int)(*(uint32_t *)(*ptrVal2 + 0xc)), (Expr *)(uintptr_t)(0));
     charPtr3 = localVar_10;
     break;
-  case 1088421888u:
+  case 7:
     if (charPtr3 != (char *)0x0) goto label_004ba1e4;
     localVar_10 = (char *)Expr_New((int)(1), (void *)(uintptr_t)(ptrVal2 + 10), (int)(*(uint32_t *)(*ptrVal2 + 0xc)), (Expr *)(uintptr_t)(0));
     charPtr3 = localVar_10;

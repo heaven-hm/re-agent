@@ -18,7 +18,7 @@
 void TransContext_DrawPrim(RenderNode * n)
 {
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
-  TransContext_Select((TransContext *)(uintptr_t)(num + 0x10));
+  TransContext_Select(((TransContext *)igi_ptr((uintptr_t)((num + 0x10)))));
   return;
 
 }

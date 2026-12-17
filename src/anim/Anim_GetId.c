@@ -21,7 +21,7 @@ int Anim_GetId(BoneObj * o, int arg2)
   uint32_t track = (uint32_t)(arg2);
   int32_t inst;
 
-  inst = Anim_GetInst((BoneObj *)(uintptr_t)(object), (int)(track));
+  inst = Anim_GetInst(((BoneObj *)igi_ptr((uintptr_t)((object)))), (int)(track));
   return (int)(*((uint32_t *)igi_ptr((uintptr_t)((inst + 4)))));
 
 }

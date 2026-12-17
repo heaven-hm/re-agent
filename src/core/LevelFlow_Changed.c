@@ -18,8 +18,8 @@
 void LevelFlow_Changed(LevelFlow * lf)
 {
   int32_t left = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lf)))));
-  VarString_Bind((VarString *)(uintptr_t)(left + 0x7c), (Task *)(uintptr_t)(left));
-  VarString_Bind((VarString *)(uintptr_t)(left + 0xcc), (Task *)(uintptr_t)(left));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((left + 0x7c)))), ((Task *)igi_ptr((uintptr_t)((left)))));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((left + 0xcc)))), ((Task *)igi_ptr((uintptr_t)((left)))));
   return;
 
 }

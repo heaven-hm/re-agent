@@ -19,7 +19,7 @@ void Script_RegisterInt16(const char * arg1, short * arg2)
 {
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t var = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  Script_RegisterSymbol((const char *)(uintptr_t)(name), (void *)(uintptr_t)(Script_Int16Value), (void *)(uintptr_t)(var), (int)(2), (int)(0), (int)(1), (int)(1));
+  Script_RegisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((void *)igi_ptr((uintptr_t)((Script_Int16Value)))), ((void *)igi_ptr((uintptr_t)((var)))), (int)(2), (int)(0), (int)(1), (int)(1));
   return;
 
 }

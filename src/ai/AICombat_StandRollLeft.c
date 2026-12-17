@@ -23,7 +23,7 @@ char AICombat_StandRollLeft(HumanAI * ai)
   Debug_Log(aiState,0xffffffff,string_Stand_Roll_left_005419f4);
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3c7c)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3df4)))) = 1;
-  charValue1 = HumanAI_InPose((HumanAI *)(uintptr_t)(aiState), (int)(1));
+  charValue1 = HumanAI_InPose(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), (int)(1));
   return (char)(charValue1 != '\0');
 
 }

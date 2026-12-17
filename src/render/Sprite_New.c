@@ -24,9 +24,9 @@ Sprite * Sprite_New(const char * arg1)
   alloc = Mem_Alloc(0x18,4);
   intValue2 = Sprite_Load(alloc,name);
   if (intValue2 == 0) {
-    Mem_Free((void *)(uintptr_t)(alloc));
-    return (Sprite *)igi_guest_ptr((uint32_t)(0));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((alloc)))));
+    return ((Sprite *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }
-  return (Sprite *)igi_guest_ptr((uint32_t)(alloc));
+  return ((Sprite *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(alloc)))));
 
 }

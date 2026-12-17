@@ -17,7 +17,7 @@
 
 void Human_ResetDamage(Human * h)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   uint32_t * zone;
   int32_t intValue2;
   uint32_t * uintPtr3;
@@ -26,7 +26,7 @@ void Human_ResetDamage(Human * h)
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x254)))) = 0;
   uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((human + 0x260))));
   do {
-    zone = ((uint32_t *)igi_ptr((uintptr_t)(HumanDamage_GetZone((uint32_t *)(human + 0x254),intValue2))));
+    zone = ((uint32_t *)igi_ptr((uintptr_t)(HumanDamage_GetZone(((uint32_t *)igi_ptr((uintptr_t)((human + 0x254)))),intValue2))));
     *uintPtr3 = 0;
     uintPtr3[1] = *zone;
     intValue2 = intValue2 + 1;

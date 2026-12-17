@@ -18,10 +18,10 @@
 void SymbolTable_Destroy(SymbolTable * arg1)
 {
   uint32_t * table = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  SymbolTable_Clear((SymbolTable *)(uintptr_t)(table));
-  Mem_Free((void *)(uintptr_t)(*table));
+  SymbolTable_Clear(((SymbolTable *)igi_ptr((uintptr_t)((table)))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*table)))));
   *table = 0;
-  Mem_Free((void *)(uintptr_t)(table));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((table)))));
   return;
 
 }

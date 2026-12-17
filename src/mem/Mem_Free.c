@@ -22,8 +22,8 @@ void Mem_Free(void * p)
 
   globalData_00942300 = globalData_00942300 + -1;
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((param - 4U & 0xfffffffc))));
-  List_Remove((Node *)(uintptr_t)(uintValue1));
-  crt_free((void *)(uintptr_t)(uintValue1));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((uintValue1)))));
+  crt_free(((void *)igi_ptr((uintptr_t)((uintValue1)))));
   return;
 
 }

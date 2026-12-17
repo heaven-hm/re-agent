@@ -20,7 +20,7 @@ void GraphNode_ParamsChanged(GraphNodeTask * n)
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
   uint32_t node;
 
-  node = Graph_GetNode((Graph *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((num + 0x14))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((num + 0x38))))));
+  node = Graph_GetNode(((Graph *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((num + 0x14)))))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((num + 0x38))))));
   Task_Nothing(num,node);
   return;
 

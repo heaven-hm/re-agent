@@ -19,12 +19,12 @@ void Direct3D_Shutdown(void)
 {
   Direct3D_RemoveRestoreCallback(Direct3D_RestoreVertexBuffers);
   AppMain_RemoveWinProcCallback(Direct3D_WinProcCB);
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadc4), (int)(globalData_00bcacec));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadc4), (int)(globalData_00bcade0));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00bcade8));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00bcad7c));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00bcadac));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00bcadc4));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadc4)))), (int)(globalData_00bcacec));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadc4)))), (int)(globalData_00bcade0));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00bcade8)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00bcad7c)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00bcadac)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00bcadc4)))));
   RenderMode_Delete((int)(globalData_005ca0e0));
   return;
 

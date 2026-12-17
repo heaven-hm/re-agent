@@ -19,6 +19,6 @@ Task * Cursor_New(void * arg1)
 {
   uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   Task_New(0,globalData_0057bc60,arg);
-  return (Task *)igi_guest_ptr((uint32_t)(0));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

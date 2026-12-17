@@ -18,7 +18,7 @@
 void GenericPhysicsObj_Create(PhysObj * o)
 {
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  GenericPhysicsObj_Init((PhysObj *)(uintptr_t)(object));
+  GenericPhysicsObj_Init(((PhysObj *)igi_ptr((uintptr_t)((object)))));
   return;
 
 }

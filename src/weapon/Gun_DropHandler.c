@@ -17,20 +17,20 @@
 
 void Gun_DropHandler(Gun * g, Task ** arg2)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   int32_t taskList2;
   int32_t * ptrVal2;
   uint32_t dynamic;
 
   taskList2 = Game_GetTaskList2();
-  ptrVal2 = (int32_t *)Game_GetTaskList2();
-  if (*ptrVal2 < *(int32_t *)(taskList2 + 4)) {
-    dynamic = Level_GetDynamic(group + 0x20,group + 0x70,*(uint32_t *)(group + 0x100),
-                                *(uint32_t *)(group + 0x144));
+  ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(Game_GetTaskList2())));
+  if (*ptrVal2 < *((int32_t *)igi_ptr((uintptr_t)((taskList2 + 4))))) {
+    dynamic = Level_GetDynamic(group + 0x20,group + 0x70,*((uint32_t *)igi_ptr((uintptr_t)((group + 0x100)))),
+                                *((uint32_t *)igi_ptr((uintptr_t)((group + 0x144)))));
     dynamic = GunPickup_New(dynamic);
     *out = dynamic;
-    *(uint8_t *)(group + 0xfc) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((group + 0xfc)))) = 1;
     return;
   }
   *out = 0;

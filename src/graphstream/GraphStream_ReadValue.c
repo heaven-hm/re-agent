@@ -21,38 +21,38 @@ void GraphStream_ReadValue(GraphStreamValue * v, void * arg2, int arg3)
   uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   uint32_t size = (uint32_t)(arg3);
   GraphStream_PeekByte((GraphStream *)(uintptr_t)(*vector));
-  switch(igi_float_bits(vector[4])) {
-  case 0u:
+  switch(vector[4]) {
+  case 0:
     GraphStream_ReadByte((GraphStream *)(uintptr_t)(*vector), (uint8_t *)(uintptr_t)(out));
     return;
-  case 1065353216u:
+  case 1:
     GraphStream_ReadByte((GraphStream *)(uintptr_t)(*vector), (uint8_t *)(uintptr_t)(out));
     return;
-  case 1073741824u:
+  case 2:
     GraphStream_ReadShort((GraphStream *)(uintptr_t)(*vector), (uint16_t *)(uintptr_t)(out));
     return;
-  case 1077936128u:
+  case 3:
     GraphStream_ReadShort((GraphStream *)(uintptr_t)(*vector), (uint16_t *)(uintptr_t)(out));
     return;
-  case 1082130432u:
+  case 4:
     GraphStream_ReadInt((GraphStream *)(uintptr_t)(*vector), (int *)(uintptr_t)(out));
     return;
-  case 1084227584u:
+  case 5:
     GraphStream_ReadInt((GraphStream *)(uintptr_t)(*vector), (int *)(uintptr_t)(out));
     return;
-  case 1086324736u:
+  case 6:
     GraphStream_ReadFloat((GraphStream *)(uintptr_t)(*vector), (float *)(uintptr_t)(out));
     return;
-  case 1088421888u:
+  case 7:
     GraphStream_ReadDouble((GraphStream *)(uintptr_t)(*vector), (double *)(uintptr_t)(out));
     return;
-  case 1090519040u:
+  case 8:
     GraphStream_ReadVec3d((GraphStream *)(uintptr_t)(*vector), (Vec3d *)(uintptr_t)(out));
     return;
-  case 1091567616u:
+  case 9:
     GraphStream_ReadString(*vector,out,size);
     return;
-  case 1092616192u:
+  case 10:
     GraphStream_ReadBlob((GraphStream *)(uintptr_t)(*vector), (void *)(uintptr_t)(out), (int)(size));
   }
   return;

@@ -18,7 +18,7 @@
 void QTaskList_Free(QTaskList * l)
 {
   uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  Mem_Free((void *)(uintptr_t)(length));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((length)))));
   return;
 
 }

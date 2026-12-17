@@ -19,13 +19,13 @@ void GameMaterial_LoadParameters(void)
 {
   int32_t intValue1;
 
-  intValue1 = Script_Load((const char *)(uintptr_t)(string_LOCAL_material_material_qsc_00538590));
+  intValue1 = Script_Load(((const char *)igi_ptr((uintptr_t)((string_LOCAL_material_material_qsc_00538590)))));
   if (intValue1 != 0) {
-    Script_Run((Script *)(uintptr_t)(intValue1));
-    Script_Free((Script *)(uintptr_t)(intValue1));
+    Script_Run(((Script *)igi_ptr((uintptr_t)((intValue1)))));
+    Script_Free(((Script *)igi_ptr((uintptr_t)((intValue1)))));
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_GameMaterial_LoadParameters_Cou_00538558), string_LOCAL_material_material_qsc_00538590);
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_GameMaterial_LoadParameters_Cou_00538558)))), string_LOCAL_material_material_qsc_00538590);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

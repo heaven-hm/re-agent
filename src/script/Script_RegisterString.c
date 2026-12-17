@@ -20,7 +20,7 @@ void Script_RegisterString(const char * arg1, char * buf, int arg3)
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t buffer = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((buf)))));
   uint32_t size = (uint32_t)(arg3);
-  Script_RegisterSymbol((const char *)(uintptr_t)(name), (void *)(uintptr_t)(Script_StringValue), (void *)(uintptr_t)(buffer), (int)(size), (int)(0), (int)(3), (int)(1));
+  Script_RegisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((void *)igi_ptr((uintptr_t)((Script_StringValue)))), ((void *)igi_ptr((uintptr_t)((buffer)))), (int)(size), (int)(0), (int)(3), (int)(1));
   return;
 
 }

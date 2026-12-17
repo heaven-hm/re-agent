@@ -17,23 +17,23 @@
 
 void MenuManager_FocusItem(MenuManager * mm, MenuWindow * arg2)
 {
-  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
-  int32_t item = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t intValue1;
   int32_t * ptrVal2;
 
   intValue1 = 0;
-  if (0 < *(int32_t *)(minimap + 0xbc)) {
-    ptrVal2 = (int32_t *)(minimap + 0x3c);
+  if (0 < *((int32_t *)igi_ptr((uintptr_t)((minimap + 0xbc))))) {
+    ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)((minimap + 0x3c))));
     while (*ptrVal2 != item) {
       intValue1 = intValue1 + 1;
       ptrVal2 = ptrVal2 + 1;
-      if (*(int32_t *)(minimap + 0xbc) <= intValue1) {
+      if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0xbc)))) <= intValue1) {
         return;
       }
     }
-    if (*(int32_t *)(minimap + 0xc0) != intValue1) {
-      MenuManager_SetFocus((MenuManager *)(uintptr_t)(minimap), (int)(intValue1));
+    if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0xc0)))) != intValue1) {
+      MenuManager_SetFocus(((MenuManager *)igi_ptr((uintptr_t)((minimap)))), (int)(intValue1));
       Sound_PlayName(string_menu_high_00539a70,0,0);
     }
   }

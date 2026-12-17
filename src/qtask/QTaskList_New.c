@@ -23,6 +23,6 @@ QTaskList * QTaskList_New(int arg1)
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(max * 4 + 8,4))));
   alloc[1] = max;
   *alloc = 0;
-  return (QTaskList *)alloc;
+  return ((QTaskList *)igi_ptr((uintptr_t)(alloc)));
 
 }

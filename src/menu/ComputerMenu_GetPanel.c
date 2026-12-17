@@ -20,6 +20,6 @@ Task * ComputerMenu_GetPanel(void)
   int32_t intValue1;
 
   intValue1 = ComputerMenu_Get2();
-  return (Task *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))))));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))))))));
 
 }

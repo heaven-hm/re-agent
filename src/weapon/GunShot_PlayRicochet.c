@@ -41,7 +41,7 @@ void GunShot_PlayRicochet(Vec3d * pos)
   random = Level_GetDynamic((&globalPointer_string_riccochet_1_0054083c)[frames]);
   frames = Sound_Play(random);
   if (frames != 0) {
-    Sound_SetPos((Task *)(uintptr_t)(frames), (Vec3d *)(uintptr_t)(position));
+    Sound_SetPos(((Task *)igi_ptr((uintptr_t)((frames)))), ((Vec3d *)igi_ptr((uintptr_t)((position)))));
   }
   globalData_00540834 = Flow_GetFrames();
   random = Game_GetRandom();

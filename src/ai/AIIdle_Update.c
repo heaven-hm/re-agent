@@ -18,6 +18,6 @@
 uint32_t AIIdle_Update(uint32_t param1)
 {
   Debug_Log(param1,0xffffffff,&globalData_00541ba4);
-  HumanAI_LevelAim((HumanAI *)(uintptr_t)(param1));
+  HumanAI_LevelAim(((HumanAI *)igi_ptr((uintptr_t)((param1)))));
   return 0;
 }

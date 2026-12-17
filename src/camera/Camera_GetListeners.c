@@ -17,6 +17,6 @@
 
 QTaskList * Camera_GetListeners(void)
 {
-  return (QTaskList *)igi_guest_ptr((uint32_t)(globalData_00a54690));
+  return ((QTaskList *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a54690)))));
 
 }

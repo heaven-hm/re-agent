@@ -19,7 +19,7 @@ int LocalDevice_Delete(int arg1, const char * arg2)
 {
   uint32_t dev = (uint32_t)(arg1);
   uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  crt_remove((const char *)(uintptr_t)(path));
+  crt_remove(((const char *)igi_ptr((uintptr_t)((path)))));
   return (int)(0);
 
 }

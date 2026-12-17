@@ -30,24 +30,24 @@ void QscGen_Expression(void * f, Expr * e)
     return;
   }
   do {
-    switch(igi_float_bits(*entry)) {
-    case 1065353216u:
+    switch(*entry) {
+    case 1:
       QscGen_WriteOpcode((int)(2), (void *)(uintptr_t)(filePtr));
       QscGen_WriteInt((void *)(uintptr_t)(filePtr), (int)(*(uint32_t *)(entry + 8)));
       QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
       return;
-    case 1073741824u:
+    case 2:
       QscGen_WriteOpcode((int)(7), (void *)(uintptr_t)(filePtr));
       QscGen_WriteString((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(*(uint32_t *)(entry + 8)));
       QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
       return;
-    case 1077936128u:
+    case 3:
       QscGen_WriteOpcode((int)(5), (void *)(uintptr_t)(filePtr));
       QscGen_WriteFloat(filePtr,*(uint32_t *)(entry + 8),*(uint32_t *)(entry + 0xc));
       QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
       return;
-    case 1082130432u:
-    case 1084227584u:
+    case 4:
+    case 5:
       QscGen_WriteOpcode((int)(0xb), (void *)(uintptr_t)(filePtr));
       QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(*(uint32_t *)(entry + 0x10)));
       QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
@@ -100,13 +100,13 @@ void QscGen_Expression(void * f, Expr * e)
       QscGen_WriteText((void *)(uintptr_t)(uintValue4), (const char *)(uintptr_t)(&globalData_005479e8));
       QscGen_WriteNewline((void *)(uintptr_t)(uintValue4));
       return;
-    case 1086324736u:
+    case 6:
       entry = *(uint8_t **)(entry + 8);
       if (entry == (uint8_t *)0x0) {
         return;
       }
       break;
-    case 1088421888u:
+    case 7:
       ((uint32_t (*)())QscGen_Expression)(filePtr,*(uint32_t *)(entry + 8));
       QscGen_WriteOpcode((int)(0x15), (void *)(uintptr_t)(filePtr));
       QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalData_00547a38), (const void *)(uintptr_t)(*(uint32_t *)(entry + 0x1c)));
@@ -125,7 +125,7 @@ void QscGen_Expression(void * f, Expr * e)
       QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(&globalData_005479e8));
       QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
       return;
-    case 1090519040u:
+    case 8:
       if (*(int32_t *)(entry + 0x18) != 0) {
         ((uint32_t (*)())QscGen_Expression)(filePtr,*(int32_t *)(entry + 0x18));
       }
@@ -137,22 +137,22 @@ void QscGen_Expression(void * f, Expr * e)
         ((uint32_t (*)())QscGen_Expression)(filePtr,*(int32_t *)(entry + 0x1c));
       }
       switch(entry[1]) {
-      case 1065353216u:
+      case 1:
         uintValue4 = 0x19;
         break;
-      case 1073741824u:
+      case 2:
         uintValue4 = 0x1a;
         break;
-      case 1077936128u:
+      case 3:
         uintValue4 = 0x2b;
         break;
-      case 1082130432u:
+      case 4:
         uintValue4 = 0x2c;
         break;
-      case 1084227584u:
+      case 5:
         uintValue4 = 0x1b;
         break;
-      case 1086324736u:
+      case 6:
         uintValue4 = 0x1c;
         break;
       default:
@@ -160,13 +160,13 @@ void QscGen_Expression(void * f, Expr * e)
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
-      case 1090519040u:
+      case 8:
         uintValue4 = 0x20;
         break;
-      case 1091567616u:
+      case 9:
         uintValue4 = 0x21;
         break;
-      case 1092616192u:
+      case 10:
         uintValue4 = 0x1f;
         break;
       case 0xb:

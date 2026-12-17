@@ -23,7 +23,7 @@ void FadeOutStart_Draw(FadeOut * f)
   *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec74 + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec74 + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec74 + 0x28)))) = 0;
-  FadeOut_SetRect((FadeOut *)(uintptr_t)(filePtr));
+  FadeOut_SetRect(((FadeOut *)igi_ptr((uintptr_t)((filePtr)))));
   return;
 
 }

@@ -25,7 +25,7 @@ void QCube_Shutdown(void)
   TaskEvent_Free(0x12);
   TaskEvent_Free(globalData_00548441);
   TaskEvent_Free(globalData_00548440);
-  Mem_Free((void *)(uintptr_t)(globalData_00b16c98));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((globalData_00b16c98)))));
   globalData_00b16c98 = 0;
   return;
 

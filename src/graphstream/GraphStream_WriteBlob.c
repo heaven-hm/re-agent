@@ -20,8 +20,8 @@ char GraphStream_WriteBlob(GraphStream * s, const void * arg2, int arg3)
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   uint32_t size = (uint32_t)(arg3);
-  GraphStream_WriteUByte((GraphStream *)(uintptr_t)(text), (uint8_t)(10));
-  GraphStream_WriteInt((GraphStream *)(uintptr_t)(text), (int)(size));
+  GraphStream_WriteUByte(((GraphStream *)igi_ptr((uintptr_t)((text)))), (uint8_t)(10));
+  GraphStream_WriteInt(((GraphStream *)igi_ptr((uintptr_t)((text)))), (int)(size));
   File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((text + 4)))));
   File_Write(*((uint32_t *)igi_ptr((uintptr_t)((text + 4)))),data,size);
   return (char)(1);

@@ -18,7 +18,7 @@
 void Display_EndFrame(void)
 {
   Scene_DrawAll();
-  Display_RunCallbacks((DisplayCallback *)(uintptr_t)(globalData_00bcadfc));
+  Display_RunCallbacks(((DisplayCallback *)igi_ptr((uintptr_t)((globalData_00bcadfc)))));
   return;
 
 }

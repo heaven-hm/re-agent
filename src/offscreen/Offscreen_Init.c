@@ -19,7 +19,7 @@ void Offscreen_Init(void)
 {
   uint32_t openMethod;
 
-  globalData_006e5bb8 = RenderMode_Create((const char *)(uintptr_t)(string_OffscreenBuffer_00543b00));
+  globalData_006e5bb8 = RenderMode_Create(((const char *)igi_ptr((uintptr_t)((string_OffscreenBuffer_00543b00)))));
   openMethod = Display_GetOpenMethod();
   RenderMode_SetMethod(globalData_006e5bb8,openMethod);
   openMethod = Display_GetCloseMethod();

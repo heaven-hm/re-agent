@@ -21,7 +21,7 @@ void SoundList_Add(SoundList * arg1, int arg2, int arg3, Sound * s)
   int32_t key1 = (int32_t)(arg2);
   uint32_t key2 = (uint32_t)(arg3);
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  List_AddTail((List *)(uintptr_t)(lists + key1 * 0xc), (Node *)(uintptr_t)(text));
+  List_AddTail(((List *)igi_ptr((uintptr_t)((lists + key1 * 0xc)))), ((Node *)igi_ptr((uintptr_t)((text)))));
   *((int32_t *)igi_ptr((uintptr_t)((text + 8)))) = key1;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0xc)))) = key2;
   return;

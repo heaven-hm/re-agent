@@ -25,7 +25,7 @@ void KnifeStab_Init(void)
   _globalData_0053fe84 = ((uint32_t)(((uint64_t)(globalData_0053fe84_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
   type = Weapon_GetFireEvent(KnifeStab_Fire);
   TaskType_SetHandler(_globalData_0053fe84 & 0xffff,type);
-  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_KNIFESTAB_0053fe88), (int)(_globalData_0053fe84 & 0xffff));
+  Script_RegisterConstant(((const char *)igi_ptr((uintptr_t)((string_TASKTYPE_KNIFESTAB_0053fe88)))), (int)(_globalData_0053fe84 & 0xffff));
   return;
 
 }

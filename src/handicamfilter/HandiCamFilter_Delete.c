@@ -18,8 +18,8 @@
 void HandiCamFilter_Delete(HandiCamFilter * t)
 {
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  Sprite_Free((Sprite *)(uintptr_t)(task + 0x34));
-  Sprite_Delete((Sprite *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x30))))));
+  Sprite_Free(((Sprite *)igi_ptr((uintptr_t)((task + 0x34)))));
+  Sprite_Delete(((Sprite *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x30)))))))));
   return;
 
 }

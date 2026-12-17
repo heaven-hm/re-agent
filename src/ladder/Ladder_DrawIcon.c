@@ -24,7 +24,7 @@ void Ladder_DrawIcon(Ladder * l, Task ** arg2)
   intValue1 = *human;
   Display_GetMode();
   Display_GetMode();
-  StatusScreen_DrawActionIcon((StatusScreen *)(uintptr_t)(intValue1), (void *)(uintptr_t)(intValue1 + 0x494));
+  StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((intValue1)))), ((void *)igi_ptr((uintptr_t)((intValue1 + 0x494)))));
   return;
 
 }

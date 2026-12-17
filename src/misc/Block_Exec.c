@@ -27,8 +27,8 @@ void Block_Exec(Block * b)
 
   intValue4 = *(int32_t *)(valueB + 8);
   while (intValue4 - 1U < 7) {
-    switch(igi_float_bits(intValue4 - 1U)) {
-    case 0u:
+    switch(intValue4 - 1U) {
+    case 0:
       ptrVal1 = (int32_t *)**(int32_t **)(valueB + 0xc);
       ptrVal6 = *(int32_t **)(valueB + 0xc);
       if (ptrVal1 == (int32_t *)0x0) {
@@ -41,7 +41,7 @@ void Block_Exec(Block * b)
         ptrVal6 = ptrVal5;
       } while (ptrVal1 != (int32_t *)0x0);
       return;
-    case 1065353216u:
+    case 1:
       intValue4 = Expr_EvalInt((Expr *)(uintptr_t)(*(uint32_t *)(valueB + 0xc)));
       if (intValue4 == 0) {
         uintPtr2 = *(uint32_t **)(valueB + 0x14);
@@ -64,9 +64,9 @@ void Block_Exec(Block * b)
       }
       intValue4 = *(int32_t *)(valueB + 8);
       break;
-    case 1073741824u:
+    case 2:
       goto switchTable_004bfa94_caseD_2;
-    case 1077936128u:
+    case 3:
       intValue4 = Expr_EvalInt((Expr *)(uintptr_t)(*(uint32_t *)(valueB + 0xc)));
       if (intValue4 == 0) {
         return;
@@ -76,9 +76,9 @@ void Block_Exec(Block * b)
         intValue4 = Expr_EvalInt((Expr *)(uintptr_t)(*(uint32_t *)(valueB + 0xc)));
       } while (intValue4 != 0);
       return;
-    case 1082130432u:
+    case 4:
       goto switchTable_004bfa94_caseD_4;
-    case 1084227584u:
+    case 5:
       intValue4 = *(int32_t *)(valueB + 0xc);
       while( true ) {
         if (intValue4 != 0) {
@@ -90,7 +90,7 @@ void Block_Exec(Block * b)
         intValue4 = *(int32_t *)(valueB + 0x14);
       }
       return;
-    case 1086324736u:
+    case 6:
       if (*(int32_t *)(valueB + 0xc) == 0) {
         return;
       }

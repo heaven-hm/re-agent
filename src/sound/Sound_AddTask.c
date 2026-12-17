@@ -18,7 +18,7 @@
 void Sound_AddTask(Task * t)
 {
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  QTaskList_Add((QTaskList *)(uintptr_t)(globalData_00a5e60c), (void *)(uintptr_t)(task));
+  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a5e60c)))), ((void *)igi_ptr((uintptr_t)((task)))));
   return;
 
 }

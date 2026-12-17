@@ -27,11 +27,11 @@ void BoneMagicObj_ReadArgs(BoneMagicObj * o, BoneScriptArgs * a)
   intValue1 = valueA[2];
   uintPtr2 = ((uint16_t *)igi_ptr((uintptr_t)(*valueA)));
   valueA[2] = intValue1 + 1;
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((valueA[1])))), (int)(intValue1));
   *uintPtr2 = argInt;
   intValue1 = valueA[2];
   valueA[2] = intValue1 + 1;
-  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1));
+  argInt2 = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((valueA[1])))), (int)(intValue1));
   *((uint32_t *)igi_ptr((uintptr_t)((uintPtr2 + 2)))) = argInt2;
   return;
 

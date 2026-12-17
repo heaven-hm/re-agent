@@ -17,14 +17,14 @@
 
 void WeaponConfigContainer_Create(WeaponConfigContainer * c)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   char charValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;
   char * charPtr4;
   char * charPtr5;
 
-  *(uint8_t *)(count + 0x20) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x20)))) = 0;
   uintValue2 = 0xffffffff;
   charPtr4 = (char *)&globalData_005690f0;
   do {
@@ -37,9 +37,9 @@ void WeaponConfigContainer_Create(WeaponConfigContainer * c)
   } while (charValue1 != '\0');
   uintValue2 = ~uintValue2;
   charPtr4 = charPtr5 + -uintValue2;
-  charPtr5 = (char *)(count + 0x21);
+  charPtr5 = ((char *)igi_ptr((uintptr_t)((count + 0x21))));
   for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;
+    *((uint32_t *)igi_ptr((uintptr_t)(charPtr5))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr4)));
     charPtr4 = charPtr4 + 4;
     charPtr5 = charPtr5 + 4;
   }

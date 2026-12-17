@@ -29,7 +29,7 @@ char SoundHandle_IsPlaying(const SoundHandle * h)
         if (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))) == 0) {
           return (char)(1);
         }
-        playing = Voice_IsPlaying((Voice *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c))))));
+        playing = Voice_IsPlaying(((Voice *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))))))));
         return (char)(playing);
       }
       intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 4))));

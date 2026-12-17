@@ -24,16 +24,16 @@ void Qvm_OpPush(Qvm * vm)
   charValue1 = *((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5]))));
   uintValue2 = *(uint32_t *)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) + 1);
   if (charValue1 == '\x02') {
-    Qvm_PushInt((Qvm *)(uintptr_t)(virtualMachine), (int)(uintValue2));
+    Qvm_PushInt(((Qvm *)igi_ptr((uintptr_t)((virtualMachine)))), (int)(uintValue2));
     virtualMachine[5] = virtualMachine[5] + 5;
     return;
   }
   if (charValue1 == '\x06') {
-    Qvm_PushAddress((Qvm *)(uintptr_t)(virtualMachine), (int)(uintValue2));
+    Qvm_PushAddress(((Qvm *)igi_ptr((uintptr_t)((virtualMachine)))), (int)(uintValue2));
     virtualMachine[5] = virtualMachine[5] + 5;
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_Internal_error_00547c20));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Internal_error_00547c20)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

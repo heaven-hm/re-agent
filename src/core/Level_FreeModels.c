@@ -17,7 +17,7 @@
 
 void Level_FreeModels(void)
 {
-  ModelFile_Free((ModelFile *)(uintptr_t)(globalData_00a70c94));
+  ModelFile_Free(((ModelFile *)igi_ptr((uintptr_t)((globalData_00a70c94)))));
   return;
 
 }

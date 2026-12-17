@@ -52,39 +52,39 @@ void HumanPlayer_SetWeaponAnim(HumanPlayer * h, int arg2)
     return;
   }
   get = Weapon_GetType((void *)(uintptr_t)(get));
-  switch(igi_float_bits(anim)) {
-  case 1065353216u:
-  case 1091567616u:
+  switch(anim) {
+  case 1:
+  case 9:
     intValue7 = *(int32_t *)(get + 0x67c);
     intValue8 = *(int32_t *)(get + 0x694);
     uintValue5 = 1;
     uintValue6 = 1;
     break;
-  case 1073741824u:
+  case 2:
     intValue7 = *(int32_t *)(get + 0x680);
     intValue8 = *(int32_t *)(get + 0x698);
     uintValue5 = 1;
     uintValue6 = 1;
     break;
-  case 1077936128u:
+  case 3:
     intValue7 = *(int32_t *)(get + 0x680);
     intValue8 = *(int32_t *)(get + 0x69c);
     uintValue5 = 1;
     uintValue6 = 1;
     break;
-  case 1082130432u:
+  case 4:
     intValue7 = *(int32_t *)(get + 0x67c);
     intValue8 = *(int32_t *)(get + 0x6a0);
     uintValue5 = 1;
     uintValue6 = 1;
     break;
-  case 1084227584u:
+  case 5:
     intValue7 = *(int32_t *)(get + 0x67c);
     intValue8 = *(int32_t *)(get + 0x6a4);
     uintValue5 = 1;
     uintValue6 = 1;
     break;
-  case 1086324736u:
+  case 6:
     intValue7 = *(int32_t *)(get + 0x684);
     intValue8 = *(int32_t *)(get + 0x6a8);
     localVar_10 = 0;
@@ -94,11 +94,11 @@ void HumanPlayer_SetWeaponAnim(HumanPlayer * h, int arg2)
     ticksPerFrame = (long double)BoneObj_GetTicksPerFrame();
     localVar_8 = (float)(ticksPerFrame * (long double)(float)(floatValue9 * (long double)0.175) * (long double)30.0);
     break;
-  case 1088421888u:
+  case 7:
     intValue7 = *(int32_t *)(get + 0x690);
     intValue8 = *(int32_t *)(get + 0x6ac);
     goto label_004139c0;
-  case 1090519040u:
+  case 8:
     intValue2 = *(int32_t *)(uintptr_t)(int64_t)((human + 0x4e8));
     if (intValue2 == 0) {
       intValue7 = *(int32_t *)(get + 0x684);
@@ -113,7 +113,7 @@ void HumanPlayer_SetWeaponAnim(HumanPlayer * h, int arg2)
       intValue8 = *(int32_t *)(get + 0x6a8);
     }
     goto label_004139c0;
-  case 1092616192u:
+  case 10:
     intValue7 = *(int32_t *)(get + 0x67c);
     intValue8 = *(int32_t *)(get + 0x694);
     uintValue5 = 1;

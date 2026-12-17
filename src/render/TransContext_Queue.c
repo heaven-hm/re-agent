@@ -30,7 +30,7 @@ void TransContext_Queue(const TransContext * ctx)
     context = context + 1;
     uintPtr3 = uintPtr3 + 1;
   }
-  RenderQueue_Add((int)(globalData_00bcabe0 + -1), (void *)(uintptr_t)(alloc));
+  RenderQueue_Add((int)(globalData_00bcabe0 + -1), ((void *)igi_ptr((uintptr_t)((alloc)))));
   return;
 
 }

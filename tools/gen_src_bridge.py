@@ -90,42 +90,60 @@ def is_pointer_ctype(ctype: str) -> bool:
     return "*" in t or t in PTR_TYPES
 
 
-def is_safe_scalar_or_ptr_ctype(ctype: str, allow_void: bool = False) -> bool:
-    t = re.sub(r"\b(?:const|volatile)\b", "", ctype).strip()
-    if t == "void":
-        return allow_void
-    if "*" in t:
-        base = t.replace("*", "").replace("struct", " ").replace("union", " ")
-        base = re.sub(r"\s+", " ", base).strip()
-        # Recovered IGI-RE signatures use typed pointers to named structs and
-        # typedefs; the bridge passes them as 32-bit guest pointer slots.
-        return base == "void" or base in SAFE_SCALARS or bool(re.fullmatch(r"[A-Za-z_]\w*", base))
-    return t in SAFE_SCALARS or t in SAFE_PTR_TYPEDEFS
-
-
-def canonical_abi_ctype(ctype: str) -> str:
-    t = re.sub(r"\b(?:const|volatile)\b", "", ctype).strip()
-    if t == "void":
-        return "void"
-    if is_pointer_ctype(t):
-        return "uintptr_t"
+def canonical_scalar_ctype(ctype: str) -> str | None:
+    t = re.sub(r"\b(?:const|volatile)\b", " ", ctype)
+    t = re.sub(r"\s+", " ", t).strip()
     if t in ("bool", "_Bool"):
         return "_Bool"
     if t in ("uint8_t", "BYTE", "unsigned char"):
         return "uint8_t"
     if t in ("int8_t", "char", "CHAR", "sbyte", "signed char"):
         return "int8_t"
-    if t in ("uint16_t", "WORD", "WCHAR", "ATOM", "unsigned short"):
+    if t in ("uint16_t", "WORD", "WCHAR", "ATOM", "unsigned short", "unsigned short int"):
         return "uint16_t"
-    if t in ("int16_t", "short", "signed short"):
+    if t in ("int16_t", "short", "short int", "signed short", "signed short int"):
         return "int16_t"
-    if t in ("uint64_t", "unsigned long long"):
+    if t in ("uint64_t", "unsigned long long", "unsigned long long int"):
         return "uint64_t"
-    if t in ("int64_t", "long long"):
+    if t in ("int64_t", "long long", "long long int", "signed long long", "signed long long int"):
         return "int64_t"
-    if t in ("int32_t", "int", "signed", "BOOL", "LONG", "errno_t", "HRESULT", "LRESULT", "LPARAM"):
+    if t in ("int32_t", "int", "signed", "signed int", "BOOL", "LONG", "errno_t",
+             "HRESULT", "LRESULT", "LPARAM", "LCID", "MMRESULT", "MCIERROR"):
         return "int32_t"
-    return "uint32_t"
+    if t in ("uint32_t", "unsigned", "unsigned int", "DWORD", "UINT", "ULONG",
+             "COLORREF", "WPARAM"):
+        return "uint32_t"
+    return None
+
+
+def is_safe_scalar_or_ptr_ctype(ctype: str, allow_void: bool = False) -> bool:
+    t = re.sub(r"\b(?:const|volatile)\b", " ", ctype)
+    t = re.sub(r"\s+", " ", t).strip()
+    if t == "void":
+        return allow_void
+    if "*" in t:
+        base = t.replace("*", "")
+        base = re.sub(r"\b(?:struct|union|enum)\b", " ", base)
+        base = re.sub(r"\s+", " ", base).strip()
+        if base == "void" or canonical_scalar_ctype(base) is not None:
+            return True
+        # Recovered IGI-RE signatures use typed pointers to named structs and
+        # typedefs; the bridge passes them as 32-bit guest pointer slots.
+        if base in ("long", "unsigned long", "long long", "unsigned long long",
+                    "size_t", "ssize_t", "intptr_t", "uintptr_t"):
+            return False
+        return bool(re.fullmatch(r"[A-Za-z_]\w*", base))
+    return canonical_scalar_ctype(t) is not None or t in SAFE_PTR_TYPEDEFS
+
+
+def canonical_abi_ctype(ctype: str) -> str:
+    t = re.sub(r"\b(?:const|volatile)\b", " ", ctype)
+    t = re.sub(r"\s+", " ", t).strip()
+    if t == "void":
+        return "void"
+    if is_pointer_ctype(t):
+        return "uintptr_t"
+    return canonical_scalar_ctype(t) or "uint32_t"
 
 
 def build_caller_reads_eax_set(funcs: dict, an: Analyzer) -> set[int]:
@@ -207,11 +225,39 @@ def x86_zeros_eax_before_all_rets(fn) -> bool:
     return True
 
 
+def is_zero_expr(expr: str) -> bool:
+    """True if a return expression is zero even through generated casts/helpers."""
+    zeroes = ("", "0", "0x0", "0u", "0U", "false", "NULL")
+    e = expr.strip()
+    while e:
+        if e in zeroes:
+            return True
+        if e.startswith("("):
+            close = matching_paren(e, 0)
+            if close == len(e) - 1:
+                e = e[1:-1].strip()
+                continue
+            if close > 0 and is_type_cast(e[1:close]):
+                rest = e[close + 1:].strip()
+                if rest:
+                    e = rest
+                    continue
+        m = re.match(r"(?:igi_ptr|igi_guest_ptr)\s*\(", e)
+        if m:
+            op = e.find("(", m.start())
+            close = matching_paren(e, op)
+            if close == len(e) - 1:
+                e = e[op + 1:close].strip()
+                continue
+        return False
+    return True
+
+
 def body_only_returns_zero(body: str) -> bool:
     rets = re.findall(r"\breturn\b([^;]*);", body)
     if not rets:
         return True
-    return all(r.strip() in ("", "0", "0x0", "0u", "0U", "false", "NULL") for r in rets)
+    return all(is_zero_expr(r) for r in rets)
 
 
 def return_mask_for(ctype: str, fn_mask: str, is_inferred_void: bool = False) -> int:
@@ -292,11 +338,16 @@ def wrap_guest_pointer_casts(body: str) -> str:
                 and not operand.startswith(('"', "'", "&", "igi_ptr(", "((", "(void *)igi_ptr"))
                 and not re.fullmatch(r"\(uintptr_t\)\(int64_t\)\(.*\)", operand)
             ):
-                # Unwrap redundant `(uintptr_t)(int64_t)` if present
+                # Unwrap an explicit `(uintptr_t)` cast so the wrapper emits a
+                # single guest-pointer conversion rather than a nested one.
                 inner = operand
                 m_up = re.fullmatch(r"\(\s*uintptr_t\s*\)\s*\(\s*int64_t\s*\)\s*(.+)", inner, re.S)
                 if m_up:
                     inner = m_up.group(1).strip()
+                else:
+                    m_ptr = re.match(r"\(\s*uintptr_t\s*\)\s*(.+)$", inner, re.S)
+                    if m_ptr:
+                        inner = m_ptr.group(1).strip()
                 replacement = f"({cast_str}{prefix}{inner})))"
                 body = body[:open_idx] + replacement + body[op_end:]
                 # Continue inside the wrapped operand to reach nested casts.
@@ -385,7 +436,7 @@ def parse_src_signature(path: Path):
 
 
 def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], body: str,
-                     evidence: dict | None = None) -> tuple[bool, str]:
+                     evidence: dict | None = None, relaxed_verified: bool = False) -> tuple[bool, str]:
     """Check the recovered C body for host/guest pointer and ABI hazards.
 
     `evidence` (when given) receives structured details about the primary
@@ -483,14 +534,27 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
         dm = re.match(r"^(?P<t>[A-Za-z_][\w\s\*]*?)\s*(?P<n>[A-Za-z_]\w*)\s*(?:\[[^\]]*\])?;$", s)
         if dm and is_pointer_ctype(dm.group("t")):
             ptr_locals.add(dm.group("n"))
+    pointer_names = set(ptr_locals)
+    for ptype, pn in params:
+        if is_pointer_ctype(ptype) or param_used_as_pointer(body, pn):
+            pointer_names.add(pn)
     for pname in sorted(ptr_locals):
         for am in re.finditer(rf"(?m)^\s+{re.escape(pname)}\s*=\s*([^;]+);", body):
             rhs = am.group(1).strip()
-            if not (rhs.startswith(("&", "\"", "igi_ptr(")) or rhs in ptr_locals
-                    or re.fullmatch(r"\([^)]*\*[^)]*\)\s*igi_ptr\(.*", rhs)
+            if (rhs.startswith(("&", "\"", "igi_ptr(")) or rhs in ptr_locals
+                    or re.fullmatch(r"\([^)]*\*[^)]*\)\s*igi_ptr\(.*", rhs, re.S)
+                    or re.fullmatch(r"\([^)]*\*\s*\)\s*(?:0[xX]?0[uUlL]*|NULL)", rhs, re.S)
                     or rhs in ("0", "0x0", "NULL")):
-                return fail("implicit-int-to-ptr-assign", f"{pname} = {rhs}",
-                            local=pname, expression=rhs[:120])
+                continue
+            # Pointer copies/arithmetic were previously rejected.  Allow them
+            # only for functions verified against the US retail executable.
+            if relaxed_verified and (
+                    rhs in pointer_names
+                    or (re.fullmatch(r"\w+\s*(?:\+|-)\s*.+", rhs, re.S)
+                        and re.match(r"\w+", rhs).group(0) in pointer_names)):
+                continue
+            return fail("implicit-int-to-ptr-assign", f"{pname} = {rhs}",
+                        local=pname, expression=rhs[:120])
     return True, "ok"
 
 
@@ -596,6 +660,17 @@ def main() -> int:
     parsed_count = len(parsed_by_path)
     verified_addr_count = 0
 
+    relaxed_verified: set[int] = set()
+    verified_path = root / "tools" / "us_verified_catalog.txt"
+    if verified_path.is_file():
+        for raw in verified_path.read_text().splitlines():
+            raw = raw.split("#", 1)[0].strip().split()
+            if raw:
+                try:
+                    relaxed_verified.add(int(raw[0], 16))
+                except ValueError:
+                    pass
+
     for p in all_src_files:
         info = parsed_by_path.get(p)
         if not info:
@@ -646,7 +721,9 @@ def main() -> int:
             reject(p, "abi", r_bin, ev_bin)
             continue
         ev_src: dict = {}
-        ok_src, r_src = src_body_is_safe(row, ret_type, params, body, ev_src)
+        safe_body = wrap_guest_pointer_casts(body)
+        ok_src, r_src = src_body_is_safe(row, ret_type, params, safe_body, ev_src,
+                                         relaxed_verified=(addr in relaxed_verified))
         if not ok_src:
             reject(p, "safety", r_src, ev_src)
             continue
@@ -724,13 +801,13 @@ def main() -> int:
             callee = m.group(1)
             if callee in active_set:
                 if callee in parsed_by_name:
+                    # Direct active-to-active C calls use the same host-pointer
+                    # convention as generated entry wrappers: pointer parameters
+                    # arrive as g_mem host pointers and are converted back with
+                    # igi_guest_addr/igi_ptr inside the callee, and pointer
+                    # returns keep the guest address in their low 32 bits
+                    # (g_mem is 4 GiB aligned). Only arity must match.
                     _, c_ret, c_params, _ = parsed_by_name[callee]
-                    if is_pointer_ctype(c_ret) or any(is_pointer_ctype(pt) for pt, _ in c_params):
-                        return False, {
-                            "subreason": "active-callee-pointer-abi",
-                            "callee": callee,
-                            "callee_ret": c_ret,
-                        }
                     close = matching_paren(body, m.end() - 1)
                     if close > 0:
                         args_str = body[m.end() : close].strip()

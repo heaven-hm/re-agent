@@ -19,7 +19,7 @@ int Resource_CompareTime(const int * a, const int * b)
 {
   uint32_t valueA = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
   uint32_t valueB = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
-  File_CompareTime((const FILETIME *)(uintptr_t)(valueA), (const FILETIME *)(uintptr_t)(valueB));
+  File_CompareTime(((const FILETIME *)igi_ptr((uintptr_t)((valueA)))), ((const FILETIME *)igi_ptr((uintptr_t)((valueB)))));
   return (int)(0);
 
 }

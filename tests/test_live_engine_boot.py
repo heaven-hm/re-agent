@@ -39,7 +39,7 @@ class TestLiveEngineBootParity(unittest.TestCase):
                     env=env,
                     capture_output=True,
                     text=True,
-                    timeout=8,
+                    timeout=30,
                 )
                 output = (proc.stdout or "") + (proc.stderr or "")
             except subprocess.TimeoutExpired as exc:

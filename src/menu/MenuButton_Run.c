@@ -18,7 +18,7 @@
 void MenuButton_Run(MenuButton * mb)
 {
   int32_t messageBox = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mb)))));
-  MenuWindow_HitTest((MenuWindow *)(uintptr_t)(messageBox), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x20))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x24))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x28))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x2c))))), (int *)(uintptr_t)(0), (int *)(uintptr_t)(0));
+  MenuWindow_HitTest(((MenuWindow *)igi_ptr((uintptr_t)((messageBox)))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x20))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x24))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x28))))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x2c))))), ((int *)igi_ptr((uintptr_t)((0)))), ((int *)igi_ptr((uintptr_t)((0)))));
   return;
 
 }

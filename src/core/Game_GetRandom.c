@@ -17,6 +17,6 @@
 
 Random * Game_GetRandom(void)
 {
-  return (Random *)igi_guest_ptr((uint32_t)(globalData_0057babc + 0x2c));
+  return ((Random *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057babc + 0x2c)))));
 
 }

@@ -27,7 +27,7 @@ int32_t Device_Find(char * path)
   intValue4 = 1;
   _Str1 = &globalData_009437b8;
   do {
-    if (*(int32_t *)(_Str1 + -0x24) != 0) {
+    if (*((int32_t *)igi_ptr((uintptr_t)((_Str1 + -0x24)))) != 0) {
       uintValue3 = 0xffffffff;
       charPtr5 = _Str1;
       do {

@@ -21,7 +21,7 @@ BlendSource * BoneObj_NewParentSource(Bone * arg1)
   uint32_t allocBlendSource;
 
   allocBlendSource = BoneObj_AllocBlendSource();
-  BoneObj_SetBlendSource((BlendSource *)(uintptr_t)(allocBlendSource), (void *)(uintptr_t)(0), (void *)(uintptr_t)(BoneObj_ParentOrientationCB), (void *)(uintptr_t)(0), (void *)(uintptr_t)(0), (void *)(uintptr_t)(bone));
-  return (BlendSource *)igi_guest_ptr((uint32_t)(allocBlendSource));
+  BoneObj_SetBlendSource(((BlendSource *)igi_ptr((uintptr_t)((allocBlendSource)))), ((void *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((BoneObj_ParentOrientationCB)))), ((void *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((bone)))));
+  return ((BlendSource *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(allocBlendSource)))));
 
 }

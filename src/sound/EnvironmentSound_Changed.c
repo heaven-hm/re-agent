@@ -18,7 +18,7 @@
 void EnvironmentSound_Changed(EnvSound * t)
 {
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  EnvironmentSound_Reset((EnvSound *)(uintptr_t)(task));
+  EnvironmentSound_Reset(((EnvSound *)igi_ptr((uintptr_t)((task)))));
   return;
 
 }

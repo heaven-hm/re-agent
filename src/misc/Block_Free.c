@@ -25,8 +25,8 @@ void Block_Free(Block * b)
   int32_t * ptrVal5;
 
   if (valueB != 0) {
-    switch(igi_float_bits(*(uint32_t *)(valueB + 8))) {
-    case 1065353216u:
+    switch(*(uint32_t *)(valueB + 8)) {
+    case 1:
       ptrVal5 = (int32_t *)**(int32_t **)(valueB + 0xc);
       ptrVal4 = *(int32_t **)(valueB + 0xc);
       if (ptrVal5 != (int32_t *)0x0) {
@@ -41,7 +41,7 @@ void Block_Free(Block * b)
         return;
       }
       break;
-    case 1073741824u:
+    case 2:
       Expr_Free((Expr *)(uintptr_t)(*(uint32_t *)(valueB + 0xc)));
       ((uint32_t (*)())Block_Free)(*(uint32_t *)(valueB + 0x10));
       uintPtr2 = *(uint32_t **)(valueB + 0x14);
@@ -62,17 +62,17 @@ void Block_Free(Block * b)
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
-    case 1082130432u:
+    case 4:
       Expr_Free((Expr *)(uintptr_t)(*(uint32_t *)(valueB + 0xc)));
       ((uint32_t (*)())Block_Free)(*(uint32_t *)(valueB + 0x10));
       Mem_Free((void *)(uintptr_t)(valueB));
       return;
-    case 1084227584u:
+    case 5:
       Expr_Free((Expr *)(uintptr_t)(*(uint32_t *)(valueB + 0xc)));
       ((uint32_t (*)())Block_Free)(*(uint32_t *)(valueB + 0x10));
       Mem_Free((void *)(uintptr_t)(valueB));
       return;
-    case 1086324736u:
+    case 6:
       if (*(int32_t *)(valueB + 0xc) != 0) {
         Expr_Free((Expr *)(uintptr_t)(*(int32_t *)(valueB + 0xc)));
       }
@@ -86,7 +86,7 @@ void Block_Free(Block * b)
         return;
       }
       break;
-    case 1088421888u:
+    case 7:
       if (*(int32_t *)(valueB + 0xc) != 0) {
         Expr_Free((Expr *)(uintptr_t)(*(int32_t *)(valueB + 0xc)));
         Mem_Free((void *)(uintptr_t)(valueB));

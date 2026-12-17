@@ -26,24 +26,24 @@ void QvmDis_OpPushIndexed(QvmDis * d, QvmImage * vm, int op)
   int32_t text2;
   char * charPtr5;
 
-  switch(igi_float_bits(opcode)) {
-  case 1090519040u:
+  switch(opcode) {
+  case 8:
   case 0xc:
     text2 = data[2] + 5;
-    uintValue3 = *(uint32_t *)(*virtualMachine + 1 + data[2]);
+    uintValue3 = *((uint32_t *)igi_ptr((uintptr_t)((*virtualMachine + 1 + data[2]))));
     break;
-  case 1091567616u:
+  case 9:
   case 0xd:
-    uintValue3 = (uint32_t)*(uint8_t *)(*virtualMachine + 1 + data[2]);
+    uintValue3 = (uint32_t)*((uint8_t *)igi_ptr((uintptr_t)((*virtualMachine + 1 + data[2]))));
     data[2] = data[2] + 2;
     goto label_004c1478;
-  case 1092616192u:
+  case 10:
   case 0xe:
-    uintValue3 = (uint32_t)*(uint16_t *)(*virtualMachine + 1 + data[2]);
+    uintValue3 = (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((*virtualMachine + 1 + data[2]))));
     text2 = data[2] + 3;
     break;
   default:
-    Error_Show((const char *)(uintptr_t)(string_Opcode_not_implemented_for_PUSHS_00547ec0));
+    Error_Show(((const char *)igi_ptr((uintptr_t)((string_Opcode_not_implemented_for_PUSHS_00547ec0)))));
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
@@ -52,15 +52,15 @@ void QvmDis_OpPushIndexed(QvmDis * d, QvmImage * vm, int op)
 label_004c1478:
                     /* WARNING (jumptable): Sanity check requires truncation of jumptable */
                     // WARNING: Could not find normalized switch variable to match jumptable
-  switch(igi_float_bits(*(uint8_t *)((int32_t)&globalPointer_caseValue_1_004c1518 + opcode))) {
-  case 0u:
-    text2 = QvmDis_GetText((QvmTable *)(uintptr_t)(virtualMachine + 0xc), (int)(uintValue3));
+  switch(*(uint8_t *)((int32_t)&globalPointer_caseValue_1_004c1518 + opcode)) {
+  case 0:
+    text2 = QvmDis_GetText(((QvmTable *)igi_ptr((uintptr_t)((virtualMachine + 0xc)))), (int)(uintValue3));
     if (text2 != 0) {
-      QvmDis_WriteString((void *)(uintptr_t)(*data), (const char *)(uintptr_t)(text2));
+      QvmDis_WriteString(((void *)igi_ptr((uintptr_t)((*data)))), ((const char *)igi_ptr((uintptr_t)((text2)))));
     }
     break;
-  case 1065353216u:
-    text = (char *)QvmDis_GetText((QvmTable *)(uintptr_t)(virtualMachine + 0x12), (int)(uintValue3));
+  case 1:
+    text = ((char *)igi_ptr((uintptr_t)(QvmDis_GetText(((QvmTable *)igi_ptr((uintptr_t)((virtualMachine + 0x12)))), (int)(uintValue3)))));
     if (text != (char *)0x0) {
       uintValue3 = 0xffffffff;
       charPtr5 = text;

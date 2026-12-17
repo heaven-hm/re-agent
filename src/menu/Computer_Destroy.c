@@ -23,13 +23,13 @@ void Computer_Destroy(Computer * t)
 
   get = ComputerMenu_Get();
   world = Game_GetWorld(task,1);
-  DynCube_ListRemove((Terrain *)(uintptr_t)((Terrain *)(world)), (DynCubeObj *)(uintptr_t)((DynCubeObj *)0), (int)((int)0));
+  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)(((DynCubeObj *)0)))), (int)((int)0));
   globalData_005be2cc = 0;
   if (get != 0) {
-    Task_Delete((Task *)(uintptr_t)(get));
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((get)))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x130)))) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((task + 0x130))))));
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0x130)))))))));
   }
   get = Game_Get();
   world = GameScreen_GetView(*((uint32_t *)igi_ptr((uintptr_t)((get + 0x44)))));

@@ -18,7 +18,7 @@
 void Missile_Init(Missile * m)
 {
   uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
-  Missile_Reset((Missile *)(uintptr_t)(matrix));
+  Missile_Reset(((Missile *)igi_ptr((uintptr_t)((matrix)))));
   return;
 
 }

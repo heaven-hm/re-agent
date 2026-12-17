@@ -17,7 +17,7 @@
 
 void PhysicsObj_CreateHandler(void)
 {
-  Error_Show((const char *)(uintptr_t)(string_PhysicsObj_create_handler_must_b_0054e4dc));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_PhysicsObj_create_handler_must_b_0054e4dc)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

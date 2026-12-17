@@ -18,8 +18,8 @@
 void ParticleSystem_Delete(ParticleSystem * ps)
 {
   int32_t particleSystem = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ps)))));
-  DynCube_ListRemove((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((particleSystem + 0x80))))), (DynCubeObj *)(uintptr_t)(particleSystem), (int)(0));
-  Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((particleSystem + 0x7c))))));
+  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((particleSystem + 0x80)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((particleSystem)))), (int)(0));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((particleSystem + 0x7c)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((particleSystem + 0x7c)))) = 0;
   return;
 

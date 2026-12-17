@@ -24,7 +24,7 @@ uint32_t StatusMessageScreen_Clear(int32_t text)
   charPtr2 = ((char *)igi_ptr((uintptr_t)((text + 0x40))));
   do {
     if (*charPtr2 != '\0') {
-      StatusMessageScreen_RemoveLine((StatusMessageScreen *)(uintptr_t)(text), (int)(intValue1));
+      StatusMessageScreen_RemoveLine(((StatusMessageScreen *)igi_ptr((uintptr_t)((text)))), (int)(intValue1));
     }
     intValue1 = intValue1 + 1;
     charPtr2 = charPtr2 + 0x102c;

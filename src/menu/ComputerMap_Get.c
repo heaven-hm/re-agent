@@ -17,6 +17,6 @@
 
 ComputerMap * ComputerMap_Get(void)
 {
-  return (ComputerMap *)igi_guest_ptr((uint32_t)(globalData_005bdd98));
+  return ((ComputerMap *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdd98)))));
 
 }

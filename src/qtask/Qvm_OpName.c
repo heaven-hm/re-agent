@@ -27,38 +27,38 @@ void Qvm_OpName(char * arg1, Qvm * vm, unsigned int op)
   char * charPtr5;
   uint8_t ** uintPtrPtr6;
 
-  switch(igi_float_bits(opcode)) {
-  case 0u:
+  switch(opcode) {
+  case 0:
     charPtr5 = &globalData_00547d5c;
     break;
-  case 1065353216u:
+  case 1:
     charPtr5 = &globalData_00547d58;
     break;
-  case 1073741824u:
+  case 2:
     charPtr5 = &globalData_00547d50;
     break;
-  case 1077936128u:
+  case 3:
     charPtr5 = string_PUSHB_00547d48;
     break;
-  case 1082130432u:
+  case 4:
     charPtr5 = string_PUSHW_00547d40;
     break;
-  case 1084227584u:
+  case 5:
     charPtr5 = string_PUSHF_00547d38;
     break;
-  case 1086324736u:
+  case 6:
     charPtr5 = string_PUSHA_00547d30;
     break;
-  case 1088421888u:
+  case 7:
     charPtr5 = string_PUSHS_00547d28;
     break;
-  case 1090519040u:
+  case 8:
     charPtr5 = string_PUSHSI_00547d20;
     break;
-  case 1091567616u:
+  case 9:
     charPtr5 = string_PUSHSIB_00547d18;
     break;
-  case 1092616192u:
+  case 10:
     charPtr5 = string_PUSHSIW_00547d10;
     break;
   case 0xb:

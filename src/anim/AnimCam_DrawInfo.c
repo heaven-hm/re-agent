@@ -43,17 +43,17 @@ void AnimCam_DrawInfo(AnimCam * c)
   DebugText_SetCursor((int)(0x14), (int)(10));
   Debug_printf(&globalData_0054f474,&localVar_4);
   DebugText_SetCursor((int)(0x14), (int)(0xb));
-  switch(igi_float_bits(*(uint32_t *)(count + 0x218))) {
-  case 0u:
+  switch(*(uint32_t *)(count + 0x218)) {
+  case 0:
     Debug_printf();
     return;
-  case 1065353216u:
+  case 1:
     Debug_printf();
     return;
-  case 1073741824u:
+  case 2:
     Debug_printf();
     return;
-  case 1077936128u:
+  case 3:
     Debug_printf();
   }
   return;

@@ -17,8 +17,8 @@
 
 void GraphNode_RemoveLink(GraphNode * arg1, GraphLink * arg2)
 {
-  int32_t node = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t link = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t node = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t link = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   int32_t intValue1;
   int32_t * ptrVal2;
 

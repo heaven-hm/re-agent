@@ -27,6 +27,6 @@ Task * Task_FindAncestor(Task * arg1, uint16_t arg2)
          (charValue2 = TaskType_IsA((uint16_t)(*((uint16_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c))))), (uint16_t)(type)), charValue2 == '\0'))) {
     intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x14))));
   }
-  return (Task *)igi_guest_ptr((uint32_t)(intValue1));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(intValue1)))));
 
 }

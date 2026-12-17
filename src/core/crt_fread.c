@@ -30,20 +30,20 @@ uint32_t crt_fread(uint8_t * buffer, uint32_t size, uint32_t count, int32_t * fi
     return 0;
   }
   uintPtr4 = buffer;
-  buffer = (uint8_t *)uintValue5;
-  if ((*(uint16_t *)(filePtr + 3) & 0x10c) == 0) {
-    filePtr = (int32_t *)0x1000;
+  buffer = ((uint8_t *)igi_ptr((uintptr_t)(uintValue5)));
+  if ((*((uint16_t *)igi_ptr((uintptr_t)((filePtr + 3)))) & 0x10c) == 0) {
+    filePtr = ((int32_t *)igi_ptr((uintptr_t)(0x1000)));
   }
   else {
-    filePtr = (int32_t *)filePtr[6];
+    filePtr = ((int32_t *)igi_ptr((uintptr_t)(filePtr[6])));
   }
   do {
-    if (((*(uint16_t *)(ptrVal1 + 3) & 0x10c) == 0) || (uintValue2 = ptrVal1[1], uintValue2 == 0)) {
+    if (((*((uint16_t *)igi_ptr((uintptr_t)((ptrVal1 + 3)))) & 0x10c) == 0) || (uintValue2 = ptrVal1[1], uintValue2 == 0)) {
       if (buffer < filePtr) {
         intValue3 = Crt_FileFillBuffer(ptrVal1);
         if (intValue3 == -1) goto label_00516d6d;
         *uintPtr4 = (char)intValue3;
-        filePtr = (int32_t *)ptrVal1[6];
+        filePtr = ((int32_t *)igi_ptr((uintptr_t)(ptrVal1[6])));
         uintPtr4 = uintPtr4 + 1;
         buffer = (uint8_t *)((int32_t)buffer - 1);
       }

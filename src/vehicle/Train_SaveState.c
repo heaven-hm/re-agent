@@ -17,7 +17,7 @@
 
 void Train_SaveState(Train * t, void ** msg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t * uintPtr1;
   int32_t intValue2;

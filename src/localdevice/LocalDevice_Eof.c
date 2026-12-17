@@ -22,8 +22,8 @@ int LocalDevice_Eof(int arg1, LocalFile * f)
   int32_t intValue1;
   int32_t intValue2;
 
-  intValue1 = LocalDevice_Tell((int)(dev), (LocalFile *)(uintptr_t)(filePtr));
-  intValue2 = LocalDevice_Size((int)(dev), (LocalFile *)(uintptr_t)(filePtr));
+  intValue1 = LocalDevice_Tell((int)(dev), ((LocalFile *)igi_ptr((uintptr_t)((filePtr)))));
+  intValue2 = LocalDevice_Size((int)(dev), ((LocalFile *)igi_ptr((uintptr_t)((filePtr)))));
   return (int)(intValue2 <= intValue1);
 
 }

@@ -19,7 +19,7 @@ void Graph_Delete(Graph * g)
 {
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) != 0) {
-    Mem_Free((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c))))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) = 0;
   }
   return;

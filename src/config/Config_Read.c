@@ -20,7 +20,7 @@ void Config_Read(const char * arg1)
   uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t intValue1;
 
-  intValue1 = Script_Load((const char *)(uintptr_t)(path));
+  intValue1 = Script_Load(((const char *)igi_ptr((uintptr_t)((path)))));
   if (intValue1 == 0) {
     Config_ResetProfiles();
     Config_AddMissingKeys();
@@ -28,8 +28,8 @@ void Config_Read(const char * arg1)
     Config_Apply();
     return;
   }
-  Script_Run((Script *)(uintptr_t)(intValue1));
-  Script_Free((Script *)(uintptr_t)(intValue1));
+  Script_Run(((Script *)igi_ptr((uintptr_t)((intValue1)))));
+  Script_Free(((Script *)igi_ptr((uintptr_t)((intValue1)))));
   Config_AddMissingKeys();
   Config_FixDisplayModes();
   Config_Apply();

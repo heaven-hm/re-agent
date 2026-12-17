@@ -20,10 +20,10 @@ void TransContext_Init(void)
   uint32_t renderMode;
 
   TransContext_Invalidate();
-  globalData_00543a68 = Primitive_Register((const char *)(uintptr_t)(string_TransContextPrimitive_00543a9c));
+  globalData_00543a68 = Primitive_Register(((const char *)igi_ptr((uintptr_t)((string_TransContextPrimitive_00543a9c)))));
   RenderMode_ForEach(TransContext_RegisterModeCB,0);
-  globalData_006e5ba4 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_SetActiveTransContext_00543a84));
-  globalData_006e5ba8 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_SetNearClippingPlane_00543a6c));
+  globalData_006e5ba4 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_SetActiveTransContext_00543a84)))));
+  globalData_006e5ba8 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_SetNearClippingPlane_00543a6c)))));
   TransContext_SetAutoNear((int)(1));
   renderMode = Direct3D_GetRenderMode();
   RenderMode_SetMethod(renderMode);

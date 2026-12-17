@@ -26,7 +26,7 @@ void TextWin_Advance(TextWin * w, int n)
       intValue1 = *((int32_t *)igi_ptr((uintptr_t)((weight + 0x18)))) + 1;
       *((int32_t *)igi_ptr((uintptr_t)((weight + 0x18)))) = intValue1;
       if (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x10)))) <= intValue1) {
-        TextWin_NewLine((TextWin *)(uintptr_t)(weight), (int)(1));
+        TextWin_NewLine(((TextWin *)igi_ptr((uintptr_t)((weight)))), (int)(1));
       }
       num = num + -1;
     } while (num != 0);

@@ -23,7 +23,7 @@ void SoundHandle_Play(SoundHandle * h)
       handle[2] = globalData_00a5e5f8;
       globalData_00a5e5f8 = globalData_00a5e5f8 + 1;
     }
-    SoundInst_Request((int)(handle[2]), (int)(*handle), (int)(handle[1]), (uint32_t)(handle[3]), (const SoundParams *)(uintptr_t)(handle + 4));
+    SoundInst_Request((int)(handle[2]), (int)(*handle), (int)(handle[1]), (uint32_t)(handle[3]), ((const SoundParams *)igi_ptr((uintptr_t)((handle + 4)))));
   }
   return;
 

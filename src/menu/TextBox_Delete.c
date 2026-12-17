@@ -19,12 +19,12 @@ void TextBox_Delete(TextBox * tb)
 {
   int32_t textBox = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tb)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((textBox + 0x94)))) != 0) {
-    Text_Free((Text *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((textBox + 0x94))))));
+    Text_Free(((Text *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((textBox + 0x94)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((textBox + 0x94)))) = 0;
   }
   *((uint32_t *)igi_ptr((uintptr_t)((textBox + 0x21a0)))) = 0;
-  VarString_Free((VarString *)(uintptr_t)(textBox + 0x21a4));
-  VarString_Free((VarString *)(uintptr_t)(textBox + 0x21f4));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((textBox + 0x21a4)))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((textBox + 0x21f4)))));
   return;
 
 }

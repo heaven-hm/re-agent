@@ -19,7 +19,7 @@ void PatrolPath_Delete(PatrolPath * p)
 {
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   if (*((char *)igi_ptr((uintptr_t)((param + 0x30)))) != '\0') {
-    List_Remove((Node *)(uintptr_t)(param + 0x20));
+    List_Remove(((Node *)igi_ptr((uintptr_t)((param + 0x20)))));
   }
   return;
 

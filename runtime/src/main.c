@@ -6,10 +6,39 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#if defined(__APPLE__) || defined(__linux__)
+#include <execinfo.h>
+#include <signal.h>
+#include <unistd.h>
+#endif
 
 char g_game_dir[1024];
 
 static Ctx g_ctx;
+
+#if defined(__APPLE__) || defined(__linux__)
+static void crash_handler(int sig)
+{
+    void *bt[64];
+    int n = backtrace(bt, 64);
+    char hdr[128];
+    int len = snprintf(hdr, sizeof(hdr), "\nCRASH sig=%d eax=%08X ecx=%08X edx=%08X ebx=%08X esp=%08X ebp=%08X esi=%08X edi=%08X\n",
+                       sig, g_ctx.r[0], g_ctx.r[1], g_ctx.r[2], g_ctx.r[3],
+                       g_ctx.r[4], g_ctx.r[5], g_ctx.r[6], g_ctx.r[7]);
+    if (len > 0) (void)!write(2, hdr, (size_t)len);
+    for (uint32_t i = 0; i < 24u; i++) {
+        uint32_t a = g_ctx.r[4] + i * 4u;
+        if (a < GUEST_STACK_BASE || a >= GUEST_STACK_BASE + GUEST_STACK_SIZE)
+            break;
+        uint32_t v = RD32(a);
+        char line[64];
+        int ll = snprintf(line, sizeof(line), "  [esp+%02X] %08X\n", i * 4u, v);
+        if (ll > 0) (void)!write(2, line, (size_t)ll);
+    }
+    backtrace_symbols_fd(bt, n, 2);
+    _exit(128 + sig);
+}
+#endif
 
 Ctx *rt_current_ctx(void) { return &g_ctx; }
 
@@ -434,6 +463,12 @@ int main(int argc, char **argv)
     if (difftest_mode && *difftest_mode)
         return difftest_main(c);
 
+#if defined(__APPLE__) || defined(__linux__)
+    signal(SIGSEGV, crash_handler);
+    signal(SIGBUS, crash_handler);
+    signal(SIGABRT, crash_handler);
+    signal(SIGILL, crash_handler);
+#endif
     c->r[4] -= 4u;
     WR32(c->r[4], GUEST_RETURN_MAGIC);
     rt_dispatch(c, entry);

@@ -18,7 +18,7 @@
 void ComputerTextItem_Delete(ComputerTextItem * it)
 {
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
-  Text_Free((Text *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x78))))));
+  Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((item + 0x78)))))))));
   return;
 
 }

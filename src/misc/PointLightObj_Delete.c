@@ -35,7 +35,7 @@ void PointLightObj_Delete(void * arg1, PointLightObj * l)
     *((uint32_t *)igi_ptr((uintptr_t)((globalData_00afa804 + intValue3 * 4)))) = uintValue2;
     *((int32_t *)igi_ptr((uintptr_t)((globalData_00afa814 + intValue4)))) = intValue1;
   }
-  Task_Delete((Task *)(uintptr_t)(length));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)((length)))));
   return;
 
 }

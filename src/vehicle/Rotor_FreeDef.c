@@ -20,7 +20,7 @@ void Rotor_FreeDef(void * arg1, PhysType ** arg2)
   uint32_t unused = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * def = (int32_t *)igi_ptr((uintptr_t)(arg2));
   if (*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))) != 0) {
-    Mem_Free((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4))))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))) = 0;
   }
   return;

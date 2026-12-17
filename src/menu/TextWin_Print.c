@@ -45,12 +45,12 @@ void TextWin_Print(TextWin * w, char * arg2)
       intValue5 = intValue5 + 1;
       charValue2 = text[intValue1];
     }
-    Grid_Print((Grid *)(uintptr_t)(*weight), (const char *)(uintptr_t)(text), (int)(weight[6]), (int)(weight[7]));
+    Grid_Print(((Grid *)igi_ptr((uintptr_t)((*weight)))), ((const char *)igi_ptr((uintptr_t)((text)))), (int)(weight[6]), (int)(weight[7]));
     if (!byteValue3) {
       uintValue4 = 0xffffffff;
       break;
     }
-    TextWin_NewLine((TextWin *)(uintptr_t)(weight), (int)(1));
+    TextWin_NewLine(((TextWin *)igi_ptr((uintptr_t)((weight)))), (int)(1));
     text = text + intValue5 + 1;
   } while( true );
   while( true ) {
@@ -60,7 +60,7 @@ void TextWin_Print(TextWin * w, char * arg2)
     if (charValue2 == '\0') break;
     if (uintValue4 == 0) break;
   }
-  TextWin_Advance((TextWin *)(uintptr_t)(weight), (int)(~uintValue4 - 1));
+  TextWin_Advance(((TextWin *)igi_ptr((uintptr_t)((weight)))), (int)(~uintValue4 - 1));
   return;
 
 }

@@ -17,7 +17,7 @@
 
 void SoundDefSound_Create(SoundDefSound * s, SoundCreateArg * arg2)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
   char charValue1;
   int32_t intValue2;
@@ -31,40 +31,40 @@ void SoundDefSound_Create(SoundDefSound * s, SoundCreateArg * arg2)
   char * charPtr10;
   char * charPtr11;
 
-  SoundDefSound_Reset((SoundDefSound *)(uintptr_t)(text));
+  SoundDefSound_Reset(((SoundDefSound *)igi_ptr((uintptr_t)((text)))));
   if (arg == (int32_t *)0x0) {
-    *(uint8_t *)(text + 0xdd) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((text + 0xdd)))) = 1;
   }
   else {
     intValue2 = *arg;
-    uintPtr7 = (uint32_t *)(intValue2 + 0xa0);
-    uintPtr9 = (uint32_t *)(text + 0xa0);
+    uintPtr7 = ((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xa0))));
+    uintPtr9 = ((uint32_t *)igi_ptr((uintptr_t)((text + 0xa0))));
     for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
       *uintPtr9 = *uintPtr7;
       uintPtr7 = uintPtr7 + 1;
       uintPtr9 = uintPtr9 + 1;
     }
-    uintPtr7 = (uint32_t *)(intValue2 + 0xa0);
-    uintPtr9 = (uint32_t *)(text + 0x88);
+    uintPtr7 = ((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xa0))));
+    uintPtr9 = ((uint32_t *)igi_ptr((uintptr_t)((text + 0x88))));
     for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
       *uintPtr9 = *uintPtr7;
       uintPtr7 = uintPtr7 + 1;
       uintPtr9 = uintPtr9 + 1;
     }
-    *(uint32_t *)(text + 0xb8) = *(uint32_t *)(intValue2 + 0xb8);
-    *(uint32_t *)(text + 0xbc) = *(uint32_t *)(intValue2 + 0xbc);
-    *(uint32_t *)(text + 0xc0) = *(uint32_t *)(intValue2 + 0xc0);
-    *(uint32_t *)(text + 0xc4) = *(uint32_t *)(intValue2 + 0xc4);
-    *(uint32_t *)(text + 200) = *(uint32_t *)(intValue2 + 200);
-    *(uint32_t *)(text + 0xcc) = *(uint32_t *)(intValue2 + 0xcc);
-    *(uint32_t *)(text + 0xd0) = *(uint32_t *)(intValue2 + 0xd0);
-    *(uint32_t *)(text + 0xd4) = *(uint32_t *)(intValue2 + 0xd4);
-    *(uint32_t *)(text + 0xd8) = *(uint32_t *)(intValue2 + 0xd8);
-    *(uint32_t *)(text + 0x124) = *(uint32_t *)(intValue2 + 0x124);
-    *(uint8_t *)(text + 0xdc) = *(uint8_t *)(intValue2 + 0xdc);
-    *(char *)(text + 0xdd) = (char)arg[1];
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb8)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xb8))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0xbc)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xbc))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0xc0)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xc0))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0xc4)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xc4))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 200)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 200))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0xcc)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xcc))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0xd0)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xd0))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0xd4)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xd4))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0xd8)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0xd8))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0x124)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x124))));
+    *((uint8_t *)igi_ptr((uintptr_t)((text + 0xdc)))) = *((uint8_t *)igi_ptr((uintptr_t)((intValue2 + 0xdc))));
+    *((char *)igi_ptr((uintptr_t)((text + 0xdd)))) = (char)arg[1];
     uintValue5 = 0xffffffff;
-    charPtr10 = (char *)(intValue2 + 0xdf);
+    charPtr10 = ((char *)igi_ptr((uintptr_t)((intValue2 + 0xdf))));
     do {
       charPtr8 = charPtr10;
       if (uintValue5 == 0) break;
@@ -74,11 +74,11 @@ void SoundDefSound_Create(SoundDefSound * s, SoundCreateArg * arg2)
       charPtr10 = charPtr8;
     } while (charValue1 != '\0');
     uintValue5 = ~uintValue5;
-    charPtr10 = (char *)(text + 0xff);
-    charPtr8 = charPtr8 + -uintValue5;
-    charPtr11 = (char *)(text + 0xdf);
+    charPtr10 = ((char *)igi_ptr((uintptr_t)((text + 0xff))));
+    charPtr8 = charPtr8 - uintValue5;
+    charPtr11 = ((char *)igi_ptr((uintptr_t)((text + 0xdf))));
     for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
-      *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;
+      *((uint32_t *)igi_ptr((uintptr_t)(charPtr11))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr8)));
       charPtr8 = charPtr8 + 4;
       charPtr11 = charPtr11 + 4;
     }
@@ -88,7 +88,7 @@ void SoundDefSound_Create(SoundDefSound * s, SoundCreateArg * arg2)
       charPtr11 = charPtr11 + 1;
     }
     uintValue5 = 0xffffffff;
-    charPtr8 = (char *)(intValue2 + 0xff);
+    charPtr8 = ((char *)igi_ptr((uintptr_t)((intValue2 + 0xff))));
     do {
       charPtr11 = charPtr8;
       if (uintValue5 == 0) break;
@@ -98,10 +98,10 @@ void SoundDefSound_Create(SoundDefSound * s, SoundCreateArg * arg2)
       charPtr8 = charPtr11;
     } while (charValue1 != '\0');
     uintValue5 = ~uintValue5;
-    charPtr8 = charPtr11 + -uintValue5;
+    charPtr8 = charPtr11 - uintValue5;
     charPtr11 = charPtr10;
     for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
-      *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;
+      *((uint32_t *)igi_ptr((uintptr_t)(charPtr11))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr8)));
       charPtr8 = charPtr8 + 4;
       charPtr11 = charPtr11 + 4;
     }
@@ -110,22 +110,22 @@ void SoundDefSound_Create(SoundDefSound * s, SoundCreateArg * arg2)
       charPtr8 = charPtr8 + 1;
       charPtr11 = charPtr11 + 1;
     }
-    hBucket = Sound_HashBucket((char *)(uintptr_t)(charPtr10));
-    *(uint32_t *)(text + 0x128) = hBucket;
+    hBucket = Sound_HashBucket(((char *)igi_ptr((uintptr_t)((charPtr10)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0x128)))) = hBucket;
     hBucket = Sound_HashName(charPtr10);
-    *(uint32_t *)(text + 300) = hBucket;
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 300)))) = hBucket;
   }
-  *(uint32_t *)(text + 0x120) = 0;
-  *(uint32_t *)(text + 0x20) = 0;
-  *(uint32_t *)(text + 0x24) = 0;
-  *(uint32_t *)(text + 0x28) = 0;
-  *(uint8_t *)(text + 0xde) = 0;
-  *(uint32_t *)(text + 0x2c) = 2;
-  SoundParams_Init((SoundParams *)(uintptr_t)(text + 0x30));
-  if (*(char *)(text + 0xdd) == '\0') {
-    Sound_AddTask((Task *)(uintptr_t)(text));
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x120)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x28)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((text + 0xde)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x2c)))) = 2;
+  SoundParams_Init(((SoundParams *)igi_ptr((uintptr_t)((text + 0x30)))));
+  if (*((char *)igi_ptr((uintptr_t)((text + 0xdd)))) == '\0') {
+    Sound_AddTask(((Task *)igi_ptr((uintptr_t)((text)))));
   }
-  SoundDefSound_Update((SoundDefSound *)(uintptr_t)(text));
+  SoundDefSound_Update(((SoundDefSound *)igi_ptr((uintptr_t)((text)))));
   return;
 
 }

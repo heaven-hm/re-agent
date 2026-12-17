@@ -31,47 +31,47 @@ void QCube_FlushCache(void)
     if (intValue4 != 0) {
       intValue3 = ptrVal5[-1];
       if (intValue3 == 0) {
-        intValue4 = *(int32_t *)(intValue4 + globalData_00b12b74);
+        intValue4 = *((int32_t *)igi_ptr((uintptr_t)((intValue4 + globalData_00b12b74))));
         globalData_00b12b68 = globalData_00b12b68 + -1;
         if (intValue4 != globalData_00b12b68) {
-          intValue2 = *(int32_t *)(globalData_00b12b64 + globalData_00b12b68 * 4) * globalData_00b12b70 + globalData_00b12b60;
-          uintValue1 = *(uint32_t *)(globalData_00b12b64 + intValue4 * 4);
-          intValue3 = *(int32_t *)(globalData_00b12b74 + intValue2);
-          *(uint32_t *)(globalData_00b12b64 + intValue4 * 4) = *(uint32_t *)(globalData_00b12b64 + intValue3 * 4);
-          *(uint32_t *)(globalData_00b12b64 + intValue3 * 4) = uintValue1;
+          intValue2 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b12b64 + globalData_00b12b68 * 4)))) * globalData_00b12b70 + globalData_00b12b60;
+          uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b12b64 + intValue4 * 4))));
+          intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b12b74 + intValue2))));
+          *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b12b64 + intValue4 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b12b64 + intValue3 * 4))));
+          *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b12b64 + intValue3 * 4)))) = uintValue1;
           intValue3 = globalData_00b12b74;
           goto label_004d2b3d;
         }
       }
       else if (intValue3 == 1) {
-        intValue4 = *(int32_t *)(intValue4 + globalData_00b12c54);
+        intValue4 = *((int32_t *)igi_ptr((uintptr_t)((intValue4 + globalData_00b12c54))));
         globalData_00b12c48 = globalData_00b12c48 + -1;
         if (intValue4 != globalData_00b12c48) {
-          intValue2 = *(int32_t *)(globalData_00b12c44 + globalData_00b12c48 * 4) * globalData_00b12c50 + globalData_00b12c40;
-          uintValue1 = *(uint32_t *)(globalData_00b12c44 + intValue4 * 4);
-          intValue3 = *(int32_t *)(globalData_00b12c54 + intValue2);
-          *(uint32_t *)(globalData_00b12c44 + intValue4 * 4) = *(uint32_t *)(globalData_00b12c44 + intValue3 * 4);
-          *(uint32_t *)(globalData_00b12c44 + intValue3 * 4) = uintValue1;
+          intValue2 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b12c44 + globalData_00b12c48 * 4)))) * globalData_00b12c50 + globalData_00b12c40;
+          uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b12c44 + intValue4 * 4))));
+          intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b12c54 + intValue2))));
+          *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b12c44 + intValue4 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b12c44 + intValue3 * 4))));
+          *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b12c44 + intValue3 * 4)))) = uintValue1;
           intValue3 = globalData_00b12c54;
 label_004d2b3d:
-          *(int32_t *)(intValue3 + intValue2) = intValue4;
+          *((int32_t *)igi_ptr((uintptr_t)((intValue3 + intValue2)))) = intValue4;
         }
       }
       else {
         if (intValue3 != 2) {
-          Error_Show((const char *)(uintptr_t)(string_Illegal_alloc_info_00548450));
+          Error_Show(((const char *)igi_ptr((uintptr_t)((string_Illegal_alloc_info_00548450)))));
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
         }
-        intValue4 = *(int32_t *)(intValue4 + globalData_00b16cd4);
+        intValue4 = *((int32_t *)igi_ptr((uintptr_t)((intValue4 + globalData_00b16cd4))));
         globalData_00b16cc8 = globalData_00b16cc8 + -1;
         if (intValue4 != globalData_00b16cc8) {
-          intValue2 = *(int32_t *)(globalData_00b16cc4 + globalData_00b16cc8 * 4) * globalData_00b16cd0 + globalData_00b16cc0;
-          uintValue1 = *(uint32_t *)(globalData_00b16cc4 + intValue4 * 4);
-          intValue3 = *(int32_t *)(globalData_00b16cd4 + intValue2);
-          *(uint32_t *)(globalData_00b16cc4 + intValue4 * 4) = *(uint32_t *)(globalData_00b16cc4 + intValue3 * 4);
-          *(uint32_t *)(globalData_00b16cc4 + intValue3 * 4) = uintValue1;
+          intValue2 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b16cc4 + globalData_00b16cc8 * 4)))) * globalData_00b16cd0 + globalData_00b16cc0;
+          uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b16cc4 + intValue4 * 4))));
+          intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b16cd4 + intValue2))));
+          *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b16cc4 + intValue4 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b16cc4 + intValue3 * 4))));
+          *((uint32_t *)igi_ptr((uintptr_t)((globalData_00b16cc4 + intValue3 * 4)))) = uintValue1;
           intValue3 = globalData_00b16cd4;
           goto label_004d2b3d;
         }

@@ -18,8 +18,8 @@
 Task * Computer_GetView(void)
 {
   if (globalData_005be2cc == 0) {
-    return (Task *)igi_guest_ptr((uint32_t)(0));
+    return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }
-  return (Task *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_005be2cc + 0x130))))));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_005be2cc + 0x130)))))))));
 
 }

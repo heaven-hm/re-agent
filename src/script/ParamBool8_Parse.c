@@ -21,8 +21,8 @@ void ParamBool8_Parse(char * arg1, ParamCursor * c)
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
   uint8_t argInt;
 
-  ParamCursor_Need((ParamCursor *)(uintptr_t)(count), (int)(1));
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(count[1]), (int)(*count));
+  ParamCursor_Need(((ParamCursor *)igi_ptr((uintptr_t)((count)))), (int)(1));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((count[1])))), (int)(*count));
   *field = argInt;
   *count = *count + 1;
   return;

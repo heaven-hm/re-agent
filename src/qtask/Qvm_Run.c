@@ -30,36 +30,36 @@ int Qvm_Run(Qvm * vm)
   if (virtualMachine[8] == 0) {
     return (int)(0);
   }
-  switch(igi_float_bits(virtualMachine[8])) {
-  case 1065353216u:
+  switch(virtualMachine[8]) {
+  case 1:
     charPtr1 = string_Stack_underflow_00547c10;
     break;
-  case 1073741824u:
+  case 2:
     charPtr1 = string_Stack_overflow_00547c00;
     break;
-  case 1077936128u:
+  case 3:
     charPtr1 = string_Internal_error_read_BUG_00547b98;
     break;
   default:
     charPtr1 = string_Undefined_error_00547ac8;
     break;
-  case 1084227584u:
+  case 5:
     charPtr1 = string_Illegal_instruction_00547bdc;
     break;
-  case 1086324736u:
+  case 6:
     charPtr1 = string_Illegal_operand_s_for_instructi_00547bb8;
     break;
-  case 1088421888u:
+  case 7:
     Game_DataSymbolLoad(virtualMachine + 0x9a,string_Unknown_identifier_s_00547b80,virtualMachine + 0x1a);
     Qvm_DumpStack((Qvm *)(uintptr_t)(virtualMachine));
     return (int)(virtualMachine[8]);
-  case 1090519040u:
+  case 8:
     charPtr1 = string_Identifier_not_a_variable_00547b64;
     break;
-  case 1091567616u:
+  case 9:
     charPtr1 = string_Identifier_not_a_function_00547b48;
     break;
-  case 1092616192u:
+  case 10:
     charPtr1 = string_No_function_on_stack_00547b30;
     break;
   case 0xb:

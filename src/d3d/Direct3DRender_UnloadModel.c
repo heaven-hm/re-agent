@@ -23,9 +23,9 @@ void Direct3DRender_UnloadModel(MeshLoadArg * arg1)
   uint32_t * uintPtr3;
 
   intValue1 = *arg;
-  intValue2 = *(int32_t *)(intValue1 + 0x20);
+  intValue2 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))));
   if (intValue2 == 0) {
-    uintPtr3 = (uint32_t *)(*(int32_t *)(intValue1 + 0x24) + 0x18);
+    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) + 0x18))));
     for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
       *uintPtr3 = 0;
       uintPtr3 = uintPtr3 + 1;
@@ -33,12 +33,12 @@ void Direct3DRender_UnloadModel(MeshLoadArg * arg1)
   }
   else if (intValue2 != 1) {
     if (intValue2 != 3) {
-      Error_Show((const char *)(uintptr_t)(string_Mesh_format_not_supported_00543ce8));
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_Mesh_format_not_supported_00543ce8)))));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    uintPtr3 = (uint32_t *)(*(int32_t *)(intValue1 + 0x24) + 0x20);
+    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) + 0x20))));
     for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
       *uintPtr3 = 0;
       uintPtr3 = uintPtr3 + 1;

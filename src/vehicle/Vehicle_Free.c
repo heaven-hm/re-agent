@@ -18,8 +18,8 @@
 void Vehicle_Free(Vehicle * v)
 {
   uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  Vehicle_DeleteParts((Vehicle *)(uintptr_t)(vector));
-  PhysicsObj_Free((PhysObj *)(uintptr_t)(vector));
+  Vehicle_DeleteParts(((Vehicle *)igi_ptr((uintptr_t)((vector)))));
+  PhysicsObj_Free(((PhysObj *)igi_ptr((uintptr_t)((vector)))));
   return;
 
 }

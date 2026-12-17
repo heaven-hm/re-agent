@@ -18,7 +18,7 @@
 void Script_RemoveSymbol(const char * arg1)
 {
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  Script_UnregisterSymbol((const char *)(uintptr_t)(name));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))));
   return;
 
 }

@@ -20,7 +20,7 @@ void GunShot_Release(GunShot * s, int v)
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint32_t value = (uint32_t)(v);
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x94)))) == 0) {
-    Task_Delete((Task *)(uintptr_t)(text));
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((text)))));
     return;
   }
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x68)))) = value;

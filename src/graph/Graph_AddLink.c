@@ -33,12 +33,12 @@ GraphLink * Graph_AddLink(Graph * g, int a, int b, int arg4)
   alloc[5] = group;
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail((List *)(uintptr_t)(group + 0x70), (Node *)(uintptr_t)(alloc));
-  node = Graph_GetNode((Graph *)(uintptr_t)((Graph *)(group)), (int)((int)(alloc[2])));
-  GraphNode_AddLink((GraphNode *)(uintptr_t)((GraphNode *)(node)), (GraphLink *)(uintptr_t)((GraphLink *)0));
-  node = Graph_GetNode((Graph *)(uintptr_t)((Graph *)(group)), (int)((int)(alloc[3])));
-  GraphNode_AddLink((GraphNode *)(uintptr_t)((GraphNode *)(node)), (GraphLink *)(uintptr_t)((GraphLink *)0));
+  List_AddTail(((List *)igi_ptr((uintptr_t)((group + 0x70)))), ((Node *)igi_ptr((uintptr_t)((alloc)))));
+  node = Graph_GetNode(((Graph *)igi_ptr((uintptr_t)((((Graph *)igi_ptr((uintptr_t)((group)))))))), (int)((int)(alloc[2])));
+  GraphNode_AddLink(((GraphNode *)igi_ptr((uintptr_t)((((GraphNode *)igi_ptr((uintptr_t)((node)))))))), ((GraphLink *)igi_ptr((uintptr_t)(((GraphLink *)0)))));
+  node = Graph_GetNode(((Graph *)igi_ptr((uintptr_t)((((Graph *)igi_ptr((uintptr_t)((group)))))))), (int)((int)(alloc[3])));
+  GraphNode_AddLink(((GraphNode *)igi_ptr((uintptr_t)((((GraphNode *)igi_ptr((uintptr_t)((node)))))))), ((GraphLink *)igi_ptr((uintptr_t)(((GraphLink *)0)))));
   *((int32_t *)igi_ptr((uintptr_t)((group + 0x60)))) = *((int32_t *)igi_ptr((uintptr_t)((group + 0x60)))) + 1;
-  return (GraphLink *)(alloc);
+  return ((GraphLink *)igi_ptr((uintptr_t)((alloc))));
 
 }

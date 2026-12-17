@@ -18,7 +18,7 @@
 void ConditionalSound_Changed(ConditionalSound * cs)
 {
   int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cs)))));
-  VarString_Bind((VarString *)(uintptr_t)(section + 0x20), (Task *)(uintptr_t)(section));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((section + 0x20)))), ((Task *)igi_ptr((uintptr_t)((section)))));
   return;
 
 }

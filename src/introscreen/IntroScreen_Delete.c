@@ -19,10 +19,10 @@ void IntroScreen_Delete(IntroScreen * s)
 {
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x30)))) != 0) {
-    Resource_Flush((void *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((text + 0x30))))));
+    Resource_Flush(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 0x30)))))))));
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x2c)))) != 0) {
-    Movie_Close((Movie *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((text + 0x2c))))));
+    Movie_Close(((Movie *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 0x2c)))))))));
   }
   return;
 

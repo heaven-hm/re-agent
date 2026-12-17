@@ -21,7 +21,7 @@ void GunFlame_DeleteHandler(GunPart * p)
   uint32_t listeners;
 
   listeners = Camera_GetListeners();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(listeners)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((listeners)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
   return;
 
 }

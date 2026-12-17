@@ -17,6 +17,6 @@
 
 Computer * Computer_Get(void)
 {
-  return (Computer *)igi_guest_ptr((uint32_t)(globalData_005be2cc));
+  return ((Computer *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005be2cc)))));
 
 }

@@ -21,7 +21,7 @@ void AnimTask_Close(void)
   globalData_0054e1d8 = 0x181;
   ParamType_Free((int)(globalData_0054e1e4));
   globalData_0054e1e4 = 0xffffffff;
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a76c3c));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a76c3c)))));
   TaskEvent_Free(globalData_0054e1da);
   TaskEvent_Free(globalData_0054e1db);
   TaskEvent_Free(globalData_0054e1dc);

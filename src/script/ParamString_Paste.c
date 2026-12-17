@@ -26,7 +26,7 @@ void ParamString_Paste(char * arg1, char ** src)
   char * charPtr5;
 
   uintValue2 = 0xffffffff;
-  charPtr4 = (char *)*source;
+  charPtr4 = ((char *)igi_ptr((uintptr_t)(*source)));
   do {
     charPtr5 = charPtr4;
     if (uintValue2 == 0) break;
@@ -36,9 +36,9 @@ void ParamString_Paste(char * arg1, char ** src)
     charPtr4 = charPtr5;
   } while (charValue1 != '\0');
   uintValue2 = ~uintValue2;
-  charPtr4 = charPtr5 + -uintValue2;
+  charPtr4 = charPtr5 - uintValue2;
   for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *(uint32_t *)field = *(uint32_t *)charPtr4;
+    *((uint32_t *)igi_ptr((uintptr_t)(field))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr4)));
     charPtr4 = charPtr4 + 4;
     field = field + 4;
   }

@@ -21,8 +21,8 @@ char AICombat_StandFire(HumanAI * ai)
   char charValue1;
 
   Debug_Log(aiState,0xffffffff,string_Stand_Fire_00541a1c);
-  HumanAI_GetTargetPos((Vec3d *)(uintptr_t)(aiState + 0x3e88), (HumanAI *)(uintptr_t)(aiState));
-  charValue1 = AICombat_Fire((HumanAI *)(uintptr_t)(aiState));
+  HumanAI_GetTargetPos(((Vec3d *)igi_ptr((uintptr_t)((aiState + 0x3e88)))), ((HumanAI *)igi_ptr((uintptr_t)((aiState)))));
+  charValue1 = AICombat_Fire(((HumanAI *)igi_ptr((uintptr_t)((aiState)))));
   return (char)(charValue1 != '\0');
 
 }

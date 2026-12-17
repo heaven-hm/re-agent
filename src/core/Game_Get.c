@@ -17,6 +17,6 @@
 
 Game * Game_Get(void)
 {
-  return (Game *)igi_guest_ptr((uint32_t)(globalData_0057babc));
+  return ((Game *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057babc)))));
 
 }

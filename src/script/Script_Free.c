@@ -19,12 +19,12 @@ void Script_Free(Script * s)
 {
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c)))) == 0) {
-    Resource_Unload((const char *)(uintptr_t)(text));
-    Mem_Free((void *)(uintptr_t)(text));
+    Resource_Unload(((const char *)igi_ptr((uintptr_t)((text)))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((text)))));
     return;
   }
-  Qvm_Free((Qvm *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c))))));
-  Mem_Free((void *)(uintptr_t)(text));
+  Qvm_Free(((Qvm *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c)))))))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((text)))));
   return;
 
 }

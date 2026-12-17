@@ -21,7 +21,7 @@ void Lod_SendChanged(void)
 
   if (globalData_00a5efd4 != 0) {
     changedEvent = Param_GetChangedEvent(0);
-    Task_Broadcast((Task *)(uintptr_t)((Task *)(globalData_00a5efd4)), (uint8_t)((uint8_t)(changedEvent)), (void *)(uintptr_t)((void *)0));
+    Task_Broadcast(((Task *)igi_ptr((uintptr_t)((((Task *)igi_ptr((uintptr_t)((globalData_00a5efd4)))))))), (uint8_t)((uint8_t)(changedEvent)), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
   }
   return;
 

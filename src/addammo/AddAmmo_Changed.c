@@ -21,7 +21,7 @@ void AddAmmo_Changed(AddAmmo * t)
   uint32_t uintValue1;
 
   Mem_PushMode(1);
-  uintValue1 = Script_EvalExpr((const char *)(uintptr_t)(task + 0x24));
+  uintValue1 = Script_EvalExpr(((const char *)igi_ptr((uintptr_t)((task + 0x24)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))) = uintValue1;
   Mem_PopMode();
   return;

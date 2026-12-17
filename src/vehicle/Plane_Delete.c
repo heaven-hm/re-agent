@@ -20,12 +20,12 @@ void Plane_Delete(Plane * p)
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   uint32_t world;
 
-  Vehicle_Free((Vehicle *)(uintptr_t)(param));
+  Vehicle_Free(((Vehicle *)igi_ptr((uintptr_t)((param)))));
   world = Game_GetWorld(param);
   DynCube_Remove(world);
-  QTaskList_Free((QTaskList *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x828))))));
-  VarString_Free((VarString *)(uintptr_t)(param + 0x838));
-  Plane_StopSound((Plane *)(uintptr_t)(param));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((param + 0x828)))))))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((param + 0x838)))));
+  Plane_StopSound(((Plane *)igi_ptr((uintptr_t)((param)))));
   return;
 
 }

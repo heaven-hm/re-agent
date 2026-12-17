@@ -18,7 +18,7 @@
 void Text_Draw(Text * t)
 {
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  Text_Render((Text *)(uintptr_t)(task));
+  Text_Render(((Text *)igi_ptr((uintptr_t)((task)))));
   return;
 
 }

@@ -20,7 +20,7 @@ void AIDetection_Shutdown(void)
   TaskEvent_Free(globalData_0054127c);
   TaskEvent_Free(globalData_0054127d);
   TaskEvent_Free(globalData_0054127e);
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005c8ac0));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_005c8ac0)))));
   return;
 
 }

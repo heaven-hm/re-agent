@@ -18,8 +18,8 @@
 void PictureBox_Delete(PictureBox * pb)
 {
   int32_t progressBar = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pb)))));
-  VarString_Free((VarString *)(uintptr_t)(progressBar + 0x95c));
-  VarString_Free((VarString *)(uintptr_t)(progressBar + 0x9ac));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((progressBar + 0x95c)))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((progressBar + 0x9ac)))));
   return;
 
 }

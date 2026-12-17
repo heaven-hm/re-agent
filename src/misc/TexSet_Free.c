@@ -24,18 +24,18 @@ void TexSet_Free(TexSet * arg1)
   intValue2 = 0;
   intValue1 = set + 0xc;
   if (*((int32_t *)igi_ptr((uintptr_t)((set + 8)))) != 0) {
-    Palette_Free((Palette *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((set + 8))))));
-    Mem_Free((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((set + 8))))));
+    Palette_Free(((Palette *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((set + 8)))))))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((set + 8)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((set + 8)))) = 0;
   }
   if (0 < *((int32_t *)igi_ptr((uintptr_t)((set + 4))))) {
     do {
-      Texture_Free((Texture *)(uintptr_t)(intValue1));
+      Texture_Free(((Texture *)igi_ptr((uintptr_t)((intValue1)))));
       intValue2 = intValue2 + 1;
       intValue1 = intValue1 + 0x24;
     } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((set + 4)))));
   }
-  Mem_Free((void *)(uintptr_t)(set));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((set)))));
   return;
 
 }

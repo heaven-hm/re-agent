@@ -22,7 +22,7 @@ void VirModel_InitAllLods(void)
   uintPtr1 = &globalData_00a443a0;
   do {
     if (uintPtr1 != ((uint32_t *)igi_ptr((uintptr_t)(0xffffffec)))) {
-      VirModel_InitLods((VirModel *)(uintptr_t)(uintPtr1));
+      VirModel_InitLods(((VirModel *)igi_ptr((uintptr_t)((uintPtr1)))));
     }
     uintPtr1 = uintPtr1 + 0x12;
   } while ((int32_t)uintPtr1 < 0xa4ec60);

@@ -18,13 +18,13 @@
 void GunHolder_Destroy(GunHolder * t)
 {
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  VarString_Free((VarString *)(uintptr_t)(task + 0x25f4));
-  VarString_Free((VarString *)(uintptr_t)(task + 0x2644));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((task + 0x25f4)))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((task + 0x2644)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0xe8)))) != 0) {
-    Task_Delete((Task *)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((task + 0xe8))))));
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0xe8)))))))));
   }
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))),task);
-  AIDetection_RemoveRefs((AIDetection *)(uintptr_t)(task + 0x168));
+  AIDetection_RemoveRefs(((AIDetection *)igi_ptr((uintptr_t)((task + 0x168)))));
   return;
 
 }

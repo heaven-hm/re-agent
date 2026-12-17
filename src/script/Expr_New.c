@@ -73,11 +73,11 @@ Expr * Expr_New(int arg1, void * arg2, int arg3, Expr * arg4)
   }
   *(char *)alloc = (char)type;
   alloc[9] = line + 1;
-  switch(igi_float_bits(type)) {
-  case 1065353216u:
+  switch(type) {
+  case 1:
     alloc[2] = *(uint32_t *)data;
     return (Expr *)(alloc);
-  case 1073741824u:
+  case 2:
     alloc[2] = alloc + 10;
     if (prev != 0) {
       uintValue4 = 0xffffffff;
@@ -162,24 +162,24 @@ Expr * Expr_New(int arg1, void * arg2, int arg3, Expr * arg4)
       return (Expr *)(alloc);
     }
     break;
-  case 1077936128u:
+  case 3:
     alloc[2] = *(uint32_t *)data;
     alloc[3] = *(uint32_t *)(data + 4);
     return (Expr *)(alloc);
-  case 1084227584u:
+  case 5:
     alloc[2] = 0;
     alloc[4] = alloc + 10;
     alloc[3] = 0;
     break;
-  case 1088421888u:
+  case 7:
     *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 1)) = 0x1d;
     uintValue2 = Expr_Precedence((int)(0x1d));
     *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 2)) = uintValue2;
-  case 1082130432u:
-  case 1086324736u:
+  case 4:
+  case 6:
     alloc[2] = data;
     return (Expr *)(alloc);
-  case 1090519040u:
+  case 8:
     charValue1 = *data;
     *(char *)igi_ptr((uintptr_t)((intptr_t)alloc + 1)) = charValue1;
     uintValue2 = Expr_Precedence((int)((int32_t)charValue1));

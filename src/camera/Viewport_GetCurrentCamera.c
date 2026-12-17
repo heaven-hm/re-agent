@@ -17,6 +17,6 @@
 
 Camera * Viewport_GetCurrentCamera(void)
 {
-  return (Camera *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec68 + 0x50))))));
+  return ((Camera *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec68 + 0x50)))))))));
 
 }

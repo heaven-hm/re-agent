@@ -83,12 +83,12 @@ void MenuManager_Run(MenuManager * mm)
   if (*(int32_t *)(intValue3 + 0x28) != 9) {
     globalData_0057badc = 0;
   }
-  switch(igi_float_bits(*(int32_t *)(intValue3 + 0x28))) {
-  case 0u:
-  case 1065353216u:
+  switch(*(int32_t *)(intValue3 + 0x28)) {
+  case 0:
+  case 1:
     MenuManager_OpenScreen((MenuManager *)(uintptr_t)(intValue3), (int)(*(uint32_t *)(intValue3 + 0x20)), (int)(*(int32_t *)(intValue3 + 0x28) == 0));
     goto label_0041831a;
-  case 1073741824u:
+  case 2:
     MenuManager_ReadInput((MenuManager *)(uintptr_t)(intValue3));
     ptrVal10 = (int32_t *)(intValue3 + 0x27dc);
     ptrVal1 = (int32_t *)(intValue3 + 0x27d8);
@@ -112,12 +112,12 @@ switchTable_004181b9_default:
       (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c) * 4))(intValue3);
     }
     break;
-  case 1077936128u:
+  case 3:
     *(uint8_t *)(intValue3 + 0x27cd) = 0;
     *(uint8_t *)(intValue3 + 0x27ce) = 0;
     *bytePtr2 = 0;
     goto switchTable_004181b9_default;
-  case 1082130432u:
+  case 4:
     MenuManager_Refresh((MenuManager *)(uintptr_t)(intValue3), (int)(0));
 label_0041831a:
     *(uint32_t *)(intValue3 + 0xcc) = 0;
@@ -125,8 +125,8 @@ label_0041831a:
     *(uint32_t *)(intValue3 + 200) = 0;
     *(uint32_t *)(intValue3 + 0x28) = 5;
     return;
-  case 1084227584u:
-  case 1088421888u:
+  case 5:
+  case 7:
     if (*(int32_t *)(intValue3 + 0xcc) != 0x10) {
       *(uint32_t *)(intValue3 + 0xcc) =
            (2 - (uint32_t)(*(char *)(intValue3 + 0x26c1) != '\0')) + *(int32_t *)(intValue3 + 0xcc);
@@ -137,8 +137,8 @@ label_0041831a:
       return;
     }
     break;
-  case 1086324736u:
-  case 1090519040u:
+  case 6:
+  case 8:
     if (*(int32_t *)(intValue3 + 0xcc) != 0) {
       *(uint32_t *)(intValue3 + 0xcc) =
            *(int32_t *)(intValue3 + 0xcc) - (2 - (uint32_t)(*(char *)(intValue3 + 0x26c1) != '\0'));
@@ -149,7 +149,7 @@ label_0041831a:
       return;
     }
     break;
-  case 1091567616u:
+  case 9:
     if (((igi_subpiece8((const void *)&(globalData_00c28c62), 1) & 0x80) == 0) || ((igi_subpiece8((const void *)&(globalData_00c28d62), 1) & 0x80) != 0)) {
       byteValue11 = false;
     }
@@ -204,7 +204,7 @@ label_0041831a:
       }
     }
     break;
-  case 1092616192u:
+  case 10:
     MenuManager_Free((void *)(uintptr_t)(intValue3));
     Flow_SetRequest((int)(1));
     return;

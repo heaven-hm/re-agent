@@ -23,6 +23,6 @@ Bone * BoneObj_FindBlendParent(Bone * b)
   for (intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueB + 0x74)))); (intValue1 != 0 && ((*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4)))) & 0x20000) == 0));
       intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x74))))) {
   }
-  return (Bone *)igi_guest_ptr((uint32_t)(0));
+  return ((Bone *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

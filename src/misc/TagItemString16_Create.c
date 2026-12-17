@@ -21,7 +21,7 @@ void TagItemString16_Create(TagItem * t)
   uint32_t uintValue1;
 
   uintValue1 = Param_String16();
-  TagItem_SetParamType((TagItem *)(uintptr_t)(task), (void *)(uintptr_t)(uintValue1));
+  TagItem_SetParamType(((TagItem *)igi_ptr((uintptr_t)((task)))), ((void *)igi_ptr((uintptr_t)((uintValue1)))));
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x124)))) = 0;
   return;
 

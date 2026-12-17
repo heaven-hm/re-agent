@@ -26,7 +26,7 @@ void Lightmap_UploadRef(LightmapRef * r)
   if ((intValue1 != 0) && (intValue2 = 0, 0 < *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x2c)))))) {
     intValue3 = intValue1 + 0x3c;
     do {
-      LightmapTex_Upload((LightmapTex *)(uintptr_t)(intValue3));
+      LightmapTex_Upload(((LightmapTex *)igi_ptr((uintptr_t)((intValue3)))));
       intValue2 = intValue2 + 1;
       intValue3 = intValue3 + 0x2c;
     } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x2c)))));

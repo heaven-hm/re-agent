@@ -22,10 +22,10 @@ void TerraDraw_Draw(TerraDraw * t)
 
   if (globalData_0054d9a2 != 0) {
     current = Viewport_GetCurrent();
-    current = Viewport_GetDrawWorld((Viewport *)(uintptr_t)(current));
+    current = Viewport_GetDrawWorld(((Viewport *)igi_ptr((uintptr_t)((current)))));
     current = Viewport_GetCurrent();
-    current = Viewport_GetLists((Viewport *)(uintptr_t)(current));
-    QCube_Render((Terrain *)(uintptr_t)((Terrain *)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))))), (const char *)(uintptr_t)((const char *)(current)), (int)((int)0));
+    current = Viewport_GetLists(((Viewport *)igi_ptr((uintptr_t)((current)))));
+    QCube_Render(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))))))))))), ((const char *)igi_ptr((uintptr_t)((((const char *)igi_ptr((uintptr_t)((current)))))))), (int)((int)0));
   }
   return;
 

@@ -22,21 +22,21 @@ void BoneObj_DeleteBlendNodeBranch(BlendNode * arg1, int i)
   int32_t intValue1;
   int32_t * ptrVal2;
 
-  ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(BoneObj_GetBlendBranch((BlendNode *)(uintptr_t)(node), (int)(index)))));
+  ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(BoneObj_GetBlendBranch(((BlendNode *)igi_ptr((uintptr_t)((node)))), (int)(index)))));
   intValue1 = *ptrVal2;
   if (intValue1 != -1) {
     if (intValue1 != 0) {
       if (intValue1 == 1) {
-        BoneObj_DeleteBlendSource((BlendSource *)(uintptr_t)(ptrVal2[1]));
+        BoneObj_DeleteBlendSource(((BlendSource *)igi_ptr((uintptr_t)((ptrVal2[1])))));
         *ptrVal2 = -1;
         return;
       }
-      Error_Show((const char *)(uintptr_t)(string_BoneObj_DeleteBlendNodeBranch_I_00548570));
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_BoneObj_DeleteBlendNodeBranch_I_00548570)))));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    BoneObj_DeleteBlendNode((BlendNode *)(uintptr_t)(ptrVal2[1]));
+    BoneObj_DeleteBlendNode(((BlendNode *)igi_ptr((uintptr_t)((ptrVal2[1])))));
   }
   *ptrVal2 = -1;
   return;

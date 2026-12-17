@@ -18,7 +18,7 @@
 void ComputerObjective_Close(void)
 {
   TaskType_Free((uint16_t)(globalData_005bdc70));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005bdc6c));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_005bdc6c)))));
   return;
 
 }

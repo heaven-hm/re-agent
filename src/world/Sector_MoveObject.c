@@ -17,7 +17,7 @@
 
 uint32_t Sector_MoveObject(uint32_t world, uint32_t object, uint32_t position)
 {
-  Sector_RemoveObject((RigidDynCubeObj *)(uintptr_t)(object));
+  Sector_RemoveObject(((RigidDynCubeObj *)igi_ptr((uintptr_t)((object)))));
   Sector_AddObject(world,object,position);
   return 0;
 }

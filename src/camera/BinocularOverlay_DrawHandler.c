@@ -17,7 +17,7 @@
 
 void BinocularOverlay_DrawHandler(BinocularOverlay * o)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
@@ -32,7 +32,7 @@ void BinocularOverlay_DrawHandler(BinocularOverlay * o)
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x7c)))) = globalData_00bcaaf8;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x80)))) = globalData_00bcaafc;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x84)))) = globalData_00bcab00;
-  BinocularOverlay_Draw((BinocularOverlay *)(uintptr_t)(object));
+  BinocularOverlay_Draw(((BinocularOverlay *)igi_ptr((uintptr_t)((object)))));
   return;
 
 }

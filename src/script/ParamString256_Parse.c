@@ -19,7 +19,7 @@ void ParamString256_Parse(char * arg1, ParamCursor * c)
 {
   uint32_t field = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
-  ParamCursor_Need((ParamCursor *)(uintptr_t)(count), (int)(1));
+  ParamCursor_Need(((ParamCursor *)igi_ptr((uintptr_t)((count)))), (int)(1));
   Script_GetArgString(count[1],*count,field,0x100);
   *count = *count + 1;
   return;

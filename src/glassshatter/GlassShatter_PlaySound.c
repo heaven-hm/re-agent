@@ -26,7 +26,7 @@ void GlassShatter_PlaySound(Vec3d * pos)
   random = Level_GetDynamic(string_glass_crush_1_0053c880 + intValue2 * 0x20);
   intValue2 = Sound_Play(random);
   if (intValue2 != 0) {
-    Sound_SetPos((Task *)(uintptr_t)(intValue2), (Vec3d *)(uintptr_t)(position));
+    Sound_SetPos(((Task *)igi_ptr((uintptr_t)((intValue2)))), ((Vec3d *)igi_ptr((uintptr_t)((position)))));
   }
   return;
 

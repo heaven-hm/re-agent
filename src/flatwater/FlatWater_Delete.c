@@ -19,7 +19,7 @@ void FlatWater_Delete(FlatWater * w)
 {
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a44344 + 0xdfc)))) = 0;
-  DynCube_ListRemove((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((weight + 0x68))))), (DynCubeObj *)(uintptr_t)(weight), (int)(0xffffffff));
+  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((weight + 0x68)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((weight)))), (int)(0xffffffff));
   return;
 
 }

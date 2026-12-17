@@ -18,8 +18,8 @@
 void Vehicle_Init(Vehicle * v)
 {
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  PhysicsObj_Init((PhysObj *)(uintptr_t)(vector));
-  Vehicle_NewParts((Vehicle *)(uintptr_t)(vector));
+  PhysicsObj_Init(((PhysObj *)igi_ptr((uintptr_t)((vector)))));
+  Vehicle_NewParts(((Vehicle *)igi_ptr((uintptr_t)((vector)))));
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x724)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x728)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x72c)))) = 0;

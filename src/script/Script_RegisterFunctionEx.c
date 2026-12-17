@@ -21,7 +21,7 @@ void Script_RegisterFunctionEx(const char * arg1, void * fn, void * arg3, int ar
   uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fn)))));
   uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
   uint32_t argc = (uint32_t)(arg4);
-  Script_RegisterSymbol((const char *)(uintptr_t)(name), (void *)(uintptr_t)(callback), (void *)(uintptr_t)(data), (int)(argc), (int)(1), (int)(2), (int)(0));
+  Script_RegisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((void *)igi_ptr((uintptr_t)((callback)))), ((void *)igi_ptr((uintptr_t)((data)))), (int)(argc), (int)(1), (int)(2), (int)(0));
   return;
 
 }

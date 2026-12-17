@@ -17,20 +17,20 @@
 
 void EnvironmentSound_Reset(EnvSound * t)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t uintValue1;
   uint32_t * uintPtr2;
   int32_t intValue3;
 
-  *(uint32_t *)(task + 0x34) = 0;
-  if (*(int32_t *)(task + 0x38) != 0) {
-    Sound_Stop(*(int32_t *)(task + 0x38));
-    *(uint32_t *)(task + 0x38) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x34)))) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x38)))) != 0) {
+    Sound_Stop(*((int32_t *)igi_ptr((uintptr_t)((task + 0x38)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((task + 0x38)))) = 0;
   }
   uintValue1 = Sound_Play(task,task + 0x24);
-  *(uint32_t *)(task + 0x38) = uintValue1;
-  Sound_SetVolume(uintValue1,0xbf800000,*(uint32_t *)(task + 0x34));
-  uintPtr2 = (uint32_t *)(task + 0x4c);
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x38)))) = uintValue1;
+  Sound_SetVolume(uintValue1,0xbf800000,*((uint32_t *)igi_ptr((uintptr_t)((task + 0x34)))));
+  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0x4c))));
   intValue3 = 4;
   do {
     uintPtr2[-4] = 0;

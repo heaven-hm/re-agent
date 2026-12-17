@@ -36,7 +36,7 @@ void MenuWindow_Create(MenuWindow * w, void * arg2)
   *((uint8_t *)igi_ptr((uintptr_t)((weight + 0x4d)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((weight + 0x4c)))) = 0;
   if (menu == 0) {
-    MenuWindow_FindMenu((MenuWindow *)(uintptr_t)(weight), (Task *)(uintptr_t)(weight));
+    MenuWindow_FindMenu(((MenuWindow *)igi_ptr((uintptr_t)((weight)))), ((Task *)igi_ptr((uintptr_t)((weight)))));
     return;
   }
   *((int32_t *)igi_ptr((uintptr_t)((weight + 0x44)))) = menu;

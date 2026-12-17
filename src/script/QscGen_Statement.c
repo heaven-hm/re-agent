@@ -28,8 +28,8 @@ void QscGen_Statement(void * f, Block * b)
   int32_t * ptrVal7;
   uint8_t localVar_40 [64];
 
-  switch(igi_float_bits(valueB[2])) {
-  case 1065353216u:
+  switch(valueB[2]) {
+  case 1:
     ptrVal7 = ((int32_t *)igi_ptr((uintptr_t)(valueB[3])));
     ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal7)));
     if (((int32_t *)igi_ptr((uintptr_t)(*ptrVal7))) != (int32_t *)0x0) {
@@ -42,7 +42,7 @@ void QscGen_Statement(void * f, Block * b)
       return;
     }
     break;
-  case 1073741824u:
+  case 2:
     QscGen_Expression((void *)(uintptr_t)(filePtr), (Expr *)(uintptr_t)(valueB[3]));
     QscGen_WriteOpcode((int)(0x15), (void *)(uintptr_t)(filePtr));
     QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalData_005479f0), (const void *)(uintptr_t)(valueB));
@@ -91,7 +91,7 @@ void QscGen_Statement(void * f, Block * b)
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
-  case 1082130432u:
+  case 4:
     QscGen_MakeLabel((char *)(uintptr_t)(localVar_40), (const char *)(uintptr_t)(&globalData_005479e4), (const void *)(uintptr_t)(valueB));
     QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(localVar_40));
     QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(&globalData_005479e8));
@@ -111,7 +111,7 @@ void QscGen_Statement(void * f, Block * b)
     QscGen_WriteText((void *)(uintptr_t)(filePtr), (const char *)(uintptr_t)(&globalData_005479e8));
     QscGen_WriteNewline((void *)(uintptr_t)(filePtr));
     return;
-  case 1088421888u:
+  case 7:
     if (valueB[3] != 0) {
       QscGen_Expression((void *)(uintptr_t)(filePtr), (Expr *)(uintptr_t)(valueB[3]));
       QscGen_WriteOpcode((int)(0x12), (void *)(uintptr_t)(filePtr));

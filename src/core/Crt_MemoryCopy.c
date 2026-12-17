@@ -32,31 +32,31 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
           param2 = param2 + -1;
           uintPtr2 = uintPtr2 + -1;
         }
-        switch(igi_float_bits(param3)) {
-        case 0u:
+        switch(param3) {
+        case 0:
           return param1;
-        case 1073741824u:
+        case 2:
           goto switchTable_004aa967_caseD_2;
-        case 1077936128u:
+        case 3:
           goto switchTable_004aa967_caseD_3;
         }
         goto switchTable_004aa967_caseD_1;
       }
     }
     else {
-      switch(igi_float_bits(param3)) {
-      case 0u:
+      switch(param3) {
+      case 0:
         goto switchTable_004aa967_caseD_0;
-      case 1065353216u:
+      case 1:
         goto switchTable_004aa967_caseD_1;
-      case 1073741824u:
+      case 2:
         goto switchTable_004aa967_caseD_2;
-      case 1077936128u:
+      case 3:
         goto switchTable_004aa967_caseD_3;
       default:
         uintValue1 = param3 - ((uint32_t)uintPtr2 & 3);
         switch((uint32_t)uintPtr2 & 3) {
-        case 1065353216u:
+        case 1:
           param3 = uintValue1 & 3;
           *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
           param2 = (uint32_t *)((int32_t)param2 + -1);
@@ -69,17 +69,17 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
               uintPtr2 = uintPtr2 + -1;
             }
             switch(param3) {
-            case 0u:
+            case 0:
               return param1;
-            case 1073741824u:
+            case 2:
               goto switchTable_004aa967_caseD_2;
-            case 1077936128u:
+            case 3:
               goto switchTable_004aa967_caseD_3;
             }
             goto switchTable_004aa967_caseD_1;
           }
           break;
-        case 1073741824u:
+        case 2:
           param3 = uintValue1 & 3;
           *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
           uintValue1 = uintValue1 >> 2;
@@ -93,17 +93,17 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
               uintPtr2 = uintPtr2 + -1;
             }
             switch(param3) {
-            case 0u:
+            case 0:
               return param1;
-            case 1073741824u:
+            case 2:
               goto switchTable_004aa967_caseD_2;
-            case 1077936128u:
+            case 3:
               goto switchTable_004aa967_caseD_3;
             }
             goto switchTable_004aa967_caseD_1;
           }
           break;
-        case 1077936128u:
+        case 3:
           param3 = uintValue1 & 3;
           *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
           *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 2)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 2));
@@ -118,11 +118,11 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
               uintPtr2 = uintPtr2 + -1;
             }
             switch(param3) {
-            case 0u:
+            case 0:
               return param1;
-            case 1073741824u:
+            case 2:
               goto switchTable_004aa967_caseD_2;
-            case 1077936128u:
+            case 3:
               goto switchTable_004aa967_caseD_3;
             }
             goto switchTable_004aa967_caseD_1;
@@ -130,35 +130,35 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
         }
       }
     }
-    switch(igi_float_bits(uintValue1)) {
-    case 1088421888u:
+    switch(uintValue1) {
+    case 7:
       uintPtr2[7 - uintValue1] = param2[7 - uintValue1];
-    case 1086324736u:
+    case 6:
       uintPtr2[6 - uintValue1] = param2[6 - uintValue1];
-    case 1084227584u:
+    case 5:
       uintPtr2[5 - uintValue1] = param2[5 - uintValue1];
-    case 1082130432u:
+    case 4:
       uintPtr2[4 - uintValue1] = param2[4 - uintValue1];
-    case 1077936128u:
+    case 3:
       uintPtr2[3 - uintValue1] = param2[3 - uintValue1];
-    case 1073741824u:
+    case 2:
       uintPtr2[2 - uintValue1] = param2[2 - uintValue1];
-    case 1065353216u:
+    case 1:
       uintPtr2[1 - uintValue1] = param2[1 - uintValue1];
       param2 = param2 + -uintValue1;
       uintPtr2 = uintPtr2 + -uintValue1;
     }
-    switch(igi_float_bits(param3)) {
-    case 1065353216u:
+    switch(param3) {
+    case 1:
 switchTable_004aa967_caseD_1:
       *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
       return param1;
-    case 1073741824u:
+    case 2:
 switchTable_004aa967_caseD_2:
       *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
       *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 2)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 2));
       return param1;
-    case 1077936128u:
+    case 3:
 switchTable_004aa967_caseD_3:
       *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
       *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 2)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 2));
@@ -178,31 +178,31 @@ switchTable_004aa967_caseD_0:
         param2 = param2 + 1;
         uintPtr2 = uintPtr2 + 1;
       }
-      switch(igi_float_bits(param3)) {
-      case 0u:
+      switch(param3) {
+      case 0:
         return param1;
-      case 1073741824u:
+      case 2:
         goto switchTable_004aa7e5_caseD_2;
-      case 1077936128u:
+      case 3:
         goto switchTable_004aa7e5_caseD_3;
       }
       goto switchTable_004aa7e5_caseD_1;
     }
   }
   else {
-    switch(igi_float_bits(param3)) {
-    case 0u:
+    switch(param3) {
+    case 0:
       goto switchTable_004aa7e5_caseD_0;
-    case 1065353216u:
+    case 1:
       goto switchTable_004aa7e5_caseD_1;
-    case 1073741824u:
+    case 2:
       goto switchTable_004aa7e5_caseD_2;
-    case 1077936128u:
+    case 3:
       goto switchTable_004aa7e5_caseD_3;
     default:
       uintValue1 = (param3 - 4) + ((uint32_t)param1 & 3);
       switch((uint32_t)param1 & 3) {
-      case 1065353216u:
+      case 1:
         param3 = uintValue1 & 3;
         *(uint8_t *)param1 = *(uint8_t *)param2;
         *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 1));
@@ -217,17 +217,17 @@ switchTable_004aa967_caseD_0:
             uintPtr2 = uintPtr2 + 1;
           }
           switch(param3) {
-          case 0u:
+          case 0:
             return param1;
-          case 1073741824u:
+          case 2:
             goto switchTable_004aa7e5_caseD_2;
-          case 1077936128u:
+          case 3:
             goto switchTable_004aa7e5_caseD_3;
           }
           goto switchTable_004aa7e5_caseD_1;
         }
         break;
-      case 1073741824u:
+      case 2:
         param3 = uintValue1 & 3;
         *(uint8_t *)param1 = *(uint8_t *)param2;
         uintValue1 = uintValue1 >> 2;
@@ -241,17 +241,17 @@ switchTable_004aa967_caseD_0:
             uintPtr2 = uintPtr2 + 1;
           }
           switch(param3) {
-          case 0u:
+          case 0:
             return param1;
-          case 1073741824u:
+          case 2:
             goto switchTable_004aa7e5_caseD_2;
-          case 1077936128u:
+          case 3:
             goto switchTable_004aa7e5_caseD_3;
           }
           goto switchTable_004aa7e5_caseD_1;
         }
         break;
-      case 1077936128u:
+      case 3:
         param3 = uintValue1 & 3;
         *(uint8_t *)param1 = *(uint8_t *)param2;
         param2 = (uint32_t *)((int32_t)param2 + 1);
@@ -264,11 +264,11 @@ switchTable_004aa967_caseD_0:
             uintPtr2 = uintPtr2 + 1;
           }
           switch(param3) {
-          case 0u:
+          case 0:
             return param1;
-          case 1073741824u:
+          case 2:
             goto switchTable_004aa7e5_caseD_2;
-          case 1077936128u:
+          case 3:
             goto switchTable_004aa7e5_caseD_3;
           }
           goto switchTable_004aa7e5_caseD_1;
@@ -276,35 +276,35 @@ switchTable_004aa967_caseD_0:
       }
     }
   }
-  switch(igi_float_bits(uintValue1)) {
-  case 1088421888u:
+  switch(uintValue1) {
+  case 7:
     uintPtr2[uintValue1 - 7] = param2[uintValue1 - 7];
-  case 1086324736u:
+  case 6:
     uintPtr2[uintValue1 - 6] = param2[uintValue1 - 6];
-  case 1084227584u:
+  case 5:
     uintPtr2[uintValue1 - 5] = param2[uintValue1 - 5];
-  case 1082130432u:
+  case 4:
     uintPtr2[uintValue1 - 4] = param2[uintValue1 - 4];
-  case 1077936128u:
+  case 3:
     uintPtr2[uintValue1 - 3] = param2[uintValue1 - 3];
-  case 1073741824u:
+  case 2:
     uintPtr2[uintValue1 - 2] = param2[uintValue1 - 2];
-  case 1065353216u:
+  case 1:
     uintPtr2[uintValue1 - 1] = param2[uintValue1 - 1];
     param2 = param2 + uintValue1;
     uintPtr2 = uintPtr2 + uintValue1;
   }
-  switch(igi_float_bits(param3)) {
-  case 1065353216u:
+  switch(param3) {
+  case 1:
 switchTable_004aa7e5_caseD_1:
     *(uint8_t *)uintPtr2 = *(uint8_t *)param2;
     return param1;
-  case 1073741824u:
+  case 2:
 switchTable_004aa7e5_caseD_2:
     *(uint8_t *)uintPtr2 = *(uint8_t *)param2;
     *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 1));
     return param1;
-  case 1077936128u:
+  case 3:
 switchTable_004aa7e5_caseD_3:
     *(uint8_t *)uintPtr2 = *(uint8_t *)param2;
     *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 1));

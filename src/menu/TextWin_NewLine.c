@@ -30,7 +30,7 @@ void TextWin_NewLine(TextWin * w, int n)
       weight[7] = intValue2;
       if (*((int16_t *)igi_ptr((uintptr_t)((*weight + 6)))) <= intValue2) {
         weight[7] = intValue1;
-        TextWin_Scroll((TextWin *)(uintptr_t)(weight));
+        TextWin_Scroll(((TextWin *)igi_ptr((uintptr_t)((weight)))));
       }
       num = num + -1;
     } while (num != 0);

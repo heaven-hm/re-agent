@@ -20,11 +20,11 @@ void CutScene_CreateHandler(CutScene * c)
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
   uint32_t uintValue1;
 
-  VarString_Init((VarString *)(uintptr_t)(count + 0x7c));
-  VarString_Init((VarString *)(uintptr_t)(count + 0xcc));
-  VarString_Init((VarString *)(uintptr_t)(count + 0x11c));
-  VarString_Init((VarString *)(uintptr_t)(count + 0x16c));
-  VarString_Init((VarString *)(uintptr_t)(count + 0x1bc));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0x7c)))));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0xcc)))));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0x11c)))));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0x16c)))));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0x1bc)))));
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0x30)))) = 0;

@@ -28,7 +28,7 @@ void Lightmap_UploadObject(char * obj)
     if (0 < *((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x6c)))) + 0x3c))))) {
       intValue3 = intValue1;
       do {
-        Lightmap_UploadRef((LightmapRef *)(uintptr_t)(intValue3));
+        Lightmap_UploadRef(((LightmapRef *)igi_ptr((uintptr_t)((intValue3)))));
         intValue2 = intValue2 + 1;
         intValue3 = intValue3 + 0x24;
       } while (intValue2 < *((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x6c)))) + 0x3c)))));

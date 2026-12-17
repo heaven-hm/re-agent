@@ -19,7 +19,7 @@ void FlatLayer_Delete(FlatLayer * l)
 {
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((length + 0x44)))) != 0) {
-    Texture_Free((Texture *)(uintptr_t)(length + 0x20));
+    Texture_Free(((Texture *)igi_ptr((uintptr_t)((length + 0x20)))));
     *((uint32_t *)igi_ptr((uintptr_t)((length + 0x44)))) = 0;
   }
   return;

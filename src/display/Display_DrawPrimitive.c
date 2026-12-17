@@ -18,7 +18,7 @@
 void Display_DrawPrimitive(void * arg1)
 {
   uint32_t prim = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  Primitive_Draw((RenderNode *)(uintptr_t)(prim));
+  Primitive_Draw(((RenderNode *)igi_ptr((uintptr_t)((prim)))));
   return;
 
 }

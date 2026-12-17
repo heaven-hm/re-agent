@@ -40,9 +40,9 @@ int32_t Voice_Create(uint32_t param1, uint32_t param2, uint32_t param3)
     Voice_Unlink((Voice *)(uintptr_t)(globalData_006840f8), (Voice **)(uintptr_t)(&globalData_006840f8));
     *(int32_t *)(intValue1 + 0xc) = intValue2;
     *(uint32_t *)(intValue1 + 8) = param3;
-    switch(igi_float_bits(*(uint16_t *)(intValue2 + 0x14))) {
-    case 0u:
-    case 1073741824u:
+    switch(*(uint16_t *)(intValue2 + 0x14)) {
+    case 0:
+    case 2:
       localVar_36 = *(int16_t *)(intValue2 + 0x18);
       open_004B1510 = (int32_t)*(int16_t *)(intValue2 + 0x16) * (int32_t)localVar_36;
       localVar_34 = *(int32_t *)(intValue2 + 0x1c);
@@ -86,8 +86,8 @@ int32_t Voice_Create(uint32_t param1, uint32_t param2, uint32_t param3)
         (**(CodePointer **)(*ptrVal6 + 8))(ptrVal6);
       }
       break;
-    case 1065353216u:
-    case 1077936128u:
+    case 1:
+    case 3:
       intValue2 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_0067a498)) + 0x14))
                         (globalData_0067a498,*(uint32_t *)(intValue2 + 0x24),intValue1 + 0x10);
       if (intValue2 == 0) goto switchTable_004968c5_default;

@@ -21,7 +21,7 @@ void Direct3D_Init(void)
   int32_t intValue2;
   uint32_t * uintPtr3;
 
-  globalData_005ca0e0 = RenderMode_Create((const char *)(uintptr_t)(string_Direct3D_005436a4));
+  globalData_005ca0e0 = RenderMode_Create(((const char *)igi_ptr((uintptr_t)((string_Direct3D_005436a4)))));
   openMethod = Display_GetOpenMethod();
   RenderMode_SetMethod(globalData_005ca0e0,openMethod);
   openMethod = Display_GetCloseMethod();
@@ -77,8 +77,8 @@ void Direct3D_Init(void)
   globalData_00bcad7c = PtrList_New((int)(10));
   globalData_00bcadac = PtrList_New((int)(10));
   globalData_00bcadc4 = PtrList_New((int)(10));
-  globalData_00bcacec = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcadc4), (void *)(uintptr_t)(DisplayRender_ProcessCouldntsetrender));
-  globalData_00bcade0 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcadc4), (void *)(uintptr_t)(Direct3D_ClippingOff));
+  globalData_00bcacec = PtrList_Add(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadc4)))), ((void *)igi_ptr((uintptr_t)((DisplayRender_ProcessCouldntsetrender)))));
+  globalData_00bcade0 = PtrList_Add(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadc4)))), ((void *)igi_ptr((uintptr_t)((Direct3D_ClippingOff)))));
   AppMain_AddWinProcCallback(Direct3D_WinProcCB);
   Direct3D_AddRestoreCallback(Direct3D_RestoreVertexBuffers);
   return;

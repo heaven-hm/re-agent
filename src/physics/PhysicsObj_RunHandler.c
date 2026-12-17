@@ -17,7 +17,7 @@
 
 void PhysicsObj_RunHandler(void)
 {
-  Error_Show((const char *)(uintptr_t)(string_PhysicsObj_run_handler_must_be_o_0054e53c));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_PhysicsObj_run_handler_must_be_o_0054e53c)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

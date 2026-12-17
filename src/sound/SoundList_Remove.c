@@ -19,7 +19,7 @@ void SoundList_Remove(SoundList * arg1, Sound * s)
 {
   uint32_t lists = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  List_Remove((Node *)(uintptr_t)(text));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((text)))));
   return;
 
 }

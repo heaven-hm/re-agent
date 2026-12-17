@@ -17,6 +17,6 @@
 
 uint32_t StatusMessage_Changed(int32_t param1)
 {
-  VarString_Bind((VarString *)(uintptr_t)(param1 + 0x60), (Task *)(uintptr_t)(param1));
+  VarString_Bind(((VarString *)igi_ptr((uintptr_t)((param1 + 0x60)))), ((Task *)igi_ptr((uintptr_t)((param1)))));
   return 0;
 }

@@ -18,7 +18,7 @@
 void Gun_RemoveFromWorldHandler(Gun * g)
 {
   uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  Gun_RemoveFromWorld((Gun *)(uintptr_t)(group));
+  Gun_RemoveFromWorld(((Gun *)igi_ptr((uintptr_t)((group)))));
   return;
 
 }

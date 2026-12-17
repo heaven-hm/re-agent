@@ -31,11 +31,11 @@ uint32_t crt_fwrite(char * buffer, uint32_t size, uint32_t count, int32_t * file
   }
   else {
     uintValue4 = uintValue5;
-    if ((*(uint16_t *)(filePtr + 3) & 0x10c) == 0) {
-      filePtr = (int32_t *)0x1000;
+    if ((*((uint16_t *)igi_ptr((uintptr_t)((filePtr + 3)))) & 0x10c) == 0) {
+      filePtr = ((int32_t *)igi_ptr((uintptr_t)(0x1000)));
     }
     else {
-      filePtr = (int32_t *)filePtr[6];
+      filePtr = ((int32_t *)igi_ptr((uintptr_t)(filePtr[6])));
     }
     do {
       if (((ptrVal1[3] & 0x108U) == 0) || (uintValue6 = ptrVal1[1], uintValue6 == 0)) {
@@ -57,13 +57,13 @@ label_00516e7a:
           }
           goto label_00516e31;
         }
-        intValue2 = crt_flsbuf((int)((int32_t)*buffer), (CrtFile *)(uintptr_t)(ptrVal1));
+        intValue2 = crt_flsbuf((int)((int32_t)*buffer), ((CrtFile *)igi_ptr((uintptr_t)((ptrVal1)))));
         if (intValue2 == -1) goto label_00516e7a;
         buffer = buffer + 1;
-        filePtr = (int32_t *)ptrVal1[6];
+        filePtr = ((int32_t *)igi_ptr((uintptr_t)(ptrVal1[6])));
         uintValue4 = uintValue4 - 1;
         if ((int32_t)filePtr < 1) {
-          filePtr = (int32_t *)0x1;
+          filePtr = ((int32_t *)igi_ptr((uintptr_t)(0x1)));
         }
       }
       else {

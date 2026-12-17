@@ -20,7 +20,7 @@ void DiscardTerrain_WorldAdd(DiscardTerrain * dt, WorldEventArg * arg2)
   int32_t deltaTime = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dt)))));
   int32_t arg = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
   DynCube_Add(*((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x68)))),deltaTime,deltaTime + 0xf0,0x45800000,4);
-  DynCube_MoveBox((Terrain *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((arg + 4))))), (DynCubeObj *)(uintptr_t)(deltaTime), (const Vec3d *)(uintptr_t)(deltaTime + 0x138), (const Vec3d *)(uintptr_t)(deltaTime + 0x108), (const Vec3d *)(uintptr_t)(deltaTime + 0x120));
+  DynCube_MoveBox(((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((arg + 4)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((deltaTime)))), ((const Vec3d *)igi_ptr((uintptr_t)((deltaTime + 0x138)))), ((const Vec3d *)igi_ptr((uintptr_t)((deltaTime + 0x108)))), ((const Vec3d *)igi_ptr((uintptr_t)((deltaTime + 0x120)))));
   return;
 
 }

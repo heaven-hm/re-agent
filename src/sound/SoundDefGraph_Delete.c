@@ -19,7 +19,7 @@ void SoundDefGraph_Delete(SoundDefGraph * s)
 {
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   if (*((char *)igi_ptr((uintptr_t)((text + 0xd4)))) == '\0') {
-    Sound_RemoveTask((void *)(uintptr_t)(text));
+    Sound_RemoveTask(((void *)igi_ptr((uintptr_t)((text)))));
   }
   return;
 

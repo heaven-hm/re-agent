@@ -19,10 +19,10 @@ char Game_Start(void)
 {
   int32_t playIntro;
 
-  AppContext_SetName((const char *)(uintptr_t)(&globalPointer_00536144));
+  AppContext_SetName(((const char *)igi_ptr((uintptr_t)((&globalPointer_00536144)))));
   AppContext_SetQvmOnly((int)(1));
   Modules_Open();
-  Flow_New((Task *)(uintptr_t)(0));
+  Flow_New(((Task *)igi_ptr((uintptr_t)((0)))));
   playIntro = AppContext_GetPlayIntro();
   if (playIntro == 0) {
     Flow_SetRequest((int)(4));

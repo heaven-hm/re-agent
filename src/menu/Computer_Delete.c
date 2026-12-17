@@ -17,7 +17,7 @@
 
 void Computer_Delete(void)
 {
-  Task_Delete((Task *)(uintptr_t)(globalData_005be2cc));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)((globalData_005be2cc)))));
   return;
 
 }

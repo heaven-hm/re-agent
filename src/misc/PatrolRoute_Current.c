@@ -18,6 +18,6 @@
 PatrolCommand * PatrolRoute_Current(PatrolRoute * r)
 {
   int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
-  return (PatrolCommand *)igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((result + 4))))));
+  return ((PatrolCommand *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((result + 4)))))))));
 
 }

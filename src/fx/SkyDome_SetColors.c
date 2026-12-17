@@ -41,7 +41,7 @@ void SkyDome_SetColors(SkyDome * d, const float * arg2, const float * c2, const 
   data[0xf] = *vecC5;
   data[0x10] = vecC5[1];
   data[0x11] = vecC5[2];
-  SkyDome_Fill((SkyDome *)(uintptr_t)(data));
+  SkyDome_Fill(((SkyDome *)igi_ptr((uintptr_t)((data)))));
   return;
 
 }

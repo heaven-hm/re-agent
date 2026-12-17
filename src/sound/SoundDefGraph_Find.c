@@ -17,7 +17,7 @@
 
 void SoundDefGraph_Find(SoundDefGraph * s, SoundFindArg * a)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
   uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
   uint8_t byteValue1;
   uint8_t * bytePtr2;

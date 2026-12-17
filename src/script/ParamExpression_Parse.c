@@ -23,7 +23,7 @@ void ParamExpression_Parse(char ** arg1, ParamCursor * c)
   uint32_t uintValue2;
   char * charPtr3;
 
-  ParamCursor_Need((ParamCursor *)(uintptr_t)(count), (int)(1));
+  ParamCursor_Need(((ParamCursor *)igi_ptr((uintptr_t)((count)))), (int)(1));
   uintValue2 = 0xffffffff;
   charPtr3 = ((char *)igi_ptr((uintptr_t)(*field)));
   do {

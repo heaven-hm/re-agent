@@ -32,16 +32,16 @@ void Qvm_OpPushIndexed(Qvm * vm)
 
   ptrVal11 = virtualMachine;
   uintPtr2 = (uint8_t *)(*virtualMachine + virtualMachine[5]);
-  switch(igi_float_bits(*uintPtr2)) {
-  case 1090519040u:
+  switch(*uintPtr2) {
+  case 8:
     intValue8 = 4;
     uintValue6 = *(uint32_t *)(uintPtr2 + 1);
     break;
-  case 1091567616u:
+  case 9:
     intValue8 = 1;
     uintValue6 = (uint32_t)(uint8_t)uintPtr2[1];
     break;
-  case 1092616192u:
+  case 10:
     intValue8 = 2;
     virtualMachine = (int32_t *)((uint32_t)(((uint64_t)(igi_subpiece16((const void *)&(virtualMachine), 2)) << 16) | ((uint64_t)(*(uint16_t *)(uintPtr2 + 1)) & 0xFFFFULL)));
     uintValue6 = (uint32_t)*(uint16_t *)(uintPtr2 + 1);

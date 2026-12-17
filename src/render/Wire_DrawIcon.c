@@ -19,7 +19,7 @@ void Wire_DrawIcon(Wire * w, Task ** arg2)
 {
   uint32_t weight = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
   int32_t * human = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  StatusScreen_DrawActionIcon((StatusScreen *)(uintptr_t)(*human), (void *)(uintptr_t)(*human + 0x4ac));
+  StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*human)))), ((void *)igi_ptr((uintptr_t)((*human + 0x4ac)))));
   return;
 
 }

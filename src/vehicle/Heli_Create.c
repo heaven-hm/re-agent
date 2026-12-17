@@ -20,9 +20,9 @@ void Heli_Create(Heli * h)
   uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   uint32_t taskList3;
 
-  Heli_Reset((Heli *)(uintptr_t)(handle));
+  Heli_Reset(((Heli *)igi_ptr((uintptr_t)((handle)))));
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)((void *)0));
+  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList3)))))))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
   return;
 
 }

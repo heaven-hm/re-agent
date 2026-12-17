@@ -106,15 +106,15 @@ label_0040ecbe:
         }
       }
       else {
-        switch(igi_float_bits(ptrVal8[0x184])) {
-        case 1077936128u:
+        switch(ptrVal8[0x184]) {
+        case 3:
           *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
           *(uint32_t *)(stateMachine + 0x10) = 9;
           charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x24);
           *(CodePointer **)(stateMachine + 0x14) = charPtr2;
           (*charPtr2)(stateMachine,intValue3);
           return;
-        case 1082130432u:
+        case 4:
           if (get != 0) {
             *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
             *(uint32_t *)(stateMachine + 0x10) = 7;
@@ -139,7 +139,7 @@ label_0040ecbe:
           *(CodePointer **)(stateMachine + 0x14) = charPtr2;
           (*charPtr2)(stateMachine,intValue3);
           return;
-        case 1086324736u:
+        case 6:
           attached = Script_EvalConst((const char *)(uintptr_t)(string_AMMO_ID_MEDIPACK_00538e2c));
           deselectEvent = AmmoList_Find((AmmoList *)(uintptr_t)(intValue3 + 0x340), (int)(attached));
           if (((deselectEvent != 0) && (*(int32_t *)(deselectEvent + 4) != 0)) && (*(float *)(intValue3 + 0x254) != 0.0)) {
@@ -151,7 +151,7 @@ label_0040ecbe:
             return;
           }
           break;
-        case 1088421888u:
+        case 7:
           if (get != 0) {
             *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
             *(uint32_t *)(stateMachine + 0x10) = 8;

@@ -18,9 +18,9 @@
 void CollMesh_Free(CollMeshRes * m)
 {
   int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
-  Resource_Flush((void *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x10))))));
-  List_Remove((Node *)(uintptr_t)(matrix));
-  Mem_Free((void *)(uintptr_t)(matrix));
+  Resource_Flush(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x10)))))))));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((matrix)))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((matrix)))));
   return;
 
 }

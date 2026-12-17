@@ -17,6 +17,6 @@
 
 Level * Level_Get(void)
 {
-  return (Level *)igi_guest_ptr((uint32_t)(globalData_00a758a4));
+  return ((Level *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a758a4)))));
 
 }

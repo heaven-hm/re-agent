@@ -29,10 +29,10 @@ void AddAmmo_Run(AddAmmo * t)
   if (charValue2 != '\0') {
     find = AmmoType_Find((int)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20))))));
     if (find != 0) {
-      AmmoList_Add((AmmoList *)(uintptr_t)(intValue1 + 0x340), (int)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20))))), (int)((int32_t)*((int16_t *)igi_ptr((uintptr_t)((task + 0x44))))));
+      AmmoList_Add(((AmmoList *)igi_ptr((uintptr_t)((intValue1 + 0x340)))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20))))), (int)((int32_t)*((int16_t *)igi_ptr((uintptr_t)((task + 0x44))))));
     }
   }
-  Task_Delete((Task *)(uintptr_t)(task));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)((task)))));
   return;
 
 }

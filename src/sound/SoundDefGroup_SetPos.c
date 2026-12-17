@@ -17,7 +17,7 @@
 
 void SoundDefGroup_SetPos(SoundDefGroup * g, double * pos)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   int32_t intValue1;
   uint32_t * uintPtr2;

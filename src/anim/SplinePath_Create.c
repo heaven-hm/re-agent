@@ -17,7 +17,7 @@
 
 void SplinePath_Create(SplinePath * p)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

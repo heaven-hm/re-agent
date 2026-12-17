@@ -18,7 +18,7 @@
 void WeaponConfig_Create(WeaponConfig * c)
 {
   uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  WeaponConfig_Clear((WeaponConfig *)(uintptr_t)(count));
+  WeaponConfig_Clear(((WeaponConfig *)igi_ptr((uintptr_t)((count)))));
   return;
 
 }

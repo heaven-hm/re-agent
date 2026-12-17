@@ -49,26 +49,26 @@ void WaterMesh_Subdivide(WaterMesh * w, WaterNode * n)
   intValue2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)num + 0x1c));
   *(uint32_t *)(num + 5) = 1;
   intValue3 = (&globalData_00a84584)[intValue2];
-  switch(igi_float_bits(intValue3)) {
-  case 0u:
+  switch(intValue3) {
+  case 0:
     localVar_34 = 0;
     (&globalData_00a84584)[intValue2] = intValue3 + 1;
     localVar_30 = 0;
     num = (double *)0x0;
     break;
-  case 1065353216u:
+  case 1:
     localVar_34 = 0;
     (&globalData_00a84584)[intValue2] = intValue3 + 1;
     localVar_30 = 2;
     num = (double *)0x0;
     break;
-  case 1073741824u:
+  case 2:
     localVar_34 = 2;
     (&globalData_00a84584)[intValue2] = intValue3 + 1;
     localVar_30 = 0;
     num = (double *)0x0;
     break;
-  case 1077936128u:
+  case 3:
     localVar_34 = 2;
     localVar_30 = 2;
   default:

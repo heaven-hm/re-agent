@@ -25,7 +25,7 @@ void NodeCriteria_Unregister(int arg1)
   uintPtr1 = &globalData_00a800fc;
   do {
     if ((mask & 1 << (byteValue2 & 0x1f)) != 0) {
-      Script_UnregisterSymbol((const char *)(uintptr_t)(*uintPtr1));
+      Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((*uintPtr1)))));
       *((uint8_t *)igi_ptr((uintptr_t)((uintPtr1 + -1)))) = 0;
       *uintPtr1 = 0;
     }

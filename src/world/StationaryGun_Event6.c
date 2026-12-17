@@ -19,7 +19,7 @@ void StationaryGun_Event6(void * arg1, Human ** msg)
 {
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
-  StatusScreen_DrawActionIcon((StatusScreen *)(uintptr_t)(*message), (void *)(uintptr_t)(*message + 0x434));
+  StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*message)))), ((void *)igi_ptr((uintptr_t)((*message + 0x434)))));
   return;
 
 }

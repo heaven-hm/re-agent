@@ -18,7 +18,7 @@
 void MenuManager_Free(void * arg1)
 {
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  Task_Delete((Task *)(uintptr_t)(task));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)((task)))));
   return;
 
 }

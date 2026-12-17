@@ -18,8 +18,8 @@
 void Script_FreeRefBlock(Node * arg1)
 {
   uint32_t block = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  List_Remove((Node *)(uintptr_t)(block));
-  Mem_Free((void *)(uintptr_t)(block));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((block)))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((block)))));
   return;
 
 }

@@ -21,7 +21,7 @@ Task * Heli_FindDoor(Heli * h)
   uint32_t type;
 
   type = HeliDoor_GetType();
-  Task_FindChild((Task *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((handle + 0xe8))))), (uint16_t)(type));
-  return (Task *)igi_guest_ptr((uint32_t)(0));
+  Task_FindChild(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((handle + 0xe8)))))))), (uint16_t)(type));
+  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }

@@ -21,8 +21,8 @@ void ParamInt32_Parse(int * v, ParamCursor * c)
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
   uint32_t argInt;
 
-  ParamCursor_Need((ParamCursor *)(uintptr_t)(count), (int)(1));
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(count[1]), (int)(*count));
+  ParamCursor_Need(((ParamCursor *)igi_ptr((uintptr_t)((count)))), (int)(1));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((count[1])))), (int)(*count));
   *vector = argInt;
   *count = *count + 1;
   return;

@@ -20,7 +20,7 @@ void GenericPhysicsObj_Delete(PhysObj * o)
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
   uint32_t world;
 
-  PhysicsObj_Free((PhysObj *)(uintptr_t)(object));
+  PhysicsObj_Free(((PhysObj *)igi_ptr((uintptr_t)((object)))));
   world = Game_GetWorld(object);
   DynCube_Remove(world);
   return;

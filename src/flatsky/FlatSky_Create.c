@@ -28,7 +28,7 @@ void FlatSky_Create(FlatSky * s)
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x78)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x7c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x80)))) = 0;
-  DynCube_ListAdd((Terrain *)(uintptr_t)(uintValue1), (DynCubeObj *)(uintptr_t)(text), (int)(0xffffffff));
+  DynCube_ListAdd(((Terrain *)igi_ptr((uintptr_t)((uintValue1)))), ((DynCubeObj *)igi_ptr((uintptr_t)((text)))), (int)(0xffffffff));
   uintValue1 = SkyDome_New();
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x84)))) = uintValue1;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x88)))) = 0x41700000;

@@ -17,7 +17,7 @@
 
 void ComputerHilight_ParseIds(ComputerHilight * h)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
   char charValue1;
   bool byteValue2;
   int32_t entryOffset;
@@ -25,8 +25,8 @@ void ComputerHilight_ParseIds(ComputerHilight * h)
   char * charPtr5;
 
   byteValue2 = false;
-  charPtr5 = (char *)(handle + 0x8c);
-  *(uint32_t *)(handle + 0x18c) = 0;
+  charPtr5 = ((char *)igi_ptr((uintptr_t)((handle + 0x8c))));
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) = 0;
   do {
     charValue1 = *charPtr5;
     if (charValue1 == '\0') {
@@ -53,17 +53,17 @@ void ComputerHilight_ParseIds(ComputerHilight * h)
     case '8':
     case '9':
       intValue4 = Crt_AsciiToInt(charPtr5);
-      if ((byteValue2) && (*(int32_t *)(handle + 0x18c) != 0)) {
-        entryOffset = *(int32_t *)(handle + 0x18c + *(int32_t *)(handle + 0x18c) * 4);
-        while ((entryOffset = entryOffset + 1, entryOffset < intValue4 && (*(int32_t *)(handle + 0x18c) < 0x40))) {
-          *(int32_t *)(handle + 400 + *(int32_t *)(handle + 0x18c) * 4) = entryOffset;
-          *(int32_t *)(handle + 0x18c) = *(int32_t *)(handle + 0x18c) + 1;
+      if ((byteValue2) && (*((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) != 0)) {
+        entryOffset = *((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c + *((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) * 4))));
+        while ((entryOffset = entryOffset + 1, entryOffset < intValue4 && (*((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) < 0x40))) {
+          *((int32_t *)igi_ptr((uintptr_t)((handle + 400 + *((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) * 4)))) = entryOffset;
+          *((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) = *((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) + 1;
         }
         byteValue2 = false;
       }
-      entryOffset = *(int32_t *)(handle + 0x18c);
-      *(int32_t *)(handle + 400 + entryOffset * 4) = intValue4;
-      *(int32_t *)(handle + 0x18c) = *(int32_t *)(handle + 0x18c) + 1;
+      entryOffset = *((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c))));
+      *((int32_t *)igi_ptr((uintptr_t)((handle + 400 + entryOffset * 4)))) = intValue4;
+      *((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) = *((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c)))) + 1;
       for (; intValue4 != 0; intValue4 = intValue4 / 10) {
         charPtr5 = charPtr5 + 1;
         entryOffset = intValue4 * 0x66666667;
@@ -72,7 +72,7 @@ void ComputerHilight_ParseIds(ComputerHilight * h)
     }
     charPtr5 = charPtr5 + 1;
 label_00468756:
-    if (0x3f < *(int32_t *)(handle + 0x18c)) {
+    if (0x3f < *((int32_t *)igi_ptr((uintptr_t)((handle + 0x18c))))) {
       (void)(entryOffset); return;
     }
   } while( true );

@@ -39,7 +39,7 @@ void DiscardTerrain_Create(DiscardTerrain * dt)
   *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 300)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x134)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x150)))) = 10;
-  find = VirModel_Find((const char *)(uintptr_t)(string_johan_0053c918));
+  find = VirModel_Find(((const char *)igi_ptr((uintptr_t)((string_johan_0053c918)))));
   RigidDynCubeObj_Init(globalData_00a44344,deltaTime,find);
   DynCube_Add(*((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x68)))),deltaTime,((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0xf0)))),0x45800000,4);
   return;

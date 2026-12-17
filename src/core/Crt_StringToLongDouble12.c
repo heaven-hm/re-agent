@@ -65,8 +65,8 @@ label_004adc50:
   intValue4 = 1;
   byteValue5 = *bytePtr6;
   bytePtr7 = bytePtr6 + 1;
-  switch(igi_float_bits(intValue3)) {
-  case 0u:
+  switch(intValue3) {
+  case 0:
     if (('0' < (char)byteValue5) && ((char)byteValue5 < ':')) {
 label_004adc6d:
       intValue3 = 3;
@@ -90,14 +90,14 @@ label_004add2c:
       bytePtr6 = bytePtr7;
     }
     goto label_004adc50;
-  case 1065353216u:
+  case 1:
     if (('0' < (char)byteValue5) && (localVar_14 = intValue4, (char)byteValue5 < ':')) goto label_004adc6d;
     localVar_14 = intValue4;
     if (byteValue5 == globalData_00544280) goto label_004add87;
     if ((byteValue5 == 0x2b) || (byteValue5 == 0x2d)) goto label_004add01;
     if (byteValue5 == 0x30) goto label_004add2c;
     goto label_004adcda;
-  case 1073741824u:
+  case 2:
     if (('0' < (char)byteValue5) && ((char)byteValue5 < ':')) goto label_004adc6d;
     if (byteValue5 != globalData_00544280) {
       if (byteValue5 == 0x30) goto label_004add2c;
@@ -106,7 +106,7 @@ label_004add2c:
 label_004adc7c:
     intValue3 = 5;
     break;
-  case 1077936128u:
+  case 3:
     localVar_14 = intValue4;
     while( true ) {
       if (globalData_0054427c < 2) {
@@ -133,7 +133,7 @@ label_004add87:
     intValue3 = 4;
     bytePtr6 = bytePtr7;
     goto label_004adc50;
-  case 1082130432u:
+  case 4:
     localVar_28 = intValue4;
     localVar_14 = intValue4;
     if (localVar_8 == 0) {
@@ -174,7 +174,7 @@ label_004adcda:
       intValue3 = 6;
     }
     break;
-  case 1084227584u:
+  case 5:
     if (globalData_0054427c < 2) {
       uintValue1 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)byteValue5 * 2] & 4;
       localVar_28 = intValue4;
@@ -190,7 +190,7 @@ label_004adcda:
 label_004adee1:
     bytePtr7 = param3;
     goto label_004adf71;
-  case 1086324736u:
+  case 6:
     param3 = bytePtr6 + -1;
     if (('0' < (char)byteValue5) && ((char)byteValue5 < ':')) goto label_004ade8f;
     if (byteValue5 == 0x2b) goto label_004adec7;
@@ -199,13 +199,13 @@ label_004adee1:
 label_004ade60:
     intValue3 = 8;
     break;
-  case 1088421888u:
+  case 7:
     if (((char)byteValue5 < '1') || ('9' < (char)byteValue5)) {
       if (byteValue5 == 0x30) goto label_004ade60;
       goto label_004adee1;
     }
     goto label_004ade8f;
-  case 1090519040u:
+  case 8:
     while (byteValue5 == 0x30) {
       byteValue5 = *bytePtr7;
       bytePtr7 = bytePtr7 + 1;
@@ -218,7 +218,7 @@ label_004ade91:
 label_004ade92:
     bytePtr6 = bytePtr7 + -1;
     goto label_004adc50;
-  case 1091567616u:
+  case 9:
     localVar_24 = 1;
     intValue3 = 0;
     goto label_004adef2;

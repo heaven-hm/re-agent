@@ -19,7 +19,7 @@ void AmmoPickup_Run(AmmoPickup * t)
 {
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   if (*((char *)igi_ptr((uintptr_t)((task + 0x109)))) != '\0') {
-    Task_Delete((Task *)(uintptr_t)(task));
+    Task_Delete(((Task *)igi_ptr((uintptr_t)((task)))));
   }
   return;
 

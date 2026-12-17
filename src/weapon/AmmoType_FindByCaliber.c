@@ -28,11 +28,11 @@ AmmoType * AmmoType_FindByCaliber(int arg1)
     do {
       get = AmmoType_Get((int)(intValue3));
       if (*((int32_t *)igi_ptr((uintptr_t)((get + 4)))) == caliber) {
-        return (AmmoType *)igi_guest_ptr((uint32_t)(get));
+        return ((AmmoType *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(get)))));
       }
       intValue3 = intValue3 + 1;
     } while (intValue3 < count);
   }
-  return (AmmoType *)igi_guest_ptr((uint32_t)(0));
+  return ((AmmoType *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 
 }
