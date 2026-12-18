@@ -88,7 +88,7 @@
     <text x="64" y="118" fill="#5ee0ff" font-size="14" font-weight="700" letter-spacing="4">RECOMPILATION + DECOMPILATION</text>
     <text x="58" y="196" fill="#f2f6ff" font-size="58" font-weight="800" letter-spacing="0.5">PROJECT IGI</text>
     <text x="58" y="250" fill="#f2f6ff" font-size="58" font-weight="800" letter-spacing="1">REVERSED</text>
-    <text x="62" y="304" fill="#5ee0ff" font-size="22" font-weight="700" letter-spacing="3">RECOMP + DECOMP HYBRID</text>
+    <text x="62" y="316" fill="#5ee0ff" font-size="22" font-weight="700" letter-spacing="3">RECOMP + DECOMP HYBRID</text>
     <rect x="66" y="290" width="132" height="4" rx="2" fill="url(#accent)"/>
     <text x="66" y="336" fill="#9db4d4" font-size="19">Reconstructed C11 from the US retail v1.0 executable</text>
     <text x="66" y="366" fill="#5f7fa6" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5,724 functions · 102 modules · 5,734 symbols · GPL-2.0-or-later</text>
