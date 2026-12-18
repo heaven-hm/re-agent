@@ -903,8 +903,15 @@ _Static_assert(offsetof(GuestGame, paused) == 0xE0, "GuestGame.paused");
 typedef struct GuestLevelFlow {
     uint8_t prefix0[0x60];
     uint8_t isComplete;             /* 0x60 */
+    uint8_t isFailed;               /* 0x61 */
+    uint8_t pad62[2];
+    int32_t eDifficulty;            /* 0x64 */
+    int32_t nTick;                  /* 0x68 */
 } GuestLevelFlow;
 _Static_assert(offsetof(GuestLevelFlow, isComplete) == 0x60, "GuestLevelFlow.isComplete");
+_Static_assert(offsetof(GuestLevelFlow, isFailed) == 0x61, "GuestLevelFlow.isFailed");
+_Static_assert(offsetof(GuestLevelFlow, eDifficulty) == 0x64, "GuestLevelFlow.eDifficulty");
+_Static_assert(offsetof(GuestLevelFlow, nTick) == 0x68, "GuestLevelFlow.nTick");
 
 typedef struct GuestLevel {
     uint8_t prefix0[0x28];
@@ -946,6 +953,34 @@ _Static_assert(sizeof(GuestAlarmControl) == 0x350, "GuestAlarmControl");
 _Static_assert(offsetof(GuestAlarmControl, isAlarm) == 0x2A1, "GuestAlarmControl.isAlarm");
 _Static_assert(offsetof(GuestAlarmControl, lastAlarm) == 0x2A2, "GuestAlarmControl.lastAlarm");
 _Static_assert(offsetof(GuestAlarmControl, nTriggerLastTick) == 0x2A4, "GuestAlarmControl.nTriggerLastTick");
+
+/* props/switch.c Switch guest layout (0x228). */
+typedef struct GuestSwitch {
+    uint8_t prefix0[0x1C0];
+    uint8_t isOn;                   /* 0x1C0 */
+    uint8_t isLastOn;               /* 0x1C1 */
+    uint8_t isDestroyed;            /* 0x1C2 */
+    uint8_t isLastDestroyed;        /* 0x1C3 */
+    uint8_t isPressed;              /* 0x1C4 */
+    uint8_t isLastPressed;          /* 0x1C5 */
+    uint8_t pad1C6[2];
+    int32_t pressTick;              /* 0x1C8 */
+    uint8_t registered;             /* 0x1CC */
+    uint8_t pad1CD[3];
+    uint8_t on[0x220 - 0x1D0];      /* VarString at 0x1D0 */
+    uint8_t destroyable;            /* 0x220 */
+    uint8_t tail[0x228 - 0x221];
+} GuestSwitch;
+_Static_assert(sizeof(GuestSwitch) == 0x228, "GuestSwitch");
+_Static_assert(offsetof(GuestSwitch, isOn) == 0x1C0, "GuestSwitch.isOn");
+_Static_assert(offsetof(GuestSwitch, isLastOn) == 0x1C1, "GuestSwitch.isLastOn");
+_Static_assert(offsetof(GuestSwitch, isDestroyed) == 0x1C2, "GuestSwitch.isDestroyed");
+_Static_assert(offsetof(GuestSwitch, isLastDestroyed) == 0x1C3, "GuestSwitch.isLastDestroyed");
+_Static_assert(offsetof(GuestSwitch, isPressed) == 0x1C4, "GuestSwitch.isPressed");
+_Static_assert(offsetof(GuestSwitch, isLastPressed) == 0x1C5, "GuestSwitch.isLastPressed");
+_Static_assert(offsetof(GuestSwitch, pressTick) == 0x1C8, "GuestSwitch.pressTick");
+_Static_assert(offsetof(GuestSwitch, registered) == 0x1CC, "GuestSwitch.registered");
+_Static_assert(offsetof(GuestSwitch, destroyable) == 0x220, "GuestSwitch.destroyable");
 
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
