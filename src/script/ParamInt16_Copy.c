@@ -3,7 +3,7 @@
  *
  * Name      : ParamInt16_Copy
  * Module    : script
- * Signature : void ParamInt16_Copy(int16_t * arg1, int16_t ** dst)
+ * Signature : void ParamInt16_Copy(int16_t * field, int16_t ** dst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-void ParamInt16_Copy(int16_t * arg1, int16_t ** dst)
+void ParamInt16_Copy(int16_t * field, int16_t ** dst)
 {
-  uint16_t * field = (uint16_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
-  *((uint16_t *)igi_ptr((uintptr_t)(*destination))) = *field;
+  uint16_t *source = (uint16_t *)igi_ptr((uintptr_t)(field));
+  uint32_t *destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
+  *((uint16_t *)igi_ptr((uintptr_t)(*destination))) = *source;
   return;
 
 }

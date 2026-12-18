@@ -3,7 +3,7 @@
  *
  * Name      : ParamGraphEnvelope_ArgCount
  * Module    : script
- * Signature : void ParamGraphEnvelope_ArgCount(void * v, int * n)
+ * Signature : void ParamGraphEnvelope_ArgCount(void * envelope, int * count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-void ParamGraphEnvelope_ArgCount(void * v, int * n)
+void ParamGraphEnvelope_ArgCount(void * envelope, int * count)
 {
-  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(n));
-  *num = 0xb;
+  int32_t *out = (int32_t *)igi_ptr((uintptr_t)(count));
+  (void)envelope;
+  *out = 0xb;
   return;
 
 }
