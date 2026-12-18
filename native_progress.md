@@ -459,3 +459,110 @@ Blocker notes:
 * `gate-fail`, `weak-verification`, `binary-analysis-failed`,
   `misdecompiled-ret-eax`, and `unparsed-source` need the corresponding
   source or evidence fixes described in `docs/NATIVE_PIPELINE.md`.
+
+---
+
+## Runtime execution inventory and ParamTable/Plane fault triage (2026-12-18, `develop` `a5cbfc71c`)
+
+### Current generated totals (authoritative for this tree)
+
+The per-task delta above (active-before 1639, +27 implemented / +17 verified /
+10 unverified, 4058 blocked) is preserved as that task's historical record.
+Regenerating against the current source tree and the US retail EXE
+(SHA-256 `dea34892…15a01`) gives the following from
+`build/gen/src_native_coverage.json` + `build/gen/active_src_files.txt`:
+
+| Count | Value |
+| --- | ---: |
+| Total source files | 5,724 |
+| Parsed / with verified binary address | 5,722 / 5,576 |
+| Eligible source functions | 1,778 |
+| Active C11 hooks **registered** | 1,663 |
+| Active hook adapters generated (`src_dispatch.c`) | 1,663 |
+| Catalog-only / rejected files | 4,061 |
+| Generated non-active trampolines | 210 |
+| Distinct natives **actually entered at runtime** | not a build-time number (`runtime_invoked_functions = null`) |
+
+The earlier prose snapshot "1666 active / 4058 blocked" and the current
+"1663 / 4061" both sum to 5,724; the 3-function difference is generator/evidence
+drift between snapshots, not deleted sources. Registration is not execution:
+the 1,663 are hooks that *could* run, not functions observed in a session.
+
+### Actually-executed inventory (new this slice)
+
+`a5cbfc71c` adds a throttle-independent execution inventory. Every entered
+active C11 native is recorded once (guest VA + name + running count) via a
+lock-free atomic hash in `rt_native_method_enter`, with no allocation,
+formatting, or file I/O on the hot path; the table is flushed to
+`native_inventory.log` at clean exit (`inventory_file` / `IGI_INVENTORY_FILE`,
+`inventory` / `IGI_INVENTORY`). Collection is independent of `native_methods`,
+`log_delay`, log level, and the include/exclude log filters. The existing
+per-function JSON report (`IGI_RUNTIME_REPORT` / `IGI_NATIVE_STATS`,
+`src_stats_write_report`) additionally records `entered`, `returned_ok`,
+`guest_fallback_invoked`, `native_failed`, and `differential_mismatch`.
+Include/exclude live-log filters: `include`/`filter` (`IGI_LOG_FILTER`) and
+`exclude` (`IGI_LOG_EXCLUDE`); filters gate detailed logs only, never
+execution or the inventory.
+
+Tests: `build/.venv/bin/python -m pytest tests/test_runtime_config.py
+tests/test_native_inventory.py tests/test_native_method_logging.py -q` →
+**37 passed**; `cmake --build build --target igi1` → exit 0.
+
+### Corrected triage: the "ParamTable container grow / `0x434A0A` ESI=0" report
+
+The earlier hypothesis — `Script_TaskContainer_Grow @ 0x4F1980`, a NULL
+container header via `ParamTable_Add`/`ParamTable_Extend`, and a six-argument
+ABI defect — does **not** match the retail binary (capstone, image base
+`0x400000`). Live disassembly of `IGI.EXE`:
+
+* `0x4F1980` is **`ParamTable_Extend`**, and the retail code is a correct
+  grow-copy: `ParamTable_New(count + extra)`, `rep movsd` copy of the old
+  0x10-byte elements into the new guest data buffer, preserve the old count
+  into `new[0]`, and **return the new table in `eax`** (it does not return 0).
+* `0x4F1950` is **`ParamTable_New`**: `Mem_Alloc(max*0x10 + 0xc, 4)`;
+  `[t+4]=max`, `[t]=0`, `[t+8]=t_guest+0xc` (a **guest** data pointer);
+  returns `t` in `eax`. The catalog C's `return igi_guest_ptr(0)` and the host
+  `alloc[2] = alloc + 3` store are the known `misdecompiled-ret-eax` /
+  host-width decompiler artifacts, not retail behavior.
+* `0x4F1A80` is **`ParamTable_Add`**, six args
+  `(task, base, field, type, flags:byte, extra)`, element stride `0x10`:
+  `+0 = field-base`, `+4 = type`, `+8 = extra` (arg6), `+0xc = flags`
+  (arg5 byte via `mov bl,[esp+0x20]` across the push/pop esp shifts), then
+  `count++` and `ret`. The `narrow-stack-param` rejection is an ABI-modeling
+  caution about the byte stack read, not a guest runtime defect.
+* `ParamTable_New.c`, `ParamTable_Extend.c`, and `ParamTable_Add.c` are
+  **catalog-only**: absent from `active_src_files.txt` and
+  `src_native_hooks.json` (rejection stages `misdecompiled-ret-eax`,
+  `gate-fail`, `narrow-stack-param`). Hybrid mode runs the original guest x86
+  for them (safe fallback). Per #19 they are **not** force-promoted and no
+  superficial NULL check is applied; promotion needs the ABI/return/guest-ptr
+  evidence fixes plus a differential oracle case.
+
+The reported fault VA `0x434A0A` is **not** in param/container growth: it lies
+in `Plane_ParamsChanged @ 0x434770` (`src/vehicle/Plane_ParamsChanged.c`,
+vehicle x87/physics; also catalog/guest-only). Linear disassembly near
+`0x4349E0` desyncs; re-synchronizing at `0x4349FC` shows a task/event-handler
+table walk (`mov esi,[ecx*4+0xAFA6E0]; test esi,esi; jne …`) ending in a
+`VarString_Bind` (`0x4F1400`) call, and `0x434A0A` falls mid-instruction
+(`add ebx,0x838`). That is consistent with a guest-EIP / JIT-translation or
+emulator-boundary artifact with a null emulated handler/object (`ESI=0`), not a
+clean ParamTable container NULL. The retail x86 is correct and
+`bench_result.txt` records a successful headless boot/render (120 frames,
+30 fps, ~272 draws).
+
+### Reproduction gap and exact next action
+
+The headless stdio harness (`IGI_DIFFTEST=stdio`, `LIST`/`CALL_SRC`/`DIFF`)
+dispatches only active hooks and cannot load a mission/vehicle to reach
+`Plane_ParamsChanged`; the original crash `igi.log` was overwritten by headless
+test sessions (`igi.log` is a gitignored runtime log). To triage the live
+fault, preserve, before running headless tests: the real game-session
+`igi.log` + `bench_*.txt`, the execution mode (`hybrid` guest vs strict
+`IGI_EXEC_MODE=native` / `IGI_NATIVE`), and the crash handler's guest
+`EIP/EAX/ECX/EDX/EBX/ESP/EBP/ESI/EDI` and `[esp+…]` stack dump
+(`runtime/src/main.c` `crash_handler` already prints these), plus the
+reproducible mission/action. With that trace, the next slice is either a
+runtime/JIT/thunk-boundary fix or, for the ParamTable group, the
+return-eax/guest-pointer/`narrow-stack-param` evidence fixes followed by a
+Unicorn-vs-C11 differential case and a NULL-container regression before any
+active promotion.
