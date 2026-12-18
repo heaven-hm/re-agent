@@ -53,3 +53,25 @@ def test_chunk_get_info(h) -> None:
         return [out_size, out_align, c]
 
     h.check("Chunk_GetInfo", setup=setup)
+
+
+def test_chunk_find(h) -> None:
+    def setup(h):
+        buf = h.alloc(0x28)
+        first = struct.pack("<5I", 0x1111, 0, 0, 0x14, 0)
+        second = struct.pack("<5I", 0x2222, 0, 0, 0, 0)
+        h.write(buf, first + second)
+        return [buf, 0x2222]
+
+    h.check("Chunk_Find", setup=setup)
+
+
+def test_chunk_find_missing(h) -> None:
+    def setup(h):
+        buf = h.alloc(0x28)
+        first = struct.pack("<5I", 0x1111, 0, 0, 0x14, 0)
+        second = struct.pack("<5I", 0x2222, 0, 0, 0, 0)
+        h.write(buf, first + second)
+        return [buf, 0x3333]
+
+    h.check("Chunk_Find", setup=setup)
