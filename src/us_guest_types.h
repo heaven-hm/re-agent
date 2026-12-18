@@ -1178,6 +1178,38 @@ _Static_assert(offsetof(GuestCamera, frame) == 0x4C, "GuestCamera.frame");
 _Static_assert(offsetof(GuestCamera, count) == 0x50, "GuestCamera.count");
 _Static_assert(offsetof(GuestCamera, owner) == 0x54, "GuestCamera.owner");
 
+/* sound/soundtypes.h CellMask view and levelflow/guardgen.c GuardGenerator layout. */
+typedef struct GuestCellMask {
+    uint32_t item;                  /* 0x00: CellMask ** */
+    int32_t shift;                  /* 0x04 */
+    int32_t size;                   /* 0x08 */
+    uint8_t bits[];                 /* 0x0C */
+} GuestCellMask;
+_Static_assert(offsetof(GuestCellMask, item) == 0x00, "GuestCellMask.item");
+_Static_assert(offsetof(GuestCellMask, shift) == 0x04, "GuestCellMask.shift");
+_Static_assert(offsetof(GuestCellMask, size) == 0x08, "GuestCellMask.size");
+_Static_assert(offsetof(GuestCellMask, bits) == 0x0C, "GuestCellMask.bits");
+
+typedef struct GuestGuardGenerator {
+    GuestTask task;                 /* 0x00 */
+    uint8_t on[0x50];               /* 0x20: VarString */
+    uint8_t isOn;                   /* 0x70 */
+    uint8_t registered;             /* 0x71 */
+    uint8_t isSpawned;              /* 0x72 */
+    uint8_t unk73;                  /* 0x73 */
+    int32_t nSpawns;                /* 0x74 */
+    int32_t maxSpawns;              /* 0x78 */
+    uint32_t tree;                  /* 0x7C: GuardTemplate * */
+} GuestGuardGenerator;
+_Static_assert(sizeof(GuestGuardGenerator) == 0x80, "GuestGuardGenerator");
+_Static_assert(offsetof(GuestGuardGenerator, on) == 0x20, "GuestGuardGenerator.on");
+_Static_assert(offsetof(GuestGuardGenerator, isOn) == 0x70, "GuestGuardGenerator.isOn");
+_Static_assert(offsetof(GuestGuardGenerator, registered) == 0x71, "GuestGuardGenerator.registered");
+_Static_assert(offsetof(GuestGuardGenerator, isSpawned) == 0x72, "GuestGuardGenerator.isSpawned");
+_Static_assert(offsetof(GuestGuardGenerator, nSpawns) == 0x74, "GuestGuardGenerator.nSpawns");
+_Static_assert(offsetof(GuestGuardGenerator, maxSpawns) == 0x78, "GuestGuardGenerator.maxSpawns");
+_Static_assert(offsetof(GuestGuardGenerator, tree) == 0x7C, "GuestGuardGenerator.tree");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
