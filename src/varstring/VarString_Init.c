@@ -14,14 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "varstring.h"
+#include "../us_guest_types.h"
 
 void VarString_Init(VarString * v)
 {
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  *vector = 0;
-  vector[1] = 0;
-  vector[2] = 0;
-  vector[0x13] = 0;
+  GuestVarString *self = (GuestVarString *)igi_ptr((uintptr_t)(v));
+  self->text = 0;
+  self->expanded = 0;
+  self->expr = 0;
+  self->refCount = 0;
   return;
 
 }

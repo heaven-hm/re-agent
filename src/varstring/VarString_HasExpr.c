@@ -14,16 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "varstring.h"
+#include "../us_guest_types.h"
 
 char VarString_HasExpr(VarString * v)
 {
-  int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(v));
-  if (*vector == 0) {
+  GuestVarString *self = (GuestVarString *)igi_ptr((uintptr_t)(v));
+  if (self->text == 0) {
     return (char)(false);
   }
-  if (*((char *)igi_ptr((uintptr_t)(vector[1]))) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)(self->expanded))) == '\0') {
     return (char)(false);
   }
-  return (char)(vector[2] != 0);
+  return (char)(self->expr != 0);
 
 }

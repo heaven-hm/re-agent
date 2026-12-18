@@ -1283,6 +1283,20 @@ _Static_assert(offsetof(GuestDirlightKeyframe, ambient) == 0x40, "GuestDirlightK
 _Static_assert(offsetof(GuestDirlightKeyframe, editTime) == 0x4C, "GuestDirlightKeyframe.editTime");
 _Static_assert(offsetof(GuestDirlightKeyframe, time) == 0x50, "GuestDirlightKeyframe.time");
 
+typedef struct GuestVarString {
+    uint32_t text;                 /* 0x00 */
+    uint32_t expanded;             /* 0x04 */
+    uint32_t expr;                 /* 0x08 */
+    uint32_t refs[16];            /* 0x0C */
+    uint32_t refCount;             /* 0x4C */
+} GuestVarString;
+_Static_assert(sizeof(GuestVarString) == 0x50, "GuestVarString");
+_Static_assert(offsetof(GuestVarString, text) == 0x00, "GuestVarString.text");
+_Static_assert(offsetof(GuestVarString, expanded) == 0x04, "GuestVarString.expanded");
+_Static_assert(offsetof(GuestVarString, expr) == 0x08, "GuestVarString.expr");
+_Static_assert(offsetof(GuestVarString, refs) == 0x0C, "GuestVarString.refs");
+_Static_assert(offsetof(GuestVarString, refCount) == 0x4C, "GuestVarString.refCount");
+
 /* core/coretypes.h RenderMode/RenderModeMethod, transctx Scene, animtrig LODSettings,
  * dxinit PolyList partial view. */
 typedef struct GuestRenderModeEntry {
