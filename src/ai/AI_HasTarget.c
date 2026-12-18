@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "ai.h"
+#include "../us_guest_types.h"
 
 int AI_HasTarget(HumanAI * ai)
 {
-  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
-  return (int)(*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3aa8)))) != 0);
+  GuestHumanAI *self = (GuestHumanAI *)igi_ptr((uintptr_t)(ai));
+  return (int)(self->target != 0);
 
 }

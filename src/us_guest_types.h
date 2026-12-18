@@ -668,8 +668,36 @@ _Static_assert(offsetof(GuestAITarget, count) == 0x128, "GuestAITarget.count");
 typedef struct GuestHumanAI {
     uint8_t taskPrefix[0x14];
     uint32_t humanTask;             /* 0x14: Task *parent */
+    uint8_t fields18[0x3AA8 - 0x18];
+    uint32_t target;                /* 0x3AA8: AITarget * */
+    uint8_t pad3AAC[4];             /* 0x3AAC: targetSeen */
+    uint32_t claim;                 /* 0x3AB0: Claim * */
+    uint32_t alarmClaim;            /* 0x3AB4: Claim * */
 } GuestHumanAI;
 _Static_assert(offsetof(GuestHumanAI, humanTask) == 0x14, "GuestHumanAI.humanTask");
+_Static_assert(offsetof(GuestHumanAI, target) == 0x3AA8, "GuestHumanAI.target");
+_Static_assert(offsetof(GuestHumanAI, claim) == 0x3AB0, "GuestHumanAI.claim");
+_Static_assert(offsetof(GuestHumanAI, alarmClaim) == 0x3AB4, "GuestHumanAI.alarmClaim");
+
+/* binocular/binoculartypes.h AIStationaryGun/DetectQuery partial views. */
+typedef struct GuestAIStationaryGun {
+    uint8_t taskPrefix[0x14];
+    uint32_t parent;                /* 0x14: Task *parent */
+    uint8_t fields18[0x130 - 0x18];
+    uint32_t owner;                 /* 0x130: RigidDynCubeObj *owner */
+} GuestAIStationaryGun;
+_Static_assert(offsetof(GuestAIStationaryGun, parent) == 0x14, "GuestAIStationaryGun.parent");
+_Static_assert(offsetof(GuestAIStationaryGun, owner) == 0x130, "GuestAIStationaryGun.owner");
+
+typedef struct GuestDetectQuery {
+    uint8_t result;                 /* 0x00 */
+    uint8_t pad01[7];
+    uint32_t a;                     /* 0x08 */
+    uint32_t b;                     /* 0x0C */
+} GuestDetectQuery;
+_Static_assert(offsetof(GuestDetectQuery, result) == 0x00, "GuestDetectQuery.result");
+_Static_assert(offsetof(GuestDetectQuery, a) == 0x08, "GuestDetectQuery.a");
+_Static_assert(offsetof(GuestDetectQuery, b) == 0x0C, "GuestDetectQuery.b");
 
 /* statgun/statguntypes.h StatGun partial guest layout. */
 typedef struct GuestStatGun {
