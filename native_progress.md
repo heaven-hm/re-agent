@@ -775,3 +775,46 @@ recorded here as the honest "test blocked by missing fixture/engine state" and
 active registered / **4,061** catalog / **5,724** total; default batch manifest
 **113**; dedicated custom-fixture tests under `tests/native/`; runtime-entered
 counts remain the separate `native_inventory.log` evidence.
+
+---
+
+## Workstream C+B: Keys ring-queue typed refactor + dedicated differential (2026-12-18, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of two already-active,
+manifest-verified leaf natives in the keys module, under new dedicated C11-vs-
+retail coverage. No promotion, no ABI/gate change, no guest/host pointer-
+semantics change; the US retail binary remains the authority.
+
+- `Keys_Push` `0x0048A6D0` (`src/keys/Keys_Push.c`) and `Keys_Pop` `0x0048A8D0`
+  (`src/keys/Keys_Pop.c`): replaced raw `&globalData_005c8b20` byte-base
+  arithmetic and direct `globalData_005c8ba0/ba4` access with a static-asserted
+  `GuestKeyQueue` typed view in `src/us_guest_types.h`: `uint32 keys[32] @0x00`,
+  `int32 head @0x80`, `int32 count @0x84`, base `US_KEY_QUEUE_BASE 0x005C8B20`,
+  size `0x88`. Preserved the exact retail ring contract: Pop reads
+  `keys[head]`, advances head with wrap at 32, decrements count, returns 0 when
+  empty; Push writes `(head + count)` via the preserved `0x8000001f` sign-mask
+  + signed-modulo fixup and increments count only while `count < 31`.
+  Addresses, signatures, and `rt_native_method_enter` are unchanged.
+- New dedicated differential tests `tests/native/test_Keys_Push.py` and
+  `tests/native/test_Keys_Pop.py` (`h.check` vs US retail through igi1 DIFF +
+  Unicorn, full `0x88`-byte queue snapshot + eax): Push empty append and
+  wrapped-tail index (head=30, count=5 -> slot 3); Pop non-empty (head=2,
+  count=3), empty, and head=31 wrap. These lock the ring/wrap/count semantics
+  and the host/guest pointer-width + decompiler modulo-mask failure class.
+
+Verification (rebuilt `igi1`: `cmake --build build --target igi1` exit 0;
+`gen_src_bridge` kept both Keys active and rewrote no other tracked src):
+
+```text
+pytest tests/native/test_Keys_Push.py tests/native/test_Keys_Pop.py \
+  tests/test_us_native_batch.py -q
+→ 116 passed
+```
+
+Exhaustive `tests/test_active_catalog_parity.py` scratch audit after the
+refactor is unchanged: the same three pre-existing recorded divergences
+(`Config_GetLanguageName`, `ControlsMenu_LoadDefaults`,
+`OffscreenBuffer_DeAllocPalette`), with no `Keys_` / `0048A6D0` / `0048A8D0`
+entry, so the refactor adds no scratch parity gap. Active count is unchanged
+(1,663); this was a behavior-preserving Workstream-C refactor plus new
+Workstream-B differential tests, not a promotion.

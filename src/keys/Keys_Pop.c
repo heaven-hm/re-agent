@@ -14,21 +14,22 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "keys.h"
+#include "../us_guest_types.h"
 
 int Keys_Pop(void)
 {
   rt_native_method_enter(0x0048A8D0u, "Keys_Pop", 0u);
-  uint32_t uintValue1;
 
-  uintValue1 = 0;
-  if (globalData_005c8ba4 != 0) {
-    uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_005c8b20 + globalData_005c8ba0 * 4))));
-    globalData_005c8ba0 = globalData_005c8ba0 + 1;
-    if (globalData_005c8ba0 == 0x20) {
-      globalData_005c8ba0 = 0;
+  GuestKeyQueue *q = (GuestKeyQueue *)igi_ptr((uintptr_t)US_KEY_QUEUE_BASE);
+  uint32_t key = 0;
+
+  if (q->count != 0) {
+    key = q->keys[q->head];
+    q->head = q->head + 1;
+    if (q->head == (int32_t)US_KEY_QUEUE_SLOTS) {
+      q->head = 0;
     }
-    globalData_005c8ba4 = globalData_005c8ba4 + -1;
+    q->count = q->count - 1;
   }
-  return (int)(uintValue1);
-
+  return (int)key;
 }

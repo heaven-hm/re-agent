@@ -542,4 +542,22 @@ typedef struct GuestTerrainHmpState {
     uint32_t hmp;          /* 0xDD0: GuestTerrainMap* */
 } GuestTerrainHmpState;
 
+/* keys/keys.c fixed-size input key queue (US 0x005C8B20).
+ * Retail layout: uint32 keys[32] @0x00, int32 head @0x80, int32 count @0x84.
+ * Pop reads keys[head], advances head and wraps at 32, decrements count;
+ * Push writes the next slot (head + count) mod 32 while count < 31. */
+#define US_KEY_QUEUE_BASE   0x005C8B20u
+#define US_KEY_QUEUE_SLOTS  32
+#define US_KEY_QUEUE_LIMIT  31   /* retail drops pushes once count reaches 31 */
+
+typedef struct GuestKeyQueue {
+    uint32_t keys[US_KEY_QUEUE_SLOTS]; /* 0x00: queued key codes */
+    int32_t  head;                     /* 0x80: pop index, wraps at 32 */
+    int32_t  count;                    /* 0x84: queued entries (<= 31) */
+} GuestKeyQueue;
+_Static_assert(sizeof(GuestKeyQueue) == 0x88, "GuestKeyQueue");
+_Static_assert(offsetof(GuestKeyQueue, keys) == 0x00, "GuestKeyQueue.keys");
+_Static_assert(offsetof(GuestKeyQueue, head) == 0x80, "GuestKeyQueue.head");
+_Static_assert(offsetof(GuestKeyQueue, count) == 0x84, "GuestKeyQueue.count");
+
 #endif
