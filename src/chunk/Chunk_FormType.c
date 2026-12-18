@@ -14,13 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "chunk.h"
+#include "../us_guest_types.h"
 
 unsigned int Chunk_FormType(Chunk * c)
 {
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  if (count == 0) {
+  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(c));
+  if (self == 0) {
     return (unsigned int)(0);
   }
-  return (unsigned int)(*((uint32_t *)igi_ptr((uintptr_t)((count + 0x10)))));
-
+  return (unsigned int)(self->form);
 }

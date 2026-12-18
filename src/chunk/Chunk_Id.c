@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_Id
  * Module    : chunk
- * Signature : uint32_t Chunk_Id(uint32_t * count)
+ * Signature : unsigned int Chunk_Id(Chunk * c)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "chunk.h"
+#include "../us_guest_types.h"
 
-uint32_t Chunk_Id(uint32_t * count)
+uint32_t Chunk_Id(Chunk * c)
 {
-  if (count == (uint32_t *)0x0) {
+  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(c));
+  if (self == 0) {
     return 0;
   }
-  return *count;
+  return self->id;
 }

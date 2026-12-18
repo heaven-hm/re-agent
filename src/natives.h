@@ -778,7 +778,7 @@ Chunk * Chunk_Find(Chunk * c, unsigned int id);
 Chunk * Chunk_FirstChild(Chunk * c);
 unsigned int Chunk_FormType(Chunk * c);
 void Chunk_GetInfo(unsigned int * arg1, unsigned int * arg2, Chunk * c);
-uint32_t Chunk_Id();
+uint32_t Chunk_Id(Chunk * c);
 Chunk * Chunk_Next(Chunk * c);
 void CockpitShield_Close(void);
 void CockpitShield_Init(void);
