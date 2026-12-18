@@ -41,6 +41,8 @@ The research behind this tree is my own independent work, started about **two mo
 
 This project is a hybrid of recomp and decomp. It is stable: it runs the original game and also custom-made methods (C11 Natives) both. This gives better customisations for future mods and development.
 
+In `mode = hybrid` (the default), registered native C11 game-function hooks run directly, and any function not yet moved to native C11 keeps running on the recompiled guest x86 path. The active direct-native count is **1,666** C11 functions by default (`1,384` before the recent runtime-configuration and native-stats additions); the rest fall back to guest x86. New in this pass: per-entry native method logging (`native_methods`), per-subsystem diagnostics (player, movement, physics, collision, animation), a position/velocity sample rate (`sample_hz`), and log throttling (`log_delay`). `mode = native` runs only registered native C11 hooks (no guest game code), and `mode = original` bypasses native hooks entirely.
+
 The first research records are in my earlier repository:
 
 - **Full research tree:** https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets
