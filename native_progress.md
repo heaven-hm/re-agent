@@ -566,3 +566,90 @@ runtime/JIT/thunk-boundary fix or, for the ParamTable group, the
 return-eax/guest-pointer/`narrow-stack-param` evidence fixes followed by a
 Unicorn-vs-C11 differential case and a NULL-container regression before any
 active promotion.
+
+---
+
+## ParamTable retail-oracle differential/regression coverage + Add return-eax correction (2026-12-18, `develop`, Refs #19)
+
+One verified slice for #19 Workstreams A/B/C. **No function was promoted, no
+gate was weakened, and the hybrid guest/`igi1` fallback path is unchanged.**
+The generated inventory is unchanged (`build/gen` is gitignored): **1,663
+active hooks / 4,061 catalog-only files / 5,724 total**
+(`build/gen/active_src_files.txt`, `catalog_src_files.txt`,
+`src_native_hooks.json`). "Registered" (1,663) is kept separate from
+"actually entered at runtime" (`native_inventory.log`: only ParamEvent_Alloc
+in the last headless session) and from "differential-verified".
+
+### What ran against the live US retail oracle
+
+New permanent file `tests/test_paramtable_oracle.py` (6 cases) drives the
+*original US retail x86* in the existing `UnicornOracle`
+(`tests/unicorn_oracle.py`, SHA-256 `dea34892…15a01`). It does **not** run the
+inactive C11 bodies and is **not** a C11-vs-retail pass or a promotion; it
+locks the retail ABI/contract and the regression fixtures the blocked
+promotion needs:
+
+- `ParamTable_Add` `0x004F1A80` — table states count 0/1/3: one 0x10-byte
+  element at `data[count]` = `{field-base, type, extra, flags:byte}`,
+  `count++`, byte-width flags store (pad bytes `+0xd..+0xf` survive `0xAA`
+  poison), and **eax = table/header pointer (arg1)**, not 0.
+- `ParamTable_New` `0x004F1950` — max 4/16 with `Mem_Alloc` `0x004B0C60`
+  faked cdecl (`pop=0`) to a fixed zeroed guest buffer: asserts
+  `Mem_Alloc(max*0x10+0xc, 4)`, `[t+0]=0`, `[t+4]=max`, `[t+8]=t+0xc` guest
+  data pointer, and return `t` in eax.
+- New→Add valid-container sequence: build via retail New (faked allocator),
+  then Add on the returned table; element[0] at `t+0xc`, count 0→1, eax=`t`.
+  This is the container grow/add regression for the misdiagnosed
+  "NULL container" class. Retail has **no** NULL check (NULL faults at guest
+  address 0, an `UNSUPPORTED` non-terminating oracle case), so no superficial
+  NULL check is added — it would diverge from the oracle.
+
+Command/result:
+
+```text
+build/.venv/bin/python -m pytest \
+  tests/test_paramtable_oracle.py \
+  tests/test_paramevent_alloc.py \
+  tests/native/test_ParamEvent_Alloc.py -v
+→ 12 passed (6 new oracle cases + 5 ParamEvent_Alloc + 1 dedicated)
+```
+
+### Corrected evidence: Add has a masked return-eax mismatch
+
+The earlier triage read Add's `narrow-stack-param` (`mov bl,[esp+0x20]`) as
+"an ABI-modeling caution, not a guest runtime defect." The narrow byte read
+itself is benign — `0x4F1ADE` stores BL only to `[edx+ecx+0xc]`, and
+callee-saved EBX is restored by `pop ebx` (`0x4F1AE5`); the upper garbage bits
+never escape. But live oracle plus disassembly (`0x4F1AD5..0x4F1AE8`) show a
+separate, real defect in the recovered C:
+
+- Retail Add keeps the table pointer in eax and returns it (`mov edx,[eax]`,
+  `mov ecx,[eax+8]`, …, `mov [eax],ecx`, `ret`; there is no
+  `xor eax,eax`/`mov eax,0` on the normal path). The catalog C
+  `src/script/ParamTable_Add.c` does `*task = *task + 1; return 0;`, so an
+  active C11 differential would compare eax and fail (src 0 vs retail table
+  pointer).
+- The `abi` stage `cdecl_clean` rejects Add at `narrow-stack-param` and
+  `continue`s **before** the source-safety and `misdecompiled-ret-eax`
+  evidence checks (`tools/gen_src_bridge.py:845-862`), which is why the return
+  mismatch was not previously surfaced. Add correctly stays catalog/hybrid;
+  the narrow gate is **not** globally relaxed (that would auto-promote the
+  ~85 `narrow-stack-param` functions without C11 evidence).
+
+New's `misdecompiled-ret-eax` gate is independently reconfirmed as a true
+positive: retail returns `t` and stores the *guest* data pointer `t+0xc`
+(`0x4F1968..0x4F1978`), while the C returns NULL and uses the host-width
+`alloc[2] = alloc + 3`. New/Extend also sit behind the inactive guest
+allocator `Mem_Alloc` (`0x004B0C60`) boundary.
+
+### Status and exact next action
+
+| Function | Address | Source | Native status | Differential / test status | Remaining blocker → next action |
+| --- | ---: | --- | --- | --- | --- |
+| ParamTable_Add | `0x004F1A80` | `src/script/ParamTable_Add.c` | catalog (hybrid guest fallback) | retail-oracle + regression PASS (`tests/test_paramtable_oracle.py`); C11-vs-retail NOT run (inactive) | correct C return `0`→table/guest pointer; provide a test-only C11 hook or a principled byte-param ABI model so `h.check` can run; promote only on a C11 PASS |
+| ParamTable_New | `0x004F1950` | `src/script/ParamTable_New.c` | catalog (hybrid guest fallback) | retail-oracle PASS with faked `Mem_Alloc`; C11 NOT run | fix return-eax (`t`) + guest data-pointer store; resolve/fake the inactive `Mem_Alloc` allocator boundary; then C11 diff and promote |
+| ParamTable_Extend | `0x004F1980` | `src/script/ParamTable_Extend.c` | catalog (`gate-fail`, safety) | not oracle-covered this slice | readable grow-copy rewrite; same New/`Mem_Alloc` dependency; add an Extend retail-oracle fixture (old table + faked allocator/New) next |
+
+These oracle cases verify the retail contract and fixtures only; they do not
+verify the inactive C11 bodies, and no registered/executed/passed counts are
+merged into one percentage.
