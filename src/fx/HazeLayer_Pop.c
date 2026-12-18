@@ -18,6 +18,7 @@
 
 void HazeLayer_Pop(HazeLayer * layer)
 {
+  rt_native_method_enter(0x004DA2A0u, "HazeLayer_Pop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(layer)));
   GuestHazeLayer *self = (GuestHazeLayer *)igi_ptr((uintptr_t)(layer));
   globalData_00a5e2fc = globalData_00a5e2fc + -1;
   self->visible = 0;

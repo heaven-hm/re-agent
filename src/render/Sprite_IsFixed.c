@@ -18,6 +18,7 @@
 
 int Sprite_IsFixed(Sprite * sprite)
 {
+  rt_native_method_enter(0x004B6D40u, "Sprite_IsFixed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sprite)));
   GuestSprite *self = (GuestSprite *)igi_ptr((uintptr_t)(sprite));
   GuestSpriteFrame *frames = (GuestSpriteFrame *)igi_ptr(self->frames);
   return (int)((frames[self->nframes].flags >> 16) & 1u);

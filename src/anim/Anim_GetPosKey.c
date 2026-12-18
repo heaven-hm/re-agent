@@ -19,6 +19,7 @@
 uint32_t Anim_GetPosKey(uint32_t * position, uint32_t * time, int32_t * object, int32_t itemId, int32_t key)
 {
   rt_native_method_enter(0x004D6FC0u, "Anim_GetPosKey", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(position)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(time)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(object)), (uint64_t)(uint32_t)(itemId), (uint64_t)(uint32_t)(key));
+
   GuestAnimSet *animSets = (GuestAnimSet *)igi_ptr(US_ANIM_SETS_BASE);
   uint32_t byId = animSets[*object].byId;
   uint32_t descAddr = *(uint32_t *)igi_ptr(byId + (uint32_t)itemId * sizeof(uint32_t));
@@ -27,12 +28,12 @@ uint32_t Anim_GetPosKey(uint32_t * position, uint32_t * time, int32_t * object, 
   GuestAnimPosKey *posKey = (GuestAnimPosKey *)igi_ptr(posTrack->keys + (uint32_t)key * sizeof(GuestAnimPosKey));
 
   if (position != (uint32_t *)0) {
-    position[0] = posKey->position[0];
-    position[1] = posKey->position[1];
-    position[2] = posKey->position[2];
+    position[0] = (uint32_t)posKey->position[0];
+    position[1] = (uint32_t)posKey->position[1];
+    position[2] = (uint32_t)posKey->position[2];
   }
   if (time != (uint32_t *)0) {
-    *time = posKey->time;
+    *time = (uint32_t)posKey->time;
   }
   return 0;
 }

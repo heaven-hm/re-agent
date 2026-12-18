@@ -18,6 +18,7 @@
 
 void HumanView_ClearCamOverride(HumanView * view)
 {
+  rt_native_method_enter(0x00465910u, "HumanView_ClearCamOverride", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)));
   GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
   self->camOverride = 0;
   return;

@@ -18,6 +18,7 @@
 
 void HumanView_ClearWeaponAngles(HumanView * view)
 {
+  rt_native_method_enter(0x00464750u, "HumanView_ClearWeaponAngles", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)));
   GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
   self->weaponPitch = 0.0f;
   self->weaponPitchTarget = 0.0f;

@@ -18,6 +18,7 @@
 
 void HazeLayer_Push(HazeLayer * layer)
 {
+  rt_native_method_enter(0x004DA240u, "HazeLayer_Push", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(layer)));
   GuestHazeLayer *self = (GuestHazeLayer *)igi_ptr((uintptr_t)(layer));
   uint32_t layerAddress = igi_guest_addr(self);
   (&globalData_00a54694)[globalData_00a5e2fc] = layerAddress;
