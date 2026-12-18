@@ -992,3 +992,45 @@ NOT weakened, allowlisted, or skipped to force green; the red audit and every
 mismatch/skip status are preserved here. This exhaustive scratch fuzz is not
 gameplay verification: registered (1,663), default-batch/dedicated-verified,
 fixture-blocked, and not-tested counts remain distinct in the sections above.
+
+---
+
+## Workstream C+B: Profile accessors typed guest-table view + differential tests (2026-12-18, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of three active, manifest-verified
+core profile leaf accessors, with new dedicated eax/memory differential
+coverage. No promotion, no ABI or guest/host pointer-semantics change; the
+dynamic active-profile index is preserved (deterministic fixture uses index 0).
+
+- `Profile_GetKeyCount` `0x004061E0`, `Profile_SetKeyCount` `0x00406200`,
+  `Profile_GetActive` `0x00406220` (`src/core/`): replaced raw
+  `&globalData_00bc2388` / `&globalData_00bc28bc` +
+  `globalData_00bc2384 * 0x564` byte arithmetic with named
+  `US_PROFILE_INDEX_ADDR 0x00BC2384`, `US_PROFILE_TABLE_BASE 0x00BC2388`,
+  `US_PROFILE_STRIDE 0x564`, `US_PROFILE_KEYCOUNT_OFFSET 0x534`, plus an opaque
+  `GuestPlayerProfile` guest-stride byte view in `src/us_guest_types.h` (the
+  host `PlayerProfile *` widens guest pointers; only the key-count uint32 at
+  profile offset `0x534`, profile[0] VA `0x00BC28BC`, is accessed). Exact
+  addresses, signatures, `rt_native_method_enter`, index*stride arithmetic,
+  and returned guest pointers are preserved. `Profile_SetActive` `0x00406240`
+  and `Profile_GetKeys` `0x004061C0` were outside this 3-function subset and
+  were left untouched.
+- New dedicated differential tests `tests/native/test_Profile_GetKeyCount.py`
+  (index=0, keycount field `0x00BC28BC` = 7 -> eax 7),
+  `test_Profile_SetKeyCount.py` (`[7]`; full-snapshot + Unicorn compare of the
+  fixed-global key-count write — the default no-pointer-arg batch never
+  memory-compares it), and `test_Profile_GetActive.py` (eax == table base
+  `0x00BC2388`), all via `h.check` igi1 DIFF + Unicorn.
+
+Build: `cmake --build build --target igi1` exit 0; `gen_src_bridge` kept all
+three ACTIVE (typed view gate-stable) and rewrote no other tracked src.
+
+```text
+pytest tests/native/test_Profile_GetKeyCount.py \
+  tests/native/test_Profile_SetKeyCount.py \
+  tests/native/test_Profile_GetActive.py tests/test_us_native_batch.py -q
+→ 117 passed
+```
+
+Active count unchanged (1,663); behavior-preserving Workstream-C refactor plus
+new Workstream-B differential tests, not a promotion.
