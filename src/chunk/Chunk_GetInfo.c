@@ -14,20 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "chunk.h"
+#include "../us_guest_types.h"
 
 void Chunk_GetInfo(unsigned int * arg1, unsigned int * arg2, Chunk * c)
 {
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * align = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  if (count != 0) {
-    if (size != (uint32_t *)0x0) {
-      *size = *((uint32_t *)igi_ptr((uintptr_t)((count + 4))));
-    }
-    if (align != (uint32_t *)0x0) {
-      *align = *((uint32_t *)igi_ptr((uintptr_t)((count + 8))));
-    }
+  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(c));
+  if (self == 0) {
+    return;
+  }
+  if (arg1 != 0) {
+    *arg1 = self->size;
+  }
+  if (arg2 != 0) {
+    *arg2 = self->align;
   }
   return;
-
 }

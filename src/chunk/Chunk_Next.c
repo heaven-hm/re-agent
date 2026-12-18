@@ -14,13 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "chunk.h"
+#include "../us_guest_types.h"
 
 Chunk * Chunk_Next(Chunk * c)
 {
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  if ((count == 0) || (*((int32_t *)igi_ptr((uintptr_t)((count + 0xc)))) == 0)) {
-    return ((Chunk *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(c));
+  if (self == 0 || self->next == 0) {
+    return 0;
   }
-  return ((Chunk *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((count + 0xc)))) + count)))));
-
+  return (Chunk *)((char *)self + (int32_t)self->next);
 }

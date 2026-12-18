@@ -1297,6 +1297,20 @@ _Static_assert(offsetof(GuestVarString, expr) == 0x08, "GuestVarString.expr");
 _Static_assert(offsetof(GuestVarString, refs) == 0x0C, "GuestVarString.refs");
 _Static_assert(offsetof(GuestVarString, refCount) == 0x4C, "GuestVarString.refCount");
 
+typedef struct GuestChunk {
+    uint32_t id;                    /* 0x00 */
+    uint32_t size;                  /* 0x04 */
+    uint32_t align;                 /* 0x08 */
+    uint32_t next;                  /* 0x0C */
+    uint32_t form;                  /* 0x10 */
+} GuestChunk;
+_Static_assert(sizeof(GuestChunk) == 0x14, "GuestChunk");
+_Static_assert(offsetof(GuestChunk, id) == 0x00, "GuestChunk.id");
+_Static_assert(offsetof(GuestChunk, size) == 0x04, "GuestChunk.size");
+_Static_assert(offsetof(GuestChunk, align) == 0x08, "GuestChunk.align");
+_Static_assert(offsetof(GuestChunk, next) == 0x0C, "GuestChunk.next");
+_Static_assert(offsetof(GuestChunk, form) == 0x10, "GuestChunk.form");
+
 /* core/coretypes.h RenderMode/RenderModeMethod, transctx Scene, animtrig LODSettings,
  * dxinit PolyList partial view. */
 typedef struct GuestRenderModeEntry {
