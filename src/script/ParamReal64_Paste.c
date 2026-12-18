@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal64_Paste
  * Module    : script
- * Signature : void ParamReal64_Paste(uint32_t * v, uint32_t ** src)
+ * Signature : void ParamReal64_Paste(uint32_t * value, uint32_t ** src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,14 @@
  */
 #include "script.h"
 
-void ParamReal64_Paste(uint32_t * v, uint32_t ** src)
+void ParamReal64_Paste(uint32_t * value, uint32_t ** src)
 {
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  int32_t * source = (int32_t *)igi_ptr((uintptr_t)(src));
-  uint32_t * uintPtr1;
-
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*source)));
-  *vector = *uintPtr1;
-  vector[1] = uintPtr1[1];
+  uint32_t *target = (uint32_t *)igi_ptr((uintptr_t)(value));
+  uint32_t *sourceSlot = (uint32_t *)igi_ptr((uintptr_t)(src));
+  uint32_t *source = (uint32_t *)igi_ptr((uintptr_t)(*sourceSlot));
+  for (int32_t index = 0; index < 2; index++) {
+    target[index] = source[index];
+  }
   return;
 
 }

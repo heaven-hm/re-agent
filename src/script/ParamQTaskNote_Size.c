@@ -3,7 +3,7 @@
  *
  * Name      : ParamQTaskNote_Size
  * Module    : script
- * Signature : void ParamQTaskNote_Size(void * v, int * arg2)
+ * Signature : void ParamQTaskNote_Size(void * note, int * size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-void ParamQTaskNote_Size(void * v, int * arg2)
+void ParamQTaskNote_Size(void * note, int * size)
 {
-  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  *size = 0x41;
+  int32_t *out = (int32_t *)igi_ptr((uintptr_t)(size));
+  (void)note;
+  *out = 65;
   return;
 
 }

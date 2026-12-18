@@ -3,7 +3,7 @@
  *
  * Name      : ParamBool8_Paste
  * Module    : script
- * Signature : void ParamBool8_Paste(char * arg1, char ** src)
+ * Signature : void ParamBool8_Paste(char * field, char ** src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-void ParamBool8_Paste(char * arg1, char ** src)
+void ParamBool8_Paste(char * field, char ** src)
 {
-  uint8_t * field = (uint8_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
-  *field = *((uint8_t *)igi_ptr((uintptr_t)(*source)));
+  uint8_t *destination = (uint8_t *)igi_ptr((uintptr_t)(field));
+  uint32_t *sourceSlot = (uint32_t *)igi_ptr((uintptr_t)(src));
+  *destination = *((uint8_t *)igi_ptr((uintptr_t)(*sourceSlot)));
   return;
 
 }
