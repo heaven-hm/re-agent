@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Hide
  * Module    : world
- * Signature : void TerrainLightMap_Hide(TerrainLightMap * lm)
+ * Signature : void TerrainLightMap_Hide(TerrainLightMap * lightMap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void TerrainLightMap_Hide(TerrainLightMap * lm)
+void TerrainLightMap_Hide(TerrainLightMap * lightMap)
 {
-  int32_t lightmap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lm)))));
-  if (*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0xe0)))) != 0) {
-    globalData_00b97d24 = globalData_00b97d24 + -1;
+  GuestTerrainLightMap *self = (GuestTerrainLightMap *)igi_ptr((uintptr_t)(lightMap));
+  if (self->visible != 0) {
+    globalData_00b97d24 = globalData_00b97d24 - 1;
   }
   return;
 

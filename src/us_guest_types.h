@@ -994,6 +994,57 @@ _Static_assert(sizeof(GuestSiren) == 0x2D8, "GuestSiren");
 _Static_assert(offsetof(GuestSiren, pos) == 0x20, "GuestSiren.pos");
 _Static_assert(offsetof(GuestSiren, matrix) == 0x70, "GuestSiren.matrix");
 
+/* graphnode/lightmap.c TerrainLightMap guest layout (US size 0x110). */
+typedef struct GuestTerrainLightMap {
+    uint8_t prefix0[0x68];
+    uint32_t world;                 /* 0x68 */
+    uint8_t fields6C[0x70 - 0x6C];
+    GuestVec3d place;               /* 0x70 */
+    GuestVec3d min;                 /* 0x88 */
+    GuestVec3d max;                 /* 0xA0 */
+    int32_t shift;                  /* 0xB8 */
+    int32_t texShift;               /* 0xBC */
+    uint8_t unkC0;                  /* 0xC0 */
+    uint8_t unkC1;                  /* 0xC1 */
+    uint8_t unkC2;                  /* 0xC2 */
+    uint8_t unkC3;                  /* 0xC3 */
+    uint8_t unkC4;                  /* 0xC4 */
+    uint8_t unkC5;                  /* 0xC5 */
+    uint8_t unkC6;                  /* 0xC6 */
+    uint8_t placed;                 /* 0xC7 */
+    uint8_t unkC8;                  /* 0xC8 */
+    uint8_t unkC9;                  /* 0xC9 */
+    uint8_t isChild;                /* 0xCA */
+    uint8_t unkCB;                  /* 0xCB */
+    uint8_t unkCC;                  /* 0xCC */
+    uint8_t active;                 /* 0xCD */
+    uint8_t unkCE[2];               /* 0xCE */
+    int32_t unkD0;                  /* 0xD0 */
+    int32_t size;                   /* 0xD4 */
+    int32_t slot;                   /* 0xD8 */
+    int32_t lightmap;               /* 0xDC */
+    int32_t visible;                /* 0xE0 */
+    int32_t unkE4[9];               /* 0xE4 */
+    uint32_t texture;               /* 0x108 */
+    uint32_t children;              /* 0x10C */
+} GuestTerrainLightMap;
+_Static_assert(sizeof(GuestTerrainLightMap) == 0x110, "GuestTerrainLightMap");
+_Static_assert(offsetof(GuestTerrainLightMap, world) == 0x68, "GuestTerrainLightMap.world");
+_Static_assert(offsetof(GuestTerrainLightMap, place) == 0x70, "GuestTerrainLightMap.place");
+_Static_assert(offsetof(GuestTerrainLightMap, min) == 0x88, "GuestTerrainLightMap.min");
+_Static_assert(offsetof(GuestTerrainLightMap, max) == 0xA0, "GuestTerrainLightMap.max");
+_Static_assert(offsetof(GuestTerrainLightMap, shift) == 0xB8, "GuestTerrainLightMap.shift");
+_Static_assert(offsetof(GuestTerrainLightMap, placed) == 0xC7, "GuestTerrainLightMap.placed");
+_Static_assert(offsetof(GuestTerrainLightMap, isChild) == 0xCA, "GuestTerrainLightMap.isChild");
+_Static_assert(offsetof(GuestTerrainLightMap, active) == 0xCD, "GuestTerrainLightMap.active");
+_Static_assert(offsetof(GuestTerrainLightMap, size) == 0xD4, "GuestTerrainLightMap.size");
+_Static_assert(offsetof(GuestTerrainLightMap, slot) == 0xD8, "GuestTerrainLightMap.slot");
+_Static_assert(offsetof(GuestTerrainLightMap, lightmap) == 0xDC, "GuestTerrainLightMap.lightmap");
+_Static_assert(offsetof(GuestTerrainLightMap, visible) == 0xE0, "GuestTerrainLightMap.visible");
+_Static_assert(offsetof(GuestTerrainLightMap, unkE4) == 0xE4, "GuestTerrainLightMap.unkE4");
+_Static_assert(offsetof(GuestTerrainLightMap, texture) == 0x108, "GuestTerrainLightMap.texture");
+_Static_assert(offsetof(GuestTerrainLightMap, children) == 0x10C, "GuestTerrainLightMap.children");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
