@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_GetParams
  * Module    : render
- * Signature : void Dirlight_GetParams(Dirlight * dl, void ** arg2)
+ * Signature : void Dirlight_GetParams(Dirlight * dirlight, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Dirlight_GetParams(Dirlight * dl, void ** arg2)
+void Dirlight_GetParams(Dirlight * dirlight, void ** outParams)
 {
-  uint32_t delta = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dl)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)dirlight;
   *out = globalData_00a83d30;
   return;
 

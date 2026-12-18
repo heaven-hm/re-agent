@@ -17,9 +17,10 @@
 
 void Scene_InitList(void)
 {
-  globalData_00684100 = &globalData_00684104;
-  _globalData_00684108 = &globalData_00684100;
-  _globalData_00684104 = 0;
+  uint32_t *sceneList = (uint32_t *)igi_ptr((uintptr_t)(0x00684100u));
+  sceneList[0] = 0x00684104u;
+  sceneList[1] = 0;
+  sceneList[2] = 0x00684100u;
   return;
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : LODSettings_GetParams
  * Module    : render
- * Signature : void LODSettings_GetParams(LODSettings * s, void ** arg2)
+ * Signature : void LODSettings_GetParams(LODSettings * settings, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void LODSettings_GetParams(LODSettings * s, void ** arg2)
+void LODSettings_GetParams(LODSettings * settings, void ** outParams)
 {
-  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)settings;
   *out = globalData_00a5efc8;
   return;
 

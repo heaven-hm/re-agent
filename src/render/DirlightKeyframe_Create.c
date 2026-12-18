@@ -3,7 +3,7 @@
  *
  * Name      : DirlightKeyframe_Create
  * Module    : render
- * Signature : void DirlightKeyframe_Create(DirlightKeyframe * k)
+ * Signature : void DirlightKeyframe_Create(DirlightKeyframe * keyframe)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,21 +14,22 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-void DirlightKeyframe_Create(DirlightKeyframe * k)
+void DirlightKeyframe_Create(DirlightKeyframe * keyframe)
 {
-  int32_t itemIndex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((k)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x4c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x50)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x34)))) = 0x3f800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x38)))) = 0x3f800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x3c)))) = 0x3f800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x40)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x44)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x48)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x28)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x2c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((itemIndex + 0x30)))) = 0x3f800000;
+  GuestDirlightKeyframe *self = (GuestDirlightKeyframe *)igi_ptr((uintptr_t)(keyframe));
+  self->editTime = 0;
+  self->time = 0;
+  self->color[0] = 0x3F800000u;
+  self->color[1] = 0x3F800000u;
+  self->color[2] = 0x3F800000u;
+  self->ambient[0] = 0;
+  self->ambient[1] = 0;
+  self->ambient[2] = 0;
+  self->dir[0] = 0;
+  self->dir[1] = 0;
+  self->dir[2] = 0x3F800000u;
   return;
 
 }
