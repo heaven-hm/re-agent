@@ -21,6 +21,9 @@ RuntimeConfig g_rt_config = {
     .log_delay = 0.0,
     .path = "",
     .error = "",
+    .inventory = 1,
+    .inventory_file = "",
+    .exclude_filter = "",
 };
 
 const char *rt_log_sev_name(RtLogSev sev)
@@ -292,8 +295,28 @@ static int apply_key(const char *section, const char *key, const char *val, int 
             g_rt_config.log_delay = delay;
             return 0;
         }
-        if (ieq(key, "filter") || ieq(key, "function_filter") || ieq(key, "call_filter")) {
+        if (ieq(key, "filter") || ieq(key, "function_filter") || ieq(key, "call_filter") ||
+            ieq(key, "include") || ieq(key, "include_methods") || ieq(key, "filter_include") ||
+            ieq(key, "include_filter")) {
             snprintf(g_rt_config.filter, sizeof(g_rt_config.filter), "%s", val);
+            return 0;
+        }
+        if (ieq(key, "exclude") || ieq(key, "filter_exclude") || ieq(key, "exclude_methods") ||
+            ieq(key, "function_exclude") || ieq(key, "exclude_filter")) {
+            snprintf(g_rt_config.exclude_filter, sizeof(g_rt_config.exclude_filter), "%s", val);
+            return 0;
+        }
+        if (ieq(key, "inventory") || ieq(key, "inventory_enabled") || ieq(key, "native_inventory")) {
+            if (!parse_bool(val, &b)) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                         "%s:%d: invalid boolean '%s'", path, line, val);
+                return -1;
+            }
+            g_rt_config.inventory = b;
+            return 0;
+        }
+        if (ieq(key, "inventory_file") || ieq(key, "inventory_path") || ieq(key, "inventory_log")) {
+            snprintf(g_rt_config.inventory_file, sizeof(g_rt_config.inventory_file), "%s", val);
             return 0;
         }
         return 0;
@@ -455,6 +478,13 @@ static void apply_env(void)
     v = getenv("IGI_LOG_FILTER");
     if (v && *v)
         snprintf(g_rt_config.filter, sizeof(g_rt_config.filter), "%s", v);
+    v = getenv("IGI_LOG_EXCLUDE");
+    if (v && *v)
+        snprintf(g_rt_config.exclude_filter, sizeof(g_rt_config.exclude_filter), "%s", v);
+    apply_env_bool("IGI_INVENTORY", &g_rt_config.inventory);
+    v = getenv("IGI_INVENTORY_FILE");
+    if (v && *v)
+        snprintf(g_rt_config.inventory_file, sizeof(g_rt_config.inventory_file), "%s", v);
 }
 
 static int file_exists(const char *path)
@@ -571,11 +601,11 @@ static int token_match(const char *tok, size_t len, uint32_t addr, const char *n
     return 0;
 }
 
-int rt_config_filter_match(uint32_t addr, const char *name)
+static int filter_list_has_match(const char *list, uint32_t addr, const char *name)
 {
-    if (!g_rt_config.filter[0])
-        return 1;
-    const char *p = g_rt_config.filter;
+    if (!list || !list[0])
+        return 0;
+    const char *p = list;
     while (p && *p) {
         const char *comma = strchr(p, ',');
         size_t len = comma ? (size_t)(comma - p) : strlen(p);
@@ -586,4 +616,16 @@ int rt_config_filter_match(uint32_t addr, const char *name)
         p = comma + 1;
     }
     return 0;
+}
+
+int rt_config_filter_match(uint32_t addr, const char *name)
+{
+    /* Include whitelist: an empty include list makes every method eligible. */
+    if (g_rt_config.filter[0] && !filter_list_has_match(g_rt_config.filter, addr, name))
+        return 0;
+    /* Exclude blacklist: a matching method is suppressed from detailed logs. */
+    if (g_rt_config.exclude_filter[0] &&
+        filter_list_has_match(g_rt_config.exclude_filter, addr, name))
+        return 0;
+    return 1;
 }
