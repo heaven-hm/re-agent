@@ -1161,6 +1161,23 @@ _Static_assert(offsetof(GuestDirlight, world) == 0x20, "GuestDirlight.world");
 _Static_assert(offsetof(GuestDirlight, dir) == 0x24, "GuestDirlight.dir");
 _Static_assert(offsetof(GuestDirlight, color) == 0x30, "GuestDirlight.color");
 
+/* haze/hazetypes.h Camera guest layout (0x60). */
+typedef struct GuestCamera {
+    uint8_t axes[0x28];
+    GuestVec3d pos;                 /* 0x28 */
+    uint8_t fovAspectPriority[0x0C];/* 0x40 */
+    int32_t frame;                  /* 0x4C */
+    int32_t count;                  /* 0x50 */
+    uint32_t owner;                 /* 0x54 */
+    int32_t unk58;                  /* 0x58 */
+    int32_t unk5C;                  /* 0x5C */
+} GuestCamera;
+_Static_assert(sizeof(GuestCamera) == 0x60, "GuestCamera");
+_Static_assert(offsetof(GuestCamera, pos) == 0x28, "GuestCamera.pos");
+_Static_assert(offsetof(GuestCamera, frame) == 0x4C, "GuestCamera.frame");
+_Static_assert(offsetof(GuestCamera, count) == 0x50, "GuestCamera.count");
+_Static_assert(offsetof(GuestCamera, owner) == 0x54, "GuestCamera.owner");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
