@@ -3,7 +3,7 @@
  *
  * Name      : SoundDef_SetGlobal
  * Module    : sound
- * Signature : void SoundDef_SetGlobal(void * t, const char * on)
+ * Signature : void SoundDef_SetGlobal(void * task, const char * on)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,16 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
 
-void SoundDef_SetGlobal(void * t, const char * on)
+void SoundDef_SetGlobal(void * task, const char * on)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  char * enabled = (char *)igi_ptr((uintptr_t)(on));
+  GuestSoundDefBase *self = (GuestSoundDefBase *)igi_ptr((uintptr_t)(task));
+  char *enabled = (char *)igi_ptr((uintptr_t)(on));
   if (*enabled == '\0') {
-    *((uint32_t *)igi_ptr((uintptr_t)((task + 0x2c)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x2c)))) | 2;
+    self->flags = self->flags | 2u;
     return;
   }
-  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x2c)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x2c)))) & 0xfffffffd;
+  self->flags = self->flags & 0xFFFFFFFDu;
   return;
 
 }
