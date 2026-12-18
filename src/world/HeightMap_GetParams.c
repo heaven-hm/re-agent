@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_GetParams
  * Module    : world
- * Signature : void HeightMap_GetParams(HeightMap * hm, void ** arg2)
+ * Signature : void HeightMap_GetParams(HeightMap * heightMap, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void HeightMap_GetParams(HeightMap * hm, void ** arg2)
+void HeightMap_GetParams(HeightMap * heightMap, void ** outParams)
 {
-  uint32_t hitMask = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hm)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)heightMap;
   *out = globalData_00a7b244;
   return;
 
