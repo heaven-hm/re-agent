@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_SetHandler
  * Module    : qtask
- * Signature : void Qvm_SetHandler(int op, int arg2, void * fn)
+ * Signature : void Qvm_SetHandler(int opcode, int slot, void * handler)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,9 @@
  */
 #include "qtask.h"
 
-void Qvm_SetHandler(int op, int arg2, void * fn)
+void Qvm_SetHandler(int opcode, int slot, void * handler)
 {
-  rt_native_method_enter(0x004BD3D0u, "Qvm_SetHandler", 3u, (uint64_t)(uint32_t)(op), (uint64_t)(uint32_t)(arg2), (uint64_t)(uint32_t)igi_guest_addr((const void *)(fn)));
-  int32_t opcode = (int32_t)(op);
-  int32_t slot = (int32_t)(arg2);
-  uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fn)))));
+  uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(handler))));
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a96108 + (slot + opcode * 6) * 4)))) = callback;
   return;
 

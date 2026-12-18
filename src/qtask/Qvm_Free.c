@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_Free
  * Module    : qtask
- * Signature : void Qvm_Free(Qvm * vm)
+ * Signature : void Qvm_Free(Qvm * qvm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,26 +14,21 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
 
-void Qvm_Free(Qvm * vm)
+void Qvm_Free(Qvm * qvm)
 {
-  rt_native_method_enter(0x004BD380u, "Qvm_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vm)));
-  int32_t virtualMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
-  int32_t intValue1;
-  int32_t intValue2;
+  GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
+  int32_t *symRefs = (int32_t *)igi_ptr(machine->symRefs);
 
-  intValue2 = 0;
-  if (0 < *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x50))))) {
-    do {
-      intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 100)))) + intValue2 * 4))));
-      if (intValue1 != 0) {
-        Script_UnrefSymbol(((ScriptRef *)igi_ptr((uintptr_t)((intValue1)))));
-      }
-      intValue2 = intValue2 + 1;
-    } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x50)))));
+  for (int32_t index = 0; index < machine->names.count; index++) {
+    int32_t ref = symRefs ? symRefs[index] : 0;
+    if (ref != 0) {
+      Script_UnrefSymbol((ScriptRef *)igi_ptr((uintptr_t)(ref)));
+    }
   }
-  Resource_Flush(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x468)))))))));
-  Mem_Free(((void *)igi_ptr((uintptr_t)((virtualMachine)))));
+  Resource_Flush((void *)igi_ptr(machine->file));
+  Mem_Free((void *)machine);
   return;
 
 }

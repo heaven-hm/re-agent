@@ -112,81 +112,244 @@ _Static_assert(offsetof(GuestHeightMap, size) == 0xE4, "GuestHeightMap.size");
 _Static_assert(offsetof(GuestHeightMap, slot) == 0xF8, "GuestHeightMap.slot");
 _Static_assert(offsetof(GuestHeightMap, children) == 0xFC, "GuestHeightMap.children");
 
-/* core/rendermode.c (US 0xA950A0, stride 0x208) */
-typedef struct GuestRenderMode {
-    uint32_t name;      /* guest pointer (const char *) */
-    uint32_t methods[128];
-    uint8_t used;
-    uint8_t pad[3];
-} GuestRenderMode;
-_Static_assert(sizeof(GuestRenderMode) == 0x208, "GuestRenderMode");
-_Static_assert(offsetof(GuestRenderMode, used) == 0x204, "GuestRenderMode.used");
-
-/* core/rendermode.c (US 0xA94A80, stride 8) */
-typedef struct GuestRenderModeMethod {
-    uint32_t name;      /* guest pointer (const char *) */
-    uint8_t used;
-    uint8_t pad[3];
-} GuestRenderModeMethod;
-_Static_assert(sizeof(GuestRenderModeMethod) == 8, "GuestRenderModeMethod");
-_Static_assert(offsetof(GuestRenderModeMethod, used) == 4, "GuestRenderModeMethod.used");
-
-/* res/restypes.h Palette (12 bytes on the 32-bit guest) */
-typedef struct GuestPalette {
-    int32_t device;
-    int32_t slot;
-    uint32_t colors;    /* guest pointer (void *) */
-} GuestPalette;
-_Static_assert(sizeof(GuestPalette) == 12, "GuestPalette");
-_Static_assert(offsetof(GuestPalette, slot) == 4, "GuestPalette.slot");
-
-/* core/file.h FileAlias (US 0x942330, stride 0x94) */
-typedef struct GuestFileAlias {
-    char name[16];
-    char path[0x80];
-    int32_t device;
-} GuestFileAlias;
-_Static_assert(sizeof(GuestFileAlias) == 0x94, "GuestFileAlias");
-_Static_assert(offsetof(GuestFileAlias, device) == 0x90, "GuestFileAlias.device");
-
-/* camera/cameratypes.h HumanCameraEntry (US 0x5C1188, stride 8) */
-typedef struct GuestHumanCameraEntry {
-    uint32_t ref;       /* guest pointer (Task **) */
-    uint8_t unk4;
-    uint8_t used;
-    uint8_t pad6[2];
-} GuestHumanCameraEntry;
-_Static_assert(sizeof(GuestHumanCameraEntry) == 8, "GuestHumanCameraEntry");
-_Static_assert(offsetof(GuestHumanCameraEntry, used) == 5, "GuestHumanCameraEntry.used");
-
-/* viewport/debugtext.c TextWin (US 0xA5EBD0 points to it, size 0x28) */
-typedef struct GuestTextWin {
-    uint32_t grid;      /* guest pointer (void *) */
-    int32_t visible;
-    int32_t x, y;
-    int32_t cols, rows;
-    int32_t curX, curY;
-    int32_t unk20;
-} GuestTextWin;
-_Static_assert(sizeof(GuestTextWin) == 0x24, "GuestTextWin");
-
-/* file/filetypes.h Device (US 0x9436B0, stride 0x8C) */
-typedef struct GuestDevice {
-    uint32_t init, shutdown, open, close;
-    uint32_t read, write, seek, tell;
-    uint32_t size, eof;
-    uint32_t unk28;
-    uint32_t unused, error, control, load, enumdir, gettime;
-    int32_t unk44[2];
-    uint32_t remove, unload;
+/* camera/cameratypes.h (US HumanCamera guest layout, size 0x128).
+ * The host recovered_types.h HumanCamera uses 64-bit pointers and therefore
+ * has different field offsets; this 32-bit guest view keeps the verified US
+ * offsets. Fields before the camera tail are left as an opaque prefix until a
+ * native implementation needs them. */
+typedef struct GuestHumanCamera {
+    uint8_t task_prefix[0x68];
+    uint32_t ref;           /* guest pointer (Task **) at 0x68 */
+    int32_t unk6C;          /* 0x6C */
+    uint8_t middle_prefix[0x98];
+    float pitch;
+    float yaw;
+    float dist;
+    float target;
     int32_t index;
-    int32_t present;
-    char unk5C[32];
-    char name[16];
-} GuestDevice;
-_Static_assert(sizeof(GuestDevice) == 0x8C, "GuestDevice");
-_Static_assert(offsetof(GuestDevice, present) == 0x58, "GuestDevice.present");
-_Static_assert(offsetof(GuestDevice, name) == 0x7C, "GuestDevice.name");
+    int32_t savedIndex;
+    uint32_t savedRef;      /* guest pointer (Task **) */
+    uint32_t flags;
+} GuestHumanCamera;
+_Static_assert(sizeof(GuestHumanCamera) == 0x128, "GuestHumanCamera");
+_Static_assert(offsetof(GuestHumanCamera, ref) == 0x68, "GuestHumanCamera.ref");
+_Static_assert(offsetof(GuestHumanCamera, unk6C) == 0x6C, "GuestHumanCamera.unk6C");
+_Static_assert(offsetof(GuestHumanCamera, pitch) == 0x108, "GuestHumanCamera.pitch");
+_Static_assert(offsetof(GuestHumanCamera, yaw) == 0x10C, "GuestHumanCamera.yaw");
+_Static_assert(offsetof(GuestHumanCamera, dist) == 0x110, "GuestHumanCamera.dist");
+_Static_assert(offsetof(GuestHumanCamera, target) == 0x114, "GuestHumanCamera.target");
+_Static_assert(offsetof(GuestHumanCamera, index) == 0x118, "GuestHumanCamera.index");
+_Static_assert(offsetof(GuestHumanCamera, savedIndex) == 0x11C, "GuestHumanCamera.savedIndex");
+_Static_assert(offsetof(GuestHumanCamera, savedRef) == 0x120, "GuestHumanCamera.savedRef");
+_Static_assert(offsetof(GuestHumanCamera, flags) == 0x124, "GuestHumanCamera.flags");
+
+/* viewcam/viewcamtypes.h HumanView guest layout (size 0x328).
+ * Host recovered_types.h HumanView contains 64-bit pointers; this view keeps
+ * the verified 32-bit US guest offsets for active natives. */
+typedef struct GuestHumanView {
+    uint8_t prefix68[0x68];
+    uint8_t anim[8];
+    uint32_t motion;        /* guest pointer (HumanMotion *) */
+    int32_t unk74;
+    Matrix rot;
+    float radius;
+    uint8_t unkA4[0x30];
+    int32_t unkD4;
+    uint8_t unkD8;
+    uint8_t inWorld;
+    uint8_t rotDirty;
+    uint8_t unkDB[5];
+    double eye[3];
+    Matrix cam;
+    float pitch;
+    float pitchInput;
+    float recoilPitch;
+    float yaw;
+    float unk130;
+    float recoilYaw;
+    uint8_t unk138;
+    uint8_t unk139;
+    uint8_t camOverride;
+    uint8_t unk13B[5];
+    double camPos[3];
+    Matrix camRot;
+    union {
+        double target[3];
+        int32_t targetWords[6];
+    };
+    uint8_t hasTarget;
+    uint8_t unk199[3];
+    float lean[3];
+    float leanSpeed[3];
+    float shake;
+    float shakeAmount;
+    float shakeAngle;
+    float shakeStep;
+    float dip;
+    float dipPhase;
+    float weaponPitch;
+    float weaponPitchTarget;
+    float weaponPitchSpeed;
+    float weaponYaw;
+    float weaponYawTarget;
+    float weaponYawSpeed;
+    float fovX;
+    float fovY;
+    int32_t zoomed;
+    float weaponPos[3];
+    float unk1FC[3];
+    uint8_t animEvent[0x1C];
+    uint8_t unk224[0xFC];
+    float duck;
+    float duckNow;
+} GuestHumanView;
+_Static_assert(sizeof(GuestHumanView) == 0x328, "GuestHumanView");
+_Static_assert(offsetof(GuestHumanView, anim) == 0x68, "GuestHumanView.anim");
+_Static_assert(offsetof(GuestHumanView, rot) == 0x78, "GuestHumanView.rot");
+_Static_assert(offsetof(GuestHumanView, unkD8) == 0xD8, "GuestHumanView.unkD8");
+_Static_assert(offsetof(GuestHumanView, inWorld) == 0xD9, "GuestHumanView.inWorld");
+_Static_assert(offsetof(GuestHumanView, rotDirty) == 0xDA, "GuestHumanView.rotDirty");
+_Static_assert(offsetof(GuestHumanView, eye) == 0xE0, "GuestHumanView.eye");
+_Static_assert(offsetof(GuestHumanView, cam) == 0xF8, "GuestHumanView.cam");
+_Static_assert(offsetof(GuestHumanView, pitch) == 0x120, "GuestHumanView.pitch");
+_Static_assert(offsetof(GuestHumanView, camOverride) == 0x13A, "GuestHumanView.camOverride");
+_Static_assert(offsetof(GuestHumanView, target) == 0x180, "GuestHumanView.target");
+_Static_assert(offsetof(GuestHumanView, shake) == 0x1B4, "GuestHumanView.shake");
+_Static_assert(offsetof(GuestHumanView, weaponPitch) == 0x1CC, "GuestHumanView.weaponPitch");
+_Static_assert(offsetof(GuestHumanView, weaponPitchTarget) == 0x1D0, "GuestHumanView.weaponPitchTarget");
+_Static_assert(offsetof(GuestHumanView, weaponYaw) == 0x1D8, "GuestHumanView.weaponYaw");
+_Static_assert(offsetof(GuestHumanView, weaponYawTarget) == 0x1DC, "GuestHumanView.weaponYawTarget");
+_Static_assert(offsetof(GuestHumanView, fovX) == 0x1E4, "GuestHumanView.fovX");
+_Static_assert(offsetof(GuestHumanView, zoomed) == 0x1EC, "GuestHumanView.zoomed");
+_Static_assert(offsetof(GuestHumanView, weaponPos) == 0x1F0, "GuestHumanView.weaponPos");
+
+/* qvm/qvmtypes.h Qvm guest layout (size 0x46C); pointers are guest addresses. */
+typedef struct GuestQvmStrings {
+    int32_t unk00;
+    int32_t unk04;
+    int32_t count;
+    int32_t size;
+    uint32_t offsets;       /* guest pointer (int *) */
+    uint32_t data;          /* guest pointer (char *) */
+} GuestQvmStrings;
+_Static_assert(sizeof(GuestQvmStrings) == 0x18, "GuestQvmStrings");
+
+typedef struct GuestQvm {
+    uint32_t code;          /* guest pointer (unsigned char *) */
+    int32_t codeSize;
+    int32_t stackSize;
+    int32_t typeStackSize;
+    int32_t errorPc;
+    int32_t pc;
+    int32_t sp;
+    int32_t tsp;
+    int32_t error;
+    uint32_t stack;         /* guest pointer (int *) */
+    uint32_t types;         /* guest pointer (int *) */
+    int32_t stop;
+    GuestQvmStrings strings;
+    GuestQvmStrings names;
+    uint32_t symVars;       /* guest pointer (ScriptSymbol **) */
+    uint32_t symRefs;       /* guest pointer (ScriptRef **) */
+    uint8_t name[0x200];
+    uint8_t message[0x200];
+    uint32_t file;          /* guest pointer (char *) */
+} GuestQvm;
+_Static_assert(sizeof(GuestQvm) == 0x46C, "GuestQvm");
+_Static_assert(offsetof(GuestQvm, pc) == 0x14, "GuestQvm.pc");
+_Static_assert(offsetof(GuestQvm, sp) == 0x18, "GuestQvm.sp");
+_Static_assert(offsetof(GuestQvm, tsp) == 0x1C, "GuestQvm.tsp");
+_Static_assert(offsetof(GuestQvm, error) == 0x20, "GuestQvm.error");
+_Static_assert(offsetof(GuestQvm, stack) == 0x24, "GuestQvm.stack");
+_Static_assert(offsetof(GuestQvm, types) == 0x28, "GuestQvm.types");
+_Static_assert(offsetof(GuestQvm, names) == 0x48, "GuestQvm.names");
+_Static_assert(offsetof(GuestQvm, symRefs) == 0x64, "GuestQvm.symRefs");
+_Static_assert(offsetof(GuestQvm, file) == 0x468, "GuestQvm.file");
+
+/* qvm/qvm.h stack slot types and qsc/qvmop.c address/symbol aliases. */
+enum {
+    QVM_INT = 1,
+    QVM_REAL = 2,
+    QVM_STRING = 3,
+    QVM_NAME = 4,
+    QVM_ADDRESS = 5,
+    QVM_SYMBOL = 6,
+    QVM_DATA = 7,
+    QVM_ERR_ILLEGAL = 5
+};
+
+/* res/restypes.h SpriteFrame/Sprite guest layout (0x24 / 0x18). */
+#define FRAME_FIXED 0x10000u
+typedef struct GuestSpriteFrame {
+    uint32_t texture;       /* guest pointer (Texture *) */
+    uint32_t flags;
+    int16_t x, y;
+    int16_t w, h;
+    int16_t advance;
+    int16_t pad;
+    float uv[4];
+} GuestSpriteFrame;
+_Static_assert(sizeof(GuestSpriteFrame) == 0x24, "GuestSpriteFrame");
+_Static_assert(offsetof(GuestSpriteFrame, flags) == 0x4, "GuestSpriteFrame.flags");
+_Static_assert(offsetof(GuestSpriteFrame, w) == 0xC, "GuestSpriteFrame.w");
+_Static_assert(offsetof(GuestSpriteFrame, h) == 0xE, "GuestSpriteFrame.h");
+_Static_assert(offsetof(GuestSpriteFrame, advance) == 0x10, "GuestSpriteFrame.advance");
+
+typedef struct GuestSprite {
+    uint32_t palette;       /* guest pointer (Palette *) */
+    uint32_t textures;      /* guest pointer (Texture *) */
+    uint32_t frames;        /* guest pointer (SpriteFrame *) */
+    uint32_t map;           /* guest pointer (Grid *) */
+    int32_t ntextures;
+    uint16_t nframes;
+    uint8_t format;
+    uint8_t pad;
+} GuestSprite;
+_Static_assert(sizeof(GuestSprite) == 0x18, "GuestSprite");
+_Static_assert(offsetof(GuestSprite, frames) == 0x8, "GuestSprite.frames");
+_Static_assert(offsetof(GuestSprite, ntextures) == 0x10, "GuestSprite.ntextures");
+_Static_assert(offsetof(GuestSprite, nframes) == 0x14, "GuestSprite.nframes");
+
+/* viewport/viewport.h Viewport guest layout (200 bytes, 0xC8). */
+typedef struct GuestViewport {
+    uint8_t task_prefix[0x20];
+    float x, y, w, h;
+    float fovScale;
+    float rect[4];
+    int32_t unk44, unk48;
+    uint32_t world;         /* guest pointer */
+    uint32_t camera;        /* guest pointer (Camera *) */
+    uint8_t scene[0x4C];
+    int32_t unkA0, unkA4, unkA8, slot;
+    uint8_t lists[9];
+    uint8_t padB9[3];
+    int32_t fog;
+    int32_t world3d;
+    uint32_t sortList;      /* guest pointer (QTaskList *) */
+} GuestViewport;
+_Static_assert(sizeof(GuestViewport) == 0xC8, "GuestViewport");
+_Static_assert(offsetof(GuestViewport, camera) == 0x50, "GuestViewport.camera");
+_Static_assert(offsetof(GuestViewport, scene) == 0x54, "GuestViewport.scene");
+_Static_assert(offsetof(GuestViewport, slot) == 0xAC, "GuestViewport.slot");
+_Static_assert(offsetof(GuestViewport, lists) == 0xB0, "GuestViewport.lists");
+_Static_assert(offsetof(GuestViewport, fog) == 0xBC, "GuestViewport.fog");
+_Static_assert(offsetof(GuestViewport, world3d) == 0xC0, "GuestViewport.world3d");
+_Static_assert(offsetof(GuestViewport, sortList) == 0xC4, "GuestViewport.sortList");
+
+/* haze/haze.h HazeLayer guest layout (0x90). */
+typedef struct GuestHazeLayer {
+    uint8_t task_prefix[0x20];
+    uint8_t unk20[0x48];
+    uint32_t world;         /* guest pointer */
+    float density;
+    double bottom;
+    double top;
+    float color[3];
+    int32_t visible;
+} GuestHazeLayer;
+_Static_assert(sizeof(GuestHazeLayer) == 0x90, "GuestHazeLayer");
+_Static_assert(offsetof(GuestHazeLayer, world) == 0x68, "GuestHazeLayer.world");
+_Static_assert(offsetof(GuestHazeLayer, visible) == 0x8C, "GuestHazeLayer.visible");
 
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
@@ -195,129 +358,5 @@ _Static_assert(offsetof(GuestDevice, name) == 0x7C, "GuestDevice.name");
 #define US_ANIM_SETS_BASE 0x00A538F0u
 #define US_D3D_CALLBACK_POOL_BASE 0x00BCAD20u
 #define US_HEIGHTMAP_RANDOM_BASE 0x00A7B138u
-#define US_RENDER_MODES_BASE 0x00A950A0u
-#define US_RENDER_MODE_MAX 8u
-#define US_RENDER_MODE_METHOD_MAX 128u
-#define US_RENDER_METHODS_BASE 0x00A94A80u
-#define US_PARAM_EVENT_USED_BASE 0x00A758C8u
-#define US_PALETTE_SLOTS_BASE 0x00A7CEC8u
-#define US_FILE_ALIASES_BASE 0x00942330u
-#define US_FILE_ALIAS_MAX 32u
-#define US_HUMAN_CAMERA_LIST_BASE 0x005C1188u
-#define US_HUMAN_CAMERA_LIST_SIZE 128u
-#define US_SCRIPT_WARNING_STACK_BASE 0x00A965C0u
-#define US_SCRIPT_REF_FREE_LIST_BASE 0x00A43EB0u
-#define US_SCRIPT_REF_COUNT_ADDR 0x00A43E8Cu
-#define US_EMPTY_STRING_ADDR 0x00567C74u
-#define US_DEBUG_TEXT_FONT_ADDR 0x00A5EBD4u
-#define US_DEBUG_TEXT_WIN_ADDR 0x00A5EBD0u
-#define US_DEBUG_TEXT_OWN_SCENE_ADDR 0x005488D8u
-#define US_DEBUG_TEXT_SCENE_ADDR 0x00A5EB80u
-#define US_DEBUG_TEXT_TASK_ADDR 0x00A5EA70u
-#define US_CUBE_MODIFIERS_BASE 0x00A843ACu
-#define US_DEVICES_BASE 0x009436B0u
-#define US_DEVICE_SIZE 0x8Cu
-
-/* core/resource.c: US 0x943E20 pool, 0x943E38 list, 0x943B90 unused int */
-typedef struct GuestResourceList {
-    uint32_t head;
-    uint32_t tail;
-    uint32_t tailpred;
-} GuestResourceList;
-_Static_assert(sizeof(GuestResourceList) == 12, "GuestResourceList");
-_Static_assert(offsetof(GuestResourceList, tail) == 4, "GuestResourceList.tail");
-_Static_assert(offsetof(GuestResourceList, tailpred) == 8, "GuestResourceList.tailpred");
-
-/* boneobj/boneobjtypes.h AnimDesc / PosTrack / PosKey (32-bit guest layout) */
-typedef struct GuestAnimDesc {
-    uint32_t length;
-    uint32_t flags;
-    uint32_t pos;       /* guest pointer (PosTrack *) */
-    uint32_t rot;       /* guest pointer (RotTrack *) */
-    uint32_t events;    /* guest pointer (EventTrack *) */
-} GuestAnimDesc;
-_Static_assert(sizeof(GuestAnimDesc) == 20, "GuestAnimDesc");
-_Static_assert(offsetof(GuestAnimDesc, pos) == 8, "GuestAnimDesc.pos");
-
-typedef struct GuestAnimPosTrack {
-    int32_t count;
-    uint32_t keys;      /* guest pointer (PosKey *) */
-} GuestAnimPosTrack;
-_Static_assert(sizeof(GuestAnimPosTrack) == 8, "GuestAnimPosTrack");
-_Static_assert(offsetof(GuestAnimPosTrack, keys) == 4, "GuestAnimPosTrack.keys");
-
-typedef struct GuestAnimPosKey {
-    uint32_t position[3];   /* raw float bits at offsets 0, 4, 8 */
-    uint32_t time;          /* raw float bits at offset 0x0C */
-    uint8_t pad[0x18];
-} GuestAnimPosKey;
-_Static_assert(sizeof(GuestAnimPosKey) == 0x28, "GuestAnimPosKey");
-_Static_assert(offsetof(GuestAnimPosKey, time) == 0x0C, "GuestAnimPosKey.time");
-
-/* editobj/areaactivate.c Criteria (US 0xA7A640, stride 0x0C) */
-typedef struct GuestAreaCriterion {
-    uint8_t used;
-    uint8_t pad[3];
-    uint32_t name;      /* guest pointer (const char *) */
-    uint32_t callback;  /* guest pointer (fn) */
-} GuestAreaCriterion;
-_Static_assert(sizeof(GuestAreaCriterion) == 12, "GuestAreaCriterion");
-_Static_assert(offsetof(GuestAreaCriterion, name) == 4, "GuestAreaCriterion.name");
-_Static_assert(offsetof(GuestAreaCriterion, callback) == 8, "GuestAreaCriterion.callback");
-
-/* terrain/terraintypes.h TerrainMap (stride 0xC) */
-typedef struct GuestTerrainMap {
-    uint32_t data;      /* guest pointer (uint8_t *) */
-    uint8_t flag;
-    uint8_t pad5[3];
-    int32_t size;
-} GuestTerrainMap;
-_Static_assert(sizeof(GuestTerrainMap) == 12, "GuestTerrainMap");
-
-/* terrain/terraintypes.h Terrain only up to its hmp table pointer at 0xDD0 */
-typedef struct GuestTerrainHmpState {
-    uint8_t pad[0xDD0];
-    uint32_t hmp;       /* guest pointer (TerrainMap *) */
-} GuestTerrainHmpState;
-_Static_assert(offsetof(GuestTerrainHmpState, hmp) == 0xDD0, "GuestTerrainHmpState.hmp");
-
-/* object/qcube.c QCacheEntry (US 0xB04350, stride 0x1C) */
-typedef struct GuestQCubeCacheEntry {
-    int32_t frame;
-    int32_t pad4;
-    uint32_t data;
-    uint8_t pad[0x10];
-} GuestQCubeCacheEntry;
-_Static_assert(sizeof(GuestQCubeCacheEntry) == 0x1C, "GuestQCubeCacheEntry");
-_Static_assert(offsetof(GuestQCubeCacheEntry, data) == 8, "GuestQCubeCacheEntry.data");
-
-#define US_CELLMASK_POOL_ADDR 0x00B019E0u
-#define US_CELLMASK_EVENT_ADDR 0x00A5E408u
-#define US_D3DTEX_POOL_ADDR 0x00A7C128u
-#define US_LIGHT_POOL_ADDR 0x00B041E0u
-#define US_RESOURCE_POOL_ADDR 0x00943E20u
-#define US_RESOURCE_LIST_ADDR 0x00943E38u
-#define US_RESOURCE_UNUSED_ADDR 0x00943B90u
-#define US_BONEOBJ_SMOOTH_ADDR 0x00A54678u
-#define US_BONEOBJ_FADE_POOL_ADDR 0x00A54640u
-#define US_BONEOBJ_INST_POOL_ADDR 0x00A54620u
-#define US_BONEOBJ_ORIENT_POOL_ADDR 0x00A54608u
-#define US_BONEOBJ_NODE_POOL_ADDR 0x00A54660u
-#define US_BONEOBJ_SOURCE_POOL_ADDR 0x00A545F0u
-#define US_BONEOBJ_UNUSED0_ADDR 0x00A54684u
-#define US_BONEOBJ_UNUSED1_ADDR 0x00A54688u
-#define US_BONEOBJ_TICKS_ADDR 0x00A54658u
-#define US_LENSFLARE_POOL_ADDR 0x00A800D0u
-#define US_LENSFLARE_GLOW_POOL_ADDR 0x00B015A0u
-#define US_BONE_COUNT 64u
-#define US_AREA_CRITERIA_BASE 0x00A7A640u
-#define US_COLL_BUMP_LIST_BASE 0x00B97D40u
-#define US_COLL_BUMP_DEPTH_ADDR 0x00B97DF4u
-#define US_COLL_BUMP_TOP_ADDR 0x00BA2058u
-#define US_QCUBE_CACHE_BASE 0x00B04350u
-#define US_QCUBE_CACHE_COUNT 2048u
-#define US_QCUBE_POOL0_ADDR 0x00B12B60u
-#define US_QCUBE_POOL1_ADDR 0x00B12C40u
-#define US_QCUBE_POOL2_ADDR 0x00B16CC0u
 
 #endif

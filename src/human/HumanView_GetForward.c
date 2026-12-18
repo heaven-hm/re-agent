@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_GetForward
  * Module    : human
- * Signature : void HumanView_GetForward(float * arg1, HumanView * v)
+ * Signature : void HumanView_GetForward(float * out, HumanView * view)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,15 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void HumanView_GetForward(float * arg1, HumanView * v)
+void HumanView_GetForward(float * out, HumanView * view)
 {
-  rt_native_method_enter(0x004658A0u, "HumanView_GetForward", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  *out = *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xfc))));
-  out[1] = *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x108))));
-  out[2] = *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x114))));
+  float *forward = (float *)igi_ptr((uintptr_t)(out));
+  GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
+  forward[0] = self->cam.m[1];
+  forward[1] = self->cam.m[4];
+  forward[2] = self->cam.m[7];
   return;
 
 }
