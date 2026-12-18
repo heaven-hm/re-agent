@@ -37,7 +37,11 @@ Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE
 
 ## Where this work started
 
-The research behind this tree is my own independent work, started about **two months before** the IGI decompilation and recompilation projects. I independently analysed the US retail executable using **Ghidra 12.2 and Binary Ninja**. The recovered C representations come from that analysis; they are not copied from another project's implementations. The first research records are in my earlier repository:
+The research behind this tree is my own independent work, started about **two months before** the IGI decompilation and recompilation projects. I independently analysed the US retail executable using **Ghidra 12.2 and Binary Ninja**. The recovered C representations come from that analysis; they are not copied from another project's implementations. I also did my own independent research of the C++ IGI Project Open project at <https://github.com/heaven-hm/project-open-igi>, started about 2-3 months ago.
+
+This project is a hybrid of recomp and decomp. It is stable: it runs the original game and also custom-made methods (C11 Natives) both. This gives better customisations for future mods and development.
+
+The first research records are in my earlier repository:
 
 - **Full research tree:** https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets
 
@@ -155,7 +159,7 @@ filter =
 
 ## Building
 
-On macOS, use the included [`build_igi.sh`](https://github.com/heaven-hm/project-igi-decomp/blob/feature/build_igi.sh) script. It checks the game executable, installs missing Homebrew dependencies, configures the build and launches the game:
+On macOS, use the included [`build_igi.sh`](https://github.com/heaven-hm/project-igi-reversed/blob/feature/build_igi.sh) script. It checks the game executable, installs missing Homebrew dependencies, configures the build and launches the game:
 
 ```sh
 ./build_igi.sh /path/to/IGI
