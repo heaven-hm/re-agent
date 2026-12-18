@@ -590,4 +590,19 @@ _Static_assert(offsetof(GuestParamRange, max_bits) == 0x04, "GuestParamRange.max
 #define US_AMMO_TYPE_SIZE        0x168u
 #define US_AMMO_ENUM_BASE        0x005C10F0u
 
+/* player profile table (US 0x00BC2388): flat array of 0x564-byte PlayerProfile
+ * records; the signed active-profile index is the int32 at 0x00BC2384. The
+ * host PlayerProfile type widens guest pointers, so records are an opaque
+ * guest-stride byte view; only the key-count uint32 (profile offset 0x534;
+ * profile[0] field VA 0x00BC28BC) is accessed by the recovered get/set pair. */
+#define US_PROFILE_INDEX_ADDR       0x00BC2384u
+#define US_PROFILE_TABLE_BASE       0x00BC2388u
+#define US_PROFILE_STRIDE           0x564u
+#define US_PROFILE_KEYCOUNT_OFFSET  0x534u
+
+typedef struct GuestPlayerProfile {
+    uint8_t bytes[US_PROFILE_STRIDE];
+} GuestPlayerProfile;
+_Static_assert(sizeof(GuestPlayerProfile) == US_PROFILE_STRIDE, "GuestPlayerProfile");
+
 #endif
