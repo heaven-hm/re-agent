@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_GetParams
  * Module    : ai
- * Signature : void GuardGenerator_GetParams(void * arg1, ParamTable ** arg2)
+ * Signature : void GuardGenerator_GetParams(void * task, ParamTable ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void GuardGenerator_GetParams(void * arg1, ParamTable ** arg2)
+void GuardGenerator_GetParams(void * task, ParamTable ** outParams)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)task;
   *out = globalData_005c8a88;
   return;
 
