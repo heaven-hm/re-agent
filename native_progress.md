@@ -1034,3 +1034,45 @@ pytest tests/native/test_Profile_GetKeyCount.py \
 
 Active count unchanged (1,663); behavior-preserving Workstream-C refactor plus
 new Workstream-B differential tests, not a promotion.
+
+---
+
+## Test-infra reconciliation: inactive qvm opcodes KeyError -> honest SKIP (2026-12-18, `develop`, Refs #19)
+
+The broad auxiliary `pytest tests/` sweep surfaced 11 `tests/modules/test_qvm.py`
+`KeyError: 'Qvm_OpPush'` (8 `test_qvm_op_push_immediate` params) and
+`KeyError: 'Qvm_OpBlk'` (3 `test_qvm_op_blk` params). Live active-LIST evidence
+(`Emu.list_active()`, the same `_funcs_by_name` map `h.check` uses):
+`Qvm_OpPush` and `Qvm_OpBlk` are **not active hooks** — catalog/inactive in this
+recompilation. The active immediate opcodes are `Qvm_OpPush0/1/B/W/M`
+(`0x4BE830/0x4BE810/0x4BE870/0x4BE850/0x4BE8B0`; `0x4BE810` is `Qvm_OpPush1`,
+which caused a fuzzy symbol-name mismatch), and `Qvm_OpBlk 0x004BE980` is absent
+from `src_native_hooks.json`. The stale module test hard-called `h.check` for
+those names and crashed at lookup **before any src-vs-retail comparison**, so no
+differential result was being hidden.
+
+Applied the repo's established inactive classification (same reason string as
+`native_case_runner.check_native_file`: "not in active table
+(catalog/rejected)"): the two stale test functions now `pytest.skip` with that
+reason when the opcode is absent from `h.emu._funcs_by_name`. Bodies are
+preserved and run the full `h.check` differential if the opcodes are promoted
+later. Verified:
+
+```text
+pytest tests/modules/test_qvm.py -q -rs
+→ 35 passed, 11 skipped   (was 11 KeyError failures; skips carry the catalog reason)
+```
+
+**Not touched** — genuine ACTIVE-function differential/engine-state failures
+kept red and recorded (the other ~20 pre-fix broad-sweep failures):
+`Qvm_PushInt 0x004BDA00` / `Qvm_PushSymbol 0x004BEC10` nonzero-vector QVM
+stack/bytecode faults (`test_all_active_functions`), `Primitive_SetHandlerCB`
+funcptr/callback, `Config_GetLanguageName` `0x20000000` remap/config-init,
+`ControlsMenu_LoadDefaults` menu-state watchdog, `OffscreenBuffer` zeroed-slot
+underflow (valid dedicated fixture passes), plus the auxiliary
+`test_us_verified_igire.py` / `test_render_accessors` / `test_typed_globals` /
+`test_native_trace` / `test_new_active_functions` / `test_modules_igire_style`
+failures. Those need QVM/callback/heap/engine-state fixtures or runtime work —
+not test-lookup reconciliation — and no assertion was deleted or retail result
+faked. The curated primary differential gate remains 1445 passed / 412 skipped /
+1 strict-audit failure (the three recorded engine-state scratch cases).
