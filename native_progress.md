@@ -818,3 +818,42 @@ refactor is unchanged: the same three pre-existing recorded divergences
 entry, so the refactor adds no scratch parity gap. Active count is unchanged
 (1,663); this was a behavior-preserving Workstream-C refactor plus new
 Workstream-B differential tests, not a promotion.
+
+---
+
+## Allocator-skip fake probe: active leaf callee is not src-interceptable (2026-12-18, `develop`, Refs #19)
+
+Time-boxed attempt to convert one batch15 allocator-boundary SKIP into a real
+differential PASS using the proven `AreaActivate_RemoveCriteria` inactive-callee
+fake pattern. `CellMask_Shutdown` `0x004E55F0` (`src/ai/CellMask_Shutdown.c`) is
+a leaf: `Pool_Free(US_CELLMASK_POOL_ADDR 0x00B019E0)` then
+`TaskEvent_Free(event byte)`. `Pool_Free 0x004B0B70`, `Mem_Free 0x004B0D10`, and
+`Pool_Init 0x004B0B00` are all **active** (`rt_src_` hooks); `TaskEvent_Free` is
+`0x004018C0` (active/manifest; `0x00401A20` is `TaskType_Free`).
+
+Probe: `h.check("CellMask_Shutdown", [], mem={...zeroed Pool/EVENT/EVENT_TABLE...},
+fakes={0x004B0B70: (1, 0, 0)})`. `Pool_Free` is in the active LIST, so
+`all_fakes_active=True` and `h.check` used `emu.diff`. The guest/retail phase and
+the external Unicorn oracle intercept `Pool_Free` via `fake_hook`, but the src
+C11 phase returned `DIFFERENT detail=src_fault_signal_10`: the active
+`CellMask_Shutdown -> Pool_Free` call is a **direct host-to-host call that
+bypasses `g_native_hook`/`fake_hook`**. Address fakes only intercept
+guest-routed inactive-trampoline / `rt_src_`-entry dispatch (the
+`AreaActivate` fake `Script_DeleteSymbol 0x4BAB30` was inactive/catalog, so its
+active caller routed through an inactive `guest_call_host` trampoline). The real
+`Pool_Free`/`Mem_Free` C then walks the zeroed `GuestPool` (`data`/`free` NULL)
+and host-faults (SIGBUS). The test edit was reverted;
+`tests/native/test_CellMask_Shutdown.py` matches HEAD again and SKIPs honestly
+(`harness.py:97 igi1 faulted on synthetic input: signal_10`). No assertion was
+weakened and no non-functional fake remains in the tree.
+
+Correct next action for the ten allocator SKIPs (`CellMask_Shutdown`,
+`BoneObj_Init/Shutdown`, `LensFlare_Shutdown`, `D3DTex_Shutdown`,
+`Resource_Init/Shutdown`, `Light_Close`, `QCube_Clear/Reset`): faking active
+`Pool_*`/`Mem_*` by address does not shortcut the src side. They need one of
+(a) a valid modeled guest Pool/free-list/heap + CRT-free fixture so the real
+`Pool_Free`/`Mem_Free`/Crt path and guest walk succeed; (b) src-side
+interposition for active->active direct host calls so fakes reach them
+(runtime/dispatch work); or (c) the test-only catalog C11 hook / allocator
+boundary adapter. Until then they remain fixture/engine-state blocked
+(SKIPPED), not promoted-verified.
