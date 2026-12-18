@@ -1,8 +1,8 @@
 <div align="center">
 
-![Project IGI Decomp](docs/banner.svg)
+![Project I.G.I Reversed](docs/banner.svg)
 
-# Project IGI Decomp
+# Project I.G.I Reversed
 
 **An independent reverse-engineering project for the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000). It recovers readable C11 representations from the original machine code using Ghidra 12.2 and Binary Ninja, with a portable runtime for macOS, Linux and Windows. The recovered C is a reading aid, not the original source code.**
 
@@ -53,10 +53,12 @@ That branch holds my per-address C exports, headers, evidence notes and catalogs
 
 **The US retail game, readable in C and playable on any current system.** The target is a platform-independent US version: macOS, Linux and Windows, built with a C11 compiler, with SDL and a portable runtime for the parts the game expects from Windows. No Win32 API code is copied or reimplemented inside the recovered functions. The Windows/DirectX calls stay declared as an import boundary, and the portable host layer answers them at run time.
 
-Two rules keep the work honest:
+## Goal
 
-- **IGI-RE is used only as a function-name reference.** The EU v1.1 IGI-RE project ([neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) provides naming references only. Its C implementations, research, methods, structures and signatures are not the source of this project's recovered code. Candidate names are checked against the US retail executable before adoption.
-- **The runtime follows igi-recomp.** [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) shows how to run IGI on macOS and other systems with SDL and portable shims. This project carries that portable desktop runtime and its recompiler.
+- https://github.com/heaven-hm/project-open-igi
+- https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets
+
+Recovered function bodies come from my independent static analysis.
 
 ## Status
 
