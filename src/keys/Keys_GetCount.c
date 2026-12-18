@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "keys.h"
+#include "../us_guest_types.h"
 
 int Keys_GetCount(void)
 {
   rt_native_method_enter(0x0048A910u, "Keys_GetCount", 0u);
-  return (int)(globalData_005c8ba4 != 0);
-
+  GuestKeyQueue *q = (GuestKeyQueue *)igi_ptr((uintptr_t)US_KEY_QUEUE_BASE);
+  return (int)(q->count != 0);
 }
