@@ -3,7 +3,7 @@
  *
  * Name      : LensflareItem_Create
  * Module    : camera
- * Signature : void LensflareItem_Create(LensflareItem * it)
+ * Signature : void LensflareItem_Create(LensflareItem * item)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,18 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
-void LensflareItem_Create(LensflareItem * it)
+void LensflareItem_Create(LensflareItem * item)
 {
-  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((item + 0x20)))) = globalData_00a44344;
-  *((uint32_t *)igi_ptr((uintptr_t)((item + 0x38)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((item + 0x2c)))) = 0x3f800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((item + 0x30)))) = 0x3f800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((item + 0x34)))) = 0x3f800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((item + 0x28)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((item + 0x24)))) = 0x42800000;
+  GuestLensflareItem *self = (GuestLensflareItem *)igi_ptr((uintptr_t)(item));
+  self->world = globalData_00a44344;
+  self->texture = 0;
+  self->textureIndex = 0;
+  self->color[0] = 0x3F800000u;
+  self->color[1] = 0x3F800000u;
+  self->color[2] = 0x3F800000u;
+  self->range = 0;
+  self->size = 0x42800000u;
   return;
 
 }

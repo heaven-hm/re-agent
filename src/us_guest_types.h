@@ -1117,6 +1117,50 @@ _Static_assert(offsetof(GuestBinocularOverlay, matrix) == 0x38, "GuestBinocularO
 _Static_assert(offsetof(GuestBinocularOverlay, pos) == 0x60, "GuestBinocularOverlay.pos");
 _Static_assert(offsetof(GuestBinocularOverlay, dir) == 0x7C, "GuestBinocularOverlay.dir");
 
+/* litmap/lensflare.c Lensflare (0x98), LensflareItem (0x40), and Dirlight view. */
+typedef struct GuestLensflare {
+    GuestTask task;                 /* 0x00 */
+    uint8_t unk20[0x48];            /* 0x20 */
+    uint32_t world;                 /* 0x68 */
+    uint32_t dir[3];                /* 0x6C: Vec3f bits */
+    uint32_t color[3];              /* 0x78: Vec3f bits */
+    int32_t lightId;                /* 0x84 */
+    int32_t unk88[4];               /* 0x88 */
+} GuestLensflare;
+_Static_assert(sizeof(GuestLensflare) == 0x98, "GuestLensflare");
+_Static_assert(offsetof(GuestLensflare, world) == 0x68, "GuestLensflare.world");
+_Static_assert(offsetof(GuestLensflare, dir) == 0x6C, "GuestLensflare.dir");
+_Static_assert(offsetof(GuestLensflare, color) == 0x78, "GuestLensflare.color");
+_Static_assert(offsetof(GuestLensflare, lightId) == 0x84, "GuestLensflare.lightId");
+_Static_assert(offsetof(GuestLensflare, unk88) == 0x88, "GuestLensflare.unk88");
+
+typedef struct GuestLensflareItem {
+    GuestTask task;                 /* 0x00 */
+    uint32_t world;                 /* 0x20 */
+    uint32_t size;                  /* 0x24: float bits */
+    uint32_t range;                 /* 0x28: float bits */
+    uint32_t color[3];              /* 0x2C: Vec3f bits */
+    uint32_t texture;               /* 0x38 */
+    int32_t textureIndex;           /* 0x3C */
+} GuestLensflareItem;
+_Static_assert(sizeof(GuestLensflareItem) == 0x40, "GuestLensflareItem");
+_Static_assert(offsetof(GuestLensflareItem, world) == 0x20, "GuestLensflareItem.world");
+_Static_assert(offsetof(GuestLensflareItem, size) == 0x24, "GuestLensflareItem.size");
+_Static_assert(offsetof(GuestLensflareItem, range) == 0x28, "GuestLensflareItem.range");
+_Static_assert(offsetof(GuestLensflareItem, color) == 0x2C, "GuestLensflareItem.color");
+_Static_assert(offsetof(GuestLensflareItem, texture) == 0x38, "GuestLensflareItem.texture");
+_Static_assert(offsetof(GuestLensflareItem, textureIndex) == 0x3C, "GuestLensflareItem.textureIndex");
+
+typedef struct GuestDirlight {
+    GuestTask task;                 /* 0x00 */
+    uint32_t world;                 /* 0x20 */
+    uint32_t dir[3];                /* 0x24: Vec3f bits */
+    uint32_t color[3];              /* 0x30: Vec3f bits */
+} GuestDirlight;
+_Static_assert(offsetof(GuestDirlight, world) == 0x20, "GuestDirlight.world");
+_Static_assert(offsetof(GuestDirlight, dir) == 0x24, "GuestDirlight.dir");
+_Static_assert(offsetof(GuestDirlight, color) == 0x30, "GuestDirlight.color");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

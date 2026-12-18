@@ -3,7 +3,7 @@
  *
  * Name      : Lensflare_Changed
  * Module    : camera
- * Signature : void Lensflare_Changed(Lensflare * l)
+ * Signature : void Lensflare_Changed(Lensflare * lensflare)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,41 +14,24 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
-void Lensflare_Changed(Lensflare * l)
+void Lensflare_Changed(Lensflare * lensflare)
 {
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  int16_t type;
-  int32_t byId;
-
-  if (*((int32_t *)igi_ptr((uintptr_t)((length + 0x84)))) == -1) {
-    byId = *((int32_t *)igi_ptr((uintptr_t)((length + 0x14))));
-    if (byId != 0) {
-      type = Dirlight_GetType();
-      if (*((int16_t *)igi_ptr((uintptr_t)((byId + 0x1c)))) == type) {
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x6c)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x24))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x70)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x28))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x2c))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x30))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x7c)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x34))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x80)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x38))));
-      }
-    }
+  GuestLensflare *self = (GuestLensflare *)igi_ptr((uintptr_t)(lensflare));
+  GuestDirlight *source;
+  if (self->lightId == -1) {
+    source = (GuestDirlight *)igi_ptr((uintptr_t)(self->task.parent));
+  } else {
+    source = (GuestDirlight *)igi_ptr((uintptr_t)(Task_FindById((int)(self->lightId))));
   }
-  else {
-    byId = Task_FindById((int)(*((int32_t *)igi_ptr((uintptr_t)((length + 0x84))))));
-    if (byId != 0) {
-      type = Dirlight_GetType();
-      if (*((int16_t *)igi_ptr((uintptr_t)((byId + 0x1c)))) == type) {
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x6c)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x24))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x70)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x28))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x2c))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x30))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x7c)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x34))));
-        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x80)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x38))));
-        return;
-      }
-    }
+  if (source != 0 && source->task.type == (uint16_t)Dirlight_GetType()) {
+    self->dir[0] = source->dir[0];
+    self->dir[1] = source->dir[1];
+    self->dir[2] = source->dir[2];
+    self->color[0] = source->color[0];
+    self->color[1] = source->color[1];
+    self->color[2] = source->color[2];
   }
   return;
 
