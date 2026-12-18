@@ -52,12 +52,17 @@ Recovered function bodies come from my independent static analysis of the US ret
 
 ## Goal
 
-- https://github.com/heaven-hm/project-open-igi
-- https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets
+Reconstruct Project IGI using the independently recovered function bodies from static analysis in **project-open-igi**.
+Use the Binary Ninja-verified native assets from **project-igi-natives** for function addresses, signatures, and cross-validation.
 
-Recovered function bodies come from my independent static analysis.
+All recovered function bodies are independently recovered through my own static analysis.
+
+Repositories:
+- [Project IGI Decompiled](https://github.com/heaven-hm/project-igi-decomp)
+- [Project IGI Natives](https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets)
 
 ## Status
+
 
 The US retail v1.0 executable contains **5,724 recovered game functions**. All recovered functions have C11 source files and compile into the catalog; only functions that pass the ABI and safety checks are enabled for direct native C11 execution.
 

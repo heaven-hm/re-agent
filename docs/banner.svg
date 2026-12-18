@@ -85,12 +85,11 @@
 
   <!-- title block -->
   <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
-    <text x="64" y="118" fill="#5ee0ff" font-size="14" font-weight="700" letter-spacing="4">RECOMPILATION + DECOMPILATION</text>
-    <text x="58" y="220" fill="#f2f6ff" font-size="58" font-weight="800" letter-spacing="0.5">Project I.G.I Reversed</text>
+    <text x="46" y="171" fill="#f2f6ff" font-size="58" font-weight="800" letter-spacing="0.5">Project I.G.I Reversed</text>
     <text x="62" y="316" fill="#5ee0ff" font-size="22" font-weight="700" letter-spacing="3">RECOMP + DECOMP HYBRID</text>
     <rect x="66" y="290" width="132" height="4" rx="2" fill="url(#accent)"/>
-    <text x="66" y="336" fill="#9db4d4" font-size="19">Reconstructed C11 from the US retail v1.0 executable</text>
-    <text x="66" y="366" fill="#5f7fa6" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5,724 functions · 102 modules · 5,734 symbols · GPL-2.0-or-later</text>
+    <text x="66" y="336" fill="#9db4d4" font-size="19">Reconstructed C from the I.G.I retail v1.0 executable</text>
+    <text x="66" y="366" fill="#5f7fa6" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5,724 functions · 102 modules · 5,734 symbols · GPL-3.0</text>
     <text x="66" y="386" fill="#9db4d4" font-size="13">US version only · Project I.G.I. 1 only</text>
   </g>
 </svg>
