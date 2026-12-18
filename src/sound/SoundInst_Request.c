@@ -3,7 +3,7 @@
  *
  * Name      : SoundInst_Request
  * Module    : sound
- * Signature : void SoundInst_Request(int id, int arg2, int arg3, uint32_t arg4, const SoundParams * arg5)
+ * Signature : void SoundInst_Request(int intValue, int intValue5, int intValue6, uint32_t uintValue, const SoundParams * soundParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "sound.h"
 
-void SoundInst_Request(int id, int arg2, int arg3, uint32_t arg4, const SoundParams * arg5)
+void SoundInst_Request(int intValue, int intValue5, int intValue6, uint32_t uintValue, const SoundParams * soundParams)
 {
-  int32_t itemId = (int32_t)(id);
-  uint32_t bucket = (uint32_t)(arg2);
-  int32_t hash = (int32_t)(arg3);
-  uint32_t flags = (uint32_t)(arg4);
-  float * params = (float *)igi_ptr((uintptr_t)(arg5));
+  int32_t itemId = (int32_t)(intValue);
+  uint32_t bucket = (uint32_t)(intValue5);
+  int32_t hash = (int32_t)(intValue6);
+  uint32_t flags = (uint32_t)(uintValue);
+  float * params = (float *)igi_ptr((uintptr_t)(soundParams));
   float * floatPtr1;
   int32_t intValue2;
   int32_t intValue3;

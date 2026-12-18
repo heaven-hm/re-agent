@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Changed
  * Module    : discardterrain
- * Signature : void DiscardTerrain_Changed(DiscardTerrain * dt, const char * arg2)
+ * Signature : void DiscardTerrain_Changed(DiscardTerrain * discardTerrain, const char * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "discardterrain.h"
 
-void DiscardTerrain_Changed(DiscardTerrain * dt, const char * arg2)
+void DiscardTerrain_Changed(DiscardTerrain * discardTerrain, const char * text)
 {
-  int32_t deltaTime = (int32_t)igi_guest_addr((const void *)(dt));
-  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t deltaTime = (int32_t)igi_guest_addr((const void *)(discardTerrain));
+  char * arg = (char *)igi_ptr((uintptr_t)(text));
   double * doublePtr1;
   double doubleValue2;
   int32_t intValue3;

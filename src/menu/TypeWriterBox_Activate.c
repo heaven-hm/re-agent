@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Activate
  * Module    : menu
- * Signature : void TypeWriterBox_Activate(TypeWriterBox * tw)
+ * Signature : void TypeWriterBox_Activate(TypeWriterBox * typeWriterBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Activate(TypeWriterBox * tw)
+void TypeWriterBox_Activate(TypeWriterBox * typeWriterBox)
 {
-  rt_native_method_enter(0x0041AA80u, "TypeWriterBox_Activate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tw)));
-  int32_t typewriter = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tw)))));
+  rt_native_method_enter(0x0041AA80u, "TypeWriterBox_Activate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(typeWriterBox)));
+  int32_t typewriter = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((typeWriterBox)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) == 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) = 1;
   }

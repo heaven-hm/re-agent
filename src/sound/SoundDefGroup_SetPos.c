@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_SetPos
  * Module    : sound
- * Signature : void SoundDefGroup_SetPos(SoundDefGroup * g, double * pos)
+ * Signature : void SoundDefGroup_SetPos(SoundDefGroup * group, double * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,21 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
+#include <string.h>
 
-void SoundDefGroup_SetPos(SoundDefGroup * g, double * pos)
+void SoundDefGroup_SetPos(SoundDefGroup * group, double * pos)
 {
-  rt_native_method_enter(0x004EB760u, "SoundDefGroup_SetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((group + 0x48))));
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *position;
-    position = position + 1;
-    uintPtr2 = uintPtr2 + 1;
-  }
+  rt_native_method_enter(0x004EB760u, "SoundDefGroup_SetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(group)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
+  GuestSoundDefGroup *self = (GuestSoundDefGroup *)igi_ptr((uintptr_t)(group));
+  memcpy(self->pos, igi_ptr((uintptr_t)(pos)), sizeof(self->pos));
   return;
 
 }

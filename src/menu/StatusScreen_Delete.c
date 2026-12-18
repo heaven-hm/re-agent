@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Delete
  * Module    : menu
- * Signature : void StatusScreen_Delete(StatusScreen * s)
+ * Signature : void StatusScreen_Delete(StatusScreen * statusScreen)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void StatusScreen_Delete(StatusScreen * s)
+void StatusScreen_Delete(StatusScreen * statusScreen)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(statusScreen));
   int32_t intValue1;
   int32_t intValue2;
 

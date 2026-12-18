@@ -3,7 +3,7 @@
  *
  * Name      : VUMeter_Draw
  * Module    : misc
- * Signature : void VUMeter_Draw(VUMeter * m, float x, float y, float w, float h, int arg6, int arg7)
+ * Signature : void VUMeter_Draw(VUMeter * vuMeter, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "misc.h"
 
-void VUMeter_Draw(VUMeter * m, float x, float y, float w, float h, int arg6, int arg7)
+void VUMeter_Draw(VUMeter * vuMeter, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue, int intValue2)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  double coordX = (double)(x);
-  double coordY = (double)(y);
-  double weight = (double)(w);
-  double handle = (double)(h);
-  double vertical = (double)(arg6);
-  int32_t flip = (int32_t)(arg7);
+  float * matrix = (float *)igi_ptr((uintptr_t)(vuMeter));
+  double coordX = (double)(floatValue);
+  double coordY = (double)(floatValue2);
+  double weight = (double)(floatValue3);
+  double handle = (double)(floatValue4);
+  double vertical = (double)(intValue);
+  int32_t flip = (int32_t)(intValue2);
   float * floatPtr1;
   float localVar_4;
 

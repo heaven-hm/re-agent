@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ReadZoomArg
  * Module    : weapon
- * Signature : void Gun_ReadZoomArg(void * arg1, WeaponInitArgs * a)
+ * Signature : void Gun_ReadZoomArg(void * dataPtr, WeaponInitArgs * weaponInitArgs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Gun_ReadZoomArg(void * arg1, WeaponInitArgs * a)
+void Gun_ReadZoomArg(void * dataPtr, WeaponInitArgs * weaponInitArgs)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(weaponInitArgs));
   int32_t intValue1;
   float * floatPtr2;
   int32_t argInt;

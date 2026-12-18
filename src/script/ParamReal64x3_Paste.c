@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal64x3_Paste
  * Module    : script
- * Signature : void ParamReal64x3_Paste(uint32_t * v, uint32_t ** src)
+ * Signature : void ParamReal64x3_Paste(uint32_t * vector, uint32_t ** src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,14 @@
  */
 #include "script.h"
 
-void ParamReal64x3_Paste(uint32_t * v, uint32_t ** src)
+void ParamReal64x3_Paste(uint32_t * vector, uint32_t ** src)
 {
-  rt_native_method_enter(0x004F0080u, "ParamReal64x3_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*source)));
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *vector = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    vector = vector + 1;
+  rt_native_method_enter(0x004F0080u, "ParamReal64x3_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vector)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
+  uint32_t *target = (uint32_t *)igi_ptr((uintptr_t)(vector));
+  uint32_t *sourceSlot = (uint32_t *)igi_ptr((uintptr_t)(src));
+  uint32_t *source = (uint32_t *)igi_ptr((uintptr_t)(*sourceSlot));
+  for (int32_t index = 0; index < 6; index++) {
+    target[index] = source[index];
   }
   return;
 

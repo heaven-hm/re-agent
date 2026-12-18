@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_Free
  * Module    : script
- * Signature : void ParamEnum_Free(ParamEnum * e)
+ * Signature : void ParamEnum_Free(ParamEnum * paramEnum)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void ParamEnum_Free(ParamEnum * e)
+void ParamEnum_Free(ParamEnum * paramEnum)
 {
-  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(paramEnum));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
 

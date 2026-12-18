@@ -3,7 +3,7 @@
  *
  * Name      : GOSoundFX
  * Module    : misc
- * Signature : ScriptValue * GOSoundFX(ScriptValue * arg1, void * arg2, void * arg3)
+ * Signature : ScriptValue * GOSoundFX(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-ScriptValue * GOSoundFX(ScriptValue * arg1, void * arg2, void * arg3)
+ScriptValue * GOSoundFX(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
   uint8_t argInt;
   int32_t intValue2;
   uint8_t ** uintPtrPtr3;

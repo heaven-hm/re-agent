@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_SetColors
  * Module    : fx
- * Signature : void SkyDome_SetColors(SkyDome * d, const float * arg2, const float * c2, const float * c3, const float * c4, const float * c5)
+ * Signature : void SkyDome_SetColors(SkyDome * skyDome, const float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, const float * floatPtr5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "fx.h"
 
-void SkyDome_SetColors(SkyDome * d, const float * arg2, const float * c2, const float * c3, const float * c4, const float * c5)
+void SkyDome_SetColors(SkyDome * skyDome, const float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, const float * floatPtr5)
 {
-  rt_native_method_enter(0x0052D2B0u, "SkyDome_SetColors", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(d)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c5)));
-  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
-  uint32_t * top = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  uint32_t * vecC2 = (uint32_t *)igi_ptr((uintptr_t)(c2));
-  uint32_t * vecC3 = (uint32_t *)igi_ptr((uintptr_t)(c3));
-  uint32_t * vecC4 = (uint32_t *)igi_ptr((uintptr_t)(c4));
-  uint32_t * vecC5 = (uint32_t *)igi_ptr((uintptr_t)(c5));
+  rt_native_method_enter(0x0052D2B0u, "SkyDome_SetColors", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(skyDome)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr5)));
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(skyDome));
+  uint32_t * top = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  uint32_t * vecC2 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));
+  uint32_t * vecC3 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr3));
+  uint32_t * vecC4 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr4));
+  uint32_t * vecC5 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr5));
   *data = *top;
   data[1] = top[1];
   data[2] = top[2];

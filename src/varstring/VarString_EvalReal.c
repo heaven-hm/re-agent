@@ -3,7 +3,7 @@
  *
  * Name      : VarString_EvalReal
  * Module    : varstring
- * Signature : long double VarString_EvalReal(VarString * v, Task * arg2)
+ * Signature : long double VarString_EvalReal(VarString * varString, Task * task2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "varstring.h"
 
-long double VarString_EvalReal(VarString * v, Task * arg2)
+long double VarString_EvalReal(VarString * varString, Task * task2)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(varString));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(task2));
   long double floatValue1;
 
   if (*(int32_t *)(vector + 4) != 0) {

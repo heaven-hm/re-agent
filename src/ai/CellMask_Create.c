@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Create
  * Module    : ai
- * Signature : CellMask * CellMask_Create(int arg1, void * arg2, int unk, Vec3d * pos, float arg5)
+ * Signature : CellMask * CellMask_Create(int intValue, void * dataPtr, int unk, Vec3d * pos, float floatValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-CellMask * CellMask_Create(int arg1, void * arg2, int unk, Vec3d * pos, float arg5)
+CellMask * CellMask_Create(int intValue, void * dataPtr, int unk, Vec3d * pos, float floatValue)
 {
-  uint32_t size = (uint32_t)(arg1);
-  uint32_t tree = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t size = (uint32_t)(intValue);
+  uint32_t tree = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t unknownValue = (uint32_t)(unk);
   double * position = (double *)igi_ptr((uintptr_t)(pos));
-  double range = (double)(arg5);
+  double range = (double)(floatValue);
   int32_t intValue1;
   uint32_t * alloc;
   int32_t * ptrVal3;

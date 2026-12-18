@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Init
  * Module    : misc
- * Signature : void PatrolRoute_Init(PatrolRoute * r, int id, int arg3)
+ * Signature : void PatrolRoute_Init(PatrolRoute * patrolRoute, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-void PatrolRoute_Init(PatrolRoute * r, int id, int arg3)
+void PatrolRoute_Init(PatrolRoute * patrolRoute, int intValue, int intValue2)
 {
-  uint32_t * result = (uint32_t *)igi_ptr((uintptr_t)(r));
-  uint32_t itemId = (uint32_t)(id);
-  uint32_t start = (uint32_t)(arg3);
+  uint32_t * result = (uint32_t *)igi_ptr((uintptr_t)(patrolRoute));
+  uint32_t itemId = (uint32_t)(intValue);
+  uint32_t start = (uint32_t)(intValue2);
   uint32_t find;
   int32_t type;
 

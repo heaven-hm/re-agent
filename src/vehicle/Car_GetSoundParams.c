@@ -3,7 +3,7 @@
  *
  * Name      : Car_GetSoundParams
  * Module    : vehicle
- * Signature : void Car_GetSoundParams(Car * c, void ** arg2)
+ * Signature : void Car_GetSoundParams(Car * car, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "vehicle.h"
 
-void Car_GetSoundParams(Car * c, void ** arg2)
+void Car_GetSoundParams(Car * car, void ** dataPtr)
 {
-  rt_native_method_enter(0x0042F850u, "Car_GetSoundParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x0042F850u, "Car_GetSoundParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(car)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car)))));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   out[1] = 0;
   *out = count + 0x20;
   out[2] = *((int32_t *)igi_ptr((uintptr_t)((count + 0x74c))));

@@ -3,7 +3,7 @@
  *
  * Name      : Anim_SetSpeed
  * Module    : anim
- * Signature : void Anim_SetSpeed(BoneObj * o, int arg2, float arg3)
+ * Signature : void Anim_SetSpeed(BoneObj * boneObj, int intValue, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void Anim_SetSpeed(BoneObj * o, int arg2, float arg3)
+void Anim_SetSpeed(BoneObj * boneObj, int intValue, float floatValue)
 {
-  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
-  uint32_t track = (uint32_t)(arg2);
-  double speed = (double)(arg3);
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(boneObj));
+  uint32_t track = (uint32_t)(intValue);
+  double speed = (double)(floatValue);
   int32_t inst;
 
   inst = Anim_GetInst((BoneObj *)(uintptr_t)(object), (int)(track));

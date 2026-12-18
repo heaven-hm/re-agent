@@ -3,7 +3,7 @@
  *
  * Name      : Water_ParamsChanged
  * Module    : fx
- * Signature : void Water_ParamsChanged(Water * w)
+ * Signature : void Water_ParamsChanged(Water * water)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Water_ParamsChanged(Water * w)
+void Water_ParamsChanged(Water * water)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(water));
   double * doublePtr1;
   double doubleValue2;
   float floatValue3;

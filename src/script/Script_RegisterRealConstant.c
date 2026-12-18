@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterRealConstant
  * Module    : script
- * Signature : void Script_RegisterRealConstant(const char * arg1, double * arg2)
+ * Signature : void Script_RegisterRealConstant(const char * text, double * doublePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void Script_RegisterRealConstant(const char * arg1, double * arg2)
+void Script_RegisterRealConstant(const char * text, double * doublePtr)
 {
-  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t value = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t value = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((doublePtr)))));
   Script_RegisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((void *)igi_ptr((uintptr_t)((Script_RealValue)))), ((void *)igi_ptr((uintptr_t)((value)))), (int)(8), (int)(0), (int)(2), (int)(0));
   return;
 

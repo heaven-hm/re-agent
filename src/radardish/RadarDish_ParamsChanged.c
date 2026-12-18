@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_ParamsChanged
  * Module    : radardish
- * Signature : void RadarDish_ParamsChanged(RadarDish * r, char * arg2)
+ * Signature : void RadarDish_ParamsChanged(RadarDish * radarDish, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "radardish.h"
 
-void RadarDish_ParamsChanged(RadarDish * r, char * arg2)
+void RadarDish_ParamsChanged(RadarDish * radarDish, char * text)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
-  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(radarDish));
+  char * arg = (char *)igi_ptr((uintptr_t)(text));
   int32_t * ptrVal1;
   uint32_t changedEvent;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Height
  * Module    : render
- * Signature : int Grid_Height(Grid * g)
+ * Signature : int Grid_Height(Grid * grid)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-int Grid_Height(Grid * g)
+int Grid_Height(Grid * grid)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(grid));
   int32_t intValue1;
 
   intValue1 = Sprite_Height((Sprite *)(uintptr_t)(*(uint32_t *)(group + 8)));

@@ -3,7 +3,7 @@
  *
  * Name      : Switch_Press
  * Module    : world
- * Signature : void Switch_Press(Switch * s)
+ * Signature : void Switch_Press(Switch * switchObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,17 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void Switch_Press(Switch * s)
+void Switch_Press(Switch * switchObj)
 {
-  rt_native_method_enter(0x00444BC0u, "Switch_Press", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  uint8_t uintValue1;
-
-  uintValue1 = *((uint8_t *)igi_ptr((uintptr_t)((text + 0x1c4))));
-  *((uint8_t *)igi_ptr((uintptr_t)((text + 0x1c4)))) = 1;
-  *((uint8_t *)igi_ptr((uintptr_t)((text + 0x1c5)))) = uintValue1;
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x1c8)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));
+  rt_native_method_enter(0x00444BC0u, "Switch_Press", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(switchObj)));
+  GuestSwitch *self = (GuestSwitch *)igi_ptr((uintptr_t)(switchObj));
+  GuestLevelFlow *levelFlow = (GuestLevelFlow *)igi_ptr((uintptr_t)(globalData_00bc2360));
+  uint8_t lastPressed = self->isPressed;
+  self->isPressed = 1;
+  self->isLastPressed = lastPressed;
+  self->pressTick = levelFlow->nTick;
   return;
 
 }

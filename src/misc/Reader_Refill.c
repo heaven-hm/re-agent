@@ -3,7 +3,7 @@
  *
  * Name      : Reader_Refill
  * Module    : misc
- * Signature : int Reader_Refill(Reader * r)
+ * Signature : int Reader_Refill(Reader * reader)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-int Reader_Refill(Reader * r)
+int Reader_Refill(Reader * reader)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(reader));
   (**(CodePointer **)(result + 0x18))(result);
   return (int)(0);
 

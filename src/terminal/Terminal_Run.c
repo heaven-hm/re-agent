@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_Run
  * Module    : terminal
- * Signature : void Terminal_Run(Terminal * t)
+ * Signature : void Terminal_Run(Terminal * terminal)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "terminal.h"
 
-void Terminal_Run(Terminal * t)
+void Terminal_Run(Terminal * terminal)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terminal));
   char expr;
   uint32_t type;
   long double floatValue3;

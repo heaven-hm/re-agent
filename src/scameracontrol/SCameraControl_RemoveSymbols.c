@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_RemoveSymbols
  * Module    : scameracontrol
- * Signature : void SCameraControl_RemoveSymbols(SCameraControl * c)
+ * Signature : void SCameraControl_RemoveSymbols(SCameraControl * sCameraControl)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "scameracontrol.h"
 
-void SCameraControl_RemoveSymbols(SCameraControl * c)
+void SCameraControl_RemoveSymbols(SCameraControl * sCameraControl)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(sCameraControl));
   uint16_t type;
   int32_t deactivateEvent;
   uint8_t stackBytes_c0 [64];

@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Free
  * Module    : core
- * Signature : void Resource_Free(Resource * r)
+ * Signature : void Resource_Free(Resource * resource)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Resource_Free(Resource * r)
+void Resource_Free(Resource * resource)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(resource));
   uint32_t uintValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;

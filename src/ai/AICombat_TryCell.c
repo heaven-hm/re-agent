@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_TryCell
  * Module    : ai
- * Signature : char AICombat_TryCell(HumanAI * ai, NodeGrid * grid, GraphNode * node, int x, int y)
+ * Signature : char AICombat_TryCell(HumanAI * humanAI, NodeGrid * grid, GraphNode * node, int intValue, int intValue3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-char AICombat_TryCell(HumanAI * ai, NodeGrid * grid, GraphNode * node, int x, int y)
+char AICombat_TryCell(HumanAI * humanAI, NodeGrid * grid, GraphNode * node, int intValue, int intValue3)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(humanAI));
   int32_t param2 = (int32_t)igi_guest_addr((const void *)(grid));
   uint32_t * param3 = (uint32_t *)igi_ptr((uintptr_t)(node));
-  int32_t param4 = (int32_t)(x);
-  int32_t param5 = (int32_t)(y);
+  int32_t param4 = (int32_t)(intValue);
+  int32_t param5 = (int32_t)(intValue3);
   double * doublePtr1;
   int32_t intValue2;
   float floatValue3;

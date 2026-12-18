@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetNodeOrientation
  * Module    : anim
- * Signature : int BoneObj_GetNodeOrientation(Quat * arg1, Bone * b, BlendNode * n)
+ * Signature : int BoneObj_GetNodeOrientation(Quat * quat, Bone * bone, BlendNode * blendNode)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-int BoneObj_GetNodeOrientation(Quat * arg1, Bone * b, BlendNode * n)
+int BoneObj_GetNodeOrientation(Quat * quat, Bone * bone, BlendNode * blendNode)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  CodePointer * num = (CodePointer *)igi_ptr((uintptr_t)(n));
+  float * out = (float *)igi_ptr((uintptr_t)(quat));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(bone));
+  CodePointer * num = (CodePointer *)igi_ptr((uintptr_t)(blendNode));
   float floatValue1;
   float floatValue2;
   float floatValue3;

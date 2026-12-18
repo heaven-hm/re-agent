@@ -18,18 +18,12 @@
 uint32_t Viewport_AddCallback(uint32_t callback)
 {
   rt_native_method_enter(0x004E8290u, "Viewport_AddCallback", 1u, (uint64_t)(uint32_t)(callback));
-  int32_t * ptrVal1;
-  int32_t intValue2;
-
-  intValue2 = 0;
-  ptrVal1 = &globalData_00a5ebe0;
-  do {
-    if (*ptrVal1 == 0) {
-      (&globalData_00a5ebe0)[intValue2] = callback;
+  uint32_t *callbacks = (uint32_t *)igi_ptr((uintptr_t)(&globalData_00a5ebe0));
+  for (int32_t slot = 0; slot < 15; slot++) {
+    if (callbacks[slot] == 0) {
+      callbacks[slot] = callback;
       return 0;
     }
-    ptrVal1 = ptrVal1 + 1;
-    intValue2 = intValue2 + 1;
-  } while ((int32_t)ptrVal1 < 0xa5ec1c);
+  }
   return 0;
 }

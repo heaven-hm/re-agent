@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Create
  * Module    : deathzone
- * Signature : void DeathZone_Create(DeathZone * z, DeathZoneArg * a)
+ * Signature : void DeathZone_Create(DeathZone * deathZone, DeathZoneArg * deathZoneArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "deathzone.h"
 
-void DeathZone_Create(DeathZone * z, DeathZoneArg * a)
+void DeathZone_Create(DeathZone * deathZone, DeathZoneArg * deathZoneArg)
 {
-  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(z));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(deathZone));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(deathZoneArg));
   float floatValue1;
   int32_t find;
   int32_t intValue3;

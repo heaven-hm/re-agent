@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_DrawCompass
  * Module    : camera
- * Signature : void BinocularOverlay_DrawCompass(BinocularOverlay * ov)
+ * Signature : void BinocularOverlay_DrawCompass(BinocularOverlay * binocularOverlay)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_DrawCompass(BinocularOverlay * ov)
+void BinocularOverlay_DrawCompass(BinocularOverlay * binocularOverlay)
 {
-  int32_t overlap = (int32_t)igi_guest_addr((const void *)(ov));
+  int32_t overlap = (int32_t)igi_guest_addr((const void *)(binocularOverlay));
   float floatValue1;
   float floatValue2;
   float floatValue3;

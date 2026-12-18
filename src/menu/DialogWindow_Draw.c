@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_Draw
  * Module    : menu
- * Signature : void DialogWindow_Draw(DialogWindow * dw)
+ * Signature : void DialogWindow_Draw(DialogWindow * dialogWindow)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void DialogWindow_Draw(DialogWindow * dw)
+void DialogWindow_Draw(DialogWindow * dialogWindow)
 {
-  double dwordValue = (double)igi_guest_addr((const void *)(dw));
+  double dwordValue = (double)igi_guest_addr((const void *)(dialogWindow));
   int32_t intValue1;
   uint16_t type;
   int32_t fade;

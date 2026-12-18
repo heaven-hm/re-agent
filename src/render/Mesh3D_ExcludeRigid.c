@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_ExcludeRigid
  * Module    : render
- * Signature : int Mesh3D_ExcludeRigid(RigidMeshObj * o, void * arg2)
+ * Signature : int Mesh3D_ExcludeRigid(RigidMeshObj * rigidMeshObj, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-int Mesh3D_ExcludeRigid(RigidMeshObj * o, void * arg2)
+int Mesh3D_ExcludeRigid(RigidMeshObj * rigidMeshObj, void * dataPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t clip = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidMeshObj));
+  uint32_t clip = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   float floatValue1;
   int32_t intValue2;
   float floatValue3;

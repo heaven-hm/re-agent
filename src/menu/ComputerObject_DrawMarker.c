@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawMarker
  * Module    : menu
- * Signature : void ComputerObject_DrawMarker(MapQuery * q)
+ * Signature : void ComputerObject_DrawMarker(MapQuery * mapQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerObject_DrawMarker(MapQuery * q)
+void ComputerObject_DrawMarker(MapQuery * mapQuery)
 {
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(mapQuery));
   int32_t entryOffset;
   float floatValue2;
   float floatValue3;

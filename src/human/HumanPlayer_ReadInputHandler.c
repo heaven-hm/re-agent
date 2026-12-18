@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_ReadInputHandler
  * Module    : human
- * Signature : void HumanPlayer_ReadInputHandler(void * arg1, int * arg2)
+ * Signature : void HumanPlayer_ReadInputHandler(void * dataPtr, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_ReadInputHandler(void * arg1, int * arg2)
+void HumanPlayer_ReadInputHandler(void * dataPtr, int * intPtr)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   HumanPlayerInput_ReadChannels(((void *)igi_ptr((uintptr_t)(*arg))),0);
   return;
 

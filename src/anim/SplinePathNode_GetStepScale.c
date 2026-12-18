@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_GetStepScale
  * Module    : anim
- * Signature : long double SplinePathNode_GetStepScale(SplinePathNode * n, float u)
+ * Signature : long double SplinePathNode_GetStepScale(SplinePathNode * splinePathNode, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-long double SplinePathNode_GetStepScale(SplinePathNode * n, float u)
+long double SplinePathNode_GetStepScale(SplinePathNode * splinePathNode, float floatValue)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
-  double unsignedValue = (double)(u);
+  int32_t num = (int32_t)igi_guest_addr((const void *)(splinePathNode));
+  double unsignedValue = (double)(floatValue);
   int32_t localVar_8;
 
   localVar_8 = (int32_t)(int64_t)ROUND(unsignedValue * 10.0);

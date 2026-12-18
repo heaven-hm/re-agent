@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Print
  * Module    : menu
- * Signature : void TextWin_Print(TextWin * w, char * arg2)
+ * Signature : void TextWin_Print(TextWin * textWin, char * text2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void TextWin_Print(TextWin * w, char * arg2)
+void TextWin_Print(TextWin * textWin, char * text2)
 {
-  rt_native_method_enter(0x004E7710u, "TextWin_Print", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(w));
-  char * text = (char *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004E7710u, "TextWin_Print", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textWin)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)));
+  int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(textWin));
+  char * text = (char *)igi_ptr((uintptr_t)(text2));
   int32_t intValue1;
   char charValue2;
   bool byteValue3;

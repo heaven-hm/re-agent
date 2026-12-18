@@ -3,7 +3,7 @@
  *
  * Name      : FreeCamera_Run
  * Module    : misc
- * Signature : void FreeCamera_Run(FreeCamera * c)
+ * Signature : void FreeCamera_Run(FreeCamera * freeCamera)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void FreeCamera_Run(FreeCamera * c)
+void FreeCamera_Run(FreeCamera * freeCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((freeCamera)))));
   uint32_t frame;
 
   if (*((char *)igi_ptr((uintptr_t)((count + 0x84)))) != '\0') {

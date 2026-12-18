@@ -3,7 +3,7 @@
  *
  * Name      : Level_ClearTaskIdTree
  * Module    : core
- * Signature : void Level_ClearTaskIdTree(Task * arg1)
+ * Signature : void Level_ClearTaskIdTree(Task * task2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Level_ClearTaskIdTree(Task * arg1)
+void Level_ClearTaskIdTree(Task * task2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
   int32_t intValue1;
   int32_t * ptrVal2;
 

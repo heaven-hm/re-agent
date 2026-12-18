@@ -3,7 +3,7 @@
  *
  * Name      : Voice_IsPlaying
  * Module    : sound
- * Signature : char Voice_IsPlaying(Voice * v)
+ * Signature : char Voice_IsPlaying(Voice * voice)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-char Voice_IsPlaying(Voice * v)
+char Voice_IsPlaying(Voice * voice)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(voice));
   int16_t shortValue1;
   uint32_t inEAX;
   uint32_t uintValue2;

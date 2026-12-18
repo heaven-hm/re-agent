@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_MovementUpdate
  * Module    : human
- * Signature : void HumanCamera_MovementUpdate(HumanCamera * c)
+ * Signature : void HumanCamera_MovementUpdate(HumanCamera * humanCamera)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanCamera_MovementUpdate(HumanCamera * c)
+void HumanCamera_MovementUpdate(HumanCamera * humanCamera)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(humanCamera));
   uint32_t uintValue1;
   float floatValue2;
   float floatValue3;

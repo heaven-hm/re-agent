@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_EnterHandler
  * Module    : human
- * Signature : void HumanView_EnterHandler(HumanView * v, void * arg2)
+ * Signature : void HumanView_EnterHandler(HumanView * humanView, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanView_EnterHandler(HumanView * v, void * arg2)
+void HumanView_EnterHandler(HumanView * humanView, void * dataPtr)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t intValue1;
   int32_t get;
   int32_t currentCamera;

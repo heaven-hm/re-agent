@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Expression
  * Module    : script
- * Signature : void QscGen_Expression(void * f, Expr * e)
+ * Signature : void QscGen_Expression(void * dataPtr, Expr * expr)
  * Evidence  : CFG gate PASS, structural score 0.9, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void QscGen_Expression(void * f, Expr * e)
+void QscGen_Expression(void * dataPtr, Expr * expr)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
-  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(e));
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(dataPtr));
+  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(expr));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;

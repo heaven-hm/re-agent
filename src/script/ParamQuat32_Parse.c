@@ -3,7 +3,7 @@
  *
  * Name      : ParamQuat32_Parse
  * Module    : script
- * Signature : void ParamQuat32_Parse(float * q, ParamCursor * c)
+ * Signature : void ParamQuat32_Parse(float * floatPtr, ParamCursor * paramCursor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void ParamQuat32_Parse(float * q, ParamCursor * c)
+void ParamQuat32_Parse(float * floatPtr, ParamCursor * paramCursor)
 {
-  uint32_t quat = (uint32_t)igi_guest_addr((const void *)(q));
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  uint32_t quat = (uint32_t)igi_guest_addr((const void *)(floatPtr));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   int32_t intValue1;
   long double argReal;
   long double argReal2;

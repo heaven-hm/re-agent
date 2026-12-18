@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Draw
  * Module    : scameralens
- * Signature : void SCameraLens_Draw(SCameraLens * l)
+ * Signature : void SCameraLens_Draw(SCameraLens * sCameraLens)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_Draw(SCameraLens * l)
+void SCameraLens_Draw(SCameraLens * sCameraLens)
 {
-  double length = (double)igi_guest_addr((const void *)(l));
+  double length = (double)igi_guest_addr((const void *)(sCameraLens));
   int32_t intValue1;
   float floatValue2;
   uint32_t type;

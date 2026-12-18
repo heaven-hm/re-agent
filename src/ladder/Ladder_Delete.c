@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_Delete
  * Module    : ladder
- * Signature : void Ladder_Delete(Ladder * l)
+ * Signature : void Ladder_Delete(Ladder * ladder)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "ladder.h"
 
-void Ladder_Delete(Ladder * l)
+void Ladder_Delete(Ladder * ladder)
 {
-  rt_native_method_enter(0x004403C0u, "Ladder_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  rt_native_method_enter(0x004403C0u, "Ladder_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ladder)));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ladder)))));
   uint32_t taskList0;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)((l)))));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)((ladder)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length);
   return;
 

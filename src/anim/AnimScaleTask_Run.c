@@ -3,7 +3,7 @@
  *
  * Name      : AnimScaleTask_Run
  * Module    : anim
- * Signature : void AnimScaleTask_Run(AnimScaleTask * t)
+ * Signature : void AnimScaleTask_Run(AnimScaleTask * animScaleTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimScaleTask_Run(AnimScaleTask * t)
+void AnimScaleTask_Run(AnimScaleTask * animScaleTask)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(animScaleTask));
   float floatValue1;
   char expr;
   int32_t intValue3;

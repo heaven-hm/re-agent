@@ -3,7 +3,7 @@
  *
  * Name      : Primitive_SetHandlerCB
  * Module    : misc
- * Signature : void Primitive_SetHandlerCB(const int * arg1, const PrimHandler * h)
+ * Signature : void Primitive_SetHandlerCB(const int * intPtr, const PrimHandler * primHandler)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-void Primitive_SetHandlerCB(const int * arg1, const PrimHandler * h)
+void Primitive_SetHandlerCB(const int * intPtr, const PrimHandler * primHandler)
 {
-  rt_native_method_enter(0x00497920u, "Primitive_SetHandlerCB", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
-  uint32_t * mode = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * handle = (uint32_t *)igi_ptr((uintptr_t)(h));
+  rt_native_method_enter(0x00497920u, "Primitive_SetHandlerCB", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(primHandler)));
+  uint32_t * mode = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t * handle = (uint32_t *)igi_ptr((uintptr_t)(primHandler));
   RenderMode_SetMethod(*mode,*handle,handle[1]);
   return;
 

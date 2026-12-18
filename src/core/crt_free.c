@@ -3,7 +3,7 @@
  *
  * Name      : crt_free
  * Module    : core
- * Signature : void crt_free(void * p)
+ * Signature : void crt_free(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void crt_free(void * p)
+void crt_free(void * dataPtr)
 {
-  LPVOID param1 = (LPVOID)igi_guest_addr((const void *)(p));
+  LPVOID param1 = (LPVOID)igi_guest_addr((const void *)(dataPtr));
   LPVOID lpMem;
   int32_t intValue1;
   uint32_t localVar_8;

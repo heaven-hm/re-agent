@@ -3,7 +3,7 @@
  *
  * Name      : Heli_UpdateWheels
  * Module    : vehicle
- * Signature : void Heli_UpdateWheels(Heli * h)
+ * Signature : void Heli_UpdateWheels(Heli * heli)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Heli_UpdateWheels(Heli * h)
+void Heli_UpdateWheels(Heli * heli)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(heli));
   float floatValue1;
   double doubleValue2;
   bool byteValue3;

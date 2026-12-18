@@ -3,7 +3,7 @@
  *
  * Name      : Gun_GetAmmoHandler
  * Module    : weapon
- * Signature : void Gun_GetAmmoHandler(Gun * g, int * out)
+ * Signature : void Gun_GetAmmoHandler(Gun * gun, int * out)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Gun_GetAmmoHandler(Gun * g, int * out)
+void Gun_GetAmmoHandler(Gun * gun, int * out)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(gun));
   uint32_t * param2 = (uint32_t *)igi_ptr((uintptr_t)(out));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;

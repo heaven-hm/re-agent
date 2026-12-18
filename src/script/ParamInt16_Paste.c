@@ -3,7 +3,7 @@
  *
  * Name      : ParamInt16_Paste
  * Module    : script
- * Signature : void ParamInt16_Paste(int16_t * arg1, int16_t ** src)
+ * Signature : void ParamInt16_Paste(int16_t * field, int16_t ** src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-void ParamInt16_Paste(int16_t * arg1, int16_t ** src)
+void ParamInt16_Paste(int16_t * field, int16_t ** src)
 {
-  rt_native_method_enter(0x004F0190u, "ParamInt16_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
-  uint16_t * field = (uint16_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
-  *field = *((uint16_t *)igi_ptr((uintptr_t)(*source)));
+  rt_native_method_enter(0x004F0190u, "ParamInt16_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(field)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
+  uint16_t *destination = (uint16_t *)igi_ptr((uintptr_t)(field));
+  uint32_t *sourceSlot = (uint32_t *)igi_ptr((uintptr_t)(src));
+  *destination = *((uint16_t *)igi_ptr((uintptr_t)(*sourceSlot)));
   return;
 
 }

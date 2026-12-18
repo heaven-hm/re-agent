@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_DrawHandler
  * Module    : menu
- * Signature : void MenuScreen_DrawHandler(MenuScreen * ms)
+ * Signature : void MenuScreen_DrawHandler(MenuScreen * menuScreen)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuScreen_DrawHandler(MenuScreen * ms)
+void MenuScreen_DrawHandler(MenuScreen * menuScreen)
 {
-  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(ms));
+  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(menuScreen));
   CodePointer * charPtr1;
   uint16_t type;
   int32_t drawEvent;

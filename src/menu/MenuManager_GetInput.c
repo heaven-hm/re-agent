@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_GetInput
  * Module    : menu
- * Signature : MenuInput * MenuManager_GetInput(MenuManager * mm)
+ * Signature : MenuInput * MenuManager_GetInput(MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "menu.h"
+#include "../us_guest_types.h"
 
-MenuInput * MenuManager_GetInput(MenuManager * mm)
+MenuInput * MenuManager_GetInput(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00418FB0u, "MenuManager_GetInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mm)));
-  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
-  return ((MenuInput *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(minimap + 0x27cc)))));
+  rt_native_method_enter(0x00418FB0u, "MenuManager_GetInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(menuManager));
+  return (MenuInput *)&self->input;
 
 }

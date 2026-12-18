@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_Create
  * Module    : flatsky
- * Signature : void FlatSky_Create(FlatSky * s)
+ * Signature : void FlatSky_Create(FlatSky * flatSky)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "flatsky.h"
 
-void FlatSky_Create(FlatSky * s)
+void FlatSky_Create(FlatSky * flatSky)
 {
-  rt_native_method_enter(0x0051EA10u, "FlatSky_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x0051EA10u, "FlatSky_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(flatSky)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((flatSky)))));
   uint32_t uintValue1;
 
   uintValue1 = globalData_00a44344;

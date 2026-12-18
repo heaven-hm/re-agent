@@ -3,7 +3,7 @@
  *
  * Name      : CarDoor_Move
  * Module    : vehicle
- * Signature : void CarDoor_Move(VehiclePart * p, PartMoveArg * arg2)
+ * Signature : void CarDoor_Move(VehiclePart * vehiclePart, PartMoveArg * partMoveArg)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void CarDoor_Move(VehiclePart * p, PartMoveArg * arg2)
+void CarDoor_Move(VehiclePart * vehiclePart, PartMoveArg * partMoveArg)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(vehiclePart));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(partMoveArg));
   float floatValue1;
   float floatValue2;
   float floatValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_AddVertexLight
  * Module    : render
- * Signature : void Dirlight_AddVertexLight(Dirlight * dl, VertexLightArg * arg2)
+ * Signature : void Dirlight_AddVertexLight(Dirlight * dirlight, VertexLightArg * vertexLightArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Dirlight_AddVertexLight(Dirlight * dl, VertexLightArg * arg2)
+void Dirlight_AddVertexLight(Dirlight * dirlight, VertexLightArg * vertexLightArg)
 {
-  int32_t delta = (int32_t)igi_guest_addr((const void *)(dl));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t delta = (int32_t)igi_guest_addr((const void *)(dirlight));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(vertexLightArg));
   int32_t intValue1;
   int32_t intValue2;
   float * floatPtr3;

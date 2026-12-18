@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetAxisAngle
  * Module    : core
- * Signature : void Matrix_SetAxisAngle(Matrix * m, const Vec3f * arg2, float arg3)
+ * Signature : void Matrix_SetAxisAngle(Matrix * matrix2, const Vec3f * vec3F, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-void Matrix_SetAxisAngle(Matrix * m, const Vec3f * arg2, float arg3)
+void Matrix_SetAxisAngle(Matrix * matrix2, const Vec3f * vec3F, float floatValue)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  float * axis = (float *)igi_ptr((uintptr_t)(arg2));
-  double angle = (double)(arg3);
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
+  float * axis = (float *)igi_ptr((uintptr_t)(vec3F));
+  double angle = (double)(floatValue);
   float floatValue1;
   float floatValue2;
   float floatValue3;

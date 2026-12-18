@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_OnChanged
  * Module    : tagitem
- * Signature : void TagItem_OnChanged(TagItem * t)
+ * Signature : void TagItem_OnChanged(TagItem * tagItem)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "tagitem.h"
 
-void TagItem_OnChanged(TagItem * t)
+void TagItem_OnChanged(TagItem * tagItem)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(tagItem));
   int32_t intValue1;
 
   intValue1 = *(int32_t *)(task + 0x14);

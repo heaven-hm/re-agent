@@ -3,7 +3,7 @@
  *
  * Name      : Car_SaveState
  * Module    : vehicle
- * Signature : void Car_SaveState(Car * c, void ** arg2)
+ * Signature : void Car_SaveState(Car * car, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Car_SaveState(Car * c, void ** arg2)
+void Car_SaveState(Car * car, void ** dataPtr)
 {
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   int32_t intValue1;
 
   intValue1 = *arg;

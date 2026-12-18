@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_Draw
  * Module    : menu
- * Signature : void ComputerLog_Draw(ComputerLog * arg1)
+ * Signature : void ComputerLog_Draw(ComputerLog * computerLog)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerLog_Draw(ComputerLog * arg1)
+void ComputerLog_Draw(ComputerLog * computerLog)
 {
-  int32_t log = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t log = (int32_t)igi_guest_addr((const void *)(computerLog));
   int32_t * ptrVal1;
   int32_t mode;
   int32_t mode2;

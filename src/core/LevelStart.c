@@ -3,7 +3,7 @@
  *
  * Name      : LevelStart
  * Module    : core
- * Signature : void LevelStart(Game * g)
+ * Signature : void LevelStart(Game * game)
  * Evidence  : CFG gate PASS, structural score 0.924, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void LevelStart(Game * g)
+void LevelStart(Game * game)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(game));
   int32_t find;
   uint32_t uintValue2;
   uint32_t screen;

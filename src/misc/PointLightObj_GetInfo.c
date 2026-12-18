@@ -3,7 +3,7 @@
  *
  * Name      : PointLightObj_GetInfo
  * Module    : misc
- * Signature : void PointLightObj_GetInfo(PointLightObj * l, LightInfo * arg2)
+ * Signature : void PointLightObj_GetInfo(PointLightObj * pointLightObj, LightInfo * lightInfo)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void PointLightObj_GetInfo(PointLightObj * l, LightInfo * arg2)
+void PointLightObj_GetInfo(PointLightObj * pointLightObj, LightInfo * lightInfo)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t length = (int32_t)igi_guest_addr((const void *)(pointLightObj));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(lightInfo));
   char * charPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;

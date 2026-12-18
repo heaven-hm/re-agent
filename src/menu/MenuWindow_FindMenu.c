@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_FindMenu
  * Module    : menu
- * Signature : void MenuWindow_FindMenu(MenuWindow * w, Task * t)
+ * Signature : void MenuWindow_FindMenu(MenuWindow * menuWindow, Task * task2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void MenuWindow_FindMenu(MenuWindow * w, Task * t)
+void MenuWindow_FindMenu(MenuWindow * menuWindow, Task * task2)
 {
-  rt_native_method_enter(0x00424220u, "MenuWindow_FindMenu", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
-  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x00424220u, "MenuWindow_FindMenu", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuWindow)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuWindow)))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   int16_t type;
 
   type = MenuManager_GetType();

@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindChunk
  * Module    : iff
- * Signature : IffNode * Iff_FindChunk(IffNode * arg1, int id)
+ * Signature : IffNode * Iff_FindChunk(IffNode * iffNode, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "iff.h"
 
-IffNode * Iff_FindChunk(IffNode * arg1, int id)
+IffNode * Iff_FindChunk(IffNode * iffNode, int intValue)
 {
-  int32_t form = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t itemId = (int32_t)(id);
+  int32_t form = (int32_t)igi_guest_addr((const void *)(iffNode));
+  int32_t itemId = (int32_t)(intValue);
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
 

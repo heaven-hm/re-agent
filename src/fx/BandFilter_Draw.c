@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_Draw
  * Module    : fx
- * Signature : void BandFilter_Draw(BandFilter * t)
+ * Signature : void BandFilter_Draw(BandFilter * bandFilter)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void BandFilter_Draw(BandFilter * t)
+void BandFilter_Draw(BandFilter * bandFilter)
 {
-  double task = (double)igi_guest_addr((const void *)(t));
+  double task = (double)igi_guest_addr((const void *)(bandFilter));
   float floatValue1;
   float floatValue2;
   float floatValue3;

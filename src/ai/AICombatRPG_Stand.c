@@ -3,7 +3,7 @@
  *
  * Name      : AICombatRPG_Stand
  * Module    : ai
- * Signature : void AICombatRPG_Stand(HumanAI * ai, AIAction * a)
+ * Signature : void AICombatRPG_Stand(HumanAI * humanAI, AIAction * aiAction)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AICombatRPG_Stand(HumanAI * ai, AIAction * a)
+void AICombatRPG_Stand(HumanAI * humanAI, AIAction * aiAction)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(aiAction));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

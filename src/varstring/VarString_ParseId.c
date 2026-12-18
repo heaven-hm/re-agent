@@ -18,41 +18,32 @@
 int32_t VarString_ParseId(char * text)
 {
   rt_native_method_enter(0x004F17D0u, "VarString_ParseId", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
-  bool byteValue1;
-  char charValue2;
-  int32_t intValue3;
-  char * charPtr4;
-  int32_t intValue5;
+  const char *cursor = text;
+  int32_t value = 0;
+  int32_t mul = 1;
+  char found = 0;
+  char c = *cursor;
 
-  intValue5 = 0;
-  byteValue1 = false;
-  charValue2 = *text;
-  intValue3 = 1;
-  charPtr4 = text;
-  if (charValue2 != '.') {
-    do {
-      if (charValue2 == '\0') break;
-      charValue2 = charPtr4[1];
-      charPtr4 = charPtr4 + 1;
-    } while (charValue2 != '.');
-    if (charPtr4 < text) {
-      return -1;
+  while (c != '.') {
+    if (c == '\0') {
+      break;
     }
-    byteValue1 = false;
+    c = *++cursor;
   }
-  while( true ) {
-    charValue2 = charPtr4[-1];
-    charPtr4 = charPtr4 + -1;
-    if ((charValue2 < '0') || ('9' < charValue2)) break;
-    byteValue1 = true;
-    intValue5 = intValue5 + (charValue2 + -0x30) * intValue3;
-    intValue3 = intValue3 * 10;
-    if (charPtr4 < text) {
+  for (;;) {
+    c = *--cursor;
+    if ((c < '0') || (c > '9')) {
+      break;
+    }
+    found = 1;
+    value += (c - '0') * mul;
+    mul *= 10;
+    if (cursor < text) {
       return -1;
     }
   }
-  if (byteValue1) {
-    return intValue5;
+  if (!found) {
+    return -1;
   }
-  return -1;
+  return value;
 }

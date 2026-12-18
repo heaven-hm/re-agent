@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_ScaleSize
  * Module    : render
- * Signature : void TransContext_ScaleSize(float * arg1, const float * arg2, float arg3)
+ * Signature : void TransContext_ScaleSize(float * floatPtr, const float * floatPtr2, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "render.h"
 
-void TransContext_ScaleSize(float * arg1, const float * arg2, float arg3)
+void TransContext_ScaleSize(float * floatPtr, const float * floatPtr2, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * size = (float *)igi_ptr((uintptr_t)(arg2));
-  double depth = (double)(arg3);
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * size = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  double depth = (double)(floatValue);
   *out = *size * globalData_00bcab28 * (1.0 / depth);
   out[1] = size[1] * globalData_00bcab2c * (1.0 / depth);
   return;

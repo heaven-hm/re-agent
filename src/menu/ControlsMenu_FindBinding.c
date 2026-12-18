@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_FindBinding
  * Module    : menu
- * Signature : int ControlsMenu_FindBinding(int arg1)
+ * Signature : int ControlsMenu_FindBinding(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-int ControlsMenu_FindBinding(int arg1)
+int ControlsMenu_FindBinding(int intValue)
 {
-  uint32_t action = (uint32_t)(arg1);
+  uint32_t action = (uint32_t)(intValue);
   int32_t keyCount;
   int32_t * ptrVal2;
   int32_t intValue3;

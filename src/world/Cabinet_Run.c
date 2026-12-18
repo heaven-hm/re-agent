@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Run
  * Module    : world
- * Signature : void Cabinet_Run(Cabinet * c)
+ * Signature : void Cabinet_Run(Cabinet * cabinet)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Cabinet_Run(Cabinet * c)
+void Cabinet_Run(Cabinet * cabinet)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(cabinet));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t uintValue3;

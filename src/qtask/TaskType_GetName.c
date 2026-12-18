@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_GetName
  * Module    : qtask
- * Signature : const char * TaskType_GetName(uint16_t arg1)
+ * Signature : const char * TaskType_GetName(uint16_t type)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
 
-const char * TaskType_GetName(uint16_t arg1)
+#define TASK_TYPE_BASE 0x00AF5EE0u
+
+const char * TaskType_GetName(uint16_t type)
 {
-  rt_native_method_enter(0x00401B90u, "TaskType_GetName", 1u, (uint64_t)(uint32_t)(arg1));
-  uint32_t type = (uint32_t)(arg1);
-  return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)((&globalData_00af5ee0)[(type & 0xffff) * 0xc])))));
-
+  rt_native_method_enter(0x00401B90u, "TaskType_GetName", 1u, (uint64_t)(uint32_t)(type));
+  GuestTaskTypeEntry *entry = (GuestTaskTypeEntry *)igi_ptr((uintptr_t)(TASK_TYPE_BASE + (uint32_t)(type & 0xffffu) * sizeof(GuestTaskTypeEntry)));
+  return (const char *)igi_ptr((uintptr_t)(entry->name));
 }

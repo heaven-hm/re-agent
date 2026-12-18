@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Scroll
  * Module    : render
- * Signature : void Grid_Scroll(Grid * g, int n)
+ * Signature : void Grid_Scroll(Grid * grid, int intValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Grid_Scroll(Grid * g, int n)
+void Grid_Scroll(Grid * grid, int intValue)
 {
-  uint32_t * group = (uint32_t *)igi_ptr((uintptr_t)(g));
-  int32_t num = (int32_t)(n);
+  uint32_t * group = (uint32_t *)igi_ptr((uintptr_t)(grid));
+  int32_t num = (int32_t)(intValue);
   int16_t * shortPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;

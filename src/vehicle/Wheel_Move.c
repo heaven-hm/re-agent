@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Move
  * Module    : vehicle
- * Signature : void Wheel_Move(Wheel * w, PartMoveArg * a)
+ * Signature : void Wheel_Move(Wheel * wheel, PartMoveArg * partMoveArg)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Wheel_Move(Wheel * w, PartMoveArg * a)
+void Wheel_Move(Wheel * wheel, PartMoveArg * partMoveArg)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(wheel));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(partMoveArg));
   float floatValue1;
   float * floatPtr2;
   int16_t type;

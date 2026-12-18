@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Delete
  * Module    : menu
- * Signature : void ComputerObjective_Delete(ComputerObjective * c)
+ * Signature : void ComputerObjective_Delete(ComputerObjective * computerObjective)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerObjective_Delete(ComputerObjective * c)
+void ComputerObjective_Delete(ComputerObjective * computerObjective)
 {
-  rt_native_method_enter(0x004674D0u, "ComputerObjective_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  rt_native_method_enter(0x004674D0u, "ComputerObjective_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerObjective)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerObjective)))));
   int32_t intValue1;
 
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((count + 0x20)))));

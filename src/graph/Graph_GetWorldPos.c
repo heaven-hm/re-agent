@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetWorldPos
  * Module    : graph
- * Signature : void Graph_GetWorldPos(Vec3d * arg1, Graph * g)
+ * Signature : void Graph_GetWorldPos(Vec3d * vec3D, Graph * graph)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graph.h"
 
-void Graph_GetWorldPos(Vec3d * arg1, Graph * g)
+void Graph_GetWorldPos(Vec3d * vec3D, Graph * graph)
 {
-  double * out = (double *)igi_ptr((uintptr_t)(arg1));
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  double * out = (double *)igi_ptr((uintptr_t)(vec3D));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(graph));
   int32_t intValue1;
   int32_t intValue2;
   double * doublePtr3;

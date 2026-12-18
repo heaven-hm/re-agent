@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Render
  * Module    : weapon
- * Signature : void GunShot_Render(GunShot * s)
+ * Signature : void GunShot_Render(GunShot * gunShot)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void GunShot_Render(GunShot * s)
+void GunShot_Render(GunShot * gunShot)
 {
-  double text = (double)igi_guest_addr((const void *)(s));
+  double text = (double)igi_guest_addr((const void *)(gunShot));
   int32_t intValue1;
   int32_t intValue2;
   float floatValue3;

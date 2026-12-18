@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_UpdateNearZ
  * Module    : render
- * Signature : void TerrainMesh_UpdateNearZ(float * arg1)
+ * Signature : void TerrainMesh_UpdateNearZ(float * floatPtr)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void TerrainMesh_UpdateNearZ(float * arg1)
+void TerrainMesh_UpdateNearZ(float * floatPtr)
 {
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(floatPtr));
   float floatValue1;
   float floatValue2;
   float floatValue3;

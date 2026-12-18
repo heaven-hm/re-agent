@@ -3,7 +3,7 @@
  *
  * Name      : Bone_Rotate
  * Module    : anim
- * Signature : void Bone_Rotate(Bone * b, const Quat * q, int arg3, int arg4, int arg5)
+ * Signature : void Bone_Rotate(Bone * bone, const Quat * quat2, int intValue, int intValue2, int intValue3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "anim.h"
 
-void Bone_Rotate(Bone * b, const Quat * q, int arg3, int arg4, int arg5)
+void Bone_Rotate(Bone * bone, const Quat * quat2, int intValue, int intValue2, int intValue3)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  float * quat = (float *)igi_ptr((uintptr_t)(q));
-  int32_t depth = (int32_t)(arg3);
-  int32_t rotDepth = (int32_t)(arg4);
-  int32_t posDepth = (int32_t)(arg5);
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(bone));
+  float * quat = (float *)igi_ptr((uintptr_t)(quat2));
+  int32_t depth = (int32_t)(intValue);
+  int32_t rotDepth = (int32_t)(intValue2);
+  int32_t posDepth = (int32_t)(intValue3);
   float floatValue1;
   float floatValue2;
   float floatValue3;

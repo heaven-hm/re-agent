@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_Free
  * Module    : misc
- * Signature : void Hemicube_Free(Hemicube * h)
+ * Signature : void Hemicube_Free(Hemicube * hemicube)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Hemicube_Free(Hemicube * h)
+void Hemicube_Free(Hemicube * hemicube)
 {
-  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hemicube)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

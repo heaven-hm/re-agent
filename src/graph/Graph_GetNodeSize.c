@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetNodeSize
  * Module    : graph
- * Signature : int Graph_GetNodeSize(Graph * g)
+ * Signature : int Graph_GetNodeSize(Graph * graph)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,23 +14,24 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "graph.h"
+#include "../us_guest_types.h"
 
-int Graph_GetNodeSize(Graph * g)
+int Graph_GetNodeSize(Graph * graph)
 {
-  rt_native_method_enter(0x004F94D0u, "Graph_GetNodeSize", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  int16_t * shortPtr1;
-  int32_t intValue2;
+  rt_native_method_enter(0x004F94D0u, "Graph_GetNodeSize", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)));
+  GuestGraph *self = (GuestGraph *)igi_ptr((uintptr_t)(graph));
+  int16_t *typeEntry;
+  int32_t index;
 
-  intValue2 = 0;
-  shortPtr1 = &globalData_00a77228;
+  index = 0;
+  typeEntry = &globalData_00a77228;
   do {
-    if (*((int16_t *)igi_ptr((uintptr_t)((group + 0x1c)))) == *shortPtr1) {
-      return (int)((&globalData_00a7722c)[intValue2 * 2]);
+    if (self->taskType == *typeEntry) {
+      return (int)((&globalData_00a7722c)[index * 2]);
     }
-    shortPtr1 = shortPtr1 + 4;
-    intValue2 = intValue2 + 1;
-  } while ((int32_t)shortPtr1 < 0xa77248);
+    typeEntry = typeEntry + 4;
+    index = index + 1;
+  } while ((int32_t)typeEntry < 0xa77248);
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_Undefined_GraphNodeDataSize_0054e390)))));
   do {
                     // WARNING: Do nothing block with infinite loop

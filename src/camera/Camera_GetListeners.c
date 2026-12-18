@@ -18,6 +18,6 @@
 QTaskList * Camera_GetListeners(void)
 {
   rt_native_method_enter(0x004D9860u, "Camera_GetListeners", 0u);
-  return ((QTaskList *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a54690)))));
+  return (QTaskList *)igi_ptr((uintptr_t)(globalData_00a54690));
 
 }

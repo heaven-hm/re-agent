@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_DrawPrim
  * Module    : vehicle
- * Signature : void Rotor_DrawPrim(Prim * p)
+ * Signature : void Rotor_DrawPrim(Prim * prim)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Rotor_DrawPrim(Prim * p)
+void Rotor_DrawPrim(Prim * prim)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(prim));
   uint32_t * uintPtr1;
   float floatValue2;
   float floatValue3;

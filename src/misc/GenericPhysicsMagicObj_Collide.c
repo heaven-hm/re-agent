@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsMagicObj_Collide
  * Module    : misc
- * Signature : void GenericPhysicsMagicObj_Collide(PhysObj * o)
+ * Signature : void GenericPhysicsMagicObj_Collide(PhysObj * physObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void GenericPhysicsMagicObj_Collide(PhysObj * o)
+void GenericPhysicsMagicObj_Collide(PhysObj * physObj)
 {
-  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(physObj));
   int32_t resting;
   uint32_t world;
   uint8_t localVar_8 [4];

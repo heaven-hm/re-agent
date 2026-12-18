@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_RunHandler
  * Module    : fx
- * Signature : void RainObj_RunHandler(RainObj * r)
+ * Signature : void RainObj_RunHandler(RainObj * rainObj)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void RainObj_RunHandler(RainObj * r)
+void RainObj_RunHandler(RainObj * rainObj)
 {
-  uint32_t result = (uint32_t)igi_guest_addr((const void *)(r));
+  uint32_t result = (uint32_t)igi_guest_addr((const void *)(rainObj));
   uint32_t uintValue1;
   long double floatValue2;
 

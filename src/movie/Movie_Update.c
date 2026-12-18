@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Update
  * Module    : movie
- * Signature : char Movie_Update(Movie * m)
+ * Signature : char Movie_Update(Movie * movie)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "movie.h"
 
-char Movie_Update(Movie * m)
+char Movie_Update(Movie * movie)
 {
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(movie));
   char playing;
   char extraOutAL;
   uint32_t uintValue2;

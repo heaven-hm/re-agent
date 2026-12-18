@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Width
  * Module    : render
- * Signature : int Grid_Width(Grid * g)
+ * Signature : int Grid_Width(Grid * grid)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-int Grid_Width(Grid * g)
+int Grid_Width(Grid * grid)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(grid));
   int16_t shortValue1;
   int32_t intValue2;
   int16_t * shortPtr3;

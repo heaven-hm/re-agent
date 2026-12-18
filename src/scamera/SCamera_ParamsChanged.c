@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_ParamsChanged
  * Module    : scamera
- * Signature : void SCamera_ParamsChanged(SCamera * c, char * arg2)
+ * Signature : void SCamera_ParamsChanged(SCamera * sCamera, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "scamera.h"
 
-void SCamera_ParamsChanged(SCamera * c, char * arg2)
+void SCamera_ParamsChanged(SCamera * sCamera, char * text)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(sCamera));
+  char * arg = (char *)igi_ptr((uintptr_t)(text));
   float floatValue1;
   int32_t * ptrVal2;
   uint32_t find;

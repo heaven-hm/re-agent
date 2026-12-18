@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Delete
  * Module    : world
- * Signature : void ElevatorFloorIndicator_Delete(ElevatorFloorIndicator * f)
+ * Signature : void ElevatorFloorIndicator_Delete(ElevatorFloorIndicator * elevatorFloorIndicator)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void ElevatorFloorIndicator_Delete(ElevatorFloorIndicator * f)
+void ElevatorFloorIndicator_Delete(ElevatorFloorIndicator * elevatorFloorIndicator)
 {
-  rt_native_method_enter(0x0043CB30u, "ElevatorFloorIndicator_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
-  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
+  rt_native_method_enter(0x0043CB30u, "ElevatorFloorIndicator_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(elevatorFloorIndicator)));
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((elevatorFloorIndicator)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((filePtr + 0x1a4)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((filePtr + 500)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x68)))),filePtr);

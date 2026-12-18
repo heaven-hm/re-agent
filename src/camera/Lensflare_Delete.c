@@ -3,7 +3,7 @@
  *
  * Name      : Lensflare_Delete
  * Module    : camera
- * Signature : void Lensflare_Delete(Lensflare * l)
+ * Signature : void Lensflare_Delete(Lensflare * lensflare)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
-void Lensflare_Delete(Lensflare * l)
+void Lensflare_Delete(Lensflare * lensflare)
 {
-  rt_native_method_enter(0x00520F20u, "Lensflare_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((length)))), (int)(0));
+  rt_native_method_enter(0x00520F20u, "Lensflare_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lensflare)));
+  GuestLensflare *self = (GuestLensflare *)igi_ptr((uintptr_t)(lensflare));
+  DynCube_ListRemove((Terrain *)igi_ptr((uintptr_t)(self->world)), ((DynCubeObj *)igi_ptr((uintptr_t)(self))), 0);
   return;
 
 }

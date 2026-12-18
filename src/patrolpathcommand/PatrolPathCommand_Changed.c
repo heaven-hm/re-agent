@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPathCommand_Changed
  * Module    : patrolpathcommand
- * Signature : void PatrolPathCommand_Changed(PatrolCommand * c)
+ * Signature : void PatrolPathCommand_Changed(PatrolCommand * patrolCommand)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "patrolpathcommand.h"
 
-void PatrolPathCommand_Changed(PatrolCommand * c)
+void PatrolPathCommand_Changed(PatrolCommand * patrolCommand)
 {
-  rt_native_method_enter(0x00453490u, "PatrolPathCommand_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  rt_native_method_enter(0x00453490u, "PatrolPathCommand_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrolCommand)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolCommand)))));
   if ((*((int32_t *)igi_ptr((uintptr_t)((count + 0x20)))) < -1) || (8 < *((int32_t *)igi_ptr((uintptr_t)((count + 0x20)))))) {
     *((uint32_t *)igi_ptr((uintptr_t)((count + 0x20)))) = 0xffffffff;
   }

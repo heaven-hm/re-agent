@@ -3,7 +3,7 @@
  *
  * Name      : Coll_GetHitMaterial
  * Module    : physics
- * Signature : unsigned int Coll_GetHitMaterial(Terrain * t, const Vec3d * p)
+ * Signature : unsigned int Coll_GetHitMaterial(Terrain * terrain, const Vec3d * vec3D)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "physics.h"
 
-unsigned int Coll_GetHitMaterial(Terrain * t, const Vec3d * p)
+unsigned int Coll_GetHitMaterial(Terrain * terrain, const Vec3d * vec3D)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
-  double * param = (double *)igi_ptr((uintptr_t)(p));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(terrain));
+  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
   int64_t longValue1;
   float floatValue2;
   double doubleValue3;

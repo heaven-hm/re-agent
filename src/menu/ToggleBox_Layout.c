@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Layout
  * Module    : menu
- * Signature : void ToggleBox_Layout(ToggleBox * tb)
+ * Signature : void ToggleBox_Layout(ToggleBox * toggleBox)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ToggleBox_Layout(ToggleBox * tb)
+void ToggleBox_Layout(ToggleBox * toggleBox)
 {
-  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(toggleBox));
   int32_t * ptrVal1;
   char expr;
   int32_t loadEvent;

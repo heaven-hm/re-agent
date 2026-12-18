@@ -3,7 +3,7 @@
  *
  * Name      : Anim_Exists
  * Module    : anim
- * Signature : int Anim_Exists(BoneObj * obj, int arg2, int id)
+ * Signature : int Anim_Exists(BoneObj * obj, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,11 +16,11 @@
 #include "anim.h"
 #include "../us_guest_types.h"
 
-int Anim_Exists(BoneObj * obj, int arg2, int id)
+int Anim_Exists(BoneObj * obj, int intValue, int intValue2)
 {
-  rt_native_method_enter(0x004D74F0u, "Anim_Exists", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)), (uint64_t)(uint32_t)(arg2), (uint64_t)(uint32_t)(id));
-  int32_t bone = (int32_t)(arg2);
-  int32_t itemId = (int32_t)(id);
+  rt_native_method_enter(0x004D74F0u, "Anim_Exists", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  int32_t bone = (int32_t)(intValue);
+  int32_t itemId = (int32_t)(intValue2);
 
   if (obj == (BoneObj *)0x0) {
     return (int)(false);

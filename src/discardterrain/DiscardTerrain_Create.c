@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Create
  * Module    : discardterrain
- * Signature : void DiscardTerrain_Create(DiscardTerrain * dt)
+ * Signature : void DiscardTerrain_Create(DiscardTerrain * discardTerrain)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "discardterrain.h"
 
-void DiscardTerrain_Create(DiscardTerrain * dt)
+void DiscardTerrain_Create(DiscardTerrain * discardTerrain)
 {
-  int32_t deltaTime = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dt)))));
+  int32_t deltaTime = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((discardTerrain)))));
   uint32_t find;
 
   *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0xf8)))) = 0;

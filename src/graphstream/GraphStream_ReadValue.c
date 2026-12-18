@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadValue
  * Module    : graphstream
- * Signature : void GraphStream_ReadValue(GraphStreamValue * v, void * arg2, int arg3)
+ * Signature : void GraphStream_ReadValue(GraphStreamValue * graphStreamValue, void * dataPtr, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "graphstream.h"
 
-void GraphStream_ReadValue(GraphStreamValue * v, void * arg2, int arg3)
+void GraphStream_ReadValue(GraphStreamValue * graphStreamValue, void * dataPtr, int intValue)
 {
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  uint32_t size = (uint32_t)(arg3);
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(graphStreamValue));
+  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t size = (uint32_t)(intValue);
   GraphStream_PeekByte((GraphStream *)(uintptr_t)(*vector));
   switch(vector[4]) {
   case 0:

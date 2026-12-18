@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_SetModel
  * Module    : anim
- * Signature : void BoneDynCubeObj_SetModel(BoneDynCubeObj * o, void ** arg2)
+ * Signature : void BoneDynCubeObj_SetModel(BoneDynCubeObj * boneDynCubeObj, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_SetModel(BoneDynCubeObj * o, void ** arg2)
+void BoneDynCubeObj_SetModel(BoneDynCubeObj * boneDynCubeObj, void ** dataPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t model = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(boneDynCubeObj));
+  int32_t model = (int32_t)igi_guest_addr((const void *)(dataPtr));
   long double radius;
 
   if (model != 0) {

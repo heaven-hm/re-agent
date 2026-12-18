@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_Create
  * Module    : scamera
- * Signature : void SCamera_Create(SCamera * c)
+ * Signature : void SCamera_Create(SCamera * sCamera)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "scamera.h"
 
-void SCamera_Create(SCamera * c)
+void SCamera_Create(SCamera * sCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(sCamera));
   float floatValue1;
   uint8_t uintValue2;
   uint32_t position;

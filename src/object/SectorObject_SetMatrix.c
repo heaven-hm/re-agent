@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_SetMatrix
  * Module    : object
- * Signature : void SectorObject_SetMatrix(SectorObject * so, const Matrix * m)
+ * Signature : void SectorObject_SetMatrix(SectorObject * sectorObject, const Matrix * matrix2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void SectorObject_SetMatrix(SectorObject * so, const Matrix * m)
+void SectorObject_SetMatrix(SectorObject * sectorObject, const Matrix * matrix2)
 {
-  int32_t sectorObj = (int32_t)igi_guest_addr((const void *)(so));
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  int32_t sectorObj = (int32_t)igi_guest_addr((const void *)(sectorObject));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

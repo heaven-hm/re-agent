@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_CreateHandler
  * Module    : fx
- * Signature : void RainObj_CreateHandler(RainObj * r)
+ * Signature : void RainObj_CreateHandler(RainObj * rainObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void RainObj_CreateHandler(RainObj * r)
+void RainObj_CreateHandler(RainObj * rainObj)
 {
-  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainObj)))));
   uint32_t hBucket;
   int32_t * ptrVal2;
   int32_t intValue3;

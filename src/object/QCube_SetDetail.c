@@ -3,7 +3,7 @@
  *
  * Name      : QCube_SetDetail
  * Module    : object
- * Signature : void QCube_SetDetail(int arg1)
+ * Signature : void QCube_SetDetail(int detail)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,10 @@
  */
 #include "object.h"
 
-void QCube_SetDetail(int arg1)
+void QCube_SetDetail(int detail)
 {
-  rt_native_method_enter(0x004D2C20u, "QCube_SetDetail", 1u, (uint64_t)(uint32_t)(arg1));
-  uint32_t detail = (uint32_t)(arg1);
-  globalData_0054844c = detail;
+  rt_native_method_enter(0x004D2C20u, "QCube_SetDetail", 1u, (uint64_t)(uint32_t)(detail));
+  globalData_0054844c = (uint32_t)(detail);
   return;
 
 }

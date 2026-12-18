@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Create
  * Module    : genericphysicsobj
- * Signature : void GenericPhysicsObj_Create(PhysObj * o)
+ * Signature : void GenericPhysicsObj_Create(PhysObj * physObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "genericphysicsobj.h"
 
-void GenericPhysicsObj_Create(PhysObj * o)
+void GenericPhysicsObj_Create(PhysObj * physObj)
 {
-  rt_native_method_enter(0x0043EAA0u, "GenericPhysicsObj_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)));
-  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  rt_native_method_enter(0x0043EAA0u, "GenericPhysicsObj_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(physObj)));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((physObj)))));
   GenericPhysicsObj_Init(((PhysObj *)igi_ptr((uintptr_t)((object)))));
   return;
 

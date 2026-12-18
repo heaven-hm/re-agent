@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_Stop
  * Module    : sound
- * Signature : void SoundDefGroup_Stop(SoundDefGroup * g)
+ * Signature : void SoundDefGroup_Stop(SoundDefGroup * group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
 
-void SoundDefGroup_Stop(SoundDefGroup * g)
+void SoundDefGroup_Stop(SoundDefGroup * group)
 {
-  rt_native_method_enter(0x004EB460u, "SoundDefGroup_Stop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x21)))) = 1;
+  rt_native_method_enter(0x004EB460u, "SoundDefGroup_Stop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(group)));
+  GuestSoundDefGroup *self = (GuestSoundDefGroup *)igi_ptr((uintptr_t)(group));
+  self->stopped = 1;
   return;
 
 }

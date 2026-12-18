@@ -3,7 +3,7 @@
  *
  * Name      : Scene_SetRect
  * Module    : render
- * Signature : void Scene_SetRect(Scene * s, const float * arg2)
+ * Signature : void Scene_SetRect(Scene * scene, const float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Scene_SetRect(Scene * s, const float * arg2)
+void Scene_SetRect(Scene * scene, const float * floatPtr)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  uint32_t * rect = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(scene));
+  uint32_t * rect = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
   uint32_t clipWindowPrim;
   float localVar_10;
   float localVar_c;

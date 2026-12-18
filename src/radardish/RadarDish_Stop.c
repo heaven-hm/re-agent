@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_Stop
  * Module    : radardish
- * Signature : void RadarDish_Stop(RadarDish * r)
+ * Signature : void RadarDish_Stop(RadarDish * radarDish)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "radardish.h"
 
-void RadarDish_Stop(RadarDish * r)
+void RadarDish_Stop(RadarDish * radarDish)
 {
-  rt_native_method_enter(0x00449260u, "RadarDish_Stop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)));
-  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
+  rt_native_method_enter(0x00449260u, "RadarDish_Stop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(radarDish)));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((radarDish)))));
   *((uint32_t *)igi_ptr((uintptr_t)((result + 0x13c)))) = 0;
   return;
 

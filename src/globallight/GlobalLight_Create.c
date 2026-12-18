@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_Create
  * Module    : globallight
- * Signature : void GlobalLight_Create(GlobalLight * g)
+ * Signature : void GlobalLight_Create(GlobalLight * globalLight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "globallight.h"
 
-void GlobalLight_Create(GlobalLight * g)
+void GlobalLight_Create(GlobalLight * globalLight)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(globalLight));
   uint32_t * uintPtr1;
   int32_t intValue2;
 

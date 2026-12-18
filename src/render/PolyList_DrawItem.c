@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_DrawItem
  * Module    : render
- * Signature : void PolyList_DrawItem(PolyList ** arg1)
+ * Signature : void PolyList_DrawItem(PolyList ** polyListPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void PolyList_DrawItem(PolyList ** arg1)
+void PolyList_DrawItem(PolyList ** polyListPtr)
 {
-  uint32_t * item = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * item = (uint32_t *)igi_ptr((uintptr_t)(polyListPtr));
   uint8_t stackBytes_10 [4];
   uint32_t stackUint_c;
   uint32_t stackUint_4;

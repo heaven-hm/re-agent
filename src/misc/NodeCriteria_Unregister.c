@@ -3,7 +3,7 @@
  *
  * Name      : NodeCriteria_Unregister
  * Module    : misc
- * Signature : void NodeCriteria_Unregister(int arg1)
+ * Signature : void NodeCriteria_Unregister(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void NodeCriteria_Unregister(int arg1)
+void NodeCriteria_Unregister(int intValue)
 {
-  rt_native_method_enter(0x00518720u, "NodeCriteria_Unregister", 1u, (uint64_t)(uint32_t)(arg1));
-  uint32_t mask = (uint32_t)(arg1);
+  rt_native_method_enter(0x00518720u, "NodeCriteria_Unregister", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t mask = (uint32_t)(intValue);
   uint32_t * uintPtr1;
   uint8_t byteValue2;
 

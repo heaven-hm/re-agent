@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_InitAnimInst
  * Module    : anim
- * Signature : void BoneObj_InitAnimInst(AnimInst * arg1, AnimDesc * arg2, unsigned int arg3, int arg4, int arg5, int id)
+ * Signature : void BoneObj_InitAnimInst(AnimInst * animInst, AnimDesc * animDesc, unsigned int uintValue, int intValue, int intValue2, int intValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-void BoneObj_InitAnimInst(AnimInst * arg1, AnimDesc * arg2, unsigned int arg3, int arg4, int arg5, int id)
+void BoneObj_InitAnimInst(AnimInst * animInst, AnimDesc * animDesc, unsigned int uintValue, int intValue, int intValue2, int intValue3)
 {
-  uint32_t * inst = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * desc = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  uint32_t flags = (uint32_t)(arg3);
-  int32_t skel = (int32_t)(arg4);
-  uint32_t bone = (uint32_t)(arg5);
-  uint32_t itemId = (uint32_t)(id);
+  uint32_t * inst = (uint32_t *)igi_ptr((uintptr_t)(animInst));
+  uint32_t * desc = (uint32_t *)igi_ptr((uintptr_t)(animDesc));
+  uint32_t flags = (uint32_t)(uintValue);
+  int32_t skel = (int32_t)(intValue);
+  uint32_t bone = (uint32_t)(intValue2);
+  uint32_t itemId = (uint32_t)(intValue3);
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   float floatValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_SetFrame
  * Module    : render
- * Signature : void Sprite_SetFrame(Sprite * s, int i, int arg3, int w, int h, int x, int y, int arg8, unsigned int arg9, float u0, float v0, float u1, float v1)
+ * Signature : void Sprite_SetFrame(Sprite * sprite, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7, unsigned int uintValue, float floatValue, float floatValue2, float floatValue3, float floatValue4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "render.h"
 
-void Sprite_SetFrame(Sprite * s, int i, int arg3, int w, int h, int x, int y, int arg8, unsigned int arg9, float u0, float v0, float u1, float v1)
+void Sprite_SetFrame(Sprite * sprite, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7, unsigned int uintValue, float floatValue, float floatValue2, float floatValue3, float floatValue4)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t index = (int32_t)(i);
-  int32_t texture = (int32_t)(arg3);
-  uint32_t weight = (uint32_t)(w);
-  uint32_t handle = (uint32_t)(h);
-  uint32_t coordX = (uint32_t)(x);
-  uint32_t coordY = (uint32_t)(y);
-  uint32_t advance = (uint32_t)(arg8);
-  uint32_t flags = (uint32_t)(arg9);
-  uint32_t texU0 = (uint32_t)(u0);
-  uint32_t vertex0 = (uint32_t)(v0);
-  uint32_t texU1 = (uint32_t)(u1);
-  uint32_t vertex1 = (uint32_t)(v1);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(sprite));
+  int32_t index = (int32_t)(intValue);
+  int32_t texture = (int32_t)(intValue2);
+  uint32_t weight = (uint32_t)(intValue3);
+  uint32_t handle = (uint32_t)(intValue4);
+  uint32_t coordX = (uint32_t)(intValue5);
+  uint32_t coordY = (uint32_t)(intValue6);
+  uint32_t advance = (uint32_t)(intValue7);
+  uint32_t flags = (uint32_t)(uintValue);
+  uint32_t texU0 = (uint32_t)(floatValue);
+  uint32_t vertex0 = (uint32_t)(floatValue2);
+  uint32_t texU1 = (uint32_t)(floatValue3);
+  uint32_t vertex1 = (uint32_t)(floatValue4);
   index = index * 0x24;
   *(uint16_t *)(*(int32_t *)(text + 8) + 8 + index) = coordX;
   *(uint16_t *)(*(int32_t *)(text + 8) + 10 + index) = coordY;

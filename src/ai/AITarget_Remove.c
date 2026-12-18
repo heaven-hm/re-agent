@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_Remove
  * Module    : ai
- * Signature : void AITarget_Remove(AITarget * t, HumanAI * ai, char arg3)
+ * Signature : void AITarget_Remove(AITarget * aiTarget, HumanAI * humanAI, char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "ai.h"
 
-void AITarget_Remove(AITarget * t, HumanAI * ai, char arg3)
+void AITarget_Remove(AITarget * aiTarget, HumanAI * humanAI, char character)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
-  int32_t count = (int32_t)(arg3);
+  int32_t task = (int32_t)igi_guest_addr((const void *)(aiTarget));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t count = (int32_t)(character);
   int32_t intValue1;
   int32_t intValue2;
   int32_t * ptrVal3;

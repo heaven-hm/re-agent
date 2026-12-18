@@ -3,7 +3,7 @@
  *
  * Name      : Line2_Intersect
  * Module    : misc
- * Signature : void Line2_Intersect(float * arg1, const float * a0, const float * a1, const float * b0, const float * b1)
+ * Signature : void Line2_Intersect(float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, const float * floatPtr5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-void Line2_Intersect(float * arg1, const float * a0, const float * a1, const float * b0, const float * b1)
+void Line2_Intersect(float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, const float * floatPtr5)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * argValue0 = (float *)igi_ptr((uintptr_t)(a0));
-  float * argValue1 = (float *)igi_ptr((uintptr_t)(a1));
-  float * vecB0 = (float *)igi_ptr((uintptr_t)(b0));
-  float * vecB1 = (float *)igi_ptr((uintptr_t)(b1));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * argValue0 = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * argValue1 = (float *)igi_ptr((uintptr_t)(floatPtr3));
+  float * vecB0 = (float *)igi_ptr((uintptr_t)(floatPtr4));
+  float * vecB1 = (float *)igi_ptr((uintptr_t)(floatPtr5));
   float floatValue1;
   float floatValue2;
   float floatValue3;

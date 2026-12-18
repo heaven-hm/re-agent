@@ -3,7 +3,7 @@
  *
  * Name      : Human_BeginUse
  * Module    : human
- * Signature : void Human_BeginUse(Human * h)
+ * Signature : void Human_BeginUse(Human * human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void Human_BeginUse(Human * h)
+void Human_BeginUse(Human * human)
 {
-  rt_native_method_enter(0x00463610u, "Human_BeginUse", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((human + 0x7b8)))) = 1;
+  rt_native_method_enter(0x00463610u, "Human_BeginUse", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)));
+  GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
+  self->useActive = 1;
   return;
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Car_Delete
  * Module    : vehicle
- * Signature : void Car_Delete(Car * o)
+ * Signature : void Car_Delete(Car * car)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Car_Delete(Car * o)
+void Car_Delete(Car * car)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(car));
   uint32_t world;
   int32_t deactivateEvent;
 

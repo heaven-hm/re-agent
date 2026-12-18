@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Run
  * Module    : menu
- * Signature : void InputBox_Run(InputBox * ib)
+ * Signature : void InputBox_Run(InputBox * inputBox)
  * Evidence  : CFG gate PASS, structural score 0.917, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void InputBox_Run(InputBox * ib)
+void InputBox_Run(InputBox * inputBox)
 {
-  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(inputBox));
   char expr;
   int32_t input;
   uint32_t type;

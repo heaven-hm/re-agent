@@ -3,7 +3,7 @@
  *
  * Name      : Hatch_Run
  * Module    : hatch
- * Signature : void Hatch_Run(PlanePart * o)
+ * Signature : void Hatch_Run(PlanePart * planePart)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "hatch.h"
 
-void Hatch_Run(PlanePart * o)
+void Hatch_Run(PlanePart * planePart)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(planePart));
   float floatValue1;
   int32_t intValue2;
   bool byteValue3;

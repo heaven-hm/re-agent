@@ -3,7 +3,7 @@
  *
  * Name      : Car_CollFilter
  * Module    : vehicle
- * Signature : void Car_CollFilter(Task * t, char * msg)
+ * Signature : void Car_CollFilter(Task * task, char * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,17 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "vehicle.h"
+#include "../us_guest_types.h"
 
-void Car_CollFilter(Task * t, char * msg)
+void Car_CollFilter(Task * task, char * msg)
 {
-  rt_native_method_enter(0x0042FC50u, "Car_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint8_t * message = (uint8_t *)igi_ptr((uintptr_t)(msg));
-  if ((*((int32_t *)igi_ptr((uintptr_t)((message + 8)))) == task) || (*((int32_t *)igi_ptr((uintptr_t)((message + 0xc)))) == task)) {
-    *message = 0;
+  rt_native_method_enter(0x0042FC50u, "Car_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  GuestDetectMsg *message = (GuestDetectMsg *)igi_ptr((uintptr_t)(msg));
+  uint32_t taskAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(task))));
+
+  if (message->a == taskAddress || message->b == taskAddress) {
+    message->visible = 0;
     return;
   }
-  *message = 1;
+  message->visible = 1;
   return;
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_GetPathPos
  * Module    : vehicle
- * Signature : void CarAI_GetPathPos(Vec3d * arg1, void * arg2, Vec3d * pos, int arg4, CarAI * ai)
+ * Signature : void CarAI_GetPathPos(Vec3d * vec3D, void * dataPtr, Vec3d * pos, int intValue, CarAI * carAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "vehicle.h"
 
-void CarAI_GetPathPos(Vec3d * arg1, void * arg2, Vec3d * pos, int arg4, CarAI * ai)
+void CarAI_GetPathPos(Vec3d * vec3D, void * dataPtr, Vec3d * pos, int intValue, CarAI * carAI)
 {
-  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t graph = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(vec3D));
+  uint32_t graph = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t * position = (int32_t *)igi_ptr((uintptr_t)(pos));
-  int32_t target = (int32_t)(arg4);
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t target = (int32_t)(intValue);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(carAI));
   int32_t intValue1;
   uint32_t * step;
   uint32_t node;

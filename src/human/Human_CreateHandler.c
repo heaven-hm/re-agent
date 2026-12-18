@@ -3,7 +3,7 @@
  *
  * Name      : Human_CreateHandler
  * Module    : human
- * Signature : void Human_CreateHandler(Human * h)
+ * Signature : void Human_CreateHandler(Human * human2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_CreateHandler(Human * h)
+void Human_CreateHandler(Human * human2)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   uint32_t taskList3;
   uint32_t * uintPtr2;
   uint8_t * uintPtr3;
@@ -26,7 +26,7 @@ void Human_CreateHandler(Human * h)
   QTaskList_Add((QTaskList *)(uintptr_t)(globalData_005bdc24), (void *)(uintptr_t)(human));
   AIDetection_Add((void *)(uintptr_t)(human));
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(h));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(human2));
   HumanCamera_AddHuman((Task *)(uintptr_t)(human));
   Human_Reset((Human *)(uintptr_t)(human));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0xe0)))) = 0;

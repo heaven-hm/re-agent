@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_GetInfoHandler
  * Module    : fx
- * Signature : void RainObj_GetInfoHandler(RainObj * r, RainInfo * arg2)
+ * Signature : void RainObj_GetInfoHandler(RainObj * rainObj, RainInfo * rainInfo)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void RainObj_GetInfoHandler(RainObj * r, RainInfo * arg2)
+void RainObj_GetInfoHandler(RainObj * rainObj, RainInfo * rainInfo)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
-  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(rainObj));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(rainInfo));
   double doubleValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;

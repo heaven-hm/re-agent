@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindChild
  * Module    : qtask
- * Signature : Task * Task_FindChild(Task * arg1, uint16_t arg2)
+ * Signature : Task * Task_FindChild(Task * task2, uint16_t uint16Value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-Task * Task_FindChild(Task * arg1, uint16_t arg2)
+Task * Task_FindChild(Task * task2, uint16_t uint16Value)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t type = (int32_t)(arg2);
+  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
+  int32_t type = (int32_t)(uint16Value);
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
 

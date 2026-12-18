@@ -3,7 +3,7 @@
  *
  * Name      : Script_RefSymbol
  * Module    : script
- * Signature : ScriptRef * Script_RefSymbol(const char * arg1)
+ * Signature : ScriptRef * Script_RefSymbol(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-ScriptRef * Script_RefSymbol(const char * arg1)
+ScriptRef * Script_RefSymbol(const char * text)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
   int32_t symbol;
 
   symbol = Script_FindSymbol((const char *)(uintptr_t)(name), (ScriptSymbol **)(uintptr_t)(&name));

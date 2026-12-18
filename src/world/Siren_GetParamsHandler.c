@@ -3,7 +3,7 @@
  *
  * Name      : Siren_GetParamsHandler
  * Module    : world
- * Signature : void Siren_GetParamsHandler(Task * t, void ** arg2)
+ * Signature : void Siren_GetParamsHandler(Task * task, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "world.h"
 
-void Siren_GetParamsHandler(Task * t, void ** arg2)
+void Siren_GetParamsHandler(Task * task, void ** outParams)
 {
-  rt_native_method_enter(0x00449600u, "Siren_GetParamsHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00449600u, "Siren_GetParamsHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outParams)));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)task;
   *out = globalData_0057c21c;
   return;
 

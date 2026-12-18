@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Create
  * Module    : world
- * Signature : void Fence_Create(Fence * f)
+ * Signature : void Fence_Create(Fence * fence)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Fence_Create(Fence * f)
+void Fence_Create(Fence * fence)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(fence));
   float floatValue1;
   uint32_t taskList0;
   long double radius;

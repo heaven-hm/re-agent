@@ -3,7 +3,7 @@
  *
  * Name      : ParamInt16_Parse
  * Module    : script
- * Signature : void ParamInt16_Parse(int16_t * v, ParamCursor * c)
+ * Signature : void ParamInt16_Parse(int16_t * int16Ptr, ParamCursor * paramCursor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-void ParamInt16_Parse(int16_t * v, ParamCursor * c)
+void ParamInt16_Parse(int16_t * int16Ptr, ParamCursor * paramCursor)
 {
-  rt_native_method_enter(0x004F0110u, "ParamInt16_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  uint16_t * vector = (uint16_t *)igi_ptr((uintptr_t)(v));
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  rt_native_method_enter(0x004F0110u, "ParamInt16_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(int16Ptr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramCursor)));
+  uint16_t * vector = (uint16_t *)igi_ptr((uintptr_t)(int16Ptr));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   uint16_t argInt;
 
   ParamCursor_Need(((ParamCursor *)igi_ptr((uintptr_t)((count)))), (int)(1));

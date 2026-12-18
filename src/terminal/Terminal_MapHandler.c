@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_MapHandler
  * Module    : terminal
- * Signature : void Terminal_MapHandler(RigidDynCubeObj * o, char * arg2)
+ * Signature : void Terminal_MapHandler(RigidDynCubeObj * rigidDynCubeObj, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "terminal.h"
 
-void Terminal_MapHandler(RigidDynCubeObj * o, char * arg2)
+void Terminal_MapHandler(RigidDynCubeObj * rigidDynCubeObj, char * text)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidDynCubeObj));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(text));
   float floatValue1;
   long double radius;
 

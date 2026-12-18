@@ -3,7 +3,7 @@
  *
  * Name      : Car_ParamsChanged
  * Module    : vehicle
- * Signature : void Car_ParamsChanged(Car * c)
+ * Signature : void Car_ParamsChanged(Car * car)
  * Evidence  : CFG gate PASS, structural score 0.941, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Car_ParamsChanged(Car * c)
+void Car_ParamsChanged(Car * car)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(car));
   char * charPtr1;
   float floatValue2;
   char charValue3;

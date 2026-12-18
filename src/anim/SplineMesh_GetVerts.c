@@ -3,7 +3,7 @@
  *
  * Name      : SplineMesh_GetVerts
  * Module    : anim
- * Signature : float * SplineMesh_GetVerts(SplineObjSegment * o, int arg2, int arg3, int arg4, int arg5, int * arg6)
+ * Signature : float * SplineMesh_GetVerts(SplineObjSegment * splineObjSegment, int intValue, int intValue2, int intValue3, int intValue4, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-float * SplineMesh_GetVerts(SplineObjSegment * o, int arg2, int arg3, int arg4, int arg5, int * arg6)
+float * SplineMesh_GetVerts(SplineObjSegment * splineObjSegment, int intValue, int intValue2, int intValue3, int intValue4, int * intPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t model = (int32_t)(arg2);
-  int32_t part = (int32_t)(arg3);
-  uint32_t unused3 = (uint32_t)(arg4);
-  uint32_t unused4 = (uint32_t)(arg5);
-  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(arg6));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(splineObjSegment));
+  int32_t model = (int32_t)(intValue);
+  int32_t part = (int32_t)(intValue2);
+  uint32_t unused3 = (uint32_t)(intValue3);
+  uint32_t unused4 = (uint32_t)(intValue4);
+  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t entryOffset;
   int32_t entryOffset2;
   float floatValue3;

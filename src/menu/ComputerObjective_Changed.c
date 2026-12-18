@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Changed
  * Module    : menu
- * Signature : void ComputerObjective_Changed(ComputerObjective * c)
+ * Signature : void ComputerObjective_Changed(ComputerObjective * computerObjective)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerObjective_Changed(ComputerObjective * c)
+void ComputerObjective_Changed(ComputerObjective * computerObjective)
 {
-  rt_native_method_enter(0x00467530u, "ComputerObjective_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  rt_native_method_enter(0x00467530u, "ComputerObjective_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerObjective)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerObjective)))));
   int32_t intValue1;
   int32_t intValue2;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetInst
  * Module    : anim
- * Signature : AnimInst * Anim_GetInst(BoneObj * o, int arg2)
+ * Signature : AnimInst * Anim_GetInst(BoneObj * boneObj, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-AnimInst * Anim_GetInst(BoneObj * o, int arg2)
+AnimInst * Anim_GetInst(BoneObj * boneObj, int intValue)
 {
-  rt_native_method_enter(0x004D6460u, "Anim_GetInst", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)), (uint64_t)(uint32_t)(arg2));
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  int32_t track = (int32_t)(arg2);
+  rt_native_method_enter(0x004D6460u, "Anim_GetInst", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(boneObj)), (uint64_t)(uint32_t)(intValue));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((boneObj)))));
+  int32_t track = (int32_t)(intValue);
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t entryOffset;

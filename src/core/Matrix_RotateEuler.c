@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_RotateEuler
  * Module    : core
- * Signature : void Matrix_RotateEuler(Matrix * arg1, const Matrix * m, float ax, float ay, float az)
+ * Signature : void Matrix_RotateEuler(Matrix * matrix2, const Matrix * matrix3, float floatValue, float floatValue2, float floatValue3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "core.h"
 
-void Matrix_RotateEuler(Matrix * arg1, const Matrix * m, float ax, float ay, float az)
+void Matrix_RotateEuler(Matrix * matrix2, const Matrix * matrix3, float floatValue, float floatValue2, float floatValue3)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  uint32_t axisX = (uint32_t)(ax);
-  uint32_t axisY = (uint32_t)(ay);
-  uint32_t axisZ = (uint32_t)(az);
+  float * out = (float *)igi_ptr((uintptr_t)(matrix2));
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix3));
+  uint32_t axisX = (uint32_t)(floatValue);
+  uint32_t axisY = (uint32_t)(floatValue2);
+  uint32_t axisZ = (uint32_t)(floatValue3);
   int32_t intValue1;
   float * floatPtr2;
   float localVar_50;

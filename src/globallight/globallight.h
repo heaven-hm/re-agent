@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-void GlobalLight_Apply(GlobalLight * g);
+void GlobalLight_Apply(GlobalLight * globalLight);
 void GlobalLight_Close(void);
-void GlobalLight_Create(GlobalLight * g);
+void GlobalLight_Create(GlobalLight * globalLight);
 uint32_t GlobalLight_Delete();
-void GlobalLight_GetParams(void * arg1, void ** arg2);
+void GlobalLight_GetParams(void * dataPtr, void ** dataPtr2);
 void GlobalLight_Open(void);
-void GlobalLight_ParamsChanged(GlobalLight * g);
-void GlobalLight_SetTime(float arg1);
+void GlobalLight_ParamsChanged(GlobalLight * globalLight);
+void GlobalLight_SetTime(float floatValue);
 #ifdef __cplusplus
 }
 #endif

@@ -3,7 +3,7 @@
  *
  * Name      : Heli_ParseConfig
  * Module    : vehicle
- * Signature : void Heli_ParseConfig(HeliConfig * cfg, int * arg2, void * arg3)
+ * Signature : void Heli_ParseConfig(HeliConfig * cfg, int * intPtr, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "vehicle.h"
 
-void Heli_ParseConfig(HeliConfig * cfg, int * arg2, void * arg3)
+void Heli_ParseConfig(HeliConfig * cfg, int * intPtr, void * dataPtr)
 {
-  rt_native_method_enter(0x00433030u, "Heli_ParseConfig", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cfg)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)));
+  rt_native_method_enter(0x00433030u, "Heli_ParseConfig", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cfg)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t config = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cfg)))));
-  int32_t * next = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  uint32_t * args = (uint32_t *)igi_ptr((uintptr_t)(arg3));
+  int32_t * next = (int32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t * args = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   uint32_t uintValue1;
   int32_t argInt;
   uint32_t argInt2;

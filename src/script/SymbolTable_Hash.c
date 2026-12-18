@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Hash
  * Module    : script
- * Signature : unsigned int SymbolTable_Hash(const char * arg1, unsigned int arg2)
+ * Signature : unsigned int SymbolTable_Hash(const char * text, unsigned int uintValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-unsigned int SymbolTable_Hash(const char * arg1, unsigned int arg2)
+unsigned int SymbolTable_Hash(const char * text, unsigned int uintValue)
 {
-  rt_native_method_enter(0x004C0530u, "SymbolTable_Hash", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)(arg2));
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t count = (uint32_t)(arg2);
+  rt_native_method_enter(0x004C0530u, "SymbolTable_Hash", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(uintValue));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
+  uint32_t count = (uint32_t)(uintValue);
   uint8_t byteValue1;
   uint32_t uintValue2;
 

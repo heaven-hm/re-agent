@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_GetTexAnimStateSize
  * Module    : render
- * Signature : int ModelLod_GetTexAnimStateSize(ModelLod * l)
+ * Signature : int ModelLod_GetTexAnimStateSize(ModelLod * lod)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-int ModelLod_GetTexAnimStateSize(ModelLod * l)
+int ModelLod_GetTexAnimStateSize(ModelLod * lod)
 {
-  rt_native_method_enter(0x004D0E50u, "ModelLod_GetTexAnimStateSize", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  return (int)(*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0x10)))) << 2);
+  rt_native_method_enter(0x004D0E50u, "ModelLod_GetTexAnimStateSize", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lod)));
+  GuestModelLod *self = (GuestModelLod *)igi_ptr((uintptr_t)(lod));
+  GuestMesh *mesh = (GuestMesh *)igi_ptr(self->mesh);
+  return (int32_t)((uint32_t)mesh->animCount << 2);
 
 }

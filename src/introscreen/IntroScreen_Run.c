@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_Run
  * Module    : introscreen
- * Signature : void IntroScreen_Run(IntroScreen * s)
+ * Signature : void IntroScreen_Run(IntroScreen * introScreen)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "introscreen.h"
 
-void IntroScreen_Run(IntroScreen * s)
+void IntroScreen_Run(IntroScreen * introScreen)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(introScreen));
   char charValue1;
   int32_t intValue2;
   uint32_t open;

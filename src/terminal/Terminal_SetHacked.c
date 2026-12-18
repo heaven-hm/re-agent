@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_SetHacked
  * Module    : terminal
- * Signature : void Terminal_SetHacked(Terminal * t)
+ * Signature : void Terminal_SetHacked(Terminal * terminal)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,14 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "terminal.h"
+#include "../us_guest_types.h"
 
-void Terminal_SetHacked(Terminal * t)
+void Terminal_SetHacked(Terminal * terminal)
 {
-  rt_native_method_enter(0x00443EA0u, "Terminal_SetHacked", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x241)))) = 1;
-  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x242)))) = 1;
-  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x244)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));
+  rt_native_method_enter(0x00443EA0u, "Terminal_SetHacked", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terminal)));
+  GuestTerminal *self = (GuestTerminal *)igi_ptr((uintptr_t)(terminal));
+  self->hacked = 1;
+  self->hacked_tick = 1;
+  self->hack_tick = *((int32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));
   return;
 
 }

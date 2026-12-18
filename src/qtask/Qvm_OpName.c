@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpName
  * Module    : qtask
- * Signature : void Qvm_OpName(char * arg1, Qvm * vm, unsigned int op)
+ * Signature : void Qvm_OpName(char * text, Qvm * qvm, unsigned int uintValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-void Qvm_OpName(char * arg1, Qvm * vm, unsigned int op)
+void Qvm_OpName(char * text, Qvm * qvm, unsigned int uintValue)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t virtualMachine = (uint32_t)igi_guest_addr((const void *)(vm));
-  uint32_t opcode = (uint32_t)(op);
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(text));
+  uint32_t virtualMachine = (uint32_t)igi_guest_addr((const void *)(qvm));
+  uint32_t opcode = (uint32_t)(uintValue);
   char charValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;

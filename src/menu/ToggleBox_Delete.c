@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Delete
  * Module    : menu
- * Signature : void ToggleBox_Delete(ToggleBox * tb)
+ * Signature : void ToggleBox_Delete(ToggleBox * toggleBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ToggleBox_Delete(ToggleBox * tb)
+void ToggleBox_Delete(ToggleBox * toggleBox)
 {
-  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(toggleBox));
   int32_t deactivateEvent;
 
   if (*(int32_t *)(textBox + 0x9c) != 0) {

@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Delete
  * Module    : genericphysicsobj
- * Signature : void GenericPhysicsObj_Delete(PhysObj * o)
+ * Signature : void GenericPhysicsObj_Delete(PhysObj * physObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "genericphysicsobj.h"
 
-void GenericPhysicsObj_Delete(PhysObj * o)
+void GenericPhysicsObj_Delete(PhysObj * physObj)
 {
-  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((physObj)))));
   uint32_t world;
 
   PhysicsObj_Free(((PhysObj *)igi_ptr((uintptr_t)((object)))));

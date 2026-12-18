@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void DiscardTerrainArea_Changed(DiscardTerrainArea * a);
-void DiscardTerrainArea_Create(DiscardTerrainArea * a);
-void DiscardTerrainArea_Fill(DiscardTerrainArea * a, int arg2, int arg3, const Vec3d * arg4);
-void DiscardTerrainArea_GetInfo(DiscardTerrainArea * a, ObjInfo * arg2);
-void DiscardTerrainArea_GetParams(void * arg1, void ** arg2);
+void DiscardTerrainArea_Changed(DiscardTerrainArea * discardTerrainArea);
+void DiscardTerrainArea_Create(DiscardTerrainArea * discardTerrainArea);
+void DiscardTerrainArea_Fill(DiscardTerrainArea * discardTerrainArea, int intValue, int intValue2, const Vec3d * vec3D);
+void DiscardTerrainArea_GetInfo(DiscardTerrainArea * discardTerrainArea, ObjInfo * objInfo);
+void DiscardTerrainArea_GetParams(void * dataPtr, void ** dataPtr2);
 void DiscardTerrainArea_Init(void);
-int DiscardTerrainArea_IsSolid(DiscardTerrainArea * a, int arg2, const Vec3d * arg3);
+int DiscardTerrainArea_IsSolid(DiscardTerrainArea * discardTerrainArea, int intValue, const Vec3d * vec3D);
 void DiscardTerrainArea_Shutdown(void);
 #ifdef __cplusplus
 }

@@ -14,17 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
-
 void Alias_Clear(void)
 {
   rt_native_method_enter(0x004B12D0u, "Alias_Clear", 0u);
-  uint32_t * uintPtr1;
-
-  uintPtr1 = &globalData_009423c0;
-  do {
-    *uintPtr1 = 0;
-    uintPtr1 = uintPtr1 + 0x25;
-  } while ((int32_t)uintPtr1 < 0x943640);
-  return;
-
+  uint32_t *slot = (uint32_t *)igi_ptr((uintptr_t)(0x009423c0u));
+  while ((uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(slot)))) < 0x00943640u) {
+    *slot = 0;
+    slot += 0x25;
+  }
 }

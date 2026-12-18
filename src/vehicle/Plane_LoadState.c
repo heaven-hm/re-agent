@@ -3,7 +3,7 @@
  *
  * Name      : Plane_LoadState
  * Module    : vehicle
- * Signature : void Plane_LoadState(Plane * p, void ** msg)
+ * Signature : void Plane_LoadState(Plane * plane, void ** msg)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Plane_LoadState(Plane * p, void ** msg)
+void Plane_LoadState(Plane * plane, void ** msg)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(plane));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
   int32_t intValue2;

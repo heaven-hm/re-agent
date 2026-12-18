@@ -13,10 +13,10 @@
 extern "C" {
 #endif
 
-void EditRigidObjAttachedToBone_Changed(EditRigidObjAttachedToBone * o);
+void EditRigidObjAttachedToBone_Changed(EditRigidObjAttachedToBone * editRigidObjAttachedToBone);
 void EditRigidObjAttachedToBone_Close(void);
 uint32_t EditRigidObjAttachedToBone_Create();
-void EditRigidObjAttachedToBone_GetParams(void * arg1, void ** arg2);
+void EditRigidObjAttachedToBone_GetParams(void * dataPtr, void ** dataPtr2);
 uint16_t EditRigidObjAttachedToBone_GetType();
 void EditRigidObjAttachedToBone_Open(void);
 #ifdef __cplusplus

@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetQvmOnly
  * Module    : core
- * Signature : void AppContext_SetQvmOnly(int on)
+ * Signature : void AppContext_SetQvmOnly(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void AppContext_SetQvmOnly(int on)
+void AppContext_SetQvmOnly(int intValue)
 {
-  rt_native_method_enter(0x0048F330u, "AppContext_SetQvmOnly", 1u, (uint64_t)(uint32_t)(on));
-  uint32_t enabled = (uint32_t)(on);
+  rt_native_method_enter(0x0048F330u, "AppContext_SetQvmOnly", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t enabled = (uint32_t)(intValue);
   globalData_005c8bf0 = enabled;
   return;
 

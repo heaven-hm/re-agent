@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_TurnToHit
  * Module    : human
- * Signature : char Soldier_TurnToHit(Human * h, double * dir)
+ * Signature : char Soldier_TurnToHit(Human * human2, double * dir)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-char Soldier_TurnToHit(Human * h, double * dir)
+char Soldier_TurnToHit(Human * human2, double * dir)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   uint32_t * direction = (uint32_t *)igi_ptr((uintptr_t)(dir));
   char zero;
   int32_t intValue2;

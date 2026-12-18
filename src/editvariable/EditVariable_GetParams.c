@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_GetParams
  * Module    : editvariable
- * Signature : void EditVariable_GetParams(void * arg1, ParamTable ** arg2)
+ * Signature : void EditVariable_GetParams(void * dataPtr, ParamTable ** paramTablePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "editvariable.h"
 
-void EditVariable_GetParams(void * arg1, ParamTable ** arg2)
+void EditVariable_GetParams(void * dataPtr, ParamTable ** paramTablePtr)
 {
-  rt_native_method_enter(0x00488A90u, "EditVariable_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00488A90u, "EditVariable_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramTablePtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(paramTablePtr));
   *out = globalData_005c8a9c;
   return;
 

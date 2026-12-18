@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_UnregisterVarsHandler
  * Module    : cutscene
- * Signature : void CutScene_UnregisterVarsHandler(CutScene * c)
+ * Signature : void CutScene_UnregisterVarsHandler(CutScene * cutScene)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "cutscene.h"
 
-void CutScene_UnregisterVarsHandler(CutScene * c)
+void CutScene_UnregisterVarsHandler(CutScene * cutScene)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(cutScene));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

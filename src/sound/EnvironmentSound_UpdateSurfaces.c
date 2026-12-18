@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_UpdateSurfaces
  * Module    : sound
- * Signature : void EnvironmentSound_UpdateSurfaces(EnvSound * t)
+ * Signature : void EnvironmentSound_UpdateSurfaces(EnvSound * envSound)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void EnvironmentSound_UpdateSurfaces(EnvSound * t)
+void EnvironmentSound_UpdateSurfaces(EnvSound * envSound)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(envSound));
   double * doublePtr1;
   double * doublePtr2;
   uint8_t byteValue3;

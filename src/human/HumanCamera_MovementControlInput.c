@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_MovementControlInput
  * Module    : human
- * Signature : void HumanCamera_MovementControlInput(HumanCamera * c)
+ * Signature : void HumanCamera_MovementControlInput(HumanCamera * humanCamera)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanCamera_MovementControlInput(HumanCamera * c)
+void HumanCamera_MovementControlInput(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
   float floatValue1;
   int32_t active;
   int32_t intValue3;

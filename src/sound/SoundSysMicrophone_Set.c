@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_Set
  * Module    : sound
- * Signature : void SoundSysMicrophone_Set(SoundSysMicrophone * m, float * arg2, double * pos)
+ * Signature : void SoundSysMicrophone_Set(SoundSysMicrophone * soundSysMicrophone, float * floatPtr, double * pos)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundSysMicrophone_Set(SoundSysMicrophone * m, float * arg2, double * pos)
+void SoundSysMicrophone_Set(SoundSysMicrophone * soundSysMicrophone, float * floatPtr, double * pos)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
-  uint32_t * matrix2 = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(soundSysMicrophone));
+  uint32_t * matrix2 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   int32_t intValue1;
   uint32_t * uintPtr2;

@@ -3,7 +3,7 @@
  *
  * Name      : Script_Free
  * Module    : script
- * Signature : void Script_Free(Script * s)
+ * Signature : void Script_Free(Script * script)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void Script_Free(Script * s)
+void Script_Free(Script * script)
 {
-  rt_native_method_enter(0x004B83D0u, "Script_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x004B83D0u, "Script_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(script)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((script)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c)))) == 0) {
     Resource_Unload(((const char *)igi_ptr((uintptr_t)((text)))));
     Mem_Free(((void *)igi_ptr((uintptr_t)((text)))));

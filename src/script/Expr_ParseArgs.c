@@ -3,7 +3,7 @@
  *
  * Name      : Expr_ParseArgs
  * Module    : script
- * Signature : ScriptArgs * Expr_ParseArgs(ScriptLexer * arg1, ScriptSymbol * arg2)
+ * Signature : ScriptArgs * Expr_ParseArgs(ScriptLexer * scriptLexer, ScriptSymbol * scriptSymbol)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-ScriptArgs * Expr_ParseArgs(ScriptLexer * arg1, ScriptSymbol * arg2)
+ScriptArgs * Expr_ParseArgs(ScriptLexer * scriptLexer, ScriptSymbol * scriptSymbol)
 {
-  int32_t lex = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t sym = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t lex = (int32_t)igi_guest_addr((const void *)(scriptLexer));
+  int32_t sym = (int32_t)igi_guest_addr((const void *)(scriptSymbol));
   uint32_t * alloc;
   int32_t index;
   uint32_t uintValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Enter
  * Module    : anim
- * Signature : void BoneMagicObj_Enter(BoneMagicObj * o, void * arg2)
+ * Signature : void BoneMagicObj_Enter(BoneMagicObj * boneMagicObj, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_Enter(BoneMagicObj * o, void * arg2)
+void BoneMagicObj_Enter(BoneMagicObj * boneMagicObj, void * dataPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(boneMagicObj));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t * ptrVal1;
   uint32_t event2;
   int32_t intValue3;

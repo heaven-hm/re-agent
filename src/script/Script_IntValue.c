@@ -3,7 +3,7 @@
  *
  * Name      : Script_IntValue
  * Module    : script
- * Signature : ScriptValue * Script_IntValue(ScriptValue * arg1, int * arg2)
+ * Signature : ScriptValue * Script_IntValue(ScriptValue * scriptValue, int * intPtr)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-ScriptValue * Script_IntValue(ScriptValue * arg1, int * arg2)
+ScriptValue * Script_IntValue(ScriptValue * scriptValue, int * intPtr)
 {
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t * var = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(scriptValue));
+  int32_t * var = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t aiStack_18 [2];

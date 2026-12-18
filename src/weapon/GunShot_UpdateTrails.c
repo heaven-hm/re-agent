@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_UpdateTrails
  * Module    : weapon
- * Signature : void GunShot_UpdateTrails(GunShot * s)
+ * Signature : void GunShot_UpdateTrails(GunShot * gunShot)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void GunShot_UpdateTrails(GunShot * s)
+void GunShot_UpdateTrails(GunShot * gunShot)
 {
-  rt_native_method_enter(0x0047C560u, "GunShot_UpdateTrails", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x0047C560u, "GunShot_UpdateTrails", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunShot)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunShot)))));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Contact_Classify
  * Module    : physics
- * Signature : int Contact_Classify(const float * n, Body * b, const float * r, const Matrix * m, float * arg5)
+ * Signature : int Contact_Classify(const float * floatPtr, Body * body, const float * floatPtr2, const Matrix * matrix2, float * floatPtr3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "physics.h"
 
-int Contact_Classify(const float * n, Body * b, const float * r, const Matrix * m, float * arg5)
+int Contact_Classify(const float * floatPtr, Body * body, const float * floatPtr2, const Matrix * matrix2, float * floatPtr3)
 {
-  float * num = (float *)igi_ptr((uintptr_t)(n));
-  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(b));
-  uint32_t result = (uint32_t)igi_guest_addr((const void *)(r));
-  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(m));
-  float * dot = (float *)igi_ptr((uintptr_t)(arg5));
+  float * num = (float *)igi_ptr((uintptr_t)(floatPtr));
+  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(body));
+  uint32_t result = (uint32_t)igi_guest_addr((const void *)(floatPtr2));
+  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(matrix2));
+  float * dot = (float *)igi_ptr((uintptr_t)(floatPtr3));
   float floatValue1;
   uint32_t uintValue2;
   float localVar_c;

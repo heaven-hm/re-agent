@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PushFloat
  * Module    : qtask
- * Signature : void Qvm_PushFloat(Qvm * vm, float v)
+ * Signature : void Qvm_PushFloat(Qvm * qvm, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void Qvm_PushFloat(Qvm * vm, float v)
+void Qvm_PushFloat(Qvm * qvm, float floatValue)
 {
-  int32_t virtualMachine = (int32_t)igi_guest_addr((const void *)(vm));
-  uint32_t value = (uint32_t)(v);
+  int32_t virtualMachine = (int32_t)igi_guest_addr((const void *)(qvm));
+  uint32_t value = (uint32_t)(floatValue);
   int32_t intValue1;
 
   intValue1 = *(int32_t *)(virtualMachine + 0x1c) + -1;

@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_RemoveDrop
  * Module    : fx
- * Signature : void RainObj_RemoveDrop(RainObj * r, int i)
+ * Signature : void RainObj_RemoveDrop(RainObj * rainObj, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "fx.h"
 
-void RainObj_RemoveDrop(RainObj * r, int i)
+void RainObj_RemoveDrop(RainObj * rainObj, int intValue)
 {
-  rt_native_method_enter(0x004F7120u, "RainObj_RemoveDrop", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)), (uint64_t)(uint32_t)(i));
-  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
-  int32_t index = (int32_t)(i);
+  rt_native_method_enter(0x004F7120u, "RainObj_RemoveDrop", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rainObj)), (uint64_t)(uint32_t)(intValue));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainObj)))));
+  int32_t index = (int32_t)(intValue);
   int32_t intValue1;
   uint32_t uintValue2;
 

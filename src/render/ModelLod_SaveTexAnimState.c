@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_SaveTexAnimState
  * Module    : render
- * Signature : void ModelLod_SaveTexAnimState(ModelLod * l, int * arg2)
+ * Signature : void ModelLod_SaveTexAnimState(ModelLod * modelLod, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "render.h"
 
-void ModelLod_SaveTexAnimState(ModelLod * l, int * arg2)
+void ModelLod_SaveTexAnimState(ModelLod * modelLod, int * intPtr)
 {
-  rt_native_method_enter(0x004D0E60u, "ModelLod_SaveTexAnimState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004D0E60u, "ModelLod_SaveTexAnimState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modelLod)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelLod)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   uint32_t * uintPtr1;
   int32_t intValue2;
   int32_t intValue3;

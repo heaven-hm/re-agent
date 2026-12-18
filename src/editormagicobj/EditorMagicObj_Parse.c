@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Parse
  * Module    : editormagicobj
- * Signature : void EditorMagicObj_Parse(EditorMagicObj * o, MagicParse * p)
+ * Signature : void EditorMagicObj_Parse(EditorMagicObj * editorMagicObj, MagicParse * magicParse)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "editormagicobj.h"
 
-void EditorMagicObj_Parse(EditorMagicObj * o, MagicParse * p)
+void EditorMagicObj_Parse(EditorMagicObj * editorMagicObj, MagicParse * magicParse)
 {
-  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
-  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(editorMagicObj));
+  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(magicParse));
   int32_t intValue1;
   float * floatPtr2;
   float argInt;

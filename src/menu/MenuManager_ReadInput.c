@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_ReadInput
  * Module    : menu
- * Signature : void MenuManager_ReadInput(MenuManager * mm)
+ * Signature : void MenuManager_ReadInput(MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuManager_ReadInput(MenuManager * mm)
+void MenuManager_ReadInput(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00418580u, "MenuManager_ReadInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mm)));
-  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
+  rt_native_method_enter(0x00418580u, "MenuManager_ReadInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   int32_t count;
   uint32_t uintValue2;
   int32_t intValue3;

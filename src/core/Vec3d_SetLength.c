@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_SetLength
  * Module    : core
- * Signature : void Vec3d_SetLength(Vec3d * v, double len)
+ * Signature : void Vec3d_SetLength(Vec3d * vec3D, double len)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Vec3d_SetLength(Vec3d * v, double len)
+void Vec3d_SetLength(Vec3d * vec3D, double len)
 {
-  double * vector = (double *)igi_ptr((uintptr_t)(v));
+  double * vector = (double *)igi_ptr((uintptr_t)(vec3D));
   double length = (double)(len);
   long double floatValue1;
 

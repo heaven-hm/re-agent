@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Play
  * Module    : sound
- * Signature : void SoundDefGraph_Play(SoundDefGraph * s, SoundPlayArg * a)
+ * Signature : void SoundDefGraph_Play(SoundDefGraph * soundDefGraph, SoundPlayArg * soundPlayArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_Play(SoundDefGraph * s, SoundPlayArg * a)
+void SoundDefGraph_Play(SoundDefGraph * soundDefGraph, SoundPlayArg * soundPlayArg)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(soundDefGraph));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(soundPlayArg));
   float floatValue1;
   uint32_t pos;
   long double floatValue3;

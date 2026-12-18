@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLightReflector_Create
  * Module    : world
- * Signature : void AlarmLightReflector_Create(Reflector * t, MagicCreateArg * a)
+ * Signature : void AlarmLightReflector_Create(Reflector * reflector, MagicCreateArg * magicCreateArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void AlarmLightReflector_Create(Reflector * t, MagicCreateArg * a)
+void AlarmLightReflector_Create(Reflector * reflector, MagicCreateArg * magicCreateArg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(reflector));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(magicCreateArg));
   float floatValue1;
   uint32_t uintValue2;
   int32_t find;

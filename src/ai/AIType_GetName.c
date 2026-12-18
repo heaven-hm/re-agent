@@ -3,7 +3,7 @@
  *
  * Name      : AIType_GetName
  * Module    : ai
- * Signature : const char * AIType_GetName(int arg1)
+ * Signature : const char * AIType_GetName(int type)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "ai.h"
 
-const char * AIType_GetName(int arg1)
+#define AI_TYPE_NAME_TABLE_BASE 0x0053C9C0u
+
+const char * AIType_GetName(int type)
 {
-  rt_native_method_enter(0x00452910u, "AIType_GetName", 1u, (uint64_t)(uint32_t)(arg1));
-  int32_t type = (int32_t)(arg1);
-  return (const char *)((&globalPointer_string_AITYPE_RPG_0053c9c0)[type]);
+  rt_native_method_enter(0x00452910u, "AIType_GetName", 1u, (uint64_t)(uint32_t)(type));
+  uint32_t nameAddress = *((uint32_t *)igi_ptr((uintptr_t)(AI_TYPE_NAME_TABLE_BASE + (uint32_t)type * 4u)));
+  return (const char *)igi_ptr((uintptr_t)(nameAddress));
 
 }

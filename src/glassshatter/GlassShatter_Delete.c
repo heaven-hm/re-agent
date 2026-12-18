@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_Delete
  * Module    : glassshatter
- * Signature : void GlassShatter_Delete(GlassShatter * g)
+ * Signature : void GlassShatter_Delete(GlassShatter * glassShatter)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "glassshatter.h"
 
-void GlassShatter_Delete(GlassShatter * g)
+void GlassShatter_Delete(GlassShatter * glassShatter)
 {
-  rt_native_method_enter(0x0044A1A0u, "GlassShatter_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  rt_native_method_enter(0x0044A1A0u, "GlassShatter_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(glassShatter)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((glassShatter)))));
   Task_Delete(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((group + 0x2b040)))))))));
   return;
 

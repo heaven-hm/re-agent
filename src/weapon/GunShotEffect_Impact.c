@@ -3,7 +3,7 @@
  *
  * Name      : GunShotEffect_Impact
  * Module    : weapon
- * Signature : void GunShotEffect_Impact(void * t, ImpactArg * a)
+ * Signature : void GunShotEffect_Impact(void * dataPtr, ImpactArg * impactArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void GunShotEffect_Impact(void * t, ImpactArg * a)
+void GunShotEffect_Impact(void * dataPtr, ImpactArg * impactArg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
-  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(impactArg));
   float floatValue1;
   int32_t * ptrVal2;
   char * charPtr3;

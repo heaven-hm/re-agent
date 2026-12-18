@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Delete
  * Module    : ambientarea
- * Signature : void AmbientArea_Delete(AmbientArea * a)
+ * Signature : void AmbientArea_Delete(AmbientArea * ambientArea)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ambientarea.h"
 
-void AmbientArea_Delete(AmbientArea * a)
+void AmbientArea_Delete(AmbientArea * ambientArea)
 {
-  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ambientArea)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x1b8)))) != 0) {
     TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x1b8))))));
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Game_SetPaused
  * Module    : core
- * Signature : void Game_SetPaused(char on)
+ * Signature : void Game_SetPaused(char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Game_SetPaused(char on)
+void Game_SetPaused(char character)
 {
-  uint32_t enabled = (uint32_t)(on);
+  uint32_t enabled = (uint32_t)(character);
   *((uint8_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe0)))) = enabled;
   return;
 

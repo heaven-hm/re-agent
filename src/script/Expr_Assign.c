@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Assign
  * Module    : script
- * Signature : void Expr_Assign(Expr * e, ScriptSymbol * arg2)
+ * Signature : void Expr_Assign(Expr * expr, ScriptSymbol * scriptSymbol)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void Expr_Assign(Expr * e, ScriptSymbol * arg2)
+void Expr_Assign(Expr * expr, ScriptSymbol * scriptSymbol)
 {
-  uint32_t entry = (uint32_t)igi_guest_addr((const void *)(e));
-  int32_t sym = (int32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t entry = (uint32_t)igi_guest_addr((const void *)(expr));
+  int32_t sym = (int32_t)igi_guest_addr((const void *)(scriptSymbol));
   int32_t intValue1;
   uint8_t uintValue2;
   uint16_t uintValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : SpotLightObj_GetInfo
  * Module    : misc
- * Signature : void SpotLightObj_GetInfo(SpotLightObj * l, LightInfo * arg2)
+ * Signature : void SpotLightObj_GetInfo(SpotLightObj * spotLightObj, LightInfo * lightInfo)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void SpotLightObj_GetInfo(SpotLightObj * l, LightInfo * arg2)
+void SpotLightObj_GetInfo(SpotLightObj * spotLightObj, LightInfo * lightInfo)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t length = (int32_t)igi_guest_addr((const void *)(spotLightObj));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(lightInfo));
   char * charPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;

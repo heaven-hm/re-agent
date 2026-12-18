@@ -3,7 +3,7 @@
  *
  * Name      : Car_Control
  * Module    : vehicle
- * Signature : void Car_Control(Car * o, CarControlArg * arg2)
+ * Signature : void Car_Control(Car * car, CarControlArg * carControlArg)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Car_Control(Car * o, CarControlArg * arg2)
+void Car_Control(Car * car, CarControlArg * carControlArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(car));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(carControlArg));
   float floatValue1;
   int32_t * ptrVal2;
   uint32_t world;

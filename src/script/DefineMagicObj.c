@@ -3,7 +3,7 @@
  *
  * Name      : DefineMagicObj
  * Module    : script
- * Signature : MagicScriptValue * DefineMagicObj(MagicScriptValue * ret, void * arg2, void * arg3)
+ * Signature : MagicScriptValue * DefineMagicObj(MagicScriptValue * ret, void * dataPtr, void * dataPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-MagicScriptValue * DefineMagicObj(MagicScriptValue * ret, void * arg2, void * arg3)
+MagicScriptValue * DefineMagicObj(MagicScriptValue * ret, void * dataPtr, void * dataPtr2)
 {
   uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
-  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint16_t argInt;

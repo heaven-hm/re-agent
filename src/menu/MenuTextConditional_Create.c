@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_Create
  * Module    : menu
- * Signature : void MenuTextConditional_Create(MenuTextConditional * mt, void * arg)
+ * Signature : void MenuTextConditional_Create(MenuTextConditional * menuTextConditional, void * arg)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuTextConditional_Create(MenuTextConditional * mt, void * arg)
+void MenuTextConditional_Create(MenuTextConditional * menuTextConditional, void * arg)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(mt));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(menuTextConditional));
   uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(arg));
   uint32_t type;
 

@@ -3,7 +3,7 @@
  *
  * Name      : CarDoor_ParseArgs
  * Module    : vehicle
- * Signature : void CarDoor_ParseArgs(void * arg1, PartScriptArg * a)
+ * Signature : void CarDoor_ParseArgs(void * dataPtr, PartScriptArg * partScriptArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void CarDoor_ParseArgs(void * arg1, PartScriptArg * a)
+void CarDoor_ParseArgs(void * dataPtr, PartScriptArg * partScriptArg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(partScriptArg));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t argInt;

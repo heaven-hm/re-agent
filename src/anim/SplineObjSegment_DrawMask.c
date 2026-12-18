@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_DrawMask
  * Module    : anim
- * Signature : void SplineObjSegment_DrawMask(SplineObjSegment * o, CellMaskDrawArg * arg2)
+ * Signature : void SplineObjSegment_DrawMask(SplineObjSegment * splineObjSegment, CellMaskDrawArg * cellMaskDrawArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void SplineObjSegment_DrawMask(SplineObjSegment * o, CellMaskDrawArg * arg2)
+void SplineObjSegment_DrawMask(SplineObjSegment * splineObjSegment, CellMaskDrawArg * cellMaskDrawArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * view = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(splineObjSegment));
+  uint32_t * view = (uint32_t *)igi_ptr((uintptr_t)(cellMaskDrawArg));
   int32_t intValue1;
   float * floatPtr2;
   float * floatPtr3;

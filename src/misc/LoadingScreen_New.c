@@ -3,7 +3,7 @@
  *
  * Name      : LoadingScreen_New
  * Module    : misc
- * Signature : LoadingScreen * LoadingScreen_New(int arg1)
+ * Signature : LoadingScreen * LoadingScreen_New(int intValue)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-LoadingScreen * LoadingScreen_New(int arg1)
+LoadingScreen * LoadingScreen_New(int intValue)
 {
-  uint32_t steps = (uint32_t)(arg1);
+  uint32_t steps = (uint32_t)(intValue);
   uint32_t * alloc;
   int32_t mode;
   uint32_t mode2;

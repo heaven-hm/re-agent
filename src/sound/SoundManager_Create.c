@@ -3,7 +3,7 @@
  *
  * Name      : SoundManager_Create
  * Module    : sound
- * Signature : void SoundManager_Create(SoundManager * m)
+ * Signature : void SoundManager_Create(SoundManager * manager)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
 
-void SoundManager_Create(SoundManager * m)
+void SoundManager_Create(SoundManager * manager)
 {
-  rt_native_method_enter(0x0051C090u, "SoundManager_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(m)));
-  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((matrix + 0x20)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x40)))) = 0;
+  rt_native_method_enter(0x0051C090u, "SoundManager_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(manager)));
+  GuestSoundManager *self = (GuestSoundManager *)igi_ptr((uintptr_t)(manager));
+  self->name[0] = 0;
+  self->sound = 0;
   return;
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Run
  * Module    : ambientarea
- * Signature : void AmbientArea_Run(AmbientArea * a)
+ * Signature : void AmbientArea_Run(AmbientArea * ambientArea)
  * Evidence  : CFG gate PASS, structural score 0.818, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ambientarea.h"
 
-void AmbientArea_Run(AmbientArea * a)
+void AmbientArea_Run(AmbientArea * ambientArea)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(ambientArea));
   int32_t * ptrVal1;
   double doubleValue2;
   double doubleValue3;

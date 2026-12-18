@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_Copy
  * Module    : anim
- * Signature : void AnimData_Copy(AnimTask * t, AnimData ** arg2)
+ * Signature : void AnimData_Copy(AnimTask * animTask, AnimData ** animDataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void AnimData_Copy(AnimTask * t, AnimData ** arg2)
+void AnimData_Copy(AnimTask * animTask, AnimData ** animDataPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(animTask));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(animDataPtr));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

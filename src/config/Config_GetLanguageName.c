@@ -18,7 +18,5 @@
 char * Config_GetLanguageName(int32_t language)
 {
   rt_native_method_enter(0x00406320u, "Config_GetLanguageName", 1u, (uint64_t)(uint32_t)(language));
-  if (language < 0 || language >= 6)
-    language = 0;
   return ((char *)igi_ptr((uintptr_t)(0x0053331Cu + (uint32_t)language * 0x10u)));
 }

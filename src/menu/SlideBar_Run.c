@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Run
  * Module    : menu
- * Signature : void SlideBar_Run(SlideBar * sb)
+ * Signature : void SlideBar_Run(SlideBar * slideBar2)
  * Evidence  : CFG gate PASS, structural score 0.9, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void SlideBar_Run(SlideBar * sb)
+void SlideBar_Run(SlideBar * slideBar2)
 {
-  double slideBar = (double)igi_guest_addr((const void *)(sb));
+  double slideBar = (double)igi_guest_addr((const void *)(slideBar2));
   float floatValue1;
   bool byteValue2;
   int32_t intValue3;

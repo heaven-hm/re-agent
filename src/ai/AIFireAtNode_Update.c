@@ -3,7 +3,7 @@
  *
  * Name      : AIFireAtNode_Update
  * Module    : ai
- * Signature : void AIFireAtNode_Update(HumanAI * ai, AIAction * a)
+ * Signature : void AIFireAtNode_Update(HumanAI * humanAI, AIAction * aiAction)
  * Evidence  : CFG gate PASS, structural score 0.222, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIFireAtNode_Update(HumanAI * ai, AIAction * a)
+void AIFireAtNode_Update(HumanAI * humanAI, AIAction * aiAction)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(ai));
-  int32_t param2 = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(aiAction));
   int32_t intValue1;
   int32_t intValue2;
   char charValue3;

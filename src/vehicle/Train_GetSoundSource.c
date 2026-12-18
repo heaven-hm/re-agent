@@ -3,7 +3,7 @@
  *
  * Name      : Train_GetSoundSource
  * Module    : vehicle
- * Signature : void Train_GetSoundSource(Train * t, void ** msg)
+ * Signature : void Train_GetSoundSource(Train * train, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Train_GetSoundSource(Train * t, void ** msg)
+void Train_GetSoundSource(Train * train, void ** msg)
 {
-  rt_native_method_enter(0x0042B220u, "Train_GetSoundSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x0042B220u, "Train_GetSoundSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(train)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((train)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   message[1] = 0;
   *message = task + 0x20;

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_GetAmmoTextPos
  * Module    : weapon
- * Signature : void Gun_GetAmmoTextPos(float * x, float * y, Gun * g, Hud * arg4)
+ * Signature : void Gun_GetAmmoTextPos(float * floatPtr, float * floatPtr2, Gun * gun, Hud * hud2)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "weapon.h"
 
-void Gun_GetAmmoTextPos(float * x, float * y, Gun * g, Hud * arg4)
+void Gun_GetAmmoTextPos(float * floatPtr, float * floatPtr2, Gun * gun, Hud * hud2)
 {
-  float * coordX = (float *)igi_ptr((uintptr_t)(x));
-  float * coordY = (float *)igi_ptr((uintptr_t)(y));
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  int32_t hud = (int32_t)igi_guest_addr((const void *)(arg4));
+  float * coordX = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * coordY = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
+  int32_t hud = (int32_t)igi_guest_addr((const void *)(hud2));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetUnused50
  * Module    : core
- * Signature : void AppContext_SetUnused50(int v)
+ * Signature : void AppContext_SetUnused50(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void AppContext_SetUnused50(int v)
+void AppContext_SetUnused50(int intValue)
 {
-  rt_native_method_enter(0x0048F2A0u, "AppContext_SetUnused50", 1u, (uint64_t)(uint32_t)(v));
-  uint32_t value = (uint32_t)(v);
+  rt_native_method_enter(0x0048F2A0u, "AppContext_SetUnused50", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t value = (uint32_t)(intValue);
   _globalData_005c8c10 = value;
   return;
 

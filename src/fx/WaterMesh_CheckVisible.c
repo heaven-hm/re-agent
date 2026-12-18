@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_CheckVisible
  * Module    : fx
- * Signature : void WaterMesh_CheckVisible(WaterMesh * w, WaterNode * n)
+ * Signature : void WaterMesh_CheckVisible(WaterMesh * waterMesh, WaterNode * waterNode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void WaterMesh_CheckVisible(WaterMesh * w, WaterNode * n)
+void WaterMesh_CheckVisible(WaterMesh * waterMesh, WaterNode * waterNode)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  double * num = (double *)igi_ptr((uintptr_t)(n));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waterMesh));
+  double * num = (double *)igi_ptr((uintptr_t)(waterNode));
   float floatValue1;
   long double floatValue2;
   float localVar_24;

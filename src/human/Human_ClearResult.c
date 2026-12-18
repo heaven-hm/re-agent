@@ -3,7 +3,7 @@
  *
  * Name      : Human_ClearResult
  * Module    : human
- * Signature : void Human_ClearResult(void * arg1, char * arg2)
+ * Signature : void Human_ClearResult(void * task, char * result)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void Human_ClearResult(void * arg1, char * arg2)
+void Human_ClearResult(void * task, char * result)
 {
-  rt_native_method_enter(0x0045E3D0u, "Human_ClearResult", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x0045E3D0u, "Human_ClearResult", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(result)));
+  uint8_t *out = (uint8_t *)igi_ptr((uintptr_t)(result));
+  (void)task;
   *out = 0;
   return;
 

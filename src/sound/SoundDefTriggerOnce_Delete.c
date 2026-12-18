@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Delete
  * Module    : sound
- * Signature : void SoundDefTriggerOnce_Delete(SoundDefTriggerOnce * s)
+ * Signature : void SoundDefTriggerOnce_Delete(SoundDefTriggerOnce * soundDef)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
 
-void SoundDefTriggerOnce_Delete(SoundDefTriggerOnce * s)
+void SoundDefTriggerOnce_Delete(SoundDefTriggerOnce * soundDef)
 {
-  rt_native_method_enter(0x004E9B60u, "SoundDefTriggerOnce_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  if (*((char *)igi_ptr((uintptr_t)((text + 0xe2)))) == '\0') {
-    Sound_RemoveTask(((void *)igi_ptr((uintptr_t)((text)))));
+  rt_native_method_enter(0x004E9B60u, "SoundDefTriggerOnce_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDef)));
+  GuestSoundDefTriggerOnce *self = (GuestSoundDefTriggerOnce *)igi_ptr((uintptr_t)(soundDef));
+  if (self->isDef == 0) {
+    Sound_RemoveTask(((void *)igi_ptr((uintptr_t)(self))));
   }
   return;
 

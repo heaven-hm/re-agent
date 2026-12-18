@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_SetMode
  * Module    : d3d
- * Signature : void Direct3D_SetMode(DisplayMode * arg1)
+ * Signature : void Direct3D_SetMode(DisplayMode * displayMode)
  * Evidence  : CFG gate PASS, structural score 0.688, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "d3d.h"
 
-void Direct3D_SetMode(DisplayMode * arg1)
+void Direct3D_SetMode(DisplayMode * displayMode)
 {
-  uint32_t * mode = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * mode = (uint32_t *)igi_ptr((uintptr_t)(displayMode));
   char charValue1;
   int32_t fullscreen;
   uint32_t * mode2;

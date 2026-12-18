@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Move
  * Module    : editormagicobj
- * Signature : void EditorMagicObj_Move(EditorMagicObj * o, MagicMove * mv)
+ * Signature : void EditorMagicObj_Move(EditorMagicObj * editorMagicObj, MagicMove * magicMove)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "editormagicobj.h"
 
-void EditorMagicObj_Move(EditorMagicObj * o, MagicMove * mv)
+void EditorMagicObj_Move(EditorMagicObj * editorMagicObj, MagicMove * magicMove)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(mv));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(editorMagicObj));
+  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(magicMove));
   float floatValue1;
   float floatValue2;
   uint32_t type;

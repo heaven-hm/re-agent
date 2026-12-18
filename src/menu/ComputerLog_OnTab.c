@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_OnTab
  * Module    : menu
- * Signature : void ComputerLog_OnTab(ComputerItem * arg1, int * id)
+ * Signature : void ComputerLog_OnTab(ComputerItem * computerItem, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void ComputerLog_OnTab(ComputerItem * arg1, int * id)
+void ComputerLog_OnTab(ComputerItem * computerItem, int * intPtr)
 {
-  rt_native_method_enter(0x00468B00u, "ComputerLog_OnTab", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(id)));
-  uint32_t item = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(id));
+  rt_native_method_enter(0x00468B00u, "ComputerLog_OnTab", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t item = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerItem)))));
+  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   uint32_t pressed;
 
   pressed = ComputerMenu_GetPressed();

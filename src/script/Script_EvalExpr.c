@@ -3,7 +3,7 @@
  *
  * Name      : Script_EvalExpr
  * Module    : script
- * Signature : int Script_EvalExpr(const char * arg1)
+ * Signature : int Script_EvalExpr(const char * text2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-int Script_EvalExpr(const char * arg1)
+int Script_EvalExpr(const char * text2)
 {
-  char * text = (char *)igi_ptr((uintptr_t)(arg1));
+  char * text = (char *)igi_ptr((uintptr_t)(text2));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;

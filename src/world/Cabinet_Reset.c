@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Reset
  * Module    : world
- * Signature : void Cabinet_Reset(Cabinet * c)
+ * Signature : void Cabinet_Reset(Cabinet * cabinet)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void Cabinet_Reset(Cabinet * c)
+void Cabinet_Reset(Cabinet * cabinet)
 {
-  rt_native_method_enter(0x00444BA0u, "Cabinet_Reset", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11e)))) = 1;
-  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x130)))) = 1;
+  rt_native_method_enter(0x00444BA0u, "Cabinet_Reset", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cabinet)));
+  GuestCabinet *self = (GuestCabinet *)igi_ptr((uintptr_t)(cabinet));
+  self->reset = 1;
+  self->moving = 1;
   return;
 
 }

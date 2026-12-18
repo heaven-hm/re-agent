@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Changed
  * Module    : editvariable
- * Signature : void EditVariable_Changed(EditVariable * v)
+ * Signature : void EditVariable_Changed(EditVariable * editVariable)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "editvariable.h"
 
-void EditVariable_Changed(EditVariable * v)
+void EditVariable_Changed(EditVariable * editVariable)
 {
-  rt_native_method_enter(0x00488AA0u, "EditVariable_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  rt_native_method_enter(0x00488AA0u, "EditVariable_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(editVariable)));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((editVariable)))));
   VarString_Bind(((VarString *)igi_ptr((uintptr_t)((vector + 0x38)))), ((Task *)igi_ptr((uintptr_t)((vector)))));
   VarString_Bind(((VarString *)igi_ptr((uintptr_t)((vector + 0x88)))), ((Task *)igi_ptr((uintptr_t)((vector)))));
   return;

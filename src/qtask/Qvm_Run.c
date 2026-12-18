@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_Run
  * Module    : qtask
- * Signature : int Qvm_Run(Qvm * vm)
+ * Signature : int Qvm_Run(Qvm * qvm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-int Qvm_Run(Qvm * vm)
+int Qvm_Run(Qvm * qvm)
 {
-  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(qvm));
   char * charPtr1;
 
   virtualMachine[5] = 0;

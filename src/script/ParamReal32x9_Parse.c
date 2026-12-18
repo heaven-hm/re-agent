@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x9_Parse
  * Module    : script
- * Signature : void ParamReal32x9_Parse(float * m, ParamCursor * c)
+ * Signature : void ParamReal32x9_Parse(float * floatPtr, ParamCursor * paramCursor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void ParamReal32x9_Parse(float * m, ParamCursor * c)
+void ParamReal32x9_Parse(float * floatPtr, ParamCursor * paramCursor)
 {
-  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(m));
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(floatPtr));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   int32_t intValue1;
   long double argReal;
   long double argReal2;

@@ -3,7 +3,7 @@
  *
  * Name      : List_RemHead
  * Module    : list
- * Signature : Node * List_RemHead(List * arg1)
+ * Signature : Node * List_RemHead(List * list2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "list.h"
 
-Node * List_RemHead(List * arg1)
+Node * List_RemHead(List * list2)
 {
-  int32_t * list = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * list = (int32_t *)igi_ptr((uintptr_t)(list2));
   int32_t * ptrVal1;
   int32_t intValue2;
 

@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_SetTransform
  * Module    : fx
- * Signature : void BackgroundFX_SetTransform(BgTransform * t, float arg2, float arg3, float tx, float ty)
+ * Signature : void BackgroundFX_SetTransform(BgTransform * bgTransform, float floatValue, float floatValue3, float floatValue4, float floatValue5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void BackgroundFX_SetTransform(BgTransform * t, float arg2, float arg3, float tx, float ty)
+void BackgroundFX_SetTransform(BgTransform * bgTransform, float floatValue, float floatValue3, float floatValue4, float floatValue5)
 {
-  float * task = (float *)igi_ptr((uintptr_t)(t));
-  double angle = (double)(arg2);
-  double scale = (double)(arg3);
-  double texture = (double)(tx);
-  double typeValue = (double)(ty);
+  float * task = (float *)igi_ptr((uintptr_t)(bgTransform));
+  double angle = (double)(floatValue);
+  double scale = (double)(floatValue3);
+  double texture = (double)(floatValue4);
+  double typeValue = (double)(floatValue5);
   long double floatValue1;
   long double floatValue2;
 

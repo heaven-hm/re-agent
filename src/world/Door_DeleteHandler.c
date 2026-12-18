@@ -3,7 +3,7 @@
  *
  * Name      : Door_DeleteHandler
  * Module    : world
- * Signature : void Door_DeleteHandler(Door * d)
+ * Signature : void Door_DeleteHandler(Door * door)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "world.h"
 
-void Door_DeleteHandler(Door * d)
+void Door_DeleteHandler(Door * door)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(door));
   uint32_t taskList0;
   int32_t deactivateEvent;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(d));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(door));
   if (*(int32_t *)(data + 0xe8) != 0) {
     Task_Delete((Task *)(uintptr_t)(*(int32_t *)(data + 0xe8)));
   }

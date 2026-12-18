@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_Create
  * Module    : anim
- * Signature : void SplinePathNode_Create(SplinePathNode * n)
+ * Signature : void SplinePathNode_Create(SplinePathNode * splinePathNode)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplinePathNode_Create(SplinePathNode * n)
+void SplinePathNode_Create(SplinePathNode * splinePathNode)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  int32_t num = (int32_t)igi_guest_addr((const void *)(splinePathNode));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

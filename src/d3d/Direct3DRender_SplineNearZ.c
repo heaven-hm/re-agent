@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_SplineNearZ
  * Module    : d3d
- * Signature : void Direct3DRender_SplineNearZ(ModelObj * o, NearZQuery * q)
+ * Signature : void Direct3DRender_SplineNearZ(ModelObj * modelObj, NearZQuery * nearZQuery)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_SplineNearZ(ModelObj * o, NearZQuery * q)
+void Direct3DRender_SplineNearZ(ModelObj * modelObj, NearZQuery * nearZQuery)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(modelObj));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(nearZQuery));
   uint32_t _stackF_70;
   int64_t longValue1;
   float floatValue2;

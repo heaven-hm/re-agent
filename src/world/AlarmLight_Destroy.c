@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Destroy
  * Module    : world
- * Signature : void AlarmLight_Destroy(AlarmLight * al)
+ * Signature : void AlarmLight_Destroy(AlarmLight * alarmLight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void AlarmLight_Destroy(AlarmLight * al)
+void AlarmLight_Destroy(AlarmLight * alarmLight)
 {
-  int32_t alphaAngle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((al)))));
+  int32_t alphaAngle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((alarmLight)))));
   uint32_t find;
 
   if (*((char *)igi_ptr((uintptr_t)((alphaAngle + 0x1a1)))) == '\0') {

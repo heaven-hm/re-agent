@@ -3,7 +3,7 @@
  *
  * Name      : Random_Float
  * Module    : misc
- * Signature : long double Random_Float(Random * r)
+ * Signature : long double Random_Float(Random * random)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-long double Random_Float(Random * r)
+long double Random_Float(Random * random)
 {
-  uint32_t * randomState = (uint32_t *)igi_ptr((uintptr_t)(r));
+  uint32_t * randomState = (uint32_t *)igi_ptr((uintptr_t)(random));
   uint32_t uintValue1;
 
   uintValue1 = randomState[2] ^ *randomState >> 7;

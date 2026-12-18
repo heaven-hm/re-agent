@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_IsA
  * Module    : qtask
- * Signature : char TaskType_IsA(uint16_t arg1, uint16_t arg2)
+ * Signature : char TaskType_IsA(uint16_t uint16Value, uint16_t uint16Value2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-char TaskType_IsA(uint16_t arg1, uint16_t arg2)
+char TaskType_IsA(uint16_t uint16Value, uint16_t uint16Value2)
 {
-  uint32_t type = (uint32_t)(arg1);
-  uint32_t base = (uint32_t)(arg2);
+  uint32_t type = (uint32_t)(uint16Value);
+  uint32_t base = (uint32_t)(uint16Value2);
   do {
     if (type == base) {
       return (char)(1);

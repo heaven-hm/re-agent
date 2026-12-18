@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_PrevHuman
  * Module    : human
- * Signature : void HumanCamera_PrevHuman(HumanCamera * c)
+ * Signature : void HumanCamera_PrevHuman(HumanCamera * humanCamera)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanCamera_PrevHuman(HumanCamera * c)
+void HumanCamera_PrevHuman(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : MagicObjLoad
  * Module    : object
- * Signature : void MagicObjLoad(const char * arg1)
+ * Signature : void MagicObjLoad(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void MagicObjLoad(const char * arg1)
+void MagicObjLoad(const char * text)
 {
-  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   File_ScanDir(path,MagicObj_LoadDirEntry,0);
   return;
 

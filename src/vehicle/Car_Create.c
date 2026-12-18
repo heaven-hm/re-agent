@@ -3,7 +3,7 @@
  *
  * Name      : Car_Create
  * Module    : vehicle
- * Signature : void Car_Create(Car * o)
+ * Signature : void Car_Create(Car * car)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-void Car_Create(Car * o)
+void Car_Create(Car * car)
 {
-  rt_native_method_enter(0x0042E160u, "Car_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)));
-  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  rt_native_method_enter(0x0042E160u, "Car_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(car)));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car)))));
   uint32_t taskList3;
 
   Car_Reset(((Car *)igi_ptr((uintptr_t)((object)))));
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList3)))))))), ((void *)igi_ptr((uintptr_t)((o)))));
+  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList3)))))))), ((void *)igi_ptr((uintptr_t)((car)))));
   return;
 
 }

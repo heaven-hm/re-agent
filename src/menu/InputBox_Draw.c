@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Draw
  * Module    : menu
- * Signature : void InputBox_Draw(InputBox * ib)
+ * Signature : void InputBox_Draw(InputBox * inputBox)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void InputBox_Draw(InputBox * ib)
+void InputBox_Draw(InputBox * inputBox)
 {
-  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(inputBox));
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Building_WorldAdd
  * Module    : world
- * Signature : void Building_WorldAdd(Building * b, int * arg2)
+ * Signature : void Building_WorldAdd(Building * building, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void Building_WorldAdd(Building * b, int * arg2)
+void Building_WorldAdd(Building * building, int * intPtr)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(building));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(intPtr));
   float floatValue1;
   int32_t * ptrVal2;
   uint32_t event0;

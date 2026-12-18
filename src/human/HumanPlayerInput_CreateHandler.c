@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_CreateHandler
  * Module    : human
- * Signature : void HumanPlayerInput_CreateHandler(HumanPlayerInput * t)
+ * Signature : void HumanPlayerInput_CreateHandler(HumanPlayerInput * humanPlayerInput)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayerInput_CreateHandler(HumanPlayerInput * t)
+void HumanPlayerInput_CreateHandler(HumanPlayerInput * humanPlayerInput)
 {
-  rt_native_method_enter(0x0045DCB0u, "HumanPlayerInput_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x0045DCB0u, "HumanPlayerInput_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerInput)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerInput)))));
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x80)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x81)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x82)))) = 0;

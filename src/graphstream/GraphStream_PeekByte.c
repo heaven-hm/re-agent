@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_PeekByte
  * Module    : graphstream
- * Signature : int GraphStream_PeekByte(GraphStream * s)
+ * Signature : int GraphStream_PeekByte(GraphStream * graphStream)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "graphstream.h"
 
-int GraphStream_PeekByte(GraphStream * s)
+int GraphStream_PeekByte(GraphStream * graphStream)
 {
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(graphStream));
   uint32_t uintValue1;
 
   uintValue1 = text;

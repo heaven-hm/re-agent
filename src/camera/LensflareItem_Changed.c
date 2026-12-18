@@ -3,7 +3,7 @@
  *
  * Name      : LensflareItem_Changed
  * Module    : camera
- * Signature : void LensflareItem_Changed(LensflareItem * it)
+ * Signature : void LensflareItem_Changed(LensflareItem * item)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,24 +14,30 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
-void LensflareItem_Changed(LensflareItem * it)
+#define LENSFLARE_TEXTURE_COUNT 10
+#define LENSFLARE_TEXTURE_STRIDE 0x24u
+#define LENSFLARE_TEXTURE_USED_BASE 0x00BA1E20u
+#define LENSFLARE_TEXTURES_BASE 0x00BA1E60u
+
+void LensflareItem_Changed(LensflareItem * item)
 {
-  rt_native_method_enter(0x00520E80u, "LensflareItem_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(it)));
-  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
-  int32_t intValue1;
-
-  if (9 < *((int32_t *)igi_ptr((uintptr_t)((item + 0x3c))))) {
-    *((uint32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) = 9;
+  rt_native_method_enter(0x00520E80u, "LensflareItem_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(item)));
+  GuestLensflareItem *self = (GuestLensflareItem *)igi_ptr((uintptr_t)(item));
+  int32_t index = self->textureIndex;
+  uint32_t texture = 0;
+  if (index >= LENSFLARE_TEXTURE_COUNT) {
+    index = LENSFLARE_TEXTURE_COUNT - 1;
   }
-  intValue1 = 0;
-  if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) < 0) {
-    *((uint32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) = 0;
+  if (index < 0) {
+    index = 0;
   }
-  if ((&globalData_00ba1e20)[*((int32_t *)igi_ptr((uintptr_t)((item + 0x3c))))] != 0) {
-    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((item + 0x3c)))) * 0x24 + 0xba1e60;
+  self->textureIndex = index;
+  if (*((int32_t *)igi_ptr((uintptr_t)(LENSFLARE_TEXTURE_USED_BASE + (uint32_t)index * 4u))) != 0) {
+    texture = LENSFLARE_TEXTURES_BASE + (uint32_t)index * LENSFLARE_TEXTURE_STRIDE;
   }
-  *((int32_t *)igi_ptr((uintptr_t)((item + 0x38)))) = intValue1;
+  self->texture = texture;
   return;
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_MoveHandler
  * Module    : object
- * Signature : void MagicObj_MoveHandler(MagicObj * o, MagicMoveArg * arg2)
+ * Signature : void MagicObj_MoveHandler(MagicObj * magicObj, MagicMoveArg * magicMoveArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void MagicObj_MoveHandler(MagicObj * o, MagicMoveArg * arg2)
+void MagicObj_MoveHandler(MagicObj * magicObj, MagicMoveArg * magicMoveArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(magicObj));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(magicMoveArg));
   float floatValue1;
   float * floatPtr2;
   double * doublePtr3;

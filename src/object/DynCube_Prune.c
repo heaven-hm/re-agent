@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Prune
  * Module    : object
- * Signature : void DynCube_Prune(Terrain * t, DynCubeNode * node)
+ * Signature : void DynCube_Prune(Terrain * terrain, DynCubeNode * node)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void DynCube_Prune(Terrain * t, DynCubeNode * node)
+void DynCube_Prune(Terrain * terrain, DynCubeNode * node)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(terrain));
   int32_t param2 = (int32_t)igi_guest_addr((const void *)(node));
   int32_t intValue1;
   int32_t intValue2;

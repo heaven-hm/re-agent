@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_MeleeUpdate
  * Module    : human
- * Signature : void Soldier_MeleeUpdate(SoldierSM * sm, Soldier * h)
+ * Signature : void Soldier_MeleeUpdate(SoldierSM * soldierStateMachine, Soldier * soldier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Soldier_MeleeUpdate(SoldierSM * sm, Soldier * h)
+void Soldier_MeleeUpdate(SoldierSM * soldierStateMachine, Soldier * soldier)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(soldierStateMachine));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
   uint32_t uintValue1;
   int32_t intValue2;
   CodePointer * charPtr3;

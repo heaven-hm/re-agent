@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_InitGrid
  * Module    : camera
- * Signature : void BinocularOverlay_InitGrid(char * arg1, int n)
+ * Signature : void BinocularOverlay_InitGrid(char * text, int intValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_InitGrid(char * arg1, int n)
+void BinocularOverlay_InitGrid(char * text, int intValue)
 {
-  int32_t grid = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t num = (uint32_t)(n);
+  int32_t grid = (int32_t)igi_guest_addr((const void *)(text));
+  uint32_t num = (uint32_t)(intValue);
   uint32_t * uintPtr1;
   int32_t intValue2;
   int32_t intValue3;

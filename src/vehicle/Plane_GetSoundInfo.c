@@ -3,7 +3,7 @@
  *
  * Name      : Plane_GetSoundInfo
  * Module    : vehicle
- * Signature : void Plane_GetSoundInfo(Plane * p, void ** arg2)
+ * Signature : void Plane_GetSoundInfo(Plane * plane, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "vehicle.h"
 
-void Plane_GetSoundInfo(Plane * p, void ** arg2)
+void Plane_GetSoundInfo(Plane * plane, void ** dataPtr)
 {
-  rt_native_method_enter(0x00434A30u, "Plane_GetSoundInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00434A30u, "Plane_GetSoundInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(plane)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((plane)))));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   out[1] = 0;
   *out = param + 0x20;
   out[2] = *((int32_t *)igi_ptr((uintptr_t)((param + 0x828))));

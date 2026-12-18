@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_ParentOrientationCB
  * Module    : anim
- * Signature : int BoneObj_ParentOrientationCB(Quat * arg1, Bone * arg2, Bone * arg3)
+ * Signature : int BoneObj_ParentOrientationCB(Quat * quat, Bone * bone2, Bone * bone3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-int BoneObj_ParentOrientationCB(Quat * arg1, Bone * arg2, Bone * arg3)
+int BoneObj_ParentOrientationCB(Quat * quat, Bone * bone2, Bone * bone3)
 {
-  rt_native_method_enter(0x004D4780u, "BoneObj_ParentOrientationCB", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)));
-  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t bone = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  uint32_t self = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
+  rt_native_method_enter(0x004D4780u, "BoneObj_ParentOrientationCB", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(quat)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(bone2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(bone3)));
+  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((quat)))));
+  uint32_t bone = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bone2)))));
+  uint32_t self = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bone3)))));
   int32_t blendParent;
 
   blendParent = BoneObj_FindBlendParent(((Bone *)igi_ptr((uintptr_t)((self)))));

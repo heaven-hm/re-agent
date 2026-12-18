@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_NewAnimSource
  * Module    : anim
- * Signature : BlendSource * BoneObj_NewAnimSource(int arg1, int arg2, int id, unsigned int arg4)
+ * Signature : BlendSource * BoneObj_NewAnimSource(int intValue, int intValue2, int intValue3, unsigned int uintValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-BlendSource * BoneObj_NewAnimSource(int arg1, int arg2, int id, unsigned int arg4)
+BlendSource * BoneObj_NewAnimSource(int intValue, int intValue2, int intValue3, unsigned int uintValue)
 {
-  int32_t skel = (int32_t)(arg1);
-  uint32_t bone = (uint32_t)(arg2);
-  int32_t itemId = (int32_t)(id);
-  uint32_t flags = (uint32_t)(arg4);
+  int32_t skel = (int32_t)(intValue);
+  uint32_t bone = (uint32_t)(intValue2);
+  int32_t itemId = (int32_t)(intValue3);
+  uint32_t flags = (uint32_t)(uintValue);
   uint32_t uintValue1;
   uint32_t allocBlendSource;
   uint32_t allocAnimInst;

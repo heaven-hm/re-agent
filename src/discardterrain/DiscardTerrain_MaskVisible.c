@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_MaskVisible
  * Module    : discardterrain
- * Signature : uint32_t DiscardTerrain_MaskVisible(uint32_t task, uint32_t * out)
+ * Signature : uint32_t DiscardTerrain_MaskVisible(uint32_t taskAddress, uint32_t * outVisible)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "discardterrain.h"
 
-uint32_t DiscardTerrain_MaskVisible(uint32_t task, uint32_t * out)
+uint32_t DiscardTerrain_MaskVisible(uint32_t taskAddress, uint32_t * outVisible)
 {
-  rt_native_method_enter(0x0052BFE0u, "DiscardTerrain_MaskVisible", 2u, (uint64_t)(uint32_t)(task), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)));
-  *out = 0;
+  rt_native_method_enter(0x0052BFE0u, "DiscardTerrain_MaskVisible", 2u, (uint64_t)(uint32_t)(taskAddress), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outVisible)));
+  (void)taskAddress;
+  *outVisible = 0;
   return 0;
 }

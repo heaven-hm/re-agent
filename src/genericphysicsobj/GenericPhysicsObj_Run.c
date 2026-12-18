@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Run
  * Module    : genericphysicsobj
- * Signature : void GenericPhysicsObj_Run(PhysObj * o)
+ * Signature : void GenericPhysicsObj_Run(PhysObj * physObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "genericphysicsobj.h"
 
-void GenericPhysicsObj_Run(PhysObj * o)
+void GenericPhysicsObj_Run(PhysObj * physObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(physObj));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;

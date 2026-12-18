@@ -3,7 +3,7 @@
  *
  * Name      : Haze_GetFog
  * Module    : fx
- * Signature : void Haze_GetFog(float * arg1, float * arg2, const Vec3d * arg3, const Vec3d * to, HazeLayer ** arg5, int arg6)
+ * Signature : void Haze_GetFog(float * floatPtr, float * floatPtr2, const Vec3d * vec3D, const Vec3d * vec3D2, HazeLayer ** hazeLayerPtr, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-void Haze_GetFog(float * arg1, float * arg2, const Vec3d * arg3, const Vec3d * to, HazeLayer ** arg5, int arg6)
+void Haze_GetFog(float * floatPtr, float * floatPtr2, const Vec3d * vec3D, const Vec3d * vec3D2, HazeLayer ** hazeLayerPtr, int intValue)
 {
-  float * color = (float *)igi_ptr((uintptr_t)(arg1));
-  float * density = (float *)igi_ptr((uintptr_t)(arg2));
-  double * from = (double *)igi_ptr((uintptr_t)(arg3));
-  double * targetOffset = (double *)igi_ptr((uintptr_t)(to));
-  int32_t * layers = (int32_t *)igi_ptr((uintptr_t)(arg5));
-  int32_t count = (int32_t)(arg6);
+  float * color = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * density = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  double * from = (double *)igi_ptr((uintptr_t)(vec3D));
+  double * targetOffset = (double *)igi_ptr((uintptr_t)(vec3D2));
+  int32_t * layers = (int32_t *)igi_ptr((uintptr_t)(hazeLayerPtr));
+  int32_t count = (int32_t)(intValue);
   float floatValue1;
   double doubleValue2;
   int32_t intValue3;

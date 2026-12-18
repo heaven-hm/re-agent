@@ -3,7 +3,7 @@
  *
  * Name      : ParamTable_New
  * Module    : script
- * Signature : ParamTable * ParamTable_New(int arg1)
+ * Signature : ParamTable * ParamTable_New(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-ParamTable * ParamTable_New(int arg1)
+ParamTable * ParamTable_New(int intValue)
 {
-  int32_t max = (int32_t)(arg1);
+  int32_t max = (int32_t)(intValue);
   uint32_t * alloc;
 
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(max * 0x10 + 0xc,4))));

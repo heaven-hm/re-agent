@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_Changed
  * Module    : discardterrainarea
- * Signature : void DiscardTerrainArea_Changed(DiscardTerrainArea * a)
+ * Signature : void DiscardTerrainArea_Changed(DiscardTerrainArea * discardTerrainArea)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "discardterrainarea.h"
 
-void DiscardTerrainArea_Changed(DiscardTerrainArea * a)
+void DiscardTerrainArea_Changed(DiscardTerrainArea * discardTerrainArea)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(discardTerrainArea));
   int32_t intValue1;
   char charValue2;
   double doubleValue3;

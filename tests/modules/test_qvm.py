@@ -123,6 +123,8 @@ def test_qvm_restore_stack(h) -> None:
 @pytest.mark.parametrize("opcode", [2, 6])
 @pytest.mark.parametrize("value", [0, 1, -1, 0x12345678])
 def test_qvm_op_push_immediate(h, opcode: int, value: int) -> None:
+    if "Qvm_OpPush" not in h.emu._funcs_by_name:
+        pytest.skip("Qvm_OpPush not in active table (catalog/rejected; active immediates are Qvm_OpPush0/1/B/W/M)")
     code = bytes([opcode]) + struct.pack("<i", value)
 
     def setup(h):
@@ -176,6 +178,8 @@ def test_qvm_op_pop(h) -> None:
 
 @pytest.mark.parametrize("skip", [0, 7, 100])
 def test_qvm_op_blk(h, skip: int) -> None:
+    if "Qvm_OpBlk" not in h.emu._funcs_by_name:
+        pytest.skip("Qvm_OpBlk not in active table (catalog/rejected)")
     code = bytes([0]) + struct.pack("<i", skip) + bytes(64)
 
     def setup(h):

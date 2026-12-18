@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_ParamsChanged
  * Module    : flatwater
- * Signature : void FlatWater_ParamsChanged(FlatWater * w)
+ * Signature : void FlatWater_ParamsChanged(FlatWater * flatWater)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "flatwater.h"
 
-void FlatWater_ParamsChanged(FlatWater * w)
+void FlatWater_ParamsChanged(FlatWater * flatWater)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(flatWater));
   uint32_t uintValue1;
   float floatValue2;
   int32_t child;

@@ -3,7 +3,7 @@
  *
  * Name      : Pixel_Halve32
  * Module    : misc
- * Signature : void Pixel_Halve32(uint32_t * dst, const uint32_t * src, int arg3, int arg4)
+ * Signature : void Pixel_Halve32(uint32_t * dst, const uint32_t * src, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-void Pixel_Halve32(uint32_t * dst, const uint32_t * src, int arg3, int arg4)
+void Pixel_Halve32(uint32_t * dst, const uint32_t * src, int intValue, int intValue2)
 {
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
-  uint32_t * width = (uint32_t *)igi_ptr((uintptr_t)(arg3));
-  uint32_t * height = (uint32_t *)igi_ptr((uintptr_t)(arg4));
+  uint32_t * width = (uint32_t *)igi_ptr((uintptr_t)(intValue));
+  uint32_t * height = (uint32_t *)igi_ptr((uintptr_t)(intValue2));
   uint32_t * uintPtr1;
   uint32_t uintValue2;
   uint32_t uintValue3;

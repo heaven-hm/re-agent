@@ -3,7 +3,7 @@
  *
  * Name      : Scene_QueueClipWindow
  * Module    : render
- * Signature : void Scene_QueueClipWindow(const void * arg1, int arg2)
+ * Signature : void Scene_QueueClipWindow(const void * dataPtr, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Scene_QueueClipWindow(const void * arg1, int arg2)
+void Scene_QueueClipWindow(const void * dataPtr, int intValue)
 {
-  uint32_t * prim = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t queue = (uint32_t)(arg2);
+  uint32_t * prim = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
+  uint32_t queue = (uint32_t)(intValue);
   uint32_t * alloc;
   uint32_t clipWindowPrim;
   int32_t intValue3;

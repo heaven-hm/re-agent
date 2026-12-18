@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Compare
  * Module    : datetime
- * Signature : int DateTime_Compare(const DateTime * a, const DateTime * b)
+ * Signature : int DateTime_Compare(const DateTime * dateTime, const DateTime * dateTime2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "datetime.h"
 
-int DateTime_Compare(const DateTime * a, const DateTime * b)
+int DateTime_Compare(const DateTime * dateTime, const DateTime * dateTime2)
 {
-  uint32_t valueA = (uint32_t)igi_guest_addr((const void *)(a));
-  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(b));
+  uint32_t valueA = (uint32_t)igi_guest_addr((const void *)(dateTime));
+  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(dateTime2));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   uint8_t * bytePtr3;

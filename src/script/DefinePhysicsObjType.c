@@ -3,7 +3,7 @@
  *
  * Name      : DefinePhysicsObjType
  * Module    : script
- * Signature : ScriptValue * DefinePhysicsObjType(ScriptValue * ret, void * arg2, void * arg3)
+ * Signature : ScriptValue * DefinePhysicsObjType(ScriptValue * ret, void * dataPtr, void * dataPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-ScriptValue * DefinePhysicsObjType(ScriptValue * ret, void * arg2, void * arg3)
+ScriptValue * DefinePhysicsObjType(ScriptValue * ret, void * dataPtr, void * dataPtr2)
 {
   uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
-  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint8_t * args = (uint8_t *)igi_ptr((uintptr_t)(arg3));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint8_t * args = (uint8_t *)igi_ptr((uintptr_t)(dataPtr2));
   uint8_t * bytePtr1;
   uint16_t * uintPtr2;
   uint8_t byteValue3;

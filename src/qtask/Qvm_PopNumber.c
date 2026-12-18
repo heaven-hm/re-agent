@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopNumber
  * Module    : qtask
- * Signature : int Qvm_PopNumber(Qvm * vm, int * i, float * f)
+ * Signature : int Qvm_PopNumber(Qvm * qvm, int * intPtr, float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-int Qvm_PopNumber(Qvm * vm, int * i, float * f)
+int Qvm_PopNumber(Qvm * qvm, int * intPtr, float * floatPtr)
 {
-  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
-  int32_t * index = (int32_t *)igi_ptr((uintptr_t)(i));
-  float * factor = (float *)igi_ptr((uintptr_t)(f));
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(qvm));
+  int32_t * index = (int32_t *)igi_ptr((uintptr_t)(intPtr));
+  float * factor = (float *)igi_ptr((uintptr_t)(floatPtr));
   float * floatPtr1;
   int32_t intValue2;
   int32_t * ptrVal3;

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Init
  * Module    : physics
- * Signature : void PhysicsObj_Init(PhysObj * o)
+ * Signature : void PhysicsObj_Init(PhysObj * physObj)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "physics.h"
 
-void PhysicsObj_Init(PhysObj * o)
+void PhysicsObj_Init(PhysObj * physObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(physObj));
   uint8_t * uintPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;

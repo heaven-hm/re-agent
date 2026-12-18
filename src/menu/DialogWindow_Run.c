@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_Run
  * Module    : menu
- * Signature : void DialogWindow_Run(DialogWindow * dw)
+ * Signature : void DialogWindow_Run(DialogWindow * dialogWindow)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void DialogWindow_Run(DialogWindow * dw)
+void DialogWindow_Run(DialogWindow * dialogWindow)
 {
-  uint32_t dwordValue = (uint32_t)igi_guest_addr((const void *)(dw));
+  uint32_t dwordValue = (uint32_t)igi_guest_addr((const void *)(dialogWindow));
   uint32_t type;
 
   type = MenuWindow_GetType();

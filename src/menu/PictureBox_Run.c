@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Run
  * Module    : menu
- * Signature : void PictureBox_Run(PictureBox * pb)
+ * Signature : void PictureBox_Run(PictureBox * pictureBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void PictureBox_Run(PictureBox * pb)
+void PictureBox_Run(PictureBox * pictureBox)
 {
-  int32_t progressBar = (int32_t)igi_guest_addr((const void *)(pb));
+  int32_t progressBar = (int32_t)igi_guest_addr((const void *)(pictureBox));
   char expr;
   int32_t intValue2;
   int32_t * ptrVal3;

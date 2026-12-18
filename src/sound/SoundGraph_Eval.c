@@ -3,7 +3,7 @@
  *
  * Name      : SoundGraph_Eval
  * Module    : sound
- * Signature : void SoundGraph_Eval(float * arg1, const float * arg2, float x)
+ * Signature : void SoundGraph_Eval(float * floatPtr, const float * floatPtr2, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "sound.h"
 
-void SoundGraph_Eval(float * arg1, const float * arg2, float x)
+void SoundGraph_Eval(float * floatPtr, const float * floatPtr2, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * graph = (float *)igi_ptr((uintptr_t)(arg2));
-  double coordX = (double)(x);
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * graph = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  double coordX = (double)(floatValue);
   int32_t intValue1;
   float floatValue2;
   int32_t localVar_8;

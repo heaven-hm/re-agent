@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_Create
  * Module    : sound
- * Signature : void SoundDefGroup_Create(SoundDefGroup * g, SoundCreateArg * arg2)
+ * Signature : void SoundDefGroup_Create(SoundDefGroup * group, SoundCreateArg * createArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,57 +14,27 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
+#include <string.h>
 
-void SoundDefGroup_Create(SoundDefGroup * g, SoundCreateArg * arg2)
+void SoundDefGroup_Create(SoundDefGroup * group, SoundCreateArg * createArg)
 {
-  rt_native_method_enter(0x004EB360u, "SoundDefGroup_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  char charValue1;
-  int32_t intValue2;
-  uint32_t uintValue3;
-  uint32_t uintValue4;
-  char * charPtr5;
-  char * charPtr6;
+  rt_native_method_enter(0x004EB360u, "SoundDefGroup_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(group)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(createArg)));
+  GuestSoundDefGroup *self = (GuestSoundDefGroup *)igi_ptr((uintptr_t)(group));
+  GuestSoundCreateArg *arg = (GuestSoundCreateArg *)igi_ptr((uintptr_t)(createArg));
 
-  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x48)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x50)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x58)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x4c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x54)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x5c)))) = 0;
-  if (arg == (int32_t *)0x0) {
-    *((uint8_t *)igi_ptr((uintptr_t)((group + 0x22)))) = 0;
-    *((uint8_t *)igi_ptr((uintptr_t)((group + 0x21)))) = 0;
-    *((uint8_t *)igi_ptr((uintptr_t)((group + 0x20)))) = 1;
+  memset(self->pos, 0, sizeof(self->pos));
+  if (arg == (GuestSoundCreateArg *)0) {
+    self->name[0] = 0;
+    self->stopped = 0;
+    self->keep = 1;
     return;
   }
-  intValue2 = *arg;
-  *((char *)igi_ptr((uintptr_t)((group + 0x20)))) = (char)arg[1];
-  uintValue3 = 0xffffffff;
-  charPtr5 = ((char *)igi_ptr((uintptr_t)((intValue2 + 0x22))));
-  do {
-    charPtr6 = charPtr5;
-    if (uintValue3 == 0) break;
-    uintValue3 = uintValue3 - 1;
-    charPtr6 = charPtr5 + 1;
-    charValue1 = *charPtr5;
-    charPtr5 = charPtr6;
-  } while (charValue1 != '\0');
-  uintValue3 = ~uintValue3;
-  charPtr5 = charPtr6 - uintValue3;
-  charPtr6 = ((char *)igi_ptr((uintptr_t)((group + 0x22))));
-  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
-    *((uint32_t *)igi_ptr((uintptr_t)(charPtr6))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr5)));
-    charPtr5 = charPtr5 + 4;
-    charPtr6 = charPtr6 + 4;
-  }
-  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *charPtr6 = *charPtr5;
-    charPtr5 = charPtr5 + 1;
-    charPtr6 = charPtr6 + 1;
-  }
-  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x21)))) = 0;
+
+  self->keep = arg->isDef;
+  GuestSoundDefGroup *source = (GuestSoundDefGroup *)igi_ptr(arg->def);
+  strcpy(self->name, source->name);
+  self->stopped = 0;
   return;
 
 }

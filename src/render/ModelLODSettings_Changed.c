@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettings_Changed
  * Module    : render
- * Signature : void ModelLODSettings_Changed(ModelLODSettings * s)
+ * Signature : void ModelLODSettings_Changed(ModelLODSettings * modelLODSettings)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void ModelLODSettings_Changed(ModelLODSettings * s)
+void ModelLODSettings_Changed(ModelLODSettings * modelLODSettings)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(modelLODSettings));
   float floatValue1;
   float * floatPtr2;
   int32_t find;

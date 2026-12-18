@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBufferSprite_RenderSprite
  * Module    : render
- * Signature : void OffscreenBufferSprite_RenderSprite(OffscreenSprite * s)
+ * Signature : void OffscreenBufferSprite_RenderSprite(OffscreenSprite * offscreenSprite)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void OffscreenBufferSprite_RenderSprite(OffscreenSprite * s)
+void OffscreenBufferSprite_RenderSprite(OffscreenSprite * offscreenSprite)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(offscreenSprite));
   uint16_t uintValue1;
   int32_t intValue2;
   float floatValue3;

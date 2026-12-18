@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Enter
  * Module    : world
- * Signature : void HeightMap_Enter(HeightMap * hm)
+ * Signature : void HeightMap_Enter(HeightMap * heightMap2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,10 +16,10 @@
 #include "world.h"
 #include "../us_guest_types.h"
 
-void HeightMap_Enter(HeightMap * hm)
+void HeightMap_Enter(HeightMap * heightMap2)
 {
-  rt_native_method_enter(0x00506F00u, "HeightMap_Enter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(hm)));
-  GuestHeightMap *heightMap = (GuestHeightMap *)igi_ptr(igi_guest_addr(hm));
+  rt_native_method_enter(0x00506F00u, "HeightMap_Enter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heightMap2)));
+  GuestHeightMap *heightMap = (GuestHeightMap *)igi_ptr(igi_guest_addr(heightMap2));
   GuestTerrainHmpState *worldState;
   GuestTerrainMap *maps;
   int32_t depth;

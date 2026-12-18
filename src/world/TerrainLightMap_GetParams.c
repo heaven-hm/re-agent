@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_GetParams
  * Module    : world
- * Signature : void TerrainLightMap_GetParams(TerrainLightMap * lm, void ** arg2)
+ * Signature : void TerrainLightMap_GetParams(TerrainLightMap * lightMap, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "world.h"
 
-void TerrainLightMap_GetParams(TerrainLightMap * lm, void ** arg2)
+void TerrainLightMap_GetParams(TerrainLightMap * lightMap, void ** outParams)
 {
-  rt_native_method_enter(0x004F8770u, "TerrainLightMap_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lm)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t lightmap = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lm)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004F8770u, "TerrainLightMap_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightMap)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outParams)));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)lightMap;
   *out = globalData_00a76d04;
   return;
 

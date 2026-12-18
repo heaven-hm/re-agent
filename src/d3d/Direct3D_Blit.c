@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_Blit
  * Module    : d3d
- * Signature : void Direct3D_Blit(BlitArgs * a)
+ * Signature : void Direct3D_Blit(BlitArgs * blitArgs)
  * Evidence  : CFG gate PASS, structural score 0.625, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "d3d.h"
 
-void Direct3D_Blit(BlitArgs * a)
+void Direct3D_Blit(BlitArgs * blitArgs)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(blitArgs));
   uint32_t uintValue1;
   uint32_t errorString;
   int16_t * alloc;

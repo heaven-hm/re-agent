@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Flush
  * Module    : core
- * Signature : void Resource_Flush(void * arg1)
+ * Signature : void Resource_Flush(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Resource_Flush(void * arg1)
+void Resource_Flush(void * dataPtr)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

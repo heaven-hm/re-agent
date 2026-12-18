@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_LoadResources
  * Module    : menu
- * Signature : void MenuManager_LoadResources(MenuManager * mm)
+ * Signature : void MenuManager_LoadResources(MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuManager_LoadResources(MenuManager * mm)
+void MenuManager_LoadResources(MenuManager * menuManager)
 {
-  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(menuManager));
   char charValue1;
   char * charPtr2;
   uint32_t uintValue3;

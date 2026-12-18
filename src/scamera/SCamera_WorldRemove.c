@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_WorldRemove
  * Module    : scamera
- * Signature : void SCamera_WorldRemove(RigidDynCubeObj * o, void ** arg2)
+ * Signature : void SCamera_WorldRemove(RigidDynCubeObj * rigidDynCubeObj, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "scamera.h"
 
-void SCamera_WorldRemove(RigidDynCubeObj * o, void ** arg2)
+void SCamera_WorldRemove(RigidDynCubeObj * rigidDynCubeObj, void ** dataPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidDynCubeObj));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   int32_t * ptrVal1;
   uint32_t event1;
   uint32_t * uintPtr3;

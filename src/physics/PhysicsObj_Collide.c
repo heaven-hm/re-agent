@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Collide
  * Module    : physics
- * Signature : void PhysicsObj_Collide(PhysObj * o, float arg2, float arg3, float arg4, void * arg5, int arg6, void * msg)
+ * Signature : void PhysicsObj_Collide(PhysObj * physObj, float floatValue, float floatValue2, float floatValue3, void * dataPtr, int intValue, void * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "physics.h"
 
-void PhysicsObj_Collide(PhysObj * o, float arg2, float arg3, float arg4, void * arg5, int arg6, void * msg)
+void PhysicsObj_Collide(PhysObj * physObj, float floatValue, float floatValue2, float floatValue3, void * dataPtr, int intValue, void * msg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t push = (uint32_t)(arg2);
-  uint32_t damp = (uint32_t)(arg3);
-  uint32_t spinDamp = (uint32_t)(arg4);
-  uint32_t world = (uint32_t)igi_guest_addr((const void *)(arg5));
-  uint32_t event = (uint32_t)(arg6);
+  int32_t object = (int32_t)igi_guest_addr((const void *)(physObj));
+  uint32_t push = (uint32_t)(floatValue);
+  uint32_t damp = (uint32_t)(floatValue2);
+  uint32_t spinDamp = (uint32_t)(floatValue3);
+  uint32_t world = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t event = (uint32_t)(intValue);
   uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
   float floatValue1;
   int32_t intValue2;

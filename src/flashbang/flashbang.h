@@ -14,11 +14,11 @@ extern "C" {
 #endif
 
 void FlashBang_Close(void);
-void FlashBang_Create(FlashBang * t);
+void FlashBang_Create(FlashBang * flashBang);
 int32_t FlashBang_Explode();
 uint8_t FlashBang_GetEvent();
 void FlashBang_Init(void);
-void FlashBang_Run(FlashBang * t);
+void FlashBang_Run(FlashBang * flashBang);
 #ifdef __cplusplus
 }
 #endif

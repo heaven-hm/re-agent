@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_IsLightSource
  * Module    : render
- * Signature : void Dirlight_IsLightSource(void * dl, int * arg2)
+ * Signature : void Dirlight_IsLightSource(void * dirlight, int * outFlag)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "render.h"
 
-void Dirlight_IsLightSource(void * dl, int * arg2)
+void Dirlight_IsLightSource(void * dirlight, int * outFlag)
 {
-  rt_native_method_enter(0x00525450u, "Dirlight_IsLightSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dl)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t delta = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dl)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00525450u, "Dirlight_IsLightSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dirlight)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outFlag)));
+  int32_t *out = (int32_t *)igi_ptr((uintptr_t)(outFlag));
+  (void)dirlight;
   *out = 1;
   return;
 

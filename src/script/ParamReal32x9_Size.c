@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x9_Size
  * Module    : script
- * Signature : void ParamReal32x9_Size(void * m, int * arg2)
+ * Signature : void ParamReal32x9_Size(void * dataPtr, int * size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-void ParamReal32x9_Size(void * m, int * arg2)
+void ParamReal32x9_Size(void * dataPtr, int * size)
 {
-  rt_native_method_enter(0x004EFCD0u, "ParamReal32x9_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(m)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  *size = 0x28;
+  rt_native_method_enter(0x004EFCD0u, "ParamReal32x9_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(size)));
+  int32_t *out = (int32_t *)igi_ptr((uintptr_t)(size));
+  (void)dataPtr;
+  *out = 40;
   return;
 
 }

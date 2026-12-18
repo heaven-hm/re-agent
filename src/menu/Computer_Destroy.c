@@ -3,7 +3,7 @@
  *
  * Name      : Computer_Destroy
  * Module    : menu
- * Signature : void Computer_Destroy(Computer * t)
+ * Signature : void Computer_Destroy(Computer * computer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-void Computer_Destroy(Computer * t)
+void Computer_Destroy(Computer * computer)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computer)))));
   int32_t get;
   uint32_t world;
 
   get = ComputerMenu_Get();
   world = Game_GetWorld(task,1);
-  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((t)))), (int)((int)0));
+  DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((computer)))), (int)((int)0));
   globalData_005be2cc = 0;
   if (get != 0) {
     Task_Delete(((Task *)igi_ptr((uintptr_t)((get)))));

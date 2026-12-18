@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_Create
  * Module    : fx
- * Signature : void BackgroundFX_Create(BackgroundFX * fx)
+ * Signature : void BackgroundFX_Create(BackgroundFX * backgroundFX)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void BackgroundFX_Create(BackgroundFX * fx)
+void BackgroundFX_Create(BackgroundFX * backgroundFX)
 {
-  rt_native_method_enter(0x004197F0u, "BackgroundFX_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fx)));
-  int32_t effect = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fx)))));
+  rt_native_method_enter(0x004197F0u, "BackgroundFX_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(backgroundFX)));
+  int32_t effect = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((backgroundFX)))));
   *((uint32_t *)igi_ptr((uintptr_t)((effect + 0x20)))) = 0;
   return;
 

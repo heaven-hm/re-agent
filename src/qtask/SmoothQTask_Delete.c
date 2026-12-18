@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_Delete
  * Module    : qtask
- * Signature : void SmoothQTask_Delete(SmoothQTask * t)
+ * Signature : void SmoothQTask_Delete(SmoothQTask * smoothQTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void SmoothQTask_Delete(SmoothQTask * t)
+void SmoothQTask_Delete(SmoothQTask * smoothQTask)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(smoothQTask));
   int32_t deactivateEvent;
 
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(task));

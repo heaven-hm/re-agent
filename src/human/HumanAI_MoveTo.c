@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_MoveTo
  * Module    : human
- * Signature : char HumanAI_MoveTo(HumanAI * ai, int arg2, const Vec3d * pos, char arg4)
+ * Signature : char HumanAI_MoveTo(HumanAI * humanAI, int intValue, const Vec3d * pos, char character)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-char HumanAI_MoveTo(HumanAI * ai, int arg2, const Vec3d * pos, char arg4)
+char HumanAI_MoveTo(HumanAI * humanAI, int intValue, const Vec3d * pos, char character)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
-  int32_t dest = (int32_t)(arg2);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t dest = (int32_t)(intValue);
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  int32_t replan = (int32_t)(arg4);
+  int32_t replan = (int32_t)(character);
   char inNode;
   uint32_t node;
   int32_t node2;

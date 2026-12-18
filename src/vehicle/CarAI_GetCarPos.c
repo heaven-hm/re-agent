@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_GetCarPos
  * Module    : vehicle
- * Signature : Vec3d * CarAI_GetCarPos(CarAI * ai)
+ * Signature : Vec3d * CarAI_GetCarPos(CarAI * carAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-Vec3d * CarAI_GetCarPos(CarAI * ai)
+Vec3d * CarAI_GetCarPos(CarAI * carAI)
 {
-  rt_native_method_enter(0x00425B70u, "CarAI_GetCarPos", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)));
-  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
+  rt_native_method_enter(0x00425B70u, "CarAI_GetCarPos", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(carAI)));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((carAI)))));
   return ((Vec3d *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x4c)))) + 0x20)))));
 
 }

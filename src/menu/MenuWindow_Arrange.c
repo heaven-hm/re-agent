@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Arrange
  * Module    : menu
- * Signature : void MenuWindow_Arrange(MenuWindow * w)
+ * Signature : void MenuWindow_Arrange(MenuWindow * menuWindow)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuWindow_Arrange(MenuWindow * w)
+void MenuWindow_Arrange(MenuWindow * menuWindow)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(menuWindow));
   uint32_t uintValue1;
   uint32_t * uintPtr2;
   int32_t intValue3;

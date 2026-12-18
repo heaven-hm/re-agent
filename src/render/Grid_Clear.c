@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Clear
  * Module    : render
- * Signature : void Grid_Clear(Grid * g)
+ * Signature : void Grid_Clear(Grid * grid)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Grid_Clear(Grid * g)
+void Grid_Clear(Grid * grid)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(grid));
   int16_t shortValue1;
   uint32_t uintValue2;
   int32_t intValue3;

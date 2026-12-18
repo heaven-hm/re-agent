@@ -3,7 +3,7 @@
  *
  * Name      : VarString_Init
  * Module    : varstring
- * Signature : void VarString_Init(VarString * v)
+ * Signature : void VarString_Init(VarString * varString)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,15 +14,16 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "varstring.h"
+#include "../us_guest_types.h"
 
-void VarString_Init(VarString * v)
+void VarString_Init(VarString * varString)
 {
-  rt_native_method_enter(0x004F1320u, "VarString_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  *vector = 0;
-  vector[1] = 0;
-  vector[2] = 0;
-  vector[0x13] = 0;
+  rt_native_method_enter(0x004F1320u, "VarString_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(varString)));
+  GuestVarString *self = (GuestVarString *)igi_ptr((uintptr_t)(varString));
+  self->text = 0;
+  self->expanded = 0;
+  self->expr = 0;
+  self->refCount = 0;
   return;
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FindPic
  * Module    : menu
- * Signature : Text * MenuManager_FindPic(MenuManager * mm, const char * arg2)
+ * Signature : Text * MenuManager_FindPic(MenuManager * menuManager, const char * text)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-Text * MenuManager_FindPic(MenuManager * mm, const char * arg2)
+Text * MenuManager_FindPic(MenuManager * menuManager, const char * text)
 {
-  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
-  char * name = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(menuManager));
+  char * name = (char *)igi_ptr((uintptr_t)(text));
   int32_t intValue1;
   int32_t intValue2;
   char * _Str2;

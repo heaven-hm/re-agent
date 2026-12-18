@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Create
  * Module    : render
- * Signature : void TextureModifier_Create(TextureModifier * tm)
+ * Signature : void TextureModifier_Create(TextureModifier * textureModifier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void TextureModifier_Create(TextureModifier * tm)
+void TextureModifier_Create(TextureModifier * textureModifier)
 {
-  rt_native_method_enter(0x00505D50u, "TextureModifier_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tm)));
-  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tm)))));
+  rt_native_method_enter(0x00505D50u, "TextureModifier_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textureModifier)));
+  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textureModifier)))));
   *((uint32_t *)igi_ptr((uintptr_t)((timer + 0x68)))) = globalData_00a44344;
   *((uint32_t *)igi_ptr((uintptr_t)((timer + 0xbc)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((timer + 0xc0)))) = 0xffffffff;

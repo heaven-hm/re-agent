@@ -3,7 +3,7 @@
  *
  * Name      : Shadow_MagicObjEnterHandler
  * Module    : misc
- * Signature : void Shadow_MagicObjEnterHandler(Shadow * sh)
+ * Signature : void Shadow_MagicObjEnterHandler(Shadow * shadow)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Shadow_MagicObjEnterHandler(Shadow * sh)
+void Shadow_MagicObjEnterHandler(Shadow * shadow)
 {
-  int32_t shader = (int32_t)igi_guest_addr((const void *)(sh));
+  int32_t shader = (int32_t)igi_guest_addr((const void *)(shadow));
   float * floatPtr1;
   float floatValue2;
   uint32_t uintValue3;

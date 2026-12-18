@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_ParseArgsHandler
  * Module    : weapon
- * Signature : void Grenade_ParseArgsHandler(void * arg1, GrenadeArgsMsg * msg)
+ * Signature : void Grenade_ParseArgsHandler(void * dataPtr, GrenadeArgsMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Grenade_ParseArgsHandler(void * arg1, GrenadeArgsMsg * msg)
+void Grenade_ParseArgsHandler(void * dataPtr, GrenadeArgsMsg * msg)
 {
-  uint32_t type = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t type = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   uint32_t uintValue2;

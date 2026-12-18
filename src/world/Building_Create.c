@@ -3,7 +3,7 @@
  *
  * Name      : Building_Create
  * Module    : world
- * Signature : void Building_Create(Building * b, void * arg2)
+ * Signature : void Building_Create(Building * building, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void Building_Create(Building * b, void * arg2)
+void Building_Create(Building * building, void * dataPtr)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(building));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t type;
   uint32_t world;
   uint32_t localVar_20;

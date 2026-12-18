@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_HitHandler
  * Module    : human
- * Signature : void Soldier_HitHandler(Human * h, SoldierHit * arg2)
+ * Signature : void Soldier_HitHandler(Human * human2, SoldierHit * soldierHit)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Soldier_HitHandler(Human * h, SoldierHit * arg2)
+void Soldier_HitHandler(Human * human2, SoldierHit * soldierHit)
 {
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(h));
-  uint32_t * hit = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t human = (uint32_t)igi_guest_addr((const void *)(human2));
+  uint32_t * hit = (uint32_t *)igi_ptr((uintptr_t)(soldierHit));
   float * floatPtr1;
   char charValue2;
   uint32_t uintValue3;

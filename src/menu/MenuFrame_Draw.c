@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_Draw
  * Module    : menu
- * Signature : void MenuFrame_Draw(MenuFrame * mf)
+ * Signature : void MenuFrame_Draw(MenuFrame * menuFrame)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuFrame_Draw(MenuFrame * mf)
+void MenuFrame_Draw(MenuFrame * menuFrame)
 {
-  int32_t modelFile = (int32_t)igi_guest_addr((const void *)(mf));
+  int32_t modelFile = (int32_t)igi_guest_addr((const void *)(menuFrame));
   int32_t intValue1;
   uint16_t type;
   int32_t mode;

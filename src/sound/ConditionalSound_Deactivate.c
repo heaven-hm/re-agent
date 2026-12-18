@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Deactivate
  * Module    : sound
- * Signature : void ConditionalSound_Deactivate(ConditionalSound * cs)
+ * Signature : void ConditionalSound_Deactivate(ConditionalSound * conditionalSound)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void ConditionalSound_Deactivate(ConditionalSound * cs)
+void ConditionalSound_Deactivate(ConditionalSound * conditionalSound)
 {
-  int32_t section = (int32_t)igi_guest_addr((const void *)(cs));
+  int32_t section = (int32_t)igi_guest_addr((const void *)(conditionalSound));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsGetDevice
  * Module    : config
- * Signature : ScriptValue * Config_GraphicOptionsGetDevice(ScriptValue * arg1)
+ * Signature : ScriptValue * Config_GraphicOptionsGetDevice(ScriptValue * scriptValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "config.h"
 
-ScriptValue * Config_GraphicOptionsGetDevice(ScriptValue * arg1)
+ScriptValue * Config_GraphicOptionsGetDevice(ScriptValue * scriptValue)
 {
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(scriptValue));
   uint8_t byteValue1;
   int32_t graphicOptions;
   uint8_t * bytePtr3;

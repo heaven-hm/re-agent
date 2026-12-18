@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_LoadModel
  * Module    : d3d
- * Signature : void Direct3DRender_LoadModel(MeshLoadArg * arg1)
+ * Signature : void Direct3DRender_LoadModel(MeshLoadArg * meshLoadArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_LoadModel(MeshLoadArg * arg1)
+void Direct3DRender_LoadModel(MeshLoadArg * meshLoadArg)
 {
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(meshLoadArg));
   int32_t * ptrVal1;
   uint32_t find;
   uint32_t uintValue3;

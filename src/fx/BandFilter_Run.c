@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_Run
  * Module    : fx
- * Signature : void BandFilter_Run(BandFilter * t)
+ * Signature : void BandFilter_Run(BandFilter * bandFilter)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void BandFilter_Run(BandFilter * t)
+void BandFilter_Run(BandFilter * bandFilter)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(bandFilter));
   float floatValue1;
   float floatValue2;
   long double floatValue3;

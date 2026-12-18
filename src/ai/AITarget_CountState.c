@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_CountState
  * Module    : ai
- * Signature : int AITarget_CountState(AITarget * t, int arg2)
+ * Signature : int AITarget_CountState(AITarget * target, int state)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,28 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "ai.h"
+#include "../us_guest_types.h"
 
-int AITarget_CountState(AITarget * t, int arg2)
+int AITarget_CountState(AITarget * target, int state)
 {
-  rt_native_method_enter(0x00451270u, "AITarget_CountState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)(arg2));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  int32_t state = (int32_t)(arg2);
-  int32_t intValue1;
-  int32_t * ptrVal2;
-  int32_t intValue3;
+  rt_native_method_enter(0x00451270u, "AITarget_CountState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(target)), (uint64_t)(uint32_t)(state));
+  GuestAITarget *self = (GuestAITarget *)igi_ptr((uintptr_t)(target));
+  int32_t matches = 0;
 
-  intValue1 = 0;
-  intValue3 = *((int32_t *)igi_ptr((uintptr_t)((task + 0x128))));
-  if (0 < intValue3) {
-    ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)((task + 0x90))));
-    do {
-      if (*ptrVal2 == state) {
-        intValue1 = intValue1 + 1;
-      }
-      ptrVal2 = ptrVal2 + 1;
-      intValue3 = intValue3 + -1;
-    } while (intValue3 != 0);
+  for (int32_t index = 0; index < self->count; index++) {
+    if (self->states[index] == state) {
+      matches++;
+    }
   }
-  return (int)(intValue1);
+  return matches;
 
 }

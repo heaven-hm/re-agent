@@ -3,7 +3,7 @@
  *
  * Name      : QTaskList_New
  * Module    : qtask
- * Signature : QTaskList * QTaskList_New(int arg1)
+ * Signature : QTaskList * QTaskList_New(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-QTaskList * QTaskList_New(int arg1)
+QTaskList * QTaskList_New(int intValue)
 {
-  rt_native_method_enter(0x004C1800u, "QTaskList_New", 1u, (uint64_t)(uint32_t)(arg1));
-  int32_t max = (int32_t)(arg1);
+  rt_native_method_enter(0x004C1800u, "QTaskList_New", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t max = (int32_t)(intValue);
   uint32_t * alloc;
 
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(max * 4 + 8,4))));

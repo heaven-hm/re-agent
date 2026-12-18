@@ -3,7 +3,7 @@
  *
  * Name      : LightmapTex_Alloc
  * Module    : fx
- * Signature : void LightmapTex_Alloc(LightmapTex * t)
+ * Signature : void LightmapTex_Alloc(LightmapTex * lightmapTex)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void LightmapTex_Alloc(LightmapTex * t)
+void LightmapTex_Alloc(LightmapTex * lightmapTex)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(lightmapTex));
   Mem_PushMode(1);
   Texture_SetActiveTMU((int)(1));
   Texture_Alloc(task,0,(int32_t)*(int16_t *)(task + 0x28) << 2,(int32_t)*(int16_t *)(task + 0x28),

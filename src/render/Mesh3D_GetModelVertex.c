@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetModelVertex
  * Module    : render
- * Signature : void Mesh3D_GetModelVertex(float * arg1, RigidMeshObj * o, int i, const char * arg4)
+ * Signature : void Mesh3D_GetModelVertex(float * floatPtr, RigidMeshObj * rigidMeshObj, int intValue, const char * text)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void Mesh3D_GetModelVertex(float * arg1, RigidMeshObj * o, int i, const char * arg4)
+void Mesh3D_GetModelVertex(float * floatPtr, RigidMeshObj * rigidMeshObj, int intValue, const char * text)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t index = (int32_t)(i);
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg4));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidMeshObj));
+  int32_t index = (int32_t)(intValue);
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
   int32_t * ptrVal1;
   float * floatPtr2;
 

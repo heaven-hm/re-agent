@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Update
  * Module    : anim
- * Signature : void BoneObj_Update(const Matrix * m, BoneObj * o)
+ * Signature : void BoneObj_Update(const Matrix * matrix2, BoneObj * boneObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneObj_Update(const Matrix * m, BoneObj * o)
+void BoneObj_Update(const Matrix * matrix2, BoneObj * boneObj)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(boneObj));
   int32_t intValue1;
   float floatValue2;
   int32_t intValue3;

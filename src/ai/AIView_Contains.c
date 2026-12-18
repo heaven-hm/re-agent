@@ -3,7 +3,7 @@
  *
  * Name      : AIView_Contains
  * Module    : ai
- * Signature : char AIView_Contains(DetectView * v, Vec3d * p)
+ * Signature : char AIView_Contains(DetectView * detectView, Vec3d * vec3D)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-char AIView_Contains(DetectView * v, Vec3d * p)
+char AIView_Contains(DetectView * detectView, Vec3d * vec3D)
 {
-  double * vector = (double *)igi_ptr((uintptr_t)(v));
-  double * param = (double *)igi_ptr((uintptr_t)(p));
+  double * vector = (double *)igi_ptr((uintptr_t)(detectView));
+  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
   float floatValue1;
   double doubleValue2;
   double doubleValue3;

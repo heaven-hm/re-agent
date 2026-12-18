@@ -3,7 +3,7 @@
  *
  * Name      : FadeOut_Draw
  * Module    : fadeout
- * Signature : void FadeOut_Draw(FadeOut * f, int r, int g, int b, int arg5)
+ * Signature : void FadeOut_Draw(FadeOut * fadeOut, int intValue, int intValue5, int intValue6, int intValue7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fadeout.h"
 
-void FadeOut_Draw(FadeOut * f, int r, int g, int b, int arg5)
+void FadeOut_Draw(FadeOut * fadeOut, int intValue, int intValue5, int intValue6, int intValue7)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
-  uint32_t result = (uint32_t)(r);
-  uint32_t group = (uint32_t)(g);
-  uint32_t valueB = (uint32_t)(b);
-  int32_t alpha = (int32_t)(arg5);
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(fadeOut));
+  uint32_t result = (uint32_t)(intValue);
+  uint32_t group = (uint32_t)(intValue5);
+  uint32_t valueB = (uint32_t)(intValue6);
+  int32_t alpha = (int32_t)(intValue7);
   float floatValue1;
   int32_t intValue2;
   int32_t intValue3;

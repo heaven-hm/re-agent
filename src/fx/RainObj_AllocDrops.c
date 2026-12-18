@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_AllocDrops
  * Module    : fx
- * Signature : void RainObj_AllocDrops(RainObj * r)
+ * Signature : void RainObj_AllocDrops(RainObj * rainObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void RainObj_AllocDrops(RainObj * r)
+void RainObj_AllocDrops(RainObj * rainObj)
 {
-  rt_native_method_enter(0x004F8040u, "RainObj_AllocDrops", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)));
-  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
+  rt_native_method_enter(0x004F8040u, "RainObj_AllocDrops", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rainObj)));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainObj)))));
   char mode;
   uint32_t alloc;
   int32_t intValue3;

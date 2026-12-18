@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_CheckContacts
  * Module    : physics
- * Signature : int PhysicsObj_CheckContacts(PhysObj * o, void * arg2, int arg3, void * msg)
+ * Signature : int PhysicsObj_CheckContacts(PhysObj * physObj, void * dataPtr, int intValue, void * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "physics.h"
 
-int PhysicsObj_CheckContacts(PhysObj * o, void * arg2, int arg3, void * msg)
+int PhysicsObj_CheckContacts(PhysObj * physObj, void * dataPtr, int intValue, void * msg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t world = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t event = (uint32_t)(arg3);
+  int32_t object = (int32_t)igi_guest_addr((const void *)(physObj));
+  uint32_t world = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t event = (uint32_t)(intValue);
   uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
   float floatValue1;
   float floatValue2;

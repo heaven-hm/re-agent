@@ -3,7 +3,7 @@
  *
  * Name      : TagItemReal32_GetParams
  * Module    : misc
- * Signature : void TagItemReal32_GetParams(void * arg1, void ** arg2)
+ * Signature : void TagItemReal32_GetParams(void * task, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-void TagItemReal32_GetParams(void * arg1, void ** arg2)
+void TagItemReal32_GetParams(void * task, void ** outParams)
 {
-  rt_native_method_enter(0x004FEB10u, "TagItemReal32_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004FEB10u, "TagItemReal32_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outParams)));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)task;
   *out = globalData_00a7a4f0;
   return;
 

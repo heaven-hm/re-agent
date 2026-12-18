@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Create
  * Module    : sound
- * Signature : void SoundDefTriggerOnce_Create(SoundDefTriggerOnce * s, SoundCreateArg * arg2)
+ * Signature : void SoundDefTriggerOnce_Create(SoundDefTriggerOnce * soundDefTriggerOnce, SoundCreateArg * soundCreateArg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefTriggerOnce_Create(SoundDefTriggerOnce * s, SoundCreateArg * arg2)
+void SoundDefTriggerOnce_Create(SoundDefTriggerOnce * soundDefTriggerOnce, SoundCreateArg * soundCreateArg)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(soundDefTriggerOnce));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(soundCreateArg));
   char charValue1;
   int32_t intValue2;
   uint32_t hBucket;

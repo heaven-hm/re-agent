@@ -3,7 +3,7 @@
  *
  * Name      : Computer_RunHandler
  * Module    : menu
- * Signature : void Computer_RunHandler(Computer * t)
+ * Signature : void Computer_RunHandler(Computer * computer)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void Computer_RunHandler(Computer * t)
+void Computer_RunHandler(Computer * computer)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(computer));
   int32_t intValue1;
   float * floatPtr2;
   float * floatPtr3;

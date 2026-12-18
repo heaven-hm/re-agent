@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_UpdateSlot
  * Module    : ai
- * Signature : void AIDetector_UpdateSlot(AIDetector * d, AIDetectSlot * s, Vec3d * pos, DetectView * arg4, Task * arg5)
+ * Signature : void AIDetector_UpdateSlot(AIDetector * aiDetector, AIDetectSlot * aiDetectSlot, Vec3d * pos, DetectView * detectView, Task * task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-void AIDetector_UpdateSlot(AIDetector * d, AIDetectSlot * s, Vec3d * pos, DetectView * arg4, Task * arg5)
+void AIDetector_UpdateSlot(AIDetector * aiDetector, AIDetectSlot * aiDetectSlot, Vec3d * pos, DetectView * detectView, Task * task)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(aiDetector));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(aiDetectSlot));
   uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
-  uint32_t view = (uint32_t)igi_guest_addr((const void *)(arg4));
-  uint32_t self = (uint32_t)igi_guest_addr((const void *)(arg5));
+  uint32_t view = (uint32_t)igi_guest_addr((const void *)(detectView));
+  uint32_t self = (uint32_t)igi_guest_addr((const void *)(task));
   char charValue1;
   uint8_t visible;
   long double floatValue3;

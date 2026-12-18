@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Use
  * Module    : world
- * Signature : void Cabinet_Use(Cabinet * c, CabinetUseArg * arg2)
+ * Signature : void Cabinet_Use(Cabinet * cabinet, CabinetUseArg * useArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,23 +14,25 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void Cabinet_Use(Cabinet * c, CabinetUseArg * arg2)
+void Cabinet_Use(Cabinet * cabinet, CabinetUseArg * useArg)
 {
-  rt_native_method_enter(0x00444940u, "Cabinet_Use", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  int32_t arg = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11f)))) = 1;
-  *((uint32_t *)igi_ptr((uintptr_t)((count + 0x124)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));
-  if (*((int32_t *)igi_ptr((uintptr_t)((arg + 0x24)))) == 0) {
-    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11c)))) = 1;
-    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11d)))) = 0;
-    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x130)))) = 1;
+  rt_native_method_enter(0x00444940u, "Cabinet_Use", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cabinet)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(useArg)));
+  GuestCabinet *self = (GuestCabinet *)igi_ptr((uintptr_t)(cabinet));
+  GuestCabinetUseArg *arg = (GuestCabinetUseArg *)igi_ptr((uintptr_t)(useArg));
+  GuestLevelFlow *levelFlow = (GuestLevelFlow *)igi_ptr((uintptr_t)(globalData_00bc2360));
+  self->inUse = 1;
+  self->useTick = levelFlow->nTick;
+  if (arg->close == 0) {
+    self->opening = 1;
+    self->closing = 0;
+    self->moving = 1;
   }
-  if (*((int32_t *)igi_ptr((uintptr_t)((arg + 0x24)))) == 1) {
-    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11d)))) = 1;
-    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11c)))) = 0;
-    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x130)))) = 1;
+  if (arg->close == 1) {
+    self->closing = 1;
+    self->opening = 0;
+    self->moving = 1;
   }
   return;
 

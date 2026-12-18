@@ -3,7 +3,7 @@
  *
  * Name      : Level_New
  * Module    : core
- * Signature : Task * Level_New(Task * arg1)
+ * Signature : Task * Level_New(Task * task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-Task * Level_New(Task * arg1)
+Task * Level_New(Task * task)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
   Task_New(parent,globalData_0054dd0c,0);
   return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 

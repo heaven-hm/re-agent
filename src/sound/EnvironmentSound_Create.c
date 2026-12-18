@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_Create
  * Module    : sound
- * Signature : void EnvironmentSound_Create(EnvSound * t)
+ * Signature : void EnvironmentSound_Create(EnvSound * envSound)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void EnvironmentSound_Create(EnvSound * t)
+void EnvironmentSound_Create(EnvSound * envSound)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(envSound));
   char charValue1;
 
   *(uint8_t *)(task + 0x20) = 0;

@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-int Lzss_AddString(LzssNode * arg1, const uint8_t * arg2, short arg3, short * arg4);
-void Lzss_Compress(void * arg1, int len, uint8_t ** src, BitStream * arg4);
-void Lzss_ContractNode(LzssNode * arg1, short arg2, short arg3);
-void Lzss_Decompress(void * arg1, BitStream * in, uint8_t ** dst);
-void Lzss_DeleteString(LzssNode * arg1, short p);
-int Lzss_FindNextNode(LzssNode * arg1, short arg2);
-void Lzss_InitTree(LzssNode * arg1, short r);
+int Lzss_AddString(LzssNode * lzssNode, const uint8_t * bytePtr, short int16Value, short * int16Ptr);
+void Lzss_Compress(void * dataPtr, int len, uint8_t ** src, BitStream * bitStream);
+void Lzss_ContractNode(LzssNode * lzssNode, short int16Value, short int16Value2);
+void Lzss_Decompress(void * dataPtr, BitStream * bitStream, uint8_t ** dst);
+void Lzss_DeleteString(LzssNode * lzssNode, short int16Value);
+int Lzss_FindNextNode(LzssNode * lzssNode, short int16Value);
+void Lzss_InitTree(LzssNode * lzssNode, short int16Value);
 void Lzss_Register(void);
-void Lzss_ReplaceNode(LzssNode * arg1, short arg2, short arg3);
+void Lzss_ReplaceNode(LzssNode * lzssNode, short int16Value, short int16Value2);
 #ifdef __cplusplus
 }
 #endif

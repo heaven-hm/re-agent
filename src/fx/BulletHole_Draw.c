@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Draw
  * Module    : fx
- * Signature : void BulletHole_Draw(BulletHole * bh, DrawMsg * msg)
+ * Signature : void BulletHole_Draw(BulletHole * bulletHole, DrawMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void BulletHole_Draw(BulletHole * bh, DrawMsg * msg)
+void BulletHole_Draw(BulletHole * bulletHole, DrawMsg * msg)
 {
-  int32_t behavior = (int32_t)igi_guest_addr((const void *)(bh));
+  int32_t behavior = (int32_t)igi_guest_addr((const void *)(bulletHole));
   int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t * ptrVal1;
   int32_t * ptrVal2;

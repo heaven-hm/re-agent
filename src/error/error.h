@@ -17,8 +17,8 @@ void Error_ResetHandlers(void);
 uint32_t Error_SetExitHandler();
 uint32_t Error_SetHandler();
 uint32_t Error_SetMessageBoxHandler();
-void Error_SetUnusedFlag(int v);
-void Error_SetUnusedHandler(void * p);
+void Error_SetUnusedFlag(int intValue);
+void Error_SetUnusedHandler(void * dataPtr);
 void Error_Show(const char * fmt, ...);
 #ifdef __cplusplus
 }

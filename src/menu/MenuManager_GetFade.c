@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_GetFade
  * Module    : menu
- * Signature : int MenuManager_GetFade(MenuManager * mm)
+ * Signature : int MenuManager_GetFade(MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "menu.h"
+#include "../us_guest_types.h"
 
-int MenuManager_GetFade(MenuManager * mm)
+int MenuManager_GetFade(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00419030u, "MenuManager_GetFade", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mm)));
-  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
-  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((minimap + 0xd0)))));
+  rt_native_method_enter(0x00419030u, "MenuManager_GetFade", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(menuManager));
+  return self->drawFade;
 
 }

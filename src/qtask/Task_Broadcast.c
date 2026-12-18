@@ -3,7 +3,7 @@
  *
  * Name      : Task_Broadcast
  * Module    : qtask
- * Signature : void Task_Broadcast(Task * arg1, uint8_t arg2, void * arg3)
+ * Signature : void Task_Broadcast(Task * task2, uint8_t byteValue, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-void Task_Broadcast(Task * arg1, uint8_t arg2, void * arg3)
+void Task_Broadcast(Task * task2, uint8_t byteValue, void * dataPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t slot = (uint32_t)(arg2);
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg3));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
+  uint32_t slot = (uint32_t)(byteValue);
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   uint32_t uintValue3;

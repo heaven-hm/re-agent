@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_CreateHandler
  * Module    : human
- * Signature : void HumanView_CreateHandler(HumanView * v)
+ * Signature : void HumanView_CreateHandler(HumanView * humanView)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanView_CreateHandler(HumanView * v)
+void HumanView_CreateHandler(HumanView * humanView)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
   long double floatValue1;
 
   *(uint8_t *)(vector + 0xd8) = 0;

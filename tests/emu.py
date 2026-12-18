@@ -121,6 +121,9 @@ class Emu:
         env["IGI_DIFFTEST"] = "stdio"
         if extra_env:
             env.update(extra_env)
+        if "IGI_CONFIG" not in (extra_env or {}):
+            # Hermetic defaults: never pick up a developer's game-folder or cwd igi.ini.
+            env["IGI_CONFIG"] = str(REPO_ROOT / "tests" / "fixtures" / "empty.ini")
 
         self._proc = subprocess.Popen(
             [str(self.igi1_bin), *(args or [])],

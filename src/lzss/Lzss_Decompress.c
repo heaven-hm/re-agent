@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_Decompress
  * Module    : lzss
- * Signature : void Lzss_Decompress(void * arg1, BitStream * in, uint8_t ** dst)
+ * Signature : void Lzss_Decompress(void * dataPtr, BitStream * bitStream, uint8_t ** dst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "lzss.h"
 
-void Lzss_Decompress(void * arg1, BitStream * in, uint8_t ** dst)
+void Lzss_Decompress(void * dataPtr, BitStream * bitStream, uint8_t ** dst)
 {
-  uint32_t unused = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t input = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((in)))));
+  uint32_t unused = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t input = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bitStream)))));
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   uint8_t uintValue1;
   int32_t alloc;

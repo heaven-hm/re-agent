@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 Random * Game_GetRandom2(void)
 {
   rt_native_method_enter(0x00416D30u, "Game_GetRandom2", 0u);
-  return ((Random *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057babc + 0x38)))));
-
+  GuestGame *game = (GuestGame *)igi_ptr((uintptr_t)globalData_0057babc);
+  return (Random *)&game->random2;
 }

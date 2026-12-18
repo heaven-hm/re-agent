@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Run
  * Module    : menu
- * Signature : void ScrollListBox_Run(ScrollListBox * lb)
+ * Signature : void ScrollListBox_Run(ScrollListBox * scrollListBox)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Run(ScrollListBox * lb)
+void ScrollListBox_Run(ScrollListBox * scrollListBox)
 {
-  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(scrollListBox));
   uint32_t uintValue1;
   char expr;
   int32_t pos;

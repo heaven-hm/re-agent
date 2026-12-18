@@ -3,7 +3,7 @@
  *
  * Name      : Flow_CreateHandler
  * Module    : core
- * Signature : void Flow_CreateHandler(Flow * arg1)
+ * Signature : void Flow_CreateHandler(Flow * flow2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Flow_CreateHandler(Flow * arg1)
+void Flow_CreateHandler(Flow * flow2)
 {
-  int32_t flow = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t flow = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((flow2)))));
   uint32_t rootType;
   int32_t open;
   int32_t intValue3;

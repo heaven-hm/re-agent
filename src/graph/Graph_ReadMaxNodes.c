@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadMaxNodes
  * Module    : graph
- * Signature : void Graph_ReadMaxNodes(GraphStreamValue * v)
+ * Signature : void Graph_ReadMaxNodes(GraphStreamValue * graphStreamValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "graph.h"
 
-void Graph_ReadMaxNodes(GraphStreamValue * v)
+void Graph_ReadMaxNodes(GraphStreamValue * graphStreamValue)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(graphStreamValue));
   int32_t intValue1;
   int32_t nodeSize;
   uint32_t alloc;

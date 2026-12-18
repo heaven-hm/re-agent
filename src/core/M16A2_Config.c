@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Config
  * Module    : core
- * Signature : void M16A2_Config(void * arg1, WeaponConfigMsg * m)
+ * Signature : void M16A2_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void M16A2_Config(void * arg1, WeaponConfigMsg * m)
+void M16A2_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(weaponConfigMsg));
   char charValue1;
   int32_t find;
   int32_t find2;

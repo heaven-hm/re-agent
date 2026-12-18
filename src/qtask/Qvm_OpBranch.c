@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpBranch
  * Module    : qtask
- * Signature : void Qvm_OpBranch(Qvm * vm)
+ * Signature : void Qvm_OpBranch(Qvm * qvm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void Qvm_OpBranch(Qvm * vm)
+void Qvm_OpBranch(Qvm * qvm)
 {
-  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(qvm));
   char charValue1;
   int32_t * ptrVal2;
   int32_t intValue3;

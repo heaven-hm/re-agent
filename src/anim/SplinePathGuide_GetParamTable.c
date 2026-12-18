@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_GetParamTable
  * Module    : anim
- * Signature : void SplinePathGuide_GetParamTable(SplinePathGuide * g, ParamTable ** arg2)
+ * Signature : void SplinePathGuide_GetParamTable(SplinePathGuide * splinePathGuide, ParamTable ** paramTablePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void SplinePathGuide_GetParamTable(SplinePathGuide * g, ParamTable ** arg2)
+void SplinePathGuide_GetParamTable(SplinePathGuide * splinePathGuide, ParamTable ** paramTablePtr)
 {
-  rt_native_method_enter(0x0051B390u, "SplinePathGuide_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x0051B390u, "SplinePathGuide_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathGuide)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramTablePtr)));
+  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathGuide)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(paramTablePtr));
   *out = globalData_00a83754;
   return;
 

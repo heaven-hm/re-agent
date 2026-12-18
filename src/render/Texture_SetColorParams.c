@@ -3,7 +3,7 @@
  *
  * Name      : Texture_SetColorParams
  * Module    : render
- * Signature : void Texture_SetColorParams(const float * p)
+ * Signature : void Texture_SetColorParams(const float * floatPtr)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Texture_SetColorParams(const float * p)
+void Texture_SetColorParams(const float * floatPtr)
 {
-  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
+  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

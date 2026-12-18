@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjContainer_Add
  * Module    : misc
- * Signature : SimpointObj * SimpointObjContainer_Add(SimpointObjContainer * c, uint16_t arg2, Vec3d * pos, Matrix * m, Vec3f * vel)
+ * Signature : SimpointObj * SimpointObjContainer_Add(SimpointObjContainer * simpointObjContainer, uint16_t uint16Value, Vec3d * pos, Matrix * matrix2, Vec3f * vel)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-SimpointObj * SimpointObjContainer_Add(SimpointObjContainer * c, uint16_t arg2, Vec3d * pos, Matrix * m, Vec3f * vel)
+SimpointObj * SimpointObjContainer_Add(SimpointObjContainer * simpointObjContainer, uint16_t uint16Value, Vec3d * pos, Matrix * matrix2, Vec3f * vel)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  uint32_t type = (uint32_t)(arg2);
+  int32_t count = (int32_t)igi_guest_addr((const void *)(simpointObjContainer));
+  uint32_t type = (uint32_t)(uint16Value);
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
   uint32_t * velocity = (uint32_t *)igi_ptr((uintptr_t)(vel));
   int32_t intValue1;
   int32_t find;

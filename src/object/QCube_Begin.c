@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Begin
  * Module    : object
- * Signature : void QCube_Begin(Terrain * w)
+ * Signature : void QCube_Begin(Terrain * terrain)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void QCube_Begin(Terrain * w)
+void QCube_Begin(Terrain * terrain)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(terrain));
   long double floatValue1;
   long double extraOutST1;
   int32_t localVar_8;

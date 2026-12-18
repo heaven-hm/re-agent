@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteContentControl
  * Module    : config
- * Signature : void Config_WriteContentControl(void * f)
+ * Signature : void Config_WriteContentControl(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "config.h"
 
-void Config_WriteContentControl(void * f)
+void Config_WriteContentControl(void * dataPtr)
 {
-  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t uintValue1;
   uint8_t localVar_100 [256];
 

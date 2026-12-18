@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_Create
  * Module    : scameracontrol
- * Signature : void SCameraControl_Create(SCameraControl * c, void * arg2)
+ * Signature : void SCameraControl_Create(SCameraControl * sCameraControl, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "scameracontrol.h"
 
-void SCameraControl_Create(SCameraControl * c, void * arg2)
+void SCameraControl_Create(SCameraControl * sCameraControl, void * dataPtr)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(sCameraControl));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t type;
 
   type = Terminal_GetType();

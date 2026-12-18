@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_IsNear
  * Module    : vehicle
- * Signature : int CarAI_IsNear(CarAI * ai, int id)
+ * Signature : int CarAI_IsNear(CarAI * carAI, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-int CarAI_IsNear(CarAI * ai, int id)
+int CarAI_IsNear(CarAI * carAI, int intValue)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
-  uint32_t itemId = (uint32_t)(id);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(carAI));
+  uint32_t itemId = (uint32_t)(intValue);
   uint32_t node;
   double * carPos;
   double localVar_18;

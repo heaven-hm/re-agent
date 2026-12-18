@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Update06
  * Module    : human
- * Signature : void HumanState_Update06(HumanPlayerSM * sm, HumanPlayer * p)
+ * Signature : void HumanState_Update06(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanState_Update06(HumanPlayerSM * sm, HumanPlayer * p)
+void HumanState_Update06(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(humanPlayer));
   uint32_t uintValue1;
   CodePointer * charPtr2;
 

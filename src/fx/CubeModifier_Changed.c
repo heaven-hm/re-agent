@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Changed
  * Module    : fx
- * Signature : void CubeModifier_Changed(CubeModifier * cm)
+ * Signature : void CubeModifier_Changed(CubeModifier * cubeModifier)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void CubeModifier_Changed(CubeModifier * cm)
+void CubeModifier_Changed(CubeModifier * cubeModifier)
 {
-  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cubeModifier));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

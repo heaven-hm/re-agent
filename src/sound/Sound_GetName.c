@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetName
  * Module    : sound
- * Signature : void Sound_GetName(char * arg1, const char * arg2)
+ * Signature : void Sound_GetName(char * text, const char * text2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void Sound_GetName(char * arg1, const char * arg2)
+void Sound_GetName(char * text, const char * text2)
 {
-  char * out = (char *)igi_ptr((uintptr_t)(arg1));
-  char * name = (char *)igi_ptr((uintptr_t)(arg2));
+  char * out = (char *)igi_ptr((uintptr_t)(text));
+  char * name = (char *)igi_ptr((uintptr_t)(text2));
   char * charPtr1;
   char * charPtr2;
   char charValue3;

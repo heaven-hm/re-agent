@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Delete
  * Module    : graph
- * Signature : void Graph_Delete(Graph * g)
+ * Signature : void Graph_Delete(Graph * graph)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,14 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "graph.h"
+#include "../us_guest_types.h"
 
-void Graph_Delete(Graph * g)
+void Graph_Delete(Graph * graph)
 {
-  rt_native_method_enter(0x004F9160u, "Graph_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) != 0) {
-    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))))))));
-    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) = 0;
+  rt_native_method_enter(0x004F9160u, "Graph_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)));
+  GuestGraph *self = (GuestGraph *)igi_ptr((uintptr_t)(graph));
+  if (self->nodes != 0) {
+    Mem_Free((void *)igi_ptr(self->nodes));
+    self->nodes = 0;
   }
   return;
 

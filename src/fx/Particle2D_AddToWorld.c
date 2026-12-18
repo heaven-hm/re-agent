@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_AddToWorld
  * Module    : fx
- * Signature : void Particle2D_AddToWorld(Particle2DTask * t, void ** msg)
+ * Signature : void Particle2D_AddToWorld(Particle2DTask * particle2DTask, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Particle2D_AddToWorld(Particle2DTask * t, void ** msg)
+void Particle2D_AddToWorld(Particle2DTask * particle2DTask, void ** msg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(particle2DTask));
   int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t * ptrVal1;
   uint32_t event0;

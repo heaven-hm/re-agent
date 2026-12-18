@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Update
  * Module    : sound
- * Signature : void SoundDefSound_Update(SoundDefSound * s)
+ * Signature : void SoundDefSound_Update(SoundDefSound * soundDefSound)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void SoundDefSound_Update(SoundDefSound * s)
+void SoundDefSound_Update(SoundDefSound * soundDefSound)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(soundDefSound));
   float * floatPtr1;
   double * doublePtr2;
   float floatValue3;

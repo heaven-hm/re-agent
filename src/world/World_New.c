@@ -3,7 +3,7 @@
  *
  * Name      : World_New
  * Module    : world
- * Signature : Terrain * World_New(int arg1)
+ * Signature : Terrain * World_New(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-Terrain * World_New(int arg1)
+Terrain * World_New(int intValue)
 {
-  uint32_t * rooms = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * rooms = (uint32_t *)igi_ptr((uintptr_t)(intValue));
   int32_t alloc;
   uint32_t * uintPtr2;
   int32_t intValue3;

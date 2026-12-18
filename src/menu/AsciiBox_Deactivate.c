@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Deactivate
  * Module    : menu
- * Signature : void AsciiBox_Deactivate(AsciiBox * ab)
+ * Signature : void AsciiBox_Deactivate(AsciiBox * asciiBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void AsciiBox_Deactivate(AsciiBox * ab)
+void AsciiBox_Deactivate(AsciiBox * asciiBox)
 {
-  rt_native_method_enter(0x0041D030u, "AsciiBox_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ab)));
-  int32_t angleBeta = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ab)))));
+  rt_native_method_enter(0x0041D030u, "AsciiBox_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(asciiBox)));
+  int32_t angleBeta = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((asciiBox)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) = 0;
   }

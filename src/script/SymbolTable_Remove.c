@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Remove
  * Module    : script
- * Signature : void SymbolTable_Remove(SymbolTable * arg1, const char * arg2)
+ * Signature : void SymbolTable_Remove(SymbolTable * symbolTable, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void SymbolTable_Remove(SymbolTable * arg1, const char * arg2)
+void SymbolTable_Remove(SymbolTable * symbolTable, const char * text)
 {
-  uint32_t table = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t table = (uint32_t)igi_guest_addr((const void *)(symbolTable));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
   uint32_t uintValue1;
   char find;
 

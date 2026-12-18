@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_SetFlags
  * Module    : qtask
- * Signature : void TaskType_SetFlags(uint16_t arg1, uint32_t arg2)
+ * Signature : void TaskType_SetFlags(uint16_t type, uint32_t flags)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
 
-void TaskType_SetFlags(uint16_t arg1, uint32_t arg2)
+#define TASK_TYPE_BASE 0x00AF5EE0u
+
+void TaskType_SetFlags(uint16_t type, uint32_t flags)
 {
-  rt_native_method_enter(0x00401FA0u, "TaskType_SetFlags", 2u, (uint64_t)(uint32_t)(arg1), (uint64_t)(uint32_t)(arg2));
-  uint32_t type = (uint32_t)(arg1);
-  uint32_t flags = (uint32_t)(arg2);
-  *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + (type & 0xffff) * 0x30)))) = flags | 0x20000000;
+  rt_native_method_enter(0x00401FA0u, "TaskType_SetFlags", 2u, (uint64_t)(uint32_t)(type), (uint64_t)(uint32_t)(flags));
+  GuestTaskTypeEntry *entry = (GuestTaskTypeEntry *)igi_ptr((uintptr_t)(TASK_TYPE_BASE + (uint32_t)(type & 0xffffu) * sizeof(GuestTaskTypeEntry)));
+  entry->flags = flags | 0x20000000u;
   return;
-
 }

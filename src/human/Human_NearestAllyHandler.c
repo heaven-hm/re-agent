@@ -3,7 +3,7 @@
  *
  * Name      : Human_NearestAllyHandler
  * Module    : human
- * Signature : void Human_NearestAllyHandler(Human * h, HumanNearMsg * msg)
+ * Signature : void Human_NearestAllyHandler(Human * human2, HumanNearMsg * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_NearestAllyHandler(Human * h, HumanNearMsg * msg)
+void Human_NearestAllyHandler(Human * human2, HumanNearMsg * msg)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float * floatPtr1;
   int32_t intValue2;

@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Layout
  * Module    : menu
- * Signature : void TextBox_Layout(TextBox * tb)
+ * Signature : void TextBox_Layout(TextBox * textBox2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void TextBox_Layout(TextBox * tb)
+void TextBox_Layout(TextBox * textBox2)
 {
-  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(textBox2));
   int32_t * ptrVal1;
   char expr;
   uint32_t string;

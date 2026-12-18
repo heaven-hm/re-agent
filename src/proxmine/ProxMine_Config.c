@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_Config
  * Module    : proxmine
- * Signature : void ProxMine_Config(void * arg1, WeaponConfigMsg * m)
+ * Signature : void ProxMine_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "proxmine.h"
 
-void ProxMine_Config(void * arg1, WeaponConfigMsg * m)
+void ProxMine_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(weaponConfigMsg));
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;

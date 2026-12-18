@@ -3,7 +3,7 @@
  *
  * Name      : Resource_AddChunks
  * Module    : core
- * Signature : int Resource_AddChunks(const char * arg1, Resource * arg2, Chunk * arg3, const int * arg4)
+ * Signature : int Resource_AddChunks(const char * text, Resource * resource, Chunk * chunk, const int * intPtr)
  * Evidence  : CFG gate PASS, structural score 0.7, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-int Resource_AddChunks(const char * arg1, Resource * arg2, Chunk * arg3, const int * arg4)
+int Resource_AddChunks(const char * text, Resource * resource, Chunk * chunk, const int * intPtr)
 {
-  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t pack = (int32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t form = (uint32_t)igi_guest_addr((const void *)(arg3));
-  uint32_t time = (uint32_t)igi_guest_addr((const void *)(arg4));
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(text));
+  int32_t pack = (int32_t)igi_guest_addr((const void *)(resource));
+  uint32_t form = (uint32_t)igi_guest_addr((const void *)(chunk));
+  uint32_t time = (uint32_t)igi_guest_addr((const void *)(intPtr));
   int32_t intValue1;
   int32_t create;
   uint32_t uintValue3;

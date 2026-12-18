@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Deactivate
  * Module    : menu
- * Signature : void TypeWriterBox_Deactivate(TypeWriterBox * tw)
+ * Signature : void TypeWriterBox_Deactivate(TypeWriterBox * typeWriterBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Deactivate(TypeWriterBox * tw)
+void TypeWriterBox_Deactivate(TypeWriterBox * typeWriterBox)
 {
-  rt_native_method_enter(0x0041AAA0u, "TypeWriterBox_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tw)));
-  int32_t typewriter = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tw)))));
+  rt_native_method_enter(0x0041AAA0u, "TypeWriterBox_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(typeWriterBox)));
+  int32_t typewriter = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((typeWriterBox)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) = 0;
   }

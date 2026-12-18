@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_DumpStack
  * Module    : qtask
- * Signature : void Qvm_DumpStack(Qvm * vm)
+ * Signature : void Qvm_DumpStack(Qvm * qvm)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void Qvm_DumpStack(Qvm * vm)
+void Qvm_DumpStack(Qvm * qvm)
 {
-  int32_t virtualMachine = (int32_t)igi_guest_addr((const void *)(vm));
+  int32_t virtualMachine = (int32_t)igi_guest_addr((const void *)(qvm));
   int32_t intValue1;
   bool byteValue2;
   int32_t intValue3;

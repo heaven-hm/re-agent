@@ -14,31 +14,31 @@ extern "C" {
 #endif
 
 uint32_t GraphStream_AddHandler();
-GraphStreamHandler * GraphStream_Find(int arg1);
+GraphStreamHandler * GraphStream_Find(int intValue);
 int32_t GraphStream_Hash();
-int GraphStream_PeekByte(GraphStream * s);
-char GraphStream_ReadBlob(GraphStream * s, void * arg2, int arg3);
-char GraphStream_ReadByte(GraphStream * s, uint8_t * arg2);
-char GraphStream_ReadDouble(GraphStream * s, double * out);
-char GraphStream_ReadFloat(GraphStream * s, float * arg2);
-char GraphStream_ReadInt(GraphStream * s, int * arg2);
-char GraphStream_ReadShort(GraphStream * s, uint16_t * out);
+int GraphStream_PeekByte(GraphStream * graphStream);
+char GraphStream_ReadBlob(GraphStream * graphStream, void * dataPtr, int intValue);
+char GraphStream_ReadByte(GraphStream * graphStream, uint8_t * bytePtr);
+char GraphStream_ReadDouble(GraphStream * graphStream, double * out);
+char GraphStream_ReadFloat(GraphStream * graphStream, float * floatPtr);
+char GraphStream_ReadInt(GraphStream * graphStream, int * intPtr);
+char GraphStream_ReadShort(GraphStream * graphStream, uint16_t * out);
 uint32_t GraphStream_ReadString();
-void GraphStream_ReadValue(GraphStreamValue * v, void * arg2, int arg3);
-char GraphStream_ReadVec3d(GraphStream * s, Vec3d * arg2);
-void GraphStream_Skip(GraphStream * s, int arg2);
-char GraphStream_WriteBlob(GraphStream * s, const void * arg2, int arg3);
+void GraphStream_ReadValue(GraphStreamValue * graphStreamValue, void * dataPtr, int intValue);
+char GraphStream_ReadVec3d(GraphStream * graphStream, Vec3d * vec3D);
+void GraphStream_Skip(GraphStream * graphStream, int intValue);
+char GraphStream_WriteBlob(GraphStream * graphStream, const void * dataPtr, int intValue);
 uint32_t GraphStream_WriteByte();
 uint32_t GraphStream_WriteDouble();
-char GraphStream_WriteFloat(GraphStream * s, float v);
-char GraphStream_WriteInt(GraphStream * s, int v);
-char GraphStream_WriteShort(GraphStream * s, int16_t v);
-char GraphStream_WriteString(GraphStream * s, const char * v);
-char GraphStream_WriteUByte(GraphStream * s, uint8_t v);
-char GraphStream_WriteUInt(GraphStream * s, uint32_t v);
-char GraphStream_WriteUShort(GraphStream * s, uint16_t v);
-void GraphStream_WriteValue(GraphStream * s, const char * arg2, int arg3, const void * arg4, int arg5);
-char GraphStream_WriteVec3d(GraphStream * s, const Vec3d * v);
+char GraphStream_WriteFloat(GraphStream * graphStream, float floatValue);
+char GraphStream_WriteInt(GraphStream * graphStream, int intValue);
+char GraphStream_WriteShort(GraphStream * graphStream, int16_t int16Value);
+char GraphStream_WriteString(GraphStream * graphStream, const char * text);
+char GraphStream_WriteUByte(GraphStream * graphStream, uint8_t byteValue);
+char GraphStream_WriteUInt(GraphStream * graphStream, uint32_t uintValue);
+char GraphStream_WriteUShort(GraphStream * graphStream, uint16_t uint16Value);
+void GraphStream_WriteValue(GraphStream * graphStream, const char * text2, int intValue, const void * dataPtr, int intValue2);
+char GraphStream_WriteVec3d(GraphStream * graphStream, const Vec3d * vec3D);
 #ifdef __cplusplus
 }
 #endif

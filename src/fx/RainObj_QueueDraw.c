@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_QueueDraw
  * Module    : fx
- * Signature : void RainObj_QueueDraw(RainObj * r)
+ * Signature : void RainObj_QueueDraw(RainObj * rainObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void RainObj_QueueDraw(RainObj * r)
+void RainObj_QueueDraw(RainObj * rainObj)
 {
-  rt_native_method_enter(0x004F7960u, "RainObj_QueueDraw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)));
-  uint32_t result = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
+  rt_native_method_enter(0x004F7960u, "RainObj_QueueDraw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rainObj)));
+  uint32_t result = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainObj)))));
   int32_t alloc;
 
   alloc = Frame_Alloc((int)(0x10));

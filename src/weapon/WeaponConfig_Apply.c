@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfig_Apply
  * Module    : weapon
- * Signature : void WeaponConfig_Apply(WeaponConfig * c)
+ * Signature : void WeaponConfig_Apply(WeaponConfig * weaponConfig)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void WeaponConfig_Apply(WeaponConfig * c)
+void WeaponConfig_Apply(WeaponConfig * weaponConfig)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(weaponConfig));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t used;

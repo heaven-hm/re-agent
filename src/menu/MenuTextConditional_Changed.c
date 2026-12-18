@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_Changed
  * Module    : menu
- * Signature : void MenuTextConditional_Changed(MenuTextConditional * mt, void * arg2)
+ * Signature : void MenuTextConditional_Changed(MenuTextConditional * menuTextConditional, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.308, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuTextConditional_Changed(MenuTextConditional * mt, void * arg2)
+void MenuTextConditional_Changed(MenuTextConditional * menuTextConditional, void * dataPtr)
 {
-  int32_t material = (int32_t)igi_guest_addr((const void *)(mt));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t material = (int32_t)igi_guest_addr((const void *)(menuTextConditional));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t intValue1;
   int32_t intValue2;
   char expr;

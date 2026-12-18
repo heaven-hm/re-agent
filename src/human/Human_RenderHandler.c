@@ -3,7 +3,7 @@
  *
  * Name      : Human_RenderHandler
  * Module    : human
- * Signature : void Human_RenderHandler(Human * h, void ** msg)
+ * Signature : void Human_RenderHandler(Human * human2, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_RenderHandler(Human * h, void ** msg)
+void Human_RenderHandler(Human * human2, void ** msg)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   uint16_t uintValue1;
   int32_t intValue2;

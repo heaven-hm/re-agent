@@ -3,7 +3,7 @@
  *
  * Name      : Door_RunHandler
  * Module    : world
- * Signature : void Door_RunHandler(Door * d)
+ * Signature : void Door_RunHandler(Door * door)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Door_RunHandler(Door * d)
+void Door_RunHandler(Door * door)
 {
-  double data = (double)igi_guest_addr((const void *)(d));
+  double data = (double)igi_guest_addr((const void *)(door));
   double * doublePtr1;
   float floatValue2;
   int16_t shortValue3;

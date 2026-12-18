@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Free
  * Module    : anim
- * Signature : void BoneObj_Free(BoneObj * o)
+ * Signature : void BoneObj_Free(BoneObj * boneObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,10 +16,10 @@
 #include "anim.h"
 #include "../us_guest_types.h"
 
-void BoneObj_Free(BoneObj * o)
+void BoneObj_Free(BoneObj * boneObj)
 {
-  rt_native_method_enter(0x004D2E40u, "BoneObj_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)));
-  GuestBoneObj *object = (GuestBoneObj *)igi_ptr((uintptr_t)(o));
+  rt_native_method_enter(0x004D2E40u, "BoneObj_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(boneObj)));
+  GuestBoneObj *object = (GuestBoneObj *)igi_ptr((uintptr_t)(boneObj));
   GuestSkeleton *skeleton = (GuestSkeleton *)igi_ptr((uintptr_t)(US_SKELETONS_BASE +
                                                                (uint32_t)object->skel * sizeof(GuestSkeleton)));
   int32_t count = skeleton->count;

@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Create
  * Module    : ai
- * Signature : void GuardGenerator_Create(GuardGenerator * g)
+ * Signature : void GuardGenerator_Create(GuardGenerator * generator)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,18 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "ai.h"
+#include "../us_guest_types.h"
 
-void GuardGenerator_Create(GuardGenerator * g)
+void GuardGenerator_Create(GuardGenerator * generator)
 {
-  rt_native_method_enter(0x00487EB0u, "GuardGenerator_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  VarString_Init(((VarString *)igi_ptr((uintptr_t)((group + 0x20)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x70)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x71)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x74)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x78)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x72)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x7c)))) = 0;
+  rt_native_method_enter(0x00487EB0u, "GuardGenerator_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(generator)));
+  GuestGuardGenerator *self = (GuestGuardGenerator *)igi_ptr((uintptr_t)(generator));
+  uint32_t generatorAddress = igi_guest_addr(self);
+  VarString_Init((VarString *)igi_ptr((uintptr_t)(generatorAddress + (uint32_t)offsetof(GuestGuardGenerator, on))));
+  self->isOn = 0;
+  self->registered = 0;
+  self->nSpawns = 0;
+  self->maxSpawns = 0;
+  self->isSpawned = 0;
+  self->tree = 0;
   return;
 
 }

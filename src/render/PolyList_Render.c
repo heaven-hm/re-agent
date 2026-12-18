@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_Render
  * Module    : render
- * Signature : void PolyList_Render(PolyList * p)
+ * Signature : void PolyList_Render(PolyList * polyList)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void PolyList_Render(PolyList * p)
+void PolyList_Render(PolyList * polyList)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(polyList));
   int32_t * ptrVal1;
 
   if (*(int32_t *)(param + 0x9c) != 0) {

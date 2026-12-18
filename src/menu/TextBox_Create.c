@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Create
  * Module    : menu
- * Signature : void TextBox_Create(TextBox * tb, void * arg)
+ * Signature : void TextBox_Create(TextBox * textBox, void * arg)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void TextBox_Create(TextBox * tb, void * arg)
+void TextBox_Create(TextBox * textBox, void * arg)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(tb));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(textBox));
   uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(arg));
   uint32_t type;
 

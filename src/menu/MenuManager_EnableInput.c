@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_EnableInput
  * Module    : menu
- * Signature : void MenuManager_EnableInput(MenuManager * mm)
+ * Signature : void MenuManager_EnableInput(MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "menu.h"
+#include "../us_guest_types.h"
 
-void MenuManager_EnableInput(MenuManager * mm)
+void MenuManager_EnableInput(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x004190C0u, "MenuManager_EnableInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mm)));
-  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x26c2)))) = 1;
+  rt_native_method_enter(0x004190C0u, "MenuManager_EnableInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(menuManager));
+  self->inputEnabled = 1;
   return;
 
 }

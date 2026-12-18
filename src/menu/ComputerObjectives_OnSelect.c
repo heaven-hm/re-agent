@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_OnSelect
  * Module    : menu
- * Signature : void ComputerObjectives_OnSelect(ComputerButtonItem * b, int * id)
+ * Signature : void ComputerObjectives_OnSelect(ComputerButtonItem * computerButtonItem, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void ComputerObjectives_OnSelect(ComputerButtonItem * b, int * id)
+void ComputerObjectives_OnSelect(ComputerButtonItem * computerButtonItem, int * intPtr)
 {
-  rt_native_method_enter(0x00469060u, "ComputerObjectives_OnSelect", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(b)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(id)));
-  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
-  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(id));
+  rt_native_method_enter(0x00469060u, "ComputerObjectives_OnSelect", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerButtonItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerButtonItem)))));
+  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   uint8_t buttons;
   uint32_t byId;
   int32_t get;

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_Find
  * Module    : physics
- * Signature : PhysicsObjType * PhysicsObjType_Find(const char * arg1)
+ * Signature : PhysicsObjType * PhysicsObjType_Find(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "physics.h"
 
-PhysicsObjType * PhysicsObjType_Find(const char * arg1)
+PhysicsObjType * PhysicsObjType_Find(const char * text)
 {
-  uint8_t * model = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  uint8_t * model = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint8_t byteValue1;
   int32_t count;
   uint8_t * bytePtr3;

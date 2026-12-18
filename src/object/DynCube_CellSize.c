@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_CellSize
  * Module    : object
- * Signature : unsigned int DynCube_CellSize(int x0, int y0, int z0, int x1, int y1, int z1)
+ * Signature : unsigned int DynCube_CellSize(int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,28 @@
  */
 #include "object.h"
 
-unsigned int DynCube_CellSize(int x0, int y0, int z0, int x1, int y1, int z1)
+unsigned int DynCube_CellSize(int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6)
 {
-  rt_native_method_enter(0x004C67E0u, "DynCube_CellSize", 6u, (uint64_t)(uint32_t)(x0), (uint64_t)(uint32_t)(y0), (uint64_t)(uint32_t)(z0), (uint64_t)(uint32_t)(x1), (uint64_t)(uint32_t)(y1), (uint64_t)(uint32_t)(z1));
-  uint32_t coordX0 = (uint32_t)(x0);
-  uint32_t coordY0 = (uint32_t)(y0);
-  uint32_t coordZ0 = (uint32_t)(z0);
-  uint32_t coordX1 = (uint32_t)(x1);
-  uint32_t coordY1 = (uint32_t)(y1);
-  uint32_t coordZ1 = (uint32_t)(z1);
-  int32_t intValue1;
-  uint32_t uintValue2;
+  rt_native_method_enter(0x004C67E0u, "DynCube_CellSize", 6u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)(intValue3), (uint64_t)(uint32_t)(intValue4), (uint64_t)(uint32_t)(intValue5), (uint64_t)(uint32_t)(intValue6));
+  uint32_t diff = (uint32_t)(intValue ^ intValue4) | (uint32_t)(intValue2 ^ intValue5) | (uint32_t)(intValue3 ^ intValue6);
+  uint32_t size;
+  int highestBit;
 
-  uintValue2 = coordX0 ^ coordX1 | coordY0 ^ coordY1 | coordZ0 ^ coordZ1;
-  if (uintValue2 == 0) {
-    return (unsigned int)(0x2000);
+  if (diff == 0) {
+    return 0x2000u;
   }
-  intValue1 = 0x1f;
-  if (uintValue2 != 0) {
-    for (; uintValue2 >> intValue1 == 0; intValue1 = intValue1 + -1) {
-    }
+
+  highestBit = 0x1f;
+  for (; diff >> highestBit == 0; highestBit--) {
   }
-  uintValue2 = 1 << ((uint8_t)intValue1 & 0x1f);
-  if (uintValue2 < 0x2000) {
-    return (unsigned int)(0x2000);
+
+  size = 1u << ((uint32_t)highestBit & 0x1fu);
+  if (size < 0x2000u) {
+    return 0x2000u;
   }
-  if (0x40000000 < uintValue2) {
-    uintValue2 = 0x40000000;
+  if (size > 0x40000000u) {
+    size = 0x40000000u;
   }
-  return (unsigned int)(uintValue2);
+  return size;
 
 }

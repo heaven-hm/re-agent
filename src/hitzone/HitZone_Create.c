@@ -3,7 +3,7 @@
  *
  * Name      : HitZone_Create
  * Module    : hitzone
- * Signature : void HitZone_Create(VehiclePart * p)
+ * Signature : void HitZone_Create(VehiclePart * vehiclePart)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "hitzone.h"
 
-void HitZone_Create(VehiclePart * p)
+void HitZone_Create(VehiclePart * vehiclePart)
 {
-  rt_native_method_enter(0x00427F30u, "HitZone_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  rt_native_method_enter(0x00427F30u, "HitZone_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehiclePart)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehiclePart)))));
   *((uint32_t *)igi_ptr((uintptr_t)((param + 0xdc)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((param + 0xe8)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((param + 0x6c)))) = 0;

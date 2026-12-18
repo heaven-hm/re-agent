@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_SetTime
  * Module    : render
- * Signature : void Dirlight_SetTime(float arg1)
+ * Signature : void Dirlight_SetTime(float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Dirlight_SetTime(float arg1)
+void Dirlight_SetTime(float floatValue)
 {
-  double time = (double)(arg1);
+  double time = (double)(floatValue);
   int32_t intValue1;
   int32_t intValue2;
 

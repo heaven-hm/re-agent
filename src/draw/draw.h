@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void Draw_Rect(float x, float y, float w, float h, float r, float g, float b, int arg8, int arg9);
-void Draw_RectA(float x, float y, float w, float h, float r, float g, float b, float arg8, int arg9, int arg10);
-void Draw_RectAZ(float x, float y, float w, float h, float r, float g, float b, float arg8, float z, int arg10, int arg11);
-void Draw_RectGradient(float x, float y, float w, float h, float r0, float g0, float b0, float r1, float g1, float b1, float r2, float g2, float b2, float r3, float g3, float b3, float a0, float a1, float a2, float a3, float z, int arg22, int arg23);
+void Draw_Rect(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, int intValue, int intValue2);
+void Draw_RectA(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, int intValue, int intValue2);
+void Draw_RectAZ(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, int intValue, int intValue2);
+void Draw_RectGradient(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, float floatValue10, float floatValue11, float floatValue12, float floatValue13, float floatValue14, float floatValue15, float floatValue16, float floatValue17, float floatValue18, float floatValue19, float floatValue20, float floatValue21, int intValue, int intValue2);
 uint32_t Draw_RectZ();
-void Draw_Sprite(const Sprite * arg1, float x, float y, float r, float g, float b, int arg7, int arg8, int arg9);
-void Draw_SpriteZ(const Sprite * arg1, float x, float y, float r, float g, float b, int arg7, int arg8, int arg9, float z);
+void Draw_Sprite(const Sprite * sprite, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, int intValue, int intValue2, int intValue3);
+void Draw_SpriteZ(const Sprite * sprite, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, int intValue, int intValue2, int intValue3, float floatValue6);
 #ifdef __cplusplus
 }
 #endif

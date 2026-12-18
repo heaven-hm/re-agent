@@ -3,7 +3,7 @@
  *
  * Name      : Switch_DeleteHandler
  * Module    : world
- * Signature : void Switch_DeleteHandler(Switch * s)
+ * Signature : void Switch_DeleteHandler(Switch * switch2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "world.h"
 
-void Switch_DeleteHandler(Switch * s)
+void Switch_DeleteHandler(Switch * switch2)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(switch2));
   uint32_t taskList0;
   int32_t deactivateEvent;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(s));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(switch2));
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(text));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();

@@ -3,7 +3,7 @@
  *
  * Name      : ParamInt16_Size
  * Module    : script
- * Signature : void ParamInt16_Size(int16_t * arg1, int * arg2)
+ * Signature : void ParamInt16_Size(int16_t * field, int * size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-void ParamInt16_Size(int16_t * arg1, int * arg2)
+void ParamInt16_Size(int16_t * field, int * size)
 {
-  rt_native_method_enter(0x004F01B0u, "ParamInt16_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t field = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  *size = 2;
+  rt_native_method_enter(0x004F01B0u, "ParamInt16_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(field)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(size)));
+  int32_t *out = (int32_t *)igi_ptr((uintptr_t)(size));
+  (void)field;
+  *out = 2;
   return;
 
 }

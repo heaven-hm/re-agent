@@ -3,7 +3,7 @@
  *
  * Name      : Task_Delete
  * Module    : qtask
- * Signature : void Task_Delete(Task * arg1)
+ * Signature : void Task_Delete(Task * task2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void Task_Delete(Task * arg1)
+void Task_Delete(Task * task2)
 {
-  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(task2));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t intValue3;

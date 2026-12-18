@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Changed
  * Module    : menu
- * Signature : void AsciiBox_Changed(AsciiBox * ab, void * arg2)
+ * Signature : void AsciiBox_Changed(AsciiBox * asciiBox, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void AsciiBox_Changed(AsciiBox * ab, void * arg2)
+void AsciiBox_Changed(AsciiBox * asciiBox, void * dataPtr)
 {
-  int32_t angleBeta = (int32_t)igi_guest_addr((const void *)(ab));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t angleBeta = (int32_t)igi_guest_addr((const void *)(asciiBox));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t font;
   uint32_t changedEvent;
   uint32_t type;

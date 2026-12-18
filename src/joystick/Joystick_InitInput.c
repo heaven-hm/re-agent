@@ -3,7 +3,7 @@
  *
  * Name      : Joystick_InitInput
  * Module    : joystick
- * Signature : void Joystick_InitInput(int i)
+ * Signature : void Joystick_InitInput(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "joystick.h"
 
-void Joystick_InitInput(int i)
+void Joystick_InitInput(int intValue)
 {
-  rt_native_method_enter(0x00509F00u, "Joystick_InitInput", 1u, (uint64_t)(uint32_t)(i));
-  int32_t index = (int32_t)(i);
+  rt_native_method_enter(0x00509F00u, "Joystick_InitInput", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t index = (int32_t)(intValue);
   int32_t entryOffset;
 
   entryOffset = index * 0x28;

@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Create
  * Module    : menu
- * Signature : void ListBox_Create(ListBox * lb, void * arg2)
+ * Signature : void ListBox_Create(ListBox * listBox2, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ListBox_Create(ListBox * lb, void * arg2)
+void ListBox_Create(ListBox * listBox2, void * dataPtr)
 {
-  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(listBox2));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t type;
   uint32_t uintValue2;
   int32_t intValue3;

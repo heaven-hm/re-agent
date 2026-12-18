@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_Touch
  * Module    : weapon
- * Signature : void GunPickup_Touch(GunPickup * t, Toucher * by)
+ * Signature : void GunPickup_Touch(GunPickup * gunPickup, Toucher * toucher)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void GunPickup_Touch(GunPickup * t, Toucher * by)
+void GunPickup_Touch(GunPickup * gunPickup, Toucher * toucher)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t * boundY = (int32_t *)igi_ptr((uintptr_t)(by));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(gunPickup));
+  int32_t * boundY = (int32_t *)igi_ptr((uintptr_t)(toucher));
   float floatValue1;
   int32_t find;
   uint32_t dynamic;

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_OpenScreen
  * Module    : menu
- * Signature : void MenuManager_OpenScreen(MenuManager * mm, int arg2, int arg3)
+ * Signature : void MenuManager_OpenScreen(MenuManager * menuManager, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void MenuManager_OpenScreen(MenuManager * mm, int arg2, int arg3)
+void MenuManager_OpenScreen(MenuManager * menuManager, int intValue, int intValue2)
 {
-  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
-  uint32_t screen = (uint32_t)(arg2);
-  int32_t checkLanguage = (int32_t)(arg3);
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(menuManager));
+  uint32_t screen = (uint32_t)(intValue);
+  int32_t checkLanguage = (int32_t)(intValue2);
   int32_t byId;
 
   *(uint32_t *)(minimap + 0x20) = screen;

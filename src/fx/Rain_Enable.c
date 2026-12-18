@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Enable
  * Module    : fx
- * Signature : void Rain_Enable(int on)
+ * Signature : void Rain_Enable(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void Rain_Enable(int on)
+void Rain_Enable(int intValue)
 {
-  rt_native_method_enter(0x00499FD0u, "Rain_Enable", 1u, (uint64_t)(uint32_t)(on));
-  uint32_t enabled = (uint32_t)(on);
+  rt_native_method_enter(0x00499FD0u, "Rain_Enable", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t enabled = (uint32_t)(intValue);
   globalData_00543c58 = enabled;
   return;
 

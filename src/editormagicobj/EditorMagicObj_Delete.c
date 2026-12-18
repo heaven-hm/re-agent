@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Delete
  * Module    : editormagicobj
- * Signature : void EditorMagicObj_Delete(EditorMagicObj * o)
+ * Signature : void EditorMagicObj_Delete(EditorMagicObj * editorMagicObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "editormagicobj.h"
 
-void EditorMagicObj_Delete(EditorMagicObj * o)
+void EditorMagicObj_Delete(EditorMagicObj * editorMagicObj)
 {
-  rt_native_method_enter(0x0051B940u, "EditorMagicObj_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)));
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  rt_native_method_enter(0x0051B940u, "EditorMagicObj_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(editorMagicObj)));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((editorMagicObj)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x68)))),object);
   return;
 

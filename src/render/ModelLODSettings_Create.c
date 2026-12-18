@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettings_Create
  * Module    : render
- * Signature : void ModelLODSettings_Create(ModelLODSettings * s)
+ * Signature : void ModelLODSettings_Create(ModelLODSettings * modelLODSettings)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void ModelLODSettings_Create(ModelLODSettings * s)
+void ModelLODSettings_Create(ModelLODSettings * modelLODSettings)
 {
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelLODSettings)))));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x30)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x34)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x38)))) = 0;

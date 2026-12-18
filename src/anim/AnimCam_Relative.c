@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Relative
  * Module    : anim
- * Signature : void AnimCam_Relative(AnimCam * c)
+ * Signature : void AnimCam_Relative(AnimCam * animCam)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimCam_Relative(AnimCam * c)
+void AnimCam_Relative(AnimCam * animCam)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(animCam));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

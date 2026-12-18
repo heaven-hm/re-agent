@@ -3,7 +3,7 @@
  *
  * Name      : Computer_DrawWrapped
  * Module    : menu
- * Signature : int Computer_DrawWrapped(int x, int y, float z, int arg4, int arg5, const char * arg6, Sprite * arg7, int arg8)
+ * Signature : int Computer_DrawWrapped(int intValue, int intValue2, float floatValue, int intValue5, int intValue7, const char * text2, Sprite * sprite, int intValue8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "menu.h"
 
-int Computer_DrawWrapped(int x, int y, float z, int arg4, int arg5, const char * arg6, Sprite * arg7, int arg8)
+int Computer_DrawWrapped(int intValue, int intValue2, float floatValue, int intValue5, int intValue7, const char * text2, Sprite * sprite, int intValue8)
 {
-  int32_t coordX = (int32_t)(x);
-  int32_t coordY = (int32_t)(y);
-  uint32_t coordZ = (uint32_t)(z);
-  int32_t width = (int32_t)(arg4);
-  uint32_t unused = (uint32_t)(arg5);
-  char * text = (char *)igi_ptr((uintptr_t)(arg6));
-  uint32_t font = (uint32_t)igi_guest_addr((const void *)(arg7));
-  int32_t color = (int32_t)(arg8);
+  int32_t coordX = (int32_t)(intValue);
+  int32_t coordY = (int32_t)(intValue2);
+  uint32_t coordZ = (uint32_t)(floatValue);
+  int32_t width = (int32_t)(intValue5);
+  uint32_t unused = (uint32_t)(intValue7);
+  char * text = (char *)igi_ptr((uintptr_t)(text2));
+  uint32_t font = (uint32_t)igi_guest_addr((const void *)(sprite));
+  int32_t color = (int32_t)(intValue8);
   char charValue1;
   bool byteValue2;
   int32_t intValue3;

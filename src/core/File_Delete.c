@@ -3,7 +3,7 @@
  *
  * Name      : File_Delete
  * Module    : core
- * Signature : void File_Delete(const char * arg1)
+ * Signature : void File_Delete(const char * text)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void File_Delete(const char * arg1)
+void File_Delete(const char * text)
 {
-  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(text));
   char * charPtr1;
   char charValue2;
   int32_t intValue3;

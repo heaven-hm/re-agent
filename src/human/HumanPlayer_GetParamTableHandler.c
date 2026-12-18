@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_GetParamTableHandler
  * Module    : human
- * Signature : void HumanPlayer_GetParamTableHandler(HumanPlayer * h, void ** arg2)
+ * Signature : void HumanPlayer_GetParamTableHandler(HumanPlayer * humanPlayer, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanPlayer_GetParamTableHandler(HumanPlayer * h, void ** arg2)
+void HumanPlayer_GetParamTableHandler(HumanPlayer * humanPlayer, void ** dataPtr)
 {
-  rt_native_method_enter(0x004108B0u, "HumanPlayer_GetParamTableHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004108B0u, "HumanPlayer_GetParamTableHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_0056e09c;
   return;
 

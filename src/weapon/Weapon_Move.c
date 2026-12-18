@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_Move
  * Module    : weapon
- * Signature : void Weapon_Move(Task * w, Vec3d * pos, Matrix * m)
+ * Signature : void Weapon_Move(Task * task, Vec3d * pos, Matrix * matrix2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "weapon.h"
 
-void Weapon_Move(Task * w, Vec3d * pos, Matrix * m)
+void Weapon_Move(Task * task, Vec3d * pos, Matrix * matrix2)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(task));
   uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
-  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(m));
+  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(matrix2));
   uint32_t localVar_8;
   uint32_t localVar_4;
 

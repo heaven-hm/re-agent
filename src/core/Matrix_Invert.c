@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_Invert
  * Module    : core
- * Signature : void Matrix_Invert(Matrix * arg1, const Matrix * m)
+ * Signature : void Matrix_Invert(Matrix * matrix2, const Matrix * matrix3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void Matrix_Invert(Matrix * arg1, const Matrix * m)
+void Matrix_Invert(Matrix * matrix2, const Matrix * matrix3)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  float * out = (float *)igi_ptr((uintptr_t)(matrix2));
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix3));
   float floatValue1;
   int32_t intValue2;
   float * floatPtr3;

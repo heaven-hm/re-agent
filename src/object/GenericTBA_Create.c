@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_Create
  * Module    : object
- * Signature : void GenericTBA_Create(GenericTBA * t, void * arg2)
+ * Signature : void GenericTBA_Create(GenericTBA * genericTBA, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "object.h"
 
-void GenericTBA_Create(GenericTBA * t, void * arg2)
+void GenericTBA_Create(GenericTBA * genericTBA, void * dataPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(genericTBA));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t taskList0;
   uint32_t type;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(t));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(genericTBA));
   type = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(task,arg);
   ExplodeObject_Setup(task,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,

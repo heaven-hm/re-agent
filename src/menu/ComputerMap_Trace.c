@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Trace
  * Module    : menu
- * Signature : void ComputerMap_Trace(ComputerMap * arg1)
+ * Signature : void ComputerMap_Trace(ComputerMap * computerMap)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerMap_Trace(ComputerMap * arg1)
+void ComputerMap_Trace(ComputerMap * computerMap)
 {
-  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t map = (int32_t)igi_guest_addr((const void *)(computerMap));
   float floatValue1;
   float floatValue2;
   float floatValue3;

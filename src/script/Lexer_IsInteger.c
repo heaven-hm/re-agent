@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_IsInteger
  * Module    : script
- * Signature : int Lexer_IsInteger(Token * arg1)
+ * Signature : int Lexer_IsInteger(Token * token)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-int Lexer_IsInteger(Token * arg1)
+int Lexer_IsInteger(Token * token)
 {
-  int32_t tok = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t tok = (int32_t)igi_guest_addr((const void *)(token));
   char charValue1;
   char * charPtr2;
 

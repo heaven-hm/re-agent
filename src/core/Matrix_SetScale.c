@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetScale
  * Module    : core
- * Signature : void Matrix_SetScale(Matrix * m, float sx, float sy, float sz)
+ * Signature : void Matrix_SetScale(Matrix * matrix2, float floatValue, float floatValue2, float floatValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-void Matrix_SetScale(Matrix * m, float sx, float sy, float sz)
+void Matrix_SetScale(Matrix * matrix2, float floatValue, float floatValue2, float floatValue3)
 {
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
-  uint32_t scaleX = (uint32_t)(sx);
-  uint32_t scaleY = (uint32_t)(sy);
-  uint32_t size = (uint32_t)(sz);
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
+  uint32_t scaleX = (uint32_t)(floatValue);
+  uint32_t scaleY = (uint32_t)(floatValue2);
+  uint32_t size = (uint32_t)(floatValue3);
   matrix[4] = scaleY;
   *matrix = scaleX;
   matrix[8] = size;

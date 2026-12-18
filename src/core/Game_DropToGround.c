@@ -3,7 +3,7 @@
  *
  * Name      : Game_DropToGround
  * Module    : core
- * Signature : void Game_DropToGround(void * arg1, Vec3d * pos)
+ * Signature : void Game_DropToGround(void * dataPtr, Vec3d * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Game_DropToGround(void * arg1, Vec3d * pos)
+void Game_DropToGround(void * dataPtr, Vec3d * pos)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t position = (int32_t)igi_guest_addr((const void *)(pos));
   uint32_t event13;
   double localVar_80;

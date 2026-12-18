@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_FindByKey
  * Module    : weapon
- * Signature : WeaponType * WeaponType_FindByKey(const char * arg1)
+ * Signature : WeaponType * WeaponType_FindByKey(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-WeaponType * WeaponType_FindByKey(const char * arg1)
+WeaponType * WeaponType_FindByKey(const char * text)
 {
-  uint8_t * key = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  uint8_t * key = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint8_t byteValue1;
   int32_t count;
   int32_t get;

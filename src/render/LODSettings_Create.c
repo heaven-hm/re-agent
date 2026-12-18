@@ -3,7 +3,7 @@
  *
  * Name      : LODSettings_Create
  * Module    : render
- * Signature : void LODSettings_Create(LODSettings * s)
+ * Signature : void LODSettings_Create(LODSettings * settings)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,19 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-void LODSettings_Create(LODSettings * s)
+void LODSettings_Create(LODSettings * settings)
 {
-  rt_native_method_enter(0x004EDA70u, "LODSettings_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x28)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x2c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x30)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x34)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x38)))) = 0x3f800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x3c)))) = 0x40800000;
+  rt_native_method_enter(0x004EDA70u, "LODSettings_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(settings)));
+  GuestLODSettings *self = (GuestLODSettings *)igi_ptr((uintptr_t)(settings));
+  self->splineDetail = 0;
+  self->rigidDetail = 0;
+  self->boneDetail = 0;
+  self->splineCull = 0;
+  self->rigidCull = 0;
+  self->boneCull = 0;
+  self->blend = 0x3F800000u;
+  self->range = 0x40800000u;
   return;
 
 }

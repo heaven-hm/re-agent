@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteUByte
  * Module    : graphstream
- * Signature : char GraphStream_WriteUByte(GraphStream * s, uint8_t v)
+ * Signature : char GraphStream_WriteUByte(GraphStream * graphStream, uint8_t byteValue)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graphstream.h"
 
-char GraphStream_WriteUByte(GraphStream * s, uint8_t v)
+char GraphStream_WriteUByte(GraphStream * graphStream, uint8_t byteValue)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  uint32_t value = (uint32_t)(v);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(graphStream));
+  uint32_t value = (uint32_t)(byteValue);
   uint32_t _stackArr_4;
   uint16_t inCX;
   uint8_t stackBytes_4 [3];

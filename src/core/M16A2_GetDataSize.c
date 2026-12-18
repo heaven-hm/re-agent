@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_GetDataSize
  * Module    : core
- * Signature : void M16A2_GetDataSize(void * arg1, int * arg2)
+ * Signature : void M16A2_GetDataSize(void * dataPtr, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-void M16A2_GetDataSize(void * arg1, int * arg2)
+void M16A2_GetDataSize(void * dataPtr, int * intPtr)
 {
-  rt_native_method_enter(0x004737E0u, "M16A2_GetDataSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004737E0u, "M16A2_GetDataSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *size = 0x1c;
   return;
 

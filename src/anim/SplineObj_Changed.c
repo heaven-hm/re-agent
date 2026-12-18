@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_Changed
  * Module    : anim
- * Signature : void SplineObj_Changed(SplineObj * o, char * arg2)
+ * Signature : void SplineObj_Changed(SplineObj * splineObj, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void SplineObj_Changed(SplineObj * o, char * arg2)
+void SplineObj_Changed(SplineObj * splineObj, char * text)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(splineObj));
+  char * arg = (char *)igi_ptr((uintptr_t)(text));
   int32_t * ptrVal1;
   float floatValue2;
   float floatValue3;

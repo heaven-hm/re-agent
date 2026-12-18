@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_AnimDone
  * Module    : human
- * Signature : char HumanPlayer_AnimDone(Human * h)
+ * Signature : char HumanPlayer_AnimDone(Human * human2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-char HumanPlayer_AnimDone(Human * h)
+char HumanPlayer_AnimDone(Human * human2)
 {
-  rt_native_method_enter(0x00489F50u, "HumanPlayer_AnimDone", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  rt_native_method_enter(0x00489F50u, "HumanPlayer_AnimDone", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   return (char)((*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))) + 0x70)))) + 4)))) & 0x100) != 0);
 
 }

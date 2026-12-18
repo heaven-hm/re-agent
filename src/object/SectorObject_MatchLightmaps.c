@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_MatchLightmaps
  * Module    : object
- * Signature : void SectorObject_MatchLightmaps(SectorObject * so, int * arg2)
+ * Signature : void SectorObject_MatchLightmaps(SectorObject * sectorObject, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "object.h"
 
-void SectorObject_MatchLightmaps(SectorObject * so, int * arg2)
+void SectorObject_MatchLightmaps(SectorObject * sectorObject, int * intPtr)
 {
-  rt_native_method_enter(0x004DBF00u, "SectorObject_MatchLightmaps", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(so)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((so)))));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004DBF00u, "SectorObject_MatchLightmaps", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sectorObject)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sectorObject)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   if (*arg == 0) {
     arg[1] = 0;
     return;

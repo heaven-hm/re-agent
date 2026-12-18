@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_GetUseKind
  * Module    : terminal
- * Signature : void Terminal_GetUseKind(Terminal * t, int * arg2)
+ * Signature : void Terminal_GetUseKind(Terminal * terminal, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,10 @@
  */
 #include "terminal.h"
 
-void Terminal_GetUseKind(Terminal * t, int * arg2)
+void Terminal_GetUseKind(Terminal * terminal, int * intPtr)
 {
-  rt_native_method_enter(0x00443D70u, "Terminal_GetUseKind", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00443D70u, "Terminal_GetUseKind", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terminal)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *out = 5;
   return;
 

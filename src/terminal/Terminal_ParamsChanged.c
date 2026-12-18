@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_ParamsChanged
  * Module    : terminal
- * Signature : void Terminal_ParamsChanged(Terminal * t, void * arg2)
+ * Signature : void Terminal_ParamsChanged(Terminal * terminal, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "terminal.h"
 
-void Terminal_ParamsChanged(Terminal * t, void * arg2)
+void Terminal_ParamsChanged(Terminal * terminal, void * dataPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terminal));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t changedEvent;
   uint32_t type;
 

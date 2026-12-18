@@ -3,7 +3,7 @@
  *
  * Name      : Game_ParseLevelArg
  * Module    : core
- * Signature : void Game_ParseLevelArg(const char * arg1)
+ * Signature : void Game_ParseLevelArg(const char * text)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void Game_ParseLevelArg(const char * arg1)
+void Game_ParseLevelArg(const char * text)
 {
-  rt_native_method_enter(0x00415B10u, "Game_ParseLevelArg", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
-  uint32_t rest = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  rt_native_method_enter(0x00415B10u, "Game_ParseLevelArg", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t rest = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   globalData_00539560 = Crt_AsciiToInt(rest);
   AppContext_SetPlayIntro(0);
   return;

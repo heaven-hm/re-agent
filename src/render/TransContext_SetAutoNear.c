@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_SetAutoNear
  * Module    : render
- * Signature : void TransContext_SetAutoNear(int v)
+ * Signature : void TransContext_SetAutoNear(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void TransContext_SetAutoNear(int v)
+void TransContext_SetAutoNear(int intValue)
 {
-  rt_native_method_enter(0x00497940u, "TransContext_SetAutoNear", 1u, (uint64_t)(uint32_t)(v));
-  uint32_t value = (uint32_t)(v);
+  rt_native_method_enter(0x00497940u, "TransContext_SetAutoNear", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t value = (uint32_t)(intValue);
   globalData_00543a64 = value;
   return;
 

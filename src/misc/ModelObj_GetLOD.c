@@ -3,7 +3,7 @@
  *
  * Name      : ModelObj_GetLOD
  * Module    : misc
- * Signature : int ModelObj_GetLOD(RigidMeshObj * o)
+ * Signature : int ModelObj_GetLOD(RigidMeshObj * rigidMeshObj)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-int ModelObj_GetLOD(RigidMeshObj * o)
+int ModelObj_GetLOD(RigidMeshObj * rigidMeshObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidMeshObj));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;

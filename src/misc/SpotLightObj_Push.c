@@ -3,7 +3,7 @@
  *
  * Name      : SpotLightObj_Push
  * Module    : misc
- * Signature : void SpotLightObj_Push(SpotLightObj * l)
+ * Signature : void SpotLightObj_Push(SpotLightObj * spotLightObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void SpotLightObj_Push(SpotLightObj * l)
+void SpotLightObj_Push(SpotLightObj * spotLightObj)
 {
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((spotLightObj)))));
   Light_PushSpot((const Vec3d *)(uintptr_t)(length + 0x20), (const Vec3f *)(uintptr_t)(length + 0x68), (float)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))))), (const Vec3f *)(uintptr_t)(length + 0x78), (float)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x84))))));
   return;
 

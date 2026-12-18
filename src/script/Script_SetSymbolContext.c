@@ -3,7 +3,7 @@
  *
  * Name      : Script_SetSymbolContext
  * Module    : script
- * Signature : void Script_SetSymbolContext(const char * arg1, void * arg2)
+ * Signature : void Script_SetSymbolContext(const char * text, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void Script_SetSymbolContext(const char * arg1, void * arg2)
+void Script_SetSymbolContext(const char * text, void * dataPtr)
 {
-  int32_t name = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t context = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t name = (int32_t)igi_guest_addr((const void *)(text));
+  uint32_t context = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t intValue1;
   int32_t symbol;
 

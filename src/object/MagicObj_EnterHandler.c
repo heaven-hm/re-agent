@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_EnterHandler
  * Module    : object
- * Signature : void MagicObj_EnterHandler(MagicObj * o)
+ * Signature : void MagicObj_EnterHandler(MagicObj * magicObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void MagicObj_EnterHandler(MagicObj * o)
+void MagicObj_EnterHandler(MagicObj * magicObj)
 {
-  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(magicObj));
   uint32_t type;
 
   type = RigidDynCubeObj_GetType();

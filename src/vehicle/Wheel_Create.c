@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Create
  * Module    : vehicle
- * Signature : void Wheel_Create(Wheel * w, MagicCreateArg * a)
+ * Signature : void Wheel_Create(Wheel * wheel, MagicCreateArg * magicCreateArg)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Wheel_Create(Wheel * w, MagicCreateArg * a)
+void Wheel_Create(Wheel * wheel, MagicCreateArg * magicCreateArg)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(wheel));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(magicCreateArg));
   float floatValue1;
   int16_t type;
   int32_t find;

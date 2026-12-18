@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_InPose
  * Module    : human
- * Signature : char HumanAI_InPose(HumanAI * ai, int arg2)
+ * Signature : char HumanAI_InPose(HumanAI * humanAI, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-char HumanAI_InPose(HumanAI * ai, int arg2)
+char HumanAI_InPose(HumanAI * humanAI, int intValue)
 {
-  rt_native_method_enter(0x0048EFE0u, "HumanAI_InPose", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)), (uint64_t)(uint32_t)(arg2));
-  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
-  int32_t pose = (int32_t)(arg2);
+  rt_native_method_enter(0x0048EFE0u, "HumanAI_InPose", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)(intValue));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  int32_t pose = (int32_t)(intValue);
     int32_t state;
     int32_t index;
     uint32_t poseTableGuest;

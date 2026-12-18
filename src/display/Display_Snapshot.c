@@ -3,7 +3,7 @@
  *
  * Name      : Display_Snapshot
  * Module    : display
- * Signature : void Display_Snapshot(void * arg1)
+ * Signature : void Display_Snapshot(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "display.h"
 
-void Display_Snapshot(void * arg1)
+void Display_Snapshot(void * dataPtr)
 {
-  uint32_t dest = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t dest = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint8_t localVar_10 [4];
   uint32_t snapshotPrim;
   uint32_t localVar_4;

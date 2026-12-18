@@ -3,7 +3,7 @@
  *
  * Name      : ViewSlot_Free
  * Module    : misc
- * Signature : void ViewSlot_Free(int arg1)
+ * Signature : void ViewSlot_Free(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void ViewSlot_Free(int arg1)
+void ViewSlot_Free(int intValue)
 {
-  rt_native_method_enter(0x00518250u, "ViewSlot_Free", 1u, (uint64_t)(uint32_t)(arg1));
-  int32_t slot = (int32_t)(arg1);
+  rt_native_method_enter(0x00518250u, "ViewSlot_Free", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t slot = (int32_t)(intValue);
   (&globalData_00a800c0)[slot] = 0;
   return;
 

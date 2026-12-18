@@ -3,7 +3,7 @@
  *
  * Name      : World_LoadTextures
  * Module    : world
- * Signature : void World_LoadTextures(Terrain * w, const char * arg2)
+ * Signature : void World_LoadTextures(Terrain * terrain, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void World_LoadTextures(Terrain * w, const char * arg2)
+void World_LoadTextures(Terrain * terrain, const char * text)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  char * name = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(terrain));
+  char * name = (char *)igi_ptr((uintptr_t)(text));
   char charValue1;
   int32_t intValue2;
   uint32_t alloc;
