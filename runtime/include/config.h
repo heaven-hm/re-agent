@@ -55,7 +55,8 @@ typedef struct RuntimeConfig {
     int guest_calls;                    /* guest x86 function call logging */
     int dispatch_log;                   /* native/guest dispatch diagnostics */
     char filter[256];                   /* comma-separated function names / hex addresses */
-    int sample_hz;                      /* player/physics position/velocity sample rate */
+    double sample_hz;                   /* player/physics position/velocity sample rate (Hz); sample_delay sets it */
+    double log_delay;                   /* minimum seconds between log lines (0 = no throttle) */
     char path[1024];                    /* INI file actually loaded, or "" */
     char error[512];                    /* load error message, empty on success */
 } RuntimeConfig;

@@ -151,13 +151,15 @@ memory = true
 audio = true
 
 ; Player/physics diagnostics (default off; state transitions only, samples at
-; sample_hz; still obey enabled/level and filter).
+; sample_hz (0.1..1000 Hz) or sample_delay (seconds); still obey enabled/level and filter).
 player = false
 movement = false
 physics = false
 collision = false
 animation = false
-sample_hz = 1
+sample_hz = 1           ; position/velocity sampling rate in Hz (0.1..1000)
+; sample_delay = 5       ; or a delay in seconds (one sample every 5 s)
+; log_delay = 10        ; minimum seconds between log lines (all logs; 0 = off)
 
 ; Optional comma-separated function names, hex addresses, or diagnostic
 ; category names (player, movement, physics, collision, animation).

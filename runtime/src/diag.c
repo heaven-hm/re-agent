@@ -160,12 +160,14 @@ static int diag_state_changed(uint64_t key, uint64_t val)
 static int diag_sample_due(uint64_t key)
 {
     uint32_t now = diag_now_ms();
-    int hz = g_rt_config.sample_hz;
-    if (hz < 1)
-        hz = 1;
-    if (hz > 1000)
-        hz = 1000;
-    uint32_t interval = 1000u / (uint32_t)hz;
+    double hz = g_rt_config.sample_hz;
+    if (!(hz > 0.0))
+        hz = 1.0;
+    if (hz > 1000.0)
+        hz = 1000.0;
+    if (hz < 0.1)
+        hz = 0.1;
+    uint32_t interval = (uint32_t)(1000.0 / hz);
     if (!interval)
         interval = 1u;
     for (uint32_t i = 0; i < sizeof(g_diag_sample) / sizeof(g_diag_sample[0]); i++) {

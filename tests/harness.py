@@ -57,8 +57,10 @@ class Harness:
 
     def write(self, addr: int, data: bytes) -> None:
         """Write to guest memory on both sides (registered like an alloc'd buffer)."""
-        self.emu.write(addr, data)
-        self._bufs[addr] = data
+        for off in range(0, len(data), 0x4000):
+            chunk = data[off:off + 0x4000]
+            self.emu.write(addr + off, chunk)
+            self._bufs[addr + off] = chunk
 
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
               ptr_args=None, setup=None):
@@ -72,6 +74,8 @@ class Harness:
         emu.reset()
         if setup:
             args = setup(self)
+        if args is None:
+            args = ()
         fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
         fakes = fakes or {}
         emu.unfake()
