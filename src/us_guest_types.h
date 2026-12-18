@@ -1238,6 +1238,43 @@ _Static_assert(offsetof(GuestGuardGenerator, nSpawns) == 0x74, "GuestGuardGenera
 _Static_assert(offsetof(GuestGuardGenerator, maxSpawns) == 0x78, "GuestGuardGenerator.maxSpawns");
 _Static_assert(offsetof(GuestGuardGenerator, tree) == 0x7C, "GuestGuardGenerator.tree");
 
+/* task/tasktypes.h TaskType entry (0x30), task.h TaskEvent (6), QTaskList. */
+typedef struct GuestTaskTypeEntry {
+    uint32_t name;                  /* 0x00: guest pointer to string */
+    uint8_t fields04[0x24 - 0x04];
+    uint8_t pooled;                 /* 0x24 */
+    uint8_t used;                   /* 0x25 */
+    uint8_t unk26[2];               /* 0x26 */
+    uint16_t mask;                  /* 0x28 */
+    uint16_t unk2A;                 /* 0x2A */
+    uint32_t flags;                 /* 0x2C */
+} GuestTaskTypeEntry;
+_Static_assert(sizeof(GuestTaskTypeEntry) == 0x30, "GuestTaskTypeEntry");
+_Static_assert(offsetof(GuestTaskTypeEntry, name) == 0x00, "GuestTaskTypeEntry.name");
+_Static_assert(offsetof(GuestTaskTypeEntry, pooled) == 0x24, "GuestTaskTypeEntry.pooled");
+_Static_assert(offsetof(GuestTaskTypeEntry, used) == 0x25, "GuestTaskTypeEntry.used");
+_Static_assert(offsetof(GuestTaskTypeEntry, flags) == 0x2C, "GuestTaskTypeEntry.flags");
+
+typedef struct GuestTaskEvent {
+    uint16_t type;                  /* 0x00 */
+    uint8_t used;                   /* 0x02 */
+    uint8_t flag;                   /* 0x03 */
+    uint16_t unk4;                  /* 0x04 */
+} GuestTaskEvent;
+_Static_assert(sizeof(GuestTaskEvent) == 6, "GuestTaskEvent");
+_Static_assert(offsetof(GuestTaskEvent, type) == 0x00, "GuestTaskEvent.type");
+_Static_assert(offsetof(GuestTaskEvent, used) == 0x02, "GuestTaskEvent.used");
+_Static_assert(offsetof(GuestTaskEvent, flag) == 0x03, "GuestTaskEvent.flag");
+
+typedef struct GuestQTaskList {
+    int32_t count;                  /* 0x00 */
+    int32_t max;                    /* 0x04 */
+    uint32_t items[];               /* 0x08 */
+} GuestQTaskList;
+_Static_assert(offsetof(GuestQTaskList, count) == 0x00, "GuestQTaskList.count");
+_Static_assert(offsetof(GuestQTaskList, max) == 0x04, "GuestQTaskList.max");
+_Static_assert(offsetof(GuestQTaskList, items) == 0x08, "GuestQTaskList.items");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

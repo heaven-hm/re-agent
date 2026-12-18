@@ -13,7 +13,7 @@
 extern "C" {
 #endif
 
-void QTaskList_Add(QTaskList * l, void * arg2);
+void QTaskList_Add(QTaskList * list, void * task);
 void QTaskList_Free(QTaskList * l);
 QTaskList * QTaskList_New(int arg1);
 void QTaskList_Remove(QTaskList * l, void * arg2);
@@ -101,8 +101,8 @@ void SmoothQTask_ParamsChanged(SmoothQTask * t, char * arg2);
 void SmoothQTask_Run(SmoothQTask * t);
 uint32_t TaskEvent_Alloc();
 int TaskEvent_Alloc2(uint16_t arg1);
-uint32_t TaskEvent_Free();
-uint32_t TaskEvent_Free2();
+uint32_t TaskEvent_Free(uint32_t index);
+uint32_t TaskEvent_Free2(uint32_t index);
 void TaskEvent_MapSlot(uint8_t arg1, int arg2);
 void TaskEvent_ResetAll(void);
 void TaskEvent_Set(uint16_t arg1, uint8_t arg2);
@@ -116,14 +116,14 @@ Task ** TaskRef_Add(Task * arg1);
 uint32_t TaskRef_Hash();
 void TaskRef_Remove(Task ** arg1);
 uint16_t TaskType_Find(const char * arg1);
-void TaskType_Free(uint16_t arg1);
+void TaskType_Free(uint16_t type);
 uint16_t TaskType_GetMask(uint16_t arg1);
-const char * TaskType_GetName(uint16_t arg1);
+const char * TaskType_GetName(uint16_t type);
 char TaskType_IsA(uint16_t arg1, uint16_t arg2);
-int32_t TaskType_IsUsed();
+int32_t TaskType_IsUsed(int32_t type);
 uint32_t TaskType_New();
 void TaskType_ResetAll(void);
-void TaskType_SetFlags(uint16_t arg1, uint32_t arg2);
+void TaskType_SetFlags(uint16_t type, uint32_t flags);
 uint32_t TaskType_SetHandler();
 uint32_t TaskType_SetHandler2();
 void TaskType_UpdateMasks(void);

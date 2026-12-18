@@ -14,16 +14,16 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
+
+#define TASK_EVENT_BASE 0x0054F930u
+#define TASK_MAX_SLOTS 254
 
 void TaskEvent_ResetAll(void)
 {
-  uint8_t * uintPtr1;
-
-  uintPtr1 = &globalData_0054f932;
-  do {
-    *uintPtr1 = 0;
-    uintPtr1 = uintPtr1 + 6;
-  } while ((int32_t)uintPtr1 < 0x54ff26);
+  GuestTaskEvent *events = (GuestTaskEvent *)igi_ptr((uintptr_t)(TASK_EVENT_BASE));
+  for (int32_t index = 0; index < TASK_MAX_SLOTS; index++) {
+    events[index].used = 0;
+  }
   return;
-
 }

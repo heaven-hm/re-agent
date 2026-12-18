@@ -14,9 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
+
+#define TASK_EVENT_BASE 0x0054F930u
 
 uint32_t TaskEvent_Free(uint32_t index)
 {
-  (&globalData_0054f932)[(index & 0xff) * 6] = 0;
+  GuestTaskEvent *event = (GuestTaskEvent *)igi_ptr((uintptr_t)(TASK_EVENT_BASE + (uint32_t)(index & 0xffu) * sizeof(GuestTaskEvent)));
+  event->used = 0;
   return 0;
 }
