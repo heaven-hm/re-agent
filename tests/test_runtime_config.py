@@ -145,3 +145,46 @@ def test_config_loaded_from_cwd_igi_ini(tmp_path: Path) -> None:
     assert proc.returncode == 0, proc.stderr
     assert "execution.mode=native" in proc.stderr
     assert "test.ini" not in proc.stderr
+
+
+def test_sample_hz_accepts_fractional_values(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nsample_hz = 0.5\n")
+    assert proc.returncode == 0, proc.stderr
+    assert "sample_hz=0.5" in proc.stderr
+
+
+def test_sample_hz_rejects_values_below_range(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nsample_hz = 0.01\n")
+    assert proc.returncode == 2
+    assert "invalid sample rate" in proc.stderr
+
+
+def test_sample_delay_sets_effective_rate(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nsample_delay = 5\n")
+    assert proc.returncode == 0, proc.stderr
+    assert "sample_hz=0.2" in proc.stderr
+
+
+def test_sample_delay_rejects_invalid(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nsample_delay = 0\n")
+    assert proc.returncode == 2
+    assert "invalid sample delay" in proc.stderr
+
+
+def test_log_delay_sets_log_interval(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nlog_delay = 10\n")
+    assert proc.returncode == 0, proc.stderr
+    assert "log_delay=10" in proc.stderr
+
+
+def test_log_delay_rejects_invalid(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nlog_delay = 0\n")
+    assert proc.returncode == 2
+    assert "invalid log delay" in proc.stderr
+
+
+def test_log_delay_env_override(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nlog_delay = 10\n",
+                extra_env={"IGI_LOG_DELAY": "5"})
+    assert proc.returncode == 0, proc.stderr
+    assert "log_delay=5" in proc.stderr

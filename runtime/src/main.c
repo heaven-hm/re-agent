@@ -61,9 +61,18 @@ static void log_emit_line(RtLogCat cat, RtLogSev sev, const char *fmt, va_list a
 {
     if (!force && !rt_config_log_enabled(cat, sev))
         return;
+    double t = log_time();
+    if (!force && g_rt_config.log_delay > 0.0) {
+        static int have_last;
+        static double last_time;
+        double delay = g_rt_config.log_delay;
+        if (have_last && t - last_time < delay)
+            return;
+        have_last = 1;
+        last_time = t;
+    }
     va_list ap2;
     va_copy(ap2, ap);
-    double t = log_time();
     fprintf(stderr, "[%7.3f] ", t);
     vfprintf(stderr, fmt, ap);
     fputc('\n', stderr);
@@ -630,7 +639,7 @@ int main(int argc, char **argv)
     }
     rt_log("config: %s | execution.mode=%s | logging=%s level=%s native_calls=%d guest_calls=%d dispatch=%d "
            "render=%d resources=%d memory=%d audio=%d filter='%s' "
-           "player=%d movement=%d physics=%d collision=%d animation=%d sample_hz=%d native_methods=%d",
+           "player=%d movement=%d physics=%d collision=%d animation=%d sample_hz=%g log_delay=%g native_methods=%d",
            g_rt_config.path[0] ? g_rt_config.path : "(defaults)", rt_config_exec_mode_name(),
            g_rt_config.log_enabled ? "on" : "off", rt_log_sev_name(g_rt_config.log_level),
            g_rt_config.native_calls, g_rt_config.guest_calls, g_rt_config.dispatch_log,
@@ -638,7 +647,8 @@ int main(int argc, char **argv)
            g_rt_config.cat_enabled[RT_CAT_MEMORY], g_rt_config.cat_enabled[RT_CAT_AUDIO], g_rt_config.filter,
            g_rt_config.cat_enabled[RT_CAT_PLAYER], g_rt_config.cat_enabled[RT_CAT_MOVEMENT],
            g_rt_config.cat_enabled[RT_CAT_PHYSICS], g_rt_config.cat_enabled[RT_CAT_COLLISION],
-           g_rt_config.cat_enabled[RT_CAT_ANIMATION], g_rt_config.sample_hz, g_rt_config.native_methods);
+           g_rt_config.cat_enabled[RT_CAT_ANIMATION], g_rt_config.sample_hz, g_rt_config.log_delay,
+           g_rt_config.native_methods);
 
     mem_init();
     rt_log("guest memory base: %p (4 GiB aligned, %u MiB usable)",

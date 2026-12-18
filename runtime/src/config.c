@@ -17,7 +17,8 @@ RuntimeConfig g_rt_config = {
     .guest_calls = 0,
     .dispatch_log = 0,
     .filter = "",
-    .sample_hz = 1,
+    .sample_hz = 1.0,
+    .log_delay = 0.0,
     .path = "",
     .error = "",
 };
@@ -257,14 +258,38 @@ static int apply_key(const char *section, const char *key, const char *val, int 
         }
         if (ieq(key, "sample_hz") || ieq(key, "sample_rate") || ieq(key, "position_sample_hz")) {
             char *end = NULL;
-            long hz = strtol(val, &end, 10);
+            double hz = strtod(val, &end);
             while (end && (*end == ' ' || *end == '\t')) end++;
-            if (!*val || !end || *end || hz < 1 || hz > 1000) {
+            if (!*val || !end || *end || !(hz >= 0.1) || !(hz <= 1000.0)) {
                 snprintf(g_rt_config.error, sizeof(g_rt_config.error),
-                         "%s:%d: invalid sample rate '%s' (expected 1..1000 Hz)", path, line, val);
+                         "%s:%d: invalid sample rate '%s' (expected 0.1..1000 Hz)", path, line, val);
                 return -1;
             }
-            g_rt_config.sample_hz = (int)hz;
+            g_rt_config.sample_hz = hz;
+            return 0;
+        }
+        if (ieq(key, "sample_delay") || ieq(key, "position_sample_delay")) {
+            char *end = NULL;
+            double delay = strtod(val, &end);
+            while (end && (*end == ' ' || *end == '\t')) end++;
+            if (!*val || !end || *end || !(delay > 0.0) || !(delay <= 60.0)) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                         "%s:%d: invalid sample delay '%s' (expected > 0 and <= 60 seconds)", path, line, val);
+                return -1;
+            }
+            g_rt_config.sample_hz = 1.0 / delay;
+            return 0;
+        }
+        if (ieq(key, "log_delay")) {
+            char *end = NULL;
+            double delay = strtod(val, &end);
+            while (end && (*end == ' ' || *end == '\t')) end++;
+            if (!*val || !end || *end || !(delay > 0.0) || !(delay <= 60.0)) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                         "%s:%d: invalid log delay '%s' (expected > 0 and <= 60 seconds)", path, line, val);
+                return -1;
+            }
+            g_rt_config.log_delay = delay;
             return 0;
         }
         if (ieq(key, "filter") || ieq(key, "function_filter") || ieq(key, "call_filter")) {
@@ -397,13 +422,35 @@ static void apply_env(void)
     v = getenv("IGI_LOG_SAMPLE_HZ");
     if (v && *v) {
         char *end = NULL;
-        long hz = strtol(v, &end, 10);
+        double hz = strtod(v, &end);
         while (end && (*end == ' ' || *end == '\t')) end++;
-        if (end && !*end && hz >= 1 && hz <= 1000)
-            g_rt_config.sample_hz = (int)hz;
+        if (end && !*end && hz >= 0.1 && hz <= 1000.0)
+            g_rt_config.sample_hz = hz;
         else
             snprintf(g_rt_config.error, sizeof(g_rt_config.error),
-                     "IGI_LOG_SAMPLE_HZ: invalid sample rate '%s' (expected 1..1000 Hz)", v);
+                     "IGI_LOG_SAMPLE_HZ: invalid sample rate '%s' (expected 0.1..1000 Hz)", v);
+    }
+    v = getenv("IGI_LOG_SAMPLE_DELAY");
+    if (v && *v) {
+        char *end = NULL;
+        double delay = strtod(v, &end);
+        while (end && (*end == ' ' || *end == '\t')) end++;
+        if (end && !*end && delay > 0.0 && delay <= 10.0)
+            g_rt_config.sample_hz = 1.0 / delay;
+        else
+            snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                     "IGI_LOG_SAMPLE_DELAY: invalid sample delay '%s' (expected > 0 and <= 10 seconds)", v);
+    }
+    v = getenv("IGI_LOG_DELAY");
+    if (v && *v) {
+        char *end = NULL;
+        double delay = strtod(v, &end);
+        while (end && (*end == ' ' || *end == '\t')) end++;
+        if (end && !*end && delay > 0.0 && delay <= 60.0)
+            g_rt_config.log_delay = delay;
+        else
+            snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                     "IGI_LOG_DELAY: invalid log delay '%s' (expected > 0 and <= 60 seconds)", v);
     }
     v = getenv("IGI_LOG_FILTER");
     if (v && *v)

@@ -187,6 +187,33 @@ def test_native_methods_filter_and_env_override(tmp_path: Path) -> None:
     assert (EVENT0_NAME, f"{EVENT0_ADDR:08X}") in _method_lines(text)
 
 
+def test_log_delay_throttles_all_log_lines(tmp_path: Path) -> None:
+    # log_delay = 10: after the startup config line, no further line may be
+    # emitted for the next 10 seconds, even when native methods are called.
+    cfg = _config(tmp_path, native_methods=True, extra="log_delay = 10\n")
+    with Emu(extra_env={"IGI_CONFIG": str(cfg)}) as e:
+        for _ in range(5):
+            res = e.call_src(EVENT0_NAME)
+            assert res.status == "IDENTICAL", res
+        time.sleep(0.3)
+        text = e.stderr_text()
+    assert "log_delay=10" in text
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    assert len(lines) == 1, text
+    assert _method_lines(text) == []
+
+
+def test_log_delay_allows_next_line_after_interval(tmp_path: Path) -> None:
+    cfg = _config(tmp_path, native_methods=True, extra="log_delay = 0.3\n")
+    with Emu(extra_env={"IGI_CONFIG": str(cfg)}) as e:
+        e.call_src(EVENT0_NAME)          # suppressed: startup line was just emitted
+        time.sleep(0.4)
+        e.call_src(EVENT0_NAME)          # interval elapsed: emitted
+        text = _wait_for_method(e, EVENT0_NAME, EVENT0_ADDR)
+    assert (EVENT0_NAME, f"{EVENT0_ADDR:08X}") in _method_lines(text)
+    assert "log_delay=0.3" in text
+
+
 def test_native_methods_prints_signature_argument_values(tmp_path: Path) -> None:
     cfg = _config(tmp_path, native_methods=True)
     with Emu(extra_env={"IGI_CONFIG": str(cfg)}) as e:
