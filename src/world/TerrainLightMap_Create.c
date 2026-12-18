@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Create
  * Module    : world
- * Signature : void TerrainLightMap_Create(TerrainLightMap * lm)
+ * Signature : void TerrainLightMap_Create(TerrainLightMap * lightMap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,59 +14,46 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void TerrainLightMap_Create(TerrainLightMap * lm)
+void TerrainLightMap_Create(TerrainLightMap * lightMap)
 {
-  int32_t lightmap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lm)))));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x68)))) = globalData_00a44344;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x70)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x78)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x80)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x88)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x90)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x98)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xa0)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xa8)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xb0)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x74)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x7c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x84)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x8c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x94)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x9c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xa4)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xac)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xb4)))) = 0;
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xe4))));
-  for (intValue1 = 9; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+  GuestTerrainLightMap *self = (GuestTerrainLightMap *)igi_ptr((uintptr_t)(lightMap));
+  self->world = globalData_00a44344;
+  self->place.x = 0;
+  self->place.y = 0;
+  self->place.z = 0;
+  self->min.x = 0;
+  self->min.y = 0;
+  self->min.z = 0;
+  self->max.x = 0;
+  self->max.y = 0;
+  self->max.z = 0;
+  for (int32_t index = 0; index < 9; index++) {
+    self->unkE4[index] = 0;
   }
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc1)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc0)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc2)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 200)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 199)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd8)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xdc)))) = 0xffffffff;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xb8)))) = 10;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc5)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc4)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc6)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc3)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd0)))) = 0x40;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc9)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x10c)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xca)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xcb)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xcc)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xcd)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd4)))) = 0x40;
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x108)))) = 0;
-  Random_Seed(((Random *)igi_ptr((uintptr_t)((&globalData_00a76cd0)))), (unsigned int)(0x19111911));
+  self->unkC0 = 0;
+  self->unkC1 = 0;
+  self->unkC2 = 0;
+  self->unkC3 = 0;
+  self->unkC4 = 0;
+  self->unkC5 = 0;
+  self->unkC6 = 0;
+  self->placed = 0;
+  self->unkC8 = 0;
+  self->unkC9 = 0;
+  self->isChild = 0;
+  self->unkCB = 0;
+  self->unkCC = 0;
+  self->active = 0;
+  self->unkD0 = 0x40;
+  self->size = 0x40;
+  self->slot = 0;
+  self->lightmap = -1;
+  self->shift = 10;
+  self->texture = 0;
+  self->children = 0;
+  Random_Seed((Random *)igi_ptr((uintptr_t)(&globalData_00a76cd0)), 0x19111911u);
   return;
 
 }
