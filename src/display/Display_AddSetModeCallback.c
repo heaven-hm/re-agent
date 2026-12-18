@@ -3,7 +3,7 @@
  *
  * Name      : Display_AddSetModeCallback
  * Module    : display
- * Signature : uint32_t Display_AddSetModeCallback(uint32_t param1)
+ * Signature : uint32_t Display_AddSetModeCallback(uint32_t callback)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "display.h"
 
-uint32_t Display_AddSetModeCallback(uint32_t param1)
+uint32_t Display_AddSetModeCallback(uint32_t callback)
 {
-  Display_AddCallback(param1,&globalData_00bcadec);
+  Display_AddCallback(callback, (int32_t *)(&globalData_00bcadec));
   return 0;
 }
