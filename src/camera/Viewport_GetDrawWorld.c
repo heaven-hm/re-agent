@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_GetDrawWorld
  * Module    : camera
- * Signature : int Viewport_GetDrawWorld(Viewport * v)
+ * Signature : int Viewport_GetDrawWorld(Viewport * view)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
-int Viewport_GetDrawWorld(Viewport * v)
+int Viewport_GetDrawWorld(Viewport * view)
 {
-  rt_native_method_enter(0x004E8260u, "Viewport_GetDrawWorld", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc0)))));
+  GuestViewport *self = (GuestViewport *)igi_ptr((uintptr_t)(view));
+  return (int)self->world3d;
 
 }

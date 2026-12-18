@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_ApplyRot
  * Module    : human
- * Signature : void HumanView_ApplyRot(HumanView * v)
+ * Signature : void HumanView_ApplyRot(HumanView * view)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,14 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void HumanView_ApplyRot(HumanView * v)
+void HumanView_ApplyRot(HumanView * view)
 {
-  rt_native_method_enter(0x00465700u, "HumanView_ApplyRot", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  if (*((char *)igi_ptr((uintptr_t)((vector + 0xda)))) != '\0') {
-    BoneObj_Update(((const Matrix *)igi_ptr((uintptr_t)((vector + 0x78)))), ((BoneObj *)igi_ptr((uintptr_t)((vector + 0x68)))));
-    *((uint8_t *)igi_ptr((uintptr_t)((vector + 0xda)))) = 0;
+  GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
+  if (self->rotDirty != 0) {
+    BoneObj_Update(&self->rot, (BoneObj *)self->anim);
+    self->rotDirty = 0;
   }
   return;
 

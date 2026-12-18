@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_SetFixed
  * Module    : render
- * Signature : void Sprite_SetFixed(Sprite * s, int on)
+ * Signature : void Sprite_SetFixed(Sprite * sprite, int enabled)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,22 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-void Sprite_SetFixed(Sprite * s, int on)
+void Sprite_SetFixed(Sprite * sprite, int enabled)
 {
-  rt_native_method_enter(0x004B6D60u, "Sprite_SetFixed", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)(on));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  int32_t enabled = (int32_t)(on);
-  uint32_t * uintPtr1;
-
-  if (enabled == 0) {
-    *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 4 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24)))) =
-         *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 4 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24)))) &
-         0xfffeffff;
+  GuestSprite *self = (GuestSprite *)igi_ptr((uintptr_t)(sprite));
+  GuestSpriteFrame *frames = (GuestSpriteFrame *)igi_ptr(self->frames);
+  if ((int32_t)enabled == 0) {
+    frames[self->nframes].flags &= ~FRAME_FIXED;
     return;
   }
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 4 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24))));
-  *uintPtr1 = *uintPtr1 | 0x10000;
+  frames[self->nframes].flags |= FRAME_FIXED;
   return;
 
 }

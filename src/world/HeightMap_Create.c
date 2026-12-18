@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Create
  * Module    : world
- * Signature : void HeightMap_Create(HeightMap * hm)
+ * Signature : void HeightMap_Create(HeightMap * heightMap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,10 +16,9 @@
 #include "world.h"
 #include "../us_guest_types.h"
 
-void HeightMap_Create(HeightMap * hm)
+void HeightMap_Create(HeightMap * heightMap)
 {
-  rt_native_method_enter(0x00506DE0u, "HeightMap_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(hm)));
-  GuestHeightMap *h = (GuestHeightMap *)igi_ptr((uintptr_t)(hm));
+  GuestHeightMap *h = (GuestHeightMap *)igi_ptr((uintptr_t)(heightMap));
   h->lastHmp = -1;
   h->slot = -1;
   h->world = globalData_00a44344;

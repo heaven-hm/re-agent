@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpBlk
  * Module    : qtask
- * Signature : void Qvm_OpBlk(Qvm * vm)
+ * Signature : void Qvm_OpBlk(Qvm * qvm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,16 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
+#include <string.h>
 
-void Qvm_OpBlk(Qvm * vm)
+void Qvm_OpBlk(Qvm * qvm)
 {
-  rt_native_method_enter(0x004BE980u, "Qvm_OpBlk", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vm)));
-  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
-  virtualMachine[5] = virtualMachine[5] + 5 + *((int32_t *)igi_ptr((uintptr_t)((*virtualMachine + 1 + virtualMachine[5]))));
+  GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
+  unsigned char *code = (unsigned char *)igi_ptr(machine->code);
+  int32_t skip;
+  memcpy(&skip, code + machine->pc + 1, sizeof(skip));
+  machine->pc += 5 + skip;
   return;
 
 }

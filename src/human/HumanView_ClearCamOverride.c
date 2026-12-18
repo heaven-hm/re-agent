@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_ClearCamOverride
  * Module    : human
- * Signature : void HumanView_ClearCamOverride(HumanView * v)
+ * Signature : void HumanView_ClearCamOverride(HumanView * view)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void HumanView_ClearCamOverride(HumanView * v)
+void HumanView_ClearCamOverride(HumanView * view)
 {
-  rt_native_method_enter(0x00465910u, "HumanView_ClearCamOverride", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)));
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((vector + 0x13a)))) = 0;
+  GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
+  self->camOverride = 0;
   return;
 
 }
