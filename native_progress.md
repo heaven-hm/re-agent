@@ -857,3 +857,44 @@ interposition for active->active direct host calls so fakes reach them
 (runtime/dispatch work); or (c) the test-only catalog C11 hook / allocator
 boundary adapter. Until then they remain fixture/engine-state blocked
 (SKIPPED), not promoted-verified.
+
+---
+
+## Workstream C+B: Param_Range descriptor typed refactor + differential tests (2026-12-18, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of three active, manifest-verified
+script leaf accessors that lazily initialise fixed float-range descriptor
+singletons, under new dedicated C11-vs-retail memory+eax coverage. No
+promotion, no ABI/gate change, and no float/x87 ABI is involved (the bounds are
+raw IEEE-754 bit patterns the decompiler emitted as hex integers).
+
+- `Param_Range01` `0x004F1C70`, `Param_Range02` `0x004F1C90`,
+  `Param_Range0100` `0x004F1CB0` (`src/script/`): replaced the raw
+  `_globalData_*` writes / `&globalData_*` return with a static-asserted
+  `GuestParamRange` typed view in `src/us_guest_types.h`: an 8-byte
+  `{ uint32 min_bits, max_bits }` descriptor. Bases/max bits:
+  `US_PARAM_RANGE_01_BASE 0x00A76BE0` (`[0,1]`, max `0x3F800000`),
+  `US_PARAM_RANGE_0100_BASE 0x00A76BE8` (`[0,100]`, max `0x42C80000`),
+  `US_PARAM_RANGE_02_BASE 0x00A76BF0` (`[0,2]`, max `0x40000000`). Exact
+  writes, initialisation order, returned guest pointer, addresses,
+  signatures, and `rt_native_method_enter` are preserved.
+- New dedicated differential tests `tests/native/test_Param_Range01.py`,
+  `test_Param_Range02.py`, `test_Param_Range0100.py`: `h.check` no-arg with a
+  zeroed 8-byte descriptor `mem`+`watch`; the in-igi1 DIFF full-snapshot and
+  external Unicorn compare the post-call descriptor bytes and eax, and each
+  asserts the returned pointer equals its base. The default manifest batch
+  only checked eax/no-fault (these have no pointer args, so it never compared
+  the fixed-global descriptor writes); the dedicated tests add that
+  regression coverage.
+
+Build: `cmake --build build --target igi1` exit 0; `gen_src_bridge` kept all
+three active and rewrote no other tracked src.
+
+```text
+pytest tests/native/test_Param_Range01.py tests/native/test_Param_Range02.py \
+  tests/native/test_Param_Range0100.py tests/test_us_native_batch.py -q
+→ 117 passed
+```
+
+Active count unchanged (1,663); this was a behavior-preserving Workstream-C
+refactor plus new Workstream-B differential tests, not a promotion.
