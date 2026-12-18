@@ -17,14 +17,13 @@
 
 int32_t RenderMode_Pop(void)
 {
-  int32_t intValue1;
-
-  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((&globalData_00942308 + globalData_00942304 * 4))));
-  if (intValue1 == -1) {
-    globalData_00a94a64 = 0xffffffff;
+  int32_t *stack = (int32_t *)igi_ptr((uintptr_t)(0x00942308u));
+  int32_t mode = stack[globalData_00942304];
+  if (mode == -1) {
+    globalData_00a94a64 = -1;
     return -1;
   }
   globalData_00942304 = globalData_00942304 + 1;
-  RenderMode_Select((int)(intValue1));
-  return intValue1;
+  RenderMode_Select(mode);
+  return mode;
 }

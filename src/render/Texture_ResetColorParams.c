@@ -3,7 +3,7 @@
  *
  * Name      : Texture_ResetColorParams
  * Module    : render
- * Signature : void Texture_ResetColorParams(float * p)
+ * Signature : void Texture_ResetColorParams(float * params)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "render.h"
 
-void Texture_ResetColorParams(float * p)
+void Texture_ResetColorParams(float * params)
 {
-  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(p));
-  *param = 0;
-  param[1] = 0;
-  param[2] = 0;
-  param[3] = 0x3f800000;
-  param[4] = 0x3f800000;
-  param[5] = 0x3f800000;
-  param[6] = 0x3f800000;
+  uint32_t *color = (uint32_t *)igi_ptr((uintptr_t)(params));
+  color[0] = 0;
+  color[1] = 0;
+  color[2] = 0;
+  color[3] = 0x3F800000u;
+  color[4] = 0x3F800000u;
+  color[5] = 0x3F800000u;
+  color[6] = 0x3F800000u;
   return;
 
 }

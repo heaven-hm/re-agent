@@ -1246,10 +1246,94 @@ typedef struct GuestDirlight {
     uint32_t world;                 /* 0x20 */
     uint32_t dir[3];                /* 0x24: Vec3f bits */
     uint32_t color[3];              /* 0x30: Vec3f bits */
+    uint32_t ambient[3];            /* 0x3C: Vec3f bits */
+    uint32_t light;                 /* 0x48: Light * */
+    uint8_t unk4C;                  /* 0x4C */
+    uint8_t on;                     /* 0x4D */
+    uint8_t unk4E[2];               /* 0x4E */
+    uint32_t unk50;                 /* 0x50: float bits */
+    uint32_t minTime;               /* 0x54: float bits */
+    uint32_t maxTime;               /* 0x58: float bits */
+    uint32_t time;                  /* 0x5C: float bits */
+    uint32_t slot;                  /* 0x60: void ** */
 } GuestDirlight;
+_Static_assert(sizeof(GuestDirlight) == 0x64, "GuestDirlight");
 _Static_assert(offsetof(GuestDirlight, world) == 0x20, "GuestDirlight.world");
 _Static_assert(offsetof(GuestDirlight, dir) == 0x24, "GuestDirlight.dir");
 _Static_assert(offsetof(GuestDirlight, color) == 0x30, "GuestDirlight.color");
+_Static_assert(offsetof(GuestDirlight, ambient) == 0x3C, "GuestDirlight.ambient");
+_Static_assert(offsetof(GuestDirlight, light) == 0x48, "GuestDirlight.light");
+_Static_assert(offsetof(GuestDirlight, time) == 0x5C, "GuestDirlight.time");
+_Static_assert(offsetof(GuestDirlight, slot) == 0x60, "GuestDirlight.slot");
+
+typedef struct GuestDirlightKeyframe {
+    GuestTask task;                 /* 0x00 */
+    uint32_t angleY;                /* 0x20: float bits */
+    uint32_t angleZ;                /* 0x24: float bits */
+    uint32_t dir[3];                /* 0x28: Vec3f bits */
+    uint32_t color[3];              /* 0x34: Vec3f bits */
+    uint32_t ambient[3];            /* 0x40: Vec3f bits */
+    uint32_t editTime;              /* 0x4C: float bits */
+    uint32_t time;                  /* 0x50: float bits */
+} GuestDirlightKeyframe;
+_Static_assert(sizeof(GuestDirlightKeyframe) == 0x54, "GuestDirlightKeyframe");
+_Static_assert(offsetof(GuestDirlightKeyframe, dir) == 0x28, "GuestDirlightKeyframe.dir");
+_Static_assert(offsetof(GuestDirlightKeyframe, color) == 0x34, "GuestDirlightKeyframe.color");
+_Static_assert(offsetof(GuestDirlightKeyframe, ambient) == 0x40, "GuestDirlightKeyframe.ambient");
+_Static_assert(offsetof(GuestDirlightKeyframe, editTime) == 0x4C, "GuestDirlightKeyframe.editTime");
+_Static_assert(offsetof(GuestDirlightKeyframe, time) == 0x50, "GuestDirlightKeyframe.time");
+
+/* core/coretypes.h RenderMode/RenderModeMethod, transctx Scene, animtrig LODSettings,
+ * dxinit PolyList partial view. */
+typedef struct GuestRenderModeEntry {
+    uint32_t name;                  /* 0x00 */
+    uint32_t methods[128];          /* 0x04 */
+    uint8_t used;                   /* 0x204 */
+    uint8_t tail[3];                /* 0x205 */
+} GuestRenderModeEntry;
+_Static_assert(sizeof(GuestRenderModeEntry) == 0x208, "GuestRenderModeEntry");
+_Static_assert(offsetof(GuestRenderModeEntry, methods) == 0x04, "GuestRenderModeEntry.methods");
+_Static_assert(offsetof(GuestRenderModeEntry, used) == 0x204, "GuestRenderModeEntry.used");
+
+typedef struct GuestRenderModeMethod {
+    uint32_t name;                  /* 0x00 */
+    uint8_t used;                   /* 0x04 */
+    uint8_t tail[3];                /* 0x05 */
+} GuestRenderModeMethod;
+_Static_assert(sizeof(GuestRenderModeMethod) == 0x08, "GuestRenderModeMethod");
+_Static_assert(offsetof(GuestRenderModeMethod, used) == 0x04, "GuestRenderModeMethod.used");
+
+typedef struct GuestScene {
+    uint8_t prefix0[0x30];
+    uint32_t minX;                  /* 0x30: float bits */
+    uint32_t minY;                  /* 0x34: float bits */
+    uint32_t maxX;                  /* 0x38: float bits */
+    uint32_t maxY;                  /* 0x3C: float bits */
+} GuestScene;
+_Static_assert(offsetof(GuestScene, minX) == 0x30, "GuestScene.minX");
+_Static_assert(offsetof(GuestScene, maxY) == 0x3C, "GuestScene.maxY");
+
+typedef struct GuestLODSettings {
+    GuestTask task;                 /* 0x00 */
+    uint32_t splineDetail;          /* 0x20: float bits */
+    uint32_t rigidDetail;           /* 0x24: float bits */
+    uint32_t boneDetail;            /* 0x28: float bits */
+    uint32_t splineCull;            /* 0x2C: float bits */
+    uint32_t rigidCull;             /* 0x30: float bits */
+    uint32_t boneCull;              /* 0x34: float bits */
+    uint32_t blend;                 /* 0x38: float bits */
+    uint32_t range;                 /* 0x3C: float bits */
+} GuestLODSettings;
+_Static_assert(sizeof(GuestLODSettings) == 0x40, "GuestLODSettings");
+_Static_assert(offsetof(GuestLODSettings, splineDetail) == 0x20, "GuestLODSettings.splineDetail");
+_Static_assert(offsetof(GuestLODSettings, blend) == 0x38, "GuestLODSettings.blend");
+_Static_assert(offsetof(GuestLODSettings, range) == 0x3C, "GuestLODSettings.range");
+
+typedef struct GuestPolyList {
+    uint8_t prefix0[0x98];
+    uint32_t unusedMode;            /* 0x98 */
+} GuestPolyList;
+_Static_assert(offsetof(GuestPolyList, unusedMode) == 0x98, "GuestPolyList.unusedMode");
 
 /* haze/hazetypes.h Camera guest layout (0x60). */
 typedef struct GuestCamera {
