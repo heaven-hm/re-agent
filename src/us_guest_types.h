@@ -571,7 +571,9 @@ _Static_assert(offsetof(GuestDoor, opening) == 0x290, "GuestDoor.opening");
 
 /* door/doortypes.h Cabinet guest layout (0x138). */
 typedef struct GuestCabinet {
-    uint8_t prefix0[0x11E];
+    uint8_t prefix0[0x11C];
+    uint8_t opening;                /* 0x11C */
+    uint8_t closing;                /* 0x11D */
     uint8_t reset;                  /* 0x11E */
     uint8_t inUse;                  /* 0x11F */
     uint8_t lastInUse;              /* 0x120 */
@@ -585,9 +587,19 @@ typedef struct GuestCabinet {
     uint8_t tail[7];                /* 0x131 */
 } GuestCabinet;
 _Static_assert(sizeof(GuestCabinet) == 0x138, "GuestCabinet");
+_Static_assert(offsetof(GuestCabinet, opening) == 0x11C, "GuestCabinet.opening");
+_Static_assert(offsetof(GuestCabinet, closing) == 0x11D, "GuestCabinet.closing");
 _Static_assert(offsetof(GuestCabinet, reset) == 0x11E, "GuestCabinet.reset");
+_Static_assert(offsetof(GuestCabinet, inUse) == 0x11F, "GuestCabinet.inUse");
+_Static_assert(offsetof(GuestCabinet, useTick) == 0x124, "GuestCabinet.useTick");
 _Static_assert(offsetof(GuestCabinet, searched) == 0x128, "GuestCabinet.searched");
 _Static_assert(offsetof(GuestCabinet, moving) == 0x130, "GuestCabinet.moving");
+
+typedef struct GuestCabinetUseArg {
+    uint8_t unk0[0x24];
+    int32_t close;                  /* 0x24 */
+} GuestCabinetUseArg;
+_Static_assert(offsetof(GuestCabinetUseArg, close) == 0x24, "GuestCabinetUseArg.close");
 
 /* vehicle/condsound.c ConditionalSound guest layout (0x128). */
 typedef struct GuestConditionalSound {

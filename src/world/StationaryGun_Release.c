@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Release
  * Module    : world
- * Signature : void StationaryGun_Release(StatGun * o)
+ * Signature : void StationaryGun_Release(StatGun * gun)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void StationaryGun_Release(StatGun * o)
+void StationaryGun_Release(StatGun * gun)
 {
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  HumanView_ClearCamOverride(((HumanView *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x208)))) + 0x4ec)))))))));
-  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x208)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((object + 0x21c)))) = 0;
+  GuestStatGun *self = (GuestStatGun *)igi_ptr((uintptr_t)(gun));
+  GuestHuman *user = (GuestHuman *)igi_ptr((uintptr_t)(self->user));
+  HumanView_ClearCamOverride((HumanView *)igi_ptr((uintptr_t)(user->view)));
+  self->user = 0;
+  self->used = 0;
   return;
 
 }
