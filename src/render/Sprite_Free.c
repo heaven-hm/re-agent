@@ -18,6 +18,7 @@
 
 void Sprite_Free(Sprite * sprite)
 {
+  rt_native_method_enter(0x004B66A0u, "Sprite_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sprite)));
   GuestSprite *self = (GuestSprite *)igi_ptr((uintptr_t)(sprite));
 
   if (self->palette != 0) {

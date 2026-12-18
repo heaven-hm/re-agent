@@ -18,6 +18,7 @@
 
 void Qvm_SaveStack(Qvm * qvm)
 {
+  rt_native_method_enter(0x004BD9C0u, "Qvm_SaveStack", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
   globalData_00a44304 = machine->tsp;
   globalData_00a442f0 = machine->sp;

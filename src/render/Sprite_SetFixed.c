@@ -18,6 +18,7 @@
 
 void Sprite_SetFixed(Sprite * sprite, int enabled)
 {
+  rt_native_method_enter(0x004B6D60u, "Sprite_SetFixed", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sprite)), (uint64_t)(uint32_t)(enabled));
   GuestSprite *self = (GuestSprite *)igi_ptr((uintptr_t)(sprite));
   GuestSpriteFrame *frames = (GuestSpriteFrame *)igi_ptr(self->frames);
   if ((int32_t)enabled == 0) {

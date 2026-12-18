@@ -19,7 +19,7 @@
 void CellMask_Shutdown(void)
 {
   rt_native_method_enter(0x004E55F0u, "CellMask_Shutdown", 0u);
-  Pool_Free((Pool *)igi_ptr(US_CELLMASK_POOL_ADDR));
-  TaskEvent_Free(*(uint8_t *)igi_ptr(US_CELLMASK_EVENT_ADDR));
+  Pool_Free((Pool *)igi_ptr((uintptr_t)US_CELLMASK_POOL_ADDR));
+  TaskEvent_Free(*(uint8_t *)igi_ptr((uintptr_t)US_CELLMASK_EVENT_ADDR));
   return;
 }

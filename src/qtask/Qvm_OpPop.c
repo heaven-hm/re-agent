@@ -18,6 +18,7 @@
 
 void Qvm_OpPop(Qvm * qvm)
 {
+  rt_native_method_enter(0x004BD860u, "Qvm_OpPop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
   Qvm_Pop(qvm, (int *)0, (int *)0, (int *)0);
   machine->pc++;

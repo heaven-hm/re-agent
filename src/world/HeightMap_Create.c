@@ -18,31 +18,32 @@
 
 void HeightMap_Create(HeightMap * heightMap)
 {
-  GuestHeightMap *h = (GuestHeightMap *)igi_ptr((uintptr_t)(heightMap));
-  h->lastHmp = -1;
-  h->slot = -1;
-  h->world = globalData_00a44344;
-  h->moved = 1;
-  h->dropToGround = 1;
-  h->place.x = h->place.y = h->place.z = 0.0;
-  h->min.x = h->min.y = h->min.z = 0.0;
-  h->max.x = h->max.y = h->max.z = 0.0;
-  h->shift = 12;
-  h->hmpIndex = 0xFF;
-  h->unkC4 = 0;
-  h->exclusive = 0;
-  h->size = 0x80;
-  h->unkDD = 0;
-  h->isChild = 0;
-  h->unkEC = 0;
-  h->shared = 0;
-  h->children = 0;
-  h->unkF0 = 0;
-  h->unkF4 = 0;
-  h->unkD0 = 8;
-  h->unkD4 = 7;
-  h->unkD8 = 7;
-  h->unkE2 = 0;
+  rt_native_method_enter(0x00506DE0u, "HeightMap_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heightMap)));
+  GuestHeightMap *hmp = (GuestHeightMap *)igi_ptr((uintptr_t)(heightMap));
+  hmp->lastHmp = -1;
+  hmp->slot = -1;
+  hmp->world = globalData_00a44344;
+  hmp->moved = 1;
+  hmp->dropToGround = 1;
+  hmp->place.x = hmp->place.y = hmp->place.z = 0.0;
+  hmp->min.x = hmp->min.y = hmp->min.z = 0.0;
+  hmp->max.x = hmp->max.y = hmp->max.z = 0.0;
+  hmp->shift = 12;
+  hmp->hmpIndex = 0xFF;
+  hmp->unkC4 = 0;
+  hmp->exclusive = 0;
+  hmp->size = 0x80;
+  hmp->unkDD = 0;
+  hmp->isChild = 0;
+  hmp->unkEC = 0;
+  hmp->shared = 0;
+  hmp->children = 0;
+  hmp->unkF0 = 0;
+  hmp->unkF4 = 0;
+  hmp->unkD0 = 8;
+  hmp->unkD4 = 7;
+  hmp->unkD8 = 7;
+  hmp->unkE2 = 0;
   Random_Seed(((Random *)igi_ptr((uintptr_t)(US_HEIGHTMAP_RANDOM_BASE))), (unsigned int)(0x19111911));
   return;
 }

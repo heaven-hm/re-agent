@@ -18,6 +18,7 @@
 
 void Qvm_OpNop(Qvm * qvm)
 {
+  rt_native_method_enter(0x004BEC70u, "Qvm_OpNop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
   machine->pc++;
   return;

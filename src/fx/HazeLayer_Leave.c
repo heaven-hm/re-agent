@@ -18,6 +18,7 @@
 
 void HazeLayer_Leave(HazeLayer * layer)
 {
+  rt_native_method_enter(0x004DA2C0u, "HazeLayer_Leave", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(layer)));
   GuestHazeLayer *self = (GuestHazeLayer *)igi_ptr((uintptr_t)(layer));
   if (self->visible == 0) {
     globalData_00a5e2fc = globalData_00a5e2fc + -1;

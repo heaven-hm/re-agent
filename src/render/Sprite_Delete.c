@@ -18,9 +18,10 @@
 
 void Sprite_Delete(Sprite * sprite)
 {
+  rt_native_method_enter(0x004B7030u, "Sprite_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sprite)));
   GuestSprite *self = (GuestSprite *)igi_ptr((uintptr_t)(sprite));
-  Sprite_Free((Sprite *)self);
-  Mem_Free((void *)self);
+  Sprite_Free(((Sprite *)igi_ptr((uintptr_t)(self))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)(self))));
   return;
 
 }

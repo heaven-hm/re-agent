@@ -18,6 +18,7 @@
 
 void Qvm_PushInt(Qvm * qvm, int value)
 {
+  rt_native_method_enter(0x004BDA00u, "Qvm_PushInt", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)), (uint64_t)(uint32_t)(value));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
   int32_t *types = (int32_t *)igi_ptr(machine->types);
   int32_t *stack = (int32_t *)igi_ptr(machine->stack);

@@ -359,4 +359,187 @@ _Static_assert(offsetof(GuestHazeLayer, visible) == 0x8C, "GuestHazeLayer.visibl
 #define US_D3D_CALLBACK_POOL_BASE 0x00BCAD20u
 #define US_HEIGHTMAP_RANDOM_BASE 0x00A7B138u
 
+/* Guest data: BoneObj module (US v1.0 layout).
+ * Addresses verified against BoneObj_Init (0x004D2C30): its five Pool_Init
+ * calls and trailing globals occupy 0xA545F0-0xA54688. The 0xB01Axx values
+ * were unverified earlier-pass placeholders that left the real pools zeroed. */
+#define US_BONEOBJ_SMOOTH_ADDR      0x00A54678u
+#define US_BONEOBJ_FADE_POOL_ADDR   0x00A54640u
+#define US_BONEOBJ_INST_POOL_ADDR   0x00A54620u
+#define US_BONEOBJ_ORIENT_POOL_ADDR 0x00A54608u
+#define US_BONEOBJ_NODE_POOL_ADDR   0x00A54660u
+#define US_BONEOBJ_SOURCE_POOL_ADDR 0x00A545F0u
+#define US_BONEOBJ_UNUSED0_ADDR    0x00A54684u
+#define US_BONEOBJ_UNUSED1_ADDR    0x00A54688u
+#define US_BONEOBJ_TICKS_ADDR      0x00A54658u
+#define US_BONE_COUNT               0x40u
+
+/* Guest data: LensFlare module (US v1.0 layout). */
+#define US_LENSFLARE_POOL_ADDR      0x00A800D0u
+#define US_LENSFLARE_GLOW_POOL_ADDR 0x00B015A0u
+
+/* Guest data: CellMask module (US v1.0 layout). */
+#define US_CELLMASK_POOL_ADDR      0x00B019E0u
+#define US_CELLMASK_EVENT_ADDR     0x00A5E408u
+
+/* Guest data: D3DTex module (US v1.0 layout). */
+#define US_D3DTEX_POOL_ADDR        0x00A7C128u
+
+/* Guest data: DebugText module (US v1.0 layout). */
+#define US_DEBUG_TEXT_FONT_ADDR       0x00A5EBD4u
+#define US_DEBUG_TEXT_WIN_ADDR        0x00A5EBD0u
+#define US_DEBUG_TEXT_OWN_SCENE_ADDR  0x005488D8u
+#define US_DEBUG_TEXT_TASK_ADDR       0x00A5EA70u
+#define US_DEBUG_TEXT_SCENE_ADDR      0x00A5EB80u
+
+/* Guest data: Resource module (US v1.0 layout). */
+#define US_RESOURCE_LIST_ADDR      0x00943E38u
+#define US_RESOURCE_POOL_ADDR      0x00943E20u
+#define US_RESOURCE_UNUSED_ADDR    0x00943B90u
+
+/* Guest data: CubeModifier module (US v1.0 layout). */
+#define US_CUBE_MODIFIERS_BASE     0x00A843ACu
+
+/* Guest data: HumanCamera module (US v1.0 layout). */
+#define US_HUMAN_CAMERA_LIST_SIZE  128u
+
+/* Guest data: Light module (US v1.0 layout). */
+#define US_LIGHT_POOL_ADDR         0x00B041E0u
+
+/* Guest data: FileAlias module (US v1.0 layout). */
+#define US_FILE_ALIAS_MAX          32u
+
+/* Guest data: QCube object module (US v1.0 layout). */
+#define US_QCUBE_CACHE_COUNT       2048u
+#define US_QCUBE_POOL0_ADDR        0x00B12B60u
+#define US_QCUBE_POOL1_ADDR        0x00B12C40u
+#define US_QCUBE_POOL2_ADDR        0x00B16CC0u
+
+/* Guest data: RenderMode module (US v1.0 layout). */
+#define US_RENDER_MODE_MAX         8u
+#define US_RENDER_MODE_METHOD_MAX  128u
+
+/* Guest data: ParamEvent script module (US v1.0 layout). */
+#define US_PARAM_EVENT_USED_BASE   0x00A758C8u
+
+/* Guest data: Script module (US v1.0 layout). */
+#define US_SCRIPT_WARNING_STACK_BASE  0x00A965C0u
+#define US_SCRIPT_REF_COUNT_ADDR      0x00A43E8Cu
+#define US_SCRIPT_REF_FREE_LIST_BASE  0x00A43EB0u
+
+/* Guest data: collision bump table (US v1.0 layout). */
+#define US_COLL_BUMP_LIST_BASE     0x00B97D40u
+#define US_COLL_BUMP_DEPTH_ADDR    0x00B97DF4u
+#define US_COLL_BUMP_TOP_ADDR      0x00BA2058u
+
+/* Guest data: TaskNote / misc strings (US v1.0 layout). */
+#define US_EMPTY_STRING_ADDR       0x00567C74u
+
+/* Guest data: palette slots (US v1.0 layout). Slots are 1-based; the host
+ * array starts one byte above the [base-1 + slot] addressing in the binary. */
+#define US_PALETTE_SLOTS_BASE      0x00A7CEC8u
+
+/* Guest table bases (US v1.0); strides/counts verified from the image. */
+#define US_HUMAN_CAMERA_LIST_BASE  0x005C1188u
+#define US_FILE_ALIASES_BASE       0x00942330u
+#define US_QCUBE_CACHE_BASE        0x00B04350u
+#define US_RENDER_MODES_BASE       0x00A950A0u
+#define US_RENDER_METHODS_BASE     0x00A94A80u
+#define US_AREA_CRITERIA_BASE      0x00A7A640u
+
+/* ---- Guest layouts for active natives (US v1.0) ---- */
+
+/* anim/animtypes.h: AnimDesc (pos at 0x8), PosTrack (keys at 0x4), PosKey.
+ * PosKey stride 0x28; position[3] at 0x00, time at 0x0C. */
+typedef struct GuestAnimDesc {
+    uint32_t unk0[2];
+    uint32_t pos;          /* 0x08: GuestAnimPosTrack* */
+} GuestAnimDesc;
+
+typedef struct GuestAnimPosTrack {
+    uint32_t unk0;
+    uint32_t keys;         /* 0x04: GuestAnimPosKey* */
+} GuestAnimPosTrack;
+
+typedef struct GuestAnimPosKey {
+    uint32_t position[3];  /* 0x00 */
+    uint32_t time;         /* 0x0C */
+    uint8_t  unk10[0x18];  /* 0x10..0x27 */
+} GuestAnimPosKey;
+
+/* DebugText text window; grid is the first field. */
+typedef struct GuestTextWin {
+    uint32_t grid;         /* 0x00: Grid* */
+} GuestTextWin;
+
+/* core resource sentinel list head (intrusive list: head/tail/tailpred). */
+typedef struct GuestResourceList {
+    uint32_t head;         /* 0x00 */
+    uint32_t tail;         /* 0x04 */
+    uint32_t tailpred;     /* 0x08 */
+} GuestResourceList;
+
+/* human/humantypes.h camera list entry; stride 8, ref at 0, used at 5. */
+typedef struct GuestHumanCameraEntry {
+    uint32_t ref;          /* 0x00 */
+    uint8_t  unk4;         /* 0x04 */
+    uint8_t  used;         /* 0x05 */
+    uint8_t  pad6[2];      /* 0x06 */
+} GuestHumanCameraEntry;
+
+/* misc file alias; stride 0x94: name[16]@0x00, path[128]@0x10, device@0x90. */
+typedef struct GuestFileAlias {
+    char     name[16];     /* 0x00 */
+    char     path[128];    /* 0x10 */
+    uint32_t device;       /* 0x90 */
+} GuestFileAlias;
+
+/* object QCube cache entry; stride 0x1C, frame@0, data@8. */
+typedef struct GuestQCubeCacheEntry {
+    int32_t  frame;        /* 0x00 */
+    uint32_t unk4;         /* 0x04 */
+    uint32_t data;         /* 0x08 */
+    uint8_t  unkC[0x10];   /* 0x0C..0x1B */
+} GuestQCubeCacheEntry;
+
+/* render palette; slot index at 0x04. */
+typedef struct GuestPalette {
+    uint32_t unk0;         /* 0x00 */
+    uint32_t slot;         /* 0x04 */
+} GuestPalette;
+
+/* render mode table; stride 0x208, name@0, used@0x204. */
+typedef struct GuestRenderMode {
+    uint32_t name;         /* 0x000 */
+    uint8_t  unk4[0x200];  /* 0x004 */
+    uint8_t  used;         /* 0x204 */
+    uint8_t  pad205[3];    /* 0x205 */
+} GuestRenderMode;
+
+/* render mode method table; stride 8, name@0, used@4. */
+typedef struct GuestRenderModeMethod {
+    uint32_t name;         /* 0x00 */
+    uint8_t  used;         /* 0x04 */
+    uint8_t  pad5[3];      /* 0x05 */
+} GuestRenderModeMethod;
+
+/* world area activate criterion; stride 12, used@0, name@4. */
+typedef struct GuestAreaCriterion {
+    uint8_t  used;         /* 0x00 */
+    uint8_t  unk1[3];      /* 0x01 */
+    uint32_t name;         /* 0x04: const char* */
+    uint32_t unk8;         /* 0x08 */
+} GuestAreaCriterion;
+
+/* world terrain: per-hmp state holds the map array at 0xDD0; map stride 12. */
+typedef struct GuestTerrainMap {
+    uint32_t data;         /* 0x00 */
+    uint32_t unk4[2];      /* 0x04 */
+} GuestTerrainMap;
+
+typedef struct GuestTerrainHmpState {
+    uint8_t  unk0[0xDD0];  /* 0x000 */
+    uint32_t hmp;          /* 0xDD0: GuestTerrainMap* */
+} GuestTerrainHmpState;
+
 #endif
