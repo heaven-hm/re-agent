@@ -1773,8 +1773,12 @@ _Static_assert(offsetof(GuestParamRange, max_bits) == 0x04, "GuestParamRange.max
 #define US_PROFILE_KEYCOUNT_OFFSET  0x534u
 
 typedef struct GuestPlayerProfile {
-    uint8_t bytes[US_PROFILE_STRIDE];
+    uint8_t pad_before_key_count[US_PROFILE_KEYCOUNT_OFFSET];
+    uint32_t keyCount;
+    uint8_t pad_after_key_count[US_PROFILE_STRIDE - US_PROFILE_KEYCOUNT_OFFSET - sizeof(uint32_t)];
 } GuestPlayerProfile;
 _Static_assert(sizeof(GuestPlayerProfile) == US_PROFILE_STRIDE, "GuestPlayerProfile");
+_Static_assert(offsetof(GuestPlayerProfile, keyCount) == US_PROFILE_KEYCOUNT_OFFSET,
+               "GuestPlayerProfile.keyCount");
 
 #endif
