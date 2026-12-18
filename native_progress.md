@@ -459,3 +459,480 @@ Blocker notes:
 * `gate-fail`, `weak-verification`, `binary-analysis-failed`,
   `misdecompiled-ret-eax`, and `unparsed-source` need the corresponding
   source or evidence fixes described in `docs/NATIVE_PIPELINE.md`.
+
+---
+
+## Runtime execution inventory and ParamTable/Plane fault triage (2026-12-18, `develop` `a5cbfc71c`)
+
+### Current generated totals (authoritative for this tree)
+
+The per-task delta above (active-before 1639, +27 implemented / +17 verified /
+10 unverified, 4058 blocked) is preserved as that task's historical record.
+Regenerating against the current source tree and the US retail EXE
+(SHA-256 `dea34892…15a01`) gives the following from
+`build/gen/src_native_coverage.json` + `build/gen/active_src_files.txt`:
+
+| Count | Value |
+| --- | ---: |
+| Total source files | 5,724 |
+| Parsed / with verified binary address | 5,722 / 5,576 |
+| Eligible source functions | 1,778 |
+| Active C11 hooks **registered** | 1,663 |
+| Active hook adapters generated (`src_dispatch.c`) | 1,663 |
+| Catalog-only / rejected files | 4,061 |
+| Generated non-active trampolines | 210 |
+| Distinct natives **actually entered at runtime** | not a build-time number (`runtime_invoked_functions = null`) |
+
+The earlier prose snapshot "1666 active / 4058 blocked" and the current
+"1663 / 4061" both sum to 5,724; the 3-function difference is generator/evidence
+drift between snapshots, not deleted sources. Registration is not execution:
+the 1,663 are hooks that *could* run, not functions observed in a session.
+
+### Actually-executed inventory (new this slice)
+
+`a5cbfc71c` adds a throttle-independent execution inventory. Every entered
+active C11 native is recorded once (guest VA + name + running count) via a
+lock-free atomic hash in `rt_native_method_enter`, with no allocation,
+formatting, or file I/O on the hot path; the table is flushed to
+`native_inventory.log` at clean exit (`inventory_file` / `IGI_INVENTORY_FILE`,
+`inventory` / `IGI_INVENTORY`). Collection is independent of `native_methods`,
+`log_delay`, log level, and the include/exclude log filters. The existing
+per-function JSON report (`IGI_RUNTIME_REPORT` / `IGI_NATIVE_STATS`,
+`src_stats_write_report`) additionally records `entered`, `returned_ok`,
+`guest_fallback_invoked`, `native_failed`, and `differential_mismatch`.
+Include/exclude live-log filters: `include`/`filter` (`IGI_LOG_FILTER`) and
+`exclude` (`IGI_LOG_EXCLUDE`); filters gate detailed logs only, never
+execution or the inventory.
+
+Tests: `build/.venv/bin/python -m pytest tests/test_runtime_config.py
+tests/test_native_inventory.py tests/test_native_method_logging.py -q` →
+**37 passed**; `cmake --build build --target igi1` → exit 0.
+
+### Corrected triage: the "ParamTable container grow / `0x434A0A` ESI=0" report
+
+The earlier hypothesis — `Script_TaskContainer_Grow @ 0x4F1980`, a NULL
+container header via `ParamTable_Add`/`ParamTable_Extend`, and a six-argument
+ABI defect — does **not** match the retail binary (capstone, image base
+`0x400000`). Live disassembly of `IGI.EXE`:
+
+* `0x4F1980` is **`ParamTable_Extend`**, and the retail code is a correct
+  grow-copy: `ParamTable_New(count + extra)`, `rep movsd` copy of the old
+  0x10-byte elements into the new guest data buffer, preserve the old count
+  into `new[0]`, and **return the new table in `eax`** (it does not return 0).
+* `0x4F1950` is **`ParamTable_New`**: `Mem_Alloc(max*0x10 + 0xc, 4)`;
+  `[t+4]=max`, `[t]=0`, `[t+8]=t_guest+0xc` (a **guest** data pointer);
+  returns `t` in `eax`. The catalog C's `return igi_guest_ptr(0)` and the host
+  `alloc[2] = alloc + 3` store are the known `misdecompiled-ret-eax` /
+  host-width decompiler artifacts, not retail behavior.
+* `0x4F1A80` is **`ParamTable_Add`**, six args
+  `(task, base, field, type, flags:byte, extra)`, element stride `0x10`:
+  `+0 = field-base`, `+4 = type`, `+8 = extra` (arg6), `+0xc = flags`
+  (arg5 byte via `mov bl,[esp+0x20]` across the push/pop esp shifts), then
+  `count++` and `ret`. The `narrow-stack-param` rejection is an ABI-modeling
+  caution about the byte stack read, not a guest runtime defect.
+* `ParamTable_New.c`, `ParamTable_Extend.c`, and `ParamTable_Add.c` are
+  **catalog-only**: absent from `active_src_files.txt` and
+  `src_native_hooks.json` (rejection stages `misdecompiled-ret-eax`,
+  `gate-fail`, `narrow-stack-param`). Hybrid mode runs the original guest x86
+  for them (safe fallback). Per #19 they are **not** force-promoted and no
+  superficial NULL check is applied; promotion needs the ABI/return/guest-ptr
+  evidence fixes plus a differential oracle case.
+
+The reported fault VA `0x434A0A` is **not** in param/container growth: it lies
+in `Plane_ParamsChanged @ 0x434770` (`src/vehicle/Plane_ParamsChanged.c`,
+vehicle x87/physics; also catalog/guest-only). Linear disassembly near
+`0x4349E0` desyncs; re-synchronizing at `0x4349FC` shows a task/event-handler
+table walk (`mov esi,[ecx*4+0xAFA6E0]; test esi,esi; jne …`) ending in a
+`VarString_Bind` (`0x4F1400`) call, and `0x434A0A` falls mid-instruction
+(`add ebx,0x838`). That is consistent with a guest-EIP / JIT-translation or
+emulator-boundary artifact with a null emulated handler/object (`ESI=0`), not a
+clean ParamTable container NULL. The retail x86 is correct and
+`bench_result.txt` records a successful headless boot/render (120 frames,
+30 fps, ~272 draws).
+
+### Reproduction gap and exact next action
+
+The headless stdio harness (`IGI_DIFFTEST=stdio`, `LIST`/`CALL_SRC`/`DIFF`)
+dispatches only active hooks and cannot load a mission/vehicle to reach
+`Plane_ParamsChanged`; the original crash `igi.log` was overwritten by headless
+test sessions (`igi.log` is a gitignored runtime log). To triage the live
+fault, preserve, before running headless tests: the real game-session
+`igi.log` + `bench_*.txt`, the execution mode (`hybrid` guest vs strict
+`IGI_EXEC_MODE=native` / `IGI_NATIVE`), and the crash handler's guest
+`EIP/EAX/ECX/EDX/EBX/ESP/EBP/ESI/EDI` and `[esp+…]` stack dump
+(`runtime/src/main.c` `crash_handler` already prints these), plus the
+reproducible mission/action. With that trace, the next slice is either a
+runtime/JIT/thunk-boundary fix or, for the ParamTable group, the
+return-eax/guest-pointer/`narrow-stack-param` evidence fixes followed by a
+Unicorn-vs-C11 differential case and a NULL-container regression before any
+active promotion.
+
+---
+
+## ParamTable retail-oracle differential/regression coverage + Add return-eax correction (2026-12-18, `develop`, Refs #19)
+
+One verified slice for #19 Workstreams A/B/C. **No function was promoted, no
+gate was weakened, and the hybrid guest/`igi1` fallback path is unchanged.**
+The generated inventory is unchanged (`build/gen` is gitignored): **1,663
+active hooks / 4,061 catalog-only files / 5,724 total**
+(`build/gen/active_src_files.txt`, `catalog_src_files.txt`,
+`src_native_hooks.json`). "Registered" (1,663) is kept separate from
+"actually entered at runtime" (`native_inventory.log`: only ParamEvent_Alloc
+in the last headless session) and from "differential-verified".
+
+### What ran against the live US retail oracle
+
+New permanent file `tests/test_paramtable_oracle.py` (6 cases) drives the
+*original US retail x86* in the existing `UnicornOracle`
+(`tests/unicorn_oracle.py`, SHA-256 `dea34892…15a01`). It does **not** run the
+inactive C11 bodies and is **not** a C11-vs-retail pass or a promotion; it
+locks the retail ABI/contract and the regression fixtures the blocked
+promotion needs:
+
+- `ParamTable_Add` `0x004F1A80` — table states count 0/1/3: one 0x10-byte
+  element at `data[count]` = `{field-base, type, extra, flags:byte}`,
+  `count++`, byte-width flags store (pad bytes `+0xd..+0xf` survive `0xAA`
+  poison), and **eax = table/header pointer (arg1)**, not 0.
+- `ParamTable_New` `0x004F1950` — max 4/16 with `Mem_Alloc` `0x004B0C60`
+  faked cdecl (`pop=0`) to a fixed zeroed guest buffer: asserts
+  `Mem_Alloc(max*0x10+0xc, 4)`, `[t+0]=0`, `[t+4]=max`, `[t+8]=t+0xc` guest
+  data pointer, and return `t` in eax.
+- New→Add valid-container sequence: build via retail New (faked allocator),
+  then Add on the returned table; element[0] at `t+0xc`, count 0→1, eax=`t`.
+  This is the container grow/add regression for the misdiagnosed
+  "NULL container" class. Retail has **no** NULL check (NULL faults at guest
+  address 0, an `UNSUPPORTED` non-terminating oracle case), so no superficial
+  NULL check is added — it would diverge from the oracle.
+
+Command/result:
+
+```text
+build/.venv/bin/python -m pytest \
+  tests/test_paramtable_oracle.py \
+  tests/test_paramevent_alloc.py \
+  tests/native/test_ParamEvent_Alloc.py -v
+→ 12 passed (6 new oracle cases + 5 ParamEvent_Alloc + 1 dedicated)
+```
+
+### Corrected evidence: Add has a masked return-eax mismatch
+
+The earlier triage read Add's `narrow-stack-param` (`mov bl,[esp+0x20]`) as
+"an ABI-modeling caution, not a guest runtime defect." The narrow byte read
+itself is benign — `0x4F1ADE` stores BL only to `[edx+ecx+0xc]`, and
+callee-saved EBX is restored by `pop ebx` (`0x4F1AE5`); the upper garbage bits
+never escape. But live oracle plus disassembly (`0x4F1AD5..0x4F1AE8`) show a
+separate, real defect in the recovered C:
+
+- Retail Add keeps the table pointer in eax and returns it (`mov edx,[eax]`,
+  `mov ecx,[eax+8]`, …, `mov [eax],ecx`, `ret`; there is no
+  `xor eax,eax`/`mov eax,0` on the normal path). The catalog C
+  `src/script/ParamTable_Add.c` does `*task = *task + 1; return 0;`, so an
+  active C11 differential would compare eax and fail (src 0 vs retail table
+  pointer).
+- The `abi` stage `cdecl_clean` rejects Add at `narrow-stack-param` and
+  `continue`s **before** the source-safety and `misdecompiled-ret-eax`
+  evidence checks (`tools/gen_src_bridge.py:845-862`), which is why the return
+  mismatch was not previously surfaced. Add correctly stays catalog/hybrid;
+  the narrow gate is **not** globally relaxed (that would auto-promote the
+  ~85 `narrow-stack-param` functions without C11 evidence).
+
+New's `misdecompiled-ret-eax` gate is independently reconfirmed as a true
+positive: retail returns `t` and stores the *guest* data pointer `t+0xc`
+(`0x4F1968..0x4F1978`), while the C returns NULL and uses the host-width
+`alloc[2] = alloc + 3`. New/Extend also sit behind the inactive guest
+allocator `Mem_Alloc` (`0x004B0C60`) boundary.
+
+### Status and exact next action
+
+| Function | Address | Source | Native status | Differential / test status | Remaining blocker → next action |
+| --- | ---: | --- | --- | --- | --- |
+| ParamTable_Add | `0x004F1A80` | `src/script/ParamTable_Add.c` | catalog (hybrid guest fallback) | retail-oracle + regression PASS (`tests/test_paramtable_oracle.py`); C11-vs-retail NOT run (inactive) | correct C return `0`→table/guest pointer; provide a test-only C11 hook or a principled byte-param ABI model so `h.check` can run; promote only on a C11 PASS |
+| ParamTable_New | `0x004F1950` | `src/script/ParamTable_New.c` | catalog (hybrid guest fallback) | retail-oracle PASS with faked `Mem_Alloc`; C11 NOT run | fix return-eax (`t`) + guest data-pointer store; resolve/fake the inactive `Mem_Alloc` allocator boundary; then C11 diff and promote |
+| ParamTable_Extend | `0x004F1980` | `src/script/ParamTable_Extend.c` | catalog (`gate-fail`, safety) | not oracle-covered this slice | readable grow-copy rewrite; same New/`Mem_Alloc` dependency; add an Extend retail-oracle fixture (old table + faked allocator/New) next |
+
+These oracle cases verify the retail contract and fixtures only; they do not
+verify the inactive C11 bodies, and no registered/executed/passed counts are
+merged into one percentage.
+
+---
+
+## Pre-existing default-batch fixture discrepancy: OffscreenBuffer_DeAllocPalette (2026-12-18, `develop`, Refs #19)
+
+Broad verification command (after `b830adcc3`, tree clean; this slice changed
+only `tests/test_paramtable_oracle.py` + this report):
+
+```text
+build/.venv/bin/python -m pytest tests/test_paramtable_oracle.py \
+  tests/test_paramevent_alloc.py tests/native/test_ParamEvent_Alloc.py \
+  tests/test_abi_analysis.py tests/test_source_bridge.py \
+  tests/test_us_native_batch.py tests/test_runtime_config.py \
+  tests/test_native_inventory.py tests/test_native_method_logging.py -q
+→ 202 passed, 1 failed
+```
+
+The single failure is `tests/test_us_native_batch.py` parametrized
+`0050BF10/OffscreenBuffer_DeAllocPalette`, and it is **pre-existing and
+unrelated** to the ParamTable slice. Isolated control (no ParamTable file,
+`-k OffscreenBuffer_DeAllocPalette`, 114 deselected) fails identically, so it
+is not test-ordering or shared-igi1 state; `b830adcc3` diff is test+docs only.
+
+* Function/address: `OffscreenBuffer_DeAllocPalette` `0x0050BF10`
+  (`src/render/OffscreenBuffer_DeAllocPalette.c`), active hook.
+* Deterministic attempts/seeds (batch runner `zero`/`ones`/`rand`,
+  `tests/test_us_native_batch.py:104-126`):
+  * `zero`: src `DIFFERENT src_fault_signal_11` — zeroed 256-byte fixture
+    gives `palette->slot = 0`, so `slots[slot-1]` is a one-byte underflow
+    write to `US_PALETTE_SLOTS_BASE-1` (`0x00A7CEC7`); the igi1 native fault
+    handler longjmps the host SIGSEGV.
+  * `ones`: oracle `UNSUPPORTED touched unmodelled memory @01A8CFC8` (and src
+    fault) — `slot = 0xFFFFFFFF` makes the global palette-slot index wild.
+  * `rand`: src `DIFFERENT src_fault_signal_10` — random slot index drives the
+    same out-of-bounds/host-fault path (SIGBUS).
+* This is **not** an eax/register/memory behavioral mismatch: neither side
+  executes the invalid synthetic case to a comparable result. The default
+  zero/ones/rand buffers cannot construct a valid `Palette`/slot index; in a
+  real session `slot` is always 1..32. The C is retail-faithful (retail has no
+  bounds/NULL check), so no defensive check is added (it would diverge from
+  the US oracle).
+* Authoritative verification is the dedicated custom-fixture test
+  `tests/native/test_OffscreenBuffer_DeAllocPalette.py`: **1 passed** (real
+  C11-vs-retail differential with a valid palette/slots fixture).
+
+Classification / policy note (left unchanged, pending owner decision — no
+assertion weakened, no skip/xfail added, manifest and runner untouched):
+the repo convention for fixture/fake-dependent functions is dedicated-test
+coverage and absence from the default manifest — `HeightMap_Enter 0x00506F00`,
+`AreaActivate_RemoveCriteria 0x00504A90`, and `Anim_GetPosKey 0x004D6FC0` are
+all dedicated-test-only and absent from `tools/us_verified_native_batch.txt`.
+`OffscreenBuffer_DeAllocPalette 0x0050BF10` is the inconsistent entry (it is
+in both the manifest and has a passing dedicated test), and the default
+synthetic runner hard-fails where `h.check` (`tests/harness.py`) and
+`native_case_runner.check_native_file` classify synthetic igi1 FAULT /
+oracle-UNSUPPORTED as blocked/skipped. Two owner-approved resolutions are
+possible; neither was applied unilaterally because #19 forbids silencing a
+failing test to obtain green: (a) move this one entry to the dedicated-test
+convention (remove the stale default-manifest line; dedicated differential
+stays green), or (b) align the batch runner's synthetic-FAULT policy with
+`h.check`/`native_case_runner` (blocked/skip, still hard-failing on real
+eax/memory/call mismatches). Exact repro:
+`build/.venv/bin/python -m pytest tests/test_us_native_batch.py -k OffscreenBuffer_DeAllocPalette -q`.
+
+### Resolution applied: default-manifest entry corrected (option a)
+
+`OffscreenBuffer_DeAllocPalette` `0x0050BF10` does not survive the default
+zero/ones/rand synthetic batch (invalid `Palette.slot`; src and retail both
+fault on the impossible scratch state), and its real C11-vs-retail evidence is
+the dedicated custom-fixture test
+`tests/native/test_OffscreenBuffer_DeAllocPalette.py` (valid `slot=2`
+fixture), which passes. Following the established
+`HeightMap_Enter`/`AreaActivate_RemoveCriteria`/`Anim_GetPosKey` convention,
+the stale line was removed from `tools/us_verified_native_batch.txt` only
+(**114 → 113** default entries). No test function, assertion, skip/xfail,
+runner logic, or product C was changed: the dedicated differential still runs
+and passes, and the exhaustive parity audit below still exercises the
+address. Combined verification:
+
+```text
+pytest tests/test_us_native_batch.py \
+  tests/native/test_OffscreenBuffer_DeAllocPalette.py \
+  tests/test_us_verified_catalog.py tests/test_active_catalog_parity.py -q
+→ 190 passed, 1 failed
+```
+
+The sole failure is the separate exhaustive parity audit recorded next (its
+active-count test passes); the manifest/batch gate, dedicated fixture, and
+catalog parity are green.
+
+### Exhaustive all-active parity audit: 3 pre-existing scratch divergences (strict test left red, not silenced)
+
+`tests/test_active_catalog_parity.py`
+(`TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe`)
+is a stricter, exhaustive audit: it runs **every** active hook on zeroed 4 KiB
+scratch args via `emu.diff` and hard-asserts `mismatches == []` (no allowlist
+or skip mechanism). It does **not** read the batch manifest. It was red on
+committed `develop` before this slice; live control: with the manifest fix
+stashed (114 entries, HEAD `9c5a71d93`) the audit fails **identically** with the
+same three entries, and the stash popped cleanly. These are scratch /
+engine-state results — **not** promoted, gameplay-verified, or real-input
+differential passes — and the strict assertion was NOT weakened:
+
+| Address / function | Scratch result | Honest classification / next action |
+| --- | --- | --- |
+| `0x00406320` config/Config_GetLanguageName | eax src=`0x0053331C` vs in-igi1 recompiled retail=`0x2053341C` (mask `FFFFFFFF`) | genuine scratch pointer/global-state divergence under zero config; the `0x20000000` high base indicates a guest remap / uninitialized config-global in the recompiled phase. Needs config/engine init or a runtime guest-remap/global investigation, and comparison against the external Unicorn oracle (true US bytes) before calling it a C11 bug. Not default-batch verified. |
+| `0x004237C0` menu/ControlsMenu_LoadDefaults | `src_fault_signal_14` (30 ms difftest watchdog / SIGALRM) | synthetic scratch hang / menu-state loop; needs a constructed menu/engine object, not a valid zero-arg call. Fixture/engine-state blocked. |
+| `0x0050BF10` render/OffscreenBuffer_DeAllocPalette | `src_fault_signal_11` (same invalid `slot=0` underflow) | invalid scratch index; the valid custom-fixture C11-vs-retail test `tests/native/test_OffscreenBuffer_DeAllocPalette.py` passes. Fixture-gap, not a behavioral mismatch on real input. |
+
+Repro (strict audit; expected red until the fixture/remap/hang work lands):
+
+```text
+build/.venv/bin/python -m pytest tests/test_active_catalog_parity.py -q
+→ 1 failed, 1 passed   # the one failure is the single all-active assertion listing the 3 scratch divergences
+```
+
+This audit is separate from the focused manifest/dedicated gate and is
+recorded here as the honest "test blocked by missing fixture/engine state" and
+"scratch-args differential mismatch" status. Counts stay unmerged: **1,663**
+active registered / **4,061** catalog / **5,724** total; default batch manifest
+**113**; dedicated custom-fixture tests under `tests/native/`; runtime-entered
+counts remain the separate `native_inventory.log` evidence.
+
+---
+
+## Workstream C+B: Keys ring-queue typed refactor + dedicated differential (2026-12-18, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of two already-active,
+manifest-verified leaf natives in the keys module, under new dedicated C11-vs-
+retail coverage. No promotion, no ABI/gate change, no guest/host pointer-
+semantics change; the US retail binary remains the authority.
+
+- `Keys_Push` `0x0048A6D0` (`src/keys/Keys_Push.c`) and `Keys_Pop` `0x0048A8D0`
+  (`src/keys/Keys_Pop.c`): replaced raw `&globalData_005c8b20` byte-base
+  arithmetic and direct `globalData_005c8ba0/ba4` access with a static-asserted
+  `GuestKeyQueue` typed view in `src/us_guest_types.h`: `uint32 keys[32] @0x00`,
+  `int32 head @0x80`, `int32 count @0x84`, base `US_KEY_QUEUE_BASE 0x005C8B20`,
+  size `0x88`. Preserved the exact retail ring contract: Pop reads
+  `keys[head]`, advances head with wrap at 32, decrements count, returns 0 when
+  empty; Push writes `(head + count)` via the preserved `0x8000001f` sign-mask
+  + signed-modulo fixup and increments count only while `count < 31`.
+  Addresses, signatures, and `rt_native_method_enter` are unchanged.
+- New dedicated differential tests `tests/native/test_Keys_Push.py` and
+  `tests/native/test_Keys_Pop.py` (`h.check` vs US retail through igi1 DIFF +
+  Unicorn, full `0x88`-byte queue snapshot + eax): Push empty append and
+  wrapped-tail index (head=30, count=5 -> slot 3); Pop non-empty (head=2,
+  count=3), empty, and head=31 wrap. These lock the ring/wrap/count semantics
+  and the host/guest pointer-width + decompiler modulo-mask failure class.
+
+Verification (rebuilt `igi1`: `cmake --build build --target igi1` exit 0;
+`gen_src_bridge` kept both Keys active and rewrote no other tracked src):
+
+```text
+pytest tests/native/test_Keys_Push.py tests/native/test_Keys_Pop.py \
+  tests/test_us_native_batch.py -q
+→ 116 passed
+```
+
+Exhaustive `tests/test_active_catalog_parity.py` scratch audit after the
+refactor is unchanged: the same three pre-existing recorded divergences
+(`Config_GetLanguageName`, `ControlsMenu_LoadDefaults`,
+`OffscreenBuffer_DeAllocPalette`), with no `Keys_` / `0048A6D0` / `0048A8D0`
+entry, so the refactor adds no scratch parity gap. Active count is unchanged
+(1,663); this was a behavior-preserving Workstream-C refactor plus new
+Workstream-B differential tests, not a promotion.
+
+---
+
+## Allocator-skip fake probe: active leaf callee is not src-interceptable (2026-12-18, `develop`, Refs #19)
+
+Time-boxed attempt to convert one batch15 allocator-boundary SKIP into a real
+differential PASS using the proven `AreaActivate_RemoveCriteria` inactive-callee
+fake pattern. `CellMask_Shutdown` `0x004E55F0` (`src/ai/CellMask_Shutdown.c`) is
+a leaf: `Pool_Free(US_CELLMASK_POOL_ADDR 0x00B019E0)` then
+`TaskEvent_Free(event byte)`. `Pool_Free 0x004B0B70`, `Mem_Free 0x004B0D10`, and
+`Pool_Init 0x004B0B00` are all **active** (`rt_src_` hooks); `TaskEvent_Free` is
+`0x004018C0` (active/manifest; `0x00401A20` is `TaskType_Free`).
+
+Probe: `h.check("CellMask_Shutdown", [], mem={...zeroed Pool/EVENT/EVENT_TABLE...},
+fakes={0x004B0B70: (1, 0, 0)})`. `Pool_Free` is in the active LIST, so
+`all_fakes_active=True` and `h.check` used `emu.diff`. The guest/retail phase and
+the external Unicorn oracle intercept `Pool_Free` via `fake_hook`, but the src
+C11 phase returned `DIFFERENT detail=src_fault_signal_10`: the active
+`CellMask_Shutdown -> Pool_Free` call is a **direct host-to-host call that
+bypasses `g_native_hook`/`fake_hook`**. Address fakes only intercept
+guest-routed inactive-trampoline / `rt_src_`-entry dispatch (the
+`AreaActivate` fake `Script_DeleteSymbol 0x4BAB30` was inactive/catalog, so its
+active caller routed through an inactive `guest_call_host` trampoline). The real
+`Pool_Free`/`Mem_Free` C then walks the zeroed `GuestPool` (`data`/`free` NULL)
+and host-faults (SIGBUS). The test edit was reverted;
+`tests/native/test_CellMask_Shutdown.py` matches HEAD again and SKIPs honestly
+(`harness.py:97 igi1 faulted on synthetic input: signal_10`). No assertion was
+weakened and no non-functional fake remains in the tree.
+
+Correct next action for the ten allocator SKIPs (`CellMask_Shutdown`,
+`BoneObj_Init/Shutdown`, `LensFlare_Shutdown`, `D3DTex_Shutdown`,
+`Resource_Init/Shutdown`, `Light_Close`, `QCube_Clear/Reset`): faking active
+`Pool_*`/`Mem_*` by address does not shortcut the src side. They need one of
+(a) a valid modeled guest Pool/free-list/heap + CRT-free fixture so the real
+`Pool_Free`/`Mem_Free`/Crt path and guest walk succeed; (b) src-side
+interposition for active->active direct host calls so fakes reach them
+(runtime/dispatch work); or (c) the test-only catalog C11 hook / allocator
+boundary adapter. Until then they remain fixture/engine-state blocked
+(SKIPPED), not promoted-verified.
+
+---
+
+## Workstream C+B: Param_Range descriptor typed refactor + differential tests (2026-12-18, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of three active, manifest-verified
+script leaf accessors that lazily initialise fixed float-range descriptor
+singletons, under new dedicated C11-vs-retail memory+eax coverage. No
+promotion, no ABI/gate change, and no float/x87 ABI is involved (the bounds are
+raw IEEE-754 bit patterns the decompiler emitted as hex integers).
+
+- `Param_Range01` `0x004F1C70`, `Param_Range02` `0x004F1C90`,
+  `Param_Range0100` `0x004F1CB0` (`src/script/`): replaced the raw
+  `_globalData_*` writes / `&globalData_*` return with a static-asserted
+  `GuestParamRange` typed view in `src/us_guest_types.h`: an 8-byte
+  `{ uint32 min_bits, max_bits }` descriptor. Bases/max bits:
+  `US_PARAM_RANGE_01_BASE 0x00A76BE0` (`[0,1]`, max `0x3F800000`),
+  `US_PARAM_RANGE_0100_BASE 0x00A76BE8` (`[0,100]`, max `0x42C80000`),
+  `US_PARAM_RANGE_02_BASE 0x00A76BF0` (`[0,2]`, max `0x40000000`). Exact
+  writes, initialisation order, returned guest pointer, addresses,
+  signatures, and `rt_native_method_enter` are preserved.
+- New dedicated differential tests `tests/native/test_Param_Range01.py`,
+  `test_Param_Range02.py`, `test_Param_Range0100.py`: `h.check` no-arg with a
+  zeroed 8-byte descriptor `mem`+`watch`; the in-igi1 DIFF full-snapshot and
+  external Unicorn compare the post-call descriptor bytes and eax, and each
+  asserts the returned pointer equals its base. The default manifest batch
+  only checked eax/no-fault (these have no pointer args, so it never compared
+  the fixed-global descriptor writes); the dedicated tests add that
+  regression coverage.
+
+Build: `cmake --build build --target igi1` exit 0; `gen_src_bridge` kept all
+three active and rewrote no other tracked src.
+
+```text
+pytest tests/native/test_Param_Range01.py tests/native/test_Param_Range02.py \
+  tests/native/test_Param_Range0100.py tests/test_us_native_batch.py -q
+→ 117 passed
+```
+
+Active count unchanged (1,663); this was a behavior-preserving Workstream-C
+refactor plus new Workstream-B differential tests, not a promotion.
+
+---
+
+## Workstream C+B: AmmoType table accessor typed constants + differential tests (2026-12-18, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of two active, manifest-verified
+weapon/ammo leaf getters, with new dedicated eax/stride differential coverage.
+No promotion, no ABI or guest/host pointer-semantics change.
+
+- `AmmoType_Get` `0x0047CD10` (`src/weapon/AmmoType_Get.c`): replaced raw
+  `&globalData_005be3e0 + index*0x168` byte-base arithmetic with named
+  `US_AMMO_TYPE_TABLE_BASE 0x005BE3E0` + `US_AMMO_TYPE_SIZE 0x168` in
+  `src/us_guest_types.h` (opaque guest stride — the host `AmmoType *` widens
+  guest pointers, so fields are not modelled; the accessor only does
+  base+index*stride). `AmmoType_GetEnum` `0x0047CF10`
+  (`src/weapon/AmmoType_GetEnum.c`): `&globalData_005c10f0` ->
+  `US_AMMO_ENUM_BASE 0x005C10F0`. Addresses, signatures,
+  `rt_native_method_enter`, and returned guest pointers are unchanged. This
+  table is distinct from the `0x6E8`-byte weapon-type table
+  (`US_WEAPON_TYPES_BASE 0x0056E258`).
+- New dedicated differential tests `tests/native/test_AmmoType_Get.py`
+  (indices 0/1/2/15; `h.check` igi1 DIFF + Unicorn, assert eax ==
+  `0x005BE3E0 + i*0x168`) and `tests/native/test_AmmoType_GetEnum.py`
+  (assert eax == `0x005C10F0`). The default manifest batch covered
+  zero/ones/rand eax/no-fault; these lock the absolute base/stride/enum-table
+  addresses against US retail.
+
+Build: `cmake --build build --target igi1` exit 0; `gen_src_bridge` kept both
+active and rewrote no other tracked src.
+
+```text
+pytest tests/native/test_AmmoType_Get.py tests/native/test_AmmoType_GetEnum.py \
+  tests/test_us_native_batch.py -q
+→ 116 passed
+```
+
+Active count unchanged (1,663); behavior-preserving Workstream-C refactor plus
+new Workstream-B differential tests, not a promotion.

@@ -112,5 +112,4 @@
 0x004B0E00 RenderMode_Create src/render/RenderMode_Create.c
 0x004B0E70 RenderMode_CreateMethod src/render/RenderMode_CreateMethod.c
 0x004F1B20 ParamEvent_Alloc src/script/ParamEvent_Alloc.c
-0x0050BF10 OffscreenBuffer_DeAllocPalette src/render/OffscreenBuffer_DeAllocPalette.c
 0x004B13A0 Alias_Remove src/misc/Alias_Remove.c

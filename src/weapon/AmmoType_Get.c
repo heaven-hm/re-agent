@@ -14,11 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "weapon.h"
+#include "../us_guest_types.h"
 
 AmmoType * AmmoType_Get(int intValue)
 {
   rt_native_method_enter(0x0047CD10u, "AmmoType_Get", 1u, (uint64_t)(uint32_t)(intValue));
   int32_t index = (int32_t)(intValue);
-  return ((AmmoType *)igi_ptr((uintptr_t)((&globalData_005be3e0 + index * 0x168))));
-
+  return ((AmmoType *)igi_ptr((uintptr_t)(US_AMMO_TYPE_TABLE_BASE + (uint32_t)index * US_AMMO_TYPE_SIZE)));
 }

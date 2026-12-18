@@ -1714,4 +1714,52 @@ typedef struct GuestTerrainHmpState {
     uint32_t hmp;          /* 0xDD0: GuestTerrainMap* */
 } GuestTerrainHmpState;
 
+/* keys/keys.c fixed-size input key queue (US 0x005C8B20).
+ * Retail layout: uint32 keys[32] @0x00, int32 head @0x80, int32 count @0x84.
+ * Pop reads keys[head], advances head and wraps at 32, decrements count;
+ * Push writes the next slot (head + count) mod 32 while count < 31. */
+#define US_KEY_QUEUE_BASE   0x005C8B20u
+#define US_KEY_QUEUE_SLOTS  32
+#define US_KEY_QUEUE_LIMIT  31   /* retail drops pushes once count reaches 31 */
+
+typedef struct GuestKeyQueue {
+    uint32_t keys[US_KEY_QUEUE_SLOTS]; /* 0x00: queued key codes */
+    int32_t  head;                     /* 0x80: pop index, wraps at 32 */
+    int32_t  count;                    /* 0x84: queued entries (<= 31) */
+} GuestKeyQueue;
+_Static_assert(sizeof(GuestKeyQueue) == 0x88, "GuestKeyQueue");
+_Static_assert(offsetof(GuestKeyQueue, keys) == 0x00, "GuestKeyQueue.keys");
+_Static_assert(offsetof(GuestKeyQueue, head) == 0x80, "GuestKeyQueue.head");
+_Static_assert(offsetof(GuestKeyQueue, count) == 0x84, "GuestKeyQueue.count");
+
+/* script/param range descriptor singletons (US 0x00A76BE0).
+ * Three adjacent 8-byte { min, max } ranges stored as raw IEEE-754 bit
+ * patterns (the decompiler represented the float constants as hex integers,
+ * so no x87/float ABI is involved). Each Param_Range* accessor lazily
+ * initialises its own descriptor and returns its guest pointer. The three
+ * bases are in accessor order: Range01=BE0, Range0100=BE8, Range02=BF0. */
+#define US_PARAM_RANGE_01_BASE    0x00A76BE0u  /* [0.0f, 1.0f]   */
+#define US_PARAM_RANGE_0100_BASE  0x00A76BE8u  /* [0.0f, 100.0f] */
+#define US_PARAM_RANGE_02_BASE    0x00A76BF0u  /* [0.0f, 2.0f]   */
+#define US_PARAM_RANGE_01_MAX     0x3F800000u  /* 1.0f   */
+#define US_PARAM_RANGE_02_MAX     0x40000000u  /* 2.0f   */
+#define US_PARAM_RANGE_0100_MAX   0x42C80000u  /* 100.0f */
+
+typedef struct GuestParamRange {
+    uint32_t min_bits;   /* 0x00: lower bound, IEEE-754 bits (0.0f) */
+    uint32_t max_bits;   /* 0x04: upper bound, IEEE-754 bits */
+} GuestParamRange;
+_Static_assert(sizeof(GuestParamRange) == 8, "GuestParamRange");
+_Static_assert(offsetof(GuestParamRange, min_bits) == 0x00, "GuestParamRange.min_bits");
+_Static_assert(offsetof(GuestParamRange, max_bits) == 0x04, "GuestParamRange.max_bits");
+
+/* weapon/ammo type table (US 0x005BE3E0). AmmoType records are 0x168 bytes;
+ * the host AmmoType* widens guest pointers, so fields are not modelled here —
+ * the accessor only performs base + index*stride address arithmetic. The
+ * enum accessor returns the fixed global table at 0x005C10F0. (Distinct from
+ * the 0x6E8-byte weapon-type table at US_WEAPON_TYPES_BASE.) */
+#define US_AMMO_TYPE_TABLE_BASE  0x005BE3E0u
+#define US_AMMO_TYPE_SIZE        0x168u
+#define US_AMMO_ENUM_BASE        0x005C10F0u
+
 #endif
