@@ -3,7 +3,7 @@
  *
  * Name      : QCube_AddCallback
  * Module    : object
- * Signature : uint32_t QCube_AddCallback(uint32_t param1)
+ * Signature : uint32_t QCube_AddCallback(uint32_t callback)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,22 @@
  */
 #include "object.h"
 
-uint32_t QCube_AddCallback(uint32_t param1)
-{
-  uint32_t * uintPtr1;
-  int32_t * ptrVal2;
-  int32_t intValue3;
+#define QCUBE_CALLBACK_COUNT 10
+#define QCUBE_CALLBACK_STRIDE 8u
+#define QCUBE_CALLBACKS_BASE 0x00A4EEA8u
 
-  intValue3 = 0;
-  ptrVal2 = &globalData_00a4eeac;
-  do {
-    if (*ptrVal2 == 0) {
-      uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((intValue3 * 8 + 0xa4eea8))));
-      *uintPtr1 = globalData_00a538e4;
-      globalData_00a538e4 = uintPtr1;
-      (&globalData_00a4eeac)[intValue3 * 2] = param1;
+uint32_t QCube_AddCallback(uint32_t callback)
+{
+  uint32_t *callbacks = (uint32_t *)igi_ptr((uintptr_t)(QCUBE_CALLBACKS_BASE));
+  for (int32_t index = 0; index < QCUBE_CALLBACK_COUNT; index++) {
+    if (callbacks[index * 2 + 1] == 0) {
+      callbacks[index * 2] = globalData_00a538e4;
+      globalData_00a538e4 = QCUBE_CALLBACKS_BASE + (uint32_t)index * QCUBE_CALLBACK_STRIDE;
+      callbacks[index * 2 + 1] = callback;
       return 0;
     }
-    ptrVal2 = ptrVal2 + 2;
-    intValue3 = intValue3 + 1;
-  } while ((int32_t)ptrVal2 < 0xa4eefc);
-  Error_Show(((const char *)igi_ptr((uintptr_t)((string_No_more_QCube_callbacks_availabl_005484dc)))));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
+  }
+  Error_Show((const char *)igi_ptr((uintptr_t)(string_No_more_QCube_callbacks_availabl_005484dc)));
+  for (;;) {
+  }
 }

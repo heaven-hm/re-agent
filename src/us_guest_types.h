@@ -773,14 +773,76 @@ _Static_assert(offsetof(GuestTerrain, materials) == 0xD3C, "GuestTerrain.materia
 _Static_assert(offsetof(GuestTerrain, textures) == 0xDBC, "GuestTerrain.textures");
 _Static_assert(offsetof(GuestTerrain, ready) == 0xDC8, "GuestTerrain.ready");
 
-/* terrain/terraintypes.h DynCubeObj intrusive list node fields. */
+/* terrain/terraintypes.h DynCubeObj intrusive list node fields and tree node. */
 typedef struct GuestDynCubeObj {
-    uint8_t prefix0[0x54];
+    uint8_t prefix0[0x50];
+    uint32_t node;                  /* 0x50: DynCubeNode * */
     uint32_t prev;                  /* 0x54 */
     uint32_t next;                  /* 0x58 */
 } GuestDynCubeObj;
+_Static_assert(offsetof(GuestDynCubeObj, node) == 0x50, "GuestDynCubeObj.node");
 _Static_assert(offsetof(GuestDynCubeObj, prev) == 0x54, "GuestDynCubeObj.prev");
 _Static_assert(offsetof(GuestDynCubeObj, next) == 0x58, "GuestDynCubeObj.next");
+
+typedef struct GuestDynCubeNode {
+    uint32_t size;                  /* 0x00 */
+    int32_t child;                  /* 0x04 */
+    uint32_t parent;                /* 0x08 */
+    uint32_t children[8];           /* 0x0C */
+    uint32_t objs;                  /* 0x2C: DynCubeObj * */
+    uint8_t childMask;              /* 0x30 */
+    uint8_t unk31[3];               /* 0x31 */
+    int32_t tree;                   /* 0x34 */
+    uint16_t mask;                  /* 0x38 */
+    uint16_t subMask;               /* 0x3A */
+    uint32_t unk3C;                 /* 0x3C */
+} GuestDynCubeNode;
+_Static_assert(sizeof(GuestDynCubeNode) == 0x40, "GuestDynCubeNode");
+_Static_assert(offsetof(GuestDynCubeNode, objs) == 0x2C, "GuestDynCubeNode.objs");
+_Static_assert(offsetof(GuestDynCubeNode, childMask) == 0x30, "GuestDynCubeNode.childMask");
+_Static_assert(offsetof(GuestDynCubeNode, mask) == 0x38, "GuestDynCubeNode.mask");
+
+/* glass/tba.c GenericTBA guest layout (US size 0x2A8). */
+typedef struct GuestGenericTBA {
+    uint8_t prefix0[0x239];
+    uint8_t inUse;                  /* 0x239 */
+    uint8_t lastInUse;              /* 0x23A */
+    uint8_t unk23B;                 /* 0x23B */
+    int32_t useTick;                /* 0x23C */
+    uint8_t fields240[0x24A - 0x240];
+    int16_t anim;                   /* 0x24A */
+    uint8_t tail[0x2A8 - 0x24C];
+} GuestGenericTBA;
+_Static_assert(sizeof(GuestGenericTBA) == 0x2A8, "GuestGenericTBA");
+_Static_assert(offsetof(GuestGenericTBA, inUse) == 0x239, "GuestGenericTBA.inUse");
+_Static_assert(offsetof(GuestGenericTBA, useTick) == 0x23C, "GuestGenericTBA.useTick");
+_Static_assert(offsetof(GuestGenericTBA, anim) == 0x24A, "GuestGenericTBA.anim");
+
+/* elevator/minefield.c MineField guest layout (US size 0xD0). */
+typedef struct GuestMineField {
+    uint8_t taskPrefix[0x20];       /* 0x00: Task */
+    GuestVec3d pos;                 /* 0x20 */
+    uint8_t cond[0x50];             /* 0x38: VarString */
+    uint32_t unk88;                 /* 0x88: float bits */
+    uint32_t unk8C;                 /* 0x8C: float bits */
+    uint32_t unk90;                 /* 0x90: float bits */
+    uint32_t unk94;                 /* 0x94: float bits */
+    int32_t unk98;                  /* 0x98 */
+    int32_t unk9C;                  /* 0x9C */
+    uint8_t sound[16];              /* 0xA0 */
+    uint8_t unkB0[16];              /* 0xB0 */
+    int32_t targetId;               /* 0xC0 */
+    uint32_t delay;                 /* 0xC4: float bits */
+    uint8_t drop;                   /* 0xC8 */
+    uint8_t padC9[3];               /* 0xC9 */
+    int32_t timer;                  /* 0xCC */
+} GuestMineField;
+_Static_assert(sizeof(GuestMineField) == 0xD0, "GuestMineField");
+_Static_assert(offsetof(GuestMineField, cond) == 0x38, "GuestMineField.cond");
+_Static_assert(offsetof(GuestMineField, unk88) == 0x88, "GuestMineField.unk88");
+_Static_assert(offsetof(GuestMineField, targetId) == 0xC0, "GuestMineField.targetId");
+_Static_assert(offsetof(GuestMineField, drop) == 0xC8, "GuestMineField.drop");
+_Static_assert(offsetof(GuestMineField, timer) == 0xCC, "GuestMineField.timer");
 
 /* Collision/search filter output contexts. */
 typedef struct GuestSkipFilter {
