@@ -898,3 +898,41 @@ pytest tests/native/test_Param_Range01.py tests/native/test_Param_Range02.py \
 
 Active count unchanged (1,663); this was a behavior-preserving Workstream-C
 refactor plus new Workstream-B differential tests, not a promotion.
+
+---
+
+## Workstream C+B: AmmoType table accessor typed constants + differential tests (2026-12-18, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of two active, manifest-verified
+weapon/ammo leaf getters, with new dedicated eax/stride differential coverage.
+No promotion, no ABI or guest/host pointer-semantics change.
+
+- `AmmoType_Get` `0x0047CD10` (`src/weapon/AmmoType_Get.c`): replaced raw
+  `&globalData_005be3e0 + index*0x168` byte-base arithmetic with named
+  `US_AMMO_TYPE_TABLE_BASE 0x005BE3E0` + `US_AMMO_TYPE_SIZE 0x168` in
+  `src/us_guest_types.h` (opaque guest stride — the host `AmmoType *` widens
+  guest pointers, so fields are not modelled; the accessor only does
+  base+index*stride). `AmmoType_GetEnum` `0x0047CF10`
+  (`src/weapon/AmmoType_GetEnum.c`): `&globalData_005c10f0` ->
+  `US_AMMO_ENUM_BASE 0x005C10F0`. Addresses, signatures,
+  `rt_native_method_enter`, and returned guest pointers are unchanged. This
+  table is distinct from the `0x6E8`-byte weapon-type table
+  (`US_WEAPON_TYPES_BASE 0x0056E258`).
+- New dedicated differential tests `tests/native/test_AmmoType_Get.py`
+  (indices 0/1/2/15; `h.check` igi1 DIFF + Unicorn, assert eax ==
+  `0x005BE3E0 + i*0x168`) and `tests/native/test_AmmoType_GetEnum.py`
+  (assert eax == `0x005C10F0`). The default manifest batch covered
+  zero/ones/rand eax/no-fault; these lock the absolute base/stride/enum-table
+  addresses against US retail.
+
+Build: `cmake --build build --target igi1` exit 0; `gen_src_bridge` kept both
+active and rewrote no other tracked src.
+
+```text
+pytest tests/native/test_AmmoType_Get.py tests/native/test_AmmoType_GetEnum.py \
+  tests/test_us_native_batch.py -q
+→ 116 passed
+```
+
+Active count unchanged (1,663); behavior-preserving Workstream-C refactor plus
+new Workstream-B differential tests, not a promotion.

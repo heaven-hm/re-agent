@@ -581,4 +581,13 @@ _Static_assert(sizeof(GuestParamRange) == 8, "GuestParamRange");
 _Static_assert(offsetof(GuestParamRange, min_bits) == 0x00, "GuestParamRange.min_bits");
 _Static_assert(offsetof(GuestParamRange, max_bits) == 0x04, "GuestParamRange.max_bits");
 
+/* weapon/ammo type table (US 0x005BE3E0). AmmoType records are 0x168 bytes;
+ * the host AmmoType* widens guest pointers, so fields are not modelled here —
+ * the accessor only performs base + index*stride address arithmetic. The
+ * enum accessor returns the fixed global table at 0x005C10F0. (Distinct from
+ * the 0x6E8-byte weapon-type table at US_WEAPON_TYPES_BASE.) */
+#define US_AMMO_TYPE_TABLE_BASE  0x005BE3E0u
+#define US_AMMO_TYPE_SIZE        0x168u
+#define US_AMMO_ENUM_BASE        0x005C10F0u
+
 #endif
