@@ -17,6 +17,7 @@ import re
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 
 from tests.emu import find_igi1_binary, find_retail_exe, verify_retail_sha256
 from tests.helpers.boot_sentinels import decode_output, find_fatal_lines
@@ -31,6 +32,7 @@ class TestLiveEngineBootParity(unittest.TestCase):
         env = dict(os.environ)
         env["IGI_DIR"] = str(exe.parent)
         env["IGI_EXE"] = str(exe)
+        env["IGI_CONFIG"] = str(Path(__file__).resolve().parent / "fixtures" / "empty.ini")
         env["IGI_HEADLESS"] = "1"
         env["IGI_NO_HOST_INPUT"] = "1"
         env["IGI_SRC_NATIVE"] = "1"
