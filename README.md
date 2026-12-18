@@ -41,17 +41,14 @@ The research behind this tree is my own independent work, started about **two mo
 
 This project is a hybrid of recomp and decomp. It is stable: it runs the original game and also custom-made methods (C11 Natives) both. This gives better customisations for future mods and development.
 
+Where this project comes from and how it is derived:
+
+- **Project Open IGI (`https://github.com/heaven-hm/project-open-igi`)** is the C++ project for the same US retail `IGI.EXE`. This repository's runtime scope, executable target, and US-retail boundary all start from that C++ project's work; the two repos study the same executable and agree on what counts as the US v1.0 target.
+- **C11 native research (`https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets`)** is where my per-address C exports, headers, evidence notes and catalogs were first recorded, through Binary Ninja and Ghidra. This reconstruction grew out of that verified native list; the recovered function bodies are its record refined into per-function C files.
+
 In `mode = hybrid` (the default), registered native C11 game-function hooks run directly, and any function not yet moved to native C11 keeps running on the recompiled guest x86 path. The active direct-native count is **1,666** C11 functions by default (`1,384` before the recent runtime-configuration and native-stats additions); the rest fall back to guest x86. New in this pass: per-entry native method logging (`native_methods`), per-subsystem diagnostics (player, movement, physics, collision, animation), a position/velocity sample rate (`sample_hz`), and log throttling (`log_delay`). `mode = native` runs only registered native C11 hooks (no guest game code), and `mode = original` bypasses native hooks entirely.
 
-The first research records are in my earlier repository:
-
-- **Full research tree:** https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets
-
-That branch holds my per-address C exports, headers, evidence notes and catalogs produced through Binary Ninja and Ghidra, including the verified native list this reconstruction grew from. The recovered function bodies in this repository come from my independent static analysis of the US retail `IGI.EXE`; no other decompilation project's implementations are their source.
-
-## The goal
-
-**The US retail game, readable in C and playable on any current system.** The target is a platform-independent US version: macOS, Linux and Windows, built with a C11 compiler, with SDL and a portable runtime for the parts the game expects from Windows. No Win32 API code is copied or reimplemented inside the recovered functions. The Windows/DirectX calls stay declared as an import boundary, and the portable host layer answers them at run time.
+Recovered function bodies come from my independent static analysis of the US retail `IGI.EXE`; the two repos above are the starting points it was derived from, not third-party decomp implementations.
 
 ## Goal
 
