@@ -653,3 +653,66 @@ allocator `Mem_Alloc` (`0x004B0C60`) boundary.
 These oracle cases verify the retail contract and fixtures only; they do not
 verify the inactive C11 bodies, and no registered/executed/passed counts are
 merged into one percentage.
+
+---
+
+## Pre-existing default-batch fixture discrepancy: OffscreenBuffer_DeAllocPalette (2026-12-18, `develop`, Refs #19)
+
+Broad verification command (after `b830adcc3`, tree clean; this slice changed
+only `tests/test_paramtable_oracle.py` + this report):
+
+```text
+build/.venv/bin/python -m pytest tests/test_paramtable_oracle.py \
+  tests/test_paramevent_alloc.py tests/native/test_ParamEvent_Alloc.py \
+  tests/test_abi_analysis.py tests/test_source_bridge.py \
+  tests/test_us_native_batch.py tests/test_runtime_config.py \
+  tests/test_native_inventory.py tests/test_native_method_logging.py -q
+→ 202 passed, 1 failed
+```
+
+The single failure is `tests/test_us_native_batch.py` parametrized
+`0050BF10/OffscreenBuffer_DeAllocPalette`, and it is **pre-existing and
+unrelated** to the ParamTable slice. Isolated control (no ParamTable file,
+`-k OffscreenBuffer_DeAllocPalette`, 114 deselected) fails identically, so it
+is not test-ordering or shared-igi1 state; `b830adcc3` diff is test+docs only.
+
+* Function/address: `OffscreenBuffer_DeAllocPalette` `0x0050BF10`
+  (`src/render/OffscreenBuffer_DeAllocPalette.c`), active hook.
+* Deterministic attempts/seeds (batch runner `zero`/`ones`/`rand`,
+  `tests/test_us_native_batch.py:104-126`):
+  * `zero`: src `DIFFERENT src_fault_signal_11` — zeroed 256-byte fixture
+    gives `palette->slot = 0`, so `slots[slot-1]` is a one-byte underflow
+    write to `US_PALETTE_SLOTS_BASE-1` (`0x00A7CEC7`); the igi1 native fault
+    handler longjmps the host SIGSEGV.
+  * `ones`: oracle `UNSUPPORTED touched unmodelled memory @01A8CFC8` (and src
+    fault) — `slot = 0xFFFFFFFF` makes the global palette-slot index wild.
+  * `rand`: src `DIFFERENT src_fault_signal_10` — random slot index drives the
+    same out-of-bounds/host-fault path (SIGBUS).
+* This is **not** an eax/register/memory behavioral mismatch: neither side
+  executes the invalid synthetic case to a comparable result. The default
+  zero/ones/rand buffers cannot construct a valid `Palette`/slot index; in a
+  real session `slot` is always 1..32. The C is retail-faithful (retail has no
+  bounds/NULL check), so no defensive check is added (it would diverge from
+  the US oracle).
+* Authoritative verification is the dedicated custom-fixture test
+  `tests/native/test_OffscreenBuffer_DeAllocPalette.py`: **1 passed** (real
+  C11-vs-retail differential with a valid palette/slots fixture).
+
+Classification / policy note (left unchanged, pending owner decision — no
+assertion weakened, no skip/xfail added, manifest and runner untouched):
+the repo convention for fixture/fake-dependent functions is dedicated-test
+coverage and absence from the default manifest — `HeightMap_Enter 0x00506F00`,
+`AreaActivate_RemoveCriteria 0x00504A90`, and `Anim_GetPosKey 0x004D6FC0` are
+all dedicated-test-only and absent from `tools/us_verified_native_batch.txt`.
+`OffscreenBuffer_DeAllocPalette 0x0050BF10` is the inconsistent entry (it is
+in both the manifest and has a passing dedicated test), and the default
+synthetic runner hard-fails where `h.check` (`tests/harness.py`) and
+`native_case_runner.check_native_file` classify synthetic igi1 FAULT /
+oracle-UNSUPPORTED as blocked/skipped. Two owner-approved resolutions are
+possible; neither was applied unilaterally because #19 forbids silencing a
+failing test to obtain green: (a) move this one entry to the dedicated-test
+convention (remove the stale default-manifest line; dedicated differential
+stays green), or (b) align the batch runner's synthetic-FAULT policy with
+`h.check`/`native_case_runner` (blocked/skip, still hard-failing on real
+eax/memory/call mismatches). Exact repro:
+`build/.venv/bin/python -m pytest tests/test_us_native_batch.py -k OffscreenBuffer_DeAllocPalette -q`.
