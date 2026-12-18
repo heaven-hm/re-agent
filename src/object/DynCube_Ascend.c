@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Ascend
  * Module    : object
- * Signature : void DynCube_Ascend(Terrain * t, unsigned int arg2, unsigned int arg3, DynCubeNode ** arg4)
+ * Signature : void DynCube_Ascend(Terrain * terrain, unsigned int uintValue, unsigned int uintValue2, DynCubeNode ** dynCubeNodePtr)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "object.h"
 
-void DynCube_Ascend(Terrain * t, unsigned int arg2, unsigned int arg3, DynCubeNode ** arg4)
+void DynCube_Ascend(Terrain * terrain, unsigned int uintValue, unsigned int uintValue2, DynCubeNode ** dynCubeNodePtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t size = (uint32_t)(arg2);
-  uint32_t cur = (uint32_t)(arg3);
-  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(arg4));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terrain));
+  uint32_t size = (uint32_t)(uintValue);
+  uint32_t cur = (uint32_t)(uintValue2);
+  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(dynCubeNodePtr));
   uint16_t * uintPtr1;
   int32_t intValue2;
   int32_t intValue3;

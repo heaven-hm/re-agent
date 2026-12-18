@@ -3,7 +3,7 @@
  *
  * Name      : WeaponAmmoPickup
  * Module    : weapon
- * Signature : void WeaponAmmoPickup(Human * h, int * msg)
+ * Signature : void WeaponAmmoPickup(Human * human2, int * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "weapon.h"
 
-void WeaponAmmoPickup(Human * h, int * msg)
+void WeaponAmmoPickup(Human * human2, int * msg)
 {
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  rt_native_method_enter(0x0045FF80u, "WeaponAmmoPickup", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   if (*((char *)igi_ptr((uintptr_t)((human + 0xcf5)))) == '\0') {
     AmmoList_Add(((AmmoList *)igi_ptr((uintptr_t)((human + 0x340)))), (int)(*message), (int)(message[1]));

@@ -3,7 +3,7 @@
  *
  * Name      : MeshBatch_Flush
  * Module    : render
- * Signature : void MeshBatch_Flush(int arg1)
+ * Signature : void MeshBatch_Flush(int intValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void MeshBatch_Flush(int arg1)
+void MeshBatch_Flush(int intValue)
 {
-  int32_t list = (int32_t)(arg1);
+  int32_t list = (int32_t)(intValue);
   uint32_t register0x00000010;
   int32_t intValue1;
   uint32_t uintValue2;

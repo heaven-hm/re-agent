@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_Load
  * Module    : modelfile
- * Signature : ModelFile * ModelFile_Load(const char * arg1)
+ * Signature : ModelFile * ModelFile_Load(const char * text)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "modelfile.h"
 
-ModelFile * ModelFile_Load(const char * arg1)
+ModelFile * ModelFile_Load(const char * text)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
   uint32_t * alloc;
   uint32_t uintValue2;
   uint8_t localVar_40 [64];

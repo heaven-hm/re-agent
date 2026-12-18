@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_CollLine
  * Module    : anim
- * Signature : void BoneDynCubeObj_CollLine(BoneDynCubeObj * obj, BoneSightQuery * q)
+ * Signature : void BoneDynCubeObj_CollLine(BoneDynCubeObj * obj, BoneSightQuery * boneSightQuery)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_CollLine(BoneDynCubeObj * obj, BoneSightQuery * q)
+void BoneDynCubeObj_CollLine(BoneDynCubeObj * obj, BoneSightQuery * boneSightQuery)
 {
   double object = (double)igi_guest_addr((const void *)(obj));
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(boneSightQuery));
   uint32_t register0x00000010;
   uint32_t stackFloat_00000068;
   uint32_t stackFloat_00000070;

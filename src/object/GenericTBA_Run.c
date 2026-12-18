@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_Run
  * Module    : object
- * Signature : void GenericTBA_Run(GenericTBA * t)
+ * Signature : void GenericTBA_Run(GenericTBA * genericTBA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void GenericTBA_Run(GenericTBA * t)
+void GenericTBA_Run(GenericTBA * genericTBA)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(genericTBA));
   char expr;
   uint32_t type;
   long double floatValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : ParamGraphEnvelope_Parse
  * Module    : script
- * Signature : void ParamGraphEnvelope_Parse(float * v, ParamCursor * c)
+ * Signature : void ParamGraphEnvelope_Parse(float * floatPtr, ParamCursor * paramCursor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void ParamGraphEnvelope_Parse(float * v, ParamCursor * c)
+void ParamGraphEnvelope_Parse(float * floatPtr, ParamCursor * paramCursor)
 {
-  float * vector = (float *)igi_ptr((uintptr_t)(v));
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  float * vector = (float *)igi_ptr((uintptr_t)(floatPtr));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   int32_t intValue1;
   int32_t intValue2;
   long double argReal;

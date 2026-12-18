@@ -3,7 +3,7 @@
  *
  * Name      : Rain_New
  * Module    : fx
- * Signature : Rain * Rain_New(void * arg1, char * arg2, int arg3, float arg4, float arg5)
+ * Signature : Rain * Rain_New(void * dataPtr, char * text, int intValue, float floatValue, float floatValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-Rain * Rain_New(void * arg1, char * arg2, int arg3, float arg4, float arg5)
+Rain * Rain_New(void * dataPtr, char * text, int intValue, float floatValue, float floatValue2)
 {
-  uint32_t world = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t texture = (uint32_t)igi_guest_addr((const void *)(arg2));
-  int32_t rain = (int32_t)(arg3);
-  double height = (double)(arg4);
-  double depth = (double)(arg5);
+  uint32_t world = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t texture = (uint32_t)igi_guest_addr((const void *)(text));
+  int32_t rain = (int32_t)(intValue);
+  double height = (double)(floatValue);
+  double depth = (double)(floatValue2);
   int32_t intValue1;
   uint32_t * uintPtr2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : TerraDraw_Draw
  * Module    : misc
- * Signature : void TerraDraw_Draw(TerraDraw * t)
+ * Signature : void TerraDraw_Draw(TerraDraw * terraDraw)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-void TerraDraw_Draw(TerraDraw * t)
+void TerraDraw_Draw(TerraDraw * terraDraw)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x004E8310u, "TerraDraw_Draw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terraDraw)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((terraDraw)))));
   uint32_t current;
   int32_t full;
 

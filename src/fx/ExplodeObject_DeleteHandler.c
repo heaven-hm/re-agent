@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_DeleteHandler
  * Module    : fx
- * Signature : void ExplodeObject_DeleteHandler(ExplodeObject * o)
+ * Signature : void ExplodeObject_DeleteHandler(ExplodeObject * explodeObject)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-void ExplodeObject_DeleteHandler(ExplodeObject * o)
+void ExplodeObject_DeleteHandler(ExplodeObject * explodeObject)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeObject));
   uint32_t taskList3;
   int32_t deactivateEvent;
 
   taskList3 = Game_GetTaskList3();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(o));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(explodeObject));
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(object));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();

@@ -3,7 +3,7 @@
  *
  * Name      : AIRunPanicking_Update
  * Module    : ai
- * Signature : void AIRunPanicking_Update(HumanAI * ai, AIAction * a)
+ * Signature : void AIRunPanicking_Update(HumanAI * humanAI, AIAction * aiAction)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIRunPanicking_Update(HumanAI * ai, AIAction * a)
+void AIRunPanicking_Update(HumanAI * humanAI, AIAction * aiAction)
 {
-  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
-  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiAction)))));
   int32_t intValue1;
   char charValue2;
 

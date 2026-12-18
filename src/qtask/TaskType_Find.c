@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_Find
  * Module    : qtask
- * Signature : uint16_t TaskType_Find(const char * arg1)
+ * Signature : uint16_t TaskType_Find(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-uint16_t TaskType_Find(const char * arg1)
+uint16_t TaskType_Find(const char * text)
 {
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint8_t byteValue1;
   uint8_t * name2;
   int32_t intValue3;

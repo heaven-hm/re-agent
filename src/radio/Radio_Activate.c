@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Activate
  * Module    : radio
- * Signature : void Radio_Activate(Radio * r)
+ * Signature : void Radio_Activate(Radio * radio)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "radio.h"
 
-void Radio_Activate(Radio * r)
+void Radio_Activate(Radio * radio)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(radio));
   uint16_t type;
   int32_t activateEvent;
   uint8_t stackBytes_c0 [64];

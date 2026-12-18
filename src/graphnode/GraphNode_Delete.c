@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_Delete
  * Module    : graphnode
- * Signature : void GraphNode_Delete(GraphNodeTask * n)
+ * Signature : void GraphNode_Delete(GraphNodeTask * graphNodeTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "graphnode.h"
 
-void GraphNode_Delete(GraphNodeTask * n)
+void GraphNode_Delete(GraphNodeTask * graphNodeTask)
 {
-  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  rt_native_method_enter(0x005188D0u, "GraphNode_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphNodeTask)));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNodeTask)))));
   int32_t * ptrVal1;
   int32_t intValue2;
 

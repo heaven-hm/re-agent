@@ -3,7 +3,7 @@
  *
  * Name      : File_Seek
  * Module    : core
- * Signature : int File_Seek(File * f, int arg2, int arg3)
+ * Signature : int File_Seek(File * file, int intValue, int intValue2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-int File_Seek(File * f, int arg2, int arg3)
+int File_Seek(File * file, int intValue, int intValue2)
 {
-  int32_t * filePtr = (int32_t *)igi_ptr((uintptr_t)(f));
-  uint32_t offset = (uint32_t)(arg2);
-  uint32_t whence = (uint32_t)(arg3);
+  int32_t * filePtr = (int32_t *)igi_ptr((uintptr_t)(file));
+  uint32_t offset = (uint32_t)(intValue);
+  uint32_t whence = (uint32_t)(intValue2);
   (**(CodePointer **)(&globalData_009436c8 + *filePtr * 0x8c))(*filePtr,filePtr,offset,whence);
   return (int)(0);
 

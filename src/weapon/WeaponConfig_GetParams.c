@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfig_GetParams
  * Module    : weapon
- * Signature : void WeaponConfig_GetParams(void * arg1, ParamTable ** arg2)
+ * Signature : void WeaponConfig_GetParams(void * dataPtr, ParamTable ** paramTablePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "weapon.h"
 
-void WeaponConfig_GetParams(void * arg1, ParamTable ** arg2)
+void WeaponConfig_GetParams(void * dataPtr, ParamTable ** paramTablePtr)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00407CF0u, "WeaponConfig_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramTablePtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(paramTablePtr));
   *out = globalData_00569208;
   return;
 

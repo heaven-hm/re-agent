@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSortedFaceGroup_Rigid
  * Module    : d3d
- * Signature : void Direct3DRender_DrawSortedFaceGroup_Rigid(SortedPrim * p)
+ * Signature : void Direct3DRender_DrawSortedFaceGroup_Rigid(SortedPrim * sortedPrim)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_DrawSortedFaceGroup_Rigid(SortedPrim * p)
+void Direct3DRender_DrawSortedFaceGroup_Rigid(SortedPrim * sortedPrim)
 {
-  double * param = (double *)igi_ptr((uintptr_t)(p));
+  double * param = (double *)igi_ptr((uintptr_t)(sortedPrim));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

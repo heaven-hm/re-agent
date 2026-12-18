@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Draw
  * Module    : render
- * Signature : void Grid_Draw(Grid * g, float x, float y, float r, float gr, float b, float arg7, float z, unsigned int arg9, int arg10)
+ * Signature : void Grid_Draw(Grid * grid, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, unsigned int uintValue, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "render.h"
 
-void Grid_Draw(Grid * g, float x, float y, float r, float gr, float b, float arg7, float z, unsigned int arg9, int arg10)
+void Grid_Draw(Grid * grid, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, unsigned int uintValue, int intValue)
 {
-  int32_t * group = (int32_t *)igi_ptr((uintptr_t)(g));
-  double coordX = (double)(x);
-  double coordY = (double)(y);
-  uint32_t result = (uint32_t)(r);
-  uint32_t graph = (uint32_t)(gr);
-  uint32_t valueB = (uint32_t)(b);
-  uint32_t alpha = (uint32_t)(arg7);
-  uint32_t coordZ = (uint32_t)(z);
-  uint32_t flags = (uint32_t)(arg9);
-  uint32_t unk20 = (uint32_t)(arg10);
+  int32_t * group = (int32_t *)igi_ptr((uintptr_t)(grid));
+  double coordX = (double)(floatValue);
+  double coordY = (double)(floatValue2);
+  uint32_t result = (uint32_t)(floatValue3);
+  uint32_t graph = (uint32_t)(floatValue4);
+  uint32_t valueB = (uint32_t)(floatValue5);
+  uint32_t alpha = (uint32_t)(floatValue6);
+  uint32_t coordZ = (uint32_t)(floatValue7);
+  uint32_t flags = (uint32_t)(uintValue);
+  uint32_t unk20 = (uint32_t)(intValue);
   char charValue1;
   int32_t intValue2;
   uint32_t uintValue3;

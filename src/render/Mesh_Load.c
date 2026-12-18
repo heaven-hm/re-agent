@@ -3,7 +3,7 @@
  *
  * Name      : Mesh_Load
  * Module    : render
- * Signature : Mesh * Mesh_Load(const char * arg1)
+ * Signature : Mesh * Mesh_Load(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-Mesh * Mesh_Load(const char * arg1)
+Mesh * Mesh_Load(const char * text)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
   uint32_t * alloc;
   uint32_t find;
   uint32_t find2;

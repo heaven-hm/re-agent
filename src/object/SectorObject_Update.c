@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Update
  * Module    : object
- * Signature : void SectorObject_Update(SectorObject * so)
+ * Signature : void SectorObject_Update(SectorObject * sectorObject)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void SectorObject_Update(SectorObject * so)
+void SectorObject_Update(SectorObject * sectorObject)
 {
-  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(sectorObject));
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   int32_t intValue3;

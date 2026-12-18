@@ -3,7 +3,7 @@
  *
  * Name      : Device_Shutdown
  * Module    : device
- * Signature : void Device_Shutdown(int arg1)
+ * Signature : void Device_Shutdown(int intValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "device.h"
 
-void Device_Shutdown(int arg1)
+void Device_Shutdown(int intValue)
 {
-  int32_t dev = (int32_t)(arg1);
+  int32_t dev = (int32_t)(intValue);
   (*(CodePointer *)(&globalData_009436b4)[dev * 0x23])(dev);
   return;
 

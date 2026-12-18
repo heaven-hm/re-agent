@@ -3,7 +3,7 @@
  *
  * Name      : Vec2_Normalize
  * Module    : core
- * Signature : void Vec2_Normalize(float * v)
+ * Signature : void Vec2_Normalize(float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Vec2_Normalize(float * v)
+void Vec2_Normalize(float * floatPtr)
 {
-  float * vector = (float *)igi_ptr((uintptr_t)(v));
+  float * vector = (float *)igi_ptr((uintptr_t)(floatPtr));
   long double floatValue1;
 
   floatValue1 = (long double)Vec2_Length(vector);

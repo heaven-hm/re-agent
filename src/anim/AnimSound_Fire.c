@@ -3,7 +3,7 @@
  *
  * Name      : AnimSound_Fire
  * Module    : anim
- * Signature : void AnimSound_Fire(Task * t, AnimSoundFire * f)
+ * Signature : void AnimSound_Fire(Task * task2, AnimSoundFire * animSoundFire)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "anim.h"
 
-void AnimSound_Fire(Task * t, AnimSoundFire * f)
+void AnimSound_Fire(Task * task2, AnimSoundFire * animSoundFire)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(f));
+  rt_native_method_enter(0x0051B4F0u, "AnimSound_Fire", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(animSoundFire)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(animSoundFire));
   uint32_t dynamic;
   int32_t intValue2;
 

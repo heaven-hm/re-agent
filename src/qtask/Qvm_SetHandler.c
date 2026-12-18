@@ -17,6 +17,7 @@
 
 void Qvm_SetHandler(int opcode, int slot, void * handler)
 {
+  rt_native_method_enter(0x004BD3D0u, "Qvm_SetHandler", 3u, (uint64_t)(uint32_t)(opcode), (uint64_t)(uint32_t)(slot), (uint64_t)(uint32_t)igi_guest_addr((const void *)(handler)));
   uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(handler))));
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a96108 + (slot + opcode * 6) * 4)))) = callback;
   return;

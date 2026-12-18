@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_AddSymbols
  * Module    : human
- * Signature : void HumanAI_AddSymbols(HumanAI * ai)
+ * Signature : void HumanAI_AddSymbols(HumanAI * humanAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanAI_AddSymbols(HumanAI * ai)
+void HumanAI_AddSymbols(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteUShort
  * Module    : graphstream
- * Signature : char GraphStream_WriteUShort(GraphStream * s, uint16_t v)
+ * Signature : char GraphStream_WriteUShort(GraphStream * graphStream, uint16_t uint16Value)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graphstream.h"
 
-char GraphStream_WriteUShort(GraphStream * s, uint16_t v)
+char GraphStream_WriteUShort(GraphStream * graphStream, uint16_t uint16Value)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(s));
-  uint32_t param2 = (uint32_t)(v);
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(graphStream));
+  uint32_t param2 = (uint32_t)(uint16Value);
   uint32_t _local_4;
   uint32_t inECX;
   uint8_t localVar_4;

@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_FindSeen
  * Module    : ai
- * Signature : AISeen * AIDetection_FindSeen(AIDetection * d, Task * t)
+ * Signature : AISeen * AIDetection_FindSeen(AIDetection * aiDetection, Task * task2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-AISeen * AIDetection_FindSeen(AIDetection * d, Task * t)
+AISeen * AIDetection_FindSeen(AIDetection * aiDetection, Task * task2)
 {
-  int32_t detection = (int32_t)igi_guest_addr((const void *)(d));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t detection = (int32_t)igi_guest_addr((const void *)(aiDetection));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
 

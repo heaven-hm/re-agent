@@ -17,6 +17,7 @@
 
 int AppContext_IsFullscreen(void)
 {
+  rt_native_method_enter(0x0048F130u, "AppContext_IsFullscreen", 0u);
   return (int)(globalData_005c8c00);
 
 }

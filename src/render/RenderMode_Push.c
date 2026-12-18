@@ -17,6 +17,7 @@
 
 void RenderMode_Push(int modeArg)
 {
+  rt_native_method_enter(0x004B0FD0u, "RenderMode_Push", 1u, (uint64_t)(uint32_t)(modeArg));
   int32_t *stack = (int32_t *)igi_ptr((uintptr_t)(0x00942308u));
   globalData_00942304 = globalData_00942304 - 1;
   stack[globalData_00942304] = globalData_00a94a64;

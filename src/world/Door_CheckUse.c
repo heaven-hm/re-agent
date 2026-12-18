@@ -3,7 +3,7 @@
  *
  * Name      : Door_CheckUse
  * Module    : world
- * Signature : void Door_CheckUse(Door * d, UseQuery * q)
+ * Signature : void Door_CheckUse(Door * door, UseQuery * useQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void Door_CheckUse(Door * d, UseQuery * q)
+void Door_CheckUse(Door * door, UseQuery * useQuery)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
-  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(door));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(useQuery));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

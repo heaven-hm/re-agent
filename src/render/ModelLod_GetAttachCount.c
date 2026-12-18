@@ -18,6 +18,7 @@
 
 int ModelLod_GetAttachCount(ModelLod * lod)
 {
+  rt_native_method_enter(0x004D0D10u, "ModelLod_GetAttachCount", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lod)));
   GuestModelLod *self = (GuestModelLod *)igi_ptr((uintptr_t)(lod));
   GuestMesh *mesh = (GuestMesh *)igi_ptr(self->mesh);
   GuestMeshHeader *header = (GuestMeshHeader *)igi_ptr(mesh->header);

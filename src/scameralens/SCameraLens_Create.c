@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Create
  * Module    : scameralens
- * Signature : void SCameraLens_Create(SCameraLens * l)
+ * Signature : void SCameraLens_Create(SCameraLens * sCameraLens)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_Create(SCameraLens * l)
+void SCameraLens_Create(SCameraLens * sCameraLens)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  int32_t length = (int32_t)igi_guest_addr((const void *)(sCameraLens));
   float floatValue1;
   uint32_t taskList3;
   uint32_t maskType;
@@ -37,7 +37,7 @@ void SCameraLens_Create(SCameraLens * l)
   stackUint_8 = 0;
   stackUint_4 = 0;
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(l));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(sCameraLens));
   QTaskList_Add((QTaskList *)(uintptr_t)(globalData_0057c18c), (void *)(uintptr_t)(length));
   taskList3 = Game_GetWorld(length,0);
   RigidDynCubeObj_Init(taskList3);

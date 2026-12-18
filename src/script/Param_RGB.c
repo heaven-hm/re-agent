@@ -17,5 +17,6 @@
 
 uint32_t Param_RGB(void)
 {
+  rt_native_method_enter(0x004F0F40u, "Param_RGB", 0u);
   return globalData_00a71880;
 }

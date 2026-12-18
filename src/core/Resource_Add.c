@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Add
  * Module    : core
- * Signature : void * Resource_Add(const char * arg1, void * arg2, int arg3)
+ * Signature : void * Resource_Add(const char * text, void * dataPtr, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-void * Resource_Add(const char * arg1, void * arg2, int arg3)
+void * Resource_Add(const char * text, void * dataPtr, int intValue)
 {
-  int32_t path = (int32_t)igi_guest_addr((const void *)(arg1));
-  char * data = (char *)igi_ptr((uintptr_t)(arg2));
-  uint32_t size = (uint32_t)(arg3);
+  int32_t path = (int32_t)igi_guest_addr((const void *)(text));
+  char * data = (char *)igi_ptr((uintptr_t)(dataPtr));
+  uint32_t size = (uint32_t)(intValue);
   uint32_t uintValue1;
   int32_t create;
   int32_t create2;

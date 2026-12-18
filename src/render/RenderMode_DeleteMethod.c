@@ -21,6 +21,7 @@
 
 void RenderMode_DeleteMethod(int methodArg)
 {
+  rt_native_method_enter(0x004B0EB0u, "RenderMode_DeleteMethod", 1u, (uint64_t)(uint32_t)(methodArg));
   GuestRenderModeMethod *method = (GuestRenderModeMethod *)igi_ptr((uintptr_t)(RENDER_METHODS_BASE + (uint32_t)(methodArg) * RENDER_METHOD_STRIDE));
   method->used = 0;
   return;

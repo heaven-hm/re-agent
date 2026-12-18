@@ -17,6 +17,7 @@
 
 void FadeOutEnd_Draw(void)
 {
+  rt_native_method_enter(0x004E93B0u, "FadeOutEnd_Draw", 0u);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

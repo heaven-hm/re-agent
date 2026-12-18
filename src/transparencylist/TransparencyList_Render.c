@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Render
  * Module    : transparencylist
- * Signature : void TransparencyList_Render(TransparencyList * l)
+ * Signature : void TransparencyList_Render(TransparencyList * transparencyList)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "transparencylist.h"
 
-void TransparencyList_Render(TransparencyList * l)
+void TransparencyList_Render(TransparencyList * transparencyList)
 {
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  rt_native_method_enter(0x00532140u, "TransparencyList_Render", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(transparencyList)));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transparencyList)))));
   uint32_t uintValue1;
   int32_t alloc;
 

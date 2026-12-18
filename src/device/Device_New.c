@@ -17,6 +17,7 @@
 
 int32_t Device_New(void)
 {
+  rt_native_method_enter(0x004B1180u, "Device_New", 0u);
   int32_t intValue1;
 
   intValue1 = globalData_0094396c;

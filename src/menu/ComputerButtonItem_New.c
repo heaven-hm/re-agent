@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_New
  * Module    : menu
- * Signature : ComputerButtonItem * ComputerButtonItem_New(Task * arg1, int id, int a, int b, int c, int d, char e, float x, float y, char arg10, Sprite * arg11, const char * arg12, Sprite * arg13, Sprite * arg14, Sprite * arg15, void * arg16)
+ * Signature : ComputerButtonItem * ComputerButtonItem_New(Task * task, int intValue, int intValue2, int intValue6, int intValue7, int intValue8, char character, float floatValue, float floatValue3, char character2, Sprite * sprite, const char * text2, Sprite * sprite2, Sprite * sprite3, Sprite * sprite4, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "menu.h"
 
-ComputerButtonItem * ComputerButtonItem_New(Task * arg1, int id, int a, int b, int c, int d, char e, float x, float y, char arg10, Sprite * arg11, const char * arg12, Sprite * arg13, Sprite * arg14, Sprite * arg15, void * arg16)
+ComputerButtonItem * ComputerButtonItem_New(Task * task, int intValue, int intValue2, int intValue6, int intValue7, int intValue8, char character, float floatValue, float floatValue3, char character2, Sprite * sprite, const char * text2, Sprite * sprite2, Sprite * sprite3, Sprite * sprite4, void * dataPtr)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t itemId = (uint32_t)(id);
-  uint32_t valueA = (uint32_t)(a);
-  uint32_t valueB = (uint32_t)(b);
-  uint32_t count = (uint32_t)(c);
-  uint32_t data = (uint32_t)(d);
-  int32_t entry = (int32_t)(e);
-  double coordX = (double)(x);
-  uint32_t coordY = (uint32_t)(y);
-  uint32_t pressed = (uint32_t)(arg10);
-  uint32_t font = (uint32_t)igi_guest_addr((const void *)(arg11));
-  char * text = (char *)igi_ptr((uintptr_t)(arg12));
-  uint32_t normal = (uint32_t)igi_guest_addr((const void *)(arg13));
-  uint32_t hover = (uint32_t)igi_guest_addr((const void *)(arg14));
-  uint32_t down = (uint32_t)igi_guest_addr((const void *)(arg15));
-  uint32_t handler = (uint32_t)igi_guest_addr((const void *)(arg16));
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(task));
+  uint32_t itemId = (uint32_t)(intValue);
+  uint32_t valueA = (uint32_t)(intValue2);
+  uint32_t valueB = (uint32_t)(intValue6);
+  uint32_t count = (uint32_t)(intValue7);
+  uint32_t data = (uint32_t)(intValue8);
+  int32_t entry = (int32_t)(character);
+  double coordX = (double)(floatValue);
+  uint32_t coordY = (uint32_t)(floatValue3);
+  uint32_t pressed = (uint32_t)(character2);
+  uint32_t font = (uint32_t)igi_guest_addr((const void *)(sprite));
+  char * text = (char *)igi_ptr((uintptr_t)(text2));
+  uint32_t normal = (uint32_t)igi_guest_addr((const void *)(sprite2));
+  uint32_t hover = (uint32_t)igi_guest_addr((const void *)(sprite3));
+  uint32_t down = (uint32_t)igi_guest_addr((const void *)(sprite4));
+  uint32_t handler = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t _arg7;
   char charValue1;
   float floatValue2;

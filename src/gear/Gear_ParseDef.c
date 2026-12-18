@@ -3,7 +3,7 @@
  *
  * Name      : Gear_ParseDef
  * Module    : gear
- * Signature : void Gear_ParseDef(void * arg1, DefParseArg * a)
+ * Signature : void Gear_ParseDef(void * dataPtr, DefParseArg * defParseArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "gear.h"
 
-void Gear_ParseDef(void * arg1, DefParseArg * a)
+void Gear_ParseDef(void * dataPtr, DefParseArg * defParseArg)
 {
-  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(defParseArg));
   int32_t intValue1;
   float * floatPtr2;
   uint8_t argInt;

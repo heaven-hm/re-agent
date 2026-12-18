@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter00
  * Module    : human
- * Signature : void HumanState_Enter00(HumanPlayerSM * sm, HumanPlayer * p)
+ * Signature : void HumanState_Enter00(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanState_Enter00(HumanPlayerSM * sm, HumanPlayer * p)
+void HumanState_Enter00(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(humanPlayer));
   *(uint8_t *)(param + 0x33d) = 0;
   Human_PlayAnimSlot((Human *)(uintptr_t)(param), (int)(*(uint32_t *)(stateMachine + 0x10)), (float)(0x3e4ccccd));
   HumanPlayer_RequestWeaponAnim((HumanPlayer *)(uintptr_t)(param), (int)(1));

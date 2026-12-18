@@ -3,7 +3,7 @@
  *
  * Name      : WeaponSlots_Init
  * Module    : weapon
- * Signature : void WeaponSlots_Init(Task ** arg1)
+ * Signature : void WeaponSlots_Init(Task ** taskPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "weapon.h"
 
-void WeaponSlots_Init(Task ** arg1)
+void WeaponSlots_Init(Task ** taskPtr)
 {
-  uint32_t * slots = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  rt_native_method_enter(0x004F2050u, "WeaponSlots_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(taskPtr)));
+  uint32_t * slots = (uint32_t *)igi_ptr((uintptr_t)(taskPtr));
   *slots = 0;
   slots[1] = 0;
   slots[2] = 0;

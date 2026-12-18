@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Attach
  * Module    : editrigidobj
- * Signature : void EditRigidObj_Attach(EditRigidObj * o)
+ * Signature : void EditRigidObj_Attach(EditRigidObj * editRigidObj)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "editrigidobj.h"
 
-void EditRigidObj_Attach(EditRigidObj * o)
+void EditRigidObj_Attach(EditRigidObj * editRigidObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(editRigidObj));
   double doubleValue1;
   uint32_t type;
   int32_t ancestor;

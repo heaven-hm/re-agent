@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Update
  * Module    : human
- * Signature : void HumanPlayer_Update(HumanPlayer * h)
+ * Signature : void HumanPlayer_Update(HumanPlayer * humanPlayer)
  * Evidence  : CFG gate PASS, structural score 0.882, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayer_Update(HumanPlayer * h)
+void HumanPlayer_Update(HumanPlayer * humanPlayer)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;

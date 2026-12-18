@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_ReadNode
  * Module    : ai
- * Signature : void AIGraph_ReadNode(void * arg1, GraphStream ** arg2)
+ * Signature : void AIGraph_ReadNode(void * dataPtr, GraphStream ** graphStreamPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIGraph_ReadNode(void * arg1, GraphStream ** arg2)
+void AIGraph_ReadNode(void * dataPtr, GraphStream ** graphStreamPtr)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(graphStreamPtr));
   int32_t intValue1;
   int32_t intValue2;
   int32_t stackInt_8;

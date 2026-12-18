@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Run
  * Module    : vehicle
- * Signature : void CarAI_Run(CarAI * ai)
+ * Signature : void CarAI_Run(CarAI * carAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void CarAI_Run(CarAI * ai)
+void CarAI_Run(CarAI * carAI)
 {
-  uint32_t * aiState = (uint32_t *)igi_ptr((uintptr_t)(ai));
+  uint32_t * aiState = (uint32_t *)igi_ptr((uintptr_t)(carAI));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   int32_t type;

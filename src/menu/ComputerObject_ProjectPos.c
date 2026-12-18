@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_ProjectPos
  * Module    : menu
- * Signature : void ComputerObject_ProjectPos(float * arg1, float * arg2, Vec3d * pos, MapQuery * q)
+ * Signature : void ComputerObject_ProjectPos(float * floatPtr, float * floatPtr2, Vec3d * pos, MapQuery * mapQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "menu.h"
 
-void ComputerObject_ProjectPos(float * arg1, float * arg2, Vec3d * pos, MapQuery * q)
+void ComputerObject_ProjectPos(float * floatPtr, float * floatPtr2, Vec3d * pos, MapQuery * mapQuery)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * depth = (float *)igi_ptr((uintptr_t)(arg2));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * depth = (float *)igi_ptr((uintptr_t)(floatPtr2));
   double * position = (double *)igi_ptr((uintptr_t)(pos));
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(mapQuery));
   float floatValue1;
   float floatValue2;
   float floatValue3;

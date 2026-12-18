@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Send
  * Module    : human
- * Signature : void HumanAI_Send(Task * t, AIMessage * m)
+ * Signature : void HumanAI_Send(Task * task2, AIMessage * aiMessage)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanAI_Send(Task * t, AIMessage * m)
+void HumanAI_Send(Task * task2, AIMessage * aiMessage)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(m));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
+  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(aiMessage));
   uint32_t eventSlot;
 
   eventSlot = HumanAI_GetEventSlot();

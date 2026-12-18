@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_Deactivate
  * Module    : core
- * Signature : void LevelFlow_Deactivate(LevelFlow * lf)
+ * Signature : void LevelFlow_Deactivate(LevelFlow * levelFlow)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void LevelFlow_Deactivate(LevelFlow * lf)
+void LevelFlow_Deactivate(LevelFlow * levelFlow)
 {
-  int32_t left = (int32_t)igi_guest_addr((const void *)(lf));
+  int32_t left = (int32_t)igi_guest_addr((const void *)(levelFlow));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

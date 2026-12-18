@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_BlastHandler
  * Module    : human
- * Signature : void SoldierFemale_BlastHandler(Soldier * h, SoldierBlast * e)
+ * Signature : void SoldierFemale_BlastHandler(Soldier * soldier, SoldierBlast * soldierBlast)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void SoldierFemale_BlastHandler(Soldier * h, SoldierBlast * e)
+void SoldierFemale_BlastHandler(Soldier * soldier, SoldierBlast * soldierBlast)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(soldierBlast));
   float * floatPtr1;
   double doubleValue2;
   double * doublePtr3;

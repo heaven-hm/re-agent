@@ -3,7 +3,7 @@
  *
  * Name      : GunCAPart_Create
  * Module    : weapon
- * Signature : void GunCAPart_Create(GunCAPart * o, GunCAArgs * a)
+ * Signature : void GunCAPart_Create(GunCAPart * gunCAPart, GunCAArgs * gunCAArgs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void GunCAPart_Create(GunCAPart * o, GunCAArgs * a)
+void GunCAPart_Create(GunCAPart * gunCAPart, GunCAArgs * gunCAArgs)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(gunCAPart));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(gunCAArgs));
   uint32_t uintValue1;
   int32_t find;
   int32_t intValue3;

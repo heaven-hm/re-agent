@@ -17,6 +17,7 @@
 
 void * Computer_GetCamera(void)
 {
+  rt_native_method_enter(0x0046C090u, "Computer_GetCamera", 0u);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005be2cc + 0x138)))));
 
 }

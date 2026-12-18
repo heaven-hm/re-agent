@@ -17,6 +17,7 @@
 
 void Scene_InitList(void)
 {
+  rt_native_method_enter(0x00497550u, "Scene_InitList", 0u);
   uint32_t *sceneList = (uint32_t *)igi_ptr((uintptr_t)(0x00684100u));
   sceneList[0] = 0x00684104u;
   sceneList[1] = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Event14
  * Module    : world
- * Signature : void StationaryGun_Event14(StatGun * o, int * arg2)
+ * Signature : void StationaryGun_Event14(StatGun * statGun, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void StationaryGun_Event14(StatGun * o, int * arg2)
+void StationaryGun_Event14(StatGun * statGun, int * intPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(statGun));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   out[2] = 0;
   out[1] = 0;
   *out = 0;

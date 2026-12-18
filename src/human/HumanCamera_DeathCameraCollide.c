@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_DeathCameraCollide
  * Module    : human
- * Signature : void HumanCamera_DeathCameraCollide(HumanCamera * c, float arg2, float arg3)
+ * Signature : void HumanCamera_DeathCameraCollide(HumanCamera * humanCamera, float floatValue, float floatValue7)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanCamera_DeathCameraCollide(HumanCamera * c, float arg2, float arg3)
+void HumanCamera_DeathCameraCollide(HumanCamera * humanCamera, float floatValue, float floatValue7)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  double dpitch = (double)(arg2);
-  double dyaw = (double)(arg3);
+  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
+  double dpitch = (double)(floatValue);
+  double dyaw = (double)(floatValue7);
   float floatValue1;
   float floatValue2;
   float floatValue3;

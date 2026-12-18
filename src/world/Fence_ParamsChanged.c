@@ -3,7 +3,7 @@
  *
  * Name      : Fence_ParamsChanged
  * Module    : world
- * Signature : void Fence_ParamsChanged(Fence * f)
+ * Signature : void Fence_ParamsChanged(Fence * fence)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Fence_ParamsChanged(Fence * f)
+void Fence_ParamsChanged(Fence * fence)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(fence));
   float floatValue1;
   int32_t find;
   uint32_t world;

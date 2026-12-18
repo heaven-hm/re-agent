@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetWaypointCount
  * Module    : anim
- * Signature : int SplineObj_GetWaypointCount(int id)
+ * Signature : int SplineObj_GetWaypointCount(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-int SplineObj_GetWaypointCount(int id)
+int SplineObj_GetWaypointCount(int intValue)
 {
-  uint32_t itemId = (uint32_t)(id);
+  uint32_t itemId = (uint32_t)(intValue);
   int32_t byId;
   uint16_t extraOutVar;
   int32_t intValue2;

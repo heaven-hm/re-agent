@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObjAttachedToBone_Changed
  * Module    : editrigidobjattachedtobone
- * Signature : void EditRigidObjAttachedToBone_Changed(EditRigidObjAttachedToBone * o)
+ * Signature : void EditRigidObjAttachedToBone_Changed(EditRigidObjAttachedToBone * editRigidObjAttachedToBone)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "editrigidobjattachedtobone.h"
 
-void EditRigidObjAttachedToBone_Changed(EditRigidObjAttachedToBone * o)
+void EditRigidObjAttachedToBone_Changed(EditRigidObjAttachedToBone * editRigidObjAttachedToBone)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(editRigidObjAttachedToBone));
   char * charPtr1;
   char charValue2;
   int32_t find;

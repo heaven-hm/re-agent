@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DeleteHandler
  * Module    : weapon
- * Signature : void Gun_DeleteHandler(Gun * g)
+ * Signature : void Gun_DeleteHandler(Gun * gun)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "weapon.h"
 
-void Gun_DeleteHandler(Gun * g)
+void Gun_DeleteHandler(Gun * gun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t listeners;
 
   listeners = Camera_GetListeners();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(listeners)), (void *)(uintptr_t)(g));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(listeners)), (void *)(uintptr_t)(gun));
   Gun_RemoveFromWorld((Gun *)(uintptr_t)(group));
   if (**(int32_t **)(group + 0x130) != 0) {
     GunShot_Release((GunShot *)(uintptr_t)(**(int32_t **)(group + 0x130)), (int)(1));

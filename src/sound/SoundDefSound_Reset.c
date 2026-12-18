@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Reset
  * Module    : sound
- * Signature : void SoundDefSound_Reset(SoundDefSound * s)
+ * Signature : void SoundDefSound_Reset(SoundDefSound * soundDefSound)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void SoundDefSound_Reset(SoundDefSound * s)
+void SoundDefSound_Reset(SoundDefSound * soundDefSound)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(soundDefSound));
   *(uint32_t *)(text + 0xb8) = 0xffffffff;
   *(uint32_t *)(text + 0xbc) = 0xffffffff;
   *(uint32_t *)(text + 0xc0) = 0xffffffff;

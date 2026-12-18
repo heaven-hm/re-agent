@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_Init
  * Module    : render
- * Signature : void Sprite_Init(Sprite * s, int arg2, int x, int y, int w, int h, int arg7, unsigned int arg8, Palette * arg9, int arg10, int arg11)
+ * Signature : void Sprite_Init(Sprite * sprite, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, unsigned int uintValue, Palette * palette2, int intValue7, int intValue8)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "render.h"
 
-void Sprite_Init(Sprite * s, int arg2, int x, int y, int w, int h, int arg7, unsigned int arg8, Palette * arg9, int arg10, int arg11)
+void Sprite_Init(Sprite * sprite, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, unsigned int uintValue, Palette * palette2, int intValue7, int intValue8)
 {
-  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
-  uint32_t format = (uint32_t)(arg2);
-  uint32_t coordX = (uint32_t)(x);
-  uint32_t coordY = (uint32_t)(y);
-  uint32_t weight = (uint32_t)(w);
-  uint32_t handle = (uint32_t)(h);
-  uint32_t advance = (uint32_t)(arg7);
-  uint32_t flags = (uint32_t)(arg8);
-  uint32_t palette = (uint32_t)igi_guest_addr((const void *)(arg9));
-  int32_t nframes = (int32_t)(arg10);
-  int32_t ntextures = (int32_t)(arg11);
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(sprite));
+  uint32_t format = (uint32_t)(intValue);
+  uint32_t coordX = (uint32_t)(intValue2);
+  uint32_t coordY = (uint32_t)(intValue3);
+  uint32_t weight = (uint32_t)(intValue4);
+  uint32_t handle = (uint32_t)(intValue5);
+  uint32_t advance = (uint32_t)(intValue6);
+  uint32_t flags = (uint32_t)(uintValue);
+  uint32_t palette = (uint32_t)igi_guest_addr((const void *)(palette2));
+  int32_t nframes = (int32_t)(intValue7);
+  int32_t ntextures = (int32_t)(intValue8);
   uint32_t * alloc;
   uint32_t uintValue2;
   int32_t index;

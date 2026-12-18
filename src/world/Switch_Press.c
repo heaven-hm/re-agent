@@ -18,6 +18,7 @@
 
 void Switch_Press(Switch * switchObj)
 {
+  rt_native_method_enter(0x00444BC0u, "Switch_Press", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(switchObj)));
   GuestSwitch *self = (GuestSwitch *)igi_ptr((uintptr_t)(switchObj));
   GuestLevelFlow *levelFlow = (GuestLevelFlow *)igi_ptr((uintptr_t)(globalData_00bc2360));
   uint8_t lastPressed = self->isPressed;

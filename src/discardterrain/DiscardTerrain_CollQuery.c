@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_CollQuery
  * Module    : discardterrain
- * Signature : void DiscardTerrain_CollQuery(DiscardTerrain * dt, CollQuery * q)
+ * Signature : void DiscardTerrain_CollQuery(DiscardTerrain * discardTerrain, CollQuery * collQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "discardterrain.h"
 
-void DiscardTerrain_CollQuery(DiscardTerrain * dt, CollQuery * q)
+void DiscardTerrain_CollQuery(DiscardTerrain * discardTerrain, CollQuery * collQuery)
 {
-  int32_t deltaTime = (int32_t)igi_guest_addr((const void *)(dt));
-  int32_t * quat = (int32_t *)igi_ptr((uintptr_t)(q));
+  int32_t deltaTime = (int32_t)igi_guest_addr((const void *)(discardTerrain));
+  int32_t * quat = (int32_t *)igi_ptr((uintptr_t)(collQuery));
   double * doublePtr1;
   int32_t intValue2;
   int32_t intValue3;

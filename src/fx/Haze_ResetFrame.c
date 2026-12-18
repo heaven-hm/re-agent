@@ -17,6 +17,7 @@
 
 void Haze_ResetFrame(void)
 {
+  rt_native_method_enter(0x004DA2F0u, "Haze_ResetFrame", 0u);
   globalData_00a5e300 = 0;
   return;
 

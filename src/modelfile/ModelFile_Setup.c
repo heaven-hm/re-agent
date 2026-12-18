@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_Setup
  * Module    : modelfile
- * Signature : void ModelFile_Setup(ModelFile * f, const char * arg2, int arg3)
+ * Signature : void ModelFile_Setup(ModelFile * modelFile, const char * text, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.917, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "modelfile.h"
 
-void ModelFile_Setup(ModelFile * f, const char * arg2, int arg3)
+void ModelFile_Setup(ModelFile * modelFile, const char * text, int intValue)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
-  int32_t textures = (int32_t)(arg3);
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(modelFile));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
+  int32_t textures = (int32_t)(intValue);
   int32_t intValue1;
   uint32_t nth;
   int32_t * ptrVal3;

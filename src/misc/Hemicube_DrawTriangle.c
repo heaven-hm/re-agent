@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_DrawTriangle
  * Module    : misc
- * Signature : void Hemicube_DrawTriangle(int * arg1, float * arg2, int arg3, int * arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, float * a, float * b, float * c, float * ta, float * tb, float * tc, int arg17)
+ * Signature : void Hemicube_DrawTriangle(int * intPtr, float * floatPtr, int intValue, int * intPtr2, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7, float * floatPtr2, float * floatPtr3, float * floatPtr4, float * floatPtr5, float * floatPtr6, float * floatPtr7, int intValue8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "misc.h"
 
-void Hemicube_DrawTriangle(int * arg1, float * arg2, int arg3, int * arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, float * a, float * b, float * c, float * ta, float * tb, float * tc, int arg17)
+void Hemicube_DrawTriangle(int * intPtr, float * floatPtr, int intValue, int * intPtr2, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7, float * floatPtr2, float * floatPtr3, float * floatPtr4, float * floatPtr5, float * floatPtr6, float * floatPtr7, int intValue8)
 {
-  int32_t color = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t depth = (int32_t)igi_guest_addr((const void *)(arg2));
-  int32_t pitch = (int32_t)(arg3);
-  int32_t ids = (int32_t)igi_guest_addr((const void *)(arg4));
-  uint32_t idW = (uint32_t)(arg5);
-  int32_t idH = (int32_t)(arg6);
-  int32_t minX = (int32_t)(arg7);
-  int32_t minY = (int32_t)(arg8);
-  int32_t maxX = (int32_t)(arg9);
-  int32_t maxY = (int32_t)(arg10);
-  float * valueA = (float *)igi_ptr((uintptr_t)(a));
-  float * valueB = (float *)igi_ptr((uintptr_t)(b));
-  float * count = (float *)igi_ptr((uintptr_t)(c));
-  float * target = (float *)igi_ptr((uintptr_t)(ta));
-  float * textBox = (float *)igi_ptr((uintptr_t)(tb));
-  float * texCoord = (float *)igi_ptr((uintptr_t)(tc));
-  int32_t affine = (int32_t)(arg17);
+  int32_t color = (int32_t)igi_guest_addr((const void *)(intPtr));
+  int32_t depth = (int32_t)igi_guest_addr((const void *)(floatPtr));
+  int32_t pitch = (int32_t)(intValue);
+  int32_t ids = (int32_t)igi_guest_addr((const void *)(intPtr2));
+  uint32_t idW = (uint32_t)(intValue2);
+  int32_t idH = (int32_t)(intValue3);
+  int32_t minX = (int32_t)(intValue4);
+  int32_t minY = (int32_t)(intValue5);
+  int32_t maxX = (int32_t)(intValue6);
+  int32_t maxY = (int32_t)(intValue7);
+  float * valueA = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * valueB = (float *)igi_ptr((uintptr_t)(floatPtr3));
+  float * count = (float *)igi_ptr((uintptr_t)(floatPtr4));
+  float * target = (float *)igi_ptr((uintptr_t)(floatPtr5));
+  float * textBox = (float *)igi_ptr((uintptr_t)(floatPtr6));
+  float * texCoord = (float *)igi_ptr((uintptr_t)(floatPtr7));
+  int32_t affine = (int32_t)(intValue8);
   uint32_t uintValue1;
   double doubleValue2;
   double doubleValue3;

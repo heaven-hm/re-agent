@@ -17,6 +17,7 @@
 
 void * EditCamera_GetFilterEnum(void)
 {
+  rt_native_method_enter(0x00508D60u, "EditCamera_GetFilterEnum", 0u);
   return ((void *)igi_ptr((uintptr_t)((&globalData_00a7b268))));
 
 }

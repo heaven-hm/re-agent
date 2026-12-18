@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Destroy
  * Module    : script
- * Signature : void SymbolTable_Destroy(SymbolTable * arg1)
+ * Signature : void SymbolTable_Destroy(SymbolTable * symbolTable)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "script.h"
 
-void SymbolTable_Destroy(SymbolTable * arg1)
+void SymbolTable_Destroy(SymbolTable * symbolTable)
 {
-  uint32_t * table = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  rt_native_method_enter(0x004C03C0u, "SymbolTable_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(symbolTable)));
+  uint32_t * table = (uint32_t *)igi_ptr((uintptr_t)(symbolTable));
   SymbolTable_Clear(((SymbolTable *)igi_ptr((uintptr_t)((table)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*table)))));
   *table = 0;

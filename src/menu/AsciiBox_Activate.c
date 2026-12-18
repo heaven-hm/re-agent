@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Activate
  * Module    : menu
- * Signature : void AsciiBox_Activate(AsciiBox * ab)
+ * Signature : void AsciiBox_Activate(AsciiBox * asciiBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void AsciiBox_Activate(AsciiBox * ab)
+void AsciiBox_Activate(AsciiBox * asciiBox)
 {
-  int32_t angleBeta = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ab)))));
+  rt_native_method_enter(0x0041D010u, "AsciiBox_Activate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(asciiBox)));
+  int32_t angleBeta = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((asciiBox)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) == 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) = 1;
   }

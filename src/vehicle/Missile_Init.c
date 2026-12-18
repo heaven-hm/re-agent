@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Init
  * Module    : vehicle
- * Signature : void Missile_Init(Missile * m)
+ * Signature : void Missile_Init(Missile * missile)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-void Missile_Init(Missile * m)
+void Missile_Init(Missile * missile)
 {
-  uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
+  rt_native_method_enter(0x00428270u, "Missile_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(missile)));
+  uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((missile)))));
   Missile_Reset(((Missile *)igi_ptr((uintptr_t)((matrix)))));
   return;
 

@@ -17,6 +17,7 @@
 
 void Dragunov_Close(void)
 {
+  rt_native_method_enter(0x004733E0u, "Dragunov_Close", 0u);
   TaskType_Free((uint16_t)(globalData_005be358));
   return;
 

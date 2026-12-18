@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_GetAmmo
  * Module    : weapon
- * Signature : void Weapon_GetAmmo(Task * w, int * arg2)
+ * Signature : void Weapon_GetAmmo(Task * task, int * intPtr)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Weapon_GetAmmo(Task * w, int * arg2)
+void Weapon_GetAmmo(Task * task, int * intPtr)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(task));
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(intPtr));
   (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00a76c10 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(weight + 0x1c)])
             (weight,out);
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : ParamType_Free
  * Module    : script
- * Signature : void ParamType_Free(int arg1)
+ * Signature : void ParamType_Free(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "script.h"
 
-void ParamType_Free(int arg1)
+void ParamType_Free(int intValue)
 {
-  int32_t type = (int32_t)(arg1);
+  rt_native_method_enter(0x004F1A40u, "ParamType_Free", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t type = (int32_t)(intValue);
   (&globalData_00a75928)[type * 0x13] = 0;
   return;
 

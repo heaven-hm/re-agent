@@ -3,7 +3,7 @@
  *
  * Name      : Plane_CheckWheels
  * Module    : vehicle
- * Signature : void Plane_CheckWheels(Plane * p)
+ * Signature : void Plane_CheckWheels(Plane * plane)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Plane_CheckWheels(Plane * p)
+void Plane_CheckWheels(Plane * plane)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(plane));
   float floatValue1;
   float floatValue2;
   float floatValue3;

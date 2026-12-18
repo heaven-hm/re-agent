@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetRate
  * Module    : sound
- * Signature : void Sound_SetRate(int arg1)
+ * Signature : void Sound_SetRate(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "sound.h"
 
-void Sound_SetRate(int arg1)
+void Sound_SetRate(int intValue)
 {
-  uint32_t rate = (uint32_t)(arg1);
+  rt_native_method_enter(0x004E6030u, "Sound_SetRate", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t rate = (uint32_t)(intValue);
   globalData_00a5e5fc = rate;
   Sound_SetUpdateRate((int)(rate));
   return;

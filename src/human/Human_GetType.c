@@ -17,5 +17,6 @@
 
 uint16_t Human_GetType(void)
 {
+  rt_native_method_enter(0x00460BE0u, "Human_GetType", 0u);
   return globalData_005bdaf8;
 }

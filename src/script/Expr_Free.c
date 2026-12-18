@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Free
  * Module    : script
- * Signature : void Expr_Free(Expr * e)
+ * Signature : void Expr_Free(Expr * expr)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void Expr_Free(Expr * e)
+void Expr_Free(Expr * expr)
 {
-  char * entry = (char *)igi_ptr((uintptr_t)(e));
+  char * entry = (char *)igi_ptr((uintptr_t)(expr));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;

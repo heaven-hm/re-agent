@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-int TransparencyList_Compare(const TransEntry * a, const TransEntry * b);
-void TransparencyList_Delete(TransparencyList * l);
-void TransparencyList_Draw(TransListNode * n);
+int TransparencyList_Compare(const TransEntry * transEntry, const TransEntry * transEntry2);
+void TransparencyList_Delete(TransparencyList * transparencyList);
+void TransparencyList_Draw(TransListNode * transListNode);
 void TransparencyList_Init(void);
-void TransparencyList_Render(TransparencyList * l);
+void TransparencyList_Render(TransparencyList * transparencyList);
 void TransparencyList_Shutdown(void);
-void TransparencyList_Start(TransListNode * n);
+void TransparencyList_Start(TransListNode * transListNode);
 #ifdef __cplusplus
 }
 #endif

@@ -3,7 +3,7 @@
  *
  * Name      : Human_BloodDrop
  * Module    : human
- * Signature : void Human_BloodDrop(void * arg1)
+ * Signature : void Human_BloodDrop(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_BloodDrop(void * arg1)
+void Human_BloodDrop(void * dataPtr)
 {
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   float floatValue1;
   double doubleValue2;
   double doubleValue3;

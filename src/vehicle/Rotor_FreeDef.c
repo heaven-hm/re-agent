@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_FreeDef
  * Module    : vehicle
- * Signature : void Rotor_FreeDef(void * arg1, PhysType ** arg2)
+ * Signature : void Rotor_FreeDef(void * dataPtr, PhysType ** physTypePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "vehicle.h"
 
-void Rotor_FreeDef(void * arg1, PhysType ** arg2)
+void Rotor_FreeDef(void * dataPtr, PhysType ** physTypePtr)
 {
-  uint32_t unused = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  int32_t * def = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x0042DA70u, "Rotor_FreeDef", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(physTypePtr)));
+  uint32_t unused = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  int32_t * def = (int32_t *)igi_ptr((uintptr_t)(physTypePtr));
   if (*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))) != 0) {
     Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))) = 0;

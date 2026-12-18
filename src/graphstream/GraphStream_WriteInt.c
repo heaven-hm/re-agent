@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteInt
  * Module    : graphstream
- * Signature : char GraphStream_WriteInt(GraphStream * s, int v)
+ * Signature : char GraphStream_WriteInt(GraphStream * graphStream, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graphstream.h"
 
-char GraphStream_WriteInt(GraphStream * s, int v)
+char GraphStream_WriteInt(GraphStream * graphStream, int intValue)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  uint32_t value = (uint32_t)(v);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(graphStream));
+  uint32_t value = (uint32_t)(intValue);
   uint8_t localVar_8;
   uint32_t localVar_7;
 

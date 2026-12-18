@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_Create
  * Module    : misc
- * Signature : void FlatLayer_Create(FlatLayer * l)
+ * Signature : void FlatLayer_Create(FlatLayer * flatLayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void FlatLayer_Create(FlatLayer * l)
+void FlatLayer_Create(FlatLayer * flatLayer)
 {
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((flatLayer)))));
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x44)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x24c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x250)))) = 0;

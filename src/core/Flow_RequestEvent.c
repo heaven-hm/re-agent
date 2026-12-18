@@ -3,7 +3,7 @@
  *
  * Name      : Flow_RequestEvent
  * Module    : core
- * Signature : ScriptValue * Flow_RequestEvent(ScriptValue * ret, void * arg2, void * arg3)
+ * Signature : ScriptValue * Flow_RequestEvent(ScriptValue * ret, void * dataPtr, void * dataPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-ScriptValue * Flow_RequestEvent(ScriptValue * ret, void * arg2, void * arg3)
+ScriptValue * Flow_RequestEvent(ScriptValue * ret, void * dataPtr, void * dataPtr2)
 {
   uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
-  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
   uint32_t argInt;
   int32_t intValue2;
   uint8_t ** uintPtrPtr3;

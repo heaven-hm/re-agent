@@ -11,13 +11,19 @@ RuntimeConfig g_rt_config = {
     .exec_mode = RT_EXEC_HYBRID,
     .log_enabled = 1,
     .log_level = RT_LOG_INFO,
-    .cat_enabled = { 1, 1, 1, 1, 1, 1, 1, 1 },
+    .cat_enabled = { 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0 },
     .native_calls = 1,
+    .native_methods = 0,
     .guest_calls = 0,
     .dispatch_log = 0,
     .filter = "",
+    .sample_hz = 1.0,
+    .log_delay = 0.0,
     .path = "",
     .error = "",
+    .inventory = 1,
+    .inventory_file = "",
+    .exclude_filter = "",
 };
 
 const char *rt_log_sev_name(RtLogSev sev)
@@ -43,6 +49,11 @@ const char *rt_log_cat_name(RtLogCat cat)
     case RT_CAT_RESOURCE: return "resources";
     case RT_CAT_MEMORY: return "memory";
     case RT_CAT_AUDIO: return "audio";
+    case RT_CAT_PLAYER: return "player";
+    case RT_CAT_MOVEMENT: return "movement";
+    case RT_CAT_PHYSICS: return "physics";
+    case RT_CAT_COLLISION: return "collision";
+    case RT_CAT_ANIMATION: return "animation";
     default: return "?";
     }
 }
@@ -176,6 +187,15 @@ static int apply_key(const char *section, const char *key, const char *val, int 
             g_rt_config.native_calls = b;
             return 0;
         }
+        if (ieq(key, "native_methods") || ieq(key, "log_native_methods")) {
+            if (!parse_bool(val, &b)) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error), "%s:%d: invalid boolean '%s'",
+                         path, line, val);
+                return -1;
+            }
+            g_rt_config.native_methods = b;
+            return 0;
+        }
         if (ieq(key, "guest_calls") || ieq(key, "log_guest_calls") || ieq(key, "guest_trace")) {
             if (!parse_bool(val, &b)) {
                 snprintf(g_rt_config.error, sizeof(g_rt_config.error), "%s:%d: invalid boolean '%s'",
@@ -214,8 +234,89 @@ static int apply_key(const char *section, const char *key, const char *val, int 
             g_rt_config.cat_enabled[RT_CAT_AUDIO] = b;
             return 0;
         }
-        if (ieq(key, "filter") || ieq(key, "function_filter") || ieq(key, "call_filter")) {
+        if (ieq(key, "player") || ieq(key, "player_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_PLAYER] = b;
+            return 0;
+        }
+        if (ieq(key, "movement") || ieq(key, "movement_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_MOVEMENT] = b;
+            return 0;
+        }
+        if (ieq(key, "physics") || ieq(key, "physics_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_PHYSICS] = b;
+            return 0;
+        }
+        if (ieq(key, "collision") || ieq(key, "collision_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_COLLISION] = b;
+            return 0;
+        }
+        if (ieq(key, "animation") || ieq(key, "animation_diagnostics")) {
+            if (!parse_bool(val, &b)) goto badbool;
+            g_rt_config.cat_enabled[RT_CAT_ANIMATION] = b;
+            return 0;
+        }
+        if (ieq(key, "sample_hz") || ieq(key, "sample_rate") || ieq(key, "position_sample_hz")) {
+            char *end = NULL;
+            double hz = strtod(val, &end);
+            while (end && (*end == ' ' || *end == '\t')) end++;
+            if (!*val || !end || *end || !(hz >= 0.1) || !(hz <= 1000.0)) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                         "%s:%d: invalid sample rate '%s' (expected 0.1..1000 Hz)", path, line, val);
+                return -1;
+            }
+            g_rt_config.sample_hz = hz;
+            return 0;
+        }
+        if (ieq(key, "sample_delay") || ieq(key, "position_sample_delay")) {
+            char *end = NULL;
+            double delay = strtod(val, &end);
+            while (end && (*end == ' ' || *end == '\t')) end++;
+            if (!*val || !end || *end || !(delay > 0.0) || !(delay <= 60.0)) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                         "%s:%d: invalid sample delay '%s' (expected > 0 and <= 60 seconds)", path, line, val);
+                return -1;
+            }
+            g_rt_config.sample_hz = 1.0 / delay;
+            return 0;
+        }
+        if (ieq(key, "log_delay")) {
+            char *end = NULL;
+            double delay = strtod(val, &end);
+            while (end && (*end == ' ' || *end == '\t')) end++;
+            if (!*val || !end || *end || !(delay > 0.0) || !(delay <= 60.0)) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                         "%s:%d: invalid log delay '%s' (expected > 0 and <= 60 seconds)", path, line, val);
+                return -1;
+            }
+            g_rt_config.log_delay = delay;
+            return 0;
+        }
+        if (ieq(key, "filter") || ieq(key, "function_filter") || ieq(key, "call_filter") ||
+            ieq(key, "include") || ieq(key, "include_methods") || ieq(key, "filter_include") ||
+            ieq(key, "include_filter")) {
             snprintf(g_rt_config.filter, sizeof(g_rt_config.filter), "%s", val);
+            return 0;
+        }
+        if (ieq(key, "exclude") || ieq(key, "filter_exclude") || ieq(key, "exclude_methods") ||
+            ieq(key, "function_exclude") || ieq(key, "exclude_filter")) {
+            snprintf(g_rt_config.exclude_filter, sizeof(g_rt_config.exclude_filter), "%s", val);
+            return 0;
+        }
+        if (ieq(key, "inventory") || ieq(key, "inventory_enabled") || ieq(key, "native_inventory")) {
+            if (!parse_bool(val, &b)) {
+                snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                         "%s:%d: invalid boolean '%s'", path, line, val);
+                return -1;
+            }
+            g_rt_config.inventory = b;
+            return 0;
+        }
+        if (ieq(key, "inventory_file") || ieq(key, "inventory_path") || ieq(key, "inventory_log")) {
+            snprintf(g_rt_config.inventory_file, sizeof(g_rt_config.inventory_file), "%s", val);
             return 0;
         }
         return 0;
@@ -329,15 +430,61 @@ static void apply_env(void)
     }
     apply_env_bool("IGI_LOG_ENABLED", &g_rt_config.log_enabled);
     apply_env_bool("IGI_LOG_NATIVE_CALLS", &g_rt_config.native_calls);
+    apply_env_bool("IGI_LOG_NATIVE_METHODS", &g_rt_config.native_methods);
     apply_env_bool("IGI_LOG_GUEST_CALLS", &g_rt_config.guest_calls);
     apply_env_bool("IGI_LOG_DISPATCH", &g_rt_config.dispatch_log);
     apply_env_bool("IGI_LOG_RENDERING", &g_rt_config.cat_enabled[RT_CAT_RENDER]);
     apply_env_bool("IGI_LOG_RESOURCES", &g_rt_config.cat_enabled[RT_CAT_RESOURCE]);
     apply_env_bool("IGI_LOG_MEMORY", &g_rt_config.cat_enabled[RT_CAT_MEMORY]);
     apply_env_bool("IGI_LOG_AUDIO", &g_rt_config.cat_enabled[RT_CAT_AUDIO]);
+    apply_env_bool("IGI_LOG_PLAYER", &g_rt_config.cat_enabled[RT_CAT_PLAYER]);
+    apply_env_bool("IGI_LOG_MOVEMENT", &g_rt_config.cat_enabled[RT_CAT_MOVEMENT]);
+    apply_env_bool("IGI_LOG_PHYSICS", &g_rt_config.cat_enabled[RT_CAT_PHYSICS]);
+    apply_env_bool("IGI_LOG_COLLISION", &g_rt_config.cat_enabled[RT_CAT_COLLISION]);
+    apply_env_bool("IGI_LOG_ANIMATION", &g_rt_config.cat_enabled[RT_CAT_ANIMATION]);
+    v = getenv("IGI_LOG_SAMPLE_HZ");
+    if (v && *v) {
+        char *end = NULL;
+        double hz = strtod(v, &end);
+        while (end && (*end == ' ' || *end == '\t')) end++;
+        if (end && !*end && hz >= 0.1 && hz <= 1000.0)
+            g_rt_config.sample_hz = hz;
+        else
+            snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                     "IGI_LOG_SAMPLE_HZ: invalid sample rate '%s' (expected 0.1..1000 Hz)", v);
+    }
+    v = getenv("IGI_LOG_SAMPLE_DELAY");
+    if (v && *v) {
+        char *end = NULL;
+        double delay = strtod(v, &end);
+        while (end && (*end == ' ' || *end == '\t')) end++;
+        if (end && !*end && delay > 0.0 && delay <= 10.0)
+            g_rt_config.sample_hz = 1.0 / delay;
+        else
+            snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                     "IGI_LOG_SAMPLE_DELAY: invalid sample delay '%s' (expected > 0 and <= 10 seconds)", v);
+    }
+    v = getenv("IGI_LOG_DELAY");
+    if (v && *v) {
+        char *end = NULL;
+        double delay = strtod(v, &end);
+        while (end && (*end == ' ' || *end == '\t')) end++;
+        if (end && !*end && delay > 0.0 && delay <= 60.0)
+            g_rt_config.log_delay = delay;
+        else
+            snprintf(g_rt_config.error, sizeof(g_rt_config.error),
+                     "IGI_LOG_DELAY: invalid log delay '%s' (expected > 0 and <= 60 seconds)", v);
+    }
     v = getenv("IGI_LOG_FILTER");
     if (v && *v)
         snprintf(g_rt_config.filter, sizeof(g_rt_config.filter), "%s", v);
+    v = getenv("IGI_LOG_EXCLUDE");
+    if (v && *v)
+        snprintf(g_rt_config.exclude_filter, sizeof(g_rt_config.exclude_filter), "%s", v);
+    apply_env_bool("IGI_INVENTORY", &g_rt_config.inventory);
+    v = getenv("IGI_INVENTORY_FILE");
+    if (v && *v)
+        snprintf(g_rt_config.inventory_file, sizeof(g_rt_config.inventory_file), "%s", v);
 }
 
 static int file_exists(const char *path)
@@ -454,11 +601,11 @@ static int token_match(const char *tok, size_t len, uint32_t addr, const char *n
     return 0;
 }
 
-int rt_config_filter_match(uint32_t addr, const char *name)
+static int filter_list_has_match(const char *list, uint32_t addr, const char *name)
 {
-    if (!g_rt_config.filter[0])
-        return 1;
-    const char *p = g_rt_config.filter;
+    if (!list || !list[0])
+        return 0;
+    const char *p = list;
     while (p && *p) {
         const char *comma = strchr(p, ',');
         size_t len = comma ? (size_t)(comma - p) : strlen(p);
@@ -469,4 +616,16 @@ int rt_config_filter_match(uint32_t addr, const char *name)
         p = comma + 1;
     }
     return 0;
+}
+
+int rt_config_filter_match(uint32_t addr, const char *name)
+{
+    /* Include whitelist: an empty include list makes every method eligible. */
+    if (g_rt_config.filter[0] && !filter_list_has_match(g_rt_config.filter, addr, name))
+        return 0;
+    /* Exclude blacklist: a matching method is suppressed from detailed logs. */
+    if (g_rt_config.exclude_filter[0] &&
+        filter_list_has_match(g_rt_config.exclude_filter, addr, name))
+        return 0;
+    return 1;
 }

@@ -18,6 +18,7 @@
 
 void BinocularOverlay_SetDir(BinocularOverlay * overlay, const Vec3f * direction)
 {
+  rt_native_method_enter(0x00472650u, "BinocularOverlay_SetDir", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(overlay)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(direction)));
   GuestBinocularOverlay *self = (GuestBinocularOverlay *)igi_ptr((uintptr_t)(overlay));
   uint32_t *vector = (uint32_t *)igi_ptr((uintptr_t)(direction));
   self->dir[0] = vector[0];

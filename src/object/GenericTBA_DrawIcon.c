@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_DrawIcon
  * Module    : object
- * Signature : void GenericTBA_DrawIcon(GenericTBA * t, char ** arg2)
+ * Signature : void GenericTBA_DrawIcon(GenericTBA * genericTBA, char ** text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "object.h"
 
-void GenericTBA_DrawIcon(GenericTBA * t, char ** arg2)
+void GenericTBA_DrawIcon(GenericTBA * genericTBA, char ** text)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00448510u, "GenericTBA_DrawIcon", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(genericTBA)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((genericTBA)))));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(text));
   StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*arg)))), ((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x254)))))))));
   return;
 

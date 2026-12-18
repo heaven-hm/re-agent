@@ -3,7 +3,7 @@
  *
  * Name      : BinocularHolder_Run
  * Module    : camera
- * Signature : void BinocularHolder_Run(BinocularHolder * h)
+ * Signature : void BinocularHolder_Run(BinocularHolder * binocularHolder)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void BinocularHolder_Run(BinocularHolder * h)
+void BinocularHolder_Run(BinocularHolder * binocularHolder)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(binocularHolder));
   int32_t * ptrVal1;
   char expr;
   int32_t get;

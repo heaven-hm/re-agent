@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Run
  * Module    : flashbang
- * Signature : void FlashBang_Run(FlashBang * t)
+ * Signature : void FlashBang_Run(FlashBang * flashBang)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "flashbang.h"
 
-void FlashBang_Run(FlashBang * t)
+void FlashBang_Run(FlashBang * flashBang)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(flashBang));
   uint32_t * uintPtr1;
   int32_t intValue2;
   uint32_t random;

@@ -3,7 +3,7 @@
  *
  * Name      : TaskNote_Free
  * Module    : qtask
- * Signature : void TaskNote_Free(TaskNote * arg1)
+ * Signature : void TaskNote_Free(TaskNote * taskNote)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void TaskNote_Free(TaskNote * arg1)
+void TaskNote_Free(TaskNote * taskNote)
 {
-  int32_t note = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  int32_t note = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((taskNote)))));
   TaskRef_Remove((Task **)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((note + 8))))));
   List_Remove((Node *)(uintptr_t)(note));
   Mem_Free((void *)(uintptr_t)(note));

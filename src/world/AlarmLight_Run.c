@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Run
  * Module    : world
- * Signature : void AlarmLight_Run(AlarmLight * al)
+ * Signature : void AlarmLight_Run(AlarmLight * alarmLight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void AlarmLight_Run(AlarmLight * al)
+void AlarmLight_Run(AlarmLight * alarmLight)
 {
-  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(al));
+  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(alarmLight));
   char charValue1;
   int32_t * ptrVal2;
   char expr;

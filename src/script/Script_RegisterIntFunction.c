@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterIntFunction
  * Module    : script
- * Signature : void Script_RegisterIntFunction(const char * arg1, void * fn, void * arg3, int arg4)
+ * Signature : void Script_RegisterIntFunction(const char * text, void * dataPtr, void * dataPtr2, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "script.h"
 
-void Script_RegisterIntFunction(const char * arg1, void * fn, void * arg3, int arg4)
+void Script_RegisterIntFunction(const char * text, void * dataPtr, void * dataPtr2, int intValue)
 {
-  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fn)))));
-  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
-  uint32_t argc = (uint32_t)(arg4);
+  rt_native_method_enter(0x004B88C0u, "Script_RegisterIntFunction", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)), (uint64_t)(uint32_t)(intValue));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));
+  uint32_t argc = (uint32_t)(intValue);
   Script_RegisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((void *)igi_ptr((uintptr_t)((callback)))), ((void *)igi_ptr((uintptr_t)((data)))), (int)(argc), (int)(1), (int)(1), (int)(0));
   return;
 

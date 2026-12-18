@@ -3,7 +3,7 @@
  *
  * Name      : AmmoType_FindByCaliber
  * Module    : weapon
- * Signature : AmmoType * AmmoType_FindByCaliber(int arg1)
+ * Signature : AmmoType * AmmoType_FindByCaliber(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "weapon.h"
 
-AmmoType * AmmoType_FindByCaliber(int arg1)
+AmmoType * AmmoType_FindByCaliber(int intValue)
 {
-  int32_t caliber = (int32_t)(arg1);
+  rt_native_method_enter(0x0047CD70u, "AmmoType_FindByCaliber", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t caliber = (int32_t)(intValue);
   int32_t count;
   int32_t get;
   int32_t intValue3;

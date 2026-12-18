@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_LoadLightmaps
  * Module    : object
- * Signature : void SectorObject_LoadLightmaps(SectorObject * so, LightmapSet ** arg2)
+ * Signature : void SectorObject_LoadLightmaps(SectorObject * sectorObject, LightmapSet ** lightmapSetPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void SectorObject_LoadLightmaps(SectorObject * so, LightmapSet ** arg2)
+void SectorObject_LoadLightmaps(SectorObject * sectorObject, LightmapSet ** lightmapSetPtr)
 {
-  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(sectorObject));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(lightmapSetPtr));
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   uint32_t event2;

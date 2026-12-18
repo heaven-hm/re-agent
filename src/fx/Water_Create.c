@@ -3,7 +3,7 @@
  *
  * Name      : Water_Create
  * Module    : fx
- * Signature : void Water_Create(Water * w)
+ * Signature : void Water_Create(Water * water)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Water_Create(Water * w)
+void Water_Create(Water * water)
 {
-  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((water)))));
   uint32_t find;
 
   *((uint32_t *)igi_ptr((uintptr_t)((weight + 0xf0)))) = globalData_00a44344;

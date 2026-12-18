@@ -17,6 +17,7 @@
 
 void * SCameraLens_GetList(void)
 {
+  rt_native_method_enter(0x00443660u, "SCameraLens_GetList", 0u);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057c18c)))));
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_EdgePoint
  * Module    : graph
- * Signature : void Graph_EdgePoint(Vec3d * arg1, GraphNode * arg2, const Vec3d * c, const Vec3d * dir, char arg5)
+ * Signature : void Graph_EdgePoint(Vec3d * vec3D, GraphNode * graphNode, const Vec3d * vec3D2, const Vec3d * dir, char character)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "graph.h"
 
-void Graph_EdgePoint(Vec3d * arg1, GraphNode * arg2, const Vec3d * c, const Vec3d * dir, char arg5)
+void Graph_EdgePoint(Vec3d * vec3D, GraphNode * graphNode, const Vec3d * vec3D2, const Vec3d * dir, char character)
 {
-  double * out = (double *)igi_ptr((uintptr_t)(arg1));
-  int32_t node = (int32_t)igi_guest_addr((const void *)(arg2));
-  double * count = (double *)igi_ptr((uintptr_t)(c));
+  double * out = (double *)igi_ptr((uintptr_t)(vec3D));
+  int32_t node = (int32_t)igi_guest_addr((const void *)(graphNode));
+  double * count = (double *)igi_ptr((uintptr_t)(vec3D2));
   double * direction = (double *)igi_ptr((uintptr_t)(dir));
-  int32_t add = (int32_t)(arg5);
+  int32_t add = (int32_t)(character);
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

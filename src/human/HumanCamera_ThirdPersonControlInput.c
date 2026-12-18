@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_ThirdPersonControlInput
  * Module    : human
- * Signature : void HumanCamera_ThirdPersonControlInput(HumanCamera * c)
+ * Signature : void HumanCamera_ThirdPersonControlInput(HumanCamera * humanCamera)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanCamera_ThirdPersonControlInput(HumanCamera * c)
+void HumanCamera_ThirdPersonControlInput(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
   int32_t intValue1;
 
   intValue1 = Game_CheatKeyDown((int)(0x49));

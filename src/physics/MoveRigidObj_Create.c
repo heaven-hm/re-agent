@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Create
  * Module    : physics
- * Signature : void MoveRigidObj_Create(MoveRigidObj * t)
+ * Signature : void MoveRigidObj_Create(MoveRigidObj * moveRigidObj)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "physics.h"
 
-void MoveRigidObj_Create(MoveRigidObj * t)
+void MoveRigidObj_Create(MoveRigidObj * moveRigidObj)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(moveRigidObj));
   float floatValue1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;

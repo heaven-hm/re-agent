@@ -17,6 +17,7 @@
 
 uint32_t Main_ParseWindowCB(void)
 {
+  rt_native_method_enter(0x0048F350u, "Main_ParseWindowCB", 0u);
   AppContext_SetFullscreen((char)(0));
   return 0;
 }

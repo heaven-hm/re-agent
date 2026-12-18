@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_Update
  * Module    : ai
- * Signature : void AICombat_Update(HumanAI * ai, CombatData * cd)
+ * Signature : void AICombat_Update(HumanAI * humanAI, CombatData * combatData)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AICombat_Update(HumanAI * ai, CombatData * cd)
+void AICombat_Update(HumanAI * humanAI, CombatData * combatData)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
-  int32_t cdDrive = (int32_t)igi_guest_addr((const void *)(cd));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t cdDrive = (int32_t)igi_guest_addr((const void *)(combatData));
   int16_t shortValue1;
   int32_t intValue2;
   int32_t dead;

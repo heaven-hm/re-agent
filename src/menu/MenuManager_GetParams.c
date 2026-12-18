@@ -17,6 +17,7 @@
 
 uint32_t MenuManager_GetParams(uint32_t task, uint32_t * out)
 {
+  rt_native_method_enter(0x00418070u, "MenuManager_GetParams", 2u, (uint64_t)(uint32_t)(task), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)));
   *out = globalData_0057bae0;
   return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QCube_RunCallbacks
  * Module    : object
- * Signature : void QCube_RunCallbacks(QCallback * c, void * arg2)
+ * Signature : void QCube_RunCallbacks(QCallback * qCallback, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void QCube_RunCallbacks(QCallback * c, void * arg2)
+void QCube_RunCallbacks(QCallback * qCallback, void * dataPtr)
 {
-  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(c));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(qCallback));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   for (; count != (uint32_t *)0x0; count = (uint32_t *)*count) {
     (*(CodePointer *)count[1])(arg);
   }

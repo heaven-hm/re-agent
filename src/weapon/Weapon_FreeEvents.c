@@ -17,6 +17,7 @@
 
 void Weapon_FreeEvents(void)
 {
+  rt_native_method_enter(0x004F1F50u, "Weapon_FreeEvents", 0u);
   TaskEvent_Free(globalData_00a76c02);
   TaskEvent_Free(globalData_00a76c03);
   TaskEvent_Free(globalData_00a76c10);

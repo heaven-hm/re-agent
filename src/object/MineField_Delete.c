@@ -18,6 +18,7 @@
 
 void MineField_Delete(MineField * field)
 {
+  rt_native_method_enter(0x0043AD20u, "MineField_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(field)));
   GuestMineField *self = (GuestMineField *)igi_ptr((uintptr_t)(field));
   uint32_t fieldAddress = igi_guest_addr(self);
   VarString_Free((VarString *)igi_ptr((uintptr_t)(fieldAddress + (uint32_t)offsetof(GuestMineField, cond))));

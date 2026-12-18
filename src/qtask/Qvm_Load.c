@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_Load
  * Module    : qtask
- * Signature : Qvm * Qvm_Load(const char * arg1, int arg2, int arg3)
+ * Signature : Qvm * Qvm_Load(const char * text, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-Qvm * Qvm_Load(const char * arg1, int arg2, int arg3)
+Qvm * Qvm_Load(const char * text, int intValue, int intValue2)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t stackBytes = (int32_t)(arg2);
-  int32_t typeCount = (int32_t)(arg3);
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
+  int32_t stackBytes = (int32_t)(intValue);
+  int32_t typeCount = (int32_t)(intValue2);
   char * charPtr1;
   uint32_t * alloc;
   uint32_t uintValue3;

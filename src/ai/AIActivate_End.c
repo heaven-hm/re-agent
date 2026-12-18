@@ -18,6 +18,7 @@
 
 uint32_t AIActivate_End(int32_t aiAddress)
 {
+  rt_native_method_enter(0x0048E870u, "AIActivate_End", 1u, (uint64_t)(uint32_t)(aiAddress));
   GuestHumanAI *self = (GuestHumanAI *)igi_ptr((uintptr_t)(aiAddress));
   if (self->claim != 0) {
     AIClaim_Release((Claim *)igi_ptr((uintptr_t)(self->claim)));

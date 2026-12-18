@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_NewParts
  * Module    : vehicle
- * Signature : void Vehicle_NewParts(Vehicle * v)
+ * Signature : void Vehicle_NewParts(Vehicle * vehicle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-void Vehicle_NewParts(Vehicle * v)
+void Vehicle_NewParts(Vehicle * vehicle)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  rt_native_method_enter(0x004F4800u, "Vehicle_NewParts", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle)))));
   uint32_t uintValue1;
 
   uintValue1 = MagicObjContainer_New(((Task *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((vector)))));

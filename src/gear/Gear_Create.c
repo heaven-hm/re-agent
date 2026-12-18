@@ -3,7 +3,7 @@
  *
  * Name      : Gear_Create
  * Module    : gear
- * Signature : void Gear_Create(PlanePart * o, MagicCreateArg * arg)
+ * Signature : void Gear_Create(PlanePart * planePart, MagicCreateArg * arg)
  * Evidence  : CFG gate PASS, structural score 0.167, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "gear.h"
 
-void Gear_Create(PlanePart * o, MagicCreateArg * arg)
+void Gear_Create(PlanePart * planePart, MagicCreateArg * arg)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(planePart));
   uint32_t * param2 = (uint32_t *)igi_ptr((uintptr_t)(arg));
   float floatValue1;
   float * floatPtr2;

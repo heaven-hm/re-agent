@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_LoadLanguageRes
  * Module    : menu
- * Signature : void MenuManager_LoadLanguageRes(MenuManager * mm, const char * arg2)
+ * Signature : void MenuManager_LoadLanguageRes(MenuManager * menuManager, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuManager_LoadLanguageRes(MenuManager * mm, const char * arg2)
+void MenuManager_LoadLanguageRes(MenuManager * menuManager, const char * text)
 {
-  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
-  uint32_t file = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(menuManager));
+  uint32_t file = (uint32_t)igi_guest_addr((const void *)(text));
   int32_t languageCount;
   uint32_t languageName;
   int32_t intValue3;

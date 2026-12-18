@@ -3,7 +3,7 @@
  *
  * Name      : Mem_Free
  * Module    : mem
- * Signature : void Mem_Free(void * p)
+ * Signature : void Mem_Free(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "mem.h"
 
-void Mem_Free(void * p)
+void Mem_Free(void * dataPtr)
 {
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  rt_native_method_enter(0x004B0D10u, "Mem_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t uintValue1;
 
   globalData_00942300 = globalData_00942300 + -1;

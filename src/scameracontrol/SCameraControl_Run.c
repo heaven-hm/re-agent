@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_Run
  * Module    : scameracontrol
- * Signature : void SCameraControl_Run(SCameraControl * c)
+ * Signature : void SCameraControl_Run(SCameraControl * sCameraControl)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "scameracontrol.h"
 
-void SCameraControl_Run(SCameraControl * c)
+void SCameraControl_Run(SCameraControl * sCameraControl)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(sCameraControl));
   char expr;
   uint32_t type;
   long double floatValue3;

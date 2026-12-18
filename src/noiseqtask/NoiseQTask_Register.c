@@ -3,7 +3,7 @@
  *
  * Name      : NoiseQTask_Register
  * Module    : noiseqtask
- * Signature : void NoiseQTask_Register(NoiseQTask * n)
+ * Signature : void NoiseQTask_Register(NoiseQTask * noiseQTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "noiseqtask.h"
 
-void NoiseQTask_Register(NoiseQTask * n)
+void NoiseQTask_Register(NoiseQTask * noiseQTask)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  int32_t num = (int32_t)igi_guest_addr((const void *)(noiseQTask));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

@@ -17,6 +17,7 @@
 
 int Direct3D_GetRenderMode(void)
 {
+  rt_native_method_enter(0x004950E0u, "Direct3D_GetRenderMode", 0u);
   return (int)(globalData_005ca0e0);
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_MatchId
  * Module    : menu
- * Signature : void MenuItem_MatchId(MenuItem * arg1, MenuItemSearch * s)
+ * Signature : void MenuItem_MatchId(MenuItem * menuItem, MenuItemSearch * menuItemSearch)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "menu.h"
 
-void MenuItem_MatchId(MenuItem * arg1, MenuItemSearch * s)
+void MenuItem_MatchId(MenuItem * menuItem, MenuItemSearch * menuItemSearch)
 {
-  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
+  rt_native_method_enter(0x00505A10u, "MenuItem_MatchId", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItemSearch)));
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItem)))));
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(menuItemSearch));
   if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x38)))) == *text) {
     text[1] = item;
   }

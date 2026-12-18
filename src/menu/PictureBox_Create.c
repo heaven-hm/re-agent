@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Create
  * Module    : menu
- * Signature : void PictureBox_Create(PictureBox * pb, void * arg)
+ * Signature : void PictureBox_Create(PictureBox * pictureBox, void * arg)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void PictureBox_Create(PictureBox * pb, void * arg)
+void PictureBox_Create(PictureBox * pictureBox, void * arg)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(pb));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(pictureBox));
   uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(arg));
   uint32_t type;
 

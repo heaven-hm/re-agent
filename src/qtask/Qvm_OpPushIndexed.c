@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPushIndexed
  * Module    : qtask
- * Signature : void Qvm_OpPushIndexed(Qvm * vm)
+ * Signature : void Qvm_OpPushIndexed(Qvm * qvm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void Qvm_OpPushIndexed(Qvm * vm)
+void Qvm_OpPushIndexed(Qvm * qvm)
 {
-  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(qvm));
   char charValue1;
   uint8_t * uintPtr2;
   char * string;

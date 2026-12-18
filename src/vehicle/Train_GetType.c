@@ -17,5 +17,6 @@
 
 uint16_t Train_GetType(void)
 {
+  rt_native_method_enter(0x0042BC20u, "Train_GetType", 0u);
   return globalData_0057bcb8;
 }

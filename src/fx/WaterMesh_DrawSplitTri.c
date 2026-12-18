@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_DrawSplitTri
  * Module    : fx
- * Signature : void WaterMesh_DrawSplitTri(WaterMesh * w, WaterNode * arg2, WaterTri * t, int arg4, int arg5, int arg6)
+ * Signature : void WaterMesh_DrawSplitTri(WaterMesh * waterMesh, WaterNode * waterNode, WaterTri * waterTri, int intValue, int intValue2, int intValue3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-void WaterMesh_DrawSplitTri(WaterMesh * w, WaterNode * arg2, WaterTri * t, int arg4, int arg5, int arg6)
+void WaterMesh_DrawSplitTri(WaterMesh * waterMesh, WaterNode * waterNode, WaterTri * waterTri, int intValue, int intValue2, int intValue3)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  int32_t node = (int32_t)igi_guest_addr((const void *)(arg2));
-  double * task = (double *)igi_ptr((uintptr_t)(t));
-  int32_t base = (int32_t)(arg4);
-  int32_t count = (int32_t)(arg5);
-  int32_t recalc = (int32_t)(arg6);
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waterMesh));
+  int32_t node = (int32_t)igi_guest_addr((const void *)(waterNode));
+  double * task = (double *)igi_ptr((uintptr_t)(waterTri));
+  int32_t base = (int32_t)(intValue);
+  int32_t count = (int32_t)(intValue2);
+  int32_t recalc = (int32_t)(intValue3);
   double doubleValue1;
   double doubleValue2;
   uint32_t uintValue3;

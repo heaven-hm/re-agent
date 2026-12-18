@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_DrawOnMap
  * Module    : menu
- * Signature : void ComputerHilight_DrawOnMap(ComputerHilight * h, MapQuery * q)
+ * Signature : void ComputerHilight_DrawOnMap(ComputerHilight * computerHilight, MapQuery * mapQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerHilight_DrawOnMap(ComputerHilight * h, MapQuery * q)
+void ComputerHilight_DrawOnMap(ComputerHilight * computerHilight, MapQuery * mapQuery)
 {
-  uint32_t * handle = (uint32_t *)igi_ptr((uintptr_t)(h));
-  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
+  uint32_t * handle = (uint32_t *)igi_ptr((uintptr_t)(computerHilight));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(mapQuery));
   int32_t intValue1;
   int32_t byId;
   uint32_t event0;

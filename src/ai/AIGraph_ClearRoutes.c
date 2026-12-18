@@ -18,12 +18,13 @@
 
 void AIGraph_ClearRoutes(AIGraph * aiGraph)
 {
+  rt_native_method_enter(0x00509340u, "AIGraph_ClearRoutes", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiGraph)));
   GuestAIGraph *self = (GuestAIGraph *)igi_ptr((uintptr_t)(aiGraph));
   int32_t capacity = self->graph.capacity;
 
   for (int32_t from = 0; from < capacity; from++) {
     for (int32_t to = 0; to < capacity; to++) {
-      GuestGraphStep *step = (GuestGraphStep *)AIGraph_GetRoute((AIGraph *)self, from, to);
+      GuestGraphStep *step = ((GuestGraphStep *)igi_ptr((uintptr_t)(AIGraph_GetRoute(((AIGraph *)igi_ptr((uintptr_t)(self))), from, to))));
       step->next = -1;
       step->dist = -1.0f;
     }

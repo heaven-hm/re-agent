@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Move
  * Module    : vehicle
- * Signature : void Heli_Move(Heli * h)
+ * Signature : void Heli_Move(Heli * heli)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Heli_Move(Heli * h)
+void Heli_Move(Heli * heli)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(heli));
   int32_t intValue1;
   float floatValue2;
   int32_t intValue3;

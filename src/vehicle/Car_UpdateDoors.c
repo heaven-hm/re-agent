@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateDoors
  * Module    : vehicle
- * Signature : void Car_UpdateDoors(Car * o)
+ * Signature : void Car_UpdateDoors(Car * car)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Car_UpdateDoors(Car * o)
+void Car_UpdateDoors(Car * car)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(car));
   char expr;
   uint32_t type;
   int32_t child;

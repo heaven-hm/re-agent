@@ -18,6 +18,7 @@
 
 void MineField_Create(MineField * field)
 {
+  rt_native_method_enter(0x0043AB50u, "MineField_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(field)));
   GuestMineField *self = (GuestMineField *)igi_ptr((uintptr_t)(field));
   uint32_t fieldAddress = igi_guest_addr(self);
   self->unk88 = 0x40400000u;

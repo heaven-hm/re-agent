@@ -3,7 +3,7 @@
  *
  * Name      : Mtp_FindChunk
  * Module    : misc
- * Signature : void * Mtp_FindChunk(const void * arg1, unsigned int id, unsigned int * arg3)
+ * Signature : void * Mtp_FindChunk(const void * dataPtr, unsigned int uintValue, unsigned int * uintPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-void * Mtp_FindChunk(const void * arg1, unsigned int id, unsigned int * arg3)
+void * Mtp_FindChunk(const void * dataPtr, unsigned int uintValue, unsigned int * uintPtr)
 {
-  int32_t file = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t itemId = (uint32_t)(id);
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg3));
+  int32_t file = (int32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t itemId = (uint32_t)(uintValue);
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
   uint32_t * uintPtr1;
   uint32_t uintValue2;
   uint32_t uintValue3;

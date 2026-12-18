@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Move
  * Module    : deathzone
- * Signature : void DeathZone_Move(DeathZone * z, MoveArg * a)
+ * Signature : void DeathZone_Move(DeathZone * deathZone, MoveArg * moveArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "deathzone.h"
 
-void DeathZone_Move(DeathZone * z, MoveArg * a)
+void DeathZone_Move(DeathZone * deathZone, MoveArg * moveArg)
 {
-  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(z));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(deathZone));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(moveArg));
   float floatValue1;
   double doubleValue2;
   float * floatPtr3;

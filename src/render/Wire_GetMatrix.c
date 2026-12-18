@@ -3,7 +3,7 @@
  *
  * Name      : Wire_GetMatrix
  * Module    : render
- * Signature : void Wire_GetMatrix(Matrix * arg1, Wire * w)
+ * Signature : void Wire_GetMatrix(Matrix * matrix, Wire * wire)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Wire_GetMatrix(Matrix * arg1, Wire * w)
+void Wire_GetMatrix(Matrix * matrix, Wire * wire)
 {
-  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t weight = (uint32_t)igi_guest_addr((const void *)(w));
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(matrix));
+  uint32_t weight = (uint32_t)igi_guest_addr((const void *)(wire));
   float localVar_54;
   float localVar_50;
   float localVar_4c;

@@ -18,6 +18,7 @@
 
 void HumanCamera_FirstPersonEnter(HumanCamera * camera)
 {
+  rt_native_method_enter(0x00482A30u, "HumanCamera_FirstPersonEnter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(camera)));
   GuestHumanCamera *self = (GuestHumanCamera *)igi_ptr((uintptr_t)(camera));
   self->dist = 0.0f;
   return;

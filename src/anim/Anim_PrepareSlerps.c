@@ -3,7 +3,7 @@
  *
  * Name      : Anim_PrepareSlerps
  * Module    : anim
- * Signature : void Anim_PrepareSlerps(int arg1)
+ * Signature : void Anim_PrepareSlerps(int intValue)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void Anim_PrepareSlerps(int arg1)
+void Anim_PrepareSlerps(int intValue)
 {
-  int32_t skel = (int32_t)(arg1);
+  int32_t skel = (int32_t)(intValue);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

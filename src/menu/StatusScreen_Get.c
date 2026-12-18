@@ -17,6 +17,7 @@
 
 StatusScreen * StatusScreen_Get(void)
 {
+  rt_native_method_enter(0x00487180u, "StatusScreen_Get", 0u);
   return ((StatusScreen *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005c8a48)))));
 
 }

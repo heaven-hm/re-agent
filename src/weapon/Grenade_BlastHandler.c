@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_BlastHandler
  * Module    : weapon
- * Signature : void Grenade_BlastHandler(Grenade * g, void * arg2)
+ * Signature : void Grenade_BlastHandler(Grenade * grenade, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Grenade_BlastHandler(Grenade * g, void * arg2)
+void Grenade_BlastHandler(Grenade * grenade, void * dataPtr)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  uint32_t blast = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(grenade));
+  uint32_t blast = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   float floatValue1;
   long double radius;
 

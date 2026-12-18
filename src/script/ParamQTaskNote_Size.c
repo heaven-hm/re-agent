@@ -17,6 +17,7 @@
 
 void ParamQTaskNote_Size(void * note, int * size)
 {
+  rt_native_method_enter(0x004EF850u, "ParamQTaskNote_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(note)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(size)));
   int32_t *out = (int32_t *)igi_ptr((uintptr_t)(size));
   (void)note;
   *out = 65;

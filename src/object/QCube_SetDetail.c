@@ -17,6 +17,7 @@
 
 void QCube_SetDetail(int detail)
 {
+  rt_native_method_enter(0x004D2C20u, "QCube_SetDetail", 1u, (uint64_t)(uint32_t)(detail));
   globalData_0054844c = (uint32_t)(detail);
   return;
 

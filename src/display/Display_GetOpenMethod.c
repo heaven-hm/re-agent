@@ -17,6 +17,7 @@
 
 int Display_GetOpenMethod(void)
 {
+  rt_native_method_enter(0x00491DF0u, "Display_GetOpenMethod", 0u);
   return (int)(globalData_00542314);
 
 }

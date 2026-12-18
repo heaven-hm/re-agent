@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Run
  * Module    : menu
- * Signature : void MenuManager_Run(MenuManager * mm)
+ * Signature : void MenuManager_Run(MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuManager_Run(MenuManager * mm)
+void MenuManager_Run(MenuManager * menuManager)
 {
-  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(menuManager));
   int32_t * ptrVal1;
   uint8_t * bytePtr2;
   int32_t intValue3;

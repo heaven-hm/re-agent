@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RunScript
  * Module    : human
- * Signature : char HumanAI_RunScript(HumanAI * ai, int arg2, int arg3)
+ * Signature : char HumanAI_RunScript(HumanAI * humanAI, int intValue, int intValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-char HumanAI_RunScript(HumanAI * ai, int arg2, int arg3)
+char HumanAI_RunScript(HumanAI * humanAI, int intValue, int intValue3)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
-  int32_t type = (int32_t)(arg2);
-  uint32_t index = (uint32_t)(arg3);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t type = (int32_t)(intValue);
+  uint32_t index = (uint32_t)(intValue3);
   int32_t * ptrVal1;
   int32_t intValue2;
   uint8_t uintValue3;

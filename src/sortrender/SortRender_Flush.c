@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_Flush
  * Module    : sortrender
- * Signature : void SortRender_Flush(SortTask * t)
+ * Signature : void SortRender_Flush(SortTask * sortTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sortrender.h"
 
-void SortRender_Flush(SortTask * t)
+void SortRender_Flush(SortTask * sortTask)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(sortTask));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t * ptrVal3;

@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Clamp
  * Module    : world
- * Signature : void StationaryGun_Clamp(StatGun * o)
+ * Signature : void StationaryGun_Clamp(StatGun * statGun)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void StationaryGun_Clamp(StatGun * o)
+void StationaryGun_Clamp(StatGun * statGun)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(statGun));
   float floatValue1;
   float floatValue2;
 

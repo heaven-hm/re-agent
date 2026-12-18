@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_ForEachConstant
  * Module    : script
- * Signature : void ParamEnum_ForEachConstant(ParamEnumVisitor * v)
+ * Signature : void ParamEnum_ForEachConstant(ParamEnumVisitor * paramEnumVisitor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void ParamEnum_ForEachConstant(ParamEnumVisitor * v)
+void ParamEnum_ForEachConstant(ParamEnumVisitor * paramEnumVisitor)
 {
-  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramEnumVisitor)))));
   uint32_t symbolTable;
 
   symbolTable = Script_GetSymbolTable();

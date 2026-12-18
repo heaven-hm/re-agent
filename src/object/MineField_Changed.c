@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Changed
  * Module    : object
- * Signature : void MineField_Changed(MineField * m)
+ * Signature : void MineField_Changed(MineField * mineField)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "object.h"
 
-void MineField_Changed(MineField * m)
+void MineField_Changed(MineField * mineField)
 {
-  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
+  rt_native_method_enter(0x0043AD40u, "MineField_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mineField)));
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mineField)))));
   VarString_Bind(((VarString *)igi_ptr((uintptr_t)((matrix + 0x38)))), ((Task *)igi_ptr((uintptr_t)((matrix)))));
   return;
 

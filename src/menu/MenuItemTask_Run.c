@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_Run
  * Module    : menu
- * Signature : void MenuItemTask_Run(MenuItemTask * t)
+ * Signature : void MenuItemTask_Run(MenuItemTask * menuItemTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuItemTask_Run(MenuItemTask * t)
+void MenuItemTask_Run(MenuItemTask * menuItemTask)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(menuItemTask));
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   uint32_t commitEvent;

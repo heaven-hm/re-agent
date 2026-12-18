@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_BuildMasks
  * Module    : object
- * Signature : void DynCube_BuildMasks(Terrain * t, int unk)
+ * Signature : void DynCube_BuildMasks(Terrain * terrain, int unk)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void DynCube_BuildMasks(Terrain * t, int unk)
+void DynCube_BuildMasks(Terrain * terrain, int unk)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terrain));
   int32_t unknownValue = (int32_t)(unk);
   uint32_t * uintPtr1;
   uint32_t uintValue2;

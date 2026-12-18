@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_UseTarget
  * Module    : human
- * Signature : void SoldierPistol_UseTarget(Soldier * h)
+ * Signature : void SoldierPistol_UseTarget(Soldier * soldier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void SoldierPistol_UseTarget(Soldier * h)
+void SoldierPistol_UseTarget(Soldier * soldier)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
   CodePointer * charPtr1;
   int32_t intValue2;
   int32_t byId;

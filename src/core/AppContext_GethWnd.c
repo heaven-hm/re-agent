@@ -17,5 +17,6 @@
 
 uint32_t AppContext_GethWnd(void)
 {
+  rt_native_method_enter(0x0048F0A0u, "AppContext_GethWnd", 0u);
   return globalData_005c8bc4;
 }

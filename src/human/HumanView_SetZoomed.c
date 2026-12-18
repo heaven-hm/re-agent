@@ -18,6 +18,7 @@
 
 void HumanView_SetZoomed(HumanView * view)
 {
+  rt_native_method_enter(0x004659D0u, "HumanView_SetZoomed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)));
   GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
   self->zoomed = 1;
   return;

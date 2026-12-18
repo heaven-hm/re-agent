@@ -3,7 +3,7 @@
  *
  * Name      : Movie_OpenSound
  * Module    : movie
- * Signature : char Movie_OpenSound(Movie * m, const char * arg2)
+ * Signature : char Movie_OpenSound(Movie * movie, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "movie.h"
 
-char Movie_OpenSound(Movie * m, const char * arg2)
+char Movie_OpenSound(Movie * movie, const char * text)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
-  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(movie));
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(text));
   char ready;
   uint32_t hBucket;
   uint32_t hName;

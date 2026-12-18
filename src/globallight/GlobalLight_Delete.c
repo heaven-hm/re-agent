@@ -17,6 +17,7 @@
 
 uint32_t GlobalLight_Delete(void)
 {
+  rt_native_method_enter(0x00528160u, "GlobalLight_Delete", 0u);
   globalData_00a8437c = 0;
   return 0;
 }

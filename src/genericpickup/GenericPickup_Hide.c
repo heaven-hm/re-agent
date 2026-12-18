@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_Hide
  * Module    : genericpickup
- * Signature : void GenericPickup_Hide(GenericPickup * t, void * arg)
+ * Signature : void GenericPickup_Hide(GenericPickup * genericPickup, void * arg)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "genericpickup.h"
 
-void GenericPickup_Hide(GenericPickup * t, void * arg)
+void GenericPickup_Hide(GenericPickup * genericPickup, void * arg)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(genericPickup));
   uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(arg));
   int32_t * ptrVal1;
   uint32_t world;

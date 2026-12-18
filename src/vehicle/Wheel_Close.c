@@ -17,6 +17,7 @@
 
 void Wheel_Close(void)
 {
+  rt_native_method_enter(0x00430940u, "Wheel_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0057bd30));
   return;
 

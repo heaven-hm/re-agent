@@ -18,9 +18,10 @@
 
 void Task_Unlink(Task * task)
 {
+  rt_native_method_enter(0x004015D0u, "Task_Unlink", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
   GuestTask *self = (GuestTask *)igi_ptr((uintptr_t)(task));
   if (self->parent != 0) {
-    List_Remove((Node *)self);
+    List_Remove(((Node *)igi_ptr((uintptr_t)(self))));
   }
   return;
 

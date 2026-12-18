@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_Draw
  * Module    : menu
- * Signature : void ComputerObjectives_Draw(ComputerObjectives * o)
+ * Signature : void ComputerObjectives_Draw(ComputerObjectives * computerObjectives)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerObjectives_Draw(ComputerObjectives * o)
+void ComputerObjectives_Draw(ComputerObjectives * computerObjectives)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(computerObjectives));
   char charValue1;
   int32_t * ptrVal2;
   int32_t mode;

@@ -17,6 +17,7 @@
 
 void Timer_Open(void)
 {
+  rt_native_method_enter(0x00490360u, "Timer_Open", 0u);
   _globalData_005c8e34 = GetTickCount();
   return;
 

@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_GetParams
  * Module    : menu
- * Signature : void MenuFrame_GetParams(void * arg1, void ** arg2)
+ * Signature : void MenuFrame_GetParams(void * dataPtr, void ** dataPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "menu.h"
 
-void MenuFrame_GetParams(void * arg1, void ** arg2)
+void MenuFrame_GetParams(void * dataPtr, void ** dataPtr2)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00422B00u, "MenuFrame_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr2));
   *out = globalData_0057bc10;
   return;
 

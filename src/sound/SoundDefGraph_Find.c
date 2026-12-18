@@ -19,6 +19,7 @@
 
 void SoundDefGraph_Find(SoundDefGraph * soundDef, SoundFindArg * findArg)
 {
+  rt_native_method_enter(0x004EAB30u, "SoundDefGraph_Find", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDef)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(findArg)));
   GuestSoundDefGraph *self = (GuestSoundDefGraph *)igi_ptr((uintptr_t)(soundDef));
   GuestSoundFindArg *arg = (GuestSoundFindArg *)igi_ptr((uintptr_t)(findArg));
 

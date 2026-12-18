@@ -17,6 +17,7 @@
 
 void ParamEnum_InitTypes(void)
 {
+  rt_native_method_enter(0x004F1E30u, "ParamEnum_InitTypes", 0u);
   uint32_t uintValue1;
 
   uintValue1 = Param_Int32();

@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_ClipTriangle
  * Module    : render
- * Signature : void TerrainMesh_ClipTriangle(const TerrainClipVertex * v0, const TerrainClipVertex * v1, const TerrainClipVertex * v2, const double * p0, const double * p1, const double * p2, const double * arg7, const double * arg8, const double * arg9, int arg10, int arg11, int arg12)
+ * Signature : void TerrainMesh_ClipTriangle(const TerrainClipVertex * terrainClipVertex, const TerrainClipVertex * terrainClipVertex2, const TerrainClipVertex * terrainClipVertex3, const double * doublePtr, const double * doublePtr2, const double * doublePtr3, const double * doublePtr4, const double * doublePtr5, const double * doublePtr6, int intValue, int intValue2, int intValue3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "render.h"
 
-void TerrainMesh_ClipTriangle(const TerrainClipVertex * v0, const TerrainClipVertex * v1, const TerrainClipVertex * v2, const double * p0, const double * p1, const double * p2, const double * arg7, const double * arg8, const double * arg9, int arg10, int arg11, int arg12)
+void TerrainMesh_ClipTriangle(const TerrainClipVertex * terrainClipVertex, const TerrainClipVertex * terrainClipVertex2, const TerrainClipVertex * terrainClipVertex3, const double * doublePtr, const double * doublePtr2, const double * doublePtr3, const double * doublePtr4, const double * doublePtr5, const double * doublePtr6, int intValue, int intValue2, int intValue3)
 {
-  uint32_t * vertex0 = (uint32_t *)igi_ptr((uintptr_t)(v0));
-  uint32_t * vertex1 = (uint32_t *)igi_ptr((uintptr_t)(v1));
-  uint32_t * vertex2 = (uint32_t *)igi_ptr((uintptr_t)(v2));
-  uint32_t * point0 = (uint32_t *)igi_ptr((uintptr_t)(p0));
-  uint32_t * point1 = (uint32_t *)igi_ptr((uintptr_t)(p1));
-  uint32_t * point2 = (uint32_t *)igi_ptr((uintptr_t)(p2));
-  uint32_t * uv0 = (uint32_t *)igi_ptr((uintptr_t)(arg7));
-  uint32_t * uv1 = (uint32_t *)igi_ptr((uintptr_t)(arg8));
-  uint32_t * uv2 = (uint32_t *)igi_ptr((uintptr_t)(arg9));
-  uint32_t code0 = (uint32_t)(arg10);
-  uint32_t code1 = (uint32_t)(arg11);
-  uint32_t code2 = (uint32_t)(arg12);
+  uint32_t * vertex0 = (uint32_t *)igi_ptr((uintptr_t)(terrainClipVertex));
+  uint32_t * vertex1 = (uint32_t *)igi_ptr((uintptr_t)(terrainClipVertex2));
+  uint32_t * vertex2 = (uint32_t *)igi_ptr((uintptr_t)(terrainClipVertex3));
+  uint32_t * point0 = (uint32_t *)igi_ptr((uintptr_t)(doublePtr));
+  uint32_t * point1 = (uint32_t *)igi_ptr((uintptr_t)(doublePtr2));
+  uint32_t * point2 = (uint32_t *)igi_ptr((uintptr_t)(doublePtr3));
+  uint32_t * uv0 = (uint32_t *)igi_ptr((uintptr_t)(doublePtr4));
+  uint32_t * uv1 = (uint32_t *)igi_ptr((uintptr_t)(doublePtr5));
+  uint32_t * uv2 = (uint32_t *)igi_ptr((uintptr_t)(doublePtr6));
+  uint32_t code0 = (uint32_t)(intValue);
+  uint32_t code1 = (uint32_t)(intValue2);
+  uint32_t code2 = (uint32_t)(intValue3);
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;

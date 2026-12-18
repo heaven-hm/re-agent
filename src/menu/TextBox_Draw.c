@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Draw
  * Module    : menu
- * Signature : void TextBox_Draw(TextBox * tb)
+ * Signature : void TextBox_Draw(TextBox * textBox2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void TextBox_Draw(TextBox * tb)
+void TextBox_Draw(TextBox * textBox2)
 {
-  double textBox = (double)igi_guest_addr((const void *)(tb));
+  double textBox = (double)igi_guest_addr((const void *)(textBox2));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

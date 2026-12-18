@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_IsMoveCmd
  * Module    : vehicle
- * Signature : int CarAI_IsMoveCmd(int arg1)
+ * Signature : int CarAI_IsMoveCmd(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-int CarAI_IsMoveCmd(int arg1)
+int CarAI_IsMoveCmd(int intValue)
 {
-  int32_t type = (int32_t)(arg1);
+  rt_native_method_enter(0x004258C0u, "CarAI_IsMoveCmd", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t type = (int32_t)(intValue);
   if ((type == 2) || (type == 3)) {
     return (int)(1);
   }

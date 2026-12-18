@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_DieRun
  * Module    : human
- * Signature : void Soldier_DieRun(HumanSM * sm, Human * h)
+ * Signature : void Soldier_DieRun(HumanSM * humanStateMachine, Human * human2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Soldier_DieRun(HumanSM * sm, Human * h)
+void Soldier_DieRun(HumanSM * humanStateMachine, Human * human2)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanStateMachine));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   *(double *)(human + 0x20) = *(double *)(human + 0xd38) + *(double *)(human + 0x20);
   *(double *)(human + 0x28) = *(double *)(human + 0xd40) + *(double *)(human + 0x28);
   *(double *)(human + 0x30) = *(double *)(human + 0xd48) + *(double *)(human + 0x30);

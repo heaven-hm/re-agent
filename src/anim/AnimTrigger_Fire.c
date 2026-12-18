@@ -3,7 +3,7 @@
  *
  * Name      : AnimTrigger_Fire
  * Module    : anim
- * Signature : void AnimTrigger_Fire(int id, void * obj, void * pos)
+ * Signature : void AnimTrigger_Fire(int intValue, void * obj, void * pos)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimTrigger_Fire(int id, void * obj, void * pos)
+void AnimTrigger_Fire(int intValue, void * obj, void * pos)
 {
-  int32_t itemId = (int32_t)(id);
+  int32_t itemId = (int32_t)(intValue);
   uint32_t object = (uint32_t)igi_guest_addr((const void *)(obj));
   uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
   int32_t intValue1;

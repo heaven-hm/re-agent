@@ -18,6 +18,7 @@
 
 void GenericTBA_Use(GenericTBA * tba)
 {
+  rt_native_method_enter(0x004484F0u, "GenericTBA_Use", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tba)));
   GuestGenericTBA *self = (GuestGenericTBA *)igi_ptr((uintptr_t)(tba));
   GuestLevelFlow *levelFlow = (GuestLevelFlow *)igi_ptr((uintptr_t)(globalData_00bc2360));
   self->inUse = 1;

@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Acquire
  * Module    : nodegrid
- * Signature : NodeGrid * NodeGrid_Acquire(Graph * arg1, int arg2, int x, int y)
+ * Signature : NodeGrid * NodeGrid_Acquire(Graph * graph2, int intValue, int intValue2, int intValue3)
  * Evidence  : CFG gate PASS, structural score 0.4, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "nodegrid.h"
 
-NodeGrid * NodeGrid_Acquire(Graph * arg1, int arg2, int x, int y)
+NodeGrid * NodeGrid_Acquire(Graph * graph2, int intValue, int intValue2, int intValue3)
 {
-  int32_t graph = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t nodeId = (int32_t)(arg2);
-  uint32_t coordX = (uint32_t)(x);
-  uint32_t coordY = (uint32_t)(y);
+  int32_t graph = (int32_t)igi_guest_addr((const void *)(graph2));
+  int32_t nodeId = (int32_t)(intValue);
+  uint32_t coordX = (uint32_t)(intValue2);
+  uint32_t coordY = (uint32_t)(intValue3);
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   int32_t node;

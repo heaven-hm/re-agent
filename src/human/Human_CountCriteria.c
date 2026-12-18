@@ -17,6 +17,7 @@
 
 void Human_CountCriteria(void ** msg)
 {
+  rt_native_method_enter(0x00460A70u, "Human_CountCriteria", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   char charValue1;
   int32_t * ptrVal2;

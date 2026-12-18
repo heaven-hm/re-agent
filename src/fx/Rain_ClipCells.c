@@ -3,7 +3,7 @@
  *
  * Name      : Rain_ClipCells
  * Module    : fx
- * Signature : void Rain_ClipCells(Rain * r, double z)
+ * Signature : void Rain_ClipCells(Rain * rain, double doubleValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void Rain_ClipCells(Rain * r, double z)
+void Rain_ClipCells(Rain * rain, double doubleValue)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
-  double coordZ = (double)(z);
+  int32_t result = (int32_t)igi_guest_addr((const void *)(rain));
+  double coordZ = (double)(doubleValue);
   int32_t mode;
   int32_t mode2;
   uint32_t uintValue3;

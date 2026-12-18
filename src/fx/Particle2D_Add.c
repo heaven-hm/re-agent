@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Add
  * Module    : fx
- * Signature : void Particle2D_Add(Particle2DTask * t, const Vec3d * pos, const float * vel, float arg4, float arg5, float arg6, float arg7, int arg8, int arg9)
+ * Signature : void Particle2D_Add(Particle2DTask * particle2DTask, const Vec3d * pos, const float * vel, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue, int intValue3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "fx.h"
 
-void Particle2D_Add(Particle2DTask * t, const Vec3d * pos, const float * vel, float arg4, float arg5, float arg6, float arg7, int arg8, int arg9)
+void Particle2D_Add(Particle2DTask * particle2DTask, const Vec3d * pos, const float * vel, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue, int intValue3)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(particle2DTask));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   uint32_t * velocity = (uint32_t *)igi_ptr((uintptr_t)(vel));
-  uint32_t level = (uint32_t)(arg4);
-  uint32_t spin = (uint32_t)(arg5);
-  uint32_t angle = (uint32_t)(arg6);
-  uint32_t scale = (uint32_t)(arg7);
-  uint32_t delay = (uint32_t)(arg8);
-  int32_t frames = (int32_t)(arg9);
+  uint32_t level = (uint32_t)(floatValue);
+  uint32_t spin = (uint32_t)(floatValue2);
+  uint32_t angle = (uint32_t)(floatValue3);
+  uint32_t scale = (uint32_t)(floatValue4);
+  uint32_t delay = (uint32_t)(intValue);
+  int32_t frames = (int32_t)(intValue3);
   uint32_t * uintPtr1;
   int32_t intValue2;
   uint32_t uintValue3;

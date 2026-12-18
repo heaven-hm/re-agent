@@ -3,7 +3,7 @@
  *
  * Name      : SubLevel_Load
  * Module    : sublevel
- * Signature : void SubLevel_Load(SubLevel * s)
+ * Signature : void SubLevel_Load(SubLevel * subLevel)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "sublevel.h"
 
-void SubLevel_Load(SubLevel * s)
+void SubLevel_Load(SubLevel * subLevel)
 {
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x00488780u, "SubLevel_Load", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(subLevel)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((subLevel)))));
   int32_t open_004B1510;
 
   Task_DeleteChildren(((Task *)igi_ptr((uintptr_t)((text)))));

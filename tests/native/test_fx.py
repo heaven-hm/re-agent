@@ -208,6 +208,10 @@ def test_src_fx_Lightmap_UploadObject(h) -> None:
     check_native_file(h, 0x00525380, "Lightmap_UploadObject", "src/fx/Lightmap_UploadObject.c")
 
 
+def test_src_fx_CubeModifier_Delete(h) -> None:
+    check_native_file(h, 0x0052B4D0, "CubeModifier_Delete", "src/fx/CubeModifier_Delete.c")
+
+
 def test_src_fx_CubeModifier_GetParams(h) -> None:
     check_native_file(h, 0x0052B620, "CubeModifier_GetParams", "src/fx/CubeModifier_GetParams.c")
 

@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Create
  * Module    : render
- * Signature : void Wire_Create(Wire * w)
+ * Signature : void Wire_Create(Wire * wire)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Wire_Create(Wire * w)
+void Wire_Create(Wire * wire)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(wire));
   float floatValue1;
   uint32_t taskList0;
   long double radius;

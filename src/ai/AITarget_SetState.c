@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_SetState
  * Module    : ai
- * Signature : void AITarget_SetState(AITarget * target, HumanAI * ai, int state)
+ * Signature : void AITarget_SetState(AITarget * target, HumanAI * humanAI, int state)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,10 +16,11 @@
 #include "ai.h"
 #include "../us_guest_types.h"
 
-void AITarget_SetState(AITarget * target, HumanAI * ai, int state)
+void AITarget_SetState(AITarget * target, HumanAI * humanAI, int state)
 {
+  rt_native_method_enter(0x004511F0u, "AITarget_SetState", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(target)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)(state));
   GuestAITarget *self = (GuestAITarget *)igi_ptr((uintptr_t)(target));
-  GuestHumanAI *aiView = (GuestHumanAI *)igi_ptr((uintptr_t)(ai));
+  GuestHumanAI *aiView = (GuestHumanAI *)igi_ptr((uintptr_t)(humanAI));
   uint32_t aiHuman = aiView->humanTask;
 
   for (int32_t index = 0; index < self->count; index++) {

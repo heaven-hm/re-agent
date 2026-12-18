@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_InputChannelHandler
  * Module    : human
- * Signature : void HumanPlayer_InputChannelHandler(void * arg1, InputChannelQuery * q)
+ * Signature : void HumanPlayer_InputChannelHandler(void * dataPtr, InputChannelQuery * inputChannelQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "human.h"
 
-void HumanPlayer_InputChannelHandler(void * arg1, InputChannelQuery * q)
+void HumanPlayer_InputChannelHandler(void * dataPtr, InputChannelQuery * inputChannelQuery)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  int32_t * quat = (int32_t *)igi_ptr((uintptr_t)(q));
+  rt_native_method_enter(0x004123F0u, "HumanPlayer_InputChannelHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(inputChannelQuery)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  int32_t * quat = (int32_t *)igi_ptr((uintptr_t)(inputChannelQuery));
   int32_t intValue1;
 
   intValue1 = *quat;

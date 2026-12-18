@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_LoadSubtitles
  * Module    : introscreen
- * Signature : char IntroScreen_LoadSubtitles(void * arg1, const char * arg2)
+ * Signature : char IntroScreen_LoadSubtitles(void * dataPtr, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "introscreen.h"
 
-char IntroScreen_LoadSubtitles(void * arg1, const char * arg2)
+char IntroScreen_LoadSubtitles(void * dataPtr, const char * text)
 {
-  uint32_t movie = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  uint32_t movie = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   int32_t intValue1;
 
   Script_RegisterFunction(string_MovieSubtitle_RegisterFont_00539508,MovieSubtitle_RegisterFont,movie,0);

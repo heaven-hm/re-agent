@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_OpCall
  * Module    : qtask
- * Signature : void QvmAsm_OpCall(int * arg1, QvmAsm * a)
+ * Signature : void QvmAsm_OpCall(int * intPtr, QvmAsm * qvmAsm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void QvmAsm_OpCall(int * arg1, QvmAsm * a)
+void QvmAsm_OpCall(int * intPtr, QvmAsm * qvmAsm)
 {
-  int32_t * size = (int32_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
+  int32_t * size = (int32_t *)igi_ptr((uintptr_t)(intPtr));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(qvmAsm));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

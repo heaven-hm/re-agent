@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Seek
  * Module    : misc
- * Signature : PatrolCommand * PatrolRoute_Seek(PatrolRoute * r, int n)
+ * Signature : PatrolCommand * PatrolRoute_Seek(PatrolRoute * patrolRoute, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-PatrolCommand * PatrolRoute_Seek(PatrolRoute * r, int n)
+PatrolCommand * PatrolRoute_Seek(PatrolRoute * patrolRoute, int intValue)
 {
-  int32_t * result = (int32_t *)igi_ptr((uintptr_t)(r));
-  int32_t num = (int32_t)(n);
+  int32_t * result = (int32_t *)igi_ptr((uintptr_t)(patrolRoute));
+  int32_t num = (int32_t)(intValue);
   int32_t * ptrVal1;
   int32_t type;
   uint32_t * uintPtr3;

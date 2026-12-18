@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Update
  * Module    : render
- * Signature : void Dirlight_Update(Dirlight * dl)
+ * Signature : void Dirlight_Update(Dirlight * dirlight)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Dirlight_Update(Dirlight * dl)
+void Dirlight_Update(Dirlight * dirlight)
 {
-  int32_t delta = (int32_t)igi_guest_addr((const void *)(dl));
+  int32_t delta = (int32_t)igi_guest_addr((const void *)(dirlight));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;

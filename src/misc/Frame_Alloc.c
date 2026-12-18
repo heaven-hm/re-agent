@@ -3,7 +3,7 @@
  *
  * Name      : Frame_Alloc
  * Module    : misc
- * Signature : void * Frame_Alloc(int arg1)
+ * Signature : void * Frame_Alloc(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-void * Frame_Alloc(int arg1)
+void * Frame_Alloc(int intValue)
 {
-  int32_t size = (int32_t)(arg1);
+  rt_native_method_enter(0x00497800u, "Frame_Alloc", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t size = (int32_t)(intValue);
   int32_t intValue1;
   uint32_t uintValue2;
 

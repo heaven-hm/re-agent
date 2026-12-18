@@ -3,7 +3,7 @@
  *
  * Name      : Coll_VerticalHit
  * Module    : physics
- * Signature : int Coll_VerticalHit(CollHit * arg1, CollCursor * c, const Vec3d * p, int up, int arg5, int arg6, int arg7)
+ * Signature : int Coll_VerticalHit(CollHit * collHit, CollCursor * collCursor, const Vec3d * vec3D, int intValue, int intValue2, int intValue3, int intValue5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "physics.h"
 
-int Coll_VerticalHit(CollHit * arg1, CollCursor * c, const Vec3d * p, int up, int arg5, int arg6, int arg7)
+int Coll_VerticalHit(CollHit * collHit, CollCursor * collCursor, const Vec3d * vec3D, int intValue, int intValue2, int intValue3, int intValue5)
 {
-  int32_t out = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
-  double * param = (double *)igi_ptr((uintptr_t)(p));
-  uint32_t upVector = (uint32_t)(up);
-  int32_t range = (int32_t)(arg5);
-  int32_t depth = (int32_t)(arg6);
-  int32_t material = (int32_t)(arg7);
+  int32_t out = (int32_t)igi_guest_addr((const void *)(collHit));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(collCursor));
+  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
+  uint32_t upVector = (uint32_t)(intValue);
+  int32_t range = (int32_t)(intValue2);
+  int32_t depth = (int32_t)(intValue3);
+  int32_t material = (int32_t)(intValue5);
   uint32_t _local_2d8;
   double doubleValue1;
   uint16_t uintValue2;

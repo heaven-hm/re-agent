@@ -3,7 +3,7 @@
  *
  * Name      : MenuButton_Changed
  * Module    : menu
- * Signature : void MenuButton_Changed(MenuButton * mb, void * arg2)
+ * Signature : void MenuButton_Changed(MenuButton * menuButton, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuButton_Changed(MenuButton * mb, void * arg2)
+void MenuButton_Changed(MenuButton * menuButton, void * dataPtr)
 {
-  int32_t messageBox = (int32_t)igi_guest_addr((const void *)(mb));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t messageBox = (int32_t)igi_guest_addr((const void *)(menuButton));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t sprite;
   uint32_t uintValue2;
   uint32_t changedEvent;

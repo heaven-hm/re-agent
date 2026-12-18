@@ -14,11 +14,11 @@ extern "C" {
 #endif
 
 void Mp5sd_Close(void);
-void Mp5sd_Config(void * arg1, WeaponConfigMsg * m);
-void Mp5sd_Create(ZoomGun * g, void * arg2);
+void Mp5sd_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg);
+void Mp5sd_Create(ZoomGun * zoomGun, void * dataPtr);
 void Mp5sd_Open(void);
-void Mp5sd_Unzoom(ZoomGun * g);
-void Mp5sd_Use(ZoomGun * g, WeaponUseMsg * msg);
+void Mp5sd_Unzoom(ZoomGun * zoomGun);
+void Mp5sd_Use(ZoomGun * zoomGun, WeaponUseMsg * msg);
 #ifdef __cplusplus
 }
 #endif

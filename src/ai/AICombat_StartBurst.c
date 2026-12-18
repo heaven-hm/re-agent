@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_StartBurst
  * Module    : ai
- * Signature : void AICombat_StartBurst(HumanAI * ai, char arg2)
+ * Signature : void AICombat_StartBurst(HumanAI * humanAI, char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AICombat_StartBurst(HumanAI * ai, char arg2)
+void AICombat_StartBurst(HumanAI * humanAI, char character)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
-  int32_t half = (int32_t)(arg2);
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t half = (int32_t)(character);
   float floatValue1;
   float floatValue2;
   int32_t intValue3;

@@ -18,6 +18,7 @@
 
 uint32_t BoneObj_GetEvents(uint32_t eventId, int32_t * object)
 {
+  rt_native_method_enter(0x004D3210u, "BoneObj_GetEvents", 2u, (uint64_t)(uint32_t)(eventId), (uint64_t)(uint32_t)igi_guest_addr((const void *)(object)));
   GuestBoneObj *boneObj = (GuestBoneObj *)igi_ptr((uintptr_t)(object));
   GuestSkeleton *skeleton = (GuestSkeleton *)igi_ptr((uintptr_t)(US_SKELETONS_BASE +
                                                                (uint32_t)boneObj->skel * sizeof(GuestSkeleton)));

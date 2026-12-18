@@ -14,16 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
 
-const char * TaskNote_GetText(Task * arg1)
+const char * TaskNote_GetText(Task *task)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  int32_t find;
+  rt_native_method_enter(0x004F1180u, "TaskNote_GetText", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
+  uint32_t note = (uint32_t)igi_guest_addr(TaskNote_Find(task));
 
-  find = TaskNote_Find(((Task *)igi_ptr((uintptr_t)((task)))));
-  if (find == 0) {
-    return ((const char *)igi_ptr((uintptr_t)((&globalData_00567c74))));
+  if (note == 0) {
+    return (const char *)igi_ptr((uintptr_t)US_EMPTY_STRING_ADDR);
   }
-  return (const char *)(((uint8_t *)igi_ptr((uintptr_t)((find + 0xc)))));
-
+  return (const char *)igi_ptr((uintptr_t)(note + 0xcu));
 }

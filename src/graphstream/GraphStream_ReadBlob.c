@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadBlob
  * Module    : graphstream
- * Signature : char GraphStream_ReadBlob(GraphStream * s, void * arg2, int arg3)
+ * Signature : char GraphStream_ReadBlob(GraphStream * graphStream, void * dataPtr, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,24 @@
  */
 #include "graphstream.h"
 
-char GraphStream_ReadBlob(GraphStream * s, void * arg2, int arg3)
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
+char GraphStream_ReadBlob(GraphStream * graphStream, void * dataPtr, int intValue)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t size = (uint32_t)(arg3);
+  rt_native_method_enter(0x004FA9D0u, "GraphStream_ReadBlob", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStream)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)(intValue));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream)))));
+  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t size = (uint32_t)(intValue);
   int32_t intValue1;
-  uint8_t localVar_4 [4];
+  uint32_t frame = src_guest_stack_alloc(8u);
 
   intValue1 = text;
-  GraphStream_ReadByte((GraphStream *)(uintptr_t)(text), (uint8_t *)(uintptr_t)(&text));
-  GraphStream_ReadInt((GraphStream *)(uintptr_t)(intValue1), (int *)(uintptr_t)(localVar_4));
+  GraphStream_ReadByte(((GraphStream *)igi_ptr((uintptr_t)((text)))), ((uint8_t *)igi_ptr((uintptr_t)((frame + 12u)))));
+  GraphStream_ReadInt(((GraphStream *)igi_ptr((uintptr_t)((intValue1)))), ((int *)igi_ptr((uintptr_t)((frame + 4u)))));
   File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4)))));
-  File_Read((File *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4))))), (void *)(uintptr_t)(out), (int)(size));
+  File_Read(((File *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4)))))))), ((void *)igi_ptr((uintptr_t)((out)))), (int)(size));
+  src_guest_stack_free(8u);
   return (char)(1);
 
 }

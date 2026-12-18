@@ -18,6 +18,7 @@
 
 void GuardGenerator_Create(GuardGenerator * generator)
 {
+  rt_native_method_enter(0x00487EB0u, "GuardGenerator_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(generator)));
   GuestGuardGenerator *self = (GuestGuardGenerator *)igi_ptr((uintptr_t)(generator));
   uint32_t generatorAddress = igi_guest_addr(self);
   VarString_Init((VarString *)igi_ptr((uintptr_t)(generatorAddress + (uint32_t)offsetof(GuestGuardGenerator, on))));

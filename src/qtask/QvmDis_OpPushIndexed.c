@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_OpPushIndexed
  * Module    : qtask
- * Signature : void QvmDis_OpPushIndexed(QvmDis * d, QvmImage * vm, int op)
+ * Signature : void QvmDis_OpPushIndexed(QvmDis * qvmDis, QvmImage * qvmImage, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-void QvmDis_OpPushIndexed(QvmDis * d, QvmImage * vm, int op)
+void QvmDis_OpPushIndexed(QvmDis * qvmDis, QvmImage * qvmImage, int intValue)
 {
-  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
-  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
-  int32_t opcode = (int32_t)(op);
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(qvmDis));
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(qvmImage));
+  int32_t opcode = (int32_t)(intValue);
   char charValue1;
   char * text;
   uint32_t uintValue3;

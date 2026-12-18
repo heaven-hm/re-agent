@@ -3,7 +3,7 @@
  *
  * Name      : Param_Three
  * Module    : script
- * Signature : void Param_Three(void * v, int * n)
+ * Signature : void Param_Three(void * dataPtr, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "script.h"
 
-void Param_Three(void * v, int * n)
+void Param_Three(void * dataPtr, int * intPtr)
 {
-  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(n));
+  rt_native_method_enter(0x004EFB00u, "Param_Three", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *num = 3;
   return;
 

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_FlashbangHandler
  * Module    : human
- * Signature : void HumanPlayer_FlashbangHandler(HumanPlayer * h, HumanFlash * e)
+ * Signature : void HumanPlayer_FlashbangHandler(HumanPlayer * humanPlayer, HumanFlash * humanFlash)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_FlashbangHandler(HumanPlayer * h, HumanFlash * e)
+void HumanPlayer_FlashbangHandler(HumanPlayer * humanPlayer, HumanFlash * humanFlash)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(humanFlash));
   double * doublePtr1;
   long double floatValue2;
   double stackDouble_30;

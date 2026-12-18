@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Run
  * Module    : menu
- * Signature : void TypeWriterBox_Run(TypeWriterBox * tw)
+ * Signature : void TypeWriterBox_Run(TypeWriterBox * typeWriterBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Run(TypeWriterBox * tw)
+void TypeWriterBox_Run(TypeWriterBox * typeWriterBox)
 {
-  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(tw));
+  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(typeWriterBox));
   char charValue1;
   int32_t intValue2;
   int32_t intValue3;

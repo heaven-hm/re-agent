@@ -18,6 +18,7 @@
 
 void Qvm_OpPushM(Qvm * qvm)
 {
+  rt_native_method_enter(0x004BE850u, "Qvm_OpPushM", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
   Qvm_PushInt(qvm, -1);
   machine->pc++;

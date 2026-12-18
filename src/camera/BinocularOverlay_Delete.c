@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Delete
  * Module    : camera
- * Signature : void BinocularOverlay_Delete(BinocularOverlay * ov)
+ * Signature : void BinocularOverlay_Delete(BinocularOverlay * binocularOverlay)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_Delete(BinocularOverlay * ov)
+void BinocularOverlay_Delete(BinocularOverlay * binocularOverlay)
 {
-  int32_t overlap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ov)))));
+  rt_native_method_enter(0x004713C0u, "BinocularOverlay_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(binocularOverlay)));
+  int32_t overlap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((binocularOverlay)))));
   Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x20)))))))));
   Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x34)))))))));
   Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x24)))))))));

@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_ClipWindow
  * Module    : d3d
- * Signature : void Direct3D_ClipWindow(ClipRect * r)
+ * Signature : void Direct3D_ClipWindow(ClipRect * clipRect)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "d3d.h"
 
-void Direct3D_ClipWindow(ClipRect * r)
+void Direct3D_ClipWindow(ClipRect * clipRect)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(clipRect));
   uint32_t errorString;
   int32_t intValue2;
   float * floatPtr3;

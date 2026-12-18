@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Activate
  * Module    : world
- * Signature : void AlarmControl_Activate(AlarmControl * a)
+ * Signature : void AlarmControl_Activate(AlarmControl * alarmControl)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void AlarmControl_Activate(AlarmControl * a)
+void AlarmControl_Activate(AlarmControl * alarmControl)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(alarmControl));
   uint16_t type;
   int32_t activateEvent;
   uint8_t stackBytes_c0 [64];

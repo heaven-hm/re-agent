@@ -17,5 +17,6 @@
 
 uint8_t Human_GetPunchEvent(void)
 {
+  rt_native_method_enter(0x00460C40u, "Human_GetPunchEvent", 0u);
   return globalData_0053f317;
 }

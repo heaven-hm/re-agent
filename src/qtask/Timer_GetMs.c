@@ -17,6 +17,7 @@
 
 int32_t Timer_GetMs(void)
 {
+  rt_native_method_enter(0x00490370u, "Timer_GetMs", 0u);
   DWORD DVar1;
 
   DVar1 = GetTickCount();

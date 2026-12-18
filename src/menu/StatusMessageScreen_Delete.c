@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Delete
  * Module    : menu
- * Signature : void StatusMessageScreen_Delete(StatusMessageScreen * s)
+ * Signature : void StatusMessageScreen_Delete(StatusMessageScreen * statusMessageScreen)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_Delete(StatusMessageScreen * s)
+void StatusMessageScreen_Delete(StatusMessageScreen * statusMessageScreen)
 {
-  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x00486010u, "StatusMessageScreen_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statusMessageScreen)));
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statusMessageScreen)))));
   StatusMessageScreen_Clear(text);
   return;
 

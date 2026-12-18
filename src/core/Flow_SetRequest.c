@@ -18,6 +18,7 @@
 
 void Flow_SetRequest(int event)
 {
+  rt_native_method_enter(0x004028A0u, "Flow_SetRequest", 1u, (uint64_t)(uint32_t)(event));
   GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)globalData_00567c8c);
   flow->request = event;
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Precedence
  * Module    : script
- * Signature : int Expr_Precedence(int op)
+ * Signature : int Expr_Precedence(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "script.h"
 
-int Expr_Precedence(int op)
+int Expr_Precedence(int intValue)
 {
-  uint32_t opcode = (uint32_t)(op);
+  rt_native_method_enter(0x004BA3D0u, "Expr_Precedence", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t opcode = (uint32_t)(intValue);
   switch(opcode) {
   case 1:
   case 2:

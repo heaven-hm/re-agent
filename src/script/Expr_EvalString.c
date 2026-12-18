@@ -3,7 +3,7 @@
  *
  * Name      : Expr_EvalString
  * Module    : script
- * Signature : char * Expr_EvalString(Expr * e, char * buf, int arg3)
+ * Signature : char * Expr_EvalString(Expr * expr, char * buf, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.429, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-char * Expr_EvalString(Expr * e, char * buf, int arg3)
+char * Expr_EvalString(Expr * expr, char * buf, int intValue)
 {
-  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(e));
+  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(expr));
   char * buffer = (char *)igi_ptr((uintptr_t)(buf));
-  int32_t size = (int32_t)(arg3);
+  int32_t size = (int32_t)(intValue);
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t uintValue3;

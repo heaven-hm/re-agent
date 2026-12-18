@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Find
  * Module    : script
- * Signature : int Regex_Find(int * arg1, int * arg2, int * arg3, const char * arg4, const char * str, int arg6)
+ * Signature : int Regex_Find(int * intPtr, int * intPtr2, int * intPtr3, const char * text2, const char * str, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "script.h"
 
-int Regex_Find(int * arg1, int * arg2, int * arg3, const char * arg4, const char * str, int arg6)
+int Regex_Find(int * intPtr, int * intPtr2, int * intPtr3, const char * text2, const char * str, int intValue)
 {
-  uint32_t start = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t end = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  uint32_t groups = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
-  uint32_t pattern = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg4)))));
+  rt_native_method_enter(0x004B0850u, "Regex_Find", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(str)), (uint64_t)(uint32_t)(intValue));
+  uint32_t start = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr)))));
+  uint32_t end = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr2)))));
+  uint32_t groups = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr3)))));
+  uint32_t pattern = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text2)))));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((str)))));
-  uint32_t nocase = (uint32_t)(arg6);
+  uint32_t nocase = (uint32_t)(intValue);
   int32_t intValue1;
   uint32_t uintValue2;
 

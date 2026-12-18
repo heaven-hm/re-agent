@@ -3,7 +3,7 @@
  *
  * Name      : Missile_SteerNone
  * Module    : vehicle
- * Signature : void Missile_SteerNone(Missile * m)
+ * Signature : void Missile_SteerNone(Missile * missile)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-void Missile_SteerNone(Missile * m)
+void Missile_SteerNone(Missile * missile)
 {
-  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
+  rt_native_method_enter(0x00428910u, "Missile_SteerNone", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(missile)));
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((missile)))));
   *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x734)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x73c)))) = 0;
   return;

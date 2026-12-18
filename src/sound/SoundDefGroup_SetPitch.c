@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_SetPitch
  * Module    : sound
- * Signature : void SoundDefGroup_SetPitch(SoundDefGroup * g, void * arg2)
+ * Signature : void SoundDefGroup_SetPitch(SoundDefGroup * soundDefGroup, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefGroup_SetPitch(SoundDefGroup * g, void * arg2)
+void SoundDefGroup_SetPitch(SoundDefGroup * soundDefGroup, void * dataPtr)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(soundDefGroup));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t * ptrVal1;
   uint32_t setPitchEvent;
   uint32_t * uintPtr3;

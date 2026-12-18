@@ -20,6 +20,7 @@
 
 const char * TaskType_GetName(uint16_t type)
 {
+  rt_native_method_enter(0x00401B90u, "TaskType_GetName", 1u, (uint64_t)(uint32_t)(type));
   GuestTaskTypeEntry *entry = (GuestTaskTypeEntry *)igi_ptr((uintptr_t)(TASK_TYPE_BASE + (uint32_t)(type & 0xffffu) * sizeof(GuestTaskTypeEntry)));
   return (const char *)igi_ptr((uintptr_t)(entry->name));
 }

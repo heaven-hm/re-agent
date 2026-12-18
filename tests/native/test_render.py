@@ -84,8 +84,16 @@ def test_src_render_MeshBatch_Add(h) -> None:
     check_native_file(h, 0x0049B430, "MeshBatch_Add", "src/render/MeshBatch_Add.c")
 
 
+def test_src_render_RenderMode_Create(h) -> None:
+    check_native_file(h, 0x004B0E00, "RenderMode_Create", "src/render/RenderMode_Create.c")
+
+
 def test_src_render_RenderMode_Delete(h) -> None:
     check_native_file(h, 0x004B0E50, "RenderMode_Delete", "src/render/RenderMode_Delete.c")
+
+
+def test_src_render_RenderMode_CreateMethod(h) -> None:
+    check_native_file(h, 0x004B0E70, "RenderMode_CreateMethod", "src/render/RenderMode_CreateMethod.c")
 
 
 def test_src_render_RenderMode_DeleteMethod(h) -> None:
@@ -338,6 +346,10 @@ def test_src_render_QVertex_ShutdownDriver(h) -> None:
 
 def test_src_render_OffscreenBuffer_DeAllocTexture(h) -> None:
     check_native_file(h, 0x0050BE70, "OffscreenBuffer_DeAllocTexture", "src/render/OffscreenBuffer_DeAllocTexture.c")
+
+
+def test_src_render_OffscreenBuffer_DeAllocPalette(h) -> None:
+    check_native_file(h, 0x0050BF10, "OffscreenBuffer_DeAllocPalette", "src/render/OffscreenBuffer_DeAllocPalette.c")
 
 
 def test_src_render_OffscreenBufferSprite_Draw(h) -> None:

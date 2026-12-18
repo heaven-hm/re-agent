@@ -3,7 +3,7 @@
  *
  * Name      : ParamCursor_Need
  * Module    : script
- * Signature : void ParamCursor_Need(ParamCursor * c, int arg2)
+ * Signature : void ParamCursor_Need(ParamCursor * paramCursor, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "script.h"
 
-void ParamCursor_Need(ParamCursor * c, int arg2)
+void ParamCursor_Need(ParamCursor * paramCursor, int intValue)
 {
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
-  int32_t count2 = (int32_t)(arg2);
+  rt_native_method_enter(0x004F1C20u, "ParamCursor_Need", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramCursor)), (uint64_t)(uint32_t)(intValue));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
+  int32_t count2 = (int32_t)(intValue);
   int32_t intValue1;
   int32_t arg;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetHumanCameraInfoHandler
  * Module    : human
- * Signature : void Human_GetHumanCameraInfoHandler(Human * h, HumanCameraInfo * arg2)
+ * Signature : void Human_GetHumanCameraInfoHandler(Human * human2, HumanCameraInfo * humanCameraInfo)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Human_GetHumanCameraInfoHandler(Human * h, HumanCameraInfo * arg2)
+void Human_GetHumanCameraInfoHandler(Human * human2, HumanCameraInfo * humanCameraInfo)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(humanCameraInfo));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;

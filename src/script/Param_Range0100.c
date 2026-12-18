@@ -17,6 +17,7 @@
 
 ParamRange * Param_Range0100(void)
 {
+  rt_native_method_enter(0x004F1CB0u, "Param_Range0100", 0u);
   _globalData_00a76be8 = 0;
   _globalData_00a76bec = 0x42c80000;
   return ((ParamRange *)igi_ptr((uintptr_t)((&globalData_00a76be8))));

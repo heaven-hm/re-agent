@@ -3,7 +3,7 @@
  *
  * Name      : GunFlame_RenderHandler
  * Module    : weapon
- * Signature : void GunFlame_RenderHandler(GunPart * p, char * arg2)
+ * Signature : void GunFlame_RenderHandler(GunPart * gunPart, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void GunFlame_RenderHandler(GunPart * p, char * arg2)
+void GunFlame_RenderHandler(GunPart * gunPart, char * text)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
-  int32_t frame = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(gunPart));
+  int32_t frame = (int32_t)igi_guest_addr((const void *)(text));
   int32_t frame2;
   uint32_t random2;
   int32_t intValue3;

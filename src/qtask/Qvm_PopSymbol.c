@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopSymbol
  * Module    : qtask
- * Signature : int Qvm_PopSymbol(Qvm * vm, ScriptSymbol ** arg2)
+ * Signature : int Qvm_PopSymbol(Qvm * qvm, ScriptSymbol ** scriptSymbolPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-int Qvm_PopSymbol(Qvm * vm, ScriptSymbol ** arg2)
+int Qvm_PopSymbol(Qvm * qvm, ScriptSymbol ** scriptSymbolPtr)
 {
-  char * virtualMachine = (char *)igi_ptr((uintptr_t)(vm));
-  uint32_t out = (uint32_t)igi_guest_addr((const void *)(arg2));
+  char * virtualMachine = (char *)igi_ptr((uintptr_t)(qvm));
+  uint32_t out = (uint32_t)igi_guest_addr((const void *)(scriptSymbolPtr));
   char charValue1;
   uint32_t uintValue2;
   int32_t symbol;

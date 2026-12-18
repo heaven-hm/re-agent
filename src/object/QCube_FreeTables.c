@@ -17,6 +17,7 @@
 
 void QCube_FreeTables(void)
 {
+  rt_native_method_enter(0x004E5EA0u, "QCube_FreeTables", 0u);
   TaskEvent_Free(globalData_00b015c8);
   globalData_00b015c8 = 0xff;
   return;

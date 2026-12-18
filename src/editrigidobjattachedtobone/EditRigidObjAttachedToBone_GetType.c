@@ -17,5 +17,6 @@
 
 uint16_t EditRigidObjAttachedToBone_GetType(void)
 {
+  rt_native_method_enter(0x00504DB0u, "EditRigidObjAttachedToBone_GetType", 0u);
   return globalData_00ba8084;
 }

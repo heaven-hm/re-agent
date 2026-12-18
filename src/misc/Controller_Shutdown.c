@@ -17,6 +17,7 @@
 
 void Controller_Shutdown(void)
 {
+  rt_native_method_enter(0x00507E80u, "Controller_Shutdown", 0u);
   TaskEvent_Free(globalData_00a7b254);
   return;
 

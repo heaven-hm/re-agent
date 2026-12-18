@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Run
  * Module    : anim
- * Signature : void BoneMagicObj_Run(BoneMagicObj * o)
+ * Signature : void BoneMagicObj_Run(BoneMagicObj * boneMagicObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_Run(BoneMagicObj * o)
+void BoneMagicObj_Run(BoneMagicObj * boneMagicObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(boneMagicObj));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t uintValue3;

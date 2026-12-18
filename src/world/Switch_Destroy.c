@@ -18,6 +18,7 @@
 
 void Switch_Destroy(Switch * switchObj)
 {
+  rt_native_method_enter(0x00445840u, "Switch_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(switchObj)));
   GuestSwitch *self = (GuestSwitch *)igi_ptr((uintptr_t)(switchObj));
   if (self->destroyable != '\0') {
     self->isDestroyed = 1;

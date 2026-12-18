@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_Draw
  * Module    : cursor
- * Signature : void Cursor_Draw(Cursor * c)
+ * Signature : void Cursor_Draw(Cursor * cursor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "cursor.h"
 
-void Cursor_Draw(Cursor * c)
+void Cursor_Draw(Cursor * cursor)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(cursor));
   if (*(int32_t *)(count + 0x34) != 0) {
     Draw_Sprite((const Sprite *)(uintptr_t)(*(int32_t *)(count + 0x34)), (float)((float)(*(int32_t *)(count + 0x2c) + *(int32_t *)(count + 0x24))), (float)((float)(*(int32_t *)(count + 0x30) + *(int32_t *)(count + 0x28))), (float)(0x43000000), (float)(0x43000000), (float)(0x43000000), (int)(0), (int)(0), (int)(0));
   }

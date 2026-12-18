@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateLadder
  * Module    : human
- * Signature : void HumanPlayer_UpdateLadder(HumanPlayer * h)
+ * Signature : void HumanPlayer_UpdateLadder(HumanPlayer * humanPlayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayer_UpdateLadder(HumanPlayer * h)
+void HumanPlayer_UpdateLadder(HumanPlayer * humanPlayer)
 {
-  double human = (double)igi_guest_addr((const void *)(h));
+  double human = (double)igi_guest_addr((const void *)(humanPlayer));
   float floatValue1;
   int32_t climbObject;
   CodePointer * charPtr3;

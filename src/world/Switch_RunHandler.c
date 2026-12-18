@@ -3,7 +3,7 @@
  *
  * Name      : Switch_RunHandler
  * Module    : world
- * Signature : void Switch_RunHandler(Switch * s)
+ * Signature : void Switch_RunHandler(Switch * switch2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Switch_RunHandler(Switch * s)
+void Switch_RunHandler(Switch * switch2)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(switch2));
   uint8_t uintValue1;
   int32_t * ptrVal2;
   char expr;

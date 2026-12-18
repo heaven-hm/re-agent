@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Draw
  * Module    : modelviewbox
- * Signature : void ModelViewBox_Draw(ModelViewBox * mv)
+ * Signature : void ModelViewBox_Draw(ModelViewBox * modelViewBox)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "modelviewbox.h"
 
-void ModelViewBox_Draw(ModelViewBox * mv)
+void ModelViewBox_Draw(ModelViewBox * modelViewBox)
 {
-  double moveValue = (double)igi_guest_addr((const void *)(mv));
+  double moveValue = (double)igi_guest_addr((const void *)(modelViewBox));
   int32_t intValue1;
   uint16_t type;
   int32_t fade;

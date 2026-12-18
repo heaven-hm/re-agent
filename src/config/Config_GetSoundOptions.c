@@ -17,6 +17,7 @@
 
 SoundOptions * Config_GetSoundOptions(void)
 {
+  rt_native_method_enter(0x00404A70u, "Config_GetSoundOptions", 0u);
   return ((SoundOptions *)igi_ptr((uintptr_t)((&globalData_00bc25ac + globalData_00bc2384 * 0x564))));
 
 }

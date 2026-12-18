@@ -17,5 +17,6 @@
 
 uint32_t Param_Real32x3(void)
 {
+  rt_native_method_enter(0x004F0F60u, "Param_Real32x3", 0u);
   return globalData_00a70c68;
 }

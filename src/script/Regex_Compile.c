@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Compile
  * Module    : script
- * Signature : int Regex_Compile(RegexState * arg1, char * arg2, const char * arg3)
+ * Signature : int Regex_Compile(RegexState * regexState, char * text, const char * text2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-int Regex_Compile(RegexState * arg1, char * arg2, const char * arg3)
+int Regex_Compile(RegexState * regexState, char * text, const char * text2)
 {
-  int32_t * prog = (int32_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t * classes = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  uint32_t pattern = (uint32_t)igi_guest_addr((const void *)(arg3));
+  int32_t * prog = (int32_t *)igi_ptr((uintptr_t)(regexState));
+  int32_t * classes = (int32_t *)igi_ptr((uintptr_t)(text));
+  uint32_t pattern = (uint32_t)igi_guest_addr((const void *)(text2));
   char charValue1;
   char charValue2;
   int32_t intValue3;

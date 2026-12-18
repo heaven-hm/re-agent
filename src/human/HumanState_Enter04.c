@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter04
  * Module    : human
- * Signature : void HumanState_Enter04(HumanPlayerSM * sm, HumanPlayer * p)
+ * Signature : void HumanState_Enter04(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanState_Enter04(HumanPlayerSM * sm, HumanPlayer * p)
+void HumanState_Enter04(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t param2 = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
+  int32_t param2 = (int32_t)igi_guest_addr((const void *)(humanPlayer));
   int32_t intValue1;
   long double phase;
   long double length;

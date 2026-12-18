@@ -18,6 +18,7 @@
 
 void StationaryGun_Release(StatGun * gun)
 {
+  rt_native_method_enter(0x00475340u, "StationaryGun_Release", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)));
   GuestStatGun *self = (GuestStatGun *)igi_ptr((uintptr_t)(gun));
   GuestHuman *user = (GuestHuman *)igi_ptr((uintptr_t)(self->user));
   HumanView_ClearCamOverride((HumanView *)igi_ptr((uintptr_t)(user->view)));

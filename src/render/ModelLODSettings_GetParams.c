@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettings_GetParams
  * Module    : render
- * Signature : void ModelLODSettings_GetParams(ModelLODSettings * s, void ** arg2)
+ * Signature : void ModelLODSettings_GetParams(ModelLODSettings * modelLODSettings, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "render.h"
 
-void ModelLODSettings_GetParams(ModelLODSettings * s, void ** arg2)
+void ModelLODSettings_GetParams(ModelLODSettings * modelLODSettings, void ** dataPtr)
 {
-  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004EDBF0u, "ModelLODSettings_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modelLODSettings)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelLODSettings)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_00a5efcc;
   return;
 

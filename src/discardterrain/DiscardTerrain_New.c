@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_New
  * Module    : discardterrain
- * Signature : DiscardTerrain * DiscardTerrain_New(void * arg1, const Vec3d * pos, int arg3)
+ * Signature : DiscardTerrain * DiscardTerrain_New(void * dataPtr, const Vec3d * pos, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "discardterrain.h"
 
-DiscardTerrain * DiscardTerrain_New(void * arg1, const Vec3d * pos, int arg3)
+DiscardTerrain * DiscardTerrain_New(void * dataPtr, const Vec3d * pos, int intValue)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  uint32_t shift = (uint32_t)(arg3);
+  uint32_t shift = (uint32_t)(intValue);
   char mode;
   uint16_t extraOutVar;
   int32_t intValue2;

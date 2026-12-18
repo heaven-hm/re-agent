@@ -3,7 +3,7 @@
  *
  * Name      : Door_DrawIcon
  * Module    : world
- * Signature : void Door_DrawIcon(Door * d, char ** arg2)
+ * Signature : void Door_DrawIcon(Door * door, char ** text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "world.h"
 
-void Door_DrawIcon(Door * d, char ** arg2)
+void Door_DrawIcon(Door * door, char ** text)
 {
-  int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((d)))));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00446CE0u, "Door_DrawIcon", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(door)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((door)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(text));
   int32_t intValue1;
   int32_t intValue2;
 

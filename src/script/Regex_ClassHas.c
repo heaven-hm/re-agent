@@ -3,7 +3,7 @@
  *
  * Name      : Regex_ClassHas
  * Module    : script
- * Signature : int Regex_ClassHas(int c, const char * arg2, int arg3)
+ * Signature : int Regex_ClassHas(int intValue, const char * text, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "script.h"
 
-int Regex_ClassHas(int c, const char * arg2, int arg3)
+int Regex_ClassHas(int intValue, const char * text, int intValue2)
 {
-  int32_t count = (int32_t)(c);
-  int32_t classes = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  int32_t index = (int32_t)(arg3);
+  rt_native_method_enter(0x004B0670u, "Regex_ClassHas", 3u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(intValue2));
+  int32_t count = (int32_t)(intValue);
+  int32_t classes = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  int32_t index = (int32_t)(intValue2);
   return (int)((int32_t)*((char *)igi_ptr((uintptr_t)((index * 0x100 + count + classes)))));
 
 }

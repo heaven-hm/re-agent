@@ -17,5 +17,6 @@
 
 uint32_t Param_EnumInt32(void)
 {
+  rt_native_method_enter(0x004F1E00u, "Param_EnumInt32", 0u);
   return globalData_0054e160;
 }

@@ -157,7 +157,9 @@ static int check(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
     mem_state_restore(heap_snap);
     *c = c0;
     g_native_decline = fn;
+    g_native_allow_guest_ref = 1;
     uint64_t rr = rt_call_indirect(c, fn, esp, ecx, eax);
+    g_native_allow_guest_ref = 0;
     g_native_decline = saved_decline;
     checking = 0;
 

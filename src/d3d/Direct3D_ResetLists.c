@@ -17,6 +17,7 @@
 
 void Direct3D_ResetLists(void)
 {
+  rt_native_method_enter(0x004946D0u, "Direct3D_ResetLists", 0u);
   *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bcade8 + 4)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bcad7c + 4)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bcadac + 4)))) = 0xffffffff;

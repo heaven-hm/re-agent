@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_RunHandler
  * Module    : cursor
- * Signature : void Cursor_RunHandler(Cursor * c)
+ * Signature : void Cursor_RunHandler(Cursor * cursor)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "cursor.h"
 
-void Cursor_RunHandler(Cursor * c)
+void Cursor_RunHandler(Cursor * cursor)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(cursor));
   float floatValue1;
   int32_t fullscreen;
   int32_t mode;

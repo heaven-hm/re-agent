@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_RemoveSymbols
  * Module    : anim
- * Signature : void AnimTask_RemoveSymbols(AnimTask * t)
+ * Signature : void AnimTask_RemoveSymbols(AnimTask * animTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimTask_RemoveSymbols(AnimTask * t)
+void AnimTask_RemoveSymbols(AnimTask * animTask)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(animTask));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

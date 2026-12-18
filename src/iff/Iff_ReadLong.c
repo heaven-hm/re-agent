@@ -17,5 +17,6 @@
 
 uint32_t Iff_ReadLong(uint8_t * param)
 {
+  rt_native_method_enter(0x005179D0u, "Iff_ReadLong", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param)));
   return ((uint32_t)(((uint64_t)(((uint32_t)(((uint64_t)(((uint16_t)(((uint64_t)(*param) << 8) | ((uint64_t)(param[1]) & 0xFFULL)))) << 8) | ((uint64_t)(param[2]) & 0xFFULL)))) << 8) | ((uint64_t)(param[3]) & 0xFFULL)));
 }

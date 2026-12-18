@@ -17,5 +17,6 @@
 
 uint16_t Lensflare_GetType(void)
 {
+  rt_native_method_enter(0x00521030u, "Lensflare_GetType", 0u);
   return globalData_00a83894;
 }

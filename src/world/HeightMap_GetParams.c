@@ -17,6 +17,7 @@
 
 void HeightMap_GetParams(HeightMap * heightMap, void ** outParams)
 {
+  rt_native_method_enter(0x00507400u, "HeightMap_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heightMap)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outParams)));
   uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
   (void)heightMap;
   *out = globalData_00a7b244;

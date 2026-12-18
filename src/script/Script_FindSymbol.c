@@ -3,7 +3,7 @@
  *
  * Name      : Script_FindSymbol
  * Module    : script
- * Signature : const char * Script_FindSymbol(const char * arg1, ScriptSymbol ** arg2)
+ * Signature : const char * Script_FindSymbol(const char * text, ScriptSymbol ** scriptSymbolPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-const char * Script_FindSymbol(const char * arg1, ScriptSymbol ** arg2)
+const char * Script_FindSymbol(const char * text, ScriptSymbol ** scriptSymbolPtr)
 {
-  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptSymbolPtr)))));
   SymbolTable_Lookup((SymbolTable *)(uintptr_t)(globalData_00a43e88), (void **)(uintptr_t)(out), (const char *)(uintptr_t)(name));
   return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 

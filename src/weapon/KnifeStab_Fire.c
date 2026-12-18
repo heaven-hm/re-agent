@@ -3,7 +3,7 @@
  *
  * Name      : KnifeStab_Fire
  * Module    : weapon
- * Signature : void KnifeStab_Fire(void * t, FireArgs * f)
+ * Signature : void KnifeStab_Fire(void * dataPtr, FireArgs * fireArgs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void KnifeStab_Fire(void * t, FireArgs * f)
+void KnifeStab_Fire(void * dataPtr, FireArgs * fireArgs)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
-  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(fireArgs));
   int32_t intValue1;
   int32_t intValue2;
   float stackFloat_4;

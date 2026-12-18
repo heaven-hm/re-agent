@@ -17,6 +17,7 @@
 
 uint32_t DebugText_VPrintf(uint32_t format, uint32_t argList)
 {
+  rt_native_method_enter(0x004E7C00u, "DebugText_VPrintf", 2u, (uint64_t)(uint32_t)(format), (uint64_t)(uint32_t)(argList));
   if (globalData_00a5ea75 != '\0') {
     TextWin_VPrintf(globalData_00a5ebd0,format,argList);
   }

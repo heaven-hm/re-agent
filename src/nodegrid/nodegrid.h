@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-NodeGrid * NodeGrid_Acquire(Graph * arg1, int arg2, int x, int y);
-NodeGrid * NodeGrid_Find(int arg1, int arg2);
-void NodeGrid_GetSize(int * w, int * h, Graph * arg3, int arg4);
-NodeGrid * NodeGrid_Place(int * arg1, int * arg2, double * arg3, Graph * arg4, int arg5, const double * pos);
-void NodeGrid_Release(NodeGrid * g, int x, int y);
-void NodeGrid_Stamp(NodeGrid * g, int x, int y, char arg4);
+NodeGrid * NodeGrid_Acquire(Graph * graph2, int intValue, int intValue2, int intValue3);
+NodeGrid * NodeGrid_Find(int intValue, int intValue2);
+void NodeGrid_GetSize(int * intPtr, int * intPtr2, Graph * graph2, int intValue);
+NodeGrid * NodeGrid_Place(int * intPtr, int * intPtr2, double * doublePtr, Graph * graph2, int intValue, const double * pos);
+void NodeGrid_Release(NodeGrid * nodeGrid, int intValue, int intValue2);
+void NodeGrid_Stamp(NodeGrid * nodeGrid, int intValue, int intValue4, char character);
 #ifdef __cplusplus
 }
 #endif

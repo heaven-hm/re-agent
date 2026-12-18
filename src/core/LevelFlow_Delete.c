@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_Delete
  * Module    : core
- * Signature : void LevelFlow_Delete(LevelFlow * lf)
+ * Signature : void LevelFlow_Delete(LevelFlow * levelFlow)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void LevelFlow_Delete(LevelFlow * lf)
+void LevelFlow_Delete(LevelFlow * levelFlow)
 {
-  int32_t left = (int32_t)igi_guest_addr((const void *)(lf));
+  int32_t left = (int32_t)igi_guest_addr((const void *)(levelFlow));
   int32_t deactivateEvent;
 
   globalData_00bc2360 = 0;

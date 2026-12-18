@@ -3,7 +3,7 @@
  *
  * Name      : GunPart_MoveHandler
  * Module    : weapon
- * Signature : void GunPart_MoveHandler(GunPart * p, PartMoveArg * msg)
+ * Signature : void GunPart_MoveHandler(GunPart * gunPart, PartMoveArg * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void GunPart_MoveHandler(GunPart * p, PartMoveArg * msg)
+void GunPart_MoveHandler(GunPart * gunPart, PartMoveArg * msg)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(gunPart));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
   double doubleValue2;

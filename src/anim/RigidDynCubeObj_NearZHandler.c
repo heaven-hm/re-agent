@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_NearZHandler
  * Module    : anim
- * Signature : void RigidDynCubeObj_NearZHandler(RigidDynCubeObj * obj, NearZArg * arg2)
+ * Signature : void RigidDynCubeObj_NearZHandler(RigidDynCubeObj * obj, NearZArg * nearZArg)
  * Evidence  : CFG gate FAIL, structural score 0.333, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_NearZHandler(RigidDynCubeObj * obj, NearZArg * arg2)
+void RigidDynCubeObj_NearZHandler(RigidDynCubeObj * obj, NearZArg * nearZArg)
 {
   int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(nearZArg));
   float floatValue1;
   int32_t * ptrVal2;
   float floatValue3;

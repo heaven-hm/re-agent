@@ -18,6 +18,7 @@
 
 void StationaryGun_Detect(StatGun * gun, DetectMsg * message)
 {
+  rt_native_method_enter(0x004752B0u, "StationaryGun_Detect", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(message)));
   GuestStatGun *self = (GuestStatGun *)igi_ptr((uintptr_t)(gun));
   GuestDetectMsg *msg = (GuestDetectMsg *)igi_ptr((uintptr_t)(message));
   uint32_t gunAddress = (uint32_t)igi_guest_addr(self);

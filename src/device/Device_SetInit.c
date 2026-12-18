@@ -3,7 +3,7 @@
  *
  * Name      : Device_SetInit
  * Module    : device
- * Signature : void Device_SetInit(int arg1, void * fn)
+ * Signature : void Device_SetInit(int intValue, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "device.h"
 
-void Device_SetInit(int arg1, void * fn)
+void Device_SetInit(int intValue, void * dataPtr)
 {
-  int32_t dev = (int32_t)(arg1);
-  uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fn)))));
+  rt_native_method_enter(0x004B1BE0u, "Device_SetInit", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t dev = (int32_t)(intValue);
+  uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   (&globalData_009436b0)[dev * 0x23] = callback;
   return;
 

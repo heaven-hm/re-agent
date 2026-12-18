@@ -17,6 +17,7 @@
 
 void SplineCache_Reset(void)
 {
+  rt_native_method_enter(0x0049A340u, "SplineCache_Reset", 0u);
   globalData_00720558 = 0;
   return;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Run
  * Module    : world
- * Signature : void Fence_Run(Fence * f)
+ * Signature : void Fence_Run(Fence * fence)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Fence_Run(Fence * f)
+void Fence_Run(Fence * fence)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(fence));
   int32_t * ptrVal1;
   float floatValue2;
   char expr;

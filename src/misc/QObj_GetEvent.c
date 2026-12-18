@@ -17,5 +17,6 @@
 
 uint8_t QObj_GetEvent(void)
 {
+  rt_native_method_enter(0x004D97E0u, "QObj_GetEvent", 0u);
   return globalData_0054863a;
 }

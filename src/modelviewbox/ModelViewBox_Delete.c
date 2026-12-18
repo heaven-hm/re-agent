@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Delete
  * Module    : modelviewbox
- * Signature : void ModelViewBox_Delete(ModelViewBox * mv)
+ * Signature : void ModelViewBox_Delete(ModelViewBox * modelViewBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "modelviewbox.h"
 
-void ModelViewBox_Delete(ModelViewBox * mv)
+void ModelViewBox_Delete(ModelViewBox * modelViewBox)
 {
-  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(mv));
+  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(modelViewBox));
   int32_t deactivateEvent;
 
   Task_Delete((Task *)(uintptr_t)(*(uint32_t *)(moveValue + 0xc4)));

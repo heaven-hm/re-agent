@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_ParseDef
  * Module    : vehicle
- * Signature : void Rotor_ParseDef(void * arg1, DefParseArg * a)
+ * Signature : void Rotor_ParseDef(void * dataPtr, DefParseArg * defParseArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Rotor_ParseDef(void * arg1, DefParseArg * a)
+void Rotor_ParseDef(void * dataPtr, DefParseArg * defParseArg)
 {
-  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(defParseArg));
   int32_t intValue1;
   uint8_t * uintPtr2;
   int32_t intValue3;

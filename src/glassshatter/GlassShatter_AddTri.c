@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_AddTri
  * Module    : glassshatter
- * Signature : void GlassShatter_AddTri(float * a, float * b, float * c)
+ * Signature : void GlassShatter_AddTri(float * floatPtr, float * floatPtr2, float * floatPtr3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "glassshatter.h"
 
-void GlassShatter_AddTri(float * a, float * b, float * c)
+void GlassShatter_AddTri(float * floatPtr, float * floatPtr2, float * floatPtr3)
 {
-  float * valueA = (float *)igi_ptr((uintptr_t)(a));
-  float * valueB = (float *)igi_ptr((uintptr_t)(b));
-  float * count = (float *)igi_ptr((uintptr_t)(c));
+  float * valueA = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * valueB = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * count = (float *)igi_ptr((uintptr_t)(floatPtr3));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;

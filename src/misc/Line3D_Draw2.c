@@ -3,7 +3,7 @@
  *
  * Name      : Line3D_Draw2
  * Module    : misc
- * Signature : void Line3D_Draw2(const Vec3d * a, const Vec3d * b, const float * ca, float aa, const float * cb, float ab)
+ * Signature : void Line3D_Draw2(const Vec3d * vec3D, const Vec3d * vec3D2, const float * floatPtr, float floatValue, const float * floatPtr2, float floatValue2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-void Line3D_Draw2(const Vec3d * a, const Vec3d * b, const float * ca, float aa, const float * cb, float ab)
+void Line3D_Draw2(const Vec3d * vec3D, const Vec3d * vec3D2, const float * floatPtr, float floatValue, const float * floatPtr2, float floatValue2)
 {
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
-  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(b));
-  uint32_t * camera = (uint32_t *)igi_ptr((uintptr_t)(ca));
-  double angleAlpha = (double)(aa);
-  uint32_t * callback = (uint32_t *)igi_ptr((uintptr_t)(cb));
-  double angleBeta = (double)(ab);
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
+  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(vec3D2));
+  uint32_t * camera = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  double angleAlpha = (double)(floatValue);
+  uint32_t * callback = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));
+  double angleBeta = (double)(floatValue2);
   double doubleValue1;
   int32_t intValue2;
   double * doublePtr3;

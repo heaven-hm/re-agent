@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Deactivate
  * Module    : menu
- * Signature : void ControlsMenu_Deactivate(ControlsMenu * cm)
+ * Signature : void ControlsMenu_Deactivate(ControlsMenu * controlsMenu)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Deactivate(ControlsMenu * cm)
+void ControlsMenu_Deactivate(ControlsMenu * controlsMenu)
 {
-  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(controlsMenu));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

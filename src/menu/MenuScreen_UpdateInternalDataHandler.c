@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_UpdateInternalDataHandler
  * Module    : menu
- * Signature : void MenuScreen_UpdateInternalDataHandler(MenuScreen * ms, void * arg2)
+ * Signature : void MenuScreen_UpdateInternalDataHandler(MenuScreen * menuScreen, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuScreen_UpdateInternalDataHandler(MenuScreen * ms, void * arg2)
+void MenuScreen_UpdateInternalDataHandler(MenuScreen * menuScreen, void * dataPtr)
 {
-  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(ms));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(menuScreen));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t pic;
   int32_t uSA;
   uint32_t changedEvent;

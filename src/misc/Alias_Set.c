@@ -14,78 +14,25 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
+#include "../us_guest_types.h"
 
-void Alias_Set(const char * arg1, const char * arg2)
+void Alias_Set(const char *name, const char *path)
 {
-  char * name = (char *)igi_ptr((uintptr_t)(arg1));
-  char * path = (char *)igi_ptr((uintptr_t)(arg2));
-  char charValue1;
-  int32_t find;
-  int32_t intValue3;
-  int32_t * ptrVal4;
-  uint32_t uintValue5;
-  uint32_t uintValue6;
-  char * charPtr7;
-  char * entryOffset;
+  rt_native_method_enter(0x004B12F0u, "Alias_Set", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(path)));
+  GuestFileAlias *aliases = (GuestFileAlias *)igi_ptr((uintptr_t)US_FILE_ALIASES_BASE);
+  int device = Device_Find(((char *)igi_ptr((uintptr_t)(path))));
+  int aliasIndex;
 
-  find = Device_Find(path);
-  if (find != 0) {
-    Alias_Remove((const char *)(uintptr_t)(name));
-    intValue3 = 0;
-    ptrVal4 = &globalData_009423c0;
-    while (*ptrVal4 != 0) {
-      ptrVal4 = ptrVal4 + 0x25;
-      intValue3 = intValue3 + 1;
-      if (0x94363f < (int32_t)ptrVal4) {
-        return;
-      }
-    }
-    uintValue5 = 0xffffffff;
-    do {
-      charPtr7 = name;
-      if (uintValue5 == 0) break;
-      uintValue5 = uintValue5 - 1;
-      charPtr7 = name + 1;
-      charValue1 = *name;
-      name = charPtr7;
-    } while (charValue1 != '\0');
-    uintValue5 = ~uintValue5;
-    charPtr7 = charPtr7 + -uintValue5;
-    entryOffset = &globalData_00942330 + intValue3 * 0x94;
-    for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
-      *((uint32_t *)igi_ptr((uintptr_t)(entryOffset))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr7)));
-      charPtr7 = charPtr7 + 4;
-      entryOffset = entryOffset + 4;
-    }
-    for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
-      *entryOffset = *charPtr7;
-      charPtr7 = charPtr7 + 1;
-      entryOffset = entryOffset + 1;
-    }
-    uintValue5 = 0xffffffff;
-    do {
-      charPtr7 = path;
-      if (uintValue5 == 0) break;
-      uintValue5 = uintValue5 - 1;
-      charPtr7 = path + 1;
-      charValue1 = *path;
-      path = charPtr7;
-    } while (charValue1 != '\0');
-    uintValue5 = ~uintValue5;
-    charPtr7 = charPtr7 + -uintValue5;
-    entryOffset = &globalData_00942340 + intValue3 * 0x94;
-    for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
-      *((uint32_t *)igi_ptr((uintptr_t)(entryOffset))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr7)));
-      charPtr7 = charPtr7 + 4;
-      entryOffset = entryOffset + 4;
-    }
-    for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
-      *entryOffset = *charPtr7;
-      charPtr7 = charPtr7 + 1;
-      entryOffset = entryOffset + 1;
-    }
-    (&globalData_009423c0)[intValue3 * 0x25] = find;
+  if (device == 0) {
+    return;
   }
-  return;
-
+  Alias_Remove(name);
+  for (aliasIndex = 0; aliasIndex < (int)US_FILE_ALIAS_MAX; aliasIndex++) {
+    if (aliases[aliasIndex].device == 0) {
+      memcpy(aliases[aliasIndex].name, name, strlen(name) + 1);
+      memcpy(aliases[aliasIndex].path, path, strlen(path) + 1);
+      aliases[aliasIndex].device = device;
+      return;
+    }
+  }
 }

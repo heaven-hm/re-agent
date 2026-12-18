@@ -17,6 +17,7 @@
 
 int Offscreen_Open(void)
 {
+  rt_native_method_enter(0x00498230u, "Offscreen_Open", 0u);
   int32_t intValue1;
   uint32_t * uintPtr2;
 

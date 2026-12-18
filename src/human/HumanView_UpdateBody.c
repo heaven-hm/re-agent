@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_UpdateBody
  * Module    : human
- * Signature : void HumanView_UpdateBody(HumanView * v, Human * h)
+ * Signature : void HumanView_UpdateBody(HumanView * humanView, Human * human2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanView_UpdateBody(HumanView * v, Human * h)
+void HumanView_UpdateBody(HumanView * humanView, Human * human2)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
-  double human = (double)igi_guest_addr((const void *)(h));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
+  double human = (double)igi_guest_addr((const void *)(human2));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;

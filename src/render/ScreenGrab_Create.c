@@ -3,7 +3,7 @@
  *
  * Name      : ScreenGrab_Create
  * Module    : render
- * Signature : void ScreenGrab_Create(ScreenGrab * g)
+ * Signature : void ScreenGrab_Create(ScreenGrab * screenGrab)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "render.h"
 
-void ScreenGrab_Create(ScreenGrab * g)
+void ScreenGrab_Create(ScreenGrab * screenGrab)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  rt_native_method_enter(0x004EE530u, "ScreenGrab_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(screenGrab)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((screenGrab)))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x20)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0x24)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0x25)))) = 0;

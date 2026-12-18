@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_LookAt
  * Module    : human
- * Signature : void HumanCamera_LookAt(Matrix * arg1, const Vec3d * arg2, const Vec3d * to)
+ * Signature : void HumanCamera_LookAt(Matrix * matrix, const Vec3d * vec3D, const Vec3d * vec3D2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanCamera_LookAt(Matrix * arg1, const Vec3d * arg2, const Vec3d * to)
+void HumanCamera_LookAt(Matrix * matrix, const Vec3d * vec3D, const Vec3d * vec3D2)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  double * from = (double *)igi_ptr((uintptr_t)(arg2));
-  double * targetOffset = (double *)igi_ptr((uintptr_t)(to));
+  float * out = (float *)igi_ptr((uintptr_t)(matrix));
+  double * from = (double *)igi_ptr((uintptr_t)(vec3D));
+  double * targetOffset = (double *)igi_ptr((uintptr_t)(vec3D2));
   float floatValue1;
   float floatValue2;
   float floatValue3;

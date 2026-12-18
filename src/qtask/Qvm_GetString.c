@@ -18,6 +18,7 @@
 
 char * Qvm_GetString(QvmStrings * tablePtr, int index)
 {
+  rt_native_method_enter(0x004BEC40u, "Qvm_GetString", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tablePtr)), (uint64_t)(uint32_t)(index));
   GuestQvmStrings *table = (GuestQvmStrings *)igi_ptr((uintptr_t)(tablePtr));
   int32_t *offsets;
   int32_t offset;

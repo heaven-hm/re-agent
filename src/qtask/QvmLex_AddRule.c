@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_AddRule
  * Module    : qtask
- * Signature : void QvmLex_AddRule(List * arg1, const char * arg2, int id, int arg4)
+ * Signature : void QvmLex_AddRule(List * list, const char * text, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "qtask.h"
 
-void QvmLex_AddRule(List * arg1, const char * arg2, int id, int arg4)
+void QvmLex_AddRule(List * list, const char * text, int intValue, int intValue2)
 {
-  uint32_t rules = (uint32_t)igi_guest_addr((const void *)(arg1));
-  char * pattern = (char *)igi_ptr((uintptr_t)(arg2));
-  uint32_t itemId = (uint32_t)(id);
-  uint32_t accept = (uint32_t)(arg4);
+  uint32_t rules = (uint32_t)igi_guest_addr((const void *)(list));
+  char * pattern = (char *)igi_ptr((uintptr_t)(text));
+  uint32_t itemId = (uint32_t)(intValue);
+  uint32_t accept = (uint32_t)(intValue2);
   char charValue1;
   uint32_t * alloc;
   int32_t intValue3;

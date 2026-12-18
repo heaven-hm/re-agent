@@ -3,7 +3,7 @@
  *
  * Name      : Config_Write
  * Module    : config
- * Signature : void Config_Write(const char * arg1)
+ * Signature : void Config_Write(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "config.h"
 
-void Config_Write(const char * arg1)
+void Config_Write(const char * text)
 {
-  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  rt_native_method_enter(0x00405BD0u, "Config_Write", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   int32_t open_004B1510;
   int32_t intValue2;
 

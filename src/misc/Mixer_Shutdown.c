@@ -17,6 +17,7 @@
 
 void Mixer_Shutdown(void)
 {
+  rt_native_method_enter(0x00495B50u, "Mixer_Shutdown", 0u);
   uint32_t * uintPtr1;
   int32_t intValue2;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Rudder_ParseDef
  * Module    : misc
- * Signature : void Rudder_ParseDef(void * t, ParseArg * a)
+ * Signature : void Rudder_ParseDef(void * dataPtr, ParseArg * parseArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Rudder_ParseDef(void * t, ParseArg * a)
+void Rudder_ParseDef(void * dataPtr, ParseArg * parseArg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
-  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(parseArg));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t argInt;

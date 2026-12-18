@@ -3,7 +3,7 @@
  *
  * Name      : MovieSubtitle_RegisterText
  * Module    : misc
- * Signature : ScriptValue * MovieSubtitle_RegisterText(ScriptValue * arg1, void * arg2, void * arg3)
+ * Signature : ScriptValue * MovieSubtitle_RegisterText(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-ScriptValue * MovieSubtitle_RegisterText(ScriptValue * arg1, void * arg2, void * arg3)
+ScriptValue * MovieSubtitle_RegisterText(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t movie = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
+  uint32_t movie = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
   int32_t intValue1;
   uint8_t ** uintPtrPtr2;
   long double argReal;

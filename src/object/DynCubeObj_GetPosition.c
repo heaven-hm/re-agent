@@ -17,5 +17,6 @@
 
 int32_t DynCubeObj_GetPosition(int32_t object)
 {
+  rt_native_method_enter(0x004C3440u, "DynCubeObj_GetPosition", 1u, (uint64_t)(uint32_t)(object));
   return object + 0x20;
 }

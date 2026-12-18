@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_WatchKiller
  * Module    : human
- * Signature : void HumanCamera_WatchKiller(HumanCamera * c)
+ * Signature : void HumanCamera_WatchKiller(HumanCamera * humanCamera)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanCamera_WatchKiller(HumanCamera * c)
+void HumanCamera_WatchKiller(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
   long double floatValue1;
   uint32_t event8;
   int32_t intValue3;

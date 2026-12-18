@@ -3,7 +3,7 @@
  *
  * Name      : Asm_AddName
  * Module    : asm
- * Signature : int Asm_AddName(QvmAsm * a, const char * arg2)
+ * Signature : int Asm_AddName(QvmAsm * qvmAsm, const char * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "asm.h"
 
-int Asm_AddName(QvmAsm * a, const char * arg2)
+int Asm_AddName(QvmAsm * qvmAsm, const char * text)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(qvmAsm));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint8_t byteValue1;
   uint32_t * uintPtr2;
   uint8_t * bytePtr3;

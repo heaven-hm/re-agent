@@ -3,7 +3,7 @@
  *
  * Name      : Text_GetWidth
  * Module    : menu
- * Signature : int Text_GetWidth(Text * t)
+ * Signature : int Text_GetWidth(Text * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-int Text_GetWidth(Text * t)
+int Text_GetWidth(Text * text)
 {
-  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
+  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(text));
   Grid_Width(((Grid *)igi_ptr((uintptr_t)((*task)))));
   return (int)(0);
 

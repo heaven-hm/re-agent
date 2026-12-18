@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_Init
  * Module    : qtask
- * Signature : void QvmLex_Init(QvmLexer * arg1, List * arg2, QvmReader * arg3)
+ * Signature : void QvmLex_Init(QvmLexer * qvmLexer, List * list, QvmReader * qvmReader)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "qtask.h"
 
-void QvmLex_Init(QvmLexer * arg1, List * arg2, QvmReader * arg3)
+void QvmLex_Init(QvmLexer * qvmLexer, List * list, QvmReader * qvmReader)
 {
-  uint32_t * lex = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t rules = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  uint32_t reader = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
+  rt_native_method_enter(0x004C0720u, "QvmLex_Init", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvmLexer)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvmReader)));
+  uint32_t * lex = (uint32_t *)igi_ptr((uintptr_t)(qvmLexer));
+  uint32_t rules = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list)))));
+  uint32_t reader = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmReader)))));
   *lex = rules;
   lex[1] = reader;
   lex[4] = lex + 2;

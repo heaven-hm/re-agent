@@ -17,6 +17,7 @@
 
 uint32_t StatusMessageScreen_Clear(int32_t text)
 {
+  rt_native_method_enter(0x004868D0u, "StatusMessageScreen_Clear", 1u, (uint64_t)(uint32_t)(text));
   int32_t intValue1;
   char * charPtr2;
 

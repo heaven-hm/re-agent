@@ -18,6 +18,7 @@
 
 void ConditionalContainer_Create(ConditionalContainer * container)
 {
+  rt_native_method_enter(0x004874A0u, "ConditionalContainer_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(container)));
   GuestConditionalContainer *self = (GuestConditionalContainer *)igi_ptr((uintptr_t)(container));
   uint32_t containerAddress = igi_guest_addr(self);
   VarString_Init((VarString *)igi_ptr((uintptr_t)(containerAddress + (uint32_t)offsetof(GuestConditionalContainer, cond))));

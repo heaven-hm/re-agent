@@ -18,6 +18,7 @@
 
 Camera * Viewport_GetCurrentCamera(void)
 {
+  rt_native_method_enter(0x004E81F0u, "Viewport_GetCurrentCamera", 0u);
   GuestViewport *current = (GuestViewport *)igi_ptr((uintptr_t)(globalData_00a5ec68));
   return (Camera *)igi_ptr(current->camera);
 

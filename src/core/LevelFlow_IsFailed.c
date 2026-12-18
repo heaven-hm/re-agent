@@ -17,6 +17,7 @@
 
 char LevelFlow_IsFailed(void)
 {
+  rt_native_method_enter(0x00489460u, "LevelFlow_IsFailed", 0u);
   if (globalData_00bc2360 == 0) {
     return (char)(0);
   }

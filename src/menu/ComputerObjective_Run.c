@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Run
  * Module    : menu
- * Signature : void ComputerObjective_Run(ComputerObjective * c)
+ * Signature : void ComputerObjective_Run(ComputerObjective * computerObjective)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerObjective_Run(ComputerObjective * c)
+void ComputerObjective_Run(ComputerObjective * computerObjective)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(computerObjective));
   char expr;
   int32_t intValue2;
   int32_t * ptrVal3;

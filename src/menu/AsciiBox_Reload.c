@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Reload
  * Module    : menu
- * Signature : void AsciiBox_Reload(AsciiBox * ab)
+ * Signature : void AsciiBox_Reload(AsciiBox * asciiBox)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void AsciiBox_Reload(AsciiBox * ab)
+void AsciiBox_Reload(AsciiBox * asciiBox)
 {
-  int32_t angleBeta = (int32_t)igi_guest_addr((const void *)(ab));
+  int32_t angleBeta = (int32_t)igi_guest_addr((const void *)(asciiBox));
   int32_t * ptrVal1;
   int32_t updateTextEvent;
   int32_t size;

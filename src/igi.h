@@ -57,6 +57,10 @@ static inline uint32_t igi_guest_addr(const void *pointer) {
     return (uint32_t)(uintptr_t)pointer;
 }
 
+/* Per-entry logging hook called at the start of every active recovered C11 function.
+ * The definition lives in runtime/src/main.c and follows [logging] native_methods. */
+void rt_native_method_enter(uint32_t addr, const char *name, unsigned arg_count, ...);
+
 #include "globals.h"
 #include "typed_globals.h"
 #if defined(_WIN32)

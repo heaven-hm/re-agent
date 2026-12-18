@@ -3,7 +3,7 @@
  *
  * Name      : Heli_GetControlInfo
  * Module    : vehicle
- * Signature : void Heli_GetControlInfo(Heli * h, int * arg2)
+ * Signature : void Heli_GetControlInfo(Heli * heli, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "vehicle.h"
 
-void Heli_GetControlInfo(Heli * h, int * arg2)
+void Heli_GetControlInfo(Heli * heli, int * intPtr)
 {
-  uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00432BE0u, "Heli_GetControlInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t intValue1;
 
   intValue1 = *arg;

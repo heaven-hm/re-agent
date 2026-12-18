@@ -17,6 +17,7 @@
 
 Flow * Flow_Get(void)
 {
+  rt_native_method_enter(0x00402880u, "Flow_Get", 0u);
   return ((Flow *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00567c8c)))));
 
 }

@@ -18,6 +18,7 @@
 
 void BinocularHolder_Create(BinocularHolder * holder)
 {
+  rt_native_method_enter(0x00471310u, "BinocularHolder_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(holder)));
   GuestBinocularHolder *self = (GuestBinocularHolder *)igi_ptr((uintptr_t)(holder));
   uint32_t holderAddress = igi_guest_addr(self);
   self->isActive = 0;

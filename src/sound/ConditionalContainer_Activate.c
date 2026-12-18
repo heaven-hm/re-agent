@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Activate
  * Module    : sound
- * Signature : void ConditionalContainer_Activate(ConditionalContainer * c)
+ * Signature : void ConditionalContainer_Activate(ConditionalContainer * conditionalContainer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void ConditionalContainer_Activate(ConditionalContainer * c)
+void ConditionalContainer_Activate(ConditionalContainer * conditionalContainer)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(conditionalContainer));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

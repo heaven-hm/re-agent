@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_Run
  * Module    : graphnode
- * Signature : void GraphNode_Run(GraphNodeTask * n)
+ * Signature : void GraphNode_Run(GraphNodeTask * graphNodeTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "graphnode.h"
 
-void GraphNode_Run(GraphNodeTask * n)
+void GraphNode_Run(GraphNodeTask * graphNodeTask)
 {
-  uint32_t num = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  rt_native_method_enter(0x005188C0u, "GraphNode_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphNodeTask)));
+  uint32_t num = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNodeTask)))));
   Task_Delete(((Task *)igi_ptr((uintptr_t)((num)))));
   return;
 

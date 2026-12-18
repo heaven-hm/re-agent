@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_ReadArgs
  * Module    : anim
- * Signature : void BoneMagicObj_ReadArgs(BoneMagicObj * o, BoneScriptArgs * a)
+ * Signature : void BoneMagicObj_ReadArgs(BoneMagicObj * boneMagicObj, BoneScriptArgs * boneScriptArgs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_ReadArgs(BoneMagicObj * o, BoneScriptArgs * a)
+void BoneMagicObj_ReadArgs(BoneMagicObj * boneMagicObj, BoneScriptArgs * boneScriptArgs)
 {
-  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
+  rt_native_method_enter(0x00531CD0u, "BoneMagicObj_ReadArgs", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(boneMagicObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(boneScriptArgs)));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((boneMagicObj)))));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(boneScriptArgs));
   int32_t intValue1;
   uint16_t * uintPtr2;
   uint16_t argInt;

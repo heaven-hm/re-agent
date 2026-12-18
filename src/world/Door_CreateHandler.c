@@ -3,7 +3,7 @@
  *
  * Name      : Door_CreateHandler
  * Module    : world
- * Signature : void Door_CreateHandler(Door * d)
+ * Signature : void Door_CreateHandler(Door * door)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Door_CreateHandler(Door * d)
+void Door_CreateHandler(Door * door)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(door));
   float floatValue1;
   uint32_t taskList0;
   uint8_t * uintPtr3;
@@ -27,7 +27,7 @@ void Door_CreateHandler(Door * d)
   long double radius;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(d));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(door));
   taskList0 = Game_GetWorld(data,0);
   RigidDynCubeObj_Init(taskList0);
   *(uint32_t *)(data + 0xf8) = 0;

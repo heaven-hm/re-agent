@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_Use
  * Module    : ladder
- * Signature : void Ladder_Use(Ladder * l, UseQuery * q)
+ * Signature : void Ladder_Use(Ladder * ladder, UseQuery * useQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ladder.h"
 
-void Ladder_Use(Ladder * l, UseQuery * q)
+void Ladder_Use(Ladder * ladder, UseQuery * useQuery)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
-  int32_t * quat = (int32_t *)igi_ptr((uintptr_t)(q));
+  int32_t length = (int32_t)igi_guest_addr((const void *)(ladder));
+  int32_t * quat = (int32_t *)igi_ptr((uintptr_t)(useQuery));
   int32_t intValue1;
   double doubleValue2;
   double doubleValue3;

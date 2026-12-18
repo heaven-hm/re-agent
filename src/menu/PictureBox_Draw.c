@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Draw
  * Module    : menu
- * Signature : void PictureBox_Draw(PictureBox * pb)
+ * Signature : void PictureBox_Draw(PictureBox * pictureBox)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void PictureBox_Draw(PictureBox * pb)
+void PictureBox_Draw(PictureBox * pictureBox)
 {
-  double progressBar = (double)igi_guest_addr((const void *)(pb));
+  double progressBar = (double)igi_guest_addr((const void *)(pictureBox));
   float floatValue1;
   float floatValue2;
   float floatValue3;

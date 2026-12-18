@@ -3,7 +3,7 @@
  *
  * Name      : LineFilter_Render
  * Module    : misc
- * Signature : void LineFilter_Render(LineFilter * t)
+ * Signature : void LineFilter_Render(LineFilter * lineFilter)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void LineFilter_Render(LineFilter * t)
+void LineFilter_Render(LineFilter * lineFilter)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(lineFilter));
   uint32_t unique0x0000a400;
   float floatValue1;
   int32_t intValue2;

@@ -3,7 +3,7 @@
  *
  * Name      : Expr_EvalInt
  * Module    : script
- * Signature : int Expr_EvalInt(Expr * e)
+ * Signature : int Expr_EvalInt(Expr * expr)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-int Expr_EvalInt(Expr * e)
+int Expr_EvalInt(Expr * expr)
 {
-  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(e));
+  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(expr));
   char * charPtr1;
   int32_t * ptrVal2;
   uint8_t byteValue3;

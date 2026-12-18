@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_Skip
  * Module    : graphstream
- * Signature : void GraphStream_Skip(GraphStream * s, int arg2)
+ * Signature : void GraphStream_Skip(GraphStream * graphStream, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graphstream.h"
 
-void GraphStream_Skip(GraphStream * s, int arg2)
+void GraphStream_Skip(GraphStream * graphStream, int intValue)
 {
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
-  uint32_t count = (uint32_t)(arg2);
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(graphStream));
+  uint32_t count = (uint32_t)(intValue);
   uint32_t uintValue1;
   int32_t intValue2;
   uint32_t inECX;

@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_DrawInfo
  * Module    : anim
- * Signature : void AnimCam_DrawInfo(AnimCam * c)
+ * Signature : void AnimCam_DrawInfo(AnimCam * animCam)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimCam_DrawInfo(AnimCam * c)
+void AnimCam_DrawInfo(AnimCam * animCam)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(animCam));
   uint8_t * uintPtr1;
   char charValue2;
   uint32_t localVar_4;

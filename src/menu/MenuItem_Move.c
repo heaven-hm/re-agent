@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_Move
  * Module    : menu
- * Signature : int MenuItem_Move(Task * arg1, int dir)
+ * Signature : int MenuItem_Move(Task * task, int dir)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-int MenuItem_Move(Task * arg1, int dir)
+int MenuItem_Move(Task * task, int dir)
 {
-  uint32_t panel = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t panel = (uint32_t)igi_guest_addr((const void *)(task));
   int32_t direction = (int32_t)(dir);
   int32_t selected;
   int32_t selected2;

@@ -3,7 +3,7 @@
  *
  * Name      : Human_DeleteHandler
  * Module    : human
- * Signature : void Human_DeleteHandler(Human * h)
+ * Signature : void Human_DeleteHandler(Human * human2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-void Human_DeleteHandler(Human * h)
+void Human_DeleteHandler(Human * human2)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   uint32_t taskList3;
   int32_t deactivateEvent;
   int32_t * ptrVal3;
 
   taskList3 = Game_GetTaskList3();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(h));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(human2));
   QTaskList_Remove((QTaskList *)(uintptr_t)(globalData_005bdc24), (void *)(uintptr_t)(human));
   AIDetection_Remove((void *)(uintptr_t)(human));
   HumanCamera_RemoveHuman((Task *)(uintptr_t)(human));

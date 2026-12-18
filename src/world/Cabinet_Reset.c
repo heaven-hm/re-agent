@@ -18,6 +18,7 @@
 
 void Cabinet_Reset(Cabinet * cabinet)
 {
+  rt_native_method_enter(0x00444BA0u, "Cabinet_Reset", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cabinet)));
   GuestCabinet *self = (GuestCabinet *)igi_ptr((uintptr_t)(cabinet));
   self->reset = 1;
   self->moving = 1;

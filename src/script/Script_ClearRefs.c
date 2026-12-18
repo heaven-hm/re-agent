@@ -3,7 +3,7 @@
  *
  * Name      : Script_ClearRefs
  * Module    : script
- * Signature : void Script_ClearRefs(ScriptSymbol * arg1)
+ * Signature : void Script_ClearRefs(ScriptSymbol * scriptSymbol)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void Script_ClearRefs(ScriptSymbol * arg1)
+void Script_ClearRefs(ScriptSymbol * scriptSymbol)
 {
-  int32_t sym = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t sym = (int32_t)igi_guest_addr((const void *)(scriptSymbol));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

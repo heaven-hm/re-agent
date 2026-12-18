@@ -3,7 +3,7 @@
  *
  * Name      : Portal_GetScreenRect
  * Module    : misc
- * Signature : int Portal_GetScreenRect(Sector * s, int arg2, int k, float * arg4, float * arg5, float * arg6, float * arg7)
+ * Signature : int Portal_GetScreenRect(Sector * sector, int intValue, int intValue3, float * floatPtr, float * floatPtr2, float * floatPtr3, float * floatPtr4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "misc.h"
 
-int Portal_GetScreenRect(Sector * s, int arg2, int k, float * arg4, float * arg5, float * arg6, float * arg7)
+int Portal_GetScreenRect(Sector * sector, int intValue, int intValue3, float * floatPtr, float * floatPtr2, float * floatPtr3, float * floatPtr4)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t lod = (int32_t)(arg2);
-  int32_t itemIndex = (int32_t)(k);
-  float * clipMin = (float *)igi_ptr((uintptr_t)(arg4));
-  float * clipMax = (float *)igi_ptr((uintptr_t)(arg5));
-  float * outMin = (float *)igi_ptr((uintptr_t)(arg6));
-  float * outMax = (float *)igi_ptr((uintptr_t)(arg7));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(sector));
+  int32_t lod = (int32_t)(intValue);
+  int32_t itemIndex = (int32_t)(intValue3);
+  float * clipMin = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * clipMax = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * outMin = (float *)igi_ptr((uintptr_t)(floatPtr3));
+  float * outMax = (float *)igi_ptr((uintptr_t)(floatPtr4));
   float floatValue1;
   int32_t intValue2;
   int32_t entryOffset;

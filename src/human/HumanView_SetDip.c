@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SetDip
  * Module    : human
- * Signature : void HumanView_SetDip(HumanView * v, float arg2)
+ * Signature : void HumanView_SetDip(HumanView * humanView, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanView_SetDip(HumanView * v, float arg2)
+void HumanView_SetDip(HumanView * humanView, float floatValue)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
-  uint32_t dip = (uint32_t)(arg2);
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
+  uint32_t dip = (uint32_t)(floatValue);
   *(uint32_t *)(vector + 0x1c4) = dip;
   *(uint32_t *)(vector + 0x1c8) = 0;
   return;

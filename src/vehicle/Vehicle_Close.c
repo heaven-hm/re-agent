@@ -17,6 +17,7 @@
 
 void Vehicle_Close(void)
 {
+  rt_native_method_enter(0x004F45B0u, "Vehicle_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0054e200));
   AreaActivate_RemoveCriteria(globalData_00a76c48);
   TaskEvent_Free(globalData_0054e202);

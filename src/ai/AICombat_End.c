@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_End
  * Module    : ai
- * Signature : void AICombat_End(HumanAI * ai)
+ * Signature : void AICombat_End(HumanAI * humanAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AICombat_End(HumanAI * ai)
+void AICombat_End(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   char charValue1;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3aa8)))) != 0) {

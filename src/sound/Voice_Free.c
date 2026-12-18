@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Free
  * Module    : sound
- * Signature : void Voice_Free(Voice * v)
+ * Signature : void Voice_Free(Voice * voice)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void Voice_Free(Voice * v)
+void Voice_Free(Voice * voice)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(voice));
   if (globalData_006840e9 != '\0') {
     (**(CodePointer **)(**(int32_t **)(vector + 0x10) + 8))(*(int32_t **)(vector + 0x10));
     if ((*(uint8_t *)(vector + 8) & 4) != 0) {

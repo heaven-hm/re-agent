@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawLines
  * Module    : fx
- * Signature : void BackgroundFX_DrawLines(BgLines * l, BgTransform * t)
+ * Signature : void BackgroundFX_DrawLines(BgLines * bgLines, BgTransform * bgTransform)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawLines(BgLines * l, BgTransform * t)
+void BackgroundFX_DrawLines(BgLines * bgLines, BgTransform * bgTransform)
 {
-  int32_t * length = (int32_t *)igi_ptr((uintptr_t)(l));
-  float * task = (float *)igi_ptr((uintptr_t)(t));
+  int32_t * length = (int32_t *)igi_ptr((uintptr_t)(bgLines));
+  float * task = (float *)igi_ptr((uintptr_t)(bgTransform));
   uint32_t * uintPtr1;
   int32_t intValue2;
   float * floatPtr3;

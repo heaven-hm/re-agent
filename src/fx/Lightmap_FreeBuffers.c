@@ -17,6 +17,7 @@
 
 void Lightmap_FreeBuffers(void)
 {
+  rt_native_method_enter(0x00521040u, "Lightmap_FreeBuffers", 0u);
   if (globalData_00a839d0 != 0) {
     Mem_Free(((void *)igi_ptr((uintptr_t)((globalData_00a839d0)))));
     globalData_00a839d0 = 0;

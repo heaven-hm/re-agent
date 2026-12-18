@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Write
  * Module    : sound
- * Signature : void SoundDefSound_Write(SoundDefSound * s, SoundWriteArg * a)
+ * Signature : void SoundDefSound_Write(SoundDefSound * soundDefSound, SoundWriteArg * soundWriteArg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefSound_Write(SoundDefSound * s, SoundWriteArg * a)
+void SoundDefSound_Write(SoundDefSound * soundDefSound, SoundWriteArg * soundWriteArg)
 {
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(soundDefSound));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(soundWriteArg));
   char charValue1;
   char * charPtr2;
   uint32_t uintValue3;

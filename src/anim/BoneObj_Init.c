@@ -14,34 +14,31 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "anim.h"
+#include "../us_guest_types.h"
 
 void BoneObj_Init(void)
 {
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004D2C30u, "BoneObj_Init", 0u);
+  GuestSkeleton *skeleton = (GuestSkeleton *)igi_ptr(US_SKELETONS_BASE);
+  GuestAnimSet *animSet = (GuestAnimSet *)igi_ptr(US_ANIM_SETS_BASE);
 
-  BoneObj_SetRoot(0,0);
-  globalData_00a54678 = 1;
-  uintPtr2 = &globalData_00a538f0;
-  uintPtr1 = &globalData_00a542f4;
-  do {
-    uintPtr1[-1] = 0;
-    *uintPtr1 = 0;
-    uintPtr2[9] = 0;
-    uintPtr1[1] = 0;
-    *uintPtr2 = 0;
-    uintPtr2[1] = 0;
-    uintPtr1 = uintPtr1 + 3;
-    uintPtr2 = uintPtr2 + 10;
-  } while ((int32_t)uintPtr1 < 0xa545f4);
-  Pool_Init(&globalData_00a54640,0x10,0x80,4);
-  Pool_Init(&globalData_00a54620,0x34,0x80,4);
-  Pool_Init(&globalData_00a54608,0x1c,0x80,4);
-  Pool_Init(&globalData_00a54660,0x2c,0x80,4);
-  Pool_Init(&globalData_00a545f0,0x14,0x100,4);
-  _globalData_00a54684 = 0;
-  _globalData_00a54688 = 0;
-  globalData_00a54658 = 0;
+  BoneObj_SetRoot(0, 0);
+  *(int32_t *)igi_ptr(US_BONEOBJ_SMOOTH_ADDR) = 1;
+  for (uint32_t index = 0; index < US_BONE_COUNT; index++, skeleton++, animSet++) {
+    skeleton->count = 0;
+    skeleton->parents = 0;
+    skeleton->offsets = 0;
+    animSet->descs = 0;
+    animSet->byId = 0;
+    animSet->count = 0;
+  }
+  Pool_Init((int32_t *)igi_ptr(US_BONEOBJ_FADE_POOL_ADDR), 0x10, 0x80, 4);
+  Pool_Init((int32_t *)igi_ptr(US_BONEOBJ_INST_POOL_ADDR), 0x34, 0x80, 4);
+  Pool_Init((int32_t *)igi_ptr(US_BONEOBJ_ORIENT_POOL_ADDR), 0x1C, 0x80, 4);
+  Pool_Init((int32_t *)igi_ptr(US_BONEOBJ_NODE_POOL_ADDR), 0x2C, 0x80, 4);
+  Pool_Init((int32_t *)igi_ptr(US_BONEOBJ_SOURCE_POOL_ADDR), 0x14, 0x100, 4);
+  *(int32_t *)igi_ptr(US_BONEOBJ_UNUSED0_ADDR) = 0;
+  *(int32_t *)igi_ptr(US_BONEOBJ_UNUSED1_ADDR) = 0;
+  *(int32_t *)igi_ptr(US_BONEOBJ_TICKS_ADDR) = 0;
   return;
-
 }

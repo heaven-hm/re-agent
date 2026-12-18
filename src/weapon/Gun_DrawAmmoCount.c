@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoCount
  * Module    : weapon
- * Signature : void Gun_DrawAmmoCount(Gun * g, Hud * arg2)
+ * Signature : void Gun_DrawAmmoCount(Gun * gun, Hud * hud2)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Gun_DrawAmmoCount(Gun * g, Hud * arg2)
+void Gun_DrawAmmoCount(Gun * gun, Hud * hud2)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  int32_t hud = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
+  int32_t hud = (int32_t)igi_guest_addr((const void *)(hud2));
   uint32_t * uintPtr1;
   int32_t mode;
   int32_t mode2;

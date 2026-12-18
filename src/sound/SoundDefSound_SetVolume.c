@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_SetVolume
  * Module    : sound
- * Signature : void SoundDefSound_SetVolume(SoundDefSound * s, const float * v)
+ * Signature : void SoundDefSound_SetVolume(SoundDefSound * soundDefSound, const float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefSound_SetVolume(SoundDefSound * s, const float * v)
+void SoundDefSound_SetVolume(SoundDefSound * soundDefSound, const float * floatPtr)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  float * vector = (float *)igi_ptr((uintptr_t)(v));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(soundDefSound));
+  float * vector = (float *)igi_ptr((uintptr_t)(floatPtr));
   if (0.0 <= *vector) {
     *(float *)(text + 0xc4) = *vector;
   }

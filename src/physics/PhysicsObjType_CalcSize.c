@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_CalcSize
  * Module    : physics
- * Signature : void PhysicsObjType_CalcSize(PhysicsObjType * t)
+ * Signature : void PhysicsObjType_CalcSize(PhysicsObjType * physicsObjType)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "physics.h"
 
-void PhysicsObjType_CalcSize(PhysicsObjType * t)
+void PhysicsObjType_CalcSize(PhysicsObjType * physicsObjType)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(physicsObjType));
   uint32_t * uintPtr1;
   int32_t intValue2;
   long double floatValue3;

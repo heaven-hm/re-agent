@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_CalcEnvUV
  * Module    : fx
- * Signature : void WaterMesh_CalcEnvUV(WaterMesh * w, float * uv, const Vec3d * pos, const float * arg4)
+ * Signature : void WaterMesh_CalcEnvUV(WaterMesh * waterMesh, float * floatPtr, const Vec3d * pos, const float * floatPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void WaterMesh_CalcEnvUV(WaterMesh * w, float * uv, const Vec3d * pos, const float * arg4)
+void WaterMesh_CalcEnvUV(WaterMesh * waterMesh, float * floatPtr, const Vec3d * pos, const float * floatPtr2)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  float * texCoordUV = (float *)igi_ptr((uintptr_t)(uv));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waterMesh));
+  float * texCoordUV = (float *)igi_ptr((uintptr_t)(floatPtr));
   double * position = (double *)igi_ptr((uintptr_t)(pos));
-  float * normal = (float *)igi_ptr((uintptr_t)(arg4));
+  float * normal = (float *)igi_ptr((uintptr_t)(floatPtr2));
   float floatValue1;
   long double floatValue2;
   float localVar_cc;

@@ -18,6 +18,7 @@
 
 void SoundDef_SetPos(void * task, const Vec3d * pos)
 {
+  rt_native_method_enter(0x004EABB0u, "SoundDef_SetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
   GuestSoundDefBase *self = (GuestSoundDefBase *)igi_ptr((uintptr_t)(task));
   uint32_t taskAddress = igi_guest_addr(self);
   uint32_t *position = (uint32_t *)igi_ptr((uintptr_t)(pos));

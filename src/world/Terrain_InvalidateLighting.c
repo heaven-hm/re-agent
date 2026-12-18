@@ -18,6 +18,7 @@
 
 void Terrain_InvalidateLighting(Terrain * terrain)
 {
+  rt_native_method_enter(0x004CE3D0u, "Terrain_InvalidateLighting", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrain)));
   GuestTerrain *self = (GuestTerrain *)igi_ptr((uintptr_t)(terrain));
   self->ready = 0;
   return;

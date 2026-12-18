@@ -3,7 +3,7 @@
  *
  * Name      : Grid_New
  * Module    : render
- * Signature : Grid * Grid_New(int arg1, int arg2, Sprite * s)
+ * Signature : Grid * Grid_New(int intValue, int intValue2, Sprite * sprite)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "render.h"
 
-Grid * Grid_New(int arg1, int arg2, Sprite * s)
+Grid * Grid_New(int intValue, int intValue2, Sprite * sprite)
 {
-  int32_t cols = (int32_t)(arg1);
-  int32_t rows = (int32_t)(arg2);
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
+  int32_t cols = (int32_t)(intValue);
+  int32_t rows = (int32_t)(intValue2);
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(sprite));
   uint32_t * alloc;
   int32_t fixed;
   uint32_t uintValue3;

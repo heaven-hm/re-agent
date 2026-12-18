@@ -104,6 +104,14 @@ def test_src_core_GameMaterial_Attach(h) -> None:
     check_native_file(h, 0x00408390, "GameMaterial_Attach", "src/core/GameMaterial_Attach.c")
 
 
+def test_src_core_Game_CheatKeyDown(h) -> None:
+    check_native_file(h, 0x00414FD0, "Game_CheatKeyDown", "src/core/Game_CheatKeyDown.c")
+
+
+def test_src_core_Game_CheatKeyPressed(h) -> None:
+    check_native_file(h, 0x00415020, "Game_CheatKeyPressed", "src/core/Game_CheatKeyPressed.c")
+
+
 def test_src_core_Game_ParseLevelArg(h) -> None:
     check_native_file(h, 0x00415B10, "Game_ParseLevelArg", "src/core/Game_ParseLevelArg.c")
 
@@ -444,6 +452,10 @@ def test_src_core_DebugText_Create(h) -> None:
     check_native_file(h, 0x004E7950, "DebugText_Create", "src/core/DebugText_Create.c")
 
 
+def test_src_core_DebugText_Delete(h) -> None:
+    check_native_file(h, 0x004E7A60, "DebugText_Delete", "src/core/DebugText_Delete.c")
+
+
 def test_src_core_DebugText_SetCursor(h) -> None:
     check_native_file(h, 0x004E7B80, "DebugText_SetCursor", "src/core/DebugText_SetCursor.c")
 
@@ -571,3 +583,14 @@ def test_src_core_Codec_Register(h) -> None:
 def test_src_core_crt_swap(h) -> None:
     check_native_file(h, 0x00532392, "crt_swap", "src/core/crt_swap.c")
 
+
+def test_src_core_D3DTex_Shutdown(h) -> None:
+    check_native_file(h, 0x0050BD70, "D3DTex_Shutdown", "src/core/D3DTex_Shutdown.c")
+
+
+def test_src_core_Resource_Init(h) -> None:
+    check_native_file(h, 0x004B5E70, "Resource_Init", "src/core/Resource_Init.c")
+
+
+def test_src_core_Resource_Shutdown(h) -> None:
+    check_native_file(h, 0x004B5EC0, "Resource_Shutdown", "src/core/Resource_Shutdown.c")

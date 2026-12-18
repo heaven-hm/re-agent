@@ -75,7 +75,6 @@
 0x004D2E40 BoneObj_Free src/anim/BoneObj_Free.c
 0x004D3210 BoneObj_GetEvents src/anim/BoneObj_GetEvents.c
 0x004D65F0 BoneObj_FreeSkeleton src/anim/BoneObj_FreeSkeleton.c
-0x004D6640 BoneObj_FreeAnims src/anim/BoneObj_FreeAnims.c
 0x004D74F0 Anim_Exists src/anim/Anim_Exists.c
 0x004DA240 HazeLayer_Push src/fx/HazeLayer_Push.c
 0x004DA270 HazeLayer_Enter src/fx/HazeLayer_Enter.c
@@ -108,3 +107,10 @@
 0x005210C0 Lightmap_GetDir src/fx/Lightmap_GetDir.c
 0x00530800 Lzss_Register src/lzss/Lzss_Register.c
 0x00530950 Codec_Register src/core/Codec_Register.c
+0x00414FD0 Game_CheatKeyDown src/core/Game_CheatKeyDown.c
+0x00415020 Game_CheatKeyPressed src/core/Game_CheatKeyPressed.c
+0x004B0E00 RenderMode_Create src/render/RenderMode_Create.c
+0x004B0E70 RenderMode_CreateMethod src/render/RenderMode_CreateMethod.c
+0x004F1B20 ParamEvent_Alloc src/script/ParamEvent_Alloc.c
+0x0050BF10 OffscreenBuffer_DeAllocPalette src/render/OffscreenBuffer_DeAllocPalette.c
+0x004B13A0 Alias_Remove src/misc/Alias_Remove.c

@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Apply
  * Module    : physics
- * Signature : void MoveRigidObj_Apply(MoveRigidObj * t, RigidDynCubeObj * o, char arg3)
+ * Signature : void MoveRigidObj_Apply(MoveRigidObj * moveRigidObj, RigidDynCubeObj * rigidDynCubeObj, char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "physics.h"
 
-void MoveRigidObj_Apply(MoveRigidObj * t, RigidDynCubeObj * o, char arg3)
+void MoveRigidObj_Apply(MoveRigidObj * moveRigidObj, RigidDynCubeObj * rigidDynCubeObj, char character)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t force = (int32_t)(arg3);
+  int32_t task = (int32_t)igi_guest_addr((const void *)(moveRigidObj));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidDynCubeObj));
+  int32_t force = (int32_t)(character);
   int32_t entryOffset;
   int32_t entryOffset2;
   float floatValue3;

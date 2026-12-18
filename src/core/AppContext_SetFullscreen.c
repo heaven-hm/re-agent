@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetFullscreen
  * Module    : core
- * Signature : void AppContext_SetFullscreen(char on)
+ * Signature : void AppContext_SetFullscreen(char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void AppContext_SetFullscreen(char on)
+void AppContext_SetFullscreen(char character)
 {
-  int32_t enabled = (int32_t)(on);
+  int32_t enabled = (int32_t)(character);
   globalData_005c8c00 = (int32_t)enabled;
   return;
 

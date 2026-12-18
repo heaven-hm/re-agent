@@ -17,6 +17,7 @@
 
 void GameMaterial_Attach(void * obj)
 {
+  rt_native_method_enter(0x00408390u, "GameMaterial_Attach", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
   uint8_t * uintPtr1;
   int32_t intValue2;

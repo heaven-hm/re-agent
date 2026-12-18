@@ -17,5 +17,6 @@
 
 uint32_t Weapon_GetSelectEvent(void)
 {
+  rt_native_method_enter(0x004F2020u, "Weapon_GetSelectEvent", 0u);
   return globalData_00a76bfc;
 }

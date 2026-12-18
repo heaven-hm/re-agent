@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Activate
  * Module    : menu
- * Signature : void ToggleBox_Activate(ToggleBox * tb)
+ * Signature : void ToggleBox_Activate(ToggleBox * toggleBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ToggleBox_Activate(ToggleBox * tb)
+void ToggleBox_Activate(ToggleBox * toggleBox)
 {
-  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(toggleBox));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

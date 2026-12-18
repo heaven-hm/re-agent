@@ -18,6 +18,7 @@
 
 uint32_t HumanCamera_CleanupList(int32_t cameraAddress)
 {
+  rt_native_method_enter(0x00484CE0u, "HumanCamera_CleanupList", 1u, (uint64_t)(uint32_t)(cameraAddress));
   GuestHumanCamera *self = (GuestHumanCamera *)igi_ptr((uintptr_t)(cameraAddress));
   self->ref = 0;
   return 0;

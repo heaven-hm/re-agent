@@ -3,7 +3,7 @@
  *
  * Name      : Human_SetPosition
  * Module    : human
- * Signature : void Human_SetPosition(Human * h, double * pos)
+ * Signature : void Human_SetPosition(Human * human2, double * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_SetPosition(Human * h, double * pos)
+void Human_SetPosition(Human * human2, double * pos)
 {
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   uint32_t world;
 

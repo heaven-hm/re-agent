@@ -18,6 +18,7 @@
 
 void HeightMap_Collect(HeightMap * heightMap)
 {
+  rt_native_method_enter(0x00507D00u, "HeightMap_Collect", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heightMap)));
   GuestHeightMap *self = (GuestHeightMap *)igi_ptr((uintptr_t)(heightMap));
   int32_t *collBumpList = (int32_t *)igi_ptr((uintptr_t)(&globalData_00b97d40));
   if (self->hmpIndex >= 0 &&

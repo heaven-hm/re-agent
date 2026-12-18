@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_MoveDrops
  * Module    : fx
- * Signature : void RainObj_MoveDrops(RainObj * r)
+ * Signature : void RainObj_MoveDrops(RainObj * rainObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void RainObj_MoveDrops(RainObj * r)
+void RainObj_MoveDrops(RainObj * rainObj)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(rainObj));
   float floatValue1;
   float * floatPtr2;
   uint32_t * uintPtr3;

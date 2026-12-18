@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_Delete
  * Module    : scamera
- * Signature : void SCamera_Delete(SCamera * c)
+ * Signature : void SCamera_Delete(SCamera * sCamera)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "scamera.h"
 
-void SCamera_Delete(SCamera * c)
+void SCamera_Delete(SCamera * sCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(sCamera));
   int32_t deactivateEvent;
 
   AIDetection_Remove((void *)(uintptr_t)(count));

@@ -17,6 +17,7 @@
 
 uint32_t Pool_Init(int32_t * pool, int32_t size, int32_t count, uint32_t align)
 {
+  rt_native_method_enter(0x004B0B00u, "Pool_Init", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pool)), (uint64_t)(uint32_t)(size), (uint64_t)(uint32_t)(count), (uint64_t)(uint32_t)(align));
   int32_t alloc;
   int32_t intValue2;
   uint32_t uintValue3;

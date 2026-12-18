@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LeafHit
  * Module    : physics
- * Signature : int Coll_LeafHit(const short * arg1, const Vec3d * arg2, const Vec3d * p, Vec3d * arg4, int arg5, int * arg6, unsigned int arg7, int up, Vec3f * arg9)
+ * Signature : int Coll_LeafHit(const short * int16Ptr, const Vec3d * vec3D, const Vec3d * vec3D2, Vec3d * vec3D3, int intValue, int * intPtr, unsigned int uintValue, int intValue2, Vec3f * vec3F)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "physics.h"
 
-int Coll_LeafHit(const short * arg1, const Vec3d * arg2, const Vec3d * p, Vec3d * arg4, int arg5, int * arg6, unsigned int arg7, int up, Vec3f * arg9)
+int Coll_LeafHit(const short * int16Ptr, const Vec3d * vec3D, const Vec3d * vec3D2, Vec3d * vec3D3, int intValue, int * intPtr, unsigned int uintValue, int intValue2, Vec3f * vec3F)
 {
-  int16_t * leaf = (int16_t *)igi_ptr((uintptr_t)(arg1));
-  double * base = (double *)igi_ptr((uintptr_t)(arg2));
-  double * param = (double *)igi_ptr((uintptr_t)(p));
-  double * hit = (double *)igi_ptr((uintptr_t)(arg4));
-  uint32_t shift = (uint32_t)(arg5);
-  uint32_t * side = (uint32_t *)igi_ptr((uintptr_t)(arg6));
-  uint32_t flags = (uint32_t)(arg7);
-  uint32_t upVector = (uint32_t)(up);
-  float * normal = (float *)igi_ptr((uintptr_t)(arg9));
+  int16_t * leaf = (int16_t *)igi_ptr((uintptr_t)(int16Ptr));
+  double * base = (double *)igi_ptr((uintptr_t)(vec3D));
+  double * param = (double *)igi_ptr((uintptr_t)(vec3D2));
+  double * hit = (double *)igi_ptr((uintptr_t)(vec3D3));
+  uint32_t shift = (uint32_t)(intValue);
+  uint32_t * side = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t flags = (uint32_t)(uintValue);
+  uint32_t upVector = (uint32_t)(intValue2);
+  float * normal = (float *)igi_ptr((uintptr_t)(vec3F));
   float * floatPtr1;
   float * floatPtr2;
   float floatValue3;

@@ -19,6 +19,7 @@
 
 void SoundDefTriggerOnce_Find(SoundDefTriggerOnce * soundDef, SoundFindArg * findArg)
 {
+  rt_native_method_enter(0x004E9D30u, "SoundDefTriggerOnce_Find", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDef)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(findArg)));
   GuestSoundDefTriggerOnce *self = (GuestSoundDefTriggerOnce *)igi_ptr((uintptr_t)(soundDef));
   GuestSoundFindArg *arg = (GuestSoundFindArg *)igi_ptr((uintptr_t)(findArg));
 

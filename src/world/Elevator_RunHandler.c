@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_RunHandler
  * Module    : world
- * Signature : void Elevator_RunHandler(Elevator * e)
+ * Signature : void Elevator_RunHandler(Elevator * elevator)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Elevator_RunHandler(Elevator * e)
+void Elevator_RunHandler(Elevator * elevator)
 {
-  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(elevator));
   uint32_t * uintPtr1;
   float floatValue2;
   float floatValue3;

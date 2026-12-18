@@ -3,7 +3,7 @@
  *
  * Name      : Heli_FindDoor
  * Module    : vehicle
- * Signature : Task * Heli_FindDoor(Heli * h)
+ * Signature : Task * Heli_FindDoor(Heli * heli)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-Task * Heli_FindDoor(Heli * h)
+Task * Heli_FindDoor(Heli * heli)
 {
-  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
   uint32_t type;
 
   type = HeliDoor_GetType();

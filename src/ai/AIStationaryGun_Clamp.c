@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Clamp
  * Module    : ai
- * Signature : void AIStationaryGun_Clamp(AIStationaryGun * g)
+ * Signature : void AIStationaryGun_Clamp(AIStationaryGun * aiStationaryGun)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_Clamp(AIStationaryGun * g)
+void AIStationaryGun_Clamp(AIStationaryGun * aiStationaryGun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(aiStationaryGun));
   uint32_t uintValue1;
   float floatValue2;
   int32_t intValue3;

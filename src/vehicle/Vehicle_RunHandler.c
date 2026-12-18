@@ -17,6 +17,7 @@
 
 uint32_t Vehicle_RunHandler(void)
 {
+  rt_native_method_enter(0x004F4180u, "Vehicle_RunHandler", 0u);
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_Vehicle_run_handler_must_be_over_0054e25c)))));
   do {
                     // WARNING: Do nothing block with infinite loop

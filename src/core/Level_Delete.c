@@ -17,6 +17,7 @@
 
 void Level_Delete(void)
 {
+  rt_native_method_enter(0x004F0610u, "Level_Delete", 0u);
   globalData_00a758a4 = 0;
   return;
 

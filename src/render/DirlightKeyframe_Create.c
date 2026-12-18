@@ -18,6 +18,7 @@
 
 void DirlightKeyframe_Create(DirlightKeyframe * keyframe)
 {
+  rt_native_method_enter(0x005272F0u, "DirlightKeyframe_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(keyframe)));
   GuestDirlightKeyframe *self = (GuestDirlightKeyframe *)igi_ptr((uintptr_t)(keyframe));
   self->editTime = 0;
   self->time = 0;

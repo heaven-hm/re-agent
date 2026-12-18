@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Unload
  * Module    : core
- * Signature : void Resource_Unload(const char * arg1)
+ * Signature : void Resource_Unload(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Resource_Unload(const char * arg1)
+void Resource_Unload(const char * text)
 {
-  int32_t name = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t name = (int32_t)igi_guest_addr((const void *)(text));
   int32_t intValue1;
   int32_t loaded;
 

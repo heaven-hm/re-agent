@@ -17,5 +17,6 @@
 
 uint8_t PhysicsObj_GetHitEvent(void)
 {
+  rt_native_method_enter(0x004FC860u, "PhysicsObj_GetHitEvent", 0u);
   return globalData_0054e4ce;
 }

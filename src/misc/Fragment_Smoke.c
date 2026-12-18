@@ -3,7 +3,7 @@
  *
  * Name      : Fragment_Smoke
  * Module    : misc
- * Signature : void Fragment_Smoke(Fragment * f)
+ * Signature : void Fragment_Smoke(Fragment * fragment)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Fragment_Smoke(Fragment * f)
+void Fragment_Smoke(Fragment * fragment)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(fragment));
   float floatValue1;
   float floatValue2;
   float floatValue3;

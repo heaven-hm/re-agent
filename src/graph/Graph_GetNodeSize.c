@@ -18,6 +18,7 @@
 
 int Graph_GetNodeSize(Graph * graph)
 {
+  rt_native_method_enter(0x004F94D0u, "Graph_GetNodeSize", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)));
   GuestGraph *self = (GuestGraph *)igi_ptr((uintptr_t)(graph));
   int16_t *typeEntry;
   int32_t index;

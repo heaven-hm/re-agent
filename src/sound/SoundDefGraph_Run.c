@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Run
  * Module    : sound
- * Signature : void SoundDefGraph_Run(SoundDefGraph * s)
+ * Signature : void SoundDefGraph_Run(SoundDefGraph * soundDefGraph)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_Run(SoundDefGraph * s)
+void SoundDefGraph_Run(SoundDefGraph * soundDefGraph)
 {
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x004EA880u, "SoundDefGraph_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDefGraph)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundDefGraph)))));
   if (*((char *)igi_ptr((uintptr_t)((text + 0xd5)))) == '\0') {
     SoundDefGraph_Update(((SoundDefGraph *)igi_ptr((uintptr_t)((text)))));
     return;

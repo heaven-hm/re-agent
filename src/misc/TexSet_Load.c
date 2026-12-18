@@ -3,7 +3,7 @@
  *
  * Name      : TexSet_Load
  * Module    : misc
- * Signature : TexSet * TexSet_Load(const char * arg1)
+ * Signature : TexSet * TexSet_Load(const char * text)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-TexSet * TexSet_Load(const char * arg1)
+TexSet * TexSet_Load(const char * text)
 {
-  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   int32_t intValue1;
   char * charPtr2;
   uint32_t * alloc;

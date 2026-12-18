@@ -3,7 +3,7 @@
  *
  * Name      : Expr_EvalReal
  * Module    : script
- * Signature : long double Expr_EvalReal(Expr * e)
+ * Signature : long double Expr_EvalReal(Expr * expr)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-long double Expr_EvalReal(Expr * e)
+long double Expr_EvalReal(Expr * expr)
 {
-  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(e));
+  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)(expr));
   char * charPtr1;
   int32_t * ptrVal2;
   int32_t intValue3;

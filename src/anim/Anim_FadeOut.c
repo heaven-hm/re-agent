@@ -3,7 +3,7 @@
  *
  * Name      : Anim_FadeOut
  * Module    : anim
- * Signature : void Anim_FadeOut(BoneObj * o, int arg2, float arg3)
+ * Signature : void Anim_FadeOut(BoneObj * boneObj, int intValue, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void Anim_FadeOut(BoneObj * o, int arg2, float arg3)
+void Anim_FadeOut(BoneObj * boneObj, int intValue, float floatValue)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t track = (int32_t)(arg2);
-  double time = (double)(arg3);
+  int32_t object = (int32_t)igi_guest_addr((const void *)(boneObj));
+  int32_t track = (int32_t)(intValue);
+  double time = (double)(floatValue);
   int32_t entryOffset;
   int32_t * ptrVal2;
   float floatValue3;

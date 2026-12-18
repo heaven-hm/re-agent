@@ -3,7 +3,7 @@
  *
  * Name      : Rudder_Move
  * Module    : misc
- * Signature : void Rudder_Move(PlanePart * o, PartMoveArg * a)
+ * Signature : void Rudder_Move(PlanePart * planePart, PartMoveArg * partMoveArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Rudder_Move(PlanePart * o, PartMoveArg * a)
+void Rudder_Move(PlanePart * planePart, PartMoveArg * partMoveArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(planePart));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(partMoveArg));
   float floatValue1;
   int32_t intValue2;
   double * doublePtr3;

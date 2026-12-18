@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPathCommand_SetName
  * Module    : patrolpathcommand
- * Signature : void PatrolPathCommand_SetName(PatrolCommand * c)
+ * Signature : void PatrolPathCommand_SetName(PatrolCommand * patrolCommand)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "patrolpathcommand.h"
 
-void PatrolPathCommand_SetName(PatrolCommand * c)
+void PatrolPathCommand_SetName(PatrolCommand * patrolCommand)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(patrolCommand));
   int32_t intValue1;
   uint8_t localVar_400 [1024];
 

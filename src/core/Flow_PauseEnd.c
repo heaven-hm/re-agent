@@ -17,6 +17,7 @@
 
 void Flow_PauseEnd(void)
 {
+  rt_native_method_enter(0x004028F0u, "Flow_PauseEnd", 0u);
   int32_t * ptrVal1;
   int32_t intValue2;
 

@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteValue
  * Module    : graphstream
- * Signature : void GraphStream_WriteValue(GraphStream * s, const char * arg2, int arg3, const void * arg4, int arg5)
+ * Signature : void GraphStream_WriteValue(GraphStream * graphStream, const char * text2, int intValue, const void * dataPtr, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "graphstream.h"
 
-void GraphStream_WriteValue(GraphStream * s, const char * arg2, int arg3, const void * arg4, int arg5)
+void GraphStream_WriteValue(GraphStream * graphStream, const char * text2, int intValue, const void * dataPtr, int intValue2)
 {
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t type = (uint32_t)(arg3);
-  uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(arg4));
-  uint32_t size = (uint32_t)(arg5);
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(graphStream));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text2));
+  uint32_t type = (uint32_t)(intValue);
+  uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
+  uint32_t size = (uint32_t)(intValue2);
   uint32_t uintValue1;
   uint16_t extraOutVar;
 

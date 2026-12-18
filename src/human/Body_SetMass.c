@@ -3,7 +3,7 @@
  *
  * Name      : Body_SetMass
  * Module    : human
- * Signature : void Body_SetMass(Body * b, float arg2, float ix, float iy, float iz)
+ * Signature : void Body_SetMass(Body * body, float floatValue, float floatValue2, float floatValue3, float floatValue4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-void Body_SetMass(Body * b, float arg2, float ix, float iy, float iz)
+void Body_SetMass(Body * body, float floatValue, float floatValue2, float floatValue3, float floatValue4)
 {
-  float * valueB = (float *)igi_ptr((uintptr_t)(b));
-  double mass = (double)(arg2);
-  double indexX = (double)(ix);
-  double indexY = (double)(iy);
-  double indexZ = (double)(iz);
+  float * valueB = (float *)igi_ptr((uintptr_t)(body));
+  double mass = (double)(floatValue);
+  double indexX = (double)(floatValue2);
+  double indexY = (double)(floatValue3);
+  double indexZ = (double)(floatValue4);
   *valueB = mass;
   valueB[3] = 1.0 / indexX;
   valueB[4] = 1.0 / indexY;

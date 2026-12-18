@@ -17,6 +17,7 @@
 
 uint32_t Cursor_WinProc(uint32_t hwnd, int32_t message, uint32_t wparam, uint32_t lparam)
 {
+  rt_native_method_enter(0x00424CA0u, "Cursor_WinProc", 4u, (uint64_t)(uint32_t)(hwnd), (uint64_t)(uint32_t)(message), (uint64_t)(uint32_t)(wparam), (uint64_t)(uint32_t)(lparam));
   int32_t fullscreen;
 
   if (message == 0x200) {

@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LeafLineHit
  * Module    : physics
- * Signature : int Coll_LeafLineHit(const short * arg1, const Vec3d * arg2, const Vec3d * s, const Vec3d * e, Vec3d * arg5, int arg6, int * arg7, int * arg8, unsigned int arg9, Vec3f * arg10)
+ * Signature : int Coll_LeafLineHit(const short * int16Ptr, const Vec3d * vec3D, const Vec3d * vec3D2, const Vec3d * vec3D3, Vec3d * vec3D4, int intValue, int * intPtr, int * intPtr2, unsigned int uintValue, Vec3f * vec3F)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "physics.h"
 
-int Coll_LeafLineHit(const short * arg1, const Vec3d * arg2, const Vec3d * s, const Vec3d * e, Vec3d * arg5, int arg6, int * arg7, int * arg8, unsigned int arg9, Vec3f * arg10)
+int Coll_LeafLineHit(const short * int16Ptr, const Vec3d * vec3D, const Vec3d * vec3D2, const Vec3d * vec3D3, Vec3d * vec3D4, int intValue, int * intPtr, int * intPtr2, unsigned int uintValue, Vec3f * vec3F)
 {
-  int16_t * leaf = (int16_t *)igi_ptr((uintptr_t)(arg1));
-  double * base = (double *)igi_ptr((uintptr_t)(arg2));
-  double * text = (double *)igi_ptr((uintptr_t)(s));
-  double * entry = (double *)igi_ptr((uintptr_t)(e));
-  uint32_t * hit = (uint32_t *)igi_ptr((uintptr_t)(arg5));
-  uint32_t shift = (uint32_t)(arg6);
-  uint32_t * side = (uint32_t *)igi_ptr((uintptr_t)(arg7));
-  uint32_t * side2 = (uint32_t *)igi_ptr((uintptr_t)(arg8));
-  uint32_t flags = (uint32_t)(arg9);
-  float * normal = (float *)igi_ptr((uintptr_t)(arg10));
+  int16_t * leaf = (int16_t *)igi_ptr((uintptr_t)(int16Ptr));
+  double * base = (double *)igi_ptr((uintptr_t)(vec3D));
+  double * text = (double *)igi_ptr((uintptr_t)(vec3D2));
+  double * entry = (double *)igi_ptr((uintptr_t)(vec3D3));
+  uint32_t * hit = (uint32_t *)igi_ptr((uintptr_t)(vec3D4));
+  uint32_t shift = (uint32_t)(intValue);
+  uint32_t * side = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t * side2 = (uint32_t *)igi_ptr((uintptr_t)(intPtr2));
+  uint32_t flags = (uint32_t)(uintValue);
+  float * normal = (float *)igi_ptr((uintptr_t)(vec3F));
   double * doublePtr1;
   double doubleValue2;
   double doubleValue3;

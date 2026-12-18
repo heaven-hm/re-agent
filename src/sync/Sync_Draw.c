@@ -3,7 +3,7 @@
  *
  * Name      : Sync_Draw
  * Module    : sync
- * Signature : void Sync_Draw(Sync * s)
+ * Signature : void Sync_Draw(Sync * sync)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sync.h"
 
-void Sync_Draw(Sync * s)
+void Sync_Draw(Sync * sync)
 {
-  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(sync));
   uint32_t * uintPtr1;
   int32_t intValue2;
   int32_t intValue3;

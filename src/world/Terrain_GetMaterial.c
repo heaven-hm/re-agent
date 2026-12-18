@@ -18,6 +18,7 @@
 
 void * Terrain_GetMaterial(Terrain * terrain, int index)
 {
+  rt_native_method_enter(0x004CE400u, "Terrain_GetMaterial", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrain)), (uint64_t)(uint32_t)(index));
   GuestTerrain *self = (GuestTerrain *)igi_ptr((uintptr_t)(terrain));
   return (void *)igi_ptr(self->materials[index]);
 

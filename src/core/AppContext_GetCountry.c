@@ -17,6 +17,7 @@
 
 char * AppContext_GetCountry(void)
 {
+  rt_native_method_enter(0x0048F2F0u, "AppContext_GetCountry", 0u);
   return ((char *)igi_ptr((uintptr_t)((&globalData_005c8c20))));
 
 }

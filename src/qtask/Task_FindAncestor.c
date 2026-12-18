@@ -18,6 +18,7 @@
 
 Task * Task_FindAncestor(Task * start, uint16_t type)
 {
+  rt_native_method_enter(0x00401CC0u, "Task_FindAncestor", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(start)), (uint64_t)(uint32_t)(type));
   GuestTask *startView = (GuestTask *)igi_ptr((uintptr_t)(start));
   uint32_t parentAddress = startView->parent;
 

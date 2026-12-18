@@ -3,7 +3,7 @@
  *
  * Name      : ExplosionSmoke_Emit
  * Module    : fx
- * Signature : void * ExplosionSmoke_Emit(ExplosionSmoke * s, int arg2, float * arg3, float arg4, int a5, int a6, float arg7)
+ * Signature : void * ExplosionSmoke_Emit(ExplosionSmoke * explosionSmoke, int intValue, float * floatPtr, float floatValue, int intValue2, int intValue3, float floatValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "fx.h"
 
-void * ExplosionSmoke_Emit(ExplosionSmoke * s, int arg2, float * arg3, float arg4, int a5, int a6, float arg7)
+void * ExplosionSmoke_Emit(ExplosionSmoke * explosionSmoke, int intValue, float * floatPtr, float floatValue, int intValue2, int intValue3, float floatValue2)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  uint32_t blend = (uint32_t)(arg2);
-  uint32_t size = (uint32_t)igi_guest_addr((const void *)(arg3));
-  uint32_t life = (uint32_t)(arg4);
-  uint32_t argValue5 = (uint32_t)(a5);
-  uint32_t argValue6 = (uint32_t)(a6);
-  uint32_t psize = (uint32_t)(arg7);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(explosionSmoke));
+  uint32_t blend = (uint32_t)(intValue);
+  uint32_t size = (uint32_t)igi_guest_addr((const void *)(floatPtr));
+  uint32_t life = (uint32_t)(floatValue);
+  uint32_t argValue5 = (uint32_t)(intValue2);
+  uint32_t argValue6 = (uint32_t)(intValue3);
+  uint32_t psize = (uint32_t)(floatValue2);
   uint32_t world;
   uint32_t random;
   long double floatValue3;
@@ -55,7 +55,7 @@ void * ExplosionSmoke_Emit(ExplosionSmoke * s, int arg2, float * arg3, float arg
   floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(random));
   random = Game_GetRandom();
   floatValue3 = (long double)Random_Float((Random *)(uintptr_t)(random));
-  Particle2D_Add((Particle2DTask *)(uintptr_t)((Particle2DTask *)(world)), (const Vec3d *)(uintptr_t)((const Vec3d *)(text + 0x28)), (const float *)(uintptr_t)((const float *)(&localVar_c)), (float)((float)(psize)), (float)((float)((float)(((long double)0.5 - floatValue3) * (long double)0.018849557))), (float)((float)0), (float)((float)0), (int)(a5), (int)(a6));
+  Particle2D_Add((Particle2DTask *)(uintptr_t)((Particle2DTask *)(world)), (const Vec3d *)(uintptr_t)((const Vec3d *)(text + 0x28)), (const float *)(uintptr_t)((const float *)(&localVar_c)), (float)((float)(psize)), (float)((float)((float)(((long double)0.5 - floatValue3) * (long double)0.018849557))), (float)((float)0), (float)((float)0), (int)(intValue2), (int)(intValue3));
   return (void *)igi_guest_ptr((uint32_t)(world));
 
 }

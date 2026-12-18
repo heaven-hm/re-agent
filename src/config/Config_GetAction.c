@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetAction
  * Module    : config
- * Signature : void Config_GetAction(int i, int * arg2, const char ** arg3)
+ * Signature : void Config_GetAction(int intValue, int * intPtr, const char ** text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "config.h"
 
-void Config_GetAction(int i, int * arg2, const char ** arg3)
+void Config_GetAction(int intValue, int * intPtr, const char ** text)
 {
-  int32_t index = (int32_t)(i);
-  uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  int32_t * name = (int32_t *)igi_ptr((uintptr_t)(arg3));
+  rt_native_method_enter(0x00406280u, "Config_GetAction", 3u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t index = (int32_t)(intValue);
+  uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  int32_t * name = (int32_t *)igi_ptr((uintptr_t)(text));
   if (name != (int32_t *)0x0) {
     *name = (int32_t)(string_MoveLeft_00536558 + index * 0x24);
   }

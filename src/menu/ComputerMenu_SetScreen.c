@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_SetScreen
  * Module    : menu
- * Signature : void ComputerMenu_SetScreen(int arg1)
+ * Signature : void ComputerMenu_SetScreen(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerMenu_SetScreen(int arg1)
+void ComputerMenu_SetScreen(int intValue)
 {
-  uint32_t screen = (uint32_t)(arg1);
+  rt_native_method_enter(0x0046B4E0u, "ComputerMenu_SetScreen", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t screen = (uint32_t)(intValue);
   int32_t intValue1;
 
   intValue1 = ComputerMenu_Get2();

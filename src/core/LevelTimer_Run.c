@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_Run
  * Module    : core
- * Signature : void LevelTimer_Run(LevelTimer * t)
+ * Signature : void LevelTimer_Run(LevelTimer * levelTimer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void LevelTimer_Run(LevelTimer * t)
+void LevelTimer_Run(LevelTimer * levelTimer)
 {
-  int32_t timeValue = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t timeValue = (int32_t)igi_guest_addr((const void *)(levelTimer));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;

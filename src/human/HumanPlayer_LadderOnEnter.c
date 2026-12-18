@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_LadderOnEnter
  * Module    : human
- * Signature : void HumanPlayer_LadderOnEnter(HumanPlayerSM * sm, HumanPlayer * h)
+ * Signature : void HumanPlayer_LadderOnEnter(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_LadderOnEnter(HumanPlayerSM * sm, HumanPlayer * h)
+void HumanPlayer_LadderOnEnter(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
   *(uint8_t *)(human + 0x33d) = 0;
   Human_PlayAnimSlot((Human *)(uintptr_t)(human), (int)(*(uint32_t *)(stateMachine + 0x10)), (float)(0));
   HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(human), (int)(0));

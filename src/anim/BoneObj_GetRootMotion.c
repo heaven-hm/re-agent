@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetRootMotion
  * Module    : anim
- * Signature : void BoneObj_GetRootMotion(float * pos, float * rot, BoneObj * o)
+ * Signature : void BoneObj_GetRootMotion(float * pos, float * rot, BoneObj * boneObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void BoneObj_GetRootMotion(float * pos, float * rot, BoneObj * o)
+void BoneObj_GetRootMotion(float * pos, float * rot, BoneObj * boneObj)
 {
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   uint32_t * rotation = (uint32_t *)igi_ptr((uintptr_t)(rot));
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((boneObj)))));
   int32_t motion;
 
   motion = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 8)))) + 0x80))));

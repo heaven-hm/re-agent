@@ -3,7 +3,7 @@
  *
  * Name      : File_Read
  * Module    : core
- * Signature : int File_Read(File * f, void * buf, int arg3)
+ * Signature : int File_Read(File * file, void * buf, int intValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-int File_Read(File * f, void * buf, int arg3)
+int File_Read(File * file, void * buf, int intValue)
 {
-  int32_t * filePtr = (int32_t *)igi_ptr((uintptr_t)(f));
+  int32_t * filePtr = (int32_t *)igi_ptr((uintptr_t)(file));
   uint32_t buffer = (uint32_t)igi_guest_addr((const void *)(buf));
-  uint32_t size = (uint32_t)(arg3);
+  uint32_t size = (uint32_t)(intValue);
   (**(CodePointer **)(&globalData_009436c0 + *filePtr * 0x8c))(*filePtr,filePtr,buffer,size);
   return (int)(0);
 

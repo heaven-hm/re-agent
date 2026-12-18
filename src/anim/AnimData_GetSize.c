@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_GetSize
  * Module    : anim
- * Signature : void AnimData_GetSize(void * t, int * arg2)
+ * Signature : void AnimData_GetSize(void * dataPtr, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "anim.h"
 
-void AnimData_GetSize(void * t, int * arg2)
+void AnimData_GetSize(void * dataPtr, int * intPtr)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004F36B0u, "AnimData_GetSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *out = 0x2008c;
   return;
 

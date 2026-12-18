@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Move
  * Module    : anim
- * Signature : void BoneMagicObj_Move(BoneMagicObj * o, BoneMoveArgs * a)
+ * Signature : void BoneMagicObj_Move(BoneMagicObj * boneMagicObj, BoneMoveArgs * boneMoveArgs)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_Move(BoneMagicObj * o, BoneMoveArgs * a)
+void BoneMagicObj_Move(BoneMagicObj * boneMagicObj, BoneMoveArgs * boneMoveArgs)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(boneMagicObj));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(boneMoveArgs));
   float * floatPtr1;
   double * doublePtr2;
   int32_t * ptrVal3;

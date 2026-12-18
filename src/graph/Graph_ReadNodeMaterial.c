@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadNodeMaterial
  * Module    : graph
- * Signature : void Graph_ReadNodeMaterial(GraphStreamValue * v)
+ * Signature : void Graph_ReadNodeMaterial(GraphStreamValue * graphStreamValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "graph.h"
 
-void Graph_ReadNodeMaterial(GraphStreamValue * v)
+void Graph_ReadNodeMaterial(GraphStreamValue * graphStreamValue)
 {
-  uint32_t vector = (uint32_t)igi_guest_addr((const void *)(v));
+  uint32_t vector = (uint32_t)igi_guest_addr((const void *)(graphStreamValue));
   int32_t localVar_4;
 
   localVar_4 = -1;

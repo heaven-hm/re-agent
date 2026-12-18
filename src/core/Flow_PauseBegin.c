@@ -17,6 +17,7 @@
 
 void Flow_PauseBegin(void)
 {
+  rt_native_method_enter(0x004028D0u, "Flow_PauseBegin", 0u);
   if (globalData_00567c80 == 0) {
     globalData_00567c78 = Timer_GetMs();
   }

@@ -17,6 +17,7 @@
 
 int AmmoType_GetCount(void)
 {
+  rt_native_method_enter(0x0047CD30u, "AmmoType_GetCount", 0u);
   return (int)(globalData_005c10e4);
 
 }

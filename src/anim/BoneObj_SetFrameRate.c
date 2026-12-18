@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_SetFrameRate
  * Module    : anim
- * Signature : void BoneObj_SetFrameRate(float arg1)
+ * Signature : void BoneObj_SetFrameRate(float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void BoneObj_SetFrameRate(float arg1)
+void BoneObj_SetFrameRate(float floatValue)
 {
-  double fps = (double)(arg1);
+  double fps = (double)(floatValue);
   globalData_00a54658 = 4800.0 / fps;
   return;
 

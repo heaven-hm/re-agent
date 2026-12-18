@@ -3,7 +3,7 @@
  *
  * Name      : Gun_MoveHandler
  * Module    : weapon
- * Signature : void Gun_MoveHandler(Gun * g, PartMoveArg * msg)
+ * Signature : void Gun_MoveHandler(Gun * gun, PartMoveArg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Gun_MoveHandler(Gun * g, PartMoveArg * msg)
+void Gun_MoveHandler(Gun * gun, PartMoveArg * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   double * doublePtr1;
   float floatValue2;

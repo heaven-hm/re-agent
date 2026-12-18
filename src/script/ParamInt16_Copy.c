@@ -17,6 +17,7 @@
 
 void ParamInt16_Copy(int16_t * field, int16_t ** dst)
 {
+  rt_native_method_enter(0x004F0170u, "ParamInt16_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(field)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
   uint16_t *source = (uint16_t *)igi_ptr((uintptr_t)(field));
   uint32_t *destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   *((uint16_t *)igi_ptr((uintptr_t)(*destination))) = *source;

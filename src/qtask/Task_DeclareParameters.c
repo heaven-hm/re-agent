@@ -3,7 +3,7 @@
  *
  * Name      : Task_DeclareParameters
  * Module    : qtask
- * Signature : ScriptValue * Task_DeclareParameters(ScriptValue * arg1)
+ * Signature : ScriptValue * Task_DeclareParameters(ScriptValue * scriptValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-ScriptValue * Task_DeclareParameters(ScriptValue * arg1)
+ScriptValue * Task_DeclareParameters(ScriptValue * scriptValue)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   int32_t intValue1;
   uint8_t ** uintPtrPtr2;
   uint8_t * stackPtrArray_18 [6];

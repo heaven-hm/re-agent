@@ -244,6 +244,10 @@ def test_src_qtask_Task_GetId(h) -> None:
     check_native_file(h, 0x004F1050, "Task_GetId", "src/qtask/Task_GetId.c")
 
 
+def test_src_qtask_TaskNote_GetText(h) -> None:
+    check_native_file(h, 0x004F1180, "TaskNote_GetText", "src/qtask/TaskNote_GetText.c")
+
+
 def test_src_qtask_Task_ReturnZero(h) -> None:
     check_native_file(h, 0x004F64E0, "Task_ReturnZero", "src/qtask/Task_ReturnZero.c")
 

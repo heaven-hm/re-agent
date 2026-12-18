@@ -37,7 +37,35 @@ jobs:
             tests/fixtures/task_system.py \
             tests/fixtures/objects.py \
             tests/helpers/assertions.py \
-            tests/modules/*.py
+            tests/modules/*.py \
+            tests/native/test_Game_CheatKeyDown.py \
+            tests/native/test_Game_CheatKeyPressed.py \
+            tests/native/test_RenderMode_Create.py \
+            tests/native/test_RenderMode_CreateMethod.py \
+            tests/native/test_ParamEvent_Alloc.py \
+            tests/native/test_OffscreenBuffer_DeAllocPalette.py \
+            tests/native/test_Alias_Remove.py \
+            tests/native/test_Alias_Set.py \
+            tests/native/test_HumanCamera_AddHuman.py \
+            tests/native/test_Script_PushWarningLevel.py \
+            tests/native/test_Script_UnrefSymbol.py \
+            tests/native/test_DebugText_Delete.py \
+            tests/native/test_TaskNote_GetText.py \
+            tests/native/test_CubeModifier_Delete.py \
+            tests/native/test_CellMask_Shutdown.py \
+            tests/native/test_D3DTex_Shutdown.py \
+            tests/native/test_Light_Close.py \
+            tests/native/test_Resource_Init.py \
+            tests/native/test_Resource_Shutdown.py \
+            tests/native/test_BoneObj_Init.py \
+            tests/native/test_BoneObj_Shutdown.py \
+            tests/native/test_LensFlare_Shutdown.py \
+            tests/native/test_AreaActivate_RemoveCriteria.py \
+            tests/native/test_HeightMap_Enter.py \
+            tests/native/test_Anim_GetPosKey.py \
+            tests/native/test_QCube_Clear.py \
+            tests/native/test_QCube_Reset.py \
+            tests/test_native_method_logging.py
 
       - name: Check the reconstructed tree
         run: python3 tools/verify_sources.py

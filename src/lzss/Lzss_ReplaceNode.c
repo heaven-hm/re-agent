@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_ReplaceNode
  * Module    : lzss
- * Signature : void Lzss_ReplaceNode(LzssNode * arg1, short arg2, short arg3)
+ * Signature : void Lzss_ReplaceNode(LzssNode * lzssNode, short int16Value, short int16Value2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "lzss.h"
 
-void Lzss_ReplaceNode(LzssNode * arg1, short arg2, short arg3)
+void Lzss_ReplaceNode(LzssNode * lzssNode, short int16Value, short int16Value2)
 {
-  int32_t tree = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t old = (int32_t)(arg2);
-  int32_t new = (int32_t)(arg3);
+  int32_t tree = (int32_t)igi_guest_addr((const void *)(lzssNode));
+  int32_t old = (int32_t)(int16Value);
+  int32_t new = (int32_t)(int16Value2);
   uint32_t * uintPtr1;
   int32_t intValue2;
   uint32_t * uintPtr3;

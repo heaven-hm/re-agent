@@ -17,6 +17,7 @@
 
 int Profile_GetLanguage(void)
 {
+  rt_native_method_enter(0x004062E0u, "Profile_GetLanguage", 0u);
   int32_t active;
 
   active = Profile_GetActive();

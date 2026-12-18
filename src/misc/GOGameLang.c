@@ -3,7 +3,7 @@
  *
  * Name      : GOGameLang
  * Module    : misc
- * Signature : ScriptValue * GOGameLang(ScriptValue * arg1, void * arg2, void * arg3)
+ * Signature : ScriptValue * GOGameLang(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-ScriptValue * GOGameLang(ScriptValue * arg1, void * arg2, void * arg3)
+ScriptValue * GOGameLang(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
   char * _Str1;
   int32_t intValue1;
   uint32_t argInt;

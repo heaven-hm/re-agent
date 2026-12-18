@@ -3,7 +3,7 @@
  *
  * Name      : Gunx2_Destroy
  * Module    : weapon
- * Signature : void Gunx2_Destroy(Gunx2 * t)
+ * Signature : void Gunx2_Destroy(Gunx2 * gunx2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "weapon.h"
 
-void Gunx2_Destroy(Gunx2 * t)
+void Gunx2_Destroy(Gunx2 * gunx2)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x0046DEE0u, "Gunx2_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunx2)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunx2)))));
   Task_Delete(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0xe8)))))))));
   return;
 

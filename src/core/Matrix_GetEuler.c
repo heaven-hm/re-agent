@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_GetEuler
  * Module    : core
- * Signature : void Matrix_GetEuler(const Matrix * m, float * ax, float * ay, float * az)
+ * Signature : void Matrix_GetEuler(const Matrix * matrix2, float * floatPtr, float * floatPtr2, float * floatPtr3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-void Matrix_GetEuler(const Matrix * m, float * ax, float * ay, float * az)
+void Matrix_GetEuler(const Matrix * matrix2, float * floatPtr, float * floatPtr2, float * floatPtr3)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  float * axisX = (float *)igi_ptr((uintptr_t)(ax));
-  float * axisY = (float *)igi_ptr((uintptr_t)(ay));
-  float * axisZ = (float *)igi_ptr((uintptr_t)(az));
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
+  float * axisX = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * axisY = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * axisZ = (float *)igi_ptr((uintptr_t)(floatPtr3));
   long double floatValue1;
   long double floatValue2;
   double localVar_18;

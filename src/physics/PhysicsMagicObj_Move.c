@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsMagicObj_Move
  * Module    : physics
- * Signature : void PhysicsMagicObj_Move(PhysicsMagicObj * o, MoveArg * arg2)
+ * Signature : void PhysicsMagicObj_Move(PhysicsMagicObj * physicsMagicObj, MoveArg * moveArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "physics.h"
 
-void PhysicsMagicObj_Move(PhysicsMagicObj * o, MoveArg * arg2)
+void PhysicsMagicObj_Move(PhysicsMagicObj * physicsMagicObj, MoveArg * moveArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(physicsMagicObj));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(moveArg));
   float floatValue1;
   float * floatPtr2;
   double * doublePtr3;

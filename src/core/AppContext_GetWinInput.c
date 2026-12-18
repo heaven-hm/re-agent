@@ -17,6 +17,7 @@
 
 int AppContext_GetWinInput(void)
 {
+  rt_native_method_enter(0x0048F270u, "AppContext_GetWinInput", 0u);
   return (int)(globalData_005c8be0);
 
 }

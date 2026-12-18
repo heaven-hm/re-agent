@@ -18,6 +18,7 @@
 
 void Cursor_CreateHandler(Cursor * cursor, void * owner)
 {
+  rt_native_method_enter(0x00424C10u, "Cursor_CreateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cursor)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(owner)));
   GuestCursor *self = (GuestCursor *)igi_ptr((uintptr_t)(cursor));
   self->owner = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(owner))));
   self->sprite = 0;

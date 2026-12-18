@@ -18,6 +18,7 @@
 
 void Camera_Init(Camera * camera)
 {
+  rt_native_method_enter(0x004D9950u, "Camera_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(camera)));
   GuestCamera *self = (GuestCamera *)igi_ptr((uintptr_t)(camera));
   self->frame = -1;
   self->count = 0;

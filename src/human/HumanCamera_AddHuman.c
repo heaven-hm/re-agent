@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_AddHuman
  * Module    : human
- * Signature : void HumanCamera_AddHuman(Task * h)
+ * Signature : void HumanCamera_AddHuman(Task * arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,26 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void HumanCamera_AddHuman(Task * h)
+void HumanCamera_AddHuman(Task *task)
 {
-  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  char * charPtr1;
-  uint32_t uintValue2;
-  int32_t intValue3;
+  rt_native_method_enter(0x00484DC0u, "HumanCamera_AddHuman", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
+  GuestHumanCameraEntry *list = (GuestHumanCameraEntry *)igi_ptr((uintptr_t)US_HUMAN_CAMERA_LIST_BASE);
+  int entryIndex;
 
-  intValue3 = 0;
-  charPtr1 = &globalData_005c118d;
-  do {
-    if (*charPtr1 == '\0') {
-      uintValue2 = TaskRef_Add(((Task *)igi_ptr((uintptr_t)((human)))));
-      (&globalData_005c1188)[intValue3 * 2] = uintValue2;
-      (&globalData_005c118d)[intValue3 * 8] = 1;
+  for (entryIndex = 0; entryIndex < (int)US_HUMAN_CAMERA_LIST_SIZE; entryIndex++) {
+    if (list[entryIndex].used == 0) {
+      list[entryIndex].ref = (uint32_t)igi_guest_addr(TaskRef_Add(task));
+      list[entryIndex].used = 1;
       return;
     }
-    charPtr1 = charPtr1 + 8;
-    intValue3 = intValue3 + 1;
-  } while ((int32_t)charPtr1 < 0x5c158d);
-  return;
-
+  }
 }

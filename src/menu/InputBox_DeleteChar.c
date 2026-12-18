@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_DeleteChar
  * Module    : menu
- * Signature : void InputBox_DeleteChar(InputBox * ib, int pos)
+ * Signature : void InputBox_DeleteChar(InputBox * inputBox, int pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void InputBox_DeleteChar(InputBox * ib, int pos)
+void InputBox_DeleteChar(InputBox * inputBox, int pos)
 {
-  int32_t indexB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ib)))));
+  rt_native_method_enter(0x0041D660u, "InputBox_DeleteChar", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(inputBox)), (uint64_t)(uint32_t)(pos));
+  int32_t indexB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((inputBox)))));
   int32_t position = (int32_t)(pos);
   char * charPtr1;
   char charValue2;

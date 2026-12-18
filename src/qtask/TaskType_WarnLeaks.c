@@ -21,6 +21,7 @@
 
 void TaskType_WarnLeaks(void)
 {
+  rt_native_method_enter(0x00401230u, "TaskType_WarnLeaks", 0u);
   for (int32_t index = 0; index < TASK_MAX_TYPES; index++) {
     GuestTaskTypeEntry *entry = (GuestTaskTypeEntry *)igi_ptr((uintptr_t)(TASK_TYPE_BASE + (uint32_t)index * sizeof(GuestTaskTypeEntry)));
     if (entry->used != 0) {

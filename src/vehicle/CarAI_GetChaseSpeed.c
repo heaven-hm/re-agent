@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_GetChaseSpeed
  * Module    : vehicle
- * Signature : long double CarAI_GetChaseSpeed(CarAI * ai)
+ * Signature : long double CarAI_GetChaseSpeed(CarAI * carAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-long double CarAI_GetChaseSpeed(CarAI * ai)
+long double CarAI_GetChaseSpeed(CarAI * carAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(carAI));
   double * carPos;
   uint32_t * step;
   int32_t intValue3;
@@ -48,7 +48,7 @@ long double CarAI_GetChaseSpeed(CarAI * ai)
 
   stackDoublePtr_94 = (double *)aiState;
   position = (double *)0x425916;
-  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)(ai));
+  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)(carAI));
   position = *(double **)(aiState + 0x68);
   node = &localVar_50;
   stackDoublePtr_a0 = (double *)0x425926;

@@ -18,6 +18,7 @@
 
 void DynCubeNode_Link(DynCubeNode * nodeArg, DynCubeObj * objArg)
 {
+  rt_native_method_enter(0x004C6E30u, "DynCubeNode_Link", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(nodeArg)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(objArg)));
   GuestDynCubeNode *node = (GuestDynCubeNode *)igi_ptr((uintptr_t)(nodeArg));
   GuestDynCubeObj *obj = (GuestDynCubeObj *)igi_ptr((uintptr_t)(objArg));
   uint32_t nodeAddress = igi_guest_addr(node);

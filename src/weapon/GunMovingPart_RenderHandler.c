@@ -3,7 +3,7 @@
  *
  * Name      : GunMovingPart_RenderHandler
  * Module    : weapon
- * Signature : void GunMovingPart_RenderHandler(GunPart * p)
+ * Signature : void GunMovingPart_RenderHandler(GunPart * gunPart)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void GunMovingPart_RenderHandler(GunPart * p)
+void GunMovingPart_RenderHandler(GunPart * gunPart)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(gunPart));
   int32_t currentCamera;
   uint32_t event4;
   int32_t intValue3;

@@ -18,6 +18,7 @@
 
 void Wire_Run(Wire * wire)
 {
+  rt_native_method_enter(0x0043F340u, "Wire_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(wire)));
   GuestWire *self = (GuestWire *)igi_ptr((uintptr_t)(wire));
   self->isLastInUse = self->isInUse;
   return;

@@ -17,5 +17,6 @@
 
 uint16_t RigidDynCubeObj_GetType(void)
 {
+  rt_native_method_enter(0x004C48C0u, "RigidDynCubeObj_GetType", 0u);
   return globalData_00547f42;
 }

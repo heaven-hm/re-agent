@@ -21,6 +21,7 @@
 
 uint32_t QCube_AddCallback(uint32_t callback)
 {
+  rt_native_method_enter(0x004D2B80u, "QCube_AddCallback", 1u, (uint64_t)(uint32_t)(callback));
   uint32_t *callbacks = (uint32_t *)igi_ptr((uintptr_t)(QCUBE_CALLBACKS_BASE));
   for (int32_t index = 0; index < QCUBE_CALLBACK_COUNT; index++) {
     if (callbacks[index * 2 + 1] == 0) {

@@ -17,6 +17,7 @@
 
 GraphicOptions * Config_GetGraphicOptions(void)
 {
+  rt_native_method_enter(0x00404590u, "Config_GetGraphicOptions", 0u);
   return ((GraphicOptions *)igi_ptr((uintptr_t)((&globalData_00bc2394 + globalData_00bc2384 * 0x159))));
 
 }

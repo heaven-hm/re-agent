@@ -17,6 +17,7 @@
 
 char PlayerXPHit(void)
 {
+  rt_native_method_enter(0x00416D80u, "PlayerXPHit", 0u);
   return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_0057babc >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe1))))) & 0xFFULL))));
 
 }

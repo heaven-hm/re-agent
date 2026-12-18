@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Expand
  * Module    : script
- * Signature : int Regex_Expand(char * arg1, const char * arg2)
+ * Signature : int Regex_Expand(char * text, const char * text2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-int Regex_Expand(char * arg1, const char * arg2)
+int Regex_Expand(char * text, const char * text2)
 {
-  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(arg1));
-  char * pattern = (char *)igi_ptr((uintptr_t)(arg2));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(text));
+  char * pattern = (char *)igi_ptr((uintptr_t)(text2));
   char * charPtr1;
   bool byteValue2;
   bool byteValue3;

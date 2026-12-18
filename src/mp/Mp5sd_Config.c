@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Config
  * Module    : mp
- * Signature : void Mp5sd_Config(void * arg1, WeaponConfigMsg * m)
+ * Signature : void Mp5sd_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "mp.h"
 
-void Mp5sd_Config(void * arg1, WeaponConfigMsg * m)
+void Mp5sd_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(weaponConfigMsg));
   int32_t find;
   uint32_t alloc;
   long double floatValue3;

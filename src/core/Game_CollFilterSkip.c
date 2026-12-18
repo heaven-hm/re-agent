@@ -18,6 +18,7 @@
 
 void Game_CollFilterSkip(void * item, char * context)
 {
+  rt_native_method_enter(0x00416AB0u, "Game_CollFilterSkip", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(item)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(context)));
   GuestSkipFilter *filter = (GuestSkipFilter *)igi_ptr((uintptr_t)(context));
   uint32_t itemAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(item))));
   filter->visible = (itemAddress != filter->excluded);

@@ -18,6 +18,7 @@
 
 void TerrainLightMap_Hide(TerrainLightMap * lightMap)
 {
+  rt_native_method_enter(0x004F8320u, "TerrainLightMap_Hide", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightMap)));
   GuestTerrainLightMap *self = (GuestTerrainLightMap *)igi_ptr((uintptr_t)(lightMap));
   if (self->visible != 0) {
     globalData_00b97d24 = globalData_00b97d24 - 1;

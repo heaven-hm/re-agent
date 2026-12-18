@@ -18,6 +18,7 @@
 
 uint8_t Human_IsDead(int32_t humanAddress)
 {
+  rt_native_method_enter(0x00463170u, "Human_IsDead", 1u, (uint64_t)(uint32_t)(humanAddress));
   GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)humanAddress);
   return self->dead;
 }

@@ -17,6 +17,7 @@
 
 void PhysicsObj_CreateHandler(void)
 {
+  rt_native_method_enter(0x004FB290u, "PhysicsObj_CreateHandler", 0u);
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_PhysicsObj_create_handler_must_b_0054e4dc)))));
   do {
                     // WARNING: Do nothing block with infinite loop

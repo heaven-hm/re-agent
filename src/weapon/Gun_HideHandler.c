@@ -3,7 +3,7 @@
  *
  * Name      : Gun_HideHandler
  * Module    : weapon
- * Signature : void Gun_HideHandler(Gun * g, int * arg2)
+ * Signature : void Gun_HideHandler(Gun * gun, int * intPtr)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 3/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Gun_HideHandler(Gun * g, int * arg2)
+void Gun_HideHandler(Gun * gun, int * intPtr)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  int32_t * hide = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
+  int32_t * hide = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t intValue1;
   int32_t intValue2;
 

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Pause
  * Module    : menu
- * Signature : void MenuManager_Pause(MenuManager * mm)
+ * Signature : void MenuManager_Pause(MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,9 +16,10 @@
 #include "menu.h"
 #include "../us_guest_types.h"
 
-void MenuManager_Pause(MenuManager * mm)
+void MenuManager_Pause(MenuManager * menuManager)
 {
-  GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(mm));
+  rt_native_method_enter(0x00418FC0u, "MenuManager_Pause", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(menuManager));
   self->state = 3;
   return;
 

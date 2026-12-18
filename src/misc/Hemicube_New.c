@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_New
  * Module    : misc
- * Signature : Hemicube * Hemicube_New(int arg1)
+ * Signature : Hemicube * Hemicube_New(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-Hemicube * Hemicube_New(int arg1)
+Hemicube * Hemicube_New(int intValue)
 {
-  int32_t size = (int32_t)(arg1);
+  int32_t size = (int32_t)(intValue);
   float floatValue1;
   float floatValue2;
   float floatValue3;

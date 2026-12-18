@@ -17,6 +17,7 @@
 
 uint32_t StatusMessage_Changed(int32_t param1)
 {
+  rt_native_method_enter(0x00485750u, "StatusMessage_Changed", 1u, (uint64_t)(uint32_t)(param1));
   VarString_Bind(((VarString *)igi_ptr((uintptr_t)((param1 + 0x60)))), ((Task *)igi_ptr((uintptr_t)((param1)))));
   return 0;
 }

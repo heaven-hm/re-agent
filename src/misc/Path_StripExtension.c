@@ -3,7 +3,7 @@
  *
  * Name      : Path_StripExtension
  * Module    : misc
- * Signature : char * Path_StripExtension(char * arg1, int arg2, const char * arg3)
+ * Signature : char * Path_StripExtension(char * text, int intValue, const char * text2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-char * Path_StripExtension(char * arg1, int arg2, const char * arg3)
+char * Path_StripExtension(char * text, int intValue, const char * text2)
 {
-  int32_t out = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t size = (uint32_t)(arg2);
-  char * path = (char *)igi_ptr((uintptr_t)(arg3));
+  int32_t out = (int32_t)igi_guest_addr((const void *)(text));
+  uint32_t size = (uint32_t)(intValue);
+  char * path = (char *)igi_ptr((uintptr_t)(text2));
   char charValue1;
   uint32_t uintValue2;
   int32_t intValue3;

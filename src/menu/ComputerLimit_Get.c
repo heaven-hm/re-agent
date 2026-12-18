@@ -17,6 +17,7 @@
 
 Vec3d * ComputerLimit_Get(void)
 {
+  rt_native_method_enter(0x00466F60u, "ComputerLimit_Get", 0u);
   if (globalData_005bdc68 == 0) {
     return ((Vec3d *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }

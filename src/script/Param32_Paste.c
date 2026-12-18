@@ -3,7 +3,7 @@
  *
  * Name      : Param32_Paste
  * Module    : script
- * Signature : void Param32_Paste(uint32_t * v, uint32_t ** src)
+ * Signature : void Param32_Paste(uint32_t * uintPtr, uint32_t ** src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "script.h"
 
-void Param32_Paste(uint32_t * v, uint32_t ** src)
+void Param32_Paste(uint32_t * uintPtr, uint32_t ** src)
 {
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
+  rt_native_method_enter(0x004EFAA0u, "Param32_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(uintPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
   uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
   *vector = *((uint32_t *)igi_ptr((uintptr_t)(*source)));
   return;

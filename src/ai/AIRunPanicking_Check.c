@@ -3,7 +3,7 @@
  *
  * Name      : AIRunPanicking_Check
  * Module    : ai
- * Signature : char AIRunPanicking_Check(HumanAI * ai, GraphNode * arg2, PanicData * d)
+ * Signature : char AIRunPanicking_Check(HumanAI * humanAI, GraphNode * graphNode, PanicData * panicData)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "ai.h"
 
-char AIRunPanicking_Check(HumanAI * ai, GraphNode * arg2, PanicData * d)
+char AIRunPanicking_Check(HumanAI * humanAI, GraphNode * graphNode, PanicData * panicData)
 {
-  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
-  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(humanAI));
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(graphNode));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(panicData));
   uint32_t uintValue1;
   uint16_t extraOutVar;
   uint32_t uintValue2;

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_RemoveLine
  * Module    : menu
- * Signature : void StatusMessageScreen_RemoveLine(StatusMessageScreen * s, int i)
+ * Signature : void StatusMessageScreen_RemoveLine(StatusMessageScreen * statusMessageScreen, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_RemoveLine(StatusMessageScreen * s, int i)
+void StatusMessageScreen_RemoveLine(StatusMessageScreen * statusMessageScreen, int intValue)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t index = (int32_t)(i);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(statusMessageScreen));
+  int32_t index = (int32_t)(intValue);
   int32_t message;
   uint32_t * uintPtr2;
 

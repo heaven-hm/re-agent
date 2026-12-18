@@ -13,19 +13,19 @@
 extern "C" {
 #endif
 
-void EditRigidObj_Activate(EditRigidObj * o, WorldMsg * msg);
-void EditRigidObj_Attach(EditRigidObj * o);
+void EditRigidObj_Activate(EditRigidObj * editRigidObj, WorldMsg * msg);
+void EditRigidObj_Attach(EditRigidObj * editRigidObj);
 void EditRigidObj_Close(void);
-void EditRigidObj_Create(EditRigidObj * o);
-void EditRigidObj_Deactivate(EditRigidObj * o, WorldMsg * msg);
-void EditRigidObj_Delete(EditRigidObj * o);
-void EditRigidObj_GetParams(void * arg1, void ** arg2);
+void EditRigidObj_Create(EditRigidObj * editRigidObj);
+void EditRigidObj_Deactivate(EditRigidObj * editRigidObj, WorldMsg * msg);
+void EditRigidObj_Delete(EditRigidObj * editRigidObj);
+void EditRigidObj_GetParams(void * dataPtr, void ** dataPtr2);
 uint16_t EditRigidObj_GetType();
 int32_t EditRigidObj_New();
 uint32_t EditRigidObj_OnEvent();
 void EditRigidObj_Open(void);
 uint32_t EditRigidObj_ParamsChanged();
-void EditRigidObj_Run(EditRigidObj * o);
+void EditRigidObj_Run(EditRigidObj * editRigidObj);
 #ifdef __cplusplus
 }
 #endif

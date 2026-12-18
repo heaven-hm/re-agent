@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_ParamsChanged
  * Module    : misc
- * Signature : void FlatLayer_ParamsChanged(FlatLayer * l)
+ * Signature : void FlatLayer_ParamsChanged(FlatLayer * flatLayer)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void FlatLayer_ParamsChanged(FlatLayer * l)
+void FlatLayer_ParamsChanged(FlatLayer * flatLayer)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  int32_t length = (int32_t)igi_guest_addr((const void *)(flatLayer));
   char * charPtr1;
   uint32_t uintValue2;
   char charValue3;

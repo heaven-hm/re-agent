@@ -3,7 +3,7 @@
  *
  * Name      : Human_CollFilterHandler
  * Module    : human
- * Signature : void Human_CollFilterHandler(Human * h, TargetQuery * q)
+ * Signature : void Human_CollFilterHandler(Human * human2, TargetQuery * targetQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Human_CollFilterHandler(Human * h, TargetQuery * q)
+void Human_CollFilterHandler(Human * human2, TargetQuery * targetQuery)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  uint8_t * quat = (uint8_t *)igi_ptr((uintptr_t)(q));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
+  uint8_t * quat = (uint8_t *)igi_ptr((uintptr_t)(targetQuery));
   char player;
   uint32_t random;
   int32_t team;

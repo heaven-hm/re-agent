@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetRoot
  * Module    : anim
- * Signature : void BoneObj_GetRoot(Matrix ** m, Quat ** q)
+ * Signature : void BoneObj_GetRoot(Matrix ** matrixPtr, Quat ** quatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "anim.h"
 
-void BoneObj_GetRoot(Matrix ** m, Quat ** q)
+void BoneObj_GetRoot(Matrix ** matrixPtr, Quat ** quatPtr)
 {
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  rt_native_method_enter(0x004D4190u, "BoneObj_GetRoot", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(matrixPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(quatPtr)));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrixPtr));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(quatPtr));
   if (matrix != (uint32_t *)0x0) {
     *matrix = globalData_00a538ec;
   }

@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Changed
  * Module    : menu
- * Signature : void TypeWriterBox_Changed(TypeWriterBox * tw, void * arg2)
+ * Signature : void TypeWriterBox_Changed(TypeWriterBox * typeWriterBox, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Changed(TypeWriterBox * tw, void * arg2)
+void TypeWriterBox_Changed(TypeWriterBox * typeWriterBox, void * dataPtr)
 {
-  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(tw));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(typeWriterBox));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t font;
   uint32_t string;
   uint32_t changedEvent;

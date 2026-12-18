@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_Create
  * Module    : anim
- * Signature : void SplinePath_Create(SplinePath * p)
+ * Signature : void SplinePath_Create(SplinePath * splinePath)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "anim.h"
 
-void SplinePath_Create(SplinePath * p)
+void SplinePath_Create(SplinePath * splinePath)
 {
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  rt_native_method_enter(0x0051A240u, "SplinePath_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePath)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePath)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

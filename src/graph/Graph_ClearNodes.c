@@ -18,14 +18,15 @@
 
 void Graph_ClearNodes(Graph * graph, int count)
 {
+  rt_native_method_enter(0x004F96E0u, "Graph_ClearNodes", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)), (uint64_t)(uint32_t)(count));
   GuestGraph *self = (GuestGraph *)igi_ptr((uintptr_t)(graph));
 
   if (self->nodes != 0) {
-    int32_t nodeSize = Graph_GetNodeSize((Graph *)self);
+    int32_t nodeSize = Graph_GetNodeSize(((Graph *)igi_ptr((uintptr_t)(self))));
     uint8_t *nodes = (uint8_t *)igi_ptr(self->nodes);
 
     for (int32_t index = 0; index < count; index++) {
-      *(int32_t *)(nodes + (uint32_t)index * (uint32_t)nodeSize) = -1;
+      *((int32_t *)igi_ptr((uintptr_t)((nodes + (uint32_t)index * (uint32_t)nodeSize)))) = -1;
     }
   }
   return;

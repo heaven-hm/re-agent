@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_Parse
  * Module    : anim
- * Signature : void AnimData_Parse(AnimTask * t, TaskParseMsg * msg)
+ * Signature : void AnimData_Parse(AnimTask * animTask, TaskParseMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimData_Parse(AnimTask * t, TaskParseMsg * msg)
+void AnimData_Parse(AnimTask * animTask, TaskParseMsg * msg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(animTask));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   char argInt;
   int32_t argInt2;

@@ -718,6 +718,9 @@ def main() -> int:
         if not parsed:
             continue
         _, _, def_line, ret_type, name, params, body = parsed
+        # Generated entry hooks are not part of the recovered body.  Strip an
+        # existing hook before safety/call analysis so regeneration is idempotent.
+        body = re.sub(r"\A\{\n  rt_native_method_enter\([^\n]*\);\n", "{\n", body, count=1)
         parsed_by_path[p] = (addr, ret_type, name, params, body, txt)
         parsed_by_name[name] = (addr, ret_type, params, p)
 
@@ -990,6 +993,33 @@ def main() -> int:
                 reject(p, "dependency-pruning", "unsafe-callee-abi", ev_call)
                 changed = True
         active_files, active_entries = kept_files, kept_entries
+
+    # Instrument every active recovered C11 function at entry so direct
+    # native-to-native calls are logged as well as dispatcher-mediated calls.
+    # Keep the generated call first in the body; do not duplicate it on reruns.
+    for p, (addr, name, _ret_type, params) in zip(active_files, active_entries):
+        txt = p.read_text()
+        entry_args = []
+        for param_type, param_name in params:
+            clean_type = re.sub(r"\b(?:const|volatile)\b", " ", param_type)
+            clean_type = re.sub(r"\s+", " ", clean_type).strip()
+            if is_pointer_ctype(param_type) or "*" in param_type:
+                entry_args.append(f"(uint64_t)(uint32_t)igi_guest_addr((const void *)({param_name}))")
+            elif "64" in clean_type:
+                entry_args.append(f"(uint64_t)({param_name})")
+            else:
+                entry_args.append(f"(uint64_t)(uint32_t)({param_name})")
+        if entry_args:
+            entry_line = (f'  rt_native_method_enter(0x{addr:08X}u, "{name}", '
+                          f'{len(entry_args)}u, {", ".join(entry_args)});\n')
+        else:
+            entry_line = f'  rt_native_method_enter(0x{addr:08X}u, "{name}", 0u);\n'
+        pattern = re.compile(r"(\n\{\n)(?:  rt_native_method_enter\([^\n]*\);\n)?")
+        new_txt, count = pattern.subn(lambda m: m.group(1) + entry_line, txt, count=1)
+        if count != 1:
+            raise RuntimeError(f"cannot insert native-method entry hook in {p}")
+        if new_txt != txt:
+            p.write_text(new_txt)
 
     # Find all non-active internal src/ callees referenced by active_files so we can
     # emit C trampolines (`guest_call`) in src_dispatch.c.
@@ -1436,7 +1466,7 @@ void src_stats_write_report(const char *path)
         "    g_igi_src_native = (mode == RT_EXEC_ORIGINAL) ? 0 : 1;",
         "    g_src_native_strict = (mode == RT_EXEC_NATIVE) ? 1 : 0;",
         '    const char *v = getenv("IGI_SRC_NATIVE");',
-        "    if (v && *v && mode != RT_EXEC_ORIGINAL && !g_src_native_strict) {",
+        "    if (v && *v && mode != RT_EXEC_ORIGINAL) {",
         "        if (v[0] == '0' && v[1] == '\\0') {",
         "            g_igi_src_native = 0;",
         "        } else if (v[0] == '-') {",
@@ -1475,7 +1505,7 @@ void src_stats_write_report(const char *path)
         "                   addr == g_native_decline ||",
         "                   addr < g_src_native_range_lo || addr > g_src_native_range_hi;",
         "    if (g_src_native_strict)",
-        "        declined = !g_igi_src_native || addr == g_native_decline;",
+        "        declined = !g_igi_src_native || addr == g_src_native_decline || addr == g_native_decline;",
         "    if (declined) {",
         "        if (__builtin_expect(g_rt_config.dispatch_log != 0, 0) &&",
         "            rt_config_filter_match(addr, name))",
@@ -1528,9 +1558,11 @@ void src_stats_write_report(const char *path)
         # Differential hook: IGI_NATIVE_CHECK / IGI_NATIVE_DUMP (runtime/src/capture.c)
         lines.append(f"    if (__builtin_expect(g_native_hook != 0, 0)) {{ int hr_ = g_native_hook(0x{addr:08X}u, c, esp, ecx, eax, ret); if (hr_ >= 0) return hr_; }}")
         lines.append(f'    if (!src_should_run({meta_idx}u, 0x{addr:08X}u, "{name}")) {{')
+        lines.append(f'        if (rt_native_strict()) rt_native_fail(c, 0x{addr:08X}u, RD32(esp), "{name}", "native C11 hook declined");')
         lines.append(f'        if (__builtin_expect(g_src_stats_on != 0, 0)) src_stats_fallback({meta_idx}u);')
         lines.append(f'        if (__builtin_expect(rt_config_guest_calls_enabled(), 0)) rt_guest_call_event(0x{addr:08X}u, "{name}");')
         lines.append(f'        if (__builtin_expect(g_rt_config.dispatch_log != 0, 0) && rt_config_filter_match(0x{addr:08X}u, "{name}")) rt_dispatch_event(0x{addr:08X}u, "{name}", 0, "native declined");')
+        lines.append(f'        if (rt_native_strict()) rt_native_fail(c, 0x{addr:08X}u, RD32(esp), "{name}", "native C11 hook declined");')
         lines.append("        return 0;")
         lines.append("    }")
         lines.append("    uint32_t saved_esp = c->r[4];")

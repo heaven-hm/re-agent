@@ -17,6 +17,7 @@
 
 void Rudder_Close(void)
 {
+  rt_native_method_enter(0x00436770u, "Rudder_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0057bd74));
   return;
 

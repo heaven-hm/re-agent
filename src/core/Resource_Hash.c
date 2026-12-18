@@ -17,6 +17,7 @@
 
 uint32_t Resource_Hash(char * name)
 {
+  rt_native_method_enter(0x004B5B30u, "Resource_Hash", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
   char * charPtr1;
   char charValue2;
   uint32_t uintValue3;

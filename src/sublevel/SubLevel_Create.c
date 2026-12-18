@@ -17,6 +17,7 @@
 
 uint32_t SubLevel_Create(int32_t text)
 {
+  rt_native_method_enter(0x004886F0u, "SubLevel_Create", 1u, (uint64_t)(uint32_t)(text));
   *((uint8_t *)igi_ptr((uintptr_t)((text + 0x20)))) = 0;
   return 0;
 }

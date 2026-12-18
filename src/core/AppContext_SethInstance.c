@@ -17,6 +17,7 @@
 
 uint32_t AppContext_SethInstance(uint32_t hInstance)
 {
+  rt_native_method_enter(0x0048F0D0u, "AppContext_SethInstance", 1u, (uint64_t)(uint32_t)(hInstance));
   globalData_005c8bc0 = hInstance;
   return 0;
 }

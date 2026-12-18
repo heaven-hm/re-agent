@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Use
  * Module    : camera
- * Signature : void Binocular_Use(Binocular * b, WeaponUseArg * a)
+ * Signature : void Binocular_Use(Binocular * binocular, WeaponUseArg * weaponUseArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "camera.h"
 
-void Binocular_Use(Binocular * b, WeaponUseArg * a)
+void Binocular_Use(Binocular * binocular, WeaponUseArg * weaponUseArg)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(binocular));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(weaponUseArg));
   int32_t intValue1;
   uint32_t * uintPtr2;
   int32_t * ptrVal3;

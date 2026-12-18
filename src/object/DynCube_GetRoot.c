@@ -18,6 +18,7 @@
 
 DynCubeNode * DynCube_GetRoot(Terrain * terrain, int tree)
 {
+  rt_native_method_enter(0x004C7750u, "DynCube_GetRoot", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrain)), (uint64_t)(uint32_t)(tree));
   GuestTerrain *self = (GuestTerrain *)igi_ptr((uintptr_t)(terrain));
   return (DynCubeNode *)igi_ptr(self->roots[tree]);
 

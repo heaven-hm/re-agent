@@ -3,7 +3,7 @@
  *
  * Name      : AnimSound_Parse
  * Module    : anim
- * Signature : void AnimSound_Parse(Task * t, AnimSoundParse * p)
+ * Signature : void AnimSound_Parse(Task * task2, AnimSoundParse * animSoundParse)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "anim.h"
 
-void AnimSound_Parse(Task * t, AnimSoundParse * p)
+void AnimSound_Parse(Task * task2, AnimSoundParse * animSoundParse)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  int32_t * param = (int32_t *)igi_ptr((uintptr_t)(p));
+  rt_native_method_enter(0x0051B4B0u, "AnimSound_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(animSoundParse)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
+  int32_t * param = (int32_t *)igi_ptr((uintptr_t)(animSoundParse));
   int32_t intValue1;
   int32_t intValue2;
   uint8_t argInt;

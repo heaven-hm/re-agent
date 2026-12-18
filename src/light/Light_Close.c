@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "light.h"
+#include "../us_guest_types.h"
 
 void Light_Close(void)
 {
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b041e0)))));
+  rt_native_method_enter(0x004DA8A0u, "Light_Close", 0u);
+  Pool_Free((Pool *)igi_ptr(US_LIGHT_POOL_ADDR));
   return;
-
 }

@@ -17,6 +17,7 @@
 
 uint32_t Display_SetClearColor(uint32_t red, uint32_t green, uint32_t blue)
 {
+  rt_native_method_enter(0x00491E70u, "Display_SetClearColor", 3u, (uint64_t)(uint32_t)(red), (uint64_t)(uint32_t)(green), (uint64_t)(uint32_t)(blue));
   globalData_00bcadf0 = red & 0xff;
   globalData_00bcadf4 = green & 0xff;
   globalData_00bcadf8 = blue & 0xff;

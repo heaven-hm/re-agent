@@ -18,6 +18,7 @@
 
 void Cabinet_Use(Cabinet * cabinet, CabinetUseArg * useArg)
 {
+  rt_native_method_enter(0x00444940u, "Cabinet_Use", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cabinet)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(useArg)));
   GuestCabinet *self = (GuestCabinet *)igi_ptr((uintptr_t)(cabinet));
   GuestCabinetUseArg *arg = (GuestCabinetUseArg *)igi_ptr((uintptr_t)(useArg));
   GuestLevelFlow *levelFlow = (GuestLevelFlow *)igi_ptr((uintptr_t)(globalData_00bc2360));

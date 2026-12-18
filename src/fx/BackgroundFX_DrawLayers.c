@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawLayers
  * Module    : fx
- * Signature : void BackgroundFX_DrawLayers(BackgroundFX * fx, float arg2)
+ * Signature : void BackgroundFX_DrawLayers(BackgroundFX * backgroundFX, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawLayers(BackgroundFX * fx, float arg2)
+void BackgroundFX_DrawLayers(BackgroundFX * backgroundFX, float floatValue)
 {
-  uint32_t effect = (uint32_t)igi_guest_addr((const void *)(fx));
-  double time = (double)(arg2);
+  uint32_t effect = (uint32_t)igi_guest_addr((const void *)(backgroundFX));
+  double time = (double)(floatValue);
   long double floatValue1;
   uint8_t localVar_1c [28];
 

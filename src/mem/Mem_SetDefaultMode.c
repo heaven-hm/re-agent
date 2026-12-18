@@ -17,6 +17,7 @@
 
 void Mem_SetDefaultMode(void)
 {
+  rt_native_method_enter(0x004B0D40u, "Mem_SetDefaultMode", 0u);
   globalData_009422fd = 1;
   return;
 

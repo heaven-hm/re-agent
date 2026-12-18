@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_LoadRoutes
  * Module    : ai
- * Signature : void AIGraph_LoadRoutes(AIGraph * g, GraphStream ** s)
+ * Signature : void AIGraph_LoadRoutes(AIGraph * aiGraph, GraphStream ** graphStreamPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIGraph_LoadRoutes(AIGraph * g, GraphStream ** s)
+void AIGraph_LoadRoutes(AIGraph * aiGraph, GraphStream ** graphStreamPtr)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(aiGraph));
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(graphStreamPtr));
   GraphStream_ReadBlob
             ((GraphStream *)(uintptr_t)(*text), (void *)(uintptr_t)(*(uint32_t *)(group + 0xb8)), (int)(*(int32_t *)(group + 0x58) * *(int32_t *)(group + 0x58) * 8));
   return;

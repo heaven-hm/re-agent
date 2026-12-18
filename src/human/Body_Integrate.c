@@ -3,7 +3,7 @@
  *
  * Name      : Body_Integrate
  * Module    : human
- * Signature : int Body_Integrate(Body * b, float * m)
+ * Signature : int Body_Integrate(Body * body, float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-int Body_Integrate(Body * b, float * m)
+int Body_Integrate(Body * body, float * floatPtr)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(body));
+  float * matrix = (float *)igi_ptr((uintptr_t)(floatPtr));
   float floatValue1;
   float floatValue2;
   float floatValue3;

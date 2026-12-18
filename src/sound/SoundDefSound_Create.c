@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Create
  * Module    : sound
- * Signature : void SoundDefSound_Create(SoundDefSound * s, SoundCreateArg * arg2)
+ * Signature : void SoundDefSound_Create(SoundDefSound * soundDefSound, SoundCreateArg * soundCreateArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefSound_Create(SoundDefSound * s, SoundCreateArg * arg2)
+void SoundDefSound_Create(SoundDefSound * soundDefSound, SoundCreateArg * soundCreateArg)
 {
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundDefSound)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(soundCreateArg));
   char charValue1;
   int32_t intValue2;
   uint32_t hBucket;

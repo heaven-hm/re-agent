@@ -22,14 +22,19 @@ def _run(tmp_path: Path, config_text: str | None, extra_env: dict[str, str] | No
     verify_retail_sha256(exe)
     env = dict(os.environ)
     env["IGI_EXE"] = str(exe)
-    env["IGI_DIR"] = str(exe.parent)
-    env["IGI_PATH"] = str(exe.parent)
+    # Isolate game/config-dir discovery from the developer's real game folder,
+    # which may contain a live igi.ini that shadows the hermetic default/cwd
+    # scenarios.  IGI_EXE still points at the verified retail binary (loaded
+    # directly; headless list/difftest mode reads no other game data).
+    env["IGI_DIR"] = str(tmp_path)
+    env["IGI_PATH"] = str(tmp_path)
     env["IGI_HEADLESS"] = "1"
     env["IGI_DIFFTEST"] = "list"
     for k in ("IGI_CONFIG", "IGI_EXEC_MODE", "IGI_LOG_ENABLED", "IGI_LOG_LEVEL",
-              "IGI_LOG_NATIVE_CALLS", "IGI_LOG_GUEST_CALLS", "IGI_LOG_DISPATCH",
-              "IGI_LOG_RENDERING", "IGI_LOG_RESOURCES", "IGI_LOG_MEMORY", "IGI_LOG_AUDIO",
-              "IGI_LOG_FILTER"):
+              "IGI_LOG_NATIVE_CALLS", "IGI_LOG_NATIVE_METHODS", "IGI_LOG_GUEST_CALLS",
+              "IGI_LOG_DISPATCH", "IGI_LOG_RENDERING", "IGI_LOG_RESOURCES", "IGI_LOG_MEMORY",
+              "IGI_LOG_AUDIO", "IGI_LOG_FILTER", "IGI_LOG_EXCLUDE", "IGI_INVENTORY",
+              "IGI_INVENTORY_FILE", "IGI_NATIVE_STATS", "IGI_RUNTIME_REPORT"):
         env.pop(k, None)
     if extra_env:
         env.update(extra_env)
@@ -145,3 +150,92 @@ def test_config_loaded_from_cwd_igi_ini(tmp_path: Path) -> None:
     assert proc.returncode == 0, proc.stderr
     assert "execution.mode=native" in proc.stderr
     assert "test.ini" not in proc.stderr
+
+
+def test_sample_hz_accepts_fractional_values(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nsample_hz = 0.5\n")
+    assert proc.returncode == 0, proc.stderr
+    assert "sample_hz=0.5" in proc.stderr
+
+
+def test_sample_hz_rejects_values_below_range(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nsample_hz = 0.01\n")
+    assert proc.returncode == 2
+    assert "invalid sample rate" in proc.stderr
+
+
+def test_sample_delay_sets_effective_rate(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nsample_delay = 5\n")
+    assert proc.returncode == 0, proc.stderr
+    assert "sample_hz=0.2" in proc.stderr
+
+
+def test_sample_delay_rejects_invalid(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nsample_delay = 0\n")
+    assert proc.returncode == 2
+    assert "invalid sample delay" in proc.stderr
+
+
+def test_log_delay_sets_log_interval(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nlog_delay = 10\n")
+    assert proc.returncode == 0, proc.stderr
+    assert "log_delay=10" in proc.stderr
+
+
+def test_log_delay_rejects_invalid(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nlog_delay = 0\n")
+    assert proc.returncode == 2
+    assert "invalid log delay" in proc.stderr
+
+
+def test_log_delay_env_override(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\nlog_delay = 10\n",
+                extra_env={"IGI_LOG_DELAY": "5"})
+    assert proc.returncode == 0, proc.stderr
+    assert "log_delay=5" in proc.stderr
+
+
+def test_include_exclude_inventory_ini_parsed(tmp_path: Path) -> None:
+    cfg = (
+        "[logging]\n"
+        "enabled = true\n"
+        "level = info\n"
+        "include = Foo, 0x00489610\n"
+        "exclude = Bar, Baz\n"
+        "inventory = true\n"
+        "inventory_file = /tmp/igi_inv.log\n"
+    )
+    proc = _run(tmp_path, cfg)
+    assert proc.returncode == 0, proc.stderr
+    assert "filter='Foo, 0x00489610'" in proc.stderr
+    assert "exclude='Bar, Baz'" in proc.stderr
+    assert "inventory=1" in proc.stderr
+    assert "inventory_file='/tmp/igi_inv.log'" in proc.stderr
+
+
+def test_exclude_and_inventory_env_overrides(tmp_path: Path) -> None:
+    cfg = "[logging]\nenabled = true\nlevel = info\n"
+    proc = _run(tmp_path, cfg, extra_env={
+        "IGI_LOG_EXCLUDE": "Evil",
+        "IGI_INVENTORY": "0",
+        "IGI_INVENTORY_FILE": "/tmp/env_inv.log",
+    })
+    assert proc.returncode == 0, proc.stderr
+    assert "exclude='Evil'" in proc.stderr
+    assert "inventory=0" in proc.stderr
+    assert "inventory_file='/tmp/env_inv.log'" in proc.stderr
+
+
+def test_inventory_invalid_bool_is_rejected(tmp_path: Path) -> None:
+    proc = _run(tmp_path, "[logging]\ninventory = maybe\n")
+    assert proc.returncode == 2
+    assert "invalid boolean" in proc.stderr
+
+
+def test_exclude_blacklist_does_not_change_default_filter(tmp_path: Path) -> None:
+    # No include/exclude: filter and exclude are both empty, everything matches.
+    proc = _run(tmp_path, "[logging]\nenabled = true\nlevel = info\n")
+    assert proc.returncode == 0, proc.stderr
+    assert "filter=''" in proc.stderr
+    assert "exclude=''" in proc.stderr
+    assert "inventory=1" in proc.stderr

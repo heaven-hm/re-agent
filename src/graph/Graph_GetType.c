@@ -17,5 +17,6 @@
 
 uint16_t Graph_GetType(void)
 {
+  rt_native_method_enter(0x004F9210u, "Graph_GetType", 0u);
   return globalData_0054e364;
 }

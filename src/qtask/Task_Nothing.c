@@ -17,5 +17,6 @@
 
 uint32_t Task_Nothing(void)
 {
+  rt_native_method_enter(0x004D3710u, "Task_Nothing", 0u);
   return 0;
 }

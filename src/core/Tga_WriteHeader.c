@@ -3,7 +3,7 @@
  *
  * Name      : Tga_WriteHeader
  * Module    : core
- * Signature : void Tga_WriteHeader(void * f, TgaHeader * h, uint16_t arg3, uint16_t arg4)
+ * Signature : void Tga_WriteHeader(void * dataPtr, TgaHeader * tgaHeader, uint16_t uint16Value, uint16_t uint16Value2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-void Tga_WriteHeader(void * f, TgaHeader * h, uint16_t arg3, uint16_t arg4)
+void Tga_WriteHeader(void * dataPtr, TgaHeader * tgaHeader, uint16_t uint16Value, uint16_t uint16Value2)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
-  uint8_t * handle = (uint8_t *)igi_ptr((uintptr_t)(h));
-  uint32_t width = (uint32_t)(arg3);
-  uint32_t height = (uint32_t)(arg4);
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(dataPtr));
+  uint8_t * handle = (uint8_t *)igi_ptr((uintptr_t)(tgaHeader));
+  uint32_t width = (uint32_t)(uint16Value);
+  uint32_t height = (uint32_t)(uint16Value2);
   *((uint16_t *)igi_ptr((uintptr_t)((handle + 0xc)))) = width;
   *((uint16_t *)igi_ptr((uintptr_t)((handle + 0xe)))) = height;
   *handle = 0;

@@ -52,6 +52,14 @@ def test_src_config_Config_GetActionCount(h) -> None:
     check_native_file(h, 0x004062B0, "Config_GetActionCount", "src/config/Config_GetActionCount.c")
 
 
+def test_src_config_Config_GetLanguageCount(h) -> None:
+    check_native_file(h, 0x00406310, "Config_GetLanguageCount", "src/config/Config_GetLanguageCount.c")
+
+
+def test_src_config_Config_GetLanguageName(h) -> None:
+    check_native_file(h, 0x00406320, "Config_GetLanguageName", "src/config/Config_GetLanguageName.c")
+
+
 def test_src_config_Config_GetDifficultyName(h) -> None:
     check_native_file(h, 0x00406330, "Config_GetDifficultyName", "src/config/Config_GetDifficultyName.c")
 

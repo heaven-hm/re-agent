@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_IsCameraCellVisible
  * Module    : fx
- * Signature : int RainObj_IsCameraCellVisible(RainObj * r)
+ * Signature : int RainObj_IsCameraCellVisible(RainObj * rainObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-int RainObj_IsCameraCellVisible(RainObj * r)
+int RainObj_IsCameraCellVisible(RainObj * rainObj)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(rainObj));
   double doubleValue1;
   double * doublePtr2;
   int32_t intValue3;

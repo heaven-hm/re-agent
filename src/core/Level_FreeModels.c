@@ -17,6 +17,7 @@
 
 void Level_FreeModels(void)
 {
+  rt_native_method_enter(0x004F0CD0u, "Level_FreeModels", 0u);
   ModelFile_Free(((ModelFile *)igi_ptr((uintptr_t)((globalData_00a70c94)))));
   return;
 

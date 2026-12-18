@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_Delete
  * Module    : anim
- * Signature : void SplineObjWaypoint_Delete(Waypoint * w)
+ * Signature : void SplineObjWaypoint_Delete(Waypoint * waypoint)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplineObjWaypoint_Delete(Waypoint * w)
+void SplineObjWaypoint_Delete(Waypoint * waypoint)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waypoint));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t next;

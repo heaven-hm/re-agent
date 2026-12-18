@@ -17,5 +17,6 @@
 
 uint8_t DeathZone_GetEvent(void)
 {
+  rt_native_method_enter(0x00466230u, "DeathZone_GetEvent", 0u);
   return globalData_0053f4fe;
 }

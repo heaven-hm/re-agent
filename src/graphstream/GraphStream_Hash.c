@@ -17,6 +17,7 @@
 
 int32_t GraphStream_Hash(char * name)
 {
+  rt_native_method_enter(0x004F9E70u, "GraphStream_Hash", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
   int32_t intValue1;
   char charValue2;
   uint32_t uintValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Pool_Free
  * Module    : misc
- * Signature : void Pool_Free(Pool * arg1)
+ * Signature : void Pool_Free(Pool * pool2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-void Pool_Free(Pool * arg1)
+void Pool_Free(Pool * pool2)
 {
-  uint32_t * pool = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  rt_native_method_enter(0x004B0B70u, "Pool_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pool2)));
+  uint32_t * pool = (uint32_t *)igi_ptr((uintptr_t)(pool2));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*pool)))));
   *pool = 0;
   return;

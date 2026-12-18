@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_UseQuery
  * Module    : world
- * Signature : void StationaryGun_UseQuery(StatGun * o, UseQuery * q)
+ * Signature : void StationaryGun_UseQuery(StatGun * statGun, UseQuery * useQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void StationaryGun_UseQuery(StatGun * o, UseQuery * q)
+void StationaryGun_UseQuery(StatGun * statGun, UseQuery * useQuery)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(statGun));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(useQuery));
   double stackDouble_18;
   double stackDouble_10;
   double stackDouble_8;

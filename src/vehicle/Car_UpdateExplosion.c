@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateExplosion
  * Module    : vehicle
- * Signature : void Car_UpdateExplosion(Car * o)
+ * Signature : void Car_UpdateExplosion(Car * car)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Car_UpdateExplosion(Car * o)
+void Car_UpdateExplosion(Car * car)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(car));
   float floatValue1;
   int32_t intValue2;
   uint32_t random;

@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_DrawIcon
  * Module    : terminal
- * Signature : void Terminal_DrawIcon(Terminal * t, char ** arg2)
+ * Signature : void Terminal_DrawIcon(Terminal * terminal, char ** text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "terminal.h"
 
-void Terminal_DrawIcon(Terminal * t, char ** arg2)
+void Terminal_DrawIcon(Terminal * terminal, char ** text)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00443DA0u, "Terminal_DrawIcon", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terminal)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((terminal)))));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(text));
   StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*arg)))), ((void *)igi_ptr((uintptr_t)((*arg + 0x404)))));
   return;
 

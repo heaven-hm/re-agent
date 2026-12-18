@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_AddSymbols
  * Module    : terminal
- * Signature : void Terminal_AddSymbols(Terminal * t)
+ * Signature : void Terminal_AddSymbols(Terminal * terminal)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "terminal.h"
 
-void Terminal_AddSymbols(Terminal * t)
+void Terminal_AddSymbols(Terminal * terminal)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terminal));
   uint16_t type;
   int32_t activateEvent;
   uint8_t stackBytes_c0 [64];

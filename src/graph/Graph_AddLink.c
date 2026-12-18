@@ -3,7 +3,7 @@
  *
  * Name      : Graph_AddLink
  * Module    : graph
- * Signature : GraphLink * Graph_AddLink(Graph * g, int a, int b, int arg4)
+ * Signature : GraphLink * Graph_AddLink(Graph * graph, int intValue, int intValue2, int intValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "graph.h"
 
-GraphLink * Graph_AddLink(Graph * g, int a, int b, int arg4)
+GraphLink * Graph_AddLink(Graph * graph, int intValue, int intValue2, int intValue3)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  uint32_t valueA = (uint32_t)(a);
-  uint32_t valueB = (uint32_t)(b);
-  uint32_t cost = (uint32_t)(arg4);
+  rt_native_method_enter(0x004F9B80u, "Graph_AddLink", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)(intValue3));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graph)))));
+  uint32_t valueA = (uint32_t)(intValue);
+  uint32_t valueB = (uint32_t)(intValue2);
+  uint32_t cost = (uint32_t)(intValue3);
   uint32_t * alloc;
   uint32_t node;
 

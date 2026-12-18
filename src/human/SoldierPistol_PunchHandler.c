@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_PunchHandler
  * Module    : human
- * Signature : void SoldierPistol_PunchHandler(Soldier * h, SoldierPunch * p)
+ * Signature : void SoldierPistol_PunchHandler(Soldier * soldier, SoldierPunch * soldierPunch)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void SoldierPistol_PunchHandler(Soldier * h, SoldierPunch * p)
+void SoldierPistol_PunchHandler(Soldier * soldier, SoldierPunch * soldierPunch)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  float * param = (float *)igi_ptr((uintptr_t)(p));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
+  float * param = (float *)igi_ptr((uintptr_t)(soldierPunch));
   float * floatPtr1;
   float floatValue2;
   double * position;

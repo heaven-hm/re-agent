@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_GetBounds
  * Module    : object
- * Signature : void SectorObject_GetBounds(SectorObject * so, Vec3f * arg2, float * arg3)
+ * Signature : void SectorObject_GetBounds(SectorObject * sectorObject, Vec3f * vec3F, float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "object.h"
 
-void SectorObject_GetBounds(SectorObject * so, Vec3f * arg2, float * arg3)
+void SectorObject_GetBounds(SectorObject * sectorObject, Vec3f * vec3F, float * floatPtr)
 {
-  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
-  float * center = (float *)igi_ptr((uintptr_t)(arg2));
-  float * radius = (float *)igi_ptr((uintptr_t)(arg3));
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(sectorObject));
+  float * center = (float *)igi_ptr((uintptr_t)(vec3F));
+  float * radius = (float *)igi_ptr((uintptr_t)(floatPtr));
   float floatValue1;
   int32_t * ptrVal2;
   int32_t intValue3;

@@ -17,6 +17,7 @@
 
 void ConditionalSound_Close(void)
 {
+  rt_native_method_enter(0x00425580u, "ConditionalSound_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0057bc68));
   QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057bc6c)))));
   return;

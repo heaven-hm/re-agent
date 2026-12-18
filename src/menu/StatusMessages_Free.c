@@ -17,6 +17,7 @@
 
 void StatusMessages_Free(void)
 {
+  rt_native_method_enter(0x004868C0u, "StatusMessages_Free", 0u);
   Resource_Flush(((void *)igi_ptr((uintptr_t)((globalData_005c8a40)))));
   return;
 

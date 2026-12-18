@@ -17,6 +17,7 @@
 
 uint32_t HumanAI_PushAction(uint32_t start, uint32_t param, uint32_t flags)
 {
+  rt_native_method_enter(0x00450E10u, "HumanAI_PushAction", 3u, (uint64_t)(uint32_t)(start), (uint64_t)(uint32_t)(param), (uint64_t)(uint32_t)(flags));
   uint32_t uintValue1;
   uint32_t * freeAction;
 

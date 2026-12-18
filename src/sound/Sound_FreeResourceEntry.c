@@ -3,7 +3,7 @@
  *
  * Name      : Sound_FreeResourceEntry
  * Module    : sound
- * Signature : void Sound_FreeResourceEntry(ResourceEntry * e)
+ * Signature : void Sound_FreeResourceEntry(ResourceEntry * resourceEntry)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void Sound_FreeResourceEntry(ResourceEntry * e)
+void Sound_FreeResourceEntry(ResourceEntry * resourceEntry)
 {
-  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(resourceEntry));
   int32_t intValue1;
   int32_t intValue2;
   int32_t hName;

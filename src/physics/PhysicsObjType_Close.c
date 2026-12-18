@@ -17,6 +17,7 @@
 
 void PhysicsObjType_Close(void)
 {
+  rt_native_method_enter(0x004EDFB0u, "PhysicsObjType_Close", 0u);
   TaskEvent_Free(globalData_0054dc30);
   TaskEvent_Free(globalData_0054dc31);
   TaskEvent_Free(globalData_0054dc32);

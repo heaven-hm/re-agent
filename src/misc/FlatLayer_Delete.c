@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_Delete
  * Module    : misc
- * Signature : void FlatLayer_Delete(FlatLayer * l)
+ * Signature : void FlatLayer_Delete(FlatLayer * flatLayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-void FlatLayer_Delete(FlatLayer * l)
+void FlatLayer_Delete(FlatLayer * flatLayer)
 {
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  rt_native_method_enter(0x0051EC30u, "FlatLayer_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(flatLayer)));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((flatLayer)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((length + 0x44)))) != 0) {
     Texture_Free(((Texture *)igi_ptr((uintptr_t)((length + 0x20)))));
     *((uint32_t *)igi_ptr((uintptr_t)((length + 0x44)))) = 0;

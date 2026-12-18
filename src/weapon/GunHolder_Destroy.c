@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Destroy
  * Module    : weapon
- * Signature : void GunHolder_Destroy(GunHolder * t)
+ * Signature : void GunHolder_Destroy(GunHolder * gunHolder)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "weapon.h"
 
-void GunHolder_Destroy(GunHolder * t)
+void GunHolder_Destroy(GunHolder * gunHolder)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x0046E7A0u, "GunHolder_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunHolder)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunHolder)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((task + 0x25f4)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((task + 0x2644)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((task + 0xe8)))) != 0) {

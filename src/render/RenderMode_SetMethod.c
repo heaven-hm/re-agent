@@ -21,6 +21,7 @@
 
 uint32_t RenderMode_SetMethod(int32_t modeArg, int32_t methodArg, uint32_t callback)
 {
+  rt_native_method_enter(0x004B0EC0u, "RenderMode_SetMethod", 3u, (uint64_t)(uint32_t)(modeArg), (uint64_t)(uint32_t)(methodArg), (uint64_t)(uint32_t)(callback));
   GuestRenderModeEntry *mode = (GuestRenderModeEntry *)igi_ptr((uintptr_t)(RENDER_MODES_BASE + (uint32_t)(modeArg) * RENDER_MODE_STRIDE));
   mode->methods[methodArg] = callback;
   return 0;

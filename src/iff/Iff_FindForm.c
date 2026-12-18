@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindForm
  * Module    : iff
- * Signature : IffNode * Iff_FindForm(IffNode * n, int arg2)
+ * Signature : IffNode * Iff_FindForm(IffNode * iffNode, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "iff.h"
 
-IffNode * Iff_FindForm(IffNode * n, int arg2)
+IffNode * Iff_FindForm(IffNode * iffNode, int intValue)
 {
-  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(n));
-  int32_t type = (int32_t)(arg2);
+  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(iffNode));
+  int32_t type = (int32_t)(intValue);
   uint32_t * uintPtr1;
 
   do {

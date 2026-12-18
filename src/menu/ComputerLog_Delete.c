@@ -17,6 +17,7 @@
 
 void ComputerLog_Delete(void)
 {
+  rt_native_method_enter(0x00468BB0u, "ComputerLog_Delete", 0u);
   globalData_005bdd68 = 0;
   return;
 

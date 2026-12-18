@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_DeleteString
  * Module    : lzss
- * Signature : void Lzss_DeleteString(LzssNode * arg1, short p)
+ * Signature : void Lzss_DeleteString(LzssNode * lzssNode, short int16Value)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "lzss.h"
 
-void Lzss_DeleteString(LzssNode * arg1, short p)
+void Lzss_DeleteString(LzssNode * lzssNode, short int16Value)
 {
-  int32_t tree = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t param = (uint32_t)(p);
+  int32_t tree = (int32_t)igi_guest_addr((const void *)(lzssNode));
+  uint32_t param = (uint32_t)(int16Value);
   int32_t intValue1;
   uint32_t nextNode;
 

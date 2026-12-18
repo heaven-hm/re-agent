@@ -3,7 +3,7 @@
  *
  * Name      : QTaskList_Free
  * Module    : qtask
- * Signature : void QTaskList_Free(QTaskList * l)
+ * Signature : void QTaskList_Free(QTaskList * qTaskList)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "qtask.h"
 
-void QTaskList_Free(QTaskList * l)
+void QTaskList_Free(QTaskList * qTaskList)
 {
-  uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  rt_native_method_enter(0x004C1830u, "QTaskList_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qTaskList)));
+  uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qTaskList)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((length)))));
   return;
 

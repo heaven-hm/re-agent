@@ -17,6 +17,7 @@
 
 uint32_t RainDynCubeObj_SetCallback(uint32_t callback)
 {
+  rt_native_method_enter(0x004F80E0u, "RainDynCubeObj_SetCallback", 1u, (uint64_t)(uint32_t)(callback));
   globalData_00a76cc4 = callback;
   return 0;
 }

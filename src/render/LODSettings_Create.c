@@ -18,6 +18,7 @@
 
 void LODSettings_Create(LODSettings * settings)
 {
+  rt_native_method_enter(0x004EDA70u, "LODSettings_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(settings)));
   GuestLODSettings *self = (GuestLODSettings *)igi_ptr((uintptr_t)(settings));
   self->splineDetail = 0;
   self->rigidDetail = 0;

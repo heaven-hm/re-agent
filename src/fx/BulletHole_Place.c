@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Place
  * Module    : fx
- * Signature : void BulletHole_Place(const Vec3d * pos, const Matrix * m, BulletHole * bh, Hole * h, HoleHit * arg5, int arg6, void * arg7, float arg8)
+ * Signature : void BulletHole_Place(const Vec3d * pos, const Matrix * matrix2, BulletHole * bulletHole, Hole * hole, HoleHit * holeHit, int intValue, void * dataPtr, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "fx.h"
 
-void BulletHole_Place(const Vec3d * pos, const Matrix * m, BulletHole * bh, Hole * h, HoleHit * arg5, int arg6, void * arg7, float arg8)
+void BulletHole_Place(const Vec3d * pos, const Matrix * matrix2, BulletHole * bulletHole, Hole * hole, HoleHit * holeHit, int intValue, void * dataPtr, float floatValue)
 {
   double * position = (double *)igi_ptr((uintptr_t)(pos));
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  int32_t behavior = (int32_t)igi_guest_addr((const void *)(bh));
-  float * handle = (float *)igi_ptr((uintptr_t)(h));
-  int32_t hit = (int32_t)igi_guest_addr((const void *)(arg5));
-  double state = (double)(arg6);
-  double texture = (double)igi_guest_addr((const void *)(arg7));
-  double size = (double)(arg8);
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
+  int32_t behavior = (int32_t)igi_guest_addr((const void *)(bulletHole));
+  float * handle = (float *)igi_ptr((uintptr_t)(hole));
+  int32_t hit = (int32_t)igi_guest_addr((const void *)(holeHit));
+  double state = (double)(intValue);
+  double texture = (double)igi_guest_addr((const void *)(dataPtr));
+  double size = (double)(floatValue);
   float * floatPtr1;
   float * floatPtr2;
   float * floatPtr3;

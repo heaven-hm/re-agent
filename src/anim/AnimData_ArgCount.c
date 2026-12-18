@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_ArgCount
  * Module    : anim
- * Signature : void AnimData_ArgCount(void * t, ArgCountMsg * msg)
+ * Signature : void AnimData_ArgCount(void * dataPtr, ArgCountMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "anim.h"
 
-void AnimData_ArgCount(void * t, ArgCountMsg * msg)
+void AnimData_ArgCount(void * dataPtr, ArgCountMsg * msg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x004F3610u, "AnimData_ArgCount", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t argInt;
 

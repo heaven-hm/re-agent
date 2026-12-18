@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Update
  * Module    : anim
- * Signature : void AnimCam_Update(AnimCam * c)
+ * Signature : void AnimCam_Update(AnimCam * animCam)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimCam_Update(AnimCam * c)
+void AnimCam_Update(AnimCam * animCam)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(animCam));
   uint32_t frame;
 
   (**(CodePointer **)(count + 0x100))(count);

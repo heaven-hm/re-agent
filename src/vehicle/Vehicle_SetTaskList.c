@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_SetTaskList
  * Module    : vehicle
- * Signature : void Vehicle_SetTaskList(void * arg1)
+ * Signature : void Vehicle_SetTaskList(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-void Vehicle_SetTaskList(void * arg1)
+void Vehicle_SetTaskList(void * dataPtr)
 {
-  uint32_t list = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  rt_native_method_enter(0x004F4870u, "Vehicle_SetTaskList", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t list = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   globalData_00a76c40 = list;
   return;
 

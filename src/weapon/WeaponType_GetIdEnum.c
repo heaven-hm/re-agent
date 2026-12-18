@@ -17,6 +17,7 @@
 
 void * WeaponType_GetIdEnum(void)
 {
+  rt_native_method_enter(0x00413DE0u, "WeaponType_GetIdEnum", 0u);
   return ((void *)igi_ptr((uintptr_t)((&globalData_0056e228))));
 
 }

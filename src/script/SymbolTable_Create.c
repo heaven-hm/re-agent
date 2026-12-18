@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Create
  * Module    : script
- * Signature : SymbolTable * SymbolTable_Create(unsigned int arg1)
+ * Signature : SymbolTable * SymbolTable_Create(unsigned int uintValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "script.h"
 
-SymbolTable * SymbolTable_Create(unsigned int arg1)
+SymbolTable * SymbolTable_Create(unsigned int uintValue)
 {
-  int32_t count = (int32_t)(arg1);
+  rt_native_method_enter(0x004C0360u, "SymbolTable_Create", 1u, (uint64_t)(uint32_t)(uintValue));
+  int32_t count = (int32_t)(uintValue);
   int32_t * ptrVal1;
   int32_t alloc;
   int32_t intValue3;

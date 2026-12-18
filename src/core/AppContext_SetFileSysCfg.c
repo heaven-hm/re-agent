@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetFileSysCfg
  * Module    : core
- * Signature : void AppContext_SetFileSysCfg(const char * arg1)
+ * Signature : void AppContext_SetFileSysCfg(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "core.h"
 
-void AppContext_SetFileSysCfg(const char * arg1)
+void AppContext_SetFileSysCfg(const char * text)
 {
-  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  rt_native_method_enter(0x0048F0F0u, "AppContext_SetFileSysCfg", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   _globalData_005c8bcc = path;
   return;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindNextForm
  * Module    : iff
- * Signature : IffNode * Iff_FindNextForm(IffNode * n, int arg2)
+ * Signature : IffNode * Iff_FindNextForm(IffNode * iffNode, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "iff.h"
 
-IffNode * Iff_FindNextForm(IffNode * n, int arg2)
+IffNode * Iff_FindNextForm(IffNode * iffNode, int intValue)
 {
-  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(n));
-  int32_t type = (int32_t)(arg2);
+  rt_native_method_enter(0x005178E0u, "Iff_FindNextForm", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(iffNode)), (uint64_t)(uint32_t)(intValue));
+  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(iffNode));
+  int32_t type = (int32_t)(intValue);
   uint32_t * uintPtr1;
 
   if (num[5] == type) {

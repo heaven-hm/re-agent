@@ -17,6 +17,7 @@
 
 void ParamGraphEnvelope_Size(void * envelope, int * size)
 {
+  rt_native_method_enter(0x004EF9D0u, "ParamGraphEnvelope_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(envelope)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(size)));
   int32_t *out = (int32_t *)igi_ptr((uintptr_t)(size));
   (void)envelope;
   *out = 44;

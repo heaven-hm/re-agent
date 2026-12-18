@@ -18,6 +18,7 @@
 
 void DynCube_ListAdd(Terrain * terrain, DynCubeObj * object, int list)
 {
+  rt_native_method_enter(0x004C6890u, "DynCube_ListAdd", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrain)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(object)), (uint64_t)(uint32_t)(list));
   GuestTerrain *t = (GuestTerrain *)igi_ptr((uintptr_t)(terrain));
   GuestDynCubeObj *obj = (GuestDynCubeObj *)igi_ptr((uintptr_t)(object));
   uint32_t objectAddress = (uint32_t)igi_guest_addr(obj);

@@ -3,7 +3,7 @@
  *
  * Name      : GuardTemplate_Free
  * Module    : ai
- * Signature : void GuardTemplate_Free(GuardTemplate * t)
+ * Signature : void GuardTemplate_Free(GuardTemplate * guardTemplate)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void GuardTemplate_Free(GuardTemplate * t)
+void GuardTemplate_Free(GuardTemplate * guardTemplate)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(guardTemplate));
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   uint32_t * uintPtr3;

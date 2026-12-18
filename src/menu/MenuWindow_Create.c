@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Create
  * Module    : menu
- * Signature : void MenuWindow_Create(MenuWindow * w, void * arg2)
+ * Signature : void MenuWindow_Create(MenuWindow * menuWindow, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "menu.h"
 
-void MenuWindow_Create(MenuWindow * w, void * arg2)
+void MenuWindow_Create(MenuWindow * menuWindow, void * dataPtr)
 {
-  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
-  int32_t menu = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  rt_native_method_enter(0x004241C0u, "MenuWindow_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuWindow)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuWindow)))));
+  int32_t menu = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x30)))) = 4;
   *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x34)))) = 4;
   *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x20)))) = 0;

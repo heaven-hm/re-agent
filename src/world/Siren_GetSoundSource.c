@@ -18,6 +18,7 @@
 
 void Siren_GetSoundSource(Siren * siren, void ** outParams)
 {
+  rt_native_method_enter(0x004497B0u, "Siren_GetSoundSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(siren)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outParams)));
   GuestSiren *self = (GuestSiren *)igi_ptr((uintptr_t)(siren));
   int32_t *out = (int32_t *)igi_ptr((uintptr_t)(outParams));
   uint32_t sirenAddress = igi_guest_addr(self);

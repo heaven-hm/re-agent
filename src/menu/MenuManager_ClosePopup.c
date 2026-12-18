@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_ClosePopup
  * Module    : menu
- * Signature : void MenuManager_ClosePopup(MenuManager * mm)
+ * Signature : void MenuManager_ClosePopup(MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void MenuManager_ClosePopup(MenuManager * mm)
+void MenuManager_ClosePopup(MenuManager * menuManager)
 {
-  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
+  rt_native_method_enter(0x00418940u, "MenuManager_ClosePopup", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34)))) != 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x34)))) = 0;
     if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))) != 0) {

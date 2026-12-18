@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Changed
  * Module    : render
- * Signature : void TextureModifier_Changed(TextureModifier * tm)
+ * Signature : void TextureModifier_Changed(TextureModifier * textureModifier)
  * Evidence  : CFG gate PASS, structural score 0.938, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void TextureModifier_Changed(TextureModifier * tm)
+void TextureModifier_Changed(TextureModifier * textureModifier)
 {
-  int32_t timer = (int32_t)igi_guest_addr((const void *)(tm));
+  int32_t timer = (int32_t)igi_guest_addr((const void *)(textureModifier));
   uint8_t uintValue1;
   double doubleValue2;
   double doubleValue3;

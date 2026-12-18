@@ -18,6 +18,7 @@
 
 void QTaskList_Add(QTaskList * list, void * task)
 {
+  rt_native_method_enter(0x004C1790u, "QTaskList_Add", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
   GuestQTaskList *self = (GuestQTaskList *)igi_ptr((uintptr_t)(list));
   uint32_t taskAddress = (uint32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(task)));
   if (self->count < self->max) {

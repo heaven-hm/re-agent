@@ -17,5 +17,6 @@
 
 uint16_t ExplodeObject_GetType(void)
 {
+  rt_native_method_enter(0x00481340u, "ExplodeObject_GetType", 0u);
   return globalData_0054097c;
 }

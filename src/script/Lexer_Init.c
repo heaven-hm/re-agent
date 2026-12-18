@@ -17,6 +17,7 @@
 
 uint32_t Lexer_Init(uint32_t * lex, uint32_t reader, uint32_t buffer, uint32_t bufsize)
 {
+  rt_native_method_enter(0x004C0200u, "Lexer_Init", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lex)), (uint64_t)(uint32_t)(reader), (uint64_t)(uint32_t)(buffer), (uint64_t)(uint32_t)(bufsize));
   *lex = reader;
   lex[7] = buffer;
   lex[0xb] = bufsize;

@@ -17,6 +17,7 @@
 
 void * DebugText_GetFont(void)
 {
+  rt_native_method_enter(0x004E7C40u, "DebugText_GetFont", 0u);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a5ebd4)))));
 
 }

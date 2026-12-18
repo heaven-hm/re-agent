@@ -18,6 +18,7 @@
 
 void Qvm_OpIllegal(Qvm * qvm)
 {
+  rt_native_method_enter(0x004BEC90u, "Qvm_OpIllegal", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
   machine->error = QVM_ERR_ILLEGAL;
   machine->errorPc = machine->pc;

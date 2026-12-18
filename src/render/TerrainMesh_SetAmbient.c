@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_SetAmbient
  * Module    : render
- * Signature : void TerrainMesh_SetAmbient(const float * arg1)
+ * Signature : void TerrainMesh_SetAmbient(const float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "render.h"
 
-void TerrainMesh_SetAmbient(const float * arg1)
+void TerrainMesh_SetAmbient(const float * floatPtr)
 {
-  uint32_t * rgb = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  rt_native_method_enter(0x0050FE40u, "TerrainMesh_SetAmbient", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)));
+  uint32_t * rgb = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
   _globalData_00a7da20 = *rgb;
   _globalData_00a7da24 = rgb[1];
   _globalData_00a7da28 = rgb[2];

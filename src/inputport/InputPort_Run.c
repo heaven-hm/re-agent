@@ -3,7 +3,7 @@
  *
  * Name      : InputPort_Run
  * Module    : inputport
- * Signature : void InputPort_Run(Task * t)
+ * Signature : void InputPort_Run(Task * task2)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "inputport.h"
 
-void InputPort_Run(Task * t)
+void InputPort_Run(Task * task2)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint8_t * uintPtr1;
   int32_t intValue2;
 

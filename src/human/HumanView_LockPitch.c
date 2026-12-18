@@ -18,6 +18,7 @@
 
 void HumanView_LockPitch(HumanView * view)
 {
+  rt_native_method_enter(0x00464700u, "HumanView_LockPitch", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)));
   GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
   self->unk138 = 1;
   return;

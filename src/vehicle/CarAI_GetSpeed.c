@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_GetSpeed
  * Module    : vehicle
- * Signature : long double CarAI_GetSpeed(CarAI * ai)
+ * Signature : long double CarAI_GetSpeed(CarAI * carAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-long double CarAI_GetSpeed(CarAI * ai)
+long double CarAI_GetSpeed(CarAI * carAI)
 {
-  double * aiState = (double *)igi_ptr((uintptr_t)(ai));
+  double * aiState = (double *)igi_ptr((uintptr_t)(carAI));
   double * carPos;
   uint32_t type;
   uint32_t * node;
@@ -44,7 +44,7 @@ long double CarAI_GetSpeed(CarAI * ai)
 
   apdStack_a8[5] = aiState;
   apdStack_a8[4] = (double *)0x4255b7;
-  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)(ai));
+  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)(carAI));
   apdStack_a8[3] = (double *)0x4255c2;
   apdStack_a8[4] = aiState + 6;
   type = PatrolRoute_Current((PatrolRoute *)(uintptr_t)((PatrolRoute *)0));

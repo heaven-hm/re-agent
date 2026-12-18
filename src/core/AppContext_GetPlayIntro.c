@@ -17,6 +17,7 @@
 
 int AppContext_GetPlayIntro(void)
 {
+  rt_native_method_enter(0x0048F220u, "AppContext_GetPlayIntro", 0u);
   return (int)(globalData_005c8c08);
 
 }

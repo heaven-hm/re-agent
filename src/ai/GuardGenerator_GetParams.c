@@ -17,6 +17,7 @@
 
 void GuardGenerator_GetParams(void * task, ParamTable ** outParams)
 {
+  rt_native_method_enter(0x004881F0u, "GuardGenerator_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outParams)));
   uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
   (void)task;
   *out = globalData_005c8a88;

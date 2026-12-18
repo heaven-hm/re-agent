@@ -17,6 +17,7 @@
 
 uint32_t ComputerObject_SetFlags(int32_t object, uint32_t flags)
 {
+  rt_native_method_enter(0x004682E0u, "ComputerObject_SetFlags", 2u, (uint64_t)(uint32_t)(object), (uint64_t)(uint32_t)(flags));
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x20)))) = flags;
   return 0;
 }

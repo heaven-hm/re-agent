@@ -3,7 +3,7 @@
  *
  * Name      : DefineAnimTrigger
  * Module    : script
- * Signature : ScriptValue * DefineAnimTrigger(ScriptValue * arg1, void * arg2, ScriptArgs * arg3)
+ * Signature : ScriptValue * DefineAnimTrigger(ScriptValue * scriptValue, void * dataPtr, ScriptArgs * scriptArgs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-ScriptValue * DefineAnimTrigger(ScriptValue * arg1, void * arg2, ScriptArgs * arg3)
+ScriptValue * DefineAnimTrigger(ScriptValue * scriptValue, void * dataPtr, ScriptArgs * scriptArgs)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t data = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
+  uint32_t data = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(scriptArgs));
   uint32_t uintValue1;
   uint16_t argInt;
   uint32_t argInt2;

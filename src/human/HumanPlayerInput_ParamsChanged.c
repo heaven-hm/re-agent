@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_ParamsChanged
  * Module    : human
- * Signature : void HumanPlayerInput_ParamsChanged(HumanPlayerInput * t)
+ * Signature : void HumanPlayerInput_ParamsChanged(HumanPlayerInput * humanPlayerInput)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayerInput_ParamsChanged(HumanPlayerInput * t)
+void HumanPlayerInput_ParamsChanged(HumanPlayerInput * humanPlayerInput)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(humanPlayerInput));
   char charValue1;
   uint32_t alloc;
   int32_t intValue3;

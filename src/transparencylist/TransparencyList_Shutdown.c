@@ -17,6 +17,7 @@
 
 void TransparencyList_Shutdown(void)
 {
+  rt_native_method_enter(0x005321C0u, "TransparencyList_Shutdown", 0u);
   TaskType_Free((uint16_t)(globalData_0054f884));
   Primitive_Unregister((int)(globalData_00c28f90));
   Primitive_Unregister((int)(globalData_00c28f94));

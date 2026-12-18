@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Hit
  * Module    : scameralens
- * Signature : void SCameraLens_Hit(SCameraLens * l, float * arg2)
+ * Signature : void SCameraLens_Hit(SCameraLens * sCameraLens, float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_Hit(SCameraLens * l, float * arg2)
+void SCameraLens_Hit(SCameraLens * sCameraLens, float * floatPtr)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t length = (int32_t)igi_guest_addr((const void *)(sCameraLens));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(floatPtr));
   float floatValue1;
 
   if ((*(char *)(*(int32_t *)(length + 0x25d0) + 0x170) == '\0') &&

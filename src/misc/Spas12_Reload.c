@@ -3,7 +3,7 @@
  *
  * Name      : Spas12_Reload
  * Module    : misc
- * Signature : void Spas12_Reload(Gun * g, ReloadMsg * msg)
+ * Signature : void Spas12_Reload(Gun * gun, ReloadMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Spas12_Reload(Gun * g, ReloadMsg * msg)
+void Spas12_Reload(Gun * gun, ReloadMsg * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   uint32_t * uintPtr2;

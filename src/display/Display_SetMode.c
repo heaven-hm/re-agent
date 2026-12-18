@@ -3,7 +3,7 @@
  *
  * Name      : Display_SetMode
  * Module    : display
- * Signature : void Display_SetMode(DisplayMode * arg1)
+ * Signature : void Display_SetMode(DisplayMode * displayMode)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "display.h"
 
-void Display_SetMode(DisplayMode * arg1)
+void Display_SetMode(DisplayMode * displayMode)
 {
-  int32_t mode = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t mode = (int32_t)igi_guest_addr((const void *)(displayMode));
   uint8_t byteValue1;
   char charValue2;
   uint8_t * bytePtr3;

@@ -17,6 +17,7 @@
 
 void ComputerMap_Shutdown(void)
 {
+  rt_native_method_enter(0x0046AAD0u, "ComputerMap_Shutdown", 0u);
   TaskType_Free((uint16_t)(globalData_005bdd90));
   TaskEvent_Free(globalData_0053f760);
   return;

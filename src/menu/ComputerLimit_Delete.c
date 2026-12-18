@@ -17,6 +17,7 @@
 
 void ComputerLimit_Delete(void)
 {
+  rt_native_method_enter(0x00466F20u, "ComputerLimit_Delete", 0u);
   globalData_005bdc68 = 0;
   return;
 
