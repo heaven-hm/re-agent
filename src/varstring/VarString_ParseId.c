@@ -23,7 +23,10 @@ int32_t VarString_ParseId(char * text)
   char found = 0;
   char c = *cursor;
 
-  while (c != '.' && c != '\0') {
+  while (c != '.') {
+    if (c == '\0') {
+      break;
+    }
     c = *++cursor;
   }
   for (;;) {
