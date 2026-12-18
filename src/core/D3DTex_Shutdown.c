@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 void D3DTex_Shutdown(void)
 {
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00a7c128)))));
+  rt_native_method_enter(0x0050BD70u, "D3DTex_Shutdown", 0u);
+  Pool_Free((Pool *)igi_ptr(US_D3DTEX_POOL_ADDR));
   return;
-
 }

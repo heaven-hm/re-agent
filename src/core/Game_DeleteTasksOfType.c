@@ -3,7 +3,7 @@
  *
  * Name      : Game_DeleteTasksOfType
  * Module    : core
- * Signature : void Game_DeleteTasksOfType(Task * arg1)
+ * Signature : void Game_DeleteTasksOfType(Task * task)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Game_DeleteTasksOfType(Task * arg1)
+void Game_DeleteTasksOfType(Task * task)
 {
-  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(task));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   int16_t type;

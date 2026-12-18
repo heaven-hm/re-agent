@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Open
  * Module    : localdevice
- * Signature : LocalFile * LocalDevice_Open(int arg1, const char * arg2, int arg3)
+ * Signature : LocalFile * LocalDevice_Open(int intValue, const char * text, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "localdevice.h"
 
-LocalFile * LocalDevice_Open(int arg1, const char * arg2, int arg3)
+LocalFile * LocalDevice_Open(int intValue, const char * text, int intValue2)
 {
-  uint32_t dev = (uint32_t)(arg1);
-  int32_t path = (int32_t)igi_guest_addr((const void *)(arg2));
-  int32_t mode = (int32_t)(arg3);
+  uint32_t dev = (uint32_t)(intValue);
+  int32_t path = (int32_t)igi_guest_addr((const void *)(text));
+  int32_t mode = (int32_t)(intValue2);
   int32_t * ptrVal1;
   uint8_t ** uintPtrPtr2;
   int32_t open;

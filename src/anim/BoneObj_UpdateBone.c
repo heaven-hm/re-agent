@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_UpdateBone
  * Module    : anim
- * Signature : void BoneObj_UpdateBone(const Matrix * m, const Quat * pq, const Vec3f * arg3, Bone * b, BlendNode * arg5)
+ * Signature : void BoneObj_UpdateBone(const Matrix * matrix2, const Quat * quat, const Vec3f * vec3F, Bone * bone, BlendNode * blendNode)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "anim.h"
 
-void BoneObj_UpdateBone(const Matrix * m, const Quat * pq, const Vec3f * arg3, Bone * b, BlendNode * arg5)
+void BoneObj_UpdateBone(const Matrix * matrix2, const Quat * quat, const Vec3f * vec3F, Bone * bone, BlendNode * blendNode)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  float * priorityQueue = (float *)igi_ptr((uintptr_t)(pq));
-  float * ppos = (float *)igi_ptr((uintptr_t)(arg3));
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  int32_t inherited = (int32_t)igi_guest_addr((const void *)(arg5));
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
+  float * priorityQueue = (float *)igi_ptr((uintptr_t)(quat));
+  float * ppos = (float *)igi_ptr((uintptr_t)(vec3F));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(bone));
+  int32_t inherited = (int32_t)igi_guest_addr((const void *)(blendNode));
   float floatValue1;
   uint32_t uintValue2;
   float floatValue3;

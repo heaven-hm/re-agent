@@ -18,6 +18,7 @@
 
 void VehiclePart_CollFilter(Task * task, SightFilter * filterMessage)
 {
+  rt_native_method_enter(0x00426D30u, "VehiclePart_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(filterMessage)));
   GuestDetectMsg *filter = (GuestDetectMsg *)igi_ptr((uintptr_t)(filterMessage));
   GuestVehiclePart *part = (GuestVehiclePart *)igi_ptr((uintptr_t)(task));
   uint32_t taskAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(task))));

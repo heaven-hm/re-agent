@@ -18,9 +18,10 @@
 
 void HumanView_ApplyRot(HumanView * view)
 {
+  rt_native_method_enter(0x00465700u, "HumanView_ApplyRot", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)));
   GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
   if (self->rotDirty != 0) {
-    BoneObj_Update(&self->rot, (BoneObj *)self->anim);
+    BoneObj_Update(&self->rot, ((BoneObj *)igi_ptr((uintptr_t)(self->anim))));
     self->rotDirty = 0;
   }
   return;

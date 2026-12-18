@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_CollectKeys
  * Module    : cutscene
- * Signature : void CutScene_CollectKeys(CutKey * arg1, int * arg2, EditCamera * k, float * arg4, float arg5)
+ * Signature : void CutScene_CollectKeys(CutKey * cutKey, int * intPtr, EditCamera * editCamera, float * floatPtr, float floatValue)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "cutscene.h"
 
-void CutScene_CollectKeys(CutKey * arg1, int * arg2, EditCamera * k, float * arg4, float arg5)
+void CutScene_CollectKeys(CutKey * cutKey, int * intPtr, EditCamera * editCamera, float * floatPtr, float floatValue)
 {
-  int32_t keys = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  int32_t itemIndex = (int32_t)igi_guest_addr((const void *)(k));
-  float * time = (float *)igi_ptr((uintptr_t)(arg4));
-  double scale = (double)(arg5);
+  int32_t keys = (int32_t)igi_guest_addr((const void *)(cutKey));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(intPtr));
+  int32_t itemIndex = (int32_t)igi_guest_addr((const void *)(editCamera));
+  float * time = (float *)igi_ptr((uintptr_t)(floatPtr));
+  double scale = (double)(floatValue);
   int16_t type;
   uint32_t type2;
   int32_t child;

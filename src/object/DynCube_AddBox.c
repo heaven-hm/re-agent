@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_AddBox
  * Module    : object
- * Signature : void DynCube_AddBox(Terrain * t, DynCubeObj * obj, const Vec3d * pos, const Vec3d * arg4, const Vec3d * arg5, int arg6)
+ * Signature : void DynCube_AddBox(Terrain * terrain, DynCubeObj * obj, const Vec3d * pos, const Vec3d * vec3D, const Vec3d * vec3D2, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "object.h"
 
-void DynCube_AddBox(Terrain * t, DynCubeObj * obj, const Vec3d * pos, const Vec3d * arg4, const Vec3d * arg5, int arg6)
+void DynCube_AddBox(Terrain * terrain, DynCubeObj * obj, const Vec3d * pos, const Vec3d * vec3D, const Vec3d * vec3D2, int intValue)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terrain));
   int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
   double * position = (double *)igi_ptr((uintptr_t)(pos));
-  double * min = (double *)igi_ptr((uintptr_t)(arg4));
-  double * max = (double *)igi_ptr((uintptr_t)(arg5));
-  uint32_t category = (uint32_t)(arg6);
+  double * min = (double *)igi_ptr((uintptr_t)(vec3D));
+  double * max = (double *)igi_ptr((uintptr_t)(vec3D2));
+  uint32_t category = (uint32_t)(intValue);
   uint16_t uintValue1;
   int32_t intValue2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Print
  * Module    : render
- * Signature : void Grid_Print(Grid * g, const char * arg2, int x, int y)
+ * Signature : void Grid_Print(Grid * grid, const char * text2, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void Grid_Print(Grid * g, const char * arg2, int x, int y)
+void Grid_Print(Grid * grid, const char * text2, int intValue, int intValue2)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  uint8_t * text = (uint8_t *)igi_ptr((uintptr_t)(arg2));
-  int32_t coordX = (int32_t)(x);
-  int32_t coordY = (int32_t)(y);
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
+  uint8_t * text = (uint8_t *)igi_ptr((uintptr_t)(text2));
+  int32_t coordX = (int32_t)(intValue);
+  int32_t coordY = (int32_t)(intValue2);
   int32_t intValue1;
   uint8_t * uintPtr2;
   uint8_t byteValue3;

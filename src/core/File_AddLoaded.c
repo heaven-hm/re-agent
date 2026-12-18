@@ -3,7 +3,7 @@
  *
  * Name      : File_AddLoaded
  * Module    : core
- * Signature : LoadedFile * File_AddLoaded(const char * arg1)
+ * Signature : LoadedFile * File_AddLoaded(const char * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-LoadedFile * File_AddLoaded(const char * arg1)
+LoadedFile * File_AddLoaded(const char * text)
 {
-  char * name = (char *)igi_ptr((uintptr_t)(arg1));
+  char * name = (char *)igi_ptr((uintptr_t)(text));
   char charValue1;
   uint32_t * alloc;
   uint32_t uintValue3;

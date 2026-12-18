@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_RegisterVarsHandler
  * Module    : fx
- * Signature : void ExplodeObject_RegisterVarsHandler(ExplodeObject * o)
+ * Signature : void ExplodeObject_RegisterVarsHandler(ExplodeObject * explodeObject)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void ExplodeObject_RegisterVarsHandler(ExplodeObject * o)
+void ExplodeObject_RegisterVarsHandler(ExplodeObject * explodeObject)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeObject));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

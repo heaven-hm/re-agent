@@ -17,6 +17,7 @@
 
 int Offscreen_GetMode(void)
 {
+  rt_native_method_enter(0x00498370u, "Offscreen_GetMode", 0u);
   return (int)(globalData_006e5bb8);
 
 }

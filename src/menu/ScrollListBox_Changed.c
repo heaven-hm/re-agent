@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Changed
  * Module    : menu
- * Signature : void ScrollListBox_Changed(ScrollListBox * lb, void * arg2)
+ * Signature : void ScrollListBox_Changed(ScrollListBox * scrollListBox, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Changed(ScrollListBox * lb, void * arg2)
+void ScrollListBox_Changed(ScrollListBox * scrollListBox, void * dataPtr)
 {
-  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(scrollListBox));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t font;
   uint32_t changedEvent;
   uint32_t type;

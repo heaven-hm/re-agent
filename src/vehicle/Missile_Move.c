@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Move
  * Module    : vehicle
- * Signature : void Missile_Move(Missile * m)
+ * Signature : void Missile_Move(Missile * missile)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Missile_Move(Missile * m)
+void Missile_Move(Missile * missile)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(missile));
   float floatValue1;
   int32_t intValue2;
   float floatValue3;

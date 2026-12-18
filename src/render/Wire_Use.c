@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Use
  * Module    : render
- * Signature : void Wire_Use(Wire * w, UseQuery * q)
+ * Signature : void Wire_Use(Wire * wire, UseQuery * useQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Wire_Use(Wire * w, UseQuery * q)
+void Wire_Use(Wire * wire, UseQuery * useQuery)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(wire));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(useQuery));
   double doubleValue1;
   double doubleValue2;
   int32_t intValue3;

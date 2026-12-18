@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_GetDebugText
  * Module    : anim
- * Signature : void SplineObjWaypoint_GetDebugText(SplineObjWaypoint * w, char ** arg2)
+ * Signature : void SplineObjWaypoint_GetDebugText(SplineObjWaypoint * splineObjWaypoint, char ** text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void SplineObjWaypoint_GetDebugText(SplineObjWaypoint * w, char ** arg2)
+void SplineObjWaypoint_GetDebugText(SplineObjWaypoint * splineObjWaypoint, char ** text)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(splineObjWaypoint));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(text));
   if (*(int32_t *)(weight + 0xf0) != 0) {
     Game_DataSymbolLoad(&globalData_00a7a50c,string_Segment_length_f_meter_0054e618,
                         (double)(*(float *)(*(int32_t *)(weight + 0xf0) + 0xf8) * 0.00024414062));

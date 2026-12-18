@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateWheel
  * Module    : vehicle
- * Signature : void Car_UpdateWheel(Car * c, int i, int arg3)
+ * Signature : void Car_UpdateWheel(Car * car, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "vehicle.h"
 
-void Car_UpdateWheel(Car * c, int i, int arg3)
+void Car_UpdateWheel(Car * car, int intValue, int intValue2)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  int32_t index = (int32_t)(i);
-  int32_t joint = (int32_t)(arg3);
+  int32_t count = (int32_t)igi_guest_addr((const void *)(car));
+  int32_t index = (int32_t)(intValue);
+  int32_t joint = (int32_t)(intValue2);
   int32_t entryOffset;
   int32_t entryOffset2;
   int32_t entryOffset3;

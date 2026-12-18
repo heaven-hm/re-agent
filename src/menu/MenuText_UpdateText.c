@@ -3,7 +3,7 @@
  *
  * Name      : MenuText_UpdateText
  * Module    : menu
- * Signature : void MenuText_UpdateText(MenuText * mt)
+ * Signature : void MenuText_UpdateText(MenuText * menuText)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuText_UpdateText(MenuText * mt)
+void MenuText_UpdateText(MenuText * menuText)
 {
-  int32_t material = (int32_t)igi_guest_addr((const void *)(mt));
+  int32_t material = (int32_t)igi_guest_addr((const void *)(menuText));
   int32_t * ptrVal1;
   uint32_t string;
   uint32_t uintValue3;

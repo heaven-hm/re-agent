@@ -13,11 +13,11 @@
 extern "C" {
 #endif
 
-void Origo_Changed(Origo * o);
-void Origo_Create(Origo * o);
-void Origo_Delete(Origo * o);
-void Origo_GetBounds(Origo * o, BoundSphere * b);
-void Origo_GetParams(Origo * o, void ** arg2);
+void Origo_Changed(Origo * origo);
+void Origo_Create(Origo * origo);
+void Origo_Delete(Origo * origo);
+void Origo_GetBounds(Origo * origo, BoundSphere * boundSphere);
+void Origo_GetParams(Origo * origo, void ** dataPtr);
 void Origo_Init(void);
 void Origo_Shutdown(void);
 #ifdef __cplusplus

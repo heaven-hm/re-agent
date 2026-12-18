@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_KneelRollRight
  * Module    : ai
- * Signature : char AICombat_KneelRollRight(HumanAI * ai)
+ * Signature : char AICombat_KneelRollRight(HumanAI * humanAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-char AICombat_KneelRollRight(HumanAI * ai)
+char AICombat_KneelRollRight(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   char charValue1;
 
   Debug_Log(aiState,0xffffffff,string_Kneel_Roll_right_00541a88);

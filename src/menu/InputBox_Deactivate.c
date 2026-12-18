@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Deactivate
  * Module    : menu
- * Signature : void InputBox_Deactivate(InputBox * ib)
+ * Signature : void InputBox_Deactivate(InputBox * inputBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void InputBox_Deactivate(InputBox * ib)
+void InputBox_Deactivate(InputBox * inputBox)
 {
-  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(inputBox));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

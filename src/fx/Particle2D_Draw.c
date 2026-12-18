@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Draw
  * Module    : fx
- * Signature : void Particle2D_Draw(Particle2DTask * t)
+ * Signature : void Particle2D_Draw(Particle2DTask * particle2DTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Particle2D_Draw(Particle2DTask * t)
+void Particle2D_Draw(Particle2DTask * particle2DTask)
 {
-  double task = (double)igi_guest_addr((const void *)(t));
+  double task = (double)igi_guest_addr((const void *)(particle2DTask));
   float floatValue1;
   float floatValue2;
   float floatValue3;

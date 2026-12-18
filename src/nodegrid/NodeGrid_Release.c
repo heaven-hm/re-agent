@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Release
  * Module    : nodegrid
- * Signature : void NodeGrid_Release(NodeGrid * g, int x, int y)
+ * Signature : void NodeGrid_Release(NodeGrid * nodeGrid, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "nodegrid.h"
 
-void NodeGrid_Release(NodeGrid * g, int x, int y)
+void NodeGrid_Release(NodeGrid * nodeGrid, int intValue, int intValue2)
 {
-  uint32_t * group = (uint32_t *)igi_ptr((uintptr_t)(g));
-  uint32_t coordX = (uint32_t)(x);
-  uint32_t coordY = (uint32_t)(y);
+  rt_native_method_enter(0x00452C10u, "NodeGrid_Release", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(nodeGrid)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  uint32_t * group = (uint32_t *)igi_ptr((uintptr_t)(nodeGrid));
+  uint32_t coordX = (uint32_t)(intValue);
+  uint32_t coordY = (uint32_t)(intValue2);
   group[4] = group[4] + -1;
   NodeGrid_Stamp(((NodeGrid *)igi_ptr((uintptr_t)((group)))), (int)(coordX), (int)(coordY), (char)(0));
   if (group[4] == 0) {

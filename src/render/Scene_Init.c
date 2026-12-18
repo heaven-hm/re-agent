@@ -3,7 +3,7 @@
  *
  * Name      : Scene_Init
  * Module    : render
- * Signature : void Scene_Init(Scene * s, int arg2)
+ * Signature : void Scene_Init(Scene * scene, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Scene_Init(Scene * s, int arg2)
+void Scene_Init(Scene * scene, int intValue)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t queues = (int32_t)(arg2);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(scene));
+  int32_t queues = (int32_t)(intValue);
   uint32_t alloc;
   uint32_t localVar_18;
   uint32_t localVar_14;

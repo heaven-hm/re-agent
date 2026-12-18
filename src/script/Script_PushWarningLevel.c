@@ -5,7 +5,7 @@
  * Module    : script
  * Signature : void Script_PushWarningLevel(int arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -14,19 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "script.h"
+#include "../us_guest_types.h"
 
-void Script_PushWarningLevel(int arg1)
+void Script_PushWarningLevel(int level)
 {
-  uint32_t level = (uint32_t)(arg1);
-  if (globalData_00a9659c != 0) {
-    globalData_00a9659c = globalData_00a9659c + -1;
-    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a965c0 + globalData_00a9659c * 4)))) = globalData_00a96598;
-    Script_SetWarningLevel((int)(level));
-    return;
-  }
-  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Script_Stack_underflow_0054730c)))));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
+  rt_native_method_enter(0x004B8980u, "Script_PushWarningLevel", 1u, (uint64_t)(uint32_t)(level));
+  int *stack = (int *)igi_ptr((uintptr_t)US_SCRIPT_WARNING_STACK_BASE);
 
+  if (gScriptWarningSp == 0) {
+    Error_Show(((const char *)igi_ptr((uintptr_t)(string_Script_Stack_underflow_0054730c))));
+    for (;;) {
+    }
+  }
+  gScriptWarningSp -= 1;
+  stack[gScriptWarningSp] = gScriptWarningLevel;
+  Script_SetWarningLevel(level);
 }

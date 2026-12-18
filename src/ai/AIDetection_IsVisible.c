@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_IsVisible
  * Module    : ai
- * Signature : char AIDetection_IsVisible(Task * arg1, const Vec3d * arg2, Task * arg3, const Vec3d * to)
+ * Signature : char AIDetection_IsVisible(Task * task, const Vec3d * vec3D, Task * task2, const Vec3d * vec3D2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "ai.h"
 
-char AIDetection_IsVisible(Task * arg1, const Vec3d * arg2, Task * arg3, const Vec3d * to)
+char AIDetection_IsVisible(Task * task, const Vec3d * vec3D, Task * task2, const Vec3d * vec3D2)
 {
-  double self = (double)igi_guest_addr((const void *)(arg1));
-  uint32_t from = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t target = (uint32_t)igi_guest_addr((const void *)(arg3));
-  uint32_t targetOffset = (uint32_t)igi_guest_addr((const void *)(to));
+  double self = (double)igi_guest_addr((const void *)(task));
+  uint32_t from = (uint32_t)igi_guest_addr((const void *)(vec3D));
+  uint32_t target = (uint32_t)igi_guest_addr((const void *)(task2));
+  uint32_t targetOffset = (uint32_t)igi_guest_addr((const void *)(vec3D2));
   char charValue1;
   uint32_t event0;
   uint8_t localVar_10 [4];

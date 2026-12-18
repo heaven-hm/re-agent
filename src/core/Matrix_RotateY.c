@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_RotateY
  * Module    : core
- * Signature : void Matrix_RotateY(Matrix * arg1, const Matrix * m, float a)
+ * Signature : void Matrix_RotateY(Matrix * matrix2, const Matrix * matrix3, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-void Matrix_RotateY(Matrix * arg1, const Matrix * m, float a)
+void Matrix_RotateY(Matrix * matrix2, const Matrix * matrix3, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  uint32_t valueA = (uint32_t)(a);
+  float * out = (float *)igi_ptr((uintptr_t)(matrix2));
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix3));
+  uint32_t valueA = (uint32_t)(floatValue);
   int32_t intValue1;
   float * floatPtr2;
   float localVar_50;

@@ -18,6 +18,7 @@
 
 void DynCube_ListRemove(Terrain * terrain, DynCubeObj * object, int list)
 {
+  rt_native_method_enter(0x004C6840u, "DynCube_ListRemove", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrain)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(object)), (uint64_t)(uint32_t)(list));
   GuestTerrain *t = (GuestTerrain *)igi_ptr((uintptr_t)(terrain));
   GuestDynCubeObj *obj = (GuestDynCubeObj *)igi_ptr((uintptr_t)(object));
   int index = list + 1;

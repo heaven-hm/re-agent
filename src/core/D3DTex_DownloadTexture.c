@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_DownloadTexture
  * Module    : core
- * Signature : void D3DTex_DownloadTexture(TextureDesc * d)
+ * Signature : void D3DTex_DownloadTexture(TextureDesc * textureDesc)
  * Evidence  : CFG gate PASS, structural score 0.895, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void D3DTex_DownloadTexture(TextureDesc * d)
+void D3DTex_DownloadTexture(TextureDesc * textureDesc)
 {
-  int32_t * data = (int32_t *)igi_ptr((uintptr_t)(d));
+  int32_t * data = (int32_t *)igi_ptr((uintptr_t)(textureDesc));
   uint32_t uintValue1;
   int32_t * ptrVal2;
   int32_t alloc;

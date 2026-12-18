@@ -18,8 +18,9 @@
 
 void SoundDefGraph_SetPitch(SoundDefGraph * soundDef, const float * value)
 {
+  rt_native_method_enter(0x004EAC10u, "SoundDefGraph_SetPitch", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDef)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(value)));
   GuestSoundDefGraph *self = (GuestSoundDefGraph *)igi_ptr((uintptr_t)(soundDef));
-  self->pitch = *(const float *)igi_ptr((uintptr_t)(value));
+  self->pitch = *(const uint32_t *)igi_ptr((uintptr_t)(value));
   return;
 
 }

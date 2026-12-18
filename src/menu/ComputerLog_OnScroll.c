@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_OnScroll
  * Module    : menu
- * Signature : void ComputerLog_OnScroll(ComputerButtonItem * b, int * id)
+ * Signature : void ComputerLog_OnScroll(ComputerButtonItem * computerButtonItem, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "menu.h"
 
-void ComputerLog_OnScroll(ComputerButtonItem * b, int * id)
+void ComputerLog_OnScroll(ComputerButtonItem * computerButtonItem, int * intPtr)
 {
-  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((b)))));
-  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(id));
+  rt_native_method_enter(0x00468B30u, "ComputerLog_OnScroll", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerButtonItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerButtonItem)))));
+  int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   char charValue1;
   int32_t intValue2;
   uint8_t buttons;

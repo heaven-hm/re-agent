@@ -3,7 +3,7 @@
  *
  * Name      : AIClaim_Set
  * Module    : ai
- * Signature : Claim * AIClaim_Set(void * arg1, char arg2)
+ * Signature : Claim * AIClaim_Set(void * dataPtr, char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-Claim * AIClaim_Set(void * arg1, char arg2)
+Claim * AIClaim_Set(void * dataPtr, char character)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t claim = (int32_t)(arg2);
+  int32_t task = (int32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t claim = (int32_t)(character);
   uint32_t * uintPtr1;
   int32_t * ptrVal2;
   uint32_t * uintPtr3;

@@ -18,6 +18,7 @@
 
 Random * Game_GetRandom2(void)
 {
+  rt_native_method_enter(0x00416D30u, "Game_GetRandom2", 0u);
   GuestGame *game = (GuestGame *)igi_ptr((uintptr_t)globalData_0057babc);
   return (Random *)&game->random2;
 }

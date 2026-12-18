@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Create
  * Module    : anim
- * Signature : void BoneObj_Create(BoneObj * o, int arg2)
+ * Signature : void BoneObj_Create(BoneObj * boneObj, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneObj_Create(BoneObj * o, int arg2)
+void BoneObj_Create(BoneObj * boneObj, int intValue)
 {
-  int32_t * object = (int32_t *)igi_ptr((uintptr_t)(o));
-  int32_t type = (int32_t)(arg2);
+  int32_t * object = (int32_t *)igi_ptr((uintptr_t)(boneObj));
+  int32_t type = (int32_t)(intValue);
   int32_t * ptrVal1;
   char mode;
   int32_t alloc;

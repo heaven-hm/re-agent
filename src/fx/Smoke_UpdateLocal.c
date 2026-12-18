@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_UpdateLocal
  * Module    : fx
- * Signature : void Smoke_UpdateLocal(Smoke * t)
+ * Signature : void Smoke_UpdateLocal(Smoke * smoke)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Smoke_UpdateLocal(Smoke * t)
+void Smoke_UpdateLocal(Smoke * smoke)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(smoke));
   double doubleValue1;
   uint32_t type;
   int32_t ancestor;

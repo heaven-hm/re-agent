@@ -17,6 +17,7 @@
 
 uint8_t Sound_GetSetPosEvent(void)
 {
+  rt_native_method_enter(0x004E6670u, "Sound_GetSetPosEvent", 0u);
   if (gSoundSetPosEvent == 0xFF) {
     gSoundSetPosEvent = (uint8_t)TaskEvent_Alloc(0);
   }

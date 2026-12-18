@@ -17,6 +17,7 @@
 
 void DynCubeObj_ClearRenderData(DynCubeObj * obj)
 {
+  rt_native_method_enter(0x004C7760u, "DynCubeObj_ClearRenderData", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
   QObj_SetRenderData(object,0);
   return;

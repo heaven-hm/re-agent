@@ -18,6 +18,7 @@
 
 void Cabinet_SetSearched(Cabinet * cabinet)
 {
+  rt_native_method_enter(0x00444B90u, "Cabinet_SetSearched", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cabinet)));
   GuestCabinet *self = (GuestCabinet *)igi_ptr((uintptr_t)(cabinet));
   self->searched = 1;
   return;

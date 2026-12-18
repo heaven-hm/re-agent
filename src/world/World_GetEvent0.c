@@ -17,5 +17,6 @@
 
 uint8_t World_GetEvent0(void)
 {
+  rt_native_method_enter(0x004CEA10u, "World_GetEvent0", 0u);
   return globalData_00548176;
 }

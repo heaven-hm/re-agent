@@ -18,6 +18,7 @@
 
 void RigidDynCubeObj_CollFilter(RigidDynCubeObj * object, char * context)
 {
+  rt_native_method_enter(0x004C35D0u, "RigidDynCubeObj_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(object)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(context)));
   GuestSkipFilter *filter = (GuestSkipFilter *)igi_ptr((uintptr_t)(context));
   uint32_t objectAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(object))));
   filter->visible = (objectAddress != filter->excluded);

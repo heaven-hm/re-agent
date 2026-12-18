@@ -18,6 +18,7 @@
 
 void * Flow_GetScreen(void)
 {
+  rt_native_method_enter(0x00402890u, "Flow_GetScreen", 0u);
   GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)globalData_00567c8c);
   return (void *)igi_ptr(flow->screen);
 

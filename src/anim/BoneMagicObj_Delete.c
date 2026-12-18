@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Delete
  * Module    : anim
- * Signature : void BoneMagicObj_Delete(BoneMagicObj * o)
+ * Signature : void BoneMagicObj_Delete(BoneMagicObj * boneMagicObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_Delete(BoneMagicObj * o)
+void BoneMagicObj_Delete(BoneMagicObj * boneMagicObj)
 {
-  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  rt_native_method_enter(0x005317B0u, "BoneMagicObj_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(boneMagicObj)));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((boneMagicObj)))));
   BoneDynCubeObj_Deinit(((BoneDynCubeObj *)igi_ptr((uintptr_t)((object)))));
   DynCube_Remove(globalData_00a44344,object);
   return;

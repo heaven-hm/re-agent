@@ -3,7 +3,7 @@
  *
  * Name      : Palette_Load
  * Module    : misc
- * Signature : void Palette_Load(Palette * p, const char * arg2)
+ * Signature : void Palette_Load(Palette * palette, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "misc.h"
 
-void Palette_Load(Palette * p, const char * arg2)
+void Palette_Load(Palette * palette, const char * text)
 {
-  uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
-  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  rt_native_method_enter(0x004B7D50u, "Palette_Load", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(palette)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((palette)))));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   char * charPtr1;
 
   charPtr1 = ((char *)igi_ptr((uintptr_t)(Resource_Load(name,0))));

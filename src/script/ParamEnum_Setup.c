@@ -17,6 +17,7 @@
 
 uint32_t ParamEnum_Setup(uint32_t * param1, uint32_t param2)
 {
+  rt_native_method_enter(0x004F1D60u, "ParamEnum_Setup", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param1)), (uint64_t)(uint32_t)(param2));
   param1[3] = param2;
   *param1 = param1 + 1;
   param1[2] = param1;

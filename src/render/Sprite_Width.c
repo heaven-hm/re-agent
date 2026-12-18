@@ -18,6 +18,7 @@
 
 int Sprite_Width(Sprite * sprite)
 {
+  rt_native_method_enter(0x004B6CE0u, "Sprite_Width", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sprite)));
   GuestSprite *self = (GuestSprite *)igi_ptr((uintptr_t)(sprite));
   GuestSpriteFrame *frames = (GuestSpriteFrame *)igi_ptr(self->frames);
   return (int)frames[self->nframes].w;

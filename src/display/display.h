@@ -16,17 +16,17 @@ extern "C" {
 uint32_t Display_AddCallback(uint32_t callback, int32_t * listHead);
 uint32_t Display_AddFrameCallback(uint32_t callback);
 uint32_t Display_AddSetModeCallback(uint32_t callback);
-void Display_CallMethodCB(RenderModeInfo * arg1, int * arg2);
+void Display_CallMethodCB(RenderModeInfo * renderModeInfo, int * intPtr);
 uint32_t Display_CheckCapabilities();
 void Display_Clear(void);
 void Display_ClearCallbacks(void);
 void Display_Close(void);
-void Display_DrawPrimitive(void * arg1);
+void Display_DrawPrimitive(void * dataPtr);
 void Display_EndFrame(void);
 uint32_t Display_EnumDriverCB();
 uint32_t Display_EnumDrivers();
 uint32_t Display_EnumModes();
-void Display_ErrorHandler(const char * arg1);
+void Display_ErrorHandler(const char * text2);
 uint32_t Display_FailedToLockFramebuf();
 int32_t Display_FindModes();
 long double Display_GetAspect();
@@ -48,14 +48,14 @@ void Display_NextFrame(void);
 void Display_Open(void);
 uint32_t Display_RemoveFrameCallback(uint32_t callback);
 uint32_t Display_RemoveSetModeCallback(uint32_t callback);
-void Display_RunCallbacks(DisplayCallback * arg1);
+void Display_RunCallbacks(DisplayCallback * displayCallback);
 uint32_t Display_SetClearColor(uint32_t red, uint32_t green, uint32_t blue);
-void Display_SetMode(DisplayMode * arg1);
+void Display_SetMode(DisplayMode * displayMode);
 void Display_SetPreferredDevice(const char * description, const char * device);
-void Display_Snapshot(void * arg1);
+void Display_Snapshot(void * dataPtr);
 void Display_SwapBuffers(void);
-void Display_UnsetMode(DisplayMode * arg1);
-void Display_WarningHandler(const char * arg1);
+void Display_UnsetMode(DisplayMode * displayMode);
+void Display_WarningHandler(const char * text2);
 #ifdef __cplusplus
 }
 #endif

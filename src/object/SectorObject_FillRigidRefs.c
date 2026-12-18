@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_FillRigidRefs
  * Module    : object
- * Signature : void SectorObject_FillRigidRefs(int * n, LightmapSet * arg2, Task * t)
+ * Signature : void SectorObject_FillRigidRefs(int * intPtr, LightmapSet * lightmapSet, Task * task2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "object.h"
 
-void SectorObject_FillRigidRefs(int * n, LightmapSet * arg2, Task * t)
+void SectorObject_FillRigidRefs(int * intPtr, LightmapSet * lightmapSet, Task * task2)
 {
-  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(n));
-  int32_t set = (int32_t)igi_guest_addr((const void *)(arg2));
-  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(t));
+  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(intPtr));
+  int32_t set = (int32_t)igi_guest_addr((const void *)(lightmapSet));
+  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(task2));
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   char charValue3;

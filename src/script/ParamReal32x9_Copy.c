@@ -17,6 +17,7 @@
 
 void ParamReal32x9_Copy(uint32_t * matrix, uint32_t ** dst)
 {
+  rt_native_method_enter(0x004EFC90u, "ParamReal32x9_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(matrix)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
   uint32_t *source = (uint32_t *)igi_ptr((uintptr_t)(matrix));
   uint32_t *destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   uint32_t *target = (uint32_t *)igi_ptr((uintptr_t)(*destination));

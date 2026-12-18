@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "ai.h"
+#include "../us_guest_types.h"
 
 void CellMask_Shutdown(void)
 {
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00b019e0)))));
-  TaskEvent_Free(globalData_00a5e408);
+  rt_native_method_enter(0x004E55F0u, "CellMask_Shutdown", 0u);
+  Pool_Free((Pool *)igi_ptr((uintptr_t)US_CELLMASK_POOL_ADDR));
+  TaskEvent_Free(*(uint8_t *)igi_ptr((uintptr_t)US_CELLMASK_EVENT_ADDR));
   return;
-
 }

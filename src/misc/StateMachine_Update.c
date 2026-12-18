@@ -3,7 +3,7 @@
  *
  * Name      : StateMachine_Update
  * Module    : misc
- * Signature : void StateMachine_Update(StateMachine * sm, void * arg2)
+ * Signature : void StateMachine_Update(StateMachine * stateMachine2, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void StateMachine_Update(StateMachine * sm, void * arg2)
+void StateMachine_Update(StateMachine * stateMachine2, void * dataPtr)
 {
-  uint32_t * stateMachine = (uint32_t *)igi_ptr((uintptr_t)(sm));
-  uint32_t owner = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t * stateMachine = (uint32_t *)igi_ptr((uintptr_t)(stateMachine2));
+  uint32_t owner = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint8_t * bytePtr1;
   int32_t * ptrVal2;
   uint32_t uintValue3;

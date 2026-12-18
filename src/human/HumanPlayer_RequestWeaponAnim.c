@@ -18,6 +18,7 @@
 
 void HumanPlayer_RequestWeaponAnim(HumanPlayer * human, int animation)
 {
+  rt_native_method_enter(0x00413A60u, "HumanPlayer_RequestWeaponAnim", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)), (uint64_t)(uint32_t)(animation));
   GuestHumanPlayer *self = (GuestHumanPlayer *)igi_ptr((uintptr_t)(human));
   self->weaponAnimReq = animation;
   return;

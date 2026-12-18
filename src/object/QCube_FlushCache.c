@@ -17,6 +17,7 @@
 
 void QCube_FlushCache(void)
 {
+  rt_native_method_enter(0x004D2A20u, "QCube_FlushCache", 0u);
   uint32_t uintValue1;
   int32_t intValue2;
   int32_t intValue3;

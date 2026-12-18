@@ -17,6 +17,7 @@
 
 void Param_Close(void)
 {
+  rt_native_method_enter(0x004F18C0u, "Param_Close", 0u);
   ParamEvent_Free((char)(globalData_0054e0eb));
   ParamEvent_Free((char)(globalData_0054e0ea));
   ParamEvent_Free((char)(globalData_0054e0e7));

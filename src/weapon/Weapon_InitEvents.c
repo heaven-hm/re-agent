@@ -17,6 +17,7 @@
 
 void Weapon_InitEvents(void)
 {
+  rt_native_method_enter(0x004F1EE0u, "Weapon_InitEvents", 0u);
   globalData_00a76c02 = TaskEvent_Alloc(0);
   globalData_00a76c03 = TaskEvent_Alloc(0);
   globalData_00a76c09 = TaskEvent_Alloc(0);

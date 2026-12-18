@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ParamChangedHandler
  * Module    : weapon
- * Signature : void Gun_ParamChangedHandler(Gun * g)
+ * Signature : void Gun_ParamChangedHandler(Gun * gun)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Gun_ParamChangedHandler(Gun * g)
+void Gun_ParamChangedHandler(Gun * gun)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
   uint32_t byCaliber;
   int32_t find;
 

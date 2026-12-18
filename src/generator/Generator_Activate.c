@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Activate
  * Module    : generator
- * Signature : void Generator_Activate(Generator * g)
+ * Signature : void Generator_Activate(Generator * generator)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "generator.h"
 
-void Generator_Activate(Generator * g)
+void Generator_Activate(Generator * generator)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(generator));
   uint16_t type;
   int32_t activateEvent;
   uint8_t stackBytes_c0 [64];

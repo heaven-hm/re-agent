@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_DieEnter
  * Module    : human
- * Signature : void Soldier_DieEnter(HumanSM * sm, Human * h)
+ * Signature : void Soldier_DieEnter(HumanSM * humanStateMachine, Human * human2)
  * Evidence  : CFG gate PASS, structural score 0.267, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Soldier_DieEnter(HumanSM * sm, Human * h)
+void Soldier_DieEnter(HumanSM * humanStateMachine, Human * human2)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanStateMachine));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

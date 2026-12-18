@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Touch
  * Module    : world
- * Signature : void Fence_Touch(Fence * f, TouchMsg * msg)
+ * Signature : void Fence_Touch(Fence * fence, TouchMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Fence_Touch(Fence * f, TouchMsg * msg)
+void Fence_Touch(Fence * fence, TouchMsg * msg)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(fence));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   double doubleValue2;

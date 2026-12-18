@@ -18,6 +18,7 @@
 
 char Door_IsPickable(Door * door)
 {
+  rt_native_method_enter(0x00447D50u, "Door_IsPickable", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(door)));
   GuestDoor *self = (GuestDoor *)igi_ptr((uintptr_t)(door));
   return (char)self->pickable;
 

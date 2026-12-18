@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void PatrolPathCommand_Changed(PatrolCommand * c);
+void PatrolPathCommand_Changed(PatrolCommand * patrolCommand);
 void PatrolPathCommand_Close(void);
-void PatrolPathCommand_Create(PatrolCommand * c);
-void PatrolPathCommand_GetParams(PatrolCommand * c, void ** arg2);
-int PatrolPathCommand_GetType(PatrolCommand * c);
+void PatrolPathCommand_Create(PatrolCommand * patrolCommand);
+void PatrolPathCommand_GetParams(PatrolCommand * patrolCommand, void ** dataPtr);
+int PatrolPathCommand_GetType(PatrolCommand * patrolCommand);
 void PatrolPathCommand_Open(void);
-void PatrolPathCommand_SetName(PatrolCommand * c);
+void PatrolPathCommand_SetName(PatrolCommand * patrolCommand);
 #ifdef __cplusplus
 }
 #endif

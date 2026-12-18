@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Compile
  * Module    : script
- * Signature : int QscGen_Compile(const char * arg1, QscScript * arg2)
+ * Signature : int QscGen_Compile(const char * text, QscScript * qscScript)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-int QscGen_Compile(const char * arg1, QscScript * arg2)
+int QscGen_Compile(const char * text, QscScript * qscScript)
 {
-  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t script = (int32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(text));
+  int32_t script = (int32_t)igi_guest_addr((const void *)(qscScript));
   uint32_t * uintPtr1;
   char charValue2;
   int32_t intValue3;

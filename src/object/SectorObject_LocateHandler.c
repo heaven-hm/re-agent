@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_LocateHandler
  * Module    : object
- * Signature : void SectorObject_LocateHandler(SectorObject * so, LocateArg * arg2)
+ * Signature : void SectorObject_LocateHandler(SectorObject * sectorObject, LocateArg * locateArg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void SectorObject_LocateHandler(SectorObject * so, LocateArg * arg2)
+void SectorObject_LocateHandler(SectorObject * sectorObject, LocateArg * locateArg)
 {
-  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(sectorObject));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(locateArg));
   float floatValue1;
   float floatValue2;
   float floatValue3;

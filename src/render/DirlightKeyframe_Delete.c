@@ -18,6 +18,7 @@
 
 void DirlightKeyframe_Delete(DirlightKeyframe * keyframe)
 {
+  rt_native_method_enter(0x00527470u, "DirlightKeyframe_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(keyframe)));
   GuestDirlightKeyframe *self = (GuestDirlightKeyframe *)igi_ptr((uintptr_t)(keyframe));
   GuestDirlight *parent = (GuestDirlight *)igi_ptr((uintptr_t)(self->task.parent));
   parent->time = 0xFF7FFFFFu;

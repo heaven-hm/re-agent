@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_Create
  * Module    : anim
- * Signature : void SplineObjWaypoint_Create(Waypoint * w)
+ * Signature : void SplineObjWaypoint_Create(Waypoint * waypoint)
  * Evidence  : CFG gate FAIL, structural score 0.6, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplineObjWaypoint_Create(Waypoint * w)
+void SplineObjWaypoint_Create(Waypoint * waypoint)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waypoint));
   char charValue1;
   uint16_t uintValue2;
   float floatValue3;

@@ -17,5 +17,6 @@
 
 uint8_t Graph_GetAllocEvent(void)
 {
+  rt_native_method_enter(0x004F9280u, "Graph_GetAllocEvent", 0u);
   return globalData_0054e369;
 }

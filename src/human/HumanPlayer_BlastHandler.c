@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BlastHandler
  * Module    : human
- * Signature : void HumanPlayer_BlastHandler(HumanPlayer * h, HumanBlast * e)
+ * Signature : void HumanPlayer_BlastHandler(HumanPlayer * humanPlayer, HumanBlast * humanBlast)
  * Evidence  : CFG gate PASS, structural score 0.545, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_BlastHandler(HumanPlayer * h, HumanBlast * e)
+void HumanPlayer_BlastHandler(HumanPlayer * humanPlayer, HumanBlast * humanBlast)
 {
-  double human = (double)igi_guest_addr((const void *)(h));
-  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  double human = (double)igi_guest_addr((const void *)(humanPlayer));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(humanBlast));
   float * floatPtr1;
   double * doublePtr2;
   int32_t intValue3;

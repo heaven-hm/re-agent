@@ -17,6 +17,7 @@
 
 int WeaponType_GetCount(void)
 {
+  rt_native_method_enter(0x00413BB0u, "WeaponType_GetCount", 0u);
   return (int)(globalData_0057b18c);
 
 }

@@ -18,6 +18,7 @@
 
 uint32_t GameScreen_GetView(int32_t gameScreenAddress)
 {
+  rt_native_method_enter(0x00485320u, "GameScreen_GetView", 1u, (uint64_t)(uint32_t)(gameScreenAddress));
   GuestGameScreen *screen = (GuestGameScreen *)igi_ptr((uintptr_t)(uint32_t)gameScreenAddress);
   return screen->view;
 }

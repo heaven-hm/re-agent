@@ -17,5 +17,6 @@
 
 uint16_t CarDoor_GetType(void)
 {
+  rt_native_method_enter(0x00426D70u, "CarDoor_GetType", 0u);
   return globalData_0053babc;
 }

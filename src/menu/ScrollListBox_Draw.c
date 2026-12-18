@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Draw
  * Module    : menu
- * Signature : void ScrollListBox_Draw(ScrollListBox * lb)
+ * Signature : void ScrollListBox_Draw(ScrollListBox * scrollListBox)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Draw(ScrollListBox * lb)
+void ScrollListBox_Draw(ScrollListBox * scrollListBox)
 {
-  double listBox = (double)igi_guest_addr((const void *)(lb));
+  double listBox = (double)igi_guest_addr((const void *)(scrollListBox));
   int32_t intValue1;
   int32_t fade;
   int32_t mode;

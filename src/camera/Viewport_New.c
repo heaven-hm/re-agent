@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_New
  * Module    : camera
- * Signature : Viewport * Viewport_New(void * arg1, float x, float y, float w, float h, void * arg6, Camera * arg7, int arg8, int arg9, int arg10, int arg11, float arg12)
+ * Signature : Viewport * Viewport_New(void * dataPtr, float floatValue, float floatValue2, float floatValue3, float floatValue4, void * dataPtr2, Camera * camera2, int intValue, int intValue3, int intValue4, int intValue5, float floatValue5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "camera.h"
 
-Viewport * Viewport_New(void * arg1, float x, float y, float w, float h, void * arg6, Camera * arg7, int arg8, int arg9, int arg10, int arg11, float arg12)
+Viewport * Viewport_New(void * dataPtr, float floatValue, float floatValue2, float floatValue3, float floatValue4, void * dataPtr2, Camera * camera2, int intValue, int intValue3, int intValue4, int intValue5, float floatValue5)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t coordX = (uint32_t)(x);
-  uint32_t coordY = (uint32_t)(y);
-  uint32_t weight = (uint32_t)(w);
-  uint32_t handle = (uint32_t)(h);
-  uint32_t world = (uint32_t)igi_guest_addr((const void *)(arg6));
-  uint32_t camera = (uint32_t)igi_guest_addr((const void *)(arg7));
-  uint32_t unused = (uint32_t)(arg8);
-  uint32_t unkA0 = (uint32_t)(arg9);
-  uint32_t unkA4 = (uint32_t)(arg10);
-  uint32_t unkA8 = (uint32_t)(arg11);
-  uint32_t fovScale = (uint32_t)(arg12);
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t coordX = (uint32_t)(floatValue);
+  uint32_t coordY = (uint32_t)(floatValue2);
+  uint32_t weight = (uint32_t)(floatValue3);
+  uint32_t handle = (uint32_t)(floatValue4);
+  uint32_t world = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
+  uint32_t camera = (uint32_t)igi_guest_addr((const void *)(camera2));
+  uint32_t unused = (uint32_t)(intValue);
+  uint32_t unkA0 = (uint32_t)(intValue3);
+  uint32_t unkA4 = (uint32_t)(intValue4);
+  uint32_t unkA8 = (uint32_t)(intValue5);
+  uint32_t fovScale = (uint32_t)(floatValue5);
   uint32_t type;
   int32_t intValue2;
 

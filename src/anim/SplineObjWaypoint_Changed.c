@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_Changed
  * Module    : anim
- * Signature : void SplineObjWaypoint_Changed(Waypoint * w)
+ * Signature : void SplineObjWaypoint_Changed(Waypoint * waypoint)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplineObjWaypoint_Changed(Waypoint * w)
+void SplineObjWaypoint_Changed(Waypoint * waypoint)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waypoint));
   char * charPtr1;
   float floatValue2;
   float floatValue3;

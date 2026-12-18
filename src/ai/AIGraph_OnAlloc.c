@@ -17,6 +17,7 @@
 
 void AIGraph_OnAlloc(AIGraph * aiGraph)
 {
+  rt_native_method_enter(0x005093B0u, "AIGraph_OnAlloc", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiGraph)));
   AIGraph_AllocRoutes(aiGraph);
   return;
 

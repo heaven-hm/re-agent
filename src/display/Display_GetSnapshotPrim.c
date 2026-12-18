@@ -17,6 +17,7 @@
 
 int Display_GetSnapshotPrim(void)
 {
+  rt_native_method_enter(0x00491DD0u, "Display_GetSnapshotPrim", 0u);
   return (int)(globalData_0054233c);
 
 }

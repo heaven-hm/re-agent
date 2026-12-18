@@ -3,7 +3,7 @@
  *
  * Name      : RainEffect_Delete
  * Module    : fx
- * Signature : void RainEffect_Delete(RainEffect * t)
+ * Signature : void RainEffect_Delete(RainEffect * rainEffect)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void RainEffect_Delete(RainEffect * t)
+void RainEffect_Delete(RainEffect * rainEffect)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(rainEffect));
   uint32_t world;
   int32_t deactivateEvent;
 

@@ -17,6 +17,7 @@
 
 void HumanAI_UnregisterFunctions(void)
 {
+  rt_native_method_enter(0x004508E0u, "HumanAI_UnregisterFunctions", 0u);
   Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_AIAction_Patrol_0053d9dc)))));
   Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_AIAction_Combat_0053d9cc)))));
   Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_AIAction_Dead_0053d9bc)))));

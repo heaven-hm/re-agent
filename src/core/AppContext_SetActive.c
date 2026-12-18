@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetActive
  * Module    : core
- * Signature : void AppContext_SetActive(int arg1)
+ * Signature : void AppContext_SetActive(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void AppContext_SetActive(int arg1)
+void AppContext_SetActive(int intValue)
 {
-  uint32_t active = (uint32_t)(arg1);
+  uint32_t active = (uint32_t)(intValue);
   globalData_005c8bfc = (int32_t)(char)active;
   if (globalData_005c8c18 != (CodePointer *)0x0) {
     (*globalData_005c8c18)(active,globalData_005c8c1c);

@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void * Chunk_Data(Chunk * c, Chunk * arg2);
-Chunk * Chunk_Find(Chunk * c, unsigned int id);
-Chunk * Chunk_FirstChild(Chunk * c);
-unsigned int Chunk_FormType(Chunk * c);
-void Chunk_GetInfo(unsigned int * arg1, unsigned int * arg2, Chunk * c);
-uint32_t Chunk_Id(Chunk * c);
-Chunk * Chunk_Next(Chunk * c);
+void * Chunk_Data(Chunk * chunk, Chunk * chunk2);
+Chunk * Chunk_Find(Chunk * chunk2, unsigned int uintValue);
+Chunk * Chunk_FirstChild(Chunk * chunk);
+unsigned int Chunk_FormType(Chunk * chunk);
+void Chunk_GetInfo(unsigned int * uintPtr, unsigned int * uintPtr2, Chunk * chunk);
+uint32_t Chunk_Id(Chunk * chunk);
+Chunk * Chunk_Next(Chunk * chunk);
 #ifdef __cplusplus
 }
 #endif

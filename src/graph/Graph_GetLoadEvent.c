@@ -17,5 +17,6 @@
 
 uint8_t Graph_GetLoadEvent(void)
 {
+  rt_native_method_enter(0x004F9220u, "Graph_GetLoadEvent", 0u);
   return globalData_0054e36b;
 }

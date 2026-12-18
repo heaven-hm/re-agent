@@ -3,7 +3,7 @@
  *
  * Name      : Train_DeleteHandler
  * Module    : vehicle
- * Signature : void Train_DeleteHandler(Train * t)
+ * Signature : void Train_DeleteHandler(Train * train)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Train_DeleteHandler(Train * t)
+void Train_DeleteHandler(Train * train)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((train)))));
   int32_t * ptrVal1;
   uint32_t world;
 

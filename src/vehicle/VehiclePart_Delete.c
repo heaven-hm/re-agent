@@ -3,7 +3,7 @@
  *
  * Name      : VehiclePart_Delete
  * Module    : vehicle
- * Signature : void VehiclePart_Delete(VehiclePart * p)
+ * Signature : void VehiclePart_Delete(VehiclePart * vehiclePart)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-void VehiclePart_Delete(VehiclePart * p)
+void VehiclePart_Delete(VehiclePart * vehiclePart)
 {
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  rt_native_method_enter(0x00426860u, "VehiclePart_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehiclePart)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehiclePart)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x68)))),param);
   return;
 

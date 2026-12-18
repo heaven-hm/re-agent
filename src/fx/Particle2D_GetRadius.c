@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_GetRadius
  * Module    : fx
- * Signature : long double Particle2D_GetRadius(Particle2DTask * t)
+ * Signature : long double Particle2D_GetRadius(Particle2DTask * particle2DTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-long double Particle2D_GetRadius(Particle2DTask * t)
+long double Particle2D_GetRadius(Particle2DTask * particle2DTask)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(particle2DTask));
   long double floatValue1;
   double localVar_18;
   double localVar_10;

@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_InputInfoHandler
  * Module    : cutscene
- * Signature : void CutScene_InputInfoHandler(void * arg1, int * arg2)
+ * Signature : void CutScene_InputInfoHandler(void * dataPtr, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "cutscene.h"
 
-void CutScene_InputInfoHandler(void * arg1, int * arg2)
+void CutScene_InputInfoHandler(void * dataPtr, int * intPtr)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  int32_t info = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  rt_native_method_enter(0x004F64F0u, "CutScene_InputInfoHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  int32_t info = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr)))));
   *((uint32_t *)igi_ptr((uintptr_t)((info + 4)))) = 0;
   return;
 

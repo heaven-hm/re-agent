@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_InBounds
  * Module    : menu
- * Signature : char ComputerMap_InBounds(ComputerMap * arg1, const Vec3d * p)
+ * Signature : char ComputerMap_InBounds(ComputerMap * computerMap, const Vec3d * vec3D)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-char ComputerMap_InBounds(ComputerMap * arg1, const Vec3d * p)
+char ComputerMap_InBounds(ComputerMap * computerMap, const Vec3d * vec3D)
 {
-  uint32_t map = (uint32_t)igi_guest_addr((const void *)(arg1));
-  double * param = (double *)igi_ptr((uintptr_t)(p));
+  uint32_t map = (uint32_t)igi_guest_addr((const void *)(computerMap));
+  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

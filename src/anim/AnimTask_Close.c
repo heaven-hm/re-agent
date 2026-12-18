@@ -17,6 +17,7 @@
 
 void AnimTask_Close(void)
 {
+  rt_native_method_enter(0x004F3E40u, "AnimTask_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0054e1d8));
   globalData_0054e1d8 = 0x181;
   ParamType_Free((int)(globalData_0054e1e4));

@@ -17,5 +17,6 @@
 
 uint32_t Param_VarString(void)
 {
+  rt_native_method_enter(0x004F0FC0u, "Param_VarString", 0u);
   return globalData_00a70c9c;
 }

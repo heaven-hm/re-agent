@@ -18,6 +18,7 @@
 
 void AIGraph_AllocRoutes(AIGraph * aiGraph)
 {
+  rt_native_method_enter(0x005092E0u, "AIGraph_AllocRoutes", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiGraph)));
   GuestAIGraph *self = (GuestAIGraph *)igi_ptr((uintptr_t)(aiGraph));
   int32_t capacity;
   uint32_t alloc;
@@ -31,7 +32,7 @@ void AIGraph_AllocRoutes(AIGraph * aiGraph)
   if (1 < capacity) {
     alloc = Mem_Alloc((uint32_t)capacity * (uint32_t)capacity * 8u, 4);
     self->routes = alloc;
-    AIGraph_ClearRoutes((AIGraph *)self);
+    AIGraph_ClearRoutes(((AIGraph *)igi_ptr((uintptr_t)(self))));
   }
   Mem_PopMode();
   return;

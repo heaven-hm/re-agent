@@ -3,7 +3,7 @@
  *
  * Name      : VarString_Bind
  * Module    : varstring
- * Signature : void VarString_Bind(VarString * v, Task * arg2)
+ * Signature : void VarString_Bind(VarString * varString, Task * task2)
  * Evidence  : CFG gate PASS, structural score 0.941, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "varstring.h"
 
-void VarString_Bind(VarString * v, Task * arg2)
+void VarString_Bind(VarString * varString, Task * task2)
 {
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(varString));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(task2));
   char mode;
   uint32_t alloc;
   uint32_t uintValue3;

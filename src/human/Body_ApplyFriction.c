@@ -3,7 +3,7 @@
  *
  * Name      : Body_ApplyFriction
  * Module    : human
- * Signature : void Body_ApplyFriction(Body * b, const float * n, float arg3, float mu, float arg5)
+ * Signature : void Body_ApplyFriction(Body * body, const float * floatPtr, float floatValue, float floatValue4, float floatValue5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-void Body_ApplyFriction(Body * b, const float * n, float arg3, float mu, float arg5)
+void Body_ApplyFriction(Body * body, const float * floatPtr, float floatValue, float floatValue4, float floatValue5)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  float * num = (float *)igi_ptr((uintptr_t)(n));
-  double push = (double)(arg3);
-  double multiplier = (double)(mu);
-  double damp = (double)(arg5);
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(body));
+  float * num = (float *)igi_ptr((uintptr_t)(floatPtr));
+  double push = (double)(floatValue);
+  double multiplier = (double)(floatValue4);
+  double damp = (double)(floatValue5);
   float floatValue1;
   float floatValue2;
   float floatValue3;

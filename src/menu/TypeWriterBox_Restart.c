@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Restart
  * Module    : menu
- * Signature : void TypeWriterBox_Restart(TypeWriterBox * tw)
+ * Signature : void TypeWriterBox_Restart(TypeWriterBox * typeWriterBox)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Restart(TypeWriterBox * tw)
+void TypeWriterBox_Restart(TypeWriterBox * typeWriterBox)
 {
-  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(tw));
+  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(typeWriterBox));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   int32_t loadEvent;

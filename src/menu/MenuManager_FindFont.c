@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FindFont
  * Module    : menu
- * Signature : Sprite * MenuManager_FindFont(MenuManager * mm, const char * arg2)
+ * Signature : Sprite * MenuManager_FindFont(MenuManager * menuManager, const char * text)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "menu.h"
 
-Sprite * MenuManager_FindFont(MenuManager * mm, const char * arg2)
+Sprite * MenuManager_FindFont(MenuManager * menuManager, const char * text)
 {
-  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
-  char * name = (char *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00418E40u, "MenuManager_FindFont", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
+  char * name = (char *)igi_ptr((uintptr_t)(text));
   int32_t intValue1;
   int32_t intValue2;
   char * _Str2;

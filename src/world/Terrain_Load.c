@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_Load
  * Module    : world
- * Signature : void Terrain_Load(Terrain * t, const char * arg2)
+ * Signature : void Terrain_Load(Terrain * terrain, const char * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void Terrain_Load(Terrain * t, const char * arg2)
+void Terrain_Load(Terrain * terrain, const char * text)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  char * path = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terrain));
+  char * path = (char *)igi_ptr((uintptr_t)(text));
   char charValue1;
   int32_t intValue2;
   uint32_t * alloc;

@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_DrawWrapped
  * Module    : menu
- * Signature : int TextBox_DrawWrapped(int x, int y, float arg3, int arg4, int arg5, const char * s, Sprite * arg7, Text * t, float arg9)
+ * Signature : int TextBox_DrawWrapped(int intValue, int intValue2, float floatValue, int intValue4, int intValue6, const char * text2, Sprite * sprite, Text * text3, float floatValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "menu.h"
 
-int TextBox_DrawWrapped(int x, int y, float arg3, int arg4, int arg5, const char * s, Sprite * arg7, Text * t, float arg9)
+int TextBox_DrawWrapped(int intValue, int intValue2, float floatValue, int intValue4, int intValue6, const char * text2, Sprite * sprite, Text * text3, float floatValue2)
 {
-  int32_t coordX = (int32_t)(x);
-  int32_t coordY = (int32_t)(y);
-  uint32_t scale = (uint32_t)(arg3);
-  int32_t width = (int32_t)(arg4);
-  uint32_t height = (uint32_t)(arg5);
-  char * text = (char *)igi_ptr((uintptr_t)(s));
-  uint32_t font = (uint32_t)igi_guest_addr((const void *)(arg7));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t alpha = (uint32_t)(arg9);
+  int32_t coordX = (int32_t)(intValue);
+  int32_t coordY = (int32_t)(intValue2);
+  uint32_t scale = (uint32_t)(floatValue);
+  int32_t width = (int32_t)(intValue4);
+  uint32_t height = (uint32_t)(intValue6);
+  char * text = (char *)igi_ptr((uintptr_t)(text2));
+  uint32_t font = (uint32_t)igi_guest_addr((const void *)(sprite));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(text3));
+  uint32_t alpha = (uint32_t)(floatValue2);
   char charValue1;
   bool byteValue2;
   int32_t intValue3;

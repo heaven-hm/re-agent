@@ -17,6 +17,7 @@
 
 void BoneObj_FreeAll(void)
 {
+  rt_native_method_enter(0x004D65D0u, "BoneObj_FreeAll", 0u);
   int32_t intValue1;
 
   intValue1 = 0;

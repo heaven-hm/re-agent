@@ -3,7 +3,7 @@
  *
  * Name      : Keys_Push
  * Module    : keys
- * Signature : void Keys_Push(int arg1)
+ * Signature : void Keys_Push(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "keys.h"
 
-void Keys_Push(int arg1)
+void Keys_Push(int intValue)
 {
-  uint32_t key = (uint32_t)(arg1);
+  rt_native_method_enter(0x0048A6D0u, "Keys_Push", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t key = (uint32_t)(intValue);
   uint32_t uintValue1;
 
   if (globalData_005c8ba4 < 0x1f) {

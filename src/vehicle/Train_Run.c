@@ -3,7 +3,7 @@
  *
  * Name      : Train_Run
  * Module    : vehicle
- * Signature : void Train_Run(Train * t)
+ * Signature : void Train_Run(Train * train)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Train_Run(Train * t)
+void Train_Run(Train * train)
 {
-  double task = (double)igi_guest_addr((const void *)(t));
+  double task = (double)igi_guest_addr((const void *)(train));
   int32_t * ptrVal1;
   int32_t intValue2;
   float floatValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawShape
  * Module    : fx
- * Signature : void BackgroundFX_DrawShape(BgShape * s, BgTransform * t)
+ * Signature : void BackgroundFX_DrawShape(BgShape * bgShape, BgTransform * bgTransform)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawShape(BgShape * s, BgTransform * t)
+void BackgroundFX_DrawShape(BgShape * bgShape, BgTransform * bgTransform)
 {
-  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x00419950u, "BackgroundFX_DrawShape", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bgShape)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(bgTransform)));
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(bgShape));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bgTransform)))));
   int32_t intValue1;
   int32_t intValue2;
 

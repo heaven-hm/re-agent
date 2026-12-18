@@ -18,6 +18,7 @@
 
 void HumanCamera_ControlListInput(HumanCamera * camera)
 {
+  rt_native_method_enter(0x004828D0u, "HumanCamera_ControlListInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(camera)));
   GuestHumanCamera *self = (GuestHumanCamera *)igi_ptr((uintptr_t)(camera));
   int32_t keyPressed;
 

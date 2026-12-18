@@ -17,6 +17,7 @@
 
 uint32_t Error_SetMessageBoxHandler(uint32_t param)
 {
+  rt_native_method_enter(0x004AF890u, "Error_SetMessageBoxHandler", 1u, (uint64_t)(uint32_t)(param));
   _globalData_0093625c = param;
   return 0;
 }

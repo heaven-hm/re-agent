@@ -3,7 +3,7 @@
  *
  * Name      : SoundHandle_IsPlaying
  * Module    : sound
- * Signature : char SoundHandle_IsPlaying(const SoundHandle * h)
+ * Signature : char SoundHandle_IsPlaying(const SoundHandle * soundHandle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "sound.h"
 
-char SoundHandle_IsPlaying(const SoundHandle * h)
+char SoundHandle_IsPlaying(const SoundHandle * soundHandle)
 {
-  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  rt_native_method_enter(0x004E6FA0u, "SoundHandle_IsPlaying", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundHandle)));
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundHandle)))));
   int32_t intValue1;
   uint32_t playing;
 

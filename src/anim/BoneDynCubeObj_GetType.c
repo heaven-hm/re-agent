@@ -17,5 +17,6 @@
 
 uint16_t BoneDynCubeObj_GetType(void)
 {
+  rt_native_method_enter(0x004D9610u, "BoneDynCubeObj_GetType", 0u);
   return globalData_00548618;
 }

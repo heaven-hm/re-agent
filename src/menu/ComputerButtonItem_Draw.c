@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_Draw
  * Module    : menu
- * Signature : void ComputerButtonItem_Draw(ComputerButtonItem * it)
+ * Signature : void ComputerButtonItem_Draw(ComputerButtonItem * computerButtonItem)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerButtonItem_Draw(ComputerButtonItem * it)
+void ComputerButtonItem_Draw(ComputerButtonItem * computerButtonItem)
 {
-  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerButtonItem)))));
   uint32_t uintValue1;
 
   if (*((char *)igi_ptr((uintptr_t)((item + 0x4e)))) != '\0') {

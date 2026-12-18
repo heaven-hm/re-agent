@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_WrapCell
  * Module    : fx
- * Signature : void RainObj_WrapCell(RainObj * r, RainCell * c, float arg3)
+ * Signature : void RainObj_WrapCell(RainObj * rainObj, RainCell * rainCell, float floatValue)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "fx.h"
 
-void RainObj_WrapCell(RainObj * r, RainCell * c, float arg3)
+void RainObj_WrapCell(RainObj * rainObj, RainCell * rainCell, float floatValue)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
-  double * count = (double *)igi_ptr((uintptr_t)(c));
-  double size = (double)(arg3);
+  int32_t result = (int32_t)igi_guest_addr((const void *)(rainObj));
+  double * count = (double *)igi_ptr((uintptr_t)(rainCell));
+  double size = (double)(floatValue);
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

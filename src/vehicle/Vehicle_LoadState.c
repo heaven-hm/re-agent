@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_LoadState
  * Module    : vehicle
- * Signature : void Vehicle_LoadState(Vehicle * v, void ** msg)
+ * Signature : void Vehicle_LoadState(Vehicle * vehicle, void ** msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Vehicle_LoadState(Vehicle * v, void ** msg)
+void Vehicle_LoadState(Vehicle * vehicle, void ** msg)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(vehicle));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t * uintPtr1;
   int32_t intValue2;

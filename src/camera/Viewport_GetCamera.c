@@ -18,6 +18,7 @@
 
 Camera * Viewport_GetCamera(Viewport * view)
 {
+  rt_native_method_enter(0x004E8210u, "Viewport_GetCamera", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)));
   GuestViewport *self = (GuestViewport *)igi_ptr((uintptr_t)(view));
   return (Camera *)igi_ptr(self->camera);
 

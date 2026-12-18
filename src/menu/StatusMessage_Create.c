@@ -17,6 +17,7 @@
 
 uint32_t StatusMessage_Create(int32_t param1)
 {
+  rt_native_method_enter(0x00485570u, "StatusMessage_Create", 1u, (uint64_t)(uint32_t)(param1));
   *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0xb0)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0xb4)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1b4)))) = 0;

@@ -18,6 +18,7 @@
 
 void PolyList_SetUnusedMode(PolyList * polyList, int mode)
 {
+  rt_native_method_enter(0x0049A510u, "PolyList_SetUnusedMode", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(polyList)), (uint64_t)(uint32_t)(mode));
   GuestPolyList *self = (GuestPolyList *)igi_ptr((uintptr_t)(polyList));
   self->unusedMode = (uint32_t)(mode);
   return;

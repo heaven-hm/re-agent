@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsMagicObj_Create
  * Module    : physics
- * Signature : void PhysicsMagicObj_Create(PhysicsMagicObj * o, MagicCreateArg * arg2)
+ * Signature : void PhysicsMagicObj_Create(PhysicsMagicObj * physicsMagicObj, MagicCreateArg * magicCreateArg)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "physics.h"
 
-void PhysicsMagicObj_Create(PhysicsMagicObj * o, MagicCreateArg * arg2)
+void PhysicsMagicObj_Create(PhysicsMagicObj * physicsMagicObj, MagicCreateArg * magicCreateArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(physicsMagicObj));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(magicCreateArg));
   float floatValue1;
   int32_t find;
   uint32_t find2;

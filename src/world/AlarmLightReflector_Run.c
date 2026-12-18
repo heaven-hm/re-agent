@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLightReflector_Run
  * Module    : world
- * Signature : void AlarmLightReflector_Run(Reflector * t)
+ * Signature : void AlarmLightReflector_Run(Reflector * reflector)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void AlarmLightReflector_Run(Reflector * t)
+void AlarmLightReflector_Run(Reflector * reflector)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(reflector));
   int32_t * ptrVal1;
   float floatValue2;
   float floatValue3;

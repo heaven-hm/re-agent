@@ -17,5 +17,6 @@
 
 uint8_t PhysicsObjType_GetFreeEvent(void)
 {
+  rt_native_method_enter(0x004EE100u, "PhysicsObjType_GetFreeEvent", 0u);
   return globalData_0054dc32;
 }

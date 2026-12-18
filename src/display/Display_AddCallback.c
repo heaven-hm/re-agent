@@ -21,6 +21,7 @@
 
 uint32_t Display_AddCallback(uint32_t callback, int32_t * listHead)
 {
+  rt_native_method_enter(0x00491650u, "Display_AddCallback", 2u, (uint64_t)(uint32_t)(callback), (uint64_t)(uint32_t)igi_guest_addr((const void *)(listHead)));
   uint32_t *callbacks = (uint32_t *)igi_ptr((uintptr_t)(DISPLAY_CALLBACKS_BASE));
   for (int32_t index = 0; index < DISPLAY_CALLBACK_COUNT; index++) {
     if (callbacks[index * 2 + 1] == 0) {

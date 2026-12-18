@@ -3,7 +3,7 @@
  *
  * Name      : ParamVarString_Parse
  * Module    : script
- * Signature : void ParamVarString_Parse(VarString * v, ParamCursor * c)
+ * Signature : void ParamVarString_Parse(VarString * varString, ParamCursor * paramCursor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void ParamVarString_Parse(VarString * v, ParamCursor * c)
+void ParamVarString_Parse(VarString * varString, ParamCursor * paramCursor)
 {
-  int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(v));
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(varString));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   char charValue1;
   char * alloc;
   int32_t intValue3;

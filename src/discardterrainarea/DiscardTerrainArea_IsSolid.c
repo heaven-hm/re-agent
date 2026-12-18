@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_IsSolid
  * Module    : discardterrainarea
- * Signature : int DiscardTerrainArea_IsSolid(DiscardTerrainArea * a, int arg2, const Vec3d * arg3)
+ * Signature : int DiscardTerrainArea_IsSolid(DiscardTerrainArea * discardTerrainArea, int intValue, const Vec3d * vec3D)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "discardterrainarea.h"
 
-int DiscardTerrainArea_IsSolid(DiscardTerrainArea * a, int arg2, const Vec3d * arg3)
+int DiscardTerrainArea_IsSolid(DiscardTerrainArea * discardTerrainArea, int intValue, const Vec3d * vec3D)
 {
-  uint32_t valueA = (uint32_t)igi_guest_addr((const void *)(a));
-  int32_t size = (int32_t)(arg2);
-  uint32_t * center = (uint32_t *)igi_ptr((uintptr_t)(arg3));
+  uint32_t valueA = (uint32_t)igi_guest_addr((const void *)(discardTerrainArea));
+  int32_t size = (int32_t)(intValue);
+  uint32_t * center = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
   double doubleValue1;
   double doubleValue2;
   int32_t intValue3;

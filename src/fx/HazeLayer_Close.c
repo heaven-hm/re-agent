@@ -17,6 +17,7 @@
 
 void HazeLayer_Close(void)
 {
+  rt_native_method_enter(0x004DA2E0u, "HazeLayer_Close", 0u);
   TaskType_Free((uint16_t)(globalData_00a5e304));
   return;
 

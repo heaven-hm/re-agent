@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_LoadDirEntry
  * Module    : object
- * Signature : void MagicObj_LoadDirEntry(DirEntry * e)
+ * Signature : void MagicObj_LoadDirEntry(DirEntry * dirEntry)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void MagicObj_LoadDirEntry(DirEntry * e)
+void MagicObj_LoadDirEntry(DirEntry * dirEntry)
 {
-  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(dirEntry));
   char charValue1;
   char * charPtr2;
   int32_t qvmOnly;

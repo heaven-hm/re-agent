@@ -18,6 +18,7 @@
 
 void Human_ClearExactMotion(Human * human)
 {
+  rt_native_method_enter(0x004635A0u, "Human_ClearExactMotion", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)));
   GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
   self->exactMotion = 0;
   return;

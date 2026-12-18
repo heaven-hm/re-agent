@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Create
  * Module    : anim
- * Signature : void BoneMagicObj_Create(BoneMagicObj * o, BoneMagicArgs * a)
+ * Signature : void BoneMagicObj_Create(BoneMagicObj * boneMagicObj, BoneMagicArgs * boneMagicArgs)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_Create(BoneMagicObj * o, BoneMagicArgs * a)
+void BoneMagicObj_Create(BoneMagicObj * boneMagicObj, BoneMagicArgs * boneMagicArgs)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(boneMagicObj));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(boneMagicArgs));
   uint16_t * uintPtr1;
   int32_t find;
   uint16_t extraOutVar;

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_CreateHandler
  * Module    : weapon
- * Signature : void Gun_CreateHandler(Gun * g)
+ * Signature : void Gun_CreateHandler(Gun * gun)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "weapon.h"
 
-void Gun_CreateHandler(Gun * g)
+void Gun_CreateHandler(Gun * gun)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
   uint32_t listeners;
 
   listeners = Camera_GetListeners();
-  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((listeners)))))))), ((void *)igi_ptr((uintptr_t)((g)))));
+  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((listeners)))))))), ((void *)igi_ptr((uintptr_t)((gun)))));
   listeners = Game_GetWorld(group,0);
   RigidDynCubeObj_Init(listeners);
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0xf1)))) = 1;
@@ -37,7 +37,7 @@ void Gun_CreateHandler(Gun * g)
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x128)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 300)))) = 0;
   listeners = Level_GetDynamic(group,*((uint32_t *)igi_ptr((uintptr_t)((group + 0x14)))));
-  listeners = GunShot_New(((void *)igi_ptr((uintptr_t)((((void *)igi_ptr((uintptr_t)((listeners)))))))), ((void *)igi_ptr((uintptr_t)((g)))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
+  listeners = GunShot_New(((void *)igi_ptr((uintptr_t)((((void *)igi_ptr((uintptr_t)((listeners)))))))), ((void *)igi_ptr((uintptr_t)((gun)))), ((void *)igi_ptr((uintptr_t)(((void *)0)))));
   listeners = TaskRef_Add(((Task *)igi_ptr((uintptr_t)((listeners)))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x130)))) = listeners;
   listeners = MagicObjContainer_New(((Task *)igi_ptr((uintptr_t)((0)))), ((void *)igi_ptr((uintptr_t)((group)))));

@@ -17,6 +17,7 @@
 
 void Display_SetPreferredDevice(const char * description, const char * device)
 {
+  rt_native_method_enter(0x00491610u, "Display_SetPreferredDevice", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(description)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(device)));
   globalData_005c9f9c = (uint32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(description)));
   globalData_005c9fa0 = (uint32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(device)));
   return;

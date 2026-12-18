@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_RunHandler
  * Module    : fx
- * Signature : void ExplodeObject_RunHandler(ExplodeObject * o)
+ * Signature : void ExplodeObject_RunHandler(ExplodeObject * explodeObject)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void ExplodeObject_RunHandler(ExplodeObject * o)
+void ExplodeObject_RunHandler(ExplodeObject * explodeObject)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeObject));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;

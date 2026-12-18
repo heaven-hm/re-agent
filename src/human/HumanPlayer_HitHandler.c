@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_HitHandler
  * Module    : human
- * Signature : void HumanPlayer_HitHandler(HumanPlayer * h, HumanHit * arg2)
+ * Signature : void HumanPlayer_HitHandler(HumanPlayer * humanPlayer, HumanHit * humanHit)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_HitHandler(HumanPlayer * h, HumanHit * arg2)
+void HumanPlayer_HitHandler(HumanPlayer * humanPlayer, HumanHit * humanHit)
 {
-  double human = (double)igi_guest_addr((const void *)(h));
-  uint32_t * hit = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  double human = (double)igi_guest_addr((const void *)(humanPlayer));
+  uint32_t * hit = (uint32_t *)igi_ptr((uintptr_t)(humanHit));
   float * floatPtr1;
   int32_t intValue2;
   float floatValue3;

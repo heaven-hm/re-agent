@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_Line
  * Module    : script
- * Signature : int Lexer_Line(Lexer * arg1)
+ * Signature : int Lexer_Line(Lexer * lexer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "script.h"
 
-int Lexer_Line(Lexer * arg1)
+int Lexer_Line(Lexer * lexer)
 {
-  int32_t * lex = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  rt_native_method_enter(0x004BF390u, "Lexer_Line", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lexer)));
+  int32_t * lex = (int32_t *)igi_ptr((uintptr_t)(lexer));
   return (int)(*((int32_t *)igi_ptr((uintptr_t)((*lex + 0xc)))) + 1);
 
 }

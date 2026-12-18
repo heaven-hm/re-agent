@@ -3,7 +3,7 @@
  *
  * Name      : Explosion_CreateHandler
  * Module    : fx
- * Signature : void Explosion_CreateHandler(Explosion * e)
+ * Signature : void Explosion_CreateHandler(Explosion * explosion)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "fx.h"
 
-void Explosion_CreateHandler(Explosion * e)
+void Explosion_CreateHandler(Explosion * explosion)
 {
-  int32_t entry = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((e)))));
+  rt_native_method_enter(0x00480F30u, "Explosion_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(explosion)));
+  int32_t entry = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((explosion)))));
   *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x40)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x84)))) = 0;
   return;

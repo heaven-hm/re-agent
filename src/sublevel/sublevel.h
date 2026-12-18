@@ -15,10 +15,10 @@ extern "C" {
 
 void SubLevel_Close(void);
 uint32_t SubLevel_Create();
-void SubLevel_GetParams(void * arg1, ParamTable ** arg2);
+void SubLevel_GetParams(void * dataPtr, ParamTable ** paramTablePtr);
 void SubLevel_Init(void);
-void SubLevel_Load(SubLevel * s);
-void SubLevel_Run(SubLevel * s);
+void SubLevel_Load(SubLevel * subLevel);
+void SubLevel_Run(SubLevel * subLevel);
 #ifdef __cplusplus
 }
 #endif

@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetUnusedOff
  * Module    : sound
- * Signature : void Sound_SetUnusedOff(int v)
+ * Signature : void Sound_SetUnusedOff(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "sound.h"
 
-void Sound_SetUnusedOff(int v)
+void Sound_SetUnusedOff(int intValue)
 {
-  int32_t value = (int32_t)(v);
+  rt_native_method_enter(0x004E7350u, "Sound_SetUnusedOff", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t value = (int32_t)(intValue);
   _globalData_00a5e5e8 = (uint32_t)(value == 0);
   return;
 

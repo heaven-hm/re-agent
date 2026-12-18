@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_DieUpdate
  * Module    : human
- * Signature : void SoldierFemale_DieUpdate(SoldierSM * sm, Soldier * h)
+ * Signature : void SoldierFemale_DieUpdate(SoldierSM * soldierStateMachine, Soldier * soldier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void SoldierFemale_DieUpdate(SoldierSM * sm, Soldier * h)
+void SoldierFemale_DieUpdate(SoldierSM * soldierStateMachine, Soldier * soldier)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(soldierStateMachine));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
   *(double *)(human + 0x20) = *(double *)(human + 0xd38) + *(double *)(human + 0x20);
   *(double *)(human + 0x28) = *(double *)(human + 0xd40) + *(double *)(human + 0x28);
   *(double *)(human + 0x30) = *(double *)(human + 0xd48) + *(double *)(human + 0x30);

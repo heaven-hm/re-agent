@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoBar
  * Module    : weapon
- * Signature : void Gun_DrawAmmoBar(Gun * g, Hud * arg2)
+ * Signature : void Gun_DrawAmmoBar(Gun * gun, Hud * hud2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Gun_DrawAmmoBar(Gun * g, Hud * arg2)
+void Gun_DrawAmmoBar(Gun * gun, Hud * hud2)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  double hud = (double)igi_guest_addr((const void *)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
+  double hud = (double)igi_guest_addr((const void *)(hud2));
   uint32_t * uintPtr1;
   float floatValue2;
   float floatValue3;

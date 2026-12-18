@@ -17,6 +17,7 @@
 
 int Mesh3D_GetDrawSplineMethod(void)
 {
+  rt_native_method_enter(0x004CFC50u, "Mesh3D_GetDrawSplineMethod", 0u);
   return (int)(globalData_00b46ce0);
 
 }

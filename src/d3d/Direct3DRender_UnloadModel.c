@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_UnloadModel
  * Module    : d3d
- * Signature : void Direct3DRender_UnloadModel(MeshLoadArg * arg1)
+ * Signature : void Direct3DRender_UnloadModel(MeshLoadArg * meshLoadArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_UnloadModel(MeshLoadArg * arg1)
+void Direct3DRender_UnloadModel(MeshLoadArg * meshLoadArg)
 {
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(meshLoadArg));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;

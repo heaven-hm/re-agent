@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_InitLods
  * Module    : virmodel
- * Signature : void VirModel_InitLods(VirModel * m)
+ * Signature : void VirModel_InitLods(VirModel * virModel)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "virmodel.h"
 
-void VirModel_InitLods(VirModel * m)
+void VirModel_InitLods(VirModel * virModel)
 {
-  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(m));
+  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(virModel));
   char charValue1;
   int32_t find;
   uint32_t uintValue3;

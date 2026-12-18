@@ -3,7 +3,7 @@
  *
  * Name      : ParamString_Paste
  * Module    : script
- * Signature : void ParamString_Paste(char * arg1, char ** src)
+ * Signature : void ParamString_Paste(char * text, char ** src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "script.h"
 
-void ParamString_Paste(char * arg1, char ** src)
+void ParamString_Paste(char * text, char ** src)
 {
-  char * field = (char *)igi_ptr((uintptr_t)(arg1));
+  rt_native_method_enter(0x004F03D0u, "ParamString_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
+  char * field = (char *)igi_ptr((uintptr_t)(text));
   uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
   char charValue1;
   uint32_t uintValue2;

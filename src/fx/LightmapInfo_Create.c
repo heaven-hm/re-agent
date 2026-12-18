@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_Create
  * Module    : fx
- * Signature : void LightmapInfo_Create(LightmapInfo * li)
+ * Signature : void LightmapInfo_Create(LightmapInfo * lightmapInfo)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void LightmapInfo_Create(LightmapInfo * li)
+void LightmapInfo_Create(LightmapInfo * lightmapInfo)
 {
-  int32_t listItem = (int32_t)igi_guest_addr((const void *)(li));
+  int32_t listItem = (int32_t)igi_guest_addr((const void *)(lightmapInfo));
   uint32_t resPath;
   int32_t intValue2;
   int32_t * ptrVal3;

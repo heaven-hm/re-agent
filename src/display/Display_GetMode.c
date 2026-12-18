@@ -17,6 +17,7 @@
 
 DisplayMode * Display_GetMode(void)
 {
+  rt_native_method_enter(0x00491CF0u, "Display_GetMode", 0u);
   return ((DisplayMode *)igi_ptr((uintptr_t)((&globalData_00c28b40))));
 
 }

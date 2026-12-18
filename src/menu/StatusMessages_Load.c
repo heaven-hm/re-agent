@@ -17,6 +17,7 @@
 
 void StatusMessages_Load(void)
 {
+  rt_native_method_enter(0x004868A0u, "StatusMessages_Load", 0u);
   globalData_005c8a40 = Resource_Load(string_LANGUAGE_messages_res_00540b44,0);
   return;
 

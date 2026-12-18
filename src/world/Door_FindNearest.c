@@ -3,7 +3,7 @@
  *
  * Name      : Door_FindNearest
  * Module    : world
- * Signature : void Door_FindNearest(Door * d, NearQuery * q)
+ * Signature : void Door_FindNearest(Door * door, NearQuery * nearQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void Door_FindNearest(Door * d, NearQuery * q)
+void Door_FindNearest(Door * door, NearQuery * nearQuery)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
-  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(door));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(nearQuery));
   long double floatValue1;
 
   floatValue1 = (long double)Vec3d_DistanceSq(quat,data + 0x20);

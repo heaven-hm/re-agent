@@ -3,7 +3,7 @@
  *
  * Name      : GunCasing_CreateHandler
  * Module    : weapon
- * Signature : void GunCasing_CreateHandler(GunCasing * c)
+ * Signature : void GunCasing_CreateHandler(GunCasing * gunCasing)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "weapon.h"
 
-void GunCasing_CreateHandler(GunCasing * c)
+void GunCasing_CreateHandler(GunCasing * gunCasing)
 {
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunCasing)))));
   uint32_t world;
 
   world = Game_GetWorld(count,0);
   RigidDynCubeObj_Init(world);
   *((uint32_t *)igi_ptr((uintptr_t)((count + 0xec)))) = 0;
   world = Game_GetWorld(count,0);
-  DynCube_ListAdd(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((c)))), (int)((int)0));
+  DynCube_ListAdd(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((gunCasing)))), (int)((int)0));
   return;
 
 }

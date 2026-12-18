@@ -17,6 +17,7 @@
 
 uint32_t Path_GetDir(uint8_t * out, int32_t size, char * path)
 {
+  rt_native_method_enter(0x004B1EE0u, "Path_GetDir", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)), (uint64_t)(uint32_t)(size), (uint64_t)(uint32_t)igi_guest_addr((const void *)(path)));
   char charValue1;
   char * charPtr2;
   int32_t intValue3;

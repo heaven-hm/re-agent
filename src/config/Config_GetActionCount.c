@@ -17,6 +17,7 @@
 
 int Config_GetActionCount(void)
 {
+  rt_native_method_enter(0x004062B0u, "Config_GetActionCount", 0u);
   return (int)(0x1b);
 
 }

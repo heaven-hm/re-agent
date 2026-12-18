@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Delete
  * Module    : world
- * Signature : void AlarmControl_Delete(AlarmControl * a)
+ * Signature : void AlarmControl_Delete(AlarmControl * alarmControl)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void AlarmControl_Delete(AlarmControl * a)
+void AlarmControl_Delete(AlarmControl * alarmControl)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(alarmControl));
   uint32_t type;
   int32_t deactivateEvent;
 

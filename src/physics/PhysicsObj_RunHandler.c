@@ -17,6 +17,7 @@
 
 void PhysicsObj_RunHandler(void)
 {
+  rt_native_method_enter(0x004FB2B0u, "PhysicsObj_RunHandler", 0u);
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_PhysicsObj_run_handler_must_be_o_0054e53c)))));
   do {
                     // WARNING: Do nothing block with infinite loop

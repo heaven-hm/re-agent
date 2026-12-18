@@ -3,7 +3,7 @@
  *
  * Name      : Sound_LoadResourceEntry
  * Module    : sound
- * Signature : void Sound_LoadResourceEntry(ResourceEntry * e)
+ * Signature : void Sound_LoadResourceEntry(ResourceEntry * resourceEntry)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void Sound_LoadResourceEntry(ResourceEntry * e)
+void Sound_LoadResourceEntry(ResourceEntry * resourceEntry)
 {
-  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(resourceEntry));
   Sound_Load(((void *)igi_ptr((uintptr_t)(*entry))),entry[1]);
   return;
 

@@ -44,6 +44,26 @@ static void crash_handler(int sig)
 
 Ctx *rt_current_ctx(void) { return &g_ctx; }
 
+uint32_t src_guest_stack_alloc(uint32_t size)
+{
+    Ctx *c = rt_current_ctx();
+    uint32_t base = c->r[4] - size;
+    if (base < GUEST_STACK_BASE || base >= c->r[4]) {
+        rt_fatal(c, "guest stack frame of %u bytes underflows at esp %08X", size, c->r[4]);
+    }
+    c->r[4] = base;
+    return base;
+}
+
+void src_guest_stack_free(uint32_t size)
+{
+    Ctx *c = rt_current_ctx();
+    if (size > c->r[4] - GUEST_STACK_BASE) {
+        rt_fatal(c, "guest stack frame release of %u bytes underflows at esp %08X", size, c->r[4]);
+    }
+    c->r[4] += size;
+}
+
 /* ---- logging ------------------------------------------------------------ */
 
 static FILE *log_file;
@@ -61,9 +81,18 @@ static void log_emit_line(RtLogCat cat, RtLogSev sev, const char *fmt, va_list a
 {
     if (!force && !rt_config_log_enabled(cat, sev))
         return;
+    double t = log_time();
+    if (!force && g_rt_config.log_delay > 0.0) {
+        static int have_last;
+        static double last_time;
+        double delay = g_rt_config.log_delay;
+        if (have_last && t - last_time < delay)
+            return;
+        have_last = 1;
+        last_time = t;
+    }
     va_list ap2;
     va_copy(ap2, ap);
-    double t = log_time();
     fprintf(stderr, "[%7.3f] ", t);
     vfprintf(stderr, fmt, ap);
     fputc('\n', stderr);
@@ -90,6 +119,47 @@ void rt_log(const char *fmt, ...)
     va_start(ap, fmt);
     log_emit_line(RT_CAT_CORE, RT_LOG_INFO, fmt, ap, 0);
     va_end(ap);
+}
+
+/* ---- strict native execution policy ------------------------------------ */
+
+static void rt_log_force(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
+    __attribute__((format(printf, 3, 4)));
+
+int rt_native_strict(void)
+{
+    return rt_config_exec_mode() == RT_EXEC_NATIVE && !g_native_allow_guest_ref;
+}
+
+const char *rt_guest_symbol_name(uint32_t addr)
+{
+    uint32_t lo = 0, hi = g_guest_symbol_count;
+    while (lo < hi) {
+        uint32_t mid = lo + (hi - lo) / 2u;
+        uint32_t a = g_guest_symbols[mid].addr;
+        if (a == addr)
+            return g_guest_symbols[mid].name;
+        if (a < addr)
+            lo = mid + 1u;
+        else
+            hi = mid;
+    }
+    return NULL;
+}
+
+void rt_native_fail(Ctx *c, uint32_t fn, uint32_t caller, const char *symbol, const char *reason)
+{
+    if (!symbol || !*symbol)
+        symbol = rt_guest_symbol_name(fn);
+    if (!symbol || !*symbol)
+        symbol = "<unknown>";
+    char msg[640];
+    snprintf(msg, sizeof(msg), "cannot execute %s @ %08X (caller %08X): %s",
+             symbol, fn, caller, reason ? reason : "native execution unavailable");
+    /* Emit before rt_fatal: the differential harness turns rt_fatal into a fault
+     * longjmp, but the diagnostic must still be visible in every mode. */
+    rt_log_force(RT_CAT_CORE, RT_LOG_ERROR, "native mode: %s", msg);
+    rt_fatal(c, "native mode: %s", msg);
 }
 
 static void rt_log_force(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
@@ -142,6 +212,144 @@ void rt_native_call_event(uint32_t addr, const char *name, uint64_t index, int t
         return;
     rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "native call #%llu: %s %s @ %08X",
                (unsigned long long)index, trampoline ? "trampoline" : "active", name ? name : "?", addr);
+}
+
+/* ---- distinct-native execution inventory ------------------------------- *
+ * Every entered recovered C11 native is recorded once per session with a
+ * running call count.  This is deliberately independent of the detailed
+ * per-entry log: it is not throttled by log_delay, gated by native_methods or
+ * log level, or filtered by the include/exclude method lists.  The hot path is
+ * a single lock-free hash insert/increment with no allocation, formatting or
+ * file I/O; the table is flushed to a dedicated file at normal process exit. */
+
+#define RT_INV_CAP 4096u
+#define RT_INV_RESERVED 0xFFFFFFFEu
+
+typedef struct RtInvSlot {
+    uint32_t addr;          /* 0 = empty, RT_INV_RESERVED = claim in progress */
+    const char *name;      /* borrowed generated metadata, stable for process lifetime */
+    uint64_t count;
+} RtInvSlot;
+
+static RtInvSlot rt_inv_slots[RT_INV_CAP];
+static uint64_t rt_inv_overflow;
+
+static void rt_inventory_record(uint32_t addr, const char *name)
+{
+    if (!addr)
+        return;
+    uint32_t home = (addr * 0x9E3779B1u) & (RT_INV_CAP - 1u);
+    for (uint32_t probe = 0; probe < RT_INV_CAP; probe++) {
+        RtInvSlot *s = &rt_inv_slots[(home + probe) & (RT_INV_CAP - 1u)];
+        uint32_t k = __atomic_load_n(&s->addr, __ATOMIC_ACQUIRE);
+        if (k == addr) {
+            __atomic_add_fetch(&s->count, 1, __ATOMIC_RELAXED);
+            return;
+        }
+        if (k == 0u) {
+            uint32_t expected = 0u;
+            if (__atomic_compare_exchange_n(&s->addr, &expected, RT_INV_RESERVED, 0,
+                                            __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
+                s->name = name ? name : "?";
+                __atomic_store_n(&s->count, 1u, __ATOMIC_RELAXED);
+                __atomic_store_n(&s->addr, addr, __ATOMIC_RELEASE);
+                return;
+            }
+            if (expected == addr) {
+                __atomic_add_fetch(&s->count, 1, __ATOMIC_RELAXED);
+                return;
+            }
+            /* Lost the claim to a different key; keep probing. */
+        }
+    }
+    __atomic_add_fetch(&rt_inv_overflow, 1, __ATOMIC_RELAXED);
+}
+
+static int rt_inventory_cmp(const void *a, const void *b)
+{
+    const RtInvSlot *const *pa = (const RtInvSlot *const *)a;
+    const RtInvSlot *const *pb = (const RtInvSlot *const *)b;
+    uint32_t x = (*pa)->addr, y = (*pb)->addr;
+    return (x > y) - (x < y);
+}
+
+static void rt_inventory_flush(void)
+{
+    RtInvSlot *items[RT_INV_CAP];
+    size_t n = 0;
+    uint64_t total = 0;
+    for (uint32_t i = 0; i < RT_INV_CAP; i++) {
+        uint32_t k = __atomic_load_n(&rt_inv_slots[i].addr, __ATOMIC_ACQUIRE);
+        if (k != 0u && k != RT_INV_RESERVED) {
+            items[n++] = &rt_inv_slots[i];
+            total += __atomic_load_n(&rt_inv_slots[i].count, __ATOMIC_ACQUIRE);
+        }
+    }
+    if (n == 0)
+        return;
+    qsort(items, n, sizeof(items[0]), rt_inventory_cmp);
+    const char *path = g_rt_config.inventory_file[0] ? g_rt_config.inventory_file
+                                                    : "native_inventory.log";
+    FILE *f = fopen(path, "w");
+    if (!f)
+        return;
+    fprintf(f, "# Project IGI distinct native execution inventory\n");
+    fprintf(f, "# distinct=%zu total_entries=%llu overflow=%llu\n", n,
+            (unsigned long long)total, (unsigned long long)rt_inv_overflow);
+    fprintf(f, "# address count function\n");
+    for (size_t j = 0; j < n; j++) {
+        fprintf(f, "0x%08X %llu %s\n", items[j]->addr,
+                (unsigned long long)items[j]->count,
+                items[j]->name ? items[j]->name : "?");
+    }
+    fclose(f);
+}
+
+static void rt_inventory_atexit(void)
+{
+    rt_inventory_flush();
+}
+
+/* Called at entry of every active recovered C11 function (generated by
+ * tools/gen_src_bridge.py).  The detailed-log path has no shared mutable
+ * state and allocates no memory; metadata comes from the generated constants.
+ * Argument values are passed as uint64_t varargs from the method signature. */
+void rt_native_method_enter(uint32_t addr, const char *name, unsigned arg_count, ...)
+{
+    /* Complete distinct-native coverage: independent of native_methods, the
+       log_delay throttle, log level and the include/exclude filters.  The
+       record path is allocation- and I/O-free; the file is flushed at exit. */
+    if (g_rt_config.inventory && g_rt_config.log_enabled)
+        rt_inventory_record(addr, name);
+
+    if (!rt_config_native_methods_enabled())
+        return;
+    if (!rt_config_filter_match(addr, name))
+        return;
+    if (arg_count == 0u) {
+        rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "C11: %s @ %08X", name ? name : "?", addr);
+        return;
+    }
+    char args[256];
+    size_t used = 0;
+    args[0] = '\0';
+    va_list ap;
+    va_start(ap, arg_count);
+    for (unsigned index = 0; index < arg_count && index < 16u; index++) {
+        uint64_t value = va_arg(ap, uint64_t);
+        int written = snprintf(args + used, sizeof(args) - used, "%s%08llX",
+                               index ? ", " : "", (unsigned long long)value);
+        if (written > 0) {
+            if ((size_t)written >= sizeof(args) - used) {
+                used = sizeof(args) - 1u;
+                break;
+            }
+            used += (size_t)written;
+        }
+    }
+    va_end(ap);
+    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO, "C11: %s @ %08X args=[%s]",
+               name ? name : "?", addr, args);
 }
 
 void rt_guest_call_event(uint32_t addr, const char *name)
@@ -467,15 +675,23 @@ static void native_setting(void)
         rt_log("native game functions: off (execution mode: original)");
         return;
     }
+    if (mode == RT_EXEC_NATIVE) {
+        /* Strict native mode: guest game code is never allowed. IGI_NATIVE=0 is
+         * ignored; -FN forces a registered hook decline, which fails loudly. */
+        g_igi_native = 1;
+        if (v && v[0] == '-')
+            g_native_decline = (uint32_t)strtoul(v + 1, NULL, 16);
+        rt_log("native game functions: on (execution mode: native)");
+        rt_log("native execution policy: strict (guest game code forbidden)");
+        return;
+    }
     if (v && v[0] == '-') {
         /* -FN (hex guest address): only that one runs the recompiled code (A/B timing). */
         g_native_decline = (uint32_t)strtoul(v + 1, NULL, 16);
         rt_log("native game functions: on, except %08X", g_native_decline);
         return;
     }
-    if (mode == RT_EXEC_NATIVE) {
-        g_igi_native = 1;
-    } else if (v) {
+    if (v) {
         g_igi_native = v[0] != '0';
     } else {
         g_igi_native = 1;
@@ -543,13 +759,21 @@ int main(int argc, char **argv)
         if (log_file)
             setvbuf(log_file, NULL, _IONBF, 0);
     }
+    atexit(rt_inventory_atexit);
     rt_log("config: %s | execution.mode=%s | logging=%s level=%s native_calls=%d guest_calls=%d dispatch=%d "
-           "render=%d resources=%d memory=%d audio=%d filter='%s'",
+           "render=%d resources=%d memory=%d audio=%d filter='%s' "
+           "player=%d movement=%d physics=%d collision=%d animation=%d sample_hz=%g log_delay=%g native_methods=%d "
+           "exclude='%s' inventory=%d inventory_file='%s'",
            g_rt_config.path[0] ? g_rt_config.path : "(defaults)", rt_config_exec_mode_name(),
            g_rt_config.log_enabled ? "on" : "off", rt_log_sev_name(g_rt_config.log_level),
            g_rt_config.native_calls, g_rt_config.guest_calls, g_rt_config.dispatch_log,
            g_rt_config.cat_enabled[RT_CAT_RENDER], g_rt_config.cat_enabled[RT_CAT_RESOURCE],
-           g_rt_config.cat_enabled[RT_CAT_MEMORY], g_rt_config.cat_enabled[RT_CAT_AUDIO], g_rt_config.filter);
+           g_rt_config.cat_enabled[RT_CAT_MEMORY], g_rt_config.cat_enabled[RT_CAT_AUDIO], g_rt_config.filter,
+           g_rt_config.cat_enabled[RT_CAT_PLAYER], g_rt_config.cat_enabled[RT_CAT_MOVEMENT],
+           g_rt_config.cat_enabled[RT_CAT_PHYSICS], g_rt_config.cat_enabled[RT_CAT_COLLISION],
+           g_rt_config.cat_enabled[RT_CAT_ANIMATION], g_rt_config.sample_hz, g_rt_config.log_delay,
+           g_rt_config.native_methods, g_rt_config.exclude_filter, g_rt_config.inventory,
+           g_rt_config.inventory_file);
 
     mem_init();
     rt_log("guest memory base: %p (4 GiB aligned, %u MiB usable)",

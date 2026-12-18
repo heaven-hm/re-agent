@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_Normalize
  * Module    : core
- * Signature : void Vec3d_Normalize(Vec3d * v)
+ * Signature : void Vec3d_Normalize(Vec3d * vec3D)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Vec3d_Normalize(Vec3d * v)
+void Vec3d_Normalize(Vec3d * vec3D)
 {
-  double * vector = (double *)igi_ptr((uintptr_t)(v));
+  double * vector = (double *)igi_ptr((uintptr_t)(vec3D));
   long double floatValue1;
 
   floatValue1 = (long double)Vec3d_Length((const Vec3d *)(uintptr_t)(vector));

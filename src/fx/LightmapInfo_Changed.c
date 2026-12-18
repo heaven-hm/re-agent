@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_Changed
  * Module    : fx
- * Signature : void LightmapInfo_Changed(LightmapInfo * arg1)
+ * Signature : void LightmapInfo_Changed(LightmapInfo * lightmapInfo)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void LightmapInfo_Changed(LightmapInfo * arg1)
+void LightmapInfo_Changed(LightmapInfo * lightmapInfo)
 {
-  int32_t info = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t info = (int32_t)igi_guest_addr((const void *)(lightmapInfo));
   uint32_t uintValue1;
   int32_t * ptrVal2;
   uint8_t byteValue3;

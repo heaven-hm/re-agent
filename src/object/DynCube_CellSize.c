@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_CellSize
  * Module    : object
- * Signature : unsigned int DynCube_CellSize(int x0, int y0, int z0, int x1, int y1, int z1)
+ * Signature : unsigned int DynCube_CellSize(int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "object.h"
 
-unsigned int DynCube_CellSize(int x0, int y0, int z0, int x1, int y1, int z1)
+unsigned int DynCube_CellSize(int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6)
 {
-  uint32_t diff = (uint32_t)(x0 ^ x1) | (uint32_t)(y0 ^ y1) | (uint32_t)(z0 ^ z1);
+  rt_native_method_enter(0x004C67E0u, "DynCube_CellSize", 6u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)(intValue3), (uint64_t)(uint32_t)(intValue4), (uint64_t)(uint32_t)(intValue5), (uint64_t)(uint32_t)(intValue6));
+  uint32_t diff = (uint32_t)(intValue ^ intValue4) | (uint32_t)(intValue2 ^ intValue5) | (uint32_t)(intValue3 ^ intValue6);
   uint32_t size;
   int highestBit;
 

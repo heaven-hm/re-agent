@@ -3,7 +3,7 @@
  *
  * Name      : BitStream_ReadBit
  * Module    : misc
- * Signature : int BitStream_ReadBit(BitStream * bs)
+ * Signature : int BitStream_ReadBit(BitStream * bitStream)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-int BitStream_ReadBit(BitStream * bs)
+int BitStream_ReadBit(BitStream * bitStream)
 {
-  uint32_t * baseValue = (uint32_t *)igi_ptr((uintptr_t)(bs));
+  uint32_t * baseValue = (uint32_t *)igi_ptr((uintptr_t)(bitStream));
   uint8_t byteValue1;
   uint32_t uintValue2;
 

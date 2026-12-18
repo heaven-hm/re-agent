@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_NearZHandler
  * Module    : anim
- * Signature : void BoneDynCubeObj_NearZHandler(BoneDynCubeObj * obj, NearZArg * arg2)
+ * Signature : void BoneDynCubeObj_NearZHandler(BoneDynCubeObj * obj, NearZArg * nearZArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_NearZHandler(BoneDynCubeObj * obj, NearZArg * arg2)
+void BoneDynCubeObj_NearZHandler(BoneDynCubeObj * obj, NearZArg * nearZArg)
 {
   int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(nearZArg));
   float floatValue1;
   int32_t * ptrVal2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Block_Exec
  * Module    : misc
- * Signature : void Block_Exec(Block * b)
+ * Signature : void Block_Exec(Block * block)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Block_Exec(Block * b)
+void Block_Exec(Block * block)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(block));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

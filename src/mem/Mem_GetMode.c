@@ -17,6 +17,7 @@
 
 char Mem_GetMode(void)
 {
+  rt_native_method_enter(0x004B0DB0u, "Mem_GetMode", 0u);
   return (char)(globalData_009422fd);
 
 }

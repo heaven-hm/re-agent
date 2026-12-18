@@ -3,7 +3,7 @@
  *
  * Name      : Draw_RectAZ
  * Module    : draw
- * Signature : void Draw_RectAZ(float x, float y, float w, float h, float r, float g, float b, float arg8, float z, int arg10, int arg11)
+ * Signature : void Draw_RectAZ(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, int intValue, int intValue2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "draw.h"
 
-void Draw_RectAZ(float x, float y, float w, float h, float r, float g, float b, float arg8, float z, int arg10, int arg11)
+void Draw_RectAZ(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, int intValue, int intValue2)
 {
-  double coordX = (double)(x);
-  double coordY = (double)(y);
-  double weight = (double)(w);
-  double handle = (double)(h);
-  double result = (double)(r);
-  double group = (double)(g);
-  double valueB = (double)(b);
-  uint32_t unk14 = (uint32_t)(arg8);
-  uint32_t coordZ = (uint32_t)(z);
-  uint32_t unk4 = (uint32_t)(arg10);
-  uint32_t unk8 = (uint32_t)(arg11);
+  double coordX = (double)(floatValue);
+  double coordY = (double)(floatValue2);
+  double weight = (double)(floatValue3);
+  double handle = (double)(floatValue4);
+  double result = (double)(floatValue5);
+  double group = (double)(floatValue6);
+  double valueB = (double)(floatValue7);
+  uint32_t unk14 = (uint32_t)(floatValue8);
+  uint32_t coordZ = (uint32_t)(floatValue9);
+  uint32_t unk4 = (uint32_t)(intValue);
+  uint32_t unk8 = (uint32_t)(intValue2);
   uint32_t localVar_5c;
   uint32_t localVar_58;
   uint32_t localVar_54;

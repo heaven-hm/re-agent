@@ -17,5 +17,6 @@
 
 void * Terminal_GetParams(void)
 {
-  return (void *)globalData_0057c1a0;
+  rt_native_method_enter(0x00443E90u, "Terminal_GetParams", 0u);
+  return ((void *)igi_ptr((uintptr_t)(globalData_0057c1a0)));
 }

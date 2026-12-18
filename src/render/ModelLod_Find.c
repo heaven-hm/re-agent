@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_Find
  * Module    : render
- * Signature : ModelLod * ModelLod_Find(const char * arg1)
+ * Signature : ModelLod * ModelLod_Find(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-ModelLod * ModelLod_Find(const char * arg1)
+ModelLod * ModelLod_Find(const char * text)
 {
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint8_t byteValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

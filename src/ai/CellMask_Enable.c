@@ -17,6 +17,7 @@
 
 void CellMask_Enable(void)
 {
+  rt_native_method_enter(0x004E5C90u, "CellMask_Enable", 0u);
   globalData_0054876c = 1;
   return;
 

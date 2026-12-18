@@ -147,3 +147,6 @@ def test_src_camera_CamTask_Shutdown(h) -> None:
 def test_src_camera_CamTask_GetType(h) -> None:
     check_native_file(h, 0x00530260, "CamTask_GetType", "src/camera/CamTask_GetType.c")
 
+
+def test_src_camera_LensFlare_Shutdown(h) -> None:
+    check_native_file(h, 0x00518290, "LensFlare_Shutdown", "src/camera/LensFlare_Shutdown.c")

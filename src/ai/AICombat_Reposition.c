@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_Reposition
  * Module    : ai
- * Signature : void AICombat_Reposition(HumanAI * ai, AIAction * a)
+ * Signature : void AICombat_Reposition(HumanAI * humanAI, AIAction * aiAction)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AICombat_Reposition(HumanAI * ai, AIAction * a)
+void AICombat_Reposition(HumanAI * humanAI, AIAction * aiAction)
 {
-  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
-  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiAction)))));
   int32_t intValue1;
   char inNode;
   uint32_t node;

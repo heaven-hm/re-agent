@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_DrawHandler
  * Module    : camera
- * Signature : void BinocularOverlay_DrawHandler(BinocularOverlay * o)
+ * Signature : void BinocularOverlay_DrawHandler(BinocularOverlay * binocularOverlay)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_DrawHandler(BinocularOverlay * o)
+void BinocularOverlay_DrawHandler(BinocularOverlay * binocularOverlay)
 {
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((binocularOverlay)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_Activate
  * Module    : menu
- * Signature : void MenuScreen_Activate(MenuScreen * ms)
+ * Signature : void MenuScreen_Activate(MenuScreen * menuScreen)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuScreen_Activate(MenuScreen * ms)
+void MenuScreen_Activate(MenuScreen * menuScreen)
 {
-  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(ms));
+  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(menuScreen));
   uint8_t stackBytes_100 [128];
   uint8_t stackBytes_80 [128];
 

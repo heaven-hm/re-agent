@@ -17,6 +17,7 @@
 
 PlayerProfile * Profile_GetActive(void)
 {
+  rt_native_method_enter(0x00406220u, "Profile_GetActive", 0u);
   return ((PlayerProfile *)igi_ptr((uintptr_t)((&globalData_00bc2388 + globalData_00bc2384 * 0x564))));
 
 }

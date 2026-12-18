@@ -17,6 +17,7 @@
 
 void AddAmmo_Changed(AddAmmo * taskPtr)
 {
+  rt_native_method_enter(0x0046DCB0u, "AddAmmo_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(taskPtr)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((taskPtr)))));
   uint32_t uintValue1;
 

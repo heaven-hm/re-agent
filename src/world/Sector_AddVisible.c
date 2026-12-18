@@ -3,7 +3,7 @@
  *
  * Name      : Sector_AddVisible
  * Module    : world
- * Signature : void Sector_AddVisible(Sector * s, float * arg2, float * arg3, int arg4)
+ * Signature : void Sector_AddVisible(Sector * sector, float * floatPtr, float * floatPtr2, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "world.h"
 
-void Sector_AddVisible(Sector * s, float * arg2, float * arg3, int arg4)
+void Sector_AddVisible(Sector * sector, float * floatPtr, float * floatPtr2, int intValue)
 {
-  double text = (double)igi_guest_addr((const void *)(s));
-  float * min = (float *)igi_ptr((uintptr_t)(arg2));
-  float * max = (float *)igi_ptr((uintptr_t)(arg3));
-  double lod = (double)(arg4);
+  double text = (double)igi_guest_addr((const void *)(sector));
+  float * min = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * max = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  double lod = (double)(intValue);
   float floatValue1;
   int32_t * ptrVal2;
   float * floatPtr3;

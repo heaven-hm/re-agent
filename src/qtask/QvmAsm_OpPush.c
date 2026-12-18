@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_OpPush
  * Module    : qtask
- * Signature : void QvmAsm_OpPush(int * arg1, QvmAsm * a)
+ * Signature : void QvmAsm_OpPush(int * intPtr, QvmAsm * qvmAsm)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void QvmAsm_OpPush(int * arg1, QvmAsm * a)
+void QvmAsm_OpPush(int * intPtr, QvmAsm * qvmAsm)
 {
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(qvmAsm));
   int32_t intValue1;
   long double floatValue2;
   uint8_t stackUint_2cd;

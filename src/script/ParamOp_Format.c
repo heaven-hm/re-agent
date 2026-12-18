@@ -17,5 +17,6 @@
 
 uint8_t ParamOp_Format(void)
 {
+  rt_native_method_enter(0x004F1B80u, "ParamOp_Format", 0u);
   return globalData_0054e0eb;
 }

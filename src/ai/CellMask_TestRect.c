@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_TestRect
  * Module    : ai
- * Signature : int CellMask_TestRect(CellMask * m, float x, float y, float w, float h)
+ * Signature : int CellMask_TestRect(CellMask * cellMask, float floatValue, float floatValue2, float floatValue3, float floatValue4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-int CellMask_TestRect(CellMask * m, float x, float y, float w, float h)
+int CellMask_TestRect(CellMask * cellMask, float floatValue, float floatValue2, float floatValue3, float floatValue4)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
-  double coordX = (double)(x);
-  double coordY = (double)(y);
-  double weight = (double)(w);
-  double human = (double)(h);
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(cellMask));
+  double coordX = (double)(floatValue);
+  double coordY = (double)(floatValue2);
+  double weight = (double)(floatValue3);
+  double human = (double)(floatValue4);
   int32_t intValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;

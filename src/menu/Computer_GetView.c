@@ -17,6 +17,7 @@
 
 Task * Computer_GetView(void)
 {
+  rt_native_method_enter(0x0046C070u, "Computer_GetView", 0u);
   if (globalData_005be2cc == 0) {
     return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }

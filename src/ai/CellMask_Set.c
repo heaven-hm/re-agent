@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Set
  * Module    : ai
- * Signature : void CellMask_Set(CellMask * mask, int x, int y)
+ * Signature : void CellMask_Set(CellMask * mask, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,11 +16,12 @@
 #include "ai.h"
 #include "../us_guest_types.h"
 
-void CellMask_Set(CellMask * mask, int x, int y)
+void CellMask_Set(CellMask * mask, int intValue, int intValue2)
 {
+  rt_native_method_enter(0x004E5550u, "CellMask_Set", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mask)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   GuestCellMask *self = (GuestCellMask *)igi_ptr((uintptr_t)(mask));
-  uint32_t coordX = (uint32_t)(x);
-  int32_t coordY = (int32_t)(y);
+  uint32_t coordX = (uint32_t)(intValue);
+  int32_t coordY = (int32_t)(intValue2);
   int32_t bitIndex = (int32_t)(((coordY << (self->shift & 0x1f)) + (coordX & 0xfffffff8u))) >> 3;
   self->bits[bitIndex] = (uint8_t)(self->bits[bitIndex] | (uint8_t)(1u << (coordX & 7u)));
   return;

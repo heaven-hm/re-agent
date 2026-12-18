@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Activate
  * Module    : ai
- * Signature : void GuardGenerator_Activate(GuardGenerator * g)
+ * Signature : void GuardGenerator_Activate(GuardGenerator * guardGenerator)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void GuardGenerator_Activate(GuardGenerator * g)
+void GuardGenerator_Activate(GuardGenerator * guardGenerator)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(guardGenerator));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

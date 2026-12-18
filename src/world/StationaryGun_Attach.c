@@ -18,6 +18,7 @@
 
 void StationaryGun_Attach(StatGun * gun, AttachMsg * message)
 {
+  rt_native_method_enter(0x00474EE0u, "StationaryGun_Attach", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(message)));
   GuestStatGun *self = (GuestStatGun *)igi_ptr((uintptr_t)(gun));
   GuestAttachMsg *msg = (GuestAttachMsg *)igi_ptr((uintptr_t)(message));
 

@@ -17,6 +17,7 @@
 
 uint32_t CameraControl_AddListener(uint32_t parent, int32_t callConv, uint32_t arg)
 {
+  rt_native_method_enter(0x004E7D70u, "CameraControl_AddListener", 3u, (uint64_t)(uint32_t)(parent), (uint64_t)(uint32_t)(callConv), (uint64_t)(uint32_t)(arg));
   uint32_t uintValue1;
 
   uintValue1 = SoundSysMicrophone_New(parent,arg);

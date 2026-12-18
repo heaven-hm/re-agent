@@ -20,6 +20,7 @@
 
 void Display_ClearCallbacks(void)
 {
+  rt_native_method_enter(0x00491860u, "Display_ClearCallbacks", 0u);
   uint32_t *callbacks = (uint32_t *)igi_ptr((uintptr_t)(DISPLAY_CALLBACKS_BASE));
   globalData_00bcadec = 0;
   globalData_00bcae00 = 0;

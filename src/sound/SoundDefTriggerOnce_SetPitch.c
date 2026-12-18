@@ -18,8 +18,9 @@
 
 void SoundDefTriggerOnce_SetPitch(SoundDefTriggerOnce * soundDef, const float * value)
 {
+  rt_native_method_enter(0x004E9DB0u, "SoundDefTriggerOnce_SetPitch", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDef)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(value)));
   GuestSoundDefTriggerOnce *self = (GuestSoundDefTriggerOnce *)igi_ptr((uintptr_t)(soundDef));
-  self->pitch = *(const float *)igi_ptr((uintptr_t)(value));
+  self->pitch = *(const uint32_t *)igi_ptr((uintptr_t)(value));
   return;
 
 }

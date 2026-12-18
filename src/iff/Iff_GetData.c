@@ -3,7 +3,7 @@
  *
  * Name      : Iff_GetData
  * Module    : iff
- * Signature : void * Iff_GetData(IffNode * n)
+ * Signature : void * Iff_GetData(IffNode * iffNode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "iff.h"
 
-void * Iff_GetData(IffNode * n)
+void * Iff_GetData(IffNode * iffNode)
 {
-  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  rt_native_method_enter(0x005179C0u, "Iff_GetData", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(iffNode)));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((iffNode)))));
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((num + 0x1c)))))))));
 
 }

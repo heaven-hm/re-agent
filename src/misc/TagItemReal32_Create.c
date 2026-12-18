@@ -18,10 +18,11 @@
 
 void TagItemReal32_Create(TagItem * tagItem)
 {
+  rt_native_method_enter(0x004FEAF0u, "TagItemReal32_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tagItem)));
   GuestTagItem *self = (GuestTagItem *)igi_ptr((uintptr_t)(tagItem));
   uint32_t paramType = Param_Real32();
 
-  TagItem_SetParamType((TagItem *)self, (void *)igi_ptr(paramType));
+  TagItem_SetParamType(((TagItem *)igi_ptr((uintptr_t)(self))), (void *)igi_ptr(paramType));
   self->value.i = 0;
   return;
 

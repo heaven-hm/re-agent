@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Delete
  * Module    : fx
- * Signature : void BulletHole_Delete(BulletHole * bh)
+ * Signature : void BulletHole_Delete(BulletHole * bulletHole)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "fx.h"
 
-void BulletHole_Delete(BulletHole * bh)
+void BulletHole_Delete(BulletHole * bulletHole)
 {
-  int32_t behavior = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bh)))));
+  rt_native_method_enter(0x0047D320u, "BulletHole_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bulletHole)));
+  int32_t behavior = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bulletHole)))));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;

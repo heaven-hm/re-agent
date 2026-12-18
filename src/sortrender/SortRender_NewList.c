@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_NewList
  * Module    : sortrender
- * Signature : SortList * SortRender_NewList(int arg1)
+ * Signature : SortList * SortRender_NewList(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sortrender.h"
 
-SortList * SortRender_NewList(int arg1)
+SortList * SortRender_NewList(int intValue)
 {
-  int32_t capacity = (int32_t)(arg1);
+  int32_t capacity = (int32_t)(intValue);
   uint32_t * alloc;
 
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(capacity * 0xc + 8,4))));

@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Config
  * Module    : camera
- * Signature : void Binocular_Config(void * arg1, ConfigArg * a)
+ * Signature : void Binocular_Config(void * dataPtr, ConfigArg * configArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "camera.h"
 
-void Binocular_Config(void * arg1, ConfigArg * a)
+void Binocular_Config(void * dataPtr, ConfigArg * configArg)
 {
-  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(configArg));
   float * floatPtr1;
   int32_t find;
   int32_t find2;

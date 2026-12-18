@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_ClipTriangle
  * Module    : misc
- * Signature : void Hemicube_ClipTriangle(int * arg1, float * arg2, int arg3, int * arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, float arg11, float arg12, float arg13, float arg14, float * p0, float * p1, float * p2, float * t0, float * t1, float * t2, int arg21)
+ * Signature : void Hemicube_ClipTriangle(int * intPtr, float * floatPtr, int intValue, int * intPtr2, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7, float floatValue, float floatValue2, float floatValue6, float floatValue7, float * floatPtr3, float * floatPtr4, float * floatPtr5, float * floatPtr8, float * floatPtr11, float * floatPtr12, int intValue8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "misc.h"
 
-void Hemicube_ClipTriangle(int * arg1, float * arg2, int arg3, int * arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, float arg11, float arg12, float arg13, float arg14, float * p0, float * p1, float * p2, float * t0, float * t1, float * t2, int arg21)
+void Hemicube_ClipTriangle(int * intPtr, float * floatPtr, int intValue, int * intPtr2, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7, float floatValue, float floatValue2, float floatValue6, float floatValue7, float * floatPtr3, float * floatPtr4, float * floatPtr5, float * floatPtr8, float * floatPtr11, float * floatPtr12, int intValue8)
 {
-  uint32_t color = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t depth = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t pitch = (uint32_t)(arg3);
-  uint32_t ids = (uint32_t)igi_guest_addr((const void *)(arg4));
-  uint32_t idW = (uint32_t)(arg5);
-  uint32_t idH = (uint32_t)(arg6);
-  uint32_t minX = (uint32_t)(arg7);
-  uint32_t minY = (uint32_t)(arg8);
-  uint32_t maxX = (uint32_t)(arg9);
-  uint32_t maxY = (uint32_t)(arg10);
-  double offX = (double)(arg11);
-  double offY = (double)(arg12);
-  double scaleX = (double)(arg13);
-  double scaleY = (double)(arg14);
-  float * point0 = (float *)igi_ptr((uintptr_t)(p0));
-  uint32_t * point1 = (uint32_t *)igi_ptr((uintptr_t)(p1));
-  uint32_t * point2 = (uint32_t *)igi_ptr((uintptr_t)(p2));
-  float * time0 = (float *)igi_ptr((uintptr_t)(t0));
-  uint32_t * time1 = (uint32_t *)igi_ptr((uintptr_t)(t1));
-  uint32_t * time2 = (uint32_t *)igi_ptr((uintptr_t)(t2));
-  uint32_t affine = (uint32_t)(arg21);
+  uint32_t color = (uint32_t)igi_guest_addr((const void *)(intPtr));
+  uint32_t depth = (uint32_t)igi_guest_addr((const void *)(floatPtr));
+  uint32_t pitch = (uint32_t)(intValue);
+  uint32_t ids = (uint32_t)igi_guest_addr((const void *)(intPtr2));
+  uint32_t idW = (uint32_t)(intValue2);
+  uint32_t idH = (uint32_t)(intValue3);
+  uint32_t minX = (uint32_t)(intValue4);
+  uint32_t minY = (uint32_t)(intValue5);
+  uint32_t maxX = (uint32_t)(intValue6);
+  uint32_t maxY = (uint32_t)(intValue7);
+  double offX = (double)(floatValue);
+  double offY = (double)(floatValue2);
+  double scaleX = (double)(floatValue6);
+  double scaleY = (double)(floatValue7);
+  float * point0 = (float *)igi_ptr((uintptr_t)(floatPtr3));
+  uint32_t * point1 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr4));
+  uint32_t * point2 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr5));
+  float * time0 = (float *)igi_ptr((uintptr_t)(floatPtr8));
+  uint32_t * time1 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr11));
+  uint32_t * time2 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr12));
+  uint32_t affine = (uint32_t)(intValue8);
   float * floatPtr1;
   float * floatPtr2;
   float floatValue3;

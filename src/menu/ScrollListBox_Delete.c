@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Delete
  * Module    : menu
- * Signature : void ScrollListBox_Delete(ScrollListBox * lb)
+ * Signature : void ScrollListBox_Delete(ScrollListBox * scrollListBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Delete(ScrollListBox * lb)
+void ScrollListBox_Delete(ScrollListBox * scrollListBox)
 {
-  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(scrollListBox));
   int32_t deactivateEvent;
 
   MenuManager_Free((void *)(uintptr_t)(*(uint32_t *)(listBox + 0x13f4)));

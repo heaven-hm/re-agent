@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeTree_GetChildCount
  * Module    : object
- * Signature : int DynCubeTree_GetChildCount(int arg1)
+ * Signature : int DynCubeTree_GetChildCount(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "object.h"
 
-int DynCubeTree_GetChildCount(int arg1)
+int DynCubeTree_GetChildCount(int intValue)
 {
-  uint32_t kind = (uint32_t)(arg1);
+  rt_native_method_enter(0x004C58B0u, "DynCubeTree_GetChildCount", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t kind = (uint32_t)(intValue);
   switch(kind) {
   case 0:
     return (int)(1);

@@ -17,6 +17,7 @@
 
 void EngineEvents_Init(void)
 {
+  rt_native_method_enter(0x00530960u, "EngineEvents_Init", 0u);
   globalData_00a845e1 = TaskEvent_Alloc(0);
   globalData_00a845e0 = TaskEvent_Alloc(0);
   return;

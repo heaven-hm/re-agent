@@ -17,5 +17,6 @@
 
 uint16_t HumanPlayer_GetType(void)
 {
+  rt_native_method_enter(0x00413A70u, "HumanPlayer_GetType", 0u);
   return globalData_005385b0;
 }

@@ -17,6 +17,7 @@
 
 Computer * Computer_Get(void)
 {
+  rt_native_method_enter(0x0046C060u, "Computer_Get", 0u);
   return ((Computer *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005be2cc)))));
 
 }

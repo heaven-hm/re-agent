@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLightReflector_DrawFlare
  * Module    : world
- * Signature : void AlarmLightReflector_DrawFlare(Reflector * t, int arg2)
+ * Signature : void AlarmLightReflector_DrawFlare(Reflector * reflector, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void AlarmLightReflector_DrawFlare(Reflector * t, int arg2)
+void AlarmLightReflector_DrawFlare(Reflector * reflector, int intValue)
 {
-  double task = (double)igi_guest_addr((const void *)(t));
-  double point = (double)(arg2);
+  double task = (double)igi_guest_addr((const void *)(reflector));
+  double point = (double)(intValue);
   int32_t intValue1;
   float floatValue2;
   long double floatValue3;

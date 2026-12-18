@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_Upload
  * Module    : core
- * Signature : void D3DTex_Upload(IDirectDrawSurface7 * dst, int arg2, int arg3, const uint32_t * src, int arg5, int arg6)
+ * Signature : void D3DTex_Upload(IDirectDrawSurface7 * dst, int intValue, int intValue2, const uint32_t * src, int intValue3, int intValue4)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "core.h"
 
-void D3DTex_Upload(IDirectDrawSurface7 * dst, int arg2, int arg3, const uint32_t * src, int arg5, int arg6)
+void D3DTex_Upload(IDirectDrawSurface7 * dst, int intValue, int intValue2, const uint32_t * src, int intValue3, int intValue4)
 {
   int32_t * destination = (int32_t *)igi_ptr((uintptr_t)(dst));
-  int32_t width = (int32_t)(arg2);
-  int32_t height = (int32_t)(arg3);
+  int32_t width = (int32_t)(intValue);
+  int32_t height = (int32_t)(intValue2);
   uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
-  int32_t srcW = (int32_t)(arg5);
-  uint32_t * srcH = (uint32_t *)igi_ptr((uintptr_t)(arg6));
+  int32_t srcW = (int32_t)(intValue3);
+  uint32_t * srcH = (uint32_t *)igi_ptr((uintptr_t)(intValue4));
   uint16_t uintValue1;
   uint8_t byteValue2;
   int32_t index;

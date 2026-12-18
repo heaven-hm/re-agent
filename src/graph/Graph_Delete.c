@@ -18,6 +18,7 @@
 
 void Graph_Delete(Graph * graph)
 {
+  rt_native_method_enter(0x004F9160u, "Graph_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)));
   GuestGraph *self = (GuestGraph *)igi_ptr((uintptr_t)(graph));
   if (self->nodes != 0) {
     Mem_Free((void *)igi_ptr(self->nodes));

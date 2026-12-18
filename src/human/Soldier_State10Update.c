@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_State10Update
  * Module    : human
- * Signature : void Soldier_State10Update(SoldierSM * sm, Soldier * h)
+ * Signature : void Soldier_State10Update(SoldierSM * soldierStateMachine, Soldier * soldier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Soldier_State10Update(SoldierSM * sm, Soldier * h)
+void Soldier_State10Update(SoldierSM * soldierStateMachine, Soldier * soldier)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(soldierStateMachine));
+  uint32_t human = (uint32_t)igi_guest_addr((const void *)(soldier));
   uint32_t uintValue1;
   CodePointer * charPtr2;
 

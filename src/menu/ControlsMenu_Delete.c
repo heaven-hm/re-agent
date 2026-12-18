@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Delete
  * Module    : menu
- * Signature : void ControlsMenu_Delete(ControlsMenu * cm)
+ * Signature : void ControlsMenu_Delete(ControlsMenu * controlsMenu)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Delete(ControlsMenu * cm)
+void ControlsMenu_Delete(ControlsMenu * controlsMenu)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(cm));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(controlsMenu));
   int32_t actionCount;
   int32_t * ptrVal2;
 

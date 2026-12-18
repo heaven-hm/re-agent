@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_SurfaceBytes
  * Module    : core
- * Signature : int D3DTex_SurfaceBytes(IDirectDrawSurface7 * s)
+ * Signature : int D3DTex_SurfaceBytes(IDirectDrawSurface7 * iDirectDrawSurface7)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-int D3DTex_SurfaceBytes(IDirectDrawSurface7 * s)
+int D3DTex_SurfaceBytes(IDirectDrawSurface7 * iDirectDrawSurface7)
 {
-  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(iDirectDrawSurface7));
   int32_t intValue1;
   uint32_t errorString;
   int32_t intValue3;

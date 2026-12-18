@@ -17,5 +17,6 @@
 
 uint8_t AmmoList_GetEvent(void)
 {
+  rt_native_method_enter(0x0047CDC0u, "AmmoList_GetEvent", 0u);
   return globalData_005c10e8;
 }

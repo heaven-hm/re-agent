@@ -18,6 +18,7 @@
 
 void SoundDefGraph_Stop(SoundDefGraph * soundDef)
 {
+  rt_native_method_enter(0x004EA8C0u, "SoundDefGraph_Stop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDef)));
   GuestSoundDefGraph *self = (GuestSoundDefGraph *)igi_ptr((uintptr_t)(soundDef));
   self->stop = 1;
   return;

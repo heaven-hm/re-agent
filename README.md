@@ -1,8 +1,8 @@
 <div align="center">
 
-![Project IGI Decomp](docs/banner.svg)
+![Project I.G.I Reversed](docs/banner.svg)
 
-# Project IGI Decomp
+# Project I.G.I Reversed
 
 **An independent reverse-engineering project for the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000). It recovers readable C11 representations from the original machine code using Ghidra 12.2 and Binary Ninja, with a portable runtime for macOS, Linux and Windows. The recovered C is a reading aid, not the original source code.**
 
@@ -18,7 +18,7 @@ This repository has two parts:
 - **The reconstructed C catalog in `src/`.** One file per recovered function, 5,724 in total, with full descriptive method, parameter, and local variable names verified against the US retail binary.
 - **The portable runtime in `runtime/`, `shim/` and `tools/recomp/`.** It builds all 5,724 `src/` C11 functions (`libigi_src_active.a` + `libigi_src_catalog.a`), recompiles your own `IGI.EXE` to C for functions not yet moved to direct native C11 dispatch, and runs the game on a host with SDL2 and OpenGL. It has no `<windows.h>` / Win32 dependency. This part is adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT); see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp).
 
-Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE`. ABI-verified `src/` functions (`1,384` active hooks by default, controllable with `IGI_SRC_NATIVE`) execute directly inside `build/igi1` (`igi1.app` on macOS, `igi1.exe` on Windows, `igi1` on Linux) on top of the 4 GiB-aligned `g_mem` guest memory image and SDL2/OpenGL shims.
+Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE`. ABI-verified `src/` functions (`1,666` active hooks by default, controllable with `IGI_SRC_NATIVE`) execute directly inside `build/igi1` (`igi1.app` on macOS, `igi1.exe` on Windows, `igi1` on Linux) on top of the 4 GiB-aligned `g_mem` guest memory image and SDL2/OpenGL shims.
 
 | | |
 | --- | --- |
@@ -41,22 +41,28 @@ The research behind this tree is my own independent work, started about **two mo
 
 This project is a hybrid of recomp and decomp. It is stable: it runs the original game and also custom-made methods (C11 Natives) both. This gives better customisations for future mods and development.
 
-The first research records are in my earlier repository:
+Where this project comes from and how it is derived:
 
-- **Full research tree:** https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets
+- **Project Open IGI (`https://github.com/heaven-hm/project-open-igi`)** is the C++ project for the same US retail `IGI.EXE`. This repository's runtime scope, executable target, and US-retail boundary all start from that C++ project's work; the two repos study the same executable and agree on what counts as the US v1.0 target.
+- **C11 native research (`https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets`)** is where my per-address C exports, headers, evidence notes and catalogs were first recorded, through Binary Ninja and Ghidra. This reconstruction grew out of that verified native list; the recovered function bodies are its record refined into per-function C files.
 
-That branch holds my per-address C exports, headers, evidence notes and catalogs produced through Binary Ninja and Ghidra, including the verified native list this reconstruction grew from. The recovered function bodies in this repository come from my independent static analysis of the US retail `IGI.EXE`; no other decompilation project's implementations are their source.
+In `mode = hybrid` (the default), registered native C11 game-function hooks run directly, and any function not yet moved to native C11 keeps running on the recompiled guest x86 path. The active direct-native count is **1,666** C11 functions by default (`1,384` before the recent runtime-configuration and native-stats additions); the rest fall back to guest x86. New in this pass: per-entry native method logging (`native_methods`), per-subsystem diagnostics (player, movement, physics, collision, animation), a position/velocity sample rate (`sample_hz`), and log throttling (`log_delay`). `mode = native` runs only registered native C11 hooks (no guest game code), and `mode = original` bypasses native hooks entirely.
 
-## The goal
+Recovered function bodies come from my independent static analysis of the US retail `IGI.EXE`; the two repos above are the starting points it was derived from, not third-party decomp implementations.
 
-**The US retail game, readable in C and playable on any current system.** The target is a platform-independent US version: macOS, Linux and Windows, built with a C11 compiler, with SDL and a portable runtime for the parts the game expects from Windows. No Win32 API code is copied or reimplemented inside the recovered functions. The Windows/DirectX calls stay declared as an import boundary, and the portable host layer answers them at run time.
+## Goal
 
-Two rules keep the work honest:
+Reconstruct Project IGI using the independently recovered function bodies from static analysis in **project-open-igi**.
+Use the Binary Ninja-verified native assets from **project-igi-natives** for function addresses, signatures, and cross-validation.
 
-- **IGI-RE is used only as a function-name reference.** The EU v1.1 IGI-RE project ([neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) provides naming references only. Its C implementations, research, methods, structures and signatures are not the source of this project's recovered code. Candidate names are checked against the US retail executable before adoption.
-- **The runtime follows igi-recomp.** [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) shows how to run IGI on macOS and other systems with SDL and portable shims. This project carries that portable desktop runtime and its recompiler.
+All recovered function bodies are independently recovered through my own static analysis.
+
+Repositories:
+- [Project IGI Decompiled](https://github.com/heaven-hm/project-igi-decomp)
+- [Project IGI Natives](https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets)
 
 ## Status
+
 
 The US retail v1.0 executable contains **5,724 recovered game functions**. All recovered functions have C11 source files and compile into the catalog; only functions that pass the ABI and safety checks are enabled for direct native C11 execution.
 
@@ -64,8 +70,8 @@ The US retail v1.0 executable contains **5,724 recovered game functions**. All r
 | --- | ---: | ---: |
 | Total recovered game functions | **5,724** | **100%** |
 | C11 source functions implemented and compiled | **5,724** | **100%** |
-| Active direct-native C11 functions | **1,384** | **24.2%** |
-| Remaining functions using recompiled x86 fallback | **4,340** | **75.8%** |
+| Active direct-native C11 functions | **1,666** | **29.1%** |
+| Remaining functions using recompiled x86 fallback | **4,071** | **71.1%** |
 
 The active C11 count is the direct-native execution coverage, not simply the number of C files present. The remaining functions are still available through the recompiled guest-code path.
 
@@ -136,7 +142,8 @@ Names are never invented. When the evidence does not support a name, the file ke
 ;   4. $IGI_PATH/igi.ini
 
 [execution]
-; native, hybrid, or original
+; original = guest x86 only; hybrid = native C11 + guest fallback;
+; native = native C11 only (unregistered/declined game functions fail loudly).
 mode = hybrid
 
 [logging]
@@ -145,6 +152,7 @@ level = debug
 
 ; Per-subsystem diagnostics
 native_calls = true
+native_methods = false   ; per-entry C11: Name @ ADDRESS [args=[VALUE, ...]] logs for recovered native functions
 guest_calls = false
 dispatch = false
 rendering = true
@@ -152,7 +160,19 @@ resources = true
 memory = true
 audio = true
 
-; Optional comma-separated function names or hex addresses.
+; Player/physics diagnostics (default off; state transitions only, samples at
+; sample_hz (0.1..1000 Hz) or sample_delay (seconds); still obey enabled/level and filter).
+player = false
+movement = false
+physics = false
+collision = false
+animation = false
+sample_hz = 1           ; position/velocity sampling rate in Hz (0.1..1000)
+; sample_delay = 5       ; or a delay in seconds (one sample every 5 s)
+; log_delay = 10        ; minimum seconds between log lines (all logs; 0 = off)
+
+; Optional comma-separated function names, hex addresses, or diagnostic
+; category names (player, movement, physics, collision, animation).
 ; Empty = all functions.
 filter =
 ```
@@ -160,6 +180,8 @@ filter =
 ## Building
 
 On macOS, use the included [`build_igi.sh`](https://github.com/heaven-hm/project-igi-reversed/blob/feature/build_igi.sh) script. It checks the game executable, installs missing Homebrew dependencies, configures the build and launches the game:
+
+In `mode = native`, only registered native C11 game-function hooks are executed. An unregistered function or a hook that declines fails with a diagnostic that reports the function address, caller address, symbol and reason; it never falls back to guest x86 game code in that mode. `mode = hybrid` keeps the guest fallback for those cases, and `mode = original` bypasses native hooks entirely.
 
 ```sh
 ./build_igi.sh /path/to/IGI
@@ -245,9 +267,9 @@ The executable target is described in [Running the game](#running-the-game).
 - **275 functions are unnamed.** Mostly static CRT internals, filed as `unknown/Unresolved_<address>.c` with their full body so they can still be studied.
 - **240 names carry weaker evidence.** They are marked in `symbols/symbols.tsv` (`callgraph-weak`, `catalog-only`, `address-only`).
 - **Types are approximate.** Ghidra infers types from use. Structures are still byte offsets, and x87 80-bit arithmetic appears as `long double` with helper calls.
-- **Mixed `src/` C11 and recompiled execution.** All 5,724 `src/` files compile cleanly with C11 in CMake (`libigi_src_active.a` + `libigi_src_catalog.a`); 1,384 ABI-verified `src/` functions execute directly in `build/igi1` (`IGI_SRC_NATIVE=1`), while the remaining functions execute via the recompiled code path and trampoline cleanly back and forth via `guest_call`.
+- **Mixed `src/` C11 and recompiled execution.** All 5,724 `src/` files compile cleanly with C11 in CMake (`libigi_src_active.a` + `libigi_src_catalog.a`); 1,666 ABI-verified `src/` functions execute directly in `build/igi1` (`IGI_SRC_NATIVE=1`), while the remaining functions execute via the recompiled code path and trampoline cleanly back and forth via `guest_call`.
 - **The runtime is a port.** It follows igi-recomp and uses SDL2/OpenGL. It has no `<windows.h>` / Win32 API implementation.
-- **Differential + live runtime verification.** All 1,384 active `src/` C11 functions and headless game startup are differentially verified against the US retail `IGI.EXE` (`cmake --build build --target difftest`, `runtime/src/difftest.c`, `tests/emu.py`).
+- **Differential + live runtime verification.** All 1,666 active `src/` C11 functions and headless game startup are differentially verified against the US retail `IGI.EXE` (`cmake --build build --target difftest`, `runtime/src/difftest.c`, `tests/emu.py`).
 
 ## Legal
 

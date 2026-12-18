@@ -17,6 +17,7 @@
 
 int DynCube_GetTree(int categoryRaw, uint16_t typeRaw)
 {
+  rt_native_method_enter(0x004C7290u, "DynCube_GetTree", 2u, (uint64_t)(uint32_t)(categoryRaw), (uint64_t)(uint32_t)(typeRaw));
   int32_t category = categoryRaw;
   uint32_t type = typeRaw;
   bool hasPrimaryHandlers;

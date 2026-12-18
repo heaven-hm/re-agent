@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ReloadHandler
  * Module    : weapon
- * Signature : void Gun_ReloadHandler(Gun * g, ReloadMsg * m)
+ * Signature : void Gun_ReloadHandler(Gun * gun, ReloadMsg * reloadMsg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Gun_ReloadHandler(Gun * g, ReloadMsg * m)
+void Gun_ReloadHandler(Gun * gun, ReloadMsg * reloadMsg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(m));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
+  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(reloadMsg));
   int32_t intValue1;
   int32_t * ptrVal2;
   char player;

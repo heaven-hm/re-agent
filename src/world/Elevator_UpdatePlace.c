@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_UpdatePlace
  * Module    : world
- * Signature : void Elevator_UpdatePlace(Elevator * e)
+ * Signature : void Elevator_UpdatePlace(Elevator * elevator)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Elevator_UpdatePlace(Elevator * e)
+void Elevator_UpdatePlace(Elevator * elevator)
 {
-  double entry = (double)igi_guest_addr((const void *)(e));
+  double entry = (double)igi_guest_addr((const void *)(elevator));
   float floatValue1;
   double doubleValue2;
   int32_t intValue3;

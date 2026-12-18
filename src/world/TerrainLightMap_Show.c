@@ -18,6 +18,7 @@
 
 void TerrainLightMap_Show(TerrainLightMap * lightMap)
 {
+  rt_native_method_enter(0x004F82B0u, "TerrainLightMap_Show", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightMap)));
   GuestTerrainLightMap *self = (GuestTerrainLightMap *)igi_ptr((uintptr_t)(lightMap));
   int32_t *visibleLightMaps = (int32_t *)igi_ptr((uintptr_t)(&globalData_00b97b20));
   (void)Level_IsRunning();

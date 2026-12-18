@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_SetFog
  * Module    : render
- * Signature : void TerrainMesh_SetFog(const float * arg1, float arg2)
+ * Signature : void TerrainMesh_SetFog(const float * floatPtr, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void TerrainMesh_SetFog(const float * arg1, float arg2)
+void TerrainMesh_SetFog(const float * floatPtr, float floatValue)
 {
-  float * rgb = (float *)igi_ptr((uintptr_t)(arg1));
-  double scale = (double)(arg2);
+  float * rgb = (float *)igi_ptr((uintptr_t)(floatPtr));
+  double scale = (double)(floatValue);
   _globalData_00a7da30 = *rgb;
   _globalData_00a7da34 = rgb[1];
   _globalData_00a7da38 = rgb[2];

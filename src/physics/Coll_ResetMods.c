@@ -17,6 +17,7 @@
 
 void Coll_ResetMods(void)
 {
+  rt_native_method_enter(0x004C5810u, "Coll_ResetMods", 0u);
   globalData_00b97df4 = 0;
   globalData_00b97d24 = 0;
   globalData_00b97df8 = 0;

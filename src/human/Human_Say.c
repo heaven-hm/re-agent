@@ -3,7 +3,7 @@
  *
  * Name      : Human_Say
  * Module    : human
- * Signature : void Human_Say(Human * h, const char * arg2, int n)
+ * Signature : void Human_Say(Human * human2, const char * text, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void Human_Say(Human * h, const char * arg2, int n)
+void Human_Say(Human * human2, const char * text, int intValue)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t num = (uint32_t)(n);
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
+  uint32_t num = (uint32_t)(intValue);
   int32_t intValue1;
   uint32_t random;
   uint8_t localVar_20 [32];

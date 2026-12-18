@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Seek
  * Module    : localdevice
- * Signature : int LocalDevice_Seek(int arg1, LocalFile * f, long arg3, int arg4)
+ * Signature : int LocalDevice_Seek(int intValue, LocalFile * localFile, long longValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "localdevice.h"
 
-int LocalDevice_Seek(int arg1, LocalFile * f, long arg3, int arg4)
+int LocalDevice_Seek(int intValue, LocalFile * localFile, long longValue, int intValue2)
 {
-  uint32_t dev = (uint32_t)(arg1);
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
-  uint32_t offset = (uint32_t)(arg3);
-  int32_t whence = (int32_t)(arg4);
+  uint32_t dev = (uint32_t)(intValue);
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(localFile));
+  uint32_t offset = (uint32_t)(longValue);
+  int32_t whence = (int32_t)(intValue2);
   uint32_t uintValue1;
 
   if (whence == 0) {

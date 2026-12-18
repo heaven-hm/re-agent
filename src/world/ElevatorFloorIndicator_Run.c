@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Run
  * Module    : world
- * Signature : void ElevatorFloorIndicator_Run(ElevatorFloorIndicator * f)
+ * Signature : void ElevatorFloorIndicator_Run(ElevatorFloorIndicator * elevatorFloorIndicator)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void ElevatorFloorIndicator_Run(ElevatorFloorIndicator * f)
+void ElevatorFloorIndicator_Run(ElevatorFloorIndicator * elevatorFloorIndicator)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(elevatorFloorIndicator));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;

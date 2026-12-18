@@ -3,7 +3,7 @@
  *
  * Name      : Human_AvoidHumans
  * Module    : human
- * Signature : void Human_AvoidHumans(Human * h, double * arg2, double * to, float * arg4)
+ * Signature : void Human_AvoidHumans(Human * human2, double * doublePtr, double * doublePtr2, float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-void Human_AvoidHumans(Human * h, double * arg2, double * to, float * arg4)
+void Human_AvoidHumans(Human * human2, double * doublePtr, double * doublePtr2, float * floatPtr)
 {
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(h));
-  double * from = (double *)igi_ptr((uintptr_t)(arg2));
-  double * targetOffset = (double *)igi_ptr((uintptr_t)(to));
-  float * out = (float *)igi_ptr((uintptr_t)(arg4));
+  uint32_t human = (uint32_t)igi_guest_addr((const void *)(human2));
+  double * from = (double *)igi_ptr((uintptr_t)(doublePtr));
+  double * targetOffset = (double *)igi_ptr((uintptr_t)(doublePtr2));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
   int32_t intValue1;
   double doubleValue2;
   int32_t * ptrVal3;

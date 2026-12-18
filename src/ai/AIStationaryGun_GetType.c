@@ -17,5 +17,6 @@
 
 uint16_t AIStationaryGun_GetType(void)
 {
+  rt_native_method_enter(0x00470400u, "AIStationaryGun_GetType", 0u);
   return globalData_0053fec0;
 }

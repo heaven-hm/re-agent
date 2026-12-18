@@ -3,7 +3,7 @@
  *
  * Name      : Iff_Parse
  * Module    : iff
- * Signature : IffNode * Iff_Parse(unsigned char * arg1)
+ * Signature : IffNode * Iff_Parse(unsigned char * bytePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "iff.h"
 
-IffNode * Iff_Parse(unsigned char * arg1)
+IffNode * Iff_Parse(unsigned char * bytePtr)
 {
-  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  rt_native_method_enter(0x00517A00u, "Iff_Parse", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bytePtr)));
+  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bytePtr)))));
   int32_t intValue1;
   uint32_t uintValue2;
 

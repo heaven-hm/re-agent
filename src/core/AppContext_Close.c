@@ -17,6 +17,7 @@
 
 void AppContext_Close(void)
 {
+  rt_native_method_enter(0x0048F070u, "AppContext_Close", 0u);
   AppContext_SetActiveCallback(0,0);
   return;
 

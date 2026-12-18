@@ -17,6 +17,7 @@
 
 uint32_t Direct3D_RemoveCallback(int32_t param1, uint32_t * param2)
 {
+  rt_native_method_enter(0x00495220u, "Direct3D_RemoveCallback", 2u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)igi_guest_addr((const void *)(param2)));
   uint32_t uintValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

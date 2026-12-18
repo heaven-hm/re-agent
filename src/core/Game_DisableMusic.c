@@ -3,7 +3,7 @@
  *
  * Name      : Game_DisableMusic
  * Module    : core
- * Signature : ScriptValue * Game_DisableMusic(ScriptValue * arg1)
+ * Signature : ScriptValue * Game_DisableMusic(ScriptValue * scriptValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-ScriptValue * Game_DisableMusic(ScriptValue * arg1)
+ScriptValue * Game_DisableMusic(ScriptValue * scriptValue)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   int32_t intValue1;
   uint8_t ** uintPtrPtr2;
   uint8_t * stackPtrArray_18 [6];

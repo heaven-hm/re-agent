@@ -3,7 +3,7 @@
  *
  * Name      : Human_DetectInfoHandler
  * Module    : human
- * Signature : void Human_DetectInfoHandler(Human * h, int * msg)
+ * Signature : void Human_DetectInfoHandler(Human * human2, int * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_DetectInfoHandler(Human * h, int * msg)
+void Human_DetectInfoHandler(Human * human2, int * msg)
 {
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t maskType;
 

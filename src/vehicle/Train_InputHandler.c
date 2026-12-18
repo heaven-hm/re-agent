@@ -3,7 +3,7 @@
  *
  * Name      : Train_InputHandler
  * Module    : vehicle
- * Signature : void Train_InputHandler(Train * t, void ** msg)
+ * Signature : void Train_InputHandler(Train * train, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Train_InputHandler(Train * t, void ** msg)
+void Train_InputHandler(Train * train, void ** msg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(train));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
 

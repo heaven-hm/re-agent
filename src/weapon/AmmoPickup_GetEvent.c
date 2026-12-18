@@ -17,5 +17,6 @@
 
 uint8_t AmmoPickup_GetEvent(void)
 {
+  rt_native_method_enter(0x0046D410u, "AmmoPickup_GetEvent", 0u);
   return globalData_0053fe28;
 }

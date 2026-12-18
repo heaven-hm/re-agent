@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Draw
  * Module    : menu
- * Signature : void ToggleBox_Draw(ToggleBox * tb)
+ * Signature : void ToggleBox_Draw(ToggleBox * toggleBox)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ToggleBox_Draw(ToggleBox * tb)
+void ToggleBox_Draw(ToggleBox * toggleBox)
 {
-  double textBox = (double)igi_guest_addr((const void *)(tb));
+  double textBox = (double)igi_guest_addr((const void *)(toggleBox));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_WorldAdd
  * Module    : sound
- * Signature : void ConditionalContainer_WorldAdd(ConditionalContainer * c, void * arg2)
+ * Signature : void ConditionalContainer_WorldAdd(ConditionalContainer * conditionalContainer, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void ConditionalContainer_WorldAdd(ConditionalContainer * c, void * arg2)
+void ConditionalContainer_WorldAdd(ConditionalContainer * conditionalContainer, void * dataPtr)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(conditionalContainer));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t * ptrVal1;
   uint32_t event0;
   uint32_t * uintPtr3;

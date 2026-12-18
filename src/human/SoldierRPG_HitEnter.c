@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_HitEnter
  * Module    : human
- * Signature : void SoldierRPG_HitEnter(SoldierSM * sm, Soldier * h)
+ * Signature : void SoldierRPG_HitEnter(SoldierSM * soldierStateMachine, Soldier * soldier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void SoldierRPG_HitEnter(SoldierSM * sm, Soldier * h)
+void SoldierRPG_HitEnter(SoldierSM * soldierStateMachine, Soldier * soldier)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(soldierStateMachine));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
   int32_t zone;
 
   *(uint8_t *)(human + 0x33d) = 0;

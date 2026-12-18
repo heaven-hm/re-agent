@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Simulate
  * Module    : fx
- * Signature : void RainObj_Simulate(RainObj * r)
+ * Signature : void RainObj_Simulate(RainObj * rainObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void RainObj_Simulate(RainObj * r)
+void RainObj_Simulate(RainObj * rainObj)
 {
-  double result = (double)igi_guest_addr((const void *)(r));
+  double result = (double)igi_guest_addr((const void *)(rainObj));
   float floatValue1;
   float floatValue2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Door_UpdateLocal
  * Module    : world
- * Signature : void Door_UpdateLocal(Door * d)
+ * Signature : void Door_UpdateLocal(Door * door)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Door_UpdateLocal(Door * d)
+void Door_UpdateLocal(Door * door)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(door));
   double doubleValue1;
   uint32_t type;
   int32_t ancestor;

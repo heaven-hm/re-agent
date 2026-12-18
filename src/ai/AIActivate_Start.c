@@ -3,7 +3,7 @@
  *
  * Name      : AIActivate_Start
  * Module    : ai
- * Signature : void AIActivate_Start(HumanAI * ai, AIAction * a)
+ * Signature : void AIActivate_Start(HumanAI * humanAI, AIAction * aiAction)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIActivate_Start(HumanAI * ai, AIAction * a)
+void AIActivate_Start(HumanAI * humanAI, AIAction * aiAction)
 {
-  int32_t * aiState = (int32_t *)igi_ptr((uintptr_t)(ai));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t * aiState = (int32_t *)igi_ptr((uintptr_t)(humanAI));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(aiAction));
   bool byteValue1;
   int32_t * ptrVal2;
   char claimed;

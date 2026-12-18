@@ -17,6 +17,7 @@
 
 uint32_t GlowTask_New(uint32_t parent)
 {
+  rt_native_method_enter(0x004E9500u, "GlowTask_New", 1u, (uint64_t)(uint32_t)(parent));
   Task_New(parent,globalData_0054da50,0);
   return 0;
 }

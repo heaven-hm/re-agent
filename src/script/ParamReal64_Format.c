@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal64_Format
  * Module    : script
- * Signature : void ParamReal64_Format(uint32_t * v, ParamText * t)
+ * Signature : void ParamReal64_Format(uint32_t * uintPtr, ParamText * paramText)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void ParamReal64_Format(uint32_t * v, ParamText * t)
+void ParamReal64_Format(uint32_t * uintPtr, ParamText * paramText)
 {
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(paramText));
   char * charPtr1;
   char charValue2;
   char * charPtr3;

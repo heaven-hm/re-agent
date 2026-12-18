@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_GetRange
  * Module    : sound
- * Signature : void SoundDefSound_GetRange(SoundDefSound * s, float * arg2)
+ * Signature : void SoundDefSound_GetRange(SoundDefSound * soundDefSound, float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefSound_GetRange(SoundDefSound * s, float * arg2)
+void SoundDefSound_GetRange(SoundDefSound * soundDefSound, float * floatPtr)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  float * out = (float *)igi_ptr((uintptr_t)(arg2));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(soundDefSound));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
   int32_t intValue1;
   int16_t type;
   long double floatValue3;

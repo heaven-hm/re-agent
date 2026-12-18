@@ -167,3 +167,10 @@ def test_src_object_Container_Shutdown(h) -> None:
 def test_src_object_Container_GetType(h) -> None:
     check_native_file(h, 0x00505D40, "Container_GetType", "src/object/Container_GetType.c")
 
+
+def test_src_object_QCube_Clear(h) -> None:
+    check_native_file(h, 0x004D1220, "QCube_Clear", "src/object/QCube_Clear.c")
+
+
+def test_src_object_QCube_Reset(h) -> None:
+    check_native_file(h, 0x004D11C0, "QCube_Reset", "src/object/QCube_Reset.c")

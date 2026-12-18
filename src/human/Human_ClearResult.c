@@ -17,6 +17,7 @@
 
 void Human_ClearResult(void * task, char * result)
 {
+  rt_native_method_enter(0x0045E3D0u, "Human_ClearResult", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(result)));
   uint8_t *out = (uint8_t *)igi_ptr((uintptr_t)(result));
   (void)task;
   *out = 0;

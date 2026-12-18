@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_New
  * Module    : render
- * Signature : void OffscreenBuffer_New(OffscreenBuffer * b, int arg2, int arg3)
+ * Signature : void OffscreenBuffer_New(OffscreenBuffer * offscreenBuffer, int intValue, int intValue2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "render.h"
 
-void OffscreenBuffer_New(OffscreenBuffer * b, int arg2, int arg3)
+void OffscreenBuffer_New(OffscreenBuffer * offscreenBuffer, int intValue, int intValue2)
 {
-  int32_t * valueB = (int32_t *)igi_ptr((uintptr_t)(b));
-  int32_t width = (int32_t)(arg2);
-  int32_t height = (int32_t)(arg3);
+  int32_t * valueB = (int32_t *)igi_ptr((uintptr_t)(offscreenBuffer));
+  int32_t width = (int32_t)(intValue);
+  int32_t height = (int32_t)(intValue2);
   uint32_t * alloc;
   uint32_t uintValue2;
   int32_t index;

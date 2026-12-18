@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_Add
  * Module    : ai
- * Signature : AITarget * AITarget_Add(HumanAI * ai, Task * arg2)
+ * Signature : AITarget * AITarget_Add(HumanAI * humanAI, Task * task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-AITarget * AITarget_Add(HumanAI * ai, Task * arg2)
+AITarget * AITarget_Add(HumanAI * humanAI, Task * task)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
-  int32_t target = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t target = (int32_t)igi_guest_addr((const void *)(task));
   int32_t index;
   int32_t index2;
   uint32_t * position;

@@ -17,5 +17,6 @@
 
 uint16_t ComputerMap_GetZoom(void)
 {
+  rt_native_method_enter(0x0046AB30u, "ComputerMap_GetZoom", 0u);
   return globalData_005bdda0;
 }

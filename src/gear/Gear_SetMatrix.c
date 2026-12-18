@@ -3,7 +3,7 @@
  *
  * Name      : Gear_SetMatrix
  * Module    : gear
- * Signature : void Gear_SetMatrix(PlanePart * o, Matrix * arg2)
+ * Signature : void Gear_SetMatrix(PlanePart * planePart, Matrix * matrix)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "gear.h"
 
-void Gear_SetMatrix(PlanePart * o, Matrix * arg2)
+void Gear_SetMatrix(PlanePart * planePart, Matrix * matrix)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  float * parent = (float *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(planePart));
+  float * parent = (float *)igi_ptr((uintptr_t)(matrix));
   float floatValue1;
   float floatValue2;
   float floatValue3;

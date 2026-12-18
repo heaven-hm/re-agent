@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Slerp
  * Module    : anim
- * Signature : void BoneObj_Slerp(Quat * arg1, const Quat * a, const Quat * b, float t)
+ * Signature : void BoneObj_Slerp(Quat * quat, const Quat * quat2, const Quat * quat3, float floatValue)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void BoneObj_Slerp(Quat * arg1, const Quat * a, const Quat * b, float t)
+void BoneObj_Slerp(Quat * quat, const Quat * quat2, const Quat * quat3, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * valueA = (float *)igi_ptr((uintptr_t)(a));
-  float * valueB = (float *)igi_ptr((uintptr_t)(b));
-  double timeValue = (double)(t);
+  float * out = (float *)igi_ptr((uintptr_t)(quat));
+  float * valueA = (float *)igi_ptr((uintptr_t)(quat2));
+  float * valueB = (float *)igi_ptr((uintptr_t)(quat3));
+  double timeValue = (double)(floatValue);
   int32_t intValue1;
   float * floatPtr2;
   float * floatPtr3;

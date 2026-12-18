@@ -3,7 +3,7 @@
  *
  * Name      : Display_WarningHandler
  * Module    : display
- * Signature : void Display_WarningHandler(const char * arg1)
+ * Signature : void Display_WarningHandler(const char * text2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "display.h"
 
-void Display_WarningHandler(const char * arg1)
+void Display_WarningHandler(const char * text2)
 {
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(text2));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

@@ -17,6 +17,7 @@
 
 void Siren_Close(void)
 {
+  rt_native_method_enter(0x004497D0u, "Siren_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0057c214));
   QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057c21c)))));
   return;

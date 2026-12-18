@@ -17,6 +17,7 @@
 
 QTaskList * Sound_GetTasks(void)
 {
+  rt_native_method_enter(0x004E7330u, "Sound_GetTasks", 0u);
   return (QTaskList *)igi_ptr((uintptr_t)(globalData_00a5e60c));
 
 }

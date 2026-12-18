@@ -17,6 +17,7 @@
 
 void PatrolPath_Close(void)
 {
+  rt_native_method_enter(0x00453710u, "PatrolPath_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0053e29c));
   return;
 

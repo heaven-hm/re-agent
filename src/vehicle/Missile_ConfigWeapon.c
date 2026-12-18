@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ConfigWeapon
  * Module    : vehicle
- * Signature : void Missile_ConfigWeapon(Task * t, void ** msg)
+ * Signature : void Missile_ConfigWeapon(Task * task2, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Missile_ConfigWeapon(Task * t, void ** msg)
+void Missile_ConfigWeapon(Task * task2, void ** msg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(task2));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   char charValue1;
   uint32_t * uintPtr2;

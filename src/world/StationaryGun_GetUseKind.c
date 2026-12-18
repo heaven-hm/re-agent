@@ -17,6 +17,7 @@
 
 void StationaryGun_GetUseKind(void * task, int * outKind)
 {
+  rt_native_method_enter(0x00474ED0u, "StationaryGun_GetUseKind", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outKind)));
   int32_t *out = (int32_t *)igi_ptr((uintptr_t)(outKind));
   (void)task;
   *out = 6;

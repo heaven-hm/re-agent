@@ -3,7 +3,7 @@
  *
  * Name      : Body_GetPointVelocity
  * Module    : human
- * Signature : void Body_GetPointVelocity(float * arg1, Body * b, const float * p)
+ * Signature : void Body_GetPointVelocity(float * floatPtr, Body * body, const float * floatPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void Body_GetPointVelocity(float * arg1, Body * b, const float * p)
+void Body_GetPointVelocity(float * floatPtr, Body * body, const float * floatPtr2)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  float * param = (float *)igi_ptr((uintptr_t)(p));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(body));
+  float * param = (float *)igi_ptr((uintptr_t)(floatPtr2));
   float floatValue1;
   float floatValue2;
   float floatValue3;

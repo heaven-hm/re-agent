@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Reset
  * Module    : vehicle
- * Signature : void Heli_Reset(Heli * h)
+ * Signature : void Heli_Reset(Heli * heli)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Heli_Reset(Heli * h)
+void Heli_Reset(Heli * heli)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(heli));
   float floatValue1;
   uint32_t world;
   long double radius;

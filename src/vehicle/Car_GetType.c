@@ -17,5 +17,6 @@
 
 uint16_t Car_GetType(void)
 {
+  rt_native_method_enter(0x0042FDC0u, "Car_GetType", 0u);
   return globalData_0053bda8;
 }

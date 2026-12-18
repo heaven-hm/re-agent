@@ -17,6 +17,7 @@
 
 void ParamGraphEnvelope_ArgCount(void * envelope, int * count)
 {
+  rt_native_method_enter(0x004EF8B0u, "ParamGraphEnvelope_ArgCount", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(envelope)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(count)));
   int32_t *out = (int32_t *)igi_ptr((uintptr_t)(count));
   (void)envelope;
   *out = 0xb;

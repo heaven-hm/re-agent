@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_UpdateAttach
  * Module    : anim
- * Signature : void SplineObjWaypoint_UpdateAttach(SplineObjWaypoint * w)
+ * Signature : void SplineObjWaypoint_UpdateAttach(SplineObjWaypoint * splineObjWaypoint)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplineObjWaypoint_UpdateAttach(SplineObjWaypoint * w)
+void SplineObjWaypoint_UpdateAttach(SplineObjWaypoint * splineObjWaypoint)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(splineObjWaypoint));
   double doubleValue1;
   uint32_t type;
   int32_t ancestor;

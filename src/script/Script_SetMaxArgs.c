@@ -3,7 +3,7 @@
  *
  * Name      : Script_SetMaxArgs
  * Module    : script
- * Signature : void Script_SetMaxArgs(int arg1)
+ * Signature : void Script_SetMaxArgs(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "script.h"
 
-void Script_SetMaxArgs(int arg1)
+void Script_SetMaxArgs(int intValue)
 {
-  uint32_t count = (uint32_t)(arg1);
+  rt_native_method_enter(0x004B89F0u, "Script_SetMaxArgs", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t count = (uint32_t)(intValue);
   globalData_00a969c0 = count;
   return;
 

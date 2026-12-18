@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Changed
  * Module    : modelviewbox
- * Signature : void ModelViewBox_Changed(ModelViewBox * mv, void * arg2)
+ * Signature : void ModelViewBox_Changed(ModelViewBox * modelViewBox, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "modelviewbox.h"
 
-void ModelViewBox_Changed(ModelViewBox * mv, void * arg2)
+void ModelViewBox_Changed(ModelViewBox * modelViewBox, void * dataPtr)
 {
-  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(mv));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(modelViewBox));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t changedEvent;
   uint32_t type;
   uint32_t find;

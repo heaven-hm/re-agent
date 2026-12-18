@@ -3,7 +3,7 @@
  *
  * Name      : AmmoType_Get
  * Module    : weapon
- * Signature : AmmoType * AmmoType_Get(int i)
+ * Signature : AmmoType * AmmoType_Get(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "weapon.h"
 
-AmmoType * AmmoType_Get(int i)
+AmmoType * AmmoType_Get(int intValue)
 {
-  int32_t index = (int32_t)(i);
+  rt_native_method_enter(0x0047CD10u, "AmmoType_Get", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t index = (int32_t)(intValue);
   return ((AmmoType *)igi_ptr((uintptr_t)((&globalData_005be3e0 + index * 0x168))));
 
 }

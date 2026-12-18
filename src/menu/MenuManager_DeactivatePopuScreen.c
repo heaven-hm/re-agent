@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_DeactivatePopuScreen
  * Module    : menu
- * Signature : ScriptValue * MenuManager_DeactivatePopuScreen(ScriptValue * arg1, MenuManager * mm)
+ * Signature : ScriptValue * MenuManager_DeactivatePopuScreen(ScriptValue * scriptValue, MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-ScriptValue * MenuManager_DeactivatePopuScreen(ScriptValue * arg1, MenuManager * mm)
+ScriptValue * MenuManager_DeactivatePopuScreen(ScriptValue * scriptValue, MenuManager * menuManager)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t minimap = (int32_t)igi_guest_addr((const void *)(mm));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
+  int32_t minimap = (int32_t)igi_guest_addr((const void *)(menuManager));
   int32_t intValue1;
   uint8_t ** uintPtrPtr2;
   uint8_t * stackPtrArray_18 [6];

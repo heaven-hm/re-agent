@@ -3,7 +3,7 @@
  *
  * Name      : VUMeter_Update
  * Module    : misc
- * Signature : void VUMeter_Update(VUMeter * m, void * arg2)
+ * Signature : void VUMeter_Update(VUMeter * vuMeter, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void VUMeter_Update(VUMeter * m, void * arg2)
+void VUMeter_Update(VUMeter * vuMeter, void * dataPtr)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  uint32_t rng = (uint32_t)igi_guest_addr((const void *)(arg2));
+  float * matrix = (float *)igi_ptr((uintptr_t)(vuMeter));
+  uint32_t rng = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   float floatValue1;
   long double floatValue2;
   float localVar_8;

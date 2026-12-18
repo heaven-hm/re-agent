@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Update
  * Module    : cutscene
- * Signature : void CutScene_Update(CutScene * c)
+ * Signature : void CutScene_Update(CutScene * cutScene)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "cutscene.h"
 
-void CutScene_Update(CutScene * c)
+void CutScene_Update(CutScene * cutScene)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(cutScene));
   bool byteValue1;
   float floatValue2;
   int32_t child;
@@ -44,7 +44,7 @@ void CutScene_Update(CutScene * c)
   localVar_344 = 0.0;
   localVar_340 = (float)*(int32_t *)(count + 100) / (float)_globalData_00a76c54;
   EditCamera_GetType();
-  child = Task_FindChild((Task *)(uintptr_t)(c), (uint16_t)((uint16_t)0));
+  child = Task_FindChild((Task *)(uintptr_t)(cutScene), (uint16_t)((uint16_t)0));
   if (child != 0) {
     uintValue7 = *(uint32_t *)(count + 0x6c);
     floatPtr5 = &localVar_344;

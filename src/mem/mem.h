@@ -15,7 +15,7 @@ extern "C" {
 
 uint32_t Mem_Alloc();
 void Mem_ClearMode(void);
-void Mem_Free(void * p);
+void Mem_Free(void * dataPtr);
 char Mem_GetMode(void);
 void Mem_Init(void);
 void Mem_PopMode(void);

@@ -17,6 +17,7 @@
 
 void BandFilter_NextCamera(void)
 {
+  rt_native_method_enter(0x004A28F0u, "BandFilter_NextCamera", 0u);
   if (globalData_00543d54 < 9) {
     globalData_00543d54 = globalData_00543d54 + 1;
     return;

@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Run
  * Module    : sound
- * Signature : void ConditionalSound_Run(ConditionalSound * cs)
+ * Signature : void ConditionalSound_Run(ConditionalSound * conditionalSound)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void ConditionalSound_Run(ConditionalSound * cs)
+void ConditionalSound_Run(ConditionalSound * conditionalSound)
 {
-  int32_t section = (int32_t)igi_guest_addr((const void *)(cs));
+  int32_t section = (int32_t)igi_guest_addr((const void *)(conditionalSound));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;

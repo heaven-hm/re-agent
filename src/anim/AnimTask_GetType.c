@@ -17,5 +17,6 @@
 
 uint16_t AnimTask_GetType(void)
 {
+  rt_native_method_enter(0x004F4100u, "AnimTask_GetType", 0u);
   return globalData_0054e1d8;
 }

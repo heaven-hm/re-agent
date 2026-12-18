@@ -3,7 +3,7 @@
  *
  * Name      : Fence_DrawIcon
  * Module    : world
- * Signature : void Fence_DrawIcon(Fence * f, Task ** arg2)
+ * Signature : void Fence_DrawIcon(Fence * fence, Task ** taskPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "world.h"
 
-void Fence_DrawIcon(Fence * f, Task ** arg2)
+void Fence_DrawIcon(Fence * fence, Task ** taskPtr)
 {
-  uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
-  int32_t * human = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00440230u, "Fence_DrawIcon", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fence)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(taskPtr)));
+  uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fence)))));
+  int32_t * human = (int32_t *)igi_ptr((uintptr_t)(taskPtr));
   StatusScreen_DrawActionIcon(((StatusScreen *)igi_ptr((uintptr_t)((*human)))), ((void *)igi_ptr((uintptr_t)((*human + 0x47c)))));
   return;
 

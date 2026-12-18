@@ -17,5 +17,6 @@
 
 uint32_t Debug_Log(void)
 {
+  rt_native_method_enter(0x004C1780u, "Debug_Log", 0u);
   return 0;
 }

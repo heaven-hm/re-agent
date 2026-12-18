@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_InputHandler
  * Module    : human
- * Signature : void SoldierRPG_InputHandler(Soldier * h, SoldierInputMsg * msg)
+ * Signature : void SoldierRPG_InputHandler(Soldier * soldier, SoldierInputMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void SoldierRPG_InputHandler(Soldier * h, SoldierInputMsg * msg)
+void SoldierRPG_InputHandler(Soldier * soldier, SoldierInputMsg * msg)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
   int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t intValue1;
   uint32_t * uintPtr2;

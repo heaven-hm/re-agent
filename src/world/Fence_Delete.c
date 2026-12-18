@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Delete
  * Module    : world
- * Signature : void Fence_Delete(Fence * f)
+ * Signature : void Fence_Delete(Fence * fence)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "world.h"
 
-void Fence_Delete(Fence * f)
+void Fence_Delete(Fence * fence)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fence)))));
   uint32_t taskList0;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)((f)))));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)((fence)))));
   taskList0 = Game_GetTaskList1();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)((f)))));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList0)))))))), ((void *)igi_ptr((uintptr_t)((fence)))));
   taskList0 = Game_GetWorld(filePtr);
   DynCube_Remove(taskList0);
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((filePtr + 0x120)))));

@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Control
  * Module    : vehicle
- * Signature : void Heli_Control(Heli * h, ControlArg * arg2)
+ * Signature : void Heli_Control(Heli * heli, ControlArg * controlArg)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Heli_Control(Heli * h, ControlArg * arg2)
+void Heli_Control(Heli * heli, ControlArg * controlArg)
 {
-  double handle = (double)igi_guest_addr((const void *)(h));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  double handle = (double)igi_guest_addr((const void *)(heli));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(controlArg));
   float * floatPtr1;
   float floatValue2;
   int32_t * ptrVal3;

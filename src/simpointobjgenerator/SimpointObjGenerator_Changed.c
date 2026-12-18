@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjGenerator_Changed
  * Module    : simpointobjgenerator
- * Signature : void SimpointObjGenerator_Changed(SimpointObjGenerator * g)
+ * Signature : void SimpointObjGenerator_Changed(SimpointObjGenerator * simpointObjGenerator)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "simpointobjgenerator.h"
 
-void SimpointObjGenerator_Changed(SimpointObjGenerator * g)
+void SimpointObjGenerator_Changed(SimpointObjGenerator * simpointObjGenerator)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(simpointObjGenerator));
   char * charPtr1;
   char charValue2;
   int32_t find;

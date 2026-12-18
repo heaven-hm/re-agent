@@ -17,6 +17,7 @@
 
 void AlarmControl_GetParams(void * task, void ** outParams)
 {
+  rt_native_method_enter(0x004409E0u, "AlarmControl_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outParams)));
   uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
   (void)task;
   *out = globalData_0057c168;

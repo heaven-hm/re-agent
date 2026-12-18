@@ -17,6 +17,7 @@
 
 void ComputerMap_ResetZoom(void)
 {
+  rt_native_method_enter(0x0046AB40u, "ComputerMap_ResetZoom", 0u);
   globalData_005bdda0 = 0;
   return;
 

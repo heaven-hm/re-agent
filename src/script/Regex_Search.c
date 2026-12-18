@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Search
  * Module    : script
- * Signature : int Regex_Search(int * arg1, int * arg2, int * arg3, const char * str, RegexState * arg5, const char * arg6, int arg7)
+ * Signature : int Regex_Search(int * intPtr, int * intPtr2, int * intPtr3, const char * str, RegexState * regexState, const char * text2, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "script.h"
 
-int Regex_Search(int * arg1, int * arg2, int * arg3, const char * str, RegexState * arg5, const char * arg6, int arg7)
+int Regex_Search(int * intPtr, int * intPtr2, int * intPtr3, const char * str, RegexState * regexState, const char * text2, int intValue)
 {
-  int32_t * start = (int32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * end = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  uint32_t groups = (uint32_t)igi_guest_addr((const void *)(arg3));
+  int32_t * start = (int32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t * end = (uint32_t *)igi_ptr((uintptr_t)(intPtr2));
+  uint32_t groups = (uint32_t)igi_guest_addr((const void *)(intPtr3));
   char * text = (char *)igi_ptr((uintptr_t)(str));
-  uint32_t prog = (uint32_t)igi_guest_addr((const void *)(arg5));
-  uint32_t classes = (uint32_t)igi_guest_addr((const void *)(arg6));
-  uint32_t nocase = (uint32_t)(arg7);
+  uint32_t prog = (uint32_t)igi_guest_addr((const void *)(regexState));
+  uint32_t classes = (uint32_t)igi_guest_addr((const void *)(text2));
+  uint32_t nocase = (uint32_t)(intValue);
   char charValue1;
   uint32_t uintValue2;
   int32_t intValue3;

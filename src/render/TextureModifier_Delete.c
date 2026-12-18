@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Delete
  * Module    : render
- * Signature : void TextureModifier_Delete(TextureModifier * tm)
+ * Signature : void TextureModifier_Delete(TextureModifier * textureModifier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void TextureModifier_Delete(TextureModifier * tm)
+void TextureModifier_Delete(TextureModifier * textureModifier)
 {
-  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tm)))));
+  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textureModifier)))));
   int32_t intValue1;
   int32_t intValue2;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindWeapon
  * Module    : qtask
- * Signature : void * Task_FindWeapon(void * arg1, int id)
+ * Signature : void * Task_FindWeapon(void * dataPtr, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void * Task_FindWeapon(void * arg1, int id)
+void * Task_FindWeapon(void * dataPtr, int intValue)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t itemId = (int32_t)(id);
+  int32_t task = (int32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t itemId = (int32_t)(intValue);
   int32_t * ptrVal1;
   int32_t * ptrVal2;
 

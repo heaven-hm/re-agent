@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Create
  * Module    : menu
- * Signature : void TypeWriterBox_Create(TypeWriterBox * tw, void * arg2)
+ * Signature : void TypeWriterBox_Create(TypeWriterBox * typeWriterBox, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Create(TypeWriterBox * tw, void * arg2)
+void TypeWriterBox_Create(TypeWriterBox * typeWriterBox, void * dataPtr)
 {
-  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(tw));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(typeWriterBox));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t type;
 
   type = MenuWindow_GetType();

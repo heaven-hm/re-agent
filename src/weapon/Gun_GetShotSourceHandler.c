@@ -3,7 +3,7 @@
  *
  * Name      : Gun_GetShotSourceHandler
  * Module    : weapon
- * Signature : void Gun_GetShotSourceHandler(Gun * g, void ** arg2)
+ * Signature : void Gun_GetShotSourceHandler(Gun * gun, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Gun_GetShotSourceHandler(Gun * g, void ** arg2)
+void Gun_GetShotSourceHandler(Gun * gun, void ** dataPtr)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = **((uint32_t **)igi_ptr((uintptr_t)((group + 0x130))));
   out[1] = group + 0x178;
   return;

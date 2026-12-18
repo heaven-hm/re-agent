@@ -23,6 +23,7 @@
 
 void LensflareItem_Changed(LensflareItem * item)
 {
+  rt_native_method_enter(0x00520E80u, "LensflareItem_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(item)));
   GuestLensflareItem *self = (GuestLensflareItem *)igi_ptr((uintptr_t)(item));
   int32_t index = self->textureIndex;
   uint32_t texture = 0;

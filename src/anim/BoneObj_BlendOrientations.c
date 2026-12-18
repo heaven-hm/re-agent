@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_BlendOrientations
  * Module    : anim
- * Signature : int BoneObj_BlendOrientations(Quat * arg1, int t0, Quat * q0, int t1, Quat * q1, float w)
+ * Signature : int BoneObj_BlendOrientations(Quat * quat, int intValue, Quat * quat2, int intValue2, Quat * quat3, float floatValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-int BoneObj_BlendOrientations(Quat * arg1, int t0, Quat * q0, int t1, Quat * q1, float w)
+int BoneObj_BlendOrientations(Quat * quat, int intValue, Quat * quat2, int intValue2, Quat * quat3, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  int32_t time0 = (int32_t)(t0);
-  float * quat0 = (float *)igi_ptr((uintptr_t)(q0));
-  int32_t time1 = (int32_t)(t1);
-  float * quat1 = (float *)igi_ptr((uintptr_t)(q1));
-  uint32_t weight = (uint32_t)(w);
+  float * out = (float *)igi_ptr((uintptr_t)(quat));
+  int32_t time0 = (int32_t)(intValue);
+  float * quat0 = (float *)igi_ptr((uintptr_t)(quat2));
+  int32_t time1 = (int32_t)(intValue2);
+  float * quat1 = (float *)igi_ptr((uintptr_t)(quat3));
+  uint32_t weight = (uint32_t)(floatValue);
   float floatValue1;
   float floatValue2;
   float floatValue3;

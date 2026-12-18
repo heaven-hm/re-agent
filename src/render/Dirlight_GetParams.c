@@ -17,6 +17,7 @@
 
 void Dirlight_GetParams(Dirlight * dirlight, void ** outParams)
 {
+  rt_native_method_enter(0x00527260u, "Dirlight_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dirlight)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outParams)));
   uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
   (void)dirlight;
   *out = globalData_00a83d30;

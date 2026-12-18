@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Unzoom
  * Module    : mp
- * Signature : void Mp5sd_Unzoom(ZoomGun * g)
+ * Signature : void Mp5sd_Unzoom(ZoomGun * zoomGun)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "mp.h"
 
-void Mp5sd_Unzoom(ZoomGun * g)
+void Mp5sd_Unzoom(ZoomGun * zoomGun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(zoomGun));
   uint16_t type;
   int32_t deselectEvent;
 

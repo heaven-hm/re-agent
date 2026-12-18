@@ -17,5 +17,6 @@
 
 uint8_t PhysicsObjType_GetSizeEvent(void)
 {
+  rt_native_method_enter(0x004EE0F0u, "PhysicsObjType_GetSizeEvent", 0u);
   return globalData_0054dc31;
 }

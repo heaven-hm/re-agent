@@ -17,6 +17,7 @@
 
 void Door_AIGraphHandler(void * task, char * message)
 {
+  rt_native_method_enter(0x004464B0u, "Door_AIGraphHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(message)));
   char *data = (char *)igi_ptr((uintptr_t)(message));
   (void)task;
   data[0] = data[8] == '\0';

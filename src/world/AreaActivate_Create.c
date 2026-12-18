@@ -18,6 +18,7 @@
 
 void AreaActivate_Create(AreaActivate * area)
 {
+  rt_native_method_enter(0x005049D0u, "AreaActivate_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(area)));
   GuestAreaActivate *self = (GuestAreaActivate *)igi_ptr((uintptr_t)(area));
   self->registered = 0;
   self->nActive = 0;

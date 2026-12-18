@@ -18,6 +18,7 @@
 
 void Human_FirstPersonHandler(Human * human, int * message)
 {
+  rt_native_method_enter(0x00460090u, "Human_FirstPersonHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(message)));
   GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
   int32_t *msg = (int32_t *)igi_ptr((uintptr_t)(message));
   GuestHumanView *view = (GuestHumanView *)igi_ptr(self->view);

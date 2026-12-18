@@ -17,6 +17,7 @@
 
 void Display_NextFrame(void)
 {
+  rt_native_method_enter(0x00491D00u, "Display_NextFrame", 0u);
   Display_SwapBuffers();
   Display_Clear();
   Frame_Reset();

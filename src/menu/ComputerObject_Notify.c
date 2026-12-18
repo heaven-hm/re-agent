@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_Notify
  * Module    : menu
- * Signature : void ComputerObject_Notify(ObjList * l)
+ * Signature : void ComputerObject_Notify(ObjList * objList)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerObject_Notify(ObjList * l)
+void ComputerObject_Notify(ObjList * objList)
 {
-  int32_t * length = (int32_t *)igi_ptr((uintptr_t)(l));
+  int32_t * length = (int32_t *)igi_ptr((uintptr_t)(objList));
   int32_t intValue1;
   uint32_t event2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Config_GetActivePlayerProfileIndex
  * Module    : config
- * Signature : ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * arg1)
+ * Signature : ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * scriptValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "config.h"
 
-ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * arg1)
+ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * scriptValue)
 {
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(scriptValue));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t aiStack_18 [2];

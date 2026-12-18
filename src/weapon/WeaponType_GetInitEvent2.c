@@ -17,5 +17,6 @@
 
 uint8_t WeaponType_GetInitEvent2(void)
 {
+  rt_native_method_enter(0x00413B40u, "WeaponType_GetInitEvent2", 0u);
   return (uint8_t)globalData_005391b0;
 }

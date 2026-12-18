@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ReadModelArg
  * Module    : vehicle
- * Signature : void Missile_ReadModelArg(Task * t, void ** msg)
+ * Signature : void Missile_ReadModelArg(Task * task2, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-void Missile_ReadModelArg(Task * t, void ** msg)
+void Missile_ReadModelArg(Task * task2, void ** msg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x004298E0u, "Missile_ReadModelArg", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   Script_GetArgString(message[1],message[2],*message,0x10);
   message[2] = message[2] + 1;

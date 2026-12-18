@@ -3,7 +3,7 @@
  *
  * Name      : AIView_GetPitch
  * Module    : ai
- * Signature : long double AIView_GetPitch(AIView * v)
+ * Signature : long double AIView_GetPitch(AIView * aiView)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-long double AIView_GetPitch(AIView * v)
+long double AIView_GetPitch(AIView * aiView)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(aiView));
   float floatValue1;
   float floatValue2;
   float floatValue3;

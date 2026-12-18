@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponDisabledRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponDisabledRun(HumanPlayerSM * sm, HumanPlayer * h)
+ * Signature : void HumanPlayer_WeaponDisabledRun(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponDisabledRun(HumanPlayerSM * sm, HumanPlayer * h)
+void HumanPlayer_WeaponDisabledRun(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
   uint32_t uintValue1;
   CodePointer * charPtr2;
 

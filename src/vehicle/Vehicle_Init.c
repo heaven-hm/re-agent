@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_Init
  * Module    : vehicle
- * Signature : void Vehicle_Init(Vehicle * v)
+ * Signature : void Vehicle_Init(Vehicle * vehicle)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-void Vehicle_Init(Vehicle * v)
+void Vehicle_Init(Vehicle * vehicle)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  rt_native_method_enter(0x004F4680u, "Vehicle_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle)))));
   PhysicsObj_Init(((PhysObj *)igi_ptr((uintptr_t)((vector)))));
   Vehicle_NewParts(((Vehicle *)igi_ptr((uintptr_t)((vector)))));
   *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x724)))) = 0;

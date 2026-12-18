@@ -3,7 +3,7 @@
  *
  * Name      : FireBall_Draw
  * Module    : misc
- * Signature : void FireBall_Draw(FireBall * fb)
+ * Signature : void FireBall_Draw(FireBall * fireBall)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void FireBall_Draw(FireBall * fb)
+void FireBall_Draw(FireBall * fireBall)
 {
-  double factorB = (double)igi_guest_addr((const void *)(fb));
+  double factorB = (double)igi_guest_addr((const void *)(fireBall));
   int32_t * ptrVal1;
   float floatValue2;
   uint32_t event2;

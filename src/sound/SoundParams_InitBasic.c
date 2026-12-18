@@ -18,6 +18,7 @@
 
 void SoundParams_InitBasic(SoundParams * params)
 {
+  rt_native_method_enter(0x004974E0u, "SoundParams_InitBasic", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(params)));
   GuestSoundParams *self = (GuestSoundParams *)igi_ptr((uintptr_t)(params));
   self->minDist[0] = 0;
   self->minDist[1] = 0;

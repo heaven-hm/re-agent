@@ -3,7 +3,7 @@
  *
  * Name      : Car_Drive
  * Module    : vehicle
- * Signature : void Car_Drive(Car * o)
+ * Signature : void Car_Drive(Car * car)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Car_Drive(Car * o)
+void Car_Drive(Car * car)
 {
-  uint32_t object = (uint32_t)igi_guest_addr((const void *)(o));
+  uint32_t object = (uint32_t)igi_guest_addr((const void *)(car));
   float floatValue1;
   int32_t * ptrVal2;
   int32_t intValue3;

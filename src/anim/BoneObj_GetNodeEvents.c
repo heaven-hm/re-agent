@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetNodeEvents
  * Module    : anim
- * Signature : int BoneObj_GetNodeEvents(BoneEvent * ev, int n, Bone * arg3, BlendNode * arg4)
+ * Signature : int BoneObj_GetNodeEvents(BoneEvent * boneEvent, int intValue, Bone * bone2, BlendNode * blendNode)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-int BoneObj_GetNodeEvents(BoneEvent * ev, int n, Bone * arg3, BlendNode * arg4)
+int BoneObj_GetNodeEvents(BoneEvent * boneEvent, int intValue, Bone * bone2, BlendNode * blendNode)
 {
-  uint32_t eventId = (uint32_t)igi_guest_addr((const void *)(ev));
-  uint32_t num = (uint32_t)(n);
-  int32_t bone = (int32_t)igi_guest_addr((const void *)(arg3));
-  int32_t node = (int32_t)igi_guest_addr((const void *)(arg4));
+  uint32_t eventId = (uint32_t)igi_guest_addr((const void *)(boneEvent));
+  uint32_t num = (uint32_t)(intValue);
+  int32_t bone = (int32_t)igi_guest_addr((const void *)(bone2));
+  int32_t node = (int32_t)igi_guest_addr((const void *)(blendNode));
   int32_t * ptrVal1;
   int32_t * ptrVal2;
   int32_t intValue3;

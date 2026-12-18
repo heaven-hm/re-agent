@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_UseHandler
  * Module    : camera
- * Signature : void BinocularOverlay_UseHandler(BinocularOverlay * o, WeaponUseMsg * msg)
+ * Signature : void BinocularOverlay_UseHandler(BinocularOverlay * binocularOverlay, WeaponUseMsg * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_UseHandler(BinocularOverlay * o, WeaponUseMsg * msg)
+void BinocularOverlay_UseHandler(BinocularOverlay * binocularOverlay, WeaponUseMsg * msg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(binocularOverlay));
   int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t intValue1;
   int32_t intValue2;

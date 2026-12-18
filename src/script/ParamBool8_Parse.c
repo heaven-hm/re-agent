@@ -3,7 +3,7 @@
  *
  * Name      : ParamBool8_Parse
  * Module    : script
- * Signature : void ParamBool8_Parse(char * arg1, ParamCursor * c)
+ * Signature : void ParamBool8_Parse(char * text, ParamCursor * paramCursor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "script.h"
 
-void ParamBool8_Parse(char * arg1, ParamCursor * c)
+void ParamBool8_Parse(char * text, ParamCursor * paramCursor)
 {
-  uint8_t * field = (uint8_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  rt_native_method_enter(0x004F0500u, "ParamBool8_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramCursor)));
+  uint8_t * field = (uint8_t *)igi_ptr((uintptr_t)(text));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   uint8_t argInt;
 
   ParamCursor_Need(((ParamCursor *)igi_ptr((uintptr_t)((count)))), (int)(1));

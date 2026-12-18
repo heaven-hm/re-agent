@@ -3,7 +3,7 @@
  *
  * Name      : AIEvent_GetPos
  * Module    : ai
- * Signature : void AIEvent_GetPos(Vec3d * arg1)
+ * Signature : void AIEvent_GetPos(Vec3d * vec3D)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AIEvent_GetPos(Vec3d * arg1)
+void AIEvent_GetPos(Vec3d * vec3D)
 {
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(vec3D));
   int32_t intValue1;
   int32_t * ptrVal2;
 

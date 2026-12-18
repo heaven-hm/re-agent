@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_Scan
  * Module    : qtask
- * Signature : int QvmLex_Scan(QvmToken * arg1, QvmLexer * arg2)
+ * Signature : int QvmLex_Scan(QvmToken * qvmToken, QvmLexer * qvmLexer)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-int QvmLex_Scan(QvmToken * arg1, QvmLexer * arg2)
+int QvmLex_Scan(QvmToken * qvmToken, QvmLexer * qvmLexer)
 {
-  int32_t tok = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t * lex = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t tok = (int32_t)igi_guest_addr((const void *)(qvmToken));
+  int32_t * lex = (int32_t *)igi_ptr((uintptr_t)(qvmLexer));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t uintValue3;

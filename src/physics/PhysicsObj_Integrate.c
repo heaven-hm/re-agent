@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Integrate
  * Module    : physics
- * Signature : int PhysicsObj_Integrate(PhysObj * o, float arg2, float arg3, float arg4)
+ * Signature : int PhysicsObj_Integrate(PhysObj * physObj, float floatValue, float floatValue2, float floatValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "physics.h"
 
-int PhysicsObj_Integrate(PhysObj * o, float arg2, float arg3, float arg4)
+int PhysicsObj_Integrate(PhysObj * physObj, float floatValue, float floatValue2, float floatValue3)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  double push = (double)(arg2);
-  double damp = (double)(arg3);
-  double spinDamp = (double)(arg4);
+  int32_t object = (int32_t)igi_guest_addr((const void *)(physObj));
+  double push = (double)(floatValue);
+  double damp = (double)(floatValue2);
+  double spinDamp = (double)(floatValue3);
   int32_t intValue1;
   uint32_t uintValue2;
   float localVar_18;

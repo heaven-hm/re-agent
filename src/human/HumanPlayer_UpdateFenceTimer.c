@@ -18,6 +18,7 @@
 
 void HumanPlayer_UpdateFenceTimer(HumanPlayer * human)
 {
+  rt_native_method_enter(0x004113C0u, "HumanPlayer_UpdateFenceTimer", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)));
   GuestHumanPlayer *self = (GuestHumanPlayer *)igi_ptr((uintptr_t)(human));
   if (self->fenceTimer != 0) {
     self->fenceTimer = self->fenceTimer - 1;

@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Delete
  * Module    : editvariable
- * Signature : void EditVariable_Delete(EditVariable * v)
+ * Signature : void EditVariable_Delete(EditVariable * editVariable)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "editvariable.h"
 
-void EditVariable_Delete(EditVariable * v)
+void EditVariable_Delete(EditVariable * editVariable)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(editVariable));
   int32_t deactivateEvent;
 
   Task_GetId((Task *)(uintptr_t)(vector));

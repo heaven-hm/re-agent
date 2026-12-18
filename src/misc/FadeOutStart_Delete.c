@@ -3,7 +3,7 @@
  *
  * Name      : FadeOutStart_Delete
  * Module    : misc
- * Signature : void FadeOutStart_Delete(FadeOut * f)
+ * Signature : void FadeOutStart_Delete(FadeOut * fadeOut)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "misc.h"
 
-void FadeOutStart_Delete(FadeOut * f)
+void FadeOutStart_Delete(FadeOut * fadeOut)
 {
-  uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
+  rt_native_method_enter(0x004E93A0u, "FadeOutStart_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fadeOut)));
+  uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fadeOut)))));
   FadeOut_FreeScene(((FadeOut *)igi_ptr((uintptr_t)((filePtr)))));
   return;
 

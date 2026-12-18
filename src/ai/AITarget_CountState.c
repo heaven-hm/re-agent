@@ -18,6 +18,7 @@
 
 int AITarget_CountState(AITarget * target, int state)
 {
+  rt_native_method_enter(0x00451270u, "AITarget_CountState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(target)), (uint64_t)(uint32_t)(state));
   GuestAITarget *self = (GuestAITarget *)igi_ptr((uintptr_t)(target));
   int32_t matches = 0;
 

@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_ParamsChanged
  * Module    : globallight
- * Signature : void GlobalLight_ParamsChanged(GlobalLight * g)
+ * Signature : void GlobalLight_ParamsChanged(GlobalLight * globalLight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "globallight.h"
 
-void GlobalLight_ParamsChanged(GlobalLight * g)
+void GlobalLight_ParamsChanged(GlobalLight * globalLight)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(globalLight));
   uint32_t next;
   uint32_t uintValue2;
   uint32_t inEDX;

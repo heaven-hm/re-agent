@@ -3,7 +3,7 @@
  *
  * Name      : ComputerTextItem_Delete
  * Module    : menu
- * Signature : void ComputerTextItem_Delete(ComputerTextItem * it)
+ * Signature : void ComputerTextItem_Delete(ComputerTextItem * computerTextItem)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerTextItem_Delete(ComputerTextItem * it)
+void ComputerTextItem_Delete(ComputerTextItem * computerTextItem)
 {
-  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
+  rt_native_method_enter(0x0046B880u, "ComputerTextItem_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerTextItem)));
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerTextItem)))));
   Text_Free(((Text *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((item + 0x78)))))))));
   return;
 

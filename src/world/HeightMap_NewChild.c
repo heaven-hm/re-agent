@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_NewChild
  * Module    : world
- * Signature : HeightMap * HeightMap_NewChild(Task * arg1, HeightMap * hm, Vec3d * arg3)
+ * Signature : HeightMap * HeightMap_NewChild(Task * task, HeightMap * heightMap, Vec3d * vec3D)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "world.h"
 
-HeightMap * HeightMap_NewChild(Task * arg1, HeightMap * hm, Vec3d * arg3)
+HeightMap * HeightMap_NewChild(Task * task, HeightMap * heightMap, Vec3d * vec3D)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
-  uint32_t * place = (uint32_t *)igi_ptr((uintptr_t)(arg3));
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(task));
+  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(heightMap));
+  uint32_t * place = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
   char mode;
   uint16_t extraOutVar;
   int32_t intValue2;

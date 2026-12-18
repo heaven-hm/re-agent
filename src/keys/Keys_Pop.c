@@ -17,6 +17,7 @@
 
 int Keys_Pop(void)
 {
+  rt_native_method_enter(0x0048A8D0u, "Keys_Pop", 0u);
   uint32_t uintValue1;
 
   uintValue1 = 0;

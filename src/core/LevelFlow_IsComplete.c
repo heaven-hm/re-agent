@@ -18,6 +18,7 @@
 
 char LevelFlow_IsComplete(void)
 {
+  rt_native_method_enter(0x00489450u, "LevelFlow_IsComplete", 0u);
   GuestLevelFlow *flow = (GuestLevelFlow *)igi_ptr((uintptr_t)globalData_00bc2360);
   return (char)flow->isComplete;
 }

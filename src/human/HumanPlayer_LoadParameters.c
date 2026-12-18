@@ -17,6 +17,7 @@
 
 void HumanPlayer_LoadParameters(void)
 {
+  rt_native_method_enter(0x004137A0u, "HumanPlayer_LoadParameters", 0u);
   int32_t intValue1;
 
   intValue1 = Script_Load(((const char *)igi_ptr((uintptr_t)((string_LOCAL_humanplayer_humanplayer_qs_00539188)))));

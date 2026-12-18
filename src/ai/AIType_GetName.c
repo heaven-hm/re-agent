@@ -19,6 +19,7 @@
 
 const char * AIType_GetName(int type)
 {
+  rt_native_method_enter(0x00452910u, "AIType_GetName", 1u, (uint64_t)(uint32_t)(type));
   uint32_t nameAddress = *((uint32_t *)igi_ptr((uintptr_t)(AI_TYPE_NAME_TABLE_BASE + (uint32_t)type * 4u)));
   return (const char *)igi_ptr((uintptr_t)(nameAddress));
 

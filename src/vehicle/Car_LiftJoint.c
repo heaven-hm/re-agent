@@ -3,7 +3,7 @@
  *
  * Name      : Car_LiftJoint
  * Module    : vehicle
- * Signature : void Car_LiftJoint(Car * c, int arg2, float arg3, float arg4)
+ * Signature : void Car_LiftJoint(Car * car, int intValue, float floatValue, float floatValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "vehicle.h"
 
-void Car_LiftJoint(Car * c, int arg2, float arg3, float arg4)
+void Car_LiftJoint(Car * car, int intValue, float floatValue, float floatValue2)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  int32_t joint = (int32_t)(arg2);
-  double amount = (double)(arg3);
-  double max = (double)(arg4);
+  int32_t count = (int32_t)igi_guest_addr((const void *)(car));
+  int32_t joint = (int32_t)(intValue);
+  double amount = (double)(floatValue);
+  double max = (double)(floatValue2);
   int32_t entryOffset;
   int32_t intValue2;
   float floatValue3;

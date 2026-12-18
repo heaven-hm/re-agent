@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_Next
  * Module    : chunk
- * Signature : Chunk * Chunk_Next(Chunk * c)
+ * Signature : Chunk * Chunk_Next(Chunk * chunk)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,11 +16,12 @@
 #include "chunk.h"
 #include "../us_guest_types.h"
 
-Chunk * Chunk_Next(Chunk * c)
+Chunk * Chunk_Next(Chunk * chunk)
 {
-  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(c));
+  rt_native_method_enter(0x004B7470u, "Chunk_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(chunk)));
+  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(chunk));
   if (self == 0 || self->next == 0) {
     return 0;
   }
-  return (Chunk *)((char *)self + (int32_t)self->next);
+  return (Chunk *)(((char *)igi_ptr((uintptr_t)(self))) + (int32_t)self->next);
 }

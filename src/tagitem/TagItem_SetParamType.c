@@ -18,6 +18,7 @@
 
 void TagItem_SetParamType(TagItem * tagItem, void * paramType)
 {
+  rt_native_method_enter(0x004FEAC0u, "TagItem_SetParamType", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tagItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramType)));
   GuestTagItem *self = (GuestTagItem *)igi_ptr((uintptr_t)(tagItem));
   uint32_t type = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(paramType))));
   self->paramType = type;

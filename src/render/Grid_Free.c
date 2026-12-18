@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Free
  * Module    : render
- * Signature : void Grid_Free(Grid * g)
+ * Signature : void Grid_Free(Grid * grid)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "render.h"
 
-void Grid_Free(Grid * g)
+void Grid_Free(Grid * grid)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  rt_native_method_enter(0x004B76D0u, "Grid_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grid)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((group + 0xc)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0xc)))) = 0;
   Mem_Free(((void *)igi_ptr((uintptr_t)((group)))));

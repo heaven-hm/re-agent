@@ -18,6 +18,7 @@
 
 char Game_IsPaused(void)
 {
+  rt_native_method_enter(0x00416D50u, "Game_IsPaused", 0u);
   GuestGame *game = (GuestGame *)igi_ptr((uintptr_t)globalData_0057babc);
   return (char)game->paused;
 }

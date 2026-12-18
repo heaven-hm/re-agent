@@ -3,7 +3,7 @@
  *
  * Name      : List_InsertBefore
  * Module    : list
- * Signature : void List_InsertBefore(Node * pos, Node * arg2)
+ * Signature : void List_InsertBefore(Node * pos, Node * node2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "list.h"
 
-void List_InsertBefore(Node * pos, Node * arg2)
+void List_InsertBefore(Node * pos, Node * node2)
 {
   int32_t position = (int32_t)igi_guest_addr((const void *)(pos));
-  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(node2));
   **((uint32_t **)igi_ptr((uintptr_t)((position + 4)))) = node;
   node[1] = *((int32_t *)igi_ptr((uintptr_t)((position + 4))));
   *((int32_t **)igi_ptr((uintptr_t)((position + 4)))) = node;

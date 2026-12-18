@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_New
  * Module    : fx
- * Signature : BandFilter * BandFilter_New(void * arg1, float arg2, float r, float g, float b, int arg6, int arg7, float arg8)
+ * Signature : BandFilter * BandFilter_New(void * dataPtr, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue, int intValue3, float floatValue5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "fx.h"
 
-BandFilter * BandFilter_New(void * arg1, float arg2, float r, float g, float b, int arg6, int arg7, float arg8)
+BandFilter * BandFilter_New(void * dataPtr, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue, int intValue3, float floatValue5)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t depth = (uint32_t)(arg2);
-  double result = (double)(r);
-  double group = (double)(g);
-  double valueB = (double)(b);
-  uint32_t period = (uint32_t)(arg6);
-  uint32_t interval = (uint32_t)(arg7);
-  uint32_t maxLevel = (uint32_t)(arg8);
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t depth = (uint32_t)(floatValue);
+  double result = (double)(floatValue2);
+  double group = (double)(floatValue3);
+  double valueB = (double)(floatValue4);
+  uint32_t period = (uint32_t)(intValue);
+  uint32_t interval = (uint32_t)(intValue3);
+  uint32_t maxLevel = (uint32_t)(floatValue5);
   char mode;
   int32_t intValue2;
   uint32_t uintValue3;

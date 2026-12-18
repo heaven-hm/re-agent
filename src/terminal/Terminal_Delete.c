@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_Delete
  * Module    : terminal
- * Signature : void Terminal_Delete(Terminal * t)
+ * Signature : void Terminal_Delete(Terminal * terminal)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "terminal.h"
 
-void Terminal_Delete(Terminal * t)
+void Terminal_Delete(Terminal * terminal)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terminal));
   uint32_t taskList0;
   uint32_t type;
   int32_t deactivateEvent;
 
   taskList0 = Game_GetTaskList0();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(t));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList0)), (void *)(uintptr_t)(terminal));
   type = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(task);
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(task));

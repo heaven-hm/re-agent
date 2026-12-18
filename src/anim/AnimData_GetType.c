@@ -17,5 +17,6 @@
 
 uint32_t AnimData_GetType(void)
 {
+  rt_native_method_enter(0x004F40F0u, "AnimData_GetType", 0u);
   return globalData_0054e1e4;
 }

@@ -17,5 +17,6 @@
 
 uint16_t GuardGenerator_GetType(void)
 {
+  rt_native_method_enter(0x00488610u, "GuardGenerator_GetType", 0u);
   return globalData_00541094;
 }

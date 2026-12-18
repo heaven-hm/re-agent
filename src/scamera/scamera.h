@@ -13,19 +13,19 @@
 extern "C" {
 #endif
 
-void SCamera_AddSymbols(SCamera * c);
+void SCamera_AddSymbols(SCamera * sCamera);
 void SCamera_Close(void);
-void SCamera_Create(SCamera * c);
-void SCamera_Delete(SCamera * c);
-void SCamera_GetDetectInfo(SCamera * c, char * arg2);
+void SCamera_Create(SCamera * sCamera);
+void SCamera_Delete(SCamera * sCamera);
+void SCamera_GetDetectInfo(SCamera * sCamera, char * text);
 int SCamera_GetDetectMask(void);
-void SCamera_GetParams(Task * t, void ** arg2);
+void SCamera_GetParams(Task * task2, void ** dataPtr);
 void SCamera_Open(void);
-void SCamera_ParamsChanged(SCamera * c, char * arg2);
-void SCamera_RemoveSymbols(SCamera * c);
-void SCamera_Run(SCamera * c);
-void SCamera_WorldAdd(SCamera * c, void ** arg2);
-void SCamera_WorldRemove(RigidDynCubeObj * o, void ** arg2);
+void SCamera_ParamsChanged(SCamera * sCamera, char * text);
+void SCamera_RemoveSymbols(SCamera * sCamera);
+void SCamera_Run(SCamera * sCamera);
+void SCamera_WorldAdd(SCamera * sCamera, void ** dataPtr);
+void SCamera_WorldRemove(RigidDynCubeObj * rigidDynCubeObj, void ** dataPtr);
 #ifdef __cplusplus
 }
 #endif

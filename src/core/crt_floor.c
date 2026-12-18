@@ -3,7 +3,7 @@
  *
  * Name      : crt_floor
  * Module    : core
- * Signature : double crt_floor(double x)
+ * Signature : double crt_floor(double doubleValue)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-double crt_floor(double x)
+double crt_floor(double doubleValue)
 {
-  double param1 = (double)(x);
+  double param1 = (double)(doubleValue);
   double doubleValue1;
   uint32_t uintValue2;
   int32_t intValue3;

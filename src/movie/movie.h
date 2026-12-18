@@ -13,21 +13,21 @@
 extern "C" {
 #endif
 
-void Movie_AddSubtitle(Movie * m, MovieSubtitleDef * arg2);
+void Movie_AddSubtitle(Movie * movie, MovieSubtitleDef * movieSubtitleDef);
 uint32_t Movie_BlitFrame();
-void Movie_Close(Movie * m);
-char Movie_Draw(Movie * m);
-char Movie_InitVideo(Movie * m);
+void Movie_Close(Movie * movie);
+char Movie_Draw(Movie * movie);
+char Movie_InitVideo(Movie * movie);
 uint32_t Movie_IsPlaying();
-void Movie_LayoutSubtitle(Movie * m, MovieSubtitle * arg2);
+void Movie_LayoutSubtitle(Movie * movie, MovieSubtitle * movieSubtitle);
 bool Movie_LoadSubtitles();
 uint32_t * Movie_Open();
-char Movie_OpenFile(Movie * m, const char * arg2);
-char Movie_OpenSound(Movie * m, const char * arg2);
+char Movie_OpenFile(Movie * movie, const char * text);
+char Movie_OpenSound(Movie * movie, const char * text);
 uint32_t Movie_ReadFrame();
-void Movie_SetFont(Movie * m, int arg2, const char * arg3);
+void Movie_SetFont(Movie * movie, int intValue, const char * text);
 void Movie_Shutdown(void);
-char Movie_Update(Movie * m);
+char Movie_Update(Movie * movie);
 uint32_t Movie_WinProcCB();
 
 #ifdef __cplusplus

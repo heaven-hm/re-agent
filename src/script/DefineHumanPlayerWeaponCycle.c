@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerWeaponCycle
  * Module    : script
- * Signature : ScriptValue * DefineHumanPlayerWeaponCycle(ScriptValue * ret, void * arg2, int * arg3)
+ * Signature : ScriptValue * DefineHumanPlayerWeaponCycle(ScriptValue * ret, void * dataPtr, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-ScriptValue * DefineHumanPlayerWeaponCycle(ScriptValue * ret, void * arg2, int * arg3)
+ScriptValue * DefineHumanPlayerWeaponCycle(ScriptValue * ret, void * dataPtr, int * intPtr)
 {
   uint32_t * resultOut = (uint32_t *)igi_ptr((uintptr_t)(ret));
-  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg2));
-  int32_t * args = (int32_t *)igi_ptr((uintptr_t)(arg3));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t * args = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   uint32_t argInt;
   int32_t intValue2;
   int32_t intValue3;

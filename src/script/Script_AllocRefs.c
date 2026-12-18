@@ -3,7 +3,7 @@
  *
  * Name      : Script_AllocRefs
  * Module    : script
- * Signature : void Script_AllocRefs(int arg1)
+ * Signature : void Script_AllocRefs(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void Script_AllocRefs(int arg1)
+void Script_AllocRefs(int intValue)
 {
-  int32_t count = (int32_t)(arg1);
+  int32_t count = (int32_t)(intValue);
   uint32_t * alloc;
   uint32_t * uintPtr2;
 

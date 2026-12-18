@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Init
  * Module    : fx
- * Signature : void WaterMesh_Init(WaterMesh * w)
+ * Signature : void WaterMesh_Init(WaterMesh * waterMesh)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void WaterMesh_Init(WaterMesh * w)
+void WaterMesh_Init(WaterMesh * waterMesh)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waterMesh));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t intValue3;

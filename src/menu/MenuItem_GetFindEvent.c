@@ -17,5 +17,6 @@
 
 uint8_t MenuItem_GetFindEvent(void)
 {
+  rt_native_method_enter(0x00505C50u, "MenuItem_GetFindEvent", 0u);
   return globalData_0054e71e;
 }

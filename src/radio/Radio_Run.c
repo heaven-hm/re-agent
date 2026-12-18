@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Run
  * Module    : radio
- * Signature : void Radio_Run(Radio * r)
+ * Signature : void Radio_Run(Radio * radio)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "radio.h"
 
-void Radio_Run(Radio * r)
+void Radio_Run(Radio * radio)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(radio));
   char charValue1;
   int32_t * ptrVal2;
   char expr;

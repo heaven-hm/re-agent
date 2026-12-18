@@ -17,6 +17,7 @@
 
 uint32_t Regex_Next(int32_t param1, int32_t param2, int32_t param3)
 {
+  rt_native_method_enter(0x004B07A0u, "Regex_Next", 3u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)(param2), (uint64_t)(uint32_t)(param3));
   if (param2 < 0) {
     return 0xffffffff;
   }

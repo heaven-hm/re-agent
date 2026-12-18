@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Get
  * Module    : menu
- * Signature : Objective * ComputerObjective_Get(int i)
+ * Signature : Objective * ComputerObjective_Get(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-Objective * ComputerObjective_Get(int i)
+Objective * ComputerObjective_Get(int intValue)
 {
-  int32_t index = (int32_t)(i);
+  rt_native_method_enter(0x00467590u, "ComputerObjective_Get", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t index = (int32_t)(intValue);
   if (globalData_005bdc78 == 0) {
     return ((Objective *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }

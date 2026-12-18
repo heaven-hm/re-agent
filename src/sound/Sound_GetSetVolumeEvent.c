@@ -17,6 +17,7 @@
 
 uint8_t Sound_GetSetVolumeEvent(void)
 {
+  rt_native_method_enter(0x004E6690u, "Sound_GetSetVolumeEvent", 0u);
   if (gSoundSetVolumeEvent == 0xFF) {
     gSoundSetVolumeEvent = (uint8_t)TaskEvent_Alloc(0);
   }

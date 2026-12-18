@@ -3,7 +3,7 @@
  *
  * Name      : Scene_Free
  * Module    : render
- * Signature : void Scene_Free(Scene * s)
+ * Signature : void Scene_Free(Scene * scene)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "render.h"
 
-void Scene_Free(Scene * s)
+void Scene_Free(Scene * scene)
 {
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x004975F0u, "Scene_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scene)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scene)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((text + 0x48)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x48)))) = 0;
   Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((text + 0x44)))))))));

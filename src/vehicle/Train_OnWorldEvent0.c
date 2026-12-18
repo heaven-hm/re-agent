@@ -3,7 +3,7 @@
  *
  * Name      : Train_OnWorldEvent0
  * Module    : vehicle
- * Signature : void Train_OnWorldEvent0(Train * t, void * arg2)
+ * Signature : void Train_OnWorldEvent0(Train * train, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Train_OnWorldEvent0(Train * t, void * arg2)
+void Train_OnWorldEvent0(Train * train, void * dataPtr)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(train));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t event0;
   uint32_t type;
 

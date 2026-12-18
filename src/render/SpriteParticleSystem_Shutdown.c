@@ -17,6 +17,7 @@
 
 void SpriteParticleSystem_Shutdown(void)
 {
+  rt_native_method_enter(0x005311C0u, "SpriteParticleSystem_Shutdown", 0u);
   TaskType_Free((uint16_t)(globalData_00a84608));
   _globalData_00a84610 = 0;
   return;

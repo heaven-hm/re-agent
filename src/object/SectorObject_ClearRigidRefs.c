@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_ClearRigidRefs
  * Module    : object
- * Signature : void SectorObject_ClearRigidRefs(Task * t)
+ * Signature : void SectorObject_ClearRigidRefs(Task * task2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void SectorObject_ClearRigidRefs(Task * t)
+void SectorObject_ClearRigidRefs(Task * task2)
 {
-  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(t));
+  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(task2));
   int32_t * ptrVal1;
   char charValue2;
   uint32_t type;

@@ -17,6 +17,7 @@
 
 uint32_t Display_AddSetModeCallback(uint32_t callback)
 {
-  Display_AddCallback(callback, (int32_t *)(&globalData_00bcadec));
+  rt_native_method_enter(0x00491630u, "Display_AddSetModeCallback", 1u, (uint64_t)(uint32_t)(callback));
+  Display_AddCallback(callback, ((void *)igi_ptr((uintptr_t)((int32_t *)&globalData_00bcadec))));
   return 0;
 }

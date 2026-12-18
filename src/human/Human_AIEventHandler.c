@@ -3,7 +3,7 @@
  *
  * Name      : Human_AIEventHandler
  * Module    : human
- * Signature : void Human_AIEventHandler(Human * h, Human ** msg)
+ * Signature : void Human_AIEventHandler(Human * human2, Human ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_AIEventHandler(Human * h, Human ** msg)
+void Human_AIEventHandler(Human * human2, Human ** msg)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t * ptrVal1;
   uint32_t eventSlot;

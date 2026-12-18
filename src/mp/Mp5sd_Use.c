@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Use
  * Module    : mp
- * Signature : void Mp5sd_Use(ZoomGun * g, WeaponUseMsg * msg)
+ * Signature : void Mp5sd_Use(ZoomGun * zoomGun, WeaponUseMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "mp.h"
 
-void Mp5sd_Use(ZoomGun * g, WeaponUseMsg * msg)
+void Mp5sd_Use(ZoomGun * zoomGun, WeaponUseMsg * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(zoomGun));
   double message = (double)igi_guest_addr((const void *)(msg));
   float floatValue1;
   float floatValue2;

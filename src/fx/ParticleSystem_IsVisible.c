@@ -3,7 +3,7 @@
  *
  * Name      : ParticleSystem_IsVisible
  * Module    : fx
- * Signature : int ParticleSystem_IsVisible(const Vec3d * p, float arg2)
+ * Signature : int ParticleSystem_IsVisible(const Vec3d * vec3D, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-int ParticleSystem_IsVisible(const Vec3d * p, float arg2)
+int ParticleSystem_IsVisible(const Vec3d * vec3D, float floatValue)
 {
-  double * param = (double *)igi_ptr((uintptr_t)(p));
-  double radius = (double)(arg2);
+  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
+  double radius = (double)(floatValue);
   float floatValue1;
   float floatValue2;
   float floatValue3;

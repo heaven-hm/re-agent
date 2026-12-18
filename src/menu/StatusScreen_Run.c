@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Run
  * Module    : menu
- * Signature : void StatusScreen_Run(StatusScreen * s)
+ * Signature : void StatusScreen_Run(StatusScreen * statusScreen)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void StatusScreen_Run(StatusScreen * s)
+void StatusScreen_Run(StatusScreen * statusScreen)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(statusScreen));
   int32_t * ptrVal1;
   float floatValue2;
   uint32_t uintValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_Render
  * Module    : handicamfilter
- * Signature : void HandiCamFilter_Render(HandiCamFilter * t)
+ * Signature : void HandiCamFilter_Render(HandiCamFilter * handiCamFilter)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "handicamfilter.h"
 
-void HandiCamFilter_Render(HandiCamFilter * t)
+void HandiCamFilter_Render(HandiCamFilter * handiCamFilter)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(handiCamFilter));
   float floatValue1;
   float floatValue2;
   float floatValue3;

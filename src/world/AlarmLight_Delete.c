@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Delete
  * Module    : world
- * Signature : void AlarmLight_Delete(AlarmLight * al)
+ * Signature : void AlarmLight_Delete(AlarmLight * alarmLight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "world.h"
 
-void AlarmLight_Delete(AlarmLight * al)
+void AlarmLight_Delete(AlarmLight * alarmLight)
 {
-  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(al));
+  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(alarmLight));
   uint32_t taskList3;
   int32_t deactivateEvent;
 
   taskList3 = Game_GetTaskList3();
-  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(al));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(alarmLight));
   VarString_Free((VarString *)(uintptr_t)(alphaAngle + 0x1a4));
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(alphaAngle));
   if (-1 < deactivateEvent) {

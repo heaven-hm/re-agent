@@ -17,6 +17,7 @@
 
 uint8_t Sound_GetSetPitchEvent(void)
 {
+  rt_native_method_enter(0x004E66B0u, "Sound_GetSetPitchEvent", 0u);
   if (gSoundSetPitchEvent == 0xFF) {
     gSoundSetPitchEvent = (uint8_t)TaskEvent_Alloc(0);
   }

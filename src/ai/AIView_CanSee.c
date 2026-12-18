@@ -3,7 +3,7 @@
  *
  * Name      : AIView_CanSee
  * Module    : ai
- * Signature : char AIView_CanSee(AIView * v, const Vec3d * pos, char arg3)
+ * Signature : char AIView_CanSee(AIView * aiView, const Vec3d * pos, char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "ai.h"
 
-char AIView_CanSee(AIView * v, const Vec3d * pos, char arg3)
+char AIView_CanSee(AIView * aiView, const Vec3d * pos, char character)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(aiView));
   double * position = (double *)igi_ptr((uintptr_t)(pos));
-  int32_t alarm = (int32_t)(arg3);
+  int32_t alarm = (int32_t)(character);
   float floatValue1;
   double doubleValue2;
   double doubleValue3;

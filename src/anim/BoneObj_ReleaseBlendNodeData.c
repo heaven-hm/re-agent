@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_ReleaseBlendNodeData
  * Module    : anim
- * Signature : void BoneObj_ReleaseBlendNodeData(BlendNode * arg1)
+ * Signature : void BoneObj_ReleaseBlendNodeData(BlendNode * blendNode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void BoneObj_ReleaseBlendNodeData(BlendNode * arg1)
+void BoneObj_ReleaseBlendNodeData(BlendNode * blendNode)
 {
-  int32_t node = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t node = (int32_t)igi_guest_addr((const void *)(blendNode));
   Task_Nothing(node);
   if (*(CodePointer **)(node + 0x10) != (CodePointer *)0x0) {
     (**(CodePointer **)(node + 0x10))(*(uint32_t *)(node + 0x18));

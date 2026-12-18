@@ -17,6 +17,7 @@
 
 uint8_t Sound_GetNameEvent(void)
 {
+  rt_native_method_enter(0x004E6650u, "Sound_GetNameEvent", 0u);
   if (gSoundNameEvent == 0xFF) {
     gSoundNameEvent = (uint8_t)TaskEvent_Alloc(0);
   }

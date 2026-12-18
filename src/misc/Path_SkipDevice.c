@@ -3,7 +3,7 @@
  *
  * Name      : Path_SkipDevice
  * Module    : misc
- * Signature : const char * Path_SkipDevice(const char * arg1)
+ * Signature : const char * Path_SkipDevice(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-const char * Path_SkipDevice(const char * arg1)
+const char * Path_SkipDevice(const char * text)
 {
-  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   Path_CopyNoDevice(((char *)igi_ptr((uintptr_t)((0)))), (int)(0), ((const char *)igi_ptr((uintptr_t)((path)))));
   return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 

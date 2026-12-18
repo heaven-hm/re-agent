@@ -3,7 +3,7 @@
  *
  * Name      : Profile_AdvanceMission
  * Module    : core
- * Signature : void Profile_AdvanceMission(int arg1)
+ * Signature : void Profile_AdvanceMission(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "core.h"
 
-void Profile_AdvanceMission(int arg1)
+void Profile_AdvanceMission(int intValue)
 {
-  int32_t mission = (int32_t)(arg1);
+  rt_native_method_enter(0x00406340u, "Profile_AdvanceMission", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t mission = (int32_t)(intValue);
   int32_t first;
   int32_t find;
   int32_t active;

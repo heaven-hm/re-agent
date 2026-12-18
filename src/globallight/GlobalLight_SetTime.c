@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_SetTime
  * Module    : globallight
- * Signature : void GlobalLight_SetTime(float arg1)
+ * Signature : void GlobalLight_SetTime(float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "globallight.h"
 
-void GlobalLight_SetTime(float arg1)
+void GlobalLight_SetTime(float floatValue)
 {
-  double time = (double)(arg1);
+  double time = (double)(floatValue);
   if ((globalData_00a8437c != 0) && (time != *(float *)(globalData_00a8437c + 0x194))) {
     *(float *)(globalData_00a8437c + 0x194) = time;
     GlobalLight_Apply((GlobalLight *)(uintptr_t)(globalData_00a8437c));

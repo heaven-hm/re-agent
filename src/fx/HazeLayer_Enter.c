@@ -18,6 +18,7 @@
 
 void HazeLayer_Enter(HazeLayer * layer)
 {
+  rt_native_method_enter(0x004DA270u, "HazeLayer_Enter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(layer)));
   GuestHazeLayer *self = (GuestHazeLayer *)igi_ptr((uintptr_t)(layer));
   uint32_t layerAddress = igi_guest_addr(self);
   if (self->visible == 0) {

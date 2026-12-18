@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Deactivate
  * Module    : world
- * Signature : void Elevator_Deactivate(Elevator * e)
+ * Signature : void Elevator_Deactivate(Elevator * elevator)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Elevator_Deactivate(Elevator * e)
+void Elevator_Deactivate(Elevator * elevator)
 {
-  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(elevator));
   int32_t intValue1;
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];

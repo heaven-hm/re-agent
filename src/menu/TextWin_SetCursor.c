@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_SetCursor
  * Module    : menu
- * Signature : void TextWin_SetCursor(TextWin * w, int x, int y)
+ * Signature : void TextWin_SetCursor(TextWin * textWin, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "menu.h"
 
-void TextWin_SetCursor(TextWin * w, int x, int y)
+void TextWin_SetCursor(TextWin * textWin, int intValue, int intValue2)
 {
-  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
-  uint32_t coordX = (uint32_t)(x);
-  uint32_t coordY = (uint32_t)(y);
+  rt_native_method_enter(0x004E75C0u, "TextWin_SetCursor", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textWin)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textWin)))));
+  uint32_t coordX = (uint32_t)(intValue);
+  uint32_t coordY = (uint32_t)(intValue2);
   *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x18)))) = coordX;
   *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x1c)))) = coordY;
   return;

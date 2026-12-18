@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_AddTrailPoly
  * Module    : weapon
- * Signature : void GunShot_AddTrailPoly(GunShot * s, int i, float a0, float a1, float r0, float g0, float b0, float r1, float g1, float b1, int arg11)
+ * Signature : void GunShot_AddTrailPoly(GunShot * gunShot, int intValue, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "weapon.h"
 
-void GunShot_AddTrailPoly(GunShot * s, int i, float a0, float a1, float r0, float g0, float b0, float r1, float g1, float b1, int arg11)
+void GunShot_AddTrailPoly(GunShot * gunShot, int intValue, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, int intValue2)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t index = (int32_t)(i);
-  uint32_t argValue0 = (uint32_t)(a0);
-  uint32_t argValue1 = (uint32_t)(a1);
-  uint32_t row0 = (uint32_t)(r0);
-  uint32_t group0 = (uint32_t)(g0);
-  uint32_t vecB0 = (uint32_t)(b0);
-  uint32_t row1 = (uint32_t)(r1);
-  uint32_t group1 = (uint32_t)(g1);
-  uint32_t vecB1 = (uint32_t)(b1);
-  double * front = (double *)igi_ptr((uintptr_t)(arg11));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(gunShot));
+  int32_t index = (int32_t)(intValue);
+  uint32_t argValue0 = (uint32_t)(floatValue);
+  uint32_t argValue1 = (uint32_t)(floatValue2);
+  uint32_t row0 = (uint32_t)(floatValue3);
+  uint32_t group0 = (uint32_t)(floatValue4);
+  uint32_t vecB0 = (uint32_t)(floatValue5);
+  uint32_t row1 = (uint32_t)(floatValue6);
+  uint32_t group1 = (uint32_t)(floatValue7);
+  uint32_t vecB1 = (uint32_t)(floatValue8);
+  double * front = (double *)igi_ptr((uintptr_t)(intValue2));
   float floatValue1;
   double * doublePtr2;
   int32_t intValue3;

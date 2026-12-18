@@ -3,7 +3,7 @@
  *
  * Name      : Train_Place
  * Module    : vehicle
- * Signature : void Train_Place(Train * t, int arg2)
+ * Signature : void Train_Place(Train * train, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Train_Place(Train * t, int arg2)
+void Train_Place(Train * train, int intValue)
 {
-  double task = (double)igi_guest_addr((const void *)(t));
-  int32_t quiet = (int32_t)(arg2);
+  double task = (double)igi_guest_addr((const void *)(train));
+  int32_t quiet = (int32_t)(intValue);
   float floatValue1;
   int32_t * ptrVal2;
   char charValue3;

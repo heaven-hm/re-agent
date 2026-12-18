@@ -3,7 +3,7 @@
  *
  * Name      : Block_Free
  * Module    : misc
- * Signature : void Block_Free(Block * b)
+ * Signature : void Block_Free(Block * block)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Block_Free(Block * b)
+void Block_Free(Block * block)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(block));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_WriteOpcode
  * Module    : script
- * Signature : void QscGen_WriteOpcode(int op, void * f)
+ * Signature : void QscGen_WriteOpcode(int intValue, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void QscGen_WriteOpcode(int op, void * f)
+void QscGen_WriteOpcode(int intValue, void * dataPtr)
 {
-  int32_t opcode = (int32_t)(op);
-  uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
+  int32_t opcode = (int32_t)(intValue);
+  uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   File_Write(((void *)igi_ptr((uintptr_t)(filePtr))),&globalData_00a43ee0 + opcode * 5,0x13);
   return;
 

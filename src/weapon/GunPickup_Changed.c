@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_Changed
  * Module    : weapon
- * Signature : void GunPickup_Changed(GunPickup * t)
+ * Signature : void GunPickup_Changed(GunPickup * gunPickup)
  * Evidence  : CFG gate PASS, structural score 0.545, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void GunPickup_Changed(GunPickup * t)
+void GunPickup_Changed(GunPickup * gunPickup)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(gunPickup));
   float floatValue1;
   uint32_t world;
   int32_t find;

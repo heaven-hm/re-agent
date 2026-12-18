@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_ForwardEvent9
  * Module    : vehicle
- * Signature : void Rotor_ForwardEvent9(Part * o, void * arg2)
+ * Signature : void Rotor_ForwardEvent9(Part * part, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Rotor_ForwardEvent9(Part * o, void * arg2)
+void Rotor_ForwardEvent9(Part * part, void * dataPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(part));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t intValue1;
   uint32_t event9;
 

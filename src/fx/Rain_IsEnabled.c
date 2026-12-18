@@ -17,6 +17,7 @@
 
 int Rain_IsEnabled(void)
 {
+  rt_native_method_enter(0x00499FE0u, "Rain_IsEnabled", 0u);
   return (int)(globalData_00543c58);
 
 }

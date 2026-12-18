@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_DeAllocPalette
  * Module    : render
- * Signature : void OffscreenBuffer_DeAllocPalette(Palette * p)
+ * Signature : void OffscreenBuffer_DeAllocPalette(Palette * palette2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-void OffscreenBuffer_DeAllocPalette(Palette * p)
+void OffscreenBuffer_DeAllocPalette(Palette *palette2)
 {
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
-  *(uint8_t *)((int32_t)&globalData_00a7cec4 + *((int32_t *)igi_ptr((uintptr_t)((param + 4)))) + 3) = 0;
-  return;
+  rt_native_method_enter(0x0050BF10u, "OffscreenBuffer_DeAllocPalette", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(palette2)));
+  GuestPalette *palette = (GuestPalette *)igi_ptr((uintptr_t)palette2);
+  uint32_t slotAddress = US_PALETTE_SLOTS_BASE + palette->slot - 1u;
+  uint8_t *slot = (uint8_t *)igi_ptr((uintptr_t)slotAddress);
 
+  *slot = 0;
 }

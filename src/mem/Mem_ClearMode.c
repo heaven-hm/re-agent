@@ -17,6 +17,7 @@
 
 void Mem_ClearMode(void)
 {
+  rt_native_method_enter(0x004B0D50u, "Mem_ClearMode", 0u);
   globalData_009422fd = 0;
   return;
 

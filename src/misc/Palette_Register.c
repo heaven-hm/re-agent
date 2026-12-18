@@ -17,6 +17,7 @@
 
 void Palette_Register(void)
 {
+  rt_native_method_enter(0x004B7C80u, "Palette_Register", 0u);
   globalData_00a84a48 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_AllocPalette_0054720c)))));
   globalData_00a84a40 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_DeAllocPalette_005471fc)))));
   globalData_00a84a44 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_DownloadPalette_005471ec)))));

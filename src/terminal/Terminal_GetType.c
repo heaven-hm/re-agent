@@ -17,5 +17,6 @@
 
 uint16_t Terminal_GetType(void)
 {
+  rt_native_method_enter(0x00443E80u, "Terminal_GetType", 0u);
   return globalData_0053c680;
 }

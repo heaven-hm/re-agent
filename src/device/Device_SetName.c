@@ -3,7 +3,7 @@
  *
  * Name      : Device_SetName
  * Module    : device
- * Signature : void Device_SetName(int arg1, const char * arg2)
+ * Signature : void Device_SetName(int intValue, const char * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "device.h"
 
-void Device_SetName(int arg1, const char * arg2)
+void Device_SetName(int intValue, const char * text)
 {
-  int32_t device = (int32_t)(arg1);
-  char * name = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t device = (int32_t)(intValue);
+  char * name = (char *)igi_ptr((uintptr_t)(text));
   char charValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;

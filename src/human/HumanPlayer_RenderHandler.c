@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_RenderHandler
  * Module    : human
- * Signature : void HumanPlayer_RenderHandler(HumanPlayer * h, void * arg2)
+ * Signature : void HumanPlayer_RenderHandler(HumanPlayer * humanPlayer, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.471, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_RenderHandler(HumanPlayer * h, void * arg2)
+void HumanPlayer_RenderHandler(HumanPlayer * humanPlayer, void * dataPtr)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   float floatValue1;
   float floatValue2;
   float floatValue3;

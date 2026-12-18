@@ -3,7 +3,7 @@
  *
  * Name      : Missile_SteerHind
  * Module    : vehicle
- * Signature : void Missile_SteerHind(Missile * m)
+ * Signature : void Missile_SteerHind(Missile * missile)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Missile_SteerHind(Missile * m)
+void Missile_SteerHind(Missile * missile)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(missile));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

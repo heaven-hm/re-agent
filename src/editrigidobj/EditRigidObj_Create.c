@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Create
  * Module    : editrigidobj
- * Signature : void EditRigidObj_Create(EditRigidObj * o)
+ * Signature : void EditRigidObj_Create(EditRigidObj * editRigidObj)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "editrigidobj.h"
 
-void EditRigidObj_Create(EditRigidObj * o)
+void EditRigidObj_Create(EditRigidObj * editRigidObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(editRigidObj));
   float floatValue1;
   uint32_t position;
   long double radius;

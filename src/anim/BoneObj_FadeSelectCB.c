@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FadeSelectCB
  * Module    : anim
- * Signature : int BoneObj_FadeSelectCB(Fade * f)
+ * Signature : int BoneObj_FadeSelectCB(Fade * fade)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-int BoneObj_FadeSelectCB(Fade * f)
+int BoneObj_FadeSelectCB(Fade * fade)
 {
-  float * filePtr = (float *)igi_ptr((uintptr_t)(f));
+  float * filePtr = (float *)igi_ptr((uintptr_t)(fade));
   float floatValue1;
 
   floatValue1 = *filePtr + 1.0;

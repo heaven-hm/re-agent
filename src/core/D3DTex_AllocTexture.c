@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_AllocTexture
  * Module    : core
- * Signature : void D3DTex_AllocTexture(TextureDesc * d)
+ * Signature : void D3DTex_AllocTexture(TextureDesc * textureDesc)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void D3DTex_AllocTexture(TextureDesc * d)
+void D3DTex_AllocTexture(TextureDesc * textureDesc)
 {
-  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(textureDesc));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

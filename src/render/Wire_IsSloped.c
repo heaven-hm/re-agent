@@ -3,7 +3,7 @@
  *
  * Name      : Wire_IsSloped
  * Module    : render
- * Signature : char Wire_IsSloped(Wire * w)
+ * Signature : char Wire_IsSloped(Wire * wire)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-char Wire_IsSloped(Wire * w)
+char Wire_IsSloped(Wire * wire)
 {
-  double weight = (double)igi_guest_addr((const void *)(w));
+  double weight = (double)igi_guest_addr((const void *)(wire));
   uint16_t extraOutVar;
   uint3 uintValue1;
   uint8_t localVar_30 [4];

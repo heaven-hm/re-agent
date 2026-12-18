@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_Free
  * Module    : vehicle
- * Signature : void Vehicle_Free(Vehicle * v)
+ * Signature : void Vehicle_Free(Vehicle * vehicle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-void Vehicle_Free(Vehicle * v)
+void Vehicle_Free(Vehicle * vehicle)
 {
-  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  rt_native_method_enter(0x004F4640u, "Vehicle_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)));
+  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle)))));
   Vehicle_DeleteParts(((Vehicle *)igi_ptr((uintptr_t)((vector)))));
   PhysicsObj_Free(((PhysObj *)igi_ptr((uintptr_t)((vector)))));
   return;

@@ -17,6 +17,7 @@
 
 void Palette_Unregister(void)
 {
+  rt_native_method_enter(0x004B7CC0u, "Palette_Unregister", 0u);
   RenderMode_DeleteMethod((int)(globalData_00a84a48));
   RenderMode_DeleteMethod((int)(globalData_00a84a40));
   RenderMode_DeleteMethod((int)(globalData_00a84a44));

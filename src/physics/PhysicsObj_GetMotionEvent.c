@@ -17,5 +17,6 @@
 
 uint8_t PhysicsObj_GetMotionEvent(void)
 {
+  rt_native_method_enter(0x004FC850u, "PhysicsObj_GetMotionEvent", 0u);
   return globalData_0054e4cd;
 }

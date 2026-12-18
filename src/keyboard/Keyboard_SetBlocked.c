@@ -3,7 +3,7 @@
  *
  * Name      : Keyboard_SetBlocked
  * Module    : keyboard
- * Signature : void Keyboard_SetBlocked(char on)
+ * Signature : void Keyboard_SetBlocked(char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "keyboard.h"
 
-void Keyboard_SetBlocked(char on)
+void Keyboard_SetBlocked(char character)
 {
-  uint32_t enabled = (uint32_t)(on);
+  uint32_t enabled = (uint32_t)(character);
   globalData_00c28c60 = enabled;
   return;
 

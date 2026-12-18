@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_RemoveHuman
  * Module    : human
- * Signature : void HumanCamera_RemoveHuman(Task * h)
+ * Signature : void HumanCamera_RemoveHuman(Task * task)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanCamera_RemoveHuman(Task * h)
+void HumanCamera_RemoveHuman(Task * task)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(task));
   uint32_t * uintPtr1;
   int32_t intValue2;
 

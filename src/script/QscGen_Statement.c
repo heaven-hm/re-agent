@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Statement
  * Module    : script
- * Signature : void QscGen_Statement(void * f, Block * b)
+ * Signature : void QscGen_Statement(void * dataPtr, Block * block)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void QscGen_Statement(void * f, Block * b)
+void QscGen_Statement(void * dataPtr, Block * block)
 {
-  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
-  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(b));
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(block));
   int32_t * ptrVal1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

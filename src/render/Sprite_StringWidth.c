@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_StringWidth
  * Module    : render
- * Signature : int Sprite_StringWidth(Sprite * s, const char * arg2)
+ * Signature : int Sprite_StringWidth(Sprite * sprite, const char * text3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-int Sprite_StringWidth(Sprite * s, const char * arg2)
+int Sprite_StringWidth(Sprite * sprite, const char * text3)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  char * text2 = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(sprite));
+  char * text2 = (char *)igi_ptr((uintptr_t)(text3));
   char charValue1;
   char * charPtr2;
   uint8_t get;

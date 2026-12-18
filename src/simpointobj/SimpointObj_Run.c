@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObj_Run
  * Module    : simpointobj
- * Signature : void SimpointObj_Run(SimpointObj * o)
+ * Signature : void SimpointObj_Run(SimpointObj * simpointObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "simpointobj.h"
 
-void SimpointObj_Run(SimpointObj * o)
+void SimpointObj_Run(SimpointObj * simpointObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(simpointObj));
   if (*(int32_t *)(object + 0xfc) < 1) {
     Task_Delete((Task *)(uintptr_t)(object));
     return;

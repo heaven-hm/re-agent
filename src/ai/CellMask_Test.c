@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Test
  * Module    : ai
- * Signature : int CellMask_Test(CellMask * mask, int x, int y)
+ * Signature : int CellMask_Test(CellMask * mask, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,11 +16,12 @@
 #include "ai.h"
 #include "../us_guest_types.h"
 
-int CellMask_Test(CellMask * mask, int x, int y)
+int CellMask_Test(CellMask * mask, int intValue, int intValue2)
 {
+  rt_native_method_enter(0x004E5580u, "CellMask_Test", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mask)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   GuestCellMask *self = (GuestCellMask *)igi_ptr((uintptr_t)(mask));
-  uint32_t coordX = (uint32_t)(x);
-  int32_t coordY = (int32_t)(y);
+  uint32_t coordX = (uint32_t)(intValue);
+  int32_t coordY = (int32_t)(intValue2);
   uint32_t shift = (uint32_t)(self->shift & 0x1f);
   uint32_t byteOffset = (uint32_t)(((uint32_t)(coordY << shift) + (coordX & 0xfffffff8u)) >> 3);
   uint8_t byteValue = self->bits[byteOffset];

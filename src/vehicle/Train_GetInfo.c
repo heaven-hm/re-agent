@@ -3,7 +3,7 @@
  *
  * Name      : Train_GetInfo
  * Module    : vehicle
- * Signature : void Train_GetInfo(Train * t, char * arg2)
+ * Signature : void Train_GetInfo(Train * train, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Train_GetInfo(Train * t, char * arg2)
+void Train_GetInfo(Train * train, char * text)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(train));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(text));
   float floatValue1;
   char * charPtr2;
   int32_t intValue3;

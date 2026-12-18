@@ -17,6 +17,7 @@
 
 uint32_t Vehicle_DeleteHandler(void)
 {
+  rt_native_method_enter(0x004F4170u, "Vehicle_DeleteHandler", 0u);
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_Vehicle_delete_handler_must_be_o_0054e230)))));
   do {
                     // WARNING: Do nothing block with infinite loop

@@ -18,10 +18,11 @@
 
 void * ModelLod_GetAttach(ModelLod * lod, int index)
 {
+  rt_native_method_enter(0x004D0CF0u, "ModelLod_GetAttach", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lod)), (uint64_t)(uint32_t)(index));
   GuestModelLod *self = (GuestModelLod *)igi_ptr((uintptr_t)(lod));
   GuestMesh *mesh = (GuestMesh *)igi_ptr(self->mesh);
   GuestMeshHeader *header = (GuestMeshHeader *)igi_ptr(mesh->header);
   uint8_t *attach = (uint8_t *)igi_ptr(header->attach);
-  return (void *)(attach + (uint32_t)index * 0x44u);
+  return ((void *)igi_ptr((uintptr_t)((attach + (uint32_t)index * 0x44u))));
 
 }

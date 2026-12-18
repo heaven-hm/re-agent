@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_Fill
  * Module    : discardterrainarea
- * Signature : void DiscardTerrainArea_Fill(DiscardTerrainArea * a, int arg2, int arg3, const Vec3d * arg4)
+ * Signature : void DiscardTerrainArea_Fill(DiscardTerrainArea * discardTerrainArea, int intValue, int intValue2, const Vec3d * vec3D)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "discardterrainarea.h"
 
-void DiscardTerrainArea_Fill(DiscardTerrainArea * a, int arg2, int arg3, const Vec3d * arg4)
+void DiscardTerrainArea_Fill(DiscardTerrainArea * discardTerrainArea, int intValue, int intValue2, const Vec3d * vec3D)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
-  int32_t depth = (int32_t)(arg2);
-  int32_t size = (int32_t)(arg3);
-  uint32_t * center = (uint32_t *)igi_ptr((uintptr_t)(arg4));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(discardTerrainArea));
+  int32_t depth = (int32_t)(intValue);
+  int32_t size = (int32_t)(intValue2);
+  uint32_t * center = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

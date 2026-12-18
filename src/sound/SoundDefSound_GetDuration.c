@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_GetDuration
  * Module    : sound
- * Signature : void SoundDefSound_GetDuration(SoundDefSound * s, int * arg2)
+ * Signature : void SoundDefSound_GetDuration(SoundDefSound * soundDefSound, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefSound_GetDuration(SoundDefSound * s, int * arg2)
+void SoundDefSound_GetDuration(SoundDefSound * soundDefSound, int * intPtr)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(soundDefSound));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t rate;
   long double duration;
   int32_t stackInt_8;

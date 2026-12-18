@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_HasKiller
  * Module    : human
- * Signature : int HumanCamera_HasKiller(HumanCamera * c)
+ * Signature : int HumanCamera_HasKiller(HumanCamera * humanCamera)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-int HumanCamera_HasKiller(HumanCamera * c)
+int HumanCamera_HasKiller(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
   int32_t intValue1;
   int32_t * ptrVal2;
   char charValue3;

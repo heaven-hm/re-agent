@@ -3,7 +3,7 @@
  *
  * Name      : Mesh_Free
  * Module    : render
- * Signature : void Mesh_Free(Mesh * m)
+ * Signature : void Mesh_Free(Mesh * mesh)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Mesh_Free(Mesh * m)
+void Mesh_Free(Mesh * mesh)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(mesh));
   int32_t unloadMethod;
   uint32_t localVar_8;
   uint32_t localVar_4;

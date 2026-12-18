@@ -18,6 +18,7 @@
 
 void SoundDefTriggerOnce_Stop(SoundDefTriggerOnce * soundDef)
 {
+  rt_native_method_enter(0x004E9E70u, "SoundDefTriggerOnce_Stop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDef)));
   GuestSoundDefTriggerOnce *self = (GuestSoundDefTriggerOnce *)igi_ptr((uintptr_t)(soundDef));
   self->stop = 1;
   return;

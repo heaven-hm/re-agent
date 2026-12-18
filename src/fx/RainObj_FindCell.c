@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_FindCell
  * Module    : fx
- * Signature : RainCell * RainObj_FindCell(RainObj * r, const Vec3d * p)
+ * Signature : RainCell * RainObj_FindCell(RainObj * rainObj, const Vec3d * vec3D)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-RainCell * RainObj_FindCell(RainObj * r, const Vec3d * p)
+RainCell * RainObj_FindCell(RainObj * rainObj, const Vec3d * vec3D)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
-  double * param = (double *)igi_ptr((uintptr_t)(p));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(rainObj));
+  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
   float floatValue1;
   double * doublePtr2;
   int32_t intValue3;

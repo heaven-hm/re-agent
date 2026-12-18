@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_GetParamTable
  * Module    : core
- * Signature : void LevelTimer_GetParamTable(LevelTimer * t, ParamTable ** arg2)
+ * Signature : void LevelTimer_GetParamTable(LevelTimer * levelTimer, ParamTable ** paramTablePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "core.h"
 
-void LevelTimer_GetParamTable(LevelTimer * t, ParamTable ** arg2)
+void LevelTimer_GetParamTable(LevelTimer * levelTimer, ParamTable ** paramTablePtr)
 {
-  uint32_t timeValue = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x0051BE00u, "LevelTimer_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(levelTimer)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramTablePtr)));
+  uint32_t timeValue = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((levelTimer)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(paramTablePtr));
   *out = globalData_00a83778;
   return;
 

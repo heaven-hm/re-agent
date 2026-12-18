@@ -3,7 +3,7 @@
  *
  * Name      : Body_Init
  * Module    : human
- * Signature : void Body_Init(Body * b, float arg2, float x, float y, float z, int arg6)
+ * Signature : void Body_Init(Body * body, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void Body_Init(Body * b, float arg2, float x, float y, float z, int arg6)
+void Body_Init(Body * body, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue)
 {
-  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(b));
-  uint32_t mass = (uint32_t)(arg2);
-  uint32_t coordX = (uint32_t)(x);
-  uint32_t coordY = (uint32_t)(y);
-  uint32_t coordZ = (uint32_t)(z);
-  uint32_t maxForces = (uint32_t)(arg6);
+  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(body));
+  uint32_t mass = (uint32_t)(floatValue);
+  uint32_t coordX = (uint32_t)(floatValue2);
+  uint32_t coordY = (uint32_t)(floatValue3);
+  uint32_t coordZ = (uint32_t)(floatValue4);
+  uint32_t maxForces = (uint32_t)(intValue);
   Body_SetBox((Body *)(uintptr_t)(valueB), (float)(mass), (float)(coordX), (float)(coordY), (float)(coordZ));
   Body_AllocForces((Body *)(uintptr_t)(valueB), (int)(maxForces));
   return;

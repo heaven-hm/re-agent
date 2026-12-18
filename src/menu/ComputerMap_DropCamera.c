@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_DropCamera
  * Module    : menu
- * Signature : void ComputerMap_DropCamera(ComputerMap * arg1)
+ * Signature : void ComputerMap_DropCamera(ComputerMap * computerMap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerMap_DropCamera(ComputerMap * arg1)
+void ComputerMap_DropCamera(ComputerMap * computerMap)
 {
-  uint32_t map = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t map = (uint32_t)igi_guest_addr((const void *)(computerMap));
   uint32_t world;
   uint32_t localVar_78;
   uint32_t localVar_74;

@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Pop
  * Module    : script
- * Signature : int Regex_Pop(RegexFrame * arg1, int * arg2, int * arg3, int * pos, int * arg5, int * arg6)
+ * Signature : int Regex_Pop(RegexFrame * regexFrame, int * intPtr, int * intPtr2, int * pos, int * intPtr3, int * intPtr4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,15 @@
  */
 #include "script.h"
 
-int Regex_Pop(RegexFrame * arg1, int * arg2, int * arg3, int * pos, int * arg5, int * arg6)
+int Regex_Pop(RegexFrame * regexFrame, int * intPtr, int * intPtr2, int * pos, int * intPtr3, int * intPtr4)
 {
-  int32_t stack = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  int32_t * top = (int32_t *)igi_ptr((uintptr_t)(arg2));
-  uint32_t * state = (uint32_t *)igi_ptr((uintptr_t)(arg3));
+  rt_native_method_enter(0x004B0720u, "Regex_Pop", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(regexFrame)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr4)));
+  int32_t stack = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((regexFrame)))));
+  int32_t * top = (int32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t * state = (uint32_t *)igi_ptr((uintptr_t)(intPtr2));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  uint32_t * groups = (uint32_t *)igi_ptr((uintptr_t)(arg5));
-  uint32_t * depth = (uint32_t *)igi_ptr((uintptr_t)(arg6));
+  uint32_t * groups = (uint32_t *)igi_ptr((uintptr_t)(intPtr3));
+  uint32_t * depth = (uint32_t *)igi_ptr((uintptr_t)(intPtr4));
   uint32_t uintValue1;
   uint32_t uintValue2;
   uint32_t uintValue3;

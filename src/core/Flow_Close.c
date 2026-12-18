@@ -17,6 +17,7 @@
 
 void Flow_Close(void)
 {
+  rt_native_method_enter(0x004027E0u, "Flow_Close", 0u);
   TaskType_Free((uint16_t)(globalData_00567c7c));
   return;
 

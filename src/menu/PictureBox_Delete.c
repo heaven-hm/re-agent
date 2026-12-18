@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Delete
  * Module    : menu
- * Signature : void PictureBox_Delete(PictureBox * pb)
+ * Signature : void PictureBox_Delete(PictureBox * pictureBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void PictureBox_Delete(PictureBox * pb)
+void PictureBox_Delete(PictureBox * pictureBox)
 {
-  int32_t progressBar = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pb)))));
+  rt_native_method_enter(0x0041B500u, "PictureBox_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pictureBox)));
+  int32_t progressBar = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pictureBox)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((progressBar + 0x95c)))));
   VarString_Free(((VarString *)igi_ptr((uintptr_t)((progressBar + 0x9ac)))));
   return;

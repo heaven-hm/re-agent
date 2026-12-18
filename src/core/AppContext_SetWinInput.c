@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetWinInput
  * Module    : core
- * Signature : void AppContext_SetWinInput(int on)
+ * Signature : void AppContext_SetWinInput(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "core.h"
 
-void AppContext_SetWinInput(int on)
+void AppContext_SetWinInput(int intValue)
 {
-  uint32_t enabled = (uint32_t)(on);
+  rt_native_method_enter(0x0048F280u, "AppContext_SetWinInput", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t enabled = (uint32_t)(intValue);
   globalData_005c8be0 = enabled;
   return;
 

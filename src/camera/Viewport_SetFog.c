@@ -18,6 +18,7 @@
 
 void Viewport_SetFog(Viewport * view, int enabled)
 {
+  rt_native_method_enter(0x004E8270u, "Viewport_SetFog", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)), (uint64_t)(uint32_t)(enabled));
   GuestViewport *self = (GuestViewport *)igi_ptr((uintptr_t)(view));
   self->fog = enabled;
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsMagicObj_Slot12
  * Module    : physics
- * Signature : void PhysicsMagicObj_Slot12(RigidDynCubeObj * o, HitCheckArg * arg2)
+ * Signature : void PhysicsMagicObj_Slot12(RigidDynCubeObj * rigidDynCubeObj, HitCheckArg * hitCheckArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "physics.h"
 
-void PhysicsMagicObj_Slot12(RigidDynCubeObj * o, HitCheckArg * arg2)
+void PhysicsMagicObj_Slot12(RigidDynCubeObj * rigidDynCubeObj, HitCheckArg * hitCheckArg)
 {
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  uint8_t * arg = (uint8_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00504250u, "PhysicsMagicObj_Slot12", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rigidDynCubeObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(hitCheckArg)));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rigidDynCubeObj)))));
+  uint8_t * arg = (uint8_t *)igi_ptr((uintptr_t)(hitCheckArg));
   if ((object == *((int32_t *)igi_ptr((uintptr_t)((arg + 4))))) || (*((int32_t *)igi_ptr((uintptr_t)((object + 0x130)))) == *((int32_t *)igi_ptr((uintptr_t)((arg + 4)))))) {
     *arg = 0;
     return;

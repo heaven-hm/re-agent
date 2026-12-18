@@ -17,6 +17,7 @@
 
 uint32_t Level_IsRunning(void)
 {
+  rt_native_method_enter(0x004F1160u, "Level_IsRunning", 0u);
   if ((globalData_00a758be == '\0') && (globalData_00a758bd != '\0')) {
     return 0;
   }

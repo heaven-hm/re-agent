@@ -3,7 +3,7 @@
  *
  * Name      : Display_CallMethodCB
  * Module    : display
- * Signature : void Display_CallMethodCB(RenderModeInfo * arg1, int * arg2)
+ * Signature : void Display_CallMethodCB(RenderModeInfo * renderModeInfo, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "display.h"
 
-void Display_CallMethodCB(RenderModeInfo * arg1, int * arg2)
+void Display_CallMethodCB(RenderModeInfo * renderModeInfo, int * intPtr)
 {
-  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * args = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00491910u, "Display_CallMethodCB", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(renderModeInfo)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(renderModeInfo));
+  uint32_t * args = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   RenderMode_Call(*info,*args,args[1]);
   return;
 

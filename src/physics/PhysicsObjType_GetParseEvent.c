@@ -17,5 +17,6 @@
 
 uint8_t PhysicsObjType_GetParseEvent(void)
 {
+  rt_native_method_enter(0x004EE0E0u, "PhysicsObjType_GetParseEvent", 0u);
   return globalData_0054dc30;
 }

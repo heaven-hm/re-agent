@@ -3,7 +3,7 @@
  *
  * Name      : Mine_RunHandler
  * Module    : object
- * Signature : void Mine_RunHandler(Mine * m)
+ * Signature : void Mine_RunHandler(Mine * mine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void Mine_RunHandler(Mine * m)
+void Mine_RunHandler(Mine * mine)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(mine));
   uint32_t type;
 
   type = ExplodeObject_GetType();

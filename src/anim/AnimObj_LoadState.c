@@ -3,7 +3,7 @@
  *
  * Name      : AnimObj_LoadState
  * Module    : anim
- * Signature : void AnimObj_LoadState(AnimObj * o, AnimObjState ** msg)
+ * Signature : void AnimObj_LoadState(AnimObj * animObj, AnimObjState ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimObj_LoadState(AnimObj * o, AnimObjState ** msg)
+void AnimObj_LoadState(AnimObj * animObj, AnimObjState ** msg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(animObj));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   float floatValue1;
   float floatValue2;

@@ -3,7 +3,7 @@
  *
  * Name      : Level_Load
  * Module    : core
- * Signature : void Level_Load(const char * arg1, int arg2)
+ * Signature : void Level_Load(const char * text, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void Level_Load(const char * arg1, int arg2)
+void Level_Load(const char * text, int intValue)
 {
-  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t fps = (int32_t)(arg2);
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(text));
+  int32_t fps = (int32_t)(intValue);
   int32_t intValue1;
   uint32_t changedEvent;
   uint32_t inECX;

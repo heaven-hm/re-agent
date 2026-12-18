@@ -3,7 +3,7 @@
  *
  * Name      : EditorMagicObj_Create
  * Module    : editormagicobj
- * Signature : void EditorMagicObj_Create(EditorMagicObj * o, EditorMagicInit * in)
+ * Signature : void EditorMagicObj_Create(EditorMagicObj * editorMagicObj, EditorMagicInit * editorMagicInit)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "editormagicobj.h"
 
-void EditorMagicObj_Create(EditorMagicObj * o, EditorMagicInit * in)
+void EditorMagicObj_Create(EditorMagicObj * editorMagicObj, EditorMagicInit * editorMagicInit)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(in));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(editorMagicObj));
+  uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(editorMagicInit));
   float floatValue1;
   uint32_t find;
   int32_t intValue3;

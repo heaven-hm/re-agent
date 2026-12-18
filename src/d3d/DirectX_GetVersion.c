@@ -3,7 +3,7 @@
  *
  * Name      : DirectX_GetVersion
  * Module    : d3d
- * Signature : void DirectX_GetVersion(DWORD * arg1, DWORD * arg2)
+ * Signature : void DirectX_GetVersion(DWORD * dwordPtr, DWORD * dwordPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "d3d.h"
 
-void DirectX_GetVersion(DWORD * arg1, DWORD * arg2)
+void DirectX_GetVersion(DWORD * dwordPtr, DWORD * dwordPtr2)
 {
-  uint32_t * version = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * platform = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t * version = (uint32_t *)igi_ptr((uintptr_t)(dwordPtr));
+  uint32_t * platform = (uint32_t *)igi_ptr((uintptr_t)(dwordPtr2));
   uint32_t iRam00000000;
   BOOL BVar1;
   HMODULE moduleHandle;

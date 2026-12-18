@@ -17,6 +17,7 @@
 
 void Container_Shutdown(void)
 {
+  rt_native_method_enter(0x00505D30u, "Container_Shutdown", 0u);
   TaskType_Free((uint16_t)(globalData_00a7a7bc));
   return;
 

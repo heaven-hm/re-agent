@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_GetTMUs
  * Module    : core
- * Signature : void D3DTex_GetTMUs(int * arg1)
+ * Signature : void D3DTex_GetTMUs(int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void D3DTex_GetTMUs(int * arg1)
+void D3DTex_GetTMUs(int * intPtr)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   if (igi_subpiece16((const void *)&(globalData_00bcacb8), 2) < (uint16_t)globalData_00bcacb8) {
     *out = (uint32_t)igi_subpiece16((const void *)&(globalData_00bcacb8), 2);
     return;

@@ -41,6 +41,12 @@ void mem_state_restore(const void *buf);
 uint32_t scratch_alloc(uint32_t size, uint32_t align);
 uint32_t scratch_strdup(const char *s);
 
+/* Reserve/release a guest stack frame below the active function's entry esp.
+ * Recovered C functions call this instead of using host local arrays when the
+ * retail code keeps a temporary buffer on the guest stack. */
+uint32_t src_guest_stack_alloc(uint32_t size);
+void src_guest_stack_free(uint32_t size);
+
 /* General guest heap (backs HeapAlloc / VirtualAlloc / COM objects). */
 uint32_t heap_alloc(uint32_t size);
 uint32_t heap_realloc(uint32_t ptr, uint32_t size);

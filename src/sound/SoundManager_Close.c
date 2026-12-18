@@ -17,6 +17,7 @@
 
 void SoundManager_Close(void)
 {
+  rt_native_method_enter(0x0051C290u, "SoundManager_Close", 0u);
   TaskType_Free((uint16_t)(globalData_0054ee3c));
   QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a83780)))));
   return;

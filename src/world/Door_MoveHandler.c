@@ -3,7 +3,7 @@
  *
  * Name      : Door_MoveHandler
  * Module    : world
- * Signature : void Door_MoveHandler(Door * d, MoveArg * msg)
+ * Signature : void Door_MoveHandler(Door * door, MoveArg * msg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Door_MoveHandler(Door * d, MoveArg * msg)
+void Door_MoveHandler(Door * door, MoveArg * msg)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(door));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   double * doublePtr1;
   float floatValue2;

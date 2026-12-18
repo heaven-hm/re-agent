@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_NewOrientationSource
  * Module    : anim
- * Signature : BlendSource * BoneObj_NewOrientationSource(int arg1, int arg2, const Quat * q)
+ * Signature : BlendSource * BoneObj_NewOrientationSource(int intValue, int intValue2, const Quat * quat2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-BlendSource * BoneObj_NewOrientationSource(int arg1, int arg2, const Quat * q)
+BlendSource * BoneObj_NewOrientationSource(int intValue, int intValue2, const Quat * quat2)
 {
-  uint32_t bone = (uint32_t)(arg1);
-  uint32_t mode = (uint32_t)(arg2);
-  uint32_t quat = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((q)))));
+  uint32_t bone = (uint32_t)(intValue);
+  uint32_t mode = (uint32_t)(intValue2);
+  uint32_t quat = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((quat2)))));
   uint32_t allocBlendSource;
   uint32_t allocOrientation;
 

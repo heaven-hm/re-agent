@@ -3,7 +3,7 @@
  *
  * Name      : Script_RealValue
  * Module    : script
- * Signature : ScriptValue * Script_RealValue(ScriptValue * arg1, double * arg2)
+ * Signature : ScriptValue * Script_RealValue(ScriptValue * scriptValue, double * doublePtr)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-ScriptValue * Script_RealValue(ScriptValue * arg1, double * arg2)
+ScriptValue * Script_RealValue(ScriptValue * scriptValue, double * doublePtr)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  double * var = (double *)igi_ptr((uintptr_t)(arg2));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
+  double * var = (double *)igi_ptr((uintptr_t)(doublePtr));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t stackUint_20;

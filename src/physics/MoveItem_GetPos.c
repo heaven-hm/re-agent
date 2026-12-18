@@ -3,7 +3,7 @@
  *
  * Name      : MoveItem_GetPos
  * Module    : physics
- * Signature : void * MoveItem_GetPos(char * p)
+ * Signature : void * MoveItem_GetPos(char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "physics.h"
 
-void * MoveItem_GetPos(char * p)
+void * MoveItem_GetPos(char * text)
 {
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  rt_native_method_enter(0x00452920u, "MoveItem_GetPos", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(param + 8)))));
 
 }

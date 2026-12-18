@@ -18,6 +18,7 @@
 
 void SoundManager_Create(SoundManager * manager)
 {
+  rt_native_method_enter(0x0051C090u, "SoundManager_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(manager)));
   GuestSoundManager *self = (GuestSoundManager *)igi_ptr((uintptr_t)(manager));
   self->name[0] = 0;
   self->sound = 0;

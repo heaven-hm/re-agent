@@ -3,7 +3,7 @@
  *
  * Name      : Screen_Draw
  * Module    : screen
- * Signature : void Screen_Draw(Task * t)
+ * Signature : void Screen_Draw(Task * task2)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "screen.h"
 
-void Screen_Draw(Task * t)
+void Screen_Draw(Task * task2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t drawEvent;

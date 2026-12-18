@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetNode
  * Module    : graph
- * Signature : GraphNode * Graph_GetNode(Graph * graph, int id)
+ * Signature : GraphNode * Graph_GetNode(Graph * graph, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,21 +16,22 @@
 #include "graph.h"
 #include "../us_guest_types.h"
 
-GraphNode * Graph_GetNode(Graph * graph, int id)
+GraphNode * Graph_GetNode(Graph * graph, int intValue)
 {
+  rt_native_method_enter(0x004F9720u, "Graph_GetNode", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)), (uint64_t)(uint32_t)(intValue));
   GuestGraph *self = (GuestGraph *)igi_ptr((uintptr_t)(graph));
 
-  if (self->nodes == 0 || self->capacity <= id || id < 0 || id == -1) {
+  if (self->nodes == 0 || self->capacity <= intValue || intValue < 0 || intValue == -1) {
     return (GraphNode *)0;
   }
 
-  int32_t nodeSize = Graph_GetNodeSize((Graph *)self);
+  int32_t nodeSize = Graph_GetNodeSize(((Graph *)igi_ptr((uintptr_t)(self))));
   uint8_t *nodes = (uint8_t *)igi_ptr(self->nodes);
-  int32_t *node = (int32_t *)(nodes + (uint32_t)id * (uint32_t)nodeSize);
+  int32_t *node = ((int32_t *)igi_ptr((uintptr_t)((nodes + (uint32_t)intValue * (uint32_t)nodeSize))));
 
   if (*node == -1) {
     return (GraphNode *)0;
   }
-  return (GraphNode *)node;
+  return ((GraphNode *)igi_ptr((uintptr_t)(node)));
 
 }

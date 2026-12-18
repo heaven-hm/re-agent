@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetYAxis
  * Module    : core
- * Signature : void Matrix_SetYAxis(float * m, const Vec3f * dir)
+ * Signature : void Matrix_SetYAxis(float * floatPtr, const Vec3f * dir)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Matrix_SetYAxis(float * m, const Vec3f * dir)
+void Matrix_SetYAxis(float * floatPtr, const Vec3f * dir)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
+  float * matrix = (float *)igi_ptr((uintptr_t)(floatPtr));
   float * direction = (float *)igi_ptr((uintptr_t)(dir));
   float floatValue1;
   float floatValue2;

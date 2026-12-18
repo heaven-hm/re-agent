@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_Exclude
  * Module    : render
- * Signature : int Mesh3D_Exclude(float * pos, float arg2, void * arg3)
+ * Signature : int Mesh3D_Exclude(float * pos, float floatValue, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "render.h"
 
-int Mesh3D_Exclude(float * pos, float arg2, void * arg3)
+int Mesh3D_Exclude(float * pos, float floatValue, void * dataPtr)
 {
   uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
-  uint32_t radius = (uint32_t)(arg2);
-  uint32_t clip = (uint32_t)igi_guest_addr((const void *)(arg3));
+  uint32_t radius = (uint32_t)(floatValue);
+  uint32_t clip = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   float floatValue1;
   float floatValue2;
   int32_t selectCount;

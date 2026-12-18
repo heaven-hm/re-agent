@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Insert
  * Module    : object
- * Signature : void DynCube_Insert(Terrain * t, DynCubeNode * arg2, DynCubeObj * obj, unsigned int arg4, unsigned int x, unsigned int y, unsigned int z)
+ * Signature : void DynCube_Insert(Terrain * terrain, DynCubeNode * dynCubeNode, DynCubeObj * obj, unsigned int uintValue, unsigned int uintValue5, unsigned int uintValue6, unsigned int uintValue7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "object.h"
 
-void DynCube_Insert(Terrain * t, DynCubeNode * arg2, DynCubeObj * obj, unsigned int arg4, unsigned int x, unsigned int y, unsigned int z)
+void DynCube_Insert(Terrain * terrain, DynCubeNode * dynCubeNode, DynCubeObj * obj, unsigned int uintValue, unsigned int uintValue5, unsigned int uintValue6, unsigned int uintValue7)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terrain));
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(dynCubeNode));
   int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
-  uint32_t size = (uint32_t)(arg4);
-  uint32_t coordX = (uint32_t)(x);
-  uint32_t coordY = (uint32_t)(y);
-  uint32_t coordZ = (uint32_t)(z);
+  uint32_t size = (uint32_t)(uintValue);
+  uint32_t coordX = (uint32_t)(uintValue5);
+  uint32_t coordY = (uint32_t)(uintValue6);
+  uint32_t coordZ = (uint32_t)(uintValue7);
   uint32_t uintValue1;
   uint16_t uintValue2;
   uint32_t uintValue3;

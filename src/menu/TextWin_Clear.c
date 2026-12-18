@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Clear
  * Module    : menu
- * Signature : void TextWin_Clear(TextWin * w)
+ * Signature : void TextWin_Clear(TextWin * textWin)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void TextWin_Clear(TextWin * w)
+void TextWin_Clear(TextWin * textWin)
 {
-  int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(w));
+  rt_native_method_enter(0x004E75E0u, "TextWin_Clear", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textWin)));
+  int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(textWin));
   if (*weight != 0) {
     Grid_Clear(((Grid *)igi_ptr((uintptr_t)((*weight)))));
     TextWin_SetCursor(((TextWin *)igi_ptr((uintptr_t)((weight)))), (int)(0), (int)(0));

@@ -3,7 +3,7 @@
  *
  * Name      : BinocularHolder_Delete
  * Module    : camera
- * Signature : void BinocularHolder_Delete(BinocularHolder * h)
+ * Signature : void BinocularHolder_Delete(BinocularHolder * binocularHolder)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void BinocularHolder_Delete(BinocularHolder * h)
+void BinocularHolder_Delete(BinocularHolder * binocularHolder)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(binocularHolder));
   int32_t intValue1;
 
   VarString_Free((VarString *)(uintptr_t)(handle + 0x24));

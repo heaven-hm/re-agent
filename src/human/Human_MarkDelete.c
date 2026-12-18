@@ -18,6 +18,7 @@
 
 void Human_MarkDelete(Human * human)
 {
+  rt_native_method_enter(0x00460CE0u, "Human_MarkDelete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)));
   GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
   self->deleteMe = 1;
   return;

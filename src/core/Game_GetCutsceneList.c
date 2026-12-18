@@ -17,6 +17,7 @@
 
 void * Game_GetCutsceneList(void)
 {
+  rt_native_method_enter(0x004168F0u, "Game_GetCutsceneList", 0u);
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057bab0)))));
 
 }

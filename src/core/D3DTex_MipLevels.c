@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_MipLevels
  * Module    : core
- * Signature : int D3DTex_MipLevels(int arg1, int arg2)
+ * Signature : int D3DTex_MipLevels(int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-int D3DTex_MipLevels(int arg1, int arg2)
+int D3DTex_MipLevels(int intValue, int intValue2)
 {
-  uint32_t width = (uint32_t)(arg1);
-  uint32_t height = (uint32_t)(arg2);
+  uint32_t width = (uint32_t)(intValue);
+  uint32_t height = (uint32_t)(intValue2);
   uint32_t uintValue1;
 
   if ((int32_t)height <= (int32_t)width) {

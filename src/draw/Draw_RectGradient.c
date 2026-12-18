@@ -3,7 +3,7 @@
  *
  * Name      : Draw_RectGradient
  * Module    : draw
- * Signature : void Draw_RectGradient(float x, float y, float w, float h, float r0, float g0, float b0, float r1, float g1, float b1, float r2, float g2, float b2, float r3, float g3, float b3, float a0, float a1, float a2, float a3, float z, int arg22, int arg23)
+ * Signature : void Draw_RectGradient(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, float floatValue10, float floatValue11, float floatValue12, float floatValue13, float floatValue14, float floatValue15, float floatValue16, float floatValue17, float floatValue18, float floatValue19, float floatValue20, float floatValue21, int intValue, int intValue2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "draw.h"
 
-void Draw_RectGradient(float x, float y, float w, float h, float r0, float g0, float b0, float r1, float g1, float b1, float r2, float g2, float b2, float r3, float g3, float b3, float a0, float a1, float a2, float a3, float z, int arg22, int arg23)
+void Draw_RectGradient(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, float floatValue10, float floatValue11, float floatValue12, float floatValue13, float floatValue14, float floatValue15, float floatValue16, float floatValue17, float floatValue18, float floatValue19, float floatValue20, float floatValue21, int intValue, int intValue2)
 {
-  double coordX = (double)(x);
-  double coordY = (double)(y);
-  double weight = (double)(w);
-  double handle = (double)(h);
-  double row0 = (double)(r0);
-  double group0 = (double)(g0);
-  double vecB0 = (double)(b0);
-  double row1 = (double)(r1);
-  double group1 = (double)(g1);
-  double vecB1 = (double)(b1);
-  double row2 = (double)(r2);
-  double group2 = (double)(g2);
-  double vecB2 = (double)(b2);
-  double row3 = (double)(r3);
-  double group3 = (double)(g3);
-  double vecB3 = (double)(b3);
-  uint32_t argValue0 = (uint32_t)(a0);
-  uint32_t argValue1 = (uint32_t)(a1);
-  uint32_t argValue2 = (uint32_t)(a2);
-  uint32_t argValue3 = (uint32_t)(a3);
-  uint32_t coordZ = (uint32_t)(z);
-  uint32_t unk4 = (uint32_t)(arg22);
-  uint32_t unk8 = (uint32_t)(arg23);
+  double coordX = (double)(floatValue);
+  double coordY = (double)(floatValue2);
+  double weight = (double)(floatValue3);
+  double handle = (double)(floatValue4);
+  double row0 = (double)(floatValue5);
+  double group0 = (double)(floatValue6);
+  double vecB0 = (double)(floatValue7);
+  double row1 = (double)(floatValue8);
+  double group1 = (double)(floatValue9);
+  double vecB1 = (double)(floatValue10);
+  double row2 = (double)(floatValue11);
+  double group2 = (double)(floatValue12);
+  double vecB2 = (double)(floatValue13);
+  double row3 = (double)(floatValue14);
+  double group3 = (double)(floatValue15);
+  double vecB3 = (double)(floatValue16);
+  uint32_t argValue0 = (uint32_t)(floatValue17);
+  uint32_t argValue1 = (uint32_t)(floatValue18);
+  uint32_t argValue2 = (uint32_t)(floatValue19);
+  uint32_t argValue3 = (uint32_t)(floatValue20);
+  uint32_t coordZ = (uint32_t)(floatValue21);
+  uint32_t unk4 = (uint32_t)(intValue);
+  uint32_t unk8 = (uint32_t)(intValue2);
   uint32_t localVar_a4;
   uint32_t localVar_a0;
   uint32_t localVar_9c;

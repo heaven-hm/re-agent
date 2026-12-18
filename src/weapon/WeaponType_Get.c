@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_Get
  * Module    : weapon
- * Signature : WeaponType * WeaponType_Get(int i)
+ * Signature : WeaponType * WeaponType_Get(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,9 +16,10 @@
 #include "weapon.h"
 #include "../us_guest_types.h"
 
-WeaponType * WeaponType_Get(int i)
+WeaponType * WeaponType_Get(int intValue)
 {
+  rt_native_method_enter(0x00413B90u, "WeaponType_Get", 1u, (uint64_t)(uint32_t)(intValue));
   /* US x86 0x413B90: base 0x56E258 + index * 0x6E8 (sizeof(WeaponType)). */
-  uint32_t offset = (uint32_t)i * US_WEAPON_TYPE_SIZE;
+  uint32_t offset = (uint32_t)intValue * US_WEAPON_TYPE_SIZE;
   return (WeaponType *)igi_ptr((uintptr_t)(US_WEAPON_TYPES_BASE + offset));
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_SetFov
  * Module    : menu
- * Signature : void ComputerMap_SetFov(ComputerMap * arg1, float arg2)
+ * Signature : void ComputerMap_SetFov(ComputerMap * computerMap, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerMap_SetFov(ComputerMap * arg1, float arg2)
+void ComputerMap_SetFov(ComputerMap * computerMap, float floatValue)
 {
-  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
-  double fov = (double)(arg2);
+  int32_t map = (int32_t)igi_guest_addr((const void *)(computerMap));
+  double fov = (double)(floatValue);
   uint32_t random;
   int32_t intValue2;
   long double floatValue3;

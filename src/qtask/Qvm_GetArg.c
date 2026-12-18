@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_GetArg
  * Module    : qtask
- * Signature : int Qvm_GetArg(void * arg1, int arg2, QvmArgs * arg3, int arg4, int arg5)
+ * Signature : int Qvm_GetArg(void * dataPtr, int intValue, QvmArgs * qvmArgs, int intValue5, int intValue6)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "qtask.h"
 
-int Qvm_GetArg(void * arg1, int arg2, QvmArgs * arg3, int arg4, int arg5)
+int Qvm_GetArg(void * dataPtr, int intValue, QvmArgs * qvmArgs, int intValue5, int intValue6)
 {
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t size = (int32_t)(arg2);
-  int32_t args = (int32_t)igi_guest_addr((const void *)(arg3));
-  int32_t index = (int32_t)(arg4);
-  int32_t type = (int32_t)(arg5);
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
+  int32_t size = (int32_t)(intValue);
+  int32_t args = (int32_t)igi_guest_addr((const void *)(qvmArgs));
+  int32_t index = (int32_t)(intValue5);
+  int32_t type = (int32_t)(intValue6);
   uint32_t uintValue1;
   int32_t intValue2;
   int32_t intValue3;

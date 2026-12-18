@@ -18,6 +18,7 @@
 
 void Lensflare_Changed(Lensflare * lensflare)
 {
+  rt_native_method_enter(0x00520F50u, "Lensflare_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lensflare)));
   GuestLensflare *self = (GuestLensflare *)igi_ptr((uintptr_t)(lensflare));
   GuestDirlight *source;
   if (self->lightId == -1) {

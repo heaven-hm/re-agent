@@ -3,7 +3,7 @@
  *
  * Name      : RainEffect_Run
  * Module    : fx
- * Signature : void RainEffect_Run(RainEffect * t)
+ * Signature : void RainEffect_Run(RainEffect * rainEffect)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void RainEffect_Run(RainEffect * t)
+void RainEffect_Run(RainEffect * rainEffect)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(rainEffect));
   char expr;
   long double floatValue2;
   uint32_t stackUint_8;

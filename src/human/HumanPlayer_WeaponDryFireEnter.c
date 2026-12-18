@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponDryFireEnter
  * Module    : human
- * Signature : void HumanPlayer_WeaponDryFireEnter(HumanPlayerSM * sm, HumanPlayer * h)
+ * Signature : void HumanPlayer_WeaponDryFireEnter(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponDryFireEnter(HumanPlayerSM * sm, HumanPlayer * h)
+void HumanPlayer_WeaponDryFireEnter(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
   HumanPlayer_SetWeaponAnim((HumanPlayer *)(uintptr_t)(human), (int)(1));
   Sound_Play(*(uint32_t *)(human + 0x4ec),string_guns_dry_1_00538e58);
   *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponDryFireRun;

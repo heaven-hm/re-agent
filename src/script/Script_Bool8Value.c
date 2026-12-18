@@ -3,7 +3,7 @@
  *
  * Name      : Script_Bool8Value
  * Module    : script
- * Signature : ScriptValue * Script_Bool8Value(ScriptValue * arg1, char * arg2)
+ * Signature : ScriptValue * Script_Bool8Value(ScriptValue * scriptValue, char * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-ScriptValue * Script_Bool8Value(ScriptValue * arg1, char * arg2)
+ScriptValue * Script_Bool8Value(ScriptValue * scriptValue, char * text)
 {
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
-  char * var = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(scriptValue));
+  char * var = (char *)igi_ptr((uintptr_t)(text));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t aiStack_18 [2];

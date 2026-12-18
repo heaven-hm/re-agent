@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetMatrix
  * Module    : anim
- * Signature : void SplinePath_GetMatrix(SplinePath * p, float * arg2, int i, float u)
+ * Signature : void SplinePath_GetMatrix(SplinePath * splinePath, float * floatPtr, int intValue, float floatValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void SplinePath_GetMatrix(SplinePath * p, float * arg2, int i, float u)
+void SplinePath_GetMatrix(SplinePath * splinePath, float * floatPtr, int intValue, float floatValue)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
-  float * out = (float *)igi_ptr((uintptr_t)(arg2));
-  int32_t index = (int32_t)(i);
-  double unsignedValue = (double)(u);
+  int32_t param = (int32_t)igi_guest_addr((const void *)(splinePath));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  int32_t index = (int32_t)(intValue);
+  double unsignedValue = (double)(floatValue);
   float floatValue1;
   float floatValue2;
   float floatValue3;

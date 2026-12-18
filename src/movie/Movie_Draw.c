@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Draw
  * Module    : movie
- * Signature : char Movie_Draw(Movie * m)
+ * Signature : char Movie_Draw(Movie * movie)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "movie.h"
 
-char Movie_Draw(Movie * m)
+char Movie_Draw(Movie * movie)
 {
-  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(m));
+  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(movie));
   int32_t intValue1;
   int32_t intValue2;
   int32_t * ptrVal3;

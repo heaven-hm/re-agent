@@ -3,7 +3,7 @@
  *
  * Name      : Body_AddForce
  * Module    : human
- * Signature : void Body_AddForce(Body * b, BodyForce * f)
+ * Signature : void Body_AddForce(Body * body, BodyForce * bodyForce)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Body_AddForce(Body * b, BodyForce * f)
+void Body_AddForce(Body * body, BodyForce * bodyForce)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(f));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(body));
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(bodyForce));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

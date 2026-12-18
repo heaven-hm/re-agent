@@ -17,6 +17,7 @@
 
 void Config_RemoveLanguageAlias(void)
 {
+  rt_native_method_enter(0x00405830u, "Config_RemoveLanguageAlias", 0u);
   if (globalData_00537b90 != '\0') {
     Alias_Remove(((const char *)igi_ptr((uintptr_t)((string_LANGUAGE_005382dc)))));
   }

@@ -17,5 +17,6 @@
 
 uint8_t BulletHole_GetEvent(void)
 {
+  rt_native_method_enter(0x0047E6F0u, "BulletHole_GetEvent", 0u);
   return globalData_00540904;
 }

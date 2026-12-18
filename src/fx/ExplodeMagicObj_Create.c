@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeMagicObj_Create
  * Module    : fx
- * Signature : void ExplodeMagicObj_Create(ExplodeMagicObj * o, ExplodeCreateArg * arg2)
+ * Signature : void ExplodeMagicObj_Create(ExplodeMagicObj * explodeMagicObj, ExplodeCreateArg * explodeCreateArg)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void ExplodeMagicObj_Create(ExplodeMagicObj * o, ExplodeCreateArg * arg2)
+void ExplodeMagicObj_Create(ExplodeMagicObj * explodeMagicObj, ExplodeCreateArg * explodeCreateArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeMagicObj));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(explodeCreateArg));
   float floatValue1;
   uint32_t taskList3;
   int32_t find;
@@ -28,7 +28,7 @@ void ExplodeMagicObj_Create(ExplodeMagicObj * o, ExplodeCreateArg * arg2)
   long double radius;
 
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(o));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(explodeMagicObj));
   find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
     Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);

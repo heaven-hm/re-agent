@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_UpdateChase
  * Module    : vehicle
- * Signature : int CarAI_UpdateChase(CarAI * ai)
+ * Signature : int CarAI_UpdateChase(CarAI * carAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-int CarAI_UpdateChase(CarAI * ai)
+int CarAI_UpdateChase(CarAI * carAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(carAI));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

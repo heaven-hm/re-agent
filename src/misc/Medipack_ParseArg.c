@@ -3,7 +3,7 @@
  *
  * Name      : Medipack_ParseArg
  * Module    : misc
- * Signature : void Medipack_ParseArg(void * arg1, ScriptArg * a)
+ * Signature : void Medipack_ParseArg(void * dataPtr, ScriptArg * scriptArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Medipack_ParseArg(void * arg1, ScriptArg * a)
+void Medipack_ParseArg(void * dataPtr, ScriptArg * scriptArg)
 {
-  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(scriptArg));
   int32_t intValue1;
   float * floatPtr2;
   long double argReal;

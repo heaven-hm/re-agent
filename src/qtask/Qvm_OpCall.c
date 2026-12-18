@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpCall
  * Module    : qtask
- * Signature : void Qvm_OpCall(Qvm * vm)
+ * Signature : void Qvm_OpCall(Qvm * qvm)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void Qvm_OpCall(Qvm * vm)
+void Qvm_OpCall(Qvm * qvm)
 {
-  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(vm));
+  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(qvm));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

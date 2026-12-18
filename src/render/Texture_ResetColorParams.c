@@ -17,6 +17,7 @@
 
 void Texture_ResetColorParams(float * params)
 {
+  rt_native_method_enter(0x004B2740u, "Texture_ResetColorParams", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(params)));
   uint32_t *color = (uint32_t *)igi_ptr((uintptr_t)(params));
   color[0] = 0;
   color[1] = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_Delete
  * Module    : weapon
- * Signature : void Gun_Delete(Gun * g)
+ * Signature : void Gun_Delete(Gun * gun)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Gun_Delete(Gun * g)
+void Gun_Delete(Gun * gun)
 {
-  uint32_t group = (uint32_t)igi_guest_addr((const void *)(g));
+  uint32_t group = (uint32_t)igi_guest_addr((const void *)(gun));
   uint32_t type;
 
   type = Gun_GetType();

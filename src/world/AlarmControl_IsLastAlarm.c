@@ -18,6 +18,7 @@
 
 char AlarmControl_IsLastAlarm(char * control)
 {
+  rt_native_method_enter(0x00440C10u, "AlarmControl_IsLastAlarm", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(control)));
   GuestAlarmControl *self = (GuestAlarmControl *)igi_ptr((uintptr_t)(control));
   return (char)self->lastAlarm;
 

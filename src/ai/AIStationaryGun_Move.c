@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Move
  * Module    : ai
- * Signature : void AIStationaryGun_Move(AIStationaryGun * g, PartMoveArg * a)
+ * Signature : void AIStationaryGun_Move(AIStationaryGun * aiStationaryGun, PartMoveArg * partMoveArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_Move(AIStationaryGun * g, PartMoveArg * a)
+void AIStationaryGun_Move(AIStationaryGun * aiStationaryGun, PartMoveArg * partMoveArg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(aiStationaryGun));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(partMoveArg));
   float floatValue1;
   double * doublePtr2;
   int32_t * ptrVal3;

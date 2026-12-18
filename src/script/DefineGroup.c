@@ -3,7 +3,7 @@
  *
  * Name      : DefineGroup
  * Module    : script
- * Signature : ScriptValue * DefineGroup(ScriptValue * arg1, Task * arg2, ScriptArgs * arg3)
+ * Signature : ScriptValue * DefineGroup(ScriptValue * scriptValue, Task * task, ScriptArgs * scriptArgs)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-ScriptValue * DefineGroup(ScriptValue * arg1, Task * arg2, ScriptArgs * arg3)
+ScriptValue * DefineGroup(ScriptValue * scriptValue, Task * task, ScriptArgs * scriptArgs)
 {
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(arg3));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(scriptValue));
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(task));
+  uint32_t args = (uint32_t)igi_guest_addr((const void *)(scriptArgs));
   uint16_t extraOutVar;
   uint32_t uintValue1;
   int32_t arg;

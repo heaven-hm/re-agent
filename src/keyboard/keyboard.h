@@ -15,10 +15,10 @@ extern "C" {
 
 void Keyboard_Close(void);
 void Keyboard_Open(void);
-void Keyboard_SetBlocked(char on);
+void Keyboard_SetBlocked(char character);
 void Keyboard_SetPresent(void);
 void Keyboard_Update(void);
-int Keyboard_VKToDIK(WPARAM vk, LPARAM arg2);
+int Keyboard_VKToDIK(WPARAM wparamValue, LPARAM lparamValue);
 uint32_t Keyboard_WinProcCB();
 
 #ifdef __cplusplus

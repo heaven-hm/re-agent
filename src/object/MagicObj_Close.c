@@ -17,6 +17,7 @@
 
 void MagicObj_Close(void)
 {
+  rt_native_method_enter(0x004D9F60u, "MagicObj_Close", 0u);
   TaskType_Free((uint16_t)(globalData_00548648));
   globalData_00548648 = 0x181;
   TaskEvent_Free(globalData_0054864a);

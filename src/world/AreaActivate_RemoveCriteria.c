@@ -14,16 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
 uint32_t AreaActivate_RemoveCriteria(uint32_t bit)
 {
-  int32_t intValue1;
+  rt_native_method_enter(0x00504A90u, "AreaActivate_RemoveCriteria", 1u, (uint64_t)(uint32_t)(bit));
+  int32_t index = 0;
+  GuestAreaCriterion *criterion;
 
-  intValue1 = 0;
-  for (; (bit & 1) == 0; bit = (int32_t)bit >> 1) {
-    intValue1 = intValue1 + 1;
+  while ((bit & 1u) == 0u) {
+    bit >>= 1;
+    index++;
   }
-  (&globalData_00a7a640)[intValue1 * 0xc] = 0;
-  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)(((&globalData_00a7a644)[intValue1 * 3])))));
+  criterion = (GuestAreaCriterion *)igi_ptr(US_AREA_CRITERIA_BASE + (uint32_t)index * sizeof(GuestAreaCriterion));
+  criterion->used = 0;
+  Script_UnregisterSymbol((const char *)igi_ptr(criterion->name));
   return 0;
 }

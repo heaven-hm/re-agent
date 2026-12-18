@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x9_Format
  * Module    : script
- * Signature : void ParamReal32x9_Format(float * m, ParamText * t)
+ * Signature : void ParamReal32x9_Format(float * floatPtr, ParamText * paramText)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void ParamReal32x9_Format(float * m, ParamText * t)
+void ParamReal32x9_Format(float * floatPtr, ParamText * paramText)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  float * matrix = (float *)igi_ptr((uintptr_t)(floatPtr));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(paramText));
   char * charPtr1;
   char charValue2;
   char * charPtr3;

@@ -14,12 +14,12 @@ extern "C" {
 #endif
 
 void FlatSky_Close(void);
-void FlatSky_Create(FlatSky * s);
-void FlatSky_Delete(FlatSky * s);
-void FlatSky_GetParams(void * arg1, void ** arg2);
+void FlatSky_Create(FlatSky * flatSky);
+void FlatSky_Delete(FlatSky * flatSky);
+void FlatSky_GetParams(void * dataPtr, void ** dataPtr2);
 void FlatSky_Open(void);
-void FlatSky_ParamsChanged(FlatSky * s);
-void FlatSky_Render(FlatSky * s);
+void FlatSky_ParamsChanged(FlatSky * flatSky);
+void FlatSky_Render(FlatSky * flatSky);
 #ifdef __cplusplus
 }
 #endif

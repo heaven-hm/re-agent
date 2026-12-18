@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void Glass_Blast(Glass * g, BlastArg * arg2);
+void Glass_Blast(Glass * glass, BlastArg * blastArg);
 void Glass_Close(void);
-void Glass_Create(Glass * g, MagicCreateArg * arg2);
-void Glass_Delete(Glass * g);
+void Glass_Create(Glass * glass, MagicCreateArg * magicCreateArg);
+void Glass_Delete(Glass * glass);
 uint16_t Glass_GetType();
-void Glass_Hit(Glass * g, HitArg * arg2);
+void Glass_Hit(Glass * glass, HitArg * hitArg);
 void Glass_Open(void);
-void Glass_Run(Glass * g);
-void Glass_Touch(Glass * g, TouchArg * arg2);
+void Glass_Run(Glass * glass);
+void Glass_Touch(Glass * glass, TouchArg * touchArg);
 #ifdef __cplusplus
 }
 #endif

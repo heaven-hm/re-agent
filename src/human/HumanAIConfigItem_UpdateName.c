@@ -3,7 +3,7 @@
  *
  * Name      : HumanAIConfigItem_UpdateName
  * Module    : human
- * Signature : void HumanAIConfigItem_UpdateName(HumanAIConfigItem * arg1)
+ * Signature : void HumanAIConfigItem_UpdateName(HumanAIConfigItem * humanAIConfigItem)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanAIConfigItem_UpdateName(HumanAIConfigItem * arg1)
+void HumanAIConfigItem_UpdateName(HumanAIConfigItem * humanAIConfigItem)
 {
-  int32_t item = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t item = (int32_t)igi_guest_addr((const void *)(humanAIConfigItem));
   uint32_t name;
   uint32_t difficultyName;
   uint8_t localVar_100 [256];

@@ -3,7 +3,7 @@
  *
  * Name      : Text_Width
  * Module    : menu
- * Signature : int Text_Width(Text * t)
+ * Signature : int Text_Width(Text * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-int Text_Width(Text * t)
+int Text_Width(Text * text)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   Text_GetWidth(((Text *)igi_ptr((uintptr_t)((task)))));
   return (int)(0);
 

@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Deactivate
  * Module    : fx
- * Signature : void Smoke_Deactivate(Smoke * t)
+ * Signature : void Smoke_Deactivate(Smoke * smoke)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Smoke_Deactivate(Smoke * t)
+void Smoke_Deactivate(Smoke * smoke)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(smoke));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

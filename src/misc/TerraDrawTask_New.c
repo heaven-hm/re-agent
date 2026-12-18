@@ -17,6 +17,7 @@
 
 uint32_t TerraDrawTask_New(uint32_t parent, uint32_t world)
 {
+  rt_native_method_enter(0x004E8370u, "TerraDrawTask_New", 2u, (uint64_t)(uint32_t)(parent), (uint64_t)(uint32_t)(world));
   int32_t intValue1;
 
   intValue1 = Task_New(parent,globalData_0054d9a0,0);

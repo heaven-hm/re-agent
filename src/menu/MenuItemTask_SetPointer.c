@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_SetPointer
  * Module    : menu
- * Signature : void MenuItemTask_SetPointer(MenuItemTask * t, int * pos)
+ * Signature : void MenuItemTask_SetPointer(MenuItemTask * menuItemTask, int * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void MenuItemTask_SetPointer(MenuItemTask * t, int * pos)
+void MenuItemTask_SetPointer(MenuItemTask * menuItemTask, int * pos)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x005053B0u, "MenuItemTask_SetPointer", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItemTask)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItemTask)))));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x38)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x2c))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x3c)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x30))));

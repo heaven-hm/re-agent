@@ -18,6 +18,7 @@
 
 void Missile_CollFilter(Task * task, char * msg)
 {
+  rt_native_method_enter(0x00427FC0u, "Missile_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   GuestMissileFilter *filter = (GuestMissileFilter *)igi_ptr((uintptr_t)(msg));
   GuestTaskType *taskView = (GuestTaskType *)igi_ptr((uintptr_t)(task));
   uint32_t taskAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(task))));

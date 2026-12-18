@@ -3,7 +3,7 @@
  *
  * Name      : Heli_ParseArgs
  * Module    : vehicle
- * Signature : void Heli_ParseArgs(Task * t, void ** msg)
+ * Signature : void Heli_ParseArgs(Task * task2, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "vehicle.h"
 
-void Heli_ParseArgs(Task * t, void ** msg)
+void Heli_ParseArgs(Task * task2, void ** msg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x00432F60u, "Heli_ParseArgs", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   Heli_ParseConfig(((HeliConfig *)igi_ptr((uintptr_t)((*message)))), ((int *)igi_ptr((uintptr_t)((message + 2)))), ((void *)igi_ptr((uintptr_t)((message[1])))));
   return;

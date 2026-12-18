@@ -16,8 +16,9 @@
 #include "misc.h"
 void Alias_Clear(void)
 {
+  rt_native_method_enter(0x004B12D0u, "Alias_Clear", 0u);
   uint32_t *slot = (uint32_t *)igi_ptr((uintptr_t)(0x009423c0u));
-  while ((uintptr_t)slot < 0x00943640u) {
+  while ((uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(slot)))) < 0x00943640u) {
     *slot = 0;
     slot += 0x25;
   }

@@ -18,6 +18,7 @@
 
 void Vehicle_CollFilter(Vehicle * vehicle, void ** message)
 {
+  rt_native_method_enter(0x004F4390u, "Vehicle_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(message)));
   GuestSkipFilter *filter = (GuestSkipFilter *)igi_ptr((uintptr_t)(message));
   uint32_t vehicleAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(vehicle))));
   filter->visible = (vehicleAddress != filter->excluded);

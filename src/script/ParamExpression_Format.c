@@ -3,7 +3,7 @@
  *
  * Name      : ParamExpression_Format
  * Module    : script
- * Signature : void ParamExpression_Format(char ** arg1, ParamText * t)
+ * Signature : void ParamExpression_Format(char ** text, ParamText * paramText)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void ParamExpression_Format(char ** arg1, ParamText * t)
+void ParamExpression_Format(char ** text, ParamText * paramText)
 {
-  uint32_t * field = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  uint32_t * field = (uint32_t *)igi_ptr((uintptr_t)(text));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(paramText));
   char * charPtr1;
   char charValue2;
   char * charPtr3;

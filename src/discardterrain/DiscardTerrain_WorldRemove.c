@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_WorldRemove
  * Module    : discardterrain
- * Signature : void DiscardTerrain_WorldRemove(DiscardTerrain * dt, Terrain ** arg2)
+ * Signature : void DiscardTerrain_WorldRemove(DiscardTerrain * discardTerrain, Terrain ** terrainPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "discardterrain.h"
 
-void DiscardTerrain_WorldRemove(DiscardTerrain * dt, Terrain ** arg2)
+void DiscardTerrain_WorldRemove(DiscardTerrain * discardTerrain, Terrain ** terrainPtr)
 {
-  uint32_t deltaTime = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dt)))));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x0052C580u, "DiscardTerrain_WorldRemove", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(discardTerrain)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrainPtr)));
+  uint32_t deltaTime = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((discardTerrain)))));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(terrainPtr));
   DynCube_Remove(*arg,deltaTime);
   return;
 

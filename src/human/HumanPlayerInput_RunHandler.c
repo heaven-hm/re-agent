@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_RunHandler
  * Module    : human
- * Signature : void HumanPlayerInput_RunHandler(HumanPlayerInput * t)
+ * Signature : void HumanPlayerInput_RunHandler(HumanPlayerInput * humanPlayerInput)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayerInput_RunHandler(HumanPlayerInput * t)
+void HumanPlayerInput_RunHandler(HumanPlayerInput * humanPlayerInput)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(humanPlayerInput));
   int32_t intValue1;
   char expr;
   uint32_t controlEvent;

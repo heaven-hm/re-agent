@@ -17,6 +17,7 @@
 
 int Config_GetKeyCount(void)
 {
+  rt_native_method_enter(0x00406270u, "Config_GetKeyCount", 0u);
   return (int)(0x7f);
 
 }

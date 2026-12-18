@@ -18,6 +18,7 @@
 
 void Lensflare_Create(Lensflare * lensflare)
 {
+  rt_native_method_enter(0x00520EC0u, "Lensflare_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lensflare)));
   GuestLensflare *self = (GuestLensflare *)igi_ptr((uintptr_t)(lensflare));
   self->world = globalData_00a44344;
   self->dir[0] = 0;
@@ -31,7 +32,7 @@ void Lensflare_Create(Lensflare * lensflare)
   self->unk88[1] = 0;
   self->unk88[2] = 0;
   self->unk88[3] = 0;
-  DynCube_ListAdd((Terrain *)igi_ptr((uintptr_t)(self->world)), (DynCubeObj *)self, 0);
+  DynCube_ListAdd((Terrain *)igi_ptr((uintptr_t)(self->world)), ((DynCubeObj *)igi_ptr((uintptr_t)(self))), 0);
   return;
 
 }

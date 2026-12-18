@@ -3,7 +3,7 @@
  *
  * Name      : VarString_HasExpr
  * Module    : varstring
- * Signature : char VarString_HasExpr(VarString * v)
+ * Signature : char VarString_HasExpr(VarString * varString)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,9 +16,10 @@
 #include "varstring.h"
 #include "../us_guest_types.h"
 
-char VarString_HasExpr(VarString * v)
+char VarString_HasExpr(VarString * varString)
 {
-  GuestVarString *self = (GuestVarString *)igi_ptr((uintptr_t)(v));
+  rt_native_method_enter(0x004F16C0u, "VarString_HasExpr", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(varString)));
+  GuestVarString *self = (GuestVarString *)igi_ptr((uintptr_t)(varString));
   if (self->text == 0) {
     return (char)(false);
   }

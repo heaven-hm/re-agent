@@ -18,6 +18,7 @@
 
 void TerrainLightMap_Create(TerrainLightMap * lightMap)
 {
+  rt_native_method_enter(0x004F8190u, "TerrainLightMap_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightMap)));
   GuestTerrainLightMap *self = (GuestTerrainLightMap *)igi_ptr((uintptr_t)(lightMap));
   self->world = globalData_00a44344;
   self->place.x = 0;

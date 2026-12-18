@@ -18,6 +18,7 @@
 
 void Human_EnableLook(Human * human)
 {
+  rt_native_method_enter(0x0048A320u, "Human_EnableLook", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)));
   GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
   self->look = 1;
   return;

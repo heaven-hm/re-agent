@@ -14,11 +14,11 @@ extern "C" {
 #endif
 
 void Dragunov_Close(void);
-void Dragunov_Config(void * arg1, WeaponConfigMsg * m);
-void Dragunov_Create(ZoomGun * g, void * arg2);
+void Dragunov_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg);
+void Dragunov_Create(ZoomGun * zoomGun, void * dataPtr);
 void Dragunov_Open(void);
-void Dragunov_Render(ZoomGun * g, void * msg);
-void Dragunov_Use(ZoomGun * g, WeaponUseMsg * msg);
+void Dragunov_Render(ZoomGun * zoomGun, void * msg);
+void Dragunov_Use(ZoomGun * zoomGun, WeaponUseMsg * msg);
 #ifdef __cplusplus
 }
 #endif

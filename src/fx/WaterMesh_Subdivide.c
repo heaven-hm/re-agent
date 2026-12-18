@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Subdivide
  * Module    : fx
- * Signature : void WaterMesh_Subdivide(WaterMesh * w, WaterNode * n)
+ * Signature : void WaterMesh_Subdivide(WaterMesh * waterMesh, WaterNode * waterNode)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void WaterMesh_Subdivide(WaterMesh * w, WaterNode * n)
+void WaterMesh_Subdivide(WaterMesh * waterMesh, WaterNode * waterNode)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  double * num = (double *)igi_ptr((uintptr_t)(n));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waterMesh));
+  double * num = (double *)igi_ptr((uintptr_t)(waterNode));
   double * doublePtr1;
   int32_t intValue2;
   int32_t intValue3;

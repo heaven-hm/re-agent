@@ -17,6 +17,7 @@
 
 int Texture_GetSizeId(void)
 {
+  rt_native_method_enter(0x004B2700u, "Texture_GetSizeId", 0u);
   return (int)(globalData_00546f94);
 
 }

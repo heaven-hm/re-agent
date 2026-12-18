@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_ParamsChanged
  * Module    : human
- * Signature : void SoldierRPG_ParamsChanged(Soldier * h, void * arg2)
+ * Signature : void SoldierRPG_ParamsChanged(Soldier * soldier, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void SoldierRPG_ParamsChanged(Soldier * h, void * arg2)
+void SoldierRPG_ParamsChanged(Soldier * soldier, void * dataPtr)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t inEAX;
   uint16_t uintValue5;
   uint16_t extraOutVar;

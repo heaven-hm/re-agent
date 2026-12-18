@@ -17,5 +17,6 @@
 
 uint32_t Param_Degrees(void)
 {
+  rt_native_method_enter(0x004F0F30u, "Param_Degrees", 0u);
   return globalData_00a70ca4;
 }

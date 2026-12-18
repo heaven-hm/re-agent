@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_SpawnFrom
  * Module    : glassshatter
- * Signature : void GlassShatter_SpawnFrom(void ** arg1, const Matrix * arg2, const Vec3d * pos, const Vec3d * arg4, float arg5, float arg6)
+ * Signature : void GlassShatter_SpawnFrom(void ** dataPtr, const Matrix * matrix2, const Vec3d * pos, const Vec3d * vec3D, float floatValue, float floatValue8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "glassshatter.h"
 
-void GlassShatter_SpawnFrom(void ** arg1, const Matrix * arg2, const Vec3d * pos, const Vec3d * arg4, float arg5, float arg6)
+void GlassShatter_SpawnFrom(void ** dataPtr, const Matrix * matrix2, const Vec3d * pos, const Vec3d * vec3D, float floatValue, float floatValue8)
 {
-  int32_t * model = (int32_t *)igi_ptr((uintptr_t)(arg1));
-  float * matrix = (float *)igi_ptr((uintptr_t)(arg2));
+  int32_t * model = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
   double * position = (double *)igi_ptr((uintptr_t)(pos));
-  double * from = (double *)igi_ptr((uintptr_t)(arg4));
-  uint32_t force = (uint32_t)(arg5);
-  double scale = (double)(arg6);
+  double * from = (double *)igi_ptr((uintptr_t)(vec3D));
+  uint32_t force = (uint32_t)(floatValue);
+  double scale = (double)(floatValue8);
   float floatValue1;
   float floatValue2;
   float floatValue3;

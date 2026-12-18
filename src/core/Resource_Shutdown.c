@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 void Resource_Shutdown(void)
 {
+  rt_native_method_enter(0x004B5EC0u, "Resource_Shutdown", 0u);
   Resource_FreeAll();
-  Pool_Free(((Pool *)igi_ptr((uintptr_t)((&globalData_00943e20)))));
+  Pool_Free((Pool *)igi_ptr(US_RESOURCE_POOL_ADDR));
   return;
-
 }

@@ -17,6 +17,7 @@
 
 int32_t * SoundParams_New(int32_t count)
 {
+  rt_native_method_enter(0x004E6AB0u, "SoundParams_New", 1u, (uint64_t)(uint32_t)(count));
   int32_t * ptrVal1;
   int32_t * ptrVal2;
 

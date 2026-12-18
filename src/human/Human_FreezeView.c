@@ -18,6 +18,7 @@
 
 void Human_FreezeView(Human * human)
 {
+  rt_native_method_enter(0x004635F0u, "Human_FreezeView", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)));
   GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
   self->frozenView = 1;
   return;

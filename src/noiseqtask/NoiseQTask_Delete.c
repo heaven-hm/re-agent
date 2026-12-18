@@ -3,7 +3,7 @@
  *
  * Name      : NoiseQTask_Delete
  * Module    : noiseqtask
- * Signature : void NoiseQTask_Delete(NoiseQTask * n)
+ * Signature : void NoiseQTask_Delete(NoiseQTask * noiseQTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "noiseqtask.h"
 
-void NoiseQTask_Delete(NoiseQTask * n)
+void NoiseQTask_Delete(NoiseQTask * noiseQTask)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  int32_t num = (int32_t)igi_guest_addr((const void *)(noiseQTask));
   int32_t deactivateEvent;
 
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(num));

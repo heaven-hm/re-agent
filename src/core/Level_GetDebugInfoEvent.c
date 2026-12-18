@@ -17,5 +17,6 @@
 
 uint8_t Level_GetDebugInfoEvent(void)
 {
+  rt_native_method_enter(0x004F11F0u, "Level_GetDebugInfoEvent", 0u);
   return globalData_0054dda4;
 }

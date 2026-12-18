@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Color
  * Module    : fx
- * Signature : uint32_t SkyDome_Color(const float * c0, const float * c1, const float * c2, const float * c3, float u, float v)
+ * Signature : uint32_t SkyDome_Color(const float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, float floatValue, float floatValue4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-uint32_t SkyDome_Color(const float * c0, const float * c1, const float * c2, const float * c3, float u, float v)
+uint32_t SkyDome_Color(const float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, float floatValue, float floatValue4)
 {
-  float * vecC0 = (float *)igi_ptr((uintptr_t)(c0));
-  float * vecC1 = (float *)igi_ptr((uintptr_t)(c1));
-  float * vecC2 = (float *)igi_ptr((uintptr_t)(c2));
-  float * vecC3 = (float *)igi_ptr((uintptr_t)(c3));
-  double unsignedValue = (double)(u);
-  double value = (double)(v);
+  float * vecC0 = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * vecC1 = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * vecC2 = (float *)igi_ptr((uintptr_t)(floatPtr3));
+  float * vecC3 = (float *)igi_ptr((uintptr_t)(floatPtr4));
+  double unsignedValue = (double)(floatValue);
+  double value = (double)(floatValue4);
   float floatValue1;
   float floatValue2;
   float floatValue3;

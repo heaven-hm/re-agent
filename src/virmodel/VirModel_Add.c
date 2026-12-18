@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_Add
  * Module    : virmodel
- * Signature : VirModel * VirModel_Add(const char * arg1)
+ * Signature : VirModel * VirModel_Add(const char * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "virmodel.h"
 
-VirModel * VirModel_Add(const char * arg1)
+VirModel * VirModel_Add(const char * text)
 {
-  char * name = (char *)igi_ptr((uintptr_t)(arg1));
+  char * name = (char *)igi_ptr((uintptr_t)(text));
   uint32_t ___d_00548210;
   char charValue1;
   int32_t entryOffset;

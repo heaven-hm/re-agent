@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Aim
  * Module    : anim
- * Signature : void AnimCam_Aim(AnimCam * c)
+ * Signature : void AnimCam_Aim(AnimCam * animCam)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimCam_Aim(AnimCam * c)
+void AnimCam_Aim(AnimCam * animCam)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(animCam));
   double doubleValue1;
   double doubleValue2;
   float floatValue3;

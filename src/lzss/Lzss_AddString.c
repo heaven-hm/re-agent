@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_AddString
  * Module    : lzss
- * Signature : int Lzss_AddString(LzssNode * arg1, const uint8_t * arg2, short arg3, short * arg4)
+ * Signature : int Lzss_AddString(LzssNode * lzssNode, const uint8_t * bytePtr, short int16Value, short * int16Ptr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "lzss.h"
 
-int Lzss_AddString(LzssNode * arg1, const uint8_t * arg2, short arg3, short * arg4)
+int Lzss_AddString(LzssNode * lzssNode, const uint8_t * bytePtr, short int16Value, short * int16Ptr)
 {
-  int32_t tree = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t window = (int32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t node = (uint32_t)(arg3);
-  int16_t * match = (int16_t *)igi_ptr((uintptr_t)(arg4));
+  int32_t tree = (int32_t)igi_guest_addr((const void *)(lzssNode));
+  int32_t window = (int32_t)igi_guest_addr((const void *)(bytePtr));
+  uint32_t node = (uint32_t)(int16Value);
+  int16_t * match = (int16_t *)igi_ptr((uintptr_t)(int16Ptr));
   int16_t shortValue1;
   uint32_t uintValue2;
   int16_t shortValue3;

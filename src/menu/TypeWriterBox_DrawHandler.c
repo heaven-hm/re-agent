@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_DrawHandler
  * Module    : menu
- * Signature : void TypeWriterBox_DrawHandler(TypeWriterBox * tw)
+ * Signature : void TypeWriterBox_DrawHandler(TypeWriterBox * typeWriterBox)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_DrawHandler(TypeWriterBox * tw)
+void TypeWriterBox_DrawHandler(TypeWriterBox * typeWriterBox)
 {
-  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(tw));
+  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(typeWriterBox));
   int32_t * ptrVal1;
   int32_t intValue2;
   float floatValue3;

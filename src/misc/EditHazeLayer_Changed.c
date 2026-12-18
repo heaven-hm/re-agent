@@ -3,7 +3,7 @@
  *
  * Name      : EditHazeLayer_Changed
  * Module    : misc
- * Signature : void EditHazeLayer_Changed(EditHazeLayer * e)
+ * Signature : void EditHazeLayer_Changed(EditHazeLayer * editHazeLayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void EditHazeLayer_Changed(EditHazeLayer * e)
+void EditHazeLayer_Changed(EditHazeLayer * editHazeLayer)
 {
-  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(editHazeLayer));
   double * doublePtr1;
   double doubleValue2;
   int32_t intValue3;

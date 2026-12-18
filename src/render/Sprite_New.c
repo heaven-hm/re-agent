@@ -18,6 +18,7 @@
 
 Sprite * Sprite_New(const char * name)
 {
+  rt_native_method_enter(0x004B7000u, "Sprite_New", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
   uint32_t spriteAddress = Mem_Alloc(0x18, 4);
   uint32_t nameAddress = (uint32_t)igi_guest_addr(name);
   int32_t loaded = Sprite_Load(spriteAddress, nameAddress);

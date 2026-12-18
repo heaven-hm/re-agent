@@ -3,7 +3,7 @@
  *
  * Name      : Config_AddDisplayMode
  * Module    : config
- * Signature : void Config_AddDisplayMode(DisplayMode * arg1)
+ * Signature : void Config_AddDisplayMode(DisplayMode * displayMode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "config.h"
 
-void Config_AddDisplayMode(DisplayMode * arg1)
+void Config_AddDisplayMode(DisplayMode * displayMode)
 {
-  uint32_t mode = igi_guest_addr(igi_ptr((uintptr_t)arg1));
+  rt_native_method_enter(0x00404390u, "Config_AddDisplayMode", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(displayMode)));
+  uint32_t mode = igi_guest_addr(igi_ptr((uintptr_t)displayMode));
   int32_t count = *((int32_t *)igi_ptr((uintptr_t)((g_mem + 0x00567C90u))));
 
   if (mode == 0xFFFFFFE4u) return;

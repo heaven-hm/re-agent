@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_RayPlane
  * Module    : core
- * Signature : int Vec3_RayPlane(float * arg1, const float * p, const float * dir, const float * arg4)
+ * Signature : int Vec3_RayPlane(float * floatPtr, const float * floatPtr2, const float * dir, const float * floatPtr3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-int Vec3_RayPlane(float * arg1, const float * p, const float * dir, const float * arg4)
+int Vec3_RayPlane(float * floatPtr, const float * floatPtr2, const float * dir, const float * floatPtr3)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * param = (float *)igi_ptr((uintptr_t)(p));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * param = (float *)igi_ptr((uintptr_t)(floatPtr2));
   float * direction = (float *)igi_ptr((uintptr_t)(dir));
-  float * normal = (float *)igi_ptr((uintptr_t)(arg4));
+  float * normal = (float *)igi_ptr((uintptr_t)(floatPtr3));
   float floatValue1;
 
   floatValue1 = normal[2] * direction[2] + *direction * *normal + direction[1] * normal[1];

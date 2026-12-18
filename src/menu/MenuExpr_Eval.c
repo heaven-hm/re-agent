@@ -17,6 +17,7 @@
 
 uint32_t MenuExpr_Eval(int32_t entry)
 {
+  rt_native_method_enter(0x00419070u, "MenuExpr_Eval", 1u, (uint64_t)(uint32_t)(entry));
   uint32_t uintValue1;
 
   uintValue1 = 0;

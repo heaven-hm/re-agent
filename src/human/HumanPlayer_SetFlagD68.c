@@ -18,6 +18,7 @@
 
 void HumanPlayer_SetFlagD68(HumanPlayer * human)
 {
+  rt_native_method_enter(0x0040C150u, "HumanPlayer_SetFlagD68", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)));
   GuestHumanPlayer *self = (GuestHumanPlayer *)igi_ptr((uintptr_t)(human));
   self->showBar = 1;
   return;

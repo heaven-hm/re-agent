@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopNumbers
  * Module    : qtask
- * Signature : int Qvm_PopNumbers(Qvm * vm, int * ib, int * ia, float * fb, float * fa)
+ * Signature : int Qvm_PopNumbers(Qvm * qvm, int * intPtr, int * intPtr2, float * floatPtr, float * floatPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "qtask.h"
 
-int Qvm_PopNumbers(Qvm * vm, int * ib, int * ia, float * fb, float * fa)
+int Qvm_PopNumbers(Qvm * qvm, int * intPtr, int * intPtr2, float * floatPtr, float * floatPtr2)
 {
-  uint32_t virtualMachine = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vm)))));
-  uint32_t * indexB = (uint32_t *)igi_ptr((uintptr_t)(ib));
-  uint32_t indexA = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ia)))));
-  uint32_t * factorB = (uint32_t *)igi_ptr((uintptr_t)(fb));
-  uint32_t factorA = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fa)))));
+  uint32_t virtualMachine = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvm)))));
+  uint32_t * indexB = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t indexA = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr2)))));
+  uint32_t * factorB = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  uint32_t factorA = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((floatPtr2)))));
   int32_t intValue1;
   int32_t intValue2;
 

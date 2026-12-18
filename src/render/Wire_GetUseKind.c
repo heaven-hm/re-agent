@@ -17,6 +17,7 @@
 
 void Wire_GetUseKind(Wire * wire, int * outKind)
 {
+  rt_native_method_enter(0x0043F6C0u, "Wire_GetUseKind", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(wire)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outKind)));
   int32_t *out = (int32_t *)igi_ptr((uintptr_t)(outKind));
   (void)wire;
   *out = 9;

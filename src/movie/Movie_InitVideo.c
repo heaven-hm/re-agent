@@ -3,7 +3,7 @@
  *
  * Name      : Movie_InitVideo
  * Module    : movie
- * Signature : char Movie_InitVideo(Movie * m)
+ * Signature : char Movie_InitVideo(Movie * movie)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "movie.h"
 
-char Movie_InitVideo(Movie * m)
+char Movie_InitVideo(Movie * movie)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(movie));
   char charValue1;
   int32_t fullscreen;
   HDC hdc;

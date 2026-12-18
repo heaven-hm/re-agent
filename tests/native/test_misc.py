@@ -100,6 +100,14 @@ def test_src_misc_Alias_Clear(h) -> None:
     check_native_file(h, 0x004B12D0, "Alias_Clear", "src/misc/Alias_Clear.c")
 
 
+def test_src_misc_Alias_Set(h) -> None:
+    check_native_file(h, 0x004B12F0, "Alias_Set", "src/misc/Alias_Set.c")
+
+
+def test_src_misc_Alias_Remove(h) -> None:
+    check_native_file(h, 0x004B13A0, "Alias_Remove", "src/misc/Alias_Remove.c")
+
+
 def test_src_misc_Path_GetDir(h) -> None:
     check_native_file(h, 0x004B1EE0, "Path_GetDir", "src/misc/Path_GetDir.c")
 

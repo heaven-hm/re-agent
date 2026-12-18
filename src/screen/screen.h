@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void Screen_Draw(Task * t);
+void Screen_Draw(Task * task2);
 uint32_t Screen_GetDrawEvent();
 int Screen_GetFrame(void);
 uint16_t Screen_GetType();
 void Screen_Init(void);
-Task * Screen_New(void * arg1);
+Task * Screen_New(void * dataPtr);
 uint32_t Screen_RequestMode();
 void Screen_Shutdown(void);
 #ifdef __cplusplus

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerItem_AddToList
  * Module    : menu
- * Signature : void ComputerItem_AddToList(ComputerItem * it, void * arg2)
+ * Signature : void ComputerItem_AddToList(ComputerItem * computerItem, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerItem_AddToList(ComputerItem * it, void * arg2)
+void ComputerItem_AddToList(ComputerItem * computerItem, void * dataPtr)
 {
-  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
-  uint32_t list = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerItem)))));
+  uint32_t list = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   MenuItemTask_AddToList((ItemList **)(uintptr_t)(list), (ItemNode *)(uintptr_t)(item + 0x54));
   return;
 

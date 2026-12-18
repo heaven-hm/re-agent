@@ -17,6 +17,7 @@
 
 void Camera_Close(void)
 {
+  rt_native_method_enter(0x004D9830u, "Camera_Close", 0u);
   TaskEvent_Free(globalData_00548644);
   QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a54690)))));
   return;

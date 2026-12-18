@@ -18,12 +18,13 @@
 
 void Task_MoveAfter(Task * task, Task * after)
 {
+  rt_native_method_enter(0x00401BB0u, "Task_MoveAfter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(after)));
   GuestTask *taskView = (GuestTask *)igi_ptr((uintptr_t)(task));
   GuestTask *afterView = (GuestTask *)igi_ptr((uintptr_t)(after));
   uint32_t parentAddress = afterView->parent;
 
-  Task_Unlink((Task *)taskView);
-  List_InsertBefore((Node *)afterView, (Node *)taskView);
+  Task_Unlink(((Task *)igi_ptr((uintptr_t)(taskView))));
+  List_InsertBefore(((Node *)igi_ptr((uintptr_t)(afterView))), ((Node *)igi_ptr((uintptr_t)(taskView))));
   taskView->parent = parentAddress;
   return;
 

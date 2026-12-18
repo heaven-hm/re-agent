@@ -3,7 +3,7 @@
  *
  * Name      : Text_Delete
  * Module    : menu
- * Signature : void Text_Delete(Text * t)
+ * Signature : void Text_Delete(Text * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "menu.h"
 
-void Text_Delete(Text * t)
+void Text_Delete(Text * text)
 {
-  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(t));
+  rt_native_method_enter(0x004B6E30u, "Text_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t * task = (int32_t *)igi_ptr((uintptr_t)(text));
   uint32_t uintValue1;
 
   uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((*task + 8))));

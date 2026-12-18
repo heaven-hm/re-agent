@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void Model_GetBonePoint(int * arg1, ModelTask * t, int i, const char * arg4);
+void Model_GetBonePoint(int * intPtr, ModelTask * modelTask, int intValue, const char * text);
 int Model_GetDeinitMethod(void);
 int Model_GetInitMethod(void);
 int Model_GetLoadMethod(void);
-void Model_GetLocalPoint(int * arg1, ModelTask * t, int i);
-void Model_GetPoint(int * arg1, ModelTask * t, int i);
+void Model_GetLocalPoint(int * intPtr, ModelTask * modelTask, int intValue);
+void Model_GetPoint(int * intPtr, ModelTask * modelTask, int intValue);
 int Model_GetUnloadMethod(void);
 void Model_Init(void);
 void Model_SetAnimDir(const char * dir);

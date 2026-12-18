@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_SetEdgeFlags
  * Module    : fx
- * Signature : void WaterMesh_SetEdgeFlags(WaterMesh * w, int arg2, int x, int y)
+ * Signature : void WaterMesh_SetEdgeFlags(WaterMesh * waterMesh, int intValue, int intValue2, int intValue4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void WaterMesh_SetEdgeFlags(WaterMesh * w, int arg2, int x, int y)
+void WaterMesh_SetEdgeFlags(WaterMesh * waterMesh, int intValue, int intValue2, int intValue4)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  int32_t level = (int32_t)(arg2);
-  int32_t coordX = (int32_t)(x);
-  int32_t coordY = (int32_t)(y);
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waterMesh));
+  int32_t level = (int32_t)(intValue);
+  int32_t coordX = (int32_t)(intValue2);
+  int32_t coordY = (int32_t)(intValue4);
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;

@@ -17,6 +17,7 @@
 
 void Rain_Close(void)
 {
+  rt_native_method_enter(0x00499CE0u, "Rain_Close", 0u);
   TaskType_Free((uint16_t)(globalData_00c311c0));
   return;
 

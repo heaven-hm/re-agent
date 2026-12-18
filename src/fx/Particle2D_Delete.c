@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Delete
  * Module    : fx
- * Signature : void Particle2D_Delete(Particle2DTask * t)
+ * Signature : void Particle2D_Delete(Particle2DTask * particle2DTask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "fx.h"
 
-void Particle2D_Delete(Particle2DTask * t)
+void Particle2D_Delete(Particle2DTask * particle2DTask)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x004FDD70u, "Particle2D_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(particle2DTask)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((particle2DTask)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))) = 0;
   Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c)))))))));

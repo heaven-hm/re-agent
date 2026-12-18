@@ -17,6 +17,7 @@
 
 uint8_t Sound_GetListEvent(void)
 {
+  rt_native_method_enter(0x004E65F0u, "Sound_GetListEvent", 0u);
   if (gSoundListEvent == 0xFF) {
     gSoundListEvent = (uint8_t)TaskEvent_Alloc(0);
   }

@@ -3,7 +3,7 @@
  *
  * Name      : LevelLoad
  * Module    : core
- * Signature : void LevelLoad(const char * dir, int arg2)
+ * Signature : void LevelLoad(const char * dir, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,19 @@
  */
 #include "core.h"
 
-void LevelLoad(const char * dir, int arg2)
-{
-  uint32_t direction = (uint32_t)igi_guest_addr((const void *)(dir));
-  uint32_t fps = (uint32_t)(arg2);
-  uint8_t localVar_100 [256];
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
 
-  Game_DataSymbolLoad(localVar_100,string_s_objects_qsc_0054e090,direction);
-  Level_Load((const char *)(uintptr_t)(localVar_100), (int)(fps));
+void LevelLoad(const char * dir, int intValue)
+{
+  rt_native_method_enter(0x004F0E10u, "LevelLoad", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dir)), (uint64_t)(uint32_t)(intValue));
+  uint32_t direction = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dir)))));
+  uint32_t fps = (uint32_t)(intValue);
+  uint32_t buffer = src_guest_stack_alloc(0x100u);
+
+  Game_DataSymbolLoad(((uint8_t *)igi_ptr((uintptr_t)((buffer)))),string_s_objects_qsc_0054e090,direction);
+  Level_Load(((const char *)igi_ptr((uintptr_t)((buffer)))), (int)(fps));
+  src_guest_stack_free(0x100u);
   return;
 
 }

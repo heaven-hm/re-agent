@@ -3,7 +3,7 @@
  *
  * Name      : HeliWheel_ParseArgs
  * Module    : vehicle
- * Signature : void HeliWheel_ParseArgs(void * arg1, PartScriptArg * a)
+ * Signature : void HeliWheel_ParseArgs(void * dataPtr, PartScriptArg * partScriptArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void HeliWheel_ParseArgs(void * arg1, PartScriptArg * a)
+void HeliWheel_ParseArgs(void * dataPtr, PartScriptArg * partScriptArg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(partScriptArg));
   int32_t intValue1;
   float * floatPtr2;
   long double argReal;

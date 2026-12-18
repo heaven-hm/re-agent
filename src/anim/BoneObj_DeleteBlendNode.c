@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_DeleteBlendNode
  * Module    : anim
- * Signature : void BoneObj_DeleteBlendNode(BlendNode * n)
+ * Signature : void BoneObj_DeleteBlendNode(BlendNode * blendNode)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "anim.h"
 
-void BoneObj_DeleteBlendNode(BlendNode * n)
+void BoneObj_DeleteBlendNode(BlendNode * blendNode)
 {
-  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  rt_native_method_enter(0x004D34A0u, "BoneObj_DeleteBlendNode", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(blendNode)));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((blendNode)))));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t uintValue3;

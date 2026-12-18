@@ -3,7 +3,7 @@
  *
  * Name      : Game_CheatKeyPressed
  * Module    : core
- * Signature : int Game_CheatKeyPressed(int arg1)
+ * Signature : int Game_CheatKeyPressed(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "core.h"
 
-int Game_CheatKeyPressed(int arg1)
+int Game_CheatKeyPressed(int intValue)
 {
-  int32_t key = (int32_t)(arg1);
+  rt_native_method_enter(0x00415020u, "Game_CheatKeyPressed", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t key = (int32_t)(intValue);
   int32_t active;
 
-  if (((((*(uint8_t *)((int32_t)&globalData_00c28c62 + key) & 0x80) != 0) &&
-       ((*(uint8_t *)((int32_t)&globalData_00c28d62 + key) & 0x80) == 0)) && ((globalData_00c28c7f & 0x80) != 0)) &&
+  if (((((*((uint8_t *)igi_ptr((uintptr_t)((&globalData_00c28c62 + key)))) & 0x80) != 0) &&
+       ((*((uint8_t *)igi_ptr((uintptr_t)((&globalData_00c28d62 + key)))) & 0x80) == 0)) && ((globalData_00c28c7f & 0x80) != 0)) &&
      ((globalData_00c28c8c & 0x80) != 0)) {
     active = Profile_GetActive();
     if (active != 0) {

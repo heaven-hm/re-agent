@@ -3,7 +3,7 @@
  *
  * Name      : Script_StringValue
  * Module    : script
- * Signature : ScriptValue * Script_StringValue(ScriptValue * arg1, char * buf)
+ * Signature : ScriptValue * Script_StringValue(ScriptValue * scriptValue, char * buf)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-ScriptValue * Script_StringValue(ScriptValue * arg1, char * buf)
+ScriptValue * Script_StringValue(ScriptValue * scriptValue, char * buf)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   uint32_t buffer = (uint32_t)igi_guest_addr((const void *)(buf));
   int32_t intValue1;
   uint32_t * uintPtr2;

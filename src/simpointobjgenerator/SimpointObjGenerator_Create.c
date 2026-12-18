@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjGenerator_Create
  * Module    : simpointobjgenerator
- * Signature : void SimpointObjGenerator_Create(SimpointObjGenerator * g)
+ * Signature : void SimpointObjGenerator_Create(SimpointObjGenerator * simpointObjGenerator)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "simpointobjgenerator.h"
 
-void SimpointObjGenerator_Create(SimpointObjGenerator * g)
+void SimpointObjGenerator_Create(SimpointObjGenerator * simpointObjGenerator)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(simpointObjGenerator));
   float floatValue1;
   uint32_t world;
   long double radius;

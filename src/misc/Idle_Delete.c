@@ -17,6 +17,7 @@
 
 void Idle_Delete(void)
 {
+  rt_native_method_enter(0x004F0710u, "Idle_Delete", 0u);
   _globalData_00a758b4 = 0;
   return;
 

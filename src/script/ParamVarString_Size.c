@@ -3,7 +3,7 @@
  *
  * Name      : ParamVarString_Size
  * Module    : script
- * Signature : void ParamVarString_Size(VarString * v, int * arg2)
+ * Signature : void ParamVarString_Size(VarString * varString, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "script.h"
 
-void ParamVarString_Size(VarString * v, int * arg2)
+void ParamVarString_Size(VarString * varString, int * intPtr)
 {
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004F0320u, "ParamVarString_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(varString)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(varString));
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   char charValue1;
   uint32_t uintValue2;
   char * charPtr3;

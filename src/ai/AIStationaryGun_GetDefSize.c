@@ -17,6 +17,7 @@
 
 void AIStationaryGun_GetDefSize(void * task, int * size)
 {
+  rt_native_method_enter(0x0046FB50u, "AIStationaryGun_GetDefSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(size)));
   int32_t *out = (int32_t *)igi_ptr((uintptr_t)(size));
   (void)task;
   *out = 0x60;

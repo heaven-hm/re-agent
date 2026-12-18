@@ -17,6 +17,7 @@
 
 uint32_t Movie_WinProcCB(uint32_t param1, int32_t param2, uint32_t param3)
 {
+  rt_native_method_enter(0x00490530u, "Movie_WinProcCB", 3u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)(param2), (uint64_t)(uint32_t)(param3));
   int32_t intValue1;
 
   if (param2 == 6) {

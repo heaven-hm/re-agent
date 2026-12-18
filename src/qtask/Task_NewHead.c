@@ -3,7 +3,7 @@
  *
  * Name      : Task_NewHead
  * Module    : qtask
- * Signature : Task * Task_NewHead(Task * arg1, uint16_t arg2, void * arg3)
+ * Signature : Task * Task_NewHead(Task * task, uint16_t uint16Value, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-Task * Task_NewHead(Task * arg1, uint16_t arg2, void * arg3)
+Task * Task_NewHead(Task * task, uint16_t uint16Value, void * dataPtr)
 {
-  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t type = (uint32_t)(arg2);
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg3));
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(task));
+  uint32_t type = (uint32_t)(uint16Value);
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t alloc;
 
   alloc = Task_Alloc((Task *)(uintptr_t)(parent), (uint16_t)(type));
