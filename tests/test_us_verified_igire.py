@@ -681,8 +681,7 @@ def test_node_grid_release(h) -> None:
             e.write(0x0058A9E8, _dwords(0, 0))
             e.write(0x0058A9F0, _dwords(tail))
             return (g, 4, 3)
-        h.check("NodeGrid_Release", setup=setup,
-                fakes={0x4AF960: (1, 0, 0)})
+        h.check("NodeGrid_Release", setup=setup)
 
 
 def test_dyn_cube_and_qcube(h) -> None:
@@ -758,11 +757,11 @@ def test_task_type_masks_and_flags(h) -> None:
 
     for typ in (0, 5):
         h.check("TaskType_SetFlags", setup=lambda e, t=typ: (t, 0x44),)
-        h.check("TaskEvent_Free", setup=lambda e, t=typ: (e.write(0x0054F932, bytes(0x600)), t)[1])
+        h.check("TaskEvent_Free", setup=lambda e, t=typ: (e.write(0x0054F932, bytes(0x600)), (t,))[1])
         h.check("TaskType_GetName", setup=lambda e, t=typ: (
-            e.write(0x00AF5EE0 + t * 0x0C, _dwords(e.alloc(cstr(b"TypeB")))), t)[1])
+            e.write(0x00AF5EE0 + t * 0x0C, _dwords(e.alloc(cstr(b"TypeB")))), (t,))[1])
         h.check("TaskType_IsUsed", setup=lambda e, t=typ: (
-            e.write(0x00AF5F05 + t * 0x30, b"\xff"), t)[1])
+            e.write(0x00AF5F05 + t * 0x30, b"\xff"), (t,))[1])
 
     for used in (0, 1):
         def setup_free(e, u=used):
@@ -821,11 +820,11 @@ def test_qtask_misc(h) -> None:
 def test_render_mode_helpers(h) -> None:
     for mode in (0, 1, 7):
         h.check("RenderMode_Delete", setup=lambda e, m=mode: (
-            e.write(0x00A952A4, bytes(0x208 * 8)), m)[1])
+            e.write(0x00A952A4, bytes(0x208 * 8)), (m,))[1])
         h.check("RenderMode_DeleteMethod", setup=lambda e, m=mode: (
-            e.write(0x00A94A84, bytes(8 * 128)), m)[1])
+            e.write(0x00A94A84, bytes(8 * 128)), (m,))[1])
     h.check("RenderMode_SetMethod", setup=lambda e: (
-        e.write(0x00A950A4, bytes(0x82 * 8 * 4)), 2, 100, 0x401234)[1:])
+        e.write(0x00A950A4, bytes(0x82 * 8 * 4)), (2, 100, 0x401234))[1])
 
     for n in (0, 3, 7):
         def setup_create(e, k=n):
@@ -1004,10 +1003,11 @@ def test_param_init_and_types(h) -> None:
         e.write(0x00A758C8, bytes(16)),
         e.write(0x0054E0E4, bytes(0x20)),
         e.write(0x004011D0, bytes(0x600)),
-    ))
+        (),
+    )[3])
     for typ in (0, 2, 7):
         h.check("ParamType_Free", setup=lambda e, t=typ: (
-            e.write(0x00A75928, bytes(0x13 * 10)), t)[1])
+            e.write(0x00A75928, bytes(0x13 * 10)), (t,))[1])
     h.check("Param_Range01")
     h.check("Param_Range02")
     h.check("Param_Range0100")
@@ -1094,7 +1094,8 @@ def test_sound_misc(h) -> None:
     h.check("Sound_Shutdown", setup=lambda e: (
         e.write(0x006840E8, b"\x00"),
         e.write(0x005CA150, _dwords(0)),
-    ))
+        (),
+    )[2])
     h.check("Mixer_Shutdown", setup=lambda e: (e.write(0x005CA150, _dwords(0)), ())[1])
 
 
@@ -1140,23 +1141,28 @@ def test_world_helpers(h) -> None:
             e.write(lm + 0xD8, _dwords(33))
             e.write(0x00B97D24, _dwords(0))
             e.write(0x00B97B20, bytes(64))
+            # Drive Level_IsRunning through its guest globals instead of faking
+            # an active native callee (direct C calls bypass the fake hook).
+            e.write(0x00A758BE, bytes([0 if r == 0 else 1]))
+            e.write(0x00A758BD, bytes([1 if r == 0 else 0]))
             return (lm,)
-        h.check("TerrainLightMap_Show", setup=setup_show,
-                fakes={0x4F1160: (0, 0, ret)})
-    h.check("TerrainLightMap_Show", setup=lambda e: (_bytes(e, 0x200),),
-            fakes={0x4F1160: (0, 0, 1)})
+        h.check("TerrainLightMap_Show", setup=setup_show)
+    h.check("TerrainLightMap_Show", setup=lambda e: (_bytes(e, 0x200),))
 
     for flags in ((0, 0), (1, 1)):
         def setup_del(e, f=flags):
             lm = _bytes(e, 0x200, 0xAA)
+            owner = _bytes(e, 0x1000)
             e.write(lm + 0xCD, bytes([f[0]]))
             e.write(lm + 0xCA, bytes([f[1]]))
-            e.write(lm + 0x68, _dwords(0x4444))
-            e.write(0x4444 + 0xDEC, _dwords(1))
-            e.write(0x00944000 - 0x18000, bytes(0x40))
+            e.write(lm + 0x68, _dwords(owner))
+            e.write(lm + 0xD8, _dwords(0))
+            e.write(lm + 0xDC, _dwords(0))
+            e.write(lm + 0x108, _dwords(0))
+            e.write(owner + 0xDEC, _dwords(1))
             return (lm,)
         h.check("TerrainLightMap_Delete", setup=setup_del,
-                fakes={0x4C7560: (2, 0, 0), 0x4B22F0: (1, 0, 0)})
+                fakes={0x4C7560: (2, 0, 0)})
 
     h.check("HeightMap_Create", setup=lambda e: (
         e.write(0x00A44344, _dwords(0x4444)), _bytes(e, 0x100, 0xAA))[1:])
