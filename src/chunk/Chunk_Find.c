@@ -14,18 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "chunk.h"
+#include "../us_guest_types.h"
 
 Chunk * Chunk_Find(Chunk * c, unsigned int id)
 {
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
-  int32_t itemId = (int32_t)(id);
-  while( true ) {
-    if (count == (int32_t *)0x0) {
-      return (Chunk *)((int32_t *)0x0);
+  for (Chunk *current = c; current != 0; current = Chunk_Next(current)) {
+    GuestChunk *chunk = (GuestChunk *)igi_ptr((uintptr_t)(current));
+    if (chunk->id == id) {
+      return current;
     }
-    if (*count == itemId) break;
-    count = ((int32_t *)igi_ptr((uintptr_t)(Chunk_Next(((Chunk *)igi_ptr((uintptr_t)((count))))))));
   }
-  return ((Chunk *)igi_ptr((uintptr_t)((count))));
-
+  return 0;
 }
