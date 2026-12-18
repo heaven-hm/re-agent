@@ -936,3 +936,143 @@ pytest tests/native/test_AmmoType_Get.py tests/native/test_AmmoType_GetEnum.py \
 
 Active count unchanged (1,663); behavior-preserving Workstream-C refactor plus
 new Workstream-B differential tests, not a promotion.
+
+---
+
+## Keys_Clear / Keys_GetCount typed refactor + full end-to-end differential run (2026-12-18, `develop`, Refs #19)
+
+Completed the keys-subsystem readability batch (same `GuestKeyQueue` view from
+`Keys_Push/Pop`; no header change). `Keys_Clear` `0x0048A8C0`
+(`src/keys/Keys_Clear.c`) resets only `head`/`count` (retail does **not** zero
+the `keys[]` array); `Keys_GetCount` `0x0048A910` (`src/keys/Keys_GetCount.c`)
+returns `count != 0`. Both are active leaf, previously no dedicated test.
+`Keys_Install` `0x0048A710` stays catalog (it registers a WndProc callback);
+`Keys_WndProc` is out of scope. New `tests/native/test_Keys_Clear.py`
+(populated ring head=31/count=7 + array markers; full-snapshot h.check verifies
+head/count cleared and the key array preserved) and
+`tests/native/test_Keys_GetCount.py` (count 0 -> eax 0; count 5 -> eax 1).
+Targeted Keys Clear/GetCount/Push/Pop + manifest batch: **118 passed**.
+
+### Full headless end-to-end differential stack (live run, US retail oracle)
+
+Build: `cmake --build build --target igi1` exit 0 (includes all current src).
+Command:
+
+```text
+pytest tests/test_us_native_batch.py tests/native/ \
+  tests/test_active_catalog_parity.py tests/test_unicorn_parity.py \
+  tests/test_abi_analysis.py tests/test_source_bridge.py -q
+→ 1 failed, 1445 passed, 412 skipped, 17 subtests passed in 190.74s
+```
+
+The single failure is the **strict exhaustive**
+`test_active_catalog_parity.py::test_every_active_function_matches_retail_igi_exe`
+(all 1,663 active hooks on zeroed/scratch args). It lists exactly the same three
+pre-existing synthetic-scratch / engine-state divergences, independent of the
+recent Keys/Param_Range/AmmoType C+B refactors (those names/addresses are absent
+from the mismatch list; stash-control for this class was recorded earlier):
+
+- `0x00406320 config/Config_GetLanguageName` — zero-config pointer/global
+  remap `src=0x0053331C retail=0x2053341C`; needs config/engine init and the
+  `0x20000000` guest-remap/global investigation vs the external Unicorn oracle.
+  Invalid scratch state, not a verified real-input mismatch.
+- `0x004237C0 menu/ControlsMenu_LoadDefaults` — `src_fault_signal_14`
+  (30 ms difftest watchdog / synthetic menu-state loop); needs a constructed
+  menu/engine object fixture, not zeroed args.
+- `0x0050BF10 render/OffscreenBuffer_DeAllocPalette` — zeroed scratch gives
+  `slot=0` -> `slots[-1]` underflow `signal_11`; an impossible real state
+  (retail is bounds-check-free). The valid custom-fixture C11-vs-retail test
+  `tests/native/test_OffscreenBuffer_DeAllocPalette.py` **passes**.
+
+`412 skipped` are the documented allocator/heap-fixture-blocked dedicated
+tests (`Pool_*`/`Mem_*` active->active direct calls bypass address fakes; see
+the probe note above), catalog/not-active generated tests, and
+oracle-unsupported synthetic states. Per #19 the strict parity assertion was
+NOT weakened, allowlisted, or skipped to force green; the red audit and every
+mismatch/skip status are preserved here. This exhaustive scratch fuzz is not
+gameplay verification: registered (1,663), default-batch/dedicated-verified,
+fixture-blocked, and not-tested counts remain distinct in the sections above.
+
+---
+
+## Workstream C+B: Profile accessors typed guest-table view + differential tests (2026-12-18, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of three active, manifest-verified
+core profile leaf accessors, with new dedicated eax/memory differential
+coverage. No promotion, no ABI or guest/host pointer-semantics change; the
+dynamic active-profile index is preserved (deterministic fixture uses index 0).
+
+- `Profile_GetKeyCount` `0x004061E0`, `Profile_SetKeyCount` `0x00406200`,
+  `Profile_GetActive` `0x00406220` (`src/core/`): replaced raw
+  `&globalData_00bc2388` / `&globalData_00bc28bc` +
+  `globalData_00bc2384 * 0x564` byte arithmetic with named
+  `US_PROFILE_INDEX_ADDR 0x00BC2384`, `US_PROFILE_TABLE_BASE 0x00BC2388`,
+  `US_PROFILE_STRIDE 0x564`, `US_PROFILE_KEYCOUNT_OFFSET 0x534`, plus an opaque
+  `GuestPlayerProfile` guest-stride byte view in `src/us_guest_types.h` (the
+  host `PlayerProfile *` widens guest pointers; only the key-count uint32 at
+  profile offset `0x534`, profile[0] VA `0x00BC28BC`, is accessed). Exact
+  addresses, signatures, `rt_native_method_enter`, index*stride arithmetic,
+  and returned guest pointers are preserved. `Profile_SetActive` `0x00406240`
+  and `Profile_GetKeys` `0x004061C0` were outside this 3-function subset and
+  were left untouched.
+- New dedicated differential tests `tests/native/test_Profile_GetKeyCount.py`
+  (index=0, keycount field `0x00BC28BC` = 7 -> eax 7),
+  `test_Profile_SetKeyCount.py` (`[7]`; full-snapshot + Unicorn compare of the
+  fixed-global key-count write — the default no-pointer-arg batch never
+  memory-compares it), and `test_Profile_GetActive.py` (eax == table base
+  `0x00BC2388`), all via `h.check` igi1 DIFF + Unicorn.
+
+Build: `cmake --build build --target igi1` exit 0; `gen_src_bridge` kept all
+three ACTIVE (typed view gate-stable) and rewrote no other tracked src.
+
+```text
+pytest tests/native/test_Profile_GetKeyCount.py \
+  tests/native/test_Profile_SetKeyCount.py \
+  tests/native/test_Profile_GetActive.py tests/test_us_native_batch.py -q
+→ 117 passed
+```
+
+Active count unchanged (1,663); behavior-preserving Workstream-C refactor plus
+new Workstream-B differential tests, not a promotion.
+
+---
+
+## Test-infra reconciliation: inactive qvm opcodes KeyError -> honest SKIP (2026-12-18, `develop`, Refs #19)
+
+The broad auxiliary `pytest tests/` sweep surfaced 11 `tests/modules/test_qvm.py`
+`KeyError: 'Qvm_OpPush'` (8 `test_qvm_op_push_immediate` params) and
+`KeyError: 'Qvm_OpBlk'` (3 `test_qvm_op_blk` params). Live active-LIST evidence
+(`Emu.list_active()`, the same `_funcs_by_name` map `h.check` uses):
+`Qvm_OpPush` and `Qvm_OpBlk` are **not active hooks** — catalog/inactive in this
+recompilation. The active immediate opcodes are `Qvm_OpPush0/1/B/W/M`
+(`0x4BE830/0x4BE810/0x4BE870/0x4BE850/0x4BE8B0`; `0x4BE810` is `Qvm_OpPush1`,
+which caused a fuzzy symbol-name mismatch), and `Qvm_OpBlk 0x004BE980` is absent
+from `src_native_hooks.json`. The stale module test hard-called `h.check` for
+those names and crashed at lookup **before any src-vs-retail comparison**, so no
+differential result was being hidden.
+
+Applied the repo's established inactive classification (same reason string as
+`native_case_runner.check_native_file`: "not in active table
+(catalog/rejected)"): the two stale test functions now `pytest.skip` with that
+reason when the opcode is absent from `h.emu._funcs_by_name`. Bodies are
+preserved and run the full `h.check` differential if the opcodes are promoted
+later. Verified:
+
+```text
+pytest tests/modules/test_qvm.py -q -rs
+→ 35 passed, 11 skipped   (was 11 KeyError failures; skips carry the catalog reason)
+```
+
+**Not touched** — genuine ACTIVE-function differential/engine-state failures
+kept red and recorded (the other ~20 pre-fix broad-sweep failures):
+`Qvm_PushInt 0x004BDA00` / `Qvm_PushSymbol 0x004BEC10` nonzero-vector QVM
+stack/bytecode faults (`test_all_active_functions`), `Primitive_SetHandlerCB`
+funcptr/callback, `Config_GetLanguageName` `0x20000000` remap/config-init,
+`ControlsMenu_LoadDefaults` menu-state watchdog, `OffscreenBuffer` zeroed-slot
+underflow (valid dedicated fixture passes), plus the auxiliary
+`test_us_verified_igire.py` / `test_render_accessors` / `test_typed_globals` /
+`test_native_trace` / `test_new_active_functions` / `test_modules_igire_style`
+failures. Those need QVM/callback/heap/engine-state fixtures or runtime work —
+not test-lookup reconciliation — and no assertion was deleted or retail result
+faked. The curated primary differential gate remains 1445 passed / 412 skipped /
+1 strict-audit failure (the three recorded engine-state scratch cases).
