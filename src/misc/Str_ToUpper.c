@@ -14,20 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
-
 uint32_t Str_ToUpper(char * text)
 {
-  char * charPtr1;
-  char charValue2;
-
-  charValue2 = *text;
-  while (charValue2 != '\0') {
-    if (('`' < charValue2) && (charValue2 < '{')) {
-      *text = charValue2 + -0x20;
+  char *cursor = text;
+  while (*cursor != '\0') {
+    if ((*cursor > '`') && (*cursor < '{')) {
+      *cursor = (char)(*cursor - 0x20);
     }
-    charPtr1 = text + 1;
-    text = text + 1;
-    charValue2 = *charPtr1;
+    cursor++;
   }
   return 0;
 }
