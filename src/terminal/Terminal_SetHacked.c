@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "terminal.h"
+#include "../us_guest_types.h"
 
 void Terminal_SetHacked(Terminal * t)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x241)))) = 1;
-  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x242)))) = 1;
-  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x244)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));
+  GuestTerminal *self = (GuestTerminal *)igi_ptr((uintptr_t)(t));
+  self->hacked = 1;
+  self->hacked_tick = 1;
+  self->hack_tick = *(int32_t *)(globalData_00bc2360 + 0x68);
   return;
 
 }

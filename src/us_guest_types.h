@@ -1311,6 +1311,27 @@ _Static_assert(offsetof(GuestChunk, align) == 0x08, "GuestChunk.align");
 _Static_assert(offsetof(GuestChunk, next) == 0x0C, "GuestChunk.next");
 _Static_assert(offsetof(GuestChunk, form) == 0x10, "GuestChunk.form");
 
+typedef struct GuestTerminal {
+    uint8_t prefix0[0x238];
+    uint8_t in_use;        /* 0x238 */
+    uint8_t last_in_use;   /* 0x239 */
+    uint8_t unk23A[2];     /* 0x23A */
+    uint32_t use_tick;    /* 0x23C */
+    uint8_t on;           /* 0x240 */
+    uint8_t hacked;       /* 0x241 */
+    uint8_t hacked_tick;  /* 0x242 */
+    uint8_t unk243;       /* 0x243 */
+    uint32_t hack_tick;   /* 0x244 */
+} GuestTerminal;
+_Static_assert(sizeof(GuestTerminal) == 0x248, "GuestTerminal");
+_Static_assert(offsetof(GuestTerminal, in_use) == 0x238, "GuestTerminal.in_use");
+_Static_assert(offsetof(GuestTerminal, last_in_use) == 0x239, "GuestTerminal.last_in_use");
+_Static_assert(offsetof(GuestTerminal, use_tick) == 0x23C, "GuestTerminal.use_tick");
+_Static_assert(offsetof(GuestTerminal, on) == 0x240, "GuestTerminal.on");
+_Static_assert(offsetof(GuestTerminal, hacked) == 0x241, "GuestTerminal.hacked");
+_Static_assert(offsetof(GuestTerminal, hacked_tick) == 0x242, "GuestTerminal.hacked_tick");
+_Static_assert(offsetof(GuestTerminal, hack_tick) == 0x244, "GuestTerminal.hack_tick");
+
 /* core/coretypes.h RenderMode/RenderModeMethod, transctx Scene, animtrig LODSettings,
  * dxinit PolyList partial view. */
 typedef struct GuestRenderModeEntry {

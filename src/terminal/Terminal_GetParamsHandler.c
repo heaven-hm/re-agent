@@ -17,7 +17,6 @@
 
 void Terminal_GetParamsHandler(Task * t, void ** arg2)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
   *out = globalData_0057c1a0;
   return;

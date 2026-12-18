@@ -17,6 +17,5 @@
 
 void * Terminal_GetParams(void)
 {
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057c1a0)))));
-
+  return (void *)globalData_0057c1a0;
 }
