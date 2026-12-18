@@ -44,3 +44,21 @@ def test_varstring_has_expr_empty_expanded(h) -> None:
         return [v]
 
     h.check("VarString_HasExpr", setup=setup)
+
+
+def test_varstring_parse_id_digits(h) -> None:
+    def setup(h):
+        text = h.alloc(16)
+        h.write(text, b"123.abc\0")
+        return [text]
+
+    h.check("VarString_ParseId", setup=setup)
+
+
+def test_varstring_parse_id_no_digits(h) -> None:
+    def setup(h):
+        text = h.alloc(16)
+        h.write(text, b"abc\0")
+        return [text]
+
+    h.check("VarString_ParseId", setup=setup)
