@@ -14,21 +14,22 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "keys.h"
+#include "../us_guest_types.h"
 
 void Keys_Push(int intValue)
 {
   rt_native_method_enter(0x0048A6D0u, "Keys_Push", 1u, (uint64_t)(uint32_t)(intValue));
   uint32_t key = (uint32_t)(intValue);
-  uint32_t uintValue1;
 
-  if (globalData_005c8ba4 < 0x1f) {
-    uintValue1 = globalData_005c8ba0 + globalData_005c8ba4 & 0x8000001f;
-    if ((int32_t)uintValue1 < 0) {
-      uintValue1 = (uintValue1 - 1 | 0xffffffe0) + 1;
+  GuestKeyQueue *q = (GuestKeyQueue *)igi_ptr((uintptr_t)US_KEY_QUEUE_BASE);
+
+  if (q->count < (int32_t)US_KEY_QUEUE_LIMIT) {
+    uint32_t index = ((uint32_t)q->head + (uint32_t)q->count) & 0x8000001f;
+    if ((int32_t)index < 0) {
+      index = (index - 1 | 0xffffffe0) + 1;
     }
-    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_005c8b20 + uintValue1 * 4)))) = key;
-    globalData_005c8ba4 = globalData_005c8ba4 + 1;
+    q->keys[index] = key;
+    q->count = q->count + 1;
   }
   return;
-
 }

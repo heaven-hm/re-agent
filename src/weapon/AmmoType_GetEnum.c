@@ -14,10 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "weapon.h"
+#include "../us_guest_types.h"
 
 void * AmmoType_GetEnum(void)
 {
   rt_native_method_enter(0x0047CF10u, "AmmoType_GetEnum", 0u);
-  return ((void *)igi_ptr((uintptr_t)((&globalData_005c10f0))));
-
+  return ((void *)igi_ptr((uintptr_t)US_AMMO_ENUM_BASE));
 }
