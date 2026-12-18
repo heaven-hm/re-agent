@@ -19,13 +19,14 @@
 void Qvm_PushInt(Qvm * qvm, int value)
 {
   rt_native_method_enter(0x004BDA00u, "Qvm_PushInt", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)), (uint64_t)(uint32_t)(value));
-  GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
-  int32_t *types = (int32_t *)igi_ptr(machine->types);
-  int32_t *stack = (int32_t *)igi_ptr(machine->stack);
-  machine->sp--;
-  machine->tsp--;
-  types[machine->tsp] = QVM_INT;
-  stack[machine->sp] = value;
+  GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)qvm);
+  int32_t stackIndex = machine->sp - 1;
+  int32_t typeIndex = machine->tsp - 1;
+  machine->sp = stackIndex;
+  machine->tsp = typeIndex;
+  int32_t *typeSlot = (int32_t *)igi_ptr((uintptr_t)(uint32_t)(machine->types + (uint32_t)typeIndex * 4u));
+  int32_t *stackSlot = (int32_t *)igi_ptr((uintptr_t)(uint32_t)(machine->stack + (uint32_t)stackIndex * 4u));
+  *typeSlot = QVM_INT;
+  *stackSlot = value;
   return;
-
 }
