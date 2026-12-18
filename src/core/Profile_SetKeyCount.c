@@ -22,7 +22,6 @@ void Profile_SetKeyCount(int intValue)
   uint32_t count = (uint32_t)(intValue);
   GuestPlayerProfile *table = (GuestPlayerProfile *)igi_ptr((uintptr_t)US_PROFILE_TABLE_BASE);
   int32_t index = *(int32_t *)igi_ptr((uintptr_t)US_PROFILE_INDEX_ADDR);
-  uint8_t *field = (uint8_t *)&table[(uint32_t)index] + US_PROFILE_KEYCOUNT_OFFSET;
-  *((uint32_t *)igi_ptr((uintptr_t)(uintptr_t)field)) = count;
+  table[(uint32_t)index].keyCount = count;
   return;
 }
