@@ -191,3 +191,15 @@ def test_screengrab_get_params(h) -> None:
         return [task, out]
 
     h.check("ScreenGrab_GetParams", setup=setup)
+
+
+def test_render_mode_deselect(h) -> None:
+    h.check("RenderMode_Deselect", mem={0x00A94A64: struct.pack("<i", 2)})
+
+
+@pytest.mark.parametrize("a,b,expected", [(0, 0, 0), (1, 0, 1), (0, 1, 1)])
+def test_screengrab_is_active(h, a: int, b: int, expected: int) -> None:
+    h.check(
+        "ScreenGrab_IsActive",
+        mem={0x00A70C5A: bytes([a]), 0x00A70C5B: bytes([b])},
+    )
