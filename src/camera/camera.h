@@ -14,9 +14,9 @@ extern "C" {
 #endif
 
 void BinocularHolder_Changed(BinocularHolder * h);
-void BinocularHolder_Create(BinocularHolder * h);
+void BinocularHolder_Create(BinocularHolder * holder);
 void BinocularHolder_Delete(BinocularHolder * h);
-void BinocularHolder_GetParams(void * arg1, void ** arg2);
+void BinocularHolder_GetParams(void * task, void ** outParams);
 void BinocularHolder_Run(BinocularHolder * h);
 int BinocularOverlay_AddTarget(BinocularOverlay * ov, char * arg2, float arg3, float arg4, float * arg5, int arg6, int arg7, int arg8);
 void BinocularOverlay_Close(void);
@@ -28,7 +28,7 @@ void BinocularOverlay_DrawHandler(BinocularOverlay * o);
 void BinocularOverlay_InitGrid(char * arg1, int n);
 Task * BinocularOverlay_New(void * arg1);
 void BinocularOverlay_Open(void);
-void BinocularOverlay_SetDir(BinocularOverlay * o, const Vec3f * v);
+void BinocularOverlay_SetDir(BinocularOverlay * overlay, const Vec3f * direction);
 void BinocularOverlay_SetPos(BinocularOverlay * o, const Vec3d * pos);
 void BinocularOverlay_StatusDisplayHandler(BinocularOverlay * ov);
 void BinocularOverlay_TrackMovement(BinocularOverlay * ov);
@@ -84,7 +84,7 @@ uint16_t Lensflare_GetType();
 void Lensflare_Init(void);
 void Lensflare_Shutdown(void);
 void ViewportQTask_DrawHandler(Viewport * view);
-uint32_t Viewport_AddCallback();
+uint32_t Viewport_AddCallback(uint32_t callback);
 void Viewport_Delete(Viewport * view);
 Camera * Viewport_GetCamera(Viewport * view);
 Viewport * Viewport_GetCurrent(void);

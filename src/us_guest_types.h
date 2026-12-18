@@ -1085,6 +1085,38 @@ _Static_assert(offsetof(GuestAreaActivate, mask) == 0xAC, "GuestAreaActivate.mas
 _Static_assert(offsetof(GuestAreaActivate, criteria) == 0xB0, "GuestAreaActivate.criteria");
 _Static_assert(offsetof(GuestAreaActivate, registered) == 0xB5, "GuestAreaActivate.registered");
 
+/* binocular/binoculartypes.h BinocularHolder (0x78) and BinocularOverlay views (US sizes). */
+typedef struct GuestBinocularHolder {
+    GuestTask task;                 /* 0x00 */
+    uint32_t overlay;               /* 0x20: Task **ref */
+    uint8_t active[0x50];           /* 0x24: VarString */
+    uint8_t isActive;               /* 0x74 */
+    uint8_t pad75[3];               /* 0x75 */
+} GuestBinocularHolder;
+_Static_assert(sizeof(GuestBinocularHolder) == 0x78, "GuestBinocularHolder");
+_Static_assert(offsetof(GuestBinocularHolder, overlay) == 0x20, "GuestBinocularHolder.overlay");
+_Static_assert(offsetof(GuestBinocularHolder, active) == 0x24, "GuestBinocularHolder.active");
+_Static_assert(offsetof(GuestBinocularHolder, isActive) == 0x74, "GuestBinocularHolder.isActive");
+
+typedef struct GuestBinocularOverlay {
+    GuestTask task;                 /* 0x00 */
+    uint32_t text;                  /* 0x20 */
+    uint32_t letters[4];            /* 0x24 */
+    uint32_t unk34;                 /* 0x34 */
+    uint8_t matrix[0x28];           /* 0x38 */
+    GuestVec3d pos;                 /* 0x60 */
+    uint8_t pad78[4];               /* 0x78: fov */
+    uint32_t dir[3];                /* 0x7C: Vec3f bits */
+    uint8_t tail[0x2E00 - 0x88];
+} GuestBinocularOverlay;
+_Static_assert(sizeof(GuestBinocularOverlay) == 0x2E00, "GuestBinocularOverlay");
+_Static_assert(offsetof(GuestBinocularOverlay, text) == 0x20, "GuestBinocularOverlay.text");
+_Static_assert(offsetof(GuestBinocularOverlay, letters) == 0x24, "GuestBinocularOverlay.letters");
+_Static_assert(offsetof(GuestBinocularOverlay, unk34) == 0x34, "GuestBinocularOverlay.unk34");
+_Static_assert(offsetof(GuestBinocularOverlay, matrix) == 0x38, "GuestBinocularOverlay.matrix");
+_Static_assert(offsetof(GuestBinocularOverlay, pos) == 0x60, "GuestBinocularOverlay.pos");
+_Static_assert(offsetof(GuestBinocularOverlay, dir) == 0x7C, "GuestBinocularOverlay.dir");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

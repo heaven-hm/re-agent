@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_SetDir
  * Module    : camera
- * Signature : void BinocularOverlay_SetDir(BinocularOverlay * o, const Vec3f * v)
+ * Signature : void BinocularOverlay_SetDir(BinocularOverlay * overlay, const Vec3f * direction)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,14 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+#include "../us_guest_types.h"
 
-void BinocularOverlay_SetDir(BinocularOverlay * o, const Vec3f * v)
+void BinocularOverlay_SetDir(BinocularOverlay * overlay, const Vec3f * direction)
 {
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x7c)))) = *vector;
-  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x80)))) = vector[1];
-  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x84)))) = vector[2];
+  GuestBinocularOverlay *self = (GuestBinocularOverlay *)igi_ptr((uintptr_t)(overlay));
+  uint32_t *vector = (uint32_t *)igi_ptr((uintptr_t)(direction));
+  self->dir[0] = vector[0];
+  self->dir[1] = vector[1];
+  self->dir[2] = vector[2];
   return;
 
 }

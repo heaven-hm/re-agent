@@ -3,7 +3,7 @@
  *
  * Name      : BinocularHolder_GetParams
  * Module    : camera
- * Signature : void BinocularHolder_GetParams(void * arg1, void ** arg2)
+ * Signature : void BinocularHolder_GetParams(void * task, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "camera.h"
 
-void BinocularHolder_GetParams(void * arg1, void ** arg2)
+void BinocularHolder_GetParams(void * task, void ** outParams)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)task;
   *out = globalData_005be348;
   return;
 
