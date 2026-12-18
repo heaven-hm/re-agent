@@ -716,3 +716,62 @@ stays green), or (b) align the batch runner's synthetic-FAULT policy with
 `h.check`/`native_case_runner` (blocked/skip, still hard-failing on real
 eax/memory/call mismatches). Exact repro:
 `build/.venv/bin/python -m pytest tests/test_us_native_batch.py -k OffscreenBuffer_DeAllocPalette -q`.
+
+### Resolution applied: default-manifest entry corrected (option a)
+
+`OffscreenBuffer_DeAllocPalette` `0x0050BF10` does not survive the default
+zero/ones/rand synthetic batch (invalid `Palette.slot`; src and retail both
+fault on the impossible scratch state), and its real C11-vs-retail evidence is
+the dedicated custom-fixture test
+`tests/native/test_OffscreenBuffer_DeAllocPalette.py` (valid `slot=2`
+fixture), which passes. Following the established
+`HeightMap_Enter`/`AreaActivate_RemoveCriteria`/`Anim_GetPosKey` convention,
+the stale line was removed from `tools/us_verified_native_batch.txt` only
+(**114 → 113** default entries). No test function, assertion, skip/xfail,
+runner logic, or product C was changed: the dedicated differential still runs
+and passes, and the exhaustive parity audit below still exercises the
+address. Combined verification:
+
+```text
+pytest tests/test_us_native_batch.py \
+  tests/native/test_OffscreenBuffer_DeAllocPalette.py \
+  tests/test_us_verified_catalog.py tests/test_active_catalog_parity.py -q
+→ 190 passed, 1 failed
+```
+
+The sole failure is the separate exhaustive parity audit recorded next (its
+active-count test passes); the manifest/batch gate, dedicated fixture, and
+catalog parity are green.
+
+### Exhaustive all-active parity audit: 3 pre-existing scratch divergences (strict test left red, not silenced)
+
+`tests/test_active_catalog_parity.py`
+(`TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe`)
+is a stricter, exhaustive audit: it runs **every** active hook on zeroed 4 KiB
+scratch args via `emu.diff` and hard-asserts `mismatches == []` (no allowlist
+or skip mechanism). It does **not** read the batch manifest. It was red on
+committed `develop` before this slice; live control: with the manifest fix
+stashed (114 entries, HEAD `9c5a71d93`) the audit fails **identically** with the
+same three entries, and the stash popped cleanly. These are scratch /
+engine-state results — **not** promoted, gameplay-verified, or real-input
+differential passes — and the strict assertion was NOT weakened:
+
+| Address / function | Scratch result | Honest classification / next action |
+| --- | --- | --- |
+| `0x00406320` config/Config_GetLanguageName | eax src=`0x0053331C` vs in-igi1 recompiled retail=`0x2053341C` (mask `FFFFFFFF`) | genuine scratch pointer/global-state divergence under zero config; the `0x20000000` high base indicates a guest remap / uninitialized config-global in the recompiled phase. Needs config/engine init or a runtime guest-remap/global investigation, and comparison against the external Unicorn oracle (true US bytes) before calling it a C11 bug. Not default-batch verified. |
+| `0x004237C0` menu/ControlsMenu_LoadDefaults | `src_fault_signal_14` (30 ms difftest watchdog / SIGALRM) | synthetic scratch hang / menu-state loop; needs a constructed menu/engine object, not a valid zero-arg call. Fixture/engine-state blocked. |
+| `0x0050BF10` render/OffscreenBuffer_DeAllocPalette | `src_fault_signal_11` (same invalid `slot=0` underflow) | invalid scratch index; the valid custom-fixture C11-vs-retail test `tests/native/test_OffscreenBuffer_DeAllocPalette.py` passes. Fixture-gap, not a behavioral mismatch on real input. |
+
+Repro (strict audit; expected red until the fixture/remap/hang work lands):
+
+```text
+build/.venv/bin/python -m pytest tests/test_active_catalog_parity.py -q
+→ 1 failed, 1 passed   # the one failure is the single all-active assertion listing the 3 scratch divergences
+```
+
+This audit is separate from the focused manifest/dedicated gate and is
+recorded here as the honest "test blocked by missing fixture/engine state" and
+"scratch-args differential mismatch" status. Counts stay unmerged: **1,663**
+active registered / **4,061** catalog / **5,724** total; default batch manifest
+**113**; dedicated custom-fixture tests under `tests/native/`; runtime-entered
+counts remain the separate `native_inventory.log` evidence.
